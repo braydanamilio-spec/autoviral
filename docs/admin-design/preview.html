@@ -152,9 +152,32 @@ dialog h3{margin:0 0 10px;font:600 15px var(--hd)}.dact{display:flex;justify-con
 details.adv{border-top:1px solid var(--line);padding-top:8px}details.adv summary{cursor:pointer;color:var(--mut);font-size:12px}
 .rev .btn.pri{height:38px;font-size:14px;padding:0 20px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.chips{grid-template-columns:1fr 1fr 1fr}.chip{padding:8px 10px}.chip .v{font-size:15px}.trow{flex-wrap:wrap}.tact{width:100%}.tact .btn{width:100%;justify-content:center}.thumb{width:40px}.pbar .seg i{display:none}.hello h2{font-size:19px}}
+
+/* ---- v3: login, keys, users, analytics ---- */
+#gate{background:radial-gradient(1200px 500px at 50% -10%,color-mix(in srgb,var(--ac) 7%,transparent),transparent),var(--bg)}
+.lcard{width:min(380px,92vw);background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:30px 28px;text-align:center;box-shadow:var(--sh)}
+.lcard h1{font:600 21px var(--hd);margin:8px 0 6px;letter-spacing:-.02em}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:42px;margin-top:18px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:8px;font:600 14px var(--bd);cursor:pointer}.gbtn:hover{box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.gnote{margin-top:14px;padding:9px 12px;border-radius:8px;font-size:12.5px;text-align:left;border:1px solid}
+.gnote.info{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.gnote.err{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent);background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.gnote.neutral{color:var(--mut);border-color:var(--line2);background:var(--panel2)}
+.krow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.krow:last-child{border:0}
+.kmain{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ksub{grid-column:1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.kact{grid-column:2;grid-row:1/3;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.avatar{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ac-bg);color:var(--ac-t);font:600 11px var(--mono);margin-right:6px}
+.bigrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0 10px}.bigrow .l{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.bigrow .v{font:600 26px var(--mono);letter-spacing:-.03em}.bigrow .d{font-size:11.5px}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.bl{display:grid;grid-template-columns:90px 1fr 54px;gap:8px;align-items:center;font-size:12px;padding:3px 0}.bt{height:6px;background:var(--panel2);border-radius:9px;overflow:hidden}.bt i{display:block;height:100%;background:var(--ac)}.bl b{text-align:right;font-weight:500}
+.steps{margin:8px 0 0;padding-left:20px;line-height:1.6}.steps li{margin:4px 0}
+@media(max-width:900px){.krow{grid-template-columns:1fr}.kact{grid-column:1;grid-row:auto;justify-content:flex-start}.bigrow .v{font-size:20px}}
 </style>
 </head><body>
-<div id="gate"><div class="card"><div class="brand" style="justify-content:center"><i>▶</i> AutoViral Studio</div><p class="sub" id="gmsg">Đăng nhập bằng tài khoản chủ dự án để tiếp tục.</p><button class="btn pri" onclick="signIn()">Đăng nhập với Google / Sign in</button></div></div>
+<div id="gate"><main class="lcard"><div class="brand" style="justify-content:center;padding-bottom:6px"><i>▶</i> AutoViral Studio</div><h1>Đăng nhập quản trị</h1>
+<p class="sub">Chỉ tài khoản chủ dự án được phép. Phiên tự hết hạn sau 12 giờ.</p>
+<div id="gnote" class="gnote hide" role="alert"></div>
+<button class="gbtn" onclick="signIn()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Đăng nhập với Google</button>
+<button class="btn hide" id="btn-other" style="margin-top:8px;width:100%;justify-content:center">Dùng tài khoản khác</button>
+<p class="sub" style="margin-top:18px"><a href="https://aistepguide.com">← Về website</a></p></main></div>
 <div class="app">
 <aside class="side"><div class="brand"><i>▶</i> AutoViral Studio</div>
 <nav class="nav" id="nav" aria-label="Main"></nav>
@@ -165,13 +188,14 @@ details.adv{border-top:1px solid var(--line);padding-top:8px}details.adv summary
 </div></div>
 <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
 <dialog id="dlg"></dialog>
+<meta name="robots" content="noindex,nofollow">
 
 <script>window.__fb=null;</script><script>/* storage shim: falls back to memory when localStorage is blocked (data:/private mode) */
 try{localStorage.getItem('x')}catch(e){var _m={};try{Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:function(k){return k in _m?_m[k]:null},setItem:function(k,v){_m[k]=String(v)},removeItem:function(k){delete _m[k]}}})}catch(e2){}}
 /* i18n strings. Add a language by adding a key to STR; fallback order: current -> en -> vi -> key */
 window.STR={
 vi:{
-hi:'Hôm nay cần làm gì?',q_allok:'Mọi hạn mức đều trong ngưỡng an toàn',todo_n:'việc cần làm',todo_none:'Không có việc cần làm',ov_review:'Cần duyệt',ov_review_empty:'Không có video chờ duyệt. Pipeline sẽ đưa video mới vào đây khi render xong.',ov_today:'Đăng hôm nay',ov_today_empty:'Hôm nay chưa có video nào được lên lịch. Mở Lịch đăng để xếp video.',slot_done:'đã đăng',slot_next:'sắp tới',slot_missed:'trễ',al_ok:'Hạn mức và kênh đều ổn',al_err:'Lỗi',al_left:'còn',ov_active:'Kênh hoạt động',ov_inpipe:'Video trong pipeline',rv_check:'Kiểm tra & duyệt',col_empty:'Kéo video vào đây',ch_today:'Hôm nay đã đăng',ch_fix:'Cần kiểm tra kết nối',ch_connect:'Chưa kết nối (xem docs)',app:'AutoViral Studio',signin:'Đăng nhập với Google',signin_msg:'Đăng nhập bằng tài khoản chủ dự án để tiếp tục.',signout:'Đăng xuất',noaccess:'Tài khoản không có quyền truy cập.',
+hi:'Hôm nay cần làm gì?',nav_content:'Nội dung',nav_keys:'Kết nối & khoá',nav_users:'Người dùng & quyền',q_allok:'Mọi hạn mức đều trong ngưỡng an toàn',todo_n:'việc cần làm',todo_none:'Không có việc cần làm',ov_review:'Cần duyệt',ov_review_empty:'Không có video chờ duyệt. Pipeline sẽ đưa video mới vào đây khi render xong.',ov_today:'Đăng hôm nay',ov_today_empty:'Hôm nay chưa có video nào được lên lịch. Mở Lịch đăng để xếp video.',slot_done:'đã đăng',slot_next:'sắp tới',slot_missed:'trễ',al_ok:'Hạn mức và kênh đều ổn',al_err:'Lỗi',al_left:'còn',ov_active:'Kênh hoạt động',ov_inpipe:'Video trong pipeline',rv_check:'Kiểm tra & duyệt',col_empty:'Kéo video vào đây',ch_today:'Hôm nay đã đăng',ch_fix:'Cần kiểm tra kết nối',ch_connect:'Chưa kết nối (xem docs)',app:'AutoViral Studio',signin:'Đăng nhập với Google',signin_msg:'Đăng nhập bằng tài khoản chủ dự án để tiếp tục.',signout:'Đăng xuất',noaccess:'Tài khoản không có quyền truy cập.',
 nav_overview:'Hôm nay',nav_channels:'Kênh',nav_pipeline:'Pipeline',nav_calendar:'Lịch đăng',nav_review:'Duyệt video',nav_quota:'Hạn mức miễn phí',nav_analytics:'Phân tích',nav_site:'Website / SEO',nav_settings:'Cài đặt',nav_more:'Thêm',
 refresh:'Làm mới',refreshed:'Đã làm mới',theme:'Giao diện',lang:'Ngôn ngữ',search_ph:'Lọc kênh, video…',
 mode_live:'Firestore',mode_demo:'Demo',demo_banner:'Đang hiển thị dữ liệu minh hoạ cho:',demo_note:'Thao tác trên dữ liệu minh hoạ chỉ lưu trong trình duyệt.',seed:'Nạp dữ liệu mẫu vào Firestore',seeded:'Đã nạp dữ liệu mẫu',
@@ -191,7 +215,7 @@ save:'Lưu',cancel:'Hủy',close:'Đóng',open:'Mở',edit:'Sửa',reschedule:'�
 log_seed:'Nạp dữ liệu mẫu',log_approve:'Duyệt & lên lịch',log_reject:'Từ chối',log_move:'Đổi giai đoạn',log_resched:'Đổi lịch',log_settings:'Cập nhật cài đặt'
 },
 en:{
-hi:'What needs doing today?',q_allok:'All quotas are within safe limits',todo_n:'to do',todo_none:'Nothing to do',ov_review:'Needs review',ov_review_empty:'No videos awaiting review. New renders will show up here.',ov_today:'Publishing today',ov_today_empty:'Nothing scheduled today. Open the Calendar to plan videos.',slot_done:'posted',slot_next:'upcoming',slot_missed:'late',al_ok:'Quotas and channels look fine',al_err:'Error',al_left:'left',ov_active:'Active channels',ov_inpipe:'Videos in pipeline',rv_check:'Check & approve',col_empty:'Drop a video here',ch_today:'Posted today',ch_fix:'Check the connection',ch_connect:'Not connected (see docs)',signin:'Sign in with Google',signin_msg:'Sign in with the project owner account to continue.',signout:'Sign out',noaccess:'This account has no access.',
+hi:'What needs doing today?',nav_content:'Content',nav_keys:'Connections & keys',nav_users:'Users & roles',q_allok:'All quotas are within safe limits',todo_n:'to do',todo_none:'Nothing to do',ov_review:'Needs review',ov_review_empty:'No videos awaiting review. New renders will show up here.',ov_today:'Publishing today',ov_today_empty:'Nothing scheduled today. Open the Calendar to plan videos.',slot_done:'posted',slot_next:'upcoming',slot_missed:'late',al_ok:'Quotas and channels look fine',al_err:'Error',al_left:'left',ov_active:'Active channels',ov_inpipe:'Videos in pipeline',rv_check:'Check & approve',col_empty:'Drop a video here',ch_today:'Posted today',ch_fix:'Check the connection',ch_connect:'Not connected (see docs)',signin:'Sign in with Google',signin_msg:'Sign in with the project owner account to continue.',signout:'Sign out',noaccess:'This account has no access.',
 nav_overview:'Today',nav_channels:'Channels',nav_pipeline:'Pipeline',nav_calendar:'Calendar',nav_review:'Review queue',nav_quota:'Free-tier meters',nav_analytics:'Analytics',nav_site:'Website / SEO',nav_settings:'Settings',nav_more:'More',
 refresh:'Refresh',refreshed:'Refreshed',theme:'Theme',lang:'Language',search_ph:'Filter channels, videos…',
 demo_banner:'Showing demo data for:',demo_note:'Actions on demo data stay in this browser only.',seed:'Seed sample data into Firestore',seeded:'Sample data seeded',
@@ -249,7 +273,17 @@ var stats={};channels.forEach(function(c,i){if(c.status==='pending')return;var b
 (function(){var h=new Date().getHours(),sl=[[Math.max(0,h-3),'published'],[Math.max(0,h-1),'scheduled'],[Math.min(23,h+2),'scheduled'],[Math.min(23,h+5),'scheduled']],pool=videos.filter(function(v){return v.platform==='youtube'&&(v.stage==='scheduled'||v.stage==='published')}),used={};
  sl.forEach(function(x,i){var v=pool.find(function(p){var k=p.channel+p.format;return !used[k]&&p.channel!=='yt-vi'||i>1&&!used[p.channel+p.format]});if(!v)return;used[v.channel+v.format]=1;v.scheduled_at=iso(0,x[0],0);v.stage=x[1];if(x[1]==='published')v.published_at=v.scheduled_at;v.format=v.format});
  var r=videos.filter(function(v){return v.stage==='review'});r.slice(0,2).forEach(function(v){v.disclosure={voice:true,synthetic:true,source:true,original:true}})})();
-window.DEMO={channels:channels,videos:videos,
+function an90(){var days=[],b=new Date();for(var i=89;i>=0;i--){var x=new Date(b);x.setDate(b.getDate()-i);days.push({d:x.toISOString().slice(0,10),visits:Math.round(120+i*-0.6+90+Math.sin(i/4)*40+(90-i)*3),yt_views:Math.round(400+Math.sin(i/3)*120+(90-i)*9),fb_reach:Math.round(150+Math.cos(i/5)*60+(90-i)*2)})}return days}
+function analytics(){return{updated_at:iso(0,6),days:an90(),visits_note:'demo',
+ top:[{title:'How to write better prompts',url:'/en/prompts/',views:812},{title:'Claude vs ChatGPT vs Gemini',url:'/en/chatgpt-vs-claude-vs-gemini/',views:640},{title:'Prompt caching explained',url:'/en/prompt-caching/',views:411},{title:'Cách viết prompt hiệu quả',url:'/vi/prompts/',views:366},{title:'AI agents explained',url:'/en/agents/',views:290}],
+ sources:[{name:'Google',n:1420},{name:'Direct',n:610},{name:'YouTube',n:480},{name:'Facebook',n:220},{name:'Reddit',n:90}],
+ countries:[{name:'US',n:1100},{name:'BR',n:520},{name:'VN',n:410},{name:'DE',n:260},{name:'FR',n:190}],
+ devices:[{name:'Mobile',n:1700},{name:'Desktop',n:900},{name:'Tablet',n:90}],
+ gsc:{clicks:318,impressions:12400,ctr:2.6,position:14.2,queries:[{q:'prompt caching',clicks:44,imp:900},{q:'claude vs chatgpt',clicks:31,imp:2100},{q:'what is rag',clicks:22,imp:1500}]}}}
+window.DEMO={admins:[{id:'owner@example.com',email:'owner@example.com',role:'owner',status:'active',last_seen:iso(0,8)},{id:'editor@example.com',email:'editor@example.com',role:'editor',status:'active',last_seen:iso(-1,17)},{id:'viewer@example.com',email:'viewer@example.com',role:'viewer',status:'invited'}],
+ conn:(function(){var c={};['pt-BR','en','de','fr','vi'].forEach(function(l,i){c['youtube-'+l]={status:i===4?'missing':'ok',created_at:iso(-40,9),expires_at:null,scopes:['youtube.upload','youtube.readonly'],checked_at:iso(-1,9)};c['facebook-'+l]={status:i===4?'missing':(i===2?'expiring':'ok'),created_at:iso(-20,9),expires_at:iso(i===2?9:50,9),scopes:['pages_manage_posts','pages_read_engagement'],checked_at:iso(-1,9)}});
+  c.elevenlabs={status:'ok',created_at:iso(-30,9),scopes:['text_to_speech'],checked_at:iso(-1,9)};c.gemini={status:'missing'};c.cloudflare={status:'missing'};c.github={status:'ok',created_at:iso(-60,9),scopes:['actions:write','contents:write'],checked_at:iso(-1,9)};c.firebase={status:'ok',created_at:iso(-70,9),checked_at:iso(0,7)};c.meta={status:'missing'};c.stitch={status:'ok',created_at:iso(-5,9)};return c})(),
+ analytics:analytics,channels:channels,videos:videos,
  activity:[{at:iso(0,7,56),msg:'Render xong 4 video tập 1 (pt-BR, en, de, fr)'},{at:iso(0,7,59),msg:'ElevenLabs: giọng Brian v3 OK (3.6k ký tự)'},{at:iso(-1,19,2),msg:'YouTube: đã đăng IA na Prática / Short'},{at:iso(-1,8,1),msg:'Facebook Page AI Step by Step: đăng Reel'}],
  meters:{elevenlabs:{used:3600,limit:10000},ytQuota:{used:3200,limit:10000},ytUploads:{used:2,limit:5},ghMinutes:{used:840,limit:2000},fsReads:{used:1200,limit:50000},fsWrites:{used:140,limit:20000},hosting:{used:1.8,limit:10},updated_at:iso(0,7)},
  stats:stats,
@@ -258,10 +292,28 @@ window.DEMO={channels:channels,videos:videos,
  settings:{cadence:{long:1,short:1},times:{long:'19:00',short:'08:00'},languages:['pt-BR','en','de','fr','vi'],voice:'elevenlabs',links:{site:'https://aistepguide.com',sitemap:'https://aistepguide.com/sitemap.xml',github:'https://github.com/braydanamilio-spec/autoviral',studio:'https://studio.youtube.com',elevenlabs:'https://elevenlabs.io/app/usage'}}};
 })();
 
+/* Browser-side encrypted vault: AES-GCM 256 key derived with PBKDF2-SHA256 (310k iterations) from the owner's passphrase.
+ * Only ciphertext + salt + iv are stored in Firestore (vault/*). The passphrase and plaintext never leave the browser
+ * and are never persisted (memory only for the session). Losing the passphrase = losing the secrets (no recovery). */
+(function(root){
+ var C=(root.crypto||{}).subtle?root.crypto:null,enc=new TextEncoder(),dec=new TextDecoder(),ITER=310000;
+ function b64(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+ function unb64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+ var V={
+  ok:function(){return !!C},
+  newSalt:function(){return b64(C.getRandomValues(new Uint8Array(16)))},
+  derive:async function(pass,saltB64){var km=await C.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+   return C.subtle.deriveKey({name:'PBKDF2',salt:unb64(saltB64),iterations:ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])},
+  encrypt:async function(key,text){var iv=C.getRandomValues(new Uint8Array(12)),ct=await C.subtle.encrypt({name:'AES-GCM',iv:iv},key,enc.encode(text));return{iv:b64(iv),ct:b64(ct)}},
+  decrypt:async function(key,iv,ct){var pt=await C.subtle.decrypt({name:'AES-GCM',iv:unb64(iv)},key,unb64(ct));return dec.decode(pt)}
+ };
+ root.Vault=V;if(typeof module!=='undefined')module.exports=V;
+})(typeof window!=='undefined'?window:globalThis);
+
 /* Data layer: bounded one-shot Firestore reads + localStorage cache + demo fallback. No realtime listeners. */
 (function(){
 var CACHE_KEY='av2cache',TTL=10*60*1000;
-var S=window.S={user:null,live:false,ch:[],vid:[],act:[],meters:null,stats:{},site:null,settings:null,demo:{},fetchedAt:0,fromCache:false};
+var S=window.S={role:'owner',admins:[],conn:{},analytics:null,user:null,live:false,ch:[],vid:[],act:[],meters:null,stats:{},site:null,settings:null,demo:{},fetchedAt:0,fromCache:false};
 var COLL=['channels','videos','activity','meters','stats','site','settings'];
 function today(){return new Date().toISOString().slice(0,10)}
 function cnt(kind,n){try{var k='av2'+kind+today();localStorage.setItem(k,String((+localStorage.getItem(k)||0)+n))}catch(e){}}
@@ -278,7 +330,10 @@ async function fetchLive(){
  s=await F.getDocs(F.query(F.collection(db,'stats'),F.limit(30)));out.stats={};s.docs.forEach(function(d){out.stats[d.id]=Object.assign({id:d.id},d.data())});
  var si=await F.getDoc(F.doc(db,'site','state'));out.site=si.exists()?si.data():null;
  var se=await F.getDoc(F.doc(db,'settings','main'));out.settings=se.exists()?se.data():null;
- cnt('r',out.channels.length+out.videos.length+out.activity.length+Object.keys(out.stats).length+3);
+ s=await F.getDocs(F.query(F.collection(db,'admins'),F.limit(50)));out.admins=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});
+ s=await F.getDocs(F.query(F.collection(db,'connections'),F.limit(60)));out.conn={};s.docs.forEach(function(d){out.conn[d.id]=d.data()});
+ var an=await F.getDoc(F.doc(db,'analytics','summary'));out.analytics=an.exists()?an.data():null;
+ cnt('r',out.channels.length+out.videos.length+out.activity.length+Object.keys(out.stats).length+out.admins.length+Object.keys(out.conn).length+4);
  return out}
 function apply(raw){
  var D=window.DEMO;S.demo={};
@@ -291,6 +346,11 @@ function apply(raw){
  S.stats=pick('stats',raw.stats,D.stats,!raw.stats||!Object.keys(raw.stats).length);
  S.site=pick('site',raw.site,D.site,!raw.site);
  S.settings=pick('settings',raw.settings,D.settings,!raw.settings);
+ S.admins=pick('admins',raw.admins,D.admins,!raw.admins||!raw.admins.length);
+ S.conn=pick('conn',raw.conn,D.conn,!raw.conn||!Object.keys(raw.conn).length);
+ S.analytics=pick('analytics',raw.analytics,D.analytics(),!raw.analytics);
+ var me=(S.user||'').toLowerCase(),a=S.admins.find(function(x){return (x.email||x.id||'').toLowerCase()===me});
+ S.role=!S.live||S.demo.admins?'owner':(a?a.role:'viewer');S.bootstrap=S.live&&S.demo.admins;
  var m=JSON.parse(localStorage.getItem('av2local')||'null');if(m&&S.demo.videos)applyLocal(m);
 }
 function normVideo(v){v=Object.assign({},v);v.format=v.format||((v.duration_s||v.dur||0)>180?'long':'short');v.duration_s=v.duration_s||v.dur||0;
@@ -305,13 +365,18 @@ window.loadAll=async function(force){
  apply(raw)};
 function invalidate(){try{localStorage.removeItem(CACHE_KEY)}catch(e){}}
 function nowIso(){return new Date().toISOString()}
-window.logAct=async function(msg){S.act.unshift({at:nowIso(),msg:msg});S.act=S.act.slice(0,30);
- if(S.live&&!S.demo.activity){var f=FB();try{await f.F.addDoc(f.F.collection(f.db,'activity'),{at:nowIso(),msg:msg});cnt('w',1)}catch(e){console.warn(e)}}}
-window.patchVideo=async function(v,patch){
+window.logAct=async function(msg,action,target){var o={at:nowIso(),msg:msg,by:S.user||'demo',action:action||'',target:target||''};S.act.unshift(o);S.act=S.act.slice(0,30);
+ if(S.live&&!S.demo.activity){var f=FB();try{await f.F.addDoc(f.F.collection(f.db,'activity'),o);cnt('w',1)}catch(e){console.warn(e)}}}
+window.can=function(l){return l==='write'?S.role!=='viewer':l==='admin'?S.role==='owner':true};
+function guard(l){if(!can(l)){var e=new Error(l==='admin'?'Chỉ owner mới có quyền này':'Bạn chỉ có quyền xem');e.code='role-denied';throw e}}
+window.fsSet=async function(c,id,o,merge){guard('admin');var f=FB();await f.F.setDoc(f.F.doc(f.db,c,id),o,{merge:!!merge});cnt('w',1);invalidate()};
+window.fsDel=async function(c,id){guard('admin');var f=FB();await f.F.deleteDoc(f.F.doc(f.db,c,id));cnt('w',1);invalidate()};
+window.fsList=async function(c,n,order){var f=FB(),F=f.F,q=order?F.query(F.collection(f.db,c),F.orderBy(order,'desc'),F.limit(n)):F.query(F.collection(f.db,c),F.limit(n));var s=await F.getDocs(q);cnt('r',s.size||1);return s.docs.map(function(d){return Object.assign({id:d.id},d.data())})};
+window.patchVideo=async function(v,patch){guard('write');
  Object.assign(v,patch);patch.updated_at=nowIso();v.updated_at=patch.updated_at;
  if(S.live&&!S.demo.videos){var f=FB();await f.F.setDoc(f.F.doc(f.db,'videos',v.id),patch,{merge:true});cnt('w',1);invalidate()}
  else saveLocal(v,patch)};
-window.saveSettings=async function(s){S.settings=s;if(S.live&&!S.demo.settings){var f=FB();await f.F.setDoc(f.F.doc(f.db,'settings','main'),s);cnt('w',1);invalidate()}else{try{localStorage.setItem('av2settings',JSON.stringify(s))}catch(e){}}};
+window.saveSettings=async function(s){guard('admin');S.settings=s;if(S.live&&!S.demo.settings){var f=FB();await f.F.setDoc(f.F.doc(f.db,'settings','main'),s);cnt('w',1);invalidate()}else{try{localStorage.setItem('av2settings',JSON.stringify(s))}catch(e){}}};
 window.seedAll=async function(){var f=FB(),F=f.F,D=window.DEMO,n=0;
  async function put(c,id,o){await F.setDoc(F.doc(f.db,c,id),o);n++}
  for(const c of D.channels){var o=Object.assign({},c);delete o.id;delete o.flag;await put('channels',c.id,o)}
@@ -386,7 +451,7 @@ function chanGrid(list){
  return '<div class="ch" style="margin-top:6px"><h3>'+(p==='youtube'?'YouTube':'Facebook')+' <span class="sub">'+l.length+'</span></h3></div><div class="chans">'+l.map(function(c){
  var td=S.vid.filter(function(v){return v.channel===c.id&&v.scheduled_at&&dayKey(v.scheduled_at)===tk&&v.stage!=='failed'}),dn=td.filter(function(v){return v.stage==='published'}).length,tg=(p==='youtube'?2:1),
  cls={active:'ok',error:'bad'}[c.status]||'warn';
- return '<a class="chc '+cls+'" href="'+esc(c.url||'#channels')+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="n"><span>'+(LANGS[c.lang]||'')+' '+esc(c.name)+'</span><span class="sp"></span><span class="pill '+({ok:'ok',bad:'bad',warn:'warn'}[cls])+'">'+t('ch_status_'+(c.status||'pending'))+'</span></div>'+
+ return '<a class="chc '+cls+'" href="#channels" data-chan="'+esc(c.id)+'" style="text-decoration:none;color:inherit"><div class="n"><span>'+(LANGS[c.lang]||'')+' '+esc(c.name)+'</span><span class="sp"></span><span class="pill '+({ok:'ok',bad:'bad',warn:'warn'}[cls])+'">'+t('ch_status_'+(c.status||'pending'))+'</span></div>'+
  '<div class="sub mono">'+esc(c.handle||'')+'</div>'+
  (c.status==='active'?'<div class="r"><span>'+t('ch_today')+'</span><b>'+dn+' / '+tg+'</b></div><div class="r"><span>'+t('ch_next')+'</span><b>'+fmtDT(c.next_post_at)+'</b></div>':'<div class="sub">'+(c.status==='error'?t('ch_fix'):t('ch_connect'))+'</div>')+'</a>'}).join('')+'</div>'}).join('')}
 function meterSet(compact){var m=S.meters||{};return meter(t('q_el'),m.elevenlabs)+meter(t('q_ytq'),m.ytQuota)+meter(t('q_ytu'),m.ytUploads)+(compact?'':meter(t('q_gh'),m.ghMinutes)+meter(t('q_fsr'),m.fsReads)+meter(t('q_fsw'),m.fsWrites)+meter(t('q_host'),m.hosting,'GB',function(n){return (+n).toFixed(1)}))}
@@ -450,15 +515,105 @@ R.settings=function(){var c=cfg(),cd=c.cadence||{long:1,short:1},tm=c.times||{},
  '<label>'+t('se_voice')+'<select class="sel" id="se-v"><option value="elevenlabs"'+(c.voice==='elevenlabs'?' selected':'')+'>ElevenLabs</option><option value="edge"'+(c.voice==='edge'?' selected':'')+'>Edge TTS (free)</option><option value="kokoro"'+(c.voice==='kokoro'?' selected':'')+'>Kokoro (free)</option></select></label>'+
  '<div><button class="btn pri" data-savesettings="1">'+t('se_save')+'</button></div></div></div>'+
  '<div class="card"><div class="form"><h3>'+t('se_links')+'</h3>'+[['site','Site'],['sitemap','Sitemap'],['github','GitHub'],['studio','YouTube Studio'],['elevenlabs','ElevenLabs']].map(function(k){return '<label>'+k[1]+'<input class="inp" id="lk-'+k[0]+'" value="'+esc(lk[k[0]]||'')+'"></label>'}).join('')+'<h3>'+t('se_shortcuts')+'</h3><div class="sub mono">'+t('se_sc')+'</div></div></div></div>'};
+window.UI={plat:plat,fmt:fmt,meter:meter,spark:spark,chName:chName,cFiltered:cFiltered,filterBar:filterBar,stPill:stPill,cfg:cfg};
 window.VIEW_META={overview:['overview',function(){return (S.vid.filter(function(v){return v.stage==='review'}).length)}]};
 window.setSel=function(id){SEL=id};window.getSel=function(){return SEL};window.setWeek=function(n){WEEK=n===0?0:WEEK+n};
 })();
 
+/* v3 views: Content (blog + news queue), Connections & keys (+vault), Users & roles (+audit), Analytics v2 */
 (function(){
-var $=function(i){return document.getElementById(i)},PAGES=['overview','channels','pipeline','calendar','review','quota','analytics','site','settings'],CUR='overview',P=new URLSearchParams(location.search);
+var U=window.UI,R=window.VIEWS,plat=U.plat,esc=window.esc,GH='https://github.com/braydanamilio-spec/autoviral',RAW='https://raw.githubusercontent.com/braydanamilio-spec/autoviral/main/';
+var TAB={content:'articles'},RANGE=28,NEWS=null,ART=null,VAULT={key:null,meta:null,items:null};
+window.INTEG=function(){return INTEG()};window.getTab=function(){return TAB};window.setTab=function(k,v){TAB[k]=v};window.setRange=function(n){RANGE=n};
+function ago(i){return window.fmtDT(i)}
+/* ================= Content ================= */
+var DEMO_NEWS={paused:false,counts:{needs_review:2,approved:1,published:3},artifacts:[
+ {key:'en.short',story:'copilot-model-rules',state:'needs_review',gates_ok:true,title:'GitHub closes Copilot model rules preview',publish_at:null},
+ {key:'vi.long',story:'copilot-model-rules',state:'needs_review',gates_ok:true,title:'GitHub đóng bản xem trước quy tắc mô hình Copilot',publish_at:null},
+ {key:'en.article',story:'sora-update',state:'approved',gates_ok:true,title:'What is new in the latest video model',publish_at:null},
+ {key:'de.short',story:'agents-sdk',state:'blocked',gates_ok:false,title:'Agents SDK 2.0',publish_at:null}],stories:[{id:'copilot-model-rules',priority:'breaking',title:'GitHub closes Copilot model rules preview'}]};
+function stateCls(s){return {needs_review:'warn',approved:'ac',scheduled:'ac',published:'ok',blocked:'bad',rejected:'bad',failed:'bad'}[s]||''}
+R.content=function(){var tab=TAB.content,tabs=[['articles','Bài viết'],['news','Tin tức'],['seo','Deploy & SEO']];
+ var h='<div class="seg" style="margin-bottom:12px">'+tabs.map(function(x){return '<button data-ctab="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+ if(tab==='articles')h+=articlesTab();else if(tab==='news')h+=newsTab();else h+=seoTab();return h};
+function articlesTab(){var a=ART||(S.site&&S.site.articles&&S.site.articles.length?{items:S.site.articles.map(function(x){var m=x.url.match(/\/(en|vi|pt-BR|de|fr)\//);return{title:x.title,lang:m?m[1]:'en',slug:x.url.replace(/\/$/,'').split('/').pop(),date:x.lastmod,url:x.url,desc:'',tags:''}}),demo:true}:null);
+ var q=(window.FILT.q||'').toLowerCase();
+ if(!a)return '<div class="empty">Nhấn "Tải danh sách" để lấy bài viết từ GitHub (public repo, không tốn Firestore).<p><button class="btn pri" data-loadart="1">Tải danh sách</button></p></div>';
+ var items=a.items.filter(function(x){return(!window.FILT.lang||x.lang===window.FILT.lang)&&(!q||(x.title||'').toLowerCase().indexOf(q)>=0)});
+ return '<div class="ch"><span class="sub">'+items.length+' bài · '+(a.demo?'dữ liệu mẫu':'từ GitHub')+'</span><div class="row"><button class="btn sm" data-loadart="1">Tải lại</button><a class="btn sm" target="_blank" rel="noopener" href="'+GH+'/tree/main/site/content">Thư mục nội dung ↗</a></div></div>'+
+ '<div class="card tscroll"><table><thead><tr><th>Tiêu đề</th><th>Ngôn ngữ</th><th>Trạng thái</th><th>Từ khoá</th><th>Ngày</th><th></th></tr></thead><tbody>'+items.map(function(x){return '<tr><td><b>'+esc(x.title||x.slug)+'</b><div class="sub mono" style="font-size:10.5px">'+esc(x.slug)+'</div></td><td class="mono">'+esc(x.lang)+'</td><td><span class="pill ok">đã đăng</span></td><td class="sub">'+esc(x.tags||'—')+'</td><td class="mono">'+esc(x.date||'')+'</td><td style="white-space:nowrap"><a class="btn sm" target="_blank" rel="noopener" href="https://aistepguide.com/'+x.lang+'/'+esc(x.slug)+'/">Xem</a> <a class="btn sm" target="_blank" rel="noopener" href="'+GH+'/edit/main/site/content/'+x.lang+'/articles/'+esc(x.slug)+'.md">Sửa ↗</a></td></tr>'}).join('')+'</tbody></table></div>'}
+function newsTab(){var n=NEWS||{d:DEMO_NEWS,demo:true},d=n.d,arts=(d.artifacts||[]).slice().sort(function(a,b){return (a.state==='needs_review'?0:1)-(b.state==='needs_review'?0:1)}),brk={};(d.stories||[]).forEach(function(s){if(s.priority==='breaking')brk[s.id]=1});
+ var need=arts.filter(function(a){return a.state==='needs_review'}).length;
+ return (d.paused?'<div class="alert warn" style="margin-bottom:10px"><b>⏸</b><span>Pipeline tin tức đang tạm dừng (paused).</span></div>':'')+
+ '<div class="ch"><span class="sub">'+(n.demo?'Dữ liệu mẫu — chưa đọc được pipeline/data/index.json trên GitHub. ':'Nguồn: raw GitHub · ')+'<b>'+need+'</b> chờ duyệt</span><div class="row"><button class="btn sm" data-loadnews="1">Tải lại</button><a class="btn pri sm" target="_blank" rel="noopener" href="'+GH+'/actions/workflows/news-approve.yml">Duyệt / từ chối (GitHub) ↗</a></div></div>'+
+ '<div class="card tscroll"><table><thead><tr><th>Mục</th><th>Trạng thái</th><th>Cổng chất lượng</th><th>Lịch đăng</th><th></th></tr></thead><tbody>'+(arts.length?arts.map(function(a){return '<tr><td><b>'+(brk[a.story]?'<span class="pill bad" style="margin-right:6px">breaking</span>':'')+esc(a.title||a.story)+'</b><div class="sub mono" style="font-size:10.5px">'+esc(a.story)+' · '+esc(a.key)+'</div></td><td><span class="pill '+stateCls(a.state)+'">'+esc(a.state)+'</span></td><td>'+(a.gates_ok?'<span class="pill ok">đạt</span>':'<span class="pill bad">lỗi</span>')+'</td><td class="mono">'+(a.publish_at?ago(a.publish_at):'—')+'</td><td><a class="btn sm" target="_blank" rel="noopener" href="'+GH+'/tree/main/pipeline/data/items/'+esc(a.story)+'">Bản nháp ↗</a></td></tr>'}).join(''):'<tr><td colspan="5"><div class="empty">Hàng đợi trống.</div></td></tr>')+'</tbody></table></div>'+
+ '<p class="sub">Duyệt/từ chối chạy workflow <span class="mono">news-approve</span> với tài khoản GitHub của owner: dashboard không giữ token. Chưa có tin nào trước khi owner duyệt.</p>'}
+function seoTab(){var s=S.site||{},lk=(U.cfg().links||{});return '<div class="grid g2"><div class="card"><h3>Deploy gần nhất</h3><div class="mono" style="font-size:18px">'+window.fmtDT(s.deploy_at)+'</div><div class="sub">'+esc(s.deploy_note||'')+'</div><div class="sub" style="margin-top:8px">URL trong sitemap: <b class="mono">'+(s.sitemap_count||(s.articles||[]).length)+'</b></div><div style="margin-top:10px"><button class="btn" data-sitemap="1">Tải sitemap trực tiếp</button></div></div><div class="card"><h3>Liên kết nhanh</h3><div class="row">'+[['Site',lk.site],['Sitemap',lk.sitemap],['GitHub',lk.github],['Search Console','https://search.google.com/search-console'],['Rich results','https://search.google.com/test/rich-results']].filter(function(x){return x[1]}).map(function(x){return '<a class="btn sm" target="_blank" rel="noopener" href="'+esc(x[1])+'">'+x[0]+' ↗</a>'}).join('')+'</div></div></div>'}
+window.loadArticles=async function(){var out=[];for(const lang of ['en','vi']){try{var r=await fetch('https://api.github.com/repos/braydanamilio-spec/autoviral/contents/site/content/'+lang+'/articles');if(!r.ok)throw 0;var files=(await r.json()).filter(function(f){return /\.md$/.test(f.name)});
+  var heads=await Promise.all(files.map(async function(f){try{var t=await (await fetch(RAW+'site/content/'+lang+'/articles/'+f.name)).text();var m=t.match(/^---\n([\s\S]*?)\n---/),fm={};if(m)m[1].split('\n').forEach(function(l){var i=l.indexOf(':');if(i>0)fm[l.slice(0,i).trim()]=l.slice(i+1).trim()});return{title:fm.title||f.name,lang:lang,slug:f.name.replace(/\.md$/,''),date:fm.date||'',desc:fm.description||'',tags:fm.tags||fm.keywords||fm.related||''}}catch(e){return{title:f.name,lang:lang,slug:f.name.replace(/\.md$/,''),date:'',tags:''}}}));out=out.concat(heads)}catch(e){}}
+ if(!out.length)throw new Error('Không đọc được GitHub (repo private hoặc quá giới hạn 60 yêu cầu/giờ)');ART={items:out.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')})}};
+window.loadNews=async function(){try{var r=await fetch(RAW+'pipeline/data/index.json',{cache:'no-store'});if(!r.ok)throw 0;NEWS={d:await r.json()}}catch(e){NEWS=null;throw new Error('Chưa đọc được pipeline/data/index.json (chưa push?) — đang hiện dữ liệu mẫu')}};
+/* ================= Connections & keys ================= */
+var G_V=[['Video & mạng xã hội',['yt','fb','meta']],['Giọng & AI',['elevenlabs','gemini','stitch']],['Hạ tầng',['cloudflare','github','firebase']]];
+function INTEG(){var L=['pt-BR','en','de','fr','vi'],n={'pt-BR':'IA na Prática',en:'AI Step by Step',de:'KI Schritt für Schritt',fr:"L'IA pas à pas",vi:'AI Từng Bước'},l=[];
+ L.forEach(function(x){l.push({id:'youtube-'+x,g:'yt',name:'YouTube · '+n[x],scopes:['youtube.upload','youtube.readonly'],create:'https://console.cloud.google.com/apis/credentials',steps:['Chạy zsh scripts/yt_tokens.sh trong Terminal của owner','Duyệt consent trong Chrome (chọn đúng kênh thương hiệu)','Refresh token lưu trong .env: YT_REFRESH_TOKEN_'+x.replace('-','_').toUpperCase()],health:'none'})});
+ L.forEach(function(x){l.push({id:'facebook-'+x,g:'fb',name:'Facebook Page · '+n[x],scopes:['pages_manage_posts','pages_read_engagement'],create:'https://developers.facebook.com/tools/explorer/',steps:['Mở Graph API Explorer với Meta app của dự án','Chọn Page → tạo Page access token dài hạn','Lưu FB_PAGE_ID_/FB_PAGE_TOKEN_'+x.replace('-','_').toUpperCase()+' vào .env (token Page dài hạn không hết hạn nếu app ở chế độ Live)'],health:'none'})});
+ l.push({id:'meta',g:'meta',name:'Meta app (Facebook Login for Business)',scopes:['pages_*'],create:'https://developers.facebook.com/apps/',steps:['Tạo app loại Business (cần owner xác nhận)','Thêm sản phẩm Facebook Login & Pages API','Chuyển app sang Live trước khi lấy token dài hạn'],health:'none'});
+ l.push({id:'elevenlabs',g:'elevenlabs',name:'ElevenLabs (TTS)',scopes:['text_to_speech','user_read'],create:'https://elevenlabs.io/app/settings/api-keys',steps:['Settings → API Keys → tạo key (chỉ cần quyền text_to_speech + user_read)','Lưu vào .env: ELEVENLABS_API_KEY và GitHub secret cùng tên'],health:'none'});
+ l.push({id:'gemini',g:'gemini',name:'LLM cho pipeline tin (Gemini free tier)',scopes:['generativelanguage'],create:'https://aistudio.google.com/apikey',steps:['Tạo key tại AI Studio (free tier)','GitHub → Settings → Secrets → Actions → GEMINI_API_KEY','Settings → Actions → Workflow permissions = Read and write'],health:'none'});
+ l.push({id:'stitch',g:'stitch',name:'Stitch (thiết kế UI)',scopes:['mcp'],create:'https://stitch.withgoogle.com',steps:['Kết nối qua MCP bằng tài khoản Google của owner','Không dùng API key'],health:'none'});
+ l.push({id:'cloudflare',g:'cloudflare',name:'Cloudflare (DNS, Web Analytics, Email)',scopes:['Zone:DNS:Edit','Account Analytics:Read'],create:'https://dash.cloudflare.com/profile/api-tokens',steps:['My Profile → API Tokens → Create Token (template: Read analytics + Edit DNS)','Giới hạn theo zone aistepguide.com','Lưu CLOUDFLARE_API_TOKEN vào GitHub secret / .env'],health:'none'});
+ l.push({id:'github',g:'github',name:'GitHub Actions (secrets)',scopes:['actions:write','contents:write'],create:GH+'/settings/secrets/actions',steps:['Repo → Settings → Secrets and variables → Actions','Thêm/xoay: ELEVENLABS_API_KEY, GEMINI_API_KEY, YT_*, FB_*','Workflow permissions = Read and write'],health:'github'});
+ l.push({id:'firebase',g:'firebase',name:'Firebase (Hosting + Firestore + Auth)',scopes:['firestore','auth','hosting'],create:'https://console.firebase.google.com/project/autoviral-studio-qk/settings/general',steps:['Authentication → Authorized domains phải có aistepguide.com','Firestore rules owner-only (firestore.rules)'],health:'firebase'});
+ return l}
+function connStatus(c){var m=S.conn[c.id]||{},st=m.status||'missing';if(st==='ok'&&m.expires_at){var d=(new Date(m.expires_at)-Date.now())/86400000;if(d<0)st='expired';else if(d<14)st='expiring'}return st}
+var STL={ok:['ok','sẵn sàng'],missing:['bad','thiếu'],expiring:['warn','sắp hết hạn'],expired:['bad','hết hạn']};
+R.keys=function(){var L=INTEG(),cnt={ok:0,missing:0,expiring:0,expired:0};L.forEach(function(c){cnt[connStatus(c)]++});
+ var bad=cnt.missing+cnt.expired,cls=bad?'bad':cnt.expiring?'warn':'ok';
+ var h='<div class="alert '+cls+'" style="margin-bottom:12px"><b>'+cnt.ok+'/'+L.length+'</b><span>sẵn sàng'+(cnt.missing?' · '+cnt.missing+' thiếu':'')+(cnt.expiring?' · '+cnt.expiring+' sắp hết hạn':'')+(cnt.expired?' · '+cnt.expired+' hết hạn':'')+'</span></div>';
+ h+=G_V.map(function(g){var rows=L.filter(function(c){return g[1].indexOf(c.g)>=0});return '<div class="card" style="margin-bottom:12px"><h3>'+g[0]+'<span class="sub">'+rows.length+'</span></h3>'+rows.map(function(c){var st=connStatus(c),m=S.conn[c.id]||{},s=STL[st];
+  return '<div class="krow"><div class="kmain"><span class="dot '+({ok:'ok',missing:'bad',expiring:'warn',expired:'bad'}[st])+'"></span><b>'+esc(c.name)+'</b><span class="pill '+s[0]+'">'+s[1]+'</span></div><div class="ksub sub">'+(c.scopes||[]).map(function(x){return '<span class="pill">'+esc(x)+'</span>'}).join(' ')+' '+(m.created_at?'tạo '+window.fmtD(m.created_at):'')+(m.expires_at?' · hết hạn '+window.fmtD(m.expires_at):'')+(m.checked_at?' · kiểm '+window.fmtDT(m.checked_at):'')+'</div><div class="kact"><button class="btn sm" data-health="'+c.id+'">Kiểm tra</button><a class="btn sm" target="_blank" rel="noopener" href="'+esc(c.create)+'">Tạo/xoay ↗</a><button class="btn sm" data-guide="'+c.id+'">Hướng dẫn</button>'+(can('admin')?'<button class="btn sm" data-editconn="'+c.id+'">Sửa</button>':'')+'</div></div>'}).join('')+'</div>'}).join('');
+ h+=vaultCard();return h};
+function vaultCard(){var unlocked=!!VAULT.key;
+ return '<div class="card"><h3>Kho khoá mã hoá (tuỳ chọn) <span class="pill '+(unlocked?'ok':'')+'">'+(unlocked?'đã mở':'đang khoá')+'</span></h3><div class="alert warn" style="margin-bottom:10px"><b>!</b><span>Mặc định chỉ lưu <b>metadata</b>; khoá thật nằm ở GitHub Secrets / .env / Cloudflare. Kho này mã hoá AES-GCM (PBKDF2 310k) ngay trên trình duyệt bằng passphrase của owner — mất passphrase là mất dữ liệu, không khôi phục được.</span></div>'+
+ (!can('admin')?'<div class="empty">Chỉ owner dùng kho khoá.</div>':(unlocked?'<div class="row" style="margin-bottom:8px"><button class="btn pri sm" data-vadd="1">+ Thêm khoá</button><button class="btn sm" data-vlock="1">Khoá lại</button></div>'+((VAULT.items||[]).length?'<table><tbody>'+VAULT.items.map(function(i){return '<tr><td><b>'+esc(i.label)+'</b><div class="sub">'+esc(i.provider||'')+' · '+window.fmtD(i.created_at)+'</div></td><td class="mono">••••••••••••</td><td style="text-align:right"><button class="btn sm" data-vcopy="'+esc(i.id)+'">Sao chép 30s</button> <button class="btn bad sm" data-vdel="'+esc(i.id)+'">Xoá</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Chưa có khoá nào.</div>'):'<div class="empty">'+(window.Vault&&Vault.ok()?'<button class="btn pri" data-vunlock="1">Mở khoá bằng passphrase</button>':'Trình duyệt không hỗ trợ WebCrypto (cần HTTPS).')+'</div>'))+'</div>'}
+window.vaultState=function(){return VAULT};
+/* ================= Users & roles ================= */
+R.users=function(){var me=(S.user||'').toLowerCase(),own=can('admin'),role={owner:'ac',editor:'ok',viewer:''};
+ var h='<div class="alert warn" style="margin-bottom:12px"><b>!</b><span>Rules Firestore là chốt chặn: email phải có trong <span class="mono">firestore.rules</span> thì mới đọc/ghi được. Vai trò ở đây điều khiển giao diện; muốn bắt buộc phía server hãy deploy rules ở mục bên dưới.</span></div>';
+ h+='<div class="card focus"><div class="ch"><h3>Quản trị viên <span class="pill">'+S.admins.length+'</span></h3>'+(own?'<div class="row"><input class="inp" id="inv-email" type="email" placeholder="email@example.com" style="width:200px" aria-label="Email"><select class="sel" id="inv-role"><option value="editor">editor</option><option value="viewer">viewer</option><option value="owner">owner</option></select><button class="btn pri" data-invite="1">Mời</button></div>':'<span class="sub">Chỉ owner mời/thu hồi</span>')+'</div>'+
+ '<div class="tscroll"><table><thead><tr><th>Thành viên</th><th>Vai trò</th><th>Trạng thái</th><th>Hoạt động cuối</th><th></th></tr></thead><tbody>'+S.admins.map(function(a){var em=a.email||a.id,self=em.toLowerCase()===me;return '<tr><td><span class="avatar">'+esc(em[0].toUpperCase())+'</span> '+esc(em)+(self?' <span class="sub">(bạn)</span>':'')+'</td><td>'+(own&&!self?'<select class="sel" data-setrole="'+esc(a.id)+'">'+['owner','editor','viewer'].map(function(r){return '<option'+(a.role===r?' selected':'')+'>'+r+'</option>'}).join('')+'</select>':'<span class="pill '+(role[a.role]||'')+'">'+esc(a.role)+'</span>')+'</td><td><span class="pill '+(a.status==='active'?'ok':'warn')+'">'+esc(a.status||'active')+'</span></td><td class="mono">'+(a.last_seen?window.fmtDT(a.last_seen):'—')+'</td><td style="text-align:right">'+(own&&!self?'<button class="btn bad sm" data-revoke="'+esc(a.id)+'">Thu hồi</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+ (S.bootstrap?'<p class="sub">Chưa có bản ghi <span class="mono">admins</span>: bạn đang được coi là owner. <button class="btn sm" data-bootstrap="1">Tạo bản ghi owner cho tôi</button></p>':'')+'</div>';
+ h+='<div class="grid g2" style="margin-top:12px"><div class="card"><div class="ch"><h3>Nhật ký hoạt động</h3><button class="btn sm" data-moreaudit="1">Tải 100 mục</button></div><div class="tscroll" style="max-height:360px"><table><thead><tr><th>Giờ</th><th>Ai</th><th>Hành động</th></tr></thead><tbody>'+S.act.map(function(a){return '<tr><td class="mono" style="white-space:nowrap">'+window.fmtDT(a.at)+'</td><td class="sub">'+esc(a.by||'pipeline')+'</td><td>'+esc(a.msg)+'</td></tr>'}).join('')+'</tbody></table></div></div>'+
+ '<div class="card"><h3>Rules (chốt chặn)</h3><p class="sub">Danh sách email cho <span class="mono">isOwner()</span> tạo từ các quản trị viên đang hoạt động. Dán vào <span class="mono">firestore.rules</span> (file riêng tư, gitignored) rồi <span class="mono">firebase deploy --only firestore:rules</span>. Không đưa email vào file công khai.</p><textarea class="inp mono" id="rules-out" rows="5" readonly>'+esc(rulesSnippet())+'</textarea><div class="dact" style="justify-content:flex-start;margin-top:8px"><button class="btn sm" data-copyrules="1">Sao chép</button></div></div></div>';return h};
+function rulesSnippet(){var l=S.admins.filter(function(a){return a.status!=='revoked'}).map(function(a){return '"'+(a.email||a.id)+'"'});return 'request.auth.token.email in ['+l.join(', ')+']'}
+/* ================= Analytics v2 ================= */
+function chart(days,keys,w,h){w=w||760;h=h||190;var mx=1,i;keys.forEach(function(k){days.forEach(function(d){mx=Math.max(mx,+d[k.k]||0)})});var st=w/(days.length-1||1),out='';
+ [0,.5,1].forEach(function(f){var y=h-8-(h-20)*f;out+='<line x1="0" x2="'+w+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)" stroke-dasharray="3 4"/><text x="2" y="'+(y-3)+'" fill="var(--mut)" font-size="9" font-family="monospace">'+window.fmtNum(Math.round(mx*f))+'</text>'});
+ keys.forEach(function(k){var pts=days.map(function(d,i){return (i*st).toFixed(1)+','+(h-8-(h-20)*(+d[k.k]||0)/mx).toFixed(1)});out+=(k.fill?'<polygon points="0,'+(h-8)+' '+pts.join(' ')+' '+w+','+(h-8)+'" fill="'+k.c+'" opacity=".12"/>':'')+'<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+k.c+'" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'});
+ return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="width:100%;height:210px" role="img" aria-label="Biểu đồ xu hướng">'+out+'</svg>'}
+function bars(list,total){var mx=Math.max.apply(0,list.map(function(x){return x.n}))||1;return list.map(function(x){return '<div class="bl"><span>'+esc(x.name)+'</span><span class="bt"><i style="width:'+Math.round(x.n/mx*100)+'%"></i></span><b class="mono">'+window.fmtNum(x.n)+'</b></div>'}).join('')}
+R.analytics=function(){var a=S.analytics||{},days=(a.days||[]).slice(-RANGE),sum=function(k){return days.reduce(function(s,d){return s+(+d[k]||0)},0)},prev=(a.days||[]).slice(-RANGE*2,-RANGE),psum=function(k){return prev.reduce(function(s,d){return s+(+d[k]||0)},0)},
+ delta=function(k){var p=psum(k),c=sum(k);if(!p)return '';var x=Math.round((c-p)/p*100);return '<span class="'+(x>=0?'up':'dn')+'">'+(x>=0?'▲':'▼')+' '+Math.abs(x)+'%</span>'},
+ chans=U.cFiltered().filter(function(c){return S.stats[c.id]}),subs=chans.reduce(function(s,c){return s+(+S.stats[c.id].subs||0)},0),yt=a.gsc||{};
+ var seg='<div class="seg">'+[7,28,90].map(function(n){return '<button data-range="'+n+'" class="'+(RANGE===n?'on':'')+'">'+n+' ngày</button>'}).join('')+'</div>';
+ var h='<div class="card focus"><div class="ch"><h3>Xu hướng '+RANGE+' ngày'+(a.visits_note==='demo'||S.demo.analytics?' <span class="pill warn">dữ liệu mẫu</span>':'')+'</h3>'+seg+'</div>'+(days.length?'<div class="bigrow"><div><div class="l">Lượt truy cập site</div><div class="v mono">'+window.fmtNum(sum('visits'))+'</div><div class="d">'+delta('visits')+'</div></div><div><div class="l">Lượt xem YouTube</div><div class="v mono">'+window.fmtNum(sum('yt_views'))+'</div><div class="d">'+delta('yt_views')+'</div></div><div><div class="l">Người đăng ký</div><div class="v mono">'+window.fmtNum(subs)+'</div><div class="d sub">'+chans.length+' kênh</div></div></div>'+chart(days,[{k:'visits',c:'var(--ac)',fill:1},{k:'yt_views',c:'var(--warn)'},{k:'fb_reach',c:'var(--ok)'}])+'<div class="legend"><span><i style="background:var(--ac)"></i>Truy cập site</span><span><i style="background:var(--warn)"></i>Xem YouTube</span><span><i style="background:var(--ok)"></i>Facebook reach</span><span class="sub">cập nhật '+window.fmtDT(a.updated_at)+'</span></div>':'<div class="empty">Chưa có dữ liệu.</div>')+'</div>';
+ h+='<div class="grid g2" style="margin-top:12px"><div class="card"><h3>Top bài viết</h3>'+((a.top||[]).length?'<table><tbody>'+a.top.map(function(t,i){return '<tr><td class="mono sub">'+(i+1)+'</td><td>'+esc(t.title)+'<div class="sub mono" style="font-size:10.5px">'+esc(t.url)+'</div></td><td class="mono" style="text-align:right">'+window.fmtNum(t.views)+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">—</div>')+'</div>'+
+ '<div class="card"><h3>Nguồn · quốc gia · thiết bị</h3><div class="sub">Nguồn truy cập</div>'+bars(a.sources||[])+'<div class="sub" style="margin-top:8px">Quốc gia</div>'+bars(a.countries||[])+'<div class="sub" style="margin-top:8px">Thiết bị</div>'+bars(a.devices||[])+'</div></div>';
+ h+='<div class="grid g2" style="margin-top:12px"><div class="card"><h3>Kênh YouTube / Facebook</h3>'+(chans.length?'<table><thead><tr><th>Kênh</th><th>Xem 7d</th><th>Subs</th><th>Bài</th></tr></thead><tbody>'+chans.slice().sort(function(x,y){return S.stats[y.id].views7d-S.stats[x.id].views7d}).map(function(c){var s=S.stats[c.id];return '<tr><td>'+plat(c.platform)+' '+esc(c.name)+'</td><td class="mono">'+window.fmtNum(s.views7d)+'</td><td class="mono">'+window.fmtNum(s.subs)+'</td><td class="mono">'+(s.posts||0)+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">—</div>')+'</div>'+
+ '<div class="card"><div class="ch"><h3>Search Console</h3><label class="btn sm" style="cursor:pointer">Nhập CSV<input type="file" accept=".csv" id="gsc-file" hidden></label></div>'+(yt.clicks!=null?'<div class="bigrow"><div><div class="l">Clicks</div><div class="v mono">'+window.fmtNum(yt.clicks)+'</div></div><div><div class="l">Hiển thị</div><div class="v mono">'+window.fmtNum(yt.impressions)+'</div></div><div><div class="l">CTR</div><div class="v mono">'+yt.ctr+'%</div></div></div><table><tbody>'+(yt.queries||[]).map(function(q){return '<tr><td>'+esc(q.q)+'</td><td class="mono">'+q.clicks+'</td><td class="mono sub">'+q.imp+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">Chưa có dữ liệu Search Console.</div>')+'<p class="sub">Search Console → Hiệu suất → Xuất → CSV (tệp Truy vấn). Hoặc dùng API khi có token.</p></div></div>';
+ h+='<details class="more" '+(S.demo.analytics?'open':'')+'><summary>Bật Cloudflare Web Analytics (miễn phí, không cookie)</summary><ol class="steps"><li>Cloudflare → Analytics &amp; Logs → <b>Web Analytics</b> → Add a site → <span class="mono">aistepguide.com</span> (bật <i>Automatic setup</i> nếu site đi qua proxy Cloudflare, hoặc dán snippet beacon vào template).</li><li>Tạo API token (My Profile → API Tokens) với quyền <b>Account Analytics: Read</b>; lưu <span class="mono">CLOUDFLARE_API_TOKEN</span> ở GitHub Secrets.</li><li>Workflow hằng ngày gọi GraphQL <span class="mono">rumPageloadEventsAdaptiveGroups</span> rồi ghi 1 tài liệu <span class="mono">analytics/summary</span> vào Firestore (xem docs/ADMIN.md). Dashboard chỉ đọc 1 doc/ngày, không polling.</li><li>YouTube Analytics &amp; Facebook Insights dùng token kênh sẵn có, ghi vào <span class="mono">stats/*</span> và <span class="mono">analytics/summary</span>.</li></ol></details>';
+ return h};
+window.parseGscCsv=function(t){var rows=t.replace(/\r/g,'').split('\n').filter(Boolean),hd=rows.shift().split(',').map(function(x){return x.trim().toLowerCase()}),qi=hd.findIndex(function(x){return /quer|truy/.test(x)}),ci=hd.findIndex(function(x){return /click|nhấp/.test(x)}),ii=hd.findIndex(function(x){return /impr|hiển/.test(x)});if(qi<0||ci<0||ii<0)throw new Error('CSV cần cột Query/Clicks/Impressions');
+ var qs=rows.map(function(r){var c=r.match(/("([^"]*)"|[^,]+)/g)||[];c=c.map(function(x){return x.replace(/^"|"$/g,'')});return{q:c[qi],clicks:+c[ci]||0,imp:+c[ii]||0}}).filter(function(x){return x.q}).sort(function(a,b){return b.clicks-a.clicks});
+ var cl=qs.reduce(function(s,x){return s+x.clicks},0),im=qs.reduce(function(s,x){return s+x.imp},0);return{clicks:cl,impressions:im,ctr:im?+(cl/im*100).toFixed(1):0,queries:qs.slice(0,15)}};
+})();
+
+(function(){
+var $=function(i){return document.getElementById(i)},PAGES=['overview','review','calendar','pipeline','channels','content','analytics','quota','keys','users','settings'],CUR='overview',P=new URLSearchParams(location.search);
 function toast(m){var e=document.createElement('div');e.className='toast';e.textContent=m;e.setAttribute('role','status');document.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
 function buildNav(){var rv=S.vid.filter(function(v){return v.stage==='review'}).length;
- $('nav').innerHTML=PAGES.map(function(p,i){return (p==='analytics'?'<div class="sep"></div>':'')+'<a href="#'+p+'" data-p="'+p+'" class="'+(p===CUR?'on':'')+'" title="g'+(i+1)+'">'+ic(p)+'<span>'+t('nav_'+p)+'</span>'+(p==='review'&&rv?'<span class="cnt hot">'+rv+'</span>':'')+'</a>'}).join('');
+ $('nav').innerHTML=PAGES.map(function(p,i){return ((p==='channels'||p==='quota')?'<div class="sep"></div>':'')+'<a href="#'+p+'" data-p="'+p+'" class="'+(p===CUR?'on':'')+'" title="g'+(i+1)+'">'+ic(p)+'<span>'+t('nav_'+p)+'</span>'+(p==='review'&&rv?'<span class="cnt hot">'+rv+'</span>':'')+'</a>'}).join('');
  var tab=['overview','pipeline','calendar','review'];$('tabbar').innerHTML=tab.map(function(p){return '<a href="#'+p+'" data-p="'+p+'" class="'+(p===CUR?'on':'')+'">'+ic(p)+t('nav_'+p)+'</a>'}).join('')+'<a id="tab-more" role="button" tabindex="0">'+ic('more')+t('nav_more')+'</a>'}
 function banner(){var d=Object.keys(S.demo).filter(function(k){return S.demo[k]}),b=$('banner');
  if(!d.length){b.classList.add('hide');return}
@@ -468,7 +623,7 @@ function render(){buildNav();banner();
  var c=el.querySelector('script[type="x/cov"]');if(c){var cv=$('calcov');if(cv)cv.textContent=t('cal_coverage')+': '+c.dataset.f+'/'+c.dataset.t+' '+t('cal_fill')}
  $('mode').textContent=(S.live?t('mode_live')+' · '+(S.user||''):t('mode_demo'));
  $('age').textContent=S.live?(S.fromCache?t('cache_age')+' · ':'')+t('reads_today')+': '+counter('r'):''}
-function go(p){if(PAGES.indexOf(p)<0)p='overview';CUR=p;document.querySelector('.side').classList.remove('open');if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);render();window.scrollTo(0,0)}
+function go(p){if(p==='site')p='content';if(PAGES.indexOf(p)<0)p='overview';CUR=p;document.querySelector('.side').classList.remove('open');if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);render();window.scrollTo(0,0)}
 async function refresh(force){var b=$('refbtn');b.disabled=true;try{await loadAll(force);render();if(force)toast(t('refreshed'))}catch(e){console.warn(e);toast(String(e.code||e.message||e))}b.disabled=false}
 async function boot(){
  document.documentElement.lang=LANG;
@@ -478,13 +633,21 @@ async function boot(){
  if(P.get('demo')||!window.__fb){S.live=false;await loadAll();if(ls&&S.demo.settings)S.settings=ls;go((location.hash||'#overview').slice(1));return}
  var f=__fb;$('gate').style.display='grid';
  f.Au.onAuthStateChanged(f.auth,async function(u){
-  if(!u){S.live=false;S.user=null;$('outbtn').classList.add('hide');$('gate').style.display='grid';$('gmsg').textContent=t('signin_msg');return}
-  if(!u.emailVerified){$('gmsg').textContent=t('noaccess');f.Au.signOut(f.auth);return}
-  S.user=u.email;S.live=true;$('gate').style.display='none';$('outbtn').classList.remove('hide');
-  try{await loadAll()}catch(e){console.warn(e);if(e.code==='permission-denied'){S.live=false;$('gate').style.display='grid';$('gmsg').textContent=t('noaccess')+' ('+u.email+')';f.Au.signOut(f.auth);return}S.live=false;await loadAll()}
+  if(!u){S.live=false;S.user=null;$('outbtn').classList.add('hide');$('gate').style.display='grid';showNote();return}
+  if(!u.emailVerified){lockOut('err','Email chưa được xác minh.',1);return}
+  if(sessionExpired()){try{localStorage.removeItem('av2login')}catch(e){}lockOut('info','Phiên đã hết hạn (12 giờ). Vui lòng đăng nhập lại.',0);return}
+  S.user=u.email;S.live=true;NOTE=null;showNote();$('gate').style.display='none';$('outbtn').classList.remove('hide');
+  try{await loadAll()}catch(e){console.warn(e);if(e.code==='permission-denied'){S.live=false;lockOut('err','Tài khoản '+u.email+' không có quyền quản trị. Chỉ tài khoản chủ dự án (theo Firestore rules) được phép.',1);return}S.live=false;await loadAll()}
+  touchSeen();
   if(ls&&S.demo.settings)S.settings=ls;
   go((location.hash||'#overview').slice(1))})}
-window.signIn=async function(){var f=__fb;try{await f.Au.signInWithPopup(f.auth,new f.Au.GoogleAuthProvider())}catch(e){$('gmsg').textContent=e.code}};
+var NOTE=null,SESSION=12*3600*1000;
+function showNote(){var n=$('gnote');if(!NOTE){n.className='gnote hide';return}n.className='gnote '+NOTE[0];n.textContent=NOTE[1];$('btn-other').classList.toggle('hide',!NOTE[2])}
+function lockOut(kind,text,other){NOTE=[kind,text,other];showNote();$('gate').style.display='grid';if(window.__fb)__fb.Au.signOut(__fb.auth)}
+window.signIn=async function(other){var f=__fb,p=new f.Au.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{NOTE=null;showNote();await f.Au.signInWithPopup(f.auth,p);try{localStorage.setItem('av2login',String(Date.now()))}catch(e){}}catch(e){NOTE=['err','Đăng nhập lỗi: '+(e.code||e.message),0];showNote()}};
+window.signOutUser=function(){NOTE=['neutral','Đã đăng xuất.',0];try{localStorage.removeItem('av2login')}catch(e){}__fb.Au.signOut(__fb.auth)};
+function sessionExpired(){try{var t=+localStorage.getItem('av2login')||0;if(!t){localStorage.setItem('av2login',String(Date.now()));return false}return Date.now()-t>SESSION}catch(e){return false}}
+setInterval(function(){if(S.live&&sessionExpired()){try{localStorage.removeItem('av2login')}catch(e){}lockOut('info','Phiên đã hết hạn (12 giờ). Vui lòng đăng nhập lại.',0)}},300000);
 /* ---------- events ---------- */
 document.addEventListener('click',async function(e){var a=e.target.closest('[data-p]');
  if(a&&a.getAttribute('href')){e.preventDefault();go(a.dataset.p);return}
@@ -493,9 +656,28 @@ document.addEventListener('click',async function(e){var a=e.target.closest('[dat
  if(T('#refbtn')){refresh(true);return}
  if(T('#themebtn')){toggleTheme();return}
  if(T('#langbtn')){setLang(LANG==='vi'?'en':'vi');$('langbtn').textContent=LANG.toUpperCase();render();return}
- if(T('#outbtn')){__fb.Au.signOut(__fb.auth);return}
+ if(T('#outbtn')){signOutUser();return}
  if(T('#seedbtn')){if(!confirm(t('seed')+'?'))return;try{await seedAll();await loadAll(true);render();toast(t('seeded'))}catch(x){toast(String(x.code||x))}return}
  var b;
+ if(b=T('[data-ctab]')){setTab('content',b.dataset.ctab);if(b.dataset.ctab==='news'&&!window.__newsTried){window.__newsTried=1;loadNews().catch(function(e){toast(e.message)}).then(render)}render();return}
+ if(T('[data-loadart]')){toast('Đang tải…');loadArticles().then(function(){toast('Đã tải');render()}).catch(function(e){toast(e.message)});return}
+ if(T('[data-loadnews]')){loadNews().then(function(){toast('Đã tải');render()}).catch(function(e){toast(e.message);render()});return}
+ if(b=T('[data-range]')){setRange(+b.dataset.range);render();return}
+ if(b=T('[data-chan]')){e.preventDefault();chanDialog(b.dataset.chan);return}
+ if(b=T('[data-health]')){health(b.dataset.health);return}
+ if(b=T('[data-guide]')){guide(b.dataset.guide);return}
+ if(b=T('[data-editconn]')){editConn(b.dataset.editconn);return}
+ if(T('[data-vunlock]')){vUnlock();return}
+ if(T('[data-vlock]')){vaultState().key=null;vaultState().items=null;render();return}
+ if(T('[data-vadd]')){vAdd();return}
+ if(b=T('[data-vcopy]')){vCopy(b.dataset.vcopy);return}
+ if(b=T('[data-vdel]')){vDel(b.dataset.vdel);return}
+ if(T('[data-invite]')){invite();return}
+ if(b=T('[data-revoke]')){revoke(b.dataset.revoke);return}
+ if(T('[data-bootstrap]')){bootstrap();return}
+ if(T('[data-moreaudit]')){moreAudit();return}
+ if(T('[data-copyrules]')){navigator.clipboard&&navigator.clipboard.writeText($('rules-out').value);toast('Đã sao chép');return}
+ if(T('#btn-other')){signIn(true);return}
  if(b=T('[data-wk]')){setWeek(+b.dataset.wk);render();return}
  if(b=T('[data-sel]')){setSel(b.dataset.sel);render();return}
  if(T('[data-golden]')){var at=$('rv-at'),v=S.vid.find(function(x){return x.id===getSel()}),d=new Date(at.value||Date.now()),tm=((S.settings.times||{})[v.format]||'19:00').split(':');d.setHours(+tm[0],+tm[1]);at.value=toLocalInput(d);return}
@@ -509,7 +691,9 @@ document.addEventListener('click',async function(e){var a=e.target.closest('[dat
  if(T('[data-sitemap]')){loadSitemap();return}
  if(T('[data-savesettings]')){saveSet();return}
 });
-document.addEventListener('change',function(e){var f=e.target.dataset.f;if(f){FILT[f]=e.target.value;render();return}
+document.addEventListener('change',function(e){if(e.target.dataset.setrole){setRole(e.target.dataset.setrole,e.target.value);return}
+ if(e.target.id==='gsc-file'){gscImport(e.target.files[0]);return}
+ var f=e.target.dataset.f;if(f){FILT[f]=e.target.value;render();return}
  if(e.target.dataset.d){var v=S.vid.find(function(x){return x.id===getSel()});var d=Object.assign({},v.disclosure);d[e.target.dataset.d]=e.target.checked;patchVideo(v,{disclosure:d}).catch(function(x){toast(String(x.code||x))})}});
 $('q').addEventListener('input',function(e){FILT.q=e.target.value;if(['pipeline','channels','calendar','analytics'].indexOf(CUR)>=0){var s=e.target.selectionStart;render()}});
 window.addEventListener('hashchange',function(){go(location.hash.slice(1))});
@@ -561,6 +745,42 @@ async function saveSet(){var langs=[].map.call(document.querySelectorAll('[data-
  try{await saveSettings(s);await logAct(t('log_settings'));toast(t('se_saved'))}catch(x){toast(String(x.code||x))}render()}
 async function loadSitemap(){try{var r=await fetch('/sitemap.xml',{cache:'no-store'});if(!r.ok)throw 0;var x=new DOMParser().parseFromString(await r.text(),'text/xml'),us=[].map.call(x.querySelectorAll('url'),function(u){var l=u.querySelector('loc'),m=u.querySelector('lastmod');return{url:l.textContent,lastmod:m?m.textContent:'',title:l.textContent.replace(/^https?:\/\/[^/]+/,'').replace(/\/$/,'').split('/').pop()||'home'}});
   us.sort(function(a,b){return (b.lastmod||'').localeCompare(a.lastmod||'')});S.site=Object.assign({},S.site,{sitemap_count:us.length,articles:us.slice(0,60)});toast(t('si_loaded')+' ('+us.length+')')}catch(e){toast(t('si_cors'))}render()}
+/* ---------- v3 actions ---------- */
+function touchSeen(){try{var me=(S.user||'').toLowerCase();if(S.live&&!S.demo.admins&&S.admins.some(function(x){return (x.email||x.id).toLowerCase()===me})){var f=__fb;f.F.setDoc(f.F.doc(f.db,'admins',me),{last_seen:new Date().toISOString()},{merge:true})}}catch(e){}}
+function say(x){toast(String(x&&x.message||x.code||x))}
+function chanDialog(id){var c=chanOf(id);if(!c)return;var vs=S.vid.filter(function(v){return v.channel===id}),last=vs.filter(function(v){return v.stage==='published'}).slice(0,3),nxt=vs.filter(function(v){return v.stage==='scheduled'&&v.scheduled_at}).sort(function(a,b){return new Date(a.scheduled_at)-new Date(b.scheduled_at)}).slice(0,5),cn=S.conn[(c.platform==='youtube'?'youtube-':'facebook-')+c.lang]||{},st=cn.status||'missing',sl={ok:'ok',missing:'bad',expiring:'warn',expired:'bad'}[st]||'warn';
+ dlg('<h3>'+UI.plat(c.platform)+' '+esc(c.name)+'</h3><div class="sub mono">'+esc(c.handle||'')+' · '+c.lang+'</div><div class="row" style="margin:10px 0"><span class="pill '+sl+'">token: '+st+'</span><span class="pill '+({active:'ok',error:'bad'}[c.status]||'warn')+'">'+t('ch_status_'+(c.status||'pending'))+'</span></div><div class="grid g2"><div><div class="sub">Video gần nhất</div>'+(last.length?last.map(function(v){return '<div style="padding:4px 0">'+esc(v.title)+' <span class="sub mono">'+fmtDT(v.published_at)+'</span></div>'}).join(''):'<div class="sub">—</div>')+'</div><div><div class="sub">Lịch sắp tới</div>'+(nxt.length?nxt.map(function(v){return '<div style="padding:4px 0"><span class="mono">'+fmtDT(v.scheduled_at)+'</span> '+esc(v.title)+'</div>'}).join(''):'<div class="sub">—</div>')+'</div></div><div class="dact"><a class="btn" target="_blank" rel="noopener" href="'+esc(c.url||'#')+'">Mở kênh ↗</a>'+(c.platform==='youtube'?'<a class="btn" target="_blank" rel="noopener" href="https://studio.youtube.com">Studio ↗</a>':'')+'<button class="btn pri" onclick="this.closest(\'dialog\').close()">'+t('close')+'</button></div>')}
+async function saveConn(id,patch){var cur=S.conn[id]||{};S.conn[id]=Object.assign({},cur,patch);if(S.live&&!S.demo.conn){await fsSet('connections',id,patch,true)}}
+async function health(id){var c=INTEG().find(function(x){return x.id===id}),ok=null,msg='';
+ try{if(c.health==='github'){var r=await fetch('https://api.github.com/repos/braydanamilio-spec/autoviral');ok=r.ok;msg=r.ok?'Repo truy cập được':'GitHub trả '+r.status}else if(c.health==='firebase'){ok=S.live;msg=S.live?'Đã đăng nhập, đọc Firestore được':'Đang ở chế độ demo'}else{msg='Kiểm tra khoá cần bí mật: chạy ở pipeline và ghi connections/'+id+'.checked_at (xem docs/ADMIN.md). Dashboard không gọi bằng khoá.'}}catch(e){ok=false;msg='Lỗi mạng: '+e.message}
+ toast(msg);if(ok!==null&&can('admin')){try{await saveConn(id,{checked_at:new Date().toISOString(),status:ok?'ok':'missing'});await logAct('Kiểm tra kết nối '+c.name+': '+(ok?'OK':'lỗi'),'health',id)}catch(e){say(e)}render()}}
+function guide(id){var c=INTEG().find(function(x){return x.id===id});dlg('<h3>'+esc(c.name)+'</h3><ol class="steps">'+c.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><p class="sub">Không dán khoá vào chat hoặc repo. Khoá thật chỉ nằm ở GitHub Secrets / .env / Cloudflare.</p><div class="dact"><a class="btn pri" target="_blank" rel="noopener" href="'+esc(c.create)+'">Mở trang tạo/xoay khoá ↗</a><button class="btn" onclick="this.closest(\'dialog\').close()">'+t('close')+'</button></div>')}
+function editConn(id){var m=S.conn[id]||{},c=INTEG().find(function(x){return x.id===id});dlg('<h3>'+esc(c.name)+'</h3><div class="form"><label>Trạng thái<select class="sel" id="ec-st">'+['ok','missing'].map(function(s){return '<option'+(m.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></label><div class="frow"><label>Ngày tạo<input class="inp" type="date" id="ec-c" value="'+(m.created_at||'').slice(0,10)+'"></label><label>Hết hạn<input class="inp" type="date" id="ec-e" value="'+(m.expires_at||'').slice(0,10)+'"></label></div><label>Phạm vi quyền (phân cách bằng dấu phẩy)<input class="inp" id="ec-s" value="'+esc((m.scopes||c.scopes||[]).join(', '))+'"></label><label>Ghi chú (không dán khoá!)<input class="inp" id="ec-n" value="'+esc(m.note||'')+'"></label></div><div class="dact"><button class="btn" onclick="this.closest(\'dialog\').close()">'+t('cancel')+'</button><button class="btn pri" id="ec-save">'+t('save')+'</button></div>');
+ $('dlg').onclick=async function(e){if(!e.target.closest('#ec-save'))return;var n=$('ec-n').value;if(/(sk-|AIza|gsk_|EAA|ya29\.|xox|ghp_)/.test(n)){toast('Ghi chú trông giống khoá — đã chặn');return}try{await saveConn(id,{status:$('ec-st').value,created_at:$('ec-c').value?new Date($('ec-c').value).toISOString():null,expires_at:$('ec-e').value?new Date($('ec-e').value).toISOString():null,scopes:$('ec-s').value.split(',').map(function(x){return x.trim()}).filter(Boolean),note:n});await logAct('Sửa metadata kết nối '+c.name,'conn',id)}catch(x){say(x)}$('dlg').close();render()}}
+/* vault */
+var MEM={};async function vStore(){if(S.live&&!S.demo.admins){return await fsList('vault',60)}return Object.keys(MEM).map(function(k){return Object.assign({id:k},MEM[k])})}
+async function vPut(id,o){if(S.live&&!S.demo.admins){await fsSet('vault',id,o)}else MEM[id]=o}
+async function vRm(id){if(S.live&&!S.demo.admins){await fsDel('vault',id)}else delete MEM[id]}
+function vUnlock(){dlg('<h3>Mở kho khoá</h3><div class="form"><label>Passphrase<input class="inp" type="password" id="vp1" autocomplete="off"></label><label id="vp2l" class="hide">Nhập lại (tạo kho mới)<input class="inp" type="password" id="vp2" autocomplete="off"></label></div><p class="sub">Passphrase chỉ nằm trong bộ nhớ trang này, không lưu ở đâu cả.</p><div class="dact"><button class="btn" onclick="this.closest(\'dialog\').close()">'+t('cancel')+'</button><button class="btn pri" id="vp-go">Mở</button></div>');
+ $('dlg').onclick=async function(e){if(!e.target.closest('#vp-go'))return;var p=$('vp1').value;if(p.length<8){toast('Passphrase tối thiểu 8 ký tự');return}
+  try{var items=await vStore(),meta=items.find(function(x){return x.id==='_meta'});
+   if(!meta){if($('vp2l').classList.contains('hide')){$('vp2l').classList.remove('hide');toast('Chưa có kho: nhập lại passphrase để tạo mới');return}
+    if($('vp2').value!==p){toast('Hai passphrase không khớp');return}var salt=Vault.newSalt(),key=await Vault.derive(p,salt),chk=await Vault.encrypt(key,'ok');meta={salt:salt,check:chk,created_at:new Date().toISOString()};await vPut('_meta',meta);items=[];await logAct('Tạo kho khoá mã hoá','vault','_meta')}
+   var key2=await Vault.derive(p,meta.salt);try{await Vault.decrypt(key2,meta.check.iv,meta.check.ct)}catch(x){toast('Sai passphrase');return}
+   var vs=vaultState();vs.key=key2;vs.meta=meta;vs.items=items.filter(function(x){return x.id!=='_meta'});$('dlg').close();render()}catch(x){say(x)}}}
+function vAdd(){dlg('<h3>Thêm khoá vào kho</h3><div class="form"><label>Nhãn<input class="inp" id="va-l" placeholder="vd: ElevenLabs API key"></label><label>Nhà cung cấp<input class="inp" id="va-p" placeholder="elevenlabs"></label><label>Giá trị (được mã hoá ngay, sau đó xoá khỏi ô)<input class="inp" type="password" id="va-v" autocomplete="off"></label></div><div class="dact"><button class="btn" onclick="this.closest(\'dialog\').close()">'+t('cancel')+'</button><button class="btn pri" id="va-go">Mã hoá & lưu</button></div>');
+ $('dlg').onclick=async function(e){if(!e.target.closest('#va-go'))return;var l=$('va-l').value.trim(),val=$('va-v').value;if(!l||!val){toast('Cần nhãn và giá trị');return}
+  try{var enc=await Vault.encrypt(vaultState().key,val);$('va-v').value='';var id='k'+Date.now().toString(36),o={label:l,provider:$('va-p').value.trim(),iv:enc.iv,ct:enc.ct,created_at:new Date().toISOString()};await vPut(id,o);vaultState().items.push(Object.assign({id:id},o));await logAct('Thêm khoá vào kho: '+l,'vault',id);$('dlg').close();render()}catch(x){say(x)}}}
+async function vCopy(id){try{var it=vaultState().items.find(function(x){return x.id===id}),pt=await Vault.decrypt(vaultState().key,it.iv,it.ct);await navigator.clipboard.writeText(pt);pt=null;toast('Đã sao chép — clipboard tự xoá sau 30 giây');setTimeout(function(){navigator.clipboard.writeText('').catch(function(){})},30000);logAct('Sao chép khoá: '+it.label,'vault-copy',id)}catch(x){say(x)}}
+async function vDel(id){var it=vaultState().items.find(function(x){return x.id===id});if(!confirm('Xoá khoá "'+it.label+'" khỏi kho? Không thể hoàn tác.'))return;try{await vRm(id);vaultState().items=vaultState().items.filter(function(x){return x.id!==id});await logAct('Xoá khoá khỏi kho: '+it.label,'vault-del',id)}catch(x){say(x)}render()}
+/* users */
+async function invite(){var em=$('inv-email').value.trim().toLowerCase(),role=$('inv-role').value;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast('Email không hợp lệ');return}
+ try{var o={email:em,role:role,status:'invited',invited_by:S.user||'demo',created_at:new Date().toISOString()};if(S.live&&!S.demo.admins)await fsSet('admins',em,o);S.admins=S.admins.filter(function(x){return (x.email||x.id)!==em}).concat([Object.assign({id:em},o)]);await logAct('Mời '+em+' ('+role+')','invite',em);toast('Đã mời. Nhớ thêm email vào Firestore rules (mục bên dưới).')}catch(x){say(x)}render()}
+async function setRole(id,role){try{if(S.live&&!S.demo.admins)await fsSet('admins',id,{role:role},true);var a=S.admins.find(function(x){return x.id===id});a.role=role;await logAct('Đổi vai trò '+id+' → '+role,'role',id)}catch(x){say(x)}render()}
+async function revoke(id){if(!confirm('Thu hồi quyền của '+id+'?'))return;try{if(S.live&&!S.demo.admins)await fsDel('admins',id);S.admins=S.admins.filter(function(x){return x.id!==id});await logAct('Thu hồi '+id,'revoke',id);toast('Đã thu hồi. Hãy gỡ email khỏi Firestore rules để chặn hẳn.')}catch(x){say(x)}render()}
+async function bootstrap(){var me=(S.user||'').toLowerCase();try{await fsSet('admins',me,{email:me,role:'owner',status:'active',created_at:new Date().toISOString()});S.bootstrap=false;S.demo.admins=false;S.admins=[{id:me,email:me,role:'owner',status:'active'}];toast('Đã tạo owner')}catch(x){say(x)}render()}
+async function moreAudit(){try{if(S.live){S.act=await fsList('activity',100,'at')}else toast('Đang ở chế độ demo');}catch(x){say(x)}render()}
+async function gscImport(f){if(!f)return;try{var g=parseGscCsv(await f.text());S.analytics=Object.assign({},S.analytics,{gsc:g,updated_at:new Date().toISOString()});if(S.live&&!S.demo.analytics)await fsSet('analytics','summary',{gsc:g,updated_at:S.analytics.updated_at},true);await logAct('Nhập CSV Search Console ('+g.queries.length+' truy vấn)','gsc','summary');toast('Đã nhập CSV')}catch(x){say(x)}render()}
 boot();
 })();
 

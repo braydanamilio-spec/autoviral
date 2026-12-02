@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       slug: { description: 'script slug, e.g. tokens', default: 'tokens' }
-      langs: { description: 'space-separated langs', default: 'pt-BR en de fr' }
+      langs: { description: 'space-separated langs', default: 'pt-BR en de fr vi' }
 permissions: { contents: read }
 concurrency: { group: render, cancel-in-progress: false }
 jobs:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil
-      - name: Render (languages one by one: ElevenLabs free plan allows 2 concurrent requests)
+      - name: "Render (languages one by one - ElevenLabs free plan allows 2 concurrent requests)"
         working-directory: render
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -22,11 +22,18 @@ jobs:
           EL_VOICE_EN: ${{ secrets.EL_VOICE_EN }}
           EL_VOICE_DE: ${{ secrets.EL_VOICE_DE }}
           EL_VOICE_FR: ${{ secrets.EL_VOICE_FR }}
+          EL_VOICE_VI: ${{ secrets.EL_VOICE_VI }}
           EL_VOICE_ES_MX: ${{ secrets.EL_VOICE_ES_MX }}
         run: |
           mkdir -p ../out
           for l in ${{ inputs.langs }}; do python3 render.py ${{ inputs.slug }}.$l.json ../out/${{ inputs.slug }}.$l.mp4; done
-      - uses: actions/cache@v4          # keep generated voice mp3s → no repeated ElevenLabs characters
-        with: { path: out/audio, key: audio-${{ inputs.slug }}-${{ github.run_id }}, restore-keys: audio-${{ inputs.slug }}- }
+      - uses: actions/cache@v4   # keep generated voice mp3s -> no repeated ElevenLabs characters
+        with:
+          path: out/audio
+          key: audio-${{ inputs.slug }}-${{ github.run_id }}
+          restore-keys: audio-${{ inputs.slug }}-
       - uses: actions/upload-artifact@v4
-        with: { name: videos-${{ inputs.slug }}, path: out/*.mp4, retention-days: 14 }
+        with:
+          name: videos-${{ inputs.slug }}
+          path: out/*.mp4
+          retention-days: 14

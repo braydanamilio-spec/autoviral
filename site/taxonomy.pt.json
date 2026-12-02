@@ -1,0 +1,208 @@
+{
+ "categories": {
+  "basics": {
+   "name": "Fundamentos de IA",
+   "d": "Como funcionam tokens, janela de contexto, cache de prompt e configurações."
+  },
+  "prompting": {
+   "name": "Prompts",
+   "d": "Prompts, prompts de sistema, precisão e como escolher entre prompt, RAG e ajuste fino."
+  },
+  "agents-tools": {
+   "name": "Agentes e ferramentas",
+   "d": "Agentes de IA, RAG, MCP e Claude Code."
+  },
+  "workflows": {
+   "name": "Fluxos de trabalho e segurança",
+   "d": "Fluxos grátis, automação, como escolher um assistente de IA e como usar IA com segurança."
+  }
+ },
+ "articles": {
+  "tokens": {
+   "tags": [
+    "tokens",
+    "custo",
+    "iniciantes"
+   ],
+   "flow": "Seu texto>O tokenizador divide>IDs de tokens>O modelo prevê o próximo token>Resposta",
+   "glance": "Regra prática=1 token tem cerca de 4 caracteres em inglês|Contagem=entrada e saída somadas|Cobrança=a maioria das APIs cobra por token",
+   "anchors": [
+    "o que são tokens",
+    "tokens",
+    "token",
+    "contador de tokens"
+   ]
+  },
+  "context": {
+   "tags": [
+    "janela de contexto",
+    "memória",
+    "tokens"
+   ],
+   "flow": "Regras do sistema>Histórico do chat>Arquivos e resultados de ferramentas>Sua pergunta>A resposta usa a mesma janela",
+   "glance": "Janela=máximo de tokens por requisição|Inclui=entrada e saída|Solução=resumir ou abrir um novo chat",
+   "anchors": [
+    "janela de contexto",
+    "janelas de contexto",
+    "tamanho do contexto",
+    "histórico da conversa",
+    "contexto"
+   ]
+  },
+  "caching": {
+   "tags": [
+    "prompt caching",
+    "custo",
+    "latência"
+   ],
+   "flow": "Prefixo estável>Gravação no cache>Próxima requisição, mesmo prefixo>Leitura do cache>Só a pergunta nova é processada",
+   "glance": "Condição=só vale para prefixo idêntico|Ordem=o estável primeiro, o que muda por último|Conferir=tokens lidos do cache no uso",
+   "anchors": [
+    "prompt caching",
+    "cache de prompt",
+    "cache",
+    "em cache",
+    "caching"
+   ]
+  },
+  "prompts": {
+   "tags": [
+    "prompts",
+    "engenharia de prompt",
+    "iniciantes"
+   ],
+   "flow": "Objetivo e público>Contexto>Formato>Exemplo>Revisar a resposta>Refinar",
+   "glance": "Seja específico=objetivo, público, formato|Mostre=um ou dois exemplos|Itere=feedback pontual, não só tente de novo",
+   "anchors": [
+    "escrever prompts",
+    "prompts melhores",
+    "melhores prompts",
+    "engenharia de prompt",
+    "prompts",
+    "prompt"
+   ]
+  },
+  "rag": {
+   "tags": [
+    "RAG",
+    "embeddings",
+    "documentos"
+   ],
+   "flow": "Documentos>Trechos>Embeddings>Índice>Pergunta>Trechos mais relevantes>Resposta com fontes",
+   "glance": "Ideia=consultar primeiro, responder depois|Ideal para=informações que mudam|Teste=20 perguntas com resposta conhecida",
+   "anchors": [
+    "RAG",
+    "geração aumentada por recuperação",
+    "recuperação de informações",
+    "busca semântica"
+   ]
+  },
+  "agents": {
+   "tags": [
+    "agentes de IA",
+    "ferramentas",
+    "automação"
+   ],
+   "flow": "Objetivo>O modelo decide>A ferramenta roda>O resultado volta>Repete ou termina",
+   "glance": "Agente=modelo + ferramentas + ciclo|Comece=com ferramentas restritas e só de leitura|Segurança=limites e aprovação humana",
+   "anchors": [
+    "agente de IA",
+    "agentes de IA",
+    "agentes",
+    "agente"
+   ]
+  },
+  "claude-code": {
+   "tags": [
+    "Claude Code",
+    "programação",
+    "terminal"
+   ],
+   "flow": "Abra o projeto>Rode /init para criar o CLAUDE.md>Peça em linguagem natural>Leia os pedidos de permissão>Rode os testes>Leia o diff",
+   "glance": "Instalação=siga a documentação oficial|Segurança=Git, permissões, revisar diffs|Contexto=/clear e /compact",
+   "anchors": [
+    "Claude Code",
+    "assistente de programação",
+    "assistente de código"
+   ]
+  },
+  "free-workflow": {
+   "tags": [
+    "ferramentas grátis",
+    "fluxo de trabalho",
+    "produtividade"
+   ],
+   "flow": "Planejar>Pesquisar>Rascunhar>Editar>Imagens>Publicar",
+   "glance": "Ideia=encadeie ferramentas grátis por etapa|Verifique=as fontes antes de publicar|Limites=planos grátis mudam, confira",
+   "anchors": [
+    "ferramentas de IA grátis",
+    "ferramentas de IA gratuitas",
+    "plano gratuito",
+    "planos gratuitos",
+    "planos grátis"
+   ]
+  },
+  "compare": {
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+   ],
+   "flow": "Liste suas tarefas>Escolha 3 tarefas reais>Rode lado a lado>Dê notas aos resultados>Confira privacidade e limites>Decida",
+   "glance": "Método=teste com as suas tarefas|Nota=precisão, clareza, esforço|Confira=configurações de privacidade e limites",
+   "anchors": [
+    "escolher um assistente",
+    "escolher uma IA",
+    "qual IA escolher",
+    "comparar assistentes"
+   ]
+  },
+  "hallucination": {
+   "tags": [
+    "alucinações",
+    "precisão",
+    "checagem de fatos"
+   ],
+   "flow": "Você pergunta>O modelo prevê um texto plausível>Confira as afirmações nas fontes>Adicione fontes ou ajuste o prompt",
+   "glance": "Causa=prevê texto plausível, não fatos verificados|Risco alto=números, citações, fatos recentes|Defesa=fontes e verificação",
+   "anchors": [
+    "alucinação",
+    "alucinações",
+    "alucinar",
+    "informações inventadas",
+    "inventar fatos"
+   ]
+  },
+  "mcp": {
+   "tags": [
+    "MCP",
+    "ferramentas",
+    "agentes"
+   ],
+   "flow": "App de IA (cliente)>Padrão MCP>Servidor>Ferramenta ou fonte de dados",
+   "glance": "MCP=padrão aberto para conectar apps de IA a ferramentas|Peças=cliente, servidor, tools, resources, prompts|Regra=privilégio mínimo, só servidores confiáveis",
+   "anchors": [
+    "MCP",
+    "Model Context Protocol",
+    "conectores",
+    "servidor MCP"
+   ]
+  },
+  "safety": {
+   "tags": [
+    "privacidade",
+    "segurança",
+    "prompt injection"
+   ],
+   "flow": "Classifique seus dados>Confira as configurações da ferramenta>Compartilhe só o necessário>Verifique a resposta>Só então aja",
+   "glance": "Nunca cole=senhas, chaves, dados privados|Confira=configurações de treinamento e histórico|Verifique=a resposta antes de agir",
+   "anchors": [
+    "usar IA com segurança",
+    "IA com segurança",
+    "privacidade",
+    "segurança",
+    "dados pessoais"
+   ]
+  }
+ }
+}

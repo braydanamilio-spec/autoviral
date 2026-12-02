@@ -5,7 +5,7 @@ Usage: python3 render.py tokens.en.json out.mp4 [--eleven]
        python3 render.py --still a.json outdir 0,3,9  (PNG stills only)
      (--eleven uses ElevenLabs mp3 in ../out/audio if present)
 """
-import json, math, os, re, subprocess, sys, tempfile
+import hashlib, json, math, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -564,8 +564,13 @@ def get_audio(i, sc, S, work):
     """Priority: ElevenLabs mp3 (out/audio/tokens.<lang>/NNN.mp3) > macOS say > None (silent, estimated timing)."""
     w = f"{work}/{i:03d}.wav"
     el = os.path.join(os.path.dirname(__file__), "..", "out", "audio", S.get("_name") or f"tokens.{S['lang']}", f"{i:03d}.mp3")
+    text = ((sc.get("tag") or TAGS.get(sc.get("tagv", sc["v"]), "")) + " " + sc["say"]).strip()
+    stamp = el[:-4] + ".txt"; h = hashlib.sha1(text.encode()).hexdigest()[:12]
+    if os.path.exists(el) and os.path.exists(stamp) and open(stamp).read().strip() != h:   # script text changed since this mp3 was made
+        os.replace(el, el[:-4] + ".stale.mp3")
     if not os.path.exists(el):
-        eleven(((sc.get("tag") or TAGS.get(sc.get("tagv", sc["v"]), "")) + " " + sc["say"]).strip(), S["lang"], el)
+        eleven(text, S["lang"], el)
+        if os.path.exists(el): open(stamp, "w").write(h)
     if os.path.exists(el):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", el, "-ar", "44100", "-ac", "1", w], check=True)
     else:
@@ -576,10 +581,19 @@ def get_audio(i, sc, S, work):
     return w if dur_of(w) > 0.2 else None
 
 # ---------- script loading + variety plan ----------
+def deep_merge(a, b):
+    if isinstance(a, dict) and isinstance(b, dict):
+        out = dict(a); out.update({k: deep_merge(a[k], v) if k in a else v for k, v in b.items()}); return out
+    return b
+
 def load_script(path, over=None):
     S = json.load(open(path)); name = os.path.basename(path)[:-5]; S["_name"] = name
+    if S.get("base"):   # translation file: reuse the base script's scenes/visuals, override only the fields present here (say, sub, caption, headline, visual texts...)
+        B = json.load(open(os.path.join(os.path.dirname(path), S["base"])))
+        scenes = [deep_merge(bs, S["scenes"][i] if i < len(S.get("scenes", [])) else {}) for i, bs in enumerate(B["scenes"])]
+        S = dict(B, **{k: v for k, v in S.items() if k not in ("scenes", "base")}); S["scenes"] = scenes; S["_name"] = name
     st = VAR.plan(S, name.split(".")[0]); st.update({k: v for k, v in (over or {}).items() if v}); S["_style"] = st
-    if st["hook"] in ("hookq", "shock") and S["scenes"] and S["scenes"][0]["v"] == "hook":
+    if st["hook"] in ("hookq", "shock") and S["scenes"] and S["scenes"][0]["v"] == "hook":   # (vis scenes pick their own hook visual)
         S["scenes"][0] = dict(S["scenes"][0], v=st["hook"], tagv="hook")
     return S
 
@@ -642,6 +656,10 @@ def cli_sheet(kind, out):
             apply_style(dict(theme=th, motion="smooth", format="9:16", music=None)); S = sample_script([])
             dd.text((6, r * chh + chh // 2), th, font=font(18, True, True), fill=(255, 255, 255))
             for c, typ in enumerate(cols): im.paste(_cell(S, pick(typ), cw, chh), (110 + c * cw, r * chh))
+    elif kind in ("kit", "kit16"):
+        items = [(k, pick(k)) for k in SAMPLES if k.startswith("vis_")]; land = kind == "kit16"; cols_n, cw, chh = (3, 480, 270) if land else (5, 288, 512)
+        rows_n = math.ceil(len(items) / cols_n); im = Image.new("RGB", (cw * cols_n, chh * rows_n)); apply_style(dict(theme="neon", motion="smooth", format="16:9" if land else "9:16", music=None)); S = sample_script([])
+        for i, (k, sc) in enumerate(items): im.paste(_cell(S, sc, cw, chh), ((i % cols_n) * cw, (i // cols_n) * chh))
     elif kind == "templates":
         items = [(k, v) for k, v in legacy.items()] + [(k, pick(k)) for k in SAMPLES]; cols_n = 8; cw, chh = 216, 384
         rows_n = math.ceil(len(items) / cols_n); im = Image.new("RGB", (cw * cols_n, chh * rows_n)); apply_style(dict(theme="neon", motion="smooth", format="9:16", music=None)); S = sample_script([])
@@ -652,6 +670,36 @@ def cli_sheet(kind, out):
         im = Image.new("RGB", (cw * cols_n, chh * rows_n)); apply_style(dict(theme="neon", motion="smooth", format="16:9", music=None)); S = sample_script([])
         for i, (k, sc) in enumerate(items): im.paste(_cell(S, sc, cw, chh), ((i % cols_n) * cw, (i // cols_n) * chh))
     apply_style(dict(theme="neon", motion="smooth", format="9:16", music=None)); os.makedirs(os.path.dirname(out) or ".", exist_ok=True); im.save(out); print(out, im.size)
+
+# ---------- visual-director lint ----------
+def est_dur(sc):  # same estimate the renderer uses when there is no audio
+    return max(2.6, len(sc["say"].split()) / 2.5) + 0.45
+
+def cli_direct(paths):
+    """Checklist for a script (warnings only): 35-45 scenes, 90-150 s, each scene 3-6 s, every scene has a `visual`, a concrete number/figure,
+    a different visual kind than the previous scene, hook <= 5 s, stamp/pattern-interrupt in scenes 1-3, mid question, recap, cliffhanger."""
+    bad = 0
+    for p in paths:
+        S = load_script(p); sc = S["scenes"]; w = []; durs = [est_dur(x) for x in sc]; total = sum(durs)
+        kinds = [(x.get("visual") or {}).get("kind", x["v"]) for x in sc]
+        if not 35 <= len(sc) <= 45: w.append(f"{len(sc)} scenes (target 35-45)")
+        if not 90 <= total <= 150: w.append(f"{total:.0f}s total (target 90-150)")
+        long_ = [i for i, x in enumerate(durs) if x > 6.3]; short = [i for i, x in enumerate(durs) if x < 3.0]
+        if long_: w.append(f"scenes >6 s: {long_}")
+        if short: w.append(f"scenes <3 s: {short}")
+        if durs[0] > 5.5: w.append(f"hook {durs[0]:.1f}s (>5 s)")
+        novis = [i for i, x in enumerate(sc) if x["v"] == "vis" and not x.get("visual")] + [i for i, x in enumerate(sc) if x["v"] != "vis"]
+        if novis: w.append(f"{len(novis)} scenes without `visual` (legacy types): {novis[:12]}")
+        rep_ = [i for i in range(1, len(kinds)) if kinds[i] == kinds[i - 1]]
+        if rep_: w.append(f"same visual kind twice in a row at scenes {rep_}")
+        nonum = [i for i, x in enumerate(sc) if not re.search(r"\d", json.dumps(x.get("visual", {})) + str(x.get("caption", "")) + x["say"])]
+        if len(nonum) > len(sc) * .5: w.append(f"{len(nonum)} scenes without any number/figure (aim for most)")
+        if not any(k in ("shock",) or (x.get("visual") or {}).get("kind") == "shock" for k, x in zip(kinds, sc[:4])): w.append("no pattern-interrupt (shock/stamp) in scenes 1-4")
+        if not any("?" in (x.get("caption", "") + x["say"]) for x in sc[len(sc) // 2 - 6: len(sc) // 2 + 6]): w.append("no mid-video question")
+        if not any(x.get("visual", {}).get("kind") == "steps" and "recap" in json.dumps(x).lower() for x in sc): w.append("no recap scene (steps with title RECAP)")
+        if kinds[-1] not in ("cta",) : w.append("last scene is not a cliffhanger/cta")
+        print(f"{os.path.basename(p)}: {len(sc)} scenes, {total:.0f}s, {len(set(kinds))} distinct visual kinds -> " + ("OK" if not w else "; ".join(w))); bad += bool(w)
+    return bad
 
 # ---------- transitions ----------
 def transition(prev, cur, k, kind):
@@ -670,6 +718,7 @@ def main():
     if a1 == "--check": return cli_check([x for x in sys.argv[2:] if x.endswith(".json")])
     if a1 == "--still": return cli_still(sys.argv[2], sys.argv[3], [int(x) for x in sys.argv[4].split(",")])
     if a1 == "--sheet": return cli_sheet(sys.argv[2], sys.argv[3])
+    if a1 == "--direct": return cli_direct([x for x in sys.argv[2:] if x.endswith(".json")])
     if a1 == "--plan":   # print the variety plan for scripts (no render)
         for p in sys.argv[2:]: S = load_script(p); print(os.path.basename(p), S["_style"])
         return

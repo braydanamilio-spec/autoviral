@@ -1,0 +1,211 @@
+{
+ "categories": {
+  "basics": {
+   "name": "KI-Grundlagen",
+   "d": "Wie Tokens, Kontextfenster, Caching und Einstellungen funktionieren."
+  },
+  "prompting": {
+   "name": "Prompting",
+   "d": "Prompts, System-Prompts, Genauigkeit und die Wahl zwischen Prompting, RAG und Feinabstimmung."
+  },
+  "agents-tools": {
+   "name": "KI-Agenten und Tools",
+   "d": "KI-Agenten, RAG, MCP und Claude Code."
+  },
+  "workflows": {
+   "name": "Workflows und Sicherheit",
+   "d": "Kostenlose Workflows, Automatisierung, die Wahl des Assistenten und sicherer Umgang mit KI."
+  }
+ },
+ "articles": {
+  "tokens": {
+   "tags": [
+    "Tokens",
+    "Kosten",
+    "Einsteiger"
+   ],
+   "flow": "Dein Text>Tokenizer zerlegt ihn>Token-IDs>Modell sagt nächstes Token voraus>Antwort",
+   "glance": "Faustregel=1 Token entspricht etwa 4 englischen Zeichen|Gezählt=Eingabe und Ausgabe zusammen|Abrechnung=die meisten APIs rechnen pro Token ab",
+   "anchors": [
+    "Token",
+    "Tokens",
+    "Tokenanzahl",
+    "Token-Zähler",
+    "Tokenizer"
+   ]
+  },
+  "context": {
+   "tags": [
+    "Kontextfenster",
+    "Gedächtnis",
+    "Tokens"
+   ],
+   "flow": "Systemregeln>Chatverlauf>Dateien und Tool-Ergebnisse>Deine Frage>Antwort nutzt dasselbe Fenster",
+   "glance": "Fenster=maximale Tokens pro Anfrage|Enthält=Eingabe und Ausgabe|Lösung=zusammenfassen oder neuen Chat starten",
+   "anchors": [
+    "Kontextfenster",
+    "Kontextfensters",
+    "Kontextfenstern",
+    "Kontextlänge",
+    "Chatverlauf"
+   ]
+  },
+  "caching": {
+   "tags": [
+    "Prompt Caching",
+    "Kosten",
+    "Latenz"
+   ],
+   "flow": "Stabiler Anfang>Cache schreiben>Nächste Anfrage, gleicher Anfang>Cache lesen>Nur die neue Frage wird verarbeitet",
+   "glance": "Treffer=nur bei identischem Anfang|Reihenfolge=Stabiles zuerst, Wechselndes zuletzt|Prüfen=gelesene Cache-Tokens in der Usage",
+   "anchors": [
+    "Prompt Caching",
+    "Prompt-Caching",
+    "Caching",
+    "Cache",
+    "gecacht"
+   ]
+  },
+  "prompts": {
+   "tags": [
+    "Prompts",
+    "Prompt Engineering",
+    "Einsteiger"
+   ],
+   "flow": "Ziel und Zielgruppe>Kontext>Format>Beispiel>Antwort prüfen>Nachschärfen",
+   "glance": "Konkret sein=Ziel, Zielgruppe, Format|Zeigen=ein oder zwei Beispiele|Iterieren=gezieltes Feedback statt nochmal versuchen",
+   "anchors": [
+    "Prompts",
+    "Prompt",
+    "bessere Prompts",
+    "Prompt Engineering",
+    "Prompts schreiben"
+   ]
+  },
+  "rag": {
+   "tags": [
+    "RAG",
+    "Embeddings",
+    "Dokumente"
+   ],
+   "flow": "Dokumente>Textabschnitte>Embeddings>Index>Frage>Top-Treffer>Antwort mit Quellen",
+   "glance": "Idee=erst nachschlagen, dann antworten|Ideal für=Fakten, die sich ändern|Prüfen=mit 20 bekannten Fragen testen",
+   "anchors": [
+    "RAG",
+    "Retrieval-Augmented Generation",
+    "Retrieval",
+    "Embeddings",
+    "Vektordatenbank"
+   ]
+  },
+  "agents": {
+   "tags": [
+    "KI-Agenten",
+    "Tools",
+    "Automatisierung"
+   ],
+   "flow": "Ziel>Modell entscheidet>Tool läuft>Ergebnis kommt zurück>Wiederholen oder fertig",
+   "glance": "Agent=Modell + Tools + Schleife|Start=enge, nur lesende Tools|Sicherheit=Limits und menschliche Freigabe",
+   "anchors": [
+    "KI-Agent",
+    "KI-Agenten",
+    "Agent",
+    "Agenten",
+    "KI-Agents"
+   ]
+  },
+  "claude-code": {
+   "tags": [
+    "Claude Code",
+    "Programmieren",
+    "Terminal"
+   ],
+   "flow": "Projekt öffnen>/init für CLAUDE.md ausführen>In normaler Sprache fragen>Rechteabfragen prüfen>Tests ausführen>Diff lesen",
+   "glance": "Installation=der offiziellen Doku folgen|Sicherheit=Git, Berechtigungen, Diffs prüfen|Kontext=/clear und /compact",
+   "anchors": [
+    "Claude Code",
+    "Coding-Assistent",
+    "Programmierassistent",
+    "Coding-Assistenten"
+   ]
+  },
+  "free-workflow": {
+   "tags": [
+    "Gratis-Tools",
+    "Workflow",
+    "Produktivität"
+   ],
+   "flow": "Planen>Recherchieren>Entwerfen>Überarbeiten>Visuals>Veröffentlichen",
+   "glance": "Idee=kostenlose Tools je Phase verketten|Prüfen=Quellen vor der Veröffentlichung|Limits=Gratis-Tarife ändern sich, prüf sie nach",
+   "anchors": [
+    "kostenlose KI-Tools",
+    "Gratis-Tarif",
+    "Gratis-Tarife",
+    "kostenlosen Tarif",
+    "KI-Tools kostenlos"
+   ]
+  },
+  "compare": {
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+   ],
+   "flow": "Aufgaben auflisten>3 echte Aufgaben wählen>Nebeneinander testen>Ergebnisse bewerten>Datenschutz und Limits prüfen>Entscheiden",
+   "glance": "Methode=eigene Aufgaben testen|Bewertung=Genauigkeit, Verständlichkeit, Aufwand|Prüfen=Datenschutzeinstellungen und Limits",
+   "anchors": [
+    "KI-Assistent",
+    "KI-Assistenten",
+    "Assistenten vergleichen",
+    "ChatGPT oder Claude"
+   ]
+  },
+  "hallucination": {
+   "tags": [
+    "Halluzinationen",
+    "Genauigkeit",
+    "Faktencheck"
+   ],
+   "flow": "Du fragst>Modell sagt plausiblen Text voraus>Aussagen mit Quellen abgleichen>Quellen ergänzen oder Prompt anpassen",
+   "glance": "Ursache=sagt plausiblen Text voraus, keine geprüften Fakten|Riskant=Zahlen, Quellenangaben, aktuelle Ereignisse|Abwehr=Quellen und Überprüfung",
+   "anchors": [
+    "Halluzination",
+    "Halluzinationen",
+    "halluziniert",
+    "halluzinieren",
+    "erfundene Fakten"
+   ]
+  },
+  "mcp": {
+   "tags": [
+    "MCP",
+    "Tools",
+    "Agenten"
+   ],
+   "flow": "KI-App (Client)>MCP-Standard>Server>Tool oder Datenquelle",
+   "glance": "MCP=offener Standard, um KI-Apps mit Tools zu verbinden|Bausteine=Client, Server, Tools, Ressourcen, Prompts|Regel=minimale Rechte, nur vertrauenswürdige Server",
+   "anchors": [
+    "MCP",
+    "Model Context Protocol",
+    "MCP-Server",
+    "Konnektoren"
+   ]
+  },
+  "safety": {
+   "tags": [
+    "Datenschutz",
+    "Sicherheit",
+    "Prompt Injection"
+   ],
+   "flow": "Daten einstufen>Tool-Einstellungen prüfen>Nur Nötiges teilen>Ausgabe prüfen>Dann handeln",
+   "glance": "Nie einfügen=Passwörter, Schlüssel, private Daten|Prüfen=Einstellungen zu Training und Verlauf|Kontrollieren=Ausgabe, bevor du handelst",
+   "anchors": [
+    "KI sicher nutzen",
+    "sichere Nutzung",
+    "Datenschutz",
+    "Sicherheit",
+    "KI-Sicherheit"
+   ]
+  }
+ }
+}

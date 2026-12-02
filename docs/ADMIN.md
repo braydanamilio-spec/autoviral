@@ -44,3 +44,33 @@ Approve requires all four AI-disclosure checkboxes and a future `publishAt`. Cad
 
 ## UX v2 (2026-12-02)
 Home = "Hôm nay cần làm": hero "Cần duyệt" (1-click approve when the AI checklist is already complete, otherwise "Kiểm tra & duyệt"), today's publishing timeline (done/upcoming/late), alert cards only when a quota ≥70% (amber) / ≥90% or channel error (red). Colour semantics: cyan = primary action, amber = needs attention, red = error/limit, green = OK. Stitch: "Hôm nay cần làm" desktop+mobile screens in project 8905538697921374939. Screenshots `docs/admin-design/shots/v2-*`.
+
+## v3: login, roles, connections, content, analytics (2026-12-02)
+Stitch screens: Login, Users, Connections, Analytics (project `8905538697921374939`). Screenshots `docs/admin-design/shots/v3-*`. Reference studied (read-only): Lexkite admin (`docs/ADMIN-SECURITY.md`, `web/js/admin-keys.js`); we copy the ideas, not code/secrets, and use **no Functions** (client + Firestore only).
+
+### Login & session
+`/admin/` shows the login card (Google, `prompt=select_account`); `login.html` just redirects to `./` (the site should link `https://aistepguide.com/admin/` with `rel="nofollow"` in the footer). The client never lists owner emails: it only calls Firebase Auth; **Firestore rules are the gate** (`permission-denied` → "tài khoản không có quyền" + "Dùng tài khoản khác"). Session = 12 h (`localStorage av2login`, checked on load and every 5 min → "Phiên đã hết hạn"); sign-out button in the sidebar. Needs `aistepguide.com` in Firebase Auth → Authorized domains (already added).
+
+### Roles (`admins/{email}`)
+`{email, role: owner|editor|viewer, status: active|invited, invited_by, created_at, last_seen}`. UI enforcement (client): viewer = read only; editor = approve/schedule/pipeline/analytics import; owner = also users, settings, connections metadata, vault. If `admins` is empty the signed-in rules-allowed user acts as owner and can press "Tạo bản ghi owner". Users not in a non-empty `admins` collection are treated as viewers.
+**Server-side enforcement is optional and needs a rules deploy** (do not loosen; current owner-only rules keep working). Proposed hardening (put the private email list in the gitignored `firestore.rules`; the Users page generates the `in [...]` list):
+```
+function email(){return request.auth.token.email}
+function isAdmin(){return request.auth!=null && request.auth.token.email_verified==true && email() in [/* generated list */]}
+function role(){return get(/databases/$(database)/documents/admins/$(email())).data.role}
+match /admins/{id}  { allow read: if isAdmin(); allow write: if isAdmin() && role()=='owner'; }
+match /vault/{id}   { allow read, write: if isAdmin() && role()=='owner'; }
+match /videos/{id}  { allow read: if isAdmin(); allow write: if isAdmin() && role()!='viewer'; }
+match /{doc=**}     { allow read: if isAdmin(); allow write: if isAdmin() && role()=='owner'; }
+```
+Pipeline writers use owner credentials. Audit log: every dashboard write adds an `activity` doc `{at,msg,by,action,target}` (shown on Users page; "Tải 100 mục" reads 100 docs).
+
+### Connections & keys (`connections/{id}`, `vault/*`)
+Ids: `youtube-<lang>`, `facebook-<lang>`, `meta`, `elevenlabs`, `gemini`, `stitch`, `cloudflare`, `github`, `firebase`. Doc: `{status: ok|missing, created_at, expires_at, scopes[], checked_at, note}` — **metadata only, never secret values** (notes that look like keys are rejected). "Kiểm tra" is client-safe only (GitHub repo reachability, Firebase session); key health checks that need secrets must run in the pipeline/Actions, which then write `connections/<id>.checked_at/status`. Each row links to the platform page for creating/rotating the key plus a step guide.
+**Encrypted vault (optional).** Default: store nothing; real secrets stay in GitHub Secrets / `.env` / Cloudflare. If the owner wants secrets in the admin: WebCrypto AES-GCM-256, key from PBKDF2-SHA256 (310k iterations) of the owner passphrase + random salt (`vault/_meta` holds salt + a check ciphertext). Only `{iv, ct, label, provider}` reach Firestore; passphrase and plaintext live in memory, are never persisted; copy puts the value on the clipboard for 30 s then overwrites it. Risks: forget the passphrase = secrets lost (no recovery); a malicious script running on the admin origin could read an unlocked vault (keep the origin script-clean, the page loads only Firebase from gstatic and Google Fonts); anyone with Firestore access gets the ciphertext (offline brute force on a weak passphrase) → use ≥ 16 random characters. Round-trip tested in Node (encrypt/decrypt, wrong passphrase rejected, no plaintext in ciphertext).
+
+### Content
+*Bài viết*: lists `site/content/{en,vi}/articles/*.md` via the GitHub API + raw files (public repo, 60 req/h, cached in memory); links "Sửa ↗" to the GitHub editor. *Tin tức*: reads `pipeline/data/index.json` from raw GitHub (see `docs/NEWS-PIPELINE.md` §7); approve/reject = deep link to `news-approve.yml` (the dashboard holds no GitHub token); demo data until the file is pushed. *Deploy & SEO*: sitemap loader + quick links.
+
+### Analytics (`analytics/summary`, `stats/{channelId}`)
+Dashboard reads **one** doc per refresh: `{updated_at, days:[{d,visits,yt_views,fb_reach}] (≤90), top:[{title,url,views}], sources|countries|devices:[{name,n}], gsc:{clicks,impressions,ctr,position,queries:[{q,clicks,imp}]}}`. Writers (daily Actions job, owner credentials): Cloudflare Web Analytics GraphQL (`rumPageloadEventsAdaptiveGroups` by date/path/referrer/country/device; needs token with *Account Analytics: Read* + account id), YouTube Analytics/Data API (views, subs, watch time) per channel, Facebook Insights (`page_impressions`, `page_fans`). Search Console: use the "Nhập CSV" button (Queries export) until an API token exists. Owner steps: enable Cloudflare Web Analytics for `aistepguide.com` (Analytics & Logs → Web Analytics → Add site, automatic setup or beacon snippet); create the token; add `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` to GitHub Secrets.

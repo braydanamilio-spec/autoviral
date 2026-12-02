@@ -5,7 +5,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <link rel="stylesheet" href="css/app.css">
 </head><body>
-<div id="gate"><div class="card"><div class="brand" style="justify-content:center"><i>▶</i> AutoViral Studio</div><p class="sub" id="gmsg">Đăng nhập bằng tài khoản chủ dự án để tiếp tục.</p><button class="btn pri" onclick="signIn()">Đăng nhập với Google / Sign in</button></div></div>
+<div id="gate"><main class="lcard"><div class="brand" style="justify-content:center;padding-bottom:6px"><i>▶</i> AutoViral Studio</div><h1>Đăng nhập quản trị</h1>
+<p class="sub">Chỉ tài khoản chủ dự án được phép. Phiên tự hết hạn sau 12 giờ.</p>
+<div id="gnote" class="gnote hide" role="alert"></div>
+<button class="gbtn" onclick="signIn()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Đăng nhập với Google</button>
+<button class="btn hide" id="btn-other" style="margin-top:8px;width:100%;justify-content:center">Dùng tài khoản khác</button>
+<p class="sub" style="margin-top:18px"><a href="https://aistepguide.com">← Về website</a></p></main></div>
 <div class="app">
 <aside class="side"><div class="brand"><i>▶</i> AutoViral Studio</div>
 <nav class="nav" id="nav" aria-label="Main"></nav>
@@ -16,6 +21,7 @@
 </div></div>
 <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
 <dialog id="dlg"></dialog>
+<meta name="robots" content="noindex,nofollow">
 <script src="config.js" onerror="void 0"></script>
 <script type="module">
 window.__fb=null;
@@ -25,6 +31,6 @@ if(window.FIREBASE_CONFIG&&!new URLSearchParams(location.search).get('demo')){tr
  const app=A.initializeApp(window.FIREBASE_CONFIG);
  window.__fb={A,Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
 }catch(e){console.warn("Firebase load failed",e)}}
-for(const s of ["js/i18n.js","js/demo.js","js/core.js","js/views.js","js/app.js"]){await new Promise((ok,no)=>{const e=document.createElement("script");e.src=s;e.onload=ok;e.onerror=no;document.body.appendChild(e)})}
+for(const s of ["js/i18n.js","js/demo.js","js/vault.js","js/core.js","js/views.js","js/views2.js","js/app.js"]){await new Promise((ok,no)=>{const e=document.createElement("script");e.src=s;e.onload=ok;e.onerror=no;document.body.appendChild(e)})}
 </script>
 </body></html>

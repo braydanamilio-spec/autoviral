@@ -3,7 +3,7 @@ CPU/GPU, icon flows, bars, equations, cache hit/miss, agent loop). Used through 
 "caption":"BIG KEY PHRASE","headline":["optional","hook lines"],"say":...,"sub":"with *highlighted* words"}.
 Other template names (donut, gauge, counter, versus, chat, steps, ...) are also valid visual kinds (they get the same area + caption).
 Every element is registered with R.reg() so render.py --check covers it. install(R) -> {"vis": painter}."""
-import math, re
+import json, math, re
 
 KEYWORDS = {"def", "return", "import", "from", "class", "for", "in", "if", "else", "elif", "await", "async", "const", "let", "function", "print", "True",
             "False", "None", "while", "try", "with", "as", "new", "model", "prompt", "claude", "messages", "client"}
@@ -94,7 +94,7 @@ def install(R):
         st = V.get("status", "loading"); c = {"ok": C["green"], "error": C["red"], "loading": C["cyan"]}[st]
         box(d, sx0, sy0, sx1, sy1, c, 1, fill=P(), r=18, name="lp:screen", ticks=True)
         d.polygon([(sx0 - 24, sy1 + 10), (sx1 + 24, sy1 + 10), (sx1 + 6, sy1 + 24), (sx0 - 6, sy1 + 24)], outline=mix(c, .8), width=3); reg("lp:base", (sx0 - 24, sy1 + 10, sx1 + 24, sy1 + 24))
-        lines = V.get("lines", []); size = 26
+        lines = V.get("lines", []); size = 34
         while size > 16 and max([tw(d, l, R.code_font(size))[0] for l in lines] + [0]) > sw - 150: size -= 2
         f = R.code_font(size); lh = int(size * 1.55); typed = int(max(0, t - .2) * 36); used = 0; y = sy0 + 26
         ttl = V.get("title")
@@ -119,7 +119,7 @@ def install(R):
 
     def editor(d, V, t, A):
         x0, y0, x1, y1 = A; lines = V["lines"]; w = x1 - x0; size = 28
-        while size > 16 and max(tw(d, l, R.code_font(size))[0] for l in lines) > w - 110: size -= 2
+        while size > 22 and max(tw(d, l, R.code_font(size))[0] for l in lines) > w - 110: size -= 2
         f = R.code_font(size); lh = int(size * 1.6); hh = 60; H_ = min(y1 - y0, hh + 28 + lh * len(lines) + 20); wy0 = y0 + max(0, (y1 - y0 - H_) / 2)
         box(d, x0, wy0, x1, wy0 + H_, C["cyan"], 1, fill=P(), r=16, name="ed:win", ticks=True)
         d.line([(x0 + 2, wy0 + hh), (x1 - 2, wy0 + hh)], fill=R.LINEC, width=2)
@@ -154,7 +154,7 @@ def install(R):
         used = sum(s["value"] for s in segs); over = used > total
         pc = C["red"] if over else C["cyan"]; nm = "mb:panel"; H_ = min(y1 - y0, 360); py0 = y0 + (y1 - y0 - H_) / 2
         box(d, x0, py0, x1, py0 + H_, pc, 1, fill=P(), r=22, name=nm, ticks=True)
-        vf = font(28, True, True); full = f"{fmt(used)} / {fmt(total)}{unit}"; vw = tw(d, full, vf)[0]; lf_ = font(28, True, True)
+        vf = font(24, True, True); full = f"{fmt(used)} / {fmt(total)}{unit}"; vw = tw(d, full, vf)[0]; lf_ = font(24, True, True)
         text_c(d, R.clip(d, V.get("label", "MEMORY"), lf_, w - 60 - vw - 30), py0 + 24, lf_, pc, 1, glow=False, x=x0 + 30, name="mb:label", parent=nm)
         val = f"{fmt(used * e)} / {fmt(total)}{unit}"; val = val if tw(d, val, vf)[0] <= vw else full
         text_c(d, val, py0 + 24, vf, C["red"] if over else C["white"], 1, glow=False, x=x1 - 30 - vw, name="mb:val", parent=nm)
@@ -196,31 +196,34 @@ def install(R):
 
     # ================= tokenizer =================
     def tokenize(d, V, t, A):
-        x0, y0, x1, y1 = A; w = x1 - x0; cx = (x0 + x1) / 2; pieces = V["pieces"]; text = V.get("text") or " ".join(pieces)
-        tf = fit_font(d, text, 40, w - 70, True, True); th = tw(d, text, tf)[1]
-        cy = y0 + (0 if w > 800 else 10)
-        box(d, x0 + 20, cy, x1 - 20, cy + th + 44, C["white"], 1, fill=P(), r=16, name="tk:text", ticks=False)
-        text_c(d, text, cy + 20, tf, C["white"], 1, glow=False, cx=cx, name="tk:tt", parent="tk:text")
-        ay = cy + th + 44 + 18; arrow(d, cx, ay, cx, ay + 46, C["yellow"], ease((t - .3) * 3)); text_c(d, V.get("tool", "TOKENIZER"), ay + 12, font(18, True, True), C["yellow"], ease((t - .3) * 3), glow=False, x=cx + 24, name="tk:tool")
-        f = font(34, True, True); idf = font(18, False, True); ws = [tw(d, p, f)[0] + 36 for p in pieces]; gap = 14; rows = [[]]; rw = 0
+        x0, y0, x1, y1 = A; w = x1 - x0; h = y1 - y0; land = w > h * 1.3; cx = (x0 + x1) / 2; pieces = V["pieces"]; text = V.get("text") or " ".join(pieces)
+        tmax = (w * .6 if land else w) - 70; tf = fit_font(d, text, 38 if land else 40, tmax, True, True, 20); text = R.clip(d, text, tf, tmax); th = tw(d, text, tf)[1]
+        cy = y0 + 4; bx1 = (x0 + 20 + w * .6) if land else x1 - 20; tcx = ((x0 + 20) + bx1) / 2
+        box(d, x0 + 20, cy, bx1, cy + th + 40, C["white"], 1, fill=P(), r=16, name="tk:text")
+        text_c(d, text, cy + 18, tf, C["white"], 1, glow=False, cx=tcx, name="tk:tt", parent="tk:text")
+        ay = cy + th + 40 + 12; arrow(d, tcx, ay, tcx, ay + 36, C["yellow"], ease((t - .3) * 3)); text_c(d, V.get("tool", "TOKENIZER"), ay + 8, font(18, True, True), C["yellow"], ease((t - .3) * 3), glow=False, x=tcx + 24, name="tk:tool")
+        f = font(32 if land else 34, True, True); idf = font(18, False, True); ws = [tw(d, p, f)[0] + 36 for p in pieces]; gap = 14; rows = [[]]; rw = 0
         for i, wd_ in enumerate(ws):
             if rows[-1] and rw + gap + wd_ > w - 50: rows.append([]); rw = 0
             rows[-1].append(i); rw += wd_ + (gap if len(rows[-1]) > 1 else 0)
-        y = ay + 46 + 22; cols_ = [C["cyan"], C["yellow"], C["green"], C["orange"], C["cyan"], C["yellow"]]; shown = int(len(pieces) * ease(t * .9) + .999) if V.get("animate", True) else len(pieces)
+        y = ay + 36 + 16; cols_ = [C["cyan"], C["yellow"], C["green"], C["orange"], C["cyan"], C["yellow"]]; shown = int(len(pieces) * ease(t * .9) + .999) if V.get("animate", True) else len(pieces)
+        chh = 58 if land else 66; pitch = chh + 10 + 22 + (12 if land else 22)
         for r in rows:
             tot = sum(ws[i] for i in r) + gap * (len(r) - 1); x = cx - tot / 2
             for i in r:
                 a = 1 if i < shown else 0; c = cols_[i % 6]
                 if a:
-                    box(d, x, y, x + ws[i], y + 66, c, a, fill=c, r=14, name=f"tk:c{i}")
-                    text_c(d, pieces[i], y + 15, f, C["white"], a, glow=False, x=x + 18, name=f"tk:w{i}", parent=f"tk:c{i}")
-                    text_c(d, R.tokid(pieces[i]), y + 76, idf, c, a * .9, glow=False, cx=x + ws[i] / 2, name=f"tk:id{i}")
+                    box(d, x, y, x + ws[i], y + chh, c, a, fill=c, r=14, name=f"tk:c{i}")
+                    text_c(d, pieces[i], y + (chh - 34) / 2 - 2, f, C["white"], a, glow=False, x=x + 18, name=f"tk:w{i}", parent=f"tk:c{i}")
+                    text_c(d, R.tokid(pieces[i]), y + chh + 10, idf, c, a * .9, glow=False, cx=x + ws[i] / 2, name=f"tk:id{i}")
                 x += ws[i] + gap
-            y += 66 + 10 + 24 + 22
+            y += pitch
         if V.get("count", True):
-            lab = V.get("count_label", f"= {len(pieces)} TOKENS"); lf = fit_font(d, lab, 46, w - 80, True, True); lw_, lh_ = tw(d, lab, lf)
-            bb = box(d, cx - lw_ / 2 - 28, y + 6, cx + lw_ / 2 + 28, y + 6 + lh_ + 40, C["green"], ease((t - 1.0) * 3), fill=C["green"], r=18, name="tk:count", ticks=True)
-            text_c(d, lab, y + 26, lf, C["green"], ease((t - 1.0) * 3), cx=cx, name="tk:ct", parent="tk:count")
+            lab = V.get("count_label", f"= {len(pieces)} TOKENS"); cwid = (x1 - 20 - (bx1 + 20)) if land else w - 80; lf = fit_font(d, lab, 40 if land else 46, cwid - 56, True, True, 18); lab = R.clip(d, lab, lf, cwid - 56); lw_, lh_ = tw(d, lab, lf)
+            if land: ccx, cyy = (bx1 + 20 + x1 - 20) / 2, cy + (th + 40 - lh_ - 36) / 2
+            else: ccx, cyy = cx, y + 6
+            a = ease((t - 1.0) * 3); box(d, ccx - lw_ / 2 - 28, cyy, ccx + lw_ / 2 + 28, cyy + lh_ + 36, C["green"], a, fill=C["green"], r=18, name="tk:count", ticks=True)
+            text_c(d, lab, cyy + 14, lf, C["green"], a, cx=ccx, name="tk:ct", parent="tk:count")
 
     # ================= bits =================
     def bits(d, V, t, A):
@@ -331,7 +334,7 @@ def install(R):
 
     # ================= equation =================
     def equation(d, V, t, A):
-        x0, y0, x1, y1 = A; w = x1 - x0; terms = [{"t": x} if isinstance(x, str) else x for x in V["terms"]]; size = V.get("size", 58)
+        x0, y0, x1, y1 = A; w = x1 - x0; terms = [{"t": x} if isinstance(x, str) else x for x in V["terms"]]; size = V.get("size", 66)
         OPS = set("×÷+-=≈→*/")
         while True:
             f = font(size, True, True); items = []
@@ -342,7 +345,7 @@ def install(R):
                 if cur and cw + 18 + it[2] > w - 20: rows.append(cur); cur, cw = [], 0
                 cur.append(it); cw += it[2] + (18 if len(cur) > 1 else 0)
             if cur: rows.append(cur)
-            if len(rows) <= 3 and max(sum(i[2] for i in r) + 18 * (len(r) - 1) for r in rows) <= w - 20 or size <= 30: break
+            if (len(rows) <= 3 and len(rows) * (size + 92) <= (y1 - y0) and max(sum(i[2] for i in r) + 18 * (len(r) - 1) for r in rows) <= w - 20) or size <= 26: break
             size -= 4
         rh = size + 92; top = y0 + max(0, ((y1 - y0) - rh * len(rows)) / 2); idx = 0
         for r, row in enumerate(rows):
@@ -387,6 +390,7 @@ def install(R):
             nf = fit_font(d, nm_, 30, bw - 24, True, True, 16); text_c(d, R.clip(d, nm_, nf, bw - 24), y - 17, nf, C["white"], .55 + .45 * act, glow=False, cx=x, name=f"al:t{i}", parent=nm)
         text_c(d, V.get("center", "LOOP"), cy - 20, font(36, True, True), C["dim"], 1, glow=False, cx=cx, name="al:c")
 
+    _voff = {}
     KINDS = {"laptop": laptop, "editor": editor, "membar": membar, "ctxgrid": ctxgrid, "tokenize": tokenize, "bits": bits, "network": network, "cpugpu": cpugpu,
              "flowicons": flowicons, "bars": bars, "equation": equation, "cache": cache, "agent_loop": agent_loop}
 
@@ -407,11 +411,21 @@ def install(R):
             box(d, x0 + 30, cy0, x1 - 30, cy0 + ch_, tone, a, fill=tone, r=18, name="cap:box", ticks=True)
             R.block(d, "cap:t", cl, cf, int(cs * 1.25), cy0 + 18, tone, a, cx=(x0 + x1) / 2, parent="cap:box", glow=True)
         A = (x0, top, x1, bottom)
-        if kind in KINDS: KINDS[kind](d, V, t, A)
+        if kind in KINDS: run = lambda dd, tt: KINDS[kind](dd, V, tt, A)
         elif kind in DELEGATE:
-            old = R.Z_CONTENT; R.Z_CONTENT = A
-            try: R.P[kind](d, dict(V, v=kind, step=sc.get("step", 0)), t, dur)
-            finally: R.Z_CONTENT = old
+            def run(dd, tt):
+                old = R.Z_CONTENT; R.Z_CONTENT = A
+                try: R.P[kind](dd, dict(V, v=kind, step=sc.get("step", 0)), tt, dur)
+                finally: R.Z_CONTENT = old
         else: raise ValueError(f"unknown visual kind: {kind}")
+        key = (R.FORMAT, R.FACE, kind, json.dumps(V, sort_keys=True), A)
+        if key not in _voff:   # dry run on a scratch image to centre the illustration between headline and caption
+            im = R.Image.new("RGB", (R.W, R.H)); n0 = len(R.LAY); R.YOFF = 0; run(R.OD(R.ImageDraw.Draw(im)), 3.0)
+            new = [b for (nm, b, p, z) in R.LAY[n0:] if p is None]; del R.LAY[n0:]
+            off = (A[1] + A[3]) / 2 - (min(b[1] for b in new) + max(b[3] for b in new)) / 2 if new else 0
+            _voff[key] = int(max(A[1] - min(b[1] for b in new), min(off, A[3] - max(b[3] for b in new)))) if new else 0
+        R.YOFF = _voff[key]
+        try: run(d, t)
+        finally: R.YOFF = 0
 
     return {"vis": vis}, sorted(list(KINDS) + DELEGATE)

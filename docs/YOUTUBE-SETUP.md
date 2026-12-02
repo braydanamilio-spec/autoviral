@@ -24,3 +24,6 @@ await uploadShort(mp4, script, token, 'private');                             //
 ```
 - Luôn gắn nhãn AI (`containsSyntheticMedia: true`) và `#Shorts` vào tiêu đề/mô tả.
 - Video upload từ project API chưa được audit có thể bị YouTube **khóa ở chế độ private**. Nếu xảy ra, gửi form audit: https://support.google.com/youtube/contact/yt_api_form
+
+## Update 2026-12-02 — 1 project / kênh
+Mỗi kênh có project + OAuth client riêng (`YT_CLIENT_ID_<KEY>` …) để có 10.000 units/ngày/kênh. Chi tiết, secrets cho Actions, guard quota, Publish app: **`docs/YT-QUOTA.md`**. Cấp token: `zsh scripts/yt_tokens.sh <KEY>` (KEY = PT_BR EN DE FR VI; script ghi URL consent vào `out/yt-auth-url.<KEY>.txt` cho Claude mở trong Chrome). Guard nay theo project: ≤6 upload & ≤10.000 units/ngày (thay cho “5 video/ngày”).

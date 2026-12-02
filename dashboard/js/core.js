@@ -1,7 +1,7 @@
 /* Data layer: bounded one-shot Firestore reads + localStorage cache + demo fallback. No realtime listeners. */
 (function(){
 var CACHE_KEY='av2cache',TTL=10*60*1000;
-var S=window.S={user:null,live:false,ch:[],vid:[],act:[],meters:null,stats:{},site:null,settings:null,demo:{},fetchedAt:0,fromCache:false};
+var S=window.S={role:'owner',admins:[],conn:{},analytics:null,user:null,live:false,ch:[],vid:[],act:[],meters:null,stats:{},site:null,settings:null,demo:{},fetchedAt:0,fromCache:false};
 var COLL=['channels','videos','activity','meters','stats','site','settings'];
 function today(){return new Date().toISOString().slice(0,10)}
 function cnt(kind,n){try{var k='av2'+kind+today();localStorage.setItem(k,String((+localStorage.getItem(k)||0)+n))}catch(e){}}
@@ -18,7 +18,10 @@ async function fetchLive(){
  s=await F.getDocs(F.query(F.collection(db,'stats'),F.limit(30)));out.stats={};s.docs.forEach(function(d){out.stats[d.id]=Object.assign({id:d.id},d.data())});
  var si=await F.getDoc(F.doc(db,'site','state'));out.site=si.exists()?si.data():null;
  var se=await F.getDoc(F.doc(db,'settings','main'));out.settings=se.exists()?se.data():null;
- cnt('r',out.channels.length+out.videos.length+out.activity.length+Object.keys(out.stats).length+3);
+ s=await F.getDocs(F.query(F.collection(db,'admins'),F.limit(50)));out.admins=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});
+ s=await F.getDocs(F.query(F.collection(db,'connections'),F.limit(60)));out.conn={};s.docs.forEach(function(d){out.conn[d.id]=d.data()});
+ var an=await F.getDoc(F.doc(db,'analytics','summary'));out.analytics=an.exists()?an.data():null;
+ cnt('r',out.channels.length+out.videos.length+out.activity.length+Object.keys(out.stats).length+out.admins.length+Object.keys(out.conn).length+4);
  return out}
 function apply(raw){
  var D=window.DEMO;S.demo={};
@@ -31,6 +34,11 @@ function apply(raw){
  S.stats=pick('stats',raw.stats,D.stats,!raw.stats||!Object.keys(raw.stats).length);
  S.site=pick('site',raw.site,D.site,!raw.site);
  S.settings=pick('settings',raw.settings,D.settings,!raw.settings);
+ S.admins=pick('admins',raw.admins,D.admins,!raw.admins||!raw.admins.length);
+ S.conn=pick('conn',raw.conn,D.conn,!raw.conn||!Object.keys(raw.conn).length);
+ S.analytics=pick('analytics',raw.analytics,D.analytics(),!raw.analytics);
+ var me=(S.user||'').toLowerCase(),a=S.admins.find(function(x){return (x.email||x.id||'').toLowerCase()===me});
+ S.role=!S.live||S.demo.admins?'owner':(a?a.role:'viewer');S.bootstrap=S.live&&S.demo.admins;
  var m=JSON.parse(localStorage.getItem('av2local')||'null');if(m&&S.demo.videos)applyLocal(m);
 }
 function normVideo(v){v=Object.assign({},v);v.format=v.format||((v.duration_s||v.dur||0)>180?'long':'short');v.duration_s=v.duration_s||v.dur||0;
@@ -45,13 +53,18 @@ window.loadAll=async function(force){
  apply(raw)};
 function invalidate(){try{localStorage.removeItem(CACHE_KEY)}catch(e){}}
 function nowIso(){return new Date().toISOString()}
-window.logAct=async function(msg){S.act.unshift({at:nowIso(),msg:msg});S.act=S.act.slice(0,30);
- if(S.live&&!S.demo.activity){var f=FB();try{await f.F.addDoc(f.F.collection(f.db,'activity'),{at:nowIso(),msg:msg});cnt('w',1)}catch(e){console.warn(e)}}}
-window.patchVideo=async function(v,patch){
+window.logAct=async function(msg,action,target){var o={at:nowIso(),msg:msg,by:S.user||'demo',action:action||'',target:target||''};S.act.unshift(o);S.act=S.act.slice(0,30);
+ if(S.live&&!S.demo.activity){var f=FB();try{await f.F.addDoc(f.F.collection(f.db,'activity'),o);cnt('w',1)}catch(e){console.warn(e)}}}
+window.can=function(l){return l==='write'?S.role!=='viewer':l==='admin'?S.role==='owner':true};
+function guard(l){if(!can(l)){var e=new Error(l==='admin'?'Chỉ owner mới có quyền này':'Bạn chỉ có quyền xem');e.code='role-denied';throw e}}
+window.fsSet=async function(c,id,o,merge){guard('admin');var f=FB();await f.F.setDoc(f.F.doc(f.db,c,id),o,{merge:!!merge});cnt('w',1);invalidate()};
+window.fsDel=async function(c,id){guard('admin');var f=FB();await f.F.deleteDoc(f.F.doc(f.db,c,id));cnt('w',1);invalidate()};
+window.fsList=async function(c,n,order){var f=FB(),F=f.F,q=order?F.query(F.collection(f.db,c),F.orderBy(order,'desc'),F.limit(n)):F.query(F.collection(f.db,c),F.limit(n));var s=await F.getDocs(q);cnt('r',s.size||1);return s.docs.map(function(d){return Object.assign({id:d.id},d.data())})};
+window.patchVideo=async function(v,patch){guard('write');
  Object.assign(v,patch);patch.updated_at=nowIso();v.updated_at=patch.updated_at;
  if(S.live&&!S.demo.videos){var f=FB();await f.F.setDoc(f.F.doc(f.db,'videos',v.id),patch,{merge:true});cnt('w',1);invalidate()}
  else saveLocal(v,patch)};
-window.saveSettings=async function(s){S.settings=s;if(S.live&&!S.demo.settings){var f=FB();await f.F.setDoc(f.F.doc(f.db,'settings','main'),s);cnt('w',1);invalidate()}else{try{localStorage.setItem('av2settings',JSON.stringify(s))}catch(e){}}};
+window.saveSettings=async function(s){guard('admin');S.settings=s;if(S.live&&!S.demo.settings){var f=FB();await f.F.setDoc(f.F.doc(f.db,'settings','main'),s);cnt('w',1);invalidate()}else{try{localStorage.setItem('av2settings',JSON.stringify(s))}catch(e){}}};
 window.seedAll=async function(){var f=FB(),F=f.F,D=window.DEMO,n=0;
  async function put(c,id,o){await F.setDoc(F.doc(f.db,c,id),o);n++}
  for(const c of D.channels){var o=Object.assign({},c);delete o.id;delete o.flag;await put('channels',c.id,o)}

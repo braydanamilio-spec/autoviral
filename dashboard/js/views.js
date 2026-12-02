@@ -51,7 +51,7 @@ function chanGrid(list){
  return '<div class="ch" style="margin-top:6px"><h3>'+(p==='youtube'?'YouTube':'Facebook')+' <span class="sub">'+l.length+'</span></h3></div><div class="chans">'+l.map(function(c){
  var td=S.vid.filter(function(v){return v.channel===c.id&&v.scheduled_at&&dayKey(v.scheduled_at)===tk&&v.stage!=='failed'}),dn=td.filter(function(v){return v.stage==='published'}).length,tg=(p==='youtube'?2:1),
  cls={active:'ok',error:'bad'}[c.status]||'warn';
- return '<a class="chc '+cls+'" href="'+esc(c.url||'#channels')+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="n"><span>'+(LANGS[c.lang]||'')+' '+esc(c.name)+'</span><span class="sp"></span><span class="pill '+({ok:'ok',bad:'bad',warn:'warn'}[cls])+'">'+t('ch_status_'+(c.status||'pending'))+'</span></div>'+
+ return '<a class="chc '+cls+'" href="#channels" data-chan="'+esc(c.id)+'" style="text-decoration:none;color:inherit"><div class="n"><span>'+(LANGS[c.lang]||'')+' '+esc(c.name)+'</span><span class="sp"></span><span class="pill '+({ok:'ok',bad:'bad',warn:'warn'}[cls])+'">'+t('ch_status_'+(c.status||'pending'))+'</span></div>'+
  '<div class="sub mono">'+esc(c.handle||'')+'</div>'+
  (c.status==='active'?'<div class="r"><span>'+t('ch_today')+'</span><b>'+dn+' / '+tg+'</b></div><div class="r"><span>'+t('ch_next')+'</span><b>'+fmtDT(c.next_post_at)+'</b></div>':'<div class="sub">'+(c.status==='error'?t('ch_fix'):t('ch_connect'))+'</div>')+'</a>'}).join('')+'</div>'}).join('')}
 function meterSet(compact){var m=S.meters||{};return meter(t('q_el'),m.elevenlabs)+meter(t('q_ytq'),m.ytQuota)+meter(t('q_ytu'),m.ytUploads)+(compact?'':meter(t('q_gh'),m.ghMinutes)+meter(t('q_fsr'),m.fsReads)+meter(t('q_fsw'),m.fsWrites)+meter(t('q_host'),m.hosting,'GB',function(n){return (+n).toFixed(1)}))}
@@ -115,6 +115,7 @@ R.settings=function(){var c=cfg(),cd=c.cadence||{long:1,short:1},tm=c.times||{},
  '<label>'+t('se_voice')+'<select class="sel" id="se-v"><option value="elevenlabs"'+(c.voice==='elevenlabs'?' selected':'')+'>ElevenLabs</option><option value="edge"'+(c.voice==='edge'?' selected':'')+'>Edge TTS (free)</option><option value="kokoro"'+(c.voice==='kokoro'?' selected':'')+'>Kokoro (free)</option></select></label>'+
  '<div><button class="btn pri" data-savesettings="1">'+t('se_save')+'</button></div></div></div>'+
  '<div class="card"><div class="form"><h3>'+t('se_links')+'</h3>'+[['site','Site'],['sitemap','Sitemap'],['github','GitHub'],['studio','YouTube Studio'],['elevenlabs','ElevenLabs']].map(function(k){return '<label>'+k[1]+'<input class="inp" id="lk-'+k[0]+'" value="'+esc(lk[k[0]]||'')+'"></label>'}).join('')+'<h3>'+t('se_shortcuts')+'</h3><div class="sub mono">'+t('se_sc')+'</div></div></div></div>'};
+window.UI={plat:plat,fmt:fmt,meter:meter,spark:spark,chName:chName,cFiltered:cFiltered,filterBar:filterBar,stPill:stPill,cfg:cfg};
 window.VIEW_META={overview:['overview',function(){return (S.vid.filter(function(v){return v.stage==='review'}).length)}]};
 window.setSel=function(id){SEL=id};window.getSel=function(){return SEL};window.setWeek=function(n){WEEK=n===0?0:WEEK+n};
 })();

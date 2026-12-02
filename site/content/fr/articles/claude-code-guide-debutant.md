@@ -1,0 +1,152 @@
+---
+id: claude-code
+title: Claude Code pour débutants : guide de la première session
+seo_title: Claude Code : guide pour débuter, de l'install au 1er test
+description: Claude Code, c'est quoi ? Installation, commandes essentielles, bons réflexes et précautions pour le laisser modifier tes fichiers sans stress.
+date: 2026-11-24
+order: 7
+resource: claude-code
+related: agents, context, prompts
+---
+
+Claude Code est l'assistant de programmation d'Anthropic qui tourne dans ton terminal. Contrairement à une fenêtre de chat où tu copies-colles du code dans les deux sens, il peut **lire ton projet, modifier des fichiers, lancer des commandes et des tests**, puis t'expliquer ce qu'il a fait, en te demandant ton accord pour les actions importantes. Ce guide t'accompagne pour une première session calme et productive. Les fonctionnalités et les commandes évoluent vite : considère la documentation officielle comme la référence, et cet article comme une carte du territoire.
+
+## Claude Code, c'est quoi (et ce que ça n'est pas)
+
+Claude Code est un [agent IA](/fr/guides/agents-ia-expliques/) spécialisé dans le travail sur du logiciel. Tu décris un objectif en langage naturel, puis il décide quels fichiers ouvrir, quoi modifier et quelles commandes exécuter, en boucle, jusqu'à estimer que la tâche est terminée.
+
+Il est efficace pour :
+
+- t'expliquer une base de code que tu ne connais pas ;
+- corriger un bug quand tu décris le symptôme ;
+- ajouter une petite fonctionnalité ou écrire des tests ;
+- faire des refactorisations répétitives sur de nombreux fichiers ;
+- rédiger des messages de commit et de la documentation.
+
+En revanche, il ne **garantit pas** un code correct. Traite sa production comme le travail d'un collègue junior très rapide : utile, souvent juste, et toujours à relire.
+
+## Avant de commencer
+
+Il te faut :
+
+1. **Un ordinateur avec un terminal** (macOS, Linux, ou Windows avec une configuration prise en charge).
+2. **Un dossier de projet**, idéalement versionné avec Git, pour que chaque changement soit facile à relire et à annuler.
+3. **Un compte Anthropic ou un accès compatible** qui inclut Claude Code. Les offres, les limites et les options prises en charge changent : vérifie dans la documentation actuelle ce qui est inclus.
+
+Git est le meilleur filet de sécurité qui soit. Fais un commit avant de commencer, et tu pourras toujours comparer ou revenir en arrière.
+
+## Installer et lancer Claude Code
+
+La méthode d'installation est décrite sur les pages officielles de Claude Code chez Anthropic. Elle a évolué au fil du temps, avec des options comme un installateur natif ou un paquet npm. Suis les instructions en vigueur plutôt que de recopier des commandes trouvées dans un article de blog. Une fois l'installation faite, le démarrage de base ressemble à ceci :
+
+```
+cd chemin/vers/ton-projet
+claude
+```
+
+Le premier lancement te guide pour te connecter. Ensuite, tu arrives sur une invite où tu tapes tes demandes en langage courant.
+
+## Ta première session, pas à pas
+
+### 1. Demande-lui d'expliquer le projet
+
+Commence en lecture seule. Essaie par exemple : « Fais-moi une vue d'ensemble de ce projet : ce qu'il fait, comment il est organisé et comment le lancer. » Tu vois ainsi comment Claude Code lit les fichiers, et tu vérifies s'il comprend vraiment ta base de code.
+
+### 2. Lance `/init`
+
+La commande `/init` analyse le projet et crée un fichier nommé **CLAUDE.md**. Ce fichier contient les consignes permanentes du projet : comment compiler et tester, conventions de code, dossiers importants, règles comme « ne jamais modifier les fichiers générés ». Claude Code le lit au début des sessions, il sert donc de mémoire durable. Relis-le et corrige-le. Des notes courtes et exactes valent mieux que de longues notes approximatives.
+
+### 3. Fais une seule petite modification
+
+Demande quelque chose de peu risqué : « Ajoute un test unitaire pour la fonction qui analyse les dates » ou « Renomme cette variable dans tout le projet ». Observe ce qu'il propose avant d'accepter.
+
+### 4. Lis les demandes d'autorisation
+
+Claude Code demande ton accord avant de modifier des fichiers ou d'exécuter des commandes, sauf si tu les as déjà autorisées. Lis chaque demande. Tu peux accepter une fois, accepter pour toute la session, ou refuser en expliquant ce que tu veux à la place. Sois particulièrement prudent avec les commandes qui suppriment des fichiers, installent des paquets, changent des réglages système ou accèdent au réseau.
+
+### 5. Vérifie le résultat toi-même
+
+Lance les tests. Lis le diff avec `git diff`. Demande à Claude d'expliquer tout ce que tu ne comprends pas. Si la modification est mauvaise, dis précisément ce qui ne va pas.
+
+## Les commandes à connaître en premier
+
+Les commandes se tapent avec une barre oblique au début. La liste exacte change selon les versions : tape `/help` pour voir ce que propose la tienne. Voici les plus utiles :
+
+| Commande | À quoi elle sert |
+| --- | --- |
+| `/help` | Affiche les commandes disponibles |
+| `/init` | Crée un CLAUDE.md de départ pour le projet |
+| `/clear` | Vide la conversation pour repartir propre sur une nouvelle tâche |
+| `/compact` | Résume la conversation pour libérer de la place |
+| `/model` | Choisit le modèle à utiliser |
+
+Ton terminal peut aussi te permettre de passer en **mode plan** : Claude propose un plan et attend ta validation avant de toucher à quoi que ce soit. C'est excellent pour les tâches plus importantes. Consulte la documentation pour connaître le raccourci clavier et le comportement actuels.
+
+## Des prompts qui fonctionnent bien
+
+Tout ce que dit notre [guide pour mieux écrire ses prompts](/fr/guides/mieux-ecrire-ses-prompts/) s'applique ici. Pour le code, ajoute :
+
+- **L'objectif et le symptôme** : « La connexion échoue avec une erreur 500 quand l'adresse e-mail contient un signe plus. »
+- **La façon de vérifier** : « Lance les tests de `tests/auth` après la modification. »
+- **Les limites** : « Ne change pas l'API publique » ou « Ne touche qu'aux fichiers de `src/billing`. »
+- **Les fichiers de référence** : cite les noms de fichiers pertinents pour qu'il n'ait pas à chercher à l'aveugle.
+
+Pour une grosse tâche, demande d'abord un plan : « Propose un plan avec les fichiers que tu modifierais. Ne modifie encore rien. »
+
+## Gérer le contexte et le coût
+
+Claude Code travaille dans une [fenêtre de contexte](/fr/guides/fenetre-de-contexte-expliquee/), et les longues sessions la remplissent avec le contenu des fichiers, les sorties de commandes et les messages précédents. L'usage est aussi compté en [tokens](/fr/guides/quest-ce-quun-token-ia/) (jetons) sur ton forfait ou ta facture d'API. Quelques habitudes qui aident :
+
+- Utilise `/clear` quand tu passes à une tâche sans rapport.
+- Utilise `/compact` quand une longue tâche se poursuit mais que l'historique devient volumineux.
+- Garde un CLAUDE.md concis, car il est chargé souvent. Les systèmes derrière ces outils s'appuient sur le [prompt caching](/fr/guides/prompt-caching-explique/) pour garder un coût raisonnable quand le même contexte revient : des notes de projet stables aident donc.
+- Demande un travail ciblé sur des fichiers précis plutôt que « améliore tout ».
+
+## Checklist de sécurité
+
+- Travaille dans un dépôt Git et fais un commit avant les gros changements.
+- Ne stocke pas de secrets, comme des clés d'API, dans des fichiers que l'outil peut lire, sauf si tu l'assumes. Utilise des variables d'environnement et un gestionnaire de secrets, et ajoute les fichiers sensibles à ta liste d'exclusion.
+- Lis les commandes avant de les approuver, surtout celles qui contiennent `rm`, `sudo`, `curl | sh` ou des installations de paquets.
+- Teste les expériences risquées dans une branche séparée ou une copie jetable du projet.
+- Sois prudent quand l'outil lit du contenu non fiable, comme des tickets ou des pages web : ils peuvent contenir du texte qui cherche à le détourner.
+- Relis chaque diff avant de faire un commit ou de déployer.
+
+## Erreurs fréquentes des débutants
+
+1. **Demander trop de choses d'un coup.** Découpe le travail en petites étapes testables.
+2. **Ignorer CLAUDE.md.** Sans notes, tu répètes les mêmes consignes à chaque session.
+3. **Tout approuver sans lire.** Les demandes d'autorisation sont ton point de contrôle.
+4. **Ne pas lancer les tests.** L'assistant peut affirmer que ça marche. Vérifie.
+5. **Ne jamais repartir de zéro.** Les sessions longues et embrouillées dérivent. Vide le contexte et reformule l'objectif.
+
+## À retenir
+
+- Claude Code est un agent de terminal qui lit, modifie et exécute du code avec ton autorisation.
+- Utilise Git, commence en lecture seule, lance `/init` et fais d'abord de petites modifications.
+- Apprends `/help`, `/clear`, `/compact`, `/model`, et essaie le mode plan pour les gros chantiers.
+- Le contexte et les tokens sont un budget : garde des sessions ciblées.
+- Relis toujours les diffs et les résultats de tests toi-même.
+
+Télécharge l'aide-mémoire gratuit ci-dessous pour garder l'essentiel à côté de ton terminal.
+
+## Questions fréquentes
+
+### Faut-il savoir programmer pour utiliser Claude Code ?
+
+Une base aide beaucoup, car c'est à toi de juger si les modifications sont correctes et sûres. Un débutant peut s'en servir pour apprendre en demandant des explications, mais il doit garder des changements petits et relus.
+
+### Claude Code est-il gratuit ?
+
+L'accès dépend des offres et des tarifs d'API d'Anthropic, qui changent. Consulte le site officiel pour savoir ce qui est inclus et connaître les limites d'usage.
+
+### Claude Code peut-il casser mon projet ?
+
+Il peut se tromper, comme n'importe quel outil. Le contrôle de version, les demandes d'autorisation et les tests sont ta protection. Fais un commit avant les gros changements pour pouvoir revenir en arrière.
+
+### Qu'est-ce que le fichier CLAUDE.md ?
+
+Un simple fichier texte dans ton projet qui contient des consignes et des notes pour Claude Code, par exemple comment lancer les tests et quelles conventions suivre. Tu peux le modifier comme n'importe quel document.
+
+### En quoi est-ce différent d'un chatbot qui écrit du code ?
+
+Un chatbot te donne du texte à copier. Claude Code agit à l'intérieur de ton projet : il lit les fichiers, fait des modifications, lance des commandes et vérifie les résultats en boucle, en demandant ton autorisation en cours de route.

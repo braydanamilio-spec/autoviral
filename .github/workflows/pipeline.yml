@@ -21,4 +21,5 @@ jobs:
   keepalive:       # Supabase Free pauses after 7 idle days
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS "${{ secrets.SUPABASE_URL }}/rest/v1/channels?select=id&limit=1" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" >/dev/null
+      - run: |
+          curl -fsS "${{ secrets.SUPABASE_URL }}/rest/v1/channels?select=id&limit=1" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" >/dev/null

@@ -1,0 +1,23 @@
+{
+  "lang": "en", "voice": "Samantha", "series": "AI STEP BY STEP", "ep": "EP 1",
+  "title": "Why does AI forget the start of your chat? (Tokens)",
+  "steps": ["WHAT IS A TOKEN", "CONTEXT WINDOW", "THE LIMIT", "HOW TO SAVE"],
+  "scenes": [
+    {"v":"hook","step":0,"lines":["Your AI \"forgot\"","the start of the chat?"],"say":"Your AI forgot the start of the conversation? There's a reason."},
+    {"v":"stamp","step":0,"word":"STOP!","sub":"the secret is called TOKENS","say":"Stop! The secret is called tokens."},
+    {"v":"tokens","step":1,"words":["I","love","arti","ficial","intel","ligence"],"label":"","sub":"AI cuts text into small pieces","say":"AI doesn't read whole words. It cuts text into small pieces."},
+    {"v":"tokens","step":1,"words":["I","love","arti","ficial","intel","ligence"],"label":"= 6 TOKENS","sub":"Each piece is a token","say":"Each piece is called a token."},
+    {"v":"big","step":1,"value":"≈ 4","label":"characters per token (English)","sub":"On average, 1 token ≈ 4 characters","say":"In English, a token is about four characters on average."},
+    {"v":"bar","step":2,"pct":35,"color":"cyan","label":"AI'S DESK","sub":"Imagine a desk that holds the chat","say":"Now imagine a desk where the AI puts the whole conversation."},
+    {"v":"big","step":2,"value":"200,000","label":"tokens of space (example)","sub":"Some models hold ~200K tokens","say":"Some models have a desk of about two hundred thousand tokens."},
+    {"v":"big","step":2,"value":"≈ 150,000","label":"words (approximate)","sub":"That's roughly 150 thousand words","say":"That's roughly one hundred fifty thousand words."},
+    {"v":"bar","step":3,"pct":100,"color":"red","label":"DESK FULL","sub":"But the desk is limited","say":"But the desk is limited. When it fills up, something has to go."},
+    {"v":"blocks","step":3,"drop":8,"label":"THE START GOES FIRST","sub":"The oldest messages drop out","say":"And what goes first? The start of your conversation."},
+    {"v":"question","step":3,"text":"HOW TO AVOID IT?","sub":"Can you prevent this?","say":"So how do you stop the AI from forgetting?"},
+    {"v":"checklist","step":4,"show":1,"title":"3 TIPS","items":["One new chat per task","Ask for a summary first","Short, clear prompts"],"sub":"Tip 1: a new chat per task","say":"Tip one: open a new chat for each task."},
+    {"v":"checklist","step":4,"show":2,"title":"3 TIPS","items":["One new chat per task","Ask for a summary first","Short, clear prompts"],"sub":"Tip 2: ask for a summary","say":"Tip two: ask for a summary before you continue."},
+    {"v":"checklist","step":4,"show":3,"title":"3 TIPS","items":["One new chat per task","Ask for a summary first","Short, clear prompts"],"sub":"Tip 3: short, clear prompts","say":"Tip three: write short, clear prompts."},
+    {"v":"recap","step":4,"title":"RECAP","items":["Text becomes tokens","The desk has a limit","The start goes first","You control it"],"sub":"Recap","say":"To recap: text becomes tokens, the desk has a limit, the start goes first, and you can control it."},
+    {"v":"next","step":4,"title":"NEXT EPISODE","hint":"Prompt caching: pay less","sub":"Follow so you don't miss it!","say":"Next episode: how to pay less with prompt caching. Follow the channel so you don't miss it!"}
+  ]
+}
