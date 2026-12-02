@@ -1,7 +1,7 @@
 ---
 id: free-workflow
 title: Ferramentas de IA grátis: fluxo de trabalho completo
-description: Um fluxo prático e sem custo que encadeia ferramentas de IA grátis para pesquisar, escrever, revisar e criar imagens, com dicas para respeitar os limites.
+description: Um fluxo prático e sem custo que encadeia ferramentas de IA grátis para pesquisar, escrever, revisar e criar imagens, respeitando os limites.
 date: 2026-11-25
 order: 8
 resource: free-workflow
@@ -11,7 +11,7 @@ seo_title: Ferramentas de IA grátis: fluxo para pesquisar e criar
 
 Você não precisa de uma pilha de assinaturas pagas para fazer um trabalho de verdade com IA. Muitos assistentes e **ferramentas de IA grátis** oferecem planos gratuitos bons o bastante para aprender, tocar projetos paralelos e atender pequenos negócios. O segredo não é achar a ferramenta perfeita, e sim **encadear algumas delas em uma ordem sensata** e respeitar seus limites. Este guia mostra um fluxo repetível, como ficar dentro das cotas gratuitas e o que observar pelo caminho.
 
-Um aviso antes de começar: os planos gratuitos mudam o tempo todo. Produtos incluem limites, renomeiam planos e às vezes retiram recursos. Por isso, evitamos de propósito citar números exatos. Antes de depender de uma ferramenta, confira a página atual de preços e de uso.
+Um aviso antes de começar: os planos gratuitos mudam o tempo todo. Produtos passam a ter novos limites, renomeiam planos e às vezes retiram recursos. Por isso, evitamos de propósito citar números exatos. Antes de depender de uma ferramenta, confira a página atual de preços e de uso.
 
 ## O fluxo de trabalho em resumo
 
@@ -42,7 +42,7 @@ Regras para pesquisar com IA:
 
 Agora escreva o rascunho com um assistente. Entregue o roteiro, as suas anotações e o público, e peça uma seção por vez. Pedidos curtos e específicos gastam menos [tokens](/pt/guides/o-que-sao-tokens-em-ia/) e ficam mais legíveis. Para manter a sua voz, cole um trecho curto de um texto seu e peça que o modelo imite o tom.
 
-Se você bater no limite do plano gratuito, pode trocar para outro assistente na próxima seção ou voltar depois que o limite renovar. Guarde as suas anotações em um arquivo de texto simples, para migrar entre ferramentas sem perder o fio.
+Se você bater no limite do plano gratuito, pode trocar para outro assistente na etapa seguinte ou voltar depois que o limite renovar. Guarde as suas anotações em um arquivo de texto simples, para migrar entre ferramentas sem perder o fio.
 
 ## Etapa 4: revisar (20 minutos)
 
@@ -78,7 +78,7 @@ Antes de publicar, faça esta conferência rápida:
 
 Depois de publicar, anote o que os leitores perguntaram ou entenderam errado e leve isso para o seu próximo planejamento.
 
-## Como fazer o plano grátis render mais
+## Como fazer as ferramentas de IA grátis renderem mais
 
 As cotas gratuitas costumam ser medidas em mensagens, tokens, imagens ou minutos por dia ou por período. Para que durem:
 

@@ -2,7 +2,7 @@
 id: privacy
 title: Datenschutzerklärung
 short: Datenschutz
-description: Wie AI Step Guide mit personenbezogenen Daten umgeht: welche wenigen Daten anfallen, warum, wer sie erhält, wie lange sie gespeichert werden und welche Rechte Sie haben.
+description: Wie AI Step Guide mit personenbezogenen Daten umgeht: welche Daten anfallen, wer sie erhält, wie lange sie bleiben und welche Rechte Sie haben.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
@@ -34,11 +34,11 @@ Die Website wird bei Firebase Hosting, einem Dienst von Google, gehostet. Diese 
 
 ### 2.2 Korrespondenz
 
-Wenn Sie uns kontaktieren, zum Beispiel per E-Mail oder über einen von uns veröffentlichten Kontaktweg, erhalten wir den Inhalt Ihrer Nachricht und die Angaben, die Sie freiwillig machen, etwa Ihren Namen und Ihre E-Mail-Adresse. Ein Kontaktformular ist als „demnächst verfügbar“ angekündigt und existiert noch nicht. Bevor es startet, ergänzen wir diese Erklärung um die Angabe, welche Daten dort erhoben werden.
+Wenn Sie uns kontaktieren, zum Beispiel per E-Mail oder über das Kontaktformular, erhalten wir den Inhalt Ihrer Nachricht und die Angaben, die Sie freiwillig machen. Das Kontaktformular auf den Seiten [Kontakt](/de/kontakt/) und [Zusammenarbeit](/de/zusammenarbeit/) erhebt Ihren Namen, Ihre E-Mail-Adresse, das Thema, den Betreff, Ihre Nachricht und die Oberflächensprache der Seite. Wir verwenden diese Angaben ausschließlich, um Ihnen zu antworten: nicht für Werbung oder einen Newsletter, nicht für Profiling, und wir verkaufen oder teilen sie nicht. Zum Schutz des Formulars vor Bots und Missbrauch wird Ihre IP-Adresse technisch (von uns nicht gespeichert) von Cloudflare Turnstile (Bot-Schutz, keine Werbe-Cookies) und von einem Cloudflare Worker zur Begrenzung der Anfragehäufigkeit (Rate Limiting) verarbeitet. Ihre Nachricht wird per E-Mail über Cloudflare Email Routing an das Postfach des Website-Betreibers (Google Mail) zugestellt. Auf unseren eigenen Servern führen wir weder eine Datenbank noch eine Kopie der Nachrichten. Cloudflare und Google handeln als Auftragsverarbeiter bzw. Empfänger (siehe Abschnitt 7).
 
 ### 2.3 Administrationsbereich nur für den Betreiber
 
-Der Pfad /admin/ ist ein Bereich ausschließlich für den Betreiber. Er nutzt die Anmeldung über Google und existiert nur für den Betreiber. Er richtet sich nicht an Besucher, es gibt dort nichts, wofür Sie sich anmelden könnten, und wir legen für Besucher keine Konten an.
+Der Pfad /admin/ ist ein Bereich ausschließlich für den Betreiber. Er nutzt die Anmeldung über Google. Er richtet sich nicht an Besucher, es gibt dort nichts, wofür Sie sich anmelden könnten, und wir legen für Besucher keine Konten an.
 
 ### 2.4 Was in Ihrem Browser geschieht (Spracheinstellung)
 
@@ -47,6 +47,7 @@ Einiges geschieht ausschließlich in Ihrem Browser und wird weder an uns noch an
 - **Sprachauswahl:** Wenn Sie im Sprachumschalter manuell eine Sprache wählen, speichert die Website einen funktionalen Eintrag im localStorage Ihres Browsers unter dem Schlüssel `lang` (mit dem Wert en, vi, pt, de oder fr), damit Ihre Auswahl bei späteren Besuchen erhalten bleibt. Wenn Sie den Hinweis zur Sprachempfehlung schließen, wird `langbar` mit dem Wert 1 gespeichert, damit der Hinweis nicht erneut erscheint. Diese Einträge sind keine Cookies, dienen nicht dem Tracking, verlassen Ihren Browser nie und können von Ihnen jederzeit in den Browser-Einstellungen gelöscht werden. Ohne Ihre Auswahl wird nichts gespeichert.
 - **Sprachempfehlung:** Beim ersten Besuch der englischen Startseite und der englischen Ratgeberseiten liest die Website lokal in Ihrem Browser die Spracheinstellung (navigator.languages) und Ihre Zeitzone aus, um die passende Sprache vorzuschlagen oder zu öffnen. Das wird an keinen Server übermittelt, und es wird kein IP-Geolokalisierungsdienst verwendet.
 - **Suche und Token-Schätzer:** Die Suchseite und der Token-Schätzer laufen in Ihrem Browser. Was Sie dort eingeben, wird auf Ihrem Gerät verarbeitet und nicht an uns gesendet.
+- **Kostenlose Tools und Video-Maker:** Die kostenlosen Tools dieser Website, einschließlich des Video-Makers, laufen vollständig in Ihrem Browser. Der Text, die Einstellungen und die Videos, die Sie erstellen, werden nicht auf unsere Server hochgeladen. Sollten wir künftig eine optionale KI-Skripthilfe aktivieren, würde das von Ihnen eingegebene Thema zur Erstellung eines Entwurfs an unseren Server und an einen externen KI-Anbieter übermittelt, und wir würden diese Erklärung zuvor aktualisieren.
 
 Da diese Daten auf Ihrem Gerät bleiben, erhalten wir sie nicht und können nicht auf sie zugreifen.
 
@@ -60,14 +61,14 @@ Zur Klarstellung: Zum Stand dieser Erklärung gilt für die Website Folgendes:
 
 - Es gibt **keine Nutzerkonten**, keine Registrierung und keinen Login für Besucher;
 - es gibt **keine Kommentare**, Foren oder nutzergenerierten Inhalte;
-- es gibt **keine Formulare**, die personenbezogene Daten erheben (das Kontaktformular ist noch nicht aktiv);
+- es gibt **keine Formulare**, die personenbezogene Daten erheben, außer dem in Abschnitt 2.2 beschriebenen Kontaktformular;
 - es gibt **keine Werbung** und keine Werbe-Cookies oder -Kennungen;
 - es gibt **keine Analysedienste** und keine Tracking-Cookies oder Pixel;
 - wir setzen **kein Fingerprinting** und kein websiteübergreifendes Tracking ein;
 - wir nutzen **keine IP-Geolokalisierungsdienste**;
 - wir erheben **wissentlich keine sensiblen personenbezogenen Daten** (etwa Gesundheits-, biometrische oder Finanzdaten) und keine Daten von Kindern.
 
-Sollten wir künftig Analysedienste, Werbung, ein Kontaktformular, Kommentare oder eine andere Funktion einführen, die personenbezogene Daten verarbeitet, aktualisieren wir diese Erklärung, bevor die Funktion startet. Sollten wir einen kostenlosen Analysedienst einsetzen, nennen wir das Tool, beschreiben, was es erhebt, und holen, wo das Gesetz es verlangt, vorher Ihre Einwilligung ein.
+Sollten wir künftig Analysedienste, Werbung, Kommentare oder eine andere Funktion einführen, die personenbezogene Daten verarbeitet, aktualisieren wir diese Erklärung, bevor die Funktion startet. Sollten wir einen kostenlosen Analysedienst einsetzen, nennen wir das Tool, beschreiben, was es erhebt, und holen, wo das Gesetz es verlangt, vorher Ihre Einwilligung ein.
 
 ## 4. Rechtsgrundlagen der Verarbeitung
 
@@ -95,13 +96,15 @@ Wir verwenden Ihre Daten nicht für Werbung, Profiling oder automatisierte Entsc
 
 ## 6. Cookies und ähnliche Technologien
 
-Die Website setzt derzeit keine eigenen Cookies und nutzt keine Tracking-Technologien. Sie verwendet die in Abschnitt 2.4 beschriebenen localStorage-Einträge ausschließlich für Ihre Spracheinstellung. Alle Einzelheiten, auch dazu, was geschieht, wenn Sie Links zu Seiten Dritter folgen, finden Sie in unserer [Cookie-Richtlinie](/de/cookie-richtlinie/).
+Die Website setzt derzeit keine eigenen Cookies und nutzt keine Tracking-Technologien. Sie verwendet die in Abschnitt 2.4 beschriebenen localStorage-Einträge ausschließlich für Ihre Spracheinstellung. Alle Einzelheiten, auch dazu, was geschieht, wenn Sie Links zu Seiten Dritter folgen, finden Sie in unserer [Cookie-Richtlinie](/de/cookie-richtlinie/). Auf den Seiten mit dem Kontaktformular wird Cloudflare Turnstile zum Bot-Schutz geladen; es setzt keine Werbe- oder Tracking-Cookies (siehe [Cookie-Richtlinie](/de/cookie-richtlinie/)).
 
 ## 7. Wer Daten erhält (Auftragsverarbeiter und Empfänger)
 
 Wir verkaufen oder vermieten keine personenbezogenen Daten. Daten können bei folgenden Stellen verarbeitet werden:
 
 - **Google (Firebase Hosting und zugehörige Infrastruktur):** hostet die Website und verarbeitet Server- und CDN-Protokolle als unser Dienstleister. Auch die Google-Anmeldung für den Administrationsbereich nur für den Betreiber wird von Google bereitgestellt. Google verarbeitet Daten nach seinen eigenen Bedingungen und seiner eigenen Datenschutzerklärung.
+- **Cloudflare:** stellt Turnstile (Bot-Schutz im Kontaktformular), einen Worker, der das Formular verarbeitet und die Anfragehäufigkeit begrenzt, sowie Email Routing zur Weiterleitung Ihrer Nachricht bereit. Cloudflare verarbeitet Ihre IP-Adresse und den Inhalt Ihrer Nachricht in unserem Auftrag als Auftragsverarbeiter.
+- **Google (Mail):** empfängt Ihre Nachricht im Postfach des Website-Betreibers als unser E-Mail-Dienstleister und Empfänger.
 - **YouTube (Google) und Meta (Facebook):** Die Website verlinkt auf unsere Kanäle. Wenn Sie einen Link anklicken und die Website verlassen, erhalten YouTube oder Meta Ihre Daten nach ihren eigenen Richtlinien und setzen gegebenenfalls Cookies (siehe Abschnitt 11). Wir binden deren Player oder Widgets derzeit nicht in die Website ein.
 - **Andere verlinkte Websites:** Artikel und Ressourcen können auf externe Seiten verweisen, etwa von Anbietern von KI-Tools. Sobald Sie die Website verlassen, gelten die Datenschutzpraktiken der jeweiligen Seite.
 - **Berater und Behörden:** soweit erforderlich, um Gesetze einzuhalten, unsere Rechte zu schützen oder auf ein rechtmäßiges Ersuchen zu reagieren.
@@ -109,13 +112,14 @@ Wir verkaufen oder vermieten keine personenbezogenen Daten. Daten können bei fo
 
 ## 8. Übermittlung in Drittländer
 
-Unser Hosting-Anbieter betreibt eine weltweite Infrastruktur, sodass Protokolle zu Ihrem Besuch in anderen Ländern als Ihrem eigenen verarbeitet werden können, auch in den USA. Soweit die DSGVO, die UK-GDPR oder vergleichbare Gesetze anwendbar sind, stützen sich solche Übermittlungen auf Garantien des Anbieters, etwa einen Angemessenheitsbeschluss, die Standardvertragsklauseln der Europäischen Kommission (und gegebenenfalls den UK-Zusatz bzw. das IDTA) oder andere zulässige Übermittlungsmechanismen (Art. 44 ff. DSGVO). Auskunft über diese Garantien erhalten Sie auf Anfrage über den oben genannten Kontaktweg.
+Unser Hosting-Anbieter betreibt eine weltweite Infrastruktur, sodass Protokolle zu Ihrem Besuch in anderen Ländern als Ihrem eigenen verarbeitet werden können, auch in den USA. Soweit die DSGVO, die UK-GDPR oder vergleichbare Gesetze anwendbar sind, stützen sich solche Übermittlungen auf Garantien des Anbieters, etwa einen Angemessenheitsbeschluss, die Standardvertragsklauseln der Europäischen Kommission (und gegebenenfalls den UK-Zusatz bzw. das IDTA) oder andere zulässige Übermittlungsmechanismen (Art. 44 ff. DSGVO). Auskunft über diese Garantien erhalten Sie auf Anfrage über den oben genannten Kontaktweg. Das Kontaktformular nutzt Cloudflare und Google Mail, die ebenfalls weltweit tätig sind; daher können die Daten, die Sie darüber senden, in den USA oder in anderen Ländern verarbeitet werden. Soweit die DSGVO, die UK-GDPR oder vergleichbare Gesetze anwendbar sind, stützen wir uns bei diesen Anbietern auf die oben beschriebenen Arten von Garantien.
 
 ## 9. Speicherdauer
 
 - **Server-Protokolle:** werden vom Hosting-Anbieter für den in dessen eigenen Richtlinien genannten Zeitraum aufbewahrt. Wir kontrollieren oder verlängern diesen Zeitraum nicht.
 - **Spracheinstellung:** bleibt in Ihrem Browser, bis Sie sie löschen; wir können sie weder sehen noch für Sie entfernen.
-- **Korrespondenz:** wird nur so lange aufbewahrt, wie es zur Bearbeitung Ihres Anliegens und etwaiger Rückfragen nötig ist, und danach gelöscht. Wir können sie länger aufbewahren, wenn das Gesetz es verlangt oder wenn sie zur Verteidigung von Rechtsansprüchen benötigt wird.
+- **Korrespondenz:** wird nur so lange aufbewahrt, wie es zur Bearbeitung Ihres Anliegens und etwaiger Rückfragen nötig ist, und danach gelöscht. Nachrichten aus dem Kontaktformular werden nicht in einer Datenbank gespeichert und nicht auf unseren Servern kopiert; sie liegen nur im Postfach des Betreibers. Sie können jederzeit die Löschung Ihrer Nachricht verlangen, indem Sie uns unter {{contact}} schreiben. Wir können sie länger aufbewahren, wenn das Gesetz es verlangt oder wenn sie zur Verteidigung von Rechtsansprüchen benötigt wird.
+- **Technische Daten des Kontaktformulars:** Ihre IP-Adresse wird von Cloudflare (Turnstile und der Worker zur Begrenzung der Anfragehäufigkeit) nur zur Durchführung der Prüfung verarbeitet und von uns nicht gespeichert; es gelten die eigenen Aufbewahrungsregeln von Cloudflare.
 - **Alles Übrige:** Weitere personenbezogene Daten von Besuchern speichern wir nicht.
 
 ## 10. Sicherheit
@@ -130,7 +134,7 @@ Die Website enthält Links zu YouTube, Facebook und anderen externen Websites. W
 
 Je nachdem, wo Sie leben, stehen Ihnen einige oder alle der folgenden Rechte zu. Wir erfüllen sie für alle Besucher, soweit uns das zumutbar möglich ist, auch wenn das Gesetz es nicht ausdrücklich verlangt.
 
-### 12.1 EU/EWR, Deutschland, Österreich und Schweiz (DSGVO, UK-GDPR)
+### 12.1 EU/EWR, Deutschland, Österreich, Schweiz und Vereinigtes Königreich (DSGVO, UK-GDPR)
 
 Nach der DSGVO haben Sie, soweit anwendbar, folgende Rechte:
 

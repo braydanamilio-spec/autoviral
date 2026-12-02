@@ -34,7 +34,7 @@ The Site is hosted on Firebase Hosting, a service of Google. These logs are gene
 
 ### 2.2 Correspondence
 
-If you contact us, for example by email or through a contact method we publish, we receive the content of your message and the details you choose to include, such as your name and email address. A contact form is listed as "coming soon" and does not exist yet. Before it launches we will update this policy to describe what it collects.
+If you contact us, for example by email or through the contact form, we receive the content of your message and the details you choose to include. The contact form on the [Contact](/contact/) and [Work with us](/partnerships/) pages collects your name, email address, topic, subject, message and the interface language of the page. We use these details only to reply to you: not for marketing or a newsletter, not for profiling, and we do not sell or share them. To protect the form against bots and abuse, your IP address is processed technically (not stored by us) by Cloudflare Turnstile (bot protection, no advertising cookies) and by a Cloudflare Worker that applies rate limiting. Your message is delivered by email to the site operator's mailbox (Google mail) through Cloudflare Email Routing. We keep no database and no copy of messages on our own servers. Cloudflare and Google act as processors or recipients (see section 7).
 
 ### 2.3 Owner-only administration area
 
@@ -47,6 +47,7 @@ Some things happen only inside your browser and are never sent to us or to any s
 - **Language choice:** if you manually pick a language in the language switcher, the Site stores one functional item in your browser's localStorage under the key `lang` (with a value of en, vi, pt, de or fr) so your choice is remembered on later visits. If you dismiss the language-suggestion banner, it stores `langbar` with the value 1 so the banner does not reappear. These items are not cookies, are not used for tracking, never leave your browser, and you can clear them at any time in your browser settings. Nothing is stored unless you make the choice.
 - **Language suggestion:** on a first visit to the English home and guide pages, the Site reads your browser's language setting (navigator.languages) and your time zone locally in your browser to suggest, or open, the matching language. This is not sent to any server, and no IP geolocation service is used.
 - **Search and token estimator:** the search page and the token estimator run in your browser. What you type into them is processed on your device and is not sent to us.
+- **Free tools and the video maker:** the free tools on this site, including the video maker, run entirely in your browser. The text, settings and videos you create are not uploaded to our servers. If we ever enable an optional AI script helper, the topic you type would be sent to our server and a third-party AI provider to generate a draft, and we would update this policy first.
 
 Because this data stays on your device, we do not receive it and cannot access it.
 
@@ -60,14 +61,14 @@ To avoid any doubt, at the date of this policy the Site:
 
 - has **no user accounts**, registration or login for visitors;
 - has **no comments**, forums or user-generated content;
-- has **no forms** that collect personal data (the contact form is not live yet);
+- has **no forms** that collect personal data other than the contact form described in section 2.2;
 - has **no advertising** and no advertising cookies or identifiers;
 - has **no analytics** and no tracking cookies or pixels;
 - does **not use fingerprinting** or cross-site tracking;
 - does **not use IP geolocation services**;
 - does **not knowingly collect sensitive personal data** (such as health, biometric or financial data) or data about children.
 
-If we ever add analytics, advertising, a contact form, comments or any other feature that processes personal data, we will update this policy before the feature goes live. If we add free analytics, we will name the tool, describe what it collects and, where the law requires it, ask for your consent first.
+If we ever add analytics, advertising, comments or any other feature that processes personal data, we will update this policy before the feature goes live. If we add free analytics, we will name the tool, describe what it collects and, where the law requires it, ask for your consent first.
 
 ## 4. Legal bases for processing
 
@@ -95,13 +96,15 @@ We do not use your data for advertising, profiling or automated decision-making,
 
 ## 6. Cookies and similar technologies
 
-The Site currently sets no cookies of its own and uses no tracking technologies. It uses the browser localStorage items described in section 2.4 only for your language preference. Full details, including what happens when you follow links to third-party sites, are in our [Cookie Policy](/cookie-policy/).
+The Site currently sets no cookies of its own and uses no tracking technologies. It uses the browser localStorage items described in section 2.4 only for your language preference. Full details, including what happens when you follow links to third-party sites, are in our [Cookie Policy](/cookie-policy/). On the pages that contain the contact form, Cloudflare Turnstile is loaded for bot protection; it sets no advertising or tracking cookies (see the [Cookie Policy](/cookie-policy/)).
 
 ## 7. Who receives data (processors and recipients)
 
 We do not sell or rent personal data. Data may be handled by the following parties:
 
 - **Google (Firebase Hosting and related infrastructure):** hosts the Site and processes server and CDN logs as our service provider. The Google sign-in used for the owner-only admin area is also provided by Google. Google handles data under its own terms and privacy policy.
+- **Cloudflare:** provides Turnstile (bot protection on the contact form), a Worker that handles the form and applies rate limiting, and Email Routing that forwards your message. Cloudflare processes your IP address and the content of your message on our behalf, as our processor.
+- **Google (mail):** receives your message in the site operator's mailbox as our email service provider and recipient.
 - **YouTube (Google) and Meta (Facebook):** the Site links to our channels. When you click a link and leave the Site, YouTube or Meta receives your data under their own policies and may set cookies (see section 11). We do not embed their players or widgets on the Site at this time.
 - **Other linked websites:** articles and resources may link to external sites such as AI tool providers. Once you leave the Site, that site's own privacy practices apply.
 - **Professional advisers and authorities:** where necessary to comply with law, protect our rights or respond to a lawful request.
@@ -109,13 +112,14 @@ We do not sell or rent personal data. Data may be handled by the following parti
 
 ## 8. International transfers
 
-Our hosting provider operates a global infrastructure, so logs about your visit may be processed in countries other than your own, including the United States. Where the GDPR, UK GDPR or similar laws apply, such transfers rely on safeguards put in place by the provider, such as an adequacy decision, the European Commission's Standard Contractual Clauses (and the UK addendum or IDTA where relevant) or other lawful transfer mechanisms. You can ask us for information about these safeguards through the contact method above.
+Our hosting provider operates a global infrastructure, so logs about your visit may be processed in countries other than your own, including the United States. Where the GDPR, UK GDPR or similar laws apply, such transfers rely on safeguards put in place by the provider, such as an adequacy decision, the European Commission's Standard Contractual Clauses (and the UK addendum or IDTA where relevant) or other lawful transfer mechanisms. You can ask us for information about these safeguards through the contact method above. The contact form relies on Cloudflare and Google mail, which also operate globally, so what you send through it may be processed in the United States or other countries. Where the GDPR, UK GDPR or similar laws apply, the same kinds of safeguards described above are relied on for these providers.
 
 ## 9. How long we keep data
 
 - **Server logs:** retained by the hosting provider for the period set out in its own policies. We do not control or extend that period.
 - **Language preference:** stays in your browser until you clear it; we cannot see or remove it for you.
-- **Correspondence:** kept only as long as needed to handle your request and any follow-up, and then deleted. We may keep it longer where the law requires or where needed to defend legal claims.
+- **Correspondence:** kept only as long as needed to handle your request and any follow-up, and then deleted. Messages from the contact form are not stored in a database or copied on our servers; they exist only in the operator's mailbox. You can ask us to delete your message at any time by writing to {{contact}}. We may keep it longer where the law requires or where needed to defend legal claims.
+- **Contact form technical data:** your IP address is processed by Cloudflare (Turnstile and the rate-limiting Worker) only to run the check, and is not stored by us; Cloudflare's own retention rules apply.
 - **Anything else:** we keep no other visitor personal data.
 
 ## 10. Security

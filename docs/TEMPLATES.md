@@ -57,3 +57,20 @@ Mix 3–5 different visual types per video (not only bars/big); open with hook/h
 ## Notes
 - Audio cache path is now `out/audio/<script-file-name>/NNN.mp3` (was hard-coded `tokens.<lang>`, which would have reused ep-1 audio for ep 2–5).
 - Stitch MCP project "AutoViral Scenes v2" holds the first layout reference; two later theme/catalogue generations timed out and were not retrieved, so the 10 themes/22 templates are coded directly from the style guide.
+
+
+## Illustration kit + visual director (added 2026-12-02, "make visuals match what is said")
+Reference study: frames of the two owner sample videos (Quantization, CUDA) were extracted once to `out/ref/{q,c}` (+ `sheet_*.png`). Formula learned (recreated, not copied): persistent topic mock-ups (laptop+terminal, RAM/VRAM slot bars, bit/byte cells, number lines, CPU/GPU core grids, code window with highlighted line, library/runtime pipeline), ONE big yellow caption pill per scene, subtitle with highlighted key words, red error states vs green OK, "?" placeholders, recap list, cliffhanger with Like/Share/Save. Side-by-side: `out/preview/compare_1.png`, `compare_2.png`; all 36 scenes of the gold script: `out/preview/sheet_tokens_en_all.png`; kit catalogue: `sheet_kit.png`.
+
+One scene type does it all: `{"v":"vis","step":2,"say":"...","sub":"... *highlight* ...","caption":"BIG KEY PHRASE","tone":"yellow|red|green|cyan","headline":["hook","lines"],"tag":"[concerned]","visual":{"kind":"...", ...params}}`.
+`*word*` in `sub` = yellow highlight (never in `say`: TTS reads `say`). `caption` is the bottom-anchored pill, `headline` big hook text on top; the visual is centred between them and collision-checked.
+
+Native kinds (kit.py): `laptop` {lines,status ok|error|loading,progress,title} · `editor` {file,lines,hl} (syntax highlight, typing) · `membar` {label,total,unit,segments[{label,value,color}]} (overflow turns red) · `ctxgrid` {cells,cols,segments[{label,count,color}],drop,drop_label} · `tokenize` {pieces,text,count_label} · `bits` {token,id,bits,label} · `network` {layers,in,out} (animated signal) · `cpugpu` {a,b={name,cores,color,note}} · `flowicons` {nodes[{icon,label}]} (icons: user tokens brain file api agent db cloud server key chip gpu ram folder + all scene icons) · `bars` {items[{label,value,color,note}],unit,log,limit} · `equation` {terms[str|{t,s,c}]} · `cache` {rows[{label,hit,cost}],saved} · `agent_loop` {nodes,center}.
+Any other template name is also a valid `kind` and receives the same area: donut gauge counter race versus statgrid timeline flow chat table mascot quote tipcard beforeafter mythfact steps code shock iconrow chips hookq cta.
+
+Gold standard: `render/tokens.en.json` (36 scenes, ~141 s, 26 distinct visual kinds). Old 16-scene version: `render/legacy/tokens.en.v1.json`; its Brian audio moved to `out/audio_old/tokens.en.v1/` (new script = new narration; audio cache is now hash-stamped, so a changed `say` regenerates only that scene).
+Other languages: `python3 render/render.py --i18n render/tokens.en.json pt-BR` writes `tokens.pt-BR.v2.json` (`"base":"tokens.en.json"` + say/sub/caption/headline/visual texts to translate); at load time the base visuals are deep-merged, so layout/animation stay identical and only words change. (Old pt-BR/de/fr files are untouched until translated.)
+
+### Visual-director checklist (`python3 render/render.py --direct render/tokens.en.json`, warnings only)
+35-45 scenes · 90-150 s · each scene 3-6 s (≈ 8-10 spoken words) · hook ≤ 5 s with headline + mock-up · pattern-interrupt (shock/stamp) in scenes 1-4 · every scene has a `visual` that shows what is being said · a concrete number/figure in most scenes · a different visual kind than the previous scene · mid-video question · recap (steps titled RECAP) · last scene = cliffhanger/cta. 
+Limits: scenes are single-state visuals (no persistent cumulative "stage" like the reference, where panels stay and fill across scenes); that would be the next upgrade.

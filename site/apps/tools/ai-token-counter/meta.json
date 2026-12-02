@@ -1,0 +1,159 @@
+{
+ "related": [
+  "tokens",
+  "context",
+  "caching"
+ ],
+ "see_also": [
+  "context-window-checker",
+  "prompt-caching-calculator",
+  "ai-model-price-compare"
+ ],
+ "lang": {
+  "en": {
+   "name": "AI Token Counter & Cost Calculator",
+   "card": "Paste text, see estimated tokens and what it costs on Claude, GPT and Gemini models.",
+   "title": "AI Token Counter & API Cost Calculator (Claude, GPT, Gemini)",
+   "h1": "AI token counter and API cost calculator",
+   "desc": "Free token counter and cost calculator for Claude, GPT and Gemini. Paste text, get an estimated token count and the price per request. Runs in your browser.",
+   "intro": "Paste a prompt or document to see roughly how many tokens it is and what one request (or thousands) would cost across current Claude, OpenAI and Gemini models. Nothing leaves your browser.",
+   "how": [
+    "Paste or type your text, or pick an example.",
+    "Choose a model and set how many output tokens you expect and how many requests you will send.",
+    "Read the estimated tokens, the context-window fit and the cost; the table below compares every model on the same input.",
+    "If you know the exact token count (from the provider's API), enter it under 'I know the exact token count' to replace the estimate.",
+    "Use 'Copy share link' to send your setup to a teammate."
+   ],
+   "method": "A real tokenizer is a model-specific vocabulary, and the vocabularies of Claude and Gemini are not published as code we can run locally, so this page uses a transparent rule of thumb instead: English-like words count about one token per 4 letters, digits about one token per 3, CJK characters one each, other letters (such as Vietnamese words with accents) about one token per 2.5 characters, and each symbol or emoji one or two. The shown range is a deliberately wide assumed band, not a measured error. Cost = tokens ÷ 1,000,000 × the price per million tokens listed by the provider on the verified date; long-context price tiers and scheduled price changes are applied when the data file says so.",
+   "faq": [
+    [
+     "How accurate is the token count?",
+     "It is an estimate from a rule of thumb, not the model's own tokenizer. Treat it as a planning number. For exact input counts, use the provider's token-counting endpoint (for example Anthropic's count tokens API) or OpenAI's open-source tiktoken for OpenAI models."
+    ],
+    [
+     "Where do the prices come from?",
+     "Each price was copied from the provider's official pricing page on the date shown in the 'Prices last verified' badge. The price comparison tool lists the source link for every provider."
+    ],
+    [
+     "Is my text uploaded anywhere?",
+     "No. All counting happens in your browser. The share link keeps short texts inside the URL fragment (after #), which is not sent to any server."
+    ],
+    [
+     "Why does the same text cost different amounts on different models?",
+     "Providers charge different prices per million input and output tokens, and some apply higher prices above a long-prompt threshold."
+    ],
+    [
+     "Does it include caching or batch discounts?",
+     "No, it uses standard prices. See the prompt caching calculator for repeated prompts."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Đếm token AI & tính chi phí API",
+   "card": "Dán văn bản, xem số token ước tính và chi phí trên Claude, GPT, Gemini.",
+   "title": "Đếm token AI & tính chi phí API (Claude, GPT, Gemini)",
+   "h1": "Công cụ đếm token AI và tính chi phí API",
+   "desc": "Công cụ miễn phí đếm token và tính chi phí cho Claude, GPT, Gemini. Dán văn bản để xem số token ước tính và giá mỗi lượt gọi. Chạy ngay trong trình duyệt.",
+   "intro": "Dán prompt hoặc tài liệu để xem khoảng bao nhiêu token và một lượt gọi (hoặc hàng nghìn lượt) tốn bao nhiêu trên các mô hình Claude, OpenAI và Gemini hiện hành. Không có gì rời khỏi trình duyệt của bạn.",
+   "how": [
+    "Dán hoặc gõ văn bản, hoặc chọn một ví dụ.",
+    "Chọn mô hình, nhập số token đầu ra dự kiến và số lượt gọi.",
+    "Xem token ước tính, mức độ vừa cửa sổ ngữ cảnh và chi phí; bảng bên dưới so sánh mọi mô hình trên cùng đầu vào.",
+    "Nếu bạn biết số token chính xác (từ API của nhà cung cấp), nhập vào mục 'Tôi biết số token chính xác' để thay cho ước tính.",
+    "Bấm 'Chép liên kết chia sẻ' để gửi cấu hình cho đồng đội."
+   ],
+   "method": "Bộ tách token thật là bảng từ vựng riêng của từng mô hình; bộ của Claude và Gemini không được công bố dưới dạng mã chạy cục bộ được, nên trang này dùng quy tắc kinh nghiệm minh bạch: từ giống tiếng Anh khoảng 1 token mỗi 4 chữ cái, chữ số khoảng 1 token mỗi 3 chữ số, chữ Hán/Nhật/Hàn 1 token mỗi ký tự, các chữ cái khác (như từ tiếng Việt có dấu) khoảng 1 token mỗi 2,5 ký tự, mỗi ký hiệu hoặc emoji 1 đến 2. Khoảng hiển thị là biên độ giả định rộng, không phải sai số đã đo. Chi phí = token ÷ 1.000.000 × giá mỗi triệu token do nhà cung cấp công bố tại ngày xác minh; mức giá ngữ cảnh dài và thay đổi giá theo lịch được áp dụng khi tệp dữ liệu ghi rõ.",
+   "faq": [
+    [
+     "Số token chính xác đến đâu?",
+     "Đây là ước tính theo quy tắc kinh nghiệm, không phải bộ tách token của mô hình. Hãy xem như con số để lập kế hoạch. Muốn số chính xác, dùng API đếm token của nhà cung cấp (ví dụ API count tokens của Anthropic) hoặc tiktoken mã nguồn mở của OpenAI cho mô hình OpenAI."
+    ],
+    [
+     "Giá lấy từ đâu?",
+     "Mỗi mức giá được chép từ trang giá chính thức của nhà cung cấp vào ngày ghi trong nhãn 'Giá xác minh lần cuối'. Công cụ so sánh giá có liên kết nguồn cho từng nhà cung cấp."
+    ],
+    [
+     "Văn bản của tôi có bị tải lên đâu không?",
+     "Không. Việc đếm diễn ra trong trình duyệt. Liên kết chia sẻ giữ văn bản ngắn trong phần sau dấu # của URL, phần này không gửi lên máy chủ."
+    ],
+    [
+     "Vì sao cùng văn bản mà giá mỗi mô hình khác nhau?",
+     "Mỗi nhà cung cấp tính giá khác nhau cho mỗi triệu token đầu vào và đầu ra, và một số áp mức giá cao hơn khi prompt vượt ngưỡng dài."
+    ],
+    [
+     "Có tính giảm giá cache hoặc batch không?",
+     "Không, công cụ dùng giá tiêu chuẩn. Dùng công cụ tính prompt caching cho prompt lặp lại."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "in_label": "Your text",
+   "in_ph": "Paste a prompt, document or code here…",
+   "pre1_label": "English paragraph",
+   "pre2_label": "Vietnamese paragraph",
+   "pre3_label": "Code + JSON",
+   "pre1_text": "Large language models read text as tokens, small pieces of words. A short sentence is only a handful of tokens, but a long report can be tens of thousands. Knowing the size of your prompt helps you stay inside the context window and keep your bill predictable.",
+   "pre2_text": "Các mô hình ngôn ngữ lớn đọc văn bản dưới dạng token, những mẩu nhỏ của từ. Một câu ngắn chỉ vài token, nhưng một báo cáo dài có thể lên tới hàng chục nghìn. Biết kích thước prompt giúp bạn nằm trong cửa sổ ngữ cảnh và kiểm soát chi phí.",
+   "pre3_text": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3)); // 5\nconst users = [{ id: 1, name: \"Ann\" }, { id: 2, name: \"Bao\" }];",
+   "out_tokens": "Expected output tokens per request",
+   "requests": "Number of requests",
+   "exact_sum": "I know the exact token count",
+   "exact_label": "Exact input tokens (per request)",
+   "exact_ph": "leave empty to use the estimate",
+   "exact_help": "Get it from the provider's token-counting API or your usage logs.",
+   "k_tokens": "Input tokens (estimate)",
+   "k_range": "Assumed range",
+   "k_cw": "Characters / words",
+   "k_cost": "Total cost (USD)",
+   "fit": "Context window used (input + output)",
+   "copy_result": "Copy result",
+   "exact_used": "exact",
+   "detail": "Input {i} + output {o} for {r} request(s) at ${pi} in / ${po} out per 1M tokens.",
+   "fit_txt": "{u} of {c} tokens ({p}%).",
+   "fit_over": "This will not fit.",
+   "rep_title": "AI token estimate (aistepguide.com)",
+   "cmp_h": "Same input on every model",
+   "cmp_sub": "Cheapest first, using your token numbers and request count.",
+   "in_price": "Input $/1M",
+   "out_price": "Output $/1M",
+   "cmp_cost": "Total cost"
+  },
+  "vi": {
+   "in_label": "Văn bản của bạn",
+   "in_ph": "Dán prompt, tài liệu hoặc code vào đây…",
+   "pre1_label": "Đoạn tiếng Anh",
+   "pre2_label": "Đoạn tiếng Việt",
+   "pre3_label": "Code + JSON",
+   "pre1_text": "Large language models read text as tokens, small pieces of words. A short sentence is only a handful of tokens, but a long report can be tens of thousands. Knowing the size of your prompt helps you stay inside the context window and keep your bill predictable.",
+   "pre2_text": "Các mô hình ngôn ngữ lớn đọc văn bản dưới dạng token, những mẩu nhỏ của từ. Một câu ngắn chỉ vài token, nhưng một báo cáo dài có thể lên tới hàng chục nghìn. Biết kích thước prompt giúp bạn nằm trong cửa sổ ngữ cảnh và kiểm soát chi phí.",
+   "pre3_text": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3)); // 5\nconst users = [{ id: 1, name: \"Ann\" }, { id: 2, name: \"Bao\" }];",
+   "out_tokens": "Token đầu ra dự kiến mỗi lượt",
+   "requests": "Số lượt gọi",
+   "exact_sum": "Tôi biết số token chính xác",
+   "exact_label": "Token đầu vào chính xác (mỗi lượt)",
+   "exact_ph": "để trống để dùng ước tính",
+   "exact_help": "Lấy từ API đếm token của nhà cung cấp hoặc nhật ký sử dụng.",
+   "k_tokens": "Token đầu vào (ước tính)",
+   "k_range": "Khoảng giả định",
+   "k_cw": "Ký tự / từ",
+   "k_cost": "Tổng chi phí (USD)",
+   "fit": "Cửa sổ ngữ cảnh đã dùng (vào + ra)",
+   "copy_result": "Chép kết quả",
+   "exact_used": "chính xác",
+   "detail": "Đầu vào {i} + đầu ra {o} cho {r} lượt, giá ${pi} vào / ${po} ra mỗi 1 triệu token.",
+   "fit_txt": "{u} trên {c} token ({p}%).",
+   "fit_over": "Sẽ không vừa.",
+   "rep_title": "Ước tính token AI (aistepguide.com)",
+   "cmp_h": "Cùng đầu vào trên mọi mô hình",
+   "cmp_sub": "Rẻ nhất trước, theo số token và số lượt bạn nhập.",
+   "in_price": "Vào $/1M",
+   "out_price": "Ra $/1M",
+   "cmp_cost": "Tổng chi phí"
+  }
+ },
+ "data": [
+  "models"
+ ]
+}

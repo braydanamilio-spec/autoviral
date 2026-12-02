@@ -87,7 +87,7 @@ Alles aus unserer Anleitung zum Thema [bessere Prompts schreiben](/de/guides/bes
 
 - **Ziel und Symptom**: „Der Login schlägt mit einem 500-Fehler fehl, wenn die E-Mail-Adresse ein Pluszeichen enthält.“
 - **Überprüfung**: „Führe nach der Änderung die Tests in `tests/auth` aus.“
-- **Grenzen**: „Ändere die öffentliche API nicht“ oder „Fasse nur Dateien in `src/billing` an.“
+- **Grenzen**: „Ändere die öffentliche API nicht“ oder „Ändere nur Dateien in `src/billing`.“
 - **Referenzdateien**: Nenne die relevanten Dateinamen, damit nicht blind gesucht werden muss.
 
 Bei großen Aufgaben bitte zuerst um einen Plan: „Schlage einen Plan mit den Dateien vor, die du ändern würdest. Bearbeite noch nichts.“

@@ -2,7 +2,7 @@
 id: partnerships
 title: Parcerias e patrocínios com o AI Step Guide
 short: Parcerias
-description: Media kit para marcas e criadores de ferramentas: nossos canais, formatos, princípios editoriais e como começar um patrocínio ou parceria de afiliados.
+description: Media kit para marcas e criadores de ferramentas: canais, formatos, princípios editoriais e como começar um patrocínio ou parceria de afiliados.
 updated: 2026-12-02
 ---
 
@@ -40,4 +40,4 @@ Nosso público é formado por pessoas que estão aprendendo a usar ferramentas d
 
 ## Como começar
 
-O formulário de contato chega em breve. Por enquanto, fale com a gente pelas páginas dos canais listados acima e escreva "parceria" na mensagem. Informe o seu produto, o seu objetivo e prazos, se houver. Não envie material confidencial.
+Use o formulário abaixo ou escreva para {{contact}}. Escolha o tema parceria e informe o seu produto, o seu objetivo e prazos, se houver. Não envie material confidencial.

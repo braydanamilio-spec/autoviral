@@ -8,7 +8,7 @@ related: context, prompts, free-workflow
 seo_title: ChatGPT vs Claude vs Gemini: qual escolher?
 ---
 
-"Qual é a melhor IA?" é uma das perguntas mais comuns de quem está começando e uma das menos úteis. Os produtos da OpenAI, da Anthropic e do Google mudam o tempo todo. Recursos migram entre planos, surgem modelos novos e qualquer ranking que você leia hoje pode estar desatualizado no mês que vem. Uma pergunta melhor é: **qual assistente se encaixa no meu trabalho, no meu orçamento e nas minhas necessidades de privacidade?**
+"Qual é a melhor IA: ChatGPT, Claude ou Gemini?" é uma das perguntas mais comuns de quem está começando e uma das menos úteis. Os produtos da OpenAI, da Anthropic e do Google mudam o tempo todo. Recursos migram entre planos, surgem modelos novos e qualquer ranking que você leia hoje pode estar desatualizado no mês que vem. Uma pergunta melhor é: **qual assistente se encaixa no meu trabalho, no meu orçamento e nas minhas necessidades de privacidade?**
 
 Esta comparação de **ChatGPT vs Claude vs Gemini** não monta um ranking nem lista tabelas de recursos que envelheceriam mal. Em vez disso, entrega um conjunto de critérios e um método simples: rodar três tarefas reais suas lado a lado, dar nota aos resultados e decidir com evidências. O método continua valendo, não importa como os produtos mudem.
 
@@ -24,7 +24,7 @@ Por isso, desconfie de qualquer afirmação de "vencedor", inclusive a nossa. Us
 
 ## Critério 1: adequação às tarefas
 
-Comece pelo que você realmente faz. Anote as suas cinco tarefas mais comuns, por exemplo:
+Comece pelo que você realmente faz. Anote as suas tarefas mais comuns, por exemplo:
 
 - escrever e editar textos
 - resumir documentos longos
@@ -91,7 +91,7 @@ Este é um método que leva cerca de uma hora e dá evidências em vez de opini�
 1. **Escolha três tarefas reais** do seu trabalho. Pegue tipos diferentes, como uma de escrita, uma de análise ou resumo e uma que use os seus arquivos ou uma entrada mais longa.
 2. **Escreva um prompt por tarefa** e mantenha-o idêntico entre os assistentes. Um bom ponto de partida é o nosso guia de [como escrever melhores prompts](/pt/guides/como-escrever-melhores-prompts/).
 3. **Rode cada prompt em cada assistente**, usando o plano que você de fato pagaria ou já usa. Salve as respostas.
-4. **Dê nota a cada resultado** de 1 a 5 com os mesmos critérios. Se um amigo puder embaralhar os arquivos, faça isso sem saber qual assistente gerou qual resposta.
+4. **Dê nota a cada resultado** de 1 a 5 com os mesmos critérios. Se um amigo puder embaralhar os arquivos, dê as notas sem saber qual assistente gerou qual resposta.
 5. **Some as notas práticas**: velocidade, facilidade de uso, tranquilidade com a privacidade e custo.
 6. **Repita uma vez** com um pedido de ajuste, como "deixe mais curto e mais formal", para ver como cada um lida com edição.
 
@@ -109,7 +109,7 @@ Uma planilha de notas simples:
 
 Confira os fatos em todas as respostas. Uma resposta confiante não é necessariamente correta, como explicamos no artigo sobre [alucinações de IA](/pt/guides/alucinacoes-de-ia-o-que-sao/).
 
-## Usar mais de um assistente
+## ChatGPT, Claude ou Gemini: usar mais de um assistente
 
 Você não precisa escolher só um. Muita gente mantém um assistente principal para o dia a dia e um segundo para trabalhos específicos, ou compara respostas em perguntas importantes. Os planos gratuitos tornam isso barato de testar, e o nosso guia de [ferramentas de IA grátis e fluxo de trabalho](/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/) mostra uma forma de combiná-los. Apenas mantenha uma regra sobre quais dados podem entrar em qual ferramenta.
 

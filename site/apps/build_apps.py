@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Generate the free client-side tools (/apps/...) as static pages. stdlib only.
+
+Usage:  python3 site/apps/build_apps.py [--out DIR] [--base https://aistepguide.com]
+Default out = site/apps/dist (preview). For production the website build should call
+build(out_dir=<public>, base=...) so files land in <public>/apps/ and <public>/vi/apps/.
+Hooks: build(..., header_fn=lang->html, footer_fn=lang->html) lets build.py inject the real site header/footer.
+"""
+import json, os, re, shutil, sys, html
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.dirname(HERE)
+LANGS = ["en", "vi"]            # add "pt","de","fr" when i18n/<lang>.json + meta[lang] exist; missing langs fall back to en
+ALL_LANGS = ["en", "vi", "pt", "de", "fr"]
+PREFIX = {"en": "", "vi": "/vi", "pt": "/pt", "de": "/de", "fr": "/fr"}
+TOOLS = ["ai-token-counter", "context-window-checker", "prompt-caching-calculator", "ai-model-price-compare",
+         "prompt-builder", "claude-md-generator", "llms-txt-robots-generator", "prompt-injection-checklist"]
+esc = lambda s: html.escape(str(s), quote=True)
+
+
+def jload(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def articles(lang):
+    """id -> (slug, title) read from site/content/<lang>/articles/*.md front matter."""
+    out = {}
+    d = os.path.join(SITE, "content", lang, "articles")
+    if os.path.isdir(d):
+        for fn in os.listdir(d):
+            t = open(os.path.join(d, fn), encoding="utf-8").read(2000)
+            i = re.search(r"^id:\s*(.+)$", t, re.M); ti = re.search(r"^title:\s*(.+)$", t, re.M)
+            if i and ti:
+                out[i.group(1).strip()] = (fn[:-3], ti.group(1).strip().strip('"\''))
+    return out
+
+
+def L(lang, d):
+    """pick language from a dict with en fallback"""
+    return d.get(lang) or d["en"]
+
+
+def default_header(lang, ui):
+    p = PREFIX[lang]
+    sw = "".join('<a href="%s" hreflang="%s"%s>%s</a>' % ((PREFIX[l] + "/apps/" if l != "en" else "/apps/"), l, ' aria-current="true"' if l == lang else "", l.upper()) for l in LANGS)
+    return ('<header class="site"><div class="wrap"><a class="brand" href="%s/">AI <b>Step</b> Guide</a><nav class="main" aria-label="Main">'
+            '<a href="%s/guides/">%s</a><a href="%s/apps/" aria-current="page">%s</a><a href="%s/tools/">%s</a>%s</nav></div></header>'
+            % (p or "/", p, esc(ui["nav_guides"]), p, esc(ui["nav_apps"]), p, esc(ui["nav_estimator"]), sw))
+
+
+def default_footer(lang, ui):
+    return '<footer class="site"><div class="wrap"><p>%s</p><p>&copy; AI Step Guide</p></div></footer>' % esc(ui["privacy_local"])
+
+
+def css_tag(ap):
+    if ap is None:   # preview mode: inline everything (used for file:// screenshots)
+        return "<style>%s</style>" % open(os.path.join(HERE, "static", "apps.css"), encoding="utf-8").read()
+    return '<link rel="stylesheet" href="%sapps.css">' % ap
+
+
+def js_tag(ap):
+    if ap is None:
+        return "<script>%s</script>" % open(os.path.join(HERE, "static", "apps.js"), encoding="utf-8").read()
+    return '<script src="%sapps.js"></script>' % ap
+
+
+def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, footer_fn, script="", noindex=False, ap="/apps/assets/"):
+    hl = "".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, base, u) for l, u in alts.items())
+    if "en" in alts:
+        hl += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (base, alts["en"])
+    ldj = "".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
+    return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">%s%s'
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:url" content="%s%s"><meta property="og:image" content="%s/img/og-default.png"><meta name="twitter:card" content="summary_large_image">'
+            '<meta name="theme-color" content="#0a0e1a"><link rel="icon" href="/favicon.svg" type="image/svg+xml">%s%s%s</head><body>'
+            '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s%s</body></html>'
+            % (lang, esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
+               esc(title), esc(desc), base, canonical, base, css_tag(ap), "", ldj, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), script))
+
+
+def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_fn=None, ap="/apps/assets/"):
+    out_dir = out_dir or os.path.join(HERE, "dist")
+    header_fn = header_fn or default_header; footer_fn = footer_fn or default_footer
+    common = {l: jload(os.path.join(HERE, "i18n", l + ".json")) for l in LANGS}
+    shutil.rmtree(os.path.join(out_dir, "apps"), ignore_errors=True)
+    a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
+    for f in ("apps.css", "apps.js"):
+        shutil.copy(os.path.join(HERE, "static", f), a_out)
+    art = {l: articles(l) for l in LANGS}
+    metas = {t: jload(os.path.join(HERE, "tools", t, "meta.json")) for t in TOOLS if os.path.exists(os.path.join(HERE, "tools", t, "meta.json"))}
+    built = []
+    for lang in LANGS:
+        ui0 = common[lang]
+        # index
+        cards = ""
+        for t, m in metas.items():
+            c = L(lang, m["lang"])
+            cards += '<li><a href="%s/apps/%s/"><b>%s</b><span>%s</span></a></li>' % (PREFIX[lang], t, esc(c["name"]), esc(c["card"]))
+        body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><ul class="tools-grid">%s</ul>'
+                '<p class="note">%s</p>' % (PREFIX[lang] or "/", esc(ui0["home"]), esc(ui0["nav_apps"]), esc(ui0["idx_h1"]), esc(ui0["idx_sub"]), cards, esc(ui0["privacy_local"])))
+        alts = {l: PREFIX[l] + "/apps/" for l in LANGS}
+        ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": ui0["idx_h1"], "description": ui0["idx_sub"], "url": base + PREFIX[lang] + "/apps/"}]
+        d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps"); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, ui0["idx_title"], ui0["idx_sub"], PREFIX[lang] + "/apps/", alts, ld, body, ui0, header_fn, footer_fn, ap=ap))
+        built.append(PREFIX[lang] + "/apps/")
+        for t, m in metas.items():
+            c = L(lang, m["lang"]); ui = dict(ui0); ui.update(L(lang, m["ui"]))
+            tdir = os.path.join(HERE, "tools", t)
+            raw = open(os.path.join(tdir, "body.html"), encoding="utf-8").read()
+            vals = dict(ui); vals.update({"h1": c["h1"], "sources_url": "#"})
+            tool_html = re.sub(r"\{\{(\w+)\}\}", lambda mo: esc(vals.get(mo.group(1), "{{%s}}" % mo.group(1))), raw)
+            left = re.findall(r"\{\{(\w+)\}\}", tool_html)
+            if left:
+                print("WARN %s/%s missing keys: %s" % (lang, t, sorted(set(left))))
+            how = "".join("<li>%s</li>" % esc(x) for x in c["how"])
+            faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in c["faq"])
+            rel = ""
+            for rid in m["related"]:
+                if rid in art[lang]:
+                    sl, ti = art[lang][rid]; rel += '<li><a href="%s/guides/%s/">%s</a></li>' % (PREFIX[lang], sl, esc(ti))
+            sib = "".join('<li><a href="%s/apps/%s/">%s</a></li>' % (PREFIX[lang], o, esc(L(lang, metas[o]["lang"])["name"])) for o in m.get("see_also", []) if o in metas)
+            body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s</span> <span class="badge">%s</span></p>'
+                    '%s<h2>%s</h2><ol>%s</ol><h2>%s</h2><p>%s</p><h2>%s</h2>%s<h2>%s</h2><ul class="related">%s</ul>%s<p class="note">%s</p>'
+                    % (PREFIX[lang] or "/", esc(ui["home"]), PREFIX[lang], esc(ui["nav_apps"]), esc(c["name"]), esc(c["h1"]), esc(c["intro"]), esc(ui["free_badge"]), esc(ui["local_badge"]),
+                       tool_html, esc(ui["how_h"]), how, esc(ui["method_h"]), esc(c["method"]), esc(ui["faq_h"]), faq, esc(ui["related_h"]), rel,
+                       ('<h2>%s</h2><ul class="related">%s</ul>' % (esc(ui["more_tools"]), sib)) if sib else "", esc(ui["privacy_local"])))
+            url = PREFIX[lang] + "/apps/%s/" % t
+            alts = {l: PREFIX[l] + "/apps/%s/" % t for l in LANGS}
+            ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": c["name"], "description": c["desc"], "url": base + url, "applicationCategory": "DeveloperApplication",
+                   "operatingSystem": "Any (web browser)", "inLanguage": lang, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": True},
+                  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]},
+                  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                      {"@type": "ListItem", "position": 1, "name": ui["home"], "item": base + (PREFIX[lang] or "/")},
+                      {"@type": "ListItem", "position": 2, "name": ui["nav_apps"], "item": base + PREFIX[lang] + "/apps/"},
+                      {"@type": "ListItem", "position": 3, "name": c["name"], "item": base + url}]}]
+            js = tool_js = open(os.path.join(tdir, "tool.js"), encoding="utf-8").read()
+            ui_json = json.dumps(ui, ensure_ascii=False).replace("</", "<\\/")
+            inl = "".join('<script id="data-%s" type="application/json">%s</script>' % (k, open(os.path.join(HERE, "data", k + ".json"), encoding="utf-8").read().replace("</", "<\\/")) for k in m.get("data", []))
+            script = ('<script id="i18n" type="application/json">%s</script>%s%s<script>%s</script>' % (ui_json, inl, js_tag(ap), tool_js))
+            d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps", t); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, c["title"], c["desc"], url, alts, ld, body, ui, header_fn, footer_fn, script, ap=ap))
+            built.append(url)
+    # sitemap fragment for the website session (urls + hreflang)
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for u in built:
+        slug = u.replace("/vi/apps/", "/apps/")
+        sm.append("<url><loc>%s%s</loc>%s</url>" % (base, u, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, base, PREFIX[l] + slug) for l in LANGS)))
+    sm.append("</urlset>")
+    open(os.path.join(out_dir, "apps", "sitemap-apps.xml"), "w", encoding="utf-8").write("\n".join(sm))
+    return built
+
+
+if __name__ == "__main__":
+    out = None; base = os.environ.get("SITE_BASE_URL", "https://aistepguide.com")
+    a = sys.argv[1:]
+    if "--out" in a: out = a[a.index("--out") + 1]
+    if "--base" in a: base = a[a.index("--base") + 1]
+    ap = None if "--inline" in a else "/apps/assets/"
+    b = build(out, base, ap=ap)
+    print("built %d pages" % len(b))

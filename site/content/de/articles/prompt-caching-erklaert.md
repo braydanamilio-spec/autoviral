@@ -26,7 +26,7 @@ Die wichtigsten Punkte:
 
 - Die Übereinstimmung muss am **Anfang** des Prompts liegen und **identisch** sein, Zeichen für Zeichen. Man nennt das einen Präfix-Treffer.
 - Der gespeicherte Zustand ist temporär. Anbieter halten ihn begrenzte Zeit vor, oft einige Minuten, und verlängern diese Zeit bei erneuter Nutzung. Die genauen Zeiten unterscheiden sich und sind teils konfigurierbar, lies also die Dokumentation.
-- Die Antwort ist von der gleichen Art wie ohne Caching. Caching optimiert, wie die Eingabe verarbeitet wird. Das Verhalten des Modells ändert es nicht.
+- Du bekommst dieselbe Art von Antwort wie ohne Caching. Caching optimiert nur, wie die Eingabe verarbeitet wird, am Verhalten des Modells ändert es nichts.
 
 ## Wie die Preise typischerweise funktionieren
 
@@ -94,6 +94,12 @@ Diese Ansätze lassen sich gut kombinieren. Ein verbreitetes Design besteht aus 
 
 Bei API-Nutzung liest du die Nutzungsangaben, die mit jeder Antwort zurückkommen. Die Anbieter melden, wie viele Eingabe-Tokens in den Cache geschrieben, aus dem Cache gelesen und normal verarbeitet wurden. Bleibt die Zahl der Lesezugriffe bei null, obwohl du Treffer erwartest, ändert sich dein Präfix wahrscheinlich zwischen den Anfragen, oder der Prompt ist kürzer als das Minimum.
 
+## Ein Rechenbeispiel zum Einstieg
+
+Bleiben wir beim Support-Bot aus dem ersten Abschnitt. Seine Anweisungen und Referenztexte umfassen 6.000 Tokens, jede Kundenfrage kommt mit 50 Tokens dazu. Ohne Caching rechnest du bei tausend Fragen pro Tag mit rund sechs Millionen verarbeiteten Eingabe-Tokens. Mit Caching wird das Präfix von 6.000 Tokens nur gelegentlich neu geschrieben und ansonsten aus dem Cache gelesen, zu einem Bruchteil des normalen Eingabepreises. Wie groß die Ersparnis tatsächlich ausfällt, hängt von Anbieter, Modell, Cache-Lebensdauer und der Häufigkeit deiner Anfragen ab, rechne deshalb mit den aktuellen Preisen deines Anbieters nach.
+
+Wichtig ist auch das Nutzungsmuster. Kommen die Anfragen über den Tag verteilt in großem Abstand, kann der Cache zwischendurch ablaufen, und du zahlst öfter den Schreibpreis. Bei einem stetigen Strom von Anfragen dagegen bleibt der Eintrag warm. Wer das Verhalten verstehen will, beobachtet die Nutzungsangaben über einige Stunden und vergleicht, wie viele Tokens gelesen und wie viele neu geschrieben wurden.
+
 ## Das Wichtigste auf einen Blick
 
 - Prompt Caching verwendet die verarbeitete Form eines identischen Prompt-Präfixes wieder.
@@ -118,7 +124,7 @@ Das hängt vom Anbieter und den Einstellungen ab. Viele Caches halten einige Min
 
 Direkte Kontrolle setzt API-Zugang voraus. Auch Nicht-Entwickler profitieren indirekt, weil viele KI-Produkte intern Caching einsetzen.
 
-### Ist Caching dasselbe wie „das Modell erinnert sich an mich"?
+### Ist Caching dasselbe wie „das Modell erinnert sich an mich“?
 
 Nein. Caching ist eine temporäre Leistungsoptimierung für identischen Text. Es ist kein Gedächtnis über dich oder deine früheren Chats.
 

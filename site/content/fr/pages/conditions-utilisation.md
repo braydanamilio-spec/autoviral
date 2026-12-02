@@ -2,7 +2,7 @@
 id: terms
 title: Conditions d'utilisation
 short: Conditions d'utilisation
-description: Les règles d'utilisation d'AI Step Guide : usage pédagogique, licence des ressources gratuites, conduite acceptable, exclusions, responsabilité et droit applicable.
+description: Règles d'utilisation d'AI Step Guide : licence des ressources gratuites, conduite acceptable, responsabilité et droit applicable.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
@@ -84,7 +84,7 @@ Dans la mesure permise par la loi, vous vous engagez à indemniser et à garanti
 
 Les présentes Conditions et tout litige en découlant sont régis par {{governing_law}}, sans égard aux règles de conflit de lois. Avant d'engager toute procédure formelle, merci de nous contacter via {{contact}} et de nous laisser une possibilité raisonnable, normalement 30 jours, de résoudre le différend à l'amiable. À défaut de règlement amiable, les litiges seront portés devant les juridictions ou l'instance désignées par {{governing_law}}.
 
-Si vous êtes un consommateur, vous pouvez en outre saisir les juridictions de votre pays de résidence et vous prévaloir des dispositions impératives de protection des consommateurs de ce pays. Rien dans cette section ne supprime ces droits. Le cas échéant, vous pouvez aussi recourir gratuitement à un médiateur de la consommation, conformément aux articles L. 611-1 et suivants du Code de la consommation, ou utiliser la plateforme de règlement en ligne des litiges de la Commission européenne lorsqu'elle est applicable. Les coordonnées du médiateur compétent, le cas échéant, seront indiquées dans nos [Mentions légales](/fr/mentions-legales/).
+Si vous êtes un consommateur, vous pouvez en outre saisir les juridictions de votre pays de résidence et vous prévaloir des dispositions impératives de protection des consommateurs de ce pays. Rien dans cette section ne supprime ces droits. Le cas échéant, vous pouvez aussi recourir gratuitement à un médiateur de la consommation, conformément aux articles L. 611-1 et suivants du Code de la consommation. Les coordonnées du médiateur compétent, le cas échéant, seront indiquées dans nos [Mentions légales](/fr/mentions-legales/).
 
 ## 12. Résiliation et modifications
 

@@ -1,6 +1,6 @@
 ---
 id: free-workflow
-title: Outils IA gratuits : un workflow complet, de l'idée à la pub
+title: Outils IA gratuits : le workflow de l'idée à la publication
 seo_title: Outils IA gratuits : workflow pour rechercher, écrire, créer
 description: Enchaîne des outils IA gratuits pour rechercher, rédiger, relire et illustrer, et apprends à rester dans les limites des offres gratuites.
 date: 2026-11-25

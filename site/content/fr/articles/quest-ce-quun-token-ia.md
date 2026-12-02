@@ -1,7 +1,7 @@
 ---
 id: tokens
 title: C'est quoi un token en IA ? Le guide simple
-description: Un token (jeton) est l'unité de texte que lisent, écrivent et facturent les IA. Comprends-le, estime-le et apprends à en dépenser moins.
+description: C'est quoi un token en IA ? Le jeton est l'unité de texte que les modèles lisent et facturent. Apprends à l'estimer et à en dépenser moins.
 date: 2026-11-18
 order: 1
 resource: tokens

@@ -1,13 +1,13 @@
 ---
 id: contact
 title: Liên hệ
-description: Cách liên hệ AI Step Guide. Biểu mẫu liên hệ sắp ra mắt; trong lúc chờ, hãy nhắn qua các kênh YouTube của chúng tôi.
+description: Cách liên hệ AI Step Guide: dùng biểu mẫu liên hệ, viết tới địa chỉ được nêu hoặc nhắn qua các kênh của chúng tôi.
 updated: 2026-12-02
 ---
 
-## Biểu mẫu liên hệ: sắp ra mắt
+## Biểu mẫu liên hệ
 
-Chúng tôi đang chuẩn bị biểu mẫu liên hệ cho câu hỏi, góp ý sửa lỗi và đề nghị hợp tác. Trong lúc chờ, cách tốt nhất là qua các kênh của chúng tôi: bình luận dưới video hoặc nhắn tin qua trang kênh.
+Hãy dùng biểu mẫu bên dưới để gửi câu hỏi, góp ý sửa lỗi hoặc đề nghị hợp tác, hoặc viết cho chúng tôi tại {{contact}}. Chúng tôi chỉ dùng thông tin của bạn để trả lời. Cách biểu mẫu hoạt động được nêu trong [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/). Bạn cũng có thể liên hệ qua các kênh của chúng tôi.
 
 ## Các kênh của chúng tôi
 

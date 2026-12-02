@@ -23,7 +23,7 @@ AI Step Guide is an educational website and a hub for our YouTube and Facebook c
 
 ## 3. How to reach us
 
-At the moment no postal address and no public email address are published here. A contact form is coming soon, and this page will be updated when it is available. Until then, please use the contact method shown above. For the current options see the [Contact](/contact/) page. We aim to answer within a reasonable time, but we cannot promise an answer to every message.
+You can reach us through the contact form on the [Contact](/contact/) page or at {{contact}}. We aim to answer within a reasonable time, but we cannot promise an answer to every message.
 
 ## 4. Our channels
 

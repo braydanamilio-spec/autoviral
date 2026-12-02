@@ -2,13 +2,13 @@
 id: contact
 title: Kontakt
 short: Kontakt
-description: So erreichst du AI Step Guide. Ein Kontaktformular folgt bald; bis dahin schreib uns über unsere YouTube-Kanäle.
+description: So erreichst du AI Step Guide: über das Kontaktformular, per Nachricht an die angegebene Adresse oder über unsere Kanäle.
 updated: 2026-12-02
 ---
 
-## Kontaktformular: bald verfügbar
+## Kontaktformular
 
-Wir bereiten ein Kontaktformular für Fragen, Korrekturen und Kooperationsanfragen vor. Bis es online ist, erreichst du uns am besten über unsere Kanäle. Hinterlasse einen Kommentar unter einem Video oder schreib uns über die Kanalseite.
+Nutze das Formular unten für Fragen, Korrekturen oder Kooperationsanfragen, oder schreib uns an {{contact}}. Wir verwenden deine Angaben nur, um dir zu antworten. Wie das Formular funktioniert, steht in der [Datenschutzerklärung](/de/datenschutz/). Du erreichst uns außerdem über unsere Kanäle.
 
 ## Unsere Kanäle
 

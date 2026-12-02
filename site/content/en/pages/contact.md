@@ -1,13 +1,13 @@
 ---
 id: contact
 title: Contact
-description: How to reach AI Step Guide. A contact form is coming soon; meanwhile, message us on our YouTube channels.
+description: How to reach AI Step Guide: use the contact form, write to us at the address shown, or message us on our channels.
 updated: 2026-12-02
 ---
 
-## Contact form: coming soon
+## Contact form
 
-We are preparing a contact form for questions, corrections and partnership enquiries. Until it is live, the best way to reach us is through our channels. Leave a comment on a video or send a message through the channel page.
+Use the form below to send a question, correction or partnership enquiry, or write to us at {{contact}}. We use your details only to reply. See the [Privacy Policy](/privacy/) for how the form works. You can also reach us through our channels.
 
 ## Our channels
 

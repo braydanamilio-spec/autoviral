@@ -23,7 +23,7 @@ AI Step Guide là website giáo dục và là trung tâm cho các kênh YouTube 
 
 ## 3. Cách liên hệ
 
-Hiện chưa công bố địa chỉ bưu điện và địa chỉ email công khai tại đây. Biểu mẫu liên hệ sẽ sớm ra mắt, và trang này sẽ được cập nhật khi có. Trong thời gian đó, vui lòng dùng phương thức liên hệ ở trên. Xem các lựa chọn hiện tại tại trang [Liên hệ](/vi/lien-he/). Chúng tôi cố gắng trả lời trong thời gian hợp lý nhưng không thể hứa sẽ trả lời mọi tin nhắn.
+Bạn có thể liên hệ chúng tôi qua biểu mẫu liên hệ ở trang [Liên hệ](/vi/lien-he/) hoặc tại {{contact}}. Chúng tôi cố gắng trả lời trong thời gian hợp lý nhưng không thể hứa sẽ trả lời mọi tin nhắn.
 
 ## 4. Các kênh của chúng tôi
 

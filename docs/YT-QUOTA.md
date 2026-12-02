@@ -1,5 +1,9 @@
 # YT-QUOTA — nâng công suất upload YouTube (2026-12-02)
 
+## ⚠️ Incident 2026-12-02 — project bị đình chỉ
+Sau khi tạo nhanh 4 project mới (`autoviral-yt-en/de/fr/vi`, cùng mục đích YouTube API, cùng lúc), Google tự động **đình chỉ cả 4 project mới VÀ project cũ `autoviral-youtube-516501`** (Console: “Request an appeal – repeatedly violating Terms of Service/AUP”; banner “potential violation of AUP detected for multiple projects you own”). Hậu quả: OAuth client cũ báo `disabled_client` ⇒ **upload/refresh token của cả 5 kênh đang không chạy**. Tôi đã dừng, không tạo thêm project, không gửi appeal.
+Owner cần: (1) vào https://console.cloud.google.com/appeal?project=autoviral-youtube-516501 (đăng nhập coralinelaini009) → mô tả: “Our own channels’ internal upload tool; created several projects for per-channel quota; no abuse” → submit; làm tương tự cho 4 project mới nếu muốn giữ. (2) Chờ Google duyệt (thường vài ngày). (3) KHÔNG tạo thêm project hàng loạt nữa. Phương án an toàn: dùng 1 project (≈6 upload/ngày) + gửi form audit/quota extension bên dưới để nâng quota thay vì nhân project; hoặc upload tay qua Studio. Giá trị client EN/DE/FR đã xoá khỏi `.env` (vô dụng).
+
 ## Vấn đề
 Quota YouTube Data API = **10.000 units/ngày / project Google Cloud** (reset 00:00 giờ Pacific). `videos.insert` = 1.600 → 1 project ≈ 6 upload/ngày. Mục tiêu 10/ngày (5 kênh × 1 long + 1 Short) ⇒ **mỗi kênh một project riêng** (mỗi kênh ≤ 2 upload ≈ 3.200 + thumb/caption ≪ 10.000).
 

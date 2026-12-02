@@ -66,7 +66,7 @@ Demande au modèle : « Résume nos décisions, nos questions en suspens et nos 
 
 ### Envoie la tranche utile, pas le fichier entier
 
-Si seul le chapitre 3 compte, colle le chapitre 3. Pour du code, partage la fonction et ses dépendances directes plutôt que tout le dépôt. Pour de très grandes collections de documents, pense à la [recherche augmentée (RAG)](/fr/guides/rag-pour-debutants/), qui retrouve automatiquement les passages pertinents.
+Si seul le chapitre 3 compte, colle le chapitre 3. Pour du code, partage la fonction et ses dépendances directes plutôt que tout le dépôt. Pour de très grandes collections de documents, pense à la [génération augmentée par récupération (RAG)](/fr/guides/rag-pour-debutants/), qui retrouve automatiquement les passages pertinents.
 
 ### Réutilise à moindre coût le contexte répété
 

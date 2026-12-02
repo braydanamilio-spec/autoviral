@@ -21,9 +21,9 @@ Tại thời điểm ban hành chính sách này, Website **không đặt cookie
 
 - chúng tôi không dùng cookie hay pixel quảng cáo;
 - chúng tôi không dùng công cụ phân tích hay đo lường;
-- không có tài khoản người dùng, bình luận hay biểu mẫu cần cookie phiên.
+- không có tài khoản người dùng hay bình luận cần cookie phiên. Biểu mẫu liên hệ dùng cơ chế chống bot, mô tả ở mục 4.
 
-Vì chúng tôi chỉ dùng những gì thực sự cần thiết hoặc mang tính chức năng theo yêu cầu của bạn, nên không cần thanh đồng ý cookie. Theo quy định ePrivacy của EU và các luật tương tự, không cần sự đồng ý đối với công nghệ thực sự cần thiết để cung cấp dịch vụ bạn yêu cầu.
+Vì chúng tôi chỉ dùng những gì thực sự cần thiết hoặc mang tính chức năng theo yêu cầu của bạn, nên không cần thanh đồng ý cookie. Theo quy định ePrivacy của EU và các luật tương tự, không cần sự đồng ý đối với công nghệ thực sự cần thiết để cung cấp dịch vụ bạn yêu cầu. Điều tương tự áp dụng, khi phù hợp, cho cơ chế chống bot của biểu mẫu liên hệ.
 
 ## 3. Bộ nhớ cục bộ: tùy chọn ngôn ngữ của bạn
 
@@ -41,6 +41,8 @@ Website cũng đọc cài đặt ngôn ngữ của trình duyệt (navigator.lan
 Website được lưu trữ trên Firebase Hosting (Google). Để cung cấp trang, máy chủ của nhà cung cấp nhận yêu cầu của bạn và có thể ghi dữ liệu kỹ thuật tiêu chuẩn vào nhật ký, như địa chỉ IP, loại trình duyệt, URL được yêu cầu và thời gian. Điều này được mô tả trong [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/) và không được thực hiện bằng cookie do chúng tôi đặt.
 
 Trình duyệt cũng có thể lưu đệm các tệp đã tải để mở Website nhanh hơn. Bộ nhớ đệm do trình duyệt kiểm soát, không dùng để nhận dạng bạn và có thể xóa trong cài đặt trình duyệt.
+
+**Biểu mẫu liên hệ và chống bot.** Trên các trang có biểu mẫu liên hệ, Website tải Cloudflare Turnstile từ challenges.cloudflare.com để phân biệt người với bot. Không dùng cookie quảng cáo hay cookie theo dõi. Vì đây là cơ chế chống bot thực sự cần thiết cho một dịch vụ bạn yêu cầu, nên khi phù hợp không cần thanh đồng ý cookie. Địa chỉ IP của bạn được xử lý về mặt kỹ thuật cho việc kiểm tra này; chi tiết có trong [Chính sách riêng tư](/vi/chinh-sach-rieng-tu/).
 
 ## 5. Cookie bên thứ ba khi bạn nhấp liên kết ra ngoài
 

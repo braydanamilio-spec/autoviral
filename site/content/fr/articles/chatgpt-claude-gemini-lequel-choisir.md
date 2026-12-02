@@ -1,6 +1,6 @@
 ---
 id: compare
-title: ChatGPT vs Claude vs Gemini : lequel choisir selon tes besoins
+title: ChatGPT vs Claude vs Gemini : lequel choisir ?
 seo_title: ChatGPT vs Claude vs Gemini : comment choisir ?
 description: ChatGPT vs Claude vs Gemini : une méthode à critères pour choisir ton assistant IA (usage, contexte, confidentialité, prix) et un test en 3 tâches.
 date: 2026-11-26

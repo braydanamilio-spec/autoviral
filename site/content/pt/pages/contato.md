@@ -2,13 +2,13 @@
 id: contact
 title: Contato
 short: Contato
-description: Como falar com o AI Step Guide. O formulário de contato chega em breve; até lá, mande uma mensagem pelos nossos canais no YouTube.
+description: Como falar com o AI Step Guide: use o formulário de contato, escreva para o endereço indicado ou mande mensagem pelos nossos canais.
 updated: 2026-12-02
 ---
 
-## Formulário de contato: em breve
+## Formulário de contato
 
-Estamos preparando um formulário de contato para dúvidas, correções e propostas de parceria. Enquanto ele não fica pronto, o melhor jeito de falar com a gente é pelos nossos canais. Deixe um comentário em um vídeo ou envie uma mensagem pela página do canal.
+Use o formulário abaixo para enviar uma dúvida, correção ou proposta de parceria, ou escreva para {{contact}}. Usamos os seus dados apenas para responder. Veja na [Política de Privacidade](/pt/politica-de-privacidade/) como o formulário funciona. Você também pode falar com a gente pelos nossos canais.
 
 ## Nossos canais
 

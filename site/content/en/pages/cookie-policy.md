@@ -21,9 +21,9 @@ At the date of this policy, the Site sets **no cookies**. In particular:
 
 - we do not use advertising cookies or pixels;
 - we do not use analytics or measurement tools;
-- there are no user accounts, comments or forms that need a session cookie.
+- there are no user accounts or comments that need a session cookie. The contact form uses bot protection, described in section 4.
 
-Because we use only what is strictly necessary or functional at your request, no consent banner is needed. Under the EU ePrivacy rules and similar laws, consent is not required for technology that is strictly necessary to provide the service you requested.
+Because we use only what is strictly necessary or functional at your request, no consent banner is needed. Under the EU ePrivacy rules and similar laws, consent is not required for technology that is strictly necessary to provide the service you requested. The same applies, where applicable, to the bot protection on the contact form.
 
 ## 3. Local storage: your language preference
 
@@ -41,6 +41,8 @@ The Site also reads your browser language setting (navigator.languages) and your
 The Site is hosted on Firebase Hosting (Google). To deliver pages, the host's servers receive your request and may record standard technical data in server logs, such as IP address, browser type, requested URL and time. This is described in the [Privacy Policy](/privacy/). It is not done through cookies set by us.
 
 Your browser may also cache downloaded files to load the Site faster. This cache is controlled by your browser, is not used to identify you, and can be cleared in your browser settings.
+
+**Contact form and bot protection.** On the pages that contain the contact form, the Site loads Cloudflare Turnstile from challenges.cloudflare.com to tell people from bots. It does not use advertising or tracking cookies. Because this is strictly necessary bot protection for a service you requested, a consent banner is not needed where applicable. Your IP address is processed technically for this check; details are in the [Privacy Policy](/privacy/).
 
 ## 5. Third-party cookies when you click out
 

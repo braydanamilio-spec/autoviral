@@ -1,0 +1,27 @@
+<section class="card tool" aria-labelledby="tl">
+ <h2 id="tl" class="sr">{{h1}}</h2>
+ <label for="txt">{{in_label}}</label>
+ <textarea id="txt" spellcheck="false" placeholder="{{in_ph}}"></textarea>
+ <div class="chips" role="group" aria-label="{{presets}}"><span class="small">{{presets}}:</span>
+  <button class="chip" type="button" data-pre="1">{{pre1_label}}</button><button class="chip" type="button" data-pre="2">{{pre2_label}}</button><button class="chip" type="button" data-pre="3">{{pre3_label}}</button><button class="chip" type="button" data-clear>{{clear}}</button></div>
+ <div class="grid g3">
+  <div><label for="mdl">{{model}}</label><select id="mdl"></select></div>
+  <div><label for="outTok">{{out_tokens}}</label><input id="outTok" type="number" min="0" step="50" value="500" inputmode="numeric"></div>
+  <div><label for="reqs">{{requests}}</label><input id="reqs" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+ </div>
+ <details><summary>{{exact_sum}}</summary><label for="exact">{{exact_label}}</label><input id="exact" type="number" min="0" step="1" inputmode="numeric" placeholder="{{exact_ph}}"><p class="small">{{exact_help}}</p></details>
+ <div class="kpis" aria-live="polite">
+  <div class="kpi"><div class="v" id="kTok">0</div><div class="k">{{k_tokens}}</div></div>
+  <div class="kpi"><div class="v" id="kRange">–</div><div class="k">{{k_range}}</div></div>
+  <div class="kpi"><div class="v" id="kCW">0 / 0</div><div class="k">{{k_cw}}</div></div>
+  <div class="kpi feat"><div class="v" id="kCost">$0</div><div class="k" id="kCostL">{{k_cost}}</div></div>
+ </div>
+ <p class="small" id="costDetail"></p>
+ <div class="lbl">{{fit}}</div><div class="bar" id="fitBar" role="img" aria-label="{{fit}}"><i></i></div><p class="small" id="fitTxt"></p>
+ <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_result}}</button><button class="btn" type="button" data-share>{{share}}</button><button class="btn" type="button" id="dl">{{download}}</button></div>
+ <p class="note">{{estimate_note}}</p>
+</section>
+<section class="card tool"><h2 style="margin-top:0">{{cmp_h}}</h2><p class="small">{{cmp_sub}}</p>
+ <div class="scroll"><table><thead><tr><th>{{model}}</th><th class="n">{{in_price}}</th><th class="n">{{out_price}}</th><th class="n">{{cmp_cost}}</th></tr></thead><tbody id="cmp"></tbody></table></div>
+ <p class="small"><span class="badge free" id="upd"></span> <a href="{{sources_url}}" id="srcLink"></a></p>
+</section>

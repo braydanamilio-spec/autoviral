@@ -40,4 +40,4 @@ Unser Publikum sind Menschen, die den Umgang mit KI-Tools lernen: Studierende, F
 
 ## So startest du
 
-Ein Kontaktformular folgt bald. Bis dahin erreichst du uns über die oben genannten Kanalseiten. Erwähne in deiner Nachricht das Stichwort „Partnerschaft“. Bitte nenne dein Produkt, dein Ziel und den gewünschten Zeitrahmen. Schick uns keine vertraulichen Unterlagen.
+Nutze das Formular unten oder schreib an {{contact}}. Wähle das Thema Partnerschaft und nenne dein Produkt, dein Ziel und den gewünschten Zeitrahmen. Schick uns keine vertraulichen Unterlagen.

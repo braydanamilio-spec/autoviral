@@ -90,7 +90,7 @@ Diese Methode dauert etwa eine Stunde und liefert dir Belege statt Meinungen.
 1. **Wähle drei echte Aufgaben** aus deinem Alltag. Nimm verschiedene Typen, etwa eine Schreibaufgabe, eine Analyse- oder Zusammenfassungsaufgabe und eine, die deine Dateien oder eine längere Eingabe nutzt.
 2. **Schreibe pro Aufgabe einen Prompt** und halte ihn bei allen Assistenten identisch. Ein guter Startpunkt ist unsere Anleitung zum [Schreiben besserer Prompts](/de/guides/bessere-prompts-schreiben/).
 3. **Lass jeden Prompt in jedem Assistenten laufen**, und zwar im Tarif, den du tatsächlich bezahlen würdest oder schon nutzt. Speichere die Ergebnisse.
-4. **Bewerte jedes Ergebnis** von 1 bis 5 nach denselben Kriterien. Wenn dir jemand die Dateien mischen kann, bewerte, ohne zu wissen, welcher Assistent welche Antwort geliefert hat.
+4. **Bewerte jedes Ergebnis** von 1 bis 5 nach denselben Kriterien. Wenn jemand die Ergebnisse für dich mischen kann, bewerte sie, ohne zu wissen, welcher Assistent welche Antwort geliefert hat.
 5. **Ergänze die praktischen Noten**: Geschwindigkeit, Bedienbarkeit, Datenschutz-Gefühl und Kosten.
 6. **Wiederhole einmal** mit einer Folgeanfrage wie „Mach es kürzer und förmlicher“, um zu sehen, wie jeder mit Überarbeitungen umgeht.
 

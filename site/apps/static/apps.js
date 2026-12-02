@@ -1,0 +1,49 @@
+/* AI Step Guide apps kit: no dependencies, no network calls except loading our own JSON files. */
+(function(){
+var K=window.AppKit={};
+K.T=(function(){try{return JSON.parse(document.getElementById('i18n').textContent)}catch(e){return {}}})();
+K.t=function(k,v){var s=K.T[k]||k;if(v)for(var n in v)s=s.split('{'+n+'}').join(v[n]);return s};
+K.$=function(s,r){return (r||document).querySelector(s)};K.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+K.lang=document.documentElement.lang||'en';
+K.num=function(n,d){if(!isFinite(n))return '–';return new Intl.NumberFormat(K.lang==='vi'?'vi-VN':K.lang,{maximumFractionDigits:d==null?0:d}).format(n)};
+K.usd=function(n){if(!isFinite(n))return '–';var d=n>=100?0:n>=1?2:n>=0.01?3:5;return '$'+new Intl.NumberFormat('en-US',{minimumFractionDigits:Math.min(d,2),maximumFractionDigits:d}).format(n)};
+/* ---- state in URL hash (shareable, never sent to a server) ---- */
+K.state={get:function(){var o={};try{new URLSearchParams(location.hash.slice(1)).forEach(function(v,k){o[k]=v})}catch(e){}return o},
+ set:function(o){try{var p=new URLSearchParams();for(var k in o){if(o[k]!==''&&o[k]!=null)p.set(k,o[k])}var h=p.toString();history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))}catch(e){}}};
+/* ---- copy / download / share ---- */
+K.copy=function(text,btn){var done=function(){if(!btn)return;var o=btn.getAttribute('data-l')||btn.textContent;btn.setAttribute('data-l',o);btn.textContent=K.t('copied');setTimeout(function(){btn.textContent=o},1400)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,function(){fb()});else fb();
+ function fb(){var a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}};
+K.download=function(name,text,mime){var b=new Blob([text],{type:mime||'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)};
+K.share=function(btn){K.copy(location.href,btn)};
+K.data=function(k){var e=document.getElementById('data-'+k);return e?Promise.resolve(JSON.parse(e.textContent)):Promise.reject(new Error('no data '+k))};
+K.json=function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})};
+/* ---- token estimate (heuristic, NOT a real tokenizer) ---- */
+K.estimate=function(s){
+ var t=0,m,re=/([A-Za-z]+)|(\d+)|([぀-ヿ㐀-鿿가-힯])|(\p{L}[\p{L}\p{M}]*)|(\p{Extended_Pictographic})|([^\s])/gu;
+ while((m=re.exec(s))){
+  if(m[1])t+=Math.max(1,Math.ceil(m[1].length/4));
+  else if(m[2])t+=Math.ceil(m[2].length/3);
+  else if(m[3])t+=1;
+  else if(m[4])t+=Math.max(1,Math.ceil(m[4].length/2.5));
+  else if(m[5])t+=2;
+  else t+=1}
+ return t};
+K.words=function(s){var m=s.trim().match(/\S+/g);return m?m.length:0};
+/* ---- model data + effective price ---- */
+K.models=function(){if(!K._m)K._m=K.data('models');return K._m};
+K.eff=function(m,promptTokens,today){
+ var p={in:m.in,out:m.out,cr:m.cr,cw:m.cw,cw1:m.cw1,stor:m.stor};
+ today=today||new Date().toISOString().slice(0,10);
+ if(m.sched&&today>=m.sched.from)for(var k in m.sched)if(k!=='from')p[k]=m.sched[k];
+ if(m.long&&promptTokens>m.long.over)for(var j in m.long)if(j!=='over')p[j]=m.long[j];
+ return p};
+K.fillModels=function(sel,models,provs,cur){
+ sel.innerHTML='';var g={};
+ models.forEach(function(m){(g[m.p]=g[m.p]||[]).push(m)});
+ Object.keys(g).forEach(function(p){var og=document.createElement('optgroup');og.label=provs[p].name;g[p].forEach(function(m){var o=document.createElement('option');o.value=m.id;o.textContent=m.n+(m.dep?' ('+K.t('deprecated')+')':'');og.appendChild(o)});sel.appendChild(og)});
+ if(cur)sel.value=cur};
+K.badge=function(el,d){el.textContent=K.t('updated')+': '+d.updated};
+/* wire generic [data-copy] / [data-share] buttons */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-share]');if(b)K.share(b)});
+})();

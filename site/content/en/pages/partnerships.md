@@ -39,4 +39,4 @@ Our audience is people learning to use AI tools: students, freelancers, small-bu
 
 ## How to start
 
-A contact form is coming soon. For now, reach us through the channel pages listed above and mention "partnership" in your message. Please include your product, your goal and any timing. Do not send confidential material.
+Use the form below or write to {{contact}}. Choose the partnership topic and include your product, your goal and any timing. Do not send confidential material.

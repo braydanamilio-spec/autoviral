@@ -36,11 +36,11 @@ Uma janela maior ajuda, mas não é mágica.
 
 ## O que acontece quando você chega ao limite?
 
-Cada produto lida de um jeito com a janela cheia:
+Os produtos lidam de formas diferentes com a janela cheia. Um deles pode:
 
-1. **Recusam a mensagem** e pedem que você encurte a entrada ou abra um chat novo.
-2. **Descartam as mensagens mais antigas** sem avisar, e o modelo esquece o começo.
-3. **Resumem** as partes mais antigas da conversa e mantêm só o resumo.
+1. **Recusar a mensagem** e pedem que você encurte a entrada ou abra um chat novo.
+2. **Descartar as mensagens mais antigas** sem avisar, e o modelo esquece o começo.
+3. **Resumir** as partes mais antigas da conversa e manter só o resumo.
 
 A opção 2 explica uma reclamação comum: "Ele esqueceu o que eu disse no início." Provavelmente a instrução foi empurrada para fora da janela.
 

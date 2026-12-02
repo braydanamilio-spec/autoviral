@@ -108,7 +108,7 @@ O Claude Code trabalha dentro de uma [janela de contexto](/pt/guides/janela-de-c
 - Não guarde segredos, como chaves de API, em arquivos que a ferramenta consegue ler, a menos que você aceite esse risco. Use variáveis de ambiente e um gerenciador de segredos, e inclua os arquivos sensíveis na lista de ignorados.
 - Leia os comandos antes de aprovar, principalmente qualquer coisa com `rm`, `sudo`, `curl | sh` ou instalação de pacotes.
 - Faça experimentos arriscados em outra branch ou em uma cópia descartável do projeto.
-- Tenha cuidado quando a ferramenta ler conteúdo não confiável, como issues ou páginas da web, pois eles podem conter textos que tentam desviar o comportamento dela.
+- Tenha cuidado quando a ferramenta ler conteúdo não confiável, como issues ou páginas da web, pois podem conter textos que tentam desviar o comportamento dela.
 - Revise cada diff antes de fazer commit ou deploy.
 
 ## Erros comuns de quem está começando

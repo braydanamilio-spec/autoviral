@@ -1,14 +1,14 @@
 ---
 id: tokens
 title: Was sind Tokens in KI? Einfach erklärt
-description: Was sind Tokens in KI? Sie sind die Einheiten, in denen Modelle lesen, schreiben und abrechnen. So schätzt du sie und sparst welche.
+description: Was sind Tokens in KI? Sie sind die Einheiten, in denen Modelle lesen, schreiben und abrechnen. So schätzt du sie und sparst Tokens.
 date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
 ---
 
-Wer schon einmal mit ChatGPT, Claude oder Gemini gearbeitet hat, ist dem Wort **Token** begegnet: auf Preisseiten, in Nutzungslimits und in Fehlermeldungen wie „maximum context length exceeded". Trotzdem überspringen die meisten Erklärungen den Begriff oder verstecken ihn hinter Mathematik. Dieser Artikel beantwortet die Frage „Was sind Tokens in KI?" in verständlichem Deutsch, zeigt dir, wie du Tokens ohne Hilfsmittel abschätzt, und gibt dir Gewohnheiten an die Hand, mit denen du Geld und Zeit sparst.
+Wer schon einmal mit ChatGPT, Claude oder Gemini gearbeitet hat, ist dem Wort **Token** begegnet: auf Preisseiten, in Nutzungslimits und in Fehlermeldungen wie „maximum context length exceeded“. Trotzdem überspringen die meisten Erklärungen den Begriff oder verstecken ihn hinter Mathematik. Dieser Artikel beantwortet die Frage „Was sind Tokens in KI?“ in verständlichem Deutsch, zeigt dir, wie du Tokens ohne Hilfsmittel abschätzt, und gibt dir Gewohnheiten an die Hand, mit denen du Geld und Zeit sparst.
 
 ## Was sind Tokens in KI-Sprachmodellen?
 
@@ -39,7 +39,7 @@ Sieh das als Richtwerte. Die tatsächliche Zahl schwankt je nach Wortschatz, For
 
 ## Warum deutsche Texte und Code oft mehr Tokens kosten
 
-Tokenizer werden anhand riesiger Textsammlungen aufgebaut, und Englisch dominiert diese meist. Deshalb sind englische Wörter häufig ein einziges Token, während deutsche Wörter in mehr Teile zerfallen. Das gilt besonders für die langen zusammengesetzten Wörter, die das Deutsche so gern bildet: Ein Wort wie „Donaudampfschifffahrtsgesellschaft" wird in viele Stücke zerlegt, auch Umlaute und das „ß" können zusätzliche Tokens verursachen. Derselbe Gedanke kann in zwei Sprachen also spürbar unterschiedlich viele Tokens verbrauchen. Wie groß der Unterschied ist, hängt vom Tokenizer ab. Einen Faktor, auf den du dich verlassen könntest, gibt es nicht.
+Tokenizer werden anhand riesiger Textsammlungen aufgebaut, und Englisch dominiert diese meist. Deshalb sind englische Wörter häufig ein einziges Token, während deutsche Wörter in mehr Teile zerfallen. Das gilt besonders für die langen zusammengesetzten Wörter, die das Deutsche so gern bildet: Ein Wort wie „Donaudampfschifffahrtsgesellschaft“ wird in viele Stücke zerlegt, auch Umlaute und das „ß“ können zusätzliche Tokens verursachen. Derselbe Gedanke kann in zwei Sprachen also spürbar unterschiedlich viele Tokens verbrauchen. Wie groß der Unterschied ist, hängt vom Tokenizer ab. Einen Faktor, auf den du dich verlassen könntest, gibt es nicht.
 
 Ähnlich verhalten sich Code und strukturierte Daten. Einrückungen, Klammern, Anführungszeichen und lange Variablennamen erzeugen zusätzliche Tokens. Eine formatierte JSON-Datei mit tiefer Verschachtelung kann deutlich schwerer wiegen als dieselbe Information als kurze Liste.
 
@@ -68,7 +68,7 @@ Mehr Tokens sind nicht automatisch besser. Ein riesiger, unfokussierter Prompt k
 Diese Gewohnheiten funktionieren mit fast jedem Werkzeug.
 
 1. **Starte für neue Themen einen neuen Chat.** Eine lange Unterhaltung wird bei jeder Runde erneut an das Modell geschickt, alte und irrelevante Nachrichten kosten dich also weiter.
-2. **Sei konkret bei der Ausgabe.** „Fasse in fünf Stichpunkten zusammen" ist günstiger und nützlicher als eine offene Bitte.
+2. **Sei konkret bei der Ausgabe.** „Fasse in fünf Stichpunkten zusammen“ ist günstiger und nützlicher als eine offene Bitte.
 3. **Füge nur ein, was nötig ist.** Statt des ganzen Dokuments reicht oft der relevante Abschnitt, oder du lässt das Modell mit einer kurzen eigenen Zusammenfassung arbeiten.
 4. **Streiche Füllmaterial.** E-Mail-Signaturen, wiederholte Kopfzeilen und lange Haftungshinweise erhöhen die Tokenzahl, ohne Bedeutung hinzuzufügen.
 5. **Setze Struktur klug ein.** Eine aufgeräumte Stichpunktliste ist meist leichter als lange Kontextabsätze, tief verschachteltes JSON kann dagegen schwerer sein als Klartext.
@@ -77,13 +77,13 @@ Diese Gewohnheiten funktionieren mit fast jedem Werkzeug.
 
 ## Häufige Missverständnisse
 
-**„Ein Token ist ein Wort."** Stimmt nicht. Kurze, häufige Wörter sind oft ein Token, lange Wörter, Namen und Zahlen können mehrere brauchen.
+**„Ein Token ist ein Wort.“** Stimmt nicht. Kurze, häufige Wörter sind oft ein Token, lange Wörter, Namen und Zahlen können mehrere brauchen.
 
-**„Tokens betreffen nur, was ich tippe."** Auch falsch. System-Anweisungen, frühere Nachrichten, hochgeladene Dateien, Tool-Ergebnisse und die Antwort des Modells zählen mit.
+**„Tokens betreffen nur, was ich tippe.“** Auch falsch. System-Anweisungen, frühere Nachrichten, hochgeladene Dateien, Tool-Ergebnisse und die Antwort des Modells zählen mit.
 
-**„Kurze Antwort, kleine Rechnung."** Manche Modelle verbrauchen vor der Antwort zusätzliche Tokens für internes Nachdenken, und diese Reasoning-Tokens werden womöglich als Ausgabe abgerechnet. Wie das bei deinem Modell gehandhabt wird, steht in der Dokumentation des Anbieters.
+**„Kurze Antwort, kleine Rechnung.“** Manche Modelle verbrauchen vor der Antwort zusätzliche Tokens für internes Nachdenken, und diese Reasoning-Tokens werden womöglich als Ausgabe abgerechnet. Wie das bei deinem Modell gehandhabt wird, steht in der Dokumentation des Anbieters.
 
-**„Alle Anbieter zählen gleich."** Tun sie nicht. Nutze immer den Zähler für das konkrete Modell, mit dem du arbeitest.
+**„Alle Anbieter zählen gleich.“** Tun sie nicht. Nutze immer den Zähler für das konkrete Modell, mit dem du arbeitest.
 
 ## Ein kleines Rechenbeispiel
 
@@ -93,7 +93,7 @@ Du fügst einen Bericht mit 3.000 Wörtern ein und bittest um eine Zusammenfassu
 
 - Ein Token ist ein kleiner Textbaustein, im Englischen etwa vier Zeichen.
 - Eingabe und Ausgabe werden beide gezählt und meist auch beide abgerechnet.
-- Kontextfenster werden in Tokens gemessen, Tokens begrenzen also, wie viel ein Modell auf einmal „im Kopf" behalten kann.
+- Kontextfenster werden in Tokens gemessen, Tokens begrenzen also, wie viel ein Modell auf einmal „im Kopf“ behalten kann.
 - Sprache, Code und Formatierung verändern die Zahl. Deutsch braucht meist mehr Tokens als Englisch, nutze bei Bedarf einen echten Zähler.
 - Kurze, fokussierte Prompts, frische Chats und Caching sparen am leichtesten.
 

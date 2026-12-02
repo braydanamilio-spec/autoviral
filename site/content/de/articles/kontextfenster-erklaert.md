@@ -20,7 +20,7 @@ Ein Sprachmodell erinnert sich zwischen Unterhaltungen nicht so an dich wie ein 
 
 Viele nehmen an, nur ihre letzte Nachricht zähle. Tatsächlich enthält das Fenster meist all dies:
 
-- **System-Anweisungen**, die die App oder du festgelegt hast, etwa „Du bist ein hilfsbereiter Tutor".
+- **System-Anweisungen**, die die App oder du festgelegt hast, etwa „Du bist ein hilfsbereiter Tutor“.
 - **Die gesamte bisherige Unterhaltung**: deine Nachrichten und die früheren Antworten des Modells.
 - **Eingefügtes oder angehängtes Material**: Dokumente, Code, Tabellen, Webseiten, Bilder.
 - **Ergebnisse von Tools und Suchen**, die die App in deinem Auftrag geholt hat.
@@ -42,11 +42,11 @@ Die Produkte gehen unterschiedlich mit einem vollen Fenster um:
 2. **Sie werfen die ältesten Nachrichten stillschweigend raus**, sodass das Modell den Anfang vergisst.
 3. **Sie fassen ältere Teile zusammen** und behalten nur die Zusammenfassung.
 
-Variante 2 erklärt eine häufige Klage: „Das hat vergessen, was ich am Anfang gesagt habe." Die Anweisung wurde wahrscheinlich aus dem Fenster geschoben.
+Variante 2 erklärt eine häufige Klage: „Das hat vergessen, was ich am Anfang gesagt habe.“ Die Anweisung wurde wahrscheinlich aus dem Fenster geschoben.
 
 ## Warum lange Chats schon vor dem Limit schlechter werden
 
-Forschende haben beobachtet, dass Modelle Informationen weniger zuverlässig nutzen, wenn sie mitten in sehr langen Eingaben vergraben sind. Dieses Muster nennt man oft „Lost in the Middle". Auch ohne diesen Effekt steckt ein langer Chat voller alter, halb relevanter Texte, die mit deiner aktuellen Frage um Aufmerksamkeit konkurrieren. Ein riesiger Kontext kann außerdem langsamer und teurer sein, weil bei jeder Runde mehr Tokens verarbeitet werden müssen.
+Forschende haben beobachtet, dass Modelle Informationen weniger zuverlässig nutzen, wenn sie mitten in sehr langen Eingaben vergraben sind. Dieses Muster nennt man oft „Lost in the Middle“. Auch ohne diesen Effekt steckt ein langer Chat voller alter, halb relevanter Texte, die mit deiner aktuellen Frage um Aufmerksamkeit konkurrieren. Ein riesiger Kontext kann außerdem langsamer und teurer sein, weil bei jeder Runde mehr Tokens verarbeitet werden müssen.
 
 Ein großes Fenster heißt also nicht, dass du es füllen solltest. Behandle es wie ein Budget.
 
@@ -62,7 +62,7 @@ Neue Aufgabe, neuer Chat. Du verlierst nichts Wichtiges, und das Modell beginnt 
 
 ### Zusammenfassen, statt alles mitzuschleppen
 
-Bitte das Modell: „Fasse unsere Entscheidungen, offenen Fragen und Randbedingungen in unter 200 Wörtern zusammen." Starte dann einen neuen Chat mit dieser Zusammenfassung. Das ist manuelle Kontextkompression, und sie funktioniert in jeder App.
+Bitte das Modell: „Fasse unsere Entscheidungen, offenen Fragen und Randbedingungen in unter 200 Wörtern zusammen.“ Starte dann einen neuen Chat mit dieser Zusammenfassung. Das ist manuelle Kontextkompression, und sie funktioniert in jeder App.
 
 ### Den relevanten Ausschnitt senden, nicht die ganze Datei
 
@@ -78,11 +78,17 @@ Auch die Antwort braucht Platz. Wenn du eine sehr lange Eingabe einfügst und ei
 
 ## Kontextfenster oder Memory-Funktion?
 
-Viele Assistenten bieten inzwischen eine „Memory"-Funktion, die Fakten über dich chatübergreifend speichert. Das ist etwas anderes als das Kontextfenster. Memory-Funktionen sichern ausgewählte Informationen und fügen sie in künftige Unterhaltungen ein, sie belegen also jedes Mal wieder einen Teil des Fensters. Das Modell bekommt dadurch kein unbegrenztes Erinnerungsvermögen. Für jede einzelne Antwort bleibt das Fenster die harte Grenze.
+Viele Assistenten bieten inzwischen eine „Memory“-Funktion, die Fakten über dich chatübergreifend speichert. Das ist etwas anderes als das Kontextfenster. Memory-Funktionen sichern ausgewählte Informationen und fügen sie in künftige Unterhaltungen ein, sie belegen also jedes Mal wieder einen Teil des Fensters. Das Modell bekommt dadurch kein unbegrenztes Erinnerungsvermögen. Für jede einzelne Antwort bleibt das Fenster die harte Grenze.
 
 ## Ein einfaches Denkmodell
 
 Stell dir ein Whiteboard fester Größe vor. In jeder Runde schreibt ihr beide darauf, du und die App. Ist es voll, muss jemand etwas wegwischen oder ein neues Board beginnen. Das Modell kann nur über das nachdenken, was gerade auf dem Board steht. Deine Aufgabe ist, das Board ordentlich zu halten: Schreib auf, was zählt, wisch weg, was nicht, und setz die wichtigen Fakten dorthin, wo man sie leicht findet.
+
+## Typische Fehler im Umgang mit dem Kontextfenster
+
+Ein paar Muster begegnen einem immer wieder. Erstens: Ein Chat wird tagelang weitergeführt, obwohl sich das Thema längst geändert hat. Das Modell schleppt dann alte Entwürfe, verworfene Ideen und überholte Randbedingungen mit, und die Antworten werden unschärfer. Zweitens: Ein ganzes PDF wird eingefügt, obwohl nur zwei Seiten relevant sind. Das kostet Tokens und lenkt vom Wesentlichen ab. Drittens: Die wichtigste Regel steht ganz am Anfang eines sehr langen Chats und wird nie wiederholt. Wenn das Modell sie später ignoriert, liegt das selten an bösem Willen, sondern daran, dass sie aus dem Fenster gerutscht oder unter neuem Material begraben ist.
+
+Hilfreich ist eine kleine Routine: Lies vor dem Einfügen kurz durch, was du brauchst, schreibe Ziel und Format in ein bis zwei Sätzen auf und prüfe nach etwa zwanzig Runden, ob eine Zusammenfassung und ein frischer Start sinnvoll wären. Diese drei Handgriffe kosten wenige Sekunden und ersparen dir viel Frust mit langen Unterhaltungen.
 
 ## Das Wichtigste auf einen Blick
 

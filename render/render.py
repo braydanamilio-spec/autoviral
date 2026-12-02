@@ -209,20 +209,22 @@ def chrome(d, sc, S, t, total):
 BPM = 0   # music tempo (set per video); drives a subtle HUD beat pulse
 
 def sub_words(s):
-    """'plain *highlighted* plain' -> [(word, highlighted)]  (asterisks only in `sub`, never in `say`)"""
-    out = []
+    """'plain *highlighted* plain' -> [(word, highlighted, glued_to_previous)]  (asterisks only in `sub`, never in `say`)"""
+    out = []; prev_end_nonspace = False
     for part in re.split(r"(\*[^*]+\*)", s):
-        hl = len(part) > 2 and part.startswith("*") and part.endswith("*")
-        out += [(w, hl) for w in (part[1:-1] if hl else part).split()]
+        hl = len(part) > 2 and part.startswith("*") and part.endswith("*"); txt = part[1:-1] if hl else part
+        for tok in re.findall(r"\S+|\s+", txt):
+            if tok.isspace(): prev_end_nonspace = False
+            else: out.append((tok, hl, prev_end_nonspace and bool(out))); prev_end_nonspace = True
     return out
 
 def subtitle(d, s, t):
     land = LAND(); f = font(28 if land else 34, True); words = sub_words(s); sp = f.getlength(" ")
-    maxw = W - 2 * MX - 36; lines, cur, cw_ = [], [], 0.0
-    for w, hl in words:
-        ww = f.getlength(w)
-        if cur and cw_ + sp + ww > maxw: lines.append(cur); cur, cw_ = [], 0.0
-        cur.append((w, hl, ww)); cw_ += ww + (sp if len(cur) > 1 else 0)
+    maxw = W - 2 * MX - 48; lines, cur, cw_ = [], [], 0.0
+    for w, hl, glue in words:
+        ww = f.getlength(w); add = ww + (0 if (glue or not cur) else sp)
+        if cur and not glue and cw_ + add > maxw: lines.append(cur); cur, cw_ = [], 0.0; add = ww
+        cur.append((w, hl, ww, glue and bool(cur))); cw_ += add
     if cur: lines.append(cur)
     lines = lines[:(2 if land else 3)]
     pitch, hh = (44, 38) if land else (56, 52)
@@ -230,11 +232,12 @@ def subtitle(d, s, t):
     y = Z_SUB[1] + (Z_SUB[3] - Z_SUB[1] - blockh) / 2 + (4 if land else 6)
     a = ease(t * 5)
     for k, ln in enumerate(lines):
-        w = sum(x[2] for x in ln) + sp * (len(ln) - 1); x0 = W / 2 - w / 2 - 16
+        w = sum(x[2] + (0 if (x[3] or i == 0) else sp) for i, x in enumerate(ln)); x0 = W / 2 - w / 2 - 16
         d.rounded_rectangle((x0, y - 6, W / 2 + w / 2 + 16, y - 6 + hh), 12, fill=SUBBG, outline=SUBLINE)
         x = W / 2 - w / 2
-        for word, hl, ww in ln:
-            d.text((x - d.textbbox((0, 0), word, font=f)[0], y), word, font=f, fill=mix(C["yellow"] if hl else SUBTXT, a)); x += ww + sp
+        for i, (word, hl, ww, glued) in enumerate(ln):
+            if i and not glued: x += sp
+            d.text((x - d.textbbox((0, 0), word, font=f)[0], y), word, font=f, fill=mix(C["yellow"] if hl else SUBTXT, a)); x += ww
         reg(f"sub:line{k}", (x0, y - 6, W / 2 + w / 2 + 16, y - 6 + hh), None, "sub")
         y += pitch
 
@@ -624,7 +627,7 @@ def cli_check(paths):
             apply_style(dict(theme=FACE_THEMES[face], motion="pop", format=fmt, music=None))
             for p, _ in scripts:
                 S = load_script(p, dict(hook="hook")); tag = f"{os.path.basename(p)}|{fmt}|{face}"; n += check_scenes(tag, S, S["scenes"], errs)
-                for hk in ("hookq", "shock"):
+                for hk in (("hookq", "shock") if S["scenes"][0]["v"] == "hook" else ()):
                     h = dict(S["scenes"][0], v=hk); n += check_scenes(tag + f"|{hk}", S, [h], errs)
             for typ, lst in SAMPLES.items():
                 S = sample_script(lst); n += check_scenes(f"sample:{typ}|{fmt}|{face}", S, lst, errs)
@@ -656,6 +659,10 @@ def cli_sheet(kind, out):
             apply_style(dict(theme=th, motion="smooth", format="9:16", music=None)); S = sample_script([])
             dd.text((6, r * chh + chh // 2), th, font=font(18, True, True), fill=(255, 255, 255))
             for c, typ in enumerate(cols): im.paste(_cell(S, pick(typ), cw, chh), (110 + c * cw, r * chh))
+    elif kind.endswith(".json"):   # every scene of one script, 9 columns
+        S = load_script(kind); apply_style(S["_style"]); items = S["scenes"]; cols_n, cw, chh = 9, 200, 356; rows_n = math.ceil(len(items) / cols_n)
+        im = Image.new("RGB", (cw * cols_n, chh * rows_n))
+        for i, sc in enumerate(items): im.paste(_cell(S, sc, cw, chh), ((i % cols_n) * cw, (i // cols_n) * chh))
     elif kind in ("kit", "kit16"):
         items = [(k, pick(k)) for k in SAMPLES if k.startswith("vis_")]; land = kind == "kit16"; cols_n, cw, chh = (3, 480, 270) if land else (5, 288, 512)
         rows_n = math.ceil(len(items) / cols_n); im = Image.new("RGB", (cw * cols_n, chh * rows_n)); apply_style(dict(theme="neon", motion="smooth", format="16:9" if land else "9:16", music=None)); S = sample_script([])
@@ -718,6 +725,11 @@ def main():
     if a1 == "--check": return cli_check([x for x in sys.argv[2:] if x.endswith(".json")])
     if a1 == "--still": return cli_still(sys.argv[2], sys.argv[3], [int(x) for x in sys.argv[4].split(",")])
     if a1 == "--sheet": return cli_sheet(sys.argv[2], sys.argv[3])
+    if a1 == "--i18n":   # skeleton of a translation file that reuses the base script's visuals: render.py --i18n render/tokens.en.json pt-BR
+        base, lang = sys.argv[2], sys.argv[3]; B = json.load(open(base)); keep = ("say", "sub", "caption", "headline", "tone", "tag", "step", "visual")
+        out = dict(base=os.path.basename(base), lang=lang, series=B["series"], ep=B["ep"], title=B["title"], steps=B["steps"], voice="TODO",
+                   scenes=[{k: sc[k] for k in keep if k in sc} for sc in B["scenes"]])
+        dest = os.path.join(os.path.dirname(base), f"{os.path.basename(base).split('.')[0]}.{lang}.v2.json"); json.dump(out, open(dest, "w"), ensure_ascii=False, indent=1); print(dest, "-> translate say/sub/caption/headline and the text values inside visual (keep numbers, kind, icon, color)"); return
     if a1 == "--direct": return cli_direct([x for x in sys.argv[2:] if x.endswith(".json")])
     if a1 == "--plan":   # print the variety plan for scripts (no render)
         for p in sys.argv[2:]: S = load_script(p); print(os.path.basename(p), S["_style"])

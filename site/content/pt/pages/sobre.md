@@ -6,7 +6,7 @@ description: Quem somos, o que publicamos, como criamos nossos guias e vídeos d
 updated: 2026-12-02
 ---
 
-O AI Step Guide é a casa dos canais educativos **AI Step by Step**. Explicamos como as ferramentas de IA modernas funcionam e como usá-las, um conceito de cada vez, em linguagem simples.
+O AI Step Guide é o site dos canais educativos **AI Step by Step**. Explicamos como as ferramentas de IA modernas funcionam e como usá-las, um conceito de cada vez, em linguagem simples.
 
 ## O que publicamos
 

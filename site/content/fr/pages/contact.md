@@ -2,13 +2,13 @@
 id: contact
 title: Contact
 short: Contact
-description: Comment joindre AI Step Guide. Un formulaire de contact arrive bientôt ; en attendant, écris-nous sur nos chaînes YouTube.
+description: Comment joindre AI Step Guide : utilise le formulaire de contact, écris-nous à l'adresse indiquée ou passe par nos chaînes.
 updated: 2026-12-02
 ---
 
-## Formulaire de contact : bientôt disponible
+## Formulaire de contact
 
-Nous préparons un formulaire de contact pour les questions, les corrections et les demandes de partenariat. En attendant, le meilleur moyen de nous joindre passe par nos chaînes. Laisse un commentaire sous une vidéo ou envoie un message depuis la page de la chaîne.
+Utilise le formulaire ci-dessous pour envoyer une question, une correction ou une demande de partenariat, ou écris-nous à {{contact}}. Nous n'utilisons tes informations que pour te répondre. Le fonctionnement du formulaire est décrit dans la [Politique de confidentialité](/fr/confidentialite/). Tu peux aussi nous joindre via nos chaînes.
 
 ## Nos chaînes
 

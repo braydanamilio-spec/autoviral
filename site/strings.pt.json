@@ -24,7 +24,7 @@
     "Fluxos de trabalho passo a passo que você pode copiar hoje, pensados para os planos gratuitos sempre que possível."
    ],
    [
-    "Dar de graça",
+    "Oferecer de graça",
     "Cada guia vem com um checklist ou guia rápido grátis que você pode ler online, imprimir ou baixar."
    ]
   ],
@@ -127,7 +127,7 @@
   "sample_text": "Um token é um pedacinho de texto, em média cerca de quatro caracteres em inglês. Cole qualquer texto no nosso estimador grátis para ver uma faixa aproximada e depois guarde o guia rápido de uma página.",
   "sample_cta": "Abrir o estimador de tokens",
   "sample_cta2": "Guia rápido de tokens",
-  "sample_code": "\"Hello, world!\"  ->  cerca de 4 tokens\n100 palavras     ->  cerca de 130-140 tokens\n1 página (500 p.) ->  cerca de 650-700 tokens",
+  "sample_code": "\"Hello, world!\"   ->  cerca de 4 tokens\n100 palavras      ->  cerca de 130-140 tokens\n1 página (500 pal.) ->  cerca de 650-700 tokens",
   "fig1_alt": "Diagrama de",
   "fig2_alt": "Cartões-resumo:",
   "fig3_alt": "Pontos-chave:",
@@ -149,6 +149,18 @@
   "tag_desc": "Todos os artigos do AI Step Guide com a tag %s.",
   "tools_h1": "Ferramentas de IA grátis",
   "tools_sub": "Pequenos ajudantes grátis que rodam no seu navegador. Nada do que você digita é enviado a lugar nenhum.",
+  "vm_title": "Criador de vídeos explicativos de IA grátis",
+  "vm_meta_title": "Criador de vídeos explicativos de IA grátis",
+  "vm_meta_desc": "Crie um vídeo vertical explicativo curto no navegador. Grátis, sem cadastro e sem enviar nada para servidores.",
+  "vm_lead": "Transforme um tema em um vídeo vertical curto. Tudo roda no seu navegador: grátis, sem cadastro, e o seu texto nunca sai do seu aparelho.",
+  "vm_card_desc": "Transforme um tema em um vídeo vertical explicativo curto no navegador, grátis e sem upload.",
+  "vm_cta": "Abrir o criador de vídeos",
+  "vm_home_title": "Crie seu próprio vídeo explicativo, grátis",
+  "vm_home_text": "O criador de vídeos roda no seu navegador: sem cadastro e sem enviar nada para servidores. Transforme um tema em um vídeo vertical curto em minutos.",
+  "tools_hub_h1": "Ferramentas de IA grátis",
+  "est_card_title": "Estimador de tokens",
+  "est_card_desc": "Cole um texto e veja uma estimativa rápida e aproximada de quantos tokens ele usa.",
+  "tools_hub_sub": "Pequenas ferramentas grátis que rodam no seu navegador. Nada do que você digita é enviado a lugar nenhum.",
   "tools_est_title": "Estimador de tokens (aproximado)",
   "tools_label": "Cole o seu texto",
   "tools_chars": "Caracteres",
@@ -177,6 +189,7 @@
   "mk_langs": "idiomas",
   "mk_guides": "guias escritos",
   "mk_res": "recursos grátis",
-  "read_short": "min"
+  "read_short": "min",
+  "mock_text": "Aprenda como a IA lê suas palavras, um token por vez."
  }
 }

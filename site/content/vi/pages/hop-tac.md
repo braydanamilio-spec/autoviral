@@ -39,4 +39,4 @@ Khán giả của chúng tôi là người đang học dùng công cụ AI: sinh
 
 ## Cách bắt đầu
 
-Biểu mẫu liên hệ sắp ra mắt. Hiện tại hãy nhắn qua các kênh liệt kê ở trên và ghi "hợp tác" trong tin nhắn, kèm sản phẩm, mục tiêu và thời gian dự kiến. Xin đừng gửi tài liệu mật.
+Hãy dùng biểu mẫu bên dưới hoặc viết tới {{contact}}. Chọn chủ đề hợp tác và ghi rõ sản phẩm, mục tiêu và thời gian dự kiến. Xin đừng gửi tài liệu mật.

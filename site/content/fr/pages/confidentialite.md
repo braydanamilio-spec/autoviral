@@ -2,7 +2,7 @@
 id: privacy
 title: Politique de confidentialité
 short: Confidentialité
-description: Comment AI Step Guide traite les données personnelles : le peu que nous collectons, pourquoi, qui les reçoit, combien de temps nous les conservons et vos droits.
+description: Les données personnelles que nous collectons, pourquoi, qui les reçoit, combien de temps nous les conservons et vos droits.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
@@ -34,7 +34,7 @@ Le Site est hébergé sur Firebase Hosting, un service de Google. Ces journaux s
 
 ### 2.2 Correspondance
 
-Si vous nous contactez, par exemple par e-mail ou par un moyen de contact que nous publions, nous recevons le contenu de votre message et les informations que vous choisissez d'y inclure, comme votre nom et votre adresse e-mail. Un formulaire de contact est annoncé comme « bientôt disponible » et n'existe pas encore. Avant son lancement, nous mettrons à jour cette politique pour décrire ce qu'il collecte.
+Si vous nous contactez, par exemple par e-mail ou via le formulaire de contact, nous recevons le contenu de votre message et les informations que vous choisissez d'y inclure. Le formulaire de contact des pages [Contact](/fr/contact/) et [Collaborer avec nous](/fr/partenariats/) collecte votre nom, votre adresse e-mail, le thème, l'objet, votre message et la langue d'interface de la page. Nous n'utilisons ces informations que pour vous répondre : ni prospection ni newsletter, ni profilage, et nous ne les vendons ni ne les partageons. Pour protéger le formulaire contre les robots et les abus, votre adresse IP est traitée techniquement (sans être conservée par nous) par Cloudflare Turnstile (protection anti-robots, sans cookie publicitaire) et par un Worker Cloudflare qui limite le nombre de requêtes. Votre message est remis par e-mail dans la boîte de l'exploitant du site (messagerie Google) via Cloudflare Email Routing. Nous ne tenons ni base de données ni copie des messages sur nos propres serveurs. Cloudflare et Google agissent comme sous-traitants ou destinataires (voir la section 7).
 
 ### 2.3 Espace d'administration réservé au propriétaire
 
@@ -47,6 +47,7 @@ Certaines opérations ont lieu uniquement dans votre navigateur et ne sont jamai
 - **Choix de la langue :** si vous choisissez manuellement une langue dans le sélecteur de langue, le Site enregistre un élément fonctionnel dans le localStorage de votre navigateur, sous la clé `lang` (avec la valeur en, vi, pt, de ou fr), afin de mémoriser votre choix lors de vos prochaines visites. Si vous fermez le bandeau de suggestion de langue, il enregistre `langbar` avec la valeur 1 pour que le bandeau ne réapparaisse pas. Ces éléments ne sont pas des cookies, ne servent pas au suivi, ne quittent jamais votre navigateur, et vous pouvez les effacer à tout moment dans les paramètres de votre navigateur. Rien n'est enregistré tant que vous n'avez pas fait ce choix.
 - **Suggestion de langue :** lors d'une première visite sur la page d'accueil et les guides en anglais, le Site lit localement, dans votre navigateur, le réglage de langue de celui-ci (navigator.languages) et votre fuseau horaire afin de vous suggérer, ou d'ouvrir, la langue correspondante. Ces informations ne sont envoyées à aucun serveur et aucun service de géolocalisation par IP n'est utilisé.
 - **Recherche et estimateur de tokens :** la page de recherche et l'estimateur de tokens fonctionnent dans votre navigateur. Ce que vous y saisissez est traité sur votre appareil et ne nous est pas transmis.
+- **Outils gratuits et créateur de vidéos :** les outils gratuits de ce site, y compris le créateur de vidéos, fonctionnent entièrement dans votre navigateur. Le texte, les réglages et les vidéos que vous créez ne sont pas envoyés vers nos serveurs. Si nous activons un jour un assistant facultatif d'écriture de script par IA, le sujet que vous saisiriez serait envoyé à notre serveur et à un fournisseur d'IA tiers pour générer un brouillon, et nous mettrions à jour cette politique au préalable.
 
 Ces données restant sur votre appareil, nous ne les recevons pas et nous ne pouvons pas y accéder.
 
@@ -60,14 +61,14 @@ Pour éviter tout doute, à la date de cette politique, le Site :
 
 - n'a **aucun compte utilisateur**, aucune inscription ni connexion pour les visiteurs ;
 - n'a **aucun commentaire**, forum ni contenu généré par les utilisateurs ;
-- n'a **aucun formulaire** collectant des données personnelles (le formulaire de contact n'est pas encore en ligne) ;
+- n'a **aucun formulaire** collectant des données personnelles, hormis le formulaire de contact décrit à la section 2.2 ;
 - n'a **aucune publicité**, ni cookie ou identifiant publicitaire ;
 - n'a **aucun outil de mesure d'audience**, ni cookie ou pixel de traçage ;
 - n'utilise **pas de fingerprinting** (empreinte numérique) ni de suivi inter-sites ;
 - n'utilise **aucun service de géolocalisation par IP** ;
 - ne **collecte pas sciemment de données sensibles** (par exemple de santé, biométriques ou financières) ni de données concernant des enfants.
 
-Si nous ajoutons un jour un outil de mesure d'audience, de la publicité, un formulaire de contact, des commentaires ou toute autre fonctionnalité traitant des données personnelles, nous mettrons cette politique à jour avant la mise en ligne de la fonctionnalité. Si nous ajoutons un outil de mesure d'audience gratuit, nous nommerons l'outil, décrirons ce qu'il collecte et, lorsque la loi l'exige, nous recueillerons d'abord votre consentement.
+Si nous ajoutons un jour un outil de mesure d'audience, de la publicité, des commentaires ou toute autre fonctionnalité traitant des données personnelles, nous mettrons cette politique à jour avant la mise en ligne de la fonctionnalité. Si nous ajoutons un outil de mesure d'audience gratuit, nous nommerons l'outil, décrirons ce qu'il collecte et, lorsque la loi l'exige, nous recueillerons d'abord votre consentement.
 
 ## 4. Bases légales du traitement
 
@@ -95,7 +96,7 @@ Nous n'utilisons pas vos données à des fins publicitaires, de profilage ou de 
 
 ## 6. Cookies et traceurs
 
-Le Site ne dépose actuellement aucun cookie qui lui soit propre et n'utilise aucune technologie de suivi. Il utilise les éléments de localStorage décrits à la section 2.4 uniquement pour votre préférence de langue. Les détails complets, y compris ce qui se passe lorsque vous suivez des liens vers des sites tiers, figurent dans notre [Politique de cookies](/fr/politique-cookies/).
+Le Site ne dépose actuellement aucun cookie qui lui soit propre et n'utilise aucune technologie de suivi. Il utilise les éléments de localStorage décrits à la section 2.4 uniquement pour votre préférence de langue. Les détails complets, y compris ce qui se passe lorsque vous suivez des liens vers des sites tiers, figurent dans notre [Politique de cookies](/fr/politique-cookies/). Sur les pages qui contiennent le formulaire de contact, Cloudflare Turnstile est chargé pour la protection anti-robots ; il ne dépose aucun cookie publicitaire ni de suivi (voir la [Politique de cookies](/fr/politique-cookies/)).
 
 Conformément à l'article 82 de la loi Informatique et Libertés (transposition de la directive ePrivacy) et aux lignes directrices de la CNIL sur les cookies et autres traceurs, le dépôt ou la lecture d'informations sur votre terminal est exempté de consentement lorsqu'il est strictement nécessaire à la fourniture du service que vous avez demandé. Ce qui précède est notre analyse ; elle n'est pas un avis juridique.
 
@@ -104,20 +105,23 @@ Conformément à l'article 82 de la loi Informatique et Libertés (transposition
 Nous ne vendons ni ne louons de données personnelles. Les données peuvent être traitées par les parties suivantes :
 
 - **Google (Firebase Hosting et infrastructure associée) :** héberge le Site et traite les journaux du serveur et du CDN en qualité de prestataire de services. La connexion Google utilisée pour l'espace d'administration réservé au propriétaire est également fournie par Google. Google traite les données selon ses propres conditions et sa propre politique de confidentialité.
+- **Cloudflare :** fournit Turnstile (protection anti-robots du formulaire de contact), un Worker qui traite le formulaire et limite le nombre de requêtes, ainsi qu'Email Routing qui transmet votre message. Cloudflare traite votre adresse IP et le contenu de votre message pour notre compte, en tant que sous-traitant.
+- **Google (messagerie) :** reçoit votre message dans la boîte de l'exploitant du site, en tant que prestataire de messagerie et destinataire.
 - **YouTube (Google) et Meta (Facebook) :** le Site renvoie vers nos chaînes. Lorsque vous cliquez sur un lien et quittez le Site, YouTube ou Meta reçoit vos données conformément à ses propres politiques et peut déposer des cookies (voir la section 11). Nous n'intégrons actuellement ni leurs lecteurs ni leurs widgets sur le Site.
 - **Autres sites liés :** les articles et ressources peuvent renvoyer vers des sites externes, comme ceux de fournisseurs d'outils d'IA. Une fois que vous avez quitté le Site, les pratiques de confidentialité de ce site s'appliquent.
-- **Conseils professionnels et autorités :** lorsque cela est nécessaire pour respecter la loi, protéger nos droits ou répondre à une demande légale.
+- **Conseillers professionnels et autorités :** lorsque cela est nécessaire pour respecter la loi, protéger nos droits ou répondre à une demande légale.
 - **Ayants cause :** si le Site est transféré à un autre exploitant, les données seraient transférées sous réserve de la présente politique.
 
 ## 8. Transferts internationaux
 
-Notre hébergeur exploite une infrastructure mondiale ; les journaux relatifs à votre visite peuvent donc être traités dans des pays autres que le vôtre, notamment aux États-Unis. Lorsque le RGPD, le RGPD britannique ou des lois similaires s'appliquent, ces transferts reposent sur des garanties mises en place par le prestataire, telles qu'une décision d'adéquation de la Commission européenne, les clauses contractuelles types de la Commission européenne (et l'addendum britannique ou l'IDTA le cas échéant) ou d'autres mécanismes de transfert licites. Vous pouvez nous demander des informations sur ces garanties via le moyen de contact indiqué plus haut.
+Notre hébergeur exploite une infrastructure mondiale ; les journaux relatifs à votre visite peuvent donc être traités dans des pays autres que le vôtre, notamment aux États-Unis. Lorsque le RGPD, le RGPD britannique ou des lois similaires s'appliquent, ces transferts reposent sur des garanties mises en place par le prestataire, telles qu'une décision d'adéquation de la Commission européenne, les clauses contractuelles types de la Commission européenne (et l'addendum britannique ou l'IDTA le cas échéant) ou d'autres mécanismes de transfert licites. Vous pouvez nous demander des informations sur ces garanties via le moyen de contact indiqué plus haut. Le formulaire de contact repose sur Cloudflare et la messagerie Google, qui opèrent eux aussi à l'échelle mondiale ; ce que vous envoyez par ce biais peut donc être traité aux États-Unis ou dans d'autres pays. Lorsque le RGPD, le RGPD britannique ou des lois similaires s'appliquent, nous nous appuyons, pour ces prestataires, sur les mêmes types de garanties que ci-dessus.
 
 ## 9. Durée de conservation
 
 - **Journaux du serveur :** conservés par l'hébergeur pour la durée prévue par ses propres politiques. Nous ne maîtrisons ni ne prolongeons cette durée.
 - **Préférence de langue :** reste dans votre navigateur jusqu'à ce que vous l'effaciez ; nous ne pouvons ni la voir ni la supprimer à votre place.
-- **Correspondance :** conservée uniquement le temps nécessaire au traitement de votre demande et de son suivi, puis supprimée. Nous pouvons la conserver plus longtemps lorsque la loi l'exige ou lorsque cela est nécessaire pour nous défendre dans le cadre de réclamations juridiques.
+- **Correspondance :** conservée uniquement le temps nécessaire pour traiter votre demande et son suivi, puis supprimée. Les messages du formulaire de contact ne sont pas stockés dans une base de données ni copiés sur nos serveurs ; ils n'existent que dans la boîte de l'exploitant. Vous pouvez nous demander à tout moment de supprimer votre message en écrivant à {{contact}}. Nous pouvons la conserver plus longtemps lorsque la loi l'exige ou pour défendre des droits en justice.
+- **Données techniques du formulaire de contact :** votre adresse IP est traitée par Cloudflare (Turnstile et le Worker de limitation) uniquement pour effectuer la vérification et n'est pas conservée par nous ; les règles de conservation propres à Cloudflare s'appliquent.
 - **Tout le reste :** nous ne conservons aucune autre donnée personnelle de visiteur.
 
 ## 10. Sécurité
@@ -156,7 +160,7 @@ Si le droit local vous accorde d'autres droits, nous les respecterons dans la me
 
 Adressez votre demande via le moyen de contact suivant : {{contact}}. Pour nous aider à vous répondre, indiquez-nous le droit que vous souhaitez exercer et le droit de quel pays s'applique, et donnez-nous suffisamment de détails pour retrouver vos informations. Comme nous détenons très peu de données (principalement de la correspondance), nous pouvons être amenés à vous demander de justifier de votre identité avant de donner suite à une demande, sans jamais exiger plus d'informations que nécessaire.
 
-Nous nous efforçons de répondre dans un délai d'un mois (ou dans le délai fixé par la loi applicable, par exemple 45 jours au titre du CCPA) et vous préviendrons si nous avons besoin de plus de temps. Au titre du RGPD, ce délai peut être prolongé de deux mois compte tenu de la complexité ou du nombre de demandes (art. 12). Nous ne facturons aucuns frais, sauf si une demande est manifestement infondée ou excessive. Notez que nous ne pouvons ni consulter ni supprimer les journaux du serveur conservés par l'hébergeur, mais vous pouvez peut-être vous adresser directement à lui. Les résidents de Californie peuvent recourir à un mandataire autorisé pour présenter une demande en leur nom. Si notre réponse ne vous satisfait pas, vous pouvez saisir votre autorité de protection des données, en France la CNIL.
+Nous nous efforçons de répondre dans un délai d'un mois (ou dans le délai fixé par la loi applicable, par exemple 45 jours au titre du CCPA) et vous préviendrons si nous avons besoin de plus de temps. Au titre du RGPD, ce délai peut être prolongé de deux mois compte tenu de la complexité ou du nombre de demandes (art. 12). Nous ne facturons pas de frais, sauf si une demande est manifestement infondée ou excessive. Notez que nous ne pouvons ni consulter ni supprimer les journaux du serveur conservés par l'hébergeur, mais vous pouvez peut-être vous adresser directement à lui. Les résidents de Californie peuvent recourir à un mandataire autorisé pour présenter une demande en leur nom. Si notre réponse ne vous satisfait pas, vous pouvez saisir votre autorité de protection des données, en France la CNIL.
 
 ## 14. Enfants
 

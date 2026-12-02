@@ -1,0 +1,127 @@
+{
+ "related": [
+  "context",
+  "tokens",
+  "rag"
+ ],
+ "see_also": [
+  "ai-token-counter",
+  "ai-model-price-compare",
+  "prompt-caching-calculator"
+ ],
+ "data": [
+  "models"
+ ],
+ "lang": {
+  "en": {
+   "name": "Context Window Checker: Will It Fit?",
+   "card": "Will my document or prompt fit in Claude, GPT or Gemini? See it on a bar per model.",
+   "title": "Context Window Checker: Will My Text Fit in Claude, GPT, Gemini?",
+   "h1": "Context window checker: will my document fit?",
+   "desc": "Free context window checker. Paste text or enter a token count and see which Claude, GPT and Gemini models it fits in, with room left for the answer.",
+   "intro": "A model can only read a limited number of tokens at once. Paste your document (or type a token count) and see, model by model, how much of the context window it uses once you reserve space for the reply.",
+   "how": [
+    "Paste your text, or type a token count if you already know it. Presets show typical sizes (email, paper, book, codebase).",
+    "Set how many tokens to reserve for the model's answer.",
+    "Read the bars: blue fits comfortably, yellow is above 80%, red does not fit.",
+    "Add a custom window size to test any other model."
+   ],
+   "method": "Needed tokens = your input (heuristic estimate unless you type an exact count) + the reserved output. Each bar compares that to the context window published by the provider (links and verified date are in the price comparison tool). Some providers count input and output in one window, others cap the input separately, so treat a result above ~90% as too tight. Page equivalents assume 500 words per page and 0.75 words per token, a rough rule of thumb.",
+   "faq": [
+    [
+     "What happens if my text is larger than the context window?",
+     "The request is rejected or must be shortened. Common fixes are summarising in chunks, retrieving only relevant passages (RAG) or choosing a model with a larger window."
+    ],
+    [
+     "Does the output count toward the window?",
+     "Yes, for most providers the reply shares the window with the input, so reserve space for it."
+    ],
+    [
+     "Is a bigger window always better?",
+     "Not necessarily: long prompts cost more and models can miss details in very long inputs. Prompt caching can reduce the cost of repeated long context."
+    ],
+    [
+     "Are the token counts exact?",
+     "No. They come from a rule of thumb; use the provider's token counting API when you are close to the limit."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Kiểm tra cửa sổ ngữ cảnh: có vừa không?",
+   "card": "Tài liệu hoặc prompt của tôi có vừa Claude, GPT, Gemini không? Xem trên thanh từng mô hình.",
+   "title": "Kiểm tra cửa sổ ngữ cảnh: văn bản của tôi có vừa Claude, GPT, Gemini không?",
+   "h1": "Kiểm tra cửa sổ ngữ cảnh: tài liệu của tôi có vừa không?",
+   "desc": "Công cụ miễn phí kiểm tra cửa sổ ngữ cảnh. Dán văn bản hoặc nhập số token để biết vừa với mô hình Claude, GPT, Gemini nào, còn chừa chỗ cho câu trả lời.",
+   "intro": "Mỗi mô hình chỉ đọc được một số token giới hạn cùng lúc. Dán tài liệu (hoặc nhập số token) để xem từng mô hình dùng bao nhiêu cửa sổ ngữ cảnh sau khi chừa chỗ cho câu trả lời.",
+   "how": [
+    "Dán văn bản, hoặc nhập số token nếu bạn đã biết. Các ví dụ có sẵn cho kích cỡ thường gặp (email, bài báo, sách, mã nguồn).",
+    "Đặt số token chừa cho câu trả lời của mô hình.",
+    "Đọc thanh: xanh dương là vừa thoải mái, vàng là trên 80%, đỏ là không vừa.",
+    "Thêm kích thước cửa sổ tùy chỉnh để thử mô hình khác."
+   ],
+   "method": "Token cần = đầu vào của bạn (ước tính theo quy tắc kinh nghiệm, trừ khi bạn nhập số chính xác) + phần chừa cho đầu ra. Mỗi thanh so sánh con số đó với cửa sổ ngữ cảnh do nhà cung cấp công bố (liên kết và ngày xác minh nằm ở công cụ so sánh giá). Một số nhà cung cấp tính đầu vào và đầu ra chung một cửa sổ, số khác giới hạn đầu vào riêng, nên kết quả trên ~90% nên coi là quá sát. Số trang quy đổi giả định 500 từ mỗi trang và 0,75 từ mỗi token, chỉ là quy tắc kinh nghiệm.",
+   "faq": [
+    [
+     "Nếu văn bản lớn hơn cửa sổ ngữ cảnh thì sao?",
+     "Yêu cầu bị từ chối hoặc phải rút gọn. Cách thường dùng: tóm tắt theo từng phần, truy xuất đoạn liên quan (RAG) hoặc chọn mô hình có cửa sổ lớn hơn."
+    ],
+    [
+     "Đầu ra có tính vào cửa sổ không?",
+     "Có, với hầu hết nhà cung cấp câu trả lời dùng chung cửa sổ với đầu vào, nên hãy chừa chỗ."
+    ],
+    [
+     "Cửa sổ lớn hơn có luôn tốt hơn?",
+     "Không hẳn: prompt dài tốn hơn và mô hình có thể bỏ sót chi tiết trong đầu vào rất dài. Prompt caching giúp giảm chi phí cho ngữ cảnh dài lặp lại."
+    ],
+    [
+     "Số token có chính xác không?",
+     "Không. Đây là quy tắc kinh nghiệm; khi gần giới hạn hãy dùng API đếm token của nhà cung cấp."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "in_label": "Your text (optional)",
+   "in_ph": "Paste your document here, or enter a token count below…",
+   "tok_label": "Or token count",
+   "tok_ph": "e.g. 85000",
+   "reserve": "Reserve for the answer (tokens)",
+   "custom": "Custom window (tokens)",
+   "p_email": "Email (~3K)",
+   "p_paper": "Paper (~20K)",
+   "p_book": "Book (~150K)",
+   "p_repo": "Codebase (~600K)",
+   "k_need": "Tokens needed (input + reply)",
+   "k_pages": "≈ pages of text (500 words)",
+   "k_fit": "Models it fits",
+   "copy_result": "Copy result",
+   "fits": "fits",
+   "nofit": "too big",
+   "custom_name": "Custom window",
+   "rep_title": "Context window check (aistepguide.com)",
+   "need_is": "Tokens needed: {n}"
+  },
+  "vi": {
+   "in_label": "Văn bản của bạn (không bắt buộc)",
+   "in_ph": "Dán tài liệu vào đây, hoặc nhập số token bên dưới…",
+   "tok_label": "Hoặc số token",
+   "tok_ph": "vd. 85000",
+   "reserve": "Chừa cho câu trả lời (token)",
+   "custom": "Cửa sổ tùy chỉnh (token)",
+   "p_email": "Email (~3K)",
+   "p_paper": "Bài báo (~20K)",
+   "p_book": "Sách (~150K)",
+   "p_repo": "Mã nguồn (~600K)",
+   "k_need": "Token cần (vào + trả lời)",
+   "k_pages": "≈ số trang (500 từ)",
+   "k_fit": "Số mô hình vừa",
+   "copy_result": "Chép kết quả",
+   "fits": "vừa",
+   "nofit": "quá lớn",
+   "custom_name": "Cửa sổ tùy chỉnh",
+   "rep_title": "Kiểm tra cửa sổ ngữ cảnh (aistepguide.com)",
+   "need_is": "Token cần: {n}"
+  }
+ }
+}

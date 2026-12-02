@@ -90,7 +90,7 @@ def install(R):
     # ================= laptop + terminal =================
     def laptop(d, V, t, A):
         x0, y0, x1, y1 = A; w, h = x1 - x0, y1 - y0; cx = (x0 + x1) / 2
-        sw = min(w - 70, (h - 26) / .62); sh = sw * .62; sx0 = cx - sw / 2; sy0 = y0 + (h - sh - 26) / 2; sx1, sy1 = sx0 + sw, sy0 + sh
+        sw = min(w - 70, (h - 26) / .62); need = 60 + (34 if V.get('title') else 0) + (len(V.get('lines', [])) * 54) + (70 if V.get('progress') is not None else 0); sh = min(sw * .62, max(sw * .42, need)); sx0 = cx - sw / 2; sy0 = y0 + (h - sh - 26) / 2; sx1, sy1 = sx0 + sw, sy0 + sh
         st = V.get("status", "loading"); c = {"ok": C["green"], "error": C["red"], "loading": C["cyan"]}[st]
         box(d, sx0, sy0, sx1, sy1, c, 1, fill=P(), r=18, name="lp:screen", ticks=True)
         d.polygon([(sx0 - 24, sy1 + 10), (sx1 + 24, sy1 + 10), (sx1 + 6, sy1 + 24), (sx0 - 6, sy1 + 24)], outline=mix(c, .8), width=3); reg("lp:base", (sx0 - 24, sy1 + 10, sx1 + 24, sy1 + 24))
@@ -152,13 +152,13 @@ def install(R):
     def membar(d, V, t, A):
         x0, y0, x1, y1 = A; w = x1 - x0; total = V["total"]; segs = V["segments"]; unit = V.get("unit", ""); e = min(1.0, ease(t * 1.1))
         used = sum(s["value"] for s in segs); over = used > total
-        pc = C["red"] if over else C["cyan"]; nm = "mb:panel"; H_ = min(y1 - y0, 360); py0 = y0 + (y1 - y0 - H_) / 2
+        pc = C["red"] if over else C["cyan"]; nm = "mb:panel"; H_ = min(y1 - y0, 460); py0 = y0 + (y1 - y0 - H_) / 2
         box(d, x0, py0, x1, py0 + H_, pc, 1, fill=P(), r=22, name=nm, ticks=True)
         vf = font(24, True, True); full = f"{fmt(used)} / {fmt(total)}{unit}"; vw = tw(d, full, vf)[0]; lf_ = font(24, True, True)
         text_c(d, R.clip(d, V.get("label", "MEMORY"), lf_, w - 60 - vw - 30), py0 + 24, lf_, pc, 1, glow=False, x=x0 + 30, name="mb:label", parent=nm)
         val = f"{fmt(used * e)} / {fmt(total)}{unit}"; val = val if tw(d, val, vf)[0] <= vw else full
         text_c(d, val, py0 + 24, vf, C["red"] if over else C["white"], 1, glow=False, x=x1 - 30 - vw, name="mb:val", parent=nm)
-        bx0, bx1, by0, by1 = x0 + 30, x1 - 30, py0 + 90, py0 + 90 + 74
+        bx0, bx1, by0, by1 = x0 + 30, x1 - 30, py0 + 96, py0 + 96 + 100
         d.rounded_rectangle((bx0, by0, bx1, by1), 18, outline=mix(pc, 1), width=3); reg("mb:track", (bx0, by0, bx1, by1), nm)
         cur = 0.0; bw = bx1 - bx0 - 12
         for s in segs:
@@ -170,7 +170,7 @@ def install(R):
         for pct in (0, 50, 100):
             xx = bx0 + 6 + bw * pct / 100; d.line([(xx, by1 + 6), (xx, by1 + 16)], fill=mix(C["dim"], 1), width=2)
             text_c(d, f"{pct}%", by1 + 20, font(18, False, True), C["dim"], 1, glow=False, cx=min(max(xx, bx0 + 20), bx1 - 20), name=f"mb:t{pct}", parent=nm)
-        legend(d, segs, x0 + 30, by1 + 62, w - 60, "mb:lg", nm)
+        legend(d, segs, x0 + 30, by1 + 66, w - 60, "mb:lg", nm, size=26)
 
     def ctxgrid(d, V, t, A):
         x0, y0, x1, y1 = A; w, h = x1 - x0, y1 - y0; cols_ = V.get("cols", 10 if w < 800 else 20); n = V.get("cells", 60); rows_ = math.ceil(n / cols_)

@@ -2,16 +2,30 @@
   "base_url": "https://aistepguide.com",
   "site_name": "AI Step Guide",
   "facebook_pages": {
-    "pt-BR": "",
-    "en": "",
-    "de": "",
-    "fr": "",
-    "vi": ""
+    "pt-BR": "https://www.facebook.com/profile.php?id=100212469058677",
+    "en": "https://www.facebook.com/profile.php?id=102751802131709",
+    "de": "https://www.facebook.com/profile.php?id=102052435536679",
+    "fr": "https://www.facebook.com/profile.php?id=104722031932188",
+    "vi": "https://www.facebook.com/profile.php?id=108191081579328"
   },
-  "note": "Set SITE_BASE_URL env var to override base_url at build time. facebook_pages: full Page URLs (empty = hidden). operator/country/governing_law/contact_email fill the {{operator}} {{country}} {{governing_law}} {{contact}} placeholders in the legal pages (empty = visible 'to be completed' placeholder). contact_email is shown obfuscated (name [at] domain [dot] tld); never commit a real email to the public repo unless the owner agrees.",
-  "operator": "",
-  "country": "",
-  "governing_law": "",
-  "contact_email": "",
-  "legal_effective": "2026-12-02"
+  "note": "Set SITE_BASE_URL env var to override base_url. facebook_pages: Page URLs. operator/country/governing_law (string or per-language dict) fill the legal placeholders; country+governing_law=Vietnam is an ASSUMPTION the owner must confirm (see docs/SITE.md). contact_email is the public role address (aliases partners@/press@/legal@ are derived per page). contact_endpoint: Cloudflare Worker (switch to https://contact-api.aistepguide.com/ when its certificate is active). turnstile_sitekey is public.",
+  "operator": "AI Step Guide",
+  "country": {
+    "default": "Vietnam",
+    "vi": "Việt Nam",
+    "pt": "Vietnã",
+    "de": "Vietnam",
+    "fr": "Viêt Nam"
+  },
+  "governing_law": {
+    "default": "the laws of Vietnam",
+    "vi": "pháp luật Việt Nam",
+    "pt": "as leis do Vietnã",
+    "de": "das Recht Vietnams",
+    "fr": "le droit vietnamien"
+  },
+  "contact_email": "hello@aistepguide.com",
+  "legal_effective": "2026-12-02",
+  "contact_endpoint": "https://aistepguide-contact.vintagezulilyjewelry.workers.dev/",
+  "turnstile_sitekey": "0x4AAAAAAGcBYWxlI1QAh-Qn"
 }

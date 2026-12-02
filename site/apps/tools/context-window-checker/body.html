@@ -1,0 +1,16 @@
+<section class="card tool">
+ <h2 class="sr">{{h1}}</h2>
+ <label for="txt">{{in_label}}</label>
+ <textarea id="txt" spellcheck="false" placeholder="{{in_ph}}"></textarea>
+ <div class="grid g3">
+  <div><label for="tk">{{tok_label}}</label><input id="tk" type="number" min="0" step="1000" inputmode="numeric" placeholder="{{tok_ph}}"></div>
+  <div><label for="rsv">{{reserve}}</label><input id="rsv" type="number" min="0" step="500" value="4000" inputmode="numeric"></div>
+  <div><label for="cust">{{custom}}</label><input id="cust" type="number" min="0" step="1000" inputmode="numeric" placeholder="128000"></div>
+ </div>
+ <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-n="3000">{{p_email}}</button><button class="chip" type="button" data-n="20000">{{p_paper}}</button><button class="chip" type="button" data-n="150000">{{p_book}}</button><button class="chip" type="button" data-n="600000">{{p_repo}}</button></div>
+ <div class="kpis" aria-live="polite"><div class="kpi"><div class="v" id="kNeed">0</div><div class="k">{{k_need}}</div></div><div class="kpi"><div class="v" id="kPages">0</div><div class="k">{{k_pages}}</div></div><div class="kpi good"><div class="v" id="kFit">0</div><div class="k">{{k_fit}}</div></div></div>
+ <div id="list"></div>
+ <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_result}}</button><button class="btn" type="button" data-share>{{share}}</button></div>
+ <p class="note">{{estimate_note}}</p>
+ <p class="small"><span class="badge free" id="upd"></span></p>
+</section>

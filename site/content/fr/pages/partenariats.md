@@ -2,7 +2,7 @@
 id: partnerships
 title: Collaborer avec nous : partenariats et sponsoring
 short: Collaborer
-description: Kit média pour marques et éditeurs d'outils : nos chaînes, nos formats, nos principes éditoriaux et comment lancer un sponsoring ou un partenariat d'affiliation.
+description: Kit média pour marques et éditeurs d'outils : nos chaînes, nos formats, nos principes éditoriaux et comment lancer un partenariat.
 updated: 2026-12-02
 ---
 
@@ -40,4 +40,4 @@ Notre audience, ce sont des personnes qui apprennent à utiliser les outils d'IA
 
 ## Comment démarrer
 
-Un formulaire de contact arrive bientôt. Pour l'instant, écris-nous via les pages de chaînes listées ci-dessus en mentionnant « partenariat » dans ton message. Précise ton produit, ton objectif et tes délais éventuels. N'envoie pas de documents confidentiels.
+Utilise le formulaire ci-dessous ou écris-nous à {{contact}}. Choisis le thème partenariat et précise ton produit, ton objectif et tes délais éventuels. N'envoie pas de documents confidentiels.

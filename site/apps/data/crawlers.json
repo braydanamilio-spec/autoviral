@@ -1,0 +1,15 @@
+{"updated":"2026-12-02","note":"Verified against each operator's public documentation on the date above. robots.txt is advisory: well-behaved bots honour it, others may not. Perplexity-User is documented as generally ignoring robots.txt.",
+"crawlers":[
+{"ua":"GPTBot","org":"OpenAI","purpose":"training","src":"https://developers.openai.com/api/docs/bots"},
+{"ua":"OAI-SearchBot","org":"OpenAI","purpose":"search","src":"https://developers.openai.com/api/docs/bots"},
+{"ua":"ChatGPT-User","org":"OpenAI","purpose":"user","src":"https://developers.openai.com/api/docs/bots"},
+{"ua":"ClaudeBot","org":"Anthropic","purpose":"training","src":"https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"},
+{"ua":"Claude-SearchBot","org":"Anthropic","purpose":"search","src":"https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"},
+{"ua":"Claude-User","org":"Anthropic","purpose":"user","src":"https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"},
+{"ua":"Google-Extended","org":"Google","purpose":"training","src":"https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers","note":"robots.txt control token only (no separate crawler); does not affect Google Search inclusion"},
+{"ua":"PerplexityBot","org":"Perplexity","purpose":"search","src":"https://docs.perplexity.ai/guides/bots"},
+{"ua":"Perplexity-User","org":"Perplexity","purpose":"user","src":"https://docs.perplexity.ai/guides/bots","note":"documented as generally ignoring robots.txt"},
+{"ua":"Applebot-Extended","org":"Apple","purpose":"training","src":"https://support.apple.com/en-us/119829","note":"control token only; search crawling is by Applebot"},
+{"ua":"meta-externalagent","org":"Meta","purpose":"training","src":"https://developers.facebook.com/docs/sharing/webmasters/web-crawlers","note":"documented for training and for indexing content"},
+{"ua":"CCBot","org":"Common Crawl","purpose":"dataset","src":"https://commoncrawl.org/ccbot","note":"open web-crawl dataset reused by many AI projects"}
+]}

@@ -2,7 +2,7 @@
 id: cookies
 title: Politique de cookies
 short: Cookies
-description: AI Step Guide ne dépose aucun cookie aujourd'hui. Ce que nous stockons dans votre navigateur, ce que les tiers déposent quand vous quittez le site, et comment gérer tout cela.
+description: AI Step Guide ne dépose aucun cookie. Ce que nous stockons dans votre navigateur, ce que les tiers déposent et comment gérer tout cela.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
@@ -21,9 +21,9 @@ Les cookies sont de petits fichiers texte qu'un site web enregistre sur votre ap
 
 - nous n'utilisons ni cookies ni pixels publicitaires ;
 - nous n'utilisons aucun outil de mesure d'audience ou d'analyse ;
-- il n'y a ni comptes utilisateurs, ni commentaires, ni formulaires nécessitant un cookie de session.
+- il n'y a ni comptes utilisateurs ni commentaires nécessitant un cookie de session. Le formulaire de contact utilise une protection anti-robots, décrite à la section 4.
 
-Comme nous n'utilisons que ce qui est strictement nécessaire ou fonctionnel à votre demande, aucun bandeau de consentement n'est nécessaire. Selon la directive ePrivacy (2002/58/CE), transposée en France par l'article 82 de la loi Informatique et Libertés, et selon les lignes directrices de la CNIL sur les cookies et autres traceurs, le consentement n'est pas requis pour les traceurs strictement nécessaires à la fourniture du service expressément demandé. Il s'agit de notre analyse, et non d'un avis juridique.
+Comme nous n'utilisons que ce qui est strictement nécessaire ou fonctionnel à votre demande, aucun bandeau de consentement n'est nécessaire. Selon la directive ePrivacy (2002/58/CE), transposée en France par l'article 82 de la loi Informatique et Libertés, et selon les lignes directrices de la CNIL sur les cookies et autres traceurs, le consentement n'est pas requis pour les traceurs strictement nécessaires à la fourniture du service expressément demandé. Il s'agit de notre analyse, et non d'un avis juridique. Il en va de même, où applicable, pour la protection anti-robots du formulaire de contact.
 
 ## 3. Stockage local : votre préférence de langue
 
@@ -41,6 +41,8 @@ Le Site lit aussi localement le réglage de langue de votre navigateur (navigato
 Le Site est hébergé sur Firebase Hosting (Google). Pour diffuser les pages, les serveurs de l'hébergeur reçoivent votre requête et peuvent enregistrer des données techniques standard dans des journaux de serveur, comme l'adresse IP, le type de navigateur, l'URL demandée et l'heure. Cela est décrit dans la [Politique de confidentialité](/fr/confidentialite/). Cela ne passe pas par des cookies déposés par nous.
 
 Votre navigateur peut également mettre en cache des fichiers téléchargés pour charger le Site plus vite. Ce cache est géré par votre navigateur, ne sert pas à vous identifier et peut être vidé dans les paramètres de votre navigateur.
+
+**Formulaire de contact et protection anti-robots.** Sur les pages qui contiennent le formulaire de contact, le Site charge Cloudflare Turnstile depuis challenges.cloudflare.com pour distinguer les humains des robots. Aucun cookie publicitaire ni de suivi n'est utilisé. S'agissant d'une protection anti-robots strictement nécessaire à un service que vous avez demandé, un bandeau de consentement n'est pas nécessaire, où applicable. Votre adresse IP est traitée techniquement pour cette vérification ; les détails figurent dans la [Politique de confidentialité](/fr/confidentialite/).
 
 ## 5. Cookies tiers lorsque vous quittez le Site
 

@@ -76,6 +76,26 @@ def ctx(path):
     return os.path.relpath(path, PUB)
 
 
+def load_strings():
+    d = json.load(open(os.path.join(ROOT, "strings.json"), encoding="utf-8"))
+    for l in list(d):
+        p = os.path.join(ROOT, "strings.%s.json" % l)
+        if os.path.exists(p):
+            x = json.load(open(p, encoding="utf-8"))
+            d[l].update(x.get(l, x) if isinstance(x.get(l), dict) else x)
+    return d
+
+
+SKIP_KEYS = {"label", "locale", "html_lang", "stub_note", "sample_code", "feed_desc", "yt", "fb", "role_items", "what_cards", "cards", "cards_title"}
+
+
+def visible_text(h):
+    h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S)
+    h = re.sub(r'<article class="post">.*?</article>', " ", h, flags=re.S)
+    h = re.sub(r"<[^>]+>", " ", h)
+    return re.sub(r"\s+", " ", h)
+
+
 def main():
     pages = {}
     for f in glob.glob(os.path.join(PUB, "**", "*.html"), recursive=True):
@@ -146,9 +166,25 @@ def main():
             check(any(h[0] == 2 for h in p.h), "no H2: %s" % c)
             check(re.search(r'<details class="toc"', open(f, encoding="utf-8").read()) is not None, "no TOC: %s" % c)
             check("/img/og/" in p.meta.get("og:image", ""), "article lacks its own OG image: %s" % c)
-            check(any(a[0].endswith("/about/") or "/about/" in a[0] or "gioi-thieu" in a[0] for a in p.a), "no author/about link: %s" % c)
+            check(any(a[0].endswith("/about/") or "/about/" in a[0] or any(x in a[0] for x in ("gioi-thieu", "/sobre/", "/ueber-uns/", "/a-propos/")) for a in p.a), "no author/about link: %s" % c)
         if url_of(f) == "/" or url_of(f) == "/vi/":
             check("SearchAction" in " ".join(p.ld) and "Organization" in " ".join(p.ld) and "WebSite" in " ".join(p.ld), "home JSON-LD (Organization/WebSite/SearchAction): %s" % c)
+    # language switcher links must exist; no English UI strings on translated pages
+    STRS = load_strings()
+    en_ui = {k: v for k, v in STRS["en"].items() if isinstance(v, str) and len(v) >= 9 and k not in SKIP_KEYS and not k.startswith("meta_")}
+    for f, p in pages.items():
+        c = ctx(f)
+        html_src = open(f, encoding="utf-8").read()
+        for href in re.findall(r'<a href="([^"]+)" hreflang="[^"]+" lang="[^"]+" data-lang', html_src):
+            t = href.split("#")[0]
+            check(os.path.exists(os.path.join(PUB, t.strip("/"), "index.html")) if t != "/" else True, "language switch link broken %s: %s" % (href, c))
+        lang = re.search(r'<html lang="([^"]+)"', html_src).group(1).split("-")[0]
+        if lang != "en" and lang in STRS:
+            txt = visible_text(html_src)
+            own = " ".join(v for v in STRS[lang].values() if isinstance(v, str))
+            for k, v in en_ui.items():
+                if STRS[lang].get(k) != v and v in txt and v not in own:
+                    FAILS.append("English UI string leaked (%s='%s') on %s page: %s" % (k, v[:40], lang, c))
     for t, v in titles.items(): check(len(v) == 1, "duplicate title '%s': %s" % (t, v))
     for d, v in descs.items(): check(len(v) == 1, "duplicate description: %s" % v)
     # orphan pages (indexable pages with no inbound internal link)
@@ -176,7 +212,7 @@ def main():
     for fe in ("feed.xml", "vi/feed.xml"):
         check(os.path.exists(os.path.join(PUB, fe)), "missing " + fe)
     check(os.path.exists(os.path.join(PUB, "404.html")), "missing 404.html")
-    check(os.path.exists(os.path.join(PUB, "manifest.webmanifest")) and os.path.exists(os.path.join(PUB, "favicon.svg")), "missing manifest/favicon")
+    check(os.path.exists(os.path.join(PUB, "site.webmanifest")) and os.path.exists(os.path.join(PUB, "favicon.svg")), "missing manifest/favicon")
     # weight
     sizes = sorted(((len(gzip.compress(open(f, "rb").read())), ctx(f)) for f in pages), reverse=True)
     total = sum(os.path.getsize(os.path.join(r, x)) for r, _, fs in os.walk(PUB) for x in fs)

@@ -26,7 +26,8 @@ def _has_content(l):
     return os.path.isdir(d) and sum(1 for f in os.listdir(d) if f.endswith(".md")) >= (12 if l not in ("en", "vi") else 1)  # pt/de/fr count as full only when all 12 core guides exist
 
 
-FULL = [l for l in ORDER if _has_content(l)]   # fully built languages (content present)
+_ONLY = [x for x in os.environ.get("SITE_LANGS", "").split(",") if x]   # e.g. SITE_LANGS=en,vi to publish only finished languages
+FULL = [l for l in ORDER if _has_content(l) and (not _ONLY or l in _ONLY)]   # fully built languages (content present)
 STUB = [l for l in ORDER if l not in FULL]     # landing-only languages
 for _l in ORDER:                                # per-language string overrides: strings.<lang>.json
     _p = os.path.join(ROOT, "strings.%s.json" % _l)
@@ -280,7 +281,7 @@ def jsonld(objs):
 
 def org_ld():
     return {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "url": BASE + "/",
-            "logo": {"@type": "ImageObject", "url": BASE + "/img/icon-512.png"},
+            "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"},
             "sameAs": [yt_url(c) for c in CH_LIST if c["handle"]] + [c["fb"] for c in CH_LIST if c["fb"]]}
 
 
@@ -303,6 +304,7 @@ FLAG = {"en": "\U0001F1FA\U0001F1F8", "vi": "\U0001F1FB\U0001F1F3", "pt": "\U000
 
 
 CUR_URL = [""]
+USED_TITLES = {}
 
 
 def fallback_url(l):
@@ -358,11 +360,12 @@ def header(lang, alt, active=""):
                  ("work", page_url(lang, "partnerships"), s["nav_work"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
-    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><span class="dot"></span><span>AI Step <b>Guide</b></span></a>%s%s</div></header>'
+    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"></a>%s%s</div></header>'
             % (home_url(lang), nav, lang_switch(lang, alt)))
 
 
 FOOT_ALT = {}
+ADMIN_LABEL = {"en": "Admin", "vi": "Quản trị", "pt": "Administração", "de": "Verwaltung", "fr": "Administration"}
 LEGAL_IDS = ["privacy", "terms", "cookies", "affiliate", "ai", "disclaimer", "dmca", "imprint", "accessibility"]
 PH = {
     "en": {"operator": "[Operator name: to be completed]", "country": "[Country or region: to be completed]", "governing_law": "[Governing law and courts: to be completed]",
@@ -377,12 +380,64 @@ PH = {
            "contact": "biểu mẫu liên hệ (sắp ra mắt) hoặc các trang kênh nêu ở trang Thông tin nhà xuất bản"}}
 
 
-def fill_placeholders(text, lang):
+ALIAS = {"partnerships": "partners", "affiliate": "partners", "dmca": "legal", "privacy": "legal", "terms": "legal", "cookies": "legal"}
+
+
+def cfg_lang(key, lang):
+    v = CFG.get(key)
+    if isinstance(v, dict):
+        return v.get(lang) or v.get("default") or ""
+    return v or ""
+
+
+def fill_placeholders(text, lang, page_id=""):
     for k in ("operator", "country", "governing_law"):
-        text = text.replace("{{%s}}" % k, CFG.get(k) or PH[lang][k])
+        text = text.replace("{{%s}}" % k, cfg_lang(k, lang) or PH[lang][k])
     mail = CFG.get("contact_email", "")
-    contact = ("%s" % mail.replace("@", " [at] ").replace(".", " [dot] ")) if mail else PH[lang]["contact"]
+    if mail:
+        local, _, dom = mail.partition("@")
+        contact = "%s@%s" % (ALIAS.get(page_id, local), dom)
+    else:
+        contact = PH[lang]["contact"]
     return text.replace("{{contact}}", contact)
+
+
+FORM_T = {
+    "en": {"h": "Send us a message", "name": "Name", "email": "Email", "topic": "Topic", "subject": "Subject", "message": "Message", "send": "Send", "t_general": "General", "t_partners": "Partnership / sponsorship", "t_press": "Press", "t_legal": "Legal / privacy / copyright", "ok": "Thanks! Your message was sent. We usually reply within 2–3 days.", "err": "Could not send. Please check the fields and try again, or write to the address below.", "rate": "Too many messages. Please try again later.", "captcha": "Please complete the verification.", "privacy": "We only use your name, email and message to reply to you.", "or": "Or write to"},
+    "vi": {"h": "Gửi tin nhắn cho chúng tôi", "name": "Họ tên", "email": "Email", "topic": "Chủ đề", "subject": "Tiêu đề", "message": "Nội dung", "send": "Gửi", "t_general": "Chung", "t_partners": "Hợp tác / tài trợ", "t_press": "Báo chí", "t_legal": "Pháp lý / quyền riêng tư / bản quyền", "ok": "Cảm ơn bạn! Tin nhắn đã được gửi. Chúng tôi thường phản hồi trong 2–3 ngày.", "err": "Không gửi được. Vui lòng kiểm tra lại hoặc viết thư tới địa chỉ bên dưới.", "rate": "Bạn gửi quá nhiều. Vui lòng thử lại sau.", "captcha": "Vui lòng hoàn tất xác minh.", "privacy": "Chúng tôi chỉ dùng họ tên, email và nội dung để phản hồi bạn.", "or": "Hoặc viết thư tới"},
+    "pt": {"h": "Envie uma mensagem", "name": "Nome", "email": "E-mail", "topic": "Assunto", "subject": "Título", "message": "Mensagem", "send": "Enviar", "t_general": "Geral", "t_partners": "Parceria / patrocínio", "t_press": "Imprensa", "t_legal": "Jurídico / privacidade / direitos autorais", "ok": "Obrigado! Sua mensagem foi enviada. Respondemos em 2–3 dias.", "err": "Não foi possível enviar. Verifique os campos ou escreva para o endereço abaixo.", "rate": "Muitas mensagens. Tente novamente mais tarde.", "captcha": "Conclua a verificação.", "privacy": "Usamos seu nome, e-mail e mensagem apenas para responder.", "or": "Ou escreva para"},
+    "de": {"h": "Schreib uns", "name": "Name", "email": "E-Mail", "topic": "Thema", "subject": "Betreff", "message": "Nachricht", "send": "Senden", "t_general": "Allgemein", "t_partners": "Kooperation / Sponsoring", "t_press": "Presse", "t_legal": "Recht / Datenschutz / Urheberrecht", "ok": "Danke! Deine Nachricht wurde gesendet. Wir antworten meist in 2–3 Tagen.", "err": "Senden fehlgeschlagen. Bitte Felder prüfen oder an die Adresse unten schreiben.", "rate": "Zu viele Nachrichten. Bitte später erneut versuchen.", "captcha": "Bitte die Verifizierung abschließen.", "privacy": "Wir nutzen Name, E-Mail und Nachricht nur, um dir zu antworten.", "or": "Oder schreib an"},
+    "fr": {"h": "Écris-nous", "name": "Nom", "email": "E-mail", "topic": "Sujet", "subject": "Objet", "message": "Message", "send": "Envoyer", "t_general": "Général", "t_partners": "Partenariat / sponsoring", "t_press": "Presse", "t_legal": "Juridique / confidentialité / droits d'auteur", "ok": "Merci ! Ton message a été envoyé. Nous répondons généralement sous 2–3 jours.", "err": "Envoi impossible. Vérifie les champs ou écris à l'adresse ci-dessous.", "rate": "Trop de messages. Réessaie plus tard.", "captcha": "Termine la vérification.", "privacy": "Nous utilisons ton nom, ton e-mail et ton message uniquement pour te répondre.", "or": "Ou écris à"}}
+
+
+def contact_form(lang, page_id):
+    t = FORM_T[lang]
+    mail = CFG.get("contact_email", "")
+    if not mail:
+        return "", ""
+    local, _, dom = mail.partition("@")
+    addr = "%s@%s" % (ALIAS.get(page_id, local), dom)
+    sel = "partners" if page_id == "partnerships" else "general"
+    opts = "".join('<option value="%s"%s>%s</option>' % (v, " selected" if v == sel else "", esc(t["t_" + v])) for v in ("general", "partners", "press", "legal"))
+    form = ('<section class="cform" id="contact-form-box"><h2 id="form">%s</h2><form id="contact-form" novalidate>'
+            '<label>%s<input name="name" required maxlength="100" autocomplete="name"></label>'
+            '<label>%s<input name="email" type="email" required maxlength="200" autocomplete="email"></label>'
+            '<label>%s<select name="topic">%s</select></label>'
+            '<label>%s<input name="subject" maxlength="150"></label>'
+            '<label class="wide">%s<textarea name="message" required minlength="10" maxlength="5000" rows="6"></textarea></label>'
+            '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">'
+            '<div class="cf-turnstile" data-sitekey="%s" data-theme="dark"></div>'
+            '<button class="btn primary" type="submit">%s</button><p id="contact-status" role="status" aria-live="polite"></p></form>'
+            '<p class="meta">%s</p><p>%s <strong>%s</strong></p></section>'
+            % (esc(t["h"]), esc(t["name"]), esc(t["email"]), esc(t["topic"]), opts, esc(t["subject"]), esc(t["message"]), CFG["turnstile_sitekey"], esc(t["send"]), esc(t["privacy"]), esc(t["or"]), esc(addr)))
+    js = ("(function(){var T=%s,E=%s,f=document.getElementById('contact-form'),st=document.getElementById('contact-status');"
+          "f.addEventListener('submit',function(ev){ev.preventDefault();var fd=new FormData(f),tok=fd.get('cf-turnstile-response');if(!tok){st.textContent=T.captcha;return}"
+          "var b=f.querySelector('button');b.disabled=true;"
+          "fetch(E,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:fd.get('name'),email:fd.get('email'),topic:fd.get('topic'),subject:fd.get('subject'),message:fd.get('message'),website:fd.get('website'),lang:%s,token:tok})})"
+          ".then(function(r){return r.json().catch(function(){return{}})}).then(function(j){if(j.ok){st.textContent=T.ok;f.reset()}else st.textContent=j.error==='rate'?T.rate:j.error==='captcha'?T.captcha:T.err})"
+          ".catch(function(){st.textContent=T.err}).then(function(){b.disabled=false;if(window.turnstile)window.turnstile.reset()})})})();"
+          % (json.dumps({k: t[k] for k in ("ok", "err", "rate", "captcha")}, ensure_ascii=False), json.dumps(CFG["contact_endpoint"]), json.dumps(lang)))
+    return form, '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script>%s</script>' % js
 
 
 def footer(lang):
@@ -403,8 +458,8 @@ def footer(lang):
     cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_explore"]), ul(explore))
     cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_legal"]), ul(legal))
     cols += "<div><h2>%s</h2><ul>%s</ul></div>" % (esc(lg["footer_channels"]), chs)
-    return ('<footer class="site"><div class="wrap"><div class="cols">%s</div><ul class="langs foot" aria-label="%s">%s</ul><p class="copy">&copy; %d %s. %s</p></div></footer>'
-            % (cols, esc(S(lang, "lang_switch")), lang_items(lang, FOOT_ALT, False), datetime.now().year, SITE, esc(lg["copyright"])))
+    return ('<footer class="site"><div class="wrap"><div class="cols">%s</div><ul class="langs foot" aria-label="%s">%s</ul><p class="copy">&copy; %d %s. %s <a href="/admin/" rel="nofollow">%s</a></p></div></footer>'
+            % (cols, esc(S(lang, "lang_switch")), lang_items(lang, FOOT_ALT, False), datetime.now().year, SITE, esc(lg["copyright"]), ADMIN_LABEL.get(lang, "Admin")))
 
 
 def meta_title(title, seo_title=None, full_title=None):
@@ -417,15 +472,22 @@ def meta_title(title, seo_title=None, full_title=None):
 
 
 def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", active="", noindex=False, full_title=None, lastmod=None,
-           feed=True, img=None, scripts="", seo_title=None):
+           feed=True, img=None, scripts="", seo_title=None, extra_css=""):
     alt = dict(alt or {})
     alt.setdefault(lang, url)
     FOOT_ALT.clear(); FOOT_ALT.update(alt)
     CUR_URL[0] = url
     s = STR[lang]
     ft = meta_title(title, seo_title, full_title)
+    if not noindex:
+        prev = USED_TITLES.setdefault(ft, url)
+        if prev != url:   # identical <title> on another URL (e.g. same word in two languages): make it unique with the language name
+            ft = "%s (%s)" % (ft[:48], STR[lang]["label"])
+            USED_TITLES[ft] = url
+    if len(desc) > 155:
+        desc = desc[:154].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "…"
     canon = BASE + url
-    imgu = BASE + (img or "/img/og.png")
+    imgu = BASE + (img or "/img/og-default.png")
     hl = ""
     if len(alt) > 1:
         for l in ORDER:
@@ -436,15 +498,15 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
         ("og:title", ft), ("og:description", desc), ("og:url", canon), ("og:type", og_type), ("og:site_name", SITE),
         ("og:locale", s["locale"]), ("og:image", imgu), ("og:image:width", "1200"), ("og:image:height", "630")])
     tw = "".join('<meta name="twitter:%s" content="%s">' % (k, esc(v)) for k, v in [
-        ("card", "summary_large_image"), ("title", ft), ("description", desc), ("image", imgu)])
+        ("card", "summary_large_image"), ("title", ft), ("description", desc), ("image", (BASE + "/img/twitter-card.png") if not img else imgu)])
     feedl = ('<link rel="alternate" type="application/rss+xml" title="%s" href="%s%s/feed.xml">' % (esc(SITE), BASE, PREFIX[lang])) if feed and lang in FULL else ""
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     doc = ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s%s%s%s'
-           '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
-           '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><style>%s</style>%s%s%s</head>'
+           '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
+           '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s</body></html>'
-           % (s["html_lang"], esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
+           % (s["html_lang"], esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
               esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), scripts))
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
@@ -598,6 +660,7 @@ ICONS = {
     "automation": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
     "compare": '<path d="M12 4v16M5 20h14M5 8h14"/><path d="M5 8l-3 7a3 3 0 0 0 6 0zM19 8l-3 7a3 3 0 0 0 6 0z"/>',
     "safety": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    "video-maker": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',
 }
 
 
@@ -791,6 +854,7 @@ def build_home(lang):
            esc(s["stat_langs"]), len(DATA[lang]["article"]), esc(s["stat_guides"]), len(DATA[lang]["resource"]), esc(s["stat_res"]), hero_mock(lang))
         + role_nav(lang)
         + start_here(lang)
+        + ('<section class="block band"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s/tools/video-maker/">%s</a></div></section>' % (esc(s["vm_home_title"]), esc(s["vm_home_text"]), PREFIX[lang], esc(s["vm_cta"])) if "vm_home_title" in s else "")
         + '<section class="block"><div class="shead"><h2>%s</h2><a href="%s/guides/">%s →</a></div>%s<div class="grid" id="fg">%s</div></section>' % (
             esc(s["latest_title"]), PREFIX[lang], esc(s["all_guides"]), tabs_html(lang), "".join(card_article(a, lang) for a in arts))
         + '<section class="block"><div class="shead"><h2>%s</h2><a href="%s/resources/">%s →</a></div><p class="sub">%s</p><div class="grid">%s</div></section>' % (
@@ -991,7 +1055,7 @@ def build_article(lang, a):
               "datePublished": a["date"], "dateModified": a.get("updated", a["date"]), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
               "image": [BASE + (img or "/img/og.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tags"]["en"]),
               "author": {"@type": "Organization", "name": s["team"], "url": BASE + page_url(lang, "about")},
-              "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "logo": {"@type": "ImageObject", "url": BASE + "/img/icon-512.png"}},
+              "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"}},
               "wordCount": a["words"], "isAccessibleForFree": True}
     ld = [art_ld, crumbs_ld(crumbs)]
     if faqs:
@@ -1017,7 +1081,7 @@ def build_resource(lang, r):
 
 def build_page(lang, p):
     s = STR[lang]
-    text = fill_placeholders(p["body"], lang)
+    text = fill_placeholders(p["body"], lang, p["id"])
     body_html, heads = md(text, {"{{channels}}": channel_list_html()})
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (p["title"], p["url"])]
     h2 = [(t, i) for l, t, i in heads if l == 2]
@@ -1028,7 +1092,8 @@ def build_page(lang, p):
             esc(s["effective"]), p["effective"], p["effective"], esc(s["last_updated"]), p.get("updated", p["effective"]), p.get("updated", p["effective"]))
     mk = ('<div class="mk"><div><b>5</b><span>%s</span></div><div><b>5</b><span>%s</span></div><div><b>%d</b><span>%s</span></div><div><b>%d</b><span>%s</span></div></div>'
           % (esc(s["mk_channels"]), esc(s["mk_langs"]), len(DATA[lang]["article"]), esc(s["mk_guides"]), len(DATA[lang]["resource"]), esc(s["mk_res"]))) if p["id"] == "partnerships" else ""
-    body = '%s<div class="pagebox"><article class="post"><h1>%s</h1>%s%s%s%s</article></div>' % (crumbs_html(crumbs), esc(p["title"]), legal_meta, mk, toc, body_html)
+    form_html, form_js = contact_form(lang, p["id"]) if p["id"] in ("contact", "partnerships") else ("", "")
+    body = '%s<div class="pagebox"><article class="post"><h1>%s</h1>%s%s%s%s%s</article></div>' % (crumbs_html(crumbs), esc(p["title"]), legal_meta, mk, toc, body_html, form_html)
     ld = [crumbs_ld(crumbs)]
     if p["id"] == "about":
         ld.append({"@context": "https://schema.org", "@type": "AboutPage", "name": p["title"], "url": BASE + p["url"], "about": {"@id": BASE + "/#org"}})
@@ -1041,7 +1106,7 @@ def build_page(lang, p):
             w["dateModified"] = p["updated"]
         ld.append(w)
     active = {"about": "about", "partnerships": "work"}.get(p["id"], "")
-    render(lang, p["url"], p["title"], p["description"], body, alt=alt_for("page", p["id"]), ld=ld, active=active, lastmod=p.get("updated"), seo_title=p.get("seo_title"))
+    render(lang, p["url"], p["title"], p["description"], body, alt=alt_for("page", p["id"]), ld=ld, active=active, lastmod=p.get("updated"), seo_title=p.get("seo_title"), scripts=form_js)
 
 
 def listing(lang, url, h1, sub, cards_html, crumbs, alt, active, desc=None, extra=""):
@@ -1095,6 +1160,65 @@ def build_indexes(lang):
                 {l: tag_url(l, t) for l in FULL if len(tag_ids(l, t)) >= 2}, "guides")
 
 
+APPS = [{"id": "video-maker", "src": "tools/video-maker", "url": "/tools/video-maker/", "t": "vm_title", "d": "vm_card_desc", "cta": "vm_cta"}]
+
+
+def scope_css(css, prefix=".vm "):
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0:
+            break
+        sel = css[i:j].strip()
+        depth, k = 1, j + 1
+        while k < n and depth:
+            depth += {"{": 1, "}": -1}.get(css[k], 0)
+            k += 1
+        inner = css[j + 1:k - 1]
+        i = k
+        if sel.startswith("@media"):
+            out.append("%s{%s}" % (sel, scope_css(inner, prefix)))
+            continue
+        sels = [x.strip() for x in sel.split(",")]
+        if any(x in (":root", "*", "body", "html") for x in sels):
+            continue
+        out.append("%s{%s}" % (",".join(prefix + x for x in sels), inner))
+    return "".join(out)
+
+
+def build_app_pages():
+    for app in APPS:
+        src = os.path.join(ROOT, app["src"])
+        idx = os.path.join(src, "index.html")
+        if not os.path.exists(idx):
+            continue
+        h = open(idx, encoding="utf-8").read()
+        frag = re.search(r'(<div class="grid">.*</div>)</div>\s*<script src="i18n.js">', h, re.S).group(1)
+        css = scope_css(re.sub(r"/\*.*?\*/", "", re.search(r"<style>(.*?)</style>", h, re.S).group(1), flags=re.S)) + ".vm .stage{top:76px}.vm .grid{align-items:start}"
+        os.makedirs(os.path.join(OUT, app["src"]), exist_ok=True)
+        for fn in ("i18n.js", "engine.js", "app.js"):
+            shutil.copy(os.path.join(src, fn), os.path.join(OUT, app["src"], fn))
+            ALL_FILES.add("/%s/%s" % (app["src"], fn))
+        extra = os.path.join(ROOT, "static", "vm-i18n-extra.js")
+        has_extra = os.path.exists(extra)
+        if has_extra:
+            shutil.copy(extra, os.path.join(OUT, app["src"], "i18n-extra.js"))
+            ALL_FILES.add("/%s/i18n-extra.js" % app["src"])
+        for lang in FULL:
+            s = STR[lang]
+            if "vm_title" not in s:
+                continue
+            crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_tools"], PREFIX[lang] + "/tools/"), (s[app["t"]], PREFIX[lang] + app["url"])]
+            body = ('%s<div class="vm"><p><span class="tag free">%s · <span id="lang"></span></span></p><h1>%s</h1><p class="sub">%s</p>%s</div>'
+                    % (crumbs_html(crumbs), esc(s["free_tag"]), esc(s["vm_title"]), esc(s["vm_lead"]), frag))
+            scripts = "".join('<script src="/%s/%s"></script>' % (app["src"], f) for f in (["i18n.js"] + (["i18n-extra.js"] if has_extra else []) + ["engine.js", "app.js"]))
+            ld = [crumbs_ld(crumbs), {"@context": "https://schema.org", "@type": "WebApplication", "name": s["vm_title"], "description": s["vm_meta_desc"], "url": BASE + PREFIX[lang] + app["url"],
+                                      "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "inLanguage": HREFLANG[lang], "isAccessibleForFree": True,
+                                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": BASE + "/#org"}}]
+            render(lang, PREFIX[lang] + app["url"], s["vm_title"], s["vm_meta_desc"], body, alt=alt_prefix(app["url"]), ld=ld, active="tools", scripts=scripts,
+                   extra_css=css, seo_title=s.get("vm_meta_title"))
+
+
 def build_tools(lang):
     s = STR[lang]
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_tools"], PREFIX[lang] + "/tools/")]
@@ -1102,13 +1226,21 @@ def build_tools(lang):
           "function u(){var v=t.value,ch=v.length,wd=(v.trim().match(/\\S+/g)||[]).length;c.textContent=ch;w.textContent=wd;"
           "var a=Math.ceil(ch/4),b=Math.ceil(wd/0.75);var lo=Math.min(a,b),hi=Math.max(a,b);k.textContent=lo===hi?lo:lo+' - '+hi}"
           "t.addEventListener('input',u);u()})();")
-    body = ('%s<h1>%s</h1><p class="sub">%s</p><section class="tool"><h2>%s</h2><label for="t">%s</label><textarea id="t" rows="8"></textarea>'
+    cards = ""
+    for app in APPS:
+        if app["t"] in s:
+            cards += ('<article class="gcard feat" style="--c:#facc15"><div class="gc-art"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></div>'
+                      '<div class="gc-b"><div><span class="tag free">%s</span></div><h2><a class="stretch" href="%s%s">%s</a></h2><p>%s</p></div></article>'
+                      % (ICONS["video-maker"], esc(s["free_tag"]), PREFIX[lang], app["url"], esc(s[app["t"]]), esc(s[app["d"]])))
+    cards += ('<article class="gcard" style="--c:#22d3ee"><div class="gc-art">%s</div><div class="gc-b"><div><span class="tag free">%s</span></div><h2><a class="stretch" href="#estimator">%s</a></h2><p>%s</p></div></article>'
+              % (icon_svg("tokens", 46), esc(s["free_tag"]), esc(S(lang, "est_card_title")), esc(S(lang, "est_card_desc"))))
+    body = ('%s<h1>%s</h1><p class="sub">%s</p><div class="grid">%s</div><section class="tool" id="estimator" style="margin-top:36px"><h2>%s</h2><label for="t">%s</label><textarea id="t" rows="8"></textarea>'
             '<dl class="out"><div><dt>%s</dt><dd id="o1">0</dd></div><div><dt>%s</dt><dd id="o2">0</dd></div><div><dt>%s</dt><dd id="o3">0</dd></div></dl>'
             '<p class="meta">%s</p><p>%s <a href="%s">%s</a> · <a href="%s">%s</a></p></section>'
-            % (crumbs_html(crumbs), esc(s["tools_h1"]), esc(s["tools_sub"]), esc(s["tools_est_title"]), esc(s["tools_label"]), esc(s["tools_chars"]), esc(s["tools_words"]),
+            % (crumbs_html(crumbs), esc(S(lang, "tools_hub_h1")), esc(S(lang, "tools_hub_sub")), cards, esc(s["tools_est_title"]), esc(s["tools_label"]), esc(s["tools_chars"]), esc(s["tools_words"]),
                esc(s["tools_tokens"]), esc(s["tools_note"]), esc(s["tools_more"]), DATA[lang]["article"]["tokens"]["url"], esc(DATA[lang]["article"]["tokens"]["title"]),
                DATA[lang]["resource"]["tokens"]["url"], esc(DATA[lang]["resource"]["tokens"]["title"])))
-    render(lang, PREFIX[lang] + "/tools/", s["tools_h1"], s["tools_sub"], body, alt=alt_prefix("/tools/"), ld=[crumbs_ld(crumbs)], active="tools", scripts="<script>%s</script>" % js)
+    render(lang, PREFIX[lang] + "/tools/", s["tools_h1"], S(lang, "tools_hub_sub"), body, alt=alt_prefix("/tools/"), ld=[crumbs_ld(crumbs)], active="tools", scripts="<script>%s</script>" % js)
 
 
 def build_search(lang):
@@ -1119,6 +1251,8 @@ def build_search(lang):
     for r in DATA[lang]["resource"].values():
         idx.append({"t": r["title"], "u": r["url"], "d": r["description"], "g": s["nav_resources"]})
     idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
+    if "vm_title" in s:
+        idx.append({"t": s["vm_title"], "u": PREFIX[lang] + "/tools/video-maker/", "d": s["vm_meta_desc"], "g": s["nav_tools"]})
     write(PREFIX[lang] + "/search-index.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
     js = ("(function(){var i=document.getElementById('q'),o=document.getElementById('res'),n=document.getElementById('cnt'),D=[];"
           "function g(){return new URLSearchParams(location.search).get('q')||''}"
@@ -1149,44 +1283,39 @@ def build_feed(lang):
 
 def build_404():
     s = STR["en"]
-    body = ('<h1>%s</h1><p>%s</p><p><a class="btn primary" href="/">%s</a> <a class="btn" href="/guides/">%s</a> <a class="btn" href="/search/">%s</a></p>'
+    tr = {l: {"h": STR[l]["not_found"], "p": STR[l]["not_found_text"], "a": STR[l]["breadcrumb_home"], "b": STR[l]["nav_guides"], "c": STR[l]["nav_search"]} for l in FULL}
+    js = ("(function(){var T=%s,p=location.pathname.split('/')[1];if(!T[p]||p==='en')return;var t=T[p],q=document.getElementById('nf');"
+          "q.querySelector('h1').textContent=t.h;q.querySelector('p').textContent=t.p;var a=q.querySelectorAll('a');"
+          "a[0].textContent=t.a;a[0].href='/'+p+'/';a[1].textContent=t.b;a[1].href='/'+p+'/guides/';a[2].textContent=t.c;a[2].href='/'+p+'/search/';document.documentElement.lang=p})();" % json.dumps(tr, ensure_ascii=False))
+    body = ('<div id="nf"><h1>%s</h1><p>%s</p><p><a class="btn primary" href="/">%s</a> <a class="btn" href="/guides/">%s</a> <a class="btn" href="/search/">%s</a></p></div>'
             % (esc(s["not_found"]), esc(s["not_found_text"]), esc(s["breadcrumb_home"]), esc(s["nav_guides"]), esc(s["nav_search"])))
-    render("en", "/404.html", s["not_found"], s["not_found_text"], body, noindex=True)
+    render("en", "/404.html", s["not_found"], s["not_found_text"], body, noindex=True, scripts="<script>%s</script>" % js)
 
 
 def build_assets():
-    write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0e1a"/><rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#22d3ee" stroke-width="3"/><path d="M26 20l18 12-18 12z" fill="#22d3ee"/></svg>')
-    write("manifest.webmanifest", json.dumps({"name": SITE, "short_name": "AI Step", "start_url": "/", "display": "standalone", "background_color": "#0a0e1a", "theme_color": "#0a0e1a",
-                                              "icons": [{"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}))
-    imgdir = os.path.join(OUT, "img")
-    os.makedirs(imgdir, exist_ok=True)
+    logo = os.path.join(REPO, "brand", "logo")
+    fav = os.path.join(logo, "favicon")
+    os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+    for fn in os.listdir(fav):
+        src = os.path.join(fav, fn)
+        if fn in ("og-default.png", "twitter-card.png"):
+            dst = os.path.join(OUT, "img", fn)
+        else:
+            dst = os.path.join(OUT, fn)
+        shutil.copy(src, dst)
+        ALL_FILES.add(dst.replace(OUT, ""))
+    shutil.copy(os.path.join(logo, "svg", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
+    ALL_FILES.add("/img/logo-horizontal.svg")
     try:
-        from PIL import Image, ImageDraw, ImageFont
+        from PIL import Image
     except ImportError:
-        warn("Pillow missing: avatars/og image skipped")
+        warn("Pillow missing: channel avatars skipped")
         return
     for cid in ACCENT:
-        src = os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)
-        if os.path.exists(src):
-            Image.open(src).convert("RGBA").resize((128, 128), Image.LANCZOS).save(os.path.join(imgdir, "avatar-%s.png" % cid), optimize=True)
-    src = os.path.join(REPO, "brand", "out", "avatar.en.png")
-    if os.path.exists(src):
-        base = Image.open(src).convert("RGBA")
-        for n, name in ((192, "icon-192.png"), (512, "icon-512.png"), (180, "apple-touch-icon.png")):
-            base.resize((n, n), Image.LANCZOS).save(os.path.join(imgdir, name), optimize=True)
-        shutil.copy(os.path.join(imgdir, "avatar-en.png"), os.path.join(imgdir, "logo.png"))
-    f = lambda n: ImageFont.truetype(FONT_PATH, n) if os.path.exists(FONT_PATH) else ImageFont.load_default()
-    im = Image.new("RGB", (1200, 630), (10, 14, 26))
-    d = ImageDraw.Draw(im)
-    for x in range(0, 1200, 44):
-        d.line([(x, 0), (x, 630)], fill=(16, 24, 44))
-    for y in range(0, 630, 44):
-        d.line([(0, y), (1200, y)], fill=(16, 24, 44))
-    d.rounded_rectangle((60, 60, 1140, 570), 30, outline=(34, 211, 238), width=5, fill=(14, 22, 42))
-    d.text((110, 190), "AI Step Guide", font=f(110), fill=(232, 237, 248))
-    d.text((110, 340), "Free AI guides, one step at a time", font=f(44), fill=(34, 211, 238))
-    d.text((110, 430), BASE.replace("https://", ""), font=f(34), fill=(138, 151, 184))
-    im.quantize(colors=48).save(os.path.join(imgdir, "og.png"), optimize=True)
+        for src in (os.path.join(logo, "channels", "avatar.%s.png" % cid), os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)):
+            if os.path.exists(src):
+                Image.open(src).convert("RGBA").resize((128, 128), Image.LANCZOS).save(os.path.join(OUT, "img", "avatar-%s.png" % cid), optimize=True)
+                break
 
 
 def build_admin():
@@ -1195,9 +1324,13 @@ def build_admin():
     if not os.path.exists(os.path.join(src, "index.html")):
         warn("dashboard/index.html missing: /admin/ skipped")
         return
-    h = open(os.path.join(src, "index.html"), encoding="utf-8").read()
-    h = h.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
-    write("admin/index.html", h)
+    for fn in sorted(os.listdir(src)):
+        if fn.endswith(".html"):
+            h = open(os.path.join(src, fn), encoding="utf-8").read()
+            h = h.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
+            if fn == "login.html":  # clean URLs serve it at /admin/login/, so a relative ./ would point to itself
+                h = h.replace('url=./', 'url=/admin/').replace('href="./"', 'href="/admin/"')
+            write("admin/" + fn, h)
     cfg = os.path.join(src, "config.js")
     if os.path.exists(cfg):
         keep = [l for l in open(cfg, encoding="utf-8").read().split("\n") if "OWNER_EMAILS" not in l]
@@ -1262,6 +1395,7 @@ def main():
         build_tools(l)
         build_search(l)
         build_feed(l)
+    build_app_pages()
     for l in STUB:
         build_stub(l)
     build_404()

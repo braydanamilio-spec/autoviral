@@ -64,6 +64,7 @@ def access_token(key):
     except urllib.error.HTTPError as e:
         body = e.read()[:200].decode("utf8", "ignore")
         if "invalid_grant" in body: sys.exit(f"{key}: refresh token expired/revoked (Testing-mode apps expire in 7 days) -> run: zsh scripts/yt_tokens.sh {key}")
+        if "disabled_client" in body: sys.exit(f"{key}: OAuth client disabled (Google Cloud project suspended?) -> see docs/YT-QUOTA.md 'Incident 2026-12-02'")
         sys.exit(f"{key}: token refresh failed {e.code} {body}")
 
 def _day(): return time.strftime("%Y-%m-%d", time.gmtime(time.time() - 8 * 3600))  # ~Pacific

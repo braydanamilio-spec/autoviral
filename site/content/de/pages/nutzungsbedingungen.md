@@ -2,7 +2,7 @@
 id: terms
 title: Nutzungsbedingungen
 short: Nutzungsbedingungen
-description: Die Regeln für die Nutzung von AI Step Guide: Bildungszweck, Lizenz für kostenlose Ressourcen, zulässige Nutzung, Haftungsausschlüsse, Haftung und anwendbares Recht.
+description: Regeln zur Nutzung von AI Step Guide: Bildungszweck, Lizenz für kostenlose Ressourcen, zulässige Nutzung, Haftung und anwendbares Recht.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
@@ -84,7 +84,7 @@ Soweit gesetzlich zulässig, verpflichten Sie sich, {{operator}} von Ansprüchen
 
 Diese Bedingungen und alle Streitigkeiten aus ihnen unterliegen {{governing_law}}, unter Ausschluss der Kollisionsnormen. Bevor Sie ein förmliches Verfahren einleiten, kontaktieren Sie uns bitte über {{contact}} und geben Sie uns eine angemessene Gelegenheit, in der Regel 30 Tage, die Angelegenheit außergerichtlich zu klären. Scheitert die außergerichtliche Klärung, werden Streitigkeiten vor den in {{governing_law}} bezeichneten Gerichten oder Foren entschieden.
 
-Sind Sie Verbraucher, haben Sie gegebenenfalls zusätzlich das Recht, vor den Gerichten Ihres Wohnsitzstaats zu klagen und sich auf die zwingenden Verbraucherschutzgesetze dieses Staates zu berufen. Nichts in diesem Abschnitt nimmt Ihnen diese Rechte. Die Europäische Kommission hat die frühere Online-Streitbeilegungsplattform (OS-Plattform) eingestellt; zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle sind wir nicht verpflichtet und grundsätzlich nicht bereit, soweit nichts anderes im [Impressum](/de/impressum/) angegeben ist.
+Sind Sie Verbraucher, haben Sie gegebenenfalls zusätzlich das Recht, vor den Gerichten Ihres Wohnsitzstaats zu klagen und sich auf die zwingenden Verbraucherschutzgesetze dieses Staates zu berufen. Nichts in diesem Abschnitt nimmt Ihnen diese Rechte. Angaben zu einer etwaigen Teilnahme an Verbraucherschlichtungsverfahren, soweit gesetzlich erforderlich, finden Sie im [Impressum](/de/impressum/).
 
 ## 12. Beendigung und Änderungen
 
