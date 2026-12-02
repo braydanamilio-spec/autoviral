@@ -399,6 +399,38 @@ def cmd_vieneu():
     shutil_copy = __import__("shutil").copy; shutil_copy(os.path.join(d, "meta.json"), os.path.join(OUT, "vieneu", "meta.json"))
 
 
+def cmd_expr(engine):
+    """Expressive open models on CPU: chatterbox (MIT, multilingual) / qwen3 (Apache-2.0). Same 3 sentences, same ffmpeg chain, named files."""
+    import numpy as np, soundfile as sf, torch
+    od = os.path.join(OUT, engine); os.makedirs(od, exist_ok=True); rep = {}
+    langs = ["en", "pt-BR", "de", "fr"]
+    t0 = time.time()
+    if engine == "chatterbox":
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        model = ChatterboxMultilingualTTS.from_pretrained(device="cpu"); sr = model.sr
+        gen = lambda t, l: model.generate(t, language_id={"pt-BR": "pt"}.get(l, l.split("-")[0])).squeeze().cpu().numpy()
+    else:
+        from qwen_tts import Qwen3TTSModel
+        model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", device_map="cpu", dtype=torch.float32)
+        names = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "French"}
+        def gen(t, l):
+            w, r = model.generate_custom_voice(text=t, language=names[l], speaker="Ryan"); globals()["_QSR"] = r; return np.asarray(w[0] if isinstance(w, (list, tuple)) else w).squeeze()
+    rep["load_s"] = round(time.time() - t0, 1)
+    for l in langs:
+        try:
+            d = cand_dir(l, engine); t1 = time.time(); total = 0.0
+            for i, t in enumerate(TEXTS[l], 1):
+                a = gen(t, l); r = sr if engine == "chatterbox" else globals()["_QSR"]
+                w = os.path.join(d, f"raw{i}.wav"); sf.write(w, a, r); to_wav(w, os.path.join(d, f"s{i}.wav")); total += len(a) / r
+            wall = time.time() - t1
+            fn = f"{engine}_{ {'pt-BR': 'pt'}.get(l, l) }.mp3"
+            build_track(l, engine, [os.path.join(d, f"s{i}.wav") for i in (1, 2, 3)], os.path.join(od, fn))
+            rep[l] = {"status": "ok", "audio_s": round(total, 1), "wall_s": round(wall, 1), "rtf": round(wall / total, 2)}
+        except Exception as e:
+            traceback.print_exc(); rep[l] = {"status": "failed", "error": repr(e)[:300]}
+    json.dump(rep, open(od + "/report.json", "w"), indent=1); print(rep)
+
+
 def cmd_andrew():
     """Same 3 sentences in 5 languages with en-US-AndrewMultilingualNeural (+ plain AndrewNeural for en), clearly named, tempo + loudnorm."""
     os.makedirs(OUT + "/andrew", exist_ok=True); rep = {}
@@ -431,6 +463,7 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()
+    if c == "expr": cmd_expr(sys.argv[2]); sys.exit()
     if c == "vieneu": cmd_vieneu(); sys.exit()
     if c == "synth": cmd_synth(sys.argv[2])
     elif c == "merge": cmd_merge()

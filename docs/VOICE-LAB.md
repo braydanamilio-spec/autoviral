@@ -118,3 +118,36 @@ Steps if the owner wants one tested (owner actions): (1) register at viettelai.v
 
 ### 9c. VieNeu checkpoint verified (run 46821719471, mode=vieneu, artifact `voice-lab-vieneu` 15575412913)
 `Vieneu()` default downloads **`pnnbao-ump/VieNeu-TTS-v3-Turbo`** (+ audio codec `OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX`), i.e. **not** the CC-BY-NC 0.3B GGUF. The v3 Turbo card states Apache-2.0 (web search; confirm on the card, and check the codec's licence, before commercial use). CPU on the runner: load 3.3 s, RTF 0.75 (this run) / 0.61 (run #2). So the §3/§9 "default checkpoint unknown" caveat is resolved: VieNeu v3 Turbo is the only open Vietnamese voice that is both free and (per its card) commercial. Quality still needs the owner's ear: ASR heard "token"/"prompt caching" wrong in run #2.
+
+## 10. Expressive, self-hosted, commercial-OK open models (desk research 2026-12-02; web search of model cards/trackers, tracker pages are community-maintained → re-verify the LICENSE file of the exact repo before shipping)
+Owner question: "smoother, human-like intonation, free, self-run, commercial use". Columns: vi/en/pt-BR/de/fr support; licence of weights (code/codec can differ); expressiveness; CPU on Actions?
+
+| Model | Languages | Licence (weights) | Expressiveness | CPU on Actions |
+|---|---|---|---|---|
+| **Chatterbox Multilingual** (Resemble) | 23 incl. en, pt, de, fr; **no vi** | MIT (HF card; NVIDIA catalogue page cites its own agreement → check); output carries an inaudible PerTh watermark | `exaggeration` / `cfg_weight` emotion control; Turbo (350M, English) adds tags `[laugh] [chuckle] [cough]…` | examples use CUDA; CPU works but slow, untested → **added to lab** |
+| **Qwen3-TTS 0.6B/1.7B** (Alibaba) | zh, en, ja, ko, de, fr, ru, pt, es, it; **no vi** | Apache-2.0 (HF cards) | natural-language style/emotion instructions on 1.7B (0.6B disputed); voice design | community C engine: 0.6B RTF 0.5–0.7 on an M1; PyTorch CPU slower → **added to lab (0.6B CustomVoice)** |
+| **VieNeu-TTS v3 Turbo** | vi only | Apache-2.0 per card (codec licence to check) | decent, mispronounces English terms | yes, RTF 0.6–0.75 (measured) |
+| Orpheus TTS (Canopy) | English 3B; multilingual *research preview*: fr, de, ko, hi, zh, es/it; **no vi, no pt** | repo/cards say Apache-2.0, some aggregators say Llama-3.2 licence → verify; multilingual repos gated | emotion tags `<laugh> <sigh>…` (English; multilingual tags unclear) | 3B Llama-based: GPU needed in practice |
+| Kokoro-82M | en, es, fr, hi, it, ja, pt-BR, zh; no vi/de | Apache-2.0 | calm, no tags | yes (measured RTF 0.26–0.30) |
+| Zonos (Zyphra) | multilingual list changes (en + a few); vi unlikely | Apache-2.0 (tracker) | emotion/speed controls | ~6 GB VRAM → GPU |
+| Dia (Nari) | English only | Apache-2.0 | dialogue with `(laughs)` tags | GPU |
+| Sesame CSM-1B | English | Apache-2.0 (tracker) | conversational | GPU preferred |
+| Parler-TTS | English | Apache-2.0 | prompt-described style | slow CPU |
+| MeloTTS | en, es, fr, zh, ja, ko (no vi/pt/de) | MIT | plain | yes, fast |
+| StyleTTS2 | English | code MIT but weights/phonemizer terms unclear | good prosody | CPU slow |
+| Higgs Audio v2/TTS 2 (Boson) | en, zh, de, ko (+ more per 3rd parties) | model card "other" + extra commercial terms; **v3 research/non-commercial** | very expressive | GPU |
+| VibeVoice (Microsoft) | not verified | not verified (search returned nothing) | long-form multi-speaker | GPU |
+| Fish Speech / OpenAudio S1-mini, S2 | multilingual | **non-commercial; commercial needs a written licence from Fish Audio** | strong, emotion tags | GPU |
+| F5-TTS (+ vi fine-tunes) | vi fine-tunes exist | **CC-BY-NC** (Emilia data) → all derivatives NC | good | GPU |
+| XTTS-v2 / viXTTS | 17 langs / vi | **Coqui CPML non-commercial** | good | slow CPU |
+| Viterbox (Chatterbox vi fine-tune) | vi (+ base langs) | **CC BY-NC 4.0** | – | – |
+| ZaloPay vietnamese-tts | vi | listed CC-BY-4.0, base model/data not verified | – | – |
+| ZeroTTS (vi) | vi | not verified | claims RTF 0.5 on CPU | claimed yes |
+
+**Findings**
+- No Apache/MIT Vietnamese fine-tune of Chatterbox/Orpheus/F5 was found: every Vietnamese community model with a stated licence is non-commercial (inherits Emilia/viVoice/Coqui terms). For Vietnamese the legit free options stay: VieNeu v3 Turbo (Apache), Piper (weak), edge-tts (grey licence).
+- "More human than Adam, free, commercial" does not exist today for Vietnamese. For **en/pt-BR/de/fr**, Chatterbox Multilingual (MIT) and Qwen3-TTS (Apache-2.0) are the two real contenders; both need listening and a CPU speed check (see §10b).
+- **Free GPU** (Kaggle/Colab): Kaggle's Terms of Use restrict use to internal personal non-commercial use, so generating monetised content there is a licence risk; Colab terms were not verified. Both need an owner account and are manual, not CI. Not registered, not recommended. Alternative: lower-cost GPU only if the owner approves spend.
+
+### 10b. Lab run (mode=expressive: Chatterbox multilingual + Qwen3-TTS 0.6B, CPU, en/pt/de/fr, same 3 sentences, x1.22 + loudnorm)
+Results are appended below after the run.
