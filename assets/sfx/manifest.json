@@ -1,0 +1,132 @@
+{
+ "version": 3,
+ "sr": 44100,
+ "license": "All audio is original, synthesised by render/sound/synth.py (numpy). No samples, no downloaded assets.",
+ "files": {
+  "music_en_a.wav": {
+   "kind": "music",
+   "lang": "en",
+   "variant": "a",
+   "seconds": 26.667,
+   "bpm": 72,
+   "lufs": -16.62,
+   "palette": "A minor, airy, cool-neutral"
+  },
+  "music_en_b.wav": {
+   "kind": "music",
+   "lang": "en",
+   "variant": "b",
+   "seconds": 26.667,
+   "bpm": 72,
+   "lufs": -16.07,
+   "palette": "A minor, airy, cool-neutral"
+  },
+  "music_pt-BR_a.wav": {
+   "kind": "music",
+   "lang": "pt-BR",
+   "variant": "a",
+   "seconds": 24.615,
+   "bpm": 78,
+   "lufs": -15.01,
+   "palette": "D major, warm, slightly brighter"
+  },
+  "music_pt-BR_b.wav": {
+   "kind": "music",
+   "lang": "pt-BR",
+   "variant": "b",
+   "seconds": 24.615,
+   "bpm": 78,
+   "lufs": -15.01,
+   "palette": "D major, warm, slightly brighter"
+  },
+  "music_de_a.wav": {
+   "kind": "music",
+   "lang": "de",
+   "variant": "a",
+   "seconds": 29.091,
+   "bpm": 66,
+   "lufs": -17.76,
+   "palette": "E dorian, precise, a bit darker and slower"
+  },
+  "music_de_b.wav": {
+   "kind": "music",
+   "lang": "de",
+   "variant": "b",
+   "seconds": 29.091,
+   "bpm": 66,
+   "lufs": -17.11,
+   "palette": "E dorian, precise, a bit darker and slower"
+  },
+  "music_fr_a.wav": {
+   "kind": "music",
+   "lang": "fr",
+   "variant": "a",
+   "seconds": 27.429,
+   "bpm": 70,
+   "lufs": -15.08,
+   "palette": "F lydian, soft and elegant"
+  },
+  "music_fr_b.wav": {
+   "kind": "music",
+   "lang": "fr",
+   "variant": "b",
+   "seconds": 27.429,
+   "bpm": 70,
+   "lufs": -14.81,
+   "palette": "F lydian, soft and elegant"
+  },
+  "music_vi_a.wav": {
+   "kind": "music",
+   "lang": "vi",
+   "variant": "a",
+   "seconds": 28.235,
+   "bpm": 68,
+   "lufs": -16.8,
+   "palette": "G major/pentatonic, light, friendly"
+  },
+  "music_vi_b.wav": {
+   "kind": "music",
+   "lang": "vi",
+   "variant": "b",
+   "seconds": 28.235,
+   "bpm": 68,
+   "lufs": -16.81,
+   "palette": "G major/pentatonic, light, friendly"
+  },
+  "sfx_whoosh.wav": {
+   "kind": "sfx",
+   "seconds": 0.75,
+   "peak": 0.8
+  },
+  "sfx_whoosh_down.wav": {
+   "kind": "sfx",
+   "seconds": 0.7,
+   "peak": 0.8
+  },
+  "sfx_tick.wav": {
+   "kind": "sfx",
+   "seconds": 0.07,
+   "peak": 0.7
+  },
+  "sfx_riser.wav": {
+   "kind": "sfx",
+   "seconds": 1.8,
+   "peak": 0.75
+  },
+  "sfx_hit.wav": {
+   "kind": "sfx",
+   "seconds": 0.55,
+   "peak": 0.8
+  },
+  "sfx_thump.wav": {
+   "kind": "sfx",
+   "seconds": 0.8,
+   "peak": 0.85
+  },
+  "sfx_swell.wav": {
+   "kind": "sfx",
+   "seconds": 1.0,
+   "peak": 0.7
+  }
+ }
+}

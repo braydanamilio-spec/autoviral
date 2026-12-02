@@ -1281,6 +1281,10 @@ def main():
         voice = f"{work}/voice.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/l.txt", "-c", "copy", voice], check=True)
     encode_video(S, st, durs, voice, out, work)
+    if have_audio and ("--sound" in sys.argv or os.environ.get("SOUND") == "1"):   # OPT-IN (default off): original music bed + SFX under the voice, docs/SOUND-DESIGN.md
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound")); import mix as _mix, synth as _syn
+        rep = _mix.apply_to_video(out, _mix.events_from_scenes(S["scenes"], scene_timeline(durs)[0]), S.get("lang", "en"), variant=S.get("sound_variant", "a"), seed=_syn.seed_of(S["_name"]) % 1000)
+        print(f"[sound] mixed: {rep['final']['lufs']} LUFS, TP {rep['final']['tp']} dBTP, duck {rep['duck_depth_db']} dB, sfx {rep['sfx_count']} (dropped {rep['sfx_dropped']}), min margin {rep['min_margin_db']} dB")
     if S["_mode"] != "estimate": final_checks(out, silent_ok)
     update_state(S["_name"], "voiced", final=dict(mp4=out, mode=S["_mode"], chars_generated=GEN_CHARS, at=time.strftime("%Y-%m-%dT%H:%M:%S")))
 

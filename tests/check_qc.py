@@ -73,5 +73,34 @@ class Post(unittest.TestCase):
         dr, cov = qc_post.sync_drift(cues, words); self.assertAlmostEqual(dr[0], 0.1); self.assertAlmostEqual(dr[1], 0.6); self.assertEqual(cov, 1)
     def test_lin(self): self.assertEqual(qc_post.lin(0.1, 0.1, 0.25), 1); self.assertEqual(qc_post.lin(0.4, 0.1, 0.25), 0)
 
+
+class SoundMix(unittest.TestCase):
+    """Audio-mix checks (render --sound): synthetic 'speech' (amplitude-modulated noise) -> mixer -> qc_post.mix_checks. Needs numpy; skipped otherwise."""
+    @classmethod
+    def setUpClass(cls):
+        try: import numpy as np
+        except Exception: raise unittest.SkipTest("numpy missing")
+        sys.path.insert(0, os.path.join(ROOT, "render", "sound")); import mix, synth
+        cls.td = tempfile.mkdtemp(); sr = synth.SR; rng = np.random.default_rng(3); t = np.arange(int(24 * sr)) / sr
+        env = (np.sin(2 * np.pi * 3.1 * t) > -0.3) * (np.sin(2 * np.pi * 0.21 * t) > -0.6); v = synth.lowpass(rng.standard_normal(len(t)), 3000) * env * 0.12
+        wav = os.path.join(cls.td, "v.wav"); synth.to_wav(wav, v); cls.mp4 = os.path.join(cls.td, "t.en.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=320x180:r=2:d=24", "-i", wav, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", cls.mp4], check=True)
+        items = [{"v": "title"}, {"v": "stat"}, {"v": "points", "items": [1, 2, 3]}, {"v": "quote"}]
+        cls.rep = mix.apply_to_video(cls.mp4, mix.events_from_scenes(items, [0, 6, 12, 18]), "en")
+        cls.dur = float(qc_post.probe(cls.mp4)["format"]["duration"])
+    def test_mix_passes(self):
+        chk, crit, fixes, why, meas = qc_post.mix_checks(self.mp4, self.dur)
+        self.assertIsNone(why); self.assertEqual(crit, [], crit); self.assertTrue(all(f >= 0.99 for _n, f, _t in chk), chk)
+        self.assertLessEqual(self.rep["final"]["tp"], -1.5); self.assertAlmostEqual(self.rep["final"]["lufs"], -16.0, delta=0.7)
+    def test_voice_only_has_no_mix_checks(self):
+        self.assertIsNone(qc_post.mix_checks(os.path.join(self.td, "none.mp4"), 10))
+    def test_tampered_sidecar_fails(self):
+        sc = os.path.splitext(self.mp4)[0] + ".sound.json"; good = json.load(open(sc)); bad = dict(good, duck_depth_db=-1.0, min_margin_db=3.0, voice_to_bed_ratio_db=6.0)
+        json.dump(bad, open(sc, "w"))
+        try:
+            chk, crit, *_ = qc_post.mix_checks(self.mp4, self.dur)
+            self.assertTrue(any("not ducked" in c for c in crit)); self.assertTrue(any("overlaps speech" in c for c in crit)); self.assertTrue(any("ratio" in c for c in crit))
+        finally: json.dump(good, open(sc, "w"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

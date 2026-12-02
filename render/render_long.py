@@ -4,7 +4,7 @@ Usage:
   python3 render_long.py --check long/*.json                    layout collision check (no audio, no video)
   python3 render_long.py --still long/x.json outdir 0,5,12      PNG stills (scene indexes, flattened; chapter cards are not indexed)
   python3 render_long.py --thumb long/x.json out.png            1280x720 thumbnail
-  python3 render_long.py long/x.json outdir [--audio-only]      full render -> outdir/<slug>.mp4 + .srt + .thumb.png
+  python3 render_long.py long/x.json outdir [--audio-only] [--sound]  full render -> outdir/<slug>.mp4 + .srt + .thumb.png (--sound = opt-in music bed + SFX, render/sound/)
 Script JSON: see docs/LONGFORM.md. Memory: one frame at a time; CPU: only the first ANIM seconds of a scene are animated,
 later frames are cached bytes; each chapter is encoded as its own segment then concatenated with -c copy.
 """
@@ -368,6 +368,10 @@ def render_full(src, outdir, audio_only=False):
     open(f"{work}/segs.txt", "w").write("".join(f"file '{s}'\n" for s in segs))
     mp4 = os.path.join(outdir, slug + ".mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/segs.txt", "-c", "copy", "-movflags", "+faststart", mp4], check=True)
+    if "--sound" in sys.argv or os.environ.get("SOUND") == "1":   # OPT-IN (default off): original music bed + transition SFX under the voice, docs/SOUND-DESIGN.md
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound")); import mix as _mix, synth as _syn
+        rep = _mix.apply_to_video(mp4, _mix.events_from_scenes(items, starts), S["lang"], variant=S.get("sound_variant", "a"), seed=_syn.seed_of(slug) % 1000)
+        print(f"[sound] mixed: {rep['final']['lufs']} LUFS, TP {rep['final']['tp']} dBTP, duck {rep['duck_depth_db']} dB, sfx {rep['sfx_count']} (dropped {rep['sfx_dropped']}), min margin {rep['min_margin_db']} dB")
     with open(os.path.join(outdir, slug + ".srt"), "w") as f:
         for n, (a, b, t) in enumerate(srt, 1): f.write(f"{n}\n{fmt_t(a)} --> {fmt_t(b)}\n{t}\n\n")
     thumbnail(S, os.path.join(outdir, slug + ".thumb.png")); TM["frames + encode"] = _t.time() - T1

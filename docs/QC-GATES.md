@@ -41,6 +41,8 @@ Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,ver
 
 **Incomplete runs never pass**: a check that cannot run (e.g. faster-whisper not installed, no script, no srt) is listed as `skipped`, earns 0 points and marks the result `incomplete`. The `words.json` produced by the TTS job is script-aligned, so it is NOT used as independent ASR (shown as a note only).
 
+**Sound design (opt-in, `docs/SOUND-DESIGN.md`)**: when `<video>.sound.json` exists next to the mp4, POST adds audio-mix checks (music/voice ratio, ducking, SFX never over speech, clipping, TP <= -1.5) as a multiplier on the `loudness` criterion; voice-only videos are scored exactly as before.
+
 ## Thresholds and how to calibrate
 - Threshold 92 is the owner's bar and is not tuned per video. `--threshold` exists only for experiments.
 - Calibrate **constants**, not the bar: after each batch, read `out/qc/post-*.json` (`measurements`) and compare with a human listen/watch. If the gate says fail but a human says fine (or vice versa), change one constant (CER_OK, silence limits, gutter px) in the code, add a regression case in `tests/check_qc.py`, and note the change + why in this file's log below. Never lower a limit just to get a particular video through.

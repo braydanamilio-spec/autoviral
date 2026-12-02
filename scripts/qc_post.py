@@ -24,12 +24,12 @@ def probe(path):
 
 
 class Crit:
-    def __init__(s, k): s.k, s.checks, s.skipped = k, [], []
+    def __init__(s, k): s.k, s.checks, s.skipped, s.mult = k, [], [], 1.0      # mult: audio-mix multiplier (<= 1.0), never raises the score
     def add(s, name, w, frac, note=""): s.checks.append((name, w, max(0.0, min(1.0, frac)), note))
     def skip(s, name, w, why): s.skipped.append((name, w, why))
     def score(s):
         tw = sum(w for _, w, _, _ in s.checks) + sum(w for _, w, _ in s.skipped)       # skipped checks earn 0 points (never inflate the score)
-        return WEIGHTS[s.k] * sum(w * f for _, w, f, _ in s.checks) / tw if tw else 0.0
+        return s.mult * WEIGHTS[s.k] * sum(w * f for _, w, f, _ in s.checks) / tw if tw else 0.0
 
 
 def lin(v, good, bad):
@@ -37,6 +37,62 @@ def lin(v, good, bad):
     if good <= bad: return 1.0 if v <= good else 0.0 if v >= bad else 1 - (v - good) / (bad - good)
     return 1.0 if v >= good else 0.0 if v <= bad else 1 - (good - v) / (good - bad)
 
+
+
+# ---------------------------------------------------------------- audio-mix checks (only when the video was rendered with --sound => <video>.sound.json exists)
+def _frames_db(x, sr, hop=0.01, win=0.05):
+    import numpy as np
+    h, w = int(hop * sr), int(win * sr); n = max(1, (len(x) - w) // h + 1)
+    c = np.concatenate([[0], np.cumsum(x.astype("float64") ** 2)]); idx = np.arange(n) * h
+    return 10 * np.log10((c[idx + w] - c[idx]) / w + 1e-12)
+
+
+def mix_checks(mp4, dur):
+    """Returns (checks[(name, fraction, note)], critical[], fixes[], skipped_reason|None, meas). Voice-only videos (no sidecar) return None: nothing to check, nothing added.
+    Sidecar = what the mixer claims (stems are not kept); every claim that can be re-derived from the final mp4 alone is re-measured here."""
+    sc = os.path.splitext(mp4)[0] + ".sound.json"
+    if not os.path.exists(sc): return None
+    try: import numpy as np
+    except Exception: return [], [], [], "numpy not installed (needed for the audio-mix checks)", {}
+    rep = json.load(open(sc)); chk, crit, fixes, meas = [], [], [], {"sound": {k: rep.get(k) for k in ("lang", "variant", "duck_depth_db", "voice_to_bed_ratio_db", "min_margin_db", "sfx_count", "sfx_dropped")}}
+    SRQ = 22050
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vn", "-ac", "1", "-ar", str(SRQ), "-f", "f32le", "-"], capture_output=True)
+    x = np.frombuffer(r.stdout, dtype="<f4")
+    if len(x) < SRQ: return [], [], [], "cannot decode audio for the mix checks", meas
+    db = _frames_db(x, SRQ); act = db[db > -55]; ref = float(np.percentile(act, 95)) if len(act) else -30.0
+    sp = db > ref - 22; quiet = ~sp
+    # 0 sidecar belongs to this file (not stale)
+    chk.append(("sidecar matches this mp4 (duration +-1 s)", 0.0 if abs(rep.get("duration", 0) - dur) > 1.0 else 1.0, "%.1f vs %.1f s" % (rep.get("duration", 0), dur)))
+    if abs(rep.get("duration", 0) - dur) > 1.0: crit.append("sound.json does not belong to this mp4 (duration mismatch)")
+    # 1 music present but ultra-light: bed during speech 16-32 dB under the voice (sidecar, from the stems), re-derived level in pauses from the mp4 itself
+    ratio = rep.get("voice_to_bed_ratio_db")
+    chk.append(("music/voice ratio during speech 16-32 dB (ultra-light, not inaudible)", 0.0 if ratio is None else (1.0 if 16 <= ratio <= 32 else lin(min(abs(ratio - 16), abs(ratio - 32)), 0, 8)), "%s dB" % ratio))
+    if ratio is None or not (10 <= ratio <= 40): crit.append("music/voice ratio %s dB is out of range (bed would mask speech or be absent)" % ratio)
+    pause_med = float(np.median(db[quiet])) if quiet.any() else -90.0; meas["pause_level_db"] = round(pause_med, 1); meas["speech_ref_db"] = round(ref, 1)
+    gap = ref - pause_med
+    chk.append(("bed audible in pauses (-70 dBFS floor) and 8-26 dB under speech level (mp4-measured)", 1.0 if (pause_med > -70 and 8 <= gap <= 26) else (0.5 if pause_med > -70 and 5 <= gap <= 32 else 0.0), "pauses %.1f dB, speech %.1f dB, delta %.1f" % (pause_med, ref, gap)))
+    # 2 sidechain ducking present
+    dd = rep.get("duck_depth_db", 0)
+    chk.append(("sidechain ducking <= -8 dB while speaking", lin(dd, -8, -4), "%s dB" % dd))
+    if dd > -4: crit.append("music is not ducked under speech (%s dB)" % dd)
+    # 3 SFX never over speech: margin from the stems (sidecar) + mp4 re-check: no event window louder than the speech reference
+    mm = rep.get("min_margin_db", 99); evs = [e for e in rep.get("events", []) if "dropped" not in e]
+    inw = np.zeros(len(db), bool); wins = []
+    for e in evs:
+        a, b = max(0, int(e["t"] * 100) - 4), min(len(db), int((e["t"] + 0.9) * 100)); inw[a:b] = True; wins.append((a, b))
+    gmax = float(db[~inw].max()) if (~inw).any() else ref        # loudest moment outside any SFX window = the real speech peak
+    over = sum(1 for a, b in wins if b > a and float(db[a:b].max()) > gmax + 0.5)    # an SFX window must never create a new loudest peak
+    chk.append(("SFX >= 12 dB under local speech (stems) and no event window above the speech peak (mp4)", lin(mm, 12, 6) * (1.0 if over == 0 else 0.0), "min margin %s dB, %d window(s) louder than the speech peak" % (mm, over)))
+    if mm < 6 or over: crit.append("SFX overlaps speech peaks (margin %s dB, %d event windows above speech)" % (mm, over))
+    # 4 density: not fatiguing
+    n = len(evs); per = dur / max(1, n)
+    chk.append(("SFX density <= 1 per 2.5 s on average", 1.0 if per >= 2.5 else lin(per, 2.5, 1.2), "%d events, %.1f s apart" % (n, per)))
+    # 5 clipping / peak
+    pk = float(np.max(np.abs(x))); meas["sample_peak"] = round(pk, 3)
+    chk.append(("no clipping (sample peak <= 0.97)", 1.0 if pk <= 0.97 else lin(pk, 0.97, 1.0), "%.3f" % pk))
+    if pk >= 0.999: crit.append("audio clips (sample peak %.3f)" % pk)
+    if mm < 12 or ratio is None or not (16 <= ratio <= 32): fixes.append("[audio_mix] see out/long/<slug>.sound.json: SFX margin %s dB (>=12), music/voice %s dB (16-32), duck %s dB" % (mm, ratio, dd))
+    return chk, crit, fixes, None, meas
 
 # ---------------------------------------------------------------- audio analysis
 def loudness(path):
@@ -219,6 +275,13 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
         if d > 1.5: fix("loudness", "integrated %.1f LUFS: re-run loudnorm I=-16 on the final mix (tts.py post-process)" % L["lufs"])
         if L["tp"] > -1.0: fix("loudness", "true peak %.1f dBTP > -1.0 (clipping risk): lower TP target" % L["tp"])
     else: c.skip("loudness", 12, "no audio")
+    if L and L["tp"] > -1.5 and os.path.exists(os.path.splitext(mp4)[0] + ".sound.json"): fix("loudness", "mixed audio true peak %.1f dBTP > -1.5 (sound-design limit)" % L["tp"]); critical.append("mixed true peak %.1f dBTP > -1.5" % L["tp"])
+    mc = mix_checks(mp4, dur) if a else None
+    if mc:                                                       # --sound videos: music bed / ducking / SFX checks multiply the loudness criterion (never raise it)
+        chk, mcrit, mfix, why, mm = mc; meas.update(mm); critical += mcrit; fixes += mfix
+        if why: crit["loudness"].skip("audio mix checks", 0, why)
+        for n_, f_, nt_ in chk: crit["loudness"].checks.append((n_, 0, max(0.0, min(1.0, f_)), nt_))   # weight 0: shown in the report, applied via mult
+        if chk: crit["loudness"].mult = sum(f for _n, f, _t in chk) / len(chk) if all(f >= 0 for _n, f, _t in chk) else 0.0
 
     # silence + voice presence
     c = crit["silence"]; gaps = silences(mp4, dur) if a else []; long_ = [(round(s, 1), round(d, 1)) for s, d in gaps if d > 1.2]

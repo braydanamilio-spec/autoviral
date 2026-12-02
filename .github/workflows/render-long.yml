@@ -11,6 +11,7 @@ on:
       words: { description: 'also produce word timestamps (faster-whisper) for non-ElevenLabs voices', default: 'false' }
       qc: { description: 'QC gates (docs/QC-GATES.md): enforce = pre/post score >= 92 required | report = print scores, never block (debug only)', default: 'enforce' }
       hf: { description: 'A/B: render hero scenes (title/flow/points) with HyperFrames (Apache-2.0, render/hf_scenes) instead of PIL; default false = production path', default: 'false' }
+      sound: { description: 'OPT-IN sound design (docs/SOUND-DESIGN.md): original procedural music bed + transition SFX under the voice, -16 LUFS. default false = voice only (production default until the owner approves)', default: 'false' }
       draft: { description: 'SILENT DRAFT: skip all TTS (no voice, no cost), render layout/subtitles with estimated timing; for visual review only', default: 'false' }
 permissions: { contents: read }
 jobs:
@@ -95,7 +96,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation && pip install -q pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation && pip install -q pillow numpy
       - uses: actions/setup-node@v4
         if: ${{ inputs.hf == 'true' }}
         with: { node-version: 22 }
@@ -127,6 +128,7 @@ jobs:
       - name: Layout check + render
         working-directory: render
         env:
+          SOUND: ${{ inputs.sound == 'true' && '1' || '' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           EL_VOICE_PT_BR: ${{ secrets.EL_VOICE_PT_BR }}
           EL_VOICE_EN: ${{ secrets.EL_VOICE_EN }}
@@ -148,6 +150,7 @@ jobs:
           name: long-${{ matrix.slug }}-${{ matrix.lang }}
           path: |
             out/long/*.mp4
+            out/long/*.sound.json
             out/long/*.srt
             out/long/*.thumb.png
             out/long/*.words.json
