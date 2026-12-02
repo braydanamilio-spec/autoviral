@@ -1,7 +1,276 @@
 {
  "stories": [
   {
-   "age_hours": 10.6,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-39e47f1921",
+   "items": [
+    "cf3f9d8418ea"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 56,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Securing Your Agents: A Hands-On Guide to Agent Anomaly Detection",
+   "url": "https://developers.googleblog.com/securing-your-agents-a-hands-on-guide-to-agent-anomaly-detection/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "release",
+    "open-source",
+    "agent",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-5fcfe0db82",
+   "items": [
+    "d475698c6b39"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 56,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Agents are sessions, not requests: size GKE node pools for AI agent sessions",
+   "url": "https://developers.googleblog.com/agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-sessions/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "how to",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-8cc844d220",
+   "items": [
+    "97818045fe3e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 56,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI",
+   "url": "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "rag",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-912bb3a5c1",
+   "items": [
+    "487d40cb320a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 56,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "From Files to Cited Answers in One API Call: Managed Ingestion and SearchDocuments in Agent Retrieval",
+   "url": "https://developers.googleblog.com/from-files-to-cited-answers-in-one-api-call-managed-ingestion-and-searchdocuments-in-agent-retrieval/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "agent",
+    "mcp",
+    "gemini",
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-bab0b28003",
+   "items": [
+    "587616d799e1"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 56,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "How to securely connect internal Cloud Run MCP servers to Gemini Enterprise",
+   "url": "https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "agent",
+    "rag",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-467aee4fde",
+   "items": [
+    "108b9a596e98"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 55,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Multi-Turn Agentic Reinforcement Learning with Tunix and Gemma 4 on Google TPUs",
+   "url": "https://developers.googleblog.com/multi-turn-agentic-reinforcement-learning-with-tunix-and-gemma-4-on-google-tpus/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "benchmark"
+   ],
+   "hn_points": 0,
+   "id": "s-6343ee64af",
+   "items": [
+    "852691eadfbd"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 54,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies",
+   "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.75,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "gemini",
+    "rag",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-2c61683632",
+   "items": [
+    "0bb91e86ee1a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 52,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Gemini 4 Hydrogen: a faster model for general purpose robotics",
+   "url": "https://developers.googleblog.com/gemini-hydrogen-for-robotics/"
+  },
+  {
+   "age_hours": 10.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -33,38 +302,360 @@
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
   },
   {
-   "age_hours": 15.6,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "agent",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-7e8c98a3fd",
+   "items": [
+    "cfe3d5542bba"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Agent Anomaly Detection: Safeguarding agents across other clouds",
+   "url": "https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds/"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "launch",
+    "guide"
+   ],
+   "hn_points": 0,
+   "id": "s-b8021f4e49",
+   "items": [
+    "71a1012b9fb3"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 49,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "TPU Model Design Considerations and Optimization Guide",
+   "url": "https://developers.googleblog.com/tpu-model-design-considerations-and-optimization-guide/"
+  },
+  {
+   "age_hours": 0.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.85,
-    "trust": 0.6
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
    },
-   "first_published": "2026-12-01T11:29:50Z",
+   "first_published": "2026-12-02T03:15:06Z",
    "fit_hits": [
-    "agent"
+    "gemini"
    ],
-   "hn_points": 175,
-   "id": "s-11cdfbad29",
+   "hn_points": 0,
+   "id": "s-a0ad6f8b6a",
    "items": [
-    "de7c0845d118"
+    "739223a12f17"
    ],
    "n_sources": 1,
    "orgs": [
-    "hackernews"
+    "google"
    ],
-   "priority": "skip",
-   "score": 42,
+   "priority": "normal",
+   "score": 46,
    "sources": [
-    "hn-top"
+    "google-dev"
    ],
-   "title": "Show HN: A GUI for polishing the text your coding agent writes",
-   "url": "https://draftmux.raine.dev/"
+   "title": "Build full-stack Android apps with Gemini in Google AI Studio",
+   "url": "https://developers.googleblog.com/build-full-stack-android-apps-with-gemini-in-google-ai-studio/"
   },
   {
-   "age_hours": 11.1,
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-af8fcea84a",
+   "items": [
+    "a0542213dfcc"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Catch Go bugs that fuzzing misses with Gemini and a constraint solver",
+   "url": "https://developers.googleblog.com/catch-go-bugs-that-fuzzing-misses-with-gemini-and-a-constraint-solver/"
+  },
+  {
+   "age_hours": 10.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-01T16:38:55Z",
+   "fit_hits": [
+    "agent",
+    "claude",
+    "rag",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-c02b62cef1",
+   "items": [
+    "4b3a20486ab7"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "anthropic"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "anthropic-sdk"
+   ],
+   "title": "v2.16.0",
+   "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-d10681026a",
+   "items": [
+    "5abd6908d14b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 46,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Check what your AI agents do before they do it, with Semantic governance policies",
+   "url": "https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/"
+  },
+  {
+   "age_hours": 1.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-02T01:28:24Z",
+   "fit_hits": [
+    "release"
+   ],
+   "hn_points": 0,
+   "id": "s-020e1eef17",
+   "items": [
+    "01d6b466e06f"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.73.0-nightly.20261202.ge98c23e8a",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261202.ge98c23e8a"
+  },
+  {
+   "age_hours": 0.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.25,
+    "freshness": 1.0,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-02T03:15:06Z",
+   "fit_hits": [
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-4b42b27e40",
+   "items": [
+    "79cf2313b75e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Distributed LLM Training Across Metros: Streaming DiLoCo in MaxText",
+   "url": "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/"
+  },
+  {
+   "age_hours": 9.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-01T18:05:19Z",
+   "fit_hits": [
+    "release",
+    "new model",
+    "agent",
+    "context window"
+   ],
+   "hn_points": 0,
+   "id": "s-64930e995c",
+   "items": [
+    "19e163fc60c7"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "huggingface"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "hf-transformers"
+   ],
+   "title": "Release v5.25.0",
+   "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0"
+  },
+  {
+   "age_hours": 4.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-01T22:57:00Z",
+   "fit_hits": [
+    "gpt",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-52f51ccd1d",
+   "items": [
+    "20f1ec5604bd",
+    "4e19147cd640",
+    "826e724effc4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "openai-python"
+   ],
+   "title": "v3.62.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.62.0"
+  },
+  {
+   "age_hours": 7.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-01T20:12:13Z",
+   "fit_hits": [
+    "release",
+    "gemini"
+   ],
+   "hn_points": 0,
+   "id": "s-7bd27b5221",
+   "items": [
+    "10e8f85511ae"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.72.0-preview.1",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0-preview.1"
+  },
+  {
+   "age_hours": 11.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -87,7 +678,7 @@
    "orgs": [
     "huggingface"
    ],
-   "priority": "skip",
+   "priority": "normal",
    "score": 42,
    "sources": [
     "hf-blog"
@@ -96,7 +687,7 @@
    "url": "https://huggingface.co/blog/allenai/dr-tulu2"
   },
   {
-   "age_hours": 4.9,
+   "age_hours": 5.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -118,7 +709,7 @@
    "orgs": [
     "github"
    ],
-   "priority": "skip",
+   "priority": "normal",
    "score": 41,
    "sources": [
     "github-changelog"
@@ -127,7 +718,132 @@
    "url": "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
   },
   {
-   "age_hours": 10.0,
+   "age_hours": 5.1,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-01T22:12:28Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-33cf1593c0",
+   "items": [
+    "b28f9d5c0246"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "anthropic"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "claude-code"
+   ],
+   "title": "v2.1.334",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+  },
+  {
+   "age_hours": 15.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 0.85,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-01T11:29:50Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 175,
+   "id": "s-11cdfbad29",
+   "items": [
+    "de7c0845d118"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Show HN: A GUI for polishing the text your coding agent writes",
+   "url": "https://draftmux.raine.dev/"
+  },
+  {
+   "age_hours": 4.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-01T22:23:50Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-24416d2f30",
+   "items": [
+    "256b5c03111a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "nvidia"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "nvidia-blog"
+   ],
+   "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+   "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/"
+  },
+  {
+   "age_hours": 6.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-01T20:50:04Z",
+   "fit_hits": [
+    "open source",
+    "open-source"
+   ],
+   "hn_points": 0,
+   "id": "s-c6155b2c0e",
+   "items": [
+    "ff2de72ab14b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "There’s a lot of open-source robotics data all of a sudden",
+   "url": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/"
+  },
+  {
+   "age_hours": 10.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -158,7 +874,7 @@
    "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
   },
   {
-   "age_hours": 29.9,
+   "age_hours": 30.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -191,7 +907,257 @@
    "url": "https://blog.github.com/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/"
   },
   {
-   "age_hours": 9.2,
+   "age_hours": 9.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-01T18:00:22Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-8b5c671d2f",
+   "items": [
+    "aaf8fe33d7ba"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "nvidia"
+   ],
+   "priority": "skip",
+   "score": 38,
+   "sources": [
+    "nvidia-blog"
+   ],
+   "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+   "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
+  },
+  {
+   "age_hours": 9.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-01T17:34:13Z",
+   "fit_hits": [
+    "launch",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-38c6f5b031",
+   "items": [
+    "71f2627a5a8a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Muse Charm launches this week, and it’s going on sale today",
+   "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
+  },
+  {
+   "age_hours": 7.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-01T19:40:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-48ae4939b3",
+   "items": [
+    "a22cda787b58"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "nvidia"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "nvidia-dev"
+   ],
+   "title": "NVIDIA Space Computing Platform Expands Computing in Orbit and Accelerates Geospatial Agents",
+   "url": "https://developer.nvidia.com/blog/nvidia-space-computing-platform-expands-computing-in-orbit-and-accelerates-geospatial-agents/"
+  },
+  {
+   "age_hours": 3.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.83,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-01T23:25:16Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-a732dcd963",
+   "items": [
+    "2dd18b5a0fb5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "You can now use Claude by talking to your Apple Watch",
+   "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/"
+  },
+  {
+   "age_hours": 8.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-01T19:00:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-bc03e88ddc",
+   "items": [
+    "cd165b646d8a"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "nvidia"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "nvidia-dev"
+   ],
+   "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+   "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/"
+  },
+  {
+   "age_hours": 7.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.75
+   },
+   "first_published": "2026-12-01T19:58:05Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-f8eab44f34",
+   "items": [
+    "27d0c07a30f5"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "nvidia"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "nvidia-dev"
+   ],
+   "title": "Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX",
+   "url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/"
+  },
+  {
+   "age_hours": 17.3,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-01T10:00:02Z",
+   "fit_hits": [
+    "open source",
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-22383b6ebf",
+   "items": [
+    "9fc97b8e5b53"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "nvidia"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "nvidia-blog"
+   ],
+   "title": "NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device",
+   "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/"
+  },
+  {
+   "age_hours": 6.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-01T20:45:10Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-aba36b7773",
+   "items": [
+    "3873f5a99326"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
+   "url": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report"
+  },
+  {
+   "age_hours": 9.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -202,7 +1168,7 @@
    },
    "first_published": "2026-12-01T17:52:30Z",
    "fit_hits": [],
-   "hn_points": 1050,
+   "hn_points": 1075,
    "id": "s-2fab1b5d17",
    "items": [
     "6b14bf6710e8"
@@ -218,6 +1184,37 @@
    ],
    "title": "Amazon Ergo: A fast, cost-effective open-weights model",
    "url": "https://www.aboutamazon.com/amazon-ergo"
+  },
+  {
+   "age_hours": 5.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-01T21:31:12Z",
+   "fit_hits": [
+    "launch"
+   ],
+   "hn_points": 0,
+   "id": "s-9243b7c2dc",
+   "items": [
+    "757c26e0f3b9"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+   "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/"
   }
  ]
 }
