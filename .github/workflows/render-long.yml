@@ -10,6 +10,7 @@ on:
       shards: { description: 'TTS shards per video (1-8). Qwen3 (de) needs ~50 min on 1 shard -> use 4', default: '1' }
       words: { description: 'also produce word timestamps (faster-whisper) for non-ElevenLabs voices', default: 'false' }
       qc: { description: 'QC gates (docs/QC-GATES.md): enforce = pre/post score >= 92 required | report = print scores, never block (debug only)', default: 'enforce' }
+      hf: { description: 'A/B: render hero scenes (title/flow/points) with HyperFrames (Apache-2.0, render/hf_scenes) instead of PIL; default false = production path', default: 'false' }
       draft: { description: 'SILENT DRAFT: skip all TTS (no voice, no cost), render layout/subtitles with estimated timing; for visual review only', default: 'false' }
 permissions: { contents: read }
 jobs:
@@ -95,6 +96,19 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation && pip install -q pillow
+      - uses: actions/setup-node@v4
+        if: ${{ inputs.hf == 'true' }}
+        with: { node-version: 22 }
+      - name: HyperFrames hero scenes (opt-in, hf=true)
+        if: ${{ inputs.hf == 'true' }}
+        env: { DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1" }
+        run: |
+          t0=$(date +%s)
+          python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj
+          (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
+          python3 render/hf_scenes/extract.py out/hf-proj/hero.mp4 out/hf-proj/manifest.json out/hf-frames
+          echo "HF_FRAMES=$GITHUB_WORKSPACE/out/hf-frames" >> "$GITHUB_ENV"
+          echo "- $SLUG.$LANG_ HyperFrames hero build+render+extract: $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Hero script - voice deps (ElevenLabs falls back to the free chain)
         if: ${{ matrix.hero && inputs.draft != 'true' }}
         run: |

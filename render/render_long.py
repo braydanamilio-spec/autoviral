@@ -243,10 +243,16 @@ def flatten(S):
         for sc in ch["scenes"]: items.append(dict(sc, ch=ci, cn=cn, nch=n))
     return items
 
+HF_FRAMES = os.environ.get("HF_FRAMES")   # opt-in A/B: dir from hf_scenes/extract.py; unset = unchanged PIL path
+def _hf_base(sc, idx, u):
+    d = os.path.join(HF_FRAMES, str(idx)); f = os.path.join(d, "last.png" if u >= 1 else f"{min(int(u * ANIM * FPS), int(ANIM * FPS) - 1):03d}.png")
+    return Image.open(f).convert("RGB") if os.path.exists(f) else None
+
 def paint(S, sc, u, sub=None, frac=0.0, ticks=()):
-    c = Cv(BGIM.copy())
+    hf = _hf_base(sc, sc.get("_i"), u) if HF_FRAMES and sc.get("_i") is not None and sc["v"] in ("title", "flow", "points") else None
+    c = Cv(hf if hf is not None else BGIM.copy())
     chrome(c, S, sc["cn"], sc["nch"], S["chapters"][sc["ch"]]["title"])
-    P[sc["v"]](c, sc, u)
+    if hf is None: P[sc["v"]](c, sc, u)
     if sub: subtitle(c, sub)
     progress(c, frac, ticks)
     return c
@@ -306,6 +312,7 @@ def render_full(src, outdir, audio_only=False):
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "audio-long")
     import time as _t; T0 = _t.time(); TM = {}
     items = flatten(S); durs, wavs = [], []
+    for _i, _s in enumerate(items): _s["_i"] = _i
     shard = next((sys.argv[k + 1] for k, x in enumerate(sys.argv) if x == "--shard"), None)   # "i/N": synthesise only scenes with idx % N == i (parallel TTS jobs)
     for i, sc in enumerate(items):
         if shard and i % int(shard.split("/")[1]) != int(shard.split("/")[0]): wavs.append(None); durs.append(0); continue
