@@ -87,3 +87,31 @@ Per minute of audio ≈ 900 chars ≈ $0.20 at the $22 rate. Free voices: $0, bu
 
 ## 8. Known gaps / next
 UTMOS not loaded; viXTTS failed; VietTTS/F5-vi not run; ctc-forced-aligner not working; Piper/Kokoro RTF measured on a 4-vCPU shared runner. Quick vi-only rerun: Actions → voice-lab → `mode=quick-vi` (~1 min).
+
+## 9. Vietnamese providers and community voices (desk research 2026-12-02, web search only; nothing was signed up for or tested)
+Quota/price figures come from vendor blog/doc snippets and may be outdated: re-check before relying on them. "Actions" = can run from a GitHub Actions job.
+
+| Option | Free for real? | Limits | Commercial licence | Actions | Quality | Languages |
+|---|---|---|---|---|---|---|
+| **Viettel AI TTS** (viettelai.vn) | trial only: web demo ≤300 chars; marketing posts say 50 000 chars free for 1 month after registration | API per-char price not published; contact viettelai@viettel.com.vn | not stated in the terms I found (product-specific terms "may apply") → ask in writing | yes via HTTPS, **needs account + API token (a secret)** | owner heard it as "fairly good"; not tested here | Vietnamese (other languages not found) |
+| **FPT.AI TTS / Voice Maker** | Voice Maker doc: first 100 000 chars/month free; docs also say the Vietnamese voice API is "open for free evaluation" | TTS pricing page gave no numbers in my fetch; contact support@fpt.ai | not found | yes, needs account + API key | known as decent northern/southern voices; not tested | Vietnamese |
+| **Zalo AI TTS** | consumer web tool free, but downloading audio needs a paid package; no official API quota found | unknown | unknown | unknown | not tested | Vietnamese |
+| **Vbee** | "free trial"; a third-party listing shows a $5.99/month Studio plan (125 k chars); API quota not confirmed | check vbee.vn/pricing | paid plans normally include commercial rights, verify the contract | yes with key | popular for Vietnamese voice-overs; not tested | Vietnamese (other languages not verified) |
+| **VietTTS** (dangvansam) | yes, open source | CosyVoice-based, heavy (GPU preferred) | code Apache-2.0 but **pretrained models CC BY-NC** | CPU run unproven, not run | unknown | Vietnamese |
+| **viXTTS** (capleaf) | yes | XTTS-v2 fine-tune; run #2 failed on `torchcodec` | **Coqui CPML = non-commercial** | possible (CPU slow) | unknown | Vietnamese (XTTS base: ~17 languages) |
+| **VieNeu-TTS** | yes | 0.3B GGUF runs on CPU: RTF 0.61 on the runner in run #2; English terms mispronounced | **0.5B Apache-2.0; 0.3B-q4-gguf CC BY-NC** (HF metadata); newer v3 Turbo also stated Apache-2.0 on its card (verify); a proprietary v4 is not open | yes (ran in run #2) | CER 0.170, audible weaknesses on "token"/"prompt" | Vietnamese |
+| **F5-TTS-Vietnamese-ViVoice** (hynt) | yes | flow-matching, GPU preferred | **cc-by-nc-sa-4.0** | not run | unknown | Vietnamese |
+| other HF/GitHub community voices (forks of viXTTS, nmnduy/vietTTS, ntdgo/ttsvi ...) | yes | mostly mirrors of the above | inherit the parent's non-commercial licence | – | – | Vietnamese |
+
+Conclusions
+- Only two Vietnamese options are plausibly free **and** commercial: Piper vi voices (licence per voice still to verify; quality weak in run #2) and **VieNeu-TTS 0.5B/v3 (Apache-2.0)** once pinned and listened to. Everything else is non-commercial or paid.
+- Viettel/FPT/Vbee are legitimate hosted APIs with small free quotas. A quota of 50–100 k chars/month covers roughly 55–110 Shorts/month at ~900 chars, i.e. ~2–4 per day, not 10/day; they do **not** replace Adam for volume, but could replace it for Vietnamese hero Shorts if their licence allows commercial use. All are Vietnamese-only, so they cannot give the "same voice in 5 languages" brand identity.
+- No sample added to the lab: using Viettel/FPT/Vbee needs an account and an API key, which I will not create or enter without the owner's explicit OK.
+
+Steps if the owner wants one tested (owner actions): (1) register at viettelai.vn (or fpt.ai / vbee.vn) with the owner's account and read the free plan + commercial terms; (2) create an API token; (3) add it as GitHub secret `VIETTEL_TTS_TOKEN` (never in chat/repo) via `scripts/set-secrets.sh`; (4) tell the lab session, which then adds a `viettel` engine to `render/voice_lab/lab.py` and re-runs `mode=quick-vi`.
+
+### 9b. OmniVoice (k2-fsa/OmniVoice) — desk research, not run
+- **Licence:** code Apache-2.0, **pre-trained weights CC-BY-NC** (training-data constraint, e.g. Emilia) → **not usable for our monetised channels**. The model card also forbids unauthorised voice cloning/impersonation.
+- **Languages:** claims 600+ (paper evaluates up to 102); Vietnamese, English, German, French, Portuguese are very likely covered but pt-BR vs pt-PT and quality per language are unverified. Zero-shot cloning needs a 3–10 s reference clip **plus its transcript**; cross-lingual cloning carries the reference accent. "Voice design" was trained on Chinese/English only.
+- **CPU/Actions:** official examples are GPU (`cuda`/`mps`); community CPU/FP16/GGUF ports exist but no official CPU quickstart, speed/RTF unknown (diffusion LM, expected slow on 2–4 vCPU). Not run: not worth a lab slot while the weights are non-commercial. If the owner wants it for private listening only, add an `omnivoice` engine to `lab.py` (pip `omnivoice`, CPU device, ref clip = an edge-tts voice, **not** a real person) and a `mode=omnivoice` job; expect >15 min and a ~GB download.
+- The repo `huytranvan2010/AI-auto-generate-video` uses it as a local Vietnamese TTS endpoint (`POST /tts`); same licence limit applies to anyone publishing monetised output.
