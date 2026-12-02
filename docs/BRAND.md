@@ -50,3 +50,13 @@ Copy `brand/logo/favicon/*` (except og/twitter PNGs go to `/img/`) to the site r
 <meta name="twitter:image" content="https://aistepguide.com/img/twitter-card.png">
 ```
 Files required at site root: `favicon.ico favicon.svg favicon-16.png favicon-32.png favicon-48.png apple-touch-icon.png android-chrome-192x192.png android-chrome-512x512.png maskable-512x512.png mstile-150x150.png mstile-310x310.png safari-pinned-tab.svg site.webmanifest browserconfig.xml`; `og-default.png` + `twitter-card.png` in `/img/`. This replaces the current `manifest.webmanifest` and placeholder `favicon.svg` in `site/build.py`; JSON-LD `logo` should point to `https://aistepguide.com/android-chrome-512x512.png`.
+
+## Channel kit v2 (YouTube + Facebook) — `brand/v2/<lang>/`
+One accent (cyan `#00f3ff`; teal `#007f95` on the light alt), white spark, flat `#0a0e1a`, hairline grid. Regenerate: `python3 brand/logo/build_channels_v2.py` (preview with 48px avatar tests + safe boxes: `brand/v2/preview.png`).
+| File | Size | Notes |
+|---|---|---|
+| `yt-avatar-800.png` / `-alt` | 800×800 | main: mark + language code on dark; alt: dark mark on cyan; circle-safe |
+| `fb-avatar-1080.png` / `-alt` | 1080×1080 | same design |
+| `yt-banner-2560x1440.png` / `-alt` | 2560×1440 | all content inside the central 1546×423; alt = light theme |
+| `fb-cover-1640x624.png` / `-alt` | 1640×624 | content inside the central 1000×400 (mobile crop safe) |
+Langs: pt-BR, en, de, fr, vi (names/taglines match `brand/channels.copy.json`). Text is rendered in Helvetica Neue Bold (PNG only; no SVG sources for banners). Old `brand/out/*` untouched; v2 not uploaded yet — awaits owner approval.

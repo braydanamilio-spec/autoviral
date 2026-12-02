@@ -21,8 +21,8 @@ _fc = {}
 # (path, collection index for bold or None) — macOS first, Linux CI fallbacks (fonts-dejavu / fonts-liberation)
 _SUP = "/System/Library/Fonts/Supplemental/"
 FACES = {
-    "sans":  [("/System/Library/Fonts/HelveticaNeue.ttc", 1), ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None)],
-    "serif": [(_SUP + "Georgia Bold.ttf", None), ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", None)],
+    "sans":  [("/System/Library/Fonts/HelveticaNeue.ttc", 1), ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None), ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", None)],
+    "serif": [(_SUP + "Georgia Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", None), ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", None)],
     "round": [(_SUP + "Arial Rounded Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None), ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", None)],
     "mono":  [("/System/Library/Fonts/Menlo.ttc", 1), ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", None)],
 }
@@ -32,6 +32,10 @@ def font(size, bold=True, mono=False):
     k = (int(size), bold, face)
     if k not in _fc:
         for path, idx in FACES[face]:
+            lin = os.environ.get("AUTOVIRAL_LINUX_FONTS")   # emulate the GitHub runner: only Linux font paths, rooted at this dir (see docs: --check on Linux fonts)
+            if lin:
+                if path.startswith("/System/"): continue
+                path = path.replace("/usr/share/fonts/truetype", lin)
             if os.path.exists(path):
                 _fc[k] = ImageFont.truetype(path, int(size), index=(idx if (idx is not None and bold) else 0)); break
         else: _fc[k] = ImageFont.load_default()

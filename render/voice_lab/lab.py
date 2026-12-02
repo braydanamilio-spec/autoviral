@@ -29,6 +29,8 @@ CANDS = {
            ("kokoro", "kokoro", {"unsupported": "Kokoro-82M has no Vietnamese voices"})],
     "en": [("adam_v3", "ref", {}),
            ("edge_andrew", "edge", {"voice": "en-US-AndrewNeural"}),
+           ("edge_guy", "edge", {"voice": "en-US-GuyNeural"}),
+           ("edge_ava", "edge", {"voice": "en-US-AvaNeural"}),
            ("edge_ryan_gb", "edge", {"voice": "en-GB-RyanNeural"}),
            ("kokoro_am_adam", "kokoro", {"voice": "am_adam", "lang_code": "a"}),
            ("kokoro_bm_george", "kokoro", {"voice": "bm_george", "lang_code": "b"}),
