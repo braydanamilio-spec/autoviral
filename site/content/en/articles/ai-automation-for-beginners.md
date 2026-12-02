@@ -6,6 +6,8 @@ date: 2026-11-28
 order: 11
 resource: automation
 related: agents, prompts, free-workflow
+value: Adds an error-handling and retry runbook with idempotency, an n8n error-workflow setup, and a pitfall list for first automations.
+verified: 2026-12-02
 ---
 
 Every week most of us repeat small tasks: sorting emails, copying details from a form into a spreadsheet, summarizing meeting notes, renaming files. **Automation** hands those repetitive steps to software. Adding AI means a step in the chain can also read, classify, summarize or draft text, which used to need a person.
@@ -35,7 +37,7 @@ Once you see this pattern, any task you do repeatedly can be sketched the same w
 
 ## Automation versus an AI agent
 
-A fixed workflow follows the same path every time you run it. It is predictable and easy to test. An [AI agent](/guides/ai-agents-explained/) decides its own next steps while pursuing a goal, which is more flexible but less predictable. For a first project, a simple trigger-action workflow with one AI step is the safest choice.
+A fixed workflow follows the same path every time you run it. It is predictable and easy to test. An [AI agent](@guide:agents) decides its own next steps while pursuing a goal, which is more flexible but less predictable. For a first project, a simple trigger-action workflow with one AI step is the safest choice.
 
 ## Pick a good first task
 
@@ -82,7 +84,7 @@ Before opening any tool, write a short plan:
 6. **Owner**: who checks it.
 7. **Failure plan**: what happens if something breaks.
 
-Writing the AI prompt carefully pays off. Specify role, task, rules and format, as covered in [writing better prompts](/guides/write-better-prompts/). For automation, asking for a **fixed output format**, such as a short list of fields, makes the next step much easier.
+Writing the AI prompt carefully pays off. Specify role, task, rules and format, as covered in [writing better prompts](@guide:prompts). For automation, asking for a **fixed output format**, such as a short list of fields, makes the next step much easier.
 
 ## Keep a human in the loop
 
@@ -93,7 +95,7 @@ Early on, let the automation prepare work and let a person approve it. This is c
 - Add an approval step before anything irreversible.
 - Review a sample regularly even after you trust it.
 
-You can loosen the checks gradually as you gain evidence that results are good. AI can make confident mistakes, as explained in our guide to [AI hallucinations](/guides/ai-hallucinations-explained/), so a reviewer is your best safety net.
+You can loosen the checks gradually as you gain evidence that results are good. AI can make confident mistakes, as explained in our guide to [AI hallucinations](@guide:hallucination), so a reviewer is your best safety net.
 
 ## Test before you rely on it
 
@@ -109,7 +111,7 @@ You can loosen the checks gradually as you gain evidence that results are good. 
 Things will go wrong: a service is down, a limit is reached, the AI returns something unexpected. Prepare for it:
 
 - Turn on error notifications so you hear about failures.
-- Add retry or fallback steps where the platform allows it.
+- Add retry or fallback steps where the platform allows it. In n8n, for instance, an [Error Trigger workflow](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/) can alert you when a run fails.
 - Write failed items to a "needs attention" list rather than dropping them.
 - Set sensible usage limits so a loop cannot run up costs or flood someone with messages.
 - Keep the old manual process documented until the automation proves itself.
@@ -125,6 +127,33 @@ Automations move data between services, so treat them seriously:
 - Keep passwords and keys in the platform's secure settings, never in the prompt or a shared document.
 - Be careful with incoming text: it may contain instructions meant to trick the AI. Do not let untrusted content trigger risky actions.
 
+## Go deeper
+
+**Failure table for a first workflow**
+
+| What breaks | Typical cause | Safe response |
+| --- | --- | --- |
+| Step fails once | Network blip, service down | Retry a few times with a pause |
+| Step fails always | Bad input, changed format | Send to a "needs attention" list, alert a person |
+| Rate limit hit | Too many calls at once | Slow down, batch items |
+| Same item processed twice | Retry after partial success | Make it idempotent (see below) |
+| AI output unparseable | Free-text answer | Ask for fixed fields, validate before the next step |
+
+**Idempotency** means running a step twice gives the same result as once. Before creating a row or sending a draft, check a unique key (such as the message ID) and skip if it already exists. This makes retries safe.
+
+**n8n example (check current docs, the UI changes).** Per the [n8n Error Trigger docs](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/): create a separate workflow whose first node is Error Trigger, then open your main workflow, go to Options, Settings and choose it as the Error workflow. It only runs on automatic executions, so a manual test will not fire it. Connect a notification step to it.
+
+**Security.** Text coming from emails or forms is untrusted. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) recommends least-privilege access, validating output with code and human approval for high-risk actions. Give the workflow draft-only permissions. For a wider risk process, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
+
+**Checklist before turning it on**
+1. One owner and one alert channel.
+2. Unique key per item, duplicates skipped.
+3. Output format validated.
+4. Monthly usage cap set.
+5. Ten sample items passed, including an empty one.
+
+**When this advice does NOT apply:** a one-off task you will do twice is faster by hand, and open-ended goals suit an [AI agent](@guide:agents) more than a fixed flow. See [AI agent examples](@guide:ai-agents-examples) for that route, and the [n8n beginner tutorial](@guide:n8n-tutorial-beginners) for a hands-on build.
+
 ## Key takeaways
 
 - Automation follows a pattern: trigger, steps, action, with AI as one step.
@@ -134,6 +163,13 @@ Automations move data between services, so treat them seriously:
 - Test with sample data, plan for errors and protect privacy.
 
 For a one-page worksheet, download the free first automation planner below.
+
+**Sources (checked 2026-12-02)**
+
+- n8n Error Trigger node: [https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/)
+- OWASP LLM01 Prompt Injection: [https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- NIST AI Risk Management Framework: [https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
 
 ## FAQ
 

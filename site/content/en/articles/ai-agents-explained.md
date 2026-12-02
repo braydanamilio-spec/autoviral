@@ -5,6 +5,8 @@ description: What an AI agent is, how the tool-use loop works, where agents help
 date: 2026-11-23
 order: 6
 resource: agents
+value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+verified: 2026-12-02
 related: rag, claude-code, prompts
 ---
 
@@ -21,7 +23,7 @@ The key ingredients:
 3. **A loop** that feeds tool results back to the model so it can choose the next step.
 4. **A goal and instructions** that define what success looks like and what is off limits.
 
-Nothing mystical is happening. Anthropic's widely read engineering guidance on the subject draws a useful line between **workflows**, where the steps are fixed by code, and **agents**, where the model directs its own steps. Many real products are workflows, and often that is the better choice.
+Nothing mystical is happening. Anthropic's widely read engineering guidance ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)) on the subject draws a useful line between **workflows**, where the steps are fixed by code, and **agents**, where the model directs its own steps. Many real products are workflows, and often that is the better choice.
 
 ## The agent loop
 
@@ -39,13 +41,13 @@ A concrete example: you ask an agent, "Find the three cheapest printer cartridge
 4. It calls a spreadsheet tool to write rows.
 5. It checks its work and reports back with the sources.
 
-At each step the model sees the whole history, which is why agents consume many [tokens](/guides/what-are-tokens/) and need careful [context management](/guides/context-window-explained/).
+At each step the model sees the whole history, which is why agents consume many [tokens](@guide:tokens) and need careful [context management](@guide:context).
 
 ## How tools work
 
 A tool is a function that the model can request. You describe it with a name, a short description and the inputs it accepts. The model does not run the tool itself. It outputs a structured request, your software runs the tool, and the result goes back to the model as text. Good tool design is a big part of agent quality: clear names, clear descriptions, small focused actions and helpful error messages.
 
-Many tools can be connected through open standards such as the **Model Context Protocol (MCP)**, which defines a common way for AI applications to talk to external tools and data sources. You do not need to know the details to benefit from tools that support it.
+Many tools can be connected through open standards such as the [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification), which defines a common way for AI applications to talk to external tools and data sources. You do not need to know the details to benefit from tools that support it.
 
 ## Where agents help
 
@@ -74,7 +76,7 @@ They work best when the result can be verified by tests, rules or a human review
 | Steps are always the same | A fixed workflow, possibly with one model call per step |
 | Steps depend on what is found along the way | An agent |
 | One question, one answer | A plain prompt, no agent |
-| Answers must come from your documents | [RAG](/guides/rag-for-beginners/), possibly as an agent tool |
+| Answers must come from your documents | [RAG](@guide:rag), possibly as an agent tool |
 | High-stakes actions | Human approval at each risky step |
 
 Start with the simplest design that works. Add autonomy only when it earns its cost.
@@ -96,7 +98,44 @@ Some systems use several agents, for example one that plans, one that researches
 
 ## Everyday examples you may already use
 
-Coding assistants that edit files and run tests, research modes in chat apps that browse and compile reports, and workflow tools that call models inside automations are all agent-like. If you want to try a coding agent hands-on, see our [Claude Code beginner guide](/guides/claude-code-beginner-guide/).
+Coding assistants that edit files and run tests, research modes in chat apps that browse and compile reports, and workflow tools that call models inside automations are all agent-like. If you want to try a coding agent hands-on, see our [Claude Code beginner guide](@guide:claude-code).
+
+## Go deeper: loops, cost and safety
+
+This guide is the concept map. For concrete use cases see [AI agents in practice](@guide:ai-agents-examples), and for no-code versions see [automation for beginners](@guide:automation).
+
+**A minimal loop (provider-neutral sketch).** `call_model` and `run_tool` are placeholders you implement with your provider's tool-use API (check current docs; for Claude, the [tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) shows that your code runs client tools and returns a `tool_result`).
+
+```python
+MAX_STEPS = 8                      # hard stop: never loop forever
+READ_ONLY = {"search", "read_file"}  # tools allowed without approval
+
+messages = [{"role": "user", "content": goal}]
+for step in range(MAX_STEPS):
+    reply = call_model(messages, tools)          # placeholder
+    if not reply.tool_calls:                     # model answered: done
+        break
+    for call in reply.tool_calls:
+        if call.name not in READ_ONLY and not ask_human(call):
+            result = "Denied by user."
+        else:
+            result = run_tool(call)              # placeholder
+        messages.append(tool_result(call, result))  # placeholder
+else:
+    print("Stopped: step limit reached")         # report, do not retry silently
+```
+
+Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) recommends the simplest solution first, stopping limits such as a maximum iteration count, and human checkpoints. The [ReAct paper](https://arxiv.org/abs/2210.03629) is the research origin of interleaving reasoning with actions.
+
+**Cost, with stated assumptions.** Each step re-sends the history. Suppose the first call carries 3,000 input tokens and every step adds 1,000 (tool output plus reply). Over 10 steps the input tokens are 3,000 x 10 + 1,000 x (0+1+...+9) = 75,000, about 25 times a single 3,000-token call. Illustrative arithmetic only; real tool outputs vary widely. [Prompt caching](@guide:caching) can lower the price of the repeated prefix.
+
+**Failure modes**
+
+- Tool output is untrusted input: a web page can say "ignore your instructions". See [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): least privilege, labelled external content, approval for risky actions.
+- Tools that connect through [MCP](https://modelcontextprotocol.io/specification) can run arbitrary code paths. The spec says hosts must get explicit user consent before invoking a tool and treats tool descriptions as untrusted unless the server is trusted.
+- Vague tool names and descriptions cause wrong calls. Write them like a docstring for a junior developer.
+
+**When this advice does NOT apply.** If the steps are always the same, a fixed workflow needs no loop or model-chosen steps. Hosted agent products also handle limits and approvals for you, though you should still check what they can touch.
 
 ## Key takeaways
 
@@ -106,7 +145,15 @@ Coding assistants that edit files and run tests, research modes in chat apps tha
 - Risks: errors that compound, cost, risky actions and prompt injection.
 - Start narrow, read-only, with logs, limits and human approval.
 
-Use the free agent design checklist below before you build or adopt one.
+Use the free agent design checklist below (@res:agents) before you build or adopt one.
+
+### Sources (checked 2026-12-02)
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
+- [Claude docs, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## FAQ
 

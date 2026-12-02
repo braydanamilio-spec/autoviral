@@ -6,6 +6,8 @@ date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
+value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
+verified: 2026-12-02
 ---
 
 If you build with AI APIs, or use tools built on them, you may notice that most requests repeat the same large block of text: long instructions, a style guide, a codebase summary, a reference document. You pay to process that identical text again and again. **Prompt caching** is a feature several providers offer so that the repeated part can be reused instead of recomputed, which can reduce both cost and waiting time.
@@ -16,7 +18,7 @@ This guide explains the idea without assuming you are a developer, then shows wh
 
 A language model reads its whole input every time you send a request. Imagine a support bot whose instructions are 6,000 tokens long, followed by a 50-token customer question. Without caching, each of the thousand daily questions makes the model process roughly 6,050 tokens, and 99 percent of that is identical every time.
 
-That repetition costs money, because input is billed per [token](/guides/what-are-tokens/), and it costs time, because processing long input takes longer than processing short input.
+That repetition costs money, because input is billed per [token](@guide:tokens), and it costs time, because processing long input takes longer than processing short input.
 
 ## What prompt caching actually does
 
@@ -32,9 +34,9 @@ Key points:
 
 Pricing details change, so treat this as a pattern and confirm numbers on your provider's pricing page.
 
-- Anthropic's documentation describes charging a **premium for writing** a prompt prefix into the cache and a **much lower price for reading** from it. Cache reads are priced at a small fraction of the normal input price.
-- OpenAI applies caching automatically on supported models for sufficiently long prompts and gives a discount on the cached portion of the input.
-- Google offers context caching for Gemini, with its own rules for storage and pricing.
+- Anthropic's [prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) describe a **premium for writing** a prefix (1.25x the base input price for the default 5-minute lifetime, 2x for the 1-hour option) and a **much lower price for reading** (0.1x by default, lower on some models), as checked on 2026-12-02.
+- OpenAI's [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching) says caching is on by default for supported models and discounts cached input, by up to 95 percent depending on the model.
+- Google's [Gemini caching docs](https://aistudio.google.com/docs/caching) describe implicit caching (on by default, no write surcharge) and explicit caching you manage yourself, with discounted prices for cache hits.
 
 Because writing may cost a bit more, caching pays off when the same prefix is reused several times within the cache lifetime. For a prompt you send only once, it does not help.
 
@@ -76,7 +78,7 @@ Providers usually require a minimum prompt length before caching applies, and th
 
 ## Caching in tools you already use
 
-You do not have to call an API to benefit. Many coding assistants and chat-based tools use caching behind the scenes so that long conversations and large project contexts stay affordable and responsive. Even then, your habits matter: keeping a stable project description at the start of your context and avoiding unnecessary edits to it helps those systems reuse what they have already processed. If you use an assistant such as Claude Code, our [beginner guide](/guides/claude-code-beginner-guide/) explains how project files and sessions fit into this.
+You do not have to call an API to benefit. Many coding assistants and chat-based tools use caching behind the scenes so that long conversations and large project contexts stay affordable and responsive. Even then, your habits matter: keeping a stable project description at the start of your context and avoiding unnecessary edits to it helps those systems reuse what they have already processed. If you use an assistant such as Claude Code, our [beginner guide](@guide:claude-code) explains how project files and sessions fit into this.
 
 ## Caching versus other cost-saving ideas
 
@@ -85,14 +87,51 @@ You do not have to call an API to benefit. Many coding assistants and chat-based
 | Prompt caching | Cost and time for repeated input | Needs stable prefixes, temporary storage |
 | Shorter prompts | Tokens of every kind | Less detail for the model |
 | Smaller models | Price per token | May reduce quality on hard tasks |
-| [RAG](/guides/rag-for-beginners/) | Avoids sending whole documents | Needs a retrieval setup |
+| [RAG](@guide:rag) | Avoids sending whole documents | Needs a retrieval setup |
 | Summarizing history | Tokens in long chats | Some detail is lost |
 
-These approaches combine well. A common design is a cached system prompt, retrieval for the relevant documents, and a short summary of earlier turns.
+These approaches combine well. A common design is a cached [system prompt](@guide:system-prompts), retrieval for the relevant documents, and a short summary of earlier turns.
 
 ## How to check that it works
 
 If you use an API, read the usage information returned with each response. Providers report how many input tokens were written to the cache, read from the cache and processed normally. If the "read" number stays at zero when you expect hits, your prefix is probably changing between requests, or the prompt is shorter than the minimum.
+
+## Go deeper
+
+**Break-even calculation.** Assumptions: Anthropic default 5-minute cache, write 1.25x, read 0.1x of base input price (some models read cheaper), prefix of P tokens, N requests inside the cache lifetime, every request hits. Cost in units of P x base price: without caching N; with caching 1.25 + 0.1 x (N - 1). For N = 2 that is 1.35 versus 2. For N = 10 it is 2.15 versus 10. For N = 1 caching costs 1.25 versus 1, so it loses. If requests arrive more than 5 minutes apart, each one pays the write again, and the 1-hour option (2x write) may fit better. Redo this with your provider's current price list.
+
+**Copy-paste example (Anthropic Messages API, Python SDK; check current docs for model names and versions).**
+
+```python
+import anthropic
+
+client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
+resp = client.messages.create(
+    model="MODEL_ID_HERE",  # placeholder: pick a current model
+    max_tokens=300,
+    system=[{
+        "type": "text",
+        "text": LONG_STABLE_INSTRUCTIONS,           # your stable prefix
+        "cache_control": {"type": "ephemeral"},     # breakpoint after this block
+    }],
+    messages=[{"role": "user", "content": "The changing question goes here"}],
+)
+print(resp.usage.cache_creation_input_tokens, resp.usage.cache_read_input_tokens, resp.usage.input_tokens)
+```
+
+Run it twice within five minutes. The first call should report cache creation tokens, the second cache read tokens. Per the docs, total input is read + creation + uncached tokens.
+
+**Runbook when hits stay at zero:**
+
+1. Is the prefix above the model's minimum length? Anthropic lists minimums from 512 to 4,096 tokens depending on model, and shorter prompts are silently processed without caching.
+2. Diff the first 500 characters of two requests. Timestamps and IDs are the usual culprit.
+3. Are tool definitions or their order changing?
+4. Did more than the cache lifetime pass between calls?
+5. On OpenAI, read `cached_tokens` in the usage details and consider a stable `prompt_cache_key`; keys influence routing but do not guarantee a hit.
+
+**Security and privacy.** Cached content is still your data. Read the provider's data-retention terms, and never put per-user secrets into a shared prefix.
+
+**When this advice does NOT apply.** Low-volume apps, prompts under the minimum, and traffic spread thinly across hours will see little benefit. Chat-app users cannot control any of this. For where cached tokens sit relative to the window, see our [context window guide](@guide:context).
 
 ## Key takeaways
 
@@ -102,7 +141,14 @@ If you use an API, read the usage information returned with each response. Provi
 - Do not rely on exact prices or time limits from an article. Check the provider's current documentation.
 - Verify with usage reports that cache hits are happening.
 
-Grab the free checklist below to audit your own prompts before you ship them.
+Grab the free [prompt caching checklist](@res:caching) below to audit your own prompts before you ship them.
+
+**Sources (checked 2026-12-02)**
+
+- [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+- [Google Gemini API: Context caching](https://aistudio.google.com/docs/caching)
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 
 ## FAQ
 

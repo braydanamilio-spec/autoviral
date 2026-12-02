@@ -6,13 +6,15 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
+value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+verified: 2026-12-02
 ---
 
 You paste a long document into an AI assistant, ask five questions, and somewhere around question six the answers start drifting. Or the app tells you the conversation is too long. The cause is almost always the same thing: the **context window**. Understanding it turns a confusing limitation into something you can manage on purpose.
 
 ## What is a context window?
 
-The context window is the maximum amount of text, measured in [tokens](/guides/what-are-tokens/), that a model can consider at one time. Think of it as the model's **working memory** or a desk of fixed size. Everything the model needs for the current answer has to fit on the desk. Anything that does not fit is simply invisible to it.
+The context window is the maximum amount of text, measured in [tokens](@guide:tokens), that a model can consider at one time. Think of it as the model's **working memory** or a desk of fixed size. Everything the model needs for the current answer has to fit on the desk. Anything that does not fit is simply invisible to it.
 
 A language model does not remember you between conversations in the way a person does. Each time it replies, it receives the relevant text again as input, and the context window is the size limit for that input plus the reply it is about to write.
 
@@ -30,7 +32,7 @@ That is why a chat can feel fine for ten turns and then suddenly hit the limit. 
 
 ## How big are context windows?
 
-Sizes have grown a lot over the years, from a few thousand tokens to hundreds of thousands and, for some models and plans, around a million or more. Sizes differ by model and by product tier, and they change often, so check the documentation of the exact model you use rather than relying on a number you saw in an article. As a rough guide, 100,000 tokens is on the order of 75,000 English words, which is a long book chapter or several long reports.
+Sizes have grown a lot over the years, from a few thousand tokens to hundreds of thousands. Anthropic's [context window documentation](https://platform.claude.com/docs/en/build-with-claude/context-windows) says its window is up to 1 million tokens depending on the model, with other models at 200,000. Sizes differ by model and by product tier, and they change often, so check the documentation of the exact model you use rather than relying on a number you saw in an article. As a rough guide, OpenAI's [token help article](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) puts 100 tokens at about 75 English words, so 100,000 tokens is on the order of 75,000 words.
 
 A bigger window is useful, but it is not magic.
 
@@ -46,7 +48,7 @@ Option 2 explains a common complaint: "It forgot what I told it at the start." T
 
 ## Why long conversations get worse even before the limit
 
-Researchers have observed that models can use information less reliably when it is buried in the middle of very long inputs, a pattern often called "lost in the middle". Even without that effect, a long chat is full of old, half-relevant text that competes for attention with your current question. A giant context can also be slower and more expensive, because more tokens must be processed on every turn.
+Researchers (Liu et al., ["Lost in the Middle"](https://arxiv.org/abs/2307.03172)) found that models use information less reliably when it sits in the middle of long inputs than at the start or end. Anthropic's docs describe a similar effect as "context rot": as token count grows, accuracy and recall degrade. Even without that effect, a long chat is full of old, half-relevant text that competes for attention with your current question. A giant context can also be slower and more expensive, because more tokens must be processed on every turn.
 
 So a window being large does not mean you should fill it. Treat it as a budget.
 
@@ -66,11 +68,11 @@ Ask the model: "Summarize our decisions, open questions and constraints in under
 
 ### Send the relevant slice, not the whole file
 
-If only chapter 3 matters, paste chapter 3. For code, share the function and its direct dependencies rather than the entire repository. For very large collections of documents, consider [retrieval (RAG)](/guides/rag-for-beginners/), which finds the relevant passages automatically.
+If only chapter 3 matters, paste chapter 3. For code, share the function and its direct dependencies rather than the entire repository. For very large collections of documents, consider [retrieval (RAG)](@guide:rag), which finds the relevant passages automatically.
 
 ### Reuse repeated context cheaply
 
-If you send the same long instructions or reference material on every request, [prompt caching](/guides/prompt-caching-explained/) can lower the cost and latency of the repeated part on providers that support it.
+If you send the same long instructions or reference material on every request, [prompt caching](@guide:caching) can lower the cost and latency of the repeated part on providers that support it.
 
 ### Keep the output budget in mind
 
@@ -84,6 +86,35 @@ Many assistants now offer a "memory" feature that stores facts about you across 
 
 Picture a whiteboard of fixed size. Each turn, you and the app write on it. When it is full, someone must erase something or start a new board. The model can only reason about what is on the board right now. Your job is to keep the board tidy: write what matters, erase what does not, and put the key facts where they are easy to find.
 
+## Go deeper
+
+**Budget formula.** Usable input = window - reserved output - system prompt - tool definitions. Everything in a request counts, including tool results, images and, on many models, thinking tokens. Cached prefixes still occupy the window: caching changes what you pay, not whether they count. Example with assumed numbers: 200,000 window, 8,000 reserved for the reply, 2,000 system prompt, 3,000 tools leaves about 187,000 for documents and history. Count with the provider's tool instead of guessing.
+
+**Limit behavior (Anthropic API, per its docs).** If the input alone exceeds the window, the API returns a 400 error. On newer models, input plus max output can exceed the window and generation then stops with a dedicated stop reason. Other providers differ, so test.
+
+**Template for long documents.** Put the material first and the question last:
+
+```
+<documents>
+  <document><source>[file name]</source><document_content>[text]</document_content></document>
+</documents>
+<instructions>[rules, output format, "quote the passage you rely on"]</instructions>
+<question>[your question, restated here at the end]</question>
+```
+
+Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recommends this order for inputs of 20,000 tokens or more and reports that a query at the end can improve quality in its tests. Treat that as a hint to verify on your task.
+
+**Self-test (10 minutes).** Pick a long document and a fact you know. Ask the same question with the fact near the start, middle and end. Run each three times and record hits. This is your own evidence for your own model; our article does not publish a benchmark.
+
+**Failure modes:**
+
+- Silent truncation in chat apps, so rules vanish.
+- Resending huge tool outputs on every turn of an agent.
+- Filling the window because you can, then paying for slow, diluted answers.
+- Memory features adding hidden text.
+
+**When this advice does NOT apply.** For short chats and small files, none of this matters. And if a provider offers server-side summarizing of old turns, check how it works before building your own.
+
 ## Key takeaways
 
 - The context window is the maximum tokens a model can handle at once, input and output together.
@@ -92,7 +123,14 @@ Picture a whiteboard of fixed size. Each turn, you and the app write on it. When
 - Summaries, fresh chats, targeted excerpts and caching are the main tools.
 - Window sizes change often. Check the documentation for your exact model.
 
-Our free checklist below gives you a short routine to run before you paste a big document or continue a long chat.
+Our free [context window checklist](@res:context) below gives you a short routine to run before you paste a big document or continue a long chat. For coding sessions, see [Claude Code](@guide:claude-code), and for prompt structure our [prompt habits](@guide:prompts).
+
+**Sources (checked 2026-12-02)**
+
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Liu et al., Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## FAQ
 

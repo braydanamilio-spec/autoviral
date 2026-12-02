@@ -5,6 +5,8 @@ description: Retrieval-augmented generation explained simply: how RAG works, whe
 date: 2026-11-22
 order: 5
 resource: rag
+value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+verified: 2026-12-02
 related: context, caching, agents
 ---
 
@@ -18,7 +20,7 @@ It is like an open-book exam. The student (the model) is still the one writing t
 
 ## Why not just paste everything into the prompt?
 
-If your material is short, you can, and you should. For a 3-page policy, pasting it is simpler than building anything. The problem appears when the material is large. Every model has a limited [context window](/guides/context-window-explained/), and even when a big collection fits, sending all of it with every question is slow and expensive, and can bury the relevant part. RAG solves this by sending only the **few most relevant pieces** for each question.
+If your material is short, you can, and you should. For a 3-page policy, pasting it is simpler than building anything. The problem appears when the material is large. Every model has a limited [context window](@guide:context), and even when a big collection fits, sending all of it with every question is slow and expensive, and can bury the relevant part. RAG solves this by sending only the **few most relevant pieces** for each question.
 
 ## How RAG works: the pipeline
 
@@ -106,13 +108,56 @@ Frameworks and managed services exist that automate much of this, and several AI
 
 ## When you do not need RAG
 
-- Your material fits comfortably in the prompt, possibly with [prompt caching](/guides/prompt-caching-explained/) to keep repeated reads cheap.
+- Your material fits comfortably in the prompt, possibly with [prompt caching](@guide:caching) to keep repeated reads cheap.
 - The task needs reasoning or writing, not fact lookup.
 - The knowledge is small and stable enough to include in the instructions.
 
 ## RAG and agents
 
-An [AI agent](/guides/ai-agents-explained/) can use retrieval as one of its tools, deciding when to search, what to search for, and whether to search again if the first results are weak. Many modern systems are a blend of both ideas.
+An [AI agent](@guide:agents) can use retrieval as one of its tools, deciding when to search, what to search for, and whether to search again if the first results are weak. Many modern systems are a blend of both ideas.
+
+## Go deeper: make retrieval measurable
+
+This article is the concept guide. For a code-first build, see the [hands-on RAG tutorial](@guide:rag-hands-on-tutorial). This section is about deciding and checking.
+
+**Decision framework**
+
+| Your situation | Try first | Trade-off |
+| --- | --- | --- |
+| Under a few dozen pages, rarely changing | Paste it all, cache it ([prompt caching](@guide:caching)) | Simple, but cost grows with every question |
+| Hundreds of pages, changing weekly | RAG with hybrid search | You own chunking, indexing and evaluation |
+| Answers need a house style, not facts | Better prompts, then fine-tuning | Fine-tuning does not add reliable, citable facts |
+
+**A minimal retrieval check (about 15 lines).** Assumes `pip install sentence-transformers numpy`; the model name is one common small option, so check the [Sentence Transformers docs](https://www.sbert.net/) for current choices.
+
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+chunks = ["...chunk 0 text...", "...chunk 1 text..."]   # your own chunks
+tests = [("How do I reset my password?", 0)]           # (question, index of the right chunk)
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+emb = model.encode(chunks, normalize_embeddings=True)   # unit vectors, so dot product = cosine
+
+hits = 0
+for question, right in tests:
+    q = model.encode([question], normalize_embeddings=True)[0]
+    top3 = np.argsort(-(emb @ q))[:3]
+    hits += right in top3
+print(f"hit rate@3: {hits}/{len(tests)}")
+```
+
+Run it on your 20 questions. If the right chunk is missing from the top 3, fix retrieval before touching the prompt. The number it prints is yours, not a benchmark.
+
+**Failure modes worth knowing**
+
+- **Orphan chunks.** A chunk saying "revenue grew 3%" does not name the company. Anthropic's [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) write-up prepends a short explanation to each chunk; on its own test sets, it reports top-20 retrieval failures falling from 5.7% to 2.9% when combined with keyword search (your results will differ).
+- **Position bias.** Models use information in the middle of long inputs less reliably than at the start or end ([Liu et al.](https://arxiv.org/abs/2307.03172)). Put the best chunks first and keep the count small.
+- **Poisoned documents.** A retrieved page can contain instructions aimed at the model. Treat retrieved text as data and follow [OWASP's prompt-injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): least privilege, labelled untrusted content, human approval for risky actions.
+- **Access leaks.** Filter by the asker's permissions before retrieval, not after generation.
+
+**When this advice does NOT apply.** If your whole corpus fits in one prompt, skip the pipeline. If your questions need reasoning across many documents at once (for example, "summarize every contract"), plain top-k retrieval is a poor fit, so consider agentic search or pre-summarizing. The original idea is in [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); treat it as background, not a recipe.
 
 ## Key takeaways
 
@@ -122,7 +167,15 @@ An [AI agent](/guides/ai-agents-explained/) can use retrieval as one of its tool
 - Quality depends mostly on chunking, retrieval and clear instructions.
 - Test with a fixed question set before trusting it.
 
-Use the free starter checklist below when you plan your first project.
+Use the free starter checklist below (@res:rag) when you plan your first project.
+
+### Sources (checked 2026-12-02)
+
+- [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
+- [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Sentence Transformers documentation](https://www.sbert.net/)
 
 ## FAQ
 

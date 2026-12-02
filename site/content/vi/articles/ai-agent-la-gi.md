@@ -6,6 +6,8 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
+value: A cost-per-step calculation, a bounded tool-loop template, and an OWASP-based risk checklist that turn the definition into a design decision.
+verified: 2026-12-02
 ---
 
 "AI agent" là một trong những thuật ngữ bị dùng bừa nhiều nhất trong công nghệ hiện nay. Nhà cung cấp gán nhãn này cho đủ thứ, từ một chatbot được đặt tên bóng bẩy đến phần mềm có thể duyệt web, sửa tệp và chạy chương trình. Bài viết này gỡ rối bằng một định nghĩa thực tế, bức tranh rõ ràng về cách agent hoạt động, cái nhìn thẳng thắn về giới hạn của chúng và một cách bắt đầu an toàn.
@@ -21,7 +23,7 @@ Các thành phần chính:
 3. **Một vòng lặp** đưa kết quả của công cụ trở lại mô hình để nó chọn bước kế tiếp.
 4. **Mục tiêu và chỉ dẫn** xác định thế nào là thành công và điều gì bị cấm.
 
-Không có gì huyền bí ở đây. Tài liệu hướng dẫn kỹ thuật được đọc rộng rãi của Anthropic về chủ đề này kẻ một ranh giới hữu ích giữa **workflow**, nơi các bước do mã cố định sẵn, và **agent**, nơi mô hình tự điều khiển các bước của mình. Nhiều sản phẩm thực tế thực ra là workflow, và thường đó là lựa chọn tốt hơn.
+Không có gì huyền bí ở đây. Bài [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) của Anthropic kẻ một ranh giới hữu ích giữa **workflow**, nơi các bước do mã cố định sẵn, và **agent**, nơi mô hình tự điều khiển các bước của mình. Nhiều sản phẩm thực tế thực ra là workflow, và thường đó là lựa chọn tốt hơn.
 
 ## Vòng lặp của agent
 
@@ -39,13 +41,13 @@ Một ví dụ cụ thể: bạn nhờ agent, "Tìm ba loại mực in rẻ nh�
 4. Nó gọi công cụ bảng tính để ghi các dòng.
 5. Nó kiểm tra lại công việc và báo cáo kèm nguồn.
 
-Ở mỗi bước, mô hình thấy toàn bộ lịch sử, đó là lý do agent tiêu tốn nhiều [token](/vi/guides/token-la-gi/) và cần [quản lý ngữ cảnh](/vi/guides/cua-so-ngu-canh-la-gi/) cẩn thận.
+Ở mỗi bước, mô hình thấy toàn bộ lịch sử, đó là lý do agent tiêu tốn nhiều [token](@guide:tokens) và cần [quản lý ngữ cảnh](@guide:context) cẩn thận.
 
 ## Công cụ hoạt động thế nào
 
 Công cụ là một hàm mà mô hình có thể yêu cầu gọi. Bạn mô tả nó bằng tên, một mô tả ngắn và các đầu vào nó nhận. Mô hình không tự chạy công cụ. Nó xuất ra một yêu cầu có cấu trúc, phần mềm của bạn chạy công cụ, rồi kết quả được đưa lại cho mô hình dưới dạng văn bản. Thiết kế công cụ tốt chiếm phần lớn chất lượng của agent: tên rõ ràng, mô tả rõ ràng, hành động nhỏ và tập trung, thông báo lỗi hữu ích.
 
-Nhiều công cụ có thể được kết nối qua các chuẩn mở như **Model Context Protocol (MCP)**, định nghĩa một cách chung để ứng dụng AI giao tiếp với công cụ và nguồn dữ liệu bên ngoài. Bạn không cần biết chi tiết vẫn hưởng lợi được từ những công cụ hỗ trợ chuẩn này.
+Nhiều công cụ có thể được kết nối qua các chuẩn mở như **Model Context Protocol (MCP)** (xem [bài về MCP](@guide:mcp) và [đặc tả chính thức](https://modelcontextprotocol.io/specification/latest)), định nghĩa một cách chung để ứng dụng AI giao tiếp với công cụ và nguồn dữ liệu bên ngoài. Bạn không cần biết chi tiết vẫn hưởng lợi được từ những công cụ hỗ trợ chuẩn này.
 
 ## Agent giúp ích ở đâu
 
@@ -65,7 +67,7 @@ Chúng hoạt động tốt nhất khi kết quả có thể được xác minh 
 - **Quá tự tin.** Mô hình có thể tuyên bố thành công mà chưa kiểm chứng đầy đủ.
 - **Mục tiêu mơ hồ.** "Cải thiện marketing của chúng tôi" không phải việc agent hoàn thành được. "Soạn ba tiêu đề dưới 50 ký tự cho thông báo này" thì được.
 - **Hành động rủi ro.** Xóa dữ liệu, gửi tin nhắn hay chi tiền không nên diễn ra khi chưa được duyệt.
-- **Prompt injection.** Nếu agent đọc trang web hoặc email, văn bản ẩn trong đó có thể cố đưa cho nó chỉ dẫn mới. Hãy coi nội dung từ bên ngoài là dữ liệu, không phải mệnh lệnh, và giới hạn những gì agent được phép làm.
+- **Prompt injection.** Nếu agent đọc trang web hoặc email, văn bản ẩn trong đó có thể cố đưa cho nó chỉ dẫn mới. Hãy coi nội dung từ bên ngoài là dữ liệu, không phải mệnh lệnh, và giới hạn những gì agent được phép làm. [OWASP Top 10 cho ứng dụng LLM](https://genai.owasp.org/llm-top-10/) xếp prompt injection và "excessive agency" (agent được trao quá nhiều quyền) vào danh sách rủi ro hàng đầu.
 
 ## Workflow hay agent? Hướng dẫn quyết định đơn giản
 
@@ -74,7 +76,7 @@ Chúng hoạt động tốt nhất khi kết quả có thể được xác minh 
 | Các bước luôn giống nhau | Workflow cố định, có thể mỗi bước một lần gọi mô hình |
 | Các bước phụ thuộc vào những gì tìm thấy dọc đường | Agent |
 | Một câu hỏi, một câu trả lời | Prompt thường, không cần agent |
-| Câu trả lời phải đến từ tài liệu của bạn | [RAG](/vi/guides/rag-cho-nguoi-moi/), có thể là một công cụ của agent |
+| Câu trả lời phải đến từ tài liệu của bạn | [RAG](@guide:rag), có thể là một công cụ của agent |
 | Hành động rủi ro cao | Con người duyệt ở mỗi bước rủi ro |
 
 Hãy bắt đầu với thiết kế đơn giản nhất mà vẫn hiệu quả. Chỉ thêm tính tự chủ khi nó xứng đáng với chi phí.
@@ -96,7 +98,41 @@ Một số hệ thống dùng nhiều agent, ví dụ một agent lập kế ho�
 
 ## Những ví dụ hằng ngày bạn có thể đã dùng
 
-Trợ lý lập trình sửa tệp và chạy kiểm thử, chế độ nghiên cứu trong ứng dụng chat biết duyệt web và tổng hợp báo cáo, và các công cụ tự động hóa gọi mô hình bên trong quy trình đều mang tính agent. Nếu muốn thử trực tiếp một agent lập trình, hãy xem [hướng dẫn Claude Code cho người mới](/vi/guides/claude-code-cho-nguoi-moi/).
+Trợ lý lập trình sửa tệp và chạy kiểm thử, chế độ nghiên cứu trong ứng dụng chat biết duyệt web và tổng hợp báo cáo, và các công cụ tự động hóa gọi mô hình bên trong quy trình đều mang tính agent. Nếu muốn thử trực tiếp một agent lập trình, hãy xem [hướng dẫn Claude Code cho người mới](@guide:claude-code).
+
+## Đi sâu hơn
+
+Bài này giải thích khái niệm. Muốn xem agent làm việc thật, hãy đọc [các ví dụ agent thực tế](@guide:ai-agents-examples); muốn tự động hóa không cần mô hình tự quyết, xem [tự động hóa AI cho người mới](@guide:automation).
+
+**1. Vòng lặp tối thiểu có chặn an toàn (mã giả, không phải API cụ thể).**
+
+```
+MAX_STEPS = 8
+ALLOWED = {"search", "read_file"}          # chỉ công cụ chỉ đọc
+lich_su = [muc_tieu]
+for buoc in range(MAX_STEPS):
+    tra_loi = goi_mo_hinh(lich_su, cong_cu=ALLOWED)   # thay bằng SDK bạn dùng
+    if tra_loi.xong:
+        break
+    if tra_loi.cong_cu not in ALLOWED:
+        lich_su.append("Công cụ không được phép."); continue
+    ket_qua = chay(tra_loi.cong_cu, tra_loi.tham_so)   # kiểm tra đầu vào trước
+    lich_su.append(ket_qua[:4000])          # cắt kết quả quá dài
+else:
+    bao_cao("Hết số bước, chuyển cho con người")
+```
+
+Anthropic cũng khuyên đặt điều kiện dừng như số vòng lặp tối đa. Mẫu "suy luận rồi hành động" bắt nguồn từ bài báo [ReAct (Yao và cộng sự)](https://arxiv.org/abs/2210.03629). Với API thật, hãy xem tài liệu hiện hành của nhà cung cấp.
+
+**2. Tính chi phí với giả định rõ ràng.** Giả sử (chỉ để minh họa) chỉ dẫn hệ thống 2.000 token và mỗi bước thêm khoảng 1.000 token. Vì mô hình đọc lại toàn bộ lịch sử ở mỗi bước, tổng token đầu vào sau 10 bước là 10 x 2.000 + 1.000 x (1 + 2 + ... + 10) = 75.000, so với khoảng 3.000 cho một câu trả lời đơn. Chi phí tăng gần theo bình phương số bước, nên giảm số bước, cắt kết quả công cụ và dùng [prompt caching](@guide:caching) đều có ý nghĩa.
+
+**3. Checklist rủi ro.**
+- Quyền tối thiểu: mỗi công cụ một việc, ghi và xóa tách riêng.
+- Văn bản từ web, email, tệp là dữ liệu không đáng tin, không bao giờ là lệnh.
+- Hành động không hoàn tác cần người duyệt.
+- Log đủ để dựng lại từng bước.
+
+**Khi lời khuyên này không áp dụng.** Nếu việc chỉ có vài bước cố định, đừng dùng agent: workflow đơn giản rẻ và dễ dự đoán hơn. Con số ở trên chỉ là phép tính minh họa, chi phí thực tế phụ thuộc mô hình, bảng giá và caching của bạn.
 
 ## Những điểm cần nhớ
 
@@ -107,6 +143,13 @@ Trợ lý lập trình sửa tệp và chạy kiểm thử, chế độ nghiên 
 - Hãy bắt đầu hẹp, chỉ đọc, có log, giới hạn và con người duyệt.
 
 Hãy dùng checklist thiết kế agent miễn phí bên dưới trước khi bạn xây dựng hoặc đưa vào sử dụng một agent.
+
+**Nguồn (đã kiểm tra 2026-12-02)**
+
+- [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Yao và cộng sự: ReAct](https://arxiv.org/abs/2210.03629)
+- [Đặc tả Model Context Protocol](https://modelcontextprotocol.io/specification/latest)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## Câu hỏi thường gặp
 

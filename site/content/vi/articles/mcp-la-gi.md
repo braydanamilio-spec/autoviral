@@ -5,9 +5,12 @@ description: MCP là chuẩn mở kết nối ứng dụng AI với công cụ v
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
+sources: Anthropic - Introducing the Model Context Protocol (25/11/2024)|https://www.anthropic.com/news/model-context-protocol;;MCP Specification 2025-06-18 - Server features|https://modelcontextprotocol.io/specification/2025-06-18/server;;MCP Specification - Tools (Security Considerations)|https://modelcontextprotocol.io/specification/2025-06-18/server/tools;;MCP - Security Best Practices|https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
+verified: 2026-12-02
+value: A threat-to-mitigation table for MCP servers (local code execution, over-broad scopes, prompt injection) taken from the spec, plus a copy-paste pre-install checklist.
 ---
 
-Nếu bạn theo dõi tin tức AI, chắc bạn đã thấy ba chữ cái **MCP** xuất hiện cạnh những từ như "connector", "tích hợp" và "agent". MCP là viết tắt của **Model Context Protocol**. Đây là một chuẩn mở do Anthropic giới thiệu vào cuối năm 2024, nhằm cho các ứng dụng AI một cách chung để kết nối với công cụ và dữ liệu. Từ đó, nhiều công ty và dự án mã nguồn mở khác đã xây dựng hỗ trợ cho nó.
+Nếu bạn theo dõi tin tức AI, chắc bạn đã thấy ba chữ cái **MCP** xuất hiện cạnh những từ như "connector", "tích hợp" và "agent". MCP là viết tắt của **Model Context Protocol**. Đây là một chuẩn mở do Anthropic [giới thiệu ngày 25/11/2024](https://www.anthropic.com/news/model-context-protocol), nhằm cho các ứng dụng AI một cách chung để kết nối với công cụ và dữ liệu. Từ đó, nhiều công ty và dự án mã nguồn mở khác đã xây dựng hỗ trợ cho nó.
 
 Bài viết này giải thích MCP không dùng biệt ngữ: nó giải quyết vấn đề gì, các thành phần khớp với nhau ra sao, ba khái niệm chính, sự khác nhau giữa server cục bộ và từ xa, cùng những thói quen bảo mật bạn cần có trước khi cắm bất cứ thứ gì vào.
 
@@ -66,7 +69,7 @@ Một vài ví dụ đời thường về việc một trợ lý hỗ trợ MCP 
 - tạo hoặc cập nhật công việc trong công cụ quản lý dự án
 - giúp trợ lý lập trình xem xét một kho mã
 
-MCP là một cách để [AI agent](/vi/guides/ai-agent-la-gi/) có "tay và mắt". Các công cụ như [Claude Code](/vi/guides/claude-code-cho-nguoi-moi/) có thể dùng server MCP để mở rộng khả năng. Nó cũng bổ trợ cho [RAG](/vi/guides/rag-cho-nguoi-moi/): một server có thể là cầu nối để trợ lý lấy dữ liệu liên quan.
+MCP là một cách để [AI agent](@guide:agents) có "tay và mắt". Các công cụ như [Claude Code](@guide:claude-code) có thể dùng server MCP để mở rộng khả năng. Nó cũng bổ trợ cho [RAG](@guide:rag): một server có thể là cầu nối để trợ lý lấy dữ liệu liên quan.
 
 ## Bảo mật: phần không được bỏ qua
 
@@ -105,6 +108,32 @@ Tắt các server bạn không dùng, thỉnh thoảng rà lại danh sách đã
 5. Thử với dữ liệu vô hại và quan sát trợ lý yêu cầu làm gì.
 6. Mở rộng từng bước, chỉ khi bạn cảm thấy thoải mái.
 
+## Đi sâu hơn: mối đe dọa, biện pháp và checklist trước khi cài
+
+**Khung quyết định theo spec.** Đặc tả MCP chia server thành [prompts, resources và tools](https://modelcontextprotocol.io/specification/2025-06-18/server), kèm ai kiểm soát: prompts do người dùng chọn, resources do ứng dụng quản lý, tools do mô hình tự gọi. Tools là phần rủi ro nhất vì chúng hành động. Trang [Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) khuyến nghị luôn có con người có thể từ chối lệnh gọi, và client nên cho bạn xem tham số trước khi gọi.
+
+| Mối đe dọa | Biểu hiện | Biện pháp |
+| --- | --- | --- |
+| Server cục bộ độc hại | lệnh khởi động chạy mã tùy ý với quyền của bạn | xem đúng lệnh trước khi chấp thuận, chạy trong sandbox, quyền tối thiểu ([Security Best Practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)) |
+| Phạm vi quyền quá rộng | token toàn quyền bị lộ thì lộ mọi thứ | bắt đầu với quyền hẹp, nâng dần khi cần (cùng trang) |
+| Prompt injection | chỉ dẫn ẩn trong dữ liệu được đọc | duyệt thủ công; xem mục Prompt Injection và Excessive Agency của [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/) |
+| Dùng lại token sai đối tượng | server chuyển tiếp token không cấp cho nó | spec nói rõ cấm token passthrough |
+
+**Checklist trước khi thêm server** (chép vào ghi chú, điền chỗ trong ngoặc nhọn):
+
+```
+Server: {tên}   Nguồn: {repo/nhà cung cấp}   Ngày: {YYYY-MM-DD}
+[ ] Đã đọc lệnh khởi động chính xác (không chạy thứ tôi chưa đọc)
+[ ] Quyền cấp: chỉ đọc / thư mục {đường dẫn hẹp}
+[ ] Token: tài khoản riêng, quyền hẹp, không dùng tài khoản quản trị
+[ ] Tools nào ghi/xóa/gửi? {liệt kê} -> giữ phê duyệt thủ công
+[ ] Có đọc nội dung không đáng tin (web, email)? Nếu có: bỏ quyền gửi ra ngoài
+```
+
+Tệp cấu hình thường gồm lệnh khởi động, tham số và biến môi trường, nhưng tên tệp và khóa khác nhau theo ứng dụng, nên hãy xem tài liệu hiện hành của ứng dụng bạn dùng. Muốn tự dựng server, xem [hướng dẫn tạo MCP server](@guide:mcp-server-tutorial); về nguyên tắc chung, xem [dùng AI an toàn](@guide:safety) và [ví dụ AI agent thực tế](@guide:ai-agents-examples).
+
+**Khi lời khuyên này KHÔNG áp dụng.** Nếu bạn chỉ dùng connector do chính nhà cung cấp ứng dụng dựng sẵn và quản lý, phần đọc lệnh khởi động ít quan trọng hơn, nhưng quyền tối thiểu và phê duyệt vẫn đúng. Các trang spec trên là bản 2025-06-18; hãy xem phiên bản mới nhất khi triển khai thật.
+
 ## Key takeaways
 
 - MCP là chuẩn mở, do Anthropic giới thiệu vào cuối năm 2024, để kết nối ứng dụng AI (client) với công cụ và dữ liệu (server).
@@ -112,6 +141,14 @@ Tắt các server bạn không dùng, thỉnh thoảng rà lại danh sách đã
 - Server có thể cung cấp tools (hành động), resources (dữ liệu) và prompts (mẫu).
 - Server cục bộ chạy trên máy bạn; server từ xa chạy trực tuyến. Không loại nào mặc nhiên an toàn.
 - Dùng quyền tối thiểu, chỉ tin server đáng tin, cảnh giác prompt injection và giữ bước phê duyệt.
+
+## Nguồn (đã kiểm tra 2026-12-02)
+
+- [Anthropic - Introducing the Model Context Protocol (25/11/2024)](https://www.anthropic.com/news/model-context-protocol)
+- [MCP Specification 2025-06-18 - Server features](https://modelcontextprotocol.io/specification/2025-06-18/server)
+- [MCP Specification - Tools (Security Considerations)](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+- [MCP - Security Best Practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## Câu hỏi thường gặp
 

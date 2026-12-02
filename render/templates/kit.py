@@ -207,20 +207,22 @@ def install(R):
         box(d, x0 + 20, cy, bx1, cy + th + 40, C["white"], 1, fill=P(), r=16, name="tk:text")
         text_c(d, text, cy + 18, tf, C["white"], 1, glow=False, cx=tcx, name="tk:tt", parent="tk:text")
         ay = cy + th + 40 + 12; arrow(d, tcx, ay, tcx, ay + 36, C["yellow"], ease((t - .3) * 3)); text_c(d, V.get("tool", "TOKENIZER"), ay + 8, font(18, True, True), C["yellow"], ease((t - .3) * 3), glow=False, x=tcx + 24, name="tk:tool")
-        f = font(32 if land else 34, True, True); idf = font(18, False, True); ws = [tw(d, p, f)[0] + 36 for p in pieces]; gap = 14; rows = [[]]; rw = 0
-        for i, wd_ in enumerate(ws):
-            if rows[-1] and rw + gap + wd_ > w - 50: rows.append([]); rw = 0
-            rows[-1].append(i); rw += wd_ + (gap if len(rows[-1]) > 1 else 0)
+        for s_ in (1.0, .88, .78, .68):   # shrink the chip rows until text card + chips + count badge fit the area
+            f = font(int((32 if land else 34) * s_), True, True); idf = font(max(12, int(18 * s_)), False, True); ws = [tw(d, p, f)[0] + int(36 * s_) for p in pieces]; gap = 14; rows = [[]]; rw = 0
+            for i, wd_ in enumerate(ws):
+                if rows[-1] and rw + gap + wd_ > w - 50: rows.append([]); rw = 0
+                rows[-1].append(i); rw += wd_ + (gap if len(rows[-1]) > 1 else 0)
+            chh = int((58 if land else 66) * s_); pitch = chh + int((10 + 22 + (12 if land else 22)) * s_)
+            if (ay + 36 + 16 - y0) + len(rows) * pitch + (0 if land else int(80 * s_)) <= h: break
         y = ay + 36 + 16; cols_ = [C["cyan"], C["yellow"], C["green"], C["orange"], C["cyan"], C["yellow"]]; shown = int(len(pieces) * ease(t * .9) + .999) if V.get("animate", True) else len(pieces)
-        chh = 58 if land else 66; pitch = chh + 10 + 22 + (12 if land else 22)
         for r in rows:
             tot = sum(ws[i] for i in r) + gap * (len(r) - 1); x = cx - tot / 2
             for i in r:
                 a = 1 if i < shown else 0; c = cols_[i % 6]
                 if a:
                     box(d, x, y, x + ws[i], y + chh, c, a, fill=c, r=14, name=f"tk:c{i}")
-                    text_c(d, pieces[i], y + (chh - 34) / 2 - 2, f, C["white"], a, glow=False, x=x + 18, name=f"tk:w{i}", parent=f"tk:c{i}")
-                    text_c(d, R.tokid(pieces[i]), y + chh + 10, idf, c, a * .9, glow=False, cx=x + ws[i] / 2, name=f"tk:id{i}")
+                    text_c(d, pieces[i], y + (chh - f.size) / 2 - 2, f, C["white"], a, glow=False, x=x + int(18 * s_), name=f"tk:w{i}", parent=f"tk:c{i}")
+                    text_c(d, R.tokid(pieces[i]), y + chh + 8, idf, c, a * .9, glow=False, cx=x + ws[i] / 2, name=f"tk:id{i}")
                 x += ws[i] + gap
             y += pitch
         if V.get("count", True):
@@ -243,12 +245,13 @@ def install(R):
             a2 = ix + iw + 14; arrow(d, a2, cy, a2 + 52, cy, C["yellow"], ease((t - .8) * 3)); gx = x1 - gw - 10; gy = cy - gh / 2
             lab = R.clip(d, V.get("label", f"{n} bits = {n // 8} bytes"), font(26, True, True), x1 - x0 - 20); text_c(d, lab, gy + gh + 22, font(26, True, True), C["green"], ease((t - 1.4) * 3), cx=min(max(gx + gw / 2, x0 + tw(d, lab, font(26, True, True))[0] / 2 + 4), x1 - tw(d, lab, font(26, True, True))[0] / 2 - 4), name="bt:label")
         else:
+            kk = min(1.0, max(.6, (h - 10) / 600)); f = font(int(44 * kk), True, True); tw_, th_ = tw(d, tok, f); idf = font(int(70 * kk), True, True)   # scale the vertical stack to the available height
             cx = (x0 + x1) / 2; yy = y0 + 8
             box(d, cx - tw_ / 2 - 30, yy, cx + tw_ / 2 + 30, yy + th_ + 40, C["cyan"], 1, fill=C["cyan"], r=16, name="bt:tok"); text_c(d, tok, yy + 18, f, C["white"], 1, glow=False, cx=cx, name="bt:tt", parent="bt:tok")
-            yy += th_ + 40 + 14; arrow(d, cx, yy, cx, yy + 42, C["yellow"], ease((t - .3) * 3)); yy += 56
+            yy += th_ + 40 + 14; arrow(d, cx, yy, cx, yy + int(42 * kk), C["yellow"], ease((t - .3) * 3)); yy += int(56 * kk)
             text_c(d, idt, yy, idf, C["yellow"], ease((t - .4) * 3), cx=cx, name="bt:id"); yy += tw(d, idt, idf)[1] + 40
-            arrow(d, cx, yy, cx, yy + 42, C["yellow"], ease((t - .8) * 3)); yy += 56
-            per = 8; cs = min(56, (w - 60 - (per - 1) * gap) / per); rows_ = math.ceil(n / per); gw = per * cs + (per - 1) * gap; gh = rows_ * cs + (rows_ - 1) * gap; gx = cx - gw / 2; gy = yy
+            arrow(d, cx, yy, cx, yy + int(42 * kk), C["yellow"], ease((t - .8) * 3)); yy += int(56 * kk)
+            per = 8; cs = min(int(56 * kk), (w - 60 - (per - 1) * gap) / per); rows_ = math.ceil(n / per); gw = per * cs + (per - 1) * gap; gh = rows_ * cs + (rows_ - 1) * gap; gx = cx - gw / 2; gy = yy
             lab = R.clip(d, V.get("label", f"{n} bits = {n // 8} bytes"), font(30, True, True), w - 20); text_c(d, lab, gy + gh + 16, font(30, True, True), C["green"], ease((t - 1.4) * 3), cx=cx, name="bt:label")
         for i, ch in enumerate(bs):
             r_, c_ = divmod(i, per); x = gx + c_ * (cs + gap); y = gy + r_ * (cs + gap); on = ch == "1"; k = 1 if i < int(n * ease((t - .9) * 1.1)) else 0

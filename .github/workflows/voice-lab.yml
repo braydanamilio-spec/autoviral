@@ -1,0 +1,96 @@
+name: voice-lab
+# Blind TTS shootout (docs/VOICE-LAB.md). Free tools only, no secrets, no ElevenLabs calls (reference clips are cached in render/voice_lab/ref).
+# Artifacts: `voice-lab` (blind <lang>_A.mp3 ...) and `voice-lab-key` (answers.json, scores, karaoke test, licences).
+on:
+  workflow_dispatch:
+    inputs:
+      tempo: { description: 'atempo applied to every candidate', default: '1.22' }
+permissions: { contents: read }
+env:
+  LAB_TEMPO: ${{ inputs.tempo }}
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+defaults:
+  run: { working-directory: render/voice_lab }
+jobs:
+  light:   # edge-tts + Piper + Kokoro (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\nrender/voice_lab/piper_models", key: voicelab-light-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - run: pip install -q edge-tts piper-tts soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9.2"
+      - run: python lab.py synth edge
+        continue-on-error: true
+      - run: python lab.py synth piper
+        continue-on-error: true
+      - run: python lab.py synth kokoro
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: raw-light, path: render/voice_lab/raw, retention-days: 3 }
+
+  vieneu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-vieneu-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - run: pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
+        continue-on-error: true
+      - run: python lab.py synth vieneu
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: raw-vieneu, path: render/voice_lab/raw, retention-days: 3, if-no-files-found: ignore }
+
+  vixtts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-vixtts-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - run: pip install -q edge-tts soundfile numpy && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q coqui-tts
+        continue-on-error: true
+      - run: LAB_ONLY=vi/edge_namminh python lab.py synth edge && python lab.py synth vixtts
+        continue-on-error: true
+      - run: rm -rf raw/vi/edge_namminh   # only the viXTTS result goes into the artifact
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: raw-vixtts, path: render/voice_lab/raw, retention-days: 3, if-no-files-found: ignore }
+
+  merge:
+    needs: [light, vieneu, vixtts]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\n~/.cache/torch", key: voicelab-merge-v1 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'raw-*', path: render/voice_lab/raw, merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fontconfig
+      - run: pip install -q faster-whisper numpy soundfile && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: python lab.py merge
+      - run: python lab.py meta
+        continue-on-error: true
+      - run: pip install -q ctc-forced-aligner
+        continue-on-error: true
+      - run: python lab.py karaoke
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab, path: render/voice_lab/out/blind, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-key, path: render/voice_lab/out/key, retention-days: 14 }

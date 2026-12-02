@@ -1,18 +1,20 @@
 ---
 id: context
 title: Cửa sổ ngữ cảnh là gì? Bộ nhớ làm việc của AI
-description: Context window là gì, điều gì lấp đầy nó, vì sao chat dài kém dần và cách quản lý khi dùng ChatGPT, Claude hay Gemini.
+description: Context window là gì, điều gì lấp đầy nó, vì sao chat dài kém dần và cách quản lý khi dùng ChatGPT, Claude hay Gemini, kèm ví dụ tính ngân sách.
 date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
+value: A concrete context-budget calculation, a pre-paste checklist and a list of API overflow behaviours, each tied to primary documentation.
+verified: 2026-12-02
 ---
 
 Bạn dán một tài liệu dài vào trợ lý AI, hỏi năm câu, và đến khoảng câu thứ sáu thì câu trả lời bắt đầu lạc đề. Hoặc ứng dụng báo rằng cuộc trò chuyện đã quá dài. Nguyên nhân hầu như luôn giống nhau: **cửa sổ ngữ cảnh** (context window). Hiểu nó giúp biến một giới hạn khó chịu thành thứ bạn có thể chủ động quản lý.
 
 ## Cửa sổ ngữ cảnh là gì?
 
-Cửa sổ ngữ cảnh là lượng văn bản tối đa, đo bằng [token](/vi/guides/token-la-gi/), mà một mô hình có thể xem xét tại một thời điểm. Hãy hình dung nó như **bộ nhớ làm việc** của mô hình, hay một chiếc bàn có kích thước cố định. Mọi thứ mô hình cần cho câu trả lời hiện tại phải nằm vừa trên bàn. Thứ gì không vừa thì đơn giản là vô hình với nó.
+Cửa sổ ngữ cảnh là lượng văn bản tối đa, đo bằng [token](@guide:tokens), mà một mô hình có thể xem xét tại một thời điểm. Hãy hình dung nó như **bộ nhớ làm việc** của mô hình, hay một chiếc bàn có kích thước cố định. Mọi thứ mô hình cần cho câu trả lời hiện tại phải nằm vừa trên bàn. [Tài liệu của Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) cũng mô tả cửa sổ ngữ cảnh gồm cả câu trả lời mà mô hình sinh ra. Thứ gì không vừa thì đơn giản là vô hình với nó.
 
 Mô hình ngôn ngữ không nhớ bạn giữa các cuộc trò chuyện như con người. Mỗi lần trả lời, nó nhận lại phần văn bản liên quan làm đầu vào, và cửa sổ ngữ cảnh là giới hạn kích thước cho phần đầu vào đó cộng với câu trả lời sắp được viết.
 
@@ -30,7 +32,7 @@ Vì vậy, một cuộc chat có thể ổn trong mười lượt rồi bỗng c
 
 ## Cửa sổ ngữ cảnh lớn đến mức nào?
 
-Kích thước đã tăng rất nhiều qua các năm, từ vài nghìn token lên hàng trăm nghìn và, với một số mô hình và gói dịch vụ, khoảng một triệu hoặc hơn. Kích thước khác nhau theo mô hình và theo gói sản phẩm, lại thay đổi thường xuyên, nên hãy xem tài liệu của đúng mô hình bạn dùng thay vì tin vào một con số đọc được ở đâu đó. Để hình dung, 100.000 token xấp xỉ 75.000 từ tiếng Anh, tương đương một chương sách dài hoặc vài báo cáo dài.
+Kích thước đã tăng rất nhiều qua các năm, từ vài nghìn token lên hàng trăm nghìn và, với một số mô hình và gói dịch vụ, khoảng một triệu hoặc hơn. Kích thước khác nhau theo mô hình và theo gói sản phẩm, lại thay đổi thường xuyên, nên hãy xem tài liệu của đúng mô hình bạn dùng thay vì tin vào một con số đọc được ở đâu đó. Ví dụ, [tài liệu Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-sizes-by-model) hiện liệt kê một số mô hình có cửa sổ 1 triệu token trong khi các mô hình khác là 200 nghìn. Để hình dung, theo [quy tắc của OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) 100 token xấp xỉ 75 từ tiếng Anh, nên 100.000 token khoảng 75.000 từ, tương đương một chương sách dài hoặc vài báo cáo dài.
 
 Cửa sổ lớn rất hữu ích, nhưng nó không phải phép màu.
 
@@ -46,7 +48,7 @@ Cách thứ hai giải thích một lời phàn nàn quen thuộc: "Nó quên đ
 
 ## Vì sao cuộc trò chuyện dài kém đi ngay cả trước khi chạm giới hạn
 
-Các nhà nghiên cứu đã quan sát thấy mô hình có thể dùng thông tin kém tin cậy hơn khi nó nằm lẫn ở giữa những đầu vào rất dài, một hiện tượng thường gọi là "lost in the middle". Kể cả không có hiệu ứng này, một cuộc chat dài chứa đầy văn bản cũ, liên quan lơ lửng, cạnh tranh sự chú ý với câu hỏi hiện tại của bạn. Ngữ cảnh khổng lồ cũng có thể chậm hơn và đắt hơn, vì mỗi lượt phải xử lý nhiều token hơn.
+Nghiên cứu ["Lost in the Middle" (Liu và cộng sự)](https://arxiv.org/abs/2307.03172) cho thấy mô hình trả lời tốt nhất khi thông tin liên quan nằm ở đầu hoặc cuối đầu vào dài, và kém đi rõ rệt khi nó nằm ở giữa. Tài liệu Anthropic gọi hiện tượng độ chính xác giảm khi ngữ cảnh dài là "context rot" và khuyên chọn lọc nội dung đưa vào, xem thêm [bài về context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Kể cả không có hiệu ứng này, một cuộc chat dài chứa đầy văn bản cũ, liên quan lơ lửng, cạnh tranh sự chú ý với câu hỏi hiện tại của bạn. Ngữ cảnh khổng lồ cũng có thể chậm hơn và đắt hơn, vì mỗi lượt phải xử lý nhiều token hơn.
 
 Vậy nên cửa sổ lớn không có nghĩa là bạn nên lấp đầy nó. Hãy coi nó như một ngân sách.
 
@@ -62,15 +64,15 @@ Việc mới, chat mới. Bạn không mất gì quan trọng, còn mô hình b�
 
 ### Tóm tắt thay vì mang theo mọi thứ
 
-Hãy nhờ mô hình: "Tóm tắt các quyết định, câu hỏi còn mở và ràng buộc của chúng ta trong dưới 200 từ." Sau đó mở chat mới với bản tóm tắt này. Đây là cách nén ngữ cảnh thủ công, và dùng được ở mọi ứng dụng.
+Hãy nhờ mô hình: "Tóm tắt các quyết định, câu hỏi còn mở và ràng buộc của chúng ta trong dưới 200 từ." Sau đó mở chat mới với bản tóm tắt này. Đây là cách nén ngữ cảnh thủ công, và dùng được ở mọi ứng dụng. Với nhà phát triển, Anthropic cung cấp [compaction phía máy chủ](https://platform.claude.com/docs/en/build-with-claude/compaction) (bản beta theo tài liệu hiện hành) để tự tóm tắt phần cũ.
 
 ### Gửi đúng phần liên quan, không gửi cả tệp
 
-Nếu chỉ chương 3 quan trọng, hãy dán chương 3. Với mã nguồn, hãy chia sẻ hàm cần sửa cùng các phần phụ thuộc trực tiếp thay vì cả kho mã. Với tập tài liệu rất lớn, hãy cân nhắc [truy xuất (RAG)](/vi/guides/rag-cho-nguoi-moi/), kỹ thuật tự động tìm ra các đoạn liên quan.
+Nếu chỉ chương 3 quan trọng, hãy dán chương 3. Với mã nguồn, hãy chia sẻ hàm cần sửa cùng các phần phụ thuộc trực tiếp thay vì cả kho mã. Với tập tài liệu rất lớn, hãy cân nhắc [truy xuất (RAG)](@guide:rag), kỹ thuật tự động tìm ra các đoạn liên quan.
 
 ### Tái sử dụng ngữ cảnh lặp lại với chi phí thấp
 
-Nếu yêu cầu nào bạn cũng gửi cùng một chỉ dẫn dài hoặc tài liệu tham khảo, [prompt caching](/vi/guides/prompt-caching-la-gi/) có thể giảm chi phí và độ trễ của phần lặp lại ở các nhà cung cấp có hỗ trợ.
+Nếu yêu cầu nào bạn cũng gửi cùng một chỉ dẫn dài hoặc tài liệu tham khảo, [prompt caching](@guide:caching) có thể giảm chi phí và độ trễ của phần lặp lại ở các nhà cung cấp có hỗ trợ.
 
 ### Nhớ dành chỗ cho phần đầu ra
 
@@ -84,6 +86,31 @@ Nhiều trợ lý hiện có tính năng "memory" lưu thông tin về bạn qua
 
 Hãy tưởng tượng một tấm bảng trắng có kích thước cố định. Mỗi lượt, bạn và ứng dụng cùng viết lên đó. Khi bảng đầy, ai đó phải xóa bớt hoặc chuyển sang bảng mới. Mô hình chỉ suy luận được về những gì đang có trên bảng lúc này. Việc của bạn là giữ bảng gọn gàng: viết điều quan trọng, xóa điều không cần, và đặt các dữ kiện chính ở chỗ dễ tìm.
 
+## Đi sâu hơn
+
+### Tính ngân sách cửa sổ (số liệu minh họa)
+
+Giả sử một mô hình có cửa sổ 200.000 token (giả định để tính). Chỉ dẫn hệ thống và định nghĩa công cụ chiếm 5.000, tài liệu bạn dán 60.000, hai mươi lượt chat trước mỗi lượt khoảng 1.500 nên 30.000, và bạn chừa 8.000 cho câu trả lời. Tổng 103.000, còn trống 97.000. Nếu mỗi lượt thêm khoảng 1.500 token thì còn khoảng 60 lượt, nhưng chất lượng có thể giảm sớm hơn nhiều. Hãy tự đếm bằng [bộ đếm token](@guide:tokens) cho đúng mô hình của bạn.
+
+### Checklist trước khi dán tài liệu lớn
+
+1. Tôi cần cả tài liệu hay chỉ vài phần? Nếu vài phần, chỉ dán phần đó hoặc dùng [RAG](@guide:rag).
+2. Câu hỏi và quy tắc quan trọng đã đặt ở đầu hoặc cuối, không chìm giữa?
+3. Đã chừa chỗ cho câu trả lời dài chưa?
+4. Chat này còn đúng chủ đề không, hay nên mở chat mới kèm bản tóm tắt?
+5. Phần lặp lại có thể [cache](@guide:caching) không?
+
+### Hành vi khi tràn (theo tài liệu Anthropic, hãy kiểm tra bản mới nhất)
+
+- Nếu riêng đầu vào đã vượt cửa sổ, API trả lỗi 400 "prompt is too long".
+- Với các mô hình Claude 4.5 trở lên, nếu đầu vào cộng `max_tokens` vượt cửa sổ, yêu cầu vẫn được nhận và việc sinh dừng với `stop_reason` là `model_context_window_exceeded`.
+- Phần prefix đã cache vẫn chiếm chỗ trong cửa sổ; caching chỉ đổi cách tính tiền.
+- Trong agent, kết quả công cụ cũ tích tụ rất nhanh; [context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) cho phép xóa bớt chúng.
+
+### Khi lời khuyên này KHÔNG áp dụng
+
+Với tài liệu ngắn hoặc chat một lượt, bạn không cần lo về cửa sổ; tối ưu sớm chỉ tốn công. Nếu nhiệm vụ thật sự cần đọc toàn bộ văn bản (ví dụ đối chiếu hợp đồng từ đầu đến cuối), việc cắt bớt sẽ làm mất ý. Khi đó hãy chọn mô hình có cửa sổ lớn và kiểm tra kết quả. Cách viết chỉ dẫn gọn nằm trong [bài về prompt](@guide:prompts).
+
 ## Điểm cần nhớ
 
 - Cửa sổ ngữ cảnh là số token tối đa mô hình xử lý cùng lúc, gồm cả đầu vào và đầu ra.
@@ -93,6 +120,14 @@ Hãy tưởng tượng một tấm bảng trắng có kích thước cố địn
 - Kích thước cửa sổ thay đổi thường xuyên. Hãy xem tài liệu của đúng mô hình bạn dùng.
 
 Checklist miễn phí bên dưới cho bạn một quy trình ngắn để chạy trước khi dán một tài liệu lớn hoặc tiếp tục một cuộc chat dài.
+
+## Nguồn (đã kiểm tra 2026-12-02)
+
+- Anthropic: [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- Anthropic: [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) và [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
+- Liu và cộng sự: [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
+- OpenAI Help Center: [What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
+- Anthropic Engineering: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
 ## Câu hỏi thường gặp
 

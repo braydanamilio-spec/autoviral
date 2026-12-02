@@ -6,7 +6,11 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
+value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+verified: 2026-12-02
 ---
+
+This is the everyday-user guide: seven habits and a template. If you build products or want the technique catalogue (chain of thought, evaluation, structured outputs), read our [prompt engineering guide](@guide:prompt-engineering-guide) next.
 
 A prompt is the text you give an AI model to tell it what you want. Good prompts are not magic spells or secret phrases. They are **clear instructions with enough context**, the same things you would give a capable new colleague who knows nothing about your situation. This guide gives you seven habits that improve results with any major assistant, a template you can reuse, and a simple way to repair a disappointing answer.
 
@@ -31,7 +35,7 @@ The model does not know your company, your files, your constraints or what you t
 - constraints such as budget, deadline, tools or word limits
 - what you have already tried
 
-Do not paste everything, though. Extra text costs [tokens](/guides/what-are-tokens/) and can distract. Include what a smart outsider would need.
+Do not paste everything, though. Extra text costs [tokens](@guide:tokens) and can distract. Include what a smart outsider would need.
 
 ## Habit 3: Say exactly what the output should look like
 
@@ -43,7 +47,7 @@ Better: "Give me 8 newsletter topic ideas for beginner photographers. Output a t
 
 ## Habit 4: Show an example
 
-One or two examples of the style or structure you want often beat paragraphs of description. This is called **few-shot prompting**.
+One or two examples of the style or structure you want often beat paragraphs of description. This is called **few-shot prompting**. Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) calls examples one of the most reliable ways to steer format, tone and structure, and suggests several varied ones, while OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) recommends a few diverse input and output pairs.
 
 ```
 Rewrite product names in this style:
@@ -80,7 +84,7 @@ Your first prompt is a draft. Read the answer, find the gap, and reply with a ta
 - "Keep sections 1 and 3, rewrite section 2 for beginners."
 - "You assumed a US audience. The readers are in Brazil."
 
-Specific feedback beats "try again". If a conversation gets long and messy, start a new chat with a short summary of what you learned. See our [context window guide](/guides/context-window-explained/) for why this helps.
+Specific feedback beats "try again". If a conversation gets long and messy, start a new chat with a short summary of what you learned. See our [context window guide](@guide:context) for why this helps.
 
 ## A reusable prompt template
 
@@ -116,6 +120,44 @@ Phrases such as "take a deep breath" or "you are the world's best expert" are mo
 
 Do not paste passwords, private customer data or confidential documents into a tool unless you understand and accept its data policy. Check the settings of the app you use about whether conversations may be used to improve models.
 
+## Go deeper
+
+**Decision framework: which habit first?**
+
+| Your problem | Try first | Trade-off |
+| --- | --- | --- |
+| Output is generic | Habits 1 and 2 (audience, context) | Longer prompt, more tokens |
+| Format keeps drifting | Habit 3, then 4 (example) | The model may copy accidental details of your example |
+| Reasoning or multi-part task goes wrong | Habit 5 (steps) | More turns, more cost |
+| Facts are wrong | Paste the source text, allow "unknown" | You must supply and check the source |
+| Need the same result daily | Save a template and test it | Upkeep when the model changes |
+
+**Template for pasted material.** Fence untrusted text so the model can tell data from instructions. Both OpenAI and Anthropic guides suggest delimiters or XML-style tags for this:
+
+```
+<instructions>
+Summarize the text in <source> in 5 bullets for [audience].
+Use only facts in <source>. If something is missing, write "not stated".
+</instructions>
+<source>
+[paste text here]
+</source>
+```
+
+This helps but does not make you safe. If the pasted text comes from a web page or email, it can contain its own instructions; see OWASP's [prompt injection entry](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) before giving a model any tools.
+
+**Five-case test routine (15 minutes).** Before relying on a prompt, run it on five real inputs: two typical, one very short, one messy, one that should be refused or answered "unknown". Write down what you expected first, then compare. OpenAI's guide also advises pinning a model version and building evals for production prompts.
+
+**Failure modes:**
+
+- Contradicting yourself ("be brief" and "cover everything").
+- Pasting the same rule three times in different words.
+- Examples that are all the same, so the model overfits.
+- Trusting a prompt that worked once. Vary the input.
+- Treating a viral prompt as proven. We did not benchmark the seven habits ourselves; they come from vendor guidance and practice.
+
+**When this advice does NOT apply.** For one-off casual questions, a plain sentence is fine. For automated pipelines, add structured output and evaluation, which our [engineering guide](@guide:prompt-engineering-guide) covers. Reasoning models may need less step-by-step coaching, so check your vendor's current guide.
+
 ## Key takeaways
 
 - Specific beats clever: goal, audience, context, format and quality bar.
@@ -124,7 +166,13 @@ Do not paste passwords, private customer data or confidential documents into a t
 - Ask the model to flag uncertainty, and verify important facts.
 - Save the prompts that work as templates.
 
-Download the free prompt template and diagnosis cheat-sheet below to keep these habits handy.
+Download the free [prompt template and diagnosis cheat-sheet](@res:prompts) below to keep these habits handy. Related reading: [system prompts](@guide:system-prompts) and [hallucinations](@guide:hallucination).
+
+**Sources (checked 2026-12-02)**
+
+- [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## FAQ
 

@@ -1,11 +1,14 @@
 ---
 id: hallucination
 title: AI bịa thông tin (hallucination) là gì? Cách phòng tránh
-description: Hallucination là gì, vì sao AI bịa thông tin, rủi ro cao ở đâu và thói quen giúp bạn phát hiện, giảm thông tin bịa.
+description: Hallucination là gì, vì sao AI bịa thông tin, rủi ro cao ở đâu và thói quen giúp bạn phát hiện, giảm thông tin bịa khi dùng AI hằng ngày.
 date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
+sources: OpenAI - Why language models hallucinate|https://openai.com/index/why-language-models-hallucinate/;;Ji et al. - Survey of Hallucination in Natural Language Generation|https://arxiv.org/abs/2202.03629;;Anthropic - Reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;NIST - AI Risk Management Framework (có Generative AI Profile)|https://www.nist.gov/itl/ai-risk-management-framework
+verified: 2026-12-02
+value: A risk-tiered verification table, a copy-paste quote-first prompt that makes unsupported claims retractable, and a list of failure modes where checking the AI with the AI does not work.
 ---
 
 Bạn nhờ một trợ lý AI cung cấp nguồn tham khảo và nhận được một trích dẫn rất gọn gàng, có tác giả, tạp chí và năm xuất bản. Bạn đi tìm thì bài báo đó không hề tồn tại. Đây chính là **hallucination** (ảo giác, hay còn gọi là AI bịa thông tin): đầu ra nghe trôi chảy và tự tin nhưng sai, không có căn cứ hoặc bị bịa ra. Đây là một trong những giới hạn quan trọng nhất bạn cần hiểu nếu dùng AI cho những việc có ý nghĩa.
@@ -28,7 +31,7 @@ Lưu ý rằng hallucination không phải là nói dối theo nghĩa của con 
 
 Ở mức khái niệm, mô hình ngôn ngữ được huấn luyện để dự đoán đoạn văn nào có khả năng xuất hiện tiếp theo. Qua một lượng văn bản khổng lồ, nó học được quy luật ngôn ngữ và nhiều kiến thức chung. Nhưng nhiệm vụ cốt lõi của nó là tạo ra văn bản **hợp lý**, chứ không phải kiểm tra văn bản **đúng**.
 
-Từ đó có một số hệ quả:
+Một phân tích của [OpenAI](https://openai.com/index/why-language-models-hallucinate/) cho rằng cách huấn luyện và đánh giá hiện nay thường thưởng cho việc đoán hơn là thừa nhận không chắc, và [khảo sát của Ji và cộng sự](https://arxiv.org/abs/2202.03629) tổng hợp nguyên nhân cùng cách đo hallucination. Từ đó có một số hệ quả:
 
 - **Trôi chảy không phải là bằng chứng.** Một câu mượt mà vẫn có thể sai. Mô hình dùng cùng giọng tự tin cho điều nó nắm chắc lẫn điều nó chỉ nhớ mang máng.
 - **Chỗ trống bị lấp đầy.** Khi thiếu thông tin, mô hình vẫn có thể tạo ra thứ khớp với hình dạng của một câu trả lời, ví dụ một trích dẫn trông giống trích dẫn thật.
@@ -86,7 +89,7 @@ Trích nguyên câu bạn đã dùng.
 </document>
 ```
 
-Khi nguồn quá lớn để dán, kỹ thuật **retrieval-augmented generation** sẽ tự động lấy các đoạn liên quan. Bài [RAG cho người mới](/vi/guides/rag-cho-nguoi-moi/) giải thích chi tiết.
+Khi nguồn quá lớn để dán, kỹ thuật **retrieval-augmented generation** sẽ tự động lấy các đoạn liên quan. Bài [RAG cho người mới](@guide:rag) giải thích chi tiết.
 
 ### Cho phép mô hình nói "tôi không biết"
 
@@ -100,7 +103,7 @@ Cách này không khiến mô hình hoàn toàn chuẩn xác về độ tự tin
 
 ### Thu hẹp nhiệm vụ
 
-Prompt mơ hồ dễ sinh ra nội dung độn. Yêu cầu rõ ràng, cụ thể sẽ giúp ích, như trong bài [viết prompt tốt hơn](/vi/guides/viet-prompt-tot-hon/). Hãy chia việc dài thành các bước và kiểm tra từng bước.
+Prompt mơ hồ dễ sinh ra nội dung độn. Yêu cầu rõ ràng, cụ thể sẽ giúp ích, như trong bài [viết prompt tốt hơn](@guide:prompts). Hãy chia việc dài thành các bước và kiểm tra từng bước.
 
 ### Dùng công cụ biết tra cứu
 
@@ -118,6 +121,42 @@ Một buổi lên ý tưởng thông thường cần ít kiểm tra. Nội dung 
 4. Thay phần không xác minh được bằng cách diễn đạt dè dặt, hoặc xóa đi.
 5. Ghi lại những nguồn bạn đã dùng.
 
+## Đi sâu hơn: kiểm chứng theo mức rủi ro và prompt trích dẫn trước
+
+**Khung quyết định.** Đừng kiểm chứng mọi thứ như nhau, vì sẽ tốn thời gian mà vẫn sót. Hãy phân tầng:
+
+| Mức rủi ro | Ví dụ | Mức kiểm chứng tối thiểu |
+| --- | --- | --- |
+| Thấp | ý tưởng, viết lại văn bản của bạn | đọc lướt, sửa giọng văn |
+| Vừa | email gửi khách, số liệu trong báo cáo nội bộ | mở nguồn, đối chiếu từng con số |
+| Cao | y tế, pháp lý, tài chính, nội dung xuất bản | nguồn gốc + người có chuyên môn duyệt |
+
+Đánh đổi: kiểm chứng càng kỹ càng chậm. Khung quản lý rủi ro của [NIST](https://www.nist.gov/itl/ai-risk-management-framework) cũng chọn cách xử lý theo mức độ rủi ro thay vì một quy tắc cho tất cả.
+
+**Prompt "trích dẫn trước".** Tài liệu của [Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) khuyên với tài liệu dài, hãy yêu cầu mô hình trích nguyên văn trước rồi mới phân tích, và rút lại khẳng định nào không tìm được trích dẫn hỗ trợ. Mẫu để dán (thay phần trong ngoặc nhọn):
+
+```
+Dựa CHỈ vào <document> bên dưới.
+Bước 1: trích nguyên văn các câu liên quan tới {câu hỏi của bạn}, đánh số.
+Nếu không có, ghi "Không tìm thấy trích dẫn phù hợp."
+Bước 2: trả lời, mỗi ý ghi số trích dẫn hỗ trợ. Ý nào không có trích dẫn thì bỏ.
+<document>{dán văn bản}</document>
+```
+
+Cách kiểm tra: dò vài câu trích bằng chức năng tìm kiếm trong tài liệu gốc. Câu nào không có trong bản gốc là dấu hiệu mô hình vẫn bịa. Trích dẫn cũng tốn thêm [token](@guide:tokens) và cần văn bản vừa trong [cửa sổ ngữ cảnh](@guide:context).
+
+**Những cách thất bại thường gặp:**
+
+- Dùng chính AI đó để "kiểm tra lại" mà không có nguồn ngoài: nó có thể bênh câu sai.
+- Chỉ kiểm câu đầu, bỏ qua các con số ở giữa.
+- Tin link vì định dạng đẹp mà không mở.
+- Nhờ AI tìm web rồi coi kết quả là đã xác minh; hãy đọc trang gốc.
+- So sánh nhiều lần chạy: [Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) gợi ý chạy cùng prompt nhiều lần và xem chỗ khác nhau, nhưng ba lần cùng sai vẫn là sai.
+
+Giữ quy tắc an toàn chung trong bài [dùng AI an toàn](@guide:safety) và nếu mô hình có thể hành động (xem [AI agent](@guide:agents)), hãy giữ bước duyệt của con người.
+
+**Khi lời khuyên này KHÔNG áp dụng.** Với việc sáng tạo thuần túy (truyện, slogan, lên ý tưởng) thì "sai sự thật" không phải lỗi, nên không cần trích dẫn. Với tác vụ chỉ định dạng hoặc dịch văn bản ngắn, kiểm chứng đầy đủ là quá mức; đọc lướt là đủ.
+
 ## Key takeaways
 
 - Hallucination là đầu ra trôi chảy, tự tin nhưng sai hoặc không có căn cứ.
@@ -127,6 +166,13 @@ Một buổi lên ý tưởng thông thường cần ít kiểm tra. Nội dung 
 - Giảm rủi ro bằng cách đưa văn bản nguồn, cho phép "tôi không biết", thu hẹp nhiệm vụ và kiểm chứng tương xứng mức rủi ro.
 
 Muốn có bản in được? Hãy tải checklist kiểm tra thông tin AI miễn phí bên dưới.
+
+## Nguồn (đã kiểm tra 2026-12-02)
+
+- [OpenAI - Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/)
+- [Ji et al. - Survey of Hallucination in Natural Language Generation](https://arxiv.org/abs/2202.03629)
+- [Anthropic - Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [NIST - AI Risk Management Framework (có Generative AI Profile)](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Câu hỏi thường gặp
 

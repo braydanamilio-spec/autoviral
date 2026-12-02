@@ -6,6 +6,8 @@ date: 2026-11-28
 order: 11
 resource: automation
 related: agents, prompts, free-workflow
+verified: 2026-12-02
+value: An error-handling and idempotency table for AI workflows, a payback calculation with stated assumptions, and a pre-launch runbook that separates drafts from irreversible actions.
 ---
 
 Mỗi tuần, hầu hết chúng ta lặp lại nhiều việc nhỏ: phân loại email, chép thông tin từ biểu mẫu vào bảng tính, tóm tắt ghi chú họp, đổi tên tệp. **Tự động hóa** giao các bước lặp lại đó cho phần mềm. Khi thêm AI, một bước trong chuỗi còn có thể đọc, phân loại, tóm tắt hoặc soạn nháp văn bản, những việc trước đây cần con người.
@@ -35,7 +37,7 @@ Khi đã thấy mẫu này, bất kỳ việc nào bạn làm lặp đi lặp l�
 
 ## Tự động hóa so với AI agent
 
-Một workflow cố định đi theo cùng một đường mỗi lần chạy. Nó dễ đoán và dễ kiểm thử. Một [AI agent](/vi/guides/ai-agent-la-gi/) tự quyết định các bước tiếp theo trong khi theo đuổi mục tiêu, linh hoạt hơn nhưng khó đoán hơn. Với dự án đầu tiên, workflow trigger-action đơn giản có một bước AI là lựa chọn an toàn nhất.
+Một workflow cố định đi theo cùng một đường mỗi lần chạy. Nó dễ đoán và dễ kiểm thử. Một [AI agent](@guide:agents) tự quyết định các bước tiếp theo trong khi theo đuổi mục tiêu, linh hoạt hơn nhưng khó đoán hơn. Với dự án đầu tiên, workflow trigger-action đơn giản có một bước AI là lựa chọn an toàn nhất. Anthropic cũng khuyên dùng "giải pháp đơn giản nhất có thể" và chỉ thêm độ phức tạp khi nó cải thiện kết quả đo được (xem [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)). Muốn thấy agent trông ra sao, đọc [AI agent là gì](@guide:agents) và [ví dụ agent thực tế](@guide:ai-agents-examples); bài này chỉ tập trung vào workflow cố định đầu tiên.
 
 ## Chọn việc đầu tiên phù hợp
 
@@ -68,7 +70,7 @@ Bạn có thể xây tự động hóa theo nhiều cách. Hiểu các nhóm cô
 | Script và code | Chương trình nhỏ dùng API của nhà cung cấp AI | Logic tùy chỉnh và toàn quyền kiểm soát |
 | Công cụ agent | AI tự lập kế hoạch và dùng công cụ để đạt mục tiêu | Việc mở, cần giám sát |
 
-Người mới nên bắt đầu với tính năng có sẵn hoặc nền tảng no-code. Mỗi nền tảng có giá, giới hạn và lựa chọn miễn phí riêng, nên hãy xem tài liệu hiện hành của họ. Nhiều nơi cũng có mẫu để bạn sao chép và chỉnh sửa.
+Người mới nên bắt đầu với tính năng có sẵn hoặc nền tảng no-code. Mỗi nền tảng có giá, giới hạn và lựa chọn miễn phí riêng, nên hãy xem tài liệu hiện hành của họ (ví dụ [tài liệu n8n](https://docs.n8n.io/)). So sánh chi tiết nằm ở [n8n, Zapier hay Make](@guide:n8n-vs-zapier-make). Nhiều nơi cũng có mẫu để bạn sao chép và chỉnh sửa.
 
 ## Thiết kế workflow trên giấy trước
 
@@ -82,7 +84,7 @@ Trước khi mở bất kỳ công cụ nào, hãy viết một kế hoạch ng�
 6. **Người phụ trách**: ai kiểm tra.
 7. **Kế hoạch khi lỗi**: chuyện gì xảy ra nếu có sự cố.
 
-Viết prompt cho bước AI cẩn thận sẽ đáng công. Hãy nêu vai trò, nhiệm vụ, quy tắc và định dạng, như trong bài [viết prompt tốt hơn](/vi/guides/viet-prompt-tot-hon/). Với tự động hóa, yêu cầu một **định dạng đầu ra cố định**, chẳng hạn một danh sách trường ngắn, giúp bước kế tiếp dễ hơn rất nhiều.
+Viết prompt cho bước AI cẩn thận sẽ đáng công. Hãy nêu vai trò, nhiệm vụ, quy tắc và định dạng, như trong bài [viết prompt tốt hơn](@guide:prompts). Với tự động hóa, yêu cầu một **định dạng đầu ra cố định**, chẳng hạn một danh sách trường ngắn, giúp bước kế tiếp dễ hơn rất nhiều.
 
 ## Giữ con người trong vòng lặp
 
@@ -93,7 +95,7 @@ Giai đoạn đầu, hãy để tự động hóa chuẩn bị công việc và 
 - Thêm bước phê duyệt trước mọi việc không thể hoàn tác.
 - Kiểm tra mẫu định kỳ, kể cả khi bạn đã tin tưởng.
 
-Bạn có thể nới lỏng dần việc kiểm tra khi có bằng chứng kết quả tốt. AI có thể mắc lỗi một cách tự tin, như giải thích trong bài [AI bịa thông tin](/vi/guides/ai-bia-thong-tin-la-gi/), nên người duyệt là lưới an toàn tốt nhất của bạn.
+Bạn có thể nới lỏng dần việc kiểm tra khi có bằng chứng kết quả tốt. AI có thể mắc lỗi một cách tự tin, như giải thích trong bài [AI bịa thông tin](@guide:hallucination), nên người duyệt là lưới an toàn tốt nhất của bạn.
 
 ## Kiểm thử trước khi dựa vào nó
 
@@ -108,7 +110,7 @@ Bạn có thể nới lỏng dần việc kiểm tra khi có bằng chứng kế
 
 Sẽ có lúc có sự cố: một dịch vụ ngừng, chạm giới hạn, AI trả về thứ bất ngờ. Hãy chuẩn bị:
 
-- Bật thông báo lỗi để bạn biết khi có sự cố.
+- Bật thông báo lỗi để bạn biết khi có sự cố. Ở n8n, bạn đặt một error workflow bắt đầu bằng node Error Trigger trong phần Workflow Settings ([tài liệu xử lý lỗi](https://docs.n8n.io/flow-logic/error-handling/)).
 - Thêm bước thử lại hoặc dự phòng nếu nền tảng cho phép.
 - Ghi các mục lỗi vào danh sách "cần xử lý" thay vì bỏ qua.
 - Đặt giới hạn sử dụng hợp lý để vòng lặp không đội chi phí hoặc gửi tràn tin nhắn.
@@ -123,7 +125,33 @@ Tự động hóa di chuyển dữ liệu giữa các dịch vụ, nên hãy ngh
 - Tuân theo quy định nơi làm việc trước khi kết nối tài khoản công ty.
 - Cấp cho mỗi kết nối quyền tối thiểu cần thiết.
 - Giữ mật khẩu và khóa trong phần cài đặt bảo mật của nền tảng, đừng bao giờ để trong prompt hay tài liệu chung.
-- Cẩn thận với văn bản đầu vào: nó có thể chứa chỉ dẫn nhằm đánh lừa AI. Đừng để nội dung không đáng tin kích hoạt hành động rủi ro.
+- Cẩn thận với văn bản đầu vào: nó có thể chứa chỉ dẫn nhằm đánh lừa AI. Đừng để nội dung không đáng tin kích hoạt hành động rủi ro. Đây chính là rủi ro [prompt injection (OWASP LLM01)](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+
+## Đi sâu hơn
+
+**Bảng lỗi và cách xử lý** (nguyên tắc chung; tên tùy chọn khác nhau theo nền tảng):
+
+| Sự cố | Cách xử lý | Lưu ý |
+| --- | --- | --- |
+| Hết giới hạn tốc độ (rate limit) | Thử lại sau khoảng chờ tăng dần, giới hạn số lần | Đừng thử lại vô hạn |
+| Dịch vụ tạm lỗi | Thử lại vài lần rồi đẩy vào danh sách "cần xử lý" | Thông báo cho người phụ trách |
+| AI trả sai định dạng | Kiểm tra bằng mã trước bước kế tiếp; sai thì dừng hoặc chuyển người | Không đoán định dạng |
+| Trigger chạy hai lần | Lưu mã duy nhất của mục đã xử lý và bỏ qua lần trùng (idempotency) | Quan trọng với bước gửi tin hoặc tạo bản ghi |
+| Hành động không đảo ngược | Luôn qua bước phê duyệt | Giữ tách bạch bản nháp và gửi thật |
+
+**Tính hiệu quả (ví dụ có giả định).** Giả sử mỗi ngày bạn xử lý 20 tin nhắn, mỗi tin tốn 3 phút soạn nháp thủ công, và với bản nháp AI bạn chỉ cần 1 phút duyệt. Tiết kiệm khoảng 20 x 2 = 40 phút mỗi ngày, hay khoảng 3 giờ mỗi tuần làm việc 5 ngày. Nếu việc dựng và kiểm thử mất 6 giờ, hoàn vốn sau khoảng hai tuần, chưa tính phí nền tảng, phí mô hình và thời gian bảo trì. Con số này do bạn thay bằng số liệu thật; nếu duyệt tốn gần bằng tự làm, đừng tự động hóa.
+
+**Danh sách chạy trước khi bật thật:**
+1. Chạy với 10 mục mẫu, gồm trống, quá dài, sai ngôn ngữ.
+2. Xác nhận bước cuối chỉ lưu bản nháp.
+3. Đặt giới hạn chi phí và số lần chạy mỗi ngày.
+4. Đặt thông báo lỗi và biết ai nhận.
+5. Ghi cách tắt nhanh (nút nào, ai làm).
+6. Xem lại 20 kết quả đầu tiên bằng tay.
+
+**Lỗi thường gặp:** bắt đầu bằng việc quá rộng; bỏ qua định dạng cố định cho đầu ra AI; không xử lý trùng lặp; chỉ kiểm thử ca đẹp; đưa khóa API vào prompt.
+
+**Khi lời khuyên này KHÔNG áp dụng.** Nếu việc chỉ xảy ra vài lần mỗi năm, tự làm tay thường rẻ hơn. Nếu việc đòi phán đoán cao, hậu quả lớn hoặc dữ liệu rất nhạy cảm (y tế, pháp lý, tài chính), đừng để AI tự chạy mà chỉ dùng nó hỗ trợ con người, và tuân theo chính sách tổ chức. Muốn thực hành cụ thể với email, xem [tự động hóa email với n8n và AI](@guide:automate-email-with-n8n).
 
 ## Key takeaways
 
@@ -134,6 +162,13 @@ Tự động hóa di chuyển dữ liệu giữa các dịch vụ, nên hãy ngh
 - Kiểm thử bằng dữ liệu mẫu, lên kế hoạch cho lỗi và bảo vệ quyền riêng tư.
 
 Để có phiếu làm việc một trang, hãy tải kế hoạch tự động hóa đầu tiên miễn phí bên dưới.
+
+**Nguồn (đã kiểm tra 2026-12-02)**
+
+- [Anthropic: Building effective agents (workflow so với agent)](https://www.anthropic.com/engineering/building-effective-agents)
+- [n8n Docs: Error handling (error workflow, Error Trigger)](https://docs.n8n.io/flow-logic/error-handling/)
+- [n8n Docs](https://docs.n8n.io/)
+- [OWASP: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Câu hỏi thường gặp
 

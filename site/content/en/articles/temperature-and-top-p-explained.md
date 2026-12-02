@@ -5,13 +5,15 @@ description: What temperature, top-p, max output tokens and stop sequences do, w
 date: 2026-12-02
 order: 15
 related: prompts, tokens, hallucination
+value: Shows the softmax math behind temperature and top-p with a worked three-token example, a safe test runbook and the failure modes to avoid.
+verified: 2026-12-02
 ---
 
 If you use an AI API or a playground, you will see a panel of knobs: temperature, top-p, max tokens, stop sequences. They look technical, and many guides make them sound like magic. They are not. They are simple controls over how a model picks its next word and when it stops. This guide explains each setting in plain words, tells you when to change it, and warns you about one important point: not every model lets you use these settings the way older ones did.
 
 ## How a model picks words
 
-A language model writes one [token](/guides/what-are-tokens/) at a time. At each step it calculates a probability for many possible next tokens. After "The sky is", the word "blue" might be very likely, "clear" less likely, and "banana" extremely unlikely. The sampling settings control **how the model chooses from that list**.
+A language model writes one [token](@guide:tokens) at a time. At each step it calculates a probability for many possible next tokens. After "The sky is", the word "blue" might be very likely, "clear" less likely, and "banana" extremely unlikely. The sampling settings control **how the model chooses from that list**.
 
 If it always picks the single most likely token, answers are steady and repeatable. If it sometimes picks less likely tokens, answers become more varied and sometimes more surprising. That trade-off is the heart of temperature and top-p.
 
@@ -32,13 +34,13 @@ The valid range and default depend on the provider, so check the current documen
 | Everyday drafting and summaries | Default or moderate |
 | Brainstorming names, slogans, story ideas | Higher |
 
-Low temperature does **not** make a model truthful. It can confidently repeat the same wrong answer. For reliability, see [AI hallucinations explained](/guides/ai-hallucinations-explained/).
+Low temperature does **not** make a model truthful. It can confidently repeat the same wrong answer. For reliability, see [AI hallucinations explained](@guide:hallucination).
 
 ## Top-p (nucleus sampling)
 
 **Top-p** is another way to limit choices. Instead of reshaping the probabilities, it keeps only the smallest group of most-likely tokens whose combined probability reaches a threshold, and ignores the rest. A lower top-p means a smaller, safer pool of candidates. A higher top-p allows more of the long tail.
 
-Both temperature and top-p change randomness, so changing both at once makes results hard to reason about. A common piece of advice from providers is to **adjust one or the other, not both**. Check what your provider recommends.
+Both temperature and top-p change randomness, so changing both at once makes results hard to reason about. A common piece of advice from providers, for example in the [OpenAI API reference](https://developers.openai.com/api/reference/resources/chat), is to **adjust one or the other, not both**. Check what your provider recommends.
 
 ## Max output tokens
 
@@ -47,7 +49,7 @@ Both temperature and top-p change randomness, so changing both at once makes res
 - Set it **high enough** for the full answer. If it is too low, the reply is cut off mid-sentence.
 - Set it **sensibly** to control cost and delay, since you pay for output tokens and long answers take time.
 - To get a *short* answer, say so in the prompt ("answer in three sentences"). Do not rely on the limit alone, because a limit cuts text instead of making it concise.
-- Remember the [context window](/guides/context-window-explained/): your input plus the output must fit inside it.
+- Remember the [context window](@guide:context): your input plus the output must fit inside it.
 
 ## Stop sequences
 
@@ -73,7 +75,7 @@ This is where many tutorials are out of date. Providers and models differ:
 ## How to experiment without getting lost
 
 1. **Start with defaults.** They are chosen to work well for general use.
-2. **Fix the prompt first.** Unclear instructions are a far bigger cause of bad answers than a wrong temperature. See [writing better prompts](/guides/write-better-prompts/).
+2. **Fix the prompt first.** Unclear instructions are a far bigger cause of bad answers than a wrong temperature. See [writing better prompts](@guide:prompts).
 3. **Change one setting at a time.** If you alter temperature, top-p and max tokens together, you will never know which did what.
 4. **Use the same test inputs** each time, ideally ten or more, and compare outputs side by side.
 5. **Run each case several times** when testing a higher temperature, because a single sample can mislead you.
@@ -87,6 +89,35 @@ This is where many tutorials are out of date. Providers and models differ:
 - Model rambles past the format you want? Use clear instructions and, if supported, a stop sequence.
 - Settings seem to have no effect or return errors? That model may not support them. Read the docs.
 
+## Go deeper
+
+**The math in one line.** The model gives each candidate token a score (a logit, z). Temperature T divides the scores before they are turned into probabilities: p = exp(z/T) / sum(exp(z/T)). Here is a hand-computed example with three candidate tokens scoring 2, 1 and 0. The numbers are illustrative, not from a real model.
+
+| T | Token A | Token B | Token C |
+| --- | --- | --- | --- |
+| 0.5 | 0.867 | 0.117 | 0.016 |
+| 1.0 | 0.665 | 0.245 | 0.090 |
+| 2.0 | 0.506 | 0.307 | 0.186 |
+
+Lower T sharpens the gap, higher T flattens it. As T approaches zero the choice becomes "always the top token" (greedy decoding). Top-p works differently: at T = 1 and top-p = 0.9, A and B together reach 0.910, so the pool is {A, B}, re-scaled to about 0.73 and 0.27, and C can never be picked. This cut-off of the unreliable tail is the idea in [Holtzman et al., "The Curious Case of Neural Text Degeneration"](https://arxiv.org/abs/1904.09751).
+
+**What providers document.** The [OpenAI API reference](https://developers.openai.com/api/reference/resources/chat) lists temperature from 0 to 2 (default 1) and top_p from 0 to 1 (default 1), and recommends altering temperature or top_p but not both. The [Anthropic Messages API reference](https://platform.claude.com/docs/en/api/messages) says `max_tokens` is an absolute maximum and the model may stop earlier, and that a matched stop sequence is reported through `stop_reason`. Ranges and support differ per model, so check current docs.
+
+**Pitfalls**
+- Judging a high temperature from one sample. Run each prompt 5 to 10 times.
+- Setting max tokens so low that JSON is cut off and your parser fails.
+- A stop sequence that also appears in normal answers, which truncates them silently.
+- Sending sampling parameters to a model that rejects them.
+- Tuning knobs before fixing an ambiguous prompt.
+
+**Ten-minute runbook**
+1. Pick 5 inputs. Write the pass rule (valid JSON, correct label, and so on).
+2. Run each input 5 times at the default. Count passes.
+3. Change only temperature (or only top-p). Repeat. Compare pass counts and how many distinct answers you get.
+4. Keep the setting that passes most often, and note the model name and date.
+
+**When this advice does NOT apply:** chat apps that expose no sampling controls, reasoning models that fix or ignore these values, and any task where you need guaranteed correctness: sampling settings never replace validation or [fact checking](@guide:hallucination).
+
 ## Key takeaways
 
 - Temperature and top-p control randomness in word choice. Lower means steadier, higher means more varied.
@@ -94,6 +125,13 @@ This is where many tutorials are out of date. Providers and models differ:
 - Stop sequences end the output at a marker, useful for clean formats.
 - Some models restrict or ignore sampling settings, and reasoning models work differently, so check the provider's documentation.
 - Fix the prompt first, then change one thing at a time and test on the same inputs.
+
+**Sources (checked 2026-12-02)**
+
+- Holtzman et al., The Curious Case of Neural Text Degeneration: [https://arxiv.org/abs/1904.09751](https://arxiv.org/abs/1904.09751)
+- OpenAI API reference, chat (temperature, top_p): [https://developers.openai.com/api/reference/resources/chat](https://developers.openai.com/api/reference/resources/chat)
+- Anthropic Messages API reference (max_tokens, stop_sequences): [https://platform.claude.com/docs/en/api/messages](https://platform.claude.com/docs/en/api/messages)
+
 
 ## FAQ
 

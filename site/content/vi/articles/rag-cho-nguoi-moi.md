@@ -6,9 +6,11 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
+value: A decision rule for when RAG is worth it, a retrieval failure-mode diagnosis table, and a checked reading list of primary RAG sources.
+verified: 2026-12-02
 ---
 
-Các trợ lý AI biết rất nhiều thứ, nhưng chúng không biết **tài liệu của bạn**: sổ tay nhân viên, hướng dẫn sản phẩm, ghi chú cá nhân. Chúng cũng ngừng "học" tại một mốc thời gian nhất định gọi là ngày cắt dữ liệu huấn luyện. **Retrieval-augmented generation**, thường gọi tắt là **RAG** (tạm dịch: sinh câu trả lời có tăng cường truy xuất), là cách phổ biến nhất để lấp khoảng trống này. Bài viết giải thích RAG hoạt động thế nào, gồm những phần nào, hay hỏng ở đâu và cách dựng một bản đầu tiên nhỏ gọn.
+Các trợ lý AI biết rất nhiều thứ, nhưng chúng không biết **tài liệu của bạn**: sổ tay nhân viên, hướng dẫn sản phẩm, ghi chú cá nhân. Chúng cũng ngừng "học" tại một mốc thời gian nhất định gọi là ngày cắt dữ liệu huấn luyện. **Retrieval-augmented generation**, thường gọi tắt là **RAG** (tạm dịch: sinh câu trả lời có tăng cường truy xuất), là cách phổ biến nhất để lấp khoảng trống này; thuật ngữ bắt nguồn từ bài báo [Lewis và cộng sự (2020)](https://arxiv.org/abs/2005.11401). Bài viết giải thích RAG hoạt động thế nào, gồm những phần nào, hay hỏng ở đâu và cách dựng một bản đầu tiên nhỏ gọn.
 
 ## Ý tưởng chính trong một câu
 
@@ -18,7 +20,7 @@ Hãy hình dung một kỳ thi được mở sách. Thí sinh (mô hình) vẫn 
 
 ## Sao không dán hết vào prompt cho xong?
 
-Nếu tài liệu của bạn ngắn thì cứ dán, và bạn nên làm vậy. Với một bản quy định dài 3 trang, dán vào prompt đơn giản hơn nhiều so với việc xây cả một hệ thống. Vấn đề chỉ xuất hiện khi tài liệu lớn. Mọi mô hình đều có [cửa sổ ngữ cảnh](/vi/guides/cua-so-ngu-canh-la-gi/) giới hạn, và ngay cả khi một bộ tài liệu lớn vẫn vừa, việc gửi toàn bộ cho mỗi câu hỏi vừa chậm, vừa tốn kém, lại có thể làm phần quan trọng bị chìm giữa đống chữ. RAG giải quyết bằng cách chỉ gửi **vài đoạn liên quan nhất** cho mỗi câu hỏi.
+Nếu tài liệu của bạn ngắn thì cứ dán, và bạn nên làm vậy. Với một bản quy định dài 3 trang, dán vào prompt đơn giản hơn nhiều so với việc xây cả một hệ thống. Vấn đề chỉ xuất hiện khi tài liệu lớn. Mọi mô hình đều có [cửa sổ ngữ cảnh](@guide:context) giới hạn, và ngay cả khi một bộ tài liệu lớn vẫn vừa, việc gửi toàn bộ cho mỗi câu hỏi vừa chậm, vừa tốn kém, lại có thể làm phần quan trọng bị chìm giữa đống chữ: nghiên cứu [Lost in the Middle](https://arxiv.org/abs/2307.03172) cho thấy mô hình thường dùng thông tin ở đầu và cuối ngữ cảnh dài tốt hơn phần giữa. RAG giải quyết bằng cách chỉ gửi **vài đoạn liên quan nhất** cho mỗi câu hỏi.
 
 ## RAG hoạt động thế nào: quy trình
 
@@ -74,7 +76,7 @@ RAG không tự động cho kết quả chính xác. Hầu hết lỗi đến t�
 - **Ngữ cảnh quá nhiều hoặc quá ít.** Lấy mười chunk liên quan lỏng lẻo có thể làm mô hình xao nhãng. Chỉ lấy một chunk lại có thể bỏ sót câu trả lời.
 - **Mô hình bỏ qua nguồn.** Hãy nói rõ: chỉ trả lời dựa trên các đoạn được cung cấp, và nói "tôi không biết" nếu không có câu trả lời trong đó.
 - **Tài liệu lỗi thời hoặc mâu thuẫn.** Phiên bản cũ của một quy định còn nằm trong chỉ mục sẽ dẫn đến câu trả lời cũ. Hãy giữ chỉ mục cập nhật và gắn nhãn phiên bản.
-- **Lộ dữ liệu nhạy cảm.** Nếu câu hỏi của mọi người dùng đều tìm trong cùng một chỉ mục, hãy bảo đảm quy tắc phân quyền được tôn trọng để ai cũng chỉ lấy được những gì họ được phép xem.
+- **Lộ dữ liệu nhạy cảm.** (OWASP có mục riêng về [điểm yếu của vector và embedding](https://genai.owasp.org/llm-top-10/).) Nếu câu hỏi của mọi người dùng đều tìm trong cùng một chỉ mục, hãy bảo đảm quy tắc phân quyền được tôn trọng để ai cũng chỉ lấy được những gì họ được phép xem.
 
 ## Một chỉ dẫn đơn giản cho bước sinh câu trả lời
 
@@ -106,13 +108,35 @@ Hiện có nhiều framework và dịch vụ quản lý tự động hóa phần
 
 ## Khi nào bạn không cần RAG
 
-- Tài liệu của bạn vừa thoải mái trong prompt, có thể kết hợp [prompt caching](/vi/guides/prompt-caching-la-gi/) để việc đọc lặp lại không tốn kém.
+- Tài liệu của bạn vừa thoải mái trong prompt, có thể kết hợp [prompt caching](@guide:caching) để việc đọc lặp lại không tốn kém.
 - Nhiệm vụ cần suy luận hoặc viết lách, không phải tra cứu sự kiện.
 - Lượng kiến thức nhỏ và ổn định đến mức có thể đưa thẳng vào phần chỉ dẫn.
 
 ## RAG và agent
 
-Một [AI agent](/vi/guides/ai-agent-la-gi/) có thể dùng truy xuất như một công cụ, tự quyết định khi nào cần tìm, tìm gì, và có tìm lại không nếu kết quả đầu yếu. Nhiều hệ thống hiện đại là sự pha trộn của cả hai ý tưởng.
+Một [AI agent](@guide:agents) có thể dùng truy xuất như một công cụ, tự quyết định khi nào cần tìm, tìm gì, và có tìm lại không nếu kết quả đầu yếu. Nhiều hệ thống hiện đại là sự pha trộn của cả hai ý tưởng.
+
+## Đi sâu hơn
+
+Bài này là bản đồ khái niệm. Muốn gõ lệnh và chạy thử, xem [RAG thực hành từng bước](@guide:rag-hands-on-tutorial); muốn so với prompt hay fine-tuning, xem [chọn hướng tiếp cận](@guide:choose-approach).
+
+**Quy tắc quyết định: có cần RAG không?**
+
+| Điều kiện | Nên chọn |
+| --- | --- |
+| Tài liệu vừa trong ngữ cảnh, ít đổi | Dán thẳng vào prompt, thêm [prompt caching](@guide:caching) |
+| Tài liệu lớn, đổi thường xuyên, cần trích nguồn | RAG |
+| Cần đổi văn phong, định dạng | Fine-tuning hoặc prompt tốt hơn |
+| Cần tổng hợp toàn bộ tài liệu (ví dụ "tóm tắt cả kho") | Đưa cả tài liệu vào, RAG lấy vài đoạn sẽ bỏ sót |
+
+Anthropic từng nêu mốc: nếu kho kiến thức dưới khoảng 200.000 token (tầm 500 trang), có thể đưa nguyên vào prompt; xem [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval). Đây là mốc của một nhà cung cấp tại thời điểm viết, hãy kiểm tra giới hạn ngữ cảnh mô hình bạn dùng.
+
+**Chẩn đoán khi câu trả lời sai: lỗi ở truy xuất hay sinh?** Với mỗi câu hỏi trong bộ 20 câu kiểm thử, in ra các chunk được lấy.
+- Đoạn chứa đáp án không có trong top-k: lỗi truy xuất. Thử đổi cách chia chunk, thêm tìm kiếm từ khóa (lai), xếp hạng lại.
+- Đoạn có mặt nhưng câu trả lời vẫn sai: lỗi sinh. Siết chỉ dẫn, giảm số chunk, đặt đoạn quan trọng nhất ở đầu.
+- Chunk đọc không hiểu khi tách riêng: thêm một câu ngữ cảnh vào đầu mỗi chunk. Anthropic báo cáo kỹ thuật này (kèm BM25 và xếp hạng lại) giảm tỷ lệ truy xuất hỏng đáng kể trên bộ dữ liệu của họ; con số phụ thuộc dữ liệu, nên hãy tự đo.
+
+**Khi lời khuyên này không áp dụng.** Nếu bạn dùng sản phẩm "chat với tệp" dựng sẵn, bạn không điều chỉnh được chunk hay top-k; hãy chỉ kiểm tra câu trả lời và trích dẫn. Với dữ liệu rất nhạy cảm, vấn đề đầu tiên là nơi lưu và quyền truy cập, không phải chất lượng truy xuất.
 
 ## Những điểm cần nhớ
 
@@ -123,6 +147,13 @@ Một [AI agent](/vi/guides/ai-agent-la-gi/) có thể dùng truy xuất như m�
 - Hãy kiểm thử bằng một bộ câu hỏi cố định trước khi tin tưởng.
 
 Hãy dùng checklist khởi đầu miễn phí bên dưới khi lên kế hoạch cho dự án đầu tiên.
+
+**Nguồn (đã kiểm tra 2026-12-02)**
+
+- [Lewis và cộng sự: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
+- [Liu và cộng sự: Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic: Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## Câu hỏi thường gặp
 

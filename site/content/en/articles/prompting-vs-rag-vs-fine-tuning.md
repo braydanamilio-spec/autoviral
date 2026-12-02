@@ -6,6 +6,8 @@ date: 2026-12-02
 order: 16
 resource: choose-approach
 related: rag, prompts, context
+value: Adds a trade-off table, a worked break-even calculation for fine-tuning versus a long prompt, and a failure-mode list tied to primary sources.
+verified: 2026-12-02
 ---
 
 When a general AI model does not give you the results you want, there are three main ways to improve it: write better **prompts**, connect it to your documents with **retrieval-augmented generation (RAG)**, or **fine-tune** it on your own examples. People often jump to the most complicated option because it sounds the most serious. That is usually a mistake. This guide gives you a clear order of operations, explains what each approach really fixes, and shows how to decide with evidence instead of guesses.
@@ -20,7 +22,7 @@ Start with the cheapest and fastest to change, and move on only when you can pro
 
 ## Approach 1: Prompting
 
-Prompting means writing clear instructions, giving context, showing examples and specifying the output format. See [writing better prompts](/guides/write-better-prompts/) and [system prompts](/guides/system-prompts-explained/).
+Prompting means writing clear instructions, giving context, showing examples and specifying the output format. See [writing better prompts](@guide:prompts) and [system prompts](@guide:system-prompts).
 
 **Good for:** most tasks. Tone, format, role, step-by-step instructions, few-shot examples, and tasks that rely on general knowledge.
 
@@ -30,7 +32,7 @@ Prompting means writing clear instructions, giving context, showing examples and
 
 ## Approach 2: RAG
 
-RAG finds relevant passages from your own documents at question time and places them in the prompt, so the model answers using that material. Our [RAG for beginners](/guides/rag-for-beginners/) guide covers the mechanics.
+RAG finds relevant passages from your own documents at question time and places them in the prompt, so the model answers using that material. Our [RAG for beginners](@guide:rag) guide covers the mechanics.
 
 **Good for:** questions about knowledge that is private, specialized or changes often: product manuals, policies, a knowledge base, recent documents. It also helps you show sources and reduces made-up answers, because the model is pointed at real text.
 
@@ -40,7 +42,7 @@ RAG finds relevant passages from your own documents at question time and places 
 
 ## Approach 3: Fine-tuning
 
-Fine-tuning continues training a model on your own examples of inputs and ideal outputs, so the new behavior is built in. Availability, supported models and methods differ by provider, so check the current documentation.
+Fine-tuning continues training a model on your own examples of inputs and ideal outputs, so the new behavior is built in. Availability, supported models and methods differ by provider, so check the current documentation, for example OpenAI's [fine-tuning and optimization guide](https://developers.openai.com/api/docs/guides/model-optimization).
 
 **Good for:** consistent **behavior, style or format** at scale: always writing in a house voice, producing a strict structured output, classifying in your own categories, or doing a narrow task reliably with short prompts. It can let you rely less on long instructions.
 
@@ -68,7 +70,7 @@ Follow this ladder:
 | Prompt has grown enormous with rules and examples | Consider fine-tuning or restructuring |
 | Model makes up facts when asked about our data | RAG plus a prompt rule to say "I don't know" |
 
-## Examples
+## Examples (illustrative scenarios)
 
 **A support team wants answers from its help center.** The problem is knowledge, not style. Prompt for tone, then add RAG over the help articles. Fine-tuning would be a poor first move, since articles change.
 
@@ -98,6 +100,29 @@ If you cannot measure improvement, you cannot know whether a costly approach was
 - Changing prompt, retrieval and model at once, so nothing can be attributed.
 - Forgetting maintenance: indexes and datasets need owners.
 
+## Go deeper
+
+**Trade-offs at a glance**
+
+| | Prompting | RAG | Fine-tuning |
+| --- | --- | --- | --- |
+| Fixes | Instructions, format | Missing or changing knowledge | Consistent behavior, short prompts |
+| Update speed | Minutes | As fast as you re-index | Retrain |
+| Main cost | Tokens per call | Retrieval plus extra tokens | Data work plus training |
+| Main risk | Drift | Wrong passage retrieved | Stale baked-in facts |
+
+The original RAG paper, [Lewis et al. 2020](https://arxiv.org/abs/2005.11401), framed the problem this way: facts stored in model weights are hard to access and update, so a retriever supplies them at question time. OpenAI's [optimization guide](https://developers.openai.com/api/docs/guides/model-optimization) puts evals and prompt engineering first and lists fine-tuning for needs such as consistent formatting, shorter prompts and a smaller model for one task.
+
+**Worked break-even calculation (assumptions are made up, replace with yours).** Suppose a long prompt of 1,500 tokens could shrink to 300 tokens after fine-tuning, at 100,000 calls a month. Saved input: 1,200 x 100,000 = 120 million tokens a month. Monthly saving = 120 x (your input price per million tokens). Subtract the one-off data and training effort, and check that the fine-tuned model's per-token price is not higher. Also compare [prompt caching](@guide:caching), which may cut the same cost with no training (see [Anthropic's caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for how the prefix is cached). If the saving does not clearly beat the effort, stay with prompting.
+
+**Failure modes**
+- Fine-tuning on facts that change monthly.
+- RAG over messy documents with no test of retrieval quality.
+- No held-out test set, so gains are imagined.
+- Fine-tuning a model that the provider is retiring. Check availability: the OpenAI guide notes a cut-off date for new training jobs for existing eligible customers.
+
+**When this advice does NOT apply:** tiny volumes where any engineering costs more than the tokens saved, or regulated settings where policy dictates the approach. For the retrieval details, see [RAG for beginners](@guide:rag) and the [hands-on RAG tutorial](@guide:rag-hands-on-tutorial).
+
 ## Key takeaways
 
 - Prompt first, because it is the cheapest, fastest and easiest to reverse.
@@ -107,6 +132,13 @@ If you cannot measure improvement, you cannot know whether a costly approach was
 - Build a small evaluation set before you start, and compare after every change.
 
 Want a one-page decision aid? Download the free Prompt, RAG or Fine-Tune decision sheet below.
+
+**Sources (checked 2026-12-02)**
+
+- Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks: [https://arxiv.org/abs/2005.11401](https://arxiv.org/abs/2005.11401)
+- OpenAI, model optimization and fine-tuning guide: [https://developers.openai.com/api/docs/guides/model-optimization](https://developers.openai.com/api/docs/guides/model-optimization)
+- Anthropic prompt caching: [https://platform.claude.com/docs/en/build-with-claude/prompt-caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+
 
 ## FAQ
 
@@ -128,4 +160,4 @@ It depends on the task, the provider and the method, so check current documentat
 
 ### What if my prompt is getting too long?
 
-First tidy it: remove duplicate rules and keep the examples that matter. If part of it is reference material, move that into retrieval. If it is behavior you repeat at huge scale, consider fine-tuning or [prompt caching](/guides/prompt-caching-explained/) to cut cost.
+First tidy it: remove duplicate rules and keep the examples that matter. If part of it is reference material, move that into retrieval. If it is behavior you repeat at huge scale, consider fine-tuning or [prompt caching](@guide:caching) to cut cost.

@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+"""AutoViral voice lab: blind TTS shootout (runs on GitHub Actions only; see docs/VOICE-LAB.md).
+
+  python3 lab.py synth <engine>   engine = edge | piper | kokoro | vieneu | vixtts -> raw/<lang>/<cand>/s{1,2,3}.wav + meta.json
+  python3 lab.py merge            post-process all candidates identically (atempo + loudnorm), blind-label, score -> out/
+  python3 lab.py karaoke          20 s karaoke subtitle test on free voices (estimate / whisper words / ctc-forced-aligner)
+
+Same 3 sentences per language (texts.json), same ffmpeg chain for every candidate. No secrets, no ElevenLabs calls
+(the ElevenLabs "Adam" reference clips are cached files in ref/).
+"""
+import json, os, random, re, subprocess, sys, time, unicodedata, traceback, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW = os.environ.get("LAB_RAW", "raw")
+OUT = os.environ.get("LAB_OUT", "out")
+TEMPO = float(os.environ.get("LAB_TEMPO", "1.22"))
+TEXTS = json.load(open(os.path.join(HERE, "texts.json"), encoding="utf-8"))
+SR = 44100
+
+# (candidate id, engine, params). Order is irrelevant: letters are shuffled per language at merge time.
+CANDS = {
+    "vi": [("adam_v3", "ref", {}),
+           ("edge_hoaimy", "edge", {"voice": "vi-VN-HoaiMyNeural"}),
+           ("edge_namminh", "edge", {"voice": "vi-VN-NamMinhNeural"}),
+           ("piper_vais1000", "piper", {"voice": "vi_VN-vais1000-medium"}),
+           ("piper_25hours", "piper", {"voice": "vi_VN-25hours_single-low"}),
+           ("vieneu", "vieneu", {}),
+           ("vixtts", "vixtts", {}),
+           ("kokoro", "kokoro", {"unsupported": "Kokoro-82M has no Vietnamese voices"})],
+    "en": [("adam_v3", "ref", {}),
+           ("edge_andrew", "edge", {"voice": "en-US-AndrewNeural"}),
+           ("edge_ryan_gb", "edge", {"voice": "en-GB-RyanNeural"}),
+           ("kokoro_am_adam", "kokoro", {"voice": "am_adam", "lang_code": "a"}),
+           ("kokoro_bm_george", "kokoro", {"voice": "bm_george", "lang_code": "b"}),
+           ("piper_ryan", "piper", {"voice": "en_US-ryan-high"})],
+    "pt-BR": [("adam_v3", "ref", {}),
+              ("edge_antonio", "edge", {"voice": "pt-BR-AntonioNeural"}),
+              ("edge_francisca", "edge", {"voice": "pt-BR-FranciscaNeural"}),
+              ("kokoro_pm_alex", "kokoro", {"voice": "pm_alex", "lang_code": "p"}),
+              ("kokoro_pf_dora", "kokoro", {"voice": "pf_dora", "lang_code": "p"}),
+              ("piper_faber", "piper", {"voice": "pt_BR-faber-medium"})],
+    "de": [("adam_v3", "ref", {}),
+           ("edge_conrad", "edge", {"voice": "de-DE-ConradNeural"}),
+           ("edge_killian", "edge", {"voice": "de-DE-KillianNeural"}),
+           ("piper_thorsten", "piper", {"voice": "de_DE-thorsten-high"}),
+           ("kokoro", "kokoro", {"unsupported": "Kokoro-82M has no German voices"})],
+    "fr": [("adam_v3", "ref", {}),
+           ("edge_henri", "edge", {"voice": "fr-FR-HenriNeural"}),
+           ("edge_remy", "edge", {"voice": "fr-FR-RemyMultilingualNeural"}),
+           ("kokoro_ff_siwis", "kokoro", {"voice": "ff_siwis", "lang_code": "f"}),
+           ("piper_siwis", "piper", {"voice": "fr_FR-siwis-medium"})],
+}
+
+
+def sh(*a, **k):
+    return subprocess.run(a, check=True, capture_output=True, text=True, **k)
+
+
+def dur(p):
+    try:
+        return float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p).stdout)
+    except Exception:
+        return 0.0
+
+
+def to_wav(src, dst):
+    sh("ffmpeg", "-v", "error", "-y", "-i", src, "-ar", str(SR), "-ac", "1", dst)
+
+
+def cand_dir(lang, cid):
+    d = os.path.join(RAW, lang, cid); os.makedirs(d, exist_ok=True); return d
+
+
+def write_meta(d, **m):
+    json.dump(m, open(os.path.join(d, "meta.json"), "w"), ensure_ascii=False, indent=1)
+
+
+# ---------------------------------------------------------------- engines
+def run_edge(lang, cid, p):
+    import asyncio, edge_tts
+    d = cand_dir(lang, cid); t0 = time.time(); total = 0.0
+    for i, t in enumerate(TEXTS[lang], 1):
+        mp3 = os.path.join(d, f"s{i}.mp3")
+        for a in range(4):
+            try:
+                asyncio.run(edge_tts.Communicate(t, p["voice"]).save(mp3)); break
+            except Exception:
+                if a == 3: raise
+                time.sleep(2 + 2 * a)
+        to_wav(mp3, os.path.join(d, f"s{i}.wav")); total += dur(os.path.join(d, f"s{i}.wav"))
+    write_meta(d, engine="edge-tts", voice=p["voice"], status="ok", wall_s=round(time.time() - t0, 1), audio_s=round(total, 1), rtf=None,
+               note="cloud service (Microsoft Edge read-aloud, unofficial endpoint); RTF not meaningful")
+
+
+def piper_model(voice):
+    code, name, q = voice.split("-"); fam = code.split("_")[0]
+    base = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/{fam}/{code}/{name}/{q}/{voice}"
+    os.makedirs("piper_models", exist_ok=True); m = f"piper_models/{voice}.onnx"
+    for ext, dst in ((".onnx", m), (".onnx.json", m + ".json")):
+        if not os.path.exists(dst):
+            urllib.request.urlretrieve(base + ext, dst)
+    return m
+
+
+def run_piper(lang, cid, p):
+    d = cand_dir(lang, cid); m = piper_model(p["voice"]); t0 = time.time(); total = 0.0
+    for i, t in enumerate(TEXTS[lang], 1):
+        w = os.path.join(d, f"raw{i}.wav")
+        r = subprocess.run([sys.executable, "-m", "piper", "-m", m, "-f", w], input=t, text=True, capture_output=True)
+        if r.returncode != 0 or not os.path.exists(w):
+            r = subprocess.run(["piper", "--model", m, "--output_file", w], input=t, text=True, capture_output=True)
+        if not os.path.exists(w): raise RuntimeError("piper failed: " + (r.stderr or "")[-300:])
+        to_wav(w, os.path.join(d, f"s{i}.wav")); total += dur(os.path.join(d, f"s{i}.wav"))
+    wall = time.time() - t0
+    write_meta(d, engine="piper", voice=p["voice"], model_mb=round(os.path.getsize(m) / 1e6, 1), status="ok", wall_s=round(wall, 1),
+               audio_s=round(total, 1), rtf=round(wall / total, 3), note="RTF includes model load per sentence (CLI)")
+
+
+_KP = {}
+
+
+def run_kokoro(lang, cid, p):
+    d = cand_dir(lang, cid)
+    if p.get("unsupported"):
+        write_meta(d, engine="kokoro", status="unsupported", note=p["unsupported"]); return
+    import numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    t0 = time.time(); pipe = _KP.get(p["lang_code"]) or KPipeline(lang_code=p["lang_code"]); _KP[p["lang_code"]] = pipe
+    load = time.time() - t0; t1 = time.time(); total = 0.0
+    for i, t in enumerate(TEXTS[lang], 1):
+        chunks = [np.asarray(a) for _, _, a in pipe(t, voice=p["voice"]) if a is not None]
+        audio = np.concatenate(chunks); w = os.path.join(d, f"raw{i}.wav"); sf.write(w, audio, 24000)
+        to_wav(w, os.path.join(d, f"s{i}.wav")); total += len(audio) / 24000
+    wall = time.time() - t1
+    write_meta(d, engine="kokoro-82m", voice=p["voice"], status="ok", load_s=round(load, 1), wall_s=round(wall, 1), audio_s=round(total, 1),
+               rtf=round(wall / total, 3), note="CPU, torch")
+
+
+def run_vieneu(lang, cid, p):
+    d = cand_dir(lang, cid); t0 = time.time()
+    from vieneu import Vieneu
+    tts = Vieneu(); load = time.time() - t0; t1 = time.time(); total = 0.0
+    for i, t in enumerate(TEXTS[lang], 1):
+        audio = tts.infer(text=t); w = os.path.join(d, f"raw{i}.wav"); tts.save(audio, w)
+        to_wav(w, os.path.join(d, f"s{i}.wav")); total += dur(os.path.join(d, f"s{i}.wav"))
+    wall = time.time() - t1
+    write_meta(d, engine="vieneu", status="ok", load_s=round(load, 1), wall_s=round(wall, 1), audio_s=round(total, 1), rtf=round(wall / total, 3),
+               note="default Vieneu() backbone (check docs for licence of the checkpoint it downloaded)")
+
+
+def run_vixtts(lang, cid, p):
+    d = cand_dir(lang, cid)
+    import torch, soundfile as sf
+    from huggingface_hub import snapshot_download
+    from TTS.tts.configs.xtts_config import XttsConfig
+    from TTS.tts.models.xtts import Xtts
+    t0 = time.time(); ck = snapshot_download("capleaf/viXTTS")
+    cfg = XttsConfig(); cfg.load_json(os.path.join(ck, "config.json")); m = Xtts.init_from_config(cfg)
+    m.load_checkpoint(cfg, checkpoint_dir=ck, use_deepspeed=False); load = time.time() - t0
+    # cloning reference = a synthetic (edge-tts) voice clip; NEVER a real person without consent
+    ref = os.path.join(RAW, "vi", "edge_namminh", "s1.wav")
+    if not os.path.exists(ref): raise RuntimeError("no reference clip (edge_namminh) in this job")
+    lat, emb = m.get_conditioning_latents(audio_path=[ref]); t1 = time.time(); total = 0.0
+    for i, t in enumerate(TEXTS[lang], 1):
+        out = m.inference(t, "vi", lat, emb); w = os.path.join(d, f"raw{i}.wav"); sf.write(w, out["wav"], 24000)
+        to_wav(w, os.path.join(d, f"s{i}.wav")); total += dur(os.path.join(d, f"s{i}.wav"))
+    wall = time.time() - t1
+    write_meta(d, engine="vixtts", status="ok", load_s=round(load, 1), wall_s=round(wall, 1), audio_s=round(total, 1), rtf=round(wall / total, 3),
+               note="XTTS-v2 fine-tune, voice cloned from an edge-tts clip; Coqui CPML = non-commercial")
+
+
+RUNNERS = {"edge": run_edge, "piper": run_piper, "kokoro": run_kokoro, "vieneu": run_vieneu, "vixtts": run_vixtts}
+
+
+def cmd_synth(engine):
+    for lang, lst in CANDS.items():
+        for cid, eng, p in lst:
+            if eng != engine: continue
+            if engine in ("vieneu", "vixtts") and lang != "vi": continue
+            if os.environ.get("LAB_ONLY") and f"{lang}/{cid}" != os.environ["LAB_ONLY"]: continue
+            try:
+                print(f"== {lang}/{cid}", flush=True); RUNNERS[engine](lang, cid, p)
+            except Exception as e:
+                traceback.print_exc(); write_meta(cand_dir(lang, cid), engine=engine, status="failed", error=repr(e)[:400])
+
+
+# ---------------------------------------------------------------- merge / score
+def norm_text(s):
+    s = unicodedata.normalize("NFC", s).lower()
+    return re.sub(r"[^\w]", "", s)
+
+
+def cer(ref, hyp):
+    a, b = norm_text(ref), norm_text(hyp)
+    if not a: return None
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return round(prev[-1] / len(a), 4)
+
+
+def build_track(lang, cid, wavs, out_mp3):
+    sil = os.path.join(RAW, "_sil.wav")
+    if not os.path.exists(sil):
+        sh("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", "0.35", sil)
+    lst = os.path.join(RAW, f"_{lang}_{cid}.txt")
+    with open(lst, "w") as f:
+        for i, w in enumerate(wavs):
+            if i: f.write(f"file '{os.path.abspath(sil)}'\n")
+            f.write(f"file '{os.path.abspath(w)}'\n")
+    # identical chain for every candidate: concat -> atempo -> loudnorm -> mono 44.1k mp3
+    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-af",
+       f"atempo={TEMPO},loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "1", "-b:a", "128k", out_mp3)
+
+
+def cmd_merge():
+    os.makedirs(OUT + "/blind", exist_ok=True); os.makedirs(OUT + "/key", exist_ok=True)
+    # reference clips (cached ElevenLabs Adam v3): mp3 -> wav, same pipeline afterwards
+    for lang in TEXTS:
+        d = cand_dir(lang, "adam_v3")
+        for i in (1, 2, 3): to_wav(os.path.join(HERE, "ref", f"{lang}_s{i}.mp3"), os.path.join(d, f"s{i}.wav"))
+        write_meta(d, engine="elevenlabs", voice="Adam pNInz6obpgDQGcFmaJgB eleven_v3", status="ok", rtf=None, note="cached reference clips, 0 new characters in CI")
+    from faster_whisper import WhisperModel
+    asr = WhisperModel(os.environ.get("LAB_ASR", "small"), device="cpu", compute_type="int8")
+    try:
+        import torch
+        mos = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
+    except Exception as e:
+        print("UTMOS unavailable:", repr(e)[:200]); mos = None
+    answers, scores, blind_files = {}, {}, []
+    rng = random.Random(int(os.environ.get("LAB_SEED", "20261202")))
+    for lang, lst in CANDS.items():
+        ok = []
+        for cid, eng, p in lst:
+            mp = os.path.join(RAW, lang, cid, "meta.json")
+            meta = json.load(open(mp)) if os.path.exists(mp) else {"status": "missing"}
+            scores.setdefault(lang, {})[cid] = dict(meta)
+            if meta.get("status") == "ok": ok.append(cid)
+        rng.shuffle(ok); letters = "ABCDEFGHIJ"
+        answers[lang] = {}
+        for k, cid in enumerate(ok):
+            L = letters[k]; fn = f"{lang}_{L}.mp3"; out = os.path.join(OUT, "blind", fn)
+            wavs = [os.path.join(RAW, lang, cid, f"s{i}.wav") for i in (1, 2, 3)]
+            build_track(lang, cid, wavs, out); answers[lang][fn] = cid; blind_files.append(fn)
+            s = scores[lang][cid]; s["file"] = fn; s["final_s"] = round(dur(out), 2)
+            wl = "vi" if lang == "vi" else lang.split("-")[0]
+            segs, _ = asr.transcribe(out, language=wl, beam_size=1, vad_filter=False)
+            hyp = " ".join(x.text.strip() for x in segs); s["asr"] = hyp
+            s["cer"] = cer(" ".join(TEXTS[lang]), hyp)
+            if mos is not None:
+                try:
+                    import torchaudio
+                    wav, sr = torchaudio.load(out); wav = torchaudio.functional.resample(wav, sr, 16000)
+                    s["utmos"] = round(float(mos(wav, 16000).mean()), 2)
+                except Exception as e:
+                    s["utmos"] = None; s["utmos_err"] = repr(e)[:120]
+            print(lang, fn, cid, "cer", s["cer"], "utmos", s.get("utmos"), "dur", s["final_s"], flush=True)
+    json.dump(answers, open(OUT + "/key/answers.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({"tempo": TEMPO, "loudnorm": "I=-16 TP=-1.5 LRA=11", "asr": os.environ.get("LAB_ASR", "small"), "texts": TEXTS, "scores": scores},
+              open(OUT + "/key/scores.json", "w"), ensure_ascii=False, indent=1)
+    lines = ["| lang | file | candidate | engine | CER | UTMOS* | dur s | RTF | status |", "|---|---|---|---|---|---|---|---|---|"]
+    for lang, lst in CANDS.items():
+        for cid, eng, p in lst:
+            s = scores[lang][cid]
+            lines.append(f"| {lang} | {s.get('file','-')} | {cid} | {s.get('engine', eng)} | {s.get('cer','-')} | {s.get('utmos','-')} | {s.get('final_s','-')} | {s.get('rtf','-')} | {s.get('status')} {s.get('note','') if s.get('status')!='ok' else ''} |")
+    open(OUT + "/key/results.md", "w").write("\n".join(lines) + "\n\n*UTMOS is trained on English: a rough proxy for other languages.\n")
+    open(OUT + "/blind/README.txt", "w").write(
+        "Blind test: for each language listen to <lang>_A.mp3 .. and rank them (naturalness, clarity, story-telling energy).\n"
+        "Every file has the same 3 sentences, atempo %.2f and loudnorm -16 LUFS. Do NOT open the other artifact (voice-lab-key) until you have ranked them.\n" % TEMPO)
+    print("\n".join(lines))
+
+
+# ---------------------------------------------------------------- hf metadata (licences) - free API, no token
+def cmd_meta():
+    os.makedirs(OUT + "/key", exist_ok=True); res = {}
+    for mid in ["hexgrad/Kokoro-82M", "capleaf/viXTTS", "pnnbao-ump/VieNeu-TTS", "pnnbao-ump/VieNeu-TTS-0.3B-q4-gguf", "hynt/F5-TTS-Vietnamese-ViVoice",
+                "rhasspy/piper-voices", "coqui/XTTS-v2", "speechbrain/tts-tacotron2-ljspeech"]:
+        try:
+            j = json.load(urllib.request.urlopen(f"https://huggingface.co/api/models/{mid}", timeout=30))
+            res[mid] = {"license": (j.get("cardData") or {}).get("license"), "language": (j.get("cardData") or {}).get("language"),
+                        "downloads": j.get("downloads"), "size_files": [(s["rfilename"]) for s in j.get("siblings", [])][:12]}
+            if mid == "hexgrad/Kokoro-82M":
+                pre = {}
+                for s in j.get("siblings", []):
+                    f = s["rfilename"]
+                    if f.startswith("voices/"): pre.setdefault(os.path.basename(f)[:2], []).append(os.path.basename(f)[:-3])
+                res[mid]["voice_prefixes"] = pre   # a=en-US b=en-GB e=es f=fr h=hi i=it j=ja p=pt-BR z=zh
+        except Exception as e:
+            res[mid] = {"error": repr(e)[:120]}
+    json.dump(res, open(OUT + "/key/hf_metadata.json", "w"), indent=1); print(json.dumps(res, indent=1)[:3000])
+
+
+# ---------------------------------------------------------------- karaoke test
+def words_of(lang): return " ".join(TEXTS[lang]).split()
+
+
+def est_times(words, total):
+    w = [len(x) + 1 for x in words]; s = sum(w); t = 0.0; out = []
+    for x, ww in zip(words, w):
+        out.append((t, t + total * ww / s)); t += total * ww / s
+    return out
+
+
+def fill_gaps(ts, total):
+    n = len(ts)
+    for i in range(n):
+        if ts[i] is None:
+            a = max([j for j in range(i) if ts[j] is not None], default=None); b = min([j for j in range(i + 1, n) if ts[j] is not None], default=None)
+            lo = ts[a][1] if a is not None else 0.0; hi = ts[b][0] if b is not None else total
+            gap = [j for j in range(n) if ts[j] is None and (a is None or j > a) and (b is None or j < b)]
+            step = (hi - lo) / len(gap); k = gap.index(i); ts[i] = (lo + k * step, lo + (k + 1) * step)
+    return ts
+
+
+def whisper_times(wav, lang, words, asr):
+    import difflib
+    segs, _ = asr.transcribe(wav, language=("vi" if lang == "vi" else lang.split("-")[0]), word_timestamps=True, beam_size=1)
+    hw = [(norm_text(w.word), w.start, w.end) for s in segs for w in s.words]
+    a = [norm_text(x) for x in words]; b = [h[0] for h in hw]; ts = [None] * len(words)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1): ts[i1 + k] = (hw[j1 + k][1], hw[j1 + k][2])
+    return fill_gaps(ts, dur(wav)), sum(t is not None for t in ts)
+
+
+def ctc_times(wav, lang, words):
+    import torch
+    from ctc_forced_aligner import load_audio, load_alignment_model, generate_emissions, preprocess_text, get_alignments, get_spans, postprocess_results
+    model, tok = load_alignment_model("cpu", dtype=torch.float32)
+    audio = load_audio(wav, model.dtype, "cpu"); em, stride = generate_emissions(model, audio, batch_size=4)
+    text = " ".join(words); ts_, tx = preprocess_text(text, romanize=True, language={"vi": "vie", "en": "eng"}[lang])
+    seg, sc, blank = get_alignments(em, ts_, tok); spans = get_spans(ts_, seg, blank); res = postprocess_results(tx, spans, stride, sc)
+    return [(r["start"], r["end"]) for r in res]
+
+
+def ass_file(words, ts, lang, path):
+    def cs(x): return int(round(x * 100))
+    def hms(x): h = int(x // 3600); m = int(x % 3600 // 60); return f"{h}:{m:02d}:{x % 60:05.2f}"
+    head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 540\nPlayResY: 960\n\n[V4+ Styles]\n"
+            "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
+            "Style: K,DejaVu Sans,34,&H0000E5FF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,3,0,2,30,30,330,1\n\n"
+            "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
+    n = [len(s.split()) for s in TEXTS[lang]]; i = 0; ev = []
+    for c in n:
+        seg = list(range(i, i + c)); i += c; s0 = ts[seg[0]][0]; s1 = ts[seg[-1]][1]; cur = s0; txt = ""
+        for k in seg:
+            if ts[k][0] > cur: txt += "{\\k%d}" % cs(ts[k][0] - cur)
+            txt += "{\\k%d}%s " % (cs(ts[k][1] - ts[k][0]), words[k]); cur = ts[k][1]
+        ev.append(f"Dialogue: 0,{hms(s0)},{hms(s1 + 0.3)},K,,0,0,0,,{txt.strip()}")
+    open(path, "w", encoding="utf-8").write(head + "\n".join(ev) + "\n")
+
+
+def cmd_karaoke():
+    from faster_whisper import WhisperModel
+    asr = WhisperModel(os.environ.get("LAB_ASR", "small"), device="cpu", compute_type="int8")
+    os.makedirs(OUT + "/key/karaoke", exist_ok=True); report = {}
+    for lang, cid in (("vi", "edge_namminh"), ("en", "edge_andrew")):
+        wavs = [os.path.join(RAW, lang, cid, f"s{i}.wav") for i in (1, 2, 3)]
+        sil = os.path.join(RAW, "_sil.wav")
+        if not os.path.exists(sil):
+            sh("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", "0.35", sil)
+        lst = os.path.join(RAW, f"_k_{lang}.txt")
+        open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" + (f"file '{os.path.abspath(sil)}'\n" if i < 2 else "") for i, x in enumerate(wavs)))
+        wav = os.path.join(OUT, "key/karaoke", f"{lang}_{cid}.wav"); sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, wav)
+        total = dur(wav); words = words_of(lang); methods = {}
+        methods["estimate"] = est_times(words, total)
+        try: methods["whisper_words"], matched = whisper_times(wav, lang, words, asr); report[f"{lang}_whisper_matched"] = f"{matched}/{len(words)}"
+        except Exception as e: report[f"{lang}_whisper_err"] = repr(e)[:200]
+        try: methods["ctc_forced_aligner"] = ctc_times(wav, lang, words)
+        except Exception as e: report[f"{lang}_ctc_err"] = repr(e)[:200]
+        ref = methods.get("ctc_forced_aligner") or methods.get("whisper_words")
+        for name, ts in methods.items():
+            if len(ts) != len(words): report[f"{lang}_{name}_err"] = f"{len(ts)} spans for {len(words)} words"; continue
+            if ref is not None and ref is not ts and len(ref) == len(ts):
+                report[f"{lang}_{name}_mean_abs_start_diff_vs_{'ctc' if methods.get('ctc_forced_aligner') else 'whisper'}_s"] = round(sum(abs(a[0] - b[0]) for a, b in zip(ts, ref)) / len(ts), 3)
+            ass = os.path.join(OUT, "key/karaoke", f"{lang}_{name}.ass"); ass_file(words, ts, lang, ass)
+            mp4 = os.path.join(OUT, "key/karaoke", f"{lang}_{name}.mp4")
+            sh("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x101820:s=540x960:d={total + 0.5}", "-i", wav, "-vf", f"ass={ass}",
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-shortest", mp4)
+            json.dump([[round(a, 3), round(b, 3)] for a, b in ts], open(os.path.join(OUT, "key/karaoke", f"{lang}_{name}.json"), "w"))
+        report[f"{lang}_audio_s"] = round(total, 1)
+    json.dump(report, open(OUT + "/key/karaoke/report.json", "w"), indent=1); print(json.dumps(report, indent=1))
+
+
+if __name__ == "__main__":
+    c = sys.argv[1]
+    if c == "synth": cmd_synth(sys.argv[2])
+    elif c == "merge": cmd_merge()
+    elif c == "meta": cmd_meta()
+    elif c == "karaoke": cmd_karaoke()
+    else: sys.exit(__doc__)

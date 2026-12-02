@@ -1,4 +1,4 @@
-const V='asg-e96607b1ba',SHELL=['/offline.html','/favicon.svg','/img/logo-horizontal.svg','/android-chrome-192x192.png'];
+const V='asg-a27fe23d96',SHELL=['/offline.html','/favicon.svg','/img/logo-horizontal.svg','/android-chrome-192x192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 function trim(c){c.keys().then(k=>{if(k.length>80)c.delete(k[8]).then(()=>trim(c))})}

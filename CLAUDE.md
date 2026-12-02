@@ -14,6 +14,8 @@ Multi-language AI-tools explainer channels (YouTube Shorts + Facebook Reels). Ow
 
 - **Credit-saving test protocol (owner rule)**: ElevenLabs credits are scarce (free 10k chars/month). Test voice/video changes with ONE language first (Vietnamese `vi.v2`), one short scene/sample (<200 chars) before a full script, and only after the owner approves scale to the other languages. Never regenerate audio that is cached; change tempo/visuals/subtitles without re-voicing (tempo and karaoke use cached mp3 + alignment). Estimate characters before any TTS call (budget guard), stop early if short, never ship a silent video (workflow must fail). Prefer free TTS (edge-tts) for experiments and volume. Report credits used in every render summary.
 
+- **Video stages (owner rule)**: 1) script/visual approval on a SILENT draft render (free, estimated timing, karaoke text timed by estimate, "DRAFT" chip, no TTS calls); 2) owner approves visuals/subtitles; 3) ONLY THEN voice (ElevenLabs/free TTS) + alignment + final re-timed render = last step. Never spend voice credits before the silent draft is approved. Review queue states: `draft_silent` → `visual_approved` → `voiced` → `final_review` → `approved`.
+
 ## Model routing (save tokens)
 Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet = code, designs, multi-step; Haiku = mechanical Chrome clicking with a written recipe. Parallel sessions must own **disjoint files**; give each a full brief. Keep each session < ~35% context, then write notes here and restart.
 

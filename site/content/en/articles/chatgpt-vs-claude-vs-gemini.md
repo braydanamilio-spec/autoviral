@@ -5,6 +5,9 @@ description: A criteria-based way to pick an AI assistant: task fit, context siz
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
+value: A routing table, a worked token-cost calculation with stated assumptions and a pitfall list that make the 3-task test faster and harder to bias.
+verified: 2026-12-02
+sources: Claude models overview and pricing (Anthropic docs)|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI models (API docs)|https://developers.openai.com/api/docs/models;;Gemini models|https://aistudio.google.com/docs/models;;Data controls FAQ (OpenAI Help)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Is my data used for model training? (Anthropic privacy center)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
 "Which AI assistant is best?" is one of the most common questions beginners ask, and one of the least useful. Products from OpenAI, Anthropic and Google change often. Features move between plans, new models appear, and any ranking you read today may be out of date next month. A better question is: **which assistant fits my work, my budget and my privacy needs?**
@@ -15,7 +18,7 @@ This guide does not rank ChatGPT, Claude or Gemini and does not list feature tab
 
 Public comparisons often have three problems:
 
-- **They go stale.** Models, limits and plans are updated frequently. Always check each provider's current documentation for what a plan includes.
+- **They go stale.** Models, limits and plans are updated frequently. Always check each provider's current documentation for what a plan includes, such as the [Anthropic models overview](https://platform.claude.com/docs/en/about-claude/models/overview), the [OpenAI models page](https://developers.openai.com/api/docs/models) and the [Gemini models page](https://aistudio.google.com/docs/models).
 - **They test someone else's tasks.** A benchmark about puzzles says little about whether the assistant writes good emails in your tone or reads your spreadsheets sensibly.
 - **They ignore your context.** A tool that is perfect for a developer may be unnecessary for a teacher, and the other way around.
 
@@ -37,19 +40,19 @@ Assistants differ in tone, structure, how closely they follow instructions and h
 
 ## Criterion 2: Context size and file handling
 
-The [context window](/guides/context-window-explained/) is how much text a model can consider at once. If you work with long reports, contracts, transcripts or large codebases, check:
+The [context window]((@guide:context)) is how much text a model can consider at once. If you work with long reports, contracts, transcripts or large codebases, check:
 
 - how much text or how many files the product accepts in a single conversation
 - what happens when you go over the limit (error, truncation or automatic summary)
 - whether the chat app and the developer API have different limits
 
-A bigger window is not automatically better. Long inputs cost more [tokens](/guides/what-are-tokens/), can slow replies, and models may use information in a very long input less reliably. Match the size to your real documents rather than choosing the biggest number.
+A bigger window is not automatically better. Long inputs cost more [tokens]((@guide:tokens)), can slow replies, and models may use information in a very long input less reliably. Match the size to your real documents rather than choosing the biggest number.
 
 ## Criterion 3: Privacy and data controls
 
 Before pasting anything sensitive, read the privacy settings of each product. Look for answers to these questions in the provider's current documentation:
 
-1. Is my conversation used to improve models, and can I turn that off?
+1. Is my conversation used to improve models, and can I turn that off? (For example, [OpenAI's data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq) and [Anthropic's training-data article](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) each describe their own toggle and what temporary or incognito chats do.)
 2. How long are conversations kept, and can I delete them?
 3. Are the rules different for free, paid, team and enterprise plans?
 4. Is there a temporary or incognito mode?
@@ -77,7 +80,7 @@ An assistant is more useful when it connects to the tools you already use. Consi
 
 - Does it work with your email, calendar, documents or cloud storage?
 - Is there a mobile app and a desktop app that fit how you work?
-- Can it connect to other tools through plugins, connectors or standards like [MCP](/guides/what-is-mcp/)?
+- Can it connect to other tools through plugins, connectors or standards like [MCP]((@guide:mcp))?
 - If you build things, what do the API, SDKs and developer tools look like?
 - Are you already inside one company's ecosystem (for example, a workspace suite you use daily) where an assistant is built in?
 
@@ -88,7 +91,7 @@ Integration often decides daily comfort more than raw model quality, because the
 Here is a method that takes about an hour and gives you evidence instead of opinions.
 
 1. **Pick three real tasks** from your own work. Choose different types, such as one writing task, one analysis or summarizing task, and one that uses your files or a longer input.
-2. **Write one prompt per task** and keep it identical across assistants. A good starting point is our guide to [writing better prompts](/guides/write-better-prompts/).
+2. **Write one prompt per task** and keep it identical across assistants. A good starting point is our guide to [writing better prompts]((@guide:prompts)).
 3. **Run each prompt in each assistant**, using the plan you would actually pay for or already use. Save the outputs.
 4. **Score each result** from 1 to 5 on the same criteria. Do it without looking at which assistant produced which answer if a friend can shuffle the files for you.
 5. **Add the practical scores**: speed, ease of use, privacy comfort and cost.
@@ -106,11 +109,41 @@ A simple score sheet:
 | Privacy comfort | | | |
 | Cost fit | | | |
 
-Check facts in every output. A confident answer is not necessarily a correct one, as explained in our article on [AI hallucinations](/guides/ai-hallucinations-explained/).
+Check facts in every output. A confident answer is not necessarily a correct one, as explained in our article on [AI hallucinations]((@guide:hallucination)).
 
 ## Using more than one assistant
 
-You do not have to choose only one. Many people keep a main assistant for daily work and a second for particular jobs, or compare answers on important questions. Free tiers make this cheap to try, and our [free AI tools workflow](/guides/free-ai-tools-workflow/) shows one way to combine them. Just keep a rule about what data may go into which tool.
+You do not have to choose only one. Many people keep a main assistant for daily work and a second for particular jobs, or compare answers on important questions. Free tiers make this cheap to try, and our [free AI tools workflow]((@guide:free-workflow)) shows one way to combine them. Just keep a rule about what data may go into which tool.
+
+## Go deeper: routing, cost math and pitfalls
+
+This article is about choosing for general work. For a coding-specific angle see [ChatGPT vs Claude for coding](@guide:chatgpt-vs-claude-coding), and for a model-size decision inside one provider see [which AI model to use](@guide:choosing-an-ai-model).
+
+### A routing table instead of one winner
+
+| If your main need is... | Weigh most | Trade-off |
+| --- | --- | --- |
+| Occasional writing and questions | Free tier limits, ease of use | Caps and slower access at busy times |
+| Long documents | Context limit, file upload rules | More tokens cost more and may be used unevenly |
+| Work inside one office suite | Built-in integration | Tied to one ecosystem |
+| Sensitive data | Plan-level data terms, admin controls | Business plans cost more |
+| Building an app | API price per token, SDK quality | Chat subscription does not cover API use |
+
+### Worked cost calculation (assumptions stated)
+
+Suppose you summarize reports through an API. Assumptions: 15,000 input tokens and 1,000 output tokens per report, 100 reports per month, and a price of $2 per million input tokens and $10 per million output tokens, which is what Anthropic's [models overview](https://platform.claude.com/docs/en/about-claude/models/overview) listed for one model on 2026-12-02. Input: 15,000 x 100 = 1.5M tokens = $3.00. Output: 1,000 x 100 = 0.1M tokens = $1.00. Total about $4 per month. Swap in the current price of each candidate from its own page and your real token counts (see [what tokens are](@guide:tokens)). For light use the API can cost less than a subscription, but for heavy interactive use a flat plan may win. Run the numbers for your volume.
+
+### Pitfalls that bias a comparison
+
+- Testing different prompts, or different model tiers, per assistant.
+- Judging by the first reply only, not a follow-up edit.
+- Reading answer length as quality.
+- Comparing a free tier of one product with a paid tier of another.
+- Forgetting that products change: write the date and plan next to each score.
+
+Also keep a risk lens: the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is voluntary guidance for organizations that need a formal way to judge AI tools, and it is a useful vocabulary if your workplace asks why you chose one.
+
+**When this advice does NOT apply:** if your employer already mandates a tool, or only one product is approved for your data, the comparison is moot. If you only chat a few times a week, a one-hour test is more effort than the choice deserves.
 
 ## Key takeaways
 
@@ -119,6 +152,15 @@ You do not have to choose only one. Many people keep a main assistant for daily 
 - Test three of your own real tasks side by side with identical prompts and score them.
 - Read each provider's current documentation for limits, plans and data policies.
 - Verify facts whichever assistant you choose, and avoid pasting sensitive data unless you understand the settings.
+
+**Sources (checked 2026-12-02)**
+
+- [Claude models overview and pricing, Anthropic docs](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [OpenAI models, API docs](https://developers.openai.com/api/docs/models)
+- [Gemini models](https://aistudio.google.com/docs/models)
+- [Data controls FAQ, OpenAI Help](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [Is my data used for model training? Anthropic privacy center](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## FAQ
 

@@ -5,9 +5,12 @@ description: MCP is an open standard for connecting AI apps to tools and data. L
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
+value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+verified: 2026-12-02
+sources: Introducing the Model Context Protocol (Anthropic, 25 Nov 2024)|https://www.anthropic.com/news/model-context-protocol;;MCP specification|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (official quickstart)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
 ---
 
-If you follow AI news, you will have seen the letters **MCP** next to words like "connectors", "integrations" and "agents". MCP stands for **Model Context Protocol**. It is an open standard that Anthropic introduced in late 2024 to give AI applications one common way to connect to tools and data. Since then, many other companies and open-source projects have built support for it.
+If you follow AI news, you will have seen the letters **MCP** next to words like "connectors", "integrations" and "agents". MCP stands for **Model Context Protocol**. It is an open standard that Anthropic [announced on 25 November 2024](https://www.anthropic.com/news/model-context-protocol) to give AI applications one common way to connect to tools and data. Since then, many other companies and open-source projects have built support for it.
 
 This guide explains MCP without jargon: what problem it solves, how the pieces fit together, the three main concepts, the difference between local and remote servers, and the security habits you need before you plug anything in.
 
@@ -15,7 +18,7 @@ This guide explains MCP without jargon: what problem it solves, how the pieces f
 
 A language model on its own can only work with the text you give it. To be useful in real work, it often needs to reach outside: read a file, search a database, check a calendar, create a ticket. Before a shared standard, every AI app needed a custom integration for every tool. If you have five apps and ten tools, that could mean up to fifty separate connections to build and maintain.
 
-MCP offers a common "plug shape." A tool is wrapped once as an MCP **server**, and any AI app that speaks MCP can use it. A popular analogy is a universal port: instead of a different cable for every device, you use one standard connector.
+MCP offers a common "plug shape." A tool is wrapped once as an MCP **server**, and any AI app that speaks MCP can use it. The [specification](https://modelcontextprotocol.io/specification/latest) describes messages in JSON-RPC 2.0 between hosts, clients and servers, and it took inspiration from the Language Server Protocol. A popular analogy is a universal port: instead of a different cable for every device, you use one standard connector.
 
 ## The basic architecture
 
@@ -45,7 +48,7 @@ MCP servers can offer three kinds of things:
 | **Resources** | Data the app can read as context | A file, a document, a database record |
 | **Prompts** | Reusable prompt templates the user can choose | "Summarize this report in a standard format" |
 
-A rule of thumb: **tools do things, resources provide information, prompts provide starting points.** A single server may offer just one of these or all three. Not every AI app supports every concept, so check the documentation of the app you use.
+A rule of thumb: **tools do things, resources provide information, prompts provide starting points.** A single server may offer just one of these or all three. Not every AI app supports every concept, so check the documentation of the app you use. If you want to build one, follow our [MCP server tutorial](@guide:mcp-server-tutorial).
 
 ## Local versus remote servers
 
@@ -66,11 +69,11 @@ Some everyday examples of what an MCP-enabled assistant could do, depending on w
 - create or update tasks in a project tool
 - help a coding assistant inspect a repository
 
-MCP is one way an [AI agent](/guides/ai-agents-explained/) gets its hands and eyes. Tools such as [Claude Code](/guides/claude-code-beginner-guide/) can use MCP servers to extend what they can do. It also complements [RAG](/guides/rag-for-beginners/): a server can be the bridge through which an assistant retrieves relevant data.
+MCP is one way an [AI agent]((@guide:agents)) gets its hands and eyes. Tools such as [Claude Code]((@guide:claude-code)) can use MCP servers to extend what they can do. It also complements [RAG]((@guide:rag)): a server can be the bridge through which an assistant retrieves relevant data.
 
 ## Security: the part not to skip
 
-Giving an AI access to tools means giving it the power to act, so apply the same caution you would to any software with access to your accounts.
+Giving an AI access to tools means giving it the power to act, so apply the same caution you would to any software with access to your accounts (our guide to [using AI safely](@guide:safety) covers the general habits).
 
 ### Use least privilege
 
@@ -105,13 +108,69 @@ Disable servers you are not using, review your connected list occasionally and c
 5. Test with harmless data and watch what the assistant asks to do.
 6. Expand step by step only if you are comfortable.
 
+## Go deeper: a minimal server, the threat model and a checklist
+
+MCP is the plumbing; [AI agents](@guide:agents) are the users of it. For the step-by-step build see the [MCP server tutorial](@guide:mcp-server-tutorial). Here is the shortest useful shape.
+
+### A minimal server (Python, stdio)
+
+The [official quickstart](https://modelcontextprotocol.io/docs/develop/build-server) installs `mcp[cli]` with `uv`, needs Python 3.10 or higher and says to use Python SDK 2.0.0 or higher. SDK class names have changed between versions, so **check the current docs** before copying.
+
+```python
+# Sketch based on the official quickstart. Names in quotes are placeholders.
+from mcp.server import MCPServer
+
+mcp = MCPServer("notes-demo")          # server name shown to the client
+
+@mcp.tool()
+async def word_count(text: str) -> str:
+    """Count the words in a piece of text."""   # the model reads this description
+    return str(len(text.split()))
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")          # local server started by the AI app
+```
+
+The quickstart warns that a stdio server must never write to stdout (so no `print()`), because that corrupts the JSON-RPC messages. Log to stderr instead.
+
+### Threats and mitigations
+
+The spec's [security principles](https://modelcontextprotocol.io/specification/latest) say users must consent before data is shared or any tool is invoked, that tools represent arbitrary code execution, and that tool descriptions should be treated as untrusted unless the server is trusted. The protocol cannot enforce this, so the host and you must.
+
+| Risk | Example | Mitigation |
+| --- | --- | --- |
+| Over-broad scope | File server pointed at your whole disk | One folder, read-only |
+| Untrusted tool text | A description or result with hidden instructions | Trusted sources only, keep approvals on |
+| Prompt injection via content | A web page the assistant reads | Do not combine untrusted input, private data and send-out tools |
+| Excessive agency | A tool that can delete or pay | Split read and write tools, require confirmation |
+| Leaked secrets | Token in a config you share | Env variables, short-lived narrow tokens |
+
+These map to entries such as Prompt Injection and Excessive Agency in the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+
+### Pre-install checklist
+
+1. Who maintains it, and can you read the source?
+2. What exact permissions or scopes does it ask for?
+3. Does it run locally with your user rights, or remotely with your data leaving the machine?
+4. Can you start with a throwaway account and read-only access?
+5. Do you know how to remove it and revoke its token?
+
+**When this advice does NOT apply:** if you only use a hosted app's built-in connectors with an admin-managed policy, much of this is handled for you, though the least-privilege idea still holds. And for a one-off task, a plain script or API call may be simpler than MCP.
+
 ## Key takeaways
 
-- MCP is an open standard, introduced by Anthropic in late 2024, for connecting AI apps (clients) to tools and data (servers).
+- MCP is an open standard, introduced by Anthropic in November 2024, for connecting AI apps (clients) to tools and data (servers).
 - It replaces many custom integrations with one common way to connect.
 - Servers can offer tools (actions), resources (data) and prompts (templates).
 - Local servers run on your machine; remote servers run online. Neither is automatically safe.
 - Use least privilege, trust only servers you trust, watch for prompt injection and keep approvals on.
+
+**Sources (checked 2026-12-02)**
+
+- [Introducing the Model Context Protocol, Anthropic, 25 Nov 2024](https://www.anthropic.com/news/model-context-protocol)
+- [MCP specification](https://modelcontextprotocol.io/specification/latest)
+- [Build an MCP server, official quickstart](https://modelcontextprotocol.io/docs/develop/build-server)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## FAQ
 

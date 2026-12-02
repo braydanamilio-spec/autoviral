@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }   # no pip cache: repo has no requirements file (setup-python fails on cache: pip without one)
-      - run: pip install pyyaml pyflakes shellcheck-py
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh && pip install pyyaml pyflakes shellcheck-py
       - name: Workflow YAML + security lint
         run: python3 tests/check_workflows.py
       - name: JSON validity
@@ -53,7 +53,7 @@ jobs:
           git ls-files '*.py' | xargs python3 -m pyflakes 2>&1 | grep -v -e 'imported but unused' -e 'assigned to but never used' -e 'unable to detect undefined names' -e 'f-string is missing placeholders' | tee /tmp/pyflakes.txt || true
           test ! -s /tmp/pyflakes.txt
       - name: Shell syntax (+ shellcheck warnings)
-        run: bash tests/check_shell.sh
+        run: bash tests/ci_run.sh shell-syntax bash tests/check_shell.sh
       - name: Node syntax of worker/dashboard JS
         run: |
           for f in $(git ls-files 'cloudflare/*.js' 'site/static/*.js' 'dashboard/*.js' 'site/apps/**/*.js' 'site/tools/**/*.js'); do node --check "$f" 2>&1 | head -5 || true; done
@@ -75,7 +75,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-core && pip install pillow
       - name: Collision test (--check) on all Short scripts
         working-directory: render
-        run: python3 render.py --check $(ls *.json | grep -v -e voice.json -e '^_')
+        run: bash ../tests/ci_run.sh render-check python3 render.py --check $(ls *.json | grep -v -e voice.json -e '^_')
       - name: Direct-style lint (--direct, warnings; fails only on brand/logo errors)
         working-directory: render
         run: python3 render.py --direct $(ls *.json | grep -v -e voice.json -e '^_')
@@ -105,7 +105,8 @@ jobs:
       - name: Build tools hub (if present)
         run: test -f site/apps/build_apps.py && python3 site/apps/build_apps.py || true
       - name: SEO audit (FAIL must be 0)
-        run: python3 site/seo_audit.py | tee /tmp/seo.txt; grep -q 'FAIL=0' /tmp/seo.txt
+        run: |
+          python3 site/seo_audit.py | tee /tmp/seo.txt; grep -q 'FAIL=0' /tmp/seo.txt || { echo "::error title=seo-audit failed::$(grep -E 'FAIL' /tmp/seo.txt | head -8 | cut -c1-250 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
       - name: Broken internal links
         run: python3 tests/check_links.py site/public
       - name: Size budgets (<150KB/page, repo size)

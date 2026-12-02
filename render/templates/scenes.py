@@ -154,15 +154,15 @@ def install(R):
         s = 32
         while True:
             f = font(s, True); lh = int(s * 1.22); rows = [wrap(d, it, f, w - 34) for it in items]
-            tot = sum(len(r) * lh + 14 for r in rows)
-            if (tot <= h and all(tw(d, l, f)[0] <= w - 34 for r in rows for l in r)) or s <= 20: break
+            tot = sum(len(r) * lh + 9 for r in rows)
+            if (tot <= h and all(tw(d, l, f)[0] <= w - 34 for r in rows for l in r)) or s <= 16: break
             s -= 2
         yy = y
         for i, r in enumerate(rows):
             a = ease((t - t0 - i * .2) * 3)
             d.ellipse((x, yy + lh / 2 - 6, x + 12, yy + lh / 2 + 6), fill=mix(col, a))
             for j, l in enumerate(r): text_c(d, l, yy + j * lh, f, C["white"], a, glow=False, x=x + 30, name=f"{name}{i}.{j}", parent=parent)
-            yy += len(r) * lh + 14
+            yy += len(r) * lh + 9
 
     # ---------- 3. versus ----------
     def versus(d, sc, t, dur):
@@ -170,9 +170,9 @@ def install(R):
         for k, (rc, key) in enumerate(((A, "a"), (B, "b"))):
             spec = sc[key]; col = C[spec.get("color", "red" if k == 0 else "green")]; a = ease((t - k * .5) * 3); nm = f"vs:{key}"
             panel(d, *rc, col, a, name=nm, ticks=True)
-            tf = fit_font(d, spec["title"], 44, rc[2] - rc[0] - 60, True)
+            tf = fit_font(d, spec["title"], int(min(44, (rc[3] - rc[1]) * .17)), rc[2] - rc[0] - 60, True)
             text_c(d, spec["title"], rc[1] + 26, tf, col, a, cx=(rc[0] + rc[2]) / 2, name=f"{nm}:title", parent=nm)
-            bullets(d, f"{nm}:i", spec["items"], rc[0] + 34, rc[1] + 26 + tw(d, spec["title"], tf)[1] + 44, rc[2] - rc[0] - 68, rc[3] - rc[1] - 130, col, t, nm, t0=.4 + k * .5)
+            bullets(d, f"{nm}:i", spec["items"], rc[0] + 34, rc[1] + 26 + tw(d, spec["title"], tf)[1] + 34, rc[2] - rc[0] - 68, rc[3] - rc[1] - 108, col, t, nm, t0=.4 + k * .5)
         connector(d, "vs", mid, t, land)
 
     # ---------- 4. beforeafter / 5. mythfact (text panels) ----------

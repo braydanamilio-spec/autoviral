@@ -1,14 +1,16 @@
 ---
 id: choose-approach
 title: Prompt, RAG hay fine-tuning: nên chọn cách nào?
-description: Thứ tự quyết định đơn giản: prompt trước, RAG cho kiến thức, fine-tuning cho hành vi ở quy mô lớn, kèm ví dụ.
+description: Thứ tự quyết định đơn giản: prompt trước, RAG cho kiến thức, fine-tuning cho hành vi ở quy mô lớn, kèm cách chẩn đoán, ví dụ và mẫu đánh giá.
 date: 2026-12-02
 order: 16
 resource: choose-approach
 related: rag, prompts, context
+verified: 2026-12-02
+value: A diagnose-first decision rule (missing knowledge vs inconsistent behaviour), a per-query RAG token-overhead calculation with stated assumptions, and a copy-paste eval-case template to compare prompt, RAG and fine-tuning on the same inputs.
 ---
 
-Khi một mô hình AI đa dụng chưa cho ra kết quả như ý, có ba hướng chính để cải thiện: viết **prompt** tốt hơn, kết nối nó với tài liệu của bạn bằng **RAG (truy xuất để tăng cường sinh văn bản)**, hoặc **fine-tuning** nó trên các ví dụ của riêng bạn. Nhiều người nhảy thẳng sang lựa chọn phức tạp nhất vì nghe có vẻ chuyên nghiệp nhất. Đó thường là sai lầm. Bài này đưa ra thứ tự thực hiện rõ ràng, giải thích mỗi hướng thật sự giải quyết điều gì, và chỉ cách quyết định bằng bằng chứng thay vì phỏng đoán.
+Khi một mô hình AI đa dụng chưa cho ra kết quả như ý, có ba hướng chính để cải thiện: viết **prompt** tốt hơn, kết nối nó với tài liệu của bạn bằng **RAG (truy xuất để tăng cường sinh văn bản)**, hoặc **fine-tuning** nó trên các ví dụ của riêng bạn. Nhiều người nhảy thẳng sang lựa chọn phức tạp nhất vì nghe có vẻ chuyên nghiệp nhất. Đó thường là sai lầm. Hướng dẫn tối ưu độ chính xác của OpenAI cũng coi prompt engineering là điểm bắt đầu và coi RAG, fine-tuning là các công cụ bổ sung nhau ([OpenAI: Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy)). Bài này đưa ra thứ tự thực hiện rõ ràng, giải thích mỗi hướng thật sự giải quyết điều gì, và chỉ cách quyết định bằng bằng chứng thay vì phỏng đoán.
 
 ## Tóm tắt trong một câu
 
@@ -20,7 +22,7 @@ Hãy bắt đầu từ cách rẻ nhất và dễ đổi nhất, và chỉ chuy�
 
 ## Hướng 1: Prompt
 
-Prompt là viết chỉ dẫn rõ ràng, cung cấp bối cảnh, đưa ví dụ và quy định định dạng đầu ra. Xem [viết prompt tốt hơn](/vi/guides/viet-prompt-tot-hon/) và [system prompt](/vi/guides/system-prompt-la-gi/).
+Prompt là viết chỉ dẫn rõ ràng, cung cấp bối cảnh, đưa ví dụ và quy định định dạng đầu ra. Xem [viết prompt tốt hơn](@guide:prompts) và [system prompt](@guide:system-prompts).
 
 **Phù hợp với:** phần lớn tác vụ. Giọng điệu, định dạng, vai trò, hướng dẫn từng bước, ví dụ mẫu và những việc dựa vào kiến thức chung.
 
@@ -30,7 +32,7 @@ Prompt là viết chỉ dẫn rõ ràng, cung cấp bối cảnh, đưa ví dụ
 
 ## Hướng 2: RAG
 
-RAG tìm các đoạn liên quan trong tài liệu của bạn vào lúc có câu hỏi và đặt chúng vào prompt, để mô hình trả lời dựa trên tài liệu đó. Bài [RAG cho người mới](/vi/guides/rag-cho-nguoi-moi/) giải thích cơ chế.
+RAG tìm các đoạn liên quan trong tài liệu của bạn vào lúc có câu hỏi và đặt chúng vào prompt, để mô hình trả lời dựa trên tài liệu đó. Bài [RAG cho người mới](@guide:rag) giải thích cơ chế, [hướng dẫn RAG từng bước](@guide:rag-hands-on-tutorial) cho phần thực hành, và ý tưởng gốc nằm trong [bài báo RAG của Lewis và cộng sự](https://arxiv.org/abs/2005.11401).
 
 **Phù hợp với:** câu hỏi về kiến thức riêng tư, chuyên biệt hoặc hay thay đổi: sách hướng dẫn sản phẩm, chính sách, cơ sở kiến thức, tài liệu mới. Nó cũng giúp bạn dẫn nguồn và giảm việc bịa, vì mô hình được chỉ vào văn bản thật.
 
@@ -40,7 +42,7 @@ RAG tìm các đoạn liên quan trong tài liệu của bạn vào lúc có câ
 
 ## Hướng 3: Fine-tuning
 
-Fine-tuning tiếp tục huấn luyện một mô hình trên các ví dụ đầu vào và đầu ra lý tưởng của riêng bạn, để hành vi mới được tích hợp sẵn. Mô hình nào được hỗ trợ và phương pháp ra sao tùy nhà cung cấp, nên hãy xem tài liệu hiện hành.
+Fine-tuning tiếp tục huấn luyện một mô hình trên các ví dụ đầu vào và đầu ra lý tưởng của riêng bạn, để hành vi mới được tích hợp sẵn. Mô hình nào được hỗ trợ và phương pháp ra sao tùy nhà cung cấp, nên hãy xem tài liệu hiện hành, ví dụ [hướng dẫn fine-tuning của OpenAI](https://developers.openai.com/api/docs/guides/fine-tuning), vốn cũng khuyên xây bộ đánh giá và thử prompt trước.
 
 **Phù hợp với:** **hành vi, phong cách hoặc định dạng** nhất quán ở quy mô lớn: luôn viết theo giọng thương hiệu, tạo đầu ra có cấu trúc nghiêm ngặt, phân loại theo nhóm của riêng bạn, hoặc làm một việc hẹp một cách đáng tin cậy với prompt ngắn. Nó có thể giúp bạn bớt phụ thuộc vào chỉ dẫn dài.
 
@@ -68,7 +70,7 @@ Hãy đi theo các bậc thang sau:
 | Prompt phình to với nhiều quy tắc và ví dụ | Cân nhắc fine-tuning hoặc tái cấu trúc |
 | Mô hình bịa khi hỏi về dữ liệu của ta | RAG cộng quy tắc trong prompt: nói "tôi không biết" |
 
-## Ví dụ
+## Ví dụ minh họa (giả định, không phải khách hàng thật)
 
 **Đội hỗ trợ muốn trả lời từ trung tâm trợ giúp.** Vấn đề là kiến thức, không phải phong cách. Dùng prompt cho giọng điệu, rồi thêm RAG trên các bài trợ giúp. Fine-tuning không nên là bước đầu vì bài viết thay đổi.
 
@@ -90,6 +92,27 @@ Dù chọn hướng nào, bạn cần cách biết nó có hiệu quả không.
 
 Nếu không đo được sự cải thiện, bạn không thể biết một hướng tốn kém có đáng không.
 
+## Đi sâu hơn
+
+**Chẩn đoán trước khi chọn.** Với mỗi câu trả lời sai, hỏi: lỗi này do **thiếu thông tin** (mô hình chưa từng thấy dữ kiện) hay do **hành vi không nhất quán** (có đủ thông tin nhưng trình bày lúc đúng lúc sai)? Thiếu thông tin thì xét RAG. Hành vi không nhất quán thì xét prompt rồi fine-tuning. OpenAI cảnh báo thêm RAG vào một vấn đề hành vi có thể chỉ thêm nhiễu.
+
+**Tính chi phí RAG theo mỗi truy vấn (giả định minh họa).** Giả sử mỗi truy vấn kèm 3 đoạn, mỗi đoạn khoảng 500 token, nghĩa là thêm khoảng 1.500 token đầu vào. Với 10.000 truy vấn mỗi tháng, bạn thêm khoảng 15 triệu token đầu vào. Nhân với giá đầu vào hiện hành của mô hình bạn chọn để ra chi phí thêm, rồi so với chi phí một chỉ dẫn dài không cần RAG. Đây là phép tính cho bạn thay số, không phải số đo của chúng tôi.
+
+**Mẫu ca đánh giá để dùng chung cho cả ba hướng** (một dòng mỗi ca, ví dụ lưu dạng JSONL):
+
+```
+{"input": "<CÂU_HỎI_THẬT>", "expected": "<Ý_CẦN_CÓ>", "must_not": "<ĐIỀU_KHÔNG_ĐƯỢC_NÓI>", "type": "knowledge|style|refuse"}
+```
+
+Chạy cùng 30 ca qua: (a) prompt cơ bản, (b) prompt cải tiến, (c) cộng RAG, (d) bản fine-tune. Ghi tỉ lệ đạt theo từng loại `type`; bạn sẽ thấy hướng nào sửa đúng loại lỗi nào.
+
+**Danh sách lỗi khi vận hành:**
+- RAG: tài liệu cũ không bị gỡ, chia đoạn cắt giữa ý, truy xuất đúng nhưng mô hình bỏ qua đoạn đó.
+- Fine-tuning: dữ liệu huấn luyện lẫn câu trả lời sai, thay mô hình nền là phải làm lại, rò rỉ dữ liệu cá nhân vào bộ huấn luyện.
+- Prompt: thêm quy tắc mới làm hỏng quy tắc cũ; luôn chạy lại bộ thử.
+
+**Khi lời khuyên này KHÔNG áp dụng.** Nếu tài liệu nhỏ đủ vừa cửa sổ ngữ cảnh và ít đổi, dán thẳng vào prompt (có thể kèm caching) thường đơn giản hơn RAG. Nếu bạn cần mô hình nhỏ chạy cục bộ hoặc độ trễ rất thấp ở quy mô lớn, fine-tuning có thể hợp lý sớm hơn thứ tự trên. Nếu chưa đo được gì, đừng tuyên bố hướng nào "tốt hơn". Về cách viết prompt, xem [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
+
 ## Những lỗi thường gặp
 
 - Fine-tune để dạy sự kiện, trong khi RAG làm việc đó tốt hơn.
@@ -107,6 +130,13 @@ Nếu không đo được sự cải thiện, bạn không thể biết một h�
 - Lập một bộ đánh giá nhỏ trước khi bắt đầu và so sánh sau mỗi thay đổi.
 
 Muốn có một tờ hỗ trợ quyết định? Hãy tải bảng chọn Prompt, RAG hay Fine-tuning miễn phí bên dưới.
+
+**Nguồn (đã kiểm tra 2026-12-02)**
+
+- [OpenAI: Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy)
+- [OpenAI: Fine-tuning guide](https://developers.openai.com/api/docs/guides/fine-tuning)
+- [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
+- [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 
 ## Câu hỏi thường gặp
 
@@ -128,4 +158,4 @@ Tùy tác vụ, nhà cung cấp và phương pháp, nên hãy xem tài liệu hi
 
 ### Nếu prompt của tôi quá dài thì sao?
 
-Trước hết hãy dọn gọn: bỏ các quy tắc trùng lặp và giữ lại ví dụ quan trọng. Nếu một phần là tài liệu tham khảo, hãy chuyển sang truy xuất. Nếu đó là hành vi lặp lại ở quy mô rất lớn, cân nhắc fine-tuning hoặc [prompt caching](/vi/guides/prompt-caching-la-gi/) để giảm chi phí.
+Trước hết hãy dọn gọn: bỏ các quy tắc trùng lặp và giữ lại ví dụ quan trọng. Nếu một phần là tài liệu tham khảo, hãy chuyển sang truy xuất. Nếu đó là hành vi lặp lại ở quy mô rất lớn, cân nhắc fine-tuning hoặc [prompt caching](@guide:caching) để giảm chi phí; xem [tài liệu caching của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).

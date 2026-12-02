@@ -6,9 +6,12 @@ date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
+value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+verified: 2026-12-02
+sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-You ask an AI assistant for a source and it gives you a neat citation, with authors, a journal and a year. You search for it and the paper does not exist. This is a **hallucination**: output that sounds fluent and confident but is false, unsupported or invented. It is one of the most important limits to understand if you use AI for anything that matters.
+You ask an AI assistant for a source and it gives you a neat citation, with authors, a journal and a year. You search for it and the paper does not exist. This is a **hallucination**: output that sounds fluent and confident but is false, unsupported or invented. Researchers have studied it for years, for example in the [survey of hallucination in natural language generation](https://arxiv.org/abs/2202.03629). It is one of the most important limits to understand if you use AI for anything that matters.
 
 The good news is that hallucinations are not random magic. They follow patterns, and a few habits will catch most of them. This guide explains what is going on in plain terms and gives you a practical routine for detecting and reducing them.
 
@@ -86,7 +89,7 @@ Quote the sentence you used.
 </document>
 ```
 
-When the source is too big to paste, a technique called **retrieval-augmented generation** fetches relevant passages automatically. Our guide to [RAG for beginners](/guides/rag-for-beginners/) explains it.
+When the source is too big to paste, a technique called **retrieval-augmented generation** fetches relevant passages automatically. Our guide to [RAG for beginners]((@guide:rag)) explains it.
 
 ### Ask for uncertainty and permission to say "I don't know"
 
@@ -100,7 +103,7 @@ This does not make the model perfectly calibrated, but it reduces forced guessin
 
 ### Make the task narrower
 
-Vague prompts invite filler. Clear, specific requests help, as covered in our guide to [writing better prompts](/guides/write-better-prompts/). Break long jobs into steps and check each step.
+Vague prompts invite filler. Clear, specific requests help, as covered in our guide to [writing better prompts]((@guide:prompts)). Break long jobs into steps and check each step.
 
 ### Use tools that look things up
 
@@ -118,6 +121,52 @@ A casual brainstorm needs little checking. A medical, legal, financial or publis
 4. Replace anything you cannot verify with a hedge, or delete it.
 5. Keep a note of the sources you used.
 
+## Go deeper: why the floor is not zero, and how to work with it
+
+A theoretical result by [Kalai and Vempala](https://arxiv.org/abs/2311.14648) argues that a statistically calibrated language model must hallucinate on "arbitrary" facts that cannot be derived from its training data, at roughly the rate those facts appear only once in training. In plain words: **one-off facts (a small company's founding date, a minor paper's page number) are where guessing is built in.** Treat this as a reason for caution, not as a measurement of any product.
+
+### Match the technique to the stakes
+
+| Situation | Minimum routine | Trade-off |
+| --- | --- | --- |
+| Brainstorm, rewrite your own text | Skim | Fast, low protection |
+| Facts for an internal note | Open every source, spot-check numbers | Minutes per page |
+| Answers about a long document | Quote-first prompt plus a string check (below) | Longer prompts, more tokens |
+| Published, legal, medical, financial | Primary source plus a qualified human | Slowest, the only safe option |
+
+Anthropic's own [hallucination guidance](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) lists the same core moves: permit "I don't know", extract word-for-word quotes first, and make each claim cite a quote, and it states these reduce hallucinations but do not eliminate them.
+
+### Verify the quotes, not the vibes
+
+A model can also invent a "quote". If you asked for quotes from a document, check that they exist. This small script (plain Python, no libraries) flags any quote that is not in your text:
+
+```python
+# Placeholders: replace document.txt and the quotes list.
+document = open("document.txt", encoding="utf-8").read()
+norm = lambda t: " ".join(t.split()).lower()   # ignore spacing and case
+
+quotes = [
+    "paste quote 1 from the AI answer",
+    "paste quote 2 from the AI answer",
+]
+for q in quotes:
+    status = "FOUND" if norm(q) in norm(document) else "NOT FOUND - treat as invented"
+    print(f"{status}: {q[:60]}")
+```
+
+### A 10-question probe set for your own domain
+
+Write ten questions whose answers you already know: four common facts, three obscure ones, two with a false premise ("What did the 2019 report by X say?" when no such report exists) and one asking for a citation. Run them in the assistant you use, record right, wrong and "admitted not knowing", and repeat after a model change. This is your own measurement, so no one else's score is needed. For heavier use, see [safe AI habits](@guide:safety) and the [context window](@guide:context) limits that affect long documents.
+
+### Common failure modes
+
+- Trusting a citation because it has a DOI-style format.
+- Asking "are you sure?" and treating the new answer as verified.
+- Pasting a huge document and assuming every part was used equally.
+- Checking only the first claim in a long answer.
+
+**When this advice does NOT apply:** for creative writing, fiction or brainstorming, "invented" content is the point and verification is pointless. For tasks with a deterministic checker (code with tests, math you can recompute) run the checker instead of a manual routine.
+
 ## Key takeaways
 
 - A hallucination is fluent, confident output that is false or unsupported.
@@ -126,7 +175,15 @@ A casual brainstorm needs little checking. A medical, legal, financial or publis
 - Check specifics, open sources and cross-check important claims.
 - Reduce risk by supplying source text, allowing "I don't know," narrowing tasks and verifying in proportion to the stakes.
 
-Want a printable version? Download the free AI fact-check checklist below.
+Want a printable version? Download the free [AI fact-check checklist](@res:hallucination) below.
+
+**Sources (checked 2026-12-02)**
+
+- [Survey of Hallucination in Natural Language Generation, Ji et al.](https://arxiv.org/abs/2202.03629)
+- [Calibrated Language Models Must Hallucinate, Kalai and Vempala](https://arxiv.org/abs/2311.14648)
+- [Reduce hallucinations, Anthropic docs](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## FAQ
 

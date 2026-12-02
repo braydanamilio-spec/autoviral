@@ -5,7 +5,7 @@ Usage: python3 render.py tokens.en.json out.mp4 [--eleven]
        python3 render.py --still a.json outdir 0,3,9  (PNG stills only)
      (--eleven uses ElevenLabs mp3 in ../out/audio if present)
 """
-import hashlib, json, math, os, re, shutil, subprocess, sys, tempfile
+import hashlib, json, math, os, re, shutil, subprocess, sys, tempfile, time
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -121,7 +121,7 @@ def set_format(fmt):
     if fmt == "16:9": W, H, MX = 1280, 720, 60; Z_HUD = (0, 0, W, 92); Z_CONTENT = (MX, 108, W - MX, 596); Z_SUB = (MX, 612, W - MX, 702)
     else: W, H, MX = 720, 1280, 40; Z_HUD = (0, 0, W, 150); Z_CONTENT = (MX, 170, W - MX, 1000); Z_SUB = (MX, 1030, W - MX, 1210)
     ZL.update(content=Z_CONTENT, sub=Z_SUB)
-    ZK.update(content=(MX, 170, W - MX, 785) if fmt == "9:16" else Z_CONTENT, sub=(MX, 800, W - MX, 940) if fmt == "9:16" else Z_SUB)   # karaoke layout keeps ~220 px at the bottom free of captions/platform UI
+    ZK.update(content=(MX, 170, W - MX, 780) if fmt == "9:16" else Z_CONTENT, sub=(MX, 790, W - MX, 952) if fmt == "9:16" else Z_SUB)   # karaoke layout keeps ~220 px at the bottom free of captions/platform UI
     ZONES = {"hud": Z_HUD, "content": Z_CONTENT, "sub": Z_SUB}; _OFFS.clear(); BGIM = make_bg()
 
 ZL, ZK = {}, {}
@@ -306,7 +306,8 @@ def kara_layout(chunk, scale=1.0):
             uw = sum(f.getlength(kupper(i["w"])) for i in u["items"])
             if lines[-1] and lw + sp + uw > maxw: lines.append([]); lw = 0.0
             lines[-1].append(u); lw += uw + (sp if len(lines[-1]) > 1 else 0)
-        if len(lines) <= 2 and lw <= maxw: break
+        zh = ZONES["sub"][3] - ZONES["sub"][1]
+        if len(lines) <= 2 and lw <= maxw and len(lines) * sz * 1.08 <= zh - 6: break
     sz = int(sz * scale); f = kfont(sz); sp = f.getlength(" ") + 12; lh = int(sz * 1.08); zone = ZONES["sub"]; y0 = (zone[1] + zone[3]) / 2 - (lh * len(lines)) / 2; out = []; boxes = []
     for li, ln in enumerate(lines):
         w = sum(sum(f.getlength(kupper(i["w"])) for i in u["items"]) for u in ln) + sp * (len(ln) - 1); x = cx - w / 2; row = []
@@ -931,8 +932,9 @@ def cli_sheet(kind, out):
 # ---------- visual-director lint ----------
 JARGON = ['context window', 'tokenization', 'tokenizer', 'parameters', 'inference', 'embedding', 'latency', 'throughput', 'quantization', 'architecture', 'transformer', 'attention', 'vector', 'hallucinat', 'api', 'kv cache', 'fine-tun']
 
-def est_dur(sc, lang=None):  # same estimate the renderer uses when there is no audio (speech speed includes the voice.json tempo)
-    return max(2.6 / voice_tempo(lang), len(sc["say"].split()) / 2.5 / voice_tempo(lang)) + 0.45
+SPEECH_WPS = {"en": 2.5, "pt-BR": 2.5, "de": 2.3, "fr": 2.6, "vi": 3.1}   # spoken words/second at tempo 1.0 (draft timing estimate; vi words are mostly one syllable)
+def est_dur(sc, lang=None):  # estimate used by the draft stage / lint / captions when there is no audio (includes the voice.json tempo)
+    return max(2.6 / voice_tempo(lang), len(sc["say"].split()) / SPEECH_WPS.get(lang, 2.5) / voice_tempo(lang)) + 0.45
 
 def scene_brands(sc):
     """(mentioned in say/sub/caption/headline, shown on screen) as registry ids. Non-`vis` scenes can never show logos."""
@@ -1108,6 +1110,83 @@ def cli_freeze(path, start, seconds):
     sec = longest / FPS; print(f"freeze check {os.path.basename(path)} @{start:.1f}s+{seconds:.1f}s: longest identical run {sec:.2f}s (at {at:.1f}s) -> " + ("OK" if sec <= 0.4 else "FAIL"))
     if sec > 0.4: sys.exit(1)
 
+def audio_streams(path):
+    try: return len([l for l in subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type", "-of", "csv=p=0", path], stderr=subprocess.DEVNULL).decode().split() if l])
+    except Exception: return -1
+
+def mean_volume(path):
+    try:
+        out = subprocess.run(["ffmpeg", "-i", path, "-vn", "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+        m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", out); return float(m.group(1)) if m else None
+    except Exception: return None
+
+def final_checks(out, silent_ok=False):
+    """Final stage lint: the video MUST carry audible voice (mean volume > -50 dB), otherwise exit non-zero (workflow red)."""
+    mv = mean_volume(out)
+    if (mv is None or mv < -50.0) and not silent_ok:
+        print(f"ERROR: final video has no audible audio (mean volume {mv} dB, need > -50 dB): {out}"); sys.exit(1)
+    print(f"[final] audio mean volume {mv} dB OK")
+
+def update_state(name, state, **info):
+    """Review-queue state file out/state/<script>.json: draft_silent -> visual_approved -> voiced -> final_review -> approved (format documented in docs/TEMPLATES.md)."""
+    p = os.path.join(os.path.dirname(__file__), "..", "out", "state", name + ".json"); os.makedirs(os.path.dirname(p), exist_ok=True)
+    try: cur = json.load(open(p))
+    except Exception: cur = {"script": name, "history": []}
+    cur["state"] = state; cur.update(info); cur["history"].append({"state": state, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+    json.dump(cur, open(p, "w"), indent=1)
+
+def draft_overlay(im, T, total):
+    """DRAFT chip + clock, bottom-left in the platform-UI-free band; never part of the layout/collision registry."""
+    d = ImageDraw.Draw(im); f = font(24, True, True); txt = f"DRAFT \u00b7 NO VOICE   {int(T // 60):02d}:{T % 60:04.1f} / {int(total // 60):02d}:{total % 60:04.1f}"
+    w = tw(d, txt, f)[0]; x, y = MX, H - (70 if W < H else 44)
+    d.rounded_rectangle((x - 12, y - 8, x + w + 12, y + 34), 10, fill=(120, 20, 40), outline=(255, 90, 110), width=2); d.text((x, y), txt, font=f, fill=(255, 235, 235))
+
+def encode_video(S, st, durs, voice, out, work, draft=False):
+    total = sum(durs); nframes = int(total * FPS)
+    attach_timing(S, durs, S.get("_align") if not draft else None)   # word timing from alignment (or estimate) for karaoke captions + SRT/VTT
+    music = os.path.join(os.path.dirname(__file__), "..", "assets", "music", f"{st.get('music')}.mp3")
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+    if draft and "--draft-music" in sys.argv and os.path.exists(music):
+        cmd += ["-stream_loop", "-1", "-i", music, "-af", "volume=0.18", "-c:a", "aac", "-b:a", "128k", "-t", f"{total:.3f}"]
+    if voice:
+        cmd += ["-i", voice]
+        if os.path.exists(music): cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex", "[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+        cmd += ["-c:a", "aac", "-b:a", "160k", "-shortest"]
+    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
+    enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    starts, _ = scene_timeline(durs); cache = {}
+    for fr in range(nframes):
+        im = frame_at(S, st, durs, starts, total, fr / FPS, cache)
+        if draft: draft_overlay(im, fr / FPS, total)
+        try: enc.stdin.write(im.tobytes())
+        except BrokenPipeError: break   # ffmpeg died: report below
+    try: enc.stdin.close()
+    except BrokenPipeError: pass
+    rc = enc.wait()
+    if rc != 0 or not os.path.exists(out) or os.path.getsize(out) < 1000:
+        print(f"ERROR: ffmpeg encode failed (exit {rc}); {out} is missing or truncated"); sys.exit(1)
+    starts_, _ = scene_timeline(durs); cap = write_captions(S, durs, starts_, os.path.splitext(out)[0])
+    print(f"{out}: {total:.1f}s, {nframes} frames, style={st}, captions={cap}, karaoke={'on' if SUBCFG['karaoke'] else 'off'} ({'alignment' if S.get('_align') else 'estimated'} word timing)")
+
+
+def render_draft(S, st, out):
+    """Stage 1 (silent draft): 0 TTS characters. Timing from the text (speech rate per language x tempo), karaoke/captions follow it, DRAFT chip + clock,
+    outputs <base>.draft.mp4 + .draft.timing.json + .draft.sheet.png + srt/vtt. The final stage re-times scenes from the real voice; visuals stay."""
+    root, ext = os.path.splitext(out); dout = root + ".draft" + ext; durs = est_durs(S); starts, total = scene_timeline(durs); attach_timing(S, durs)
+    timing = dict(script=S["_name"], lang=S.get("lang"), stage="draft", tempo=voice_tempo(S.get("lang")), speech_wps=SPEECH_WPS.get(S.get("lang"), 2.5), total=round(total, 2), style=S["_style"],
+                  created=time.strftime("%Y-%m-%dT%H:%M:%S"), scenes=[dict(i=i, start=round(starts[i], 2), dur=round(durs[i], 2), say=sc["say"], words=[dict(w=w["w"], t0=round(w["t0"], 2), t1=round(w["t1"], 2)) for w in sc.get("_kt", [])]) for i, sc in enumerate(S["scenes"])])
+    json.dump(timing, open(root + ".draft.timing.json", "w"), ensure_ascii=False, indent=1)
+    cache = {}; cols_n, cw, chh = 8, 180, 320; rows_n = math.ceil(len(durs) / cols_n); sheet = Image.new("RGB", (cw * cols_n, chh * rows_n))   # one frame per scene (just after the entrance animation)
+    for i in range(len(durs)): sheet.paste(frame_at(S, st, durs, starts, total, starts[i] + min(1.4, durs[i] * .6), cache).resize((cw, chh), Image.LANCZOS), ((i % cols_n) * cw, (i // cols_n) * chh))
+    sheet.save(root + ".draft.sheet.png")
+    cues = write_captions(S, durs, starts, root + ".draft")
+    if "--no-video" not in sys.argv:
+        encode_video(S, st, durs, None, dout, tempfile.mkdtemp(prefix="vid_"), draft=True)
+        n = audio_streams(dout)
+        if n > 0 and "--draft-music" not in sys.argv: print(f"ERROR: draft must not contain audio ({n} stream(s))"); sys.exit(1)
+    update_state(S["_name"], "draft_silent", draft=dict(mp4=None if "--no-video" in sys.argv else dout, timing=root + ".draft.timing.json", sheet=root + ".draft.sheet.png", seconds=round(total, 1), chars_spent=0, at=time.strftime("%Y-%m-%dT%H:%M:%S")))
+    print(f"[draft] {S['_name']}: {total:.1f}s estimated, 0 TTS characters; sheet={root}.draft.sheet.png timing={root}.draft.timing.json" + ("" if "--no-video" in sys.argv else f" video={dout}"))
+
 def main():
     a1 = sys.argv[1]
     if a1 == "--check": return cli_check([x for x in sys.argv[2:] if x.endswith(".json")])
@@ -1144,6 +1223,11 @@ def main():
     src, out = sys.argv[1], sys.argv[2]
     S = load_script(src, dict(theme=opt("--theme"), format=opt("--format"), hook=opt("--hook"), motion=opt("--motion"), transition=opt("--transition"), music=opt("--music")))
     apply_style(S["_style"]); st = S["_style"]; work = tempfile.mkdtemp(prefix="vid_")
+    stage = opt("--stage", "final")
+    if stage == "draft": return render_draft(S, st, out)   # no TTS at all
+    if stage != "final": print("ERROR: --stage must be draft or final"); sys.exit(2)
+    if "--estimate-only" not in sys.argv and "--approved" not in sys.argv and os.environ.get("APPROVED_VISUAL") != "true":
+        print("ERROR: the final (voiced) stage runs only after the silent draft is approved: pass --approved (or APPROVED_VISUAL=true); use --stage draft first"); sys.exit(2)
     fallback_free, silent_ok = "--fallback-free" in sys.argv, "--silent-ok" in sys.argv
     def die(msg, code=2):
         print("ERROR: " + msg); sys.exit(code)
@@ -1183,27 +1267,10 @@ def main():
         lst.close()
         voice = f"{work}/voice.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/l.txt", "-c", "copy", voice], check=True)
-    total = sum(durs); nframes = int(total * FPS)
-    attach_timing(S, durs, S.get("_align"))   # word timing from alignment (or estimate) for karaoke captions + SRT/VTT
-    music = os.path.join(os.path.dirname(__file__), "..", "assets", "music", f"{st.get('music')}.mp3")
-    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
-    if voice:
-        cmd += ["-i", voice]
-        if os.path.exists(music): cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex", "[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
-        cmd += ["-c:a", "aac", "-b:a", "160k", "-shortest"]
-    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
-    enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    starts, _ = scene_timeline(durs); cache = {}
-    for fr in range(nframes):
-        im = frame_at(S, st, durs, starts, total, fr / FPS, cache)
-        try: enc.stdin.write(im.tobytes())
-        except BrokenPipeError: break   # ffmpeg died: report below
-    try: enc.stdin.close()
-    except BrokenPipeError: pass
-    rc = enc.wait()
-    if rc != 0 or not os.path.exists(out) or os.path.getsize(out) < 1000:
-        print(f"ERROR: ffmpeg encode failed (exit {rc}); {out} is missing or truncated"); sys.exit(1)
-    starts_, _ = scene_timeline(durs); cap = write_captions(S, durs, starts_, os.path.splitext(out)[0])
-    print(f"{out}: {total:.1f}s, {nframes} frames, style={st}, captions={cap}, karaoke={'on' if SUBCFG['karaoke'] else 'off'} ({'alignment' if S.get('_align') else 'estimated'} word timing)")
+    encode_video(S, st, durs, voice, out, work)
+    if S["_mode"] != "estimate": final_checks(out, silent_ok)
+    update_state(S["_name"], "voiced", final=dict(mp4=out, mode=S["_mode"], chars_generated=GEN_CHARS, at=time.strftime("%Y-%m-%dT%H:%M:%S")))
+
+
 
 if __name__ == "__main__": main()
