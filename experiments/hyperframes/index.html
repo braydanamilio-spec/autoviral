@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}
+html,body{margin:0;background:#0a0e1a}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(circle at 50% 20%,#14203d 0%,#0a0e1a 70%);font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#e6edf7}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#1a264022 2px,transparent 2px),linear-gradient(90deg,#1a264022 2px,transparent 2px);background-size:64px 64px}
+#series{position:absolute;left:80px;top:110px;font:700 34px PlexMono;color:#22d3ee;letter-spacing:4px}
+#bar{position:absolute;left:0;bottom:0;height:10px;width:1080px;background:#22d3ee;transform-origin:left;transform:scaleX(0)}
+#title{position:absolute;left:80px;right:80px;top:200px;font-weight:900;font-size:92px;line-height:1.1;color:#e6edf7}
+#title span{color:#facc15}
+.card{position:absolute;left:80px;right:80px;display:flex;align-items:center;gap:28px;padding:34px 40px;border:3px solid #22d3ee;border-radius:28px;background:#0c1426;font-size:50px;font-weight:700;opacity:0}
+.card b{font:700 44px PlexMono;color:#0a0e1a;background:#22d3ee;border-radius:14px;padding:6px 20px}
+#c1{top:560px}#c2{top:760px}#c3{top:960px}
+#sub{position:absolute;left:60px;right:60px;top:1190px;height:300px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px 22px;font-size:76px;font-weight:900;text-align:center}
+.w{color:#e6edf7;display:inline-block}
+.draft{position:absolute;right:80px;top:110px;font:700 28px PlexMono;color:#facc15;border:2px solid #facc15;border-radius:10px;padding:4px 14px}
+</style></head><body>
+<div id="stage" data-composition-id="short" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+  <div class="grid"></div>
+  <div id="series">AI TỪNG BƯỚC · EP 1</div><div class="draft">SAMPLE</div>
+  <div id="title">Vì sao AI <span>quên</span> đầu cuộc chat?</div>
+  <div class="card" id="c1"><b>1</b>Token là gì</div>
+  <div class="card" id="c2"><b>2</b>Cái bàn của AI có giới hạn</div>
+  <div class="card" id="c3"><b>3</b>Mẹo: nhắc lại điều quan trọng</div>
+  <div id="sub"></div><div id="bar"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+  const words=[["Bạn",0.4],["từng",0.8],["dặn",1.1],["AI",1.5],["một",1.9],["điều,",2.2],["rồi",2.8],["nó",3.1],["quên",3.4],["mất?",3.9],
+   ["Lý",5.2],["do",5.5],["là",5.8],["token:",6.2],["cái",7.0],["bàn",7.3],["làm",7.6],["việc",7.9],["có",8.2],["giới",8.5],["hạn.",8.9],
+   ["Hãy",10.2],["nhắc",10.6],["lại",11.0],["điều",11.4],["quan",11.8],["trọng",12.2],["nhé!",12.8]];
+  // chunks of ~4 words, instant swap like the production renderer
+  const chunks=[[0,4],[4,10],[10,16],[16,21],[21,25],[25,28]].map(([a,b])=>words.slice(a,b));
+  const sub=document.getElementById("sub"); const tl=gsap.timeline({paused:true});
+  tl.fromTo("#title",{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:"back.out(1.6)"},0);
+  tl.fromTo("#bar",{scaleX:0},{scaleX:1,duration:15,ease:"none"},0);
+  [["#c1",4.4],["#c2",7.6],["#c3",10.6]].forEach(([s,t])=>tl.fromTo(s,{x:-120,autoAlpha:0},{x:0,autoAlpha:1,duration:.55,ease:"power3.out"},t));
+  chunks.forEach((ws,i)=>{
+    const wrap=document.createElement("div"); wrap.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;position:absolute;inset:0;align-content:center;opacity:0";
+    ws.forEach(([t])=>{const s=document.createElement("span");s.className="w";s.textContent=t;wrap.appendChild(s)}); sub.appendChild(wrap);
+    const st=ws[0][1]-0.05, en=(chunks[i+1]?chunks[i+1][0][1]:14.5)-0.05;
+    tl.set(wrap,{opacity:1},st); tl.fromTo(wrap,{scale:.9},{scale:1,duration:.08},st); tl.set(wrap,{opacity:0},en);
+    wrap.querySelectorAll(".w").forEach((el,j)=>{const a=ws[j][1],b=ws[j+1]?ws[j+1][1]:en; tl.set(el,{color:"#facc15"},a); tl.set(el,{color:"#e6edf7"},b)});
+  });
+  window.__timelines=window.__timelines||{}; window.__timelines.short=tl;
+  </script>
+</div></body></html>
