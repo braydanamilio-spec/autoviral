@@ -129,7 +129,7 @@ def install(R):
             f = fit_font(d, word, 210 if land else 190, cw - 60, True); h = tw(d, word, f)[1]
             bottom = text_c(d, word, cyc - h / 2 - 8, f, col, min(1, a * 1.4), cx=cx + dx, name="shock:main")[3]
         else:
-            f, ls, lh = lines_fit(d, " ".join(sc.get("lines", [])), 88 if land else 84, cw - 40, ch * .62, k=1.15)
+            f, ls, lh = lines_fit(d, " ".join(sc.get("lines", [])), 88 if land else 84, cw - 40, ch * .62, k=1.3)
             ty = cyc - len(ls) * lh / 2
             bottom = block(d, "shock:l", ls, f, lh, ty, col, min(1, a * 1.4), cx=cx + dx)
         if sub:
@@ -473,8 +473,8 @@ def install(R):
         x0, y0, x1, y1, cw, ch, land = rect(); words = sc["words"]; f = font(38, True, True); idf = font(18, False, True); ws = [tw(d, w, f)[0] + 40 for w in words]
         rows, cur, curw, gap = [], [], 0, 16
         for i, wd_ in enumerate(ws):
-            if cur and curw + gap + wd_ > cw - 40: rows.append(cur); cur, curw = [], 0
-            cur.append(i); curw += wd_ + (gap if len(cur) > 1 else 0)
+            if cur and curw + gap + 12 + wd_ > cw - 30: rows.append(cur); cur, curw = [], 0   # +12: spread animation
+            cur.append(i); curw += wd_ + (gap + 12 if len(cur) > 1 else 0)
         if cur: rows.append(cur)
         cols = [C["cyan"], C["yellow"], C["green"], C["orange"], C["cyan"], C["yellow"]]; split = ease(t * 1.6); y = y0 + 40
         d.line([(x0 + 20, y0 + 6), (x1 - 20, y0 + 6)], fill=mix(C["dim"], .6), width=2); reg("ck:cut", (x0 + 20, y0 + 4, x1 - 20, y0 + 8))

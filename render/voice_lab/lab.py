@@ -387,6 +387,19 @@ def cmd_karaoke():
     json.dump(report, open(OUT + "/key/karaoke/report.json", "w"), indent=1); print(json.dumps(report, indent=1))
 
 
+def cmd_andrew():
+    """Same 3 sentences in 5 languages with en-US-AndrewMultilingualNeural (+ plain AndrewNeural for en), clearly named, tempo + loudnorm."""
+    os.makedirs(OUT + "/andrew", exist_ok=True); rep = {}
+    jobs = [(l, "en-US-AndrewMultilingualNeural", f"andrew_{ {'pt-BR':'pt'}.get(l, l) }") for l in TEXTS] + [("en", "en-US-AndrewNeural", "andrew_plain_en")]
+    for lang, voice, name in jobs:
+        try:
+            cid = name; run_edge(lang, cid, {"voice": voice})
+            build_track(lang, cid, [os.path.join(RAW, lang, cid, f"s{i}.wav") for i in (1, 2, 3)], os.path.join(OUT, "andrew", name + ".mp3")); rep[name] = "ok"
+        except Exception as e:
+            rep[name] = "failed: " + repr(e)[:200]
+    json.dump(rep, open(OUT + "/andrew/report.json", "w"), indent=1); print(rep)
+
+
 def cmd_quick():
     """vi-only quick test: edge-tts HoaiMy + NamMinh (+ existing cached Adam reference), blind names, same tempo/loudnorm."""
     ids = []
@@ -405,6 +418,7 @@ def cmd_quick():
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "quick": cmd_quick(); sys.exit()
+    if c == "andrew": cmd_andrew(); sys.exit()
     if c == "synth": cmd_synth(sys.argv[2])
     elif c == "merge": cmd_merge()
     elif c == "meta": cmd_meta()

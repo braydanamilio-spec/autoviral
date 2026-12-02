@@ -60,3 +60,10 @@ One accent (cyan `#00f3ff`; teal `#007f95` on the light alt), white spark, flat 
 | `yt-banner-2560x1440.png` / `-alt` | 2560×1440 | all content inside the central 1546×423; alt = light theme |
 | `fb-cover-1640x624.png` / `-alt` | 1640×624 | content inside the central 1000×400 (mobile crop safe) |
 Langs: pt-BR, en, de, fr, vi (names/taglines match `brand/channels.copy.json`). Text is rendered in Helvetica Neue Bold (PNG only; no SVG sources for banners). Old `brand/out/*` untouched; v2 not uploaded yet — awaits owner approval.
+
+## Mark directions v3 (owner to choose) — `brand/v3/`
+Comparison at 16/32/48/200 px (dark + light + lockup): `brand/v3/compare.png`; finalists with full kits: `brand/v3/finalists.png`. Accent = gradient "Guide Glow" `#00f3ff → #6d7dff` (dark bg) / `#00a3bd → #4a55e6` (light bg), white spark (ink spark on light). Source: `brand/logo/marks.py` (concepts), `build_compare.py`, `build_v3.py <c2|c3>`.
+- **C1 Stair + spark** (v1): thin line, weakest at 16 px. **C4 Stepping stones**: generic, reads as dots. **C5 A-stair**: too busy at 16 px.
+- **A / C2 Stair tile (recommended):** solid gradient tile, white 3-step path + spark. Best at 16/32 px (filled shape = high contrast), works as app icon/avatar; most distinctive colour.
+- **B / C3 Stepped S:** squared "S" = Step, a single path with the spark at its start. Ownable monogram, clean at 16 px, more "typographic".
+Each finalist kit: `brand/v3/<c2|c3>/favicon/` (svg with prefers-color-scheme, ico, png, apple-touch, android 192/512, maskable, pinned-tab, mstile, manifest, browserconfig, og, twitter), `logo/`, `channels/<lang>/` (yt/fb avatar, banner, cover + `-alt` light). After the owner picks, copy that folder's `favicon/*` to the site and upload channels; the v1/v2 kits stay as fallback.

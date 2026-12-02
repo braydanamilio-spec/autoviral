@@ -1,0 +1,89 @@
+# VOICE-LAB — blind TTS shootout (ElevenLabs Adam vs free voices)
+
+Owner: `render/voice_lab/` · `.github/workflows/voice-lab.yml` · this file. Run #2 (mode=full): https://github.com/braydanamilio-spec/autoviral/actions/runs/46819770927 (commit b492ede, success, 6m09s). Run #1 (mode=quick-vi): run 46819177546.
+
+## 1. Method
+- 3 sentences per language from the ep1 "tokens" script (hook, explanatory with the number "200 000 tokens", CTA with "prompt caching"). Same meaning in vi/en/pt-BR/de/fr (`render/voice_lab/texts.json`). pt-BR/de/fr use the cached Adam clips (0 new characters). vi/en Adam clips cost **416 ElevenLabs characters** once (en 223 + vi 193); no more calls were made (owner stopped further spend).
+- Every candidate goes through the **same chain**: per-sentence wav → concat (0.35 s gaps) → `atempo=1.22` → `loudnorm I=-16 TP=-1.5 LRA=11` → mono 44.1 kHz mp3 128k.
+- Files are named blindly per language (`vi_A.mp3` …, order shuffled with a fixed seed); the key is a separate artifact.
+- Scoring: CER from faster-whisper `small` (int8, CPU) on the final mp3 vs the script text; duration; RTF (CPU runner, 4 vCPU). **UTMOS did not load** (torch.hub fetch failed) → no MOS proxy; naturalness is only measurable by listening.
+- Artifacts of run #2: `voice-lab` (blind mp3, id 15574338104) and `voice-lab-key` (answers.json, scores.json, results.md, karaoke test, hf_metadata.json; id 15575955443). Raw: raw-light 15574612676, raw-vieneu 15575472034, raw-vixtts 15574702340.
+
+## 2. Results (measured)
+CER caveat: whisper writes "200,000" / "200.000" while the script says "two hundred thousand" → every voice carries the same ~0.10 floor in en/vi. In **en all 8 voices tie at 0.1017 = all fully intelligible; CER cannot separate them** — rank by ear.
+
+| lang | candidate | file | CER | RTF (CPU) | note |
+|---|---|---|---|---|---|
+| vi | ElevenLabs Adam v3 | vi_C | 0.102 | – | reference |
+| vi | edge NamMinh | vi_D | 0.150 | cloud | best free by CER |
+| vi | edge HoaiMy | vi_F | 0.177 | cloud | |
+| vi | VieNeu-TTS (default ckpt) | vi_A | 0.170 | 0.61 | ASR heard "tô cần"/"Chrome caching" → mispronounces English terms |
+| vi | Piper vais1000 | vi_B | 0.211 | 0.19 | |
+| vi | Piper 25hours | vi_E | 0.361 | 0.12 | poor |
+| vi | viXTTS | – | failed | – | `torchcodec` missing (`pip install coqui-tts[codec]`); not retried, licence blocks it anyway |
+| vi | Kokoro | – | n/a | – | no Vietnamese voices |
+| en | Adam / edge Andrew, Guy, Ava, Ryan-GB / Kokoro am_adam, bm_george / Piper ryan | en_E,F,D,H,G,C,B,A | 0.1017 all | Kokoro 0.29–0.30, Piper 0.40 | tie; listen |
+| pt-BR | Adam | pt-BR_C | 0.061 | – | |
+| pt-BR | Kokoro pm_alex | pt-BR_A | 0.061 | 0.26 | ties Adam |
+| pt-BR | Kokoro pf_dora | pt-BR_D | 0.067 | 0.27 | |
+| pt-BR | Piper faber | pt-BR_B | 0.085 | 0.14 | |
+| pt-BR | edge Francisca / Antonio | _F / _E | 0.182 / 0.200 | cloud | worse than Kokoro in ASR |
+| de | Adam | de_A | 0.098 | – | |
+| de | Piper thorsten-high | de_B | 0.103 | 0.34 | |
+| de | edge Conrad / Killian | de_C / de_D | 0.108 both | cloud | identical duration (15.65 s), different audio: listen to confirm they are really different voices |
+| de | Kokoro | – | n/a | – | no German |
+| fr | Adam | fr_C | 0.077 | – | |
+| fr | edge Henri / Remy-multilingual | fr_B / fr_A | 0.110 both | cloud | identical duration, different audio: same caveat |
+| fr | Piper siwis | fr_D | 0.110 | 0.13 | |
+| fr | Kokoro ff_siwis | fr_E | 0.121 | 0.26 | |
+
+**Kokoro-82M languages (verified from the voice files in the HF repo):** en-US, en-GB, es, fr, hi, it, ja, pt-BR, zh. **No Vietnamese, no German.** Licence Apache-2.0 (weights; espeak-ng dependency is GPL, runs as a separate tool).
+
+**Karaoke without ElevenLabs timestamps** (20 s test, edge NamMinh vi 16.2 s, edge Andrew en 13.7 s; files `karaoke/*.mp4|ass|json` in the key artifact):
+- faster-whisper word timestamps matched **43/43 (vi) and 42/42 (en)** words to the script → usable karaoke timing for any free voice at ~13 s of CPU per language.
+- Character-proportional estimate differs from whisper starts by **0.38 s (vi) / 0.22 s (en)** on average → good enough for the silent *draft*, too loose for the final.
+- `ctc-forced-aligner`: not evaluated (API import error with the pip version; fixable by pinning). `aeneas` not tried. Whisper timestamps are not ground truth; true accuracy is unmeasured.
+
+## 3. Licences and risks (commercial use)
+| Option | Licence | Commercial? | Risk |
+|---|---|---|---|
+| ElevenLabs Adam v3 | paid plan terms | yes on a paid plan (free-plan output needs attribution, no commercial) | cost; voice ID must stay a premade/own voice |
+| edge-tts (Edge read-aloud) | **no licence**: unofficial endpoint of a Microsoft consumer feature | grey: ToS does not grant API/commercial use; no SLA | can break or block runner IPs. Legit same-voice alternative: Azure AI Speech free tier (F0, ≈0.5 M neural chars/month, needs a key = a secret; check current limits) |
+| Kokoro-82M | Apache-2.0 | yes | only en/es/fr/hi/it/ja/pt-BR/zh; ~330 MB torch stack on runner |
+| Piper (voices) | repo metadata MIT; each voice has its own dataset licence (not verified per voice); piper-tts 1.x code is GPL-3 | check per voice | vi voices weak; run as a subprocess |
+| VieNeu-TTS | 0.5B `apache-2.0`; 0.3B-q4-gguf **`cc-by-nc-4.0`** (HF metadata) | 0.5B yes, 0.3B no | the default `Vieneu()` checkpoint was not recorded → pin the Apache model before any use; English terms mispronounced |
+| viXTTS (Coqui) | CPML ("other") = non-commercial | **no** | failed to run too |
+| F5-TTS-Vietnamese-ViVoice | cc-by-nc-sa-4.0 | **no** | not run |
+| VietTTS | not checked | ? | not run (heavy, CosyVoice-based) |
+
+## 4. Self-build / clone (honest view; from general knowledge, not tested here)
+- **Clone from a consented sample** (XTTS-class, F5-TTS, Fish-Speech, etc.): 10–30 s of clean audio gives similar timbre but worse prosody/stability than ElevenLabs v3; the strong open cloners are mostly non-commercial licences (see table). Needs the speaker's written consent; AI-voice disclosure stays mandatory.
+- **Fine-tune a Vietnamese voice** (1–10 h clean data): needs a GPU (hours on a rented GPU; impossible on free 2-core runners within 30 min and the Mac must not heat). Quality gain over NamMinh is uncertain; maintenance, quality drift and licence work are ours. Not worth it before the free voices are exhausted.
+- Verdict: do not self-build now. Revisit only if (a) ElevenLabs cost is the blocker after Shorts are at volume and (b) the owner supplies a consented voice and GPU budget.
+
+## 5. Cost at 10 videos/day (≈ 900 chars/Short ⇒ 9 k chars/day ≈ 270 k/month; long-form 5.3 k chars)
+Prices below are what I remember of ElevenLabs list plans (≈ $5 = 30 k, $22 = 100 k, $99 = 500 k chars/month) — **verify on the pricing page; the owner's real plan decides**.
+| Scenario | chars/month | ElevenLabs cost (approx.) | Free option |
+|---|---|---|---|
+| 10 Shorts/day all Adam | ~270 k | $99 plan (500 k) | $0 |
+| 2 hero Shorts/day Adam, 8 free | ~54 k | $22 plan (100 k) | $0 |
+| + 1 long/day Adam | +160 k | over 100 k → $99 plan | $0 (edge/Piper/Kokoro) |
+Per minute of audio ≈ 900 chars ≈ $0.20 at the $22 rate. Free voices: $0, but runner minutes (public repo: free): Kokoro/Piper RTF 0.13–0.4 ⇒ a 60 s Short ≈ 10–25 s of CPU.
+
+## 6. Provisional recommendation (confirm by the owner's blind ranking)
+- **Hero Shorts (top of channel, ≤2/day, same Adam in all 5 languages)**: ElevenLabs Adam v3 x1.22. Adam is also the only option with true per-character timestamps and one consistent brand voice.
+- **Volume Shorts and long-form**: free, per language: vi = edge NamMinh (then HoaiMy); en = edge Andrew/Guy (rank by ear, CER ties; Kokoro am_adam as the self-hosted option); pt-BR = **Kokoro pm_alex** (CER ties Adam) with edge Francisca as fallback; de = Piper thorsten-high or edge Conrad; fr = edge Henri, Piper siwis fallback.
+- **Fallback chain**: elevenlabs (budget guard) → edge → local engine (Kokoro for en/pt-BR/fr, Piper for vi/de/fr/en). Never silent.
+- **Decision rule** (apply per language after the owner ranks the blind files): a free voice replaces Adam for volume content if the owner rates it "acceptable, would not skip" **and** its CER is within +0.05 of Adam on the same text **and** it is not licence-blocked. Otherwise stay on Adam and cap ElevenLabs at the plan that fits the hero count. Re-run `voice-lab` with new texts before changing a language; a quality drift check = re-run monthly and compare CER.
+- Listen first: **`vi_C`(Adam) vs `vi_D`(NamMinh) vs `vi_F`(HoaiMy) vs `vi_A`(VieNeu)**, then `en_*`, then `pt-BR_A` vs `pt-BR_C`.
+
+## 7. Change request for `render/tts.py` (owner: session `longform`; not edited here)
+1. Add providers `_kokoro(text, lang, voice, dest)` (`from kokoro import KPipeline`; lang codes en-US `a`, en-GB `b`, fr `f`, pt-BR `p`; voices `am_adam`, `pm_alex`, `ff_siwis`; 24 kHz → ffmpeg to mp3) and `_piper(text, voice, dest)` (subprocess `python -m piper -m <model.onnx> -f out.wav`, models from `huggingface.co/rhasspy/piper-voices`: `vi_VN-vais1000-medium`, `de_DE-thorsten-high`, `fr_FR-siwis-medium`, `en_US-ryan-high`, `pt_BR-faber-medium`).
+2. `synth(..., provider)` accepts `"auto"`: order from env `TTS_ORDER` (default `elevenlabs,edge,local`), per-use override `hero` / `volume` from the script JSON (`"tts_tier"`). Existing budget guard stays on ElevenLabs only; on any failure go to the next provider; return `(None, ...)` only after all failed (caller must fail the job).
+3. Update `EDGE_VOICES`/new `LOCAL_VOICES` map per the table above; keep cache key `sha1(provider|voice|rate|text)`.
+4. Apply `atempo` + `loudnorm` after synthesis for **all** providers with the same helper (`voice.json` 9:16 = 1.22, 16:9 = 1.15) so levels match across providers.
+5. Workflows (`render.yml`, `render-long.yml`): `sudo apt-get install espeak-ng`, `pip install edge-tts piper-tts kokoro soundfile` (+ CPU torch from `download.pytorch.org/whl/cpu`) and cache `~/.cache/huggingface` + `piper_models`.
+6. Karaoke for non-ElevenLabs audio: run faster-whisper (`tiny`/`small`, word_timestamps) on the final mp3 and align words to the script with difflib (see `render/voice_lab/lab.py: whisper_times`).
+
+## 8. Known gaps / next
+UTMOS not loaded; viXTTS failed; VietTTS/F5-vi not run; ctc-forced-aligner not working; Piper/Kokoro RTF measured on a 4-vCPU shared runner. Quick vi-only rerun: Actions → voice-lab → `mode=quick-vi` (~1 min).

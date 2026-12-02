@@ -459,13 +459,15 @@ def p_stamp(d, sc, t, dur):
     text_c(d, sc["sub"], 830, sf, C["yellow"], ease((t - .5) * 3), name="stamp:sub")
 
 def p_tokens(d, sc, t, dur):
-    words = sc["words"]; f = font(38, True, True); idf = font(18, False, True)
-    ws = [tw(d, w, f)[0] + 40 for w in words]
-    # flow-wrap chips into rows, centred
-    rows, cur, curw, maxw, gap = [], [], 0, W - 2 * MX - 20, 16
+    words = sc["words"]; idf = font(18, False, True); maxw, gap = W - 2 * MX - 24, 16
+    for fs in (38, 34, 30, 26, 22):   # shrink until every chip fits the zone (long words: de/fr/vi/pt-BR), 12 px spread animation included
+        f = font(fs, True, True); ws = [tw(d, w, f)[0] + 40 for w in words]
+        if max(ws) <= maxw: break
+    # flow-wrap chips into rows, centred (row width includes the +12 px/gap spread animation so chips never leave the margins)
+    rows, cur, curw = [], [], 0
     for i, wd_ in enumerate(ws):
-        if cur and curw + gap + wd_ > maxw: rows.append(cur); cur, curw = [], 0
-        cur.append(i); curw += wd_ + (gap if len(cur) > 1 else 0)
+        if cur and curw + gap + 12 + wd_ > maxw: rows.append(cur); cur, curw = [], 0
+        cur.append(i); curw += wd_ + (gap + 12 if len(cur) > 1 else 0)
     if cur: rows.append(cur)
     cols = [C["cyan"], C["yellow"], C["green"], C["orange"], C["cyan"], C["yellow"]]
     # header illustration: scissors line "text -> pieces"

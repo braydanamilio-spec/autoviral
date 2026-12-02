@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tempo: { description: 'atempo applied to every candidate', default: '1.22' }
-      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip)', default: 'full' }
+      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages', default: 'full' }
 permissions: { contents: read }
 env:
   LAB_TEMPO: ${{ inputs.tempo }}
@@ -13,6 +13,18 @@ env:
 defaults:
   run: { working-directory: render/voice_lab }
 jobs:
+  andrew:
+    if: ${{ inputs.mode == 'andrew' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts
+      - run: python lab.py andrew
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-andrew, path: render/voice_lab/out/andrew, retention-days: 14 }
   quick-vi:
     if: ${{ inputs.mode == 'quick-vi' }}
     runs-on: ubuntu-latest
