@@ -17,7 +17,7 @@ API:  synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None,
       summary() -> text: providers used, chars, ElevenLabs chars this job + month
 CLI:  tts.py --deps script.json | --budget | --sample <lang> [--text T] [--out DIR] [--fmt 9:16] | --words audio lang "text" | <provider> <lang> "text" out.mp3
 Env:  EL_MONTHLY_BUDGET (9000), TTS_ORDER, TTS_NO_ELEVENLABS=1 (sharded jobs), EDGE_RATE, EDGE_VOICE_<LANG>, KOKORO_VOICE_<LANG>, PIPER_MODELS (dir),
-      VIENEU_CUES=1 (keep [cười]-style cues; off by default), EL_BUDGET_FILE.
+      EL_BUDGET_FILE.
 """
 import asyncio, difflib, hashlib, json, os, re, subprocess, sys, time, unicodedata
 
@@ -109,15 +109,49 @@ def _eleven(text, lang, dest, voice=None):
     if os.path.exists(dest): _el_add(None, len(text)); STATS["chars"]["elevenlabs"] = STATS["chars"].get("elevenlabs", 0) + len(text); return True
     return False
 
+def _wav24(src, dst, trim=False):
+    """-> 24 kHz mono pcm wav; trim=True: silenceremove -45 dB at both ends keeping 0.05 s."""
+    f = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse" if trim else "anull"
+    sh("ffmpeg", "-v", "error", "-y", "-i", src, "-af", f, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", dst)
+def _gap(sec, dst):
+    sh("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{sec:.2f}", "-c:a", "pcm_s16le", dst)
+def _join(parts, dest):
+    """parts = [wav, gap_seconds_after, ...] -> mp3 (concat demuxer; all parts 24 kHz mono pcm)."""
+    seq = []
+    for i, (w, g) in enumerate(parts):
+        seq.append(w)
+        if g and i < len(parts) - 1:
+            gp = f"{dest}.gap{i}.wav"; _gap(g, gp); seq.append(gp)
+    _concat(seq, dest + ".cat.wav"); _to_mp3(dest + ".cat.wav", dest)
+    for f in seq + [dest + ".cat.wav"]:
+        if os.path.exists(f): os.remove(f)
+def _sentences(text):
+    """[(sentence, pause_after_seconds)]: 0.25 between sentences, 0.45 after ? : ... …, 0.6 between paragraphs (blank/newline)."""
+    out = []
+    paras = [p for p in re.split(r"\n+", text.strip()) if p.strip()]
+    for pi, para in enumerate(paras):
+        ss = [x for x in re.split(r"(?<=[.!?…])\s+", para.strip()) if x]
+        for si, sn in enumerate(ss):
+            last = si == len(ss) - 1
+            gap = 0.6 if (last and pi < len(paras) - 1) else (0.45 if re.search(r"(\?|:|\.\.\.|…)[\"')\]]*$", sn) else 0.25)
+            out.append((sn, gap))
+    return out
+
 _KP = {}
 def _kokoro(text, lang, dest, voice=None):
+    """Kokoro speed 1.0 (never per-sentence speed). Each sentence separately: it carries ~0.9 s silence -> trim, then deliberate pauses."""
     if lang not in KOKORO: return False
     import numpy as np, soundfile as sf
     from kokoro import KPipeline
     code, v = KOKORO[lang]; v = voice or os.environ.get("KOKORO_VOICE_" + lang.upper().replace("-", "_")) or v
-    pipe = _KP.get(code) or KPipeline(lang_code=code); _KP[code] = pipe
-    audio = np.concatenate([np.asarray(a) for _, _, a in pipe(text, voice=v) if a is not None])
-    w = dest + ".wav"; sf.write(w, audio, 24000); _to_mp3(w, dest); os.remove(w); return True
+    pipe = _KP.get(code) or KPipeline(lang_code=code); _KP[code] = pipe; parts = []
+    for i, (sn, gap) in enumerate(_sentences(text)):
+        a = [np.asarray(x) for _, _, x in pipe(sn, voice=v, speed=1.0) if x is not None]
+        if not a: continue
+        raw = f"{dest}.r{i}.wav"; sf.write(raw, np.concatenate(a), 24000); tw_ = f"{dest}.t{i}.wav"; _wav24(raw, tw_, trim=True); os.remove(raw)
+        parts.append((tw_, gap))
+    if not parts: return False
+    _join(parts, dest); return True
 
 def _piper_model(voice):
     code, name, q = voice.split("-"); fam = code.split("_")[0]; d = os.environ.get("PIPER_MODELS", os.path.join(HERE, "..", "piper_models")); os.makedirs(d, exist_ok=True)
@@ -145,17 +179,15 @@ def _qwen3(text, lang, dest, voice=None):
 
 _VN = {}
 def _vieneu(text, lang, dest, voice=None):
+    """VieNeu v3 Turbo, DEFAULT voice (Vieneu(); no voice arg), plain text (no respelling), temperature 0.8, chunks <=256 chars joined with 0.35 s. No [cue] tags (they drop words)."""
     if lang != "vi": return False
-    if os.environ.get("VIENEU_CUES") != "1": text = re.sub(r"\s*\[[^\]]{1,20}\]", "", text)     # experimental cues off by default; text read verbatim otherwise
+    text = re.sub(r"\s*\[[^\]]{1,20}\]", "", text)
     from vieneu import Vieneu
     tts = _VN.get("m") or Vieneu(); _VN["m"] = tts; parts = []
-    for i, ch in enumerate(_chunks(text)):
-        a = tts.infer(text=ch); w = f"{dest}.{i}.wav"; tts.save(a, w); parts.append(w)    # default voice (Minh Quân), temperature 0.8
-    if len(parts) == 1: _to_mp3(parts[0], dest)
-    else:
-        _concat(parts, dest + ".cat.wav"); _to_mp3(dest + ".cat.wav", dest); os.remove(dest + ".cat.wav")
-    for w in parts: os.remove(w)
-    return True
+    for i, ch in enumerate(_chunks(text, 256)):
+        a = tts.infer(text=ch, temperature=0.8); w = f"{dest}.{i}.raw.wav"; tts.save(a, w); w2 = f"{dest}.{i}.wav"; _wav24(w, w2); os.remove(w); parts.append((w2, 0.35))
+    if not parts: return False
+    _join(parts, dest); return True
 
 PROV = {"elevenlabs": _eleven, "edge": _edge, "kokoro": _kokoro, "piper": _piper, "qwen3": _qwen3, "vieneu": _vieneu}
 LOCAL = ("kokoro", "piper", "qwen3", "vieneu")
