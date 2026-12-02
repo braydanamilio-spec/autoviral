@@ -1,0 +1,144 @@
+---
+id: compare
+title: ChatGPT vs Claude vs Gemini: qual escolher para você
+description: Compare ChatGPT, Claude e Gemini por critérios: tarefas, contexto, privacidade, preço e ecossistema, com um teste de 3 tarefas que você mesmo faz.
+date: 2026-11-26
+order: 9
+related: context, prompts, free-workflow
+seo_title: ChatGPT vs Claude vs Gemini: qual escolher?
+---
+
+"Qual é a melhor IA?" é uma das perguntas mais comuns de quem está começando e uma das menos úteis. Os produtos da OpenAI, da Anthropic e do Google mudam o tempo todo. Recursos migram entre planos, surgem modelos novos e qualquer ranking que você leia hoje pode estar desatualizado no mês que vem. Uma pergunta melhor é: **qual assistente se encaixa no meu trabalho, no meu orçamento e nas minhas necessidades de privacidade?**
+
+Esta comparação de **ChatGPT vs Claude vs Gemini** não monta um ranking nem lista tabelas de recursos que envelheceriam mal. Em vez disso, entrega um conjunto de critérios e um método simples: rodar três tarefas reais suas lado a lado, dar nota aos resultados e decidir com evidências. O método continua valendo, não importa como os produtos mudem.
+
+## Por que rankings e listas de recursos enganam
+
+Comparações públicas costumam ter três problemas:
+
+- **Ficam velhas.** Modelos, limites e planos são atualizados com frequência. Sempre confira na documentação atual de cada empresa o que um plano inclui.
+- **Testam as tarefas de outra pessoa.** Um benchmark de quebra-cabeças diz pouco sobre se o assistente escreve bons e-mails no seu tom ou lê as suas planilhas de maneira sensata.
+- **Ignoram o seu contexto.** Uma ferramenta perfeita para quem programa pode ser desnecessária para um professor, e vice-versa.
+
+Por isso, desconfie de qualquer afirmação de "vencedor", inclusive a nossa. Use critérios.
+
+## Critério 1: adequação às tarefas
+
+Comece pelo que você realmente faz. Anote as suas cinco tarefas mais comuns, por exemplo:
+
+- escrever e editar textos
+- resumir documentos longos
+- gerar ideias
+- analisar dados ou tabelas
+- escrever ou revisar código
+- pesquisar um assunto com fontes
+- trabalhar com imagens, áudio ou vídeo
+
+Os assistentes diferem em tom, estrutura, fidelidade às instruções e no jeito de lidar com o seu tipo de material. Essas diferenças são reais, mas pessoais: você pode preferir um estilo de escrita e o seu colega outro. Só as suas próprias tarefas mostram qual combina com você.
+
+## Critério 2: tamanho do contexto e manuseio de arquivos
+
+A [janela de contexto](/pt/guides/janela-de-contexto-explicada/) é a quantidade de texto que o modelo consegue considerar de uma vez. Se você trabalha com relatórios longos, contratos, transcrições ou bases de código grandes, verifique:
+
+- quanto texto ou quantos arquivos o produto aceita em uma única conversa
+- o que acontece quando você passa do limite (erro, corte do texto ou resumo automático)
+- se o aplicativo de chat e a API para desenvolvedores têm limites diferentes
+
+Uma janela maior não é automaticamente melhor. Entradas longas consomem mais [tokens](/pt/guides/o-que-sao-tokens-em-ia/), podem deixar as respostas mais lentas, e os modelos podem usar de forma menos confiável as informações de uma entrada muito longa. Ajuste o tamanho aos seus documentos reais, em vez de escolher o maior número.
+
+## Critério 3: privacidade e controle dos dados
+
+Antes de colar qualquer coisa sensível, leia as configurações de privacidade de cada produto. Procure estas respostas na documentação atual da empresa:
+
+1. A minha conversa é usada para melhorar os modelos, e posso desativar isso?
+2. Por quanto tempo as conversas ficam guardadas, e posso apagá-las?
+3. As regras são diferentes nos planos gratuito, pago, de equipe e empresarial?
+4. Existe um modo temporário ou anônimo?
+5. Quem na minha organização consegue ver chats compartilhados?
+
+Contas de trabalho ou de escola costumam ter regras mais rígidas que as pessoais. Se a sua organização tem uma política, siga-a primeiro. Na dúvida, remova nomes, números de conta e detalhes confidenciais antes de colar. Vale lembrar também que, no Brasil, dados pessoais de terceiros pedem cuidado à luz da LGPD.
+
+## Critério 4: modelo de preço
+
+Não compare apenas o valor mensal. Compare o **modelo de cobrança**:
+
+| Pergunta | Por que importa |
+| --- | --- |
+| Existe plano gratuito, e quais são os limites? | Basta para o uso leve ou você vai bater nos limites o tempo todo? |
+| O plano é uma assinatura fixa ou cobrado por uso? | Custo previsível versus pagar conforme o consumo |
+| O que acontece ao atingir o limite de uso? | Esperar, cair para um modelo menor ou pagar mais? |
+| Chat e API são cobrados separadamente? | A assinatura do chat muitas vezes não inclui o uso da API |
+| Os recursos de equipe são cobrados por usuário? | Importa quando várias pessoas compartilham |
+
+Preços e limites mudam, então leia sempre a página atual de preços em vez de confiar em artigos, inclusive este. Confira também em que moeda e com quais impostos a cobrança é feita para quem paga no Brasil.
+
+## Critério 5: ecossistema e integrações
+
+Um assistente é mais útil quando se conecta às ferramentas que você já usa. Considere:
+
+- Ele funciona com o seu e-mail, calendário, documentos ou armazenamento em nuvem?
+- Há aplicativo para celular e para computador que combinem com a sua rotina?
+- Ele consegue se conectar a outras ferramentas por plugins, conectores ou padrões como o [MCP](/pt/guides/o-que-e-mcp/)?
+- Se você desenvolve, como são a API, os SDKs e as ferramentas para desenvolvedores?
+- Você já está dentro do ecossistema de uma empresa (por exemplo, um pacote de escritório que usa todo dia) em que um assistente já vem embutido?
+
+A integração muitas vezes decide o conforto do dia a dia mais do que a qualidade bruta do modelo, porque a melhor resposta de nada serve se você precisa copiar e colar cinco vezes.
+
+## O teste lado a lado com 3 tarefas
+
+Este é um método que leva cerca de uma hora e dá evidências em vez de opiniões.
+
+1. **Escolha três tarefas reais** do seu trabalho. Pegue tipos diferentes, como uma de escrita, uma de análise ou resumo e uma que use os seus arquivos ou uma entrada mais longa.
+2. **Escreva um prompt por tarefa** e mantenha-o idêntico entre os assistentes. Um bom ponto de partida é o nosso guia de [como escrever melhores prompts](/pt/guides/como-escrever-melhores-prompts/).
+3. **Rode cada prompt em cada assistente**, usando o plano que você de fato pagaria ou já usa. Salve as respostas.
+4. **Dê nota a cada resultado** de 1 a 5 com os mesmos critérios. Se um amigo puder embaralhar os arquivos, faça isso sem saber qual assistente gerou qual resposta.
+5. **Some as notas práticas**: velocidade, facilidade de uso, tranquilidade com a privacidade e custo.
+6. **Repita uma vez** com um pedido de ajuste, como "deixe mais curto e mais formal", para ver como cada um lida com edição.
+
+Uma planilha de notas simples:
+
+| Critério (1 a 5) | Assistente A | Assistente B | Assistente C |
+| --- | --- | --- | --- |
+| Precisão do conteúdo | | | |
+| Segue as minhas instruções | | | |
+| Estilo e tom adequados | | | |
+| Lida com os meus arquivos ou com o tamanho | | | |
+| Velocidade e facilidade de uso | | | |
+| Tranquilidade com a privacidade | | | |
+| Custo compatível | | | |
+
+Confira os fatos em todas as respostas. Uma resposta confiante não é necessariamente correta, como explicamos no artigo sobre [alucinações de IA](/pt/guides/alucinacoes-de-ia-o-que-sao/).
+
+## Usar mais de um assistente
+
+Você não precisa escolher só um. Muita gente mantém um assistente principal para o dia a dia e um segundo para trabalhos específicos, ou compara respostas em perguntas importantes. Os planos gratuitos tornam isso barato de testar, e o nosso guia de [ferramentas de IA grátis e fluxo de trabalho](/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/) mostra uma forma de combiná-los. Apenas mantenha uma regra sobre quais dados podem entrar em qual ferramenta.
+
+## Pontos-chave
+
+- Rankings e tabelas de recursos envelhecem rápido; critérios e os seus próprios testes, não.
+- Avalie cinco coisas: adequação às tarefas, tamanho do contexto, configurações de privacidade, modelo de preço e ecossistema.
+- Teste três tarefas reais suas lado a lado, com prompts idênticos, e dê notas.
+- Leia a documentação atual de cada empresa sobre limites, planos e políticas de dados.
+- Verifique os fatos qualquer que seja o assistente escolhido e evite colar dados sensíveis sem entender as configurações.
+
+## Perguntas frequentes
+
+### Qual assistente é o melhor?
+
+Não há resposta única, porque "melhor" depende das suas tarefas, do seu orçamento e das suas necessidades de privacidade. Faça o teste de 3 tarefas com o seu próprio trabalho e deixe as notas decidirem.
+
+### Vale a pena pagar pelo plano pago?
+
+Experimente primeiro o plano gratuito e anote onde ele limita você, como o número de mensagens ou o tamanho dos arquivos. Se esses limites travam o trabalho real, um plano pago pode fazer sentido. Confira os detalhes atuais do plano antes de decidir.
+
+### Posso trocar de assistente depois?
+
+Pode. Guarde os seus melhores prompts em um documento para reutilizá-los em qualquer lugar. Exportar ou apagar conversas antigas depende de cada produto, então veja as configurações.
+
+### Uma janela de contexto maior significa respostas melhores?
+
+Não necessariamente. Ela permite incluir mais material, mas entradas muito longas custam mais e podem ser tratadas com menos confiabilidade. Use o tamanho de que a sua tarefa precisa.
+
+### É seguro colar documentos do trabalho?
+
+Depende do produto, do plano e das regras da sua organização. Leia as configurações de dados e privacidade, siga a política da empresa e remova detalhes sensíveis na dúvida.

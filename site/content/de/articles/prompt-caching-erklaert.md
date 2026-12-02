@@ -1,0 +1,127 @@
+---
+id: caching
+title: Prompt Caching erklärt: Weniger zahlen für Wiederholtes
+description: Prompt Caching erklärt: Wie Anbieter wiederholte Eingaben wiederverwenden, warum das Kosten und Wartezeit senkt und wie du Prompts dafür aufbaust.
+date: 2026-11-20
+order: 3
+resource: caching
+related: tokens, context, claude-code
+---
+
+Wenn du mit KI-APIs arbeitest oder Werkzeuge nutzt, die darauf aufbauen, ist dir vielleicht aufgefallen, dass fast jede Anfrage denselben großen Textblock wiederholt: lange Anweisungen, einen Styleguide, eine Codebase-Zusammenfassung, ein Referenzdokument. Diesen identischen Text zahlst du immer wieder neu. **Prompt Caching** ist eine Funktion, die mehrere Anbieter bieten: Der wiederkehrende Teil wird wiederverwendet statt neu berechnet, was Kosten und Wartezeit senken kann.
+
+Dieser Artikel erklärt die Idee, ohne dass du Entwickler sein musst, und zeigt dann, was sich ändert, wenn du es bist.
+
+## Das Problem, das Caching löst
+
+Ein Sprachmodell liest bei jeder Anfrage seine gesamte Eingabe. Stell dir einen Support-Bot vor, dessen Anweisungen 6.000 Tokens lang sind, gefolgt von einer Kundenfrage mit 50 Tokens. Ohne Caching verarbeitet das Modell bei jeder der tausend täglichen Fragen rund 6.050 Tokens, und 99 Prozent davon sind jedes Mal identisch.
+
+Diese Wiederholung kostet Geld, weil die Eingabe pro [Token](/de/guides/was-sind-tokens-ki/) abgerechnet wird, und sie kostet Zeit, weil lange Eingaben länger zur Verarbeitung brauchen als kurze.
+
+## Was Prompt Caching wirklich macht
+
+Wenn der Anbieter deinen Prompt verarbeitet, baut er eine interne Repräsentation dieses Textes auf. Mit Caching kann er diesen **verarbeiteten Zustand für den Anfang deines Prompts** für kurze Zeit speichern. Beginnt deine nächste Anfrage mit exakt demselben Text, lädt der Anbieter den gespeicherten Zustand, statt ihn neu zu berechnen, und verarbeitet nur den neuen Teil.
+
+Die wichtigsten Punkte:
+
+- Die Übereinstimmung muss am **Anfang** des Prompts liegen und **identisch** sein, Zeichen für Zeichen. Man nennt das einen Präfix-Treffer.
+- Der gespeicherte Zustand ist temporär. Anbieter halten ihn begrenzte Zeit vor, oft einige Minuten, und verlängern diese Zeit bei erneuter Nutzung. Die genauen Zeiten unterscheiden sich und sind teils konfigurierbar, lies also die Dokumentation.
+- Die Antwort ist von der gleichen Art wie ohne Caching. Caching optimiert, wie die Eingabe verarbeitet wird. Das Verhalten des Modells ändert es nicht.
+
+## Wie die Preise typischerweise funktionieren
+
+Preisdetails ändern sich, verstehe das hier also als Muster und prüfe Zahlen auf der Preisseite deines Anbieters.
+
+- Die Dokumentation von Anthropic beschreibt einen **Aufschlag für das Schreiben** eines Prompt-Präfixes in den Cache und einen **deutlich niedrigeren Preis fürs Lesen**. Cache-Lesezugriffe kosten nur einen kleinen Bruchteil des normalen Eingabepreises.
+- OpenAI wendet Caching bei unterstützten Modellen und ausreichend langen Prompts automatisch an und gewährt einen Rabatt auf den gecachten Teil der Eingabe.
+- Google bietet für Gemini Context Caching mit eigenen Regeln für Speicherung und Preise.
+
+Weil das Schreiben etwas mehr kosten kann, lohnt sich Caching, wenn dasselbe Präfix innerhalb der Cache-Lebensdauer mehrfach genutzt wird. Für einen Prompt, den du nur einmal sendest, bringt es nichts.
+
+## Wann sich Caching lohnt
+
+Gute Kandidaten:
+
+1. **Lange System-Prompts**, die für alle Nutzer gelten, etwa Richtlinien, Tonalitätsvorgaben und Tool-Beschreibungen.
+2. **Referenzdokumente**, zu denen viele Fragen gestellt werden: ein Handbuch, ein Vertrag, eine Studie.
+3. **Few-Shot-Beispiele**, also Beispieleingaben und -ausgaben, die ein Format vermitteln.
+4. **Mehrstufige Unterhaltungen und Agenten**, bei denen der frühere Teil der Unterhaltung in jeder Runde wiederholt wird.
+5. **Große Codebasen oder Wissensdatenbanken**, die einem Coding-Assistenten als Kontext dienen.
+
+Schlechte Kandidaten: kurze Prompts, Prompts, die sich bei jeder Anfrage komplett ändern, und einmalige Aufgaben.
+
+## So baust du Prompts fürs Caching auf
+
+Da nur ein identisches **Präfix** wiederverwendet werden kann, kommt es auf die Reihenfolge an.
+
+**Stabiler Inhalt zuerst, veränderlicher Inhalt zuletzt.**
+
+```
+[ stabil ] System-Anweisungen
+[ stabil ] Referenzdokumente
+[ stabil ] Beispiele
+[ veränderlich ] die aktuelle Frage des Nutzers
+```
+
+Typische Fehler, die den Cache zerstören:
+
+- Ein Zeitstempel, Nutzername oder eine Zufalls-ID ganz oben im Prompt.
+- Beispiele oder Tools werden zwischen Anfragen umsortiert.
+- Winzige Änderungen an den Anweisungen verändern das Präfix und erzeugen einen neuen Cache-Eintrag.
+- Ein sich änderndes Element mitten im Text, in der Erwartung, dass der Rest danach wiederverwendet wird. Alles nach dem ersten Unterschied wird neu berechnet.
+
+## Mindestlänge und weitere Grenzen
+
+Anbieter verlangen meist eine Mindestlänge, bevor Caching greift, und diese unterscheidet sich je nach Anbieter und Modell. Sehr kurze Prompts werden schlicht nicht gecacht. Außerdem begrenzen Anbieter, wie viele getrennte Cache-Punkte du markieren darfst und wie lange Einträge leben. Prüfe immer die aktuelle Dokumentation für dein Modell, denn diese Details werden oft aktualisiert.
+
+## Caching in Tools, die du schon nutzt
+
+Um zu profitieren, musst du keine API aufrufen. Viele Coding-Assistenten und chatbasierte Tools nutzen Caching im Hintergrund, damit lange Unterhaltungen und große Projektkontexte bezahlbar und flott bleiben. Auch dann zählen deine Gewohnheiten: Eine stabile Projektbeschreibung am Anfang deines Kontexts und möglichst wenige unnötige Änderungen daran helfen diesen Systemen, schon Verarbeitetes wiederzuverwenden. Wenn du einen Assistenten wie Claude Code nutzt, erklärt unsere [Anleitung für Einsteiger](/de/guides/claude-code-anleitung-fuer-anfaenger/), wie Projektdateien und Sitzungen dazu passen.
+
+## Caching im Vergleich zu anderen Sparmaßnahmen
+
+| Technik | Was sie spart | Nachteil |
+| --- | --- | --- |
+| Prompt Caching | Kosten und Zeit bei wiederholter Eingabe | Braucht stabile Präfixe, temporärer Speicher |
+| Kürzere Prompts | Tokens jeder Art | Weniger Details für das Modell |
+| Kleinere Modelle | Preis pro Token | Kann bei schweren Aufgaben die Qualität senken |
+| [RAG](/de/guides/rag-fuer-einsteiger/) | Ganze Dokumente müssen nicht gesendet werden | Braucht ein Retrieval-Setup |
+| Verlauf zusammenfassen | Tokens in langen Chats | Einige Details gehen verloren |
+
+Diese Ansätze lassen sich gut kombinieren. Ein verbreitetes Design besteht aus einem gecachten System-Prompt, Retrieval für die passenden Dokumente und einer kurzen Zusammenfassung früherer Runden.
+
+## So prüfst du, ob es funktioniert
+
+Bei API-Nutzung liest du die Nutzungsangaben, die mit jeder Antwort zurückkommen. Die Anbieter melden, wie viele Eingabe-Tokens in den Cache geschrieben, aus dem Cache gelesen und normal verarbeitet wurden. Bleibt die Zahl der Lesezugriffe bei null, obwohl du Treffer erwartest, ändert sich dein Präfix wahrscheinlich zwischen den Anfragen, oder der Prompt ist kürzer als das Minimum.
+
+## Das Wichtigste auf einen Blick
+
+- Prompt Caching verwendet die verarbeitete Form eines identischen Prompt-Präfixes wieder.
+- Es senkt Kosten und Latenz bei wiederholten Inhalten, nicht bei einmaligen Prompts.
+- Stabiler Inhalt kommt zuerst, veränderlicher zuletzt.
+- Verlass dich nicht auf Preise oder Zeitlimits aus einem Artikel. Prüfe die aktuelle Dokumentation des Anbieters.
+- Kontrolliere in den Nutzungsberichten, ob Cache-Treffer wirklich zustande kommen.
+
+Hol dir unten die kostenlose [Checkliste zum Prompt Caching](/de/resources/checkliste-prompt-caching/), um deine eigenen Prompts vor dem Start zu prüfen.
+
+## Häufige Fragen
+
+### Verändert Prompt Caching die Antworten, die ich bekomme?
+
+Nein. Es ändert, wie die Eingabe verarbeitet und abgerechnet wird, nicht, was das Modell gefragt wird. Die Antwortqualität soll nicht beeinflusst werden.
+
+### Wie lange bleibt ein gecachter Prompt erhalten?
+
+Das hängt vom Anbieter und den Einstellungen ab. Viele Caches halten einige Minuten und werden bei jeder Nutzung verlängert, manche Anbieter bieten längere Optionen. Genaue Werte stehen in der Dokumentation.
+
+### Muss ich Entwickler sein, um es zu nutzen?
+
+Direkte Kontrolle setzt API-Zugang voraus. Auch Nicht-Entwickler profitieren indirekt, weil viele KI-Produkte intern Caching einsetzen.
+
+### Ist Caching dasselbe wie „das Modell erinnert sich an mich"?
+
+Nein. Caching ist eine temporäre Leistungsoptimierung für identischen Text. Es ist kein Gedächtnis über dich oder deine früheren Chats.
+
+### Was verhindert einen Cache-Treffer?
+
+Jede Änderung im Präfix: andere Formulierung, umsortierte Inhalte, ein neuer Zeitstempel oder ein anderes Modell oder eine andere Tool-Liste. Halte den Anfang des Prompts stabil.

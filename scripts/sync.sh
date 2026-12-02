@@ -6,6 +6,7 @@ if git ls-files -co --exclude-standard -z | xargs -0 grep -InE 'sk_[a-f0-9]{20,}
   echo "STOP: possible secret found above. Fix it, then rerun."; exit 1; fi
 git add -A
 git commit -qm "${1:-AutoViral: sync}" || echo "(nothing new to commit)"
-git pull -q --rebase origin main || true
+# bots only touch pipeline/data: on conflict the remote (bot) version of data wins, local code wins elsewhere
+if ! git pull -q --rebase -X ours origin main; then echo 'REBASE FAILED:'; git status --short | head; git rebase --abort 2>/dev/null; exit 1; fi
 git push origin main
 echo "Pushed: $(git rev-parse --short HEAD)"

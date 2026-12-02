@@ -23,7 +23,7 @@ ORDER = ["en", "vi", "pt", "de", "fr"]
 
 def _has_content(l):
     d = os.path.join(ROOT, "content", l, "articles")
-    return os.path.isdir(d) and any(f.endswith(".md") for f in os.listdir(d))
+    return os.path.isdir(d) and sum(1 for f in os.listdir(d) if f.endswith(".md")) >= (12 if l not in ("en", "vi") else 1)  # pt/de/fr count as full only when all 12 core guides exist
 
 
 FULL = [l for l in ORDER if _has_content(l)]   # fully built languages (content present)
@@ -31,7 +31,8 @@ STUB = [l for l in ORDER if l not in FULL]     # landing-only languages
 for _l in ORDER:                                # per-language string overrides: strings.<lang>.json
     _p = os.path.join(ROOT, "strings.%s.json" % _l)
     if os.path.exists(_p):
-        STR[_l].update(json.load(open(_p, encoding="utf-8")))
+        _d = json.load(open(_p, encoding="utf-8"))
+        STR[_l].update(_d.get(_l, _d) if isinstance(_d.get(_l), dict) else _d)
 PREFIX = {"en": "", "vi": "/vi", "pt": "/pt", "de": "/de", "fr": "/fr"}
 HREFLANG = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}
 CH_ID = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}
