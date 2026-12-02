@@ -11,6 +11,8 @@ This Privacy Policy explains how {{operator}} ("we", "us", "our") handles person
 
 In short: we do not run user accounts, comments, advertising or ad-tracking, we do not use tracking cookies, and we do not sell or share your personal information. The only data we handle is technical data needed to deliver the Site, a small language preference stored in your own browser, and any messages you choose to send us. We measure visits only with privacy-friendly Cloudflare Web Analytics (no cookies, no cross-site tracking).
 
+Our tools under /apps/ run entirely in your browser. What you type is not sent to us. Share links keep settings in the URL fragment (after #), which browsers do not send to servers.
+
 ## 1. Who we are
 
 The Site is operated by {{operator}}, based in {{country}}. For the purposes of the EU General Data Protection Regulation ("GDPR"), the UK GDPR and similar laws, {{operator}} is the "controller" (in Brazil's LGPD, the "controlador"; in California's CCPA/CPRA, the "business") for the limited personal data described below.

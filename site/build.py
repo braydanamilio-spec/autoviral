@@ -372,6 +372,35 @@ ICON_V = hashlib.md5(open(os.path.join(REPO, "brand", "final4", "favicon", "favi
 BEACON = ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % CFG["cf_beacon_token"]) if CFG.get("cf_beacon_token") else ""   # cookieless Cloudflare Web Analytics (public pages only)
 
 
+ADS = CFG.get("ads", {})
+ADS_ON = bool(os.environ.get("ADS_PREVIEW")) or bool(ADS.get("enabled") and ADS.get("publisher_id"))   # OFF by default; ADS_PREVIEW=1 renders placeholders for layout/CLS tests
+
+
+def ad_slot(lang, kind, h=280):
+    """Fixed-height, labelled ad slot (CLS=0). Emits nothing while ads are disabled."""
+    if not ADS_ON:
+        return ""
+    pub, sid = ADS.get("publisher_id", ""), (ADS.get("slot_ids") or {}).get(kind, "")
+    ins = ('<ins class="adsbygoogle" style="display:block;width:100%%;height:%dpx" data-ad-client="%s" data-ad-slot="%s" data-ad-format="auto"></ins>' % (h, esc(pub), esc(sid))) if (pub and sid) else ""
+    return '<aside class="adslot ad-%s" data-ad="%s" style="min-height:%dpx" aria-label="%s"><span class="adl">%s</span>%s</aside>' % (kind, kind, h, esc(STR[lang]["ad_label"]), esc(STR[lang]["ad_label"]), ins)
+
+
+def consent_html(lang):
+    """Cookie/ads consent banner (only when ads are enabled): Accept and Reject are equal-weight buttons; ad script loads only after Accept."""
+    if not ADS_ON:
+        return ""
+    s = STR[lang]
+    pub = ADS.get("publisher_id", "")
+    js = ("(function(){var k='consent',v=null;try{v=localStorage.getItem(k)}catch(e){}var b=document.getElementById('cb');"
+          "function load(){if(!%s||window.__adl)return;window.__adl=1;var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+%s;s.crossOrigin='anonymous';document.head.appendChild(s);"
+          "document.querySelectorAll('ins.adsbygoogle').forEach(function(){(window.adsbygoogle=window.adsbygoogle||[]).push({})})}"
+          "function set(x){try{localStorage.setItem(k,x)}catch(e){}b.hidden=true;if(x==='granted')load()}"
+          "if(v==='granted')load();else if(v!=='denied')b.hidden=false;"
+          "document.getElementById('cb-y').onclick=function(){set('granted')};document.getElementById('cb-n').onclick=function(){set('denied')}})();" % (json.dumps(bool(pub)), json.dumps(pub)))
+    return ('<div id="cb" class="cbanner" role="dialog" aria-labelledby="cb-t" hidden><p id="cb-t"><b>%s</b> %s <a href="%s">%s</a></p><div class="cbtns"><button id="cb-n" type="button" class="btn">%s</button><button id="cb-y" type="button" class="btn">%s</button></div></div><script>%s</script>'
+            % (esc(s["consent_title"]), esc(s["consent_text"]), page_url(lang, "privacy") if lang in FULL else "/", esc(s.get("footer_legal", "")), esc(s["consent_reject"]), esc(s["consent_accept"]), js))
+
+
 def csp_meta(html_text):
     """Phase-2 CSP: pin inline scripts by sha256 via <meta> (stricter than the header's 'unsafe-inline'); skipped when inline event handlers exist."""
     if re.search(r"\son[a-z]+=\"", html_text) or "javascript:" in html_text:
@@ -554,7 +583,7 @@ def header(lang, alt, active=""):
                  ("work", page_url(lang, "partnerships"), s["nav_work"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
-    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img class="lg-d" src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"><img class="lg-l" src="/img/logo-horizontal-light.svg" width="106" height="30" alt="" aria-hidden="true"></a>%s%s</div></header>'
+    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img class="lg-d" src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"><img class="lg-l" src="/img/logo-horizontal-light.svg" width="106" height="30" alt="" aria-hidden="true" loading="lazy"></a>%s%s</div></header>'
             % (home_url(lang), nav, theme_btn(lang) + lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
 
 
@@ -705,7 +734,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
            % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
-              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts, PWA_JS, BEACON))
+              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts, PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
     doc = re.sub(r'href="(/(?:favicon\.ico|favicon\.svg|favicon-\d+\.png|apple-touch-icon\.png|safari-pinned-tab\.svg|site\.webmanifest))"', lambda m: 'href="%s?v=%s"' % (m.group(1), ICON_V), doc)   # cache-busting for icons
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
@@ -1348,6 +1377,10 @@ def build_article(lang, a):
     for i, mk in sorted(marks, key=lambda x: -x[0]):
         lines.insert(i, mk + "\n")
     body_html, heads = md("\n".join(lines), figs)
+    if ADS_ON:   # in-article slot after the 4th paragraph (only when the article has enough text)
+        parts = body_html.split("</p>")
+        if len(parts) > 9:
+            body_html = "</p>".join(parts[:4]) + "</p>" + ad_slot(lang, "middle") + "</p>".join([""] + parts[4:])[0:0] + "</p>".join(parts[4:])
     toc_items = [(t, i) for l, t, i in heads if l == 2]
     if faqs:
         toc_items.append((faq_head, "faq"))
@@ -1409,7 +1442,7 @@ def build_article(lang, a):
             % (crumbs_html(crumbs), color, esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), a["date"],
                esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share, hero_banner(lang, a, color)))
     body = ('%s<div class="art"><article class="post">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
-            % (head, take_html, body_html, cta, faq_html, keep, method, sources, "", esc(s["toc"]), toc, dl, rel_html))
+            % (head, take_html, body_html, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
               "datePublished": a["date"], "dateModified": max(a.get("updated", a["date"]), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
               "image": [BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),
@@ -1603,6 +1636,10 @@ def build_tools(lang):
             cards += ('<article class="gcard feat" style="--c:#facc15"><div class="gc-art"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></div>'
                       '<div class="gc-b"><div><span class="tag free">%s</span></div><h2><a class="stretch" href="%s%s">%s</a></h2><p>%s</p></div></article>'
                       % (ICONS["video-maker"], esc(s["free_tag"]), PREFIX[lang], app["url"], esc(s[app["t"]]), esc(s[app["d"]])))
+    if lang in APPS_LANGS:
+        cards = ('<article class="gcard feat" style="--c:#22d3ee"><div class="gc-art">%s</div><div class="gc-b"><div><span class="tag free">%s</span></div><h2><a class="stretch" href="%s/apps/">%s</a></h2><p>%s</p></div></article>'
+                 % (icon_svg("tokens", 56), esc(s["free_tag"]), PREFIX[lang], esc(json.load(open(os.path.join(ROOT, "apps", "i18n", lang + ".json"), encoding="utf-8"))["idx_h1"]),
+                    esc(json.load(open(os.path.join(ROOT, "apps", "i18n", lang + ".json"), encoding="utf-8"))["idx_sub"]))) + cards
     cards += ('<article class="gcard" style="--c:#22d3ee"><div class="gc-art">%s</div><div class="gc-b"><div><span class="tag free">%s</span></div><h2><a class="stretch" href="#estimator">%s</a></h2><p>%s</p></div></article>'
               % (icon_svg("tokens", 46), esc(s["free_tag"]), esc(S(lang, "est_card_title")), esc(S(lang, "est_card_desc"))))
     body = ('%s<h1>%s</h1><p class="sub">%s</p><div class="grid">%s</div><section class="tool" id="estimator" style="margin-top:36px"><h2>%s</h2><label for="t">%s</label><textarea id="t" rows="8"></textarea>'
@@ -1624,6 +1661,9 @@ def build_search(lang):
     for pg in DATA[lang]["page"].values():
         if pg["id"] in ("about", "partnerships", "contact", "ai", "accessibility", "affiliate", "disclaimer"):
             idx.append({"t": pg["title"], "u": pg["url"], "d": pg.get("description", ""), "g": s["footer_explore"]})
+    if lang in APPS_LANGS:
+        for t_, u_, d_ in apps_meta(lang):
+            idx.append({"t": t_, "u": u_, "d": d_, "g": s["nav_tools"]})
     idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
     if "vm_title" in s:
         idx.append({"t": s["vm_title"], "u": PREFIX[lang] + "/tools/video-maker/", "d": s["vm_meta_desc"], "g": s["nav_tools"]})
@@ -1701,6 +1741,13 @@ def build_assets():
     ALL_FILES.add("/img/logo-horizontal.svg")
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-light.svg"), os.path.join(OUT, "img", "logo-horizontal-light.svg"))
     ALL_FILES.add("/img/logo-horizontal-light.svg")
+    rs = os.path.join(ROOT, "static", "resources")   # resource illustrations (SVG) -> /img/resources/
+    if os.path.isdir(rs):
+        os.makedirs(os.path.join(OUT, "img", "resources"), exist_ok=True)
+        for fn in os.listdir(rs):
+            if fn.endswith((".svg", ".png", ".webp")):
+                shutil.copy(os.path.join(rs, fn), os.path.join(OUT, "img", "resources", fn))
+                ALL_FILES.add("/img/resources/" + fn)
     logo = os.path.join(REPO, "brand", "logo")
     try:
         from PIL import Image
@@ -1759,7 +1806,61 @@ def build_llms():
     for l in ORDER:
         if l != "en":
             L.append("- [%s](%s%s)" % (STR[l]["label"], BASE, home_url(l)))
+    write("ads.txt", ("google.com, %s, DIRECT, f08c47fec0942fa0\n" % ADS["publisher_id"].replace("ca-", "")) if ADS.get("publisher_id") else "# ads.txt: no ad network account yet. Add the seller lines from your network here (see docs/ADS-READINESS.md).\n")
     write("llms.txt", "\n".join(L) + "\n")
+
+
+APPS_LANGS = ("en", "vi")
+
+
+def apps_meta(lang):
+    """(title, url, desc) per free tool from site/apps (EN/VI only)"""
+    out = []
+    try:
+        base_d = os.path.join(ROOT, "apps", "tools")
+        for t in sorted(os.listdir(base_d)):
+            mp = os.path.join(base_d, t, "meta.json")
+            if os.path.exists(mp):
+                m = json.load(open(mp, encoding="utf-8"))["lang"].get(lang) or json.load(open(mp, encoding="utf-8"))["lang"]["en"]
+                out.append((m["name"], "%s/apps/%s/" % (PREFIX[lang], t), m["card"]))
+    except Exception as e:
+        warn("apps meta: %s" % e)
+    return out
+
+
+def build_apps_hub():
+    """Merge the free-tools hub (site/apps) into the site: real header/footer, shared tokens/theme, sitemap entries."""
+    ap_dir = os.path.join(ROOT, "apps")
+    if not os.path.exists(os.path.join(ap_dir, "build_apps.py")):
+        return
+    sys.path.insert(0, ap_dir)
+    import importlib
+    ba = importlib.import_module("build_apps")
+    css_name = "site-%s.css" % hashlib.md5(CSS_MIN.encode()).hexdigest()[:8]
+    write("assets/" + css_name, CSS_MIN)
+    alt = {l: PREFIX[l] + "/apps/" for l in APPS_LANGS}
+    head_extra = '<link rel="stylesheet" href="/assets/%s"><script>%s</script>%s' % (css_name, PWA_JS, BEACON)
+    built = ba.build(out_dir=OUT, base=BASE, header_fn=lambda lang, ui: header(lang, alt, active="tools"), footer_fn=lambda lang, ui: footer(lang), head_extra=head_extra)
+    for root, _, fs in os.walk(os.path.join(OUT, "apps")):
+        for fn in fs:
+            ALL_FILES.add(os.path.join(root, fn).replace(OUT, ""))
+    for root, _, fs in os.walk(os.path.join(OUT, "vi", "apps")):
+        for fn in fs:
+            ALL_FILES.add(os.path.join(root, fn).replace(OUT, ""))
+    sm = os.path.join(OUT, "apps", "sitemap-apps.xml")
+    if os.path.exists(sm):
+        x = open(sm, encoding="utf-8").read()
+        for blk in re.findall(r"<url>(.*?)</url>", x, re.S):
+            loc = re.search(r"<loc>%s(.*?)</loc>" % re.escape(BASE), blk).group(1)
+            lm = (re.search(r"<lastmod>(.*?)</lastmod>", blk) or [None, TODAY])[1] if re.search(r"<lastmod>", blk) else TODAY
+            alts = {}
+            for hl, href in re.findall(r'hreflang="([^"]+)" href="%s([^"]*)"' % re.escape(BASE), blk):
+                for l_ in APPS_LANGS:
+                    if HREFLANG[l_] == hl:
+                        alts[l_] = href
+            SITEMAP.append((loc, lm, alts or {"en": loc}))
+        os.remove(sm)
+        ALL_FILES.discard("/apps/sitemap-apps.xml")
 
 
 def build_seo():
@@ -1822,6 +1923,7 @@ def main():
     build_404()
     build_pwa()
     build_admin()
+    build_apps_hub()
     build_seo()
     build_llms()
     check_links()

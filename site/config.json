@@ -49,5 +49,17 @@
   "contact_endpoint": "https://aistepguide-contact.vintagezulilyjewelry.workers.dev/",
   "turnstile_sitekey": "0x4AAAAAAGcBYWxlI1QAh-Qn",
   "indexnow_key": "a24d82cdbaafad2a3f0494a55b1b4554",
-  "cf_beacon_token": "c50b0fe0a1b047e2bac8e3e7d7875e54"
+  "cf_beacon_token": "c50b0fe0a1b047e2bac8e3e7d7875e54",
+  "ads": {
+    "enabled": false,
+    "publisher_id": "",
+    "slot_ids": {
+      "top": "",
+      "middle": "",
+      "end": "",
+      "side": "",
+      "list": ""
+    },
+    "note": "Ads are OFF. Set enabled=true and a real publisher_id (ca-pub-...) only after the AdSense account is approved. See docs/ADS-READINESS.md."
+  }
 }

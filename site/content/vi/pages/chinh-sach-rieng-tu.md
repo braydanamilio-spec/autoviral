@@ -11,6 +11,8 @@ Chính sách riêng tư này giải thích cách {{operator}} ("chúng tôi") x�
 
 Tóm lại: chúng tôi không có tài khoản người dùng, bình luận, quảng cáo hay theo dõi quảng cáo, không dùng cookie theo dõi, và không bán hay chia sẻ thông tin cá nhân của bạn. Dữ liệu duy nhất chúng tôi xử lý là dữ liệu kỹ thuật cần thiết để cung cấp Website, một tùy chọn ngôn ngữ nhỏ lưu trong chính trình duyệt của bạn, và các tin nhắn bạn chủ động gửi cho chúng tôi. Chúng tôi chỉ đo lượt truy cập bằng Cloudflare Web Analytics thân thiện quyền riêng tư (không cookie, không theo dõi chéo trang).
 
+Các công cụ tại /apps/ chạy hoàn toàn trong trình duyệt của bạn. Nội dung bạn nhập không được gửi cho chúng tôi. Liên kết chia sẻ lưu cài đặt trong phần fragment của URL (sau dấu #), trình duyệt không gửi phần này tới máy chủ.
+
 ## 1. Chúng tôi là ai
 
 Website do {{operator}} vận hành, đặt tại {{country}}. Theo Quy định chung về bảo vệ dữ liệu của EU ("GDPR"), UK GDPR và các luật tương tự, {{operator}} là "bên kiểm soát dữ liệu" (theo LGPD của Brazil là "controlador"; theo CCPA/CPRA của California là "business") đối với phần dữ liệu cá nhân hạn chế nêu dưới đây.

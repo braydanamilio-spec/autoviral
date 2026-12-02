@@ -304,6 +304,14 @@ def main():
         for u_ in set(re.findall(r'https://www\.youtube\.com/@[^"\s<]+|https://www\.facebook\.com/profile\.php[^"\s<]*', txt_)):
             u_ = u_.replace("&amp;", "&")
             check(u_ in own_.get(lg_, set()), "cross-language channel link on %s page: %s -> %s" % (lg_, ctx(f), u_[:60]))
+    # ---- ads: slots only on guides/tools pages that are indexable (never legal/contact/404/search/offline); labelled; fixed height (CLS)
+    for f, p in pages.items():
+        t_ = open(f, encoding="utf-8").read()
+        if 'class="adslot' in t_:
+            c_ = ctx(f)
+            check(bool(re.search(r"(^|/)(guides|apps|tools)/", c_)) and "noindex" not in p.meta.get("robots", ""), "ad slot on a page not eligible for ads: " + c_)
+            check(all('min-height:' in m_ for m_ in re.findall(r'<aside class="adslot[^>]*>', t_)), "ad slot without fixed min-height (CLS): " + c_)
+            check(t_.count('class="adl"') == t_.count('class="adslot'), "ad slot without visible Advertisement label: " + c_)
     # ---- variety gate: every EN/VI article declares `format:`; no 3+ of the same format / opening in any window of 10 (by date); checklists <= 1 in 5
     byl = {}
     for fp in glob.glob(os.path.join(ROOT, "content", "*", "articles", "*.md")):
