@@ -4,7 +4,7 @@ Chúng tôi dựng một RAG nhỏ trên ba tài liệu ngắn rồi hỏi 17 c�
 
 ![Pipeline RAG nhỏ và kết quả kiểm thử|Tài liệu, chunk, chỉ mục, kết quả hàng đầu và điểm của 17 câu hỏi](/img/resources/checklist-rag-khoi-dau.svg)
 
-Đây là một mini-project. Bạn sẽ xây bộ truy xuất, viết bộ câu hỏi kiểm thử, đọc kết quả rồi quyết định sửa gì. Nếu muốn nắm khái niệm trước, hãy đọc [RAG cho người mới](/vi/guides/rag-cho-nguoi-moi/). Nếu muốn một bài hướng dẫn đầy đủ với cuốn sổ tay mẫu, xem [hướng dẫn RAG từng bước](/vi/guides/rag-la-gi-huong-dan-tung-buoc/).
+Đây là một mini-project. Bạn sẽ xây bộ truy xuất, viết bộ câu hỏi kiểm thử, đọc kết quả rồi quyết định sửa gì. Nếu muốn nắm khái niệm trước, hãy đọc [RAG cho người mới](/vi/guides/rag-cho-nguoi-moi/). Nếu muốn một bài hướng dẫn đầy đủ với cuốn sổ tay mẫu, xem hướng dẫn RAG từng bước.
 
 ## Vì sao nên bắt đầu bằng bản nhỏ
 
@@ -161,7 +161,7 @@ Số liệu kiểm thử là kết quả chạy script trên của chúng tôi n
 ## Xem thêm
 
 - [RAG cho người mới: giải đáp các câu hỏi hoài nghi](/vi/guides/rag-cho-nguoi-moi/)
-- [Hướng dẫn RAG từng bước](/vi/guides/rag-la-gi-huong-dan-tung-buoc/)
+- Hướng dẫn RAG từng bước
 - [Prompt, RAG hay fine-tuning](/vi/guides/prompt-rag-hay-fine-tuning/)
 - [Cửa sổ ngữ cảnh là gì](/vi/guides/cua-so-ngu-canh-la-gi/)
 - [Xử lý sự cố cửa sổ ngữ cảnh](/vi/resources/checklist-cua-so-ngu-canh/)

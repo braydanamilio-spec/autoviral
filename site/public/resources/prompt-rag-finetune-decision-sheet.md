@@ -116,8 +116,8 @@ Last verified: 2026-12-02.
 ## Related
 
 - [RAG for beginners](/guides/rag-for-beginners/)
-- [RAG hands-on tutorial](/guides/rag-hands-on-tutorial/)
-- [Prompt engineering guide](/guides/prompt-engineering-guide/)
+- RAG hands-on tutorial
+- Prompt engineering guide
 - [Why AI makes things up](/guides/ai-hallucinations-explained/)
 - [Context windows explained](/guides/context-window-explained/)
 

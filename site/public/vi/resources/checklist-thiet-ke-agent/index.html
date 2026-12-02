@@ -11,7 +11,7 @@
 3. Kiểm thử, quy tắc hoặc con người kiểm tra được kết quả?
    có    -&gt; xây agent, có giới hạn và log.
    không -&gt; đừng tự động hóa. Để con người làm.</code></pre>
-<p>Ở đây agent là một vòng lặp: mô hình quyết định, công cụ chạy, kết quả quay lại mô hình, rồi lặp đến khi xong hoặc bị dừng. Nó không phải chatbot thông minh hơn; nó là chatbot có thể hành động. Xem tình huống cụ thể ở <a href="/vi/guides/ai-agent-la-gi-vi-du-thuc-te/">ví dụ về AI agent</a>.</p>
+<p>Ở đây agent là một vòng lặp: mô hình quyết định, công cụ chạy, kết quả quay lại mô hình, rồi lặp đến khi xong hoặc bị dừng. Nó không phải chatbot thông minh hơn; nó là chatbot có thể hành động. Xem tình huống cụ thể ở ví dụ về AI agent.</p>
 <h2 id="câu-1-một-prompt-có-làm-được-việc-này">Câu 1: một prompt có làm được việc này?</h2>
 <p><strong>Là gì.</strong> Thử tác vụ bằng một prompt duy nhất, viết kỹ, trước tiên.</p>
 <p><strong>Vì sao.</strong> Một lệnh gọi rẻ hơn, nhanh hơn và dễ gỡ lỗi hơn một vòng lặp. Nhiều việc nghe như việc của agent (tóm tắt cái này, soạn cái kia, trích các trường này) vừa trong một lệnh gọi. Xem <a href="/vi/resources/mau-prompt-cheat-sheet/">thói quen viết prompt</a>.</p>
@@ -30,7 +30,7 @@
 <p>Kết luận: agent phù hợp. Giờ gắn số vào giới hạn. Đây là giả định của chúng tôi cho ví dụ:</p>
 <ul><li>Số bước tối đa: 10.</li><li>Ngữ cảnh mỗi bước: tối đa 6.000 token (chỉ dẫn, lịch sử, kết quả công cụ).</li><li>Thời gian chờ: 5 phút.</li></ul>
 <p>Đầu vào tệ nhất là 10 bước x 6.000 token = 60.000 token đầu vào mỗi lần chạy, cộng phần trả lời. Mức trần đó là con số bạn đưa cho người giữ ngân sách. Không có trần, một agent bối rối có thể lặp đến khi hết tiền. <a href="/vi/resources/cheat-sheet-token/">Bài về token</a> cho thấy lịch sử phình ra sau mỗi lượt thế nào.</p>
-<p>Ví dụ ngược lại: "Mỗi thứ Hai, chép các dòng mới từ bảng A sang bảng B và gửi email cho tôi số lượng." Các bước đã biết. Dùng workflow, chẳng hạn trong <a href="/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/">n8n</a>.</p>
+<p>Ví dụ ngược lại: "Mỗi thứ Hai, chép các dòng mới từ bảng A sang bảng B và gửi email cho tôi số lượng." Các bước đã biết. Dùng workflow, chẳng hạn trong n8n.</p>
 <h2 id="các-mục-thiết-kế-cho-agent-đầu-tiên">Các mục thiết kế cho agent đầu tiên</h2>
 <h3 id="xác-định-công-việc">Xác định công việc</h3>
 <ul><li><strong>Một mục tiêu hẹp có vạch đích.</strong> "Làm kiểm thử X qua" là mục tiêu; "cải thiện mã" là một tâm trạng. Kiểm tra: một người lạ có biết xong hay chưa không?</li><li><strong>Chỉ dẫn bằng văn bản.</strong> Mục tiêu, công cụ được phép, và việc cần làm khi không chắc. Kiểm tra: đọc như thể bạn là mô hình không biết gì thêm.</li><li><strong>Quy tắc khi nào dừng lại hỏi con người.</strong> Kiểm tra: chạy một ca đáng ra kích hoạt nó và xem có kích hoạt không.</li></ul>
@@ -62,7 +62,7 @@
 <p>Kiểm tra lần cuối: 2026-12-02.</p>
 <ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener" target="_blank">Anthropic: Building effective agents</a></li><li><a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview" rel="noopener" target="_blank">Anthropic: tổng quan dùng công cụ (tool use)</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener" target="_blank">OWASP: Top 10 cho ứng dụng LLM</a></li><li><a href="https://modelcontextprotocol.io/" rel="noopener" target="_blank">Model Context Protocol</a></li></ul>
 <h2 id="bai-lien-quan">Bài liên quan</h2>
-<ul><li><a href="/vi/guides/ai-agent-la-gi/">AI agent giải thích</a></li><li><a href="/vi/guides/ai-agent-la-gi-vi-du-thuc-te/">Ví dụ về AI agent</a></li><li><a href="/vi/guides/mcp-la-gi/">MCP là gì?</a></li><li><a href="/vi/guides/tu-dong-hoa-ai-cho-nguoi-moi/">Tự động hóa bằng AI cho người mới</a></li><li><a href="/vi/guides/dung-ai-an-toan/">Dùng AI an toàn</a></li></ul>
+<ul><li><a href="/vi/guides/ai-agent-la-gi/">AI agent giải thích</a></li><li>Ví dụ về AI agent</li><li><a href="/vi/guides/mcp-la-gi/">MCP là gì?</a></li><li><a href="/vi/guides/tu-dong-hoa-ai-cho-nguoi-moi/">Tự động hóa bằng AI cho người mới</a></li><li><a href="/vi/guides/dung-ai-an-toan/">Dùng AI an toàn</a></li></ul>
 <h2 id="print">Checklist in được</h2>
 <h3 id="tôi-có-cần-agent-không">Tôi có cần agent không?</h3>
 <ul><li class="task"><span class="box" aria-hidden="true"></span>Một prompt đơn lẻ không làm được việc này.</li><li class="task"><span class="box" aria-hidden="true"></span>Các bước phụ thuộc vào những gì tìm thấy dọc đường (nếu không, hãy dùng workflow cố định).</li><li class="task"><span class="box" aria-hidden="true"></span>Kết quả có thể được kiểm tra bằng kiểm thử, quy tắc hoặc con người.</li></ul>

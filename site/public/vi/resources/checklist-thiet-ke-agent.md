@@ -20,7 +20,7 @@ Bài này đưa cây quyết định, giải thích từng nhánh, rồi liệt 
    không -> đừng tự động hóa. Để con người làm.
 ```
 
-Ở đây agent là một vòng lặp: mô hình quyết định, công cụ chạy, kết quả quay lại mô hình, rồi lặp đến khi xong hoặc bị dừng. Nó không phải chatbot thông minh hơn; nó là chatbot có thể hành động. Xem tình huống cụ thể ở [ví dụ về AI agent](/vi/guides/ai-agent-la-gi-vi-du-thuc-te/).
+Ở đây agent là một vòng lặp: mô hình quyết định, công cụ chạy, kết quả quay lại mô hình, rồi lặp đến khi xong hoặc bị dừng. Nó không phải chatbot thông minh hơn; nó là chatbot có thể hành động. Xem tình huống cụ thể ở ví dụ về AI agent.
 
 ## Câu 1: một prompt có làm được việc này?
 
@@ -62,7 +62,7 @@ Kết luận: agent phù hợp. Giờ gắn số vào giới hạn. Đây là gi
 
 Đầu vào tệ nhất là 10 bước x 6.000 token = 60.000 token đầu vào mỗi lần chạy, cộng phần trả lời. Mức trần đó là con số bạn đưa cho người giữ ngân sách. Không có trần, một agent bối rối có thể lặp đến khi hết tiền. [Bài về token](/vi/resources/cheat-sheet-token/) cho thấy lịch sử phình ra sau mỗi lượt thế nào.
 
-Ví dụ ngược lại: "Mỗi thứ Hai, chép các dòng mới từ bảng A sang bảng B và gửi email cho tôi số lượng." Các bước đã biết. Dùng workflow, chẳng hạn trong [n8n](/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/).
+Ví dụ ngược lại: "Mỗi thứ Hai, chép các dòng mới từ bảng A sang bảng B và gửi email cho tôi số lượng." Các bước đã biết. Dùng workflow, chẳng hạn trong n8n.
 
 ## Các mục thiết kế cho agent đầu tiên
 
@@ -146,7 +146,7 @@ Kiểm tra lần cuối: 2026-12-02.
 ## Bài liên quan
 
 - [AI agent giải thích](/vi/guides/ai-agent-la-gi/)
-- [Ví dụ về AI agent](/vi/guides/ai-agent-la-gi-vi-du-thuc-te/)
+- Ví dụ về AI agent
 - [MCP là gì?](/vi/guides/mcp-la-gi/)
 - [Tự động hóa bằng AI cho người mới](/vi/guides/tu-dong-hoa-ai-cho-nguoi-moi/)
 - [Dùng AI an toàn](/vi/guides/dung-ai-an-toan/)

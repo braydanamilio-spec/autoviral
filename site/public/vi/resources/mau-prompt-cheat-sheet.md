@@ -70,7 +70,7 @@ Tiêu chuẩn chất lượng: [quy tắc cần theo; nói rõ nếu không ch�
 4. **Đưa một hai ví dụ khi phong cách quan trọng.** Một câu mẫu dạy giọng điệu nhanh hơn các tính từ.
 5. **Chia việc lớn thành các bước.** Dàn ý trước, rồi bản nháp, rồi biên tập. Kiểm tra từng bước trước khi sang bước sau.
 6. **Định nghĩa thế nào là tốt.** Gồm cả "nói rõ nếu không chắc".
-7. **Chỉnh sửa bằng phản hồi cụ thể.** "Rút ngắn gạch đầu dòng thứ hai và bỏ chữ 'đột phá'" tốt hơn "thử lại". [Hướng dẫn prompt engineering](/vi/guides/cach-viet-prompt-chatgpt-gemini-claude/) đi xa hơn.
+7. **Chỉnh sửa bằng phản hồi cụ thể.** "Rút ngắn gạch đầu dòng thứ hai và bỏ chữ 'đột phá'" tốt hơn "thử lại". Hướng dẫn prompt engineering đi xa hơn.
 
 ## Chẩn đoán câu trả lời yếu
 
@@ -136,7 +136,7 @@ Kiểm tra lần cuối: 2026-12-02.
 ## Bài liên quan
 
 - [Viết prompt tốt hơn](/vi/guides/viet-prompt-tot-hon/)
-- [Hướng dẫn prompt engineering](/vi/guides/cach-viet-prompt-chatgpt-gemini-claude/)
+- Hướng dẫn prompt engineering
 - [System prompt giải thích](/vi/guides/system-prompt-la-gi/)
 - [Token: lầm tưởng và cách đếm](/vi/resources/cheat-sheet-token/)
 - [Ảo giác AI là gì](/vi/guides/ai-bia-thong-tin-la-gi/)

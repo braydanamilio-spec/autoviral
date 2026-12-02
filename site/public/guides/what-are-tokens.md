@@ -4,7 +4,7 @@
 
 You paste a long report into a chat app, ask for a summary, get a short answer, and assume the job was cheap. Then you see a usage warning, a bigger API bill than you expected, or an error that says the maximum context length was exceeded. Nothing broke. You simply counted in words, while the model counts in **tokens**.
 
-A token is a small piece of text that a model reads and writes, produced by a program called a tokenizer (see our [plain-English LLM guide](https://aistepguide.com/guides/llm-explained/) for where that fits). Below are six beliefs we hear most often. Each one is followed by what is true and where you can check it.
+A token is a small piece of text that a model reads and writes, produced by a program called a tokenizer (see our plain-English LLM guide for where that fits). Below are six beliefs we hear most often. Each one is followed by what is true and where you can check it.
 
 ## Six myths about tokens
 

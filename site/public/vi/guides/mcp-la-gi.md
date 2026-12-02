@@ -67,7 +67,7 @@ if __name__ == "__main__":
     mcp.run(transport="stdio")          # server cục bộ do ứng dụng AI khởi động
 ```
 
-Hai chi tiết cho thấy các mảnh ghép nối với nhau thế nào. Docstring trở thành mô tả công cụ mà mô hình đọc, đó là lý do đặc tả coi mô tả từ server không đáng tin là đầu vào không đáng tin. Và quickstart cảnh báo server stdio tuyệt đối không được ghi ra stdout (nghĩa là không dùng `print()`), vì làm vậy phá hỏng thông điệp JSON-RPC; hãy ghi log ra stderr. Muốn dựng đầy đủ, xem [hướng dẫn tạo MCP server](https://aistepguide.com/vi/guides/mcp-server-la-gi-cach-tao-don-gian/).
+Hai chi tiết cho thấy các mảnh ghép nối với nhau thế nào. Docstring trở thành mô tả công cụ mà mô hình đọc, đó là lý do đặc tả coi mô tả từ server không đáng tin là đầu vào không đáng tin. Và quickstart cảnh báo server stdio tuyệt đối không được ghi ra stdout (nghĩa là không dùng `print()`), vì làm vậy phá hỏng thông điệp JSON-RPC; hãy ghi log ra stderr. Muốn dựng đầy đủ, xem hướng dẫn tạo MCP server.
 
 ## Chỗ phép ví von gãy: bảo mật bên trong
 
@@ -96,7 +96,7 @@ Server: {tên}   Nguồn: {repo/nhà cung cấp}   Ngày: {YYYY-MM-DD}
 [ ] Tôi biết cách gỡ nó và thu hồi token chưa?
 ```
 
-Rồi bắt đầu nhỏ: một trường hợp rủi ro thấp như thư mục ghi chú không nhạy cảm, quyền chỉ đọc, phê duyệt thủ công, dữ liệu thử vô hại, và mở rộng từng bước. Tệp cấu hình thường gồm lệnh khởi động, tham số và biến môi trường, nhưng tên tệp và khóa khác nhau theo ứng dụng. Muốn xem thêm tình huống thực tế, đọc [ví dụ AI agent thực tế](https://aistepguide.com/vi/guides/ai-agent-la-gi-vi-du-thuc-te/).
+Rồi bắt đầu nhỏ: một trường hợp rủi ro thấp như thư mục ghi chú không nhạy cảm, quyền chỉ đọc, phê duyệt thủ công, dữ liệu thử vô hại, và mở rộng từng bước. Tệp cấu hình thường gồm lệnh khởi động, tham số và biến môi trường, nhưng tên tệp và khóa khác nhau theo ứng dụng. Muốn xem thêm tình huống thực tế, đọc ví dụ AI agent thực tế.
 
 **Khi lời khuyên này KHÔNG áp dụng.** Nếu bạn chỉ dùng connector dựng sẵn trong một ứng dụng có chính sách do quản trị viên quản lý, phần lớn việc trên đã được lo giúp, dù ý tưởng quyền tối thiểu vẫn đúng. Và với việc làm một lần, một đoạn script hoặc một lệnh gọi API thường đơn giản hơn MCP.
 

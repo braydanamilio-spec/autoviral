@@ -81,7 +81,7 @@ Tự động hóa chuyển dữ liệu giữa các dịch vụ. Chỉ gửi dữ
 
 ## Workflow hay agent: hai kiểu dây chuyền
 
-Workflow cố định giống bếp có công thức: mỗi phiếu đi cùng một đường. [AI agent](https://aistepguide.com/vi/guides/ai-agent-la-gi/) giống đầu bếp tự quyết định bước kế tiếp: linh hoạt hơn nhưng khó đoán hơn. Anthropic khuyên dùng "giải pháp đơn giản nhất có thể" và chỉ thêm độ phức tạp khi nó cải thiện kết quả đo được ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)). Với dự án đầu, chọn workflow cố định. Công cụ để dựng: nền tảng no-code như n8n, Zapier, Make (so sánh ở [n8n, Zapier hay Make](https://aistepguide.com/vi/guides/n8n-hay-zapier-hay-make/)), tính năng có sẵn trong ứng dụng, hoặc script nhỏ gọi API. Giá và giới hạn thay đổi, hãy xem tài liệu hiện hành như [tài liệu n8n](https://docs.n8n.io/).
+Workflow cố định giống bếp có công thức: mỗi phiếu đi cùng một đường. [AI agent](https://aistepguide.com/vi/guides/ai-agent-la-gi/) giống đầu bếp tự quyết định bước kế tiếp: linh hoạt hơn nhưng khó đoán hơn. Anthropic khuyên dùng "giải pháp đơn giản nhất có thể" và chỉ thêm độ phức tạp khi nó cải thiện kết quả đo được ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)). Với dự án đầu, chọn workflow cố định. Công cụ để dựng: nền tảng no-code như n8n, Zapier, Make (so sánh ở n8n, Zapier hay Make), tính năng có sẵn trong ứng dụng, hoặc script nhỏ gọi API. Giá và giới hạn thay đổi, hãy xem tài liệu hiện hành như [tài liệu n8n](https://docs.n8n.io/).
 
 ## Có đáng làm không: một phép tính có giả định
 
@@ -89,7 +89,7 @@ Giả sử mỗi ngày bạn xử lý 20 tin, mỗi tin soạn tay mất 3 phút
 
 Trước khi bật chạy thật: một người phụ trách và một kênh cảnh báo, một khóa duy nhất cho mỗi mục, đầu ra đã được kiểm tra, mức trần chi phí hằng tháng, và mười mục mẫu (tự bịa hoặc đã ẩn danh, gồm một mục trống) đã qua. Chạy trên ít mục thật trước, ghi lại những gì đã đổi để hoàn tác, giữ quy trình thủ công cũ cho đến khi tự động hóa chứng tỏ được mình.
 
-**Khi lời khuyên này KHÔNG áp dụng.** Việc chỉ xảy ra vài lần mỗi năm thì làm tay thường rẻ hơn. Việc đòi phán đoán cao, hậu quả lớn hoặc dữ liệu rất nhạy cảm (y tế, pháp lý, tài chính) thì chỉ dùng AI hỗ trợ người, đừng để nó tự chạy. Mục tiêu mở, không có bước cố định hợp với agent hơn: xem [ví dụ AI agent thực tế](https://aistepguide.com/vi/guides/ai-agent-la-gi-vi-du-thuc-te/). Muốn dựng dài hơn với email, xem [tự động hóa email với n8n và AI](https://aistepguide.com/vi/guides/tu-dong-hoa-email-voi-n8n-va-ai/) và [n8n cho người mới](https://aistepguide.com/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/).
+**Khi lời khuyên này KHÔNG áp dụng.** Việc chỉ xảy ra vài lần mỗi năm thì làm tay thường rẻ hơn. Việc đòi phán đoán cao, hậu quả lớn hoặc dữ liệu rất nhạy cảm (y tế, pháp lý, tài chính) thì chỉ dùng AI hỗ trợ người, đừng để nó tự chạy. Mục tiêu mở, không có bước cố định hợp với agent hơn: xem ví dụ AI agent thực tế. Muốn dựng dài hơn với email, xem tự động hóa email với n8n và AI và n8n cho người mới.
 
 Muốn tự dựng dây chuyền đầu tiên? Hãy tải [phiếu lập kế hoạch tự động hóa đầu tiên miễn phí](https://aistepguide.com/vi/resources/ke-hoach-tu-dong-hoa-dau-tien/), điền trigger, đầu vào, bước AI, đầu ra, người phụ trách và kế hoạch khi lỗi trước khi mở bất kỳ công cụ nào.
 

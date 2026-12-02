@@ -11,7 +11,7 @@
 3. Can tests, rules or a human check the result?
    yes -&gt; build an agent, with limits and a log.
    no  -&gt; do not automate it. Keep a human on the job.</code></pre>
-<p>An agent here means a loop: the model decides, a tool runs, the result goes back to the model, and this repeats until done or stopped. It is not a smarter chatbot; it is a chatbot that can act. For concrete cases see <a href="/guides/ai-agents-examples/">AI agent examples</a>.</p>
+<p>An agent here means a loop: the model decides, a tool runs, the result goes back to the model, and this repeats until done or stopped. It is not a smarter chatbot; it is a chatbot that can act. For concrete cases see AI agent examples.</p>
 <h2 id="question-1-does-one-prompt-do-the-job">Question 1: does one prompt do the job?</h2>
 <p><strong>What.</strong> Try the task in a single, well-written prompt first.</p>
 <p><strong>Why.</strong> One call is cheaper, faster and easier to debug than a loop. Many tasks that sound like agent work (summarise this, draft that, extract these fields) fit in a single call. See our <a href="/resources/prompt-template-cheat-sheet/">prompt habits</a>.</p>
@@ -30,7 +30,7 @@
 <p>Verdict: an agent fits. Now put numbers on its limits. These are our assumptions for the example:</p>
 <ul><li>Step cap: 10.</li><li>Context at each step: at most 6,000 tokens (instructions, history, tool results).</li><li>Timeout: 5 minutes.</li></ul>
 <p>Worst-case input is 10 steps x 6,000 tokens = 60,000 input tokens per run, plus the replies. That ceiling is the number you show a budget owner. Without a cap, a confused agent can loop until the money runs out. Our <a href="/resources/tokens-cheat-sheet/">token guide</a> shows how history grows per turn.</p>
-<p>Counter-example: "Every Monday, copy new rows from sheet A to sheet B and email me a count." Steps are known. Use a workflow, such as in <a href="/guides/n8n-tutorial-beginners/">n8n</a>.</p>
+<p>Counter-example: "Every Monday, copy new rows from sheet A to sheet B and email me a count." Steps are known. Use a workflow, such as in n8n.</p>
 <h2 id="design-items-for-a-first-agent">Design items for a first agent</h2>
 <h3 id="define-the-job">Define the job</h3>
 <ul><li><strong>One narrow goal with a finish line.</strong> "Make test X pass" is a goal; "improve the code" is a mood. Verify: could a stranger tell whether it is done?</li><li><strong>Written instructions.</strong> Goal, allowed tools, and what to do when unsure. Verify: read them as if you were the model with no other context.</li><li><strong>A rule for when to stop and ask a human.</strong> Verify: run a case that should trigger it and see whether it does.</li></ul>
@@ -62,7 +62,7 @@
 <p>Last verified: 2026-12-02.</p>
 <ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener" target="_blank">Anthropic: Building effective agents</a></li><li><a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview" rel="noopener" target="_blank">Anthropic: tool use overview</a></li><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener" target="_blank">OWASP: Top 10 for LLM applications</a></li><li><a href="https://modelcontextprotocol.io/" rel="noopener" target="_blank">Model Context Protocol</a></li></ul>
 <h2 id="related">Related</h2>
-<ul><li><a href="/guides/ai-agents-explained/">AI agents explained</a></li><li><a href="/guides/ai-agents-examples/">AI agent examples</a></li><li><a href="/guides/what-is-mcp/">What is MCP?</a></li><li><a href="/guides/ai-automation-for-beginners/">AI automation for beginners</a></li><li><a href="/guides/using-ai-safely/">Using AI safely</a></li></ul>
+<ul><li><a href="/guides/ai-agents-explained/">AI agents explained</a></li><li>AI agent examples</li><li><a href="/guides/what-is-mcp/">What is MCP?</a></li><li><a href="/guides/ai-automation-for-beginners/">AI automation for beginners</a></li><li><a href="/guides/using-ai-safely/">Using AI safely</a></li></ul>
 <h2 id="print">Printable checklist</h2>
 <h3 id="do-i-need-an-agent">Do I need an agent?</h3>
 <ul><li class="task"><span class="box" aria-hidden="true"></span>A single prompt cannot do the job.</li><li class="task"><span class="box" aria-hidden="true"></span>The steps depend on what is found along the way (otherwise use a fixed workflow).</li><li class="task"><span class="box" aria-hidden="true"></span>The result can be checked by tests, rules or a human.</li></ul>

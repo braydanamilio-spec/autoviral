@@ -4,7 +4,7 @@ We built a small RAG over three short documents and asked it 17 questions. On 12
 
 ![Tiny RAG pipeline and our test results|Documents, chunks, index, top results, and the 17-question score](/img/resources/rag-starter-checklist.svg)
 
-This is a mini-project. You will build the retriever, write a test set, read the results and decide what to change. If you want the concept first, read [RAG for beginners](/guides/rag-for-beginners/). If you want a full tutorial with a handbook, see [the step-by-step RAG tutorial](/guides/rag-hands-on-tutorial/).
+This is a mini-project. You will build the retriever, write a test set, read the results and decide what to change. If you want the concept first, read [RAG for beginners](/guides/rag-for-beginners/). If you want a full tutorial with a handbook, see the step-by-step RAG tutorial.
 
 ## Why start with a tiny version
 
@@ -161,7 +161,7 @@ Our test numbers come from our own run of the script above on 2026-12-02. They a
 ## Related
 
 - [RAG for beginners: skeptic's questions answered](/guides/rag-for-beginners/)
-- [RAG tutorial step by step](/guides/rag-hands-on-tutorial/)
+- RAG tutorial step by step
 - [Prompting vs RAG vs fine-tuning](/guides/prompting-vs-rag-vs-fine-tuning/)
 - [Context window explained](/guides/context-window-explained/)
 - [Context window troubleshooting](/resources/context-window-checklist/)

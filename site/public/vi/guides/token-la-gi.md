@@ -4,7 +4,7 @@
 
 Bạn dán một báo cáo dài vào ứng dụng chat, nhờ tóm tắt, nhận về vài dòng ngắn gọn và nghĩ rằng việc này chắc rẻ thôi. Rồi bạn gặp một cảnh báo giới hạn sử dụng, một hóa đơn API cao hơn dự tính, hoặc dòng lỗi "maximum context length exceeded". Không có gì hỏng cả. Bạn đếm bằng từ, còn mô hình đếm bằng **token**.
 
-Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một chương trình gọi là tokenizer cắt ra (xem thêm [bài giải thích LLM bằng tiếng thường](https://aistepguide.com/vi/guides/llm-la-gi/) để biết nó nằm ở đâu trong bức tranh chung). Dưới đây là sáu niềm tin chúng tôi gặp nhiều nhất. Mỗi mục có phần "sự thật" và nơi bạn tự kiểm chứng được.
+Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một chương trình gọi là tokenizer cắt ra (xem thêm bài giải thích LLM bằng tiếng thường để biết nó nằm ở đâu trong bức tranh chung). Dưới đây là sáu niềm tin chúng tôi gặp nhiều nhất. Mỗi mục có phần "sự thật" và nơi bạn tự kiểm chứng được.
 
 ## Sáu hiểu lầm về token
 

@@ -107,7 +107,7 @@ Hai thói quen có lợi sớm. Hãy xác thực đầu ra của mô hình trư�
 
 ### Tôi có cần biết lập trình để dựng cái này không?
 
-Không. Các công cụ trực quan như n8n, Zapier hay Make có thể chạy trigger, bước AI và thao tác tạo nháp. [Hướng dẫn n8n](/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/) của chúng tôi chỉ một cách làm.
+Không. Các công cụ trực quan như n8n, Zapier hay Make có thể chạy trigger, bước AI và thao tác tạo nháp. Hướng dẫn n8n của chúng tôi chỉ một cách làm.
 
 ### Khi nào nên cho nó tự động gửi?
 
@@ -115,7 +115,7 @@ Chỉ sau nhiều tuần nháp chính xác, với loại tin rủi ro thấp, c�
 
 ### Nên dùng mô hình AI nào?
 
-Với việc gắn nhãn và soạn nháp ngắn, mô hình nhỏ, nhanh thường đủ; hãy thử hai mô hình và so kết quả trên email mẫu của bạn. Xem [chọn mô hình AI](/vi/guides/chon-mo-hinh-ai-nao-cho-cong-viec/).
+Với việc gắn nhãn và soạn nháp ngắn, mô hình nhỏ, nhanh thường đủ; hãy thử hai mô hình và so kết quả trên email mẫu của bạn. Xem chọn mô hình AI.
 
 ## Nguồn
 
@@ -129,8 +129,8 @@ Kiểm tra lần cuối: 2026-12-02.
 ## Xem thêm
 
 - [Tự động hóa bằng AI cho người mới](/vi/guides/tu-dong-hoa-ai-cho-nguoi-moi/)
-- [Hướng dẫn n8n cho người mới](/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/)
-- [Tự động hóa email bằng AI và n8n](/vi/guides/tu-dong-hoa-email-voi-n8n-va-ai/)
+- Hướng dẫn n8n cho người mới
+- Tự động hóa email bằng AI và n8n
 - [Checklist dùng AI an toàn](/vi/resources/checklist-dung-ai-an-toan/)
 - [Viết prompt tốt hơn](/vi/guides/viet-prompt-tot-hon/)
 

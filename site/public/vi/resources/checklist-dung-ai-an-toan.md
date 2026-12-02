@@ -85,7 +85,7 @@ NIST AI Risk Management Framework cho nhóm làm chính sách một bộ thuật
 
 ### Dùng ChatGPT, Claude hay Gemini có an toàn không?
 
-Với việc rủi ro thấp, dữ liệu đã che và cài đặt hợp lý thì thường là có. Rủi ro đến từ thứ bạn dán và quyền bạn cho công cụ. Xem [ChatGPT có an toàn không?](/vi/guides/chatgpt-co-an-toan-khong/) để biết chi tiết.
+Với việc rủi ro thấp, dữ liệu đã che và cài đặt hợp lý thì thường là có. Rủi ro đến từ thứ bạn dán và quyền bạn cho công cụ. Xem ChatGPT có an toàn không? để biết chi tiết.
 
 ### Xóa chat rồi thì mất hẳn chưa?
 
@@ -109,7 +109,7 @@ Kiểm tra lần cuối: 2026-12-02.
 
 - [Dùng AI an toàn](/vi/guides/dung-ai-an-toan/)
 - [Checklist cài đặt riêng tư AI](/vi/guides/temperature-va-top-p-la-gi/)
-- [ChatGPT có an toàn không?](/vi/guides/chatgpt-co-an-toan-khong/)
+- ChatGPT có an toàn không?
 - [Checklist kiểm tra thông tin AI](/vi/resources/checklist-kiem-tra-thong-tin-ai/)
 - [AI agent là gì?](/vi/guides/ai-agent-la-gi/)
 

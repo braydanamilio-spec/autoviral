@@ -8,7 +8,7 @@ This page walks through six myths about tokens. Each one has the fact, a count y
 
 ## First, what a token is
 
-A token is a chunk of text the model reads or writes. It can be a whole word, part of a word, a punctuation mark or a bit of code. A program called a tokenizer cuts your text into these chunks before the model sees it. See our [plain-English LLM guide](/guides/llm-explained/) for where this fits.
+A token is a chunk of text the model reads or writes. It can be a whole word, part of a word, a punctuation mark or a bit of code. A program called a tokenizer cuts your text into these chunks before the model sees it. See our plain-English LLM guide for where this fits.
 
 For ordinary English, a rough rule works well enough for planning:
 
@@ -94,7 +94,7 @@ If you had started a fresh chat with only the one section you needed (say 500 to
 
 **Retrieval instead of pasting.** If the source is large, [retrieval (RAG)](/guides/rag-for-beginners/) sends only the passages that matter for each question.
 
-**Model choice.** A smaller model is often enough for simple tasks. Our [model choice guide](/guides/which-ai-model-to-use/) has a decision method.
+**Model choice.** A smaller model is often enough for simple tasks. Our model choice guide has a decision method.
 
 **When this advice does not apply.** If you use a flat-rate chat plan and never call an API, you may not pay per token. The context limit and speed still apply.
 

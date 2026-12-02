@@ -2,7 +2,7 @@
 <p>!<a href="/img/resources/tokens-cheat-sheet.svg">Input tokens grow with every turn of a chat|Example: a 3,000-token report plus three short questions. Illustration, not a measurement.</a></p>
 <p>This page walks through six myths about tokens. Each one has the fact, a count you can repeat, and how to check it yourself. A printable checklist is at the end.</p>
 <h2 id="first-what-a-token-is">First, what a token is</h2>
-<p>A token is a chunk of text the model reads or writes. It can be a whole word, part of a word, a punctuation mark or a bit of code. A program called a tokenizer cuts your text into these chunks before the model sees it. See our <a href="/guides/llm-explained/">plain-English LLM guide</a> for where this fits.</p>
+<p>A token is a chunk of text the model reads or writes. It can be a whole word, part of a word, a punctuation mark or a bit of code. A program called a tokenizer cuts your text into these chunks before the model sees it. See our plain-English LLM guide for where this fits.</p>
 <p>For ordinary English, a rough rule works well enough for planning:</p>
 <table><thead><tr><th>Item</th><th>Approximate tokens</th></tr></thead><tbody><tr><td>1 token</td><td>about 4 characters or 0.75 words</td></tr><tr><td>100 words</td><td>130 to 140</td></tr><tr><td>1 page (500 words)</td><td>650 to 700</td></tr><tr><td>1,000 words</td><td>1,300 to 1,400</td></tr></tbody></table>
 <p>These are estimates. Exact counts depend on the model, because each model family has its own tokenizer.</p>
@@ -38,7 +38,7 @@
 <p><strong>Tokenizers differ.</strong> The same text gives different counts under different models, so a budget built on one tokenizer can be off on another. Count with the tokenizer of the model you will call.</p>
 <p><strong>Caching changes the price of repeated input.</strong> If you send the same long instructions or document on every call, <a href="/guides/prompt-caching-explained/">prompt caching</a> can lower the cost of the repeated part. Support, minimum sizes and time limits differ by provider, so read the current documentation. See <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching" rel="noopener" target="_blank">Anthropic's prompt caching docs</a>.</p>
 <p><strong>Retrieval instead of pasting.</strong> If the source is large, <a href="/guides/rag-for-beginners/">retrieval (RAG)</a> sends only the passages that matter for each question.</p>
-<p><strong>Model choice.</strong> A smaller model is often enough for simple tasks. Our <a href="/guides/which-ai-model-to-use/">model choice guide</a> has a decision method.</p>
+<p><strong>Model choice.</strong> A smaller model is often enough for simple tasks. Our model choice guide has a decision method.</p>
 <p><strong>When this advice does not apply.</strong> If you use a flat-rate chat plan and never call an API, you may not pay per token. The context limit and speed still apply.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="how-many-tokens-is-1-000-words">How many tokens is 1,000 words?</h3>

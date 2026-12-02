@@ -74,7 +74,7 @@ Free tools differ and change their rules often. This guide does not quote any to
 
 **What goes wrong.** Free services often differ from paid ones in how they handle your chats. You paste a customer list to "clean it up."
 
-**Fix.** Check whether your chats may be used to improve models and change the setting if you can. Never paste passwords, customer lists or confidential files. Replace real names with placeholders. See the [AI privacy checklist](/guides/ai-privacy-settings-checklist/).
+**Fix.** Check whether your chats may be used to improve models and change the setting if you can. Never paste passwords, customer lists or confidential files. Replace real names with placeholders. See the AI privacy checklist.
 
 **Check.** You can say, for each tool, whether it keeps your chats and where to change that.
 
@@ -121,11 +121,11 @@ Last verified: 2026-12-02.
 
 ## Related
 
-- [AI content writing workflow](/guides/ai-writing-workflow-blog/)
-- [Best free AI tools](/guides/best-free-ai-tools/)
-- [Free AI image generators](/guides/free-ai-image-generator-guide/)
+- AI content writing workflow
+- Best free AI tools
+- Free AI image generators
 - [Why AI makes things up](/guides/ai-hallucinations-explained/)
-- [AI privacy checklist](/guides/ai-privacy-settings-checklist/)
+- AI privacy checklist
 
 ## Printable checklist {#print}
 

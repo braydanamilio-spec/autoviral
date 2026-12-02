@@ -1,7 +1,7 @@
 ---
 id: n8n-vs-zapier-make
-title: n8n vs Zapier vs Make: la misma automatización 3 veces
-description: n8n vs Zapier vs Make: construimos la misma automatización de tres pasos en cada plataforma y comparamos facilidad, coste de uso y control.
+title: n8n, Zapier o Make: elige con un árbol de decisión
+description: Árbol de decisión para elegir entre n8n, Zapier y Make según quién lo mantiene, tu volumen y cómo cuenta cada una el uso, con pros y contras.
 date: 2026-12-29
 publish_at: 2026-12-29T11:00
 order: 108
@@ -16,59 +16,80 @@ related: free-workflow, agents, mcp, safety
 level: Intermedio
 verified: 2026-12-02
 value: A worked monthly-usage calculation for the same three-step flow under per-task, per-credit and per-execution billing, plus a duplicate-and-retry pitfall list for form-to-AI-to-chat automations.
-format: head-to-head
-opening: command-or-code
+format: decision-tree
+opening: question
 ---
+
+¿Quién va a mantener esta automatización dentro de seis meses, y cuántas veces al mes se ejecutará? Esas dos preguntas pesan más que cualquier tabla de funciones al decidir entre **n8n, Zapier y Make**. Las tres conectan aplicaciones con un editor visual, pero difieren en quién las mantiene, en cuánto control dan y, sobre todo, en la unidad con la que cuentan el uso.
+
+Este artículo es un árbol de decisión. Empiezas por tu situación, respondes sí o no y llegas a una recomendación con sus contrapartidas. Para que las preguntas tengan un referente usamos un caso típico: llega la respuesta de un formulario, se añade una fila a una hoja de cálculo, un modelo de IA resume el mensaje en dos frases y lo etiqueta como ventas, soporte u otro, y el resumen se publica en el chat del equipo. Lo que decimos de cada herramienta sale de la documentación de los fabricantes, no de una prueba comparativa propia. Las pantallas, los límites y los precios cambian a menudo, así que confirma los detalles en la web de cada proveedor.
+
+Si las piezas de una automatización te resultan nuevas, nuestra guía del [flujo de trabajo gratuito con IA](@guide:free-workflow) las explica con calma.
+
+## Antes de ramificar: tres datos que necesitas
+
+Para contestar el árbol con honestidad, apunta primero:
+
+- **Volumen:** cuántas ejecuciones al mes esperas y cuántos pasos tiene cada una.
+- **Perfil:** quién construirá y arreglará el flujo cuando falle.
+- **Datos:** si lo que pasa por el flujo es sensible o debe quedarse en tus servidores.
+
+Con eso en mano, sigue las ramas.
+
+## El árbol
+
+Lee cada línea como una pregunta; «Sí» y «No» indican la rama.
+
+- **P1. ¿Tus datos deben quedarse en tus propios servidores, o necesitas poder alojar la herramienta tú?**
+  - **Sí** → ve a **P2**.
+  - **No** → ve a **P3**.
+- **P2. ¿Tienes a alguien que pueda encargarse de instalación, actualizaciones, copias de seguridad y seguridad?**
+  - **Sí** → **Recomendación A: n8n autoalojado.**
+  - **No** → **Recomendación B: n8n Cloud** (si basta con que otro mantenga el servidor) o revisa las páginas de datos de Zapier y Make antes de descartarlas.
+- **P3. ¿Necesitas código propio, llamadas HTTP a medida o flujos de IA de tipo agente?**
+  - **Sí** → **Recomendación B: n8n** (Cloud o autoalojado).
+  - **No** → ve a **P4**.
+- **P4. ¿Tu flujo se ramifica, recorre listas de elementos o reorganiza datos?**
+  - **Sí** → ve a **P5**.
+  - **No** (es lineal: disparador, tres o cuatro acciones) → ve a **P6**.
+- **P5. ¿Te resulta cómodo un lienzo con círculos conectados y un vocabulario propio (escenarios, módulos, operaciones)?**
+  - **Sí** → **Recomendación C: Make.**
+  - **No** → **Recomendación B: n8n**, o **Recomendación D: Zapier** si aceptas ramas más apretadas.
+- **P6. ¿Quien lo construye no es técnico y quieres el primer resultado cuanto antes?**
+  - **Sí** → ve a **P7**.
+  - **No** → ve a **P8**.
+- **P7. ¿Ejecutarás el flujo cientos o miles de veces al mes?**
+  - **No, pocas veces** → **Recomendación D: Zapier.**
+  - **Sí** → haz la cuenta de la sección siguiente antes de elegir: aquí el modelo de coste decide.
+- **P8. ¿Ya usas alguna de las tres y el flujo es sencillo?**
+  - **Sí** → quédate con la que tienes: cambiar cuesta más que la diferencia.
+  - **No** → monta tu flujo real de tres pasos en las opciones gratuitas de dos candidatas y quédate con la que entendiste más deprisa.
+
+## Las recomendaciones y sus contrapartidas
+
+| Recomendación | Lo que ganas | Lo que pagas |
+| --- | --- | --- |
+| **A. n8n autoalojado** | Control total de los datos y del entorno | Tu tiempo y tu servidor; actualizaciones, copias, seguridad y disponibilidad son cosa tuya |
+| **B. n8n (Cloud)** | Código, nodo HTTP y funciones de IA; el proveedor mantiene el servidor | Más curva de aprendizaje; suscripción de pago |
+| **C. Make** | Lienzo claro para ramas, listas y transformaciones | Vocabulario propio; un escenario que recorre muchos elementos gasta muchas operaciones |
+| **D. Zapier** | La entrada más rápida y un catálogo enorme de conexiones | Menos controles de bajo nivel; el coste crece con los pasos a gran volumen |
+
+Un detalle de cada una, según su documentación:
+
+- **Zapier.** El [glosario de Zapier](https://help.zapier.com/hc/en-us/articles/8496181725453) describe un Zap como un flujo automatizado y la tarea como su unidad de uso. Según la [ayuda sobre el uso de tareas](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier), una tarea es una acción exitosa; los disparadores y los pasos de filtro o de rutas no consumen tareas, y las acciones que fallan tampoco cuentan. Un flujo de varios pasos como el de referencia puede requerir un plan de pago según las reglas vigentes: comprueba qué plan necesita tu diseño antes de comprometerte.
+- **Make.** La [ayuda de Make sobre créditos](https://help.make.com/credits) explica que, en las apps que no son de IA, una operación equivale a un crédito, y la [ayuda sobre operaciones](https://help.make.com/operations) define la operación como la ejecución de un módulo. Su historial de ejecuciones muestra operaciones, lo que ayuda a entender qué consumió cada corrida.
+- **n8n.** La [página de precios](https://n8n.io/pricing/) mide el uso en ejecuciones en Cloud, y la [documentación de la edición Community](https://docs.n8n.io/hosting/community-edition-features/) detalla qué incluye la versión autoalojada gratuita. Las [preguntas sobre la licencia](https://docs.n8n.io/n8n-community-license/community-license/license-faq) aclaran que esa edición está bajo la Sustainable Use License y no bajo una licencia de código abierto estándar; la página para [elegir cómo usar n8n](https://docs.n8n.io/choose-how-to-use-n8n) compara Cloud y autoalojamiento. Sus funciones orientadas a IA encajan con flujos de tipo agente: ver nuestra guía de [agentes de IA](@guide:agents) y el [protocolo MCP](@guide:mcp).
+
+Un matiz sobre el autoalojamiento: «gratis» no significa «sin esfuerzo». Con información sensible, lee las páginas de seguridad y datos de cada proveedor y nuestra guía de [uso seguro de la IA](@guide:safety).
+
+## Para ir más a fondo: cuenta antes de comparar precios
+
+Si llegaste a P7 con volumen alto, las páginas de precios no sirven porque las unidades difieren. Haz tú la cuenta, con los supuestos por escrito.
 
 ```text
 ejecuciones al mes x pasos por ejecución = unidades facturables
 200 x 3 = 600   (¿una tarea de Zapier, un crédito de Make o una ejecución de n8n?)
 ```
-
-La aritmética es trivial. La pregunta entre paréntesis no lo es, y decide casi todo el debate **n8n vs Zapier vs Make**. Las tres conectan aplicaciones con un editor visual, pero cada una cuenta el uso en una unidad distinta, así que la página de precios por sí sola no te dice cuál sale más barata para tu caso.
-
-Este es un cara a cara: primero los criterios, luego un veredicto por criterio y al final reglas del tipo «elige esta si». Para que sea justo usamos un único caso de referencia, con los ingredientes de casi cualquier automatización: llega la respuesta de un formulario, se añade una fila a una hoja de cálculo, un modelo de IA resume el mensaje en dos frases y lo etiqueta como ventas, soporte u otro, y el resumen se publica en el chat del equipo. Describimos cómo está pensada cada herramienta para resolverlo según la documentación de los fabricantes, no según una prueba comparativa propia. Las pantallas, los límites y los precios cambian a menudo, así que confirma los detalles en la web de cada proveedor.
-
-## Los criterios de un vistazo
-
-| Criterio | Zapier | Make | n8n |
-| --- | --- | --- | --- |
-| Unidad de trabajo | Un Zap: disparador más acciones | Un escenario de módulos | Un flujo de nodos |
-| Unidad de uso (mira la página de precios vigente) | Tareas | Créditos ligados a operaciones | Ejecuciones en Cloud |
-| Dónde se ejecuta | Alojada por Zapier | Alojada por Make | n8n Cloud o autoalojada |
-| Estilo del editor | Guiado, lista paso a paso | Lienzo visual de círculos conectados | Lienzo de nodos con código y HTTP |
-| Soltura técnica necesaria | La menor | Media | La mayor |
-| Mantenimiento | El proveedor | El proveedor | El proveedor en Cloud; tú si la autoaloja |
-
-Sobre las definiciones: el [glosario de Zapier](https://help.zapier.com/hc/en-us/articles/8496181725453) describe un Zap como un flujo de trabajo automatizado y la tarea como su unidad de uso. La [ayuda de Make sobre créditos](https://help.make.com/credits) explica que, en las apps que no son de IA, una operación equivale a un crédito, y la [ayuda sobre operaciones](https://help.make.com/operations) define la operación como la ejecución de un módulo. En n8n, la [página de precios](https://n8n.io/pricing/) mide el uso en ejecuciones, y su [documentación de la edición Community](https://docs.n8n.io/hosting/community-edition-features/) detalla qué incluye la versión autoalojada gratuita. Las [preguntas sobre la licencia](https://docs.n8n.io/n8n-community-license/community-license/license-faq) aclaran que esa edición está bajo la Sustainable Use License y no bajo una licencia de código abierto estándar; y la página para [elegir cómo usar n8n](https://docs.n8n.io/choose-how-to-use-n8n) compara Cloud y autoalojamiento.
-
-Si las piezas de una automatización te resultan nuevas, nuestra guía del [flujo de trabajo gratuito con IA](@guide:free-workflow) las explica con calma.
-
-## Veredicto, criterio por criterio
-
-### Rapidez hasta el primer resultado
-
-**Zapier.** Su editor es lo más parecido a rellenar un formulario: eliges la app del formulario como disparador, eliges la acción de la hoja, asignas campos desde desplegables, añades el paso de IA y terminas con el mensaje de chat. Tras cada paso aparecen datos de prueba, lo que hace evidentes los errores. Make te pide pensar un poco más al principio, y n8n es lo que más exige la primera vez. Zapier suele ser la más rápida de aprender.
-
-### Ver qué hace tu automatización
-
-**Make y n8n.** Un lienzo hace más fácil imaginar ramas, filtros y elementos repetidos que una lista lineal. El historial de ejecuciones de Make muestra operaciones, lo que ayuda a entender qué consumió cada ejecución. Zapier admite ramas y bucles, pero pueden sentirse más apretados.
-
-### Flexibilidad para casos raros
-
-**n8n.** Permite incluir un nodo de código, llamar a cualquier servicio web con un nodo HTTP y encadenar pasos de IA. Sus funciones orientadas a IA encajan con flujos de tipo agente, algo que enlaza con nuestra guía de [agentes de IA](@guide:agents) y con el [protocolo MCP](@guide:mcp). Make tiene buenas herramientas integradas para recorrer listas y transformar texto. Zapier aporta un catálogo enorme de conexiones, pero menos controles de bajo nivel.
-
-### Modelo de coste
-
-**Sin cuentas no hay ganador.** Zapier cuenta tareas, Make créditos u operaciones, y n8n depende de la edición. Según la [ayuda de Zapier sobre el uso de tareas](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier), una tarea es una acción exitosa; los disparadores y los pasos de filtro o de rutas no consumen tareas, y las acciones que fallan tampoco cuentan. Un flujo de varios pasos como el de referencia puede requerir un plan de pago según las reglas vigentes: comprueba qué plan necesita tu diseño antes de comprometerte. En Make, un escenario que recorre muchos elementos puede gastar muchas operaciones en una sola ejecución. La siguiente sección te enseña a contar.
-
-### Mantenimiento y control de datos
-
-**Gana el alojamiento del proveedor en esfuerzo; gana n8n autoalojado en control.** Con Zapier, Make o n8n Cloud, otro mantiene los servidores. Con n8n autoalojado te ocupas de instalación, actualizaciones, copias de seguridad, seguridad y disponibilidad: «gratis» no significa «sin esfuerzo». Con información sensible, lee las páginas de seguridad y datos de cada proveedor y nuestra guía de [uso seguro de la IA](@guide:safety).
-
-## Para ir más a fondo: cuenta antes de comparar precios
-
-Las páginas de precios son difíciles de comparar porque las unidades difieren. Haz tú la cuenta, con los supuestos por escrito.
 
 **Supuestos (sustitúyelos por los tuyos):** 200 envíos de formulario al mes, un disparador y tres pasos (fila en la hoja, resumen de IA, mensaje al chat), sin ejecuciones fallidas ni reintentos y con un disparador por eventos. Confirma en cada página de precios si el disparador cuenta y cómo se facturan los reintentos.
 
@@ -91,31 +112,19 @@ return $input.all().map((item) => {
 });
 ```
 
-Para que el modelo devuelva solo una de esas tres etiquetas, pídelo así en el prompt (más ideas en la guía de [prompts](@guide:prompts)): «Responde con una sola palabra: ventas, soporte u otro».
+Para que el modelo devuelva solo una de esas tres etiquetas, pídelo así en el prompt (más ideas en la guía de [prompts](@guide:prompts)): «Responde con una sola palabra: ventas, soporte u otro». Y recuerda que un resumen de IA puede inventar detalles; la guía sobre [alucinaciones](@guide:hallucination) explica por qué conviene una revisión humana antes de enviar nada a clientes.
 
 **Fallos comunes en las tres:** webhooks que fallan en silencio, inicios de sesión caducados, un paso de IA que devuelve texto que el siguiente no puede interpretar y ausencia de alerta cuando una ejecución falla. Añade siempre un aviso de error.
 
-**Cuándo esto NO se aplica.** Los equipos grandes con necesidades de gobernanza, auditoría o cumplimiento deben evaluar la documentación de seguridad y los planes empresariales de cada proveedor, no una comparación de tres pasos. Lo mismo vale para las canalizaciones de mucho volumen, donde un pequeño script propio con una cola puede ser más barato y más fácil de probar que cualquier herramienta visual. Y si un flujo se ejecuta dos veces por semana, una rutina manual puede ganar a las tres, porque construirlo puede costar más tiempo del que ahorra.
-
-## Elige esta si
-
-Pregúntate quién lo mantendrá, lo compleja que es la lógica, con qué frecuencia se ejecutará (ejecuciones por pasos, contrastado con cada modelo de precios) y si tus apps tienen conectores capaces de hacer la acción exacta que necesitas. Entonces:
-
-**Elige Zapier si** no eres técnico, tienes pocos flujos lineales y simples, quieres el resultado más rápido y un catálogo enorme de apps, y aceptas pagar por paso a gran volumen.
-
-**Elige Make si** tus flujos se ramifican, recorren listas o reorganizan datos, te gusta ver los datos moverse en un lienzo y estás dispuesto a aprender su vocabulario de escenarios, módulos, paquetes y operaciones.
-
-**Elige n8n si** necesitas código, llamadas HTTP a medida o flujos de IA de tipo agente, o tus datos deben quedarse en tus propios servidores, y aceptas encargarte de actualizaciones, copias y seguridad (o pagar Cloud).
-
-**Si dos empatan,** monta tu flujo real de tres pasos en las opciones gratuitas de ambas y quédate con la que entendiste más deprisa. La calidad del prompt dentro de tu automatización importa tanto como la plataforma.
+**Cuándo esto NO se aplica.** Los equipos grandes con necesidades de gobernanza, auditoría o cumplimiento deben evaluar la documentación de seguridad y los planes empresariales de cada proveedor, no un árbol de tres pasos. Lo mismo vale para las canalizaciones de mucho volumen, donde un pequeño script propio con una cola puede ser más barato y más fácil de probar que cualquier herramienta visual. Y si un flujo se ejecuta dos veces por semana, una rutina manual puede ganar a las tres, porque construirlo puede costar más tiempo del que ahorra.
 
 ## Planifica antes de construir
 
-Sea cual sea la plataforma, escribe primero el flujo: disparador, entradas, cada paso, resultado esperado, qué pasa si falla y a quién se avisa. Prueba con datos falsos, añade una aprobación manual antes de enviar nada a clientes y revisa el historial de ejecuciones durante la primera semana. Nuestra [lista de comprobación del flujo de trabajo](@res:free-workflow) te sirve de plantilla para esa planificación con cualquiera de las tres herramientas. Descárgala antes de abrir un editor.
+Sea cual sea la rama en la que aterrizaste, escribe primero el flujo: disparador, entradas, cada paso, resultado esperado, qué pasa si falla y a quién se avisa. Prueba con datos falsos, añade una aprobación manual antes de enviar nada a clientes y revisa el historial de ejecuciones durante la primera semana. Nuestra [lista de comprobación del flujo de trabajo](@res:free-workflow) te sirve de plantilla para esa planificación con cualquiera de las tres herramientas. Descárgala antes de abrir un editor.
 
 ## Conclusiones clave
 
-- Zapier, Make y n8n construyen flujos de forma visual, pero difieren en vocabulario, control y facturación.
+- Empieza por quién mantendrá el flujo y cuántas veces se ejecutará, no por la lista de funciones.
 - Zapier cuenta tareas, Make créditos u operaciones y n8n Cloud ejecuciones; confirma siempre en las páginas de precios vigentes.
 - Zapier suele ser la más rápida de aprender, Make destaca visualizando el flujo de datos y n8n da la mayor libertad técnica con la mayor responsabilidad.
 - Autoalojar no está libre de esfuerzo: mantienes servidores, actualizaciones y seguridad.

@@ -58,7 +58,7 @@ Câu hỏi: ...
 ```
 
 **Hỏi: Dữ liệu có riêng tư không?**
-Còn tùy tài liệu và embedding của bạn được lưu ở đâu, dịch vụ nào xử lý chúng. Hãy đọc chính sách dữ liệu của từng nhà cung cấp và giữ nguyên kiểm soát truy cập. Xem thêm [checklist quyền riêng tư khi dùng AI](https://aistepguide.com/vi/guides/bao-mat-du-lieu-khi-dung-ai/).
+Còn tùy tài liệu và embedding của bạn được lưu ở đâu, dịch vụ nào xử lý chúng. Hãy đọc chính sách dữ liệu của từng nhà cung cấp và giữ nguyên kiểm soát truy cập. Xem thêm checklist quyền riêng tư khi dùng AI.
 
 ## Quyết định: dán, RAG hay fine-tuning
 
@@ -124,7 +124,7 @@ Chạy với 20 câu hỏi do chính bạn viết. Nếu chunk đúng không l�
 - **Tài liệu bị gài mã.** Một trang được truy xuất có thể chứa chỉ dẫn nhắm vào mô hình. Hãy coi văn bản truy xuất là dữ liệu, theo [hướng dẫn chống prompt injection của OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): quyền tối thiểu, gắn nhãn nội dung không đáng tin, người duyệt các hành động rủi ro.
 
 **Hỏi: Khi nào những lời khuyên này KHÔNG áp dụng?**
-Nếu cả kho tài liệu vừa trong một prompt, bỏ qua đường ống. Nếu câu hỏi cần suy luận xuyên nhiều tài liệu cùng lúc (ví dụ "tóm tắt mọi hợp đồng"), truy xuất top-k đơn thuần không phù hợp; hãy cân nhắc tìm kiếm kiểu agent hoặc tóm tắt trước. Nếu bạn dùng sản phẩm "chat với tệp" dựng sẵn, bạn không chỉnh được chunk hay top-k, chỉ kiểm tra được câu trả lời và trích dẫn. Muốn gõ lệnh làm thử, xem [RAG thực hành từng bước](https://aistepguide.com/vi/guides/rag-la-gi-huong-dan-tung-buoc/).
+Nếu cả kho tài liệu vừa trong một prompt, bỏ qua đường ống. Nếu câu hỏi cần suy luận xuyên nhiều tài liệu cùng lúc (ví dụ "tóm tắt mọi hợp đồng"), truy xuất top-k đơn thuần không phù hợp; hãy cân nhắc tìm kiếm kiểu agent hoặc tóm tắt trước. Nếu bạn dùng sản phẩm "chat với tệp" dựng sẵn, bạn không chỉnh được chunk hay top-k, chỉ kiểm tra được câu trả lời và trích dẫn. Muốn gõ lệnh làm thử, xem RAG thực hành từng bước.
 
 ## Bản dựng đầu tiên, gói trong vài dòng
 

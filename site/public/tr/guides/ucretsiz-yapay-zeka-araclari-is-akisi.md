@@ -1,6 +1,6 @@
 # Ücretsiz Yapay Zeka Araçları: İş Akışı Kontrol Listesi
 
-> Planlama, araştırma, taslak, düzenleme ve görsel için ücretsiz yapay zeka araçlarını zincirleyen kontrol listesi; limit günlüğü ve ne zaman ödeme yapılacağı kuralıyla.
+> Planlama, araştırma, taslak ve görsel için ücretsiz yapay zeka araçlarını zincirleyen kontrol listesi: limit günlüğü ve ödeme kuralı dahil.
 
 ```
 Araç | Aşama | Limit türü | Sıfırlanma | Verilerimle eğitiyor mu? | Ticari kullanım uygun mu? | Kaynak URL | Kontrol tarihi

@@ -126,7 +126,7 @@ Gõ `/` để xem mọi thứ bạn có; danh sách tùy phiên bản, plugin v�
 
 **Ngữ cảnh là ngân sách.** Mỗi phiên bắt đầu với cửa sổ ngữ cảnh mới. Dùng `/context` để xem mức dùng, `/compact` để tóm tắt việc dài (có thể truyền chỉ dẫn về trọng tâm), và `/clear` giữa các việc không liên quan. Tài liệu nói cuộc trò chuyện cũng được tự động nén trước khi cửa sổ đầy, nên nén thủ công là để điều hướng thứ được giữ lại.
 
-**CLAUDE.md và auto memory.** CLAUDE.md là của bạn: chuẩn mã, quy trình, kiến trúc. Auto memory là ghi chú Claude tự viết từ những lần bạn chỉnh. Xem tài liệu memory về phạm vi và giới hạn nạp, và [hướng dẫn thiết lập CLAUDE.md](/vi/guides/cau-hinh-claude-code-voi-claude-md/) của chúng tôi.
+**CLAUDE.md và auto memory.** CLAUDE.md là của bạn: chuẩn mã, quy trình, kiến trúc. Auto memory là ghi chú Claude tự viết từ những lần bạn chỉnh. Xem tài liệu memory về phạm vi và giới hạn nạp, và hướng dẫn thiết lập CLAUDE.md của chúng tôi.
 
 **Quy tắc không được phép có ngoại lệ** thuộc về quy tắc chặn, sandbox hoặc hook, không phải prompt. Phán đoán của mô hình có thể sai; tài liệu nói điều đó về chính chế độ auto.
 
@@ -161,9 +161,9 @@ Kiểm chứng lần cuối: 2026-12-02.
 ## Xem thêm
 
 - [Hướng dẫn Claude Code](/vi/guides/claude-code-cho-nguoi-moi/)
-- [Thiết lập CLAUDE.md cho dự án](/vi/guides/cau-hinh-claude-code-voi-claude-md/)
+- Thiết lập CLAUDE.md cho dự án
 - [Cửa sổ ngữ cảnh là gì](/vi/guides/cua-so-ngu-canh-la-gi/)
-- [Chọn mô hình AI](/vi/guides/chon-mo-hinh-ai-nao-cho-cong-viec/)
+- Chọn mô hình AI
 - [MCP là gì](/vi/guides/mcp-la-gi/)
 
 ## Checklist in được {#print}

@@ -70,7 +70,7 @@ Quality bar: [rules to follow; say if unsure].
 4. **Include one or two examples when style matters.** A sample sentence teaches tone faster than adjectives.
 5. **Split the big task into steps.** Outline first, then draft, then edit. Check each step before the next.
 6. **Define what good looks like.** Include "say if unsure".
-7. **Iterate with specific feedback.** "Shorten the second bullet and drop the word 'revolutionary'" beats "try again". Our [prompt engineering guide](/guides/prompt-engineering-guide/) goes further.
+7. **Iterate with specific feedback.** "Shorten the second bullet and drop the word 'revolutionary'" beats "try again". Our prompt engineering guide goes further.
 
 ## Diagnose a weak answer
 
@@ -136,7 +136,7 @@ Last verified: 2026-12-02.
 ## Related
 
 - [Write better prompts](/guides/write-better-prompts/)
-- [Prompt engineering guide](/guides/prompt-engineering-guide/)
+- Prompt engineering guide
 - [System prompts explained](/guides/system-prompts-explained/)
 - [Token myths and counting](/resources/tokens-cheat-sheet/)
 - [AI hallucinations explained](/guides/ai-hallucinations-explained/)

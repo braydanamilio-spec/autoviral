@@ -1,7 +1,7 @@
 ---
 id: free-workflow
 title: Ücretsiz Yapay Zeka Araçları: İş Akışı Kontrol Listesi
-description: Planlama, araştırma, taslak, düzenleme ve görsel için ücretsiz yapay zeka araçlarını zincirleyen kontrol listesi; limit günlüğü ve ne zaman ödeme yapılacağı kuralıyla.
+description: Planlama, araştırma, taslak ve görsel için ücretsiz yapay zeka araçlarını zincirleyen kontrol listesi: limit günlüğü ve ödeme kuralı dahil.
 date: 2026-11-25
 order: 8
 resource: free-workflow

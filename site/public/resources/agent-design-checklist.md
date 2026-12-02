@@ -20,7 +20,7 @@ This page gives you the tree, explains every branch, then lists the design items
    no  -> do not automate it. Keep a human on the job.
 ```
 
-An agent here means a loop: the model decides, a tool runs, the result goes back to the model, and this repeats until done or stopped. It is not a smarter chatbot; it is a chatbot that can act. For concrete cases see [AI agent examples](/guides/ai-agents-examples/).
+An agent here means a loop: the model decides, a tool runs, the result goes back to the model, and this repeats until done or stopped. It is not a smarter chatbot; it is a chatbot that can act. For concrete cases see AI agent examples.
 
 ## Question 1: does one prompt do the job?
 
@@ -62,7 +62,7 @@ Verdict: an agent fits. Now put numbers on its limits. These are our assumptions
 
 Worst-case input is 10 steps x 6,000 tokens = 60,000 input tokens per run, plus the replies. That ceiling is the number you show a budget owner. Without a cap, a confused agent can loop until the money runs out. Our [token guide](/resources/tokens-cheat-sheet/) shows how history grows per turn.
 
-Counter-example: "Every Monday, copy new rows from sheet A to sheet B and email me a count." Steps are known. Use a workflow, such as in [n8n](/guides/n8n-tutorial-beginners/).
+Counter-example: "Every Monday, copy new rows from sheet A to sheet B and email me a count." Steps are known. Use a workflow, such as in n8n.
 
 ## Design items for a first agent
 
@@ -146,7 +146,7 @@ Last verified: 2026-12-02.
 ## Related
 
 - [AI agents explained](/guides/ai-agents-explained/)
-- [AI agent examples](/guides/ai-agents-examples/)
+- AI agent examples
 - [What is MCP?](/guides/what-is-mcp/)
 - [AI automation for beginners](/guides/ai-automation-for-beginners/)
 - [Using AI safely](/guides/using-ai-safely/)

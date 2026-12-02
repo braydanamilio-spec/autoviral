@@ -8,7 +8,7 @@ Bài này đi qua sáu lầm tưởng về token. Mỗi lầm tưởng có sự 
 
 ## Trước hết, token là gì
 
-Token là một mẩu văn bản mà mô hình đọc hoặc viết. Nó có thể là cả một từ, một phần của từ, một dấu câu hoặc một đoạn mã. Một chương trình gọi là tokenizer cắt văn bản của bạn thành các mẩu này trước khi mô hình nhìn thấy. Xem [hướng dẫn LLM dễ hiểu](/vi/guides/llm-la-gi/) để biết nó nằm ở đâu.
+Token là một mẩu văn bản mà mô hình đọc hoặc viết. Nó có thể là cả một từ, một phần của từ, một dấu câu hoặc một đoạn mã. Một chương trình gọi là tokenizer cắt văn bản của bạn thành các mẩu này trước khi mô hình nhìn thấy. Xem hướng dẫn LLM dễ hiểu để biết nó nằm ở đâu.
 
 Với tiếng Anh thông thường, một quy tắc gần đúng đủ dùng để lên kế hoạch:
 
@@ -94,7 +94,7 @@ Nếu bạn mở chat mới chỉ với đoạn cần thiết (giả sử 500 to
 
 **Truy xuất thay vì dán.** Nếu nguồn lớn, [truy xuất (RAG)](/vi/guides/rag-cho-nguoi-moi/) chỉ gửi các đoạn liên quan cho từng câu hỏi.
 
-**Chọn mô hình.** Mô hình nhỏ hơn thường đủ cho tác vụ đơn giản. [Hướng dẫn chọn mô hình](/vi/guides/chon-mo-hinh-ai-nao-cho-cong-viec/) có phương pháp quyết định.
+**Chọn mô hình.** Mô hình nhỏ hơn thường đủ cho tác vụ đơn giản. Hướng dẫn chọn mô hình có phương pháp quyết định.
 
 **Khi lời khuyên này không áp dụng.** Nếu bạn dùng gói chat giá cố định và không gọi API, có thể bạn không trả tiền theo token. Giới hạn ngữ cảnh và tốc độ vẫn áp dụng.
 
