@@ -243,3 +243,16 @@ Metrics per file (librosa pyin F0 in semitones, RMS dB spread, pause gaps >0.08 
 2. `Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-Base", device_map="cpu", dtype=torch.float32)`; `prompt = model.create_voice_clone_prompt(ref_audio=<ref.wav>, ref_text=D2_REF[lang])` một lần/ngôn ngữ; mỗi câu `torch.manual_seed(1234+i); model.generate_voice_clone(text=câu, language={"pt-BR":"Portuguese","de":"German","fr":"French"}[lang], voice_clone_prompt=prompt)`.
 3. Cùng chuỗi ffmpeg: `atempo=1.22,loudnorm=I=-16:TP=-1.5:LRA=11`, mono 44.1 kHz. Chỉ chạy trên GitHub Actions (CPU, `pip install qwen-tts` + torch CPU).
 4. Chỉ chạy lại VoiceDesign nếu muốn giọng mới (mode `design2q` xuất 4 ref .wav mới); đổi ref = đổi giọng cả kênh.
+
+## Chốt cuối (3) — cấu hình giọng mặc định cho `render/tts.py` + `render-long` (chủ kênh DUYỆT 5 mẫu, tts-sample run 46865537458)
+
+| ngôn ngữ | provider (`tts: "auto"`) | giọng / tham số | dự phòng |
+|---|---|---|---|
+| vi | VieNeu v3 Turbo | **Hải Đăng**, temperature 0.7, nguyên văn, không cue tag, nối 0.35 s | Piper `vi_VN-vais1000-medium`. **"Thiện Minh" bị cấm.** |
+| en | Kokoro | `am_puck`, speed 1.0, từng câu, cắt im lặng −45 dB (giữ 0.05 s), gap 0.25/0.45/0.6 s | Qwen3 CustomVoice (Ryan), Piper |
+| pt-BR / de / fr | Qwen3-TTS 0.6B-Base **clone** | ref clip `assets/voice-refs/design2_{pt,de,fr}_ref.wav` (+ en), prompt tạo 1 lần/ngôn ngữ, `seed 1234+i`, mỗi câu 1 generate | Piper |
+| mọi ngôn ngữ | hậu kỳ | `atempo` 1.22 (9:16) / 1.15 (16:9) + `loudnorm I=-16 TP=-1.5 LRA=11`, mono 44.1 kHz | — |
+
+- Chuỗi `auto` trong `tts.py`: `vi: vieneu→piper`, `en: kokoro→qwen3→piper`, `pt-BR/de/fr: qwen3clone→piper`, cuối cùng edge (chỉ khi không bắt buộc free). Script dài dùng `"tts": "auto"`; ElevenLabs chỉ cho script `hero`.
+- Chạy chỉ trên GitHub Actions: `render-long.yml` (job `tts` song song, theo từng shard) → job `render`. Qwen3 clone RTF ≈ 4.5 ⇒ video 6 phút ≈ 25–30 phút CPU/ngôn ngữ; dùng `shards=4` cho pt-BR/de/fr.
+- **Bản nháp câm (silent draft):** `render-long` với `draft=true` bỏ hẳn job TTS, render hình + phụ đề với thời lượng ước tính (~2.6 từ/giây), 0 đồng, không tải model. Dùng để duyệt layout trước khi tốn CPU TTS. Mẫu: `render/long/context-windows.vi.json` (`tts: auto`).

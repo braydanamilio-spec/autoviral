@@ -9,6 +9,7 @@ on:
       langs: { description: 'space-separated langs: pt-BR en de fr vi', default: 'en' }
       shards: { description: 'TTS shards per video (1-8). Qwen3 (de) needs ~50 min on 1 shard -> use 4', default: '1' }
       words: { description: 'also produce word timestamps (faster-whisper) for non-ElevenLabs voices', default: 'false' }
+      draft: { description: 'SILENT DRAFT: skip all TTS (no voice, no cost), render layout/subtitles with estimated timing; for visual review only', default: 'false' }
 permissions: { contents: read }
 jobs:
   plan:
@@ -40,6 +41,7 @@ jobs:
           PY
   tts:
     needs: plan
+    if: ${{ inputs.draft != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy: { fail-fast: false, max-parallel: 20, matrix: "${{ fromJSON(needs.plan.outputs.shardmatrix) }}" }
@@ -74,14 +76,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy: { fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.par) }}", matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
-    env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", TTS_CACHE_ONLY: "${{ matrix.hero == false && '1' || '' }}", TTS_WORDS: "${{ inputs.words == 'true' && '1' || '' }}" }
+    env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", TTS_CACHE_ONLY: "${{ (matrix.hero == false || inputs.draft == 'true') && '1' || '' }}", DRAFT: "${{ inputs.draft == 'true' && '--allow-silent' || '' }}", TTS_WORDS: "${{ inputs.words == 'true' && '1' || '' }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation && pip install -q pillow
       - name: Hero script - voice deps (ElevenLabs falls back to the free chain)
-        if: ${{ matrix.hero }}
+        if: ${{ matrix.hero && inputs.draft != 'true' }}
         run: |
           sudo apt-get install -y -qq espeak-ng sox libsox-fmt-all
           eval "$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json" | sed 's/^/export /')"
@@ -92,7 +94,7 @@ jobs:
       - uses: actions/cache/restore@v4   # ONE global ElevenLabs budget counter per month
         with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.slug }}-${{ matrix.lang }}", restore-keys: "el-budget-${{ needs.plan.outputs.month }}-" }
       - uses: actions/download-artifact@v4   # mp3 (+ word timestamps) from the TTS jobs
-        if: ${{ !matrix.hero }}
+        if: ${{ !matrix.hero && inputs.draft != 'true' }}
         with: { pattern: "audio-${{ matrix.slug }}-${{ matrix.lang }}-*", path: out/audio-long, merge-multiple: true }
       - name: Layout check + render
         working-directory: render
@@ -106,7 +108,7 @@ jobs:
         run: |
           python3 render_long.py --check "long/$SLUG.$LANG_.json"
           mkdir -p ../out/long
-          python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long
+          python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long $DRAFT
       - uses: actions/cache/save@v4      # save even if render failed -> synthesised audio / chars never re-billed
         if: ${{ always() && matrix.hero }}
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-${{ github.run_id }}" }

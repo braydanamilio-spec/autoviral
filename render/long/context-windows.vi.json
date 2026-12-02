@@ -1,0 +1,343 @@
+{
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 1",
+ "title": "Cửa sổ ngữ cảnh AI thực sự hoạt động thế nào (và vì sao chat của bạn tệ dần)",
+ "thumb": {
+  "line1": "AI QUÊN",
+  "line2": "VÌ SAO?",
+  "badge": "?",
+  "tag": "CỬA SỔ NGỮ CẢNH"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Bạn dán một tài liệu dài vào khung chat AI, và mười tin nhắn sau nó đã quên bạn nói gì. AI bị hỏng à? Không. Nó đang hoạt động đúng thiết kế, và trong vài phút tới bạn sẽ thấy vì sao.",
+     "lines": [
+      "CỬA SỔ NGỮ CẢNH",
+      "CỦA AI"
+     ],
+     "tag": "THỰC SỰ HOẠT ĐỘNG THẾ NÀO"
+    },
+    {
+     "v": "quote",
+     "say": "Đây là lộ trình. Đầu tiên, cửa sổ ngữ cảnh thực chất là gì. Sau đó là token, đơn vị dùng để đo nó. Rồi chuyện gì xảy ra bên trong mô hình, và cuối cùng là cách làm việc cùng nó thay vì chống lại nó.",
+     "tag": "LỘ TRÌNH",
+     "text": "Cửa sổ → Token → Bên trong mô hình → Mẹo thực tế"
+    }
+   ]
+  },
+  {
+   "title": "Cuốn sổ nháp, không phải bộ nhớ",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Mô hình ngôn ngữ không nhớ cuộc trò chuyện của bạn. Mỗi lần bạn bấm gửi, ứng dụng gói toàn bộ cuộc trò chuyện từ đầu và đưa lại cho mô hình, bắt đầu lại từ số không.",
+     "tag": "Ý CHÍNH",
+     "text": "Mô hình không có trạng thái. App gửi lại mọi thứ, mỗi lượt."
+    },
+    {
+     "v": "flow",
+     "say": "Hãy nghĩ nó như một cuốn sổ nháp. Tin nhắn của bạn, câu trả lời, các tệp bạn dán và chỉ dẫn ẩn của ứng dụng đều được ghi lên cuốn sổ đó. Mô hình đọc toàn bộ cuốn sổ, rồi viết phần tiếp theo.",
+     "title": "MỘT YÊU CẦU",
+     "nodes": [
+      "Tin nhắn của bạn",
+      "Chỉ dẫn app + tệp",
+      "Mô hình đọc tất cả",
+      "Câu trả lời"
+     ],
+     "caption": "Mọi thứ nó biết lúc này đều nằm trên sổ"
+    },
+    {
+     "v": "stat",
+     "say": "Kích thước cuốn sổ đó chính là cửa sổ ngữ cảnh. Đó là lượng văn bản tối đa mô hình nhìn được trong một yêu cầu. Thứ gì nằm ngoài giới hạn thì với mô hình coi như không tồn tại.",
+     "value": "GIỚI HẠN",
+     "label": "Văn bản tối đa mỗi yêu cầu, gồm cả đầu vào và đầu ra"
+    },
+    {
+     "v": "compare",
+     "say": "Vậy bộ nhớ và ngữ cảnh là hai thứ khác nhau. Con người nhớ chuyện tuần trước mà không cần đọc lại. Mô hình chỉ biết những gì đang nằm trên sổ. Các tính năng gọi là bộ nhớ chỉ lưu vài ghi chú ngắn rồi dán lại vào.",
+     "title": "BỘ NHỚ vs NGỮ CẢNH",
+     "left": {
+      "title": "Trí nhớ con người",
+      "items": [
+       "Còn lại qua nhiều ngày",
+       "Nhớ lại không cần đọc lại",
+       "Mờ nhưng bền"
+      ]
+     },
+     "right": {
+      "title": "Cửa sổ ngữ cảnh",
+      "items": [
+       "Chỉ trong yêu cầu này",
+       "Phải gửi lại mỗi lượt",
+       "Chính xác nhưng tạm thời"
+      ]
+     },
+     "bad_left": false
+    }
+   ]
+  },
+  {
+   "title": "Token: đơn vị đo",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Cửa sổ không được đo bằng từ hay chữ cái. Nó được đo bằng token. Bộ tách token cắt văn bản của bạn thành các mảnh nhỏ, và mỗi mảnh ứng với một con số mà mô hình xử lý được.",
+     "title": "TỪ CHỮ THÀNH SỐ",
+     "nodes": [
+      "Văn bản gốc",
+      "Bộ tách token",
+      "Các mảnh",
+      "Mã token"
+     ],
+     "caption": "Mô hình chỉ thấy những con số"
+    },
+    {
+     "v": "stat",
+     "say": "Trong tiếng Anh, một token trung bình khoảng bốn ký tự, tức khoảng ba phần tư một từ. Vậy một nghìn token là chừng bảy trăm năm mươi từ, khoảng một trang rưỡi.",
+     "value": "≈ 750 từ",
+     "label": "tương đương khoảng 1.000 token tiếng Anh"
+    },
+    {
+     "v": "points",
+     "say": "Từ phổ biến thường chỉ là một token. Từ hiếm, tên riêng và code bị chặt thành nhiều mảnh. Con số và emoji cũng có thể tốn bất ngờ.",
+     "title": "CÁI GÌ TỐN NHIỀU TOKEN",
+     "items": [
+      "Từ hiếm bị tách mảnh",
+      "Code và ký hiệu cộng dồn",
+      "Số dài bị vỡ ra",
+      "Emoji có thể tốn vài token"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Ngôn ngữ cũng quan trọng. Bộ tách token chủ yếu được xây quanh tiếng Anh, nên nhiều ngôn ngữ khác cần nhiều token hơn cho cùng một ý. Cùng một tin nhắn bằng tiếng Việt hay tiếng Bồ Đào Nha có thể chiếm nhiều cửa sổ hơn.",
+     "title": "CÙNG Ý, KHÁC CHI PHÍ",
+     "left": {
+      "title": "Tiếng Anh",
+      "items": [
+       "Ít token hơn",
+       "Nhét được nhiều hơn"
+      ]
+     },
+     "right": {
+      "title": "Nhiều ngôn ngữ khác",
+      "items": [
+       "Nhiều token mỗi câu",
+       "Cửa sổ đầy sớm hơn"
+      ]
+     },
+     "bad_left": false
+    },
+    {
+     "v": "meter",
+     "say": "Và cửa sổ là dùng chung. Câu hỏi, tệp, lịch sử và câu trả lời đang viết đều tính vào cùng một tổng. Một câu trả lời rất dài sẽ để lại ít chỗ cho mọi thứ còn lại.",
+     "label": "MỘT NGÂN SÁCH CHUNG",
+     "pct": 70,
+     "color": "cyan",
+     "caption": "Đầu vào + lịch sử + đầu ra = cửa sổ"
+    },
+    {
+     "v": "quote",
+     "say": "Các mô hình suy nghĩ từng bước trước khi trả lời cũng tốn token cho phần suy nghĩ đó. Token suy luận chiếm chỗ y như văn bản thường, nên câu hỏi khó có thể ngốn cửa sổ rất nhanh.",
+     "tag": "ĐỪNG QUÊN",
+     "text": "Token suy luận cũng tính vào ngân sách."
+    }
+   ]
+  },
+  {
+   "title": "Bên trong mô hình",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Bên trong mô hình, một cơ chế gọi là attention cho phép mỗi token nhìn các token khác để quyết định cái gì quan trọng. Nhờ vậy từ nó được nối đúng với danh từ cách đó nhiều câu.",
+     "title": "ATTENTION",
+     "nodes": [
+      "Token",
+      "Nhìn mọi token trước",
+      "Cân nhắc điều quan trọng",
+      "Tạo ra ý nghĩa"
+     ],
+     "caption": "Mỗi token mới có thể nhìn lại cả cuốn sổ"
+    },
+    {
+     "v": "stat",
+     "say": "Điều này mạnh nhưng đắt. Nếu làm ngây thơ, so mỗi token với mọi token khác thì chi phí tăng theo bình phương độ dài. Văn bản gấp đôi thì phần việc đó tăng gần gấp bốn.",
+     "value": "Gấp 2 văn bản → gấp 4 việc",
+     "label": "Chi phí attention cơ bản tăng theo bình phương"
+    },
+    {
+     "v": "points",
+     "say": "Các kỹ sư chống lại điều này bằng nhiều mẹo khéo. Attention tối ưu, lưu đệm kết quả trung gian và các phương pháp thưa đều giảm chi phí. Nhưng đầu vào dài vẫn chậm và đắt hơn đầu vào ngắn.",
+     "title": "LÀM SAO NGỮ CẢNH DÀI KHẢ THI",
+     "items": [
+      "Attention nhanh hơn",
+      "Bộ đệm key-value cho phần đã tính",
+      "Attention thưa thông minh hơn",
+      "Vẫn vậy: dài hơn là chậm hơn"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Bộ đệm cũng có giá. Để khỏi tính lại quá khứ, mô hình lưu giá trị trung gian cho từng token. Bộ nhớ đó tăng theo độ dài cuộc trò chuyện và phải nằm trên card đồ họa.",
+     "label": "BỘ ĐỆM KEY-VALUE",
+     "pct": 55,
+     "color": "yellow",
+     "caption": "Nhiều token hơn nghĩa là nhiều bộ nhớ hơn cho mỗi người dùng"
+    },
+    {
+     "v": "quote",
+     "say": "Đây là phần bất ngờ. Một mô hình có thể nhận cửa sổ khổng lồ mà vẫn dùng nó không đều. Các nghiên cứu về prompt dài cho thấy mô hình dùng thông tin ở đầu và cuối tốt hơn những dữ kiện bị chôn ở giữa.",
+     "tag": "LẠC Ở GIỮA",
+     "text": "Đầu và cuối được chú ý. Phần giữa thì mờ."
+    }
+   ]
+  },
+  {
+   "title": "Vì sao chat dài trở nên tệ",
+   "scenes": [
+    {
+     "v": "meter",
+     "say": "Khi cuộc chat dài ra, cuốn sổ đầy dần tin nhắn cũ, ngõ cụt và các lần sửa. Độ chính xác thường giảm khi prompt dài hơn, ngay cả trước khi chạm giới hạn chính thức.",
+     "label": "MỘT CUỘC CHAT ĐANG ĐẦY",
+     "pct": 88,
+     "color": "red",
+     "caption": "Nhiễu chồng chất rất lâu trước giới hạn"
+    },
+    {
+     "v": "points",
+     "say": "Nhiều thứ hỏng cùng lúc. Chỉ dẫn ban đầu bị loãng. Tin nhắn mâu thuẫn làm nó rối. Nội dung không liên quan tranh giành sự chú ý. Và ở giới hạn, phần cũ nhất bị cắt hoặc tóm tắt.",
+     "title": "CÁI GÌ HỎNG",
+     "items": [
+      "Chỉ dẫn đầu bị loãng",
+      "Sửa cũ mâu thuẫn với mới",
+      "Văn bản thừa gây xao nhãng",
+      "Chạm giới hạn thì phần cũ bị bỏ"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Chi phí cũng quan trọng. Hầu hết dịch vụ tính tiền mọi token đầu vào ở mỗi lượt. Cuộc trò chuyện dài nghĩa là bạn trả tiền để gửi lại cùng một lịch sử hết lần này đến lần khác, và câu trả lời đến chậm hơn.",
+     "title": "CHAT NGẮN vs DÀI",
+     "left": {
+      "title": "Chat ngắn, tập trung",
+      "items": [
+       "Rẻ",
+       "Nhanh",
+       "Chỉ dẫn rõ"
+      ]
+     },
+     "right": {
+      "title": "Chat không hồi kết",
+      "items": [
+       "Trả tiền lịch sử mỗi lượt",
+       "Trả lời chậm hơn",
+       "Câu trả lời trôi dạt"
+      ]
+     },
+     "bad_left": false
+    },
+    {
+     "v": "stat",
+     "say": "Có một mẹo hữu ích từ phía nhà cung cấp gọi là prompt caching. Nếu phần đầu prompt giữ nguyên, hệ thống có thể dùng lại công việc đã làm, giúp các yêu cầu lặp lại rẻ hơn và nhanh hơn.",
+     "value": "CÙNG PHẦN ĐẦU",
+     "label": "Phần đầu giống hệt có thể được nhà cung cấp lưu đệm"
+    }
+   ]
+  },
+  {
+   "title": "Cách làm việc cùng nó",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Thứ nhất, hãy mở chat mới cho mỗi việc mới. Một cuốn sổ sạch tốt hơn một cuốn sổ chen chúc, và không gì từ chủ đề cũ can thiệp được.",
+     "title": "MẸO 1 · GIỮ TẬP TRUNG",
+     "items": [
+      "Mỗi chat một việc",
+      "Đổi chủ đề thì mở chat mới",
+      "Đừng dán thứ không cần"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Thứ hai, khi buộc phải tiếp tục một chat, hãy nhờ mô hình viết bản tóm tắt ngắn các quyết định và dữ kiện đến giờ. Sau đó mở chat mới và chỉ dán bản tóm tắt. Bạn giữ được kiến thức và bỏ được nhiễu.",
+     "title": "MẸO 2 · TÓM TẮT RỒI BẮT ĐẦU LẠI",
+     "nodes": [
+      "Chat dài",
+      "Nhờ tóm tắt",
+      "Chat mới",
+      "Chỉ dán bản tóm tắt"
+     ],
+     "caption": "Mang theo kiến thức, bỏ lại nhiễu"
+    },
+    {
+     "v": "points",
+     "say": "Thứ ba, đặt tài liệu quan trọng ở nơi mô hình chú ý. Đặt chỉ dẫn chính ở đầu, đặt câu hỏi ở cuối, và nhắc lại ngắn gọn các quy tắc then chốt trước yêu cầu cuối.",
+     "title": "MẸO 3 · DÙNG HAI ĐẦU",
+     "items": [
+      "Chỉ dẫn trước",
+      "Câu hỏi sau cùng",
+      "Nhắc lại quy tắc then chốt một lần",
+      "Đừng chôn dữ kiện chính ở giữa"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Thứ tư, đừng dán cả một thư viện khi bạn chỉ cần vài đoạn. Hệ thống truy xuất tìm trong tài liệu của bạn trước, rồi chỉ gửi các đoạn liên quan vào cửa sổ.",
+     "title": "MẸO 4 · GỬI ÍT HƠN NHƯNG TỐT HƠN",
+     "left": {
+      "title": "Dán tất cả",
+      "items": [
+       "Làm đầy cửa sổ",
+       "Giấu mất câu trả lời",
+       "Tốn hơn"
+      ]
+     },
+     "right": {
+      "title": "Truy xuất phần liên quan",
+      "items": [
+       "Đầu vào nhỏ, tập trung",
+       "Chính xác hơn",
+       "Chi phí thấp hơn"
+      ]
+     },
+     "bad_left": true
+    },
+    {
+     "v": "quote",
+     "say": "Và hãy nhớ, cửa sổ lớn hơn là cuốn sổ lớn hơn, không phải bộ não tốt hơn. Nó cho phép bạn đưa vào nhiều hơn, nhưng chất lượng vẫn phụ thuộc vào thứ bạn đưa vào và vị trí bạn đặt nó.",
+     "tag": "HÃY NHỚ",
+     "text": "Cửa sổ lớn ≠ suy nghĩ tốt hơn. Hãy chọn lọc đầu vào."
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Hãy tóm tắt lại. Mô hình không có bộ nhớ, chỉ có một cuốn sổ được gửi lại mỗi lượt. Kích thước cuốn sổ là cửa sổ ngữ cảnh, đo bằng token, dùng chung cho đầu vào và đầu ra.",
+     "title": "TÓM TẮT",
+     "items": [
+      "Không có bộ nhớ, chỉ có sổ gửi lại",
+      "Cửa sổ đo bằng token",
+      "Đầu vào và đầu ra chung ngân sách",
+      "Prompt dài tốn kém và không đều"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Vậy hãy giữ chat ngắn và tập trung, tóm tắt rồi bắt đầu lại khi nó trôi dạt, đặt phần quan trọng ở đầu và cuối, và chỉ gửi thứ công việc cần. Nếu video này hữu ích, hãy đăng ký để xem hướng dẫn từng bước tiếp theo.",
+     "tag": "BƯỚC TIẾP THEO",
+     "text": "Chat ngắn. Tóm tắt. Hai đầu. Chỉ gửi thứ cần."
+    }
+   ]
+  }
+ ]
+}
