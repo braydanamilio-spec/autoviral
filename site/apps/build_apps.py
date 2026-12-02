@@ -64,7 +64,7 @@ def js_tag(ap):
     return '<script src="%sapps.js"></script>' % ap
 
 
-def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, footer_fn, script="", noindex=False, ap="/apps/assets/"):
+def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, footer_fn, script="", noindex=False, ap="/apps/assets/", head_extra=""):
     hl = "".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, base, u) for l, u in alts.items())
     if "en" in alts:
         hl += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (base, alts["en"])
@@ -75,10 +75,10 @@ def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, foot
             '<meta name="theme-color" content="#0a0e1a"><link rel="icon" href="/favicon.svg" type="image/svg+xml">%s%s%s</head><body>'
             '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s%s</body></html>'
             % (lang, esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
-               esc(title), esc(desc), base, canonical, base, css_tag(ap), "", ldj, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), script))
+               esc(title), esc(desc), base, canonical, base, css_tag(ap), "", ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), script))
 
 
-def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_fn=None, ap="/apps/assets/"):
+def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_fn=None, ap="/apps/assets/", head_extra=""):
     out_dir = out_dir or os.path.join(HERE, "dist")
     header_fn = header_fn or default_header; footer_fn = footer_fn or default_footer
     common = {l: jload(os.path.join(HERE, "i18n", l + ".json")) for l in LANGS}
@@ -101,7 +101,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
         alts = {l: PREFIX[l] + "/apps/" for l in LANGS}
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": ui0["idx_h1"], "description": ui0["idx_sub"], "url": base + PREFIX[lang] + "/apps/"}]
         d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps"); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, ui0["idx_title"], ui0["idx_sub"], PREFIX[lang] + "/apps/", alts, ld, body, ui0, header_fn, footer_fn, ap=ap))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, ui0["idx_title"], ui0["idx_sub"], PREFIX[lang] + "/apps/", alts, ld, body, ui0, header_fn, footer_fn, ap=ap, head_extra=head_extra))
         built.append(PREFIX[lang] + "/apps/")
         for t, m in metas.items():
             c = L(lang, m["lang"]); ui = dict(ui0); ui.update(L(lang, m["ui"]))
@@ -138,7 +138,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             inl = "".join('<script id="data-%s" type="application/json">%s</script>' % (k, open(os.path.join(HERE, "data", k + ".json"), encoding="utf-8").read().replace("</", "<\\/")) for k in m.get("data", []))
             script = ('<script id="i18n" type="application/json">%s</script>%s%s<script>%s</script>' % (ui_json, inl, js_tag(ap), tool_js))
             d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps", t); os.makedirs(d, exist_ok=True)
-            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, c["title"], c["desc"], url, alts, ld, body, ui, header_fn, footer_fn, script, ap=ap))
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, c["title"], c["desc"], url, alts, ld, body, ui, header_fn, footer_fn, script, ap=ap, head_extra=head_extra))
             built.append(url)
     # sitemap fragment for the website session (urls + hreflang)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']

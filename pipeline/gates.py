@@ -193,6 +193,26 @@ def check_language(b, lang):
     return _res(not m, m)
 
 
+# ---------------------------------------------------------------- style (warn only: friendly storytelling voice)
+JARGON = {"api", "sdk", "token", "tokens", "inference", "latency", "multimodal", "fine-tuning", "finetuning", "benchmark", "benchmarks", "transformer", "quantization", "parameters", "embedding", "embeddings", "throughput", "orchestration", "paradigm", "architecture", "framework", "llm", "gpu", "mcp", "rag"}
+
+
+def check_style(b, lang):
+    m = []
+    for label, txt in (("narration", " ".join(narration(b))), ("article", re.sub(r"(?m)^(#|[-|]).*$|https?://\S+|\[c\d+\]", " ", b["article"]["body_md"]))):
+        sents = [x for x in re.split(r"(?<=[.!?…])\s+", txt) if x.strip()]
+        lens = [len(re.findall(r"\w+", x, re.U)) for x in sents] or [0]
+        avg = sum(lens) / len(lens)
+        if avg > (18 if label == "narration" else 22): m.append("%s: average sentence %.0f words (aim <= 15-18, friendly short sentences)" % (label, avg))
+        if max(lens) > 32: m.append("%s: a sentence has %d words (split it)" % (label, max(lens)))
+        w = C.words(txt)
+        j = sum(1 for x in w if x in JARGON)
+        if w and j / len(w) * 100 > 2.5: m.append("%s: %d jargon words per 100 (explain with an example or drop)" % (label, round(j / len(w) * 100)))
+    nums = {x for x in NUM.findall(" ".join(narration(b))) if len(x) > 1 or int(x) > 10}
+    if len(nums) > 3: m.append("narration has %d different numbers (aim: ONE memorable number)" % len(nums))
+    return _res(not m, m, "warn")
+
+
 # ---------------------------------------------------------------- compliance
 def check_compliance(b, lang, story_urls, vocab_extra=()):
     m = []
@@ -222,6 +242,7 @@ def run_gates(b, story, items, lang, fulltexts=None):
             checks["fact_check"] = check_facts(b, urls, ground)
             checks["banned"] = check_banned(b, lang)
             checks["language"] = check_language(b, lang)
+            checks["style"] = check_style(b, lang)
             checks["compliance"] = check_compliance(b, lang, urls, K.story_vocab(story, items, lang))
         except (KeyError, TypeError) as e:
             checks["schema"] = _res(False, ["structure error: %r" % e])
@@ -238,9 +259,13 @@ def selftest():
         b = draft.fixture_bundle(story, items, fs, lang)
         r = run_gates(b, story, items, lang)
         # fixture bundles must fail ONLY on the 'fixture' compliance rule (everything else structurally valid)
-        msgs = [x for c in r["checks"].values() for x in c["msgs"] if not c["ok"]]
+        msgs = [x for c in r["checks"].values() for x in c["msgs"] if not c["ok"] and c["level"] == "error"]
         assert msgs == ["fixture/test draft: never publishable"], (lang, msgs)
     b = draft.fixture_bundle(story, items, fs, "en"); b["fixture"] = False
+    stiff = json.loads(json.dumps(b)); stiff["short"]["scenes"][0]["say"] = "The architecture leverages multimodal inference throughput across 12 benchmarks, 34 tokens, 56 parameters and 78 embeddings in order to orchestrate a comprehensive paradigm shift across the entire framework ecosystem for all enterprise stakeholders worldwide."
+    sr = check_style(stiff, "en"); assert not sr["ok"] and sr["level"] == "warn" and len(sr["msgs"]) >= 3, sr
+    assert check_style(b, "en")["ok"], check_style(b, "en")
+    assert run_gates(stiff, story, items, "en")["checks"]["style"]["level"] == "warn"
     assert run_gates(b, story, items, "en")["ok"], run_gates(b, story, items, "en")
     # copied text
     src = "OpenAI today announced a new language model called Gemini Nano Plus that can run entirely on your phone without internet access at all"

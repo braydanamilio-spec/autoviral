@@ -1,3 +1,16 @@
+Object.assign(window.STR,{es:{title:"Creador de vídeos explicativos de IA gratis",lead:"Convierte un tema en un vídeo explicativo vertical corto. Todo funciona en tu navegador: gratis, sin registro y tu texto nunca sale de tu dispositivo.",
+ step1:"1. Tema",topic:"Tema",topicPh:"p. ej.: ¿Qué es un token en IA?",step2:"2. Aspecto",theme:"Estilo",format:"Formato",f916:"Vertical 9:16 (Shorts/Reels)",f169:"Horizontal 16:9",
+ step3:"3. Guion",scriptHelp:"Una escena por línea. Título opcional antes de la barra vertical: Título | texto hablado. Empieza una línea con # para un número grande (p. ej.: # 90% | de las tareas se automatizan).",
+ draft:"Crear un borrador por mí",draftNote:"Ayudante de esquemas sin conexión (no llama a ninguna IA). Edítalo con libertad.",ai:"Escribir el guion con IA",aiOff:"El ayudante de escritura con IA aún no está activado.",
+ step4:"4. Vista previa y exportación",play:"Reproducir vista previa",stop:"Detener",voice:"Locución en la vista previa (voz de tu dispositivo)",music:"Añadir música suave a la exportación",
+ export:"Exportar vídeo",exporting:"Grabando… mantén esta pestaña abierta",done:"¡Listo! Tu vídeo está preparado.",download:"Descargar",share:"Compartir",
+ expNote:"La exportación graba en tiempo real (dura lo mismo que el vídeo). Los navegadores no pueden grabar sus voces, así que el archivo lleva subtítulos y música opcional; añade tu propia voz con cualquier editor o app del móvil.",
+ unsupported:"Tu navegador no puede grabar vídeo. Usa una versión reciente de Chrome, Edge, Firefox o Safari.",
+ scenes:"escenas",secs:"s",wm:"Hecho con AI Step Guide · aistepguide.com",
+ ctaTitle:"¿Quieres más IA, paso a paso?",ctaSub:"Sigue a AI Step Guide",ctaBtn:"Me gusta · Comparte · Suscríbete",
+ sample:"Probar un ejemplo",privacy:"Se procesa en local, en tu navegador. Sin subidas ni cuenta. Los vídeos llevan una pequeña marca de agua de AI Step Guide.",
+ honest:"Gratis para siempre: sin servidores, sin créditos y sin más límites que los de tu propio dispositivo."}});
+
 Object.assign(window.STR,{
 pt:{title:"Criador de vídeos explicativos de IA grátis",lead:"Transforme um tema em um vídeo vertical curto. Tudo roda no seu navegador: grátis, sem cadastro, e o seu texto nunca sai do seu aparelho.",
  step1:"1. Tema",topic:"Tema",topicPh:"ex.: O que é um token em IA?",step2:"2. Visual",theme:"Estilo",format:"Formato",f916:"Vertical 9:16 (Shorts/Reels)",f169:"Horizontal 16:9",
@@ -36,3 +49,16 @@ fr:{title:"Créateur de vidéos explicatives IA gratuit",lead:"Transforme un suj
  sample:"Essayer un exemple",privacy:"Traité localement dans ton navigateur. Aucun envoi, aucun compte. Les vidéos portent un petit filigrane AI Step Guide.",
  honest:"Gratuit pour toujours pour toi : pas de serveurs, pas de crédits, pas d'autres limites que ton propre appareil."}
 });
+
+Object.assign(window.STR,{ja:{title:"無料のAI解説動画メーカー",lead:"テーマを入力するだけで、短い縦型の解説動画を作れます。すべてブラウザー上で動作し、無料・登録不要で、入力した文章が端末の外に出ることはありません。",
+ step1:"1. テーマ",topic:"テーマ",topicPh:"例：AIにおけるトークンとは？",step2:"2. デザイン",theme:"スタイル",format:"画面の形式",f916:"縦型 9:16（Shorts/Reels）",f169:"横型 16:9",
+ step3:"3. 台本",scriptHelp:"1行が1シーンです。縦線の前にタイトルを付けることもできます（任意）：タイトル | ナレーション。行頭に # を付けると大きな数字を表示できます（例：# 90% | の作業が自動化されている）。",
+ draft:"下書きを作成する",draftNote:"オフラインのアウトライン作成ヘルパーです（AIは呼び出しません）。自由に編集できます。",ai:"AIで台本を書く",aiOff:"AIによる台本作成機能はまだ有効になっていません。",
+ step4:"4. プレビューと書き出し",play:"プレビューを再生",stop:"停止",voice:"プレビューでナレーションを読み上げる（お使いの端末の音声）",music:"書き出しにやわらかいBGMを追加する",
+ export:"動画を書き出す",exporting:"録画中です… このタブを開いたままにしてください",done:"完成しました。動画の準備ができました。",download:"ダウンロード",share:"共有",
+ expNote:"書き出しはリアルタイムで録画します（動画と同じ長さがかかります）。ブラウザーの音声は録音できないため、ファイルには字幕と、任意でBGMが入ります。ナレーションは、お好みの編集ツールやスマートフォンのアプリで追加してください。",
+ unsupported:"お使いのブラウザーは動画の録画に対応していません。最新版のChrome、Edge、Firefox、Safariをご利用ください。",
+ scenes:"シーン",secs:"秒",wm:"AI Step Guideで作成 · aistepguide.com",
+ ctaTitle:"AIをもっと、一歩ずつ学びませんか？",ctaSub:"AI Step Guideをフォロー",ctaBtn:"高評価 · 共有 · チャンネル登録",
+ sample:"例を試す",privacy:"処理はすべてブラウザー内で行われます。アップロードもアカウントも不要です。動画には小さなAI Step Guideのロゴが入ります。",
+ honest:"ずっと無料でお使いいただけます。サーバーもクレジットもなく、制限はお使いの端末の性能だけです。"}});

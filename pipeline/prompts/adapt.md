@@ -1,4 +1,4 @@
-TASK: Using ONLY the FACT SHEET, write the content package in language "$lang" ($lang_name) for the channel "$channel". Adapt for a native audience; do not translate word for word. Keep product names unchanged.
+TASK: Using ONLY the FACT SHEET, write the content package in language "$lang" ($lang_name) for the channel "$channel". Adapt for a native audience; do not translate word for word. VOICE: a friend telling you a story - short everyday sentences, open with a relatable situation or question, jargon explained with a comparison (or avoided), at most ONE memorable number per video/article, structure what happened -> why you should care -> how you can try it. Keep product names unchanged.
 
 FACT SHEET (JSON):
 $factsheet
@@ -12,7 +12,7 @@ END the article body with this exact line (after the sources): $article_note
 
 OUTPUT JSON schema (all strings in $lang_name):
 {"article": {"title": "<<=60 chars, contains the primary keyword, no clickbait>", "description": "<110-160 chars meta description>", "slug": "<ascii kebab-case 20-60 chars>",
-   "body_md": "<markdown: 850-1100 words. Intro paragraph, then the required H2 sections. 'FAQ' has 3 '### question' entries with short answers. Every factual sentence ends with a claim marker like [c3]. Bullet lists and one small table allowed.>"},
+   "body_md": "<markdown: 850-1100 words, short paragraphs and short sentences. Intro = a small story or question, not a definition, then the required H2 sections. 'FAQ' has 3 '### question' entries with short answers. Every factual sentence ends with a claim marker like [c3]. Bullet lists and one small table allowed.>"},
  "short": {"title": "<<=70 chars>", "steps": ["<4 short UPPERCASE labels: what's new / why it matters / try it / recap>"],
    "scenes": [  // 7-9 scenes, about 45-60 s total, narration total 450-950 characters
      {"v":"hook","step":0,"lines":["<=26 chars","<=26 chars"],"say":"<hook, 1 sentence>"},

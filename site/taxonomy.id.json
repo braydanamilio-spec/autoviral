@@ -1,0 +1,205 @@
+{
+ "categories": {
+  "basics": {
+   "name": "Dasar-dasar AI",
+   "d": "Cara kerja token, jendela konteks, prompt caching, dan pengaturan model."
+  },
+  "prompting": {
+   "name": "Prompt",
+   "d": "Prompt, system prompt, akurasi, dan cara memilih antara prompt, RAG, dan fine-tuning."
+  },
+  "agents-tools": {
+   "name": "Agen dan alat",
+   "d": "Agen AI, RAG, MCP, dan Claude Code."
+  },
+  "workflows": {
+   "name": "Alur kerja dan keamanan",
+   "d": "Alur kerja gratis, otomatisasi, memilih asisten AI, dan memakai AI dengan aman."
+  }
+ },
+ "articles": {
+  "tokens": {
+   "tags": [
+    "token",
+    "biaya",
+    "pemula"
+   ],
+   "flow": "Teksmu>Tokenizer memecahnya>ID token>Model memprediksi token berikutnya>Jawaban",
+   "glance": "Patokan=1 token sekitar 4 karakter bahasa Inggris|Dihitung=input dan output digabung|Biaya=kebanyakan API menagih per token",
+   "anchors": [
+    "apa itu token",
+    "token AI",
+    "tokens",
+    "token",
+    "penghitung token"
+   ]
+  },
+  "context": {
+   "tags": [
+    "jendela konteks",
+    "memori",
+    "token"
+   ],
+   "flow": "Aturan sistem>Riwayat chat>File dan hasil alat>Pertanyaanmu>Jawaban memakai jendela yang sama",
+   "glance": "Jendela=jumlah token maksimum per permintaan|Mencakup=input dan output|Solusi=ringkas atau mulai chat baru",
+   "anchors": [
+    "jendela konteks",
+    "jendela konteks AI",
+    "panjang konteks",
+    "riwayat percakapan",
+    "konteks"
+   ]
+  },
+  "caching": {
+   "tags": [
+    "prompt caching",
+    "biaya",
+    "latensi"
+   ],
+   "flow": "Awalan yang stabil>Tulis ke cache>Permintaan berikutnya, awalan sama>Baca dari cache>Hanya pertanyaan baru yang diproses",
+   "glance": "Syarat=hanya untuk awalan yang identik|Urutan=bagian stabil dulu, yang berubah belakangan|Cek=token cache read di data penggunaan",
+   "anchors": [
+    "prompt caching",
+    "caching",
+    "di-cache",
+    "cache prompt"
+   ]
+  },
+  "prompts": {
+   "tags": [
+    "prompt",
+    "prompt engineering",
+    "pemula"
+   ],
+   "flow": "Tujuan dan audiens>Konteks>Format>Contoh>Tinjau jawaban>Perbaiki",
+   "glance": "Spesifik=tujuan, audiens, format|Tunjukkan=satu atau dua contoh|Iterasi=umpan balik terarah, bukan sekadar coba lagi",
+   "anchors": [
+    "cara menulis prompt",
+    "panduan prompt",
+    "prompt yang lebih baik",
+    "prompt engineering",
+    "prompt"
+   ]
+  },
+  "hallucination": {
+   "tags": [
+    "halusinasi",
+    "akurasi",
+    "cek fakta"
+   ],
+   "flow": "Kamu bertanya>Model memprediksi teks yang masuk akal>Periksa klaim dengan sumber>Tambahkan sumber atau perbaiki prompt",
+   "glance": "Penyebab=memprediksi teks yang masuk akal, bukan fakta terverifikasi|Berisiko=angka, kutipan, peristiwa terbaru|Pertahanan=sumber dan verifikasi",
+   "anchors": [
+    "halusinasi AI",
+    "halusinasi",
+    "berhalusinasi",
+    "fakta karangan"
+   ]
+  },
+  "rag": {
+   "tags": [
+    "RAG",
+    "embedding",
+    "dokumen"
+   ],
+   "flow": "Dokumen>Potongan (chunk)>Embedding>Indeks>Pertanyaan>Chunk teratas>Jawaban dengan sumber",
+   "glance": "Ide=cari dulu, baru jawab|Cocok untuk=fakta yang berubah|Cek=uji dengan 20 pertanyaan yang jawabannya sudah diketahui",
+   "anchors": [
+    "RAG AI",
+    "RAG",
+    "retrieval-augmented generation",
+    "pencarian dokumen"
+   ]
+  },
+  "agents": {
+   "tags": [
+    "agen AI",
+    "alat",
+    "otomatisasi"
+   ],
+   "flow": "Tujuan>Model memutuskan>Alat berjalan>Hasil kembali>Ulangi atau selesai",
+   "glance": "Agen=model + alat + loop|Mulai=alat sempit, hanya baca|Keamanan=batasan dan persetujuan manusia",
+   "anchors": [
+    "agen AI",
+    "AI agent",
+    "agen",
+    "agent"
+   ]
+  },
+  "mcp": {
+   "tags": [
+    "MCP",
+    "alat",
+    "agen"
+   ],
+   "flow": "Aplikasi AI (klien)>Standar MCP>Server>Alat atau sumber data",
+   "glance": "MCP=standar terbuka untuk menghubungkan aplikasi AI ke alat|Komponen=klien, server, alat, resource, prompt|Aturan=hak akses minimum, hanya server tepercaya",
+   "anchors": [
+    "MCP",
+    "Model Context Protocol",
+    "konektor",
+    "server MCP"
+   ]
+  },
+  "claude-code": {
+   "tags": [
+    "Claude Code",
+    "coding",
+    "terminal"
+   ],
+   "flow": "Buka proyek>Jalankan /init untuk CLAUDE.md>Minta dengan bahasa biasa>Tinjau permintaan izin>Jalankan tes>Baca diff",
+   "glance": "Instal=ikuti dokumentasi resmi|Keamanan=Git, izin, tinjau diff|Konteks=/clear dan /compact",
+   "anchors": [
+    "Claude Code",
+    "asisten coding",
+    "asisten pemrograman",
+    "Claude Code CLI"
+   ]
+  },
+  "free-workflow": {
+   "tags": [
+    "alat gratis",
+    "alur kerja",
+    "produktivitas"
+   ],
+   "flow": "Rencana>Riset>Draf>Edit>Visual>Terbitkan",
+   "glance": "Ide=rangkai alat gratis per tahap|Verifikasi=cek sumber sebelum menerbitkan|Batas=paket gratis bisa berubah, cek berkala",
+   "anchors": [
+    "tools AI gratis",
+    "alat AI gratis",
+    "paket gratis",
+    "free tier"
+   ]
+  },
+  "compare": {
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+   ],
+   "flow": "Daftar tugasmu>Pilih 3 tugas nyata>Jalankan berdampingan>Beri skor hasilnya>Cek privasi dan batas>Pilih",
+   "glance": "Metode=uji tugasmu sendiri|Skor=akurasi, kejelasan, usaha|Cek=pengaturan privasi dan batas pemakaian",
+   "anchors": [
+    "ChatGPT vs Claude vs Gemini",
+    "memilih asisten AI",
+    "membandingkan asisten AI",
+    "memilih chatbot AI"
+   ]
+  },
+  "safety": {
+   "tags": [
+    "privasi",
+    "keamanan",
+    "prompt injection"
+   ],
+   "flow": "Klasifikasikan datamu>Cek pengaturan alat>Bagikan seperlunya>Verifikasi hasilnya>Baru bertindak",
+   "glance": "Jangan tempel=kata sandi, kunci, data pribadi|Cek=pengaturan pelatihan dan riwayat|Verifikasi=hasil sebelum dipakai bertindak",
+   "anchors": [
+    "memakai AI dengan aman",
+    "AI dengan aman",
+    "privasi",
+    "keamanan AI"
+   ]
+  }
+ }
+}

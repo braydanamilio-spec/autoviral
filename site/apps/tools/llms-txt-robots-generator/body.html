@@ -1,0 +1,21 @@
+<section class="card tool">
+ <h2 style="margin-top:0">1. llms.txt</h2>
+ <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-ex="1">{{ex_site}}</button><button class="chip" type="button" data-ex="0">{{clear}}</button></div>
+ <div class="grid g2">
+  <div><label for="lname">{{l_name}}</label><input id="lname" maxlength="120"><label for="lsum">{{l_sum}}</label><textarea id="lsum" style="min-height:80px" placeholder="{{l_sum_ph}}"></textarea></div>
+  <div><label for="llinks">{{l_links}}</label><textarea id="llinks" style="min-height:140px" placeholder="{{l_links_ph}}"></textarea></div>
+ </div>
+ <pre class="out" id="lout" aria-live="polite"></pre>
+ <div class="row"><button class="btn primary" type="button" id="lcpy">{{copy_llms}}</button><button class="btn" type="button" id="ldl">{{download}} llms.txt</button></div>
+ <p class="note">{{llms_note}}</p>
+</section>
+<section class="card tool">
+ <h2 style="margin-top:0">2. robots.txt {{for_ai}}</h2>
+ <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-rp="train">{{rp_train}}</button><button class="chip" type="button" data-rp="all">{{rp_all}}</button><button class="chip" type="button" data-rp="none">{{rp_none}}</button></div>
+ <div class="scroll"><table><thead><tr><th scope="col">{{c_bot}}</th><th scope="col">{{c_org}}</th><th scope="col">{{c_purpose}}</th><th scope="col">{{c_rule}}</th></tr></thead><tbody id="bots"></tbody></table></div>
+ <div class="grid g2"><div><label for="smap">{{sitemap}}</label><input id="smap" type="url" placeholder="https://example.com/sitemap.xml"></div></div>
+ <pre class="out" id="rout" aria-live="polite"></pre>
+ <div class="row"><button class="btn primary" type="button" id="rcpy">{{copy_robots}}</button><button class="btn" type="button" id="rdl">{{download}} robots.txt</button><button class="btn" type="button" data-share>{{share}}</button></div>
+ <p class="note">{{robots_note}}</p>
+ <p class="small"><span class="badge free" id="upd"></span></p>
+</section>

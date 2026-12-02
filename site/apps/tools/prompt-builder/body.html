@@ -1,0 +1,24 @@
+<section class="card tool">
+ <h2 class="sr">{{h1}}</h2>
+ <div class="chips" role="group" aria-label="{{presets}}"><span class="small">{{presets}}:</span><button class="chip" type="button" data-t="summary">{{t_summary}}</button><button class="chip" type="button" data-t="email">{{t_email}}</button><button class="chip" type="button" data-t="review">{{t_review}}</button><button class="chip" type="button" data-t="study">{{t_study}}</button><button class="chip" type="button" data-t="clear">{{clear}}</button></div>
+ <div class="grid g2">
+  <div>
+   <label for="role">{{f_role}}</label><input id="role" maxlength="200" placeholder="{{ph_role}}">
+   <label for="task">{{f_task}}</label><textarea id="task" style="min-height:90px" placeholder="{{ph_task}}"></textarea>
+   <label for="ctx">{{f_ctx}}</label><textarea id="ctx" style="min-height:90px" placeholder="{{ph_ctx}}"></textarea>
+   <label for="cons">{{f_cons}}</label><textarea id="cons" style="min-height:90px" placeholder="{{ph_cons}}"></textarea>
+  </div>
+  <div>
+   <label for="fmt">{{f_fmt}}</label><input id="fmt" maxlength="300" placeholder="{{ph_fmt}}">
+   <label for="tone">{{f_tone}}</label><input id="tone" maxlength="200" placeholder="{{ph_tone}}">
+   <label for="ex">{{f_ex}}</label><textarea id="ex" style="min-height:90px" placeholder="{{ph_ex}}"></textarea>
+   <div class="grid g2"><div><label for="style">{{f_style}}</label><select id="style"><option value="md">{{s_md}}</option><option value="xml">{{s_xml}}</option></select></div><div><label for="ol">{{f_lang}}</label><select id="ol"><option value="en">English</option><option value="vi">Tiếng Việt</option></select></div></div>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="clar"> {{c_clar}}</label>
+   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="uns" checked> {{c_uns}}</label>
+  </div>
+ </div>
+ <h3>{{result}}</h3>
+ <pre class="out" id="res" aria-live="polite"></pre>
+ <p class="small" id="stat"></p>
+ <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_prompt}}</button><button class="btn" type="button" id="dl">{{download}} .txt</button><button class="btn" type="button" data-share>{{share}}</button></div>
+</section>

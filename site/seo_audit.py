@@ -165,8 +165,9 @@ def main():
             check(all(k in raw for k in ("datePublished", "dateModified", '"author"', '"publisher"')), "Article JSON-LD incomplete: %s" % c)
             check(any(h[0] == 2 for h in p.h), "no H2: %s" % c)
             check(re.search(r'<details class="toc"', open(f, encoding="utf-8").read()) is not None, "no TOC: %s" % c)
-            check("/img/og/" in p.meta.get("og:image", ""), "article lacks its own OG image: %s" % c)
-            check(any(a[0].endswith("/about/") or "/about/" in a[0] or any(x in a[0] for x in ("gioi-thieu", "/sobre/", "/ueber-uns/", "/a-propos/")) for a in p.a), "no author/about link: %s" % c)
+            if not re.match(r"(ar|hi|th)/", c):   # complex scripts use the default OG image (no shaping in PIL)
+                check("/img/og/" in p.meta.get("og:image", ""), "article lacks its own OG image: %s" % c)
+            check(re.search(r'<div class="art-head">.*?<p class="meta">[^<]*<a href="[^"]+"', open(f, encoding="utf-8").read(), re.S) is not None, "no author/about link: %s" % c)
         if url_of(f) == "/" or url_of(f) == "/vi/":
             check("SearchAction" in " ".join(p.ld) and "Organization" in " ".join(p.ld) and "WebSite" in " ".join(p.ld), "home JSON-LD (Organization/WebSite/SearchAction): %s" % c)
     # language switcher links must exist; no English UI strings on translated pages
@@ -179,6 +180,7 @@ def main():
             t = href.split("#")[0]
             check(os.path.exists(os.path.join(PUB, t.strip("/"), "index.html")) if t != "/" else True, "language switch link broken %s: %s" % (href, c))
         lang = re.search(r'<html lang="([^"]+)"', html_src).group(1).split("-")[0]
+        check(('dir="rtl"' in html_src[:300]) == (lang == "ar"), "RTL attribute wrong for %s page: %s" % (lang, c))
         if lang != "en" and lang in STRS:
             txt = visible_text(html_src)
             own = " ".join(v for v in STRS[lang].values() if isinstance(v, str))

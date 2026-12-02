@@ -322,7 +322,7 @@ def install(R):
         for i, it in enumerate(items):
             y = top + i * rowh; c = col(it.get("color", ["cyan", "yellow", "green", "orange"][i % 4])); a = ease((t - i * .18) * 3)
             lf = fit_font(d, it["label"], 30, w * .55, True, minsize=18); text_c(d, R.clip(d, it["label"], lf, w * .55), y, lf, C["white"], a, glow=False, x=x0, name=f"br:l{i}")
-            vs = f"{fmt(it['value'])}{unit}"; vf = font(34, True, True); vw = tw(d, vs, vf)[0]; shown = f"{fmt(it['value'] * e)}{unit}"
+            vs = it.get("text") or f"{fmt(it['value'])}{unit}"; vf = font(34, True, True); vw = tw(d, vs, vf)[0]; shown = vs if it.get("text") else f"{fmt(it['value'] * e)}{unit}"
             text_c(d, shown if tw(d, shown, vf)[0] <= vw else vs, y - 2, vf, c, a, glow=False, x=x1 - vw, name=f"br:v{i}")
             by = y + 50; bh = min(34, rowh - 70); d.rounded_rectangle((x0, by, x1, by + bh), bh // 2, outline=R.LINEC, width=2); reg(f"br:t{i}", (x0, by, x1, by + bh))
             wf = max(0, (w - 8) * sc(it["value"]) * e)

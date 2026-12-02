@@ -1,0 +1,182 @@
+{
+ "related": [
+  "claude-code",
+  "system-prompts",
+  "agents"
+ ],
+ "see_also": [
+  "prompt-builder",
+  "llms-txt-robots-generator",
+  "ai-token-counter"
+ ],
+ "lang": {
+  "en": {
+   "name": "CLAUDE.md & AGENTS.md Generator",
+   "card": "Generate a project instruction file for Claude Code and other coding agents.",
+   "title": "CLAUDE.md and AGENTS.md Generator for AI Coding Agents",
+   "h1": "CLAUDE.md and AGENTS.md generator",
+   "desc": "Free generator for CLAUDE.md and AGENTS.md project instruction files used by AI coding agents such as Claude Code. Fill a form, copy or download the file.",
+   "intro": "AI coding agents work better when the repository tells them how to build, test and write code in this project. Answer a few questions and get a clean CLAUDE.md or AGENTS.md you can drop into your repo root.",
+   "how": [
+    "Start from the web app or Python example, or clear the form.",
+    "Describe the project, the stack, the commands the agent should run and your code-style rules.",
+    "List things the agent must never do (for example touching generated files or secrets).",
+    "Choose CLAUDE.md or AGENTS.md, copy or download the file and commit it to the root of your repository."
+   ],
+   "method": "The generator turns your answers into a plain Markdown file with fixed sections (stack, commands, architecture, code style, git workflow, do-not rules). Both CLAUDE.md (read by Claude Code at the start of a session) and AGENTS.md (an open Markdown convention described at agents.md that several coding agents read) are ordinary Markdown: the content is the same, only the file name differs. Nothing is uploaded; the file is built in your browser. Keep the result short and specific, because every line is loaded into the model's context each session and costs tokens.",
+   "faq": [
+    [
+     "What is CLAUDE.md?",
+     "A Markdown file in your repository that Claude Code reads at the start of a session to learn project commands, conventions and rules. See the Claude Code documentation on memory for details."
+    ],
+    [
+     "What is AGENTS.md?",
+     "A simple, open convention for a project instruction file that several coding agents can read, documented at agents.md."
+    ],
+    [
+     "How long should the file be?",
+     "As short as you can while staying useful. Prefer concrete commands and rules over general advice; long files use more context on every session."
+    ],
+    [
+     "Should I put secrets in it?",
+     "Never. The file is committed to your repository, so keep tokens, passwords and private URLs out of it."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Trình tạo CLAUDE.md & AGENTS.md",
+   "card": "Tạo tệp hướng dẫn dự án cho Claude Code và các agent lập trình khác.",
+   "title": "Trình tạo CLAUDE.md và AGENTS.md cho agent lập trình AI",
+   "h1": "Trình tạo CLAUDE.md và AGENTS.md",
+   "desc": "Công cụ miễn phí tạo tệp hướng dẫn dự án CLAUDE.md và AGENTS.md cho agent lập trình AI như Claude Code. Điền biểu mẫu, sao chép hoặc tải tệp.",
+   "intro": "Agent lập trình AI làm việc tốt hơn khi kho mã chỉ cho nó cách build, test và viết code trong dự án. Trả lời vài câu hỏi để có CLAUDE.md hoặc AGENTS.md gọn gàng, đặt vào thư mục gốc kho mã.",
+   "how": [
+    "Bắt đầu từ ví dụ ứng dụng web hoặc Python, hoặc xóa trắng biểu mẫu.",
+    "Mô tả dự án, công nghệ, lệnh agent nên chạy và quy tắc phong cách code.",
+    "Liệt kê những việc agent không bao giờ được làm (ví dụ sửa tệp sinh tự động hoặc bí mật).",
+    "Chọn CLAUDE.md hoặc AGENTS.md, sao chép hoặc tải tệp rồi commit vào thư mục gốc kho mã."
+   ],
+   "method": "Công cụ biến câu trả lời của bạn thành một tệp Markdown thuần với các mục cố định (công nghệ, lệnh, kiến trúc, phong cách code, quy trình git, điều không được làm). CLAUDE.md (Claude Code đọc khi bắt đầu phiên) và AGENTS.md (quy ước Markdown mở được mô tả tại agents.md mà nhiều agent lập trình đọc) đều là Markdown thường: nội dung giống nhau, chỉ khác tên tệp. Không có gì được tải lên; tệp được tạo trong trình duyệt. Hãy giữ kết quả ngắn và cụ thể, vì mỗi dòng đều được nạp vào ngữ cảnh mô hình ở mọi phiên và tốn token.",
+   "faq": [
+    [
+     "CLAUDE.md là gì?",
+     "Tệp Markdown trong kho mã mà Claude Code đọc khi bắt đầu phiên để biết lệnh, quy ước và quy tắc của dự án. Xem tài liệu Claude Code về memory để biết thêm."
+    ],
+    [
+     "AGENTS.md là gì?",
+     "Một quy ước mở, đơn giản cho tệp hướng dẫn dự án mà nhiều agent lập trình có thể đọc, được mô tả tại agents.md."
+    ],
+    [
+     "Tệp nên dài bao nhiêu?",
+     "Càng ngắn càng tốt miễn vẫn hữu ích. Ưu tiên lệnh và quy tắc cụ thể hơn lời khuyên chung; tệp dài tốn ngữ cảnh ở mọi phiên."
+    ],
+    [
+     "Có nên đặt bí mật vào đó không?",
+     "Không bao giờ. Tệp được commit vào kho mã, nên đừng để token, mật khẩu hay URL riêng tư trong đó."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "pr_web": "Web app (Node)",
+   "pr_py": "Python project",
+   "f_name": "Project name",
+   "f_desc": "What the project does",
+   "ph_desc": "One or two sentences",
+   "f_stack": "Stack",
+   "ph_stack": "e.g. TypeScript, React, Node 22, PostgreSQL",
+   "f_arch": "Architecture notes (one per line)",
+   "ph_arch": "src/api: HTTP handlers\nsrc/lib: shared helpers",
+   "f_cmds": "Commands (one per line)",
+   "ph_cmds": "npm install\nnpm run dev\nnpm test",
+   "f_style": "Code style rules (one per line)",
+   "ph_style": "Use TypeScript strict mode\nPrefer small pure functions",
+   "f_dont": "Never do (one per line)",
+   "ph_dont": "Do not edit generated files\nDo not commit secrets",
+   "f_git": "Git workflow",
+   "g1": "Run tests before committing",
+   "g2": "Small focused commits",
+   "g3": "Open a pull request, never push to main",
+   "f_tgt": "File name",
+   "copy_file": "Copy file",
+   "download_file": "Download file",
+   "keep_short": "Keep the file short: its text is loaded into the model's context every session, so each line costs tokens.",
+   "untitled": "Project",
+   "h_stack": "Stack",
+   "h_cmds": "Commands",
+   "h_arch": "Architecture",
+   "h_style": "Code style",
+   "h_git": "Git workflow",
+   "h_dont": "Never do",
+   "g1_out": "Run the tests before every commit.",
+   "g2_out": "Make small, focused commits with clear messages.",
+   "g3_out": "Open a pull request; never push directly to main.",
+   "stat": "{l} lines, about {t} tokens (estimate).",
+   "pr_web_name": "my-web-app",
+   "pr_web_desc": "A web app for tracking personal expenses.",
+   "pr_web_stack": "TypeScript, React, Node 22, PostgreSQL",
+   "pr_web_arch": "src/api: HTTP handlers\nsrc/lib: shared helpers\nsrc/ui: React components",
+   "pr_web_cmds": "npm install\nnpm run dev\nnpm test\nnpm run lint",
+   "pr_web_style": "Use TypeScript strict mode\nPrefer small pure functions\nName files in kebab-case",
+   "pr_web_dont": "Do not edit files in dist/\nDo not commit secrets or .env files",
+   "pr_py_name": "data-tool",
+   "pr_py_desc": "A command-line tool that cleans CSV files.",
+   "pr_py_stack": "Python 3.12, pandas, pytest",
+   "pr_py_arch": "src/datatool: library code\ntests: pytest tests",
+   "pr_py_cmds": "python -m venv .venv\npip install -e .[dev]\npytest\nruff check .",
+   "pr_py_style": "Follow PEP 8\nAdd type hints to public functions",
+   "pr_py_dont": "Do not modify files in data/raw\nDo not add new dependencies without asking"
+  },
+  "vi": {
+   "pr_web": "Ứng dụng web (Node)",
+   "pr_py": "Dự án Python",
+   "f_name": "Tên dự án",
+   "f_desc": "Dự án làm gì",
+   "ph_desc": "Một hai câu",
+   "f_stack": "Công nghệ",
+   "ph_stack": "vd. TypeScript, React, Node 22, PostgreSQL",
+   "f_arch": "Ghi chú kiến trúc (mỗi dòng một ý)",
+   "ph_arch": "src/api: xử lý HTTP\nsrc/lib: hàm dùng chung",
+   "f_cmds": "Lệnh (mỗi dòng một lệnh)",
+   "ph_cmds": "npm install\nnpm run dev\nnpm test",
+   "f_style": "Quy tắc phong cách code (mỗi dòng một ý)",
+   "ph_style": "Dùng TypeScript strict mode\nƯu tiên hàm nhỏ, thuần",
+   "f_dont": "Không được làm (mỗi dòng một ý)",
+   "ph_dont": "Không sửa tệp sinh tự động\nKhông commit bí mật",
+   "f_git": "Quy trình git",
+   "g1": "Chạy test trước khi commit",
+   "g2": "Commit nhỏ, tập trung",
+   "g3": "Mở pull request, không push thẳng vào main",
+   "f_tgt": "Tên tệp",
+   "copy_file": "Chép tệp",
+   "download_file": "Tải tệp",
+   "keep_short": "Giữ tệp ngắn: nội dung được nạp vào ngữ cảnh mô hình ở mọi phiên nên mỗi dòng đều tốn token.",
+   "untitled": "Dự án",
+   "h_stack": "Công nghệ",
+   "h_cmds": "Lệnh",
+   "h_arch": "Kiến trúc",
+   "h_style": "Phong cách code",
+   "h_git": "Quy trình git",
+   "h_dont": "Không được làm",
+   "g1_out": "Chạy test trước mỗi lần commit.",
+   "g2_out": "Commit nhỏ, tập trung, với thông điệp rõ ràng.",
+   "g3_out": "Mở pull request; không push thẳng vào main.",
+   "stat": "{l} dòng, khoảng {t} token (ước tính).",
+   "pr_web_name": "my-web-app",
+   "pr_web_desc": "Ứng dụng web theo dõi chi tiêu cá nhân.",
+   "pr_web_stack": "TypeScript, React, Node 22, PostgreSQL",
+   "pr_web_arch": "src/api: xử lý HTTP\nsrc/lib: hàm dùng chung\nsrc/ui: component React",
+   "pr_web_cmds": "npm install\nnpm run dev\nnpm test\nnpm run lint",
+   "pr_web_style": "Dùng TypeScript strict mode\nƯu tiên hàm nhỏ, thuần\nĐặt tên tệp kiểu kebab-case",
+   "pr_web_dont": "Không sửa tệp trong dist/\nKhông commit bí mật hoặc tệp .env",
+   "pr_py_name": "data-tool",
+   "pr_py_desc": "Công cụ dòng lệnh làm sạch tệp CSV.",
+   "pr_py_stack": "Python 3.12, pandas, pytest",
+   "pr_py_arch": "src/datatool: mã thư viện\ntests: test pytest",
+   "pr_py_cmds": "python -m venv .venv\npip install -e .[dev]\npytest\nruff check .",
+   "pr_py_style": "Theo PEP 8\nThêm type hint cho hàm công khai",
+   "pr_py_dont": "Không sửa tệp trong data/raw\nKhông thêm thư viện mới khi chưa hỏi"
+  }
+ }
+}

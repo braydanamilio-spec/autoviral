@@ -160,3 +160,52 @@ Priority order: V1, V4, V5, W1, W3, W5 → V2, V6, W4, W9 → V3, V8, W7, W10 �
 - Subs/views are snapshot values; some channels' language (pt-BR vs PT-PT) inferred from titles.
 - "@TheMorpheusVlogs" (241K) was verified as a channel but not confirmed as the same as "The Morpheus Tutorials" cited elsewhere; left out of the table.
 - Competitor site counts ("3.5M readers", "90M+ humans") are self-reported.
+
+---
+## F. Toushif — "Code With Toushif" (added 2026-12-02, owner reference)
+Sources (public, no login, no interaction): FB page https://www.facebook.com/codewithtoushif (+ `/reels`, `/about`), Telegram public preview https://t.me/s/SourceCodeByCWT, YouTube https://www.youtube.com/@TousifsCodeAcademy.
+
+**Verified facts**
+- FB Page, category "Tutor/Teacher": **209K followers**, follows 0. Links: Telegram `t.me/SourceCodeByCWT` (listed as "Website") + Instagram handle `codewithtoushif`.
+- Reels tab shows 10 recent reel view counts: 32K, 35K, 15K, 42K, **430K, 308K**, 18K, **353K**, 22K, **1.9M** (titles/captions not visible without login). → ~3 of 10 are 300K+, 1 outlier 1.9M, median ≈ 30K: **a hit-driven, high-variance profile on ~200K followers** (views ≫ followers on winners).
+- Latest visible post (2026-12-01, ~12 h before check): reel 0:41 "FREE GPT-6 Luna, Gemini, GLM & DeepSeek — ONE Free API Key!" → 234 reactions, 27 comments, 65 shares (shares high relative to comments = "save/send to a friend" content). Caption truncated ("See more").
+- Telegram channel "Source Code By CWT" is the **delivery hub**: each item = short clip (7–11 s) + caption with ✅ bullets ("Pure CSS / Ready-to-use source code / Works perfectly for modern web UI") + the actual files attached (`.html/.css/.js`, <6 KB) + a link back to the **FB tutorial video** ("Tutorial Video 👇 facebook.com/share/v/…"). Items get ~1–2.4K views; a post in Aug says "Cloud Code free installation tutorial is coming super soon! Subscribe to my YouTube…". Posting dates seen: Dec 11/22/23 2025, Mar 12, Jul 9, Aug 6 → Telegram is irregular (not daily).
+- YouTube "Tousif's Code Academy": **1.87K subs, 13 videos** (tiny) but Shorts include one 150K ("Google Antigravity in VS Code: Use Gemini, Claude & GPT-OSS 🤯 #shorts") and others 0.8K–3.4K. Shorts titles pattern: `<what it does> 🤯 #shorts` / `🔥`. → YouTube is the weak, repurposed side; **Facebook is the engine**.
+
+**Inferred formula (from the above; hypotheses, not seen video frames)**
+1. **Topic = "free + works now"**: free API key / free model access, VS Code extension, copy-paste CSS effect, Python snippet. Promise is concrete and immediately usable.
+2. **Short vertical clips (Telegram ones 7–11 s; FB reel example 41 s)** – the product is the *result* (running UI/effect), not explanation; I could not verify on-screen layout, subtitles or pacing (not played).
+3. **Comment/share-gated delivery** (Facebook creators' common "comment X to get the code" pattern) – I did **not** observe the comment CTA text (caption truncated, comments need login); the 65 shares + Telegram file hub strongly suggest "get the source code" is the CTA, but treat as unconfirmed.
+4. **Traffic path**: FB reel → Page link → Telegram (files, higher-intent) → FB tutorial video link / YouTube. No website/email; Telegram acts as the free "lead magnet vault".
+5. **Hashtags/emoji**: YouTube titles use 🤯/🔥 + `#shorts`; Telegram captions use ✅ bullet checklist. FB hashtag use not visible.
+6. **Reuse across platforms**: same clip appears as Telegram video (with file attachments), FB reel/tutorial and YouTube Short (the Antigravity topic exists on both) → one asset, three wrappers.
+7. **Series**: "Amazing X" naming ("Amazing Image Gallery…", "Amazing cursor Follower animation") + "mini project" tags; low formal numbering.
+Not captured: durations of most reels, caption text, comment counts per reel, posting hours, hashtags on FB, thumbnails. FB blocks full feed without login (only the latest post and view counts were readable); further detail would need sign-in, which I did not do.
+
+**What works there that we lack (gap analysis)**
+- A **deliverable the viewer can take** (files/prompts) tied to each reel; we only have articles/cheat sheets on the site, not offered in-video.
+- **Result-first hook**: shows/promises the working output in the first second; our scenes open with a question (explainer), which suits concepts but not "free tool" topics.
+- **A second-step hub** (Telegram) that converts a one-off viewer into a returning one with zero cost; we have none.
+- **Share-bait topics** ("free", "one key for many models") – high share:comment ratio.
+- Minimal production (screen-recording style) → high volume; our renderer can emulate "code/screen" scenes.
+
+**Learn the formula, don't copy content**: no reuse of their code snippets, captions or clips; Meta penalizes non-original reuse ([Meta, Mar 2026](https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/)).
+
+### New action items
+**Videos**
+- V12 (graphics-v2): add scene types `code` (monospace panel with typing/line-highlight, token colors, fits subtitle zone) and `terminal` (command + output lines) to `render/render.py`; keep `--check` at 0 collisions. Stills only locally.
+- V13 (graphics-v2): add a `result` hook scene: first 1–2 s shows the end result (before→after / output) with 3-word label, for "tool/free/workflow" episodes (keep question-hook for concept episodes).
+- V14 (scripts): new series lane "FREE ✱ tool-of-the-week" (25–35 s): hook = outcome, 3 steps, final scene = "get the prompt/cheat sheet" CTA. Only evergreen/verified-free claims, no price/version numbers; "check the provider's page".
+- V15 (scripts/graphics): subtitle style test for FB (sound-off): large 2-line captions, key word highlighted; compare against current style on 5 reels.
+- V16: per video produce a **text companion** (prompt/cheat sheet, ≤1 KB) published on the site; reel caption says which one.
+**Website**
+- W13 (website): `/get/<id>/` pages with the exact copy-paste prompt/snippet/printable (no login, no email) mapped 1:1 to videos; linkable from FB/YT description. Show a "Copy" button (Superhuman pattern).
+- W14 (website): "Free tool-of-the-week" hub listing the V14 episodes with the companion file; FAQ JSON-LD kept.
+- W15: low-cost "vault" alternative to Telegram: static `/vault/` page of all companions + RSS; optional public Telegram/Zalo channel later (owner decision, no sign-in by me).
+**Facebook**
+- F1: caption template (first line = hook; ✅ bullets; "Get the file → link in first comment/Page link"); test comment-to-get **only if a native tool exists** that doesn't violate Meta rules (check Meta policy first; owner's Page).
+- F2: Page "Website" link → hub site `/vault/` or `/get/`; bio line states what you get.
+- F3: track per reel: views, shares, comments, 3-s hold, completion (Insights) in a sheet; promote winners ×3 variants (same idea, different hook).
+- F4: repost same MP4 to YouTube Shorts with its own title/description (not identical caption); keep FB as primary test bed for hooks, YT for search/long-term.
+- F5: do not follow/engage with the competitor page from owner accounts; research stays passive.
+Suggested owners: V12–V13/V15 → graphics-v2; V14/V16 → scripts sessions; W13–W15 → website; F1–F4 → fb-brand/fb-connect; metrics → news-pipeline/dashboard.

@@ -1,0 +1,190 @@
+{
+ "related": [
+  "prompts",
+  "system-prompts",
+  "hallucination"
+ ],
+ "see_also": [
+  "claude-md-generator",
+  "ai-token-counter",
+  "prompt-injection-checklist"
+ ],
+ "lang": {
+  "en": {
+   "name": "AI Prompt Builder (Role, Task, Format)",
+   "card": "Build a clear prompt from role, task, context, constraints and format. English or Vietnamese.",
+   "title": "Free AI Prompt Builder: Role, Task, Context, Format",
+   "h1": "AI prompt builder",
+   "desc": "Free prompt builder for ChatGPT, Claude and Gemini. Fill in role, task, context, constraints and format, then copy a clean prompt. English and Vietnamese.",
+   "intro": "Good prompts say who the model should be, what to do, what it needs to know, what limits apply and what the answer should look like. Fill in the fields, or start from an example, and copy a well-structured prompt that works in any chat assistant.",
+   "how": [
+    "Pick an example to start, or fill in the fields yourself.",
+    "Describe the task clearly, add the context the model cannot guess and list constraints one per line.",
+    "Choose Markdown headings or XML-style tags, and the language of the labels.",
+    "Copy the prompt into ChatGPT, Claude, Gemini or your API call, then refine it after seeing the answer."
+   ],
+   "method": "The builder only assembles your own text into labelled sections (role, task, context, constraints, output format, audience and tone, example) and two optional rules. It does not call any model and sends nothing anywhere. The structure follows common prompting guidance: be specific, give context, state the format, and separate parts clearly. XML-style tags are one separation style some providers document; Markdown headings work as well in most assistants. The token figure is a heuristic estimate.",
+   "faq": [
+    [
+     "Does the order of the sections matter?",
+     "Models read the whole prompt, but putting the task and context before formatting rules is a clear, readable habit. Long documents are often placed before the question."
+    ],
+    [
+     "Should I use XML tags or Markdown?",
+     "Either works for most assistants. Tags make boundaries between instructions and pasted data very clear; pick whichever you find easier to read and maintain."
+    ],
+    [
+     "Can I save my prompts?",
+     "Copy or download the text, or bookmark the share link: the fields live in the URL fragment, which stays in your browser."
+    ],
+    [
+     "Does a good prompt guarantee a correct answer?",
+     "No. Models can still be wrong, so verify important facts. See our guide on AI hallucinations."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Trình tạo prompt AI (vai trò, nhiệm vụ, định dạng)",
+   "card": "Tạo prompt rõ ràng từ vai trò, nhiệm vụ, bối cảnh, ràng buộc và định dạng. Tiếng Anh hoặc tiếng Việt.",
+   "title": "Trình tạo prompt AI miễn phí: vai trò, nhiệm vụ, định dạng",
+   "h1": "Trình tạo prompt AI",
+   "desc": "Trình tạo prompt miễn phí cho ChatGPT, Claude, Gemini. Điền vai trò, nhiệm vụ, bối cảnh, ràng buộc, định dạng rồi sao chép prompt có cấu trúc.",
+   "intro": "Prompt tốt nói rõ mô hình đóng vai gì, cần làm gì, cần biết gì, có giới hạn nào và câu trả lời trông thế nào. Điền các ô, hoặc bắt đầu từ một ví dụ, rồi sao chép prompt có cấu trúc dùng được với mọi trợ lý chat.",
+   "how": [
+    "Chọn một ví dụ để bắt đầu, hoặc tự điền các ô.",
+    "Mô tả rõ nhiệm vụ, thêm bối cảnh mà mô hình không đoán được và liệt kê ràng buộc, mỗi dòng một ý.",
+    "Chọn tiêu đề Markdown hoặc thẻ kiểu XML, và ngôn ngữ của nhãn.",
+    "Sao chép prompt vào ChatGPT, Claude, Gemini hoặc lệnh gọi API, rồi chỉnh sau khi xem câu trả lời."
+   ],
+   "method": "Công cụ chỉ ghép văn bản của bạn thành các phần có nhãn (vai trò, nhiệm vụ, bối cảnh, ràng buộc, định dạng đầu ra, đối tượng và giọng điệu, ví dụ) cùng hai quy tắc tùy chọn. Công cụ không gọi mô hình nào và không gửi gì đi đâu. Cấu trúc theo hướng dẫn viết prompt phổ biến: cụ thể, có bối cảnh, nêu định dạng và tách các phần rõ ràng. Thẻ kiểu XML là một cách phân tách mà một số nhà cung cấp có nêu trong tài liệu; tiêu đề Markdown cũng hoạt động tốt ở hầu hết trợ lý. Số token là ước tính theo quy tắc kinh nghiệm.",
+   "faq": [
+    [
+     "Thứ tự các phần có quan trọng không?",
+     "Mô hình đọc toàn bộ prompt, nhưng đặt nhiệm vụ và bối cảnh trước quy tắc định dạng là thói quen rõ ràng, dễ đọc. Tài liệu dài thường đặt trước câu hỏi."
+    ],
+    [
+     "Nên dùng thẻ XML hay Markdown?",
+     "Cả hai đều dùng được với hầu hết trợ lý. Thẻ giúp ranh giới giữa chỉ dẫn và dữ liệu dán vào rất rõ; chọn cách bạn thấy dễ đọc và dễ bảo trì hơn."
+    ],
+    [
+     "Có lưu được prompt không?",
+     "Sao chép hoặc tải văn bản, hoặc đánh dấu liên kết chia sẻ: các ô nằm trong phần sau dấu # của URL và chỉ ở trong trình duyệt của bạn."
+    ],
+    [
+     "Prompt tốt có đảm bảo câu trả lời đúng không?",
+     "Không. Mô hình vẫn có thể sai, nên hãy kiểm chứng thông tin quan trọng. Xem bài của chúng tôi về AI bịa thông tin."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "t_summary": "Summarise",
+   "t_email": "Write an email",
+   "t_review": "Code review",
+   "t_study": "Study plan",
+   "f_role": "Role",
+   "ph_role": "e.g. a careful editor",
+   "f_task": "Task",
+   "ph_task": "What should the model do?",
+   "f_ctx": "Context",
+   "ph_ctx": "Background the model cannot guess",
+   "f_cons": "Constraints (one per line)",
+   "ph_cons": "Max 150 words\nNo jargon",
+   "f_fmt": "Output format",
+   "ph_fmt": "e.g. 3 bullet points, then a one-line takeaway",
+   "f_tone": "Audience and tone",
+   "ph_tone": "e.g. busy manager, plain and friendly",
+   "f_ex": "Example (optional)",
+   "ph_ex": "Input → desired output",
+   "f_style": "Structure",
+   "s_md": "Markdown headings",
+   "s_xml": "XML-style tags",
+   "f_lang": "Label language",
+   "c_clar": "Ask me clarifying questions first",
+   "c_uns": "Say so when unsure instead of guessing",
+   "result": "Your prompt",
+   "copy_prompt": "Copy prompt",
+   "empty": "Fill in a field to build your prompt.",
+   "stat": "{c} characters, about {t} tokens (estimate).",
+   "tp_summary_role": "You are a careful editor who summarises accurately.",
+   "tp_summary_task": "Summarise the text I paste below.",
+   "tp_summary_ctx": "The reader has not seen the original and has two minutes.",
+   "tp_summary_cons": "Use at most 150 words\nDo not add facts that are not in the text",
+   "tp_summary_fmt": "Three bullet points, then a one-sentence takeaway",
+   "tp_summary_tone": "Plain, neutral",
+   "tp_email_role": "You are a professional communicator.",
+   "tp_email_task": "Write a short email asking a colleague to review my draft by Friday.",
+   "tp_email_ctx": "We work on the same team; the draft is a 5-page project proposal.",
+   "tp_email_cons": "Under 120 words\nOne clear request\nNo exclamation marks",
+   "tp_email_fmt": "Subject line, then the email body",
+   "tp_email_tone": "Friendly and respectful",
+   "tp_review_role": "You are a senior software engineer doing a code review.",
+   "tp_review_task": "Review the code I paste below for bugs, security issues and readability.",
+   "tp_review_ctx": "It is part of a web app; the team values small, readable functions.",
+   "tp_review_cons": "List the most important issues first\nQuote the line you refer to\nDo not rewrite the whole file",
+   "tp_review_fmt": "A numbered list: issue, why it matters, suggested fix",
+   "tp_review_tone": "Direct and constructive",
+   "tp_study_role": "You are an experienced tutor.",
+   "tp_study_task": "Create a 4-week study plan for learning basic statistics.",
+   "tp_study_ctx": "I can study 5 hours per week and I am a complete beginner.",
+   "tp_study_cons": "One focus per week\nInclude a small practice task each week\nFree resources only",
+   "tp_study_fmt": "A table with week, topic, practice task",
+   "tp_study_tone": "Encouraging, concrete"
+  },
+  "vi": {
+   "t_summary": "Tóm tắt",
+   "t_email": "Viết email",
+   "t_review": "Review code",
+   "t_study": "Kế hoạch học",
+   "f_role": "Vai trò",
+   "ph_role": "vd. một biên tập viên cẩn thận",
+   "f_task": "Nhiệm vụ",
+   "ph_task": "Mô hình cần làm gì?",
+   "f_ctx": "Bối cảnh",
+   "ph_ctx": "Thông tin nền mà mô hình không đoán được",
+   "f_cons": "Ràng buộc (mỗi dòng một ý)",
+   "ph_cons": "Tối đa 150 từ\nKhông dùng thuật ngữ",
+   "f_fmt": "Định dạng đầu ra",
+   "ph_fmt": "vd. 3 gạch đầu dòng, rồi một câu kết luận",
+   "f_tone": "Đối tượng và giọng điệu",
+   "ph_tone": "vd. quản lý bận rộn, đơn giản và thân thiện",
+   "f_ex": "Ví dụ (không bắt buộc)",
+   "ph_ex": "Đầu vào → đầu ra mong muốn",
+   "f_style": "Cấu trúc",
+   "s_md": "Tiêu đề Markdown",
+   "s_xml": "Thẻ kiểu XML",
+   "f_lang": "Ngôn ngữ nhãn",
+   "c_clar": "Hỏi tôi các câu làm rõ trước",
+   "c_uns": "Nói rõ khi không chắc thay vì đoán",
+   "result": "Prompt của bạn",
+   "copy_prompt": "Chép prompt",
+   "empty": "Điền một ô để tạo prompt.",
+   "stat": "{c} ký tự, khoảng {t} token (ước tính).",
+   "tp_summary_role": "Bạn là biên tập viên cẩn thận, tóm tắt chính xác.",
+   "tp_summary_task": "Tóm tắt đoạn văn tôi dán bên dưới.",
+   "tp_summary_ctx": "Người đọc chưa xem bản gốc và chỉ có hai phút.",
+   "tp_summary_cons": "Tối đa 150 từ\nKhông thêm thông tin không có trong văn bản",
+   "tp_summary_fmt": "Ba gạch đầu dòng, rồi một câu kết luận",
+   "tp_summary_tone": "Đơn giản, trung lập",
+   "tp_email_role": "Bạn là người giao tiếp chuyên nghiệp.",
+   "tp_email_task": "Viết email ngắn nhờ đồng nghiệp xem bản nháp của tôi trước thứ Sáu.",
+   "tp_email_ctx": "Chúng tôi cùng một nhóm; bản nháp là đề xuất dự án 5 trang.",
+   "tp_email_cons": "Dưới 120 từ\nMột yêu cầu rõ ràng\nKhông dùng dấu chấm than",
+   "tp_email_fmt": "Dòng tiêu đề, rồi nội dung email",
+   "tp_email_tone": "Thân thiện và lịch sự",
+   "tp_review_role": "Bạn là kỹ sư phần mềm cao cấp đang review code.",
+   "tp_review_task": "Review đoạn code tôi dán bên dưới về lỗi, bảo mật và độ dễ đọc.",
+   "tp_review_ctx": "Đây là một phần của ứng dụng web; nhóm ưa các hàm nhỏ, dễ đọc.",
+   "tp_review_cons": "Nêu vấn đề quan trọng nhất trước\nTrích dòng được nhắc tới\nKhông viết lại cả tệp",
+   "tp_review_fmt": "Danh sách đánh số: vấn đề, vì sao quan trọng, cách sửa đề xuất",
+   "tp_review_tone": "Thẳng thắn và mang tính xây dựng",
+   "tp_study_role": "Bạn là gia sư giàu kinh nghiệm.",
+   "tp_study_task": "Lập kế hoạch học 4 tuần để học thống kê cơ bản.",
+   "tp_study_ctx": "Tôi học được 5 giờ mỗi tuần và là người mới hoàn toàn.",
+   "tp_study_cons": "Mỗi tuần một trọng tâm\nCó bài tập nhỏ mỗi tuần\nChỉ dùng tài nguyên miễn phí",
+   "tp_study_fmt": "Bảng gồm tuần, chủ đề, bài tập",
+   "tp_study_tone": "Khích lệ, cụ thể"
+  }
+ }
+}

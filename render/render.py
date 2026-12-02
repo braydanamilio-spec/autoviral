@@ -563,6 +563,13 @@ def eleven(text, lang, dest):
             if attempt == 3 and not _el_warned: print("ElevenLabs error:", e); _el_warned = True
         time.sleep(2 + attempt * 2)
 
+def voice_tempo(lang=None, fmt=None):
+    """atempo factor from render/voice.json (per format, optional per-language override). Applied after TTS, never costs characters."""
+    try: cfg = json.load(open(os.path.join(os.path.dirname(__file__), "voice.json")))
+    except Exception: cfg = {}
+    t = (cfg.get("lang_override") or {}).get(lang) or (cfg.get("tempo") or {}).get(fmt or FORMAT) or 1.0
+    return max(0.5, min(2.0, float(t)))
+
 def get_audio(i, sc, S, work):
     """Priority: ElevenLabs mp3 (out/audio/tokens.<lang>/NNN.mp3) > macOS say > None (silent, estimated timing)."""
     w = f"{work}/{i:03d}.wav"
@@ -574,13 +581,14 @@ def get_audio(i, sc, S, work):
     if not os.path.exists(el):
         eleven(text, S["lang"], el)
         if os.path.exists(el): open(stamp, "w").write(h)
-    if os.path.exists(el):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", el, "-ar", "44100", "-ac", "1", w], check=True)
+    tempo = voice_tempo(S.get("lang"))
+    if os.path.exists(el):   # original eleven_v3 mp3 stays in the cache; the sped-up copy lives in the work dir
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", el, "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", w], check=True)
     else:
         aiff = f"{work}/{i:03d}.aiff"
         subprocess.run(["say", "-v", S["voice"], "-r", "175", "-o", aiff, sc["say"]], capture_output=True)
         if dur_of(aiff) > 0.2:
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", aiff, "-ar", "44100", "-ac", "1", w], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", aiff, "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", w], check=True)
     return w if dur_of(w) > 0.2 else None
 
 # ---------- script loading + variety plan ----------
@@ -679,28 +687,35 @@ def cli_sheet(kind, out):
     apply_style(dict(theme="neon", motion="smooth", format="9:16", music=None)); os.makedirs(os.path.dirname(out) or ".", exist_ok=True); im.save(out); print(out, im.size)
 
 # ---------- visual-director lint ----------
-def est_dur(sc):  # same estimate the renderer uses when there is no audio
-    return max(2.6, len(sc["say"].split()) / 2.5) + 0.45
+JARGON = ['context window', 'tokenization', 'tokenizer', 'parameters', 'inference', 'embedding', 'latency', 'throughput', 'quantization', 'architecture', 'transformer', 'attention', 'vector', 'hallucinat', 'api', 'kv cache', 'fine-tun']
+
+def est_dur(sc, lang=None):  # same estimate the renderer uses when there is no audio (speech speed includes the voice.json tempo)
+    return max(2.6 / voice_tempo(lang), len(sc["say"].split()) / 2.5 / voice_tempo(lang)) + 0.45
 
 def cli_direct(paths):
-    """Checklist for a script (warnings only): 35-45 scenes, 90-150 s, each scene 3-6 s, every scene has a `visual`, a concrete number/figure,
-    a different visual kind than the previous scene, hook <= 5 s, stamp/pattern-interrupt in scenes 1-3, mid question, recap, cliffhanger."""
+    """Checklist for a script (warnings only): 28-45 scenes, 70-150 s, each scene 3-6 s, every scene has a `visual`, a concrete number/figure,
+    a different visual kind than the previous scene, <=14 words and no jargon per `say`, hook <= 5 s, stamp/pattern-interrupt in scenes 1-3, mid question, recap, cliffhanger."""
     bad = 0
     for p in paths:
-        S = load_script(p); sc = S["scenes"]; w = []; durs = [est_dur(x) for x in sc]; total = sum(durs)
+        S = load_script(p); sc = S["scenes"]; w = []; durs = [est_dur(x, S.get('lang')) for x in sc]; total = sum(durs)
         kinds = [(x.get("visual") or {}).get("kind", x["v"]) for x in sc]
-        if not 35 <= len(sc) <= 45: w.append(f"{len(sc)} scenes (target 35-45)")
-        if not 90 <= total <= 150: w.append(f"{total:.0f}s total (target 90-150)")
-        long_ = [i for i, x in enumerate(durs) if x > 6.3]; short = [i for i, x in enumerate(durs) if x < 3.0]
+        if not 28 <= len(sc) <= 45: w.append(f"{len(sc)} scenes (target 28-45)")
+        if not 70 <= total <= 150: w.append(f"{total:.0f}s total (target 70-150)")
+        longs = [i for i, x in enumerate(sc) if len(x["say"].split()) > 14]
+        if longs: w.append(f"sentences >14 words (storytelling voice = short): scenes {longs}")
+        jar = [i for i, x in enumerate(sc) if any(j in x["say"].lower() for j in JARGON)]
+        if jar: w.append(f"jargon in `say` (explain with an everyday example instead): scenes {jar}")
+        long_ = [i for i, x in enumerate(durs) if x > 6.3]; short = [i for i, x in enumerate(durs) if x < 2.2]
         if long_: w.append(f"scenes >6 s: {long_}")
-        if short: w.append(f"scenes <3 s: {short}")
+        if short: w.append(f"scenes <2.2 s: {short}")
         if durs[0] > 5.5: w.append(f"hook {durs[0]:.1f}s (>5 s)")
         novis = [i for i, x in enumerate(sc) if x["v"] == "vis" and not x.get("visual")] + [i for i, x in enumerate(sc) if x["v"] != "vis"]
         if novis: w.append(f"{len(novis)} scenes without `visual` (legacy types): {novis[:12]}")
         rep_ = [i for i in range(1, len(kinds)) if kinds[i] == kinds[i - 1]]
         if rep_: w.append(f"same visual kind twice in a row at scenes {rep_}")
-        nonum = [i for i, x in enumerate(sc) if not re.search(r"\d", json.dumps(x.get("visual", {})) + str(x.get("caption", "")) + x["say"])]
-        if len(nonum) > len(sc) * .5: w.append(f"{len(nonum)} scenes without any number/figure (aim for most)")
+        withnum = [i for i, x in enumerate(sc) if re.search(r"\d", x["say"] + str(x.get("caption", "")))]
+        if len(withnum) > len(sc) * .35: w.append(f"{len(withnum)} scenes put numbers in say/caption (too dense: keep ONE memorable number per video)")
+        if not withnum and not any(re.search(r"\d", json.dumps(x.get("visual", {}))) for x in sc): w.append("no concrete number/figure anywhere")
         if not any(k in ("shock",) or (x.get("visual") or {}).get("kind") == "shock" for k, x in zip(kinds, sc[:4])): w.append("no pattern-interrupt (shock/stamp) in scenes 1-4")
         if not any("?" in (x.get("caption", "") + x["say"]) for x in sc[len(sc) // 2 - 6: len(sc) // 2 + 6]): w.append("no mid-video question")
         if not any(x.get("visual", {}).get("kind") == "steps" and "recap" in json.dumps(x).lower() for x in sc): w.append("no recap scene (steps with title RECAP)")
@@ -741,7 +756,7 @@ def main():
     for i, sc in enumerate(S["scenes"]):
         w = get_audio(i, sc, S, work)
         wavs.append(w)
-        durs.append((dur_of(w) if w else max(2.6, len(sc["say"].split()) / 2.5)) + 0.45)
+        durs.append((dur_of(w) if w else est_dur(sc, S.get("lang")) - 0.45) + 0.45)
     if "--audio-only" in sys.argv: print("audio ready:", sum(1 for w in wavs if w), "/", len(wavs)); return
     have_audio = all(wavs)
     if not have_audio: print("WARNING: no voice available -> silent video with estimated timing (add ElevenLabs mp3s to out/audio/ and re-run)")

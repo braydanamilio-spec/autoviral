@@ -18,27 +18,45 @@ CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
 STR = json.load(open(os.path.join(ROOT, "strings.json"), encoding="utf-8"))
 BASE = os.environ.get("SITE_BASE_URL", CFG["base_url"]).rstrip("/")
 SITE = CFG["site_name"]
-ORDER = ["en", "vi", "pt", "de", "fr"]
+ALL = ["en", "vi", "pt", "de", "fr", "es", "id", "hi", "ja", "ko", "ru", "tr", "it", "ar", "th"]
+BASE5 = ["en", "vi", "pt", "de", "fr"]
+# code: (native name, hreflang, og:locale, dir, region, flag)
+LANGMETA = {
+    "en": ("English", "en", "en_US", "ltr", "global", "\U0001F1FA\U0001F1F8"), "vi": ("Tiếng Việt", "vi", "vi_VN", "ltr", "asia", "\U0001F1FB\U0001F1F3"),
+    "pt": ("Português", "pt-BR", "pt_BR", "ltr", "americas", "\U0001F1E7\U0001F1F7"), "de": ("Deutsch", "de", "de_DE", "ltr", "europe", "\U0001F1E9\U0001F1EA"),
+    "fr": ("Français", "fr", "fr_FR", "ltr", "europe", "\U0001F1EB\U0001F1F7"), "es": ("Español", "es", "es_ES", "ltr", "europe", "\U0001F1EA\U0001F1F8"),
+    "id": ("Bahasa Indonesia", "id", "id_ID", "ltr", "asia", "\U0001F1EE\U0001F1E9"), "hi": ("हिन्दी", "hi", "hi_IN", "ltr", "asia", "\U0001F1EE\U0001F1F3"),
+    "ja": ("日本語", "ja", "ja_JP", "ltr", "asia", "\U0001F1EF\U0001F1F5"), "ko": ("한국어", "ko", "ko_KR", "ltr", "asia", "\U0001F1F0\U0001F1F7"),
+    "ru": ("Русский", "ru", "ru_RU", "ltr", "europe", "\U0001F1F7\U0001F1FA"), "tr": ("Türkçe", "tr", "tr_TR", "ltr", "europe", "\U0001F1F9\U0001F1F7"),
+    "it": ("Italiano", "it", "it_IT", "ltr", "europe", "\U0001F1EE\U0001F1F9"), "ar": ("العربية", "ar", "ar_AR", "rtl", "mideast", "\U0001F30D"),
+    "th": ("ไทย", "th", "th_TH", "ltr", "asia", "\U0001F1F9\U0001F1ED")}
+REGIONS = ["global", "europe", "americas", "asia", "mideast"]
 
 
 def _has_content(l):
     d = os.path.join(ROOT, "content", l, "articles")
-    return os.path.isdir(d) and sum(1 for f in os.listdir(d) if f.endswith(".md")) >= (12 if l not in ("en", "vi") else 1)  # pt/de/fr count as full only when all 12 core guides exist
+    return os.path.isdir(d) and sum(1 for f in os.listdir(d) if f.endswith(".md")) >= (12 if l not in ("en", "vi") else 1)  # every language except en/vi counts as full only when all 12 core guides exist
 
 
 _ONLY = [x for x in os.environ.get("SITE_LANGS", "").split(",") if x]   # e.g. SITE_LANGS=en,vi to publish only finished languages
+ORDER = [l for l in ALL if (l in BASE5 or _has_content(l)) and (not _ONLY or l in _ONLY or l in ("en",))]   # languages present on the site
 FULL = [l for l in ORDER if _has_content(l) and (not _ONLY or l in _ONLY)]   # fully built languages (content present)
-STUB = [l for l in ORDER if l not in FULL]     # landing-only languages
-for _l in ORDER:                                # per-language string overrides: strings.<lang>.json
+STUB = [l for l in ORDER if l not in FULL]     # landing-only languages (only base languages can be stubs)
+for _l in ALL:                                  # per-language string overrides: strings.<lang>.json
+    STR.setdefault(_l, {})
     _p = os.path.join(ROOT, "strings.%s.json" % _l)
     if os.path.exists(_p):
         _d = json.load(open(_p, encoding="utf-8"))
         STR[_l].update(_d.get(_l, _d) if isinstance(_d.get(_l), dict) else _d)
-PREFIX = {"en": "", "vi": "/vi", "pt": "/pt", "de": "/de", "fr": "/fr"}
-HREFLANG = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}
+    STR[_l].setdefault("label", LANGMETA[_l][0])
+    STR[_l].setdefault("locale", LANGMETA[_l][2])
+    STR[_l].setdefault("html_lang", LANGMETA[_l][1])
+PREFIX = {l: ("" if l == "en" else "/" + l) for l in ALL}
+HREFLANG = {l: LANGMETA[l][1] for l in ALL}
+DIR = {l: LANGMETA[l][3] for l in ALL}
+CH_LANGS = BASE5   # only these languages have a YouTube channel / Facebook Page
 CH_ID = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}
 ACCENT = {"pt-BR": "#22d3ee", "en": "#facc15", "de": "#4ade80", "vi": "#c084fc", "fr": "#fb923c"}
-FAQ_HEADS = {"FAQ", "Câu hỏi thường gặp", "Perguntas frequentes", "Häufige Fragen", "Questions fréquentes"}
 
 esc = html.escape
 WARN = []
@@ -50,6 +68,8 @@ def warn(m):
 
 # ---------------------------------------------------------------- markdown
 def slugify(s):
+    if any(ord(c) > 0x24F and c.isalpha() for c in s):   # non-Latin script: keep the letters (unicode ids)
+        return re.sub(r"[^\w]+", "-", s.lower()).strip("-_") or "section"
     s = s.replace("đ", "d").replace("Đ", "D")
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
@@ -109,7 +129,10 @@ def md(text, raw_hooks=None):
         m = re.match(r"^(#{2,4})\s+(.*)$", ln)
         if m:
             lvl, t = len(m.group(1)), m.group(2).strip()
-            hid = slugify(plain(t)); base = hid; n = 2
+            mid = re.search(r"\s*\{#([\w-]+)\}\s*$", t)   # explicit anchor: "## Heading {#how}"
+            if mid:
+                t = t[:mid.start()].strip()
+            hid = mid.group(1) if mid else slugify(plain(t)); base = hid; n = 2
             while hid in used:
                 hid = "%s-%d" % (base, n); n += 1
             used.add(hid)
@@ -191,7 +214,7 @@ for c in channels_raw:  # only non-sensitive fields are used (no owner emails)
             "bio": copy_raw.get(c["id"], {}).get("bio", ""),
             "fb": CFG.get("facebook_pages", {}).get(c["id"], ""),
         }
-CH_LIST = [CHANNELS[CH_ID[l]] for l in ORDER]
+CH_LIST = [CHANNELS[CH_ID[l]] for l in CH_LANGS]
 
 
 def yt_url(ch):
@@ -229,6 +252,24 @@ for l in FULL:
                 warn("description >165 chars: %s/%s" % (l, slug))
 
 
+def resolve_refs(text, lang):
+    def rep(m):
+        kind, id_ = m.group(1), m.group(2)
+        k = {"guide": "article", "res": "resource", "page": "page"}[kind]
+        it = DATA[lang][k].get(id_)
+        if it:
+            return "](%s)" % it["url"]
+        warn("unresolved ref @%s:%s in %s" % (kind, id_, lang))
+        return "](%s/%s)" % (PREFIX[lang], {"guide": "guides/", "res": "resources/", "page": ""}[kind])
+    return re.sub(r"\]\(@(guide|res|page):([a-z0-9-]+)\)", rep, text)
+
+
+for _l in FULL:
+    for _k in ("article", "resource", "page"):
+        for _it in DATA[_l][_k].values():
+            _it["body"] = resolve_refs(_it["body"], _l)
+
+
 def other(kind, id_, lang):
     return DATA[lang][kind].get(id_)
 
@@ -246,7 +287,7 @@ def home_url(l):
 TAX = json.load(open(os.path.join(ROOT, "taxonomy.json"), encoding="utf-8"))
 CATS = TAX["categories"]
 TA = TAX["articles"]
-for _l in ("vi", "pt", "de", "fr"):
+for _l in [x for x in ALL if x != "en"]:
     _p = os.path.join(ROOT, "taxonomy.%s.json" % _l)
     if os.path.exists(_p):
         _t = json.load(open(_p, encoding="utf-8"))
@@ -300,7 +341,7 @@ def crumbs_html(items):
     return '<nav class="breadcrumb" aria-label="Breadcrumb"><ol>%s</ol></nav>' % "".join(li)
 
 
-FLAG = {"en": "\U0001F1FA\U0001F1F8", "vi": "\U0001F1FB\U0001F1F3", "pt": "\U0001F1E7\U0001F1F7", "de": "\U0001F1E9\U0001F1EA", "fr": "\U0001F1EB\U0001F1F7"}
+FLAG = {l: LANGMETA[l][5] for l in ALL}
 
 
 CUR_URL = [""]
@@ -317,9 +358,9 @@ def fallback_url(l):
     return home_url(l)
 
 
-def lang_items(cur, alt, flags=True):
+def lang_items(cur, alt, flags=True, only=None):
     li = []
-    for l in ORDER:
+    for l in (only or ORDER):
         u = alt.get(l) or fallback_url(l)
         cur_attr = ' aria-current="true"' if l == cur else ""
         li.append('<li><a href="%s" hreflang="%s" lang="%s" data-lang="%s"%s>%s%s</a></li>' % (
@@ -328,21 +369,29 @@ def lang_items(cur, alt, flags=True):
 
 
 def lang_switch(cur, alt):
-    """Dropdown (native <details>, works without JS); every entry is a plain link to the matching page."""
-    return ('<details class="langsel"><summary aria-label="%s">\U0001F310 %s</summary><ul>%s</ul></details>'
-            % (esc(S(cur, "lang_switch")), STR[cur]["label"], lang_items(cur, alt)))
+    """Dropdown (native <details>, works without JS): search box + region groups; every entry is a plain link to the matching page."""
+    groups = ""
+    for r in REGIONS:
+        codes = [l for l in ORDER if LANGMETA[l][4] == r]
+        if not codes:
+            continue
+        li = lang_items(cur, alt, True, codes)
+        groups += '<li class="lh" role="presentation">%s</li>%s' % (esc(S(cur, "region_" + r)), li)
+    return ('<details class="langsel"><summary aria-label="%s">\U0001F310 %s</summary><div class="lpanel"><input type="search" class="lsearch" placeholder="%s" aria-label="%s" autocomplete="off"><ul>%s</ul></div></details>'
+            % (esc(S(cur, "lang_switch")), STR[cur]["label"], esc(S(cur, "lang_search_ph")), esc(S(cur, "lang_search_ph")), groups))
 
 
 LANG_JS = ("(function(){var A=%s,S=%s,cur=document.documentElement.lang.split('-')[0];"
            "function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}"
            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)ls('lang',a.getAttribute('data-lang'))});"
+           "document.addEventListener('input',function(e){var i=e.target;if(!i.classList||!i.classList.contains('lsearch'))return;var q=i.value.trim().toLowerCase(),ul=i.parentNode.querySelector('ul');ul.querySelectorAll('li:not(.lh)').forEach(function(li){var a=li.firstChild;li.hidden=!!q&&(a.textContent+' '+a.getAttribute('hreflang')+' '+a.getAttribute('data-lang')).toLowerCase().indexOf(q)<0});ul.querySelectorAll('.lh').forEach(function(h){var n=h.nextElementSibling,v=false;while(n&&!n.classList.contains('lh')){if(!n.hidden)v=true;n=n.nextElementSibling}h.hidden=!v})});"
            "if(cur!=='en')return;var ua=navigator.userAgent||'';"
            "if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless|google|yahoo|duckduck|baidu|yandex/i.test(ua))return;"
            "var L=navigator.languages&&navigator.languages.length?navigator.languages:(navigator.language?[navigator.language]:[]);"
            "if(!L.length||ls('lang'))return;"
            "try{if(document.referrer&&new URL(document.referrer).host===location.host)return}catch(e){}"
-           "var t=null;for(var i=0;i<L.length;i++){var p=String(L[i]).toLowerCase().split('-')[0];if(S.indexOf(p)>-1){t=p;break}}"
-           "if(!t){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'',Z={'Asia/Ho_Chi_Minh':'vi','Asia/Saigon':'vi','America/Sao_Paulo':'pt','Europe/Lisbon':'pt','Europe/Berlin':'de','Europe/Vienna':'de','Europe/Zurich':'de','Europe/Paris':'fr'};t=Z[z]||null;if(S.indexOf(t)<0)t=null}catch(e){}}"
+           "var t=null;for(var i=0;i<L.length;i++){var p=String(L[i]).toLowerCase().split('-')[0];if(p==='in')p='id';if(S.indexOf(p)>-1){t=p;break}}"
+           "if(!t){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'',Z={'Asia/Ho_Chi_Minh':'vi','Asia/Saigon':'vi','America/Sao_Paulo':'pt','Europe/Lisbon':'pt','Europe/Berlin':'de','Europe/Vienna':'de','Europe/Zurich':'de','Europe/Paris':'fr','Europe/Madrid':'es','America/Mexico_City':'es','America/Bogota':'es','America/Argentina/Buenos_Aires':'es','Asia/Jakarta':'id','Asia/Kolkata':'hi','Asia/Calcutta':'hi','Asia/Tokyo':'ja','Asia/Seoul':'ko','Europe/Moscow':'ru','Europe/Istanbul':'tr','Europe/Rome':'it','Asia/Riyadh':'ar','Africa/Cairo':'ar','Asia/Dubai':'ar','Asia/Bangkok':'th'};t=Z[z]||null;if(S.indexOf(t)<0)t=null}catch(e){}}"
            "if(t&&t!=='en'&&A[t])location.replace(A[t])})();")
 
 
@@ -365,7 +414,7 @@ def header(lang, alt, active=""):
 
 
 FOOT_ALT = {}
-ADMIN_LABEL = {"en": "Admin", "vi": "Quản trị", "pt": "Administração", "de": "Verwaltung", "fr": "Administration"}
+ADMIN_LABEL = {"en": "Admin", "vi": "Quản trị", "pt": "Administração", "de": "Verwaltung", "fr": "Administration", "es": "Administración", "id": "Admin", "hi": "एडमिन", "ja": "管理", "ko": "관리자", "ru": "Админ", "tr": "Yönetim", "it": "Amministrazione", "ar": "الإدارة", "th": "ผู้ดูแล"}
 LEGAL_IDS = ["privacy", "terms", "cookies", "affiliate", "ai", "disclaimer", "dmca", "imprint", "accessibility"]
 PH = {
     "en": {"operator": "[Operator name: to be completed]", "country": "[Country or region: to be completed]", "governing_law": "[Governing law and courts: to be completed]",
@@ -392,13 +441,13 @@ def cfg_lang(key, lang):
 
 def fill_placeholders(text, lang, page_id=""):
     for k in ("operator", "country", "governing_law"):
-        text = text.replace("{{%s}}" % k, cfg_lang(k, lang) or PH[lang][k])
+        text = text.replace("{{%s}}" % k, cfg_lang(k, lang) or PH.get(lang, PH["en"])[k])
     mail = CFG.get("contact_email", "")
     if mail:
         local, _, dom = mail.partition("@")
         contact = "%s@%s" % (ALIAS.get(page_id, local), dom)
     else:
-        contact = PH[lang]["contact"]
+        contact = PH.get(lang, PH["en"])["contact"]
     return text.replace("{{contact}}", contact)
 
 
@@ -411,7 +460,7 @@ FORM_T = {
 
 
 def contact_form(lang, page_id):
-    t = FORM_T[lang]
+    t = STR[lang].get("form") or FORM_T.get(lang) or FORM_T["en"]
     mail = CFG.get("contact_email", "")
     if not mail:
         return "", ""
@@ -501,12 +550,12 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
         ("card", "summary_large_image"), ("title", ft), ("description", desc), ("image", (BASE + "/img/twitter-card.png") if not img else imgu)])
     feedl = ('<link rel="alternate" type="application/rss+xml" title="%s" href="%s%s/feed.xml">' % (esc(SITE), BASE, PREFIX[lang])) if feed and lang in FULL else ""
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
-    doc = ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    doc = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s%s%s%s'
            '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s</body></html>'
-           % (s["html_lang"], esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
+           % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
               esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), scripts))
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
@@ -517,8 +566,24 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
 SVGF = "system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
 
 
+def _cjk(c):
+    return ord(c) >= 0x2E80
+
+
 def wrap(text, n, maxlines=None):
     out, cur = [], ""
+    if len(text.split()) == 1 and any(_cjk(c) for c in text):   # no spaces (ja/zh/th): wrap by character width
+        wd = 0.0
+        for c in text:
+            w = 1.8 if _cjk(c) else 1.0
+            if wd + w > n and cur:
+                out.append(cur); cur, wd = "", 0.0
+            cur += c; wd += w
+        if cur:
+            out.append(cur)
+        if maxlines and len(out) > maxlines:
+            out = out[:maxlines]; out[-1] = out[-1][:-1] + "…"
+        return out
     for w in text.split():
         if cur and len(cur) + 1 + len(w) > n:
             out.append(cur); cur = w
@@ -678,10 +743,19 @@ def short_date(d, lang):
     mons = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
             "pt": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
             "de": ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."],
-            "fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]}
+            "fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+            "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+            "it": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+            "id": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+            "tr": ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"],
+            "ru": ["янв.", "февр.", "март", "апр.", "мая", "июня", "июля", "авг.", "сент.", "окт.", "нояб.", "дек."]}
     if lang == "en":
         return "%s %d" % (mons["en"][int(m) - 1], int(dd))
-    if lang == "vi":
+    if lang == "ja":
+        return "%d月%d日" % (int(m), int(dd))
+    if lang == "ko":
+        return "%d월 %d일" % (int(m), int(dd))
+    if lang not in mons:
         return "%d/%d" % (int(dd), int(m))
     return "%d %s" % (int(dd), mons[lang][int(m) - 1]) if lang != "de" else "%d. %s" % (int(dd), mons["de"][int(m) - 1])
 
@@ -706,7 +780,7 @@ def sorted_articles(lang):
 def channel_cards(lang):
     s = STR[lang]
     out = []
-    for l in ORDER:
+    for l in CH_LANGS:
         c = CHANNELS[CH_ID[l]]
         links = ""
         if c["handle"]:
@@ -721,7 +795,7 @@ def channel_cards(lang):
 
 def channel_list_html():
     li = []
-    for l in ORDER:
+    for l in CH_LANGS:
         c = CHANNELS[CH_ID[l]]
         parts = []
         if c["handle"]:
@@ -760,7 +834,7 @@ def tag_label(lang, en_tag):
 
 
 def tag_url(lang, en_tag):
-    return "%s/tags/%s/" % (PREFIX[lang], slugify(tag_label(lang, en_tag)))
+    return "%s/tags/%s/" % (PREFIX[lang], slugify(en_tag))
 
 
 def paper_html(r, n=4):
@@ -788,7 +862,7 @@ def res_card(r, lang, feat=False, h="h3"):
 def hero_chips(lang):
     s = STR[lang]
     out = []
-    for l in ORDER:
+    for l in CH_LANGS:
         c = CHANNELS[CH_ID[l]]
         st = 'style="--c:%s"' % ACCENT[c["id"]]
         if c["handle"]:
@@ -892,6 +966,8 @@ def build_stub(lang):
 
 
 def og_image(lang, slug, title, cat_label, color):
+    if lang in ("ar", "hi", "th"):   # complex-script shaping is not available in PIL: use the default OG image
+        return None
     try:
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:
@@ -958,10 +1034,15 @@ def build_article(lang, a):
     tx = TA[a["id"]]
     color = CAT_COLOR[tx["category"]]
     main = a["body"]
-    m = re.search(r"^## (%s)\s*$" % "|".join(re.escape(h) for h in FAQ_HEADS), main, re.M)
     faqs = []
-    if m:
-        faq_text, main_md, faq_head = main[m.end():], main[:m.start()], m.group(1)
+    heads2 = [mm for mm in re.finditer(r"^## (.+?)\s*$", main, re.M)]
+    faq_m = None
+    for k, mm in enumerate(heads2):          # the FAQ is the last H2 whose block holds >= 3 "### question" lines
+        end = heads2[k + 1].start() if k + 1 < len(heads2) else len(main)
+        if len(re.findall(r"^### ", main[mm.end():end], re.M)) >= 3:
+            faq_m = mm
+    if faq_m:
+        faq_text, main_md, faq_head = main[faq_m.end():], main[:faq_m.start()], faq_m.group(1)
         for qa in re.split(r"^### ", faq_text, flags=re.M)[1:]:
             q, _, ans = qa.partition("\n")
             faqs.append((q.strip(), ans.strip()))
@@ -977,11 +1058,15 @@ def build_article(lang, a):
         elif not fence and ln.startswith("## "):
             h2.append(i)
     take_i, bullets, take_title = None, [], ""
+    cands = []
     for k, i in enumerate(h2):
         end = h2[k + 1] if k + 1 < len(h2) else len(lines)
-        b = [re.sub(r"^(?:[-*]|\d+\.)\s+", "", x) for x in lines[i + 1:end] if re.match(r"^(?:[-*]|\d+\.)\s+", x)]
-        if len(b) >= 3 and (re.search(r"takeaway|ghi nhớ|điểm chính|tóm lại|cần nhớ|chốt|pontos-chave|pontos chave|wichtigste|kernpunkte|à retenir|a retenir|points clés", lines[i], re.I) or take_i is None):
-            take_i, bullets, take_title = i, b, plain(lines[i][3:].strip())
+        bl = [re.sub(r"^(?:[-*]|\d+\.)\s+", "", x) for x in lines[i + 1:end] if re.match(r"^(?:[-*]|\d+\.)\s+", x)]
+        if len(bl) >= 3:
+            cands.append((i, bl, bool(re.search(r"takeaway|ghi nhớ|điểm chính|tóm lại|cần nhớ|chốt|pontos-chave|pontos chave|wichtigste|kernpunkte|à retenir|a retenir|points clés", lines[i], re.I))))
+    if cands:
+        pick = next((c for c in cands if c[2]), cands[-1])   # known heading words first, else the last bullet section (the takeaways come last by convention)
+        take_i, bullets, take_title = pick[0], pick[1], plain(lines[pick[0]][3:].strip())
     figs = {}
     steps = [x.strip() for x in tx["flow"][lang].split(">")]
     gl = [tuple(x.split("=", 1)) for x in tx["glance"][lang].split("|")]
@@ -1199,11 +1284,10 @@ def build_app_pages():
         for fn in ("i18n.js", "engine.js", "app.js"):
             shutil.copy(os.path.join(src, fn), os.path.join(OUT, app["src"], fn))
             ALL_FILES.add("/%s/%s" % (app["src"], fn))
-        extra = os.path.join(ROOT, "static", "vm-i18n-extra.js")
-        has_extra = os.path.exists(extra)
+        extras = sorted(f for f in os.listdir(os.path.join(ROOT, "static")) if f.startswith("vm-i18n") and f.endswith(".js"))
+        has_extra = bool(extras)
         if has_extra:
-            shutil.copy(extra, os.path.join(OUT, app["src"], "i18n-extra.js"))
-            ALL_FILES.add("/%s/i18n-extra.js" % app["src"])
+            write("%s/i18n-extra.js" % app["src"], "\n".join(open(os.path.join(ROOT, "static", f), encoding="utf-8").read() for f in extras))
         for lang in FULL:
             s = STR[lang]
             if "vm_title" not in s:
@@ -1286,7 +1370,7 @@ def build_404():
     tr = {l: {"h": STR[l]["not_found"], "p": STR[l]["not_found_text"], "a": STR[l]["breadcrumb_home"], "b": STR[l]["nav_guides"], "c": STR[l]["nav_search"]} for l in FULL}
     js = ("(function(){var T=%s,p=location.pathname.split('/')[1];if(!T[p]||p==='en')return;var t=T[p],q=document.getElementById('nf');"
           "q.querySelector('h1').textContent=t.h;q.querySelector('p').textContent=t.p;var a=q.querySelectorAll('a');"
-          "a[0].textContent=t.a;a[0].href='/'+p+'/';a[1].textContent=t.b;a[1].href='/'+p+'/guides/';a[2].textContent=t.c;a[2].href='/'+p+'/search/';document.documentElement.lang=p})();" % json.dumps(tr, ensure_ascii=False))
+          "a[0].textContent=t.a;a[0].href='/'+p+'/';a[1].textContent=t.b;a[1].href='/'+p+'/guides/';a[2].textContent=t.c;a[2].href='/'+p+'/search/';document.documentElement.lang=p;if(p==='ar')document.documentElement.dir='rtl'})();" % json.dumps(tr, ensure_ascii=False))
     body = ('<div id="nf"><h1>%s</h1><p>%s</p><p><a class="btn primary" href="/">%s</a> <a class="btn" href="/guides/">%s</a> <a class="btn" href="/search/">%s</a></p></div>'
             % (esc(s["not_found"]), esc(s["not_found_text"]), esc(s["breadcrumb_home"]), esc(s["nav_guides"]), esc(s["nav_search"])))
     render("en", "/404.html", s["not_found"], s["not_found_text"], body, noindex=True, scripts="<script>%s</script>" % js)

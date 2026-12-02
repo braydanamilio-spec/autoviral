@@ -1,0 +1,12 @@
+Object.assign(window.STR,{es:{title:"Creador de vídeos explicativos de IA gratis",lead:"Convierte un tema en un vídeo explicativo vertical corto. Todo funciona en tu navegador: gratis, sin registro y tu texto nunca sale de tu dispositivo.",
+ step1:"1. Tema",topic:"Tema",topicPh:"p. ej.: ¿Qué es un token en IA?",step2:"2. Aspecto",theme:"Estilo",format:"Formato",f916:"Vertical 9:16 (Shorts/Reels)",f169:"Horizontal 16:9",
+ step3:"3. Guion",scriptHelp:"Una escena por línea. Título opcional antes de la barra vertical: Título | texto hablado. Empieza una línea con # para un número grande (p. ej.: # 90% | de las tareas se automatizan).",
+ draft:"Crear un borrador por mí",draftNote:"Ayudante de esquemas sin conexión (no llama a ninguna IA). Edítalo con libertad.",ai:"Escribir el guion con IA",aiOff:"El ayudante de escritura con IA aún no está activado.",
+ step4:"4. Vista previa y exportación",play:"Reproducir vista previa",stop:"Detener",voice:"Locución en la vista previa (voz de tu dispositivo)",music:"Añadir música suave a la exportación",
+ export:"Exportar vídeo",exporting:"Grabando… mantén esta pestaña abierta",done:"¡Listo! Tu vídeo está preparado.",download:"Descargar",share:"Compartir",
+ expNote:"La exportación graba en tiempo real (dura lo mismo que el vídeo). Los navegadores no pueden grabar sus voces, así que el archivo lleva subtítulos y música opcional; añade tu propia voz con cualquier editor o app del móvil.",
+ unsupported:"Tu navegador no puede grabar vídeo. Usa una versión reciente de Chrome, Edge, Firefox o Safari.",
+ scenes:"escenas",secs:"s",wm:"Hecho con AI Step Guide · aistepguide.com",
+ ctaTitle:"¿Quieres más IA, paso a paso?",ctaSub:"Sigue a AI Step Guide",ctaBtn:"Me gusta · Comparte · Suscríbete",
+ sample:"Probar un ejemplo",privacy:"Se procesa en local, en tu navegador. Sin subidas ni cuenta. Los vídeos llevan una pequeña marca de agua de AI Step Guide.",
+ honest:"Gratis para siempre: sin servidores, sin créditos y sin más límites que los de tu propio dispositivo."}});

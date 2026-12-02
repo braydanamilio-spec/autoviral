@@ -1,0 +1,156 @@
+{
+ "related": [
+  "system-prompts",
+  "safety",
+  "mcp"
+ ],
+ "see_also": [
+  "claude-md-generator",
+  "prompt-builder"
+ ],
+ "data": [
+  "crawlers"
+ ],
+ "lang": {
+  "en": {
+   "name": "llms.txt & AI Crawler robots.txt Generator",
+   "card": "Generate llms.txt and robots.txt rules for GPTBot, ClaudeBot, Google-Extended and more.",
+   "title": "llms.txt and AI Crawler robots.txt Generator",
+   "h1": "llms.txt and AI crawler robots.txt generator",
+   "desc": "Free generator for llms.txt and robots.txt rules that allow or block AI crawlers such as GPTBot, ClaudeBot and Google-Extended. Runs in your browser.",
+   "intro": "Decide what AI systems may do with your website. Build an llms.txt file that points language models to your best pages, and generate robots.txt rules that allow or block named AI crawlers, with each crawler's purpose and official documentation linked.",
+   "how": [
+    "Fill in your site name, a one-line summary and your key pages (one per line as Title | URL | description; start a line with ## for a section heading).",
+    "Copy or download llms.txt and publish it at the root of your site (for example example.com/llms.txt).",
+    "In the robots.txt table pick Allow or Block for each crawler, or use a preset such as 'block training crawlers only'.",
+    "Add the generated rules to your existing robots.txt and test it with the crawler operator's tools."
+   ],
+   "method": "llms.txt follows the proposal at llmstxt.org: an H1 with the site name, an optional blockquote summary, and H2 sections containing Markdown link lists in the form - [Title](URL): notes. The crawler list comes from each operator's own documentation (linked per row, verified on the date shown) and labels each token as training, search, user-triggered or dataset. robots.txt is a voluntary convention: reputable crawlers honour it, but it is not access control, and at least one operator documents that its user-triggered fetcher generally ignores it. llms.txt is a proposal, not a standard that every AI system reads, and we do not claim it improves search rankings.",
+   "faq": [
+    [
+     "What is llms.txt?",
+     "A Markdown file at the root of a website that gives language models a short, curated map of the site, proposed at llmstxt.org."
+    ],
+    [
+     "Does blocking GPTBot remove me from ChatGPT search?",
+     "OpenAI documents separate tokens: GPTBot for training, OAI-SearchBot for search and ChatGPT-User for user-triggered visits. Blocking one does not block the others; see OpenAI's bots page linked in the table."
+    ],
+    [
+     "What does Google-Extended do?",
+     "It is a robots.txt control token that tells Google whether your content may be used for Gemini model training and grounding. It does not change inclusion in Google Search."
+    ],
+    [
+     "Is robots.txt enough to protect private content?",
+     "No. It is advisory. Protect private content with authentication."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Trình tạo llms.txt & robots.txt cho crawler AI",
+   "card": "Tạo llms.txt và quy tắc robots.txt cho GPTBot, ClaudeBot, Google-Extended và các crawler khác.",
+   "title": "Trình tạo llms.txt và robots.txt cho crawler AI",
+   "h1": "Trình tạo llms.txt và robots.txt cho crawler AI",
+   "desc": "Công cụ miễn phí tạo llms.txt và robots.txt cho phép hoặc chặn crawler AI như GPTBot, ClaudeBot, Google-Extended. Chạy trong trình duyệt.",
+   "intro": "Quyết định hệ thống AI được làm gì với website của bạn. Tạo tệp llms.txt trỏ mô hình ngôn ngữ tới các trang tốt nhất, và sinh quy tắc robots.txt cho phép hoặc chặn từng crawler AI, kèm mục đích và tài liệu chính thức của mỗi crawler.",
+   "how": [
+    "Điền tên site, tóm tắt một dòng và các trang chính (mỗi dòng một trang theo dạng Tiêu đề | URL | mô tả; dòng bắt đầu bằng ## là tiêu đề mục).",
+    "Sao chép hoặc tải llms.txt và đặt ở thư mục gốc site (ví dụ example.com/llms.txt).",
+    "Trong bảng robots.txt chọn Cho phép hoặc Chặn cho từng crawler, hoặc dùng mẫu như 'chỉ chặn crawler huấn luyện'.",
+    "Thêm quy tắc vào robots.txt hiện có và kiểm tra bằng công cụ của nhà vận hành crawler."
+   ],
+   "method": "llms.txt theo đề xuất tại llmstxt.org: tiêu đề H1 là tên site, đoạn trích dẫn tóm tắt tùy chọn, và các mục H2 chứa danh sách liên kết Markdown dạng - [Tiêu đề](URL): ghi chú. Danh sách crawler lấy từ tài liệu của chính nhà vận hành (liên kết ở mỗi dòng, xác minh vào ngày hiển thị) và gắn nhãn mỗi token là huấn luyện, tìm kiếm, kích hoạt bởi người dùng hoặc bộ dữ liệu. robots.txt là quy ước tự nguyện: crawler uy tín tuân thủ nhưng đây không phải kiểm soát truy cập, và ít nhất một nhà vận hành ghi rõ trình tải theo yêu cầu người dùng của họ thường bỏ qua nó. llms.txt là một đề xuất, không phải chuẩn mà mọi hệ thống AI đều đọc, và chúng tôi không khẳng định nó cải thiện thứ hạng tìm kiếm.",
+   "faq": [
+    [
+     "llms.txt là gì?",
+     "Tệp Markdown ở thư mục gốc website, cho mô hình ngôn ngữ một bản đồ ngắn, được chọn lọc của site, được đề xuất tại llmstxt.org."
+    ],
+    [
+     "Chặn GPTBot có làm tôi biến mất khỏi tìm kiếm ChatGPT không?",
+     "OpenAI ghi tài liệu các token riêng: GPTBot cho huấn luyện, OAI-SearchBot cho tìm kiếm và ChatGPT-User cho lượt truy cập do người dùng kích hoạt. Chặn một token không chặn các token khác; xem trang bot của OpenAI được liên kết trong bảng."
+    ],
+    [
+     "Google-Extended làm gì?",
+     "Đó là token điều khiển trong robots.txt cho Google biết nội dung của bạn có được dùng để huấn luyện và grounding cho Gemini hay không. Nó không đổi việc có mặt trong Google Search."
+    ],
+    [
+     "robots.txt có đủ bảo vệ nội dung riêng tư không?",
+     "Không. Nó chỉ mang tính khuyến nghị. Hãy bảo vệ nội dung riêng tư bằng xác thực."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "l_name": "Site or project name",
+   "l_sum": "One-line summary",
+   "l_sum_ph": "What the site is and who it is for",
+   "l_links": "Key pages (Title | URL | description). Lines starting with ## are section headings",
+   "l_links_ph": "## Docs\nGetting started | https://example.com/start | Install and first steps",
+   "ex_site": "Example site",
+   "copy_llms": "Copy llms.txt",
+   "llms_note": "llms.txt is a proposal (llmstxt.org), not a standard every AI system reads. Publish it at /llms.txt.",
+   "for_ai": "for AI crawlers",
+   "rp_train": "Block training crawlers only",
+   "rp_all": "Block all listed AI bots",
+   "rp_none": "Reset",
+   "c_bot": "Crawler token",
+   "c_org": "Operator",
+   "c_purpose": "Purpose",
+   "c_rule": "Rule",
+   "sitemap": "Sitemap URL (optional)",
+   "copy_robots": "Copy robots.txt rules",
+   "robots_note": "Add these lines to your existing robots.txt. robots.txt is voluntary: it is not access control and not every bot honours it. Verify each operator's current documentation.",
+   "pu_training": "Training",
+   "pu_search": "Search",
+   "pu_user": "User-triggered",
+   "pu_dataset": "Dataset",
+   "source": "source",
+   "r_skip": "No rule",
+   "r_allow": "Allow",
+   "r_block": "Block",
+   "rob_head": "AI crawler rules (generated by aistepguide.com)",
+   "rob_empty": "# Choose Allow or Block for at least one crawler.",
+   "llms_empty": "# Enter a site name to generate llms.txt",
+   "default_sec": "Pages",
+   "ex_name": "Example Docs",
+   "ex_sum": "Guides and API reference for the Example product, written for developers.",
+   "ex_links": "## Docs\nGetting started | https://example.com/start | Install and first steps\nAPI reference | https://example.com/api | All endpoints\n## Optional\nChangelog | https://example.com/changelog | Release history"
+  },
+  "vi": {
+   "l_name": "Tên site hoặc dự án",
+   "l_sum": "Tóm tắt một dòng",
+   "l_sum_ph": "Site là gì và dành cho ai",
+   "l_links": "Các trang chính (Tiêu đề | URL | mô tả). Dòng bắt đầu bằng ## là tiêu đề mục",
+   "l_links_ph": "## Tài liệu\nBắt đầu | https://example.com/start | Cài đặt và bước đầu",
+   "ex_site": "Site ví dụ",
+   "copy_llms": "Chép llms.txt",
+   "llms_note": "llms.txt là một đề xuất (llmstxt.org), không phải chuẩn mà mọi hệ thống AI đều đọc. Đặt tại /llms.txt.",
+   "for_ai": "cho crawler AI",
+   "rp_train": "Chỉ chặn crawler huấn luyện",
+   "rp_all": "Chặn mọi bot AI trong danh sách",
+   "rp_none": "Đặt lại",
+   "c_bot": "Token crawler",
+   "c_org": "Đơn vị vận hành",
+   "c_purpose": "Mục đích",
+   "c_rule": "Quy tắc",
+   "sitemap": "URL sitemap (tùy chọn)",
+   "copy_robots": "Chép quy tắc robots.txt",
+   "robots_note": "Thêm các dòng này vào robots.txt hiện có. robots.txt là tự nguyện: không phải kiểm soát truy cập và không phải bot nào cũng tuân theo. Hãy kiểm tra tài liệu hiện hành của từng nhà vận hành.",
+   "pu_training": "Huấn luyện",
+   "pu_search": "Tìm kiếm",
+   "pu_user": "Do người dùng kích hoạt",
+   "pu_dataset": "Bộ dữ liệu",
+   "source": "nguồn",
+   "r_skip": "Không đặt quy tắc",
+   "r_allow": "Cho phép",
+   "r_block": "Chặn",
+   "rob_head": "Quy tắc crawler AI (tạo bởi aistepguide.com)",
+   "rob_empty": "# Hãy chọn Cho phép hoặc Chặn cho ít nhất một crawler.",
+   "llms_empty": "# Nhập tên site để tạo llms.txt",
+   "default_sec": "Trang",
+   "ex_name": "Example Docs",
+   "ex_sum": "Hướng dẫn và tài liệu API của sản phẩm Example, viết cho lập trình viên.",
+   "ex_links": "## Tài liệu\nBắt đầu | https://example.com/start | Cài đặt và bước đầu\nTham chiếu API | https://example.com/api | Mọi endpoint\n## Tùy chọn\nNhật ký thay đổi | https://example.com/changelog | Lịch sử phát hành"
+  }
+ }
+}

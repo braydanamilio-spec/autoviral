@@ -1,0 +1,12 @@
+Object.assign(window.STR,{id:{title:"Pembuat video penjelasan AI gratis",lead:"Ubah sebuah topik menjadi video penjelasan vertikal singkat. Semuanya berjalan di browser: gratis, tanpa daftar, teksmu tidak pernah keluar dari perangkatmu.",
+ step1:"1. Topik",topic:"Topik",topicPh:"mis. Apa itu token dalam AI?",step2:"2. Tampilan",theme:"Gaya",format:"Format",f916:"Vertikal 9:16 (Shorts/Reels)",f169:"Lebar 16:9",
+ step3:"3. Naskah",scriptHelp:"Satu adegan per baris. Judul opsional sebelum tanda |: Judul | teks yang diucapkan. Awali baris dengan # untuk angka besar (mis. # 90% | tugas diotomatiskan).",
+ draft:"Buatkan draf naskah",draftNote:"Pembantu kerangka offline (tanpa panggilan AI). Silakan edit sesukamu.",ai:"Tulis naskah dengan AI",aiOff:"Fitur penulisan naskah dengan AI belum diaktifkan.",
+ step4:"4. Pratinjau & ekspor",play:"Putar pratinjau",stop:"Berhenti",voice:"Suara narasi saat pratinjau (suara bawaan perangkatmu)",music:"Tambahkan musik latar lembut ke hasil ekspor",
+ export:"Ekspor video",exporting:"Merekam… biarkan tab ini tetap terbuka",done:"Selesai! Videomu sudah siap.",download:"Unduh",share:"Bagikan",
+ expNote:"Ekspor merekam secara real time (selama durasi videonya). Suara bawaan browser tidak bisa direkam, jadi file berisi teks dan musik opsional; tambahkan suaramu sendiri lewat aplikasi edit di ponsel atau komputer.",
+ unsupported:"Browsermu tidak bisa merekam video. Gunakan Chrome, Edge, Firefox, atau Safari versi terbaru.",
+ scenes:"adegan",secs:"dtk",wm:"Dibuat dengan AI Step Guide · aistepguide.com",
+ ctaTitle:"Mau belajar AI selangkah demi selangkah?",ctaSub:"Ikuti AI Step Guide",ctaBtn:"Suka · Bagikan · Subscribe",
+ sample:"Coba contoh",privacy:"Diproses secara lokal di browsermu. Tanpa unggahan, tanpa akun. Video memuat watermark kecil AI Step Guide.",
+ honest:"Gratis selamanya untukmu: tanpa server, tanpa kredit, tanpa batas selain perangkatmu sendiri."}});

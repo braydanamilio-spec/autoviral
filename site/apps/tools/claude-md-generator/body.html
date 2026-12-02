@@ -1,0 +1,25 @@
+<section class="card tool">
+ <h2 class="sr">{{h1}}</h2>
+ <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-pr="web">{{pr_web}}</button><button class="chip" type="button" data-pr="py">{{pr_py}}</button><button class="chip" type="button" data-pr="clear">{{clear}}</button></div>
+ <div class="grid g2">
+  <div>
+   <label for="name">{{f_name}}</label><input id="name" maxlength="120">
+   <label for="desc">{{f_desc}}</label><textarea id="desc" style="min-height:80px" placeholder="{{ph_desc}}"></textarea>
+   <label for="stack">{{f_stack}}</label><input id="stack" maxlength="300" placeholder="{{ph_stack}}">
+   <label for="arch">{{f_arch}}</label><textarea id="arch" style="min-height:90px" placeholder="{{ph_arch}}"></textarea>
+  </div>
+  <div>
+   <label for="cmds">{{f_cmds}}</label><textarea id="cmds" style="min-height:110px" placeholder="{{ph_cmds}}"></textarea>
+   <label for="style">{{f_style}}</label><textarea id="style" style="min-height:90px" placeholder="{{ph_style}}"></textarea>
+   <label for="dont">{{f_dont}}</label><textarea id="dont" style="min-height:90px" placeholder="{{ph_dont}}"></textarea>
+  </div>
+ </div>
+ <div class="lbl">{{f_git}}</div>
+ <div class="row"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="g1" checked> {{g1}}</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="g2" checked> {{g2}}</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="g3"> {{g3}}</label></div>
+ <div class="grid g2"><div><label for="tgt">{{f_tgt}}</label><select id="tgt"><option value="CLAUDE.md">CLAUDE.md (Claude Code)</option><option value="AGENTS.md">AGENTS.md (agents.md)</option></select></div></div>
+ <h3 id="fname">CLAUDE.md</h3>
+ <pre class="out" id="res" aria-live="polite"></pre>
+ <p class="small" id="stat"></p>
+ <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_file}}</button><button class="btn" type="button" id="dl">{{download_file}}</button><button class="btn" type="button" data-share>{{share}}</button></div>
+ <p class="note">{{keep_short}}</p>
+</section>

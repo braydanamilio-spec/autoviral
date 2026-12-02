@@ -41,3 +41,7 @@ Output per video: `<slug>.<lang>.mp4` (H.264 veryfast CRF23, AAC), `.srt` (uploa
 
 ## Request for render.py (not done, file not mine)
 Optional: make `render.get_audio()` call `tts.synth(sc["say"], S["lang"], S.get("tts","elevenlabs"), "out/audio-long")` so Shorts can also use the free voice / budget guard (`"tts":"edge"` in Short JSON), and read `W/H` from env if Shorts ever need 16:9. Also uploader: `yt_upload.py` needs a `--thumb` and `--srt` option for long videos.
+
+
+## Request from render/ (graphics+voice): shared tempo
+`render/render.py` now reads `render/voice.json` (tempo per format: 9:16 = 1.22, 16:9 = 1.15, per-language override) and applies ffmpeg `atempo` to the cached eleven_v3 audio at render time (`voice_tempo(lang, fmt)` + get_audio). Please use the same helper/config in render_long.py / tts.py: keep the original mp3 in the cache, apply `-af atempo=<voice_tempo(lang,"16:9")>` only when making the track, and time scenes/subtitles from the tempo'd duration. Cache stamping: `NNN.txt` = sha1(tag + say)[:12]; if it differs the mp3 is regenerated (old one renamed `.stale.mp3`).

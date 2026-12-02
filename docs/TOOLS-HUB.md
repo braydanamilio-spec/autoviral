@@ -1,0 +1,130 @@
+# TOOLS-HUB: free client-side AI tools for aistepguide.com (2026-12-02)
+
+Owner of this doc and of `site/apps/`: session `free-tools`. `site/tools/` (video maker) belongs to `video-tool`; `site/build.py` belongs to `website`.
+Rules kept: 100% free, client-side only (no server, no billing, no analytics, no data collection), original code, every price/limit cites an official URL + verified date, accessible, each page ~6 KB gzip HTML (+ ~4 KB shared CSS/JS, cached), EN + VI now, pt/de/fr hooks ready.
+
+## 1. Research and ranking
+
+### What the evidence shows (and what it does not)
+Method: public web searches on 2026-12-02 (Product Hunt, Hacker News, dev.to, vendor tool pages) plus the competitor notes in `docs/COMPETITORS.md`. **Limit: I had no access to search-volume data (Google Trends, Ahrefs, Search Console are not available here), so "demand" below is inferred from how many independent free tools exist and are being launched, not from measured volumes. Re-rank with real Search Console data after the site is indexed.**
+
+| Evidence found | What it tells us |
+|---|---|
+| Many free token counters / LLM cost calculators: Aiven, Inventive HQ, Trevor Fox, LLMKit, itoolverse, several dev.to launch posts ("token counter that works offline", "updated … every major 2026 model with real prices"), a Product Hunt "Context Budget Planner" | Strong, proven demand; also crowded. Differentiators we can win on: cited official prices + verified date, caching math, Vietnamese UI, honest "estimate" labelling (competitors admit counts are estimates for Claude/Gemini). |
+| Many llms.txt generators on Product Hunt (llms-txt.io, Ahrefs, Geekflare, Fibr, Cited By AI, WordPress plugins) | Topical, "AI SEO" crowd; mostly URL-crawlers. A form-based generator + AI-crawler robots.txt in one page is cheap and fits publishers. |
+| AI-crawler robots.txt generators (Fibr, XML Schemata, dirjournal, llmpulse) | Same audience; we add per-bot purpose and official source links. |
+| Show HN "Codebase-md" creates CLAUDE.md / .cursorrules / AGENTS.md from a repo | Developers using AI coding tools want these files; a no-upload form generator is complementary. |
+| Competitor channels in `docs/COMPETITORS.md` push model comparisons, "which AI to choose", free-tool workflows | Comparison/picker content matches current audience interest. |
+
+### Scoring (traffic potential 1-5, effort 1-5 where 5 = easy, fit with our audience 1-5)
+| # | Tool | Traffic | Effort | Fit | Total | Status |
+|---|---|---|---|---|---|---|
+| 1 | AI token counter + API cost calculator | 5 | 4 | 5 | 14 | **built** |
+| 2 | AI model price comparison / picker | 5 | 4 | 5 | 14 | **built** |
+| 3 | Prompt caching savings calculator | 4 | 4 | 5 | 13 | **built** |
+| 4 | Context window checker ("will it fit?") | 4 | 5 | 5 | 14 | **built** |
+| 5 | Prompt builder (role/task/format), EN+VI | 4 | 5 | 5 | 14 | **built** |
+| 6 | CLAUDE.md / AGENTS.md generator | 3 | 5 | 4 | 12 | **built** |
+| 7 | llms.txt + AI-crawler robots.txt generator | 4 | 4 | 3 | 11 | **built** |
+| 8 | Prompt-injection checklist + prompt linter | 3 | 4 | 4 | 11 | **built** |
+| 9 | MCP server config helper | 3 | 3 | 4 | 10 | next (needs verified client config formats per app) |
+| 10 | Agent cost/latency estimator (loops x tokens) | 3 | 4 | 3 | 10 | next (extend token counter with an agent preset) |
+| 11 | JSON schema / structured-output checker | 3 | 3 | 3 | 9 | later (many incumbents) |
+| 12 | Free-tier tracker for AI tools | 4 | 2 | 4 | 10 | later: goes stale fast; needs the news pipeline to keep sources fresh (see `docs/FREE-TIER.md`) |
+| 13 | AI usage-limit/quota planner | 3 | 1 | 3 | 7 | skip: consumer plan limits are not published as stable numbers |
+| 14 | "AI explained" interactive demos (tokenizer visual, temperature slider) | 3 | 2 | 5 | 10 | later: best as video/Shorts companion |
+
+Build order used: 1, 4, 3, 2 (all share the price data file), then 5, 6, 7, 8. Next: 9, 10 (+ add agent preset to #1), then 14.
+
+## 2. The tools (URLs; EN at `/apps/...`, VI at `/vi/apps/...`; same slugs in both languages)
+
+| Tool | URL slug | Related guides |
+|---|---|---|
+| Index | `/apps/` | n/a |
+| AI Token Counter & Cost Calculator | `/apps/ai-token-counter/` | tokens, context, caching |
+| Context Window Checker | `/apps/context-window-checker/` | context, tokens, rag |
+| Prompt Caching Savings Calculator | `/apps/prompt-caching-calculator/` | caching, tokens, system-prompts |
+| AI Model Price Comparison & Picker | `/apps/ai-model-price-compare/` | compare, tokens, context |
+| Prompt Builder | `/apps/prompt-builder/` | prompts, system-prompts, hallucination |
+| CLAUDE.md & AGENTS.md Generator | `/apps/claude-md-generator/` | claude-code, system-prompts, agents |
+| llms.txt & AI Crawler robots.txt Generator | `/apps/llms-txt-robots-generator/` | system-prompts, safety, mcp |
+| Prompt Injection Checklist & Linter | `/apps/prompt-injection-checklist/` | safety, system-prompts, agents |
+
+Every page has: H1, intro, the tool (one primary action), How to use, "How it works and its limits", FAQ (+ FAQPage JSON-LD), SoftwareApplication + BreadcrumbList JSON-LD, related guides (resolved from `site/content/<lang>/articles/*.md` ids), "more free tools", privacy note, share link (state in the URL `#hash`, never sent to a server), copy and download buttons, example presets, hreflang EN<->VI, 44px touch targets, labelled inputs, `aria-live` results, keyboard reachable, `prefers-reduced-motion`.
+
+### Honesty rules built in
+- **Token counts are estimates.** No Claude or Gemini tokenizer can run locally as public code, so `AppKit.estimate()` (`static/apps.js`) is a documented rule of thumb (4 letters/token for English-like words, 3 digits/token, 1 per CJK char, 2.5 chars/token for accented words such as Vietnamese, 1-2 per symbol/emoji). The UI says "estimate", shows a deliberately wide *assumed* range (not measured error) and lets users type an exact count from the provider's API. If we later vendor an MIT/Apache tokenizer (for example tiktoken-compatible o200k) we can label OpenAI counts "exact"; not done now (needs license + size check).
+- **Prices come from `data/models.json`** (USD per 1M tokens, standard tier, text): per provider `price_src`, `limits_src`, `cache_src`, `verified`; the page shows "Prices last verified: <date>" and links the sources. Long-context tiers (`long`) and scheduled changes (`sched`, for example Gemini 3.8 Flash doubling on 2027-01-01) are applied automatically by date.
+- Prices were read from the providers' official pages on 2026-12-02 (Anthropic pricing + models + prompt-caching docs, OpenAI pricing + model pages, Google AI Studio pricing + model pages). None of those pages showed a "last updated" date, so `verified` is the date *we* read them. Mythos models (limited access), image/audio/embedding models and Gemini 4 Argon (same price as Carbon) are not listed; batch and fast-mode prices are not modelled.
+- Crawler list (`data/crawlers.json`): tokens and purposes copied from OpenAI, Anthropic, Google, Perplexity, Apple, Meta and Common Crawl documentation (URL per row). robots.txt is described as advisory.
+
+## 3. Files (all under `site/apps/`)
+```
+build_apps.py          generator (stdlib). build(out_dir, base, header_fn, footer_fn, ap, head_extra) -> list of built URLs
+check_data.py          validates data/*.json; warns if a provider was verified > 14 days ago (exit 1 on errors)
+data/models.json       prices/limits (source + verified per provider)
+data/crawlers.json     AI crawler tokens + purpose + source
+i18n/{en,vi}.json      shared UI strings (add pt.json/de.json/fr.json, then add the code to LANGS in build_apps.py)
+static/apps.css|js     shared UI kit (dark neon tokens from site/static/style.css) and helpers (state in hash, copy, download, estimate, price tiers)
+tools/<slug>/          body.html (markup with {{keys}}), tool.js, meta.json (per-language name/title/desc/intro/how/method/FAQ + UI strings + related guide ids)
+dist/                  preview build (gitignored): python3 site/apps/build_apps.py --out site/apps/dist
+```
+Data is inlined into each page (no fetch, no CORS, works offline once loaded). `python3 site/apps/build_apps.py --inline --out <dir>` inlines CSS+JS too (used for file:// screenshots).
+
+## 4. Data refresh procedure
+Prices drift. Rule: re-verify at least every 14 days and always when a provider announces a model or price change.
+1. `python3 site/apps/check_data.py` prints WARN for stale providers and scheduled prices that are now in effect.
+2. Open the three official pages (links in `data/models.json -> providers`), copy changed numbers into `data/models.json`, set `providers.<id>.verified` and top-level `updated` to today. Add new models (fields: `id`, `p`, `n`, `in`, `out`, `cr`, optional `cw`/`cw1` (Anthropic cache writes), `min` (min cacheable tokens), `stor` (Gemini storage $/1M-token-hour), `ctx`, `max`, `long`, `sched`, `dep`). Never invent a number: if a page does not state it, leave the field out.
+3. `python3 site/apps/check_data.py && python3 site/build.py` then the site SEO audit, deploy.
+Automation (no secrets, free): a weekly GitHub Action (`.github/workflows/apps-data.yml`, owned by whoever owns workflows) that runs `check_data.py` and opens/updates an issue when it prints WARN, so the news pipeline or a human refreshes the JSON:
+```yaml
+name: apps-data-freshness
+on: { schedule: [{ cron: "0 6 * * 1" }], workflow_dispatch: {} }
+permissions: { contents: read, issues: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 autoviral/site/apps/check_data.py --max-age 14 | tee out.txt || true
+      - run: |
+          if grep -q '^WARN\|^ERROR' out.txt; then
+            gh issue create --title "AI tools data needs refresh" --body "$(cat out.txt)" || true
+          fi
+        env: { GH_TOKEN: "${{ github.token }}" }
+```
+The news pipeline (`docs/NEWS-PIPELINE.md`) already watches provider announcements: have it append "price/model change" items to that issue instead of editing JSON automatically (scraping prices unattended risks publishing wrong numbers).
+
+## 5. Integration request for the `website` session (site/build.py)
+1. **Build call.** In `build.py`, after the normal build:
+   ```python
+   sys.path.insert(0, str(HERE / "apps")); import build_apps
+   built = build_apps.build(out_dir=str(PUBLIC), base=BASE_URL,
+       header_fn=lambda lang, ui: header(lang, ALT_FOR_APPS, active="tools"),   # real site header/footer
+       footer_fn=lambda lang, ui: footer(lang),
+       head_extra='<link rel="stylesheet" href="/assets/%s">' % CSS_HASHED_NAME)  # optional: site CSS for the header/footer
+   ```
+   Output lands in `public/apps/**` and `public/vi/apps/**` (plus `public/apps/assets/apps.css|js`, `public/apps/sitemap-apps.xml`). `apps.css` is self-contained (same tokens), so the default header/footer also works if you skip the hooks.
+2. **Nav / Tools index.** `/tools/` today = token estimator (+ video maker). Add "Free AI tools" cards linking `/apps/` and each tool (title + one-line from `meta.json -> lang.<l>.name/card`), and put a "Free AI tools" link in the header and footer "Explore" column in both languages. The `/apps/` index page already lists the cards if you prefer linking only to it.
+3. **Sitemap.** Append the `<url>` entries from `public/apps/sitemap-apps.xml` into `sitemap.xml` (they already carry EN<->VI hreflang), then delete the fragment. `lastmod` = `data/models.json -> updated` for price pages.
+4. **hreflang slugs.** Slugs are identical in EN and VI (`/apps/<slug>/` <-> `/vi/apps/<slug>/`); localized slugs are optional later. For pt/de/fr: add `i18n/<l>.json` + `meta.json -> lang.<l>` + `ui.<l>` and append the code to `LANGS`; until then those languages should link the EN tools (labelled "(EN)").
+5. **Search index.** Add one entry per tool to `/search-index.json` (title, URL, description, group = Tools).
+6. **SEO audit.** Treat `/apps/**` as tool pages: titles <= 60 and descriptions <= 155 already hold (checked); they are not articles, so exempt them from the 1200-word / 3-figure rules.
+7. **Hosting headers.** `apps.css`/`apps.js` are not content-hashed: give `/apps/assets/**` a short cache (for example 1 day) or hash the filenames in your build; HTML as for other pages. Everything stays on Firebase Spark: no functions, no external requests.
+8. **Privacy / AI-content pages.** Add one sentence to the Privacy policy (EN+VI): "Our tools under /apps/ run entirely in your browser. What you type is not sent to us. Share links keep settings in the URL fragment (after #), which browsers do not send to servers." (Each tool page already shows this note.)
+9. **Related guides.** Each tool links 3 guides; please add a reciprocal "Try the tool" link from `what-are-tokens`, `context-window-explained`, `prompt-caching-explained`, `chatgpt-vs-claude-vs-gemini`, `write-better-prompts`, `claude-code-beginner-guide`, `system-prompts-explained`, `using-ai-safely` (and VI equivalents).
+
+## 6. Promotion ideas (free)
+- **YouTube/Shorts hook per tool**: "Will your PDF fit in Claude? 10-second check" (context checker), "I cached a 20K-token prompt and paid 73% less" (caching calculator; numbers from the tool itself), "ChatGPT vs Claude vs Gemini: what 1M tokens costs today" (price compare). Pin the tool URL in the first line of the description of every video, in all 5 languages.
+- **Facebook Reels / Page posts**: screen-record the tool with a preset; link in the first comment.
+- **Communities where self-promotion is allowed** (check each rule first): r/ClaudeAI, r/LocalLLaMA, r/ChatGPT weekly "tools" threads, Show HN (client-side, no tracking, open data file is the angle), Product Hunt launch of the bundle, dev.to post "I built free token/cost tools; here is how the estimator works" (explain the heuristic honestly), Vietnamese groups (AI/dev communities on Facebook, Voz, Viblo).
+- **Earned links**: each tool has a stable "Prices last verified" page; ask AI newsletters/blogs that quote prices to cite it. Offer the CSV download of the price table.
+- **Cross-linking**: guides link to tools, tools link to guides, article end-cards "Try the calculator".
+- **Freshness as a feature**: post a short "price changes this week" note each time `models.json` changes (news pipeline item) with link to the comparison.
+- Do not buy traffic or backlinks. Add analytics only after the privacy policy is updated (Search Console is enough to start; use it to re-rank section 1).
+
+## 7. Known limits / follow-ups
+- Pages were tested by loading the built pages in the in-app browser (desktop + 375 px mobile, no console errors, no horizontal scroll) and by checking the calculators' arithmetic by hand (for example caching example: 200 calls, 20K prefix, Sonnet 5.5 -> $9.00 without vs $2.40 with 90% hit rate). Share-link (`#hash`) restore could not be exercised in the preview (it renders pages as data: URLs); the code path is guarded with try/catch and should be smoke-tested on the deployed site. VI pages build with no missing strings but were not opened visually.
+- Headless Chrome/local servers are blocked in the sandbox, so no automated screenshot pipeline exists yet.
+- No OpenAI/Gemini caching modelling beyond the listed read prices and Gemini storage fee; the tool says so.
+- Vietnamese copy was written by Claude: have a native speaker skim it before promoting.

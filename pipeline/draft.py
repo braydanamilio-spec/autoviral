@@ -302,7 +302,7 @@ def selftest():
     st = ST.load_story(story["id"], base)
     assert all(a["state"] == "blocked" for a in st["artifacts"].values())
     g = C.load(os.path.join(ST.dir_for(story["id"], base), "gates.vi.json"))
-    assert [m for c in g["checks"].values() for m in c["msgs"] if not c["ok"]] == ["fixture/test draft: never publishable"], g
+    assert [m for c in g["checks"].values() for m in c["msgs"] if not c["ok"] and c["level"] == "error"] == ["fixture/test draft: never publishable"], g
     # inbox provider: writes prompt, stays pending
     ib = InboxProvider(os.path.join(base, "inbox"))
     try: ib.complete("s", "p", "master", "k1"); raise SystemExit("should be pending")

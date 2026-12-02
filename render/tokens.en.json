@@ -6,9 +6,9 @@
  "title": "Why does AI forget the start of your chat? (Tokens)",
  "steps": [
   "WHAT IS A TOKEN",
-  "CONTEXT WINDOW",
+  "THE AI'S DESK",
   "THE LIMIT",
-  "HOW TO SAVE"
+  "EASY FIXES"
  ],
  "style": {
   "theme": "neon",
@@ -18,36 +18,36 @@
   {
    "v": "vis",
    "step": 0,
-   "say": "Your AI forgot the start of your chat?",
-   "sub": "Your AI *forgot* the start of your chat?",
+   "say": "Ever told your AI something, and it forgot?",
+   "sub": "Ever told your AI something, and it *forgot*?",
    "visual": {
     "kind": "laptop",
     "lines": [
      "$ claude",
      "> What was my first question?",
-     "AI: I can't see that one...",
-     "! context window full"
+     "AI: Hmm... I don't see one.",
+     "! it can't remember"
     ],
     "status": "error",
     "progress": 100
    },
-   "caption": "AI FORGETS?",
+   "caption": "IT FORGOT?",
    "tone": "red",
    "headline": [
     "Your AI forgot",
-    "the start of the chat?"
+    "what you said?"
    ],
    "tag": "[concerned]"
   },
   {
    "v": "vis",
    "step": 0,
-   "say": "Stop! The secret has a name: tokens.",
-   "sub": "Stop! The secret has a *name*: *tokens*.",
+   "say": "Wait. It's not your fault. Here's why.",
+   "sub": "Wait. It's *not your fault*. Here's why.",
    "visual": {
     "kind": "shock",
-    "word": "STOP!",
-    "sub": "the secret is called TOKENS",
+    "word": "WAIT!",
+    "sub": "it's all about tokens",
     "color": "red"
    },
    "tag": "[firm]"
@@ -55,14 +55,14 @@
   {
    "v": "vis",
    "step": 0,
-   "say": "You gave it rules. Later, it ignored them.",
-   "sub": "You gave it *rules*. Later, it *ignored* them.",
+   "say": "You give it a rule. Later, it ignores it.",
+   "sub": "You give it a *rule*. Later, it *ignores* it.",
    "visual": {
     "kind": "chat",
     "msgs": [
      {
       "who": "user",
-      "text": "Rule: always answer in 3 bullets."
+      "text": "Always answer in 3 bullets."
      },
      {
       "who": "ai",
@@ -70,22 +70,22 @@
      },
      {
       "who": "user",
-      "text": "(40 messages later) Explain tokens."
+      "text": "(much later) Explain tokens."
      },
      {
       "who": "ai",
-      "text": "Tokens are a long concept that includes many things..."
+      "text": "Tokens are a long idea that includes many things..."
      }
     ]
    },
-   "caption": "RULES IGNORED",
+   "caption": "SOUNDS FAMILIAR?",
    "tone": "red"
   },
   {
    "v": "vis",
    "step": 1,
-   "say": "AI does not read words. It reads small pieces.",
-   "sub": "AI does not read *words*. It reads small *pieces*.",
+   "say": "Here's the thing. AI doesn't read words like you.",
+   "sub": "AI doesn't read *words* like you.",
    "visual": {
     "kind": "tokenize",
     "pieces": [
@@ -96,134 +96,129 @@
      "intel",
      "ligence"
     ],
-    "text": "I love artificial intelligence"
+    "text": "I love artificial intelligence",
+    "count": false
    },
-   "caption": "WORDS → PIECES"
+   "caption": "WORDS → LITTLE PIECES"
   },
   {
    "v": "vis",
    "step": 1,
-   "say": "Each piece becomes a number the computer can store.",
-   "sub": "Each piece becomes a *number* the computer can store.",
+   "say": "It chops every sentence into tiny bricks, like LEGO.",
+   "sub": "It chops every sentence into *tiny bricks*, like LEGO.",
+   "visual": {
+    "kind": "chips",
+    "words": [
+     "Ar",
+     "ti",
+     "fi",
+     "cial"
+    ],
+    "label": "4 BRICKS"
+   },
+   "caption": "LIKE LEGO BRICKS"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Each brick is called a token.",
+   "sub": "Each brick is called a *token*.",
+   "visual": {
+    "kind": "shock",
+    "value": "TOKEN",
+    "label": "one little brick",
+    "color": "cyan"
+   },
+   "caption": "1 BRICK = 1 TOKEN"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "And each token gets its own secret number.",
+   "sub": "And each token gets its own *secret number*.",
    "visual": {
     "kind": "bits",
     "token": "arti",
     "id": 5699,
     "bits": "0001011001000011",
-    "label": "16 bits = 2 bytes"
+    "label": "the computer only sees numbers"
    },
-   "caption": "TOKEN = NUMBER",
+   "caption": "PIECE → NUMBER",
    "tone": "cyan"
   },
   {
    "v": "vis",
    "step": 1,
-   "say": "In English, one token is about four characters.",
-   "sub": "In English, one token is about *four characters*.",
+   "say": "One token is only about four letters.",
+   "sub": "One token is only about *four letters*.",
    "visual": {
     "kind": "equation",
     "terms": [
      {
       "t": "1 token",
-      "s": "one piece"
+      "s": "one brick"
      },
      "≈",
      {
-      "t": "4 chars",
-      "s": "about"
+      "t": "4 letters",
+      "s": "a small chunk"
      }
     ]
    },
-   "caption": "1 TOKEN ≈ 4 CHARACTERS"
+   "caption": "THE ONE NUMBER: 4"
   },
   {
    "v": "vis",
    "step": 1,
-   "say": "A tweet is seventy tokens. A page, five hundred.",
-   "sub": "A tweet is *70* tokens. A page, *500*.",
+   "say": "A short message is tiny. A long file is heavy.",
+   "sub": "A short message is *tiny*. A long file is *heavy*.",
    "visual": {
     "kind": "bars",
-    "unit": " tok",
-    "log": true,
     "items": [
      {
-      "label": "Hi",
-      "value": 1
+      "label": "Hi!",
+      "value": 1,
+      "text": "tiny"
      },
      {
-      "label": "A tweet",
-      "value": 70
+      "label": "A text message",
+      "value": 20,
+      "text": "small"
      },
      {
-      "label": "A page",
-      "value": 500
+      "label": "A long email",
+      "value": 400,
+      "text": "big"
      },
      {
-      "label": "A book",
-      "value": 120000
+      "label": "A whole book",
+      "value": 120000,
+      "text": "huge"
      }
-    ]
+    ],
+    "log": true
    },
-   "caption": "TEXT SIZE IN TOKENS"
+   "caption": "SHORT = LIGHT, LONG = HEAVY"
   },
   {
    "v": "vis",
    "step": 1,
-   "say": "So a hundred tokens is roughly seventy-five words.",
-   "sub": "So *100 tokens* is roughly *75 words*.",
-   "visual": {
-    "kind": "equation",
-    "terms": [
-     {
-      "t": "100 tokens",
-      "c": "cyan"
-     },
-     "≈",
-     {
-      "t": "75 words"
-     }
-    ]
-   },
-   "caption": "100 TOKENS ≈ 75 WORDS"
-  },
-  {
-   "v": "vis",
-   "step": 1,
-   "say": "Developers can see these counts in the usage report.",
-   "sub": "Developers can *see* these counts in the usage report.",
-   "visual": {
-    "kind": "editor",
-    "file": "usage.py",
-    "hl": 3,
-    "lines": [
-     "msg = client.messages.create(...)",
-     "print(msg.usage.input_tokens)",
-     "# 124",
-     "print(msg.usage.output_tokens)",
-     "# 311"
-    ]
-   },
-   "caption": "YOU CAN COUNT THEM"
-  },
-  {
-   "v": "vis",
-   "step": 1,
-   "say": "Your message becomes tokens. The model reads them all.",
-   "sub": "Your message becomes *tokens*. The model reads them *all*.",
+   "say": "You type. It makes bricks. Then it answers.",
+   "sub": "You type. It makes *bricks*. Then it *answers*.",
    "visual": {
     "kind": "flowicons",
     "nodes": [
      {
       "icon": "user",
-      "label": "Your message"
+      "label": "You type"
      },
      {
       "icon": "tokens",
-      "label": "Tokens"
+      "label": "Bricks"
      },
      {
       "icon": "brain",
-      "label": "Model"
+      "label": "AI thinks"
      },
      {
       "icon": "file",
@@ -231,13 +226,13 @@
      }
     ]
    },
-   "caption": "MESSAGE → TOKENS → ANSWER"
+   "caption": "YOU → BRICKS → ANSWER"
   },
   {
    "v": "vis",
    "step": 1,
-   "say": "Then it predicts the next token, again and again.",
-   "sub": "Then it predicts the *next token*, again and again.",
+   "say": "Then it just guesses the next brick. Again and again.",
+   "sub": "Then it just *guesses the next brick*. Again and again.",
    "visual": {
     "kind": "network",
     "layers": [
@@ -246,28 +241,28 @@
      5,
      2
     ],
-    "in": "TOKENS IN",
-    "out": "NEXT TOKEN"
+    "in": "BRICKS IN",
+    "out": "NEXT BRICK"
    },
-   "caption": "NEXT-TOKEN PREDICTION"
+   "caption": "IT GUESSES THE NEXT ONE"
   },
   {
    "v": "vis",
    "step": 2,
-   "say": "Now imagine a desk where the AI keeps your whole chat.",
-   "sub": "Now imagine a *desk* where the AI keeps your whole chat.",
+   "say": "Now picture a desk. That's the AI's memory.",
+   "sub": "Now picture a *desk*. That's the AI's *memory*.",
    "visual": {
     "kind": "ctxgrid",
-    "label": "CONTEXT WINDOW",
+    "label": "THE DESK",
     "cells": 60,
     "segments": [
      {
-      "label": "Rules",
+      "label": "Your rules",
       "count": 5,
       "color": "cyan"
      },
      {
-      "label": "Chat",
+      "label": "Chat so far",
       "count": 14,
       "color": "yellow"
      }
@@ -278,84 +273,31 @@
   {
    "v": "vis",
    "step": 2,
-   "say": "Some models have a desk of two hundred thousand tokens.",
-   "sub": "Some models have a desk of *200,000 tokens*.",
+   "say": "Some desks are huge. Think: a whole book.",
+   "sub": "Some desks are huge. Think: *a whole book*.",
    "visual": {
     "kind": "shock",
-    "value": "200,000",
-    "label": "tokens on the desk",
+    "value": "A BOOK",
+    "label": "fits on a big desk",
     "color": "cyan"
    },
-   "caption": "BIG, BUT NOT INFINITE"
+   "caption": "BIG... BUT NOT ENDLESS"
   },
   {
    "v": "vis",
    "step": 2,
-   "say": "That is about one hundred fifty thousand words.",
-   "sub": "That is about *150,000 words*.",
-   "visual": {
-    "kind": "statgrid",
-    "items": [
-     {
-      "value": "200K",
-      "label": "tokens"
-     },
-     {
-      "value": "150K",
-      "label": "words"
-     },
-     {
-      "value": "500",
-      "label": "book pages"
-     }
-    ]
-   },
-   "caption": "≈ A SHORT BOOK"
-  },
-  {
-   "v": "vis",
-   "step": 2,
-   "say": "The desk holds rules, chat history, and your new message.",
-   "sub": "The desk holds *rules*, *chat history*, and your *new message*.",
-   "visual": {
-    "kind": "ctxgrid",
-    "label": "CONTEXT WINDOW",
-    "cells": 60,
-    "segments": [
-     {
-      "label": "Rules",
-      "count": 8,
-      "color": "cyan"
-     },
-     {
-      "label": "Chat history",
-      "count": 30,
-      "color": "yellow"
-     },
-     {
-      "label": "Your message",
-      "count": 6,
-      "color": "green"
-     }
-    ]
-   },
-   "caption": "WHAT FILLS THE DESK"
-  },
-  {
-   "v": "vis",
-   "step": 2,
-   "say": "Long chats, big files, long answers: the desk fills fast.",
-   "sub": "Long chats, big files, long answers: the desk fills *fast*.",
+   "say": "Chats, files, long answers: they all sit there.",
+   "sub": "Chats, files, long answers: *they all sit there*.",
    "visual": {
     "kind": "iconrow",
     "items": [
      {
-      "icon": "doc",
-      "label": "Pasted files"
+      "icon": "chat",
+      "label": "Your chats"
      },
      {
-      "icon": "chat",
-      "label": "Long chats"
+      "icon": "doc",
+      "label": "Files you paste"
      },
      {
       "icon": "bolt",
@@ -363,90 +305,90 @@
      }
     ]
    },
-   "caption": "WHAT EATS TOKENS"
+   "caption": "WHAT SITS ON THE DESK"
   },
   {
    "v": "vis",
    "step": 2,
-   "say": "A long chat fills the desk step by step.",
-   "sub": "A long chat fills the desk *step by step*.",
+   "say": "A long chat grows bit by bit.",
+   "sub": "A long chat grows *bit by bit*.",
    "visual": {
     "kind": "timeline",
     "items": [
      {
-      "t": "Msg 1",
-      "label": "Rules + hello: 3K"
+      "t": "Morning",
+      "label": "Rules and hello"
      },
      {
-      "t": "Msg 20",
-      "label": "Files pasted: 60K"
+      "t": "Noon",
+      "label": "Files pasted in"
      },
      {
-      "t": "Msg 60",
-      "label": "Desk full: 200K"
+      "t": "Night",
+      "label": "Desk almost full"
      }
     ]
    },
-   "caption": "CHAT GROWS → DESK FILLS"
+   "caption": "THE DESK GETS CROWDED"
   },
   {
    "v": "vis",
    "step": 2,
-   "say": "Every message you send fills the desk a little more.",
-   "sub": "Every message you send fills the desk a *little more*.",
+   "say": "Every new message takes a little more room.",
+   "sub": "Every new message takes *a little more room*.",
    "visual": {
     "kind": "membar",
-    "label": "CONTEXT WINDOW",
-    "total": 200000,
-    "unit": " tok",
+    "label": "THE DESK",
+    "total": 100,
+    "unit": "%",
     "segments": [
      {
       "label": "Rules",
-      "value": 12000,
+      "value": 10,
       "color": "cyan"
      },
      {
-      "label": "History",
-      "value": 100000,
+      "label": "Old chat",
+      "value": 42,
       "color": "yellow"
      },
      {
-      "label": "You",
-      "value": 12000,
+      "label": "New stuff",
+      "value": 10,
       "color": "green"
      }
     ]
    },
-   "caption": "62% FULL"
+   "caption": "FILLING UP..."
   },
   {
    "v": "vis",
    "step": 3,
-   "say": "But the desk has a limit. When it is full, trouble.",
-   "sub": "But the desk has a *limit*. When it is full, *trouble*.",
+   "say": "Then one day, the desk is full.",
+   "sub": "Then one day, the desk is *full*.",
    "visual": {
     "kind": "gauge",
     "pct": 100,
-    "label": "DESK FULL",
+    "label": "NO MORE ROOM",
     "color": "red"
    },
-   "caption": "100% = LIMIT",
+   "caption": "DESK FULL",
    "tone": "red"
   },
   {
    "v": "vis",
    "step": 3,
-   "say": "The oldest messages fall off the desk first.",
-   "sub": "The *oldest* messages fall off the desk *first*.",
+   "say": "So the oldest stuff falls off the edge.",
+   "sub": "So the *oldest stuff* falls off the edge.",
    "visual": {
     "kind": "ctxgrid",
-    "label": "CONTEXT WINDOW",
+    "label": "THE DESK",
     "cells": 60,
     "drop": 14,
-    "drop_label": "FORGOTTEN",
+    "drop_label": "GONE",
     "segments": [
      {
-      "label": "Old messages",
+      "label": "Oldest",
       "count": 20,
       "color": "yellow"
      },
@@ -457,20 +399,20 @@
      }
     ]
    },
-   "caption": "OLDEST GOES FIRST",
+   "caption": "OLDEST FALLS OFF",
    "tone": "red"
   },
   {
    "v": "vis",
    "step": 3,
-   "say": "So the AI truly cannot see your first messages.",
-   "sub": "So the AI *truly cannot see* your first messages.",
+   "say": "And the AI can't see it anymore.",
+   "sub": "And the AI *can't see it* anymore.",
    "visual": {
     "kind": "laptop",
     "lines": [
-     "> What was my first question?",
-     "AI: Sorry, I can't see it.",
-     "! 14 oldest messages dropped"
+     "> What did I say first?",
+     "AI: Sorry, I can't see that.",
+     "! the oldest messages fell off"
     ],
     "status": "error"
    },
@@ -480,97 +422,68 @@
   {
    "v": "vis",
    "step": 3,
-   "say": "It is not lazy. The old text simply does not fit.",
-   "sub": "It is not lazy. The old text *simply does not fit*.",
+   "say": "It's not lazy. It just ran out of room.",
+   "sub": "It's not lazy. It *ran out of room*.",
    "visual": {
     "kind": "mythfact",
     "myth": "The AI got lazy",
-    "fact": "Old messages no longer fit"
+    "fact": "The desk ran out of room"
    },
    "caption": "MYTH VS FACT"
   },
   {
    "v": "vis",
    "step": 3,
-   "say": "Different models have different desk sizes.",
-   "sub": "Different models have different *desk sizes*.",
-   "visual": {
-    "kind": "table",
-    "title": "EXAMPLE DESKS",
-    "cols": [
-     "Model",
-     "Desk (tokens)"
-    ],
-    "rows": [
-     [
-      "Small",
-      "8,000"
-     ],
-     [
-      "Medium",
-      "200,000"
-     ],
-     [
-      "Large",
-      "1,000,000"
-     ]
-    ]
-   },
-   "caption": "EXAMPLE SIZES"
-  },
-  {
-   "v": "vis",
-   "step": 3,
-   "say": "So how do you keep the AI from forgetting?",
-   "sub": "So *how* do you keep the AI from forgetting?",
+   "say": "So how do we fix it?",
+   "sub": "So *how* do we fix it?",
    "visual": {
     "kind": "hookq",
-    "text": "So how do you keep the AI from forgetting?"
+    "text": "So how do we fix it?"
    },
-   "caption": "HOW TO FIX IT?"
+   "caption": "HOW DO WE FIX IT?"
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "Tip one: open a new chat for each task.",
-   "sub": "*Tip one*: open a *new chat* for each task.",
+   "say": "Trick one: start a fresh chat for each job.",
+   "sub": "*Trick one*: start a *fresh chat* for each job.",
    "visual": {
     "kind": "tipcard",
     "n": 1,
-    "title": "New chat per task",
-    "text": "Start fresh so old messages do not crowd the desk.",
+    "title": "One chat, one job",
+    "text": "Fresh chat, empty desk. Easy.",
     "color": "yellow"
    }
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "A fresh chat starts with an empty desk.",
-   "sub": "A fresh chat starts with an *empty desk*.",
+   "say": "New chat, clear desk.",
+   "sub": "New chat, *clear desk*.",
    "visual": {
     "kind": "beforeafter",
     "before": {
      "label": "BEFORE",
-     "text": "One huge chat: 180K tokens, slow and costly"
+     "text": "One giant chat. Crowded desk."
     },
     "after": {
      "label": "AFTER",
-     "text": "New chat: 5K tokens, fast and sharp"
+     "text": "New chat. Clear desk."
     }
    },
-   "caption": "180K → 5K TOKENS"
+   "caption": "CROWDED → CLEAR"
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "Tip two: ask for a short summary first.",
-   "sub": "*Tip two*: ask for a short *summary* first.",
+   "say": "Trick two: ask for a quick summary first.",
+   "sub": "*Trick two*: ask for a quick *summary* first.",
    "visual": {
     "kind": "chat",
     "msgs": [
      {
       "who": "user",
-      "text": "Summarize our chat in 5 bullets."
+      "text": "Sum up our chat in 5 bullets."
      },
      {
       "who": "ai",
@@ -578,40 +491,17 @@
      },
      {
       "who": "user",
-      "text": "Great. Continue in a new chat."
+      "text": "Great. Starting a new chat."
      }
     ]
    },
-   "caption": "TIP 2: SUMMARIZE"
+   "caption": "TRICK 2: SUMMARIZE"
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "Forty thousand tokens shrink to about two thousand.",
-   "sub": "*40,000* tokens shrink to about *2,000*.",
-   "visual": {
-    "kind": "bars",
-    "unit": " tok",
-    "items": [
-     {
-      "label": "Full chat (example)",
-      "value": 40000,
-      "color": "red"
-     },
-     {
-      "label": "Summary (example)",
-      "value": 2000,
-      "color": "green"
-     }
-    ]
-   },
-   "caption": "40,000 → 2,000"
-  },
-  {
-   "v": "vis",
-   "step": 4,
-   "say": "Paste that summary into a fresh chat. Desk cleared.",
-   "sub": "Paste that summary into a *fresh chat*. Desk cleared.",
+   "say": "Paste the summary into a new chat. Desk cleared.",
+   "sub": "Paste the summary into a *new chat*. Desk cleared.",
    "visual": {
     "kind": "flow",
     "title": "THE SUMMARY TRICK",
@@ -627,8 +517,8 @@
   {
    "v": "vis",
    "step": 4,
-   "say": "Tip three: write short, clear prompts.",
-   "sub": "*Tip three*: write *short, clear* prompts.",
+   "say": "Trick three: keep your questions short and clear.",
+   "sub": "*Trick three*: keep your questions *short and clear*.",
    "visual": {
     "kind": "editor",
     "file": "prompt.txt",
@@ -638,44 +528,44 @@
      "\"Could you maybe look at my code and",
      "tell me what you think in general?\"",
      "# short and clear",
-     "\"Find the bug in login.py. Fix only.\""
+     "\"Find the bug in login.py.\""
     ]
    },
-   "caption": "TIP 3: SHORT PROMPTS"
+   "caption": "TRICK 3: SHORT & CLEAR"
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "Same goal, fewer tokens, better answers.",
-   "sub": "Same goal, *fewer tokens*, *better answers*.",
+   "say": "Short and clear beats long and vague.",
+   "sub": "Short and clear *beats* long and vague.",
    "visual": {
     "kind": "versus",
     "a": {
-     "title": "Long prompt",
+     "title": "Long and vague",
      "color": "red",
      "items": [
-      "Wastes tokens",
-      "Vague answers",
+      "Wastes room",
+      "Muddy answers",
       "Slower"
      ]
     },
     "b": {
-     "title": "Short prompt",
+     "title": "Short and clear",
      "color": "green",
      "items": [
-      "Saves tokens",
-      "Precise answers",
+      "Saves room",
+      "Sharp answers",
       "Faster"
      ]
     }
    },
-   "caption": "FEWER TOKENS WINS"
+   "caption": "SHORT & CLEAR WINS"
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "Fewer tokens means cheaper, faster, sharper answers.",
-   "sub": "Fewer tokens means *cheaper*, *faster*, *sharper* answers.",
+   "say": "You save money, and you get better answers.",
+   "sub": "You save *money*, and you get *better answers*.",
    "visual": {
     "kind": "iconrow",
     "items": [
@@ -685,74 +575,49 @@
      },
      {
       "icon": "bolt",
-      "label": "Answers faster"
+      "label": "Faster answers"
      },
      {
-      "icon": "brain",
-      "label": "Remembers more"
+      "icon": "shield",
+      "label": "Fewer mix-ups"
      }
     ]
    },
-   "caption": "WHY IT MATTERS"
+   "caption": "WHY IT'S WORTH IT"
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "Recap: tokens, a limited desk, oldest first, you decide.",
-   "sub": "*Recap*: tokens, a limited desk, oldest first, *you decide*.",
+   "say": "Quick recap: bricks, a desk, a full desk, a fresh start.",
+   "sub": "Quick *recap*: bricks, a desk, a full desk, a *fresh start*.",
    "visual": {
     "kind": "steps",
     "title": "RECAP",
     "items": [
-     "Text becomes tokens",
-     "The desk has a limit",
-     "The oldest goes first",
-     "You control the desk"
+     "AI reads tiny bricks",
+     "Memory is a desk",
+     "A full desk forgets",
+     "Start fresh = fixed"
     ]
    }
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "Next episode: pay up to ninety percent less.",
-   "sub": "*Next episode*: pay up to *90%* less.",
+   "say": "Next time: how to pay way less for the same chat.",
+   "sub": "*Next time*: how to *pay way less* for the same chat.",
    "visual": {
-    "kind": "cache",
-    "unit": "$",
-    "saved": "-90%",
-    "saved_label": "EXAMPLE SAVING",
-    "rows": [
-     {
-      "label": "First request (example)",
-      "hit": false,
-      "cost": "0.30"
-     },
-     {
-      "label": "Same prompt again",
-      "hit": true,
-      "cost": "0.03"
-     }
-    ]
+    "kind": "hookq",
+    "text": "How do you pay less for the same chat?"
    },
-   "caption": "NEXT: PROMPT CACHING",
+   "caption": "NEXT: PAY LESS",
    "tag": "[excited]"
   },
   {
    "v": "vis",
    "step": 4,
-   "say": "Guess the trick: two words, starts with C.",
-   "sub": "Guess the trick: *two words*, starts with *C*.",
-   "visual": {
-    "kind": "hookq",
-    "text": "Which two-word trick makes repeated text cheaper?"
-   },
-   "caption": "GUESS THE TRICK!"
-  },
-  {
-   "v": "vis",
-   "step": 4,
-   "say": "Comment your guess, and follow so you don't miss it.",
-   "sub": "*Comment* your guess, and *follow* so you don't miss it.",
+   "say": "Guess the trick? Comment it, and follow along.",
+   "sub": "Guess the trick? *Comment* it, and *follow* along.",
    "visual": {
     "kind": "cta",
     "title": "SEE YOU NEXT TIME",

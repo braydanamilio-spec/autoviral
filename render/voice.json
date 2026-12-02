@@ -1,0 +1,7 @@
+{
+  "voice": "Adam (ElevenLabs premade pNInz6obpgDQGcFmaJgB, set through EL_VOICE_* in .env)",
+  "model": "eleven_v3",
+  "tempo": {"9:16": 1.22, "16:9": 1.15},
+  "lang_override": {},
+  "_help": "tempo = ffmpeg atempo applied AFTER generation (free, no characters). Cached eleven_v3 mp3 files stay untouched; change numbers here to retime without re-voicing. Example override: {\"de\": 1.15, \"fr\": 1.15}. Per-format default 9:16=Shorts, 16:9=longform."
+}
