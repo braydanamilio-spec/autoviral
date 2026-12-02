@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="Helvetica, Arial, sans-serif">
+<title>Annotated first Claude Code session</title>
+<desc>Six moves of a first session: start, ask, init, plan, review the diff, clear.</desc>
+<rect width="760" height="430" rx="16" fill="#0f172a"/>
+<text x="40" y="56" font-size="24" font-weight="700" fill="#f8fafc">Your first session in six moves</text>
+<rect x="40" y="88" width="260" height="42" rx="8" fill="#020617" stroke="#334155"/>
+<text x="56" y="115" font-size="16" font-family="Menlo, Consolas, monospace" fill="#a7f3d0">$ claude</text>
+<line x1="300" y1="109" x2="326" y2="109" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="340" cy="109" r="14" fill="#38bdf8"/><text x="340" y="115" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">1</text>
+<text x="368" y="115" font-size="16" fill="#e2e8f0">Start in your Git project folder</text>
+<rect x="40" y="144" width="260" height="42" rx="8" fill="#020617" stroke="#334155"/>
+<text x="56" y="171" font-size="16" font-family="Menlo, Consolas, monospace" fill="#a7f3d0">> what does this do?</text>
+<line x1="300" y1="165" x2="326" y2="165" stroke="#34d399" stroke-width="2"/>
+<circle cx="340" cy="165" r="14" fill="#34d399"/><text x="340" y="171" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">2</text>
+<text x="368" y="171" font-size="16" fill="#e2e8f0">Read-only question first</text>
+<rect x="40" y="200" width="260" height="42" rx="8" fill="#020617" stroke="#334155"/>
+<text x="56" y="227" font-size="16" font-family="Menlo, Consolas, monospace" fill="#a7f3d0">> /init</text>
+<line x1="300" y1="221" x2="326" y2="221" stroke="#fbbf24" stroke-width="2"/>
+<circle cx="340" cy="221" r="14" fill="#fbbf24"/><text x="340" y="227" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">3</text>
+<text x="368" y="227" font-size="16" fill="#e2e8f0">Create CLAUDE.md, then edit it</text>
+<rect x="40" y="256" width="260" height="42" rx="8" fill="#020617" stroke="#334155"/>
+<text x="56" y="283" font-size="16" font-family="Menlo, Consolas, monospace" fill="#a7f3d0">> /plan fix the bug</text>
+<line x1="300" y1="277" x2="326" y2="277" stroke="#f472b6" stroke-width="2"/>
+<circle cx="340" cy="277" r="14" fill="#f472b6"/><text x="340" y="283" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">4</text>
+<text x="368" y="283" font-size="16" fill="#e2e8f0">Plan before any edit</text>
+<rect x="40" y="312" width="260" height="42" rx="8" fill="#020617" stroke="#334155"/>
+<text x="56" y="339" font-size="16" font-family="Menlo, Consolas, monospace" fill="#a7f3d0">> /diff</text>
+<line x1="300" y1="333" x2="326" y2="333" stroke="#a78bfa" stroke-width="2"/>
+<circle cx="340" cy="333" r="14" fill="#a78bfa"/><text x="340" y="339" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">5</text>
+<text x="368" y="339" font-size="16" fill="#e2e8f0">Read every change, run tests</text>
+<rect x="40" y="368" width="260" height="42" rx="8" fill="#020617" stroke="#334155"/>
+<text x="56" y="395" font-size="16" font-family="Menlo, Consolas, monospace" fill="#a7f3d0">> /clear</text>
+<line x1="300" y1="389" x2="326" y2="389" stroke="#fb923c" stroke-width="2"/>
+<circle cx="340" cy="389" r="14" fill="#fb923c"/><text x="340" y="395" font-size="16" font-weight="700" text-anchor="middle" fill="#0f172a">6</text>
+<text x="368" y="395" font-size="16" fill="#e2e8f0">New task, empty context</text>
+</svg>

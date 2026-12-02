@@ -485,7 +485,11 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(/\\.(js|webmanifest|json)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>{const f=fetch(r).then(x=>put(r,x)).catch(()=>m);return m||f}));return}
  if(/^\\/(img|assets)\\//.test(u.pathname)||/\\.(png|svg|ico)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>put(r,x))))}});
 """
-PWA_JS = ("if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});"
+THEME_JS = ("(function(){var d=document.documentElement;function ap(t){d.setAttribute('data-theme',t);d.style.colorScheme=t;d.style.background=t==='light'?'#f6f8fc':'#0a0e1a';"
+            "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#f6f8fc':'#0a0e1a');var b=document.querySelector('.themebtn');if(b)b.setAttribute('aria-pressed',t==='light'?'true':'false')}"
+            "ap(d.getAttribute('data-theme')==='light'?'light':'dark');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.themebtn');if(!b)return;"
+            "var t=d.getAttribute('data-theme')==='light'?'dark':'light';ap(t);try{localStorage.setItem('theme',t)}catch(x){}})})();")
+PWA_JS = (THEME_JS + "if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});"
           "var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.querySelector('.install');if(b)b.hidden=false});"
           "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.install');if(b&&dp){dp.prompt();dp=null;b.hidden=true}});"
           "document.addEventListener('keydown',function(e){var t=document.activeElement,n=t&&t.tagName;if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(n)||(t&&t.isContentEditable))return;var q=document.getElementById('q');if(q){e.preventDefault();q.focus();return}var a=document.querySelector('nav.main a[href$=\"/search/\"]');if(a){e.preventDefault();location.href=a.href}});")
@@ -533,6 +537,14 @@ def S(lang, key):
     return STR[lang].get(key) or STR["en"][key]
 
 
+THEME_SVG = ('<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+             '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+
+
+def theme_btn(lang):
+    return '<button class="themebtn" type="button" aria-label="%s" aria-pressed="false" title="%s">%s</button>' % (esc(STR[lang]["theme_toggle"]), esc(STR[lang]["theme_toggle"]), THEME_SVG)
+
+
 def header(lang, alt, active=""):
     s = STR[lang]
     nav = ""
@@ -543,7 +555,7 @@ def header(lang, alt, active=""):
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
     return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img class="lg-d" src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"><img class="lg-l" src="/img/logo-horizontal-light.svg" width="106" height="30" alt="" aria-hidden="true"></a>%s%s</div></header>'
-            % (home_url(lang), nav, lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
+            % (home_url(lang), nav, theme_btn(lang) + lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
 
 
 FOOT_ALT = {}
@@ -689,7 +701,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     doc = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI Step Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s%s%s%s'
-           '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark light"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
+           '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
            % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',

@@ -61,3 +61,4 @@ for(var l in add)Object.assign(window.STR[l]=window.STR[l]||{},add[l]);})();
 Object.assign(window.STR.en,{app:'AutoViral Studio',f_long:'Long',f_short:'Short',log_approve:'Approve & schedule',log_move:'Stage changed',log_reject:'Rejected',log_resched:'Rescheduled',log_seed:'Seeded sample data',log_settings:'Settings updated',mode_demo:'Demo',mode_live:'Firestore'});
 Object.assign(window.STR.vi,{y001:'Firestore ghi',y002:'URL trong sitemap:',y003:'Xem YouTube',y004:'Sai passphrase'});
 Object.assign(window.STR.en,{y001:'Firestore writes',y002:'URLs in sitemap:',y003:'YouTube views',y004:'Wrong passphrase'});
+window.applyStatic();

@@ -63,6 +63,7 @@ Every page has: H1, intro, the tool (one primary action), How to use, "How it wo
 - **Share cards** (Canvas, 1200x630 PNG, never leaves the browser): buttons "Download share card" / "Copy card image" in the token counter and price compare (`AppKit.card/cardPng/cardCopy`).
 - **OG images**: `static/og/*.png` (33 files: hub, compare hub and every tool in EN+VI, plus one per comparison pair). Regenerate with `python3 site/apps/make_og.py` (needs Pillow + macOS Arial; PNGs are committed so the build stays stdlib-only). Pages reference `/apps/assets/og/<name>.png` with width/height and `twitter:image`.
 - **State**: URL hash wins; otherwise the last state is restored from `localStorage` (key `apps:<path>`, every access in try/catch, works with storage blocked). Token counter input is debounced.
+- **Theme (2026-12-02):** `apps.css` is token-based (`--bg --s1 --s2 --bd --text --muted --acc` + `--inp --code --hbg --onacc --hov`); light = `:root[data-theme=light]`. The standalone page head carries the same boot script as build.py (right after `theme-color`); with the build hook the site header's `.themebtn` toggles it. Share-card PNGs stay dark by design. Light mode not yet eyeballed (browser preview unavailable).
 - **Per-model `verified`** in `models.json` (shown as a column and in the CSV); `check_data.py` warns per model.
 
 ## 3. Files (all under `site/apps/`)

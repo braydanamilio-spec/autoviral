@@ -353,18 +353,45 @@ main{padding-top:0}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 /* light theme (follows the system setting) */
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f6f8fc;--s1:#ffffff;--s2:#eef2fa;--bd:#d5ddee;--text:#0f172a;--muted:#475569;--dim:#5b6b86;--acc:#0e7490;--feat:#a16207;--free:#15803d;--purple:#7c3aed;--e1:0 1px 2px rgba(15,23,42,.1);--e2:0 10px 28px -12px rgba(15,23,42,.25),0 0 0 1px rgba(15,23,42,.04);--e3:0 30px 70px -24px rgba(15,23,42,.35),0 0 0 1px rgba(15,23,42,.05)}
-:root:not([data-theme=dark]) body{background:radial-gradient(1100px 560px at 78% -8%,rgba(14,116,144,.09),transparent 62%),radial-gradient(800px 460px at 2% 4%,rgba(124,58,237,.07),transparent 58%),var(--bg)}
-:root:not([data-theme=dark]) header.site{background:rgba(246,248,252,.9)}
-:root:not([data-theme=dark]) a{color:#0e7490}:root:not([data-theme=dark]) a:hover{color:#155e75}
-:root:not([data-theme=dark]) .btn.primary{background:#0e7490;border-color:#0e7490;color:#fff;box-shadow:0 8px 24px -10px rgba(14,116,144,.6)}
-:root:not([data-theme=dark]) .btn.primary:hover{background:#155e75;color:#fff}
-:root:not([data-theme=dark]) .hero3 h1{background:linear-gradient(100deg,#0f172a 20%,#0e7490 70%,#7c3aed);-webkit-background-clip:text;background-clip:text}
-:root:not([data-theme=dark]) .demo3,:root:not([data-theme=dark]) .sc,:root:not([data-theme=dark]) .card{background:#fff}
-:root:not([data-theme=dark]) .demo3 textarea{background:#f1f5f9;color:#0f172a}
-:root:not([data-theme=dark]) .kicker{background:rgba(14,116,144,.08);border-color:rgba(14,116,144,.35);color:#0e7490}
-:root:not([data-theme=dark]) .langsel ul,:root:not([data-theme=dark]) .works li{background:#fff}
-:root:not([data-theme=dark]) footer.site{background:#eef2fa}
-:root:not([data-theme=dark]) .tkout .tk{color:#0f172a}}
+/*light*/:root[data-theme=light]{--bg:#f6f8fc;--s1:#ffffff;--s2:#eef2fa;--bd:#d5ddee;--text:#0f172a;--muted:#475569;--dim:#5b6b86;--acc:#0e7490;--feat:#a16207;--free:#15803d;--purple:#7c3aed;--e1:0 1px 2px rgba(15,23,42,.1);--e2:0 10px 28px -12px rgba(15,23,42,.25),0 0 0 1px rgba(15,23,42,.04);--e3:0 30px 70px -24px rgba(15,23,42,.35),0 0 0 1px rgba(15,23,42,.05)}
+:root[data-theme=light] body{background:radial-gradient(1100px 560px at 78% -8%,rgba(14,116,144,.09),transparent 62%),radial-gradient(800px 460px at 2% 4%,rgba(124,58,237,.07),transparent 58%),var(--bg)}
+:root[data-theme=light] header.site{background:rgba(246,248,252,.9)}
 
-.brand .lg-l{display:none}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .brand .lg-d{display:none}:root:not([data-theme=dark]) .brand .lg-l{display:block}}
+:root[data-theme=light] .btn.primary{background:#0e7490;border-color:#0e7490;color:#fff;box-shadow:0 8px 24px -10px rgba(14,116,144,.6)}
+:root[data-theme=light] .btn.primary:hover{background:#155e75;color:#fff}
+:root[data-theme=light] .hero3 h1{background:linear-gradient(100deg,#0f172a 20%,#0e7490 70%,#7c3aed);-webkit-background-clip:text;background-clip:text}
+:root[data-theme=light] .demo3,:root[data-theme=light] .sc,:root[data-theme=light] .card{background:#fff}
+:root[data-theme=light] .demo3 textarea{background:#f1f5f9;color:#0f172a}
+:root[data-theme=light] .kicker{background:rgba(14,116,144,.08);border-color:rgba(14,116,144,.35);color:#0e7490}
+:root[data-theme=light] .langsel ul,:root[data-theme=light] .works li{background:#fff}
+:root[data-theme=light] footer.site{background:#eef2fa}
+:root[data-theme=light] .tkout .tk{color:#0f172a}
+
+.brand .lg-l{display:none}:root[data-theme=light] .brand .lg-d{display:none}:root[data-theme=light] .brand .lg-l{display:block}
+
+html{background:#0a0e1a;color-scheme:dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=light] html,html[data-theme=light]{background:#f6f8fc}
+img,canvas,video{background:var(--s1)}
+.themebtn{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--bd);border-radius:999px;background:var(--s1);color:var(--text);cursor:pointer;padding:0;transition:border-color var(--m1),background var(--m1)}
+.themebtn:hover{border-color:var(--acc)}.themebtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.themebtn .sun{display:none}:root[data-theme=light] .themebtn .sun{display:block}:root[data-theme=light] .themebtn .moon{display:none}
+.hctl{display:flex;align-items:center;gap:8px;order:2;margin-inline-start:auto}
+:root[data-theme=light] .paper{background:#fff;border:1px solid #d5ddee}
+html:not([data-theme=light]) .paper{background:#dfe5f2}
+
+.themebtn{order:2;margin-inline-end:6px}@media (max-width:640px){.themebtn{margin-inline-start:auto}.langsel{margin-inline-start:0}}
+
+/* light theme: text on accent fills must be white */
+:root[data-theme=light] .skip,:root[data-theme=light] .tabs a.on,:root[data-theme=light] .langs a[aria-current],:root[data-theme=light] .install:hover,:root[data-theme=light] .ctas .btn,:root[data-theme=light] .ch .links a:hover,:root[data-theme=light] .btn.primary:hover{color:#fff}
+:root[data-theme=light] a:hover{color:#155e75}
+:root[data-theme=light] .btn:not(.primary):hover{color:var(--text)}
+:root[data-theme=light] .ctas .btn.ghost{color:#0e7490;background:transparent}
+:root[data-theme=light] .tag,:root[data-theme=light] .chip,:root[data-theme=light] .tabs a,:root[data-theme=light] .tagrow a,:root[data-theme=light] .tagrow span{background:#fff}
+:root[data-theme=light] .takeaways{background:linear-gradient(135deg,rgba(14,116,144,.08),rgba(14,116,144,.02));border-color:rgba(14,116,144,.35)}
+:root[data-theme=light] .cta,:root[data-theme=light] .dl{background:rgba(21,128,61,.07);border-color:rgba(21,128,61,.4)}
+:root[data-theme=light] pre,:root[data-theme=light] code{background:#eef2fa;color:#0f172a}
+:root[data-theme=light] pre{border:1px solid var(--bd)}
+:root[data-theme=light] table th{background:#eef2fa}:root[data-theme=light] table td,:root[data-theme=light] table th{border-color:var(--bd)}
+:root[data-theme=light] .rcard:hover,:root[data-theme=light] .card:hover{border-color:#0e7490}
+:root[data-theme=light] .gc-art::before{background-image:linear-gradient(rgba(15,23,42,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.05) 1px,transparent 1px)}
+:root[data-theme=light] .langsel summary,:root[data-theme=light] .themebtn,:root[data-theme=light] .install{background:#fff;color:#0f172a}
+:root[data-theme=light] .lpanel,:root[data-theme=light] .langsel ul{background:#fff;color:#0f172a}

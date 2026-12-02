@@ -49,7 +49,7 @@ Optional: make `render.get_audio()` call `tts.synth(sc["say"], S["lang"], S.get(
 ## Voices v2 (owner-approved table; opt-in via `"tts": "auto"`, default stays `"edge"`)
 | lang | free chain (tts "auto", `voice.json "providers"` overrides) | notes |
 |---|---|---|
-| vi | **VieNeu v3 Turbo** (default voice via `Vieneu()`, `infer(text=<chunk ≤256 chars>, temperature=0.8)`, plain text, no respelling, `[cười]`-style cues always stripped (they drop words), chunks joined with 0.35 s) → piper vais1000 → edge | pip `vieneu` |
+| vi | **VieNeu v3 Turbo** (voice **Hải Đăng** (owner's pick; env `VIENEU_VOICE`), `infer(text=<chunk ≤256 chars>, voice=..., temperature=0.7)`, plain text, no respelling, `[cười]`-style cues always stripped (they drop words), chunks joined with 0.35 s) → piper vais1000 → edge | pip `vieneu` |
 | en | **Kokoro am_puck** → Qwen3-TTS 0.6B (Ryan) → piper → edge | |
 | pt-BR | **Kokoro pm_alex** → piper faber → edge | |
 | fr | **Kokoro ff_siwis** → piper siwis → edge | |
@@ -64,4 +64,4 @@ Optional: make `render.get_audio()` call `tts.synth(sc["say"], S["lang"], S.get(
 - **Voice sample**: workflow `tts-sample.yml` (inputs `lang` all|vi|en|pt-BR|fr|de, optional `text`, `fmt`) → artifact `tts-sample` with one mp3 per language using only the approved primary provider (strict: no fallback, never ElevenLabs). Local equivalent: `python3 render/tts.py --sample vi --out out/s --fmt 9:16`.
 - Not verified here (no pip/models in sandbox): kokoro/piper/qwen3/vieneu runners are written from lab.py's working calls; tested only with fake providers (fall-through, silent rejection, cache, tempo/loudnorm, shard).
 - **Final voice rules (owner, 2026-12-02)**: Kokoro (en am_puck, pt-BR pm_alex, fr ff_siwis) at speed 1.0, never per-sentence speed; each sentence is synthesised separately, `silenceremove` -45 dB at both ends (keeps 0.05 s), then deliberate pauses: 0.25 s between sentences, 0.45 s after `?` `:` `...` `…`, 0.6 s between paragraphs (newline in `say`); then atempo + loudnorm. Write scripts with real punctuation (`...` hesitation, `—` aside, `!` stress, `?`). Trim/gap helpers verified locally with ffmpeg only (models not available in the sandbox).
-- **Banned voice**: VieNeu "Thiện Minh" is rejected by the owner — never used anywhere (not as a fallback); `tts.BANNED_VOICES` enforces it. vi stays on the default voice (Minh Quân) until the owner picks another.
+- **Banned voice**: VieNeu "Thiện Minh" is rejected by the owner — never used anywhere (not as a fallback); `tts.BANNED_VOICES` enforces it. vi voice = Hải Đăng.

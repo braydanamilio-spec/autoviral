@@ -158,3 +158,8 @@ Tokens in `static/style.css` (`v3` block): type scale 14/16/18/24/32/48/64, spac
 
 ## Admin entry point (not advertised)
 The public site never links to `/admin/` (no footer link, none in legal pages, sitemap, search index, JSON-LD or robots.txt; `seo_audit.py` fails if `/admin` appears in any public file except `sw.js`, which only uses it as a never-cache path). The route still works for the owner (bookmark it); it stays noindex + `X-Robots-Tag: noindex, nofollow` + strict CSP.
+
+## Theme (dark default, light on request)
+- **Default is dark for every first-time visitor** (the OS setting is ignored); only the visitor's saved choice (`localStorage.theme` = `light`/`dark`, try/catch) changes it. A tiny inline script in `<head>` (right after `<meta name="theme-color">`) sets `data-theme`, `color-scheme`, the `<html>` background and the `theme-color` meta before first paint, so there is no white flash on any page (home, guides, articles, resources, tools/apps, 404, offline, video-maker). The CSP `sha256` meta covers the script automatically.
+- Toggle: `.themebtn` next to the language selector in the header (all pages, mobile too), `aria-label` + `aria-pressed`, label string `theme_toggle` (15 languages). Handler in `PWA_JS` (`THEME_JS`).
+- Tokens live in `static/style.css`: dark = `:root`, light = `:root[data-theme=light]` (AA contrast, text on accent fills is white in light). For other generators (site/apps, video-maker shell): reuse the head script verbatim, style with `var(--bg --s1 --s2 --bd --text --muted --acc)`, never hard-code white/black, give `img,canvas,video` a `var(--s1)` placeholder background, and use `currentColor` or the vars in SVG.

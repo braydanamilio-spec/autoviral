@@ -179,15 +179,23 @@ def _qwen3(text, lang, dest, voice=None):
     a = np.asarray(w[0] if isinstance(w, (list, tuple)) else w).squeeze(); f = dest + ".wav"; sf.write(f, a, sr); _to_mp3(f, dest); os.remove(f); return True
 
 _VN = {}
+VIENEU_VOICE = "Hải Đăng"      # owner's pick (replaces default Minh Quân); override with env VIENEU_VOICE; "Thiện Minh" is banned
+def _ascii(x): return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", str(x).replace("đ", "d").replace("Đ", "D")).encode("ascii", "ignore").decode().lower())
 def _vieneu(text, lang, dest, voice=None):
-    """VieNeu v3 Turbo, DEFAULT voice (Vieneu(); no voice arg), plain text (no respelling), temperature 0.8, chunks <=256 chars joined with 0.35 s. No [cue] tags (they drop words)."""
+    """VieNeu v3 Turbo voice 'Hải Đăng', plain verbatim text (no respelling/hyphens/cue tags), temperature 0.7 (no top_k/repetition_penalty/phoneme_dict), chunks <=256 chars joined with 0.35 s."""
     if lang != "vi": return False
-    if voice and voice.strip().lower() in BANNED_VOICES: raise ValueError("VieNeu voice 'Thiện Minh' is banned by the owner")
+    want = voice or os.environ.get("VIENEU_VOICE") or VIENEU_VOICE
+    if _ascii(want) in {_ascii(x) for x in BANNED_VOICES}: raise ValueError("VieNeu voice 'Thiện Minh' is banned by the owner")
     text = re.sub(r"\s*\[[^\]]{1,20}\]", "", text)
     from vieneu import Vieneu
-    tts = _VN.get("m") or Vieneu(); _VN["m"] = tts; parts = []
+    tts = _VN.get("m") or Vieneu(); _VN["m"] = tts
+    if want not in _VN:   # preset list holds (label, id) pairs: match by accent-insensitive name, fall back to the raw name
+        vs = [tuple(v) if isinstance(v, (list, tuple)) else (str(v), v) for v in tts.list_preset_voices()]
+        _VN[want] = next((b for a, b in vs if _ascii(want) in (_ascii(a), _ascii(b)) or _ascii(want) in _ascii(a)), want)
+    vid = _VN[want]; parts = []
+    if _ascii(str(vid)) in {_ascii(x) for x in BANNED_VOICES}: raise ValueError("banned VieNeu voice resolved")
     for i, ch in enumerate(_chunks(text, 256)):
-        a = tts.infer(text=ch, temperature=0.8); w = f"{dest}.{i}.raw.wav"; tts.save(a, w); w2 = f"{dest}.{i}.wav"; _wav24(w, w2); os.remove(w); parts.append((w2, 0.35))
+        a = tts.infer(text=ch, voice=vid, temperature=0.7); w = f"{dest}.{i}.raw.wav"; tts.save(a, w); w2 = f"{dest}.{i}.wav"; _wav24(w, w2); os.remove(w); parts.append((w2, 0.35))
     if not parts: return False
     _join(parts, dest); return True
 

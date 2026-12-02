@@ -13,7 +13,7 @@ function run(){
  var used=e.n+o,pct=m.ctx?used/m.ctx*100:0,bar=$('#fitBar');bar.className='bar'+(pct>100?' over':pct>80?' warn':'');bar.firstElementChild.style.width=Math.min(100,pct)+'%';
  $('#fitTxt').textContent=K.t('fit_txt',{u:K.num(used),c:K.num(m.ctx),p:pct<0.1?'<0.1':K.num(pct,1)})+(pct>100?' '+K.t('fit_over'):'');
  var rows=D.models.map(function(x){var q=calc(x,e.n,o,r);return {x:x,c:q.cin+q.cout,p:q.p}}).sort(function(a,b){return a.c-b.c});
- $('#cmp').innerHTML=rows.map(function(a){return '<tr'+(a.x.id===m.id?' style="background:#16213a"':'')+'><td>'+a.x.n+'</td><td class="n">$'+a.p.in+'</td><td class="n">$'+a.p.out+'</td><td class="n">'+K.usd(a.c)+'</td></tr>'}).join('');
+ $('#cmp').innerHTML=rows.map(function(a){return '<tr'+(a.x.id===m.id?' style="background:var(--s2)"':'')+'><td>'+a.x.n+'</td><td class="n">$'+a.p.in+'</td><td class="n">$'+a.p.out+'</td><td class="n">'+K.usd(a.c)+'</td></tr>'}).join('');
  var s={m:m.id,o:o,r:r,x:ex.value};if(ta.value.length<1200)s.t=ta.value;K.state.set(s);
  cur={m:m,e:e,o:o,r:r,c:c}}
 function report(){var q=cur;return [K.t('rep_title'),'model: '+q.m.n+' ('+q.m.id+')','input tokens: '+(q.e.exact?'':'~')+q.e.n+(q.e.exact?' (exact, user supplied)':' (heuristic estimate)'),'output tokens: '+q.o,'requests: '+q.r,'cost: '+K.usd(q.c.cin+q.c.cout)+' (input '+K.usd(q.c.cin)+', output '+K.usd(q.c.cout)+')','prices: $'+q.c.p.in+' in / $'+q.c.p.out+' out per 1M tokens, verified '+D.updated,location.href.split('#')[0]].join('\n')}
