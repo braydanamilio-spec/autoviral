@@ -898,9 +898,109 @@ def cmd_clonevi(part):
     json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1, default=str); print(json.dumps(rep, ensure_ascii=False, indent=1, default=str)[:5000])
 
 
+D2_REF = {
+    "en": "Hey everyone, welcome back! Today I'm showing you a simple trick that makes your AI assistant much more useful.",
+    "pt-BR": "Fala, pessoal, bem-vindos de volta! Hoje eu vou mostrar um truque simples que deixa o seu assistente de IA muito mais \u00fatil.",
+    "de": "Hallo zusammen, willkommen zur\u00fcck! Heute zeige ich euch einen einfachen Trick, der euren KI-Assistenten viel n\u00fctzlicher macht.",
+    "fr": "Salut tout le monde, bienvenue ! Aujourd'hui, je vous montre une astuce simple qui rend votre assistant IA bien plus utile.",
+}
+
+
+def pair_sims(wavs):
+    v = []
+    for i in range(len(wavs)):
+        for j in range(i + 1, len(wavs)):
+            x = spk_sim(wavs[i], wavs[j])
+            if isinstance(x, float): v.append(x)
+    return {"min": min(v), "mean": round(sum(v) / len(v), 4), "n": len(v)} if v else "n/a"
+
+
+def thirds(wav, out_dir):
+    d = dur(wav); ps = []
+    for k in range(3):
+        p = os.path.join(out_dir, f"{os.path.basename(wav)}.t{k}.wav"); sh("ffmpeg", "-v", "error", "-y", "-ss", str(d * k / 3), "-t", str(d / 3), "-i", wav, p); ps.append(p)
+    return ps
+
+
+def cmd_design2(part):
+    """design2: ONE designed voice per language, fixed seed -> reference clip -> Qwen3-Base voice-clone prompt reused for every sentence (and one-shot joined text). ECAPA cosine between sentences proves consistency; per-sentence VoiceDesign (old way), Aiden/Ryan, Kokoro, VieNeu measured the same way."""
+    import numpy as np, soundfile as sf
+    os.makedirs(RAW, exist_ok=True); od = os.path.join(OUT, "design2_" + part); os.makedirs(od, exist_ok=True); rep = {}
+    if part == "cons-kokoro":
+        from kokoro import KPipeline
+        for lang, code, v in (("en", "a", "am_puck"), ("pt-BR", "p", "pm_alex"), ("fr", "f", "ff_siwis")):
+            try:
+                pipe = KPipeline(lang_code=code); d = cand_dir(lang, "d2k_" + v); ws = []
+                for i, t in enumerate(TEXTS[lang], 1):
+                    a = np.concatenate([np.asarray(x) for _, _, x in pipe(t, voice=v, speed=1.0) if x is not None]); w = os.path.join(d, f"s{i}.wav"); sf.write(w, a, 24000); ws.append(w)
+                rep[f"{lang}_{v}"] = {"sentence_sims": pair_sims(ws)}
+            except Exception as e: traceback.print_exc(); rep[f"{lang}_{v}"] = {"error": repr(e)[:200]}
+    elif part == "cons-vieneu":
+        from vieneu import Vieneu
+        tts = Vieneu()
+        for name, want in (("default", None), ("Hai_Dang", "H\u1ea3i \u0110\u0103ng"), ("Thien_Minh", "Thi\u1ec7n Minh")):
+            try:
+                kw = {} if want is None else {"voice": vieneu_lookup(tts, want)}; d = cand_dir("vi", "d2v_" + name); ws = []
+                for i, t in enumerate(TEXTS["vi"], 1):
+                    a = tts.infer(text=t, temperature=0.8, **kw); raw = os.path.join(d, f"raw{i}.wav"); tts.save(a, raw); w = os.path.join(d, f"s{i}.wav"); to_wav(raw, w); ws.append(w)
+                rep[name] = {"sentence_sims": pair_sims(ws)}
+            except Exception as e: traceback.print_exc(); rep[name] = {"error": repr(e)[:200]}
+    else:
+        import torch, gc
+        from qwen_tts import Qwen3TTSModel
+        LANGS = ("en", "pt-BR", "de", "fr"); W = {}; clips = {}
+        def save(key, lang, w_, r):
+            a = np.asarray(w_[0] if isinstance(w_, (list, tuple)) else w_).squeeze(); d = cand_dir(lang, key); raw = os.path.join(d, "raw.wav"); sf.write(raw, a, r)
+            p = os.path.join(d, "x.wav"); to_wav(raw, p); return p
+        dm = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
+        for lang in LANGS:
+            tag = {"pt-BR": "pt"}.get(lang, lang)
+            try:
+                torch.manual_seed(1234); w_, r = dm.generate_voice_design(text=D2_REF[lang], language=Q3NAMES[lang], instruct=DESIGN[lang]); W[lang, "ref"] = save(f"d2_{tag}_ref", lang, w_, r)
+                torch.manual_seed(1234); w_, r = dm.generate_voice_design(text=" ".join(TEXTS[lang]), language=Q3NAMES[lang], instruct=DESIGN[lang]); W[lang, "oneshot"] = save(f"d2_{tag}_oneshot", lang, w_, r)
+                if lang == "en":
+                    ws = []
+                    for i, t in enumerate(TEXTS[lang], 1):
+                        w_, r = dm.generate_voice_design(text=t, language=Q3NAMES[lang], instruct=DESIGN[lang]); ws.append(save(f"d2_{tag}_old{i}", lang, w_, r))
+                    W[lang, "old"] = ws
+            except Exception as e: traceback.print_exc(); rep[f"design_{lang}"] = {"error": repr(e)[:300]}
+        del dm; gc.collect()
+        bm = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-Base", device_map="cpu", dtype=torch.float32)
+        for lang in LANGS:
+            tag = {"pt-BR": "pt"}.get(lang, lang)
+            if (lang, "ref") not in W: continue
+            try:
+                prompt = bm.create_voice_clone_prompt(ref_audio=W[lang, "ref"], ref_text=D2_REF[lang]); ws = []; t1 = time.time(); tot = 0.0
+                for i, t in enumerate(TEXTS[lang], 1):
+                    torch.manual_seed(1234 + i); w_, r = bm.generate_voice_clone(text=t, language=Q3NAMES[lang], voice_clone_prompt=prompt); p = save(f"d2_{tag}_clone{i}", lang, w_, r); ws.append(p); tot += dur(p)
+                W[lang, "clone"] = ws; rep[f"{lang}_clone_rtf"] = round((time.time() - t1) / tot, 2)
+            except Exception as e: traceback.print_exc(); rep[f"clone_{lang}"] = {"error": repr(e)[:300]}
+        del bm; gc.collect()
+        for lang in LANGS:
+            tag = {"pt-BR": "pt"}.get(lang, lang)
+            for var in ("clone", "oneshot", "old"):
+                if (lang, var) not in W: continue
+                try:
+                    key = f"design2_{tag}_{var}"; v = W[lang, var]; out = os.path.join(od, key + ".mp3")
+                    build_track(lang, key, v if isinstance(v, list) else [v], out)
+                    hyp = asr_text(out, lang.split("-")[0]); ws = v if isinstance(v, list) else thirds(v, cand_dir(lang, key))
+                    rep[key] = {"cer": cer(" ".join(TEXTS[lang]), hyp), "dur_s": round(dur(out), 2), "sims_between_parts": pair_sims(ws), "sim_to_ref": spk_sim(W[lang, "ref"], out), "asr": hyp}
+                except Exception as e: traceback.print_exc(); rep[f"{lang}_{var}"] = {"error": repr(e)[:300]}
+        try:
+            cm = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", device_map="cpu", dtype=torch.float32)
+            for sp in ("Aiden", "Ryan"):
+                ws = []
+                for i, t in enumerate(TEXTS["en"], 1):
+                    w_, r = cm.generate_custom_voice(text=t, language="English", speaker=sp); ws.append(save(f"d2_cv_{sp}{i}", "en", w_, r))
+                rep[f"customvoice_{sp}_en"] = {"sentence_sims": pair_sims(ws)}
+        except Exception as e: traceback.print_exc(); rep["customvoice"] = {"error": repr(e)[:300]}
+    json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1, default=str); print(json.dumps(rep, ensure_ascii=False, indent=1, default=str)[:5000])
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "clonevi": cmd_clonevi(sys.argv[2]); sys.exit()
+    if c == "design2": cmd_design2(sys.argv[2]); sys.exit()
     if c == "voices2": cmd_voices2(sys.argv[2]); sys.exit()
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()

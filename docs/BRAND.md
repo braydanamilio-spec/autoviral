@@ -111,3 +111,9 @@ Nếu muốn thêm nền AI: (1) avatar — "square 1:1 dark navy background, so
 - `favicon/`: 16/32px dùng bản vector đơn giản hoá (ô gradient + 3 thanh trắng + sparkle, `marks.py` concept c6), ≥48px/apple-touch/android 192-512/maskable/mstile dùng chính ảnh kính (bo góc trong suốt hoặc nền navy); `favicon.svg` vector (prefers-color-scheme), `favicon.ico` (16/32/48), `safari-pinned-tab.svg`, `site.webmanifest`, `browserconfig.xml`, `og-default.png`, `twitter-card.png`.
 - `logo/`: logo ngang/dọc + mark, nền tối/sáng (mark vector c6 để khớp biểu tượng mới).
 - So sánh trước/sau: `brand/final3/compare-avatar.png`. Snippet `<head>`: như mục "Site integration snippet" (đổi nguồn file sang `brand/final3/favicon/`).
+
+## final4 — thêm chữ AI/KI/IA (thay final3)
+`python3 brand/logo/build_final5.py` → `brand/final4/`:
+- Avatar `<lang>/yt-avatar-800.png`, `fb-avatar-1080.png`: ảnh kính ChatGPT + chữ **AI** (en, vi) / **KI** (de) / **IA** (pt-BR, fr) trắng đậm, bóng nhẹ, ở vùng trống trên-trái của khối (không chạm sparkle, không che bậc thang) + huy hiệu ngôn ngữ nhỏ ở góc dưới. Đọc rõ ở 48px (crop tròn).
+- Favicon: **16px = "AI" lớn + sparkle** (vector, đọc rõ nhất; thử bậc thang đơn giản thì chỉ còn vạch ngang), **32px = AI + 4 bậc + sparkle**, ≥48px/apple/android/maskable/mstile = ảnh kính có chữ AI; `favicon.svg` + pinned-tab = bản "AI lớn". Logo ngang/dọc giữ `AI STEP GUIDE` với mark mới (AI + bậc thang).
+- So sánh trước/sau + favicon: `brand/final4/compare-avatar.png`.

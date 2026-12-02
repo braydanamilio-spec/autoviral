@@ -7,7 +7,7 @@
 Content: site/content/<lang>/{articles,resources,pages}/<slug>.md with `key: value` front matter.
 Pairs across languages are matched by the `id` front-matter field.
 """
-import base64, hashlib, html, json, os, re, shutil, sys, unicodedata
+import base64, hashlib, html, urllib.parse, json, os, re, shutil, sys, unicodedata
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 
@@ -367,7 +367,7 @@ FONT_PATH = next((p for p in ("/System/Library/Fonts/Supplemental/Arial Unicode.
 
 
 BUILD_H = hashlib.md5()
-ICON_V = hashlib.md5(open(os.path.join(REPO, "brand", "final", "site", "favicon.svg"), "rb").read()).hexdigest()[:8]
+ICON_V = hashlib.md5(open(os.path.join(REPO, "brand", "final3", "favicon", "favicon.svg"), "rb").read()).hexdigest()[:8]
 
 
 BEACON = ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % CFG["cf_beacon_token"]) if CFG.get("cf_beacon_token") else ""   # cookieless Cloudflare Web Analytics (public pages only)
@@ -478,14 +478,17 @@ SW_JS = """const V='asg-%s',SHELL=['/offline.html','/favicon.svg','/img/logo-hor
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 function trim(c){c.keys().then(k=>{if(k.length>80)c.delete(k[8]).then(()=>trim(c))})}
+function put(r,x){if(x&&x.ok&&x.type==='basic'){const y=x.clone();caches.open(V).then(c=>{c.put(r,y);trim(c)})}return x}
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/admin')||u.pathname==='/sw.js')return;
- if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>{const y=x.clone();caches.open(V).then(c=>{c.put(r,y);trim(c)});return x}).catch(()=>caches.match(r).then(m=>m||caches.match('/offline.html'))));return}
- if(/^\\/(img|assets)\\//.test(u.pathname)||/\\.(png|svg|ico|webmanifest|js)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{const y=x.clone();caches.open(V).then(c=>c.put(r,y));return x})))}});
+ if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/adm'+'in')||u.pathname.startsWith('/account')||u.pathname==='/sw.js')return;
+ if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>put(r,x)).catch(()=>caches.match(r).then(m=>m||caches.match('/offline.html'))));return}
+ if(/\\.(js|webmanifest|json)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>{const f=fetch(r).then(x=>put(r,x)).catch(()=>m);return m||f}));return}
+ if(/^\\/(img|assets)\\//.test(u.pathname)||/\\.(png|svg|ico)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>put(r,x))))}});
 """
 PWA_JS = ("if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});"
           "var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.querySelector('.install');if(b)b.hidden=false});"
-          "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.install');if(b&&dp){dp.prompt();dp=null;b.hidden=true}});")
+          "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.install');if(b&&dp){dp.prompt();dp=null;b.hidden=true}});"
+          "document.addEventListener('keydown',function(e){var t=document.activeElement,n=t&&t.tagName;if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(n)||(t&&t.isContentEditable))return;var q=document.getElementById('q');if(q){e.preventDefault();q.focus();return}var a=document.querySelector('nav.main a[href$=\"/search/\"]');if(a){e.preventDefault();location.href=a.href}});")
 
 
 def lang_items(cur, alt, flags=True, only=None):
@@ -687,7 +690,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
     doc = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI Step Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s%s%s%s'
-           '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
+           '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark light"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
            % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
@@ -1139,6 +1142,26 @@ HOME_JS = ("(function(){var i=document.getElementById('tk-in');if(i){var o=docum
            "r.forEach(function(e){if(!e.classList.contains('in'))io.observe(e)})})();")
 
 
+def potd_html(lang):
+    s = STR[lang]
+    a = DATA[lang]["article"].get("prompt-templates-for-work")
+    if not a:
+        return ""
+    blocks = re.findall(r"```[^\n]*\n(.*?)```", a["body"], re.S)
+    blocks = [x.strip() for x in blocks if 40 <= len(x.strip()) <= 700]
+    if not blocks:
+        return ""
+    k = (datetime.strptime(TODAY, "%Y-%m-%d").toordinal()) % len(blocks)
+    return ('<section class="block rv potd"><div class="shead"><h2>%s</h2><a href="%s">%s →</a></div><pre><code>%s</code></pre></section>'
+            % (esc(s["potd_title"]), a["url"], esc(a["title"]), esc(blocks[k])))
+
+
+def proof_html(lang):
+    s = STR[lang]
+    newest = max([x.get("updated", x["date"]) for x in DATA[lang]["article"].values()] or [TODAY])
+    return ('<p class="proof rv">%d %s · %d %s · %d %s · %s %s</p>' % (len(DATA[lang]["article"]), esc(s["stat_guides"]), len(DATA[lang]["resource"]), esc(s["stat_res"]), len(FULL), esc(s["stat_langs"]), esc(s["updated_label"]), newest))
+
+
 def build_home(lang):
     s = STR[lang]
     arts = sorted_articles(lang)[:8]
@@ -1154,9 +1177,11 @@ def build_home(lang):
         + '<section class="block rv"><div class="shead"><h2>%s</h2><a href="%s/resources/">%s →</a></div><p class="sub">%s</p><div class="grid">%s</div></section>' % (
             esc(s["res_title"]), PREFIX[lang], esc(s["all_res"]), esc(s["res_sub"]), "".join(res_card(r, lang) for r in ress))
         + '<section class="block rv"><h2>%s</h2><div class="grid">%s</div></section>' % (esc(s["what_title"]), what)
+        + potd_html(lang)
         + '<section class="block rv" id="channels"><h2>%s</h2>%s</section>' % (esc(s["channels_title"]), channel_cards(lang))
         + '<section class="block band rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s">%s</a></div></section>' % (
-            esc(s["partner_title"]), esc(s["partner_text"]), page_url(lang, "partnerships"), esc(s["partner_cta"]), page_url(lang, "affiliate"), esc(s["partner_cta2"])))
+            esc(s["partner_title"]), esc(s["partner_text"]), page_url(lang, "partnerships"), esc(s["partner_cta"]), page_url(lang, "affiliate"), esc(s["partner_cta2"]))
+        + proof_html(lang))
     ld = [{"@context": "https://schema.org", "@graph": [
         org_ld(),
         {"@type": "WebSite", "@id": BASE + "/#website-" + lang, "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang], "publisher": {"@id": BASE + "/#org"},
@@ -1233,7 +1258,11 @@ def og_image(lang, slug, title, cat_label, color):
 ART_JS = ("(function(){var d=document.querySelector('details.toc');if(d&&innerWidth<1060)d.open=false;"
           "var L=[].slice.call(document.querySelectorAll('details.toc a')),S=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});"
           "if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});"
-          "S.forEach(function(s){s&&o.observe(s)})})();")
+          "S.forEach(function(s){s&&o.observe(s)})})();"
+          "(function(){var b=document.querySelector('.share');if(!b)return;var u=b.dataset.url,t=b.dataset.title,sh=b.querySelector('[data-share]');if(navigator.share){sh.hidden=false;sh.onclick=function(){navigator.share({title:t,url:u}).catch(function(){})}}"
+          "function ok(x){var o=x.textContent;x.textContent=x.dataset.ok;setTimeout(function(){x.textContent=o},1600)}"
+          "function cp(s,x){if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){ok(x)}).catch(function(){})}"
+          "b.querySelector('[data-copy]').onclick=function(){cp(u,this)};var m=b.querySelector('[data-md]');m.onclick=function(){var x=this;fetch(x.dataset.md).then(function(r){return r.text()}).then(function(s){cp(s,x)})}})();")
 
 
 def hero_banner(lang, a, color):
@@ -1351,13 +1380,27 @@ def build_article(lang, a):
     take_html = ('<section class="takeaways"><h2>%s</h2><ul>%s</ul></section>' % (esc(take_title), "".join("<li>%s</li>" % inline(x) for x in bullets[:5]))) if bullets else ""
     dl = ('<div class="dl"><h2>%s</h2><p>%s</p><a class="btn free" href="%s" download>%s</a><p style="margin:.6em 0 0"><a href="%s">%s</a></p></div>'
           % (esc(s["res_cta"]), esc(res["title"]), res["mdurl"], esc(s["res_dl"]), res["url"], esc(s["res_view"]))) if res else ""
+    md_url = a["url"].rstrip("/") + ".md"
+    write(md_url, "# %s\n\n> %s\n\n%s\n\n---\n%s · %s%s\n" % (a["title"], a["description"], re.sub(r"\]\((/[^)]*)\)", lambda m: "](%s%s)" % (BASE, m.group(1)), a["body"]), SITE, BASE, a["url"]))
+    canon = BASE + a["url"]
+    q = urllib.parse.quote
+    share = ('<div class="share" data-url="%s" data-title="%s" role="group" aria-label="%s"><button type="button" class="btn sm" data-share hidden>%s</button>'
+             '<button type="button" class="btn sm" data-copy data-ok="%s">%s</button>'
+             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://twitter.com/intent/tweet?url=%s&amp;text=%s">X</a>'
+             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=%s">LinkedIn</a>'
+             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://wa.me/?text=%s">WhatsApp</a>'
+             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://www.reddit.com/submit?url=%s&amp;title=%s">Reddit</a>'
+             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=%s">Facebook</a>'
+             '<button type="button" class="btn sm" data-md="%s" data-ok="%s">%s</button></div>'
+             % (esc(canon), esc(a["title"]), esc(s["share"]), esc(s["share"]), esc(s["copied"]), esc(s["copy_link"]), q(canon, safe=""), q(a["title"], safe=""), q(canon, safe=""),
+                q(a["title"] + " " + canon, safe=""), q(canon, safe=""), q(a["title"], safe=""), q(canon, safe=""), md_url, esc(s["copied"]), esc(s["copy_md"])))
     head = ('<div class="art-head">%s<span class="tag" style="--c:%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s%s</div>'
             % (crumbs_html(crumbs), color, esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), a["date"],
-               esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html, hero_banner(lang, a, color)))
+               esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share, hero_banner(lang, a, color)))
     body = ('%s<div class="art"><article class="post">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
             % (head, take_html, body_html, cta, faq_html, keep, method, sources, "", esc(s["toc"]), toc, dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
-              "datePublished": a["date"], "dateModified": a.get("updated", a["date"]), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
+              "datePublished": a["date"], "dateModified": max(a.get("updated", a["date"]), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
               "image": [BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),
               "author": {"@type": "Organization", "name": s["team"], "url": BASE + page_url(lang, "about")},
               "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"}},
@@ -1367,7 +1410,7 @@ def build_article(lang, a):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(re.sub(r"\s+", " ", ans))}} for q, ans in faqs]})
     render(lang, a["url"], a["title"], a["description"], body, alt=alt_for("article", a["id"]), ld=ld, og_type="article", active="guides",
-           lastmod=a.get("updated", a["date"]), img=img, seo_title=a.get("seo_title"), scripts="<script>%s</script>" % ART_JS)
+           lastmod=max(a.get("updated", a["date"]), ver), img=img, seo_title=a.get("seo_title"), scripts="<script>%s</script>" % ART_JS)
 
 
 def build_resource(lang, r):
@@ -1566,6 +1609,9 @@ def build_search(lang):
         idx.append({"t": a["title"], "u": a["url"], "d": a["description"], "g": " ".join(tag_label(lang, t) for t in a["_m"]["tagkeys"]) + " " + CATS[a["_m"]["category"]][lang]})
     for r in DATA[lang]["resource"].values():
         idx.append({"t": r["title"], "u": r["url"], "d": r["description"], "g": s["nav_resources"]})
+    for pg in DATA[lang]["page"].values():
+        if pg["id"] in ("about", "partnerships", "contact", "ai", "accessibility", "affiliate", "disclaimer"):
+            idx.append({"t": pg["title"], "u": pg["url"], "d": pg.get("description", ""), "g": s["footer_explore"]})
     idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
     if "vm_title" in s:
         idx.append({"t": s["vm_title"], "u": PREFIX[lang] + "/tools/video-maker/", "d": s["vm_meta_desc"], "g": s["nav_tools"]})
@@ -1576,7 +1622,7 @@ def build_search(lang):
           "var ws=v.split(/\\s+/),r=[];D.forEach(function(d){var h=(d.t+' '+d.d+' '+d.g).toLowerCase(),sc=0;for(var k=0;k<ws.length;k++){if(h.indexOf(ws[k])<0)return;if(d.t.toLowerCase().indexOf(ws[k])>=0)sc+=2;sc+=1}r.push([sc,d])});"
           "r.sort(function(a,b){return b[0]-a[0]});n.textContent=r.length?'':" + json.dumps(s["search_none"], ensure_ascii=False) + ";"
           "r.forEach(function(x){var d=x[1],l=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=d.u;a.textContent=d.t;p.textContent=d.d;l.appendChild(a);l.appendChild(p);o.appendChild(l)})}"
-          "i.value=g();fetch(" + json.dumps(PREFIX[lang] + "/search-index.json") + ").then(function(r){return r.json()}).then(function(d){D=d;run()});i.addEventListener('input',run)})();")
+          "i.value=g();fetch(" + json.dumps(PREFIX[lang] + "/search-index.json") + ").then(function(r){return r.json()}).then(function(d){D=d;run()});i.addEventListener('input',run);i.focus()})();")
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_search"], PREFIX[lang] + "/search/")]
     body = ('%s<h1>%s</h1><form role="search" action="%s/search/" method="get" class="sform"><label for="q">%s</label><input id="q" name="q" type="search" placeholder="%s" autocomplete="off"><button class="btn primary" type="submit">%s</button></form>'
             '<p id="cnt" class="sub" aria-live="polite"></p><ul id="res" class="results"></ul><noscript><p>%s</p></noscript>'
@@ -1609,7 +1655,7 @@ def build_404():
 
 
 def build_pwa():
-    mf = json.load(open(os.path.join(REPO, "brand", "final", "site", "site.webmanifest"), encoding="utf-8"))
+    mf = json.load(open(os.path.join(REPO, "brand", "final3", "favicon", "site.webmanifest"), encoding="utf-8"))
     mf.update({"id": "/", "scope": "/", "lang": "en", "dir": "auto", "categories": ["education", "productivity"], "display": "standalone", "orientation": "any",
                "shortcuts": [{"name": "Guides", "url": "/guides/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
                              {"name": "Tools", "url": "/tools/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
@@ -1625,20 +1671,16 @@ def build_pwa():
 
 def build_assets():
     """Final brand kit (brand/final): favicons + manifest icons + OG images from brand/final/site, logo from brand/final/logo."""
-    fin = os.path.join(REPO, "brand", "final")
-    fav = os.path.join(fin, "site")
+    fin = os.path.join(REPO, "brand", "final3")
+    fav = os.path.join(fin, "favicon")
     os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
     for fn in os.listdir(fav):
         src = os.path.join(fav, fn)
         if fn == "site.webmanifest" or not os.path.isfile(src):
             continue
-        dst = os.path.join(OUT, fn)
+        dst = os.path.join(OUT, "img", fn) if fn in ("og-default.png", "twitter-card.png") else os.path.join(OUT, fn)
         shutil.copy(src, dst)
         ALL_FILES.add(dst.replace(OUT, ""))
-    for fn in os.listdir(os.path.join(fav, "img")):
-        if fn.endswith((".png", ".svg")):
-            shutil.copy(os.path.join(fav, "img", fn), os.path.join(OUT, "img", fn))
-            ALL_FILES.add("/img/" + fn)
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
     ALL_FILES.add("/img/logo-horizontal.svg")
     logo = os.path.join(REPO, "brand", "logo")
@@ -1648,7 +1690,7 @@ def build_assets():
         warn("Pillow missing: channel avatars skipped")
         return
     for cid in ACCENT:
-        for src in (os.path.join(fin, "channels", cid, "yt-avatar-800.png"), os.path.join(logo, "channels", "avatar.%s.png" % cid), os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)):
+        for src in (os.path.join(fin, cid, "yt-avatar-800.png"), os.path.join(logo, "channels", "avatar.%s.png" % cid), os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)):
             if os.path.exists(src):
                 Image.open(src).convert("RGBA").resize((128, 128), Image.LANCZOS).save(os.path.join(OUT, "img", "avatar-%s.png" % cid), optimize=True)
                 break
@@ -1687,9 +1729,28 @@ def build_admin():
                         ALL_FILES.add("/admin/" + rel)
 
 
+def build_llms():
+    """/llms.txt for answer engines: plain summary + canonical links (no hidden text)."""
+    L = ["# %s" % SITE, "", "> %s" % STR["en"]["meta_home_desc"], "", "Free, plain-language AI guides and printable resources. Each guide is also available as raw Markdown at its URL with `.md` appended instead of the trailing slash.", "", "## Guides"]
+    for a in sorted_articles("en"):
+        L.append("- [%s](%s%s): %s" % (a["title"], BASE, a["url"], a["description"]))
+    L += ["", "## Free resources"]
+    for r in DATA["en"]["resource"].values():
+        L.append("- [%s](%s%s): %s" % (r["title"], BASE, r["url"], r["description"]))
+    L += ["", "## About", "- [About](%s%s)" % (BASE, page_url("en", "about")), "- [AI-content policy](%s%s)" % (BASE, page_url("en", "ai")), "", "## Other languages"]
+    for l in ORDER:
+        if l != "en":
+            L.append("- [%s](%s%s)" % (STR[l]["label"], BASE, home_url(l)))
+    write("llms.txt", "\n".join(L) + "\n")
+
+
 def build_seo():
-    AI_BOTS = ['GPTBot', 'CCBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Bytespider', 'Amazonbot', 'PetalBot', 'Applebot-Extended', 'meta-externalagent', 'Diffbot', 'ImagesiftBot', 'omgili']   # AI-training crawlers (search/answer bots stay allowed)
-    write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /search/\nDisallow: /vi/search/\nDisallow: /trap/\n\n" + "".join("User-agent: %s\nDisallow: /\n\n" % bot for bot in AI_BOTS) + "Sitemap: %s/sitemap.xml\n" % BASE)
+    AI_BOTS = ["GPTBot", "CCBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Bytespider", "Amazonbot", "PetalBot", "Applebot-Extended", "meta-externalagent", "Diffbot", "ImagesiftBot", "omgili"]   # mass AI-training crawlers
+    SEARCH_BOTS = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Claude-SearchBot", "Claude-User", "Applebot"]   # search / answer-engine crawlers stay allowed
+    rb = "User-agent: *\nAllow: /\nDisallow: /search/\nDisallow: /vi/search/\nDisallow: /account/\nDisallow: /trap/\n\n"
+    rb += "".join("User-agent: %s\nAllow: /\nDisallow: /search/\nDisallow: /account/\nDisallow: /trap/\n\n" % bot for bot in SEARCH_BOTS)
+    rb += "".join("User-agent: %s\nDisallow: /\n\n" % bot for bot in AI_BOTS) + "Sitemap: %s/sitemap.xml\n" % BASE
+    write("robots.txt", rb)
     wk = os.path.join(ROOT, ".well-known")
     if os.path.isdir(wk):   # security.txt, ai.txt (owned by the security session)
         for fn in sorted(os.listdir(wk)):
@@ -1745,6 +1806,7 @@ def main():
     build_pwa()
     build_admin()
     build_seo()
+    build_llms()
     check_links()
     since = (datetime.strptime(TODAY, "%Y-%m-%d") - timedelta(days=2)).strftime("%Y-%m-%d")   # last 3 days, so a missed cron day is still pinged
     new = [BASE + a["url"] for l in FULL for a in DATA[l]["article"].values() if a.get("_pa") and a["date"] >= since]

@@ -24,3 +24,6 @@ site/due-now.txt
 
 # accounts: Firebase web config injected at build (public by design, kept out of git like dashboard/config.js)
 site/account/config.js
+
+firestore.rules.proposal
+firestore.rules.*.proposal

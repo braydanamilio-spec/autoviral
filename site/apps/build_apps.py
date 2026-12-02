@@ -7,6 +7,8 @@ build(out_dir=<public>, base=...) so files land in <public>/apps/ and <public>/v
 Hooks: build(..., header_fn=lang->html, footer_fn=lang->html) lets build.py inject the real site header/footer.
 """
 import json, os, re, shutil, sys, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import compare as _cmp
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 LANGS = ["en", "vi"]            # add "pt","de","fr" when i18n/<lang>.json + meta[lang] exist; missing langs fall back to en
@@ -64,18 +66,19 @@ def js_tag(ap):
     return '<script src="%sapps.js"></script>' % ap
 
 
-def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, footer_fn, script="", noindex=False, ap="/apps/assets/", head_extra=""):
+def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, footer_fn, script="", noindex=False, ap="/apps/assets/", head_extra="", og=None):
+    og = og or "/img/og-default.png"
     hl = "".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, base, u) for l, u in alts.items())
     if "en" in alts:
         hl += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (base, alts["en"])
     ldj = "".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
     return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">%s%s'
-            '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:url" content="%s%s"><meta property="og:image" content="%s/img/og-default.png"><meta name="twitter:card" content="summary_large_image">'
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:url" content="%s%s"><meta property="og:image" content="%s%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s%s">'
             '<meta name="theme-color" content="#0a0e1a"><link rel="icon" href="/favicon.svg" type="image/svg+xml">%s%s%s</head><body>'
             '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s%s</body></html>'
             % (lang, esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
-               esc(title), esc(desc), base, canonical, base, css_tag(ap), "", ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), script))
+               esc(title), esc(desc), base, canonical, base, og, base, og, css_tag(ap), "", ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), script))
 
 
 def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_fn=None, ap="/apps/assets/", head_extra=""):
@@ -86,6 +89,11 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
     for f in ("apps.css", "apps.js"):
         shutil.copy(os.path.join(HERE, "static", f), a_out)
+    if os.path.isdir(os.path.join(HERE, "static", "og")):
+        shutil.copytree(os.path.join(HERE, "static", "og"), os.path.join(a_out, "og"))
+    def og_for(key, lang):
+        name = key if key.startswith("cmp-") else "%s-%s" % (key, lang)
+        return "/apps/assets/og/%s.png" % name if os.path.exists(os.path.join(HERE, "static", "og", name + ".png")) else None
     art = {l: articles(l) for l in LANGS}
     metas = {t: jload(os.path.join(HERE, "tools", t, "meta.json")) for t in TOOLS if os.path.exists(os.path.join(HERE, "tools", t, "meta.json"))}
     built = []
@@ -101,7 +109,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
         alts = {l: PREFIX[l] + "/apps/" for l in LANGS}
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": ui0["idx_h1"], "description": ui0["idx_sub"], "url": base + PREFIX[lang] + "/apps/"}]
         d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps"); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, ui0["idx_title"], ui0["idx_sub"], PREFIX[lang] + "/apps/", alts, ld, body, ui0, header_fn, footer_fn, ap=ap, head_extra=head_extra))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, ui0["idx_title"], ui0["idx_sub"], PREFIX[lang] + "/apps/", alts, ld, body, ui0, header_fn, footer_fn, ap=ap, head_extra=head_extra, og=og_for("hub", lang)))
         built.append(PREFIX[lang] + "/apps/")
         for t, m in metas.items():
             c = L(lang, m["lang"]); ui = dict(ui0); ui.update(L(lang, m["ui"]))
@@ -138,12 +146,14 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             inl = "".join('<script id="data-%s" type="application/json">%s</script>' % (k, open(os.path.join(HERE, "data", k + ".json"), encoding="utf-8").read().replace("</", "<\\/")) for k in m.get("data", []))
             script = ('<script id="i18n" type="application/json">%s</script>%s%s<script>%s</script>' % (ui_json, inl, js_tag(ap), tool_js))
             d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps", t); os.makedirs(d, exist_ok=True)
-            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, c["title"], c["desc"], url, alts, ld, body, ui, header_fn, footer_fn, script, ap=ap, head_extra=head_extra))
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, c["title"], c["desc"], url, alts, ld, body, ui, header_fn, footer_fn, script, ap=ap, head_extra=head_extra, og=og_for("tool-" + t, lang)))
             built.append(url)
+    mj = jload(os.path.join(HERE, "data", "models.json"))
+    built += _cmp.build(mj, LANGS, PREFIX, base, out_dir, page, header_fn, footer_fn, ap, head_extra, lambda l: common[l], og_for)
     # sitemap fragment for the website session (urls + hreflang)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for u in built:
-        slug = u.replace("/vi/apps/", "/apps/")
+        slug = u[3:] if u.startswith("/vi/") else u
         sm.append("<url><loc>%s%s</loc>%s</url>" % (base, u, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, base, PREFIX[l] + slug) for l in LANGS)))
     sm.append("</urlset>")
     open(os.path.join(out_dir, "apps", "sitemap-apps.xml"), "w", encoding="utf-8").write("\n".join(sm))

@@ -218,3 +218,4 @@ table tbody tr{height:44px}th{height:36px}table.sticky th{position:sticky;top:56
 .grid.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
 @media(max-width:1100px){.ktiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.ktiles{grid-template-columns:1fr 1fr}.grid.g3{grid-template-columns:1fr}.kt .v{font-size:24px}}
+.brand img{border-radius:7px;flex:none}

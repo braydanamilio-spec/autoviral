@@ -1,0 +1,119 @@
+# Free AI Tools Workflow: A Working Checklist
+
+> A checklist that chains free AI tools for planning, research, drafting, editing and visuals, with a limits log and a rule for when to pay.
+
+```
+Tool | Stage | Limit type | Reset | Trains on my data? | Commercial use OK? | Source URL | Date checked
+```
+
+That one line is the most useful habit in this guide: a **limits log**, one row per free tool. Free tiers change often, so the durable skill is checking them quickly, not memorising numbers. Below is the whole workflow as a checklist you can tick through for every project: plan, research, draft, edit, visuals, publish. We deliberately avoid quoting exact limits; open each vendor's page and write down what it says today.
+
+## Setup: before you start any project
+
+- [ ] Create the limits log (above) in a plain text file you control, so notes can move between tools.
+- [ ] For each tool you plan to use, fill in its row from the official page, not from a blog.
+- [ ] Re-check any row older than a month before depending on it.
+- [ ] Turn off training or history where the tool lets you (see the privacy group below).
+- [ ] Decide which tool is for which stage, so the biggest model is saved for the hard step.
+
+## Stage 1 and 2: plan and research
+
+- [ ] Write four lines in your own words: the goal, the audience, the format and the constraints (length, deadline, tone).
+- [ ] Paste them into a general assistant and ask for an outline plus the questions it needs answered. Use the habits from our [prompt guide](https://aistepguide.com/guides/write-better-prompts/): clear goal, context, format.
+- [ ] Load trustworthy sources into a document-based research tool such as Google's NotebookLM. It is the [RAG](https://aistepguide.com/guides/rag-for-beginners/) idea packaged as a product.
+- [ ] Ask for summaries, comparisons and quotes **with locations**, then open the locations.
+- [ ] Prefer primary sources: official documentation, papers, company announcements.
+- [ ] Treat any statistic without a source as unverified, and do not publish it. The [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a good primary reference for thinking about AI risk.
+- [ ] Write down the date you checked each fast-changing fact.
+
+## Stage 3 and 4: draft and edit
+
+- [ ] Give the assistant the outline, your notes and the audience; ask for one section at a time. Short, specific requests use fewer [tokens](https://aistepguide.com/guides/what-are-tokens/).
+- [ ] Paste a short sample of your own writing and ask it to match the tone.
+- [ ] If you hit a limit, switch tools for the next section or wait for the reset.
+- [ ] Switch roles for editing: use the assistant as editor, not author. Ask it to list claims needing a source, find sentences over 25 words, flag jargon, and check names, dates and numbers.
+- [ ] Read the piece aloud yourself and fix anything that sounds wrong.
+- [ ] Run a plain spell and grammar check.
+
+## Stage 5 and 6: visuals and publish
+
+- [ ] Check the licence and usage terms for commercial use of generated or template images.
+- [ ] Add alt text to important images.
+- [ ] Do not generate misleading images of real people.
+- [ ] Disclose AI-generated media where the platform requires it or readers would reasonably want to know.
+- [ ] Verify facts and numbers against sources, and make sure no private or confidential information is included.
+- [ ] Click every link; confirm disclosures (AI assistance, affiliate links) are present.
+- [ ] Have a human, preferably not only the author, read it.
+- [ ] After publishing, note what readers asked or misunderstood and feed it into your next plan.
+
+## Making free limits last
+
+- [ ] Use the smallest tool that does the job.
+- [ ] Start fresh chats for new tasks so old context does not pile up (see the [context window guide](https://aistepguide.com/guides/context-window-explained/)).
+- [ ] Batch questions into one well-structured message.
+- [ ] Cap the output: "five bullets" or "under 150 words".
+- [ ] Keep a prompt library of templates that already work.
+- [ ] Plan heavy tasks around quota resets.
+
+## Privacy group
+
+- [ ] Read the privacy settings of every free tool. Free services may handle data differently from paid or business plans.
+- [ ] Never paste passwords, customer lists, unreleased financials or other confidential material into a tool you have not vetted.
+- [ ] Use the [privacy checklist](https://aistepguide.com/guides/ai-privacy-settings-checklist/) for the full settings walk-through.
+
+## Go deeper: what the primary sources say, and when to pay
+
+**Checked 2026-12-02.** Google's help pages now title NotebookLM as "Gemini Notebook". Its [usage limits page](https://support.google.com/notebooklm/answer/17670842) gives no fixed number for the free "standard" tier, says quota refreshes every 5 hours until a weekly limit, and warns that limits may change. Its [plans page](https://support.google.com/notebooklm/answer/16213268) lists 100 notebooks per user and 50 sources per notebook without a plan. OpenAI's [data controls page](https://help.openai.com/en/articles/7730893-data-controls-faq) says the "Improve the model for everyone" setting is on by default for personal accounts and can be turned off while keeping history. For a product-by-product comparison see [best free AI tools](https://aistepguide.com/guides/best-free-ai-tools/).
+
+**Decision rule: when to pay.** Pay only if all three hold: the same limit blocks you at least weekly, the task earns or saves you money, and no free alternative covers that stage. Otherwise rotate tools by stage. The trade-off: rotating costs copy-paste time, and your notes must live in a plain file you control.
+
+**Pitfalls**
+
+- Trusting a blog's quoted limit; numbers go stale in weeks.
+- Feedback buttons can change what is eligible for training on some services. Read the settings page, not only the toggle name.
+- Mixing client or customer material into a free consumer account.
+- Publishing a number the assistant produced without opening its source.
+
+**When this does NOT apply.** If you work under an employer or school account, the organisation's terms and data controls replace the consumer rules above; ask your administrator. Teams that need audit trails or guaranteed limits should look at business plans instead.
+
+Download the free workflow checklist below (@res:free-workflow) and reuse it for every project.
+
+## Key takeaways
+
+- Chain tools by stage: plan, research, draft, edit, visuals, publish.
+- Keep a limits log filled from official pages and re-check it monthly.
+- Treat AI as drafting and editing help, not as a source of truth.
+- Pay for one proven bottleneck, not for every tool.
+- Protect privacy and disclose AI assistance where appropriate.
+
+### Sources (checked 2026-12-02)
+
+- [Gemini Notebook (NotebookLM) usage limits](https://support.google.com/notebooklm/answer/17670842)
+- [Gemini Notebook (NotebookLM) plans](https://support.google.com/notebooklm/answer/16213268)
+- [OpenAI, Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+## FAQ
+
+### Which free AI tool is the best?
+
+There is no single best tool. Different assistants are stronger at different tasks, and their free plans and models change often. Try two or three on your own tasks and keep the ones that suit you.
+
+### Can I use AI-generated content commercially?
+
+Often yes, but it depends on each tool's terms, on local law and on the platform where you publish. Read the license terms and disclose AI use when required.
+
+### How do I avoid wrong facts?
+
+Ask for sources, open them, cross-check with primary documents and never publish unverified statistics. Models can sound confident when they are wrong.
+
+### Do free plans protect my data?
+
+Not necessarily. Terms vary. Check the privacy settings and avoid pasting confidential material.
+
+### What if I run out of free usage mid-project?
+
+Save your notes in a plain file, switch to another tool for the next step, or wait for the reset. Planning in stages makes this easy.
+
+---
+AI Step Guide · https://aistepguide.com/guides/free-ai-tools-workflow/

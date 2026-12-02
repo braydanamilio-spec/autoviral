@@ -17,7 +17,7 @@ def mark_elems(c, size, frac, cx=None, cy=None, theme="dark", spark=None, cut_ti
 def icon(c, size, frac, radius=0.0, theme="dark", ss=None):
     """square icon. c2: gradient tile fills canvas; others: ink tile + mark."""
     ss = ss or (6 if size < 64 else 3); R = size*radius
-    if c in ("c2", "c6"):
+    if c in ("c2", "c6", "c7", "c8"):
         el, _ = M.place(c, 0, 0, size*frac, theme); parts = el[1:]
         h = size*frac; w = h
         base = [("rr", 0, 0, size, size, R if radius else size*0.0, "G")]
@@ -38,8 +38,8 @@ def write_ico(path, pngs):
     open(path, "wb").write(hdr + ent + body)
 
 def favicon_svg(c):
-    el, _ = M.place(c, 0, 0, 64*(0.86 if c in ("c2", "c6") else 0.66), "dark")
-    if c in ("c2", "c6"):
+    el, _ = M.place(c, 0, 0, 64*(0.86 if c in ("c2", "c6", "c7", "c8") else 0.66), "dark")
+    if c in ("c2", "c6", "c7", "c8"):
         el, _ = M.place(c, 0, 0, 64, "dark")
     else:
         el = [("rr", 0, 0, 64, 64, 14, L.BG)] + L.tf(el, (64 - M.place(c, 0, 0, 64*0.66)[1])/2, 64*0.17, 1)
@@ -81,20 +81,20 @@ def kit(c, channels=True):
     open(os.path.join(fav, "favicon.svg"), "w").write(favicon_svg(c))
     pe = M.place(c, 0, 0, 14, "dark")[0]; 
     el, w = M.place(c, 0, 0, 14, "dark"); 
-    mono = [e for e in el if not (c in ("c2", "c6") and e is el[0])]
+    mono = [e for e in el if not (c in ("c2", "c6", "c7", "c8") and e is el[0])]
     pin = []
     for e in mono:
         k = e[0]; e = list(e); e[-1] = "#000000"; pin.append(tuple(e))
     open(os.path.join(fav, "safari-pinned-tab.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><title>AI Step Guide</title>%s</svg>\n' % L.svg_elems(L.tf(pin, (16 - w)/2, 1, 1)))
     for n in (16, 32, 48):
-        im = icon(c, n, 1.0 if c in ("c2", "c6") else 0.74, 0.22); im.save(os.path.join(fav, "favicon-%d.png" % n))
+        im = icon(c, n, 1.0 if c in ("c2", "c6", "c7", "c8") else 0.74, 0.22); im.save(os.path.join(fav, "favicon-%d.png" % n))
     write_ico(os.path.join(fav, "favicon.ico"), [os.path.join(fav, "favicon-%d.png" % n) for n in (16, 32, 48)])
-    icon(c, 180, 1.0 if c in ("c2", "c6") else 0.66, 0).convert("RGB").save(os.path.join(fav, "apple-touch-icon.png"))
-    icon(c, 192, 1.0 if c in ("c2", "c6") else 0.66, 0.2).save(os.path.join(fav, "android-chrome-192x192.png"))
-    icon(c, 512, 1.0 if c in ("c2", "c6") else 0.66, 0.2).save(os.path.join(fav, "android-chrome-512x512.png"))
-    icon(c, 512, 0.62 if c in ("c2", "c6") else 0.46, 0).convert("RGB").save(os.path.join(fav, "maskable-512x512.png"))
-    icon(c, 150, 1.0 if c in ("c2", "c6") else 0.66, 0).convert("RGB").save(os.path.join(fav, "mstile-150x150.png"))
-    icon(c, 310, 1.0 if c in ("c2", "c6") else 0.66, 0).convert("RGB").save(os.path.join(fav, "mstile-310x310.png"))
+    icon(c, 180, 1.0 if c in ("c2", "c6", "c7", "c8") else 0.66, 0).convert("RGB").save(os.path.join(fav, "apple-touch-icon.png"))
+    icon(c, 192, 1.0 if c in ("c2", "c6", "c7", "c8") else 0.66, 0.2).save(os.path.join(fav, "android-chrome-192x192.png"))
+    icon(c, 512, 1.0 if c in ("c2", "c6", "c7", "c8") else 0.66, 0.2).save(os.path.join(fav, "android-chrome-512x512.png"))
+    icon(c, 512, 0.62 if c in ("c2", "c6", "c7", "c8") else 0.46, 0).convert("RGB").save(os.path.join(fav, "maskable-512x512.png"))
+    icon(c, 150, 1.0 if c in ("c2", "c6", "c7", "c8") else 0.66, 0).convert("RGB").save(os.path.join(fav, "mstile-150x150.png"))
+    icon(c, 310, 1.0 if c in ("c2", "c6", "c7", "c8") else 0.66, 0).convert("RGB").save(os.path.join(fav, "mstile-310x310.png"))
     open(os.path.join(fav, "site.webmanifest"), "w").write(json.dumps({"name": "AI Step Guide", "short_name": "AI Step", "description": "Learn AI tools one step at a time.", "start_url": "/", "display": "standalone", "background_color": L.BG, "theme_color": L.BG,
         "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "/maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=2) + "\n")
     open(os.path.join(fav, "browserconfig.xml"), "w").write('<?xml version="1.0" encoding="utf-8"?>\n<browserconfig><msapplication><tile><square150x150logo src="/mstile-150x150.png"/><square310x310logo src="/mstile-310x310.png"/><TileColor>#0a0e1a</TileColor></tile></msapplication></browserconfig>\n')
@@ -111,7 +111,7 @@ def kit(c, channels=True):
             for S, nm in ((800, "yt-avatar-800"), (1080, "fb-avatar-1080")):
                 im = Image.new("RGBA", (S, S), rgb(L.BG if th == "dark" else "#f4f7fb") + (255,))
                 h = S*0.46; el, w = M.place(c, 0, 0, h, th); el = L.tf(el, (S - w)/2, S*0.2, 1)
-                if c in ("c2", "c6") and True: pass
+                if c in ("c2", "c6", "c7", "c8") and True: pass
                 im.alpha_composite(M.raster(el, S, S, None, 2 if S > 900 else 3, th))
                 d = ImageDraw.Draw(im); t = CODES[lang]; f = fnt(S*0.095); tw = d.textlength(t, font=f); d.text(((S - tw)/2, S*0.74), t, font=f, fill=rgb(M.GA if th == "dark" else M.GA_L))
                 im.convert("RGB").save(os.path.join(cd, nm + v + ".png"))

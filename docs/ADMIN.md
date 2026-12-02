@@ -107,3 +107,11 @@ Dashboard reads **one** doc per refresh: `{updated_at, days:[{d,visits,yt_views,
 - Analytics rebuilt: 6 big KPI tiles, 14/28/90 dual-axis chart with hover tooltips, countries top10 with flags, top posts, sources/devices/browsers/languages, Core Web Vitals, Search Console CSV.
 
 - v9: mapper now follows docs/METRICS.md real schema (web.daily/hourly_48h/windows[14|28|90]/web_vitals_p75_28d, system.ci.failed_24h + workflows_7d). CI banner reads cached system.json (no GitHub API call from the browser on live). status not_connected → honest card with `reason`; status error → "dữ liệu cũ từ last_ok_at". Not wired yet: facebook.json, youtube.json, content.json, quota.json cards; no "online now" (shows 48h views).
+
+## v10 hardening (WP-E)
+- Listener audit: dashboard uses **no** onSnapshot/realtime listeners (grep clean); all reads are one-shot with limit() (channels 30, videos 200, activity 30, stats 30, admins 50, connections 60, lazy lists 50–100). Nothing to detach.
+- Isolation: CSP without unsafe-inline scripts, frame-ancestors none, COOP same-origin-allow-popups (popup sign-in), CORP same-origin, no third-party scripts except gstatic/apis.google.com for Firebase auth. `website` must mirror root firebase.json headers on /admin/**.
+- Errors: global error/unhandledrejection handlers (toast); network failure on live keeps live mode, shows last cached data or empty states + red notice (never demo data); skeleton while loading; list views cap rows (150/100).
+- Brand: favicon + sidebar/login mark from brand/final3/favicon (dashboard/img).
+- Newsletter: Send page lists `subscribers` (≤50 lazy, demo only in ?demo=1); fields email, lang, at, status — adjust when WP-D data exists.
+- Rules: firestore.rules.proposal (not deployed).

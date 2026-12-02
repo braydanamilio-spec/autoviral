@@ -7,6 +7,7 @@ function buildNav(){var rv=S.vid.filter(function(v){return v.stage==='review'}).
  $('nav').innerHTML=window.NAVG.map(function(g){return (g[0]?'<div class="gh">'+t(g[0])+'</div>':'')+g[1].map(function(p){var i=PAGES.indexOf(p),b=bd[p];return '<a href="#'+p+'" data-p="'+p+'" class="'+(p===CUR?'on':'')+'" title="g'+(i+1)+'">'+ic(p)+'<span>'+t('nav_'+p)+'</span>'+(p==='overview'&&rv?'<span class="cnt hot">'+rv+'</span>':'')+(b&&b[0]?'<span class="cnt '+b[1]+'">'+b[0]+'</span>':'')+'</a>'}).join('')}).join('');
  var tab=['overview','pipeline','calendar','review'];$('tabbar').innerHTML=tab.map(function(p){return '<a href="#'+p+'" data-p="'+p+'" class="'+(p===CUR?'on':'')+'">'+ic(p)+t('nav_'+p)+'</a>'}).join('')+'<a id="tab-more" role="button" tabindex="0">'+ic('more')+t('nav_more')+'</a>'}
 function banner(){var d=Object.keys(S.demo).filter(function(k){return S.demo[k]}),b=$('banner');
+ if(S.loadErr){b.classList.remove('hide');b.innerHTML='<span><b>Không tải được dữ liệu</b> ('+esc(S.loadErr)+'). Đang hiển thị bản lưu gần nhất nếu có. Kiểm tra mạng rồi bấm ⟳.</span>';return}
  if(!d.length||CUR!=='overview'){b.classList.add('hide');return}
  b.classList.remove('hide');b.innerHTML='<span><b>Dữ liệu mẫu</b> · '+d.length+' mục chưa có dữ liệu thật. Thao tác chỉ lưu trong trình duyệt.</span>'+(S.live?'<button class="btn sm" id="seedbtn">'+t('seed')+'</button>':'')}
 function render(){buildNav();banner();if(window.sysBanner)window.sysBanner();
@@ -17,7 +18,7 @@ function render(){buildNav();banner();if(window.sysBanner)window.sysBanner();
 window.CURPAGE=function(){return CUR};window.rerender=function(){render()};
 function go(p){if(p==='site')p='content';if(PAGES.indexOf(p)<0)p='overview';CUR=p;document.querySelector('.side').classList.remove('open');if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);render();window.scrollTo(0,0)}
 window.go=go;
-async function refresh(force){var b=$('refbtn');b.disabled=true;try{await loadAll(force);render();if(force)toast(t('refreshed'))}catch(e){console.warn(e);toast(String(e.code||e.message||e))}b.disabled=false}
+async function refresh(force){var b=$('refbtn');b.disabled=true;try{S.loadErr=null;await loadAll(force);render();if(force)toast(t('refreshed'))}catch(e){console.warn(e);toast(String(e.code||e.message||e))}b.disabled=false}
 async function boot(){
  document.documentElement.lang=LANG;
  try{var th=localStorage.getItem('avt');document.documentElement.dataset.theme=th==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}
@@ -30,10 +31,11 @@ async function boot(){
   if(!u.emailVerified){lockOut('err','Email chưa được xác minh.',1);return}
   if(sessionExpired()){try{localStorage.removeItem('av2login')}catch(e){}lockOut('info','Phiên đã hết hạn (12 giờ). Vui lòng đăng nhập lại.',0);return}
   S.user=u.email;S.live=true;NOTE=null;showNote();$('gate').style.display='none';$('outbtn').classList.remove('hide');
-  try{await loadAll()}catch(e){console.warn(e);if(e.code==='permission-denied'){S.live=false;lockOut('err','Tài khoản '+u.email+' không có quyền quản trị. Chỉ tài khoản chủ dự án (theo Firestore rules) được phép.',1);return}S.live=false;await loadAll()}
+  try{await loadAll()}catch(e){console.warn(e);if(e.code==='permission-denied'){S.live=false;lockOut('err','Tài khoản '+u.email+' không có quyền quản trị. Chỉ tài khoản chủ dự án (theo Firestore rules) được phép.',1);return}S.loadErr=String(e.code||e.message||e);try{var rc=JSON.parse(localStorage.getItem('av2cache')||'null');if(rc&&rc.raw&&rc.u===S.user){window.applyRaw&&window.applyRaw(rc.raw);S.fromCache=true}else window.applyRaw&&window.applyRaw({})}catch(x){window.applyRaw&&window.applyRaw({})}}
   touchSeen();
   if(ls&&S.demo.settings)S.settings=ls;
   go((location.hash||'#overview').slice(1))})}
+window.addEventListener('error',function(e){try{console.warn('admin error',e.message)}catch(x){}});window.addEventListener('unhandledrejection',function(e){var r=e.reason||{};if(r.code==='permission-denied')return;try{toast('Lỗi: '+String(r.code||r.message||r).slice(0,120))}catch(x){}});
 var NOTE=null,SESSION=12*3600*1000,IDLE=30*60*1000,lastAct=Date.now();['click','keydown','pointermove','scroll'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true})});setInterval(function(){if(S.live&&Date.now()-lastAct>IDLE){lockOut('info','Đã đăng xuất do không hoạt động 30 phút.')}},60000);
 function showNote(){var n=$('gnote');if(!NOTE){n.className='gnote hide';return}n.className='gnote '+NOTE[0];n.textContent=NOTE[1];$('btn-other').classList.toggle('hide',!NOTE[2])}
 function lockOut(kind,text,other){NOTE=[kind,text,other];showNote();$('gate').style.display='grid';if(window.__fb)__fb.Au.signOut(__fb.auth)}

@@ -21,6 +21,10 @@ for x in m["models"]:
     i = x.get("id")
     if i in ids: err.append("duplicate id " + str(i))
     ids.add(i)
+    try:
+        if (today - datetime.date.fromisoformat(x["verified"])).days > max_age: warn.append("%s verified %s (older than %d days)" % (i, x["verified"], max_age))
+    except Exception:
+        err.append("%s missing/bad verified" % i)
     if x.get("p") not in m["providers"]: err.append("%s unknown provider" % i)
     for f in ("n", "in", "out", "ctx", "max"):
         if x.get(f) is None: err.append("%s missing %s" % (i, f))

@@ -41,6 +41,7 @@ function apply(raw){
  S.role=!S.live||S.empty.admins?'owner':(a?a.role:'viewer');S.bootstrap=S.live&&!!S.empty.admins;
  var m=JSON.parse(localStorage.getItem('av2local')||'null');if(m&&S.demo.videos)applyLocal(m);
 }
+window.applyRaw=function(raw){apply(raw)};
 function normVideo(v){v=Object.assign({},v);v.format=v.format||((v.duration_s||v.dur||0)>180?'long':'short');v.duration_s=v.duration_s||v.dur||0;
  v.channel=v.channel||('yt-'+v.lang);v.platform=v.platform||'youtube';v.disclosure=v.disclosure||{};v.title=v.title||v.id;return v}
 function applyLocal(m){S.vid.forEach(function(v){var o=m[v.id];if(o)Object.assign(v,o)})}

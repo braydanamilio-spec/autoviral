@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tempo: { description: 'atempo applied to every candidate', default: '1.22' }
-      mode: { description: 'clonevi = Qwen3-TTS-Base voice clone from VieNeu refs (vi) + Qwen3 CustomVoice/VoiceDesign vi vs VieNeu | voices2 = Qwen3 Aiden + Qwen3 VoiceDesign 1.7B (en/pt/de/fr) + VieNeu Mai Anh/Hai Dang/Thien Minh | full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | analyze = objective metrics of the emotion artifacts (run 46826750208) | emotion = VieNeu emotion cues + Kokoro am_puck prosody | round2 = VieNeu all voices+en/mix+prompt, Qwen3 Vietnamese, Kokoro voices | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
+      mode: { description: 'design2 = one designed voice per language (fixed seed) cloned via Qwen3-Base + ECAPA consistency check, also Aiden/Ryan/Kokoro/VieNeu | clonevi = Qwen3-TTS-Base voice clone from VieNeu refs (vi) + Qwen3 CustomVoice/VoiceDesign vi vs VieNeu | voices2 = Qwen3 Aiden + Qwen3 VoiceDesign 1.7B (en/pt/de/fr) + VieNeu Mai Anh/Hai Dang/Thien Minh | full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | analyze = objective metrics of the emotion artifacts (run 46826750208) | emotion = VieNeu emotion cues + Kokoro am_puck prosody | round2 = VieNeu all voices+en/mix+prompt, Qwen3 Vietnamese, Kokoro voices | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
 permissions: { contents: read }
 env:
   LAB_TEMPO: ${{ inputs.tempo }}
@@ -13,6 +13,63 @@ env:
 defaults:
   run: { working-directory: render/voice_lab }
 jobs:
+  d2-qwen:
+    if: ${{ inputs.mode == 'design2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-d2-qwen-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
+      - run: pip install -q soundfile numpy faster-whisper && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts
+        continue-on-error: true
+      - run: pip install -q speechbrain
+        continue-on-error: true
+      - run: python lab.py design2 qwen
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-design2-qwen, path: render/voice_lab/out/design2_qwen, retention-days: 14, if-no-files-found: ignore }
+  d2-kokoro:
+    if: ${{ inputs.mode == 'design2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-d2-kokoro-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
+      - run: pip install -q soundfile numpy && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2'
+        continue-on-error: true
+      - run: pip install -q speechbrain
+        continue-on-error: true
+      - run: python lab.py design2 cons-kokoro
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-design2-cons-kokoro, path: render/voice_lab/out/design2_cons-kokoro, retention-days: 14, if-no-files-found: ignore }
+  d2-vieneu:
+    if: ${{ inputs.mode == 'design2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
+      - run: pip install -q soundfile numpy && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
+        continue-on-error: true
+      - run: pip install -q speechbrain
+        continue-on-error: true
+      - run: python lab.py design2 cons-vieneu
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-design2-cons-vieneu, path: render/voice_lab/out/design2_cons-vieneu, retention-days: 14, if-no-files-found: ignore }
   cv-ref:
     if: ${{ inputs.mode == 'clonevi' }}
     runs-on: ubuntu-latest

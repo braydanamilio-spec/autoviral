@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0f131f">
+<html lang="vi" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0f131f"><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>AutoViral Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
@@ -223,16 +223,17 @@ table tbody tr{height:44px}th{height:36px}table.sticky th{position:sticky;top:56
 .grid.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
 @media(max-width:1100px){.ktiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.ktiles{grid-template-columns:1fr 1fr}.grid.g3{grid-template-columns:1fr}.kt .v{font-size:24px}}
+.brand img{border-radius:7px;flex:none}
 </style>
 </head><body>
-<div id="gate"><main class="lcard"><div class="brand" style="justify-content:center;padding-bottom:6px"><i>▶</i> AutoViral Studio</div><h1>Đăng nhập quản trị</h1>
+<div id="gate"><main class="lcard"><div class="brand" style="justify-content:center;padding-bottom:6px"><img src="img/favicon.svg" alt="" width="28" height="28"> AutoViral Studio</div><h1>Đăng nhập quản trị</h1>
 <p class="sub">Chỉ tài khoản chủ dự án được phép. Phiên tự hết hạn sau 12 giờ.</p>
 <div id="gnote" class="gnote hide" role="alert"></div>
 <button class="gbtn" id="gbtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Đăng nhập với Google</button>
 <button class="btn hide" id="btn-other" style="margin-top:8px;width:100%;justify-content:center">Dùng tài khoản khác</button>
 <p class="sub" style="margin-top:18px"><a href="https://aistepguide.com">← Về website</a></p></main></div>
 <div class="app">
-<aside class="side"><div class="brand"><i>▶</i> AutoViral <span class="adm-tag">ADMIN</span></div>
+<aside class="side"><div class="brand"><img src="img/favicon.svg" alt="" width="26" height="26"> AutoViral <span class="adm-tag">ADMIN</span></div>
 <nav class="nav" id="nav" aria-label="Main"></nav>
 <div class="sfoot"><div class="row"><button class="btn sm" id="themebtn" title="t">◐ <span class="mono">T</span></button><button class="btn sm" id="langbtn" title="Language">VI</button><button class="btn sm hide" id="outbtn">⎋</button></div><div id="mode" class="mono" style="font-size:10.5px;word-break:break-all"></div><div id="age" class="mono" style="font-size:10px"></div></div></aside>
 <div class="main">
@@ -406,6 +407,7 @@ function apply(raw){
  S.role=!S.live||S.empty.admins?'owner':(a?a.role:'viewer');S.bootstrap=S.live&&!!S.empty.admins;
  var m=JSON.parse(localStorage.getItem('av2local')||'null');if(m&&S.demo.videos)applyLocal(m);
 }
+window.applyRaw=function(raw){apply(raw)};
 function normVideo(v){v=Object.assign({},v);v.format=v.format||((v.duration_s||v.dur||0)>180?'long':'short');v.duration_s=v.duration_s||v.dur||0;
  v.channel=v.channel||('yt-'+v.lang);v.platform=v.platform||'youtube';v.disclosure=v.disclosure||{};v.title=v.title||v.id;return v}
 function applyLocal(m){S.vid.forEach(function(v){var o=m[v.id];if(o)Object.assign(v,o)})}
@@ -681,7 +683,8 @@ var iso=function(d,h){var x=new Date();x.setDate(x.getDate()-d);x.setHours(x.get
 var DEMO3={inbox:[{id:'m1',at:iso(0,2),from:'Marta S.',email:'marta@example.com',subject:'Hợp tác tài trợ kênh pt-BR',body:'Chào team, bên mình muốn tài trợ 1 video về công cụ học ngoại ngữ…',kind:'partners',status:'new'},{id:'m2',at:iso(1,5),from:'Jean D.',email:'jean@example.com',subject:'Question about the French channel',body:'Do you plan weekly uploads for the FR channel?',kind:'contact',status:'new'},{id:'m3',at:iso(3,1),from:'Press desk',email:'press@example.org',subject:'Interview request',body:'We would like a short interview about AI-assisted video…',kind:'press',status:'read'}],
  reports:[{id:'r1',at:iso(0,9),type:'error',url:'/en/articles/example-guide/',msg:'Link ở mục 3 bị hỏng.',status:'new'},{id:'r2',at:iso(2,3),type:'dmca',url:'/pt-br/articles/example/',msg:'Yêu cầu gỡ nội dung (mẫu).',status:'new'}],
  notices:[{id:'n1',at:iso(1,0),title:'Bản tin tuần (nháp)',body:'Tuần này: 3 công cụ miễn phí mới…',audience:'all',status:'draft'}]};
-var X={inbox:null,reports:null,notices:null,loading:{}};
+var X={inbox:null,reports:null,notices:null,subscribers:null,loading:{}};
+DEMO3.subscribers=[{id:'s1',at:iso(1,2),email:'reader1@example.com',lang:'en',status:'active'},{id:'s2',at:iso(2,4),email:'reader2@example.com',lang:'pt-BR',status:'active'}];
 function lazy(k,order){if(X[k]||X.loading[k])return;X.loading[k]=1;(S.live?window.fsList(k,50,order||'at'):Promise.resolve([])).then(function(l){X[k]=l.length||S.live?l:DEMO3[k].map(function(x){return Object.assign({demo:1},x)});X.loading[k]=0;if(window.CURPAGE&&window.CURPAGE()===k)window.rerender()}).catch(function(e){X[k]=S.live?[]:DEMO3[k].map(function(x){return Object.assign({demo:1},x)});X.loading[k]=0;window.rerender&&window.rerender()})}
 /* ---- CI status (GitHub public API, cached 10 min) ---- */
 var CI=window.CI={runs:null,fails:0,err:null,at:0};
@@ -729,7 +732,10 @@ function listView(k,title,cols,empty){lazy(k);var l=X[k];if(!l)return '<div clas
 R.inbox=function(){return listView('inbox','Hộp thư liên hệ',function(x){return [x.subject||'(không tiêu đề)',(x.from||'')+' <'+(x.email||'')+'> · '+(x.kind||'')]},'Chưa có tin nhắn.')+
  '<details class="more"><summary>Nguồn dữ liệu (miễn phí): chọn 1</summary><ol class="steps"><li><b>Chỉ email</b> (đang dùng): Worker gửi về Gmail qua Email Routing; hộp thư này chỉ là phím tắt. Không cần làm gì.</li><li><b>Worker → Firestore</b> (khuyên dùng): Worker liên hệ ghi thêm 1 tài liệu vào <span class="mono">inbox/{id}</span> {at, from, email, subject, body, kind, status:"new"} bằng Firestore REST với service account lưu ở Cloudflare Secret. Rules hiện tại đã chỉ cho owner đọc/ghi; Worker dùng service account nên không cần mở rules.</li><li><b>Worker → KV/D1</b>: lưu ở Cloudflare, admin đọc qua endpoint Worker yêu cầu Firebase ID token (cần code xác minh token). Phức tạp hơn, bỏ qua trừ khi vượt gói Firestore.</li></ol></details>'};
 R.reports=function(){return listView('reports','Báo lỗi & DMCA',function(x){return [(x.type==='dmca'?'DMCA · ':'Lỗi · ')+(x.url||''),x.type||'']},'Chưa có báo cáo.')+'<div class="sub" style="margin-top:8px">Cần nút “Báo lỗi / DMCA” trên website ghi vào <span class="mono">reports/{id}</span> {at, type: error|dmca, url, msg, status:"new"} (cùng Worker như hộp thư). DMCA: phản hồi trong 48 giờ, ghi lại ở nhật ký.</div>'};
-R.send=function(){lazy('notices');var l=X.notices||[];return '<div class="card focus"><h3>Soạn thông báo / bản tin</h3><div class="form"><label>Tiêu đề<input id="nt-t" placeholder="Bản tin tuần…"></label><label>Nội dung<textarea id="nt-b" rows="5" placeholder="Nội dung…"></textarea></label><label>Đối tượng<select id="nt-a"><option value="all">Tất cả</option><option value="subs">Người đăng ký bản tin</option><option value="accounts">Tài khoản web</option></select></label></div><div class="row" style="margin-top:10px"><button class="btn pri" data-v3="draft">Lưu nháp</button><span class="sub">Chưa gửi — chỉ lưu nháp. Gửi thật cần kênh email (Brevo/Resend gói miễn phí) — chờ chủ dự án chọn.</span></div></div>'+
+function subCount(){var l=X.subscribers;return l?'<span class="sub">'+l.length+(l[0]&&l[0].demo?' · mẫu':'')+'</span>':''}
+function subList(){var l=X.subscribers;if(!l)return '<div class="empty">Đang tải…</div>';if(!l.length)return '<div class="empty">Chưa có người đăng ký. Dữ liệu sẽ xuất hiện ở collection <span class="mono">subscribers</span> khi form bản tin trên website hoạt động.</div>';return '<table class="dtable"><thead><tr><th>Email</th><th>Ngôn ngữ</th><th>Ngày</th></tr></thead><tbody>'+l.slice(0,100).map(function(x){return '<tr><td>'+esc(x.email||x.id)+'</td><td>'+esc(x.lang||'')+'</td><td class="mono sub">'+(x.at?window.fmtDT(x.at):'')+'</td></tr>'}).join('')+'</tbody></table>'}
+R.send=function(){lazy('notices');lazy('subscribers');var l=X.notices||[];return '<div class="card focus"><h3>Soạn thông báo / bản tin</h3><div class="form"><label>Tiêu đề<input id="nt-t" placeholder="Bản tin tuần…"></label><label>Nội dung<textarea id="nt-b" rows="5" placeholder="Nội dung…"></textarea></label><label>Đối tượng<select id="nt-a"><option value="all">Tất cả</option><option value="subs">Người đăng ký bản tin</option><option value="accounts">Tài khoản web</option></select></label></div><div class="row" style="margin-top:10px"><button class="btn pri" data-v3="draft">Lưu nháp</button><span class="sub">Chưa gửi — chỉ lưu nháp. Gửi thật cần kênh email (Brevo/Resend gói miễn phí) — chờ chủ dự án chọn.</span></div></div>'+
+ '<div class="card" style="margin-top:12px"><h3>Người đăng ký bản tin '+subCount()+'</h3>'+subList()+'</div>'+
  '<div class="card" style="margin-top:12px"><h3>Bản nháp</h3>'+(l.length?l.map(function(n){return '<div class="trow"><div class="tinfo"><div class="tt">'+esc(n.title)+'</div><div class="sub">'+window.fmtDT(n.at)+' · '+esc(n.audience)+' · '+n.status+(n.demo?' · mẫu':'')+'</div></div><div class="tact"><button class="btn sm" data-v3="mark" data-k="notices" data-id="'+esc(n.id)+'" data-s="archived">Xoá nháp</button></div></div>'}).join(''):'<div class="empty">Chưa có bản nháp.</div>')+'</div>'};
 
 /* ---- Overview v5: Today ---- */
@@ -847,6 +853,7 @@ function buildNav(){var rv=S.vid.filter(function(v){return v.stage==='review'}).
  $('nav').innerHTML=window.NAVG.map(function(g){return (g[0]?'<div class="gh">'+t(g[0])+'</div>':'')+g[1].map(function(p){var i=PAGES.indexOf(p),b=bd[p];return '<a href="#'+p+'" data-p="'+p+'" class="'+(p===CUR?'on':'')+'" title="g'+(i+1)+'">'+ic(p)+'<span>'+t('nav_'+p)+'</span>'+(p==='overview'&&rv?'<span class="cnt hot">'+rv+'</span>':'')+(b&&b[0]?'<span class="cnt '+b[1]+'">'+b[0]+'</span>':'')+'</a>'}).join('')}).join('');
  var tab=['overview','pipeline','calendar','review'];$('tabbar').innerHTML=tab.map(function(p){return '<a href="#'+p+'" data-p="'+p+'" class="'+(p===CUR?'on':'')+'">'+ic(p)+t('nav_'+p)+'</a>'}).join('')+'<a id="tab-more" role="button" tabindex="0">'+ic('more')+t('nav_more')+'</a>'}
 function banner(){var d=Object.keys(S.demo).filter(function(k){return S.demo[k]}),b=$('banner');
+ if(S.loadErr){b.classList.remove('hide');b.innerHTML='<span><b>Không tải được dữ liệu</b> ('+esc(S.loadErr)+'). Đang hiển thị bản lưu gần nhất nếu có. Kiểm tra mạng rồi bấm ⟳.</span>';return}
  if(!d.length||CUR!=='overview'){b.classList.add('hide');return}
  b.classList.remove('hide');b.innerHTML='<span><b>Dữ liệu mẫu</b> · '+d.length+' mục chưa có dữ liệu thật. Thao tác chỉ lưu trong trình duyệt.</span>'+(S.live?'<button class="btn sm" id="seedbtn">'+t('seed')+'</button>':'')}
 function render(){buildNav();banner();if(window.sysBanner)window.sysBanner();
@@ -857,7 +864,7 @@ function render(){buildNav();banner();if(window.sysBanner)window.sysBanner();
 window.CURPAGE=function(){return CUR};window.rerender=function(){render()};
 function go(p){if(p==='site')p='content';if(PAGES.indexOf(p)<0)p='overview';CUR=p;document.querySelector('.side').classList.remove('open');if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);render();window.scrollTo(0,0)}
 window.go=go;
-async function refresh(force){var b=$('refbtn');b.disabled=true;try{await loadAll(force);render();if(force)toast(t('refreshed'))}catch(e){console.warn(e);toast(String(e.code||e.message||e))}b.disabled=false}
+async function refresh(force){var b=$('refbtn');b.disabled=true;try{S.loadErr=null;await loadAll(force);render();if(force)toast(t('refreshed'))}catch(e){console.warn(e);toast(String(e.code||e.message||e))}b.disabled=false}
 async function boot(){
  document.documentElement.lang=LANG;
  try{var th=localStorage.getItem('avt');document.documentElement.dataset.theme=th==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}
@@ -870,10 +877,11 @@ async function boot(){
   if(!u.emailVerified){lockOut('err','Email chưa được xác minh.',1);return}
   if(sessionExpired()){try{localStorage.removeItem('av2login')}catch(e){}lockOut('info','Phiên đã hết hạn (12 giờ). Vui lòng đăng nhập lại.',0);return}
   S.user=u.email;S.live=true;NOTE=null;showNote();$('gate').style.display='none';$('outbtn').classList.remove('hide');
-  try{await loadAll()}catch(e){console.warn(e);if(e.code==='permission-denied'){S.live=false;lockOut('err','Tài khoản '+u.email+' không có quyền quản trị. Chỉ tài khoản chủ dự án (theo Firestore rules) được phép.',1);return}S.live=false;await loadAll()}
+  try{await loadAll()}catch(e){console.warn(e);if(e.code==='permission-denied'){S.live=false;lockOut('err','Tài khoản '+u.email+' không có quyền quản trị. Chỉ tài khoản chủ dự án (theo Firestore rules) được phép.',1);return}S.loadErr=String(e.code||e.message||e);try{var rc=JSON.parse(localStorage.getItem('av2cache')||'null');if(rc&&rc.raw&&rc.u===S.user){window.applyRaw&&window.applyRaw(rc.raw);S.fromCache=true}else window.applyRaw&&window.applyRaw({})}catch(x){window.applyRaw&&window.applyRaw({})}}
   touchSeen();
   if(ls&&S.demo.settings)S.settings=ls;
   go((location.hash||'#overview').slice(1))})}
+window.addEventListener('error',function(e){try{console.warn('admin error',e.message)}catch(x){}});window.addEventListener('unhandledrejection',function(e){var r=e.reason||{};if(r.code==='permission-denied')return;try{toast('Lỗi: '+String(r.code||r.message||r).slice(0,120))}catch(x){}});
 var NOTE=null,SESSION=12*3600*1000,IDLE=30*60*1000,lastAct=Date.now();['click','keydown','pointermove','scroll'].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now()},{passive:true})});setInterval(function(){if(S.live&&Date.now()-lastAct>IDLE){lockOut('info','Đã đăng xuất do không hoạt động 30 phút.')}},60000);
 function showNote(){var n=$('gnote');if(!NOTE){n.className='gnote hide';return}n.className='gnote '+NOTE[0];n.textContent=NOTE[1];$('btn-other').classList.toggle('hide',!NOTE[2])}
 function lockOut(kind,text,other){NOTE=[kind,text,other];showNote();$('gate').style.display='grid';if(window.__fb)__fb.Au.signOut(__fb.auth)}

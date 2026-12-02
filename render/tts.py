@@ -31,6 +31,7 @@ QWEN_LANG = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "Fren
 CHAINS = {"vi": ["vieneu", "piper"], "en": ["kokoro", "qwen3", "piper"], "pt-BR": ["kokoro", "piper"], "fr": ["kokoro", "piper"], "de": ["qwen3", "piper"]}
 
 DEAD = set()   # providers whose package is missing in this job (skipped for the rest of the run)
+BANNED_VOICES = {"thiện minh", "thien minh"}   # owner rejected VieNeu "Thiện Minh": never use, not even as fallback
 STATS = {"calls": {}, "chars": {}, "fallbacks": []}
 
 # ---------------------------------------------------------------- ElevenLabs monthly budget (one global counter)
@@ -181,6 +182,7 @@ _VN = {}
 def _vieneu(text, lang, dest, voice=None):
     """VieNeu v3 Turbo, DEFAULT voice (Vieneu(); no voice arg), plain text (no respelling), temperature 0.8, chunks <=256 chars joined with 0.35 s. No [cue] tags (they drop words)."""
     if lang != "vi": return False
+    if voice and voice.strip().lower() in BANNED_VOICES: raise ValueError("VieNeu voice 'Thiện Minh' is banned by the owner")
     text = re.sub(r"\s*\[[^\]]{1,20}\]", "", text)
     from vieneu import Vieneu
     tts = _VN.get("m") or Vieneu(); _VN["m"] = tts; parts = []

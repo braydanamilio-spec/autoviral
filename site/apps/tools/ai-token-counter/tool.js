@@ -20,9 +20,12 @@ function report(){var q=cur;return [K.t('rep_title'),'model: '+q.m.n+' ('+q.m.id
 K.models().then(function(d){D=d;K.fillModels(mdl,d.models,d.providers);
  var s=K.state.get();mdl.value=s.m||'claude-sonnet-5-5';if(s.o)outT.value=s.o;if(s.r)req.value=s.r;if(s.x)ex.value=s.x;ta.value=s.t||K.t('pre1_text');
  K.badge($('#upd'),d);var a=$('#srcLink');a.href=d.providers.anthropic.price_src;a.textContent=K.t('sources_all');run()});
-[ta,mdl,outT,req,ex].forEach(function(el){el.addEventListener('input',run)});
+var runD=K.debounce(run,80);[ta,mdl,outT,req,ex].forEach(function(el){el.addEventListener('input',runD)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pre]');if(b){ta.value=K.t('pre'+b.getAttribute('data-pre')+'_text');run()}
  if(e.target.closest('[data-clear]')){ta.value='';run();ta.focus()}});
 $('#cpy').addEventListener('click',function(){K.copy(report(),this)});
+function cardOpts(){var q=cur;if(!q)return {};return {kicker:K.t('card_kick'),title:K.t('rep_title'),big:K.usd(q.c.cin+q.c.cout),sub:q.m.n+' · '+(q.e.exact?'':'≈ ')+K.num(q.e.n)+' → '+K.num(q.o)+' tokens × '+K.num(q.r),rows:[[K.t('k_tokens'),(q.e.exact?'':'≈ ')+K.num(q.e.n)],[K.t('in_price'),'$'+q.c.p.in+' / 1M'],[K.t('out_price'),'$'+q.c.p.out+' / 1M'],[K.t('updated'),D.updated]],foot:K.t('card_foot')}}
+$('#cardDl').addEventListener('click',function(){K.cardPng(cardOpts(),'token-cost.png')});
+$('#cardCp').addEventListener('click',function(){K.cardCopy(cardOpts(),this)});
 $('#dl').addEventListener('click',function(){K.download('token-estimate.txt',report())});
 })();

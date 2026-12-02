@@ -22,7 +22,14 @@ def c5(spark="#ffffff", ink=None):
 def c6(spark="#ffffff", ink=None):
     bars = [("rr", 10, 68, 34, 13, 4, "#ffffff"), ("rr", 28, 53, 34, 13, 4, "#ffffff"), ("rr", 46, 38, 34, 13, 4, "#ffffff")]
     return [("rr", 0, 0, 100, 100, 26, "G")] + bars + [("poly", star(80, 20, 11, 0.28), "#ffffff")], (0, 0, 100, 100)
-CONCEPTS = {"c6": ("Glass steps", c6), "c1": ("Stair + spark", c1), "c2": ("Stair tile", c2), "c3": ("Stepped S", c3), "c4": ("Stepping stones", c4), "c5": ("A-stair", c5)}
+def _ai(x, y, cap, w):
+    e, _ = L.glyph_text("AI", x, y, cap, lambda i: "#ffffff", w); return e
+def c7(spark="#ffffff", ink=None):   # AI top-left + 4 small steps + sparkle
+    bars = [("rr", 8 + i*17, 82 - i*13, 28, 10, 3.5, "#ffffff") for i in range(4)]
+    return [("rr", 0, 0, 100, 100, 26, "G")] + _ai(12, 13, 25, 1.75) + bars + [("poly", star(82, 21, 11, 0.28), "#ffffff")], (0, 0, 100, 100)
+def c8(spark="#ffffff", ink=None):   # big AI + sparkle (16px)
+    return [("rr", 0, 0, 100, 100, 26, "G")] + _ai(24, 28, 46, 1.4) + [("poly", star(80, 20, 12, 0.28), "#ffffff")], (0, 0, 100, 100)
+CONCEPTS = {"c7": ("AI+steps", c7), "c8": ("AI big", c8), "c6": ("Glass steps", c6), "c1": ("Stair + spark", c1), "c2": ("Stair tile", c2), "c3": ("Stepped S", c3), "c4": ("Stepping stones", c4), "c5": ("A-stair", c5)}
 
 def _bbox(elems):
     xs, ys = [], []
