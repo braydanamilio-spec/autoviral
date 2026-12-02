@@ -16,92 +16,71 @@ related: tokens, context, hallucination, prompts
 level: Beginner
 verified: 2026-12-02
 value: A runnable 15-line temperature and softmax demo that makes next-token sampling tangible, plus a decision table for when an LLM, a search engine or ordinary code is the right tool.
+format: explainer-deep
+opening: question
 ---
 
-A student once asked her teacher a fair question: "If it only guesses the next word, how can it write a whole essay?" The teacher smiled and played a game. "The cat sat on the..." The class said "mat". "Once upon a..." Everyone said "time". Then she asked them to keep going, one word at a time, for a full paragraph, and the room slowly realised that guessing the next word, over and over, can build something that looks like thought. That game is the heart of this guide to **what an LLM is**.
+If a large language model only guesses the next word, how can it write a whole essay? The honest answer is that "guessing the next word" is a much richer job than it sounds, and this guide explains **what an LLM is** by taking the machine apart in layers. An LLM, or large language model, is the technology behind ChatGPT, Claude, Gemini and many other assistants. You need no maths, but we do go all the way down to a runnable demo.
 
-An LLM, or large language model, is the technology behind ChatGPT, Claude, Gemini and many other assistants. You do not need maths to understand the main ideas. By the end you will know what the model is doing, how it learned, why it is sometimes confidently wrong and what that means for how you use it.
+## One analogy: autocomplete that read a library
 
-## What does LLM stand for?
+Picture the suggestion bar above your phone keyboard. It offers three words after "see you". Now imagine a version trained not on your texts but on an enormous collection of books, articles, code and conversations, and trained to follow instructions rather than only to continue sentences. Give it "The cat sat on the" and it favours "mat" or "floor". Give it a paragraph, then ask it to keep going, and it keeps choosing the next piece, again and again.
 
-LLM means **large language model**.
+The analogy has limits, and we mark them as we go. A phone keyboard looks at the last word or two. An LLM looks at everything in the conversation so far. That difference is where the essay comes from.
 
-- **Language** because it works with text (and in many modern systems also images, audio or code).
-- **Model** because it is a mathematical system that has learned patterns from examples, not a database of facts and not a person.
-- **Large** because it contains a huge number of adjustable internal numbers, called parameters, and was trained on a very large amount of text. Exact sizes vary by model and are often not published, so be sceptical of any single number you see quoted.
+## The whole machine in one diagram
 
-A good everyday picture is autocomplete on your phone, scaled up enormously and trained to follow instructions. The prediction idea is the same; the ability is far greater.
+```text
+your text
+   |
+   v
+[ 1. Tokenizer ]    "The cat sat" -> [The][ cat][ sat]  -> numbers
+   |
+   v
+[ 2. Transformer ]  many layers; attention decides which earlier
+   |                tokens matter for the next one
+   v
+[ 3. Scores ]       one score per possible next token
+   |
+   v
+[ 4. Sampling ]     softmax -> probabilities -> pick one (temperature)
+   |
+   v
+new token --> appended to the text --> back to step 1 (repeat)
+```
 
-## Step 1: Text becomes tokens
+Every reply is this loop run many times. Training decides the numbers inside step 2. Everything else is bookkeeping.
 
-Models do not read words the way you do. Text is cut into small pieces called **tokens**: sometimes a whole word, sometimes part of a word, a punctuation mark or a space. Each token is converted into a list of numbers. Everything the model does happens on those numbers.
+## Internals, layer by layer
 
-This matters in practice because limits, speed and billing are usually counted in tokens, not words. Our guide to [what tokens are](@guide:tokens) explains it with examples, and our free [tokens cheat sheet](@res:tokens) lets you estimate costs and limits.
+### Tokens: what the model actually reads
 
-## Step 2: Predict the next token
+Models do not read words as you do. Text is cut into **tokens**: sometimes a whole word, sometimes part of a word, a punctuation mark or a space. Each token becomes a list of numbers. Limits, speed and billing are usually counted in tokens, not words. Our guide to [what tokens are](@guide:tokens) has examples, and the free [tokens cheat sheet](@res:tokens) helps you estimate costs and limits.
 
-Given all the tokens so far, the model produces a probability for every possible next token. "The cat sat on the" gives high probability to "mat", "floor" and "sofa", and tiny probability to "democracy". Then one token is chosen, added to the text and the whole process repeats.
+### Attention: how "it" finds its noun
 
-That is the entire loop for generating a reply:
+The key invention is the **transformer**, introduced in the 2017 paper [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Its attention mechanism lets the model weigh which earlier tokens matter most for the next one. In "The trophy did not fit in the suitcase because it was too big", attention helps connect "it" with "trophy", not "suitcase". Stacking many such layers lets the model hold the thread of an essay for paragraphs. This is the part the phone-keyboard analogy cannot explain.
 
-1. Read all the tokens in the conversation.
-2. Calculate probabilities for the next token.
-3. Pick one, following a setting that controls how adventurous the choice is.
-4. Add it to the text.
-5. Repeat until the answer is finished.
+### Training: where the numbers come from
 
-The choice in step 3 is why the same question can give different answers. Settings such as temperature control how much randomness is allowed; our [prompting guide](@guide:prompts) shows how to experiment with them.
-
-## Step 3: How can guessing produce an essay?
-
-Here is the part that surprises people. To predict the next token well across billions of sentences, a model has to pick up many things about language and the world described in it: grammar, style, common facts, how arguments are structured, how code is formatted, what a polite refusal sounds like. Prediction is a simple goal, but doing it well requires building a rich internal picture of how text works.
-
-A key invention here is the **transformer**, introduced in the 2017 paper [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Its attention mechanism lets the model weigh which earlier tokens matter most for the next one. In "The trophy did not fit in the suitcase because it was too big", attention helps connect "it" with "trophy" and not "suitcase". Stacking many layers of this lets the model hold the thread of an essay for paragraphs.
-
-An essay, then, is not planned like a human plan. It emerges from thousands of well-informed next-token choices, each conditioned on everything before it. This also explains why a model can start a sentence confidently and then argue itself into a corner: it does not always know the ending when it writes the beginning.
-
-## How an LLM learns
-
-Training happens in stages. The details differ between companies, but the broad picture is similar.
+Training happens in stages, and details differ between companies.
 
 | Stage | What happens | Effect |
 | --- | --- | --- |
-| Pre-training | The model reads a very large collection of text and learns to predict missing next tokens | Language skill and broad knowledge |
-| Instruction tuning | It is trained on examples of questions and good answers | Follows requests instead of just continuing text |
-| Feedback training | Human or automated feedback ranks answers, and the model is nudged toward preferred ones | More helpful, safer, better formatted |
-| Ongoing evaluation | Teams test for errors, bias and misuse | Fixes and new versions |
+| Pre-training | Reads a very large body of text and learns to predict next tokens | Language skill, broad knowledge |
+| Instruction tuning | Trained on examples of questions and good answers | Follows requests instead of just continuing text |
+| Feedback training | Human or automated feedback ranks answers; the model is nudged toward preferred ones | More helpful, safer, better formatted |
+| Evaluation | Teams test for errors, bias and misuse | Fixes and new versions |
 
-The research paper on [training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) describes one influential way to do the feedback stage. Google's free [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) is a good next step if you want a more structured introduction.
+The paper on [training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) describes one influential way to do the feedback stage. Google's free [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) is a structured next step.
 
-## What an LLM is not
+### Why an essay emerges
 
-Three misunderstandings cause most disappointment:
+To predict the next token well across billions of sentences, a model has to pick up grammar, style, common facts, how arguments are structured and how code is formatted. An essay is not planned like a human plan. It emerges from thousands of well-informed next-token choices, each conditioned on everything before it. That also explains why a model can start a sentence confidently and argue itself into a corner: it does not always know the ending when it writes the beginning.
 
-- **It is not a search engine.** Unless it is connected to a search or document tool, it generates text from patterns, not by looking things up.
-- **It is not a database of facts.** It stores statistical patterns, not neat records, so it can blend or invent details.
-- **It does not understand like a person.** It can reason impressively in many cases, yet it can also fail on simple problems. Treat its fluency as a feature of the writing, not a guarantee of accuracy.
+## See sampling with your own eyes
 
-## Why LLMs make things up
-
-Because the goal is a plausible continuation, a model may produce a plausible but false statement when it lacks reliable information. This is a hallucination. It is more likely when you ask about obscure facts, recent events, exact quotes, numbers and references. Our guide to [AI hallucinations](@guide:hallucination) gives practical ways to reduce and detect them.
-
-## What an LLM remembers: the context window
-
-During a conversation, the model only "sees" the tokens inside its context window: your messages, its replies and any files or tool results. Anything outside is invisible to it. It does not carry hidden memories of your past chats unless a memory feature is switched on. Our guide to the [context window](@guide:context) explains why long chats drift and how to restart cleanly.
-
-## How to use this knowledge
-
-Understanding the mechanism leads to better habits:
-
-- **Be specific.** The more context you give, the better the predictions. See our guide to [writing better prompts](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide).
-- **Provide the source text** when facts matter, instead of trusting memory.
-- **Verify** names, numbers, dates and citations.
-- **Iterate.** Treat the first answer as a draft and ask for improvements.
-- **Choose the right tool.** Our list of [best free AI tools](@guide:best-free-ai-tools) shows how different assistants fit different jobs, and features change often.
-
-## Go deeper: sampling, limits and the right tool
-
-**See sampling with your own eyes.** The model outputs a score (a logit) for every possible next token. A softmax turns the scores into probabilities, and temperature rescales them before sampling. This runs on any Python 3. The scores are made up for illustration, not taken from a real model:
+The model outputs a score (a logit) for every possible next token. A softmax turns scores into probabilities, and temperature rescales them before one token is chosen. This runs on any Python 3. The scores are made up for illustration, not taken from a real model:
 
 ```python
 import math, random
@@ -120,15 +99,17 @@ for t in (0.2, 1.0, 2.0):
 print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
 ```
 
-At temperature 0.2 "mat" gets about 0.99; at 2.0 it falls to about 0.47 and unlikely words gain share. Low temperature makes output steadier, high temperature more varied. Even at very low settings, hosted models are often not perfectly reproducible, so do not build a test that needs identical text twice.
+At temperature 0.2 "mat" gets about 0.99; at 2.0 it falls to about 0.47 and unlikely words gain share. Low temperature makes output steadier, high temperature more varied. Even at very low settings, hosted models are often not perfectly reproducible, so do not build a test that needs identical text twice. Our [prompts guide](@guide:prompts) shows how to experiment with these settings, and [Anthropic's prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) covers the instruction side.
 
-**Limits worth knowing.**
+## Where the analogy breaks: limits and the right tool
 
-- *Context cost:* in the standard transformer design, attention work grows faster than linearly with input length, which is one reason long inputs cost more and are slower. Providers bill by tokens and publish the current prices.
-- *Knowledge cutoff:* the model knows nothing after its training data ends unless a search or document tool supplies it.
-- *Fluency is not calibration:* a wrong answer and a right one can sound equally sure.
+**What an LLM is not.** It is not a search engine: unless connected to a search or document tool, it generates text from patterns rather than looking things up. It is not a database of facts: it stores statistical patterns, so it can blend or invent details. And its fluency is a property of the writing, not a guarantee of accuracy.
 
-**Which tool for which job**
+**Why it makes things up.** The goal is a plausible continuation, so when reliable information is missing the most plausible text can be false. This is more likely with obscure facts, recent events, exact quotes, numbers and references. See [AI hallucinations](@guide:hallucination).
+
+**Memory is the context window.** The model only "sees" the tokens inside its window: your messages, its replies and any files or tool results. It carries no hidden memory of past chats unless a memory feature is on. See the [context window guide](@guide:context).
+
+**Cost and knowledge limits.** In the standard transformer design, attention work grows faster than linearly with input length, which is one reason long inputs cost more and run slower. Providers bill by tokens and publish current prices. The model also knows nothing after its training data ends unless a tool supplies it.
 
 | Job | Best fit | Why |
 | --- | --- | --- |
@@ -137,9 +118,9 @@ At temperature 0.2 "mat" gets about 0.99; at 2.0 it falls to about 0.47 and unli
 | Exact arithmetic, dates, counts | Code or a calculator | Deterministic and testable |
 | Answers from your documents | LLM plus retrieval | Gives it the right text to read |
 
-**Pitfalls from practice:** asking for exact quotes or references from memory, trusting arithmetic written in prose, and hiding key instructions in the middle of a very long prompt.
+Practical habits follow from the mechanism: be specific (see [writing better prompts](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide)), supply source text when facts matter, verify names, numbers, dates and citations, and treat the first answer as a draft. Our [best free AI tools](@guide:best-free-ai-tools) list shows how assistants differ.
 
-**When this advice does NOT apply.** The "predict the next token" picture is accurate for the core mechanism, but real products add training stages, tools, search and sometimes extra reasoning steps. For those systems, "it only guesses the next word" understates what the whole product does, while "it understands" overstates it.
+**When this does NOT apply.** The "predict the next token" picture is accurate for the core mechanism, but real products add training stages, tools, search and sometimes extra reasoning steps. For those systems, "it only guesses the next word" understates what the whole product does, while "it understands" overstates it. Sizes of models are often unpublished, so be sceptical of any single parameter count you see quoted.
 
 ## Practise with tokens
 
@@ -148,10 +129,10 @@ The quickest way to feel how an LLM works is to look at tokens and context in pr
 ## Key takeaways
 
 - An LLM is a large language model trained to predict the next token in text.
-- Repeating that prediction many times, guided by attention over earlier tokens, produces essays, code and conversation.
+- Attention over earlier tokens, repeated in a loop, is what turns prediction into essays, code and conversation.
 - Training combines reading large amounts of text with instruction examples and feedback.
 - It is not a search engine or a database, and fluent text can still be false.
-- You get better results by giving context and source text and by verifying important details.
+- Give context and source text, and verify important details.
 
 ## FAQ
 

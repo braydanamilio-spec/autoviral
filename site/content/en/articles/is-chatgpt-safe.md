@@ -16,80 +16,61 @@ related: safety, hallucination, prompts, best-free-ai-tools
 level: Beginner
 verified: 2026-12-02
 value: A data-sensitivity decision table mapped to specific ChatGPT controls (with the 30-day Temporary Chat retention caveat), plus a tiny offline redaction script to run before pasting.
+format: qa-interview
+opening: number-from-a-source
 ---
 
-Priya pasted a draft of a difficult message into ChatGPT, pressed Enter and then froze. Where had her words just gone? Did a person read them? Would they appear in somebody else's answer next week? She had used the tool for months and never asked. If you have wondered **is ChatGPT safe**, the honest answer starts with following that message on its journey.
+**30 days.** That is how long OpenAI's help pages say it may keep a copy of a Temporary Chat for safety purposes, even though the chat never shows up in your history ([Temporary Chat FAQ](https://help.openai.com/en/articles/8914046-temporary-chat-faq), checked 2026-12-02). It is a good example of why "is ChatGPT safe" has no one-word answer: the control exists, it works, and it still has a footnote.
 
-This guide walks through what actually happens, which parts you can control and what remains a risk whatever settings you choose. It is based on the vendor's own help pages, which change from time to time, so check the current versions before relying on any detail.
+What follows is a question-and-answer session built from the questions a sceptical colleague would ask. Answers are short and direct. They rest on the vendor's own help pages, which change, so check the current versions before relying on any detail.
 
-## The short answer
+## The short answer, and what "safe" means
 
-For everyday, low-stakes tasks, ChatGPT is widely used and the provider publishes controls for your data. "Safe" is not a yes-or-no label, though. It splits into several separate questions:
+**Q: So, is it safe or not?**
+A: For everyday, low-stakes tasks it is widely used and the provider publishes controls for your data. "Safe" is not a yes-or-no label, though. It splits into four separate questions: privacy (who can see and keep what you type), accuracy (can you trust the reply), security (can the account or its connected tools be misused) and behaviour (can it be tricked or used to produce harmful content).
 
-- **Privacy:** who can see and keep what you type?
-- **Accuracy:** can you trust what it says back?
-- **Security:** can the account or its connected tools be misused?
-- **Behaviour:** can it be tricked or used to produce harmful content?
+**Q: Why split it up?**
+A: Because a tool can be good on one and weak on another. A private chat with a wrong answer is still a problem, and an accurate answer built from data you should never have shared is also a problem.
 
-A tool can be good on one and weak on another. A private chat with a wrong answer is still a problem, and an accurate answer built from data you should never have shared is also a problem. The rest of this guide takes them one at a time.
+## Privacy questions
 
-## Step by step: what happens to a message
+**Q: What happens to my message when I press Enter?**
+A: Your text, plus any file or image, travels to the provider's servers. The model generates a reply from your message and the earlier conversation, which is called the [context window](@guide:context). In a normal chat the conversation is saved to your account history. If memory is enabled, facts may carry between chats.
 
-Here is a simplified journey, using what OpenAI describes in its help pages. Details can differ by plan, country and feature.
+**Q: Is my data used for training?**
+A: On personal Free, Plus and Pro accounts, OpenAI's help pages say the "Improve the model for everyone" setting is on by default (checked 2026-12-02), so content may be used to improve models unless you turn it off under Settings and Data controls. Business, Enterprise and Edu workspaces are described as not used for training by default. The wording is in the [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq) and the page on [how your data is used to improve model performance](https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/).
 
-1. **You type and send.** Your text, and any file or image you attach, travels over the internet to the provider's servers.
-2. **The model generates a reply.** It predicts a response based on your message and the earlier part of the conversation, which is called the [context window](@guide:context).
-3. **The chat is saved to your account.** In a normal chat it appears in your history so you can return to it. Features such as memory, if enabled, may carry facts between chats.
-4. **Your settings decide about training.** On personal Free, Plus and Pro accounts, OpenAI's help pages say the "Improve the model for everyone" setting is on by default (checked 2026-12-02), so content may be used to improve models unless you turn it off. You can turn off the "Improve the model for everyone" setting under Settings and Data controls.
-5. **Deletion and retention follow the rules.** Deleting a chat removes it from your view, and the provider's pages describe how long copies may be kept for things like safety or legal reasons.
+**Q: If I opt out, is my data deleted?**
+A: No. Opting out stops training use; it does not delete saved chats. Deleting a chat removes it from your view, and the provider's pages describe how long copies may be kept for safety or legal reasons.
 
-You can read the provider's own wording in the [Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq) and the page on [how your data is used to improve model performance](https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/).
+**Q: Does Temporary Chat solve this?**
+A: Partly. It does not appear in history and is not used to train models, but the 30-day safety copy above means it is not a vault.
 
-## The controls you actually have
+**Q: Any trap I would not expect?**
+A: Feedback buttons. According to OpenAI's help pages, if you give a thumbs up or down, the whole conversation attached to that feedback may be used to train models even if you opted out of general training. Skip them on sensitive chats.
 
-| Control | What it does | Worth knowing |
-| --- | --- | --- |
-| Improve the model for everyone | Turn off to stop your conversations being used for training | Opting out does not delete your saved chats, and feedback buttons can have their own effect |
-| Temporary Chat | A chat that does not appear in history and is not used to train models | OpenAI says it may keep a copy for up to 30 days for safety (checked 2026-12-02), so it is not a vault |
-| Delete a chat | Removes it from your history | Read the retention notes for details |
-| Memory settings | Choose whether the assistant remembers details between chats | Review and clear what it has stored |
-| Work and school plans | Business, Enterprise and Edu workspaces are described as not used for training by default | Your organisation's own policies still apply |
+**Q: What should I never paste?**
+A: Treat the chat box like a postcard, not a sealed envelope. Do not paste passwords, one-time codes, recovery phrases or API keys; full identity numbers or bank and card details; other people's private details such as a client's medical or legal information; confidential company documents unless your organisation approved the tool and plan; or anything you would not want read aloud in a meeting. When you need help with a sensitive text, replace names, numbers and places with placeholders such as [CLIENT] and [AMOUNT], then put the real details back yourself. Our guide on [using AI safely](@guide:safety) covers the habit in more depth.
 
-One detail from OpenAI's help pages is easy to miss: if you give feedback with a thumbs up or down, the whole conversation attached to that feedback may be used to train models, even if you opted out of general training. If privacy matters, skip the feedback buttons on sensitive chats.
+## Accuracy questions
 
-The [Temporary Chat FAQ](https://help.openai.com/en/articles/8914046-temporary-chat-faq) is short and worth reading once. Other assistants, such as Claude and Gemini, have their own settings, and they are not identical, so read each provider's current pages instead of assuming.
+**Q: Can I trust what it says?**
+A: Not blindly. It can produce fluent text that is wrong, which is called a hallucination. A study of bibliographic citations generated by ChatGPT, published in [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) (Walters and Wilder, 2023), found fabrication and errors in the references; check the paper for the exact rates and models tested. Verify anything that matters, especially medical, legal, financial and academic claims.
 
-## What you should never paste in
+**Q: How do I make errors easier to catch?**
+A: Ask for sources, uncertainty and step-by-step reasoning; our guide to [writing better prompts](@guide:prompts) shows how, and the explainer on [AI hallucinations](@guide:hallucination) shows how to spot them.
 
-Even with the best settings, the safest data is data you never send. A good rule is to treat the chat box like a postcard, not a sealed envelope. Avoid pasting:
+## Account and tool security questions
 
-- passwords, one-time codes, recovery phrases and API keys
-- full identity numbers, bank or card details
-- other people's private details, such as a client's medical or legal information
-- confidential company documents unless your organisation has approved the tool and plan
-- anything you would not want read aloud in a meeting
+**Q: What is the realistic account risk?**
+A: Plain account hygiene covers most of it: a strong, unique password and two-step verification; the official app or site instead of look-alike "free" clones and browser extensions that ask for your login; a review of connected connectors, plugins or apps, removing those you do not use; and logging out on shared computers.
 
-If you need AI help on a sensitive text, replace names, numbers and places with placeholders such as [CLIENT] and [AMOUNT], get the structure you need, and put the real details back yourself. Our short guide on [using AI safely](@guide:safety) covers this habit in more depth.
-
-## Is the answer itself safe to trust?
-
-Privacy is only half of it. ChatGPT can produce fluent text that is wrong, which is called a hallucination. A study of bibliographic citations generated by ChatGPT, published in [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) (Walters and Wilder, 2023), found fabrication and errors in the references it produced; check the paper for the exact rates and models tested. The lesson holds today: check anything that matters, especially medical, legal, financial and academic claims.
-
-Our explainer on [AI hallucinations](@guide:hallucination) shows how to spot and reduce them, and our guide to [writing better prompts](@guide:prompts) shows how asking for sources, uncertainty and step-by-step reasoning can make errors easier to catch.
-
-## Account and tool security
-
-Another layer is plain account hygiene:
-
-- Use a strong, unique password and turn on two-step verification.
-- Be careful with browser extensions, "free" ChatGPT clones and apps that ask for your login; use the official app or site.
-- Review which connectors, plugins or apps are linked to your account and remove those you do not use.
-- Be cautious when an assistant reads untrusted web pages or documents and also has access to tools. Hidden text can attempt to steer it, which is called prompt injection.
-- Log out on shared computers.
+**Q: What is prompt injection?**
+A: When an assistant reads untrusted web pages or documents and also has access to tools, hidden text can attempt to steer it. Be cautious about giving such an assistant tool access, and pause if an answer asks you to click, run or install something.
 
 ## Go deeper: match the data to the control
 
-"Is it safe" becomes answerable once you classify what you are about to paste. Use this table as a decision framework. It reflects OpenAI's help pages as checked on 2026-12-02; plans and defaults change, so reread them.
+"Is it safe" becomes answerable once you classify what you are about to paste. This table reflects OpenAI's help pages as checked on 2026-12-02; plans and defaults change, so reread them.
 
 | Data class | Example | Suggested handling |
 | --- | --- | --- |
@@ -98,7 +79,7 @@ Another layer is plain account hygiene:
 | Other people's personal data | A client email thread | Redact first, or use only an employer-approved tool |
 | Regulated or secret | Health records, credentials, unreleased financials | Do not paste into a consumer account |
 
-**Know what each control does not do.** Opting out of training is not deletion. Temporary Chat keeps the chat out of history and training, yet a copy may be kept up to 30 days for safety. Deleting a chat does not guarantee instant erasure everywhere. Business, Enterprise and Edu workspaces are described as excluded from training by default, but that does not remove your employer's own retention and access rules.
+**Know what each control does not do.** Opting out of training is not deletion. Temporary Chat keeps the chat out of history and training, yet a copy may be kept up to 30 days. Deleting a chat does not guarantee instant erasure everywhere. Business, Enterprise and Edu workspaces are excluded from training by default, but that does not remove your employer's own retention and access rules.
 
 **A small redaction script.** Regular expressions catch obvious identifiers before you paste. Save as `redact.py` and run `python3 redact.py < draft.txt`:
 
@@ -120,21 +101,14 @@ It will not catch names, addresses or context that identifies someone, and it ca
 
 **Pitfalls from practice:** assuming the feedback buttons are harmless on private chats, leaving memory on for work topics, installing look-alike browser extensions that read your pages, and pasting a whole thread when one paragraph was enough.
 
-**When this advice does NOT apply.** If your organisation licenses an assistant with its own contract and data-processing terms, those terms, not this consumer-level guidance, decide what you may paste. Likewise, other assistants such as Claude or Gemini have different defaults, and API use is governed by separate terms.
+**When this advice does NOT apply.** If your organisation licenses an assistant with its own contract and data-processing terms, those terms, not this consumer-level guidance, decide what you may paste. Other assistants such as Claude or Gemini have different defaults, and API use is governed by separate terms.
 
-## A seven-line safety routine
+## One last question: what do I actually do?
 
-Copy this into your notes and use it before pressing Enter:
+**Q: Give me a routine I can follow.**
+A: Run this before pressing Enter. (1) Does it contain someone's private details? Replace them. (2) Is it a secret, key or password? Do not paste it. (3) Is the chat sensitive? Use Temporary Chat or check your data controls first. (4) Am I at work? Follow my organisation's AI policy. (5) Will I act on the answer? Verify it. (6) Does the answer ask me to click, run or install something? Pause and check. (7) Did I give feedback on a private chat? Maybe skip it.
 
-1. Does this contain someone's private details? Replace them.
-2. Is it a secret, a key or a password? Do not paste it.
-3. Is the chat sensitive? Use Temporary Chat or check your data controls first.
-4. Am I at work? Follow my organisation's AI policy.
-5. Will I act on the answer? Verify it with a trusted source.
-6. Is the answer asking me to click, run or install something? Pause and check.
-7. Did I give feedback on a private chat? Maybe skip it.
-
-For a printable version, use our free [Safe AI Use Checklist](@res:safety). It is a good thing to share with family, students or a team that has just started using chatbots. If you are still choosing tools, our list of the [best free AI tools](@guide:best-free-ai-tools) gives a starting point, and the [prompt engineering guide](@guide:prompt-engineering-guide) helps you get more from them without oversharing.
+For a printable version, use our free [Safe AI Use Checklist](@res:safety). It is easy to share with family, students or a team that has just started using chatbots. If you are still choosing tools, our list of the [best free AI tools](@guide:best-free-ai-tools) gives a starting point, and the [prompt engineering guide](@guide:prompt-engineering-guide) helps you get more from them without oversharing.
 
 ## Key takeaways
 

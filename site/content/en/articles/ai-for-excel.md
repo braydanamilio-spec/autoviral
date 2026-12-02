@@ -16,149 +16,116 @@ related: prompts, hallucination, best-free-ai-tools, ai-for-research-papers
 level: Beginner
 verified: 2026-12-02
 value: A formula-failure runbook (the "" times a number #VALUE! trap, text-stored numbers, trailing spaces, version availability) with copy-paste check formulas that prove an AI-written formula is right.
+format: troubleshooting
+opening: myth
 ---
 
-Nadia's monthly report had a column that said #VALUE! in forty rows, and the meeting was in an hour. The formula had been written by someone who had left the company. She pasted it into an assistant and asked what was wrong. In half a minute she had an explanation in plain English, a corrected version and, more importantly, a way to prove it was right. That is the best use of **AI for Excel spreadsheets**: not magic, but a patient colleague who explains and double-checks.
+**Myth: if an AI wrote the formula and Excel shows a number, the number is right.** It is not. Excel only checks that the formula is valid, not that it means what you meant. A formula can run without an error and still add the wrong rows, skip names with a trailing space or round too early. **AI for Excel spreadsheets** is excellent at explaining and drafting, and unreliable as its own judge.
 
-This guide shows a safe routine for explaining, fixing and writing formulas with AI, plus how to test the result so a confident wrong answer does not end up in your report. The ideas apply to Excel, Google Sheets and similar tools.
+So this page is organised the way trouble actually arrives: by symptom. Find what you see, work down the likely causes in order, confirm each with a quick check, then apply the fix. The ideas apply to Excel, Google Sheets and similar tools.
 
-## What AI can do for a spreadsheet
+| You see | Jump to |
+| --- | --- |
+| #VALUE! in many rows | Symptom 1 |
+| A total that is quietly wrong, or right on row 2 only | Symptom 2 |
+| #N/A, #NAME?, or a pasted formula rejected | Symptom 3 |
+| No error but you do not trust it | Prove the fix |
 
-Think of AI as an assistant for the thinking around the cells.
+## Start here: what to hand the assistant
 
-- **Explain** an inherited formula in plain language, piece by piece.
-- **Diagnose** errors such as #VALUE!, #N/A or a formula that returns the wrong number.
-- **Write** a formula from a description of what you want.
-- **Suggest** a cleaner approach, for example replacing a pile of nested conditions with a lookup.
-- **Clean data** with patterns, such as splitting a "Surname, First name" column or standardising dates.
-- **Plan** a layout, such as how to structure a budget or a tracker.
+A model cannot see your workbook unless you show it, so it guesses columns, ranges and data types. Give it this, with fake values in place of real ones:
 
-Spreadsheet software also has its own built-in assistants. Microsoft describes how to [get started with Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel), and what is available depends on your subscription, platform and settings, so read the current help page before you plan around a feature. A general chatbot works in any case, because you simply copy the formula or a small sample into it.
+```text
+I use Excel for Microsoft 365 on Windows. Column A: product codes (text). Column B: quantities
+(numbers, some blank). Sheet "Prices": codes in A, unit prices in B. Column C should show
+quantity x price, and show nothing when quantity is blank.
+Formula: [formula]. Error: [exact message].
+Explain what is wrong, give a corrected formula for row 2, and give me three test cases I can check by hand.
+```
 
-## The weak spots to know about
+The last sentence matters most: it makes the assistant state what a correct answer looks like. Use ten or fewer anonymised rows. Replace names, emails and amounts, check your tool's data controls (OpenAI documents its options in the [data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)), and follow your employer's rules; see [using AI safely](@guide:safety). Our [prompts guide](@guide:prompts) and [Anthropic's prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) explain why context changes results. Microsoft's own assistant is described in [Get started with Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel); what you get depends on your plan, platform and settings.
 
-AI makes mistakes in predictable places, and Excel is a place where mistakes are easy to hide.
+## Symptom 1: #VALUE! in many rows
 
-- It cannot see your workbook unless you show it, so it may assume the wrong columns, ranges or data types.
-- It may use a function your version does not have, or mix up the argument order of a function.
-- It may suggest a formula that works on the example and fails on edge cases such as blanks, text that looks like numbers or duplicates.
-- It may quietly change the logic of your request, for example rounding too early.
-- It can state all of this with total confidence, which is the pattern we describe in our guide to [AI hallucinations](@guide:hallucination).
+**Likely causes, most common first**
 
-The remedy is a routine: give good context, ask for an explanation and always test.
+1. A formula upstream returns `""` (an empty string). That is text, and multiplying text gives #VALUE!. A typical monthly report with forty errors in one column often comes down to exactly this.
+2. Numbers stored as text, for example from a CSV import.
+3. A stray space or non-breaking space inside a number cell.
+4. Mixing a range where a single value is expected.
 
-## Step by step: explain, fix and verify a broken formula
+**Confirm.** Click a failing cell, then use Formulas > Evaluate Formula, which Microsoft describes in [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Step until the first part that turns into an error or text. To count text-stored numbers (adjust the range):
 
-Take a formula that returns an error. Use the following sequence.
+```excel
+=SUMPRODUCT(NOT(ISNUMBER(B2:B100))*(B2:B100<>""))
+```
 
-1. **Protect your data.** Copy a small sample, ten or fewer rows, and replace real names, amounts and identifiers with fake ones. See the privacy section below.
-2. **Describe the sheet.** Say which software and version you use, what each relevant column contains and what the formula should do.
-3. **Paste the formula and the error.** Include the exact text, such as `=IF(B2="", "", VLOOKUP(A2, Prices!A:B, 2, FALSE))`, and the message you see.
-4. **Ask for an explanation first.** "Explain this formula step by step in plain language, then list the three most likely reasons it returns #VALUE!."
-5. **Ask for a fix with reasons.** "Propose a corrected formula and explain what changed."
-6. **Test on rows you can compute by hand.** Pick three or four rows, including a blank, a duplicate and an odd value, and compare the result with what you expect.
-7. **Trace the logic inside Excel.** Use the built-in tool described in Microsoft's article on how to [evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time) to watch each part calculate.
-8. **Document it.** Add a note or a cell comment saying what the formula does and what assumptions it makes.
+Anything above 0 means some entries are text.
 
-Steps 6 and 7 are the ones that separate a helpful tool from a risky one. The AI proposes; Excel, and your own sums, decide.
+**Fix.** For cause 1, return 0 instead of `""` and hide zeros with a number format, or guard the consumer: `=IF(C2="", "", C2*D2)`. For cause 2 and 3, convert in a helper column and point the formula at it.
 
-## A prompt that works
+## Symptom 2: the total is wrong, or only row 2 looks right
 
-Our [guide to prompts](@guide:prompts) explains why context matters, and the same idea applies here. This pattern gives reliable help:
+No error is shown, which makes this the dangerous one.
 
-> I use Excel for Microsoft 365 on Windows. Column A has product codes (text), column B has quantities (numbers, some blank), and sheet "Prices" has codes in column A and unit prices in column B. I want column C to show quantity times price, and show nothing when quantity is blank. Here is my current formula: [formula]. It returns [error]. Explain what is wrong, give a corrected formula for row 2, and give me three test cases I can check by hand.
+**Likely causes**
 
-The final request, test cases, is the secret weapon. It forces the assistant to state what a correct answer looks like, so you can compare it with the real output.
+1. Names with trailing spaces: SUMIFS does not match "Acme " with "Acme".
+2. A range that stops short of new rows, or whole-column references mixed with fixed ones.
+3. Rounding applied too early, so small differences accumulate.
+4. Duplicates counted twice, or blanks treated as zero when they should be skipped.
 
-## Worked mini-example
+**Confirm.** Filter one customer and add the amounts by hand. Then test the edge rows: a blank, a duplicate, a negative, a text value, a customer with no orders (does it show 0 rather than an error?).
 
-Say a sheet lists orders and you want the total per customer. You describe the layout and ask for a formula. A typical suggestion is a SUMIFS formula that adds values in one column when another column matches a name. Before trusting it:
+**Fix.** Clean names in a helper column with `=TRIM(A2)`, use a table so new rows are included automatically, and round once at the end. Ask the assistant for "a version a beginner could maintain" rather than a clever one-liner.
 
-- Check one customer by filtering the table and adding the amounts manually.
-- Check a customer with no orders; does the formula return zero rather than an error?
-- Check a name with a trailing space; does it still match? If not, ask about cleaning the text first.
-- Check that new rows are included, perhaps by using a table or full-column references.
+## Symptom 3: #N/A, #NAME?, or the formula is rejected
 
-Notice what you are doing: not trusting, not distrusting, just testing. That habit is the same one we recommend in our free [AI fact-check checklist](@res:hallucination).
+**Likely causes**
 
-## Comparing ways to get help
+1. **#NAME?** or rejection from a function your version lacks. `XLOOKUP` exists in Microsoft 365 and Excel 2021 but not in older versions such as Excel 2016 or 2019.
+2. **Locale.** Some regional settings use semicolons instead of commas between arguments, so a pasted formula is refused for that reason alone.
+3. **#N/A** from an exact-match lookup that cannot find the key: trailing spaces again, or numbers on one side and text on the other.
+4. A swapped argument order, which models sometimes produce.
 
-| Option | Good for | Watch out for |
-| --- | --- | --- |
-| General chatbot (ChatGPT, Claude, Gemini) | Explaining and writing formulas from samples | Cannot see your workbook; you must supply context |
-| Built-in assistant in your spreadsheet app | Working on the actual sheet | Availability, plan limits and data handling vary |
-| Spreadsheet help pages and community forums | Verified function details | Slower and less personalised |
-| A colleague who knows the data | Business logic | Their time |
+**Confirm.** Tell the assistant your version and region settings, and ask for an INDEX/MATCH alternative if XLOOKUP is the problem. Check the lookup key with `=ISNUMBER(A2)` on both sides.
 
-Features change often, so check the current documentation. If you are still deciding which assistant to try, our overview of the [best free AI tools](@guide:best-free-ai-tools) can help you compare.
+**Fix.** Use the compatible function, replace commas with semicolons if your locale needs it, and clean the key columns.
 
-## Privacy: be careful with real data
+## Prove the fix: check cells that do not trust the author
 
-A spreadsheet often holds exactly what you should not paste into a chatbot: salaries, customer details, financial results and personal identifiers. Before sharing anything:
+Whoever wrote the formula, add an independent second method. If column F holds per-customer totals computed with SUMIFS from an Orders sheet:
 
-- Replace names, emails, phone numbers and identifiers with fake values.
-- Round or randomise amounts if only the structure matters.
-- Share the formula and a few anonymised rows, not the whole file.
-- Check the data controls of the service you use; for example, OpenAI documents its options in the [data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq).
-- Follow your employer's AI policy, and use approved tools for confidential work.
+```excel
+=IF(ROUND(SUM(Orders!C:C)-SUM(F2:F50),2)=0, "OK", "MISMATCH")
+```
 
-Our guide to [using AI safely](@guide:safety) goes deeper on this. If you work with research data or articles, the habits in our guide to [AI for research papers](@guide:ai-for-research-papers) apply too.
+A customer missing from the list or a name with a stray space makes this show MISMATCH. Keep a raw-data sheet you never edit, build formulas on another sheet, colour inputs differently from formulas, and write the purpose of complex formulas in a comment. If you cannot explain a formula to a colleague after the AI has explained it to you, simplify it.
 
-## Habits that keep spreadsheets trustworthy
+## Go deeper: which tool, and when this does not apply
 
-- Keep a "raw data" sheet that you never edit, and build formulas on a separate sheet.
-- Add a check cell, such as a total that must equal a figure from another source.
-- Colour inputs differently from formulas.
-- Write the purpose of complex formulas in a comment.
-- Version your file before big changes.
-- Prefer a simple formula you understand over a clever one you cannot explain.
-
-If you cannot explain a formula to a colleague after the AI has explained it to you, simplify it. Ask for "a version a beginner could maintain".
-
-## Go deeper: a runbook for formulas AI wrote
-
-Most bad AI formulas fail in the same few ways. Check these in order.
-
-1. **Blank-string trap.** A formula that returns `""` is text. If another cell multiplies it, you get #VALUE!. Nadia's forty errors were exactly this. Fix by returning 0 and hiding zeros with a number format, or wrap the consumer: `=IF(C2="", "", C2*D2)`.
-2. **Numbers stored as text.** Count them with this check cell (adjust the range):
-   `=SUMPRODUCT(NOT(ISNUMBER(B2:B100))*(B2:B100<>""))`
-   Anything above 0 means some entries are text.
-3. **Trailing spaces.** Lookups and SUMIFS do not match "Acme " with "Acme". Clean in a helper column with `=TRIM(A2)` and point the formula at it.
-4. **Version availability.** `XLOOKUP` exists in Microsoft 365 and Excel 2021 but not in older versions such as Excel 2016 or 2019. Tell the assistant your version, or ask for an INDEX/MATCH alternative.
-5. **Locale.** Some regional settings use semicolons instead of commas between arguments. A pasted formula may be rejected for that reason alone.
-6. **Edge rows.** Test a blank, a duplicate, a negative and a text value.
-
-**A reconciliation check cell.** If column F holds per-customer totals computed with SUMIFS from an Orders sheet, add:
-
-`=IF(ROUND(SUM(Orders!C:C)-SUM(F2:F50),2)=0, "OK", "MISMATCH")`
-
-If a customer is missing from the list, or a name has a stray space, the check shows MISMATCH. This is your independent second method, and it works whoever wrote the formula.
-
-**Decision framework: formula, Power Query or script?**
+Ask the assistant which approach fits before it writes a 400-character formula.
 
 | Need | Use | Trade-off |
 | --- | --- | --- |
 | One-off calculation | Formula | Quick, but logic is hidden in cells |
 | Repeated cleaning of messy imports | Power Query (Get & Transform) | Repeatable steps; a learning curve |
-| Very large or recurring pipelines | A script or database | More setup, easier testing |
+| Large or recurring pipelines | A script or database | More setup, easier testing |
 
-Ask the assistant which of these fits before it writes a 400-character formula.
+Related pitfalls: volatile functions that slow big files, and AI "fixes" that silently change a range or rounding. The same verify-before-trust habit applies to research data, as in [AI for research papers](@guide:ai-for-research-papers). Confident wrong answers are the pattern described in [AI hallucinations](@guide:hallucination), and a free assistant is easy to find in our list of the [best free AI tools](@guide:best-free-ai-tools).
 
-**Pitfalls:** pasting real salaries or client names into a chat, trusting a formula because the first row looks right, volatile functions that slow big files, and AI "fixes" that silently change rounding or the range.
-
-**When this advice does NOT apply.** If the spreadsheet drives financial reporting, audits or regulated figures, your organisation's review and change-control process comes first, and AI suggestions are only drafts. For a one-time personal list, this much checking is more than you need.
+**When this does NOT apply.** If the spreadsheet drives financial reporting, audits or regulated figures, your organisation's review and change-control process comes first, and AI suggestions are only drafts. For a one-time personal list, this much checking is more than you need.
 
 ## Take the next step
 
-Print or save our free [AI fact-check checklist](@res:hallucination) and keep it beside the spreadsheet you are working on. The same questions, where did this come from, can I verify it with a second method, what happens at the edges, are exactly what keep AI-assisted formulas honest. Pair it with a good prompt from the [prompt engineering guide](@guide:prompt-engineering-guide) and you have a routine you can reuse on every sheet.
+Print or save our free [AI fact-check checklist](@res:hallucination) and keep it beside the spreadsheet you are working on. The questions are the same ones that keep AI-assisted formulas honest: where did this come from, can I confirm it with a second method, and what happens at the edges. Pair it with the [prompt engineering guide](@guide:prompt-engineering-guide) for a routine you can reuse on every sheet.
 
 ## Key takeaways
 
-- Use AI to explain, diagnose and draft formulas, not as the final judge of correctness.
-- Give context: software, column contents, desired result and the exact error.
-- Ask for test cases, then check them by hand and with Excel's Evaluate Formula tool.
-- Anonymise data before sharing and follow your organisation's rules.
-- Document formulas and add check cells so errors are easy to spot later.
+- A formula that returns a number is not proof of a correct number.
+- Start from the symptom, work the causes in order and confirm each with a quick check.
+- Give the assistant your version, column contents and exact error, and ask for test cases.
+- Add a reconciliation check cell, and anonymise any data you share.
 
 ## FAQ
 

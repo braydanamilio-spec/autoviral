@@ -16,61 +16,39 @@ related: context, hallucination, notebooklm-guide, ai-for-research-papers
 level: Beginner
 verified: 2026-12-02
 value: A quote-then-verify summary prompt, a small script that mechanically checks every AI quote against your PDF text, and a stated-assumptions estimate of verification time.
+format: experiment
+opening: definition-contrast
 ---
 
-It is 9 p.m. and a 78-page report is due in a meeting tomorrow morning. Nina opens an AI assistant, uploads the PDF and gets a smooth, confident summary in seconds. It reads beautifully. Then she checks one figure against page 41 and finds the summary has quietly changed a "decrease" into an "increase". The summary was fast and wrong in exactly the place that mattered.
+A fluent summary is not an accurate summary. A language model reads your text and generates a shorter text that sounds like a good summary; it does not know the document the way a person who read it carefully does. Fluency is what it is built to produce, accuracy is something you have to check.
 
-That story is why this guide exists. If you want to **AI summarize PDF** files and end up with a one-page brief you can stand behind, speed is the easy part. Trust comes from how you ask, what you require the model to show, and how you spot-check the result. Below is a method that works with most assistants, plus the limits you should know about.
+So rather than tell you a method works, this page gives you an experiment to run on your own PDF. We have not run it for you and we report no results here. You get a hypothesis, a setup, steps, a way to read the outcome and a blank table to fill in. If you want the method behind it, the usual AI summarize PDF failures are distortion (a number or direction changes), omission (the caveat disappears), invention (a plausible detail not in the source, the problem our guide to [AI hallucinations](@guide:hallucination) explains), skimmed middles in long files, and bad extraction from scans, tables and charts.
 
-## Why summaries go wrong
+## The hypothesis
 
-A language model reads text, then generates a shorter text that sounds like a good summary. It does not "know" the document the way a person who read it carefully does. Typical failures include:
+Asking for page numbers and word-for-word quotes, then checking those quotes, catches more summary errors than reading a plain summary and judging it by feel.
 
-- **Distortion**: a nuance, number or direction (up or down) gets changed.
-- **Omission**: the model drops the exception, caveat or limitation that actually matters.
-- **Invention**: it adds a plausible detail that is not in the source. This is the problem we explain in our guide to [AI hallucinations](@guide:hallucination).
-- **Skimming long files**: very long inputs can strain the model's working memory, so middle sections may be treated lightly. Our explainer on the [context window](@guide:context) covers why.
-- **Bad extraction**: scanned pages, tables, charts and multi-column layouts may be read poorly or not at all.
+You are comparing two conditions on the same PDF: a plain "summarize this" prompt versus a structured quote-and-page prompt. The thing you measure is how many errors you find and how long finding them takes.
 
-None of this means summarizing is useless. It means the summary is a draft that you verify, and a few habits make verification fast.
+## Setup
 
-## Step 1: Prepare the document
+1. **Pick a PDF you know well**, 10 to 40 pages, with numbers in it. Knowing it is what lets you spot errors.
+2. **Prefer a text-based file.** If you can select and copy words, the text is probably readable. A scan forces the tool to read images, which is less reliable.
+3. **Check size limits** for your tool. For example, Google documents Gemini upload limits on its [file limits help page](https://support.google.com/gemini/answer/14903178) (up to 10 files per prompt and 100 MB per non-video file when we checked on 2026-12-02); limits change, so read the current page for whatever you use.
+4. **Remove what should not leave your computer:** personal data, passwords, confidential sections, unless you have checked the tool's privacy terms.
+5. **Open a new chat for each condition** so one does not influence the other.
 
-A little preparation prevents many errors.
+## Steps
 
-1. **Use a text-based PDF when possible.** If you can select and copy words, the text is probably readable. If it is a scan, the tool must read images, which is less reliable.
-2. **Check size limits.** Each product has limits for file size, length and usage. For example, Google documents limits for Gemini uploads on its [file limits help page](https://support.google.com/gemini/answer/14903178) (up to 10 files per prompt and 100 MB per non-video file when we checked on 2026-12-02), and they can change, so check the current page for whatever tool you use.
-3. **Remove what should not leave your computer.** Strip personal data, passwords and confidential sections unless you have checked the tool's privacy terms.
-4. **Split very long files.** Summarize chapters or sections separately, then combine the section summaries.
+**Run A (control).** Upload the PDF and send: "Summarize this document."
 
-## Step 2: Ask for structure, not just "summarize"
+**Run B (treatment).** In a fresh chat, send:
 
-A vague request produces a vague summary. Tell the assistant who it is for and what shape you need. A strong prompt looks like this:
+> Summarize the attached report for a busy manager. Give me: (1) the main conclusion in two sentences, (2) five key findings, each with a page number and a word-for-word quote under 15 words, (3) any limitations or caveats the authors mention, (4) decisions or actions the report recommends. If something is not in the document, write "not stated". Do not add outside information.
 
-> Summarize the attached report for a busy manager. Give me: (1) the main conclusion in two sentences, (2) five key findings, each with a page number, (3) any limitations or caveats the authors mention, (4) decisions or actions the report recommends. If something is not in the document, write "not stated". Do not add outside information.
+Why each part is there: the audience and length keep it focused, page numbers and quotes make every claim searchable, the caveats line counters the habit of dropping uncomfortable details, and "not stated" gives the model a safe alternative to inventing. For more on building prompts like this, see our guide to [writing better prompts](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide).
 
-Why it works:
-
-- **Audience and length** keep it focused.
-- **Page numbers** let you check each claim in seconds.
-- **Caveats** counter the habit of dropping uncomfortable details.
-- **"Not stated"** gives the model a safe alternative to inventing.
-
-For more on building prompts like this, see our guide to [writing better prompts](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide).
-
-## Step 3: Require quotes for every important claim
-
-The most useful trust habit is simple: ask for a short, word-for-word quote beside each key point. You can then search the PDF for that quote.
-
-- If the quote is found and supports the claim, good.
-- If the quote is found but does not support the claim, the summary distorted it.
-- If the quote cannot be found, treat the claim as unverified and remove it until you check.
-
-A tool built around your own sources can help here. Google's Gemini Notebook, formerly called NotebookLM, lets you upload PDFs and chat with them using inline citations, as its [help page](https://support.google.com/notebooklm/answer/16164461) describes, and our [NotebookLM guide](@guide:notebooklm-guide) shows how to use it. Even then, open the cited passage; a citation is a pointer, not a guarantee.
-
-## Step 4: Spot-check like an editor
-
-You do not have to re-read 78 pages. Use a quick audit that takes ten minutes:
+**Audit both outputs.** Copy the quotes from Run B into a text file, one per line, and check them with the script below. Then do the ten-minute audit on both runs:
 
 | Check | How |
 | --- | --- |
@@ -80,11 +58,11 @@ You do not have to re-read 78 pages. Use a quick audit that takes ten minutes:
 | Missing pieces | Skim the table of contents and ask "what is not in the summary?" |
 | Conclusion | Read the authors' own conclusion and compare |
 
-A good extra step is a second pass: ask the assistant, "List anything in the document that contradicts or limits the conclusions in your summary." This often surfaces dropped caveats. For a deeper checking routine, our [fact-check checklist](@guide:hallucination) approach applies directly, and the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a useful public reference on why verification matters.
+Finally, in each chat ask: "List anything in the document that contradicts or limits the conclusions in your summary." This often surfaces dropped caveats.
 
-## Go deeper: check the quotes with a script
+## The quote-check script
 
-Step 3 says to search the PDF for each quote. For a long report you can automate that. This small Python script is a sketch; test it first on a PDF and a quote you know are right. It needs a text-based PDF and the `pypdf` package (`pip install pypdf`), and it only proves that a quote exists in the file, not that it supports the claim.
+This is a sketch; test it first on a PDF and a quote you know are right. It needs a text-based PDF and the `pypdf` package (`pip install pypdf`), and it only proves that a quote exists in the file, not that it supports the claim.
 
 ```python
 # check_quotes.py  -  usage: python check_quotes.py report.pdf quotes.txt
@@ -104,56 +82,60 @@ for q in open(sys.argv[2], encoding="utf-8"):
     print(("FOUND p." + ",".join(map(str, hits))) if hits else "NOT FOUND", "|", q[:60])
 ```
 
-Read the output this way: FOUND on a different page than the AI claimed means a sloppy citation; NOT FOUND means paraphrase or invention, so check by hand. If every line is NOT FOUND on a scanned file, the PDF has no text layer and the script cannot help.
+## How to read the results
 
-Which approach for which document?
+- **FOUND on the claimed page, and the quote supports the claim:** good. Keep it.
+- **FOUND, but the quote does not support the claim:** the summary distorted it. Count it as an error.
+- **FOUND on a different page than claimed:** a sloppy citation. Fix the page number.
+- **NOT FOUND:** paraphrase or invention. Check by hand and remove the claim until you do.
+- **Everything NOT FOUND on a scanned file:** the PDF has no text layer and the script cannot help.
+
+A source-grounded tool can make tracing easier. Google's Gemini Notebook, formerly called NotebookLM, lets you upload PDFs and chat with them using inline citations, as its [help page](https://support.google.com/notebooklm/answer/16164461) describes, and our [NotebookLM guide](@guide:notebooklm-guide) shows how to use it. Even then, open the cited passage; a citation is a pointer, not a guarantee.
+
+## Your results table
+
+Fill this in yourself. We have deliberately left it blank: the numbers must come from your document and your tool.
+
+| Measure | Run A (plain) | Run B (quotes + pages) |
+| --- | --- | --- |
+| Key claims checked | | |
+| Wrong numbers or directions | | |
+| Dropped caveats found | | |
+| Quotes NOT FOUND | n/a | |
+| Minutes spent auditing | | |
+| Would I send this brief? (yes/no) | | |
+
+If Run B shows fewer wrong claims or lets you find them faster, the hypothesis holds for that document. One PDF is one data point, so repeat on a second document of a different type before you generalize.
+
+## Go deeper: scaling the test, and pitfalls
+
+For long files, split into sections, summarize each, then summarize the summaries. This gives fewer skipped middles, but errors can compound and caveats quietly drop, so keep quotes at each stage. Very long inputs can strain a model's working memory, which our explainer on the [context window](@guide:context) covers.
 
 | Situation | Approach | Trade-off |
 | --- | --- | --- |
 | Under about 30 pages, text PDF | One pass with quotes and page numbers | Fast, but spot-check still needed |
-| Long report | Section by section, then summarize the summaries | More steps, fewer skipped middles; errors can compound, so keep quotes at each stage |
-| Many sources, need citations | A source-grounded tool such as Gemini Notebook | Easier tracing; you still open the passage |
-| Contract or regulated text | Summary only to prepare questions | A human with the right expertise decides |
+| Long report | Section by section, then combine | More steps; keep quotes at each stage |
+| Many sources, need citations | A source-grounded tool | Easier tracing; you still open the passage |
+| Contract or regulated text | Summary only to prepare questions | A qualified human decides |
 
 A rough time budget, using our own assumptions rather than measurements: if a summary has 8 key claims and each quote check takes about 1 minute, verification costs about 8 minutes. If that is more than reading the relevant section yourself, skip the summary for that part.
 
-Pitfalls from practice: numbers in tables and charts are the most often wrong; percentages without their base get mixed up; and "summarize the summary" steps quietly drop caveats, so ask each stage to keep them. Also remember uploaded text may contain instructions aimed at the model, so do not give a summarizing tool the ability to send or delete anything.
+Google's [Gemini Apps Help](https://support.google.com/gemini/answer/13275745) itself reminds users to double-check responses. Pitfalls from practice: numbers in tables and charts are the most often wrong, percentages without their base get mixed up, and uploaded text may contain instructions aimed at the model, so do not give a summarizing tool the ability to send or delete anything. The [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a useful public reference on why verification matters.
 
-**When this advice does NOT apply.** If the document is short, just read it. If a wrong summary could harm someone, such as a medical or legal text, use the AI output only to find the passages you then read yourself.
+Adjust the prompt to the document. For research papers ask for question, method, sample, findings and limitations (see [AI for research papers](@guide:ai-for-research-papers)). For financial reports ask for figures exactly as written, with units and periods. For transcripts ask for decisions, tasks and open questions ([AI meeting notes](@guide:ai-meeting-notes)). For spreadsheets exported to PDF, consider the original data ([AI for Excel](@guide:ai-for-excel)). Students can add study-specific tips from [AI tools for students](@guide:ai-tools-for-students). To automate parts later, try the [n8n beginner tutorial](@guide:n8n-tutorial-beginners) or our roundup of [free AI tools](@guide:best-free-ai-tools).
 
-## Different documents, different prompts
-
-One prompt does not fit everything. Adjust the request to the document type:
-
-- **Contracts and policies**: ask for obligations, deadlines and exceptions, then have a qualified person review. A summary is not legal advice.
-- **Research papers**: ask for the question, method, sample, findings and limitations. Our guide on [AI for research papers](@guide:ai-for-research-papers) goes deeper.
-- **Financial reports**: ask for the figures exactly as written, with units and periods, and check them against the tables yourself.
-- **Meeting recordings or transcripts**: ask for decisions, tasks and open questions, and see our piece on [AI meeting notes](@guide:ai-meeting-notes).
-- **Spreadsheets exported to PDF**: consider working with the original data instead, as covered in [AI for Excel](@guide:ai-for-excel).
-
-If you are a student, the same workflow helps with readings; our guide to [AI tools for students](@guide:ai-tools-for-students) adds study-specific tips.
-
-## Turning the summary into a one-page brief
-
-Once the facts are verified, shape the brief for its reader:
-
-1. A headline with the single most important conclusion.
-2. Three to five findings, each backed by a page reference.
-3. Risks, limits or open questions.
-4. A recommended next step, written by you.
-
-Write that last part yourself. The decision is a human job. If you want to automate parts of the routine later, our [n8n beginner tutorial](@guide:n8n-tutorial-beginners) shows how to build a workflow, and our roundup of [free AI tools](@guide:best-free-ai-tools) lists places to start.
+**When this advice does NOT apply.** If the document is short, just read it. If a wrong summary could harm someone, such as a medical or legal text, use AI output only to find passages you then read yourself. Write the final recommendation in your brief yourself; the decision is a human job.
 
 Before you share any AI-assisted brief, run it through our free [hallucination and fact-check checklist](@res:hallucination) so every number and claim is verified first.
 
 ## Key takeaways
 
 - A fast summary is not a trustworthy one; verification is the real work.
-- Prepare the file: use readable text, respect size limits and remove sensitive data.
+- Prepare the file: readable text, respected size limits, sensitive data removed.
 - Ask for audience, structure, page numbers and "not stated" for missing items.
 - Require a short quote for each key claim and search the PDF for it.
 - Spot-check numbers, direction words, names and what the summary left out.
-- Keep decisions and recommendations in human hands.
+- Run the experiment on your own document and record your own results.
 
 ## FAQ
 

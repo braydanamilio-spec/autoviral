@@ -1,6 +1,6 @@
 ---
 id: ai-resume-builder
-title: AI viết CV xin việc: viết lại CV trung thực, dễ đọc
+title: AI viết CV xin việc: 7 lỗi khiến CV thiếu trung thực
 description: Hướng dẫn dùng AI viết CV xin việc: viết lại thành tích rõ ràng, khớp mô tả công việc, tránh bịa thông tin và bảo vệ dữ liệu cá nhân của bạn.
 date: 2026-12-09
 publish_at: 2026-12-09T01:00
@@ -16,154 +16,149 @@ related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
 value: A copy-paste CV-editing prompt that forces line-by-line source tracing to your own notes, plus a list of the specific ways AI quietly inflates a CV and a rule for when not to use AI at all.
 level: Người mới
 verified: 2026-12-02
+format: mistakes
+opening: command-or-code
 ---
 
-Chị Lan làm kế toán đã sáu năm. Tối nọ chị mở CV cũ ra và thấy gần như toàn câu kiểu "chịu trách nhiệm lập báo cáo, hỗ trợ phòng ban". Đọc xong, chị không biết mình đã giỏi ở chỗ nào. Chị dán cả đống ghi chú công việc vào một ô chat và hỏi: "Bạn viết giúp mình CV nhé". Kết quả bóng bẩy đến mức chị giật mình, vì trong đó có cả một thành tích mà chị chưa từng đạt.
-
-Đó là bài học đầu tiên khi **AI viết CV xin việc**: mô hình ngôn ngữ rất giỏi làm câu chữ gọn và thuyết phục, nhưng nó không biết gì về sự nghiệp thật của bạn. Nếu bạn đưa đủ nguyên liệu thật và đặt luật rõ ràng, AI là một biên tập viên tuyệt vời. Nếu bạn bỏ mặc nó, nó sẽ lấp chỗ trống bằng những điều nghe có vẻ hợp lý. Bài này hướng dẫn từng bước viết lại CV trung thực để cả nhà tuyển dụng lẫn công cụ lọc hồ sơ đều đọc hiểu.
-
-## AI giúp được gì và không giúp được gì với CV
-
-Hãy chia việc theo thế mạnh. AI làm tốt những việc liên quan đến ngôn ngữ: viết lại câu mơ hồ thành câu có hành động và kết quả, rút gọn đoạn dài, thống nhất cách trình bày, gợi ý bố cục, và chỉnh giọng văn cho hợp với từng ngành.
-
-AI làm kém, hoặc làm sai, ở những việc cần sự thật: nó không biết bạn đã tăng doanh số bao nhiêu phần trăm, đã quản lý mấy người, đã dùng phần mềm nào. Khi thiếu dữ kiện, một số mô hình sẽ tự điền cho trọn vẹn. Hiện tượng này gọi là [ảo giác của AI](@guide:hallucination), và với CV nó nguy hiểm hơn bình thường, vì một con số bịa ra có thể bị hỏi lại ngay ở vòng phỏng vấn.
-
-| Việc | AI hỗ trợ | Bạn phải tự làm |
-| --- | --- | --- |
-| Viết lại câu cho rõ, có hành động | Rất tốt | Cung cấp sự việc thật |
-| Rút gọn xuống một trang | Tốt | Quyết định bỏ gì, giữ gì |
-| Khớp từ khóa với tin tuyển dụng | Tốt | Chỉ dùng từ khóa đúng với kinh nghiệm của bạn |
-| Con số, thời gian, chức danh | Không đáng tin | Tự điền và tự kiểm |
-| Quyết định có nộp hay không | Không | Hoàn toàn của bạn |
-
-## Bước 1: Gom nguyên liệu thật trước khi mở AI
-
-Đừng bắt đầu bằng câu "viết CV cho tôi". Hãy dành mười phút liệt kê sự thật, kể cả khi chưa đẹp. Với mỗi vị trí đã làm, ghi lại:
-
-- Tên công ty, chức danh, thời gian làm việc (tháng và năm).
-- Ba đến năm việc bạn thật sự đã làm, viết bằng lời thường.
-- Kết quả nếu bạn biết chắc: tiết kiệm được gì, nhanh hơn bao nhiêu, ai được hưởng lợi. Nếu không chắc con số, cứ ghi "không có số liệu".
-- Công cụ, phần mềm, chứng chỉ bạn dùng thật.
-
-Nguyên liệu này là "nguồn sự thật" của bạn. Mọi thứ AI viết ra sau đó phải truy được về đây.
-
-## Bước 2: Dán mô tả công việc và đặt luật chơi
-
-CV tốt là CV được viết cho một vị trí cụ thể. Hãy dán mô tả công việc (JD) vào cùng nguyên liệu ở bước 1 và đặt luật bằng một prompt rõ ràng. Cách viết prompt có cấu trúc đã được trình bày kỹ trong [hướng dẫn viết prompt tốt hơn](@guide:prompts), còn dưới đây là khung áp dụng riêng cho CV:
-
-1. Nêu vai trò: "Bạn là biên tập viên CV, giúp tôi viết lại cho rõ ràng."
-2. Đưa nguyên liệu thật và JD, tách bằng tiêu đề để mô hình không lẫn.
-3. Đặt luật cứng: "Chỉ dùng thông tin tôi cung cấp. Không thêm con số, công cụ hay thành tích nào không có trong ghi chú. Nếu thiếu thông tin, hãy hỏi lại tôi."
-4. Nêu định dạng: "Mỗi vị trí 3 đến 5 gạch đầu dòng, bắt đầu bằng động từ hành động, tối đa hai dòng mỗi gạch."
-5. Yêu cầu đánh dấu: "Với mỗi gạch, ghi chú nó dựa trên dòng nào trong ghi chú của tôi."
-
-Bước đánh dấu nguồn ở cuối là mẹo đáng giá nhất. Khi AI buộc phải chỉ ra căn cứ, những câu bịa lộ ra rất nhanh. [Tài liệu của Anthropic về giảm ảo giác](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) cũng khuyên cho phép mô hình nói "không biết" thay vì đoán.
-
-### Một ví dụ trước và sau
-
-Câu gốc: "Hỗ trợ phòng ban lập báo cáo hàng tháng."
-
-Sau khi chị Lan bổ sung thật: tự tổng hợp báo cáo công nợ hàng tháng bằng Excel và gửi giám đốc tài chính trước hạn nội bộ. Bản AI viết lại có thể là: "Tổng hợp báo cáo công nợ hàng tháng bằng Excel, gửi ban giám đốc đúng hạn." Câu mới chỉ ra việc làm, công cụ và kết quả mà không thêm bất kỳ con số nào chị không có. Đó là mức "đẹp lên" vừa đủ.
-
-## Bước 3: Làm CV dễ đọc cho cả người lẫn công cụ lọc
-
-Nhiều công ty dùng phần mềm quản lý tuyển dụng để thu và sắp xếp hồ sơ. Cách mỗi hệ thống đọc CV khác nhau, và không ai ngoài nhà cung cấp biết chính xác nó chấm điểm ra sao, nên hãy cẩn thận với những lời hứa kiểu "CV chuẩn mọi hệ thống". Những nguyên tắc an toàn, hợp lý với đa số trường hợp:
-
-- Dùng tiêu đề mục quen thuộc: Kinh nghiệm làm việc, Học vấn, Kỹ năng.
-- Dùng một cột, hạn chế bảng biểu, hộp văn bản, biểu tượng và hình ảnh thay chữ.
-- Xuất ra PDF chọn được chữ (không phải ảnh chụp) trừ khi tin tuyển dụng yêu cầu định dạng khác.
-- Dùng đúng tên kỹ năng như trong JD khi chúng thật sự đúng với bạn, ví dụ "Google Sheets" thay vì "bảng tính".
-
-Bạn có thể nhờ AI so sánh CV với JD: "Liệt kê những yêu cầu trong JD mà CV của tôi chưa thể hiện rõ. Đừng viết thêm nội dung, chỉ liệt kê." Sau đó chính bạn quyết định yêu cầu nào mình thật sự đáp ứng và bổ sung bằng sự việc thật.
-
-## Bước 4: Kiểm tra từng dòng trước khi gửi
-
-Đây là bước không thể giao cho AI. Hãy in hoặc mở CV ra và rà theo danh sách này:
-
-1. Mỗi con số có nằm trong ghi chú gốc của bạn không?
-2. Chức danh, tên công ty, thời gian có khớp với hợp đồng hoặc hồ sơ thật không?
-3. Mọi công cụ hay chứng chỉ được nhắc đến, bạn có tự tin trả lời câu hỏi chuyên sâu về nó không?
-4. Giọng văn nghe có giống cách bạn nói chuyện chuyên nghiệp không, hay quá "sách vở"?
-5. Có lỗi chính tả, dấu tiếng Việt, hay lỗi định dạng khi chuyển sang PDF không?
-
-Một mẹo nhỏ: nhờ một người bạn đọc và hỏi "bạn nghĩ mình làm gì ở công ty này?". Nếu câu trả lời khác với thực tế, CV đang nói sai điều bạn muốn nói.
-
-## Bảo vệ dữ liệu cá nhân khi dùng AI
-
-CV chứa họ tên, số điện thoại, địa chỉ email, lịch sử làm việc. Trước khi dán vào bất kỳ chatbot nào, hãy cân nhắc. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ AI công khai, vì câu hỏi có thể được lưu và nhà cung cấp có thể đọc. [Trang trợ giúp của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) cho biết với tài khoản cá nhân, bạn có thể tắt tùy chọn "Improve the model for everyone", và chế độ chat tạm thời không dùng để cải thiện mô hình nhưng có thể được giữ tối đa 30 ngày vì mục đích an toàn (kiểm tra ngày 2026-12-02; chính sách hay đổi, hãy đọc lại trang đó).
-
-Thói quen an toàn: tạm xóa số điện thoại, địa chỉ nhà, số căn cước và email cá nhân khỏi bản nháp khi nhờ AI chỉnh sửa, rồi điền lại sau. Tìm hiểu thêm trong bài [dùng AI an toàn](@guide:safety) và [danh sách kiểm tra an toàn](@res:safety).
-
-## Đi sâu hơn: một quy trình kiểm soát AI khi sửa CV
-
-Phần trên đủ để bạn làm ngay. Phần này dành cho ai muốn kiểm soát chặt hơn.
-
-**Khung prompt dán được ngay** (thay phần trong ngoặc vuông):
-
 ```text
-Vai trò: biên tập viên CV.
-Luật cứng:
-- Chỉ dùng dữ kiện trong [GHI CHÚ]. Không thêm số liệu, công cụ, chức danh hay mốc thời gian.
-- Thiếu dữ kiện thì hỏi lại tôi, không đoán.
-- Giữ nguyên mọi con số và động từ mức độ như tôi viết ("hỗ trợ" không được đổi thành "quản lý").
-Định dạng: [3-5] gạch đầu dòng mỗi vị trí, mỗi gạch tối đa 2 dòng.
-Cuối mỗi gạch ghi (nguồn: dòng N của GHI CHÚ).
-
-[GHI CHÚ]
-1. [việc thật, viết bằng lời thường]
-2. [...]
-
-[MÔ TẢ CÔNG VIỆC]
-[dán JD]
+Viết lại CV của tôi. Làm cho thật ấn tượng.
 ```
 
-**Những chỗ AI hay "nâng cấp" CV mà không báo**
+Câu lệnh một dòng đó là lỗi đầu tiên nhiều người mắc, và nó giải thích phần lớn các lỗi còn lại. Khi không có dữ kiện và không có luật, mô hình sẽ viết ra một con người hoàn hảo nhất mà nó nghĩ ra. Người đó có thể "dẫn dắt đội ngũ mười hai người" hay "thành thạo Kubernetes" trong khi bạn chưa làm cả hai. **AI viết CV xin việc** không phải cỗ máy chân lý. Nó là một biên tập viên dự đoán câu chữ trôi chảy từ những gì bạn đưa vào.
 
-- Đổi động từ yếu thành động từ mạnh: "hỗ trợ" thành "dẫn dắt", "tham gia" thành "chịu trách nhiệm".
-- Làm tròn hoặc làm mạnh số: "khoảng 20 hồ sơ" thành "hàng chục hồ sơ".
-- Chép từ khóa của JD vào mục kỹ năng của bạn dù bạn chưa dùng.
-- Gộp hai việc thành một thành tích nghe đẹp hơn.
-- Dịch thuật ngữ sát nghĩa nhưng sai ngành, nhất là khi bạn nhờ dịch CV sang tiếng Anh.
+Bài này viết theo dạng danh sách các lỗi người ta hay mắc. Mỗi lỗi có ba phần: chuyện gì xảy ra, vì sao, và cách sửa. Sửa lần lượt từ trên xuống, bạn sẽ có một CV mà nhà tuyển dụng lẫn phần mềm lọc hồ sơ đều đọc được, và bạn bảo vệ được từng dòng trong buổi phỏng vấn. Lời khuyên áp dụng dù bạn dùng chatbot miễn phí hay một trang dựng CV có mẫu sẵn.
 
-**Quy trình rà soát nhanh (khoảng 10 phút):** đặt hai cột cạnh nhau, ghi chú gốc bên trái và bản AI bên phải. Với mỗi gạch, gạch chân mọi con số, động từ và tên công cụ, rồi tìm chỗ tương ứng ở bên trái. Gạch nào không tìm thấy thì xóa hoặc viết lại bằng tay. Việc này không tốn tiền nhưng chặn được phần lớn lỗi nguy hiểm.
+## AI giúp được gì và làm hại ở đâu
 
-**Chọn một bản hay nhiều bản?** Nếu bạn ứng tuyển cùng một loại vị trí, hãy giữ một CV gốc đầy đủ (CV master, không gửi đi) và mỗi lần chỉ cắt tỉa thành bản ngắn cho từng JD. Ưu điểm: dữ kiện chỉ phải kiểm một lần. Nhược điểm: bạn phải tự quyết định bỏ gì mỗi lần. Nếu hai vị trí khác hẳn nhau, hãy làm hai CV master riêng thay vì ép một bản làm cả hai việc.
+Dù là ChatGPT, Claude, Gemini hay trang dựng CV có nút tải về, phía sau đều là cùng một việc: viết tiếp văn bản. Vì vậy chúng làm tốt việc rút gọn câu dài, biến danh sách nhiệm vụ thành câu có kết quả, chỉnh từ ngữ cho khớp tin tuyển dụng và phát hiện chỗ không nhất quán. Chúng rủi ro ở việc bịa con số, chức danh, công cụ; che khoảng trống công việc bằng mốc thời gian sai; và dùng lại những cụm sáo rỗng mà ai cũng dùng.
 
-**Khi lời khuyên này không phù hợp:** nếu bạn nộp hồ sơ ở nơi cấm dùng AI, hoặc hồ sơ chứa thông tin mà bạn không được phép chia sẻ (hợp đồng bảo mật, dự án của khách hàng), đừng dán gì vào chatbot công khai. Với CV ngắn dưới nửa trang, tự viết thường nhanh hơn việc kiểm lại bản AI.
+Lý do mô hình nói sai một cách tự tin được giải thích trong bài [ảo giác của AI](@guide:hallucination). Trên CV, ảo giác không phải lỗi vặt: một con số bịa có thể bị hỏi lại ngay vòng phỏng vấn, và nếu bị phát hiện sau khi nhận việc thì hậu quả còn nặng hơn.
 
-## Khi nào nên dừng nhờ AI
+## Nhóm lỗi ở đầu vào
 
-Nếu bạn thấy mình đang nhờ AI "làm cho nghe ấn tượng hơn" nhiều lần liên tiếp, hãy dừng lại. CV càng hoa mỹ càng giống mọi CV khác và càng khó bảo vệ trong phỏng vấn. Mục tiêu tốt hơn là một CV mà bạn đọc lên cho người khác nghe mà không thấy ngượng. Nếu cần ý tưởng về công cụ để thử, hãy xem [các công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) và nhớ rằng tính năng, giới hạn của từng công cụ thay đổi theo thời gian.
+### Lỗi 1: đưa AI một CV mỏng rồi bảo "làm cho tốt hơn"
 
-Bạn muốn có sẵn khung prompt để dán ngay? Hãy tải [mẫu prompt cheat sheet miễn phí](@res:prompts) bên dưới, chỉnh lại phần nguyên liệu thật của bạn và bắt đầu với một vị trí duy nhất trước khi mở rộng.
+**Chuyện gì xảy ra:** AI lấp chỗ trống bằng những câu nghe hợp lý.
+**Vì sao:** mô hình buộc phải viết ra gì đó, và khi thiếu dữ kiện thì văn bản chung chung là thứ có xác suất cao nhất.
+**Cách sửa:** trước khi mở công cụ nào, hãy tạo một tệp "nguồn sự thật". Với mỗi công việc, ghi công ty, chức danh, tháng bắt đầu và kết thúc, những việc bạn thật sự phụ trách. Thêm kết quả bạn chứng minh được, công cụ chia ba nhóm "dùng hằng ngày", "thỉnh thoảng", "mới biết sơ", và học vấn kèm thời gian. Chỗ nào chưa chắc thì đánh dấu hỏi chấm. Không nhớ con số thì bỏ trống, hoặc đi tìm lại trong báo cáo cũ. Một câu đáng tin không có con số vẫn tốt hơn một câu có con số trông chính xác nhưng là bịa.
+
+### Lỗi 2: bỏ qua mô tả công việc
+
+**Chuyện gì xảy ra:** bản viết lại bóng bẩy nhưng không dùng ngôn ngữ của nhà tuyển dụng, nên người đọc lướt hoặc công cụ tìm từ khóa không thấy gì khớp.
+**Vì sao:** tin tuyển dụng viết "quản lý các bên liên quan" còn CV của bạn viết "làm việc với nhiều phòng ban". Hai cách nói có thể chỉ cùng một kỹ năng.
+**Cách sửa:** dán mô tả công việc (JD) vào một cuộc trò chuyện mới và chỉ yêu cầu liệt kê, chưa viết lại gì:
+
+```text
+Dưới đây là một tin tuyển dụng. Hãy liệt kê:
+(1) yêu cầu bắt buộc, (2) yêu cầu nên có, (3) các từ khóa và cụm từ được dùng nguyên văn.
+Chưa viết lại bất cứ thứ gì.
+```
+
+Sau đó chính bạn quyết định mục nào đúng với mình. Dùng từ của nhà tuyển dụng cho việc bạn đã làm là "dịch". Dùng cho việc bạn chưa làm là bịa.
+
+### Lỗi 3: viết lại cả CV trong một lần
+
+**Chuyện gì xảy ra:** chi tiết của công việc này lẫn sang công việc khác, và bạn không biết dòng nào từ đâu ra.
+**Vì sao:** prompt dài với nhiều vị trí cho mô hình quá nhiều chỗ để trộn và làm mượt.
+**Cách sửa:** làm từng vị trí một. Đưa nguồn sự thật của vị trí đó, danh sách từ khóa và luật cứng: "Bạn là biên tập viên, không thêm dữ kiện. Chỉ dùng thông tin tôi đưa. Thiếu con số thì ghi [SỐ?] thay vì đoán. Mỗi gạch bắt đầu bằng động từ, tối đa 20 từ, viết 4 đến 6 gạch và liệt kê chỗ bạn không chắc." Vì sao luật rõ lại hơn yêu cầu mơ hồ được giải thích trong [hướng dẫn viết prompt](@guide:prompts) và [bài kỹ thuật viết prompt](@guide:prompt-engineering-guide). Phần hữu ích nhất là ký hiệu [SỐ?]: mỗi chỗ xuất hiện nó là một chỗ mô hình định bịa, và bạn sẽ điền số thật hoặc bỏ luôn ý đó.
+
+## Nhóm lỗi ở đầu ra
+
+### Lỗi 4: tin bản nháp mà không đối chiếu
+
+**Chuyện gì xảy ra:** những lần "nâng cấp" âm thầm lọt qua. Đây là bước nhiều người bỏ nhất, và cũng là bước bảo vệ bạn nhất.
+**Vì sao:** động từ có xu hướng trôi lên mức mạnh hơn vì nghe hay hơn.
+**Cách sửa:** đặt bản nháp cạnh nguồn sự thật rồi tô mỗi gạch màu xanh, vàng hoặc đỏ. Xanh là khớp hoàn toàn, giữ nguyên. Vàng là mạnh hơn hoặc mơ hồ hơn sự thật, cần hạ động từ hoặc thêm chi tiết thật. Đỏ là không có trong nguồn, xóa. Kiểm cả mốc thời gian, chức danh, quy mô nhóm và tên công cụ. [Danh sách kiểm tra chống bịa thông tin](@res:hallucination) giúp bạn làm việc này có hệ thống. Một mẫu "vàng" điển hình (ví dụ minh họa):
+
+```diff
+- Dẫn dắt đội mười hai người hoàn tất việc chuyển hệ thống
++ Cùng đội mười hai người hoàn tất việc chuyển hệ thống (phần của tôi: kiểm tra dữ liệu)
+- Thành thạo Kubernetes
++ Dùng Kubernetes để triển khai, vài lần mỗi tháng
+```
+
+Những lần nói quá hay gặp: "hỗ trợ" thành "dẫn dắt", "đã dùng" thành "thành thạo", "tham gia" thành "quản lý".
+
+### Lỗi 5: không nghĩ đến cách phần mềm đọc tệp
+
+**Chuyện gì xảy ra:** bố cục đẹp nhưng mất nội dung khi hệ thống quản lý tuyển dụng (ATS) bóc tách.
+**Vì sao:** mỗi hệ thống khác nhau, và không ai ngoài nhà cung cấp biết nó chấm thế nào, nên mọi lời khuyên chỉ nên hiểu là cách tránh hỏng, không phải công thức thần kỳ.
+**Cách sửa:** bắt đầu từ hướng dẫn của trung tâm hướng nghiệp. [Trung tâm hướng nghiệp Đại học Santa Clara](https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/) cảnh báo tiêu đề đầu trang, chân trang và bảng có thể không được đọc đúng, và khuyên giữ định dạng ngày nhất quán. Những gợi ý phổ biến khác, không nhất thiết có trong trang đó: bố cục một cột, tiêu đề mục quen thuộc (Kinh nghiệm làm việc, Học vấn, Kỹ năng), không để thông tin quan trọng trong hộp văn bản hay hình ảnh, và xuất PDF chọn được chữ. Có một phép tự thử đơn giản: lưu CV thành văn bản thuần rồi đọc. Nếu thứ tự lộn xộn hoặc mất nội dung thì bộ đọc tự động cũng dễ gặp khó. Bỏ qua mẹo chèn chữ trắng chứa đầy từ khóa: nó không đáng tin và khiến người đọc nghi ngờ bạn.
+
+### Lỗi 6: mất giọng văn của chính mình
+
+**Chuyện gì xảy ra:** phần giới thiệu nghe như quảng cáo, đầy những cụm như "chuyên viên năng động, giàu nhiệt huyết" mà nhà tuyển dụng đọc ở rất nhiều CV.
+**Vì sao:** mô hình chọn cách nói phổ biến nhất.
+**Cách sửa:** đọc to phần giới thiệu. Nếu nghe như lời rao, hãy viết lại giản dị: bạn làm gì và cho ai. Xin ba phương án rồi ghép phần bạn thích, hoặc dán hai đoạn bạn tự viết tự nhiên và nhờ mô hình bắt chước giọng đó. Bạn là tác giả, công cụ chỉ là biên tập viên.
+
+### Lỗi 7: tải hết lên mà không nghĩ đến quyền riêng tư và công bằng
+
+**Chuyện gì xảy ra:** địa chỉ, số điện thoại và lịch sử làm việc đi vào một trang mà bạn chưa đọc chính sách dữ liệu.
+**Vì sao:** các trang dựng CV rất dễ bắt đầu, còn trang chính sách thì dễ bị bỏ qua.
+**Cách sửa:** cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào công cụ AI công khai vì câu hỏi có thể được lưu và đọc. [Trang trợ giúp của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) cho biết với tài khoản cá nhân bạn có thể tắt "Improve the model for everyone", và chat tạm thời không dùng để cải thiện mô hình nhưng có thể được giữ tối đa 30 ngày vì an toàn (kiểm tra 2026-12-02, chính sách hay đổi). Khi nhờ AI chỉnh sửa, tạm xóa số điện thoại, địa chỉ nhà, số căn cước và email cá nhân khỏi bản nháp rồi điền lại sau. Thêm thói quen trong bài [dùng AI an toàn](@guide:safety).
+
+Về công bằng, nhà tuyển dụng ngày càng dùng công cụ tự động để sàng hồ sơ. Văn phòng Ủy viên Thông tin Anh (ICO) có [hướng dẫn về ra quyết định tự động trong tuyển dụng](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection) (trang ghi chú đang được xem xét lại sau thay đổi luật năm 2025, nên hãy xem tình trạng mới nhất), và chính phủ Anh có tài liệu [Responsible AI in Recruitment](https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment) bàn về rủi ro thiên lệch. Quy định mỗi nước mỗi khác, nên hãy tra quy định nơi bạn sống nếu nghi một quyết định tự động đã ảnh hưởng đến hồ sơ.
+
+## Đi sâu hơn: sổ bằng chứng cho từng dòng
+
+Cách tô xanh, vàng, đỏ đủ cho một buổi tối. Nếu bạn nộp nhiều nơi, mỗi bản chỉnh theo từng JD lại là một cơ hội cho lỗi nhỏ lọt vào, nên cần chắc tay hơn.
+
+**Giữ một sổ bằng chứng.** Một tệp, mỗi dòng một khẳng định: nội dung gạch, nguồn thật (báo cáo cũ, bản đánh giá nhân sự, kho mã, đồng nghiệp có thể xác nhận) và mức chắc chắn. Gạch nào không có dòng nguồn thì không được gửi đi. Khi nhà tuyển dụng hỏi "con số này đo thế nào?", sổ này là câu trả lời của bạn.
+
+**Chạy lượt kiểm tra thứ hai.** Sau khi viết lại, mở một cuộc trò chuyện mới và chỉ dán nguồn sự thật cùng các gạch cuối:
+
+```text
+Bạn là người kiểm chứng nghiêm khắc, không phải biên tập viên.
+DỮ KIỆN: <dán nguồn sự thật>
+CÁC GẠCH: <dán các gạch cuối>
+Với mỗi gạch, trả lời CÓ CĂN CỨ, HƠI QUÁ hoặc KHÔNG CĂN CỨ, và trích dòng dữ kiện mà nó dựa vào.
+Không viết lại gì. Không có dữ kiện thì ghi KHÔNG CĂN CỨ.
+```
+
+Coi đây là phép thử nhanh, không phải bằng chứng. Mô hình kiểm tra mô hình vẫn có thể bỏ sót những lần nâng cấp tinh vi, nên lần đọc của bạn vẫn là cổng cuối.
+
+**Một CV gốc hay nhiều bản chỉnh?**
+
+| Tình huống | Lựa chọn tốt hơn | Lý do |
+| --- | --- | --- |
+| Nộp cùng một loại vị trí | Một CV gốc, chỉnh nhẹ | Ít phiên bản, ít lỗi phải theo dõi |
+| Vị trí đề cao kỹ năng khác nhau | Đổi phần giới thiệu và kỹ năng, giữ nguyên dữ kiện | Cách nói đổi, sự thật thì không |
+| Nộp hàng trăm nơi | CV gốc cộng thư xin việc ngắn theo từng nơi | Viết lại toàn bộ không mở rộng được và dễ sai |
+
+Các kiểu hỏng khác: nhồi từ khóa đến mức gạch khó đọc, làm "mượt" mốc thời gian để giấu khoảng trống, gộp danh sách công cụ dùng hằng ngày với công cụ mới học qua một bài hướng dẫn, và mọi gạch đều mở đầu bằng cùng một động từ vì prompt bảo thế. Những khẳng định thổi phồng cũng rất dễ bị kiểm tra trong phỏng vấn hoặc bài test chuyên môn.
+
+**Khi lời khuyên này không phù hợp.** CV học thuật, hồ sơ y khoa, pháp lý, cơ quan nhà nước và bất kỳ nơi nào có mẫu cố định và yêu cầu xác minh bằng cấp đều theo quy tắc riêng, có nơi bắt buộc dùng biểu mẫu chính thức. Nếu bạn được giới thiệu qua người quen thì cũng khác, vì có người đọc CV của bạn trước máy. Khi đó chỉ nên dùng AI để soát lỗi chính tả và làm theo mẫu chính thức. Nơi cấm dùng AI, hoặc hồ sơ chứa thông tin bạn không được chia sẻ (hợp đồng bảo mật, dự án của khách hàng), thì đừng dán gì vào chatbot công khai.
+
+## Dùng ngay một khung prompt có sẵn
+
+Bạn không cần tự nghĩ từng prompt từ đầu. Hãy tải [mẫu prompt cheat sheet miễn phí](@res:prompts), trong đó có kiểu prompt biên tập viên với luật "không thêm dữ kiện", rồi dán nguồn sự thật của bạn vào và làm từng vị trí một. Nếu đang chọn công cụ để chạy thử, xem [các công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools). Tính năng và giới hạn của từng công cụ thay đổi theo thời gian, nên hãy thử bản miễn phí của một hai công cụ rồi so sánh.
 
 ## Tóm tắt nhanh
 
-- AI giỏi viết lại và sắp xếp câu chữ, nhưng không biết sự nghiệp thật của bạn.
-- Luôn bắt đầu bằng nguyên liệu thật, kể cả khi chưa đẹp, và cấm AI thêm thông tin ngoài ghi chú.
-- Yêu cầu AI chỉ ra căn cứ cho từng gạch đầu dòng để phát hiện chỗ bịa.
-- Giữ định dạng đơn giản, một cột, PDF chọn được chữ để người và phần mềm cùng đọc được.
-- Tự kiểm từng con số, chức danh và công cụ trước khi gửi.
-- Che bớt thông tin cá nhân khi dán vào chatbot công khai.
+- AI viết CV hiệu quả nhất khi là biên tập viên của dữ kiện bạn đưa, không phải người viết ra dữ kiện mới.
+- Bắt đầu bằng tệp "nguồn sự thật" và cấm mô hình dùng bất cứ thứ gì ngoài đó.
+- Dùng ký hiệu như [SỐ?] để mọi chỗ đoán đều lộ ra và kiểm được.
+- Tô xanh, vàng, đỏ từng dòng và xóa mọi thứ bạn không chứng minh được.
+- Giữ định dạng đơn giản, dùng từ của nhà tuyển dụng cho kỹ năng bạn thật sự có; không công cụ nào đảm bảo được cách một hệ thống lọc sẽ xử lý CV của bạn.
 
 ## Câu hỏi thường gặp
 
 ### Dùng AI viết CV xin việc có bị coi là gian lận không?
 
-Dùng AI để biên tập câu chữ thường không phải gian lận, giống như nhờ một người bạn giỏi văn chỉnh giúp. Điều không chấp nhận được là đưa thông tin sai sự thật vào CV. Nếu tin tuyển dụng có quy định riêng về việc dùng AI, hãy tuân theo quy định đó.
+Dùng AI để biên tập câu chữ thường không phải gian lận, giống như nhờ một người bạn giỏi văn chỉnh giúp. Điều không chấp nhận được là đưa thông tin sai sự thật vào CV. Nếu tin tuyển dụng có quy định riêng về việc dùng AI, hãy tuân theo.
 
-### AI có tự bịa thành tích vào CV không?
+### CV viết bằng AI có bị phần mềm lọc hồ sơ loại không?
 
-Có thể, nhất là khi bạn đưa ít thông tin và yêu cầu "viết cho ấn tượng". Cách giảm rủi ro là cấm thêm nội dung ngoài ghi chú, yêu cầu ghi chú nguồn cho từng dòng và tự kiểm lại mọi con số.
+Chưa có bằng chứng đáng tin cho thấy hệ thống tự động loại một văn bản chỉ vì có AI hỗ trợ, và mỗi nhà tuyển dụng dùng một hệ thống khác. Vấn đề thường đến từ định dạng lộn xộn hoặc thiếu từ ngữ liên quan. Hãy giữ bố cục đơn giản, nội dung trung thực và cụ thể.
 
 ### Nên dùng ChatGPT, Claude hay Gemini để viết CV?
 
-Cả ba đều biên tập văn bản tốt, và chất lượng phụ thuộc nhiều vào cách bạn viết prompt hơn là tên công cụ. Hãy thử cùng một prompt trên một hoặc hai công cụ rồi chọn bản tự nhiên nhất. Xem [so sánh ChatGPT, Claude và Gemini](@guide:compare) để chọn.
+Cả ba đều biên tập văn bản tốt, và kết quả phụ thuộc vào cách bạn đặt luật nhiều hơn tên công cụ. Hãy thử cùng một prompt trên một hai công cụ rồi xem công cụ nào tuân thủ luật "không thêm dữ kiện" tốt nhất. Xem thêm [so sánh ChatGPT, Claude và Gemini](@guide:compare).
 
-### CV viết bằng AI có qua được phần mềm lọc hồ sơ không?
+### Có nên đưa từ khóa trong tin tuyển dụng vào CV không?
 
-Không ai đảm bảo được điều đó vì mỗi hệ thống hoạt động khác nhau. Điều bạn kiểm soát được là dùng cấu trúc đơn giản, tiêu đề quen thuộc, từ khóa đúng với kinh nghiệm thật và PDF chọn được chữ.
+Có, khi chúng mô tả việc bạn thật sự đã làm. Dùng cùng cách diễn đạt trong các gạch và phần kỹ năng. Đừng dán nguyên cả tin tuyển dụng hay giấu từ khóa bằng chữ trắng, vì rất dễ bị phát hiện và trông thiếu trung thực.
 
-### Có nên dán CV có số điện thoại và địa chỉ vào chatbot không?
+### Có an toàn khi tải CV lên công cụ AI không?
 
-Tốt nhất là không. Hãy che các thông tin liên lạc và định danh khi nhờ AI chỉnh sửa, rồi điền lại sau. Kiểm tra cài đặt dữ liệu của công cụ bạn dùng để biết hội thoại có được dùng để huấn luyện mô hình hay không.
+Tùy công cụ. CV chứa thông tin cá nhân, nên hãy đọc chính sách riêng tư và cài đặt dữ liệu trước, bỏ những gì không cần chia sẻ, và cân nhắc để trống địa chỉ và số điện thoại ở bản nháp. Bạn điền lại ở bản cuối.

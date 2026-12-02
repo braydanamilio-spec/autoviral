@@ -1,45 +1,29 @@
 ---
 id: rag
-title: RAG for Beginners: Give AI Your Own Documents
-description: Retrieval-augmented generation explained simply: how RAG works, when to use it instead of fine-tuning, and how to build a first version.
+title: RAG for Beginners: Skeptic's Questions Answered
+description: Retrieval-augmented generation explained through the questions a skeptical colleague asks: what it is, when to skip it, how it fails and how to test it.
 date: 2026-11-22
 order: 5
 resource: rag
 value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
 verified: 2026-12-02
 related: context, caching, agents
+format: qa-interview
+opening: mistake
 ---
 
-AI assistants know a lot, but they do not know **your** documents: your company handbook, your product manuals, your notes. They also stop learning at a training cutoff date. **Retrieval-augmented generation**, almost always shortened to **RAG**, is the most common way to bridge that gap. This guide explains how RAG works, what its parts are, where it goes wrong, and how to build a small first version.
+The most common RAG mistake is building it too early: a team stands up a vector database, an embedding pipeline and a chunking script for a three-page policy that would have fit in the prompt. The reverse mistake is just as common: pasting a thousand pages into every request and wondering why it is slow, costly and vague. This page is a Q&A, built from the questions a skeptical colleague tends to ask before approving a RAG project. Answers are short on purpose.
 
-## The idea in one sentence
+## The basics
 
-RAG means: **before the model answers, look up relevant information from a trusted source and put it into the prompt**, so the model answers using that material instead of relying on memory alone.
+**Q: What is RAG in one sentence?**
+Before the model answers, your software looks up relevant text from a trusted source and puts it into the prompt, so the model answers from that material instead of from memory alone. The name is retrieval-augmented generation.
 
-It is like an open-book exam. The student (the model) is still the one writing the answer, but they are allowed to check the textbook first, and you can see which pages they used.
+**Q: Why not just paste all our documents into the prompt?**
+If they fit, do exactly that. Every model has a limited [context window](@guide:context), and even when a large collection fits, sending all of it with every question is slow, expensive and can bury the relevant passage. RAG sends only the few most relevant pieces for each question.
 
-## Why not just paste everything into the prompt?
-
-If your material is short, you can, and you should. For a 3-page policy, pasting it is simpler than building anything. The problem appears when the material is large. Every model has a limited [context window](@guide:context), and even when a big collection fits, sending all of it with every question is slow and expensive, and can bury the relevant part. RAG solves this by sending only the **few most relevant pieces** for each question.
-
-## How RAG works: the pipeline
-
-A typical RAG system has two phases.
-
-### Phase 1: Prepare the knowledge (done ahead of time)
-
-1. **Collect** your documents: PDFs, web pages, wiki pages, support tickets, notes.
-2. **Clean** them: remove menus, duplicates and obvious noise.
-3. **Split into chunks**: break each document into passages, for example a few hundred words each, often with a little overlap so ideas are not cut in half. Splitting along natural boundaries such as headings and paragraphs usually works better than cutting at a fixed length.
-4. **Create embeddings**: an embedding model turns each chunk into a list of numbers that captures its meaning. Chunks about similar topics end up with similar numbers.
-5. **Store** the embeddings and the original text in a **vector database** or a search index. Many general-purpose databases now support vector search as well.
-
-### Phase 2: Answer a question (every time someone asks)
-
-1. **Embed the question** with the same embedding model.
-2. **Retrieve** the chunks whose embeddings are closest to the question. This is called similarity search.
-3. **Build the prompt**: instructions, the retrieved chunks, and the question.
-4. **Generate** the answer, ideally with references to which chunks were used.
+**Q: What are the moving parts?**
+Two phases. Ahead of time you collect, clean, split into chunks, embed and store the documents. For each question you embed the question, retrieve the closest chunks, build a prompt and generate.
 
 ```
 question -> embed -> search the index -> top chunks
@@ -47,38 +31,29 @@ question -> embed -> search the index -> top chunks
         prompt = instructions + chunks + question -> model -> answer + sources
 ```
 
-## Embeddings in plain words
+**Q: What is an embedding, really?**
+A list of numbers that places a piece of text on a map of meaning. "How do I reset my password?" and "I forgot my login" land close together despite sharing few words. That is why retrieval finds passages that keyword search misses. Many production systems combine both, often called hybrid search, so exact terms such as product codes still match.
 
-An embedding is a way to place text on a huge invisible map, so that texts with similar meanings sit close together. "How do I reset my password?" and "I forgot my login" sit near each other even though they share few words. That is why RAG can find relevant passages even when the wording differs, which keyword search alone often misses.
+## The skeptic's objections
 
-Many production systems combine both: keyword search for exact terms such as product codes, and embedding search for meaning. This is often called **hybrid search**.
-
-## RAG versus fine-tuning
-
-People often ask whether they should "train the model on our data". Fine-tuning and RAG solve different problems.
+**Q: Isn't fine-tuning the "proper" way to teach a model our data?**
+Usually not for facts. Fine-tuning changes behaviour and style; it does not give you reliable, citable, easily updated knowledge.
 
 | | RAG | Fine-tuning |
 | --- | --- | --- |
-| Best for | Facts, documents, frequently changing information | Style, format, specialized behavior |
+| Best for | Facts, documents, changing information | Style, format, specialised behaviour |
 | Updating knowledge | Replace or add documents | Retrain the model |
 | Can show sources | Yes | Not naturally |
 | Setup effort | Moderate | Higher |
-| Risk of outdated answers | Low if the index is refreshed | Higher |
 
-For "answer questions from our documents", RAG is usually the right first choice.
+**Q: Does RAG stop hallucinations?**
+No. It reduces them by grounding the answer in supplied text. Models can still misread a passage, merge two passages wrongly or answer beyond what the text says. See [hallucinations](@guide:hallucination) for the general picture.
 
-## Where RAG goes wrong
+**Q: Can I trust the answer if it cites a source?**
+Only if you check that the cited passage supports the claim. A citation proves what was retrieved, not that the model read it correctly. Sample citations by hand.
 
-RAG is not automatic accuracy. Most failures come from a few causes:
-
-- **Bad chunks.** If a chunk cuts a table in half or loses its heading, the model sees confusing text.
-- **Wrong retrieval.** The right passage exists but is not in the top results. Fixes include better chunking, hybrid search, and re-ranking the results with another model.
-- **Too much or too little context.** Retrieving ten loosely related chunks can distract the model. Retrieving one can miss the answer.
-- **The model ignores the sources.** Tell it explicitly: answer only from the provided passages, and say "I don't know" if the answer is not there.
-- **Stale or contradictory documents.** Old versions of a policy in the index lead to old answers. Keep the index current and label versions.
-- **Sensitive data exposure.** If every user's questions search the same index, make sure access rules are respected, so people only retrieve what they are allowed to see.
-
-## A simple instruction for the generation step
+**Q: What instruction should the generation step use?**
+Something blunt:
 
 ```
 Answer the question using only the passages below.
@@ -92,43 +67,43 @@ Passages:
 Question: ...
 ```
 
-This single prompt prevents many hallucinations and makes answers easier to check.
+**Q: Is it private?**
+That depends on where documents and embeddings are stored and which services process them. Read each provider's data policy and keep access controls in place. See also the [privacy checklist](@guide:ai-privacy-checklist).
 
-## How to build your first RAG, step by step
+## Decisions
 
-1. **Pick a small, real use case**: for example, a 30-page FAQ or a folder of product manuals.
-2. **Write 20 test questions** with the correct answers and the pages where they live. This is your evaluation set.
-3. **Start with a simple setup**: split by headings, embed with a hosted embedding model, store in a lightweight vector store or even a local file for a prototype.
-4. **Retrieve the top 3 to 5 chunks** and use the instruction above.
-5. **Run your 20 questions** and mark each answer correct, partly correct or wrong. Note whether the failure was retrieval or generation.
-6. **Improve one thing at a time**: chunk size, hybrid search, re-ranking, prompt wording.
-7. **Show sources to users** and add a way to report bad answers.
+**Q: When should I skip RAG?**
+When the material fits comfortably in the prompt (possibly with [prompt caching](@guide:caching) to keep repeated reads cheap), when the task is reasoning or writing rather than fact lookup, or when the knowledge is small and stable enough to live in the instructions.
 
-Frameworks and managed services exist that automate much of this, and several AI products include built-in "chat with your files" features. Those are a good way to learn the concept before writing code.
-
-## When you do not need RAG
-
-- Your material fits comfortably in the prompt, possibly with [prompt caching](@guide:caching) to keep repeated reads cheap.
-- The task needs reasoning or writing, not fact lookup.
-- The knowledge is small and stable enough to include in the instructions.
-
-## RAG and agents
-
-An [AI agent](@guide:agents) can use retrieval as one of its tools, deciding when to search, what to search for, and whether to search again if the first results are weak. Many modern systems are a blend of both ideas.
-
-## Go deeper: make retrieval measurable
-
-This article is the concept guide. For a code-first build, see the [hands-on RAG tutorial](@guide:rag-hands-on-tutorial). This section is about deciding and checking.
-
-**Decision framework**
+**Q: How do I choose between paste, RAG and fine-tuning?**
 
 | Your situation | Try first | Trade-off |
 | --- | --- | --- |
-| Under a few dozen pages, rarely changing | Paste it all, cache it ([prompt caching](@guide:caching)) | Simple, but cost grows with every question |
+| Under a few dozen pages, rarely changing | Paste it all, cache it | Simple, but cost grows with every question |
 | Hundreds of pages, changing weekly | RAG with hybrid search | You own chunking, indexing and evaluation |
 | Answers need a house style, not facts | Better prompts, then fine-tuning | Fine-tuning does not add reliable, citable facts |
 
-**A minimal retrieval check (about 15 lines).** Assumes `pip install sentence-transformers numpy`; the model name is one common small option, so check the [Sentence Transformers docs](https://www.sbert.net/) for current choices.
+**Q: How does RAG relate to agents?**
+An [AI agent](@guide:agents) can use retrieval as one tool, deciding when to search, what to search for and whether to search again when results are weak. Many modern systems blend both.
+
+## How it fails
+
+**Q: Why do RAG systems give bad answers?**
+Mostly for five reasons, roughly in the order you should check them:
+
+- Bad chunks: a chunk cuts a table in half or loses its heading.
+- Wrong retrieval: the right passage exists but is not in the top results. Better chunking, hybrid search and re-ranking help.
+- Wrong amount of context: ten loosely related chunks distract; one chunk may miss the answer.
+- The model ignores the sources: tell it explicitly to answer only from them.
+- Stale or contradictory documents: old policy versions in the index produce old answers.
+
+**Q: What about access control?**
+Filter by the asker's permissions before retrieval, not after generation. Otherwise a user can receive text they should never see.
+
+## Go deeper: make retrieval measurable
+
+**Q: How do I know whether my retrieval is any good?**
+Measure it before touching the prompt. The sketch below assumes `pip install sentence-transformers numpy`; the model name is one common small option, so check the [Sentence Transformers docs](https://www.sbert.net/) for current choices.
 
 ```python
 from sentence_transformers import SentenceTransformer
@@ -148,26 +123,36 @@ for question, right in tests:
 print(f"hit rate@3: {hits}/{len(tests)}")
 ```
 
-Run it on your 20 questions. If the right chunk is missing from the top 3, fix retrieval before touching the prompt. The number it prints is yours, not a benchmark.
+Run it on 20 questions you wrote yourself. If the right chunk is missing from the top 3, fix retrieval first. The number it prints is yours, not a benchmark.
 
-**Failure modes worth knowing**
+**Q: What are the failure modes experts worry about?**
 
-- **Orphan chunks.** A chunk saying "revenue grew 3%" does not name the company. Anthropic's [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) write-up prepends a short explanation to each chunk; on its own test sets, it reports top-20 retrieval failures falling from 5.7% to 2.9% when combined with keyword search (your results will differ).
+- **Orphan chunks.** A chunk saying "revenue grew 3%" does not name the company. Anthropic's [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) write-up prepends a short explanation to each chunk; on its own test sets it reports top-20 retrieval failures falling from 5.7% to 2.9% when combined with keyword search (your results will differ).
 - **Position bias.** Models use information in the middle of long inputs less reliably than at the start or end ([Liu et al.](https://arxiv.org/abs/2307.03172)). Put the best chunks first and keep the count small.
 - **Poisoned documents.** A retrieved page can contain instructions aimed at the model. Treat retrieved text as data and follow [OWASP's prompt-injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): least privilege, labelled untrusted content, human approval for risky actions.
-- **Access leaks.** Filter by the asker's permissions before retrieval, not after generation.
 
-**When this advice does NOT apply.** If your whole corpus fits in one prompt, skip the pipeline. If your questions need reasoning across many documents at once (for example, "summarize every contract"), plain top-k retrieval is a poor fit, so consider agentic search or pre-summarizing. The original idea is in [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); treat it as background, not a recipe.
+**Q: When does all this NOT apply?**
+If your whole corpus fits in one prompt, skip the pipeline. If questions need reasoning across many documents at once (for example "summarise every contract"), plain top-k retrieval is a poor fit; consider agentic search or pre-summarising. The original idea is in [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); treat it as background, not a recipe. For a code-first build, follow the [hands-on RAG tutorial](@guide:rag-hands-on-tutorial).
+
+## Your first build, in seven lines
+
+1. Pick a small real use case, such as a 30-page FAQ.
+2. Write 20 test questions with correct answers and the pages they live on.
+3. Split by headings, embed, store in a lightweight index.
+4. Retrieve the top 3 to 5 chunks and use the instruction above.
+5. Mark each answer correct, partly correct or wrong, and note whether retrieval or generation failed.
+6. Change one thing at a time: chunk size, hybrid search, re-ranking, wording.
+7. Show sources to users and give them a way to report bad answers.
+
+Use the free starter checklist below (@res:rag) when you plan your first project.
 
 ## Key takeaways
 
 - RAG retrieves relevant text first, then asks the model to answer from it.
-- The pipeline: chunk, embed, store, retrieve, generate with citations.
-- It is better than fine-tuning for changing facts, and it can show sources.
-- Quality depends mostly on chunking, retrieval and clear instructions.
+- Skip it when the material fits in the prompt.
+- It beats fine-tuning for changing facts, and it can show sources.
+- Quality depends mostly on chunking, retrieval and blunt instructions.
 - Test with a fixed question set before trusting it.
-
-Use the free starter checklist below (@res:rag) when you plan your first project.
 
 ### Sources (checked 2026-12-02)
 
@@ -185,7 +170,7 @@ Retrieval-augmented generation: the model's generation is augmented with retriev
 
 ### Does RAG stop hallucinations completely?
 
-No. It reduces them by grounding answers in provided text, but models can still misread or over-generalize. Citations, strict instructions and evaluation help.
+No. It reduces them by grounding answers in provided text, but models can still misread or over-generalise. Citations, strict instructions and evaluation help.
 
 ### Do I need a vector database?
 

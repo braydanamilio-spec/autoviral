@@ -16,105 +16,105 @@ related: prompts, hallucination, ai-for-research-papers, best-free-ai-tools
 value: A runnable diagnostic-formula kit for #N/A lookups (hidden spaces, non-breaking spaces, text-vs-number) with a five-row test-table method and a rule for when to stop using AI formulas and use a pivot or helper columns.
 level: Người mới
 verified: 2026-12-02
+format: troubleshooting
+opening: myth
 ---
 
-Cuối tháng, chị Hoa ở phòng kế toán mở bảng theo dõi chi phí và thấy cả một cột đầy chữ #N/A. Công thức tra cứu mà chị chép từ một bảng cũ bỗng không còn tìm ra tên nhà cung cấp. Chị dán công thức vào một chatbot và hỏi: "Tại sao nó lỗi, và sửa giúp mình". Trong vài giây, chị nhận được lời giải thích rõ ràng và một công thức mới.
+**Lầm tưởng: nếu AI viết công thức và Excel hiện ra một con số thì con số đó đúng.** Không phải vậy. Excel chỉ kiểm tra công thức có hợp lệ, không kiểm tra nó có đúng ý bạn. Một công thức có thể chạy mà không báo lỗi nhưng cộng sai dòng, bỏ sót tên có khoảng trắng ở cuối, hoặc làm tròn quá sớm. **Dùng AI làm việc với Excel và Google Sheets** rất tốt cho việc giải thích và soạn nháp, nhưng không đáng tin khi tự làm giám khảo cho chính mình.
 
-Chuyện này mô tả khá đúng cách **dùng AI làm việc với Excel và Google Sheets** hiệu quả nhất: AI là người giải thích và gợi ý công thức, còn bạn là người kiểm tra. Bài này đi qua một công thức hỏng cụ thể, từ giải thích lỗi, nhận bản sửa cho đến cách tự kiểm tra hai lần để không tin nhầm một công thức nhìn có vẻ đúng.
+Vì vậy trang này được sắp theo cách rắc rối thật sự xuất hiện: theo triệu chứng. Tìm điều bạn thấy, đi xuống các nguyên nhân theo thứ tự khả dĩ, xác nhận từng cái bằng một phép thử nhanh, rồi mới sửa. Các ý này áp dụng cho Excel, Google Sheets và các bảng tính tương tự.
 
-## AI giúp được gì với bảng tính
+| Bạn thấy | Đi tới |
+| --- | --- |
+| #VALUE! ở nhiều dòng | Triệu chứng 1 |
+| Tổng sai âm thầm, hoặc chỉ đúng ở dòng 2 | Triệu chứng 2 |
+| #N/A, #NAME?, hoặc công thức dán vào bị từ chối | Triệu chứng 3 |
+| Không có lỗi nhưng bạn không tin | Chứng minh bản sửa |
 
-Bảng tính là nơi AI hữu ích vì mỗi câu hỏi thường nhỏ, cụ thể và dễ kiểm tra. Những việc phù hợp:
+## Bắt đầu từ đây: đưa gì cho trợ lý
 
-- Giải thích một công thức dài bằng lời đơn giản.
-- Tìm nguyên nhân thông báo lỗi như #N/A, #VALUE!, #REF!.
-- Viết công thức mới từ mô tả bằng tiếng Việt.
-- Gợi ý cách làm sạch dữ liệu: tách họ tên, chuẩn hóa ngày, xóa khoảng trắng thừa.
-- Đề xuất cách tổ chức bảng hoặc biểu đồ phù hợp.
-
-Còn những việc bạn cần cẩn thận: AI không nhìn thấy bảng của bạn nếu bạn không mô tả hoặc dán dữ liệu mẫu, nó có thể dùng hàm không tồn tại trong phiên bản của bạn, và nó có thể viết công thức chạy được nhưng cho kết quả sai logic.
-
-## Hai hướng dùng: chatbot ngoài và AI tích hợp
-
-**Chatbot bên ngoài** (ChatGPT, Claude, Gemini...): bạn mô tả bảng hoặc dán vài dòng dữ liệu mẫu, nhận công thức rồi tự dán vào bảng tính. Cách này linh hoạt, dùng được với mọi phần mềm, và bạn kiểm soát được dữ liệu nào được gửi đi.
-
-**AI tích hợp trong ứng dụng**: [Microsoft mô tả Copilot trong Excel](https://support.microsoft.com/en-us/excel/copilot/get-started-with-copilot-in-excel) có thể áp dụng công thức, phân tích dữ liệu, tạo biểu đồ và PivotTable, nhưng có thể không nằm trong gói Microsoft 365 của bạn hoặc bị tổ chức tắt. Nếu bạn không thấy Copilot, hãy hỏi bộ phận CNTT. Google ghi trên [trang trợ giúp](https://support.google.com/docs/answer/13447104) rằng Gemini trong Google Sheets có các tính năng như hàm AI để tạo văn bản, tóm tắt hoặc phân loại dữ liệu ngay trong ô, và tính năng này thuộc Workspace Experiments, có thể không có ở mọi quốc gia hoặc ngôn ngữ. Các tính năng này thay đổi nhanh, hãy xem trang chính thức để biết điều kiện hiện hành.
-
-## Ví dụ: sửa một công thức tra cứu bị lỗi
-
-Công thức của chị Hoa tra tên nhà cung cấp theo mã trong một bảng khác nhưng trả về #N/A. Đây là cách chị làm, theo từng bước.
-
-### Bước 1: Mô tả bảng như đang kể cho đồng nghiệp
-
-Prompt chị viết:
-
-"Tôi dùng Excel. Cột A của sheet Chi_phi chứa mã nhà cung cấp, ví dụ NCC-014. Sheet Danh_muc có cột A là mã, cột B là tên nhà cung cấp, dữ liệu từ dòng 2 đến dòng 500. Công thức ở ô C2 của sheet Chi_phi đang là: [dán công thức]. Nó trả về #N/A ở nhiều dòng dù mã có vẻ giống nhau. Hãy giải thích có thể do nguyên nhân nào, theo thứ tự khả năng, và cách kiểm tra từng nguyên nhân."
-
-Chú ý các chi tiết giúp AI: tên phần mềm, cấu trúc cột, ví dụ giá trị thật, công thức hiện tại và triệu chứng. Đây cũng là nguyên tắc chung của việc viết prompt có ngữ cảnh, được nói kỹ ở bài [viết prompt tốt hơn](@guide:prompts).
-
-### Bước 2: Đọc lời giải thích, đừng dán công thức mới vội
-
-AI liệt kê những nguyên nhân thường gặp, và chị Hoa thử từng cái:
-
-1. **Khoảng trắng thừa** ở đầu hoặc cuối mã. Hai mã nhìn giống nhau nhưng khác nhau với máy.
-2. **Một bên là số, một bên là chữ**, ví dụ mã "014" ở một bảng được lưu thành số 14.
-3. **Phạm vi tra cứu bị lệch** khi kéo công thức xuống mà quên khóa địa chỉ bằng ký hiệu $.
-4. **Kiểu so khớp** không phải khớp chính xác.
-
-Chị dùng một ô thử để kiểm tra độ dài của mã ở hai bảng, và phát hiện bảng cũ có khoảng trắng thừa. Nguyên nhân tìm ra bằng quan sát chứ không phải tin lời AI.
-
-### Bước 3: Nhờ AI viết công thức sửa, kèm ràng buộc phiên bản
-
-"Hãy viết công thức sửa, dùng hàm có trong Excel của tôi. Tôi dùng Excel 2019. Giải thích từng phần của công thức."
-
-Chi tiết phiên bản rất quan trọng. Theo [trang hỗ trợ của Microsoft](https://support.microsoft.com/en-us/excel/functions/xlookup-function), hàm XLOOKUP không có trong Excel 2016 và Excel 2019. Nếu AI gợi ý XLOOKUP mà bạn dùng bản cũ, công thức sẽ không chạy. Khi đó hãy nhờ dùng VLOOKUP hoặc INDEX kết hợp MATCH. Ngoài ra, dấu phân cách giữa các đối số trong công thức có thể là dấu phẩy hoặc dấu chấm phẩy tùy cài đặt vùng và ngôn ngữ của máy bạn. Nếu công thức báo lỗi cú pháp, hãy thử đổi dấu phân cách.
-
-### Bước 4: Thử trên dữ liệu mẫu, đối chiếu bằng tay
-
-Đừng áp dụng ngay cho cả cột năm trăm dòng. Hãy:
-
-1. Sao chép sheet ra một bản thử, hoặc làm trên vài dòng.
-2. Chọn năm dòng có tình huống khác nhau: bình thường, mã có khoảng trắng, mã không có trong danh mục.
-3. Tự tra tay từng dòng trong danh mục và so với kết quả của công thức.
-4. Kiểm tra dòng cuối cùng và dòng trống, vì lỗi hay ẩn ở rìa.
-5. Chỉ khi cả năm dòng đúng mới kéo công thức cho toàn cột.
-
-Bước đối chiếu này giúp bạn tránh một rủi ro phổ biến: công thức chạy không báo lỗi nhưng cho kết quả sai. Xem thêm cách kiểm chứng thông tin trong bài [AI bịa thông tin là gì](@guide:hallucination).
-
-## Bảng: nên hỏi gì, nên cung cấp gì
-
-| Mục đích | Hãy cung cấp | Hãy yêu cầu |
-| --- | --- | --- |
-| Giải thích công thức | Công thức nguyên văn | Giải thích từng phần bằng lời |
-| Sửa lỗi | Công thức, thông báo lỗi, vài dòng dữ liệu mẫu | Liệt kê nguyên nhân và cách kiểm tra |
-| Viết công thức mới | Tên cột, ví dụ đầu vào và đầu ra mong muốn | Công thức kèm giải thích và một ví dụ |
-| Làm sạch dữ liệu | Ví dụ dữ liệu bẩn và dạng mong muốn | Các bước, không chỉ kết quả |
-
-## Quyền riêng tư với bảng tính
-
-Bảng tính hay chứa số liệu tài chính, danh sách khách hàng, lương nhân viên. Trước khi dán vào chatbot, hãy thay dữ liệu thật bằng dữ liệu mẫu giữ nguyên cấu trúc, ví dụ đổi tên khách thành "Khách 1". AI chỉ cần cấu trúc và kiểu dữ liệu để viết công thức, không cần thông tin thật. Nếu dùng Copilot hoặc Gemini trong ứng dụng, hãy kiểm tra chính sách dữ liệu của tổ chức và nhà cung cấp. Đọc thêm trong bài [dùng AI an toàn](@guide:safety).
-
-## Đi sâu hơn: bộ chẩn đoán và bảng kiểm thử cho công thức do AI viết
-
-**Ba công thức chẩn đoán** (phần sau `//` chỉ là chú thích, đừng dán vào ô; đặt ở cột phụ, thay `A2` và vùng cho đúng bảng của bạn; nếu máy dùng dấu chấm phẩy, đổi `,` thành `;`):
+Mô hình không thấy bảng của bạn nếu bạn không cho xem, nên nó phải đoán cột, vùng và kiểu dữ liệu. Hãy đưa đoạn dưới đây, với giá trị giả thay cho giá trị thật:
 
 ```text
-=LEN(A2)<>LEN(TRIM(A2))          // TRUE nếu mã có khoảng trắng thừa ở đầu/cuối/giữa
-=ISNUMBER(A2)                    // TRUE nếu ô là số thật, FALSE nếu là chữ
-=ISNA(MATCH(A2, Danh_muc!$A$2:$A$500, 0))   // TRUE nếu mã không tồn tại ở danh mục
+Tôi dùng Excel 2019 trên Windows. Cột A: mã sản phẩm (chữ). Cột B: số lượng
+(số, có dòng trống). Sheet "Gia": mã ở cột A, đơn giá ở cột B. Cột C phải hiện
+số lượng x đơn giá, và để trống khi số lượng trống.
+Công thức: [công thức]. Lỗi: [nguyên văn thông báo lỗi].
+Hãy giải thích lỗi ở đâu, đưa công thức sửa cho dòng 2, và cho tôi ba ca thử có thể tự tính tay.
 ```
 
-Nếu `TRIM` không làm hết lỗi, có thể mã chứa khoảng trắng không ngắt (mã ký tự 160, thường đến từ dữ liệu sao chép từ web hoặc phần mềm khác). Khi đó dùng `=TRIM(SUBSTITUTE(A2,CHAR(160)," "))`.
+Câu cuối quan trọng nhất: nó buộc trợ lý nói rõ đáp án đúng trông ra sao. Chỉ dùng mười dòng ẩn danh trở xuống. Thay tên, email và số tiền, kiểm tra tùy chọn dữ liệu của công cụ (OpenAI mô tả trong [câu hỏi thường gặp về data controls](https://help.openai.com/en/articles/7730893-data-controls-faq)), và theo quy định của nơi làm việc; xem [dùng AI an toàn](@guide:safety). [Hướng dẫn prompt](@guide:prompts) và [khuyến nghị viết prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) giải thích vì sao ngữ cảnh làm kết quả khác đi. Trợ lý của Microsoft được mô tả trong [Get started with Copilot in Excel](https://support.microsoft.com/en-us/excel/copilot/get-started-with-copilot-in-excel); thứ bạn nhận được phụ thuộc gói, nền tảng và cài đặt. Google ghi trên [trang trợ giúp](https://support.google.com/docs/answer/13447104) rằng Gemini trong Sheets có thể không có ở mọi quốc gia hoặc ngôn ngữ, nên hãy xem điều kiện hiện hành.
 
-**Công thức sửa dạng bền hơn** cho ví dụ của chị Hoa, chạy được cả Excel 2019 và Google Sheets:
+## Triệu chứng 1: #VALUE! ở nhiều dòng
+
+**Nguyên nhân khả dĩ, phổ biến nhất trước**
+
+1. Một công thức phía trên trả về `""` (chuỗi rỗng). Đó là chữ, và nhân chữ cho ra #VALUE!. Một báo cáo tháng có bốn mươi lỗi trong một cột thường chỉ do đúng điều này.
+2. Số bị lưu dưới dạng chữ, ví dụ khi nhập từ tệp CSV.
+3. Dấu cách thừa hoặc dấu cách không ngắt nằm trong ô số.
+4. Đưa cả một vùng vào chỗ chỉ cần một giá trị.
+
+**Xác nhận.** Bấm vào ô lỗi rồi dùng Formulas > Evaluate Formula, mà Microsoft mô tả trong [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Đi từng bước tới phần đầu tiên biến thành lỗi hoặc chữ. Để đếm số bị lưu thành chữ (chỉnh lại vùng cho đúng):
+
+```text
+=SUMPRODUCT(NOT(ISNUMBER(B2:B100))*(B2:B100<>""))
+```
+
+Kết quả lớn hơn 0 nghĩa là có ô là chữ.
+
+**Sửa.** Với nguyên nhân 1, cho công thức trả về 0 thay vì `""` rồi ẩn số 0 bằng định dạng số, hoặc chặn ở nơi dùng: `=IF(C2="", "", C2*D2)`. Với nguyên nhân 2 và 3, chuyển đổi ở một cột phụ và trỏ công thức vào đó.
+
+## Triệu chứng 2: tổng sai, hoặc chỉ dòng 2 trông đúng
+
+Không có lỗi nào hiện ra, nên đây là triệu chứng nguy hiểm.
+
+**Nguyên nhân khả dĩ**
+
+1. Tên có khoảng trắng ở cuối: SUMIFS không khớp "Công ty A " với "Công ty A".
+2. Vùng dừng ngắn trước những dòng mới, hoặc trộn tham chiếu cả cột với tham chiếu cố định.
+3. Làm tròn quá sớm nên sai lệch nhỏ cộng dồn.
+4. Bản ghi trùng bị đếm hai lần, hoặc ô trống bị coi là 0 trong khi cần bỏ qua.
+
+**Xác nhận.** Lọc một khách hàng rồi cộng tay các khoản. Sau đó thử các dòng ở rìa: một ô trống, một bản trùng, một số âm, một giá trị chữ, một khách chưa có đơn (có hiện 0 thay vì lỗi không?).
+
+**Sửa.** Làm sạch tên ở cột phụ bằng `=TRIM(A2)`, dùng bảng (table) để dòng mới tự được tính, và chỉ làm tròn một lần ở cuối. Hãy xin trợ lý "một phiên bản người mới cũng bảo trì được" thay vì một công thức một dòng khéo léo.
+
+## Triệu chứng 3: #N/A, #NAME?, hoặc công thức bị từ chối
+
+**Nguyên nhân khả dĩ**
+
+1. **#NAME?** hoặc bị từ chối do hàm mà phiên bản của bạn không có. Theo [trang hỗ trợ của Microsoft](https://support.microsoft.com/en-us/excel/functions/xlookup-function), `XLOOKUP` không có trong Excel 2016 và 2019.
+2. **Cài đặt vùng.** Một số cài đặt dùng dấu chấm phẩy thay dấu phẩy giữa các đối số, nên công thức dán vào bị từ chối chỉ vì lý do đó. Nếu thấy lỗi cú pháp, hãy thử đổi dấu phân cách.
+3. **#N/A** từ phép tra cứu khớp chính xác không tìm ra khóa: lại là khoảng trắng thừa, hoặc một bên là số còn một bên là chữ (ví dụ mã "014" bị lưu thành 14).
+4. Thứ tự đối số bị đảo, điều mà mô hình đôi khi gây ra.
+
+**Xác nhận.** Cho trợ lý biết phiên bản và cài đặt vùng, và xin phương án INDEX/MATCH nếu XLOOKUP là vấn đề. Kiểm tra khóa bằng ba công thức chẩn đoán sau, đặt ở cột phụ (phần sau `//` chỉ là chú thích, đừng dán vào ô):
+
+```text
+=LEN(A2)<>LEN(TRIM(A2))                      // TRUE nếu mã có khoảng trắng thừa
+=ISNUMBER(A2)                                // TRUE nếu ô là số thật, FALSE nếu là chữ
+=ISNA(MATCH(A2, Danh_muc!$A$2:$A$500, 0))    // TRUE nếu mã không có trong danh mục
+```
+
+Nếu `TRIM` chưa hết lỗi, có thể mã chứa dấu cách không ngắt (mã ký tự 160, hay đến từ dữ liệu sao chép từ web). Khi đó dùng `=TRIM(SUBSTITUTE(A2,CHAR(160)," "))`.
+
+**Sửa.** Dùng hàm tương thích, đổi dấu phân cách nếu cài đặt vùng của bạn cần, và làm sạch các cột khóa. Một dạng bền hơn, chạy được cả Excel 2019 và Google Sheets:
 
 ```text
 =IFNA(INDEX(Danh_muc!$B$2:$B$500, MATCH(TRIM(SUBSTITUTE(A2,CHAR(160)," ")), Danh_muc!$A$2:$A$500, 0)), "KHÔNG CÓ MÃ")
 ```
 
-Dùng `IFNA` thay vì `IFERROR` có chủ ý: `IFNA` chỉ che lỗi "không tìm thấy", còn `IFERROR` che cả lỗi khác như #REF!, khiến sai sót bị giấu đi. Chữ "KHÔNG CÓ MÃ" cũng dễ lọc để rà tay.
+Dùng `IFNA` thay `IFERROR` là có chủ ý: `IFNA` chỉ che lỗi "không tìm thấy", còn `IFERROR` che cả lỗi khác như #REF!, làm sai sót bị giấu đi.
 
-**Bảng kiểm thử năm dòng** (dán cạnh công thức, ghi kết quả mong đợi trước khi nhìn kết quả thật):
+## Chứng minh bản sửa: ô kiểm tra không tin tác giả
+
+Dù ai viết công thức, hãy thêm một phương pháp độc lập thứ hai. Giả sử cột F là tổng theo từng khách tính bằng SUMIFS từ sheet Don_hang:
+
+```text
+=IF(ROUND(SUM(Don_hang!C:C)-SUM(F2:F50),2)=0, "OK", "LỆCH")
+```
+
+Một khách thiếu trong danh sách hoặc một tên có dấu cách thừa sẽ làm ô này hiện LỆCH. Giữ một sheet dữ liệu gốc không bao giờ sửa, xây công thức ở sheet khác, tô màu ô nhập khác ô công thức, và ghi mục đích của công thức phức tạp vào ghi chú. Bảng thử năm dòng cũng đáng làm trước khi kéo công thức cho cả cột: ghi kết quả mong đợi trước khi nhìn kết quả thật.
 
 | Tình huống | Đầu vào | Mong đợi |
 | --- | --- | --- |
@@ -122,26 +122,34 @@ Dùng `IFNA` thay vì `IFERROR` có chủ ý: `IFNA` chỉ che lỗi "không tì
 | Khoảng trắng thừa | " NCC-014 " | Cùng tên như trên |
 | Chữ thường | ncc-014 | Cùng tên (MATCH không phân biệt hoa thường) |
 | Không có trong danh mục | NCC-999 | KHÔNG CÓ MÃ |
-| Ô trống | (trống) | KHÔNG CÓ MÃ, không phải một tên bất kỳ |
+| Ô trống | (trống) | KHÔNG CÓ MÃ, không phải tên bất kỳ |
 
-**Lỗi hay gặp với công thức do AI viết:** dùng hàm chỉ có ở bản mới; viết cho Sheets nhưng dán vào Excel (và ngược lại); khóa địa chỉ sai nên phạm vi lệch khi kéo xuống; so khớp gần đúng thay vì chính xác (đối số cuối của MATCH phải là 0 ở ví dụ trên); và công thức mảng không chạy theo cách bạn nghĩ.
+Nếu sau khi AI giải thích mà bạn vẫn không giải thích lại được công thức cho một đồng nghiệp, hãy đơn giản hóa nó.
 
-**Khi lời khuyên này không phù hợp:** nếu bạn chỉ cần tổng hợp số liệu, PivotTable hoặc bảng tổng hợp thường nhanh và ít lỗi hơn công thức dài. Với bảng rất lớn hoặc dữ liệu lặp lại hằng tháng, tính năng nhập và biến đổi dữ liệu của ứng dụng bền hơn một chuỗi công thức lồng nhau.
+## Đi sâu hơn: chọn công cụ nào, và khi nào điều này không áp dụng
 
-## Khi nào nên dừng nhờ AI
+Hãy hỏi trợ lý hướng nào phù hợp trước khi nó viết một công thức dài 400 ký tự.
 
-Nếu bạn nhờ AI ba lần mà công thức vẫn sai, hãy chia nhỏ bài toán: làm từng bước trong các cột phụ, kiểm tra kết quả giữa chừng, rồi mới gộp lại. Công thức dài lồng nhiều tầng khó bảo trì, và bạn là người sẽ phải sửa nó sau này. Một công thức bạn hiểu luôn tốt hơn một công thức "chạy được nhưng không ai dám đụng vào". Nếu bạn muốn khám phá thêm công cụ, xem [các công cụ AI miễn phí](@guide:best-free-ai-tools), và nếu bạn xử lý tài liệu nghiên cứu cùng số liệu, bài [AI đọc và tóm tắt bài báo khoa học](@guide:ai-for-research-papers) có cùng tinh thần kiểm chứng từng lớp.
+| Nhu cầu | Dùng | Đánh đổi |
+| --- | --- | --- |
+| Tính một lần | Công thức | Nhanh, nhưng logic nằm ẩn trong các ô |
+| Làm sạch lặp lại dữ liệu nhập lộn xộn | Power Query (Get & Transform) | Các bước lặp lại được; cần học |
+| Quy trình lớn hoặc định kỳ | Một đoạn mã hoặc cơ sở dữ liệu | Cài đặt nhiều hơn, kiểm thử dễ hơn |
 
-Hãy tải [danh sách kiểm tra chống bịa thông tin](@res:hallucination) miễn phí và dán cạnh bảng tính của bạn: trước khi tin một công thức hoặc con số do AI đưa ra, hãy thử trên dữ liệu mẫu và đối chiếu ít nhất một dòng bằng tay. Chị Hoa làm đúng như vậy, và cột #N/A biến mất sau một lần sửa.
+Các bẫy liên quan: hàm biến động làm tệp lớn chậm, và những "bản sửa" của AI âm thầm đổi vùng hoặc cách làm tròn. Nếu bạn nhờ AI ba lần mà công thức vẫn sai, hãy chia bài toán thành các cột phụ, kiểm tra giữa chừng rồi mới gộp. Thói quen kiểm chứng trước khi tin này cũng áp dụng cho số liệu nghiên cứu, như trong [AI đọc bài báo khoa học](@guide:ai-for-research-papers). Câu trả lời sai mà tự tin là hiện tượng được mô tả trong [AI bịa thông tin](@guide:hallucination), và bạn có thể tìm một trợ lý miễn phí trong danh sách [công cụ AI miễn phí](@guide:best-free-ai-tools).
+
+**Khi nào điều này KHÔNG áp dụng.** Nếu bảng tính phục vụ báo cáo tài chính, kiểm toán hay số liệu có quản lý, quy trình soát xét và kiểm soát thay đổi của tổ chức bạn đi trước, và gợi ý của AI chỉ là bản nháp. Với một danh sách cá nhân dùng một lần, mức kiểm tra này là nhiều hơn mức bạn cần.
+
+## Bước tiếp theo
+
+In hoặc lưu [danh sách kiểm tra chống bịa thông tin](@res:hallucination) miễn phí và để cạnh bảng tính đang làm. Các câu hỏi trong đó giữ cho công thức do AI viết trung thực: nó đến từ đâu, tôi có xác nhận được bằng cách thứ hai không, và điều gì xảy ra ở rìa dữ liệu. Ghép với [hướng dẫn prompt engineering](@guide:prompt-engineering-guide) để có một thói quen dùng lại cho mọi bảng.
 
 ## Tóm tắt nhanh
 
-- AI rất hợp để giải thích công thức, tìm nguyên nhân lỗi và viết hàm mới, nhưng kết quả cần được kiểm tra.
-- Cung cấp phần mềm, phiên bản, cấu trúc cột, ví dụ và thông báo lỗi để nhận câu trả lời sát thực tế.
-- Hàm có thể không tồn tại ở phiên bản của bạn; ví dụ XLOOKUP không có trong Excel 2016 và 2019.
-- Dấu phân cách trong công thức có thể khác nhau theo cài đặt vùng.
-- Luôn thử trên vài dòng và đối chiếu bằng tay trước khi áp dụng cho cả cột.
-- Thay dữ liệu thật bằng dữ liệu mẫu khi dán vào chatbot.
+- Công thức trả về một con số không chứng minh con số đó đúng.
+- Bắt đầu từ triệu chứng, đi qua các nguyên nhân theo thứ tự và xác nhận từng cái bằng phép thử nhanh.
+- Cho trợ lý biết phiên bản, nội dung cột và nguyên văn thông báo lỗi, và xin các ca thử.
+- Thêm một ô kiểm tra đối soát, và ẩn danh mọi dữ liệu bạn chia sẻ.
 
 ## Câu hỏi thường gặp
 
@@ -149,18 +157,18 @@ Hãy tải [danh sách kiểm tra chống bịa thông tin](@res:hallucination) 
 
 Thường khá tốt với công thức phổ biến, nhưng vẫn có thể sai logic hoặc dùng hàm không có trong phiên bản của bạn. Hãy luôn thử trên dữ liệu mẫu và đối chiếu một vài dòng bằng tay.
 
-### Copilot trong Excel hay Gemini trong Sheets có miễn phí không?
-
-Điều kiện thay đổi theo thời gian, gói đăng ký và quốc gia. Microsoft cho biết Copilot có thể không có trong gói đăng ký hoặc bị tổ chức tắt, còn Google nói một số tính năng thuộc Workspace Experiments với giới hạn về khu vực và ngôn ngữ. Hãy xem trang hỗ trợ chính thức hiện hành.
-
-### Vì sao công thức AI đưa cho tôi báo lỗi cú pháp?
-
-Hai nguyên nhân thường gặp là hàm không có trong phiên bản của bạn và dấu phân cách đối số khác nhau theo cài đặt vùng, phẩy hoặc chấm phẩy. Hãy nói cho AI biết phiên bản bạn dùng và thử đổi dấu phân cách.
-
 ### Có an toàn khi dán dữ liệu bảng tính vào chatbot không?
 
 Chỉ nên dán dữ liệu mẫu hoặc đã ẩn thông tin nhạy cảm. Với dữ liệu thật của công ty hoặc khách hàng, hãy kiểm tra chính sách của công cụ và quy định nội bộ trước.
 
-### Tôi nên học công thức hay nhờ AI hết?
+### Copilot trong Excel hay Gemini trong Sheets có miễn phí không?
 
-Nên làm cả hai. Hiểu những hàm cơ bản giúp bạn nhận ra khi AI sai và viết yêu cầu tốt hơn. AI giúp bạn tiết kiệm thời gian ở những công thức phức tạp và giải thích lỗi nhanh hơn.
+Điều kiện thay đổi theo thời gian, gói đăng ký và quốc gia. Microsoft cho biết Copilot có thể không có trong gói đăng ký hoặc bị tổ chức tắt, còn Google nói một số tính năng có giới hạn về khu vực và ngôn ngữ. Hãy xem trang hỗ trợ chính thức hiện hành.
+
+### Vì sao công thức AI đưa cho tôi không chạy?
+
+Nguyên nhân thường gặp: thiếu ngữ cảnh về bố cục bảng, hàm mà phiên bản Excel của bạn không có, đảo thứ tự đối số, dấu phân cách khác theo cài đặt vùng, hoặc dữ liệu là chữ chứ không phải số. Hãy cho thêm chi tiết và xin ca thử để lộ vấn đề.
+
+### AI có làm sạch được dữ liệu lộn xộn trong Excel không?
+
+Có thể gợi ý công thức, hàm xử lý chữ hoặc các bước tách, cắt khoảng trắng và chuẩn hóa cột. Hãy áp dụng lên một bản sao trước và so một mẫu kết quả với bản gốc trước khi thay thế bất cứ thứ gì.

@@ -23,3 +23,10 @@ New value · Depth for experts · Clarity for beginners · Verifiable sources ·
 
 ## 4. Where enforced
 `pipeline/prompts/` (drafting prompts + `gates.py` value gate), `site/seo_audit.py` + QA rubric (`docs/QA.md`), script templates in `render/`, the review queue in admin (reviewer sees the rubric), CLAUDE.md hard rules.
+
+## Variety rule (owner, 2026-12-02)
+Owner: "kêu viết chất lượng mà bài nào cũng na ná cùng 1 motif". Articles, guides, cards and videos must NOT share one template.
+- Rotate **formats**: story/case study, head-to-head comparison with measured numbers, teardown of a real prompt/workflow, troubleshooting ("why it broke"), myth-vs-fact, benchmark/experiment, glossary with examples, interview-style Q&A, mini-project walkthrough, decision tree, "mistakes I made".
+- Rotate **openings** (situation, surprising number, question, mistake, quote from docs) and **structures** (no fixed "checklist + 4 bullets" pattern; checklists only when the topic is truly a checklist, max 1 in 5 pieces).
+- Rotate **visual types**: screenshots, diagrams, tables, code diffs, charts, before/after; not the same card layout.
+- Gate: before publishing, compare against the last 10 items (title pattern, first sentence, section skeleton, format tag); if 3+ share the skeleton, rewrite. Record `format:` in front matter.

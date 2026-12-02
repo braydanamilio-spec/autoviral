@@ -7,112 +7,58 @@ order: 12
 related: agents, claude-code, rag
 value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
 verified: 2026-12-02
+format: explainer-deep
+opening: mistake
 sources: Introducing the Model Context Protocol (Anthropic, 25 Nov 2024)|https://www.anthropic.com/news/model-context-protocol;;MCP specification|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (official quickstart)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
 ---
 
-If you follow AI news, you will have seen the letters **MCP** next to words like "connectors", "integrations" and "agents". MCP stands for **Model Context Protocol**. It is an open standard that Anthropic [announced on 25 November 2024](https://www.anthropic.com/news/model-context-protocol) to give AI applications one common way to connect to tools and data. Since then, many other companies and open-source projects have built support for it.
+The most common first mistake with MCP goes like this: you find a file server, point it at your whole home folder, switch off the approval prompts "to save clicks", and ask the assistant to "tidy things up". Nothing in the protocol stopped you, because MCP is plumbing, not a safety system. To avoid that mistake you need a clear picture of what MCP is and where each piece sits. That is what this guide builds, starting from one analogy and ending in the wire-level details.
 
-This guide explains MCP without jargon: what problem it solves, how the pieces fit together, the three main concepts, the difference between local and remote servers, and the security habits you need before you plug anything in.
+**MCP** stands for **Model Context Protocol**. It is an open standard that Anthropic [announced on 25 November 2024](https://www.anthropic.com/news/model-context-protocol) to give AI applications one common way to connect to tools and data. Since then, many other companies and open-source projects have built support for it.
 
-## The problem MCP solves
+## One analogy: the universal port
 
-A language model on its own can only work with the text you give it. To be useful in real work, it often needs to reach outside: read a file, search a database, check a calendar, create a ticket. Before a shared standard, every AI app needed a custom integration for every tool. If you have five apps and ten tools, that could mean up to fifty separate connections to build and maintain.
+Before a shared standard, every AI app needed a custom integration for every tool. With five apps and ten tools, that could mean up to fifty separate connections to build and maintain. Think of a laptop with a different socket for every device you own. MCP is the single standard port: wrap a tool once as an MCP server, and any app that speaks MCP can plug into it. The [specification](https://modelcontextprotocol.io/specification/latest) says the messages are JSON-RPC 2.0, and that the design took inspiration from the Language Server Protocol.
 
-MCP offers a common "plug shape." A tool is wrapped once as an MCP **server**, and any AI app that speaks MCP can use it. The [specification](https://modelcontextprotocol.io/specification/latest) describes messages in JSON-RPC 2.0 between hosts, clients and servers, and it took inspiration from the Language Server Protocol. A popular analogy is a universal port: instead of a different cable for every device, you use one standard connector.
+The analogy has a limit worth remembering: a port moves data and nothing more. It does not decide whether the device on the other end is trustworthy.
 
-## The basic architecture
+## The picture in words
 
-MCP has three roles:
+```
+  YOU
+   |  ask, approve or deny
+   v
++--------------------------+        +-------------------+
+| HOST (the AI app)        |        | MODEL             |
+|  +--------------------+  | <----> | decides whether   |
+|  | MCP CLIENT         |  |        | to use a tool     |
+|  +---------+----------+  |        +-------------------+
++------------|-------------+
+             |  JSON-RPC 2.0 messages
+             |  (local: stdio  |  remote: network)
+             v
++--------------------------+
+| MCP SERVER               |   exposes: tools / resources / prompts
+|  wraps a file system, a  |
+|  database, a calendar... |
++--------------------------+
+```
 
-- **Host or client app**: the AI application you use, such as a chat assistant, a coding tool or an agent framework. It contains an MCP **client** that talks to servers.
-- **Server**: a small program that exposes capabilities from some tool or data source, such as a file system, a database, a calendar or a project tracker.
-- **The model**: it decides, based on your request, whether to use what the servers offer.
+The flow has five steps. You configure a server in your AI app. The app asks the server what it offers. When you make a request, the model can choose to call a capability. The app sends that call to the server and returns the result to the model. The model uses the result to answer you. Many apps ask you to approve a call before it runs: keep that on until you fully understand the server.
 
-The flow looks like this:
+## Inside the box: the three things a server offers
 
-1. You connect (configure) a server in your AI app.
-2. The app asks the server what it offers.
-3. When you make a request, the model can choose to call a capability.
-4. The app sends that call to the server and returns the result to the model.
-5. The model uses the result to answer you.
+| Concept | What it is | Who controls it | Simple example |
+| --- | --- | --- | --- |
+| **Tools** | Actions the model can ask to run | The model proposes, you approve | "Create a calendar event," "run a database query" |
+| **Resources** | Data the app can read as context | The app or user selects it | A file, a document, a database record |
+| **Prompts** | Reusable prompt templates | The user picks one | "Summarize this report in a standard format" |
 
-Many apps ask you to approve a call before it runs. Keep that approval step on until you fully understand what a server does.
+Rule of thumb: **tools do things, resources provide information, prompts provide starting points.** A server may offer one or all three, and not every app supports every concept, so check the documentation of the app you use.
 
-## The three core concepts
+Servers also run in two places. **Local servers** run on your own computer, often started by your app, and may reach whatever your user account can reach. **Remote servers** run on the internet, usually operated by a provider, so you trust that provider with your requests and data. Neither is automatically safer. Ask: who wrote this server, what can it access and what does it do with my data? In practice, MCP is one way an [AI agent](@guide:agents) gets its hands and eyes, tools such as [Claude Code](@guide:claude-code) can use servers to extend what they do, and a server can be the bridge through which an assistant retrieves data, complementing [RAG](@guide:rag).
 
-MCP servers can offer three kinds of things:
-
-| Concept | What it is | Simple example |
-| --- | --- | --- |
-| **Tools** | Actions the model can ask to run | "Create a calendar event," "run a database query" |
-| **Resources** | Data the app can read as context | A file, a document, a database record |
-| **Prompts** | Reusable prompt templates the user can choose | "Summarize this report in a standard format" |
-
-A rule of thumb: **tools do things, resources provide information, prompts provide starting points.** A single server may offer just one of these or all three. Not every AI app supports every concept, so check the documentation of the app you use. If you want to build one, follow our [MCP server tutorial](@guide:mcp-server-tutorial).
-
-## Local versus remote servers
-
-Servers can run in two places:
-
-- **Local servers** run on your own computer, often started by your AI app. They are handy for working with your files or local tools. They may have access to whatever your user account can reach, so be careful about what they are allowed to touch.
-- **Remote servers** run on the internet, usually operated by a service provider. You connect over the network, often with a login or permission screen. They are convenient for online services, but you are trusting that provider with your requests and data.
-
-Neither is automatically safer. The right question is: who wrote this server, what can it access and what does it do with my data?
-
-## What can you do with MCP?
-
-Some everyday examples of what an MCP-enabled assistant could do, depending on which servers you connect:
-
-- read and summarize files from a chosen folder
-- look up information in a documentation site
-- query a database in read-only mode
-- create or update tasks in a project tool
-- help a coding assistant inspect a repository
-
-MCP is one way an [AI agent]((@guide:agents)) gets its hands and eyes. Tools such as [Claude Code]((@guide:claude-code)) can use MCP servers to extend what they can do. It also complements [RAG]((@guide:rag)): a server can be the bridge through which an assistant retrieves relevant data.
-
-## Security: the part not to skip
-
-Giving an AI access to tools means giving it the power to act, so apply the same caution you would to any software with access to your accounts (our guide to [using AI safely](@guide:safety) covers the general habits).
-
-### Use least privilege
-
-Give each server the smallest access it needs. Prefer read-only access when possible. Limit a file server to one folder, not your entire disk. Use accounts or tokens with narrow permissions, and avoid connecting a main administrator account.
-
-### Trust only servers you trust
-
-A server is code that can run on your machine or handle your data. Install servers only from sources you recognize, read what permissions they request and check the project's current documentation. Be wary of unknown packages with a catchy name.
-
-### Beware of prompt injection
-
-Text that the model reads can contain hidden instructions, for example in a web page, an email or a document. This is called **prompt injection**. If an assistant reads untrusted content and also has powerful tools, an attacker could try to trick it into misusing them. Reduce the risk by:
-
-- keeping approval prompts on for sensitive actions
-- not combining untrusted content with access to private data and the ability to send it out
-- reviewing what the assistant plans to do before you allow it
-
-### Protect secrets
-
-Keep keys and tokens out of prompts and shared documents. Use the secure configuration options the app or server provides, and revoke access you no longer use.
-
-### Keep it tidy
-
-Disable servers you are not using, review your connected list occasionally and check the provider's current documentation for updates and security notices.
-
-## A safe way to start
-
-1. Pick one low-risk use case, such as reading a folder of non-sensitive notes.
-2. Choose a server from a source you recognize and read its documentation.
-3. Grant read-only, narrowly scoped access.
-4. Keep manual approval on.
-5. Test with harmless data and watch what the assistant asks to do.
-6. Expand step by step only if you are comfortable.
-
-## Go deeper: a minimal server, the threat model and a checklist
-
-MCP is the plumbing; [AI agents](@guide:agents) are the users of it. For the step-by-step build see the [MCP server tutorial](@guide:mcp-server-tutorial). Here is the shortest useful shape.
-
-### A minimal server (Python, stdio)
+## A minimal server (Python, stdio)
 
 The [official quickstart](https://modelcontextprotocol.io/docs/develop/build-server) installs `mcp[cli]` with `uv`, needs Python 3.10 or higher and says to use Python SDK 2.0.0 or higher. SDK class names have changed between versions, so **check the current docs** before copying.
 
@@ -131,11 +77,11 @@ if __name__ == "__main__":
     mcp.run(transport="stdio")          # local server started by the AI app
 ```
 
-The quickstart warns that a stdio server must never write to stdout (so no `print()`), because that corrupts the JSON-RPC messages. Log to stderr instead.
+Two details show how the pieces connect. The docstring becomes the tool description the model reads, which is why the spec treats descriptions as untrusted input from untrusted servers. And the quickstart warns that a stdio server must never write to stdout (so no `print()`), because that corrupts the JSON-RPC messages. Log to stderr instead. For a full build, follow our [MCP server tutorial](@guide:mcp-server-tutorial).
 
-### Threats and mitigations
+## Where the analogy breaks: security internals
 
-The spec's [security principles](https://modelcontextprotocol.io/specification/latest) say users must consent before data is shared or any tool is invoked, that tools represent arbitrary code execution, and that tool descriptions should be treated as untrusted unless the server is trusted. The protocol cannot enforce this, so the host and you must.
+The spec's [security principles](https://modelcontextprotocol.io/specification/latest) say users must consent before data is shared or any tool is invoked, that tools represent arbitrary code execution, and that tool descriptions should be treated as untrusted unless the server is trusted. The protocol cannot enforce this, so the host and you must. The general habits are in [using AI safely](@guide:safety).
 
 | Risk | Example | Mitigation |
 | --- | --- | --- |
@@ -145,17 +91,13 @@ The spec's [security principles](https://modelcontextprotocol.io/specification/l
 | Excessive agency | A tool that can delete or pay | Split read and write tools, require confirmation |
 | Leaked secrets | Token in a config you share | Env variables, short-lived narrow tokens |
 
-These map to entries such as Prompt Injection and Excessive Agency in the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**Prompt injection** is text the model reads, in a web page, email or document, that contains instructions trying to make it do something you did not ask for. These risks map to entries such as Prompt Injection and Excessive Agency in the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
 
-### Pre-install checklist
-
-1. Who maintains it, and can you read the source?
-2. What exact permissions or scopes does it ask for?
-3. Does it run locally with your user rights, or remotely with your data leaving the machine?
-4. Can you start with a throwaway account and read-only access?
-5. Do you know how to remove it and revoke its token?
+Before installing a third-party server, answer five questions: who maintains it and can you read the source; what exact permissions or scopes it asks for; whether it runs locally with your user rights or remotely with your data leaving the machine; whether you can start with a throwaway account and read-only access; and whether you know how to remove it and revoke its token. Then start small: one low-risk use case such as a folder of non-sensitive notes, read-only access, manual approval on, harmless test data, and expand step by step.
 
 **When this advice does NOT apply:** if you only use a hosted app's built-in connectors with an admin-managed policy, much of this is handled for you, though the least-privilege idea still holds. And for a one-off task, a plain script or API call may be simpler than MCP.
+
+Planning to give an assistant tools? Grab our free [agent design checklist](@res:agents) and walk through goal, tools, limits and review points before you connect anything.
 
 ## Key takeaways
 

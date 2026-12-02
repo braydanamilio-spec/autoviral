@@ -5,136 +5,114 @@ description: MCP là chuẩn mở kết nối ứng dụng AI với công cụ v
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
-sources: Anthropic - Introducing the Model Context Protocol (25/11/2024)|https://www.anthropic.com/news/model-context-protocol;;MCP Specification 2025-06-18 - Server features|https://modelcontextprotocol.io/specification/2025-06-18/server;;MCP Specification - Tools (Security Considerations)|https://modelcontextprotocol.io/specification/2025-06-18/server/tools;;MCP - Security Best Practices|https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
+sources: Anthropic - Introducing the Model Context Protocol (25/11/2024)|https://www.anthropic.com/news/model-context-protocol;;MCP Specification 2025-06-18 - Server features|https://modelcontextprotocol.io/specification/2025-06-18/server;;MCP Specification - Tools (Security Considerations)|https://modelcontextprotocol.io/specification/2025-06-18/server/tools;;MCP - Security Best Practices|https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;MCP specification (latest)|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (official quickstart)|https://modelcontextprotocol.io/docs/develop/build-server
 verified: 2026-12-02
 value: A threat-to-mitigation table for MCP servers (local code execution, over-broad scopes, prompt injection) taken from the spec, plus a copy-paste pre-install checklist.
+format: explainer-deep
+opening: mistake
 ---
 
-Nếu bạn theo dõi tin tức AI, chắc bạn đã thấy ba chữ cái **MCP** xuất hiện cạnh những từ như "connector", "tích hợp" và "agent". MCP là viết tắt của **Model Context Protocol**. Đây là một chuẩn mở do Anthropic [giới thiệu ngày 25/11/2024](https://www.anthropic.com/news/model-context-protocol), nhằm cho các ứng dụng AI một cách chung để kết nối với công cụ và dữ liệu. Từ đó, nhiều công ty và dự án mã nguồn mở khác đã xây dựng hỗ trợ cho nó.
+Sai lầm đầu tiên hay gặp với MCP diễn ra thế này: bạn tìm được một server quản lý tệp, trỏ nó vào cả thư mục home, tắt hết các hộp thoại xin phép "cho đỡ phải bấm", rồi bảo trợ lý "dọn dẹp giúp tôi". Không có gì trong giao thức ngăn bạn làm vậy, vì MCP là đường ống chứ không phải hệ thống an toàn. Để tránh sai lầm này, bạn cần một bức tranh rõ về MCP là gì và từng mảnh nằm ở đâu. Bài này dựng bức tranh đó, bắt đầu từ một phép ví von và kết thúc ở chi tiết tầng thông điệp.
 
-Bài viết này giải thích MCP không dùng biệt ngữ: nó giải quyết vấn đề gì, các thành phần khớp với nhau ra sao, ba khái niệm chính, sự khác nhau giữa server cục bộ và từ xa, cùng những thói quen bảo mật bạn cần có trước khi cắm bất cứ thứ gì vào.
+**MCP** là viết tắt của **Model Context Protocol**. Đây là chuẩn mở do Anthropic [giới thiệu ngày 25/11/2024](https://www.anthropic.com/news/model-context-protocol), cho ứng dụng AI một cách chung để kết nối với công cụ và dữ liệu. Từ đó, nhiều công ty và dự án mã nguồn mở khác đã xây dựng hỗ trợ cho nó.
 
-## Vấn đề MCP giải quyết
+## Một phép ví von: cổng kết nối đa năng
 
-Một mô hình ngôn ngữ đứng riêng lẻ chỉ làm việc được với văn bản bạn đưa cho nó. Để hữu ích trong công việc thật, nó thường cần với ra bên ngoài: đọc tệp, tìm trong cơ sở dữ liệu, xem lịch, tạo ticket. Trước khi có chuẩn chung, mỗi ứng dụng AI cần một tích hợp riêng cho mỗi công cụ. Nếu có năm ứng dụng và mười công cụ, có thể phải xây và duy trì đến năm mươi kết nối riêng biệt.
+Trước khi có chuẩn chung, mỗi ứng dụng AI cần một tích hợp riêng cho mỗi công cụ. Với năm ứng dụng và mười công cụ, có thể phải xây và duy trì đến năm mươi kết nối. Hãy hình dung một chiếc laptop có mỗi thiết bị một loại ổ cắm riêng. MCP là cổng tiêu chuẩn duy nhất: bọc một công cụ một lần thành **server** MCP, và mọi ứng dụng nói được MCP đều cắm vào được. [Đặc tả](https://modelcontextprotocol.io/specification/latest) cho biết thông điệp dùng JSON-RPC 2.0 và thiết kế lấy cảm hứng từ Language Server Protocol.
 
-MCP đưa ra một "hình dạng đầu cắm" chung. Một công cụ được bọc một lần thành **server** MCP, và mọi ứng dụng AI hiểu MCP đều dùng được. Phép ví von phổ biến là cổng kết nối đa năng: thay vì mỗi thiết bị một loại cáp, bạn dùng một đầu nối tiêu chuẩn.
+Phép ví von này có một giới hạn đáng nhớ: cổng chỉ chuyển dữ liệu, không quyết định thiết bị ở đầu kia có đáng tin hay không.
 
-## Kiến trúc cơ bản
+## Bức tranh bằng chữ
 
-MCP có ba vai trò:
+```
+  BẠN
+   |  hỏi, đồng ý hoặc từ chối
+   v
++--------------------------+        +-------------------+
+| HOST (ứng dụng AI)       |        | MÔ HÌNH           |
+|  +--------------------+  | <----> | quyết định có     |
+|  | MCP CLIENT         |  |        | gọi công cụ không |
+|  +---------+----------+  |        +-------------------+
++------------|-------------+
+             |  thông điệp JSON-RPC 2.0
+             |  (cục bộ: stdio  |  từ xa: qua mạng)
+             v
++--------------------------+
+| MCP SERVER               |   cung cấp: tools / resources / prompts
+|  bọc một hệ thống tệp,   |
+|  cơ sở dữ liệu, lịch...  |
++--------------------------+
+```
 
-- **Ứng dụng host hoặc client**: ứng dụng AI bạn dùng, như trợ lý chat, công cụ lập trình hay framework agent. Nó chứa một **client** MCP để nói chuyện với các server.
-- **Server**: một chương trình nhỏ cung cấp các khả năng từ một công cụ hoặc nguồn dữ liệu, như hệ thống tệp, cơ sở dữ liệu, lịch hoặc công cụ quản lý dự án.
-- **Mô hình**: dựa trên yêu cầu của bạn, nó quyết định có dùng những gì server cung cấp hay không.
+Luồng chạy có năm bước. Bạn cấu hình một server trong ứng dụng AI. Ứng dụng hỏi server nó cung cấp gì. Khi bạn đưa yêu cầu, mô hình có thể chọn gọi một khả năng. Ứng dụng gửi lệnh gọi tới server và trả kết quả cho mô hình. Mô hình dùng kết quả để trả lời bạn. Nhiều ứng dụng yêu cầu bạn phê duyệt trước khi lệnh gọi chạy: hãy giữ bước này cho đến khi hiểu rõ server.
 
-Luồng hoạt động như sau:
+## Bên trong hộp: ba thứ một server cung cấp
 
-1. Bạn kết nối (cấu hình) một server trong ứng dụng AI.
-2. Ứng dụng hỏi server nó cung cấp những gì.
-3. Khi bạn đưa ra yêu cầu, mô hình có thể chọn gọi một khả năng.
-4. Ứng dụng gửi lệnh gọi đó tới server và trả kết quả cho mô hình.
-5. Mô hình dùng kết quả để trả lời bạn.
+| Khái niệm | Là gì | Ai kiểm soát | Ví dụ đơn giản |
+| --- | --- | --- | --- |
+| **Tools** | Hành động mô hình có thể yêu cầu chạy | Mô hình đề xuất, bạn duyệt | "Tạo sự kiện lịch", "chạy truy vấn cơ sở dữ liệu" |
+| **Resources** | Dữ liệu ứng dụng đọc làm ngữ cảnh | Ứng dụng hoặc người dùng chọn | Một tệp, một tài liệu, một bản ghi |
+| **Prompts** | Mẫu prompt tái sử dụng | Người dùng chọn | "Tóm tắt báo cáo này theo định dạng chuẩn" |
 
-Nhiều ứng dụng yêu cầu bạn phê duyệt trước khi một lệnh gọi chạy. Hãy giữ bước phê duyệt này cho đến khi bạn hiểu rõ server làm gì.
+Quy tắc dễ nhớ: **tools làm việc, resources cung cấp thông tin, prompts cung cấp điểm khởi đầu.** Một server có thể cung cấp một hoặc cả ba, và không phải ứng dụng nào cũng hỗ trợ đủ, nên hãy xem tài liệu của ứng dụng bạn dùng.
 
-## Ba khái niệm cốt lõi
+Server cũng chạy ở hai nơi. **Server cục bộ** chạy trên máy bạn, thường do ứng dụng khởi động, và có thể chạm tới mọi thứ tài khoản người dùng của bạn chạm tới. **Server từ xa** chạy trên internet, thường do nhà cung cấp vận hành, nên bạn đang tin họ với yêu cầu và dữ liệu của mình. Không loại nào mặc nhiên an toàn hơn; câu hỏi đúng là ai viết server này, nó truy cập được gì và làm gì với dữ liệu của tôi. Trong thực tế, MCP là một cách để [AI agent](@guide:agents) có "tay và mắt", các công cụ như [Claude Code](@guide:claude-code) có thể dùng server để mở rộng khả năng, và một server có thể là cầu nối để trợ lý lấy dữ liệu, bổ trợ cho [RAG](@guide:rag).
 
-Server MCP có thể cung cấp ba loại thứ:
+## Một server tối giản (Python, stdio)
 
-| Khái niệm | Là gì | Ví dụ đơn giản |
+[Quickstart chính thức](https://modelcontextprotocol.io/docs/develop/build-server) cài `mcp[cli]` bằng `uv`, cần Python 3.10 trở lên và nói nên dùng Python SDK 2.0.0 trở lên. Tên lớp trong SDK đã đổi giữa các phiên bản, nên **hãy kiểm tra tài liệu hiện hành** trước khi chép.
+
+```python
+# Phác thảo theo quickstart chính thức. Tên trong ngoặc kép chỉ là ví dụ.
+from mcp.server import MCPServer
+
+mcp = MCPServer("notes-demo")          # tên server hiển thị cho client
+
+@mcp.tool()
+async def word_count(text: str) -> str:
+    """Đếm số từ của một đoạn văn bản."""   # mô hình đọc mô tả này
+    return str(len(text.split()))
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")          # server cục bộ do ứng dụng AI khởi động
+```
+
+Hai chi tiết cho thấy các mảnh ghép nối với nhau thế nào. Docstring trở thành mô tả công cụ mà mô hình đọc, đó là lý do đặc tả coi mô tả từ server không đáng tin là đầu vào không đáng tin. Và quickstart cảnh báo server stdio tuyệt đối không được ghi ra stdout (nghĩa là không dùng `print()`), vì làm vậy phá hỏng thông điệp JSON-RPC; hãy ghi log ra stderr. Muốn dựng đầy đủ, xem [hướng dẫn tạo MCP server](@guide:mcp-server-tutorial).
+
+## Chỗ phép ví von gãy: bảo mật bên trong
+
+[Nguyên tắc bảo mật](https://modelcontextprotocol.io/specification/latest) của đặc tả nói người dùng phải đồng ý trước khi dữ liệu được chia sẻ hoặc công cụ được gọi, công cụ tương đương việc thực thi mã tùy ý, và mô tả công cụ nên bị coi là không đáng tin trừ khi server đáng tin. Giao thức không tự ép được điều đó, nên host và bạn phải làm. Các thói quen chung nằm ở bài [dùng AI an toàn](@guide:safety). Bản đặc tả 2025-06-18 còn có trang riêng về [rủi ro khi gọi tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) và [Security Best Practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices); hãy xem phiên bản mới nhất khi triển khai thật.
+
+| Rủi ro | Ví dụ | Biện pháp |
 | --- | --- | --- |
-| **Tools** | Hành động mà mô hình có thể yêu cầu chạy | "Tạo sự kiện lịch", "chạy truy vấn cơ sở dữ liệu" |
-| **Resources** | Dữ liệu ứng dụng có thể đọc làm ngữ cảnh | Một tệp, một tài liệu, một bản ghi cơ sở dữ liệu |
-| **Prompts** | Mẫu prompt tái sử dụng để người dùng chọn | "Tóm tắt báo cáo này theo định dạng chuẩn" |
+| Phạm vi quyền quá rộng | Server tệp trỏ vào cả ổ đĩa | Một thư mục, chỉ đọc |
+| Server cục bộ độc hại | Lệnh khởi động chạy mã tùy ý với quyền của bạn | Đọc đúng lệnh trước khi chấp thuận, sandbox, quyền tối thiểu |
+| Văn bản công cụ không đáng tin | Mô tả hoặc kết quả chứa chỉ dẫn ẩn | Chỉ dùng nguồn tin được, giữ phê duyệt |
+| Prompt injection qua nội dung | Trang web mà trợ lý đọc | Không gộp đầu vào không đáng tin, dữ liệu riêng tư và công cụ gửi ra ngoài |
+| Quá nhiều quyền tự hành động | Công cụ có thể xóa hoặc thanh toán | Tách công cụ đọc và ghi, bắt xác nhận |
+| Lộ bí mật | Token nằm trong cấu hình bạn chia sẻ | Biến môi trường, token hẹp và ngắn hạn |
+| Dùng lại token sai đối tượng | Server chuyển tiếp token không cấp cho nó | Spec cấm token passthrough |
 
-Quy tắc dễ nhớ: **tools làm việc, resources cung cấp thông tin, prompts cung cấp điểm khởi đầu.** Một server có thể chỉ cung cấp một trong ba, hoặc cả ba. Không phải ứng dụng AI nào cũng hỗ trợ đủ cả ba khái niệm, nên hãy xem tài liệu của ứng dụng bạn dùng.
+**Prompt injection** là văn bản mô hình đọc, trong trang web, email hay tài liệu, chứa chỉ dẫn cố khiến nó làm điều bạn không yêu cầu. Các rủi ro này tương ứng các mục Prompt Injection và Excessive Agency trong [OWASP Top 10 cho ứng dụng LLM](https://genai.owasp.org/llm-top-10/).
 
-## Server cục bộ và server từ xa
-
-Server có thể chạy ở hai nơi:
-
-- **Server cục bộ** chạy ngay trên máy tính của bạn, thường do ứng dụng AI khởi động. Chúng tiện cho việc làm việc với tệp hay công cụ trên máy. Chúng có thể truy cập mọi thứ tài khoản người dùng của bạn chạm tới được, nên hãy cẩn thận với những gì chúng được phép đụng vào.
-- **Server từ xa** chạy trên internet, thường do nhà cung cấp dịch vụ vận hành. Bạn kết nối qua mạng, thường có màn hình đăng nhập hoặc cấp quyền. Chúng tiện cho các dịch vụ trực tuyến, nhưng bạn đang tin tưởng nhà cung cấp đó với yêu cầu và dữ liệu của mình.
-
-Không loại nào mặc nhiên an toàn hơn. Câu hỏi đúng là: ai viết server này, nó truy cập được những gì và làm gì với dữ liệu của tôi?
-
-## Bạn làm được gì với MCP?
-
-Một vài ví dụ đời thường về việc một trợ lý hỗ trợ MCP có thể làm, tùy các server bạn kết nối:
-
-- đọc và tóm tắt các tệp trong một thư mục được chọn
-- tra cứu thông tin trên một trang tài liệu
-- truy vấn cơ sở dữ liệu ở chế độ chỉ đọc
-- tạo hoặc cập nhật công việc trong công cụ quản lý dự án
-- giúp trợ lý lập trình xem xét một kho mã
-
-MCP là một cách để [AI agent](@guide:agents) có "tay và mắt". Các công cụ như [Claude Code](@guide:claude-code) có thể dùng server MCP để mở rộng khả năng. Nó cũng bổ trợ cho [RAG](@guide:rag): một server có thể là cầu nối để trợ lý lấy dữ liệu liên quan.
-
-## Bảo mật: phần không được bỏ qua
-
-Cho AI quyền truy cập công cụ nghĩa là trao cho nó khả năng hành động, nên hãy thận trọng như với mọi phần mềm có quyền vào tài khoản của bạn.
-
-### Dùng quyền tối thiểu
-
-Chỉ cấp cho mỗi server mức truy cập nhỏ nhất nó cần. Ưu tiên quyền chỉ đọc khi có thể. Giới hạn server tệp trong một thư mục, không phải cả ổ đĩa. Dùng tài khoản hoặc token có quyền hẹp, và tránh kết nối tài khoản quản trị chính.
-
-### Chỉ tin server mà bạn tin được
-
-Server là mã có thể chạy trên máy hoặc xử lý dữ liệu của bạn. Chỉ cài server từ nguồn bạn nhận biết, đọc những quyền chúng yêu cầu và xem tài liệu hiện hành của dự án. Hãy cảnh giác với gói lạ có cái tên bắt tai.
-
-### Cảnh giác prompt injection
-
-Văn bản mà mô hình đọc có thể chứa chỉ dẫn ẩn, ví dụ trong trang web, email hay tài liệu. Đây gọi là **prompt injection**. Nếu trợ lý đọc nội dung không đáng tin mà lại có công cụ mạnh, kẻ xấu có thể thử lừa nó dùng sai. Giảm rủi ro bằng cách:
-
-- giữ bước phê duyệt cho các hành động nhạy cảm
-- không kết hợp nội dung không đáng tin với quyền truy cập dữ liệu riêng tư và khả năng gửi dữ liệu ra ngoài
-- xem trợ lý định làm gì trước khi bạn cho phép
-
-### Bảo vệ bí mật
-
-Giữ khóa và token ngoài prompt và tài liệu chung. Dùng các tùy chọn cấu hình an toàn mà ứng dụng hoặc server cung cấp, và thu hồi quyền truy cập không còn dùng.
-
-### Giữ gọn gàng
-
-Tắt các server bạn không dùng, thỉnh thoảng rà lại danh sách đã kết nối và xem tài liệu hiện hành của nhà cung cấp để biết bản cập nhật và thông báo bảo mật.
-
-## Cách bắt đầu an toàn
-
-1. Chọn một trường hợp rủi ro thấp, như đọc một thư mục ghi chú không nhạy cảm.
-2. Chọn server từ nguồn bạn nhận biết và đọc tài liệu của nó.
-3. Cấp quyền chỉ đọc, phạm vi hẹp.
-4. Giữ phê duyệt thủ công.
-5. Thử với dữ liệu vô hại và quan sát trợ lý yêu cầu làm gì.
-6. Mở rộng từng bước, chỉ khi bạn cảm thấy thoải mái.
-
-## Đi sâu hơn: mối đe dọa, biện pháp và checklist trước khi cài
-
-**Khung quyết định theo spec.** Đặc tả MCP chia server thành [prompts, resources và tools](https://modelcontextprotocol.io/specification/2025-06-18/server), kèm ai kiểm soát: prompts do người dùng chọn, resources do ứng dụng quản lý, tools do mô hình tự gọi. Tools là phần rủi ro nhất vì chúng hành động. Trang [Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) khuyến nghị luôn có con người có thể từ chối lệnh gọi, và client nên cho bạn xem tham số trước khi gọi.
-
-| Mối đe dọa | Biểu hiện | Biện pháp |
-| --- | --- | --- |
-| Server cục bộ độc hại | lệnh khởi động chạy mã tùy ý với quyền của bạn | xem đúng lệnh trước khi chấp thuận, chạy trong sandbox, quyền tối thiểu ([Security Best Practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)) |
-| Phạm vi quyền quá rộng | token toàn quyền bị lộ thì lộ mọi thứ | bắt đầu với quyền hẹp, nâng dần khi cần (cùng trang) |
-| Prompt injection | chỉ dẫn ẩn trong dữ liệu được đọc | duyệt thủ công; xem mục Prompt Injection và Excessive Agency của [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/) |
-| Dùng lại token sai đối tượng | server chuyển tiếp token không cấp cho nó | spec nói rõ cấm token passthrough |
-
-**Checklist trước khi thêm server** (chép vào ghi chú, điền chỗ trong ngoặc nhọn):
+Trước khi cài một server bên thứ ba, hãy trả lời năm câu hỏi (chép vào ghi chú):
 
 ```
 Server: {tên}   Nguồn: {repo/nhà cung cấp}   Ngày: {YYYY-MM-DD}
-[ ] Đã đọc lệnh khởi động chính xác (không chạy thứ tôi chưa đọc)
-[ ] Quyền cấp: chỉ đọc / thư mục {đường dẫn hẹp}
-[ ] Token: tài khoản riêng, quyền hẹp, không dùng tài khoản quản trị
-[ ] Tools nào ghi/xóa/gửi? {liệt kê} -> giữ phê duyệt thủ công
-[ ] Có đọc nội dung không đáng tin (web, email)? Nếu có: bỏ quyền gửi ra ngoài
+[ ] Ai bảo trì, tôi có đọc được mã nguồn không?
+[ ] Nó xin quyền hoặc phạm vi cụ thể nào? (chỉ đọc / thư mục {đường dẫn hẹp})
+[ ] Chạy cục bộ với quyền của tôi, hay từ xa với dữ liệu rời khỏi máy?
+[ ] Có thể bắt đầu bằng tài khoản thử và quyền chỉ đọc không?
+[ ] Tôi biết cách gỡ nó và thu hồi token chưa?
 ```
 
-Tệp cấu hình thường gồm lệnh khởi động, tham số và biến môi trường, nhưng tên tệp và khóa khác nhau theo ứng dụng, nên hãy xem tài liệu hiện hành của ứng dụng bạn dùng. Muốn tự dựng server, xem [hướng dẫn tạo MCP server](@guide:mcp-server-tutorial); về nguyên tắc chung, xem [dùng AI an toàn](@guide:safety) và [ví dụ AI agent thực tế](@guide:ai-agents-examples).
+Rồi bắt đầu nhỏ: một trường hợp rủi ro thấp như thư mục ghi chú không nhạy cảm, quyền chỉ đọc, phê duyệt thủ công, dữ liệu thử vô hại, và mở rộng từng bước. Tệp cấu hình thường gồm lệnh khởi động, tham số và biến môi trường, nhưng tên tệp và khóa khác nhau theo ứng dụng. Muốn xem thêm tình huống thực tế, đọc [ví dụ AI agent thực tế](@guide:ai-agents-examples).
 
-**Khi lời khuyên này KHÔNG áp dụng.** Nếu bạn chỉ dùng connector do chính nhà cung cấp ứng dụng dựng sẵn và quản lý, phần đọc lệnh khởi động ít quan trọng hơn, nhưng quyền tối thiểu và phê duyệt vẫn đúng. Các trang spec trên là bản 2025-06-18; hãy xem phiên bản mới nhất khi triển khai thật.
+**Khi lời khuyên này KHÔNG áp dụng.** Nếu bạn chỉ dùng connector dựng sẵn trong một ứng dụng có chính sách do quản trị viên quản lý, phần lớn việc trên đã được lo giúp, dù ý tưởng quyền tối thiểu vẫn đúng. Và với việc làm một lần, một đoạn script hoặc một lệnh gọi API thường đơn giản hơn MCP.
 
-## Key takeaways
+Định cho trợ lý dùng công cụ? Hãy tải [checklist thiết kế agent](@res:agents) miễn phí và đi qua mục tiêu, công cụ, giới hạn và điểm duyệt trước khi kết nối bất cứ thứ gì.
+
+## Những điều cần nhớ
 
 - MCP là chuẩn mở, do Anthropic giới thiệu vào cuối năm 2024, để kết nối ứng dụng AI (client) với công cụ và dữ liệu (server).
 - Nó thay nhiều tích hợp riêng lẻ bằng một cách kết nối chung.
@@ -145,9 +123,11 @@ Tệp cấu hình thường gồm lệnh khởi động, tham số và biến m�
 ## Nguồn (đã kiểm tra 2026-12-02)
 
 - [Anthropic - Introducing the Model Context Protocol (25/11/2024)](https://www.anthropic.com/news/model-context-protocol)
+- [MCP specification (latest)](https://modelcontextprotocol.io/specification/latest)
 - [MCP Specification 2025-06-18 - Server features](https://modelcontextprotocol.io/specification/2025-06-18/server)
 - [MCP Specification - Tools (Security Considerations)](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
 - [MCP - Security Best Practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)
+- [Build an MCP server (official quickstart)](https://modelcontextprotocol.io/docs/develop/build-server)
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## Câu hỏi thường gặp

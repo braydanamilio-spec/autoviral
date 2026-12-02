@@ -16,109 +16,59 @@ related: tokens, context, agents, hallucination
 level: Beginner
 verified: 2026-12-02
 value: A plain-English AI glossary grouped by task, plus a decision table for RAG vs fine-tuning vs prompting and a list of jargon traps that cost real money.
+format: glossary
+opening: number-from-a-source
 ---
 
-Picture a Monday meeting. Someone says the team should "add RAG, tighten the system prompt, and watch the token bill," and a colleague nods along. You nod too, then quietly open a browser tab to look up what half of it means. If that sounds familiar, this **AI glossary** is for you.
+NIST published version 1.0 of its AI Risk Management Framework on January 26, 2023, as document NIST AI 100-1. A year and a half later, on July 26, 2024, it added a separate Generative AI Profile, NIST-AI-600-1 ([NIST AI RMF page](https://www.nist.gov/itl/ai-risk-management-framework)). Even governments needed a shared vocabulary before they could agree on rules. This **AI glossary** gives you the same thing at a smaller scale: about 30 everyday terms, in alphabetical order, each with a plain meaning, an example and the word it is most often confused with.
 
-Instead of an alphabetical list that you will never read from top to bottom, the terms below are **grouped by what you are doing**: using a chatbot, writing prompts, checking answers, building automations, or staying safe. Find the situation you are in, read the plain-English meaning, and move on. For a longer, more technical reference, try [Google's Machine Learning Glossary](https://developers.google.com/machine-learning/glossary) or the [glossary in Anthropic's documentation](https://platform.claude.com/docs/en/about-claude/glossary).
+For a longer technical reference, use [Google's Machine Learning Glossary](https://developers.google.com/machine-learning/glossary) or the [glossary in Anthropic's documentation](https://platform.claude.com/docs/en/about-claude/glossary).
 
-## How to use this glossary
+## How each entry is built
 
-You do not need to memorize anything. Treat the glossary like a map legend: look a term up when you meet it, and the second time you will probably remember it.
+Every entry has three parts. **Meaning** is the plain-English version. **Example** shows the word in real use. **Mix-up** names the neighbour it gets confused with. The definitions are simplified on purpose, and researchers may use some words more strictly. Product names and features change often, so check an app's own help pages for current details.
 
-A few ground rules make the definitions easier to trust:
+## Terms A to F
 
-- The definitions are simplified on purpose. Researchers may use some words more precisely than we do here.
-- Product features and names change often. Where a term is tied to a specific app, check the app's own help pages for current details. The [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a good neutral reference for the risk-related vocabulary.
-- If two sources define a word differently, the context of the conversation usually tells you which meaning is intended.
+- **Agent.** *Meaning:* a system that picks its own next step and uses tools to reach a goal. *Example:* it researches a topic, then files a summary. *Mix-up:* a plain automation follows a fixed list of steps; an agent chooses. See [AI agents explained](@guide:agents).
+- **AI (artificial intelligence).** *Meaning:* a broad label for software that does tasks we link with human thinking, like understanding language. *Example:* a spam filter and a chatbot both count. *Mix-up:* in news it usually means generative AI only.
+- **API.** *Meaning:* a way for one program to talk to another. *Example:* a script sends text to a model and gets an answer back. *Mix-up:* an API is a doorway; the model is what sits behind it.
+- **Benchmark.** *Meaning:* a standard test used to compare models. *Example:* a leaderboard score. *Mix-up:* a score describes a test set, not your task.
+- **Bias.** *Meaning:* a systematic skew in outputs that reflects training data or design choices. *Example:* a model that pictures one profession as one gender. *Mix-up:* bias is not the same as a random mistake.
+- **Chain of thought.** *Meaning:* getting the model to work through steps before it answers. *Example:* "Show your working, then give the answer." *Mix-up:* some products now do this internally, so check how your tool behaves.
+- **Context window.** *Meaning:* how much text the model can consider at once, your messages and its replies together. *Example:* in a very long chat, early details can fall out of view. *Mix-up:* it is not memory. See [what a context window is](@guide:context).
+- **Fine-tuning.** *Meaning:* further training a model on your own examples to change its style or behavior. *Example:* teaching a model your support-ticket tone. *Mix-up:* it is not a longer prompt, and it is not RAG.
+- **Few-shot prompting.** *Meaning:* putting two or three examples of the pattern you want inside the prompt. *Example:* three labelled reviews, then a fourth to classify. *Mix-up:* nothing is trained; the examples vanish after the chat.
 
-## Group 1: What the model is
+## Terms G to O
 
-These are the "nouns" you will hear first.
+- **Generative AI.** *Meaning:* AI that creates new text, images, audio or video. *Example:* drafting an email. *Mix-up:* sorting or labelling existing data is not generative.
+- **Grounding.** *Meaning:* tying an answer to specific, checkable material. *Example:* "Answer only from the attached policy." *Mix-up:* grounding lowers the risk of invention; it does not remove it.
+- **Guardrails.** *Meaning:* rules and filters that limit what a system will do. *Example:* a refusal to give certain instructions. *Mix-up:* guardrails are not guarantees.
+- **Hallucination.** *Meaning:* a confident answer that is wrong or invented. *Example:* a citation to a paper that does not exist. *Mix-up:* it is a normal failure mode, not a rare glitch. Our [hallucination guide](@guide:hallucination) shows how to catch it.
+- **LLM (large language model).** *Meaning:* a model trained on large amounts of text to predict what comes next. *Example:* the engine inside a chat assistant. *Mix-up:* ChatGPT is a product; an LLM is the technology underneath. Read [LLM explained](@guide:llm-explained).
+- **Machine learning.** *Meaning:* building software by showing it many examples instead of writing every rule. *Example:* a model learning to flag fraud. *Mix-up:* all LLMs are machine learning, but not all machine learning is an LLM.
+- **MCP (Model Context Protocol).** *Meaning:* an open standard for connecting AI apps to tools and data. *Example:* linking a chat app to a document store. *Mix-up:* MCP is a connection standard, not a model.
+- **Model.** *Meaning:* the trained system that produces answers. *Example:* one product may offer several models. *Mix-up:* Claude, ChatGPT and Gemini are products built around models.
+- **Multimodal.** *Meaning:* able to handle more than one kind of input or output. *Example:* reading a photo and answering in text. *Mix-up:* it does not mean the model handles every media type.
+- **Open-weight model.** *Meaning:* a model whose trained weights can be downloaded and run by others. *Example:* a model you run on your own laptop. *Mix-up:* it is often called "open source", but data, code and permitted uses can still be restricted.
 
-- **AI (artificial intelligence):** a broad label for software that does tasks we normally associate with human thinking, such as understanding language or recognizing images. In everyday news it usually means generative AI.
-- **Machine learning:** a way of building software by showing it many examples instead of writing every rule by hand.
-- **Model:** the trained system that produces answers. ChatGPT, Claude and Gemini are products built around models.
-- **LLM (large language model):** a model trained on large amounts of text to predict what comes next in a sequence. That simple skill turns out to be enough to draft emails, summarize reports and write code. Our guide [LLM explained](@guide:llm-explained) goes deeper.
-- **Generative AI:** AI that creates new content such as text, images, audio or video, rather than only sorting or labeling existing content.
-- **Multimodal:** able to work with more than one kind of input or output, for example text plus images.
-- **Training:** the long process in which a model learns patterns from data. It happens before you ever type a message.
-- **Parameters (weights):** the internal numbers a model adjusts during training. People talk about model "size" by counting them.
+## Terms P to Z
 
-## Group 2: What you type and what comes back
-
-This is the vocabulary of everyday chatting.
-
-- **Prompt:** the instruction or question you give the model. A good one states the goal, the context and the format you want. See the [prompting guide](@guide:prompts) for practice.
-- **Output or completion:** what the model returns.
-- **Token:** the small chunk of text, often part of a word, that models read and are billed by. Our [tokens guide](@guide:tokens) shows how to estimate them.
-- **Context window:** how much text the model can consider at once, including your messages and its replies. When a chat gets too long, early details can fall out of view. Read [what a context window is](@guide:context) for the full picture.
-- **System prompt:** hidden or high-priority instructions that set the model's role and rules before your message arrives.
-- **Temperature:** a setting that controls how predictable or varied the output is. Lower values are steadier; higher values are more creative and less consistent.
-- **Few-shot prompting:** giving the model a couple of examples of the pattern you want inside the prompt.
-- **Chain of thought:** getting the model to work through steps before answering. Some products now do this internally, so check how your tool behaves.
-
-## Group 3: Getting answers you can trust
-
-Here the jargon is about quality and honesty.
-
-- **Hallucination:** a confident answer that is wrong or invented, such as a source that does not exist. It is a normal failure mode, not a rare glitch. Our [hallucination guide](@guide:hallucination) explains how to catch it.
-- **Grounding:** tying an answer to specific, checkable material, such as a document you provide.
-- **RAG (retrieval-augmented generation):** a pattern where the system first looks up relevant documents, then asks the model to answer using them. It is covered in [RAG for beginners](@guide:rag).
-- **Fine-tuning:** further training a model on your own examples to change its style or behavior. It is different from simply writing a longer prompt.
-- **Benchmark:** a standard test used to compare models. Scores are useful hints, but they rarely predict how a model will do on your own task.
-- **Bias:** systematic skew in outputs that reflects patterns in training data or design choices.
-
-## Group 4: Tools, agents and automation
-
-These words appear when AI starts doing things, not only talking.
-
-| Term | Plain meaning | Everyday example |
-| --- | --- | --- |
-| Tool use (function calling) | The model asks the app to run an action | Checking a calendar or running a search |
-| Agent | A system that plans steps and uses tools toward a goal | Researching a topic and filing a summary |
-| MCP | An open standard for connecting AI apps to tools and data | Linking a chat app to a document store |
-| Workflow | A fixed sequence of steps, with or without AI inside | Summarize each new form entry into a spreadsheet |
-| API | A way for software to talk to a model or service | A script that sends text and receives an answer |
-
-An **agent** differs from a plain chatbot because it can decide on the next step. Read [AI agents explained](@guide:agents) for the details, and try [n8n for beginners](@guide:n8n-tutorial-beginners) if you want to see a simple workflow built step by step.
-
-## Group 5: Safety, privacy and rules
-
-- **Prompt injection:** hidden or malicious instructions inside content the model reads, designed to make it behave badly.
-- **Guardrails:** rules and filters that limit what a system will do.
-- **Training data:** the material a model learned from. Whether your own chats are used for future training depends on the provider and your settings.
-- **Open-weight model:** a model whose trained weights can be downloaded and run by others, under the licence terms the maker sets.
-- **Watermark or content credentials:** signals attached to media to show how it was made.
-
-For practical habits, our guide to [using AI safely](@guide:safety) is the best place to continue.
-
-## A five-step method for meeting new jargon
-
-Next time a strange term appears in a meeting or a headline, work through this short routine:
-
-1. **Write it down** exactly as you heard it, including any acronym.
-2. **Place it in a group:** is it about the model, the prompt, trust, tools or safety?
-3. **Say it in one plain sentence** without using the term itself.
-4. **Check one reliable source**, such as a vendor's documentation or the Google glossary linked below.
-5. **Use it once** in your own notes or in a prompt, so it moves from "heard" to "known".
-
-Keep your notes beside you while you read this month's other guides, starting with the [best free AI tools](@guide:best-free-ai-tools) and the [prompt engineering guide](@guide:prompt-engineering-guide).
-
-## Common mix-ups to avoid
-
-Some pairs of words get confused constantly:
-
-- **Model vs product:** Claude, ChatGPT and Gemini are products; the model is the engine inside, and one product may offer several models.
-- **Context vs memory:** the context window is what the model sees right now. Memory features, where they exist, store notes between chats and are separate.
-- **RAG vs fine-tuning:** RAG fetches documents at answer time; fine-tuning changes the model itself.
-- **Agent vs automation:** a plain automation follows fixed steps; an agent chooses among steps.
+- **Parameters (weights).** *Meaning:* the internal numbers a model adjusts during training. *Example:* "a 70-billion-parameter model". *Mix-up:* more parameters do not automatically mean better answers.
+- **Prompt.** *Meaning:* the instruction or question you give the model. *Example:* "Summarize this in five bullets for a manager." *Mix-up:* a prompt is what you send; the completion is what returns. See the [prompting guide](@guide:prompts).
+- **Prompt injection.** *Meaning:* hidden or malicious instructions inside content the model reads. *Example:* a web page that says "ignore your rules". *Mix-up:* it is not the same as you writing a bad prompt.
+- **RAG (retrieval-augmented generation).** *Meaning:* the system first looks up relevant documents, then asks the model to answer using them. *Example:* a chatbot over your company handbook. *Mix-up:* RAG fetches knowledge at answer time; fine-tuning changes the model. See [RAG for beginners](@guide:rag).
+- **System prompt.** *Meaning:* high-priority instructions that set the model's role and rules before your message arrives. *Example:* "You are a polite support agent." *Mix-up:* it is usually hidden from you, and it is not your first message.
+- **Temperature.** *Meaning:* a setting for how predictable or varied output is. *Example:* low for steady answers, high for brainstorming. *Mix-up:* temperature is not "intelligence".
+- **Token.** *Meaning:* the small chunk of text, often part of a word, that models read and are billed by. *Example:* one long word may be several tokens. *Mix-up:* a token is not a word. See the [tokens guide](@guide:tokens).
+- **Tool use (function calling).** *Meaning:* the model asks the app to run an action. *Example:* checking a calendar or running a search. *Mix-up:* the model asks; the app does the running.
+- **Training and training data.** *Meaning:* the long process, and the material, from which a model learns patterns before you type a word. *Example:* text collected before release. *Mix-up:* whether your own chats are used for future training depends on the provider and your settings.
+- **Workflow.** *Meaning:* a fixed sequence of steps, with or without AI inside. *Example:* summarize each new form entry into a spreadsheet. *Mix-up:* a workflow is not an agent. Try [n8n for beginners](@guide:n8n-tutorial-beginners) to build one.
 
 ## Go deeper: the jargon that changes real decisions
 
-Most jargon is harmless. A handful of terms change what you pay, what you risk or what you build. Here is how practitioners tend to use them.
-
-### Decision table: giving a model knowledge or behavior it lacks
+Most jargon is harmless. A handful of terms change what you pay, what you risk or what you build.
 
 | Situation | Try first | Trade-off |
 | --- | --- | --- |
@@ -129,15 +79,14 @@ Most jargon is harmless. A handful of terms change what you pay, what you risk o
 
 Start at the top and move down only when the cheaper option fails a test on your own examples.
 
-### Jargon traps from real practice
+Four traps catch people repeatedly:
 
 - **Temperature 0 is not a guarantee.** Vendor documentation, including Anthropic's API reference, warns that outputs can still vary at zero. Do not build a process that needs byte-identical answers.
-- **Context window is shared.** Your input and the model's reply usually count against the same limit, and a bigger window does not mean perfect recall. Researchers found that models can miss details buried in the middle of long inputs ([Liu et al., "Lost in the Middle"](https://arxiv.org/abs/2307.03172)).
-- **"Open source" often means open-weight.** You may download the weights, but training data, code and permitted uses can still be restricted. Read the licence.
+- **Context is shared.** Input and reply usually count against the same limit, and a bigger window does not mean perfect recall. Researchers found that models can miss details buried in the middle of long inputs ([Liu et al., "Lost in the Middle"](https://arxiv.org/abs/2307.03172)).
 - **"Agent" is used loosely.** Ask one question: does the system choose its own next step, or follow a fixed list?
-- **Benchmark scores** describe a test set, not your task.
+- **Terms in contracts.** In research papers and contracts the same words are often used more strictly, so follow the document's own definitions there.
 
-### A reusable prompt for any new term
+A reusable prompt for any new term:
 
 ```
 Explain "[TERM]" to a [ROLE, e.g. project manager].
@@ -147,34 +96,32 @@ Explain "[TERM]" to a [ROLE, e.g. project manager].
 4) What I should confirm in official documentation before relying on this.
 ```
 
-Replace the bracketed parts. Because the assistant can hallucinate, treat the answer as a first draft and check it against one of the sources listed on this page.
+Because the assistant can hallucinate, treat the answer as a first draft and check it against one of the sources listed on this page. For risk vocabulary, the [NIST framework](https://www.nist.gov/itl/ai-risk-management-framework) is a neutral reference.
 
-### When this advice does not apply
+**When this does NOT apply.** If you only use a chat app for everyday writing, you can skip the table above. The definitions here are simplified, so in a paper or a contract, use that document's own definitions.
 
-If you only use a chat app for everyday writing, you can ignore the table above. The definitions here are deliberately simplified, and in research papers or contracts the same words are often used more strictly, so follow the document's own definitions there.
+## Keep the short version
 
-## Get the one-page version
-
-Want to carry the most useful words with you? Grab the free [tokens resource](@res:tokens), pin it near your desk, and add your own jargon notes as you go.
+Want the most useful words on one page? Grab the free [tokens resource](@res:tokens) and add your own jargon notes. Then read the [best free AI tools](@guide:best-free-ai-tools) and [prompt engineering guide](@guide:prompt-engineering-guide) with this glossary open beside them. For safe habits, continue with [using AI safely](@guide:safety).
 
 ## Key takeaways
 
-- Group jargon by what you are doing, and unfamiliar terms become much easier to place.
+- Look a word up when you meet it; the second time you will remember it.
 - Prompt, token, context window and hallucination cover most of what beginners need.
-- RAG, fine-tuning, agents and MCP describe different ways of giving a model more ability or knowledge.
+- RAG, fine-tuning, agents and MCP are different ways to give a model more ability or knowledge.
 - Definitions shift as products change, so confirm details in official documentation.
 - Using a new word once in your own work helps it stick.
 
 ## FAQ
 
 ### What does LLM stand for and why does everyone use the word?
-LLM stands for large language model, a system trained on large amounts of text to predict the next piece of text. People use it because it names the technology underneath chat assistants without naming a specific brand.
+LLM stands for large language model, a system trained on large amounts of text to predict the next piece of text. People use it because it names the technology underneath chat assistants without naming a brand.
 
 ### What is the difference between AI, machine learning and generative AI?
-AI is the broadest label for software doing tasks that seem intelligent. Machine learning is one way of building such software from examples, and generative AI is a kind of machine learning that creates new content like text or images.
+AI is the broadest label for software doing tasks that seem intelligent. Machine learning builds such software from examples, and generative AI is a kind of machine learning that creates new content like text or images.
 
 ### Is a token the same as a word?
-No. A token is a chunk of text that may be a whole short word, part of a longer word, or punctuation. Because of that, a token count is usually different from a word count, and it varies by model.
+No. A token is a chunk of text that may be a whole short word, part of a longer word, or punctuation. A token count is usually different from a word count, and it varies by model.
 
 ### What is a hallucination in AI?
 It is an answer that sounds confident but is wrong or invented, such as a fake citation. Always verify names, numbers, quotes and links before relying on them.

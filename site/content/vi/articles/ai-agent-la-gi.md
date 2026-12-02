@@ -1,155 +1,127 @@
 ---
 id: agents
-title: AI Agent là gì? Cách hoạt động và giới hạn
-description: AI agent là gì, vòng lặp dùng công cụ hoạt động ra sao, agent giúp ích và thất bại ở đâu, và cách bắt đầu an toàn với agent đầu tiên nhỏ gọn.
+title: Bạn có cần AI agent không? Cây quyết định
+description: Xác định bạn cần agent, workflow cố định hay chỉ một prompt thường, qua cây quyết định, vòng lặp có giới hạn, phép tính chi phí và giới hạn an toàn.
 date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
 value: A cost-per-step calculation, a bounded tool-loop template, and an OWASP-based risk checklist that turn the definition into a design decision.
 verified: 2026-12-02
+format: decision-tree
+opening: number-from-a-source
 ---
 
-"AI agent" là một trong những thuật ngữ bị dùng bừa nhiều nhất trong công nghệ hiện nay. Nhà cung cấp gán nhãn này cho đủ thứ, từ một chatbot được đặt tên bóng bẩy đến phần mềm có thể duyệt web, sửa tệp và chạy chương trình. Bài viết này gỡ rối bằng một định nghĩa thực tế, bức tranh rõ ràng về cách agent hoạt động, cái nhìn thẳng thắn về giới hạn của chúng và một cách bắt đầu an toàn.
+Đội kỹ sư của Anthropic cho biết trong dữ liệu của họ, agent thường dùng nhiều token gấp khoảng 4 lần so với chat thông thường, còn hệ thống nhiều agent khoảng 15 lần ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). Đó là cái giá của tính tự chủ, và là lý do câu hỏi đầu tiên về agent không nên là "xây thế nào?" mà là "có thật sự cần không?". Bài này dẫn bạn từ tình huống của mình đến một khuyến nghị, rồi cho thấy một agent đầu tiên an toàn trông ra sao.
 
-## Một định nghĩa thực tế
+## Trước hết, thế nào là agent
 
-Chatbot trả lời một tin nhắn. **AI agent** theo đuổi một mục tiêu qua nhiều bước. Nó tự quyết định làm gì tiếp theo, dùng **công cụ** (tool) để tác động lên thế giới bên ngoài, xem kết quả và tiếp tục cho đến khi cho rằng mục tiêu đã đạt hoặc cần được giúp đỡ.
+Chatbot trả lời một tin nhắn. **AI agent** theo đuổi một mục tiêu qua nhiều bước: tự chọn hành động kế tiếp, gọi **công cụ** (tìm kiếm, trình sửa tệp, truy vấn cơ sở dữ liệu, trình chạy mã), đọc kết quả và tiếp tục cho đến khi cho rằng mục tiêu đã đạt hoặc cần người giúp. Thành phần gồm một mô hình, công cụ, một vòng lặp, và mục tiêu có giới hạn.
 
-Các thành phần chính:
+Bài [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) của Anthropic kẻ đúng đường ranh mà cây dưới đây cần: trong **workflow**, mã cố định các bước; trong **agent**, mô hình tự điều khiển các bước. Nhiều sản phẩm được quảng cáo là agent thực ra là workflow, và thường đó là thiết kế tốt hơn.
 
-1. **Một mô hình** có khả năng suy luận và ra quyết định, chẳng hạn một mô hình ngôn ngữ lớn.
-2. **Công cụ** mà mô hình có thể gọi: tìm kiếm web, máy tính, truy vấn cơ sở dữ liệu, trình chỉnh sửa tệp, trình chạy mã, hàm soạn nháp email.
-3. **Một vòng lặp** đưa kết quả của công cụ trở lại mô hình để nó chọn bước kế tiếp.
-4. **Mục tiêu và chỉ dẫn** xác định thế nào là thành công và điều gì bị cấm.
+## Cây quyết định
 
-Không có gì huyền bí ở đây. Bài [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) của Anthropic kẻ một ranh giới hữu ích giữa **workflow**, nơi các bước do mã cố định sẵn, và **agent**, nơi mô hình tự điều khiển các bước của mình. Nhiều sản phẩm thực tế thực ra là workflow, và thường đó là lựa chọn tốt hơn.
-
-## Vòng lặp của agent
+Bắt đầu từ câu 1 và đi theo câu trả lời của bạn.
 
 ```
-mục tiêu -> mô hình suy nghĩ -> chọn công cụ -> công cụ chạy -> trả kết quả
-              ^                                                    |
-              +--------------- lặp lại đến khi xong ---------------+
+1. Chỉ một câu hỏi, một câu trả lời?
+   CÓ    -> Prompt thường. Dừng.
+   KHÔNG -> sang câu 2
+
+2. Các bước có luôn giống nhau không?
+   CÓ    -> Workflow cố định (mỗi bước một lần gọi mô hình, mã giữ quyền). Dừng.
+   KHÔNG -> sang câu 3
+
+3. Đường đi có phụ thuộc vào thứ tìm thấy dọc đường không?
+   KHÔNG -> Workflow cố định kèm một hai nhánh rẽ. Dừng.
+   CÓ    -> sang câu 4
+
+4. Có test, quy tắc hay con người kiểm tra được kết quả không?
+   KHÔNG -> Chưa nên tự động hóa. Để người làm các bước, AI chỉ soạn nháp.
+   CÓ    -> sang câu 5
+
+5. Có hành động nào không thể hoàn tác (gửi, xóa, trả tiền, đăng) không?
+   CÓ    -> Agent với công cụ chỉ đọc, người duyệt ở mỗi bước rủi ro.
+   KHÔNG -> Agent có giới hạn số bước, ngân sách token và log.
 ```
 
-Một ví dụ cụ thể: bạn nhờ agent, "Tìm ba loại mực in rẻ nhất tương thích với máy in model X và ghi vào bảng tính."
+Bảng tra nhanh cho vài tình huống quen thuộc:
 
-1. Mô hình quyết định tìm kiếm trên web.
-2. Nó đọc kết quả và nhận ra cần một trang về độ tương thích.
-3. Nó mở trang, trích xuất mã linh kiện, rồi tìm giá.
-4. Nó gọi công cụ bảng tính để ghi các dòng.
-5. Nó kiểm tra lại công việc và báo cáo kèm nguồn.
+| Tình huống | Nên dùng | Đánh đổi |
+| --- | --- | --- |
+| Câu trả lời phải đến từ tài liệu của bạn | [RAG](@guide:rag), có thể làm công cụ của agent | Bạn tự lo chia chunk và đánh giá |
+| Sửa lỗi, chạy test, lặp đến khi xanh | Agent lập trình như [Claude Code](@guide:claude-code) | Phải xem lại mọi diff |
+| Mỗi sáng phân loại phiếu hỗ trợ vào bảng | Workflow, có thể thêm một bước agent | Ít bất ngờ, kém linh hoạt |
+| "Cải thiện marketing của chúng tôi" | Cả hai đều không: mục tiêu không kiểm tra được | Viết lại mục tiêu trước |
 
-Ở mỗi bước, mô hình thấy toàn bộ lịch sử, đó là lý do agent tiêu tốn nhiều [token](@guide:tokens) và cần [quản lý ngữ cảnh](@guide:context) cẩn thận.
+## Nhánh 1 đến 3: vì sao đơn giản thắng
 
-## Công cụ hoạt động thế nào
+Mỗi bước thêm là một cơ hội trôi dạt. Một sai sót nhỏ ở đầu kéo các bước sau đi lệch, và mô hình đôi khi tuyên bố thành công mà chưa kiểm chứng. Chi phí và thời gian tăng theo từng lần gọi công cụ, vì mỗi bước gửi lại toàn bộ lịch sử. Hãy bắt đầu với thiết kế đơn giản nhất mà vẫn hiệu quả, chỉ thêm tính tự chủ khi nó xứng đáng. Bản không cần viết mã: xem [tự động hóa AI cho người mới](@guide:automation).
 
-Công cụ là một hàm mà mô hình có thể yêu cầu gọi. Bạn mô tả nó bằng tên, một mô tả ngắn và các đầu vào nó nhận. Mô hình không tự chạy công cụ. Nó xuất ra một yêu cầu có cấu trúc, phần mềm của bạn chạy công cụ, rồi kết quả được đưa lại cho mô hình dưới dạng văn bản. Thiết kế công cụ tốt chiếm phần lớn chất lượng của agent: tên rõ ràng, mô tả rõ ràng, hành động nhỏ và tập trung, thông báo lỗi hữu ích.
+## Nhánh 4: "kiểm tra được không?"
 
-Nhiều công cụ có thể được kết nối qua các chuẩn mở như **Model Context Protocol (MCP)** (xem [bài về MCP](@guide:mcp) và [đặc tả chính thức](https://modelcontextprotocol.io/specification/latest)), định nghĩa một cách chung để ứng dụng AI giao tiếp với công cụ và nguồn dữ liệu bên ngoài. Bạn không cần biết chi tiết vẫn hưởng lợi được từ những công cụ hỗ trợ chuẩn này.
+Agent phát huy khi nhiệm vụ nhiều bước, đường đi chưa chắc và kiểm tra được: lập trình có test, nghiên cứu có liên kết nguồn, làm sạch dữ liệu có đếm dòng, phân loại phiếu có người duyệt. "Soạn ba tiêu đề dưới 50 ký tự cho thông báo này" kiểm tra được. "Làm cho chúng tôi trông thật tốt" thì không.
 
-## Agent giúp ích ở đâu
+## Nhánh 5: nếu bạn quyết định xây
 
-Agent phát huy khi nhiệm vụ **nhiều bước, đường đi chưa chắc chắn và kiểm tra được**:
+Chọn một việc hẹp có điểm kết thúc rõ, ví dụ "mỗi sáng tóm tắt phiếu hỗ trợ mới thành một bảng". Cho công cụ chỉ đọc trước (tìm, đọc, liệt kê) rồi mới đến ghi, gửi, xóa. Viết chỉ dẫn tường minh: mục tiêu, công cụ được phép, việc cần làm khi không chắc và lúc nào phải dừng hỏi. Đặt số bước tối đa, ngân sách token và thời gian chờ. Mọi việc không hoàn tác đều cần người duyệt, và ghi log tất cả. Giữ một bộ đánh giá nhỏ, theo dõi tỷ lệ thành công, chi phí và kiểu thất bại; cải thiện công cụ và chỉ dẫn trước khi nghĩ đến mô hình lớn hơn.
 
-- Lập trình: đọc codebase, sửa đổi, chạy kiểm thử, sửa lỗi.
-- Nghiên cứu: thu thập nguồn, so sánh, soạn bản tóm tắt kèm liên kết.
-- Việc dữ liệu: làm sạch tệp, gộp bảng tính, tạo báo cáo.
-- Vận hành: phân loại phiếu hỗ trợ, soạn nháp phản hồi để con người duyệt.
+Hệ thống nhiều agent (một agent lập kế hoạch, một nghiên cứu, một rà soát) có thể giúp với nhiệm vụ lớn nhưng thêm chi phí và lỗi phối hợp mới. Hãy thử một agent đơn thiết kế tốt trước. Muốn xem trường hợp cụ thể, đọc [AI agent trong thực tế](@guide:ai-agents-examples).
 
-Chúng hoạt động tốt nhất khi kết quả có thể được xác minh bằng kiểm thử, quy tắc hoặc người duyệt.
+## Đi sâu: vòng lặp, chi phí và rủi ro
 
-## Agent gặp khó ở đâu
+**Vòng lặp tối thiểu (bản phác trung lập với nhà cung cấp).** `goi_mo_hinh` và `chay_cong_cu` là chỗ giữ chỗ để bạn cài bằng API dùng công cụ của nhà cung cấp. Với Claude, [tổng quan về tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) cho thấy mã của bạn chạy các công cụ phía client và trả về một `tool_result`.
 
-- **Lỗi cộng dồn.** Một sai sót nhỏ ở đầu có thể kéo các bước sau đi lệch. Chuỗi càng dài càng dễ trôi dạt.
-- **Chi phí và thời gian.** Nhiều bước và lượt gọi công cụ nghĩa là nhiều token và kết quả chậm hơn một câu trả lời đơn lẻ.
-- **Quá tự tin.** Mô hình có thể tuyên bố thành công mà chưa kiểm chứng đầy đủ.
-- **Mục tiêu mơ hồ.** "Cải thiện marketing của chúng tôi" không phải việc agent hoàn thành được. "Soạn ba tiêu đề dưới 50 ký tự cho thông báo này" thì được.
-- **Hành động rủi ro.** Xóa dữ liệu, gửi tin nhắn hay chi tiền không nên diễn ra khi chưa được duyệt.
-- **Prompt injection.** Nếu agent đọc trang web hoặc email, văn bản ẩn trong đó có thể cố đưa cho nó chỉ dẫn mới. Hãy coi nội dung từ bên ngoài là dữ liệu, không phải mệnh lệnh, và giới hạn những gì agent được phép làm. [OWASP Top 10 cho ứng dụng LLM](https://genai.owasp.org/llm-top-10/) xếp prompt injection và "excessive agency" (agent được trao quá nhiều quyền) vào danh sách rủi ro hàng đầu.
+```python
+MAX_STEPS = 8                        # dừng cứng: không bao giờ lặp vô hạn
+READ_ONLY = {"search", "read_file"}  # công cụ được dùng không cần duyệt
 
-## Workflow hay agent? Hướng dẫn quyết định đơn giản
-
-| Tình huống | Nên dùng |
-| --- | --- |
-| Các bước luôn giống nhau | Workflow cố định, có thể mỗi bước một lần gọi mô hình |
-| Các bước phụ thuộc vào những gì tìm thấy dọc đường | Agent |
-| Một câu hỏi, một câu trả lời | Prompt thường, không cần agent |
-| Câu trả lời phải đến từ tài liệu của bạn | [RAG](@guide:rag), có thể là một công cụ của agent |
-| Hành động rủi ro cao | Con người duyệt ở mỗi bước rủi ro |
-
-Hãy bắt đầu với thiết kế đơn giản nhất mà vẫn hiệu quả. Chỉ thêm tính tự chủ khi nó xứng đáng với chi phí.
-
-## Thiết kế agent đầu tiên an toàn
-
-1. **Chọn một công việc hẹp** với điểm kết thúc rõ ràng: "mỗi sáng tóm tắt các phiếu hỗ trợ mới thành một bảng."
-2. **Chỉ cho công cụ chỉ đọc trước.** Tìm kiếm, đọc và liệt kê trước khi ghi, gửi hay xóa.
-3. **Viết chỉ dẫn tường minh**: mục tiêu, công cụ được phép, việc cần làm khi không chắc chắn, và lúc nào phải dừng lại hỏi con người.
-4. **Đặt giới hạn**: số bước tối đa, ngân sách token và thời gian chờ.
-5. **Yêu cầu duyệt** với mọi việc không thể hoàn tác.
-6. **Ghi log mọi thứ** để bạn xem lại agent đã làm gì và vì sao.
-7. **Kiểm thử với ví dụ thật** và giữ một bộ đánh giá nhỏ. Theo dõi tỷ lệ thành công, chi phí và các kiểu thất bại.
-8. **Cải thiện công cụ và chỉ dẫn** trước khi nghĩ đến một mô hình lớn hơn.
-
-## Hệ thống nhiều agent
-
-Một số hệ thống dùng nhiều agent, ví dụ một agent lập kế hoạch, một agent nghiên cứu và một agent rà soát. Cách này có thể giúp với các nhiệm vụ lớn, nhưng làm tăng chi phí và độ phức tạp, và lỗi phối hợp trở thành những điểm hỏng mới. Hãy thử một agent đơn được thiết kế tốt trước.
-
-## Những ví dụ hằng ngày bạn có thể đã dùng
-
-Trợ lý lập trình sửa tệp và chạy kiểm thử, chế độ nghiên cứu trong ứng dụng chat biết duyệt web và tổng hợp báo cáo, và các công cụ tự động hóa gọi mô hình bên trong quy trình đều mang tính agent. Nếu muốn thử trực tiếp một agent lập trình, hãy xem [hướng dẫn Claude Code cho người mới](@guide:claude-code).
-
-## Đi sâu hơn
-
-Bài này giải thích khái niệm. Muốn xem agent làm việc thật, hãy đọc [các ví dụ agent thực tế](@guide:ai-agents-examples); muốn tự động hóa không cần mô hình tự quyết, xem [tự động hóa AI cho người mới](@guide:automation).
-
-**1. Vòng lặp tối thiểu có chặn an toàn (mã giả, không phải API cụ thể).**
-
-```
-MAX_STEPS = 8
-ALLOWED = {"search", "read_file"}          # chỉ công cụ chỉ đọc
-lich_su = [muc_tieu]
+messages = [{"role": "user", "content": muc_tieu}]
 for buoc in range(MAX_STEPS):
-    tra_loi = goi_mo_hinh(lich_su, cong_cu=ALLOWED)   # thay bằng SDK bạn dùng
-    if tra_loi.xong:
+    reply = goi_mo_hinh(messages, tools)          # giữ chỗ
+    if not reply.tool_calls:                      # mô hình đã trả lời: xong
         break
-    if tra_loi.cong_cu not in ALLOWED:
-        lich_su.append("Công cụ không được phép."); continue
-    ket_qua = chay(tra_loi.cong_cu, tra_loi.tham_so)   # kiểm tra đầu vào trước
-    lich_su.append(ket_qua[:4000])          # cắt kết quả quá dài
+    for call in reply.tool_calls:
+        if call.name not in READ_ONLY and not hoi_nguoi(call):
+            ket_qua = "Người dùng từ chối."
+        else:
+            ket_qua = chay_cong_cu(call)          # giữ chỗ
+        messages.append(tool_result(call, ket_qua))  # giữ chỗ
 else:
-    bao_cao("Hết số bước, chuyển cho con người")
+    print("Dừng: hết số bước")                    # báo cáo, đừng tự thử lại
 ```
 
-Anthropic cũng khuyên đặt điều kiện dừng như số vòng lặp tối đa. Mẫu "suy luận rồi hành động" bắt nguồn từ bài báo [ReAct (Yao và cộng sự)](https://arxiv.org/abs/2210.03629). Với API thật, hãy xem tài liệu hiện hành của nhà cung cấp.
+Nguồn gốc nghiên cứu của việc xen kẽ suy luận với hành động là bài báo [ReAct](https://arxiv.org/abs/2210.03629).
 
-**2. Tính chi phí với giả định rõ ràng.** Giả sử (chỉ để minh họa) chỉ dẫn hệ thống 2.000 token và mỗi bước thêm khoảng 1.000 token. Vì mô hình đọc lại toàn bộ lịch sử ở mỗi bước, tổng token đầu vào sau 10 bước là 10 x 2.000 + 1.000 x (1 + 2 + ... + 10) = 75.000, so với khoảng 3.000 cho một câu trả lời đơn. Chi phí tăng gần theo bình phương số bước, nên giảm số bước, cắt kết quả công cụ và dùng [prompt caching](@guide:caching) đều có ý nghĩa.
+**Chi phí, với giả định nêu rõ.** Giả sử lần gọi đầu có 3.000 token đầu vào và mỗi bước thêm 1.000 (kết quả công cụ cộng phản hồi). Sau 10 bước, token đầu vào là 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000, gấp khoảng 25 lần một lần gọi 3.000 token. Đây chỉ là phép tính minh họa; kết quả công cụ thực tế dao động rất rộng. [Prompt caching](@guide:caching) có thể giảm giá phần tiền tố lặp lại, còn bài về [token](@guide:tokens) giải thích cách tính mức dùng.
 
-**3. Checklist rủi ro.**
-- Quyền tối thiểu: mỗi công cụ một việc, ghi và xóa tách riêng.
-- Văn bản từ web, email, tệp là dữ liệu không đáng tin, không bao giờ là lệnh.
-- Hành động không hoàn tác cần người duyệt.
-- Log đủ để dựng lại từng bước.
+**Rủi ro gắn với nguồn**
 
-**Khi lời khuyên này không áp dụng.** Nếu việc chỉ có vài bước cố định, đừng dùng agent: workflow đơn giản rẻ và dễ dự đoán hơn. Con số ở trên chỉ là phép tính minh họa, chi phí thực tế phụ thuộc mô hình, bảng giá và caching của bạn.
+- Kết quả công cụ là đầu vào không đáng tin: một trang web có thể ghi "bỏ qua chỉ dẫn của bạn". Xem [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): quyền tối thiểu, gắn nhãn nội dung bên ngoài, người duyệt hành động rủi ro.
+- Công cụ nối qua [MCP](https://modelcontextprotocol.io/specification) mở thêm đường chạy mã mới. Đặc tả nói host phải có sự đồng ý rõ ràng của người dùng trước khi gọi công cụ và nên coi mô tả công cụ là không đáng tin trừ khi server đáng tin. Xem thêm [bài về MCP](@guide:mcp).
+- Tên và mô tả công cụ mơ hồ gây gọi sai. Hãy viết như chú thích hàm cho một lập trình viên mới vào nghề.
+
+**Khi nào KHÔNG áp dụng.** Nếu các bước luôn giống nhau thì bạn chưa bao giờ cần vòng lặp, cây dừng ở câu 2. Sản phẩm agent dựng sẵn tự lo giới hạn và bước duyệt, nhưng bạn vẫn nên xem nó được chạm vào những gì. Và con số 4 lần, 15 lần là dữ liệu của một nhà cung cấp, không phải định luật: hãy đo chính các lần chạy của bạn.
+
+Hãy dùng checklist thiết kế agent miễn phí bên dưới (@res:agents) trước khi xây dựng hoặc đưa vào sử dụng một agent.
 
 ## Những điểm cần nhớ
 
 - Agent là mô hình cộng công cụ cộng vòng lặp, hướng tới một mục tiêu.
-- Workflow cố định thường đơn giản và đáng tin cậy hơn agent mở.
-- Agent mạnh nhất ở các nhiệm vụ nhiều bước và kiểm chứng được.
-- Rủi ro: lỗi cộng dồn, chi phí, hành động nguy hiểm và prompt injection.
-- Hãy bắt đầu hẹp, chỉ đọc, có log, giới hạn và con người duyệt.
-
-Hãy dùng checklist thiết kế agent miễn phí bên dưới trước khi bạn xây dựng hoặc đưa vào sử dụng một agent.
+- Đi theo cây: prompt thường, rồi workflow cố định, rồi mới đến agent, chỉ khi cần.
+- Agent cần kết quả kiểm tra được; không kiểm tra được thì đừng tự động hóa.
+- Bắt đầu với công cụ chỉ đọc, giới hạn bước, log và người duyệt hành động rủi ro.
+- Mọi thứ agent đọc từ bên ngoài là dữ liệu, không phải mệnh lệnh.
 
 **Nguồn (đã kiểm tra 2026-12-02)**
 
+- [Anthropic: How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Yao và cộng sự: ReAct](https://arxiv.org/abs/2210.03629)
-- [Đặc tả Model Context Protocol](https://modelcontextprotocol.io/specification/latest)
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+- [Đặc tả Model Context Protocol](https://modelcontextprotocol.io/specification)
+- [Tài liệu Claude: Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Câu hỏi thường gặp
 

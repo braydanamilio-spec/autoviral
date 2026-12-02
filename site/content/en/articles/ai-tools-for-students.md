@@ -1,6 +1,6 @@
 ---
 id: ai-tools-for-students
-title: AI Tools for Students: Study Smarter Without Cheating
+title: AI Tools for Students: 6 Myths vs Facts
 description: AI tools for students, free and practical: how to plan, summarise and quiz yourself in exam week, and where AI must never do your thinking.
 date: 2026-12-04
 publish_at: 2026-12-04T14:00
@@ -16,99 +16,94 @@ related: hallucination, prompts, safety, best-free-ai-tools
 level: Beginner
 value: A green/amber/red decision table, an AI-use log with disclosure line, and study-habit failure modes that keep AI from doing the thinking.
 verified: 2026-12-02
+format: myth-fact
+opening: generic-you-situation
 ---
 
-Noor has five exams in nine days and a laptop full of lecture slides she has barely opened. On Sunday evening she tries a plan: use free AI tools to organise the chaos, but never to do the thinking for her. She lets an assistant build a revision calendar, turn her notes into practice questions and explain a concept she missed. When it comes to writing answers and understanding the material, she does the work herself.
+You have exams coming, a laptop full of lecture slides you have barely opened, and a free AI assistant one tab away. Everything you have heard about using it for study is either "it is cheating" or "it does the work for you". Both are myths. Below are six common beliefs about **AI tools for students**, each with what is actually true and the evidence we can point to. Where we have no study or official source, we say so and mark it as our own reasoning.
 
-This guide shows how **AI tools for students** can help in exam week and all year round, which kinds of free tools fit which tasks, and where the line sits between support and shortcuts. The aim is to help you learn more, not to hand in work that is not yours.
+## First, the rule that overrides everything
 
-## The rule that comes first: check your school's policy
+Policies differ between schools, courses and even individual assignments. Some allow AI for brainstorming but not drafting; others forbid it for graded work. Read the syllabus or ask your teacher, in writing if the rule is unclear. UNESCO's [guidance for generative AI in education and research](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research) promotes a human-centred approach and calls for attention to data privacy and age-appropriate use, and many schools reflect that in their own rules. A simple test: if you could not explain your submitted work out loud without the AI's help, the AI did too much.
 
-Policies differ between schools, courses and even individual assignments. Some allow AI for brainstorming but not for drafting; others forbid it for graded work. Before you use any tool on coursework, read the syllabus or ask your teacher. If a rule is unclear, ask in writing.
+## Six myths, six facts
 
-The broader picture matters too. UNESCO's [guidance for generative AI in education and research](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research) promotes a human-centred approach and calls for attention to data privacy and age-appropriate use. Many schools reflect that thinking in their own rules.
+### Myth 1: Using AI to study is cheating
 
-A simple test: if you could not explain your submitted work out loud without the AI's help, the AI did too much.
+**What is true:** it depends on your school's rules and on how you use it. Asking for an explanation, practice questions or a revision timetable is often allowed. Submitting AI-written text as your own usually is not, unless your course explicitly permits it and you disclose it.
 
-## What AI is good at for studying
+**Evidence:** UNESCO's guidance (linked above) frames use around human agency, privacy and age-appropriateness rather than a blanket yes or no. Your syllabus is the deciding document, not a blog post.
 
-Used well, an assistant works like a patient study partner. It is good at:
+### Myth 2: A clear AI summary means you have learned the material
 
-- **Explaining a concept in different ways**, for example "explain it like I'm new to the topic, then give an everyday example."
-- **Turning your own notes into practice questions**, flashcards or a quiz.
-- **Organising**: building a revision timetable from your exam dates and free hours.
-- **Checking your reasoning**: you write your answer, then ask what is missing or unclear.
-- **Rephrasing** dense text into plainer language so you can find the main idea.
+**What is true:** reading a fluent summary feels like learning but is passive. Close it and write what you remember, then ask for five questions and answer them from memory before looking at feedback. The learning is in the recall.
 
-It is weak at being a source of truth. Models can make up facts, references and quotes with total confidence, a problem covered in our guide to [AI hallucinations](@guide:hallucination). Your textbook, lecture notes and teacher remain the reference.
+**Evidence:** this is our own study advice, not a result we measured or a study we cite. Treat it as a habit to test on yourself, for example by comparing your score on a past paper after recall practice versus after rereading.
 
-## Which free tools for which job
+### Myth 3: AI answers, formulas and references can be trusted as they are
 
-Features and limits change often, so check each tool's own page before relying on it. The table describes what each type is good at, not a ranking.
+**What is true:** models can state wrong facts, wrong formulas and fake references in a confident tone. Your textbook, lecture notes and teacher remain the reference. For maths and sciences, redo the working yourself. Never copy a citation without opening the source and confirming it says what the AI claims.
 
-| Job | Tool type | Notes |
+**Evidence:** the failure mode is described in our guide to [AI hallucinations](@guide:hallucination). A source-grounded tool narrows the problem: Google's NotebookLM [help page](https://support.google.com/notebooklm/answer/16164461) describes answers grounded in your uploaded sources with inline citations, plus study guides, quizzes and flashcards. Grounding helps you check faster; it does not make an answer automatically right. See our [NotebookLM guide](@guide:notebooklm-guide).
+
+### Myth 4: An AI-text detector can prove whether you used AI
+
+**What is true:** do not assume a detector score will clear or condemn you, and do not build your study habits around gaming one. Keep your drafts, notes and sources so you can show your own process.
+
+**Evidence:** we do not cite a detector accuracy study here, and we are not claiming a specific error rate. Our position is reasoning, not data: process evidence is something you control, a score is not. UNESCO's human-centred framing points the same way.
+
+### Myth 5: Free plans are unlimited, so one tool is all I need
+
+**What is true:** free plans have caps on messages, uploads and advanced features, and the caps change. Spread your sessions out and keep a backup tool.
+
+**Evidence:** Anthropic's [pricing page](https://claude.com/pricing) says free usage is limited and depends on the model, the length of chats and the file size. See the [best free AI tools](@guide:best-free-ai-tools) comparison for how to pick and back up a free stack.
+
+### Myth 6: Free AI tools are private by default
+
+**What is true:** free tools may use your inputs in ways described in their policies, so read them. Do not paste passwords, ID numbers, private messages or other people's information. If you are under a service's age limit, ask your school or guardian first.
+
+**Evidence:** UNESCO's guidance explicitly calls for attention to data privacy and age-appropriate use. Our [using AI safely](@guide:safety) guide covers the basics, and our [AI meeting notes](@guide:ai-meeting-notes) article covers consent when recording group sessions.
+
+## Putting the facts into a study session
+
+Good prompts keep you in the driver's seat. The wording below follows the basics in OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering): clear instructions and a stated format. Our [prompt engineering guide](@guide:prompt-engineering-guide) and [writing better prompts](@guide:prompts) explain the reasoning.
+
+```text
+Quiz me on <topic>, one question at a time. Wait for my answer before feedback.
+
+Here is my answer. Do not rewrite it. List what is unclear, what is missing,
+and one question I should think about.
+
+Explain <concept> in three levels: one sentence, one paragraph, one example.
+
+Create a revision timetable from these dates and constraints.
+Ask me clarifying questions first.
+```
+
+| Job | Tool type that fits | Your part |
 | --- | --- | --- |
-| Explain and quiz | General chat assistant | Free plans usually have message and upload limits |
-| Study from your own files | Source-grounded notebook | Answers cite your uploaded material |
-| Organise tasks and dates | Calendar or to-do app, with an assistant to draft the plan | You keep control of the plan |
-| Practise writing | Chat assistant used as a reviewer | Feedback only, not a ghostwriter |
-| Language practice | Chat assistant for conversation drills | Verify grammar rules in a reliable source |
-
-Vendors state their limits openly. For instance, Anthropic's [pricing page](https://claude.com/pricing) says free usage is limited and depends on the model, the length of chats and the file size. Expect similar caps elsewhere and plan your sessions accordingly. For a wider overview of free options, read our roundup of the [best free AI tools](@guide:best-free-ai-tools).
-
-## Noor's exam week, step by step
-
-1. **Sunday: build the plan.** She lists her exam dates, topics and daily free time, then asks the assistant for a draft timetable. She edits it so hard subjects sit in her best hours.
-2. **Monday: gather and summarise.** She uploads her own lecture notes to a source-grounded tool. Google's NotebookLM [help page](https://support.google.com/notebooklm/answer/16164461) describes answers grounded in your sources with inline citations, plus study guides, quizzes and flashcards. Our [NotebookLM guide](@guide:notebooklm-guide) walks through it.
-3. **Tuesday: learn actively.** She reads the summary, closes it and writes what she remembers. Then she asks for five questions on the topic and answers them from memory before looking at feedback.
-4. **Wednesday: fill gaps.** Where her answers are weak, she asks for a simpler explanation and an example, then checks it against her textbook.
-5. **Thursday: past papers.** She completes a past paper under time limits and uses the assistant only to explain mistakes afterwards.
-6. **Friday: review and rest.** She re-tests the topics she missed and stops early enough to sleep.
-
-The pattern is simple: AI organises, explains and quizzes; Noor retrieves, practises and decides.
-
-## Prompts that help you learn
-
-Good prompts keep you in the driver's seat. Try these patterns, and see our [prompt engineering guide](@guide:prompt-engineering-guide) for the reasoning behind them.
-
-- "Quiz me on this topic one question at a time. Wait for my answer before giving feedback."
-- "Here is my answer. Do not rewrite it. List what is unclear, what is missing and one question I should think about."
-- "Explain this concept in three levels: a one-sentence version, a paragraph and an example."
-- "Create a revision timetable from these dates and constraints. Ask me clarifying questions first."
-
-For more reusable patterns, see [writing better prompts](@guide:prompts).
-
-## Where AI must not do the thinking
-
-Be honest with yourself about these lines:
-
-- **Graded writing**: do not submit text you did not write unless your school explicitly permits it and you disclose it.
-- **Understanding**: if you let AI solve every problem, you will meet the exam alone and unprepared.
-- **Facts and citations**: never copy a reference without confirming the source exists and says what the AI claims.
-- **Personal data**: do not upload other people's information, medical details or school records to tools you have not reviewed.
-- **Detectors are unreliable**: do not assume an AI-text checker will clear or condemn you. Keep drafts, notes and sources to show your own process.
-
-## Protecting your privacy and your account
-
-Free tools may use your inputs in ways described in their policies, so read them. Do not paste passwords, ID numbers or private messages. If you are under the age limit for a service, do not use it without your school or guardian's guidance. Our guide on [using AI safely](@guide:safety) covers the basics, and our [AI meeting notes](@guide:ai-meeting-notes) article covers consent when recording group sessions.
+| Explain and quiz | General chat assistant | Answer from memory first |
+| Study from your own files | Source-grounded notebook | Open the cited passage |
+| Organise dates | Calendar or to-do app, assistant drafts the plan | Edit the plan to your best hours |
+| Practise writing | Assistant as reviewer, not ghostwriter | Write every sentence yourself |
 
 ## Go deeper: a policy-safe study system
 
 Most trouble starts in the gray zone between "help" and "do it for me". Use a repeatable test instead of a feeling.
 
-### Decision framework: green, amber, red
+### Green, amber, red
 
 | Use | Typical status | Rule of thumb |
 | --- | --- | --- |
 | Explain a concept, quiz you, make a timetable | Usually green | You still do the recall |
 | Feedback on your own draft | Amber | Allowed only if the course says so; keep your drafts |
 | Brainstorming topics or outlines | Amber | Disclose it if the course asks |
-| Generating text you submit as yours | Red unless explicitly permitted | Explain-it-aloud test fails |
+| Generating text you submit as yours | Red unless explicitly permitted | The explain-it-aloud test fails |
 | Fake or unchecked citations | Red | Always open the source yourself |
 
-"Usually" is doing real work here: your syllabus overrides this table.
+"Usually" is doing real work: your syllabus overrides this table.
 
-### Template: AI-use log and disclosure line
+### AI-use log and disclosure line
 
 Keep a short log per assignment. It protects you if a question ever comes up.
 
@@ -121,14 +116,9 @@ What I verified and where: <textbook page, lecture, source>
 Disclosure line (if required): "I used <tool> to <purpose>; all writing and final answers are my own."
 ```
 
-### Failure modes from real study habits
+### Failure modes from study habits
 
-- **The fluency trap.** Reading a clear AI summary feels like learning. Close it and write what you remember; that is the learning.
-- **Question drift.** Practice questions invented by a model may not match your exam style. Prefer past papers and your teacher's materials.
-- **Wrong formula, confident tone.** For maths and sciences, redo the working yourself and compare with the textbook.
-- **Detector panic.** UNESCO's [guidance](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research) stresses human-centred use and data privacy; neither is served by gaming detectors. Keep your process evidence instead.
-
-A simple self-check for the week: aim for most of your study time spent recalling and practising, and a minority spent reading AI output. That ratio is a personal rule of thumb, not a research result.
+Practice questions invented by a model may not match your exam style, so prefer past papers and your teacher's materials. A common weekly rule of thumb is to spend most of your time recalling and practising and a minority reading AI output; that ratio is our suggestion, not a research result.
 
 **When this advice does NOT apply.** If your course bans AI entirely, none of the amber rows apply to you. If you are under a service's age limit, ask your school or guardian first, and never upload other people's data.
 

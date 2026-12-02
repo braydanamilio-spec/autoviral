@@ -1,45 +1,29 @@
 ---
 id: rag
-title: RAG cho người mới: cho AI đọc tài liệu của riêng bạn
-description: RAG là gì, hoạt động ra sao, khi nào nên dùng thay vì fine-tuning và cách xây dựng phiên bản đầu tiên, giải thích đơn giản cho người mới.
+title: RAG cho người mới: trả lời những câu hỏi khó nhằn
+description: RAG là gì, khi nào nên bỏ qua, hỏng ở đâu và đo chất lượng ra sao, trả lời qua những câu hỏi mà một đồng nghiệp hay hoài nghi thường đặt ra.
 date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
 value: A decision rule for when RAG is worth it, a retrieval failure-mode diagnosis table, and a checked reading list of primary RAG sources.
 verified: 2026-12-02
+format: qa-interview
+opening: mistake
 ---
 
-Các trợ lý AI biết rất nhiều thứ, nhưng chúng không biết **tài liệu của bạn**: sổ tay nhân viên, hướng dẫn sản phẩm, ghi chú cá nhân. Chúng cũng ngừng "học" tại một mốc thời gian nhất định gọi là ngày cắt dữ liệu huấn luyện. **Retrieval-augmented generation**, thường gọi tắt là **RAG** (tạm dịch: sinh câu trả lời có tăng cường truy xuất), là cách phổ biến nhất để lấp khoảng trống này; thuật ngữ bắt nguồn từ bài báo [Lewis và cộng sự (2020)](https://arxiv.org/abs/2005.11401). Bài viết giải thích RAG hoạt động thế nào, gồm những phần nào, hay hỏng ở đâu và cách dựng một bản đầu tiên nhỏ gọn.
+Sai lầm phổ biến nhất với RAG là dựng quá sớm: cả nhóm cài cơ sở dữ liệu vector, đường ống embedding và script chia chunk cho một bản quy định ba trang mà dán thẳng vào prompt là xong. Sai lầm ngược lại cũng hay gặp không kém: nhét cả nghìn trang vào mỗi yêu cầu rồi thắc mắc sao chậm, tốn tiền mà câu trả lời lại mơ hồ. Bài này được viết dưới dạng hỏi đáp, dựa trên những câu mà một đồng nghiệp hay hoài nghi thường hỏi trước khi duyệt dự án RAG. Câu trả lời cố tình ngắn.
 
-## Ý tưởng chính trong một câu
+## Những câu hỏi cơ bản
 
-RAG nghĩa là: **trước khi mô hình trả lời, hãy tra cứu thông tin liên quan từ một nguồn đáng tin cậy và đưa nó vào prompt**, để mô hình trả lời dựa trên tài liệu đó thay vì chỉ dựa vào trí nhớ.
+**Hỏi: RAG là gì, nói trong một câu?**
+Trước khi mô hình trả lời, phần mềm của bạn tra cứu đoạn văn liên quan từ một nguồn đáng tin và đưa vào prompt, để mô hình trả lời dựa trên tài liệu đó thay vì chỉ dựa vào trí nhớ. Tên đầy đủ là retrieval-augmented generation (sinh câu trả lời có tăng cường truy xuất), thuật ngữ bắt nguồn từ bài báo [Lewis và cộng sự (2020)](https://arxiv.org/abs/2005.11401).
 
-Hãy hình dung một kỳ thi được mở sách. Thí sinh (mô hình) vẫn là người viết câu trả lời, nhưng được phép giở sách giáo khoa trước, và bạn có thể thấy họ đã dùng những trang nào.
+**Hỏi: Sao không dán hết tài liệu vào prompt cho xong?**
+Nếu vừa thì cứ dán, đó là cách đúng. Mọi mô hình đều có [cửa sổ ngữ cảnh](@guide:context) giới hạn. Kể cả khi cả bộ tài liệu vẫn lọt, gửi toàn bộ cho mỗi câu hỏi vừa chậm vừa tốn, lại có thể làm đoạn quan trọng chìm giữa đống chữ. RAG chỉ gửi vài đoạn liên quan nhất cho từng câu hỏi.
 
-## Sao không dán hết vào prompt cho xong?
-
-Nếu tài liệu của bạn ngắn thì cứ dán, và bạn nên làm vậy. Với một bản quy định dài 3 trang, dán vào prompt đơn giản hơn nhiều so với việc xây cả một hệ thống. Vấn đề chỉ xuất hiện khi tài liệu lớn. Mọi mô hình đều có [cửa sổ ngữ cảnh](@guide:context) giới hạn, và ngay cả khi một bộ tài liệu lớn vẫn vừa, việc gửi toàn bộ cho mỗi câu hỏi vừa chậm, vừa tốn kém, lại có thể làm phần quan trọng bị chìm giữa đống chữ: nghiên cứu [Lost in the Middle](https://arxiv.org/abs/2307.03172) cho thấy mô hình thường dùng thông tin ở đầu và cuối ngữ cảnh dài tốt hơn phần giữa. RAG giải quyết bằng cách chỉ gửi **vài đoạn liên quan nhất** cho mỗi câu hỏi.
-
-## RAG hoạt động thế nào: quy trình
-
-Một hệ thống RAG điển hình có hai giai đoạn.
-
-### Giai đoạn 1: Chuẩn bị kho kiến thức (làm trước, một lần)
-
-1. **Thu thập** tài liệu: PDF, trang web, trang wiki, phiếu hỗ trợ, ghi chú.
-2. **Làm sạch**: bỏ menu, nội dung trùng lặp và những phần nhiễu rõ ràng.
-3. **Chia thành chunk**: cắt mỗi tài liệu thành các đoạn, ví dụ vài trăm từ mỗi đoạn, thường có chồng lấn một chút để ý không bị cắt đôi. Chia theo ranh giới tự nhiên như tiêu đề và đoạn văn thường tốt hơn cắt theo độ dài cố định.
-4. **Tạo embedding**: một mô hình embedding biến mỗi chunk thành một dãy số thể hiện ý nghĩa của nó. Các chunk cùng chủ đề sẽ có dãy số gần giống nhau.
-5. **Lưu trữ** embedding cùng văn bản gốc trong **cơ sở dữ liệu vector** hoặc một chỉ mục tìm kiếm. Nhiều cơ sở dữ liệu thông dụng hiện nay cũng hỗ trợ tìm kiếm vector.
-
-### Giai đoạn 2: Trả lời câu hỏi (mỗi lần có người hỏi)
-
-1. **Embed câu hỏi** bằng cùng mô hình embedding đã dùng ở trên.
-2. **Truy xuất** các chunk có embedding gần nhất với câu hỏi. Bước này gọi là tìm kiếm theo độ tương đồng.
-3. **Dựng prompt**: gồm chỉ dẫn, các chunk vừa tìm được và câu hỏi.
-4. **Sinh câu trả lời**, tốt nhất là kèm tham chiếu cho biết đã dùng chunk nào.
+**Hỏi: Hệ thống gồm những phần nào?**
+Hai giai đoạn. Làm trước một lần: thu thập, làm sạch, chia chunk, embed rồi lưu tài liệu. Mỗi lần có câu hỏi: embed câu hỏi, lấy các chunk gần nhất, dựng prompt và sinh câu trả lời.
 
 ```
 câu hỏi -> embed -> tìm trong chỉ mục -> các chunk tốt nhất
@@ -47,38 +31,29 @@ câu hỏi -> embed -> tìm trong chỉ mục -> các chunk tốt nhất
     prompt = chỉ dẫn + chunk + câu hỏi -> mô hình -> câu trả lời + nguồn
 ```
 
-## Embedding nói bằng lời đơn giản
+**Hỏi: Embedding thực chất là gì?**
+Là một dãy số đặt đoạn văn lên "bản đồ ý nghĩa". "Làm sao đặt lại mật khẩu?" và "Tôi quên thông tin đăng nhập" nằm sát nhau dù hầu như không chung từ nào. Vì vậy truy xuất tìm được đoạn mà tìm theo từ khóa bỏ lỡ. Nhiều hệ thống thực tế kết hợp cả hai, gọi là tìm kiếm lai (hybrid search), để các thuật ngữ chính xác như mã sản phẩm vẫn khớp.
 
-Embedding là cách đặt văn bản lên một tấm bản đồ khổng lồ vô hình, sao cho những văn bản có nghĩa gần nhau nằm cạnh nhau. "Làm sao đặt lại mật khẩu?" và "Tôi quên thông tin đăng nhập" nằm gần nhau dù gần như không có từ nào chung. Nhờ vậy RAG tìm được đoạn liên quan ngay cả khi cách diễn đạt khác, điều mà tìm kiếm theo từ khóa đơn thuần thường bỏ lỡ.
+## Những phản biện của người hoài nghi
 
-Nhiều hệ thống thực tế kết hợp cả hai: tìm theo từ khóa cho các thuật ngữ chính xác như mã sản phẩm, và tìm theo embedding cho ý nghĩa. Cách này thường được gọi là **tìm kiếm lai** (hybrid search).
-
-## RAG và fine-tuning
-
-Nhiều người hỏi có nên "huấn luyện mô hình trên dữ liệu của chúng tôi" không. Fine-tuning và RAG giải quyết hai vấn đề khác nhau.
+**Hỏi: Fine-tuning mới là cách "chính thống" để dạy mô hình dữ liệu của mình, đúng không?**
+Thường là không, nếu mục tiêu là sự kiện. Fine-tuning đổi hành vi và văn phong, không cho bạn kiến thức đáng tin, trích nguồn được và dễ cập nhật.
 
 | | RAG | Fine-tuning |
 | --- | --- | --- |
-| Phù hợp nhất cho | Sự kiện, tài liệu, thông tin hay thay đổi | Văn phong, định dạng, hành vi chuyên biệt |
-| Cập nhật kiến thức | Thay hoặc thêm tài liệu | Huấn luyện lại mô hình |
-| Có thể chỉ ra nguồn | Có | Không tự nhiên |
+| Phù hợp nhất | Sự kiện, tài liệu, thông tin hay đổi | Văn phong, định dạng, hành vi chuyên biệt |
+| Cập nhật kiến thức | Thay hoặc thêm tài liệu | Huấn luyện lại |
+| Chỉ ra nguồn | Có | Không tự nhiên |
 | Công sức thiết lập | Vừa phải | Cao hơn |
-| Nguy cơ trả lời lỗi thời | Thấp nếu chỉ mục được làm mới | Cao hơn |
 
-Với bài toán "trả lời câu hỏi dựa trên tài liệu của chúng tôi", RAG thường là lựa chọn đầu tiên đúng đắn.
+**Hỏi: RAG có chấm dứt chuyện AI bịa không?**
+Không. Nó giảm bằng cách neo câu trả lời vào văn bản được cung cấp, nhưng mô hình vẫn có thể hiểu sai một đoạn, ghép nhầm hai đoạn hoặc nói vượt quá những gì văn bản có. Xem thêm bài về [hiện tượng bịa thông tin](@guide:hallucination).
 
-## RAG hỏng ở đâu
+**Hỏi: Có trích nguồn thì tin được chưa?**
+Chỉ khi bạn kiểm tra đoạn được trích có thật sự ủng hộ nhận định. Trích dẫn chứng minh thứ gì đã được lấy ra, không chứng minh mô hình đọc đúng. Hãy lấy mẫu vài trích dẫn và đối chiếu bằng tay.
 
-RAG không tự động cho kết quả chính xác. Hầu hết lỗi đến từ vài nguyên nhân:
-
-- **Chunk kém.** Nếu một chunk cắt đôi bảng biểu hoặc mất tiêu đề, mô hình sẽ thấy văn bản khó hiểu.
-- **Truy xuất sai.** Đoạn đúng có tồn tại nhưng không nằm trong kết quả hàng đầu. Cách khắc phục gồm chia chunk tốt hơn, dùng tìm kiếm lai và xếp hạng lại (re-ranking) kết quả bằng một mô hình khác.
-- **Ngữ cảnh quá nhiều hoặc quá ít.** Lấy mười chunk liên quan lỏng lẻo có thể làm mô hình xao nhãng. Chỉ lấy một chunk lại có thể bỏ sót câu trả lời.
-- **Mô hình bỏ qua nguồn.** Hãy nói rõ: chỉ trả lời dựa trên các đoạn được cung cấp, và nói "tôi không biết" nếu không có câu trả lời trong đó.
-- **Tài liệu lỗi thời hoặc mâu thuẫn.** Phiên bản cũ của một quy định còn nằm trong chỉ mục sẽ dẫn đến câu trả lời cũ. Hãy giữ chỉ mục cập nhật và gắn nhãn phiên bản.
-- **Lộ dữ liệu nhạy cảm.** (OWASP có mục riêng về [điểm yếu của vector và embedding](https://genai.owasp.org/llm-top-10/).) Nếu câu hỏi của mọi người dùng đều tìm trong cùng một chỉ mục, hãy bảo đảm quy tắc phân quyền được tôn trọng để ai cũng chỉ lấy được những gì họ được phép xem.
-
-## Một chỉ dẫn đơn giản cho bước sinh câu trả lời
+**Hỏi: Chỉ dẫn cho bước sinh câu trả lời nên viết thế nào?**
+Thẳng thừng:
 
 ```
 Hãy trả lời câu hỏi chỉ dựa trên các đoạn bên dưới.
@@ -92,68 +67,96 @@ Các đoạn:
 Câu hỏi: ...
 ```
 
-Chỉ một prompt như vậy đã ngăn được nhiều trường hợp "bịa" thông tin (hallucination) và giúp việc kiểm tra câu trả lời dễ hơn.
+**Hỏi: Dữ liệu có riêng tư không?**
+Còn tùy tài liệu và embedding của bạn được lưu ở đâu, dịch vụ nào xử lý chúng. Hãy đọc chính sách dữ liệu của từng nhà cung cấp và giữ nguyên kiểm soát truy cập. Xem thêm [checklist quyền riêng tư khi dùng AI](@guide:ai-privacy-checklist).
 
-## Xây RAG đầu tiên từng bước
+## Quyết định: dán, RAG hay fine-tuning
 
-1. **Chọn một trường hợp nhỏ nhưng có thật**: ví dụ bộ FAQ 30 trang hoặc một thư mục sách hướng dẫn sản phẩm.
-2. **Viết 20 câu hỏi kiểm thử** kèm đáp án đúng và trang chứa đáp án. Đây là bộ đánh giá của bạn.
-3. **Bắt đầu với thiết lập đơn giản**: chia theo tiêu đề, embed bằng một mô hình embedding trên đám mây, lưu trong kho vector gọn nhẹ hoặc thậm chí một tệp cục bộ cho bản thử nghiệm.
-4. **Lấy 3 đến 5 chunk hàng đầu** và dùng chỉ dẫn ở trên.
-5. **Chạy 20 câu hỏi** và đánh dấu từng câu là đúng, đúng một phần hoặc sai. Ghi lại lỗi nằm ở truy xuất hay ở sinh câu trả lời.
-6. **Cải thiện từng thứ một**: kích thước chunk, tìm kiếm lai, xếp hạng lại, cách viết prompt.
-7. **Hiển thị nguồn cho người dùng** và thêm cách để họ báo câu trả lời sai.
+**Hỏi: Khi nào nên bỏ qua RAG?**
+Khi tài liệu vừa thoải mái trong prompt (có thể kèm [prompt caching](@guide:caching) để việc đọc lặp lại đỡ tốn), khi nhiệm vụ là suy luận hay viết chứ không phải tra sự kiện, hoặc khi lượng kiến thức nhỏ và ổn định đến mức đưa thẳng vào chỉ dẫn được.
 
-Hiện có nhiều framework và dịch vụ quản lý tự động hóa phần lớn các bước này, và một số sản phẩm AI đã tích hợp sẵn tính năng "trò chuyện với tệp của bạn". Đó là cách tốt để hiểu khái niệm trước khi viết mã.
+**Hỏi: Chọn giữa ba hướng thế nào?**
 
-## Khi nào bạn không cần RAG
+| Tình huống của bạn | Thử trước | Đánh đổi |
+| --- | --- | --- |
+| Vài chục trang, ít đổi | Dán hết, bật caching | Đơn giản, nhưng chi phí tăng theo từng câu hỏi |
+| Hàng trăm trang, đổi hằng tuần | RAG với tìm kiếm lai | Bạn tự lo chia chunk, lập chỉ mục và đánh giá |
+| Cần văn phong riêng, không cần thêm sự kiện | Prompt tốt hơn, sau đó fine-tuning | Fine-tuning không thêm được kiến thức đáng tin để trích nguồn |
 
-- Tài liệu của bạn vừa thoải mái trong prompt, có thể kết hợp [prompt caching](@guide:caching) để việc đọc lặp lại không tốn kém.
-- Nhiệm vụ cần suy luận hoặc viết lách, không phải tra cứu sự kiện.
-- Lượng kiến thức nhỏ và ổn định đến mức có thể đưa thẳng vào phần chỉ dẫn.
+Muốn so sánh kỹ hơn, xem [chọn hướng tiếp cận](@guide:choose-approach).
 
-## RAG và agent
+**Hỏi: RAG liên quan gì đến agent?**
+Một [AI agent](@guide:agents) có thể dùng truy xuất như một công cụ: tự quyết khi nào cần tìm, tìm gì, và tìm lại nếu kết quả đầu yếu. Nhiều hệ thống hiện đại pha trộn cả hai.
 
-Một [AI agent](@guide:agents) có thể dùng truy xuất như một công cụ, tự quyết định khi nào cần tìm, tìm gì, và có tìm lại không nếu kết quả đầu yếu. Nhiều hệ thống hiện đại là sự pha trộn của cả hai ý tưởng.
+## RAG hỏng ở đâu
 
-## Đi sâu hơn
+**Hỏi: Vì sao hệ thống RAG hay trả lời tệ?**
+Chủ yếu vì năm lý do, nên kiểm tra theo thứ tự này:
 
-Bài này là bản đồ khái niệm. Muốn gõ lệnh và chạy thử, xem [RAG thực hành từng bước](@guide:rag-hands-on-tutorial); muốn so với prompt hay fine-tuning, xem [chọn hướng tiếp cận](@guide:choose-approach).
+- Chunk kém: chunk cắt đôi bảng biểu hoặc mất tiêu đề.
+- Truy xuất sai: đoạn đúng có tồn tại nhưng không nằm trong kết quả đầu. Chia chunk tốt hơn, tìm kiếm lai và xếp hạng lại (re-ranking) giúp được.
+- Lượng ngữ cảnh không vừa: mười chunk liên quan lỏng lẻo làm mô hình xao nhãng, một chunk thì có thể thiếu đáp án.
+- Mô hình phớt lờ nguồn: hãy nói rõ chỉ được trả lời từ các đoạn đã cho.
+- Tài liệu cũ hoặc mâu thuẫn: bản quy định cũ còn trong chỉ mục sẽ cho câu trả lời cũ.
 
-**Quy tắc quyết định: có cần RAG không?**
+**Hỏi: Còn phân quyền thì sao?**
+Lọc theo quyền của người hỏi trước khi truy xuất, không phải sau khi sinh câu trả lời. Nếu không, người dùng có thể nhận về đoạn văn họ không được phép xem.
 
-| Điều kiện | Nên chọn |
-| --- | --- |
-| Tài liệu vừa trong ngữ cảnh, ít đổi | Dán thẳng vào prompt, thêm [prompt caching](@guide:caching) |
-| Tài liệu lớn, đổi thường xuyên, cần trích nguồn | RAG |
-| Cần đổi văn phong, định dạng | Fine-tuning hoặc prompt tốt hơn |
-| Cần tổng hợp toàn bộ tài liệu (ví dụ "tóm tắt cả kho") | Đưa cả tài liệu vào, RAG lấy vài đoạn sẽ bỏ sót |
+## Đi sâu: biến chất lượng truy xuất thành con số
 
-Anthropic từng nêu mốc: nếu kho kiến thức dưới khoảng 200.000 token (tầm 500 trang), có thể đưa nguyên vào prompt; xem [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval). Đây là mốc của một nhà cung cấp tại thời điểm viết, hãy kiểm tra giới hạn ngữ cảnh mô hình bạn dùng.
+**Hỏi: Làm sao biết truy xuất của tôi tốt hay không?**
+Hãy đo trước khi đụng đến prompt. Đoạn mã dưới giả định bạn đã chạy `pip install sentence-transformers numpy`; tên mô hình chỉ là một lựa chọn nhỏ gọn thường gặp, hãy xem [tài liệu Sentence Transformers](https://www.sbert.net/) để biết lựa chọn hiện hành.
 
-**Chẩn đoán khi câu trả lời sai: lỗi ở truy xuất hay sinh?** Với mỗi câu hỏi trong bộ 20 câu kiểm thử, in ra các chunk được lấy.
-- Đoạn chứa đáp án không có trong top-k: lỗi truy xuất. Thử đổi cách chia chunk, thêm tìm kiếm từ khóa (lai), xếp hạng lại.
-- Đoạn có mặt nhưng câu trả lời vẫn sai: lỗi sinh. Siết chỉ dẫn, giảm số chunk, đặt đoạn quan trọng nhất ở đầu.
-- Chunk đọc không hiểu khi tách riêng: thêm một câu ngữ cảnh vào đầu mỗi chunk. Anthropic báo cáo kỹ thuật này (kèm BM25 và xếp hạng lại) giảm tỷ lệ truy xuất hỏng đáng kể trên bộ dữ liệu của họ; con số phụ thuộc dữ liệu, nên hãy tự đo.
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
 
-**Khi lời khuyên này không áp dụng.** Nếu bạn dùng sản phẩm "chat với tệp" dựng sẵn, bạn không điều chỉnh được chunk hay top-k; hãy chỉ kiểm tra câu trả lời và trích dẫn. Với dữ liệu rất nhạy cảm, vấn đề đầu tiên là nơi lưu và quyền truy cập, không phải chất lượng truy xuất.
+chunks = ["...nội dung chunk 0...", "...nội dung chunk 1..."]   # chunk của bạn
+tests = [("Làm sao đặt lại mật khẩu?", 0)]   # (câu hỏi, chỉ số chunk đúng)
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+emb = model.encode(chunks, normalize_embeddings=True)  # vector đơn vị: tích vô hướng = cosine
+
+hits = 0
+for cau_hoi, dung in tests:
+    q = model.encode([cau_hoi], normalize_embeddings=True)[0]
+    top3 = np.argsort(-(emb @ q))[:3]
+    hits += dung in top3
+print(f"hit rate@3: {hits}/{len(tests)}")
+```
+
+Chạy với 20 câu hỏi do chính bạn viết. Nếu chunk đúng không lọt top 3, hãy sửa truy xuất trước. Con số in ra là của bạn, không phải điểm chuẩn chung.
+
+**Hỏi: Chuyên gia lo ngại những kiểu hỏng nào?**
+
+- **Chunk mồ côi.** Một chunk ghi "doanh thu tăng 3%" không nói công ty nào. Bài [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) của Anthropic thêm vài câu giải thích vào đầu mỗi chunk; trên các bộ dữ liệu của họ, tỷ lệ truy xuất top-20 thất bại giảm từ 5,7% xuống 2,9% khi kết hợp tìm kiếm từ khóa (kết quả của bạn sẽ khác).
+- **Thiên lệch vị trí.** Mô hình dùng thông tin ở giữa đầu vào dài kém tin cậy hơn ở đầu và cuối ([Liu và cộng sự](https://arxiv.org/abs/2307.03172)). Hãy đặt chunk tốt nhất lên trước và giữ số chunk nhỏ.
+- **Tài liệu bị gài mã.** Một trang được truy xuất có thể chứa chỉ dẫn nhắm vào mô hình. Hãy coi văn bản truy xuất là dữ liệu, theo [hướng dẫn chống prompt injection của OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): quyền tối thiểu, gắn nhãn nội dung không đáng tin, người duyệt các hành động rủi ro.
+
+**Hỏi: Khi nào những lời khuyên này KHÔNG áp dụng?**
+Nếu cả kho tài liệu vừa trong một prompt, bỏ qua đường ống. Nếu câu hỏi cần suy luận xuyên nhiều tài liệu cùng lúc (ví dụ "tóm tắt mọi hợp đồng"), truy xuất top-k đơn thuần không phù hợp; hãy cân nhắc tìm kiếm kiểu agent hoặc tóm tắt trước. Nếu bạn dùng sản phẩm "chat với tệp" dựng sẵn, bạn không chỉnh được chunk hay top-k, chỉ kiểm tra được câu trả lời và trích dẫn. Muốn gõ lệnh làm thử, xem [RAG thực hành từng bước](@guide:rag-hands-on-tutorial).
+
+## Bản dựng đầu tiên, gói trong vài dòng
+
+Chọn một trường hợp nhỏ có thật, như bộ FAQ 30 trang. Viết 20 câu hỏi kiểm thử kèm đáp án và trang chứa đáp án. Chia theo tiêu đề, embed, lưu vào một chỉ mục gọn nhẹ, lấy 3 đến 5 chunk hàng đầu và dùng chỉ dẫn ở trên. Đánh dấu từng câu là đúng, đúng một phần hoặc sai, kèm ghi chú lỗi nằm ở truy xuất hay ở sinh. Mỗi lần chỉ đổi một thứ (kích thước chunk, tìm kiếm lai, xếp hạng lại, cách viết prompt), và hiển thị nguồn cho người dùng cùng nút báo câu trả lời sai.
+
+Hãy dùng checklist khởi đầu miễn phí bên dưới (@res:rag) khi lên kế hoạch cho dự án đầu tiên.
 
 ## Những điểm cần nhớ
 
-- RAG truy xuất văn bản liên quan trước, rồi yêu cầu mô hình trả lời dựa trên đó.
-- Quy trình: chia chunk, embed, lưu trữ, truy xuất, sinh câu trả lời kèm trích dẫn.
-- Tốt hơn fine-tuning cho thông tin hay thay đổi, và có thể chỉ ra nguồn.
-- Chất lượng phụ thuộc chủ yếu vào cách chia chunk, truy xuất và chỉ dẫn rõ ràng.
-- Hãy kiểm thử bằng một bộ câu hỏi cố định trước khi tin tưởng.
-
-Hãy dùng checklist khởi đầu miễn phí bên dưới khi lên kế hoạch cho dự án đầu tiên.
+- RAG lấy đoạn văn liên quan trước, rồi yêu cầu mô hình trả lời dựa trên đó.
+- Nếu tài liệu vừa trong prompt thì đừng dựng RAG.
+- Hơn fine-tuning ở thông tin hay đổi, và chỉ ra được nguồn.
+- Chất lượng phụ thuộc chủ yếu vào chia chunk, truy xuất và chỉ dẫn thẳng thắn.
+- Hãy kiểm thử bằng bộ câu hỏi cố định trước khi tin.
 
 **Nguồn (đã kiểm tra 2026-12-02)**
 
-- [Lewis và cộng sự: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
+- [Lewis và cộng sự: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu và cộng sự: Lost in the Middle](https://arxiv.org/abs/2307.03172)
 - [Anthropic: Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+- [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Tài liệu Sentence Transformers](https://www.sbert.net/)
 
 ## Câu hỏi thường gặp
 

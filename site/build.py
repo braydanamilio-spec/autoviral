@@ -976,12 +976,47 @@ def tag_url(lang, en_tag):
     return "%s/tags/%s/" % (PREFIX[lang], slugify(en_tag))
 
 
+RES_KIND = {"tokens": "sheet", "context": "meter", "caching": "calc", "prompts": "template", "rag": "flow", "agents": "tree", "claude-code": "terminal", "free-workflow": "planner",
+            "hallucination": "checklist", "safety": "traffic", "choose-approach": "matrix", "automation": "steps"}
+
+
 def paper_html(r, n=4):
-    lines = [re.sub(r"^\s*[-*]\s+(\[ \]\s+)?", "", x) for x in r["body"].split("\n") if re.match(r"^\s*[-*]\s+\[ \]", x)][:n]
-    if len(lines) < n:
-        lines += [re.sub(r"^\s*[-*]\s+", "", x) for x in r["body"].split("\n") if re.match(r"^\s*[-*]\s+(?!\[)", x)][: n - len(lines)]
+    kind = RES_KIND.get(r.get("id"), "checklist")
+    body = r["body"].split("\n")
+    pool = [plain(re.sub(r"^\s*([-*]|\d+\.)\s+(\[ \]\s+)?", "", x)) for x in body if re.match(r"^\s*([-*]|\d+\.)\s+", x)]
+    pool = [x for x in pool if x]
     title = re.sub(r"\s*\((printable|in được)\)\s*$", "", r["title"])
-    return '<div class="paper" aria-hidden="true"><b>%s</b>%s</div>' % (esc(title), "".join("<i>%s</i>" % esc(plain(x)[:60]) for x in lines))
+    t = "<b>%s</b>" % esc(title)
+    L = lambda k, m=54: [esc(x[:m]) for x in pool[:k]] + [""] * max(0, k - len(pool))
+    if kind == "sheet":
+        rows = []
+        for x in pool[:n]:
+            kv = re.split(r"\s*[:=–—-]\s+", x, 1)
+            rows.append("<i class=\"kv\"><span>%s</span><em>%s</em></i>" % (esc(kv[0][:22]), esc((kv[1] if len(kv) > 1 else "")[:22])))
+        inner = "".join(rows)
+    elif kind == "meter":
+        inner = "".join("<i class=\"bar\"><span>%s</span><u style=\"width:%d%%\"></u></i>" % (esc(x[:28]), w) for x, w in zip(pool[:n], (86, 62, 44, 28)))
+    elif kind == "calc":
+        inner = "".join("<i class=\"mono\">%s</i>" % esc(x[:40]) for x in pool[:n])
+    elif kind == "template":
+        inner = "".join("<i class=\"code\">{{ %s }}</i>" % esc(x[:30]) for x in pool[:n])
+    elif kind == "flow":
+        inner = '<div class="flowv">%s</div>' % "<s>→</s>".join("<span>%s</span>" % esc(x[:16]) for x in pool[:3])
+    elif kind == "tree":
+        inner = "".join("<i class=\"tr\" style=\"padding-inline-start:%dpx\">%s</i>" % (k * 10, esc(x[:40])) for k, x in enumerate(pool[:n]))
+    elif kind == "terminal":
+        inner = "".join("<i class=\"term\">$ %s</i>" % esc(x[:40]) for x in pool[:n])
+    elif kind == "planner":
+        inner = '<div class="grid5">%s</div>' % "".join("<span>%s</span>" % esc(x[:14]) for x in pool[:6])
+    elif kind == "traffic":
+        inner = "".join("<i class=\"tl tl%d\">%s</i>" % (k % 3, esc(x[:44])) for k, x in enumerate(pool[:n]))
+    elif kind == "matrix":
+        inner = '<div class="mx">%s</div>' % "".join("<span>%s</span>" % esc(x[:20]) for x in pool[:4])
+    elif kind == "steps":
+        inner = "".join("<i class=\"st\"><em>%d</em>%s</i>" % (k + 1, esc(x[:40])) for k, x in enumerate(pool[:n]))
+    else:
+        inner = "".join("<i>%s</i>" % x for x in L(n, 60) if x)
+    return '<div class="paper k-%s" aria-hidden="true">%s%s</div>' % (kind, t, inner)
 
 
 def res_card(r, lang, feat=False, h="h3"):

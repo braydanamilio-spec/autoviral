@@ -1,6 +1,6 @@
 ---
 id: chatgpt-vs-claude-coding
-title: ChatGPT vs Claude for Coding: One Bug, Two Assistants
+title: ChatGPT vs Claude for Coding: Run the Test Yourself
 description: ChatGPT vs Claude for coding compared on one real bug: debugging, explaining, refactoring and coding agents, plus how to test them yourself.
 date: 2026-12-06
 publish_at: 2026-12-06T14:00
@@ -15,125 +15,33 @@ sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI C
 related: compare, claude-code, agents, prompt-engineering-guide
 level: Intermediate
 value: A repeatable branch-per-assistant runbook with a pre-written acceptance test and scoring sheet instead of a vibes-based verdict.
+format: experiment
+opening: myth
 verified: 2026-12-02
 ---
 
-Dev has a small web app where the "Save" button sometimes writes the same record twice. It only happens on slow connections, which makes it annoying to reproduce. He pastes the same description, the same function and the same error log into two assistants. One immediately proposes a fix and a short explanation. The other first asks which code path handles the retry, then suggests a smaller change and a test. Neither is perfect, but each is useful in a different way.
+Myth: one of these assistants is simply "better at coding", and you can read the answer off a leaderboard or a forum thread. In practice, **ChatGPT vs Claude for coding** depends on your language, your codebase, your prompt and whichever model versions are live this month, and all of those change often. So this article does not announce a winner. It is an experiment you run yourself, on your own bug, with a result you can trust because you ran the code.
 
-That is the honest shape of **ChatGPT vs Claude for coding**. This guide does not announce a winner, because model versions, plans and tools change quickly and results depend on your language, your codebase and your prompt. Instead it shows what to compare, how to run a fair test on your own code and how to keep control of what an assistant changes.
+We have designed this test but have not run it against specific model versions, so we report no results here. Any result you get applies to your code and the versions you used.
 
-## Start with what you want the assistant to do
+## Hypothesis and what you are testing
 
-"Coding" covers several jobs, and assistants can differ on each:
+Write your hypothesis before you start, so you cannot bend it afterwards. For example: "For fixing one flaky bug in my codebase, assistant A produces a smaller diff that passes my test than assistant B." "Coding" is several jobs, so pick one per run:
 
-- **Explaining code** you did not write.
-- **Debugging** a failing function or an error message.
-- **Writing new code** from a description.
-- **Refactoring** and cleaning up.
-- **Writing tests** and documentation.
-- **Working inside a project** by reading files, running commands and making changes, which is what coding agents do.
+- explaining code you did not write
+- debugging a failing function or error message
+- writing new code, or tests and documentation
+- refactoring, or working across files as an agent
 
-Pick the job first, then compare. A tool that is great at explaining a stack trace may feel different when it edits twenty files.
+Both vendors offer two modes. Chat sees only what you paste. A coding agent reads your project, runs commands and edits files, which is more powerful and riskier. Anthropic's [Claude Code overview](https://code.claude.com/docs/en/overview) describes an agentic coding assistant that runs in your terminal, with a desktop app, IDE extensions and the web as other access points. OpenAI's [Codex documentation](https://learn.chatgpt.com/docs) lists a command-line tool, an IDE extension, ChatGPT on the web and desktop and mobile apps. Both change fast; read those pages for what exists today. If agents are new to you, our explainer on [AI agents](@guide:agents) and the [Claude Code guide](@guide:claude-code) are good first reads.
 
-## Chat window versus coding agent
+## Setup
 
-Both vendors offer two broad ways to work.
+Pick a real bug you are allowed to share, ideally one that is annoying to reproduce, such as a Save button that sometimes writes the same record twice on slow connections. Then fix the three things that usually ruin comparisons: the prompt, the files and the judge.
 
-| Mode | How it works | Good for | Risk |
-| --- | --- | --- | --- |
-| Chat | You paste code and questions, it replies | Explanations, small snippets, design talks | It only sees what you paste |
-| Coding agent | It reads your project and can run commands and edit files | Multi-file changes, running tests, fixing builds | It can change a lot quickly |
-
-On the Anthropic side, [Claude Code](@guide:claude-code) is described in its documentation as an agentic coding assistant that runs in your terminal, with access points that include a desktop app, IDE extensions and the web. OpenAI's documentation lists Codex surfaces including a command-line tool, an IDE extension, ChatGPT on the web, and the ChatGPT desktop and mobile apps. Both families change often, so read the official pages linked below for what is available today: [Claude Code overview](https://code.claude.com/docs/en/overview) and [OpenAI Codex docs](https://learn.chatgpt.com/docs).
-
-If agents are new to you, our explainer on [AI agents](@guide:agents) covers what they can and cannot do safely.
-
-## The bug test: how to compare fairly
-
-You cannot judge an assistant on a single lucky answer. Use a small, repeatable test.
-
-1. **Choose three real tasks.** For example, one bug, one refactor and one request to write tests. Use code you are allowed to share.
-2. **Write one shared prompt per task.** Include the goal, the relevant code, the error output and the constraints, such as language version and style rules.
-3. **Use the same context for both.** If one gets the full file and the other a snippet, the test is unfair.
-4. **Run what each produces.** Execute the code and the tests. Do not judge by how convincing the explanation sounds.
-5. **Score on a few things.** Did it fix the root cause or only the symptom? Was the change small and readable? Did it explain its reasoning? Did it invent a function or library that does not exist?
-6. **Repeat on a second day.** Answers vary between runs, and plan limits may affect how much you can try.
-
-Our [prompt engineering guide](@guide:prompt-engineering-guide) will help you write the shared prompts well.
-
-## Where each tends to help, and where each can stumble
-
-It is risky to generalise, since models are updated often and individual results vary. These are patterns to look for in your own test, not rankings.
-
-### Understanding and explaining
-
-Both are generally good at explaining code in plain language and walking through logic. Differences show up in tone, length and how much they ask you before answering. Check which style you prefer, and whether the explanation matches what the code really does.
-
-### Debugging
-
-Good debugging answers identify a likely cause, suggest a minimal change and say how to confirm it. Watch for fixes that silence an error without solving it, or that change unrelated code. Ask both assistants: "What evidence would prove this is the cause?"
-
-### Writing new code
-
-Compare the first draft and how it handles edge cases, errors and naming. A common failure for any assistant is using an outdated library API or inventing one. Run it and check the official documentation.
-
-### Large changes and refactoring
-
-Here agent tools matter more than the chat model alone. Evaluate whether the tool shows a clear diff, lets you approve edits and runs tests. Small, reviewable steps beat one huge change.
-
-### Context limits
-
-Long files and big projects strain every assistant, because a model can only consider a limited amount of text at once. Our guide on the [context window](@guide:context) explains the idea. Giving only the relevant files usually works better than dumping the whole repository.
-
-## Cost, limits and privacy
-
-Do not choose on free-plan impressions alone. Both vendors' pricing pages show free and paid plans with usage limits that depend on the plan, the model and how you use them. See the current [ChatGPT pricing](https://chatgpt.com/pricing) and [Claude pricing](https://claude.com/pricing) pages, and compare how often you would actually hit the caps in a working day.
-
-On privacy:
-
-- Never paste API keys, passwords or customer data into a prompt.
-- Check your employer's rules and each vendor's data policy before using proprietary code.
-- Keep secrets in environment variables, and do not let an agent read files that contain them.
-
-Our guide to [using AI safely](@guide:safety) covers these basics, and our comparison of [ChatGPT, Claude and Gemini](@guide:compare) takes a wider look at the assistants.
-
-## Safe habits for any coding assistant
-
-- **Use version control.** Commit before an agent edits, so you can undo.
-- **Review every diff.** Read the change, not just the summary.
-- **Run tests and linters** yourself.
-- **Ask for small steps** and keep commits focused.
-- **Be careful with commands.** Read any command before approving it, especially deletes and installs.
-- **Learn from the output.** Ask why a change works, so you can maintain it later.
-
-## How to decide
-
-Choose by fit, not by hype:
-
-1. If you mostly want quick answers and explanations, test the chat experience of both on your own questions.
-2. If you want an agent working in your repository, compare their terminal, IDE and review workflows on a throwaway branch.
-3. If cost matters, compare the plan limits against a realistic week of use.
-4. If your team already uses one ecosystem, factor in integrations and policy.
-
-Many developers use more than one assistant, using a second opinion for hard bugs. Nothing stops you from doing the same.
-
-## Go deeper: a fair test you can rerun
-
-Comparisons go wrong when each assistant gets a different prompt, different files or a different judge. Fix all three.
-
-### Runbook (about 30 minutes)
-
-```bash
-# one branch per assistant, same starting commit
-git switch main && git switch -c ai-test/assistant-a
-# ...let assistant A work, then commit and note the result...
-git switch main && git switch -c ai-test/assistant-b
-# ...same prompt, same files, then commit...
-git diff main..ai-test/assistant-a --stat   # size of the change
-git diff main..ai-test/assistant-b --stat
-```
-
-Write the acceptance test before either assistant sees the bug, so neither can bend the test to its fix. For Dev's double-save bug it could be:
+1. One shared prompt: goal, relevant code, error output, constraints such as language version and style rules. Our [prompt engineering guide](@guide:prompt-engineering-guide) helps with wording.
+2. The same context for both. If one gets the full file and the other a snippet, the test is unfair.
+3. A pre-written acceptance test, created before either assistant sees the bug, so neither can bend the test to fit its fix.
 
 ```python
 # test_save_idempotent.py - the fix must pass this (adapt the names to your app)
@@ -145,32 +53,56 @@ def test_retry_does_not_duplicate(client):          # "client" = your test clien
     assert len(client.get("/records").json()) == 1  # still one record
 ```
 
-### Scoring sheet
+Run each assistant on its own branch from the same commit, about 30 minutes in total:
 
-| Criterion | Weight | Notes |
-| --- | --- | --- |
-| Acceptance test passes | Must | Fail means stop here |
-| Root cause, not symptom | High | Does the explanation match the code? |
-| Diff size and readability | Medium | Smaller is easier to review |
-| Invented APIs or flags | High | Zero tolerance |
-| Questions asked before acting | Low | Useful or just noise? |
+```bash
+git switch main && git switch -c ai-test/assistant-a
+# ...let assistant A work, then commit and note the result...
+git switch main && git switch -c ai-test/assistant-b
+# ...same prompt, same files, then commit...
+git diff main..ai-test/assistant-a --stat   # size of the change
+git diff main..ai-test/assistant-b --stat
+```
 
-### Decision framework
+## Steps
 
-- **Chat** when you want an explanation or a second opinion on a snippet.
-- **Agent** when the task spans files and can be verified by a test; both [Claude Code](https://code.claude.com/docs/en/overview) and OpenAI's Codex ([docs](https://learn.chatgpt.com/docs)) work in your repo, so run them on a throwaway branch.
-- **Both** for hard bugs: let one propose, the other review the diff.
+1. Commit your starting point. Never let an agent edit uncommitted work.
+2. Give assistant A the shared prompt. Do not coach it beyond the prompt.
+3. Run the acceptance test and your normal test suite. Do not judge by how convincing the explanation sounds.
+4. Commit the result on its branch, and record the score sheet below.
+5. Repeat on assistant B from the same commit.
+6. Ask both: "What evidence would prove this is the cause?" and note whether the answer matches the code.
+7. Repeat the whole thing on a second day. Answers vary between runs, and plan limits may change how much you can try.
 
-### Failure modes
+## How to read the results
 
-- **Test rewritten to pass.** Agents can edit tests. Protect the acceptance test (review the diff of test files separately).
+Fill in one row per assistant per run. The acceptance test is a gate: if it fails, stop scoring that run.
+
+| Criterion | Weight | Assistant A | Assistant B |
+| --- | --- | --- | --- |
+| Acceptance test passes | Must | | |
+| Root cause, not symptom | High | | |
+| Diff size and readability | Medium | | |
+| Invented APIs or flags | High (zero tolerance) | | |
+| Questions asked before acting | Low | | |
+| Cost or limit hit during the run | Note | | |
+
+Reading it honestly: one lucky run proves nothing. If A wins two of three tasks on two different days, that is a signal for your code, not a ranking of the models. If results flip between days, treat them as roughly equal and decide on workflow, integrations and plan limits. Cost matters too: compare the current [ChatGPT pricing](https://chatgpt.com/pricing) and [Claude pricing](https://claude.com/pricing) pages against how often you would hit the caps in a real working day, rather than judging on free-plan impressions.
+
+## Pitfalls that invalidate the experiment
+
+- **Test rewritten to pass.** Agents can edit tests. Review the diff of test files separately and protect the acceptance test.
 - **Overbroad refactor** hiding the real fix in a 400-line diff.
-- **Leaked secrets** when an agent reads `.env`. Exclude it and use throwaway keys.
-- **One-run conclusions.** Rerun on a different day; results vary and plan limits differ.
+- **Leaked secrets** when an agent reads `.env`. Exclude it and use throwaway keys. Never paste API keys, passwords or customer data into a prompt, and check your employer's rules before sharing proprietary code. See [using AI safely](@guide:safety).
+- **Context overload.** A model only considers a limited amount of text at once; the [context window guide](@guide:context) explains why giving only the relevant files usually works better than dumping the repository.
+- **One-run conclusions.** Rerun on a different day.
+- **Outdated library APIs.** Run the code and check the official documentation.
 
-This is a test design; we have not run it against specific model versions, and any result you get applies to your code and the versions you used.
+## Go deeper: what to do with a result
 
-**When this advice does NOT apply.** For a tiny script or a one-line fix, the process costs more than the bug. And if your team has mandated a tool, your real question is how to use it well, not which wins.
+If the test shows a clear difference, use this decision frame. Chat suits explanations and a second opinion on a snippet. An agent suits tasks that span files and can be verified by a test, so run it on a throwaway branch. For hard bugs, let one assistant propose and the other review the diff; many developers do exactly that. Our wider comparison of [ChatGPT, Claude and Gemini](@guide:compare) puts the assistants side by side.
+
+**When this advice does NOT apply.** For a tiny script or a one-line fix, the process costs more than the bug. And if your team has mandated a tool, your real question is how to use it well, not which one wins.
 
 Want to try the agent route safely? Use the [Claude Code checklist](@res:claude-code) to set up a throwaway project, approve changes step by step and review every diff before you keep it.
 

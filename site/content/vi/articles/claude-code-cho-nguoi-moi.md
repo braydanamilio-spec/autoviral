@@ -1,177 +1,140 @@
 ---
 id: claude-code
-title: Claude Code cho người mới: hướng dẫn buổi đầu tiên
-description: Claude Code là gì, cách cài đặt và bắt đầu, các lệnh và thói quen quan trọng nhất, cùng cách giữ an toàn khi nó chỉnh sửa tệp của bạn.
+title: Claude Code: dự án nhỏ cho buổi làm việc đầu tiên
+description: Dự án nhỏ khoảng 45 phút đưa bạn từ cài đặt đến một thay đổi đã kiểm thử và tự xem lại với Claude Code, kèm các cột mốc, phân quyền và phần xử lý khi lỗi.
 date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
 value: A copy-paste CLAUDE.md template, a deny-rule settings snippet for secrets, and a safe first-session runbook with failure modes.
 verified: 2026-12-02
+format: mini-project
+opening: generic-you-situation
 ---
 
-Claude Code là trợ lý lập trình của Anthropic chạy ngay trong terminal của bạn. Khác với cửa sổ chat nơi bạn phải sao chép mã qua lại, nó có thể **đọc dự án của bạn, sửa tệp, chạy lệnh và kiểm thử**, rồi giải thích những gì đã làm, đồng thời xin phép bạn trước các hành động quan trọng. Bài viết này gồm những gì bạn cần cho một buổi làm việc đầu tiên bình tĩnh và hiệu quả. Tính năng và lệnh luôn thay đổi, nên hãy coi tài liệu chính thức là nguồn đáng tin cậy nhất, còn bài này là tấm bản đồ.
+Bạn đang mở một cửa sổ terminal trước một thư mục mã nguồn mà bạn mới hiểu một nửa. Bạn nghe nói có trợ lý lập trình đọc được cả dự án, sửa tệp và chạy kiểm thử thay mình, và bạn muốn thử mà không đặt công sức của mình vào rủi ro. Dự án nhỏ này dành cho đúng khoảnh khắc đó. Trong khoảng 45 phút, bạn sẽ cài Claude Code, để nó giải thích một dự án, thêm một thay đổi nhỏ có kiểm thử và tự xem lại kết quả. Tính năng và lệnh luôn thay đổi, nên hãy coi tài liệu chính thức là nguồn đáng tin nhất, còn bài này là tấm bản đồ.
 
-## Claude Code là gì và không phải là gì
+**Bạn sẽ làm ra:** một thay đổi nhỏ đã kiểm thử trong một kho Git dùng thử, cùng một CLAUDE.md ngắn và hai quy tắc phân quyền.
 
-Claude Code là một [AI agent](@guide:agents) chuyên cho công việc phần mềm. Bạn mô tả mục tiêu bằng ngôn ngữ thường ngày, và nó tự quyết định mở tệp nào, sửa gì và chạy lệnh nào, lặp lại cho đến khi cho rằng việc đã xong.
+**Thời gian:** 30 đến 60 phút. **Bạn cần:** một terminal (macOS, Linux, hoặc Windows với cách thiết lập được hỗ trợ), Git và một tài khoản có bao gồm Claude Code. Theo [trang quickstart](https://code.claude.com/docs/en/quickstart), đó là gói đăng ký Claude (Pro, Max, Ultra, Team hoặc Enterprise), tài khoản Claude Console hoặc một nhà cung cấp đám mây được hỗ trợ. Gói và giới hạn có thể đổi, hãy xem trang hiện hành.
 
-Nó làm tốt những việc như:
+## Từng cột mốc một
 
-- giải thích một codebase xa lạ
-- sửa lỗi khi bạn mô tả triệu chứng
-- thêm một tính năng nhỏ hoặc viết kiểm thử
-- refactor lặp đi lặp lại trên nhiều tệp
-- soạn nháp thông điệp commit và tài liệu
+### Cột mốc 0: dựng chỗ thử an toàn (5 phút)
 
-Nó **không** đảm bảo mã luôn đúng. Hãy đối xử với kết quả của nó như sản phẩm của một đồng nghiệp junior làm rất nhanh: hữu ích, thường đúng, và luôn đáng để xem lại.
-
-## Trước khi bắt đầu
-
-Bạn sẽ cần:
-
-1. **Một máy tính có terminal** (macOS, Linux, hoặc Windows với cách thiết lập được hỗ trợ).
-2. **Một thư mục dự án**, tốt nhất được quản lý bằng Git, để mọi thay đổi đều dễ xem lại và hoàn tác.
-3. **Tài khoản Anthropic hoặc quyền truy cập tương thích** có bao gồm Claude Code. Các gói, giới hạn và tùy chọn được hỗ trợ có thể thay đổi, nên hãy xem tài liệu hiện hành để biết có những gì.
-
-Dùng Git là tấm lưới an toàn tốt nhất. Hãy commit trước khi bắt đầu, và bạn luôn có thể so sánh hoặc khôi phục.
-
-## Cài đặt và khởi động
-
-Cách cài đặt được ghi trên các trang Claude Code chính thức của Anthropic và đã thay đổi theo thời gian, với những lựa chọn như trình cài đặt gốc hoặc gói npm. Hãy làm theo [trang tổng quan chính thức](https://code.claude.com/docs/en/overview) thay vì chép lệnh từ một bài blog (tại ngày kiểm tra 2026-12-02, trang này liệt kê trình cài đặt gốc, Homebrew và WinGet). Sau khi cài xong, cách bắt đầu cơ bản là:
+Dùng một dự án nhỏ mà bạn không tiếc nếu hỏng: bản sao của một dự án phụ, hoặc thư mục mới với một hàm và một kiểm thử. Đặt nó dưới Git và commit, để mọi thay đổi đều dễ xem lại và hoàn tác.
 
 ```
+git status          # kỳ vọng: nothing to commit, working tree clean
+git switch -c claude-trial
+```
+
+**Kết quả mong đợi:** cây làm việc sạch trên một nhánh mới. Nếu `git status` báo có thay đổi, hãy commit hoặc stash trước.
+
+### Cột mốc 1: cài đặt và khởi động (10 phút)
+
+Tại ngày 2026-12-02, [quickstart](https://code.claude.com/docs/en/quickstart) khuyến nghị trình cài đặt gốc cho macOS, Linux và WSL (`curl -fsSL https://claude.ai/install.sh | bash`), cùng Homebrew, WinGet và các biến thể cho Windows. Lệnh thay đổi theo thời gian, hãy đối chiếu trang đó trước khi chép. Lưu ý `curl | bash` chạy một script từ xa, nếu quy định của bạn đòi hỏi thì hãy đọc script trước.
+
+```
+claude --version
 cd duong/dan/den/du-an-cua-ban
 claude
 ```
 
-Lần chạy đầu tiên sẽ hướng dẫn bạn đăng nhập. Sau đó bạn thấy một dấu nhắc để gõ yêu cầu bằng ngôn ngữ bình thường.
+**Kết quả mong đợi:** in ra số phiên bản; lần chạy đầu hướng dẫn bạn đăng nhập, rồi hiện dấu nhắc để gõ yêu cầu bằng ngôn ngữ bình thường.
 
-## Buổi làm việc đầu tiên, từng bước
+### Cột mốc 2: tham quan chỉ đọc (5 phút)
 
-### 1. Nhờ nó giải thích dự án
+Hãy hỏi: "Cho tôi tổng quan về dự án này: nó làm gì, được tổ chức ra sao và chạy như thế nào." Bạn đang kiểm tra xem nó có hiểu codebase không, đồng thời xem nó đọc tệp thế nào. Không có gì trên đĩa được thay đổi.
 
-Hãy bắt đầu với thao tác chỉ đọc. Thử: "Hãy cho tôi tổng quan về dự án này: nó làm gì, được tổ chức ra sao và chạy như thế nào." Việc này cho bạn thấy cách Claude Code đọc tệp và liệu nó có hiểu codebase của bạn không.
+**Kết quả mong đợi:** một bản tóm tắt dễ hiểu. Chạy `git status` để chắc cây vẫn sạch.
 
-### 2. Chạy `/init`
+### Cột mốc 3: tạo CLAUDE.md (5 phút)
 
-Lệnh `/init` phân tích dự án và tạo một tệp tên **CLAUDE.md**. Đây là bộ chỉ dẫn thường trực của dự án: cách build và kiểm thử, quy ước viết mã, các thư mục quan trọng, và những quy tắc như "không bao giờ sửa tệp được sinh tự động". Claude Code đọc tệp này ở đầu các phiên, nên nó hoạt động như ghi chú lâu dài. Hãy xem lại và chỉnh sửa. Ghi chú ngắn mà chính xác tốt hơn ghi chú dài: [tài liệu về bộ nhớ](https://code.claude.com/docs/en/memory) khuyên giữ mỗi tệp CLAUDE.md dưới khoảng 200 dòng vì tệp dài tốn ngữ cảnh và làm giảm mức tuân thủ.
+Chạy `/init`. Lệnh này phân tích dự án và viết một tệp **CLAUDE.md** gồm lệnh build, kiểm thử, quy ước và các thư mục quan trọng. Hãy mở ra và cắt phần sai hoặc mơ hồ. [Tài liệu về bộ nhớ](https://code.claude.com/docs/en/memory) của Anthropic nói tệp này được coi là ngữ cảnh chứ không phải cưỡng chế, và khuyên giữ mỗi tệp dưới khoảng 200 dòng. Dáng khởi đầu (phần trong ngoặc vuông là chỗ giữ chỗ):
 
-### 3. Thực hiện một thay đổi nhỏ
-
-Nhờ một việc ít rủi ro: "Thêm unit test cho hàm phân tích ngày tháng" hoặc "Đổi tên biến này trong toàn dự án." Hãy quan sát nó đề xuất gì.
-
-### 4. Xem kỹ các yêu cầu cấp quyền
-
-Claude Code hỏi trước khi sửa tệp hoặc chạy lệnh (trừ một số lệnh chỉ đọc có sẵn), trừ khi bạn đã cho phép sẵn; chi tiết trong [tài liệu phân quyền](https://code.claude.com/docs/en/permissions). Hãy đọc từng yêu cầu. Bạn có thể đồng ý một lần, đồng ý cho cả phiên, hoặc từ chối và giải thích điều bạn muốn. Hãy đặc biệt cẩn thận với các lệnh xóa, cài gói, thay đổi cài đặt hệ thống hoặc truy cập mạng.
-
-### 5. Tự kiểm tra kết quả
-
-Chạy kiểm thử. Đọc thay đổi bằng `git diff`. Nhờ Claude giải thích những gì bạn chưa hiểu. Nếu thay đổi sai, hãy nói cụ thể sai ở đâu.
-
-## Những lệnh nên học trước
-
-Lệnh được gõ với dấu gạch chéo ở đầu. Danh sách chính xác thay đổi giữa các phiên bản, nên hãy gõ `/help` để xem phiên bản của bạn có gì. Những lệnh sau thường hữu ích:
-
-| Lệnh | Dùng để làm gì |
-| --- | --- |
-| `/help` | Hiển thị các lệnh hiện có |
-| `/init` | Tạo CLAUDE.md khởi đầu cho dự án |
-| `/clear` | Xóa cuộc trò chuyện để bắt đầu việc mới từ đầu |
-| `/compact` | Tóm tắt cuộc trò chuyện để giải phóng dung lượng |
-| `/model` | Chọn mô hình sử dụng |
-
-Terminal của bạn cũng có thể cho phép chuyển sang **chế độ lập kế hoạch** (plan mode), trong đó Claude đề xuất kế hoạch và chờ bạn duyệt trước khi thay đổi bất cứ thứ gì. Chế độ này rất tốt cho các việc lớn. Hãy xem tài liệu để biết phím tắt và cách hoạt động hiện hành.
-
-## Những prompt hiệu quả
-
-Mọi điều trong [hướng dẫn viết prompt](@guide:prompts) đều áp dụng được. Với mã, hãy thêm:
-
-- **Mục tiêu và triệu chứng**: "Đăng nhập báo lỗi 500 khi email có dấu cộng."
-- **Cách xác minh**: "Chạy các kiểm thử trong `tests/auth` sau khi sửa."
-- **Ranh giới**: "Không đổi API công khai" hoặc "Chỉ động vào các tệp trong `src/billing`."
-- **Tệp tham chiếu**: nêu tên các tệp liên quan để nó không phải tìm mò.
-
-Với việc lớn, hãy yêu cầu lập kế hoạch trước: "Đề xuất kế hoạch kèm các tệp bạn sẽ sửa. Chưa chỉnh sửa gì cả."
-
-## Quản lý ngữ cảnh và chi phí
-
-Claude Code làm việc trong một [cửa sổ ngữ cảnh](@guide:context), và các phiên dài sẽ lấp đầy nó bằng nội dung tệp, kết quả lệnh và các tin nhắn trước. Mức sử dụng cũng được tính bằng [token](@guide:tokens) trên gói của bạn hoặc hóa đơn API. Những thói quen hữu ích:
-
-- Dùng `/clear` khi chuyển sang một việc không liên quan.
-- Dùng `/compact` khi một việc dài vẫn đang tiếp diễn nhưng lịch sử đã cồng kềnh.
-- Giữ CLAUDE.md ngắn gọn vì nó được nạp thường xuyên. Các hệ thống đằng sau những công cụ này dựa vào [prompt caching](@guide:caching) để giữ chi phí cho ngữ cảnh lặp lại ở mức chấp nhận được, nên ghi chú dự án ổn định sẽ có lợi.
-- Yêu cầu làm việc tập trung vào những tệp cụ thể thay vì "cải thiện mọi thứ".
-
-## Checklist an toàn
-
-- Làm việc trong kho Git và commit trước các thay đổi lớn.
-- Đừng lưu bí mật như khóa API trong tệp mà công cụ có thể đọc, trừ khi bạn thấy chấp nhận được. Hãy dùng biến môi trường và trình quản lý bí mật, rồi thêm các tệp bí mật vào danh sách bỏ qua.
-- Đọc lệnh trước khi duyệt, đặc biệt là những lệnh có `rm`, `sudo`, `curl | sh` hoặc cài gói.
-- Thử các thí nghiệm rủi ro trên một nhánh riêng hoặc một bản sao dùng xong bỏ của dự án.
-- Cẩn thận khi công cụ đọc nội dung không đáng tin, như issue hoặc trang web, vì chúng có thể chứa văn bản cố điều khiển nó (xem prompt injection trong [OWASP Top 10 cho LLM](https://genai.owasp.org/llm-top-10/)).
-- Xem lại mọi diff trước khi commit hoặc triển khai.
-
-## Những lỗi thường gặp của người mới
-
-1. **Yêu cầu quá nhiều cùng lúc.** Hãy chia việc thành các bước nhỏ, kiểm thử được.
-2. **Bỏ qua CLAUDE.md.** Không có ghi chú, bạn sẽ lặp lại cùng chỉ dẫn mỗi phiên.
-3. **Duyệt hết mà không đọc.** Các yêu cầu cấp quyền chính là điểm kiểm soát của bạn.
-4. **Không chạy kiểm thử.** Trợ lý có thể nói là đã chạy được. Hãy tự xác minh.
-5. **Không bao giờ bắt đầu lại.** Các phiên dài và rối dễ trôi dạt. Hãy xóa và nêu lại mục tiêu.
-
-## Đi sâu hơn
-
-Claude Code là một [AI agent](@guide:agents) nên mọi rủi ro agent đều áp dụng. Bài này dành cho buổi đầu; để tối ưu ghi chú dự án, xem [thiết lập CLAUDE.md](@guide:claude-md-project-setup).
-
-**1. Mẫu CLAUDE.md ngắn (thay phần trong dấu `< >` bằng thông tin thật của bạn).**
-
-```
-# Dự án: <tên>
+```markdown
+# Ghi chú dự án
 ## Lệnh
-- Cài đặt: <lệnh cài>
-- Kiểm thử: <lệnh test>   # luôn chạy sau khi sửa
-## Quy ước
-- <ngôn ngữ/định dạng, ví dụ: dùng 2 dấu cách thụt lề>
-- Không sửa tệp sinh tự động trong <thư mục>
-## Ranh giới
-- Không đổi API công khai nếu chưa hỏi
+- Kiểm thử: [lệnh test của bạn]
+- Lint: [lệnh lint của bạn]
+## Quy tắc
+- Không sửa [thư mục sinh tự động]/
+- Hỏi trước khi thêm thư viện phụ thuộc
 ```
 
-**2. Chặn đọc tệp bí mật bằng quy tắc từ chối.** Trong `.claude/settings.json` của dự án:
+**Kết quả mong đợi:** một CLAUDE.md ngắn ở thư mục gốc, có một lệnh thật sự chạy được kiểm thử của bạn.
+
+### Cột mốc 4: một thay đổi nhỏ, có kế hoạch (10 phút)
+
+Chọn việc ít rủi ro: "Thêm unit test cho hàm phân tích ngày tháng." Bắt đầu bằng yêu cầu lập kế hoạch: "Đề xuất kế hoạch kèm các tệp bạn sẽ sửa. Chưa chỉnh sửa gì cả." Terminal của bạn có thể có chế độ lập kế hoạch, trong đó Claude đề xuất rồi chờ duyệt; theo quickstart, nhấn `Shift+Tab` để chuyển giữa các chế độ phân quyền. Sau đó mới duyệt.
+
+Một prompt tốt có bốn phần: mục tiêu và triệu chứng ("Đăng nhập báo lỗi 500 khi email có dấu cộng"), cách xác minh ("Chạy các kiểm thử trong `tests/auth`"), ranh giới ("Chỉ động vào các tệp trong `src/billing`") và tên các tệp liên quan. Xem thêm [hướng dẫn viết prompt](@guide:prompts).
+
+Với mỗi yêu cầu cấp quyền, hãy đọc kỹ. Bạn có thể đồng ý một lần, đồng ý cho cả phiên, hoặc từ chối và nói điều bạn muốn. Đặc biệt cẩn thận với lệnh xóa, cài gói, đổi cài đặt hệ thống hoặc truy cập mạng.
+
+**Kết quả mong đợi:** một kế hoạch bạn hiểu, rồi một diff nhỏ chỉ chạm các tệp bạn dự kiến.
+
+### Cột mốc 5: tự xác minh (5 phút)
 
 ```
+git diff
+[lệnh test của bạn]
+```
+
+Đọc diff. Tự chạy kiểm thử thay vì tin câu "test đã qua". Nhờ Claude giải thích chỗ bạn chưa hiểu. Nếu sai, nói cụ thể sai ở đâu.
+
+**Kết quả mong đợi:** kiểm thử qua trong terminal của chính bạn và bạn giải thích được từng dòng đã đổi. Sau đó `git commit` trên nhánh thử.
+
+### Cột mốc 6: chốt hai quy tắc (5 phút)
+
+[Tài liệu phân quyền](https://code.claude.com/docs/en/permissions) mô tả quy tắc allow, ask và deny, được xét theo thứ tự deny, ask, allow, nên deny luôn thắng. Ví dụ theo cú pháp của chính tài liệu (vị trí tệp và khóa có thể đổi, hãy kiểm tra):
+
+```json
 {
   "permissions": {
-    "deny": ["Read(./.env)", "Read(./secrets/**)"]
+    "allow": ["Bash(npm run *)", "Bash(git commit *)"],
+    "deny": ["Bash(git push *)", "Read(./.env)"]
   }
 }
 ```
 
-Cú pháp quy tắc `Read(...)` được mô tả trong [tài liệu phân quyền](https://code.claude.com/docs/en/permissions); phiên bản mới có thể đổi, hãy kiểm tra tài liệu hiện hành. Một quy tắc từ chối chỉ chặn công cụ đọc tệp của Claude, không thay thế việc không để bí mật trong kho mã.
+Đặt dấu `*` sau lệnh con: tài liệu cảnh báo `Bash(git * main)` cũng khớp cả những tùy chọn git bạn không định cho phép.
 
-**3. Quy trình 10 phút cho buổi đầu.** (1) `git status` sạch, tạo nhánh mới. (2) Hỏi tổng quan dự án, chỉ đọc. (3) Chạy `/init`, rút gọn kết quả. (4) Giao một việc nhỏ kèm lệnh kiểm thử. (5) Đọc `git diff`, chạy test. Cách xác minh thành công: test qua và diff chỉ chứa các tệp bạn mong đợi.
+**Kết quả mong đợi:** lệnh thường ngày không còn hỏi, trong khi push và đọc `.env` vẫn bị chặn.
 
-**Các kiểu hỏng thường gặp:** CLAUDE.md quá dài khiến chỉ dẫn bị bỏ sót; phiên quá dài làm lạc mục tiêu (hãy `/clear`); duyệt hàng loạt mà không đọc; để agent đọc nội dung web không đáng tin khi đang có quyền chạy lệnh.
+## Không chạy được? Cách xử lý nhanh
 
-**Khi lời khuyên này không áp dụng.** Nếu tổ chức của bạn có chính sách quản lý riêng hoặc dùng giao diện khác (IDE, ứng dụng desktop), tên lệnh và phân quyền có thể khác. Với dự án thử nghiệm dùng một lần trong thư mục cô lập, quy trình nhẹ hơn là chấp nhận được.
+- **Không tìm thấy lệnh `claude` sau khi cài.** Mở terminal mới để đường dẫn được cập nhật, rồi kiểm tra lại `claude --version` theo quickstart.
+- **Nó sửa nhiều tệp hơn bạn yêu cầu.** Từ chối, nhắc lại ranh giới ("chỉ động vào `src/billing`") và yêu cầu kế hoạch trước.
+- **Nó nói test đã qua nhưng bạn chạy thì hỏng.** Tin terminal của bạn. Dán lỗi lại và nhờ sửa.
+- **Câu trả lời trôi dạt trong phiên dài.** Dùng `/clear` cho việc mới hoặc `/compact` để tóm tắt việc dài, theo thói quen về [cửa sổ ngữ cảnh](@guide:context).
+- **Yêu cầu cấp quyền không dứt.** Đừng vì thế mà đặt quy tắc quá rộng như `Bash(git *)`: nó cho phép mọi lệnh con của git.
+
+## Đi sâu: bộ nhớ, chi phí và giới hạn
+
+Claude Code làm việc trong một cửa sổ ngữ cảnh mà các phiên dài lấp đầy bằng nội dung tệp và kết quả lệnh, và mức dùng được tính bằng [token](@guide:tokens) trên gói hoặc hóa đơn API của bạn. Hãy giữ CLAUDE.md gọn vì nó được nạp thường xuyên; các hệ thống phía sau những công cụ này dựa vào [prompt caching](@guide:caching) để giữ chi phí ngữ cảnh lặp lại ở mức chấp nhận được. Tài liệu nói mỗi phiên bắt đầu với một cửa sổ ngữ cảnh mới, nên quy tắc lâu dài phải nằm trong CLAUDE.md chứ không phải trong cuộc chat. Claude Code là một [AI agent](@guide:agents) chuyên cho phần mềm; muốn đi hết chuyện CLAUDE.md, xem [thiết lập CLAUDE.md](@guide:claude-md-project-setup), còn để nối công cụ ngoài, xem [bài về MCP](@guide:mcp).
+
+**Thói quen an toàn:** đừng để bí mật trong tệp mà công cụ đọc được; dùng biến môi trường và danh sách bỏ qua. Cẩn thận với nội dung không đáng tin như issue hoặc trang web, vì chúng có thể chứa văn bản cố điều khiển công cụ. Thử nghiệm rủi ro trên một nhánh riêng.
+
+**Khi nào KHÔNG áp dụng.** Nếu bạn không dùng terminal, Claude Code cũng có trong ứng dụng desktop, web và các tích hợp IDE, nơi các bước sẽ khác. Nếu nhóm của bạn có cài đặt được quản lý tập trung, quy tắc của quản trị viên có thể ghi đè quy tắc của bạn. Hãy đối xử với kết quả như việc của một đồng nghiệp junior làm rất nhanh: hữu ích, thường đúng, luôn đáng xem lại.
+
+Hãy tải cheat-sheet miễn phí bên dưới (@res:claude-code) để có những điều cốt lõi ngay cạnh terminal.
 
 ## Những điểm cần nhớ
 
-- Claude Code là một agent trong terminal, đọc, sửa và chạy mã với sự cho phép của bạn.
-- Dùng Git, bắt đầu với thao tác chỉ đọc, chạy `/init` và làm thay đổi nhỏ trước.
-- Học `/help`, `/clear`, `/compact`, `/model`, và thử chế độ lập kế hoạch cho việc lớn hơn.
-- Ngữ cảnh và token là ngân sách. Hãy giữ các phiên tập trung.
-- Luôn tự xem lại diff và kết quả kiểm thử.
-
-Hãy tải cheat-sheet miễn phí bên dưới để có những điều cốt lõi ngay cạnh terminal.
+- Làm trên một nhánh Git, bắt đầu chỉ đọc, chạy `/init`, rồi mới thực hiện một thay đổi nhỏ.
+- Yêu cầu kế hoạch trước khi sửa và đọc mọi yêu cầu cấp quyền.
+- Xác minh bằng `git diff` và lần chạy kiểm thử của chính bạn.
+- Quy tắc deny thắng; đừng đặt quy tắc allow quá rộng chỉ để đỡ bị hỏi.
+- Giữ phiên tập trung: `/clear` giữa các việc, `/compact` cho việc dài.
 
 **Nguồn (đã kiểm tra 2026-12-02)**
 
-- [Claude Code: Overview](https://code.claude.com/docs/en/overview)
+- [Claude Code: Quickstart](https://code.claude.com/docs/en/quickstart)
 - [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 - [Claude Code: Configure permissions](https://code.claude.com/docs/en/permissions)
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
+- [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ## Câu hỏi thường gặp
 

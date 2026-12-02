@@ -8,21 +8,13 @@ resource: automation
 related: agents, prompts, free-workflow
 value: Adds an error-handling and retry runbook with idempotency, an n8n error-workflow setup, and a pitfall list for first automations.
 verified: 2026-12-02
+format: mini-project
+opening: question
 ---
 
-Every week most of us repeat small tasks: sorting emails, copying details from a form into a spreadsheet, summarizing meeting notes, renaming files. **Automation** hands those repetitive steps to software. Adding AI means a step in the chain can also read, classify, summarize or draft text, which used to need a person.
+What is the smallest task you repeat every week, where a mistake would be cheap and obvious? Pick that one. In the next 30 to 60 minutes you will turn it into a working **automation**: software that does the repetitive steps for you, with an **AI step** that can read, label, summarize or draft text, which used to need a person. No coding is required.
 
-This guide is for beginners. You do not need to code. You will learn the basic pattern behind nearly every automation, how to pick a small first project, what kinds of tools exist, and how to keep the result safe and reliable.
-
-## The core pattern: trigger, steps, action
-
-Almost every automation follows the same shape:
-
-1. **Trigger**: something happens. A new email arrives, a form is submitted, a file is added, or it is 8 a.m. on Monday.
-2. **Steps**: the workflow processes the data. This may include filtering, looking things up, and an **AI step** that summarizes, classifies or drafts.
-3. **Action**: the result is delivered. A row is added to a sheet, a message is posted, a draft is saved, or a task is created.
-
-Here is a simple example in plain words:
+The project below is a "contact form triage". Swap in your own task if you like, as long as it is text-based and low stakes. The build uses a plain pattern that sits behind nearly every automation: **trigger** (something happens), **steps** (filter, look up, ask the AI), **action** (a row, a message, a draft, a task).
 
 ```
 Trigger:  A customer submits the contact form
@@ -33,136 +25,88 @@ Action:   Save the draft and the label in a spreadsheet
           for a person to review
 ```
 
-Once you see this pattern, any task you do repeatedly can be sketched the same way.
+## Before you start: choose a tool and a task
 
-## Automation versus an AI agent
+You can build this in a no-code platform such as n8n, Zapier or Make, in a built-in feature of your email or form app, or in a small script that calls an AI provider's API. For a first project, use a built-in feature or a no-code platform. Pricing, limits and free options change, so check the current documentation of whichever you pick. A fixed workflow is the safest choice here. An [AI agent](@guide:agents), which chooses its own next steps, is more flexible and less predictable.
 
-A fixed workflow follows the same path every time you run it. It is predictable and easy to test. An [AI agent](@guide:agents) decides its own next steps while pursuing a goal, which is more flexible but less predictable. For a first project, a simple trigger-action workflow with one AI step is the safest choice.
+Your task should be repetitive (at least weekly), small, low stakes, rule-based and text-based. Avoid anything that spends money, deletes data, sends messages to customers automatically, or involves highly sensitive information. You will need: a sample set of 10 messages (invented or anonymised, never live customer data), one spreadsheet, and one AI step.
 
-## Pick a good first task
+## Build it: six milestones
 
-The best starter task has these qualities:
+Each milestone ends with a result you can check before moving on.
 
-- **Repetitive**: you do it at least weekly.
-- **Small**: it takes a few minutes by hand and has clear start and end points.
-- **Low stakes**: a mistake is easy to notice and cheap to fix.
-- **Clear rules**: you can describe what a good result looks like.
-- **Text-based**: AI is strongest on writing, summarizing and sorting.
+### Milestone 1: write the plan on paper (10 minutes)
 
-Good ideas include:
+Write seven short lines: goal, trigger, input, AI step, output, owner and failure plan. For this project, the goal is "label each message and prepare a draft reply for a person to approve". The owner is you.
 
-- summarizing a long email thread into three bullets
-- labeling incoming messages by topic
-- turning meeting notes into a task list
-- drafting (not sending) replies to common questions
-- extracting names, dates and amounts from a standard document into a table
+**Expected result:** a half-page plan that a colleague could read and rebuild without asking you anything.
 
-Avoid for now: anything that spends money, deletes data, sends messages to customers automatically, or involves highly sensitive information.
+### Milestone 2: trigger with sample data (10 minutes)
 
-## Choose the type of tool
+Create the workflow and set the trigger, such as a form submission or a manual "run" with pasted sample messages. Run it once and look at the data that arrives.
 
-You can build automation in several ways. Describing the categories matters more than any product name, since offerings change.
+**Expected result:** you can see the exact fields (name, message, time) that the next step will receive.
 
-| Tool type | What it is | Best for |
+### Milestone 3: the AI step with a fixed format (10 minutes)
+
+Write the prompt with role, task, rules and format, as covered in [writing better prompts](@guide:prompts). For automation, ask for a fixed output format, because the next step depends on it:
+
+```
+You label customer messages. Return only JSON:
+{"label": "question|complaint|sales|spam", "reply": "<max 60 words>"}
+If unsure, use "question". Never promise refunds or discounts.
+```
+
+**Expected result:** for each of the 10 samples, you get one JSON object with a valid label and a short draft reply.
+
+### Milestone 4: draft only, never send (5 minutes)
+
+Add the action: append a row to your sheet with the message, the label and the reply. Do not connect any "send email" step yet. Early on, let the automation prepare work and let a person approve it, which is called **human-in-the-loop**. AI can make confident mistakes, as explained in our guide to [AI hallucinations](@guide:hallucination), so a reviewer is your best safety net.
+
+**Expected result:** 10 rows in the sheet, each waiting for your approval.
+
+### Milestone 5: test the odd cases (10 minutes)
+
+Run the normal cases, then try an empty message, a very long one, another language and unusual formatting. Check the output format on every run, because a change can break later steps. Add a rule that if the JSON is invalid, the item goes to a "needs attention" tab instead of being dropped.
+
+**Expected result:** every odd case ends up either as a valid row or in "needs attention". None disappear.
+
+### Milestone 6: add an error alert (5 to 10 minutes)
+
+Turn on error notifications. In n8n, for instance, create a separate workflow whose first node is an [Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/), then open your main workflow, go to Options, Settings and choose it as the Error workflow. Connect a notification step to it. The UI changes, so check current docs. The error workflow only runs on automatic executions, so a manual test will not fire it.
+
+**Expected result:** when you force a failure on an automatic run (for example by breaking a credential), you receive an alert.
+
+## If it did not work
+
+| What you see | Likely cause | What to try |
 | --- | --- | --- |
-| Built-in app features | Rules, filters and assistants inside email, docs or chat apps | The simplest cases, no setup |
-| No-code automation platforms | Visual builders (such as n8n, Zapier or Make) where you connect apps with triggers and actions | Cross-app workflows without programming |
-| Scripts and code | Small programs using an AI provider's API | Custom logic and full control |
-| Agent tools | AI that plans and uses tools to reach a goal | Open-ended tasks, with supervision |
+| Step fails once, then works | Network blip, service down | Retry a few times with a pause |
+| Step fails every time | Bad input or a changed format | Send the item to "needs attention" and alert a person |
+| Rate limit message | Too many calls at once | Slow down, batch the items |
+| Same item appears twice | A retry after partial success | Make it idempotent (see below) |
+| AI output cannot be parsed | Free-text answer instead of fields | Tighten the format instruction and validate before the next step |
+| Error workflow never fires | You tested manually | Trigger it with an automatic run |
 
-For beginners, start with built-in features or a no-code platform. Each platform has its own pricing, limits and free options, so check its current documentation. Many also offer templates that you can copy and adapt.
+## Under the hood: idempotency, security and limits
 
-## Design the workflow on paper first
+**Idempotency** means running a step twice gives the same result as once. Before creating a row or saving a draft, check a unique key (such as the message ID) and skip if it already exists. This makes retries safe. Also set sensible usage limits so a loop cannot run up costs or flood someone with messages.
 
-Before opening any tool, write a short plan:
+**Security.** Automations move data between services. Send only the data the AI step needs, give each connection the minimum permissions, and keep passwords and keys in the platform's secure settings, never in the prompt or a shared document. Text from emails or forms is untrusted and may contain instructions meant to trick the AI. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) recommends least-privilege access, validating output with code and human approval for high-risk actions, so give the workflow draft-only permissions. Follow your workplace rules before connecting company accounts. For a wider risk process, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
 
-1. **Goal**: one sentence about what the automation does.
-2. **Trigger**: what starts it, and how often.
-3. **Input**: the exact data it receives.
-4. **AI step**: the prompt, with the format you want back.
-5. **Output**: where the result goes.
-6. **Owner**: who checks it.
-7. **Failure plan**: what happens if something breaks.
+**Before you turn it on for real:** one owner and one alert channel, a unique key per item, validated output, a monthly usage cap, and ten sample items passed including an empty one. Run it on a handful of real items first, keep notes of what changed so you can undo it, and keep the old manual process documented until the automation proves itself. Review a sample regularly even after you trust it, and loosen checks only as evidence builds.
 
-Writing the AI prompt carefully pays off. Specify role, task, rules and format, as covered in [writing better prompts](@guide:prompts). For automation, asking for a **fixed output format**, such as a short list of fields, makes the next step much easier.
+**When this does NOT apply:** a one-off task you will do twice is faster by hand, and open-ended goals suit an [AI agent](@guide:agents) more than a fixed flow. See [AI agent examples](@guide:ai-agents-examples) for that route, and the [n8n beginner tutorial](@guide:n8n-tutorial-beginners) for a longer hands-on build.
 
-## Keep a human in the loop
-
-Early on, let the automation prepare work and let a person approve it. This is called **human-in-the-loop**.
-
-- Save drafts instead of sending them.
-- Put results in a review sheet or channel.
-- Add an approval step before anything irreversible.
-- Review a sample regularly even after you trust it.
-
-You can loosen the checks gradually as you gain evidence that results are good. AI can make confident mistakes, as explained in our guide to [AI hallucinations](@guide:hallucination), so a reviewer is your best safety net.
-
-## Test before you rely on it
-
-1. **Use sample data**, not live customer data, for the first runs.
-2. **Try normal cases** and confirm the results are right.
-3. **Try odd cases**: an empty message, a very long one, another language, unusual formatting.
-4. **Check the AI output format** each time, since a change can break later steps.
-5. **Run it small**: turn it on for a handful of real items before the full flow.
-6. **Keep notes** of what changed so you can undo it.
-
-## Plan for errors
-
-Things will go wrong: a service is down, a limit is reached, the AI returns something unexpected. Prepare for it:
-
-- Turn on error notifications so you hear about failures.
-- Add retry or fallback steps where the platform allows it. In n8n, for instance, an [Error Trigger workflow](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/) can alert you when a run fails.
-- Write failed items to a "needs attention" list rather than dropping them.
-- Set sensible usage limits so a loop cannot run up costs or flood someone with messages.
-- Keep the old manual process documented until the automation proves itself.
-
-## Protect privacy and security
-
-Automations move data between services, so treat them seriously:
-
-- Send only the data the AI step needs, and remove the rest.
-- Read the data and privacy settings of each tool and AI provider in its current documentation.
-- Follow your workplace rules before connecting company accounts.
-- Give each connection the minimum permissions it needs.
-- Keep passwords and keys in the platform's secure settings, never in the prompt or a shared document.
-- Be careful with incoming text: it may contain instructions meant to trick the AI. Do not let untrusted content trigger risky actions.
-
-## Go deeper
-
-**Failure table for a first workflow**
-
-| What breaks | Typical cause | Safe response |
-| --- | --- | --- |
-| Step fails once | Network blip, service down | Retry a few times with a pause |
-| Step fails always | Bad input, changed format | Send to a "needs attention" list, alert a person |
-| Rate limit hit | Too many calls at once | Slow down, batch items |
-| Same item processed twice | Retry after partial success | Make it idempotent (see below) |
-| AI output unparseable | Free-text answer | Ask for fixed fields, validate before the next step |
-
-**Idempotency** means running a step twice gives the same result as once. Before creating a row or sending a draft, check a unique key (such as the message ID) and skip if it already exists. This makes retries safe.
-
-**n8n example (check current docs, the UI changes).** Per the [n8n Error Trigger docs](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/): create a separate workflow whose first node is Error Trigger, then open your main workflow, go to Options, Settings and choose it as the Error workflow. It only runs on automatic executions, so a manual test will not fire it. Connect a notification step to it.
-
-**Security.** Text coming from emails or forms is untrusted. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) recommends least-privilege access, validating output with code and human approval for high-risk actions. Give the workflow draft-only permissions. For a wider risk process, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework).
-
-**Checklist before turning it on**
-1. One owner and one alert channel.
-2. Unique key per item, duplicates skipped.
-3. Output format validated.
-4. Monthly usage cap set.
-5. Ten sample items passed, including an empty one.
-
-**When this advice does NOT apply:** a one-off task you will do twice is faster by hand, and open-ended goals suit an [AI agent](@guide:agents) more than a fixed flow. See [AI agent examples](@guide:ai-agents-examples) for that route, and the [n8n beginner tutorial](@guide:n8n-tutorial-beginners) for a hands-on build.
+Want a one-page version of Milestone 1? Download the free [first automation planner](@res:automation) and fill it in before you open any tool.
 
 ## Key takeaways
 
-- Automation follows a pattern: trigger, steps, action, with AI as one step.
+- Every automation is trigger, steps, action, with AI as one step.
 - Start with a small, repetitive, low-stakes, text-based task.
-- Choose from built-in features, no-code platforms, code or agents, and start simple.
-- Design on paper, request a fixed output format and keep a human reviewing.
-- Test with sample data, plan for errors and protect privacy.
-
-For a one-page worksheet, download the free first automation planner below.
+- Ask for a fixed output format and keep a person approving drafts.
+- Test odd cases, route failures to a list, and turn on alerts.
+- Send only the data you need and keep secrets out of prompts.
 
 **Sources (checked 2026-12-02)**
 

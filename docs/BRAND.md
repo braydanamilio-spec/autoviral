@@ -80,3 +80,27 @@ Files:
 - Tái tạo: `python3 brand/logo/build_v3.py c2` rồi chép `brand/v3/c2` → `brand/final`.
 
 Snippet `<head>` (thay `<link rel="icon">`/manifest cũ trong `site/build.py`): dùng đúng khối ở mục "Site integration snippet" phía trên, với `og:image` = `/img/og-default.png`, `twitter:image` = `/img/twitter-card.png`, `mask-icon color="#00f3ff"`; JSON-LD logo → `https://aistepguide.com/android-chrome-512x512.png`.
+
+## final2 — banner/cover/avatar có chiều sâu (`brand/final2/<lang>/`)
+Thay `brand/final/channels/` (quá phẳng). Tạo bằng `python3 brand/logo/build_final2.py all v1` (PIL thuần; `compare` xuất 3 phương án cho kênh vi → `brand/final2/compare-vi.png`; xem nhanh `preview-final2.png`).
+- **Lớp:** nền mesh gradient (cyan góc dưới-trái, tím góc trên-phải, glow phụ theo ngôn ngữ) + lưới mảnh + vignette → **bậc thang gradient khổng lồ chạy xuyên banner** (mờ trong safe area, sáng ngoài rìa, kết bằng tia sáng) → thẻ kính mờ "công cụ AI" (chat, code, terminal, chart, checklist) hai bên ngoài safe area → logo ô gradient có bóng/highlight + tên kênh + tagline + gạch nhấn.
+- **Màu nhấn phụ theo ngôn ngữ** (cùng hệ, chỉ đổi glow nền, thanh nhấn, biểu đồ/thẻ, viền mã ngôn ngữ): pt-BR `#22d3ee`, en `#facc15`, de `#4ade80`, fr `#fb923c`, vi `#c084fc`.
+- **Avatar** 800/1080: nền glow, ô gradient có bóng + highlight + viền sáng, nhãn mã ngôn ngữ; đọc được ở 48px (thấy rõ ô + bậc thang).
+- **3 phương án (vi):** v1 *Ascent* (bậc thang lớn + thẻ hai bên) — CHỌN, rõ ý "đi lên", nhìn tốt cả ở thumbnail nhỏ; v2 *Steps card* (logo trái + thẻ 3 bước phải) — tốt nhưng chữ nhỏ khi thu nhỏ; v3 *Constellation* (đường chấm sáng) — chấm trắng đè lên tên kênh, loại.
+- Kích thước: yt-avatar-800, fb-avatar-1080, yt-banner-2560x1440 (nội dung trong 1546×423), fb-cover-1640x624 (an toàn mobile 1000×400); mỗi file PNG, 5 ngôn ngữ.
+- Chưa so với ảnh thật của Fireship/ByteByteGo/Linear (không tải được trong sandbox); tự chấm theo tiêu chí chiều sâu / điểm nhấn / đọc được ở mobile.
+
+### Nên nhờ chủ tạo nền bằng ChatGPT Plus (nếu muốn "đỉnh" hơn)
+Chỉ tạo **ảnh nền không chữ, không logo**; mình ghép logo/chữ/tagline bằng code (chữ AI sinh ra thường sai dấu tiếng Việt/Đức/Pháp). Prompt gợi ý (2560×1440, đổi màu glow theo kênh):
+> "Abstract wide cinematic background for a tech education YouTube banner, 16:9. Deep navy (#070b16) with soft volumetric neon gradient light: cyan (#00f3ff) glow bottom-left, periwinkle-violet (#6d7dff) glow top-right, subtle fine grid, a luminous glass-like ascending staircase of 7 steps running diagonally from bottom-left to top-right with a bright four-point sparkle at the top. Faint translucent glassmorphism UI cards with minimal line icons (chat bubble, code brackets, terminal prompt, bar chart) floating at the far left and far right edges, depth of field blur. Keep the centre 60% calm and dark with low detail for text. No text, no letters, no logos, no people. Ultra clean, premium, Linear/Vercel style."
+Sau đó lưu PNG vào `brand/ai-bg/<lang>.png`; mình đặt logo + tên kênh lên (cần 5 ảnh, đổi màu phụ: pt cyan-teal, en amber, de green, fr orange, vi violet).
+
+### final2 — bản "nhận diện rõ" (cập nhật theo góp ý chủ kênh)
+`python3 brand/logo/build_final2.py final a` → `brand/final2/<lang>/` (so sánh: `brand/final2/compare-identity.png`, xem nhanh `preview-final2.png`).
+- **Banner/cover:** trong safe area có đủ 4 lớp danh tính: huy hiệu ngôn ngữ (PORTUGUÊS · BR / ENGLISH / DEUTSCH / FRANÇAIS / TIẾNG VIỆT, màu nhấn của kênh) → **tên kênh to nhất** → tagline 1 dòng ("AI giải thích trong 60 giây"…) → chip chủ đề (Tokens, Agents/Agentes/Agenten, RAG, Prompts); logo bậc thang là ô gradient bên trái. Ngoài safe area: bậc thang khổng lồ, thẻ công cụ AI, hàng chip tên công cụ (Claude, ChatGPT, Gemini, NotebookLM, n8n) cho màn TV/rộng.
+- **Avatar (đã thử 3):** A = ô gradient có **chữ viết tắt IA/AI/KI** + bậc thang + tia sáng + huy hiệu PT/EN/DE/FR/VI đặc màu (CHỌN: nhận ra "AI" và ngôn ngữ ngay cả ở 48px); B = logo + tên kênh 2 dòng (chữ quá nhỏ ở 48px); C = đĩa gradient phẳng + chữ (kém chiều sâu).
+- Không dùng cờ (tránh sai/nhạy cảm); phân biệt ngôn ngữ bằng chữ + màu nhấn.
+
+### final2 trên nền ChatGPT (`brand/art/banner-bg-stairs-1672x941.png`)
+`python3 brand/logo/build_final3.py` → `brand/final2/<lang>/yt-banner-2560x1440.png` và `fb-cover-1640x624.png` (bản vẽ bằng code trước đó giữ làm `*-procedural.png`). Nền art upscale 16:9 (YT) hoặc cắt dải y=100..736 (FB, giữ sparkle); phủ tint màu nhấn của ngôn ngữ (~8%) + glow nhẹ + scrim elip tối phía sau chữ để đọc rõ; lockup giữ nguyên (ô gradient + huy hiệu ngôn ngữ + tên to + tagline + chip chủ đề) trong safe area. So sánh: `brand/final2/compare-art.png` (trước/sau), crop an toàn `brand/final2/safe-<lang>.png`. Avatar vẫn là bản A (chữ viết tắt).
+Nếu muốn thêm nền AI: (1) avatar — "square 1:1 dark navy background, soft neon cyan-violet glow, a few glowing glass steps rising to a sparkle, center left empty, no text"; (2) cover FB riêng 1640×624 (ngang hơn, 2.6:1) cùng phong cách, bậc thang chạy chéo thấp, sparkle góc phải, giữa trống.

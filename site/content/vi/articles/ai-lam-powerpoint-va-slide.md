@@ -1,6 +1,6 @@
 ---
 id: ai-presentations
-title: AI làm PowerPoint và slide: từ dàn ý đến bộ slide gọn
+title: Mini-project: AI làm PowerPoint từ dàn ý trong 1 giờ
 description: AI làm PowerPoint và slide: quy trình biến dàn ý bài nói thành bộ slide sạch đẹp, cách dùng Gemini, Copilot và trợ lý chat mà không sa vào chọn mẫu.
 date: 2026-12-23
 publish_at: 2026-12-23T01:00
@@ -15,112 +15,125 @@ sources: Google Docs Editors Help - Gemini trong Google Slides|https://support.g
 related: prompts, free-workflow, ai-summarize-documents, best-free-ai-tools
 level: Người mới bắt đầu
 verified: 2026-12-02
+format: mini-project
+opening: quote-from-docs
 value: A slide-budget formula and a one-prompt outline-to-slides template with [need data] placeholders, plus a decision table for chat assistant vs built-in deck AI, including the verified Gemini-in-Slides English/desktop-only limit that Vietnamese readers usually miss.
 ---
 
-Chị Thu được mời nói mười lăm phút về kế hoạch quý tới trong buổi họp toàn công ty. Nội dung chị nắm rõ, nhưng nhìn vào một tệp trình chiếu trống, chị mất cả tối chọn mẫu: phông này đẹp quá nhưng khó đọc, mẫu kia cần hình mà chị chưa có. Đến khuya, chị có hai mươi slide, mỗi slide một đoạn chữ dày đặc, và vẫn chưa biết mình sẽ nói gì ở slide thứ ba.
+Theo các trang hỗ trợ của Microsoft (diễn đạt lại), Copilot trong PowerPoint có thể tạo bản trình bày nháp đầu tiên từ một lời nhắc hoặc từ tài liệu Word, và có thể tóm tắt một bộ slide ([trang giới thiệu](https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint)). Từ khóa là "nháp đầu tiên". **AI làm PowerPoint và slide** cho bạn bộ khung rất nhanh, còn thông điệp, bằng chứng và cách trình bày vẫn là việc của bạn.
 
-Nếu bạn từng như thế, bài này là về **AI làm PowerPoint và slide** theo cách ít đau đầu hơn. Điểm mấu chốt: đừng bắt đầu từ mẫu, hãy bắt đầu từ **dàn ý bài nói**, rồi để AI giúp bạn biến nó thành nội dung từng slide, ghi chú diễn giả và một bộ slide sạch. Bạn sẽ thấy quy trình từng bước, các nhóm công cụ và những lỗi nên tránh.
+Đây là một mini-project bạn có thể xong trong 30 đến 60 phút: biến một bài nói có thật thành bộ slide đã luyện nói. Cuối cùng bạn có một thông điệp một câu, một dàn ý đã sửa, một bản nháp do AI tạo, một bộ slide đã gọt và một lần chạy thử có bấm giờ. Hãy dùng bài nói sắp tới của chính bạn, ví dụ buổi báo cáo kế hoạch quý trong cuộc họp toàn công ty; chủ đề bịa ra sẽ giấu mất đúng những vấn đề bạn cần tìm.
 
-## Bắt đầu từ bài nói, không phải từ mẫu
+## Chuẩn bị trước khi bắt đầu
 
-Slide chỉ là phương tiện. Người nghe nhớ **thông điệp** của bạn, không nhớ màu nền. Vì vậy, trước khi chạm vào bất kỳ công cụ nào, hãy trả lời ba câu hỏi bằng văn bản thường:
+- Một bài nói có ngày, người nghe và khung thời gian cụ thể.
+- Ghi chú thô của bạn, lộn xộn cũng được.
+- Một trợ lý chat bất kỳ, cùng PowerPoint (kèm Copilot nếu gói của bạn có) hoặc Google Slides hay công cụ trình chiếu khác.
 
-1. **Ai nghe?** Lãnh đạo, khách hàng, sinh viên hay đồng nghiệp?
-2. **Họ nên làm hoặc nhớ gì sau khi nghe?** Viết thành một câu.
-3. **Có bao nhiêu thời gian?** Quy tắc thô: ít slide hơn mức bạn nghĩ, vì mỗi slide cần thời gian để nói.
+Gói và tính năng đổi rất nhanh, nên hãy đọc trang trợ giúp hiện hành của công cụ. [Trang hỗ trợ của Microsoft về tạo bản trình bày](https://support.microsoft.com/en-us/copilot-powerpoint) lưu ý Copilot có thể không nằm trong gói Microsoft 365 của bạn hoặc bị tổ chức tắt, và việc tạo từ tệp Word hoạt động tốt nhất khi dùng Styles rõ ràng. Với Google, theo [trang trợ giúp về Gemini trong Google Slides](https://support.google.com/docs/answer/16961475) (kiểm tra ngày 2026-12-02), bạn mô tả slide cho Gemini, xem trước rồi chọn Insert hoặc Replace; bạn cũng có thể tham chiếu tệp trong Drive hoặc chọn Match a presentation style. Điều người dùng Việt hay bỏ sót: trang này ghi tính năng hiện chỉ có trên máy tính, bằng tiếng Anh, và cần gói đủ điều kiện. Chưa biết dùng công cụ nào? Xem [công cụ AI miễn phí](@guide:best-free-ai-tools); chính sách dữ liệu có ở [Gemini Apps Help](https://support.google.com/gemini).
 
-Với chị Thu, câu trả lời là: người nghe là toàn công ty, họ cần nhớ ba ưu tiên của quý, và chị có mười lăm phút. Từ đó, thay vì hai mươi slide, chị cần một bộ slide gọn xoay quanh ba ý. Nếu tài liệu nguồn của bạn là báo cáo dài, hãy tóm tắt trước theo hướng dẫn trong bài [AI tóm tắt tài liệu PDF](@guide:ai-summarize-documents), rồi mới dựng slide từ bản tóm tắt đã kiểm tra.
+## Các mốc làm việc
 
-## Quy trình sáu bước từ dàn ý đến bộ slide
+### Mốc 1: Viết thông điệp (10 phút)
 
-Dưới đây là cách làm với bất kỳ trợ lý nào bạn đang dùng:
+Trả lời bốn câu bằng câu văn thường: ai nghe và họ đã biết gì; họ nên nhớ hoặc làm một điều gì; bạn có bao nhiêu phút; bằng chứng nào ủng hộ ý của bạn. Rồi viết thông điệp của bài trong ba câu.
 
-1. **Viết dàn ý thô** bằng gạch đầu dòng: mở đầu, ba ý chính, kết. Không cần đẹp.
-2. **Yêu cầu AI chia dàn ý thành các slide**: mỗi slide một ý, có tiêu đề là một câu khẳng định ("Doanh thu tập trung ở hai kênh" thay vì "Doanh thu").
-3. **Yêu cầu nội dung gọn**: tối đa ba gạch đầu dòng ngắn mỗi slide, không đoạn văn.
-4. **Yêu cầu ghi chú diễn giả** cho từng slide: bạn sẽ nói gì, một hai câu chuyển tiếp.
-5. **Đưa nội dung vào công cụ trình chiếu** và chọn một mẫu đơn giản có sẵn.
-6. **Soát lại**: kiểm tra số liệu, bỏ slide thừa, luyện nói một lần.
+**Kết quả mong đợi:** nửa trang ghi chú mà bạn đọc cho đồng nghiệp nghe được. Quy tắc thô: khoảng một đến hai phút cho mỗi slide nội dung (đây là kinh nghiệm, không phải quy định). Bài 15 phút có 3 phút hỏi đáp thì còn 12 phút nói, tức khoảng 6 đến 12 slide; hãy tự đo bằng một lần luyện nói có đồng hồ.
 
-Mẫu prompt cho bước 2 và 3, bạn có thể điều chỉnh:
+### Mốc 2: Xin dàn ý từ trợ lý chat (5 phút)
 
-> Tôi sẽ nói 15 phút cho toàn công ty về kế hoạch quý tới. Dàn ý của tôi: [dán dàn ý]. Hãy chia thành tối đa 8 slide. Mỗi slide gồm: tiêu đề là một câu khẳng định, tối đa 3 gạch đầu dòng dưới 10 từ, và ghi chú diễn giả 2 câu. Không bịa số liệu; chỗ nào cần số liệu, ghi "[cần số liệu]".
+Dán bốn câu trả lời và ghi chú vào. So sánh một yêu cầu yếu với một yêu cầu tốt:
 
-Dòng cuối cùng rất quan trọng, vì AI dễ chèn con số nghe hợp lý nhưng không có thật. Muốn viết yêu cầu hiệu quả hơn, hãy xem bài [viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
+| Yếu | Tốt |
+| --- | --- |
+| "Làm bài thuyết trình về kế hoạch quý tới" | "Lập dàn ý 8 slide cho bài nói 15 phút trước toàn công ty về kế hoạch quý tới. Mỗi slide gồm tiêu đề dưới 10 từ, 3 gạch đầu dòng ngắn và ghi chú diễn giả. Chỉ dùng các ý tôi dán bên dưới; chỗ cần số liệu ghi '[cần số liệu]'." |
 
-## Chọn công cụ: ba nhóm chính
+Hãy xin tiêu đề viết thành câu khẳng định ("Doanh thu tập trung ở hai kênh" thay vì "Doanh thu"), gợi ý hình minh họa cho từng slide (bạn tự dựng từ dữ liệu thật), và dòng "cần nguồn" ở mọi nhận định cần bằng chứng. Bài [viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide) chỉ cách thêm bối cảnh và ràng buộc.
 
-Có nhiều cách để AI giúp làm slide. Tính năng, gói và giá thay đổi liên tục, nên bảng dưới đây chỉ mô tả loại công cụ; hãy kiểm tra trang chính thức hiện hành.
+**Kết quả mong đợi:** một dàn ý đánh số, mỗi slide có tiêu đề, gạch đầu dòng và ghi chú.
 
-| Nhóm công cụ | Cách dùng | Điểm mạnh | Cần lưu ý |
-| --- | --- | --- | --- |
-| Trợ lý chat (ChatGPT, Claude, Gemini) | Soạn dàn ý, nội dung, ghi chú; bạn tự dán vào công cụ trình chiếu | Linh hoạt, kiểm soát nội dung | Bạn tự dựng slide |
-| AI tích hợp trong phần mềm trình chiếu | Mô tả slide ngay trong ứng dụng | Tạo slide trực tiếp, giữ trong một nơi | Có thể cần gói trả phí hoặc tài khoản đặc biệt |
-| Công cụ chuyên làm slide | Nhập chủ đề hoặc văn bản, nhận bộ slide | Nhanh để có bản đầu | Mẫu hay giống nhau, cần chỉnh |
+### Mốc 3: Tự sửa dàn ý (10 phút)
 
-Một vài ví dụ có tài liệu chính thức (kiểm tra ngày 2026-12-02): theo [trang trợ giúp của Google](https://support.google.com/docs/answer/16961475), bạn có thể mô tả slide mong muốn cho Gemini trong Google Slides, xem trước rồi chọn Insert để thêm slide mới hoặc Replace để thay slide đang chọn; bạn cũng có thể tham chiếu tệp trong Drive làm nguồn nội dung, hoặc dùng tùy chọn Match a presentation style để theo giao diện một bản trình bày có sẵn. Điều quan trọng với người dùng Việt: trang này ghi tính năng hiện chỉ có trên máy tính và bằng tiếng Anh, và cần gói Google Workspace hoặc Google AI đủ điều kiện, nên hãy xem lại trước khi dựa vào nó. Về phía Microsoft, [trang hỗ trợ về Copilot trong PowerPoint](https://support.microsoft.com/en-us/copilot-powerpoint) mô tả cách tạo bản trình bày từ lời nhắc trong Copilot Chat, hoặc từ tài liệu Word có dùng Styles; Copilot có thể không nằm trong gói Microsoft 365 của bạn, và cài đặt của tổ chức cũng có thể giới hạn. Dù dùng công cụ nào, AI có thể sai, nên đừng trình chiếu khi chưa soát.
+Cắt slide yếu, đổi thứ tự, đặt lại tên. Sửa cấu trúc ở đây rẻ hơn nhiều so với sửa khi đã có bộ slide hoàn chỉnh.
 
-Nếu bạn chưa biết chọn trợ lý nào, [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools) là điểm bắt đầu hợp lý. Còn nếu bài nói của bạn dựa trên nghiên cứu hoặc học thuật, bài [AI cho sinh viên](@guide:ai-tools-for-students) và [NotebookLM](@guide:notebooklm-guide) có cách gom nguồn trước khi dựng slide. Biên bản họp cũng là nguồn tốt, xem [AI ghi chú cuộc họp](@guide:ai-meeting-notes); dữ liệu bảng tính nên xử lý trước bằng [AI cho Excel](@guide:ai-for-excel) rồi mới đưa biểu đồ vào slide.
+**Kết quả mong đợi:** chỉ đọc các tiêu đề theo thứ tự là kể được cả câu chuyện.
 
-## Giữ slide sạch: những quy tắc ít nhưng hiệu quả
+### Mốc 4: Tạo bản nháp (5 phút)
 
-Chị Thu thoát khỏi "cái hố mẫu" bằng cách tự đặt vài quy tắc cố định. Bạn có thể dùng ngay:
+Đưa công cụ dàn ý đã sửa, không phải một chủ đề mơ hồ. Bạn có thể dùng AI tích hợp trong phần mềm trình chiếu, công cụ chuyên làm slide, hoặc xuất dàn ý rồi nhập vào slide. Nếu bài nói dựa trên tài liệu dài, hãy tóm tắt và kiểm tra trước theo bài [AI tóm tắt tài liệu PDF](@guide:ai-summarize-documents); [NotebookLM](@guide:notebooklm-guide) và [trợ giúp của Gemini Notebook](https://support.google.com/notebooklm/answer/16164461) giúp gom nguồn. Biên bản họp là nguồn tốt ([AI ghi chú cuộc họp](@guide:ai-meeting-notes)); dữ liệu bảng tính nên xử lý bằng [AI cho Excel](@guide:ai-for-excel) trước khi đưa biểu đồ vào slide. Sinh viên có thể xem thêm [AI cho sinh viên](@guide:ai-tools-for-students).
 
-- **Một ý một slide.** Nếu cần dùng chữ "và" trong tiêu đề, có lẽ cần hai slide.
-- **Chữ lớn, ít chữ.** Người ngồi cuối phòng phải đọc được; nếu không, hãy cắt bớt.
-- **Một phông, hai màu.** Chọn một mẫu đơn giản có sẵn và giữ nguyên.
-- **Hình ảnh có mục đích.** Dùng hình khi nó giải thích điều gì đó, không phải để lấp chỗ trống. Kiểm tra bản quyền ảnh và chắc chắn bạn có quyền dùng.
-- **Biểu đồ đọc được trong vài giây.** Đặt tiêu đề cho biểu đồ nói lên kết luận.
-- **Ghi chú diễn giả để nói, không để đọc.** Đừng đọc nguyên văn slide.
+**Kết quả mong đợi:** một bộ slide thô, mỗi dòng dàn ý thành một slide. Nó sẽ gọn gàng và hơi chung chung; vậy là bình thường.
 
-### Những lỗi hay gặp khi dùng AI
+### Mốc 5: Gọt và kiểm tra (15 phút)
 
-- AI viết quá nhiều chữ cho mỗi slide: yêu cầu giới hạn số gạch đầu dòng và số từ.
-- Số liệu hoặc trích dẫn bịa: đối chiếu với nguồn gốc, tham khảo thêm bài [AI bịa thông tin](@guide:hallucination).
-- Giọng chung chung, ai dùng cũng giống nhau: thêm một câu chuyện hoặc ví dụ thật của bạn.
-- Ảnh do AI tạo ra không phù hợp bối cảnh hoặc có chi tiết sai: xem kỹ trước khi dùng.
+Chạy bài kiểm tra theo thứ tự:
 
-## Tự động hóa, và điều gì nên làm bằng tay
+1. Chỉ đọc tiêu đề; chúng phải tự kể được câu chuyện.
+2. Xóa mọi slide mà tiêu đề bạn không nói nổi trong một hơi.
+3. Tô sáng mọi con số và mở nguồn của nó.
+4. Kiểm tra văn bản thay thế cho ảnh quan trọng.
+5. Xóa khoảng một phần ba số chữ.
 
-Khi bạn làm báo cáo tuần hoặc bài giảng lặp lại, có thể tự động hóa phần chuẩn bị nội dung: ví dụ gom ghi chú vào một bảng rồi để AI soạn nháp dàn ý slide. Công cụ như n8n làm được việc này, xem [tài liệu n8n](https://docs.n8n.io/) và bài [n8n cho người mới](@guide:n8n-tutorial-beginners). Nhưng chọn thông điệp, kể câu chuyện và luyện nói vẫn là việc của bạn; đó là phần khiến bài thuyết trình đáng nhớ. Tài liệu bạn trình bày cũng nên được dùng cho phù hợp với chính sách bảo mật của tổ chức, nhất là nếu có dữ liệu khách hàng hoặc số liệu nội bộ; hãy xem [trang trợ giúp Gemini Apps](https://support.google.com/gemini) hoặc chính sách của công cụ bạn dùng trước khi tải nội dung nhạy cảm lên.
+Rồi kiểm tra thiết kế: một ý một slide (nếu cần chữ "và" trong tiêu đề, hãy tách làm hai), chữ đọc được từ cuối phòng, một phông và hai màu theo mẫu có sẵn, không dùng ảnh trang trí vô nghĩa, có khoảng trắng, và ý nghĩa không chỉ dựa vào màu sắc.
 
-## Đi sâu: ngân sách slide, prompt kiểm soát và khi nào chọn công cụ nào
+**Kết quả mong đợi:** ít slide hơn, ít chữ hơn, mỗi con số đều truy được nguồn.
 
-**Ngân sách slide.** Quy tắc thô nhiều người dùng là khoảng một đến hai phút cho một slide nội dung; đây là kinh nghiệm chứ không phải quy định. Với bài nói 15 phút và phần hỏi đáp 3 phút, bạn có 12 phút nói: khoảng 6 đến 12 slide, và nếu mỗi slide cần giải thích lâu thì chọn đầu thấp. Hãy tự đo bằng cách luyện nói một lần với đồng hồ rồi điều chỉnh.
+### Mốc 6: Luyện nói thành tiếng (10 phút)
 
-**Prompt kiểm soát dài hơn mẫu ở trên**, dùng khi bạn đã có dàn ý (thay phần trong ngoặc vuông):
+Đọc to ghi chú diễn giả, bấm giờ một slide rồi nhân với số slide. Nếu vượt khung thời gian thì cắt slide, đừng nói nhanh hơn. Nhờ một đồng nghiệp, hoặc một trợ lý AI, đóng vai người nghe hay hoài nghi và liệt kê ba câu hỏi khó nhất, rồi chuẩn bị câu trả lời ngắn.
 
-```
-Tôi nói [N] phút cho [NGƯỜI NGHE]. Thông điệp duy nhất: [MỘT CÂU].
-Dàn ý: [DÁN]
-Trả về bảng 4 cột: số slide | tiêu đề (câu khẳng định) |
-nội dung (tối đa 3 gạch đầu dòng, mỗi dòng dưới 10 từ) | ghi chú diễn giả (2 câu).
-Quy tắc: không bịa số liệu, chỗ cần ghi "[cần số liệu]";
-slide nào không phục vụ thông điệp thì liệt kê riêng ở cuối để tôi cắt.
-```
+**Kết quả mong đợi:** một lần chạy thử có bấm giờ và ba câu trả lời đã chuẩn bị.
 
-Phần "liệt kê slide nên cắt" thường hữu ích nhất, vì nó buộc AI tự phê bình thay vì chỉ thêm.
+## Nếu không chạy được
 
-| Tình huống | Nên chọn | Đánh đổi |
+| Bạn thấy | Nguyên nhân có thể | Cách sửa |
 | --- | --- | --- |
-| Bài quan trọng, cần kiểm soát nội dung | Trợ lý chat soạn nội dung, bạn tự dựng | Mất công dán, nhưng ít bất ngờ |
-| Cần bản nháp nhanh trong phần mềm sẵn có | AI tích hợp trong ứng dụng trình chiếu | Phụ thuộc gói, ngôn ngữ, quyền của tổ chức |
-| Bài nội bộ lặp lại hằng tuần | Mẫu cố định + AI điền nội dung | Phải bảo trì mẫu |
+| Không thấy nút Copilot | Gói của bạn không có, hoặc tổ chức đã tắt | Xem trang hỗ trợ và hỏi quản trị viên; quay về cách dàn ý bằng chat rồi dựng tay |
+| Không dùng được Gemini trong Slides | Tính năng hiện chỉ trên máy tính, bằng tiếng Anh, cần gói đủ điều kiện | Đổi ngôn ngữ giao diện theo trang trợ giúp, hoặc dùng trợ lý chat |
+| Slide đầy chữ "lợi ích" chung chung | Đầu vào là chủ đề chứ không phải dàn ý | Xóa phần độn, tạo lại từ dàn ý đã sửa |
+| Biểu đồ nhìn thuyết phục nhưng số là bịa | Gợi ý hình ảnh không phải dữ liệu | Dựng lại biểu đồ từ số liệu đã kiểm tra |
+| Phông và màu không theo thương hiệu | Áp mẫu sau khi tạo | Áp mẫu trước, rồi mới chỉnh |
+| Ghi chú diễn giả đọc như bài văn | Yêu cầu xin "kịch bản" | Xin 2 đến 3 câu gợi nhớ |
 
-**Lỗi hay gặp:** tạo cả bộ 20 slide trước khi chốt thông điệp; tin biểu đồ do AI vẽ mà không đối chiếu số gốc; dùng ảnh không rõ bản quyền; tải số liệu nội bộ lên công cụ chưa được tổ chức cho phép; không luyện nói nên đến slide thứ ba vẫn lúng túng.
+## Đi sâu: prompt đặc tả slide và chọn đường đi
 
-**Khi lời khuyên này không áp dụng:** với bài nói ngắn vài phút hoặc bài kể chuyện cảm xúc, một hai slide hình ảnh (hoặc không slide) hiệu quả hơn bộ slide đầy đủ. Với báo cáo chính thức cần đúng mẫu của tổ chức, hãy bắt đầu từ mẫu có sẵn rồi mới nhờ AI điền nội dung.
+Một bản đặc tả tốt hơn một chủ đề. Dán đoạn này sau dàn ý đã sửa, thay phần trong ngoặc nhọn.
 
-Để lưu lại cách làm này thành thói quen, hãy tải [quy trình AI miễn phí](@res:free-workflow) và thêm bước "dàn ý bài nói, rồi slide" vào đó.
+```text
+Người nghe: <ai>. Thời lượng: <15 phút>. Mục tiêu: <một câu người nghe cần nhớ>.
+Tạo <10> slide từ dàn ý bên dưới. Mỗi slide gồm:
+1. Tiêu đề (một câu khẳng định, dưới 10 từ)
+2. Tối đa 3 gạch đầu dòng, mỗi dòng dưới 12 từ
+3. Ghi chú diễn giả (2-3 câu)
+4. Gợi ý hình (loại biểu đồ hoặc sơ đồ; không số liệu giả)
+Quy tắc: chỉ dùng sự kiện có trong dàn ý. Chỗ cần bằng chứng ghi "cần nguồn".
+Cuối cùng liệt kê riêng các slide không phục vụ thông điệp để tôi cắt.
+DÀN Ý: <dán>
+```
+
+Dòng cuối thường hữu ích nhất, vì nó buộc AI tự phê bình thay vì chỉ thêm.
+
+| Tình huống | Đường đi | Đánh đổi |
+| --- | --- | --- |
+| Có Copilot và mẫu thương hiệu | Tạo trong PowerPoint từ dàn ý hoặc tệp Word | Nhanh và đúng thương hiệu, nhưng vẫn phải sửa; phụ thuộc gói |
+| Không có Copilot | Trợ lý chat soạn đặc tả, dựng slide bằng tay | Nhiều thao tác hơn, kiểm soát đầy đủ, dùng được với mọi công cụ miễn phí |
+| Bài dựa trên tài liệu dài | Tóm tắt và kiểm tra trước, rồi mới viết đặc tả | Khởi động chậm, ít slide sai hơn nhiều |
+| Bài quan trọng, công khai | AI chỉ cho dàn ý, bạn tự viết slide | Chậm nhất, rủi ro thấp nhất |
+
+Bản nháp của AI có thể chứa số liệu bịa, nhận định lỗi thời hoặc nguồn không có thật, vấn đề được giải thích trong bài [AI bịa thông tin](@guide:hallucination). Hãy coi mọi con số là chưa kiểm chứng cho đến khi đối chiếu với nguồn gốc, và ghi nguồn trên slide hoặc trong ghi chú. Kiểm tra bản quyền ảnh, và tránh ảnh tổng hợp trông như thật về người có thật. Trong môi trường học thuật hoặc công việc, hãy xem quy định có yêu cầu nêu việc dùng AI không. Đừng dán tài liệu mật vào công cụ khi chưa đọc điều khoản và chưa được tổ chức cho phép; xem [dùng AI an toàn](@guide:safety). Nếu bài lặp lại hằng tuần, có thể tự động hóa phần chuẩn bị nội dung bằng n8n ([tài liệu](https://docs.n8n.io/), [n8n cho người mới](@guide:n8n-tutorial-beginners)), nhưng chọn thông điệp và luyện nói vẫn nên làm tay.
+
+**Khi lời khuyên này KHÔNG áp dụng.** Nếu bộ slide chủ yếu là ảnh chụp màn hình hay bảng dữ liệu, hoặc là bài pháp lý, tài chính cần câu chữ chặt chẽ, hãy dựng tay và chỉ dùng AI để tập câu hỏi. Với bài nói ngắn vài phút hoặc bài kể chuyện cảm xúc, một trang dàn ý (hoặc một hai slide hình) có thể hay hơn cả bộ slide. Với báo cáo chính thức cần đúng mẫu của tổ chức, hãy bắt đầu từ mẫu có sẵn rồi mới nhờ AI điền nội dung.
+
+Để biến quy trình này thành thói quen cho mọi bài nói, hãy tải [quy trình AI miễn phí](@res:free-workflow) và thêm bước "dàn ý bài nói, rồi mới đến slide".
 
 ## Tóm tắt nhanh
 
-- Bắt đầu từ bài nói: ai nghe, họ cần nhớ gì, bạn có bao nhiêu thời gian, rồi mới đến slide.
-- Quy trình: dàn ý thô, chia slide, nội dung gọn, ghi chú diễn giả, mẫu đơn giản, soát lại.
-- Yêu cầu AI giới hạn chữ trên slide và ghi "[cần số liệu]" thay vì bịa số.
-- Công cụ có ba nhóm: trợ lý chat, AI tích hợp trong phần mềm trình chiếu, công cụ chuyên làm slide; tính năng và gói thay đổi nên hãy xem trang chính thức.
-- Luôn soát số liệu, hình ảnh, bản quyền và luyện nói trước khi trình chiếu.
+- Viết thông điệp, người nghe và thời gian trước khi chạm vào công cụ.
+- Tạo dàn ý rõ trước, tự sửa, rồi mới biến thành slide.
+- Yêu cầu tiêu đề ngắn, số gạch đầu dòng giới hạn và "cần nguồn" thay vì số liệu bịa.
+- Xem trang trợ giúp hiện hành về tính năng, ngôn ngữ và gói; Gemini trong Slides hiện chỉ bằng tiếng Anh trên máy tính.
+- Gọt bản nháp: một ý một slide, chữ đọc được, hình có nghĩa.
+- Kiểm chứng mọi số liệu và hình, rồi luyện nói thành tiếng.
 
 ## Câu hỏi thường gặp
 

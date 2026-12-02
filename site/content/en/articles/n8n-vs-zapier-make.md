@@ -16,99 +16,61 @@ related: automation, free-workflow, n8n-tutorial-beginners, agents
 level: Beginner
 verified: 2026-12-02
 value: A stated-assumptions cost-counting method for task versus operation billing, a runnable n8n Code-node snippet that normalises AI labels, and a decision table including when not to automate.
+format: head-to-head
+opening: command-or-code
 ---
 
-Tom needed a small automation: when someone filled in a contact form, add the answer to a spreadsheet, have an AI summarise the message, and post that summary in the team chat. It was three steps, no more. Instead of reading comparison tables for a week, he built the same thing on three platforms in one afternoon. The result taught him more about **n8n vs Zapier vs Make** than any feature list could.
+```text
+runs per month x steps per run = billable units
+200 x 3 = 600   (a Zapier task, a Make operation or an n8n execution?)
+```
 
-This guide follows his experiment. We will describe what each tool is like to use, where each one shines, what to check on the pricing page and how to choose without regret. Product screens, limits and prices change often, so treat this as a way of thinking and confirm the details on each vendor's site.
+The arithmetic is trivial. The question in brackets is not, and it decides most of the **n8n vs Zapier vs Make** debate. All three connect apps with a visual editor, but each counts usage in a different unit, so a price page alone cannot tell you which is cheaper for your job.
 
-## The test: one simple automation, three builds
+This is a head-to-head comparison. It starts with the criteria, gives a verdict per criterion, then ends with "choose this if" rules. To keep it fair we use one reference job that contains the building blocks of nearly every automation: a form response arrives, a row is added to a spreadsheet, an AI model summarises the message in two sentences and labels it sales, support or other, and the summary is posted to a team chat. We describe how each tool is designed to handle it, based on vendor documentation, not on a benchmark we ran. Product screens, limits and prices change often, so confirm details on each vendor's site.
 
-The workflow Tom built has three steps after a trigger:
+## The criteria at a glance
 
-1. **Trigger:** a new response arrives from an online form.
-2. **Step one:** add a row to a spreadsheet.
-3. **Step two:** send the message text to an AI model with the instruction "summarise in two sentences and label it as sales, support or other".
-4. **Step three:** post the summary and label to a team chat channel.
-
-It is a good test because it contains the building blocks of nearly every automation: a trigger, data passing from one step to the next, one call to an AI model and a notification. If you are new to the idea, our [beginner's guide to AI automation](@guide:free-workflow) and the [n8n tutorial for beginners](@guide:n8n-tutorial-beginners) explain these pieces slowly.
-
-## How each platform thinks
-
-All three tools connect apps with a visual editor. The vocabulary differs, and the words matter because they affect how you are billed.
-
-| Platform | Main building blocks | Where it runs | Billing idea (check the live pricing page) |
+| Criterion | Zapier | Make | n8n |
 | --- | --- | --- | --- |
-| Zapier | A Zap with a trigger and actions | Hosted by Zapier | Plans are based on tasks, Zapier's unit for measuring usage |
-| Make | A scenario made of modules | Hosted by Make | Charged by operations, meaning module runs |
-| n8n | A workflow made of nodes | n8n Cloud, or self-hosted | Cloud is a paid subscription; self-hosting has its own license terms |
+| Unit of work | A Zap: a trigger plus actions | A scenario made of modules | A workflow made of nodes |
+| Usage unit (check the live pricing page) | Tasks | Operations, meaning module runs | Depends on edition and plan |
+| Where it runs | Hosted by Zapier | Hosted by Make | n8n Cloud, or self-hosted |
+| Editor style | Guided, step by step list | Visual canvas of connected circles | Node canvas with code and HTTP nodes |
+| Technical comfort needed | Lowest | Medium | Highest |
+| Maintenance | Vendor | Vendor | Vendor on Cloud, you if self-hosted |
 
-Zapier's glossary defines a [Zap as an automated workflow](https://help.zapier.com/hc/en-us/articles/8496181725453) and a task as its usage unit, noting that most actions use one task each. Check the pricing page for exactly which steps count. Make's help explains that an [operation](https://help.make.com/operations) is a module run that processes or checks data. n8n's documentation has a [license FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq) for its self-hosted Community edition, which is under the Sustainable Use License rather than a standard open-source license.
+For the definitions, Zapier's glossary describes a [Zap as an automated workflow](https://help.zapier.com/hc/en-us/articles/8496181725453) and a task as its usage unit, noting that most actions use one task each. Make's help explains that an [operation](https://help.make.com/operations) is a module run that processes or checks data. n8n's [license FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq) covers its self-hosted Community edition, which is under the Sustainable Use License rather than a standard open-source license, and its page on [choosing how to use n8n](https://docs.n8n.io/choose-how-to-use-n8n) compares Cloud and self-hosting.
 
-## Build 1: Zapier, the quickest first result
+If the pieces of an automation are new to you, our [beginner guide to free AI workflows](@guide:free-workflow) and the [n8n tutorial for beginners](@guide:n8n-tutorial-beginners) explain them slowly.
 
-Zapier felt like filling in a form. Tom picked the form app as the trigger, chose the spreadsheet action, mapped fields from dropdowns, added an AI step and finished with the chat message. He had a working test in a short time and never saw code.
+## Verdict, criterion by criterion
 
-**What stood out:**
+### Speed to a first working result
 
-- A very large catalogue of app connections and a guided, step-by-step editor.
-- Test data appears right after each step, which makes mistakes easy to see.
-- Multi-step workflows, such as this one, may need a paid plan depending on the current rules, so check which plan your design needs before you commit.
+**Zapier.** Its editor is closest to filling in a form: pick the form app as the trigger, pick the spreadsheet action, map fields from dropdowns, add the AI step, finish with the chat message. Test data appears after each step, which makes mistakes easy to see. Make asks you to think a little more at the start, and n8n expects the most from you the first time. Zapier is generally the fastest to learn.
 
-**Watch out for:** each action step counts toward your plan, so a workflow with many steps that runs often uses your allowance faster than you expect. Complex branching and loops are possible but can feel more cramped than on a canvas.
+### Seeing what your automation does
 
-## Build 2: Make, a canvas that shows the data
+**Make and n8n.** A canvas makes branches, filters and repeated items easier to picture than a linear list. Make's run history shows operations, which helps you understand what a run consumed. Zapier handles branching and loops, but they can feel more cramped.
 
-Make presents your automation as a diagram of connected circles. Tom had to think a little more at the start, but he liked that he could see each module and the data flowing out of it.
+### Flexibility for odd requirements
 
-**What stood out:**
+**n8n.** It lets you drop in a code node, call any web service with an HTTP request node and chain AI steps together. Its AI-oriented features suit agent-like workflows, which pair well with ideas from our [AI agents guide](@guide:agents). Make has strong built-in data tools for iterating over lists and transforming text. Zapier has the very large catalogue of app connections, but fewer low-level controls.
 
-- The visual canvas makes branches, filters and repeated items easier to picture.
-- Data handling tools, such as iterating over lists and transforming text, feel built in.
-- Operations are visible in the history, which helps you understand what a run consumed.
+### Cost model
 
-**Watch out for:** the terminology is its own, with scenarios, modules, bundles and operations. Because billing follows operations, a scenario that loops over many items can use many of them in one run. Read the [operations article](https://help.make.com/operations) before you design anything big.
+**No winner without counting.** Zapier counts tasks, Make counts operations, and n8n depends on edition. Multi-step workflows such as the reference job may need a paid Zapier plan depending on current rules, so check which plan your design needs before you commit. In Make, a scenario that loops over many items can use many operations in one run. The next section shows how to count.
 
-## Build 3: n8n, the most control and the most responsibility
+### Maintenance and data control
 
-n8n looks similar on screen: nodes joined by lines. The big difference is the freedom. Tom could drop in a code node, call any web service with an HTTP request node and even chain AI steps together. It also offers the option to run n8n on your own server.
-
-**What stood out:**
-
-- Strong support for technical users: expressions, code, custom HTTP calls and nested logic.
-- AI-oriented features for building agent-like workflows, which pair well with ideas from our [AI agents guide](@guide:agents).
-- Self-hosting is possible, which some teams like for data control. The [n8n license FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq) explains the terms of the free Community edition, and they are not the same as a standard open-source license.
-
-**Watch out for:** self-hosting means you handle installation, updates, backups, security and uptime. "Free" software is not free of effort. If you use n8n Cloud instead, you pay a subscription like with the others. Check n8n's current pricing and edition list, since which features belong to which plan can change.
-
-## What the experiment showed
-
-After three builds, Tom wrote down honest impressions:
-
-- **Speed to first result:** Zapier was easiest, with Make close behind. n8n took longer the first time.
-- **Seeing what is happening:** Make's canvas and n8n's node view are clearer for branching logic than a linear list.
-- **Flexibility:** n8n gave the most room for odd requirements.
-- **Maintenance:** hosted tools mean someone else keeps the servers running. n8n self-hosted means you do.
-
-None of this is a ranking. It is a description of different trade-offs, and your needs decide which trade-off matters.
-
-## A simple way to choose
-
-Ask five questions, in this order:
-
-1. **Who will maintain it?** If you want zero technical upkeep, pick a hosted platform.
-2. **How complex is the logic?** Simple linear flows suit any tool; many branches, loops and custom code favour Make or n8n.
-3. **How often will it run?** Estimate runs per month times steps per run, then compare that to each pricing model. Do not guess; use the vendor calculators and pricing pages.
-4. **Where may your data go?** For sensitive information, read each provider's security and data pages, and see our [guide to using AI safely](@guide:safety).
-5. **Does it connect to the apps you use?** Check that each app you need is supported, and whether the connector can do the exact action you want.
-
-If two tools tie, build your actual three-step workflow on both free options and keep the one that you understood fastest. You can also read our [best free AI tools](@guide:best-free-ai-tools) overview and the [prompt engineering guide](@guide:prompt-engineering-guide) for the AI step, because the quality of the prompt inside your automation matters as much as the platform.
+**Hosted tools win on effort, self-hosted n8n wins on control.** With Zapier, Make or n8n Cloud, someone else keeps the servers running. Self-hosted n8n means you handle installation, updates, backups, security and uptime. "Free" software is not free of effort. For sensitive information, read each provider's security and data pages and see our guide to [using AI safely](@guide:safety).
 
 ## Go deeper: count before you compare prices
 
-Price pages are hard to compare because the units differ. Do the counting yourself, with assumptions written down. Here is Tom's workflow: a trigger and three steps (sheet row, AI summary, chat post).
+Price pages are hard to compare because the units differ. Do the counting yourself, with assumptions written down.
 
-**Stated assumptions (replace with yours):** 200 form submissions a month, no failed runs, no retries, and an event-driven trigger. Confirm on each pricing page whether a trigger counts and how retries are billed.
+**Stated assumptions (replace with yours):** 200 form submissions a month, a trigger and three steps (sheet row, AI summary, chat post), no failed runs, no retries, and an event-driven trigger. Confirm on each pricing page whether a trigger counts and how retries are billed.
 
 - **Zapier:** about 3 action steps per run, so roughly 3 x 200 = 600 tasks a month if the trigger is free (verify this).
 - **Make:** about 4 modules per run if the trigger module counts, so roughly 4 x 200 = 800 operations. A scheduled trigger that polls every few minutes also spends operations when nothing new arrives, so prefer an instant (webhook) trigger where available.
@@ -116,7 +78,7 @@ Price pages are hard to compare because the units differ. Do the counting yourse
 
 If the workflow later loops over a list of 20 items, the Make and Zapier counts multiply by roughly 20 for the looped steps. That one design choice often matters more than the logo on the tool.
 
-**A snippet that works on any of them.** AI labels are messy: "Sales.", "sales", "Sales team". Normalise before you route. In n8n, a Code node set to "Run Once for All Items" can do it (Zapier and Make have text-formatting steps for the same job):
+**A snippet that works in the AI step of any of them.** AI labels are messy: "Sales.", "sales", "Sales team". Normalise before you route. In n8n, a Code node set to "Run Once for All Items" can do it (Zapier and Make have text-formatting steps for the same job):
 
 ```javascript
 // n8n Code node, mode: Run Once for All Items
@@ -129,18 +91,21 @@ return $input.all().map((item) => {
 });
 ```
 
-**Decision table**
+**Failure modes in all three:** webhooks that fail silently, expired app logins, an AI step returning text your next step cannot parse, and no alert when a run fails. Always add an error notification.
 
-| Your situation | Lean toward | Trade-off |
-| --- | --- | --- |
-| Non-technical, few simple flows | Zapier | Convenience versus per-step cost at volume |
-| Branching, lists, data reshaping | Make or n8n | Steeper learning curve |
-| Data must stay on your servers | Self-hosted n8n | You own updates, backups and security |
-| One flow, run twice a week | A hosted free tier or even a manual routine | Automation time may exceed the time saved |
+**When this advice does NOT apply.** Large teams with governance, audit or compliance needs should evaluate each vendor's security documentation and enterprise plans, not a three-step comparison. The same goes for high-volume pipelines, where a small custom script plus a queue may be cheaper and easier to test than any visual tool. And if a flow runs twice a week, a manual routine may beat all three, because the time to build can exceed the time saved.
 
-**Failure modes:** webhooks that fail silently, expired app logins, an AI step returning text your next step cannot parse, and no alert when a run fails. Always add an error notification.
+## Choose this if
 
-**When this advice does NOT apply.** Large teams with governance, audit or compliance needs should evaluate each vendor's security documentation and enterprise plans, not a three-step experiment. The same goes for high-volume pipelines, where a small custom script plus a queue may be cheaper and easier to test than any visual tool.
+Ask who will maintain it, how complex the logic is, how often it will run (runs times steps, compared with each pricing model) and whether your apps have connectors that can do the exact action you want. Then:
+
+**Choose Zapier if** you are non-technical, have a few simple linear flows, want the quickest first result and a large app catalogue, and accept paying per step at volume.
+
+**Choose Make if** your flows branch, loop over lists or reshape data, you like seeing the data move on a canvas, and you are willing to learn its vocabulary of scenarios, modules, bundles and operations.
+
+**Choose n8n if** you need code, custom HTTP calls or agent-style AI workflows, or your data must stay on your own servers, and you accept owning updates, backups and security (or paying for Cloud).
+
+**If two tools tie,** build your actual three-step workflow on both free options and keep the one you understood fastest. The quality of the prompt inside your automation matters as much as the platform, so see the [prompt engineering guide](@guide:prompt-engineering-guide) and our [best free AI tools](@guide:best-free-ai-tools) overview.
 
 ## Plan before you build
 

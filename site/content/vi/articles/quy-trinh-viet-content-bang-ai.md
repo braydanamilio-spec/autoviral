@@ -1,7 +1,7 @@
 ---
 id: ai-content-writing-workflow
-title: Quy trình viết content bằng AI: AI nháp, bạn duyệt
-description: Quy trình viết content bằng AI gồm 7 bước từ dàn ý, bản nháp đến kiểm chứng, giúp bạn viết nhanh hơn mà vẫn giữ giọng riêng và không đăng thông tin sai.
+title: Quy trình viết content bằng AI: 10 sai lầm và cách sửa
+description: Quy trình viết content bằng AI kể qua 10 sai lầm hay gặp: bỏ brief, đăng số liệu AI bịa, mất giọng riêng. Mỗi lỗi kèm nguyên nhân và cách sửa cụ thể.
 date: 2026-12-29
 publish_at: 2026-12-29T01:00
 order: 127
@@ -16,120 +16,118 @@ related: prompts, hallucination, free-workflow, prompt-engineering-guide
 level: Trung cấp
 value: A claim-ledger table and an extraction prompt that turn fact-checking into a repeatable step, plus a decision table for whether the AI or the human drafts first.
 verified: 2026-12-02
+format: mistakes
+opening: mistake
 ---
 
-Mai làm marketing cho một công ty phần mềm nhỏ. Tuần trước cô nhờ AI viết bài blog 1.500 chữ về quản lý dự án, đọc lướt thấy ổn nên đăng luôn. Hai ngày sau, một khách hàng nhắn lại: bài có một con số "theo khảo sát" mà họ tìm mãi không thấy nguồn, và hai đoạn nghe y hệt bài của đối thủ. Mai mất cả buổi sáng để gỡ bài và xin lỗi. Bài học của cô: AI viết nhanh, nhưng người ký tên dưới bài mới là người chịu trách nhiệm.
+Sai lầm phổ biến nhất khi viết content bằng AI cũng là sai lầm nhanh nhất: gõ "viết bài blog về X", dán kết quả, đổi tiêu đề rồi đăng. Trong chuỗi thao tác đó không có bước nào kiểm tra một con số, một cái tên hay một đường link. Khi một chi tiết sai, độc giả thấy trước bạn, và thứ mất đi là thứ mà mọi trang nội dung sống nhờ: lòng tin.
 
-Bài này trình bày một **quy trình viết content bằng AI** theo nguyên tắc đó: AI soạn nháp, con người sở hữu mọi nhận định. Bạn sẽ có bảy bước cụ thể, bảng phân vai giữa người và AI, và danh sách kiểm tra trước khi đăng. Quy trình áp dụng được cho blog, bài mạng xã hội, bản tin email hay tài liệu nội bộ.
+Bài này đi theo những sai lầm mà người ta hay mắc trong **quy trình viết content bằng AI**, theo đúng thứ tự chúng xảy ra. Mỗi sai lầm có ba phần: chuyện gì xảy ra, vì sao, và cách sửa. Gộp các cách sửa lại, bạn có một quy trình bảy bước trong đó AI nháp còn bạn chịu trách nhiệm từng nhận định. Chậm hơn bấm một nút, nhưng nhanh hơn tự viết tất cả.
 
-## Nguyên tắc nền: AI nháp, bạn chịu trách nhiệm
+Mô hình ngôn ngữ giỏi về cấu trúc, câu chữ và tốc độ. Nó yếu ở việc biết điều gì đúng, điều gì còn mới, và điều gì chính bạn đã trải qua. Nó có thể nói điều sai bằng giọng rất chắc chắn, hiện tượng được giải thích trong bài [AI bịa thông tin](@guide:hallucination). Sai lầm nào dưới đây cũng là một cách quên điều đó.
 
-Mô hình ngôn ngữ giỏi ở việc sắp xếp ý, đổi giọng văn và viết nhiều phiên bản. Nó yếu ở những thứ cần sự thật có thể kiểm chứng: số liệu, trích dẫn, ngày tháng, tên người. Nó có thể viết ra những điều nghe rất hợp lý nhưng sai, hiện tượng đã được giải thích trong bài [AI bịa thông tin](@guide:hallucination).
+## Sai lầm trước khi nháp
 
-Vì vậy hãy chia vai rõ ràng:
+### Sai lầm 1: Mở AI trước khi có brief
 
-| Việc | Ai làm chính | Lý do |
-| --- | --- | --- |
-| Chọn chủ đề và góc nhìn | Bạn | Chỉ bạn biết độc giả và mục tiêu |
-| Tìm tư liệu và nguồn | Bạn (AI hỗ trợ gợi ý hướng tìm) | Cần nguồn thật, có thể kiểm tra |
-| Dàn ý | AI đề xuất, bạn chọn | AI nhanh, bạn quyết định |
-| Bản nháp đầu | AI | Tiết kiệm thời gian nhất ở đây |
-| Kiểm chứng số liệu, trích dẫn | Bạn | Không ủy thác được |
-| Giọng văn, ví dụ riêng, kết luận | Bạn | Làm bài khác biệt |
+**Chuyện gì xảy ra:** bản nháp chung chung, đọc xong không ai thấy mình được nhắc tới.
 
-[Google cho biết](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) việc dùng AI không bị cấm, nhưng nội dung tạo hàng loạt chỉ để thao túng thứ hạng thì bị coi là spam. Điều họ khuyến khích là nội dung hữu ích, đáng tin, viết cho người đọc, như mô tả trong [hướng dẫn nội dung hữu ích của Google](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). Quy trình dưới đây đi theo tinh thần đó.
+**Vì sao:** chỗ nào bạn bỏ trống, mô hình sẽ điền bằng lựa chọn trung bình nhất. Không có độc giả, mục tiêu và phạm vi thì ra một bài trung bình.
 
-## Bước 1: Chốt góc nhìn trước khi mở AI
+**Cách sửa:** dành năm phút viết brief rồi dán vào mọi yêu cầu. Brief trả lời năm câu: độc giả là ai và đã biết gì, đọc xong họ làm được gì, cụm từ khóa chính là gì, bạn có trải nghiệm riêng nào mà bài khác không có, và điều gì nằm ngoài phạm vi. Cách đóng gói bối cảnh vào prompt có trong [hướng dẫn prompt engineering](@guide:prompt-engineering-guide), và [tài liệu prompt engineering của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) cũng nhấn mạnh chỉ dẫn rõ ràng.
 
-Trước khi gõ bất kỳ prompt nào, hãy trả lời bốn câu bằng chữ của chính bạn:
+### Sai lầm 2: Để AI tự cung cấp dữ kiện
 
-1. Bài viết cho ai, họ đang gặp vấn đề gì?
-2. Sau khi đọc, họ làm được gì mới?
-3. Bạn có trải nghiệm hoặc ví dụ riêng nào mà AI không có?
-4. Điều gì bạn muốn họ nhớ nhất?
+**Chuyện gì xảy ra:** bản nháp xuất hiện câu kiểu "theo khảo sát gần đây", kèm phần trăm, mà không ai chỉ ra được nguồn.
 
-Câu số 3 quyết định bài của bạn có giá trị hơn một bài AI chung chung hay không. Nếu chưa có câu trả lời, hãy phỏng vấn đồng nghiệp hoặc khách hàng thay vì nhờ AI bịa ví dụ.
+**Vì sao:** mô hình sinh ra văn bản hợp lý, không phải văn bản được truy xuất. Một con số nghe đúng dễ sinh ra như một con số đúng.
 
-## Bước 2: Thu thập tư liệu và nguồn thật
+**Cách sửa:** tự gom ba đến năm nguồn đáng tin trước: tài liệu chính thức, cơ quan chuẩn, bài nghiên cứu, ghi chép của bạn. Dán đoạn trích ngắn và dặn "chỉ dùng tư liệu này cho mọi khẳng định có dữ kiện". Một bước này giúp độ chính xác nhiều hơn mọi thứ bạn làm sau đó.
 
-Hãy tự gom nguồn: tài liệu chính thức, báo cáo, bài nghiên cứu, dữ liệu nội bộ. Ghi lại đường dẫn và ngày truy cập. Đây là "kho nguyên liệu" bạn sẽ đưa cho AI. Nếu bạn dùng công cụ AI có tìm kiếm web, vẫn phải mở từng nguồn để đọc, không dựa vào phần tóm tắt.
+### Sai lầm 3: Nhận luôn dàn ý đầu tiên
 
-## Bước 3: Lập dàn ý cùng AI
+**Chuyện gì xảy ra:** các mục lặp ý nhau, còn ý hay nhất bị chôn ở tiêu đề thứ năm.
 
-Đưa AI nguồn của bạn và yêu cầu một dàn ý. Ví dụ:
+**Cách sửa:** yêu cầu dàn ý kèm một dòng mục đích cho từng tiêu đề, rồi tự biên tập: xóa mục trùng, thêm mục bạn biết độc giả cần, đưa ý mạnh nhất lên sớm. Bảo AI ghi rõ ý nào lấy từ đoạn tư liệu nào, để sau này truy nguồn dễ hơn.
 
-"Bạn là biên tập viên. Độc giả: quản lý nhóm 5 đến 15 người, chưa dùng công cụ quản lý dự án. Mục tiêu: giúp họ chọn cách theo dõi công việc. Dựa duy nhất vào tư liệu tôi dán bên dưới, đề xuất dàn ý với 5 đến 6 mục, mỗi mục một câu mô tả và ghi rõ ý nào đến từ đoạn nào của tư liệu."
+## Sai lầm khi nháp
 
-Yêu cầu ghi rõ ý nào đến từ đâu là mẹo quan trọng: nó giúp bạn truy lại nguồn ở bước kiểm chứng. Nếu cần thêm kỹ thuật viết prompt, hãy xem [cách viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
+### Sai lầm 4: Xin cả bài trong một lần
 
-## Bước 4: Cho AI viết bản nháp từng phần
+**Chuyện gì xảy ra:** bạn nhận 1.500 chữ nhìn như xong nhưng rất khó soát. Lỗi ẩn trong khối lượng.
 
-Đừng yêu cầu cả bài 2.000 chữ trong một lần. Hãy làm theo từng mục:
+**Vì sao:** đầu ra dài thì khó kiểm soát, và trong cuộc trò chuyện rất dài, chi tiết ở đầu có thể trôi khỏi tầm nhìn của mô hình, xem bài [cửa sổ ngữ cảnh](@guide:context).
 
-1. Dán dàn ý đã chốt và đoạn tư liệu liên quan.
-2. Yêu cầu viết một mục, độ dài và giọng văn rõ ràng, ví dụ "giọng thân mật, xưng bạn, câu ngắn".
-3. Thêm ràng buộc: "không thêm số liệu hoặc trích dẫn không có trong tư liệu; chỗ nào cần dữ liệu thì chèn [CẦN NGUỒN]".
-4. Đọc ngay mục đó, sửa trước khi sang mục tiếp theo.
+**Cách sửa:** nháp từng mục, mỗi lần đưa brief, dàn ý và đúng đoạn tư liệu mục đó cần. Một khung dùng lại được:
 
-Dấu [CẦN NGUỒN] là một thủ thuật nhỏ nhưng hiệu quả, vì nó biến lỗ hổng kiến thức thành thứ bạn nhìn thấy được, thay vì để AI âm thầm lấp bằng điều bịa.
+```text
+Chỉ dùng các đoạn tư liệu bên dưới, viết mục "[tiêu đề mục]" cho [độc giả].
+Giọng văn: [giọng]. Độ dài: khoảng [N] chữ.
+Câu nào không có trong tư liệu thì gắn [CẦN NGUỒN].
+Không bịa số liệu, trích dẫn hay đường link.
+Tư liệu: [dán vào]
+```
 
-## Bước 5: Kiểm chứng từng nhận định
+Dấu [CẦN NGUỒN] biến chỗ hổng của mô hình thành danh sách việc cho bạn.
 
-Đây là bước không thể bỏ. Hãy in hoặc mở bản nháp và gạch dưới mọi thứ có thể sai:
+### Sai lầm 5: Mỗi mục nghe như một tác giả khác
 
-- con số, phần trăm, giá tiền, ngày tháng
-- tên người, tên công ty, chức danh
-- câu trích dẫn và tên nghiên cứu
-- khẳng định về luật, y tế, tài chính
-- tính năng của sản phẩm, vì tính năng thay đổi nhanh
+**Chuyện gì xảy ra:** mục ba thân mật, mục bốn lại như sách hướng dẫn sử dụng.
 
-Với mỗi mục, tìm lại nguồn gốc và đối chiếu. Không tìm được thì xóa hoặc đổi thành câu không khẳng định. Đừng nhờ chính AI "kiểm tra lại" rồi xem như xong, vì nó có thể xác nhận chính điều nó vừa bịa.
+**Cách sửa:** ghi vào brief ghi chú giọng văn (hai ba đặc điểm, kèm một đoạn mẫu bạn tự viết), rồi đọc to cả bài một lượt liền mạch. Chỗ nào gượng, đổi sang cách nói tự nhiên của tiếng Việt.
 
-## Bước 6: Biên tập để có giọng riêng
+## Sai lầm khi kiểm chứng
 
-Sau khi sự thật đã ổn, hãy biến bản nháp thành bài của bạn:
+### Sai lầm 6: Coi "nghe có lý" là "đúng"
 
-- Viết lại mở bài bằng một cảnh hoặc câu chuyện có thật.
-- Thêm ví dụ, số liệu nội bộ và ý kiến của bạn.
-- Cắt những câu sáo như "trong thời đại số ngày nay".
-- Đọc to bài để bắt chỗ gượng, rồi đổi sang cách nói tự nhiên của tiếng Việt.
-- Kiểm tra bài có quá giống nguồn nào không, và diễn đạt lại bằng lời của bạn.
+**Chuyện gì xảy ra:** một ngày tháng sai, một cái tên viết nhầm hoặc một câu trích bịa được đăng.
 
-Có thể nhờ AI làm biên tập viên phản biện: "Chỉ ra đoạn nào mơ hồ, lặp ý hoặc thiếu ví dụ, không viết lại." Đây là dùng AI để thấy lỗi, không phải để thay bạn nghĩ.
+**Vì sao:** văn trôi chảy tạo cảm giác có thẩm quyền. Mắt ta lướt theo giọng văn chứ không theo bằng chứng.
 
-## Bước 7: Kiểm tra cuối và đăng
+**Cách sửa:** đọc bản nháp với một cây bút nhấn. Con số và ngày tháng phải tìm được trong nguồn, nếu không thì xóa. Tên và chức danh phải xác nhận chính tả và vai trò. Trích dẫn chỉ giữ khi truy được nguồn gốc. Tính năng và giá sản phẩm thay đổi nhanh, hãy mở trang chính thức hiện hành hoặc viết "xem trang giá hiện tại". Nội dung về sức khỏe, pháp lý, tiền bạc, an toàn cần cẩn thận hơn, đôi khi cần chuyên gia duyệt. Và đừng nhờ chính AI "kiểm tra lại" rồi coi như xong, vì nó có thể xác nhận điều nó vừa bịa.
 
-Trước khi bấm đăng, hãy chạy qua danh sách:
+### Sai lầm 7: Đăng link mà chưa mở
 
-- Mọi số liệu đều có nguồn và bạn đã mở nguồn đó.
-- Bài có ví dụ hoặc góc nhìn mà chỉ bạn có.
-- Không có thông tin nhạy cảm của khách hàng hay công ty, xem thêm [thói quen dùng AI an toàn](@guide:safety).
-- Hình ảnh và phụ đề có giấy phép rõ ràng.
-- Nếu nền tảng hoặc công ty yêu cầu ghi chú việc dùng AI, bạn đã làm.
-- Một người khác đã đọc qua nếu bài quan trọng.
+**Chuyện gì xảy ra:** một trích dẫn trông thật, có tên nguồn và đường link nghe hợp lý, nhưng trang không tồn tại hoặc nói điều khác.
 
-Về bản quyền, [Cơ quan Bản quyền Hoa Kỳ](https://www.copyright.gov/ai/) nêu rằng chỉ nhập prompt thì chưa đủ để người dùng được coi là tác giả của kết quả, trong khi phần do con người sáng tạo, chỉnh sửa và sắp xếp có thể được bảo hộ. Đó là quan điểm của Hoa Kỳ, hãy tìm hiểu quy định nơi bạn làm việc. Điều này cũng là một lý do để bạn biên tập sâu thay vì đăng nguyên bản AI.
+**Cách sửa:** mở từng link và xác nhận nó thực sự ủng hộ câu đang gắn với nó. Phần "Đi sâu hơn" bên dưới có một sổ nhận định và một dòng lệnh giúp việc này nhanh hơn.
 
-## Mở rộng quy trình khi đã quen
+### Sai lầm 8: Bỏ phần chỉ mình bạn viết được
 
-Khi quy trình ổn, bạn có thể:
+**Chuyện gì xảy ra:** bài đúng nhưng dễ quên, giống hệt kết quả đầu tiên trên Google.
 
-- Lưu prompt của từng bước thành khung dùng lại, xem [prompt mẫu cho công việc văn phòng](@guide:prompt-templates-for-work).
-- Biến bài viết thành video ngắn bằng cách [làm video miễn phí](@guide:free-ai-video-tools).
-- Nếu bạn làm kênh, tham khảo [AI cho người làm YouTube](@guide:ai-for-youtube-creators).
-- Tự động hóa các bước lặp lại như lưu bản nháp vào đúng thư mục bằng [n8n](@guide:n8n-tutorial-beginners), nhưng giữ bước kiểm chứng là việc của con người.
+**Cách sửa:** thêm ít nhất một ví dụ thật cho mỗi mục lớn: lỗi bạn từng mắc, tấm ảnh bạn tự chụp, kết quả bạn tự đo, quan điểm của bạn và lý do. Không bao giờ bịa trải nghiệm chưa từng xảy ra. Nếu chưa có, hãy phỏng vấn đồng nghiệp hoặc khách hàng.
 
-## Đi sâu hơn: sổ nhận định và khi nào nên viết trước, AI sau
+## Sai lầm khi đăng
 
-### Sổ nhận định (claim ledger)
+### Sai lầm 9: Không đọc Google và luật nói gì
 
-Ở bước kiểm chứng, đừng chỉ gạch dưới. Hãy lập một bảng nhỏ, mỗi nhận định một dòng:
+**Chuyện gì xảy ra:** hai kiểu sai ngược nhau. Người thì giấu chuyện dùng AI vì sợ. Người thì đăng hàng chục trang mỏng vì công cụ làm quá dễ.
 
-| # | Nhận định trong bài | Loại | Nguồn (link) | Đã mở nguồn? | Quyết định |
-| --- | --- | --- | --- | --- | --- |
-| 1 | [câu hoặc con số] | số liệu / tên / tính năng / luật | [URL] | có / không | giữ / sửa / xóa |
+**Vì sao:** cả hai đều bỏ qua nguồn gốc. Hướng dẫn của Google nói dùng AI tạo nội dung tự nó không vi phạm, nhưng sản xuất hàng loạt trang không thêm giá trị cho người đọc có thể vi phạm chính sách spam, và nội dung được đánh giá theo mức hữu ích, đáng tin. Hãy đọc bản hiện hành về [nội dung do AI tạo](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) và [nội dung ưu tiên người đọc](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) để biết nguyên văn.
 
-Quy tắc: dòng nào "chưa mở nguồn" thì không được đăng. Bạn có thể nhờ AI trích sẵn danh sách nhận định từ bản nháp để điền bảng:
+**Cách sửa:** đăng ít trang hơn nhưng có giá trị thật. Thêm một dòng ngắn về cách dùng AI nếu người đọc có lý do để thắc mắc, và đừng ghi AI là tác giả. Về quyền sở hữu, [Cơ quan Bản quyền Hoa Kỳ](https://www.copyright.gov/ai/) cho biết bản quyền cần có tác giả là con người, chỉ nhập prompt thì thường chưa đủ để được coi là tác giả, còn phần con người chỉnh sửa và chọn lọc có thể được bảo hộ. Đó là quan điểm của Hoa Kỳ, quy định ở nơi bạn làm việc có thể khác.
+
+### Sai lầm 10: Dán tư liệu mật vào công cụ chưa kiểm tra
+
+**Chuyện gì xảy ra:** thông tin khách hàng hay kế hoạch chưa công bố nằm trong một công cụ mà bạn chưa đọc chính sách dữ liệu.
+
+**Cách sửa:** bỏ hoặc che chi tiết nhạy cảm, và xem phần cơ bản trong [thói quen dùng AI an toàn](@guide:safety). Bạn cũng không cần bộ công cụ trả phí: bài [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) và [quy trình AI miễn phí](@guide:free-workflow) chỉ cách ghép các gói miễn phí. Khi quy trình thủ công đã ổn, có thể tự động một phần bằng [n8n](@guide:n8n-tutorial-beginners). Nếu bài viết của bạn sẽ thành kịch bản video, hãy xem tiếp [AI cho người làm YouTube](@guide:ai-for-youtube-creators) và [cách viết prompt tốt hơn](@guide:prompts).
+
+## Đi sâu hơn: sổ nhận định, kiểm tra link và bảng giao việc
+
+Sai lầm 6 và 7 tồn tại dai dẳng vì việc kiểm chứng chỉ nằm trong đầu. Viết ra giấy thì mới lặp lại được.
+
+### Sổ nhận định
+
+Chép vào một ghi chú, mỗi nhận định kiểm chứng được là một dòng:
+
+```text
+# | nhận định (nguyên văn)        | loại     | link nguồn bạn đã mở | câu/số trong nguồn | trạng thái
+1 | [câu hoặc con số trong bài]   | số liệu  | [URL]                | [dán đúng dòng]    | giữ / sửa / xóa
+```
+
+Nhận định chưa mở nguồn thì xóa hoặc viết lại thành trải nghiệm của chính bạn. "Giữ" nghĩa là bạn đã thấy con số trong nguồn, không phải AI bảo là có. Bạn có thể nhờ AI chỉ liệt kê, không đánh giá:
 
 ```text
 Đọc bản nháp trong <ban_nhap>. Chỉ liệt kê, không sửa: mọi con số, tên riêng,
@@ -140,53 +138,62 @@ kèm câu gốc. Không đánh giá đúng sai.
 </ban_nhap>
 ```
 
-AI ở đây chỉ làm việc liệt kê, còn việc đúng sai vẫn do bạn kiểm tra với nguồn.
+### Kiểm tra link nhanh
 
-### Chọn thứ tự: AI nháp trước hay bạn nháp trước
+Lưu bản nháp thành `draft.md` rồi chạy trong terminal. Lệnh in mã HTTP của từng link:
 
-| Tình huống | Chọn | Vì sao |
+```bash
+grep -oE 'https?://[^ )>"]+' draft.md | sort -u | while read u; do
+  printf '%s %s\n' "$(curl -s -o /dev/null -L -m 15 -w '%{http_code}' "$u")" "$u"
+done
+```
+
+Mã 200 chỉ chứng minh trang tồn tại, bạn vẫn phải mở ra đọc. Mã 404 hay lỗi thường nghĩa là link bị bịa hoặc đã chuyển.
+
+### Giao gì cho AI, giữ gì cho mình
+
+| Bước | Giao cho AI? | Điều kiện |
 | --- | --- | --- |
-| Chủ đề bạn rành, cần nhanh | AI nháp từ dàn ý và tư liệu của bạn | Bạn đủ kiến thức bắt lỗi |
-| Chủ đề mới, có rủi ro (y tế, luật, tài chính) | Bạn viết ý chính trước, AI chỉ biên tập | Không đủ kiến thức thì không kiểm chứng nổi bản nháp AI |
-| Bài mang tính cá nhân, câu chuyện, quan điểm | Bạn viết, AI phản biện | Giọng riêng là giá trị chính |
+| Các phương án dàn ý, tiêu đề | Có | Bạn chọn và biên tập |
+| Bản nháp một mục | Có | Chỉ từ tư liệu bạn đưa |
+| Số liệu, trích dẫn, khẳng định pháp lý hay y tế | Không | Có nguồn rồi mới viết |
+| Ví dụ và quan điểm | Không | Phải là của bạn |
+| Đọc lại lần cuối | Không | Bạn giữ nút đăng |
 
-### Lỗi thường gặp
+Với chủ đề rủi ro cao như y tế, luật, tài chính thì đảo thứ tự: bạn viết ý chính trước, AI chỉ biên tập, vì không đủ kiến thức thì không kiểm chứng nổi bản nháp AI. Hai kiểu hỏng nữa từ thực tế: **lỗi thời một cách tự tin**, khi tính năng và giá được mô tả theo thời điểm huấn luyện của mô hình, và **nhạt vì đồng thuận**, bài đúng nhưng giống hệt mọi bài khác.
 
-- Nhờ AI "thêm số liệu cho thuyết phục" rồi đăng, đây là cách nhanh nhất để đăng thông tin bịa.
-- Giữ nguyên các tiêu đề và cấu trúc "ai viết cũng giống nhau".
-- Dán tư liệu nội bộ mật vào công cụ khi chưa kiểm tra chính sách dữ liệu.
-- Nhờ AI tự kiểm tra bản nháp của chính nó rồi coi là đã xác minh.
+**Khi nào lời khuyên này không áp dụng:** với ghi chú cá nhân, bản nháp nội bộ hay một bài ngắn trên mạng xã hội, sổ nhận định đầy đủ là quá nặng, chỉ cần soát tên và số rồi đăng. Với lời khuyên y tế, pháp lý, tài chính, không quy trình nào thay được việc người có chuyên môn duyệt.
 
-**Khi nào lời khuyên này không áp dụng:** với ghi chú nội bộ, nháp ý tưởng hay bài ít rủi ro, một sổ nhận định đầy đủ là quá nặng, chỉ cần đọc lại cẩn thận. Sổ này đáng công khi bài có số liệu, hứa hẹn hoặc nhắc tới người và công ty thật.
+## Dựng quy trình của riêng bạn
 
-Để có sườn quy trình in ra dùng ngay, hãy xem [quy trình AI miễn phí](@res:free-workflow) rồi điền công cụ bạn chọn vào từng bước.
+Muốn có sẵn khung? Hãy tải [quy trình AI miễn phí](@res:free-workflow) và ghép bảy bước vào công cụ bạn đang dùng, thêm một cột ghi ai kiểm tra phần nào.
 
 ## Tóm tắt nhanh
 
-- AI soạn nháp, con người chịu trách nhiệm về mọi nhận định trong bài.
-- Chốt góc nhìn và gom nguồn thật trước khi nhờ AI viết.
-- Yêu cầu AI chỉ dùng tư liệu bạn đưa và đánh dấu chỗ thiếu nguồn.
-- Kiểm chứng số liệu, tên, trích dẫn và tính năng sản phẩm bằng nguồn gốc, không nhờ AI tự kiểm tra.
-- Biên tập để thêm ví dụ riêng và giọng văn của bạn, đây mới là giá trị khác biệt.
+- Dùng AI cho cấu trúc và tốc độ, giữ dữ kiện, trải nghiệm và phán đoán cho mình.
+- Viết brief trước, đưa tư liệu cho mô hình và cấm bịa số liệu, trích dẫn, link.
+- Nháp từng mục để soát được từng phần.
+- Kiểm chứng mọi nhận định và mở mọi link trước khi đăng.
+- Thêm ví dụ thật chỉ bạn có, và trung thực về cách dùng AI.
 
 ## Câu hỏi thường gặp
 
 ### Viết content bằng AI có bị Google phạt không?
 
-Theo hướng dẫn của Google, việc dùng AI không tự nó bị cấm. Vấn đề là nội dung kém giá trị hoặc sản xuất hàng loạt chỉ để thao túng thứ hạng. Nội dung hữu ích, chính xác và có góc nhìn riêng thì được đánh giá theo cùng tiêu chuẩn như nội dung do người viết.
+Theo hướng dẫn của Google, dùng AI không tự nó bị cấm. Vấn đề là nội dung kém giá trị hoặc sản xuất hàng loạt chỉ để thao túng thứ hạng. Nội dung hữu ích, chính xác, có góc nhìn riêng được đánh giá cùng tiêu chuẩn với nội dung do người viết.
 
 ### Có cần ghi chú là bài có dùng AI không?
 
-Tùy nền tảng, tổ chức và kỳ vọng của độc giả. Google gợi ý cân nhắc cho người đọc biết cách nội dung được tạo khi điều đó hợp lý. Với bài về y tế, tài chính hoặc nội dung học thuật, hãy minh bạch hơn.
+Tùy nền tảng, tổ chức và kỳ vọng của độc giả. Google gợi ý cân nhắc cho người đọc biết cách nội dung được tạo khi điều đó hợp lý. Với bài về y tế, tài chính hay học thuật, hãy minh bạch hơn.
 
-### Làm sao để bài AI nghe không máy móc?
+### Làm sao để AI không bịa số liệu trong bản nháp?
 
-Viết lại phần mở bài bằng câu chuyện thật, thêm ví dụ từ công việc của bạn, rút ngắn câu và cắt các cụm sáo rỗng. Cho AI một đoạn mẫu giọng văn bạn thích cũng giúp bản nháp gần với phong cách của bạn hơn.
+Đưa nó đoạn tư liệu, dặn chỉ dùng tư liệu đó và gắn dấu cho câu không có nguồn. Sau đó tự kiểm tên, số, trích dẫn và link bằng nguồn gốc.
 
-### Nên dùng công cụ AI nào để viết content?
+### Bài viết nhờ AI nháp thì ai sở hữu bản quyền?
 
-Các trợ lý phổ biến như ChatGPT, Claude hay Gemini đều làm được bước nháp và biên tập. Mỗi công cụ có điểm mạnh riêng và tính năng thay đổi nhanh, hãy thử cùng một prompt trên hai công cụ rồi chọn cái hợp giọng văn của bạn.
+Phụ thuộc quốc gia và mức đóng góp sáng tạo của con người. Cơ quan Bản quyền Hoa Kỳ yêu cầu có tác giả là con người, nên với nội dung quan trọng hãy xem hướng dẫn chính thức hoặc hỏi luật sư.
 
-### Mất bao lâu để quen quy trình này?
+### Bước biên tập nên mất bao lâu?
 
-Thường chỉ vài bài viết đầu tiên bạn sẽ thấy nhịp. Phần tốn thời gian nhất lúc đầu là bước kiểm chứng, nhưng đó là phần giữ uy tín của bạn nên không nên cắt bớt.
+Không có tỷ lệ cố định. Với chủ đề nhiều dữ kiện, hãy dự trù kiểm chứng và phần thêm ví dụ riêng chiếm một phần lớn thời gian, và đừng cắt chúng để tiết kiệm vài phút.

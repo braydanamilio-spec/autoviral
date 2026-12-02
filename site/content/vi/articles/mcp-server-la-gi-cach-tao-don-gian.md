@@ -16,153 +16,144 @@ related: mcp, agents, safety, n8n-tutorial-beginners
 level: Trung cấp
 verified: 2026-12-02
 value: A short, path-traversal-safe read-only MCP server skeleton in Python with logging to stderr, plus a decision framework for which tools are safe to add next.
+format: mini-project
+opening: quote-from-docs
 ---
 
-Một buổi tối, Khoa muốn trợ lý AI của mình biết xem danh sách ghi chú trong một thư mục, không hơn không kém. Anh không cần nó mở email, không cần nó chạm vào tài khoản ngân hàng, càng không cần nó xóa tệp. Anh viết một chương trình rất nhỏ, chỉ có một chức năng "liệt kê và đọc ghi chú", rồi đăng ký nó với ứng dụng AI. Khi hỏi "tuần này mình ghi gì về dự án A", trợ lý tự gọi công cụ đó, đọc các tệp và trả lời. Một công cụ nhỏ, an toàn, và thấy ngay nó hoạt động.
+Diễn giải theo tài liệu chính thức: MCP (Model Context Protocol) là chuẩn mở để kết nối ứng dụng AI với công cụ và dữ liệu bên ngoài, và [phần tổng quan kiến trúc](https://modelcontextprotocol.io/docs/learn/architecture) chia nó thành ba vai: host, client và server. Bài này là một dự án nhỏ dựa trên ý đó. Trong 30 đến 60 phút, bạn sẽ dựng một **MCP server** có đúng một tool chỉ đọc, nối nó vào một ứng dụng AI và xem trợ lý tự gọi nó. Nếu muốn nắm khái niệm trước, hãy đọc bài [MCP là gì](@guide:mcp).
 
-Chương trình nhỏ của Khoa chính là một **MCP server**. Nếu bạn đang hỏi **MCP server là gì và tạo một cái đơn giản thế nào**, bài này sẽ dẫn bạn đi từ khái niệm đến quy trình dựng từng bước, những lỗi dễ gặp và cách giữ cho nó an toàn. Bài chỉ dán một đoạn mã tối thiểu vì các SDK được cập nhật liên tục và cú pháp có thể đổi. Hãy làm theo hướng dẫn chính thức của Model Context Protocol để có mã mới nhất. Nếu chưa biết MCP là gì, hãy đọc trước bài [MCP là gì](@guide:mcp).
+## Bạn sẽ dựng gì
 
-## MCP server là gì?
+Một server có thể cung cấp ba loại khả năng: **tools** (hàm mô hình có thể gọi), **resources** (dữ liệu để đọc) và **prompts** (mẫu prompt dùng lại). Bạn sẽ làm một tool tên `list_tasks`, đọc một tệp văn bản ngắn chứa danh sách việc. Không có gì có thể xóa, gửi hay sửa. Ba bên tham gia:
 
-MCP (Model Context Protocol) là chuẩn mở để ứng dụng AI kết nối với công cụ và dữ liệu. Trong đó, **server** là chương trình nhỏ phơi ra những khả năng mà ứng dụng AI có thể dùng. Tài liệu chính thức nêu ba loại khả năng:
-
-- **Tools**: các hàm mô hình có thể gọi, thường cần sự chấp thuận của người dùng.
-- **Resources**: dữ liệu dạng tệp mà ứng dụng có thể đọc, như nội dung tệp hay phản hồi từ API.
-- **Prompts**: mẫu prompt viết sẵn để giúp người dùng làm một việc cụ thể.
-
-Với server đầu tiên, hãy tập trung vào **tools**, vì đó là phần dễ hình dung và thấy kết quả ngay. Về mặt vai trò, ứng dụng AI (host) chứa client MCP, nói chuyện với server của bạn, còn mô hình quyết định có gọi tool hay không dựa trên yêu cầu của bạn. Bài [AI agent là gì](@guide:agents) giải thích vì sao khả năng "gọi công cụ" là nền tảng để AI làm được nhiều việc hơn là chỉ trò chuyện.
-
-## Chọn đúng việc đầu tiên
-
-Điều quan trọng nhất khi dựng server đầu tiên là **chọn một việc nhỏ, chỉ đọc, ít rủi ro**. Ví dụ tốt:
-
-- liệt kê và đọc các tệp ghi chú trong một thư mục bạn chỉ định
-- tra một bảng dữ liệu nhỏ như danh sách từ vựng
-- trả về thời gian hoặc thông tin thời tiết từ một API công khai (đây cũng là ví dụ mà hướng dẫn chính thức dùng: một server thời tiết với hai tool)
-
-Ví dụ nên tránh lúc đầu: gửi email, xóa tệp, thanh toán, ghi vào cơ sở dữ liệu thật. Những việc đó nên đến sau khi bạn đã hiểu cách tool được gọi và đã có bước xác nhận.
-
-## Quy trình dựng từng bước
-
-Dưới đây là quy trình chung, bạn có thể áp dụng bằng Python, TypeScript hoặc ngôn ngữ khác có SDK.
-
-1. **Đọc hướng dẫn chính thức** trên trang Model Context Protocol (mục "Build an MCP server") và chọn ngôn ngữ bạn quen. Hướng dẫn có tab Python và TypeScript.
-2. **Chuẩn bị môi trường**: cài ngôn ngữ, trình quản lý gói và SDK MCP theo hướng dẫn. Bạn nên tạo một thư mục dự án riêng.
-3. **Tạo đối tượng server** với một cái tên ngắn, rồi **khai báo tool đầu tiên**: tên, mô tả bằng lời rõ ràng, tham số và phần xử lý. Theo tài liệu, SDK có thể dùng chú thích kiểu và mô tả hàm để tự sinh định nghĩa tool.
-4. **Viết phần xử lý chỉ đọc**: ví dụ đọc tệp trong một thư mục cố định. Tuyệt đối không cho tham số cho phép thoát ra ngoài thư mục đó.
-5. **Chạy server bằng giao thức stdio**, cách phổ biến để ứng dụng desktop khởi động server cục bộ.
-6. **Đăng ký server với ứng dụng AI** bằng cách thêm vào cấu hình, rồi khởi động lại ứng dụng.
-7. **Thử và quan sát**: hỏi một câu cần dùng tool, xem ứng dụng xin phép gọi ra sao, và kiểm tra kết quả.
-
-### Đăng ký server với ứng dụng
-
-Với Claude Desktop, hướng dẫn chính thức chỉ bạn thêm server vào tệp cấu hình `claude_desktop_config.json`, trong khóa `mcpServers`. Mỗi server có một tên, một lệnh để chạy và danh sách đối số. Dạng cấu hình (đường dẫn chỉ là ví dụ) như sau:
-
-```json
-{
-  "mcpServers": {
-    "ghi-chu": {
-      "command": "uv",
-      "args": ["--directory", "/DUONG/DAN/TUYET/DOI/ghi-chu", "run", "server.py"]
-    }
-  }
-}
+```text
+ [ Host: Claude Desktop / IDE ]
+        |  chứa
+ [ Client ] ---- một kết nối ---- [ Server: tasks_server.py của bạn ]
+                                              |
+                                        cong_viec.txt (chỉ đọc)
 ```
 
-Hai lưu ý từ tài liệu: dùng đường dẫn tuyệt đối, và đôi khi bạn cần ghi đường dẫn đầy đủ của lệnh trong trường `command`. Các ứng dụng khác nhau có cách cấu hình riêng, nên hãy xem tài liệu của ứng dụng bạn dùng. Claude Code cũng hỗ trợ MCP để kết nối với công cụ bên ngoài, và tài liệu của nó có phần hướng dẫn riêng.
+Điều kiện: Python 3.10 trở lên và SDK Python của MCP như hướng dẫn chính thức [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server). Tên trong SDK đổi giữa các bản, nên hãy làm theo hướng dẫn đó để có lệnh mới nhất. Mã dưới đây được chúng tôi chỉnh từ phần quickstart Python của hướng dẫn, chưa thử trên mọi phiên bản SDK.
 
-## Lỗi thường gặp: đừng in ra stdout
+Chúng ta dùng **stdio**: một tiến trình cục bộ do host khởi động, không mở cổng mạng và không phải thiết kế đăng nhập. Kiểu truyền còn lại, Streamable HTTP, dành cho server từ xa và cần xác thực đàng hoàng (tài liệu khuyên dùng OAuth cho token), nên hãy để sau.
 
-Đây là lỗi làm nhiều người mới mất cả buổi. Với server chạy bằng stdio, tài liệu chính thức nói rõ: **không bao giờ ghi ra stdout**, vì việc đó làm hỏng các thông điệp JSON-RPC và khiến server ngừng hoạt động. Trong Python, lệnh `print()` mặc định ghi ra stdout, nên hãy tránh nó hoàn toàn trong server stdio. Thay vào đó, hãy dùng module logging, vốn ghi ra stderr. Với server chạy qua HTTP thì ghi log ra stdout không gây vấn đề.
+## Cột mốc 1: tạo tệp công việc
 
-Một số lỗi khác thường gặp:
+Tạo một thư mục và một tệp `cong_viec.txt` với ba bốn dòng, ví dụ "Gửi báo cáo tuần - thứ Ba" và "Đặt lịch khám răng - thứ Năm".
 
-- **Ứng dụng không thấy server**: thường do đường dẫn sai, thiếu khởi động lại ứng dụng hoặc lỗi cú pháp JSON trong tệp cấu hình.
-- **Tool xuất hiện nhưng mô hình không dùng**: mô tả tool quá mơ hồ. Hãy viết mô tả nói rõ khi nào nên dùng.
-- **Tool lỗi khi chạy**: kiểm tra log ở stderr hoặc ở phần nhật ký của ứng dụng.
-- **Phiên bản SDK khác hướng dẫn**: các SDK thay đổi, nên hãy đối chiếu với tài liệu phiên bản bạn cài.
+Kết quả mong đợi: lệnh `cat cong_viec.txt` in ra đúng các dòng bạn gõ. Ghi lại đường dẫn tuyệt đối của tệp.
 
-## Giữ cho server nhỏ của bạn an toàn
+## Cột mốc 2: viết server
 
-Một server là một cánh cửa mà AI đi qua để chạm vào máy hoặc dữ liệu của bạn. Vì vậy hãy áp dụng ngay từ đầu:
-
-- **Quyền tối thiểu**: chỉ đọc, chỉ một thư mục, chỉ những tài khoản và token có phạm vi hẹp.
-- **Kiểm tra đầu vào**: coi tham số do mô hình gửi là không đáng tin, chặn các đường dẫn thoát khỏi thư mục cho phép.
-- **Giữ bước phê duyệt** cho đến khi bạn hiểu rõ server làm gì.
-- **Cẩn thận với nội dung không đáng tin**: nếu tool đọc văn bản từ web hay email, văn bản đó có thể chứa chỉ dẫn cố điều khiển mô hình. Không kết hợp nội dung như vậy với quyền ghi hoặc gửi dữ liệu ra ngoài.
-- **Đừng để bí mật trong mã hay log**: khóa API và token cần được lưu đúng cách.
-- **Chỉ cài server từ nguồn bạn tin**: server của người khác chạy với quyền của bạn trên máy bạn.
-
-Những nguyên tắc này nằm trong bài [dùng AI an toàn](@guide:safety), và nếu bạn quan tâm cách tự động hóa không cần viết server, bài [n8n là gì](@guide:n8n-tutorial-beginners) trình bày một hướng khác. Còn khi muốn thử công cụ mà chưa tốn tiền, xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
-
-## Từ server nhỏ đến bài toán lớn hơn
-
-Sau khi tool chỉ đọc chạy ổn, bạn có thể mở rộng: thêm tool thứ hai, thêm resource để ứng dụng đọc dữ liệu, hoặc thêm một prompt mẫu. Mỗi lần mở rộng, hãy tự hỏi ba câu: tool này có thể gây hại gì nếu mô hình gọi nhầm, có cần bước xác nhận của con người không, và dữ liệu nào đang được trả ngược về mô hình. Nếu một câu trả lời khiến bạn lo, đừng thêm.
-
-Cũng nhớ rằng bạn không phải lúc nào cũng cần tự viết server. Nhiều dịch vụ đã có server dựng sẵn, nhưng hãy xem nó là phần mềm cần kiểm tra nguồn gốc như mọi phần mềm khác.
-
-Hướng dẫn gốc nằm ở [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) của Model Context Protocol. Nếu dùng Claude Code, xem [tổng quan Claude Code](https://code.claude.com/docs/en/overview) về cách kết nối MCP, và [tổng quan prompt engineering của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) để viết mô tả tool rõ ràng.
-
-## Đi sâu hơn: một server chỉ đọc, an toàn theo thiết kế
-
-Dưới đây là khung tối thiểu cho server liệt kê và đọc ghi chú. Cú pháp theo hướng dẫn chính thức hiện hành của MCP (kiểm tra ngày 2026-12-02); các bản SDK cũ dùng tên lớp khác, nên hãy đối chiếu với phiên bản bạn cài.
+Lưu đoạn sau thành `tasks_server.py`, thay đường dẫn giả bằng đường dẫn thật:
 
 ```python
-# server.py  -- chạy bằng: uv run server.py
+# tasks_server.py - một tool chỉ đọc. Thay đường dẫn giả bên dưới.
 import logging
 from pathlib import Path
+
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
-logger = logging.getLogger(__name__)   # ghi ra stderr, không dùng print()
-NOTES_DIR = Path("/DUONG/DAN/TUYET/DOI/ghi-chu").resolve()  # <ĐỔI>
-
-mcp = MCPServer("ghi-chu")
-
-@mcp.tool()
-def list_notes() -> list[str]:
-    """Liệt kê tên các tệp .md trong thư mục ghi chú."""
-    return sorted(p.name for p in NOTES_DIR.glob("*.md"))
+logger = logging.getLogger(__name__)      # chỉ ghi ra stderr: không bao giờ print() trong server stdio
+mcp = MCPServer("tasks")
+TASKS_FILE = Path("/DUONG/DAN/TUYET/DOI/cong_viec.txt")   # đường dẫn giả
 
 @mcp.tool()
-def read_note(name: str) -> str:
-    """Đọc nội dung một ghi chú theo tên tệp (chỉ trong thư mục ghi chú)."""
-    path = (NOTES_DIR / name).resolve()
-    if NOTES_DIR not in path.parents:          # chặn "../" thoát thư mục
-        raise ValueError("Tên tệp không hợp lệ")
-    logger.info("read_note %s", name)
-    return path.read_text(encoding="utf-8")
+def list_tasks(max_lines: int = 50) -> str:
+    """Liệt kê các việc trong tệp công việc của người dùng. Chỉ đọc. Dùng khi được hỏi việc gì đến hạn."""
+    if not 1 <= max_lines <= 200:
+        raise ToolError("max_lines phải nằm trong khoảng 1 đến 200.")
+    try:
+        lines = TASKS_FILE.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        raise ToolError("Không đọc được tệp công việc.")
+    logger.info("list_tasks called")
+    return "\n".join(lines[:max_lines]) or "Danh sách công việc đang trống."
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
 ```
 
-Điểm đáng chú ý là ba dòng bảo vệ: đường dẫn tuyệt đối cố định, `resolve()` rồi kiểm tra tệp nằm trong thư mục cho phép, và không có tool nào ghi hoặc xóa.
+Vì sao viết như vậy: đường dẫn cố định trong mã nên mô hình không thể lái nó sang tệp khác. Tham số bị chặn khoảng giá trị, lỗi đọc được, và docstring nói rõ khi nào nên dùng tool. Mô hình chọn tool theo tên và mô tả, nên mô tả mơ hồ dẫn đến gọi sai. Server stdio nói chuyện qua đầu vào và đầu ra chuẩn, vì vậy tuyệt đối không `print()`; hãy ghi log ra stderr, nếu không thông điệp giao thức sẽ bị hỏng. Đây chính là lỗi làm nhiều người mới mất cả buổi: tài liệu chính thức nhắc rõ rằng ghi ra stdout làm hỏng thông điệp JSON-RPC.
 
-**Khung quyết định khi thêm tool:**
+Kết quả mong đợi: chạy tệp từ terminal thì nó đứng yên chờ đầu vào, không báo lỗi. Dừng bằng Ctrl+C.
 
-- Chỉ đọc, dữ liệu của bạn: cứ thêm.
-- Ghi hoặc xóa: thêm bước xác nhận của con người và giới hạn phạm vi.
-- Đọc nội dung từ bên ngoài (web, email): coi nội dung là không đáng tin, đừng ghép với quyền ghi hoặc gửi đi.
-- Gọi dịch vụ có tính phí: đặt hạn mức và ghi log.
+## Cột mốc 3 và 4: thử, rồi kết nối
 
-**Gỡ lỗi nhanh:**
+### Cột mốc 3: thử mà không cần mô hình AI
 
-1. Khởi động lại ứng dụng sau mỗi lần sửa cấu hình.
-2. Chạy lệnh trong `command` bằng tay ở terminal để thấy lỗi.
-3. Xem log ở stderr hoặc nhật ký của ứng dụng.
-4. Nếu tool không được gọi, viết lại phần mô tả cho rõ "khi nào dùng".
+Dự án MCP có công cụ Inspector trong nhóm công cụ phát triển, cho xem danh sách tool và gọi thử mà không cần mô hình nào. Xem hướng dẫn xây server để biết lệnh hiện hành.
 
-**Khi nào lời khuyên này không áp dụng:** đoạn mã trên là minh họa học tập, chưa phải bản sản xuất. Nếu server phục vụ nhiều người, chạy qua mạng hoặc chạm vào dữ liệu thật của công ty, bạn cần thêm xác thực, giới hạn tốc độ, kiểm tra bảo mật và đọc mục bảo mật trong tài liệu MCP. Trong nhiều trường hợp, dùng một server dựng sẵn đã được cộng đồng kiểm tra sẽ hợp lý hơn tự viết.
+Kết quả mong đợi: bạn thấy một tool `list_tasks` cùng mô tả và tham số `max_lines`, và một lần gọi trả về các dòng công việc của bạn.
 
-**Việc nên làm tiếp theo:** đọc [tài nguyên về AI agent](@res:agents), chọn một việc chỉ đọc, và viết ra tên tool, mô tả, tham số và giới hạn quyền trước khi viết mã.
+### Cột mốc 4: đăng ký vào host
+
+Với host như Claude Desktop, cấu hình dùng khóa `mcpServers` với lệnh và đối số (đường dẫn chỉ là ví dụ; vị trí tệp cấu hình khác nhau theo host, hãy xem tài liệu của nó):
+
+```json
+{
+  "mcpServers": {
+    "tasks": {
+      "command": "uv",
+      "args": ["--directory", "/DUONG/DAN/TUYET/DOI/DU/AN", "run", "tasks_server.py"]
+    }
+  }
+}
+```
+
+Hãy thoát hẳn rồi mở lại ứng dụng. Tài liệu lưu ý dùng đường dẫn tuyệt đối, và đôi khi cần ghi đường dẫn đầy đủ của lệnh trong `command`.
+
+Kết quả mong đợi: host hiện một tool hoặc connector mới tên "tasks".
+
+## Cột mốc 5: hỏi một câu cần đến tool
+
+Hỏi: "Tuần này có việc gì đến hạn?" Host nên hiện hộp xin phép cho `list_tasks`. Đó là chủ đích thiết kế: tool là hàm mô hình có thể gọi, cần người dùng chấp thuận. Hãy bấm đồng ý.
+
+Kết quả mong đợi: câu trả lời chứa chính các dòng công việc của bạn. Bên dưới đã xảy ra: client khám phá danh sách tool, host đưa cho mô hình tên, mô tả và lược đồ, mô hình tạo lời gọi, host chuyển nó đến server của bạn và mô hình dùng kết quả trả về. Đầu ra của tool cũng chiếm [cửa sổ ngữ cảnh](@guide:context), nên chỉ trả về phần cần thiết.
+
+## Nếu không chạy: nguyên nhân xếp theo khả năng
+
+| Triệu chứng | Nguyên nhân khả dĩ nhất | Cách kiểm tra |
+| --- | --- | --- |
+| Tool không bao giờ xuất hiện | Chưa thoát hẳn ứng dụng, lệnh khởi động sai, hoặc server sập | Tự chạy lệnh trong terminal và đọc lỗi |
+| Tool hiện nhưng không bao giờ được gọi | Mô tả mơ hồ | Viết rõ khi nào dùng, thêm ví dụ đầu vào |
+| Lỗi giao thức lạ | Có chỗ in ra stdout | Tìm `print(`; chuyển sang ghi log ra stderr |
+| Kết quả khó dùng | Đầu ra quá dài hoặc không có nhãn | Trả văn bản ngắn, có nhãn rõ |
+| Hỏng sau khi cập nhật | MCP và SDK thay đổi | Đọc lại tài liệu đúng phiên bản bạn cài |
+| Báo lỗi cú pháp cấu hình | JSON sai (thừa dấu phẩy, thiếu ngoặc) | Dán cấu hình vào một công cụ kiểm tra JSON |
+
+## Đi sâu hơn: an toàn và khi nào nên đi xa hơn
+
+Server là mã chạy thay mặt AI, nên hãy cẩn trọng như với bất kỳ chương trình nào có quyền vào tệp của bạn. Các bài [dùng AI an toàn](@guide:safety) và [AI agent là gì](@guide:agents) nói sâu hơn. Cốt lõi: quyền tối thiểu (một thư mục, không phải cả ổ đĩa), chỉ đọc trước, giữ bước phê duyệt cho đến khi bạn tin, chỉ chạy server từ nguồn bạn nhận ra sau khi đọc mã, và để bí mật trong biến môi trường.
+
+Trước khi thêm tool thứ hai, hãy chạy bài kiểm tra mối đe dọa này:
+
+1. Có tool nào vừa đọc văn bản không đáng tin vừa ghi hoặc gửi dữ liệu đi không? Hãy tách chúng ra. Văn bản trong tệp hay email có thể chứa chỉ dẫn nhắm vào mô hình (tấn công chèn prompt).
+2. Mọi tham số đã được kiểm tra và giới hạn chưa? Nếu tool nhận tên tệp, hãy dùng `resolve()` rồi kiểm tra tệp nằm trong thư mục cho phép để chặn "../".
+3. Đầu ra có thể chứa chỉ dẫn không? Hãy coi đầu ra của tool là dữ liệu.
+4. Bước phê duyệt còn bật cho mọi thứ làm thay đổi trạng thái không?
+
+| Nhu cầu | Lựa chọn tốt hơn |
+| --- | --- |
+| Một tệp hoặc script cục bộ cho riêng bạn | Một server stdio nhỏ như bài này |
+| Tích hợp ứng dụng thông dụng | Server có sẵn mà bạn tin, sau khi đọc mã |
+| Việc định kỳ theo quy tắc cố định | Một quy trình cố định, như trong bài [n8n cho người mới](@guide:n8n-tutorial-beginners) |
+
+Bước tiếp theo: thêm tool thứ hai, phơi một tệp thành resource hoặc viết một mẫu prompt. [Tổng quan Claude Code](https://code.claude.com/docs/en/overview) liệt kê MCP trong các cách mở rộng nó, [trang chủ tài liệu MCP](https://modelcontextprotocol.io) dẫn tới phần còn lại, và [tổng quan prompt engineering của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) giúp viết mô tả tool rõ ràng. Muốn công cụ miễn phí để luyện tập, xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
+
+**Khi nào lời khuyên này không áp dụng:** nếu bạn chỉ cần dùng server dựng sẵn, bạn không phải tự viết. Còn server stdio trên laptop chỉ là môi trường học; server dùng chung chạy qua mạng cần xác thực, ghi log và rà soát bảo mật vượt xa danh sách này, và mã trong bài chưa phải bản sản xuất.
+
+Trước khi trao cho trợ lý bất kỳ quyền mới nào, hãy đọc [danh sách kiểm tra AI agent](@res:agents) để quyết định agent được làm gì, việc nào cần phê duyệt và việc nào phải cấm.
 
 ## Tóm tắt nhanh
 
-- MCP server là chương trình nhỏ cung cấp tools, resources hoặc prompts cho ứng dụng AI theo chuẩn MCP.
-- Bắt đầu bằng một tool chỉ đọc, ít rủi ro, và làm theo hướng dẫn chính thức vì SDK thay đổi.
-- Với server stdio, không ghi ra stdout. Hãy dùng logging ghi ra stderr.
-- Đăng ký server qua tệp cấu hình của ứng dụng, dùng đường dẫn tuyệt đối và khởi động lại ứng dụng.
-- Giữ quyền tối thiểu, kiểm tra đầu vào và giữ bước phê duyệt.
+- MCP server là chương trình nhỏ phơi tools, resources hoặc prompts cho ứng dụng AI thông qua một client.
+- Bắt đầu bằng một tool chỉ đọc và kết nối stdio cục bộ.
+- Tên và mô tả tool rõ ràng giúp mô hình dùng đúng.
+- Thử bằng công cụ dành cho nhà phát triển trước khi nối trợ lý, và làm theo hướng dẫn chính thức để có mã hiện hành.
+- Dùng quyền tối thiểu, giữ bước phê duyệt và coi mọi đầu vào là không đáng tin.
 
 ## Câu hỏi thường gặp
 
@@ -174,11 +165,11 @@ MCP server là chương trình nhỏ cung cấp các khả năng như tool, reso
 
 Với server tự viết, bạn cần biết lập trình cơ bản, ví dụ Python hoặc TypeScript. Nếu không, bạn có thể dùng server dựng sẵn từ nguồn đáng tin, nhưng vẫn cần cân nhắc quyền truy cập mà nó có.
 
-### MCP server khác gì API?
+### MCP server cục bộ khác từ xa thế nào?
 
-API là giao diện của một dịch vụ cụ thể. MCP server là lớp chuẩn hóa để ứng dụng AI khám phá và dùng khả năng một cách nhất quán, và nhiều server bọc một API ở bên dưới.
+Server cục bộ chạy trên máy bạn, thường qua stdio. Server từ xa chạy trên mạng và được truy cập qua Streamable HTTP, thường kèm xác thực. Không loại nào tự động an toàn hơn, hãy đánh giá theo người vận hành và thứ nó chạm tới.
 
-### Vì sao server MCP của tôi không chạy khi in ra màn hình?
+### Vì sao server MCP của tôi hỏng khi tôi in ra màn hình?
 
 Nếu server dùng stdio, lệnh in ra stdout, như print trong Python, làm hỏng thông điệp JSON-RPC giữa ứng dụng và server. Hãy dùng logging ghi ra stderr, theo khuyến nghị trong tài liệu chính thức.
 

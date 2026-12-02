@@ -16,138 +16,128 @@ related: prompts, safety, ai-resume-builder, prompt-engineering-guide
 value: A reusable voice-profile plus email-brief template with hard guardrails against invented promises, a decision table for when to draft by AI versus by hand, and a pre-send checklist built around the failure modes AI emails actually have.
 level: Người mới
 verified: 2026-12-02
+format: teardown
+opening: quote-from-docs
 ---
 
-Quân là nhân viên kinh doanh và sáng nay anh phải viết một email khó: báo với khách hàng lớn rằng đợt giao hàng sẽ trễ vài ngày. Anh mở chatbot, gõ "viết email xin lỗi khách hàng" và nhận về một bức thư đầy những câu như "chúng tôi vô cùng tiếc nuối vì bất tiện này". Nghe lịch sự, nhưng không giống Quân chút nào. Khách quen của anh sẽ biết ngay đó không phải anh viết.
+Hướng dẫn viết prompt của Anthropic rút nghề này về một thói quen bạn đã có sẵn: giao việc cho mô hình như giao cho một đồng nghiệp giỏi nhưng mới vào, chưa từng thấy dự án của bạn, với chỉ dẫn rõ ràng và phần bối cảnh mà họ đang thiếu ([Anthropic: prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), diễn đạt lại). Phần lớn những lần **dùng AI viết email chuyên nghiệp** mà thấy thất vọng là do bản giao việc thiếu, không phải do mô hình yếu.
 
-Đây là điểm mấu chốt khi **dùng AI viết email chuyên nghiệp**: đừng nhờ nó viết thay bạn từ con số không, hãy biến nó thành người soạn nháp và biên tập, còn giọng điệu và quyết định cuối cùng vẫn là của bạn. Bài này đi qua một email khó cụ thể, từ nháp đầu, chỉnh giọng, cho đến kiểm tra trước khi bấm gửi.
+Cách nhanh nhất để thấy điều đó là mổ xẻ một yêu cầu thực tế. Dưới đây là lần thử đầu điển hình, gắn nhãn là ví dụ, và chúng tôi phân tích từng dòng: nó yêu cầu gì, mô hình buộc phải đoán gì, và bản viết lại vá từng lỗ hổng ra sao.
 
-## Vì sao email do AI viết thường "nghe lạ"
+## Mẫu vật: email báo trễ, lần thử đầu
 
-Mô hình ngôn ngữ học từ lượng văn bản khổng lồ nên có xu hướng chọn cách diễn đạt trung bình, an toàn và hơi dài dòng. Nếu bạn không nói gì thêm, nó sẽ viết giọng "thư công ty chung chung". Ba nguyên nhân thường gặp:
-
-- **Prompt quá ít thông tin.** Không biết bạn là ai, khách là ai, quan hệ ra sao.
-- **Không có mẫu giọng.** Mô hình không biết bạn thường mở đầu, kết thúc thế nào.
-- **Không giới hạn độ dài.** Kết quả thường dài và lặp ý.
-
-[Hướng dẫn viết prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) nhấn mạnh việc đưa chỉ dẫn rõ ràng, cho ví dụ và cung cấp ngữ cảnh. Những nguyên tắc đó áp dụng trực tiếp cho email. Bạn có thể đọc thêm trong bài [viết prompt tốt hơn](@guide:prompts).
-
-## Bước 1: Cho AI đủ nguyên liệu
-
-Trước khi gõ prompt, hãy trả lời bốn câu hỏi trong đầu:
-
-1. **Mục đích** của email là gì? (thông báo trễ hạn và đề xuất cách xử lý)
-2. **Người nhận** là ai và quan hệ thế nào? (khách lâu năm, thân thiện nhưng tôn trọng)
-3. **Sự thật bắt buộc** phải có: lý do, ngày mới dự kiến, điều bạn có thể bù đắp.
-4. **Hành động mong muốn** ở người đọc: xác nhận lịch mới trước một thời điểm.
-
-Chỉ đưa sự thật bạn chắc chắn. Nếu chưa biết ngày giao mới chính xác, hãy ghi "chưa có ngày chắc chắn" để AI không tự điền một ngày nghe hợp lý.
-
-## Bước 2: Viết prompt nháp đầu tiên
-
-Ví dụ prompt của Quân:
-
-"Bạn là trợ lý soạn thư giúp tôi. Hãy viết nháp email tiếng Việt gửi khách hàng quen là chị Thu, báo đơn hàng sẽ giao trễ so với dự kiến. Sự thật: lô hàng bị chậm ở khâu kiểm tra chất lượng; ngày giao mới chưa chắc, tôi sẽ báo lại khi có xác nhận; tôi có thể ưu tiên đơn tiếp theo của chị. Giọng thân thiện, chân thành, xưng 'anh' với chị Thu, không dùng sáo ngữ. Tối đa 150 từ. Đừng thêm thông tin nào không có ở trên."
-
-Chú ý ba chi tiết: có cách xưng hô tiếng Việt, có giới hạn độ dài và có câu cấm thêm thông tin. Dòng cuối đặc biệt quan trọng, vì nó giảm nguy cơ mô hình tự hứa hẹn điều bạn không định hứa, như giảm giá hay mốc ngày cụ thể.
-
-## Bước 3: Chỉnh giọng điệu theo vòng ngắn
-
-Sau bản nháp, đừng viết lại cả prompt. Hãy ra lệnh chỉnh nhỏ, mỗi lần một thứ:
-
-- "Ngắn hơn một nửa, vào thẳng vấn đề ở câu đầu."
-- "Bớt trang trọng, giống cách nói chuyện với khách quen."
-- "Đặt hành động cần chị Thu làm ở cuối thư, một câu rõ ràng."
-- "Giữ nguyên các sự thật, chỉ đổi cách diễn đạt."
-
-Tính chất "vòng ngắn" giúp bạn so sánh từng thay đổi và tránh mất phần tốt của bản trước. Nhờ ngữ cảnh của cuộc trò chuyện, mô hình nhớ các yêu cầu trước đó. Nếu cuộc trò chuyện quá dài, hãy bắt đầu lại, xem bài [cửa sổ ngữ cảnh](@guide:context).
-
-## Bước 4: Dạy AI giọng của chính bạn
-
-Cách hiệu quả nhất để email nghe giống bạn là cho nó xem bạn viết thế nào. Dán hai hoặc ba email cũ của bạn (đã xóa thông tin riêng tư) và nói:
-
-"Đây là các email tôi từng viết. Hãy mô tả phong cách của tôi trong năm gạch đầu dòng: cách mở đầu, độ dài câu, từ ngữ hay dùng, cách kết. Sau đó viết lại nháp ở trên theo đúng phong cách đó."
-
-Việc nhờ mô tả phong cách trước cho bạn cơ hội sửa nếu mô hình hiểu sai. Lưu lại đoạn mô tả này làm một "hồ sơ giọng" để dán vào những lần sau. Có thể bạn sẽ nhận ra mình hay mở thư bằng một câu hỏi thăm ngắn, hoặc không bao giờ dùng "kính mong quý khách thông cảm". Những chi tiết nhỏ đó chính là chữ ký của bạn.
-
-## Bước 5: Đọc lại như người nhận
-
-Đây là bước không thể giao cho AI. Hãy in hoặc đọc to lên và kiểm tra:
-
-1. Mọi ngày, số liệu, tên người, tên công ty có đúng không?
-2. Có lời hứa nào bạn không định giữ không?
-3. Giọng điệu có phù hợp với văn hóa của người nhận không? Email cho đối tác nước ngoài cần khác với thư gửi đồng nghiệp thân.
-4. Một người đọc lướt trong mười giây có hiểu cần làm gì không?
-5. Tên người nhận và dòng tiêu đề đã đúng chưa?
-
-Nếu email thuộc loại nhạy cảm, như pháp lý, kỷ luật, tài chính, hãy nhờ người có chuyên môn xem lại trước khi gửi. Một số hệ thống email cho phép lưu nháp để bạn đọc lại sau, và đó là thói quen tốt hơn là gửi ngay.
-
-## Bảo vệ thông tin khách hàng khi nhờ AI
-
-Email công việc thường chứa tên khách, số đơn hàng, giá cả. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ ngôn ngữ công khai. Trang [trang Data controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) cũng mô tả các tùy chọn về việc dùng cuộc trò chuyện để cải thiện mô hình và chat tạm thời. Hãy kiểm tra chính sách của công cụ bạn dùng, và xem quy định của công ty.
-
-Mẹo thực tế: thay tên khách bằng "Khách A", bỏ số hợp đồng, rồi điền lại sau khi AI soạn xong. Thêm các thói quen khác ở bài [dùng AI an toàn](@guide:safety). Tương tự, nếu bạn đang chuẩn bị hồ sơ xin việc, hãy xem cách [viết CV bằng AI](@guide:ai-resume-builder) với cùng nguyên tắc: AI biên tập, bạn kiểm chứng.
-
-## Bảng: nên nhờ AI việc gì với email
-
-| Việc | Hiệu quả | Lưu ý |
-| --- | --- | --- |
-| Soạn nháp theo dàn ý của bạn | Rất tốt | Đưa đủ sự thật |
-| Rút gọn, đổi giọng điệu | Rất tốt | Yêu cầu giữ nguyên sự thật |
-| Dịch và chỉnh cho đối tác nước ngoài | Tốt | Nhờ người bản ngữ đọc nếu quan trọng |
-| Quyết định hứa hẹn, giá, điều khoản | Không nên | Quyết định của bạn |
-| Email chứa dữ liệu nhạy cảm | Cẩn thận | Che thông tin trước khi dán |
-
-## Đi sâu hơn: khung email dùng lại được và khi nào không nên nhờ AI
-
-**Khung dán sẵn.** Lưu khung này một lần, mỗi email chỉ thay phần trong ngoặc vuông:
+Ví dụ minh họa (dựng riêng cho bài mổ xẻ này; tình huống điển hình, không phải ca có thật). Một nhà thiết kế làm tự do phải báo với một khách quen lâu năm rằng bàn giao sẽ trễ hai tuần. Prompt đầu tiên:
 
 ```text
-HỒ SƠ GIỌNG (dán đoạn mô tả phong cách của tôi từ lần trước):
-[5 gạch đầu dòng: cách mở, độ dài câu, từ hay dùng, cách kết, xưng hô]
-
-BỐI CẢNH:
-- Người nhận: [tên, vai trò, quan hệ]
-- Mục đích: [một câu]
-- Sự thật được phép dùng: [danh sách]
-- Chưa biết / chưa quyết: [danh sách. Không được điền thay tôi]
-
-RÀNG BUỘC:
-- Tối đa [150] từ, hành động cần người nhận làm nằm ở câu cuối.
-- Không thêm ngày, giá, giảm giá, cam kết nào ngoài mục "Sự thật".
-- Không dùng: [những cụm bạn ghét, ví dụ "vô cùng tiếc nuối"].
-Trả về 2 phương án có độ ấm khác nhau, kèm 1 dòng nói khác nhau ở đâu.
+Viết email gửi khách hàng báo dự án bị trễ. Viết cho chuyên nghiệp.
 ```
 
-Mục "Chưa biết / chưa quyết" là phần giá trị nhất: nó biến những chỗ trống thành chỗ để mô hình để trống thay vì tự lấp.
+Mô hình chỉ có thể lấp chỗ trống bằng những lựa chọn trung bình nhất. Hãy chờ một bản nháp có "Kính gửi Quý khách", câu "do một số lý do khách quan" mơ hồ, lời xin lỗi to hơn sự việc, và thường là một ngày giao mới hoặc một ưu đãi mà bạn chưa từng đưa ra. Mô hình không có lỗi gì ở đây. Prompt bỏ ngỏ bốn quyết định, và mô hình quyết định thay bạn.
 
-**Khi nào nhờ AI, khi nào tự viết:**
+## Mổ xẻ từng dòng
 
-| Tình huống | Gợi ý |
-| --- | --- |
-| Email thường lệ (xác nhận, hẹn lịch, nhắc việc) | AI soạn, bạn đọc lướt |
-| Email khó nhưng sự thật rõ (báo trễ, từ chối) | AI soạn nháp, bạn sửa kỹ |
-| Email cần sự đồng cảm cá nhân (chia buồn, xin lỗi nghiêm trọng) | Tự viết, AI chỉ soát lỗi |
-| Email pháp lý, kỷ luật, tài chính | Tự viết hoặc người chuyên môn duyệt; không để AI quyết nội dung |
+| Mảnh của prompt | Điều mô hình buộc phải đoán | Lỗi bạn sẽ thấy |
+| --- | --- | --- |
+| "Viết email" | Độ dài, cấu trúc, tiêu đề | Năm đoạn trong khi ba câu là đủ |
+| "gửi khách hàng" | Quan hệ, vai vế, xưng hô anh, chị hay quý khách | Mở đầu cứng nhắc với người đã quen |
+| "báo dự án bị trễ" | Vì sao, trễ bao lâu, bước tiếp theo | Bịa lý do, bịa ngày |
+| "Viết cho chuyên nghiệp" | Ấm hay lạnh, xin lỗi hay dứt khoát | Sáo ngữ công sở |
+| (thiếu) | Điều KHÔNG được thêm | Lời hứa, giảm giá, nhận lỗi |
 
-**Những lỗi AI hay mắc trong email:** xin lỗi quá nhiều lần hoặc quá nặng so với sự việc; tự thêm một mốc thời gian hoặc lời hứa cho "câu nghe chắc chắn"; giọng quá trang trọng sau nhiều lượt chỉnh; dùng sai cách xưng hô khi bạn không nói rõ; để lộ dấu vết như "Dưới đây là bản nháp" hoặc ngoặc vuông còn sót.
+Mỗi hàng ứng với một trong năm phần của một bản giao việc tốt: ai viết và ai đọc, mục đích, sự thật và chỉ sự thật, giọng và độ dài, và các luật. Chỉ có vậy. Phần còn lại của trang là viết lại có chú thích.
 
-**Danh sách soát trước khi bấm gửi (một phút):** tìm trong thư các ký tự `[` và `]` còn sót; kiểm từng ngày và số; xem lại người nhận trong ô Đến, Cc, Bcc; đọc dòng đầu tiên và dòng cuối cùng như thể đó là tất cả những gì người nhận đọc.
+## Bản viết lại, có chú thích
 
-**Khi lời khuyên này không phù hợp:** nếu email chỉ hai ba câu, tự viết thường nhanh hơn việc soạn prompt. Nếu công ty cấm đưa nội dung khách hàng vào công cụ AI công khai, quy định đó đi trước mọi mẹo ở đây.
+```text
+Viết email từ tôi, một nhà thiết kế làm tự do, gửi khách đã hợp tác      <- ai viết, ai đọc
+hai năm. Tôi xưng "em", gọi khách là "anh".                              <- quan hệ, xưng hô
+Mục đích: báo bàn giao trễ hai tuần so với kế hoạch và đề xuất           <- một mục đích
+gọi điện vào thứ Năm.
+Sự thật: phản hồi của anh gửi chậm một tuần. Ngày giao mới: 28.          <- chỉ sự thật
+Giọng: ấm, thẳng, không quỵ lụy. Dưới 150 từ.                            <- giọng và độ dài
+Chỉ dùng các sự thật trên. Không thêm lời hứa, giảm giá hay lý do.       <- luật cứu bạn
+Nếu thiếu thông tin, hãy hỏi tôi. Cho hai phương án tiêu đề.
+```
 
-Khi bạn muốn có sẵn khung prompt cho mọi loại email, hãy tải [mẫu prompt cheat sheet miễn phí](@res:prompts) và lưu "hồ sơ giọng" của bạn cạnh đó. Muốn học thêm nguyên tắc viết prompt cho mọi việc, xem [hướng dẫn prompt toàn diện](@guide:prompt-engineering-guide) và thử các [công cụ AI miễn phí](@guide:best-free-ai-tools).
+(Xóa các chú thích sau mũi tên trước khi gửi prompt; chúng chỉ để chú giải trên trang này.)
 
-Cuối cùng, Quân gửi email đã sửa với một câu rất "anh": "Anh xin lỗi chị vì chuyện này, anh sẽ báo chị ngay khi có ngày chắc chắn." Chị Thu trả lời trong vòng một giờ và không hề thấy có gì khác thường.
+Trước và sau, dạng diff về điều đã đổi trong cách mô hình ứng xử:
+
+```diff
+- Viết email gửi khách hàng báo dự án bị trễ. Viết cho chuyên nghiệp.
++ Viết email từ tôi, nhà thiết kế tự do, gửi khách hai năm; tôi xưng "em", gọi "anh".
++ Mục đích: trễ hai tuần; đề xuất gọi điện thứ Năm.
++ Sự thật: phản hồi chậm một tuần; ngày giao mới là 28.
++ Giọng ấm, thẳng, dưới 150 từ. Chỉ dùng các sự thật này; thiếu thì hỏi.
+```
+
+Hai dòng cuối mang phần lớn giá trị. "Chỉ dùng các sự thật trên" chặn việc bịa, còn "hãy hỏi tôi" biến một lần đoán âm thầm thành câu hỏi để bạn trả lời. Muốn nắm nghề này rộng hơn, xem [hướng dẫn viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt toàn diện](@guide:prompt-engineering-guide).
+
+## Mổ xẻ vấn đề giọng văn
+
+Ngay cả bản giao việc đã viết lại vẫn có thể cho ra bản nháp nghe như người lạ. Ba triệu chứng điển hình trong bản nháp và cách vá một dòng cho từng cái:
+
+| Trong bản nháp | Vì sao có | Dòng cần thêm vào prompt |
+| --- | --- | --- |
+| "Kính mong Quý khách thông cảm" | Cụm mở đầu, kết thúc quá phổ biến trong dữ liệu huấn luyện | "Không dùng: kính mong thông cảm, vô cùng tiếc nuối, dấu chấm than" |
+| Câu dài, đều đều | Không có mẫu giọng | Dán hai email ngắn bạn từng viết: "Bắt chước độ dài câu và độ ấm" |
+| Xin lỗi nặng nề | Mô hình nghiêng về chiều lòng | "Nêu sự việc, không nhận lỗi" (và nếu quan trọng, nhờ người có chuyên môn duyệt lời lẽ pháp lý) |
+
+Sau đó hãy tự sửa hai ba chữ bằng tay để email mang dấu vân tay của bạn. Nếu bản nháp cứ trôi đi sau nhiều lần sửa, hãy làm lại từ các gạch đầu dòng của bạn thay vì vá tiếp.
+
+## Giọng là một tham số, không phải canh bạc
+
+Khi sự thật đã cố định, bạn có thể xin vài giọng khác nhau trong vài giây rồi chọn. Bảng khởi đầu:
+
+| Tình huống | Yêu cầu về giọng | Coi chừng |
+| --- | --- | --- |
+| Tin xấu | "Thành thật, bình tĩnh, hướng đến giải pháp" | Giấu tin hoặc xin lỗi quá đà |
+| Nhắc thanh toán | "Lịch sự nhưng dứt khoát, nêu bước tiếp theo" | Nghe như đe dọa |
+| Từ chối | "Tử tế, ngắn, không gieo hy vọng hão" | Những chữ "có thể" lửng lơ |
+| Viết lên cấp trên | "Tôn trọng, ngắn gọn, hỏi trước" | Dài dòng bối cảnh |
+| Nhắc người im lặng | "Nhẹ, không trách, dễ trả lời" | Giọng mỉa mai ngầm |
+
+Với bất cứ việc gì có hệ quả pháp lý, tài chính hay nhân sự, chỉ dùng AI cho phần câu chữ và nhờ người có chuyên môn duyệt nội dung.
+
+## Đi sâu hơn: prompt kiểm tra, quy tắc theo mức rủi ro và rò rỉ
+
+Một prompt thứ hai riêng biệt sẽ bắt những gì prompt viết đã bịa ra. Chạy nó trong một cuộc trò chuyện mới, chỉ dán bản nháp và danh sách sự thật:
+
+```text
+SỰ THẬT: [các sự thật của bạn]
+BẢN NHÁP: [email]
+Liệt kê mọi ngày, số tiền, tên, cam kết và yêu cầu có trong bản nháp. Đánh dấu từng mục là CÓ TRONG SỰ THẬT hoặc KHÔNG CÓ TRONG SỰ THẬT.
+Sau đó liệt kê mọi điều người đọc có thể hiểu là lời hứa. Không viết lại.
+```
+
+Hãy lưu thêm một ghi chú phong cách dùng lại được và dán vào đầu mỗi cuộc trò chuyện: vai trò của bạn, phong cách, cụm bạn không bao giờ dùng, lời chào kết, và luật "chỉ dùng sự thật tôi đưa; thiếu thì hỏi tôi". Áp dụng bao nhiêu tùy mức rủi ro:
+
+| Mức rủi ro | Ví dụ | Cách làm |
+| --- | --- | --- |
+| Thấp | Dời lịch họp | Soạn, đọc lướt, gửi |
+| Trung bình | Báo trễ hạn | Gạch đầu dòng của bạn, AI chỉnh câu chữ, prompt kiểm tra, bạn tự gửi |
+| Cao | Tranh chấp hợp đồng, nhân sự, thông báo pháp lý hoặc thuộc lĩnh vực có quản lý | Tự viết; AI chỉ soát giọng; nhờ người duyệt |
+| Cảm xúc | Chia buồn, xin lỗi bạn bè | Lời của chính bạn |
+
+**Quyền riêng tư.** Email chứa thông tin của người khác. Hãy thay mật khẩu, thông tin ngân hàng hay thẻ, số định danh, thông tin sức khỏe và điều khoản bảo mật bằng chỗ giữ chỗ như [KHÁCH] và [SỐ TIỀN], và chỉ dán thư cuối của chuỗi, không dán cả chuỗi, vì phần trích dẫn cũ và thông tin người khác đi kèm theo. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ ngôn ngữ công khai, và trang [Data controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) mô tả các tùy chọn về dữ liệu. Hãy theo chính sách AI của nơi làm việc, và xem [dùng AI an toàn](@guide:safety).
+
+**Trợ lý có sẵn trong ứng dụng.** Gmail có [Help me write](https://support.google.com/mail/answer/13955415) và Outlook có [Copilot](https://support.microsoft.com/en-us/copilot-outlook). Trang trợ giúp của Google nêu rằng Help me write cần gói Google Workspace hoặc Google AI đủ điều kiện và tài khoản cá nhân bị giới hạn ở một số khu vực (kiểm tra ngày 2026-12-02), nên hãy đọc trang của nhà cung cấp để biết điều gì áp dụng cho bạn.
+
+**Các bẫy khác.** Gửi nhầm người hoặc trả lời tất cả không được vá bằng câu chữ hay hơn, nên hãy kiểm tra ô Đến và Cc sau cùng. Với ngôn ngữ thứ hai, hãy xin bản dịch ngược về tiếng Việt để kiểm tra nghĩa. Những điều mô hình không thể biết, như hợp đồng hay tiến độ dự án của bạn, là chỗ nó bịa; xem [ảo giác AI](@guide:hallucination).
+
+**Khi nào điều này KHÔNG phù hợp.** Những thư trả lời thường lệ rất ngắn ("Cảm ơn, em đã nhận") không cần hệ thống gì. Các nhóm có quy định truyền thông nghiêm ngặt, như tài chính hay y tế có quản lý, chỉ nên dùng mẫu và công cụ đã được duyệt.
+
+## Mang mẫu đi cùng
+
+[Mẫu prompt cheat sheet](@res:prompts) miễn phí của chúng tôi có sẵn các cấu trúc để bạn chỉnh cho email, tóm tắt và thư trả lời. Nếu đang chuẩn bị bộ công cụ tìm việc, hãy ghép với bài [viết CV bằng AI](@guide:ai-resume-builder), và xem [công cụ AI miễn phí](@guide:best-free-ai-tools) để chọn trợ lý.
 
 ## Tóm tắt nhanh
 
-- Dùng AI để soạn nháp và biên tập, còn bạn quyết định nội dung và lời hứa.
-- Prompt tốt có mục đích, người nhận, sự thật bắt buộc, độ dài và câu cấm bịa thêm.
-- Chỉnh theo vòng ngắn, mỗi lần một yêu cầu.
-- Dán vài email cũ để AI học giọng của bạn và lưu lại hồ sơ giọng.
-- Luôn đọc lại như người nhận trước khi gửi.
-- Che thông tin khách hàng khi dán vào chatbot công khai.
+- Email AI tệ thường là do bản giao việc tệ: mỗi cụm mơ hồ buộc mô hình phải đoán.
+- Dùng năm phần: ai, mục đích, sự thật, giọng và độ dài, và các luật như "chỉ dùng các sự thật này".
+- Vá giọng chung chung bằng mẫu văn của bạn và danh sách cụm cấm.
+- Chạy một prompt kiểm tra riêng trên bản nháp, rồi đọc, kiểm tra ô Đến và Cc, và tự bấm gửi.
+- Công sức tương xứng với mức rủi ro, và đừng dán thông tin riêng tư mà bạn không muốn chia sẻ.
 
 ## Câu hỏi thường gặp
 
@@ -155,18 +145,18 @@ Cuối cùng, Quân gửi email đã sửa với một câu rất "anh": "Anh xi
 
 Email chung chung, nhiều sáo ngữ và dài dòng dễ khiến người đọc nghi ngờ. Khi bạn cho AI xem giọng của mình, giới hạn độ dài và tự chỉnh lại, email đọc tự nhiên hơn. Quan trọng hơn là nội dung phải đúng và do bạn chịu trách nhiệm.
 
-### AI viết email tiếng Việt có tự nhiên không?
-
-Thường khá tốt, nhưng đôi khi cách xưng hô hoặc từ ngữ nghe hơi dịch. Hãy chỉ định rõ cách xưng hô trong prompt và đọc lại để sửa những câu gượng.
-
-### Làm sao để AI không tự thêm thông tin sai vào email?
-
-Chỉ đưa sự thật chắc chắn, thêm câu "không thêm thông tin nào ngoài những gì tôi cung cấp" và tự kiểm ngày, số liệu, cam kết trước khi gửi.
-
 ### Có nên dán nguyên email của khách vào chatbot để soạn trả lời?
 
-Chỉ khi bạn đã che thông tin định danh và nhạy cảm, và công ty cho phép. Nếu nội dung bảo mật, hãy chỉ tóm tắt ý chính bằng lời của bạn thay vì dán nguyên văn.
+Chỉ khi bạn đã che thông tin định danh và nhạy cảm, và nơi làm việc cho phép. Nếu nội dung bảo mật, hãy chỉ tóm tắt ý chính bằng lời của bạn thay vì dán nguyên văn.
 
-### Nên dùng công cụ nào để viết email?
+### Làm sao để AI viết email tiếng Việt nghe tự nhiên?
 
-ChatGPT, Claude, Gemini hay trợ lý tích hợp trong ứng dụng email đều có thể soạn nháp. Chất lượng phụ thuộc phần lớn vào prompt của bạn, và tính năng thay đổi theo thời gian, nên hãy thử một vài công cụ với cùng một email.
+Chỉ định rõ cách xưng hô, dán một mẫu văn thật của bạn, cấm vài cụm sáo ngữ, rồi tự sửa vài chữ. Xin hai ba phương án và ghép phần hay nhất cũng hiệu quả.
+
+### Công cụ nào viết email tốt nhất?
+
+Không có công cụ tốt nhất duy nhất. ChatGPT, Claude, Gemini hay trợ lý tích hợp trong ứng dụng email đều soạn nháp được. Tính năng, giới hạn và giá thay đổi thường xuyên, nên hãy thử một email thật trên một hai công cụ và so giọng văn, độ chính xác.
+
+### Có cần nói với người nhận rằng email được viết bằng AI không?
+
+Không có quy tắc chung. Nhiều người dùng AI như biên tập viên và coi email là của mình, miễn nội dung đúng và họ chịu trách nhiệm. Hãy theo quy định của nơi làm việc hay trường học, và minh bạch nếu được hỏi.

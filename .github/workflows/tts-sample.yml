@@ -34,21 +34,28 @@ jobs:
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: "tts-models-${{ matrix.lang }}-v1" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - name: Install the language's voice engine
         run: |
           pip install -q soundfile numpy
           case "$LANG_" in
             vi) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu ;;
-            de) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts ;;
+            de) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts piper-tts ;;
             *)  pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2' ;;
           esac
       - name: Synthesise (no ElevenLabs)
+        id: primary
+        continue-on-error: true
         run: |
           mkdir -p out/tts-sample
-          if [ -n "$TXT" ]; then python3 render/tts.py --sample "$LANG_" --text "$TXT" --out out/tts-sample/work --fmt "$FMT"
-          else python3 render/tts.py --sample "$LANG_" --out out/tts-sample/work --fmt "$FMT"; fi
+          if [ -n "$TXT" ]; then bash tests/ci_run.sh "tts-sample $LANG_" python3 render/tts.py --sample "$LANG_" --text "$TXT" --out out/tts-sample/work --fmt "$FMT"
+          else bash tests/ci_run.sh "tts-sample $LANG_" python3 render/tts.py --sample "$LANG_" --out out/tts-sample/work --fmt "$FMT"; fi
           cp "out/tts-sample/work/$LANG_.mp3" out/tts-sample/
+      - name: Fallback voice (only if the approved primary failed; file is named *.fallback-<provider>.mp3)
+        if: ${{ steps.primary.outcome == 'failure' }}
+        run: |
+          python3 render/tts.py --sample "$LANG_" --out out/tts-sample/fb --fmt "$FMT" --fallback
+          cp out/tts-sample/fb/*.fallback-*.mp3 out/tts-sample/
       - uses: actions/upload-artifact@v4
         with: { name: "tts-sample-${{ matrix.lang }}", path: "out/tts-sample/*.mp3", retention-days: 14 }
   collect:

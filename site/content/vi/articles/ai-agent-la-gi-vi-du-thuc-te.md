@@ -16,142 +16,131 @@ related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
 level: Người mới bắt đầu
 verified: 2026-12-02
 value: A workflow-vs-agent decision table, a copy-paste one-page agent spec template (goal, tools, permissions, stop rules, approval points) and a three-condition rule for when an agent must not hold send or pay permissions.
+format: story-case
+opening: question
 ---
 
-Chị Lan phụ trách một nhóm nhỏ làm nội dung. Sáng thứ Hai nào chị cũng mất gần một tiếng để làm cùng một việc: mở hộp thư chung, đọc từng email, đoán xem cái nào là báo giá, cái nào là phản hồi, cái nào là thư rác, rồi chép tiêu đề vào bảng theo dõi. Một đồng nghiệp bảo: "Sao chị không nhờ một AI agent làm?" Chị gật đầu cho qua, nhưng thật ra chị chưa hiểu **AI agent là gì**, và nó khác gì so với việc dán email vào ChatGPT.
+Trong số việc vặt lặp lại mỗi tuần của bạn, việc nào một AI agent làm thay được ngay hôm nay, và việc nào bạn sẽ hối hận nếu giao đi? Phần lớn bài viết về **AI agent là gì** và ví dụ thực tế chỉ trả lời nửa đầu. Bài này trả lời cả hai nửa, bằng một tình huống minh họa rồi phân tích vì sao kết quả lại tách ra như vậy.
 
-Bài này trả lời câu hỏi đó bằng ví dụ thực tế thay vì định nghĩa trừu tượng. Bạn sẽ thấy ba agent nhỏ làm những việc vặt có thật, một agent "không nên tồn tại" để biết ranh giới ở đâu, và một bộ câu hỏi đơn giản để tự quyết định việc nào của bạn đáng giao cho agent.
+Nếu bạn cần định nghĩa trước, hãy đọc [AI agent là gì và cách hoạt động](@guide:agents) rồi quay lại. Tóm tắt: theo bài [xây dựng agent hiệu quả](https://www.anthropic.com/engineering/building-effective-agents) của Anthropic, *workflow* là các bước bạn định sẵn, còn *agent* là hệ thống để mô hình tự quyết bước tiếp theo và cách dùng công cụ. Cũng bài đó khuyên bắt đầu bằng thiết kế đơn giản nhất còn chạy được, chỉ thêm tự chủ khi nó thật sự có lợi.
 
-## AI agent là gì, nói ngắn gọn
+## Tình huống minh họa
 
-Chatbot trả lời một tin nhắn rồi dừng. **AI agent** thì theo đuổi một mục tiêu qua nhiều bước: nó quyết định làm gì tiếp theo, gọi **công cụ** (đọc tệp, tìm kiếm, gửi yêu cầu tới một dịch vụ), xem kết quả rồi tiếp tục cho đến khi xong hoặc cần hỏi bạn. Nếu muốn đọc kỹ hơn về cơ chế bên trong, hãy xem bài [AI agent là gì và cách hoạt động](@guide:agents).
+Đây là tình huống tưởng tượng (minh họa), không phải số đo của chúng tôi. Chủ một studio thiết kế nhỏ có bốn ý tưởng giao việc cho agent:
 
-Anthropic, trong [bài viết về cách xây dựng agent hiệu quả](https://www.anthropic.com/engineering/building-effective-agents), phân biệt hai kiểu: *workflow* là các bước do lập trình viên định sẵn, còn *agent* là hệ thống để mô hình tự điều khiển quy trình và cách dùng công cụ. Họ cũng khuyên nên bắt đầu bằng thiết kế đơn giản nhất còn chạy được, vì agent thường tốn thêm thời gian, chi phí và có thể nhân lỗi lên qua nhiều bước. Đây là lời khuyên rất đáng nhớ khi bạn xem các ví dụ dưới đây.
+1. Phân loại biên lai trong tuần vào một bảng tính.
+2. Biến ghi chú cuộc họp rời rạc thành danh sách việc cần làm.
+3. Quét thư mục bản nháp để tìm đường link hỏng.
+4. Tự trả lời mọi email của khách hàng.
 
-### Ba thành phần bạn sẽ thấy trong mọi ví dụ
+Ba ý đầu làm agent nhỏ rất ổn. Ý thứ tư thì không nên dựng theo cách người chủ đang hình dung. Phần còn lại là phân tích vì sao lại tách như vậy, kèm những thứ bạn có thể chép về dùng.
 
-- **Mô hình**: bộ não suy luận, ví dụ Claude, ChatGPT hay Gemini.
-- **Công cụ**: những "bàn tay" như đọc thư mục, tìm web, ghi vào bảng tính. Chuẩn kết nối công cụ phổ biến hiện nay là [MCP](@guide:mcp), có tài liệu mở tại [modelcontextprotocol.io](https://modelcontextprotocol.io/).
-- **Vòng lặp và giới hạn**: agent làm, kiểm tra, làm tiếp, nhưng chỉ trong phạm vi quyền bạn cấp.
+## Phân tích 1: ba ý tưởng tốt giống nhau ở đâu
 
-## Ba agent nhỏ làm việc vặt có thật
+Đặt bốn ý tưởng cạnh nhau, quy luật hiện ra khá rõ.
 
-### Ví dụ 1: Agent phân loại hộp thư chung
-
-Quay lại chị Lan. Một agent phân loại email đơn giản có thể làm thế này: đọc từng thư mới, gắn nhãn (báo giá, phản hồi, thư rác, cần người xử lý), rồi ghi tiêu đề và nhãn vào một bảng tính. Nó **không gửi gì ra ngoài**. Việc duy nhất nó thay đổi là thêm nhãn và thêm một dòng vào bảng.
-
-Vì sao đây là ví dụ tốt?
-
-1. Mục tiêu hẹp và đo được: thư nào gắn nhãn sai thì chị nhìn thấy ngay.
-2. Hành động rủi ro thấp: gắn nhãn sai rất dễ sửa.
-3. Có chỗ cho con người: thư gắn "cần người xử lý" vẫn do chị đọc.
-
-Nếu bạn muốn dựng thứ này mà không cần viết mã, các công cụ tự động hóa như n8n (xem [tài liệu n8n](https://docs.n8n.io/)) làm được; bài [hướng dẫn n8n cho người mới](@guide:n8n-tutorial-beginners) giải thích từng khối. Lưu ý trung thực: phiên bản chỉ có nhãn và bảng tính thực ra gần với *workflow có một bước AI* hơn là agent tự chủ hoàn toàn, và với việc này như vậy là đủ, thậm chí tốt hơn.
-
-### Ví dụ 2: Agent trợ lý lập trình đọc và sửa dự án
-
-Ví dụ phổ biến nhất của agent thật sự là công cụ lập trình như Claude Code. Bạn nói: "Hàm tính phí vận chuyển đang trả sai khi đơn trên một kiện, hãy tìm và sửa." Agent sẽ tự mở các tệp liên quan, đọc mã, đề xuất chỉnh sửa, chạy bộ kiểm thử, thấy một bài lỗi, sửa tiếp, chạy lại. Đó chính là vòng lặp: hành động, quan sát, điều chỉnh.
-
-Điều làm nó dùng được là **bạn duyệt từng bước**: công cụ hỏi trước khi sửa tệp hoặc chạy lệnh, và bạn xem được thay đổi trước khi giữ lại. Nếu bạn mới làm quen, bài [Claude Code cho người mới](@guide:claude-code) là điểm xuất phát tốt. Về lâu dài, bạn sẽ muốn ghi các quy ước dự án vào một tệp ghi chú để agent không phải hỏi lại mỗi phiên; tài liệu chính thức về việc này là [trang bộ nhớ dự án của Claude Code](https://code.claude.com/docs/en/memory).
-
-### Ví dụ 3: Agent nghiên cứu tài liệu nội bộ
-
-Một cửa hàng nhỏ có thư mục chứa chính sách đổi trả, bảng giá, hướng dẫn sản phẩm. Nhân viên mới cứ hỏi đi hỏi lại. Một agent nghiên cứu được cấp quyền **chỉ đọc** thư mục này: nhận câu hỏi, tìm đoạn liên quan, trả lời kèm tên tệp nguồn. Cách làm phía sau thường là RAG, bạn có thể thử từng bước trong bài [RAG thực hành](@guide:rag-hands-on-tutorial), và nếu muốn agent mở rộng sang nhiều nguồn dữ liệu thì xem [hướng dẫn tạo MCP server](@guide:mcp-server-tutorial).
-
-Điểm mấu chốt là **trích nguồn**. Một câu trả lời không dẫn nguồn là câu trả lời bạn phải tự kiểm chứng lại từ đầu, và khi đó agent không tiết kiệm được gì.
-
-### Ví dụ 4: Agent không nên tồn tại
-
-Bây giờ là ví dụ ngược. Một chủ shop nghĩ: "Cho agent toàn quyền trên hộp thư và tài khoản ngân hàng, tự đọc yêu cầu của khách, tự trả lời, tự hoàn tiền cho nhanh." Nghe hấp dẫn, nhưng đây là thiết kế nên tránh, vì ba lý do:
-
-- **Hành động không đảo ngược**: tiền đã chuyển đi hoặc email đã gửi thì không thu lại được.
-- **Nội dung không đáng tin**: email của người lạ có thể chứa những dòng chữ cố tình "ra lệnh" cho AI, hiện tượng gọi là prompt injection.
-- **Không ai chịu trách nhiệm rõ ràng** khi agent trả lời sai hoặc hoàn tiền nhầm.
-
-Cách sửa không phải là bỏ ý tưởng mà là thu hẹp: agent chỉ **soạn nháp** trả lời và **đề xuất** hoàn tiền, còn người thật bấm duyệt. Bài [dùng AI an toàn](@guide:safety) đi sâu vào những nguyên tắc này.
-
-Bảng so sánh nhanh bốn ví dụ:
-
-| Ví dụ | Quyền cần có | Rủi ro | Cần người duyệt? |
+| Ý tưởng | Đầu vào | Nếu sai thì sao | Kết luận |
 | --- | --- | --- | --- |
-| Phân loại hộp thư | Đọc thư, ghi nhãn, ghi bảng | Thấp | Với thư "cần người xử lý" |
-| Trợ lý lập trình | Đọc và sửa tệp trong dự án | Trung bình | Có, từng thay đổi và lệnh |
-| Nghiên cứu tài liệu | Chỉ đọc một thư mục | Thấp | Kiểm tra nguồn dẫn |
-| Agent toàn quyền tiền bạc | Gửi thư, chuyển tiền | Cao | Bắt buộc, nên tránh thiết kế này |
+| Phân loại biên lai | Tệp do bạn kiểm soát | Một con số sai trong bảng | Agent đầu tiên tốt |
+| Ghi chú thành việc cần làm | Văn bản của chính bạn | Sót hoặc bịa một việc | Tốt, nếu bắt trích câu gốc |
+| Quét link hỏng | Bản nháp của bạn | Mất thời gian | Tốt, giữ ở chế độ chỉ đọc |
+| Tự trả lời khách | Tin nhắn từ bên ngoài | Mất uy tín, lộ dữ liệu | Bỏ, chỉ soạn nháp |
 
-## Cách chọn việc đầu tiên cho agent của bạn
+Agent nào qua được đều có bốn phần: mục tiêu một câu, danh sách công cụ ngắn, giới hạn về thứ nó được chạm vào, và một điểm người duyệt trước mọi hành động không đảo ngược. Ba ý tưởng an toàn còn có điểm chung nữa: đọc tư liệu của chính bạn và ghi vào nơi bạn sẽ nhìn trước khi ai khác nhìn.
 
-Đừng bắt đầu bằng "AI sẽ làm gì cho tôi?". Hãy bắt đầu từ danh sách việc vặt lặp lại, rồi lọc bằng bốn câu hỏi:
+## Phân tích 2: dựng từng agent an toàn ra sao
 
-1. Việc này có các bước tương đối rõ ràng và lặp lại không?
-2. Nếu agent làm sai, hậu quả có sửa được không?
-3. Agent có thể làm chỉ với quyền đọc hoặc quyền rất hẹp không?
-4. Bạn có kiểm tra nhanh được kết quả không?
+**Agent phân loại biên lai.** Nó đọc từng tệp trong một thư mục riêng, trích ngày, nơi bán, số tiền và gợi ý nhóm chi phí, rồi ghi mỗi biên lai một dòng. Hãy cấp quyền cho đúng thư mục đó, cố định các cột, và thêm cột "cần xem lại" để nó điền mỗi khi chưa chắc. Nó hay vấp ở ảnh mờ, ngoại tệ lạ và tổng tiền đã gồm tiền boa, vì mô hình có thể đoán thay vì thừa nhận không biết. Cách sửa là một luật cứng: không đọc được thì ghi KHÔNG RÕ, tuyệt đối không ước chừng. Bài về [AI bịa thông tin](@guide:hallucination) giải thích vì sao luật này quan trọng.
 
-Nếu cả bốn câu đều "có", đó là ứng viên tốt. Chỉ cần một câu "không", hãy giữ người ở giữa hoặc đừng tự động hóa việc đó. Khi thử, hãy bắt đầu với dữ liệu không nhạy cảm, bật xác nhận thủ công, và mở rộng quyền từng chút một. Bộ danh sách kiểm tra thiết kế agent có sẵn bên dưới sẽ giúp bạn không bỏ sót bước nào.
+**Agent ghi chú thành việc cần làm.** Nó chuyển bản ghi cuộc họp thành các đầu việc, chỉ gán người phụ trách và hạn chót khi trong ghi chú có nói rõ. Đây là agent đầu tay lý tưởng vì đầu vào là văn bản bạn đã có và kết quả dễ đối chiếu với nguồn. Hãy bắt nó trích câu gốc cho từng việc, ghi "không nói rõ" khi thiếu người phụ trách, và lúc đầu tự bạn chuyển việc cho đồng nghiệp. Với bản ghi dài, hãy xem [cửa sổ ngữ cảnh](@guide:context) để biết khi nào nên chia nhỏ đầu vào.
 
-## Đi sâu: workflow hay agent, và bản đặc tả một trang
+**Agent quét link và tệp.** Nó mở thư mục bản nháp, tìm mọi đường link, thử xem có phản hồi không rồi báo cáo các link hỏng. Công cụ như [Claude Code](@guide:claude-code) sinh ra cho vòng lặp đọc, chạy, báo cáo này; về lâu dài bạn sẽ muốn ghi quy ước dự án vào tệp ghi chú, và [trang bộ nhớ của Claude Code](https://code.claude.com/docs/en/memory) mô tả cách làm. Ví dụ này dạy ý an toàn cốt lõi: bắt đầu từ chỉ đọc. Cho nó báo cáo trước, rồi đề xuất sửa, và xem phần chênh lệch trước khi chấp nhận.
 
-**Khi nào chọn gì?** Dựa trên cách phân biệt của Anthropic trong bài đã dẫn, hãy hỏi: các bước có biết trước không?
+## Phân tích 3: vì sao ý thứ tư thất bại
 
-| Tình huống | Chọn | Vì sao |
+Agent đọc mọi tin nhắn của khách rồi tự trả lời gom đủ ba thuộc tính rủi ro nhất cùng lúc:
+
+- **Hành động không đảo ngược**: email đã gửi thì không thu lại được.
+- **Đầu vào mở**: khách có thể viết bất cứ gì, kể cả những dòng chữ cố ý điều khiển mô hình (prompt injection).
+- **Hậu quả lớn**: báo sai giá, hứa sai hoặc giọng điệu lệch có thể làm hỏng một mối quan hệ.
+
+Thiết kế tốt hơn là để agent soạn nháp vào thư mục nháp, gắn cờ tin khẩn và chờ bạn bấm gửi. Tài liệu n8n gọi mô hình này là [người duyệt trong vòng lặp](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools): một người chấp thuận hoặc từ chối một lệnh gọi công cụ cụ thể, qua kênh như Slack, Gmail hay Telegram, trước khi nó chạy. Bài [dùng AI an toàn](@guide:safety) đi sâu hơn về các nguyên tắc này.
+
+## Đi sâu: workflow hay agent, và bản hợp đồng dán được ngay
+
+Đa số việc vặt không cần một agent tự do hành động. Hãy dùng quy tắc này, dựa trên cách phân biệt trong bài của Anthropic.
+
+| Nếu các bước... | Hãy dựng... | Vì sao |
 | --- | --- | --- |
-| Các bước cố định, chỉ một bước cần AI (phân loại, tóm tắt) | Workflow | Dễ kiểm thử, chi phí ổn định, hành vi dự đoán được |
-| Số bước không biết trước (sửa lỗi trong mã, nghiên cứu nhiều nguồn) | Agent | Cần mô hình tự quyết bước kế tiếp |
-| Việc gây hậu quả tiền bạc hoặc pháp lý | Workflow có bước người duyệt | Agent càng tự chủ, càng khó đoán và khó gỡ lỗi |
+| Cố định, chỉ một bước cần AI | Workflow | Dễ kiểm thử, chi phí ổn định |
+| Không biết trước số bước | Agent có giới hạn | Mô hình cần tự chọn bước kế tiếp |
+| Liên quan tiền, xóa hoặc gửi ra ngoài | Workflow hoặc agent chỉ soạn nháp, kèm bước duyệt | Hành động sai không gỡ lại được |
 
-Agent thường gọi mô hình nhiều lần cho một việc, nên tốn thời gian và chi phí hơn một lần gọi duy nhất; lỗi ở bước đầu cũng có thể lan sang các bước sau. Đó là lý do lời khuyên "bắt đầu đơn giản" là lời khuyên về kỹ thuật chứ không chỉ về thận trọng.
+Dưới đây là hợp đồng dùng lại được cho agent phân loại biên lai. Dán vào phần hướng dẫn hệ thống và đổi các chỗ trong ngoặc nhọn.
 
-**Quy tắc ba điều kiện.** Một agent trở nên nguy hiểm khi hội đủ cả ba: (1) đọc nội dung không đáng tin (email, trang web của người lạ), (2) truy cập dữ liệu riêng tư, và (3) có thể gửi thứ gì đó ra ngoài (thư, yêu cầu mạng, chuyển tiền). Hãy cắt ít nhất một trong ba. Agent phân loại thư ở Ví dụ 1 an toàn vì thiếu điều kiện (3).
-
-**Bản đặc tả một trang, điền trước khi dựng bất kỳ agent nào** (thay phần trong ngoặc vuông):
-
-```
-MỤC TIÊU (một câu, đo được): [ví dụ: gắn nhãn 100% thư mới trong hộp thư chung]
-ĐẦU VÀO TIN CẬY / KHÔNG TIN CẬY: [tệp nội bộ / thư người lạ]
-CÔNG CỤ ĐƯỢC DÙNG: [đọc thư, ghi nhãn, ghi bảng]
-CÔNG CỤ CẤM: [gửi thư, xóa, chuyển tiền]
-QUYỀN TỐI THIỂU: [chỉ đọc thư mục X]
-ĐIỂM DỪNG: [không chắc chắn, hoặc quá N bước, thì dừng và hỏi người]
-CẦN NGƯỜI DUYỆT TRƯỚC KHI: [mọi hành động không đảo ngược]
-CÁCH KIỂM TRA: [mỗi sáng xem 10 kết quả ngẫu nhiên; đo tỉ lệ sai]
-NHẬT KÝ: [nơi lưu mọi hành động của agent]
+```text
+Mục tiêu: đọc từng biên lai trong <THƯ MỤC> và xuất một dòng CSV.
+Cột: ngay (YYYY-MM-DD), noi_ban, tong_tien, don_vi, nhom, can_xem_lai.
+Quy tắc:
+- Chỉ dùng nội dung tệp. Không ước chừng, không suy đoán.
+- Giá trị mờ hoặc thiếu: ghi KHONG_RO và đặt can_xem_lai=co.
+- Không di chuyển, đổi tên hay xóa tệp nào.
+- Dừng sau <20> tệp và báo đã ghi bao nhiêu dòng.
 ```
 
-**Lỗi hay gặp:** giao mục tiêu mơ hồ ("quản lý hộp thư"), cấp quyền rộng vì "cho tiện", không đặt giới hạn số bước nên agent chạy lặp, và không xem nhật ký nên không biết nó đã làm gì.
+Những cái bẫy lặp đi lặp lại:
 
-**Khi lời khuyên này không áp dụng:** với việc làm một lần trong vài phút, tự làm hoặc dán vào chatbot nhanh hơn việc đặc tả. Với nhóm đã có quy trình kiểm soát truy cập và kiểm toán chặt, các quy tắc trên chỉ là điểm xuất phát; hãy theo chính sách của tổ chức.
+- **Không giới hạn số bước.** Agent kẹt vòng lặp với một công cụ lỗi có thể đốt thời gian và tiền dùng. Hãy đặt số bước tối đa.
+- **Cấp công cụ rộng "phòng khi cần".** Mỗi công cụ thêm là một cửa tấn công thêm.
+- **Tin vào dòng "xong hết rồi".** Đó là lời tuyên bố, không phải bằng chứng. Hãy đối chiếu vài dòng với bản gốc.
+- **Nội dung lạ đặt cạnh công cụ mạnh.** Email, trang web, tài liệu được chia sẻ có thể chứa lệnh nhắm vào mô hình. Đừng để nội dung bạn không kiểm soát chung agent với công cụ gửi, xóa hay thanh toán.
 
-Một điều cần nói thẳng: các công cụ và tính năng agent thay đổi rất nhanh. Tên gọi, giá và giới hạn có thể khác khi bạn đọc bài này, nên hãy luôn kiểm tra trang tài liệu hiện hành của công cụ bạn chọn. Cái bền hơn là cách nghĩ: mục tiêu hẹp, quyền hẹp, kiểm tra dễ, người duyệt ở các điểm quan trọng.
+**Khi lời khuyên này không áp dụng.** Nếu việc hoàn toàn xác định, như đổi tên tệp theo một mẫu cố định, một đoạn script thường an toàn hơn bất kỳ agent nào. Còn trong môi trường có quy định chặt như bảng lương hay hồ sơ y tế, chính sách của tổ chức đứng trước mọi mẹo ở đây.
 
-Muốn bắt đầu có hệ thống? Hãy tải [danh sách kiểm tra thiết kế agent](@res:agents) và đi qua từng mục với việc đầu tiên bạn chọn.
+## Trao công cụ cho agent
+
+Agent hữu ích hơn khi chạm được vào hệ thống thật, và đã có chuẩn cho việc đó. [Model Context Protocol](https://modelcontextprotocol.io/) là chuẩn mở để kết nối ứng dụng AI với công cụ và dữ liệu; bài [MCP là gì](@guide:mcp) cho thấy máy chủ MCP mở các hành động ra sao, còn [hướng dẫn tạo MCP server](@guide:mcp-server-tutorial) chỉ cách tự dựng một cái. Nếu thích công cụ kéo thả, [n8n cho người mới](@guide:n8n-tutorial-beginners) nối mô hình với ứng dụng gần như không cần mã, và [tài liệu n8n](https://docs.n8n.io/) có đủ chi tiết. Với cả hai hướng:
+
+1. Cấp quyền tối thiểu cần thiết, tốt nhất là chỉ đọc.
+2. Dùng tài khoản hoặc token riêng với quyền hẹp.
+3. Ghi nhật ký mọi hành động để biết đã xảy ra gì.
+4. Giữ bước người duyệt trước mọi việc gửi, xóa hoặc trả tiền.
+
+Danh sách công cụ và tính năng đổi rất nhanh, nên hãy xem tài liệu hiện hành của từng sản phẩm trước khi dựa vào một khả năng nào đó.
+
+## Thử trước khi tin
+
+Chạy agent mười lần trên các ví dụ thật mà bạn đã biết đáp án. Đếm xem nó đúng bao nhiêu lần, bao nhiêu lần nói "không chắc" và bao nhiêu lần sai mà vẫn tự tin. Con số cuối mới là con số quan trọng: một tổng tiền sai mà tự tin gây hại hơn mười ô KHÔNG RÕ trung thực. Hãy ghi lại cả chi phí giám sát: agent tiết kiệm mười phút mà cần mười phút kiểm tra thì chưa phải là lợi. Để biến mục tiêu mơ hồ thành chỉ dẫn chính xác, [bài viết prompt](@guide:prompts) sẽ giúp, vì đó là phần lớn công sức của một agent tốt.
+
+Muốn thiết kế agent của riêng mình? Hãy tải [danh sách kiểm tra thiết kế agent](@res:agents) và đi qua mục tiêu, công cụ, giới hạn và điểm duyệt trước khi dựng bất cứ thứ gì.
 
 ## Tóm tắt nhanh
 
-- AI agent theo đuổi một mục tiêu qua nhiều bước, dùng công cụ và tự quyết định bước tiếp theo, khác với chatbot chỉ trả lời một lượt.
-- Ví dụ tốt thường hẹp: phân loại email, trợ lý lập trình có duyệt, tra cứu tài liệu chỉ đọc.
-- Nhiều thứ gọi là agent thực ra là workflow có một bước AI, và như vậy thường là đủ.
-- Tránh agent có toàn quyền với tiền bạc hoặc gửi thư; để AI soạn nháp, người duyệt.
-- Chọn việc đầu tiên bằng bốn câu hỏi: lặp lại, sửa được, quyền hẹp, kiểm tra nhanh.
+- Agent nhỏ tốt có một mục tiêu rõ, vài công cụ và giới hạn chắc chắn.
+- Đi theo thứ tự: chỉ đọc, rồi soạn nháp, rồi mới cho hành động.
+- Giữ người duyệt trước khi gửi, xóa hay trả tiền.
+- Bắt agent ghi "không rõ" thay vì đoán, và đối chiếu với nguồn.
+- Bỏ ý tưởng tự trả lời người ngoài; hãy soạn nháp rồi duyệt.
+- Đo số lần sai mà vẫn tự tin, không chỉ độ chính xác trung bình.
 
 ## Câu hỏi thường gặp
 
-### AI agent là gì và khác chatbot ở điểm nào?
+### Có những ví dụ đơn giản nào về AI agent?
 
-Chatbot trả lời một tin nhắn rồi chờ bạn. AI agent nhận một mục tiêu, tự chia thành các bước, dùng công cụ như đọc tệp hay tìm kiếm, xem kết quả rồi quyết định bước kế tiếp. Ranh giới không phải lúc nào cũng rõ, vì nhiều sản phẩm nằm giữa hai loại.
+Ví dụ đơn giản gồm agent phân loại biên lai vào bảng tính, agent biến ghi chú cuộc họp thành việc cần làm có trích nguồn, và agent quét link hỏng trong thư mục bản nháp. Mỗi cái có một mục tiêu, quyền hạn hẹp và cách kiểm tra kết quả dễ dàng.
 
-### Có ví dụ AI agent nào tôi dùng được ngay hôm nay không?
+### Chatbot có phải là AI agent không?
 
-Có. Công cụ lập trình như Claude Code là ví dụ phổ biến, và nhiều ứng dụng AI đã cho phép bật tìm kiếm web hoặc kết nối dịch vụ. Với người không viết mã, bạn có thể dựng quy trình đơn giản bằng n8n. Tính năng và gói dùng thay đổi liên tục, nên hãy xem trang chính thức của từng công cụ.
+Không hẳn. Chatbot trả lời một yêu cầu, còn agent có thể thực hiện nhiều bước hướng tới mục tiêu, dùng công cụ và phản ứng với kết quả. Nhiều sản phẩm pha trộn cả hai, nên hãy xem hệ thống có tự hành động được không, chứ đừng chỉ nhìn việc nó nói chuyện.
 
-### Tôi có cần biết lập trình để dùng AI agent không?
+### Tôi có thể dựng AI agent mà không cần viết mã không?
 
-Không bắt buộc cho các việc đơn giản, vì nhiều công cụ cho phép cấu hình bằng giao diện kéo thả. Tuy nhiên, hiểu logic từng bước và biết đọc thông báo lỗi sẽ giúp bạn rất nhiều khi có sự cố.
+Thường là được. Công cụ tự động hóa kéo thả như n8n cho phép nối mô hình với ứng dụng và thêm bước duyệt với rất ít hoặc không cần mã. Với việc linh hoạt hơn, sau này bạn có thể học thêm chút script, nhưng cứ học nhiều bằng công cụ không mã trước.
 
-### AI agent có thay thế nhân viên không?
+### AI agent có an toàn khi dùng với tài khoản của tôi không?
 
-Các ví dụ trong bài cho thấy agent hiện hợp nhất với việc vặt có cấu trúc rõ ràng, còn phần phán đoán, quan hệ khách hàng và trách nhiệm vẫn cần người. Cách nhìn thực tế là agent gánh bớt việc lặp lại để bạn dành thời gian cho phần khó hơn.
+Có thể, nếu bạn giới hạn thứ nó chạm tới được. Dùng quyền hẹp, token riêng, ưu tiên chỉ đọc và để người duyệt các hành động nhạy cảm. Đừng bao giờ đưa cho agent tài khoản quản trị chính của bạn.
 
-### Làm sao để agent không làm bậy?
+### Người mới nên dựng AI agent nào đầu tiên?
 
-Cấp quyền tối thiểu, ưu tiên chỉ đọc, giữ bước xác nhận cho hành động gửi, xóa hoặc chuyển tiền, và không cho agent vừa đọc nội dung không đáng tin vừa có quyền gửi dữ liệu ra ngoài. Thử trước với dữ liệu không nhạy cảm và xem lại nhật ký những gì agent đã làm.
+Chọn một việc chỉ đọc trên tệp bạn kiểm soát, như biến ghi chú thành việc cần làm hoặc liệt kê link hỏng. Đầu vào là của bạn, kết quả dễ kiểm tra và sai thì ít tốn kém. Chỉ thêm quyền sau khi nó chứng minh được độ tin cậy.

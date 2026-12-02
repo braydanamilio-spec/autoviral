@@ -1,6 +1,6 @@
 ---
 id: n8n-tutorial-beginners
-title: n8n Tutorial for Beginners: Build Your First Workflow
+title: n8n Tutorial for Beginners: Build a Weekly Report
 description: An n8n tutorial for beginners: learn triggers, nodes and executions, build a first scheduled workflow, add AI safely and understand the license.
 date: 2026-12-03
 publish_at: 2026-12-03T14:00
@@ -16,115 +16,64 @@ related: agents, safety, best-free-ai-tools, prompt-engineering-guide
 level: Beginner
 value: An error-workflow setup, a fail-loudly Code node snippet and a stated-assumptions break-even calculation for deciding whether a chore is worth automating.
 verified: 2026-12-02
+format: mini-project
+opening: myth
 ---
 
-Every Monday morning Lena opens a spreadsheet, copies the newest row of sales numbers, pastes it into a message and sends it to her team. It takes ten minutes. It is also exactly the kind of job she forgets when she is busy, and a reminder to do it is already one more thing on her list. One afternoon she decides to stop doing it by hand and builds a small workflow that does it for her.
+**Myth: automation is for developers, so a beginner should not touch it.** The official [first workflow tutorial](https://docs.n8n.io/build-your-first-workflow) builds a working workflow from nodes on a canvas, and a basic scheduled message needs no code. What you do need is a small chore with clear rules and the patience to test one step at a time. That is what this mini-project is: a weekly sales message that builds itself, finished in a single sitting.
 
-This **n8n tutorial for beginners** shows how that kind of workflow is put together. You will learn what n8n is, the three ideas you need (triggers, nodes and executions), how a first workflow is built, where AI fits in, and what to check about security and licensing before you rely on it.
+Plan for roughly 30 to 60 minutes. That is our planning estimate, not a measured figure, and it assumes you already have an n8n instance (cloud trial or your own self-hosted copy) and a spreadsheet or API with a few rows of sample data. The exact buttons may differ as the product evolves, so keep the official tutorial open beside this page.
 
-## What n8n is and when it makes sense
+## What you are building
 
-n8n is a workflow automation tool. You connect apps and services as building blocks on a canvas, and the workflow runs by itself when something happens or at a set time. It can be used in the cloud or self-hosted. Self-hosting means you run it on your own computer or server.
+Every Monday at 8:00, a workflow reads the newest row of a sales sheet, writes one sentence such as "Sales this week: 42 orders" (the number is only an illustration) and sends it to you first, then to your team. Three ideas cover everything you need:
 
-It is a good fit when:
+| Idea | Meaning | In this project |
+| --- | --- | --- |
+| Trigger | The first node, what starts a run: a schedule, a form, a webhook, a chat message | Schedule Trigger, Mondays at 8 |
+| Node | One job each: fetch, change, send, save. Output of one is input of the next | Read sheet, Edit Fields, Send message |
+| Execution | A recorded run; failed nodes are identifiable | The log you read when something breaks |
 
-- you repeat the same steps between apps every day or week
-- the steps follow clear rules ("if the value is above a limit, send an alert")
-- you want to add an AI step, such as summarising or classifying text, in the middle of an otherwise predictable process
+n8n is a good fit when you repeat steps between apps, the rules are clear, and you may want an AI step in the middle. It is a poor fit for work that needs judgment every time or happens once a year.
 
-It is a poor fit when the task needs constant human judgment, or when it happens once a year. A small script or doing it by hand may be faster.
-
-## The three ideas you need
-
-### Triggers: what starts the workflow
-
-A trigger is the first node. It could be a time schedule, a form submission, an incoming webhook or a chat message. The official [first workflow tutorial](https://docs.n8n.io/build-your-first-workflow) uses a Schedule Trigger that runs every morning, and notes that other trigger types exist.
-
-### Nodes: what each step does
-
-Each node does one job: fetch data, change data, send a message, write to a table. Nodes are connected left to right, and the data from one node becomes the input of the next. That tutorial uses an HTTP Request node to fetch information, an Edit Fields node to build a short text with expressions, and a data table node to save a row.
-
-### Executions: what happened when it ran
-
-Every run is recorded as an execution. You can test a single node or the whole workflow, and the tutorial notes that successful nodes show green check marks. When something fails, the execution tells you which node broke, which makes fixing much easier than guessing.
-
-## Cloud or self-hosted?
+## Before you start: cloud or self-hosted
 
 | Option | Good for | Things to know |
 | --- | --- | --- |
 | Cloud | Fastest start, no server to manage | The official tutorial mentions a free trial; check current pricing and limits |
 | Self-hosted | Learning, personal projects, control over your data | You manage updates, backups, security and uptime |
 
-n8n describes its Community edition as free for self-hosting under the Sustainable Use License, with some limits on commercial use. The [license FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq) explains that building automations for clients on your own instance can be fine, but letting clients create or edit workflows themselves, or hosting n8n as a service, is restricted. Read it before you use n8n in anything you sell, and check the [Community edition features](https://docs.n8n.io/deploy/host-n8n/community-edition-features/) page to see what is and is not included. Feature lists and plans change.
+n8n describes its Community edition as free for self-hosting under the Sustainable Use License, with limits on commercial use. The [license FAQ](https://docs.n8n.io/n8n-community-license/community-license/license-faq) explains that building automations for clients on your own instance can be fine, but letting clients create or edit workflows themselves, or hosting n8n as a service, is restricted. Check the [Community edition features](https://docs.n8n.io/deploy/host-n8n/community-edition-features/) page for what is included. Plans change.
 
-## Build Lena's first workflow
+## Build it: six milestones
 
-Here is a generic version of the Monday task. The exact buttons may differ as the product evolves, so use the official tutorial as your guide.
+### Milestone 1: write the chore as plain steps
 
-1. **Write the chore as plain steps.** "Every Monday at 8, read the newest row of the sales sheet, write a short message, send it to the team."
-2. **Add a trigger.** Choose a Schedule Trigger and set the day and time. Check the time zone setting.
-3. **Add a node to read the data.** Use a node for your spreadsheet service, or an HTTP Request node if the data comes from an API. Connect it with your own credentials, entered through n8n's credential screen rather than pasted into a node field.
-4. **Shape the data.** Use an Edit Fields node to build the message text, for example "Sales this week: 42 orders", using expressions to insert real values. The number here is only an illustration.
-5. **Add the action.** Add a node that sends a message or email, or saves a record.
-6. **Test step by step.** Run each node, inspect the data it outputs and fix problems before moving on.
-7. **Run the whole workflow once.** Confirm the message arrives and looks right.
-8. **Publish it.** Per the official tutorial, publishing is what makes a schedule run automatically.
+Do: write "Every Monday at 8, read the newest row of the sales sheet, write one sentence, send it." Expected result: a three-line description you could hand to a colleague. If you cannot write it plainly, the chore is not ready to automate.
 
-Tip: start with a test recipient, such as yourself, and switch to the team only after a few clean runs.
+### Milestone 2: add the trigger
 
-## Where AI fits in
+Do: add a Schedule Trigger, set Monday and 8:00, and check the time zone setting. Expected result: running the node by hand produces an output item with date and time fields, and the node shows a green check mark.
 
-Once the basic workflow runs, an AI step can add value in the middle. Good beginner uses include:
+### Milestone 3: read the data
 
-- summarising a long text into three bullet points
-- classifying incoming messages as "urgent" or "normal"
-- extracting names and dates from messy notes
-- drafting a reply for you to review
+Do: add a node for your spreadsheet service, or an HTTP Request node if the data comes from an API. Connect it with credentials entered through n8n's credential screen, never pasted into a node field. Expected result: executing the node shows your rows as items you can inspect.
 
-The official tutorial mentions an n8n assistant that can help you describe a workflow in plain language, and that approving each step is part of the process. Self-hosted users may need to configure their own AI provider account, so check the current setup instructions.
+### Milestone 4: shape the message
 
-Keep the AI step small and checkable. Ask for a fixed format, as described in our [prompt engineering guide](@guide:prompt-engineering-guide), and make a human approve anything that goes to customers. If you want to see how automations grow into systems that make decisions, read about [AI agents](@guide:agents).
+Do: add an Edit Fields node and build the text with expressions that insert real values. If an expression gets awkward, use the Code node below. Expected result: one item containing a field called `message` with your sentence.
 
-## Safety habits for automations
+### Milestone 5: add the action, to yourself
 
-An automation acts without you watching, so mistakes repeat quickly.
+Do: add a node that sends a message or email, and set the recipient to yourself. Expected result: the message arrives and looks right. Switch to the team only after a few clean runs.
 
-- **Start read-only.** Reading data is safer than deleting or sending it.
-- **Use a test dataset.** Do not point your first run at real customer records.
-- **Limit credentials.** Use accounts with the least permissions needed.
-- **Add an approval step** before anything irreversible, such as emailing a list.
-- **Never paste secrets into prompts or shared screenshots.**
-- **Check what data leaves your system**, especially when a step sends text to an outside AI service.
+### Milestone 6: run it whole, then publish
 
-Our guide to [using AI safely](@guide:safety) goes deeper on these habits. If you later want to give an assistant tools through a standard protocol, see our [MCP server tutorial](@guide:mcp-server-tutorial).
-
-## Next steps once the first workflow works
-
-- Browse the [workflow templates](https://n8n.io/workflows/) for ideas, and read each template before running it.
-- Add basic error handling so you hear about failures.
-- Document what the workflow does in one paragraph so a colleague, or future you, understands it.
-- If you are choosing tools on a tight budget, compare options in our list of the [best free AI tools](@guide:best-free-ai-tools).
-
-## Go deeper: make the workflow trustworthy
-
-A first workflow that runs once proves little. The question is what happens in week nine when the spreadsheet gets an empty row or the API times out.
-
-### Error handling, step by step
-
-n8n documents a dedicated [error workflow](https://docs.n8n.io/flow-logic/error-handling) pattern:
-
-1. Create a new workflow whose first node is an **Error Trigger**, add a node that notifies you, and save it as "Error Handler".
-2. Open the workflow you want to watch, go to Options, then Settings, and set **Error workflow** to the handler.
-3. Save. When the monitored workflow fails, the handler runs, and one handler can serve many workflows.
-
-Per the docs, the data it receives includes the execution ID, error message and workflow name, and has a different shape if the trigger itself failed.
-
-### A small Code node for the shaping step
-
-If an expression gets awkward, a Code node in "Run Once for All Items" mode can build the message. Field names are placeholders for your own data, and the item format is described in n8n's Code node docs, so check it for your version.
+Do: run the full workflow once, then publish. Per the official tutorial, publishing is what makes a schedule run automatically. Expected result: every node green, one message delivered, and an execution entry you can open later.
 
 ```javascript
-// Code node: build the Monday message from the sheet rows
+// Code node ("Run Once for All Items"): build the Monday message
+// Field names are placeholders for your own data; check the Code node docs for your version.
 const rows = $input.all();                 // all items from the previous node
 if (rows.length === 0) {
   throw new Error("No rows found, check the sheet");  // fails loudly, triggers the error workflow
@@ -133,16 +82,40 @@ const latest = rows[rows.length - 1].json; // assumes the newest row is last
 return [{ json: { message: `Sales this week: ${latest.orders} orders` } }];
 ```
 
-### Stated-assumptions calculation
+## It did not work
 
-Is the chore worth automating? Assume 10 minutes a week by hand, 50 working weeks, and 2 hours to build and test. Hand work is about 500 minutes (8.3 hours) a year, so the break-even is roughly 12 weeks, before maintenance. If you must also fix it monthly for 15 minutes, add 3 hours a year and break-even moves to about 19 weeks. These are your numbers to replace, not benchmarks.
+Start from the symptom, then open the failing execution and read which node broke.
 
-### Failure modes
+| Symptom | Likely cause | Check or fix |
+| --- | --- | --- |
+| Schedule never fires | Workflow not published | Publish it; a manual test run does not schedule anything |
+| Fires at the wrong hour | Time zone mismatch | Check the workflow and instance time zone, especially after daylight-saving changes |
+| Read node returns nothing | Wrong sheet, range or credentials | Execute the node alone and inspect its output |
+| Message says "undefined" | Field name in the expression does not match the data | Open the previous node's output and copy the exact field name |
+| Green run, empty message | Silent success: nothing validated the input | Add a check that throws, as in the Code node above |
+| Two messages sent | A failed execution was re-run | Add a "sent" flag or an approval step before sending |
 
-- **Silent success.** A workflow that sends an empty message still shows green. Validate inputs and fail on purpose.
-- **Wrong time zone.** Schedules run in the zone you set; check it after daylight-saving changes.
-- **Duplicate runs.** Re-running a failed execution can send twice. Add an approval or a "sent" flag.
-- **Credential sprawl.** One shared admin credential for everything turns a small bug into a big one.
+## Optional: add an AI step safely
+
+Once the basic workflow runs, an AI step can summarise a long text, classify messages as urgent or normal, extract names and dates, or draft a reply for you to review. The official tutorial mentions an n8n assistant that can help describe a workflow in plain language. Self-hosted users may need their own AI provider account, so check the current setup instructions. Keep the step small and checkable: ask for a fixed format as in our [prompt engineering guide](@guide:prompt-engineering-guide), and put a human approval before anything that reaches customers. To see where automations turn into decision-making systems, read about [AI agents](@guide:agents).
+
+An automation acts without you watching, so mistakes repeat. Start read-only, use test data, give credentials the least permission needed, add an approval before irreversible actions such as emailing a list, and never paste secrets into prompts or screenshots. Our guide to [using AI safely](@guide:safety) goes deeper, and the [MCP server tutorial](@guide:mcp-server-tutorial) covers giving an assistant tools through a standard protocol. Browse the [workflow templates](https://n8n.io/workflows/) for ideas, reading each one before you run it, and see the [best free AI tools](@guide:best-free-ai-tools) if budget is tight.
+
+## Go deeper: make the workflow trustworthy
+
+A first workflow that runs once proves little. The question is what happens in week nine, when the spreadsheet gets an empty row or the API times out.
+
+### Error workflow, step by step
+
+n8n documents a dedicated [error workflow](https://docs.n8n.io/flow-logic/error-handling) pattern. Create a new workflow whose first node is an **Error Trigger**, add a node that notifies you, and save it as "Error Handler". Open the workflow you want to watch, go to Options, then Settings, and set **Error workflow** to the handler. Save. When the monitored workflow fails, the handler runs, and one handler can serve many workflows. Per the docs, the data it receives includes the execution ID, error message and workflow name, and has a different shape if the trigger itself failed.
+
+### Is the chore worth automating?
+
+Assume 10 minutes a week by hand, 50 working weeks, and 2 hours to build and test. Hand work is about 500 minutes (8.3 hours) a year, so break-even is roughly 12 weeks, before maintenance. If you must also fix it monthly for 15 minutes, add 3 hours a year and break-even moves to about 19 weeks. These are assumptions to replace with your own numbers, not benchmarks.
+
+### Credentials and scope
+
+One shared admin credential for everything turns a small bug into a big one. Create one narrow credential per workflow where the service allows it.
 
 **When this advice does NOT apply.** For a yearly chore, or one that needs judgment each time, a checklist beats automation. And if your use is client-facing, the license FAQ, not this article, decides what you may build.
 
@@ -152,9 +125,9 @@ Want a map of how simple automations turn into agents? Download the [AI agents c
 
 - n8n connects apps with a trigger followed by nodes, and every run is an execution you can inspect.
 - Start with one small, rule-based chore and test each node before publishing.
+- Send to yourself first; switch recipients only after clean runs.
 - Cloud is faster to start; self-hosting gives control but adds maintenance and license rules.
-- Add AI in small, checkable steps and keep a human approval before irreversible actions.
-- Read the license FAQ before using n8n in anything you sell to clients.
+- Add AI in small, checkable steps with a human approval before irreversible actions.
 
 ## FAQ
 

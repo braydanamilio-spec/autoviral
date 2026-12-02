@@ -16,56 +16,55 @@ related: safety, hallucination, context, prompts
 level: Beginner
 verified: 2026-12-02
 value: A copy-paste local redaction script and a green/amber/red data-classification table, built on settings details we re-verified against provider help pages on 2026-12-02.
+format: checklist
+opening: myth
 ---
 
-Sam opens a chat assistant to polish a message to a landlord and, halfway through, realizes the conversation includes a home address, a lease number and a phone number. He closes the tab and wonders: where did that text just go, who can see it, and is it being used to train anything? He has used the same account for a year and never opened its settings.
+The myth: "I turned off training, so my chats are private." Turning off model improvement changes how future conversations may be used. It does not delete saved chats, hide them from every system or protect an account someone else can log into. This **AI privacy settings checklist** is a ten-minute tune-up for accounts you already have, grouped so you can tick items off. Menu names and defaults change, so treat the steps as search terms and confirm each on the provider's current help page.
 
-If that sounds familiar, this **AI privacy settings checklist** is a ten-minute tune-up for the accounts you already have. It covers the controls most chat assistants share: training use, memory, history, sharing and account type. Menu names and defaults change, so treat the steps as a guide and confirm them on each provider's current help page.
+No setting makes sharing sensitive data risk-free. The best privacy move is still not to paste something you could not afford to leak. Our guide on [using AI safely](@guide:safety) and the article [is ChatGPT safe](@guide:is-chatgpt-safe) cover that mindset.
 
-## Before you start: what privacy means here
+## The checklist
 
-When you send a message to a chat assistant, it travels to the provider's servers, where it is processed to produce an answer. What happens next depends on the provider, your plan and your settings. Typical questions include:
+Set a timer and work through each group for every assistant you use.
 
-- Is the conversation **stored** in your history, and for how long?
-- Can it be used to **improve models** (training)?
-- Does the assistant **remember** facts about you across chats?
-- Can staff or reviewers **read** conversations in some cases, such as safety checks or feedback?
-- Can you **share or export** chats, and who can open shared links?
+### Group 1: Account
 
-No setting makes sharing sensitive data risk-free. The best privacy move is still not to paste something you could not afford to leak. Our guide on [using AI safely](@guide:safety) and the article [is ChatGPT safe](@guide:is-chatgpt-safe) go further into that mindset.
+- [ ] I know whether this is a personal, work or school account. Business and enterprise plans are often governed by separate terms, and an administrator may control some settings.
+- [ ] The account has a strong, unique password and two-step verification.
+- [ ] I removed shared links I no longer need.
+- [ ] I reviewed connected apps, plugins and browser extensions, and removed those I do not use.
 
-## The ten-minute checklist
+### Group 2: Training and memory
 
-Set a timer and work down this list for each assistant you use.
+- [ ] I found the training or "improve the model" setting and chose on purpose.
+- [ ] I found the memory setting and decided whether I want personalization between chats.
+- [ ] I know which chat mode is temporary or incognito, and I use it for one-off sensitive questions.
 
-1. **Know which account type you have.** Personal, work and school accounts follow different rules. Business and enterprise plans are often governed by separate terms, and on work or school accounts your administrator may control some settings.
-2. **Find the training setting.** Look for wording about improving models.
-3. **Find the memory setting.** Decide whether you want personalization between chats.
-4. **Review history and activity.** Decide how long chats should stay.
-5. **Know the temporary or incognito mode.** Use it for one-off sensitive questions.
-6. **Check shared links and connected apps.** Remove what you no longer use.
-7. **Protect the account itself.** Use a strong, unique password and two-step verification.
-8. **Decide your no-paste list.** Write down what never goes into a chat.
-9. **Delete what you do not need.** Old chats with personal details are worth clearing.
-10. **Set a reminder** to review again in a few months.
+### Group 3: History
 
-## Settings by assistant
+- [ ] I decided how long chats should stay, and set auto-delete where the product offers it.
+- [ ] I deleted old chats that contain personal details.
+- [ ] I understand that deleting a chat removes it from my view, not necessarily everywhere at once.
 
-The names below come from the providers' help pages at the time of writing, but they have been renamed before, so use them as search terms rather than exact promises.
+### Group 4: Habits
 
-### ChatGPT
+- [ ] I wrote down my no-paste list: passwords, card and ID numbers, health data, and anything I am required to protect.
+- [ ] I redact names, addresses and account numbers before pasting (script below).
+- [ ] I paste only the paragraph that matters, not the whole file.
+- [ ] I set a reminder to repeat this in a few months.
 
-OpenAI's help pages describe a **Data controls** area in Settings. On personal Free, Plus and Pro workspaces, sharing for model improvement is on by default, and you can turn off "Improve the model for everyone" while keeping your history. The setting applies across your devices. Memory is a separate control, so check both. **Temporary chats** do not appear in history, do not create or update memories and are not used to improve models, though OpenAI says they may be kept for up to 30 days for safety purposes. Business and Enterprise workspaces are covered by separate terms. Read the current [OpenAI data controls page](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) for details, including how feedback buttons can affect a conversation.
+## Where the settings live, by assistant
 
-### Claude
+The names come from the providers' help pages at the time of writing, but they have been renamed before.
 
-On consumer plans (Free, Pro, Max), Anthropic lets you choose whether your chats and coding sessions may be used to improve Claude, in the Privacy settings; its help page currently calls this Model Improvement. Incognito chats are not used to improve Claude even when that setting is on, and conversations flagged for safety review may still be used for safety work. Commercial products such as Claude for Work and the API are covered by separate terms. See the [Claude privacy center](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) for the current text.
+| Assistant | Where to look | What the help page says | Source |
+| --- | --- | --- | --- |
+| ChatGPT | Settings, Data controls | On personal Free, Plus and Pro workspaces, sharing for model improvement is on by default; turn off "Improve the model for everyone" and keep history. Memory is a separate control. Temporary chats skip history, memories and model improvement, but may be kept up to 30 days for safety. | [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) |
+| Claude | Privacy settings | On consumer plans (Free, Pro, Max) you choose whether chats and coding sessions may improve Claude (called Model Improvement). Incognito chats are not used even when on. Flagged conversations may still be used for safety work. Claude for Work and the API have separate terms. | [Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) |
+| Gemini | Gemini Apps Activity (Keep Activity) | Controls whether conversations are saved to your Google account. Defaults depend on account and region. When off, conversations can still be kept for a limited period. Auto-delete and "turn off and delete" exist. Work and school accounts may not allow changes. | [Google](https://support.google.com/gemini/answer/13278892) |
 
-### Gemini
-
-Google's Gemini help describes **Gemini Apps Activity**, also called Keep Activity, which controls whether your conversations are saved to your Google account. Defaults depend on your account and region. When it is off, Google says conversations can still be kept for a limited period to provide the service and process feedback, so read the page for the current duration. There are also auto-delete options and a "turn off and delete" choice. Work and school accounts may not let you change these settings. Check Google's [Gemini Apps Activity help page](https://support.google.com/gemini/answer/13278892).
-
-## A comparison to keep in mind
+## What each control does and does not do
 
 | Control | What it usually does | What it does not do |
 | --- | --- | --- |
@@ -75,32 +74,15 @@ Google's Gemini help describes **Gemini Apps Activity**, also called Keep Activi
 | Deleting a chat | Removes it from your view and history | Guarantee instant erasure everywhere |
 | Strong account security | Protects against someone logging in as you | Control what the provider does with data |
 
-## Build safer habits around the settings
-
-Settings are half the job. The rest is what you type.
-
-- **Redact before you paste.** Replace names, addresses, account numbers and health details with placeholders like [CLIENT] or [ADDRESS].
-- **Use the minimum.** Paste the paragraph that matters, not the whole file.
-- **Check connectors.** Plugins, browser extensions and connected apps can widen what an assistant can reach. Review and remove those you do not use.
-- **Beware of pasted content from others.** Hidden instructions in documents or web pages can steer an assistant, a risk called prompt injection.
-- **Check answers.** Privacy and accuracy go together; our [hallucination guide](@guide:hallucination) shows how to verify outputs.
-- **Mind long chats.** What you wrote earlier stays in the conversation's context, which our [context window guide](@guide:context) explains.
-
-If you use AI at work, follow your employer's policy first, and ask before pasting client or customer data. For prompts that avoid private details altogether, see the [prompting guide](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide). The [best free AI tools](@guide:best-free-ai-tools) article also notes what free tiers typically trade off.
-
 ## Go deeper: classify first, then scrub
 
-Settings only help if you know what you are protecting. A simple three-colour rule makes the decision in seconds.
-
-### Data classification before you paste
+Settings only help if you know what you are protecting. A three-colour rule makes the decision in seconds.
 
 | Colour | Examples | Rule |
 | --- | --- | --- |
 | Green | Public text, your own published writing | Paste freely |
 | Amber | Internal notes, names, drafts, anything about customers | Redact, use temporary mode, or use an approved work account |
 | Red | Passwords, card and ID numbers, health data, regulated or contract-protected data | Never paste into a consumer chat |
-
-### A local redaction script
 
 This Python script masks obvious patterns on your own computer before you paste. Save it as `scrub.py` and run `python3 scrub.py < draft.txt`.
 
@@ -121,24 +103,22 @@ for label, pattern in PATTERNS:
 print(text, end="")
 ```
 
-It does not catch names, street addresses or free-text secrets, so read the result before you paste. Treat it as a safety net, not a guarantee.
+It does not catch names, street addresses or free-text secrets, so read the result before you paste. It is a safety net, not a guarantee.
 
-### Details that surprise people
+Details that surprise people, from the provider pages above, checked on 2026-12-02 (terms change):
 
-- **Temporary does not mean zero retention.** OpenAI's help page says temporary chats can still be retained for up to 30 days for safety purposes, although they are not used to improve models.
-- **Feedback buttons can copy a whole conversation.** Anthropic's privacy page says that using thumbs up or down stores the related conversation for up to five years, and that conversations flagged for safety review may be used for safety work.
-- **Saving a temporary chat changes its status.** OpenAI notes that a saved temporary chat follows your regular settings.
-- **Shared links and connectors outlive your attention.** Review them in each app's settings.
+- **Temporary does not mean zero retention.** OpenAI says temporary chats can be retained up to 30 days for safety purposes, although they are not used to improve models.
+- **Feedback buttons can copy a whole conversation.** Anthropic's page says thumbs up or down stores the related conversation for up to five years.
+- **Saving a temporary chat changes its status.** OpenAI notes a saved temporary chat follows your regular settings.
+- **Pasted content can carry instructions.** Hidden text in documents or web pages can steer an assistant, a risk called prompt injection. Check answers too; the [hallucination guide](@guide:hallucination) shows how, and what you wrote earlier stays in the conversation's context ([context window guide](@guide:context)).
 
-These points come from the provider pages linked above, checked on 2026-12-02, and such terms change.
+If you use AI at work, follow your employer's policy first. For prompts that avoid private details altogether, see the [prompting guide](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide). The [best free AI tools](@guide:best-free-ai-tools) article notes what free tiers typically trade off. The [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a neutral reference for risk thinking.
 
-### When this advice does not apply
-
-On a managed work or school account, your administrator's policy and contract override personal toggles, so ask them first. And no setting helps if someone else gets into your account, so two-step verification still comes first.
+**When this does NOT apply.** On a managed work or school account, your administrator's policy and contract override personal toggles, so ask them first. And no setting helps if someone else gets into your account, so two-step verification comes first.
 
 ## Run your tune-up now
 
-Print or save the free [safety checklist](@res:safety), open each assistant's settings, and tick through the ten steps while the timer runs.
+Print or save the free [safety checklist](@res:safety), open each assistant's settings and tick through the groups while the timer runs.
 
 ## Key takeaways
 

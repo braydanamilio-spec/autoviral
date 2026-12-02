@@ -1,6 +1,6 @@
 ---
 id: caching
-title: Prompt caching là gì? Trả ít hơn cho văn bản lặp lại
+title: Prompt caching: dự án nhỏ 45 phút để thấy cache hoạt động
 description: Prompt caching giúp nhà cung cấp AI tái sử dụng phần đầu vào lặp lại, giảm chi phí và độ trễ. Cách cấu trúc prompt để hưởng lợi.
 date: 2026-11-20
 order: 3
@@ -8,55 +8,91 @@ resource: caching
 related: tokens, context, claude-code
 value: A break-even calculation using documented multipliers, a copy-paste cache_control snippet that reads usage fields, and a failure-mode list for cache misses.
 verified: 2026-12-02
+format: mini-project
+opening: quote-from-docs
 ---
 
-Nếu bạn xây dựng ứng dụng với API AI, hoặc dùng các công cụ xây trên đó, có thể bạn đã nhận ra phần lớn yêu cầu đều lặp lại cùng một khối văn bản lớn: chỉ dẫn dài, hướng dẫn phong cách, tóm tắt mã nguồn, tài liệu tham khảo. Bạn phải trả tiền để xử lý đi xử lại đúng đoạn văn bản giống hệt đó. **Prompt caching** là tính năng một số nhà cung cấp đưa ra để phần lặp lại được tái sử dụng thay vì tính toán lại, nhờ đó có thể giảm cả chi phí lẫn thời gian chờ.
+Tài liệu prompt caching của Anthropic nói, đại ý (chúng tôi diễn đạt lại), rằng nhà cung cấp có thể tái sử dụng phần đầu prompt đã lưu thay vì xử lý lại, và báo cáo usage sẽ cho bạn biết đã ghi bao nhiêu, đọc bao nhiêu. Hướng dẫn của OpenAI và Google mô tả cùng ý tưởng với chi tiết riêng. Đọc xong thì gật đầu rất dễ. Nhưng tự thấy con số thay đổi trên màn hình mình thì thuyết phục hơn nhiều.
 
-Bài viết này giải thích ý tưởng mà không đòi hỏi bạn là lập trình viên, rồi chỉ ra điều gì thay đổi nếu bạn là lập trình viên.
+Trong dự án nhỏ này, bạn sẽ viết một script Python ngắn, chạy bốn lần và quan sát cache được ghi, trúng, bị phá và hồi phục. Dành khoảng 30 đến 45 phút và vài cent tiền API. Bạn cần một khóa API Anthropic trong biến môi trường và Python 3. Nếu bạn chỉ dùng ứng dụng chat, bạn không tự điều khiển caching được (các công cụ bạn dùng có thể làm việc đó ngầm), nhưng mô hình tư duy dưới đây vẫn giúp bạn sắp xếp prompt dài cho hợp lý.
 
-## Vấn đề mà caching giải quyết
+## Vì sao phải bận tâm: vấn đề trong một đoạn
 
-Mô hình ngôn ngữ đọc toàn bộ đầu vào mỗi lần bạn gửi yêu cầu. Hình dung (ví dụ minh họa, không phải số đo thực) một bot hỗ trợ khách hàng có phần chỉ dẫn dài 6.000 token, theo sau là một câu hỏi của khách dài 50 token. Nếu không có caching, mỗi trong số một nghìn câu hỏi mỗi ngày khiến mô hình xử lý khoảng 6.050 token, và 99 phần trăm trong đó giống hệt nhau mọi lần.
+Mô hình ngôn ngữ đọc toàn bộ đầu vào ở mỗi yêu cầu. Hình dung một bot chăm sóc khách hàng có 6.000 token chỉ dẫn và một câu hỏi 50 token của khách. Không có caching, mỗi câu trong nghìn câu hỏi mỗi ngày khiến mô hình xử lý khoảng 6.050 token, và 99 phần trăm trong đó giống hệt nhau. Đầu vào được tính theo [token](@guide:tokens), và đầu vào dài cũng xử lý lâu hơn. Với caching, nhà cung cấp lưu trạng thái đã xử lý của **phần đầu** prompt trong một thời gian ngắn. Nếu yêu cầu kế tiếp bắt đầu bằng đúng đoạn văn bản đó, họ nạp trạng thái đã lưu và chỉ xử lý phần mới. Câu trả lời vẫn cùng loại; caching đổi cách xử lý và tính phí đầu vào, không đổi hành vi của mô hình.
 
-Sự lặp lại này tốn tiền, vì đầu vào được tính theo [token](@guide:tokens), và tốn thời gian, vì xử lý đầu vào dài lâu hơn đầu vào ngắn.
+## Sáu cột mốc từ trống đến hòa vốn
 
-## Prompt caching thực sự làm gì
+### Cột mốc 0: chuẩn bị (5 phút)
 
-Khi nhà cung cấp xử lý prompt của bạn, họ tạo ra một biểu diễn nội bộ của văn bản đó. Với caching, nhà cung cấp có thể **lưu trạng thái đã xử lý của phần đầu prompt** trong một khoảng thời gian ngắn. Nếu yêu cầu tiếp theo bắt đầu bằng đúng cùng đoạn văn bản, nhà cung cấp nạp trạng thái đã lưu thay vì tính lại, và chỉ xử lý phần mới.
+```
+pip install anthropic
+export ANTHROPIC_API_KEY="khóa của bạn"   # đừng dán vào mã nguồn hay khung chat
+```
 
-Những điểm chính:
+Chọn một tên mô hình hiện hành từ danh sách mô hình của Anthropic. Dưới đây chúng tôi cố ý dùng chỗ trống vì tên mô hình hay đổi.
 
-- Phần khớp phải nằm ở **đầu** prompt và phải **giống hệt**, từng ký tự một. Đây gọi là khớp tiền tố (prefix match).
-- Trạng thái lưu chỉ là tạm thời. Nhà cung cấp giữ nó trong thời gian giới hạn, thường là vài phút, và gia hạn mỗi khi nó được dùng lại. Thời lượng cụ thể khác nhau và đôi khi có thể cấu hình, nên hãy đọc tài liệu.
-- Câu trả lời bạn nhận được cùng loại với khi không dùng caching. Caching là tối ưu cách xử lý đầu vào, không thay đổi hành vi của mô hình.
+**Kết quả mong đợi:** lệnh `python -c "import anthropic"` không in gì và thoát bình thường.
 
-## Cách tính giá thường thấy
+### Cột mốc 1: dựng phần đầu đủ dài (5 phút)
 
-Chi tiết giá thay đổi, nên hãy coi đây là một khuôn mẫu và xác nhận con số trên trang giá của nhà cung cấp.
+Nhà cung cấp yêu cầu prompt đạt độ dài tối thiểu thì caching mới áp dụng. Anthropic nêu ngưỡng từ 512 đến 4.096 token tùy mô hình, prompt ngắn hơn vẫn được xử lý bình thường, không cache và không báo lỗi. Vì vậy hãy làm phần cố định thật dài. Lưu thành `cache_test.py`:
 
-- [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): ghi cache 5 phút tính 1,25 lần giá đầu vào gốc, ghi cache 1 giờ tính 2 lần, đọc từ cache thường tính 0,1 lần (một số mô hình mới có hệ số thấp hơn). Thời gian sống mặc định 5 phút và được làm mới mỗi lần trúng.
-- [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching): caching bật mặc định trên các mô hình được hỗ trợ; tài liệu hiện nêu ngưỡng 1.024 token cho các mô hình mới nhất và mức giảm giá đầu vào đã cache lên tới 95% tùy mô hình. Số token trúng cache nằm ở `usage.input_tokens_details.cached_tokens`.
-- [Google Gemini](https://aistudio.google.com/docs/caching): có caching ngầm bật mặc định (từ Gemini 2.5) và caching tường minh tạo qua API; ngưỡng tối thiểu và mức giảm giá khác nhau theo đời mô hình.
+```python
+import sys, time
+import anthropic
 
-Vì việc ghi có thể tốn thêm một chút, caching chỉ có lợi khi cùng một tiền tố được dùng lại vài lần trong thời gian sống của cache. Với prompt chỉ gửi một lần, nó không giúp gì.
+client = anthropic.Anthropic()  # đọc ANTHROPIC_API_KEY từ môi trường
+MODEL = "MODEL_ID_HERE"         # chỗ trống: chọn một mô hình hiện hành
 
-## Khi nào caching đáng dùng
+SENTENCE = "Yêu cầu hoàn tiền được bộ phận hỗ trợ xem xét trong thời hạn nêu ở mục bốn của chính sách. "
+STABLE = "Bạn là trợ lý hỗ trợ khách hàng. Hãy tuân thủ chính sách sau.\n" + SENTENCE * 400   # dài, không bao giờ đổi
 
-Những ứng viên tốt:
+def ask(question, prefix=STABLE):
+    resp = client.messages.create(
+        model=MODEL,
+        max_tokens=100,
+        system=[{
+            "type": "text",
+            "text": prefix,
+            "cache_control": {"type": "ephemeral"},   # điểm đánh dấu sau khối này
+        }],
+        messages=[{"role": "user", "content": question}],
+    )
+    u = resp.usage
+    print("ghi:", u.cache_creation_input_tokens or 0,
+          "| đọc:", u.cache_read_input_tokens or 0,
+          "| không cache:", u.input_tokens)
 
-1. **System prompt dài** dùng chung cho mọi người dùng, như chính sách, hướng dẫn giọng điệu và mô tả công cụ.
-2. **Tài liệu tham khảo** mà nhiều câu hỏi cùng dựa vào: một cuốn sổ tay, một hợp đồng, một bài nghiên cứu.
-3. **Ví dụ few-shot**, tức các cặp đầu vào và đầu ra mẫu bạn đưa vào để dạy một định dạng.
-4. **Hội thoại nhiều lượt và agent**, nơi phần đầu cuộc trò chuyện được lặp lại ở mỗi lượt.
-5. **Kho mã hoặc cơ sở kiến thức lớn** được đưa làm ngữ cảnh cho trợ lý lập trình.
+mode = sys.argv[1]
+if mode == "a":
+    ask("Tóm tắt chính sách trong một câu.")
+elif mode == "b":
+    ask("Thời hạn xem xét được gọi là gì?")
+elif mode == "c":   # cố ý phá phần đầu
+    ask("Tóm tắt chính sách trong một câu.", prefix=f"Giờ: {time.time()}\n" + STABLE)
+```
 
-Ứng viên kém: prompt ngắn, prompt thay đổi hoàn toàn ở mỗi yêu cầu và các công việc làm một lần.
+**Kết quả mong đợi:** tệp chạy không lỗi cú pháp. Hãy thay `MODEL_ID_HERE` trước bước sau.
 
-## Cách cấu trúc prompt để dùng caching
+### Cột mốc 2: ghi cache (5 phút)
 
-Vì chỉ **tiền tố** giống hệt mới tái sử dụng được, thứ tự rất quan trọng.
+Chạy `python cache_test.py a`.
 
-**Đặt nội dung ổn định lên đầu, nội dung thay đổi xuống cuối.**
+**Kết quả mong đợi:** "ghi" là số lớn (cỡ độ dài phần đầu), "đọc" bằng 0, "không cache" nhỏ (chỉ câu hỏi). Theo tài liệu, tổng đầu vào là số token đọc cộng ghi cộng không cache. Lần ghi có thể đắt hơn đầu vào thường một chút, đó là tiền vé vào cửa.
+
+### Cột mốc 3: trúng cache (5 phút)
+
+Trong vòng năm phút, chạy `python cache_test.py b`. Câu hỏi khác nhưng phần đầu giống hệt.
+
+**Kết quả mong đợi:** "đọc" lúc này xấp xỉ "ghi" của lần trước, "ghi" bằng 0 và "không cache" nhỏ. Đó là một lần trúng cache: bạn chỉ trả giá đọc thấp cho phần dài.
+
+### Cột mốc 4: cố ý phá (5 phút)
+
+Chạy `python cache_test.py c`. Lần này có dấu thời gian thay đổi ngay ở đầu.
+
+**Kết quả mong đợi:** "đọc" tụt về 0 và "ghi" lại lớn. Một thay đổi nhỏ ở đầu làm mất hiệu lực mọi thứ phía sau, vì phần khớp phải nằm ở **đầu** và giống hệt từng ký tự (khớp tiền tố).
+
+Thứ tự rất quan trọng, nên đây là bố cục nên giữ trong dự án thật:
 
 ```
 [ ổn định ]   chỉ dẫn hệ thống
@@ -65,78 +101,44 @@ Vì chỉ **tiền tố** giống hệt mới tái sử dụng được, thứ t
 [ thay đổi ]  câu hỏi hiện tại của người dùng
 ```
 
-Những lỗi thường gặp làm hỏng cache:
+Những thủ phạm phá cache khác: tên người dùng hay ID ngẫu nhiên đặt gần đầu, đổi thứ tự ví dụ hoặc công cụ giữa các yêu cầu, sửa nhỏ phần chỉ dẫn, và một mục thay đổi chen giữa (mọi thứ sau chỗ khác biệt đầu tiên đều bị tính lại).
 
-- Đặt dấu thời gian, tên người dùng hoặc ID ngẫu nhiên ở đầu prompt.
-- Đổi thứ tự ví dụ hoặc công cụ giữa các yêu cầu.
-- Sửa nhỏ phần chỉ dẫn, làm tiền tố thay đổi và tạo ra một mục cache mới.
-- Chèn một thành phần thay đổi vào giữa rồi mong phần văn bản sau nó được tái sử dụng. Mọi thứ sau chỗ khác biệt đầu tiên đều bị tính lại.
+### Cột mốc 5: tính điểm hòa vốn (5 đến 10 phút)
 
-## Độ dài tối thiểu và các giới hạn khác
+Dùng hệ số công bố của Anthropic đã kiểm tra ngày 2026-12-02 (ghi 1,25 lần cho thời gian sống mặc định 5 phút, 2 lần cho tùy chọn 1 giờ, đọc 0,1 lần theo mặc định), chi phí tính theo đơn vị bằng kích thước phần đầu nhân giá đầu vào gốc:
 
-Nhà cung cấp thường yêu cầu prompt đạt một độ dài tối thiểu thì caching mới áp dụng, và mức này khác nhau theo nhà cung cấp và mô hình. Với Anthropic, tài liệu hiện nêu ngưỡng từ 512 đến 4.096 token tùy mô hình; prompt ngắn hơn được xử lý bình thường và không báo lỗi. Prompt quá ngắn đơn giản là không được cache. Họ cũng giới hạn số điểm cache bạn có thể đánh dấu và thời gian sống của mỗi mục. Hãy luôn xem tài liệu hiện hành của mô hình bạn dùng, vì các chi tiết này được cập nhật thường xuyên.
-
-## Caching trong những công cụ bạn đã dùng
-
-Bạn không nhất thiết phải gọi API mới hưởng lợi. Nhiều trợ lý lập trình và công cụ dựa trên chat dùng caching ngầm để những cuộc trò chuyện dài và ngữ cảnh dự án lớn vẫn có chi phí hợp lý và phản hồi nhanh. Dù vậy, thói quen của bạn vẫn quan trọng: giữ phần mô tả dự án ổn định ở đầu ngữ cảnh và tránh sửa nó không cần thiết sẽ giúp các hệ thống đó tái sử dụng những gì đã xử lý. Nếu bạn dùng một trợ lý như Claude Code, [hướng dẫn cho người mới](@guide:claude-code) của chúng tôi giải thích cách tệp dự án và phiên làm việc gắn với điều này.
-
-## Caching so với các cách tiết kiệm khác
-
-| Kỹ thuật | Tiết kiệm gì | Đánh đổi |
+| Số yêu cầu trong thời gian sống của cache (N) | Không caching | Có caching |
 | --- | --- | --- |
-| Prompt caching | Chi phí và thời gian cho đầu vào lặp lại | Cần tiền tố ổn định, lưu trữ tạm thời |
-| Prompt ngắn hơn | Mọi loại token | Mô hình có ít chi tiết hơn |
-| Mô hình nhỏ hơn | Giá trên mỗi token | Có thể giảm chất lượng ở tác vụ khó |
-| [RAG](@guide:rag) | Không phải gửi cả tài liệu | Cần thiết lập truy xuất |
-| Tóm tắt lịch sử | Token trong chat dài | Mất một ít chi tiết |
+| 1 | 1 | 1,25 |
+| 2 | 2 | 1,35 |
+| 10 | 10 | 2,15 |
 
-Các cách này kết hợp tốt với nhau. Một thiết kế phổ biến là system prompt được cache, truy xuất cho các tài liệu liên quan và một bản tóm tắt ngắn của các lượt trước.
+Công thức là `1,25 + 0,1 x (N - 1)`, giả sử mọi yêu cầu đều trúng. Với prompt dùng một lần, caching bị lỗ. Nếu các yêu cầu cách nhau hơn 5 phút, mỗi yêu cầu trả lại phí ghi, và tùy chọn 1 giờ có thể hợp hơn. Hãy tính lại bằng bảng giá hiện hành của nhà cung cấp. Nhà khác có khác biệt: [hướng dẫn prompt caching của OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) nói caching bật mặc định với mô hình được hỗ trợ và giảm giá đầu vào đã cache tới 95 phần trăm tùy mô hình, còn [tài liệu caching của Gemini](https://aistudio.google.com/docs/caching) mô tả caching ngầm (không phụ phí ghi) và caching tường minh do bạn tự quản lý.
 
-## Cách kiểm tra caching có hoạt động
+**Kết quả mong đợi:** một giá trị N mà từ đó caching bắt đầu có lợi với lưu lượng của bạn.
 
-Nếu dùng API, hãy đọc thông tin sử dụng trả về cùng mỗi phản hồi. Nhà cung cấp báo cáo số token đầu vào đã được ghi vào cache, đọc từ cache và xử lý bình thường (với Anthropic là `cache_creation_input_tokens`, `cache_read_input_tokens` và `input_tokens`). Nếu số "đọc" cứ bằng không trong khi bạn mong có lượt trúng cache, nhiều khả năng tiền tố đang thay đổi giữa các yêu cầu, hoặc prompt ngắn hơn mức tối thiểu.
+## Không chạy được? Quy trình gỡ lỗi
+
+Nếu "đọc" cứ bằng 0 trong khi bạn mong trúng cache, hãy đi theo thứ tự này:
+
+1. Phần đầu đã vượt độ dài tối thiểu của mô hình chưa? Prompt ngắn bị bỏ qua âm thầm. Thêm câu lặp lại rồi thử lại.
+2. So 500 ký tự đầu của hai yêu cầu. Dấu thời gian và ID thường là thủ phạm.
+3. Định nghĩa công cụ hoặc thứ tự của chúng có đổi giữa các lần gọi không?
+4. Giữa hai lần gọi có quá thời gian sống của cache không? Hãy chạy a rồi b liền nhau.
+5. `cache_control` có nằm ở khối ổn định cuối cùng không, và tên mô hình hai lần có giống nhau không?
+6. Với OpenAI, hãy đọc `cached_tokens` trong usage và cân nhắc `prompt_cache_key` ổn định; khóa này ảnh hưởng việc định tuyến nhưng không đảm bảo trúng.
 
 ## Đi sâu hơn
 
-### Điểm hòa vốn (tính với giả định rõ ràng)
+**Caching nằm ở đâu trong bức tranh tiết kiệm.** Caching chỉ là một đòn bẩy chi phí. Prompt ngắn hơn tiết kiệm mọi loại token, mô hình nhỏ giảm giá mỗi token, [RAG](@guide:rag) tránh gửi cả tài liệu, tóm tắt lịch sử cắt gọn chat dài. Thiết kế phổ biến kết hợp [system prompt](@guide:system-prompts) được cache, truy xuất tài liệu liên quan và bản tóm tắt ngắn các lượt trước. Token được cache vẫn chiếm chỗ trong cửa sổ: caching đổi cái bạn trả, không đổi việc chúng có được tính hay không. Xem thêm [bài về cửa sổ ngữ cảnh](@guide:context).
 
-Đặt giá đầu vào gốc là 1 đơn vị mỗi token và dùng hệ số 5 phút của Anthropic: ghi 1,25, đọc 0,1. Với tiền tố N token dùng lại k lần trong thời gian sống: có cache tốn N × (1,25 + 0,1 × (k − 1)), không cache tốn N × k. Với k = 1 là 1,25N so với N (lỗ). Với k = 2 là 1,35N so với 2N (tiết kiệm 32,5%). Với k = 10 là 2,15N so với 10N. Bot minh họa ở đầu bài (6.000 token, 1.000 yêu cầu), giả sử cache không hết hạn giữa chừng: 7.500 + 999 × 600 = 606.900 đơn vị so với 6.000.000, tức khoảng 10%. Thực tế mỗi lần hết hạn bạn trả lại phí ghi, nên hãy đo bằng số liệu `usage`.
+**Thời gian sống và giới hạn.** Trạng thái lưu chỉ tạm thời, thường vài phút, và được làm mới khi dùng lại. Nhà cung cấp cũng giới hạn số điểm cache bạn đánh dấu. Thời lượng và ngưỡng tối thiểu thay đổi thường xuyên, nên hãy đọc tài liệu hiện hành cho mô hình của bạn.
 
-### Mẫu mã (Anthropic, Python)
+**Caching bạn đã dùng sẵn.** Nhiều trợ lý lập trình dùng caching ngầm để phiên dài vẫn rẻ. Giữ phần mô tả dự án ổn định ở đầu ngữ cảnh giúp chúng tái sử dụng. [Hướng dẫn Claude Code](@guide:claude-code) của chúng tôi giải thích cách tệp dự án và phiên làm việc gắn với điều này.
 
-```python
-# pip install anthropic ; đặt biến môi trường ANTHROPIC_API_KEY
-import anthropic
-client = anthropic.Anthropic()
+**Bảo mật và quyền riêng tư.** Nội dung được cache vẫn là dữ liệu của bạn. Hãy đọc điều khoản lưu giữ dữ liệu của nhà cung cấp, và đừng đưa bí mật riêng của từng người dùng vào phần đầu dùng chung.
 
-LONG_STATIC_TEXT = "..."  # chỉ dẫn + tài liệu cố định, vượt ngưỡng tối thiểu
-
-resp = client.messages.create(
-    model="MODEL_ID",          # thay bằng mô hình bạn dùng
-    max_tokens=300,
-    system=[{
-        "type": "text",
-        "text": LONG_STATIC_TEXT,
-        "cache_control": {"type": "ephemeral"},  # điểm đánh dấu cache
-    }],
-    messages=[{"role": "user", "content": "Câu hỏi của khách"}],
-)
-u = resp.usage
-print(u.cache_creation_input_tokens, u.cache_read_input_tokens, u.input_tokens)
-```
-
-Lần gọi đầu bạn kỳ vọng thấy `cache_creation_input_tokens` lớn hơn 0; lần gọi lại trong vòng 5 phút nên thấy `cache_read_input_tokens` lớn hơn 0. Nếu cả hai bằng 0, prompt chưa được cache (thường vì ngắn hơn ngưỡng). Tên tham số có thể đổi, hãy kiểm tra tài liệu hiện hành.
-
-### Lỗi thường gặp
-
-- Dấu thời gian hoặc ID ngẫu nhiên đặt trước phần cố định.
-- Danh sách công cụ hoặc ví dụ đổi thứ tự giữa các lần gọi.
-- Lưu lượng thưa: cứ hơn 5 phút mới có một yêu cầu thì lần nào cũng trả phí ghi.
-- Quên rằng caching không giảm số token tính vào [cửa sổ ngữ cảnh](@guide:context).
-
-### Khi lời khuyên này KHÔNG áp dụng
-
-Nếu prompt ngắn, chỉ gửi một lần, hoặc mỗi yêu cầu khác hẳn nhau, caching không có lợi, thậm chí lỗ do phí ghi. Với nhà cung cấp tự động cache (như OpenAI), bạn thường chỉ cần sắp xếp phần cố định lên đầu. Cách đếm [token](@guide:tokens) giúp bạn biết có vượt ngưỡng hay không.
+**Khi lời khuyên này KHÔNG áp dụng.** Ứng dụng lưu lượng thấp, prompt dưới ngưỡng tối thiểu và lưu lượng rải thưa theo giờ sẽ ít lợi. Người dùng ứng dụng chat không điều khiển được những điều này. Ngoài ra, con số của chúng tôi lấy từ hệ số công bố và một script minh họa; chúng tôi không đo độ trễ, hãy tự đo.
 
 ## Điểm cần nhớ
 
@@ -144,16 +146,16 @@ Nếu prompt ngắn, chỉ gửi một lần, hoặc mỗi yêu cầu khác hẳ
 - Nó giảm chi phí và độ trễ cho nội dung lặp lại, không phải cho prompt dùng một lần.
 - Đặt nội dung ổn định lên đầu và nội dung biến đổi xuống cuối.
 - Đừng dựa vào giá hay giới hạn thời gian chính xác trong một bài viết. Hãy xem tài liệu hiện hành của nhà cung cấp.
-- Dùng báo cáo sử dụng để xác nhận cache thực sự được trúng.
+- Dùng số liệu usage để xác nhận cache thực sự trúng, như ở các cột mốc 2 đến 4.
 
-Hãy tải checklist miễn phí bên dưới để rà soát prompt của bạn trước khi đưa vào sử dụng.
+Hãy tải [checklist prompt caching](@res:caching) miễn phí bên dưới để rà soát prompt của bạn trước khi đưa vào sử dụng.
 
-## Nguồn (đã kiểm tra 2026-12-02)
+**Nguồn (đã kiểm tra 2026-12-02)**
 
-- Anthropic: [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
-- OpenAI: [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
-- Google: [Context caching (Gemini API)](https://aistudio.google.com/docs/caching)
-- OpenAI: [Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) (đặt nội dung dùng lại lên đầu để tận dụng cache)
+- [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+- [Google Gemini API: Context caching](https://aistudio.google.com/docs/caching)
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 
 ## Câu hỏi thường gặp
 

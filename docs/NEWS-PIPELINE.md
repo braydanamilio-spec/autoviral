@@ -118,3 +118,13 @@ python3 pipeline/draft.py --auto --provider fixture --max 1   # fixture: lands i
 python3 pipeline/state.py list | approve <story> "en.*" | reject <story> "*" --note why
 python3 pipeline/budget.py plan | python3 pipeline/handoff.py --dry
 ```
+
+
+## Variety rule (anti-template gate)
+Owner complaint: every piece looked the same. Rule from `docs/CONTENT-STANDARD.md` "Variety rule", enforced in the `standard` gate (error -> `blocked`):
+- `value.format` is **mandatory**, one of `case_study, comparison, teardown, troubleshooting, myth_vs_fact, benchmark, qa, mini_project, decision_tree, mistakes, glossary, explainer`.
+- The drafter reads the last 10 same-language drafts (`gates.recent_history`, newest first, fixtures excluded) and passes them to the prompt (`$avoid`) plus a deterministic `$suggested_format` (first format unused in the last 6, offset by story id). The model reshapes opening, `###` titles, artifact and the "try / this week" forms around the format.
+- Gate fails when: format is outside the list or was used in the last 3; the skeleton (artifact kinds + `###` count under "go deeper" + opener type) equals 2+ of the last 10 (i.e. 3+ share it); the first sentence repeats an earlier opening (token Jaccard >= 0.6 or same first 25 chars); the title starts with the same two words as 2+ earlier titles; the `###` titles equal an earlier set; a `- [ ]` checklist appears within 5 pieces of another one (allowed for `mini_project` / `decision_tree`).
+- The H2 headings stay fixed (needed by the site, FAQ JSON-LD and gates); variety comes from format, openings, `###` titles, artifacts and the "this week" form. The "this week" section no longer has to be a checklist.
+- Blocked pieces show the reason (`variety: ...`) in the admin queue; re-run drafting after other pieces are published to get a fresh rotation.
+- Hand-off to render owners: visual variety (card layout, screenshots, diagrams, before/after) belongs to `render.py`/templates; the pipeline only supplies `value.format` and varied scene mixes. Request: `render.py` may read `value.format` from `pipeline/data/items/<id>/draft.<lang>.json` to pick a visual template.

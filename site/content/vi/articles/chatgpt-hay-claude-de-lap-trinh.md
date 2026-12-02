@@ -16,100 +16,101 @@ related: compare, claude-code, prompts, safety
 level: Trung cấp
 verified: 2026-12-02
 value: A scoring-sheet template for comparing coding assistants on your own bugs, a five-item diff-review list of failure modes (test tampering, phantom packages) and a ready bug-report prompt, without invented benchmarks.
+format: experiment
+opening: myth
 ---
 
-Đêm trước hạn giao, một trang đăng nhập bỗng báo lỗi lạ mà Quân không tìm ra nguyên nhân. Anh dán cùng một đoạn mã và thông báo lỗi vào hai trợ lý AI khác nhau. Một bên đoán ngay nguyên nhân, đưa ra bản sửa gọn nhưng chưa nói rõ vì sao. Bên kia hỏi thêm vài câu về môi trường, giải thích từng bước rồi mới đề xuất sửa. Cả hai đều có điểm đúng, và cả hai đều có chỗ cần kiểm tra lại. Anh nhận ra câu hỏi thật không phải "ai thắng" mà là "mình nên dùng cái nào cho kiểu việc nào".
+Có một niềm tin rất phổ biến: một trong hai trợ lý này "giỏi lập trình hơn" và bạn chỉ cần đọc bảng xếp hạng hoặc một chủ đề trên diễn đàn là biết. Thực tế, **ChatGPT hay Claude để lập trình** phụ thuộc vào ngôn ngữ bạn dùng, dự án của bạn, cách bạn viết prompt và phiên bản mô hình đang chạy tháng này, mà tất cả đều thay đổi liên tục. Vì vậy bài này không công bố người thắng. Nó là một thí nghiệm bạn tự chạy trên lỗi của chính bạn, và kết quả đáng tin vì bạn đã chạy mã thật.
 
-Bài này giúp bạn trả lời câu hỏi **ChatGPT hay Claude để lập trình** theo cách thực tế. Mình sẽ không đưa ra bảng điểm hay con số benchmark, vì mô hình và công cụ thay đổi quá nhanh để một bảng xếp hạng đứng vững lâu. Thay vào đó là cách so sánh công bằng, những khác biệt về cách làm việc đã có tài liệu chính thức, và cách kiểm tra mã AI viết ra.
+Chúng tôi đã thiết kế phép thử này nhưng chưa chạy nó trên các phiên bản mô hình cụ thể, nên bài không đưa kết quả nào. Mọi kết quả bạn thu được chỉ đúng cho mã của bạn và các phiên bản bạn đã dùng.
 
-## Vì sao bảng xếp hạng không trả lời được câu hỏi của bạn
+## Giả thuyết và thứ bạn đang kiểm tra
 
-Chất lượng khi lập trình phụ thuộc vào nhiều yếu tố ngoài tên mô hình: ngôn ngữ bạn dùng, kích thước dự án, độ rõ của yêu cầu, cách viết prompt, và việc công cụ có truy cập vào mã của bạn hay không. Cùng một trợ lý có thể rất tốt với dự án nhỏ bằng Python mà kém hơn với một hệ thống cũ nhiều lớp.
+Hãy viết giả thuyết ra trước khi bắt đầu để sau đó không thể "bẻ" nó cho khớp. Ví dụ: "Với một lỗi chập chờn trong dự án của tôi, trợ lý A đưa ra bản sửa nhỏ hơn mà vẫn qua bài kiểm thử so với trợ lý B." "Lập trình" gồm nhiều việc khác nhau, mỗi lượt chạy chỉ nên chọn một:
 
-Thêm vào đó, các nhà cung cấp liên tục cập nhật mô hình. Một nhận xét "A giỏi hơn B" của sáu tháng trước có thể không còn đúng. Cách bền vững hơn là tự đo trên công việc của chính bạn, và đó là việc mục sau sẽ hướng dẫn. Nếu muốn bức tranh rộng hơn về ba trợ lý phổ biến, hãy xem bài [so sánh ChatGPT, Claude và Gemini](@guide:compare).
+- giải thích mã bạn không viết
+- chẩn đoán một hàm đang lỗi hoặc một thông báo lỗi
+- viết mã mới, kiểm thử hoặc tài liệu
+- tái cấu trúc, hoặc làm việc qua nhiều tệp với vai trò tác tử
 
-## Hai kiểu dùng: hỏi đáp trong khung chat và tác tử làm việc trong mã
+Cả hai hãng đều có hai chế độ. Khung chat chỉ thấy phần bạn dán vào. Tác tử lập trình đọc dự án, chạy lệnh và sửa tệp, mạnh hơn nhưng rủi ro hơn. Theo [tổng quan Claude Code](https://code.claude.com/docs/en/overview), đây là công cụ lập trình dạng tác tử chạy trên terminal, có thêm ứng dụng desktop, tiện ích IDE và web. [Tài liệu Codex](https://learn.chatgpt.com/docs) của OpenAI liệt kê giao diện dòng lệnh, tiện ích IDE, ChatGPT trên web, desktop và di động. Cả hai thay đổi nhanh, hãy đọc các trang đó để biết hiện có gì. Nếu chưa quen tác tử, xem bài [AI agent là gì](@guide:agents) và [Claude Code cho người mới](@guide:claude-code).
 
-Đây là khác biệt quan trọng hơn tên mô hình.
+## Chuẩn bị
 
-**Dùng trong khung chat**: bạn dán đoạn mã và mô tả lỗi, trợ lý trả lời bằng giải thích hoặc mã mới. Bạn tự chép vào dự án, tự chạy và tự kiểm tra. Cách này an toàn, dễ kiểm soát và phù hợp khi bạn muốn học hoặc hỏi về một đoạn nhỏ.
+Chọn một lỗi thật mà bạn được phép chia sẻ, tốt nhất là loại khó tái hiện, ví dụ nút "Lưu" thỉnh thoảng ghi hai bản ghi giống nhau khi mạng chậm. Sau đó cố định ba thứ thường làm hỏng phép so sánh: prompt, tệp và người chấm.
 
-**Dùng như tác tử lập trình**: công cụ được phép đọc mã trong dự án, sửa tệp và chạy lệnh. Theo tài liệu của Anthropic, Claude Code là một công cụ lập trình dạng tác tử, đọc codebase, chỉnh sửa tệp, chạy lệnh và tích hợp với các công cụ phát triển, có mặt trên terminal, IDE, ứng dụng desktop và trình duyệt. Phía OpenAI, tài liệu của Codex liệt kê các nơi nó chạy: ứng dụng ChatGPT trên desktop, di động và web, trong giao diện dòng lệnh (CLI), tiện ích mở rộng IDE và Codex Cloud. Cả hai hướng đều là tác tử có thể làm việc trực tiếp trong dự án của bạn.
+1. Một prompt chung: mục tiêu, mã liên quan, thông báo lỗi, ràng buộc như phiên bản ngôn ngữ và quy ước viết mã. Xem [hướng dẫn viết prompt](@guide:prompt-engineering-guide) nếu cần gợi ý cách diễn đạt.
+2. Cùng một bối cảnh cho cả hai. Nếu bên này nhận cả tệp còn bên kia chỉ nhận đoạn trích thì phép thử không công bằng.
+3. Một bài kiểm thử chấp nhận viết sẵn, trước khi trợ lý nào nhìn thấy lỗi, để không bên nào "uốn" bài kiểm thử cho khớp bản sửa.
 
-Vì tác tử có thể sửa nhiều tệp và chạy lệnh, bạn nên bật các bước xin phép, làm việc trên một nhánh git riêng và xem kỹ phần thay đổi trước khi gộp. Về Claude Code, bài [Claude Code cho người mới](@guide:claude-code) hướng dẫn từ đầu. Bạn cũng nên biết rằng nhiều cách dùng các công cụ này cần gói trả phí hoặc tài khoản API, vì vậy hãy xem trang giá và tài liệu hiện hành thay vì giả định.
+```python
+# test_save_idempotent.py - bản sửa phải qua bài này (đổi tên cho khớp ứng dụng của bạn)
+def test_retry_does_not_duplicate(client):          # "client" = fixture client kiểm thử của bạn
+    headers = {"Idempotency-Key": "req-123"}        # ví dụ: dùng cơ chế chống trùng của bạn
+    first = client.post("/save", json={"title": "A"}, headers=headers)
+    second = client.post("/save", json={"title": "A"}, headers=headers)
+    assert first.status_code in (200, 201) and second.status_code in (200, 201)
+    assert len(client.get("/records").json()) == 1  # vẫn chỉ có một bản ghi
+```
 
-## Cách so sánh công bằng bằng một lỗi thật
+Mỗi trợ lý làm trên một nhánh riêng từ cùng một commit, tổng khoảng 30 phút:
 
-Đây là cách Quân đã làm, và bạn có thể làm trong khoảng một buổi tối.
+```bash
+git switch main && git switch -c ai-test/tro-ly-a
+# ...để trợ lý A làm, rồi commit và ghi lại kết quả...
+git switch main && git switch -c ai-test/tro-ly-b
+# ...cùng prompt, cùng tệp, rồi commit...
+git diff main..ai-test/tro-ly-a --stat   # quy mô thay đổi
+git diff main..ai-test/tro-ly-b --stat
+```
 
-1. **Chọn một lỗi hoặc tính năng nhỏ** từ dự án thật của bạn, loại bạn đã biết cách sửa đúng để có thể chấm điểm.
-2. **Chuẩn bị cùng một bối cảnh**: đoạn mã liên quan, thông báo lỗi, phiên bản ngôn ngữ và thư viện, điều bạn đã thử.
-3. **Dùng cùng một prompt** cho cả hai trợ lý, không chỉnh riêng cho bên nào.
-4. **Ghi lại kết quả** theo các tiêu chí dưới đây.
-5. **Chạy bản sửa** và các bài kiểm thử, đừng đánh giá chỉ bằng cách đọc.
-6. **Lặp lại với một việc khác loại**, ví dụ viết kiểm thử hoặc giải thích mã cũ, vì mỗi công cụ có thể mạnh ở kiểu việc khác nhau.
+## Các bước chạy
 
-Tiêu chí gợi ý:
+1. Commit điểm xuất phát. Đừng bao giờ để tác tử sửa vào công việc chưa commit.
+2. Đưa prompt chung cho trợ lý A. Đừng gợi ý thêm ngoài prompt.
+3. Chạy bài kiểm thử chấp nhận và bộ kiểm thử thường dùng. Đừng chấm theo việc lời giải thích nghe thuyết phục đến đâu.
+4. Commit kết quả trên nhánh của nó rồi điền phiếu chấm bên dưới.
+5. Lặp lại với trợ lý B từ cùng commit.
+6. Hỏi cả hai: "Bằng chứng nào sẽ chứng minh đây là nguyên nhân?" và ghi lại câu trả lời có khớp với mã không.
+7. Lặp lại cả quy trình vào một ngày khác. Câu trả lời thay đổi giữa các lần chạy, và hạn mức gói có thể giới hạn số lần bạn thử.
 
-- Có hỏi lại khi thiếu thông tin hay đoán bừa?
-- Giải thích nguyên nhân có thuyết phục và kiểm chứng được không?
-- Bản sửa có nhỏ gọn hay đụng vào nhiều chỗ không liên quan?
-- Mã có chạy được và qua kiểm thử không?
-- Khi bạn phản biện hoặc báo lỗi mới, nó sửa đúng hay lặp lại sai lầm?
+## Cách đọc kết quả
 
-## Bảng đối chiếu nhanh
+Điền một dòng cho mỗi trợ lý ở mỗi lượt. Bài kiểm thử chấp nhận là cổng chặn: nếu không qua, dừng chấm lượt đó. Bảng này cố ý để trống, vì kết quả chỉ có ý nghĩa khi bạn tự chạy.
 
-| Khía cạnh | Điều cần xem | Cách xác minh |
-| --- | --- | --- |
-| Chạy trong khung chat hay trong dự án | Công cụ nào chạy ở nơi bạn làm việc (terminal, IDE, web) | Xem tài liệu chính thức của từng sản phẩm |
-| Gói và hạn mức | Có cần gói trả phí cho tính năng tác tử không | Xem trang giá hiện hành |
-| Chất lượng với ngôn ngữ của bạn | Ngôn ngữ và framework bạn dùng hằng ngày | Tự thử trên lỗi thật |
-| Mức kiểm soát | Có bước xin phép trước khi sửa tệp, chạy lệnh không | Cài đặt quyền trong công cụ |
-| Bảo mật dữ liệu mã nguồn | Chính sách dữ liệu, cài đặt quyền riêng tư | Đọc chính sách và hỏi bộ phận IT nếu là mã công ty |
+| Tiêu chí | Trọng số | Trợ lý A | Trợ lý B |
+| --- | --- | --- | --- |
+| Qua bài kiểm thử chấp nhận | Bắt buộc | | |
+| Tìm đúng nguyên nhân gốc, không chỉ che triệu chứng | Cao | | |
+| Quy mô và độ dễ đọc của diff | Trung bình | | |
+| API hoặc cờ lệnh bịa ra | Cao (không chấp nhận) | | |
+| Có hỏi lại khi thiếu thông tin | Thấp | | |
+| Chi phí hoặc hạn mức chạm phải | Ghi chú | | |
 
-Bảng này cố ý không có cột "ai thắng". Kết luận đáng tin chỉ đến từ thử nghiệm của bạn.
+Đọc cho trung thực: một lần chạy may mắn không chứng minh được gì. Nếu A thắng hai trong ba tác vụ ở hai ngày khác nhau, đó là tín hiệu cho mã của bạn, không phải bảng xếp hạng mô hình. Nếu kết quả đảo chiều giữa các ngày, coi như ngang nhau và chọn theo quy trình làm việc, tích hợp và hạn mức gói. Chi phí cũng cần cân nhắc: so sánh trang giá [ChatGPT](https://chatgpt.com/pricing) và [Claude](https://claude.com/pricing) với tần suất bạn chạm trần trong một ngày làm việc thật, thay vì đánh giá theo ấn tượng từ gói miễn phí. Khi chúng tôi kiểm tra ngày 2026-12-02, trang giá của Claude cho biết gói Free không gồm Claude Code, nên hãy xem lại gói của bạn.
 
-## Prompt tốt cho lập trình
+## Những cái bẫy làm hỏng thí nghiệm
 
-Dù chọn công cụ nào, chất lượng prompt vẫn quyết định phần lớn kết quả. Cả tài liệu của OpenAI lẫn Anthropic đều nhấn mạnh việc nêu chỉ dẫn rõ, cho ngữ cảnh và đo kết quả. Một prompt sửa lỗi tốt thường có:
+- **Sửa bài kiểm thử cho qua.** Tác tử có thể sửa test. Hãy xem riêng diff của các tệp test và bảo vệ bài kiểm thử chấp nhận.
+- **Tái cấu trúc quá rộng**, giấu bản sửa thật trong một diff hàng trăm dòng.
+- **Lộ bí mật** khi tác tử đọc `.env`. Hãy loại tệp đó ra và dùng khóa dùng tạm. Đừng dán khóa API, mật khẩu hay dữ liệu khách hàng vào prompt, và xem quy định công ty trước khi chia sẻ mã nội bộ. Xem thêm bài [dùng AI an toàn](@guide:safety).
+- **Quá tải ngữ cảnh.** Mô hình chỉ xét được một lượng chữ giới hạn mỗi lần; bài [cửa sổ ngữ cảnh](@guide:context) giải thích vì sao chỉ đưa các tệp liên quan thường tốt hơn dán cả kho mã.
+- **Kết luận từ một lần chạy.** Hãy chạy lại vào ngày khác.
+- **API thư viện lỗi thời.** Chạy mã và đối chiếu tài liệu chính thức.
 
-- mô tả hiện tượng mong đợi và hiện tượng thực tế
-- thông báo lỗi nguyên văn
-- đoạn mã liên quan và phiên bản môi trường
-- những gì bạn đã thử
-- ràng buộc như "không đổi API công khai" hoặc "chỉ sửa trong hàm này"
+## Đi sâu hơn: làm gì với kết quả
 
-Nếu bạn muốn mẫu có sẵn, hãy xem [hướng dẫn viết prompt](@guide:prompt-engineering-guide) và các bài về [prompt](@guide:prompts).
-
-## An toàn khi để AI động vào mã của bạn
-
-- **Đừng dán bí mật**: khóa API, mật khẩu, dữ liệu khách hàng. Xóa chúng khỏi đoạn mã trước khi gửi.
-- **Dùng git**: làm trên nhánh riêng để có thể hoàn tác dễ dàng.
-- **Đọc mọi thay đổi**: mã chạy được chưa chắc đúng. Hãy chạy kiểm thử và xem diff.
-- **Kiểm tra thư viện được đề xuất**: mô hình có thể gợi ý một gói không tồn tại hoặc lỗi thời.
-- **Giữ bước phê duyệt** cho lệnh có thể xóa hoặc ghi đè.
-
-Đọc thêm trong bài [dùng AI an toàn](@guide:safety). Và nếu bạn mới tìm công cụ để thử mà chưa muốn chi tiền, [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) liệt kê cách ghép các gói free.
-
-Tài liệu gốc để đối chiếu: [tổng quan Claude Code](https://code.claude.com/docs/en/overview), [tài liệu Codex của OpenAI](https://learn.chatgpt.com/docs), [hướng dẫn prompt của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) và [tổng quan prompt engineering của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview).
-
-## Đi sâu hơn: bảng chấm điểm và các lỗi phải bắt
-
-Để "tự thử" có giá trị, hãy ghi lại kết quả theo cùng một thang. Mẫu dưới đây có thể dán vào bảng tính:
+Để "tự thử" có giá trị, ghi kết quả theo cùng một thang. Mẫu dưới đây có thể dán vào bảng tính:
 
 ```text
 Tác vụ | Công cụ | Hỏi lại khi thiếu thông tin? (0-2) | Nguyên nhân đúng? (0-2) | Diff nhỏ gọn? (0-2) | Qua test? (0/1) | Số vòng sửa | Ghi chú
 ```
 
-Mỗi tác vụ thử ít nhất ba loại: sửa lỗi, viết test, giải thích mã cũ. Một tác vụ không đủ để kết luận gì.
+Mỗi công cụ thử ít nhất ba loại tác vụ: sửa lỗi, viết test, giải thích mã cũ. Một tác vụ không đủ để kết luận.
 
-**Khung chọn theo cách làm việc:**
+Nếu phép thử cho thấy khác biệt rõ, dùng khung sau. Khung chat hợp với giải thích và hỏi ý kiến thứ hai về một đoạn ngắn. Tác tử hợp với việc trải qua nhiều tệp và kiểm chứng được bằng test, nên chạy trên nhánh dùng thử. Với lỗi khó, để một trợ lý đề xuất và trợ lý kia rà diff, nhiều lập trình viên đang làm đúng như vậy. Bức tranh rộng hơn về ba trợ lý nằm ở bài [so sánh ChatGPT, Claude và Gemini](@guide:compare), còn nếu chưa muốn chi tiền, xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
 
-- Bạn muốn học hoặc hỏi một đoạn nhỏ: khung chat của cả hai đều ổn, hãy chọn theo cách giải thích bạn dễ hiểu.
-- Bạn muốn công cụ tự sửa nhiều tệp trong dự án: dùng tác tử lập trình (Claude Code hoặc Codex), làm trên nhánh riêng, bật bước xin phép. Trang giá của Claude (kiểm tra 2026-12-02) cho biết gói Free không gồm Claude Code, nên hãy kiểm tra gói của bạn trước.
-- Mã thuộc công ty: chính sách của công ty quyết định trước cả chất lượng.
-
-**Những lỗi phải bắt khi đọc diff:**
+Những lỗi phải bắt khi đọc diff:
 
 1. Sửa test cho khớp với mã sai thay vì sửa mã. Luôn xem test nào bị đổi.
 2. Gợi ý thư viện hoặc hàm không tồn tại. Kiểm tra trên trang chính thức của gói.
@@ -117,7 +118,7 @@ Mỗi tác vụ thử ít nhất ba loại: sửa lỗi, viết test, giải th�
 4. Bỏ qua xử lý lỗi hoặc kiểm tra đầu vào cho tới khi chạy "trông có vẻ ổn".
 5. Đưa bí mật (khóa, token) vào mã hoặc log.
 
-**Mẫu prompt sửa lỗi (thay phần trong < >):**
+Mẫu prompt sửa lỗi (thay phần trong < >):
 
 ```text
 Môi trường: <ngôn ngữ + phiên bản, framework, hệ điều hành>
@@ -129,17 +130,19 @@ Ràng buộc: chỉ sửa trong <hàm/tệp>, không đổi API công khai, khô
 Trước khi sửa, hãy nêu giả thuyết về nguyên nhân và cách kiểm chứng.
 ```
 
-**Khi nào lời khuyên này không áp dụng:** nếu bạn đã dùng một công cụ trong nhóm và nhóm đã chuẩn hóa quy trình, bảng chấm điểm này không đáng công bằng việc thống nhất với nhóm. Phép thử một lỗi cũng không đại diện cho dự án rất lớn hoặc ngôn ngữ ít phổ biến, hãy thử trên chính mã của bạn.
+Cả [tài liệu của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) lẫn [của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) đều nhấn mạnh chỉ dẫn rõ, đủ ngữ cảnh và đo kết quả, đúng với những gì mẫu trên làm.
 
-**Thử với dự án của bạn:** xem [tài nguyên Claude Code](@res:claude-code) để bắt đầu một phiên làm việc an toàn trên nhánh thử nghiệm, rồi so với trợ lý còn lại.
+**Khi nào lời khuyên này không áp dụng:** với một đoạn script nhỏ hoặc lỗi chỉ một dòng, quy trình tốn công hơn chính lỗi. Nếu nhóm bạn đã chuẩn hóa một công cụ, câu hỏi thật của bạn là dùng nó cho tốt chứ không phải cái nào thắng. Phép thử một lỗi cũng không đại diện cho dự án rất lớn hoặc ngôn ngữ ít phổ biến, hãy thử trên chính mã của bạn.
+
+Muốn thử đường tác tử một cách an toàn? Dùng [tài nguyên Claude Code](@res:claude-code) để dựng một dự án dùng thử, duyệt từng thay đổi và đọc mọi diff trước khi giữ lại.
 
 ## Tóm tắt nhanh
 
-- Không có người thắng chung. Kết quả phụ thuộc ngôn ngữ, dự án và cách bạn hỏi.
-- Phân biệt dùng trong khung chat với dùng như tác tử làm việc trực tiếp trong mã, vì mức rủi ro và công sức kiểm soát khác nhau.
-- So sánh bằng cùng một lỗi thật, cùng một prompt, rồi chạy kiểm thử.
-- Làm trên nhánh git riêng, đọc diff và đừng dán bí mật vào prompt.
-- Tính năng và gói thay đổi nhanh, hãy dựa vào tài liệu chính thức hiện hành.
+- Không có người thắng chung. Kết quả phụ thuộc ngôn ngữ, dự án, cách bạn hỏi và phiên bản mô hình hiện hành.
+- So sánh bằng cùng một lỗi thật, cùng một prompt, và chấm bằng cách chạy mã chứ không bằng độ tự tin của câu trả lời.
+- Khung chat ổn cho giải thích; tác tử mạnh hơn cho việc nhiều tệp nhưng cần git và bước rà soát.
+- Xem trang giá và hạn mức hiện hành của từng hãng trước khi quyết định.
+- Không chia sẻ bí mật, và đọc mọi thay đổi trước khi giữ lại.
 
 ## Câu hỏi thường gặp
 

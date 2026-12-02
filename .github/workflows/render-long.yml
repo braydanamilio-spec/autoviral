@@ -43,7 +43,7 @@ jobs:
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface\npiper_models", key: "tts-models-${{ matrix.lang }}-v1" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all fonts-dejavu
       - name: Install voice deps
         run: |
           eval "$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json" | sed 's/^/export /')"
@@ -65,7 +65,7 @@ jobs:
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface\npiper_models", key: "tts-models-${{ matrix.lang }}-v1" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu fonts-liberation && pip install -q pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all fonts-dejavu fonts-liberation && pip install -q pillow
       - name: Install voice deps (skipped when shards already synthesised everything)
         if: ${{ needs.plan.outputs.shards == '1' }}
         run: |

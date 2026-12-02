@@ -1,143 +1,121 @@
 ---
 id: ai-glossary
 title: Thuật ngữ AI thông dụng giải thích dễ hiểu cho người mới
-description: Thuật ngữ AI thông dụng giải thích dễ hiểu, gom theo việc bạn đang làm: hỏi đáp, viết prompt, tự động hóa và an toàn. Đọc một lần là hiểu cuộc họp.
+description: Thuật ngữ AI thông dụng giải thích dễ hiểu: mỗi từ có nghĩa đời thường, ví dụ và từ dễ nhầm. Tra một lần là theo kịp cuộc họp về AI.
 date: 2026-12-25
 publish_at: 2026-12-25T01:00
 order: 123
 category: basics
 tags: thuật ngữ AI|người mới|giải thích dễ hiểu
 tagkeys: ai-glossary|beginners|plain-language
-flow: Nghe từ lạ>Xếp vào nhóm việc>Hiểu nghĩa đời thường>Thử một lần>Nhớ bằng ví dụ
-glance: Số nhóm thuật ngữ=5 nhóm theo việc bạn làm|Thời gian đọc=Khoảng 10 phút|Cần kiến thức nền=Không cần biết lập trình
+flow: Nghe từ lạ>Tra theo chữ cái>Hiểu nghĩa đời thường>Thử một lần>Nhớ bằng ví dụ
+glance: Số thuật ngữ=Khoảng 35 từ cốt lõi|Sắp xếp theo=Bảng chữ cái, có chú thích nhóm việc|Cần kiến thức nền=Không cần biết lập trình
 anchors: thuật ngữ AI|thuật ngữ AI thông dụng|từ điển AI|giải thích thuật ngữ AI
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;OpenAI Tokenizer|https://platform.openai.com/tokenizer;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Model Context Protocol - Giới thiệu|https://modelcontextprotocol.io/introduction
 related: tokens, context, agents, llm-explained
 level: Người mới bắt đầu
 value: A glossary grouped by what you are doing, plus a decision table (prompt vs long context vs RAG vs fine-tuning) and a copy-paste prompt for learning any new term.
 verified: 2026-12-02
+format: glossary
+opening: number-from-a-source
 ---
 
-Trong buổi họp thứ Hai, đồng nghiệp bảo: "Mình đang dùng agent có RAG, nhưng bị hallucination nhiều vì context window đầy." Bạn gật đầu, ghi chữ "RAG" vào sổ rồi lén tra Google dưới bàn. Nếu cảnh này nghe quen, bạn không một mình. Hầu hết người dùng ChatGPT, Claude hay Gemini đều từng nghe những từ mà không ai dừng lại giải thích.
+Ngày 26/01/2023, NIST (Viện Tiêu chuẩn và Công nghệ Hoa Kỳ) công bố phiên bản 1.0 của Khung quản lý rủi ro AI, mã tài liệu NIST AI 100-1. Ngày 26/07/2024, cơ quan này bổ sung thêm một bản riêng cho AI tạo sinh, mã NIST-AI-600-1 ([trang khung quản lý rủi ro AI của NIST](https://www.nist.gov/itl/ai-risk-management-framework)). Ngay cả các cơ quan nhà nước cũng cần một bộ từ vựng chung trước khi bàn đến quy tắc. Bài này làm điều tương tự ở quy mô nhỏ hơn: khoảng 35 **thuật ngữ AI thông dụng**, xếp theo bảng chữ cái, mỗi từ gồm ba phần là nghĩa đời thường, ví dụ và từ dễ bị nhầm với nó.
 
-Bài này tập hợp **thuật ngữ AI thông dụng** và giải thích bằng lời đời thường. Thay vì xếp theo bảng chữ cái như từ điển, mình gom theo việc bạn đang làm: trò chuyện với trợ lý, viết prompt, đưa tài liệu cho AI, giao việc cho agent và dùng AI an toàn. Cách này giúp bạn nhớ từ nào dùng vào lúc nào, chứ không phải học thuộc lòng.
+Muốn tra sâu hơn về kỹ thuật, bạn có thể dùng [từ điển học máy của Google](https://developers.google.com/machine-learning/glossary).
 
-## Nhóm 1: Khi bạn trò chuyện với một trợ lý AI
+## Cách đọc mỗi mục
 
-Đây là những từ bạn gặp ngay trong lần đầu mở ChatGPT, Claude hay Gemini.
+**Nghĩa** là cách nói đời thường. **Ví dụ** cho thấy từ đó xuất hiện ở đâu. **Dễ nhầm** chỉ ra từ hàng xóm hay bị lẫn. Định nghĩa ở đây được đơn giản hóa có chủ ý, giới nghiên cứu có thể dùng chặt chẽ hơn. Tên sản phẩm và tính năng đổi liên tục, nên khái niệm bền hơn tên gọi.
 
-- **Mô hình (model)**: "bộ não" phía sau trợ lý. ChatGPT, Claude và Gemini là sản phẩm, còn mỗi sản phẩm chạy trên một hoặc nhiều mô hình, và nhà cung cấp thường xuyên đổi tên cũng như phiên bản.
-- **LLM (mô hình ngôn ngữ lớn)**: loại mô hình học từ lượng văn bản rất lớn để dự đoán phần tiếp theo của câu. Nếu muốn hiểu sâu hơn, bài [LLM là gì](@guide:llm-explained) giải thích từ gốc.
-- **Prompt**: thứ bạn gõ vào, gồm câu hỏi, yêu cầu, ví dụ và cả tài liệu đính kèm.
-- **Token**: mẩu văn bản nhỏ mà mô hình dùng để đọc, viết và tính phí. Một từ tiếng Việt có thể bị cắt thành vài token. Bạn có thể thử trên [công cụ Tokenizer của OpenAI](https://platform.openai.com/tokenizer) để thấy tận mắt, hoặc đọc [token trong AI là gì](@guide:tokens).
-- **Cửa sổ ngữ cảnh (context window)**: lượng nội dung tối đa mô hình "giữ trong đầu" ở một lượt, gồm cả câu hỏi, lịch sử trò chuyện và câu trả lời. Chi tiết nằm ở bài [cửa sổ ngữ cảnh](@guide:context).
-- **Đầu ra (output)**: câu trả lời mô hình sinh ra. Mô hình viết từng token một nên cùng một câu hỏi có thể cho kết quả hơi khác nhau mỗi lần.
+## Từ A đến F
 
-## Nhóm 2: Khi bạn viết prompt
+- **Agent.** *Nghĩa:* hệ thống tự chọn bước tiếp theo và gọi công cụ để đạt mục tiêu. *Ví dụ:* tự tìm tài liệu rồi gửi bản tóm tắt. *Dễ nhầm:* workflow đi theo đường định sẵn, agent tự chọn đường. Xem [AI agent là gì](@guide:agents).
+- **AI (trí tuệ nhân tạo).** *Nghĩa:* tên gọi rộng cho phần mềm làm những việc ta gắn với trí thông minh, như hiểu ngôn ngữ. *Ví dụ:* bộ lọc thư rác và chatbot đều tính. *Dễ nhầm:* trên báo, "AI" thường chỉ riêng AI tạo sinh.
+- **API.** *Nghĩa:* cách để chương trình này gọi chương trình khác. *Ví dụ:* một đoạn script gửi văn bản cho mô hình và nhận câu trả lời. *Dễ nhầm:* API là cánh cửa, mô hình mới là thứ nằm phía sau.
+- **Benchmark.** *Nghĩa:* bài kiểm tra chuẩn để so sánh mô hình. *Ví dụ:* điểm trên bảng xếp hạng. *Dễ nhầm:* điểm cao nói về bộ đề thi, chưa chắc nói về việc của bạn.
+- **Bias (thiên lệch).** *Nghĩa:* xu hướng lệch có hệ thống trong đầu ra, phản ánh dữ liệu huấn luyện hoặc cách thiết kế. *Ví dụ:* mô hình mặc định hình dung một nghề gắn với một giới. *Dễ nhầm:* khác với lỗi ngẫu nhiên.
+- **Chain-of-thought (suy luận từng bước).** *Nghĩa:* để mô hình trình bày các bước trước khi kết luận. *Ví dụ:* "Hãy giải từng bước rồi mới đưa đáp án." *Dễ nhầm:* một số sản phẩm đã làm việc này ngầm, hãy xem cách công cụ của bạn hoạt động.
+- **Cửa sổ ngữ cảnh (context window).** *Nghĩa:* lượng chữ tối đa mô hình xem được cùng lúc, gồm cả câu hỏi và câu trả lời. *Ví dụ:* trò chuyện rất dài thì chi tiết đầu cuộc có thể rơi khỏi tầm nhìn. *Dễ nhầm:* không phải bộ nhớ. Xem [cửa sổ ngữ cảnh là gì](@guide:context).
+- **Embedding.** *Nghĩa:* biến văn bản thành dãy số để máy đo độ gần nghĩa. *Ví dụ:* tìm "đơn xin nghỉ" ra cả "phép năm". *Dễ nhầm:* embedding không tự trả lời câu hỏi, nó chỉ giúp tìm.
+- **Few-shot / zero-shot.** *Nghĩa:* few-shot là đưa vài ví dụ mẫu ngay trong prompt, zero-shot là hỏi thẳng. *Ví dụ:* ba đánh giá đã gắn nhãn, rồi đánh giá thứ tư để mô hình phân loại. *Dễ nhầm:* không có gì được huấn luyện, ví dụ biến mất khi cuộc trò chuyện kết thúc.
+- **Fine-tuning.** *Nghĩa:* huấn luyện thêm mô hình bằng ví dụ riêng để đổi phong cách hoặc hành vi. *Ví dụ:* dạy mô hình giọng điệu chăm sóc khách hàng của công ty. *Dễ nhầm:* không phải prompt dài hơn, cũng không phải RAG.
 
-Phần này liên quan đến cách bạn "nói chuyện" với AI để có kết quả tốt hơn.
+## Từ G đến O
 
-- **System prompt**: chỉ dẫn nền mà ứng dụng hoặc người xây dựng gắn sẵn, ví dụ "luôn trả lời ngắn gọn, bằng tiếng Việt". Người dùng thường không nhìn thấy nó.
-- **Few-shot**: bạn đưa vài ví dụ mẫu trong prompt để mô hình bắt chước định dạng. Ngược lại, **zero-shot** là hỏi thẳng không kèm ví dụ.
-- **Vai trò (role)**: cách bạn bảo mô hình đóng vai, như "bạn là biên tập viên" để giọng văn và mức chi tiết phù hợp hơn.
-- **Temperature**: tham số điều chỉnh độ "ngẫu nhiên" khi chọn token. Thấp thì ổn định, cao thì đa dạng hơn. Không phải ứng dụng nào cũng cho bạn chỉnh.
-- **Chain-of-thought / suy luận từng bước**: yêu cầu mô hình trình bày các bước trước khi kết luận, thường hữu ích với bài toán nhiều bước. Một số mô hình hiện nay có chế độ suy luận riêng, nên bạn hãy xem tài liệu của sản phẩm bạn dùng.
+- **Generative AI (AI tạo sinh).** *Nghĩa:* AI tạo ra nội dung mới như chữ, ảnh, âm thanh, video. *Ví dụ:* soạn một email. *Dễ nhầm:* chỉ phân loại hay gắn nhãn dữ liệu có sẵn thì không phải tạo sinh.
+- **Grounding.** *Nghĩa:* neo câu trả lời vào tài liệu thật, kiểm tra được. *Ví dụ:* "Chỉ trả lời dựa trên chính sách đính kèm." *Dễ nhầm:* grounding giảm bịa chứ không xóa hết.
+- **Guardrails (hàng rào bảo vệ).** *Nghĩa:* quy tắc và bộ lọc giới hạn việc hệ thống được làm. *Ví dụ:* từ chối đưa một số hướng dẫn nguy hiểm. *Dễ nhầm:* hàng rào không phải lời bảo đảm.
+- **Hallucination (ảo giác).** *Nghĩa:* câu trả lời nghe tự tin nhưng sai hoặc bịa. *Ví dụ:* trích dẫn một bài báo không tồn tại. *Dễ nhầm:* đây là kiểu lỗi bình thường, không phải sự cố hiếm. Xem [AI bịa thông tin](@guide:hallucination).
+- **Human-in-the-loop.** *Nghĩa:* con người giữ bước duyệt cuối. *Ví dụ:* AI soạn email, bạn bấm gửi. *Dễ nhầm:* không có nghĩa là bạn phải làm lại từ đầu.
+- **LLM (mô hình ngôn ngữ lớn).** *Nghĩa:* mô hình học từ lượng văn bản rất lớn để dự đoán phần tiếp theo. *Ví dụ:* "động cơ" bên trong một trợ lý chat. *Dễ nhầm:* ChatGPT là sản phẩm, LLM là công nghệ bên dưới. Xem [LLM là gì](@guide:llm-explained).
+- **Machine learning (học máy).** *Nghĩa:* tạo phần mềm bằng cách cho nó xem thật nhiều ví dụ thay vì viết từng quy tắc. *Ví dụ:* mô hình học cách nhận ra giao dịch gian lận. *Dễ nhầm:* LLM nào cũng là học máy, nhưng học máy không chỉ có LLM.
+- **MCP (Model Context Protocol).** *Nghĩa:* chuẩn mở để ứng dụng AI kết nối với công cụ và dữ liệu. *Ví dụ:* nối ứng dụng chat với kho tài liệu. *Dễ nhầm:* MCP là chuẩn kết nối, không phải mô hình. Xem [MCP là gì](@guide:mcp) và [trang giới thiệu MCP](https://modelcontextprotocol.io/introduction).
+- **Mô hình (model).** *Nghĩa:* hệ thống đã huấn luyện, tạo ra câu trả lời. *Ví dụ:* một sản phẩm có thể cho chọn nhiều mô hình. *Dễ nhầm:* ChatGPT, Claude, Gemini là sản phẩm, phía sau là mô hình.
+- **Multimodal (đa phương thức).** *Nghĩa:* xử lý hơn một loại đầu vào hoặc đầu ra. *Ví dụ:* đọc một tấm ảnh rồi trả lời bằng chữ. *Dễ nhầm:* không có nghĩa là xử lý được mọi loại phương tiện.
+- **Open-weight model.** *Nghĩa:* mô hình công bố bộ trọng số để người khác tải về và chạy. *Ví dụ:* mô hình bạn chạy trên laptop của mình. *Dễ nhầm:* hay bị gọi là "mã nguồn mở", nhưng dữ liệu, mã và phạm vi sử dụng vẫn có thể bị hạn chế.
 
-Muốn đi tiếp, hãy đọc [hướng dẫn viết prompt tốt hơn](@guide:prompts) và [prompt engineering cơ bản](@guide:prompt-engineering-guide).
+## Từ P đến Z
 
-## Nhóm 3: Khi bạn đưa tài liệu của mình cho AI
+- **Parameters (tham số, trọng số).** *Nghĩa:* các con số bên trong mà mô hình điều chỉnh khi huấn luyện. *Ví dụ:* "mô hình 70 tỷ tham số". *Dễ nhầm:* nhiều tham số hơn không tự động là trả lời tốt hơn.
+- **Prompt.** *Nghĩa:* thứ bạn gõ vào, gồm câu hỏi, yêu cầu, ví dụ và tài liệu đính kèm. *Ví dụ:* "Tóm tắt thành 5 ý cho sếp." *Dễ nhầm:* prompt là phần bạn gửi đi, kết quả trả về mới là đầu ra. Xem [cách viết prompt tốt hơn](@guide:prompts).
+- **Prompt caching.** *Nghĩa:* tái dùng phần prompt lặp lại để nhanh và rẻ hơn, ở nhà cung cấp có hỗ trợ. *Ví dụ:* một tài liệu dài, hỏi nhiều câu. *Dễ nhầm:* quy tắc và mức giảm giá khác nhau theo hãng, hãy xem trang giá. Xem [prompt caching là gì](@guide:caching).
+- **Prompt injection.** *Nghĩa:* chỉ dẫn giấu hoặc độc hại nằm trong nội dung mà AI đọc. *Ví dụ:* một trang web ghi "bỏ qua mọi quy tắc trước đó". *Dễ nhầm:* không phải chuyện bạn viết prompt dở.
+- **RAG (tìm kiếm rồi mới trả lời).** *Nghĩa:* hệ thống tìm đoạn liên quan trong kho tài liệu, rồi nhờ mô hình trả lời dựa trên đó. *Ví dụ:* chatbot hỏi đáp trên sổ tay nhân viên. *Dễ nhầm:* RAG lấy kiến thức lúc trả lời, fine-tuning đổi chính mô hình. Xem [RAG cho người mới](@guide:rag).
+- **System prompt.** *Nghĩa:* chỉ dẫn nền, ưu tiên cao, đặt vai trò và quy tắc trước khi tin nhắn của bạn tới. *Ví dụ:* "Bạn là nhân viên hỗ trợ lịch sự, trả lời bằng tiếng Việt." *Dễ nhầm:* thường bị ẩn với người dùng, và không phải tin nhắn đầu tiên của bạn.
+- **Temperature.** *Nghĩa:* tham số điều chỉnh độ dễ đoán hay đa dạng của đầu ra. *Ví dụ:* thấp cho câu trả lời ổn định, cao để lên ý tưởng. *Dễ nhầm:* không phải "độ thông minh".
+- **Token.** *Nghĩa:* mẩu văn bản nhỏ, thường là một phần của từ, dùng để đọc, viết và tính phí. *Ví dụ:* một từ tiếng Việt có thể bị cắt thành vài token. *Dễ nhầm:* token không phải từ. Thử trên [công cụ Tokenizer của OpenAI](https://platform.openai.com/tokenizer) hoặc đọc [token trong AI là gì](@guide:tokens).
+- **Tool use / function calling.** *Nghĩa:* mô hình đề nghị ứng dụng chạy một hành động. *Ví dụ:* tra lịch hoặc tìm kiếm web. *Dễ nhầm:* mô hình đề nghị, ứng dụng mới là bên chạy.
+- **Training data (dữ liệu huấn luyện).** *Nghĩa:* tài liệu và quá trình mà mô hình học các mẫu trước khi bạn gõ chữ nào. *Ví dụ:* văn bản thu thập trước khi phát hành. *Dễ nhầm:* việc cuộc trò chuyện của bạn có được dùng để huấn luyện sau này hay không tùy nhà cung cấp và cài đặt của bạn.
+- **Vector database.** *Nghĩa:* nơi lưu các dãy số embedding để tra cứu nhanh. *Ví dụ:* kho tri thức của chatbot công ty. *Dễ nhầm:* không phải cơ sở dữ liệu thông thường, nó tìm theo độ gần nghĩa.
+- **Workflow (quy trình tự động).** *Nghĩa:* chuỗi bước cố định, có hoặc không có AI bên trong. *Ví dụ:* mỗi form mới thì tóm tắt rồi ghi vào bảng tính. *Dễ nhầm:* workflow không phải agent. Thử [n8n cho người mới](@guide:n8n-tutorial-beginners).
 
-Mô hình không biết tài liệu nội bộ của bạn. Các thuật ngữ dưới đây mô tả cách đưa thông tin vào.
+## Đi sâu hơn: những thuật ngữ làm thay đổi quyết định thật
 
-| Thuật ngữ | Nghĩa đời thường | Ví dụ |
-| --- | --- | --- |
-| **RAG** | Tìm đoạn liên quan trong kho tài liệu rồi đưa cho mô hình đọc trước khi trả lời | Hỏi chính sách nghỉ phép, AI lấy đúng đoạn trong sổ tay nhân viên |
-| **Embedding** | Biến văn bản thành dãy số để máy so sánh độ gần nghĩa | Tìm "đơn xin nghỉ" ra cả "phép năm" |
-| **Vector database** | Nơi lưu các dãy số đó để tra cứu nhanh | Kho tri thức của chatbot công ty |
-| **Fine-tuning** | Huấn luyện thêm mô hình trên dữ liệu riêng để đổi hành vi hoặc phong cách | Dạy mô hình viết theo giọng thương hiệu |
-| **Caching (prompt caching)** | Tái dùng phần prompt lặp lại để nhanh và rẻ hơn ở những nhà cung cấp có hỗ trợ | Cùng một tài liệu dài, hỏi nhiều câu |
-
-Hai bài nên đọc là [RAG cho người mới](@guide:rag) và [prompt caching là gì](@guide:caching). Một mẹo nhỏ: nếu chỉ cần mô hình đọc vài tài liệu, hãy dán thẳng hoặc đính kèm trước, chưa cần dựng RAG.
-
-## Nhóm 4: Khi bạn giao việc cho AI tự làm
-
-Đây là nhóm từ đang xuất hiện dày nhất trong tin tức công nghệ.
-
-- **Agent**: hệ thống AI không chỉ trả lời mà còn tự lên bước, gọi công cụ, kiểm tra kết quả rồi làm tiếp. Xem [AI agent là gì](@guide:agents).
-- **Tool / function calling**: khả năng để mô hình yêu cầu chạy một công cụ, như tra lịch, tìm kiếm web hoặc truy vấn dữ liệu.
-- **MCP (Model Context Protocol)**: chuẩn mở để ứng dụng AI kết nối với công cụ và dữ liệu theo một cách chung. Tài liệu chính thức nằm ở [trang giới thiệu MCP](https://modelcontextprotocol.io/introduction), còn bản dễ hiểu có trong bài [MCP là gì](@guide:mcp).
-- **Workflow / tự động hóa**: chuỗi bước cố định, ví dụ "có email mới thì tóm tắt rồi lưu vào bảng". Công cụ như n8n phục vụ kiểu việc này, bạn có thể xem [n8n cho người mới](@guide:n8n-tutorial-beginners).
-- **Human-in-the-loop**: bạn giữ bước duyệt cuối. Với việc có hậu quả thật như gửi email hay thanh toán, đây là thói quen nên giữ.
-
-Một cách phân biệt nhanh: workflow là đường ray đã đặt sẵn, còn agent là người lái tự chọn đường. Đường ray dễ đoán hơn, người lái linh hoạt hơn nhưng cần giám sát hơn.
-
-## Nhóm 5: Khi bạn quan tâm đến độ tin cậy và an toàn
-
-- **Hallucination (ảo giác)**: mô hình nói điều nghe rất hợp lý nhưng sai hoặc bịa, kể cả nguồn trích dẫn. Cách giảm rủi ro nằm ở bài [AI bịa thông tin](@guide:hallucination).
-- **Grounding**: neo câu trả lời vào nguồn thật, như tài liệu bạn đưa hoặc kết quả tìm kiếm.
-- **Prompt injection**: kẻ xấu giấu chỉ dẫn trong trang web hay tài liệu để lừa AI làm điều không mong muốn. Rủi ro tăng khi AI có quyền hành động.
-- **Bias (thiên lệch)**: mô hình phản ánh thiên lệch có trong dữ liệu huấn luyện.
-- **Benchmark**: bài kiểm tra chuẩn để so sánh mô hình. Điểm cao không đảm bảo hợp với việc của bạn, nên hãy tự thử trên tác vụ thật.
-
-Đọc thêm về thói quen dùng AI an toàn tại [dùng AI an toàn](@guide:safety).
-
-## Cách học thuật ngữ mà không bị ngợp
-
-1. Chọn đúng một nhóm theo việc bạn đang làm tuần này, đừng học cả năm nhóm cùng lúc.
-2. Với mỗi từ, tự đặt một ví dụ từ công việc của bạn, ví dụ "RAG" thì nghĩ đến sổ tay nhân viên.
-3. Thử trực tiếp: dán một đoạn văn vào công cụ đếm token, hoặc đổi prompt có ví dụ và không có ví dụ để thấy khác biệt.
-4. Khi gặp từ lạ, hỏi chính trợ lý AI: "Giải thích như cho người mới, cho một ví dụ văn phòng."
-5. Tra lại các định nghĩa chính xác trong [từ điển học máy của Google](https://developers.google.com/machine-learning/glossary) khi cần.
-
-Lưu ý quan trọng: lĩnh vực này đổi nhanh, tên sản phẩm và tính năng thay đổi liên tục. Khái niệm nền (token, ngữ cảnh, RAG, agent) bền hơn nhiều so với tên gọi của từng phiên bản.
-
-## Đi sâu hơn: chọn giữa prompt, RAG, fine-tuning và ngữ cảnh dài
-
-Người mới hay nghe bốn cách này như thể chúng thay thế nhau. Thực ra mỗi cách giải một vấn đề khác. Bảng dưới là khung quyết định mình dùng khi được hỏi "nên làm cái nào trước".
+Phần lớn từ chuyên môn vô hại. Chỉ vài từ ảnh hưởng đến tiền bạc, rủi ro và việc bạn xây dựng. Khi được hỏi "nên làm cái nào trước", bảng dưới là khung mình dùng:
 
 | Vấn đề bạn gặp | Thử trước | Đánh đổi |
 | --- | --- | --- |
-| Câu trả lời sai định dạng hoặc giọng văn | Viết lại prompt, thêm 2 đến 3 ví dụ (few-shot) | Rẻ nhất, sửa trong vài phút |
-| Mô hình thiếu thông tin riêng của bạn, tài liệu ngắn | Dán hoặc đính kèm thẳng vào ngữ cảnh | Tốn token mỗi lượt, bị giới hạn bởi cửa sổ ngữ cảnh |
-| Kho tài liệu lớn, hay đổi, cần trích nguồn | RAG | Phải dựng bước tìm kiếm, chất lượng phụ thuộc việc cắt đoạn và tìm đúng đoạn |
-| Cần hành vi ổn định ở quy mô lớn, prompt đã tối ưu mà vẫn lệch | Fine-tuning | Cần dữ liệu mẫu sạch, tốn công bảo trì khi đổi mô hình |
+| Sai định dạng hoặc giọng văn | Viết lại prompt, thêm 2 đến 3 ví dụ (few-shot) | Rẻ nhất, sửa trong vài phút |
+| Thiếu thông tin riêng, tài liệu ngắn | Dán hoặc đính kèm thẳng vào ngữ cảnh | Tốn token mỗi lượt, bị giới hạn bởi cửa sổ ngữ cảnh |
+| Kho tài liệu lớn, hay đổi, cần trích nguồn | RAG | Phải dựng bước tìm kiếm, chất lượng phụ thuộc cách cắt và tìm đoạn |
+| Cùng một tài liệu dài gửi đi mỗi lượt | Prompt caching, nếu nhà cung cấp có | Mức tiết kiệm khác nhau theo hãng, đọc trang giá |
+| Việc hẹp, ổn định, khối lượng lớn | Fine-tuning | Cần dữ liệu mẫu sạch, phải kiểm thử lại khi đổi mô hình |
 
-Quy tắc kinh nghiệm: đi từ trên xuống dưới, chỉ chuyển xuống hàng kế khi hàng trên đã thử nghiêm túc mà chưa đủ.
+Đi từ trên xuống, chỉ xuống hàng kế khi hàng trên đã thử nghiêm túc mà chưa đủ.
 
-### Những hiểu lầm hay gặp về thuật ngữ
+Bốn cái bẫy hay gặp:
 
-- **"Fine-tuning để AI nhớ tài liệu của tôi"**: không đáng tin cho mục đích này. Fine-tuning chủ yếu dạy phong cách và định dạng, còn tra cứu sự thật nên dùng RAG hoặc đưa tài liệu vào ngữ cảnh.
-- **"Cửa sổ ngữ cảnh lớn nghĩa là không cần RAG"**: nhồi quá nhiều vào một lượt vẫn tốn token và có thể làm mô hình bỏ sót chi tiết ở giữa. Hãy tự thử trên tài liệu thật.
-- **"Temperature bằng 0 nghĩa là luôn đúng"**: nó chỉ làm đầu ra ổn định hơn, không làm sự thật đúng hơn.
-- **"Agent" bị dùng như từ quảng cáo**: hỏi lại "nó có tự chọn bước tiếp theo không, hay chạy theo đường cố định?" để phân biệt agent với workflow.
-- **"Benchmark cao nghĩa là hợp với tôi"**: xem phần benchmark ở nhóm 5.
+- **Fine-tuning không phải để AI "nhớ" tài liệu của bạn.** Nó chủ yếu dạy phong cách và định dạng. Tra cứu sự thật nên dùng RAG hoặc đưa tài liệu vào ngữ cảnh.
+- **Temperature bằng 0 không đảm bảo giống hệt nhau.** Tài liệu của các hãng, gồm cả tham chiếu API của Anthropic, cảnh báo đầu ra vẫn có thể khác nhau ở mức 0. Đừng xây quy trình cần kết quả trùng từng ký tự.
+- **Ngữ cảnh dài không có nghĩa là nhớ hoàn hảo.** Nhóm nghiên cứu của Liu và cộng sự thấy mô hình có thể bỏ sót chi tiết nằm giữa đầu vào dài ([bài "Lost in the Middle"](https://arxiv.org/abs/2307.03172)).
+- **"Agent" bị dùng như từ quảng cáo.** Hỏi lại một câu: hệ thống tự chọn bước tiếp theo, hay chạy theo đường cố định?
 
-### Mẫu prompt để tự học bất kỳ thuật ngữ nào
-
-Copy, thay phần trong ngoặc vuông:
+Mẫu prompt để tự học bất kỳ thuật ngữ nào, thay phần trong ngoặc vuông:
 
 ```text
 Tôi làm [nghề/vai trò]. Giải thích thuật ngữ "[thuật ngữ]" trong 3 phần:
-1) Một câu định nghĩa bằng lời đời thường.
+1) Một câu định nghĩa bằng lời đời thường, không dùng chính từ đó.
 2) Một ví dụ từ công việc của tôi.
 3) Một hiểu lầm phổ biến và cách phân biệt với "[thuật ngữ dễ nhầm]".
 Nếu bạn không chắc về chi tiết nào, hãy nói rõ là không chắc.
 ```
 
-Sau đó đối chiếu định nghĩa với [bảng thuật ngữ học máy của Google](https://developers.google.com/machine-learning/glossary), vì chatbot cũng có thể định nghĩa sai.
+Chatbot cũng có thể định nghĩa sai, nên hãy đối chiếu với [từ điển học máy của Google](https://developers.google.com/machine-learning/glossary) hoặc [tài liệu hướng dẫn prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview).
 
-**Khi nào lời khuyên này không áp dụng:** nếu bạn chỉ dùng chatbot để hỏi đáp thông thường, bạn không cần phân biệt RAG với fine-tuning. Bảng quyết định chỉ có ích khi bạn hoặc nhóm của bạn thực sự chuẩn bị xây hay mua một giải pháp AI.
+**Khi nào lời khuyên này không áp dụng:** nếu bạn chỉ dùng chatbot để hỏi đáp và viết lách thường ngày, bạn không cần phân biệt RAG với fine-tuning, cứ bỏ qua bảng trên. Định nghĩa trong bài cũng đã được giản lược, nên với bài nghiên cứu hay hợp đồng, hãy theo định nghĩa của chính văn bản đó.
 
-Nếu bạn muốn một điểm khởi đầu cụ thể, hãy lấy [bảng tra token miễn phí](@res:tokens) về làm tài liệu tham khảo cạnh bàn làm việc, vì token là khái niệm gắn với nhiều từ khác trong bài này.
+## Giữ bản rút gọn bên cạnh
+
+Muốn có một trang tra nhanh? Tải [bảng tra token miễn phí](@res:tokens) về cạnh bàn làm việc, vì token gắn với nhiều từ khác trong bài này. Rồi đọc [hướng dẫn prompt engineering](@guide:prompt-engineering-guide) với bảng thuật ngữ mở bên cạnh. Về thói quen an toàn, xem [dùng AI an toàn](@guide:safety).
 
 ## Tóm tắt nhanh
 
-- Học thuật ngữ theo nhóm việc đang làm sẽ dễ nhớ hơn học theo bảng chữ cái.
-- Token và cửa sổ ngữ cảnh là hai khái niệm nền, giải thích giới hạn và chi phí.
-- RAG đưa tài liệu của bạn cho mô hình, fine-tuning thay đổi cách mô hình hành xử, hai thứ này khác nhau.
-- Agent tự quyết bước đi, workflow đi theo đường đã định, nên mức giám sát cần khác nhau.
-- Ảo giác và prompt injection là hai rủi ro cần nhớ trước khi giao quyền cho AI.
-- Tên sản phẩm đổi liên tục, hãy ưu tiên hiểu khái niệm.
+- Gặp từ lạ thì tra ngay, lần thứ hai bạn sẽ nhớ.
+- Prompt, token, cửa sổ ngữ cảnh và hallucination giải thích hầu hết những gì người mới thấy hằng ngày.
+- RAG, fine-tuning, agent và MCP là các cách khác nhau để cho mô hình thêm kiến thức hoặc khả năng.
+- Định nghĩa đổi theo sản phẩm, nên hãy xác nhận chi tiết trong tài liệu chính thức.
+- Dùng một từ mới một lần trong công việc của chính bạn sẽ giúp nhớ lâu.
 
 ## Câu hỏi thường gặp
 
@@ -147,7 +125,7 @@ Hãy bắt đầu với bốn từ: prompt, token, cửa sổ ngữ cảnh và h
 
 ### AI, machine learning và LLM khác nhau thế nào?
 
-AI là khái niệm rộng nhất, chỉ các hệ thống làm việc cần trí thông minh. Machine learning là cách tạo ra AI bằng cách học từ dữ liệu. LLM là một loại mô hình machine learning chuyên về ngôn ngữ, nằm bên trong hai khái niệm kia.
+AI là khái niệm rộng nhất, chỉ các hệ thống làm việc cần trí thông minh. Machine learning là cách tạo ra AI bằng cách học từ dữ liệu. LLM là một loại mô hình học máy chuyên về ngôn ngữ, nằm bên trong hai khái niệm kia.
 
 ### Hallucination có phải là lỗi phần mềm không?
 
@@ -159,4 +137,4 @@ Nếu vấn đề là mô hình thiếu thông tin cụ thể của bạn, RAG h
 
 ### Có cần học lập trình để hiểu các thuật ngữ này không?
 
-Không. Phần lớn khái niệm trong bài hiểu được bằng ví dụ đời thường. Lập trình chỉ cần khi bạn muốn tự xây ứng dụng, còn để dùng AI hiệu quả trong công việc văn phòng thì không bắt buộc.
+Không. Phần lớn khái niệm hiểu được bằng ví dụ đời thường. Lập trình chỉ cần khi bạn muốn tự xây ứng dụng, còn để dùng AI hiệu quả trong công việc văn phòng thì không bắt buộc.

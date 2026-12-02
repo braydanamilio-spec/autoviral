@@ -167,7 +167,7 @@ def fixture_bundle(story, items, fs, lang):
             {"title": t["r_title"], "scenes": [{"v": "points", "title": t["r_title"], "items": t["r_items"], "say": t["r_say"] + " " + t["n_say"]}]}]
     meta = build_meta_fields(story, items, lang, {"yt_title": G["title_templates"][lang].format(E="Model X"), "seo_title": G["title_templates"][lang].format(E="Model X")[:60], "meta_description": t["intro"][:158].rsplit(" ", 1)[0] + "."}, urls)
     return {"fixture": True, "claims": fs["claims"], "article": {"title": meta["seo_title"], "description": meta["meta_description"][:160], "slug": "model-x-whats-new-" + lang.lower().replace("-", ""), "body_md": body},
-            "value": {"elements": ["table"], "notes": "fixture", "limits": t["faq_a"], "tested": "untested template"}, "short": {"title": meta["yt_title"], "steps": st, "scenes": sc}, "long": {"title": meta["yt_title"], "thumb": {"line1": "MODEL X", "line2": "IS HERE", "badge": "!", "tag": "AI NEWS"}, "chapters": chap}, "meta": meta}
+            "value": {"format": "qa", "elements": ["table"], "notes": "fixture", "limits": t["faq_a"], "tested": "untested template"}, "short": {"title": meta["yt_title"], "steps": st, "scenes": sc}, "long": {"title": meta["yt_title"], "thumb": {"line1": "MODEL X", "line2": "IS HERE", "badge": "!", "tag": "AI NEWS"}, "chapters": chap}, "meta": meta}
 
 
 class FixtureProvider(Provider):
@@ -247,10 +247,14 @@ def draft_story(story, items, provider, langs, fulltexts=None, base=None, cfg=No
         if all(ST.load_story(sid, base)["artifacts"]["%s.%s" % (lang, k)]["state"] != "queued" for k in ST.KINDS):
             continue
         kw = K.build_meta(story, items, lang, sig)
+        recent = GT.recent_history(lang, exclude_sid=sid, base=base)
+        fmt_hint = GT.suggest_format(recent, sid)
+        avoid = "; ".join("%s | %s | opens: %s" % (r.get("format") or "?", r.get("title", "")[:50], r.get("first", "")[:60]) for r in recent) or "(none yet)"
         sec = G["sections"][lang]
         prompt = _tpl("adapt.md", lang=lang, lang_name=LANG_NAME[lang], channel=cfg["channels"][lang], factsheet=json.dumps(fs, ensure_ascii=False),
                       primary=kw["keywords"]["primary"], secondary=", ".join(kw["keywords"]["secondary"][:8]), h_new=sec["new"], h_why=sec["why"], h_try=sec["try"],
-                      h_faq=sec["faq"], h_deeper=sec["deeper"], h_week=sec["week"], h_unknown=sec["unknown"], h_sources=sec["sources"], urls="\n".join(urls), article_note=G["article_note"][lang], disclosure=G["disclosure"][lang])
+                      h_faq=sec["faq"], h_deeper=sec["deeper"], h_week=sec["week"], h_unknown=sec["unknown"], h_sources=sec["sources"], urls="\n".join(urls), article_note=G["article_note"][lang], disclosure=G["disclosure"][lang],
+                      formats=", ".join(GT.FORMATS), suggested_format=fmt_hint, cooldown=GT.FORMAT_COOLDOWN, avoid=avoid)
         try:
             raw = provider.complete(system, prompt, "adapt", "%s.%s" % (sid, lang), {"story": story, "items": items, "lang": lang})
             out = parse_json(raw)
@@ -276,7 +280,7 @@ def draft_story(story, items, provider, langs, fulltexts=None, base=None, cfg=No
                 critic = parse_json(craw)
             except (Pending, DraftError, ValueError, KeyError):
                 critic = None
-        r = GT.run_gates(b, story, items, lang, fulltexts, critic, cfg.get("value", {}).get("min_total", 11))
+        r = GT.run_gates(b, story, items, lang, fulltexts, critic, cfg.get("value", {}).get("min_total", 11), recent)
         C.save_if_changed(os.path.join(d, "gates.%s.json" % lang), r)
         for k in ST.KINDS:
             key = "%s.%s" % (lang, k)
@@ -341,7 +345,7 @@ def run_auto(provider_name=None, max_stories=None, langs=None, log=print):
 def selftest():
     import tempfile, shutil
     GT.LIMITS.update(article_words=60, short_chars=100, long_words=60)
-    base = tempfile.mkdtemp()
+    base = base0 = tempfile.mkdtemp()
     story, items = dict(FIXTURE_STORY), FIXTURE_ITEMS
     sig = K.Signals(online=False, cache_path=os.path.join(base, "sig.json"))
     cfg = C.load(os.path.join(C.ROOT, "config.json"))
@@ -368,8 +372,9 @@ def selftest():
     assert s2["artifacts"]["en.short"]["state"] == "needs_review" and s2["artifacts"]["vi.long"]["state"] == "needs_review"
     # auto-approve must NOT fire when value is below standard
     cfg_auto = dict(cfg, auto_approve={"article": True, "short": True, "long": True})
-    draft_story({**story, "id": "s-auto0001"}, items, Echo(), ["en"], base=base, cfg=cfg_auto, sig=sig, log=lambda *a: None)
-    assert ST.load_story("s-auto0001", base)["artifacts"]["en.short"]["state"] == "needs_review", "low value must not auto-approve"
+    base_a = tempfile.mkdtemp()   # fresh history: the variety gate would (rightly) block an identical second draft
+    draft_story({**story, "id": "s-auto0001"}, items, Echo(), ["en"], base=base_a, cfg=cfg_auto, sig=sig, log=lambda *a: None)
+    assert ST.load_story("s-auto0001", base_a)["artifacts"]["en.short"]["state"] == "needs_review", "low value must not auto-approve"
     try: validate_factsheet({"claims": [{"id": "c1", "text": "x", "source_url": "https://evil.example/x"}] * 3}, ["https://example.com/a"]); raise SystemExit("foreign url accepted")
     except DraftError: pass
     try: parse_json('{"a": [1, 2'); raise SystemExit("truncated JSON accepted")
@@ -381,11 +386,17 @@ def selftest():
             Flaky.n += 1
             if kind == "adapt" and Flaky.n < 3: raise DraftError("boom")
             return super().complete(system, prompt, kind, key, ctx)
-    st3 = {**story, "id": "s-flaky001"}
+    st3 = {**story, "id": "s-flaky001"}; base = tempfile.mkdtemp()
     r3 = draft_story(st3, items, Flaky(), ["en"], base=base, cfg=cfg, sig=sig, log=lambda *a: None)
     assert r3["en"].startswith("failed"), r3
     assert draft_story(st3, items, Flaky(), ["en"], base=base, cfg=cfg, sig=sig, log=lambda *a: None)["en"] == "ok", "retry after failure"
-    shutil.rmtree(base)
+    # variety: the same article drafted again by a 'real' provider is blocked as repeated skeleton/opening/format
+    base_v = tempfile.mkdtemp()
+    for n in (1, 2, 3):
+        rv = draft_story({**story, "id": "s-var%05d" % n, "created": "2026-12-0%d" % n}, items, Echo(), ["en"], base=base_v, cfg=cfg, sig=sig, log=lambda *a: None)
+    sv = ST.load_story("s-var00003", base_v)["artifacts"]["en.article"]
+    assert rv["en"] == "blocked" and sv["state"] == "blocked" and "variety" in sv["history"][-1]["note"], (rv, sv)
+    for p in (base0, base, base_a, base_v): shutil.rmtree(p)
     print("draft selftest OK")
 
 

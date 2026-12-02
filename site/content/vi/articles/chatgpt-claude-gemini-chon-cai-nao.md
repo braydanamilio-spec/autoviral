@@ -5,148 +5,111 @@ description: Chọn trợ lý AI theo tiêu chí: tác vụ, ngữ cảnh, quy�
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
-sources: Anthropic - Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Liu et al. - Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic Privacy Center - Is my data used for model training?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;OpenAI Help - Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Google Gemini Help - Gemini Apps Activity|https://support.google.com/gemini/answer/13594961;;Model Context Protocol|https://modelcontextprotocol.io/
+sources: Anthropic - Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Liu et al. - Lost in the Middle|https://arxiv.org/abs/2307.03172;;Anthropic Privacy Center - Is my data used for model training?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;OpenAI Help - Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Google Gemini Help - Gemini Apps Activity|https://support.google.com/gemini/answer/13594961;;Model Context Protocol|https://modelcontextprotocol.io/;;Anthropic - Models overview và giá|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI - Models (API docs)|https://developers.openai.com/api/docs/models;;Gemini models|https://aistudio.google.com/docs/models;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 verified: 2026-12-02
 value: A weighted scoring sheet with a worked example, a copy-paste data-handling checklist for each vendor's privacy page, and a list of ways personal assistant tests go wrong.
+format: head-to-head
+opening: question
 ---
 
-"Trợ lý AI nào tốt nhất?" là câu hỏi người mới hay hỏi nhất, nhưng cũng ít hữu ích nhất. Sản phẩm của OpenAI, Anthropic và Google thay đổi liên tục. Tính năng chuyển qua lại giữa các gói, mô hình mới xuất hiện, và bảng xếp hạng bạn đọc hôm nay có thể lỗi thời vào tháng sau. Câu hỏi tốt hơn là: **trợ lý nào hợp với công việc, ngân sách và nhu cầu riêng tư của tôi?**
+Khi cả ba trợ lý đều trả lời trôi chảy, bạn đang so sánh cái gì? Không phải độ trôi chảy, vì cả ba đều có. Sự khác biệt thật nằm ở năm chỗ, và phần lớn phụ thuộc vào bạn chứ không phải sản phẩm. Mô hình, giới hạn và gói dịch vụ của OpenAI, Anthropic và Google cũng đổi liên tục, nên mọi bảng xếp hạng cố định, kể cả của chúng tôi, đều nhanh lỗi thời. Vì vậy bài này đưa tiêu chí trước, rồi phán quyết cho từng tiêu chí, rồi bảng "chọn khi nào". Cuối cùng là bài thử một giờ để quyết định dựa trên bằng chứng của chính bạn.
 
-Bài này không xếp hạng ChatGPT, Claude hay Gemini, cũng không đưa bảng tính năng nhanh chóng lỗi thời. Thay vào đó, bạn sẽ có một bộ tiêu chí và một phương pháp đơn giản: chạy ba tác vụ thật của chính bạn trên từng trợ lý, chấm điểm rồi quyết định bằng bằng chứng. Phương pháp này vẫn dùng được dù sản phẩm thay đổi thế nào.
+## Bảng tiêu chí tổng quan
 
-## Vì sao bảng xếp hạng và danh sách tính năng dễ gây hiểu lầm
+| Tiêu chí | So sánh cái gì | Câu trả lời nằm ở đâu | Ai quyết định |
+| --- | --- | --- | --- |
+| Độ hợp tác vụ | Giọng văn, cấu trúc, mức làm đúng hướng dẫn trên việc của bạn | Bài thử song song của bạn | Bạn |
+| Ngữ cảnh và tệp | Dung lượng đầu vào, quy tắc tệp, hành vi khi vượt giới hạn | Trang mô hình của [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), [OpenAI](https://developers.openai.com/api/docs/models), [Gemini](https://aistudio.google.com/docs/models) | Tài liệu của bạn |
+| Riêng tư và dữ liệu | Công tắc huấn luyện, thời hạn lưu, chat tạm thời, khác biệt giữa các gói | [OpenAI data controls](https://help.openai.com/en/articles/7730893-data-controls-faq), [Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), [Gemini Apps Activity](https://support.google.com/gemini/answer/13594961) | Dữ liệu của bạn và nơi làm việc |
+| Mô hình giá | Giới hạn gói miễn phí, thuê bao hay theo mức dùng, chat và API tính riêng | Trang giá hiện hành | Khối lượng dùng của bạn |
+| Hệ sinh thái | Connector, ứng dụng, API, bộ công cụ bạn đang sống trong đó | Tài liệu tích hợp của từng sản phẩm | Công cụ hằng ngày của bạn |
 
-Các bài so sánh công khai thường gặp ba vấn đề:
+Hãy đọc bảng như một tấm bản đồ, không phải bảng điểm. Không hàng nào có người thắng vĩnh viễn.
 
-- **Chúng nhanh lỗi thời.** Mô hình, giới hạn và gói dịch vụ được cập nhật thường xuyên. Hãy luôn xem tài liệu hiện hành của nhà cung cấp để biết mỗi gói gồm những gì.
-- **Chúng thử trên tác vụ của người khác.** Một bài benchmark về câu đố không cho biết trợ lý có viết email đúng giọng của bạn hay đọc bảng tính của bạn hợp lý hay không.
-- **Chúng bỏ qua hoàn cảnh của bạn.** Công cụ hoàn hảo cho lập trình viên có thể thừa với một giáo viên, và ngược lại.
+## Phán quyết theo từng tiêu chí
 
-Vì vậy, hãy dè dặt với mọi lời tuyên bố "người chiến thắng", kể cả của chúng tôi. Hãy dùng tiêu chí.
+**Độ hợp tác vụ: không có người thắng chung, và chúng tôi không giả vờ có.** Các trợ lý khác nhau về giọng văn, mức bám hướng dẫn và cách xử lý loại tài liệu của bạn. Khác biệt này có thật nhưng mang tính cá nhân. Một bài benchmark về câu đố không cho biết trợ lý nào viết email đúng giọng bạn. Phán quyết: chỉ tác vụ của chính bạn mới trả lời được (xem bài thử bên dưới).
 
-## Tiêu chí 1: Độ phù hợp với tác vụ
+**Ngữ cảnh và tệp: khớp con số với tài liệu của bạn.** [Cửa sổ ngữ cảnh](@guide:context) là lượng văn bản mô hình xem được cùng lúc. Cửa sổ lớn không mặc định tốt hơn: đầu vào dài tốn nhiều [token](@guide:tokens) hơn, có thể làm phản hồi chậm hơn, và mô hình dùng thông tin trong đầu vào rất dài kém ổn định hơn. Hãy kiểm tra thêm xem ứng dụng chat và API có giới hạn khác nhau không. Phán quyết: chọn kích thước mà tài liệu thật của bạn cần, đừng chạy theo con số lớn nhất.
 
-Bắt đầu từ việc bạn thật sự làm hằng ngày. Hãy liệt kê năm tác vụ thường gặp nhất, chẳng hạn:
+**Riêng tư: hòa về nguyên tắc, khác nhau ở cài đặt.** Mỗi nhà cung cấp tự ghi công tắc huấn luyện và cách xử lý chat tạm thời, và quy tắc thường khác giữa gói miễn phí, trả phí, nhóm và doanh nghiệp. Tài khoản công việc hoặc trường học thường chặt hơn tài khoản cá nhân. Phán quyết: sản phẩm tốt hơn là sản phẩm bạn đã đọc tài liệu hiện hành và đã chỉnh cài đặt. Nếu tổ chức có chính sách, chính sách đi trước.
 
-- soạn thảo và chỉnh sửa văn bản
-- tóm tắt tài liệu dài
-- lên ý tưởng
-- phân tích dữ liệu hoặc bảng
-- viết hoặc rà soát code
-- tìm hiểu một chủ đề có nguồn
-- làm việc với hình ảnh, âm thanh hoặc video
+**Giá: so cách tính tiền, không so con số quảng cáo.** Thuê bao cố định dễ dự đoán. Tính theo mức dùng có thể rẻ hơn với việc nhẹ hoặc tự động hóa. Gói chat thường không gồm dùng API. Phán quyết: tính theo khối lượng của bạn (ví dụ tính tiền ở phần chuyên sâu bên dưới).
 
-Các trợ lý khác nhau về giọng văn, cách trình bày, mức độ bám theo hướng dẫn và cách xử lý loại tài liệu của bạn. Những khác biệt này có thật nhưng mang tính cá nhân: bạn có thể thích một lối viết, đồng nghiệp lại thích lối khác. Chỉ tác vụ của chính bạn mới cho thấy trợ lý nào hợp.
+**Hệ sinh thái: thường là yếu tố quyết định thật.** Câu trả lời hay đến đâu cũng phí nếu bạn phải sao chép dán năm lần. Nếu cả ngày bạn ở trong một bộ công cụ làm việc, hãy xem trợ lý của bộ đó đã tích hợp sẵn chưa. Nếu bạn xây sản phẩm, hãy so API, SDK và chuẩn kết nối như [MCP](@guide:mcp). Phán quyết: độ tích hợp với công cụ đang dùng thường quyết định sự dễ chịu hằng ngày hơn chất lượng mô hình thuần túy.
 
-## Tiêu chí 2: Kích thước ngữ cảnh và xử lý tệp
+## Chọn A, B hay C khi nào
 
-[Cửa sổ ngữ cảnh](@guide:context) là lượng văn bản mô hình có thể xem xét cùng lúc. Nếu bạn làm việc với báo cáo dài, hợp đồng, bản ghi cuộc họp hay mã nguồn lớn, hãy kiểm tra:
+Bảng dưới ghép hoàn cảnh với thứ cần cân nhắc. Nó không gắn tên hãng nào là người thắng, vì thông tin sản phẩm đổi liên tục; nó chỉ cho bạn biết phải kiểm tra gì.
 
-- một cuộc trò chuyện nhận được bao nhiêu văn bản hoặc bao nhiêu tệp
-- điều gì xảy ra khi vượt giới hạn (báo lỗi, cắt bớt hay tự động tóm tắt)
-- ứng dụng chat và API dành cho lập trình viên có giới hạn khác nhau không
+| Hoàn cảnh của bạn | Nghiêng về trợ lý có... | Đánh đổi |
+| --- | --- | --- |
+| Thỉnh thoảng viết lách, hỏi đáp | Gói miễn phí rộng rãi và giao diện bạn thấy dễ dùng nhất | Giới hạn tin nhắn, chậm lúc đông |
+| Báo cáo dài, hợp đồng, bản ghi cuộc họp | Nhận được tệp dài nhất của bạn mà không bị cắt | Nhiều token tốn tiền hơn, dùng thông tin không đều |
+| Cả ngày làm trong một bộ văn phòng | Trợ lý tích hợp sẵn trong bộ đó | Bạn bị gắn chặt vào một hệ sinh thái |
+| Dữ liệu nhạy cảm hoặc có quy định | Điều khoản dữ liệu theo gói và công cụ quản trị kiểm chứng được | Gói doanh nghiệp đắt hơn |
+| Đang xây ứng dụng | API giá theo token tốt hơn và SDK cho ngôn ngữ của bạn | Gói chat không bao gồm dùng API |
+| Muốn ý kiến thứ hai cho việc quan trọng | Nhà cung cấp khác với trợ lý chính | Hai tài khoản và quy tắc dữ liệu nào vào đâu |
 
-Cửa sổ lớn hơn không mặc định là tốt hơn. Đầu vào dài tốn nhiều [token](@guide:tokens) hơn, có thể làm phản hồi chậm hơn, và mô hình đôi khi dùng thông tin trong đầu vào rất dài kém ổn định hơn. Hãy chọn kích thước theo tài liệu thật của bạn thay vì chạy theo con số lớn nhất.
-
-## Tiêu chí 3: Quyền riêng tư và kiểm soát dữ liệu
-
-Trước khi dán thứ gì nhạy cảm, hãy đọc phần cài đặt quyền riêng tư của từng sản phẩm. Tìm câu trả lời cho các câu hỏi sau trong tài liệu hiện hành của nhà cung cấp:
-
-1. Cuộc trò chuyện của tôi có được dùng để cải thiện mô hình không, và tôi có tắt được không?
-2. Cuộc trò chuyện được lưu bao lâu, tôi có xóa được không?
-3. Quy tắc có khác nhau giữa gói miễn phí, trả phí, nhóm và doanh nghiệp không?
-4. Có chế độ trò chuyện tạm thời hay ẩn danh không?
-5. Ai trong tổ chức xem được các cuộc trò chuyện được chia sẻ?
-
-Tài khoản công việc hoặc trường học thường có quy định chặt hơn tài khoản cá nhân. Nếu tổ chức của bạn có chính sách, hãy tuân theo trước. Khi chưa chắc, hãy xóa tên, số tài khoản và chi tiết bí mật trước khi dán.
-
-## Tiêu chí 4: Mô hình giá
-
-Đừng chỉ so giá hằng tháng. Hãy so **cách tính tiền**:
-
-| Câu hỏi | Vì sao quan trọng |
-| --- | --- |
-| Có gói miễn phí không, giới hạn ra sao? | Đủ cho nhu cầu nhẹ, hay liên tục chạm trần? |
-| Gói thuê bao cố định hay tính theo mức dùng? | Chi phí dễ đoán hay trả theo lượng dùng |
-| Chạm giới hạn thì chuyện gì xảy ra? | Chờ, chuyển sang mô hình nhỏ hơn, hay trả thêm? |
-| Chat và API có tính riêng không? | Gói chat thường không bao gồm dùng API |
-| Tính năng nhóm có tính theo số người dùng không? | Quan trọng khi nhiều người cùng dùng |
-
-Giá và giới hạn thay đổi, nên hãy đọc trang giá hiện hành thay vì dựa vào các bài viết, kể cả bài này.
-
-## Tiêu chí 5: Hệ sinh thái và tích hợp
-
-Một trợ lý hữu ích hơn khi nó kết nối được với công cụ bạn đang dùng. Hãy cân nhắc:
-
-- Nó có làm việc với email, lịch, tài liệu hoặc kho lưu trữ đám mây của bạn không?
-- Có ứng dụng di động và máy tính phù hợp cách bạn làm việc không?
-- Nó có kết nối được với công cụ khác qua plugin, connector hoặc chuẩn như [MCP](@guide:mcp) không?
-- Nếu bạn xây dựng sản phẩm, API, SDK và công cụ cho lập trình viên trông ra sao?
-- Bạn có đang dùng sẵn hệ sinh thái của một công ty (ví dụ bộ công cụ làm việc hằng ngày) nơi đã tích hợp trợ lý không?
-
-Tích hợp thường quyết định sự thoải mái mỗi ngày hơn cả chất lượng mô hình thuần túy, vì câu trả lời hay đến đâu cũng phí nếu bạn phải sao chép dán năm lần.
+Dùng nhiều hơn một trợ lý là hợp lý. Nhiều người giữ một trợ lý chính và một trợ lý phụ cho việc riêng, và gói miễn phí giúp thử rất rẻ. [Quy trình công cụ AI miễn phí](@guide:free-workflow) cho thấy một cách kết hợp. Nếu bạn quan tâm riêng mảng code, xem [ChatGPT hay Claude để lập trình](@guide:chatgpt-vs-claude-coding); còn chọn cỡ mô hình trong cùng một hãng thì xem [chọn mô hình AI nào](@guide:choosing-an-ai-model).
 
 ## Bài thử 3 tác vụ song song
 
-Phương pháp này mất khoảng một giờ và cho bạn bằng chứng thay vì ý kiến.
+Bài thử mất khoảng một giờ và thay ý kiến bằng bằng chứng.
 
-1. **Chọn ba tác vụ thật** từ công việc của bạn. Chọn nhiều dạng khác nhau, ví dụ một tác vụ viết, một tác vụ phân tích hoặc tóm tắt, và một tác vụ dùng tệp hoặc đầu vào dài hơn.
-2. **Viết một prompt cho mỗi tác vụ** và giữ nguyên giữa các trợ lý. Hướng dẫn [viết prompt tốt hơn](@guide:prompts) là điểm khởi đầu hợp lý.
-3. **Chạy từng prompt trên từng trợ lý**, dùng đúng gói bạn sẽ trả tiền hoặc đang dùng. Lưu lại kết quả.
-4. **Chấm điểm từng kết quả** từ 1 đến 5 theo cùng tiêu chí. Nếu có bạn bè xáo tên tệp giúp để bạn không biết trợ lý nào viết câu nào, kết quả sẽ khách quan hơn.
-5. **Thêm điểm thực tế**: tốc độ, độ dễ dùng, mức yên tâm về quyền riêng tư và chi phí.
-6. **Lặp lại một lần** với yêu cầu tiếp theo, chẳng hạn "rút gọn và trang trọng hơn", để xem mỗi trợ lý chỉnh sửa tốt đến đâu.
-
-Một bảng chấm điểm đơn giản:
+1. Chọn ba tác vụ thật trong công việc: một tác vụ viết, một tác vụ phân tích hoặc tóm tắt, một tác vụ dùng tệp hoặc đầu vào dài.
+2. Viết một prompt cho mỗi tác vụ và giữ y nguyên giữa các trợ lý (xem [viết prompt tốt hơn](@guide:prompts)).
+3. Chạy từng prompt trên từng trợ lý, đúng gói bạn sẽ trả tiền. Lưu kết quả.
+4. Chấm 1 đến 5, tốt nhất là chấm mù: nhờ một người bạn xáo tên tệp để bạn không biết trợ lý nào viết gì.
+5. Lặp lại một lần với yêu cầu tiếp theo như "rút gọn và trang trọng hơn" để xem mỗi trợ lý chỉnh sửa tốt đến đâu.
 
 | Tiêu chí (1-5) | Trợ lý A | Trợ lý B | Trợ lý C |
 | --- | --- | --- | --- |
 | Độ chính xác nội dung | | | |
 | Làm theo hướng dẫn | | | |
-| Phù hợp văn phong | | | |
+| Hợp văn phong | | | |
 | Xử lý tệp hoặc độ dài của tôi | | | |
 | Tốc độ và độ dễ dùng | | | |
 | Mức yên tâm về riêng tư | | | |
 | Phù hợp chi phí | | | |
 
-Hãy kiểm tra dữ kiện trong mọi kết quả. Câu trả lời tự tin chưa chắc đã đúng, như giải thích trong bài về [AI bịa thông tin](@guide:hallucination).
+Hãy kiểm dữ kiện ở mọi kết quả. Câu trả lời tự tin chưa chắc đúng, như bài về [AI bịa thông tin](@guide:hallucination) đã giải thích.
 
-## Dùng nhiều hơn một trợ lý
+## Đi sâu hơn: tính tiền và những cái bẫy thiên lệch
 
-Bạn không bắt buộc chỉ chọn một. Nhiều người giữ một trợ lý chính cho công việc hằng ngày và một trợ lý khác cho những việc đặc thù, hoặc đối chiếu câu trả lời với các câu hỏi quan trọng. Gói miễn phí giúp việc thử tốn rất ít, và [quy trình công cụ AI miễn phí](@guide:free-workflow) cho thấy một cách kết hợp. Chỉ cần đặt quy tắc rõ về loại dữ liệu nào được đưa vào công cụ nào.
+### Ví dụ tính tiền (nêu rõ giả định)
 
-## Đi sâu hơn: chấm điểm có trọng số và những lỗi khi tự thử
+Giả sử bạn tóm tắt báo cáo qua API. Giả định: mỗi báo cáo 15.000 token đầu vào và 1.000 token đầu ra, 100 báo cáo mỗi tháng, giá 2 USD cho mỗi triệu token vào và 10 USD cho mỗi triệu token ra, đúng với mức [trang tổng quan mô hình của Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview) ghi cho một mô hình vào ngày 2/12/2026. Đầu vào: 15.000 × 100 = 1,5 triệu token = 3,00 USD. Đầu ra: 1.000 × 100 = 0,1 triệu token = 1,00 USD. Tổng khoảng 4 USD mỗi tháng. Hãy thay bằng giá hiện hành của từng ứng viên và số token thật của bạn (xem [token là gì](@guide:tokens)). Với việc nhẹ, API có thể rẻ hơn thuê bao; với việc tương tác nhiều, gói cố định có thể lợi hơn.
 
-**Khung quyết định.** Bảng 1-5 ở trên coi mọi tiêu chí ngang nhau, trong khi nhu cầu của bạn thì không. Hãy gán trọng số (tổng 100) rồi nhân. Ví dụ minh họa với số giả định, không phải kết quả đo thật: người viết nhiều tài liệu dài đặt trọng số độ chính xác 30, xử lý tệp 25, riêng tư 20, chi phí 15, tốc độ 10. Nếu trợ lý A được 4, 3, 5, 3, 4 thì điểm là (4×30 + 3×25 + 5×20 + 3×15 + 4×10) / 5 = 76 trên thang 100. Đánh đổi: trọng số do bạn chọn nên dễ thiên vị; hãy chốt trọng số **trước** khi chạy thử.
+### Điểm làm lệch kết quả khi so sánh
 
-**Checklist dữ liệu cho mỗi nhà cung cấp** (mở trang chính thức, không dựa vào bài viết). Ba ví dụ để bắt đầu: [Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq), [Gemini](https://support.google.com/gemini/answer/13594961). Ghi vào một ghi chú, mỗi dòng một câu trả lời kèm ngày:
+Tài liệu của [Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) nói cửa sổ lớn hơn không tự động tốt hơn, và nghiên cứu [Lost in the Middle](https://arxiv.org/abs/2307.03172) thấy mô hình thường dùng tốt thông tin ở đầu hoặc cuối đầu vào hơn ở giữa. Vì vậy khi thử tài liệu dài, hãy đặt thông tin quan trọng ở đầu hoặc cuối. Ngoài ra:
+
+- Dùng prompt hoặc hạng mô hình khác nhau cho mỗi trợ lý.
+- Chỉ xét câu trả lời đầu, bỏ qua bước chỉnh sửa.
+- Coi câu trả lời dài là tốt.
+- So gói miễn phí của hãng này với gói trả phí của hãng kia.
+- Quên rằng sản phẩm đổi: ghi ngày và gói bên cạnh mỗi điểm số.
+
+Trước khi dán tài liệu thật vào bất kỳ trợ lý nào, hãy ghi lại câu trả lời cho từng nhà cung cấp, kèm ngày kiểm:
 
 ```
 Nhà cung cấp: {tên}   Gói: {miễn phí/trả phí/công việc}   Ngày kiểm: {YYYY-MM-DD}
 - Tắt huấn luyện ở đâu? {đường dẫn trong Settings}
-- Chat tạm thời/ẩn danh: có/không, lưu bao lâu? {...}
-- Gửi phản hồi (thích/không thích) có đổi quy tắc không? {...}
+- Chat tạm thời: có/không, lưu bao lâu? {...}
 - Có người xem lại hội thoại không, xóa rồi có còn không? {...}
 ```
 
-Điều đáng chú ý khi đọc: các trang trên cho thấy chi tiết khác nhau giữa các nhà cung cấp và giữa các gói, ví dụ phản hồi hay chat tạm thời có thể có chế độ lưu riêng. Vì chính sách thay đổi, hãy đọc lại mỗi vài tháng.
+Nếu nơi làm việc hỏi vì sao bạn chọn công cụ này, [khung quản lý rủi ro AI của NIST](https://www.nist.gov/itl/ai-risk-management-framework) (tự nguyện) cho bạn bộ từ vựng để trình bày.
 
-**Ngữ cảnh dài.** Tài liệu của [Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) nói cửa sổ lớn hơn không tự động tốt hơn vì độ chính xác và khả năng nhớ lại có thể giảm khi lượng token tăng, và nghiên cứu [Lost in the Middle](https://arxiv.org/abs/2307.03172) thấy mô hình thường dùng tốt thông tin ở đầu hoặc cuối đầu vào hơn ở giữa. Hãy đặt thông tin quan trọng ở đầu hoặc cuối khi thử.
+**Khi lời khuyên này KHÔNG áp dụng.** Nếu tổ chức đã quy định một công cụ được duyệt, hoặc chỉ một sản phẩm được phép dùng với dữ liệu của bạn, việc so sánh không còn ý nghĩa. Nếu bạn chỉ trò chuyện vài lần mỗi tuần, một giờ thử nghiệm là quá mức; hãy dùng gói miễn phí và đổi khi thấy vướng.
 
-**Lỗi hay gặp khi tự thử:**
+Muốn có bảng chấm điểm dùng lại được? Hãy tải [checklist so sánh](@res:free-workflow) miễn phí và thử hai trợ lý với cùng một bộ prompt.
 
-- Viết prompt tối ưu cho một trợ lý rồi chạy trên các trợ lý khác.
-- Chỉ thử một lần; kết quả có thể khác giữa các lần chạy.
-- So gói miễn phí của trợ lý này với gói trả phí của trợ lý kia.
-- Quên kiểm dữ kiện (xem [AI bịa thông tin](@guide:hallucination)).
-- Chọn theo số lượng tích hợp trong khi bạn chỉ dùng hai; chuẩn kết nối như [MCP](https://modelcontextprotocol.io/) chỉ đáng xét khi bạn thực sự cần nối công cụ.
-
-**Khi lời khuyên này KHÔNG áp dụng.** Nếu tổ chức bạn đã quy định sẵn một công cụ được duyệt, phần so sánh chỉ còn ý nghĩa với việc cá nhân không đụng dữ liệu công việc. Và nếu bạn chỉ hỏi vài câu mỗi tuần, một giờ thử nghiệm là hơi quá; hãy dùng gói miễn phí và đổi khi thấy vướng.
-
-## Key takeaways
+## Những điều cần nhớ
 
 - Bảng xếp hạng và bảng tính năng nhanh lỗi thời; tiêu chí và bài thử của chính bạn thì không.
-- Đánh giá năm điều: độ phù hợp tác vụ, ngữ cảnh, cài đặt riêng tư, mô hình giá và hệ sinh thái.
+- Đánh giá năm điều: độ hợp tác vụ, ngữ cảnh, cài đặt riêng tư, mô hình giá và hệ sinh thái.
 - Thử ba tác vụ thật của bạn song song với prompt giống nhau và chấm điểm.
 - Đọc tài liệu hiện hành của từng nhà cung cấp về giới hạn, gói và chính sách dữ liệu.
 - Dù chọn trợ lý nào, hãy kiểm chứng dữ kiện và tránh dán dữ liệu nhạy cảm khi chưa hiểu cài đặt.
@@ -154,11 +117,15 @@ Nhà cung cấp: {tên}   Gói: {miễn phí/trả phí/công việc}   Ngày ki
 ## Nguồn (đã kiểm tra 2026-12-02)
 
 - [Anthropic - Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Anthropic - Models overview và giá](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [OpenAI - Models (API docs)](https://developers.openai.com/api/docs/models)
+- [Gemini models](https://aistudio.google.com/docs/models)
 - [Liu et al. - Lost in the Middle](https://arxiv.org/abs/2307.03172)
 - [Anthropic Privacy Center - Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)
 - [OpenAI Help - Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)
 - [Google Gemini Help - Gemini Apps Activity](https://support.google.com/gemini/answer/13594961)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
+- [NIST - AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Câu hỏi thường gặp
 

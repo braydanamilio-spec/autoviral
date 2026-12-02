@@ -15,105 +15,56 @@ sources: Google Meet Help: take notes with Gemini|https://support.google.com/mee
 related: safety, prompts, best-free-ai-tools, ai-tools-for-students
 level: Beginner
 value: A JSON note template that forces an evidence quote per decision and action, so meeting summaries can be verified and piped into task tools.
+format: teardown
+opening: mistake
 verified: 2026-12-02
 ---
 
-The project call ran for an hour. People interrupted each other, two topics got mixed up, someone said "I'll take that" without saying what "that" was, and the call ended with a vague sense that everything was handled. Priya, who was meant to send follow-ups, stares at her scribbled page and realises she cannot tell which decisions were final. This is exactly the situation where **AI meeting notes** can help: not by replacing attention, but by turning a messy recording or transcript into a short list of decisions, owners and deadlines.
+The most common mistake with **AI meeting notes** is also the cheapest to make: paste the transcript, type "summarise this", and forward the result without reading it. The summary sounds confident, so nobody checks it, and a hedge like "we should probably look into it" quietly becomes "agreed". This guide takes one realistic example apart line by line to show what goes wrong and how a better prompt fixes it.
 
-This guide shows a practical way to do it: how the pieces fit, a template that works in almost any tool, how to ask for consent, and the checks that stop a confident-sounding summary from spreading mistakes.
+Everything below labelled "example" is constructed by us for teaching. It is not output from a real tool run, and real tools will word things differently.
 
-## How AI note taking works
+## How capture and summary fit together
 
-Most setups have two stages:
+Most setups have two stages. **Capture** turns speech into text: a transcript from a video-call tool, an uploaded recording or a built-in notes feature. **Summarise** is a language model reading that text. Errors in stage one flow straight into stage two.
 
-1. **Capture.** Speech becomes text. This might be a transcript from a video-call tool, a recording you upload, or a notes feature built into the meeting app.
-2. **Summarise.** A language model reads the text and produces a summary, action items or minutes.
+Some products do both inside the meeting app. Google's help page for Gemini in Google Meet describes a "Take notes for me" feature that requires an eligible Workspace edition or Google AI plan, may be turned off by an administrator, and is limited to supported languages. Availability varies, so check the [Meet help page](https://support.google.com/meet/answer/14754931) for your account. The lighter route is pasting a transcript you are allowed to share into a general assistant; our roundup of the [best free AI tools](@guide:best-free-ai-tools) can help you choose one.
 
-Some products do both inside the meeting app. For example, Google's help page for Gemini in Google Meet describes a "Take notes for me" feature that requires an eligible Workspace edition or Google AI plan, may be turned off by an administrator, and is limited to supported languages. Availability varies, so check the [Meet help page](https://support.google.com/meet/answer/14754931) for your account.
+## The artifact: a transcript and a lazy prompt
 
-Other approaches are lighter: paste a transcript you are allowed to share into a general assistant and ask for a structured summary. Many free assistants can do this within their usage limits. Our roundup of the [best free AI tools](@guide:best-free-ai-tools) can help you choose.
+Example transcript excerpt (invented):
 
-## Ask for consent first
+```text
+[00:12:40] Ana:   So the launch. I think Friday could work, if QA is done.
+[00:12:52] Ben:   QA is mostly done. I'll take that.
+[00:13:05] Ana:   Great. And we should probably look into the pricing page at some point.
+[00:13:20] Chris: Ben, which Ben? I have two Bens on the invite.
+[00:13:28] Ana:   Ben from QA. Fine. Let's talk pricing next week.
+```
 
-This is the step beginners most often skip. Recording or transcribing people is a privacy matter, and laws and workplace rules differ by country and organisation. A safe habit:
+Example lazy prompt and the kind of output it tends to produce:
 
-- Tell participants **before** the meeting that notes or a transcript will be created by AI.
-- Ask if anyone objects, and offer to leave a sensitive section off the record.
-- Follow your employer's policy and local rules, and ask legal or HR when unsure.
-- Be careful with external clients, medical, legal or HR conversations.
+```text
+PROMPT:  Summarise this meeting.
 
-Google's help page, for example, says that when the feature is on, Meet informs all participants that notes are being taken, and that admins can require explicit consent. Even where a tool notifies people, courtesy and clear rules still matter. For wider privacy habits, read our guide on [using AI safely](@guide:safety).
+OUTPUT (example):
+The team agreed to launch on Friday. Ben will finish QA. The pricing page will be reviewed.
+```
 
-## A template that works anywhere
+## Line-by-line teardown
 
-The quality of a summary depends on the instructions. Ask for a fixed structure so you can scan it in thirty seconds. Here is a prompt pattern to adapt:
+| Output line | What the transcript actually says | Problem |
+| --- | --- | --- |
+| "The team agreed to launch on Friday." | "Friday could work, if QA is done." | A conditional became a decision. |
+| "Ben will finish QA." | "I'll take that", and there are two Bens. | Owner is ambiguous; "that" was never defined. |
+| "The pricing page will be reviewed." | "Should probably look into... at some point." | A vague wish became a commitment. No owner, no date. |
+| (missing) | "Let's talk pricing next week." | A real follow-up was dropped. |
 
-> You are helping me write minutes. From the transcript below, produce: 1) a three-sentence summary; 2) decisions made, each with who decided; 3) action items as a table with Owner, Task and Deadline, using "not stated" if the transcript does not say; 4) open questions; 5) anything unclear that I should confirm. Do not add information that is not in the transcript.
+The pattern is the same in every row: the model smooths uncertainty into certainty. That is not a bug in one product; it is what a summary does when you do not forbid it. It is the same family of problem described in our [AI hallucinations guide](@guide:hallucination).
 
-Why this works:
+## The rewrite: structure, "not stated" and evidence
 
-- It names the sections you want.
-- It tells the model what to do with missing information, instead of letting it guess.
-- It separates "decided" from "discussed," which people often blur.
-
-Both OpenAI and Anthropic guidance (see [Anthropic's prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)) recommend clear instructions, structured prompts and examples. The OpenAI [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) is a good reference, and our own [prompt writing guide](@guide:prompts) and [prompt engineering for beginners](@guide:prompt-engineering-guide) give more patterns.
-
-## From messy hour to decisions and owners
-
-Back to Priya. She uses this routine after every meeting.
-
-1. **Clean the transcript.** She removes anything private or off-topic and fixes obvious speaker mix-ups, since automatic transcripts can mislabel who spoke.
-2. **Run the template.** She pastes the transcript and the instructions above.
-3. **Read the summary against her own notes.** She checks every decision and every owner.
-4. **Fix and confirm.** For anything marked unclear, she asks the person directly.
-5. **Send within a day.** She shares the corrected action list while memories are fresh.
-6. **Track the actions.** She copies the table into her task tool, or builds an automation, such as the kind described in our [n8n tutorial for beginners](@guide:n8n-tutorial-beginners).
-
-The result is a one-page note that people actually read.
-
-## Where AI notes go wrong
-
-AI summaries are useful drafts, but they have known weak spots:
-
-- **Transcription errors.** Names, product terms, accents, overlapping speech and poor audio cause mistakes, and errors in the text carry into the summary.
-- **Invented details.** A model may fill gaps with plausible but wrong content. This is the same problem described in our [AI hallucinations guide](@guide:hallucination).
-- **Missing nuance.** Tone, hesitation, sarcasm and unspoken agreement are easy to lose. "We should probably look into it" is not a decision.
-- **Wrong attribution.** Tasks can be assigned to the wrong person.
-- **Language limits.** Some tools support a limited set of languages, and mixed-language meetings may not be handled well. Google's page, for example, notes that meetings must be in one supported language at a time.
-
-Because of these, a human should always review before notes go out, especially when they contain deadlines, money, commitments or HR matters.
-
-## Choosing a tool: what to look for
-
-Do not pick by features list alone. Compare options with a real recording.
-
-| Question | Why it matters |
-| --- | --- |
-| Does it notify participants and support consent? | Privacy and trust |
-| Where is the data stored, and who can see it? | Confidential content |
-| Which languages does it handle? | Accuracy for your team |
-| Can you edit the transcript and the summary? | Fixing errors |
-| What are the free limits? | Check the vendor's current plan page |
-| Can it export to your task or notes tool? | Saves manual copying |
-
-Plans and features change, so verify them on each vendor's own pages before relying on a tool.
-
-## A one-page habit to copy
-
-- Before: announce AI notes and get consent.
-- During: say decisions and owners out loud, for example "Decision: we ship Friday. Owner: Sam."
-- After: run the template, review, correct and send.
-- Weekly: delete transcripts you no longer need, following your retention policy.
-
-Saying actions aloud is the cheapest trick of all. It makes both the transcript and the summary better.
-
-## Go deeper: notes you can verify and pipe into tools
-
-Prose summaries are pleasant to read and hard to check. A structured output with evidence is the opposite, which is what you want for decisions and deadlines.
-
-### Template: JSON with an evidence quote
-
-Paste this as the instruction before the transcript. Replace nothing except your meeting text; the "not stated" rule does the work.
+The fix is a prompt that names the sections, says what to do with missing information and demands proof. Paste this before the transcript:
 
 ```text
 From the transcript below, return only valid JSON with this shape:
@@ -127,9 +78,36 @@ Rules: use only information in the transcript. Every decision and action needs a
 quote from the transcript as evidence. If there is no quote, leave the item out.
 ```
 
-The evidence field turns checking into a search: paste the quote into the transcript and confirm the owner really said it. It also makes it easy to import the actions into a task tool or an automation like the one in our [n8n tutorial](@guide:n8n-tutorial-beginners).
+Annotated, what each part buys you:
 
-### Decision framework: which route?
+- `"decided_by": "not stated"` stops the model guessing owners.
+- `evidence_quote` turns checking into a search: paste the quote into the transcript and confirm the person really said it.
+- "leave the item out" prevents padding.
+- `open_questions` is where "which Ben?" and the pricing follow-up belong.
+
+Example of the corrected output (invented):
+
+```json
+{"decisions": [],
+ "actions": [{"owner": "Ben (QA, confirm)", "task": "Finish QA", "deadline": "not stated",
+              "evidence_quote": "QA is mostly done. I'll take that."}],
+ "open_questions": ["Is Friday still the launch date if QA slips?", "Pricing page: who owns it, when?"]}
+```
+
+Notice that the decision list is empty. That is the right answer for this excerpt, because nobody decided anything yet. Prompting guidance from [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) and [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) agrees on the principles used here: clear instructions, structured output and examples. Our [prompt writing guide](@guide:prompts) has more patterns, and structured JSON is easy to import into a task tool or an automation such as the one in our [n8n tutorial](@guide:n8n-tutorial-beginners).
+
+## Before and after the meeting
+
+The teardown shows why prompt quality is only half of it. The other half happens around the call.
+
+1. **Before:** tell participants that notes or a transcript will be created by AI, ask if anyone objects, and offer to leave a sensitive section off the record. Rules differ by country and workplace, so follow your employer's policy and ask legal or HR when unsure. Google's help page says Meet informs participants when notes are on and that admins can require explicit consent, but courtesy still matters. See [using AI safely](@guide:safety).
+2. **During:** say decisions and owners aloud with full names: "Decision: we ship Friday. Owner: Ben from QA." It is the cheapest accuracy trick there is.
+3. **After:** run the template, read the output against your own notes, confirm anything unclear with the person, and send within a day.
+4. **Weekly:** delete transcripts you no longer need, following your retention policy.
+
+## Go deeper: tools, limits and failure modes
+
+When comparing tools, test with a real recording rather than a features list. Ask whether it notifies participants and supports consent, where data is stored and who can see it, which languages it handles, whether you can edit transcript and summary, what the free limits are and whether it exports to your task tool. Verify plans on each vendor's own pages.
 
 | Route | Good when | Trade-off |
 | --- | --- | --- |
@@ -137,14 +115,9 @@ The evidence field turns checking into a search: paste the quote into the transc
 | Transcript pasted into an assistant | You want your own template | You handle the privacy |
 | Human notes plus AI cleanup | High-stakes meetings | Slower, most reliable |
 
-Google's [Meet help page](https://support.google.com/meet/answer/14754931) shows how such limits look in practice: an eligible Workspace edition or Google AI plan, eight supported spoken languages, one language at a time, participant notification and an optional admin consent setting.
+Google's page shows what such limits look like in practice: an eligible Workspace edition or Google AI plan, a fixed set of supported spoken languages, one language at a time, participant notification and an optional admin consent setting.
 
-### Failure modes and a retention checklist
-
-- **Owner swap.** Two people with the same first name get merged. Use full names in the meeting.
-- **Hedge becomes decision.** "Probably" turns into "agreed". The decided_by and quote fields expose it.
-- **Cumulative drift** when you summarise summaries. Always go back to the transcript.
-- **Forgotten transcripts.** Set a deletion date (for example 30 days, your policy decides) and put it in the invite.
+Other failure modes: transcription errors from names, accents and overlapping speech; speaker mix-ups; **cumulative drift** when you summarise summaries (always go back to the transcript); and forgotten transcripts, so put a deletion date in the invite (30 days is an example; your policy decides).
 
 **When this advice does NOT apply.** Skip AI notes for legal, HR, medical or other sensitive conversations unless your organisation has approved a specific tool, and for tiny stand-ups where a shared checklist is enough.
 

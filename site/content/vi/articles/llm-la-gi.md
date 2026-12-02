@@ -16,119 +16,123 @@ related: tokens, context, hallucination, prompt-engineering-guide
 value: A runnable 15-line temperature/softmax demo that shows why identical prompts give different answers, a cost-and-latency reading of the one-token-at-a-time loop, and a decision table for when an LLM is the wrong tool.
 level: Người mới
 verified: 2026-12-02
+format: explainer-deep
+opening: question
 ---
 
-Trong lớp học tiếng Việt, cô giáo hay cho trò chơi nối từ: cô nói "hôm nay trời", cả lớp đồng thanh "nắng". Chẳng ai cần hiểu thiên văn học, các em chỉ đoán từ hợp lý tiếp theo dựa trên những gì đã nghe. Bây giờ hãy tưởng tượng một bạn học sinh đã đọc lượng sách báo khổng lồ và chơi trò nối từ đó hàng triệu lần mỗi ngày. Về bản chất, đó là điều xảy ra bên trong ChatGPT, Claude hay Gemini.
+Nếu một mô hình ngôn ngữ lớn chỉ đoán từ tiếp theo, vì sao nó viết được cả một bài luận? Câu trả lời thật thà là "đoán từ tiếp theo" khó hơn nhiều so với vẻ ngoài, và bài này giải thích **LLM là gì** bằng cách tháo cỗ máy ra từng lớp. LLM, tức mô hình ngôn ngữ lớn, là công nghệ nằm sau ChatGPT, Claude, Gemini và nhiều trợ lý khác. Bạn không cần biết toán, nhưng chúng ta vẫn đi xuống tận một đoạn mã chạy được.
 
-Nếu bạn từng thắc mắc **LLM là gì** và làm sao một chương trình "chỉ đoán từ tiếp theo" lại viết được cả bài luận, bài này sẽ giải thích bằng ngôn ngữ đời thường. Bạn sẽ hiểu LLM học thế nào, tạo văn bản ra sao, vì sao nó giỏi một số việc và vì sao nó vẫn có thể nói sai rất tự tin. Chúng tôi dựa vào tài liệu giáo dục của Google và các tài liệu kỹ thuật chính thức, đồng thời tránh những con số mà không ai kiểm chứng được.
+## Một phép so sánh: bàn phím gợi ý đã đọc cả thư viện
 
-## LLM là gì?
+Hãy nhớ thanh gợi ý phía trên bàn phím điện thoại. Gõ "hẹn gặp" là nó đề xuất ba từ. Bây giờ tưởng tượng một phiên bản không học từ tin nhắn của bạn mà học từ một khối khổng lồ sách, bài báo, mã nguồn và hội thoại, và được dạy làm theo chỉ dẫn chứ không chỉ viết tiếp câu. Đưa "Hôm nay trời" là nó nghiêng về "nắng" hoặc "mưa". Đưa cả một đoạn rồi bảo viết tiếp, nó cứ chọn mẩu kế tiếp, hết lần này đến lần khác.
 
-LLM là viết tắt của large language model, tức mô hình ngôn ngữ lớn. Khóa học [Machine Learning Crash Course của Google](https://developers.google.com/machine-learning/crash-course/llm) định nghĩa mô hình ngôn ngữ là mô hình ước lượng xác suất để một token hoặc một chuỗi token xuất hiện trong một chuỗi dài hơn. Nói đơn giản: cho một đoạn chữ, mô hình tính xem chữ nào có khả năng đến tiếp theo nhất.
+Phép so sánh này có giới hạn, và chúng tôi đánh dấu dần. Bàn phím điện thoại chỉ nhìn một hai từ cuối. LLM nhìn toàn bộ cuộc trò chuyện từ đầu. Khác biệt đó chính là nơi bài luận xuất hiện.
 
-Chữ "lớn" nói đến quy mô của mô hình (số lượng tham số) và lượng dữ liệu dùng để huấn luyện. Google mô tả LLM là bước tiến so với các kiến trúc cũ ở chỗ nó có thể xem xét toàn bộ ngữ cảnh cùng lúc thay vì đọc từng token một theo thứ tự. Các sản phẩm chat mà bạn dùng hằng ngày được xây dựng trên LLM, cộng thêm lớp huấn luyện để trả lời hội thoại và các quy tắc an toàn.
+## Toàn bộ cỗ máy trong một sơ đồ
 
-## Token: những mẩu chữ mà mô hình nhìn thấy
-
-LLM không đọc chữ cái hay cả từ như con người. Văn bản được cắt thành các **token**, mẩu nhỏ có thể là một từ, một phần của từ hoặc một dấu câu. Mỗi token ứng với một mã số. Mô hình làm việc với các mã số đó. Bạn có thể tìm hiểu kỹ hơn ở bài [token là gì](@guide:tokens), và tải [cheat sheet về token](@res:tokens) để có sẵn bản tóm tắt.
-
-Vì vậy khi nói "đoán từ tiếp theo", chính xác hơn là "đoán token tiếp theo". Với tiếng Việt, một từ có thể bị tách thành nhiều token, và số token phụ thuộc vào bộ cắt của từng mô hình.
-
-## Đoán từ tiếp theo mà vẫn viết được cả bài luận
-
-Đây là điều khiến nhiều người ngạc nhiên. Hãy xem quá trình từng bước khi bạn gõ "Viết một đoạn giới thiệu về Hà Nội":
-
-1. Câu của bạn được chia thành token.
-2. Mô hình tính, cho từng token trong bộ từ vựng, xác suất nó là token kế tiếp.
-3. Một token được chọn, thường là token có xác suất cao nhưng có yếu tố ngẫu nhiên nhất định. Mức ngẫu nhiên này liên quan đến các tham số như temperature và top-p, nên cùng một câu hỏi có thể cho các câu trả lời hơi khác nhau.
-4. Token vừa chọn được nối vào cuối đoạn văn, rồi cả đoạn mới (gồm câu của bạn và phần đã viết) được đưa lại vào mô hình.
-5. Quy trình lặp lại cho đến khi mô hình sinh ra token kết thúc hoặc chạm giới hạn độ dài.
-
-Điều thú vị là để đoán tốt token tiếp theo trên hàng loạt loại văn bản, mô hình phải nắm được ngữ pháp, giọng điệu, cấu trúc lập luận và rất nhiều thông tin về thế giới có trong dữ liệu huấn luyện. Một bài luận mạch lạc xuất hiện vì mỗi token mới đều được chọn dựa trên toàn bộ phần đã viết trước đó, chứ không phải vì mô hình "nghĩ trước" toàn bộ dàn ý như con người.
-
-## LLM học bằng cách nào
-
-Có thể chia việc học thành hai giai đoạn lớn, và chi tiết cụ thể của từng nhà cung cấp thường không công khai đầy đủ:
-
-- **Huấn luyện ban đầu (pre-training).** Mô hình đọc lượng văn bản rất lớn và liên tục luyện tập dự đoán token tiếp theo. Nó điều chỉnh các tham số bên trong để dự đoán ngày càng tốt. Sau giai đoạn này, mô hình biết nối chữ nhưng chưa hẳn biết trò chuyện.
-- **Huấn luyện bổ sung để hữu ích và an toàn.** Mô hình được tinh chỉnh bằng các ví dụ hội thoại và phản hồi của con người hoặc quy trình khác, để trả lời theo yêu cầu, từ chối việc nguy hiểm và giữ giọng phù hợp.
-
-Hãy nhớ rằng mô hình không tra cứu internet mỗi lần bạn hỏi, trừ khi sản phẩm có tính năng tìm kiếm hoặc kết nối công cụ. Kiến thức của nó bị "đóng băng" ở thời điểm huấn luyện.
-
-## Những gì LLM làm tốt và làm kém
-
-| LLM thường làm tốt | LLM thường làm kém hoặc cần kiểm tra |
-| --- | --- |
-| Viết, viết lại, dịch, tóm tắt văn bản | Con số, ngày tháng, trích dẫn chính xác |
-| Giải thích khái niệm theo nhiều mức độ | Sự kiện quá mới hoặc rất ít người nhắc |
-| Gợi ý ý tưởng, dàn bài, mã nguồn mẫu | Tính toán dài nếu không có công cụ hỗ trợ |
-| Phân loại và trích xuất thông tin từ văn bản | Nhận biết khi nào chính nó đang sai |
-
-Nguyên nhân gốc là LLM được tối ưu để tạo văn bản hợp lý, chứ không phải văn bản đúng sự thật. Khi thiếu kiến thức, nó vẫn có thể tạo ra câu nghe rất hợp lý. Hiện tượng này gọi là ảo giác, được bàn trong bài [AI bịa thông tin là gì](@guide:hallucination).
-
-## Ngữ cảnh: bộ nhớ làm việc của mô hình
-
-Mỗi lần trả lời, LLM chỉ "thấy" lượng văn bản nằm trong cửa sổ ngữ cảnh của nó, gồm cả lời nhắc của bạn, tin nhắn trước đó và tài liệu bạn đính kèm. Khi vượt giới hạn, các phần cũ bị cắt hoặc tóm tắt. Bạn có thể đọc chi tiết trong bài [cửa sổ ngữ cảnh](@guide:context). Đây cũng là lý do ở các hệ thống hỏi đáp tài liệu, người ta tìm trước đoạn liên quan rồi mới đưa vào ngữ cảnh, kỹ thuật được nhắc đến trong [tài liệu embeddings của OpenAI](https://developers.openai.com/api/docs/guides/embeddings).
-
-## Đi sâu hơn: vòng lặp từng token và hệ quả thực tế
-
-**Nhiệt độ làm gì, thấy bằng mắt.** Sau mỗi bước, mô hình cho mỗi token ứng viên một điểm (logit), rồi chuyển thành xác suất bằng hàm softmax. Temperature chia các điểm đó trước khi chuyển. Đoạn mã dưới (Python 3, chỉ thư viện chuẩn; các logit là số minh họa của chúng tôi, không phải của mô hình thật) cho thấy hiệu ứng:
-
-```python
-# temperature_demo.py - xem nhiệt độ (temperature) thay đổi xác suất chọn token
-import math
-
-# logit giả định cho 4 token ứng viên sau "Hôm nay trời" (số minh họa, không phải của mô hình thật)
-logits = {"nắng": 3.0, "mưa": 2.0, "đẹp": 1.5, "lạnh": 0.5}
-
-def softmax(logits, temperature):
-    scaled = [v / temperature for v in logits.values()]
-    m = max(scaled)                                  # trừ max để tránh tràn số
-    exps = [math.exp(v - m) for v in scaled]
-    total = sum(exps)
-    return {tok: e / total for tok, e in zip(logits, exps)}
-
-for t in (0.5, 1.0, 2.0):
-    probs = softmax(logits, t)
-    print(f"temperature={t}:", {k: round(v, 2) for k, v in probs.items()})
+```text
+văn bản của bạn
+   |
+   v
+[ 1. Bộ cắt token ]   "Hôm nay trời" -> [Hôm][ nay][ trời] -> các con số
+   |
+   v
+[ 2. Transformer ]    nhiều tầng; attention quyết định những token trước
+   |                  đó nào quan trọng cho token tiếp theo
+   v
+[ 3. Điểm số ]        mỗi token có thể đến tiếp có một điểm
+   |
+   v
+[ 4. Lấy mẫu ]        softmax -> xác suất -> chọn một token (temperature)
+   |
+   v
+token mới --> nối vào văn bản --> quay lại bước 1 (lặp)
 ```
 
-Kết quả chạy thử: ở 0.5 token "nắng" chiếm khoảng 84%, ở 2.0 chỉ còn khoảng 42% và các token khác có cơ hội cao hơn. Nhiệt độ thấp cho câu trả lời ổn định hơn, nhiệt độ cao đa dạng hơn nhưng dễ lạc đề. Đó là lý do cùng một prompt có thể cho kết quả khác nhau. Tên và khoảng giá trị tham số khác nhau giữa các nhà cung cấp, hãy xem tài liệu API của nhà cung cấp bạn dùng.
+Mỗi câu trả lời là vòng lặp này chạy nhiều lần. Huấn luyện quyết định các con số bên trong bước 2. Phần còn lại là việc sổ sách.
 
-**Hệ quả về chi phí và độ trễ.** Vì mỗi token được sinh ra tuần tự và đưa lại vào mô hình, câu trả lời 300 token đòi hỏi 300 bước sinh, nên câu trả lời dài chậm hơn và thường tốn hơn câu ngắn. Phần chữ bạn gửi vào (prompt, tài liệu) cũng tính vào token. Nhiều dịch vụ tính phí theo token vào và token ra; con số cụ thể phải xem trang giá của nhà cung cấp. Muốn giảm tốn kém khi gửi lại một phần dài lặp đi lặp lại, xem bài [prompt caching](@guide:caching).
+## Bên trong, từng lớp một
 
-**Khi nào KHÔNG nên dùng LLM:**
+### Token: thứ mô hình thật sự đọc
 
-| Việc | Công cụ phù hợp hơn |
-| --- | --- |
-| Tính toán chính xác, tổng hợp số liệu | Bảng tính hoặc mã, LLM chỉ giúp viết công thức |
-| Tra cứu sự kiện mới, giá hôm nay | Nguồn gốc hoặc tính năng tìm kiếm có dẫn nguồn |
-| Quy tắc cố định, cần kết quả giống hệt mỗi lần | Mã thông thường, if-else |
-| Cần chứng minh kết quả đúng | Kiểm thử hoặc người chuyên môn |
+Mô hình không đọc từ như bạn. Văn bản được cắt thành **token**: đôi khi là cả từ, đôi khi một phần từ, một dấu câu hay một khoảng trắng. Mỗi token thành một danh sách con số. Giới hạn, tốc độ và hóa đơn thường tính theo token, không theo từ, và một từ tiếng Việt có thể bị tách thành nhiều token tùy bộ cắt của mô hình. Bài [token là gì](@guide:tokens) có ví dụ, và [cheat sheet về token](@res:tokens) miễn phí giúp bạn ước lượng chi phí và giới hạn.
 
-**Hiểu lầm hay gặp:** "LLM tra cứu cơ sở dữ liệu rồi trả lời" (thường là không, trừ khi sản phẩm có công cụ tìm kiếm); "hỏi lại cùng câu thì sẽ ra cùng đáp án" (không nhất thiết); "nó đã nói chắc chắn nghĩa là đúng" (giọng tự tin không phải bằng chứng).
+### Attention: cách chữ "nó" tìm ra danh từ của mình
 
-**Khi mô tả "chỉ đoán token tiếp theo" không đủ:** đó là mô tả cho cơ chế sinh văn bản. Sản phẩm thực tế còn có huấn luyện bổ sung, công cụ bên ngoài, tìm kiếm và đôi khi các bước suy luận ẩn, nên hành vi của một sản phẩm chat không chỉ do vòng lặp này quyết định.
+Phát minh then chốt là **transformer**, giới thiệu trong bài báo năm 2017 [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Cơ chế attention cho phép mô hình cân nhắc những token trước đó nào quan trọng nhất cho token tiếp theo. Trong câu "Chiếc cúp không vừa vali vì nó quá to", attention giúp nối "nó" với "chiếc cúp" chứ không phải "vali". Xếp chồng nhiều tầng như vậy giúp mô hình giữ được mạch của một bài luận qua nhiều đoạn. Đây là phần mà phép so sánh bàn phím điện thoại không giải thích nổi.
 
-## Cách dùng LLM thông minh trong thực tế
+### Huấn luyện: các con số đến từ đâu
 
-Khi hiểu cơ chế, bạn có vài thói quen đơn giản:
+Huấn luyện diễn ra theo giai đoạn, và chi tiết khác nhau giữa các hãng.
 
-- **Cho ngữ cảnh rõ ràng.** Mô hình đoán tốt hơn khi có thông tin cụ thể, vì vậy hãy nêu mục đích, người đọc và định dạng mong muốn. Xem [hướng dẫn viết prompt](@guide:prompt-engineering-guide).
-- **Cho phép nó nói không biết.** [Tài liệu của Anthropic về giảm ảo giác](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) khuyên cho phép mô hình nói "không biết" khi thiếu thông tin.
-- **Kiểm chứng thông tin quan trọng.** Đừng dùng LLM như bách khoa toàn thư mà không đối chiếu nguồn.
-- **Đừng nhập dữ liệu nhạy cảm** khi chưa hiểu chính sách của nhà cung cấp.
-- **Thử nhiều công cụ.** Các mô hình khác nhau mạnh ở những việc khác nhau và thay đổi theo thời gian. Xem [các công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) để bắt đầu.
+| Giai đoạn | Điều xảy ra | Tác dụng |
+| --- | --- | --- |
+| Huấn luyện ban đầu (pre-training) | Đọc khối văn bản rất lớn và học đoán token tiếp theo | Năng lực ngôn ngữ, kiến thức rộng |
+| Tinh chỉnh theo chỉ dẫn | Học từ ví dụ câu hỏi và câu trả lời tốt | Làm theo yêu cầu thay vì chỉ viết tiếp |
+| Huấn luyện bằng phản hồi | Phản hồi của người hoặc quy trình tự động xếp hạng đáp án; mô hình được đẩy về phía đáp án được ưa | Hữu ích hơn, an toàn hơn, định dạng tốt hơn |
+| Đánh giá | Nhóm kiểm tra lỗi, thiên lệch, lạm dụng | Sửa lỗi và ra phiên bản mới |
 
-Muốn nắm chắc phần nền tảng này, hãy tải [cheat sheet token miễn phí](@res:tokens) để có sẵn bản tóm tắt một trang bên cạnh khi làm việc với AI.
+Bài báo về [huấn luyện mô hình làm theo chỉ dẫn bằng phản hồi của con người](https://arxiv.org/abs/2203.02155) mô tả một cách có ảnh hưởng để làm giai đoạn phản hồi. [Machine Learning Crash Course của Google](https://developers.google.com/machine-learning/crash-course/llm) là bước tiếp theo có hệ thống và miễn phí.
+
+### Vì sao một bài luận xuất hiện
+
+Để đoán tốt token tiếp theo trên hàng tỉ câu, mô hình phải nắm ngữ pháp, giọng văn, những sự kiện phổ biến, cách một lập luận được dựng và cách mã nguồn được trình bày. Bài luận không được lập kế hoạch như người viết dàn ý. Nó nảy ra từ hàng nghìn lựa chọn token sáng suốt, mỗi lựa chọn dựa trên mọi thứ đã viết trước đó. Điều này cũng giải thích vì sao mô hình có thể mở đầu một câu rất tự tin rồi tự dồn mình vào ngõ cụt: lúc viết phần đầu, nó không phải lúc nào cũng biết kết thúc sẽ ra sao.
+
+## Tự mắt nhìn việc lấy mẫu
+
+Mô hình xuất một điểm số (logit) cho mọi token có thể đến tiếp. Hàm softmax đổi điểm thành xác suất, và temperature co giãn chúng trước khi chọn một token. Đoạn mã chạy trên mọi Python 3. Điểm số ở đây là số bịa để minh họa, không lấy từ mô hình thật:
+
+```python
+import math, random
+
+def softmax(logits, temperature=1.0):
+    scaled = [x / temperature for x in logits]
+    m = max(scaled)                      # trừ max để số không bị tràn
+    exps = [math.exp(x - m) for x in scaled]
+    total = sum(exps)
+    return [e / total for e in exps]
+
+tokens = ["nắng", "mưa", "đẹp", "chính phủ"]   # token ứng viên sau "Hôm nay trời"
+logits = [4.0, 3.0, 2.5, -2.0]                  # điểm số bịa để minh họa
+for t in (0.2, 1.0, 2.0):
+    print(t, [f"{w}:{p:.2f}" for w, p in zip(tokens, softmax(logits, t))])
+print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
+```
+
+Kết quả chúng tôi chạy được: ở temperature 0,2 "nắng" chiếm khoảng 0,99; ở 1,0 còn 0,63; ở 2,0 giảm xuống khoảng 0,47 và các từ ít khả dĩ như "chính phủ" bắt đầu có phần. Temperature thấp làm đầu ra ổn định hơn, cao làm đa dạng hơn. Ngay cả ở mức rất thấp, các mô hình đặt trên máy chủ nhiều khi vẫn không tái lập hoàn hảo, nên đừng viết bài kiểm tra đòi hai lần ra đúng cùng một văn bản. [Hướng dẫn prompt](@guide:prompts) chỉ cách thử các tham số này, và [khuyến nghị viết prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) bàn về phía chỉ dẫn. Tên và khoảng giá trị tham số khác nhau giữa các nhà cung cấp.
+
+## Chỗ phép so sánh gãy: giới hạn và công cụ đúng
+
+**LLM không phải là gì.** Nó không phải công cụ tìm kiếm: trừ khi nối với công cụ tìm kiếm hay tài liệu, nó sinh văn bản từ các mẫu chứ không tra cứu. Nó không phải cơ sở dữ liệu sự kiện: nó lưu các mẫu thống kê, nên có thể trộn lẫn hoặc bịa chi tiết. Và sự trôi chảy là tính chất của câu văn, không phải bảo đảm về độ chính xác.
+
+**Vì sao nó bịa.** Mục tiêu là phần tiếp theo hợp lý, nên khi thiếu thông tin tin cậy, văn bản hợp lý nhất có thể là sai. Điều này dễ xảy ra hơn với sự kiện ít người biết, tin mới, trích dẫn nguyên văn, số liệu và tài liệu tham khảo. Xem [AI bịa thông tin](@guide:hallucination).
+
+**Bộ nhớ là cửa sổ ngữ cảnh.** Mô hình chỉ "thấy" các token trong cửa sổ của nó: tin nhắn của bạn, câu trả lời của nó, tệp và kết quả công cụ. Nó không mang trí nhớ ẩn từ các cuộc chat trước, trừ khi tính năng ghi nhớ được bật. Xem [cửa sổ ngữ cảnh](@guide:context).
+
+**Chi phí và độ trễ.** Vì token sinh ra tuần tự và đưa lại vào mô hình, câu trả lời 300 token cần 300 bước sinh, nên câu dài chậm và thường tốn hơn câu ngắn. Phần chữ bạn gửi vào cũng tính vào token. Trong thiết kế transformer chuẩn, công việc của attention tăng nhanh hơn tuyến tính theo độ dài đầu vào, là một lý do đầu vào dài tốn và chậm hơn. Nhà cung cấp tính phí theo token và công bố giá hiện hành, hãy xem trang giá của họ. Muốn bớt tốn khi gửi lặp một phần dài, xem [prompt caching](@guide:caching). Mô hình cũng không biết gì sau thời điểm dữ liệu huấn luyện kết thúc, trừ khi có công cụ cung cấp.
+
+| Việc | Hợp nhất với | Vì sao |
+| --- | --- | --- |
+| Soạn nháp, viết lại, tóm tắt văn bản được đưa | LLM | Ngôn ngữ là sở trường |
+| Tra một sự kiện hiện tại | Công cụ tìm kiếm, hoặc LLM có tìm kiếm | Cần nguồn mới, dẫn được |
+| Số học, ngày tháng, đếm chính xác | Mã hoặc máy tính | Xác định và kiểm thử được |
+| Trả lời từ tài liệu của bạn | LLM kèm truy xuất | Đưa đúng văn bản để nó đọc |
+
+Thói quen thực tế suy ra từ cơ chế: nêu cụ thể (xem [viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide)), đưa văn bản nguồn khi sự thật quan trọng, kiểm tên, số, ngày và trích dẫn, và coi câu trả lời đầu là bản nháp. Danh sách [công cụ AI miễn phí](@guide:best-free-ai-tools) cho thấy các trợ lý khác nhau thế nào. Đừng nhập dữ liệu nhạy cảm khi chưa hiểu chính sách của nhà cung cấp.
+
+**Khi nào điều này KHÔNG áp dụng.** Bức tranh "đoán token tiếp theo" đúng với cơ chế lõi, nhưng sản phẩm thật còn thêm các giai đoạn huấn luyện, công cụ, tìm kiếm và đôi khi các bước suy luận bổ sung. Với những hệ thống đó, nói "nó chỉ đoán từ tiếp theo" là đánh giá thấp sản phẩm, còn "nó hiểu" là đánh giá quá cao. Kích thước mô hình thường không được công bố, nên hãy dè dặt với bất kỳ con số tham số nào bạn thấy được trích.
+
+## Luyện tay với token
+
+Cách nhanh nhất để cảm nhận LLM vận hành là nhìn token và ngữ cảnh trong thực tế. Mở [cheat sheet về token](@res:tokens) miễn phí, thử một prompt của chính bạn và xem tin nhắn dài hơn chiếm nhiều cửa sổ hơn thế nào. Khi đã thấy điều đó, việc đoán token tiếp theo không còn là một khái niệm trừu tượng.
 
 ## Tóm tắt nhanh
 
-- LLM là mô hình ngôn ngữ lớn, được huấn luyện để dự đoán token tiếp theo dựa trên văn bản trước đó.
-- Văn bản dài, mạch lạc xuất hiện vì mô hình lặp lại việc đoán token và đưa kết quả trở lại làm đầu vào.
-- Mô hình làm việc với token, không phải chữ cái hay khái niệm theo cách con người nghĩ.
-- LLM tối ưu cho văn bản hợp lý chứ không đảm bảo đúng, nên cần kiểm chứng.
-- Ngữ cảnh là giới hạn về lượng thông tin mô hình thấy cùng lúc.
+- LLM là mô hình ngôn ngữ lớn, được huấn luyện để đoán token tiếp theo trong văn bản.
+- Attention trên các token trước, lặp trong một vòng, biến việc đoán thành bài luận, mã nguồn và hội thoại.
+- Huấn luyện kết hợp việc đọc khối văn bản lớn với ví dụ chỉ dẫn và phản hồi.
+- Nó không phải công cụ tìm kiếm hay cơ sở dữ liệu, và văn bản trôi chảy vẫn có thể sai.
+- Hãy đưa ngữ cảnh và văn bản nguồn, và kiểm chứng chi tiết quan trọng.
 
 ## Câu hỏi thường gặp
 
@@ -138,11 +142,11 @@ LLM là loại mô hình nền tảng. ChatGPT là một sản phẩm chat do Op
 
 ### LLM có thực sự hiểu điều nó viết không?
 
-Đây là câu hỏi còn tranh luận. Điều chắc chắn là mô hình tạo văn bản dựa trên các mẫu thống kê học được, và có thể viết rất tốt nhưng vẫn sai sự thật. Vì vậy hãy xem kết quả như bản nháp cần kiểm tra.
+Đây là câu hỏi còn tranh luận. Mô hình làm được những việc trông như suy luận, nhưng nó vận hành bằng cách xử lý các con số học từ văn bản và có thể hỏng theo những cách bất ngờ. An toàn nhất là coi nó như một công cụ văn bản mạnh có kết quả bạn phải duyệt, không phải một bộ óc không thể sai.
 
 ### Vì sao LLM đôi khi bịa thông tin?
 
-Vì nó được tối ưu để tạo ra token hợp lý tiếp theo, chứ không có cơ chế tự kiểm tra sự thật. Khi thiếu dữ liệu, nó vẫn có thể tạo ra câu nghe hợp lý nhưng sai. Cho nguồn tài liệu và yêu cầu dẫn nguồn giúp giảm vấn đề này.
+Vì nó sinh văn bản hợp lý chứ không truy xuất sự thật đã kiểm chứng. Khi thông tin hiếm, thiếu hoặc mơ hồ, phần tiếp theo hợp lý nhất có thể là sai. Cho nó tài liệu nguồn và kiểm chứng những điều quan trọng.
 
 ### LLM có tự cập nhật kiến thức mới không?
 

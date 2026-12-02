@@ -16,109 +16,78 @@ related: free-workflow, safety, prompts, hallucination
 level: Beginner
 verified: 2026-12-02
 value: A per-scene visual-source decision table, a copy-paste shot list, and a worked quota calculation (with stated placeholder numbers) that shows why generated clips should be the exception.
+format: head-to-head
+opening: myth
 ---
 
-Marta runs a small bakery and wants a sixty-second video that explains how her sourdough subscription works. She has no budget, no camera crew and one free evening. By midnight she has a script, a voice-over, a handful of clips and a finished export. Not everything went smoothly: one tool put a watermark on the video, another capped her daily exports, and she had to rewrite a line the voice tool kept mispronouncing.
+The myth: "Free AI video tools can generate a whole explainer from one prompt." In practice, free plans cap credits, length, resolution and exports, and generated clips are the weakest part of most explainers. **Free AI video tools** are useful, but the winning move is to use generation for a few scenes and something simpler for the rest. This page compares the three visual sources you will actually choose between for a 60 to 90 second explainer, then gives a verdict per criterion.
 
-That is a realistic picture of **free AI video tools** today. They can genuinely get a short explainer out the door, but free plans come with limits, and the details change often. This guide gives you a toolchain by job, a step-by-step process, and the honest caveats that videos made with AI should carry.
+The contenders: **A, generated clips** (a text-to-video tool on a free tier), **B, screen recordings and animated slides** (made in a free editor or slide app), and **C, your own footage or licensed stock**. Exact limits vary by product and change often, so check each tool's current pricing and terms page rather than trusting a blog post, including this one.
 
-## What free AI video tools are good at
+## The criteria table
 
-Think of video production as five jobs rather than one tool. AI helps most with the first three.
+| Criterion | A: Generated clips | B: Screen recording / slides | C: Own footage / stock |
+| --- | --- | --- | --- |
+| Cost on a free plan | Credits or daily quota | Free | Free to low, stock licences vary |
+| Watermark risk | Common on free tiers | None | None |
+| Accuracy of what is shown | Low to medium | High | High |
+| Legible on-screen text | Often garbled | Perfect | Perfect, if added in the editor |
+| Repeatability | Same prompt, different clip | Fully repeatable | Fixed once shot |
+| Licence clarity | Read each tool's terms | Yours | Yours or the stock site's terms |
+| Time per usable second | Highest (retries) | Low | Medium |
+| People, hands, real places | Drift and can mislead | Not applicable | Best |
 
-- **Writing:** turning a rough idea into a tight script and a shot list.
-- **Voice:** producing narration from text, or cleaning up your own recording.
-- **Visuals:** generating or finding short clips, animated slides and illustrations.
-- **Editing:** cutting, captioning and timing.
-- **Publishing:** titles, descriptions, thumbnails and required disclosures.
+## Verdict per criterion
 
-No single free tool does all of this well, and one app that claims to is usually the one with the tightest limits. A small chain of tools, each doing one job, tends to give you more control. If you are still choosing tools in general, start with [best free AI tools](@guide:best-free-ai-tools) and our [free workflow guide](@guide:free-workflow).
+- **Cost and quota:** B wins. Free tiers are built to let you try generation, not finish a project with it.
+- **Accuracy:** B and C tie. Generated clips can show things that are subtly wrong, which matters when you are explaining a process or product.
+- **Text on screen:** B wins. Generators often garble letters, so add text in your editor whatever the source.
+- **Mood and concept shots:** A is acceptable here, because small errors will not mislead anyone.
+- **Licence clarity:** B wins, C is close. For A, the commercial-use rules depend on the plan, so read them before you publish.
+- **Speed:** B wins. Generation means queues and retries.
 
-## The honest limits of free plans
+## Choose A if, choose B if, choose C if
 
-Before you plan a project, accept what "free" usually means. Exact numbers vary by product and change often, so check each tool's current pricing and terms page rather than trusting a blog post, including this one.
+- **Choose A** if the scene is a mood or concept shot, and a flaw would not change the meaning.
+- **Choose B** if you are explaining how something works, showing software or presenting numbers.
+- **Choose C** if the scene needs real people, hands or a real place. Record yourself with a phone in a quiet room; this also avoids licence questions about synthetic voices.
 
-| Common limit | What it means for you |
-| --- | --- |
-| Credits or daily quotas | You may only generate a few clips before waiting or paying |
-| Watermarks | Exports may carry the vendor's logo |
-| Resolution and length caps | Short, lower-resolution clips are typical on free tiers |
-| Queue times | Free users may wait longer at busy times |
-| Licence limits | Some plans restrict commercial use, so read the terms |
-| Inconsistent results | The same prompt can give different clips each time |
+Most good free explainers are mostly B, with a little C, and A as seasoning. If you are still picking tools in general, start with [best free AI tools](@guide:best-free-ai-tools) and the [free workflow guide](@guide:free-workflow). For images, see [free AI image generators](@guide:free-ai-image-generators).
 
-None of these make a free toolchain pointless. They just mean you should plan for short videos, build in retry time and keep your expectations realistic. Generated clips of people or text on screen are often the weakest part, so many creators lean on simple animated slides, screen recordings or stock footage for the bulk of an explainer.
+## The toolchain around the visuals
 
-## A free toolchain, step by step
+Treat production as five jobs, not one tool: script, voice, visuals, editing and publishing.
 
-This process assumes a 60 to 90 second explainer. Swap in whichever tools you prefer.
-
-### Step 1: Write the script with an assistant
-
-Use a chat assistant such as ChatGPT, Claude or Gemini to draft the script. Give it the audience, the one thing viewers should remember, and a word budget. Spoken English runs roughly two to three words per second, so a 60 second video is about 120 to 180 words, which you should confirm by reading it aloud and timing yourself.
-
-Ask for a table with two columns: what the viewer hears and what the viewer sees. Our [prompt templates](@guide:prompt-engineering-guide) help here.
-
-### Step 2: Fact-check the script
-
-Assistants can state things that are wrong. Verify every claim, number and name against a source you trust before you record anything. Our [hallucination guide](@guide:hallucination) has a quick routine. This step is cheap now and expensive after you have rendered video.
-
-### Step 3: Create the voice
-
-You have two reasonable options:
-
-- Record yourself with a phone and a quiet room. It sounds human and avoids licence questions about synthetic voices.
-- Use a text-to-speech tool with a free tier. Check whether the voice can be used commercially, and avoid cloning anyone's voice without their permission.
-
-### Step 4: Gather visuals
-
-Mix sources: screen recordings, simple animated slides, your own photos, licensed stock and, where it helps, AI-generated clips or images. Keep a small note of where each asset came from and its licence, since you may need it later. If you generate images, read our guide to [free AI image generators](@guide:free-ai-image-generators), published alongside this one, for the licence questions.
-
-### Step 5: Edit and caption
-
-A free video editor can handle cuts, captions and music. Blackmagic's DaVinci Resolve and CapCut both offer free versions at the time of writing, though features and limits change, so check their current pages. Add captions, since many people watch without sound.
-
-### Step 6: Export and review
-
-Watch the full video once with sound and once without. Check pronunciation, spelling in on-screen text, and any place where a generated clip shows something that could mislead viewers.
+1. **Script.** Ask an assistant for a draft with the audience, the one thing viewers should remember and a word budget. Spoken English runs roughly two to three words per second, so a 60 second video is about 120 to 180 words; confirm by reading it aloud and timing yourself.
+2. **Fact-check.** Assistants can state wrong things. Verify every claim, number and name before you record. Our [hallucination guide](@guide:hallucination) has a quick routine. This is cheap now and expensive after rendering.
+3. **Voice.** Record yourself, or use a text-to-speech tool whose terms allow your use. Never clone anyone's voice without permission.
+4. **Edit and caption.** DaVinci Resolve and CapCut both offered free versions at the time of writing; check their current pages. Add captions, since many people watch without sound.
+5. **Review.** Watch once with sound and once without. Check pronunciation, spelling in on-screen text and any generated clip that could mislead.
 
 ## Disclosure, rights and trust
 
-Videos made with AI come with responsibilities that are easy to forget.
+- **Platform rules.** YouTube asks creators to disclose realistic content that was meaningfully altered or synthetic, using a setting in the upload flow. Its help page says disclosing alone will not limit a video's audience or its eligibility to earn money. Read the current [YouTube disclosure page](https://support.google.com/youtube/answer/14328491) before publishing.
+- **Copyright.** The U.S. Copyright Office has said that purely AI-generated material generally lacks human authorship, while human-authored contributions can be protected. Laws differ by country; see the [Copyright Office AI pages](https://www.copyright.gov/ai/) and take legal advice for real projects.
+- **Search.** Google says AI-generated content is judged like other content, and that mass-producing low-value pages can violate its spam policies ([Google's guidance](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)).
+- **Provenance.** The [C2PA standard](https://c2pa.org/) describes content credentials that record how media was made. Support varies by tool.
+- **Likeness.** Do not imitate real people or use their voice or face without permission.
 
-- **Platform rules:** YouTube asks creators to disclose meaningfully altered or synthetic content that looks realistic, using a setting in the upload flow. Read the current [YouTube disclosure help page](https://support.google.com/youtube/answer/14328491) before you publish. Other platforms have their own rules.
-- **Copyright:** the U.S. Copyright Office has said that purely AI-generated material generally lacks human authorship for copyright, while human-authored contributions can be protected. Laws differ by country, so see the [Copyright Office's AI pages](https://www.copyright.gov/ai/) and, for real projects, seek legal advice.
-- **Likeness and voice:** do not imitate real people or use their voice or face without permission.
-- **Search and quality:** Google says AI-generated content is judged like other content, and that mass-producing low-value pages can violate its spam policies. See [Google's guidance](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content).
-- **Provenance:** the [C2PA standard](https://c2pa.org/) describes "content credentials" that record how media was made. Support varies by tool.
-
-For general safety habits with accounts and uploads, read [using AI safely](@guide:safety). If you publish on YouTube regularly, the [AI for YouTube creators](@guide:ai-for-youtube-creators) guide covers titles, scripts and a publishing checklist.
+For account safety around uploads, read [using AI safely](@guide:safety). If you publish regularly, [AI for YouTube creators](@guide:ai-for-youtube-creators) covers titles and scripts.
 
 ## Go deeper: plan around the quota, not the dream
 
-The main constraint of free tiers is how many usable seconds you can generate, so plan the video backwards from that.
+Plan the video backwards from how many usable generated seconds you can get.
 
-### Choose a visual source per scene
-
-| Scene type | Best source | Why |
-| --- | --- | --- |
-| Explaining a process or product | Screen recording or animated slides | Accurate, repeatable, free |
-| Concept or mood shot | Generated clip or licensed stock | Generation is acceptable when small errors will not mislead |
-| Anything with legible text | Text added in your editor | Generators often garble letters |
-| People, hands, a real place | Your own footage | Generated people drift and can mislead |
-
-### A worked example with stated assumptions
-
-These numbers are placeholders, not any tool's real limits. Replace them with your plan's figures.
+A worked example, with placeholder numbers that are not any tool's real limits:
 
 - Target: 60 seconds, about ten scenes of six seconds.
 - Assume you generate only half the scenes, so five clips.
 - Assume a free tier gives 5 generations per day and you need about 3 attempts per usable clip.
 - Generations needed: 5 clips x 3 attempts = 15, which is 3 days of quota.
 
-Cut the generated scenes to two, and the same project fits in one day. Often the right fix is not a better prompt but fewer generated scenes.
+Cut the generated scenes to two and the same project fits in one day. The fix is usually fewer generated scenes, not a cleverer prompt.
 
-### A shot list you can copy
+Fill one row per scene before you generate anything. It doubles as your licence record:
 
 ```
 scene | seconds | narration line      | visual source        | licence noted? | text to add in editor
@@ -126,35 +95,17 @@ scene | seconds | narration line      | visual source        | licence noted? | 
 2     | 6       | [LINE]              | stock clip [SITE]    | [LINK/TERMS]   | none
 ```
 
-Fill one row per scene before you generate anything. It doubles as your licence record.
+Pitfalls from practice: music can trigger automatic copyright claims, so use a track whose licence you can document; voice tools mispronounce names and acronyms, so spell them phonetically and listen to the whole take; burned-in captions cannot be edited later, so keep a separate caption file; keep your script, project file and exports in case a tool changes its terms.
 
-### Pitfalls from practice
-
-- Music can trigger automatic copyright claims on some platforms, so use a track whose licence you can document.
-- Voice tools often mispronounce names and acronyms. Spell them phonetically in the script, then listen to the whole take.
-- Burned-in captions cannot be edited later. Keep a separate caption file when your editor allows it.
-- Keep your script, project file and exports. If a tool changes its terms, you can rebuild.
-
-### When this advice does not apply
-
-If you need a consistent on-screen character, realistic people, or ad-grade polish, free generated clips will frustrate you. Record real footage or budget for a paid plan after checking its terms.
-
-## A quick checklist before you publish
-
-1. The script has been fact-checked line by line.
-2. You know the licence of every clip, image, font and music track.
-3. The voice is yours, or its terms allow your use.
-4. The video has captions and readable text.
-5. You have set any required AI or synthetic-content disclosure.
-6. You kept the project file and a list of sources.
+**When this does NOT apply.** If you need a consistent on-screen character, realistic people or ad-grade polish, free generated clips will frustrate you. Record real footage, or budget for a paid plan after checking its terms.
 
 ## Plan your first free explainer
 
-Ready to try it? Open the free [workflow resource](@res:free-workflow), pick one tool per job, and aim for a 60 second first draft before you polish anything.
+Open the free [workflow resource](@res:free-workflow), pick one source per scene using the table above, and aim for a 60 second first draft before you polish anything.
 
 ## Key takeaways
 
-- Treat video as five jobs and choose one free tool for each, rather than expecting one tool to do everything.
+- Generated clips are the exception in a free explainer; screen recordings and slides do most of the work.
 - Free plans usually come with quotas, watermarks, caps and licence limits, so check current terms.
 - Fact-check the script before you generate any visuals.
 - Keep a record of sources and licences for every asset.

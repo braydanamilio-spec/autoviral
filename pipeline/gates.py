@@ -226,7 +226,88 @@ FILLER = ["in today's fast-paced", "in the ever-evolving", "ever-changing landsc
 OFFICIAL = ("official_blog", "release_notes", "research", "dev_tools")
 
 
-def check_standard(b, lang, items, have_nums):
+FORMATS = ["case_study", "comparison", "teardown", "troubleshooting", "myth_vs_fact", "benchmark", "qa", "mini_project", "decision_tree", "mistakes", "glossary", "explainer"]
+HIST_N, FORMAT_COOLDOWN, SKELETON_MAX = 10, 3, 2     # compare with last 10 same-language drafts; format not reused within 3; 3+ equal skeletons fail
+
+
+def _first_sentence(body, lang):
+    """First prose sentence before the first H2 (the intro)."""
+    intro = re.split(r"(?m)^##\s", body, 1)[0]
+    intro = re.sub(r"\[c\d+\]|[#*>`_]", "", intro).strip()
+    return re.split(r"(?<=[.!?])\s", intro, 1)[0].strip()
+
+
+def _opener_type(s):
+    s = s.strip()
+    if s.endswith("?"): return "question"
+    if re.search(r"\d", s[:60]): return "number"
+    if s[:1] in "\"'«“": return "quote"
+    return "statement"
+
+
+def skeleton(body, lang):
+    """Shape of an article independent of its words: artifact kinds, ### count under 'deeper', opener type."""
+    deeper = _section(body, G["sections"][lang]["deeper"])
+    kinds = tuple(k for k, hit in (("code", "```" in body), ("table", bool(EVIDENCE["table"](body))), ("checklist", "- [ ]" in body), ("numbered", bool(re.search(r"(?m)^\d+[.)]\s", body)))) if hit)
+    return (kinds, min(len(re.findall(r"(?m)^###\s", deeper)), 3), _opener_type(_first_sentence(body, lang)))
+
+
+def entry_of(b, lang, sid=None):
+    """What the variety gate remembers about a draft."""
+    body = b["article"]["body_md"]
+    return {"sid": sid, "format": (b.get("value") or {}).get("format", ""), "title": b["article"]["title"], "first": _first_sentence(body, lang),
+            "skeleton": list(skeleton(body, lang)[0]) + [skeleton(body, lang)[1], skeleton(body, lang)[2]],
+            "h3": [C.fold(h) for h in re.findall(r"(?m)^###\s+(.+?)\s*$", _section(body, G["sections"][lang]["deeper"]))]}
+
+
+def recent_history(lang, exclude_sid=None, base=None, n=HIST_N):
+    """Last n non-fixture drafts in this language, newest first (scans items/*/draft.<lang>.json ordered by story.created)."""
+    root = os.path.join(base or C.DATA, "items")
+    rows = []
+    for sid in os.listdir(root) if os.path.isdir(root) else []:
+        p = os.path.join(root, sid, "draft.%s.json" % lang)
+        if sid == exclude_sid or not os.path.exists(p): continue
+        d = C.load(p); st = C.load(os.path.join(root, sid, "state.json")) or {}
+        if not d or d.get("fixture") or not d.get("article", {}).get("body_md"): continue
+        rows.append((st.get("created", ""), sid, d))
+    rows.sort(reverse=True)
+    out = []
+    for _c, sid, d in rows[:n]:
+        try: out.append(entry_of(d, lang, sid))
+        except (KeyError, TypeError): pass
+    return out
+
+
+def suggest_format(recent, seed=""):
+    """Deterministic rotation: first format not used in the last FORMAT_COOLDOWN+3 drafts, offset by a hash of the story id."""
+    used = [r.get("format") for r in recent[:FORMAT_COOLDOWN + 3]]
+    free = [f for f in FORMATS if f not in used] or FORMATS
+    return free[sum(map(ord, seed)) % len(free)]
+
+
+def check_variety(b, lang, recent):
+    m = []
+    fmt = (b.get("value") or {}).get("format", "")
+    if fmt not in FORMATS: m.append("variety: value.format %r must be one of %s" % (fmt, "/".join(FORMATS)))
+    if not recent: return m
+    e = entry_of(b, lang)
+    if fmt in [r.get("format") for r in recent[:FORMAT_COOLDOWN]]: m.append("variety: format %r was used in the last %d drafts - pick another (e.g. %s)" % (fmt, FORMAT_COOLDOWN, suggest_format(recent)))
+    same = [r for r in recent if r.get("skeleton") == e["skeleton"]]
+    if len(same) >= SKELETON_MAX: m.append("variety: same section skeleton (artifacts/### count/opener) as %d of the last %d drafts" % (len(same), len(recent)))
+    ft = set(C.words(e["first"])[:8])
+    for r in recent:
+        rt = set(C.words(r.get("first", ""))[:8])
+        if ft and rt and (len(ft & rt) / len(ft | rt) >= 0.6 or C.fold(e["first"])[:25] == C.fold(r.get("first", ""))[:25]):
+            m.append("variety: first sentence repeats the opening of draft %s" % r.get("sid")); break
+    k = lambda t: " ".join(C.words(t)[:2])
+    if e["title"] and sum(1 for r in recent if k(r.get("title", "")) == k(e["title"])) >= SKELETON_MAX: m.append("variety: title starts like %d earlier titles ('%s ...')" % (SKELETON_MAX, k(e["title"])))
+    if e["h3"] and any(set(e["h3"]) == set(r.get("h3", [])) for r in recent): m.append("variety: identical ### sub-section titles as an earlier draft")
+    if "- [ ]" in b["article"]["body_md"] and fmt not in ("mini_project", "decision_tree") and sum(1 for r in recent[:4] if "checklist" in r.get("skeleton", [])) >= 1:
+        m.append("variety: checklist used again within 5 pieces - use steps, table or code instead (checklists only when the topic is a checklist)")
+    return m
+
+
+def check_standard(b, lang, items, have_nums, recent=None):
     m, body, sec = [], b["article"]["body_md"], G["sections"][lang]
     by = {C.norm_url(i["url"]): i for i in items}
     cl = b.get("claims", [])
@@ -256,6 +337,7 @@ def check_standard(b, lang, items, have_nums):
         if s.get("v") == "big":
             for n in _nums(str(s.get("value", ""))):
                 if n not in have_nums: m.append("short: 'big' value %r not in sources" % s.get("value"))
+    m += check_variety(b, lang, recent)
     return _res(not m, m)
 
 
@@ -329,7 +411,7 @@ def check_compliance(b, lang, story_urls, vocab_extra=()):
     return _res(not m, m)
 
 
-def run_gates(b, story, items, lang, fulltexts=None, critic=None, min_total=11):
+def run_gates(b, story, items, lang, fulltexts=None, critic=None, min_total=11, recent=None):
     urls = sorted({i["url"] for i in items} | {story["url"]})
     ground = [story["title"]] + [i["title"] + " " + i.get("summary", "") for i in items] + list(fulltexts or [])
     prose = [b["article"]["title"], b["article"]["body_md"]] + narration(b)
@@ -346,7 +428,7 @@ def run_gates(b, story, items, lang, fulltexts=None, critic=None, min_total=11):
             checks["banned"] = check_banned(b, lang)
             checks["language"] = check_language(b, lang)
             checks["style"] = check_style(b, lang)
-            checks["standard"] = check_standard(b, lang, items, _nums(" ".join(ground) + " " + str(story.get("title", ""))))
+            checks["standard"] = check_standard(b, lang, items, _nums(" ".join(ground) + " " + str(story.get("title", ""))), recent)
             checks["compliance"] = check_compliance(b, lang, urls, K.story_vocab(story, items, lang))
         except (KeyError, TypeError) as e:
             checks["schema"] = _res(False, ["structure error: %r" % e])
@@ -379,6 +461,17 @@ def selftest():
         ("no date", lambda x: x["claims"][0].pop("verified"), "verified")]:
         bad = json.loads(json.dumps(b)); mut(bad)
         r = check_standard(bad, "en", items, hn); assert not r["ok"] and any(needle in x for x in r["msgs"]), (label, r)
+    nf = json.loads(json.dumps(b)); nf["value"].pop("format")
+    assert any("value.format" in x for x in check_standard(nf, "en", items, hn)["msgs"]), "format is mandatory"
+    h = entry_of(b, "en", "s-old"); h["sid"] = "s-old"
+    r1 = check_variety(b, "en", [h]); assert any("format" in x for x in r1) and any("first sentence" in x for x in r1), r1
+    o2 = dict(h, sid="s-old2")
+    assert any("skeleton" in x for x in check_variety(b, "en", [h, o2])), "3+ same skeleton"
+    fresh = json.loads(json.dumps(b)); fresh["value"]["format"] = "benchmark"; fresh["article"]["title"] = "Numbers first: what it costs"
+    fresh["article"]["body_md"] = fresh["article"]["body_md"].replace(h["first"], "What would you do with 1 million tokens?", 1)
+    other = dict(h, format="myth_vs_fact", skeleton=[[], 0, "statement"], first="Everyone says the new tool is magic.", h3=["x"], title="Why it broke")
+    assert check_variety(fresh, "en", [other]) == [], check_variety(fresh, "en", [other])
+    assert suggest_format([dict(format=f) for f in FORMATS[:5]], "s1") in FORMATS[5:]
     inv = json.loads(json.dumps(b)); inv["long"]["chapters"][1]["scenes"].append({"v": "meter", "label": "x", "pct": 73, "color": "cyan", "caption": "c", "say": "Ok."})
     assert not check_standard(inv, "en", items, hn)["ok"], "invented meter percentage"
     stiff = json.loads(json.dumps(b)); stiff["short"]["scenes"][0]["say"] = "The architecture leverages multimodal inference throughput across 12 benchmarks, 34 tokens, 56 parameters and 78 embeddings in order to orchestrate a comprehensive paradigm shift across the entire framework ecosystem for all enterprise stakeholders worldwide."

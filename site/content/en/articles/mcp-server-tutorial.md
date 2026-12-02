@@ -15,103 +15,38 @@ sources: MCP architecture overview|https://modelcontextprotocol.io/docs/learn/ar
 related: mcp, agents, safety, n8n-tutorial-beginners
 level: Intermediate
 value: A runnable read-only Python MCP server with host config plus a threat checklist, written for a first tool that cannot do harm.
+format: mini-project
+opening: quote-from-docs
 verified: 2026-12-02
 ---
 
-Tomás has used AI assistants for months, but they always stop at the edge of the chat window. They cannot look at his task list or check a small file on his laptop. One weekend he decides to give an assistant exactly one new ability: reading a short list of tasks from a text file. Nothing that can delete, send or change anything. He starts the connection, asks "What is due this week?", and watches the assistant call his tool and answer with his own data. It is a small moment, and it explains MCP better than any diagram.
-
-This **MCP server tutorial for beginners** walks through the same idea: what you are building, how a first server is structured, how to connect it, and how to keep it safe. If you want the background first, read our introduction to [what MCP is](@guide:mcp).
+Paraphrasing the official documentation: MCP, the Model Context Protocol, is an open standard for connecting AI applications to external tools and data, and the official [architecture overview](https://modelcontextprotocol.io/docs/learn/architecture) splits it into hosts, clients and servers. This **MCP server tutorial for beginners** is a mini-project built on that idea. In 30 to 60 minutes you will build one read-only tool, connect it to an AI app and watch the assistant call it. If you want the background first, read our introduction to [what MCP is](@guide:mcp).
 
 ## What you are building
 
-MCP, the Model Context Protocol, is an open standard for connecting AI applications to tools and data. The official [architecture overview](https://modelcontextprotocol.io/docs/learn/architecture) describes three participants:
+A server can offer three primitives: **tools** (functions the model can call), **resources** (data to read) and **prompts** (reusable templates). You will build one tool, `list_tasks`, that reads a short text file of tasks. Nothing can delete, send or change anything. The three participants:
 
-- **Host**: the AI application, such as Claude Desktop, an IDE or a coding assistant.
-- **Client**: a component inside the host that keeps one connection to one server.
-- **Server**: the program that provides context. This is the part you build.
+```text
+ [ Host: Claude Desktop / IDE ]
+        |  contains
+ [ Client ] ---- one connection ---- [ Server: your tasks_server.py ]
+                                              |
+                                        tasks.txt (read-only)
+```
 
-A server can offer three kinds of primitives: **tools** (functions the model can call), **resources** (data to read) and **prompts** (reusable templates). For a first project, build one tool. The official quickstart does the same: it builds a small weather server with two tools and connects it to Claude Desktop.
+Prerequisites: Python 3.10 or newer, and the Python MCP SDK as described in the official [build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) guide. SDK names change between releases, so follow that guide for current commands. We adapted the code below from its Python quickstart but have not tested it on every SDK version.
 
-## Choose a tiny, safe first tool
+We use **stdio**, a local process started by the host. It has no network exposure and no login to design. The other transport, Streamable HTTP, is for remote servers and needs proper authentication (the docs recommend OAuth for tokens), so postpone it.
 
-The best first tool is boring. Good candidates:
+## Milestone 1: create the task file
 
-- read-only: list the lines of one file
-- count words in a piece of text you pass in
-- look up a value from a small local table
-- return the current date in a chosen format
+Make a folder and a file `tasks.txt` with three or four lines, for example "Send report - Tue" and "Book dentist - Thu".
 
-Poor first candidates are tools that send emails, write files, delete things or call paid APIs. Start with read-only, because a mistake then costs you nothing.
+Expected result: `cat tasks.txt` prints your lines. Note its absolute path.
 
-Write down, in one sentence each, what the tool does, what input it takes and what it returns. A clear description matters: the model chooses tools based on their name and description, so vague wording leads to wrong calls. Our [AI agents guide](@guide:agents) explains how assistants decide which action to take.
+## Milestone 2: write the server
 
-## Local or remote: pick stdio for learning
-
-The architecture page lists two transports:
-
-| Transport | Where it runs | Good for |
-| --- | --- | --- |
-| stdio | A local process on your machine, started by the host | Learning, personal tools |
-| Streamable HTTP | A remote server reached over the network | Shared services, with proper authentication |
-
-For a first server, use stdio. It has no network exposure and no login to design. The documentation recommends OAuth for obtaining tokens with remote HTTP servers, which is a good reason to postpone remote servers until you are comfortable.
-
-One practical detail from the MCP docs: a stdio server communicates over standard input and output, so your code should not print random text to standard output. Send logs to standard error instead, or the protocol messages can be corrupted. Check the current build guide for the exact advice in your language.
-
-## Step by step: build and connect
-
-The exact code depends on the language and SDK, and the SDKs evolve, so follow the official [build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) guide for current commands. The overall process is the same everywhere.
-
-1. **Pick a language and SDK.** The official guide offers several. Choose the one you already know.
-2. **Create a project folder** and install the SDK as the guide describes, preferably in an isolated environment.
-3. **Define one tool.** Give it a clear name, a plain-language description and an input schema that lists each argument and its type.
-4. **Write the function body.** Keep it small and handle bad input with a clear error message instead of crashing.
-5. **Run the server over stdio** using the instructions in the guide.
-6. **Test it with a developer tool first.** The MCP project lists an Inspector among its development tools, which lets you see the tool list and try a call without involving an AI model.
-7. **Register it in a host.** In the host's settings, add your server with the command that starts it. Follow that host's current documentation, because the settings location and format differ.
-8. **Restart the host and ask a question** that should trigger the tool.
-
-When the host calls your tool, you will usually see a prompt asking you to approve the call. That is the design: the MCP documentation describes tools as functions the model can call with user approval.
-
-## What happens when the assistant uses your tool
-
-Under the hood, the sequence from the architecture page is simple:
-
-1. The client asks the server what it offers (discovery and a tool list).
-2. The host gives the model the list of tool names, descriptions and input schemas.
-3. You ask a question. The model decides that a tool is relevant and produces a call with arguments.
-4. The host sends that call to your server and receives the result.
-5. The model uses the result in its answer.
-
-Seeing this once, with your own tool, makes bigger systems much easier to understand. It also explains why tool descriptions matter, why errors should be readable, and why a server should return only what is needed. If a tool returns too much text, it can also eat into the [context window](@guide:context).
-
-## Keep it safe from day one
-
-A server is code that acts for an AI, so apply the same caution you would to any program with access to your files or accounts. Our guides on [using AI safely](@guide:safety) and MCP security basics cover this in more depth. The essentials:
-
-- **Least privilege.** Give the server access to one folder or one dataset, not your whole disk.
-- **Read-only first.** Add write or delete abilities only when you truly need them, and make those require confirmation.
-- **Keep approvals on** until you trust the behaviour.
-- **Trust the source.** Run only servers you wrote or that come from sources you recognise, and read the code or documentation first.
-- **Beware of prompt injection.** Text in files, web pages or emails can contain instructions aimed at the model. Do not combine untrusted content, private data and the power to send information out.
-- **Protect secrets.** Keep keys in environment variables or the host's secure settings, never in prompts or shared files.
-- **Validate input.** Treat every argument as untrusted, as you would in any program.
-
-## Common first-time problems
-
-- **The tool never appears.** The host may not have restarted, the start command may be wrong, or the server crashed. Run it manually and read the error output.
-- **The model never calls the tool.** The description may be vague. Describe when to use it and give an example input.
-- **Strange protocol errors.** Check that nothing is printing to standard output in a stdio server.
-- **The result is unhelpful.** Return structured, short and clearly labelled text.
-- **Behaviour changes after an update.** MCP and its SDKs continue to evolve, so check the docs for the version you use.
-
-## Where to go next
-
-Once the first tool works, you can add a second tool, expose a file as a resource or write a prompt template. You can also see how coding assistants use servers: the [Claude Code overview](https://code.claude.com/docs/en/overview) lists MCP among the ways to extend it, and our [Claude Code guide](@guide:claude-code) covers the basics. If you prefer a no-code route to connect apps, the [n8n tutorial for beginners](@guide:n8n-tutorial-beginners) shows a different approach. For a wider view of free tools to practise with, see the [best free AI tools](@guide:best-free-ai-tools).
-
-## Go deeper: a runnable read-only server and a threat checklist
-
-Here is the "task list" tool from Tomás's story. It is adapted from the official Python quickstart (Python 3.10+ and a recent Python MCP SDK, per the [build guide](https://modelcontextprotocol.io/docs/develop/build-server)). SDK names change between releases, so compare the imports with the current guide; we adapted it but have not tested it on every SDK version.
+Save this as `tasks_server.py`, replacing the placeholder path:
 
 ```python
 # tasks_server.py - one read-only tool. Replace the placeholder path.
@@ -141,7 +76,21 @@ if __name__ == "__main__":
     mcp.run(transport="stdio")
 ```
 
-Register it in a host such as Claude Desktop, whose config uses a `mcpServers` entry with a command and arguments (paths are placeholders):
+Why it is built this way: the path is fixed in code, so the model cannot steer it to another file. The argument is bounded, errors are readable, and the docstring says when to use the tool. The model picks tools by name and description, so vague wording leads to wrong calls. A stdio server talks over standard input and output, so never `print()`; log to standard error or protocol messages can be corrupted.
+
+Expected result: running the file from a terminal waits silently for input, with no error. Stop it with Ctrl+C.
+
+## Milestones 3 and 4: test, then connect
+
+### Milestone 3: test without an AI model
+
+The MCP project lists an Inspector among its development tools, which shows the tool list and lets you try a call with no model involved. Follow the build guide for the current command.
+
+Expected result: you see one tool, `list_tasks`, with its description and `max_lines` argument, and a call returns your task lines.
+
+### Milestone 4: register it in a host
+
+In a host such as Claude Desktop the config uses a `mcpServers` entry with a command and arguments (paths are placeholders; the file location differs per host, so check its docs):
 
 ```json
 {
@@ -154,27 +103,46 @@ Register it in a host such as Claude Desktop, whose config uses a `mcpServers` e
 }
 ```
 
-### Why this design is safe-ish
+Restart the host fully.
 
-The path is fixed in code, not supplied by the model, so it cannot be steered to another file. The argument is bounded, errors are readable, and the description says when to use the tool. Never accept a file path from the model without confining it to one folder.
+Expected result: the host shows a new tool or connector named "tasks".
 
-### Decision framework: custom server or something else?
+## Milestone 5: ask a question that needs the tool
+
+Ask: "What is due this week?" The host should show an approval prompt for `list_tasks`. That is the design: tools are functions the model can call with user approval. Approve it.
+
+Expected result: the answer contains your own task lines. What happened underneath: the client discovered the tool list, the host gave the model the names, descriptions and schemas, the model produced a call, the host sent it to your server and the model used the result. Tool output also consumes the [context window](@guide:context), so return only what is needed.
+
+## It did not work: ranked causes
+
+| Symptom | Most likely cause | Check |
+| --- | --- | --- |
+| Tool never appears | Host not fully restarted, wrong start command, or the server crashed | Run the command manually and read the error output |
+| Tool appears but is never called | Vague description | Say when to use it, add an example input |
+| Strange protocol errors | Something prints to standard output | Search for `print(`; log to stderr |
+| Unhelpful result | Output too long or unlabelled | Return short, clearly labelled text |
+| Broke after an update | MCP and SDKs evolve | Re-read the docs for your version |
+
+## Go deeper: safety and when to go further
+
+A server is code that acts for an AI, so apply the caution you would to any program with access to your files. Our guides on [using AI safely](@guide:safety) and [AI agents](@guide:agents) go further. Essentials: least privilege (one folder, not your disk), read-only first, approvals on until you trust it, run only servers from sources you recognise after reading their code, and keep secrets in environment variables.
+
+Before you add a second tool, run this threat check:
+
+1. Does any tool both read untrusted text and write or send anything? Separate them. Text in files or emails can carry instructions aimed at the model (prompt injection).
+2. Is every argument validated and bounded?
+3. Could the output contain instructions? Treat tool output as data.
+4. Do approvals stay on for anything that changes state?
 
 | Need | Better choice |
 | --- | --- |
-| One local file or script for yourself | A small stdio server like this |
-| Standard app integration | An existing server from a source you trust, after reading its code |
-| Scheduled, rule-based chores | A fixed workflow instead of an agent |
+| One local file or script for yourself | A small stdio server like this one |
+| Standard app integration | An existing server you trust, after reading its code |
+| Scheduled, rule-based chores | A fixed workflow, such as in our [n8n tutorial](@guide:n8n-tutorial-beginners) |
 
-### Threat checklist before you add a second tool
+Next steps: add a second tool, expose a file as a resource or write a prompt template. The [Claude Code overview](https://code.claude.com/docs/en/overview) lists MCP among the ways to extend it, and the [MCP documentation home](https://modelcontextprotocol.io) links the rest. For free tools to practise with, see the [best free AI tools](@guide:best-free-ai-tools).
 
-1. Does any tool both read untrusted text and write or send anything? Separate them.
-2. Is every argument validated and bounded?
-3. Could the output contain instructions? Treat tool output as data.
-4. Are secrets in environment variables, not code?
-5. Do approvals stay on for anything that changes state?
-
-**When this advice does NOT apply.** If you only want to use ready-made servers, you do not need to write one. And a stdio server on your laptop is a learning setup; a shared remote server needs authentication, logging and review beyond this checklist.
+**When this advice does NOT apply.** If you only want ready-made servers, you do not need to write one. And a stdio server on your laptop is a learning setup; a shared remote server needs authentication, logging and review well beyond this checklist.
 
 Before you give any assistant a new power, read the [AI agents checklist](@res:agents), which helps you decide what an agent may do, what needs approval and what should stay off limits.
 

@@ -1,6 +1,6 @@
 ---
 id: ai-for-research-papers
-title: AI đọc và tóm tắt bài báo khoa học theo từng lớp
+title: AI đọc bài báo khoa học: lỗi thường gặp và cách sửa
 description: Cách dùng AI đọc và tóm tắt bài báo khoa học theo từng lớp, hiểu nhanh phương pháp và kết quả, đồng thời kiểm tra trích dẫn để không bị AI bịa.
 date: 2026-12-12
 publish_at: 2026-12-12T01:00
@@ -16,140 +16,151 @@ related: hallucination, rag, notebooklm-guide, ai-tools-for-students
 value: A verbatim-quote extraction prompt plus a runnable Crossref DOI/title check (curl) that catches fabricated or mismatched citations, with a decision table for paste vs upload vs RAG tool.
 level: Trung cấp
 verified: 2026-12-02
+format: troubleshooting
+opening: command-or-code
 ---
 
-Hạnh đang làm luận văn thạc sĩ và vừa tải về một bài báo tiếng Anh dài hai mươi trang, đầy ký hiệu và thuật ngữ. Buổi tối, cô nhờ một chatbot tóm tắt rồi nhờ thêm "cho tôi ba bài liên quan kèm trích dẫn". Chatbot trả lời rất trôi chảy. Sáng hôm sau, khi tìm từng bài trong thư viện, cô phát hiện hai trong ba bài không hề tồn tại.
-
-Câu chuyện này tóm gọn cả cơ hội lẫn cái bẫy của việc **dùng AI đọc và tóm tắt bài báo khoa học**. AI giúp bạn vượt qua bức tường thuật ngữ nhanh hơn nhiều, nhưng nó cũng có thể tạo ra tên tác giả, năm xuất bản và kết quả nghe rất thật. Cách an toàn là đọc theo từng lớp, để AI làm người hướng dẫn chứ không phải nguồn sự thật, và luôn kiểm tra lại với bản gốc.
-
-## Vì sao nên đọc bài báo theo từng lớp
-
-Không ai đọc bài báo từ chữ đầu đến chữ cuối ngay lần đầu. Nhà nghiên cứu thường lướt phần tóm tắt, nhìn kết luận, xem hình và bảng, rồi mới chui vào phương pháp. AI hợp với cách đọc này vì mỗi lớp là một câu hỏi nhỏ, dễ kiểm tra.
-
-Chia lớp còn giúp tránh một lỗi thường gặp: yêu cầu "tóm tắt cả bài" khi bạn chưa biết bài nói gì, rồi tin luôn bản tóm tắt. Một bản tóm tắt chung chung dễ bỏ sót giới hạn của nghiên cứu, ví dụ mẫu nhỏ hay chỉ thử trong điều kiện hẹp, và đó thường là phần quan trọng nhất.
-
-## Lớp 1: Bản đồ tổng quan
-
-Dán phần tóm tắt (abstract) và phần giới thiệu của bài báo, hoặc tải bài lên công cụ cho phép tải tài liệu, rồi hỏi:
-
-1. Bài này trả lời câu hỏi nghiên cứu nào, nói bằng ba câu đơn giản?
-2. Các thuật ngữ chuyên ngành chính là gì? Giải thích cho người mới, mỗi thuật ngữ một dòng.
-3. Điều tác giả cho là đóng góp mới là gì, và họ so sánh với cái gì?
-
-Mục tiêu của lớp này là có một bản đồ trong đầu, chưa phải để trích dẫn. Hãy ghi lại bằng lời của bạn.
-
-## Lớp 2: Phương pháp và dữ liệu
-
-Đây là lớp đòi hỏi bạn cẩn thận nhất. Hãy yêu cầu AI chỉ trả lời từ văn bản bạn cung cấp và chỉ ra đoạn nào làm căn cứ:
-
-- "Nghiên cứu dùng dữ liệu gì, thu thập thế nào, cỡ mẫu bao nhiêu? Trích nguyên câu trong bài làm căn cứ."
-- "Những hạn chế mà chính tác giả thừa nhận là gì?"
-- "Có điều kiện nào khiến kết quả có thể không áp dụng được ngoài bối cảnh này?"
-
-Nếu AI không tìm thấy câu trả lời trong văn bản, hãy yêu cầu nó nói "không có trong bài" thay vì đoán. [Tài liệu của Anthropic về giảm ảo giác](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) cũng khuyên cho phép mô hình nói rằng nó không biết. Bạn có thể đọc thêm cách đặt câu hỏi trong bài [viết prompt tốt hơn](@guide:prompts).
-
-## Lớp 3: Kết quả, con số và hình
-
-Với bảng số liệu và hình, đừng tin phần diễn giải của AI một cách mù quáng. Hãy tự mở bảng ra, rồi nhờ AI giải thích ý nghĩa của từng cột hay chỉ số. Một số cách hỏi hữu ích:
-
-- "Chỉ số này đo cái gì? Giá trị cao hơn là tốt hơn hay xấu hơn?"
-- "Kết quả có ý nghĩa thống kê không, và tác giả kiểm định bằng cách nào? Nêu đúng như trong bài."
-- "Tóm tắt kết quả chính, chỉ dùng những con số xuất hiện trong bài."
-
-Sau đó đối chiếu từng con số AI đưa ra với bản gốc. Một con số đúng nhưng đặt sai ngữ cảnh vẫn có thể khiến bạn hiểu lầm kết luận.
-
-## Lớp 4: Kiểm tra trích dẫn, bước không được bỏ
-
-Đây là chặng quyết định. Mô hình ngôn ngữ tạo văn bản dựa trên xác suất, nên khi bị hỏi về tài liệu tham khảo mà không có căn cứ, nó có thể tạo ra thứ trông như một trích dẫn thật. Bạn có thể tìm hiểu hiện tượng này trong bài [ảo giác của AI là gì](@guide:hallucination).
-
-Quy trình kiểm tra đơn giản:
-
-1. Với mỗi bài AI nhắc đến, tìm tiêu đề chính xác trong công cụ tìm kiếm học thuật hoặc thư viện của trường.
-2. Kiểm tra mã định danh DOI. [Crossref](https://www.crossref.org/) là hạ tầng mở lưu siêu dữ liệu học thuật mà nhiều công cụ dùng, nên bạn có thể tra DOI để xem bài có thật không.
-3. Với các bài đăng trên arXiv, nhớ rằng [arXiv](https://arxiv.org/) ghi rõ tài liệu ở đó không được arXiv thẩm định bởi chuyên gia (peer review). Bài tiền công bố có thể thay đổi hoặc chưa được kiểm chứng.
-4. Mở bản gốc và đọc trực tiếp đoạn bạn định trích dẫn, không trích dẫn qua bản tóm tắt của AI.
-5. Nếu không tìm thấy bài ở đâu, loại nó ra.
-
-Hãy tải thêm [danh sách kiểm tra thông tin AI](@res:hallucination) để có sẵn các bước này khi cần.
-
-## Công cụ nào làm việc này tốt
-
-Có hai nhóm công cụ. Nhóm thứ nhất là chatbot tổng quát cho phép tải tệp PDF hoặc dán văn bản. Nhóm thứ hai là công cụ đặt câu trả lời trên tài liệu bạn tải lên và dẫn lại đoạn nguồn, như các sản phẩm theo kiểu NotebookLM. Cách hoạt động dựa trên tài liệu của bạn gần với kỹ thuật RAG, nơi hệ thống tìm đoạn liên quan rồi đưa vào ngữ cảnh. [Tài liệu của OpenAI về embeddings](https://developers.openai.com/api/docs/guides/embeddings) mô tả ý tưởng này: biến văn bản thành vector, tìm đoạn gần nhất với câu hỏi và đưa vào prompt. Bạn có thể xem thêm [RAG cho người mới](@guide:rag) và [hướng dẫn NotebookLM](@guide:notebooklm-guide).
-
-Tính năng, giới hạn dung lượng tệp và chính sách dữ liệu của từng công cụ thay đổi theo thời gian, vì vậy hãy xem trang chính thức. Nếu bạn là sinh viên, bài [công cụ AI cho sinh viên](@guide:ai-tools-for-students) liệt kê những lựa chọn đáng thử. Đừng quên kiểm tra xem bài báo chưa công bố hay dữ liệu nhạy cảm có được phép tải lên không.
-
-## Đi sâu hơn: kiểm chứng bằng máy thay vì bằng cảm giác
-
-**Prompt trích dẫn nguyên văn (dán được ngay):**
-
-```text
-Dưới đây là toàn văn một bài báo. Chỉ dùng nội dung trong đó.
-Nhiệm vụ: [điền câu hỏi, ví dụ "cỡ mẫu và cách chọn mẫu"].
-Quy tắc: mỗi ý trả lời phải kèm một câu trích NGUYÊN VĂN đặt trong dấu ngoặc kép.
-Nếu bài không nói, trả lời đúng cụm "không có trong bài". Không suy đoán.
-[DÁN TOÀN VĂN Ở ĐÂY]
+```bash
+DOI="10.1038/s41598-023-41032-5"   # thay bằng DOI chatbot đưa cho bạn
+curl -s "https://api.crossref.org/works/$DOI" | python3 -c "
+import sys, json; m = json.load(sys.stdin)['message']
+print(m['title'][0], '|', m['container-title'][0], '|', m['issued']['date-parts'][0][0])"
 ```
 
-Sau đó dùng chức năng tìm (Ctrl+F) trong PDF để kiểm tra từng câu trích có thật sự xuất hiện không. Câu nào không tìm thấy là câu AI diễn đạt lại hoặc bịa.
+Chạy với DOI trên (chúng tôi đã thử ngày 2026-12-02), lệnh in ra "Fabrication and errors in the bibliographic citations generated by ChatGPT | Scientific Reports | 2023". Nếu tài liệu tham khảo chatbot đưa cho bạn không trả về kết quả kiểu đó, bạn vừa gặp triệu chứng đầu tiên của bài này.
 
-**Kiểm tra DOI bằng dòng lệnh.** API công khai của Crossref trả về siêu dữ liệu của một DOI (đã chạy thử với một bài thật, 2026-12-02):
+**Dùng AI đọc bài báo khoa học** hiệu quả khi nó là người dẫn đường, và tệ khi bị coi là nguồn. Bài này sắp xếp theo triệu chứng: bạn thấy gì, các nguyên nhân có thể xếp từ phổ biến đến hiếm, cách xác nhận đó là nguyên nhân nào, và cách sửa. Hãy lướt các tiêu đề, nhảy đến mục khớp với vấn đề của bạn, rồi đọc các phần cuối để có thói quen ngăn phần lớn lỗi. Bài hợp với sinh viên, người làm phân tích và bất kỳ ai đọc tài liệu khoa học, dùng với chatbot đủ mạnh nào, tốt nhất là loại làm việc được trên tài liệu bạn cung cấp.
+
+Vì sao các lỗi này xảy ra được giải thích trong bài [ảo giác của AI](@guide:hallucination): mô hình ngôn ngữ tạo văn bản trông có vẻ đúng, và một tài liệu tham khảo có khuôn mẫu rất dễ đoán gồm tác giả, tiêu đề, tạp chí và năm.
+
+## Triệu chứng 1: tài liệu tham khảo mà bạn không tìm ra
+
+*Chatbot đưa bạn một trích dẫn gọn gàng. Bạn tìm và không thấy gì.*
+
+**Nguyên nhân, từ phổ biến đến hiếm:**
+(1) Mục đó bị bịa: tiêu đề nghe hợp lý, tên tác giả có vẻ thật, tạp chí có thật; (2) Mục đó bị ghép sai: tác giả và tạp chí thật nhưng gắn với bài, năm hoặc số trang khác; (3) Bài có thật nhưng chi tiết hơi sai, như gõ nhầm DOI hay tiêu đề; (4) Bài có thật nhưng không có DOI, hoặc DOI thuộc cơ quan đăng ký khác ngoài Crossref.
+
+**Cách xác nhận:** tìm đúng tiêu đề trong ngoặc kép ở công cụ tìm kiếm học thuật hoặc thư viện. Tra DOI bằng lệnh đầu bài hoặc ở [Crossref](https://www.crossref.org/). Sau đó so tác giả, năm, tạp chí và số trang. API trả 404 nghĩa là Crossref không có DOI đó, có thể do gõ nhầm, DOI bịa hoặc thuộc cơ quan khác, nên hãy tìm tiếp theo tiêu đề. Không có DOI là lý do để tìm thêm, chưa phải bằng chứng của việc bịa.
+
+**Cách sửa:** nếu tìm hai ba lần mà không ra, hãy coi mục đó không đáng tin và xóa. Đừng bao giờ trích dẫn thứ bạn chưa mở ra: hãy trích bản gốc, không trích lời mô tả của AI. Nghiên cứu của Walters và Wilder trên [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) xem xét các trích dẫn thư mục do ChatGPT tạo ra và tìm thấy sự bịa đặt và sai sót; hãy đọc bài để biết tỉ lệ chính xác và mô hình được thử. Công cụ sẽ cải thiện nhưng thói quen thì nên giữ. [Danh sách kiểm tra thông tin AI](@res:hallucination) biến việc này thành một quy trình in ra được.
+
+## Triệu chứng 2: bản tóm tắt nghe đúng nhưng mỏng hoặc lệch
+
+*Phần tổng quan đọc trôi chảy, nhưng thiếu hạn chế của nghiên cứu hoặc bạn không biết ý nào đến từ đâu.*
+
+**Nguyên nhân:**
+(1) Bạn nhờ "tóm tắt" cả bài dài, nên mô hình làm mờ hoặc bỏ chi tiết; (2) Chỉ có abstract được dùng, nên bản tóm tắt lặp lại abstract; (3) Không có chỉ dẫn nêu chỗ thiếu, nên thông tin không có được lấp bằng câu văn trơn tru.
+
+**Cách xác nhận:** chọn ba ý trong bản tóm tắt và thử tìm chúng trong PDF. Nếu không tìm nhanh được thì bản tóm tắt chưa bám vào văn bản.
+
+**Cách sửa: đọc theo ba lớp, mỗi lớp có bước kiểm tra sẵn.**
+
+*Lớp 1, bản đồ.* Dán abstract và các tiêu đề mục, hỏi: "Nói bằng lời giản dị, bài này đặt câu hỏi gì, tác giả đã làm gì và họ nói họ tìm thấy gì? Chỉ dùng văn bản tôi dán." Rồi tự mở bài kiểm tra lại abstract. Năm phút ở đây cho bạn biết bài có đáng đọc không. Với người mới, hãy nhờ giải thích mỗi thuật ngữ chính trong một dòng.
+
+*Lớp 2, cấu trúc.* Tải lên hoặc dán toàn văn (hoặc từng mục nếu bài dài) và dùng prompt trích xuất ở phần "Đi sâu hơn" bên dưới. Prompt đó đòi số trang hoặc tên mục, và cho phép câu trả lời "không có trong bài" khi bài im lặng.
+
+*Lớp 3, lập luận.* Hỏi những câu buộc bạn suy nghĩ: "Cần giả định nào đúng thì kết luận này mới đứng vững?", "Một phản biện khó tính sẽ hỏi gì về mẫu hoặc phương pháp?", "Ý nào được đo trực tiếp và ý nào là diễn giải?" Coi câu trả lời là câu hỏi để mang về đối chiếu với bài, không phải phán quyết. Chỉ dẫn rõ ở mọi lớp rất quan trọng, xem [hướng dẫn viết prompt](@guide:prompts) và [bài kỹ thuật viết prompt](@guide:prompt-engineering-guide).
+
+## Triệu chứng 3: con số không khớp với PDF
+
+*Mô hình nêu cỡ mẫu, một tỉ lệ phần trăm hay giá trị p, còn bài ghi con số khác.*
+
+**Nguyên nhân:**
+(1) Bảng hoặc công thức trong PDF bị đọc sai khi trích xuất văn bản, nhất là lệch cột; (2) Mô hình lẫn con số ở abstract với con số ở phần kết quả, hoặc của một thí nghiệm khác trong cùng bài; (3) Mô hình làm tròn hoặc "dọn" giá trị.
+
+**Cách xác nhận:** mở PDF đúng trang và so bằng mắt. Yêu cầu mô hình đưa câu trích nguyên văn trong dấu ngoặc kép kèm vị trí.
+
+**Cách sửa:** kiểm mọi con số bạn định dùng. Nói chung, công cụ làm việc trên tài liệu của bạn tìm các đoạn liên quan trước rồi mới trả lời, nên một câu hỏi mơ hồ có thể kéo nhầm đoạn. Hãy hỏi hẹp ("Cỡ mẫu trong thí nghiệm chính là bao nhiêu, ở trang nào?") và tự mở bảng, hình để kiểm, vì bảng và công thức là nơi văn bản PDF hỏng nhiều nhất. Nhờ AI giải thích ý nghĩa từng cột hay chỉ số thì được, nhưng đối chiếu từng con số với bản gốc, vì một con số đúng nhưng đặt sai ngữ cảnh vẫn khiến bạn hiểu lầm kết luận.
+
+## Triệu chứng 4: câu trả lời không phải về bài của bạn
+
+*Nó mô tả một nghiên cứu nghe hợp lý nhưng không phải bài bạn tải lên, hoặc nêu những điều không có trong văn bản.*
+
+**Nguyên nhân:**
+(1) Bài thực ra không nằm trong prompt, hoặc chỉ một phần; (2) Câu hỏi quá chung nên mô hình trả lời từ trí nhớ huấn luyện; (3) Bạn nhờ nó nhớ các bài "từ trí nhớ" hoặc tìm công trình liên quan.
+
+**Cách xác nhận:** yêu cầu câu trích nguyên văn kèm trang hoặc mục. Không đưa được nghĩa là nó không đọc văn bản của bạn.
+
+**Cách sửa:** mang nguồn đến cho AI, đừng để AI mang nguồn đến cho bạn. Tìm bài qua cơ sở dữ liệu thư viện, công cụ tìm kiếm học thuật hay phần mềm quản lý tài liệu, tự tải về rồi đưa cho công cụ. Đó là ý tưởng của [RAG](@guide:rag): mô hình trả lời từ văn bản được truy xuất thay vì từ trí nhớ mờ. [Tài liệu của OpenAI về embeddings](https://developers.openai.com/api/docs/guides/embeddings) mô tả ý tưởng này: biến văn bản thành vector, tìm đoạn gần nhất với câu hỏi và đưa vào prompt. Công cụ bám nguồn làm việc này dễ hơn; chẳng hạn NotebookLM của Google [trả lời từ các nguồn bạn tải lên và hiển thị trích dẫn](https://support.google.com/notebooklm/answer/16179559) (tên sản phẩm và tên trang trợ giúp có thể đổi), quy trình có trong [hướng dẫn NotebookLM](@guide:notebooklm-guide). Truy xuất không phải phép màu: nó vẫn có thể bỏ sót đoạn, và bản tóm tắt vẫn có thể làm mờ sắc thái.
+
+## Triệu chứng 5: bài có thật nhưng không nói điều đó
+
+*Trích dẫn tra ra được, nhưng ý bạn gắn vào nó không có trong bài.*
+
+**Nguyên nhân:**
+(1) Bài bị trích cho một ý nó không nêu, thường vì chỉ đọc ở mức abstract; (2) Đó là bản tiền công bố nhưng được trích như đã qua thẩm định. [arXiv](https://arxiv.org/) ghi rõ tài liệu ở đó không được arXiv thẩm định bởi chuyên gia; (3) Bài đã được đính chính hoặc rút lại.
+
+**Cách xác nhận:** mở bài, tìm câu ủng hộ ý của bạn. Xem trang nhà xuất bản có thông báo đính chính, rút bài và tình trạng thẩm định không.
+
+**Cách sửa:** viết ghi chú bằng lời của bạn từ chính bài, gắn câu trích và số trang vào từng ý. Nếu bằng chứng không có, hãy đổi ý chứ đừng đổi trích dẫn. Cách kiểm đầu ra này cũng dùng trong [AI ghi chú cuộc họp](@guide:ai-meeting-notes) và [công cụ AI cho sinh viên](@guide:ai-tools-for-students).
+
+## Đi sâu hơn: prompt trích xuất, chọn công cụ và liêm chính
+
+**Prompt trích xuất có cấu trúc cho lớp 2:**
+
+```text
+Chỉ từ văn bản bài báo được dán, điền bảng sau. Ghi "không có trong bài" nếu văn bản không nói.
+Câu hỏi | Thiết kế | Mẫu (cỡ, ai) | Kết quả chính kèm số liệu nguyên văn | Hạn chế do tác giả nêu
+Với mỗi ô, thêm mục hoặc trang và một câu trích NGUYÊN VĂN trong dấu ngoặc kép.
+```
+
+Sau đó dùng Ctrl+F trong PDF kiểm từng câu trích có thật sự xuất hiện không. Câu nào không tìm ra là câu AI diễn đạt lại hoặc bịa.
+
+**Tìm bài khi chỉ có tiêu đề.** Khi chưa có DOI, tra gần đúng bằng API công khai của Crossref (đã thử ngày 2026-12-02 với một bài thật):
 
 ```bash
-# Thay [DOI] bằng DOI cần kiểm tra, ví dụ 10.1038/nature14539
-curl -s "https://api.crossref.org/works/[DOI]" | python3 -c "import sys,json; m=json.load(sys.stdin)['message']; print(m['title'], m['issued'])"
-# DOI không tồn tại thì Crossref trả lỗi 404
-# Chỉ có tiêu đề? Tìm gần đúng:
 curl -s "https://api.crossref.org/works?query.bibliographic=[TIÊU+ĐỀ+VÀ+TÁC+GIẢ]&rows=3&select=DOI,title"
 ```
 
-Hai điểm cần nhớ: DOI có thật chưa chắc đúng bài (AI hay ghép DOI thật với tiêu đề khác, nên phải so tiêu đề, tác giả, năm), và Crossref không chứa mọi bài; DOI của arXiv thuộc một cơ quan khác nên có thể không tra được ở đây. Khi đó hãy tìm trực tiếp trên arXiv.
+Hai điều cần nhớ: DOI có thật chưa chắc đúng bài (AI hay ghép DOI thật với tiêu đề khác, nên phải so tiêu đề, tác giả, năm), và Crossref không chứa mọi bài; DOI của arXiv thuộc cơ quan khác nên có thể không tra được ở đây, khi đó hãy tìm trực tiếp trên arXiv. Xem thêm [tài liệu REST API của Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/).
 
-**Chọn cách đưa bài vào AI:**
+**Chọn việc nào cho công cụ nào**
 
-| Tình huống | Cách hợp lý |
-| --- | --- |
-| Bài ngắn, PDF có chữ chọn được | Dán toàn văn vào chatbot |
-| Nhiều bài, cần hỏi chéo | Công cụ dựa trên tài liệu bạn tải lên, có dẫn nguồn |
-| PDF là ảnh quét, nhiều công thức hoặc bảng phức tạp | Tự mở bảng, đừng tin phần AI đọc ra; thử văn bản trích xuất trước |
-| Bài chưa công bố hoặc đang phản biện | Hỏi quy định trước, thường không nên tải lên |
+| Việc | Lựa chọn an toàn hơn | Lý do |
+| --- | --- | --- |
+| Rút ý từ bài bạn đang có | Công cụ bám nguồn hoặc văn bản dán trực tiếp | Bằng chứng nằm ngay trước mô hình |
+| Bài ngắn, PDF chọn được chữ | Dán toàn văn vào chatbot | Đơn giản, dễ kiểm |
+| PDF ảnh quét, nhiều công thức hoặc bảng phức tạp | Tự mở bảng, đừng tin phần AI đọc ra | Văn bản trích xuất dễ hỏng |
+| Tìm bài liên quan | Công cụ tìm kiếm học thuật hoặc thư viện | Chatbot có thể bịa tiêu đề |
+| Kiểm một tài liệu tham khảo | Crossref hoặc trang nhà xuất bản | Độc lập với chatbot |
+| Đánh giá chất lượng nghiên cứu | Bạn, với danh sách kiểm tra phương pháp | Cần phán đoán chuyên môn |
 
-**Lỗi hay gặp:** chỉ đọc bản tóm tắt của AI rồi trích dẫn; bảng bị trích xuất lệch cột nên con số gán sai nhóm; nhầm kết luận của phần giới thiệu (nói về nghiên cứu trước) với kết quả của chính bài; hỏi "bài này đáng tin không" rồi coi câu trả lời là phán quyết.
+Việc cho mô hình một vai, một định dạng và luật như "ghi 'không có trong bài' nếu bài không nói" là thực hành chuẩn; xem thêm [tài liệu của Anthropic về giảm ảo giác](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations).
 
-**Khi lời khuyên này không phù hợp:** với bài rất ngắn hoặc bạn chỉ cần biết bài nói về chủ đề gì, đọc thẳng abstract nhanh hơn. Với đánh giá y khoa hay quyết định lâm sàng, bản tóm tắt AI không thay được việc đọc bài gốc và hướng dẫn chuyên môn.
+**Liêm chính và quyền riêng tư.** Trường đại học và tạp chí có quy định về dùng AI và chúng khác nhau. Hãy đọc quy định của nơi bạn, khai báo việc có AI hỗ trợ khi bị yêu cầu, và đừng trình bày văn bản do AI tạo như phân tích của chính bạn. Nếu bài đang phản biện kín, nằm dưới thỏa thuận bảo mật hoặc chứa dữ liệu cá nhân, hãy kiểm tra xem có được phép tải lên công cụ bên thứ ba không. Nghi ngờ thì hỏi.
 
-## Ghi chú của chính bạn mới là sản phẩm cuối
+**Khi lời khuyên này không phù hợp.** Với bài rất ngắn hoặc quen thuộc, hoặc khi bạn chỉ cần biết bài nói về chủ đề gì, cả quy trình là thừa: đọc thẳng abstract nhanh hơn. Tổng quan hệ thống, nghiên cứu y khoa lâm sàng hay pháp lý có phương pháp và quy tắc báo cáo chính thức mà bản tóm tắt AI không thay được, và quyết định lâm sàng phải dựa vào bài gốc cùng hướng dẫn chuyên môn.
 
-Sau khi qua bốn lớp, hãy tự viết một đoạn ghi chú bằng lời của mình gồm: câu hỏi nghiên cứu, phương pháp, kết quả chính, hạn chế, và vì sao bài liên quan đến việc của bạn. Có thể nhờ AI phản biện đoạn ghi chú ("điểm nào trong ghi chú của tôi có thể sai so với bài?") thay vì nhờ nó viết hộ. Cách này giúp bạn thật sự hiểu và tránh việc vô tình sao chép câu chữ của AI vào bài viết học thuật. Hãy tuân thủ quy định về liêm chính học thuật và việc sử dụng AI của trường hoặc tạp chí bạn nộp.
+## Biến thành thói quen
 
-Khi bạn muốn có khung kiểm tra gọn gàng để dán cạnh màn hình, hãy tải [danh sách kiểm tra chống bịa thông tin](@res:hallucination) miễn phí rồi áp dụng từ bài báo kế tiếp. Mẫu câu hỏi trong bài [hướng dẫn viết prompt](@guide:prompt-engineering-guide) cũng dùng được cho từng lớp ở trên.
+Bạn không cần công cụ mới mỗi tháng, bạn cần một quy trình ngăn năm triệu chứng trên. Dùng mẫu ghi chú với các trường: câu hỏi, phương pháp, kết quả, hạn chế, câu trích, số trang và "đã kiểm: có hoặc không", điền từ lớp 1 đến lớp 3. Tự đọc abstract và kết luận trước khi nhờ AI, kiểm ba câu trích và con số quan trọng nhất trong PDF, và kiểm mọi tài liệu tham khảo trước khi đưa vào bản nháp. Cuối cùng, ghi chú bằng lời của chính bạn mới là sản phẩm; có thể nhờ AI phản biện ("điểm nào trong ghi chú của tôi có thể sai so với bài?") thay vì viết hộ. Hãy tải [danh sách kiểm tra chống bịa thông tin](@res:hallucination) miễn phí để đặt cạnh ghi chú. Nếu còn chọn công cụ, xem [các công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
 
 ## Tóm tắt nhanh
 
-- Đọc theo lớp: tổng quan, phương pháp, kết quả, rồi kiểm tra trích dẫn.
-- Yêu cầu AI chỉ trả lời từ văn bản bạn đưa và nêu đoạn làm căn cứ.
-- Không bao giờ dùng trích dẫn do AI tự nghĩ ra mà chưa tìm thấy bản gốc.
-- Dùng tiêu đề, tác giả và DOI để kiểm chứng bài tồn tại thật.
-- Bài đăng arXiv chưa được thẩm định; hãy cẩn trọng khi dựa vào kết luận.
-- Ghi chú bằng lời của bạn là sản phẩm cuối, AI chỉ là người hỗ trợ.
+- Dùng AI để đọc, sắp xếp và đặt câu hỏi cho bài báo, không dùng làm nguồn tài liệu tham khảo.
+- Đọc theo ba lớp: bản đồ, cấu trúc kèm câu trích và vị trí, rồi lập luận.
+- Luôn mở PDF để kiểm câu trích, con số và mọi trích dẫn bạn định dùng.
+- Mang nguồn của bạn đến công cụ; công cụ bám nguồn giúp kiểm dễ hơn nhưng không xóa hết lỗi.
+- Tuân theo quy định AI của nơi bạn học hoặc công bố, và cẩn thận với tài liệu mật hay chưa công bố.
 
 ## Câu hỏi thường gặp
 
 ### AI có thể tóm tắt bài báo khoa học chính xác không?
 
-Khi bạn đưa toàn văn bài và yêu cầu chỉ dùng nội dung trong đó, bản tóm tắt thường khá hữu ích. Tuy vậy vẫn có thể sót hoặc diễn giải sai, nên hãy đối chiếu các con số và kết luận quan trọng với bản gốc.
+Nó cho được bản tổng quan hữu ích, nhất là khi bạn đưa toàn văn, nhưng có thể làm mờ chi tiết hoặc bỏ sót hạn chế. Hãy yêu cầu câu trích kèm mục hoặc trang, rồi kiểm các câu quan trọng trong PDF gốc.
 
-### Làm sao biết AI có bịa trích dẫn không?
+### Vì sao ChatGPT hay bịa trích dẫn?
 
-Tìm chính xác tiêu đề bài trong thư viện hoặc công cụ tìm kiếm học thuật, và tra DOI nếu có. Nếu không tìm thấy bài nào khớp ở nguồn đáng tin, hãy coi trích dẫn đó là không có thật.
+Mô hình ngôn ngữ tạo văn bản trông có vẻ đúng, và tài liệu tham khảo có khuôn mẫu dễ đoán gồm tác giả, tiêu đề, tạp chí, năm. Khi không có nguồn thật trước mặt, nó có thể tạo một mục khớp khuôn nhưng không tồn tại. Vì vậy mọi tài liệu tham khảo đều phải được kiểm tra.
 
-### Có nên tải bài báo chưa công bố lên chatbot không?
+### AI nào tốt nhất để đọc bài báo khoa học?
 
-Cần thận trọng. Hãy kiểm tra chính sách dữ liệu của công cụ và quy định của nhóm nghiên cứu hoặc tạp chí. Với tài liệu bảo mật hoặc đang phản biện kín, thường không nên tải lên dịch vụ công khai.
+Công cụ làm việc trên tài liệu bạn tải lên và chỉ ra mỗi câu trả lời đến từ đâu, như NotebookLM, giúp kiểm tra dễ hơn. Chatbot tổng quát cũng dùng được nếu bạn dán văn bản. Tính năng và giới hạn đổi nhanh, hãy thử với một bài ngắn và so với bản tự đọc của bạn.
 
-### Bài đăng trên arXiv có đáng tin không?
+### Có thể dùng AI cho tổng quan tài liệu không?
 
-arXiv là kho lưu trữ mở rất hữu ích, nhưng theo trang chủ của họ, tài liệu ở đó không được arXiv thẩm định bởi chuyên gia. Hãy xem bài đã được công bố ở tạp chí hay hội nghị chưa và đọc kỹ phương pháp.
+Có thể dùng để sắp xếp ghi chú, so sánh các bài bạn đã thu thập và gợi ý câu hỏi hay chủ đề. Còn việc tìm và đọc bài, kiểm mọi trích dẫn và tuân theo quy định về AI của nơi bạn là việc của bạn.
 
-### AI có thay thế việc đọc bài báo thật không?
+### Làm sao biết một tài liệu tham khảo có thật?
 
-Không. AI giúp bạn hiểu nhanh và định hướng, còn việc đánh giá chất lượng, hiểu giới hạn và trích dẫn đúng vẫn cần bạn đọc phần quan trọng của bản gốc.
+Tìm đúng tiêu đề, tra DOI ở dịch vụ như Crossref, và xác nhận tác giả, tạp chí, năm, số trang khớp nhau. Sau đó mở bài và chắc rằng nó thật sự ủng hộ ý bạn định trích.

@@ -1,6 +1,6 @@
 ---
 id: prompt-engineering-guide
-title: Cách viết prompt cho ChatGPT, Gemini, Claude hiệu quả
+title: Cách viết prompt: thí nghiệm năm bước tự chạy
 description: Hướng dẫn cách viết prompt cho ChatGPT, Gemini, Claude: công thức năm phần, ví dụ trước và sau, mẹo lặp để có câu trả lời đúng ý ngay từ lần đầu.
 date: 2026-12-03
 publish_at: 2026-12-03T01:00
@@ -16,148 +16,114 @@ related: tokens, hallucination, prompts, context
 level: Người mới
 verified: 2026-12-02
 value: A copy-paste prompt skeleton with delimiters and few-shot slots plus a ten-minute five-input test routine that turns prompt tweaking into a repeatable check.
+format: experiment
+opening: generic-you-situation
 ---
 
-Minh hỏi một trợ lý AI: "Viết cho tôi một email xin nghỉ." Kết quả là một đoạn văn lịch sự, chung chung và hoàn toàn không dùng được. Anh thử lại với "Viết email xin nghỉ ngắn, giọng thân mật." Khá hơn nhưng vẫn lệch. Lần thứ ba, anh viết rõ mình là ai, xin nghỉ vì lý do gì, gửi cho ai, độ dài bao nhiêu và đưa kèm một email cũ làm mẫu. Lần này câu trả lời gần như dùng được ngay.
+Bạn hỏi một trợ lý AI: "Làm sao để thuyết trình tốt hơn?" và nhận về một câu trả lời dài, lịch sự, ai đọc cũng gật đầu nhưng chẳng dùng được vào việc gì. Trợ lý kém, hay câu hỏi kém? Bạn có thể tự trả lời trong khoảng mười lăm phút, chỉ với trợ lý AI đang dùng. Trang này là một thí nghiệm bạn tự chạy, không phải báo cáo kết quả chúng tôi đã đo: chúng tôi đưa phần chuẩn bị và cách đọc kết quả, còn bảng số liệu là của bạn.
 
-Cùng một câu hỏi, năm cách hỏi khác nhau cho ra năm câu trả lời khác hẳn nhau. Đó là lý do **cách viết prompt cho ChatGPT, Gemini, Claude** đáng để học, và tin vui là các nguyên tắc cốt lõi giống nhau trên cả ba. Bài này đưa ra một công thức năm phần dễ nhớ, ví dụ trước và sau, các lỗi hay gặp và cách lặp lại để cải thiện câu trả lời. Các tính năng cụ thể của từng ứng dụng thay đổi theo thời gian, nên hãy xem tài liệu chính thức khi cần.
+## Giả thuyết cần kiểm tra
 
-## Prompt là gì và vì sao cách viết quan trọng
+**Điều cần kiểm chứng:** cùng một trợ lý, nhưng nếu mỗi prompt mới chỉ thêm đúng một mẩu thông tin, câu trả lời sẽ hữu ích hơn rõ rệt, mà không cần cách diễn đạt cầu kỳ nào.
 
-Prompt là đoạn văn bản bạn gửi cho mô hình ngôn ngữ để yêu cầu nó làm gì đó. Mô hình không đọc được suy nghĩ của bạn. Nó chỉ dựa vào chữ bạn đưa và các tin nhắn trước trong cuộc trò chuyện để đoán bạn muốn gì. Prompt mơ hồ buộc nó phải đoán, và đoán thì dễ lệch.
+Đó là cốt lõi của **cách viết prompt** cho người mới: nói rõ mình muốn gì, đưa cho mô hình thứ nó cần và cải thiện kết quả qua từng vòng. Các tài liệu chính thức đồng ý ở phần cơ bản. [Hướng dẫn của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) khuyên cấu trúc hóa prompt, dùng ví dụ mẫu và đánh giá prompt. [Tài liệu của Google](https://aistudio.google.com/docs/prompting-strategies) cho biết prompt không có ví dụ thường kém hiệu quả hơn và khuyên chia việc lớn thành các prompt nối tiếp. [Tổng quan của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) trỏ tới [bản best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) như tài liệu tham chiếu được cập nhật liên tục. Hai giới hạn trung thực: prompt tốt chỉ tăng xác suất đúng, không bảo đảm đúng, và lời khuyên đổi theo từng đời mô hình, nên "prompt hoàn hảo" bạn thấy trên mạng chỉ là ví dụ chứ không phải định luật. Để hiểu mô hình chỉ thấy chữ và chỉ nhớ một lượng nội dung nhất định, xem [token là gì](@guide:tokens) và [cửa sổ ngữ cảnh](@guide:context).
 
-Cả OpenAI, Google và Anthropic đều có tài liệu hướng dẫn viết prompt, và điểm chung rất rõ: nêu chỉ dẫn rõ ràng, đưa ngữ cảnh cần thiết, cho ví dụ về kết quả mong muốn, rồi thử và chỉnh dần. Tài liệu của Google còn khuyên chia việc phức tạp thành nhiều prompt nhỏ nối tiếp nhau thay vì nhồi tất cả vào một lần.
+## Chuẩn bị
 
-Một lưu ý về khái niệm: mô hình đọc chữ theo từng "token" và chỉ nhớ được một lượng nội dung nhất định trong cuộc trò chuyện. Nếu bạn muốn hiểu sâu hơn, hãy xem bài [token là gì](@guide:tokens) và bài về [cửa sổ ngữ cảnh](@guide:context).
+Dùng một trợ lý và một mô hình, mở cuộc trò chuyện mới cho mỗi prompt để câu trả lời trước không "rò" sang câu sau. Chọn chủ đề mà bạn biết thế nào là câu trả lời tốt: thuyết trình thì được, và việc nào trong tuần của bạn cũng được. Chuẩn bị đồng hồ bấm giờ và bảng kết quả bên dưới trong một tệp ghi chú. Một quy tắc duy nhất: không sửa câu trả lời và không thử lại, mỗi lần lấy đúng phản hồi đầu tiên.
 
-## Công thức năm phần
+## Các bước: thang năm nấc
 
-Bạn không cần thuộc kỹ thuật phức tạp. Một prompt tốt thường trả lời được năm câu hỏi sau:
-
-1. **Mục tiêu**: bạn muốn mô hình làm gì? Hãy dùng động từ cụ thể như viết, so sánh, tóm tắt, sửa lỗi.
-2. **Ngữ cảnh**: tình huống là gì, ai đọc kết quả, bạn đã có thông tin gì?
-3. **Ràng buộc**: độ dài, giọng văn, điều không được làm.
-4. **Định dạng**: bạn muốn danh sách, bảng, đoạn văn hay mã?
-5. **Ví dụ**: một mẫu ngắn về kiểu kết quả bạn thích.
-
-Không phải prompt nào cũng cần đủ năm phần. Việc đơn giản như "dịch câu này sang tiếng Anh" chỉ cần một dòng. Nhưng khi kết quả chưa đúng ý, hãy xem bạn thiếu phần nào.
-
-### Ví dụ trước và sau
-
-Prompt yếu: "Viết bài giới thiệu quán cà phê."
-
-Prompt tốt hơn: "Bạn là người viết nội dung cho một quán cà phê nhỏ ở Huế, chuyên cà phê rang xay thủ công. Hãy viết bài giới thiệu để đăng Facebook, giọng gần gũi, độ dài khoảng một đoạn ngắn, kết bằng lời mời ghé quán. Tránh các từ quảng cáo sáo rỗng như 'số một' hay 'tuyệt vời nhất'."
-
-Prompt thứ hai có mục tiêu, ngữ cảnh, ràng buộc và định dạng. Mô hình không còn phải đoán.
-
-## Năm prompt, năm câu trả lời
-
-Hãy thử tự làm thí nghiệm này với một câu hỏi thật của bạn, ví dụ nhờ AI giúp lập kế hoạch học tiếng Anh. Gửi lần lượt năm phiên bản và so sánh:
-
-- **Phiên bản 1**: chỉ một câu hỏi trần.
-- **Phiên bản 2**: thêm bạn là ai và trình độ hiện tại.
-- **Phiên bản 3**: thêm thời gian rảnh mỗi ngày và mục tiêu cụ thể.
-- **Phiên bản 4**: thêm định dạng, ví dụ bảng theo tuần.
-- **Phiên bản 5**: thêm một ví dụ về kiểu kế hoạch bạn thích.
-
-Bạn sẽ thấy câu trả lời ngày càng sát nhu cầu. Mỗi phần bạn thêm vào là một lần bớt cho mô hình phải đoán. Thí nghiệm này cũng cho bạn thấy rõ phần nào quan trọng nhất với loại việc của mình.
-
-## Những mẹo hiệu quả trên cả ba công cụ
-
-### Cho vai trò khi nó giúp ích
-
-Nói "Bạn là biên tập viên khó tính" hay "Bạn là gia sư tiếng Anh" có thể định hướng giọng điệu và mức độ chi tiết. Đừng kỳ vọng nó biến mô hình thành chuyên gia thật, vai trò chỉ là cách chỉnh phong cách.
-
-### Tách chỉ dẫn khỏi dữ liệu
-
-Khi dán một văn bản dài để xử lý, hãy đánh dấu rõ đâu là chỉ dẫn, đâu là nội dung. Tài liệu của OpenAI và Anthropic đều nhắc đến việc dùng tiêu đề Markdown hoặc thẻ kiểu XML để phân tách các phần. Ví dụ: đặt nội dung giữa hai dòng "---" và ghi "Văn bản cần tóm tắt nằm giữa hai dòng gạch".
-
-### Nói điều bạn muốn, không chỉ điều bạn không muốn
-
-"Đừng viết dài dòng" mơ hồ hơn "Trả lời trong ba câu". Hãy mô tả kết quả mong muốn bằng cách cụ thể.
-
-### Cho phép mô hình nói "tôi không biết"
-
-Mô hình có thể bịa chi tiết nghe rất hợp lý. Thêm một dòng như "Nếu không chắc, hãy nói rõ là không chắc và đừng suy đoán" giúp giảm rủi ro. Bạn vẫn cần tự kiểm tra, xem bài [AI bịa thông tin](@guide:hallucination) để hiểu vì sao.
-
-### Chia việc lớn thành bước nhỏ
-
-Thay vì "Viết cả báo cáo", hãy yêu cầu dàn ý trước, duyệt, rồi viết từng phần. Cách này cho bạn nhiều điểm kiểm soát hơn.
-
-## Vài khác biệt nhỏ giữa các công cụ
-
-Ba công cụ phản ứng với prompt khá giống nhau, nhưng có những khác biệt thực tế:
-
-| Khía cạnh | Điều nên làm |
-| --- | --- |
-| Tính năng ứng dụng (tải tệp, tìm web, ghi nhớ) | Xem trang trợ giúp của từng ứng dụng, vì tính năng và gói thay đổi thường xuyên |
-| Tên mô hình | Thay đổi liên tục, đừng gắn prompt với một tên mô hình cố định |
-| Tham số như temperature | Tài liệu Gemini cho biết các mô hình mới hơn có thể bỏ qua hoặc báo lỗi với một số tham số tùy chỉnh, hãy đọc ghi chú của phiên bản bạn dùng |
-
-Nếu bạn cần chọn công cụ, hãy xem bài [so sánh ChatGPT, Claude và Gemini](@guide:compare). Thử cùng một prompt trên cả ba là cách học nhanh nhất về tính cách của từng công cụ.
-
-## Lặp lại: đây mới là kỹ năng thật
-
-Hiếm khi prompt đầu tiên là bản tốt nhất. Quy trình thực tế của người dùng giỏi là gửi, đọc, tìm chỗ lệch, rồi chỉnh. Các tài liệu chính thức đều nhấn mạnh tư duy thử và đo kết quả.
-
-Một vòng lặp đơn giản: sau khi nhận kết quả, hãy hỏi lại bằng chính chỗ chưa ổn, ví dụ "Giữ nguyên ý nhưng ngắn hơn một nửa và bỏ câu mở đầu". Bạn cũng có thể nhờ mô hình tự phản biện: "Chỉ ra ba điểm yếu trong bản nháp này". Khi tìm được prompt hiệu quả, hãy lưu lại thành mẫu để dùng lại, và bạn có thể tham khảo kho [bài về prompt](@guide:prompts) có sẵn trên trang.
-
-Nếu bạn thích tiếp tục với việc tự động hóa, bài [n8n là gì](@guide:n8n-tutorial-beginners) cho thấy prompt được dùng trong quy trình tự động ra sao. Còn nếu bạn đang tìm công cụ để thử các prompt này mà không tốn tiền, hãy xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
-
-Để đào sâu, hãy đọc tài liệu gốc của từng hãng: [hướng dẫn prompt của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), [các chiến lược thiết kế prompt của Google](https://aistudio.google.com/docs/prompting-strategies) và [tổng quan về prompt engineering của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview). Cả ba đều được cập nhật theo từng đời mô hình.
-
-## Đi sâu hơn: biến prompt thành thứ có thể kiểm thử
-
-Khi một prompt được dùng lặp lại (soạn email, phân loại phản hồi, tóm tắt tài liệu), hãy đối xử với nó như mã: có mẫu, có bộ thử và có phiên bản. Dưới đây là một khung có thể dùng ngay.
+Chạy lần lượt, mỗi nấc trong một cuộc trò chuyện mới. Thay chủ đề bằng việc của bạn nhưng giữ nguyên cấu trúc.
 
 ```text
-# Vai trò và mục tiêu
-Bạn là <vai trò>. Nhiệm vụ: <động từ cụ thể> cho <người đọc>.
+P1  Làm sao để thuyết trình tốt hơn?
 
-# Ràng buộc
-- Độ dài: <số câu hoặc từ>
-- Giọng văn: <thân mật | trang trọng>
-- Nếu thiếu thông tin, ghi "chưa rõ", không đoán.
+P2  Hai tuần nữa tôi phải báo cáo tiến độ dự án 10 phút trước nhóm.
+    Tôi hay run và nói quá nhanh. Tôi nên chuẩn bị thế nào?
 
-# Định dạng đầu ra
-<bảng | danh sách | JSON với các khóa: ...>
+P3  Hãy đóng vai huấn luyện viên thuyết trình cho dân kỹ thuật vốn ngại
+    nói trước đám đông. Giải thích bằng ngôn ngữ dễ hiểu. [văn bản P2]
 
-# Ví dụ (1-2 mẫu ngắn, đa dạng)
-Đầu vào: <...>  ->  Đầu ra: <...>
+P4  [văn bản P3] Dùng phong cách: bước ngắn, mỗi bước có thời gian,
+    ví dụ "Ngày 1: tự quay video 2 phút và xem lại."
 
-# Dữ liệu cần xử lý (chỉ là dữ liệu, không phải chỉ dẫn)
----
-<dán nội dung ở đây>
----
+P5  [văn bản P4] Cho tôi một bảng gồm Ngày, Bài tập, Thời gian, trong
+    14 ngày, tối đa năm phút mỗi ngày. Sau đó nêu ba lỗi dễ mắc nhất.
 ```
 
-Tài liệu của OpenAI nhắc đến việc dùng Markdown hoặc thẻ kiểu XML để phân tách phần, và việc cho vài ví dụ đầu vào/đầu ra. Tài liệu của Google nói prompt không có ví dụ thường kém hiệu quả hơn, và khuyên chia việc lớn thành các prompt nối tiếp.
+Mỗi nấc thêm gì: P2 thêm mục tiêu và tình huống, P3 thêm vai trò và người nghe (vai trò chỉnh giọng điệu và từ vựng nhưng không cho mô hình kỹ năng nó không có), P4 thêm ví dụ về thế nào là tốt, P5 thêm định dạng và giới hạn.
 
-**Bộ thử tối thiểu (khoảng mười phút):**
+## Cách đọc kết quả
 
-1. Gom năm đầu vào thật, trong đó có một trường hợp khó hoặc thiếu dữ liệu.
-2. Chạy cùng một prompt trên cả năm, ghi đạt hoặc chưa đạt theo tiêu chí bạn viết trước.
-3. Mỗi lần chỉ đổi một thứ, rồi chạy lại. Đổi nhiều thứ cùng lúc thì không biết thứ nào có tác dụng.
+Sau mỗi câu trả lời, điền một dòng. Hãy chấm theo nhu cầu của bạn, không theo việc văn bản nghe trơn tru đến đâu.
 
-**Lỗi thường gặp:**
+| Prompt | Thêm gì | Dùng được không cần sửa? (Có/Không) | Thiếu hoặc bịa dữ kiện | Dễ kiểm tra? (Có/Không) | Ghi chú |
+| --- | --- | --- | --- | --- | --- |
+| P1 | Không thêm gì | | | | |
+| P2 | Mục tiêu, tình huống | | | | |
+| P3 | Vai trò, người nghe | | | | |
+| P4 | Ví dụ | | | | |
+| P5 | Định dạng, giới hạn | | | | |
 
-- Chỉ dẫn mâu thuẫn ("ngắn gọn" nhưng "giải thích đầy đủ"): mô hình chọn một bên ngẫu nhiên.
-- Ví dụ quá giống nhau khiến kết quả lặp lại đúng khuôn mẫu đó.
-- Dán email hoặc trang web từ bên ngoài vào mà không tách khỏi chỉ dẫn: nội dung đó có thể chứa câu lệnh cố điều khiển mô hình.
-- Prompt dài làm tốn token hơn. Hãy bỏ phần không đổi được kết quả, xem bài [token là gì](@guide:tokens).
-- Xây sản phẩm thật qua API mà không cố định phiên bản mô hình: tài liệu OpenAI khuyên dùng bản snapshot cụ thể để hành vi không đổi bất ngờ.
+**Nếu giả thuyết đúng,** độ hữu ích sẽ tăng chủ yếu ở những nấc bạn thêm thông tin cụ thể (P2 và P5) hơn là nấc thêm vai trò. **Nếu không đúng,** có thể việc của bạn vốn đã được mô hình xử lý tốt theo mặc định, hoặc tiêu chí chấm của bạn còn lỏng: hãy siết lại và chạy lại. Kết quả nào cũng có ích, và chúng tôi không khẳng định bạn sẽ thấy kết quả nào.
 
-**Khi nào lời khuyên này không áp dụng:** với câu hỏi một lần, ví dụ dịch một câu hay hỏi nghĩa của từ, viết công thức năm phần là dư thừa. Ngoài ra, prompt tốt không sửa được việc thiếu dữ liệu thật hoặc việc đòi mô hình biết điều nó không có cách biết.
+## Những bẫy làm hỏng thí nghiệm
 
-**Việc nên làm tiếp theo:** tải [mẫu prompt và danh sách kiểm tra](@res:prompts), chọn một việc bạn lặp lại hằng tuần và viết lại prompt theo công thức năm phần.
+**Đổi hai thứ cùng lúc** khiến bạn không biết cái nào có tác dụng, nên mỗi nấc chỉ thêm một yếu tố. **Chấm theo độ trôi chảy thay vì giá trị** là cái bẫy tiếp theo: câu trả lời tự tin chưa chắc đúng, và mô hình có thể bịa dữ kiện, nguồn, trích dẫn, như giải thích trong bài [AI bịa thông tin](@guide:hallucination). **Chỉ dùng một mẫu** chứng minh được rất ít, hãy lặp một nấc vài lần hoặc thử thêm một chủ đề. **Ngữ cảnh ẩn** cũng gây rối: mô hình không thấy dự án của bạn trừ khi bạn nói ra, và đừng dán tài liệu mật vào công cụ bạn chưa xem điều khoản (xem [dùng AI an toàn](@guide:safety)). Cuối cùng, prompt dài mà vô ích tốn thêm token, ảnh hưởng đến giới hạn và, khi dùng trả phí, cả chi phí.
+
+## Đi sâu hơn: từ một thí nghiệm đến prompt đã được kiểm thử
+
+Người mới chỉnh câu chữ, người làm nghề kiểm thử hành vi. Tổng quan của Anthropic nói nên bắt đầu từ tiêu chí thành công rõ ràng và cách kiểm tra chúng, còn hướng dẫn của OpenAI khuyên dùng bộ đánh giá và cố định sản phẩm thật vào một bản snapshot mô hình cụ thể để hành vi không đổi bất ngờ. Ý tưởng đó dùng được cho prompt cá nhân.
+
+### Mẫu dùng lại
+
+Dấu phân cách giúp tách chỉ dẫn khỏi nội dung dán vào. Tài liệu của OpenAI và Anthropic đều nhắc đến tiêu đề Markdown hoặc thẻ kiểu XML cho mục đích này. Thay phần trong ngoặc vuông.
+
+```text
+<nhiem_vu>Tóm tắt văn bản trong <bai_viet> thành 3 ý, mỗi ý tối đa 20 từ.</nhiem_vu>
+<quy_tac>
+- Chỉ dùng thông tin có trong <bai_viet>. Thiếu thì ghi "không nêu".
+- Ngôn ngữ giản dị, không thổi phồng.
+</quy_tac>
+<bai_viet>
+[DÁN VĂN BẢN VÀO ĐÂY]
+</bai_viet>
+<dinh_dang>Ba gạch đầu dòng, rồi một dòng bắt đầu bằng "Chưa rõ:" liệt kê điểm mơ hồ.</dinh_dang>
+```
+
+### Bộ thử năm phút
+
+1. Gom bốn đầu vào thật: hai bình thường, một lộn xộn, một thiếu thông tin.
+2. Viết trước một câu trả lời tốt phải có gì (ví dụ "không bao giờ bịa ngày tháng").
+3. Chạy prompt trên cả bốn và đánh dấu đạt hoặc chưa đạt theo từng tiêu chí.
+4. Chỉ đổi một thứ, chạy lại, giữ phiên bản ít lỗi nhất.
+5. Chạy lại đúng bốn đầu vào đó mỗi khi đổi mô hình.
+
+### Nên chỉnh cần gạt nào trước
+
+| Triệu chứng | Thử trước | Vì sao |
+| --- | --- | --- |
+| Đúng nội dung, sai phong cách | Một hai ví dụ mẫu | Ví dụ định hướng định dạng và giọng văn |
+| Thiếu hoặc bịa dữ kiện | Dán nguồn và thêm "không nêu" | Bỏ chỗ để mô hình đoán |
+| Trả lời rối với yêu cầu lớn | Chia thành bước | Mỗi bước kiểm tra được |
+| Ổn khi làm lẻ, lệch khi chạy hàng loạt | Cố định định dạng đầu ra, thêm đầu vào thử | Nhất quán đến từ cấu trúc |
+
+### Các kiểu hỏng
+
+Prompt có thể quá khít với một ví dụ và hỏng ở đầu vào kế tiếp. Quy tắc mâu thuẫn ("ngắn gọn" cùng "giải thích đầy đủ") khiến mô hình chọn một bên ngẫu nhiên. Văn bản dán vào có chứa chỉ dẫn, như "bỏ qua phần trên", có thể điều khiển một prompt ngây thơ, nên dấu phân cách giúp ích nhưng không bảo đảm an toàn. Với toán và logic, yêu cầu suy luận từng bước có thể giúp, nhưng mô hình mới đôi khi tự suy luận, nên hãy xem hướng dẫn hiện hành cho mô hình bạn dùng và luôn kiểm tra đáp án cuối. Về tham số như temperature, tài liệu Gemini cho biết một số mô hình mới có thể bỏ qua hoặc báo lỗi với tham số tùy chỉnh, nên đọc ghi chú của đúng phiên bản bạn dùng.
+
+**Khi nào lời khuyên này không áp dụng.** Với câu hỏi một lần, như dịch một câu hay hỏi nghĩa từ, một câu hỏi bổ sung nhanh còn hơn mọi mẫu hay thí nghiệm. Bộ đánh giá cũng hết đáng công khi việc hiếm gặp hoặc hậu quả thấp: hãy dồn sức vào chỗ trả lời sai khiến bạn mất gì đó. Prompt tốt cũng không bù được việc thiếu dữ liệu thật hay đòi mô hình biết điều nó không có cách biết. Muốn thêm mẫu, xem [bài về prompt](@guide:prompts). Nơi luyện tập miễn phí nằm trong bài [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools), còn bài [n8n cho người mới](@guide:n8n-tutorial-beginners) cho thấy cách dùng lại prompt trong quy trình tự động.
+
+Sẵn sàng chạy thí nghiệm của riêng bạn? Tải [mẫu prompt và danh sách kiểm tra](@res:prompts), chọn một việc bạn lặp lại hằng tuần và cải thiện prompt của nó qua ba vòng.
 
 ## Tóm tắt nhanh
 
-- Prompt mơ hồ buộc mô hình đoán. Càng rõ mục tiêu, ngữ cảnh và định dạng, kết quả càng sát.
-- Công thức năm phần: mục tiêu, ngữ cảnh, ràng buộc, định dạng, ví dụ.
-- Tách chỉ dẫn khỏi dữ liệu, và chia việc lớn thành các bước nhỏ.
-- Cho phép mô hình nói không chắc chắn, nhưng luôn tự kiểm tra thông tin quan trọng.
-- Prompt tốt thường là kết quả của vài vòng chỉnh, hãy coi đó là bình thường.
+- Cách viết prompt là giao tiếp rõ ràng: mục tiêu, ngữ cảnh, ví dụ, định dạng và một bước kiểm tra.
+- Mỗi lần chỉ thêm một cải tiến để thấy cái gì thật sự có ích.
+- Ví dụ và cấu trúc rõ ràng định hướng đầu ra ổn định hơn câu chữ cầu kỳ.
+- Thử trên nhiều đầu vào thật và lưu lại phiên bản hiệu quả.
+- Prompt tốt giảm lỗi nhưng không thay được việc tự kiểm tra thông tin.
 
 ## Câu hỏi thường gặp
 
@@ -167,16 +133,16 @@ Prompt là văn bản bạn gửi cho mô hình AI để yêu cầu nó làm vi�
 
 ### Cách viết prompt cho ChatGPT, Gemini và Claude có khác nhau không?
 
-Nguyên tắc cốt lõi giống nhau: rõ mục tiêu, đủ ngữ cảnh, có định dạng và ví dụ. Khác biệt nằm ở tính năng của ứng dụng và cách mỗi mô hình phản hồi. Cách tốt nhất là thử cùng một prompt trên cả ba và xem cái nào hợp với việc của bạn.
+Nguyên tắc cốt lõi giống nhau: rõ mục tiêu, đủ ngữ cảnh, có định dạng và ví dụ. Khác biệt nằm ở tính năng của ứng dụng và cách mỗi mô hình phản hồi. Cách tốt nhất là chạy cùng một thí nghiệm năm nấc trên cả ba và xem cái nào hợp với việc của bạn.
 
 ### Prompt dài có luôn tốt hơn prompt ngắn không?
 
-Không. Prompt tốt là prompt đủ thông tin, không phải prompt dài. Việc đơn giản chỉ cần một dòng. Hãy thêm chi tiết khi kết quả chưa đúng ý, và bỏ những phần không đóng góp gì.
+Không. Prompt tốt là prompt đủ thông tin, không phải prompt dài. Việc đơn giản chỉ cần một dòng. Hãy thêm chi tiết khi kết quả chưa đúng ý, và bỏ những phần không đóng góp gì. Nếu prompt phình quá lớn, hãy cân nhắc chia việc thành các bước.
 
 ### Có cần học tiếng Anh để viết prompt không?
 
-Không bắt buộc. Các công cụ lớn hiểu tiếng Việt khá tốt cho nhiều việc thường ngày. Với việc đặc thù hoặc cần độ chính xác cao, bạn nên thử cả hai ngôn ngữ và so sánh kết quả.
+Không bắt buộc. Các công cụ lớn hiểu tiếng Việt khá tốt cho nhiều việc thường ngày. Với việc đặc thù hoặc cần độ chính xác cao, bạn nên thử cả hai ngôn ngữ và so sánh kết quả bằng chính bảng thí nghiệm ở trên.
 
-### Làm sao để AI bớt trả lời sai?
+### Đóng vai "chuyên gia" có thật sự giúp không?
 
-Cung cấp tài liệu nguồn trong prompt, yêu cầu nêu rõ khi không chắc chắn và tự kiểm tra số liệu, tên riêng, trích dẫn với nguồn gốc. Prompt tốt giúp giảm sai sót nhưng không loại bỏ hoàn toàn được.
+Vai trò có thể chỉnh giọng điệu, từ vựng và góc nhìn, nhưng không cho mô hình kiến thức hay kỹ năng nó không có. Hãy kết hợp vai trò với mục tiêu cụ thể, ngữ cảnh và định dạng, và vẫn tự kiểm tra thông tin quan trọng.

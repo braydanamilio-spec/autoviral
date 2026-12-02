@@ -16,121 +16,53 @@ related: rag, context, mcp-server-tutorial, hallucination
 level: Intermediate
 verified: 2026-12-02
 value: A dependency-free, runnable chunk-and-retrieve script with a recall@k test harness, a decision table for chunking and retrieval choices, and the security failure modes (prompt injection, access control) most tutorials skip.
+format: mini-project
+opening: quote-from-docs
 ---
 
-On her first week at a new company, Sam asked the chatbot a simple question: "How many days notice do I need to give for a holiday?" The assistant answered confidently, and it was completely made up, because it had never seen the company handbook. A colleague suggested the fix: stop asking the model to remember, and start handing it the right page. That idea is what this **RAG tutorial step by step** is about.
+The research paper that named RAG, by [Lewis and colleagues](https://arxiv.org/abs/2005.11401), pairs a pretrained text generator with a searchable memory of documents, so the model can look things up instead of relying only on what it memorised (our paraphrase of the paper's abstract). That is the whole idea of retrieval-augmented generation, and you can build a working miniature in under an hour. This **RAG tutorial step by step** is a mini-project: five milestones, each with a result you can check.
 
-RAG stands for retrieval-augmented generation. In short, your system finds the most relevant pieces of your own documents and gives them to a language model along with the question. If you want the concept first, read our [beginner's explanation of RAG](@guide:rag). Here we will build the whole pipeline in plain language, one chunk at a time, and show where it tends to break.
+If you want the concept first, read our [beginner's explanation of RAG](@guide:rag).
 
-## The big picture in one minute
+## What you will build, and what you need
 
-A RAG system has two phases.
+You will build a small assistant that answers questions about a staff handbook and cites the section it used. It has two phases: **indexing** (split the document into chunks, turn each into a numeric fingerprint called an embedding, store them) and **answering** (embed the question, find the closest chunks, paste them into the prompt, tell the model to answer only from them).
 
-1. **Indexing (done once, and again when documents change):** collect documents, split them into chunks, turn each chunk into a numeric fingerprint called an embedding and store them.
-2. **Answering (done for every question):** turn the question into an embedding, find the chunks whose fingerprints are closest, paste those chunks into the prompt and ask the model to answer using only them.
+You need Python 3 (standard library only), a text editor and optionally a chat assistant to paste the final prompt into. Time: 30 to 60 minutes. The embedding step in this project is a toy bag-of-words stand-in so everything runs offline; Milestone 5 shows where a real embedding model plugs in. If you are unsure RAG is the right tool at all, see the "does not apply" note near the end.
 
-The original idea was described in a research paper by [Lewis and colleagues](https://arxiv.org/abs/2005.11401) and has since become a standard way to connect models with private or fast-changing information, without retraining them. If you are unsure whether RAG is even the right tool, our [prompt writing guide](@guide:prompts) shows how far good instructions alone can go.
+Everything below was run by us in a Python 3 environment on 2026-12-02. The outputs shown are what we observed on the tiny sample file, not claims about your documents.
 
-## Step 1: Choose a small, clean set of documents
+## Milestones
 
-Start with something you know well, such as a staff handbook, a product FAQ or your own study notes. Ten to thirty pages is plenty for a first try. Quality matters more than quantity:
+### Milestone 1: create a small, clean source file
 
-- Remove duplicates and outdated versions.
-- Convert scans and images to real text; a model cannot read a picture of a page unless you use an OCR step.
-- Keep headings, because they carry meaning.
-- Note the document name, section and date for each file, so you can cite them later.
+Save this as `handbook.md`. It is an invented example handbook, written for this tutorial:
 
-Also think about confidentiality. If the handbook contains personal data or secrets, decide where it may be processed. Our guide to [using AI safely](@guide:safety) is a good reminder before you upload anything.
+```text
+# Annual leave
+Full-time staff get 25 days of paid annual leave per year. Request leave in the HR portal at least 14 days before the first day off. Leave of more than 10 days in a row needs written approval from your department head.
 
-## Step 2: Split the text into chunks
+# Remote work
+Staff may work from home up to 3 days per week. Core hours are 10:00 to 15:00 local time. Agree your home days with your manager each quarter.
 
-A model cannot search a whole book at once, so you cut the text into pieces. This is called chunking, and it is the step beginners underestimate most.
+# Expenses
+Submit expense claims within 30 days of purchase, with a receipt. Purchases above 200 euros need approval from your manager before you buy. Meals while travelling are reimbursed up to 40 euros per day.
 
-- **Too big:** a chunk contains many topics, so the match is blurry and you waste space in the model's [context window](@guide:context).
-- **Too small:** a chunk loses meaning. A sentence such as "It is 14 days" is useless without knowing what "it" is.
+# Security
+Use the company password manager. Report a lost laptop to the IT desk within 2 hours. Never paste customer data into public AI tools.
+```
 
-Practical guidance that works for a first version:
+Expected result: a four-section file. With your own documents, keep headings (they carry meaning), remove duplicates and old versions, convert scans to real text with OCR, and note file name, section and date for citations. Check confidentiality first; see [using AI safely](@guide:safety).
 
-- Split along natural boundaries such as headings and paragraphs, not at random character counts.
-- Aim for chunks of a size that holds one complete idea, often a paragraph or a few, and experiment from there; there is no universal best number.
-- Allow a small overlap between neighbouring chunks so ideas that cross a boundary are not cut in half.
-- Store metadata with each chunk: file, heading, page and date.
+### Milestone 2: chunk by headings
 
-Anthropic describes a related problem and a remedy in its post on [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval): a chunk can lose the context of the document it came from, so you can add a short explanation of where the chunk fits before indexing it. The post reports that adding context and combining keyword and embedding search reduced failed retrievals in Anthropic's own tests (for example from 5.7% to 2.9% for the top 20 chunks, and lower with reranking). Treat those numbers as the company's results on its own data, and measure on your documents.
-
-## Step 3: Turn chunks into embeddings
-
-An embedding is a list of numbers that represents the meaning of a text so that similar meanings sit close together. You send each chunk to an embedding model, which returns a vector, and you store it with the chunk text and metadata. [OpenAI's embeddings guide](https://developers.openai.com/api/docs/guides/embeddings) is one readable explanation; other providers offer similar models, and many open-source ones can run on your own machine.
-
-Two practical rules:
-
-- **Use the same embedding model for the chunks and for the questions.** Mixing models breaks the comparison.
-- **Keep track of the model name,** because if you change it later you must re-embed everything.
-
-Embedding usage is usually billed by tokens, which is one reason to understand them; see our guide to [tokens](@guide:tokens) and check each provider's current pricing page.
-
-## Step 4: Store and search
-
-Where do the vectors go? For a small project, anything works: a simple file, a lightweight local database or a spreadsheet-sized list in memory. Larger systems use a vector database. The search itself is simple: embed the question, compare it with every stored vector and return the top few chunks, often three to five to start.
-
-Many teams improve results by combining meaning-based search with keyword search, because exact terms such as product codes or policy numbers are matched better by keywords. Another common upgrade is a reranking step that re-orders the retrieved chunks. Add these only after your basic version works and you can measure the difference.
-
-## Step 5: Write the answering prompt
-
-This is where your prompt skills matter, and our [prompt writing guide](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide) help. A reliable pattern:
-
-> You are an assistant for our staff handbook. Answer the question using only the excerpts below. If the answer is not in the excerpts, say "I could not find this in the handbook." After each claim, cite the source in brackets with file and section.
->
-> Excerpts:
-> [chunk 1 with source]
-> [chunk 2 with source]
->
-> Question: ...
-
-The three important parts are the boundary ("only the excerpts"), the permission to say "I don't know" and the demand for citations. Without them, a model will often fall back on its own memory and fill gaps with plausible guesses.
-
-## Step 6: Test like a sceptic
-
-Before anyone relies on the assistant, build a small test set of 15 to 30 real questions with known answers from the handbook. Include some that are not covered at all. Then check:
-
-- **Retrieval:** did the right chunk appear in the top results? If not, fix chunking, metadata or search before touching the prompt.
-- **Faithfulness:** does the answer say only what the excerpts say?
-- **Refusals:** does it say "I could not find this" when it should?
-- **Citations:** do they point to the real source section?
-- **Freshness:** when a policy changes, how do you update the index?
-
-Remember that RAG reduces made-up answers; it does not eliminate them. See our guide on [AI hallucinations](@guide:hallucination) for more checks.
-
-## No-code and low-code routes
-
-You do not have to write code to try the idea.
-
-| Route | Good for | Limit |
-| --- | --- | --- |
-| Upload documents to a source-grounded assistant such as NotebookLM or to a chat product's file feature | Quick personal experiments | Less control over chunking and retrieval |
-| A no-code automation tool plus an AI step and a knowledge store | Small team assistants | Costs and limits vary, so check pricing |
-| A short script with an embedding model and a vector store | Learning and full control | Needs programming skills |
-
-If you want your assistant to fetch data from tools instead of a static folder, our [MCP server tutorial](@guide:mcp-server-tutorial) shows another way to connect AI to live information. For a first no-code build, our overview of [best free AI tools](@guide:best-free-ai-tools) lists places to start.
-
-## Common mistakes
-
-- Indexing messy documents and expecting clean answers.
-- Using huge chunks, which leads to vague retrieval.
-- Forgetting to tell the model what to do when nothing relevant is found.
-- Never testing with questions that have no answer.
-- Treating the assistant as an authority on legal or HR matters rather than a search helper that points to the source.
-
-## Go deeper: test retrieval before you touch the prompt
-
-Most RAG failures are retrieval failures. This standard-library Python script chunks a handbook by headings, searches it and measures recall@k on questions you wrote. Its `embed` function is a toy bag-of-words stand-in so it runs offline; replace it with a real embedding model call, and keep the rest.
+Save this as `rag.py`. It splits on markdown headings, then into overlapping word windows, and keeps the heading as metadata:
 
 ```python
 import math, re
 from collections import Counter
 
 def chunk(text, max_words=120, overlap=20):
-    """Split on markdown headings, then into overlapping word windows."""
     out = []
     for section in re.split(r"\n(?=#{1,3} )", text):
         title = section.splitlines()[0].lstrip("# ").strip() if section.strip() else ""
@@ -163,34 +95,100 @@ def recall_at_k(tests, chunks, vectors, k=3):
     return hits / len(tests)
 ```
 
-Build `chunks`, then `vectors = embed([c["text"] for c in chunks])`, then call `recall_at_k` with 15 to 30 real questions. If it is below roughly 0.8 on questions that are answerable (your own threshold), fix chunking or search first.
+Add this at the bottom, then run `python3 rag.py`:
 
-**Decision table**
+```python
+if __name__ == "__main__":
+    chunks = chunk(open("handbook.md").read())
+    vectors = embed([c["text"] for c in chunks])
+    print(len(chunks), "chunks:", [c["heading"] for c in chunks])
+```
+
+Expected result (what we saw): `4 chunks: ['Annual leave', 'Remote work', 'Expenses', 'Security']`. Each section is shorter than 120 words, so one chunk each. On long sections you would see several chunks per heading.
+
+### Milestone 3: search and read the top match
+
+Append to the `__main__` block:
+
+```python
+    q = "How many days can I work from home?"
+    for i in search(q, chunks, vectors, 2):
+        print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
+```
+
+Expected result (what we saw): the first line starts with `[Remote work]` and contains "up to 3 days per week". The second hit was `[Annual leave]`, which is a reminder that rank 2 is often noise.
+
+### Milestone 4: test like a sceptic
+
+Retrieval is where most RAG systems fail, so measure it before you touch the prompt. Add questions with a known source section:
+
+```python
+    tests = [
+        ("How many days of annual leave do I get?", "Annual leave"),
+        ("How far ahead must I request holiday?", "Annual leave"),
+        ("How many days can I work from home?", "Remote work"),
+        ("What is the limit for meals on a business trip?", "Expenses"),
+        ("Who do I tell if I lose my laptop?", "Security"),
+    ]
+    print("recall@1", recall_at_k(tests, chunks, vectors, 1))
+    print("recall@3", recall_at_k(tests, chunks, vectors, 3))
+```
+
+Expected result (what we saw): `recall@1 0.8` and `recall@3 1.0`. One question missed at rank 1: the meals question went to "Security", because the toy embedding matches shared words and "meals", "business" and "trip" do not appear in the Expenses text, which says "travelling". That miss is the lesson, not a bug in your copy. A real embedding model captures meaning and should handle it better; measure to find out rather than assuming. Use 15 to 30 real questions on your own documents, and include some with no answer at all. Check retrieval, faithfulness, refusals, citations and how you will update the index when a policy changes.
+
+### Milestone 5: assemble the answering prompt
+
+Paste the top chunks into this template and send it to any chat assistant. Our [prompt writing guide](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide) explain why each part is there, as does [Anthropic's prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices):
+
+```text
+You are an assistant for our staff handbook. Answer the question using only the
+excerpts below. If the answer is not in the excerpts, say "I could not find this
+in the handbook." After each claim, cite the source in brackets with section name.
+
+Excerpts:
+[Remote work] Staff may work from home up to 3 days per week. ...
+
+Question: How many days can I work from home?
+```
+
+Expected result: an answer such as "Up to 3 days per week [Remote work]". Then ask something the handbook does not cover, such as the parental leave policy. Expected: the refusal sentence. If the model answers from memory instead, tighten the "only the excerpts" instruction. To go further, replace `embed` with a real embedding model call; use the same model for chunks and questions, record its name, and re-embed everything if you change it. [OpenAI's embeddings guide](https://developers.openai.com/api/docs/guides/embeddings) is one readable reference.
+
+## It did not work
 
 | Symptom | Likely cause | Try |
 | --- | --- | --- |
 | Right document, wrong paragraph | Chunks too large | Smaller chunks along headings |
-| Answer cut off mid-idea | Chunks too small, no overlap | More overlap, keep heading in chunk |
+| Answer cut off mid-idea | Chunks too small, no overlap | More overlap, keep the heading in the chunk |
 | Misses codes and exact terms | Embeddings blur them | Add keyword search (hybrid) |
 | Right chunk ranked 6th | Weak ranking | Reranking, or raise k |
+| Model ignores the excerpts | Prompt lacks a boundary | Add "only the excerpts" and the refusal sentence |
+| `FileNotFoundError` | Wrong folder | Run from the folder containing `handbook.md` |
 
-**Security and operations:** treat retrieved text as untrusted, because a document can contain instructions aimed at the model (prompt injection). Enforce access control at retrieval time, so people only get chunks they may read. Store the embedding model name and re-embed after any change. Log which chunks were used for each answer.
+Add hybrid search or reranking only after the basic version works and you can measure the difference.
 
-**Cost as a calculation:** embedding cost is roughly (total tokens in all chunks) x (provider's price per token), once, plus re-embedding on change. Count tokens with a tokenizer and check the current price; answering cost scales with k x chunk size per question.
+## Go deeper: chunk context, security, cost and limits
 
-**When this advice does NOT apply.** If your whole handbook fits comfortably in the model's context window and rarely changes, pasting it in may beat building a pipeline. If you need exact, structured answers, such as totals, a database query is the better tool.
+**Lost context.** A chunk can lose the context of the document it came from. Anthropic's post on [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) adds a short explanation of where the chunk fits before indexing it. It reports that adding context and combining keyword and embedding search reduced failed retrievals in Anthropic's own tests (for example from 5.7% to 2.9% for the top 20 chunks, and lower with reranking). Treat those as the company's results on its own data, and measure on yours.
+
+**Security.** Treat retrieved text as untrusted: a document can contain instructions aimed at the model (prompt injection). Enforce access control at retrieval time so people only get chunks they may read. Log which chunks were used for each answer.
+
+**Cost as a calculation.** Embedding cost is roughly (total tokens in all chunks) x (provider's price per token), once, plus re-embedding on change. Count tokens with a tokenizer (see [tokens](@guide:tokens)) and check the current price. Answering cost scales with k x chunk size per question, and chunks occupy the [context window](@guide:context).
+
+**Live data.** If you want the assistant to fetch data from tools instead of a static folder, see our [MCP server tutorial](@guide:mcp-server-tutorial). RAG lowers hallucinations but does not remove them; see [AI hallucinations](@guide:hallucination).
+
+**When this does NOT apply.** If your whole handbook fits comfortably in the model's context window and rarely changes, pasting it in may beat building a pipeline. If you need exact, structured answers such as totals, a database query is the better tool. A no-code route, such as uploading files to a source-grounded assistant, is fine for personal experiments but gives you less control over chunking and retrieval; costs and limits vary, so check pricing, and see our [best free AI tools](@guide:best-free-ai-tools).
 
 ## Start with a checklist
 
-Before you build, run through our free [RAG starter checklist](@res:rag). It turns the steps above into a one-page plan covering documents, chunking, testing and safety, so that you catch problems on paper instead of in front of your colleagues.
+Before you point this at real documents, run through our free [RAG starter checklist](@res:rag). It turns the milestones above into a one-page plan covering documents, chunking, testing and safety, so you catch problems on paper instead of in front of your colleagues.
 
 ## Key takeaways
 
 - RAG finds relevant pieces of your documents first, then asks the model to answer from them.
 - The pipeline is: clean documents, chunks, embeddings, search, prompt with citations, test.
-- Chunking quality often decides the result; split by meaning, keep metadata and add a little overlap.
-- Instruct the model to answer only from excerpts and to say when it cannot find something.
-- Test with real and unanswerable questions; RAG lowers hallucinations but does not remove them.
+- Measure retrieval with a recall test before you edit the prompt.
+- Tell the model to answer only from excerpts and to say when it cannot find something.
+- Test with unanswerable questions too; RAG lowers hallucinations but does not remove them.
 
 ## FAQ
 

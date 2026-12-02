@@ -16,115 +16,92 @@ related: prompts, safety, prompt-engineering-guide, ai-resume-builder
 level: Beginner
 verified: 2026-12-02
 value: A reusable style-note plus pre-send audit prompt pair for AI-drafted emails, a stakes-based decision table for when to draft with AI at all, and thread-leakage pitfalls most guides ignore.
+format: teardown
+opening: quote-from-docs
 ---
 
-Omar had to tell a long-standing client that a project would be two weeks late. He rewrote the first sentence eleven times. Too apologetic, and it sounded weak. Too firm, and it sounded cold. In the end he tried an **AI email writer**, and the first draft was fine but sounded like a stranger wrote it. The second version, after he gave better instructions, sounded like him on a good day. This guide shows how to get the second version every time.
+Anthropic's prompting guide boils the craft down to a habit you already have: brief the model the way you would brief a capable new colleague who has never seen your project, with clear instructions and the context they lack ([Anthropic: prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), paraphrased). Most **AI email writer** disappointments are a missing brief, not a weak model.
 
-You will learn a simple recipe for prompts, how to tune tone without losing your voice, which information to keep out of the chat and a short checklist for the moment before you press send. It works with any general chatbot, and with the writing helpers built into email apps.
+The fastest way to see this is to take one realistic request apart. Below is a typical first attempt, labelled as an example, and we dissect it line by line: what it asks, what the model is forced to guess, and the rewrite that fixes each gap.
 
-## Where an AI email writer helps most
+## The specimen: one delay email, first attempt
 
-It is not a replacement for knowing what you want to say. It is strongest when the content is clear and the wording is the hard part.
+Illustrative example (invented for this teardown; the situation is typical, not a case study). A freelance designer must tell a long-standing client that delivery will be two weeks late. The first prompt:
 
-- Turning rough notes into a clear, polite email.
-- Making a message shorter, warmer, firmer or more formal.
-- Writing in a second language and checking natural phrasing.
-- Producing a first draft of a reply to a long thread.
-- Offering subject line options.
+```text
+Write an email to my client saying the project is delayed. Make it professional.
+```
 
-It is weaker when facts matter and are not in the prompt. A model does not know your contract, your project status or your relationship with the client. If it does not have those, it may fill gaps with plausible but invented details, a problem we explain in our guide to [AI hallucinations](@guide:hallucination).
+A model can only fill the blanks with the most average choices. Expect a draft with "I hope this email finds you well", a vague "unforeseen circumstances", an apology that sounds larger than the problem, and often an invented new date or an offer you never made. Nothing is wrong with the model here. The prompt left four decisions open, and the model made them for you.
 
-## The five-part email prompt
+## Line-by-line dissection
 
-Good email prompts look a lot like a good brief to a human assistant. Our [guide to writing better prompts](@guide:prompts) explains the general idea, and vendor documentation, such as Anthropic's [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), describes the same craft: clear instructions and relevant context.
+| Fragment of the prompt | What the model must guess | Failure you will see |
+| --- | --- | --- |
+| "Write an email" | Length, structure, subject line | Five paragraphs where three sentences would do |
+| "to my client" | Relationship, seniority, first name or surname | A stiff opening to someone you know well |
+| "the project is delayed" | Why, by how long, what happens next | Invented reason, invented date |
+| "Make it professional" | Warm or cold, apologetic or firm | Generic corporate filler |
+| (missing) | Rules about what NOT to add | Promises, discounts, admissions of fault |
 
-Use these five parts:
+Every row maps to one of five parts of a good brief: who is writing and reading, the goal, the facts and only the facts, tone and length, and rules. That is the whole system. The rest of this page is annotated rewriting.
 
-1. **Who is writing and who is reading.** "I'm a freelance designer writing to a client I've worked with for two years."
-2. **The goal.** "Tell them the project will be delivered two weeks late and agree a new date."
-3. **The facts, and only the facts.** "Reason: the client's feedback arrived a week late. New date: 28th. Offer: a call on Thursday."
-4. **Tone and length.** "Warm, direct, no grovelling, under 150 words."
-5. **Rules.** "Do not invent reasons, discounts or promises. If you need information, ask me."
+## The rewrite, annotated
 
-Put it together and you get something like:
+```text
+Write an email from me, a freelance designer, to a client I have       <- who writes, who reads
+worked with for two years.                                             <- relationship
+Goal: tell them delivery is two weeks later than planned and           <- one goal
+propose a call on Thursday.
+Facts: their feedback arrived a week late. New delivery date: the 28th.<- facts only
+Tone: warm, direct, no grovelling. Under 150 words.                    <- tone and length
+Use only the facts above. Do not add promises, discounts or reasons.   <- the rule that saves you
+If you need information, ask me. Give two subject line options.
+```
 
-> Write an email from me, a freelance designer, to a client I know well. Goal: tell them delivery will be two weeks later than planned and propose a call on Thursday. Facts: feedback arrived a week late; new delivery date is the 28th. Tone: warm, direct, no excessive apology. Under 150 words. Use only the facts above and do not add promises. Give me two subject line options.
+(Remove the arrow comments before sending the prompt; they are annotations for this page.)
 
-The last rule is the one that saves you. Without it, an assistant may add an apology discount you never offered.
+Before and after, as a diff of what changed in the output behaviour:
 
-## Step by step: from tricky situation to sent email
+```diff
+- Write an email to my client saying the project is delayed. Make it professional.
++ Write an email from me, a freelance designer, to a client of two years.
++ Goal: delivery two weeks later; propose a Thursday call.
++ Facts: feedback arrived a week late; new date the 28th.
++ Tone: warm, direct, under 150 words. Use only these facts; ask if unsure.
+```
 
-Here is the full loop Omar used.
+The last two lines carry most of the value. "Use only the facts above" stops invention, and "ask me" turns a silent guess into a question you can answer. For a general guide to this craft, see our [guide to writing better prompts](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide).
 
-1. **Write your own bullet points first.** Two minutes of notes in your own words keeps the message yours.
-2. **Paste the bullets with the five-part prompt.**
-3. **Ask for two versions** with different tones, such as "warm and brief" and "formal and detailed".
-4. **Pick one and mark what you like.** Tell the model: "Keep the first paragraph; make the ending less apologetic."
-5. **Read the email aloud.** Anything you would never say gets rewritten.
-6. **Check every fact:** dates, amounts, names, attachments, promises.
-7. **Send it yourself.** Do not automate sending for important messages.
+## Teardown of the voice problem
 
-This kind of iteration is the core of prompting, and our [prompt engineering guide](@guide:prompt-engineering-guide) gives more techniques for refining results.
+Even the rewritten brief can produce a draft that sounds like a stranger. Look at three typical symptoms in a draft and the one-line fix for each:
 
-## Keeping it sounding like you
+| In the draft | Why it is there | Fix to add to the prompt |
+| --- | --- | --- |
+| "I hope this finds you well" | Most common opening in training text | "Never use: I hope this finds you well, circle back, exclamation marks" |
+| Long, even sentences | No voice sample | Paste two short emails you wrote: "Match sentence length and warmth" |
+| Heavy apology | Models lean toward agreeable | "Factual, no admission of fault" (and get legal wording checked by a qualified person if it matters) |
 
-The most common complaint is that AI emails sound generic: "I hope this email finds you well" and a glossy closing. A few habits fix that.
+Then edit two or three words by hand so the email carries your fingerprints. If the draft keeps drifting after many edits, restart from your own bullets rather than patching.
 
-- **Give a voice sample.** Paste two short emails you actually wrote and say "Match this style: sentence length, warmth, level of formality."
-- **Name phrases you hate.** "Avoid 'I hope this finds you well', 'circle back' and exclamation marks."
-- **Describe the relationship.** "Friendly but professional; we use first names; no emojis."
-- **Edit lightly at the end.** Change two or three words so the email contains your fingerprints.
-- **Save a reusable style note.** Keep a short paragraph describing how you write and paste it at the start of each new chat.
+## Tone is a parameter, not a gamble
 
-## Tuning tone without losing the message
-
-Tone is where AI is genuinely useful because you can try several in seconds. Compare approaches:
+Once the facts are fixed, you can ask for several tones in seconds and choose. A useful starting table:
 
 | Situation | Tone request | Watch for |
 | --- | --- | --- |
-| Delivering bad news | "Honest, calm, solution-focused" | Over-apologising or hiding the news |
-| Chasing a late payment | "Polite but firm, clear next step" | Sounding threatening |
-| Declining a request | "Kind, brief, no false hope" | Vague maybes |
-| Writing to a senior person | "Respectful, concise, direct ask first" | Too much background |
-| Following up after silence | "Light, no guilt, easy to reply to" | Passive-aggressive phrasing |
+| Bad news | "Honest, calm, solution-focused" | Hiding the news or over-apologising |
+| Late payment | "Polite but firm, clear next step" | Sounding threatening |
+| Declining | "Kind, brief, no false hope" | Vague maybes |
+| Writing upward | "Respectful, concise, ask first" | Too much background |
+| Chasing silence | "Light, no guilt, easy to reply to" | Passive-aggressive phrasing |
 
-For anything with legal, financial or HR consequences, use the AI for wording only and have the content checked by a qualified person. The model is not a lawyer or an advisor.
+For anything with legal, financial or HR consequences, use AI for wording only and have a qualified person review the content.
 
-## Privacy: what not to paste
+## Go deeper: the audit prompt, the stakes rule and leaks
 
-Email contains other people's information, and pasting it into a chatbot is a decision, not an accident. Keep these out of the prompt, or replace them with placeholders:
-
-- passwords, access codes, bank or card details
-- identity numbers and private health information
-- confidential contract terms or unreleased company news
-- full names and addresses of people who have not agreed to be shared
-
-Use [CLIENT] and [AMOUNT] instead, then fill in the details yourself. Check the data controls of the service you use; for example, OpenAI documents its settings in the [data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq). If you write on behalf of an employer, follow its AI policy. Our guide on [using AI safely](@guide:safety) goes into more depth.
-
-Built-in tools are another option. Email products such as Gmail with its [Help me write feature](https://support.google.com/mail/answer/13955415) and Outlook with [Copilot](https://support.microsoft.com/en-us/copilot-outlook) offer drafting inside the inbox. Google's help page says Help me write needs an eligible Google Workspace or Google AI plan and that personal accounts are limited to certain regions (checked 2026-12-02). Availability depends on your plan, region and settings, so read your provider's help page to see what you have and how your data is handled.
-
-## Mistakes to avoid
-
-- **Sending without reading.** Models can slip in an invented date, wrong name or an unwanted promise.
-- **Over-polishing.** A message that is too smooth can feel insincere. Plain is fine.
-- **Forgetting the audience.** A tone that works for a friend does not work for a regulator.
-- **Letting AI decide the strategy.** Decide what you want first; use AI for how to say it.
-- **Using it for sensitive emotional messages** without adding your own words. People can usually tell.
-
-## Go deeper: a two-prompt system and a stakes rule
-
-One prompt writes; a second, separate prompt audits. Separating them catches the invented promise that the writing prompt just produced.
-
-**Prompt 1: your style note** (save it once, paste it at the start of each chat; fill in the brackets):
-
-```text
-I write emails as [ROLE]. My style: [short sentences / warm but direct / first names].
-I never use: [phrases you hate]. I always: [sign-off you use].
-Rules: use only the facts I give you; if a fact is missing ask me; never promise dates, prices or discounts I did not state.
-Here are two real emails of mine for voice: [EMAIL 1] [EMAIL 2]
-```
-
-**Prompt 2: the pre-send audit** (new chat, paste only the draft and your fact list):
+A separate second prompt catches what the writing prompt invented. Run it in a new chat, pasting only the draft and your fact list:
 
 ```text
 FACTS: [your facts]
@@ -133,36 +110,34 @@ List every date, amount, name, commitment and request in the draft. Mark each as
 Then list anything a reader could take as a promise. Do not rewrite.
 ```
 
-**Decision framework: how much AI for how much risk**
+Save a reusable style note too, and paste it at the start of each chat: your role, your style, phrases you never use, your sign-off, and the rules "use only the facts I give you; if a fact is missing, ask me". How much of this to apply depends on risk:
 
 | Stakes | Example | Approach |
 | --- | --- | --- |
-| Low | Meeting reschedule | Let AI draft, skim, send |
-| Medium | Delay notice to a client | Your bullets, AI wording, audit prompt, you send |
+| Low | Meeting reschedule | Draft, skim, send |
+| Medium | Delay notice | Your bullets, AI wording, audit prompt, you send |
 | High | Contract dispute, HR, legal or regulated notice | Write it yourself; AI may check tone only; get review |
 | Emotional | Condolences, apology to a friend | Your own words |
 
-**Pitfalls from practice:**
+**Privacy.** Email holds other people's information. Replace passwords, bank or card details, identity numbers, health information and confidential terms with placeholders such as [CLIENT] and [AMOUNT], and paste only the last message of a thread, not the whole chain, since old quoted text and other people's details travel with it. Check your tool's data settings; OpenAI documents its options in the [data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq). Follow your employer's AI policy, and see our guide on [using AI safely](@guide:safety).
 
-- Pasting a full thread to get a reply also pastes other people's details and old attachments' text. Paste only the last message and your notes.
-- Reply-all and wrong-recipient mistakes are not fixed by better wording; check the To and Cc fields last.
-- Over-accommodating tone: models tend toward apology and agreement, which can read as accepting blame. Ask for "factual, no admission of fault" when that matters, and have a qualified person review anything with legal consequences.
-- Style drift: after many edits the draft stops sounding like you. Restart from your bullets.
-- Translation: for a second language, ask for a back-translation into your language to check the meaning.
+**Built-in helpers.** Gmail has [Help me write](https://support.google.com/mail/answer/13955415) and Outlook has [Copilot](https://support.microsoft.com/en-us/copilot-outlook). Google's help page says Help me write needs an eligible Google Workspace or Google AI plan and that personal accounts are limited to certain regions (checked 2026-12-02), so read your provider's page to see what applies to you.
 
-**When this advice does NOT apply.** Very short, routine messages ("Thanks, received") do not need a system. Teams with strict communications policies, such as regulated finance or healthcare, should use only approved templates and tools.
+**Other pitfalls.** Reply-all and wrong-recipient mistakes are not fixed by better wording, so check To and Cc last. For a second language, ask for a back-translation into your own language to check the meaning. Facts the model cannot know, such as your contract or project status, are where it invents; see [AI hallucinations](@guide:hallucination).
 
-## Your reusable template
+**When this does NOT apply.** Very short routine replies ("Thanks, received") need no system. Teams under strict communication rules, such as regulated finance or healthcare, should use only approved templates and tools.
 
-Save the five-part prompt as a template with blanks for the reader, the goal, the facts, the tone and the rules. Our free [prompt template cheat sheet](@res:prompts) includes ready-made structures you can adapt for emails, summaries and replies. If you are building a job-search toolkit, pair it with our guide to an [AI resume builder](@guide:ai-resume-builder), and browse the [best free AI tools](@guide:best-free-ai-tools) to see which assistant you want to use.
+## Take the template with you
+
+Our free [prompt template cheat sheet](@res:prompts) includes ready-made structures you can adapt for emails, summaries and replies. If you are building a job-search toolkit, pair it with our guide to an [AI resume builder](@guide:ai-resume-builder), and browse the [best free AI tools](@guide:best-free-ai-tools) to choose an assistant.
 
 ## Key takeaways
 
-- An AI email writer is best at wording, tone and structure when you supply the facts.
-- Use five parts in your prompt: who, goal, facts, tone and length, and rules such as "do not invent".
-- Give a sample of your own writing and list phrases to avoid to keep your voice.
-- Replace private details with placeholders and check the data settings of your tool.
-- Always read, fact-check and send the email yourself.
+- A weak AI email is usually a weak brief: each vague phrase makes the model guess.
+- Use five parts: who, goal, facts, tone and length, and rules such as "use only these facts".
+- Fix generic voice with a sample of your writing and a list of banned phrases.
+- Run a separate audit prompt on the draft, then read, check To and Cc, and send it yourself.
+- Match the effort to the stakes, and never paste private details you would not share.
 
 ## FAQ
 

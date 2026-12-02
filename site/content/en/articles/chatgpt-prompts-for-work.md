@@ -16,33 +16,17 @@ related: prompts, context, hallucination, safety
 level: Beginner
 verified: 2026-12-02
 value: A hardened, copy-paste prompt skeleton with delimiters and a claims-to-verify list, plus a decision table for one-off prompt vs template vs standing instructions.
+format: catalog
+opening: number-from-a-source
 ---
 
-Every Friday, Dana writes the same weekly update. She opens a blank document, stares at it, and spends forty minutes turning a pile of notes into three tidy paragraphs. Then she pastes the notes into a chat assistant with a vague request, gets something generic, and edits it for twenty more minutes. The problem is not the tool. It is that the prompt starts from zero every time.
+OpenAI's prompt guidance describes a typical developer message as having four sections: Identity, Instructions, Examples and Context ([OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)). That is the whole idea behind **ChatGPT prompts for work**: a prompt is a small document with parts, and parts can be reused. Below is a catalog of eight fill-in-the-blank templates for tasks many people repeat weekly. Each one has the same block: when to use it, the template, and one variation. They also work in Claude and Gemini.
 
-The fix is boring and effective: keep a small set of **ChatGPT prompts for work** as reusable skeletons, with blanks you fill in. The same templates also work in Claude and Gemini. This guide shows the anatomy of a good template, eight skeletons for tasks many people repeat weekly, and the review habits that keep you from sending something embarrassing.
+## How to read the catalog
 
-## Why templates beat improvising
+Every template follows five slots: situation, task, context, constraints and output format. Square brackets are your blanks. Vendor guides from [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) and [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) give the same basic advice: be clear and specific, give context, say what format you want, and iterate. A template bakes that in. For the wider craft, see the [prompt engineering guide](@guide:prompt-engineering-guide) and the [beginner prompting article](@guide:prompts).
 
-When you improvise, you forget details that matter: who the reader is, what format you need, what must not be said. A template remembers them for you.
-
-- **Consistency:** the output looks similar each week, so colleagues learn what to expect.
-- **Speed:** you only change the blanks, not the whole request.
-- **Improvement over time:** when a result disappoints, you fix the template once, and every future run benefits.
-
-Vendors that publish prompt guidance, including [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) and [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), repeat the same basic advice: be clear and specific, give relevant context, say what format you want, and iterate. A template simply bakes that advice in. For a wider tour of the craft, read the [prompt engineering guide](@guide:prompt-engineering-guide) and our [beginner prompting article](@guide:prompts).
-
-## The anatomy of a work prompt
-
-Most good templates have the same five slots:
-
-1. **Role or situation:** who the model should act as, or what is going on.
-2. **Task:** one clear verb, such as summarize, rewrite, compare or draft.
-3. **Context:** the material it needs, pasted in or described.
-4. **Constraints:** length, tone, things to avoid, facts it must not invent.
-5. **Output format:** bullets, table, email, numbered steps.
-
-Here is the skeleton in plain form:
+The generic frame, from which the eight below are cut:
 
 ```
 You are helping me with [situation].
@@ -54,13 +38,10 @@ Material:
 [paste here]
 ```
 
-Square brackets are your blanks. Everything below uses this shape, so you can adapt it quickly.
+## Writing and communication
 
-## Eight templates for tasks you repeat
-
-### 1. The weekly update
-
-Use it for status reports and stakeholder notes.
+### 1. Weekly update
+**Use when:** you turn rough notes into a status report.
 
 ```
 Turn my rough notes into a weekly update for [audience].
@@ -70,9 +51,10 @@ Only use facts that appear in my notes; if something is unclear, list it as a qu
 Notes: [paste]
 ```
 
-The last constraint matters. It reduces the chance of the model filling gaps with guesses.
+**Variation:** add "Put the one decision I need from the reader first." The last constraint in the base version matters most, because it reduces gap-filling guesses.
 
-### 2. The polite-but-firm email
+### 2. Polite-but-firm email
+**Use when:** the message is awkward and the tone matters.
 
 ```
 Rewrite this email so it is [tone: polite and firm / warm / concise].
@@ -81,7 +63,34 @@ Give two versions: one short, one with a brief explanation.
 Draft: [paste]
 ```
 
-### 3. Meeting notes to action items
+**Variation:** swap the tone for "neutral, no apology" when you are declining something.
+
+### 3. Rewrite for a different audience
+**Use when:** the same facts must reach a new hire, a customer or a manager.
+
+```
+Explain the text below to [audience, for example a new hire or a customer].
+Avoid jargon, define any term you must keep, and keep it under [length].
+Text: [paste]
+```
+
+**Variation:** ask for "three sentences, then a longer version" so you can choose the depth.
+
+### 4. Draft review
+**Use when:** you want an editor, not a rewrite.
+
+```
+Act as a careful editor. Review the draft below for clarity, structure and tone.
+Give your top five suggestions, ranked by impact, and then a revised version of the weakest paragraph only.
+Draft: [paste]
+```
+
+**Variation:** name the one thing to ignore, such as "do not change the headings".
+
+## Meetings, documents and decisions
+
+### 5. Meeting notes to action items
+**Use when:** you have a transcript or messy notes.
 
 ```
 From the transcript or notes below, list decisions, action items (owner and due date if stated) and open questions.
@@ -89,7 +98,10 @@ If an owner or date is not stated, write "not stated" rather than guessing.
 Notes: [paste]
 ```
 
-### 4. Document summary for a busy reader
+**Variation:** request a table with columns Owner, Action, Due, Status.
+
+### 6. Document summary for a busy reader
+**Use when:** a long file must be read in two minutes.
 
 ```
 Summarize the document below for [role] who has two minutes.
@@ -98,9 +110,10 @@ Quote exact wording only when it is critical, and mark it as a quote.
 Document: [paste]
 ```
 
-### 5. Compare options
+**Variation:** add "list the three questions this document does not answer".
 
-Ask for a table so you can scan differences.
+### 7. Compare options
+**Use when:** you need to choose between tools, vendors or plans.
 
 ```
 Compare [option A], [option B] and [option C] for [goal].
@@ -109,7 +122,10 @@ Show a table, then a short recommendation with the main trade-off.
 Point out which claims I should verify on official pages.
 ```
 
-### 6. Brainstorm with limits
+**Variation:** give a weight from 1 to 3 to each criterion and ask for the reasoning.
+
+### 8. Brainstorm with limits
+**Use when:** you need ideas, but only realistic ones.
 
 ```
 Give me 10 ideas for [goal] for [audience].
@@ -117,63 +133,34 @@ Constraints: [budget, time, tools I already have].
 Group them into quick wins and bigger bets, one line each.
 ```
 
-### 7. Rewrite for a different audience
+**Variation:** ask for "three ideas that are the opposite of the obvious one".
 
-```
-Explain the text below to [audience, for example a new hire or a customer].
-Avoid jargon, define any term you must keep, and keep it under [length].
-Text: [paste]
-```
-
-### 8. Review my draft
-
-```
-Act as a careful editor. Review the draft below for clarity, structure and tone.
-Give your top five suggestions, ranked by impact, and then a revised version of the weakest paragraph only.
-Draft: [paste]
-```
-
-## A quick comparison: vague versus templated
+## Vague versus templated
 
 | | Vague request | Templated request |
 | --- | --- | --- |
 | Prompt | "Summarize this" | Audience, length, format, must-not-invent rule |
 | Result | Generic paragraph | Structured output you can reuse |
 | Editing time | Often long | Usually shorter, though still needed |
-| Risk of invented details | Higher | Lower, if you add a constraint |
+| Invented details | More likely | Less likely, if you add a constraint |
 
-The difference is not magic. It is simply that the model has fewer things to guess.
+The difference is not magic. The model simply has fewer things to guess.
 
-## How to build and maintain your own library
+## Build your own entry
 
-Follow these steps once and you will have a personal toolkit.
+Follow these steps once and you have a personal catalog.
 
-1. **List your repeat tasks.** Look back over the last two weeks. Anything you did three times is a candidate.
-2. **Write the skeleton** using the five slots above.
-3. **Test it with real material,** removing sensitive details first.
+1. **List repeat tasks.** Anything you did three times in two weeks is a candidate.
+2. **Write the skeleton** with the five slots.
+3. **Test with real material,** after removing sensitive details.
 4. **Edit the template, not the output.** If the tone is wrong, add a tone line to the template.
-5. **Save it** in a note, a document or a custom-instructions field, and date the version.
+5. **Save it** with a date and a one-line change log, such as "2026-12-26: added NOT STATED rule".
 
-If your tool has a place for standing instructions, such as custom instructions or a project, you can park the stable parts of a template there. Features and names differ by product and change over time, so check the current help pages.
-
-## Habits that protect you
-
-Templates make it easy to move fast, so build in friction where it counts.
-
-- **Check facts yourself.** Models can state wrong things confidently. See our [hallucination guide](@guide:hallucination) for a review routine.
-- **Mind your data.** Do not paste confidential, personal or regulated material into a tool unless your workplace has approved it. Read the privacy settings of the account you use, and see [using AI safely](@guide:safety).
-- **Watch the length.** Very long pastes can exceed what the model handles well. Our [context window guide](@guide:context) explains why.
-- **Stay the author.** You are responsible for what you send, whoever drafted it.
-
-If you want to chain templates into something automatic, such as sending each new form entry through a summary prompt, take a look at [n8n for beginners](@guide:n8n-tutorial-beginners). A good first step in any case is picking the free tools in [best free AI tools](@guide:best-free-ai-tools).
+Review facts yourself, since models can state wrong things confidently (see the [hallucination guide](@guide:hallucination)). Do not paste confidential or personal material unless your workplace approves, and check your account's privacy settings, as covered in [using AI safely](@guide:safety). Very long pastes can exceed what a model handles well; the [context window guide](@guide:context) explains why. To chain templates into an automation, try [n8n for beginners](@guide:n8n-tutorial-beginners), and pick free tools from [best free AI tools](@guide:best-free-ai-tools).
 
 ## Go deeper: make templates safe to reuse
 
-A template you reuse every week deserves more care than a one-off prompt, because its flaws repeat every week too.
-
-### A hardened skeleton
-
-Vendor guides, including [Anthropic's](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) and [OpenAI's](https://developers.openai.com/api/docs/guides/prompt-engineering), recommend clearly separating instructions from pasted material, for example with tags or delimiters. This version does that and forces a self-check:
+A template you reuse every week deserves more care than a one-off prompt, because its flaws repeat every week too. Vendor guides recommend separating instructions from pasted material, for example with tags or delimiters. This hardened version does that and forces a self-check:
 
 ```
 <instructions>
@@ -188,34 +175,22 @@ Vendor guides, including [Anthropic's](https://platform.claude.com/docs/en/build
 </material>
 ```
 
-Rule 3 matters when you paste emails or web text written by someone else. Hidden instructions inside it can otherwise steer the answer (prompt injection). It reduces the risk but does not remove it.
-
-### Where should a prompt live?
+Rule 3 matters when you paste text written by someone else. Hidden instructions inside it can steer the answer (prompt injection). The rule reduces the risk but does not remove it.
 
 | Use | Best home | Why |
 | --- | --- | --- |
 | One-off task | Plain chat message | No upkeep |
-| Weekly task, changing inputs | Saved template as above | Only the blanks change |
-| Stable preferences (tone, reader, terms to avoid) | Custom instructions or a project, if your tool has them | Applies automatically; check the current feature names |
-| Same task for many items | A script or automation | Consistency, and the cost of each run becomes visible |
+| Weekly task, changing inputs | Saved template | Only the blanks change |
+| Stable preferences (tone, reader, terms to avoid) | Custom instructions or a project, if your tool has them | Applies automatically; feature names change |
+| Same task for many items | A script or automation | Consistency, and each run's cost becomes visible |
 
-### Failure modes to watch for
+Failure modes to watch: **template drift** (you edit in the chat and never save), **over-long constraints** (twenty rules compete; keep the five that matter), **stale facts** (put facts in the material, not in the template) and **model changes** (re-run two real examples after any switch).
 
-- **Template drift:** you quietly edit the prompt in the chat and never save it. Fix the file, not the chat.
-- **Over-long constraints:** twenty rules compete, and some get ignored. Keep the five that matter.
-- **Silent gaps:** without the "NOT STATED" rule, the model fills blanks with plausible guesses.
-- **Stale facts:** a template that mentions prices, policies or names ages quickly. Put facts in the material, not in the template.
-- **Model changes:** a prompt tuned on one model can behave differently on another. Re-run two real examples after any change.
-
-Keep a one-line change log per template, such as "2026-12-26: added NOT STATED rule".
-
-### When this advice does not apply
-
-For genuinely one-off requests, a template is overhead, so just write a clear sentence. Templates also cannot fix missing input: if your notes are thin, the output will be thin however well you structure the request.
+**When this does NOT apply.** For genuinely one-off requests, a template is overhead, so write a clear sentence. Templates also cannot fix missing input: thin notes give thin output however well you structure the request.
 
 ## Take the starter pack
 
-Ready to build your own library? Open the free [prompts resource](@res:prompts), copy the skeletons that fit your week, and replace the brackets with your own details.
+Open the free [prompts resource](@res:prompts), copy the skeletons that fit your week, and replace the brackets with your own details.
 
 ## Key takeaways
 

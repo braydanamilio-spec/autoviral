@@ -1,6 +1,6 @@
 ---
 id: tokens
-title: Token trong AI là gì? Hướng dẫn dễ hiểu cho người mới
+title: Token trong AI: 6 hiểu lầm khiến bạn tốn tiền
 description: Token là đơn vị mà mô hình AI dùng để đọc, viết và tính phí. Tìm hiểu cách hoạt động, cách ước lượng và cách tiêu tốn ít token hơn.
 date: 2026-11-18
 order: 1
@@ -8,147 +8,121 @@ resource: tokens
 related: context, caching, prompts
 value: A runnable tiktoken counting snippet, a worked cost calculation with stated assumptions, and a checked list of token-count pitfalls with primary sources.
 verified: 2026-12-02
+format: myth-fact
+opening: generic-you-situation
 ---
 
-Nếu bạn từng dùng ChatGPT, Claude hay Gemini, chắc chắn bạn đã gặp từ **token**. Nó xuất hiện trên trang bảng giá, trong giới hạn sử dụng và cả trong những thông báo lỗi như "maximum context length exceeded". Tuy vậy, phần lớn các bài giải thích hoặc bỏ qua khái niệm này, hoặc chôn nó trong đống công thức toán. Bài viết này giải thích token bằng ngôn ngữ đời thường, chỉ bạn cách ước lượng mà không cần công cụ nào, và gợi ý những thói quen thực tế giúp tiết kiệm tiền lẫn thời gian.
+Bạn dán một báo cáo dài vào ứng dụng chat, nhờ tóm tắt, nhận về vài dòng ngắn gọn và nghĩ rằng việc này chắc rẻ thôi. Rồi bạn gặp một cảnh báo giới hạn sử dụng, một hóa đơn API cao hơn dự tính, hoặc dòng lỗi "maximum context length exceeded". Không có gì hỏng cả. Bạn đếm bằng từ, còn mô hình đếm bằng **token**.
 
-## Token là gì?
+Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một chương trình gọi là tokenizer cắt ra (xem thêm [bài giải thích LLM bằng tiếng thường](@guide:llm-explained) để biết nó nằm ở đâu trong bức tranh chung). Dưới đây là sáu niềm tin chúng tôi gặp nhiều nhất. Mỗi mục có phần "sự thật" và nơi bạn tự kiểm chứng được.
 
-Token là mẩu văn bản nhỏ nhất mà một mô hình ngôn ngữ AI xử lý. Trước khi mô hình đọc tin nhắn của bạn, một chương trình gọi là **tokenizer** sẽ cắt văn bản thành nhiều mảnh. Những mảnh đó chính là token. Mô hình không nhìn thấy từng chữ cái hay cả câu như con người. Nó chỉ thấy một dãy mã token (token ID), tức là những con số trỏ tới các mục trong một bộ từ vựng cố định.
+## Sáu hiểu lầm về token
 
-Một token có thể là:
+### Hiểu lầm 1: "Một token là một từ"
 
-- một từ phổ biến nguyên vẹn, ví dụ `the` hoặc `water`
-- một phần của từ dài hoặc hiếm gặp, ví dụ `un` + `believ` + `able`
-- một ký tự đơn lẻ hoặc một dấu câu
-- một dấu cách gắn liền với từ đứng sau nó
-- một đoạn mã nguồn, ví dụ `def` hoặc `();`
+**Sự thật.** Từ ngắn, thông dụng thường là một token, nhưng từ dài, tên riêng, con số và dấu câu có thể chiếm vài token. Quy tắc kinh nghiệm của OpenAI cho tiếng Anh thông thường: khoảng bốn ký tự, hay ba phần tư một từ, cho mỗi token.
 
-Cách cắt cụ thể phụ thuộc vào tokenizer của từng mô hình. Mỗi dòng mô hình dùng một tokenizer riêng, nên cùng một câu có thể cho ra số token khác nhau ở các sản phẩm khác nhau.
+**Bằng chứng.** Bài [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) nêu quy tắc này và nói rõ số đếm có thể khác. Chỉ nên dùng làm con số tham khảo:
 
-## Cách ước lượng token nhanh
-
-Bạn không cần phần mềm để ước lượng sơ bộ. [Trung tâm trợ giúp của OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) đưa ra một quy tắc kinh nghiệm cho văn bản tiếng Anh thông thường: **một token xấp xỉ bốn ký tự, hay khoảng ba phần tư một từ**. Từ đó ta có bảng sau:
-
-| Văn bản | Số token ước lượng |
+| Văn bản (tiếng Anh) | Số token ước lượng |
 | --- | --- |
 | Một câu ngắn | 15 đến 25 |
 | Một đoạn khoảng 100 từ | 130 đến 140 |
 | Một trang khoảng 500 từ | 650 đến 700 |
 | Một bài 5.000 từ | 6.500 đến 7.000 |
 
-Hãy coi đây chỉ là con số tham khảo. Số token thực tế thay đổi theo bộ từ vựng, định dạng và ngôn ngữ. Nếu cần con số chính xác, hãy dùng công cụ đếm token mà nhà cung cấp mô hình cung cấp. Ví dụ, [OpenAI Tokenizer](https://platform.openai.com/tokenizer) cho bạn dán văn bản và xem nó bị cắt thế nào, thư viện mã nguồn mở [tiktoken](https://github.com/openai/tiktoken) đếm bằng mã, và Anthropic có [API đếm token](https://platform.claude.com/docs/en/build-with-claude/token-counting) miễn phí (theo tài liệu hiện hành).
+### Hiểu lầm 2: "Token chỉ là phần tôi gõ"
 
-## Vì sao ngôn ngữ khác và mã nguồn thường tốn token hơn
+**Sự thật.** Số đếm gồm chỉ dẫn hệ thống, các tin nhắn trước đó, tệp đính kèm, kết quả công cụ và cả câu trả lời của mô hình. Hầu hết API tính phí đầu vào và đầu ra riêng, và giá đầu ra thường cao hơn trên mỗi token.
 
-Tokenizer được xây dựng từ những kho văn bản khổng lồ, và tiếng Anh thường chiếm phần lớn trong đó. Vì vậy, một từ tiếng Anh thường chỉ là một token, trong khi từ tiếng Bồ Đào Nha, Đức, Pháp hay tiếng Việt có thể bị tách thành nhiều mảnh hơn. Cùng một ý diễn đạt bằng hai ngôn ngữ có thể dùng số token chênh lệch rõ rệt. Mức chênh còn tùy tokenizer, nên không có hệ số nhân chung nào đáng tin cậy.
+**Bằng chứng.** Tài liệu [context windows của Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) liệt kê những thứ lấp đầy cửa sổ, còn trang bảng giá của nhà cung cấp cho thấy giá vào và giá ra tách biệt. Đó cũng là lý do [cửa sổ ngữ cảnh](@guide:context) đầy nhanh hơn bạn nghĩ.
 
-Mã nguồn và dữ liệu có cấu trúc cũng tương tự. Thụt lề, dấu ngoặc, dấu nháy và tên biến dài đều làm tăng số token. Một tệp JSON được định dạng đẹp với nhiều tầng lồng nhau có thể nặng hơn nhiều so với cùng thông tin viết thành một danh sách ngắn.
+### Hiểu lầm 3: "Câu trả lời ngắn thì hóa đơn nhỏ"
 
-Bài học thực tế: **hãy đo, đừng đoán**, nhất là khi bạn làm việc với nhiều ngôn ngữ hoặc dán nhiều mã nguồn.
+**Sự thật.** Một số mô hình tiêu thêm token cho phần suy luận nội bộ trước khi trả lời, và các token suy luận (thinking) này có thể được tính vào đầu ra cũng như vào cửa sổ. Một câu trả lời hai dòng có thể đứng trên rất nhiều việc ngầm.
 
-## Vì sao token quan trọng
+**Bằng chứng.** Trang context windows của Anthropic ở trên mô tả cách token suy luận được tính vào cửa sổ. Quy tắc tính phí khác nhau theo nhà cung cấp và mô hình, nên hãy đọc ghi chú giá của đúng mô hình bạn dùng thay vì đoán.
 
-### 1. Token quyết định giá
+### Hiểu lầm 4: "Nhà cung cấp nào đếm cũng như nhau"
 
-Hầu hết API AI tính phí theo token. Thường bạn trả một mức giá cho **token đầu vào** (input, phần bạn gửi đi) và một mức khác, thường cao hơn, cho **token đầu ra** (output, phần mô hình viết lại). Các gói đăng ký trên ứng dụng chat che giấu điều này sau một mức phí hàng tháng, nhưng vẫn giới hạn lượng bạn dùng, và các giới hạn đó gắn với mức tiêu thụ token.
+**Sự thật.** Mỗi dòng mô hình có tokenizer và bộ từ vựng riêng, nên cùng một văn bản cho số đếm khác nhau. Ngay trong một dòng, bộ từ vựng cũng đổi theo đời mô hình.
 
-### 2. Token quyết định giới hạn bộ nhớ
+**Bằng chứng.** [Tài liệu đếm token của Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) dành cho Claude, thư viện mã nguồn mở [tiktoken](https://github.com/openai/tiktoken) dành cho các bộ mã hóa của OpenAI, còn Google mô tả riêng [token của Gemini](https://aistudio.google.com/docs/tokens). Tài liệu Anthropic cũng ghi rằng từ Claude Opus 4.7 trở đi dùng tokenizer mới, cho nhiều hơn khoảng 30% token với cùng văn bản, nên số ước tính cũ có thể sai sau khi nâng cấp mô hình.
 
-Mỗi mô hình có một **context window** (cửa sổ ngữ cảnh), là số token tối đa nó xử lý được trong một cuộc trò chuyện. Prompt của bạn, các tin nhắn trước đó, tệp đính kèm và cả câu trả lời của mô hình đều được tính vào. Khi chạm giới hạn, ứng dụng sẽ từ chối, cắt bớt tin nhắn cũ hoặc tóm tắt chúng. Hướng dẫn về [cửa sổ ngữ cảnh](@guide:context) của chúng tôi đi sâu hơn vào chủ đề này.
+### Hiểu lầm 5: "Tiếng Việt và mã nguồn tốn token ngang tiếng Anh"
 
-### 3. Token ảnh hưởng đến tốc độ
+**Sự thật.** Tokenizer được xây từ những kho văn bản lớn, nơi tiếng Anh thường chiếm đa số, nên tiếng Việt, tiếng Bồ Đào Nha, tiếng Đức và nhiều ngôn ngữ khác thường bị cắt thành nhiều mảnh hơn. Mã nguồn và JSON được định dạng đẹp cũng thêm token qua thụt lề, ngoặc, dấu nháy và tên biến dài. Không có hệ số nhân chung nào đáng tin.
 
-Mô hình sinh văn bản từng token một. Câu trả lời càng dài thì càng lâu mới xong, và đầu vào càng dài thì càng mất thời gian xử lý. Nếu muốn phản hồi nhanh hơn, hãy yêu cầu đầu ra ngắn gọn.
+**Bằng chứng.** Bài trợ giúp của OpenAI ở trên lưu ý số đếm thay đổi theo ngôn ngữ. Chúng tôi chưa tự chạy benchmark cho phần này, nên thói quen an toàn là đo chính văn bản của bạn (mục tiếp theo).
 
-### 4. Token ảnh hưởng đến chất lượng
+### Hiểu lầm 6: "Số đếm token là chính xác tuyệt đối"
 
-Nhiều token hơn không phải lúc nào cũng tốt hơn. Một prompt khổng lồ và thiếu trọng tâm có thể làm chìm mất chỉ dẫn quan trọng. Đưa cho mô hình đúng thứ nó cần, không thừa, thường vừa giảm chi phí vừa cải thiện câu trả lời.
+**Sự thật.** Bộ đếm rất hữu ích nhưng không hoàn hảo để dự báo hóa đơn. Anthropic mô tả số đếm của mình là ước lượng, con số thật có thể lệch nhẹ.
 
-## Cách tiêu tốn ít token hơn
+**Bằng chứng.** Chính [trang token counting của Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) nói vậy. Dùng bộ đếm để lập kế hoạch, và dùng trường usage trả về cùng mỗi phản hồi làm số thật.
 
-Dưới đây là những thói quen áp dụng được với hầu hết công cụ.
+## Tự kiểm chứng trong năm phút
 
-1. **Mở cuộc trò chuyện mới cho chủ đề mới.** Cuộc trò chuyện dài được gửi lại cho mô hình ở mỗi lượt, nên các tin nhắn cũ không còn liên quan vẫn tiếp tục tốn chi phí của bạn.
-2. **Nói rõ đầu ra mong muốn.** "Tóm tắt thành năm gạch đầu dòng" vừa rẻ hơn vừa hữu ích hơn một yêu cầu mở.
-3. **Chỉ dán phần cần thiết.** Thay vì cả tài liệu, hãy dán đoạn liên quan, hoặc nhờ mô hình làm việc dựa trên bản tóm tắt ngắn do bạn viết.
-4. **Loại bỏ phần thừa.** Chữ ký email, tiêu đề lặp lại và các tuyên bố miễn trừ dài thêm token mà không thêm ý nghĩa.
-5. **Dùng cấu trúc hợp lý.** Danh sách gạch đầu dòng gọn thường nhẹ hơn các đoạn văn dài, nhưng JSON lồng nhiều tầng có thể nặng hơn văn bản thường.
-6. **Tái sử dụng chỉ dẫn cố định.** Nếu lần nào bạn cũng gửi cùng một đoạn hướng dẫn dài, hãy tìm hiểu [prompt caching](@guide:caching), tính năng nhiều nhà cung cấp có để giảm chi phí cho phần văn bản lặp lại.
-7. **Chọn đúng cỡ mô hình.** Mô hình nhỏ tốn ít hơn trên mỗi token và thường đủ cho việc đơn giản như phân loại hay định dạng.
+Cài bằng `pip install tiktoken`, rồi chạy đoạn sau trên văn bản của bạn. Nó chỉ đếm cho bộ mã hóa của OpenAI.
 
-## Những hiểu lầm phổ biến
+```python
+import tiktoken
 
-(Với tài liệu rất lớn, thay vì nhồi hết vào prompt, hãy cân nhắc [RAG](@guide:rag) để chỉ gửi đoạn liên quan.)
+enc = tiktoken.get_encoding("o200k_base")  # xem README của tiktoken để chọn bộ mã hóa đúng với mô hình
+samples = {
+    "en": "Where is the nearest train station?",
+    "vi": "Ga tàu gần nhất ở đâu vậy bạn?",   # thay bằng văn bản của bạn
+    "code": "def add(a, b):\n    return a + b",
+}
+for name, text in samples.items():
+    print(name, len(text), "ký tự ->", len(enc.encode(text)), "token")
+```
 
-**"Một token bằng một từ."** Không đúng. Từ ngắn, thông dụng thường là một token, nhưng từ dài, tên riêng và con số có thể chiếm vài token.
+Cách đọc kết quả: so sánh số ký tự trên mỗi token giữa các mẫu. Nếu dòng tiếng Việt hoặc mã nguồn cho ít ký tự trên mỗi token hơn dòng tiếng Anh, dữ liệu của bạn đã xác nhận hiểu lầm 5 với bộ mã hóa đó. Với Claude hoặc Gemini, hãy dùng các điểm cuối của nhà cung cấp ở trên. Hãy chạy trên prompt thật của bạn, đừng chỉ tin mẫu của chúng tôi.
 
-**"Token chỉ tính phần tôi gõ."** Cũng không đúng. Chỉ dẫn hệ thống, tin nhắn trước đó, tệp tải lên, kết quả từ công cụ và câu trả lời của mô hình đều được tính.
+## Một cuộc chat dài thật sự tốn bao nhiêu
 
-**"Câu trả lời ngắn thì hóa đơn nhỏ."** Một số mô hình tiêu tốn thêm token cho quá trình suy luận nội bộ trước khi trả lời, và các token suy luận này có thể bị tính như token đầu ra. Hãy xem tài liệu của nhà cung cấp để biết cách áp dụng với mô hình bạn dùng.
+Lấy một ví dụ có giả định rõ ràng. Bạn dán báo cáo 3.000 từ, khoảng 4.000 token theo quy tắc kinh nghiệm. Chỉ dẫn 50 từ của bạn khoảng 70 token, bản tóm tắt 200 từ khoảng 270 token. Lượt đầu gửi khoảng 4.070 token đầu vào và nhận khoảng 270 token đầu ra.
 
-**"Mọi nhà cung cấp đếm token giống nhau."** Không phải vậy. Hãy luôn dùng công cụ đếm dành cho đúng mô hình bạn đang dùng.
-
-## Một ví dụ minh họa nhỏ
-
-Giả sử bạn dán một báo cáo 3.000 từ và nhờ tóm tắt. Theo quy tắc kinh nghiệm, báo cáo này khoảng 4.000 token. Bạn thêm một chỉ dẫn 50 từ, khoảng 70 token, và nhận về bản tóm tắt 200 từ, khoảng 270 token. Trong lượt đó, bạn đã gửi khoảng 4.070 token đầu vào và nhận khoảng 270 token đầu ra. Nếu bạn hỏi tiếp một câu trong cùng cuộc trò chuyện, nhiều ứng dụng sẽ gửi lại toàn bộ phần trao đổi trước đó, nên lượt tiếp theo đã bắt đầu với hơn 4.300 token trước cả khi bạn gõ chữ nào. Đó là lý do mở cuộc trò chuyện mới, hoặc nhờ mô hình làm việc từ một bản tóm tắt ngắn, tiết kiệm được nhiều đến vậy.
+Hỏi thêm một câu trong cùng cuộc trò chuyện, nhiều ứng dụng sẽ gửi lại toàn bộ phần trao đổi trước, nên lượt sau đã bắt đầu với hơn 4.300 token trước khi bạn gõ chữ nào. Mở chat mới, hoặc làm việc từ một bản tóm tắt ngắn do bạn viết, sẽ tránh được phần lặp đó. Nếu lần nào cũng gửi cùng một đoạn chỉ dẫn dài, [prompt caching](@guide:caching) có thể giảm giá phần lặp lại. Yêu cầu gọn và cụ thể (xem [thói quen viết prompt](@guide:prompts)) giữ cả hai chiều ngắn, còn [truy xuất (RAG)](@guide:rag) chỉ gửi những đoạn cần thiết thay vì cả báo cáo.
 
 ## Đi sâu hơn
 
-### Đếm bằng mã thay vì đoán
+**Cách đếm thực sự hoạt động.** Đa số tokenizer dùng một dạng byte pair encoding: chuỗi ký tự xuất hiện thường xuyên thành một mục từ vựng, chuỗi hiếm thì bị tách. Vì thế `water` có thể là một token còn một cái tên lạ thì vài token.
 
-Đoạn mã dưới đây dùng [tiktoken](https://github.com/openai/tiktoken) (giấy phép MIT) để đếm token theo bộ mã hóa của OpenAI. Đây là cú pháp trong README của thư viện; hãy kiểm tra tài liệu hiện hành trước khi dùng trong sản phẩm.
+**Chi phí của một cuộc chat dài (giả định nêu rõ).** Giả sử chat bắt đầu bằng system prompt 1.000 token, mỗi lượt thêm 500 token (tin của bạn cộng câu trả lời), không dùng caching. Lượt thứ *n* gửi khoảng 1.000 + 500 x (n - 1) token đầu vào. Qua 10 lượt, bạn bị tính khoảng 32.500 token đầu vào, dù cuộc chat chỉ kết thúc ở khoảng 6.000 token. Chi phí là `(vào x giá_vào + ra x giá_ra) / 1.000.000`, dùng giá theo một triệu token trên trang giá của nhà cung cấp. Ví dụ với giá giả định 3 USD vào và 15 USD ra mỗi triệu token (không phải giá thật của ai), lượt đầu ở mục trên tốn khoảng 0,0163 USD.
 
-```python
-# pip install tiktoken
-import tiktoken
+**Các lỗi hay gặp:**
 
-# Tên mô hình hoặc encoding: thay bằng cái bạn cần
-enc = tiktoken.encoding_for_model("gpt-4o")
+- Ước lượng từ số từ cho tiếng Việt, tiếng Bồ Đào Nha, mã nguồn hay JSON.
+- Quên đầu vào ẩn như định nghĩa công cụ, system prompt, tài liệu truy xuất, hình ảnh và PDF.
+- Đặt giới hạn đầu ra quá thấp nên câu trả lời bị cắt giữa chừng.
+- Dùng lại số ước tính cũ sau khi nhà cung cấp đổi tokenizer.
 
-for text in ["Hello world", "Xin chào thế giới", "def add(a, b): return a + b"]:
-    print(len(enc.encode(text)), "token:", text)
-```
-
-Hãy chạy với chính văn bản tiếng Việt, tiếng Anh và mã nguồn của bạn rồi so sánh. Chúng tôi không đưa con số chênh lệch chung ở đây vì nó phụ thuộc bộ mã hóa và nội dung. Với mô hình Claude, hãy dùng API đếm token của Anthropic, vì tokenizer khác nhau.
-
-### Tính chi phí một lượt (giả định minh họa)
-
-Công thức: chi phí = (token vào × giá vào + token ra × giá ra) ÷ 1.000.000, khi giá niêm yết theo một triệu token. Giả sử giá vào 3 USD và giá ra 15 USD mỗi triệu token (con số giả định, không phải giá thật của nhà cung cấp nào). Với ví dụ 4.070 token vào và 270 token ra ở trên: 0,01221 + 0,00405 ≈ 0,0163 USD một lượt, tức khoảng 16 USD cho 1.000 lượt. Hãy thay bằng giá trên trang giá hiện hành.
-
-### Bẫy thường gặp
-
-- **Tokenizer đổi theo đời mô hình.** Tài liệu của Anthropic ghi rằng từ Claude Opus 4.7 trở đi, cùng một văn bản cho nhiều hơn khoảng 30% token so với các mô hình trước, và khuyên đếm lại trên đúng mô hình sẽ dùng. Đừng tái sử dụng số đếm cũ để ước tính chi phí.
-- **Số đếm của API chỉ là ước lượng**, có thể lệch nhẹ so với số tính phí thực.
-- **Hình ảnh, PDF và định nghĩa công cụ** cũng thành token, và thường bị quên khi tính ngân sách.
-- **Quy tắc bốn ký tự chỉ dành cho tiếng Anh thông thường.** Với tiếng Việt hay mã nguồn nó dễ lệch.
-
-### Khi lời khuyên này KHÔNG áp dụng
-
-Nếu bạn chỉ dùng ứng dụng chat theo gói cố định và không gọi API, bạn không cần đếm từng token; chỉ cần giữ cuộc trò chuyện gọn. Quy tắc ước lượng cũng không thay được bộ đếm chính thức khi bạn sát giới hạn hoặc cần dự toán ngân sách. Để tiết kiệm thêm, xem [prompt caching](@guide:caching); để viết đầu vào gọn mà đủ ý, xem [cách viết prompt tốt hơn](@guide:prompts).
+**Khi lời khuyên này KHÔNG áp dụng.** Nếu bạn chỉ dùng ứng dụng chat theo gói cố định và không bao giờ chạm giới hạn, đếm token là mất công vô ích. Quy tắc bốn ký tự cũng thiên về tiếng Anh; với ngôn ngữ khác, hãy đo.
 
 ## Điểm cần nhớ
 
-- Token là một mẩu văn bản nhỏ, xấp xỉ bốn ký tự tiếng Anh.
+- Token là một mẩu văn bản, xấp xỉ bốn ký tự tiếng Anh, không bao giờ chính xác là một từ.
 - Cả đầu vào lẫn đầu ra đều được đếm, và thường đều bị tính phí.
-- Cửa sổ ngữ cảnh được đo bằng token, nên token giới hạn lượng thông tin mô hình "nhớ" được cùng lúc.
-- Ngôn ngữ, mã nguồn và định dạng làm thay đổi số token, vì vậy hãy dùng công cụ đếm thật khi cần chính xác.
-- Prompt ngắn gọn có trọng tâm, cuộc trò chuyện mới và caching là những cách tiết kiệm dễ nhất.
+- Ngôn ngữ, mã nguồn, định dạng và tokenizer của mô hình đều làm đổi số đếm, nên khi cần chính xác hãy dùng bộ đếm thật.
+- Cuộc trò chuyện mới, prompt có trọng tâm và caching là những cách tiết kiệm dễ nhất.
 
 Bạn muốn một bản nhắc nhở một trang? Hãy tải [cheat-sheet về token](@res:tokens) miễn phí bên dưới và để cạnh bàn phím.
 
-## Nguồn (đã kiểm tra 2026-12-02)
+**Nguồn (đã kiểm tra 2026-12-02)**
 
-- OpenAI Help Center: [What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
-- OpenAI: [Tokenizer](https://platform.openai.com/tokenizer)
-- OpenAI: [tiktoken trên GitHub](https://github.com/openai/tiktoken)
-- Anthropic: [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
+- [OpenAI tiktoken trên GitHub](https://github.com/openai/tiktoken)
+- [Anthropic: Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Google Gemini API: Tokens](https://aistudio.google.com/docs/tokens)
 
 ## Câu hỏi thường gặp
 
 ### 1.000 từ tương đương bao nhiêu token?
 
-Với tiếng Anh thông thường, khoảng 1.300 đến 1.400 token, theo quy tắc ba phần tư từ cho mỗi token. Các ngôn ngữ khác và mã nguồn có thể cho số token cao hơn, vì vậy hãy dùng công cụ đếm của nhà cung cấp để có con số chính xác.
+Với tiếng Anh thông thường, khoảng 1.300 đến 1.400 token, theo quy tắc ba phần tư từ cho mỗi token. Tiếng Việt, các ngôn ngữ khác và mã nguồn có thể cho số token cao hơn, vì vậy hãy dùng công cụ đếm của nhà cung cấp để có con số chính xác.
 
 ### Dấu cách và dấu câu có được tính là token không?
 
@@ -160,7 +134,7 @@ Hầu hết mô hình hiện đại nhận được hình ảnh, PDF và các t�
 
 ### Vì sao cùng một văn bản lại cho số token khác nhau ở các công cụ khác nhau?
 
-Mỗi dòng mô hình có tokenizer và bộ từ vựng riêng. Bộ từ vựng khác nhau sẽ cắt cùng một văn bản theo cách khác nhau, nên số đếm khác nhau.
+Mỗi dòng mô hình có tokenizer và bộ từ vựng riêng. Bộ từ vựng khác nhau cắt cùng một văn bản theo cách khác nhau, nên số đếm khác nhau.
 
 ### Tôi có xem được lượng token đã dùng trong ứng dụng chat không?
 

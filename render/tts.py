@@ -15,7 +15,7 @@ for EVERY provider; raw audio is cached per sentence, retiming is free.  Silent/
 API:  synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False) -> (path|None, provider_used)
       word_times(audio, lang, text) -> [(word,start,end)]  (faster-whisper + difflib, for karaoke when provider has no alignment)
       summary() -> text: providers used, chars, ElevenLabs chars this job + month
-CLI:  tts.py --deps script.json | --budget | --sample <lang> [--text T] [--out DIR] [--fmt 9:16] | --words audio lang "text" | <provider> <lang> "text" out.mp3
+CLI:  tts.py --deps script.json | --budget | --sample <lang> [--text T] [--out DIR] [--fmt 9:16] [--fallback] | --words audio lang "text" | <provider> <lang> "text" out.mp3
 Env:  EL_MONTHLY_BUDGET (9000), TTS_ORDER, TTS_NO_ELEVENLABS=1 (sharded jobs), EDGE_RATE, EDGE_VOICE_<LANG>, KOKORO_VOICE_<LANG>, PIPER_MODELS (dir),
       EL_BUDGET_FILE.
 """
@@ -270,22 +270,22 @@ def deps(provider, lang, tier="volume"):
     for p in local[:1] + [x for x in local if x == "piper"]:
         if p == "kokoro": pip |= {"kokoro>=0.9.2", "soundfile", "numpy"}; torch = True
         if p == "piper": pip.add("piper-tts")
-        if p == "qwen3": pip |= {"qwen-tts", "soundfile", "numpy"}; torch = True
+        if p == "qwen3": pip |= {"qwen-tts", "soundfile", "numpy", "torchaudio"}; torch = True
         if p == "vieneu": pip |= {"vieneu", "soundfile", "numpy"}; torch = True
     return sorted(pip), torch
 
-def _sample(lang, text, outdir, fmt):
+def _sample(lang, text, outdir, fmt, strict=True):
     texts = [text] if text else json.load(open(os.path.join(HERE, "voice_lab", "texts.json"), encoding="utf-8"))[lang]
     os.environ["TTS_NO_ELEVENLABS"] = "1"; os.makedirs(outdir, exist_ok=True); fin = []
     for t in texts:
-        p, used = synth(t, lang, "auto", os.path.join(outdir, "_cache"), fmt=fmt, strict=True)    # strict: first local provider only, never a silent fallback
+        p, used = synth(t, lang, "auto", os.path.join(outdir, "_cache"), fmt=fmt, strict=strict)    # strict: first local provider only, never a silent fallback
         if not p: sys.exit(f"ERROR: {lang}: primary provider failed for: {t[:50]}")
         fin.append(p); print(f"[{lang}] {used}: {t[:50]}")
     sil = os.path.join(outdir, "_gap.wav"); sh("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", sil)
     ws = []
     for i, p in enumerate(fin):
         w = os.path.join(outdir, f"_s{i}.wav"); sh("ffmpeg", "-v", "error", "-y", "-i", p, "-ar", "44100", "-ac", "1", w); ws += [w, sil]
-    _concat(ws[:-1], os.path.join(outdir, "_all.wav")); out = os.path.join(outdir, f"{lang}.mp3"); _to_mp3(os.path.join(outdir, "_all.wav"), out)
+    _concat(ws[:-1], os.path.join(outdir, "_all.wav")); out = os.path.join(outdir, f"{lang}.mp3" if strict else f"{lang}.fallback-{used}.mp3"); _to_mp3(os.path.join(outdir, "_all.wav"), out)
     print("sample:", out, f"{duration(out):.1f}s"); write_summary()
 
 if __name__ == "__main__":
@@ -293,7 +293,7 @@ if __name__ == "__main__":
     if a and a[0] == "--budget": print(f"ElevenLabs {_month()}: {el_used()}/{el_limit()} chars"); sys.exit()
     if a and a[0] == "--sample":
         g = lambda f, d=None: a[a.index(f) + 1] if f in a else d
-        _sample(a[1], g("--text"), g("--out", "out/tts-sample"), g("--fmt", "9:16")); sys.exit()
+        _sample(a[1], g("--text"), g("--out", "out/tts-sample"), g("--fmt", "9:16"), "--fallback" not in a); sys.exit()
     if a and a[0] == "--deps":   # tts.py --deps <script.json>  -> lines PIP=... TORCH=0|1
         S = json.load(open(a[1])); pip, tor = deps(S.get("tts", "edge"), S["lang"], S.get("tts_tier", "volume"))
         print("PIP=" + " ".join(f"'{x}'" for x in pip)); print("TORCH=" + ("1" if tor else "0")); sys.exit()

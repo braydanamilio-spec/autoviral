@@ -1,53 +1,47 @@
 ---
 id: prompts
-title: How to Write Better AI Prompts: 7 Habits That Work
-description: Seven practical habits for clearer AI prompts, with before-and-after examples, a reusable template and a quick way to fix weak answers.
+title: Prompt Teardown: Fixing One Weak Prompt Line by Line
+description: A line-by-line teardown of one weak AI prompt, showing what each line costs you and the rewrite, plus a reusable template and test routine.
 date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
 verified: 2026-12-02
+format: teardown
+opening: question
 ---
 
-This is the everyday-user guide: seven habits and a template. If you build products or want the technique catalogue (chain of thought, evaluation, structured outputs), read our [prompt engineering guide](@guide:prompt-engineering-guide) next.
+Why does the same AI give one person a sharp, usable answer and another person a bland one? Usually the model is the same and the difference is the prompt. A prompt is the text you give an AI model to say what you want. Good prompts are not magic spells. They are **clear instructions with enough context**, the kind you would give a capable new colleague who knows nothing about your situation.
 
-A prompt is the text you give an AI model to tell it what you want. Good prompts are not magic spells or secret phrases. They are **clear instructions with enough context**, the same things you would give a capable new colleague who knows nothing about your situation. This guide gives you seven habits that improve results with any major assistant, a template you can reuse, and a simple way to repair a disappointing answer.
+Instead of listing rules, this guide takes **one realistic weak prompt**, cuts it apart line by line, and rebuilds it. Each fix maps to a habit you can reuse. This is the everyday-user guide; if you build products or want the technique catalogue (chain of thought, evaluation, structured outputs), read our [prompt engineering guide](@guide:prompt-engineering-guide) next.
 
-## Why prompts matter
+## The patient: one weak prompt (example)
 
-A model predicts a useful reply from the text it receives. If your request is vague, the model has to guess the audience, length, format and goal, and its guesses will often differ from what you had in mind. The fix is rarely "more clever wording". It is usually **more specific information**.
+The prompt below is an **example we wrote for this teardown**. It is typical of what people send, not a quote from a real person or a benchmark.
 
-## Habit 1: State the goal and the audience
+```
+1  You are the world's best marketing expert. Take a deep breath.
+2  Write something about our new coffee subscription for the newsletter.
+3  Make it good, not too long, creative but professional.
+4  Here are my notes: [three pages of pasted notes]
+5  Don't make any mistakes.
+```
 
-Weak: "Explain tokens."
+What you tend to get back: a generic, upbeat paragraph with invented details, the wrong length, and a tone that could describe any product. Now let us see why, line by line.
 
-Better: "Explain what tokens are to a small-business owner who has never used an AI API. They want to understand why their bill goes up."
+## Teardown: what each line does
 
-Naming the reader tells the model what to include, what to skip and what tone to use. Naming the purpose tells it what a good answer looks like.
+Habit numbers below: 1 goal and audience, 2 missing context, 3 output format, 4 examples, 5 smaller steps, 6 a definition of "good", 7 iterating like an editor.
 
-## Habit 2: Give the context the model cannot know
+**Line 1: "world's best marketing expert... take a deep breath."** Mostly folklore. A role can help the model choose vocabulary and level, but flattery and ritual phrases do not add information. Test changes on your own task instead of trusting a viral tip. The line also never says who the reader is. *Fix: replace it with goal and audience (habit 1).* Naming the reader tells the model what to include, what to skip and what tone to use.
 
-The model does not know your company, your files, your constraints or what you tried yesterday. Add the facts that matter:
+> Weak: "Explain tokens."
+> Better: "Explain what tokens are to a small-business owner who has never used an AI API. They want to understand why their bill goes up."
 
-- who you are and what the task is for
-- relevant background, pasted or summarized
-- constraints such as budget, deadline, tools or word limits
-- what you have already tried
+**Line 2: "Write something about our new coffee subscription."** "Something" leaves the type, purpose and call to action to chance. The model has to guess, and its guesses will often differ from yours. *Fix: state what the result is for and the single thing the task is (habits 1 and 3).*
 
-Do not paste everything, though. Extra text costs [tokens](@guide:tokens) and can distract. Include what a smart outsider would need.
-
-## Habit 3: Say exactly what the output should look like
-
-Describe the format: a table, five bullet points, a 150-word email, JSON with named fields, a numbered plan. If you want a particular order or headings, list them.
-
-Weak: "Give me ideas for a newsletter."
-
-Better: "Give me 8 newsletter topic ideas for beginner photographers. Output a table with three columns: title, one-sentence angle, and why readers would open it."
-
-## Habit 4: Show an example
-
-One or two examples of the style or structure you want often beat paragraphs of description. This is called **few-shot prompting**. Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) calls examples one of the most reliable ways to steer format, tone and structure, and suggests several varied ones, while OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) recommends a few diverse input and output pairs.
+**Line 3: "Make it good, not too long, creative but professional."** Every adjective is unmeasurable. "Not too long" has no number, "good" has no test, and "creative but professional" pulls in two directions. *Fix: describe the format and give checkable limits: a table, five bullets, a 150-word email, named fields (habit 3).* Better still, show an example (habit 4). Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) calls examples one of the most reliable ways to steer format, tone and structure, and suggests several varied ones. OpenAI's [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) recommends a few diverse input and output pairs.
 
 ```
 Rewrite product names in this style:
@@ -57,51 +51,38 @@ Input: "Ultra Clean Vac X"
 Output:
 ```
 
-Make sure your examples match what you actually want, because the model will copy their patterns, including accidental ones.
+Make sure your examples match what you actually want, because the model copies their patterns, including accidental ones.
 
-## Habit 5: Break big tasks into steps
+**Line 4: pasted notes.** This is the right instinct (habit 2: give context the model cannot know) with two flaws. Three pages cost [tokens](@guide:tokens) (OpenAI's [token help article](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) explains how to count them) and can bury the instruction, and nothing separates data from instructions. *Fix: include only what a smart outsider needs, and fence the pasted text with tags.* Decide too whether the task is one step or several (habit 5): for big jobs, ask for an outline, review it, then ask for each section.
 
-Large, tangled requests produce muddled answers. Split the work:
+**Line 5: "Don't make any mistakes."** It cannot be checked, so it changes nothing. What helps is a rule the model can follow: "Use only the facts in the notes", "If something is missing, say so instead of guessing" (habit 6). Language models can produce confident text that is wrong, so asking them to separate facts from assumptions, and verifying important claims yourself, is part of using them responsibly. Our [hallucination guide](@guide:hallucination) goes further.
 
-1. Ask for an outline.
-2. Review and correct it.
-3. Ask for each section in turn.
-4. Ask for a final edit against a checklist.
+## The rebuild: before and after
 
-You can also ask the model to plan first: "Before writing, list the steps you will take and any information you are missing." Letting the model ask questions often saves several rounds of revision.
-
-## Habit 6: Define what "good" means
-
-Give the model criteria it can check against: "Use only the facts in the text below", "Keep sentences under 20 words", "Cite the paragraph number for each claim", "If you are unsure, say so instead of guessing."
-
-That last instruction matters. Language models can produce confident text that is wrong. Asking them to separate facts from assumptions, and verifying important claims yourself, is part of using them responsibly.
-
-## Habit 7: Iterate like an editor
-
-Your first prompt is a draft. Read the answer, find the gap, and reply with a targeted fix:
-
-- "Shorter, and remove the jargon."
-- "Keep sections 1 and 3, rewrite section 2 for beginners."
-- "You assumed a US audience. The readers are in Brazil."
-
-Specific feedback beats "try again". If a conversation gets long and messy, start a new chat with a short summary of what you learned. See our [context window guide](@guide:context) for why this helps.
-
-## A reusable prompt template
-
-Copy this and fill in the brackets:
-
-```
-Role: You are [role] helping [audience].
-Goal: [what the result is for].
-Context: [facts, pasted material, constraints].
-Task: [the specific thing to do].
-Format: [structure, length, tone].
-Quality bar: [rules to follow; say if unsure].
+```diff
+- You are the world's best marketing expert. Take a deep breath.
+- Write something about our new coffee subscription for the newsletter.
+- Make it good, not too long, creative but professional.
+- Here are my notes: [three pages of pasted notes]
+- Don't make any mistakes.
++ Role: You are a copywriter helping a small coffee roaster.
++ Goal: Announce the new subscription to existing customers so they start the trial.
++ Audience: home brewers who already buy our beans; friendly tone, no jargon.
++ Task: Write the newsletter blurb.
++ Format: a subject line, then 90 to 110 words, ending with one call-to-action sentence.
++ Quality bar: Use only facts in <notes>. If price or delivery date is missing, write "not stated".
++ <notes>
++ [only the relevant paragraphs, not three pages]
++ </notes>
 ```
 
-You do not need every line each time. A short request with a clear goal and format already beats most one-line prompts.
+Count what changed: five vague lines became six labelled lines plus a fenced block. Each label answers one question the model would otherwise guess. The prompt is a little longer, which costs a few more tokens, but it removes the guesswork that causes a second and third round of edits.
 
-## Fixing a weak answer: a quick diagnosis
+## After the first answer: edit like an editor (habit 7)
+
+Your first prompt is a draft. Read the answer, find the gap, and reply with a targeted fix: "Shorter, and remove the jargon." "Keep the subject line, rewrite the body for beginners." "You assumed a US audience. The readers are in Brazil." Specific feedback beats "try again". If the conversation gets long and messy, start a new chat with a short summary of what you learned, as our [context window guide](@guide:context) explains.
+
+When the answer is still weak, use this table to find the cause:
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
@@ -112,23 +93,30 @@ You do not need every line each time. A short request with a clear goal and form
 | Ignores a rule | Rule buried in a long prompt | Move it to the end, make it short and explicit |
 | Inconsistent across runs | Vague instruction | Add an example and a checklist |
 
-## Do magic words help?
+## Reusable template
 
-Phrases such as "take a deep breath" or "you are the world's best expert" are mostly folklore. Role instructions can help the model choose vocabulary and level, but a concrete task, context and format matter far more. Test changes on your own task instead of trusting a viral tip.
+Copy this and fill in the brackets. You do not need every line each time; a short request with a clear goal and format already beats most one-line prompts.
 
-## Safety and privacy basics
+```
+Role: You are [role] helping [audience].
+Goal: [what the result is for].
+Context: [facts, pasted material, constraints].
+Task: [the specific thing to do].
+Format: [structure, length, tone].
+Quality bar: [rules to follow; say if unsure].
+```
 
-Do not paste passwords, private customer data or confidential documents into a tool unless you understand and accept its data policy. Check the settings of the app you use about whether conversations may be used to improve models.
+Standing rules that apply to every chat belong in a [system prompt](@guide:system-prompts), which counts toward the context window just like your own message.
 
 ## Go deeper
 
-**Decision framework: which habit first?**
+**Decision framework: which fix first?**
 
 | Your problem | Try first | Trade-off |
 | --- | --- | --- |
-| Output is generic | Habits 1 and 2 (audience, context) | Longer prompt, more tokens |
-| Format keeps drifting | Habit 3, then 4 (example) | The model may copy accidental details of your example |
-| Reasoning or multi-part task goes wrong | Habit 5 (steps) | More turns, more cost |
+| Output is generic | Audience and context (habits 1 and 2) | Longer prompt, more tokens |
+| Format keeps drifting | Format, then an example (habits 3 and 4) | The model may copy accidental details of your example |
+| Reasoning or multi-part task goes wrong | Steps (habit 5) | More turns, more cost |
 | Facts are wrong | Paste the source text, allow "unknown" | You must supply and check the source |
 | Need the same result daily | Save a template and test it | Upkeep when the model changes |
 
@@ -144,7 +132,7 @@ Use only facts in <source>. If something is missing, write "not stated".
 </source>
 ```
 
-This helps but does not make you safe. If the pasted text comes from a web page or email, it can contain its own instructions; see OWASP's [prompt injection entry](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) before giving a model any tools.
+This helps but does not make you safe. If the pasted text comes from a web page or email, it can contain its own instructions. Read OWASP's [prompt injection entry](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) before giving a model any tools, and see our [agents guide](@guide:agents) for what tools change.
 
 **Five-case test routine (15 minutes).** Before relying on a prompt, run it on five real inputs: two typical, one very short, one messy, one that should be refused or answered "unknown". Write down what you expected first, then compare. OpenAI's guide also advises pinning a model version and building evals for production prompts.
 
@@ -154,25 +142,28 @@ This helps but does not make you safe. If the pasted text comes from a web page 
 - Pasting the same rule three times in different words.
 - Examples that are all the same, so the model overfits.
 - Trusting a prompt that worked once. Vary the input.
-- Treating a viral prompt as proven. We did not benchmark the seven habits ourselves; they come from vendor guidance and practice.
 
-**When this advice does NOT apply.** For one-off casual questions, a plain sentence is fine. For automated pipelines, add structured output and evaluation, which our [engineering guide](@guide:prompt-engineering-guide) covers. Reasoning models may need less step-by-step coaching, so check your vendor's current guide.
+**Privacy.** Do not paste passwords, private customer data or confidential documents into a tool unless you understand and accept its data policy, and check whether conversations may be used to improve models.
+
+**When this does NOT apply.** For one-off casual questions, a plain sentence is fine. For automated pipelines, add structured output and evaluation. Reasoning models may need less step-by-step coaching, so check your vendor's current guide. We did not benchmark these habits ourselves; they come from vendor guidance and practice, and the example prompt above is illustrative.
 
 ## Key takeaways
 
 - Specific beats clever: goal, audience, context, format and quality bar.
+- Replace adjectives with checkable limits.
 - Examples teach style faster than descriptions.
 - Break big jobs into steps and iterate with targeted feedback.
 - Ask the model to flag uncertainty, and verify important facts.
 - Save the prompts that work as templates.
 
-Download the free [prompt template and diagnosis cheat-sheet](@res:prompts) below to keep these habits handy. Related reading: [system prompts](@guide:system-prompts) and [hallucinations](@guide:hallucination).
+Download the free [prompt template and diagnosis cheat-sheet](@res:prompts) below to keep these habits handy.
 
 **Sources (checked 2026-12-02)**
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
 - [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## FAQ
 

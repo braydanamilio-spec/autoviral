@@ -15,101 +15,83 @@ sources: Disclosing use of altered or synthetic content (YouTube Help)|https://s
 related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
 level: Beginner
 verified: 2026-12-02
+format: mistakes
+opening: generic-you-situation
 value: A copy-paste claim-ledger prompt that separates what you tested from what the AI asserted, plus a disclosure decision table drawn from YouTube's own Help page.
 ---
 
-Leo has a notebook full of half ideas and a channel that publishes whenever motivation shows up. One evening he takes a single line, "why my old laptop still beats my new one for editing", and runs it through a simple process: an outline, a first script draft, ten title options and a checklist for publishing. He still records the video himself, in his own words. The AI just removes the blank page.
+You have a notebook full of half ideas, a channel that publishes when motivation shows up, and an AI assistant open in another tab. It is tempting to type "write me a video about my old laptop beating my new one" and record whatever comes back. Most of the ways **AI for YouTube creators** goes wrong start right there. This guide lists the mistakes people make, in the order you meet them from idea to upload: what happens, why, and the fix.
 
-That is the sensible way to think about **AI for YouTube creators**. It will not make your channel interesting, but it can shorten the boring parts of the process. This guide shows a practical workflow from rough idea to publishing checklist, with prompts you can adapt, and the honesty rules you should follow so you do not harm your channel.
+The short version of the fix is the same each time. Let AI shorten the boring parts (structure, drafts, checklists) and keep the opinions, the facts and the final voice yours.
 
-## What AI is good at, and what to keep human
+## Mistakes before you write
 
-Use AI where speed matters and mistakes are easy to catch:
+### Mistake 1: Asking for a video instead of sharpening a promise
 
-- **Brainstorming** angles, hooks, questions viewers might ask and series ideas.
-- **Structuring** an outline, chapters and a logical order.
-- **Drafting** a first script, intro options and calls to action.
-- **Repurposing** a video into a description, a short post or a newsletter.
-- **Checklists** for upload steps, so nothing is forgotten.
-
-Keep these human:
-
-- Your **opinion and experience**. Viewers subscribe to a person, not an average of the internet.
-- **Facts and claims**. Models can state wrong things confidently, as explained in our guide to [AI hallucinations](@guide:hallucination).
-- **The final script and delivery**. Read it aloud and rewrite whatever sounds like someone else.
-
-## Step 1: Turn a rough idea into a clear promise
-
-Videos work when the viewer knows what they will get. Start by asking the assistant to sharpen the idea, not to write the video.
+**What happens.** You get a generic script that could belong to any channel.
+**Why.** The model has no idea what you tested, what you believe or who is watching, so it averages the internet.
+**Fix.** Ask only for framing first, and give the audience:
 
 > I make videos for beginners about home video editing. Idea: "why my old laptop beats my new one for editing". Give me five ways to frame this as a clear promise to a viewer, each in one sentence. Then list three questions a skeptical viewer would ask.
 
-Pick one framing and write it at the top of your notes. Everything after it should serve that promise. Our guide to [writing better prompts](@guide:prompts) explains how to give context so the answers are specific.
+Pick one framing and write it at the top of your notes. Everything after serves that promise. Our guide to [writing better prompts](@guide:prompts) explains how to add context so answers become specific.
 
-## Step 2: Build the outline
+### Mistake 2: Letting the model invent the material
 
-Ask for structure with your real material attached. Paste your own bullet points, test results or notes rather than letting the model invent them.
+**What happens.** The outline contains "tests" and "results" you never ran.
+**Why.** Models fill gaps confidently, a problem we explain in [AI hallucinations](@guide:hallucination).
+**Fix.** Paste your own bullet points, benchmark notes or a two-minute voice transcript, then ask for an outline of five to seven sections with an estimated spoken length each. Finish with: "Which part is weakest or most likely to lose viewers?" For deeper techniques see the [prompt engineering guide](@guide:prompt-engineering-guide).
 
-1. State the promise and the audience.
-2. Paste your raw notes.
-3. Ask for an outline with five to seven sections and an estimated spoken length for each.
-4. Ask which part is weakest or most likely to lose viewers.
+## Mistakes while scripting
 
-If your notes are thin, record yourself talking for two minutes and paste the transcript. The result will sound far more like you than a script produced from nothing. For deeper prompt techniques, see the [prompt engineering guide](@guide:prompt-engineering-guide).
+### Mistake 3: Recording the first draft as written
 
-## Step 3: Draft the script, then make it yours
+**What happens.** Every video starts to sound alike, and not like you.
+**Why.** Heavy drafting flattens voice toward a default style.
+**Fix.** Give a voice sample (a paragraph from an old video) and request the draft in pieces: hook, main sections, closing. Then do a human pass. Cut what you would not say aloud, swap generic examples for your own story, add details only you know (model names, settings, your own mistakes) and keep one section per video entirely in your words.
 
-Give the model a voice sample, such as a paragraph from a previous video, and ask it to match it. Then request the draft in pieces so you stay in control: hook, main sections, closing.
+### Mistake 4: Reading out claims nobody checked
 
-After the draft arrives, do a human pass:
+**What happens.** A wrong spec, price or health claim goes on camera and stays in the comments forever.
+**Why.** A fluent sentence feels true. Specs and prices also change after the model was trained.
+**Fix.** Use a claim ledger (see "Under the hood" below) and say "at the time of recording" or "check the current price" on screen.
 
-- Cut anything you would not say aloud.
-- Replace generic examples with your own story.
-- Add the specific details only you know: model names, settings, mistakes you made.
-- Mark every factual claim and check it against a primary source.
+### Mistake 5: Trusting invented timestamps
 
-Do not publish claims about products, prices, health or finance that you have not verified yourself. If a number matters, say "check the current price" rather than quoting an old one.
+**What happens.** Chapters point to the wrong moments.
+**Why.** The model never saw your final edit, so it guesses.
+**Fix.** Ask for a description with a summary only, then rebuild every timestamp from the finished cut.
 
-## Step 4: Titles, descriptions and chapters
+## Mistakes at publish time
 
-AI is useful for volume here. Ask for twenty title options, then choose and edit the best two or three. Judge them with simple tests:
+### Mistake 6: Picking the catchiest title
+
+**What happens.** You win a click and lose trust when the video does not deliver.
+**Why.** Asking for twenty options rewards hype unless you judge them.
+**Fix.** Generate twenty, shortlist two or three, and test each:
 
 | Test | Question to ask |
 | --- | --- |
 | Honest | Does the video deliver exactly what the title promises? |
 | Clear | Would a new viewer understand it without context? |
-| Specific | Does it include the topic or result, not just hype? |
+| Specific | Does it name the topic or result, not just hype? |
 | Natural | Does it sound like something a person would search or click? |
 
-Avoid misleading titles and thumbnails. They may win a click but cost trust, and they can cause problems with the platform. Ask the model to draft a description with a short summary and timestamps from your outline, then correct the timestamps against the final edit.
+### Mistake 7: Guessing the disclosure rule
 
-## Step 5: The publishing checklist, including disclosure
+**What happens.** A realistic synthetic scene goes up unlabeled, and you risk a label being added for you or penalties.
+**Why.** The rule is about what the content depicts, not whether AI touched your workflow, and that is easy to mix up.
+**Fix.** Reread the current Help page before each upload. YouTube's page on [disclosing altered or synthetic content](https://support.google.com/youtube/answer/14328491) explains what needs a label and where to set it in YouTube Studio. The related [YouTube Blog post](https://blog.youtube/news-and-events/disclosing-ai-generated-content) gives the background, and a separate article explains how ["How this content was made" disclosures](https://support.google.com/youtube/answer/15447836) appear to viewers. Never imitate a real person's voice or face without permission.
 
-A checklist is the quiet superpower of regular uploads. Build yours once and reuse it. A useful version:
+### Mistake 8: Pasting private material into a tool you have not read the terms of
 
-1. Title, thumbnail and description match the promise.
-2. Chapters and timestamps are accurate.
-3. Links and sponsorship statements are included where required.
-4. Captions are reviewed for errors.
-5. **AI disclosure checked** (see below).
-6. Pinned comment and next-video suggestion are ready.
+**What happens.** Unpublished sponsor terms or private messages end up in a consumer tool.
+**Why.** It is the fastest way to get a summary.
+**Fix.** Check the tool's data settings first. Our guide to [using AI safely](@guide:safety) lists everyday habits, and our roundup of [free AI tools](@guide:best-free-ai-tools) helps you test options without paying. To automate repetitive steps such as moving notes into a template, the [n8n beginner tutorial](@guide:n8n-tutorial-beginners) is a gentle start.
 
-YouTube asks creators to disclose certain realistic content that is meaningfully altered or synthetically generated. Its Help page on [disclosing altered or synthetic content](https://support.google.com/youtube/answer/14328491) explains what needs a label and where to set it in YouTube Studio, and notes that unrealistic content and minor edits generally do not need one. The related [YouTube Blog post](https://blog.youtube/news-and-events/disclosing-ai-generated-content) gives the background, and a separate help article explains how ["How this content was made" disclosures](https://support.google.com/youtube/answer/15447836) appear to viewers. Policies change, so read the current pages before each project, especially if you use synthetic voices, faces or realistic scenes.
+## Under the hood: a claim ledger and a disclosure table
 
-Using AI to brainstorm, outline or draft a script is a different matter from generating realistic footage, and the rules focus on content that could mislead viewers about real events or people. Never imitate a real person's voice or face without permission.
-
-## Protect your channel and your viewers
-
-- **Originality**: audiences and platforms respond poorly to repetitive, low-effort videos. Add your own testing, story or analysis.
-- **Copyright and licensing**: check the terms for any AI-generated or stock assets you use.
-- **Privacy**: do not paste private messages, unpublished sponsor terms or personal data into an AI tool without checking its settings.
-- **Honesty**: if you recommend something, say whether you tested it and whether you were paid.
-
-Our guide to [using AI safely](@guide:safety) lists everyday habits worth adopting, and our roundup of [free AI tools](@guide:best-free-ai-tools) helps you test options without spending money. If you want to automate repetitive steps, such as moving notes into a template, our [n8n beginner tutorial](@guide:n8n-tutorial-beginners) is a gentle start.
-
-## Go deeper: a claim ledger and a disclosure decision table
-
-The most expensive AI mistake on a channel is a confident wrong claim you read out on camera. Fix it before recording with a claim ledger. After the script draft, paste this prompt, replacing the angle-bracket parts.
+The most expensive AI mistake on a channel is a confident wrong claim read out on camera. After the script draft, paste this prompt, replacing the angle-bracket parts.
 
 ```text
 Below is my script draft. Do NOT rewrite it.
@@ -119,9 +101,9 @@ Mark anything I did not say came from my own testing as "NEEDS SOURCE".
 SCRIPT: <paste script>
 ```
 
-Then fill a "source" column yourself with a primary link (maker's spec page, your own test notes) and delete or soften every line you cannot support. Specs and prices change, so say "at the time of recording" or "check the current price" on screen.
+Then fill a source column yourself with a primary link (the maker's spec page or your own test notes) and delete or soften every line you cannot support.
 
-Disclosure, in short. We checked YouTube's [Help page](https://support.google.com/youtube/answer/14328491) on 2026-12-02; it is the authority, so reread it before each upload:
+Disclosure, in short. We checked YouTube's [Help page](https://support.google.com/youtube/answer/14328491) on 2026-12-02. It is the authority, so reread it before each upload.
 
 | What you did | Label needed? (per the Help page) |
 | --- | --- |
@@ -132,37 +114,18 @@ Disclosure, in short. We checked YouTube's [Help page](https://support.google.co
 
 The page also says repeated failure to disclose can lead to a label being added and to penalties such as removal or suspension from the YouTube Partner Program. Rules evolve, so treat this table as a summary, not legal advice.
 
-Cost and risk sums worth doing: if you generate 20 title options and test 3, you spend minutes, but a misleading title can cost audience trust for months. Judge each title with the honesty test from Step 4 before any click-through thinking.
+A cost sum worth doing: generating 20 titles and testing 3 takes minutes, but a misleading title can cost audience trust for months. Two more traps: an outline that mirrors a competitor's video beat for beat (add your own test or story), and a calendar with no rhythm. A solo pattern that works is Monday pick a promise, Tuesday outline and gather evidence, Wednesday draft and fix by voice, Thursday record and edit, Friday titles, description, checklist and publish.
 
-Pitfalls from real channel work:
+**When this does NOT apply.** If your channel is mainly synthetic media, news or health content, the disclosure and accuracy bar is higher and policy details matter more than any tip here. If you already have a tight scripting routine that works, add AI only to the step that slows you down.
 
-- **Voice flattening.** Every video starts to sound alike after heavy AI drafting. Keep one section per video entirely in your own words.
-- **Invented timestamps.** Models guess chapter times. Always rebuild them from the final edit.
-- **Hidden sponsor terms.** Do not paste confidential sponsor briefs into a tool whose data settings you have not read.
-- **Copied structure.** If an outline mirrors a competitor's video beat for beat, add your own test or story.
-
-**When this advice does NOT apply.** If your channel is mainly synthetic media, news or health content, the disclosure and accuracy bar is higher and policy specifics matter more than any workflow tip here. And if you already have a tight scripting routine that works, add AI only to the step that slows you down.
-
-## A simple weekly rhythm
-
-Consistency beats intensity. One workable pattern for a solo creator:
-
-- **Monday**: collect ideas and pick one promise.
-- **Tuesday**: outline and gather evidence.
-- **Wednesday**: draft the script and fix it by voice.
-- **Thursday**: record and edit.
-- **Friday**: titles, thumbnail, description and checklist, then publish.
-
-Adjust it to your schedule. The goal is a repeatable process you can run when you are tired.
-
-To save your steps as a reusable routine, download our free [AI workflow checklist](@res:free-workflow) and adapt it to your channel.
+To turn your own lessons into a repeatable routine, download our free [AI workflow checklist](@res:free-workflow) and adapt it to your channel.
 
 ## Key takeaways
 
 - Use AI for brainstorming, structure, drafts and checklists; keep opinions and facts human.
 - Feed it your own notes or a transcript so the script sounds like you.
-- Generate many title options, then pick for honesty, clarity and specificity.
-- Verify every factual claim, and avoid quoting prices or numbers you have not checked.
+- Generate many titles, then pick for honesty, clarity and specificity.
+- Verify every factual claim and avoid quoting prices you have not checked.
 - Read YouTube's current disclosure rules before publishing realistic synthetic content.
 - Build a reusable publishing checklist so each upload is smoother.
 

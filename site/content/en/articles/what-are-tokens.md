@@ -1,34 +1,28 @@
 ---
 id: tokens
-title: What Are Tokens in AI? A Plain-English Guide
-description: Tokens are the units AI models read, write and bill by. Learn how they work, how to estimate them and how to spend fewer of them.
+title: Tokens in AI: 6 Myths That Cost You Money
+description: Six common beliefs about AI tokens, what is actually true, and the primary-source evidence, plus a quick way to count and budget tokens yourself.
 date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
 value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
 verified: 2026-12-02
+format: myth-fact
+opening: generic-you-situation
 ---
 
-If you have ever used ChatGPT, Claude or Gemini, you have met the word **token**. It shows up in pricing pages, usage limits and error messages such as "maximum context length exceeded". Yet most explanations either skip it or bury it in math. This guide explains tokens in plain English, shows how to estimate them without any tools, and gives you practical habits that save money and time.
+You paste a long report into a chat app, ask for a summary, get a short answer, and assume the job was cheap. Then you see a usage warning, a bigger API bill than you expected, or an error that says the maximum context length was exceeded. Nothing broke. You simply counted in words, while the model counts in **tokens**.
 
-## What is a token?
+A token is a small piece of text that a model reads and writes, produced by a program called a tokenizer (see our [plain-English LLM guide](@guide:llm-explained) for where that fits). Below are six beliefs we hear most often. Each one is followed by what is true and where you can check it.
 
-A token is the smallest piece of text an AI language model works with (see also our [plain-English LLM guide](@guide:llm-explained)). Before a model reads your message, a program called a **tokenizer** chops the text into pieces. Those pieces are tokens. The model never sees letters or whole sentences the way you do. It sees a sequence of token IDs, which are just numbers that point to entries in a fixed vocabulary.
+## Six myths about tokens
 
-A token can be:
+### Myth 1: "One token equals one word"
 
-- a whole common word, such as `the` or `water`
-- a part of a longer or rarer word, such as `un` + `believ` + `able`
-- a single character or punctuation mark
-- a space combined with the word that follows it
-- a chunk of code, such as `def` or `();`
+**What is true.** Short common words are often one token, but long words, rare names, numbers and punctuation can take several. OpenAI's rule of thumb for ordinary English is about four characters, or about three quarters of a word, per token.
 
-The exact split depends on the model's tokenizer. Different model families use different tokenizers, so the same sentence can produce a different token count in different products.
-
-## A quick way to estimate tokens
-
-You do not need software for a rough estimate. OpenAI's [help article on tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) gives a rule of thumb for ordinary English text: **one token is about four characters, or about three quarters of a word**. That means:
+**Evidence.** [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) states the rule of thumb and says counts vary. Use it for ballpark figures only:
 
 | Text | Rough size in tokens |
 | --- | --- |
@@ -37,65 +31,39 @@ You do not need software for a rough estimate. OpenAI's [help article on tokens]
 | One page of about 500 words | 650 to 700 |
 | A 5,000-word article | 6,500 to 7,000 |
 
-Treat these as ballpark figures. Real counts vary with vocabulary, formatting and language. If you need an exact number, use the token counter that your provider offers. Anthropic offers a [token counting endpoint](https://platform.claude.com/docs/en/build-with-claude/token-counting), OpenAI publishes the open-source [tiktoken](https://github.com/openai/tiktoken) library, and Google's Gemini API has a [count tokens method](https://aistudio.google.com/docs/tokens).
+### Myth 2: "Tokens are only what I type"
 
-## Why other languages and code often cost more
+**What is true.** The count includes system instructions, earlier messages, attached files, tool results and the reply itself. Most APIs bill input and output separately, and output is usually priced higher per token.
 
-Tokenizers are built from large text collections, and English usually dominates them. As a result, English words are often a single token, while words in Portuguese, German, French or Vietnamese may be split into more pieces. The same idea expressed in two languages can therefore use noticeably different numbers of tokens. The difference depends on the tokenizer, so there is no single multiplier you can trust.
+**Evidence.** Anthropic's [context windows documentation](https://platform.claude.com/docs/en/build-with-claude/context-windows) lists what fills the window, and your provider's pricing page shows separate input and output rates. This is also why a [context window](@guide:context) fills faster than you expect.
 
-Code and structured data behave in a similar way. Indentation, brackets, quotes and long variable names all add tokens. A pretty-printed JSON file with deep nesting can be much heavier than the same information written as a short list.
+### Myth 3: "A short answer means a small bill"
 
-The practical lesson: **measure, do not guess**, especially when you work in several languages or paste a lot of code.
+**What is true.** Some models spend extra tokens on internal reasoning before they answer, and those reasoning (thinking) tokens can count toward output and toward the window. A two-line reply can sit on top of a lot of hidden work.
 
-## Why tokens matter
+**Evidence.** The Anthropic context windows page above describes how thinking tokens are treated for the window. Billing rules differ by provider and model, so read the pricing notes for the model you use rather than assuming.
 
-### 1. Tokens set the price
+### Myth 4: "Every provider counts the same way"
 
-Most AI APIs charge per token. You usually pay one rate for **input tokens** (what you send) and a different, often higher, rate for **output tokens** (what the model writes back). Subscriptions such as chat apps hide this behind a monthly price, but they still limit how much you can use, and those limits are tied to token consumption.
+**What is true.** Each model family has its own tokenizer and vocabulary, so the same text gives different counts. Vocabularies also change between generations of one family.
 
-### 2. Tokens set the memory limit
+**Evidence.** Anthropic's [token counting docs](https://platform.claude.com/docs/en/build-with-claude/token-counting) cover Claude counts, OpenAI's open-source [tiktoken](https://github.com/openai/tiktoken) covers OpenAI encodings, and Google documents [Gemini tokens](https://aistudio.google.com/docs/tokens) separately. Anthropic's docs also say Claude 4.7 and later use a newer tokenizer that produces roughly 30 percent more tokens for the same text, so an old estimate can be wrong after a model upgrade.
 
-Every model has a **context window**, the maximum number of tokens it can handle in one conversation. Your prompt, the earlier messages, any attached files and the model's answer all count toward it. When you hit the limit, the app either refuses, cuts off old messages or summarizes them. Our guide to the [context window](@guide:context) covers this in depth.
+### Myth 5: "Other languages and code cost the same as English"
 
-### 3. Tokens affect speed
+**What is true.** Tokenizers are built from large text collections where English usually dominates, so Portuguese, German, Vietnamese and many other languages are often split into more pieces. Code and pretty-printed JSON add tokens through indentation, brackets, quotes and long names. There is no single multiplier you can trust.
 
-Models generate text one token at a time. A longer answer takes longer to arrive, and a longer input takes longer to process. If you want faster replies, ask for shorter outputs.
+**Evidence.** The OpenAI help article above notes that counts vary by language. We did not run our own benchmark here, so the safe habit is to measure your own text (next section).
 
-### 4. Tokens affect quality
+### Myth 6: "The token count is exact"
 
-More tokens are not always better. A huge, unfocused prompt can bury the important instruction. Giving the model exactly what it needs, and no more, often improves the answer as well as lowering the cost.
+**What is true.** Counters are very useful but not perfect for billing forecasts. Anthropic describes its count as an estimate, and the real number can differ slightly.
 
-## How to spend fewer tokens
+**Evidence.** The [Anthropic token counting page](https://platform.claude.com/docs/en/build-with-claude/token-counting) says so directly. Use the counter for planning and the usage fields returned with each response for the truth.
 
-Here are habits that work with almost any tool.
+## Check it yourself in five minutes
 
-1. **Start new chats for new topics.** A long conversation is re-sent to the model on every turn, so old, irrelevant messages keep costing you.
-2. **Be specific about the output.** "Summarize in five bullet points" is cheaper and more useful than an open-ended request.
-3. **Paste only what is needed** (our [prompt-writing habits](@guide:prompts) show how). Instead of a whole document, paste the relevant section, or ask the model to work from a short summary you wrote.
-4. **Remove boilerplate.** Email signatures, repeated headers and long disclaimers add tokens without adding meaning.
-5. **Use structure wisely.** A tidy bullet list is usually lighter than long paragraphs of context, but deeply nested JSON can be heavier than plain text.
-6. **Reuse stable instructions.** If you send the same long instructions every time, look into [prompt caching](@guide:caching), which many providers offer to cut the cost of repeated text.
-7. **Choose the right model size.** Smaller models cost less per token and are often enough for simple tasks such as classification or formatting.
-
-## Common misunderstandings
-
-**"One token equals one word."** Not true. Short common words are often one token, but long words, names and numbers can take several.
-
-**"Tokens are only about what I type."** Also not true. System instructions, earlier messages, uploaded files, tool results and the model's reply all count.
-
-**"If the answer is short, the bill is small."** Some models spend extra tokens on internal reasoning before they answer, and those reasoning tokens may be billed as output. Check your provider's documentation for how this works with the model you use.
-
-**"All providers count the same way."** They do not. Always check the counter for the specific model you are using.
-
-## A small worked example
-
-Imagine you paste a 3,000-word report and ask for a summary. Using the rule of thumb, the report is roughly 4,000 tokens. You add a 50-word instruction, about 70 tokens, and receive a 200-word summary, about 270 tokens. In that single turn you sent about 4,070 input tokens and received about 270 output tokens. If you now ask a follow-up question in the same chat, many apps send the whole earlier exchange again, so the next turn begins with more than 4,300 tokens before you have typed a word. That is why starting a fresh chat, or asking the model to work from a short summary, saves so much.
-
-## Go deeper
-
-**How counting really works.** Most tokenizers use a form of byte pair encoding: frequent character sequences become single vocabulary entries, rare ones are split. That is why `water` may be one token and a rare name several. Vocabularies change between model generations. Anthropic's docs say Claude 4.7 and later models use a newer tokenizer that produces roughly 30 percent more tokens for the same text, so recount before you reuse an old estimate for budgeting.
-
-**Count it yourself (OpenAI encodings only).** Install with `pip install tiktoken`, then:
+Install with `pip install tiktoken`, then run this on your own text. It counts OpenAI encodings only.
 
 ```python
 import tiktoken
@@ -110,27 +78,35 @@ for name, text in samples.items():
     print(name, len(text), "chars ->", len(enc.encode(text)), "tokens")
 ```
 
-This does not count Claude or Gemini tokens. For those, use the provider endpoints linked below. Run it on your real prompts, not on our samples.
+How to read it: compare characters per token across your samples. If the Portuguese or code line gives fewer characters per token than the English line, your own data confirms myth 5 for that encoding. For Claude or Gemini, use the provider endpoints linked above instead. Run it on your real prompts, not on our samples.
 
-**Cost calculation (stated assumptions).** Suppose a chat starts with a 1,000-token system prompt and every turn adds 500 tokens (your message plus the reply), with no caching. Turn *n* sends about 1,000 + 500 x (n - 1) input tokens. Over 10 turns you are billed for about 32,500 input tokens, although the chat itself ends at roughly 6,000 tokens. Cost is `(input x price_in + output x price_out) / 1,000,000`, using the per-million prices on your provider's pricing page.
+## What a growing chat really costs
+
+Take a worked example with stated assumptions. You paste a 3,000-word report, which is roughly 4,000 tokens by the rule of thumb. Your 50-word instruction is about 70 tokens and the 200-word summary is about 270 tokens. That first turn sends about 4,070 input tokens and receives about 270 output tokens.
+
+Ask a follow-up in the same chat and many apps resend the whole earlier exchange, so the next turn starts above 4,300 tokens before you type a word. Starting a fresh chat, or working from a short summary you wrote, avoids that repeat. If you send the same long instructions on every request, [prompt caching](@guide:caching) can lower the price of the repeated part. Tight, specific requests (our [prompt habits](@guide:prompts)) keep both sides short, and [retrieval (RAG)](@guide:rag) sends only the passages that matter instead of the whole report.
+
+## Go deeper
+
+**How counting really works.** Most tokenizers use a form of byte pair encoding: frequent character sequences become single vocabulary entries and rare ones are split. That is why `water` may be one token and an unusual name several.
+
+**Cost of a long chat (assumptions stated).** Suppose a chat starts with a 1,000-token system prompt and every turn adds 500 tokens (your message plus the reply), with no caching. Turn *n* sends about 1,000 + 500 x (n - 1) input tokens. Over 10 turns you are billed for about 32,500 input tokens, although the chat itself ends at roughly 6,000 tokens. Cost is `(input x price_in + output x price_out) / 1,000,000`, using the per-million prices on your provider's pricing page.
 
 **Failure modes to watch:**
 
-- Estimating from word counts for Vietnamese, Portuguese, code or JSON, where the ratio shifts.
-- Forgetting hidden input: tool definitions, system prompts, retrieved documents.
-- Forgetting that reasoning tokens can count as output.
+- Estimating from word counts for Vietnamese, Portuguese, code or JSON.
+- Forgetting hidden input such as tool definitions, system prompts and retrieved documents.
 - Setting a low output limit and getting a reply cut mid-sentence.
-- Treating a token count as exact. Anthropic calls its count an estimate.
+- Reusing an old estimate after the provider changed the tokenizer.
 
-**When this advice does NOT apply.** If you only use a flat-rate chat app and never hit limits, counting tokens is not worth your time. The four-character rule is also English-centric. For other languages, measure.
+**When this does NOT apply.** If you only use a flat-rate chat app and never hit limits, counting tokens is not worth your time. The four-character rule is also English-centric. For other languages, measure.
 
 ## Key takeaways
 
-- A token is a small chunk of text, roughly four characters of English.
+- A token is a chunk of text, roughly four characters of English, never exactly a word.
 - Input and output are both counted, and both are usually billed.
-- Context windows are measured in tokens, so tokens limit how much a model can "remember" at once.
-- Language, code and formatting change the count, so use a real counter when it matters.
-- Short, focused prompts, fresh chats and caching are the easiest savings.
+- Language, code, formatting and the model's tokenizer all change the count, so use a real counter when it matters.
+- Fresh chats, focused prompts and caching are the easiest savings.
 
 Want a one-page reminder? Download the free [token cheat-sheet](@res:tokens) below and keep it next to your keyboard.
 

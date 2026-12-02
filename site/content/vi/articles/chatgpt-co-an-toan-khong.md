@@ -16,94 +16,83 @@ related: safety, hallucination, best-free-ai-tools, prompt-engineering-guide
 value: A data-classification decision table plus a small runnable redaction script (emails, phone numbers, ID and card numbers, API keys) to run before pasting text into any chatbot, and an honest list of what such masking cannot catch.
 level: Người mới
 verified: 2026-12-02
+format: qa-interview
+opening: number-from-a-source
 ---
 
-Minh, một nhân viên văn phòng, đang soạn báo cáo thì dừng lại trước một câu hỏi: nếu mình dán đoạn hợp đồng này vào ChatGPT, nó đi đâu? Anh gõ nửa chừng rồi xóa, vì không chắc. Câu hỏi "**ChatGPT có an toàn không**" nghe đơn giản nhưng câu trả lời trung thực là: tùy bạn gõ gì, dùng loại tài khoản nào và đã chỉnh cài đặt ra sao.
+**30 ngày.** Đó là khoảng thời gian tối đa mà trang trợ giúp của OpenAI nói họ có thể giữ một bản sao của cuộc Chat tạm thời vì mục đích an toàn, dù cuộc trò chuyện ấy không hiện trong lịch sử của bạn ([Temporary Chat FAQ](https://help.openai.com/en/articles/8914046-temporary-chat-faq), kiểm tra ngày 2026-12-02). Đây là ví dụ rõ nhất cho việc câu hỏi "**ChatGPT có an toàn không**" không có đáp án một chữ: công tắc kiểm soát có thật, hoạt động được, và vẫn kèm một chú thích nhỏ.
 
-Để trả lời sáng suốt, hãy đi theo hành trình của một tin nhắn từ lúc bạn bấm Enter. Khi hiểu từng chặng, bạn sẽ biết rủi ro nằm ở đâu, chỗ nào đã có công tắc để kiểm soát và chỗ nào chỉ có thể tự cẩn thận. Bài viết này dựa trên tài liệu trợ giúp chính thức của OpenAI và khuyến nghị của cơ quan an ninh mạng Anh ([NCSC](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk)). Chính sách có thể đổi, nên hãy đối chiếu với trang gốc.
+Phần dưới là buổi hỏi đáp dựng từ những câu mà một đồng nghiệp hay hoài nghi sẽ hỏi. Câu trả lời ngắn và thẳng. Chúng dựa trên chính các trang trợ giúp của nhà cung cấp, vốn hay thay đổi, nên hãy mở bản hiện hành để đối chiếu trước khi dựa vào bất kỳ chi tiết nào.
 
-## Hành trình của một tin nhắn
+## Câu trả lời ngắn, và "an toàn" nghĩa là gì
 
-1. **Trình duyệt hoặc ứng dụng gửi tin nhắn đến máy chủ của nhà cung cấp.** Văn bản của bạn rời khỏi máy và đến hạ tầng của họ. Nghĩa là nó không còn chỉ nằm trong tay bạn.
-2. **Mô hình xử lý và tạo câu trả lời.** Mô hình ngôn ngữ (xem [giới thiệu của Google](https://developers.google.com/machine-learning/crash-course/llm)) chia văn bản thành token, dự đoán từng phần của câu trả lời rồi gửi lại. Bạn có thể xem giải thích ở bài [token là gì](@guide:tokens).
-3. **Cuộc trò chuyện được lưu trong lịch sử** của tài khoản, trừ khi bạn dùng chế độ không lưu. Bạn nhìn lại được nó ở thanh bên.
-4. **Tùy cài đặt và loại tài khoản, nội dung có thể được dùng để cải thiện mô hình.** Đây là chặng khiến nhiều người lo nhất, và cũng là chặng bạn có công tắc để chỉnh.
-5. **Một số trường hợp nội dung có thể được con người xem xét**, chẳng hạn vì lý do an toàn hoặc khi bạn gửi phản hồi. Chi tiết nằm ở chính sách của nhà cung cấp.
+**Hỏi: Vậy cuối cùng là an toàn hay không?**
+Đáp: Với việc thường ngày, rủi ro thấp thì nó được dùng rất rộng rãi và nhà cung cấp có công bố các công tắc kiểm soát dữ liệu. Nhưng "an toàn" không phải nhãn có hoặc không. Nó tách thành bốn câu hỏi riêng: quyền riêng tư (ai thấy và giữ những gì bạn gõ), độ chính xác (có tin được câu trả lời không), bảo mật (tài khoản hay công cụ kết nối có bị lợi dụng không) và hành vi (nó có bị lừa hay bị dùng để tạo nội dung xấu không).
 
-## Những gì tài liệu chính thức nói
+**Hỏi: Sao phải tách ra?**
+Đáp: Vì một công cụ có thể tốt ở mặt này và yếu ở mặt kia. Một cuộc chat riêng tư nhưng câu trả lời sai vẫn là rắc rối. Một câu trả lời đúng nhưng dựng từ dữ liệu lẽ ra không được chia sẻ cũng vậy.
 
-Theo trang [Data controls in ChatGPT của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) (kiểm tra ngày 2026-12-02):
+## Câu hỏi về quyền riêng tư
 
-- Với tài khoản cá nhân (Free, Plus, Pro), tùy chọn "Improve the model for everyone" mặc định bật. Tắt đi thì các cuộc trò chuyện sẽ không dùng để huấn luyện, nhưng việc đó **không xóa** các cuộc trò chuyện đã lưu.
-- Gửi phản hồi bằng nút thích hoặc không thích có thể khiến toàn bộ cuộc trò chuyện liên quan đủ điều kiện được dùng để huấn luyện, kể cả khi bạn đã tắt tùy chọn.
-- Chat tạm thời (Temporary Chat) không hiện trong lịch sử, không tạo hay cập nhật bộ nhớ và không dùng để cải thiện mô hình, nhưng có thể được giữ tối đa 30 ngày vì mục đích an toàn.
-- Không gian làm việc loại Business, Enterprise, Edu theo mặc định không dùng nội dung để huấn luyện mô hình, và tổ chức có thể đặt chính sách lưu giữ riêng.
+**Hỏi: Tin nhắn của tôi đi đâu khi bấm Enter?**
+Đáp: Văn bản của bạn, cùng tệp hoặc ảnh nếu có, đến máy chủ của nhà cung cấp. Mô hình tạo câu trả lời từ tin nhắn và phần hội thoại trước đó, gọi là [ngữ cảnh](@guide:context), sau khi cắt văn bản thành [token](@guide:tokens). Trong cuộc chat bình thường, hội thoại được lưu vào lịch sử tài khoản. Nếu bật bộ nhớ, một số điều có thể được mang sang các cuộc sau. Chặng này nghĩa là văn bản của bạn không còn chỉ nằm trong tay bạn.
 
-Đây là bản tóm tắt, không thay cho trang gốc. Nếu bạn dùng ChatGPT qua công ty, hãy hỏi bộ phận CNTT xem công ty cấp loại tài khoản nào và có quy định gì.
+**Hỏi: Nội dung của tôi có dùng để huấn luyện không?**
+Đáp: Theo trang [Data controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) (kiểm tra 2026-12-02), với tài khoản cá nhân Free, Plus, Pro thì tùy chọn "Improve the model for everyone" mặc định bật, tức nội dung có thể dùng để cải thiện mô hình trừ khi bạn tắt trong Settings, mục Data controls. Không gian làm việc Business, Enterprise, Edu được mô tả là mặc định không dùng để huấn luyện.
 
-## Rủi ro thật sự nằm ở đâu
+**Hỏi: Tắt đi thì dữ liệu bị xóa chứ?**
+Đáp: Không. Tắt chỉ chặn việc dùng để huấn luyện, không xóa các cuộc trò chuyện đã lưu. Xóa một cuộc trò chuyện thì nó biến khỏi tầm nhìn của bạn, còn các trang của nhà cung cấp mô tả thời gian bản sao có thể được giữ vì lý do an toàn hoặc pháp lý.
 
-Phần lớn sự cố không đến từ "ChatGPT bị tin tặc tấn công" mà đến từ cách người dùng sử dụng. Cơ quan NCSC của Anh khuyên không đưa thông tin nhạy cảm vào truy vấn gửi cho các mô hình ngôn ngữ công khai, và nên giả định rằng câu hỏi của bạn có thể bị lộ hoặc bị đọc. Các nhóm rủi ro chính gồm:
+**Hỏi: Chat tạm thời giải quyết hết chứ?**
+Đáp: Một phần. Nó không hiện trong lịch sử, không tạo hay cập nhật bộ nhớ và không dùng để huấn luyện, nhưng bản sao 30 ngày ở đầu bài nghĩa là nó không phải két sắt.
 
-### Dữ liệu bạn tự nhập
+**Hỏi: Có cái bẫy nào mình khó ngờ không?**
+Đáp: Có, là nút phản hồi. Theo trang trợ giúp của OpenAI, nếu bạn bấm thích hoặc không thích, cả cuộc trò chuyện gắn với phản hồi đó có thể được dùng để huấn luyện kể cả khi bạn đã tắt tùy chọn chung. Với cuộc chat nhạy cảm thì đừng bấm.
 
-Thông tin cá nhân, hợp đồng, mã nguồn nội bộ, dữ liệu khách hàng, mật khẩu hay khóa API đều không nên dán vào chatbot công khai. Nếu một thứ gây rắc rối khi bị công khai, đừng gõ nó vào.
+**Hỏi: Tuyệt đối không nên gõ gì?**
+Đáp: Hãy coi ô chat như bưu thiếp chứ không phải phong bì dán kín. Đừng gõ mật khẩu, mã xác thực một lần, cụm khôi phục ví hay khóa API. Đừng gõ số căn cước, số hộ chiếu, thẻ ngân hàng. Đừng gõ thông tin riêng của người khác, như hồ sơ bệnh án hay chuyện pháp lý của khách hàng. Đừng gõ tài liệu mật của công ty nếu tổ chức chưa duyệt công cụ và gói đó. Và đừng gõ điều gì bạn không muốn bị đọc to trong một cuộc họp. Khi cần nhờ xử lý văn bản nhạy cảm, hãy thay tên, số và địa điểm bằng ký hiệu như [KHÁCH A], [SỐ TIỀN], rồi tự điền lại thông tin thật. Thói quen này được nói kỹ hơn trong bài [dùng AI an toàn](@guide:safety).
 
-### Câu trả lời sai nhưng nghe rất tự tin
+## Câu hỏi về độ chính xác
 
-Mô hình có thể bịa chi tiết, trích dẫn không tồn tại hoặc sai về luật, y tế, tài chính. Đây là vấn đề về độ tin cậy, không phải quyền riêng tư, nhưng cũng là một dạng "không an toàn". Hãy đọc [bài về ảo giác của AI](@guide:hallucination) và dùng [danh sách kiểm tra thông tin AI](@res:hallucination) để kiểm chứng.
+**Hỏi: Tin được những gì nó nói không?**
+Đáp: Không nên tin mù quáng. Nó có thể viết văn trôi chảy mà sai, gọi là ảo giác. Một nghiên cứu về trích dẫn thư mục do ChatGPT tạo ra, đăng ở [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) (Walters và Wilder, 2023), tìm thấy sự bịa đặt và sai sót trong các tài liệu tham khảo; hãy đọc bài gốc để biết tỉ lệ chính xác và mô hình được thử. Điều gì quan trọng, nhất là y tế, pháp lý, tài chính, học thuật, thì phải kiểm chứng.
 
-### Tài khoản và tiện ích bên ngoài
+**Hỏi: Làm sao dễ bắt lỗi hơn?**
+Đáp: Yêu cầu nó nêu nguồn, nói rõ mức chắc chắn và lập luận từng bước. Cách đặt câu có trong bài [viết prompt tốt hơn](@guide:prompts), còn cách nhận ra lỗi nằm ở bài [ảo giác của AI](@guide:hallucination).
 
-Mật khẩu yếu, dùng chung tài khoản, hoặc cài tiện ích trình duyệt "ChatGPT miễn phí" lạ có thể lộ cuộc trò chuyện của bạn. Hãy dùng ứng dụng chính thức, bật xác thực hai lớp nếu có và cẩn trọng với các liên kết lạ.
+## Câu hỏi về tài khoản và công cụ đi kèm
 
-### Nội dung do người khác đưa vào
+**Hỏi: Rủi ro tài khoản thực tế là gì?**
+Đáp: Vệ sinh tài khoản cơ bản lo được phần lớn: mật khẩu mạnh và riêng, xác thực hai lớp, dùng ứng dụng hoặc trang chính thức thay vì các bản "ChatGPT miễn phí" nhái và tiện ích trình duyệt đòi đăng nhập của bạn, rà lại các trình kết nối hay ứng dụng đã cấp quyền và gỡ cái không dùng, và đăng xuất trên máy dùng chung.
 
-Khi bạn dán một trang web hay tệp của người lạ vào để tóm tắt, nội dung đó có thể chứa chỉ dẫn ẩn nhằm đánh lừa mô hình. Với việc quan trọng, hãy đọc kết quả với tâm thế phản biện.
+**Hỏi: Prompt injection là gì?**
+Đáp: Khi trợ lý đọc trang web hoặc tài liệu từ nguồn không đáng tin và còn có quyền dùng công cụ, văn bản ẩn trong đó có thể cố điều khiển nó. Hãy thận trọng khi cho một trợ lý như vậy quyền dùng công cụ, và dừng lại nếu câu trả lời bảo bạn bấm, chạy hay cài thứ gì.
 
-## Bảng: nên và không nên gõ gì
+## Đi sâu hơn: khớp loại dữ liệu với công tắc
 
-| Có thể gõ khá yên tâm | Nên che hoặc tránh |
-| --- | --- |
-| Câu hỏi kiến thức phổ thông | Số căn cước, hộ chiếu, số thẻ ngân hàng |
-| Văn bản công khai cần tóm tắt | Hợp đồng, tài liệu mật của công ty |
-| Ý tưởng viết lách đã bỏ tên thật | Mật khẩu, khóa API, mã nguồn nội bộ |
-| Dữ liệu mẫu giả để học công thức | Hồ sơ bệnh án, thông tin khách hàng thật |
+"Có an toàn không" trở nên trả lời được khi bạn phân loại thứ sắp dán. Bảng dưới phản ánh trang trợ giúp OpenAI kiểm tra ngày 2026-12-02; gói và mặc định có thể đổi, hãy đọc lại.
 
-## Năm bước để dùng ChatGPT an toàn hơn
+| Loại dữ liệu | Ví dụ | Cách xử lý đề xuất |
+| --- | --- | --- |
+| Công khai | Một bài báo đã đăng cần tóm tắt | Chat nào cũng được, nhớ kiểm chứng kết quả |
+| Cá nhân, rủi ro thấp | Bản nháp thư xin việc của chính bạn | Tắt huấn luyện hoặc dùng chat tạm thời, bỏ thông tin liên lạc |
+| Dữ liệu cá nhân của người khác | Chuỗi email của khách hàng | Che trước, hoặc chỉ dùng công cụ được công ty duyệt |
+| Bị quản lý hoặc bí mật | Hồ sơ bệnh án, thông tin đăng nhập, số liệu tài chính chưa công bố | Không dán vào tài khoản dùng cho người tiêu dùng |
 
-1. **Vào cài đặt dữ liệu** và xem tùy chọn cho phép dùng cuộc trò chuyện để cải thiện mô hình. Tắt đi nếu bạn không muốn.
-2. **Dùng chat tạm thời** cho những câu hỏi bạn không muốn lưu trong lịch sử, nhớ rằng nó vẫn có thể được giữ ngắn hạn vì an toàn.
-3. **Che thông tin định danh** trước khi dán: thay tên thật bằng "Khách A", số tiền thật bằng số mẫu khi chỉ cần cấu trúc.
-4. **Kiểm chứng điều quan trọng** bằng nguồn gốc, đặc biệt là số liệu, luật và lời khuyên chuyên môn.
-5. **Dọn lịch sử định kỳ** và kiểm tra quy định của nơi làm việc trước khi dùng cho dữ liệu công ty.
+**Biết mỗi công tắc không làm gì.** Tắt huấn luyện không phải xóa. Chat tạm thời giữ cuộc trò chuyện ngoài lịch sử và ngoài huấn luyện nhưng một bản có thể được giữ tối đa 30 ngày. Xóa một cuộc chat không đảm bảo biến mất ngay ở mọi nơi. Business, Enterprise, Edu mặc định không dùng để huấn luyện, nhưng điều đó không xóa quy định lưu giữ và quyền truy cập riêng của nơi bạn làm việc.
 
-## Đi sâu hơn: phân loại dữ liệu và che trước khi dán
-
-**Khung quyết định theo loại dữ liệu.** Thay vì hỏi chung chung "an toàn không", hãy hỏi "loại dữ liệu này cho phép đi đâu":
-
-| Loại dữ liệu | Cách xử lý hợp lý |
-| --- | --- |
-| Công khai (bài báo, tài liệu đã đăng) | Dán thoải mái, nhớ kiểm chứng kết quả |
-| Nội bộ nhưng không nhạy cảm | Chỉ dùng tài khoản công ty cấp, theo quy định của công ty |
-| Cá nhân, khách hàng, hợp đồng | Che định danh trước, hoặc dùng công cụ được công ty duyệt |
-| Mật khẩu, khóa API, bệnh án, số thẻ | Không bao giờ dán |
-
-Lý do tài khoản quan trọng: theo trang trợ giúp của OpenAI, không gian làm việc Business, Enterprise, Edu mặc định không dùng nội dung để huấn luyện, còn tài khoản cá nhân thì mặc định cho phép. Cùng một đoạn văn, hai loại tài khoản cho hai mức rủi ro khác nhau.
-
-**Script che nhanh (Python 3, chạy trên máy bạn, không gửi gì đi đâu):**
+**Script che nhanh.** Biểu thức chính quy bắt được các dạng định danh dễ thấy trước khi bạn dán. Lưu thành `redact.py` và chạy `python3 redact.py < ban_nhap.txt`, mọi thứ chạy trên máy bạn:
 
 ```python
 # redact.py - che thông tin dễ nhận ra trước khi dán vào chatbot
-# Dùng: python3 redact.py < ban_nhap.txt
 import re, sys
 
 RULES = [
     (r"[\w.+-]+@[\w-]+\.[\w.-]+", "[EMAIL]"),
-    (r"sk-[A-Za-z0-9_-]{16,}", "[API_KEY]"),               # dạng khóa phổ biến, chỉnh theo nhà cung cấp của bạn
-    (r"(?<!\d)(?:\d[ -]?){13,19}(?!\d)", "[SO_THE]"),       # số thẻ 13-19 chữ số
-    (r"(?<!\d)\d{12}(?!\d)", "[SO_DINH_DANH]"),             # dãy 12 chữ số (ví dụ căn cước)
-    (r"(?<!\d)(?:\+84|0)\d{9}(?!\d)", "[SDT]"),            # số điện thoại Việt Nam
+    (r"sk-[A-Za-z0-9_-]{16,}", "[API_KEY]"),            # dạng khóa phổ biến, chỉnh theo nhà cung cấp của bạn
+    (r"(?<!\d)(?:\d[ -]?){13,19}(?!\d)", "[SO_THE]"),    # số thẻ 13-19 chữ số
+    (r"(?<!\d)\d{12}(?!\d)", "[SO_DINH_DANH]"),          # dãy 12 chữ số (ví dụ căn cước)
+    (r"(?<!\d)(?:\+84|0)\d{9}(?!\d)", "[SDT]"),         # số điện thoại Việt Nam
 ]
 
 text = sys.stdin.read()
@@ -112,51 +101,45 @@ for pattern, label in RULES:
 print(text)
 ```
 
-Script chỉ bắt các mẫu có định dạng cố định. Nó **không** bắt tên người, tên công ty, địa chỉ hay một câu như "dự án X sắp thâu tóm Y", nên bạn vẫn phải đọc lại bằng mắt.
+Script không bắt được tên người, tên công ty, địa chỉ hay một câu như "dự án X sắp thâu tóm Y", và có thể che nhầm các dãy số dài. Hãy đọc lại kết quả trước khi dán.
 
-**Lỗi hay gặp:**
+**Những cái bẫy hay gặp:** tưởng nút phản hồi vô hại trong cuộc chat riêng tư, để bộ nhớ bật cho chủ đề công việc, cài tiện ích trình duyệt nhái có quyền đọc trang, dán cả chuỗi thư khi chỉ cần một đoạn, và che tên nhưng giữ chi tiết đủ để suy ra người (chức danh hiếm, địa điểm, số tiền đặc thù).
 
-- Tin rằng tắt "Improve the model" là xong. Nó không xóa chat đã lưu, và phản hồi thích/không thích có thể khiến cuộc trò chuyện đó được dùng để huấn luyện.
-- Che tên nhưng giữ chi tiết đủ để suy ra người (chức danh hiếm, địa điểm, số tiền đặc thù).
-- Dán đoạn văn từ web lạ rồi làm theo kết quả mà không đọc lại, vì nội dung đó có thể chứa chỉ dẫn ẩn.
-- Dùng tiện ích trình duyệt không rõ nguồn gốc có quyền đọc trang.
+**Khi lời khuyên này không phù hợp.** Nếu tổ chức của bạn cấp trợ lý AI theo hợp đồng và điều khoản xử lý dữ liệu riêng, các điều khoản đó, không phải hướng dẫn mức người dùng cá nhân ở đây, quyết định bạn được dán gì. Các trợ lý khác như Claude hay Gemini có mặc định khác, và việc dùng qua API theo điều khoản riêng. Với dữ liệu thuộc diện luật bắt buộc (y tế, tài chính, dữ liệu trẻ em), che bằng script là chưa đủ; hãy hỏi bộ phận pháp chế.
 
-**Khi lời khuyên này không phù hợp:** nếu công ty bạn có hợp đồng và quy định riêng cho công cụ AI, quy định đó thắng bài này. Nếu dữ liệu thuộc diện luật bắt buộc (y tế, tài chính, dữ liệu trẻ em), che bằng script không đủ; hãy hỏi bộ phận pháp chế.
+## Câu hỏi cuối: vậy tôi làm gì cụ thể?
 
-Nhiều thói quen hơn có trong bài [dùng AI an toàn](@guide:safety). Nếu muốn một bản tóm tắt in ra được, hãy tải [danh sách kiểm tra an toàn miễn phí](@res:safety) ở cuối bài.
+**Hỏi: Cho tôi một quy trình dễ theo.**
+Đáp: Chạy qua bảy câu này trước khi bấm Enter. Có chứa chi tiết riêng tư của ai không? Thì thay đi. Có phải bí mật, khóa hay mật khẩu không? Thì đừng dán. Cuộc chat có nhạy cảm không? Dùng chat tạm thời hoặc xem cài đặt dữ liệu trước. Có đang ở cơ quan không? Theo chính sách AI của nơi đó. Mình có định hành động theo câu trả lời không? Thì kiểm chứng. Câu trả lời có bảo mình bấm, chạy, cài gì không? Dừng lại kiểm tra. Có định bấm phản hồi trong cuộc chat riêng tư không? Có lẽ bỏ qua.
 
-## Còn các chatbot khác thì sao?
-
-Cùng nguyên tắc áp dụng cho Claude, Gemini và các công cụ khác. Mỗi nhà cung cấp có cài đặt dữ liệu, thời gian lưu giữ và chính sách riêng, và chúng thay đổi theo thời gian. Đừng giả định rằng công cụ này giống công cụ kia. Khi thử công cụ mới, hãy tìm trang trợ giúp về dữ liệu của họ trước, và xem thêm [các công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) để biết có những lựa chọn nào. Với việc nhập liệu, bạn cũng nên học cách [viết prompt](@guide:prompt-engineering-guide) mà không cần đưa dữ liệu thật vào.
-
-Câu trả lời cho Minh là: anh không dán nguyên hợp đồng. Anh xóa tên các bên và số tiền, chỉ hỏi về cấu trúc điều khoản, rồi tự đối chiếu với bản thật. Cách làm đó vừa tiện vừa hạn chế rủi ro.
+Để có bản in ra được, hãy tải [danh sách kiểm tra an toàn miễn phí](@res:safety), dễ chia sẻ cho người thân, sinh viên hay một nhóm vừa bắt đầu dùng chatbot. Nếu còn đang chọn công cụ, [các công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) là điểm khởi đầu, và [hướng dẫn kỹ thuật viết prompt](@guide:prompt-engineering-guide) giúp bạn khai thác tốt mà không phải đưa dữ liệu thật vào. Kiểm chứng điều quan trọng bằng [danh sách kiểm tra thông tin AI](@res:hallucination). Về chính sách tài khoản cá nhân, NCSC của Anh cũng [khuyên đừng đưa thông tin nhạy cảm vào các mô hình công khai](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk).
 
 ## Tóm tắt nhanh
 
-- ChatGPT không "tự nhiên nguy hiểm" hay "tuyệt đối an toàn". Mức rủi ro phụ thuộc vào dữ liệu bạn nhập và cài đặt bạn chọn.
-- Tin nhắn của bạn được gửi đến máy chủ của nhà cung cấp và thường được lưu trong lịch sử.
-- Tắt tùy chọn cải thiện mô hình không xóa cuộc trò chuyện đã lưu, và chat tạm thời vẫn có thể được giữ ngắn hạn vì an toàn.
-- Không nhập thông tin nhạy cảm, bí mật công ty, mật khẩu hay khóa API.
-- Luôn kiểm chứng câu trả lời quan trọng vì mô hình có thể sai.
+- "ChatGPT có an toàn không" thực ra là bốn câu hỏi: quyền riêng tư, độ chính xác, bảo mật tài khoản và hành vi.
+- Với gói cá nhân, nội dung có thể dùng để cải thiện mô hình trừ khi bạn tắt công tắc dữ liệu; gói doanh nghiệp được mô tả là mặc định không dùng để huấn luyện.
+- Chat tạm thời và tùy chọn "Improve the model for everyone" là hai công tắc riêng, và nút phản hồi có tác động riêng.
+- Không dán mật khẩu, khóa, số định danh hay thông tin riêng của người khác.
+- Luôn kiểm chứng câu trả lời quan trọng, và bảo vệ tài khoản bằng mật khẩu mạnh cùng xác thực hai lớp.
 
 ## Câu hỏi thường gặp
 
 ### ChatGPT có đọc và lưu cuộc trò chuyện của tôi không?
 
-Cuộc trò chuyện thường được lưu trong lịch sử tài khoản, trừ khi bạn dùng chat tạm thời. Việc nội dung có được dùng để huấn luyện hay không phụ thuộc vào loại tài khoản và cài đặt của bạn. Hãy xem trang Data Controls của OpenAI để biết chính sách hiện hành.
+Cuộc trò chuyện thường được lưu trong lịch sử tài khoản để bạn quay lại, trừ khi dùng chat tạm thời. Việc nội dung có được dùng để huấn luyện hay không phụ thuộc vào loại tài khoản và cài đặt. Hãy xem trang Data controls của OpenAI để biết chính sách hiện hành.
 
 ### Tắt lịch sử trò chuyện có xóa dữ liệu của tôi không?
 
 Không nhất thiết. Theo tài liệu của OpenAI, tắt tùy chọn cải thiện mô hình không xóa hay ẩn các cuộc trò chuyện đã lưu. Chat tạm thời không hiện trong lịch sử nhưng vẫn có thể được giữ tối đa 30 ngày vì mục đích an toàn.
 
-### Có nên nhập thông tin công ty vào ChatGPT không?
+### ChatGPT có đọc được tệp và mật khẩu trên máy tôi không?
 
-Chỉ khi công ty cho phép và bạn dùng loại tài khoản được duyệt. Nếu không chắc, hãy giả định đó là thông tin không được đưa ra ngoài và hỏi bộ phận CNTT hoặc pháp chế trước.
+Nó chỉ làm việc với thứ bạn tải lên hoặc dán vào cuộc trò chuyện, hay các trình kết nối bạn đã chủ động bật. Nó không tự thấy thiết bị hay mật khẩu đã lưu của bạn, nên đừng bao giờ dán mật khẩu hoặc bí mật vào ô chat.
 
-### ChatGPT có bị hack không?
+### Bản trả phí có an toàn hơn bản miễn phí không?
 
-Mọi dịch vụ trực tuyến đều có rủi ro, nhưng sự cố thường gặp hơn là lộ tài khoản do mật khẩu yếu hoặc tiện ích giả mạo. Hãy dùng mật khẩu riêng, bật xác thực hai lớp nếu có và chỉ dùng ứng dụng chính thức.
+Gói cá nhân trả phí và gói doanh nghiệp là hai thứ khác nhau. OpenAI mô tả các không gian Business, Enterprise, Edu mặc định không dùng để huấn luyện, còn gói cá nhân phụ thuộc cài đặt dữ liệu của bạn. Hãy xem trang của gói đó thay vì cho rằng trả tiền là tự đổi quyền riêng tư.
 
-### Trẻ em có dùng ChatGPT an toàn được không?
+### Có dùng ChatGPT cho tài liệu công việc được không?
 
-Hãy kiểm tra độ tuổi tối thiểu và điều khoản của dịch vụ, và có người lớn đồng hành. Trẻ cần được hướng dẫn không chia sẻ thông tin cá nhân và biết rằng câu trả lời của AI có thể sai.
+Chỉ khi nơi bạn làm việc cho phép. Nhiều tổ chức có công cụ, gói và quy tắc riêng về dữ liệu mật. Nếu không chắc, hãy hỏi bộ phận CNTT hoặc pháp chế trước khi dán bất kỳ tài liệu nào của khách hàng hay công ty.

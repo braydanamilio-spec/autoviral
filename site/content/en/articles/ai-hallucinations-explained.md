@@ -1,6 +1,6 @@
 ---
 id: hallucination
-title: AI Hallucinations Explained: Why Models Make Things Up
+title: AI Hallucinations: 7 Mistakes People Make and the Fixes
 description: What AI hallucinations are, why they happen, where the risk is highest and the habits that help you catch and reduce made-up answers.
 date: 2026-11-27
 order: 10
@@ -8,76 +8,58 @@ resource: hallucination
 related: rag, prompts, tokens
 value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
 verified: 2026-12-02
+format: mistakes
+opening: generic-you-situation
 sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-You ask an AI assistant for a source and it gives you a neat citation, with authors, a journal and a year. You search for it and the paper does not exist. This is a **hallucination**: output that sounds fluent and confident but is false, unsupported or invented. Researchers have studied it for years, for example in the [survey of hallucination in natural language generation](https://arxiv.org/abs/2202.03629). It is one of the most important limits to understand if you use AI for anything that matters.
+You ask an AI assistant for a source and it gives you a neat citation, with authors, a journal and a year. You search for it and the paper does not exist. That is a **hallucination**: output that sounds fluent and confident but is false, unsupported or invented. Researchers have studied it for years, for example in the [survey of hallucination in natural language generation](https://arxiv.org/abs/2202.03629). The model has no intention to deceive; it produced text that looked right.
 
-The good news is that hallucinations are not random magic. They follow patterns, and a few habits will catch most of them. This guide explains what is going on in plain terms and gives you a practical routine for detecting and reducing them.
+Hallucinations follow patterns, and so do the errors people make when dealing with them. Below are seven mistakes people make again and again. Each one says what happens, why it happens, and the fix.
 
-## What is an AI hallucination?
+## Mistakes about what looks right (1-3)
 
-A hallucination is an answer that is not grounded in reality or in the material you provided, yet is presented as if it were true. Common forms include:
+### Mistake 1: Treating fluent as true
 
-- an invented fact, date or name
-- a fake or wrong citation, link or quotation
-- a made-up function, setting or command in software
-- a confident summary of a document that says something the document does not say
-- a claim about an event the model could not know about
+**What happens:** a smooth, confident paragraph gets copied into a report without a check.
 
-Note that hallucinations are not lies in the human sense. The model has no intention to deceive. It simply produced text that looked right.
+**Why:** a language model is trained to predict plausible next text. Its core job is producing **plausible** text, not checking **true** text, and it uses the same confident tone for facts it knows well and facts it half-remembers. Knowledge is also compressed rather than stored as a neat database, so rare details may be blurry or missing, and there is a knowledge cutoff.
 
-## Why hallucinations happen
+**Fix:** treat every output as a draft to verify. Start with the claims that are easiest to fake: names, numbers, dates, quotes and links.
 
-At a conceptual level, a language model is trained to predict what text is likely to come next. Over huge amounts of text it learns patterns of language and a great deal of general knowledge. But its core job is producing **plausible** text, not checking **true** text.
+### Mistake 2: Trusting citations because they look like citations
 
-Several consequences follow:
+**What happens:** you keep a reference because it has a plausible author, journal and DOI-style format.
 
-- **Fluency is not evidence.** A smooth sentence can be wrong. The model uses the same confident style for facts it knows well and facts it half-remembers.
-- **Gaps get filled.** When the model lacks the information, it may still produce something that fits the pattern of an answer, such as a citation that looks like a citation.
-- **Knowledge is compressed.** Training does not store a neat database of facts. Rare details may be blurry or missing.
-- **Knowledge has a cutoff.** The model may not know about recent events unless it can search or you provide the information.
-- **Questions can push toward answers.** If you ask "What did the 2019 report by X say about Y?" the model may assume the report exists and fill in details.
+**Why:** the *format* of a citation is easy to imitate without any real paper behind it. When the model lacks the information, gaps get filled with something that fits the pattern of an answer.
 
-None of this means models are useless. It means you should treat output as a **draft to verify**, especially when stakes are high.
+**Fix:** search the title and author in a library, database or the publisher's site. If you cannot find it, assume it is not real. Open every link and read the passage that is supposed to support the claim.
 
-## Where the risk is higher
+### Mistake 3: Asking leading questions
 
-Hallucinations are not equally likely everywhere. Be extra careful with:
+**What happens:** you ask "What did the 2019 report by X say about Y?" and get a detailed summary of a report that never existed.
 
-| Higher-risk area | Why |
-| --- | --- |
-| Obscure facts | Little training material, so the model guesses |
-| Numbers, statistics and dates | Easy to produce plausible but wrong values |
-| Citations, links and quotations | The format is easy to imitate without being real |
-| Recent events | Knowledge may be out of date |
-| Niche technical details | Exact names, parameters and versions are easy to blur |
-| Legal, medical and financial specifics | Errors can cause real harm |
-| Long, multi-step reasoning | Small early mistakes carry through |
+**Why:** the question presupposes the report, so the model builds on the premise instead of challenging it.
 
-Lower risk, though never zero, includes rewriting text you supplied, brainstorming, formatting, and explaining widely known concepts.
+**Fix:** ask neutrally ("Is there a 2019 report by X about Y?") and permit a refusal: "If you are not sure, say so. Do not invent sources."
 
-## How to detect hallucinations
+## Mistakes about follow-ups and sources (4-5)
 
-Build these habits into your routine:
+### Mistake 4: Relying on "Are you sure?"
 
-1. **Look for specifics.** Names, numbers, dates, quotes and links are the claims to check first.
-2. **Verify citations yourself.** Search for the title and author in a library, database or the publisher's site. If you cannot find it, assume it is not real.
-3. **Open links.** Check that the page exists and actually says what the answer claims.
-4. **Cross-check with a second source.** Use a trusted reference, official documentation or an expert.
-5. **Ask the model to show its basis.** "Which part of the text supports this?" can reveal an unsupported claim.
-6. **Re-ask in a different way.** If the answer changes between attempts, treat it as uncertain.
-7. **Beware of too-perfect answers.** A tidy response to a vague or obscure question deserves suspicion.
+**What happens:** you push back, the model apologizes and changes a correct answer, or defends a wrong one.
 
-For a printable routine, use our free fact-check checklist at the end of this guide.
+**Why:** a second answer is another generation of plausible text, not an audit of the first.
 
-## How to reduce hallucinations
+**Fix:** ask for the basis instead: "Quote the sentence in the text that supports this." Or re-ask in a different way. If the answer changes between attempts, treat it as uncertain. Better still, check against an independent source.
 
-You cannot eliminate them, but you can lower the odds.
+### Mistake 5: Not giving the model the source text
 
-### Give the model the source text
+**What happens:** you ask about a document from memory and get a confident summary that says something the document does not say.
 
-The strongest technique is to supply the material and ask the model to answer **only from it**. For example:
+**Why:** with no material to stand on, the model falls back on general patterns.
+
+**Fix:** supply the text and tell the model to answer only from it:
 
 ```
 Answer using only the text between the <document> tags.
@@ -89,56 +71,42 @@ Quote the sentence you used.
 </document>
 ```
 
-When the source is too big to paste, a technique called **retrieval-augmented generation** fetches relevant passages automatically. Our guide to [RAG for beginners]((@guide:rag)) explains it.
+When the source is too big to paste, [retrieval-augmented generation](@guide:rag) fetches relevant passages automatically. For long pastes, remember the [context window](@guide:context) limit and that long inputs may be used unevenly. A vague request invites filler too, so narrow the task as covered in [writing better prompts](@guide:prompts).
 
-### Ask for uncertainty and permission to say "I don't know"
+## Mistakes about how much to check (6-7)
 
-Models often try to be helpful by always answering. You can change this:
+### Mistake 6: Believing web search makes it safe
 
-- "If you are not sure, say so and explain what is uncertain."
-- "Separate what you are confident about from what you are guessing."
-- "Do not invent sources. If you cannot name a real one, say so."
+**What happens:** the assistant shows sources, so you stop checking.
 
-This does not make the model perfectly calibrated, but it reduces forced guessing.
+**Why:** a search-enabled assistant can misread a page, over-summarize it or cite a source that does not support the claim.
 
-### Make the task narrower
-
-Vague prompts invite filler. Clear, specific requests help, as covered in our guide to [writing better prompts]((@guide:prompts)). Break long jobs into steps and check each step.
-
-### Use tools that look things up
-
-Some assistants can search the web or open files. Those answers can be better grounded, but still check them: the model may misread or over-summarize a page. Prefer answers that show their sources, and open those sources.
-
-### Verify in proportion to the stakes
-
-A casual brainstorm needs little checking. A medical, legal, financial or published claim needs full verification, and often a qualified human.
-
-## A quick verification workflow
-
-1. Highlight every claim that can be checked: names, numbers, dates, quotes, links.
-2. Mark each as **checked**, **unchecked** or **removed**.
-3. Verify with a primary or authoritative source.
-4. Replace anything you cannot verify with a hedge, or delete it.
-5. Keep a note of the sources you used.
-
-## Go deeper: why the floor is not zero, and how to work with it
-
-A theoretical result by [Kalai and Vempala](https://arxiv.org/abs/2311.14648) argues that a statistically calibrated language model must hallucinate on "arbitrary" facts that cannot be derived from its training data, at roughly the rate those facts appear only once in training. In plain words: **one-off facts (a small company's founding date, a minor paper's page number) are where guessing is built in.** Treat this as a reason for caution, not as a measurement of any product.
-
-### Match the technique to the stakes
+**Fix:** open the sources and read the relevant part. Prefer answers that show their sources, and match your effort to the stakes:
 
 | Situation | Minimum routine | Trade-off |
 | --- | --- | --- |
 | Brainstorm, rewrite your own text | Skim | Fast, low protection |
 | Facts for an internal note | Open every source, spot-check numbers | Minutes per page |
-| Answers about a long document | Quote-first prompt plus a string check (below) | Longer prompts, more tokens |
+| Answers about a long document | Quote-first prompt plus a string check (below) | Longer prompts, more [tokens](@guide:tokens) |
 | Published, legal, medical, financial | Primary source plus a qualified human | Slowest, the only safe option |
 
-Anthropic's own [hallucination guidance](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) lists the same core moves: permit "I don't know", extract word-for-word quotes first, and make each claim cite a quote, and it states these reduce hallucinations but do not eliminate them.
+### Mistake 7: Checking only the first claim
+
+**What happens:** the opening sentence checks out, so the next ten go through unchecked.
+
+**Why:** in long, multi-step answers, small early mistakes carry through, and numbers, statistics and obscure details are exactly where plausible-but-wrong values hide.
+
+**Fix:** use a simple pass. Highlight every checkable claim, mark each as **checked**, **unchecked** or **removed**, verify against a primary source, replace what you cannot verify with a hedge or delete it, and keep a note of the sources.
+
+## Go deeper: the floor is not zero
+
+A theoretical result by [Kalai and Vempala](https://arxiv.org/abs/2311.14648) argues that a statistically calibrated language model must hallucinate on "arbitrary" facts that cannot be derived from its training data, at roughly the rate those facts appear only once in training. In plain words: **one-off facts (a small company's founding date, a minor paper's page number) are where guessing is built in.** Treat this as a reason for caution, not as a measurement of any product.
+
+Anthropic's own [hallucination guidance](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) lists the same core moves: permit "I don't know", extract word-for-word quotes first, and make each claim cite a quote. It states these reduce hallucinations but do not eliminate them. The [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) treats misinformation as a risk category in its own right, and for safe habits beyond facts see [using AI safely](@guide:safety).
 
 ### Verify the quotes, not the vibes
 
-A model can also invent a "quote". If you asked for quotes from a document, check that they exist. This small script (plain Python, no libraries) flags any quote that is not in your text:
+A model can invent a "quote". This small script (plain Python, no libraries) flags any quote that is not in your text:
 
 ```python
 # Placeholders: replace document.txt and the quotes list.
@@ -156,16 +124,11 @@ for q in quotes:
 
 ### A 10-question probe set for your own domain
 
-Write ten questions whose answers you already know: four common facts, three obscure ones, two with a false premise ("What did the 2019 report by X say?" when no such report exists) and one asking for a citation. Run them in the assistant you use, record right, wrong and "admitted not knowing", and repeat after a model change. This is your own measurement, so no one else's score is needed. For heavier use, see [safe AI habits](@guide:safety) and the [context window](@guide:context) limits that affect long documents.
+Write ten questions whose answers you already know: four common facts, three obscure ones, two with a false premise (a report that does not exist) and one asking for a citation. Run them in the assistant you use, record right, wrong and "admitted not knowing", and repeat after a model change. This is your own measurement, so you need no one else's score.
 
-### Common failure modes
+**When this advice does NOT apply:** for creative writing, fiction or brainstorming, "invented" content is the point and verification is pointless. For tasks with a deterministic checker (code with tests, math you can recompute), run the checker instead of a manual routine.
 
-- Trusting a citation because it has a DOI-style format.
-- Asking "are you sure?" and treating the new answer as verified.
-- Pasting a huge document and assuming every part was used equally.
-- Checking only the first claim in a long answer.
-
-**When this advice does NOT apply:** for creative writing, fiction or brainstorming, "invented" content is the point and verification is pointless. For tasks with a deterministic checker (code with tests, math you can recompute) run the checker instead of a manual routine.
+Want a printable version? Download the free [AI fact-check checklist](@res:hallucination) below.
 
 ## Key takeaways
 
@@ -174,8 +137,6 @@ Write ten questions whose answers you already know: four common facts, three obs
 - Risk rises for obscure facts, numbers, citations and recent events.
 - Check specifics, open sources and cross-check important claims.
 - Reduce risk by supplying source text, allowing "I don't know," narrowing tasks and verifying in proportion to the stakes.
-
-Want a printable version? Download the free [AI fact-check checklist](@res:hallucination) below.
 
 **Sources (checked 2026-12-02)**
 

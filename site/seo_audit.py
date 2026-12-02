@@ -291,6 +291,32 @@ def main():
             check(len(re.findall(r"^### ", body.split(h2[-1])[-1] if h2 else "", re.M)) >= 3, "last H2 must be an FAQ with >=3 questions: " + cx)
             check(len(re.findall(r"\]\(@(?:guide|res|page):", body)) >= 5, "need >=5 internal @refs: " + cx)
             check(len(set(re.findall(r"\]\((https?://[^)\s]+)", body)) | {x.rsplit("|", 1)[1] for x in fm.get("sources", "").split(";;") if "|http" in x}) >= 3, "need >=3 distinct external URLs (body + sources): " + cx)
+    # ---- variety gate: every EN/VI article declares `format:`; no 3+ of the same format / opening in any window of 10 (by date); checklists <= 1 in 5
+    byl = {}
+    for fp in glob.glob(os.path.join(ROOT, "content", "*", "articles", "*.md")):
+        lg = fp.split(os.sep)[-3]
+        raw = open(fp, encoding="utf-8").read()
+        mm = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+        if not mm: continue
+        fm = {k.strip(): v.strip() for k, v in (ln.split(":", 1) for ln in mm.group(1).split("\n") if ":" in ln)}
+        pa = fm.get("publish_at") or ((fm.get("publish_date") or fm.get("date", "")) + "T00:00")
+        if pa > now: continue
+        first = re.sub(r"[^\w ]", "", mm.group(2).strip().split("\n")[0].lower()).split()[:2]
+        byl.setdefault(lg, []).append((pa, fm.get("format", ""), fm.get("opening", ""), os.path.basename(fp)))
+    for lg, arr in byl.items():
+        arr.sort()
+        if lg in ("en", "vi"):
+            for pa, f_, op_, fn in arr:
+                check(bool(f_), "article lacks `format:` front matter: %s/%s" % (lg, fn))
+        for k in range(len(arr)):
+            win = arr[max(0, k - 9):k + 1]
+            for idx, label in ((1, "format"), (2, "opening")):
+                vals = [w[idx] for w in win if w[idx]]
+                for v in set(vals):
+                    if vals.count(v) >= (3 if idx == 1 else 4) and win[-1][idx] == v:
+                        check(False, "variety: %s '%s' repeated %dx within 10 items (%s/%s)" % (label, v, vals.count(v), lg, win[-1][3]))
+        fmts = [a[1] for a in arr if a[1]]
+        if fmts: check(fmts.count("checklist") * 5 <= len(fmts) + 4, "variety: too many checklist-format articles in %s" % lg)
     NOTES.append("scheduled: %d future articles held back (none leaked) | %d scheduled-style articles due/published" % (len(future), len(due)))
     # sitemap / robots / feeds
     sm = open(os.path.join(PUB, "sitemap.xml"), encoding="utf-8").read()

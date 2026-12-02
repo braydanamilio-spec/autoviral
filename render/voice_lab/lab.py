@@ -738,8 +738,63 @@ def cmd_quick():
     print(key)
 
 
+DESIGN = {
+    "en": "Young energetic male tech reviewer, warm and friendly, fast-paced, clear natural American English, confident.",
+    "de": "Young energetic male tech reviewer with a native German accent, warm and friendly, quick pace, natural and clear.",
+    "pt-BR": "Young energetic male tech reviewer with a native Brazilian Portuguese accent, warm and friendly, quick pace, natural and clear.",
+    "fr": "Young energetic male tech reviewer with a native French accent from France, warm and friendly, quick pace, natural and clear.",
+}
+Q3NAMES = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "French"}
+
+
+def cmd_voices2(part):
+    """voices2: qwen = Qwen3 0.6B CustomVoice Aiden en/pt/de/fr (+speaker list); design = Qwen3 1.7B VoiceDesign en/pt/de/fr; vieneu = vi Mai Anh / Hai Dang / Thien Minh. Same 3 sentences, x1.22 chain, ASR CER."""
+    import numpy as np, soundfile as sf, torch
+    od = os.path.join(OUT, "voices2_" + part); os.makedirs(od, exist_ok=True); rep = {}
+
+    def finish(lang, key, wavs, wall, total, extra=None):
+        out = os.path.join(od, key + ".mp3"); build_track(lang, key, wavs, out)
+        hyp = asr_text(out, lang.split("-")[0])
+        rep[key] = {"cer": cer(" ".join(TEXTS[lang]), hyp), "dur_s": round(dur(out), 2), "rtf": round(wall / total, 2), "asr": hyp, **(extra or {})}
+
+    if part == "vieneu":
+        from vieneu import Vieneu
+        tts = Vieneu(); voices = [tuple(v) if isinstance(v, (list, tuple)) else (str(v), v) for v in tts.list_preset_voices()]
+        rep["all_voices"] = [[str(a), str(b)] for a, b in voices]
+        for want in ("Mai Anh", "Hải Đăng", "Thiện Minh"):
+            try:
+                vid = next((b for a, b in voices if ascii_name(str(a)).lower() == ascii_name(want).lower() or ascii_name(str(b)).lower() == ascii_name(want).lower()), want)
+                key = "voices2_vi_vieneu_" + ascii_name(want); d = cand_dir("vi", key); t1 = time.time(); wavs = []
+                for i, t in enumerate(TEXTS["vi"], 1):
+                    a = tts.infer(text=t, voice=vid, temperature=0.8); w = os.path.join(d, f"raw{i}.wav"); tts.save(a, w); to_wav(w, os.path.join(d, f"s{i}.wav")); wavs.append(os.path.join(d, f"s{i}.wav"))
+                wall = time.time() - t1; finish("vi", key, wavs, wall, sum(dur(w) for w in wavs), {"voice": str(vid)})
+            except Exception as e:
+                traceback.print_exc(); rep[want] = {"error": repr(e)[:200]}
+    else:
+        from qwen_tts import Qwen3TTSModel
+        mid = "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice" if part == "qwen" else "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+        t0 = time.time(); model = Qwen3TTSModel.from_pretrained(mid, device_map="cpu", dtype=torch.float32); rep["load_s"] = round(time.time() - t0, 1)
+        for fn in ("get_supported_speakers", "get_supported_languages"):
+            try: rep[fn] = getattr(model, fn)()
+            except Exception as e: rep[fn] = repr(e)[:100]
+        for lang in ("en", "pt-BR", "de", "fr"):
+            tag = {"pt-BR": "pt"}.get(lang, lang)
+            key = f"voices2_{tag}_" + ("qwen3_aiden" if part == "qwen" else "qwen3design")
+            try:
+                d = cand_dir(lang, key); t1 = time.time(); wavs = []
+                for i, t in enumerate(TEXTS[lang], 1):
+                    if part == "qwen": w_, r = model.generate_custom_voice(text=t, language=Q3NAMES[lang], speaker="Aiden")
+                    else: w_, r = model.generate_voice_design(text=t, language=Q3NAMES[lang], instruct=DESIGN[lang])
+                    a = np.asarray(w_[0] if isinstance(w_, (list, tuple)) else w_).squeeze(); w = os.path.join(d, f"raw{i}.wav"); sf.write(w, a, r); to_wav(w, os.path.join(d, f"s{i}.wav")); wavs.append(os.path.join(d, f"s{i}.wav"))
+                wall = time.time() - t1; finish(lang, key, wavs, wall, sum(dur(w) for w in wavs), {"instruct": DESIGN[lang]} if part == "design" else None)
+            except Exception as e:
+                traceback.print_exc(); rep[key] = {"error": repr(e)[:300]}
+    json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1, default=str); print(json.dumps(rep, ensure_ascii=False, indent=1, default=str)[:4000])
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
+    if c == "voices2": cmd_voices2(sys.argv[2]); sys.exit()
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()
     if c == "analyze": cmd_analyze(); sys.exit()
