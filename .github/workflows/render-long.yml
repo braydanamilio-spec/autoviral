@@ -48,9 +48,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4         # model weights (Qwen3 / Kokoro / VieNeu / faster-whisper) + piper voices
+      - uses: actions/cache@v6         # model weights (Qwen3 / Kokoro / VieNeu / faster-whisper) + piper voices
         with: { path: "~/.cache/huggingface\npiper_models", key: "tts-models-${{ matrix.lang }}-v1" }
-      - uses: actions/cache/restore@v4  # sentence-level audio cache (hash of text+voice+params) -> changing visuals/subtitles never re-voices
+      - uses: actions/cache/restore@v6  # sentence-level audio cache (hash of text+voice+params) -> changing visuals/subtitles never re-voices
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-${{ github.run_id }}", restore-keys: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-" }
       - name: Install voice deps
         run: |
@@ -63,7 +63,7 @@ jobs:
           echo "- $SLUG.$LANG_ shard $SHARD: install deps $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Voice (fails loudly on silence / missing audio)
         run: cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --shard "$SHARD/$NSH"
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: always()
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v4
@@ -87,9 +87,9 @@ jobs:
           eval "$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json" | sed 's/^/export /')"
           [ "$TORCH" = 1 ] && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           eval pip install -q $PIP
-      - uses: actions/cache/restore@v4   # per-file audio cache (hero scripts synthesise here)
+      - uses: actions/cache/restore@v6   # per-file audio cache (hero scripts synthesise here)
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-${{ github.run_id }}", restore-keys: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-" }
-      - uses: actions/cache/restore@v4   # ONE global ElevenLabs budget counter per month
+      - uses: actions/cache/restore@v6   # ONE global ElevenLabs budget counter per month
         with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.slug }}-${{ matrix.lang }}", restore-keys: "el-budget-${{ needs.plan.outputs.month }}-" }
       - uses: actions/download-artifact@v4   # mp3 (+ word timestamps) from the TTS jobs
         if: ${{ !matrix.hero }}
@@ -107,10 +107,10 @@ jobs:
           python3 render_long.py --check "long/$SLUG.$LANG_.json"
           mkdir -p ../out/long
           python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long
-      - uses: actions/cache/save@v4      # save even if render failed -> synthesised audio / chars never re-billed
+      - uses: actions/cache/save@v6      # save even if render failed -> synthesised audio / chars never re-billed
         if: ${{ always() && matrix.hero }}
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-${{ github.run_id }}" }
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: always()
         with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.slug }}-${{ matrix.lang }}" }
       - uses: actions/upload-artifact@v4

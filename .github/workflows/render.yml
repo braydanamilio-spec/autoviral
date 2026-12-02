@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil
-      - uses: actions/cache@v4   # RESTORE before rendering (QA P0): keep generated voice mp3s -> no repeated ElevenLabs characters
+      - uses: actions/cache@v6   # RESTORE before rendering (QA P0): keep generated voice mp3s -> no repeated ElevenLabs characters
         with:
           path: out/audio
           key: audio-${{ inputs.slug }}-${{ github.run_id }}

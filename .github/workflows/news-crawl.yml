@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - uses: actions/cache@v4            # ETags / robots.txt / autosuggest cache: never committed
+      - uses: actions/cache@v6            # ETags / robots.txt / autosuggest cache: never committed
         with: { path: pipeline/.cache, key: "news-cache-${{ github.run_id }}", restore-keys: "news-cache-" }
       - name: Offline self-tests (manual runs only)
         if: ${{ github.event_name == 'workflow_dispatch' }}

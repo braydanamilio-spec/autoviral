@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-d2-qwen-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-d2-kokoro-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2'
@@ -76,7 +76,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -95,7 +95,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -113,7 +113,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-cv-clone-v1 }
       - uses: actions/download-artifact@v4
         with: { name: voice-lab-clonevi-ref, path: render/voice_lab/in/clonevi_ref }
@@ -134,7 +134,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-v2-design-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts
@@ -151,7 +151,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -168,7 +168,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-v2-qwen-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts
@@ -185,7 +185,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-v2-design-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts
@@ -203,7 +203,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-analyze-v1 }
       - uses: actions/download-artifact@v4
         with: { name: voice-lab-emotion-kokoro, path: render/voice_lab/in/emotion_kokoro, run-id: 46826750208, github-token: "${{ github.token }}", repository: "${{ github.repository }}" }
@@ -222,7 +222,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-emo-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -239,7 +239,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-emo-kokoro-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2'
@@ -256,7 +256,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -273,7 +273,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-r2-qwenvi-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts
@@ -290,7 +290,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-r2-kokoro-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - run: pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2'
@@ -307,7 +307,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -322,7 +322,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-chatterbox-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q soundfile numpy && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts
@@ -339,7 +339,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-qwen3-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox libsox-fmt-all
       - run: pip install -q soundfile numpy && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts
@@ -356,7 +356,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -397,7 +397,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface\nrender/voice_lab/piper_models", key: voicelab-light-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q edge-tts piper-tts soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9.2"
@@ -418,7 +418,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-vieneu-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
@@ -436,7 +436,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface", key: voicelab-vixtts-v1 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q edge-tts soundfile numpy && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q coqui-tts
@@ -457,7 +457,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: "~/.cache/huggingface\n~/.cache/torch", key: voicelab-merge-v1 }
       - uses: actions/download-artifact@v4
         with: { pattern: 'raw-*', path: render/voice_lab/raw, merge-multiple: true }
