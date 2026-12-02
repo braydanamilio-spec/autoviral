@@ -1,0 +1,726 @@
+{
+ "categories": {
+  "basics": {
+   "en": "AI Basics",
+   "vi": "Kiến thức nền tảng AI",
+   "d_en": "How tokens, context windows, caching and settings work.",
+   "d_vi": "Token, cửa sổ ngữ cảnh, caching và các tham số hoạt động thế nào."
+  },
+  "prompting": {
+   "en": "Prompting",
+   "vi": "Viết prompt",
+   "d_en": "Prompts, system prompts, accuracy and choosing between prompting, RAG and fine-tuning.",
+   "d_vi": "Prompt, system prompt, độ chính xác và chọn giữa prompt, RAG, fine-tuning."
+  },
+  "agents-tools": {
+   "en": "Agents and Tools",
+   "vi": "Agent và công cụ",
+   "d_en": "AI agents, RAG, MCP and Claude Code.",
+   "d_vi": "AI agent, RAG, MCP và Claude Code."
+  },
+  "workflows": {
+   "en": "Workflows and Safety",
+   "vi": "Quy trình và an toàn",
+   "d_en": "Free workflows, automation, choosing assistants and using AI safely.",
+   "d_vi": "Quy trình miễn phí, tự động hóa, chọn trợ lý AI và dùng AI an toàn."
+  }
+ },
+ "articles": {
+  "tokens": {
+   "category": "basics",
+   "tags": {
+    "en": [
+     "tokens",
+     "cost",
+     "beginners"
+    ],
+    "vi": [
+     "token",
+     "chi phí",
+     "người mới"
+    ]
+   },
+   "flow": {
+    "en": "Your text>Tokenizer splits it>Token IDs>Model predicts next token>Answer",
+    "vi": "Văn bản của bạn>Tokenizer cắt nhỏ>Mã token>Mô hình đoán token tiếp theo>Câu trả lời"
+   },
+   "glance": {
+    "en": "Rule of thumb=1 token is about 4 English characters|Counted=input and output together|Billing=most APIs charge per token",
+    "vi": "Quy tắc ước lượng=1 token khoảng 4 ký tự tiếng Anh|Cách tính=gồm cả đầu vào và đầu ra|Chi phí=hầu hết API tính theo token"
+   },
+   "refs": [
+    {
+     "title": "OpenAI Help: What are tokens and how to count them",
+     "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+    },
+    {
+     "title": "OpenAI Tokenizer (interactive counter)",
+     "url": "https://platform.openai.com/tokenizer"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "tokens",
+     "token",
+     "token counter"
+    ],
+    "vi": [
+     "token",
+     "tokens"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "context": {
+   "category": "basics",
+   "tags": {
+    "en": [
+     "context window",
+     "memory",
+     "tokens"
+    ],
+    "vi": [
+     "cửa sổ ngữ cảnh",
+     "bộ nhớ",
+     "token"
+    ]
+   },
+   "flow": {
+    "en": "System rules>Chat history>Files and tool results>Your question>Reply uses the same window",
+    "vi": "Luật hệ thống>Lịch sử chat>Tệp và kết quả công cụ>Câu hỏi của bạn>Câu trả lời dùng chung cửa sổ"
+   },
+   "glance": {
+    "en": "Window=max tokens per request|Includes=input and output|Fix=summarize or start a new chat",
+    "vi": "Cửa sổ=số token tối đa mỗi yêu cầu|Gồm=cả đầu vào và đầu ra|Cách xử lý=tóm tắt hoặc mở chat mới"
+   },
+   "refs": [
+    {
+     "title": "Anthropic docs: Context windows",
+     "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+    },
+    {
+     "title": "Lost in the Middle (Liu et al., arXiv)",
+     "url": "https://arxiv.org/abs/2307.03172"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "context window",
+     "context windows",
+     "context length",
+     "conversation history"
+    ],
+    "vi": [
+     "cửa sổ ngữ cảnh",
+     "context window",
+     "độ dài ngữ cảnh",
+     "ngữ cảnh"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "caching": {
+   "category": "basics",
+   "tags": {
+    "en": [
+     "prompt caching",
+     "cost",
+     "latency"
+    ],
+    "vi": [
+     "prompt caching",
+     "chi phí",
+     "độ trễ"
+    ]
+   },
+   "flow": {
+    "en": "Stable prefix>Cache write>Next request, same prefix>Cache read>Only the new question is processed",
+    "vi": "Phần đầu ổn định>Ghi cache>Yêu cầu sau, cùng phần đầu>Đọc cache>Chỉ xử lý câu hỏi mới"
+   },
+   "glance": {
+    "en": "Match=identical prefix only|Order=stable first, changing last|Check=cache read tokens in usage",
+    "vi": "Điều kiện=phần đầu phải giống hệt|Thứ tự=ổn định trước, thay đổi sau|Kiểm tra=token đọc từ cache trong usage"
+   },
+   "refs": [
+    {
+     "title": "Anthropic docs: Prompt caching",
+     "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "prompt caching",
+     "caching",
+     "cached"
+    ],
+    "vi": [
+     "prompt caching",
+     "caching",
+     "cache"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "settings": {
+   "category": "basics",
+   "tags": {
+    "en": [
+     "temperature",
+     "top-p",
+     "parameters"
+    ],
+    "vi": [
+     "temperature",
+     "top-p",
+     "tham số"
+    ]
+   },
+   "flow": {
+    "en": "Task type>Pick temperature>Set max tokens>Test a few runs>Change one thing at a time",
+    "vi": "Loại tác vụ>Chọn temperature>Đặt số token tối đa>Chạy thử vài lần>Mỗi lần đổi một thứ"
+   },
+   "glance": {
+    "en": "Temperature=controls randomness|Max tokens=caps reply length|Rule=change one setting at a time",
+    "vi": "Temperature=điều khiển độ ngẫu nhiên|Max tokens=giới hạn độ dài trả lời|Nguyên tắc=mỗi lần chỉ đổi một tham số"
+   },
+   "refs": [
+    {
+     "title": "Anthropic docs: Prompt engineering overview",
+     "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "temperature",
+     "top-p",
+     "sampling",
+     "randomness"
+    ],
+    "vi": [
+     "temperature",
+     "top-p",
+     "tham số"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "prompts": {
+   "category": "prompting",
+   "tags": {
+    "en": [
+     "prompts",
+     "prompt engineering",
+     "beginners"
+    ],
+    "vi": [
+     "prompt",
+     "kỹ thuật prompt",
+     "người mới"
+    ]
+   },
+   "flow": {
+    "en": "Goal and audience>Context>Format>Example>Review answer>Refine",
+    "vi": "Mục tiêu và người đọc>Ngữ cảnh>Định dạng>Ví dụ>Xem lại câu trả lời>Tinh chỉnh"
+   },
+   "glance": {
+    "en": "Be specific=goal, audience, format|Show=one or two examples|Iterate=targeted feedback, not try again",
+    "vi": "Cụ thể=mục tiêu, người đọc, định dạng|Minh họa=một hai ví dụ|Lặp lại=góp ý cụ thể, không chỉ nói thử lại"
+   },
+   "refs": [
+    {
+     "title": "Anthropic docs: Prompt engineering overview",
+     "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "prompt guide",
+     "better prompts",
+     "prompt engineering",
+     "prompts",
+     "prompt"
+    ],
+    "vi": [
+     "viết prompt",
+     "prompt tốt",
+     "kỹ thuật prompt",
+     "prompt"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "system-prompts": {
+   "category": "prompting",
+   "tags": {
+    "en": [
+     "system prompt",
+     "prompts",
+     "custom instructions"
+    ],
+    "vi": [
+     "system prompt",
+     "prompt",
+     "hướng dẫn tùy chỉnh"
+    ]
+   },
+   "flow": {
+    "en": "System prompt (standing rules)>User prompt (the task)>Model reply>Test and refine",
+    "vi": "System prompt (luật chung)>User prompt (nhiệm vụ)>Câu trả lời>Thử nghiệm và tinh chỉnh"
+   },
+   "glance": {
+    "en": "System prompt=standing rules and role|User prompt=the request right now|Limit=not a security boundary",
+    "vi": "System prompt=luật và vai trò cố định|User prompt=yêu cầu hiện tại|Giới hạn=không phải lớp bảo mật"
+   },
+   "refs": [
+    {
+     "title": "Anthropic docs: Prompt engineering overview",
+     "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "system prompt",
+     "system prompts",
+     "custom instructions"
+    ],
+    "vi": [
+     "system prompt",
+     "hướng dẫn tùy chỉnh"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "hallucination": {
+   "category": "prompting",
+   "tags": {
+    "en": [
+     "hallucinations",
+     "accuracy",
+     "fact-checking"
+    ],
+    "vi": [
+     "hallucination",
+     "độ chính xác",
+     "kiểm chứng"
+    ]
+   },
+   "flow": {
+    "en": "You ask>Model predicts plausible text>Check claims against sources>Add sources or fix the prompt",
+    "vi": "Bạn hỏi>Mô hình đoán văn bản hợp lý>Đối chiếu nguồn>Thêm nguồn hoặc sửa prompt"
+   },
+   "glance": {
+    "en": "Cause=predicts plausible text, not verified facts|Risky=numbers, citations, recent events|Defense=sources and verification",
+    "vi": "Nguyên nhân=đoán văn bản hợp lý, không kiểm chứng|Rủi ro cao=số liệu, trích dẫn, tin mới|Cách phòng=nguồn và kiểm chứng"
+   },
+   "refs": [
+    {
+     "title": "Survey of Hallucination in Natural Language Generation (arXiv)",
+     "url": "https://arxiv.org/abs/2202.03629"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "hallucination",
+     "hallucinations",
+     "hallucinate",
+     "made-up facts"
+    ],
+    "vi": [
+     "hallucination",
+     "bịa thông tin",
+     "ảo giác",
+     "thông tin sai"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "choose-approach": {
+   "category": "prompting",
+   "tags": {
+    "en": [
+     "RAG",
+     "fine-tuning",
+     "prompting"
+    ],
+    "vi": [
+     "RAG",
+     "fine-tuning",
+     "prompt"
+    ]
+   },
+   "flow": {
+    "en": "Try prompting first>Add RAG for knowledge>Fine-tune for behavior>Evaluate with test questions",
+    "vi": "Thử prompt trước>Thêm RAG cho kiến thức>Fine-tune cho hành vi>Đánh giá bằng câu hỏi kiểm thử"
+   },
+   "glance": {
+    "en": "Prompting=fastest first step|RAG=for facts and documents|Fine-tuning=for style and behavior",
+    "vi": "Prompt=bước đầu nhanh nhất|RAG=cho dữ kiện và tài liệu|Fine-tuning=cho phong cách và hành vi"
+   },
+   "refs": [
+    {
+     "title": "Retrieval-Augmented Generation (Lewis et al., arXiv)",
+     "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+     "title": "Anthropic docs: Prompt engineering overview",
+     "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "fine-tuning",
+     "fine-tune",
+     "fine-tuned"
+    ],
+    "vi": [
+     "fine-tuning",
+     "tinh chỉnh"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "rag": {
+   "category": "agents-tools",
+   "tags": {
+    "en": [
+     "RAG",
+     "embeddings",
+     "documents"
+    ],
+    "vi": [
+     "RAG",
+     "embedding",
+     "tài liệu"
+    ]
+   },
+   "flow": {
+    "en": "Documents>Chunks>Embeddings>Index>Question>Top chunks>Answer with sources",
+    "vi": "Tài liệu>Chia đoạn>Embedding>Chỉ mục>Câu hỏi>Đoạn liên quan nhất>Trả lời kèm nguồn"
+   },
+   "glance": {
+    "en": "Idea=look up first, then answer|Best for=facts that change|Check=test with 20 known questions",
+    "vi": "Ý tưởng=tra cứu trước rồi mới trả lời|Phù hợp=thông tin hay thay đổi|Kiểm tra=thử với 20 câu hỏi đã biết đáp án"
+   },
+   "refs": [
+    {
+     "title": "Retrieval-Augmented Generation (Lewis et al., arXiv)",
+     "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+     "title": "Anthropic docs: Embeddings",
+     "url": "https://docs.anthropic.com/en/docs/build-with-claude/embeddings"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "RAG",
+     "retrieval-augmented generation",
+     "retrieval"
+    ],
+    "vi": [
+     "RAG",
+     "truy xuất"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "agents": {
+   "category": "agents-tools",
+   "tags": {
+    "en": [
+     "AI agents",
+     "tools",
+     "automation"
+    ],
+    "vi": [
+     "AI agent",
+     "công cụ",
+     "tự động hóa"
+    ]
+   },
+   "flow": {
+    "en": "Goal>Model decides>Tool runs>Result returns>Repeat or finish",
+    "vi": "Mục tiêu>Mô hình quyết định>Công cụ chạy>Kết quả trả về>Lặp lại hoặc kết thúc"
+   },
+   "glance": {
+    "en": "Agent=model + tools + loop|Start=narrow, read-only tools|Safety=limits and human approval",
+    "vi": "Agent=mô hình + công cụ + vòng lặp|Bắt đầu=hẹp, công cụ chỉ đọc|An toàn=giới hạn và con người duyệt"
+   },
+   "refs": [
+    {
+     "title": "Anthropic: Building effective agents",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "AI agent",
+     "AI agents",
+     "agents",
+     "agent"
+    ],
+    "vi": [
+     "AI agent",
+     "agent",
+     "agents"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "mcp": {
+   "category": "agents-tools",
+   "tags": {
+    "en": [
+     "MCP",
+     "tools",
+     "agents"
+    ],
+    "vi": [
+     "MCP",
+     "công cụ",
+     "agent"
+    ]
+   },
+   "flow": {
+    "en": "AI app (client)>MCP standard>Server>Tool or data source",
+    "vi": "Ứng dụng AI (client)>Chuẩn MCP>Server>Công cụ hoặc nguồn dữ liệu"
+   },
+   "glance": {
+    "en": "MCP=open standard for connecting AI apps to tools|Pieces=client, server, tools, resources, prompts|Rule=least privilege, trusted servers only",
+    "vi": "MCP=chuẩn mở nối ứng dụng AI với công cụ|Thành phần=client, server, tools, resources, prompts|Nguyên tắc=quyền tối thiểu, chỉ dùng server tin cậy"
+   },
+   "refs": [
+    {
+     "title": "Model Context Protocol (official site)",
+     "url": "https://modelcontextprotocol.io"
+    },
+    {
+     "title": "OWASP Top 10 for LLM Applications",
+     "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "MCP",
+     "Model Context Protocol",
+     "connectors"
+    ],
+    "vi": [
+     "MCP",
+     "Model Context Protocol",
+     "trình kết nối"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "claude-code": {
+   "category": "agents-tools",
+   "tags": {
+    "en": [
+     "Claude Code",
+     "coding",
+     "terminal"
+    ],
+    "vi": [
+     "Claude Code",
+     "lập trình",
+     "terminal"
+    ]
+   },
+   "flow": {
+    "en": "Open project>Run /init for CLAUDE.md>Ask in plain language>Review permission prompts>Run tests>Read the diff",
+    "vi": "Mở dự án>Chạy /init tạo CLAUDE.md>Mô tả bằng ngôn ngữ thường>Đọc yêu cầu quyền>Chạy test>Xem diff"
+   },
+   "glance": {
+    "en": "Install=follow the official docs|Safety=Git, permissions, review diffs|Context=/clear and /compact",
+    "vi": "Cài đặt=theo tài liệu chính thức|An toàn=Git, quyền, xem diff|Ngữ cảnh=/clear và /compact"
+   },
+   "refs": [
+    {
+     "title": "Claude Code overview (official docs)",
+     "url": "https://docs.anthropic.com/en/docs/claude-code/overview"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "Claude Code",
+     "coding assistant"
+    ],
+    "vi": [
+     "Claude Code",
+     "trợ lý lập trình"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "free-workflow": {
+   "category": "workflows",
+   "tags": {
+    "en": [
+     "free tools",
+     "workflow",
+     "productivity"
+    ],
+    "vi": [
+     "công cụ miễn phí",
+     "quy trình",
+     "năng suất"
+    ]
+   },
+   "flow": {
+    "en": "Plan>Research>Draft>Edit>Visuals>Publish",
+    "vi": "Lên kế hoạch>Nghiên cứu>Viết nháp>Biên tập>Hình ảnh>Đăng"
+   },
+   "glance": {
+    "en": "Idea=chain free tools by stage|Verify=sources before you publish|Limits=free tiers change, check them",
+    "vi": "Ý tưởng=nối công cụ miễn phí theo từng giai đoạn|Kiểm chứng=nguồn trước khi đăng|Giới hạn=gói miễn phí hay đổi, hãy kiểm tra"
+   },
+   "refs": [
+    {
+     "title": "NIST AI Risk Management Framework",
+     "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "free AI tools",
+     "free tier",
+     "free tiers",
+     "free plans"
+    ],
+    "vi": [
+     "công cụ AI miễn phí",
+     "gói miễn phí"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "automation": {
+   "category": "workflows",
+   "tags": {
+    "en": [
+     "automation",
+     "n8n",
+     "workflows"
+    ],
+    "vi": [
+     "tự động hóa",
+     "n8n",
+     "quy trình"
+    ]
+   },
+   "flow": {
+    "en": "Trigger>AI step>Human check>Action>Log",
+    "vi": "Kích hoạt>Bước AI>Người kiểm tra>Hành động>Ghi nhật ký"
+   },
+   "glance": {
+    "en": "Start=one small repeatable task|Keep=a human in the loop|Log=every run so you can review",
+    "vi": "Bắt đầu=một việc nhỏ lặp lại|Giữ=con người trong vòng kiểm soát|Ghi lại=mỗi lần chạy để xem lại"
+   },
+   "refs": [
+    {
+     "title": "n8n documentation",
+     "url": "https://docs.n8n.io"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "workflow automation",
+     "automation",
+     "automate",
+     "automated"
+    ],
+    "vi": [
+     "tự động hóa",
+     "tự động"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "compare": {
+   "category": "workflows",
+   "tags": {
+    "en": [
+     "ChatGPT",
+     "Claude",
+     "Gemini"
+    ],
+    "vi": [
+     "ChatGPT",
+     "Claude",
+     "Gemini"
+    ]
+   },
+   "flow": {
+    "en": "List your tasks>Pick 3 real tasks>Run them side by side>Score the results>Check privacy and limits>Choose",
+    "vi": "Liệt kê việc của bạn>Chọn 3 việc thật>Chạy song song>Chấm điểm>Kiểm tra riêng tư và giới hạn>Chọn"
+   },
+   "glance": {
+    "en": "Method=test your own tasks|Score=accuracy, clarity, effort|Check=privacy settings and limits",
+    "vi": "Cách làm=thử việc thật của bạn|Chấm=chính xác, rõ ràng, công sức|Kiểm tra=cài đặt riêng tư và giới hạn"
+   },
+   "refs": [
+    {
+     "title": "NIST AI Risk Management Framework",
+     "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "choosing an assistant"
+    ],
+    "vi": [
+     "chọn trợ lý AI"
+    ]
+   },
+   "verified": "2026-12-02"
+  },
+  "safety": {
+   "category": "workflows",
+   "tags": {
+    "en": [
+     "privacy",
+     "security",
+     "prompt injection"
+    ],
+    "vi": [
+     "quyền riêng tư",
+     "bảo mật",
+     "prompt injection"
+    ]
+   },
+   "flow": {
+    "en": "Classify your data>Check tool settings>Share only what is needed>Verify the output>Then act",
+    "vi": "Phân loại dữ liệu>Kiểm tra cài đặt công cụ>Chỉ chia sẻ phần cần thiết>Kiểm chứng kết quả>Rồi mới hành động"
+   },
+   "glance": {
+    "en": "Never paste=passwords, keys, private data|Check=training and history settings|Verify=output before acting on it",
+    "vi": "Không dán=mật khẩu, khóa, dữ liệu riêng tư|Kiểm tra=cài đặt huấn luyện và lịch sử|Kiểm chứng=kết quả trước khi làm theo"
+   },
+   "refs": [
+    {
+     "title": "OWASP Top 10 for LLM Applications",
+     "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+    },
+    {
+     "title": "NIST AI Risk Management Framework",
+     "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+   ],
+   "anchors": {
+    "en": [
+     "use AI safely",
+     "AI safely",
+     "privacy",
+     "security"
+    ],
+    "vi": [
+     "dùng AI an toàn",
+     "bảo mật",
+     "riêng tư"
+    ]
+   },
+   "verified": "2026-12-02"
+  }
+ }
+}

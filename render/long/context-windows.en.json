@@ -1,0 +1,343 @@
+{
+ "lang": "en",
+ "tts": "edge",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 1",
+ "title": "How AI context windows really work (and why your chat gets worse)",
+ "thumb": {
+  "line1": "AI FORGETS",
+  "line2": "HERE'S WHY",
+  "badge": "?",
+  "tag": "CONTEXT WINDOWS"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "You paste a long document into an AI chat, and ten messages later it forgets what you said. Is the AI broken? No. It is working exactly as designed, and in the next few minutes you will see how.",
+     "lines": [
+      "AI CONTEXT",
+      "WINDOWS"
+     ],
+     "tag": "HOW THEY REALLY WORK"
+    },
+    {
+     "v": "quote",
+     "say": "Here is the plan. First, what a context window actually is. Then tokens, the unit it is measured in. Then what happens inside the model, and finally how to work with it instead of against it.",
+     "tag": "THE PLAN",
+     "text": "Window → Tokens → Inside the model → Practical tricks"
+    }
+   ]
+  },
+  {
+   "title": "The notepad, not a memory",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "A language model does not remember your conversation. Every time you press send, the app packs up the whole conversation so far and hands it to the model again, from scratch.",
+     "tag": "THE CORE IDEA",
+     "text": "The model is stateless. The chat app re-sends everything, every turn."
+    },
+    {
+     "v": "flow",
+     "say": "Think of it as a notepad. Your messages, the replies, any files you pasted, and the hidden instructions from the app all get written onto that notepad. The model reads the entire notepad, then writes the next piece.",
+     "title": "ONE REQUEST",
+     "nodes": [
+      "Your messages",
+      "App instructions + files",
+      "Model reads it all",
+      "Next reply"
+     ],
+     "caption": "Everything it knows right now is on the notepad"
+    },
+    {
+     "v": "stat",
+     "say": "The size of that notepad is the context window. It is the maximum amount of text the model can look at in a single request. Anything beyond it simply does not exist for the model.",
+     "value": "THE LIMIT",
+     "label": "Max text per request, input and output together"
+    },
+    {
+     "v": "compare",
+     "say": "So memory and context are different things. A person remembers last week without re-reading it. A model only knows what is on the notepad right now. Features called memory just save short notes and paste them back in.",
+     "title": "MEMORY vs CONTEXT",
+     "left": {
+      "title": "Human memory",
+      "items": [
+       "Persists between days",
+       "Recalls without re-reading",
+       "Fuzzy but lasting"
+      ]
+     },
+     "right": {
+      "title": "Context window",
+      "items": [
+       "Only this request",
+       "Must be re-sent each turn",
+       "Exact, but temporary"
+      ]
+     },
+     "bad_left": false
+    }
+   ]
+  },
+  {
+   "title": "Tokens: the unit of measure",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "The window is not measured in words or letters. It is measured in tokens. A tokenizer first cuts your text into small pieces, and each piece maps to a number the model can work with.",
+     "title": "FROM TEXT TO NUMBERS",
+     "nodes": [
+      "Raw text",
+      "Tokenizer",
+      "Pieces",
+      "Token IDs"
+     ],
+     "caption": "The model only ever sees the numbers"
+    },
+    {
+     "v": "stat",
+     "say": "In English, one token averages about four characters, or roughly three quarters of a word. So a thousand tokens is around seven hundred and fifty words, about a page and a half.",
+     "value": "≈ 750 words",
+     "label": "is about 1,000 tokens in English"
+    },
+    {
+     "v": "points",
+     "say": "Common words are often a single token. Rare words, names and code get chopped into several pieces. Numbers and emoji can be surprisingly expensive too.",
+     "title": "WHAT COSTS MORE TOKENS",
+     "items": [
+      "Rare words split into pieces",
+      "Code and symbols add up",
+      "Long numbers break apart",
+      "Emoji can take several tokens"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Language matters as well. Tokenizers were mostly built around English, so many other languages need more tokens for the same meaning. The same message in Vietnamese or Portuguese can fill more of the window.",
+     "title": "SAME MEANING, DIFFERENT COST",
+     "left": {
+      "title": "English",
+      "items": [
+       "Fewer tokens",
+       "More fits in the window"
+      ]
+     },
+     "right": {
+      "title": "Many other languages",
+      "items": [
+       "More tokens per sentence",
+       "Window fills up sooner"
+      ]
+     },
+     "bad_left": false
+    },
+    {
+     "v": "meter",
+     "say": "And the window is shared. Your question, the files, the history, and the answer being written all count toward the same total. A very long reply leaves less room for everything else.",
+     "label": "ONE SHARED BUDGET",
+     "pct": 70,
+     "color": "cyan",
+     "caption": "Input + history + output = the window"
+    },
+    {
+     "v": "quote",
+     "say": "Models that think step by step before answering use tokens for that thinking too. Those reasoning tokens occupy space just like normal text, so hard questions can consume the window quickly.",
+     "tag": "DON'T FORGET",
+     "text": "Reasoning tokens count toward the budget too."
+    }
+   ]
+  },
+  {
+   "title": "What happens inside",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Inside the model, a mechanism called attention lets every token look at the other tokens to decide what matters. That is how the word it gets linked to the right noun many sentences earlier.",
+     "title": "ATTENTION",
+     "nodes": [
+      "Token",
+      "Looks at all earlier tokens",
+      "Weights what matters",
+      "Builds meaning"
+     ],
+     "caption": "Every new token can look back at the whole notepad"
+    },
+    {
+     "v": "stat",
+     "say": "This is powerful but expensive. Naively, comparing every token with every other token grows with the square of the length. Double the text, and that part of the work roughly quadruples.",
+     "value": "2× text → 4× work",
+     "label": "Basic attention cost grows quadratically"
+    },
+    {
+     "v": "points",
+     "say": "Engineers fight this with clever tricks. Optimized attention kernels, caching of intermediate results, and sparse methods all reduce the cost. But longer input is still slower and costlier than short input.",
+     "title": "HOW LONG CONTEXT IS MADE FEASIBLE",
+     "items": [
+      "Faster attention kernels",
+      "A key-value cache of past work",
+      "Smarter, partly sparse attention",
+      "Still: longer means slower"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "The cache has a price too. To avoid recomputing the past, the model stores intermediate values for every token. That memory grows with the length of the conversation and has to sit on the graphics card.",
+     "label": "THE KEY-VALUE CACHE",
+     "pct": 55,
+     "color": "yellow",
+     "caption": "More tokens means more memory per user"
+    },
+    {
+     "v": "quote",
+     "say": "Here is the surprising part. A model can accept a huge window and still use it unevenly. Studies of long prompts found that models tend to use information at the beginning and the end better than facts buried in the middle.",
+     "tag": "LOST IN THE MIDDLE",
+     "text": "Start and end get attention. The middle gets blurry."
+    }
+   ]
+  },
+  {
+   "title": "Why long chats get worse",
+   "scenes": [
+    {
+     "v": "meter",
+     "say": "As a chat grows, the notepad fills with old messages, dead ends and corrections. Accuracy often drops as the prompt gets longer, even before you reach the official limit.",
+     "label": "A CHAT FILLING UP",
+     "pct": 88,
+     "color": "red",
+     "caption": "Noise piles up long before the limit"
+    },
+    {
+     "v": "points",
+     "say": "Several things go wrong together. Early instructions get diluted. Contradictory messages confuse it. Irrelevant material competes for attention. And at the limit, the oldest parts are cut off or summarized.",
+     "title": "WHAT GOES WRONG",
+     "items": [
+      "Early instructions get diluted",
+      "Old corrections contradict new ones",
+      "Irrelevant text distracts",
+      "At the limit, old parts are dropped"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Cost matters too. Most services charge for every input token on every turn. A long conversation means you pay to re-send the same history again and again, and replies arrive more slowly.",
+     "title": "SHORT vs LONG CHAT",
+     "left": {
+      "title": "Short, focused chat",
+      "items": [
+       "Cheap",
+       "Fast",
+       "Clear instructions"
+      ]
+     },
+     "right": {
+      "title": "Endless chat",
+      "items": [
+       "Pay for history every turn",
+       "Slower replies",
+       "Drifting answers"
+      ]
+     },
+     "bad_left": false
+    },
+    {
+     "v": "stat",
+     "say": "There is a helpful trick on the provider side called prompt caching. If the beginning of your prompt stays identical, the system can reuse the work it already did, which makes repeated requests cheaper and faster.",
+     "value": "SAME START",
+     "label": "Identical prefixes can be cached by providers"
+    }
+   ]
+  },
+  {
+   "title": "How to work with it",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "First, start a fresh chat for each new task. A clean notepad beats a crowded one, and nothing from the old topic can interfere.",
+     "title": "TIP 1 · KEEP IT FOCUSED",
+     "items": [
+      "One task per chat",
+      "Open a new chat when the topic changes",
+      "Don't paste what you don't need"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Second, when a chat must continue, ask the model to write a short summary of decisions and facts so far. Then start a new chat and paste only that summary. You keep the knowledge and drop the noise.",
+     "title": "TIP 2 · SUMMARIZE AND RESTART",
+     "nodes": [
+      "Long chat",
+      "Ask for a summary",
+      "New chat",
+      "Paste summary only"
+     ],
+     "caption": "Carry the knowledge, leave the noise"
+    },
+    {
+     "v": "points",
+     "say": "Third, place important material where the model pays attention. Put key instructions at the top, put the question at the end, and repeat critical rules briefly before the final request.",
+     "title": "TIP 3 · USE THE EDGES",
+     "items": [
+      "Instructions first",
+      "Question last",
+      "Repeat critical rules once",
+      "Never bury key facts in the middle"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Fourth, don't paste a whole library when you only need a few paragraphs. Retrieval systems search your documents first, and send only the relevant passages into the window.",
+     "title": "TIP 4 · SEND LESS, BUT BETTER",
+     "left": {
+      "title": "Paste everything",
+      "items": [
+       "Fills the window",
+       "Hides the answer",
+       "Costs more"
+      ]
+     },
+     "right": {
+      "title": "Retrieve the relevant parts",
+      "items": [
+       "Small, focused input",
+       "Better accuracy",
+       "Lower cost"
+      ]
+     },
+     "bad_left": true
+    },
+    {
+     "v": "quote",
+     "say": "And remember, a bigger window is a bigger notepad, not a better brain. It lets you include more, but quality still depends on what you put in and where you put it.",
+     "tag": "REMEMBER",
+     "text": "Bigger window ≠ better thinking. Curate what goes in."
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Let's recap. The model has no memory, only a notepad that is re-sent each turn. The notepad's size is the context window, measured in tokens, shared by input and output.",
+     "title": "RECAP",
+     "items": [
+      "No memory, just a re-sent notepad",
+      "The window is measured in tokens",
+      "Input and output share the budget",
+      "Long prompts are costly and uneven"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "So keep chats short and focused, summarize and restart when they drift, put the important parts at the start and end, and send only what the task needs. If this helped, subscribe for the next step by step guide.",
+     "tag": "NEXT STEP",
+     "text": "Short chats. Summaries. Edges. Only what's needed."
+    }
+   ]
+  }
+ ]
+}

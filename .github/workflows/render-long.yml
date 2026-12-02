@@ -1,0 +1,47 @@
+name: render-long
+# 16:9 long-form (5-8 min). One parallel job per language (each <= 30 min). Free voice = edge-tts (no key, no quota).
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: 'script slug (render/long/<slug>.<lang>.json)', default: 'context-windows' }
+      langs: { description: 'space-separated langs', default: 'en' }
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    steps:
+      - id: m
+        env: { LANGS: "${{ inputs.langs }}" }
+        run: python3 -c "import json,os;print('matrix='+json.dumps({'lang':os.environ['LANGS'].split()}))" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil && pip install --user edge-tts
+      - uses: actions/cache@v4          # per-file audio cache (+ ElevenLabs monthly budget file) survives between runs
+        with: { path: out/audio-long, key: "audio-long-${{ inputs.slug }}-${{ matrix.lang }}-${{ github.run_id }}", restore-keys: "audio-long-${{ inputs.slug }}-${{ matrix.lang }}-" }
+      - name: Layout check + render
+        working-directory: render
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EL_VOICE_PT_BR: ${{ secrets.EL_VOICE_PT_BR }}
+          EL_VOICE_EN: ${{ secrets.EL_VOICE_EN }}
+          EL_VOICE_DE: ${{ secrets.EL_VOICE_DE }}
+          EL_VOICE_FR: ${{ secrets.EL_VOICE_FR }}
+          EL_VOICE_VI: ${{ secrets.EL_VOICE_VI }}
+        run: |
+          python3 render_long.py --check long/${{ inputs.slug }}.${{ matrix.lang }}.json
+          mkdir -p ../out/long
+          python3 render_long.py long/${{ inputs.slug }}.${{ matrix.lang }}.json ../out/long
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-${{ inputs.slug }}-${{ matrix.lang }}
+          path: |
+            out/long/*.mp4
+            out/long/*.srt
+            out/long/*.thumb.png
+          retention-days: 14

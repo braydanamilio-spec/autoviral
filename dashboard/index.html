@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoViral Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<div id="gate"><div class="card"><div class="brand" style="justify-content:center"><i>▶</i> AutoViral Studio</div><p class="sub" id="gmsg">Đăng nhập bằng tài khoản chủ dự án để tiếp tục.</p><button class="btn pri" onclick="signIn()">Đăng nhập với Google / Sign in</button></div></div>
+<div class="app">
+<aside class="side"><div class="brand"><i>▶</i> AutoViral Studio</div>
+<nav class="nav" id="nav" aria-label="Main"></nav>
+<div class="sfoot"><div class="row"><button class="btn sm" id="themebtn" title="t">◐ <span class="mono">T</span></button><button class="btn sm" id="langbtn" title="Language">VI</button><button class="btn sm hide" id="outbtn">⎋</button></div><div id="mode" class="mono" style="font-size:10.5px;word-break:break-all"></div><div id="age" class="mono" style="font-size:10px"></div></div></aside>
+<div class="main">
+<header class="top"><button class="btn ic menu-btn" aria-label="Menu">☰</button><h1 id="title"></h1><div class="sp"></div><label class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="Lọc kênh, video…" aria-label="Search"><kbd>/</kbd></label><button class="btn ic" id="refbtn" title="r" aria-label="Refresh">⟳</button></header>
+<main class="content"><div class="banner hide" id="banner"></div><div id="view"></div></main>
+</div></div>
+<nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
+<dialog id="dlg"></dialog>
+<script src="config.js" onerror="void 0"></script>
+<script type="module">
+window.__fb=null;
+if(window.FIREBASE_CONFIG&&!new URLSearchParams(location.search).get('demo')){try{
+ const B="https://www.gstatic.com/firebasejs/10.12.2/";
+ const [A,Au,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+ const app=A.initializeApp(window.FIREBASE_CONFIG);
+ window.__fb={A,Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
+}catch(e){console.warn("Firebase load failed",e)}}
+for(const s of ["js/i18n.js","js/demo.js","js/core.js","js/views.js","js/app.js"]){await new Promise((ok,no)=>{const e=document.createElement("script");e.src=s;e.onload=ok;e.onerror=no;document.body.appendChild(e)})}
+</script>
+</body></html>

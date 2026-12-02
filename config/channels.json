@@ -1,0 +1,65 @@
+{
+  "channels": [
+    {
+      "id": "pt-BR",
+      "lang": "pt-BR",
+      "name": "IA na Prática",
+      "voiceEnv": "EL_VOICE_PT_BR",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_PT_BR",
+      "fbPageEnv": "FB_PAGE_ID_PT_BR",
+      "fbTokenEnv": "FB_PAGE_TOKEN_PT_BR",
+      "master": true,
+      "ytHandle": "@iapratica-tech",
+      "ytOwner": "owner-google-account"
+    },
+    {
+      "id": "es-MX",
+      "lang": "es-MX",
+      "name": "IA al Grano",
+      "voiceEnv": "EL_VOICE_ES_MX",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_ES_MX"
+    },
+    {
+      "id": "pt-PT",
+      "lang": "pt-PT",
+      "name": "IA Passo a Passo",
+      "voiceEnv": "EL_VOICE_PT_PT"
+    },
+    {
+      "id": "en",
+      "lang": "en",
+      "name": "AI Step by Step",
+      "voiceEnv": "EL_VOICE_EN",
+      "ytHandle": "@aistep-tech",
+      "ytOwner": "owner-google-account"
+    },
+    {
+      "id": "de",
+      "lang": "de",
+      "name": "KI Schritt für Schritt",
+      "voiceEnv": "EL_VOICE_DE",
+      "ytHandle": "@ki-schritt-tech",
+      "ytOwner": "owner-google-account"
+    },
+    {
+      "id": "fr",
+      "lang": "fr",
+      "name": "L'IA pas à pas",
+      "voiceEnv": "EL_VOICE_FR",
+      "ytHandle": "@ia-pasapas-tech",
+      "ytOwner": "owner-google-account"
+    },
+    {
+      "id": "vi",
+      "lang": "vi",
+      "name": "AI Từng Bước",
+      "voiceEnv": "EL_VOICE_VI",
+      "ytHandle": "@aitungbuoc-tech",
+      "ytOwner": "owner-google-account"
+    }
+  ],
+  "schedule": {
+    "maxPerDayPerChannel": 2,
+    "requireHumanReview": true
+  }
+}

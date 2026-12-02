@@ -1,0 +1,149 @@
+{
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA NA PRÁTICA",
+ "ep": "EP 3",
+ "title": "Como dar memória ao projeto da sua IA? (CLAUDE.md)",
+ "steps": [
+  "O PROBLEMA",
+  "O ARQUIVO",
+  "O CONTEÚDO",
+  "COMO USAR"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Explicando tudo",
+    "de novo para a IA?"
+   ],
+   "say": "Explicando tudo de novo para a IA? Chega disso."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PARE!",
+   "sub": "dê MEMÓRIA ao projeto",
+   "say": "Pare! Dê memória ao projeto."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "0",
+   "label": "memória entre chats (em geral)",
+   "sub": "Cada chat novo começa do zero",
+   "say": "Em geral, cada chat novo começa do zero."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "REPETIR TUDO",
+   "sub": "Você perde tempo repetindo regras",
+   "say": "Você repete as mesmas regras toda vez."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CLAUDE.md",
+   "label": "arquivo de instruções do projeto",
+   "sub": "Um texto simples na pasta do projeto",
+   "say": "Crie um arquivo chamado CLAUDE ponto m d."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 100,
+   "color": "green",
+   "label": "LIDO NO INÍCIO",
+   "sub": "A IA lê antes de começar",
+   "say": "A IA lê esse arquivo antes de começar."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "O QUE ESCREVER?",
+   "sub": "E o que vai nele?",
+   "say": "Mas o que escrever nele?"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 30,
+   "color": "cyan",
+   "label": "CURTO E OBJETIVO",
+   "sub": "Menos é mais",
+   "say": "Curto e objetivo. Menos é mais."
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 1 pág.",
+   "label": "é um bom tamanho (dica)",
+   "sub": "Texto longo gasta tokens",
+   "say": "Texto longo gasta tokens. Uma página basta."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 DICAS",
+   "items": [
+    "Objetivo do projeto",
+    "Regras e estilo",
+    "Comandos úteis"
+   ],
+   "sub": "Dica 1: o objetivo",
+   "say": "Dica um: diga o objetivo do projeto."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 DICAS",
+   "items": [
+    "Objetivo do projeto",
+    "Regras e estilo",
+    "Comandos úteis"
+   ],
+   "sub": "Dica 2: regras e estilo",
+   "say": "Dica dois: liste regras e estilo."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 DICAS",
+   "items": [
+    "Objetivo do projeto",
+    "Regras e estilo",
+    "Comandos úteis"
+   ],
+   "sub": "Dica 3: comandos úteis",
+   "say": "Dica três: inclua comandos úteis."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Chat novo começa do zero",
+    "Arquivo guarda as regras",
+    "Escreva pouco",
+    "Atualize sempre"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: chat novo começa do zero, o arquivo guarda as regras, escreva pouco."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRÓXIMO EPISÓDIO",
+   "hint": "Agentes: IA que faz sozinha",
+   "sub": "Siga para não perder!",
+   "say": "No próximo: o que é um agente de IA. Siga o canal!"
+  }
+ ]
+}

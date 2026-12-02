@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""SEO audit for site/public (stdlib only). Run after `python3 site/build.py`.
+
+    python3 site/seo_audit.py            # prints pass/fail report, exit 1 if any FAIL
+"""
+import glob, gzip, json, os, re, sys
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PUB = os.path.join(ROOT, "public")
+BASE = os.environ.get("SITE_BASE_URL", json.load(open(os.path.join(ROOT, "config.json")))["base_url"]).rstrip("/")
+FAILS, PASSES, NOTES = [], 0, []
+MAX_PAGE_KB = 150
+
+
+class P(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.title = ""; self.in_title = False; self.meta = {}; self.links = []; self.h = []; self.imgs = []; self.a = []; self.ld = []
+        self.cur_h = None; self.cur_a = None; self.in_ld = False; self.main_depth = 0; self.in_article = False; self.in_script = False
+        self.canon = None; self.alts = {}; self.words = 0; self.in_style = False
+        self.article_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag == "title": self.in_title = True
+        elif tag == "style": self.in_style = True
+        elif tag == "meta":
+            k = d.get("name") or d.get("property")
+            if k: self.meta[k] = d.get("content", "")
+        elif tag == "link":
+            if d.get("rel") == "canonical": self.canon = d.get("href")
+            if d.get("rel") == "alternate" and d.get("hreflang"): self.alts[d["hreflang"]] = d.get("href")
+        elif re.fullmatch(r"h[1-6]", tag): self.cur_h = [int(tag[1]), ""]
+        elif tag == "img": self.imgs.append(d)
+        elif tag == "article" and "post" in (d.get("class") or ""): self.in_article = True
+        elif tag == "a":
+            self.cur_a = [d.get("href", ""), d.get("rel", "") or "", d.get("target", ""), "", self.in_article]
+        elif tag == "script":
+            if d.get("type") == "application/ld+json": self.in_ld = True; self.ld.append("")
+            else: self.in_script = True
+
+    def handle_endtag(self, tag):
+        if tag == "title": self.in_title = False
+        elif tag == "style": self.in_style = False
+        elif tag == "script": self.in_ld = False; self.in_script = False
+        elif re.fullmatch(r"h[1-6]", tag) and self.cur_h: self.h.append(tuple(self.cur_h)); self.cur_h = None
+        elif tag == "a" and self.cur_a: self.a.append(tuple(self.cur_a)); self.cur_a = None
+        elif tag == "article": self.in_article = False
+
+    def handle_data(self, data):
+        if self.in_title: self.title += data
+        if self.cur_h is not None: self.cur_h[1] += data
+        if self.cur_a is not None: self.cur_a[3] += data
+        if self.in_ld: self.ld[-1] += data
+        if self.in_article and not self.in_script and not self.in_style: self.words += len(re.findall(r"\w+", data, re.U))
+
+
+def parse(path):
+    p = P(); p.feed(open(path, encoding="utf-8").read()); return p
+
+
+def check(cond, msg):
+    global PASSES
+    if cond: PASSES += 1
+    else: FAILS.append(msg)
+
+
+def url_of(path):
+    rel = os.path.relpath(path, PUB).replace(os.sep, "/")
+    if rel == "index.html": return "/"
+    return "/" + rel[:-10] if rel.endswith("/index.html") else "/" + rel
+
+
+def ctx(path):
+    return os.path.relpath(path, PUB)
+
+
+def main():
+    pages = {}
+    for f in glob.glob(os.path.join(PUB, "**", "*.html"), recursive=True):
+        if "/admin/" in f or f.endswith("404.html"): continue
+        pages[f] = parse(f)
+    all_urls = {url_of(f) for f in pages}
+    all_urls.add("/")
+    titles, descs, inbound = {}, {}, {}
+    articles = [f for f in pages if "/guides/" in f and f.count("/") > 0 and re.search(r"/guides/[^/]+/index\.html$", f)]
+    for f, p in pages.items():
+        c = ctx(f)
+        robots = p.meta.get("robots", "")
+        noindex = "noindex" in robots
+        t = p.title.strip(); d = p.meta.get("description", "").strip()
+        check(1 <= len(t) <= 60, "title length %d (max 60): %s [%s]" % (len(t), t, c))
+        check(50 <= len(d) <= 155, "description length %d (50-155): %s" % (len(d), c))
+        if not noindex:
+            titles.setdefault(t, []).append(c); descs.setdefault(d, []).append(c)
+        check(sum(1 for h in p.h if h[0] == 1) == 1, "need exactly one H1: %s" % c)
+        last = 0
+        for lvl, _ in p.h:
+            check(lvl <= last + 1 or last == 0, "heading order jump h%d after h%d: %s" % (lvl, last, c)); last = lvl
+        check(p.canon and p.canon.startswith(BASE), "canonical missing/wrong: %s" % c)
+        if not noindex and p.canon: check(p.canon == BASE + url_of(f), "canonical != own URL (%s): %s" % (p.canon, c))
+        for k in ("og:title", "og:description", "og:url", "og:image", "twitter:card", "twitter:image"):
+            check(k in p.meta, "missing %s: %s" % (k, c))
+        check(p.meta.get("og:image", "").startswith(BASE), "og:image not absolute: %s" % c)
+        for im in p.imgs:
+            check(im.get("alt") is not None and im.get("width") and im.get("height"), "img missing alt/width/height %s: %s" % (im.get("src"), c))
+        ldtypes = []
+        for raw in p.ld:
+            try:
+                j = json.loads(raw)
+            except Exception:
+                FAILS.append("invalid JSON-LD: %s" % c); continue
+            for o in (j.get("@graph", [j]) if isinstance(j, dict) else j):
+                ldtypes.append(o.get("@type"))
+        check(os.path.getsize(f) + 0 < MAX_PAGE_KB * 1024, "HTML > %dKB: %s" % (MAX_PAGE_KB, c))
+        # hreflang reciprocity
+        for lg, href in p.alts.items():
+            if lg == "x-default": continue
+            target = href.replace(BASE, "")
+            tpath = os.path.join(PUB, target.strip("/"), "index.html") if target != "/" else os.path.join(PUB, "index.html")
+            if not os.path.exists(tpath):
+                FAILS.append("hreflang target missing %s: %s" % (href, c)); continue
+            back = parse(tpath).alts
+            check(any(v == BASE + url_of(f) for v in back.values()), "hreflang not reciprocal %s -> %s" % (c, href))
+        # internal links + inbound
+        for href, rel, tgt, text, in_art in [(a[0], a[1], a[2], a[3], a[4]) for a in p.a]:
+            if href.startswith("/") and not href.startswith("//"):
+                h = href.split("#")[0].split("?")[0]
+                inbound.setdefault(h, set()).add(c)
+            if tgt == "_blank": check("noopener" in rel, "target=_blank without noopener %s: %s" % (href, c))
+            check(text.strip().lower() not in ("click here", "here", "read more", "link", "bấm vào đây", "tại đây"), "non-descriptive anchor '%s': %s" % (text.strip(), c))
+        if f in articles:
+            lang_vi = "/vi/" in f
+            check(p.words >= 1200, "article words %d < 1200: %s" % (p.words, c))
+            figs = [im for im in p.imgs if "/img/fig/" in im.get("src", "")]
+            check(len(figs) >= 3, "article has %d figures (<3): %s" % (len(figs), c))
+            check(all(im.get("loading") == "lazy" for im in figs), "figures not lazy: %s" % c)
+            internal = {a[0].split("#")[0] for a in p.a if a[4] and a[0].startswith("/") and "/guides/" in a[0] and a[0].split("#")[0] != url_of(f)}
+            check(len(internal) >= 5, "contextual internal guide links %d < 5: %s" % (len(internal), c))
+            ext = [a for a in p.a if a[0].startswith("http") and a[4]]
+            check(len(ext) >= 1, "no external reference link: %s" % c)
+            check({"Article", "BreadcrumbList", "FAQPage"} <= set(ldtypes), "JSON-LD missing types %s: %s" % (ldtypes, c))
+            raw = " ".join(p.ld)
+            check(all(k in raw for k in ("datePublished", "dateModified", '"author"', '"publisher"')), "Article JSON-LD incomplete: %s" % c)
+            check(any(h[0] == 2 for h in p.h), "no H2: %s" % c)
+            check(re.search(r'<details class="toc"', open(f, encoding="utf-8").read()) is not None, "no TOC: %s" % c)
+            check("/img/og/" in p.meta.get("og:image", ""), "article lacks its own OG image: %s" % c)
+            check(any(a[0].endswith("/about/") or "/about/" in a[0] or "gioi-thieu" in a[0] for a in p.a), "no author/about link: %s" % c)
+        if url_of(f) == "/" or url_of(f) == "/vi/":
+            check("SearchAction" in " ".join(p.ld) and "Organization" in " ".join(p.ld) and "WebSite" in " ".join(p.ld), "home JSON-LD (Organization/WebSite/SearchAction): %s" % c)
+    for t, v in titles.items(): check(len(v) == 1, "duplicate title '%s': %s" % (t, v))
+    for d, v in descs.items(): check(len(v) == 1, "duplicate description: %s" % v)
+    # orphan pages (indexable pages with no inbound internal link)
+    for u in all_urls:
+        if u in ("/", "/vi/"): continue
+        check(u in inbound or u.rstrip("/") in inbound or (u + "/") in inbound, "orphan page (no inbound links): %s" % u)
+    # images/figures exist
+    for f, p in pages.items():
+        for im in p.imgs:
+            s = im.get("src", "")
+            if s.startswith("/"): check(os.path.exists(os.path.join(PUB, s.lstrip("/"))), "image file missing %s: %s" % (s, ctx(f)))
+    # sitemap / robots / feeds
+    sm = open(os.path.join(PUB, "sitemap.xml"), encoding="utf-8").read()
+    locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+    check(len(locs) == len(set(locs)), "duplicate sitemap URLs")
+    check("lastmod" in sm and "xhtml:link" in sm, "sitemap lacks lastmod/hreflang")
+    for u in locs:
+        rel = u.replace(BASE, "")
+        check(os.path.exists(os.path.join(PUB, rel.strip("/"), "index.html")) or os.path.exists(os.path.join(PUB, "index.html")) and rel == "/", "sitemap URL has no page: %s" % u)
+    for f, p in pages.items():
+        u = BASE + url_of(f)
+        if "noindex" not in p.meta.get("robots", ""): check(u in locs or u + "/" in locs, "indexable page missing from sitemap: %s" % u)
+    rb = open(os.path.join(PUB, "robots.txt")).read()
+    check("Sitemap:" in rb and "Disallow: /admin/" in rb, "robots.txt incomplete")
+    for fe in ("feed.xml", "vi/feed.xml"):
+        check(os.path.exists(os.path.join(PUB, fe)), "missing " + fe)
+    check(os.path.exists(os.path.join(PUB, "404.html")), "missing 404.html")
+    check(os.path.exists(os.path.join(PUB, "manifest.webmanifest")) and os.path.exists(os.path.join(PUB, "favicon.svg")), "missing manifest/favicon")
+    # weight
+    sizes = sorted(((len(gzip.compress(open(f, "rb").read())), ctx(f)) for f in pages), reverse=True)
+    total = sum(os.path.getsize(os.path.join(r, x)) for r, _, fs in os.walk(PUB) for x in fs)
+    NOTES.append("pages audited: %d | articles: %d | sitemap URLs: %d | public/ size: %.1f MB" % (len(pages), len(articles), len(locs), total / 1e6))
+    NOTES.append("largest page gzip: %.1f KB (%s) | largest raw html: %.1f KB" % (sizes[0][0] / 1024, sizes[0][1], max(os.path.getsize(f) for f in pages) / 1024))
+    print("SEO AUDIT  PASS=%d  FAIL=%d" % (PASSES, len(FAILS)))
+    for n in NOTES: print("  " + n)
+    for m in sorted(set(FAILS)): print("FAIL:", m)
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

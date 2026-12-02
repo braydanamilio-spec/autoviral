@@ -1,0 +1,28 @@
+name: news-approve
+# Owner-only review action (GitHub login = the credential; the public dashboard just deep-links here).
+# Run workflow -> story_id (e.g. s-1a2b3c4d5e), pattern ("en.short", "*.long", "vi.*", "*"), action.
+on:
+  workflow_dispatch:
+    inputs:
+      story_id: { description: "story id from pipeline/data/index.json", required: true }
+      pattern:  { description: "artifact pattern: en.short | *.long | vi.* | *", default: "*" }
+      action:   { description: "approve | reject | unschedule", default: "approve" }
+      note:     { description: "optional note (reject reason)", default: "" }
+permissions: { contents: write }
+concurrency: { group: news-data, cancel-in-progress: false }
+jobs:
+  review:
+    if: ${{ github.actor == github.repository_owner }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Apply
+        env: { SID: "${{ inputs.story_id }}", PAT: "${{ inputs.pattern }}", ACT: "${{ inputs.action }}", NOTE: "${{ inputs.note }}" }
+        run: python3 pipeline/state.py "$ACT" "$SID" "$PAT" --by owner --note "$NOTE"
+      - name: Commit
+        run: |
+          git config user.name "autoviral-news-bot"; git config user.email "news-bot@users.noreply.github.com"
+          git add pipeline/data; git diff --cached --quiet || (git commit -m "news: ${{ inputs.action }} ${{ inputs.story_id }} ${{ inputs.pattern }}" && git pull --rebase -q && git push)

@@ -1,0 +1,23 @@
+{
+  "lang": "fr", "voice": "Thomas", "series": "L'IA PAS À PAS", "ep": "ÉP 1",
+  "title": "Pourquoi l'IA oublie le début de la conversation ? (Tokens)",
+  "steps": ["C'EST QUOI UN TOKEN", "FENÊTRE DE CONTEXTE", "LA LIMITE", "COMMENT ÉCONOMISER"],
+  "scenes": [
+    {"v":"hook","step":0,"lines":["Ton IA a \"oublié\"","le début du chat ?"],"say":"Ton IA a oublié le début de la conversation ? Il y a une raison."},
+    {"v":"stamp","step":0,"word":"STOP !","sub":"le secret s'appelle TOKEN","say":"Stop ! Le secret s'appelle token."},
+    {"v":"tokens","step":1,"words":["J'aime","l'intel","ligence","artifi","cielle"],"label":"","sub":"L'IA découpe le texte en morceaux","say":"L'IA ne lit pas des mots entiers. Elle découpe le texte en petits morceaux."},
+    {"v":"tokens","step":1,"words":["J'aime","l'intel","ligence","artifi","cielle"],"label":"= 5 TOKENS","sub":"Chaque morceau est un token","say":"Chaque morceau s'appelle un token."},
+    {"v":"big","step":1,"value":"≈ 4","label":"caractères par token (en anglais)","sub":"En moyenne, 1 token ≈ 4 caractères","say":"En anglais, un token fait en moyenne quatre caractères."},
+    {"v":"bar","step":2,"pct":35,"color":"cyan","label":"BUREAU DE L'IA","sub":"Imagine un bureau pour la conversation","say":"Imagine maintenant un bureau où l'IA pose toute la conversation."},
+    {"v":"big","step":2,"value":"200 000","label":"tokens de place (exemple)","sub":"Certains modèles : ~200 000 tokens","say":"Certains modèles ont un bureau d'environ deux cent mille tokens."},
+    {"v":"big","step":2,"value":"≈ 150 000","label":"mots (approximatif)","sub":"Soit environ 150 000 mots","say":"Cela fait à peu près cent cinquante mille mots."},
+    {"v":"bar","step":3,"pct":100,"color":"red","label":"BUREAU PLEIN","sub":"Mais le bureau est limité","say":"Mais le bureau est limité. Quand il est plein, quelque chose doit partir."},
+    {"v":"blocks","step":3,"drop":8,"label":"LE DÉBUT PART EN PREMIER","sub":"Les plus anciens messages sortent","say":"Et qu'est-ce qui part en premier ? Le début de la conversation."},
+    {"v":"question","step":3,"text":"COMMENT L'ÉVITER ?","sub":"On peut l'éviter ?","say":"Alors comment éviter que l'IA oublie ?"},
+    {"v":"checklist","step":4,"show":1,"title":"3 ASTUCES","items":["Un nouveau chat par tâche","Demande un résumé avant","Prompts courts et clairs"],"sub":"Astuce 1 : un chat par tâche","say":"Astuce un : ouvre un nouveau chat pour chaque tâche."},
+    {"v":"checklist","step":4,"show":2,"title":"3 ASTUCES","items":["Un nouveau chat par tâche","Demande un résumé avant","Prompts courts et clairs"],"sub":"Astuce 2 : demande un résumé","say":"Astuce deux : demande un résumé avant de continuer."},
+    {"v":"checklist","step":4,"show":3,"title":"3 ASTUCES","items":["Un nouveau chat par tâche","Demande un résumé avant","Prompts courts et clairs"],"sub":"Astuce 3 : prompts courts et clairs","say":"Astuce trois : écris des prompts courts et clairs."},
+    {"v":"recap","step":4,"title":"RÉSUMÉ","items":["Le texte devient tokens","Le bureau a une limite","Le début part d'abord","Tu gardes le contrôle"],"sub":"Résumé","say":"Pour résumer : le texte devient des tokens, le bureau a une limite, le début part en premier, et tu gardes le contrôle."},
+    {"v":"next","step":4,"title":"ÉPISODE SUIVANT","hint":"Prompt caching : payer moins","sub":"Abonne-toi pour ne rien rater !","say":"Dans le prochain épisode : comment payer moins avec le prompt caching. Abonne-toi pour ne rien rater !"}
+  ]
+}

@@ -1,0 +1,149 @@
+{
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 3",
+ "title": "Wie gibst du deinem KI-Projekt ein Gedächtnis? (CLAUDE.md)",
+ "steps": [
+  "DAS PROBLEM",
+  "DIE DATEI",
+  "DER INHALT",
+  "SO NUTZT DU ES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Der KI wieder alles",
+    "von vorn erklären?"
+   ],
+   "say": "Der KI wieder alles erklären? Schluss damit."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOPP!",
+   "sub": "gib dem Projekt GEDÄCHTNIS",
+   "say": "Stopp! Gib dem Projekt ein Gedächtnis."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "0",
+   "label": "Gedächtnis zwischen Chats (meist)",
+   "sub": "Jeder neue Chat startet bei null",
+   "say": "Meist startet jeder neue Chat bei null."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "ALLES WIEDERHOLEN",
+   "sub": "Du verlierst Zeit mit Wiederholen",
+   "say": "Du wiederholst jedes Mal dieselben Regeln."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CLAUDE.md",
+   "label": "Anweisungsdatei fürs Projekt",
+   "sub": "Eine einfache Textdatei im Projekt",
+   "say": "Lege eine Datei namens CLAUDE.md an."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 100,
+   "color": "green",
+   "label": "ZUM START GELESEN",
+   "sub": "Die KI liest es zuerst",
+   "say": "Die KI liest sie vor dem Start."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "WAS SCHREIBEN?",
+   "sub": "Und was kommt rein?",
+   "say": "Aber was schreibst du hinein?"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 30,
+   "color": "cyan",
+   "label": "KURZ UND KLAR",
+   "sub": "Weniger ist mehr",
+   "say": "Kurz und klar. Weniger ist mehr."
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 1 Seite",
+   "label": "ist eine gute Größe (Tipp)",
+   "sub": "Langer Text kostet Tokens",
+   "say": "Langer Text kostet Tokens. Eine Seite reicht."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPPS",
+   "items": [
+    "Ziel des Projekts",
+    "Regeln und Stil",
+    "Nützliche Befehle"
+   ],
+   "sub": "Tipp 1: das Ziel",
+   "say": "Tipp eins: nenne das Ziel."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPPS",
+   "items": [
+    "Ziel des Projekts",
+    "Regeln und Stil",
+    "Nützliche Befehle"
+   ],
+   "sub": "Tipp 2: Regeln und Stil",
+   "say": "Tipp zwei: Regeln und Stil auflisten."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPPS",
+   "items": [
+    "Ziel des Projekts",
+    "Regeln und Stil",
+    "Nützliche Befehle"
+   ],
+   "sub": "Tipp 3: nützliche Befehle",
+   "say": "Tipp drei: nützliche Befehle ergänzen."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Neuer Chat startet bei null",
+    "Datei hält die Regeln",
+    "Schreib wenig",
+    "Aktuell halten"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: neue Chats starten bei null, die Datei hält deine Regeln, halte sie kurz."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "NÄCHSTE FOLGE",
+   "hint": "Agenten: KI, die handelt",
+   "sub": "Folge uns, um nichts zu verpassen!",
+   "say": "Nächstes Mal: Was ist ein KI-Agent? Folge dem Kanal!"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 3",
+ "title": "How to give your AI project a memory? (CLAUDE.md)",
+ "steps": [
+  "THE PROBLEM",
+  "THE FILE",
+  "THE CONTENT",
+  "HOW TO USE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Explaining everything",
+    "to your AI again?"
+   ],
+   "say": "Explaining everything to your AI again? Enough."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP!",
+   "sub": "give the project MEMORY",
+   "say": "Stop! Give the project a memory."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "0",
+   "label": "memory between chats (usually)",
+   "sub": "Each new chat starts from zero",
+   "say": "Usually, each new chat starts from zero."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "REPEAT EVERYTHING",
+   "sub": "You waste time repeating rules",
+   "say": "You repeat the same rules every time."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CLAUDE.md",
+   "label": "project instructions file",
+   "sub": "A plain text file in your project",
+   "say": "Create a file called CLAUDE dot m d."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 100,
+   "color": "green",
+   "label": "READ AT THE START",
+   "sub": "The AI reads it first",
+   "say": "The AI reads it before starting."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "WHAT TO WRITE?",
+   "sub": "So what goes in it?",
+   "say": "So what do you write in it?"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 30,
+   "color": "cyan",
+   "label": "SHORT AND CLEAR",
+   "sub": "Less is more",
+   "say": "Short and clear. Less is more."
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 1 page",
+   "label": "is a good size (tip)",
+   "sub": "Long text burns tokens",
+   "say": "Long text burns tokens. One page is enough."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPS",
+   "items": [
+    "Project goal",
+    "Rules and style",
+    "Useful commands"
+   ],
+   "sub": "Tip 1: the goal",
+   "say": "Tip one: state the goal."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPS",
+   "items": [
+    "Project goal",
+    "Rules and style",
+    "Useful commands"
+   ],
+   "sub": "Tip 2: rules and style",
+   "say": "Tip two: list rules and style."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPS",
+   "items": [
+    "Project goal",
+    "Rules and style",
+    "Useful commands"
+   ],
+   "sub": "Tip 3: useful commands",
+   "say": "Tip three: add useful commands."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "New chats start from zero",
+    "A file keeps the rules",
+    "Write little",
+    "Keep it updated"
+   ],
+   "sub": "Recap",
+   "say": "In short: new chats start from zero, a file keeps your rules, keep it short."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "NEXT EPISODE",
+   "hint": "Agents: AI that acts",
+   "sub": "Follow so you don't miss it!",
+   "say": "Next: what an AI agent is. Follow the channel!"
+  }
+ ]
+}

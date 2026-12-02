@@ -1,0 +1,149 @@
+{
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA NA PRÁTICA",
+ "ep": "EP 5",
+ "title": "Como a IA lê seus documentos? (RAG)",
+ "steps": [
+  "O PROBLEMA",
+  "BUSCAR",
+  "RESPONDER",
+  "BOAS PRÁTICAS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "A IA não conhece",
+    "os seus documentos?"
+   ],
+   "say": "A IA não conhece os seus documentos? Tem solução."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PARE!",
+   "sub": "a solução se chama RAG",
+   "say": "Pare! A solução se chama RAG."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "NÃO SABE",
+   "label": "seus arquivos não estão no treino",
+   "sub": "Ela só conhece o que aprendeu",
+   "say": "A IA só conhece o que aprendeu no treino."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 15,
+   "color": "red",
+   "label": "CONHECE SEUS DADOS",
+   "sub": "Quase nada sobre você",
+   "say": "Sobre os seus dados, quase nada."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "busca primeiro, responde depois",
+   "sub": "Retrieval-Augmented Generation",
+   "say": "No RAG, a IA busca primeiro e responde depois."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 60,
+   "color": "cyan",
+   "label": "TRECHOS RELEVANTES",
+   "sub": "Só os pedaços úteis entram",
+   "say": "Só os trechos relevantes entram na conversa."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "COMO FUNCIONA?",
+   "sub": "Quais são os passos?",
+   "say": "Mas como isso funciona na prática?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "3",
+   "label": "passos: buscar, juntar, responder",
+   "sub": "Sua pergunta vira uma busca",
+   "say": "Busca trechos, junta à pergunta e responde."
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 85,
+   "color": "green",
+   "label": "RESPOSTA COM FONTE",
+   "sub": "Dá para conferir de onde veio",
+   "say": "E dá para conferir de onde veio a resposta."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 DICAS",
+   "items": [
+    "Documentos organizados",
+    "Peça a fonte",
+    "Confira a resposta"
+   ],
+   "sub": "Dica 1: documentos organizados",
+   "say": "Dica um: mantenha os documentos organizados."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 DICAS",
+   "items": [
+    "Documentos organizados",
+    "Peça a fonte",
+    "Confira a resposta"
+   ],
+   "sub": "Dica 2: peça a fonte",
+   "say": "Dica dois: peça sempre a fonte."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 DICAS",
+   "items": [
+    "Documentos organizados",
+    "Peça a fonte",
+    "Confira a resposta"
+   ],
+   "sub": "Dica 3: confira a resposta",
+   "say": "Dica três: confira a resposta."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "IA não conhece seus dados",
+    "RAG busca antes",
+    "Só trechos úteis",
+    "Confira a fonte"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: a IA não conhece seus dados, o RAG busca antes, e você confere a fonte."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRÓXIMO EPISÓDIO",
+   "hint": "Em breve: novo tema de IA",
+   "sub": "Siga para não perder!",
+   "say": "Em breve, mais um tema de IA. Siga o canal!"
+  }
+ ]
+}

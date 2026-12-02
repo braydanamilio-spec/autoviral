@@ -1,0 +1,148 @@
+{
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉP 2",
+ "title": "Comment payer moins l'IA ? (Cache de prompt)",
+ "steps": [
+  "LE PROBLÈME",
+  "LE CACHE",
+  "LE PRIX",
+  "COMMENT L'UTILISER"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Tu repaies encore",
+    "le même texte ?"
+   ],
+   "say": "Tu repaies le même texte ? On peut l'éviter."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP !",
+   "sub": "il existe le CACHE DE PROMPT",
+   "say": "Stop ! Il existe le cache de prompt."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100%",
+   "label": "renvoyé à chaque message",
+   "sub": "L'IA relit toute la conversation à chaque fois",
+   "say": "À chaque message, toute la conversation est renvoyée."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "TEXTE RÉPÉTÉ",
+   "sub": "Une grande partie ne change pas",
+   "say": "Et une grande partie ne change jamais."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CACHE",
+   "label": "garde la partie répétée",
+   "sub": "Le début fixe reste en mémoire",
+   "say": "Le cache garde cette partie répétée."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 90,
+   "color": "green",
+   "label": "RÉUTILISÉ",
+   "sub": "Réutilisé au lieu d'être retraité",
+   "say": "Au lieu de retraiter, il réutilise."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "COMBIEN ÉCONOMISÉ ?",
+   "sub": "Et le prix ?",
+   "say": "Et ça économise combien ?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 90%",
+   "label": "moins cher à la relecture (exemple)",
+   "sub": "Varie selon le fournisseur",
+   "say": "Chez certains, relire coûte environ 90 % de moins."
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 5 min",
+   "label": "le cache expire (varie)",
+   "sub": "Il ne dure pas toujours",
+   "say": "Mais le cache expire après quelques minutes."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 ASTUCES",
+   "items": [
+    "Partie fixe d'abord",
+    "Partie variable à la fin",
+    "Envoie à la suite"
+   ],
+   "sub": "Astuce 1 : fixe d'abord",
+   "say": "Astuce un : le fixe en premier."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 ASTUCES",
+   "items": [
+    "Partie fixe d'abord",
+    "Partie variable à la fin",
+    "Envoie à la suite"
+   ],
+   "sub": "Astuce 2 : variable à la fin",
+   "say": "Astuce deux : le variable à la fin."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 ASTUCES",
+   "items": [
+    "Partie fixe d'abord",
+    "Partie variable à la fin",
+    "Envoie à la suite"
+   ],
+   "sub": "Astuce 3 : envoie à la suite",
+   "say": "Astuce trois : enchaîne les messages."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉSUMÉ",
+   "items": [
+    "La conversation est renvoyée",
+    "Le cache garde le fixe",
+    "Relire coûte moins",
+    "Il expire vite"
+   ],
+   "sub": "Résumé",
+   "say": "Bref : la conversation est renvoyée, le cache garde le fixe, relire coûte moins."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "ÉPISODE SUIVANT",
+   "hint": "CLAUDE.md : mémoire du projet",
+   "sub": "Abonne-toi pour ne pas rater !",
+   "say": "Prochain : donner une mémoire au projet. Abonne-toi !"
+  }
+ ]
+}

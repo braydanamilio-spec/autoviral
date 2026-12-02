@@ -1,0 +1,148 @@
+{
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 2",
+ "title": "Wie zahlst du weniger für KI? (Prompt-Caching)",
+ "steps": [
+  "DAS PROBLEM",
+  "DER CACHE",
+  "DER PREIS",
+  "SO NUTZT DU ES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Du zahlst wieder",
+    "für denselben Text?"
+   ],
+   "say": "Zahlst du ständig für denselben Text? Das geht besser."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOPP!",
+   "sub": "es gibt PROMPT-CACHING",
+   "say": "Stopp! Es gibt Prompt-Caching."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100%",
+   "label": "bei jeder Nachricht erneut",
+   "sub": "Die KI liest den ganzen Chat jedes Mal neu",
+   "say": "Bei jeder Nachricht wird der ganze Chat neu gesendet."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "WIEDERHOLTER TEXT",
+   "sub": "Vieles bleibt immer gleich",
+   "say": "Und vieles davon bleibt immer gleich."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CACHE",
+   "label": "speichert den wiederholten Teil",
+   "sub": "Der feste Anfang bleibt gespeichert",
+   "say": "Der Cache merkt sich diesen Teil."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 90,
+   "color": "green",
+   "label": "WIEDERVERWENDET",
+   "sub": "Wiederverwendet statt neu verarbeitet",
+   "say": "Statt neu zu verarbeiten, wird es wiederverwendet."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "WIE VIEL SPART DAS?",
+   "sub": "Und der Preis?",
+   "say": "Und wie viel spart das?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 90%",
+   "label": "günstiger beim Wiederlesen (Beispiel)",
+   "sub": "Je nach Anbieter verschieden",
+   "say": "Bei manchen Diensten kostet Wiederlesen rund 90 Prozent weniger."
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 5 min",
+   "label": "Cache läuft ab (variiert)",
+   "sub": "Er hält nicht ewig",
+   "say": "Aber der Cache läuft nach Minuten ab."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPPS",
+   "items": [
+    "Festes zuerst",
+    "Wechselndes ans Ende",
+    "Zügig nacheinander senden"
+   ],
+   "sub": "Tipp 1: Festes zuerst",
+   "say": "Tipp eins: Festes zuerst."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPPS",
+   "items": [
+    "Festes zuerst",
+    "Wechselndes ans Ende",
+    "Zügig nacheinander senden"
+   ],
+   "sub": "Tipp 2: Wechselndes ans Ende",
+   "say": "Tipp zwei: Wechselndes ans Ende."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPPS",
+   "items": [
+    "Festes zuerst",
+    "Wechselndes ans Ende",
+    "Zügig nacheinander senden"
+   ],
+   "sub": "Tipp 3: zügig senden",
+   "say": "Tipp drei: zügig nacheinander senden."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Chat wird neu gesendet",
+    "Cache merkt sich Festes",
+    "Wiederlesen kostet weniger",
+    "Er läuft schnell ab"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Chats werden neu gesendet, der Cache speichert Festes, Wiederlesen kostet weniger."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "NÄCHSTE FOLGE",
+   "hint": "CLAUDE.md: Projektgedächtnis",
+   "sub": "Folge uns, um nichts zu verpassen!",
+   "say": "Nächstes Mal: Gedächtnis fürs Projekt. Folge dem Kanal!"
+  }
+ ]
+}

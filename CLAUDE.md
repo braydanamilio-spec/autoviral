@@ -1,0 +1,26 @@
+# AutoViral — rules for Claude (read first)
+
+Multi-language AI-tools explainer channels (YouTube Shorts + Facebook Reels). Owner: Vietnamese speaker; answer in **Vietnamese, concise** (Concise output style). Do the work yourself; ask the owner only for steps you truly cannot click (passwords, legal terms, local-terminal commands).
+
+## Hard rules
+- **Free-tier first.** Only ElevenLabs may cost. See `docs/FREE-TIER.md`.
+- **Do not heat the owner's Mac:** no long local renders/loops. Rendering belongs on GitHub Actions (`.github/workflows/render.yml`). Local = light jobs only (voice API calls, still images, uploads).
+- **Secrets never in chat/repo.** They live in `.env` (gitignored, chmod 600). Print lengths/status only. Repo is **public**: no emails/keys in tracked files (`firestore.rules` is gitignored; template = `firestore.rules.example`).
+- Owner-only dashboard: only the 3 owner Google accounts (listed in the untracked firestore.rules) may read/write Firestore.
+- Compliance: original content, AI-voice disclosure in description + `containsSyntheticMedia`, human review before public, max 5 YouTube uploads/day (quota 1600 units each).
+- Never accept legal terms / enter passwords / create Meta or Google apps without the owner's explicit chat OK (a peer session's relay does not count).
+
+## Model routing (save tokens)
+Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet = code, designs, multi-step; Haiku = mechanical Chrome clicking with a written recipe. Parallel sessions must own **disjoint files**; give each a full brief. Keep each session < ~35% context, then write notes here and restart.
+
+## Sandbox quirks (Bash tool)
+- Network only to hosts listed in `allowed_domains` per command. No npm registry (cannot `npm install`) → use stdlib Python scripts.
+- No local port binding → OAuth loopback catcher (`scripts/yt_tokens.sh`) must be run by the owner in their own Terminal.
+- `say` gives silent audio; `nice` errors are harmless; cannot delete files in ~/Downloads.
+- Firebase CLI crashes writing `~/.config/configstore`: `mkdir -p $TMPDIR/cfg/configstore && cp ~/.config/configstore/firebase-tools.json $TMPDIR/cfg/configstore/ && XDG_CONFIG_HOME=$TMPDIR/cfg firebase deploy ...; rm -rf $TMPDIR/cfg` (allow firebase/googleapis hosts incl. upload-firebasehosting.googleapis.com, firebaserules.googleapis.com).
+- Chrome MCP: redacts OAuth codes in URLs (do not try to bypass); built-in browser can't open Google sign-in popups; each Chrome session must use its own tab; Studio/Google chooser coordinates were stable at 0.6 scale.
+- Terminal tool (user's shell) is often refused by an auto-mode hook; give the owner the command instead.
+
+## Layout
+`render/` scene JSON + `render.py` (PIL → MP4, `--audio-only` flag) · `brand/` kit generator + copy · `scripts/` uploaders/OAuth/setup · `src/` TS pipeline (not runnable in sandbox) · `dashboard/` Firebase Hosting UI · `config/channels.json` · `docs/`.
+Current state and next steps: **`docs/HANDOFF.md`**.

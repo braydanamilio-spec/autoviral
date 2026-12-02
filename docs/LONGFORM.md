@@ -1,0 +1,43 @@
+# LONGFORM — 16:9 explainers (5–8 min) + daily cadence
+
+Files: `render/tts.py` (voice), `render/render_long.py` (renderer), `render/long/<slug>.<lang>.json` (scripts), `.github/workflows/render-long.yml` (Actions). `render/render.py` (Shorts) is untouched.
+
+## Cadence → production
+Per channel per day: 1 long + 1 Short = 10 videos/day across 5 channels (YouTube API: max 5 uploads/day in our quota guard → 5 channels × 2 videos needs a quota increase request, or stagger: long today, Shorts tomorrow on alternate channels, until approved).
+- **1 script topic = 1 long + 1 Short** (the Short is a 45–60 s cut of one chapter, e.g. the "hook + tip 1"), so Opus writes one master outline per topic and the 5 languages are adaptations (not word-for-word translation).
+- Weekly: 7 long scripts × 5 langs = 35 long JSONs + 35 Short JSONs. Write in batches (a week per session) and render in batches on Actions (workflow input `langs`, one parallel job per language).
+- Hard limits: each job ≤ 30 min; free public-repo minutes are fine. Estimated 6-min render ≈ 6–10 min on a runner (only the first 1.6 s of each scene is animated, the rest are cached frames).
+
+## Voice budget
+| Item | Chars |
+|---|---|
+| 6-min long (≈ 930 words EN) | ≈ 5,300 |
+| 1 Short (≈ 60 s) | ≈ 900 |
+| 10 videos/day | ≈ 60k chars/day ⇒ impossible on ElevenLabs free (10k/month) |
+Therefore **default `tts: "edge"` (edge-tts, free, no quota)** for everything; ElevenLabs only for premium cases (e.g. a flagship Short): set `"tts": "elevenlabs"` in the script JSON. `tts.py` keeps `out/audio-long/_el_budget.json` and falls back to edge when `EL_MONTHLY_BUDGET` (default 9000 chars) would be exceeded. Cache is per text hash, so re-renders cost 0. NOTE: render.py's Short path has its own accounting (none) → keep Shorts on ElevenLabs under ~1k chars/month or move them to `tts.synth` too (see hook request).
+edge-tts voices (override with env `EDGE_VOICE_<LANG>` or script `"voice"`): en `en-US-AndrewNeural`, pt-BR `pt-BR-AntonioNeural`, de `de-DE-ConradNeural`, fr `fr-FR-HenriNeural`, vi `vi-VN-NamMinhNeural`. **Not verifiable in the sandbox** (pip unavailable, Edge service not reachable here): first Actions run must be listened to by the owner; if a voice name is rejected, run `edge-tts --list-voices` on the runner. Caveats: edge-tts uses an unofficial Microsoft endpoint (no SLA, could change); fallback plan = Piper (`pip install piper-tts`, local ONNX voices vi/pt_BR/de/fr/en, CPU-fine) → add a `_piper()` provider in `tts.py` if edge breaks. Disclose AI voice as in CLAUDE.md.
+
+## Script JSON
+```json
+{"lang":"en","tts":"edge","voice":null,"series":"AI STEP BY STEP","ep":"LONG 1","title":"...",
+ "thumb":{"line1":"AI FORGETS","line2":"HERE'S WHY","badge":"?","tag":"CONTEXT WINDOWS"},
+ "chapters":[{"title":"Intro","intro":true,"scenes":[...]}, {"title":"...","scenes":[...]}]}
+```
+Each scene: `{"v":<template>,"say":"<voice text>", ...fields}`. `intro:true` chapters get no chapter card/HUD title. Every non-intro chapter gets an auto 2.4 s chapter card; the progress bar (bottom) has a tick per chapter; subtitles are burned in (≤2 lines, split per sentence, timed by characters) and also written as `.srt`.
+Templates (all take optional `title`): `title{lines[2],tag}`, `stat{value,label}`, `flow{nodes[2-5],caption}`, `points{items[≤5]}`, `compare{left{title,items},right{title,items},bad_left}`, `meter{label,pct,color,caption}`, `quote{text,tag}`.
+Grid 1920×1080: margin 90, HUD y<110, content y130–880, subtitle zone y900–1040 (reserved), progress bar y1072+. `python3 render/render_long.py --check render/long/*.json` fails on any overlap / out-of-zone / overflow (needs only Pillow). Target ≈ 28–45 scenes, 150 wpm.
+
+## Commands
+```
+python3 render/render_long.py --check render/long/*.json
+python3 render/render_long.py --still render/long/context-windows.en.json out/preview-long 0,4,10
+python3 render/render_long.py --thumb render/long/context-windows.en.json out/thumb.png
+gh workflow run render-long.yml -f slug=context-windows -f langs="en"     # artifacts: mp4 + srt + thumb.png
+```
+Output per video: `<slug>.<lang>.mp4` (H.264 veryfast CRF23, AAC), `.srt` (upload as captions), `.thumb.png` (1280×720, upload with `thumbnails.set`).
+
+## Sample
+`render/long/context-windows.en.json` — "How AI context windows really work": 6 chapters, 28 scenes + 5 chapter cards, 5.3k chars ≈ 5.8–6 min. `--check` = 0 collisions; stills in `out/preview-long/`. Not rendered end-to-end with real voice yet (only a 41 s mock run with a sine-wave stand-in for TTS to test the pipeline).
+
+## Request for render.py (not done, file not mine)
+Optional: make `render.get_audio()` call `tts.synth(sc["say"], S["lang"], S.get("tts","elevenlabs"), "out/audio-long")` so Shorts can also use the free voice / budget guard (`"tts":"edge"` in Short JSON), and read `W/H` from env if Shorts ever need 16:9. Also uploader: `yt_upload.py` needs a `--thumb` and `--srt` option for long videos.

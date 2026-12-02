@@ -1,0 +1,23 @@
+{
+  "lang": "pt-BR", "voice": "Luciana", "series": "IA NA PRÁTICA", "ep": "EP 1",
+  "title": "Por que a IA esquece o começo da conversa? (Tokens)",
+  "steps": ["O QUE É TOKEN", "JANELA DE CONTEXTO", "O LIMITE", "COMO ECONOMIZAR"],
+  "scenes": [
+    {"v":"hook","step":0,"lines":["Sua IA \"esqueceu\"","o começo da conversa?"],"say":"Sua IA esqueceu o começo da conversa? Isso tem um motivo."},
+    {"v":"stamp","step":0,"word":"PARE!","sub":"o segredo se chama TOKEN","say":"Pare! O segredo se chama token."},
+    {"v":"tokens","step":1,"words":["Eu","amo","inteli","gência","artifi","cial"],"label":"","sub":"A IA corta o texto em pedacinhos","say":"A IA não lê palavras inteiras. Ela corta o texto em pedacinhos."},
+    {"v":"tokens","step":1,"words":["Eu","amo","inteli","gência","artifi","cial"],"label":"= 6 TOKENS","sub":"Cada pedacinho é um token","say":"Cada pedacinho se chama token."},
+    {"v":"big","step":1,"value":"≈ 4","label":"letras por token (em inglês)","sub":"Em média, 1 token ≈ 4 letras","say":"Em inglês, um token tem em média quatro letras."},
+    {"v":"bar","step":2,"pct":35,"color":"cyan","label":"MESA DA IA","sub":"Imagine uma mesa onde cabe a conversa","say":"Agora imagine uma mesa onde a IA coloca toda a conversa."},
+    {"v":"big","step":2,"value":"200.000","label":"tokens de espaço (exemplo)","sub":"Alguns modelos têm ~200 mil tokens","say":"Alguns modelos têm uma mesa com cerca de duzentos mil tokens."},
+    {"v":"big","step":2,"value":"≈ 150.000","label":"palavras (aproximado)","sub":"Dá mais ou menos 150 mil palavras","say":"Isso dá mais ou menos cento e cinquenta mil palavras."},
+    {"v":"bar","step":3,"pct":100,"color":"red","label":"MESA CHEIA","sub":"Mas a mesa é limitada","say":"Mas a mesa é limitada. Quando enche, algo precisa sair."},
+    {"v":"blocks","step":3,"drop":8,"label":"O COMEÇO SAI PRIMEIRO","sub":"As mensagens mais antigas saem","say":"E o que sai primeiro? O começo da conversa."},
+    {"v":"question","step":3,"text":"COMO EVITAR?","sub":"Dá para evitar isso?","say":"Então como evitar que a IA esqueça?"},
+    {"v":"checklist","step":4,"show":1,"title":"3 DICAS","items":["Um chat novo por tarefa","Peça um resumo antes de continuar","Prompts curtos e claros"],"sub":"Dica 1: um chat novo por tarefa","say":"Dica um: abra um chat novo para cada tarefa."},
+    {"v":"checklist","step":4,"show":2,"title":"3 DICAS","items":["Um chat novo por tarefa","Peça um resumo antes de continuar","Prompts curtos e claros"],"sub":"Dica 2: peça um resumo","say":"Dica dois: peça um resumo antes de continuar a conversa."},
+    {"v":"checklist","step":4,"show":3,"title":"3 DICAS","items":["Um chat novo por tarefa","Peça um resumo antes de continuar","Prompts curtos e claros"],"sub":"Dica 3: prompts curtos e claros","say":"Dica três: escreva prompts curtos e claros."},
+    {"v":"recap","step":4,"title":"RESUMO","items":["Texto vira tokens","A mesa tem limite","O começo sai primeiro","Você controla isso"],"sub":"Resumo","say":"Resumindo: texto vira tokens, a mesa tem limite, o começo sai primeiro, e você pode controlar isso."},
+    {"v":"next","step":4,"title":"PRÓXIMO EPISÓDIO","hint":"Prompt caching: pague menos","sub":"Siga para não perder!","say":"No próximo episódio: como pagar menos com cache de prompt. Siga o canal para não perder!"}
+  ]
+}

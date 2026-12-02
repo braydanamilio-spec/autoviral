@@ -1,0 +1,149 @@
+{
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 5",
+ "title": "Wie liest die KI deine Dokumente? (RAG)",
+ "steps": [
+  "DAS PROBLEM",
+  "SUCHEN",
+  "ANTWORTEN",
+  "BEST PRACTICES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Die KI kennt deine",
+    "Dokumente nicht?"
+   ],
+   "say": "Die KI kennt deine Dokumente nicht? Dafür gibt es eine Lösung."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOPP!",
+   "sub": "die Lösung heißt RAG",
+   "say": "Stopp! Die Lösung heißt RAG."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "UNBEKANNT",
+   "label": "deine Dateien waren nicht im Training",
+   "sub": "Sie kennt nur, was sie gelernt hat",
+   "say": "Die KI kennt nur, was sie im Training gelernt hat."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 15,
+   "color": "red",
+   "label": "KENNT DEINE DATEN",
+   "sub": "Fast nichts über dich",
+   "say": "Über deine Daten fast nichts."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "erst suchen, dann antworten",
+   "sub": "Retrieval-Augmented Generation",
+   "say": "Bei RAG sucht die KI erst und antwortet dann."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 60,
+   "color": "cyan",
+   "label": "PASSENDE STELLEN",
+   "sub": "Nur nützliche Teile kommen rein",
+   "say": "Nur passende Stellen kommen in den Chat."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "WIE FUNKTIONIERT'S?",
+   "sub": "Welche Schritte gibt es?",
+   "say": "Aber wie läuft das praktisch ab?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "3",
+   "label": "Schritte: suchen, ergänzen, antworten",
+   "sub": "Deine Frage wird zur Suche",
+   "say": "Sie findet Stellen, ergänzt sie und antwortet."
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 85,
+   "color": "green",
+   "label": "ANTWORT MIT QUELLE",
+   "sub": "Du kannst die Herkunft prüfen",
+   "say": "Und du kannst prüfen, woher die Antwort stammt."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPPS",
+   "items": [
+    "Dokumente ordnen",
+    "Nach Quelle fragen",
+    "Antwort prüfen"
+   ],
+   "sub": "Tipp 1: Dokumente ordnen",
+   "say": "Tipp eins: Dokumente ordentlich halten."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPPS",
+   "items": [
+    "Dokumente ordnen",
+    "Nach Quelle fragen",
+    "Antwort prüfen"
+   ],
+   "sub": "Tipp 2: nach Quelle fragen",
+   "say": "Tipp zwei: immer nach der Quelle fragen."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPPS",
+   "items": [
+    "Dokumente ordnen",
+    "Nach Quelle fragen",
+    "Antwort prüfen"
+   ],
+   "sub": "Tipp 3: Antwort prüfen",
+   "say": "Tipp drei: Antwort prüfen."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "KI kennt deine Daten nicht",
+    "RAG sucht zuerst",
+    "Nur nützliche Stellen",
+    "Quelle prüfen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Die KI kennt deine Daten nicht, RAG sucht zuerst, du prüfst die Quelle."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "NÄCHSTE FOLGE",
+   "hint": "Bald: neues KI-Thema",
+   "sub": "Folge uns, um nichts zu verpassen!",
+   "say": "Bald ein neues KI-Thema. Folge dem Kanal!"
+  }
+ ]
+}

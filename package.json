@@ -1,0 +1,25 @@
+{
+  "name": "autoviral",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ideas": "tsx src/run.ts ideas",
+    "make": "tsx src/run.ts make",
+    "publish": "tsx src/run.ts publish",
+    "typecheck": "tsc --noEmit",
+    "drive:auth": "tsx scripts/drive-auth.ts",
+    "yt:auth": "tsx scripts/yt-auth.ts",
+    "publish:yt": "tsx src/publish-render.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "googleapis": "^144.0.0",
+    "firebase-admin": "^12.6.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

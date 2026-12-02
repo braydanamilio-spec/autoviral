@@ -1,0 +1,459 @@
+{
+ "en": {
+  "locale": "en_US",
+  "html_lang": "en",
+  "label": "English",
+  "nav_guides": "Guides",
+  "nav_resources": "Free resources",
+  "nav_about": "About",
+  "nav_work": "Work with us",
+  "skip": "Skip to content",
+  "hero_kicker": "Free AI guides, one step at a time",
+  "hero_title": "Understand how AI tools work in minutes, free",
+  "hero_sub": "Plain-English guides, free cheat-sheets and 60-second videos on tokens, prompts, agents, RAG and Claude Code, in five languages.",
+  "cta_guides": "Read the guides",
+  "cta_youtube": "Watch on YouTube",
+  "what_title": "What we do",
+  "what_cards": [
+   [
+    "Explain",
+    "One concept per guide: tokens, context windows, caching, agents. Short sentences, real examples, no hype."
+   ],
+   [
+    "Show",
+    "Step-by-step workflows you can copy today, built around free tiers wherever possible."
+   ],
+   [
+    "Give away",
+    "Every guide ships with a free checklist or cheat-sheet you can read online, print or download."
+   ]
+  ],
+  "channels_title": "Watch in your language",
+  "channels_sub": "The same series, narrated in five languages. Pick your channel.",
+  "yt": "YouTube",
+  "fb": "Facebook",
+  "latest_title": "Latest guides",
+  "all_guides": "All guides",
+  "res_title": "Free resources",
+  "res_sub": "Checklists and cheat-sheets: read online, print, or download as Markdown.",
+  "all_res": "All resources",
+  "partner_title": "Partnerships and affiliate links",
+  "partner_text": "We are open to sponsorships, tool partnerships and affiliate programs that fit an educational audience. We only recommend tools we would use ourselves, and every affiliate link is disclosed.",
+  "partner_cta": "Work with us",
+  "partner_cta2": "Affiliate disclosure",
+  "read_min": "min read",
+  "updated": "Updated",
+  "published": "Published",
+  "toc": "On this page",
+  "faq": "FAQ",
+  "related": "Related guides",
+  "res_cta": "Free download",
+  "res_view": "Open the printable version",
+  "res_dl": "Download as Markdown",
+  "res_print": "Print / save as PDF",
+  "breadcrumb_home": "Home",
+  "guides_h1": "AI guides",
+  "guides_sub": "Plain-English explanations of how modern AI tools work and how to use them well.",
+  "res_h1": "Free AI resources",
+  "res_page_sub": "Printable checklists and cheat-sheets that go with each guide.",
+  "footer_about": "Free, original AI guides and short videos. Narration in our videos is AI-generated and every video is reviewed by a person before publishing.",
+  "footer_explore": "Explore",
+  "footer_legal": "Legal",
+  "footer_channels": "Channels",
+  "privacy": "Privacy policy",
+  "terms": "Terms of use",
+  "affiliate": "Affiliate disclosure",
+  "contact": "Contact",
+  "rss": "RSS feed",
+  "copyright": "All rights reserved.",
+  "lang_switch": "Language",
+  "not_found": "Page not found",
+  "not_found_text": "That page does not exist. Try the guides or the home page.",
+  "feed_desc": "New AI guides from AI Step Guide.",
+  "next_step": "Want the short version? Watch the series on YouTube.",
+  "stub_note": "The full website in this language is coming soon. Meanwhile you can follow the YouTube channel and read the guides in English or Vietnamese.",
+  "stat_langs": "languages",
+  "stat_guides": "free guides",
+  "stat_res": "printable resources",
+  "start_title": "New to AI? Start here",
+  "start_sub": "Three guides, in this order, give you the base for everything else.",
+  "step": "Step",
+  "chips_label": "Our channels",
+  "fb_soon": "",
+  "nav_tools": "Tools",
+  "nav_search": "Search",
+  "nav_topics": "Topics",
+  "how": "How we make content",
+  "how_anchor": "how-we-work",
+  "meta_home_title": "AI Step Guide: free AI guides and 60-second videos",
+  "meta_home_desc": "Plain-English AI guides, free cheat-sheets and 60-second videos on tokens, prompts, agents, RAG and Claude Code. Five languages, one step at a time.",
+  "role_title": "I want to…",
+  "role_sub": "Pick your goal and jump straight to the right guide.",
+  "role_items": [
+   [
+    "Write better prompts",
+    "prompts"
+   ],
+   [
+    "Choose between ChatGPT, Claude and Gemini",
+    "compare"
+   ],
+   [
+    "Use AI tools for free",
+    "free-workflow"
+   ],
+   [
+    "Understand AI agents",
+    "agents"
+   ],
+   [
+    "Spend fewer tokens",
+    "tokens"
+   ],
+   [
+    "Use AI safely",
+    "safety"
+   ],
+   [
+    "Stop AI from making things up",
+    "hallucination"
+   ],
+   [
+    "Automate a boring task",
+    "automation"
+   ]
+  ],
+  "sample_title": "Try it: how big is your text in tokens?",
+  "sample_text": "A token is a small chunk of text, roughly four English characters. Paste any text into our free estimator and see a rough range, then keep the one-page cheat-sheet.",
+  "sample_cta": "Open the token estimator",
+  "sample_cta2": "Token cheat-sheet",
+  "sample_code": "\"Hello, world!\"  ->  about 4 tokens\n100 words        ->  about 130-140 tokens\n1 page (500 w)   ->  about 650-700 tokens",
+  "fig1_alt": "Diagram for",
+  "fig2_alt": "Summary cards:",
+  "fig3_alt": "Key takeaways:",
+  "fig1_cap": "Overview diagram",
+  "fig2_cap": "At a glance",
+  "fig3_cap": "Summary checklist",
+  "method_title": "How we wrote this guide",
+  "method_text": "Drafted with AI assistance and reviewed by a person before publishing. We do not invent statistics, and details that change often (prices, limits, commands) are marked so you can check the official documentation.",
+  "verified": "Last verified",
+  "by": "By",
+  "team": "AI Step Guide editorial team",
+  "sources": "Sources and further reading",
+  "sources_note": "Official or primary sources we recommend (opens in a new tab):",
+  "back_guide": "Read the full guide",
+  "guides_count": "guides",
+  "topics_h1": "Topics",
+  "topics_sub": "Browse our guides by topic.",
+  "tag_h1": "Guides tagged %s",
+  "tag_desc": "All AI Step Guide articles tagged %s.",
+  "tools_h1": "Free AI tools",
+  "tools_sub": "Small, free helpers that run in your browser. Nothing you type is sent anywhere.",
+  "tools_est_title": "Token estimator (rough)",
+  "tools_label": "Paste your text",
+  "tools_chars": "Characters",
+  "tools_words": "Words",
+  "tools_tokens": "Estimated tokens (English)",
+  "tools_note": "Estimate only, based on about 4 characters or 0.75 words per token for English text. Other languages and code often use more. For exact counts use your provider's tokenizer.",
+  "tools_more": "Learn more:",
+  "search_h1": "Search the guides",
+  "search_ph": "Search, for example: tokens, agents, prompts",
+  "search_btn": "Search",
+  "search_none": "No results. Try a shorter word.",
+  "search_nojs": "Search needs JavaScript. Browse the guides list instead.",
+  "keep_reading": "Keep reading",
+  "effective": "Effective date",
+  "last_updated": "Last updated",
+  "featured": "Featured",
+  "free_tag": "Free",
+  "level_b": "Beginner",
+  "level_i": "Intermediate",
+  "tab_all": "All",
+  "res_dl_short": "Download",
+  "res_open_short": "Open",
+  "mock_bar": "illustration: text split into tokens",
+  "mock_rule": "Rule of thumb: 1 token ≈ 4 characters",
+  "mk_channels": "YouTube channels",
+  "mk_langs": "languages",
+  "mk_guides": "written guides",
+  "mk_res": "free resources"
+ },
+ "vi": {
+  "locale": "vi_VN",
+  "html_lang": "vi",
+  "label": "Tiếng Việt",
+  "nav_guides": "Bài hướng dẫn",
+  "nav_resources": "Tài liệu miễn phí",
+  "nav_about": "Giới thiệu",
+  "nav_work": "Hợp tác",
+  "skip": "Bỏ qua, tới nội dung",
+  "hero_kicker": "Hướng dẫn AI miễn phí, từng bước một",
+  "hero_title": "Hiểu cách công cụ AI hoạt động chỉ trong vài phút, miễn phí",
+  "hero_sub": "Hướng dẫn dễ hiểu, cheat-sheet miễn phí và video 60 giây về token, prompt, agent, RAG và Claude Code, bằng năm ngôn ngữ.",
+  "cta_guides": "Đọc hướng dẫn",
+  "cta_youtube": "Xem trên YouTube",
+  "what_title": "Chúng tôi làm gì",
+  "what_cards": [
+   [
+    "Giải thích",
+    "Mỗi bài một khái niệm: token, cửa sổ ngữ cảnh, caching, agent. Câu ngắn, ví dụ thật, không thổi phồng."
+   ],
+   [
+    "Chỉ cách làm",
+    "Quy trình từng bước bạn làm theo được ngay, ưu tiên các gói miễn phí."
+   ],
+   [
+    "Tặng tài liệu",
+    "Mỗi bài kèm một checklist hoặc cheat-sheet miễn phí: đọc online, in ra hoặc tải về."
+   ]
+  ],
+  "channels_title": "Xem bằng ngôn ngữ của bạn",
+  "channels_sub": "Cùng một series, lồng tiếng bằng năm ngôn ngữ. Chọn kênh của bạn.",
+  "yt": "YouTube",
+  "fb": "Facebook",
+  "latest_title": "Bài mới nhất",
+  "all_guides": "Tất cả bài viết",
+  "res_title": "Tài liệu miễn phí",
+  "res_sub": "Checklist và cheat-sheet: đọc online, in ra hoặc tải về dạng Markdown.",
+  "all_res": "Tất cả tài liệu",
+  "partner_title": "Hợp tác và liên kết tiếp thị",
+  "partner_text": "Chúng tôi sẵn sàng nhận tài trợ, hợp tác với công cụ và chương trình affiliate phù hợp với khán giả học tập. Chỉ giới thiệu công cụ mà chúng tôi sẽ tự dùng, và mọi liên kết affiliate đều được công khai.",
+  "partner_cta": "Hợp tác với chúng tôi",
+  "partner_cta2": "Công khai affiliate",
+  "read_min": "phút đọc",
+  "updated": "Cập nhật",
+  "published": "Đăng",
+  "toc": "Trong bài này",
+  "faq": "Câu hỏi thường gặp",
+  "related": "Bài liên quan",
+  "res_cta": "Tải miễn phí",
+  "res_view": "Mở bản in được",
+  "res_dl": "Tải về dạng Markdown",
+  "res_print": "In / lưu PDF",
+  "breadcrumb_home": "Trang chủ",
+  "guides_h1": "Hướng dẫn AI",
+  "guides_sub": "Giải thích dễ hiểu cách các công cụ AI hiện đại hoạt động và cách dùng hiệu quả.",
+  "res_h1": "Tài liệu AI miễn phí",
+  "res_page_sub": "Checklist và cheat-sheet in được, đi kèm từng bài hướng dẫn.",
+  "footer_about": "Hướng dẫn AI và video ngắn miễn phí, nội dung gốc. Giọng đọc trong video do AI tạo và mọi video đều được một người duyệt trước khi đăng.",
+  "footer_explore": "Khám phá",
+  "footer_legal": "Pháp lý",
+  "footer_channels": "Kênh",
+  "privacy": "Chính sách riêng tư",
+  "terms": "Điều khoản sử dụng",
+  "affiliate": "Công khai affiliate",
+  "contact": "Liên hệ",
+  "rss": "Nguồn RSS",
+  "copyright": "Bảo lưu mọi quyền.",
+  "lang_switch": "Ngôn ngữ",
+  "not_found": "Không tìm thấy trang",
+  "not_found_text": "Trang này không tồn tại. Hãy thử trang hướng dẫn hoặc trang chủ.",
+  "feed_desc": "Bài hướng dẫn AI mới từ AI Step Guide.",
+  "next_step": "Muốn bản ngắn gọn? Xem series trên YouTube.",
+  "stub_note": "",
+  "stat_langs": "ngôn ngữ",
+  "stat_guides": "bài hướng dẫn miễn phí",
+  "stat_res": "tài liệu in được",
+  "start_title": "Mới với AI? Bắt đầu từ đây",
+  "start_sub": "Ba bài, theo thứ tự này, là nền tảng cho mọi thứ còn lại.",
+  "step": "Bước",
+  "chips_label": "Các kênh của chúng tôi",
+  "fb_soon": "",
+  "nav_tools": "Công cụ",
+  "nav_search": "Tìm kiếm",
+  "nav_topics": "Chủ đề",
+  "how": "Cách chúng tôi làm nội dung",
+  "how_anchor": "cach-chung-toi-lam-viec",
+  "meta_home_title": "AI Step Guide: hướng dẫn AI miễn phí, video 60 giây",
+  "meta_home_desc": "Hướng dẫn AI dễ hiểu, cheat-sheet miễn phí và video 60 giây về token, prompt, agent, RAG và Claude Code. Năm ngôn ngữ, từng bước một.",
+  "role_title": "Tôi muốn…",
+  "role_sub": "Chọn mục tiêu và đi thẳng tới bài phù hợp.",
+  "role_items": [
+   [
+    "Viết prompt tốt hơn",
+    "prompts"
+   ],
+   [
+    "Chọn giữa ChatGPT, Claude và Gemini",
+    "compare"
+   ],
+   [
+    "Dùng công cụ AI miễn phí",
+    "free-workflow"
+   ],
+   [
+    "Hiểu AI agent",
+    "agents"
+   ],
+   [
+    "Tiết kiệm token",
+    "tokens"
+   ],
+   [
+    "Dùng AI an toàn",
+    "safety"
+   ],
+   [
+    "Ngăn AI bịa thông tin",
+    "hallucination"
+   ],
+   [
+    "Tự động hóa việc nhàm chán",
+    "automation"
+   ]
+  ],
+  "sample_title": "Thử ngay: văn bản của bạn bao nhiêu token?",
+  "sample_text": "Token là một mẩu văn bản nhỏ, khoảng bốn ký tự tiếng Anh. Dán văn bản vào công cụ ước lượng miễn phí để xem khoảng token, rồi giữ lại cheat-sheet một trang.",
+  "sample_cta": "Mở công cụ ước lượng token",
+  "sample_cta2": "Cheat-sheet token",
+  "sample_code": "\"Hello, world!\"  ->  khoảng 4 token\n100 từ           ->  khoảng 130-140 token\n1 trang (500 từ) ->  khoảng 650-700 token",
+  "fig1_alt": "Sơ đồ cho",
+  "fig2_alt": "Thẻ tóm tắt:",
+  "fig3_alt": "Điểm cần nhớ:",
+  "fig1_cap": "Sơ đồ tổng quan",
+  "fig2_cap": "Tóm tắt nhanh",
+  "fig3_cap": "Checklist tóm tắt",
+  "method_title": "Chúng tôi viết bài này thế nào",
+  "method_text": "Bản nháp có AI hỗ trợ và được một người duyệt trước khi đăng. Chúng tôi không bịa số liệu, và những chi tiết hay đổi (giá, giới hạn, câu lệnh) được đánh dấu để bạn kiểm tra tài liệu chính thức.",
+  "verified": "Kiểm tra lần cuối",
+  "by": "Tác giả:",
+  "team": "Nhóm biên tập AI Step Guide",
+  "sources": "Nguồn và tài liệu tham khảo",
+  "sources_note": "Các nguồn chính thức hoặc gốc chúng tôi khuyên đọc (mở ở tab mới):",
+  "back_guide": "Đọc bài đầy đủ",
+  "guides_count": "bài viết",
+  "topics_h1": "Chủ đề",
+  "topics_sub": "Xem các bài hướng dẫn theo chủ đề.",
+  "tag_h1": "Bài viết gắn thẻ %s",
+  "tag_desc": "Tất cả bài viết AI Step Guide gắn thẻ %s.",
+  "tools_h1": "Công cụ AI miễn phí",
+  "tools_sub": "Các tiện ích nhỏ, miễn phí, chạy ngay trên trình duyệt. Nội dung bạn nhập không được gửi đi đâu.",
+  "tools_est_title": "Ước lượng token (tương đối)",
+  "tools_label": "Dán văn bản của bạn",
+  "tools_chars": "Số ký tự",
+  "tools_words": "Số từ",
+  "tools_tokens": "Token ước lượng (tiếng Anh)",
+  "tools_note": "Chỉ là ước lượng, dựa trên khoảng 4 ký tự hoặc 0,75 từ mỗi token cho tiếng Anh. Các ngôn ngữ khác và mã nguồn thường tốn nhiều hơn. Muốn số chính xác hãy dùng tokenizer của nhà cung cấp.",
+  "tools_more": "Tìm hiểu thêm:",
+  "search_h1": "Tìm trong các bài hướng dẫn",
+  "search_ph": "Tìm kiếm, ví dụ: token, agent, prompt",
+  "search_btn": "Tìm",
+  "search_none": "Không có kết quả. Thử từ khóa ngắn hơn.",
+  "search_nojs": "Tìm kiếm cần JavaScript. Hãy xem danh sách bài viết.",
+  "keep_reading": "Đọc tiếp",
+  "effective": "Ngày có hiệu lực",
+  "last_updated": "Cập nhật lần cuối",
+  "featured": "Nổi bật",
+  "free_tag": "Miễn phí",
+  "level_b": "Cơ bản",
+  "level_i": "Trung cấp",
+  "tab_all": "Tất cả",
+  "res_dl_short": "Tải về",
+  "res_open_short": "Mở",
+  "mock_bar": "minh họa: văn bản được chia thành token",
+  "mock_rule": "Quy tắc ước lượng: 1 token ≈ 4 ký tự",
+  "mk_channels": "kênh YouTube",
+  "mk_langs": "ngôn ngữ",
+  "mk_guides": "bài hướng dẫn",
+  "mk_res": "tài liệu miễn phí"
+ },
+ "pt": {
+  "locale": "pt_BR",
+  "html_lang": "pt-BR",
+  "label": "Português",
+  "hero_kicker": "Guias de IA gratuitos, passo a passo",
+  "hero_title": "Aprenda ferramentas de IA passo a passo, sem enrolação",
+  "hero_sub": "Vídeos curtos de 60 segundos sobre tokens, prompts, agentes e RAG. O site completo em português está a caminho.",
+  "channel_cta": "Assistir no YouTube",
+  "stub_note": "O site completo em português chega em breve. Enquanto isso, siga o canal e leia os guias em inglês ou vietnamita.",
+  "guides_en": "Ver os guias em inglês",
+  "home_en": "Página inicial",
+  "yt": "YouTube",
+  "fb": "Facebook",
+  "cards_title": "Comece por aqui (guias em inglês)",
+  "cards": [
+   [
+    "O que são tokens em IA",
+    "A unidade que os modelos leem, escrevem e cobram. Como estimar e economizar."
+   ],
+   [
+    "Janela de contexto explicada",
+    "A memória de trabalho da IA: o que ocupa espaço e como gerenciar."
+   ],
+   [
+    "Prompt caching",
+    "Pague menos por texto repetido: como funciona e como organizar o prompt."
+   ],
+   [
+    "Agentes de IA",
+    "O que são, como funcionam o loop e as ferramentas, e como começar com segurança."
+   ]
+  ]
+ },
+ "de": {
+  "locale": "de_DE",
+  "html_lang": "de",
+  "label": "Deutsch",
+  "hero_kicker": "Kostenlose KI-Guides, Schritt für Schritt",
+  "hero_title": "KI-Tools Schritt für Schritt lernen, ohne Fachchinesisch",
+  "hero_sub": "Kurze 60-Sekunden-Videos zu Tokens, Prompts, KI-Agenten und RAG. Die vollständige deutsche Website folgt bald.",
+  "channel_cta": "Auf YouTube ansehen",
+  "stub_note": "Die vollständige deutsche Website kommt bald. Bis dahin: Kanal abonnieren und die Guides auf Englisch oder Vietnamesisch lesen.",
+  "guides_en": "Guides auf Englisch ansehen",
+  "home_en": "Startseite",
+  "yt": "YouTube",
+  "fb": "Facebook",
+  "cards_title": "Hier starten (Guides auf Englisch)",
+  "cards": [
+   [
+    "Was sind Tokens in der KI",
+    "Die Einheit, die Modelle lesen, schreiben und abrechnen. Schätzen und sparen."
+   ],
+   [
+    "Das Kontextfenster erklärt",
+    "Das Arbeitsgedächtnis der KI: Was Platz braucht und wie du es verwaltest."
+   ],
+   [
+    "Prompt Caching",
+    "Weniger zahlen für wiederholten Text: Funktionsweise und Prompt-Aufbau."
+   ],
+   [
+    "KI-Agenten erklärt",
+    "Was sie sind, wie Schleife und Tools funktionieren und wie du sicher startest."
+   ]
+  ]
+ },
+ "fr": {
+  "locale": "fr_FR",
+  "html_lang": "fr",
+  "label": "Français",
+  "hero_kicker": "Guides d'IA gratuits, pas à pas",
+  "hero_title": "Apprenez les outils d'IA pas à pas, sans jargon",
+  "hero_sub": "Des vidéos courtes de 60 secondes sur les tokens, les prompts, les agents et le RAG. Le site complet en français arrive bientôt.",
+  "channel_cta": "Regarder sur YouTube",
+  "stub_note": "Le site complet en français arrive bientôt. En attendant, abonnez-vous à la chaîne et lisez les guides en anglais ou en vietnamien.",
+  "guides_en": "Voir les guides en anglais",
+  "home_en": "Accueil",
+  "yt": "YouTube",
+  "fb": "Facebook",
+  "cards_title": "Commencez ici (guides en anglais)",
+  "cards": [
+   [
+    "Que sont les tokens en IA",
+    "L'unité que les modèles lisent, écrivent et facturent. Estimer et économiser."
+   ],
+   [
+    "La fenêtre de contexte expliquée",
+    "La mémoire de travail de l'IA : ce qui la remplit et comment la gérer."
+   ],
+   [
+    "Le prompt caching",
+    "Payer moins pour le texte répété : principe et structure du prompt."
+   ],
+   [
+    "Les agents IA expliqués",
+    "Ce que c'est, comment fonctionnent la boucle et les outils, et comment démarrer sans risque."
+   ]
+  ]
+ }
+}

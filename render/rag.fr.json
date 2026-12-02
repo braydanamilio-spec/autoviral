@@ -1,0 +1,149 @@
+{
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉP 5",
+ "title": "Comment l'IA lit tes documents ? (RAG)",
+ "steps": [
+  "LE PROBLÈME",
+  "CHERCHER",
+  "RÉPONDRE",
+  "BONNES PRATIQUES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "L'IA ne connaît pas",
+    "tes documents ?"
+   ],
+   "say": "L'IA ne connaît pas tes documents ? Il y a une solution."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP !",
+   "sub": "la solution s'appelle RAG",
+   "say": "Stop ! La solution s'appelle RAG."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "INCONNU",
+   "label": "tes fichiers n'étaient pas dans l'entraînement",
+   "sub": "Elle ne connaît que son apprentissage",
+   "say": "L'IA ne connaît que ce qu'elle a appris."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 15,
+   "color": "red",
+   "label": "CONNAÎT TES DONNÉES",
+   "sub": "Presque rien sur toi",
+   "say": "Sur tes données, presque rien."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "chercher d'abord, répondre ensuite",
+   "sub": "Retrieval-Augmented Generation",
+   "say": "Avec le RAG, l'IA cherche d'abord, puis répond."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 60,
+   "color": "cyan",
+   "label": "PASSAGES PERTINENTS",
+   "sub": "Seuls les bouts utiles entrent",
+   "say": "Seuls les passages pertinents entrent."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "COMMENT ÇA MARCHE ?",
+   "sub": "Quelles étapes ?",
+   "say": "Mais concrètement, comment ça marche ?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "3",
+   "label": "étapes : chercher, ajouter, répondre",
+   "sub": "Ta question devient une recherche",
+   "say": "Elle trouve des passages, les ajoute, répond."
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 85,
+   "color": "green",
+   "label": "RÉPONSE AVEC SOURCE",
+   "sub": "Tu peux vérifier d'où ça vient",
+   "say": "Et tu vois d'où vient la réponse."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 ASTUCES",
+   "items": [
+    "Documents organisés",
+    "Demande la source",
+    "Vérifie la réponse"
+   ],
+   "sub": "Astuce 1 : documents organisés",
+   "say": "Astuce un : garde tes documents organisés."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 ASTUCES",
+   "items": [
+    "Documents organisés",
+    "Demande la source",
+    "Vérifie la réponse"
+   ],
+   "sub": "Astuce 2 : demande la source",
+   "say": "Astuce deux : demande toujours la source."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 ASTUCES",
+   "items": [
+    "Documents organisés",
+    "Demande la source",
+    "Vérifie la réponse"
+   ],
+   "sub": "Astuce 3 : vérifie la réponse",
+   "say": "Astuce trois : vérifie la réponse."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉSUMÉ",
+   "items": [
+    "L'IA ignore tes données",
+    "Le RAG cherche d'abord",
+    "Seulement l'utile",
+    "Vérifie la source"
+   ],
+   "sub": "Résumé",
+   "say": "Bref : l'IA ignore tes données, le RAG cherche d'abord, tu vérifies la source."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "ÉPISODE SUIVANT",
+   "hint": "Bientôt : un nouveau sujet IA",
+   "sub": "Abonne-toi pour ne pas rater !",
+   "say": "Bientôt un nouveau sujet IA. Abonne-toi !"
+  }
+ ]
+}

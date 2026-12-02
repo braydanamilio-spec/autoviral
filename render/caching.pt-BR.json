@@ -1,0 +1,148 @@
+{
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA NA PRÁTICA",
+ "ep": "EP 2",
+ "title": "Como pagar menos com a IA? (Cache de prompt)",
+ "steps": [
+  "O PROBLEMA",
+  "O CACHE",
+  "O PREÇO",
+  "COMO USAR"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Você paga de novo",
+    "pelo mesmo texto?"
+   ],
+   "say": "Você paga de novo pelo mesmo texto? Dá para evitar."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PARE!",
+   "sub": "existe o CACHE DE PROMPT",
+   "say": "Pare! Existe o cache de prompt."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100%",
+   "label": "reenviado a cada mensagem",
+   "sub": "A IA relê a conversa toda a cada vez",
+   "say": "A cada mensagem, a conversa inteira é reenviada."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "TEXTO REPETIDO",
+   "sub": "Boa parte é sempre igual",
+   "say": "E boa parte desse texto é sempre igual."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CACHE",
+   "label": "guarda o trecho repetido",
+   "sub": "O começo fixo fica guardado",
+   "say": "O cache guarda esse trecho repetido."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 90,
+   "color": "green",
+   "label": "REAPROVEITADO",
+   "sub": "Em vez de reprocessar, ele reaproveita",
+   "say": "Em vez de processar de novo, ele reaproveita."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "QUANTO ECONOMIZA?",
+   "sub": "E o preço?",
+   "say": "E quanto isso economiza?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 90%",
+   "label": "mais barato ao reler (exemplo)",
+   "sub": "Varia por provedor",
+   "say": "Em alguns serviços, reler sai uns noventa por cento mais barato."
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 5 min",
+   "label": "o cache expira (varia)",
+   "sub": "Ele não dura para sempre",
+   "say": "Mas o cache expira depois de alguns minutos."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 DICAS",
+   "items": [
+    "Parte fixa no começo",
+    "Parte que muda no fim",
+    "Mande em sequência"
+   ],
+   "sub": "Dica 1: fixo no começo",
+   "say": "Dica um: o que é fixo vai no começo."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 DICAS",
+   "items": [
+    "Parte fixa no começo",
+    "Parte que muda no fim",
+    "Mande em sequência"
+   ],
+   "sub": "Dica 2: o que muda, no fim",
+   "say": "Dica dois: o que muda vai no fim."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 DICAS",
+   "items": [
+    "Parte fixa no começo",
+    "Parte que muda no fim",
+    "Mande em sequência"
+   ],
+   "sub": "Dica 3: mande em sequência",
+   "say": "Dica três: mande as mensagens em sequência."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Conversa é reenviada",
+    "Cache guarda o fixo",
+    "Reler custa menos",
+    "Ele expira rápido"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: a conversa é reenviada, o cache guarda o fixo e reler custa menos."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRÓXIMO EPISÓDIO",
+   "hint": "CLAUDE.md: memória do projeto",
+   "sub": "Siga para não perder!",
+   "say": "No próximo: como dar memória ao projeto. Siga o canal!"
+  }
+ ]
+}

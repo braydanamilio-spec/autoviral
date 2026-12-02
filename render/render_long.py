@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""Long-form (16:9, 1920x1080, 24fps) explainer renderer. Neon style of render.py, own 16:9 grid + collision checker.
+Usage:
+  python3 render_long.py --check long/*.json                    layout collision check (no audio, no video)
+  python3 render_long.py --still long/x.json outdir 0,5,12      PNG stills (scene indexes, flattened; chapter cards are not indexed)
+  python3 render_long.py --thumb long/x.json out.png            1280x720 thumbnail
+  python3 render_long.py long/x.json outdir [--audio-only]      full render -> outdir/<slug>.mp4 + .srt + .thumb.png
+Script JSON: see docs/LONGFORM.md. Memory: one frame at a time; CPU: only the first ANIM seconds of a scene are animated,
+later frames are cached bytes; each chapter is encoded as its own segment then concatenated with -c copy.
+"""
+import json, os, re, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+import render as R                      # read-only reuse: palette, fonts, easing, text measuring
+from render import C, font, ease, mix, tw, wrap, fit_font
+
+W, H, FPS, ANIM, PAD = 1920, 1080, 24, 1.6, 0.5
+MX = 90
+ZONES = {"hud": (0, 0, W, 110), "content": (MX, 130, W - MX, 880), "sub": (MX, 900, W - MX, 1040)}
+CH_COL = [C["cyan"], C["yellow"], C["green"], C["orange"], C["cyan"], C["yellow"], C["green"], C["orange"]]
+
+def make_bg():
+    im = Image.new("RGB", (W, H), R.BG)
+    g = Image.new("RGB", (W, H), (0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.ellipse((200, 60, W - 200, 760), fill=(14, 40, 62)); gd.ellipse((1100, 500, W + 300, H + 200), fill=(34, 20, 56))
+    im = ImageChops.add(im, g.filter(ImageFilter.GaussianBlur(160)))
+    d = ImageDraw.Draw(im)
+    for x in range(0, W, 60): d.line([(x, 0), (x, H)], fill=(18, 26, 46))
+    for y in range(0, H, 60): d.line([(0, y), (W, y)], fill=(18, 26, 46))
+    return im
+BGIM = make_bg()
+
+# ---------- canvas with bbox registry ----------
+class Cv:
+    def __init__(s, im): s.im = im; s.d = ImageDraw.Draw(im); s.lay = []
+    def reg(s, name, bb, parent=None, zone="content"): s.lay.append((name, tuple(float(v) for v in bb), parent, zone)); return bb
+    def text(s, t, x, y, f, col, a=1.0, align="l", glow=True, name=None, parent=None, zone="content"):
+        b0 = s.d.textbbox((0, 0), t, font=f); w = b0[2] - b0[0]
+        px = x - b0[0] - (w / 2 if align == "c" else (w if align == "r" else 0))
+        if glow and a > .3:
+            for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)): s.d.text((px + dx, y + dy), t, font=f, fill=mix(col, .28 * a))
+        s.d.text((px, y), t, font=f, fill=mix(col, a))
+        bb = (px + b0[0], y + b0[1], px + b0[2], y + b0[3])
+        if name: s.reg(name, bb, parent, zone)
+        return bb
+    def box(s, x0, y0, x1, y1, col, a=1.0, fill=None, r=22, wd=3, name=None, parent=None, ticks=False):
+        d = s.d
+        if fill: d.rounded_rectangle((x0, y0, x1, y1), r, fill=mix(fill, a * .30))
+        d.rounded_rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), r + 2, outline=mix(col, .25 * a), width=wd + 3)
+        d.rounded_rectangle((x0, y0, x1, y1), r, outline=mix(col, a), width=wd)
+        if ticks:
+            c = mix(col, a)
+            for (cx, cy, sx, sy) in ((x0 - 10, y0 - 10, 1, 1), (x1 + 10, y0 - 10, -1, 1), (x0 - 10, y1 + 10, 1, -1), (x1 + 10, y1 + 10, -1, -1)):
+                d.line([(cx, cy), (cx + sx * 28, cy)], fill=c, width=3); d.line([(cx, cy), (cx, cy + sy * 28)], fill=c, width=3)
+        if name: s.reg(name, (x0, y0, x1, y1), parent)
+
+def _ov(a, b): return a[0] < b[2] + 2 and b[0] < a[2] + 2 and a[1] < b[3] + 2 and b[1] < a[3] + 2
+def check_layout(tag, lay):
+    errs = []; by = {n: b for n, b, _, _ in lay}
+    for n, b, p, z in lay:
+        zb = ZONES[z]
+        if p is None and (b[0] < zb[0] - .5 or b[1] < zb[1] - .5 or b[2] > zb[2] + .5 or b[3] > zb[3] + .5):
+            errs.append(f"{tag}: '{n}' {tuple(int(v) for v in b)} outside {z} zone {zb}")
+        if p in by:
+            pb = by[p]
+            if b[0] < pb[0] - .5 or b[1] < pb[1] - .5 or b[2] > pb[2] + .5 or b[3] > pb[3] + .5:
+                errs.append(f"{tag}: '{n}' {tuple(int(v) for v in b)} overflows parent '{p}' {tuple(int(v) for v in pb)}")
+    for i in range(len(lay)):
+        for j in range(i + 1, len(lay)):
+            (n1, b1, p1, _), (n2, b2, p2, _) = lay[i], lay[j]
+            if p1 == p2 and _ov(b1, b2): errs.append(f"{tag}: '{n1}' overlaps '{n2}' {tuple(int(v) for v in b1)} x {tuple(int(v) for v in b2)}")
+    return errs
+
+def title_of(c, sc, u, y=150):
+    if sc.get("title"):
+        f = fit_font(c.d, sc["title"], 60, W - 2 * MX - 20, True)
+        c.text(sc["title"], W / 2, y, f, C["yellow"], ease(u * 4), "c", name="title")
+
+def fit_wrap(c, s, sizes, maxw, maxlines, bold=True, mono=False):
+    for sz in sizes:
+        f = font(sz, bold, mono); ls = wrap(c.d, s, f, maxw)
+        if len(ls) <= maxlines: return f, ls, sz
+    return f, ls, sz
+
+# ---------- scene templates (u = 0..1 animation progress; 1 = settled) ----------
+def s_title(c, sc, u):
+    y = 300
+    for i, ln in enumerate(sc["lines"]):
+        f = fit_font(c.d, ln, 120 if i == 0 else 104, W - 2 * MX - 40, True)
+        c.text(ln, W / 2, y, f, C["white"] if i == 0 else C["yellow"], ease(u * 3 - i * .4), "c", name=f"t{i}"); y += 150
+    if sc.get("tag"):
+        f = font(40, True, True)
+        c.text(sc["tag"], W / 2, y + 40, f, C["cyan"], ease(u * 3 - 1.2), "c", glow=False, name="tag")
+    for i in range(20):   # token ribbon decoration
+        x0 = MX + 20 + i * 86
+        c.box(x0, 770, x0 + 70, 800, CH_COL[i % 4], ease(u * 3 - 1.5 - i * .05) * .8, fill=CH_COL[i % 4], r=8, wd=2, name=f"rib{i}")
+
+def s_stat(c, sc, u):
+    title_of(c, sc, u)
+    a = ease(u * 3); x0, x1, y0, y1 = 360, W - 360, 230, 620
+    c.box(x0, y0, x1, y1, C["cyan"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
+    c.text("● LIVE", x0 + 36, y0 + 28, font(26, True, True), C["green"], a, glow=False, name="live", parent="card")
+    f = fit_font(c.d, sc["value"], int(120 + 120 * a), x1 - x0 - 80, True, True)
+    h = tw(c.d, sc["value"], f)[1]
+    c.text(sc["value"], W / 2, y0 + (y1 - y0) / 2 - h / 2 + 6, f, C["cyan"], min(1, a * 1.5), "c", name="value", parent="card")
+    f, ls, _ = fit_wrap(c, sc["label"], (48, 42, 36), W - 2 * MX - 300, 2)
+    h = 36 + 58 * len(ls); a2 = ease(u * 3 - 1)
+    c.box(240, 670, W - 240, 670 + h, C["yellow"], a2, fill=C["yellow"], r=20, name="labelbox")
+    for i, l in enumerate(ls): c.text(l, W / 2, 686 + 58 * i, f, C["yellow"], a2, "c", glow=False, name=f"l{i}", parent="labelbox")
+
+def s_flow(c, sc, u):
+    title_of(c, sc, u)
+    n = len(sc["nodes"]); gap = 120; bw = (W - 2 * MX - gap * (n - 1)) / n; y0, y1 = 300, 540
+    for i, t in enumerate(sc["nodes"]):
+        a = ease(u * 3 - i * .35); x0 = MX + i * (bw + gap); col = CH_COL[i % 4]
+        c.box(x0, y0, x0 + bw, y1, col, a, fill=col, r=22, name=f"n{i}", ticks=(i == n - 1))
+        f, ls, _ = fit_wrap(c, t, (46, 40, 34, 30), bw - 40, 3)
+        by = (y0 + y1) / 2 - 28 * len(ls)
+        for j, l in enumerate(ls): c.text(l, x0 + bw / 2, by + 56 * j, f, C["white"], a, "c", glow=False, name=f"n{i}.{j}", parent=f"n{i}")
+        if i < n - 1:
+            ax = x0 + bw + 22; ay = (y0 + y1) / 2; aa = ease(u * 3 - i * .35 - .3)
+            c.d.line([(ax, ay), (ax + gap - 66, ay)], fill=mix(C["dim"], aa), width=5)
+            c.d.polygon([(ax + gap - 66, ay - 16), (ax + gap - 66, ay + 16), (ax + gap - 40, ay)], fill=mix(C["dim"], aa))
+            c.reg(f"arr{i}", (ax, ay - 16, ax + gap - 40, ay + 16))
+    if sc.get("caption"):
+        f, ls, _ = fit_wrap(c, sc["caption"], (46, 40, 36), W - 2 * MX - 100, 3)
+        for j, l in enumerate(ls): c.text(l, W / 2, 640 + 60 * j, f, C["yellow"], ease(u * 3 - 1.2), "c", name=f"cap{j}")
+
+def s_points(c, sc, u):
+    title_of(c, sc, u)
+    y = 270; f = font(44, True); lw = 1400
+    for i, it in enumerate(sc["items"]):
+        a = ease(u * 3.2 - i * .45); col = CH_COL[i % 4]
+        ls = wrap(c.d, it, f, lw); h = 40 + 54 * len(ls)
+        c.box(MX + 60, y, W - MX - 60, y + h, col, a, fill=col, r=18, name=f"row{i}", ticks=(i == len(sc["items"]) - 1))
+        c.d.ellipse((MX + 100, y + h / 2 - 24, MX + 148, y + h / 2 + 24), outline=mix(col, a), width=3)
+        c.reg(f"ico{i}", (MX + 100, y + h / 2 - 24, MX + 148, y + h / 2 + 24), f"row{i}")
+        c.text(str(i + 1), MX + 124, y + h / 2 - 20, font(32, True, True), col, a, "c", glow=False, name=f"num{i}", parent=f"ico{i}")
+        for j, l in enumerate(ls): c.text(l, MX + 190, y + 20 + 54 * j, f, C["white"], a, glow=False, name=f"t{i}.{j}", parent=f"row{i}")
+        y += h + 24
+
+def s_compare(c, sc, u):
+    title_of(c, sc, u)
+    for k, side in enumerate(("left", "right")):
+        S = sc[side]; col = C["red"] if k == 0 and sc.get("bad_left") else (C["cyan"] if k == 0 else C["green"])
+        x0 = MX + k * (W - 2 * MX) / 2 + (0 if k == 0 else 30); x1 = x0 + (W - 2 * MX) / 2 - 30
+        a = ease(u * 3 - k * .5)
+        c.box(x0, 260, x1, 840, col, a, fill=(12, 20, 38), r=26, name=f"p{k}", ticks=True)
+        f = fit_font(c.d, S["title"], 54, x1 - x0 - 60, True)
+        c.text(S["title"], (x0 + x1) / 2, 290, f, col, a, "c", name=f"p{k}.title", parent=f"p{k}")
+        fi, _, _ = fit_wrap(c, " ".join(S["items"]), (40, 36, 32), x1 - x0 - 120, 99)
+        y = 390
+        for i, it in enumerate(S["items"]):
+            ls = wrap(c.d, it, fi, x1 - x0 - 110)
+            ai = ease(u * 3 - k * .5 - .4 - i * .3)
+            c.d.ellipse((x0 + 34, y + 14, x0 + 50, y + 30), fill=mix(col, ai))
+            c.reg(f"p{k}.dot{i}", (x0 + 34, y + 14, x0 + 50, y + 30), f"p{k}")
+            for j, l in enumerate(ls): c.text(l, x0 + 72, y + 52 * j, fi, C["white"], ai, glow=False, name=f"p{k}.i{i}.{j}", parent=f"p{k}")
+            y += 52 * len(ls) + 26
+
+def s_meter(c, sc, u):
+    col = C[sc.get("color", "cyan")]; pct = sc["pct"] * ease(u * 1.2)
+    f = fit_font(c.d, sc["label"], 70, W - 2 * MX - 20, True, True)
+    c.text(sc["label"], W / 2, 210, f, col, ease(u * 4), "c", name="label")
+    px0, px1, py0, py1 = 160, W - 160, 340, 700
+    c.box(px0, py0, px1, py1, col, 1, fill=(12, 20, 38), r=28, name="panel", ticks=True)
+    n = 40; sx0, sx1, sy0, sy1 = px0 + 40, px1 - 40, py0 + 60, py0 + 190
+    sw = (sx1 - sx0 - (n - 1) * 8) / n
+    for i in range(n):
+        on = (i + 1) * 100 / n <= pct + 1.3; cc = C["green"] if i < 24 else (C["yellow"] if i < 34 else C["red"])
+        x = sx0 + i * (sw + 8); c.d.rounded_rectangle((x, sy0, x + sw, sy1), 6, fill=mix(cc, .9) if on else (20, 30, 52))
+    c.reg("meter", (sx0, sy0, sx1, sy1), "panel")
+    for v, xx in ((0, sx0), (50, (sx0 + sx1) / 2), (100, sx1)):
+        c.text(str(v), xx, sy1 + 16, font(26, False, True), C["dim"], 1, "c", glow=False, name=f"tick{v}", parent="panel")
+    c.text(f"{int(pct)}%", W / 2, py0 + 235, font(96, True, True), col, 1, "c", name="pct", parent="panel")
+    if sc.get("caption"):
+        f, ls, _ = fit_wrap(c, sc["caption"], (46, 40, 36), W - 2 * MX - 100, 2)
+        for j, l in enumerate(ls): c.text(l, W / 2, 740 + 58 * j, f, C["yellow"], ease(u * 3 - 1), "c", name=f"cap{j}")
+
+def s_quote(c, sc, u):
+    a = ease(u * 3)
+    c.box(200, 240, W - 200, 780, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
+    c.text(sc.get("tag", "KEY IDEA"), 250, 275, font(30, True, True), C["green"], a, glow=False, name="tag", parent="card")
+    f, ls, _ = fit_wrap(c, sc["text"], (68, 60, 52, 46), W - 2 * 200 - 120, 5)
+    y = 510 - 40 * len(ls) + 20
+    for j, l in enumerate(ls): c.text(l, W / 2, y + 82 * j, f, C["white"], ease(u * 3 - .3 - j * .25), "c", name=f"q{j}", parent="card")
+
+def s_chapter(c, sc, u):    # auto-generated chapter card
+    col = CH_COL[sc["idx"] % 8]; a = ease(u * 3)
+    c.text(f"CHAPTER {sc['idx'] + 1} / {sc['n']}", W / 2, 300, font(44, True, True), col, a, "c", glow=False, name="kicker")
+    f, ls, _ = fit_wrap(c, sc["title"], (110, 96, 84, 72), W - 2 * MX - 80, 2)
+    for j, l in enumerate(ls): c.text(l, W / 2, 400 + 130 * j, f, C["white"], ease(u * 3 - .3), "c", name=f"ct{j}")
+    for i in range(sc["n"]):
+        x = W / 2 - (sc["n"] * 70) / 2 + i * 70
+        c.d.rounded_rectangle((x, 740, x + 52, 752), 6, fill=mix(CH_COL[i % 8], a if i <= sc["idx"] else .15))
+    c.reg("dots", (W / 2 - sc["n"] * 35, 740, W / 2 + sc["n"] * 35 - 18, 752))
+
+P = {"title": s_title, "stat": s_stat, "flow": s_flow, "points": s_points, "compare": s_compare, "meter": s_meter, "quote": s_quote, "chapter": s_chapter}
+
+# ---------- chrome, progress, subtitles ----------
+def chrome(c, S, chap, nchap, ctitle):
+    f = font(26, True, True)
+    c.text(f"{S['series']} · {S['ep']}", MX, 36, f, C["yellow"], .85, glow=False, name="hud:series", zone="hud")
+    if chap is not None:
+        t = f"{chap + 1}/{nchap}  {ctitle}"; ft = fit_font(c.d, t, 30, 1000, True, True)
+        c.text(t, W - MX, 34, ft, C["cyan"], 1, "r", glow=False, name="hud:chapter", zone="hud")
+    c.d.line([(MX, 90), (W - MX, 90)], fill=(26, 38, 64), width=2)
+
+def progress(c, frac, ticks):
+    c.d.rectangle((0, H - 8, W, H), fill=(18, 26, 46))
+    for tk in ticks: c.d.rectangle((int(W * tk) - 1, H - 14, int(W * tk) + 1, H), fill=mix(C["yellow"], .8))
+    c.d.rectangle((0, H - 8, int(W * frac), H), fill=mix(C["cyan"], .9))
+
+def sub_chunks(d, text, f=None, maxw=W - 2 * MX - 80, maxlines=2):
+    f = f or font(44, True)
+    sents = re.split(r"(?<=[.!?…])\s+", text.strip()); out = []
+    for s in sents:
+        cur = []
+        for w in s.split():
+            if len(wrap(d, " ".join(cur + [w]), f, maxw)) > maxlines and cur: out.append(" ".join(cur)); cur = [w]
+            else: cur.append(w)
+        if cur: out.append(" ".join(cur))
+    return out
+
+def subtitle(c, s):
+    f = font(44, True); ls = wrap(c.d, s, f, W - 2 * MX - 80)[:2]
+    y = ZONES["sub"][1] + (140 - (64 * len(ls) - 10)) / 2
+    for k, ln in enumerate(ls):
+        w = tw(c.d, ln, f)[0]; x0, x1 = W / 2 - w / 2 - 24, W / 2 + w / 2 + 24
+        c.d.rounded_rectangle((x0, y - 6, x1, y + 54), 14, fill=(6, 9, 18), outline=(22, 32, 56))
+        c.text(ln, W / 2, y, f, C["white"], 1, "c", glow=False)
+        c.reg(f"sub:{k}", (x0, y - 6, x1, y + 54), None, "sub"); y += 64
+
+# ---------- script model ----------
+def flatten(S):
+    """-> list of scene dicts with chapter index; chapter cards are inserted as {'v':'chapter'} items."""
+    items = []; n = sum(1 for ch in S["chapters"] if not ch.get("intro")); k = 0
+    for ci, ch in enumerate(S["chapters"]):
+        cn = None
+        if not ch.get("intro"):
+            cn = k; k += 1
+            items.append({"v": "chapter", "idx": cn, "n": n, "title": ch["title"], "ch": ci, "cn": cn, "nch": n, "say": ""})
+        for sc in ch["scenes"]: items.append(dict(sc, ch=ci, cn=cn, nch=n))
+    return items
+
+def paint(S, sc, u, sub=None, frac=0.0, ticks=()):
+    c = Cv(BGIM.copy())
+    chrome(c, S, sc["cn"], sc["nch"], S["chapters"][sc["ch"]]["title"])
+    P[sc["v"]](c, sc, u)
+    if sub: subtitle(c, sub)
+    progress(c, frac, ticks)
+    return c
+
+def check_script(path):
+    S = json.load(open(path)); errs = []; k = 0
+    for i, sc in enumerate(flatten(S)):
+        for u in (.35, 1.0):
+            c = paint(S, sc, u, sub=("Test subtitle line one that is fairly long to wrap " * 2)[:150] if sc["v"] != "chapter" else None)
+            errs += check_layout(f"{os.path.basename(path)}#{i}({sc['v']})@{u}", c.lay)
+        k += 1
+    return errs, k
+
+# ---------- thumbnail 1280x720 ----------
+def thumbnail(S, out):
+    TW, TH = 1280, 720; th = S["thumb"]
+    im = Image.new("RGB", (TW, TH), R.BG); g = Image.new("RGB", (TW, TH), (0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.ellipse((-100, -100, 900, 700), fill=(16, 52, 78)); gd.ellipse((700, 250, 1500, 900), fill=(52, 24, 84))
+    im = ImageChops.add(im, g.filter(ImageFilter.GaussianBlur(120))); d = ImageDraw.Draw(im)
+    for x in range(0, TW, 40): d.line([(x, 0), (x, TH)], fill=(18, 26, 46))
+    for y in range(0, TH, 40): d.line([(0, y), (TW, y)], fill=(18, 26, 46))
+    for k in range(3): d.rounded_rectangle((16 - k * 2, 16 - k * 2, TW - 16 + k * 2, TH - 16 + k * 2), 20, outline=mix(C["cyan"], .25 if k else 1), width=2 if k else 4)
+    d.text((54, 44), S["series"], font=font(34, True, True), fill=mix(C["yellow"], .9))
+    y = 150
+    for i, ln in enumerate((th["line1"], th["line2"])):
+        f = fit_font(d, ln, 150 if i == 0 else 130, 700, True); col = C["white"] if i == 0 else C["yellow"]
+        for dx, dy in ((-3, 0), (3, 0), (0, -3), (0, 3)): d.text((54 + dx, y + dy), ln, font=f, fill=mix(col, .3))
+        d.text((54, y), ln, font=f, fill=col); y += 180
+    bf = font(430, True); b = d.textbbox((0, 0), th.get("badge", "?"), font=bf); cx, cy = 1010, 380
+    d.ellipse((cx - 230, cy - 230, cx + 230, cy + 230), outline=mix(C["cyan"], .5), width=5)
+    d.ellipse((cx - 255, cy - 255, cx + 255, cy + 255), outline=mix(C["cyan"], .2), width=3)
+    d.text((cx - (b[0] + b[2]) / 2, cy - (b[1] + b[3]) / 2), th.get("badge", "?"), font=bf, fill=C["cyan"])
+    d.text((54, 640), th.get("tag", S.get("lang", "").upper()), font=font(38, True, True), fill=mix(C["green"], .95))
+    im.save(out); return out
+
+# ---------- audio ----------
+def scene_audio(i, sc, S, work, cache):
+    if sc["v"] == "chapter" or not sc.get("say"): return None, 0.0
+    import tts
+    mp3, used = tts.synth(sc["say"], S["lang"], S.get("tts", "edge"), cache, S.get("voice"))
+    if not mp3: return None, 0.0
+    w = f"{work}/a{i:03d}.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "44100", "-ac", "1", w], check=True)
+    return w, tts.duration(w)
+
+def fmt_t(s): return f"{int(s // 3600):02d}:{int(s // 60 % 60):02d}:{int(s % 60):02d},{int(s % 1 * 1000):03d}"
+
+def render_full(src, outdir, audio_only=False):
+    S = json.load(open(src)); slug = os.path.basename(src).split(".")[0] + "." + S["lang"]
+    os.makedirs(outdir, exist_ok=True); work = tempfile.mkdtemp(prefix="long_")
+    cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "audio-long")
+    items = flatten(S); durs, wavs = [], []
+    for i, sc in enumerate(items):
+        w, d = scene_audio(i, sc, S, work, cache); wavs.append(w)
+        durs.append(2.4 if sc["v"] == "chapter" else (d + PAD if w else max(3.0, len(sc["say"].split()) / 2.6) + PAD))
+    total = sum(durs); print(f"{slug}: {len(items)} scenes, {total:.0f}s, voice={'ok' if all(w for w, s in zip(wavs, items) if s['v'] != 'chapter') else 'MISSING'}")
+    if audio_only: return
+    starts = [sum(durs[:i]) for i in range(len(durs))]
+    ticks = [starts[i] / total for i, s in enumerate(items) if s["v"] == "chapter"]
+    # per-chapter segments
+    segs = []; srt = []; probe = Cv(BGIM.copy())
+    for ci in range(len(S["chapters"])):
+        idxs = [i for i, s in enumerate(items) if s["ch"] == ci]; seg = f"{work}/seg{ci}.mp4"; segs.append(seg)
+        lst = open(f"{work}/l{ci}.txt", "w")
+        for i in idxs:
+            p = f"{work}/p{i:03d}.wav"
+            af = f"apad=whole_dur={durs[i]:.3f}" if wavs[i] else None
+            if wavs[i]: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wavs[i], "-af", af, p], check=True)
+            else: subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{durs[i]:.3f}", p], check=True)
+            lst.write(f"file '{p}'\n")
+        lst.close(); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/l{ci}.txt", "-c", "copy", f"{work}/v{ci}.wav"], check=True)
+        enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                                "-i", f"{work}/v{ci}.wav", "-c:a", "aac", "-b:a", "128k", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                                "-pix_fmt", "yuv420p", "-g", str(FPS * 2), seg], stdin=subprocess.PIPE)
+        for i in idxs:
+            sc = items[i]; dur = durs[i]; nfr = int(round(dur * FPS))
+            chunks = sub_chunks(probe.d, sc["say"]) if sc["say"] else []
+            cl = [len(x) for x in chunks]; tot = max(1, sum(cl)); bounds = []; acc = 0
+            for x in cl: acc += x; bounds.append(acc / tot * (dur - PAD))
+            for k, ctext in enumerate(chunks):
+                s0 = (bounds[k - 1] if k else 0)
+                srt.append((starts[i] + s0, starts[i] + bounds[k], ctext))
+            cache_f = {}
+            for fr in range(nfr):
+                t = fr / FPS; T = starts[i] + t
+                ck = next((k for k, b in enumerate(bounds) if t < b), len(chunks) - 1) if chunks else -1
+                sub = chunks[ck] if ck >= 0 else None
+                if t < ANIM: im = paint(S, sc, t / ANIM, sub, T / total, ticks).im.tobytes()
+                else:
+                    key = (ck, int(T / total * W) // 3)
+                    if key not in cache_f: cache_f = {key: paint(S, sc, 1.0, sub, T / total, ticks).im.tobytes()}
+                    im = cache_f[key]
+                enc.stdin.write(im)
+        enc.stdin.close(); enc.wait(); print(f"  chapter {ci + 1} encoded")
+    open(f"{work}/segs.txt", "w").write("".join(f"file '{s}'\n" for s in segs))
+    mp4 = os.path.join(outdir, slug + ".mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/segs.txt", "-c", "copy", "-movflags", "+faststart", mp4], check=True)
+    with open(os.path.join(outdir, slug + ".srt"), "w") as f:
+        for n, (a, b, t) in enumerate(srt, 1): f.write(f"{n}\n{fmt_t(a)} --> {fmt_t(b)}\n{t}\n\n")
+    thumbnail(S, os.path.join(outdir, slug + ".thumb.png")); print("done", mp4)
+
+def main():
+    a = sys.argv[1:]
+    if a[0] == "--check":
+        errs, n = [], 0
+        for p in a[1:]: e, k = check_script(p); errs += e; n += k
+        if errs: print(f"LAYOUT COLLISIONS: {len(errs)}"); [print("  -", e) for e in errs]; sys.exit(1)
+        print(f"layout OK: {n} scenes in {len(a) - 1} scripts, 0 collisions"); return
+    if a[0] == "--still":
+        S = json.load(open(a[1])); os.makedirs(a[2], exist_ok=True); items = flatten(S)
+        for i in [int(x) for x in a[3].split(",")]:
+            c = paint(S, items[i], 1.0, (items[i]["say"] or "")[:90] or None, .4, [.2, .4, .6])
+            p = os.path.join(a[2], f"{os.path.basename(a[1])[:-5]}.{i:02d}.{items[i]['v']}.png"); c.im.save(p); print(p, check_layout("still", c.lay) or "ok")
+        return
+    if a[0] == "--thumb": print(thumbnail(json.load(open(a[1])), a[2])); return
+    render_full(a[0], a[1], "--audio-only" in a)
+
+if __name__ == "__main__": main()

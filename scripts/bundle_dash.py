@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Inline dashboard css/js into one HTML file for static preview/screenshots: bundle_dash.py OUT.html"""
+import re,sys,os
+d=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','dashboard')
+h=open(d+'/index.html',encoding='utf-8').read()
+h=h.replace('<link rel="stylesheet" href="css/app.css">','<style>'+open(d+'/css/app.css',encoding='utf-8').read()+'</style>')
+js=''.join(open(d+'/js/%s.js'%n,encoding='utf-8').read()+'\n' for n in ['i18n','demo','core','views','app'])
+h=re.sub(r'<script src="config.js".*?</script>','',h)
+h=re.sub(r'<script type="module">.*?</script>','<script>window.__fb=null;</script><script>'+js.replace('</script>','<\\/script>')+'</script>',h,flags=re.S)
+open(sys.argv[1],'w',encoding='utf-8').write(h)

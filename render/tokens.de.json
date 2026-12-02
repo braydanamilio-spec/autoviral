@@ -1,0 +1,23 @@
+{
+  "lang": "de", "voice": "Anna", "series": "KI SCHRITT FÜR SCHRITT", "ep": "FOLGE 1",
+  "title": "Warum vergisst die KI den Anfang des Chats? (Tokens)",
+  "steps": ["WAS IST EIN TOKEN", "KONTEXTFENSTER", "DAS LIMIT", "SO SPARST DU"],
+  "scenes": [
+    {"v":"hook","step":0,"lines":["Deine KI hat den","Anfang \"vergessen\"?"],"say":"Deine KI hat den Anfang des Gesprächs vergessen? Dafür gibt es einen Grund."},
+    {"v":"stamp","step":0,"word":"STOPP!","sub":"das Geheimnis heißt TOKEN","say":"Stopp! Das Geheimnis heißt Token."},
+    {"v":"tokens","step":1,"words":["Ich","liebe","künst","liche","Intel","ligenz"],"label":"","sub":"Die KI zerschneidet Text in Stücke","say":"Die KI liest keine ganzen Wörter. Sie zerschneidet den Text in kleine Stücke."},
+    {"v":"tokens","step":1,"words":["Ich","liebe","künst","liche","Intel","ligenz"],"label":"= 6 TOKENS","sub":"Jedes Stück ist ein Token","say":"Jedes Stück nennt man Token."},
+    {"v":"big","step":1,"value":"≈ 4","label":"Zeichen pro Token (Englisch)","sub":"Im Schnitt: 1 Token ≈ 4 Zeichen","say":"Im Englischen ist ein Token durchschnittlich vier Zeichen lang."},
+    {"v":"bar","step":2,"pct":35,"color":"cyan","label":"SCHREIBTISCH DER KI","sub":"Stell dir einen Schreibtisch vor","say":"Stell dir jetzt einen Schreibtisch vor, auf dem die KI das ganze Gespräch ablegt."},
+    {"v":"big","step":2,"value":"200.000","label":"Tokens Platz (Beispiel)","sub":"Manche Modelle fassen ~200.000 Tokens","say":"Manche Modelle haben einen Tisch mit etwa zweihunderttausend Tokens."},
+    {"v":"big","step":2,"value":"≈ 150.000","label":"Wörter (ungefähr)","sub":"Das sind etwa 150.000 Wörter","say":"Das sind ungefähr einhundertfünfzigtausend Wörter."},
+    {"v":"bar","step":3,"pct":100,"color":"red","label":"TISCH VOLL","sub":"Aber der Tisch ist begrenzt","say":"Aber der Tisch ist begrenzt. Wenn er voll ist, muss etwas weg."},
+    {"v":"blocks","step":3,"drop":8,"label":"DER ANFANG FLIEGT ZUERST","sub":"Die ältesten Nachrichten fallen raus","say":"Und was fliegt zuerst raus? Der Anfang deines Gesprächs."},
+    {"v":"question","step":3,"text":"WIE VERMEIDEN?","sub":"Kann man das verhindern?","say":"Wie verhinderst du also, dass die KI vergisst?"},
+    {"v":"checklist","step":4,"show":1,"title":"3 TIPPS","items":["Neuer Chat pro Aufgabe","Erst eine Zusammenfassung","Kurze, klare Prompts"],"sub":"Tipp 1: neuer Chat pro Aufgabe","say":"Tipp eins: Öffne für jede Aufgabe einen neuen Chat."},
+    {"v":"checklist","step":4,"show":2,"title":"3 TIPPS","items":["Neuer Chat pro Aufgabe","Erst eine Zusammenfassung","Kurze, klare Prompts"],"sub":"Tipp 2: Zusammenfassung erbitten","say":"Tipp zwei: Bitte um eine Zusammenfassung, bevor du weitermachst."},
+    {"v":"checklist","step":4,"show":3,"title":"3 TIPPS","items":["Neuer Chat pro Aufgabe","Erst eine Zusammenfassung","Kurze, klare Prompts"],"sub":"Tipp 3: kurze, klare Prompts","say":"Tipp drei: Schreibe kurze, klare Prompts."},
+    {"v":"recap","step":4,"title":"FAZIT","items":["Text wird zu Tokens","Der Tisch hat ein Limit","Der Anfang fliegt zuerst","Du hast es in der Hand"],"sub":"Fazit","say":"Zusammengefasst: Text wird zu Tokens, der Tisch hat ein Limit, der Anfang fliegt zuerst, und du hast es in der Hand."},
+    {"v":"next","step":4,"title":"NÄCHSTE FOLGE","hint":"Prompt Caching: weniger zahlen","sub":"Folge uns, um nichts zu verpassen!","say":"In der nächsten Folge: wie du mit Prompt Caching weniger zahlst. Folge dem Kanal, um nichts zu verpassen!"}
+  ]
+}

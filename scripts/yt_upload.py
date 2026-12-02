@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Dependency-free YouTube uploader (resumable). Usage: python3 yt_upload.py <slug> [private|unlisted] [lang ...] [--publish-at ISO8601]
+  --publish-at 2026-12-10T18:00:00-03:00  -> uploads private + status.publishAt (UTC); naive time = this Mac's local tz
+  --status <lang|channel-id> <videoId>...   -> print status of existing videos (videos.list, read-only, 1 unit)
+  --reschedule <lang|channel-id> <videoId> (--publish-at ISO | --clear)  -> videos.update status (stays private; --clear removes schedule)
+  --long                  -> long-form upload (no #Shorts, file out/<slug>.<lang>.long.mp4 if it exists else out/<slug>.<lang>.mp4)
+  --thumb PATH            -> after upload: thumbnails.set (50 units). PATH may contain {lang}
+  --srt PATH              -> after upload: captions.insert (400 units, optional). PATH may contain {lang}
+  --set-thumb <lang> <videoId> <img> | --set-srt <lang> <videoId> <srt>   -> same for an existing video
+  --quota                 -> print today's per-project quota units
+Credentials: env vars first (GitHub Actions secrets), else .env. Per channel: YT_CLIENT_ID_<KEY>/YT_CLIENT_SECRET_<KEY>/YT_REFRESH_TOKEN_<KEY>
+(KEY = PT_BR, EN, DE, FR, VI); falls back to shared YT_CLIENT_ID/YT_CLIENT_SECRET. Refresh tokens belong to the client that issued them.
+Quota guard per project (client): <=6 uploads/day and <=10000 units/day, persisted in out/yt-quota.json (resets at Pacific midnight).
+Reads config/channels.json, brand/channels.copy.json, render/<slug>.<lang>.json, out/<slug>.<lang>.mp4. Secrets never printed."""
+import json, os, sys, time, datetime, urllib.parse, urllib.request, urllib.error
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+env = {}
+if os.path.exists(f"{R}/.env"):
+    env = dict(l.rstrip("\n").split("=", 1) for l in open(f"{R}/.env") if "=" in l and not l.startswith("#"))
+for _k, _v in os.environ.items():  # env vars (Actions secrets) win over .env
+    if _k.startswith("YT_") and _v: env[_k] = _v
+def _pop(flag, n=1):
+    if flag not in sys.argv: return None
+    i = sys.argv.index(flag); v = sys.argv[i + 1:i + 1 + n]; del sys.argv[i:i + 1 + n]; return v
+def to_utc(s):
+    """ISO8601 (with or without tz; naive = local) -> 'YYYY-MM-DDTHH:MM:SS.000Z'. Must be in the future."""
+    d = datetime.datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+    if d.tzinfo is None: d = d.astimezone()
+    d = d.astimezone(datetime.timezone.utc)
+    if d <= datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=15): sys.exit("publish-at must be >15 min in the future")
+    return d.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+_pa = _pop("--publish-at"); publish_at = to_utc(_pa[0]) if _pa else None
+_thumb = _pop("--thumb"); _srt = _pop("--srt"); _long = _pop("--long", 0) is not None
+_sth = _pop("--set-thumb", 3); _ssr = _pop("--set-srt", 3); _qs = _pop("--quota", 0) is not None
+_st = _pop("--status", 0); _rs = _pop("--reschedule", 2); _clear = _pop("--clear", 0) is not None
+slug = sys.argv[1] if len(sys.argv) > 1 else "tokens"
+privacy = sys.argv[2] if len(sys.argv) > 2 else "private"
+only = sys.argv[3:]
+if publish_at: privacy = "private"  # YouTube requires private + publishAt; it flips to public by itself
+cfg = json.load(open(f"{R}/config/channels.json")); copy = json.load(open(f"{R}/brand/channels.copy.json"))
+QF = f"{R}/out/yt-quota.json"
+DISC = {"pt-BR": "Narração gerada por IA, revisada por uma pessoa.", "en": "AI-generated narration, reviewed by a person.",
+        "de": "KI-generierte Sprecherstimme, von einem Menschen geprüft.", "fr": "Voix générée par IA, relue par une personne.",
+        "vi": "Giọng đọc do AI tạo, được một người duyệt."}
+
+def post(url, data=None, headers=None, method="POST"):
+    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+    return urllib.request.urlopen(req, timeout=300)
+
+COST = {"upload": 1600, "thumb": 50, "srt": 400, "update": 50, "list": 1}
+MAX_UPLOADS, MAX_UNITS = 6, 10000
+def key_of(ch): return ch["id"].upper().replace("-", "_")
+def creds(key):
+    """(client_id, client_secret, refresh_token, project_label). Per-lang client, fallback shared."""
+    if env.get("YT_CLIENT_ID_" + key) and env.get("YT_CLIENT_SECRET_" + key):
+        return env["YT_CLIENT_ID_" + key], env["YT_CLIENT_SECRET_" + key], env.get("YT_REFRESH_TOKEN_" + key), key
+    return env.get("YT_CLIENT_ID"), env.get("YT_CLIENT_SECRET"), env.get("YT_REFRESH_TOKEN_" + key), "SHARED"
+
+def access_token(key):
+    cid, sec, rt, _ = creds(key)
+    if not (cid and sec and rt): sys.exit(f"missing YT credentials for {key} (client id/secret/refresh token)")
+    b = urllib.parse.urlencode({"client_id": cid, "client_secret": sec, "refresh_token": rt, "grant_type": "refresh_token"}).encode()
+    try: return json.load(post("https://oauth2.googleapis.com/token", b))["access_token"]
+    except urllib.error.HTTPError as e:
+        body = e.read()[:200].decode("utf8", "ignore")
+        if "invalid_grant" in body: sys.exit(f"{key}: refresh token expired/revoked (Testing-mode apps expire in 7 days) -> run: zsh scripts/yt_tokens.sh {key}")
+        sys.exit(f"{key}: token refresh failed {e.code} {body}")
+
+def _day(): return time.strftime("%Y-%m-%d", time.gmtime(time.time() - 8 * 3600))  # ~Pacific
+def quota():
+    """{'date':..,'projects':{label:{'units':n,'uploads':n,'log':[..]}}}; migrates the old flat {'uploads':[..]} format."""
+    try:
+        q = json.load(open(QF))
+        if q.get("date") == _day():
+            if "projects" not in q:
+                p = {}
+                for u in q.get("uploads", []):
+                    d = p.setdefault("SHARED", {"units": 0, "uploads": 0, "log": []}); d["units"] += 1600; d["uploads"] += 1; d["log"].append(u)
+                q = {"date": q["date"], "projects": p}
+            return q
+    except Exception: pass
+    return {"date": _day(), "projects": {}}
+def charge(q, key, kind, note=""):
+    p = q["projects"].setdefault(creds(key)[3], {"units": 0, "uploads": 0, "log": []})
+    p["units"] += COST[kind]; p["uploads"] += kind == "upload"; p["log"].append({"at": time.strftime("%FT%TZ", time.gmtime()), "kind": kind, "note": note})
+    os.makedirs(os.path.dirname(QF), exist_ok=True); json.dump(q, open(QF, "w"), indent=2)
+def can_spend(q, key, kind):
+    p = q["projects"].get(creds(key)[3], {"units": 0, "uploads": 0})
+    if kind == "upload" and p["uploads"] >= MAX_UPLOADS: return False
+    return p["units"] + COST[kind] <= MAX_UNITS
+
+def token_for(who):
+    ch = next(c for c in cfg["channels"] if who in (c["lang"], c["id"]))
+    return access_token(key_of(ch))
+
+def api(url, at, body=None, method="GET"):
+    h = {"Authorization": f"Bearer {at}"}
+    if body is not None: h["Content-Type"] = "application/json"
+    return json.load(post(url, json.dumps(body).encode() if body is not None else None, h, method))
+
+
+def lang_key(who):
+    ch = next(c for c in cfg["channels"] if who in (c["lang"], c["id"])); return key_of(ch)
+def set_thumb(key, at, vid, path):
+    ctype = "image/png" if path.lower().endswith(".png") else "image/jpeg"
+    post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", open(path, "rb").read(),
+         {"Authorization": f"Bearer {at}", "Content-Type": ctype})
+    print(vid, "thumbnail set (50 units)")
+def set_srt(key, at, vid, path, lang):
+    bd = "autoviralsrt"; meta = json.dumps({"snippet": {"videoId": vid, "language": lang.split("-")[0], "name": lang, "isDraft": False}})
+    body = (f"--{bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n--{bd}\r\nContent-Type: application/octet-stream\r\n\r\n").encode() + open(path, "rb").read() + f"\r\n--{bd}--".encode()
+    post("https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet", body,
+         {"Authorization": f"Bearer {at}", "Content-Type": f"multipart/related; boundary={bd}"})
+    print(vid, "captions inserted (400 units)")
+def guarded(key, kind, fn, note=""):
+    q = quota()
+    if not can_spend(q, key, kind): print(f"quota guard: project {creds(key)[3]} cannot afford {kind} today"); return False
+    fn(); charge(q, key, kind, note); return True
+
+def get_status(at, vid):
+    r = api("https://www.googleapis.com/youtube/v3/videos?part=status,snippet,contentDetails,processingDetails&id=" + vid, at)
+    return r["items"][0] if r.get("items") else None
+
+def reschedule(who, vid, iso=None, clear=False):
+    """videos.update part=status. Keeps privacyStatus=private; sets/clears publishAt. Preserves disclosure flags."""
+    at = token_for(who); v = get_status(at, vid)
+    if not v: sys.exit("video not found / not owned by this channel token")
+    st = v["status"]
+    new = {"privacyStatus": "private", "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids", False),
+           "containsSyntheticMedia": True, "embeddable": st.get("embeddable", True), "license": st.get("license", "youtube"),
+           "publicStatsViewable": st.get("publicStatsViewable", True)}
+    if not clear: new["publishAt"] = to_utc(iso)
+    q = quota(); k = lang_key(who)
+    if not can_spend(q, k, "update"): sys.exit("quota guard: no units left for update")
+    api("https://www.googleapis.com/youtube/v3/videos?part=status", at, {"id": vid, "status": new}, "PUT"); charge(q, k, "update", vid)
+    print(vid, "publishAt ->", new.get("publishAt", "(cleared, private)"))
+
+if _qs:
+    q = quota(); print("date", q["date"], "(Pacific)")
+    for ch in cfg["channels"]:
+        p = q["projects"].get(creds(key_of(ch))[3]); print(ch["id"], creds(key_of(ch))[3], (p["units"], "units", p["uploads"], "uploads") if p else "0 units")
+    sys.exit()
+if _sth or _ssr:
+    w, vid, f = (_sth or _ssr); k = lang_key(w); at = access_token(k)
+    if _sth: guarded(k, "thumb", lambda: set_thumb(k, at, vid, f), vid)
+    else: guarded(k, "srt", lambda: set_srt(k, at, vid, f, w), vid)
+    sys.exit()
+if _st is not None:
+    at = token_for(sys.argv[1])
+    for vid in sys.argv[2:]:
+        v = get_status(at, vid)
+        print(vid, json.dumps(v and {"status": v["status"], "title": v["snippet"]["title"], "processing": v.get("processingDetails", {}).get("processingStatus")}, ensure_ascii=False))
+    sys.exit()
+if _rs:
+    if not (publish_at or _clear): sys.exit("need --publish-at or --clear")
+    reschedule(_rs[0], _rs[1], _pa[0] if _pa else None, _clear); sys.exit()
+
+for ch in cfg["channels"]:
+    lang = ch["lang"]
+    if only and lang not in only and ch["id"] not in only: continue
+    key = key_of(ch)
+    mp4 = f"{R}/out/{slug}.{lang}.mp4"
+    if _long and os.path.exists(f"{R}/out/{slug}.{lang}.long.mp4"): mp4 = f"{R}/out/{slug}.{lang}.long.mp4"
+    js = f"{R}/render/{slug}.{lang}.json"
+    if not creds(key)[2] or not os.path.exists(mp4) or not os.path.exists(js):
+        print(ch["id"], "skipped (no token/video/script)"); continue
+    q = quota()
+    if not can_spend(q, key, "upload"): print(ch["id"], f"quota guard: project {creds(key)[3]} at limit today, skipped"); continue
+    ep = json.load(open(js)); c = copy.get(ch["id"], {})
+    sfx = "" if _long else " #Shorts"
+    title = ep["title"].replace("#Shorts", "").strip()[:100 - len(sfx)] + sfx
+    desc = f"{ep['title']}\n\n{DISC.get(lang, DISC['en'])}\n\n{c.get('bio', '')}" + ("" if _long else "\n\n#Shorts")
+    tags = [t.strip() for t in c.get("keywords", "").split(",") if t.strip()][:15]
+    meta = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": lang.split("-")[0], "defaultAudioLanguage": lang.split("-")[0]},
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    if publish_at: meta["status"]["publishAt"] = publish_at
+    try:
+        at = access_token(key); size = os.path.getsize(mp4)
+        init = post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=false",
+                    json.dumps(meta).encode(), {"Authorization": f"Bearer {at}", "Content-Type": "application/json; charset=UTF-8",
+                    "X-Upload-Content-Length": str(size), "X-Upload-Content-Type": "video/mp4"})
+        loc = init.headers["Location"]
+        res = json.load(post(loc, open(mp4, "rb").read(), {"Content-Type": "video/mp4", "Content-Length": str(size)}, method="PUT"))
+        charge(q, key, "upload", res["id"])
+        print(ch["id"], "uploaded", privacy, ("scheduled " + publish_at) if publish_at else "", "https://youtu.be/" + res["id"])
+        if _thumb:
+            tp = _thumb[0].format(lang=lang)
+            if os.path.exists(tp): guarded(key, "thumb", lambda: set_thumb(key, at, res["id"], tp), res["id"])
+            else: print(ch["id"], "thumb file missing:", tp)
+        if _srt:
+            sp = _srt[0].format(lang=lang)
+            if os.path.exists(sp): guarded(key, "srt", lambda: set_srt(key, at, res["id"], sp, lang), res["id"])
+            else: print(ch["id"], "srt file missing:", sp)
+    except urllib.error.HTTPError as e:
+        print(ch["id"], "FAILED", e.code, e.read()[:300].decode("utf8", "ignore"))
+    except Exception as e:
+        print(ch["id"], "FAILED", type(e).__name__, str(e)[:200])

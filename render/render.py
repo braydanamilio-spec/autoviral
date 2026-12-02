@@ -1,0 +1,720 @@
+#!/usr/bin/env python3
+"""Local renderer: scene JSON -> 720x1280 30fps MP4 (PIL frames + macOS `say` voice + ffmpeg).
+Usage: python3 render.py tokens.en.json out.mp4 [--eleven]
+       python3 render.py --check a.json b.json ...   (collision check, no video)
+       python3 render.py --still a.json outdir 0,3,9  (PNG stills only)
+     (--eleven uses ElevenLabs mp3 in ../out/audio if present)
+"""
+import json, math, os, re, subprocess, sys, tempfile
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from templates import themes as TH
+
+W, H, FPS = 720, 1280, 30
+BG = (10, 14, 26)
+C = {"cyan": (34, 211, 238), "yellow": (250, 204, 21), "green": (74, 222, 128),
+     "red": (248, 80, 80), "orange": (251, 146, 60), "white": (230, 237, 247), "dim": (90, 105, 135)}
+PANEL, LINEC, OFFC, SUBBG, SUBTXT, SUBLINE = (12, 20, 38), (26, 38, 64), (20, 30, 52), (6, 9, 18), (230, 237, 247), (22, 32, 56)
+THEME = dict(TH.THEMES["neon"]); THEME_NAME = "neon"; FACE = "sans"; MOTION = "smooth"; FORMAT = "9:16"
+_fc = {}
+# (path, collection index for bold or None) — macOS first, Linux CI fallbacks (fonts-dejavu / fonts-liberation)
+_SUP = "/System/Library/Fonts/Supplemental/"
+FACES = {
+    "sans":  [("/System/Library/Fonts/HelveticaNeue.ttc", 1), ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None)],
+    "serif": [(_SUP + "Georgia Bold.ttf", None), ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", None)],
+    "round": [(_SUP + "Arial Rounded Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None), ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", None)],
+    "mono":  [("/System/Library/Fonts/Menlo.ttc", 1), ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", None)],
+}
+def font(size, bold=True, mono=False):
+    face = "mono" if mono else FACE
+    k = (int(size), bold, face)
+    if k not in _fc:
+        for path, idx in FACES[face]:
+            if os.path.exists(path):
+                _fc[k] = ImageFont.truetype(path, int(size), index=(idx if (idx is not None and bold) else 0)); break
+        else: _fc[k] = ImageFont.load_default()
+    return _fc[k]
+def code_font(size): return font(size, True, True)
+
+# ---- motion presets: all easing goes through ease(); overshoot values are clamped by mix()
+def _back(x, k=1.9): return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2
+def ease(t):
+    t = max(0.0, min(1.0, t))
+    if MOTION == "pop": return _back(t)
+    if MOTION == "snap": return 1 - (1 - t) ** 5
+    if MOTION == "spring": return 1 - math.exp(-6 * t) * math.cos(9 * t)
+    return 1 - (1 - t) ** 3
+def mix(c, a):
+    a = max(0.0, min(1.0, a)); return tuple(int(BG[i] + (c[i] - BG[i]) * a) for i in range(3))
+
+def make_bg():
+    im = Image.new("RGB", (W, H), BG)
+    h1, h2 = THEME["haze"]
+    glow = Image.new("RGB", (W, H), (0, 0, 0)); g = ImageDraw.Draw(glow)
+    g.ellipse((-W * .15, H * .12, W * 1.15, H * .70), fill=h1); g.ellipse((W * .25, H * .55, W * 1.4, H * .95), fill=h2)
+    glow = glow.filter(ImageFilter.GaussianBlur(120 if W < H else 150))
+    im = ImageChops.add(im, glow)
+    if THEME.get("light"):   # light themes: gentle blend toward haze colours instead of additive glow
+        im = Image.blend(Image.new("RGB", (W, H), BG), glow, .5)
+    d = ImageDraw.Draw(im); gc = LINEC; pat = THEME["pattern"]; G = 40
+    if pat in ("grid", "blueprint"):
+        for x in range(0, W, G): d.line([(x, 0), (x, H)], fill=gc, width=2 if (pat == "blueprint" and x % 200 == 0) else 1)
+        for y in range(0, H, G): d.line([(0, y), (W, y)], fill=gc, width=2 if (pat == "blueprint" and y % 200 == 0) else 1)
+    elif pat == "scan":
+        for y in range(0, H, 4): d.line([(0, y), (W, y)], fill=gc)
+    elif pat == "ruled":
+        for y in range(120, H, 44): d.line([(0, y), (W, y)], fill=gc)
+        d.line([(86, 0), (86, H)], fill=(230, 150, 150), width=2)
+    elif pat == "dots":
+        for x in range(20, W, 36):
+            for y in range(20, H, 36): d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=gc)
+    elif pat == "diag":
+        for k in range(-H, W, 56): d.line([(k, 0), (k + H, H)], fill=gc)
+    elif pat == "pixel":
+        for x in range(0, W, 32):
+            for y in range(0, H, 32):
+                if (x // 32 + y // 32) % 2 == 0: d.rectangle((x, y, x + 31, y + 31), fill=gc)
+    return im
+BGIM = make_bg()
+
+def set_theme(name):
+    """Switch theme in place (C is mutated, never rebound, so other modules keep working)."""
+    global THEME, THEME_NAME, BG, FACE, PANEL, LINEC, OFFC, SUBBG, SUBTXT, SUBLINE, BGIM
+    THEME = dict(TH.THEMES[name]); THEME_NAME = name; BG = THEME["bg"]; FACE = THEME["face"]
+    for k in ("cyan", "yellow", "green", "red", "orange", "white", "dim"): C[k] = THEME[k]
+    up = lambda c, n: tuple(min(255, v + n) for v in c)
+    PANEL = THEME.get("panel", up(BG, 10)); LINEC = THEME.get("line", up(BG, 10)); OFFC = THEME.get("off", up(BG, 22))
+    SUBBG = THEME.get("subbg", tuple(int(v * .55) for v in BG)); SUBTXT = THEME.get("subtxt", C["white"]); SUBLINE = THEME.get("subline", up(BG, 14))
+    BGIM = make_bg()
+
+def set_motion(name):
+    global MOTION; MOTION = name
+
+# ---------- layout grid: zones + safe margins ----------
+MX = 40                                   # side safe margin
+Z_HUD = (0, 0, W, 150)                    # series, progress, step title
+Z_CONTENT = (MX, 170, W - MX, 1000)       # all illustrations live here
+Z_SUB = (MX, 1030, W - MX, 1210)          # reserved subtitle zone (nothing else may enter)
+ZONES = {"hud": Z_HUD, "content": Z_CONTENT, "sub": Z_SUB}
+def LAND(): return W > H
+
+def set_format(fmt):
+    """'9:16' (720x1280, Shorts/Reels) or '16:9' (1280x720, longform). Zones are recomputed; content scenes use Z_CONTENT."""
+    global W, H, MX, Z_HUD, Z_CONTENT, Z_SUB, ZONES, FORMAT, BGIM
+    FORMAT = fmt
+    if fmt == "16:9": W, H, MX = 1280, 720, 60; Z_HUD = (0, 0, W, 92); Z_CONTENT = (MX, 108, W - MX, 596); Z_SUB = (MX, 612, W - MX, 702)
+    else: W, H, MX = 720, 1280, 40; Z_HUD = (0, 0, W, 150); Z_CONTENT = (MX, 170, W - MX, 1000); Z_SUB = (MX, 1030, W - MX, 1210)
+    ZONES = {"hud": Z_HUD, "content": Z_CONTENT, "sub": Z_SUB}; _OFFS.clear(); BGIM = make_bg()
+
+# ---------- bbox registry (collision checker) ----------
+LAY = []   # (name, (x0,y0,x1,y1), parent, zone)
+YOFF = 0   # per-scene vertical centring offset applied to content-zone drawing + registry
+def reg(name, bb, parent=None, zone="content"):
+    bb = tuple(float(v) for v in bb)
+    if zone == "content": bb = (bb[0], bb[1] + YOFF, bb[2], bb[3] + YOFF)
+    LAY.append((name, bb, parent, zone)); return bb
+
+def _ov(a, b, pad=0):  # strict overlap with optional padding
+    return a[0] < b[2] + pad and b[0] < a[2] + pad and a[1] < b[3] + pad and b[1] < a[3] + pad
+
+def check_layout(tag, lay=None, pad=2):
+    """Return list of human-readable problems: out-of-zone, sibling overlap, child outside parent."""
+    lay = LAY if lay is None else lay; errs = []; by = {n: b for n, b, _, _ in lay}
+    for n, b, p, z in lay:
+        zb = ZONES[z]
+        if p is None and (b[0] < zb[0] - 0.5 or b[1] < zb[1] - 0.5 or b[2] > zb[2] + 0.5 or b[3] > zb[3] + 0.5):
+            errs.append(f"{tag}: '{n}' {tuple(int(v) for v in b)} outside {z} zone {zb}")
+        if p is not None and p in by:
+            pb = by[p]
+            if b[0] < pb[0] - 0.5 or b[1] < pb[1] - 0.5 or b[2] > pb[2] + 0.5 or b[3] > pb[3] + 0.5:
+                errs.append(f"{tag}: '{n}' {tuple(int(v) for v in b)} overflows parent '{p}' {tuple(int(v) for v in pb)}")
+    for i in range(len(lay)):
+        for j in range(i + 1, len(lay)):
+            (n1, b1, p1, z1), (n2, b2, p2, z2) = lay[i], lay[j]
+            if p1 == p2 and _ov(b1, b2):
+                errs.append(f"{tag}: '{n1}' overlaps '{n2}' {tuple(int(v) for v in b1)} x {tuple(int(v) for v in b2)}")
+    return errs
+
+def tw(d, s, f): b = d.textbbox((0, 0), s, font=f); return b[2] - b[0], b[3] - b[1]
+def text_c(d, s, y, f, col, a=1.0, glow=True, cx=W // 2, name=None, parent=None, zone="content", x=None, fit=None):
+    """Draw text centred on cx (or left at x). Registers the real ink bbox. fit=maxwidth shrinks nothing: only asserts via registry."""
+    b0 = d.textbbox((0, 0), s, font=f); w = b0[2] - b0[0]
+    px = (cx - w / 2 - b0[0]) if x is None else x - b0[0]
+    if glow and THEME["glow"] and a > 0.3:
+        for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+            d.text((px + dx, y + dy), s, font=f, fill=mix(col, 0.28 * a))
+    d.text((px, y), s, font=f, fill=mix(col, a))
+    bb = (px + b0[0], y + b0[1], px + b0[2], y + b0[3])
+    if name: reg(name, bb, parent, zone)
+    return bb
+
+def fit_font(d, s, size, maxw, bold=True, mono=False, minsize=18):
+    while size > minsize and tw(d, s, font(size, bold, mono))[0] > maxw: size -= 2
+    return font(size, bold, mono)
+
+def box(d, x0, y0, x1, y1, col, a=1.0, fill=None, r=18, wd=3, name=None, parent=None, ticks=False):
+    r = min(r, THEME["r"] + 4) if r != 999 else r
+    if fill: d.rounded_rectangle((x0, y0, x1, y1), r, fill=mix(fill, a * (0.92 if fill == PANEL else 0.30)))
+    if THEME["glow"]: d.rounded_rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), r + 2, outline=mix(col, 0.25 * a), width=wd + 3)
+    d.rounded_rectangle((x0, y0, x1, y1), r, outline=mix(col, a), width=wd)
+    if ticks and THEME["ticks"]: corner_ticks(d, x0, y0, x1, y1, col, a)
+    if name: reg(name, (x0, y0, x1, y1), parent)
+    return (x0, y0, x1, y1)
+
+def corner_ticks(d, x0, y0, x1, y1, col, a=1.0, L=22, o=10):
+    """HUD framing corners (Stitch 'Cybernetic Telemetry' video-preview ticks), drawn just outside the box."""
+    c = mix(col, a)
+    for (cx, cy, sx, sy) in ((x0 - o, y0 - o, 1, 1), (x1 + o, y0 - o, -1, 1), (x0 - o, y1 + o, 1, -1), (x1 + o, y1 + o, -1, -1)):
+        d.line([(cx, cy), (cx + sx * L, cy)], fill=c, width=3); d.line([(cx, cy), (cx, cy + sy * L)], fill=c, width=3)
+
+def wrap(d, s, f, maxw):
+    out, cur = [], ""
+    for w in s.split():
+        t = (cur + " " + w).strip()
+        if tw(d, t, f)[0] <= maxw: cur = t
+        else:
+            if cur: out.append(cur)
+            cur = w
+    if cur: out.append(cur)
+    return out
+
+def pill(d, x0, y0, x1, y1, col, a=1.0):
+    d.rounded_rectangle((x0, y0, x1, y1), (y1 - y0) // 2, fill=mix(col, a * .9))
+
+# ---------- chrome (HUD) + reserved subtitle zone ----------
+def chrome(d, sc, S, t, total):
+    f = font(18, True, True); land = LAND()
+    reg("hud:series", text_c(d, S["series"] + " · " + S["ep"], 22 if land else 30, f, C["yellow"], .85, glow=False, x=MX), None, "hud")
+    n = len(S["steps"]); st = sc["step"]
+    bx = W - MX - n * 44 + 8; py = 28 if land else 34
+    beat = 0.5 + 0.5 * math.sin(t * BPM / 60 * 2 * math.pi) if BPM else 0
+    for i in range(n):
+        pill(d, bx + i * 44, py, bx + i * 44 + 36, py + 6, C["green"], 1 if i < st else (.9 if i == st - 1 else .18))
+    reg("hud:progress", (bx, py, bx + n * 44 - 8, py + 6), None, "hud")
+    if st > 0:
+        lab = f"{st}/{n}"
+        reg("hud:count", text_c(d, lab, 40 if land else 50, f, C["dim"], 1, glow=False, x=W - MX - tw(d, lab, f)[0]), None, "hud")
+        title = f"{st}  " + S["steps"][st - 1]
+        if land:
+            ft = fit_font(d, title, 22, W - 2 * MX, True, True)
+            reg("hud:step", text_c(d, title, 52, ft, C["cyan"], min(1, t * 4), glow=False, x=MX), None, "hud")
+            d.line([(MX, 84), (W - MX, 84)], fill=LINEC, width=2)
+        else:
+            ft = fit_font(d, title, 26, W - 2 * MX, True, True)
+            reg("hud:step", text_c(d, title, 92, ft, C["cyan"], min(1, t * 4), glow=False), None, "hud")
+            d.line([(MX, 134), (W - MX, 134)], fill=LINEC, width=2)
+    d.rectangle((0, H - 6, int(W * total), H), fill=mix(C["cyan"], .75 + .25 * beat))
+
+BPM = 0   # music tempo (set per video); drives a subtle HUD beat pulse
+
+def sub_words(s):
+    """'plain *highlighted* plain' -> [(word, highlighted)]  (asterisks only in `sub`, never in `say`)"""
+    out = []
+    for part in re.split(r"(\*[^*]+\*)", s):
+        hl = len(part) > 2 and part.startswith("*") and part.endswith("*")
+        out += [(w, hl) for w in (part[1:-1] if hl else part).split()]
+    return out
+
+def subtitle(d, s, t):
+    land = LAND(); f = font(28 if land else 34, True); words = sub_words(s); sp = f.getlength(" ")
+    maxw = W - 2 * MX - 36; lines, cur, cw_ = [], [], 0.0
+    for w, hl in words:
+        ww = f.getlength(w)
+        if cur and cw_ + sp + ww > maxw: lines.append(cur); cur, cw_ = [], 0.0
+        cur.append((w, hl, ww)); cw_ += ww + (sp if len(cur) > 1 else 0)
+    if cur: lines.append(cur)
+    lines = lines[:(2 if land else 3)]
+    pitch, hh = (44, 38) if land else (56, 52)
+    blockh = pitch * len(lines) - (pitch - hh)
+    y = Z_SUB[1] + (Z_SUB[3] - Z_SUB[1] - blockh) / 2 + (4 if land else 6)
+    a = ease(t * 5)
+    for k, ln in enumerate(lines):
+        w = sum(x[2] for x in ln) + sp * (len(ln) - 1); x0 = W / 2 - w / 2 - 16
+        d.rounded_rectangle((x0, y - 6, W / 2 + w / 2 + 16, y - 6 + hh), 12, fill=SUBBG, outline=SUBLINE)
+        x = W / 2 - w / 2
+        for word, hl, ww in ln:
+            d.text((x - d.textbbox((0, 0), word, font=f)[0], y), word, font=f, fill=mix(C["yellow"] if hl else SUBTXT, a)); x += ww + sp
+        reg(f"sub:line{k}", (x0, y - 6, W / 2 + w / 2 + 16, y - 6 + hh), None, "sub")
+        y += pitch
+
+def tokid(w):  # stable pseudo token id for chips
+    return "#" + str(1000 + sum(ord(c) * (i + 3) for i, c in enumerate(w)) * 7 % 9000)
+
+# ---------- scene painters: (draw, scene, t seconds, dur) ----------
+def p_hook(d, sc, t, dur):
+    for size, pitch in ((60, 80), (50, 66), (42, 56)):   # shrink headline until it fits <= 4 lines
+        f = font(size, True)
+        wl = [wrap(d, ln, f, W - 2 * MX - 20) for ln in sc["lines"]]
+        if sum(len(w) for w in wl) <= 4: break
+    y = 190
+    for i, ws_ in enumerate(wl):
+        a = ease((t - i * .35) * 3)
+        for k, wr in enumerate(ws_):
+            text_c(d, wr, y, f, C["white"] if i == 0 else C["yellow"], a, name=f"hook:{i}.{k}"); y += pitch
+    # illustration: chat window running out of context
+    cy0 = max(y + 30, 520); cx0, cx1 = 70, W - 70; cy1 = cy0 + 430
+    a = ease((t - .6) * 2)
+    box(d, cx0, cy0, cx1, cy1, C["cyan"], a, fill=PANEL, name="hook:chat", ticks=True)
+    for i, c in enumerate((C["red"], C["yellow"], C["green"])):
+        d.ellipse((cx0 + 22 + i * 26, cy0 + 20, cx0 + 38 + i * 26, cy0 + 36), fill=mix(c, a))
+    reg("hook:dots", (cx0 + 22, cy0 + 20, cx0 + 90, cy0 + 36), "hook:chat")
+    # bubbles: user (right, cyan) / ai (left, faded -> '?')
+    rows = [("user", 200, C["cyan"]), ("ai", 280, C["green"]), ("user", 160, C["cyan"]), ("ai", 0, C["red"])]
+    by = cy0 + 62
+    for k, (who, wd, col) in enumerate(rows):
+        ba = ease((t - 1.0 - k * .25) * 3) * a
+        h = 48
+        if wd:
+            x0 = cx1 - 30 - wd if who == "user" else cx0 + 30
+            box(d, x0, by, x0 + wd, by + h, col, ba, fill=col, r=16, wd=2, name=f"hook:b{k}", parent="hook:chat")
+            d.line([(x0 + 18, by + h / 2), (x0 + wd - 18, by + h / 2)], fill=mix(C["white"], ba * .8), width=4)
+        else:
+            x0 = cx0 + 30; ww = 150
+            box(d, x0, by, x0 + ww, by + h, col, ba, fill=col, r=16, wd=2, name=f"hook:b{k}", parent="hook:chat")
+            text_c(d, "...?", by + 6, font(32, True, True), C["red"], ba * (0.55 + 0.45 * math.sin(t * 6)), glow=False, cx=x0 + ww / 2)
+        by += h + 14
+    # context meter
+    my = cy1 - 60
+    d.text((cx0 + 30, my - 34), "context", font=font(20, False, True), fill=mix(C["dim"], a))
+    reg("hook:ctxlabel", (cx0 + 30, my - 34, cx0 + 110, my - 12), "hook:chat")
+    d.rounded_rectangle((cx0 + 30, my, cx1 - 30, my + 26), 10, outline=mix(C["red"], a), width=3)
+    d.rounded_rectangle((cx0 + 34, my + 4, cx1 - 34, my + 22), 8, fill=mix(C["red"], .8 * a))
+    reg("hook:ctxbar", (cx0 + 30, my, cx1 - 30, my + 26), "hook:chat")
+
+def p_stamp(d, sc, t, dur):
+    a = ease(t * 6); k = 1.25 - 0.25 * ease(t * 5)
+    # hazard stripes band (decor) above and below the stamp
+    for yy in (230, 770):
+        for x in range(MX, W - MX, 48):
+            d.polygon([(x, yy + 24), (x + 24, yy + 24), (x + 48, yy), (x + 24, yy)], fill=mix(C["yellow"], .5 * a))
+    cx, cy = W // 2, 500
+    d.ellipse((cx - 250, cy - 250, cx + 250, cy + 250), outline=mix(C["red"], .22 * a), width=3)
+    d.ellipse((cx - 215, cy - 215, cx + 215, cy + 215), outline=mix(C["red"], .12 * a), width=2)
+    f = font(int(116 * k), True); w, h = tw(d, sc["word"], f)
+    while w > 420 and k > .3: k -= .05; f = font(int(116 * k), True); w, h = tw(d, sc["word"], f)
+    layer = Image.new("RGBA", (w + 80, h + 80), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
+    ld.rounded_rectangle((4, 4, w + 76, h + 76), 14, outline=C["red"] + (255,), width=8)
+    ld.text((40 - 0, 24 - 0), sc["word"], font=f, fill=C["red"] + (255,))
+    layer = layer.rotate(-8, expand=True, resample=Image.BICUBIC)
+    px, py = int(cx - layer.width / 2), int(cy - layer.height / 2)
+    d._image.paste(layer, (px, py + YOFF), layer)
+    reg("stamp:word", (px, py, px + layer.width, py + layer.height))   # reg() adds YOFF
+    sf = fit_font(d, sc["sub"], 36, W - 2 * MX, True)
+    text_c(d, sc["sub"], 830, sf, C["yellow"], ease((t - .5) * 3), name="stamp:sub")
+
+def p_tokens(d, sc, t, dur):
+    words = sc["words"]; f = font(38, True, True); idf = font(18, False, True)
+    ws = [tw(d, w, f)[0] + 40 for w in words]
+    # flow-wrap chips into rows, centred
+    rows, cur, curw, maxw, gap = [], [], 0, W - 2 * MX - 20, 16
+    for i, wd_ in enumerate(ws):
+        if cur and curw + gap + wd_ > maxw: rows.append(cur); cur, curw = [], 0
+        cur.append(i); curw += wd_ + (gap if len(cur) > 1 else 0)
+    if cur: rows.append(cur)
+    cols = [C["cyan"], C["yellow"], C["green"], C["orange"], C["cyan"], C["yellow"]]
+    # header illustration: scissors line "text -> pieces"
+    split = ease(t * 1.6)
+    y = 240
+    d.line([(MX + 20, y), (W - MX - 20, y)], fill=mix(C["dim"], .6), width=2)
+    for xx in range(MX + 20, W - MX - 20, 26): d.line([(xx, y - 5), (xx + 12, y - 5)], fill=mix(C["cyan"], .5 * split), width=2)
+    reg("tok:cutline", (MX + 20, y - 6, W - MX - 20, y + 2))
+    y = 300
+    for r in rows:
+        tot = sum(ws[i] for i in r) + gap * (len(r) - 1) + split * 12 * (len(r) - 1)
+        x = W / 2 - tot / 2
+        for i in r:
+            a = ease(t * 3 - i * 0.12); c = cols[i % 6]
+            box(d, x, y, x + ws[i], y + 78, c, a, fill=c, r=14, name=f"tok:chip{i}")
+            text_c(d, words[i], y + 20, f, C["white"], a, glow=False, x=x + 20, name=f"tok:w{i}", parent=f"tok:chip{i}")
+            text_c(d, tokid(words[i]), y + 90, idf, c, a * .9, glow=False, cx=x + ws[i] / 2, name=f"tok:id{i}")
+            x += ws[i] + gap + split * 12
+        y += 78 + 14 + 26 + 30
+    ry = max(y + 20, 700)
+    lab = sc["label"] or "text → ?"
+    col = C["green"] if sc["label"] else C["dim"]
+    lf = fit_font(d, lab, 60, W - 2 * MX - 80, True, True)
+    lw, lh = tw(d, lab, lf)
+    box(d, W / 2 - lw / 2 - 30, ry, W / 2 + lw / 2 + 30, ry + lh + 50, col, ease((t - .3) * 3) if sc["label"] else .6, fill=col, r=20, name="tok:result", ticks=bool(sc["label"]))
+    text_c(d, lab, ry + 20, lf, col, ease((t - .3) * 3) if sc["label"] else 1, glow=bool(sc["label"]), name="tok:resulttxt", parent="tok:result")
+
+def p_big(d, sc, t, dur):
+    s = ease(t * 3); cx0, cx1, cy0, cy1 = 70, W - 70, 300, 640
+    box(d, cx0, cy0, cx1, cy1, C["cyan"], s, fill=PANEL, r=24, name="big:card", ticks=True)
+    # micro-ticks decoration (gauge)
+    for i in range(21):
+        x = cx0 + 40 + i * ((cx1 - cx0 - 80) / 20)
+        d.line([(x, cy1 - 40), (x, cy1 - (58 if i % 5 == 0 else 48))], fill=mix(C["cyan"], .5 * s), width=2)
+    reg("big:gauge", (cx0 + 40, cy1 - 58, cx1 - 40, cy1 - 40), "big:card")
+    tag = "● LIVE"
+    text_c(d, tag, cy0 + 24, font(18, True, True), C["green"], s, glow=False, x=cx0 + 30, name="big:tag", parent="big:card")
+    size = int(60 + 80 * s)
+    f = fit_font(d, sc["value"], size, cx1 - cx0 - 60, True, True)
+    _, vh = tw(d, sc["value"], f)
+    text_c(d, sc["value"], cy0 + (cy1 - cy0 - 70) / 2 - vh / 2 + 6, f, C["cyan"], min(1, s * 1.5), name="big:value", parent="big:card")
+    lab = sc["label"]; ff = font(30, True)
+    ln = wrap(d, lab, ff, W - 2 * MX - 100)
+    h = 30 + 40 * len(ln); ly = 700; a = ease((t - .4) * 3)
+    box(d, 70, ly, W - 70, ly + h, C["yellow"], a, fill=C["yellow"], r=16, name="big:labelbox")
+    yy = ly + 16
+    for i, l in enumerate(ln): text_c(d, l, yy, ff, C["yellow"], a, glow=False, name=f"big:l{i}", parent="big:labelbox"); yy += 40
+
+def p_bar(d, sc, t, dur):
+    col = C[sc["color"]]; pct = sc["pct"] * ease(t * 1.2)
+    lf = fit_font(d, sc["label"], 46, W - 2 * MX - 20, True, True)
+    text_c(d, sc["label"], 300, lf, col, ease(t * 4), name="bar:label")
+    # desk-like panel with segmented meter
+    px0, px1, py0, py1 = 70, W - 70, 400, 700
+    box(d, px0, py0, px1, py1, col, 1, fill=PANEL, r=22, name="bar:panel", ticks=True)
+    nseg = 20; sx0, sx1, sy0, sy1 = px0 + 30, px1 - 30, py0 + 60, py0 + 170
+    sw = (sx1 - sx0 - (nseg - 1) * 6) / nseg
+    for i in range(nseg):
+        on = (i + 1) * 100 / nseg <= pct + 2.5
+        c = C["green"] if i < 12 else (C["yellow"] if i < 17 else C["red"])
+        x = sx0 + i * (sw + 6)
+        d.rounded_rectangle((x, sy0, x + sw, sy1), 6, fill=mix(c, .9) if on else OFFC)
+    reg("bar:meter", (sx0, sy0, sx1, sy1), "bar:panel")
+    for v, xx in ((0, sx0), (50, (sx0 + sx1) / 2), (100, sx1)):
+        text_c(d, f"{v}", sy1 + 14, font(20, False, True), C["dim"], 1, glow=False, cx=xx, name=f"bar:t{v}", parent="bar:panel")
+    text_c(d, f"{int(pct)}%", py0 + 205, font(70, True, True), col, 1, name="bar:pct", parent="bar:panel")
+
+def p_blocks(d, sc, t, dur):
+    n, cols_ = 40, 8; drop = sc["drop"]
+    lf = fit_font(d, sc["label"], 40, W - 2 * MX - 20, True, True)
+    text_c(d, sc["label"], 250, lf, C["red"], ease(t * 4), name="blk:label")
+    bw, gap = 58, 10; x0 = (W - (cols_ * bw + (cols_ - 1) * gap)) / 2; gy = 380
+    for i in range(n):
+        r, c = divmod(i, cols_); x = x0 + c * (bw + gap); y = gy + r * (bw + gap)
+        if i < drop:
+            k = max(0, min(1, (t - .8 - i * .05) * 2))
+            if k < 1: box(d, x, y, x + bw, y + bw, C["red"], 1 - k * .75, fill=C["red"], r=10, wd=2)
+            else: d.rounded_rectangle((x, y, x + bw, y + bw), 10, outline=LINEC, width=2)
+        else:
+            box(d, x, y, x + bw, y + bw, C["cyan"], .9, fill=C["cyan"], r=10, wd=2)
+    gw = cols_ * bw + (cols_ - 1) * gap; gh = 5 * bw + 4 * gap
+    reg("blk:grid", (x0, gy, x0 + gw, gy + gh))
+    text_c(d, "OLD ←", gy + gh + 30, font(24, True, True), C["red"], ease((t - 1) * 3), glow=False, x=x0, name="blk:old")
+    text_c(d, "→ NEW", gy + gh + 30, font(24, True, True), C["cyan"], 1, glow=False, x=x0 + gw - tw(d, "→ NEW", font(24, True, True))[0], name="blk:new")
+
+def p_question(d, sc, t, dur):
+    cx, cy = W // 2, 400; pul = .5 + .5 * math.sin(t * 5)
+    for rr, al in ((190, .15), (160, .3)):
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=mix(C["yellow"], al + .15 * pul), width=3)
+    reg("q:ring", (cx - 190, cy - 190, cx + 190, cy + 190))
+    f = font(260, True); b = d.textbbox((0, 0), "?", font=f)
+    text_c(d, "?", cy - (b[1] + b[3]) / 2, f, C["yellow"], 1, name="q:mark", parent="q:ring")
+    f = fit_font(d, sc["text"], 50, W - 2 * MX - 20, True); y = 660
+    for i, ln in enumerate(wrap(d, sc["text"], f, W - 2 * MX - 20)):
+        text_c(d, ln, y, f, C["cyan"], ease((t - .2) * 3), name=f"q:t{i}"); y += 66
+
+def p_check(d, sc, t, dur):
+    tf = fit_font(d, sc["title"], 56, W - 2 * MX - 20, True, True)
+    text_c(d, sc["title"], 220, tf, C["yellow"], 1, name="chk:title")
+    f = font(36, True); y = 340
+    for i, it in enumerate(sc["items"]):
+        on = i < sc["show"]; cur = i == sc["show"] - 1
+        a = ease(t * 4) if cur else (1 if on else .25)
+        col = C["green"] if on else C["dim"]
+        lines = wrap(d, it, f, W - 280)
+        h = 44 + 42 * len(lines)
+        box(d, 70, y, W - 70, y + h, col, a, fill=col, r=16, name=f"chk:row{i}", ticks=cur)
+        cx, cy = 114, y + h / 2
+        d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), outline=mix(col, a), width=3)
+        reg(f"chk:ico{i}", (cx - 22, cy - 22, cx + 22, cy + 22), f"chk:row{i}")
+        if on: d.line([(cx - 9, cy), (cx - 3, cy + 7), (cx + 10, cy - 8)], fill=mix(col, a), width=4)
+        for j, l in enumerate(lines): text_c(d, l, y + 22 + 42 * j, f, C["white"], a, glow=False, x=160, name=f"chk:t{i}.{j}", parent=f"chk:row{i}")
+        y += h + 30
+
+def p_recap(d, sc, t, dur):
+    tf = fit_font(d, sc["title"], 74, W - 2 * MX - 20, True)
+    text_c(d, sc["title"], 215, tf, C["yellow"], 1, name="rec:title")
+    f = font(36, True, True); y = 350
+    cols = [C["orange"], C["cyan"], C["green"], C["yellow"]]
+    for i, it in enumerate(sc["items"]):
+        a = ease((t - i * .7) * 3); c = cols[i % 4]
+        box(d, 70, y, W - 70, y + 96, c, a, fill=c, r=16, name=f"rec:row{i}")
+        d.ellipse((92, y + 24, 140, y + 72), outline=mix(c, a), width=3)
+        reg(f"rec:ico{i}", (92, y + 24, 140, y + 72), f"rec:row{i}")
+        text_c(d, str(i + 1), y + 30, font(34, True, True), c, a, glow=False, cx=116, name=f"rec:n{i}", parent=f"rec:ico{i}")
+        ft = fit_font(d, it, 36, W - 70 - 170 - 24, True, True)
+        lh = tw(d, it, ft)[1]
+        text_c(d, it, y + 48 - lh / 2 - 4, ft, C["white"], a, glow=False, x=170, name=f"rec:t{i}", parent=f"rec:row{i}")
+        y += 96 + 22
+
+def p_next(d, sc, t, dur):
+    sf = fit_font(d, sc["title"], 70, W - 2 * MX - 20, True)
+    text_c(d, sc["title"], 250, sf, C["yellow"], 1, name="next:title")
+    ff = font(38, True)
+    ls = wrap(d, sc["hint"], ff, W - 70 - 24 - 170)
+    h = 60 + 48 * len(ls); y0 = 380
+    a = ease(t * 3)
+    box(d, 70, y0, W - 70, y0 + h, C["cyan"], a, fill=C["cyan"], r=20, name="next:card", ticks=True)
+    # play-arrow icon
+    ix, iy = 110, y0 + h / 2
+    d.polygon([(ix - 14, iy - 22), (ix - 14, iy + 22), (ix + 24, iy)], fill=mix(C["cyan"], a))
+    reg("next:icon", (ix - 14, iy - 22, ix + 24, iy + 22), "next:card")
+    yy = y0 + 30
+    for i, l in enumerate(ls): text_c(d, l, yy, ff, C["white"], a, glow=False, x=170, name=f"next:h{i}", parent="next:card"); yy += 48
+    ty = y0 + h + 70
+    for i in range(4):
+        aa = ease((t - .5 - i * .2) * 3); x0 = 105 + i * 125
+        box(d, x0, ty, x0 + 95, ty + 105, C["yellow"], aa, fill=C["yellow"], r=14, name=f"next:q{i}")
+        text_c(d, "?", ty + 12, font(64, True, True), C["yellow"], aa, cx=x0 + 47.5, name=f"next:qm{i}", parent=f"next:q{i}")
+
+P = {"hook": p_hook, "stamp": p_stamp, "tokens": p_tokens, "big": p_big, "bar": p_bar,
+     "blocks": p_blocks, "question": p_question, "checklist": p_check, "recap": p_recap, "next": p_next}
+from templates import scenes as TS, variety as VAR, kit as KIT
+P.update(TS.install(sys.modules[__name__]))
+_vp, KIT_KINDS = KIT.install(sys.modules[__name__]); P.update(_vp)
+ALIAS169 = {   # legacy 9:16 scene types -> compatible new templates when rendering 16:9
+    "hook": lambda sc: dict(sc, v="hookq"), "stamp": lambda sc: dict(sc, v="shock"), "tokens": lambda sc: dict(sc, v="chips"),
+    "big": lambda sc: dict(sc, v="counter"), "bar": lambda sc: dict(sc, v="gauge"),
+    "blocks": lambda sc: dict(sc, v="gauge", pct=max(1, (40 - sc["drop"]) * 100 // 40), color="red"),
+    "question": lambda sc: dict(sc, v="hookq"), "checklist": lambda sc: dict(sc, v="steps", check=True),
+    "recap": lambda sc: dict(sc, v="steps"), "next": lambda sc: dict(sc, v="cta")}
+def resolve(sc):
+    return ALIAS169[sc["v"]](sc) if FORMAT == "16:9" and sc["v"] in ALIAS169 else sc
+
+class OD:
+    """ImageDraw proxy that shifts y by YOFF (content centring)."""
+    def __init__(s, d): s._d = d; s._image = d._image
+    def _p(s, xy):
+        if isinstance(xy[0], (tuple, list)): return [(x, y + YOFF) for x, y in xy]
+        return [v + (YOFF if i % 2 else 0) for i, v in enumerate(xy)]
+    def __getattr__(s, n): return getattr(s._d, n)
+    def text(s, xy, *a, **k): return s._d.text(s._p(xy), *a, **k)
+    def line(s, xy, *a, **k): return s._d.line(s._p(xy), *a, **k)
+    def polygon(s, xy, *a, **k): return s._d.polygon(s._p(xy), *a, **k)
+    def rectangle(s, xy, *a, **k): return s._d.rectangle(s._p(xy), *a, **k)
+    def ellipse(s, xy, *a, **k): return s._d.ellipse(s._p(xy), *a, **k)
+    def rounded_rectangle(s, xy, *a, **k): return s._d.rounded_rectangle(s._p(xy), *a, **k)
+    def arc(s, xy, *a, **k): return s._d.arc(s._p(xy), *a, **k)
+    def pieslice(s, xy, *a, **k): return s._d.pieslice(s._p(xy), *a, **k)
+    def chord(s, xy, *a, **k): return s._d.chord(s._p(xy), *a, **k)
+
+_OFFS = {}
+def content_offset(sc, S):
+    """Centre the settled content block vertically in the content zone (cached per scene)."""
+    global YOFF
+    sc = resolve(sc)
+    if sc["v"] == "vis": return 0   # vis scenes position themselves (caption stays bottom-anchored)
+    key = (FORMAT, FACE, json.dumps(sc, sort_keys=True))
+    if key not in _OFFS:
+        YOFF = 0; del LAY[:]
+        im = BGIM.copy(); P[sc["v"]](OD(ImageDraw.Draw(im)), sc, 3.0, 3.5)
+        ys = [b for n, b, p, z in LAY if p is None and z == "content"]
+        y0, y1 = min(b[1] for b in ys), max(b[3] for b in ys)
+        off = max(0, min(200, (Z_CONTENT[1] + Z_CONTENT[3]) / 2 - 15 - (y0 + y1) / 2))
+        _OFFS[key] = int(max(Z_CONTENT[1] - y0, min(off, Z_CONTENT[3] - y1)))
+    return _OFFS[key]
+
+def paint(im, sc, S, t, dur, total=0.5):
+    """One full frame; returns registered boxes. Used by the video loop, --still and --check."""
+    global YOFF
+    sc = resolve(sc); YOFF = content_offset(sc, S); del LAY[:]
+    d = ImageDraw.Draw(im)
+    chrome(d, sc, S, t, total)
+    P[sc["v"]](OD(d), sc, t, dur)
+    subtitle(d, sc.get("sub") or sc["say"], t)
+    return list(LAY)
+
+def dur_of(p):
+    try:
+        return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode())
+    except Exception:
+        return 0.0
+
+_el_warned = False
+# eleven_v3 audio tags: natural intonation per scene type (understood in every language)
+TAGS = {"shock": "[excited]", "hookq": "[curious]", "mythfact": "[firm]", "hook": "[concerned]", "stamp": "[firm]", "big": "[confident]", "question": "[curious]", "recap": "[calm]", "next": "[excited]"}
+def load_env():
+    p = os.path.join(os.path.dirname(__file__), "..", ".env")
+    if os.path.exists(p):
+        for ln in open(p):
+            if "=" in ln and not ln.startswith("#"):
+                k, v = ln.strip().split("=", 1); os.environ.setdefault(k, v)
+
+def eleven(text, lang, dest):
+    """ElevenLabs TTS -> dest mp3. Silent no-op (with one warning) if key/voice missing or API refuses."""
+    global _el_warned
+    import urllib.request, urllib.error
+    load_env()
+    key = os.environ.get("ELEVENLABS_API_KEY"); voice = os.environ.get("EL_VOICE_" + lang.upper().replace("-", "_"))
+    if not (key and voice): return
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128",
+        data=json.dumps({"text": text, "model_id": os.environ.get("EL_MODEL", "eleven_v3"),
+                         "voice_settings": {"stability": 0.5}}).encode(),
+        headers={"xi-api-key": key, "content-type": "application/json"})
+    import time
+    for attempt in range(4):   # free plan: max 2 concurrent requests -> retry with backoff
+        try:
+            data = urllib.request.urlopen(req, timeout=60).read()
+            if len(data) > 1000:
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                open(dest, "wb").write(data)   # written only after a complete read (no empty/partial cache files)
+                return
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and not _el_warned: print("ElevenLabs refused:", e.code, e.read()[:200]); _el_warned = True
+            if e.code != 429: return
+        except Exception as e:
+            if attempt == 3 and not _el_warned: print("ElevenLabs error:", e); _el_warned = True
+        time.sleep(2 + attempt * 2)
+
+def get_audio(i, sc, S, work):
+    """Priority: ElevenLabs mp3 (out/audio/tokens.<lang>/NNN.mp3) > macOS say > None (silent, estimated timing)."""
+    w = f"{work}/{i:03d}.wav"
+    el = os.path.join(os.path.dirname(__file__), "..", "out", "audio", S.get("_name") or f"tokens.{S['lang']}", f"{i:03d}.mp3")
+    if not os.path.exists(el):
+        eleven(((sc.get("tag") or TAGS.get(sc.get("tagv", sc["v"]), "")) + " " + sc["say"]).strip(), S["lang"], el)
+    if os.path.exists(el):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", el, "-ar", "44100", "-ac", "1", w], check=True)
+    else:
+        aiff = f"{work}/{i:03d}.aiff"
+        subprocess.run(["say", "-v", S["voice"], "-r", "175", "-o", aiff, sc["say"]], capture_output=True)
+        if dur_of(aiff) > 0.2:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", aiff, "-ar", "44100", "-ac", "1", w], check=True)
+    return w if dur_of(w) > 0.2 else None
+
+# ---------- script loading + variety plan ----------
+def load_script(path, over=None):
+    S = json.load(open(path)); name = os.path.basename(path)[:-5]; S["_name"] = name
+    st = VAR.plan(S, name.split(".")[0]); st.update({k: v for k, v in (over or {}).items() if v}); S["_style"] = st
+    if st["hook"] in ("hookq", "shock") and S["scenes"] and S["scenes"][0]["v"] == "hook":
+        S["scenes"][0] = dict(S["scenes"][0], v=st["hook"], tagv="hook")
+    return S
+
+def apply_style(st):
+    global BPM
+    set_format(st.get("format", "9:16")); set_theme(st["theme"]); set_motion(st["motion"]); BPM = TH.MUSIC.get(st.get("music"), 0)
+
+def opt(name, default=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+# ---------- collision checker (no video) ----------
+FACE_THEMES = {"sans": "neon", "serif": "paper", "round": "sunrise", "mono": "matrix"}   # widest metrics per font face
+
+def check_scenes(tag, S, scenes, errs):
+    for i, sc in enumerate(scenes):
+        for tt in (0.25, 3.0):   # early (animation) + settled state
+            im = BGIM.copy(); errs += check_layout(f"{tag}#{i}({sc['v']})@{tt}", paint(im, sc, S, tt, 3.5))
+    return len(scenes)
+
+def cli_check(paths):
+    """Paint every scene of every script (+ every template fixture) on dummy images and assert no bbox collisions.
+    Matrix: all 4 font faces x 9:16, 2 faces x 16:9 (legacy types are aliased), all 3 hook variants for scene 0."""
+    from templates.samples import SAMPLES, sample_script
+    errs, n = [], 0
+    scripts = [(p, json.load(open(p))) for p in paths]
+    for fmt, faces in (("9:16", ["sans", "serif", "round", "mono"]), ("16:9", ["sans", "mono"])):
+        for face in faces:
+            apply_style(dict(theme=FACE_THEMES[face], motion="pop", format=fmt, music=None))
+            for p, _ in scripts:
+                S = load_script(p, dict(hook="hook")); tag = f"{os.path.basename(p)}|{fmt}|{face}"; n += check_scenes(tag, S, S["scenes"], errs)
+                for hk in ("hookq", "shock"):
+                    h = dict(S["scenes"][0], v=hk); n += check_scenes(tag + f"|{hk}", S, [h], errs)
+            for typ, lst in SAMPLES.items():
+                S = sample_script(lst); n += check_scenes(f"sample:{typ}|{fmt}|{face}", S, lst, errs)
+    apply_style(dict(theme="neon", motion="smooth", format="9:16", music=None))
+    errs = sorted(set(errs))
+    if errs:
+        print(f"LAYOUT COLLISIONS: {len(errs)} (checked {n} scene-variants)"); [print("  -", e) for e in errs[:80]]; sys.exit(1)
+    print(f"layout OK: {n} scene-variants ({len(paths)} scripts + {sum(len(v) for v in SAMPLES.values())} template fixtures; 4 font faces, 9:16 + 16:9), 0 collisions")
+
+def cli_still(src, outdir, idxs):
+    S = load_script(src, dict(theme=opt("--theme"), format=opt("--format"), hook=opt("--hook"))); apply_style(S["_style"]); os.makedirs(outdir, exist_ok=True)
+    for i in idxs:
+        im = BGIM.copy(); lay = paint(im, S["scenes"][i], S, 3.0, 3.5)
+        p = os.path.join(outdir, f"{S['_name']}.{i:02d}.{S['scenes'][i]['v']}.png"); im.save(p); print(p, check_layout("still", lay) or "ok")
+
+def _cell(S, sc, w, h):
+    im = BGIM.copy(); paint(im, sc, S, 3.0, 3.5); return im.resize((w, h), Image.LANCZOS)
+
+def cli_sheet(kind, out):
+    """Contact sheets (stills only): 'themes' = theme x scene-type, 'templates' = all 9:16 types in neon, '16x9' = landscape types."""
+    from templates.samples import SAMPLES, sample_script
+    legacy = {}
+    for sc in json.load(open(os.path.join(os.path.dirname(__file__), "tokens.en.json")))["scenes"]: legacy.setdefault(sc["v"], sc)
+    pick = lambda typ: SAMPLES[typ][0]
+    if kind == "themes":
+        cols = ["hookq", "shock", "versus", "steps", "code", "race"]; cw, chh = 200, 356
+        im = Image.new("RGB", (cw * len(cols) + 110, chh * len(TH.ORDER)), (0, 0, 0)); dd = ImageDraw.Draw(im)
+        for r, th in enumerate(TH.ORDER):
+            apply_style(dict(theme=th, motion="smooth", format="9:16", music=None)); S = sample_script([])
+            dd.text((6, r * chh + chh // 2), th, font=font(18, True, True), fill=(255, 255, 255))
+            for c, typ in enumerate(cols): im.paste(_cell(S, pick(typ), cw, chh), (110 + c * cw, r * chh))
+    elif kind == "templates":
+        items = [(k, v) for k, v in legacy.items()] + [(k, pick(k)) for k in SAMPLES]; cols_n = 8; cw, chh = 216, 384
+        rows_n = math.ceil(len(items) / cols_n); im = Image.new("RGB", (cw * cols_n, chh * rows_n)); apply_style(dict(theme="neon", motion="smooth", format="9:16", music=None)); S = sample_script([])
+        S["steps"] = ["ONE", "TWO", "THREE", "FOUR"]
+        for i, (k, sc) in enumerate(items): im.paste(_cell(S, sc, cw, chh), ((i % cols_n) * cw, (i // cols_n) * chh))
+    else:
+        items = [(k, pick(k)) for k in SAMPLES]; cols_n = 4; cw, chh = 400, 225; rows_n = math.ceil(len(items) / cols_n)
+        im = Image.new("RGB", (cw * cols_n, chh * rows_n)); apply_style(dict(theme="neon", motion="smooth", format="16:9", music=None)); S = sample_script([])
+        for i, (k, sc) in enumerate(items): im.paste(_cell(S, sc, cw, chh), ((i % cols_n) * cw, (i // cols_n) * chh))
+    apply_style(dict(theme="neon", motion="smooth", format="9:16", music=None)); os.makedirs(os.path.dirname(out) or ".", exist_ok=True); im.save(out); print(out, im.size)
+
+# ---------- transitions ----------
+def transition(prev, cur, k, kind):
+    k = max(0.0, min(1.0, k))
+    if kind == "fade": return Image.blend(prev, cur, k)
+    if kind == "slide":
+        im = Image.new("RGB", (W, H)); x = int(k * W); im.paste(prev, (-x, 0)); im.paste(cur, (W - x, 0)); return im
+    if kind == "wipe":
+        im = prev.copy(); x = int(k * W)
+        if x > 0: im.paste(cur.crop((0, 0, x, H)), (0, 0))
+        return im
+    return cur
+
+def main():
+    a1 = sys.argv[1]
+    if a1 == "--check": return cli_check([x for x in sys.argv[2:] if x.endswith(".json")])
+    if a1 == "--still": return cli_still(sys.argv[2], sys.argv[3], [int(x) for x in sys.argv[4].split(",")])
+    if a1 == "--sheet": return cli_sheet(sys.argv[2], sys.argv[3])
+    if a1 == "--plan":   # print the variety plan for scripts (no render)
+        for p in sys.argv[2:]: S = load_script(p); print(os.path.basename(p), S["_style"])
+        return
+    src, out = sys.argv[1], sys.argv[2]
+    S = load_script(src, dict(theme=opt("--theme"), format=opt("--format"), hook=opt("--hook"), motion=opt("--motion"), transition=opt("--transition"), music=opt("--music")))
+    apply_style(S["_style"]); st = S["_style"]; work = tempfile.mkdtemp(prefix="vid_")
+    durs, wavs = [], []
+    for i, sc in enumerate(S["scenes"]):
+        w = get_audio(i, sc, S, work)
+        wavs.append(w)
+        durs.append((dur_of(w) if w else max(2.6, len(sc["say"].split()) / 2.5)) + 0.45)
+    if "--audio-only" in sys.argv: print("audio ready:", sum(1 for w in wavs if w), "/", len(wavs)); return
+    have_audio = all(wavs)
+    if not have_audio: print("WARNING: no voice available -> silent video with estimated timing (add ElevenLabs mp3s to out/audio/ and re-run)")
+    voice = None
+    if have_audio:
+        lst = open(f"{work}/l.txt", "w")
+        for i, w in enumerate(wavs):
+            p = f"{work}/p{i:03d}.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", w, "-af", f"apad=whole_dur={durs[i]:.3f}", p], check=True)
+            lst.write(f"file '{p}'\n")
+        lst.close()
+        voice = f"{work}/voice.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/l.txt", "-c", "copy", voice], check=True)
+    total = sum(durs); nframes = int(total * FPS)
+    music = os.path.join(os.path.dirname(__file__), "..", "assets", "music", f"{st.get('music')}.mp3")
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+    if voice:
+        cmd += ["-i", voice]
+        if os.path.exists(music): cmd += ["-stream_loop", "-1", "-i", music, "-filter_complex", "[2:a]volume=0.10[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+        cmd += ["-c:a", "aac", "-b:a", "160k", "-shortest"]
+    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
+    enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    starts = [sum(durs[:i]) for i in range(len(durs))]; si = 0; TR = 0.28; prev = (None, None)
+    for fr in range(nframes):
+        T = fr / FPS
+        while si + 1 < len(starts) and T >= starts[si + 1]: si += 1
+        sc = S["scenes"][si]; t = T - starts[si]
+        im = BGIM.copy(); paint(im, sc, S, t, durs[si], T / total)
+        if si > 0 and t < TR and st["transition"] != "cut":
+            if prev[0] != si:
+                pim = BGIM.copy(); paint(pim, S["scenes"][si - 1], S, durs[si - 1], durs[si - 1], T / total); prev = (si, pim)
+            im = transition(prev[1], im, ease(t / TR), st["transition"])
+        enc.stdin.write(im.tobytes())
+    enc.stdin.close(); enc.wait()
+    print(f"{out}: {total:.1f}s, {nframes} frames, style={st}")
+
+if __name__ == "__main__": main()

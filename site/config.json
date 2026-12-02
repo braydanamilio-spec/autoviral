@@ -1,0 +1,17 @@
+{
+  "base_url": "https://aistepguide.com",
+  "site_name": "AI Step Guide",
+  "facebook_pages": {
+    "pt-BR": "",
+    "en": "",
+    "de": "",
+    "fr": "",
+    "vi": ""
+  },
+  "note": "Set SITE_BASE_URL env var to override base_url at build time. facebook_pages: full Page URLs (empty = hidden). operator/country/governing_law/contact_email fill the {{operator}} {{country}} {{governing_law}} {{contact}} placeholders in the legal pages (empty = visible 'to be completed' placeholder). contact_email is shown obfuscated (name [at] domain [dot] tld); never commit a real email to the public repo unless the owner agrees.",
+  "operator": "",
+  "country": "",
+  "governing_law": "",
+  "contact_email": "",
+  "legal_effective": "2026-12-02"
+}

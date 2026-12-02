@@ -1,0 +1,149 @@
+{
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 4",
+ "title": "Was ist ein KI-Agent? (Agent vs. Chatbot)",
+ "steps": [
+  "CHATBOT",
+  "AGENT",
+  "DER ZYKLUS",
+  "VORSICHT"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Eine KI, die nur redet",
+    "oder eine, die HANDELT?"
+   ],
+   "say": "Eine KI, die nur redet, oder eine, die handelt?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOPP!",
+   "sub": "Chatbot ist kein AGENT",
+   "say": "Stopp! Ein Chatbot ist kein Agent."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 Antwort",
+   "label": "du fragst, er antwortet",
+   "sub": "Chatbot: ein Schritt nach dem anderen",
+   "say": "Ein Chatbot beantwortet eine Frage nach der anderen."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 25,
+   "color": "cyan",
+   "label": "CHATBOT",
+   "sub": "Du führst jeden Schritt",
+   "say": "Du steuerst jeden Schritt."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "AGENT",
+   "label": "plant, nutzt Werkzeuge, prüft",
+   "sub": "Du gibst das Ziel, er sucht den Weg",
+   "say": "Ein Agent bekommt ein Ziel und plant die Schritte."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 100,
+   "color": "green",
+   "label": "MEHRERE SCHRITTE",
+   "sub": "Er handelt, ohne dass du jeden lenkst",
+   "say": "Er führt mehrere Schritte selbst aus."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "WIE FUNKTIONIERT'S?",
+   "sub": "Was ist der Trick?",
+   "say": "Aber wie funktioniert das?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "3",
+   "label": "Schritte im Kreis: denken, handeln, beobachten",
+   "sub": "Wiederholt sich bis zum Ziel",
+   "say": "Denken, handeln, beobachten. Wiederholen bis fertig."
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 70,
+   "color": "orange",
+   "label": "AUTONOMIE MIT GRENZEN",
+   "sub": "Auch Agenten machen Fehler",
+   "say": "Aber auch Agenten irren sich. Setze Grenzen."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPPS",
+   "items": [
+    "Klares Ziel vorgeben",
+    "Rechte begrenzen",
+    "Ergebnis prüfen"
+   ],
+   "sub": "Tipp 1: klares Ziel",
+   "say": "Tipp eins: klares Ziel vorgeben."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPPS",
+   "items": [
+    "Klares Ziel vorgeben",
+    "Rechte begrenzen",
+    "Ergebnis prüfen"
+   ],
+   "sub": "Tipp 2: Rechte begrenzen",
+   "say": "Tipp zwei: Rechte begrenzen."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPPS",
+   "items": [
+    "Klares Ziel vorgeben",
+    "Rechte begrenzen",
+    "Ergebnis prüfen"
+   ],
+   "sub": "Tipp 3: Ergebnis prüfen",
+   "say": "Tipp drei: Ergebnis immer prüfen."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Chatbot antwortet",
+    "Agent führt Schritte aus",
+    "Zyklus: denken, handeln, beobachten",
+    "Du überwachst"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz: Chatbots antworten, Agenten führen aus, du überwachst."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "NÄCHSTE FOLGE",
+   "hint": "RAG: KI liest deine Dokumente",
+   "sub": "Folge uns, um nichts zu verpassen!",
+   "say": "Nächstes Mal: wie die KI deine Dokumente liest. Folge uns!"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+node_modules
+.env
+*.json.key
+out/
+service-account*.json
+.wrangler/
+.firebase/
+*.local
+out/
+.env.*
+!.env.example
+firestore.rules
+firebase-debug.log
+
+dashboard/config.js
+site/public/admin/config.js

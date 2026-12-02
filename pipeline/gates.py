@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Quality gates. run_gates(bundle, story, items, lang, fulltexts) -> {"ok": bool, "checks": {name: {"ok","level","msgs"}}}
+Checks: schema (article/short/long), similarity (no copied text), fact_check (claims+URLs+numbers grounded), banned, language_qa, compliance.
+Usage: python3 gates.py --selftest"""
+from __future__ import annotations
+import json, os, re, sys
+import common as C
+import keywords as K
+
+G = K.G
+LIMITS = {"article_words": 700, "short_chars": 350, "long_words": 550}   # tests may lower these
+SHORT_T = {"hook": ["lines", "say"], "stamp": ["word", "sub", "say"], "big": ["value", "label", "sub", "say"], "question": ["text", "sub", "say"],
+           "checklist": ["title", "items", "show", "sub", "say"], "recap": ["title", "items", "sub", "say"], "next": ["title", "hint", "sub", "say"]}
+SHORT_LIM = {"word": 12, "sub": 44, "value": 9, "label": 40, "text": 28, "title": 22, "hint": 34}
+LONG_T = {"title": ["lines", "tag", "say"], "stat": ["value", "label", "say"], "flow": ["nodes", "caption", "say"], "points": ["items", "say"],
+          "compare": ["left", "right", "say"], "meter": ["label", "pct", "color", "caption", "say"], "quote": ["text", "tag", "say"]}
+BANNED = {
+ "en": ["guaranteed returns", "buy the stock", "invest in", "financial advice", "miracle", "leaked", "exclusive leak", "secret method", "make money fast", "cure", "diagnos"],
+ "vi": ["lợi nhuận đảm bảo", "mua cổ phiếu", "đầu tư vào", "lời khuyên tài chính", "thần kỳ", "bị rò rỉ", "kiếm tiền nhanh", "chữa khỏi"],
+ "pt-BR": ["retorno garantido", "compre as ações", "invista em", "aconselhamento financeiro", "milagre", "vazou", "ganhar dinheiro rápido", "cura "],
+ "de": ["garantierte rendite", "aktie kaufen", "investiere in", "finanzberatung", "wunder", "geleakt", "schnell geld verdienen", "heilt "],
+ "fr": ["rendement garanti", "achetez l'action", "investissez dans", "conseil financier", "miracle", "fuite exclusive", "gagner de l'argent vite", "guérit"]}
+SLUR_HINT = re.compile(r"(?i)\b(nazi|kill yourself|racist joke)\b")
+
+
+def _res(ok, msgs, level="error"):
+    return {"ok": bool(ok), "level": level, "msgs": msgs[:12]}
+
+
+def all_text(b):
+    t = [b["article"]["title"], b["article"]["description"], b["article"]["body_md"], b["meta"].get("yt_description", "")]
+    t += [s.get("say", "") for s in b["short"]["scenes"]] + [s.get("say", "") for ch in b["long"]["chapters"] for s in ch["scenes"]]
+    return "\n".join(t)
+
+
+def narration(b):
+    return [s.get("say", "") for s in b["short"]["scenes"]] + [s.get("say", "") for ch in b["long"]["chapters"] for s in ch["scenes"]]
+
+
+# ---------------------------------------------------------------- schema
+def check_schema(b, lang):
+    m = []
+    for k in ("claims", "article", "short", "long", "meta"):
+        if k not in b: m.append("missing " + k)
+    if m: return _res(False, m)
+    a = b["article"]
+    for k in ("title", "description", "slug", "body_md"):
+        if not a.get(k): m.append("article.%s empty" % k)
+    if not re.match(r"^[a-z0-9-]{8,80}$", a.get("slug", "")): m.append("article.slug must be ascii kebab-case 8-80 chars")
+    if len(a.get("description", "")) > 165: m.append("article.description > 165 chars (build.py warns)")
+    wc = len(re.findall(r"\w+", a.get("body_md", ""), re.U))
+    if wc < LIMITS["article_words"]: m.append("article body %d words (<%d)" % (wc, LIMITS["article_words"]))
+    sec = G["sections"][lang]
+    heads = re.findall(r"(?m)^##\s+(.+?)\s*$", a.get("body_md", ""))
+    for key in ("new", "why", "try", "faq", "sources"):
+        if sec[key] not in heads: m.append("missing H2 %r" % sec[key])
+    s = b["short"]; sc = s.get("scenes", [])
+    if not 6 <= len(sc) <= 11: m.append("short: %d scenes (want 6-11)" % len(sc))
+    if sc and sc[0].get("v") != "hook": m.append("short: first scene must be hook")
+    if sc and sc[-1].get("v") != "next": m.append("short: last scene must be next")
+    if len(s.get("steps", [])) != 4: m.append("short: steps must have 4 labels")
+    chars = 0
+    for i, x in enumerate(sc):
+        t = x.get("v")
+        if t not in SHORT_T: m.append("short[%d]: unknown template %r" % (i, t)); continue
+        for f in SHORT_T[t]:
+            if f not in x or x[f] in ("", None, []): m.append("short[%d] %s: missing %s" % (i, t, f))
+        for f, lim in SHORT_LIM.items():
+            if isinstance(x.get(f), str) and len(x[f]) > lim: m.append("short[%d].%s too long (%d>%d)" % (i, f, len(x[f]), lim))
+        if t == "hook" and (len(x.get("lines", [])) != 2 or any(len(l) > 26 for l in x.get("lines", []))): m.append("short[%d] hook needs 2 lines <=26 chars" % i)
+        if t in ("checklist", "recap") and not (2 <= len(x.get("items", [])) <= 4 and all(len(l) <= 30 for l in x.get("items", []))): m.append("short[%d] items 2-4, <=30 chars" % i)
+        if not 0 <= x.get("step", -1) <= 3: m.append("short[%d].step must be 0-3" % i)
+        chars += len(x.get("say", ""))
+    if chars > 1100: m.append("short narration %d chars (>1100: too long for ~60 s)" % chars)
+    if chars < LIMITS["short_chars"]: m.append("short narration %d chars (<%d)" % (chars, LIMITS["short_chars"]))
+    L = b["long"]; chs = L.get("chapters", [])
+    if not 4 <= len(chs) <= 7: m.append("long: %d chapters (want 4-7)" % len(chs))
+    if chs and not chs[0].get("intro"): m.append("long: first chapter must have intro:true")
+    nw = 0
+    for ci, ch in enumerate(chs):
+        for si, x in enumerate(ch.get("scenes", [])):
+            t = x.get("v")
+            if t not in LONG_T: m.append("long[%d][%d]: unknown template %r" % (ci, si, t)); continue
+            for f in LONG_T[t]:
+                if f not in x or x[f] in ("", None, []): m.append("long[%d][%d] %s: missing %s" % (ci, si, t, f))
+            if t == "flow" and not 2 <= len(x.get("nodes", [])) <= 5: m.append("long[%d][%d] flow nodes 2-5" % (ci, si))
+            if t == "points" and len(x.get("items", [])) > 5: m.append("long[%d][%d] points <=5 items" % (ci, si))
+            if len(x.get("say", "")) > 450: m.append("long[%d][%d] say > 450 chars" % (ci, si))
+            nw += len(re.findall(r"\w+", x.get("say", ""), re.U))
+    if not LIMITS["long_words"] <= nw <= 1200: m.append("long narration %d words (want %d-1200 => ~4-8 min)" % (nw, LIMITS["long_words"]))
+    if "thumb" not in L or not all(k in L["thumb"] for k in ("line1", "line2", "badge", "tag")): m.append("long.thumb needs line1,line2,badge,tag")
+    return _res(not m, m)
+
+
+# ---------------------------------------------------------------- similarity
+def _ngrams(ws, n):
+    return [" ".join(ws[i:i + n]) for i in range(len(ws) - n + 1)]
+
+
+def check_similarity(texts, source_texts, n=6, max_run=9, max_overlap=0.04):
+    """texts: our drafted prose; source_texts: source titles/summaries/full text. Fails on a verbatim run >= max_run words."""
+    src = set()
+    for s in source_texts:
+        src.update(_ngrams(C.words(s), n))
+    worst, msgs, hit, tot = 0, [], 0, 0
+    for t in texts:
+        ws = C.words(t)
+        g = _ngrams(ws, n)
+        tot += len(g)
+        run = best = 0
+        for x in g:
+            if x in src:
+                hit += 1; run += 1; best = max(best, run + n - 1)
+            else:
+                run = 0
+        if best > worst: worst = best
+        if best >= max_run: msgs.append("verbatim run of %d words copied from a source: %r..." % (best, " ".join(ws[:8])))
+    ov = hit / tot if tot else 0
+    if ov > max_overlap: msgs.append("%.1f%% of %d-grams match sources (max %.0f%%)" % (ov * 100, n, max_overlap * 100))
+    return _res(not msgs, msgs or ["max verbatim run %d words, overlap %.1f%%" % (worst, ov * 100)])
+
+
+# ---------------------------------------------------------------- facts
+NUM = re.compile(r"\d[\d.,]*\d|\d")
+
+
+def _nums(t):
+    out = set()
+    for m in NUM.findall(t):
+        d = re.sub(r"[.,]", "", m)
+        if len(d) >= 3 or ("." in m or "," in m): out.add(d.lstrip("0") or "0")
+        elif int(d) > 12: out.add(d)
+    return out
+
+
+def check_facts(b, story_urls, grounding_texts):
+    m = []
+    claims = b.get("claims", [])
+    if len(claims) < 3: m.append("need >= 3 claims, got %d" % len(claims))
+    ids = set()
+    allowed = {C.norm_url(u) for u in story_urls}
+    for c in claims:
+        if not c.get("id") or not c.get("text"): m.append("claim without id/text"); continue
+        ids.add(c["id"])
+        if C.norm_url(c.get("source_url", "")) not in allowed: m.append("claim %s: source_url not among story sources" % c["id"])
+    body = b["article"]["body_md"]
+    cited = set(re.findall(r"\[(c\d+)\]", body))
+    if cited - ids: m.append("article cites unknown claim ids %s" % sorted(cited - ids))
+    if len(cited & ids) < min(3, len(ids)): m.append("article must cite at least 3 distinct claims as [c1]")
+    urls = re.findall(r"https?://[^\s)>\]]+", body)
+    if not any(C.norm_url(u) in allowed for u in urls): m.append("article Sources section has no story source URL")
+    bad = [u for u in urls if C.norm_url(u) not in allowed]
+    if bad: m.append("article links to URLs that are not story sources: %s" % bad[:3])
+    corpus = " ".join(g for g in grounding_texts) + " " + " ".join(c.get("text", "") for c in claims)
+    have = _nums(corpus)
+    ung = sorted(n for n in _nums(re.sub(r"https?://\S+", "", all_text(b))) if n not in have)
+    if ung: m.append("numbers not found in claims/sources (possible invention): %s" % ung[:8])
+    return _res(not m, m)
+
+
+# ---------------------------------------------------------------- banned
+def check_banned(b, lang):
+    t = C.fold(all_text(b))
+    m = ["banned phrase: %r" % w for w in BANNED[lang] + BANNED["en"] if C.fold(w) in t]
+    m += ["clickbait phrase: %r" % w for w in G["clickbait"][lang] + G["clickbait"]["en"] if C.fold(w) in t and w != "!!!"]
+    if "!!!" in all_text(b): m.append("'!!!' not allowed")
+    if SLUR_HINT.search(all_text(b)): m.append("offensive term")
+    if re.search(r"(?i)\b(official partner|sponsored by|in partnership with)\b", all_text(b)): m.append("implies partnership/sponsorship")
+    return _res(not m, m)
+
+
+# ---------------------------------------------------------------- language
+def _ratio(ws, lang):
+    st = {C.fold(x) for x in G["stopwords"][lang]}
+    return sum(1 for w in ws if w in st) / max(1, len(ws))
+
+
+def check_language(b, lang):
+    m = []
+    prose = b["article"]["body_md"] + " " + " ".join(narration(b))
+    ws = C.words(re.sub(r"https?://\S+", "", prose))
+    scores = {l: _ratio(ws, l) for l in C.LANGS}
+    best = max(scores, key=scores.get)
+    if scores[lang] < 0.05 or (best != lang and scores[best] > scores[lang] * 1.5): m.append("text does not look like %s (stopword ratios %s)" % (lang, {k: round(v, 3) for k, v in scores.items()}))
+    if lang == "vi":
+        dia = sum(1 for ch in prose if ord(ch) > 127 and ch.isalpha()) / max(1, sum(ch.isalpha() for ch in prose))
+        if dia < 0.12: m.append("Vietnamese text lacks diacritics (%.2f)" % dia)
+    for pat in (r"\{\{", r"\bTODO\b", r"\blorem ipsum\b", r"\[(source|fonte|nguồn|quelle)\]", r"\[fixture\]", r"as an ai language model"):
+        if re.search(pat, all_text(b), re.I): m.append("placeholder/leftover matches %s" % pat)
+    if re.search(r"(.)\1{5,}", all_text(b)): m.append("repeated characters")
+    for s in narration(b):
+        if s and not re.search(r"[.!?…。]$", s.strip()): m.append("narration line without final punctuation: %r" % s[-30:]); break
+    return _res(not m, m)
+
+
+# ---------------------------------------------------------------- compliance
+def check_compliance(b, lang, story_urls, vocab_extra=()):
+    m = []
+    meta = b["meta"]
+    if G["disclosure"][lang] not in meta.get("yt_description", ""): m.append("yt_description must contain the AI disclosure for %s" % lang)
+    if meta.get("containsSyntheticMedia") is not True: m.append("meta.containsSyntheticMedia must be true")
+    if G["article_note"][lang] not in b["article"]["body_md"]: m.append("article must end with the AI-assistance note")
+    if not any(u in meta.get("yt_description", "") for u in story_urls): m.append("yt_description must list at least one source URL")
+    if meta.get("human_review_required") is not True: m.append("meta.human_review_required must be true")
+    if b.get("fixture"): m.append("fixture/test draft: never publishable")
+    if meta.get("yt_tags") and len(",".join(meta["yt_tags"])) > 480: m.append("yt_tags exceed 480 chars")
+    pm = K.validate_meta(meta, lang, set(C.words(all_text(b))) | set(vocab_extra) | {C.fold(x) for g in G["generic_tags"][lang] for x in g.split()})
+    m += pm
+    return _res(not m, m)
+
+
+def run_gates(b, story, items, lang, fulltexts=None):
+    urls = sorted({i["url"] for i in items} | {story["url"]})
+    ground = [story["title"]] + [i["title"] + " " + i.get("summary", "") for i in items] + list(fulltexts or [])
+    prose = [b["article"]["title"], b["article"]["body_md"]] + narration(b)
+    src_texts = ground
+    checks = {}
+    s = check_schema(b, lang); checks["schema"] = s
+    if s["ok"] or "article" in b:
+        try:
+            checks["similarity"] = check_similarity([re.sub(r"https?://\S+", "", p) for p in prose], src_texts)
+            checks["fact_check"] = check_facts(b, urls, ground)
+            checks["banned"] = check_banned(b, lang)
+            checks["language"] = check_language(b, lang)
+            checks["compliance"] = check_compliance(b, lang, urls, K.story_vocab(story, items, lang))
+        except (KeyError, TypeError) as e:
+            checks["schema"] = _res(False, ["structure error: %r" % e])
+    ok = all(c["ok"] or c["level"] == "warn" for c in checks.values())
+    return {"ok": ok, "checks": checks}
+
+
+def selftest():
+    import draft
+    LIMITS.update(article_words=60, short_chars=100, long_words=60)   # canned fixtures are tiny
+    story, items = draft.FIXTURE_STORY, draft.FIXTURE_ITEMS
+    fs = draft.FixtureProvider().factsheet(story, items)
+    for lang in C.LANGS:
+        b = draft.fixture_bundle(story, items, fs, lang)
+        r = run_gates(b, story, items, lang)
+        # fixture bundles must fail ONLY on the 'fixture' compliance rule (everything else structurally valid)
+        msgs = [x for c in r["checks"].values() for x in c["msgs"] if not c["ok"]]
+        assert msgs == ["fixture/test draft: never publishable"], (lang, msgs)
+    b = draft.fixture_bundle(story, items, fs, "en"); b["fixture"] = False
+    assert run_gates(b, story, items, "en")["ok"], run_gates(b, story, items, "en")
+    # copied text
+    src = "OpenAI today announced a new language model called Gemini Nano Plus that can run entirely on your phone without internet access at all"
+    copied = {**b, "article": {**b["article"], "body_md": b["article"]["body_md"] + "\n\nOpenAI today announced a new language model called Gemini Nano Plus that can run entirely on your phone."}}
+    assert not check_similarity([copied["article"]["body_md"]], [src])["ok"]
+    assert check_similarity(["A model that runs on a phone is handy for travel."], [src])["ok"]
+    inv = json.loads(json.dumps(b)); inv["short"]["scenes"][1]["say"] += " It scored 97.4 percent on every test."
+    assert not check_facts(inv, [story["url"]] + [i["url"] for i in items], [story["title"]])["ok"], "invented number"
+    bad = json.loads(json.dumps(b)); bad["article"]["body_md"] += " This will make you rich: buy the stock now."
+    assert not check_banned(bad, "en")["ok"]
+    wrong = draft.fixture_bundle(story, items, fs, "de"); wrong["fixture"] = False
+    assert not check_language(wrong, "fr")["ok"], "German text must fail French check"
+    print("gates selftest OK")
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv: selftest()

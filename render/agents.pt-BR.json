@@ -1,0 +1,149 @@
+{
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA NA PRÁTICA",
+ "ep": "EP 4",
+ "title": "O que é um agente de IA? (Agente vs chatbot)",
+ "steps": [
+  "CHATBOT",
+  "AGENTE",
+  "O CICLO",
+  "CUIDADOS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Uma IA que só fala",
+    "ou uma que FAZ?"
+   ],
+   "say": "Uma IA que só fala, ou uma que faz?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PARE!",
+   "sub": "chatbot não é AGENTE",
+   "say": "Pare! Chatbot não é agente."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 resposta",
+   "label": "você pergunta, ele responde",
+   "sub": "Chatbot: um passo por vez",
+   "say": "O chatbot responde uma pergunta por vez."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 25,
+   "color": "cyan",
+   "label": "CHATBOT",
+   "sub": "Você conduz cada passo",
+   "say": "Você conduz cada passo."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "AGENTE",
+   "label": "planeja, usa ferramentas, confere",
+   "sub": "Você dá o objetivo, ele busca o caminho",
+   "say": "O agente recebe um objetivo e planeja os passos."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 100,
+   "color": "green",
+   "label": "VÁRIOS PASSOS",
+   "sub": "Ele age sem você guiar cada um",
+   "say": "Ele executa vários passos sozinho."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "COMO FUNCIONA?",
+   "sub": "Qual é o truque?",
+   "say": "Mas como isso funciona?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "3",
+   "label": "etapas em ciclo: pensar, agir, observar",
+   "sub": "Repete até cumprir o objetivo",
+   "say": "Pensa, age, observa. E repete até terminar."
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 70,
+   "color": "orange",
+   "label": "AUTONOMIA COM LIMITES",
+   "sub": "Agentes também erram",
+   "say": "Mas agentes também erram. Defina limites."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 DICAS",
+   "items": [
+    "Dê um objetivo claro",
+    "Limite as permissões",
+    "Revise o resultado"
+   ],
+   "sub": "Dica 1: objetivo claro",
+   "say": "Dica um: dê um objetivo claro."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 DICAS",
+   "items": [
+    "Dê um objetivo claro",
+    "Limite as permissões",
+    "Revise o resultado"
+   ],
+   "sub": "Dica 2: limite permissões",
+   "say": "Dica dois: limite as permissões."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 DICAS",
+   "items": [
+    "Dê um objetivo claro",
+    "Limite as permissões",
+    "Revise o resultado"
+   ],
+   "sub": "Dica 3: revise o resultado",
+   "say": "Dica três: sempre revise o resultado."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Chatbot responde",
+    "Agente executa passos",
+    "Ciclo: pensar, agir, observar",
+    "Você supervisiona"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: chatbot responde, agente executa, e você supervisiona."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRÓXIMO EPISÓDIO",
+   "hint": "RAG: IA lê seus documentos",
+   "sub": "Siga para não perder!",
+   "say": "No próximo: como a IA lê seus documentos. Siga o canal!"
+  }
+ ]
+}

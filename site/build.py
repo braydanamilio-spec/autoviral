@@ -1,0 +1,1220 @@
+#!/usr/bin/env python3
+"""AI Step Guide static site generator (stdlib only; Pillow optional for images).
+
+    python3 site/build.py            # builds site/public/
+    SITE_BASE_URL=https://x.web.app python3 site/build.py
+
+Content: site/content/<lang>/{articles,resources,pages}/<slug>.md with `key: value` front matter.
+Pairs across languages are matched by the `id` front-matter field.
+"""
+import hashlib, html, json, os, re, shutil, sys, unicodedata
+from datetime import datetime, timezone
+from email.utils import format_datetime
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(ROOT)
+OUT = os.path.join(ROOT, "public")
+CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
+STR = json.load(open(os.path.join(ROOT, "strings.json"), encoding="utf-8"))
+BASE = os.environ.get("SITE_BASE_URL", CFG["base_url"]).rstrip("/")
+SITE = CFG["site_name"]
+FULL = ["en", "vi"]            # fully built languages
+STUB = ["pt", "de", "fr"]      # landing-only languages
+ORDER = ["en", "vi", "pt", "de", "fr"]
+PREFIX = {"en": "", "vi": "/vi", "pt": "/pt", "de": "/de", "fr": "/fr"}
+HREFLANG = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}
+CH_ID = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}
+ACCENT = {"pt-BR": "#22d3ee", "en": "#facc15", "de": "#4ade80", "vi": "#c084fc", "fr": "#fb923c"}
+FAQ_HEADS = {"FAQ", "Câu hỏi thường gặp"}
+
+esc = html.escape
+WARN = []
+
+
+def warn(m):
+    WARN.append(m)
+
+
+# ---------------------------------------------------------------- markdown
+def slugify(s):
+    s = s.replace("đ", "d").replace("Đ", "D")
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "section"
+
+
+def inline(s):
+    codes = []
+
+    def keep(m):
+        codes.append(m.group(1))
+        return "\x00%d\x00" % (len(codes) - 1)
+
+    s = re.sub(r"`([^`]+)`", keep, s)
+    s = esc(s, quote=False)
+
+    def link(m):
+        u = m.group(2)
+        ext = ' rel="noopener" target="_blank"' if u.startswith("http") else ""
+        return '<a href="%s"%s>%s</a>' % (u, ext, m.group(1))
+
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<em>\1</em>", s)
+    s = re.sub(r"\x00(\d+)\x00", lambda m: "<code>%s</code>" % esc(codes[int(m.group(1))], quote=False), s)
+    return s
+
+
+def plain(s):
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+    return re.sub(r"[*_]", "", s)
+
+
+def md(text, raw_hooks=None):
+    """Return (html, headings[(level, text, id)])."""
+    raw_hooks = raw_hooks or {}
+    lines = text.split("\n")
+    out, heads, i = [], [], 0
+    used = set()
+    blockstart = re.compile(r"^(#{2,4}\s|```|>|\s*[-*]\s+|\s*\d+\.\s+|\||---+\s*$|\{\{)")
+    while i < len(lines):
+        ln = lines[i]
+        if not ln.strip():
+            i += 1
+            continue
+        st = ln.strip()
+        if st in raw_hooks:
+            out.append(raw_hooks[st]); i += 1; continue
+        if ln.startswith("```"):
+            buf, i = [], i + 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                buf.append(lines[i]); i += 1
+            i += 1
+            out.append("<pre><code>%s</code></pre>" % esc("\n".join(buf), quote=False))
+            continue
+        m = re.match(r"^(#{2,4})\s+(.*)$", ln)
+        if m:
+            lvl, t = len(m.group(1)), m.group(2).strip()
+            hid = slugify(plain(t)); base = hid; n = 2
+            while hid in used:
+                hid = "%s-%d" % (base, n); n += 1
+            used.add(hid)
+            heads.append((lvl, plain(t), hid))
+            out.append('<h%d id="%s">%s</h%d>' % (lvl, hid, inline(t), lvl))
+            i += 1
+            continue
+        if re.match(r"^---+\s*$", ln):
+            i += 1; continue
+        if ln.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|?\s*$", lines[i + 1]):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            head, body = rows[0], rows[2:]
+            t = "<table><thead><tr>%s</tr></thead><tbody>" % "".join("<th>%s</th>" % inline(c) for c in head)
+            for r in body:
+                t += "<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r)
+            out.append(t + "</tbody></table>")
+            continue
+        if ln.startswith(">"):
+            buf = []
+            while i < len(lines) and lines[i].startswith(">"):
+                buf.append(lines[i][1:].strip()); i += 1
+            paras = [p for p in "\n".join(buf).split("\n\n") if p.strip()]
+            out.append("<blockquote>%s</blockquote>" % "".join("<p>%s</p>" % inline(p.replace("\n", " ")) for p in paras))
+            continue
+        m = re.match(r"^\s*([-*])\s+(.*)$", ln) or None
+        m2 = re.match(r"^\s*\d+\.\s+(.*)$", ln)
+        if m or m2:
+            ordered = bool(m2)
+            pat = r"^\s*\d+\.\s+(.*)$" if ordered else r"^\s*[-*]\s+(.*)$"
+            items = []
+            while i < len(lines):
+                mm = re.match(pat, lines[i])
+                if mm:
+                    items.append(mm.group(1)); i += 1
+                elif lines[i].startswith("  ") and lines[i].strip() and items:
+                    items[-1] += " " + lines[i].strip(); i += 1
+                else:
+                    break
+            tag = "ol" if ordered else "ul"
+            li = []
+            for it in items:
+                if it.startswith("[ ] "):
+                    li.append('<li class="task"><span class="box" aria-hidden="true"></span>%s</li>' % inline(it[4:]))
+                else:
+                    li.append("<li>%s</li>" % inline(it))
+            out.append("<%s>%s</%s>" % (tag, "".join(li), tag))
+            continue
+        buf = [ln.strip()]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not blockstart.match(lines[i]):
+            buf.append(lines[i].strip()); i += 1
+        out.append("<p>%s</p>" % inline(" ".join(buf)))
+    return "\n".join(out), heads
+
+
+def front(path):
+    raw = open(path, encoding="utf-8").read()
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+    if not m:
+        raise SystemExit("missing front matter: " + path)
+    meta = {}
+    for ln in m.group(1).split("\n"):
+        if ":" in ln:
+            k, v = ln.split(":", 1)
+            meta[k.strip()] = v.strip()
+    return meta, m.group(2).strip()
+
+
+# ---------------------------------------------------------------- data
+channels_raw = json.load(open(os.path.join(REPO, "config", "channels.json"), encoding="utf-8"))["channels"]
+copy_raw = json.load(open(os.path.join(REPO, "brand", "channels.copy.json"), encoding="utf-8"))
+CHANNELS = {}
+for c in channels_raw:  # only non-sensitive fields are used (no owner emails)
+    if c["id"] in ACCENT:
+        CHANNELS[c["id"]] = {
+            "id": c["id"], "name": c["name"], "handle": c.get("ytHandle", ""),
+            "bio": copy_raw.get(c["id"], {}).get("bio", ""),
+            "fb": CFG.get("facebook_pages", {}).get(c["id"], ""),
+        }
+CH_LIST = [CHANNELS[CH_ID[l]] for l in ORDER]
+
+
+def yt_url(ch):
+    return "https://www.youtube.com/" + ch["handle"] if ch["handle"] else ""
+
+
+def words(t):
+    return len(re.findall(r"\w+", t, re.U))
+
+
+DATA = {l: {"article": {}, "resource": {}, "page": {}} for l in FULL}
+for l in FULL:
+    for kind, folder in (("article", "articles"), ("resource", "resources"), ("page", "pages")):
+        d = os.path.join(ROOT, "content", l, folder)
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".md"):
+                continue
+            meta, body = front(os.path.join(d, fn))
+            slug = fn[:-3]
+            it = dict(meta, slug=slug, body=body, lang=l, kind=kind, words=words(body))
+            if kind == "article":
+                it["url"] = "%s/guides/%s/" % (PREFIX[l], slug)
+            elif kind == "resource":
+                it["url"] = "%s/resources/%s/" % (PREFIX[l], slug)
+                it["mdurl"] = "%s/resources/%s.md" % (PREFIX[l], slug)
+            else:
+                it["url"] = "%s/%s/" % (PREFIX[l], slug)
+            DATA[l][kind][meta["id"]] = it
+            if kind == "article" and it["words"] < 900:
+                warn("short article (%d words): %s/%s" % (it["words"], l, slug))
+            for f in ("title", "description"):
+                if f not in meta:
+                    warn("%s missing %s" % (fn, f))
+            if len(meta.get("description", "")) > 165:
+                warn("description >165 chars: %s/%s" % (l, slug))
+
+
+def other(kind, id_, lang):
+    return DATA[lang][kind].get(id_)
+
+
+def page_url(lang, id_):
+    p = DATA[lang]["page"].get(id_)
+    return p["url"] if p else PREFIX[lang] + "/"
+
+
+def home_url(l):
+    return PREFIX[l] + "/"
+
+
+# ---------------------------------------------------------------- layout
+TAX = json.load(open(os.path.join(ROOT, "taxonomy.json"), encoding="utf-8"))
+CATS = TAX["categories"]
+TA = TAX["articles"]
+CAT_COLOR = {"basics": "#22d3ee", "prompting": "#c084fc", "agents-tools": "#fb923c", "workflows": "#60a5fa"}
+css_src = open(os.path.join(ROOT, "static", "style.css"), encoding="utf-8").read()
+CSS_MIN = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/", "", css_src, flags=re.S)).replace(";}", "}").strip()
+SITEMAP = []   # (url, lastmod, alt dict)
+ALL_FILES = set()
+FONT_PATH = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
+
+
+def write(rel, content):
+    path = os.path.join(OUT, rel.lstrip("/"))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+    ALL_FILES.add("/" + rel.lstrip("/"))
+
+
+def jsonld(objs):
+    return "".join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False).replace("</", "<\\/") for o in objs)
+
+
+def org_ld():
+    return {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "url": BASE + "/",
+            "logo": {"@type": "ImageObject", "url": BASE + "/img/icon-512.png"},
+            "sameAs": [yt_url(c) for c in CH_LIST if c["handle"]] + [c["fb"] for c in CH_LIST if c["fb"]]}
+
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
+
+
+def crumbs_html(items):
+    li = []
+    for i, (n, u) in enumerate(items):
+        if i == len(items) - 1:
+            li.append('<li aria-current="page">%s</li>' % esc(n))
+        else:
+            li.append('<li><a href="%s">%s</a></li>' % (u, esc(n)))
+    return '<nav class="breadcrumb" aria-label="Breadcrumb"><ol>%s</ol></nav>' % "".join(li)
+
+
+FLAG = {"en": "\U0001F1FA\U0001F1F8", "vi": "\U0001F1FB\U0001F1F3", "pt": "\U0001F1E7\U0001F1F7", "de": "\U0001F1E9\U0001F1EA", "fr": "\U0001F1EB\U0001F1F7"}
+
+
+def lang_items(cur, alt, flags=True):
+    li = []
+    for l in ORDER:
+        u = alt.get(l) or home_url(l)
+        cur_attr = ' aria-current="true"' if l == cur else ""
+        li.append('<li><a href="%s" hreflang="%s" lang="%s" data-lang="%s"%s>%s%s</a></li>' % (
+            u, HREFLANG[l], HREFLANG[l], l, cur_attr, (FLAG[l] + " ") if flags else "", STR[l]["label"]))
+    return "".join(li)
+
+
+def lang_switch(cur, alt):
+    """Dropdown (native <details>, works without JS); every entry is a plain link to the matching page."""
+    return ('<details class="langsel"><summary aria-label="%s">\U0001F310 %s</summary><ul>%s</ul></details>'
+            % (esc(S(cur, "lang_switch")), STR[cur]["label"], lang_items(cur, alt)))
+
+
+LANG_JS = ("(function(){var A=%s,cur=document.documentElement.lang.split('-')[0];"
+           "function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}"
+           "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)ls('lang',a.getAttribute('data-lang'))});"
+           "if(cur!=='en')return;var ua=navigator.userAgent||'';"
+           "if(navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless|google|yahoo|duckduck|baidu|yandex/i.test(ua))return;"
+           "var L=navigator.languages&&navigator.languages.length?navigator.languages:(navigator.language?[navigator.language]:[]);"
+           "if(!L.length||ls('lang'))return;"
+           "try{if(document.referrer&&new URL(document.referrer).host===location.host)return}catch(e){}"
+           "var S={en:1,vi:1,pt:1,de:1,fr:1},t=null;"
+           "for(var i=0;i<L.length;i++){var p=String(L[i]).toLowerCase().split('-')[0];if(S[p]){t=p;break}}"
+           "if(!t){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||'',Z={'Asia/Ho_Chi_Minh':'vi','Asia/Saigon':'vi','America/Sao_Paulo':'pt','Europe/Lisbon':'pt','Europe/Berlin':'de','Europe/Vienna':'de','Europe/Zurich':'de','Europe/Paris':'fr'};t=Z[z]||null}catch(e){}}"
+           "if(!t||t==='en')return;"
+           "if(t==='vi'&&A.vi){location.replace(A.vi);return}"
+           "var M={pt:['Quer ver a vers\\u00e3o em portugu\\u00eas?','Ver','Fechar'],de:['Diese Seite auf Deutsch ansehen?','Ansehen','Schlie\\u00dfen'],fr:['Voir la version en fran\\u00e7ais ?','Voir','Fermer'],vi:['Xem b\\u1ea3n ti\\u1ebfng Vi\\u1ec7t?','Xem','\\u0110\\u00f3ng']};"
+           "if(!M[t]||ls('langbar'))return;"
+           "document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.className='langbar';d.setAttribute('role','region');d.setAttribute('aria-label','Language');"
+           "var s=document.createElement('span');s.textContent=M[t][0]+' ';var a=document.createElement('a');a.href=A[t]||('/'+t+'/');a.setAttribute('data-lang',t);a.setAttribute('hreflang',t);a.textContent=M[t][1];"
+           "var x=document.createElement('button');x.type='button';x.textContent=M[t][2];x.onclick=function(){ls('langbar','1');d.remove()};d.appendChild(s);d.appendChild(a);d.appendChild(x);document.body.insertBefore(d,document.body.firstChild)})})();")
+
+
+def S(lang, key):
+    """UI string with English fallback (stub languages only carry a few keys)."""
+    return STR[lang].get(key) or STR["en"][key]
+
+
+def header(lang, alt, active=""):
+    s = STR[lang]
+    nav = ""
+    if lang in FULL:
+        items = [("guides", PREFIX[lang] + "/guides/", s["nav_guides"]), ("res", PREFIX[lang] + "/resources/", s["nav_resources"]),
+                 ("tools", PREFIX[lang] + "/tools/", s["nav_tools"]), ("about", page_url(lang, "about"), s["nav_about"]),
+                 ("work", page_url(lang, "partnerships"), s["nav_work"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
+        nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
+            '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
+    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><span class="dot"></span><span>AI Step <b>Guide</b></span></a>%s%s</div></header>'
+            % (home_url(lang), nav, lang_switch(lang, alt)))
+
+
+FOOT_ALT = {}
+LEGAL_IDS = ["privacy", "terms", "cookies", "affiliate", "ai", "disclaimer", "dmca", "imprint", "accessibility"]
+PH = {
+    "en": {"operator": "[Operator name: to be completed]", "country": "[Country or region: to be completed]", "governing_law": "[Governing law and courts: to be completed]",
+           "contact": "our contact form (coming soon) or the channel pages listed on the Imprint page"},
+    "vi": {"operator": "[Tên chủ sở hữu/đơn vị vận hành: sẽ bổ sung]", "country": "[Quốc gia hoặc khu vực: sẽ bổ sung]", "governing_law": "[Luật áp dụng và tòa án: sẽ bổ sung]",
+           "contact": "biểu mẫu liên hệ (sắp ra mắt) hoặc các trang kênh nêu ở trang Thông tin nhà xuất bản"}}
+
+
+def fill_placeholders(text, lang):
+    for k in ("operator", "country", "governing_law"):
+        text = text.replace("{{%s}}" % k, CFG.get(k) or PH[lang][k])
+    mail = CFG.get("contact_email", "")
+    contact = ("%s" % mail.replace("@", " [at] ").replace(".", " [dot] ")) if mail else PH[lang]["contact"]
+    return text.replace("{{contact}}", contact)
+
+
+def footer(lang):
+    s = STR[lang]
+    lg = s if lang in FULL else STR["en"]
+    L = lang if lang in FULL else "en"
+    explore = [(PREFIX[L] + "/guides/", lg["nav_guides"]), (PREFIX[L] + "/topics/", lg["nav_topics"]), (PREFIX[L] + "/resources/", lg["nav_resources"]),
+               (PREFIX[L] + "/tools/", lg["nav_tools"]), (page_url(L, "about"), lg["nav_about"]), (page_url(L, "about") + "#" + lg["how_anchor"], lg["how"]),
+               (page_url(L, "partnerships"), lg["nav_work"]), (page_url(L, "contact"), lg["contact"]), (PREFIX[L] + "/feed.xml", lg["rss"])]
+    legal = []
+    for pid in LEGAL_IDS:
+        pg = DATA[L]["page"].get(pid)
+        if pg:
+            legal.append((pg["url"], (pg.get("short") or pg["title"]) + ("" if lang in FULL else " (EN)")))
+    chs = "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (yt_url(c), esc(c["name"])) for c in CH_LIST if c["handle"])
+    ul = lambda it: "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a></li>' % (u, esc(t)) for u, t in it)
+    cols = '<div><h2>%s</h2><p>%s</p></div>' % (SITE, esc(lg["footer_about"]))
+    cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_explore"]), ul(explore))
+    cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_legal"]), ul(legal))
+    cols += "<div><h2>%s</h2><ul>%s</ul></div>" % (esc(lg["footer_channels"]), chs)
+    return ('<footer class="site"><div class="wrap"><div class="cols">%s</div><ul class="langs foot" aria-label="%s">%s</ul><p class="copy">&copy; %d %s. %s</p></div></footer>'
+            % (cols, esc(S(lang, "lang_switch")), lang_items(lang, FOOT_ALT, False), datetime.now().year, SITE, esc(lg["copyright"])))
+
+
+def meta_title(title, seo_title=None, full_title=None):
+    if full_title:
+        return full_title
+    if seo_title:
+        return seo_title
+    t = "%s | %s" % (title, SITE)
+    return t if len(t) <= 60 else title
+
+
+def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", active="", noindex=False, full_title=None, lastmod=None,
+           feed=True, img=None, scripts="", seo_title=None):
+    alt = dict(alt or {})
+    alt.setdefault(lang, url)
+    FOOT_ALT.clear(); FOOT_ALT.update(alt)
+    s = STR[lang]
+    ft = meta_title(title, seo_title, full_title)
+    canon = BASE + url
+    imgu = BASE + (img or "/img/og.png")
+    hl = ""
+    if len(alt) > 1:
+        for l in ORDER:
+            if l in alt:
+                hl += '<link rel="alternate" hreflang="%s" href="%s%s">' % (HREFLANG[l], BASE, alt[l])
+        hl += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, alt.get("en", alt[lang]))
+    og = "".join('<meta property="%s" content="%s">' % (k, esc(v)) for k, v in [
+        ("og:title", ft), ("og:description", desc), ("og:url", canon), ("og:type", og_type), ("og:site_name", SITE),
+        ("og:locale", s["locale"]), ("og:image", imgu), ("og:image:width", "1200"), ("og:image:height", "630")])
+    tw = "".join('<meta name="twitter:%s" content="%s">' % (k, esc(v)) for k, v in [
+        ("card", "summary_large_image"), ("title", ft), ("description", desc), ("image", imgu)])
+    feedl = ('<link rel="alternate" type="application/rss+xml" title="%s" href="%s%s/feed.xml">' % (esc(SITE), BASE, PREFIX[lang])) if feed and lang in FULL else ""
+    robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
+    doc = ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+           '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s%s%s%s'
+           '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+           '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><style>%s</style>%s%s%s</head>'
+           '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s</body></html>'
+           % (s["html_lang"], esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % json.dumps({k: v for k, v in alt.items()}))) if not noindex else '',
+              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), scripts))
+    write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
+    if not noindex:
+        SITEMAP.append((url, lastmod or datetime.now(timezone.utc).strftime("%Y-%m-%d"), alt))
+
+
+# ---------------------------------------------------------------- figures (self-drawn SVG, no external assets)
+SVGF = "system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
+
+
+def wrap(text, n, maxlines=None):
+    out, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > n:
+            out.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        out.append(cur)
+    if maxlines and len(out) > maxlines:
+        out = out[:maxlines]
+        out[-1] = out[-1].rstrip(".,;:") + "…"
+    return out
+
+
+def tsp(lines, x, y, size, lh, fill, anchor="start", weight="400"):
+    return "".join('<text x="%d" y="%d" font-size="%d" fill="%s" text-anchor="%s" font-weight="%s" font-family="%s">%s</text>' % (
+        x, y + i * lh, size, fill, anchor, weight, SVGF, esc(t, quote=False)) for i, t in enumerate(lines))
+
+
+def svg_wrap(w, h, inner, label):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="%s">'
+            '<rect width="%d" height="%d" rx="16" fill="#0e162a"/><rect x="1" y="1" width="%d" height="%d" rx="15" fill="none" stroke="#1c2a4a" stroke-width="2"/>%s</svg>'
+            % (w, h, w, h, esc(label), w, h, w - 2, h - 2, inner)), (w, h)
+
+
+def svg_flow(steps, color, label):
+    W, per = 760, 4 if len(steps) > 5 else 5
+    rows = [steps[i:i + per] for i in range(0, len(steps), per)]
+    gap, pad = 34, 24
+    bh, parts = 84, []
+    H = pad * 2 + len(rows) * bh + (len(rows) - 1) * 44
+    for r, row in enumerate(rows):
+        n = len(row)
+        bw = (W - pad * 2 - gap * (per - 1)) / per
+        y = pad + r * (bh + 44)
+        for i, t in enumerate(row):
+            x = pad + i * (bw + gap)
+            num = r * per + i + 1
+            parts.append('<rect x="%.0f" y="%d" width="%.0f" height="%d" rx="12" fill="#101a33" stroke="%s" stroke-width="2"/>' % (x, y, bw, bh, color))
+            parts.append('<circle cx="%.0f" cy="%d" r="11" fill="%s"/>' % (x + 16, y + 16, color))
+            parts.append(tsp([str(num)], int(x + 16), y + 21, 12, 14, "#04121a", "middle", "700"))
+            lines = wrap(t, max(8, int(bw / 9.2)), 3)
+            parts.append(tsp(lines, int(x + bw / 2), y + 40 - (len(lines) - 1) * 7, 14, 17, "#e8edf8", "middle"))
+            if i < n - 1:
+                ax = x + bw + 6
+                parts.append('<path d="M%.0f %d h%d m-6 -5 l6 5 l-6 5" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' % (ax, y + bh // 2, gap - 14, color))
+    return svg_wrap(W, H, "".join(parts), label)
+
+
+def svg_glance(items, color, label):
+    W, pad, gap = 760, 24, 16
+    n = len(items)
+    bw = (W - pad * 2 - gap * (n - 1)) / n
+    H = 150
+    parts = []
+    for i, (k, v) in enumerate(items):
+        x = pad + i * (bw + gap)
+        parts.append('<rect x="%.0f" y="%d" width="%.0f" height="%d" rx="12" fill="#101a33" stroke="#1c2a4a" stroke-width="2"/>' % (x, pad, bw, H - pad * 2 + 24))
+        parts.append('<rect x="%.0f" y="%d" width="%.0f" height="5" rx="2" fill="%s"/>' % (x + 14, pad + 14, 36, color))
+        parts.append(tsp(wrap(k.upper(), int(bw / 8.5), 2), int(x + 14), pad + 42, 12, 15, color, "start", "700"))
+        parts.append(tsp(wrap(v, int(bw / 8), 3), int(x + 14), pad + 78, 14, 18, "#e8edf8"))
+    return svg_wrap(W, H + 24, "".join(parts), label)
+
+
+def svg_take(title, bullets, color, label):
+    W, pad = 760, 26
+    rows = [wrap(b, 78, 2) for b in bullets[:5]]
+    H = pad * 2 + 34 + sum(len(r) * 20 + 10 for r in rows)
+    parts = [tsp([title], pad, pad + 20, 18, 22, color, "start", "700")]
+    y = pad + 56
+    for r in rows:
+        parts.append('<path d="M%d %d l5 5 l9 -11" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' % (pad, y - 6, color))
+        parts.append(tsp(r, pad + 26, y, 15, 20, "#e8edf8"))
+        y += len(r) * 20 + 10
+    return svg_wrap(W, H, "".join(parts), label)
+
+
+def fig_html(lang, slug, n, svg, size, alt, cap):
+    write("img/fig/%s-%s-%d.svg" % (lang, slug, n), svg)
+    return ('<figure class="fig"><img src="/img/fig/%s-%s-%d.svg" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>'
+            % (lang, slug, n, size[0], size[1], esc(alt), esc(cap)))
+
+
+# ---------------------------------------------------------------- contextual internal links
+def inject_links(text, lang, self_id, cap=9):
+    existing = set(re.findall(r"\]\((/[^)\s#]+)\)", text))
+    lines = text.split("\n")
+    fence = False
+    have = len(existing)
+    for tid, tdata in TA.items():
+        if have >= cap:
+            break
+        if tid == self_id or tid not in DATA[lang]["article"]:
+            continue
+        url = DATA[lang]["article"][tid]["url"]
+        if url in existing:
+            continue
+        done = False
+        for anchor in tdata["anchors"][lang]:
+            pat = re.compile(r"(?<![\w/-])(%s)(?![\w-])" % re.escape(anchor), re.I)
+            fence = False
+            for i, ln in enumerate(lines):
+                if ln.startswith("```"):
+                    fence = not fence
+                    continue
+                if fence or not ln.strip() or re.match(r"^(#|\||>|\{\{|---)", ln.strip()):
+                    continue
+                parts = re.split(r"(`[^`]*`|\[[^\]]*\]\([^)]*\)|\*\*[^*]*\*\*)", ln)
+                for j, p in enumerate(parts):
+                    if j % 2 == 0 and pat.search(p):
+                        parts[j] = pat.sub(lambda m: "[%s](%s)" % (m.group(1), url), p, count=1)
+                        lines[i] = "".join(parts)
+                        done = True
+                        break
+                if done:
+                    break
+            if done:
+                break
+        if done:
+            existing.add(url)
+            have += 1
+    return "\n".join(lines)
+
+
+
+ICONS = {
+    "tokens": '<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="8" y="13" width="8" height="7" rx="1.5"/>',
+    "context": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/>',
+    "caching": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    "settings": '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    "prompts": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    "system-prompts": '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    "hallucination": '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M12 9v3.5M12 15.5v.01"/>',
+    "choose-approach": '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/>',
+    "rag": '<path d="M6 3h8l4 4v6"/><path d="M6 3v18h6"/><circle cx="16" cy="17" r="3"/><path d="M18.2 19.2L21 22"/>',
+    "agents": '<path d="M20 12a8 8 0 0 1-13.6 5.7M4 12a8 8 0 0 1 13.6-5.7"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+    "mcp": '<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v3"/>',
+    "claude-code": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/>',
+    "free-workflow": '<rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h6M6 9v3h12V9M12 12v3"/>',
+    "automation": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    "compare": '<path d="M12 4v16M5 20h14M5 8h14"/><path d="M5 8l-3 7a3 3 0 0 0 6 0zM19 8l-3 7a3 3 0 0 0 6 0z"/>',
+    "safety": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+}
+
+
+def icon_svg(aid, size=46):
+    return ('<svg viewBox="0 0 24 24" width="%d" height="%d" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>'
+            % (size, size, ICONS.get(aid, ICONS["tokens"])))
+
+
+LEVEL = {"tokens": "b", "context": "b", "caching": "i", "settings": "i", "prompts": "b", "system-prompts": "i", "hallucination": "b", "choose-approach": "i",
+         "rag": "i", "agents": "i", "mcp": "i", "claude-code": "b", "free-workflow": "b", "automation": "b", "compare": "b", "safety": "b"}
+
+
+def card_article(a, lang, h="h3", feat=False, row=False):
+    s = STR[lang]
+    tx = TA[a["id"]]
+    c = CAT_COLOR[tx["category"]]
+    mins = max(1, round(a["words"] / 200))
+    lvl = s["level_" + LEVEL.get(a["id"], "b")]
+    art = ('<img src="/img/fig/%s-%s-1.svg" width="760" height="%d" alt="" loading="lazy" decoding="async">' % (lang, a["slug"], 132)) if feat else icon_svg(a["id"], 46)
+    tag = ('<span class="tag feat">%s</span> ' % esc(s["featured"]) if feat else "") + '<span class="tag" style="--c:%s">%s</span>' % (c, esc(CATS[tx["category"]][lang]))
+    return ('<article class="gcard%s%s" data-cat="%s" style="--c:%s"><div class="gc-art">%s</div><div class="gc-b"><div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>'
+            '<p class="gc-m"><span>%d %s</span><span>%s</span><span>%s</span></p></div></article>'
+            % (" feat" if feat else "", " row" if row else "", tx["category"], c, art, tag, h, a["url"], esc(a["title"]), h, esc(a["description"]), mins, esc(s["read_min"]), esc(lvl), a["date"]))
+
+
+def sorted_articles(lang):
+    return sorted(DATA[lang]["article"].values(), key=lambda a: (a.get("date", ""), -int(a.get("order", 99))), reverse=True)
+
+
+def channel_cards(lang):
+    s = STR[lang]
+    out = []
+    for l in ORDER:
+        c = CHANNELS[CH_ID[l]]
+        links = ""
+        if c["handle"]:
+            links += '<a href="%s" rel="noopener" target="_blank">%s</a>' % (yt_url(c), s.get("yt", "YouTube"))
+        if c["fb"]:
+            links += '<a href="%s" rel="noopener" target="_blank">%s</a>' % (c["fb"], s.get("fb", "Facebook"))
+        out.append('<div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy">'
+                   '<div class="lang">%s · %s</div><h3>%s</h3><p>%s</p><div class="links">%s</div></div>'
+                   % (ACCENT[c["id"]], c["id"], l.upper(), esc(STR[l]["label"]), esc(c["name"]), esc(c["bio"]), links))
+    return '<div class="grid">%s</div>' % "".join(out)
+
+
+def channel_list_html():
+    li = []
+    for l in ORDER:
+        c = CHANNELS[CH_ID[l]]
+        parts = []
+        if c["handle"]:
+            parts.append('<a href="%s" rel="noopener" target="_blank">YouTube %s</a>' % (yt_url(c), esc(c["handle"])))
+        if c["fb"]:
+            parts.append('<a href="%s" rel="noopener" target="_blank">Facebook</a>' % c["fb"])
+        li.append("<li><strong>%s</strong> (%s): %s</li>" % (esc(c["name"]), STR[l]["label"], " · ".join(parts)))
+    return "<ul>%s</ul>" % "".join(li)
+
+
+# ---------------------------------------------------------------- pages
+def alt_for(kind, id_):
+    return {l: DATA[l][kind][id_]["url"] for l in FULL if id_ in DATA[l][kind]}
+
+
+def alt_prefix(path):
+    return {l: PREFIX[l] + path for l in FULL}
+
+
+TAGS = {}  # en tag -> {"vi": tag, "ids": [...]}
+for _id, _t in TA.items():
+    for _i, _en in enumerate(_t["tags"]["en"]):
+        e = TAGS.setdefault(_en, {"vi": _t["tags"]["vi"][_i], "ids": []})
+        e["ids"].append(_id)
+
+
+def tag_url(lang, en_tag):
+    return "%s/tags/%s/" % (PREFIX[lang], slugify(en_tag if lang == "en" else TAGS[en_tag]["vi"]))
+
+
+def tag_label(lang, en_tag):
+    return en_tag if lang == "en" else TAGS[en_tag]["vi"]
+
+
+def paper_html(r, n=4):
+    lines = [re.sub(r"^\s*[-*]\s+(\[ \]\s+)?", "", x) for x in r["body"].split("\n") if re.match(r"^\s*[-*]\s+\[ \]", x)][:n]
+    if len(lines) < n:
+        lines += [re.sub(r"^\s*[-*]\s+", "", x) for x in r["body"].split("\n") if re.match(r"^\s*[-*]\s+(?!\[)", x)][: n - len(lines)]
+    title = re.sub(r"\s*\((printable|in được)\)\s*$", "", r["title"])
+    return '<div class="paper" aria-hidden="true"><b>%s</b>%s</div>' % (esc(title), "".join("<i>%s</i>" % esc(plain(x)[:60]) for x in lines))
+
+
+def res_card(r, lang, feat=False, h="h3"):
+    s = STR[lang]
+    art = DATA[lang]["article"].get(r["id"])
+    cat = TA[r["id"]]["category"] if r["id"] in TA else "basics"
+    title = re.sub(r"\s*\((printable|in được)\)\s*$", "", r["title"])
+    tags = ('<span class="tag feat">%s</span> ' % esc(s["featured"]) if feat else "") + '<span class="tag free">%s</span> <span class="tag" style="--c:%s">%s</span>' % (esc(s["free_tag"]), CAT_COLOR[cat], esc(CATS[cat][lang]))
+    foot = '<div class="rc-f"><a class="btn free sm" href="%s" download>%s</a><a class="btn sm" href="%s" style="position:relative;z-index:2">%s</a><span class="file">MD</span></div>' % (r["mdurl"], esc(s["res_dl_short"]), r["url"], esc(s["res_open_short"]))
+    inner = '<div class="rbody"><div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>%s</div>' % (tags, h, r["url"], esc(title), h, esc(r["description"]), foot)
+    if feat:
+        return '<article class="rcard feat" data-cat="%s">%s%s</article>' % (cat, paper_html(r, 6), inner)
+    return '<article class="rcard" data-cat="%s">%s<div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>%s</article>' % (
+        cat, paper_html(r), tags, h, r["url"], esc(title), h, esc(r["description"]), foot)
+
+
+def hero_chips(lang):
+    s = STR[lang]
+    out = []
+    for l in ORDER:
+        c = CHANNELS[CH_ID[l]]
+        st = 'style="--c:%s"' % ACCENT[c["id"]]
+        if c["handle"]:
+            out.append('<a class="chip" %s href="%s" rel="noopener" target="_blank" aria-label="%s, YouTube"><b>%s</b> YouTube</a>' % (st, yt_url(c), esc(c["name"]), l.upper()))
+        if c["fb"]:
+            out.append('<a class="chip" %s href="%s" rel="noopener" target="_blank" aria-label="%s, Facebook"><b>%s</b> Facebook</a>' % (st, c["fb"], esc(c["name"]), l.upper()))
+    return '<div class="chips" role="group" aria-label="%s">%s</div>' % (esc(s["chips_label"]), "".join(out))
+
+
+def tabs_html(lang, current="all", base="/guides/"):
+    s = STR[lang]
+    items = '<a href="%s%s" data-f="all"%s>%s</a>' % (PREFIX[lang], base, ' class="on"' if current == "all" else "", esc(s["tab_all"]))
+    for c in CATS:
+        items += '<a href="%s/topics/%s/" data-f="%s">%s</a>' % (PREFIX[lang], c, c, esc(CATS[c][lang]))
+    return '<nav class="tabs" aria-label="%s">%s</nav>' % (esc(s["topics_h1"]), items)
+
+
+TABS_JS = ("(function(){var t=document.querySelectorAll('.tabs a[data-f]'),c=document.querySelectorAll('#fg [data-cat]');"
+           "t.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var f=a.getAttribute('data-f');"
+           "t.forEach(function(x){x.classList.toggle('on',x===a)});c.forEach(function(el){el.hidden=!(f==='all'||el.getAttribute('data-cat')===f)})})})})();")
+
+
+def start_here(lang):
+    s = STR[lang]
+    ids = [i for i in ("tokens", "context", "prompts") if i in DATA[lang]["article"]]
+    main = DATA[lang]["article"][ids[0]]
+    side = "".join(card_article(DATA[lang]["article"][i], lang, row=True) for i in ids[1:])
+    return ('<section class="block"><div class="shead"><h2>%s</h2></div><p class="sub">%s</p><div class="featrow">%s<div class="side">%s</div></div></section>'
+            % (esc(s["start_title"]), esc(s["start_sub"]), card_article(main, lang, feat=True), side))
+
+
+def hero_mock(lang):
+    s = STR[lang]
+    res = DATA[lang]["resource"]["tokens"]
+    return ('<div class="mock" aria-hidden="true"><div class="win"><div class="bar"><i></i><i></i><i></i><span>%s</span></div><div class="body">'
+            '<span class="tk">Learn</span> <span class="tk p">how</span> <span class="tk y">AI</span> <span class="tk g">reads</span> <span class="tk">your</span> <span class="tk p">words</span><span class="tk y">,</span> '
+            '<span class="tk g">one</span> <span class="tk">token</span> <span class="tk p">at</span> <span class="tk y">a</span> <span class="tk g">time</span><span class="tk">.</span>'
+            '<div class="res"><span>%s</span><b>1 ≈ 4</b></div></div></div>%s</div>' % (esc(s["mock_bar"]), esc(s["mock_rule"]), paper_html(res, 4)))
+
+
+def role_nav(lang):
+    s = STR[lang]
+    li = "".join('<li><a href="%s">%s</a></li>' % (DATA[lang]["article"][i]["url"], esc(t)) for t, i in s["role_items"] if i in DATA[lang]["article"])
+    return '<section class="block"><h2>%s</h2><p class="sub">%s</p><ul class="roles">%s</ul></section>' % (esc(s["role_title"]), esc(s["role_sub"]), li)
+
+
+
+
+
+def build_home(lang):
+    s = STR[lang]
+    arts = sorted_articles(lang)[:9]
+    ress = [r for r in DATA[lang]["resource"].values()][:4]
+    alt = {l: home_url(l) for l in ORDER}
+    what = "".join('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(p)) for t, p in s["what_cards"])
+    body = (
+        '<section class="hero"><div><span class="kicker">%s</span><h1>%s</h1><p class="lead">%s</p><div class="btns"><a class="btn primary" href="%s/guides/">%s</a>'
+        '<a class="btn" href="#channels">%s</a></div>%s<ul class="stats"><li><b>5</b> %s</li><li><b>%d</b> %s</li><li><b>%d</b> %s</li></ul></div>%s</section>'
+        % (esc(s["hero_kicker"]), esc(s["hero_title"]), esc(s["hero_sub"]), PREFIX[lang], esc(s["cta_guides"]), esc(s["cta_youtube"]), hero_chips(lang),
+           esc(s["stat_langs"]), len(DATA[lang]["article"]), esc(s["stat_guides"]), len(DATA[lang]["resource"]), esc(s["stat_res"]), hero_mock(lang))
+        + role_nav(lang)
+        + start_here(lang)
+        + '<section class="block"><div class="shead"><h2>%s</h2><a href="%s/guides/">%s →</a></div>%s<div class="grid" id="fg">%s</div></section>' % (
+            esc(s["latest_title"]), PREFIX[lang], esc(s["all_guides"]), tabs_html(lang), "".join(card_article(a, lang) for a in arts))
+        + '<section class="block"><div class="shead"><h2>%s</h2><a href="%s/resources/">%s →</a></div><p class="sub">%s</p><div class="grid">%s</div></section>' % (
+            esc(s["res_title"]), PREFIX[lang], esc(s["all_res"]), esc(s["res_sub"]), "".join(res_card(r, lang) for r in ress))
+        + '<section class="block"><h2>%s</h2><div class="grid">%s</div></section>' % (esc(s["what_title"]), what)
+        + '<section class="block" id="channels"><h2>%s</h2><p class="sub">%s</p>%s</section>' % (esc(s["channels_title"]), esc(s["channels_sub"]), channel_cards(lang))
+        + '<section class="block band"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s">%s</a></div></section>' % (
+            esc(s["partner_title"]), esc(s["partner_text"]), page_url(lang, "partnerships"), esc(s["partner_cta"]), page_url(lang, "affiliate"), esc(s["partner_cta2"])))
+    ld = [{"@context": "https://schema.org", "@graph": [
+        org_ld(),
+        {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang], "publisher": {"@id": BASE + "/#org"},
+         "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + PREFIX[lang] + "/search/?q={search_term_string}"},
+                             "query-input": "required name=search_term_string"}}]}]
+    render(lang, home_url(lang), SITE, s["meta_home_desc"], body, alt=alt, ld=ld, full_title=s["meta_home_title"], scripts="<script>%s</script>" % TABS_JS)
+
+
+def build_stub(lang):
+    s = STR[lang]
+    c = CHANNELS[CH_ID[lang]]
+    alt = {l: home_url(l) for l in ORDER}
+    links = '<a class="btn primary" href="%s" rel="noopener" target="_blank">%s</a>' % (yt_url(c), esc(s["channel_cta"]))
+    if c["fb"]:
+        links += '<a class="btn" href="%s" rel="noopener" target="_blank">%s</a>' % (c["fb"], s["fb"])
+    links += '<a class="btn" href="/guides/">%s</a>' % esc(s["guides_en"])
+    cards = ""
+    for gid, (t, d) in zip(("tokens", "context", "caching", "agents"), s["cards"]):
+        cards += '<div class="card"><h3><a class="stretch" href="%s" hreflang="en" lang="en">%s</a></h3><p>%s</p><p class="meta">EN</p></div>' % (DATA["en"]["article"][gid]["url"], esc(t), esc(d))
+    body = ('<section class="hero"><span class="kicker">%s</span><h1>%s</h1><p>%s</p><div class="btns">%s</div></section>'
+            '<section class="block"><div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><h2>%s</h2><p>%s</p></div></section>'
+            '<section class="block"><h2>%s</h2><div class="grid">%s</div><div class="notice">%s</div></section>'
+            % (esc(s["hero_kicker"]), esc(s["hero_title"]), esc(s["hero_sub"]), links, ACCENT[c["id"]], c["id"], esc(c["name"]), esc(c["bio"]), esc(s["cards_title"]), cards, esc(s["stub_note"])))
+    ld = [{"@context": "https://schema.org", "@graph": [org_ld(), {"@type": "WebSite", "@id": BASE + "/#website-" + lang, "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang]}]}]
+    title = "%s | %s" % (c["name"], SITE)
+    render(lang, home_url(lang), title, s["hero_sub"][:150], body, alt=alt, ld=ld, full_title=title)
+
+
+def og_image(lang, slug, title, cat_label, color):
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return None
+    rel = "/img/og/%s-%s.png" % (lang, slug)
+    f = lambda n: ImageFont.truetype(FONT_PATH, n) if os.path.exists(FONT_PATH) else ImageFont.load_default()
+    im = Image.new("RGB", (1200, 630), (10, 14, 26))
+    d = ImageDraw.Draw(im)
+    for x in range(0, 1200, 44):
+        d.line([(x, 0), (x, 630)], fill=(16, 24, 44))
+    for y in range(0, 630, 44):
+        d.line([(0, y), (1200, y)], fill=(16, 24, 44))
+    rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
+    d.rounded_rectangle((50, 50, 1150, 580), 28, outline=rgb, width=4, fill=(14, 22, 42))
+    d.text((100, 95), cat_label.upper(), font=f(28), fill=rgb)
+    size = 66
+    while True:
+        font = f(size)
+        lines, cur = [], ""
+        for w in title.split():
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=font) > 1000 and cur:
+                lines.append(cur); cur = w
+            else:
+                cur = t
+        lines.append(cur)
+        if len(lines) <= 4 or size <= 40:
+            break
+        size -= 6
+    y = 160
+    for ln in lines[:5]:
+        d.text((100, y), ln, font=font, fill=(232, 237, 248))
+        y += int(size * 1.25)
+    d.text((100, 505), "AI Step Guide  ·  " + BASE.replace("https://", ""), font=f(30), fill=(138, 151, 184))
+    im = im.quantize(colors=48, method=Image.MEDIANCUT).convert("P")
+    path = os.path.join(OUT, rel.lstrip("/"))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    im.save(path, optimize=True)
+    ALL_FILES.add(rel)
+    return rel
+
+
+ART_JS = ("(function(){var d=document.querySelector('details.toc');if(d&&innerWidth<1060)d.open=false;"
+          "var L=[].slice.call(document.querySelectorAll('details.toc a')),S=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});"
+          "if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});"
+          "S.forEach(function(s){s&&o.observe(s)})})();")
+
+
+def hero_banner(lang, a, color):
+    w, h = 1066, 220
+    ic = ICONS.get(a["id"], ICONS["tokens"])
+    grid = "".join('<path d="M%d 0V%d" />' % (x, h) for x in range(0, w, 40)) + "".join('<path d="M0 %dH%d" />' % (y, w) for y in range(0, h, 40))
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"><defs><radialGradient id="g" cx="20%%" cy="30%%" r="80%%"><stop offset="0" stop-color="%s" stop-opacity=".32"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient></defs>'
+           '<rect width="%d" height="%d" fill="#0b1226"/><rect width="%d" height="%d" fill="url(#g)"/><g stroke="#ffffff" stroke-opacity=".05" stroke-width="1">%s</g>'
+           '<g transform="translate(%d %d) scale(6.2)" fill="none" stroke="%s" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".95">%s</g>'
+           '<g fill="none" stroke="%s" stroke-opacity=".35" stroke-width="2"><circle cx="%d" cy="60" r="70"/><circle cx="%d" cy="170" r="120"/><path d="M%d 40h200M%d 70h140M%d 100h180" stroke-opacity=".25"/></g></svg>'
+           % (w, h, w, h, color, color, w, h, w, h, grid, 90, 36, color, ic, color, w - 120, w - 40, w - 420, w - 420, w - 420))
+    write("img/hero/%s-%s.svg" % (lang, a["slug"]), svg)
+    return '<img class="hero-img" src="/img/hero/%s-%s.svg" width="%d" height="%d" alt="" fetchpriority="high" decoding="async">' % (lang, a["slug"], w, h)
+
+
+def build_article(lang, a):
+    s = STR[lang]
+    tx = TA[a["id"]]
+    color = CAT_COLOR[tx["category"]]
+    main = a["body"]
+    m = re.search(r"^## (%s)\s*$" % "|".join(re.escape(h) for h in FAQ_HEADS), main, re.M)
+    faqs = []
+    if m:
+        faq_text, main_md, faq_head = main[m.end():], main[:m.start()], m.group(1)
+        for qa in re.split(r"^### ", faq_text, flags=re.M)[1:]:
+            q, _, ans = qa.partition("\n")
+            faqs.append((q.strip(), ans.strip()))
+    else:
+        main_md, faq_head = main, ""
+    main_md = inject_links(main_md, lang, a["id"])
+    # figure placement
+    lines = main_md.split("\n")
+    fence, h2 = False, []
+    for i, ln in enumerate(lines):
+        if ln.startswith("```"):
+            fence = not fence
+        elif not fence and ln.startswith("## "):
+            h2.append(i)
+    take_i, bullets, take_title = None, [], ""
+    for k, i in enumerate(h2):
+        end = h2[k + 1] if k + 1 < len(h2) else len(lines)
+        b = [re.sub(r"^(?:[-*]|\d+\.)\s+", "", x) for x in lines[i + 1:end] if re.match(r"^(?:[-*]|\d+\.)\s+", x)]
+        if len(b) >= 3 and (re.search(r"takeaway|ghi nhớ|điểm chính|tóm lại|cần nhớ|chốt", lines[i], re.I) or take_i is None):
+            take_i, bullets, take_title = i, b, plain(lines[i][3:].strip())
+    figs = {}
+    steps = [x.strip() for x in tx["flow"][lang].split(">")]
+    gl = [tuple(x.split("=", 1)) for x in tx["glance"][lang].split("|")]
+    f1, sz1 = svg_flow(steps, color, "flow")
+    f2, sz2 = svg_glance(gl, color, "glance")
+    figs["{{fig1}}"] = fig_html(lang, a["slug"], 1, f1.replace('aria-label="flow"', 'aria-label="%s"' % esc(a["title"])), sz1,
+                                "%s %s: %s" % (s["fig1_alt"], a["title"], " → ".join(steps)), s["fig1_cap"])
+    figs["{{fig2}}"] = fig_html(lang, a["slug"], 2, f2.replace('aria-label="glance"', 'aria-label="%s"' % esc(a["title"])), sz2,
+                                "%s %s" % (s["fig2_alt"], "; ".join("%s: %s" % kv for kv in gl)), s["fig2_cap"])
+    marks = []
+    if h2:
+        marks.append((h2[0], "{{fig1}}"))
+        marks.append((h2[min(2, len(h2) - 1)], "{{fig2}}"))
+    if take_i is not None and bullets:
+        f3, sz3 = svg_take(take_title, [plain(b) for b in bullets], color, "take")
+        figs["{{fig3}}"] = fig_html(lang, a["slug"], 3, f3.replace('aria-label="take"', 'aria-label="%s"' % esc(a["title"])), sz3,
+                                    "%s %s" % (s["fig3_alt"], "; ".join(plain(b) for b in bullets[:5])), s["fig3_cap"])
+        marks.append((take_i, "{{fig3}}"))
+    for i, mk in sorted(marks, key=lambda x: -x[0]):
+        lines.insert(i, mk + "\n")
+    body_html, heads = md("\n".join(lines), figs)
+    toc_items = [(t, i) for l, t, i in heads if l == 2]
+    if faqs:
+        toc_items.append((faq_head, "faq"))
+    toc_items.append((s["sources"], "sources"))
+    faq_html = ""
+    if faqs:
+        faq_html = '<h2 id="faq">%s</h2>' % esc(faq_head) + "".join("<h3>%s</h3>%s" % (inline(q), md(ans)[0]) for q, ans in faqs)
+    toc = '<details class="toc" open><summary>%s</summary><ol>%s</ol></details>' % (esc(s["toc"]), "".join('<li><a href="#%s">%s</a></li>' % (i, esc(t)) for t, i in toc_items))
+    res = DATA[lang]["resource"].get(a.get("resource", ""))
+    cta = ""
+    if res:
+        cta = ('<aside class="cta"><h2>%s: %s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s" download>%s</a></div></aside>'
+               % (esc(s["res_cta"]), esc(res["title"]), esc(res["description"]), res["url"], esc(s["res_view"]), res["mdurl"], esc(s["res_dl"])))
+    method = ('<aside class="method"><h2>%s</h2><p>%s <a href="%s#%s">%s</a></p></aside>'
+              % (esc(s["method_title"]), esc(s["method_text"]), page_url(lang, "about"), s["how_anchor"], esc(s["how"])))
+    refs = "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (r["url"], esc(r["title"])) for r in tx["refs"])
+    sources = '<h2 id="sources">%s</h2><p>%s</p><ul>%s</ul>' % (esc(s["sources"]), esc(s["sources_note"]), refs)
+    rel_ids = [r.strip() for r in a.get("related", "").split(",") if r.strip()]
+    rel = [DATA[lang]["article"][r] for r in rel_ids if r in DATA[lang]["article"]]
+    same = [x for x in sorted_articles(lang) if TA[x["id"]]["category"] == tx["category"] and x["id"] != a["id"] and x not in rel]
+    rel = (rel + same)[:4]
+    linked = set(re.findall(r'href="(/[^"#]+)', body_html))
+    n_have = len([u for u in linked if "/guides/" in u])
+    pool = [x for x in rel + sorted_articles(lang) if x["id"] != a["id"] and x["url"] not in linked]
+    seen, pick = set(), []
+    for x in pool:
+        if x["url"] not in seen:
+            seen.add(x["url"]); pick.append(x)
+    keep = '<aside class="keep"><h2>%s</h2><ul>%s</ul></aside>' % (esc(s["keep_reading"]), "".join(
+        '<li><a href="%s">%s</a>: %s</li>' % (x["url"], esc(x["title"]), esc(x["description"])) for x in pick[:max(3, 5 - n_have)]))
+    rel_html = '<section class="block"><h2>%s</h2><div class="grid">%s</div></section>' % (esc(s["related"]), "".join(card_article(x, lang) for x in rel))
+    mins = max(1, round(a["words"] / 200))
+    cat = CATS[tx["category"]]
+    cat_url = "%s/topics/%s/" % (PREFIX[lang], tx["category"])
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_guides"], PREFIX[lang] + "/guides/"), (cat[lang], cat_url), (a["title"], a["url"])]
+    tags_html = '<ul class="tagrow"><li><a href="%s">%s</a></li>%s</ul>' % (cat_url, esc(cat[lang]), "".join(
+        '<li><a href="%s">#%s</a></li>' % (tag_url(lang, t), esc(tag_label(lang, t))) if len(TAGS[t]["ids"]) >= 2 else "<li><span>#%s</span></li>" % esc(tag_label(lang, t))
+        for t in tx["tags"]["en"]))
+    ver = tx.get("verified", a.get("updated", a["date"]))
+    img = og_image(lang, a["slug"], a["title"], cat[lang], color)
+    take_html = ('<section class="takeaways"><h2>%s</h2><ul>%s</ul></section>' % (esc(take_title), "".join("<li>%s</li>" % inline(x) for x in bullets[:5]))) if bullets else ""
+    dl = ('<div class="dl"><h2>%s</h2><p>%s</p><a class="btn free" href="%s" download>%s</a><p style="margin:.6em 0 0"><a href="%s">%s</a></p></div>'
+          % (esc(s["res_cta"]), esc(res["title"]), res["mdurl"], esc(s["res_dl"]), res["url"], esc(s["res_view"]))) if res else ""
+    head = ('<div class="art-head">%s<span class="tag" style="--c:%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s%s</div>'
+            % (crumbs_html(crumbs), color, esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), a["date"],
+               esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + LEVEL.get(a["id"], "b")]), tags_html, hero_banner(lang, a, color)))
+    body = ('%s<div class="art"><article class="post">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
+            % (head, take_html, body_html, cta, faq_html, keep, method, sources, "", esc(s["toc"]), toc, dl, rel_html))
+    art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
+              "datePublished": a["date"], "dateModified": a.get("updated", a["date"]), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
+              "image": [BASE + (img or "/img/og.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tags"]["en"]),
+              "author": {"@type": "Organization", "name": s["team"], "url": BASE + page_url(lang, "about")},
+              "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "logo": {"@type": "ImageObject", "url": BASE + "/img/icon-512.png"}},
+              "wordCount": a["words"], "isAccessibleForFree": True}
+    ld = [art_ld, crumbs_ld(crumbs)]
+    if faqs:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(re.sub(r"\s+", " ", ans))}} for q, ans in faqs]})
+    render(lang, a["url"], a["title"], a["description"], body, alt=alt_for("article", a["id"]), ld=ld, og_type="article", active="guides",
+           lastmod=a.get("updated", a["date"]), img=img, seo_title=a.get("seo_title"), scripts="<script>%s</script>" % ART_JS)
+
+
+def build_resource(lang, r):
+    s = STR[lang]
+    body_html, _ = md(r["body"])
+    art = DATA[lang]["article"].get(r["id"])
+    back = ('<p class="backlink"><a class="btn" href="%s">%s: %s</a></p>' % (art["url"], esc(s["back_guide"]), esc(art["title"]))) if art else ""
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_resources"], PREFIX[lang] + "/resources/"), (r["title"], r["url"])]
+    body = ('%s<div class="pagebox"><article class="post"><h1>%s</h1><p class="meta">%s</p><div class="printbar"><button class="btn primary" type="button" onclick="window.print()">%s</button>'
+            '<a class="btn" href="%s" download>%s</a></div>%s%s<p class="meta">%s · <a href="%s">%s</a></p></article></div>'
+            % (crumbs_html(crumbs), esc(r["title"]), esc(r["description"]), esc(s["res_print"]), r["mdurl"], esc(s["res_dl"]), body_html, back, SITE, BASE + "/", BASE.replace("https://", "")))
+    write(r["mdurl"], "# %s\n\n%s\n\n---\n%s · %s\n" % (r["title"], r["body"], SITE, BASE + "/"))
+    render(lang, r["url"], r["title"], r["description"], body, alt=alt_for("resource", r["id"]), ld=[crumbs_ld(crumbs)], active="res",
+           lastmod=r.get("updated", r.get("date")), seo_title=r.get("seo_title"))
+
+
+def build_page(lang, p):
+    s = STR[lang]
+    text = fill_placeholders(p["body"], lang)
+    body_html, heads = md(text, {"{{channels}}": channel_list_html()})
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (p["title"], p["url"])]
+    h2 = [(t, i) for l, t, i in heads if l == 2]
+    toc = ('<details class="toc" open><summary>%s</summary><ol>%s</ol></details>' % (esc(s["toc"]), "".join('<li><a href="#%s">%s</a></li>' % (i, esc(t)) for t, i in h2))) if len(h2) >= 3 else ""
+    legal_meta = ""
+    if p.get("effective"):
+        legal_meta = '<p class="meta">%s: <time datetime="%s">%s</time> · %s: <time datetime="%s">%s</time></p>' % (
+            esc(s["effective"]), p["effective"], p["effective"], esc(s["last_updated"]), p.get("updated", p["effective"]), p.get("updated", p["effective"]))
+    mk = ('<div class="mk"><div><b>5</b><span>%s</span></div><div><b>5</b><span>%s</span></div><div><b>%d</b><span>%s</span></div><div><b>%d</b><span>%s</span></div></div>'
+          % (esc(s["mk_channels"]), esc(s["mk_langs"]), len(DATA[lang]["article"]), esc(s["mk_guides"]), len(DATA[lang]["resource"]), esc(s["mk_res"]))) if p["id"] == "partnerships" else ""
+    body = '%s<div class="pagebox"><article class="post"><h1>%s</h1>%s%s%s%s</article></div>' % (crumbs_html(crumbs), esc(p["title"]), legal_meta, mk, toc, body_html)
+    ld = [crumbs_ld(crumbs)]
+    if p["id"] == "about":
+        ld.append({"@context": "https://schema.org", "@type": "AboutPage", "name": p["title"], "url": BASE + p["url"], "about": {"@id": BASE + "/#org"}})
+    else:
+        w = {"@context": "https://schema.org", "@type": "WebPage", "name": p["title"], "description": p["description"], "url": BASE + p["url"], "inLanguage": HREFLANG[lang],
+             "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE + home_url(lang)}, "publisher": {"@id": BASE + "/#org"}}
+        if p.get("effective"):
+            w["datePublished"] = p["effective"]
+        if p.get("updated"):
+            w["dateModified"] = p["updated"]
+        ld.append(w)
+    active = {"about": "about", "partnerships": "work"}.get(p["id"], "")
+    render(lang, p["url"], p["title"], p["description"], body, alt=alt_for("page", p["id"]), ld=ld, active=active, lastmod=p.get("updated"), seo_title=p.get("seo_title"))
+
+
+def listing(lang, url, h1, sub, cards_html, crumbs, alt, active, desc=None, extra=""):
+    cards_html = cards_html.replace("<h3>", "<h2>").replace("</h3>", "</h2>")
+    if not desc or len(desc) < 60:
+        names = [html.unescape(x) for x in re.findall(r'class="stretch"[^>]*>([^<]+)<', cards_html)]
+        desc = ((desc or sub) + " " + "; ".join(names))
+        if len(desc) > 152:
+            desc = desc[:152].rsplit(" ", 1)[0].rstrip(";,.") + "…"
+    body = '%s<h1>%s</h1><p class="sub">%s</p>%s<div class="grid">%s</div>' % (crumbs_html(crumbs), esc(h1), esc(sub), extra, cards_html)
+    render(lang, url, h1, desc or sub, body, alt=alt, ld=[crumbs_ld(crumbs)], active=active)
+
+
+def build_indexes(lang):
+    s = STR[lang]
+    arts = sorted_articles(lang)
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_guides"], PREFIX[lang] + "/guides/")]
+    first = DATA[lang]["article"]["tokens"]
+    cards = "".join(card_article(a, lang, h="h2") for a in arts)
+    body = ('%s<h1>%s</h1><p class="sub">%s</p>%s<div class="featrow" style="margin-bottom:22px">%s<div class="side">%s</div></div><div class="grid" id="fg">%s</div>'
+            % (crumbs_html(crumbs), esc(s["guides_h1"]), esc(s["guides_sub"]), tabs_html(lang), card_article(first, lang, h="h2", feat=True),
+               "".join(card_article(DATA[lang]["article"][i], lang, h="h2", row=True) for i in ("context", "prompts")), "".join(card_article(a, lang, h="h2") for a in arts if a["id"] not in ("tokens", "context", "prompts"))))
+    desc = (s["guides_sub"] + " " + "; ".join(a["title"] for a in arts))[:152].rsplit(" ", 1)[0] + "…"
+    render(lang, PREFIX[lang] + "/guides/", s["guides_h1"], desc, body, alt=alt_prefix("/guides/"), ld=[crumbs_ld(crumbs)], active="guides", scripts="<script>%s</script>" % TABS_JS)
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_resources"], PREFIX[lang] + "/resources/")]
+    ress = list(DATA[lang]["resource"].values())
+    tok = DATA[lang]["resource"]["tokens"]
+    rest = [r for r in ress if r["id"] != "tokens"]
+    tabs = tabs_html(lang, base="/resources/").replace('/guides/', '/resources/')
+    body = ('%s<h1>%s</h1><p class="sub">%s</p>%s<div class="grid" id="fg">%s%s</div>'
+            % (crumbs_html(crumbs), esc(s["res_h1"]), esc(s["res_page_sub"]), tabs, res_card(tok, lang, feat=True, h="h2"), "".join(res_card(r, lang, h="h2") for r in rest)))
+    desc = (s["res_page_sub"] + " " + "; ".join(re.sub(r"\s*\((printable|in được)\)\s*$", "", r["title"]) for r in ress))[:152].rsplit(" ", 1)[0] + "…"
+    render(lang, PREFIX[lang] + "/resources/", s["res_h1"], desc, body, alt=alt_prefix("/resources/"), ld=[crumbs_ld(crumbs)], active="res", scripts="<script>%s</script>" % TABS_JS)
+    # topics (categories) + tags
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_topics"], PREFIX[lang] + "/topics/")]
+    cards = "".join('<div class="card"><h3><a class="stretch" href="%s/topics/%s/">%s</a></h3><p>%s</p><p class="meta">%d %s</p></div>' % (
+        PREFIX[lang], c, esc(CATS[c][lang]), esc(CATS[c]["d_" + lang]), sum(1 for i in TA if TA[i]["category"] == c), esc(s["guides_count"])) for c in CATS)
+    listing(lang, PREFIX[lang] + "/topics/", s["topics_h1"], s["topics_sub"], cards, crumbs, alt_prefix("/topics/"), "guides")
+    for c in CATS:
+        items = [DATA[lang]["article"][i] for i in TA if TA[i]["category"] == c and i in DATA[lang]["article"]]
+        crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_topics"], PREFIX[lang] + "/topics/"), (CATS[c][lang], "%s/topics/%s/" % (PREFIX[lang], c))]
+        listing(lang, "%s/topics/%s/" % (PREFIX[lang], c), CATS[c][lang], CATS[c]["d_" + lang], "".join(card_article(a, lang) for a in items), crumbs,
+                {l: "%s/topics/%s/" % (PREFIX[l], c) for l in FULL}, "guides")
+    for t, info in TAGS.items():
+        if len(info["ids"]) < 2:
+            continue
+        items = [DATA[lang]["article"][i] for i in info["ids"] if i in DATA[lang]["article"]]
+        label = tag_label(lang, t)
+        crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_topics"], PREFIX[lang] + "/topics/"), ("#" + label, tag_url(lang, t))]
+        listing(lang, tag_url(lang, t), (s["tag_h1"] % label), (s["tag_desc"] % label), "".join(card_article(a, lang) for a in items), crumbs,
+                {l: tag_url(l, t) for l in FULL}, "guides")
+
+
+def build_tools(lang):
+    s = STR[lang]
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_tools"], PREFIX[lang] + "/tools/")]
+    js = ("(function(){var t=document.getElementById('t'),c=document.getElementById('o1'),w=document.getElementById('o2'),k=document.getElementById('o3');"
+          "function u(){var v=t.value,ch=v.length,wd=(v.trim().match(/\\S+/g)||[]).length;c.textContent=ch;w.textContent=wd;"
+          "var a=Math.ceil(ch/4),b=Math.ceil(wd/0.75);var lo=Math.min(a,b),hi=Math.max(a,b);k.textContent=lo===hi?lo:lo+' - '+hi}"
+          "t.addEventListener('input',u);u()})();")
+    body = ('%s<h1>%s</h1><p class="sub">%s</p><section class="tool"><h2>%s</h2><label for="t">%s</label><textarea id="t" rows="8"></textarea>'
+            '<dl class="out"><div><dt>%s</dt><dd id="o1">0</dd></div><div><dt>%s</dt><dd id="o2">0</dd></div><div><dt>%s</dt><dd id="o3">0</dd></div></dl>'
+            '<p class="meta">%s</p><p>%s <a href="%s">%s</a> · <a href="%s">%s</a></p></section>'
+            % (crumbs_html(crumbs), esc(s["tools_h1"]), esc(s["tools_sub"]), esc(s["tools_est_title"]), esc(s["tools_label"]), esc(s["tools_chars"]), esc(s["tools_words"]),
+               esc(s["tools_tokens"]), esc(s["tools_note"]), esc(s["tools_more"]), DATA[lang]["article"]["tokens"]["url"], esc(DATA[lang]["article"]["tokens"]["title"]),
+               DATA[lang]["resource"]["tokens"]["url"], esc(DATA[lang]["resource"]["tokens"]["title"])))
+    render(lang, PREFIX[lang] + "/tools/", s["tools_h1"], s["tools_sub"], body, alt=alt_prefix("/tools/"), ld=[crumbs_ld(crumbs)], active="tools", scripts="<script>%s</script>" % js)
+
+
+def build_search(lang):
+    s = STR[lang]
+    idx = []
+    for a in DATA[lang]["article"].values():
+        idx.append({"t": a["title"], "u": a["url"], "d": a["description"], "g": " ".join(tag_label(lang, t) for t in TA[a["id"]]["tags"]["en"]) + " " + CATS[TA[a["id"]]["category"]][lang]})
+    for r in DATA[lang]["resource"].values():
+        idx.append({"t": r["title"], "u": r["url"], "d": r["description"], "g": s["nav_resources"]})
+    idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
+    write(PREFIX[lang] + "/search-index.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
+    js = ("(function(){var i=document.getElementById('q'),o=document.getElementById('res'),n=document.getElementById('cnt'),D=[];"
+          "function g(){return new URLSearchParams(location.search).get('q')||''}"
+          "function run(){var v=i.value.trim().toLowerCase();while(o.firstChild)o.removeChild(o.firstChild);if(!v){n.textContent='';return}"
+          "var ws=v.split(/\\s+/),r=[];D.forEach(function(d){var h=(d.t+' '+d.d+' '+d.g).toLowerCase(),sc=0;for(var k=0;k<ws.length;k++){if(h.indexOf(ws[k])<0)return;if(d.t.toLowerCase().indexOf(ws[k])>=0)sc+=2;sc+=1}r.push([sc,d])});"
+          "r.sort(function(a,b){return b[0]-a[0]});n.textContent=r.length?'':" + json.dumps(s["search_none"], ensure_ascii=False) + ";"
+          "r.forEach(function(x){var d=x[1],l=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=d.u;a.textContent=d.t;p.textContent=d.d;l.appendChild(a);l.appendChild(p);o.appendChild(l)})}"
+          "i.value=g();fetch(" + json.dumps(PREFIX[lang] + "/search-index.json") + ").then(function(r){return r.json()}).then(function(d){D=d;run()});i.addEventListener('input',run)})();")
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_search"], PREFIX[lang] + "/search/")]
+    body = ('%s<h1>%s</h1><form role="search" action="%s/search/" method="get" class="sform"><label for="q">%s</label><input id="q" name="q" type="search" placeholder="%s" autocomplete="off"><button class="btn primary" type="submit">%s</button></form>'
+            '<p id="cnt" class="sub" aria-live="polite"></p><ul id="res" class="results"></ul><noscript><p>%s</p></noscript>'
+            % (crumbs_html(crumbs), esc(s["search_h1"]), PREFIX[lang], esc(s["search_h1"]), esc(s["search_ph"]), esc(s["search_btn"]), esc(s["search_nojs"])))
+    render(lang, PREFIX[lang] + "/search/", s["search_h1"], s["guides_sub"] + " " + s["search_ph"], body, alt=alt_prefix("/search/"), ld=[crumbs_ld(crumbs)], active="search", noindex=True, scripts="<script>%s</script>" % js)
+
+
+def build_feed(lang):
+    s = STR[lang]
+    items = ""
+    for a in sorted_articles(lang):
+        dt = datetime.strptime(a["date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        items += ("<item><title>%s</title><link>%s%s</link><guid isPermaLink=\"true\">%s%s</guid><pubDate>%s</pubDate><description>%s</description></item>"
+                  % (esc(a["title"]), BASE, a["url"], BASE, a["url"], format_datetime(dt), esc(a["description"])))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>%s</title><link>%s%s</link>'
+           '<description>%s</description><language>%s</language><atom:link href="%s%s/feed.xml" rel="self" type="application/rss+xml"/>%s</channel></rss>'
+           % (esc(SITE), BASE, home_url(lang), esc(s["feed_desc"]), s["html_lang"], BASE, PREFIX[lang], items))
+    write(PREFIX[lang] + "/feed.xml", xml)
+
+
+def build_404():
+    s = STR["en"]
+    body = ('<h1>%s</h1><p>%s</p><p><a class="btn primary" href="/">%s</a> <a class="btn" href="/guides/">%s</a> <a class="btn" href="/search/">%s</a></p>'
+            % (esc(s["not_found"]), esc(s["not_found_text"]), esc(s["breadcrumb_home"]), esc(s["nav_guides"]), esc(s["nav_search"])))
+    render("en", "/404.html", s["not_found"], s["not_found_text"], body, noindex=True)
+
+
+def build_assets():
+    write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0e1a"/><rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#22d3ee" stroke-width="3"/><path d="M26 20l18 12-18 12z" fill="#22d3ee"/></svg>')
+    write("manifest.webmanifest", json.dumps({"name": SITE, "short_name": "AI Step", "start_url": "/", "display": "standalone", "background_color": "#0a0e1a", "theme_color": "#0a0e1a",
+                                              "icons": [{"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}))
+    imgdir = os.path.join(OUT, "img")
+    os.makedirs(imgdir, exist_ok=True)
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        warn("Pillow missing: avatars/og image skipped")
+        return
+    for cid in ACCENT:
+        src = os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)
+        if os.path.exists(src):
+            Image.open(src).convert("RGBA").resize((128, 128), Image.LANCZOS).save(os.path.join(imgdir, "avatar-%s.png" % cid), optimize=True)
+    src = os.path.join(REPO, "brand", "out", "avatar.en.png")
+    if os.path.exists(src):
+        base = Image.open(src).convert("RGBA")
+        for n, name in ((192, "icon-192.png"), (512, "icon-512.png"), (180, "apple-touch-icon.png")):
+            base.resize((n, n), Image.LANCZOS).save(os.path.join(imgdir, name), optimize=True)
+        shutil.copy(os.path.join(imgdir, "avatar-en.png"), os.path.join(imgdir, "logo.png"))
+    f = lambda n: ImageFont.truetype(FONT_PATH, n) if os.path.exists(FONT_PATH) else ImageFont.load_default()
+    im = Image.new("RGB", (1200, 630), (10, 14, 26))
+    d = ImageDraw.Draw(im)
+    for x in range(0, 1200, 44):
+        d.line([(x, 0), (x, 630)], fill=(16, 24, 44))
+    for y in range(0, 630, 44):
+        d.line([(0, y), (1200, y)], fill=(16, 24, 44))
+    d.rounded_rectangle((60, 60, 1140, 570), 30, outline=(34, 211, 238), width=5, fill=(14, 22, 42))
+    d.text((110, 190), "AI Step Guide", font=f(110), fill=(232, 237, 248))
+    d.text((110, 340), "Free AI guides, one step at a time", font=f(44), fill=(34, 211, 238))
+    d.text((110, 430), BASE.replace("https://", ""), font=f(34), fill=(138, 151, 184))
+    im.quantize(colors=48).save(os.path.join(imgdir, "og.png"), optimize=True)
+
+
+def build_admin():
+    """Copy the owner-only dashboard to /admin/ (noindex). Auth + Firestore rules stay unchanged."""
+    src = os.path.join(REPO, "dashboard")
+    if not os.path.exists(os.path.join(src, "index.html")):
+        warn("dashboard/index.html missing: /admin/ skipped")
+        return
+    h = open(os.path.join(src, "index.html"), encoding="utf-8").read()
+    h = h.replace("<head>", '<head><meta name="robots" content="noindex,nofollow">', 1)
+    write("admin/index.html", h)
+    cfg = os.path.join(src, "config.js")
+    if os.path.exists(cfg):
+        keep = [l for l in open(cfg, encoding="utf-8").read().split("\n") if "OWNER_EMAILS" not in l]
+        write("admin/config.js", "\n".join(keep))
+    for sub in ("css", "js", "img", "fonts"):  # multi-file dashboard assets
+        d = os.path.join(src, sub)
+        if os.path.isdir(d):
+            for root, _, files in os.walk(d):
+                for fn in files:
+                    rel = os.path.relpath(os.path.join(root, fn), src).replace(os.sep, "/")
+                    p = os.path.join(root, fn)
+                    if fn.endswith((".css", ".js", ".json", ".svg", ".txt")):
+                        write("admin/" + rel, open(p, encoding="utf-8").read())
+                    else:
+                        dst = os.path.join(OUT, "admin", rel)
+                        os.makedirs(os.path.dirname(dst), exist_ok=True)
+                        shutil.copy(p, dst)
+                        ALL_FILES.add("/admin/" + rel)
+
+
+def build_seo():
+    write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /search/\nDisallow: /vi/search/\n\nSitemap: %s/sitemap.xml\n" % BASE)
+    rows = []
+    for url, lm, alt in sorted(set((u, l, tuple(sorted(a.items()))) for u, l, a in SITEMAP)):
+        alt = dict(alt)
+        links = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (HREFLANG[l], BASE, alt[l]) for l in ORDER if l in alt) if len(alt) > 1 else ""
+        if links:
+            links += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (BASE, alt.get("en", url))
+        rows.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (BASE, url, lm, links))
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % "".join(rows))
+
+
+def check_links():
+    bad = 0
+    for root, _, files in os.walk(OUT):
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            h = open(os.path.join(root, fn), encoding="utf-8").read()
+            for href in re.findall(r'href="(/[^"#?]*)', h):
+                if href in ALL_FILES or (href.endswith("/") and href + "index.html" in ALL_FILES) or os.path.exists(os.path.join(OUT, href.lstrip("/"))):
+                    continue
+                bad += 1
+                warn("broken link %s in %s" % (href, os.path.relpath(os.path.join(root, fn), OUT)))
+    return bad
+
+
+def main():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    build_assets()
+    for l in FULL:
+        build_home(l)
+        build_indexes(l)
+        for a in DATA[l]["article"].values():
+            build_article(l, a)
+        for r in DATA[l]["resource"].values():
+            build_resource(l, r)
+        for p in DATA[l]["page"].values():
+            build_page(l, p)
+        build_tools(l)
+        build_search(l)
+        build_feed(l)
+    for l in STUB:
+        build_stub(l)
+    build_404()
+    build_admin()
+    build_seo()
+    check_links()
+    n_html = sum(1 for f in ALL_FILES if f.endswith(".html"))
+    print("built %d html pages -> %s  (base %s)" % (n_html, OUT, BASE))
+    for l in FULL:
+        print("  %s: %d articles, %d resources, %d pages" % (l, len(DATA[l]["article"]), len(DATA[l]["resource"]), len(DATA[l]["page"])))
+    for w in WARN:
+        print("WARN:", w)
+    return 1 if any(w.startswith("broken") for w in WARN) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

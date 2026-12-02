@@ -1,0 +1,52 @@
+# AI Step Guide — brand guide (1 page)
+
+Source of truth: `brand/logo/` (regenerate everything: `python3 brand/logo/build_logo.py && python3 brand/logo/build_sheet.py`; PIL + stdlib only). Overview image: `brand/logo/contact-sheet.png`.
+
+## Concept
+A **guidance path of three rising steps** (one stroke, round joins) ending under a **4-point spark** = "learn AI one step at a time, with a guide". Original geometry, no font dependency: the wordmark is hand-built stroke paths (`GL` glyph table in `build_logo.py`).
+
+## Colours
+| Role | Hex |
+|---|---|
+| Background (ink) | `#0a0e1a` |
+| Grid / panel | `#141b30` / `#0f1626` |
+| Primary — cyan | `#00f3ff` (steps, "AI" in wordmark) |
+| Spark — yellow | `#facc15` |
+| Success — green | `#4ade80` |
+| Text on dark | `#f4f7fb`; muted `#8a97b8` |
+| Light-bg steps / "AI" | `#007f95`; spark `#d99a00`; text `#0a0e1a` |
+| Language accents (spark + chip) | PT `#22d3ee` · EN `#facc15` · DE `#4ade80` · FR `#fb923c` · VI `#c084fc` |
+
+## Type
+Logo = outlined stroke wordmark `AI STEP GUIDE` (never retype it). UI/headings: Helvetica Neue / system-ui bold; code & numbers: Menlo / ui-monospace. Taglines sentence case.
+
+## Files (`brand/logo/`)
+- `svg/` logo-{horizontal,stacked}-{dark,light}, logo-*-mono-{black,white}, mark-{dark,light,mono-black,mono-white,tile}; `png/` same at 1600 px (marks 800 px).
+- `favicon/` favicon.svg (prefers-color-scheme aware), favicon.ico (16/32/48), favicon-16/32/48.png, apple-touch-icon.png (180), android-chrome-192x192/512x512.png, maskable-512x512.png, safari-pinned-tab.svg, mstile-150x150/310x310.png, site.webmanifest, browserconfig.xml, og-default.png (1200×630), twitter-card.png (1200×600).
+- `channels/` avatar.{pt-BR,en,de,fr,vi}.{png,svg} (800×800, circle-safe) and watermark.*.{png,svg} (300×300 transparent, use at 150). Existing `brand/out/*` is untouched.
+
+## Usage
+- **Clear space** = 25 % of the mark height on all sides. **Min size**: full logo 120 px wide (digital) / 30 mm (print); mark-only 16 px (use `favicon-16.png`, which is optically tuned); stacked 80 px wide.
+- Dark bg: use `*-dark`. White/light bg: `*-light`. One-colour contexts (stamps, embroidery, fax): `*-mono-*`. Photos: `mono-white` on dark areas.
+- Channel avatars/watermarks: mark stays cyan; only spark, ring and chip take the language colour.
+- **Do**: keep the mark's proportions, keep the spark above the top step, use the provided SVG/PNG files.
+- **Don't**: stretch, rotate, outline or add glow/shadow to the mark; recolour steps (except mono); put the cyan mark on light backgrounds (use `light`); retype the wordmark in a font; crowd within clear space; place on busy images without a dark panel.
+
+## Site integration snippet
+Copy `brand/logo/favicon/*` (except og/twitter PNGs go to `/img/`) to the site root, then in `<head>`:
+```html
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="msapplication-config" content="/browserconfig.xml">
+<meta name="theme-color" content="#0a0e1a">
+<meta property="og:image" content="https://aistepguide.com/img/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aistepguide.com/img/twitter-card.png">
+```
+Files required at site root: `favicon.ico favicon.svg favicon-16.png favicon-32.png favicon-48.png apple-touch-icon.png android-chrome-192x192.png android-chrome-512x512.png maskable-512x512.png mstile-150x150.png mstile-310x310.png safari-pinned-tab.svg site.webmanifest browserconfig.xml`; `og-default.png` + `twitter-card.png` in `/img/`. This replaces the current `manifest.webmanifest` and placeholder `favicon.svg` in `site/build.py`; JSON-LD `logo` should point to `https://aistepguide.com/android-chrome-512x512.png`.

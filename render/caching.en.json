@@ -1,0 +1,148 @@
+{
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 2",
+ "title": "How to pay less for AI? (Prompt caching)",
+ "steps": [
+  "THE PROBLEM",
+  "THE CACHE",
+  "THE PRICE",
+  "HOW TO USE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Paying again",
+    "for the same text?"
+   ],
+   "say": "Paying again for the same text? You can avoid it."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP!",
+   "sub": "there is PROMPT CACHING",
+   "say": "Stop! There's prompt caching."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100%",
+   "label": "resent every message",
+   "sub": "The AI rereads the whole chat each time",
+   "say": "Every message, the whole chat is sent again."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "REPEATED TEXT",
+   "sub": "Much of it never changes",
+   "say": "And much of that text never changes."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CACHE",
+   "label": "stores the repeated part",
+   "sub": "The fixed start is kept",
+   "say": "The cache keeps that repeated part."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 90,
+   "color": "green",
+   "label": "REUSED",
+   "sub": "Reused instead of reprocessed",
+   "say": "Instead of reprocessing, it reuses it."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "HOW MUCH SAVED?",
+   "sub": "And the price?",
+   "say": "So how much does it save?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 90%",
+   "label": "cheaper on reread (example)",
+   "sub": "Varies by provider",
+   "say": "On some services, rereading costs about 90% less."
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 5 min",
+   "label": "cache expires (varies)",
+   "sub": "It doesn't last forever",
+   "say": "But the cache expires after a few minutes."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPS",
+   "items": [
+    "Fixed part first",
+    "Changing part last",
+    "Send them close together"
+   ],
+   "sub": "Tip 1: fixed part first",
+   "say": "Tip one: fixed part first."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPS",
+   "items": [
+    "Fixed part first",
+    "Changing part last",
+    "Send them close together"
+   ],
+   "sub": "Tip 2: changing part last",
+   "say": "Tip two: changing parts last."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPS",
+   "items": [
+    "Fixed part first",
+    "Changing part last",
+    "Send them close together"
+   ],
+   "sub": "Tip 3: send close together",
+   "say": "Tip three: send messages close together."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Chat gets resent",
+    "Cache keeps the fixed part",
+    "Rereading costs less",
+    "It expires quickly"
+   ],
+   "sub": "Recap",
+   "say": "In short: chats are resent, the cache keeps the fixed part, rereading costs less."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "NEXT EPISODE",
+   "hint": "CLAUDE.md: project memory",
+   "sub": "Follow so you don't miss it!",
+   "say": "Next: giving your project a memory. Follow the channel!"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+name: news-publish
+# For APPROVED items: budget plan (YouTube units, breaking first) -> copy scripts into render/ + site/content/ -> dispatch render workflows.
+# Upload stays a light local/owner step (scripts/yt_upload.py, tokens live in .env) until YT secrets + --thumb/--srt exist (docs/NEWS-PIPELINE.md §9).
+on:
+  schedule: [{ cron: "40 */3 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+concurrency: { group: news-data, cancel-in-progress: false }
+jobs:
+  publish:
+    if: ${{ vars.NEWS_PAUSED != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 pipeline/selftest.py
+      - name: Plan + hand-off
+        run: python3 pipeline/run.py publish
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "autoviral-news-bot"; git config user.email "news-bot@users.noreply.github.com"
+          git add pipeline/data render site/content
+          if git diff --cached --quiet; then echo "nothing to hand off"; else
+            git commit -m "news: hand-off approved items" && git pull --rebase -q && git push && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Dispatch renders (only when this run handed something off)
+        if: ${{ steps.commit.outputs.changed == 'true' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          test -f pipeline/data/plan.json || { echo "no plan"; exit 0; }
+          python3 - <<'PY' > $RUNNER_TEMP/cmds.sh
+          import json; p = json.load(open("pipeline/data/plan.json"))
+          print("\n".join(p["render"]))
+          PY
+          bash $RUNNER_TEMP/cmds.sh

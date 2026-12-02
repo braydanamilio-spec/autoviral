@@ -1,0 +1,149 @@
+{
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉP 3",
+ "title": "Comment donner une mémoire à ton projet IA ? (CLAUDE.md)",
+ "steps": [
+  "LE PROBLÈME",
+  "LE FICHIER",
+  "LE CONTENU",
+  "COMMENT L'UTILISER"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Tout réexpliquer",
+    "à ton IA, encore ?"
+   ],
+   "say": "Tout réexpliquer à l'IA ? Ça suffit."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP !",
+   "sub": "donne une MÉMOIRE au projet",
+   "say": "Stop ! Donne une mémoire au projet."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "0",
+   "label": "mémoire entre chats (en général)",
+   "sub": "Chaque nouveau chat repart de zéro",
+   "say": "En général, chaque chat repart de zéro."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "TOUT RÉPÉTER",
+   "sub": "Tu perds du temps à répéter",
+   "say": "Tu répètes les mêmes règles à chaque fois."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CLAUDE.md",
+   "label": "fichier d'instructions du projet",
+   "sub": "Un simple texte dans ton projet",
+   "say": "Crée un fichier appelé CLAUDE point m d."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 100,
+   "color": "green",
+   "label": "LU AU DÉBUT",
+   "sub": "L'IA le lit en premier",
+   "say": "L'IA le lit avant de commencer."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "QUOI ÉCRIRE ?",
+   "sub": "Et qu'y mettre ?",
+   "say": "Mais qu'y écrire ?"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 30,
+   "color": "cyan",
+   "label": "COURT ET CLAIR",
+   "sub": "Moins, c'est mieux",
+   "say": "Court et clair. Moins, c'est mieux."
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "≈ 1 page",
+   "label": "est une bonne taille (conseil)",
+   "sub": "Un long texte coûte des tokens",
+   "say": "Un long texte coûte des tokens. Une page suffit."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 ASTUCES",
+   "items": [
+    "But du projet",
+    "Règles et style",
+    "Commandes utiles"
+   ],
+   "sub": "Astuce 1 : le but",
+   "say": "Astuce un : dis le but."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 ASTUCES",
+   "items": [
+    "But du projet",
+    "Règles et style",
+    "Commandes utiles"
+   ],
+   "sub": "Astuce 2 : règles et style",
+   "say": "Astuce deux : liste règles et style."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 ASTUCES",
+   "items": [
+    "But du projet",
+    "Règles et style",
+    "Commandes utiles"
+   ],
+   "sub": "Astuce 3 : commandes utiles",
+   "say": "Astuce trois : ajoute des commandes utiles."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉSUMÉ",
+   "items": [
+    "Un chat repart de zéro",
+    "Un fichier garde les règles",
+    "Écris peu",
+    "Mets à jour"
+   ],
+   "sub": "Résumé",
+   "say": "Bref : un chat repart de zéro, un fichier garde les règles, reste concis."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "ÉPISODE SUIVANT",
+   "hint": "Agents : l'IA qui agit",
+   "sub": "Abonne-toi pour ne pas rater !",
+   "say": "Prochain : c'est quoi un agent IA ? Abonne-toi !"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "paused": false,
+ "auto_approve": {
+  "article": false,
+  "short": false,
+  "long": false
+ },
+ "languages": [
+  "en",
+  "vi",
+  "pt-BR",
+  "de",
+  "fr"
+ ],
+ "channels": {
+  "en": "AI Step by Step",
+  "vi": "AI Từng Bước",
+  "pt-BR": "IA na Prática",
+  "de": "KI Schritt für Schritt",
+  "fr": "L'IA pas à pas"
+ },
+ "series": {
+  "en": "AI NEWS",
+  "vi": "TIN AI",
+  "pt-BR": "NOTÍCIAS IA",
+  "de": "KI-NEWS",
+  "fr": "ACTU IA"
+ },
+ "scoring": {
+  "half_life_hours": 14,
+  "weights": {
+   "freshness": 0.25,
+   "corroboration": 0.25,
+   "hn": 0.15,
+   "trust": 0.2,
+   "fit": 0.15
+  },
+  "min_score_to_draft": 40,
+  "breaking": {
+   "min_score": 62,
+   "max_age_hours": 8,
+   "official_trust": 0.85,
+   "min_orgs": 2,
+   "hn_points": 150
+  }
+ },
+ "budget": {
+  "youtube_units_per_day": 10000,
+  "youtube_guard_uploads_per_day": 5,
+  "units": {
+   "videos.insert": 1600,
+   "thumbnails.set": 50,
+   "captions.insert": 400,
+   "videos.update": 50,
+   "videos.list": 1
+  },
+  "reserve_for_breaking_uploads": 1,
+  "elevenlabs_chars_per_month": 10000,
+  "elevenlabs_default": false,
+  "max_stories_drafted_per_day": 3,
+  "max_llm_calls_per_day": 40
+ },
+ "topics": {
+  "positive": {
+   "release": 3,
+   "launch": 2,
+   "announces": 2,
+   "introduc": 2,
+   "new model": 3,
+   "open source": 2,
+   "open-source": 2,
+   "free": 1.5,
+   "agent": 2,
+   "mcp": 2,
+   "context window": 2,
+   "claude": 2,
+   "chatgpt": 2,
+   "gpt": 2,
+   "gemini": 2,
+   "llama": 2,
+   "mistral": 2,
+   "deepseek": 2,
+   "copilot": 2,
+   "cursor": 1.5,
+   "rag": 1.5,
+   "tutorial": 1,
+   "how to": 1,
+   "guide": 1,
+   "pricing": 1.5,
+   "api": 1,
+   "update": 1,
+   "benchmark": 1,
+   "voice": 1,
+   "image generation": 1.5,
+   "video generation": 1.5,
+   "sora": 2,
+   "veo": 2,
+   "codex": 2,
+   "gemma": 2
+  },
+  "negative": {
+   "lawsuit": -1.5,
+   "stock price": -3,
+   "shares": -2,
+   "ipo": -2,
+   "valuation": -1.5,
+   "funding round": -1,
+   "layoffs": -1.5,
+   "rumor": -2,
+   "leak": -2,
+   "election": -3,
+   "crypto": -3,
+   "bitcoin": -3,
+   "celebrity": -3,
+   "porn": -9,
+   "nsfw": -9
+  }
+ },
+ "bad_topic_words": [
+  "stock price",
+  "bitcoin",
+  "crypto",
+  "election",
+  "porn",
+  "nsfw",
+  "casino"
+ ]
+}

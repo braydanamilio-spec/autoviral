@@ -1,0 +1,443 @@
+{
+ "_doc": "Offline language data for the keyword engine and the fixture drafter. Add terms freely; everything is validated against the story before use.",
+ "entities": [
+  "openai",
+  "chatgpt",
+  "gpt",
+  "sora",
+  "codex",
+  "o3",
+  "o4",
+  "anthropic",
+  "claude",
+  "claude code",
+  "gemini",
+  "gemma",
+  "deepmind",
+  "veo",
+  "imagen",
+  "notebooklm",
+  "google",
+  "meta",
+  "llama",
+  "microsoft",
+  "copilot",
+  "azure",
+  "phi",
+  "nvidia",
+  "cuda",
+  "nemotron",
+  "apple",
+  "apple intelligence",
+  "mistral",
+  "le chat",
+  "xai",
+  "grok",
+  "hugging face",
+  "github",
+  "github copilot",
+  "vercel",
+  "v0",
+  "cloudflare",
+  "workers ai",
+  "perplexity",
+  "deepseek",
+  "qwen",
+  "cursor",
+  "ollama",
+  "llama.cpp",
+  "langchain",
+  "mcp",
+  "rag",
+  "stable diffusion",
+  "midjourney",
+  "runway",
+  "elevenlabs",
+  "suno",
+  "eleven labs",
+  "pytorch",
+  "tensorflow",
+  "transformers",
+  "vllm"
+ ],
+ "generic_tags": {
+  "en": [
+   "ai",
+   "artificial intelligence",
+   "ai news",
+   "ai tools",
+   "tutorial",
+   "how to",
+   "explained",
+   "free",
+   "open source",
+   "llm",
+   "ai agents",
+   "chatbot",
+   "ai update"
+  ],
+  "vi": [
+   "ai",
+   "trí tuệ nhân tạo",
+   "tin ai",
+   "công cụ ai",
+   "hướng dẫn",
+   "cách dùng",
+   "miễn phí",
+   "mã nguồn mở",
+   "llm",
+   "ai agent",
+   "chatbot",
+   "cập nhật ai"
+  ],
+  "pt-BR": [
+   "ia",
+   "inteligência artificial",
+   "notícias de ia",
+   "ferramentas de ia",
+   "tutorial",
+   "como usar",
+   "grátis",
+   "código aberto",
+   "llm",
+   "agentes de ia",
+   "chatbot",
+   "atualização de ia"
+  ],
+  "de": [
+   "ki",
+   "künstliche intelligenz",
+   "ki news",
+   "ki tools",
+   "anleitung",
+   "tutorial",
+   "erklärt",
+   "kostenlos",
+   "open source",
+   "llm",
+   "ki agenten",
+   "chatbot",
+   "ki update"
+  ],
+  "fr": [
+   "ia",
+   "intelligence artificielle",
+   "actu ia",
+   "outils ia",
+   "tutoriel",
+   "comment utiliser",
+   "gratuit",
+   "open source",
+   "llm",
+   "agents ia",
+   "chatbot",
+   "mise à jour ia"
+  ]
+ },
+ "suffixes": {
+  "en": [
+   "what's new",
+   "tutorial",
+   "how to use",
+   "free",
+   "vs",
+   "api"
+  ],
+  "vi": [
+   "là gì",
+   "cách dùng",
+   "mới nhất",
+   "hướng dẫn",
+   "miễn phí",
+   "có gì mới"
+  ],
+  "pt-BR": [
+   "o que é",
+   "como usar",
+   "novidades",
+   "tutorial",
+   "grátis",
+   "lançamento"
+  ],
+  "de": [
+   "was ist neu",
+   "anleitung",
+   "tutorial",
+   "kostenlos",
+   "deutsch",
+   "erklärt"
+  ],
+  "fr": [
+   "nouveautés",
+   "tutoriel",
+   "comment utiliser",
+   "gratuit",
+   "en français",
+   "c'est quoi"
+  ]
+ },
+ "title_templates": {
+  "en": "{E}: what's new and how to try it",
+  "vi": "{E}: có gì mới và cách dùng thử",
+  "pt-BR": "{E}: o que mudou e como testar",
+  "de": "{E}: das ist neu und so probierst du es aus",
+  "fr": "{E} : les nouveautés et comment l'essayer"
+ },
+ "clickbait": {
+  "en": [
+   "shocking",
+   "you won't believe",
+   "insane",
+   "mind-blowing",
+   "destroys",
+   "game over",
+   "secret they",
+   "urgent",
+   "changes everything",
+   "goodbye",
+   "!!!",
+   "100% guaranteed",
+   "get rich"
+  ],
+  "vi": [
+   "sốc",
+   "không thể tin",
+   "điên rồ",
+   "khủng khiếp",
+   "bí mật động trời",
+   "tạm biệt",
+   "!!!",
+   "đảm bảo 100%",
+   "làm giàu"
+  ],
+  "pt-BR": [
+   "chocante",
+   "você não vai acreditar",
+   "insano",
+   "destrói",
+   "segredo",
+   "adeus",
+   "!!!",
+   "100% garantido",
+   "fique rico"
+  ],
+  "de": [
+   "schockierend",
+   "unglaublich",
+   "krass",
+   "zerstört",
+   "geheimnis",
+   "tschüss",
+   "!!!",
+   "100% garantiert",
+   "reich werden"
+  ],
+  "fr": [
+   "choquant",
+   "vous n'allez pas croire",
+   "dingue",
+   "détruit",
+   "secret",
+   "adieu",
+   "!!!",
+   "100% garanti",
+   "devenir riche"
+  ]
+ },
+ "google_hl": {
+  "en": "en",
+  "vi": "vi",
+  "pt-BR": "pt-BR",
+  "de": "de",
+  "fr": "fr"
+ },
+ "trends_geo": {
+  "en": "US",
+  "vi": "VN",
+  "pt-BR": "BR",
+  "de": "DE",
+  "fr": "FR"
+ },
+ "disclosure": {
+  "en": "AI disclosure: this video uses an AI-generated voice and AI-assisted scripting; a human reviewed it. Unofficial, not affiliated with the companies mentioned.",
+  "vi": "Công khai AI: video dùng giọng đọc do AI tạo và kịch bản có AI hỗ trợ; đã được một người duyệt. Kênh độc lập, không liên kết với các công ty được nhắc đến.",
+  "pt-BR": "Aviso de IA: este vídeo usa voz gerada por IA e roteiro assistido por IA; revisado por uma pessoa. Canal independente, sem afiliação com as empresas citadas.",
+  "de": "KI-Hinweis: Dieses Video nutzt eine KI-generierte Stimme und KI-unterstützte Skripte; von einem Menschen geprüft. Unabhängig, nicht mit den genannten Firmen verbunden.",
+  "fr": "Mention IA : cette vidéo utilise une voix générée par IA et un script assisté par IA ; relu par une personne. Chaîne indépendante, sans lien avec les entreprises citées."
+ },
+ "stopwords": {
+  "en": [
+   "the",
+   "and",
+   "of",
+   "to",
+   "in",
+   "is",
+   "for",
+   "with",
+   "that",
+   "this",
+   "it",
+   "on",
+   "are",
+   "as",
+   "be",
+   "you",
+   "new",
+   "how"
+  ],
+  "vi": [
+   "và",
+   "của",
+   "là",
+   "có",
+   "cho",
+   "không",
+   "một",
+   "các",
+   "được",
+   "trong",
+   "với",
+   "này",
+   "để",
+   "những",
+   "khi",
+   "đã"
+  ],
+  "pt-BR": [
+   "de",
+   "que",
+   "e",
+   "o",
+   "a",
+   "para",
+   "com",
+   "um",
+   "uma",
+   "os",
+   "em",
+   "não",
+   "do",
+   "da",
+   "por",
+   "como",
+   "mais",
+   "é"
+  ],
+  "de": [
+   "der",
+   "die",
+   "und",
+   "das",
+   "ist",
+   "nicht",
+   "mit",
+   "ein",
+   "eine",
+   "zu",
+   "den",
+   "für",
+   "auf",
+   "sich",
+   "von",
+   "wie",
+   "auch"
+  ],
+  "fr": [
+   "le",
+   "la",
+   "les",
+   "et",
+   "de",
+   "des",
+   "est",
+   "pour",
+   "une",
+   "un",
+   "dans",
+   "que",
+   "qui",
+   "pas",
+   "sur",
+   "avec",
+   "vous",
+   "comment"
+  ]
+ },
+ "sections": {
+  "en": {
+   "new": "What is new",
+   "why": "Why it matters",
+   "try": "How to try it",
+   "faq": "FAQ",
+   "sources": "Sources"
+  },
+  "vi": {
+   "new": "Có gì mới",
+   "why": "Vì sao đáng chú ý",
+   "try": "Cách dùng thử",
+   "faq": "Câu hỏi thường gặp",
+   "sources": "Nguồn"
+  },
+  "pt-BR": {
+   "new": "O que há de novo",
+   "why": "Por que importa",
+   "try": "Como testar",
+   "faq": "Perguntas frequentes",
+   "sources": "Fontes"
+  },
+  "de": {
+   "new": "Was ist neu",
+   "why": "Warum es wichtig ist",
+   "try": "So probierst du es aus",
+   "faq": "Häufige Fragen",
+   "sources": "Quellen"
+  },
+  "fr": {
+   "new": "Ce qui change",
+   "why": "Pourquoi c'est important",
+   "try": "Comment l'essayer",
+   "faq": "Questions fréquentes",
+   "sources": "Sources"
+  }
+ },
+ "article_note": {
+  "en": "This guide was drafted with AI assistance from the sources listed above and reviewed by a person before publishing. It is independent and not affiliated with the companies mentioned.",
+  "vi": "Bài này được soạn với sự hỗ trợ của AI từ các nguồn nêu trên và được một người duyệt trước khi đăng. Trang độc lập, không liên kết với các công ty được nhắc đến.",
+  "pt-BR": "Este guia foi redigido com ajuda de IA a partir das fontes acima e revisado por uma pessoa antes da publicação. É independente e sem afiliação com as empresas citadas.",
+  "de": "Dieser Beitrag wurde mit KI-Unterstützung aus den oben genannten Quellen entworfen und vor der Veröffentlichung von einem Menschen geprüft. Unabhängig, nicht mit den genannten Firmen verbunden.",
+  "fr": "Ce guide a été rédigé avec l'aide de l'IA à partir des sources ci-dessus et relu par une personne avant publication. Indépendant, sans lien avec les entreprises citées."
+ },
+ "steps": {
+  "en": [
+   "WHAT'S NEW",
+   "WHY IT MATTERS",
+   "TRY IT",
+   "RECAP"
+  ],
+  "vi": [
+   "CÓ GÌ MỚI",
+   "VÌ SAO QUAN TRỌNG",
+   "DÙNG THỬ",
+   "TÓM TẮT"
+  ],
+  "pt-BR": [
+   "O QUE HÁ DE NOVO",
+   "POR QUE IMPORTA",
+   "TESTE",
+   "RESUMO"
+  ],
+  "de": [
+   "WAS IST NEU",
+   "WARUM WICHTIG",
+   "AUSPROBIEREN",
+   "FAZIT"
+  ],
+  "fr": [
+   "CE QUI CHANGE",
+   "POURQUOI",
+   "ESSAYER",
+   "RÉSUMÉ"
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉP 4",
+ "title": "C'est quoi un agent IA ? (Agent vs chatbot)",
+ "steps": [
+  "CHATBOT",
+  "AGENT",
+  "LA BOUCLE",
+  "PRÉCAUTIONS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Une IA qui parle",
+    "ou une qui AGIT ?"
+   ],
+   "say": "Une IA qui parle, ou une qui agit ?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP !",
+   "sub": "chatbot, ce n'est pas un AGENT",
+   "say": "Stop ! Un chatbot n'est pas un agent."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 réponse",
+   "label": "tu demandes, il répond",
+   "sub": "Chatbot : une étape à la fois",
+   "say": "Un chatbot répond à une question à la fois."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 25,
+   "color": "cyan",
+   "label": "CHATBOT",
+   "sub": "Tu guides chaque étape",
+   "say": "Tu guides chaque étape."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "AGENT",
+   "label": "planifie, utilise des outils, vérifie",
+   "sub": "Tu donnes l'objectif, il trouve la voie",
+   "say": "Un agent reçoit un objectif et planifie les étapes."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 100,
+   "color": "green",
+   "label": "PLUSIEURS ÉTAPES",
+   "sub": "Il agit sans que tu guides chacune",
+   "say": "Il enchaîne plusieurs étapes seul."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "COMMENT ÇA MARCHE ?",
+   "sub": "C'est quoi le truc ?",
+   "say": "Mais comment ça marche ?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "3",
+   "label": "étapes en boucle : penser, agir, observer",
+   "sub": "Se répète jusqu'à l'objectif",
+   "say": "Penser, agir, observer. On répète jusqu'au bout."
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 70,
+   "color": "orange",
+   "label": "AUTONOMIE ENCADRÉE",
+   "sub": "Les agents aussi se trompent",
+   "say": "Mais les agents se trompent aussi. Pose des limites."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 ASTUCES",
+   "items": [
+    "Donne un objectif clair",
+    "Limite les permissions",
+    "Relis le résultat"
+   ],
+   "sub": "Astuce 1 : objectif clair",
+   "say": "Astuce un : donne un objectif clair."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 ASTUCES",
+   "items": [
+    "Donne un objectif clair",
+    "Limite les permissions",
+    "Relis le résultat"
+   ],
+   "sub": "Astuce 2 : limite les accès",
+   "say": "Astuce deux : limite les accès."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 ASTUCES",
+   "items": [
+    "Donne un objectif clair",
+    "Limite les permissions",
+    "Relis le résultat"
+   ],
+   "sub": "Astuce 3 : relis le résultat",
+   "say": "Astuce trois : relis toujours le résultat."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉSUMÉ",
+   "items": [
+    "Le chatbot répond",
+    "L'agent exécute",
+    "Boucle : penser, agir, observer",
+    "Tu supervises"
+   ],
+   "sub": "Résumé",
+   "say": "Bref : le chatbot répond, l'agent exécute, et tu supervises."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "ÉPISODE SUIVANT",
+   "hint": "RAG : l'IA lit tes documents",
+   "sub": "Abonne-toi pour ne pas rater !",
+   "say": "Prochain : comment l'IA lit tes documents. Abonne-toi !"
+  }
+ ]
+}

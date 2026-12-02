@@ -1,0 +1,38 @@
+name: news-crawl
+# Every 30 min: crawl sources -> dedupe -> score -> commit changed JSON under pipeline/data. ~2-3 min/run (public repo = free minutes).
+# Pause: set repo variable NEWS_PAUSED=true (Settings > Secrets and variables > Actions > Variables) or "paused": true in pipeline/config.json.
+on:
+  schedule: [{ cron: "7,37 * * * *" }]
+  workflow_dispatch:
+    inputs:
+      force: { description: "ignore per-source poll intervals", type: boolean, default: false }
+permissions: { contents: write, actions: write }
+concurrency: { group: news-data, cancel-in-progress: false }
+jobs:
+  crawl:
+    if: ${{ vars.NEWS_PAUSED != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4            # ETags / robots.txt / autosuggest cache: never committed
+        with: { path: pipeline/.cache, key: "news-cache-${{ github.run_id }}", restore-keys: "news-cache-" }
+      - name: Offline self-tests (manual runs only)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python3 pipeline/selftest.py
+      - name: Crawl + dedupe + score
+        run: python3 pipeline/run.py crawl ${{ inputs.force && '--force' || '' }}
+      - name: Commit only if JSON changed
+        run: |
+          git config user.name "autoviral-news-bot"; git config user.email "news-bot@users.noreply.github.com"
+          git add pipeline/data
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "news: crawl $(date -u +%FT%H:%MZ)" && git pull --rebase -q && git push; fi
+      - name: Breaking story? kick off drafting now
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          n=$(python3 pipeline/run.py newbreaking)
+          echo "breaking without draft: $n"
+          if [ "$n" -gt 0 ]; then gh workflow run news-draft.yml -f breaking_only=true; fi

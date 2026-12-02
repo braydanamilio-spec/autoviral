@@ -1,0 +1,51 @@
+---
+id: ai
+title: Công khai nội dung AI
+short: Công khai nội dung AI
+description: Cách AI được dùng để soạn thảo, tạo sơ đồ và lồng tiếng video trên AI Step Guide, việc con người rà soát và các giới hạn.
+effective: 2026-12-02
+updated: 2026-12-02
+---
+
+AI Step Guide dạy mọi người dùng công cụ AI, vì vậy chúng tôi minh bạch về cách chính mình dùng chúng. Trang này giải thích trí tuệ nhân tạo tham gia vào bài viết, hình ảnh và video ở đâu, con người rà soát ra sao và có những giới hạn nào.
+
+## 1. AI được dùng ở đâu
+
+- **Soạn thảo văn bản:** chúng tôi dùng mô hình ngôn ngữ AI để hỗ trợ lập dàn ý, soạn bản nháp giải thích và chỉnh câu chữ. Bản nháp không được đăng nguyên trạng.
+- **Hình ảnh và sơ đồ:** nhiều sơ đồ, biểu đồ và hình minh họa được tạo bằng mã (ví dụ đồ họa SVG sinh ra từ tập lệnh) thay vì chụp hay vẽ tay. Một số hình có thể được tạo bằng công cụ ảnh AI. Chúng tôi không trình bày hình do máy tạo như ảnh chụp sự kiện hay người thật.
+- **Lồng tiếng video:** giọng đọc trong video do AI chuyển văn bản thành giọng nói tạo ra, không phải bản ghi âm của người thật.
+- **Dịch thuật:** bản tiếng Anh và tiếng Việt của các trang có thể được tạo với sự hỗ trợ của AI và được người kiểm tra.
+
+## 2. Rà soát của con người
+
+Một người làm việc cho {{operator}} rà soát nội dung trước khi đăng. Rà soát nghĩa là kiểm tra các bước có mạch lạc, nhận định có hợp lý, tên sản phẩm và tính năng khớp với những gì chúng tôi xác minh được tại thời điểm viết, và không có gì gây nguy hiểm hay sai lệch. Rà soát giảm lỗi nhưng không thể loại bỏ hoàn toàn.
+
+## 3. Nhãn cho phương tiện tổng hợp
+
+Chúng tôi gắn nhãn nội dung do AI tạo khi cần thiết:
+
+- Video có lời đọc do AI tạo sẽ ghi rõ trong phần mô tả hoặc trên màn hình, và chúng tôi dùng tùy chọn "nội dung bị thay đổi hoặc tổng hợp" của YouTube và Meta khi áp dụng.
+- Chúng tôi không dùng giọng nói hoặc khuôn mặt tổng hợp để mạo danh người thật, hay gợi ý rằng người thật đã nói hoặc làm điều gì.
+- Sơ đồ do máy tạo được mô tả trong văn bản thay thế.
+
+Cách làm này phù hợp xu hướng chính sách nền tảng và các quy định mới về phương tiện tổng hợp, gồm nghĩa vụ minh bạch trong Đạo luật AI của EU khi áp dụng với chúng tôi.
+
+## 4. Giới hạn và sai sót
+
+Hệ thống AI có thể tạo ra văn bản nghe tự tin nhưng sai, lỗi thời hoặc thiếu. Công cụ cũng thay đổi tính năng, giới hạn và giá mà không báo trước. Hãy coi nội dung của chúng tôi là điểm khởi đầu. Hãy xác minh chi tiết quan trọng trong tài liệu chính thức của công cụ và thử các bước trên dữ liệu không quan trọng trước. Xem thêm [Miễn trừ trách nhiệm](/vi/mien-tru-trach-nhiem/).
+
+## 5. Không phải tư vấn chuyên môn
+
+Không nội dung nào ở đây là tư vấn đầu tư, tài chính, y tế, pháp lý, thuế hay an ninh, và không nên dựa vào nội dung có AI hỗ trợ như vậy. Nếu cần tư vấn các lĩnh vực này, hãy hỏi chuyên gia có trình độ. Nếu bạn xử lý dữ liệu cá nhân hoặc bảo mật bằng công cụ AI, hãy kiểm tra điều khoản riêng tư của công cụ và nghĩa vụ pháp lý của bạn.
+
+## 6. Dữ liệu của bạn và AI
+
+Trang tìm kiếm và công cụ ước tính token trên website chạy ngay trong trình duyệt của bạn và không gửi những gì bạn nhập đi đâu. Chúng tôi không đưa thông tin của khách truy cập vào hệ thống AI. Chi tiết xem [Chính sách quyền riêng tư](/vi/chinh-sach-rieng-tu/).
+
+## 7. Sản phẩm AI của bên thứ ba
+
+Tên sản phẩm AI thuộc về chủ sở hữu. Việc xuất hiện trong nội dung của chúng tôi không có nghĩa là liên kết, chứng thực hay tài trợ, trừ khi chúng tôi nêu rõ. Xem [Công khai Affiliate và Thu nhập](/vi/cong-khai-affiliate/).
+
+## 8. Cách báo lỗi
+
+Nếu bạn thấy lỗi sự kiện, bước đã lỗi thời, phương tiện gắn nhãn sai hoặc nội dung gây hại, hãy báo cho chúng tôi qua {{contact}}, kèm địa chỉ trang và nội dung sai. Chúng tôi sẽ xem xét, sửa hoặc gỡ nội dung, và ghi chú trên trang với các chỉnh sửa quan trọng. Vấn đề bản quyền được xử lý theo [Bản quyền, DMCA và gỡ bỏ nội dung](/vi/ban-quyen-va-go-bo/).

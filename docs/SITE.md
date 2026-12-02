@@ -1,0 +1,90 @@
+# SITE — AI Step Guide hub website
+
+Static site, stdlib-Python generator. Source: `site/`, output: `site/public/` (committed, so deploy needs no build).
+
+## Layout
+```
+site/build.py          generator (python3 site/build.py)
+site/config.json       base_url (default https://aistepguide.com), facebook_pages (empty = hidden)
+site/strings.json      UI strings en/vi + stub pt/de/fr
+site/static/style.css  dark-neon theme (hashed filename on build)
+site/content/<lang>/{articles,resources,pages}/*.md   front matter + markdown subset
+site/firebase.json     hosting config (site id `aistepguide`, clean URLs, cache + security headers)
+site/public/           generated output
+```
+Languages: `en` at `/`, `vi` at `/vi/` (16 guides, 12 resources, 6 pages each), stub landing pages `/pt/ /de/ /fr/` (hreflang + switcher). Pairs across languages are matched by the `id` front-matter field. Channel names/handles come from `config/channels.json` + `brand/channels.copy.json` (no owner emails are copied). Avatars/OG image are generated from `brand/out/` with Pillow if available.
+
+## SEO features (generator)
+- Per page: unique title (<=60) + description (<=155), canonical, hreflang (EN<->VI, plus pt/de/fr on home), OG/Twitter (own 1200x630 image per article), JSON-LD (Organization, WebSite+SearchAction, Article, BreadcrumbList, FAQPage), inline CSS, manifest, favicon.
+- Articles: 3 self-drawn SVG figures (flow, at-a-glance, key takeaways; generated from `site/taxonomy.json`), TOC, tags + category pages (`/topics/`, `/tags/`), "Last verified", method box, sources list (verified authoritative links), auto contextual internal links (anchors in `taxonomy.json`), "Keep reading".
+- Site: `/tools/` token estimator (client JS, nothing sent anywhere), `/search/` client-side search over `/search-index.json` (noindex), sitemap with lastmod + hreflang, robots, RSS per language, 404.
+- Audit: `python3 site/seo_audit.py` (stdlib) checks titles/descriptions/H1/heading order/canonical/hreflang reciprocity/OG/JSON-LD/images/links/orphans/sitemap/size/word count (>=1200)/figures (>=3)/internal links (>=5). Must print FAIL=0 before deploy. Launch steps: `docs/SEO-LAUNCH.md`.
+
+## Build / change base URL
+```bash
+python3 site/build.py                                  # base https://aistepguide.com
+SITE_BASE_URL=https://aistepguide.web.app python3 site/build.py   # for a preview deploy
+```
+The build checks internal links, article length (>= 900 words) and meta lengths; WARN lines = fix before deploy.
+
+## Add content
+- New guide: `site/content/en/articles/<slug>.md` + `.../vi/articles/<vi-slug>.md` with the same `id`; front matter: `id,title,description,date,order,resource,related`. FAQ = last section `## FAQ` (vi: `## Câu hỏi thường gặp`) with `### question` entries -> FAQPage JSON-LD.
+- Resource: `resources/<slug>.md` with the same `id` as the article; published as printable page `/resources/<slug>/` and download `/resources/<slug>.md`.
+- Facebook Pages: put full URLs in `site/config.json -> facebook_pages` and rebuild; buttons appear automatically.
+- Affiliate links: when real ones exist, add them with `rel="sponsored"` text in the article and update `affiliate-disclosure`.
+
+## DNS records (status: NOT yet confirmed from Firebase Console)
+The domain has not been added in Firebase yet: the Chrome session is signed in to the wrong Google account and switching accounts was blocked by the permission classifier. The Firebase project owner account (the one that owns `autoviral-studio-qk`) must open Console -> Hosting -> site `aistepguide` -> **Add custom domain** -> `aistepguide.com` (then `www.aistepguide.com` -> "Redirect to aistepguide.com"). Console then shows the authoritative records; copy those into Dynadot. Firebase normally asks for: `@` TXT `hosting-site=aistepguide` (verification), `@` A `199.36.158.100` (current IP shown by Console), `www` CNAME `aistepguide.web.app.` (or the redirect option). Remove Dynadot Parking/forwarding records first.
+
+## Hosting plan (recommended: Firebase Hosting, free Spark plan)
+Same project as the dashboard: `autoviral-studio-qk` (second site, so the dashboard URL stays unchanged).
+
+1. Create the site once: `firebase hosting:sites:create aistepguide --project autoviral-studio-qk` (URL becomes `https://aistepguide.web.app`; if the ID is taken pick another and edit `site/firebase.json` -> `hosting.site`).
+2. Deploy (Firebase CLI crash workaround from CLAUDE.md):
+```bash
+cd autoviral/site
+mkdir -p $TMPDIR/cfg/configstore && cp ~/.config/configstore/firebase-tools.json $TMPDIR/cfg/configstore/
+XDG_CONFIG_HOME=$TMPDIR/cfg firebase deploy --only hosting --project autoviral-studio-qk
+rm -rf $TMPDIR/cfg
+```
+3. Custom domain (after the owner buys `aistepguide.com` at Dynadot): Firebase Console -> Hosting -> site `aistepguide` -> **Add custom domain** -> enter `aistepguide.com`. Console shows the exact records to add (it is authoritative; the values below are what it normally asks for):
+
+| Host | Type | Value |
+| --- | --- | --- |
+| `@` | TXT | verification string shown by Firebase (`hosting-site=aistepguide`) |
+| `@` | A | `199.36.158.100` (Firebase shows the current IP(s); use those) |
+| `www` | CNAME | `aistepguide.web.app.` (or add `www.aistepguide.com` in Console and choose "Redirect to aistepguide.com") |
+
+Dynadot: My Domains -> Manage -> **DNS Settings** -> Dynadot DNS -> add the rows above, remove any parked/forwarding A records first, save. Propagation can take minutes to a few hours; Firebase then issues the HTTPS certificate automatically. Then rebuild with the default base URL (`python3 site/build.py`) and redeploy so canonical/sitemap use `https://aistepguide.com`.
+
+### Alternative: GitHub Pages
+Repo `braydanamilio-spec/autoviral`, publish `site/public` via a Pages workflow, add `CNAME` file `aistepguide.com`. Dynadot records: `@` A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` CNAME `braydanamilio-spec.github.io.`. Firebase is preferred (no workflow, headers, instant rollbacks).
+
+## Free-tier budget (keep 100% free)
+- Plan: Firebase **Spark** only, no billing account linked. No Cloud Functions, Storage or any metered service. Fonts = system stack, no JS framework, no video.
+- Weight (measured 2026-12-02): `site/public` about 1.4 MB total; the heaviest page is about 7 KB gzip HTML + 2.8 KB gzip CSS (+ <6 KB avatars, OG image 31 KB only fetched by crawlers). So one visit is roughly 10-20 KB over the wire.
+- Caching: `/assets/**` immutable 1 year (hashed filename), `/img/**` 7 days, HTML 5 min (see `site/firebase.json`). Firebase serves gzip/brotli automatically.
+- Spark Hosting limits (check current values at firebase.google.com/pricing): about 10 GB storage and about 360 MB/day transfer. At ~15 KB per visit that is on the order of 20k+ page views/day before hitting the cap. If it is ever hit, the site just returns an error until the next day, nothing is billed.
+- Free fallback if traffic outgrows it: deploy the same `site/public` to **Cloudflare Pages** (free, unmetered bandwidth) or GitHub Pages and point the DNS there (A/CNAME records in Dynadot; Firebase can stay as the `/admin/` host).
+- `/admin/` + Firestore (owner only): Spark gives 50k reads / 20k writes / 20k deletes per day. The dashboard uses 3 `onSnapshot` listeners (billed per document read when data changes, not polling), fine for one user; avoid adding `setInterval` polling or full-collection re-reads.
+
+## After going live (owner)
+1. Google Search Console: add property `aistepguide.com` (DNS TXT verify) and submit `https://aistepguide.com/sitemap.xml`.
+2. Put `https://aistepguide.com` in the YouTube channel link section and Facebook Page "Website" field (5 channels / 5 Pages).
+3. Optional later: Bing Webmaster Tools, a real contact form (replace the "coming soon" text in `pages/contact`), analytics (update the privacy policy first).
+
+## Rules kept
+Free-tier only, no secrets or emails in tracked files, no external JS/CSS frameworks (system fonts, one hashed CSS file, no JS except the print button), Pillow only at build time.
+
+## Legal pages and placeholders (REFERENCE TEMPLATES, not legal advice)
+EN + VI: Privacy, Terms, Cookie policy, Affiliate and earnings disclosure, AI-content disclosure, Disclaimer, Copyright/DMCA and takedown, Imprint and contact, Accessibility statement (footer "Legal" column; each has effective date, last updated, TOC, WebPage JSON-LD, hreflang, in the sitemap). pt/de/fr footers link the English versions and label them "(EN)".
+**These are reference drafts. Have a local lawyer review them before commercial use, before adding analytics/ads/affiliate links/forms, and when the operator or country is known.**
+Owner must fill (in `site/config.json`, then rebuild): `operator` (legal name of the person/entity), `country`, `governing_law` (law + courts), `contact_email` (shown obfuscated as `name [at] domain [dot] tld`; use an email at the new domain, do not commit a personal one without deciding to). Empty values render a visible "[... to be completed]" placeholder. Also: register a DMCA designated agent with the US Copyright Office if you want the safe harbor, and update `legal_effective`/page dates when text changes.
+No cookies are set today; the only browser storage is `localStorage` keys `lang` (manual language choice) and `langbar` (banner dismissed), described in the privacy and cookie pages. If analytics or ads are added later, update both pages first and add a consent banner.
+
+## Language detection (client-side, no IP geolocation)
+Inline script on pages that have alternates: reads `navigator.languages` (time zone only as fallback when no supported language is listed). Auto-redirect happens only from an English page, only on the first visit (no stored `lang`), never for bots/webdriver/empty language list/same-site referrer, and only to a fully translated language (vi). pt/de/fr show a dismissible banner linking to their landing page. No 301/302 by IP; hreflang + x-default=EN stay in the HTML. The header dropdown and footer list are plain links (work without JS) and save the manual choice in `localStorage.lang`.
+Test (mocked navigator on the deployed page, 2026-12-02): vi-VN -> redirect /vi/; en-US -> stay; pt-BR/de/fr -> banner to /pt/ /de/ /fr/; ja + UTC -> stay EN; ja + Asia/Ho_Chi_Minh -> /vi/ (fallback); empty list -> stay; Googlebot UA -> stay; stored lang=en -> stay; internal referrer -> stay; already on /vi/ -> stay. All as designed.
+
+## Domain status
+`aistepguide.com` serves HTTPS 200 from Firebase Hosting; http redirects 301 to https. `www.aistepguide.com` returned 502 on 2026-12-02 (add/redirect www in Firebase Console). `aistepguide.web.app` still serves the same site (canonical points to .com); a host-specific 301 is not possible in one Hosting site.

@@ -1,0 +1,149 @@
+{
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 4",
+ "title": "What is an AI agent? (Agent vs chatbot)",
+ "steps": [
+  "CHATBOT",
+  "AGENT",
+  "THE LOOP",
+  "PRECAUTIONS"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "An AI that only talks",
+    "or one that DOES?"
+   ],
+   "say": "An AI that only talks, or one that does?"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP!",
+   "sub": "a chatbot is not an AGENT",
+   "say": "Stop! A chatbot isn't an agent."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 reply",
+   "label": "you ask, it answers",
+   "sub": "Chatbot: one step at a time",
+   "say": "A chatbot answers one question at a time."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 25,
+   "color": "cyan",
+   "label": "CHATBOT",
+   "sub": "You drive each step",
+   "say": "You drive every step."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "AGENT",
+   "label": "plans, uses tools, checks",
+   "sub": "You set the goal, it finds the way",
+   "say": "An agent gets a goal and plans the steps."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 100,
+   "color": "green",
+   "label": "MANY STEPS",
+   "sub": "It acts without you guiding each one",
+   "say": "It runs several steps on its own."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "HOW DOES IT WORK?",
+   "sub": "What's the trick?",
+   "say": "But how does it work?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "3",
+   "label": "steps in a loop: think, act, observe",
+   "sub": "Repeats until the goal is met",
+   "say": "Think, act, observe. Repeat until done."
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 70,
+   "color": "orange",
+   "label": "AUTONOMY WITH LIMITS",
+   "sub": "Agents make mistakes too",
+   "say": "But agents make mistakes too. Set limits."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPS",
+   "items": [
+    "Give a clear goal",
+    "Limit permissions",
+    "Review the result"
+   ],
+   "sub": "Tip 1: clear goal",
+   "say": "Tip one: give a clear goal."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPS",
+   "items": [
+    "Give a clear goal",
+    "Limit permissions",
+    "Review the result"
+   ],
+   "sub": "Tip 2: limit permissions",
+   "say": "Tip two: limit permissions."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPS",
+   "items": [
+    "Give a clear goal",
+    "Limit permissions",
+    "Review the result"
+   ],
+   "sub": "Tip 3: review the result",
+   "say": "Tip three: always review the result."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Chatbots reply",
+    "Agents run steps",
+    "Loop: think, act, observe",
+    "You supervise"
+   ],
+   "sub": "Recap",
+   "say": "In short: chatbots reply, agents execute, and you supervise."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "NEXT EPISODE",
+   "hint": "RAG: AI reads your documents",
+   "sub": "Follow so you don't miss it!",
+   "say": "Next: how AI reads your documents. Follow the channel!"
+  }
+ ]
+}

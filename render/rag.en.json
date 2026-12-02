@@ -1,0 +1,149 @@
+{
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 5",
+ "title": "How does AI read your documents? (RAG)",
+ "steps": [
+  "THE PROBLEM",
+  "SEARCH",
+  "ANSWER",
+  "BEST PRACTICES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "The AI doesn't know",
+    "your documents?"
+   ],
+   "say": "The AI doesn't know your documents? There's a fix."
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP!",
+   "sub": "the fix is called RAG",
+   "say": "Stop! The fix is called RAG."
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "UNKNOWN",
+   "label": "your files weren't in training",
+   "sub": "It only knows what it learned",
+   "say": "The AI only knows what it learned in training."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 15,
+   "color": "red",
+   "label": "KNOWS YOUR DATA",
+   "sub": "Almost nothing about you",
+   "say": "About your data, almost nothing."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "search first, answer after",
+   "sub": "Retrieval-Augmented Generation",
+   "say": "With RAG, the AI searches first, then answers."
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 60,
+   "color": "cyan",
+   "label": "RELEVANT PASSAGES",
+   "sub": "Only the useful bits go in",
+   "say": "Only relevant passages enter the chat."
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "HOW DOES IT WORK?",
+   "sub": "What are the steps?",
+   "say": "But how does it work in practice?"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "3",
+   "label": "steps: search, add, answer",
+   "sub": "Your question becomes a search",
+   "say": "It finds passages, adds them, and answers."
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 85,
+   "color": "green",
+   "label": "ANSWER WITH SOURCE",
+   "sub": "You can check where it came from",
+   "say": "And you can check where the answer came from."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPS",
+   "items": [
+    "Organized documents",
+    "Ask for the source",
+    "Check the answer"
+   ],
+   "sub": "Tip 1: organized documents",
+   "say": "Tip one: keep documents organized."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPS",
+   "items": [
+    "Organized documents",
+    "Ask for the source",
+    "Check the answer"
+   ],
+   "sub": "Tip 2: ask for the source",
+   "say": "Tip two: always ask for the source."
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPS",
+   "items": [
+    "Organized documents",
+    "Ask for the source",
+    "Check the answer"
+   ],
+   "sub": "Tip 3: check the answer",
+   "say": "Tip three: check the answer."
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "AI doesn't know your data",
+    "RAG searches first",
+    "Only useful passages",
+    "Check the source"
+   ],
+   "sub": "Recap",
+   "say": "In short: the AI doesn't know your data, RAG searches first, you check the source."
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "NEXT EPISODE",
+   "hint": "Coming soon: a new AI topic",
+   "sub": "Follow so you don't miss it!",
+   "say": "Soon, another AI topic. Follow the channel!"
+  }
+ ]
+}
