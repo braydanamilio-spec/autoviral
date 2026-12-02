@@ -65,6 +65,8 @@ K.fillModels=function(sel,models,provs,cur){
  Object.keys(g).forEach(function(p){var og=document.createElement('optgroup');og.label=provs[p].name;g[p].forEach(function(m){var o=document.createElement('option');o.value=m.id;o.textContent=m.n+(m.dep?' ('+K.t('deprecated')+')':'');og.appendChild(o)});sel.appendChild(og)});
  if(cur)sel.value=cur};
 K.badge=function(el,d){el.textContent=K.t('updated')+': '+d.updated};
+/* remember visited tools for the hub's Continue row (local only) */
+try{var rm=location.pathname.match(/\/apps\/([a-z0-9-]+)\/$/);if(rm&&rm[1]!=='assets'){var rr=JSON.parse(localStorage.getItem('apps:recent')||'[]');if(!Array.isArray(rr))rr=[];rr=[rm[1]].concat(rr.filter(function(x){return x!==rm[1]})).slice(0,8);localStorage.setItem('apps:recent',JSON.stringify(rr))}}catch(e){}
 /* wire generic [data-copy] / [data-share] buttons */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-share]');if(b)K.share(b)});
 })();
