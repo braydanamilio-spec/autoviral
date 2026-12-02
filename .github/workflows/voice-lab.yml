@@ -28,7 +28,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py hdeng
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-hdeng, path: render/voice_lab/out/hdeng, retention-days: 14, if-no-files-found: ignore }
   d2-qwen:
     if: ${{ inputs.mode == 'design2' }}
@@ -47,7 +47,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py design2 qwen
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-design2-qwen, path: render/voice_lab/out/design2_qwen, retention-days: 14, if-no-files-found: ignore }
   d2-kokoro:
     if: ${{ inputs.mode == 'design2' }}
@@ -66,7 +66,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py design2 cons-kokoro
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-design2-cons-kokoro, path: render/voice_lab/out/design2_cons-kokoro, retention-days: 14, if-no-files-found: ignore }
   d2-vieneu:
     if: ${{ inputs.mode == 'design2' }}
@@ -85,7 +85,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py design2 cons-vieneu
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-design2-cons-vieneu, path: render/voice_lab/out/design2_cons-vieneu, retention-days: 14, if-no-files-found: ignore }
   cv-ref:
     if: ${{ inputs.mode == 'clonevi' }}
@@ -102,7 +102,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py clonevi ref
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-clonevi-ref, path: render/voice_lab/out/clonevi_ref, retention-days: 14, if-no-files-found: ignore }
   cv-clone:
     if: ${{ inputs.mode == 'clonevi' }}
@@ -124,7 +124,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py clonevi clone
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-clonevi-clone, path: render/voice_lab/out/clonevi_clone, retention-days: 14, if-no-files-found: ignore }
   cv-design:
     if: ${{ inputs.mode == 'clonevi' }}
@@ -141,7 +141,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py clonevi design
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-clonevi-design, path: render/voice_lab/out/clonevi_design, retention-days: 14, if-no-files-found: ignore }
   v2-vieneu:
     if: ${{ inputs.mode == 'voices2' }}
@@ -158,7 +158,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py voices2 vieneu
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-voices2-vieneu, path: render/voice_lab/out/voices2_vieneu, retention-days: 14, if-no-files-found: ignore }
   v2-qwen:
     if: ${{ inputs.mode == 'voices2' }}
@@ -175,7 +175,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py voices2 qwen
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-voices2-qwen, path: render/voice_lab/out/voices2_qwen, retention-days: 14, if-no-files-found: ignore }
   v2-design:
     if: ${{ inputs.mode == 'voices2' }}
@@ -192,7 +192,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py voices2 design
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-voices2-design, path: render/voice_lab/out/voices2_design, retention-days: 14, if-no-files-found: ignore }
   analyze:
     if: ${{ inputs.mode == 'analyze' }}
@@ -212,7 +212,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
       - run: pip install -q numpy librosa soundfile faster-whisper
       - run: python lab.py analyze
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-analysis, path: render/voice_lab/out/analysis, retention-days: 14 }
   emo-vieneu:
     if: ${{ inputs.mode == 'emotion' }}
@@ -229,7 +229,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py emotion vieneu
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-emotion-vieneu, path: render/voice_lab/out/emotion_vieneu, retention-days: 14, if-no-files-found: ignore }
   emo-kokoro:
     if: ${{ inputs.mode == 'emotion' }}
@@ -246,7 +246,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py emotion kokoro
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-emotion-kokoro, path: render/voice_lab/out/emotion_kokoro, retention-days: 14, if-no-files-found: ignore }
   r2-vieneu:
     if: ${{ inputs.mode == 'round2' }}
@@ -263,7 +263,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py r2 vieneu
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-r2vieneu, path: render/voice_lab/out/r2vieneu, retention-days: 14, if-no-files-found: ignore }
   r2-qwenvi:
     if: ${{ inputs.mode == 'round2' }}
@@ -280,7 +280,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py r2 qwenvi
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-r2qwenvi, path: render/voice_lab/out/r2qwenvi, retention-days: 14, if-no-files-found: ignore }
   r2-kokoro:
     if: ${{ inputs.mode == 'round2' }}
@@ -297,7 +297,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py r2 kokoro
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-r2kokoro, path: render/voice_lab/out/r2kokoro, retention-days: 14, if-no-files-found: ignore }
   vtune:
     if: ${{ inputs.mode == 'vtune' }}
@@ -312,7 +312,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q soundfile numpy faster-whisper && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
       - run: python lab.py vtune
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-vtune, path: render/voice_lab/out/vtune, retention-days: 14 }
   chatterbox:
     if: ${{ inputs.mode == 'expressive' }}
@@ -329,7 +329,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py expr chatterbox
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-chatterbox, path: render/voice_lab/out/chatterbox, retention-days: 14, if-no-files-found: ignore }
   qwen3:
     if: ${{ inputs.mode == 'expressive' }}
@@ -346,7 +346,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py expr qwen3
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-qwen3, path: render/voice_lab/out/qwen3, retention-days: 14, if-no-files-found: ignore }
   vieneu-only:
     if: ${{ inputs.mode == 'vieneu' }}
@@ -361,7 +361,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
       - run: python lab.py vieneu
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-vieneu, path: render/voice_lab/out/vieneu, retention-days: 14 }
   andrew:
     if: ${{ inputs.mode == 'andrew' }}
@@ -373,7 +373,7 @@ jobs:
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts
       - run: python lab.py andrew
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-andrew, path: render/voice_lab/out/andrew, retention-days: 14 }
   quick-vi:
     if: ${{ inputs.mode == 'quick-vi' }}
@@ -385,9 +385,9 @@ jobs:
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts
       - run: python lab.py quick
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-vi, path: render/voice_lab/out/blind, retention-days: 14 }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-vi-key, path: render/voice_lab/out/key, retention-days: 14 }
   light:   # edge-tts + Piper + Kokoro (CPU)
     if: ${{ inputs.mode == 'full' }}
@@ -407,7 +407,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py synth kokoro
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: raw-light, path: render/voice_lab/raw, retention-days: 3 }
 
   vieneu:
@@ -425,7 +425,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py synth vieneu
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: raw-vieneu, path: render/voice_lab/raw, retention-days: 3, if-no-files-found: ignore }
 
   vixtts:
@@ -445,7 +445,7 @@ jobs:
         continue-on-error: true
       - run: rm -rf raw/vi/edge_namminh   # only the viXTTS result goes into the artifact
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: raw-vixtts, path: render/voice_lab/raw, retention-days: 3, if-no-files-found: ignore }
 
   merge:
@@ -470,7 +470,7 @@ jobs:
         continue-on-error: true
       - run: python lab.py karaoke
         continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab, path: render/voice_lab/out/blind, retention-days: 14 }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: voice-lab-key, path: render/voice_lab/out/key, retention-days: 14 }

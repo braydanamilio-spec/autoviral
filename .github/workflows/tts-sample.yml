@@ -56,7 +56,7 @@ jobs:
         run: |
           python3 render/tts.py --sample "$LANG_" --out out/tts-sample/fb --fmt "$FMT" --fallback
           cp out/tts-sample/fb/*.fallback-*.mp3 out/tts-sample/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "tts-sample-${{ matrix.lang }}", path: "out/tts-sample/*.mp3", retention-days: 14 }
   collect:
     needs: sample
@@ -65,5 +65,5 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { pattern: "tts-sample-*", path: tts-sample, merge-multiple: true }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: tts-sample, path: "tts-sample/*.mp3", retention-days: 14 }

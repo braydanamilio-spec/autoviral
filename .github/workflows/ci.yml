@@ -116,7 +116,7 @@ jobs:
       - name: Committed site/public is up to date with the generator
         run: git diff --stat --exit-code -- site/public | tail -20
         continue-on-error: true   # advisory until the website session confirms the build is deterministic
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: site-public, path: site/public, retention-days: 3 }
 
   content-lint:
@@ -144,7 +144,7 @@ jobs:
         with: { node-version: '20' }
       - name: Lighthouse CI (home, article, tools, ar, ja, 404; perf>=95 a11y>=95)
         run: npx --yes @lhci/cli@0.14.0 autorun --config=tests/lighthouserc.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: lighthouse, path: .lighthouseci, retention-days: 7 }
 

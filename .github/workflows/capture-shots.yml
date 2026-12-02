@@ -30,7 +30,7 @@ jobs:
           [ -n "${{ inputs.only }}" ] && ARGS="$ARGS --only ${{ inputs.only }}"
           [ "${{ inputs.expired_only }}" = "true" ] && ARGS="$ARGS --expired"
           python scripts/capture_shots.py $ARGS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shots
           path: render/assets/shots

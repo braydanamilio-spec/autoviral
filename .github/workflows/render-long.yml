@@ -66,7 +66,7 @@ jobs:
       - uses: actions/cache/save@v4
         if: always()
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-${{ github.run_id }}" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "audio-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}", path: out/audio-long, retention-days: 3 }
   render:
     needs: [plan, tts]
@@ -113,7 +113,7 @@ jobs:
       - uses: actions/cache/save@v4
         if: always()
         with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.slug }}-${{ matrix.lang }}" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: long-${{ matrix.slug }}-${{ matrix.lang }}
           path: |

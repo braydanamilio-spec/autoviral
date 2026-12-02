@@ -77,7 +77,7 @@ jobs:
               s = json.load(open(f)); note = ("TEMPORARY free voice" if s.get("mode") == "edge" else "") + (" API error: " + str(s["api_error"])[:120] if s.get("api_error") else "")
               print(f"| {s['script']} | {s.get('voice_tag') or 'default'} | x{s['tempo']} | {s['cache_hits']}/{s['scenes']} ({int(s['cache_hit_rate']*100)}%) | {s['chars_needed']} | {s.get('chars_generated', 0)} | {s.get('el_used')} / {s.get('el_limit')} ({s.get('el_left')}) | {note} |")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: videos-${{ inputs.slug }}
           path: |
