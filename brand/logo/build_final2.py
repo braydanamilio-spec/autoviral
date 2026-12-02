@@ -14,7 +14,7 @@ ACC = {"pt-BR": "#22d3ee", "en": "#facc15", "de": "#4ade80", "fr": "#fb923c", "v
 def glow(im, cx, cy, r, color, a):
     """soft radial glow (alpha a 0..1) composited onto RGBA im"""
     rad = Image.radial_gradient("L").resize((int(2*r), int(2*r)), Image.BICUBIC)
-    m = rad.point(lambda v: int(max(0, 255 - v*255/255)**1.6/255**0.6 * a))   # 1 at centre -> 0 at edge
+    m = rad.point(lambda v: int(max(0, 255 - min(255, v*1.45))**1.6/255**0.6 * a))   # 1 at centre -> 0 at edge
     lay = Image.new("RGBA", m.size, rgb(color) + (0,)); lay.putalpha(m)
     tmp = Image.new("RGBA", im.size, (0, 0, 0, 0)); tmp.paste(lay, (int(cx - r), int(cy - r)))
     im.alpha_composite(tmp)
@@ -196,15 +196,15 @@ def pill(d, x, y, text, f, fg, border=None, fill=None, padx=None, pady=None):
     d.text((x + padx - tb[0], y + pady - f.getbbox("A")[1] + f.size*0.0), text, font=f, fill=fg)
     return w, h
 
-def lockup2(im, W, H, sw, sh, lang, accent):
-    name, tag = NAMES[lang], TAGS[lang]; wide = sw/sh > 3
+def lockup2(im, W, H, sw, sh, lang, accent, tile=None, texts=None):
+    name, tag = (texts[0], texts[1]) if texts else (NAMES[lang], TAGS[lang]); LN = texts[2] if texts else LANGNAME[lang]; wide = sw/sh > 3
     mh = sh*(0.74 if wide else 0.56); gap = sh*0.14
     avail = sw*0.93 - mh*1.1 - gap*1.2; nsz = sh*(0.40 if wide else 0.30)
     d = ImageDraw.Draw(im)
     while True:
         fn = fnt(nsz); fp = fnt(nsz*0.22); fg = fnt(nsz*0.34, False); fc = fnt(nsz*0.22)
-        chips = TOPICS[lang]; cw = sum(fc.getbbox(c)[2] + fc.size*1.1 + fc.size*0.5 for c in chips)
-        tw = max(d.textlength(name, font=fn), d.textlength(tag, font=fg), cw, d.textlength(LANGNAME[lang], font=fp) + fp.size*1.1)
+        chips = texts[3] if texts else TOPICS[lang]; cw = sum(fc.getbbox(c)[2] + fc.size*1.1 + fc.size*0.5 for c in chips)
+        tw = max(d.textlength(name, font=fn), d.textlength(tag, font=fg), cw, d.textlength(LN, font=fp) + fp.size*1.1)
         g = nsz*0.17; hp = fp.size*1.56; hc = fc.size*1.56
         nb = fn.getbbox(name); nh = nb[3] - nb[1]; gb = fg.getbbox(tag); gh = gb[3] - gb[1]
         blk = hp + g + nh + g + gh + g*1.2 + hc
@@ -215,13 +215,17 @@ def lockup2(im, W, H, sw, sh, lang, accent):
     tl = L.tf(M.place("c2", 0, 0, mh, "dark")[0], x0, cy - mh/2, 1)
     gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); glow(gl, x0 + mh/2, cy, mh*0.95, accent, 0.45); glow(gl, x0 + mh/2, cy, mh*0.8, "#00f3ff", 0.35); im.alpha_composite(gl)
     sh_ = M.raster([("rr", x0 + mh*0.02, cy - mh/2 + mh*0.05, mh, mh, mh*0.24, "#000000")], W, H, None, 1).filter(ImageFilter.GaussianBlur(mh*0.06)); sh_.putalpha(sh_.getchannel("A").point(lambda v: int(v*0.55))); im.alpha_composite(sh_)
-    im.alpha_composite(M.raster(tl, W, H, None, 2))
-    hl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hl).rounded_rectangle([x0, cy - mh/2, x0 + mh, cy - mh/2 + mh*0.5], radius=mh*0.24, fill=(255, 255, 255, 38))
-    mk = Image.new("L", (W, H), 0); ImageDraw.Draw(mk).rounded_rectangle([x0, cy - mh/2, x0 + mh, cy + mh/2], radius=mh*0.24, fill=255); hl.putalpha(ImageChops.multiply(hl.getchannel("A"), mk)); im.alpha_composite(hl)
-    d = ImageDraw.Draw(im); d.rounded_rectangle([x0, cy - mh/2, x0 + mh, cy + mh/2], radius=mh*0.24, outline=(255, 255, 255, 70), width=max(2, int(mh*0.012)))
+    if tile is not None:
+        ti, r = tile; sz = int(mh*(1 + 2*r)); im.alpha_composite(ti.resize((sz, sz), Image.LANCZOS), (int(x0 - mh*r), int(cy - mh/2 - mh*r)))
+    else:
+        im.alpha_composite(M.raster(tl, W, H, None, 2))
+        hl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(hl).rounded_rectangle([x0, cy - mh/2, x0 + mh, cy - mh/2 + mh*0.5], radius=mh*0.24, fill=(255, 255, 255, 38))
+        mk = Image.new("L", (W, H), 0); ImageDraw.Draw(mk).rounded_rectangle([x0, cy - mh/2, x0 + mh, cy + mh/2], radius=mh*0.24, fill=255); hl.putalpha(ImageChops.multiply(hl.getchannel("A"), mk)); im.alpha_composite(hl)
+        ImageDraw.Draw(im).rounded_rectangle([x0, cy - mh/2, x0 + mh, cy + mh/2], radius=mh*0.24, outline=(255, 255, 255, 70), width=max(2, int(mh*0.012)))
+    d = ImageDraw.Draw(im)
     tx = x0 + mh + gap; ty = cy - blk/2
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
-    pw, ph = pill(dl, tx, ty, LANGNAME[lang], fp, "#0a0e1a", fill=rgb(accent)); y = ty + hp + g
+    pw, ph = pill(dl, tx, ty, LN, fp, "#0a0e1a", fill=rgb(accent)); y = ty + hp + g
     d.text((tx, y - nb[1]), name, font=fn, fill=rgb(L.WHITE)); y += nh + g
     d.text((tx, y - gb[1]), tag, font=fg, fill=rgb("#c4cfe8")); y += gh + g*1.2
     x = tx

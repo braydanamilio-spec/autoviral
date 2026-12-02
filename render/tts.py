@@ -4,6 +4,7 @@
   edge        FREE cloud neural voices (edge-tts, unofficial Microsoft endpoint)
   kokoro      FREE local, Kokoro-82M (en/fr/pt-BR; NO de/vi)            pip: kokoro soundfile torch(cpu) + apt espeak-ng
   piper       FREE local ONNX (vi/de/fr/en/pt-BR)                       pip: piper-tts (models auto-downloaded from huggingface)
+  qwen3clone  FREE local, Qwen3-TTS 0.6B-Base clone of a fixed AI-designed ref clip (pt-BR/de/fr; RTF~4.5)
   qwen3       FREE local, Qwen3-TTS 0.6B (Apache-2.0; slow, RTF~6.4)    pip: qwen-tts
   vieneu      FREE local, VieNeu v3 Turbo (Vietnamese only, Apache-2.0) pip: vieneu
 Script JSON switches: "tts": "edge" (default, unchanged behaviour) | "elevenlabs" | "auto" | any provider name;  "tts_tier": "hero"|"volume".
@@ -28,7 +29,14 @@ KOKORO = {"en": ("a", "am_puck"), "pt-BR": ("p", "pm_alex"), "fr": ("f", "ff_siw
 PIPER = {"vi": "vi_VN-vais1000-medium", "de": "de_DE-thorsten-high", "fr": "fr_FR-siwis-medium", "en": "en_US-ryan-high", "pt-BR": "pt_BR-faber-medium"}
 QWEN_LANG = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "French"}
 # owner's choice: vi VieNeu | en Kokoro am_puck (backup Qwen3) | pt-BR Kokoro pm_alex | fr Kokoro ff_siwis (backup Piper) | de Qwen3 (backup Piper thorsten)
-CHAINS = {"vi": ["vieneu", "piper"], "en": ["kokoro", "qwen3", "piper"], "pt-BR": ["kokoro", "piper"], "fr": ["kokoro", "piper"], "de": ["qwen3", "piper"]}
+# v2 (owner): pt-BR/de/fr = Qwen3 "design once -> ref clip -> clone" (qwen3clone), en = Kokoro am_puck, vi = VieNeu Hải Đăng
+CHAINS = {"vi": ["vieneu", "piper"], "en": ["kokoro", "qwen3", "piper"], "pt-BR": ["qwen3clone", "piper"], "fr": ["qwen3clone", "piper"], "de": ["qwen3clone", "piper"]}
+REF_DIR = os.path.join(HERE, "..", "assets", "voice-refs")      # design2_{en,pt,de,fr}_ref.wav : AI-designed voice (VoiceDesign, seed 1234), NOT a real person
+D2_REF = {   # transcript of each ref clip (must match the clip) - copied from render/voice_lab/lab.py D2_REF
+    "pt-BR": "Fala, pessoal, bem-vindos de volta! Hoje eu vou mostrar um truque simples que deixa o seu assistente de IA muito mais \u00fatil.",
+    "de": "Hallo zusammen, willkommen zur\u00fcck! Heute zeige ich euch einen einfachen Trick, der euren KI-Assistenten viel n\u00fctzlicher macht.",
+    "fr": "Salut tout le monde, bienvenue ! Aujourd'hui, je vous montre une astuce simple qui rend votre assistant IA bien plus utile."}
+CLONE_LANG = {"pt-BR": "Portuguese", "de": "German", "fr": "French"}
 
 DEAD = set()   # providers whose package is missing in this job (skipped for the rest of the run)
 BANNED_VOICES = {"thiện minh", "thien minh"}   # owner rejected VieNeu "Thiện Minh": never use, not even as fallback
@@ -178,6 +186,27 @@ def _qwen3(text, lang, dest, voice=None):
     w, sr = _QW["m"].generate_custom_voice(text=text, language=QWEN_LANG[lang], speaker=voice or "Ryan")
     a = np.asarray(w[0] if isinstance(w, (list, tuple)) else w).squeeze(); f = dest + ".wav"; sf.write(f, a, sr); _to_mp3(f, dest); os.remove(f); return True
 
+_QC = {}
+def _qwen3clone(text, lang, dest, voice=None):
+    """Qwen3-TTS 0.6B-Base voice clone from ONE fixed AI-designed ref clip (consistent voice). One generate() per sentence, seed 1234+i, model + prompt loaded once per language."""
+    if lang not in CLONE_LANG: return False
+    import numpy as np, soundfile as sf, torch
+    if "m" not in _QC:
+        from qwen_tts import Qwen3TTSModel
+        _QC["m"] = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-Base", device_map="cpu", dtype=torch.float32)
+    if lang not in _QC:
+        ref = os.path.join(REF_DIR, f"design2_{ {'pt-BR': 'pt'}.get(lang, lang) }_ref.wav")
+        if not os.path.exists(ref): raise FileNotFoundError("missing voice ref clip " + ref)
+        _QC[lang] = _QC["m"].create_voice_clone_prompt(ref_audio=ref, ref_text=D2_REF[lang])
+    parts = []
+    for i, (sn, _) in enumerate(_sentences(text), 1):
+        torch.manual_seed(1234 + i)
+        w, sr = _QC["m"].generate_voice_clone(text=sn, language=CLONE_LANG[lang], voice_clone_prompt=_QC[lang])
+        a = np.asarray(w[0] if isinstance(w, (list, tuple)) else w).squeeze(); raw = f"{dest}.{i}.raw.wav"; sf.write(raw, a, sr)
+        w2 = f"{dest}.{i}.wav"; _wav24(raw, w2); os.remove(raw); parts.append((w2, 0.35))
+    if not parts: return False
+    _join(parts, dest); return True
+
 _VN = {}
 VIENEU_VOICE = "Hải Đăng"      # owner's pick (replaces default Minh Quân); override with env VIENEU_VOICE; "Thiện Minh" is banned
 def _ascii(x): return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFD", str(x).replace("đ", "d").replace("Đ", "D")).encode("ascii", "ignore").decode().lower())
@@ -199,8 +228,8 @@ def _vieneu(text, lang, dest, voice=None):
     if not parts: return False
     _join(parts, dest); return True
 
-PROV = {"elevenlabs": _eleven, "edge": _edge, "kokoro": _kokoro, "piper": _piper, "qwen3": _qwen3, "vieneu": _vieneu}
-LOCAL = ("kokoro", "piper", "qwen3", "vieneu")
+PROV = {"elevenlabs": _eleven, "edge": _edge, "kokoro": _kokoro, "piper": _piper, "qwen3": _qwen3, "qwen3clone": _qwen3clone, "vieneu": _vieneu}
+LOCAL = ("kokoro", "piper", "qwen3", "qwen3clone", "vieneu")
 
 def _plan(provider, lang, tier, strict):
     """Ordered provider list for one sentence."""
@@ -281,7 +310,7 @@ def deps(provider, lang, tier="volume"):
     for p in local[:1] + [x for x in local if x == "piper"]:
         if p == "kokoro": pip |= {"kokoro>=0.9.2", "soundfile", "numpy"}; torch = True
         if p == "piper": pip.add("piper-tts")
-        if p == "qwen3": pip |= {"qwen-tts", "soundfile", "numpy", "torchaudio"}; torch = True
+        if p in ("qwen3", "qwen3clone"): pip |= {"qwen-tts", "soundfile", "numpy", "torchaudio"}; torch = True
         if p == "vieneu": pip |= {"vieneu", "soundfile", "numpy"}; torch = True
     return sorted(pip), torch
 

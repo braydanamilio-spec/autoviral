@@ -230,3 +230,16 @@ Metrics per file (librosa pyin F0 in semitones, RMS dB spread, pause gaps >0.08 
 ## Owner rejections (2026-12-02)
 - **VieNeu "Thiện Minh" (kể chuyện)**: owner said this voice style is NOT suitable; never use it. Vietnamese remains the VieNeu default voice (Minh Quân) unless the owner picks another, and any new Vietnamese candidate must be young, energetic, professional (tech reviewer), not "storyteller".
 - Chatterbox: rejected earlier (owner "không ổn"). Mai Anh (female) excluded by the male-voice criterion.
+
+## Chốt cuối (2) — pt-BR / de / fr = Qwen3 "design một lần → ref clip → clone" (runs 46837032598, 46840999076, 46841382899)
+
+**Quyết định (chủ kênh giao toàn quyền):** pt-BR, de, fr dùng Qwen3-TTS **VoiceDesign 1.7B một lần** (seed 1234, instruct `young male tech reviewer, enthusiastic, confident, clear, professional`, accent bản ngữ) để tạo **ref clip**, rồi **Qwen3-TTS-12Hz-0.6B-Base** `create_voice_clone_prompt` + `generate_voice_clone` tái dùng prompt cho mọi câu. Không dùng "oneshot" (ghép nhiều câu trong 1 lần generate) và không design từng câu.
+- en vẫn theo chốt cũ (Kokoro `am_puck`, dự phòng Qwen3 Aiden); vi = VieNeu v3 Turbo giọng Hải Đăng (chủ nghe "khá ok"), nguyên văn, temperature 0.7.
+
+**Vì sao (cosine ECAPA giữa các câu, min/mean):** design từng câu (cách cũ, en) .350/.435 = lẫn giọng; clone từ 1 ref: en .767/.794, pt .741/.773, de .760/.777, fr .754/.764 (giống ref .80–.85); oneshot .63–.70 min và chỉ giống ref .41–.58. Mốc cùng giọng: Kokoro .75–.83, VieNeu .67–.73, Aiden .775, Ryan .681. CER ASR 0.07–0.10, RTF clone ≈ 4.4–4.7 trên 4 vCPU (VoiceDesign thuần ≈ 10).
+
+**Công thức cho `render/tts.py` (longform):**
+1. Ref clip cố định trong repo: `assets/voice-refs/design2_{en,pt,de,fr}_ref.wav` (giọng do AI tự tạo bằng VoiceDesign, KHÔNG clone người thật; Qwen3-TTS Apache-2.0, đầu ra dùng thương mại được). Ref text (phải đúng với clip) nằm trong `render/voice_lab/lab.py` → `D2_REF`.
+2. `Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-Base", device_map="cpu", dtype=torch.float32)`; `prompt = model.create_voice_clone_prompt(ref_audio=<ref.wav>, ref_text=D2_REF[lang])` một lần/ngôn ngữ; mỗi câu `torch.manual_seed(1234+i); model.generate_voice_clone(text=câu, language={"pt-BR":"Portuguese","de":"German","fr":"French"}[lang], voice_clone_prompt=prompt)`.
+3. Cùng chuỗi ffmpeg: `atempo=1.22,loudnorm=I=-16:TP=-1.5:LRA=11`, mono 44.1 kHz. Chỉ chạy trên GitHub Actions (CPU, `pip install qwen-tts` + torch CPU).
+4. Chỉ chạy lại VoiceDesign nếu muốn giọng mới (mode `design2q` xuất 4 ref .wav mới); đổi ref = đổi giọng cả kênh.

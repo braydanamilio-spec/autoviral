@@ -117,3 +117,9 @@ Nếu muốn thêm nền AI: (1) avatar — "square 1:1 dark navy background, so
 - Avatar `<lang>/yt-avatar-800.png`, `fb-avatar-1080.png`: ảnh kính ChatGPT + chữ **AI** (en, vi) / **KI** (de) / **IA** (pt-BR, fr) trắng đậm, bóng nhẹ, ở vùng trống trên-trái của khối (không chạm sparkle, không che bậc thang) + huy hiệu ngôn ngữ nhỏ ở góc dưới. Đọc rõ ở 48px (crop tròn).
 - Favicon: **16px = "AI" lớn + sparkle** (vector, đọc rõ nhất; thử bậc thang đơn giản thì chỉ còn vạch ngang), **32px = AI + 4 bậc + sparkle**, ≥48px/apple/android/maskable/mstile = ảnh kính có chữ AI; `favicon.svg` + pinned-tab = bản "AI lớn". Logo ngang/dọc giữ `AI STEP GUIDE` với mark mới (AI + bậc thang).
 - So sánh trước/sau + favicon: `brand/final4/compare-avatar.png`.
+
+## final5 — banner/cover đồng bộ với avatar kính (bản dùng để upload)
+`python3 brand/logo/build_final6.py` → `brand/final5/`:
+- `<lang>/yt-banner-2560x1440.png`, `fb-cover-1640x624.png`: nền ChatGPT (bậc thang neon) + **chính khối kính avatar** (cùng chữ AI/KI/IA, bóng, viền sáng; giữ glow riêng của khối) + huy hiệu ngôn ngữ + tên kênh lớn + 1 dòng mô tả + chip từ khóa; chữ nằm trong safe area YT 1546×423 và vùng mobile FB. `<lang>/yt-avatar-800.png`, `fb-avatar-1080.png` = bản final4 (copy) → avatar + cover là một bộ.
+- Kiểm tra: `mock-youtube-{vi,en}.png` (banner + avatar 150px + avatar 48px ở feed), `mock-facebook-{vi,en}.png` (cover, avatar chồng góc, crop mobile), `compare-before-after.png` (final2 phẳng vs final5).
+- Web: `brand/final5/og-default.png` (1200×630) và `twitter-card.png` (1200×600) dùng cùng khối kính + nền bậc thang ("AI Step Guide — Learn AI tools, one step at a time"); thay `og-default.png`/`twitter-card.png` cũ (logo phẳng) trong `site/` (do session website). Favicon vẫn lấy từ `brand/final4/favicon/`.

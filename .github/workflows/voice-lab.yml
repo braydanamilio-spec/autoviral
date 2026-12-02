@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tempo: { description: 'atempo applied to every candidate', default: '1.22' }
-      mode: { description: 'hdeng = Hai Dang vi with English tech terms: raw vs quoting/hyphen/caps/respell dict/params, ASR term hit rate | design2 = one designed voice per language (fixed seed) cloned via Qwen3-Base + ECAPA consistency check, also Aiden/Ryan/Kokoro/VieNeu | clonevi = Qwen3-TTS-Base voice clone from VieNeu refs (vi) + Qwen3 CustomVoice/VoiceDesign vi vs VieNeu | voices2 = Qwen3 Aiden + Qwen3 VoiceDesign 1.7B (en/pt/de/fr) + VieNeu Mai Anh/Hai Dang/Thien Minh | full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | analyze = objective metrics of the emotion artifacts (run 46826750208) | emotion = VieNeu emotion cues + Kokoro am_puck prosody | round2 = VieNeu all voices+en/mix+prompt, Qwen3 Vietnamese, Kokoro voices | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
+      mode: { description: 'design2q = only the Qwen3 design-once-then-clone job (also exports the 4 reference wavs) | hdeng = Hai Dang vi with English tech terms: raw vs quoting/hyphen/caps/respell dict/params, ASR term hit rate | design2 = one designed voice per language (fixed seed) cloned via Qwen3-Base + ECAPA consistency check, also Aiden/Ryan/Kokoro/VieNeu | clonevi = Qwen3-TTS-Base voice clone from VieNeu refs (vi) + Qwen3 CustomVoice/VoiceDesign vi vs VieNeu | voices2 = Qwen3 Aiden + Qwen3 VoiceDesign 1.7B (en/pt/de/fr) + VieNeu Mai Anh/Hai Dang/Thien Minh | full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | analyze = objective metrics of the emotion artifacts (run 46826750208) | emotion = VieNeu emotion cues + Kokoro am_puck prosody | round2 = VieNeu all voices+en/mix+prompt, Qwen3 Vietnamese, Kokoro voices | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
 permissions: { contents: read }
 env:
   LAB_TEMPO: ${{ inputs.tempo }}
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: voice-lab-hdeng, path: render/voice_lab/out/hdeng, retention-days: 14, if-no-files-found: ignore }
   d2-qwen:
-    if: ${{ inputs.mode == 'design2' }}
+    if: ${{ inputs.mode == 'design2' || inputs.mode == 'design2q' }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:

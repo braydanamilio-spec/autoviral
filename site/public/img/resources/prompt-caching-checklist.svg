@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="Helvetica, Arial, sans-serif">
+<title>Cost of 10 requests with an 8,000-token prefix</title><desc>Bars: 82,000 token units without caching, 19,200 with caching inside five minutes, 102,000 when requests are spaced beyond the cache lifetime.</desc>
+<rect width="760" height="430" rx="16" fill="#0f172a"/>
+<text x="24" y="36" font-size="18" font-weight="bold" fill="#f8fafc">10 requests, 8,000-token prefix, 200 new tokens each</text>
+<text x="24" y="78" font-size="15" fill="#e2e8f0">No caching</text>
+<rect x="24" y="86" width="560" height="34" rx="6" fill="#1e293b"/><rect x="24" y="86" width="450" height="34" rx="6" fill="#94a3b8"/>
+<text x="598" y="110" font-size="16" font-weight="bold" fill="#f8fafc">82,000</text>
+<text x="24" y="162" font-size="15" fill="#e2e8f0">Caching, all inside 5 minutes</text>
+<rect x="24" y="170" width="560" height="34" rx="6" fill="#1e293b"/><rect x="24" y="170" width="105" height="34" rx="6" fill="#34d399"/>
+<text x="598" y="194" font-size="16" font-weight="bold" fill="#f8fafc">19,200</text>
+<text x="24" y="246" font-size="15" fill="#e2e8f0">Caching, gaps over 5 minutes</text>
+<rect x="24" y="254" width="560" height="34" rx="6" fill="#1e293b"/><rect x="24" y="254" width="560" height="34" rx="6" fill="#f87171"/>
+<text x="598" y="278" font-size="16" font-weight="bold" fill="#f8fafc">102,000</text>
+<rect x="24" y="320" width="712" height="92" rx="8" fill="#1e293b"/>
+<text x="38" y="346" font-size="14" fill="#fbbf24">Assumptions: write = 1.25x, read = 0.1x base input price</text>
+<text x="38" y="370" font-size="14" fill="#fbbf24">(Anthropic docs, checked 2026-12-02). Unit = one token at base price.</text>
+<text x="38" y="394" font-size="14" fill="#fbbf24">Second request already pays off, if it hits the cache.</text>
+</svg>

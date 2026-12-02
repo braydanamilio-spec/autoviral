@@ -51,9 +51,9 @@ Optional: make `render.get_audio()` call `tts.synth(sc["say"], S["lang"], S.get(
 |---|---|---|
 | vi | **VieNeu v3 Turbo** (voice **Hải Đăng** (owner's pick; env `VIENEU_VOICE`), `infer(text=<chunk ≤256 chars>, voice=..., temperature=0.7)`, plain text, no respelling, `[cười]`-style cues always stripped (they drop words), chunks joined with 0.35 s) → piper vais1000 → edge | pip `vieneu` |
 | en | **Kokoro am_puck** → Qwen3-TTS 0.6B (Ryan) → piper → edge | |
-| pt-BR | **Kokoro pm_alex** → piper faber → edge | |
-| fr | **Kokoro ff_siwis** → piper siwis → edge | |
-| de | **Qwen3-TTS 0.6B** → piper thorsten-high → edge | slow: RTF ≈ 6.4 |
+| pt-BR | **qwen3clone** (Qwen3-TTS 0.6B-Base cloned from the fixed AI-designed ref clip `assets/voice-refs/design2_pt_ref.wav`; per sentence, seed 1234+i, model+prompt loaded once) → piper faber → edge | RTF ≈ 4.5 |
+| fr | **qwen3clone** (`design2_fr_ref.wav`) → piper siwis → edge | same recipe |
+| de | **qwen3clone** (`design2_de_ref.wav`) → piper thorsten-high → edge | same recipe |
 | hero videos | `"tts_tier":"hero"` (or `"tts":"elevenlabs"`): ElevenLabs Adam within the monthly budget, then the free chain | counter shared with render.py |
 `TTS_ORDER` env (comma groups `elevenlabs,local,edge`): volume default `local,edge`, hero default `elevenlabs,local,edge`. A provider that errors, is not installed, or returns silent/too-short audio (volumedetect) falls through to the next; if all fail `synth` returns None and `render_long.py` exits non-zero (no silent videos).
 - **Cache**: raw audio per sentence+provider+voice (`out/audio-long/<provider>/`), post-processed copy in `final/`. Post-processing for every provider: ffmpeg `atempo` from `voice.json` (9:16 = 1.22, 16:9 = 1.15, `lang_override`) + `loudnorm I=-16 TP=-1.5 LRA=11`. Changing tempo never re-voices. `synth(..., fmt=None)` returns raw audio (render.py applies its own tempo; not doubled).
@@ -65,3 +65,4 @@ Optional: make `render.get_audio()` call `tts.synth(sc["say"], S["lang"], S.get(
 - Not verified here (no pip/models in sandbox): kokoro/piper/qwen3/vieneu runners are written from lab.py's working calls; tested only with fake providers (fall-through, silent rejection, cache, tempo/loudnorm, shard).
 - **Final voice rules (owner, 2026-12-02)**: Kokoro (en am_puck, pt-BR pm_alex, fr ff_siwis) at speed 1.0, never per-sentence speed; each sentence is synthesised separately, `silenceremove` -45 dB at both ends (keeps 0.05 s), then deliberate pauses: 0.25 s between sentences, 0.45 s after `?` `:` `...` `…`, 0.6 s between paragraphs (newline in `say`); then atempo + loudnorm. Write scripts with real punctuation (`...` hesitation, `—` aside, `!` stress, `?`). Trim/gap helpers verified locally with ffmpeg only (models not available in the sandbox).
 - **Banned voice**: VieNeu "Thiện Minh" is rejected by the owner — never used anywhere (not as a fallback); `tts.BANNED_VOICES` enforces it. vi voice = Hải Đăng.
+- **Qwen3 clone refs (owner, 2026-12-02)**: ref clips are AI-designed (VoiceDesign, seed 1234; never a real person) and live in `assets/voice-refs/` (to be added by the orchestrator; a missing clip raises and the chain falls to piper — fail loud in `tts-sample`/render). Ref transcripts = `tts.D2_REF`. Kokoro rules above now apply to en only. Changing a ref = changing the channel voice.

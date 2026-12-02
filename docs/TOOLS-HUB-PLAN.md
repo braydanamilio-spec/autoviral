@@ -120,7 +120,15 @@ Left nav (collapses to bottom tab bar on mobile):
 - **Theme**: `prefers-color-scheme` + manual toggle; tokens as CSS variables; no flash (inline 200-byte boot script is *not* allowed by CSP - use `color-scheme` meta + class set by first external script, accept 1 frame; or `<link>`ed critical CSS with both schemes, so no JS needed for auto).
 
 ### 4.3 Stitch screens (Google Stitch MCP, project `4717740549490644010`, design system `assets/16425213471224348840` "AISG Tools Hub")
-STITCH_SECTION_PLACEHOLDER
+**Status (honest):** Stitch generation kept returning "operation timed out" (8 calls: desktop hub, mobile hub, tool page, tool page retry, mobile retry x2). `list_screens` stays empty, but the project thumbnail updated, so **one desktop hub screen was rendered**; its screen id could not be retrieved. Saved image: `docs/tools-hub-designs/stitch-thumbnail-latest.png`. Open the project at https://stitch.withgoogle.com/projects/4717740549490644010 to see/export what landed.
+**NOT produced:** mobile hub, tool-page template, wizard, compare tray, collection page. Re-run these prompts later (one at a time, wait 2-3 min each; do not retry in parallel):
+1. Mobile hub 390 px: sticky search, category chips, hero "Bạn muốn làm gì?" with 4 intent buttons, "Tiếp tục" carousel, tool cards with mini preview, amber verified strip, bottom tab bar (Khám phá, Của tôi, So sánh, Quy trình).
+2. Tool page template (Privacy Redactor): breadcrumb, favorite star, badges, two-pane input/output, action row (copy, restore, share card, add to compare), tabs (how-to, limits, FAQ, sources), related tools.
+3. Wizard: step 1 of 3 "Bạn muốn làm gì?" big choice cards, progress dots, result screen with 1 recommended + 2 alternatives and monthly cost.
+4. Compare tray: bottom bar with 3 chips and "So sánh ngay", expanded sheet with spec table.
+5. Collection/playbook page: steps with checkboxes, time estimate, linked tools, "verify it worked", copy as Markdown.
+
+**Review of the desktop screen that landed (use as inspiration only):** good - left nav groups match 4.1, search with `/` and `⌘K` hints, compare tray button, intent chips, "Tiếp tục" cards, amber verified strip, card grid with badges + mini previews + star + "Chạy ngay", playbooks column, "100% free, client-side" banner. **Fix before implementing:** broken logo image; invented model names (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5: must use real `models.json` data); claims "BPE exact / tiktoken" (we label estimates); "Discord/GitHub" box and "BETA/v2.4" chip are invented; mono labels overused and some truncated text ("Chọn mô hình phù ..."); sidebar ends mid-page (make it sticky full height); add the light theme twin and an empty state.
 
 ---
 ## 5. New tools and features (22), ranked

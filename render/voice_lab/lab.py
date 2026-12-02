@@ -946,7 +946,7 @@ def cmd_design2(part):
                 rep[name] = {"sentence_sims": pair_sims(ws)}
             except Exception as e: traceback.print_exc(); rep[name] = {"error": repr(e)[:200]}
     else:
-        import torch, gc
+        import torch, gc, shutil
         from qwen_tts import Qwen3TTSModel
         LANGS = ("en", "pt-BR", "de", "fr"); W = {}; clips = {}
         def save(key, lang, w_, r):
@@ -956,7 +956,7 @@ def cmd_design2(part):
         for lang in LANGS:
             tag = {"pt-BR": "pt"}.get(lang, lang)
             try:
-                torch.manual_seed(1234); w_, r = dm.generate_voice_design(text=D2_REF[lang], language=Q3NAMES[lang], instruct=DESIGN[lang]); W[lang, "ref"] = save(f"d2_{tag}_ref", lang, w_, r)
+                torch.manual_seed(1234); w_, r = dm.generate_voice_design(text=D2_REF[lang], language=Q3NAMES[lang], instruct=DESIGN[lang]); W[lang, "ref"] = save(f"d2_{tag}_ref", lang, w_, r); shutil.copy(W[lang, "ref"], os.path.join(od, f"design2_{tag}_ref.wav"))
                 torch.manual_seed(1234); w_, r = dm.generate_voice_design(text=" ".join(TEXTS[lang]), language=Q3NAMES[lang], instruct=DESIGN[lang]); W[lang, "oneshot"] = save(f"d2_{tag}_oneshot", lang, w_, r)
                 if lang == "en":
                     ws = []

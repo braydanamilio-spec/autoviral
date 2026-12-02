@@ -40,7 +40,7 @@ jobs:
           pip install -q soundfile numpy
           case "$LANG_" in
             vi) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu ;;
-            de) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts piper-tts ;;
+            de|pt-BR|fr) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts piper-tts ;;
             *)  pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2' ;;
           esac
       - name: Synthesise (no ElevenLabs)
