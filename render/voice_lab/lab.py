@@ -431,6 +431,64 @@ def cmd_expr(engine):
     json.dump(rep, open(od + "/report.json", "w"), indent=1); print(rep)
 
 
+VT = {  # VieNeu English-term test: raw vs Vietnamese phonetic respelling
+    "orig_raw": TEXTS["vi"],
+    "orig_phon": [t.replace("prompt caching", "prom ké-sinh").replace("token", "tô-ken") for t in TEXTS["vi"]],
+    "terms_raw": ["Mở Chrome, vào ChatGPT rồi dán prompt vào ô chat.", "Mỗi token là một mảnh nhỏ, và caching giúp trả ít tiền hơn."],
+    "terms_phon": ["Mở crôm, vào chát-gi-pi-ti rồi dán prom vào ô chát.", "Mỗi tô-ken là một mảnh nhỏ, và ké-sinh giúp trả ít tiền hơn."],
+}
+
+
+def cmd_vtune():
+    """VieNeu v3 Turbo: licence of repos, phonetic respelling of English terms (CER raw vs phon), voice/parameter options, tempo 1.22."""
+    import inspect
+    from vieneu import Vieneu
+    from faster_whisper import WhisperModel
+    od = os.path.join(OUT, "vtune"); os.makedirs(od, exist_ok=True); rep = {"api": {}, "runs": {}}
+    tts = Vieneu(); rep["api"]["infer_sig"] = str(inspect.signature(tts.infer)); rep["api"]["methods"] = [m for m in dir(tts) if not m.startswith("_")]
+    voices = []
+    for m in ("list_preset_voices", "list_voices", "get_preset_voices"):
+        if hasattr(tts, m):
+            try: voices = list(getattr(tts, m)()); rep["api"]["voices"] = [str(v) for v in voices][:20]; break
+            except Exception as e: rep["api"][m + "_err"] = repr(e)[:150]
+    asr = WhisperModel(os.environ.get("LAB_ASR", "small"), device="cpu", compute_type="int8")
+    sig = rep["api"]["infer_sig"]
+    configs = [("default", {})]
+    if "temperature" in sig: configs += [("temp0.5", {"temperature": 0.5}), ("temp1.0", {"temperature": 1.0})]
+    for v in voices[:3]:
+        vid = v[1] if isinstance(v, (list, tuple)) else v
+        if "voice" in sig: configs.append((f"voice_{str(vid)[:20]}", {"voice": vid}))
+    for cname, kw in configs:
+        for vname, texts in VT.items():
+            if cname != "default" and vname != "orig_phon": continue
+            try:
+                d = cand_dir("vi", f"vt_{cname}_{vname}"); wavs = []
+                for i, t in enumerate(texts, 1):
+                    a = tts.infer(text=t, **kw); w = os.path.join(d, f"raw{i}.wav"); tts.save(a, w); to_wav(w, os.path.join(d, f"s{i}.wav")); wavs.append(os.path.join(d, f"s{i}.wav"))
+                fn = f"vieneu_{cname}_{vname}.mp3"; build_track("vi", f"vt_{cname}_{vname}", wavs, os.path.join(od, fn))
+                segs, _ = asr.transcribe(os.path.join(od, fn), language="vi", beam_size=1); hyp = " ".join(x.text.strip() for x in segs)
+                rep["runs"][fn] = {"asr": hyp, "cer_vs_raw": cer(" ".join(VT[vname.split("_")[0] + "_raw"]), hyp), "cer_vs_phon": cer(" ".join(VT[vname.split("_")[0] + "_phon"]), hyp), "dur_s": round(dur(os.path.join(od, fn)), 2)}
+            except Exception as e:
+                rep["runs"][f"{cname}_{vname}"] = {"error": repr(e)[:200]}
+    json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1); print(json.dumps(rep, ensure_ascii=False, indent=1)[:4000])
+
+
+def cmd_vlic():
+    os.makedirs(OUT + "/vtune", exist_ok=True); res = {}
+    for mid in ["pnnbao-ump/VieNeu-TTS-v3-Turbo", "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX", "OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano"]:
+        try:
+            j = json.load(urllib.request.urlopen(f"https://huggingface.co/api/models/{mid}", timeout=30)); cd = j.get("cardData") or {}
+            res[mid] = {"license": cd.get("license"), "license_name": cd.get("license_name"), "license_link": cd.get("license_link"), "base_model": cd.get("base_model"), "files": [x["rfilename"] for x in j.get("siblings", [])][:25]}
+            for fn in ("LICENSE", "LICENSE.md", "LICENSE.txt"):
+                try: res[mid]["license_text_head"] = urllib.request.urlopen(f"https://huggingface.co/{mid}/raw/main/{fn}", timeout=30).read(700).decode("utf8", "replace"); break
+                except Exception: pass
+            try: res[mid]["readme_license_lines"] = [l for l in urllib.request.urlopen(f"https://huggingface.co/{mid}/raw/main/README.md", timeout=30).read().decode("utf8", "replace").splitlines() if "licen" in l.lower()][:12]
+            except Exception: pass
+        except Exception as e:
+            res[mid] = {"error": repr(e)[:150]}
+    json.dump(res, open(OUT + "/vtune/licences.json", "w"), indent=1, ensure_ascii=False); print(json.dumps(res, indent=1, ensure_ascii=False)[:4000])
+
+
 def cmd_andrew():
     """Same 3 sentences in 5 languages with en-US-AndrewMultilingualNeural (+ plain AndrewNeural for en), clearly named, tempo + loudnorm."""
     os.makedirs(OUT + "/andrew", exist_ok=True); rep = {}
@@ -463,6 +521,7 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()
+    if c == "vtune": cmd_vlic(); cmd_vtune(); sys.exit()
     if c == "expr": cmd_expr(sys.argv[2]); sys.exit()
     if c == "vieneu": cmd_vieneu(); sys.exit()
     if c == "synth": cmd_synth(sys.argv[2])

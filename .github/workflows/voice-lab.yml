@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tempo: { description: 'atempo applied to every candidate', default: '1.22' }
-      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
+      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
 permissions: { contents: read }
 env:
   LAB_TEMPO: ${{ inputs.tempo }}
@@ -13,6 +13,21 @@ env:
 defaults:
   run: { working-directory: render/voice_lab }
 jobs:
+  vtune:
+    if: ${{ inputs.mode == 'vtune' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-vieneu-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - run: pip install -q soundfile numpy faster-whisper && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
+      - run: python lab.py vtune
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-vtune, path: render/voice_lab/out/vtune, retention-days: 14 }
   chatterbox:
     if: ${{ inputs.mode == 'expressive' }}
     runs-on: ubuntu-latest

@@ -151,3 +151,7 @@ Owner question: "smoother, human-like intonation, free, self-run, commercial use
 
 ### 10b. Lab run (mode=expressive: Chatterbox multilingual + Qwen3-TTS 0.6B, CPU, en/pt/de/fr, same 3 sentences, x1.22 + loudnorm)
 Results are appended below after the run.
+
+### 9d. Decision: VieNeu-TTS v3 Turbo = main FREE Vietnamese candidate (owner listened to `vieneu_vi.mp3`: "fairly good")
+- Licence status: model card says Apache-2.0 (web search). Codec `OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX`: only an aggregator shows `apache-2.0`; the OpenMOSS GitHub README says it follows the root LICENSE file → **not confirmed from the primary source yet**. `mode=vtune` pulls the real HF `cardData.license` + LICENSE text of both repos into `voice-lab-vtune/licences.json`; confirm before commercial use.
+- Open items being tested by `mode=vtune`: (1) licences above; (2) Vietnamese phonetic respelling of English terms (Chrome→"crôm", token→"tô-ken", prompt→"prom", caching→"ké-sinh") with CER/ASR before vs after; (3) voice and parameter options exposed by the installed `vieneu` API, all with x1.22. Results are appended below after the run.
