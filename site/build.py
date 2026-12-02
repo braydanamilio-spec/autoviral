@@ -1693,6 +1693,10 @@ def build_assets():
         dst = os.path.join(OUT, "img", fn) if fn in ("og-default.png", "twitter-card.png") else os.path.join(OUT, fn)
         shutil.copy(src, dst)
         ALL_FILES.add(dst.replace(OUT, ""))
+    for fn in ("og-default.png", "twitter-card.png"):   # final5 social cards override the final4 ones
+        f5 = os.path.join(REPO, "brand", "final5", fn)
+        if os.path.isfile(f5):
+            shutil.copy(f5, os.path.join(OUT, "img", fn))
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
     ALL_FILES.add("/img/logo-horizontal.svg")
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-light.svg"), os.path.join(OUT, "img", "logo-horizontal-light.svg"))
@@ -1733,10 +1737,6 @@ def build_admin():
             for root, _, files in os.walk(d):
                 for fn in files:
                     rel = os.path.relpath(os.path.join(root, fn), src).replace(os.sep, "/")
-    for fn in ("og-default.png", "twitter-card.png"):   # final5 social cards override the final4 ones
-        f5 = os.path.join(REPO, "brand", "final5", fn)
-        if os.path.isfile(f5):
-            shutil.copy(f5, os.path.join(OUT, "img", fn))
                     p = os.path.join(root, fn)
                     if fn.endswith((".css", ".js", ".json", ".svg", ".txt")):
                         write("admin/" + rel, open(p, encoding="utf-8").read())
