@@ -99,17 +99,32 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     built = []
     for lang in LANGS:
         ui0 = common[lang]
-        # index
+        # index = dashboard (cards rendered at build time for SEO; hub.js adds search, filters, favorites)
+        P = PREFIX[lang]
         cards = ""
+        mj0 = jload(os.path.join(HERE, "data", "models.json"))
+        def card(id_, cat_, name, desc, href, kw, ver):
+            return ('<li data-id="%s" data-cat="%s" data-n="%s" data-q="%s"><a href="%s"><span class="cat">%s</span><b>%s</b><span class="d">%s</span><span class="meta">%s</span></a>'
+                    '<button class="star" type="button" aria-pressed="false" aria-label="%s: %s">☆</button></li>'
+                    % (id_, cat_, esc(name), esc(" ".join([name, desc, kw])), href, esc(ui0["cat_" + cat_]), esc(name), esc(desc), esc(ui0["verified_badge"].replace("{d}", ver)) if ver else esc(ui0["local_badge"]), esc(ui0["star"]), esc(name)))
         for t, m in metas.items():
             c = L(lang, m["lang"])
-            cards += '<li><a href="%s/apps/%s/"><b>%s</b><span>%s</span></a></li>' % (PREFIX[lang], t, esc(c["name"]), esc(c["card"]))
-        body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><ul class="tools-grid">%s</ul>'
-                '<p><a href="%s/apps/compare/">%s</a></p><p class="note">%s</p>' % (PREFIX[lang] or "/", esc(ui0["home"]), esc(ui0["nav_apps"]), esc(ui0["idx_h1"]), esc(ui0["idx_sub"]), cards, PREFIX[lang], esc(ui0["cmp_more"]), esc(ui0["privacy_local"])))
+            cards += card(t, m.get("cat", "workflow"), c["name"], c["card"], "%s/apps/%s/" % (P, t), c.get("kw", ""), mj0["updated"] if "models" in m.get("data", []) else "")
+        cards += card("compare", "cost", ui0["cmp_card_name"], ui0["cmp_card"], P + "/apps/compare/", ui0.get("cmp_kw", ""), mj0["updated"])
+        cats = [("all", ui0["hub_all"]), ("fav", "★ " + ui0["hub_fav"])] + [(k, ui0["cat_" + k]) for k in ("cost", "context", "prompt", "safety", "workflow")]
+        chips = "".join('<button class="chip" type="button" data-cat-btn="%s" aria-pressed="%s">%s</button>' % (k, "true" if k == "all" else "false", esc(v)) for k, v in cats)
+        body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p>'
+                '<div class="hubbar"><label class="sr" for="hq">%s</label><input id="hq" type="search" placeholder="%s" autocomplete="off" enterkeyhint="search"><div class="chips" role="group" aria-label="%s">%s</div><p class="small" id="hcount" aria-live="polite"></p></div>'
+                '<section id="hrecent" hidden><h2 class="h2s">%s</h2><ul class="related" id="hrl"></ul></section>'
+                '<ul class="tools-grid" id="grid">%s</ul><p id="hempty" class="note" hidden></p>'
+                '<p><a href="%s/apps/compare/">%s</a></p><p class="note">%s</p>'
+                % (P or "/", esc(ui0["home"]), esc(ui0["nav_apps"]), esc(ui0["idx_h1"]), esc(ui0["idx_sub"]), esc(ui0["hub_search"]), esc(ui0["hub_search"]), esc(ui0["hub_all"]), chips, esc(ui0["hub_recent"]), cards, P, esc(ui0["cmp_more"]), esc(ui0["privacy_local"])))
+        hub_script = ('<script id="i18n" type="application/json">%s</script>%s<script>%s</script>'
+                      % (json.dumps(ui0, ensure_ascii=False).replace("</", "<\\/"), js_tag(ap), open(os.path.join(HERE, "hub", "hub.js"), encoding="utf-8").read()))
         alts = {l: PREFIX[l] + "/apps/" for l in LANGS}
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": ui0["idx_h1"], "description": ui0["idx_sub"], "url": base + PREFIX[lang] + "/apps/"}]
         d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps"); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, ui0["idx_title"], ui0["idx_sub"], PREFIX[lang] + "/apps/", alts, ld, body, ui0, header_fn, footer_fn, ap=ap, head_extra=head_extra, og=og_for("hub", lang)))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, ui0["idx_title"], ui0["idx_sub"], PREFIX[lang] + "/apps/", alts, ld, body, ui0, header_fn, footer_fn, hub_script, ap=ap, head_extra=head_extra, og=og_for("hub", lang)))
         built.append(PREFIX[lang] + "/apps/")
         for t, m in metas.items():
             c = L(lang, m["lang"]); ui = dict(ui0); ui.update(L(lang, m["ui"]))
