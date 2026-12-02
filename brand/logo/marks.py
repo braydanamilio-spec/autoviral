@@ -19,7 +19,10 @@ def c4(spark="#ffffff", ink=None):
     return [("rr", 6, 68, 26, 26, 7, "G"), ("rr", 37, 42, 26, 26, 7, "G"), ("poly", star(80, 22, 19), spark)], (6, 3, 88, 91)
 def c5(spark="#ffffff", ink=None):
     return [line([(12,92),(50,22),(88,92)], 11, "G"), line([(31,74),(44,74),(44,62),(57,62)], 8, "G"), ("poly", star(50, 12, 13), spark)], (6.5, -1, 87, 99)
-CONCEPTS = {"c1": ("Stair + spark", c1), "c2": ("Stair tile", c2), "c3": ("Stepped S", c3), "c4": ("Stepping stones", c4), "c5": ("A-stair", c5)}
+def c6(spark="#ffffff", ink=None):
+    bars = [("rr", 10, 68, 34, 13, 4, "#ffffff"), ("rr", 28, 53, 34, 13, 4, "#ffffff"), ("rr", 46, 38, 34, 13, 4, "#ffffff")]
+    return [("rr", 0, 0, 100, 100, 26, "G")] + bars + [("poly", star(80, 20, 11, 0.28), "#ffffff")], (0, 0, 100, 100)
+CONCEPTS = {"c6": ("Glass steps", c6), "c1": ("Stair + spark", c1), "c2": ("Stair tile", c2), "c3": ("Stepped S", c3), "c4": ("Stepping stones", c4), "c5": ("A-stair", c5)}
 
 def _bbox(elems):
     xs, ys = [], []

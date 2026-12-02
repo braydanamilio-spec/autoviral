@@ -835,7 +835,7 @@ def vieneu_lookup(tts, want):
 def cmd_clonevi(part):
     """clonevi ref: VieNeu reference clips (default + Hai Dang) + baseline vi; clone: Qwen3-TTS-Base 0.6B voice clone from those refs, metrics vs VieNeu; design: Qwen3 CustomVoice 0.6B (Aiden/Ryan) + VoiceDesign 1.7B reading Vietnamese."""
     import numpy as np, soundfile as sf
-    T = TEXTS["vi"] + [CV_MIX]; rep = {}
+    T = TEXTS["vi"] + [CV_MIX]; rep = {}; os.makedirs(RAW, exist_ok=True)
     if part == "ref":
         from vieneu import Vieneu
         od = os.path.join(OUT, "clonevi_ref"); os.makedirs(od, exist_ok=True)

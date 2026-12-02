@@ -104,3 +104,10 @@ Sau đó lưu PNG vào `brand/ai-bg/<lang>.png`; mình đặt logo + tên kênh 
 ### final2 trên nền ChatGPT (`brand/art/banner-bg-stairs-1672x941.png`)
 `python3 brand/logo/build_final3.py` → `brand/final2/<lang>/yt-banner-2560x1440.png` và `fb-cover-1640x624.png` (bản vẽ bằng code trước đó giữ làm `*-procedural.png`). Nền art upscale 16:9 (YT) hoặc cắt dải y=100..736 (FB, giữ sparkle); phủ tint màu nhấn của ngôn ngữ (~8%) + glow nhẹ + scrim elip tối phía sau chữ để đọc rõ; lockup giữ nguyên (ô gradient + huy hiệu ngôn ngữ + tên to + tagline + chip chủ đề) trong safe area. So sánh: `brand/final2/compare-art.png` (trước/sau), crop an toàn `brand/final2/safe-<lang>.png`. Avatar vẫn là bản A (chữ viết tắt).
 Nếu muốn thêm nền AI: (1) avatar — "square 1:1 dark navy background, soft neon cyan-violet glow, a few glowing glass steps rising to a sparkle, center left empty, no text"; (2) cover FB riêng 1640×624 (ngang hơn, 2.6:1) cùng phong cách, bậc thang chạy chéo thấp, sparkle góc phải, giữa trống.
+
+## final3 — avatar + favicon từ ảnh ChatGPT `brand/art/avatar-glass-tile.png`
+`python3 brand/logo/build_final4.py` → `brand/final3/`:
+- `<lang>/yt-avatar-800.png`, `fb-avatar-1080.png`: ảnh kính 3D trên nền navy liền mạch (không mảng tối), biểu tượng giữ nguyên ở giữa (an toàn crop tròn), huy hiệu ngôn ngữ nhỏ ở góc dưới-phải khối (PT `#22d3ee`, EN `#facc15`, DE `#4ade80`, FR `#fb923c`, VI `#c084fc`), KHÔNG chữ đè lên bậc thang. Ở 48px thấy rõ khối + bậc thang; huy hiệu thành chấm màu.
+- `favicon/`: 16/32px dùng bản vector đơn giản hoá (ô gradient + 3 thanh trắng + sparkle, `marks.py` concept c6), ≥48px/apple-touch/android 192-512/maskable/mstile dùng chính ảnh kính (bo góc trong suốt hoặc nền navy); `favicon.svg` vector (prefers-color-scheme), `favicon.ico` (16/32/48), `safari-pinned-tab.svg`, `site.webmanifest`, `browserconfig.xml`, `og-default.png`, `twitter-card.png`.
+- `logo/`: logo ngang/dọc + mark, nền tối/sáng (mark vector c6 để khớp biểu tượng mới).
+- So sánh trước/sau: `brand/final3/compare-avatar.png`. Snippet `<head>`: như mục "Site integration snippet" (đổi nguồn file sang `brand/final3/favicon/`).
