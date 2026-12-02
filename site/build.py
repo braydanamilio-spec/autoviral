@@ -222,7 +222,11 @@ def yt_url(ch):
 
 
 def words(t):
-    return len(re.findall(r"\w+", t, re.U))
+    """Word estimate that also works for unsegmented scripts (CJK ~1.7 chars/word, Thai ~4.5 chars/word)."""
+    cjk = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]", t))
+    thai = len(re.findall(r"[\u0e00-\u0e7f]", t))
+    rest = re.sub(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\u0e00-\u0e7f]", " ", t)
+    return len(re.findall(r"\w+", rest, re.U)) + int(cjk / 1.7) + int(thai / 4.5)
 
 
 DATA = {l: {"article": {}, "resource": {}, "page": {}} for l in FULL}
@@ -517,7 +521,11 @@ def meta_title(title, seo_title=None, full_title=None):
     if seo_title:
         return seo_title
     t = "%s | %s" % (title, SITE)
-    return t if len(t) <= 60 else title
+    if len(t) <= 60:
+        return t
+    if len(title) > 60:   # safety net: keep <title> within 60 characters
+        title = title[:58].rsplit(" ", 1)[0].rstrip(" ,;:.-(") + "…"
+    return title
 
 
 def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", active="", noindex=False, full_title=None, lastmod=None,
@@ -923,9 +931,9 @@ def build_home(lang):
     what = "".join('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(p)) for t, p in s["what_cards"])
     body = (
         '<section class="hero"><div><span class="kicker">%s</span><h1>%s</h1><p class="lead">%s</p><div class="btns"><a class="btn primary" href="%s/guides/">%s</a>'
-        '<a class="btn" href="#channels">%s</a></div>%s<ul class="stats"><li><b>5</b> %s</li><li><b>%d</b> %s</li><li><b>%d</b> %s</li></ul></div>%s</section>'
+        '<a class="btn" href="#channels">%s</a></div>%s<ul class="stats"><li><b>%d</b> %s</li><li><b>%d</b> %s</li><li><b>%d</b> %s</li></ul></div>%s</section>'
         % (esc(s["hero_kicker"]), esc(s["hero_title"]), esc(s["hero_sub"]), PREFIX[lang], esc(s["cta_guides"]), esc(s["cta_youtube"]), hero_chips(lang),
-           esc(s["stat_langs"]), len(DATA[lang]["article"]), esc(s["stat_guides"]), len(DATA[lang]["resource"]), esc(s["stat_res"]), hero_mock(lang))
+           len(FULL), esc(s["stat_langs"]), len(DATA[lang]["article"]), esc(s["stat_guides"]), len(DATA[lang]["resource"]), esc(s["stat_res"]), hero_mock(lang))
         + role_nav(lang)
         + start_here(lang)
         + ('<section class="block band"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s/tools/video-maker/">%s</a></div></section>' % (esc(s["vm_home_title"]), esc(s["vm_home_text"]), PREFIX[lang], esc(s["vm_cta"])) if "vm_home_title" in s else "")

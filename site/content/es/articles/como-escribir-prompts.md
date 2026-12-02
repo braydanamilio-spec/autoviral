@@ -1,7 +1,7 @@
 ---
 id: prompts
 title: Cómo escribir prompts para IA: 7 hábitos que funcionan
-description: Cómo escribir prompts más claros para cualquier IA: siete hábitos con ejemplos antes y después, una plantilla reutilizable y cómo corregir respuestas flojas.
+description: Cómo escribir prompts más claros: siete hábitos con ejemplos antes y después, una plantilla reutilizable y cómo corregir respuestas flojas.
 date: 2026-11-21
 order: 4
 resource: prompts

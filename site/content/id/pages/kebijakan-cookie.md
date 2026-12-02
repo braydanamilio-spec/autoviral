@@ -29,7 +29,7 @@ Karena kami hanya memakai apa yang benar-benar diperlukan atau bersifat fungsion
 
 Situs menyimpan satu item fungsional di localStorage browser Anda, dan hanya ketika Anda melakukan suatu tindakan:
 
-- `lang`: diatur ketika Anda memilih bahasa secara manual melalui pengalih bahasa. Nilainya berupa kode bahasa seperti en, vi, pt, de, fr, atau id. Ini memungkinkan Situs mengingat pilihan Anda pada kunjungan berikutnya.
+- `lang`: diatur ketika Anda memilih bahasa secara manual melalui pengalih bahasa. Nilainya adalah salah satu dari: en, vi, pt, de, fr, es, id, hi, ja, ko, ru, tr, it, ar, th. Ini memungkinkan Situs mengingat pilihan Anda pada kunjungan berikutnya.
 - `langbar`: diatur ke 1 jika Anda menutup banner saran bahasa, agar banner tidak muncul lagi.
 
 Item ini bukan cookie. Item ini tetap berada di browser Anda, tidak pernah dikirim kepada kami atau ke server mana pun, dan tidak dipakai untuk pelacakan atau pembuatan profil. Tidak ada yang disimpan kecuali Anda membuat pilihan tersebut. Anda dapat menghapusnya kapan saja dengan membersihkan data situs atau local storage di pengaturan browser Anda.

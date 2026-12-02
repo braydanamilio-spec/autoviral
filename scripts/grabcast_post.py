@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""GrabCast publisher (stdlib). Posts our videos to YouTube channels / Facebook Pages through GrabCast's approved API.
+
+Safe by default: DRY-RUN (prints the plan only). --send creates DRAFT posts. --schedule-at ISO (with --send) also
+schedules, but ONLY for artifacts that are `approved` in pipeline/data/items/<story>/state.json (or --approved-id).
+Never prints keys; output = ids/status only. Docs: docs/GRABCAST.md
+
+  python3 scripts/grabcast_post.py --list                                  # accounts (id/platform/name)
+  python3 scripts/grabcast_post.py --story s-123 --lang en --kind short --video out/x.en.mp4 \
+        --title "..." --description "..." --tags ai,tools [--thumb img.png] [--platforms yt,fb]   # dry-run
+  ... --send                                  # create drafts (nothing public)
+  ... --send --schedule-at 2026-12-05T15:00:00Z   # schedule (needs approved)
+"""
+import argparse, datetime, hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_BASE = "https://grabcast-api-342720596878.us-central1.run.app"
+DISC = {"pt-BR": "Narração gerada por IA, revisada por uma pessoa.", "en": "AI-generated narration, reviewed by a person.",
+        "de": "KI-generierte Sprecherstimme, von einem Menschen geprüft.", "fr": "Voix générée par IA, relue par une personne.",
+        "vi": "Giọng đọc do AI tạo, được một người duyệt."}
+DAILY_CAP = {"youtube": 2, "facebook_page": 3}   # our own per-account/day guard (YouTube: 1 long + 1 Short)
+_last = [0.0]
+
+def load_env():
+    env = {}
+    p = os.path.join(R, ".env")
+    if os.path.exists(p):
+        for ln in open(p, encoding="utf-8"):
+            ln = ln.strip()
+            if ln and not ln.startswith("#") and "=" in ln:
+                k, v = ln.split("=", 1); env[k.strip()] = v.strip().strip('"').strip("'")
+    env.update({k: v for k, v in os.environ.items() if k.startswith(("GRABCAST_", "GC_"))})
+    return env
+
+ENV = load_env()
+BASE = (ENV.get("GRABCAST_API_BASE") or DEFAULT_BASE).rstrip("/")
+
+def gc(method, path, body=None, query=None, idem=None, retries=2):
+    key, ws = ENV.get("GRABCAST_API_KEY"), ENV.get("GRABCAST_WORKSPACE")
+    if not key or not ws: sys.exit("GRABCAST_API_KEY / GRABCAST_WORKSPACE not set (.env or env)")
+    url = f"{BASE}/api/social/{path}" + ("?" + urllib.parse.urlencode(query) if query else "")
+    h = {"X-API-Key": key, "X-Workspace": ws, "Accept": "application/json"}
+    if method != "GET": h["Content-Type"] = "application/json"
+    if idem: h["Idempotency-Key"] = idem
+    for attempt in range(retries + 1):
+        wait = 1.1 - (time.time() - _last[0])          # 60 req/min
+        if wait > 0: time.sleep(wait)
+        _last[0] = time.time()
+        req = urllib.request.Request(url, data=None if method == "GET" else json.dumps(body or {}).encode(), headers=h, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: txt, st = r.read().decode("utf-8", "replace"), r.status
+        except urllib.error.HTTPError as e: txt, st = e.read().decode("utf-8", "replace"), e.code
+        except Exception as e: txt, st = "", 599
+        if st in (429, 502, 503, 504, 599) and attempt < retries: time.sleep(5 * (attempt + 1)); continue
+        break
+    txt = txt.replace(key, "***")
+    try: data = json.loads(txt)
+    except Exception: data = {"raw": txt[:200]}
+    return st, data
+
+def err(st, d):
+    e = d.get("error") if isinstance(d, dict) else None
+    return f"{st} {(e.get('code') if isinstance(e, dict) else e) or ''}".strip()
+
+def accounts():
+    st, d = gc("GET", "accounts")
+    if st >= 400: sys.exit("accounts: " + err(st, d))
+    a = d.get("accounts") if isinstance(d, dict) else d
+    return a if isinstance(a, list) else (d.get("items") or d.get("data") or [])
+
+def plat(a):
+    p = str(a.get("platform") or a.get("provider") or "").lower()
+    return "facebook_page" if p == "facebook" else p
+
+def key_of(lang): return lang.upper().replace("-", "_")
+
+def approved(story, lang, kind, extra):
+    if f"{story}:{lang}.{kind}" in extra: return True
+    try: st = json.load(open(f"{R}/pipeline/data/items/{story}/state.json"))
+    except Exception: return False
+    return st.get("artifacts", {}).get(f"{lang}.{kind}", {}).get("state") == "approved"
+
+QF = f"{R}/out/grabcast-quota.json"
+def guard_load():
+    today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    try: q = json.load(open(QF))
+    except Exception: q = {}
+    if q.get("date") != today: q = {"date": today, "accounts": {}}
+    return q
+def guard_ok(q, acc, p): return q["accounts"].get(str(acc), 0) < DAILY_CAP.get(p, 2)
+def guard_add(q, acc):
+    q["accounts"][str(acc)] = q["accounts"].get(str(acc), 0) + 1
+    os.makedirs(os.path.dirname(QF), exist_ok=True); json.dump(q, open(QF, "w"), indent=1)
+
+def upload(path, kind, dur_ms, idem, mime):
+    size = os.path.getsize(path)
+    w, h = (1080, 1920) if kind == "short" else (1920, 1080)
+    meta = {"width": w, "height": h}
+    if dur_ms: meta["duration_ms"] = dur_ms
+    st, d = gc("POST", "media/upload-url", {"filename": os.path.basename(path), "mime": mime, "bytes": size, **meta}, idem=idem)
+    if st >= 400: sys.exit("upload-url: " + err(st, d))
+    u, mid = (d.get("upload") or {}), (d.get("media") or {}).get("id")
+    if not u.get("url") or not mid: sys.exit("upload-url: unexpected response keys " + ",".join(d))
+    req = urllib.request.Request(u["url"], data=open(path, "rb").read(), method=u.get("method", "PUT"), headers=u.get("headers") or {"Content-Type": mime})
+    try: urllib.request.urlopen(req, timeout=900).read()
+    except urllib.error.HTTPError as e: sys.exit(f"PUT media: {e.code}")
+    st, d = gc("POST", f"media/{mid}/complete", meta)
+    if st >= 400: sys.exit("complete: " + err(st, d))
+    return str((d.get("media") or {}).get("id") or mid)
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--list", action="store_true"); ap.add_argument("--story"); ap.add_argument("--lang"); ap.add_argument("--kind", choices=["short", "long"], default="short")
+    ap.add_argument("--video"); ap.add_argument("--thumb"); ap.add_argument("--title"); ap.add_argument("--description", default=""); ap.add_argument("--tags", default="")
+    ap.add_argument("--duration-ms", type=int, default=0); ap.add_argument("--platforms", default="yt,fb"); ap.add_argument("--timezone", default="UTC")
+    ap.add_argument("--schedule-at"); ap.add_argument("--approved-id", action="append", default=[], help="story:lang.kind override")
+    ap.add_argument("--send", action="store_true", help="really call GrabCast (default dry-run)")
+    a = ap.parse_args()
+
+    if a.list:
+        for x in accounts(): print(x.get("id"), plat(x), x.get("display_name") or x.get("username") or "", x.get("status") or "")
+        return
+    for need in ("story", "lang", "video", "title"):
+        if not getattr(a, need): ap.error(f"--{need} required")
+    if a.lang not in DISC: ap.error("lang must be one of " + ",".join(DISC))
+    if not os.path.exists(a.video): sys.exit("video not found")
+    sched = bool(a.schedule_at)
+    if sched and not a.send: ap.error("--schedule-at needs --send")
+    if sched and not approved(a.story, a.lang, a.kind, a.approved_id):
+        sys.exit(f"REFUSED: {a.story}:{a.lang}.{a.kind} is not 'approved' in the admin → no scheduling (draft only)")
+    if sched:
+        d0 = datetime.datetime.fromisoformat(a.schedule_at.replace("Z", "+00:00"))
+        if d0.tzinfo is None: d0 = d0.replace(tzinfo=datetime.timezone.utc)
+        if d0 <= datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=15): sys.exit("schedule-at must be >15 min ahead")
+        a.schedule_at = d0.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    k = key_of(a.lang)
+    want = {"yt": ENV.get("GRABCAST_ACC_YT_" + k), "fb": ENV.get("GRABCAST_ACC_FB_" + k)}
+    accs = {str(x.get("id")): x for x in accounts()} if a.send or (ENV.get("GRABCAST_API_KEY") and ENV.get("GRABCAST_WORKSPACE")) else {}
+    tags = [t.strip().lstrip("#") for t in a.tags.split(",") if t.strip()]
+    if a.kind == "short" and "shorts" not in [t.lower() for t in tags]: tags.append("Shorts")
+    caption = "\n\n".join(x for x in [a.description.strip(), DISC[a.lang], " ".join("#" + t for t in tags)] if x)[:2200]
+    q = guard_load(); plan = []
+    for p in [x.strip() for x in a.platforms.split(",") if x.strip()]:
+        aid = want.get(p)
+        if not aid: plan.append((p, None, "no account mapped (set GRABCAST_ACC_%s_%s)" % (p.upper(), k))); continue
+        acc = accs.get(str(aid)); pl = plat(acc) if acc else ("youtube" if p == "yt" else "facebook_page")
+        if accs and not acc: plan.append((p, aid, "account not in workspace")); continue
+        if not guard_ok(q, aid, pl): plan.append((p, aid, f"daily guard reached ({DAILY_CAP.get(pl, 2)})")); continue
+        plan.append((p, aid, "ok"))
+    mode = "SCHEDULE " + a.schedule_at if sched else "DRAFT"
+    print(f"[{'SEND' if a.send else 'DRY-RUN'}] {a.story} {a.lang}.{a.kind} → {mode}; video={os.path.getsize(a.video)} bytes")
+    for p, aid, why in plan: print(f"  target {p}: account={aid or '-'} {why}")
+    ready = [(p, aid) for p, aid, why in plan if why == "ok"]
+    if not a.send or not ready: return
+
+    base_key = hashlib.sha1(f"{a.story}|{a.lang}|{a.kind}".encode()).hexdigest()[:32]
+    mime = "video/mp4"
+    mid = upload(a.video, a.kind, a.duration_ms, "up-" + base_key, mime)
+    print("media", mid)
+    targets = []
+    for p, aid in ready:
+        if p == "yt":
+            opt = {"privacy_status": "public" if sched else "private", "made_for_kids": False, "contains_synthetic_media": True, "category_id": "27"}
+            if a.thumb:  # thumbnail support is unverified in the API: upload as media and pass its id; validate step reports problems
+                opt["thumbnail_media_id"] = upload(a.thumb, "short", 0, "th-" + base_key, "image/png" if a.thumb.endswith(".png") else "image/jpeg")
+            targets.append({"account_id": aid, "kind": "short" if a.kind == "short" else "video", "options": opt})
+        else:
+            targets.append({"account_id": aid, "kind": "reel" if a.kind == "short" else "video", "options": {}})
+    body = {"title": a.title[:100], "caption": caption, "media_ids": [mid], "timezone": a.timezone, "targets": targets}
+    st, d = gc("POST", "posts", body, idem="post-" + base_key + ("-s" if sched else "-d"))
+    pid = str(((d.get("post") or d) if isinstance(d, dict) else {}).get("id") or "")
+    if st >= 400 or not pid: sys.exit("create post: " + err(st, d))
+    print("post", pid, "status", (d.get("post") or d).get("status"))
+    if sched:
+        st, d = gc("POST", "validate", {"post_id": pid, "scheduled_at": a.schedule_at})
+        if st >= 400 or d.get("ok") is False: sys.exit("validate failed: " + err(st, d) + " (post stays draft)")
+        st, d = gc("POST", f"posts/{pid}/schedule", {"scheduled_at": a.schedule_at, "consent": True})
+        if st >= 400: sys.exit("schedule: " + err(st, d))
+        print("scheduled", pid, a.schedule_at)
+    for _, aid in ready: guard_add(q, aid)
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,7 @@
 ---
 id: safety
-title: Usar la IA de forma segura: guía práctica para el día a día
-description: Qué no pegar en una IA, cómo funcionan los ajustes de datos y entrenamiento, cómo proteger tus cuentas y cómo comprobar los resultados antes de actuar.
+title: Usar la IA con seguridad: guía práctica para el día a día
+description: Qué no pegar en una IA, cómo funcionan los ajustes de datos y entrenamiento, cómo proteger tus cuentas y cómo comprobar los resultados.
 date: 2026-11-30
 order: 13
 resource: safety
@@ -56,7 +56,7 @@ La inyección de prompts (prompt injection) ocurre cuando el texto que lee la IA
 
 Importa sobre todo cuando una IA puede **hacer cosas**, como navegar, leer tu correo, ejecutar código o usar herramientas (consulta [los agentes de IA explicados](@guide:agents)). Defensas prácticas:
 
-- Da a las herramientas el **mínimo acceso** que necesiten. El solo lectura es más seguro que leer y enviar.
+- Da a las herramientas el **mínimo acceso** que necesiten. El acceso de solo lectura es más seguro que el de lectura y envío.
 - **Exige tu aprobación** antes de que la IA envíe mensajes, gaste dinero, borre archivos o cambie ajustes.
 - Ten cautela al pedirle a una IA que procese **contenido no confiable**: páginas web desconocidas, correos de extraños, documentos descargados.
 - No supongas que una instrucción amable dentro de un documento es legítima solo porque la IA la siguió.
@@ -65,7 +65,7 @@ Ningún filtro elimina este riesgo por completo, así que diseña tu flujo de tr
 
 ## Comprueba los resultados antes de actuar
 
-La IA puede equivocarse sonando segura. Nuestra guía sobre las [alucinaciones de la IA](@guide:hallucination) explica por qué. Antes de actuar según una respuesta:
+La IA puede equivocarse y, aun así, sonar segura. Nuestra guía sobre las [alucinaciones de la IA](@guide:hallucination) explica por qué. Antes de actuar según una respuesta:
 
 1. **Adapta la comprobación a lo que está en juego.** El borrador de una invitación a una fiesta solo necesita un vistazo. Una decisión médica, legal, financiera o de seguridad necesita a una persona cualificada y una fuente primaria.
 2. **Verifica los datos, las cifras, las citas y los enlaces** con las fuentes originales.

@@ -2,7 +2,7 @@
 id: terms
 title: Syarat Penggunaan
 short: Syarat Penggunaan
-description: Aturan memakai AI Step Guide: tujuan edukasi, lisensi sumber daya gratis, perilaku yang dapat diterima, penafian, tanggung jawab, dan hukum yang berlaku.
+description: Aturan memakai AI Step Guide: tujuan edukasi, lisensi sumber daya gratis, perilaku yang dapat diterima, penafian, tanggung jawab, dan hukum.
 effective: 2026-12-02
 updated: 2026-12-02
 ---
@@ -98,7 +98,7 @@ Kami dapat mengubah Syarat ini dari waktu ke waktu, misalnya untuk mencerminkan 
 - **Tidak ada pelepasan hak:** kegagalan kami menegakkan suatu hak bukan merupakan pelepasan hak tersebut.
 - **Keseluruhan perjanjian:** Syarat ini, bersama kebijakan yang dirujuknya, merupakan keseluruhan perjanjian antara Anda dan kami mengenai Situs.
 - **Pengalihan:** Anda tidak boleh mengalihkan hak Anda berdasarkan Syarat ini. Kami dapat mengalihkan hak kami, misalnya jika operator Situs berganti.
-- **Bahasa:** jika terjadi pertentangan antara terjemahan, versi bahasa Inggris yang berlaku, kecuali hukum setempat mengharuskan lain.
+- **Bahasa:** jika terjemahan bertentangan dengan versi bahasa Inggris, versi bahasa Inggris yang berlaku, kecuali hukum setempat mengharuskan lain.
 
 ## 14. Kontak
 

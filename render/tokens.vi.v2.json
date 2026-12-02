@@ -1,0 +1,500 @@
+{
+ "base": "tokens.en.json",
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 1",
+ "title": "Vì sao AI quên đầu cuộc chat? (Token)",
+ "steps": [
+  "TOKEN LÀ GÌ",
+  "CÁI BÀN CỦA AI",
+  "GIỚI HẠN",
+  "MẸO DỄ LÀM"
+ ],
+ "scenes": [
+  {
+   "say": "Bạn từng dặn AI một điều, rồi nó quên mất?",
+   "sub": "Bạn từng dặn AI một điều, rồi nó *quên* mất?",
+   "caption": "NÓ QUÊN RỒI?",
+   "headline": [
+    "AI của bạn quên",
+    "điều bạn nói?"
+   ],
+   "visual": {
+    "lines": [
+     "$ claude",
+     "> Câu hỏi đầu tiên của tôi là gì?",
+     "AI: Ừm... tôi không thấy.",
+     "! nó không nhớ"
+    ]
+   }
+  },
+  {
+   "say": "Khoan. Không phải lỗi của bạn đâu. Lý do đây.",
+   "sub": "Khoan. *Không phải lỗi của bạn* đâu. Lý do đây.",
+   "visual": {
+    "word": "KHOAN!",
+    "sub": "tất cả nằm ở token"
+   }
+  },
+  {
+   "say": "Bạn đặt một quy tắc. Lát sau, nó lờ đi.",
+   "sub": "Bạn đặt một *quy tắc*. Lát sau, nó *lờ đi*.",
+   "caption": "QUEN QUEN PHẢI KHÔNG?",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Luôn trả lời trong 3 gạch đầu dòng."
+     },
+     {
+      "who": "ai",
+      "text": "Được! Ba gạch đầu dòng, rõ rồi."
+     },
+     {
+      "who": "user",
+      "text": "(lâu sau đó) Giải thích token đi."
+     },
+     {
+      "who": "ai",
+      "text": "Token là một ý tưởng dài gồm rất nhiều thứ..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "AI không đọc từng chữ như bạn đâu.",
+   "sub": "AI không đọc từng *chữ* như bạn đâu.",
+   "caption": "CHỮ → MẨU NHỎ",
+   "visual": {
+    "pieces": [
+     "Tôi",
+     "yêu",
+     "trí",
+     "tuệ",
+     "nhân",
+     "tạo"
+    ],
+    "text": "Tôi yêu trí tuệ nhân tạo"
+   }
+  },
+  {
+   "say": "Nó cắt mỗi câu thành những viên gạch nhỏ, như LEGO.",
+   "sub": "Nó cắt mỗi câu thành những *viên gạch nhỏ*, như LEGO.",
+   "caption": "NHƯ GẠCH LEGO",
+   "visual": {
+    "words": [
+     "Trí",
+     "tuệ",
+     "nhân",
+     "tạo"
+    ],
+    "label": "4 VIÊN GẠCH"
+   }
+  },
+  {
+   "say": "Mỗi viên gạch gọi là một token.",
+   "sub": "Mỗi viên gạch gọi là một *token*.",
+   "caption": "1 GẠCH = 1 TOKEN",
+   "visual": {
+    "value": "TOKEN",
+    "label": "một viên gạch nhỏ"
+   }
+  },
+  {
+   "say": "Và mỗi token có một con số bí mật.",
+   "sub": "Và mỗi token có một *con số bí mật*.",
+   "caption": "MẨU → CON SỐ",
+   "visual": {
+    "label": "máy tính chỉ thấy con số"
+   }
+  },
+  {
+   "say": "Một token chỉ khoảng bốn chữ cái.",
+   "sub": "Một token chỉ khoảng *bốn chữ cái*.",
+   "caption": "CON SỐ CẦN NHỚ: 4",
+   "visual": {
+    "terms": [
+     {
+      "t": "1 token",
+      "s": "một viên gạch"
+     },
+     "≈",
+     {
+      "t": "4 chữ cái",
+      "s": "một mẩu nhỏ"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Tin nhắn ngắn thì nhẹ. File dài thì nặng.",
+   "sub": "Tin nhắn ngắn thì *nhẹ*. File dài thì *nặng*.",
+   "caption": "NGẮN = NHẸ, DÀI = NẶNG",
+   "visual": {
+    "items": [
+     {
+      "label": "Chào!",
+      "value": 1,
+      "text": "bé xíu"
+     },
+     {
+      "label": "Một tin nhắn",
+      "value": 20,
+      "text": "nhỏ"
+     },
+     {
+      "label": "Một email dài",
+      "value": 400,
+      "text": "lớn"
+     },
+     {
+      "label": "Cả cuốn sách",
+      "value": 120000,
+      "text": "khổng lồ"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Bạn gõ. Nó tạo gạch. Rồi nó trả lời.",
+   "sub": "Bạn gõ. Nó tạo *gạch*. Rồi nó *trả lời*.",
+   "caption": "BẠN → GẠCH → TRẢ LỜI",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Bạn gõ"
+     },
+     {
+      "icon": "tokens",
+      "label": "Viên gạch"
+     },
+     {
+      "icon": "brain",
+      "label": "AI nghĩ"
+     },
+     {
+      "icon": "file",
+      "label": "Trả lời"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Sau đó nó chỉ đoán viên kế tiếp. Lặp đi lặp lại.",
+   "sub": "Sau đó nó chỉ *đoán viên kế tiếp*. Lặp đi lặp lại.",
+   "caption": "NÓ ĐOÁN VIÊN TIẾP THEO",
+   "visual": {
+    "in": "GẠCH VÀO",
+    "out": "GẠCH TIẾP"
+   }
+  },
+  {
+   "say": "Giờ hãy tưởng tượng một cái bàn. Đó là trí nhớ của AI.",
+   "sub": "Giờ hãy tưởng tượng một *cái bàn*. Đó là *trí nhớ* của AI.",
+   "caption": "CÁI BÀN CỦA AI",
+   "visual": {
+    "label": "CÁI BÀN",
+    "segments": [
+     {
+      "label": "Quy tắc của bạn",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Cuộc trò chuyện",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Có bàn rất to. Cứ nghĩ tới cả một cuốn sách.",
+   "sub": "Có bàn rất to. Cứ nghĩ tới *cả một cuốn sách*.",
+   "caption": "TO... NHƯNG KHÔNG VÔ HẠN",
+   "visual": {
+    "value": "MỘT CUỐN SÁCH",
+    "label": "vừa trên một bàn lớn"
+   }
+  },
+  {
+   "say": "Trò chuyện, file, câu trả lời dài: tất cả nằm trên đó.",
+   "sub": "Trò chuyện, file, câu trả lời dài: *tất cả nằm trên đó*.",
+   "caption": "THỨ NẰM TRÊN BÀN",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Các cuộc chat"
+     },
+     {
+      "icon": "doc",
+      "label": "File bạn dán"
+     },
+     {
+      "icon": "bolt",
+      "label": "Câu trả lời dài"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Chat càng dài, bàn càng đầy dần lên.",
+   "sub": "Chat càng dài, bàn càng *đầy dần lên*.",
+   "caption": "BÀN ĐANG ĐẦY LÊN",
+   "visual": {
+    "items": [
+     {
+      "t": "Sáng",
+      "label": "Quy tắc và lời chào"
+     },
+     {
+      "t": "Trưa",
+      "label": "Dán thêm file"
+     },
+     {
+      "t": "Tối",
+      "label": "Bàn gần đầy"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Mỗi tin nhắn mới chiếm thêm một chút chỗ.",
+   "sub": "Mỗi tin nhắn mới chiếm *thêm một chút chỗ*.",
+   "caption": "ĐẦY DẦN...",
+   "visual": {
+    "label": "CÁI BÀN",
+    "segments": [
+     {
+      "label": "Quy tắc",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Chat cũ",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Phần mới",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Rồi một ngày, bàn đầy ắp.",
+   "sub": "Rồi một ngày, bàn *đầy ắp*.",
+   "caption": "BÀN ĐẦY",
+   "visual": {
+    "label": "HẾT CHỖ"
+   }
+  },
+  {
+   "say": "Lúc đó thứ cũ nhất rơi khỏi mép bàn.",
+   "sub": "Lúc đó *thứ cũ nhất* rơi khỏi mép bàn.",
+   "caption": "CŨ NHẤT RƠI TRƯỚC",
+   "visual": {
+    "label": "CÁI BÀN",
+    "drop_label": "MẤT",
+    "segments": [
+     {
+      "label": "Cũ nhất",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Mới hơn",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Và AI không còn nhìn thấy nó nữa.",
+   "sub": "Và AI *không còn nhìn thấy* nó nữa.",
+   "caption": "KHÔNG PHỚT LỜ. MẤT RỒI.",
+   "visual": {
+    "lines": [
+     "> Tôi nói gì đầu tiên?",
+     "AI: Xin lỗi, tôi không thấy.",
+     "! tin nhắn cũ nhất đã rơi mất"
+    ]
+   }
+  },
+  {
+   "say": "Nó không lười đâu. Chỉ là hết chỗ thôi.",
+   "sub": "Nó không lười đâu. Chỉ là *hết chỗ* thôi.",
+   "caption": "LẦM TƯỞNG HAY SỰ THẬT",
+   "visual": {
+    "myth": "AI bị lười",
+    "fact": "Cái bàn hết chỗ",
+    "myth_label": "LẦM TƯỞNG",
+    "fact_label": "SỰ THẬT"
+   }
+  },
+  {
+   "say": "Vậy mình sửa thế nào?",
+   "sub": "Vậy mình sửa *thế nào*?",
+   "caption": "SỬA THẾ NÀO?",
+   "visual": {
+    "text": "Vậy mình sửa thế nào?"
+   }
+  },
+  {
+   "say": "Mẹo một: mỗi việc mở một cuộc chat mới.",
+   "sub": "*Mẹo một*: mỗi việc mở một *cuộc chat mới*.",
+   "visual": {
+    "title": "Một chat, một việc",
+    "text": "Chat mới, bàn trống. Dễ ợt."
+   }
+  },
+  {
+   "say": "Chat mới, bàn sạch.",
+   "sub": "Chat mới, *bàn sạch*.",
+   "caption": "ĐẦY → SẠCH",
+   "visual": {
+    "before": {
+     "label": "TRƯỚC",
+     "text": "Một chat khổng lồ. Bàn chật cứng."
+    },
+    "after": {
+     "label": "SAU",
+     "text": "Chat mới. Bàn sạch sẽ."
+    }
+   }
+  },
+  {
+   "say": "Mẹo hai: nhờ nó tóm tắt nhanh trước.",
+   "sub": "*Mẹo hai*: nhờ nó *tóm tắt* nhanh trước.",
+   "caption": "MẸO 2: TÓM TẮT",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Tóm tắt cuộc chat này trong 5 ý."
+     },
+     {
+      "who": "ai",
+      "text": "Mục tiêu, quyết định, file, việc còn dở, bước tiếp."
+     },
+     {
+      "who": "user",
+      "text": "Tuyệt. Mình mở chat mới."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Dán bản tóm tắt vào chat mới. Bàn trống ngay.",
+   "sub": "Dán bản tóm tắt vào *chat mới*. Bàn trống ngay.",
+   "caption": "TÓM TẮT → CHAT MỚI",
+   "visual": {
+    "title": "MẸO TÓM TẮT",
+    "nodes": [
+     "Chat dài",
+     "Nhờ tóm tắt",
+     "Chat mới",
+     "Dán tóm tắt"
+    ]
+   }
+  },
+  {
+   "say": "Mẹo ba: hỏi ngắn gọn và rõ ràng.",
+   "sub": "*Mẹo ba*: hỏi *ngắn gọn và rõ ràng*.",
+   "caption": "MẸO 3: NGẮN & RÕ",
+   "visual": {
+    "lines": [
+     "# dài và mơ hồ",
+     "\"Bạn có thể xem giúp code của tôi và",
+     "cho biết bạn nghĩ gì nói chung không?\"",
+     "# ngắn và rõ",
+     "\"Tìm lỗi trong login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Ngắn và rõ thắng dài và mơ hồ.",
+   "sub": "Ngắn và rõ *thắng* dài và mơ hồ.",
+   "caption": "NGẮN & RÕ THẮNG",
+   "visual": {
+    "a": {
+     "title": "Dài và mơ hồ",
+     "items": [
+      "Tốn chỗ",
+      "Trả lời lan man",
+      "Chậm hơn"
+     ]
+    },
+    "b": {
+     "title": "Ngắn và rõ",
+     "items": [
+      "Tiết kiệm chỗ",
+      "Trả lời đúng ý",
+      "Nhanh hơn"
+     ]
+    }
+   }
+  },
+  {
+   "say": "Bạn tiết kiệm tiền, lại được câu trả lời tốt hơn.",
+   "sub": "Bạn *tiết kiệm tiền*, lại được *câu trả lời tốt hơn*.",
+   "caption": "ĐÁNG LẮM CHỨ",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Tốn ít hơn"
+     },
+     {
+      "icon": "bolt",
+      "label": "Trả lời nhanh hơn"
+     },
+     {
+      "icon": "shield",
+      "label": "Ít hiểu lầm hơn"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Tóm lại: gạch nhỏ, một cái bàn, bàn đầy, làm lại.",
+   "sub": "*Tóm lại*: gạch nhỏ, một cái bàn, bàn đầy, *làm lại*.",
+   "visual": {
+    "title": "TÓM LẠI",
+    "items": [
+     "AI đọc từng viên gạch",
+     "Trí nhớ là cái bàn",
+     "Bàn đầy thì quên",
+     "Mở chat mới là xong"
+    ]
+   }
+  },
+  {
+   "say": "Lần sau: cách trả ít tiền hơn cho cùng một cuộc chat.",
+   "sub": "*Lần sau*: cách *trả ít tiền hơn* cho cùng một cuộc chat.",
+   "caption": "LẦN SAU: TRẢ ÍT HƠN",
+   "visual": {
+    "text": "Làm sao trả ít hơn cho cùng một cuộc chat?"
+   }
+  },
+  {
+   "say": "Đoán được mẹo chưa? Bình luận và theo dõi nhé.",
+   "sub": "Đoán được mẹo chưa? *Bình luận* và *theo dõi* nhé.",
+   "visual": {
+    "title": "HẸN GẶP LẠI",
+    "hint": "Theo dõi để không bỏ lỡ!",
+    "buttons": [
+     "Thích",
+     "Bình luận",
+     "Theo dõi"
+    ]
+   }
+  }
+ ]
+}

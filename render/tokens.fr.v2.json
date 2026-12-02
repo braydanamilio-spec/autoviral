@@ -1,0 +1,501 @@
+{
+ "base": "tokens.en.json",
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉP 1",
+ "title": "Pourquoi l'IA oublie le début de ta discussion ? (Tokens)",
+ "steps": [
+  "C'EST QUOI UN TOKEN",
+  "LE BUREAU DE L'IA",
+  "LA LIMITE",
+  "SOLUTIONS FACILES"
+ ],
+ "scenes": [
+  {
+   "say": "Tu as déjà dit un truc à ton IA, et elle a oublié ?",
+   "sub": "Tu as déjà dit un truc à ton IA, et elle a *oublié* ?",
+   "caption": "ELLE A OUBLIÉ ?",
+   "headline": [
+    "Ton IA a oublié",
+    "ce que tu as dit ?"
+   ],
+   "visual": {
+    "lines": [
+     "$ claude",
+     "> C'était quoi ma première question ?",
+     "IA : Hmm... je n'en vois pas.",
+     "! elle ne se souvient pas"
+    ]
+   }
+  },
+  {
+   "say": "Attends. Ce n'est pas ta faute. Voici pourquoi.",
+   "sub": "Attends. *Ce n'est pas ta faute*. Voici pourquoi.",
+   "visual": {
+    "word": "ATTENDS !",
+    "sub": "tout vient des tokens"
+   }
+  },
+  {
+   "say": "Tu donnes une règle. Plus tard, elle l'ignore.",
+   "sub": "Tu donnes une *règle*. Plus tard, elle l'*ignore*.",
+   "caption": "ÇA TE DIT QUELQUE CHOSE ?",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Réponds toujours en 3 points."
+     },
+     {
+      "who": "ai",
+      "text": "Bien sûr ! Trois points, compris."
+     },
+     {
+      "who": "user",
+      "text": "(bien plus tard) Explique les tokens."
+     },
+     {
+      "who": "ai",
+      "text": "Les tokens sont une longue idée qui contient plein de choses..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "L'IA ne lit pas les mots comme toi.",
+   "sub": "L'IA ne lit pas les *mots* comme toi.",
+   "caption": "MOTS → PETITS MORCEAUX",
+   "visual": {
+    "pieces": [
+     "J'",
+     "aime",
+     "l'",
+     "intelli",
+     "gence",
+     "artifi",
+     "cielle"
+    ],
+    "text": "J'aime l'intelligence artificielle"
+   }
+  },
+  {
+   "say": "Elle coupe chaque phrase en petites briques, comme du LEGO.",
+   "sub": "Elle coupe chaque phrase en *petites briques*, comme du LEGO.",
+   "caption": "COMME DES BRIQUES LEGO",
+   "visual": {
+    "words": [
+     "Ar",
+     "ti",
+     "fi",
+     "cielle"
+    ],
+    "label": "4 BRIQUES"
+   }
+  },
+  {
+   "say": "Chaque brique s'appelle un token.",
+   "sub": "Chaque brique s'appelle un *token*.",
+   "caption": "1 BRIQUE = 1 TOKEN",
+   "visual": {
+    "value": "TOKEN",
+    "label": "une petite brique"
+   }
+  },
+  {
+   "say": "Et chaque token reçoit un numéro secret.",
+   "sub": "Et chaque token reçoit un *numéro secret*.",
+   "caption": "MORCEAU → NUMÉRO",
+   "visual": {
+    "label": "l'ordinateur ne voit que des nombres"
+   }
+  },
+  {
+   "say": "Un token, c'est environ quatre lettres.",
+   "sub": "Un token, c'est environ *quatre lettres*.",
+   "caption": "LE CHIFFRE : 4",
+   "visual": {
+    "terms": [
+     {
+      "t": "1 token",
+      "s": "une brique"
+     },
+     "≈",
+     {
+      "t": "4 lettres",
+      "s": "un petit morceau"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Un message court est léger. Un long fichier est lourd.",
+   "sub": "Un message court est *léger*. Un long fichier est *lourd*.",
+   "caption": "COURT = LÉGER, LONG = LOURD",
+   "visual": {
+    "items": [
+     {
+      "label": "Salut !",
+      "value": 1,
+      "text": "minuscule"
+     },
+     {
+      "label": "Un SMS",
+      "value": 20,
+      "text": "petit"
+     },
+     {
+      "label": "Un long mail",
+      "value": 400,
+      "text": "grand"
+     },
+     {
+      "label": "Un livre entier",
+      "value": 120000,
+      "text": "énorme"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Tu écris. Elle fait des briques. Puis elle répond.",
+   "sub": "Tu écris. Elle fait des *briques*. Puis elle *répond*.",
+   "caption": "TOI → BRIQUES → RÉPONSE",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Tu écris"
+     },
+     {
+      "icon": "tokens",
+      "label": "Briques"
+     },
+     {
+      "icon": "brain",
+      "label": "L'IA réfléchit"
+     },
+     {
+      "icon": "file",
+      "label": "Réponse"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ensuite, elle devine la suivante. Encore et encore.",
+   "sub": "Ensuite, elle *devine la suivante*. Encore et encore.",
+   "caption": "ELLE DEVINE LA SUIVANTE",
+   "visual": {
+    "in": "BRIQUES ENTRÉE",
+    "out": "SUIVANTE"
+   }
+  },
+  {
+   "say": "Imagine un bureau. C'est la mémoire de l'IA.",
+   "sub": "Imagine un *bureau*. C'est la *mémoire* de l'IA.",
+   "caption": "LE BUREAU DE L'IA",
+   "visual": {
+    "label": "LE BUREAU",
+    "segments": [
+     {
+      "label": "Tes règles",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Discussion en cours",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Certains bureaux sont immenses. Pense à un livre entier.",
+   "sub": "Certains bureaux sont immenses. Pense à *un livre entier*.",
+   "caption": "GRAND... MAIS PAS INFINI",
+   "visual": {
+    "value": "UN LIVRE",
+    "label": "tient sur un grand bureau"
+   }
+  },
+  {
+   "say": "Discussions, fichiers, longues réponses : tout y reste.",
+   "sub": "Discussions, fichiers, longues réponses : *tout y reste*.",
+   "caption": "CE QUI EST SUR LE BUREAU",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Tes discussions"
+     },
+     {
+      "icon": "doc",
+      "label": "Fichiers collés"
+     },
+     {
+      "icon": "bolt",
+      "label": "Longues réponses"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Une longue discussion remplit le bureau petit à petit.",
+   "sub": "Une longue discussion remplit le bureau *petit à petit*.",
+   "caption": "LE BUREAU SE REMPLIT",
+   "visual": {
+    "items": [
+     {
+      "t": "Matin",
+      "label": "Règles et bonjour"
+     },
+     {
+      "t": "Midi",
+      "label": "Fichiers collés"
+     },
+     {
+      "t": "Soir",
+      "label": "Bureau presque plein"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Chaque nouveau message prend un peu plus de place.",
+   "sub": "Chaque nouveau message prend *un peu plus de place*.",
+   "caption": "ÇA SE REMPLIT...",
+   "visual": {
+    "label": "LE BUREAU",
+    "segments": [
+     {
+      "label": "Règles",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Ancien échange",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Nouveautés",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Et un jour, le bureau est plein.",
+   "sub": "Et un jour, le bureau est *plein*.",
+   "caption": "BUREAU PLEIN",
+   "visual": {
+    "label": "PLUS DE PLACE"
+   }
+  },
+  {
+   "say": "Alors le plus ancien tombe du bord.",
+   "sub": "Alors *le plus ancien* tombe du bord.",
+   "caption": "LE PLUS ANCIEN TOMBE",
+   "visual": {
+    "label": "LE BUREAU",
+    "drop_label": "DISPARU",
+    "segments": [
+     {
+      "label": "Le plus ancien",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Plus récent",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Et l'IA ne peut plus le voir.",
+   "sub": "Et l'IA *ne peut plus le voir*.",
+   "caption": "PAS IGNORÉ. DISPARU.",
+   "visual": {
+    "lines": [
+     "> Qu'ai-je dit en premier ?",
+     "IA : Désolée, je ne vois pas.",
+     "! les plus anciens messages sont tombés"
+    ]
+   }
+  },
+  {
+   "say": "Elle n'est pas paresseuse. Elle manque juste de place.",
+   "sub": "Elle n'est pas paresseuse. Elle *manque de place*.",
+   "caption": "MYTHE OU RÉALITÉ",
+   "visual": {
+    "myth": "L'IA est devenue paresseuse",
+    "fact": "Le bureau était plein",
+    "myth_label": "MYTHE",
+    "fact_label": "RÉALITÉ"
+   }
+  },
+  {
+   "say": "Alors, comment on règle ça ?",
+   "sub": "Alors, *comment* on règle ça ?",
+   "caption": "COMMENT RÉGLER ÇA ?",
+   "visual": {
+    "text": "Alors, comment on règle ça ?"
+   }
+  },
+  {
+   "say": "Astuce un : une nouvelle discussion pour chaque tâche.",
+   "sub": "*Astuce un* : une *nouvelle discussion* pour chaque tâche.",
+   "visual": {
+    "title": "Une discussion, une tâche",
+    "text": "Nouvelle discussion, bureau vide. Facile."
+   }
+  },
+  {
+   "say": "Nouvelle discussion, bureau dégagé.",
+   "sub": "Nouvelle discussion, *bureau dégagé*.",
+   "caption": "ENCOMBRÉ → DÉGAGÉ",
+   "visual": {
+    "before": {
+     "label": "AVANT",
+     "text": "Une discussion géante. Bureau encombré."
+    },
+    "after": {
+     "label": "APRÈS",
+     "text": "Nouvelle discussion. Bureau dégagé."
+    }
+   }
+  },
+  {
+   "say": "Astuce deux : demande d'abord un petit résumé.",
+   "sub": "*Astuce deux* : demande d'abord un petit *résumé*.",
+   "caption": "ASTUCE 2 : RÉSUMER",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Résume notre discussion en 5 points."
+     },
+     {
+      "who": "ai",
+      "text": "Objectifs, décisions, fichiers, tâches ouvertes, prochaine étape."
+     },
+     {
+      "who": "user",
+      "text": "Super. J'ouvre une nouvelle discussion."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Colle le résumé dans une nouvelle discussion. Bureau vidé.",
+   "sub": "Colle le résumé dans une *nouvelle discussion*. Bureau vidé.",
+   "caption": "RÉSUMÉ → NOUVELLE DISCUSSION",
+   "visual": {
+    "title": "L'ASTUCE DU RÉSUMÉ",
+    "nodes": [
+     "Longue discussion",
+     "Demande un résumé",
+     "Nouvelle discussion",
+     "Colle le résumé"
+    ]
+   }
+  },
+  {
+   "say": "Astuce trois : pose des questions courtes et claires.",
+   "sub": "*Astuce trois* : pose des questions *courtes et claires*.",
+   "caption": "ASTUCE 3 : COURT & CLAIR",
+   "visual": {
+    "lines": [
+     "# long et flou",
+     "\"Pourrais-tu peut-être regarder mon code et",
+     "me dire ce que tu en penses ?\"",
+     "# court et clair",
+     "\"Trouve l'erreur dans login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Court et clair bat long et flou.",
+   "sub": "Court et clair *bat* long et flou.",
+   "caption": "COURT ET CLAIR GAGNE",
+   "visual": {
+    "a": {
+     "title": "Long et flou",
+     "items": [
+      "Gaspille de la place",
+      "Réponses brouillonnes",
+      "Plus lent"
+     ]
+    },
+    "b": {
+     "title": "Court et clair",
+     "items": [
+      "Économise la place",
+      "Réponses nettes",
+      "Plus rapide"
+     ]
+    }
+   }
+  },
+  {
+   "say": "Tu économises et tu obtiens de meilleures réponses.",
+   "sub": "Tu *économises* et tu obtiens de *meilleures réponses*.",
+   "caption": "ÇA VAUT LE COUP",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Coûte moins"
+     },
+     {
+      "icon": "bolt",
+      "label": "Réponses plus rapides"
+     },
+     {
+      "icon": "shield",
+      "label": "Moins de confusion"
+     }
+    ]
+   }
+  },
+  {
+   "say": "En bref : des briques, un bureau, plein, nouveau départ.",
+   "sub": "*En bref* : des briques, un bureau, plein, *nouveau départ*.",
+   "visual": {
+    "title": "RÉSUMÉ",
+    "items": [
+     "L'IA lit des briques",
+     "La mémoire est un bureau",
+     "Bureau plein = oubli",
+     "Repartir de zéro règle tout"
+    ]
+   }
+  },
+  {
+   "say": "La prochaine fois : payer bien moins pour le même échange.",
+   "sub": "*La prochaine fois* : payer *bien moins* pour le même échange.",
+   "caption": "BIENTÔT : PAYER MOINS",
+   "visual": {
+    "text": "Comment payer moins pour le même échange ?"
+   }
+  },
+  {
+   "say": "Tu devines l'astuce ? Commente et abonne-toi.",
+   "sub": "Tu devines l'astuce ? *Commente* et *abonne-toi*.",
+   "visual": {
+    "title": "À BIENTÔT",
+    "hint": "Abonne-toi pour ne rien rater !",
+    "buttons": [
+     "J'aime",
+     "Commenter",
+     "S'abonner"
+    ]
+   }
+  }
+ ]
+}

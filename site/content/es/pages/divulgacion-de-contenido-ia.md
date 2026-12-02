@@ -1,0 +1,51 @@
+---
+id: ai
+title: Divulgación de Contenido de IA
+short: Divulgación de contenido IA
+description: Cómo se usa la IA para redactar textos, crear diagramas y narrar vídeos en AI Step Guide, cómo los revisa una persona y sus límites.
+effective: 2026-12-02
+updated: 2026-12-02
+---
+
+AI Step Guide enseña a usar herramientas de IA, así que es justo que seamos transparentes sobre cómo las usamos nosotros mismos. Esta página explica en qué partes de nuestros artículos, imágenes y vídeos interviene la inteligencia artificial, qué revisión humana se realiza y cuáles son los límites.
+
+## 1. Dónde se usa la IA
+
+- **Redacción de textos:** usamos modelos de lenguaje de IA para ayudar a investigar esquemas, redactar explicaciones y pulir la redacción. Los borradores no se publican tal como salen.
+- **Imágenes y diagramas:** muchos diagramas, gráficos e ilustraciones se generan mediante código (por ejemplo, gráficos SVG producidos por scripts) en lugar de fotografiarse o dibujarse a mano. Algunas imágenes pueden crearse con herramientas de imagen con IA. No presentamos imágenes generadas como fotografías de hechos o personas reales.
+- **Narración de vídeos:** la voz de nuestros vídeos la genera una síntesis de voz con IA (texto a voz). No es la grabación de una persona real hablando.
+- **Traducción:** las versiones en español, inglés y vietnamita, entre otros idiomas, de las páginas pueden elaborarse con ayuda de IA y ser revisadas por una persona.
+
+## 2. Revisión humana
+
+Una persona que trabaja para {{operator}} revisa el contenido antes de su publicación. La revisión consiste en comprobar que los pasos son coherentes, que las afirmaciones son razonables, que los nombres de productos y sus funciones coinciden con lo que pudimos verificar en ese momento y que nada resulta inseguro o engañoso. La revisión reduce los errores, pero no puede eliminarlos.
+
+## 3. Etiquetas para medios sintéticos
+
+Etiquetamos los medios generados con IA cuando es relevante:
+
+- Los vídeos con narración generada con IA lo indican en la descripción o en pantalla, y utilizamos el ajuste de "contenido alterado o sintético" que ofrecen YouTube y Meta cuando corresponde.
+- No usaremos voces ni rostros sintéticos para imitar a una persona real ni para sugerir que una persona real dijo o hizo algo.
+- Los diagramas generados se describen en su texto alternativo.
+
+Esto sigue la orientación de las políticas de las plataformas y de las normas emergentes sobre medios sintéticos, incluidas las obligaciones de transparencia del Reglamento de IA de la UE (AI Act) cuando nos resulten aplicables.
+
+## 4. Límites y errores
+
+Los sistemas de IA pueden producir textos que suenan seguros pero son incorrectos, están desactualizados o están incompletos. Las herramientas también cambian sus funciones, límites y precios sin previo aviso. Trate nuestro contenido como un punto de partida. Verifique los detalles importantes en la documentación oficial de la herramienta y pruebe los pasos primero con datos no críticos. Véase también nuestro [Descargo de Responsabilidad](@page:disclaimer).
+
+## 5. Sin asesoramiento profesional
+
+Nada de lo que aquí figura es asesoramiento de inversión, financiero, médico, jurídico, fiscal ni de seguridad, y no debe confiarse en el contenido elaborado con ayuda de IA como si lo fuera. Si necesita asesoramiento en esos ámbitos, consulte a un profesional cualificado. Si maneja datos personales o confidenciales con herramientas de IA, revise las condiciones de privacidad de la herramienta y sus propias obligaciones legales.
+
+## 6. Sus datos y la IA
+
+La página de búsqueda y el estimador de tokens de este sitio web se ejecutan en su navegador y no envían a ninguna parte lo que usted escribe. No introducimos información de los visitantes en sistemas de IA. Encontrará más detalles en la [Política de Privacidad](@page:privacy).
+
+## 7. Productos de IA de terceros
+
+Los nombres de los productos de IA pertenecen a sus titulares. Que aparezcan en nuestro contenido no significa afiliación, respaldo ni patrocinio, salvo que lo indiquemos. Véase la [Divulgación de Afiliados e Ingresos](@page:affiliate).
+
+## 8. Cómo informar de un error
+
+Si encuentra un error factual, un paso desactualizado, un medio mal etiquetado o algo perjudicial, comuníquenoslo a través de {{contact}}, indicando la dirección de la página y qué falla. Lo revisaremos, corregiremos o retiraremos el contenido y señalaremos en la página las correcciones importantes. Las inquietudes sobre derechos de autor se tramitan conforme a [Derechos de Autor, DMCA y Retirada de Contenido](@page:dmca).

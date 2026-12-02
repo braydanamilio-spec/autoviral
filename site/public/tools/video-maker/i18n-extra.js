@@ -50,6 +50,32 @@ fr:{title:"Créateur de vidéos explicatives IA gratuit",lead:"Transforme un suj
  honest:"Gratuit pour toujours pour toi : pas de serveurs, pas de crédits, pas d'autres limites que ton propre appareil."}
 });
 
+Object.assign(window.STR,{hi:{title:"मुफ़्त AI एक्सप्लेनर वीडियो मेकर",lead:"किसी विषय को छोटे वर्टिकल एक्सप्लेनर वीडियो में बदलें। सब कुछ आपके ब्राउज़र में चलता है: मुफ़्त, साइन-अप के बिना, और आपका टेक्स्ट आपके डिवाइस से बाहर नहीं जाता।",
+  step1:"1. विषय",topic:"विषय",topicPh:"जैसे: AI में टोकन क्या है?",step2:"2. लुक",theme:"स्टाइल",format:"फ़ॉर्मेट",f916:"वर्टिकल 9:16 (Shorts/Reels)",f169:"वाइड 16:9",
+  step3:"3. स्क्रिप्ट",scriptHelp:"हर पंक्ति में एक दृश्य। वैकल्पिक शीर्षक पाइप चिह्न से पहले लिखें: शीर्षक | बोला जाने वाला टेक्स्ट। बड़ी संख्या के लिए पंक्ति # से शुरू करें (जैसे: # 90% | काम ऑटोमेट हो जाते हैं)।",
+  draft:"मेरे लिए ड्राफ़्ट बनाएँ",draftNote:"ऑफ़लाइन रूपरेखा सहायक (AI कॉल नहीं होती)। बेझिझक बदलें।",ai:"AI से स्क्रिप्ट लिखवाएँ",aiOff:"AI लेखन सहायक अभी चालू नहीं है।",
+  step4:"4. प्रीव्यू और एक्सपोर्ट",play:"प्रीव्यू चलाएँ",stop:"रोकें",voice:"प्रीव्यू में वॉइस-ओवर (आपके डिवाइस की आवाज़)",music:"एक्सपोर्ट में हल्का बैकग्राउंड संगीत जोड़ें",
+  export:"वीडियो एक्सपोर्ट करें",exporting:"रिकॉर्ड हो रहा है… इस टैब को खुला रखें",done:"हो गया! आपका वीडियो तैयार है।",download:"डाउनलोड करें",share:"शेयर करें",
+  expNote:"एक्सपोर्ट रियल-टाइम में रिकॉर्ड होता है (वीडियो जितना ही समय लगता है)। ब्राउज़र की आवाज़ें रिकॉर्ड नहीं हो सकतीं, इसलिए फ़ाइल में कैप्शन और वैकल्पिक संगीत होगा; अपनी आवाज़ किसी भी एडिटर या फ़ोन ऐप में जोड़ें।",
+  unsupported:"आपका ब्राउज़र वीडियो रिकॉर्ड नहीं कर सकता। Chrome, Edge, Firefox या Safari का नया संस्करण इस्तेमाल करें।",
+  scenes:"दृश्य",secs:"से.",wm:"AI Step Guide से बनाया गया · aistepguide.com",
+  ctaTitle:"AI को क़दम-दर-क़दम और सीखना चाहते हैं?",ctaSub:"AI Step Guide को फ़ॉलो करें",ctaBtn:"लाइक · शेयर · सब्सक्राइब",
+  sample:"उदाहरण आज़माएँ",privacy:"प्रोसेसिंग आपके ब्राउज़र में ही होती है। अपलोड नहीं, खाता नहीं। वीडियो पर AI Step Guide का छोटा वॉटरमार्क रहता है।",
+  honest:"आपके लिए हमेशा मुफ़्त: न सर्वर, न क्रेडिट, और सीमा केवल आपके अपने डिवाइस की।"}});
+
+Object.assign(window.STR,{id:{title:"Pembuat video penjelasan AI gratis",lead:"Ubah sebuah topik menjadi video penjelasan vertikal singkat. Semuanya berjalan di browser: gratis, tanpa daftar, teksmu tidak pernah keluar dari perangkatmu.",
+ step1:"1. Topik",topic:"Topik",topicPh:"mis. Apa itu token dalam AI?",step2:"2. Tampilan",theme:"Gaya",format:"Format",f916:"Vertikal 9:16 (Shorts/Reels)",f169:"Lebar 16:9",
+ step3:"3. Naskah",scriptHelp:"Satu adegan per baris. Judul opsional sebelum tanda |: Judul | teks yang diucapkan. Awali baris dengan # untuk angka besar (mis. # 90% | tugas diotomatiskan).",
+ draft:"Buatkan draf naskah",draftNote:"Pembantu kerangka offline (tanpa panggilan AI). Silakan edit sesukamu.",ai:"Tulis naskah dengan AI",aiOff:"Fitur penulisan naskah dengan AI belum diaktifkan.",
+ step4:"4. Pratinjau & ekspor",play:"Putar pratinjau",stop:"Berhenti",voice:"Suara narasi saat pratinjau (suara bawaan perangkatmu)",music:"Tambahkan musik latar lembut ke hasil ekspor",
+ export:"Ekspor video",exporting:"Merekam… biarkan tab ini tetap terbuka",done:"Selesai! Videomu sudah siap.",download:"Unduh",share:"Bagikan",
+ expNote:"Ekspor merekam secara real time (selama durasi videonya). Suara bawaan browser tidak bisa direkam, jadi file berisi teks dan musik opsional; tambahkan suaramu sendiri lewat aplikasi edit di ponsel atau komputer.",
+ unsupported:"Browsermu tidak bisa merekam video. Gunakan Chrome, Edge, Firefox, atau Safari versi terbaru.",
+ scenes:"adegan",secs:"dtk",wm:"Dibuat dengan AI Step Guide · aistepguide.com",
+ ctaTitle:"Mau belajar AI selangkah demi selangkah?",ctaSub:"Ikuti AI Step Guide",ctaBtn:"Suka · Bagikan · Subscribe",
+ sample:"Coba contoh",privacy:"Diproses secara lokal di browsermu. Tanpa unggahan, tanpa akun. Video memuat watermark kecil AI Step Guide.",
+ honest:"Gratis selamanya untukmu: tanpa server, tanpa kredit, tanpa batas selain perangkatmu sendiri."}});
+
 Object.assign(window.STR,{ja:{title:"無料のAI解説動画メーカー",lead:"テーマを入力するだけで、短い縦型の解説動画を作れます。すべてブラウザー上で動作し、無料・登録不要で、入力した文章が端末の外に出ることはありません。",
  step1:"1. テーマ",topic:"テーマ",topicPh:"例：AIにおけるトークンとは？",step2:"2. デザイン",theme:"スタイル",format:"画面の形式",f916:"縦型 9:16（Shorts/Reels）",f169:"横型 16:9",
  step3:"3. 台本",scriptHelp:"1行が1シーンです。縦線の前にタイトルを付けることもできます（任意）：タイトル | ナレーション。行頭に # を付けると大きな数字を表示できます（例：# 90% | の作業が自動化されている）。",

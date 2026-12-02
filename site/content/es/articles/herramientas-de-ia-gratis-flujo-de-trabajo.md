@@ -1,7 +1,7 @@
 ---
 id: free-workflow
 title: Herramientas de IA gratis: flujo para investigar y crear
-description: Un flujo práctico y sin coste que encadena herramientas de IA gratis para investigar, redactar, editar y crear imágenes, con consejos para no pasarte de los límites.
+description: Un flujo práctico y sin coste con herramientas de IA gratis para investigar, redactar, editar y crear imágenes, con consejos sobre los límites.
 date: 2026-11-25
 order: 8
 resource: free-workflow

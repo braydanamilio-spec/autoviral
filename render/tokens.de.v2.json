@@ -1,0 +1,501 @@
+{
+ "base": "tokens.en.json",
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 1",
+ "title": "Warum vergisst die KI den Anfang deines Chats? (Tokens)",
+ "steps": [
+  "WAS IST EIN TOKEN",
+  "DER TISCH DER KI",
+  "DAS LIMIT",
+  "EINFACHE LÖSUNGEN"
+ ],
+ "scenes": [
+  {
+   "say": "Hast du deiner KI was erzählt, und sie hat's vergessen?",
+   "sub": "Hast du deiner KI was erzählt, und sie hat's *vergessen*?",
+   "caption": "VERGESSEN?",
+   "headline": [
+    "Deine KI hat",
+    "es vergessen?"
+   ],
+   "visual": {
+    "lines": [
+     "$ claude",
+     "> Was war meine erste Frage?",
+     "KI: Hmm... sehe ich nicht.",
+     "! sie erinnert sich nicht"
+    ]
+   }
+  },
+  {
+   "say": "Moment. Du bist nicht schuld. Hier der Grund.",
+   "sub": "Moment. *Du bist nicht schuld*. Hier der Grund.",
+   "visual": {
+    "word": "MOMENT!",
+    "sub": "es geht um Tokens"
+   }
+  },
+  {
+   "say": "Du gibst eine Regel. Später ignoriert sie die.",
+   "sub": "Du gibst eine *Regel*. Später *ignoriert* sie die.",
+   "caption": "KOMMT DIR BEKANNT VOR?",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Antworte immer in 3 Stichpunkten."
+     },
+     {
+      "who": "ai",
+      "text": "Klar! Drei Stichpunkte, verstanden."
+     },
+     {
+      "who": "user",
+      "text": "(viel später) Erkläre Tokens."
+     },
+     {
+      "who": "ai",
+      "text": "Tokens sind eine lange Idee, die vieles umfasst..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Die KI liest Wörter nicht so wie du.",
+   "sub": "Die KI liest *Wörter* nicht so wie du.",
+   "caption": "WÖRTER → KLEINE STÜCKE",
+   "visual": {
+    "pieces": [
+     "Ich",
+     "lie",
+     "be",
+     "künst",
+     "liche",
+     "Intelli",
+     "genz"
+    ],
+    "text": "Ich liebe künstliche Intelligenz"
+   }
+  },
+  {
+   "say": "Sie zerhackt jeden Satz in kleine Bausteine, wie LEGO.",
+   "sub": "Sie zerhackt jeden Satz in *kleine Bausteine*, wie LEGO.",
+   "caption": "WIE LEGO-STEINE",
+   "visual": {
+    "words": [
+     "Kün",
+     "st",
+     "li",
+     "che"
+    ],
+    "label": "4 BAUSTEINE"
+   }
+  },
+  {
+   "say": "Jeder Baustein heißt Token.",
+   "sub": "Jeder Baustein heißt *Token*.",
+   "caption": "1 BAUSTEIN = 1 TOKEN",
+   "visual": {
+    "value": "TOKEN",
+    "label": "ein kleiner Baustein"
+   }
+  },
+  {
+   "say": "Und jeder Token bekommt eine Geheimnummer.",
+   "sub": "Und jeder Token bekommt eine *Geheimnummer*.",
+   "caption": "STÜCK → ZAHL",
+   "visual": {
+    "label": "der Computer sieht nur Zahlen"
+   }
+  },
+  {
+   "say": "Ein Token sind nur etwa vier Buchstaben.",
+   "sub": "Ein Token sind nur etwa *vier Buchstaben*.",
+   "caption": "DIE EINE ZAHL: 4",
+   "visual": {
+    "terms": [
+     {
+      "t": "1 Token",
+      "s": "ein Baustein"
+     },
+     "≈",
+     {
+      "t": "4 Buchst.",
+      "s": "ein kleines Stück"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Eine kurze Nachricht ist leicht. Eine lange Datei schwer.",
+   "sub": "Eine kurze Nachricht ist *leicht*. Eine lange Datei *schwer*.",
+   "caption": "KURZ = LEICHT, LANG = SCHWER",
+   "visual": {
+    "items": [
+     {
+      "label": "Hi!",
+      "value": 1,
+      "text": "winzig"
+     },
+     {
+      "label": "Eine SMS",
+      "value": 20,
+      "text": "klein"
+     },
+     {
+      "label": "Eine lange Mail",
+      "value": 400,
+      "text": "groß"
+     },
+     {
+      "label": "Ein ganzes Buch",
+      "value": 120000,
+      "text": "riesig"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Du tippst. Sie macht Bausteine. Dann antwortet sie.",
+   "sub": "Du tippst. Sie macht *Bausteine*. Dann *antwortet* sie.",
+   "caption": "DU → BAUSTEINE → ANTWORT",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Du tippst"
+     },
+     {
+      "icon": "tokens",
+      "label": "Bausteine"
+     },
+     {
+      "icon": "brain",
+      "label": "KI denkt"
+     },
+     {
+      "icon": "file",
+      "label": "Antwort"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Dann rät sie einfach den nächsten. Immer wieder.",
+   "sub": "Dann rät sie einfach *den nächsten*. Immer wieder.",
+   "caption": "SIE RÄT DEN NÄCHSTEN",
+   "visual": {
+    "in": "BAUSTEINE REIN",
+    "out": "NÄCHSTER"
+   }
+  },
+  {
+   "say": "Stell dir einen Schreibtisch vor. Das ist das Gedächtnis der KI.",
+   "sub": "Stell dir einen *Schreibtisch* vor. Das ist das *Gedächtnis* der KI.",
+   "caption": "DER TISCH DER KI",
+   "visual": {
+    "label": "DER TISCH",
+    "segments": [
+     {
+      "label": "Deine Regeln",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Bisheriger Chat",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Manche Tische sind riesig. Denk an ein ganzes Buch.",
+   "sub": "Manche Tische sind riesig. Denk an *ein ganzes Buch*.",
+   "caption": "GROSS... ABER NICHT ENDLOS",
+   "visual": {
+    "value": "EIN BUCH",
+    "label": "passt auf einen großen Tisch"
+   }
+  },
+  {
+   "say": "Chats, Dateien, lange Antworten: alles liegt dort.",
+   "sub": "Chats, Dateien, lange Antworten: *alles liegt dort*.",
+   "caption": "WAS AUF DEM TISCH LIEGT",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Deine Chats"
+     },
+     {
+      "icon": "doc",
+      "label": "Eingefügte Dateien"
+     },
+     {
+      "icon": "bolt",
+      "label": "Lange Antworten"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ein langer Chat füllt den Tisch Stück für Stück.",
+   "sub": "Ein langer Chat füllt den Tisch *Stück für Stück*.",
+   "caption": "DER TISCH WIRD VOLL",
+   "visual": {
+    "items": [
+     {
+      "t": "Morgen",
+      "label": "Regeln und Hallo"
+     },
+     {
+      "t": "Mittag",
+      "label": "Dateien eingefügt"
+     },
+     {
+      "t": "Abend",
+      "label": "Tisch fast voll"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Jede neue Nachricht braucht etwas mehr Platz.",
+   "sub": "Jede neue Nachricht braucht *etwas mehr Platz*.",
+   "caption": "WIRD VOLLER...",
+   "visual": {
+    "label": "DER TISCH",
+    "segments": [
+     {
+      "label": "Regeln",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Alter Chat",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Neues",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Und eines Tages ist der Tisch voll.",
+   "sub": "Und eines Tages ist der Tisch *voll*.",
+   "caption": "TISCH VOLL",
+   "visual": {
+    "label": "KEIN PLATZ MEHR"
+   }
+  },
+  {
+   "say": "Dann fällt das Älteste über die Kante.",
+   "sub": "Dann fällt das *Älteste* über die Kante.",
+   "caption": "ÄLTESTES FÄLLT RUNTER",
+   "visual": {
+    "label": "DER TISCH",
+    "drop_label": "WEG",
+    "segments": [
+     {
+      "label": "Ältestes",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Neueres",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Und die KI kann es nicht mehr sehen.",
+   "sub": "Und die KI *kann es nicht mehr sehen*.",
+   "caption": "NICHT IGNORIERT. WEG.",
+   "visual": {
+    "lines": [
+     "> Was habe ich zuerst gesagt?",
+     "KI: Sorry, das sehe ich nicht.",
+     "! die ältesten Nachrichten sind weg"
+    ]
+   }
+  },
+  {
+   "say": "Sie ist nicht faul. Ihr ging nur der Platz aus.",
+   "sub": "Sie ist nicht faul. Ihr ging *der Platz aus*.",
+   "caption": "MYTHOS ODER FAKT",
+   "visual": {
+    "myth": "Die KI wurde faul",
+    "fact": "Der Tisch war voll",
+    "myth_label": "MYTHOS",
+    "fact_label": "FAKT"
+   }
+  },
+  {
+   "say": "Wie lösen wir das also?",
+   "sub": "*Wie* lösen wir das also?",
+   "caption": "WIE LÖSEN WIR DAS?",
+   "visual": {
+    "text": "Wie lösen wir das also?"
+   }
+  },
+  {
+   "say": "Trick eins: Starte für jede Aufgabe einen neuen Chat.",
+   "sub": "*Trick eins*: Starte für jede Aufgabe einen *neuen Chat*.",
+   "visual": {
+    "title": "Ein Chat, eine Aufgabe",
+    "text": "Neuer Chat, leerer Tisch. Einfach."
+   }
+  },
+  {
+   "say": "Neuer Chat, freier Tisch.",
+   "sub": "Neuer Chat, *freier Tisch*.",
+   "caption": "VOLL → FREI",
+   "visual": {
+    "before": {
+     "label": "VORHER",
+     "text": "Ein Riesen-Chat. Voller Tisch."
+    },
+    "after": {
+     "label": "NACHHER",
+     "text": "Neuer Chat. Freier Tisch."
+    }
+   }
+  },
+  {
+   "say": "Trick zwei: Bitte zuerst um eine Kurzfassung.",
+   "sub": "*Trick zwei*: Bitte zuerst um eine *Kurzfassung*.",
+   "caption": "TRICK 2: ZUSAMMENFASSEN",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Fass unseren Chat in 5 Punkten zusammen."
+     },
+     {
+      "who": "ai",
+      "text": "Ziele, Entscheidungen, Dateien, offene Aufgaben, nächster Schritt."
+     },
+     {
+      "who": "user",
+      "text": "Super. Ich starte einen neuen Chat."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Füge die Kurzfassung in einen neuen Chat ein. Tisch frei.",
+   "sub": "Füge die Kurzfassung in einen *neuen Chat* ein. Tisch frei.",
+   "caption": "KURZFASSUNG → NEUER CHAT",
+   "visual": {
+    "title": "DER ZUSAMMENFASS-TRICK",
+    "nodes": [
+     "Langer Chat",
+     "Kurzfassung bitten",
+     "Neuer Chat",
+     "Einfügen"
+    ]
+   }
+  },
+  {
+   "say": "Trick drei: Stelle kurze, klare Fragen.",
+   "sub": "*Trick drei*: Stelle *kurze, klare* Fragen.",
+   "caption": "TRICK 3: KURZ & KLAR",
+   "visual": {
+    "lines": [
+     "# lang und vage",
+     "\"Könntest du dir vielleicht meinen Code",
+     "ansehen und sagen, was du denkst?\"",
+     "# kurz und klar",
+     "\"Finde den Fehler in login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Kurz und klar schlägt lang und vage.",
+   "sub": "Kurz und klar *schlägt* lang und vage.",
+   "caption": "KURZ & KLAR GEWINNT",
+   "visual": {
+    "a": {
+     "title": "Lang und vage",
+     "items": [
+      "Verschwendet Platz",
+      "Wirre Antworten",
+      "Langsamer"
+     ]
+    },
+    "b": {
+     "title": "Kurz und klar",
+     "items": [
+      "Spart Platz",
+      "Klare Antworten",
+      "Schneller"
+     ]
+    }
+   }
+  },
+  {
+   "say": "Du sparst Geld und bekommst bessere Antworten.",
+   "sub": "Du sparst *Geld* und bekommst *bessere Antworten*.",
+   "caption": "DAS LOHNT SICH",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Kostet weniger"
+     },
+     {
+      "icon": "bolt",
+      "label": "Schnellere Antworten"
+     },
+     {
+      "icon": "shield",
+      "label": "Weniger Missverständnisse"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Kurz gesagt: Bausteine, ein Tisch, voller Tisch, Neustart.",
+   "sub": "*Kurz gesagt*: Bausteine, ein Tisch, voller Tisch, *Neustart*.",
+   "visual": {
+    "title": "FAZIT",
+    "items": [
+     "KI liest Bausteine",
+     "Gedächtnis ist ein Tisch",
+     "Voller Tisch vergisst",
+     "Neustart hilft"
+    ]
+   }
+  },
+  {
+   "say": "Nächstes Mal: Wie du für denselben Chat viel weniger zahlst.",
+   "sub": "*Nächstes Mal*: Wie du *viel weniger zahlst* für denselben Chat.",
+   "caption": "NÄCHSTES MAL: WENIGER ZAHLEN",
+   "visual": {
+    "text": "Wie zahlst du weniger für denselben Chat?"
+   }
+  },
+  {
+   "say": "Errätst du den Trick? Kommentiere und folge uns.",
+   "sub": "Errätst du den Trick? *Kommentiere* und *folge* uns.",
+   "visual": {
+    "title": "BIS BALD",
+    "hint": "Folge uns, damit du nichts verpasst!",
+    "buttons": [
+     "Liken",
+     "Kommentieren",
+     "Folgen"
+    ]
+   }
+  }
+ ]
+}

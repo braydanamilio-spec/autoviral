@@ -47,3 +47,5 @@ Form: https://support.google.com/youtube/contact/yt_api_form — **owner tự g�
 > **Compliance:** We follow the YouTube API Services Terms of Service and Developer Policies. Videos are original, reviewed by a human before publication, and flagged as altered/synthetic content with an AI-narration disclosure in the description (containsSyntheticMedia=true). No scraping, no bulk/spam, no engagement manipulation.
 > **Request:** (1) Compliance audit so API-uploaded videos are not locked to private. (2) If possible, quota 10,000 → 30,000 units/day per project is NOT needed now; we run one project per channel (≤2 uploads/day each ≈ 3,300 units). We ask for the audit only.
 > **Quota calculation:** 2 uploads × 1,600 + thumbnail 2 × 50 + captions 1 × 400 ≈ 3,700 units/day/channel.
+
+> **Cập nhật 2026-12-02:** đường đăng thay thế qua GrabCast (project Google đã duyệt của họ) → xem `docs/GRABCAST.md`.

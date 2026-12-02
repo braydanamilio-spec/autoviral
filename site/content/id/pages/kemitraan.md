@@ -10,7 +10,7 @@ AI Step Guide menerbitkan konten AI edukatif yang gratis untuk pemula maupun pro
 
 ## Siapa kami
 
-Keluarga lima kanal YouTube dan Halaman Facebook, **AI Step by Step**, dalam bahasa Inggris, Portugis, Jerman, Prancis, dan Vietnam, didukung situs ini dengan panduan tertulis dan sumber gratis yang bisa diunduh. Konten kami orisinal, bertahap, dan disusun di sekitar paket gratis sebisa mungkin.
+Kami mengelola lima kanal YouTube dan Halaman Facebook **AI Step by Step** dalam bahasa Inggris, Portugis, Jerman, Prancis, dan Vietnam. Situs ini melengkapinya dengan panduan tertulis dan sumber gratis yang bisa diunduh. Konten kami orisinal, bertahap, dan disusun di sekitar paket gratis sebisa mungkin.
 
 ## Kanal kami
 

@@ -9,7 +9,7 @@ related: agents, context, prompts
 seo_title: Claude Code para principiantes: guía de la 1.ª sesión
 ---
 
-Claude Code es el asistente de programación de Anthropic que funciona en tu terminal. A diferencia de una ventana de chat en la que copias y pegas fragmentos de código de un lado a otro, puede **leer tu proyecto, editar archivos, ejecutar comandos y pruebas** y explicarte lo que hizo, siempre pidiéndote permiso para las acciones que importan. Esta guía reúne lo que necesitas para una primera sesión tranquila y productiva. Las funciones y los comandos cambian con frecuencia, así que considera la documentación oficial como la fuente de la verdad y usa este texto como un mapa.
+Claude Code es el asistente de programación de Anthropic que funciona en tu terminal. A diferencia de una ventana de chat en la que copias y pegas fragmentos de código de un lado a otro, puede **leer tu proyecto, editar archivos, ejecutar comandos y pruebas** y explicarte lo que hizo, siempre pidiéndote permiso para las acciones que importan. Esta guía reúne lo que necesitas para una primera sesión tranquila y productiva. Las funciones y los comandos cambian con frecuencia, así que considera la documentación oficial como la fuente de referencia y usa este texto como un mapa.
 
 ## Qué es Claude Code y qué no es
 

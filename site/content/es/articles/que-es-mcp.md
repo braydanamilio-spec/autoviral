@@ -1,7 +1,7 @@
 ---
 id: mcp
 title: Qué es MCP (Model Context Protocol): guía para empezar
-description: MCP es un estándar abierto para conectar aplicaciones de IA con herramientas y datos. Aprende qué son clientes, servidores, herramientas, recursos y seguridad.
+description: MCP es un estándar abierto para conectar apps de IA con herramientas y datos. Aprende qué son clientes, servidores, recursos y la seguridad básica.
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
@@ -13,7 +13,7 @@ Esta guía explica **qué es MCP** sin jerga: qué problema resuelve, cómo enca
 
 ## El problema que resuelve MCP
 
-Un modelo de lenguaje por sí solo solo puede trabajar con el texto que tú le das. Para ser útil en el trabajo real, a menudo necesita llegar al exterior: leer un archivo, consultar una base de datos, mirar un calendario, crear una incidencia. Antes de que existiera un estándar compartido, cada aplicación de IA necesitaba una integración a medida para cada herramienta. Si tienes cinco aplicaciones y diez herramientas, eso podría suponer hasta cincuenta conexiones distintas que construir y mantener.
+Un modelo de lenguaje por sí mismo solo puede trabajar con el texto que tú le das. Para ser útil en el trabajo real, a menudo necesita llegar al exterior: leer un archivo, consultar una base de datos, mirar un calendario, crear una incidencia. Antes de que existiera un estándar compartido, cada aplicación de IA necesitaba una integración a medida para cada herramienta. Si tienes cinco aplicaciones y diez herramientas, eso podría suponer hasta cincuenta conexiones distintas que construir y mantener.
 
 MCP ofrece un "enchufe" común. Una herramienta se envuelve una sola vez como **servidor** MCP y cualquier aplicación de IA que hable MCP puede usarla. Una analogía popular es la del puerto universal: en lugar de un cable diferente para cada dispositivo, usas un único conector estándar.
 

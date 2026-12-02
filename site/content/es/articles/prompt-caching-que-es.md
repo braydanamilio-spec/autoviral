@@ -1,14 +1,14 @@
 ---
 id: caching
-title: Prompt caching: qué es y cómo pagar menos por texto repetido
-description: Qué es el prompt caching: cómo los proveedores de IA reutilizan la entrada repetida, por qué reduce costo y latencia y cómo estructurar tus prompts.
+title: Prompt caching: qué es y cómo pagar menos por lo repetido
+description: Qué es el prompt caching: cómo los proveedores de IA reutilizan la entrada repetida, por qué reduce costo y latencia y cómo ordenar tus prompts.
 date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
 ---
 
-Si desarrollas con API de IA, o usas herramientas construidas sobre ellas, quizá hayas notado que la mayoría de las solicitudes repiten el mismo bloque grande de texto: instrucciones largas, una guía de estilo, un resumen de un código fuente, un documento de referencia. Pagas por procesar ese texto idéntico una y otra vez. El **prompt caching** es una función que ofrecen varios proveedores para que la parte repetida se reutilice en lugar de recalcularse, lo que puede reducir tanto el costo como el tiempo de espera.
+Si desarrollas con API de IA, o usas herramientas construidas sobre ellas, quizá hayas notado que la mayoría de las solicitudes repiten el mismo bloque grande de texto: instrucciones largas, una guía de estilo, un resumen del código fuente, un documento de referencia. Pagas por procesar ese texto idéntico una y otra vez. El **prompt caching** es una función que ofrecen varios proveedores para que la parte repetida se reutilice en lugar de recalcularse, lo que puede reducir tanto el costo como el tiempo de espera.
 
 Esta guía explica la idea sin suponer que eres desarrollador y después muestra qué cambia si lo eres.
 
@@ -108,7 +108,7 @@ Descarga la lista de verificación gratuita de más abajo para revisar tus propi
 
 ### ¿El prompt caching cambia las respuestas que obtengo?
 
-No. Cambia cómo se procesa y se factura la entrada, no lo que se le pregunta al modelo. No se pretende que afecte a la calidad de la salida.
+No. Cambia cómo se procesa y se factura la entrada, no lo que se le pregunta al modelo. No debería afectar a la calidad de la respuesta.
 
 ### ¿Cuánto dura un prompt en caché?
 
@@ -118,7 +118,7 @@ Depende del proveedor y de la configuración. Muchas cachés duran unos minutos 
 
 El control directo requiere acceso a la API. Las personas que no programan se benefician de forma indirecta, porque muchos productos de IA usan caching internamente.
 
-### ¿El caching es lo mismo que el modelo recordándome?
+### ¿Es lo mismo el caching que una memoria del modelo sobre mí?
 
 No. El caching es una optimización temporal del rendimiento sobre texto idéntico. No es una memoria sobre ti ni sobre tus chats anteriores.
 

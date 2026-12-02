@@ -39,7 +39,7 @@ Anggap angka-angka ini hanya sebagai gambaran kasar. Jumlah sebenarnya bervarias
 
 ## Mengapa bahasa lain dan kode sering lebih boros
 
-Tokenizer dibangun dari kumpulan teks yang sangat besar, dan bahasa Inggris biasanya mendominasi kumpulan itu. Akibatnya, kata bahasa Inggris sering kali hanya satu token, sedangkan kata dalam bahasa Indonesia, Portugis, Jerman, atau Vietnam bisa terpecah menjadi lebih banyak potongan. Kata berimbuhan seperti "memperbaiki" atau "ketidakpastian" misalnya, bisa terbelah menjadi beberapa token. Jadi, gagasan yang sama yang ditulis dalam dua bahasa bisa memakai jumlah token yang jelas berbeda. Selisihnya bergantung pada tokenizer, sehingga tidak ada satu angka pengali yang bisa kamu percaya begitu saja.
+Tokenizer dibangun dari kumpulan teks yang sangat besar, dan bahasa Inggris biasanya mendominasi kumpulan itu. Akibatnya, kata bahasa Inggris sering kali hanya satu token, sedangkan kata dalam bahasa Indonesia, Portugis, Jerman, atau Vietnam bisa terpecah menjadi lebih banyak potongan. Kata berimbuhan yang panjang, seperti "ketidakpastian", bisa terbelah menjadi beberapa token. Jadi, gagasan yang sama yang ditulis dalam dua bahasa bisa memakai jumlah token yang jelas berbeda. Selisihnya bergantung pada tokenizer, sehingga tidak ada satu angka pengali yang bisa kamu percaya begitu saja.
 
 Kode dan data terstruktur berperilaku serupa. Indentasi, tanda kurung, tanda kutip, dan nama variabel yang panjang semuanya menambah token. File JSON yang dirapikan dengan banyak tingkat bersarang bisa jauh lebih berat daripada informasi yang sama yang ditulis sebagai daftar pendek.
 
@@ -53,7 +53,7 @@ Sebagian besar API AI menagih per token. Biasanya ada satu tarif untuk **token i
 
 ### 2. Token menentukan batas memori
 
-Setiap model punya **jendela konteks**, yaitu jumlah token maksimum yang bisa ditangani dalam satu percakapan. Prompt-mu, pesan-pesan sebelumnya, file yang dilampirkan, dan jawaban model, semuanya dihitung. Ketika batas tercapai, aplikasi akan menolak, memotong pesan lama, atau merangkumnya. Panduan kami tentang [jendela konteks](@guide:context) membahas hal ini lebih dalam.
+Setiap model punya **jendela konteks**, yaitu jumlah token maksimum yang bisa ditangani dalam satu percakapan. Promptmu, pesan-pesan sebelumnya, file yang dilampirkan, dan jawaban model, semuanya dihitung. Ketika batas tercapai, aplikasi akan menolak, memotong pesan lama, atau merangkumnya. Panduan kami tentang [jendela konteks](@guide:context) membahas hal ini lebih dalam.
 
 ### 3. Token memengaruhi kecepatan
 

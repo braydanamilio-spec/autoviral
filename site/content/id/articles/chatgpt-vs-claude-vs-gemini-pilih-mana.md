@@ -1,7 +1,7 @@
 ---
 id: compare
 title: ChatGPT vs Claude vs Gemini: Cara Memilih Sesuai Kebutuhan
-description: Cara memilih asisten AI berdasarkan kriteria: kecocokan tugas, ukuran konteks, privasi, model harga, dan ekosistem, plus uji 3 tugas yang bisa kamu coba sendiri.
+description: Pilih asisten AI lewat kriteria: kecocokan tugas, ukuran konteks, privasi, harga, ekosistem, plus uji 3 tugas yang bisa kamu jalankan sendiri.
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow

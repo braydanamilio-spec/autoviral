@@ -1,0 +1,500 @@
+{
+ "base": "tokens.en.json",
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA NA PRÁTICA",
+ "ep": "EP 1",
+ "title": "Por que a IA esquece o começo da conversa? (Tokens)",
+ "steps": [
+  "O QUE É TOKEN",
+  "A MESA DA IA",
+  "O LIMITE",
+  "SOLUÇÕES FÁCEIS"
+ ],
+ "scenes": [
+  {
+   "say": "Já contou algo pra sua IA e ela esqueceu?",
+   "sub": "Já contou algo pra sua IA e ela *esqueceu*?",
+   "caption": "ESQUECEU?",
+   "headline": [
+    "Sua IA esqueceu",
+    "o que você disse?"
+   ],
+   "visual": {
+    "lines": [
+     "$ claude",
+     "> Qual foi minha primeira pergunta?",
+     "IA: Hmm... não vejo nenhuma.",
+     "! ela não lembra"
+    ]
+   }
+  },
+  {
+   "say": "Calma. Não é culpa sua. Veja por quê.",
+   "sub": "Calma. *Não é culpa sua*. Veja por quê.",
+   "visual": {
+    "word": "CALMA!",
+    "sub": "é tudo sobre tokens"
+   }
+  },
+  {
+   "say": "Você dá uma regra. Depois, ela ignora.",
+   "sub": "Você dá uma *regra*. Depois, ela *ignora*.",
+   "caption": "PARECE FAMILIAR?",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Sempre responda em 3 tópicos."
+     },
+     {
+      "who": "ai",
+      "text": "Claro! Três tópicos, entendi."
+     },
+     {
+      "who": "user",
+      "text": "(bem depois) Explique tokens."
+     },
+     {
+      "who": "ai",
+      "text": "Tokens são uma ideia longa que inclui muitas coisas..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "A IA não lê palavras como você.",
+   "sub": "A IA não lê *palavras* como você.",
+   "caption": "PALAVRAS → PEDACINHOS",
+   "visual": {
+    "pieces": [
+     "Eu",
+     "amo",
+     "inteli",
+     "gência",
+     "artifi",
+     "cial"
+    ],
+    "text": "Eu amo inteligência artificial"
+   }
+  },
+  {
+   "say": "Ela corta cada frase em tijolinhos, como LEGO.",
+   "sub": "Ela corta cada frase em *tijolinhos*, como LEGO.",
+   "caption": "COMO PEÇAS DE LEGO",
+   "visual": {
+    "words": [
+     "Ar",
+     "ti",
+     "fi",
+     "cial"
+    ],
+    "label": "4 TIJOLINHOS"
+   }
+  },
+  {
+   "say": "Cada tijolinho se chama token.",
+   "sub": "Cada tijolinho se chama *token*.",
+   "caption": "1 TIJOLINHO = 1 TOKEN",
+   "visual": {
+    "value": "TOKEN",
+    "label": "um tijolinho"
+   }
+  },
+  {
+   "say": "E cada token ganha um número secreto.",
+   "sub": "E cada token ganha um *número secreto*.",
+   "caption": "PEDAÇO → NÚMERO",
+   "visual": {
+    "label": "o computador só enxerga números"
+   }
+  },
+  {
+   "say": "Um token tem só uns quatro caracteres.",
+   "sub": "Um token tem só uns *quatro caracteres*.",
+   "caption": "O NÚMERO: 4",
+   "visual": {
+    "terms": [
+     {
+      "t": "1 token",
+      "s": "um tijolinho"
+     },
+     "≈",
+     {
+      "t": "4 letras",
+      "s": "um pedacinho"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Mensagem curta é leve. Arquivo grande é pesado.",
+   "sub": "Mensagem curta é *leve*. Arquivo grande é *pesado*.",
+   "caption": "CURTO = LEVE, LONGO = PESADO",
+   "visual": {
+    "items": [
+     {
+      "label": "Oi!",
+      "value": 1,
+      "text": "minúsculo"
+     },
+     {
+      "label": "Uma mensagem",
+      "value": 20,
+      "text": "pequeno"
+     },
+     {
+      "label": "Um e-mail longo",
+      "value": 400,
+      "text": "grande"
+     },
+     {
+      "label": "Um livro inteiro",
+      "value": 120000,
+      "text": "enorme"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Você escreve. Ela cria tijolinhos. Depois responde.",
+   "sub": "Você escreve. Ela cria *tijolinhos*. Depois *responde*.",
+   "caption": "VOCÊ → TIJOLINHOS → RESPOSTA",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Você escreve"
+     },
+     {
+      "icon": "tokens",
+      "label": "Tijolinhos"
+     },
+     {
+      "icon": "brain",
+      "label": "IA pensa"
+     },
+     {
+      "icon": "file",
+      "label": "Resposta"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Aí ela só adivinha o próximo. De novo e de novo.",
+   "sub": "Aí ela só *adivinha o próximo*. De novo e de novo.",
+   "caption": "ELA ADIVINHA O PRÓXIMO",
+   "visual": {
+    "in": "TIJOLINHOS IN",
+    "out": "PRÓXIMO"
+   }
+  },
+  {
+   "say": "Agora imagine uma mesa. Essa é a memória da IA.",
+   "sub": "Agora imagine uma *mesa*. Essa é a *memória* da IA.",
+   "caption": "A MESA DA IA",
+   "visual": {
+    "label": "A MESA",
+    "segments": [
+     {
+      "label": "Suas regras",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Conversa até agora",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Tem mesa enorme. Pense: um livro inteiro.",
+   "sub": "Tem mesa enorme. Pense: *um livro inteiro*.",
+   "caption": "GRANDE... MAS NÃO INFINITA",
+   "visual": {
+    "value": "UM LIVRO",
+    "label": "cabe numa mesa grande"
+   }
+  },
+  {
+   "say": "Conversas, arquivos, respostas longas: tudo fica ali.",
+   "sub": "Conversas, arquivos, respostas longas: *tudo fica ali*.",
+   "caption": "O QUE FICA NA MESA",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Suas conversas"
+     },
+     {
+      "icon": "doc",
+      "label": "Arquivos colados"
+     },
+     {
+      "icon": "bolt",
+      "label": "Respostas longas"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Uma conversa longa vai enchendo aos poucos.",
+   "sub": "Uma conversa longa vai enchendo *aos poucos*.",
+   "caption": "A MESA VAI LOTANDO",
+   "visual": {
+    "items": [
+     {
+      "t": "Manhã",
+      "label": "Regras e olá"
+     },
+     {
+      "t": "Meio-dia",
+      "label": "Arquivos colados"
+     },
+     {
+      "t": "Noite",
+      "label": "Mesa quase cheia"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Cada mensagem nova ocupa um pouco mais de espaço.",
+   "sub": "Cada mensagem nova ocupa *um pouco mais de espaço*.",
+   "caption": "ENCHENDO...",
+   "visual": {
+    "label": "A MESA",
+    "segments": [
+     {
+      "label": "Regras",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Conversa antiga",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Novidades",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Até que um dia, a mesa enche.",
+   "sub": "Até que um dia, a mesa *enche*.",
+   "caption": "MESA CHEIA",
+   "visual": {
+    "label": "SEM MAIS ESPAÇO"
+   }
+  },
+  {
+   "say": "Aí o mais antigo cai pela borda.",
+   "sub": "Aí o *mais antigo* cai pela borda.",
+   "caption": "O MAIS ANTIGO CAI",
+   "visual": {
+    "label": "A MESA",
+    "drop_label": "SUMIU",
+    "segments": [
+     {
+      "label": "Mais antigo",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Mais novo",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "E a IA não consegue mais ver aquilo.",
+   "sub": "E a IA *não consegue mais ver* aquilo.",
+   "caption": "NÃO IGNORADO. SUMIU.",
+   "visual": {
+    "lines": [
+     "> O que eu disse primeiro?",
+     "IA: Desculpe, não vejo isso.",
+     "! as mensagens antigas caíram"
+    ]
+   }
+  },
+  {
+   "say": "Ela não é preguiçosa. Só ficou sem espaço.",
+   "sub": "Ela não é preguiçosa. *Ficou sem espaço*.",
+   "caption": "MITO OU FATO",
+   "visual": {
+    "myth": "A IA ficou preguiçosa",
+    "fact": "A mesa ficou sem espaço",
+    "myth_label": "MITO",
+    "fact_label": "FATO"
+   }
+  },
+  {
+   "say": "Então, como a gente resolve?",
+   "sub": "Então, *como* a gente resolve?",
+   "caption": "COMO RESOLVER?",
+   "visual": {
+    "text": "Então, como a gente resolve?"
+   }
+  },
+  {
+   "say": "Truque um: comece uma conversa nova para cada tarefa.",
+   "sub": "*Truque um*: comece uma *conversa nova* para cada tarefa.",
+   "visual": {
+    "title": "Uma conversa, uma tarefa",
+    "text": "Conversa nova, mesa vazia. Fácil."
+   }
+  },
+  {
+   "say": "Conversa nova, mesa limpa.",
+   "sub": "Conversa nova, *mesa limpa*.",
+   "caption": "LOTADA → LIMPA",
+   "visual": {
+    "before": {
+     "label": "ANTES",
+     "text": "Uma conversa gigante. Mesa lotada."
+    },
+    "after": {
+     "label": "DEPOIS",
+     "text": "Conversa nova. Mesa limpa."
+    }
+   }
+  },
+  {
+   "say": "Truque dois: peça um resumo rápido antes.",
+   "sub": "*Truque dois*: peça um *resumo* rápido antes.",
+   "caption": "TRUQUE 2: RESUMIR",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Resuma nossa conversa em 5 tópicos."
+     },
+     {
+      "who": "ai",
+      "text": "Objetivos, decisões, arquivos, pendências, próximo passo."
+     },
+     {
+      "who": "user",
+      "text": "Ótimo. Vou abrir uma conversa nova."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Cole o resumo numa conversa nova. Mesa limpa.",
+   "sub": "Cole o resumo numa *conversa nova*. Mesa limpa.",
+   "caption": "RESUMO → CONVERSA NOVA",
+   "visual": {
+    "title": "O TRUQUE DO RESUMO",
+    "nodes": [
+     "Conversa longa",
+     "Peça um resumo",
+     "Conversa nova",
+     "Cole o resumo"
+    ]
+   }
+  },
+  {
+   "say": "Truque três: faça perguntas curtas e claras.",
+   "sub": "*Truque três*: faça perguntas *curtas e claras*.",
+   "caption": "TRUQUE 3: CURTO E CLARO",
+   "visual": {
+    "lines": [
+     "# longo e vago",
+     "\"Você poderia olhar meu código e",
+     "me dizer o que acha, em geral?\"",
+     "# curto e claro",
+     "\"Ache o erro em login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Curto e claro vence longo e vago.",
+   "sub": "Curto e claro *vence* longo e vago.",
+   "caption": "CURTO E CLARO VENCE",
+   "visual": {
+    "a": {
+     "title": "Longo e vago",
+     "items": [
+      "Gasta espaço",
+      "Respostas confusas",
+      "Mais lento"
+     ]
+    },
+    "b": {
+     "title": "Curto e claro",
+     "items": [
+      "Poupa espaço",
+      "Respostas certeiras",
+      "Mais rápido"
+     ]
+    }
+   }
+  },
+  {
+   "say": "Você economiza e ainda recebe respostas melhores.",
+   "sub": "Você *economiza* e recebe *respostas melhores*.",
+   "caption": "VALE A PENA",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Custa menos"
+     },
+     {
+      "icon": "bolt",
+      "label": "Respostas mais rápidas"
+     },
+     {
+      "icon": "shield",
+      "label": "Menos confusão"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Resumindo: tijolinhos, uma mesa, mesa cheia, recomeço.",
+   "sub": "*Resumindo*: tijolinhos, uma mesa, mesa cheia, *recomeço*.",
+   "visual": {
+    "title": "RESUMO",
+    "items": [
+     "A IA lê tijolinhos",
+     "A memória é uma mesa",
+     "Mesa cheia esquece",
+     "Recomeçar resolve"
+    ]
+   }
+  },
+  {
+   "say": "Na próxima: como pagar bem menos pela mesma conversa.",
+   "sub": "*Na próxima*: como *pagar bem menos* pela mesma conversa.",
+   "caption": "PRÓXIMO: PAGUE MENOS",
+   "visual": {
+    "text": "Como pagar menos pela mesma conversa?"
+   }
+  },
+  {
+   "say": "Adivinha o truque? Comente e acompanhe.",
+   "sub": "Adivinha o truque? *Comente* e *acompanhe*.",
+   "visual": {
+    "title": "ATÉ A PRÓXIMA",
+    "hint": "Siga para não perder!",
+    "buttons": [
+     "Curtir",
+     "Comentar",
+     "Seguir"
+    ]
+   }
+  }
+ ]
+}

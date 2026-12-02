@@ -1,7 +1,7 @@
 ---
 id: hallucination
 title: Alucinaciones de IA: por qué los modelos inventan datos
-description: Qué son las alucinaciones de la IA, por qué ocurren, dónde es mayor el riesgo y los hábitos que te ayudan a detectar y reducir las respuestas inventadas.
+description: Qué son las alucinaciones de la IA, por qué ocurren, dónde hay más riesgo y qué hábitos ayudan a detectar y reducir las respuestas inventadas.
 date: 2026-11-27
 order: 10
 resource: hallucination

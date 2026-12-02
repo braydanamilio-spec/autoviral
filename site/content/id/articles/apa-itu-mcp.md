@@ -12,7 +12,7 @@ Kalau kamu mengikuti berita AI, kamu pasti pernah melihat huruf **MCP** di sampi
 
 Panduan ini menjelaskan MCP tanpa jargon: masalah apa yang dipecahkannya, bagaimana bagian-bagiannya saling terhubung, tiga konsep utamanya, perbedaan server lokal dan remote, serta kebiasaan keamanan yang kamu perlukan sebelum menyambungkan apa pun.
 
-## Masalah yang dipecahkan MCP
+## Apa itu MCP dan masalah yang dipecahkannya
 
 Model bahasa sendirian hanya bisa bekerja dengan teks yang kamu berikan. Agar berguna dalam pekerjaan nyata, ia sering perlu menjangkau ke luar: membaca file, mencari di basis data, memeriksa kalender, membuat tiket. Sebelum ada standar bersama, setiap aplikasi AI membutuhkan integrasi khusus untuk setiap alat. Kalau ada lima aplikasi dan sepuluh alat, bisa ada sampai lima puluh koneksi terpisah yang harus dibangun dan dirawat.
 
@@ -63,7 +63,7 @@ Beberapa contoh sehari-hari yang bisa dilakukan asisten berkemampuan MCP, tergan
 
 - membaca dan meringkas file dari folder yang kamu pilih
 - mencari informasi di situs dokumentasi
-- mengkueri basis data dalam mode hanya-baca
+- menjalankan kueri ke basis data dalam mode hanya-baca
 - membuat atau memperbarui tugas di alat manajemen proyek
 - membantu asisten pemrograman memeriksa sebuah repositori
 

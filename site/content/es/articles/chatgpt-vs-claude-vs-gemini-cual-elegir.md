@@ -1,7 +1,7 @@
 ---
 id: compare
 title: ChatGPT vs Claude vs Gemini: cómo elegir según tu uso
-description: Un método con criterios para elegir un asistente de IA: ajuste a la tarea, tamaño de contexto, privacidad, precios y ecosistema, más una prueba de 3 tareas.
+description: Un método con criterios para elegir asistente de IA: tarea, contexto, privacidad, precios y ecosistema, más una prueba de 3 tareas que puedes hacer.
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow

@@ -13,6 +13,13 @@ FAILS, PASSES, NOTES = [], 0, []
 MAX_PAGE_KB = 150
 
 
+def _words(t):
+    cjk = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]", t))
+    thai = len(re.findall(r"[\u0e00-\u0e7f]", t))
+    rest = re.sub(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\u0e00-\u0e7f]", " ", t)
+    return len(re.findall(r"\w+", rest, re.U)) + int(cjk / 1.7) + int(thai / 4.5)
+
+
 class P(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -53,7 +60,7 @@ class P(HTMLParser):
         if self.cur_h is not None: self.cur_h[1] += data
         if self.cur_a is not None: self.cur_a[3] += data
         if self.in_ld: self.ld[-1] += data
-        if self.in_article and not self.in_script and not self.in_style: self.words += len(re.findall(r"\w+", data, re.U))
+        if self.in_article and not self.in_script and not self.in_style: self.words += _words(data)
 
 
 def parse(path):
@@ -111,7 +118,8 @@ def main():
         noindex = "noindex" in robots
         t = p.title.strip(); d = p.meta.get("description", "").strip()
         check(1 <= len(t) <= 60, "title length %d (max 60): %s [%s]" % (len(t), t, c))
-        check(50 <= len(d) <= 155, "description length %d (50-155): %s" % (len(d), c))
+        _lg = re.match(r"(ja|ko|zh)/", c) is not None
+        check((25 if _lg else 50) <= len(d) <= 155, "description length %d (%d-155): %s" % (len(d), 25 if _lg else 50, c))
         if not noindex:
             titles.setdefault(t, []).append(c); descs.setdefault(d, []).append(c)
         check(sum(1 for h in p.h if h[0] == 1) == 1, "need exactly one H1: %s" % c)

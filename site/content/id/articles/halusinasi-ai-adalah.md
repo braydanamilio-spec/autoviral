@@ -1,7 +1,7 @@
 ---
 id: hallucination
 title: Halusinasi AI Adalah: Mengapa Model Mengarang Jawaban
-description: Apa itu halusinasi AI, mengapa terjadi, di mana risikonya paling tinggi, dan kebiasaan yang membantu kamu mendeteksi serta mengurangi jawaban karangan.
+description: Apa itu halusinasi AI, mengapa terjadi, di mana risikonya tertinggi, dan kebiasaan yang membantu kamu mendeteksi serta mengurangi jawaban karangan.
 date: 2026-11-27
 order: 10
 resource: hallucination

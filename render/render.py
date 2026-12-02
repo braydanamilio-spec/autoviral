@@ -629,7 +629,7 @@ def cli_check(paths):
     Matrix: all 4 font faces x 9:16, 2 faces x 16:9 (legacy types are aliased), all 3 hook variants for scene 0."""
     from templates.samples import SAMPLES, sample_script
     errs, n = [], 0
-    scripts = [(p, json.load(open(p))) for p in paths]
+    scripts = [(p, json.load(open(p))) for p in paths if os.path.basename(p) != 'voice.json']; paths = [p for p, _ in scripts]
     for fmt, faces in (("9:16", ["sans", "serif", "round", "mono"]), ("16:9", ["sans", "mono"])):
         for face in faces:
             apply_style(dict(theme=FACE_THEMES[face], motion="pop", format=fmt, music=None))
@@ -718,7 +718,7 @@ def cli_direct(paths):
         if not withnum and not any(re.search(r"\d", json.dumps(x.get("visual", {}))) for x in sc): w.append("no concrete number/figure anywhere")
         if not any(k in ("shock",) or (x.get("visual") or {}).get("kind") == "shock" for k, x in zip(kinds, sc[:4])): w.append("no pattern-interrupt (shock/stamp) in scenes 1-4")
         if not any("?" in (x.get("caption", "") + x["say"]) for x in sc[len(sc) // 2 - 6: len(sc) // 2 + 6]): w.append("no mid-video question")
-        if not any(x.get("visual", {}).get("kind") == "steps" and "recap" in json.dumps(x).lower() for x in sc): w.append("no recap scene (steps with title RECAP)")
+        if not any((x.get("visual") or {}).get("kind") == "steps" for x in sc[-6:]): w.append("no recap scene (a `steps` list in the last 6 scenes)")
         if kinds[-1] not in ("cta",) : w.append("last scene is not a cliffhanger/cta")
         print(f"{os.path.basename(p)}: {len(sc)} scenes, {total:.0f}s, {len(set(kinds))} distinct visual kinds -> " + ("OK" if not w else "; ".join(w))); bad += bool(w)
     return bad
@@ -745,7 +745,7 @@ def main():
         out = dict(base=os.path.basename(base), lang=lang, series=B["series"], ep=B["ep"], title=B["title"], steps=B["steps"], voice="TODO",
                    scenes=[{k: sc[k] for k in keep if k in sc} for sc in B["scenes"]])
         dest = os.path.join(os.path.dirname(base), f"{os.path.basename(base).split('.')[0]}.{lang}.v2.json"); json.dump(out, open(dest, "w"), ensure_ascii=False, indent=1); print(dest, "-> translate say/sub/caption/headline and the text values inside visual (keep numbers, kind, icon, color)"); return
-    if a1 == "--direct": return cli_direct([x for x in sys.argv[2:] if x.endswith(".json")])
+    if a1 == "--direct": return cli_direct([x for x in sys.argv[2:] if x.endswith(".json") and not x.endswith("voice.json")])
     if a1 == "--plan":   # print the variety plan for scripts (no render)
         for p in sys.argv[2:]: S = load_script(p); print(os.path.basename(p), S["_style"])
         return

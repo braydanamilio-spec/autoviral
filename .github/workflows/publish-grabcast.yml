@@ -1,0 +1,77 @@
+name: publish-grabcast
+# Posts ONE artifact via GrabCast (YouTube channel + Facebook Page). Default = DRY-RUN; send=true creates a DRAFT;
+# schedule_at (ISO UTC) schedules ONLY if the artifact is `approved` in pipeline/data/items (the script refuses otherwise).
+# Can be called from the approval flow with workflow_call. Docs: docs/GRABCAST.md
+on:
+  workflow_dispatch:
+    inputs:
+      story: { description: "story id (s-...)", required: true }
+      lang: { description: "pt-BR | en | de | fr | vi", required: true }
+      kind: { description: "short | long", required: true, default: short }
+      video: { description: "path of the mp4 in the repo (e.g. out/x.en.mp4)", required: true }
+      title: { description: "title", required: true }
+      description: { description: "description (AI disclosure is appended automatically)", required: false, default: "" }
+      tags: { description: "comma separated", required: false, default: "" }
+      platforms: { description: "yt,fb", required: false, default: "yt,fb" }
+      send: { description: "true = really create the draft", required: false, default: "false" }
+      schedule_at: { description: "ISO UTC; needs send=true and an approved artifact", required: false, default: "" }
+  workflow_call:
+    inputs:
+      story: { type: string, required: true }
+      lang: { type: string, required: true }
+      kind: { type: string, required: true }
+      video: { type: string, required: true }
+      title: { type: string, required: true }
+      description: { type: string, required: false, default: "" }
+      tags: { type: string, required: false, default: "" }
+      platforms: { type: string, required: false, default: "yt,fb" }
+      send: { type: string, required: false, default: "false" }
+      schedule_at: { type: string, required: false, default: "" }
+    secrets:
+      GRABCAST_API_KEY: { required: true }
+      GRABCAST_WORKSPACE: { required: true }
+permissions: { contents: write }
+concurrency: { group: grabcast-publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GRABCAST_API_BASE: ${{ secrets.GRABCAST_API_BASE }}
+      GRABCAST_API_KEY: ${{ secrets.GRABCAST_API_KEY }}
+      GRABCAST_WORKSPACE: ${{ secrets.GRABCAST_WORKSPACE }}
+      GRABCAST_ACC_YT_PT_BR: ${{ secrets.GRABCAST_ACC_YT_PT_BR }}
+      GRABCAST_ACC_YT_EN: ${{ secrets.GRABCAST_ACC_YT_EN }}
+      GRABCAST_ACC_YT_DE: ${{ secrets.GRABCAST_ACC_YT_DE }}
+      GRABCAST_ACC_YT_FR: ${{ secrets.GRABCAST_ACC_YT_FR }}
+      GRABCAST_ACC_YT_VI: ${{ secrets.GRABCAST_ACC_YT_VI }}
+      GRABCAST_ACC_FB_PT_BR: ${{ secrets.GRABCAST_ACC_FB_PT_BR }}
+      GRABCAST_ACC_FB_EN: ${{ secrets.GRABCAST_ACC_FB_EN }}
+      GRABCAST_ACC_FB_DE: ${{ secrets.GRABCAST_ACC_FB_DE }}
+      GRABCAST_ACC_FB_FR: ${{ secrets.GRABCAST_ACC_FB_FR }}
+      GRABCAST_ACC_FB_VI: ${{ secrets.GRABCAST_ACC_FB_VI }}
+      IN_STORY: ${{ inputs.story }}
+      IN_LANG: ${{ inputs.lang }}
+      IN_KIND: ${{ inputs.kind }}
+      IN_VIDEO: ${{ inputs.video }}
+      IN_TITLE: ${{ inputs.title }}
+      IN_DESC: ${{ inputs.description }}
+      IN_TAGS: ${{ inputs.tags }}
+      IN_PLATFORMS: ${{ inputs.platforms }}
+      IN_SEND: ${{ inputs.send }}
+      IN_SCHEDULE: ${{ inputs.schedule_at }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Post via GrabCast
+        run: |
+          args=(--story "$IN_STORY" --lang "$IN_LANG" --kind "$IN_KIND" --video "$IN_VIDEO" --title "$IN_TITLE" --description "$IN_DESC" --tags "$IN_TAGS" --platforms "$IN_PLATFORMS")
+          if [ "$IN_SEND" = "true" ]; then args+=(--send); fi
+          if [ -n "$IN_SCHEDULE" ]; then args+=(--schedule-at "$IN_SCHEDULE"); fi
+          python3 scripts/grabcast_post.py "${args[@]}"
+      - name: Commit daily guard
+        run: |
+          git config user.name "autoviral-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f out/grabcast-quota.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no guard change"; else git commit -m "grabcast: daily guard" && git pull --rebase -q && git push; fi

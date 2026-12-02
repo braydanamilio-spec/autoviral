@@ -2,7 +2,7 @@
 id: privacy
 title: Política de Privacidad
 short: Privacidad
-description: Cómo AI Step Guide trata los datos personales: lo poco que recopilamos, para qué, quién los recibe, cuánto tiempo los conservamos y qué derechos tiene usted.
+description: Cómo AI Step Guide trata los datos personales: qué recopilamos, para qué, quién los recibe, cuánto los conservamos y qué derechos tiene usted.
 effective: 2026-12-02
 updated: 2026-12-02
 ---

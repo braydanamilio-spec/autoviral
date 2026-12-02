@@ -2,7 +2,7 @@
 id: terms
 title: Condiciones de Uso
 short: Condiciones de uso
-description: Las reglas para usar AI Step Guide: uso educativo, licencia de los recursos gratuitos, conducta aceptable, exenciones, responsabilidad y ley aplicable.
+description: Reglas de uso de AI Step Guide: uso educativo, licencia de recursos gratuitos, conducta aceptable, exenciones, responsabilidad y ley aplicable.
 effective: 2026-12-02
 updated: 2026-12-02
 ---

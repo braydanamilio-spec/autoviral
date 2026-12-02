@@ -47,7 +47,7 @@ pregunta -> embedding -> búsqueda en el índice -> mejores fragmentos
 
 ## Los embeddings en palabras sencillas
 
-Un embedding es una forma de colocar el texto en un enorme mapa invisible, de modo que los textos con significados parecidos queden cerca unos de otros. "¿Cómo restablezco mi contraseña?" y "Olvidé mi clave de acceso" quedan próximos aunque comparten pocas palabras. Por eso el RAG puede encontrar pasajes relevantes aunque la redacción sea distinta, algo que la búsqueda por palabras clave por sí sola suele pasar por alto.
+Un embedding es una forma de colocar el texto en un enorme mapa invisible, de modo que los textos con significados parecidos queden cerca unos de otros. "¿Cómo restablezco mi contraseña?" y "Olvidé mi clave de acceso" quedan próximos aunque compartan pocas palabras. Por eso el RAG puede encontrar pasajes relevantes aunque la redacción sea distinta, algo que la búsqueda por palabras clave por sí sola suele pasar por alto.
 
 Muchos sistemas en producción combinan ambas: búsqueda por palabras clave para términos exactos como códigos de producto, y búsqueda por embeddings para el significado. Esto suele llamarse **búsqueda híbrida**.
 
@@ -136,7 +136,7 @@ No. Las reduce al apoyar las respuestas en el texto proporcionado, pero los mode
 
 ### ¿Necesito una base de datos vectorial?
 
-Para un prototipo pequeño, no necesariamente. Un archivo simple o un índice en memoria puede bastar. Para colecciones grandes o que se actualizan con frecuencia, resulta práctico una base de datos vectorial o una base de datos con búsqueda vectorial.
+Para un prototipo pequeño, no necesariamente. Un archivo simple o un índice en memoria puede bastar. Para colecciones grandes o que se actualizan con frecuencia, resulta práctico usar una base de datos vectorial o una con búsqueda vectorial.
 
 ### ¿De qué tamaño deben ser los fragmentos?
 

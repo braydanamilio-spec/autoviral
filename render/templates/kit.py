@@ -96,7 +96,7 @@ def install(R):
         d.polygon([(sx0 - 24, sy1 + 10), (sx1 + 24, sy1 + 10), (sx1 + 6, sy1 + 24), (sx0 - 6, sy1 + 24)], outline=mix(c, .8), width=3); reg("lp:base", (sx0 - 24, sy1 + 10, sx1 + 24, sy1 + 24))
         lines = V.get("lines", []); size = 34
         while size > 16 and max([tw(d, l, R.code_font(size))[0] for l in lines] + [0]) > sw - 150: size -= 2
-        f = R.code_font(size); lh = int(size * 1.55); typed = int(max(0, t - .2) * 36); used = 0; y = sy0 + 26
+        f = R.code_font(size); lh = int(size * 1.55); typed = int(max(0, t - .2) * 70); used = 0; y = sy0 + 26
         ttl = V.get("title")
         if ttl:
             text_c(d, ttl, y - 2, font(18, True, True), C["dim"], 1, glow=False, x=sx0 + 28, name="lp:title", parent="lp:screen"); y += 34
@@ -126,7 +126,7 @@ def install(R):
         for i, c in enumerate((C["red"], C["yellow"], C["green"])): d.ellipse((x0 + 24 + i * 28, wy0 + 21, x0 + 40 + i * 28, wy0 + 37), fill=mix(c, 1))
         reg("ed:dots", (x0 + 24, wy0 + 21, x0 + 92, wy0 + 37), "ed:win")
         text_c(d, V.get("file", "main.py"), wy0 + 18, font(20, True, True), C["dim"], 1, glow=False, x=x0 + 116, name="ed:file", parent="ed:win")
-        y = wy0 + hh + 18; typed = int(max(0, t - .2) * 48); used = 0; gx = x0 + 26; tx = x0 + 74; hl = V.get("hl")
+        y = wy0 + hh + 18; typed = int(max(0, t - .2) * 90); used = 0; gx = x0 + 26; tx = x0 + 74; hl = V.get("hl")
         for i, l in enumerate(lines):
             l = R.clip(d, l, f, w - 110)
             if hl == i: d.rounded_rectangle((x0 + 10, y - 3, x1 - 10, y + lh - 8), 6, fill=mix(C["yellow"], .16))

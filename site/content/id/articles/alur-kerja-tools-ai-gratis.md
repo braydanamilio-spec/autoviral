@@ -1,7 +1,7 @@
 ---
 id: free-workflow
 title: Tools AI Gratis: Alur Kerja Riset, Menulis, Berkarya
-description: Alur kerja praktis tanpa biaya yang merangkai tools AI gratis untuk riset, draf, penyuntingan, dan visual, plus tips agar tetap dalam batas paket gratis.
+description: Alur kerja praktis tanpa biaya yang merangkai tools AI gratis untuk riset, draf, sunting, dan visual, plus tips agar tetap dalam batas paket gratis.
 date: 2026-11-25
 order: 8
 resource: free-workflow
@@ -53,7 +53,7 @@ Penyuntingan adalah tempat kualitas terbentuk. Pakai asisten sebagai editor, buk
 - "Tunjukkan istilah teknis yang tidak dipahami pemula."
 - "Periksa konsistensi nama, tanggal, dan angka."
 
-Lalu bacalah tulisan itu dengan suara keras sendiri. Perbaiki apa pun yang terdengar janggal. Jalankan juga pemeriksa ejaan dan tata bahasa biasa.
+Lalu bacalah tulisan itu dengan lantang. Perbaiki apa pun yang terdengar janggal. Jalankan juga pemeriksa ejaan dan tata bahasa biasa.
 
 ## Tahap 5: Visual dan pelengkap (30 menit)
 

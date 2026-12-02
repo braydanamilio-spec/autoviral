@@ -1,7 +1,7 @@
 ---
 id: agents
 title: Agentes de IA: qué son y cómo funcionan, explicado fácil
-description: Qué son los agentes de IA, cómo funciona el bucle de uso de herramientas, dónde ayudan, dónde fallan y cómo empezar con seguridad con un primer agente.
+description: Qué son los agentes de IA, cómo funciona el bucle de herramientas, dónde ayudan, dónde fallan y cómo empezar con seguridad con un primer agente.
 date: 2026-11-23
 order: 6
 resource: agents
@@ -51,7 +51,7 @@ Muchas herramientas pueden conectarse mediante estándares abiertos como el **Mo
 
 Los agentes brillan cuando una tarea es **de varios pasos, de camino incierto y comprobable**:
 
-- Tareas de programación: leer un código fuente, hacer un cambio, ejecutar pruebas y corregir fallos.
+- Tareas de programación: leer el código fuente, hacer un cambio, ejecutar pruebas y corregir fallos.
 - Investigación: reunir fuentes, compararlas y redactar un resumen con enlaces.
 - Tareas con datos: limpiar archivos, combinar hojas y generar informes.
 - Operaciones: clasificar tickets y redactar respuestas para que las apruebe una persona.
@@ -128,4 +128,4 @@ No siempre. Muchos productos incluyen agentes con interfaz de chat. Construir un
 
 ### ¿Qué es MCP?
 
-El Model Context Protocol es un estándar abierto para conectar aplicaciones de IA con herramientas y fuentes de datos de manera consistente.
+El [Model Context Protocol](@guide:mcp) es un estándar abierto para conectar aplicaciones de IA con herramientas y fuentes de datos de manera consistente.

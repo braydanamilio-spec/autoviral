@@ -49,7 +49,7 @@ Kami tidak menjual ulasan positif, peringkat, atau penempatan "terbaik". Perband
 
 Situs web ini mengajarkan cara memakai alat AI. Kami **tidak menjanjikan atau mengklaim** bahwa Anda akan menghasilkan uang, menghemat sejumlah waktu tertentu, atau mencapai hasil apa pun dengan mengikuti konten kami. Contoh hanyalah ilustrasi suatu metode, bukan hasil yang lazim atau dijamin. Hasil bergantung pada keterampilan, usaha, pasar, alat, dan banyak faktor yang tidak dapat kami kendalikan. Jangan anggap apa pun di sini sebagai peluang bisnis, investasi, atau penghasilan. Lihat [Penafian](@page:disclaimer).
 
-Jika suatu saat kami menyebut penghasilan kami sendiri, kami akan menyatakan periode, sumbernya, dan fakta bahwa angka itu tidak lazim.
+Jika suatu saat kami menyebut penghasilan kami sendiri, kami akan menyatakan periode, sumbernya, dan fakta bahwa angka itu bukan hasil yang lazim.
 
 ## 7. Cara Anda mengetahuinya
 
