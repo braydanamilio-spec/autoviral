@@ -792,8 +792,115 @@ def cmd_voices2(part):
     json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1, default=str); print(json.dumps(rep, ensure_ascii=False, indent=1, default=str)[:4000])
 
 
+CV_REF = "Chào bạn, hôm nay mình sẽ chỉ cho bạn một mẹo nhỏ để dùng trợ lý AI hiệu quả hơn. Chỉ cần vài phút thôi, bạn sẽ thấy rất khác."
+CV_MIX = "Mở Chrome, dán prompt vào ChatGPT rồi bật prompt caching để tiết kiệm token."
+CV_TERMS = ("chrome", "chatgpt", "prompt", "caching", "token")
+CV_DESIGN_VI = "Young Vietnamese male tech reviewer with a native Northern Vietnamese accent, enthusiastic, confident, clear, professional. High energy but never shouting, friendly, fast-paced."
+
+
+def strip_dia(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s.replace("\u0111", "d").replace("\u0110", "D")) if unicodedata.category(c) != "Mn")
+
+
+def cv_metrics(mp3, texts, wall=None):
+    hyp = asr_text(mp3, "vi"); ref = " ".join(texts); c = cer(ref, hyp); cn = cer(strip_dia(ref), strip_dia(hyp))
+    flat = strip_dia(norm_text(hyp))
+    m = {"cer": c, "cer_no_tone": cn, "tone_gap": round((c or 0) - (cn or 0), 4), "dur_s": round(dur(mp3), 2), "asr": hyp}
+    m["terms_heard"] = [t for t in CV_TERMS if t in flat and t in strip_dia(norm_text(ref))]
+    m["terms_expected"] = [t for t in CV_TERMS if t in strip_dia(norm_text(ref))]
+    if wall is not None: m["wall_s"] = round(wall, 1)
+    return m
+
+
+def spk_sim(a, b):
+    """cosine of ECAPA speaker embeddings (speechbrain); None if unavailable."""
+    try:
+        import torch, soundfile as sf
+        from speechbrain.inference.speaker import EncoderClassifier
+        if "enc" not in _ASR: _ASR["enc"] = EncoderClassifier.from_hparams(source="speechbrain/spkrec-ecapa-voxceleb", savedir="pretrained_ecapa", run_opts={"device": "cpu"})
+        embs = []
+        for p in (a, b):
+            w16 = p + ".16k.wav"; sh("ffmpeg", "-v", "error", "-y", "-i", p, "-ar", "16000", "-ac", "1", w16)
+            x, _ = sf.read(w16, dtype="float32"); embs.append(_ASR["enc"].encode_batch(torch.from_numpy(x).unsqueeze(0)).squeeze())
+        return round(float(torch.nn.functional.cosine_similarity(embs[0], embs[1], dim=0)), 4)
+    except Exception as e:
+        return "n/a: " + repr(e)[:80]
+
+
+def vieneu_lookup(tts, want):
+    voices = [tuple(v) if isinstance(v, (list, tuple)) else (str(v), v) for v in tts.list_preset_voices()]
+    return next((b for a, b in voices if ascii_name(str(a)).lower() == ascii_name(want).lower() or ascii_name(str(b)).lower() == ascii_name(want).lower()), want)
+
+
+def cmd_clonevi(part):
+    """clonevi ref: VieNeu reference clips (default + Hai Dang) + baseline vi; clone: Qwen3-TTS-Base 0.6B voice clone from those refs, metrics vs VieNeu; design: Qwen3 CustomVoice 0.6B (Aiden/Ryan) + VoiceDesign 1.7B reading Vietnamese."""
+    import numpy as np, soundfile as sf
+    T = TEXTS["vi"] + [CV_MIX]; rep = {}
+    if part == "ref":
+        from vieneu import Vieneu
+        od = os.path.join(OUT, "clonevi_ref"); os.makedirs(od, exist_ok=True)
+        tts = Vieneu()
+        for name, want in (("default", None), ("haidang", "H\u1ea3i \u0110\u0103ng")):
+            try:
+                kw = {} if want is None else {"voice": vieneu_lookup(tts, want)}
+                a = tts.infer(text=CV_REF, temperature=0.8, **kw); raw = os.path.join(od, f"{name}_ref_raw.wav"); tts.save(a, raw); to_wav(raw, os.path.join(od, f"{name}_ref.wav")); os.remove(raw)
+                rep[name] = {"ref_s": round(dur(os.path.join(od, f"{name}_ref.wav")), 2), "base_wall_s": [], "base_audio_s": []}
+                for i, t in enumerate(T, 1):
+                    t1 = time.time(); a = tts.infer(text=t, temperature=0.8, **kw); raw = os.path.join(od, f"{name}_base{i}_raw.wav"); tts.save(a, raw)
+                    w = os.path.join(od, f"{name}_base{i}.wav"); to_wav(raw, w); os.remove(raw); rep[name]["base_wall_s"].append(round(time.time() - t1, 2)); rep[name]["base_audio_s"].append(round(dur(w), 2))
+            except Exception as e:
+                traceback.print_exc(); rep[name] = {"error": repr(e)[:300]}
+        json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1); print(rep); return
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    od = os.path.join(OUT, "clonevi_" + part); os.makedirs(od, exist_ok=True)
+
+    def gen_track(key, fn):
+        wavs = []; t1 = time.time(); total = 0.0; d = cand_dir("vi", key)
+        for i, t in enumerate(T, 1):
+            w_, r = fn(t); a = np.asarray(w_[0] if isinstance(w_, (list, tuple)) else w_).squeeze(); raw = os.path.join(d, f"raw{i}.wav"); sf.write(raw, a, r)
+            w = os.path.join(d, f"s{i}.wav"); to_wav(raw, w); wavs.append(w); total += len(a) / r
+        wall = time.time() - t1
+        m3 = os.path.join(od, key + ".mp3"); build_track("vi", key, wavs[:3], m3)
+        mm = os.path.join(od, key + "_mix.mp3"); build_track("vi", key + "_mix", wavs[3:], mm)
+        r_ = {"main": cv_metrics(m3, TEXTS["vi"]), "mix": cv_metrics(mm, [CV_MIX]), "rtf": round(wall / total, 2)}
+        return r_, m3
+
+    if part == "clone":
+        ind = os.path.join("in", "clonevi_ref")
+        model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-Base", device_map="cpu", dtype=torch.float32)
+        for name in ("default", "haidang"):
+            ref = os.path.join(ind, f"{name}_ref.wav")
+            if not os.path.exists(ref): rep[name] = {"error": "no ref"}; continue
+            try:
+                # baseline: VieNeu original through the identical chain
+                bw = [os.path.join(ind, f"{name}_base{i}.wav") for i in (1, 2, 3, 4)]
+                bm = os.path.join(od, f"vieneu_{name}.mp3"); build_track("vi", f"b_{name}", bw[:3], bm)
+                bmx = os.path.join(od, f"vieneu_{name}_mix.mp3"); build_track("vi", f"b_{name}_mix", bw[3:], bmx)
+                rep[name] = {"vieneu": {"main": cv_metrics(bm, TEXTS["vi"]), "mix": cv_metrics(bmx, [CV_MIX]), "sim_to_ref": spk_sim(ref, bm)}}
+                r_, m3 = gen_track(f"qwen3clone_{name}", lambda t: model.generate_voice_clone(text=t, language="Auto", ref_audio=ref, ref_text=CV_REF))
+                r_["sim_to_ref"] = spk_sim(ref, m3); rep[name]["qwen3_clone"] = r_
+            except Exception as e:
+                traceback.print_exc(); rep[name] = {**rep.get(name, {}), "error": repr(e)[:300]}
+    else:
+        model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", device_map="cpu", dtype=torch.float32)
+        for sp in ("Aiden", "Ryan"):
+            try:
+                r_, _ = gen_track(f"qwen3cv_{sp}_vi", lambda t, sp=sp: model.generate_custom_voice(text=t, language="Auto", speaker=sp)); rep[f"customvoice_{sp}"] = r_
+            except Exception as e:
+                traceback.print_exc(); rep[f"customvoice_{sp}"] = {"error": repr(e)[:300]}
+        del model
+        try:
+            model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
+            r_, _ = gen_track("qwen3design_vi", lambda t: model.generate_voice_design(text=t, language="Auto", instruct=CV_DESIGN_VI)); rep["voicedesign"] = r_
+        except Exception as e:
+            traceback.print_exc(); rep["voicedesign"] = {"error": repr(e)[:300]}
+    json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1, default=str); print(json.dumps(rep, ensure_ascii=False, indent=1, default=str)[:5000])
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
+    if c == "clonevi": cmd_clonevi(sys.argv[2]); sys.exit()
     if c == "voices2": cmd_voices2(sys.argv[2]); sys.exit()
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()
