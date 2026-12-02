@@ -542,7 +542,7 @@ def header(lang, alt, active=""):
                  ("work", page_url(lang, "partnerships"), s["nav_work"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
-    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"></a>%s%s</div></header>'
+    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img class="lg-d" src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"><img class="lg-l" src="/img/logo-horizontal-light.svg" width="106" height="30" alt="" aria-hidden="true"></a>%s%s</div></header>'
             % (home_url(lang), nav, lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
 
 
@@ -1568,8 +1568,9 @@ def build_app_pages():
             if "vm_title" not in s:
                 continue
             crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_tools"], PREFIX[lang] + "/tools/"), (s[app["t"]], PREFIX[lang] + app["url"])]
+            fl = frag.replace('placeholder="e.g. What is a token in AI?"', 'placeholder="%s"' % esc(s["vm_ph"])).replace('aria-label="Video preview"', 'aria-label="%s"' % esc(s["vm_preview"]))   # static shell localised (JS i18n still swaps labels at load)
             body = ('%s<div class="vm"><p><span class="tag free">%s · <span id="lang"></span></span></p><h1>%s</h1><p class="sub">%s</p>%s</div>'
-                    % (crumbs_html(crumbs), esc(s["free_tag"]), esc(s["vm_title"]), esc(s["vm_lead"]), frag))
+                    % (crumbs_html(crumbs), esc(s["free_tag"]), esc(s["vm_title"]), esc(s["vm_lead"]), fl))
             scripts = "".join('<script src="/%s/%s"></script>' % (app["src"], f) for f in (["i18n.js"] + (["i18n-extra.js"] if has_extra else []) + ["engine.js", "app.js"]))
             ld = [crumbs_ld(crumbs), {"@context": "https://schema.org", "@type": "WebApplication", "name": s["vm_title"], "description": s["vm_meta_desc"], "url": BASE + PREFIX[lang] + app["url"],
                                       "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "inLanguage": HREFLANG[lang], "isAccessibleForFree": True,
@@ -1683,6 +1684,8 @@ def build_assets():
         ALL_FILES.add(dst.replace(OUT, ""))
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
     ALL_FILES.add("/img/logo-horizontal.svg")
+    shutil.copy(os.path.join(fin, "logo", "logo-horizontal-light.svg"), os.path.join(OUT, "img", "logo-horizontal-light.svg"))
+    ALL_FILES.add("/img/logo-horizontal-light.svg")
     logo = os.path.join(REPO, "brand", "logo")
     try:
         from PIL import Image

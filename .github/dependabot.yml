@@ -1,17 +1,24 @@
 version: 2
+# One grouped PR per ecosystem, weekly: far fewer CI runs than one PR per package (QA 2026-12-02: 41 red PR runs in a day).
+# Major bumps of actions are ignored (e.g. upload-artifact 4->7 breaks artifact handling); review them by hand when needed.
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 5
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 1
+    groups: { actions: { patterns: ["*"], update-types: [minor, patch] } }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
     labels: [security, dependencies]
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 5
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 1
+    groups: { npm: { patterns: ["*"], update-types: [minor, patch] } }
+    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
     labels: [security, dependencies]
   - package-ecosystem: pip
     directory: /
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 3
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 1
+    groups: { pip: { patterns: ["*"], update-types: [minor, patch] } }
     labels: [security, dependencies]

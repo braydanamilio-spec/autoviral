@@ -366,3 +366,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 :root:not([data-theme=dark]) .langsel ul,:root:not([data-theme=dark]) .works li{background:#fff}
 :root:not([data-theme=dark]) footer.site{background:#eef2fa}
 :root:not([data-theme=dark]) .tkout .tk{color:#0f172a}}
+
+.brand .lg-l{display:none}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .brand .lg-d{display:none}:root:not([data-theme=dark]) .brand .lg-l{display:block}}

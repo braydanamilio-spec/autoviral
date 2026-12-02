@@ -1,5 +1,5 @@
 name: ci
-# Quality gates on GitHub's free runners (never on the owner's Mac). Path-filtered + cached.
+# Quality gates on GitHub's free runners (never on the owner's Mac). Path-filtered, cached, sharded (about 20 parallel jobs).
 on:
   push:
     branches: [main]
@@ -34,51 +34,68 @@ jobs:
             always: ['.github/**', 'scripts/**', 'config/**', 'cloudflare/**', 'tests/**', '*.json']
 
   lint:
-    # fast: always runs (cheap)
+    # 7 parallel shards (cheap, always run). fail-fast off so one red shard does not hide the others.
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    name: lint-${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: workflows, cmd: 'python3 tests/check_workflows.py', pip: 'pyyaml', apt: '' }
+          - { name: json,      cmd: 'python3 tests/check_json.py', pip: '', apt: '' }
+          - { name: python,    cmd: 'bash tests/ci_run.sh python-check bash tests/check_python.sh', pip: 'pyflakes', apt: '' }
+          - { name: shell,     cmd: 'bash tests/ci_run.sh shell-syntax bash tests/check_shell.sh', pip: 'shellcheck-py', apt: 'zsh' }
+          - { name: js,        cmd: 'bash tests/ci_run.sh js-syntax bash tests/check_js.sh', pip: '', apt: '' }
+          - { name: secrets,   cmd: 'bash tests/scan_secrets.sh', pip: '', apt: '' }
+          - { name: licenses,  cmd: 'python3 tests/check_licenses.py', pip: '', apt: '' }
+          - { name: admin-i18n, cmd: 'bash tests/ci_run.sh admin-i18n python3 scripts/test_i18n.py', pip: '', apt: '' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }   # no pip cache: repo has no requirements file (setup-python fails on cache: pip without one)
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh && pip install pyyaml pyflakes shellcheck-py
-      - name: Workflow YAML + security lint
-        run: python3 tests/check_workflows.py
-      - name: JSON validity
-        run: python3 tests/check_json.py
-      - name: Python compile
-        run: python3 -m compileall -q render pipeline site scripts tests brand
-      - name: Pyflakes (undefined names / syntax; unused imports are noise)
-        run: |
-          git ls-files '*.py' | xargs python3 -m pyflakes 2>&1 | grep -v -e 'imported but unused' -e 'assigned to but never used' -e 'unable to detect undefined names' -e 'f-string is missing placeholders' | tee /tmp/pyflakes.txt || true
-          test ! -s /tmp/pyflakes.txt
-      - name: Shell syntax (+ shellcheck warnings)
-        run: bash tests/ci_run.sh shell-syntax bash tests/check_shell.sh
-      - name: Node syntax of worker/dashboard JS
-        run: |
-          for f in $(git ls-files 'cloudflare/*.js' 'site/static/*.js' 'dashboard/*.js' 'site/apps/**/*.js' 'site/tools/**/*.js'); do node --check "$f" 2>&1 | head -5 || true; done
-          fail=0; for f in $(git ls-files 'cloudflare/*.js' 'site/static/sw.js'); do node --check "$f" || fail=1; done; exit $fail
-      - name: Secret / email scan (same regex as scripts/sync.sh)
-        run: bash tests/scan_secrets.sh
-      - name: Licence / attribution manifests
-        run: python3 tests/check_licenses.py
+        with: { python-version: '3.11' }
+      - if: matrix.apt != ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ${{ matrix.apt }}
+      - if: matrix.pip != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ matrix.name }}-${{ hashFiles('.github/workflows/ci.yml') }}
+      - if: matrix.pip != ''
+        run: pip install ${{ matrix.pip }}
+      - name: Run ${{ matrix.name }} check
+        run: ${{ matrix.cmd }}
 
   render:
     needs: changes
     if: needs.changes.outputs.render == 'true' || needs.changes.outputs.always == 'true' || github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    name: render-${{ matrix.slug }}
+    strategy:
+      fail-fast: false
+      matrix: { slug: [tokens, caching, ctx-tips, agents, rag, other] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }   # no pip cache: repo has no requirements file (setup-python fails on cache: pip without one)
+        with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-core && pip install pillow
-      - name: Collision test (--check) on all Short scripts
+      - name: Pick this shard's scripts
+        id: pick
         working-directory: render
-        run: bash ../tests/ci_run.sh render-check python3 render.py --check $(ls *.json | grep -v -e voice.json -e '^_')
-      - name: Direct-style lint (--direct, warnings; fails only on brand/logo errors)
+        env: { SLUG: "${{ matrix.slug }}" }
+        run: |
+          all=$(ls *.json | grep -v -e voice.json -e '^_')
+          if [ "$SLUG" = other ]; then f=$(echo "$all" | grep -v -E '^(tokens|caching|ctx-tips|agents|rag)\.' || true); else f=$(echo "$all" | grep -E "^${SLUG}\." || true); fi
+          echo "files=$(echo $f)" >> "$GITHUB_OUTPUT"
+      - name: Collision test (--check)
+        if: steps.pick.outputs.files != ''
         working-directory: render
-        run: python3 render.py --direct $(ls *.json | grep -v -e voice.json -e '^_')
+        run: bash ../tests/ci_run.sh render-check python3 render.py --check ${{ steps.pick.outputs.files }}
+      - name: Direct-style lint (--direct; fails only on brand/logo errors)
+        if: steps.pick.outputs.files != ''
+        working-directory: render
+        run: bash ../tests/ci_run.sh render-direct python3 render.py --direct ${{ steps.pick.outputs.files }}
 
   pipeline:
     needs: changes
@@ -99,7 +116,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: site/requirements.txt }
       - name: "Site build dependencies (Pillow for OG images, noto fonts; same as site-deploy.yml)"
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q -r site/requirements.txt
       - name: Build site
@@ -108,7 +125,7 @@ jobs:
         run: test -f site/apps/build_apps.py && python3 site/apps/build_apps.py || true
       - name: SEO audit (FAIL must be 0)
         run: |
-          python3 site/seo_audit.py | tee /tmp/seo.txt; grep -q 'FAIL=0' /tmp/seo.txt || { echo "::error title=seo-audit failed::$(grep -E 'FAIL' /tmp/seo.txt | head -8 | cut -c1-250 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+          python3 site/seo_audit.py | tee /tmp/seo.txt; grep -q 'FAIL=0' /tmp/seo.txt || { echo "::error title=seo-audit failed::$(grep -E 'FAIL' /tmp/seo.txt | head -12 | cut -c1-250 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
       - name: Broken internal links
         run: python3 tests/check_links.py site/public
       - name: Size budgets (<150KB/page, repo size)
@@ -161,3 +178,14 @@ jobs:
         run: |
           python3 site/apps/check_data.py --max-age 14 | tee /tmp/fresh.txt
           if grep -qi 'verified .* days ago' /tmp/fresh.txt; then echo "::warning::price/limit data is stale - re-verify provider pages"; fi
+
+  ci-ok:
+    # single required status: green when nothing failed or was cancelled (skipped jobs are fine)
+    if: always()
+    needs: [changes, lint, render, pipeline, site, content-lint, lighthouse, data-freshness]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aggregate
+        env: { NEEDS: "${{ toJSON(needs) }}" }
+        run: |
+          python3 -c "import os,json,sys;n=json.loads(os.environ['NEEDS']);bad=[k for k,v in n.items() if v['result'] in ('failure','cancelled')];print('failed:',bad);sys.exit(1 if bad else 0)"

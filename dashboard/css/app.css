@@ -219,3 +219,19 @@ table tbody tr{height:44px}th{height:36px}table.sticky th{position:sticky;top:56
 @media(max-width:1100px){.ktiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.ktiles{grid-template-columns:1fr 1fr}.grid.g3{grid-template-columns:1fr}.kt .v{font-size:24px}}
 .brand img{border-radius:7px;flex:none}
+/* v11 semantic colour per section, hierarchy, help, charts */
+[data-sec]{--sec:var(--ac)}[data-sec=traffic]{--sec:#5aa7ff}[data-sec=content]{--sec:#b184ff}[data-sec=video]{--sec:#ff9f43}[data-sec=dist]{--sec:#34d399}[data-sec=sys]{--sec:#f87171}[data-sec=money]{--sec:#fbbf24}
+.nav a[data-p=analytics] svg,.nav a[data-p=users] svg,.nav a[data-p=inbox] svg,.nav a[data-p=send] svg{color:#5aa7ff}.nav a[data-p=content] svg{color:#b184ff}.nav a[data-p=pipeline] svg,.nav a[data-p=calendar] svg,.nav a[data-p=review] svg{color:#ff9f43}.nav a[data-p=channels] svg{color:#34d399}.nav a[data-p=alerts] svg,.nav a[data-p=health] svg,.nav a[data-p=reports] svg,.nav a[data-p=keys] svg{color:#f87171}.nav a[data-p=quota] svg{color:#fbbf24}.nav a.on svg{color:inherit}
+[data-sec] .card>.ch h3::before,[data-sec] .card>h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--sec);margin-right:8px;vertical-align:1px}
+[data-sec] .bt i{background:var(--sec)}[data-sec] .chart polyline:first-of-type{stroke:var(--sec)}[data-sec] .hcols i{background:var(--sec)}[data-sec] .legend i:first-child{background:var(--sec)!important}
+[data-sec] .kt{border-top:2px solid var(--sec)}
+.nav .gh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;padding-left:9px}.nav a span:not(.cnt){min-width:0;overflow:hidden;text-overflow:ellipsis}
+.qm{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border-radius:50%;border:1px solid var(--line2);color:var(--mut);font:600 10px var(--mono);cursor:help;position:relative;text-transform:none;letter-spacing:0}
+.qm:hover::after,.qm:focus::after{content:attr(data-tip);position:absolute;left:50%;top:20px;transform:translateX(-30%);width:230px;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;color:var(--fg);font:400 12px/1.4 var(--bd);box-shadow:var(--e3);z-index:40;white-space:normal}
+.spk{display:block;width:96px;height:26px;margin-top:6px}
+.donut{display:flex;align-items:center;gap:var(--s4)}.donut ul{list-style:none;margin:0;padding:0;font-size:12.5px;display:flex;flex-direction:column;gap:4px}.donut li i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px}.donut li b{margin-left:6px;color:var(--mut)}
+.hcols{display:flex;align-items:flex-end;gap:2px;height:96px}.hcols i{flex:1;background:var(--sec);border-radius:2px 2px 0 0;opacity:.85;min-width:2px}.hcols i:hover{opacity:1}
+.card>h3{justify-content:flex-start!important;text-align:left}.bigrow .v{white-space:nowrap}.card .bigrow .v{font-size:22px}
+
+/* nothing but the gate before auth */
+body:not(.authed) .app,body:not(.authed) .tabbar{display:none!important}

@@ -115,3 +115,20 @@ Dashboard reads **one** doc per refresh: `{updated_at, days:[{d,visits,yt_views,
 - Brand: favicon + sidebar/login mark from brand/final3/favicon (dashboard/img).
 - Newsletter: Send page lists `subscribers` (≤50 lazy, demo only in ?demo=1); fields email, lang, at, status — adjust when WP-D data exists.
 - Rules: firestore.rules.proposal (not deployed).
+
+## v11 semantic colour system
+- Colour per section via `data-sec` on #view + nav icons: traffic blue, content purple, video orange, distribution green, system red, money amber. Card titles get a section-colour marker; KPI tiles have section top border; charts/bars use var(--sec).
+- Analytics: KPI tiles with sparkline + "?" plain-language tips, line chart, 48h column chart, donut (devices), ranked lists. Live Firestore `analytics/summary` is ignored except `gsc` (legacy demo seed could show fake numbers); real traffic comes only from metrics web.json.
+- Sidebar group headings no longer clip (nowrap + ellipsis). Not done: heatmap, sparklines in rankings (no per-page daily data), Stitch redesign this round (reused earlier layouts).
+
+## v12 P0 security: nothing before login (2026-12-02)
+- Public static files now contain **no data and no demo**: `dashboard/js/demo.js` moved to `dashboard-dev/demo.js` (not copied by build; only `scripts/bundle_dash.py` local preview includes it, with `window.__DEV`). `?demo=1` does nothing on the public build.
+- Public before login: index.html (login card only; `.app`/tab bar `display:none` until `body.authed`), css, theme.js, boot.js, gate.js, config.js (public Firebase web config, required), favicon. App modules (i18n/vault/core/views*/app) are fetched **only after** Google sign-in + a Firestore probe `getDoc(settings/main)` succeeds; anyone else gets permission-denied -> signOut -> generic "Không có quyền truy cập." No emails are compared in JS; `OWNER_EMAILS` removed from source config.js too.
+- Modules still sit at static URLs (hosting is static) but contain only UI code: no channel/Page names (INTEG labels come from Firestore channels at runtime), no ids/tokens/emails, no sample rows. They do reference the public repo name and public docs/secret *names* (e.g. CLOUDFLARE_API_TOKEN) only as help text.
+- Headers (root firebase.json, website must mirror on /admin/**): CSP, DENY, nosniff, COOP/CORP, `X-Robots-Tag: noindex, nofollow, noarchive`, `Cache-Control: no-store`. Needs from website: robots.txt `Disallow: /admin/`, not in sitemap, no public link (footer link removed — recheck).
+- Rules: unchanged and owner-only; firestore.rules.proposal lists the rules tests to run (not run here: no emulator available in this session).
+
+## v13 i18n (2026-12-02)
+- Single vi/en table in `dashboard/js/i18n.js`; ~400 hard-coded strings moved out of views*/app/gate into keys `xNNN`/`yNNN` (scripts/i18n_extract.py did the move; dashboard-dev/i18n-vi.json = source list). Static HTML uses `data-i18n`/`data-i18n-ph` (applied on load and on language switch).
+- Default language = browser (vi*, else en); choice saved in localStorage `av2lang`; switching re-renders immediately (no reload). Dates/numbers follow the language. Metrics/CI messages go through t() as well; only user data (video titles, channel names) keeps its own language.
+- Guard: `python3 scripts/test_i18n.py` fails on Vietnamese diacritics outside i18n.js (mark exceptions with `i18n-allow`), vi/en key mismatch, or t(key) not defined. Add it to CI.

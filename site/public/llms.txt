@@ -1,0 +1,57 @@
+# AI Step Guide
+
+> Plain-English AI guides, free cheat-sheets and 60-second videos on tokens, prompts, agents, RAG and Claude Code. Site in 15 languages.
+
+Free, plain-language AI guides and printable resources. Each guide is also available as raw Markdown at its URL with `.md` appended instead of the trailing slash.
+
+## Guides
+- [Temperature, Top-p and Max Tokens Explained in Plain English](https://aistepguide.com/guides/temperature-and-top-p-explained/): What temperature, top-p, max output tokens and stop sequences do, when to use low or high values, and why some models ignore them.
+- [Prompting vs RAG vs Fine-Tuning: Which One Should You Use?](https://aistepguide.com/guides/prompting-vs-rag-vs-fine-tuning/): A simple decision order for improving AI results: prompt first, add RAG for knowledge, and fine-tune for behavior at scale. Includes examples.
+- [System Prompts Explained: What They Are and How to Write One](https://aistepguide.com/guides/system-prompts-explained/): Learn how system prompts differ from user prompts, memory and projects, get a reusable template, and see what a system prompt cannot do.
+- [Using AI Safely: A Practical Checklist for Everyday Users](https://aistepguide.com/guides/using-ai-safely/): What not to paste into AI, how data and training settings work, how to protect accounts, and how to check outputs before you act on them.
+- [What Is MCP (Model Context Protocol)? A Beginner's Guide](https://aistepguide.com/guides/what-is-mcp/): MCP is an open standard for connecting AI apps to tools and data. Learn clients, servers, tools, resources, prompts and the security basics.
+- [AI Automation for Beginners: Build Your First Workflow](https://aistepguide.com/guides/ai-automation-for-beginners/): Learn trigger-action workflows, how to pick a small first task, which tool types exist and how to add human review, testing and privacy.
+- [AI Hallucinations: 7 Mistakes People Make and the Fixes](https://aistepguide.com/guides/ai-hallucinations-explained/): What AI hallucinations are, why they happen, where the risk is highest and the habits that help you catch and reduce made-up answers.
+- [ChatGPT vs Claude vs Gemini: How to Choose by Your Needs](https://aistepguide.com/guides/chatgpt-vs-claude-vs-gemini/): A criteria-based way to pick an AI assistant: task fit, context size, privacy, pricing model and ecosystem, plus a 3-task test you can run yourself.
+- [Free AI Tools Workflow: A Working Checklist](https://aistepguide.com/guides/free-ai-tools-workflow/): A checklist that chains free AI tools for planning, research, drafting, editing and visuals, with a limits log and a rule for when to pay.
+- [Claude Code Mini-Project: Your First Safe Session](https://aistepguide.com/guides/claude-code-beginner-guide/): A 45-minute mini-project that takes you from install to a reviewed, tested change with Claude Code, with milestones, permissions and a fix-it section.
+- [Do You Need an AI Agent? A Decision Tree](https://aistepguide.com/guides/ai-agents-explained/): Decide whether you need an AI agent, a fixed workflow or a plain prompt, with a decision tree, a capped agent loop, cost arithmetic and safety limits.
+- [RAG for Beginners: Skeptic's Questions Answered](https://aistepguide.com/guides/rag-for-beginners/): Retrieval-augmented generation explained through the questions a skeptical colleague asks: what it is, when to skip it, how it fails and how to test it.
+- [Prompt Teardown: Fixing One Weak Prompt Line by Line](https://aistepguide.com/guides/write-better-prompts/): A line-by-line teardown of one weak AI prompt, showing what each line costs you and the rewrite, plus a reusable template and test routine.
+- [Prompt Caching Mini-Project: See Cache Hits in 45 Min](https://aistepguide.com/guides/prompt-caching-explained/): Build a small script that proves prompt caching works: write a cache, read it back, break it on purpose, then compute your own break-even point.
+- [Context Window Problems: Why Your AI Forgets](https://aistepguide.com/guides/context-window-explained/): Troubleshoot context window problems: forgotten instructions, drifting answers, too-long errors and ignored facts, with ranked causes and fixes.
+- [Tokens in AI: 6 Myths That Cost You Money](https://aistepguide.com/guides/what-are-tokens/): Six common beliefs about AI tokens, what is actually true, and the primary-source evidence, plus a quick way to count and budget tokens yourself.
+
+## Free resources
+- [AI Agent Design Checklist (printable)](https://aistepguide.com/resources/agent-design-checklist/): A checklist for choosing between a workflow and an agent, and for launching a first agent safely.
+- [AI Fact-Check Checklist (printable)](https://aistepguide.com/resources/ai-fact-check-checklist/): A one-page checklist for verifying AI answers: what to check, where the risk is highest and how to ask for safer output.
+- [Claude Code Beginner Cheat-Sheet (printable)](https://aistepguide.com/resources/claude-code-cheat-sheet/): First-session steps, common slash commands, safe habits and a prompt pattern for coding tasks.
+- [Context Window Checklist (printable)](https://aistepguide.com/resources/context-window-checklist/): A short routine to run before pasting a big document or continuing a long AI chat.
+- [First Automation Planner (printable)](https://aistepguide.com/resources/first-automation-planner/): A one-page worksheet to plan, test and safely launch your first AI-assisted workflow.
+- [Free AI Workflow Checklist (printable)](https://aistepguide.com/resources/free-ai-workflow-checklist/): A six-stage checklist for chaining free AI tools from plan to publish, with free-tier and privacy tips.
+- [Prompt Caching Checklist (printable)](https://aistepguide.com/resources/prompt-caching-checklist/): A pre-launch checklist to structure prompts so repeated text is reused and your AI costs stay lower.
+- [Prompt, RAG or Fine-Tune Decision Sheet (printable)](https://aistepguide.com/resources/prompt-rag-finetune-decision-sheet/): A one-page sheet to decide between prompting, RAG and fine-tuning, with a symptom table and an evaluation checklist.
+- [Prompt Template Cheat-Sheet (printable)](https://aistepguide.com/resources/prompt-template-cheat-sheet/): A fill-in prompt template, a seven-habit checklist and a table for diagnosing weak AI answers.
+- [RAG Starter Checklist (printable)](https://aistepguide.com/resources/rag-starter-checklist/): A step-by-step checklist to plan, build and test your first retrieval-augmented generation project.
+- [Safe AI Use Checklist (printable)](https://aistepguide.com/resources/safe-ai-use-checklist/): A one-page checklist for what to keep out of prompts, how to protect accounts, and how to verify AI output before acting.
+- [Token Cheat-Sheet (printable)](https://aistepguide.com/resources/tokens-cheat-sheet/): One page with token rules of thumb, a size table and a 10-point checklist for spending fewer tokens.
+
+## About
+- [About](https://aistepguide.com/about/)
+- [AI-content policy](https://aistepguide.com/ai-content-disclosure/)
+
+## Other languages
+- [Tiếng Việt](https://aistepguide.com/vi/)
+- [Português](https://aistepguide.com/pt/)
+- [Deutsch](https://aistepguide.com/de/)
+- [Français](https://aistepguide.com/fr/)
+- [Español](https://aistepguide.com/es/)
+- [Bahasa Indonesia](https://aistepguide.com/id/)
+- [हिन्दी](https://aistepguide.com/hi/)
+- [日本語](https://aistepguide.com/ja/)
+- [한국어](https://aistepguide.com/ko/)
+- [Русский](https://aistepguide.com/ru/)
+- [Türkçe](https://aistepguide.com/tr/)
+- [Italiano](https://aistepguide.com/it/)
+- [العربية](https://aistepguide.com/ar/)
+- [ไทย](https://aistepguide.com/th/)

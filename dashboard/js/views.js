@@ -18,7 +18,7 @@ function spark(arr,w,h){if(!arr||!arr.length)return '';w=w||160;h=h||36;var mx=M
  var pts=arr.map(function(v,i){return (i*st).toFixed(1)+','+(h-3-(v-mn)/r*(h-8)).toFixed(1)});
  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".25"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs><polygon points="0,'+h+' '+pts.join(' ')+' '+w+','+h+'" fill="url(#sg)"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--ac)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>'}
 var R=window.VIEWS={};
-/* ---------- Overview: "Hôm nay cần làm" ---------- */
+/* ---------- Overview ---------- */
 function todaySlots(){var tk=dayKey(new Date()),now=Date.now();
  return S.vid.filter(function(v){return v.scheduled_at&&dayKey(v.scheduled_at)===tk&&(v.stage==='scheduled'||v.stage==='published'||v.stage==='approved')}).sort(function(a,b){return new Date(a.scheduled_at)-new Date(b.scheduled_at)}).map(function(v){
   var st=v.stage==='published'?'done':(new Date(v.scheduled_at)<now?'missed':'next');return {v:v,st:st}})}
