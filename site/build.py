@@ -219,7 +219,7 @@ CH_LIST = [CHANNELS[CH_ID[l]] for l in CH_LANGS]
 
 def own_ch(lang):
     """(channel for this page language, has_own_channel)"""
-    return CHANNELS[CH_ID[lang if lang in CH_LANGS else "en"]], lang in CH_LANGS
+    return (CHANNELS[CH_ID[lang]] if lang in CH_LANGS else None), lang in CH_LANGS
 
 
 def ch_links(c, s, tag="li"):
@@ -232,9 +232,8 @@ def ch_links(c, s, tag="li"):
 
 
 def other_ch_html(lang):
-    """one small link to /channels/ (all channels live there, not on every page)"""
-    s = STR[lang]
-    return '<p class="chother"><a href="%s/channels/">%s →</a></p>' % (PREFIX[lang], esc(s["footer_channels_other"]))
+    """other-language channels are never listed on public pages (owner rule): kept as a no-op for old call sites"""
+    return ""
 
 
 def yt_url(ch):
@@ -367,7 +366,7 @@ FONT_PATH = next((p for p in ("/System/Library/Fonts/Supplemental/Arial Unicode.
 
 
 BUILD_H = hashlib.md5()
-ICON_V = hashlib.md5(open(os.path.join(REPO, "brand", "final3", "favicon", "favicon.svg"), "rb").read()).hexdigest()[:8]
+ICON_V = hashlib.md5(open(os.path.join(REPO, "brand", "final4", "favicon", "favicon.svg"), "rb").read()).hexdigest()[:8]
 
 
 BEACON = ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % CFG["cf_beacon_token"]) if CFG.get("cf_beacon_token") else ""   # cookieless Cloudflare Web Analytics (public pages only)
@@ -404,10 +403,11 @@ def jsonld(objs):
     return "".join('<script type="application/ld+json">%s</script>' % json.dumps(o, ensure_ascii=False).replace("</", "<\\/") for o in objs)
 
 
-def org_ld():
+def org_ld(lang=None):
+    own = CHANNELS[CH_ID[lang]] if lang in CH_LANGS else None   # only the page language's own channel is exposed
     return {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "url": BASE + "/",
             "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"},
-            "sameAs": [yt_url(c) for c in CH_LIST if c["handle"]] + [c["fb"] for c in CH_LIST if c["fb"]]}
+            "sameAs": ([yt_url(own)] if own and own["handle"] else []) + ([own["fb"]] if own and own["fb"] else [])}
 
 
 def crumbs_ld(items):
@@ -635,14 +635,13 @@ def footer(lang):
         if pg:
             legal.append((pg["url"], (pg.get("short") or pg["title"]) + ("" if lang in FULL else " (EN)")))
     oc, has = own_ch(lang)
-    chs = "".join("<li>%s</li>" % x for x in re.findall(r"<a .*?</a>", ch_links(oc, lg))).replace(esc(oc["name"]) + " · ", "")
-    chs += ("" if has else '<li class="note">%s</li>' % esc(lg.get("ch_note", "")))
-    chs += '<li class="other">%s</li>' % other_ch_html(lang if lang in FULL else "en")
+    chs = "".join("<li>%s</li>" % x for x in re.findall(r"<a .*?</a>", ch_links(oc, lg))).replace(esc(oc["name"]) + " · ", "") if has else ""
     ul = lambda it: "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a></li>' % (u, esc(t)) for u, t in it)
     cols = '<div><h2>%s</h2><p>%s</p></div>' % (SITE, esc(lg["footer_about"]))
     cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_explore"]), ul(explore))
     cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_legal"]), ul(legal))
-    cols += "<div><h2>%s</h2><ul>%s</ul></div>" % (esc(lg["footer_channels"]), chs)
+    if chs:   # only the page language's own channel is ever shown
+        cols += "<div><h2>%s</h2><ul>%s</ul></div>" % (esc(lg["footer_channels"]), chs)
     return ('<footer class="site"><div class="wrap"><div class="cols">%s</div><ul class="langs foot" aria-label="%s">%s</ul><p class="copy">&copy; %d %s. %s</p></div></footer>'
             % (cols, esc(S(lang, "lang_switch")), lang_items(lang, FOOT_ALT, False), datetime.now().year, SITE, esc(lg["copyright"])))
 
@@ -932,19 +931,19 @@ def sorted_articles(lang):
 def channel_cards(lang):
     s = STR[lang]
     c, has = own_ch(lang)
-    links = "".join(re.sub(r"^<li>|</li>$", "", x) for x in re.findall(r"<li>.*?</li>", ch_links(c, s)))
+    if not has:
+        return ""
     links = "".join(re.findall(r"<a .*?</a>", ch_links(c, s)))
-    card = ('<div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><h3>%s</h3><p>%s</p><div class="links">%s</div>%s</div>'
-            % (ACCENT[c["id"]], c["id"], esc(c["name"]), esc(c["bio"]), links, "" if has else '<p class="chnote">%s</p>' % esc(s.get("ch_note", ""))))
-    return '<div class="grid">%s</div>%s' % (card, other_ch_html(lang))
+    return ('<div class="grid"><div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><h3>%s</h3><p>%s</p><div class="links">%s</div></div></div>'
+            % (ACCENT[c["id"]], c["id"], esc(c["name"]), esc(c["bio"]), links))
 
 
 def channel_list_html(lang):
     s = STR[lang]
     c, has = own_ch(lang)
-    parts = [x.replace(" · ", " ", 0) for x in re.findall(r"<a .*?</a>", ch_links(c, s))]
-    note = "" if has else " " + esc(s.get("ch_note", ""))
-    return "<ul><li>%s%s</li></ul>%s" % (" · ".join(parts), note, other_ch_html(lang))
+    if not has:
+        return ""
+    return "<ul><li>%s</li></ul>" % " · ".join(re.findall(r"<a .*?</a>", ch_links(c, s)))
 
 
 # ---------------------------------------------------------------- pages
@@ -1107,7 +1106,7 @@ def build_channels(lang):
 def hero3(lang):
     s = STR[lang]
     oc, _ = own_ch(lang)
-    yt = ('<a class="btn lg" href="%s" rel="noopener" target="_blank">%s</a>' % (yt_url(oc), esc(s["cta_youtube"]))) if oc["handle"] else ""
+    yt = ('<a class="btn lg" href="%s" rel="noopener" target="_blank">%s</a>' % (yt_url(oc), esc(s["cta_youtube"]))) if oc and oc["handle"] else ""
     sample = S(lang, "mock_text")
     covers = "".join("<li>%s</li>" % x for x in ("ChatGPT", "Claude", "Gemini", "n8n", "NotebookLM", "MCP"))
     demo = ('<div class="demo3"><div class="bar"><i></i><i></i><i></i><span>%s</span></div><div class="dbody">'
@@ -1178,12 +1177,12 @@ def build_home(lang):
             esc(s["res_title"]), PREFIX[lang], esc(s["all_res"]), esc(s["res_sub"]), "".join(res_card(r, lang) for r in ress))
         + '<section class="block rv"><h2>%s</h2><div class="grid">%s</div></section>' % (esc(s["what_title"]), what)
         + potd_html(lang)
-        + '<section class="block rv" id="channels"><h2>%s</h2>%s</section>' % (esc(s["channels_title"]), channel_cards(lang))
+        + (('<section class="block rv" id="channels"><h2>%s</h2>%s</section>' % (esc(s["channels_title"]), channel_cards(lang))) if lang in CH_LANGS else "")
         + '<section class="block band rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s">%s</a></div></section>' % (
             esc(s["partner_title"]), esc(s["partner_text"]), page_url(lang, "partnerships"), esc(s["partner_cta"]), page_url(lang, "affiliate"), esc(s["partner_cta2"]))
         + proof_html(lang))
     ld = [{"@context": "https://schema.org", "@graph": [
-        org_ld(),
+        org_ld(lang),
         {"@type": "WebSite", "@id": BASE + "/#website-" + lang, "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang], "publisher": {"@id": BASE + "/#org"},
          "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + PREFIX[lang] + "/search/?q={search_term_string}"},
                              "query-input": "required name=search_term_string"}}]}]
@@ -1205,7 +1204,7 @@ def build_stub(lang):
             '<section class="block"><div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><h2>%s</h2><p>%s</p></div></section>'
             '<section class="block"><h2>%s</h2><div class="grid">%s</div><div class="notice">%s</div></section>'
             % (esc(s["hero_kicker"]), esc(s["hero_title"]), esc(s["hero_sub"]), links, ACCENT[c["id"]], c["id"], esc(c["name"]), esc(c["bio"]), esc(s["cards_title"]), cards, esc(s["stub_note"])))
-    ld = [{"@context": "https://schema.org", "@graph": [org_ld(), {"@type": "WebSite", "@id": BASE + "/#website-" + lang, "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang]}]}]
+    ld = [{"@context": "https://schema.org", "@graph": [org_ld(lang), {"@type": "WebSite", "@id": BASE + "/#website-" + lang, "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang]}]}]
     title = "%s | %s" % (c["name"], SITE)
     render(lang, home_url(lang), title, s["hero_sub"][:150], body, alt=alt, ld=ld, full_title=title)
 
@@ -1443,7 +1442,7 @@ def build_page(lang, p):
         ways = [i for l_, t_, i in heads if l_ == 2][3:4] or [""]
         top = ('<p class="lead">%s</p><p class="ctas"><a class="btn" href="#form">%s</a> <a class="btn ghost" href="#%s">%s</a></p>'
                % (esc(s["pt_value"]), esc(s["pt_cta_send"]), ways[0], esc(s["pt_cta_ways"])))
-        facts = ('<p class="facts">15 %s · 5 %s · %d %s · %d %s</p>' % (esc(s["mk_langs"]), esc(s["mk_channels"]), len(DATA[lang]["article"]), esc(s["mk_guides"]), len(DATA[lang]["resource"]), esc(s["mk_res"])))
+        facts = ('<p class="facts">15 %s · %d %s · %d %s</p>' % (esc(s["mk_langs"]), len(DATA[lang]["article"]), esc(s["mk_guides"]), len(DATA[lang]["resource"]), esc(s["mk_res"])))
         toc = toc.replace('<details class="toc" open>', '<details class="toc">')
         parts = body_html.split("<h2", 2)
         if len(parts) == 3:
@@ -1656,7 +1655,7 @@ def build_404():
 
 
 def build_pwa():
-    mf = json.load(open(os.path.join(REPO, "brand", "final3", "favicon", "site.webmanifest"), encoding="utf-8"))
+    mf = json.load(open(os.path.join(REPO, "brand", "final4", "favicon", "site.webmanifest"), encoding="utf-8"))
     mf.update({"id": "/", "scope": "/", "lang": "en", "dir": "auto", "categories": ["education", "productivity"], "display": "standalone", "orientation": "any",
                "shortcuts": [{"name": "Guides", "url": "/guides/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
                              {"name": "Tools", "url": "/tools/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
@@ -1672,7 +1671,7 @@ def build_pwa():
 
 def build_assets():
     """Final brand kit (brand/final): favicons + manifest icons + OG images from brand/final/site, logo from brand/final/logo."""
-    fin = os.path.join(REPO, "brand", "final3")
+    fin = os.path.join(REPO, "brand", "final4")
     fav = os.path.join(fin, "favicon")
     os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
     for fn in os.listdir(fav):
@@ -1791,7 +1790,6 @@ def main():
     build_assets()
     for l in FULL:
         build_home(l)
-        build_channels(l)
         build_indexes(l)
         for a in DATA[l]["article"].values():
             build_article(l, a)

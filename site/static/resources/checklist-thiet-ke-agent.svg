@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="Helvetica, Arial, sans-serif">
+<title>Workflow hay agent: cây quyết định</title>
+<desc>Ba câu hỏi dẫn đến một prompt, workflow cố định, agent có giới hạn, hoặc để con người làm.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker></defs>
+<rect width="760" height="430" rx="16" fill="#0f172a"/>
+<text x="30" y="34" font-size="20" font-weight="bold" fill="#f8fafc">Workflow hay agent? Hỏi ba câu</text>
+<rect x="30" y="52" width="280" height="56" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="46" y="86" font-size="14" fill="#f8fafc">1. Một prompt đủ làm việc này?</text>
+<rect x="30" y="152" width="280" height="56" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="46" y="186" font-size="14" fill="#f8fafc">2. Các bước biết trước chưa?</text>
+<rect x="30" y="252" width="280" height="56" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="46" y="286" font-size="14" fill="#f8fafc">3. Có kiểm thử hoặc người kiểm?</text>
+<line x1="310" y1="80" x2="410" y2="80" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="310" y1="180" x2="410" y2="180" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="310" y1="280" x2="410" y2="280" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="170" y1="108" x2="170" y2="150" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="170" y1="208" x2="170" y2="250" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="170" y1="308" x2="170" y2="350" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="340" y="72" font-size="15" font-weight="bold" fill="#4ade80">có</text>
+<text x="340" y="172" font-size="15" font-weight="bold" fill="#4ade80">có</text>
+<text x="340" y="272" font-size="15" font-weight="bold" fill="#4ade80">có</text>
+<text x="182" y="135" font-size="15" font-weight="bold" fill="#f87171">không</text>
+<text x="182" y="235" font-size="15" font-weight="bold" fill="#f87171">không</text>
+<text x="182" y="335" font-size="15" font-weight="bold" fill="#f87171">không</text>
+<rect x="420" y="52" width="320" height="56" rx="10" fill="#334155"/><text x="436" y="86" font-size="15" fill="#f8fafc">Dùng một prompt</text>
+<rect x="420" y="152" width="320" height="56" rx="10" fill="#334155"/><text x="436" y="186" font-size="15" fill="#f8fafc">Workflow cố định: mỗi lần cùng bước</text>
+<rect x="420" y="252" width="320" height="56" rx="10" fill="#14532d"/><text x="436" y="286" font-size="15" fill="#f8fafc">Agent có giới hạn bước và log</text>
+<rect x="30" y="354" width="440" height="56" rx="10" fill="#7f1d1d"/><text x="46" y="388" font-size="15" fill="#f8fafc">Đừng tự động hóa; để người làm</text>
+</svg>

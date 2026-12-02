@@ -291,6 +291,19 @@ def main():
             check(len(re.findall(r"^### ", body.split(h2[-1])[-1] if h2 else "", re.M)) >= 3, "last H2 must be an FAQ with >=3 questions: " + cx)
             check(len(re.findall(r"\]\(@(?:guide|res|page):", body)) >= 5, "need >=5 internal @refs: " + cx)
             check(len(set(re.findall(r"\]\((https?://[^)\s]+)", body)) | {x.rsplit("|", 1)[1] for x in fm.get("sources", "").split(";;") if "|http" in x}) >= 3, "need >=3 distinct external URLs (body + sources): " + cx)
+    # ---- channels: a page may only link to ITS language's channel/Page (none for languages without one); no cross-language channel links
+    cfg_ = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
+    chd = json.load(open(os.path.join(ROOT, "..", "config", "channels.json"), encoding="utf-8"))["channels"]
+    handle = {c["id"]: c.get("ytHandle", "") for c in chd}
+    own_ = {}
+    for lg_, cid_ in (("en", "en"), ("vi", "vi"), ("pt", "pt-BR"), ("de", "de"), ("fr", "fr")):
+        own_[lg_] = {x for x in ("https://www.youtube.com/" + handle.get(cid_, ""), cfg_.get("facebook_pages", {}).get(cid_, "")) if x and not x.endswith("/")}
+    for f, p in pages.items():
+        lg_ = re.search(r'<html lang="([^"]+)"', open(f, encoding="utf-8").read()).group(1).split("-")[0]
+        txt_ = open(f, encoding="utf-8").read()
+        for u_ in set(re.findall(r'https://www\.youtube\.com/@[^"\s<]+|https://www\.facebook\.com/profile\.php[^"\s<]*', txt_)):
+            u_ = u_.replace("&amp;", "&")
+            check(u_ in own_.get(lg_, set()), "cross-language channel link on %s page: %s -> %s" % (lg_, ctx(f), u_[:60]))
     # ---- variety gate: every EN/VI article declares `format:`; no 3+ of the same format / opening in any window of 10 (by date); checklists <= 1 in 5
     byl = {}
     for fp in glob.glob(os.path.join(ROOT, "content", "*", "articles", "*.md")):
