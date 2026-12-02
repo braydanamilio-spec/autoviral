@@ -249,10 +249,10 @@ def _hf_base(sc, idx, u):
     return Image.open(f).convert("RGB") if os.path.exists(f) else None
 
 def paint(S, sc, u, sub=None, frac=0.0, ticks=()):
-    hf = _hf_base(sc, sc.get("_i"), u) if HF_FRAMES and sc.get("_i") is not None and sc["v"] in ("title", "flow", "points") else None
+    hf = _hf_base(sc, sc.get("_i"), u) if HF_FRAMES and sc.get("_i") is not None and sc["v"] in P else None
     c = Cv(hf if hf is not None else BGIM.copy())
-    chrome(c, S, sc["cn"], sc["nch"], S["chapters"][sc["ch"]]["title"])
-    if hf is None: P[sc["v"]](c, sc, u)
+    if hf is None:
+        chrome(c, S, sc["cn"], sc["nch"], S["chapters"][sc["ch"]]["title"]); P[sc["v"]](c, sc, u)   # HF frames already contain the HUD
     if sub: subtitle(c, sub)
     progress(c, frac, ticks)
     return c

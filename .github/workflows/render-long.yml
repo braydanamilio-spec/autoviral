@@ -108,6 +108,7 @@ jobs:
           python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj
           (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
           python3 render/hf_scenes/extract.py out/hf-proj/hero.mp4 out/hf-proj/manifest.json out/hf-frames
+          n=$(ls out/hf-frames | wc -l); [ "$n" -gt 0 ] || { echo "::error::HF frames missing"; exit 1; }; echo "HF scenes extracted: $n"
           echo "HF_FRAMES=$GITHUB_WORKSPACE/out/hf-frames" >> "$GITHUB_ENV"
           echo "- $SLUG.$LANG_ HyperFrames hero build+render+extract: $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Hero script - voice deps (ElevenLabs falls back to the free chain)

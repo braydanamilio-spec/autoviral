@@ -1,38 +1,77 @@
 #!/usr/bin/env python3
-"""HyperFrames hero scenes for render_long (opt-in A/B; production path untouched).
-Usage: python3 hf_scenes/build.py long/<slug>.<lang>.json OUTDIR     -> OUTDIR/index.html + manifest.json
-Only scene types title / flow / points are built (the "hero" set). All hero scenes of one script go into ONE
-composition (one Chrome start-up, one render); extract.py then cuts it into per-scene frames for render_long.py.
-Same palette as render.py neon theme; layout mirrors render_long.py (1920x1080, 24 fps, ANIM = 1.6 s animation + 0.4 s settle)."""
-import html, json, os, shutil, sys
+"""HyperFrames scenes for render_long (opt-in A/B via HF_FRAMES / workflow input hf=true; production PIL path untouched).
+Usage: python3 hf_scenes/build.py long/<slug>.<lang>.json OUTDIR   -> OUTDIR/index.html + manifest.json
+ALL scene types (title, stat, flow, points, compare, meter, quote, chapter) + the HUD are drawn here in ONE composition
+(one Chrome start-up, one render); extract.py cuts it per scene. PIL still draws subtitles + progress bar on top.
+Canvas 1920x1080 @24 fps; content lives in y 130..880 (PIL subtitle zone 900..1040 and HUD <110 stay clear).
+Text is NFC-normalised and set in Inter (Vietnamese/German/French/Portuguese diacritics shape correctly in Chrome)."""
+import html, json, os, shutil, sys, unicodedata
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import render_long as RL
 
-HERO = ("title", "flow", "points")
 ANIM, SLOT, FPS = RL.ANIM, 2.0, RL.FPS
 COL = ["#22d3ee", "#facc15", "#4ade80", "#fb923c"]
-e = html.escape
+NAMED = {"cyan": "#22d3ee", "yellow": "#facc15", "green": "#4ade80", "red": "#f85050", "orange": "#fb923c"}
+e = lambda s: html.escape(unicodedata.normalize("NFC", str(s)))
 
-def _title(sc):
-    t = f'<div class="t">{e(sc["title"])}</div>' if sc.get("title") else ""
-    return t
+def fs(text, steps):
+    n = len(text)
+    for lim, px in steps:
+        if n <= lim: return px
+    return steps[-1][1]
 
-def scene_html(i, sc):
+def hud(S, sc):
+    ch = f'<div class="hch">{e(sc["cn"] + 1)}/{e(sc["nch"])}&nbsp; {e(S["chapters"][sc["ch"]]["title"])}</div>' if sc.get("cn") is not None else ""
+    return f'<div class="hud"><div class="hs">{e(S["series"])} · {e(S["ep"])}</div>{ch}</div><div class="hl"></div>'
+
+def title_of(sc): return f'<div class="t a-t">{e(sc["title"])}</div>' if sc.get("title") else ""
+
+def body(sc):
     v = sc["v"]; b = ""
     if v == "title":
-        for k, ln in enumerate(sc["lines"]): b += f'<div class="big {"w" if k == 0 else "y"}" style="top:{290 + k * 150}px;font-size:{120 if k == 0 else 104}px">{e(ln)}</div>'
-        if sc.get("tag"): b += f'<div class="tag" style="top:{290 + len(sc["lines"]) * 150 + 40}px">{e(sc["tag"])}</div>'
-        b += '<div class="rib">' + "".join(f'<i style="border-color:{COL[n % 4]};background:{COL[n % 4]}33"></i>' for n in range(20)) + "</div>"
+        for k, ln in enumerate(sc["lines"]): b += f'<div class="big a-big {"w" if k == 0 else "y"}" style="top:{250 + k * 160}px;font-size:{136 if k == 0 else 120}px">{e(ln)}</div>'
+        if sc.get("tag"): b += f'<div class="tag a-tag" style="top:{250 + len(sc["lines"]) * 160 + 30}px">{e(sc["tag"])}</div>'
+        b += '<div class="rib">' + "".join(f'<i class="a-rib" style="border-color:{COL[n % 4]};background:{COL[n % 4]}44"></i>' for n in range(20)) + "</div>"
+    elif v == "chapter":
+        col = COL[sc["idx"] % 4]
+        b += f'<div class="chn a-t" style="color:{col}">{sc["idx"] + 1:02d}</div><div class="chk a-tag" style="color:{col}">CHAPTER {sc["idx"] + 1} / {sc["n"]}</div>'
+        b += f'<div class="cht a-big" style="font-size:{fs(sc["title"], [(22, 120), (38, 100), (60, 84), (999, 70)])}px">{e(sc["title"])}</div><div class="dots">'
+        b += "".join(f'<i class="a-rib" style="background:{COL[i % 4]};opacity:{1 if i <= sc["idx"] else .18}"></i>' for i in range(sc["n"])) + "</div>"
+    elif v == "quote":
+        txt = sc["text"]; size = fs(txt, [(34, 112), (60, 98), (100, 84), (150, 72), (999, 60)])
+        b += f'<div class="qcard a-card"><div class="qtag a-tag">{e(sc.get("tag", "KEY IDEA"))}</div><div class="qm">“</div><div class="qt a-big" style="font-size:{size}px">{e(txt)}</div></div>'
+    elif v == "stat":
+        val = sc["value"]; size = fs(val, [(8, 260), (14, 200), (22, 150), (34, 112), (999, 88)])
+        b += title_of(sc) + f'<div class="scard a-card"><div class="live">● LIVE</div><div class="sval a-big" style="font-size:{size}px">{e(val)}</div></div>'
+        b += f'<div class="slab a-tag">{e(sc["label"])}</div>'
+        if sc.get("src"): b += f'<div class="ssrc a-tag">{e(sc["src"].replace("https://", "").split("/")[0])}</div>'
     elif v == "flow":
-        b += _title(sc); n = len(sc["nodes"]); gap = 120; bw = (1920 - 180 - gap * (n - 1)) / n
+        b += title_of(sc); n = len(sc["nodes"]); gap = 130; bw = (1920 - 180 - gap * (n - 1)) / n
         for k, t in enumerate(sc["nodes"]):
-            b += f'<div class="node" style="left:{90 + k * (bw + gap):.0f}px;width:{bw:.0f}px;border-color:{COL[k % 4]};background:{COL[k % 4]}22"><span>{e(t)}</span></div>'
-            if k < n - 1: b += f'<div class="arr" style="left:{90 + k * (bw + gap) + bw + 22:.0f}px"></div>'
-        if sc.get("caption"): b += f'<div class="cap">{e(sc["caption"])}</div>'
+            col = COL[k % 4]
+            b += f'<div class="node a-node" style="left:{90 + k * (bw + gap):.0f}px;width:{bw:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}33,#0c1426 70%)"><em style="background:{col}">{k + 1}</em><span style="font-size:{fs(t, [(14, 54), (30, 46), (999, 38)])}px">{e(t)}</span></div>'
+            if k < n - 1: b += f'<div class="arr a-arr" style="left:{90 + k * (bw + gap) + bw + 26:.0f}px;width:{gap - 52}px"></div>'
+        if sc.get("caption"): b += f'<div class="cap a-tag">{e(sc["caption"])}</div>'
     elif v == "points":
-        b += _title(sc)
-        for k, it in enumerate(sc["items"]): b += f'<div class="row" style="border-color:{COL[k % 4]};background:{COL[k % 4]}22"><b style="border-color:{COL[k % 4]};color:{COL[k % 4]}">{k + 1}</b><span>{e(it)}</span></div>'
-    return f'<div class="slot clip" id="s{i}" data-start="{i * SLOT}" data-duration="{SLOT}" data-track-index="0">{b}</div>'
+        b += title_of(sc); n = len(sc["items"]); top = 140 + (60 if sc.get("title") else 0); avail = 880 - top
+        gap = 26; rh = min(170, (avail - gap * (n - 1)) / n); size = 50 if rh > 120 else 44
+        for k, it in enumerate(sc["items"]):
+            col = COL[k % 4]
+            b += f'<div class="row a-row" style="top:{top + k * (rh + gap):.0f}px;height:{rh:.0f}px;border-color:{col};background:linear-gradient(90deg,{col}2a,#0c1426 60%)"><b style="background:{col}">{k + 1}</b><span style="font-size:{size}px">{e(it)}</span></div>'
+    elif v == "compare":
+        b += title_of(sc)
+        for k, side in enumerate(("left", "right")):
+            sd = sc[side]; bad = k == 0 and sc.get("bad_left"); col = "#f85050" if bad else (COL[0] if k == 0 else COL[2]); mark = "✕" if bad else "✓"
+            its = "".join(f'<li class="a-li"><u style="color:{col}">{mark}</u><span>{e(i)}</span></li>' for i in sd["items"])
+            b += f'<div class="cmp a-card" style="left:{90 + k * 900}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
+        b += '<div class="vs a-card">VS</div>'
+    elif v == "meter":
+        col = NAMED.get(sc.get("color", "cyan"), "#22d3ee"); n = 40
+        segs = "".join(f'<i class="a-seg" data-on="{1 if (i + 1) * 100 / n <= sc["pct"] + 1.3 else 0}" style="background:{"#4ade80" if i < 24 else ("#facc15" if i < 34 else "#f85050")}"></i>' for i in range(n))
+        b += f'<div class="mlab a-t" style="color:{col}">{e(sc["label"])}</div><div class="mpan a-card" style="border-color:{col}"><div class="segs">{segs}</div>'
+        b += f'<div class="mpct" style="color:{col}" data-pct="{sc["pct"]}">0%</div></div>'
+        if sc.get("caption"): b += f'<div class="cap a-tag" style="top:740px">{e(sc["caption"])}</div>'
+    return b
 
 CSS = """
 html,body{margin:0;background:#0a0e1a}
@@ -40,57 +79,76 @@ html,body{margin:0;background:#0a0e1a}
  background:radial-gradient(ellipse 60% 50% at 50% 35%,#0e283e 0%,transparent 70%),radial-gradient(ellipse 40% 45% at 85% 85%,#221438 0%,transparent 70%),#0a0e1a}
 #stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#121a2e 2px,transparent 2px),linear-gradient(90deg,#121a2e 2px,transparent 2px);background-size:60px 60px}
 .slot{position:absolute;inset:0}
+.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;align-items:baseline;font:700 26px PlexMono,monospace;letter-spacing:1px}
+.hs{color:#facc15;opacity:.85}.hch{color:#22d3ee;max-width:1100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Inter,sans-serif;font-weight:700;font-size:28px}
+.hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
 .big{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.05;padding:0 130px}.w{color:#e6edf7}.y{color:#facc15}
 .tag{position:absolute;left:0;right:0;text-align:center;font:700 40px PlexMono,monospace;color:#22d3ee;letter-spacing:3px}
 .rib{position:absolute;left:110px;top:770px;display:flex;gap:16px}.rib i{width:70px;height:30px;border:2px solid;border-radius:8px;display:block}
-.t{position:absolute;left:0;right:0;top:140px;text-align:center;font-weight:900;font-size:60px;color:#facc15}
-.node{position:absolute;top:300px;height:240px;border:3px solid;border-radius:22px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:800;font-size:44px;line-height:1.15}
-.arr{position:absolute;top:412px;width:56px;height:5px;background:#5a6987;border-radius:3px}
-.arr:after{content:"";position:absolute;right:-26px;top:-14px;border-left:26px solid #5a6987;border-top:16px solid transparent;border-bottom:16px solid transparent}
-.cap{position:absolute;left:150px;right:150px;top:640px;text-align:center;font-weight:800;font-size:44px;line-height:1.3;color:#facc15}
-.row{position:absolute;left:150px;right:150px;display:flex;align-items:center;gap:40px;border:3px solid;border-radius:18px;padding:20px 40px;font-weight:700;font-size:44px;line-height:1.25;box-sizing:border-box}
-.row b{flex:0 0 52px;height:52px;border:3px solid;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 32px PlexMono,monospace}
+.t{position:absolute;left:0;right:0;top:140px;text-align:center;font-weight:900;font-size:62px;color:#facc15}
+.chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
+.chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:700 44px PlexMono,monospace;letter-spacing:6px}
+.cht{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
+.dots{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:18px}.dots i{width:56px;height:12px;border-radius:6px;display:block}
+.qcard{position:absolute;left:170px;right:170px;top:200px;height:600px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
+.qtag{position:absolute;left:60px;top:40px;font:700 34px PlexMono,monospace;color:#4ade80;letter-spacing:3px}
+.qm{position:absolute;left:56px;top:70px;font:900 260px/1 Inter,serif;color:#facc15;opacity:.25}
+.qt{position:absolute;left:110px;right:110px;top:150px;bottom:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.2}
+.scard{position:absolute;left:260px;right:260px;top:230px;height:400px;border:4px solid #22d3ee;border-radius:34px;background:linear-gradient(160deg,#22d3ee22,#0c1426 60%);box-shadow:0 0 60px #22d3ee22}
+.live{position:absolute;left:40px;top:30px;font:700 28px PlexMono,monospace;color:#4ade80}
+.sval{position:absolute;left:30px;right:30px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;color:#22d3ee;line-height:1.05;white-space:normal}
+.slab{position:absolute;left:260px;right:260px;top:670px;font:800 48px Inter,sans-serif;color:#facc15;line-height:1.25}
+.ssrc{position:absolute;left:0;right:0;top:830px;font:600 26px PlexMono,monospace;color:#5a6987}
+.node{position:absolute;top:290px;height:270px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:800;line-height:1.15}
+.node em{position:absolute;left:22px;top:-22px;font:700 30px PlexMono,monospace;font-style:normal;color:#0a0e1a;border-radius:12px;padding:4px 16px}
+.arr{position:absolute;top:422px;height:6px;background:#5a6987;border-radius:3px}
+.arr:after{content:"";position:absolute;right:-24px;top:-13px;border-left:26px solid #5a6987;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.cap{position:absolute;left:150px;right:150px;top:640px;font-weight:800;font-size:46px;line-height:1.3;color:#facc15;font-family:Inter,sans-serif;letter-spacing:0}
+.row{position:absolute;left:150px;right:150px;display:flex;align-items:center;gap:44px;border:3px solid;border-radius:22px;padding:0 50px;font-weight:700;line-height:1.2;box-sizing:border-box}
+.row b{flex:0 0 76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 40px Inter,sans-serif;color:#0a0e1a}
+.cmp{position:absolute;top:240px;width:840px;height:580px;border:4px solid;border-radius:30px;box-sizing:border-box;padding:40px 50px}
+.cmp h3{margin:0 0 30px;font-size:56px;font-weight:900;text-align:center;line-height:1.1}
+.cmp ul{list-style:none;margin:0;padding:0}.cmp li{display:flex;gap:24px;align-items:flex-start;font-size:48px;font-weight:700;line-height:1.2;margin-bottom:30px}
+.cmp u{text-decoration:none;font-weight:900;flex:0 0 52px}
+.vs{position:absolute;left:900px;top:490px;width:120px;height:120px;border-radius:50%;background:#0a0e1a;border:4px solid #5a6987;display:flex;align-items:center;justify-content:center;font:900 44px Inter,sans-serif;color:#e6edf7;z-index:5}
+.mlab{position:absolute;left:0;right:0;top:170px;text-align:center;font:700 70px PlexMono,monospace}
+.mpan{position:absolute;left:160px;right:160px;top:300px;height:400px;border:4px solid;border-radius:32px;background:#0c1426}
+.segs{position:absolute;left:40px;right:40px;top:50px;height:150px;display:flex;gap:8px}.segs i{flex:1;border-radius:6px;display:block;opacity:.12}
+.mpct{position:absolute;left:0;right:0;top:225px;text-align:center;font:900 130px Inter,sans-serif}
 """
 
 JS = """
-const D=%s, COL=%s; const tl=gsap.timeline({paused:true});
-D.forEach((d,i)=>{const t0=i*%s, s='#s'+i, A=%s/3;
-  const $=q=>document.querySelectorAll(s+' '+q);
-  if(d.v==='title'){ $('.big').forEach((el,k)=>tl.fromTo(el,{y:70,autoAlpha:0,scale:.94},{y:0,autoAlpha:1,scale:1,duration:A,ease:'back.out(1.5)'},t0+k*.22));
-    $('.tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.7));
-    $('.rib i').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleY:.2},{autoAlpha:1,scaleY:1,duration:.35,ease:'power2.out'},t0+.8+k*.025)); }
-  else if(d.v==='flow'){ $('.t').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:-30},{autoAlpha:1,y:0,duration:A},t0));
-    $('.node').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:50,scale:.9},{autoAlpha:1,y:0,scale:1,duration:A,ease:'back.out(1.4)'},t0+.15+k*.28));
-    $('.arr').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleX:0,transformOrigin:'left'},{autoAlpha:1,scaleX:1,duration:.3,ease:'power2.out'},t0+.4+k*.28));
-    $('.cap').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+1.0)); }
-  else if(d.v==='points'){ $('.t').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:-30},{autoAlpha:1,y:0,duration:A},t0));
-    $('.row').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-120},{autoAlpha:1,x:0,duration:A,ease:'power3.out'},t0+.15+k*.35)); }
+const D=%s; const tl=gsap.timeline({paused:true}); const A=%s/3;
+D.forEach((d,i)=>{const t0=i*%s, s='#s'+i; const $=q=>[...document.querySelectorAll(s+' '+q)];
+  tl.fromTo(s+' .hud',{autoAlpha:0},{autoAlpha:1,duration:.3},t0);
+  $('.a-t').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:-30},{autoAlpha:d.v==='chapter'?.16:1,y:0,duration:A},t0));
+  $('.a-card').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:40,scale:.96},{autoAlpha:1,y:0,scale:1,duration:A,ease:'power3.out'},t0+k*.2));
+  $('.a-big').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:60,scale:.95},{autoAlpha:1,y:0,scale:1,duration:A,ease:'back.out(1.4)'},t0+.15+k*.2));
+  $('.a-node').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:50,scale:.9},{autoAlpha:1,y:0,scale:1,duration:A,ease:'back.out(1.4)'},t0+.15+k*.28));
+  $('.a-arr').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleX:0,transformOrigin:'left'},{autoAlpha:1,scaleX:1,duration:.3},t0+.4+k*.28));
+  $('.a-row').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-120},{autoAlpha:1,x:0,duration:A,ease:'power3.out'},t0+.15+k*.35));
+  $('.a-li').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.4},t0+.5+k*.28));
+  $('.a-rib').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleY:.2},{autoAlpha:d.v==='chapter'?1:1,scaleY:1,duration:.35,ease:'power2.out'},t0+.6+k*.03));
+  $('.a-tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.7));
+  const segs=$('.a-seg'); segs.forEach((el,k)=>tl.fromTo(el,{opacity:.12},{opacity:el.dataset.on==='1'?.95:.12,duration:.15},t0+.2+k*(1.1/segs.length)));
+  $('.mpct').forEach(el=>{const o={v:0};tl.to(o,{v:+el.dataset.pct,duration:1.2,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'%%'}},t0+.2)});
 });
 window.__timelines=window.__timelines||{}; window.__timelines.hero=tl;
 """
 
 def main():
     src, out = sys.argv[1], sys.argv[2]; S = json.load(open(src)); items = RL.flatten(S)
-    sel = [(i, sc) for i, sc in enumerate(items) if sc["v"] in HERO]
     os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
     shutil.copy(os.path.join(os.path.dirname(RL.__file__), "assets", "fonts", "IBMPlexMono-Bold.ttf"), os.path.join(out, "assets", "fonts"))
-    # row/node vertical placement mirrors render_long (points: y=270, h = 40 + 54*lines; one line @1400px assumed, 2 lines when long)
-    body = ""; y_rows = []
+    sel = [(i, sc) for i, sc in enumerate(items) if sc["v"] in RL.P]; slots = ""
     for n, (i, sc) in enumerate(sel):
-        h = scene_html(n, sc)
-        if sc["v"] == "points":
-            y = 270; parts = h.split('<div class="row"')
-            h = parts[0]
-            for it, part in zip(sc["items"], parts[1:]):
-                lines = 1 if len(it) < 62 else 2; hh = 40 + 54 * lines
-                h += f'<div class="row" style="top:{y}px;min-height:{hh}px"' + part; y += hh + 24
-        body += h
-    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}</style></head><body>
-<div id="stage" data-composition-id="hero" data-start="0" data-duration="{len(sel) * SLOT}" data-width="1920" data-height="1080">{body}
+        slots += f'<div class="slot clip" id="s{n}" data-start="{n * SLOT}" data-duration="{SLOT}" data-track-index="0">{hud(S, sc)}{body(sc)}</div>'
+    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}</style></head><body>
+<div id="stage" data-composition-id="hero" data-start="0" data-duration="{len(sel) * SLOT}" data-width="1920" data-height="1080">{slots}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script>{JS % (json.dumps([{"v": sc["v"]} for _, sc in sel]), json.dumps(COL), SLOT, ANIM)}</script></div></body></html>"""
+<script>{JS % (json.dumps([{"v": sc["v"]} for _, sc in sel]), ANIM, SLOT)}</script></div></body></html>"""
     open(os.path.join(out, "index.html"), "w").write(page)
     json.dump({"slot": SLOT, "fps": FPS, "anim": ANIM, "scenes": [i for i, _ in sel]}, open(os.path.join(out, "manifest.json"), "w"))
-    print(f"hf_scenes: {len(sel)} hero scenes of {len(items)} -> {out}/index.html ({len(sel) * SLOT:.0f}s composition)")
+    print(f"hf_scenes: {len(sel)} scenes of {len(items)} -> {out}/index.html ({len(sel) * SLOT:.0f}s composition)")
 
 if __name__ == "__main__": main()
