@@ -111,6 +111,12 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             c = L(lang, m["lang"])
             cards += card(t, m.get("cat", "workflow"), c["name"], c["card"], "%s/apps/%s/" % (P, t), c.get("kw", ""), mj0["updated"] if "models" in m.get("data", []) else "")
         cards += card("compare", "cost", ui0["cmp_card_name"], ui0["cmp_card"], P + "/apps/compare/", ui0.get("cmp_kw", ""), mj0["updated"])
+        try:  # video maker lives in site/tools (owned by another session): card only, strings read from site/strings.json
+            sv = jload(os.path.join(SITE, "strings.json")).get(lang, {})
+            if sv.get("vm_title"):
+                cards += card("video-maker", "workflow", sv["vm_title"], sv.get("vm_card_desc", ""), P + "/tools/video-maker/", "video shorts explainer maker vertical tạo video", "")
+        except Exception:
+            pass
         cats = [("all", ui0["hub_all"]), ("fav", "★ " + ui0["hub_fav"])] + [(k, ui0["cat_" + k]) for k in ("cost", "context", "prompt", "safety", "workflow")]
         chips = "".join('<button class="chip" type="button" data-cat-btn="%s" aria-pressed="%s">%s</button>' % (k, "true" if k == "all" else "false", esc(v)) for k, v in cats)
         body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p>'

@@ -217,6 +217,13 @@ for c in channels_raw:  # only non-sensitive fields are used (no owner emails)
 CH_LIST = [CHANNELS[CH_ID[l]] for l in CH_LANGS]
 
 
+APPS_LANGS = ("en", "vi")   # languages that have the /apps/ dashboard (the other 13 keep the /tools/ hub)
+
+
+def tools_url(lang):
+    return PREFIX[lang] + ("/apps/" if lang in APPS_LANGS else "/tools/")
+
+
 def own_ch(lang):
     """(channel for this page language, has_own_channel)"""
     return (CHANNELS[CH_ID[lang]] if lang in CH_LANGS else None), lang in CH_LANGS
@@ -467,7 +474,7 @@ def fallback_url(l):
         return home_url(l)
     for pre, tgt in (("/guides/", "/guides/"), ("/resources/", "/resources/"), ("/topics/", "/topics/"), ("/tags/", "/topics/"), ("/tools/", "/tools/"), ("/search/", "/search/")):
         if path.startswith(pre):
-            return PREFIX[l] + tgt
+            return PREFIX[l] + ("/apps/" if (tgt == "/tools/" and l in APPS_LANGS and path == "/tools/") else tgt)
     return home_url(l)
 
 
@@ -496,7 +503,7 @@ BNAV_ICONS = {"home": '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 
 
 def bottom_nav(lang, active):
     s = STR[lang]
-    items = [("home", home_url(lang), s["breadcrumb_home"]), ("guides", PREFIX[lang] + "/guides/", s["nav_guides"]), ("tools", PREFIX[lang] + "/tools/", s["nav_tools"]),
+    items = [("home", home_url(lang), s["breadcrumb_home"]), ("guides", PREFIX[lang] + "/guides/", s["nav_guides"]), ("tools", tools_url(lang), s["nav_tools"]),
              ("res", PREFIX[lang] + "/resources/", s["nav_resources"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
     li = "".join('<a href="%s"%s><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg><span>%s</span></a>'
                  % (u, ' aria-current="page"' if k == active or (k == "home" and active == "home") else "", BNAV_ICONS[k], esc(t)) for k, u, t in items)
@@ -579,7 +586,7 @@ def header(lang, alt, active=""):
     nav = ""
     if lang in FULL:
         items = [("guides", PREFIX[lang] + "/guides/", s["nav_guides"]), ("res", PREFIX[lang] + "/resources/", s["nav_resources"]),
-                 ("tools", PREFIX[lang] + "/tools/", s["nav_tools"]), ("about", page_url(lang, "about"), s["nav_about"]),
+                 ("tools", tools_url(lang), s["nav_tools"]), ("about", page_url(lang, "about"), s["nav_about"]),
                  ("work", page_url(lang, "partnerships"), s["nav_work"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
@@ -668,7 +675,7 @@ def footer(lang):
     lg = s if lang in FULL else STR["en"]
     L = lang if lang in FULL else "en"
     explore = [(PREFIX[L] + "/guides/", lg["nav_guides"]), (PREFIX[L] + "/topics/", lg["nav_topics"]), (PREFIX[L] + "/resources/", lg["nav_resources"]),
-               (PREFIX[L] + "/tools/", lg["nav_tools"]), (page_url(L, "about"), lg["nav_about"]), (page_url(L, "about") + "#" + lg["how_anchor"], lg["how"]),
+               (tools_url(L), lg["nav_tools"]), (page_url(L, "about"), lg["nav_about"]), (page_url(L, "about") + "#" + lg["how_anchor"], lg["how"]),
                (page_url(L, "partnerships"), lg["nav_work"]), (page_url(L, "contact"), lg["contact"]), (PREFIX[L] + "/feed.xml", lg["rss"])]
     legal = []
     for pid in LEGAL_IDS:
@@ -1611,7 +1618,7 @@ def build_app_pages():
             s = STR[lang]
             if "vm_title" not in s:
                 continue
-            crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_tools"], PREFIX[lang] + "/tools/"), (s[app["t"]], PREFIX[lang] + app["url"])]
+            crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_tools"], tools_url(lang)), (s[app["t"]], PREFIX[lang] + app["url"])]
             fl = frag.replace('placeholder="e.g. What is a token in AI?"', 'placeholder="%s"' % esc(s["vm_ph"])).replace('aria-label="Video preview"', 'aria-label="%s"' % esc(s["vm_preview"]))   # static shell localised (JS i18n still swaps labels at load)
             body = ('%s<div class="vm"><p><span class="tag free">%s · <span id="lang"></span></span></p><h1>%s</h1><p class="sub">%s</p>%s</div>'
                     % (crumbs_html(crumbs), esc(s["free_tag"]), esc(s["vm_title"]), esc(s["vm_lead"]), fl))
@@ -1648,7 +1655,7 @@ def build_tools(lang):
             % (crumbs_html(crumbs), esc(S(lang, "tools_hub_h1")), esc(S(lang, "tools_hub_sub")), cards, esc(s["tools_est_title"]), esc(s["tools_label"]), esc(s["tools_chars"]), esc(s["tools_words"]),
                esc(s["tools_tokens"]), esc(s["tools_note"]), esc(s["tools_more"]), DATA[lang]["article"]["tokens"]["url"], esc(DATA[lang]["article"]["tokens"]["title"]),
                DATA[lang]["resource"]["tokens"]["url"], esc(DATA[lang]["resource"]["tokens"]["title"])))
-    render(lang, PREFIX[lang] + "/tools/", s["tools_h1"], S(lang, "tools_hub_sub"), body, alt=alt_prefix("/tools/"), ld=[crumbs_ld(crumbs)], active="tools", scripts="<script>%s</script>" % js)
+    render(lang, PREFIX[lang] + "/tools/", s["tools_h1"], S(lang, "tools_hub_sub"), body, alt={l_: PREFIX[l_] + "/tools/" for l_ in FULL if l_ not in APPS_LANGS}, ld=[crumbs_ld(crumbs)], active="tools", scripts="<script>%s</script>" % js)
 
 
 def build_search(lang):
@@ -1664,7 +1671,8 @@ def build_search(lang):
     if lang in APPS_LANGS:
         for t_, u_, d_ in apps_meta(lang):
             idx.append({"t": t_, "u": u_, "d": d_, "g": s["nav_tools"]})
-    idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
+    if lang not in APPS_LANGS:
+        idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
     if "vm_title" in s:
         idx.append({"t": s["vm_title"], "u": PREFIX[lang] + "/tools/video-maker/", "d": s["vm_meta_desc"], "g": s["nav_tools"]})
     write(PREFIX[lang] + "/search-index.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
@@ -1810,7 +1818,6 @@ def build_llms():
     write("llms.txt", "\n".join(L) + "\n")
 
 
-APPS_LANGS = ("en", "vi")
 
 
 def apps_meta(lang):
@@ -1914,7 +1921,8 @@ def main():
             build_resource(l, r)
         for p in DATA[l]["page"].values():
             build_page(l, p)
-        build_tools(l)
+        if l not in APPS_LANGS:   # EN/VI: /tools/ redirects to the /apps/ dashboard
+            build_tools(l)
         build_search(l)
         build_feed(l)
     build_app_pages()

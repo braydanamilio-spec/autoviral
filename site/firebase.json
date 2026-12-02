@@ -192,6 +192,28 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/tools",
+        "destination": "/apps/",
+        "type": 301
+      },
+      {
+        "source": "/tools/",
+        "destination": "/apps/",
+        "type": 301
+      },
+      {
+        "source": "/vi/tools",
+        "destination": "/vi/apps/",
+        "type": 301
+      },
+      {
+        "source": "/vi/tools/",
+        "destination": "/vi/apps/",
+        "type": 301
+      }
     ]
   }
 }
