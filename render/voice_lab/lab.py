@@ -141,13 +141,17 @@ def run_kokoro(lang, cid, p):
 def run_vieneu(lang, cid, p):
     d = cand_dir(lang, cid); t0 = time.time()
     from vieneu import Vieneu
-    tts = Vieneu(); load = time.time() - t0; t1 = time.time(); total = 0.0
+    kw = json.loads(os.environ.get("LAB_VIENEU_KW", "{}"))   # e.g. {"backbone_repo": "pnnbao-ump/VieNeu-TTS"} to pin an Apache-2.0 checkpoint
+    tts = Vieneu(**kw); load = time.time() - t0; t1 = time.time(); total = 0.0
+    hub = os.path.expanduser("~/.cache/huggingface/hub")
+    repos = sorted(x for x in os.listdir(hub) if x.startswith("models--")) if os.path.isdir(hub) else []
+    print("VieNeu kwargs", kw, "HF repos in cache:", repos, "pip:", sh(sys.executable, "-m", "pip", "show", "vieneu").stdout.split("\n")[1:3], flush=True)
     for i, t in enumerate(TEXTS[lang], 1):
         audio = tts.infer(text=t); w = os.path.join(d, f"raw{i}.wav"); tts.save(audio, w)
         to_wav(w, os.path.join(d, f"s{i}.wav")); total += dur(os.path.join(d, f"s{i}.wav"))
     wall = time.time() - t1
     write_meta(d, engine="vieneu", status="ok", load_s=round(load, 1), wall_s=round(wall, 1), audio_s=round(total, 1), rtf=round(wall / total, 3),
-               note="default Vieneu() backbone (check docs for licence of the checkpoint it downloaded)")
+               hf_repos=repos, kwargs=kw, note="HF repos downloaded are listed in hf_repos: check each licence in hf_metadata.json")
 
 
 def run_vixtts(lang, cid, p):
@@ -387,6 +391,14 @@ def cmd_karaoke():
     json.dump(report, open(OUT + "/key/karaoke/report.json", "w"), indent=1); print(json.dumps(report, indent=1))
 
 
+def cmd_vieneu():
+    """vi-only VieNeu run (+ edge NamMinh reference) to see which checkpoint is used; blind-free, named files."""
+    os.makedirs(OUT + "/vieneu", exist_ok=True)
+    run_vieneu("vi", "vieneu", {}); d = os.path.join(RAW, "vi", "vieneu")
+    build_track("vi", "vieneu", [os.path.join(d, f"s{i}.wav") for i in (1, 2, 3)], os.path.join(OUT, "vieneu", "vieneu_vi.mp3"))
+    shutil_copy = __import__("shutil").copy; shutil_copy(os.path.join(d, "meta.json"), os.path.join(OUT, "vieneu", "meta.json"))
+
+
 def cmd_andrew():
     """Same 3 sentences in 5 languages with en-US-AndrewMultilingualNeural (+ plain AndrewNeural for en), clearly named, tempo + loudnorm."""
     os.makedirs(OUT + "/andrew", exist_ok=True); rep = {}
@@ -419,6 +431,7 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()
+    if c == "vieneu": cmd_vieneu(); sys.exit()
     if c == "synth": cmd_synth(sys.argv[2])
     elif c == "merge": cmd_merge()
     elif c == "meta": cmd_meta()
