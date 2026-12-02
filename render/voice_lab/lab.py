@@ -385,8 +385,24 @@ def cmd_karaoke():
     json.dump(report, open(OUT + "/key/karaoke/report.json", "w"), indent=1); print(json.dumps(report, indent=1))
 
 
+def cmd_quick():
+    """vi-only quick test: edge-tts HoaiMy + NamMinh (+ existing cached Adam reference), blind names, same tempo/loudnorm."""
+    ids = []
+    for cid, eng, p in CANDS["vi"]:
+        if cid in ("edge_hoaimy", "edge_namminh"): run_edge("vi", cid, p); ids.append(cid)
+    d = cand_dir("vi", "adam_v3")
+    for i in (1, 2, 3): to_wav(os.path.join(HERE, "ref", f"vi_s{i}.mp3"), os.path.join(d, f"s{i}.wav"))
+    ids.append("adam_v3"); random.Random(int(os.environ.get("LAB_SEED", "7"))).shuffle(ids)
+    os.makedirs(OUT + "/blind", exist_ok=True); os.makedirs(OUT + "/key", exist_ok=True); key = {}
+    for L, cid in zip("ABC", ids):
+        fn = f"vi_{L}.mp3"; build_track("vi", cid, [os.path.join(RAW, "vi", cid, f"s{i}.wav") for i in (1, 2, 3)], os.path.join(OUT, "blind", fn)); key[fn] = cid
+    json.dump(key, open(OUT + "/key/answers.json", "w"), indent=1); json.dump(TEXTS["vi"], open(OUT + "/key/texts.json", "w"), ensure_ascii=False, indent=1)
+    print(key)
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
+    if c == "quick": cmd_quick(); sys.exit()
     if c == "synth": cmd_synth(sys.argv[2])
     elif c == "merge": cmd_merge()
     elif c == "meta": cmd_meta()

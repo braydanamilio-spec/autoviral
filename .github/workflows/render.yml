@@ -5,6 +5,8 @@ on:
     inputs:
       slug: { description: 'script slug, e.g. tokens', default: 'tokens' }
       langs: { description: 'space-separated script suffixes (lang or lang.v2, e.g. "en" or "vi.v2" -> <slug>.vi.v2.json)', default: 'vi.v2' }
+      stage: { description: 'draft = SILENT draft (0 TTS characters, estimated timing, DRAFT chip) | final = voiced render (needs approved_visual=true)', default: 'draft' }
+      approved_visual: { description: 'final only: type true to confirm the silent draft was approved', default: 'false' }
       estimate_only: { description: 'true = only print characters needed / budget left / cache hits (no TTS, no render)', default: 'false' }
       fallback_free: { description: 'if ElevenLabs budget/quota is exhausted, render with the FREE edge-tts voice (file is named *.tempvoice.mp4); default false = fail the job', default: 'false' }
       voice_id: { description: 'OPTIONAL ElevenLabs voice id to try instead of the EL_VOICE_* secrets (cached separately; Adam cache untouched)', default: '' }
@@ -37,6 +39,8 @@ jobs:
           VOICE_ID: ${{ inputs.voice_id }}
           FALLBACK_FREE: ${{ inputs.fallback_free }}
           ESTIMATE_ONLY: ${{ inputs.estimate_only }}
+          STAGE: ${{ inputs.stage }}
+          APPROVED: ${{ inputs.approved_visual }}
         run: |
           set -e
           printf '%s' "$SLUG" | grep -Eq '^[a-z0-9-]+$' || { echo "bad slug"; exit 1; }
@@ -48,11 +52,21 @@ jobs:
             echo "voice override active (cache suffix .v-${VOICE_ID:0:10})"
           fi
           mkdir -p ../out
-          FLAGS=""
-          if [ "$FALLBACK_FREE" = "true" ]; then pip install --quiet edge-tts && FLAGS="--fallback-free"; fi
-          if [ "$ESTIMATE_ONLY" = "true" ]; then FLAGS="$FLAGS --estimate-only"; fi
+          case "$STAGE" in draft|final) ;; *) echo "bad stage"; exit 1;; esac
+          if [ "$STAGE" = "draft" ] && [ "$(printf '%s\n' $LANGS | wc -l)" -gt 1 ]; then echo "draft is made for ONE language first (vi), then multiplied"; exit 1; fi
+          if [ "$STAGE" = "final" ] && [ "$APPROVED" != "true" ]; then echo "final needs approved_visual=true (approve the silent draft first)"; exit 1; fi
+          FLAGS="--stage $STAGE"
+          if [ "$FALLBACK_FREE" = "true" ]; then pip install --quiet edge-tts && FLAGS="$FLAGS --fallback-free"; fi
           # never publish a silent video: render.py exits non-zero on missing audio / ElevenLabs quota / empty budget (add --silent-ok only by hand)
-          for l in $LANGS; do python3 render.py "$SLUG.$l.json" "../out/$SLUG.$l.mp4" $FLAGS; done
+          for l in $LANGS; do
+            if [ "$STAGE" = "final" ]; then
+              python3 render.py "$SLUG.$l.json" "../out/$SLUG.$l.mp4" $FLAGS --estimate-only   # characters needed / left, printed before any TTS call
+              if [ "$ESTIMATE_ONLY" != "true" ]; then python3 render.py "$SLUG.$l.json" "../out/$SLUG.$l.mp4" $FLAGS --approved; fi
+            else
+              python3 render.py "$SLUG.$l.json" "../out/$SLUG.$l.mp4" $FLAGS
+            fi
+          done
+          if [ "$STAGE" = "draft" ]; then for f in ../out/*.draft.mp4; do n=$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$f" | wc -l); [ "$n" -eq 0 ] || { echo "draft contains audio: $f"; exit 1; }; done; fi
       - name: Audio summary (characters, budget, cache hit rate)
         if: always()
         run: |
@@ -71,4 +85,7 @@ jobs:
             out/*.srt
             out/*.vtt
             out/*.audio-stats.json
+            out/*.draft.timing.json
+            out/*.draft.sheet.png
+            out/state/*.json
           retention-days: 14

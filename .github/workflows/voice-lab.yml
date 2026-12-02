@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tempo: { description: 'atempo applied to every candidate', default: '1.22' }
+      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip)', default: 'full' }
 permissions: { contents: read }
 env:
   LAB_TEMPO: ${{ inputs.tempo }}
@@ -12,7 +13,22 @@ env:
 defaults:
   run: { working-directory: render/voice_lab }
 jobs:
+  quick-vi:
+    if: ${{ inputs.mode == 'quick-vi' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts
+      - run: python lab.py quick
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-vi, path: render/voice_lab/out/blind, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-vi-key, path: render/voice_lab/out/key, retention-days: 14 }
   light:   # edge-tts + Piper + Kokoro (CPU)
+    if: ${{ inputs.mode == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -33,6 +49,7 @@ jobs:
         with: { name: raw-light, path: render/voice_lab/raw, retention-days: 3 }
 
   vieneu:
+    if: ${{ inputs.mode == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -50,6 +67,7 @@ jobs:
         with: { name: raw-vieneu, path: render/voice_lab/raw, retention-days: 3, if-no-files-found: ignore }
 
   vixtts:
+    if: ${{ inputs.mode == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -70,7 +88,7 @@ jobs:
 
   merge:
     needs: [light, vieneu, vixtts]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.mode == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

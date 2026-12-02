@@ -26,8 +26,9 @@ FACES = {
     "round": [(_SUP + "Arial Rounded Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None), ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", None)],
     "mono":  [("/System/Library/Fonts/Menlo.ttc", 1), ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", None)],
 }
+VI_MODE = False   # Vietnamese: Menlo/DejaVu-mono lack many tone-mark glyphs -> labels use the sans face, code windows use bundled IBM Plex Mono (OFL, full Vietnamese)
 def font(size, bold=True, mono=False):
-    face = "mono" if mono else FACE
+    face = "mono" if (mono and not VI_MODE) else FACE
     k = (int(size), bold, face)
     if k not in _fc:
         for path, idx in FACES[face]:
@@ -35,7 +36,12 @@ def font(size, bold=True, mono=False):
                 _fc[k] = ImageFont.truetype(path, int(size), index=(idx if (idx is not None and bold) else 0)); break
         else: _fc[k] = ImageFont.load_default()
     return _fc[k]
-def code_font(size): return font(size, True, True)
+def code_font(size):
+    if VI_MODE:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "fonts", "IBMPlexMono-Bold.ttf"); k = (int(size), True, "vicode")
+        if k not in _fc: _fc[k] = ImageFont.truetype(p, int(size)) if os.path.exists(p) else font(size, True)
+        return _fc[k]
+    return font(size, True, True)
 
 # ---- motion presets: all easing goes through ease(); overshoot values are clamped by mix()
 def _back(x, k=1.9): return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2
@@ -841,7 +847,8 @@ def load_script(path, over=None):
 
 def apply_style(st):
     global BPM
-    global SUBCFG
+    global SUBCFG, VI_MODE
+    VI_MODE = (st.get("lang") == "vi")
     set_format(st.get("format", "9:16")); set_theme(st["theme"]); set_motion(st["motion"]); BPM = TH.MUSIC.get(st.get("music"), 0)
     SUBCFG = sub_cfg(st.get("lang"), st.get("format", "9:16")); SUBCFG.update(st.get("subtitles") or {})
     if opt("--karaoke"): SUBCFG["karaoke"] = opt("--karaoke") == "on"
