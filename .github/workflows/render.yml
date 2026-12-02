@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       slug: { description: 'script slug, e.g. tokens', default: 'tokens' }
-      langs: { description: 'space-separated langs', default: 'pt-BR en de fr vi' }
+      langs: { description: 'space-separated script suffixes (lang or lang.v2, e.g. "en" or "vi.v2" -> <slug>.vi.v2.json)', default: 'pt-BR en de fr vi' }
+      voice_id: { description: 'OPTIONAL ElevenLabs voice id to try instead of the EL_VOICE_* secrets (cached separately; Adam cache untouched)', default: '' }
 permissions: { contents: read }
 concurrency: { group: render, cancel-in-progress: false }
 jobs:
@@ -14,6 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil
+      - uses: actions/cache@v4   # RESTORE before rendering (QA P0): keep generated voice mp3s -> no repeated ElevenLabs characters
+        with:
+          path: out/audio
+          key: audio-${{ inputs.slug }}-${{ github.run_id }}
+          restore-keys: audio-${{ inputs.slug }}-
       - name: "Render (languages one by one - ElevenLabs free plan allows 2 concurrent requests)"
         working-directory: render
         env:
@@ -24,14 +30,21 @@ jobs:
           EL_VOICE_FR: ${{ secrets.EL_VOICE_FR }}
           EL_VOICE_VI: ${{ secrets.EL_VOICE_VI }}
           EL_VOICE_ES_MX: ${{ secrets.EL_VOICE_ES_MX }}
+          SLUG: ${{ inputs.slug }}
+          LANGS: ${{ inputs.langs }}
+          VOICE_ID: ${{ inputs.voice_id }}
         run: |
+          set -e
+          printf '%s' "$SLUG" | grep -Eq '^[a-z0-9-]+$' || { echo "bad slug"; exit 1; }
+          printf '%s' "$LANGS" | grep -Eq '^[A-Za-z0-9.-]+( [A-Za-z0-9.-]+)*$' || { echo "bad langs"; exit 1; }
+          if [ -n "$VOICE_ID" ]; then
+            printf '%s' "$VOICE_ID" | grep -Eq '^[A-Za-z0-9]{12,40}$' || { echo "bad voice_id"; exit 1; }
+            for v in EL_VOICE_PT_BR EL_VOICE_EN EL_VOICE_DE EL_VOICE_FR EL_VOICE_VI EL_VOICE_ES_MX; do export "$v=$VOICE_ID"; done
+            export VOICE_TAG="$VOICE_ID"   # render.py caches audio under out/audio/<script>.v-<first 10 chars>/ so the default voice cache is not overwritten
+            echo "voice override active (cache suffix .v-${VOICE_ID:0:10})"
+          fi
           mkdir -p ../out
-          for l in ${{ inputs.langs }}; do python3 render.py ${{ inputs.slug }}.$l.json ../out/${{ inputs.slug }}.$l.mp4; done
-      - uses: actions/cache@v4   # keep generated voice mp3s -> no repeated ElevenLabs characters
-        with:
-          path: out/audio
-          key: audio-${{ inputs.slug }}-${{ github.run_id }}
-          restore-keys: audio-${{ inputs.slug }}-
+          for l in $LANGS; do python3 render.py "$SLUG.$l.json" "../out/$SLUG.$l.mp4"; done
       - uses: actions/upload-artifact@v4
         with:
           name: videos-${{ inputs.slug }}

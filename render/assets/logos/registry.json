@@ -1,0 +1,552 @@
+{
+ "meta": {
+  "_note": "Logos identify the products discussed; they imply no endorsement/partnership. Trademarks belong to their owners. Add products here (aliases per language) and drop the SVG next to this file. `needs`: an alias only counts when one of these context words also appears in the same text (avoids 'Meta de economia', 'React to the error'). Ambiguous everyday words use case:true. Per-scene override: \"brand\": [] hides all logos for that scene (then --direct still errors if the voice-over names a registry product, so reword or whitelist with brand_ok).",
+  "simple_icons_versions": [
+   "16.30.0",
+   "15.0.0 (openai only: removed from later releases)"
+  ]
+ },
+ "brands": {
+  "claude": {
+   "name": "Claude",
+   "aliases": [
+    "claude",
+    "claude.ai"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "claude.svg",
+   "hex": "D97757",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "claude-code": {
+   "name": "Claude Code",
+   "aliases": [
+    "claude code",
+    "claude-code"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "claude.svg",
+   "hex": "D97757",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "anthropic": {
+   "name": "Anthropic",
+   "aliases": [
+    "anthropic"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "anthropic.svg",
+   "hex": "191919",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "chatgpt": {
+   "name": "ChatGPT",
+   "aliases": [
+    "chatgpt",
+    "chat gpt",
+    "gpt-4",
+    "gpt-5",
+    "gpt4",
+    "gpt5"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "openai.svg",
+   "hex": "412991",
+   "source": "Simple Icons v15.0.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "15.0.0"
+  },
+  "openai": {
+   "name": "OpenAI",
+   "aliases": [
+    "openai"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "openai.svg",
+   "hex": "412991",
+   "source": "Simple Icons v15.0.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "15.0.0"
+  },
+  "gemini": {
+   "name": "Gemini",
+   "aliases": [
+    "gemini",
+    "google gemini"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "googlegemini.svg",
+   "hex": "8E75B2",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "google": {
+   "name": "Google",
+   "aliases": [
+    "google"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "google.svg",
+   "hex": "4285F4",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "cursor": {
+   "name": "Cursor",
+   "aliases": [
+    "Cursor"
+   ],
+   "case": true,
+   "kind": "logo",
+   "file": "cursor.svg",
+   "hex": "000000",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0",
+   "needs": [
+    "ide",
+    "editor",
+    "editor de código",
+    "code editor",
+    "ai",
+    "ia",
+    "agent",
+    "vs code",
+    "vscode",
+    "copilot",
+    "claude",
+    "código",
+    "code",
+    "coding"
+   ]
+  },
+  "github": {
+   "name": "GitHub",
+   "aliases": [
+    "github"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "github.svg",
+   "hex": "181717",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "copilot": {
+   "name": "GitHub Copilot",
+   "aliases": [
+    "github copilot",
+    "copilot"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "githubcopilot.svg",
+   "hex": "000000",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "vscode": {
+   "name": "VS Code",
+   "aliases": [
+    "vs code",
+    "vscode",
+    "visual studio code"
+   ],
+   "case": false,
+   "kind": "badge",
+   "file": null,
+   "hex": null,
+   "source": "no icon available: neutral text badge (exact product name), no logo drawn"
+  },
+  "huggingface": {
+   "name": "Hugging Face",
+   "aliases": [
+    "hugging face",
+    "huggingface"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "huggingface.svg",
+   "hex": "FFD21E",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "python": {
+   "name": "Python",
+   "aliases": [
+    "python"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "python.svg",
+   "hex": "3776AB",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "docker": {
+   "name": "Docker",
+   "aliases": [
+    "docker"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "docker.svg",
+   "hex": "2496ED",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "notion": {
+   "name": "Notion",
+   "aliases": [
+    "Notion"
+   ],
+   "case": true,
+   "kind": "logo",
+   "file": "notion.svg",
+   "hex": "000000",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "perplexity": {
+   "name": "Perplexity",
+   "aliases": [
+    "perplexity"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "perplexity.svg",
+   "hex": "1FB8CD",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "ollama": {
+   "name": "Ollama",
+   "aliases": [
+    "ollama"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "ollama.svg",
+   "hex": "000000",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "llama": {
+   "name": "LLaMA",
+   "aliases": [
+    "Llama",
+    "LLaMA",
+    "Llama 3"
+   ],
+   "case": true,
+   "kind": "logo",
+   "file": "meta.svg",
+   "hex": "0467DF",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "meta": {
+   "name": "Meta",
+   "aliases": [
+    "Meta AI",
+    "Meta Platforms"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "meta.svg",
+   "hex": "0467DF",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "mistral": {
+   "name": "Mistral",
+   "aliases": [
+    "Mistral",
+    "Mistral AI"
+   ],
+   "case": true,
+   "kind": "logo",
+   "file": "mistralai.svg",
+   "hex": "FA520F",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "deepseek": {
+   "name": "DeepSeek",
+   "aliases": [
+    "deepseek"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "deepseek.svg",
+   "hex": "5786FE",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "langchain": {
+   "name": "LangChain",
+   "aliases": [
+    "langchain"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "langchain.svg",
+   "hex": "7FC8FF",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "pytorch": {
+   "name": "PyTorch",
+   "aliases": [
+    "pytorch"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "pytorch.svg",
+   "hex": "EE4C2C",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "tensorflow": {
+   "name": "TensorFlow",
+   "aliases": [
+    "tensorflow"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "tensorflow.svg",
+   "hex": "FF6F00",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "nvidia": {
+   "name": "NVIDIA",
+   "aliases": [
+    "nvidia",
+    "cuda"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "nvidia.svg",
+   "hex": "76B900",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "nodejs": {
+   "name": "Node.js",
+   "aliases": [
+    "node.js",
+    "nodejs"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "nodedotjs.svg",
+   "hex": "5FA04E",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "typescript": {
+   "name": "TypeScript",
+   "aliases": [
+    "typescript"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "typescript.svg",
+   "hex": "3178C6",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "javascript": {
+   "name": "JavaScript",
+   "aliases": [
+    "javascript"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "javascript.svg",
+   "hex": "F7DF1E",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "react": {
+   "name": "React",
+   "aliases": [
+    "React"
+   ],
+   "case": true,
+   "kind": "logo",
+   "file": "react.svg",
+   "hex": "61DAFB",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0",
+   "needs": [
+    "component",
+    "components",
+    "hooks",
+    "jsx",
+    "javascript",
+    "typescript",
+    "frontend",
+    "front-end",
+    "next.js",
+    "web app",
+    "ui",
+    "componente",
+    "componentes"
+   ]
+  },
+  "linux": {
+   "name": "Linux",
+   "aliases": [
+    "linux"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "linux.svg",
+   "hex": "FCC624",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "vercel": {
+   "name": "Vercel",
+   "aliases": [
+    "vercel"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "vercel.svg",
+   "hex": "000000",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "supabase": {
+   "name": "Supabase",
+   "aliases": [
+    "supabase"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "supabase.svg",
+   "hex": "3FCF8E",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "postgres": {
+   "name": "PostgreSQL",
+   "aliases": [
+    "postgresql",
+    "postgres"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "postgresql.svg",
+   "hex": "4169E1",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "zapier": {
+   "name": "Zapier",
+   "aliases": [
+    "zapier"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "zapier.svg",
+   "hex": "FF4F00",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "n8n": {
+   "name": "n8n",
+   "aliases": [
+    "n8n"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "n8n.svg",
+   "hex": "EA4B71",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "windsurf": {
+   "name": "Windsurf",
+   "aliases": [
+    "windsurf"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "windsurf.svg",
+   "hex": "0B100F",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "openrouter": {
+   "name": "OpenRouter",
+   "aliases": [
+    "openrouter"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "openrouter.svg",
+   "hex": "94A3B8",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "lmstudio": {
+   "name": "LM Studio",
+   "aliases": [
+    "lm studio",
+    "lmstudio"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "lmstudio.svg",
+   "hex": "000000",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "cloudflare": {
+   "name": "Cloudflare",
+   "aliases": [
+    "cloudflare"
+   ],
+   "case": false,
+   "kind": "logo",
+   "file": "cloudflare.svg",
+   "hex": "F38020",
+   "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
+   "version": "16.30.0"
+  },
+  "groq": {
+   "name": "Groq",
+   "aliases": [
+    "groq"
+   ],
+   "case": false,
+   "kind": "badge",
+   "file": null,
+   "hex": null,
+   "source": "no icon available: neutral text badge (exact product name), no logo drawn"
+  },
+  "xai": {
+   "name": "xAI Grok",
+   "aliases": [
+    "grok",
+    "xai"
+   ],
+   "case": false,
+   "kind": "badge",
+   "file": null,
+   "hex": null,
+   "source": "no icon available: neutral text badge (exact product name), no logo drawn"
+  }
+ }
+}

@@ -112,7 +112,7 @@ def words(s: str):
     return re.findall(r"[^\W_]+", fold(s))
 
 
-def http_get(url, headers=None, timeout=20, retries=3, etag=None, last_mod=None, max_bytes=3_000_000):
+def http_get(url, headers=None, timeout=20, retries=3, etag=None, last_mod=None, max_bytes=3_000_000, total=60):
     """GET with retries/backoff + conditional headers. Returns (status, headers_dict, body_bytes).
     status 304 => body b''. Raises RuntimeError after final failure. Retries on 429/5xx/network, honours Retry-After (<=60s)."""
     h = {"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/xml, application/json, text/html;q=0.8, */*;q=0.5",
@@ -123,7 +123,10 @@ def http_get(url, headers=None, timeout=20, retries=3, etag=None, last_mod=None,
     if last_mod:
         h["If-Modified-Since"] = last_mod
     err = None
+    t0 = time.time()
     for attempt in range(retries):
+        if attempt and time.time() - t0 > total:
+            break
         try:
             req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:

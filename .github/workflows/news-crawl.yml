@@ -29,7 +29,8 @@ jobs:
           git config user.name "autoviral-news-bot"; git config user.email "news-bot@users.noreply.github.com"
           git add pipeline/data
           if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "news: crawl $(date -u +%FT%H:%MZ)" && git pull --rebase -q && git push; fi
+            git commit -m "news: crawl $(date -u +%FT%H:%MZ)"
+            for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*5)); done; fi
       - name: Breaking story? kick off drafting now
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

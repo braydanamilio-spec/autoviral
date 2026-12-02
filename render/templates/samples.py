@@ -71,3 +71,27 @@ SAMPLES.update({
  "vis_agent": [_v("agent_loop", nodes=["THINK", "USE TOOL", "OBSERVE", "ANSWER"], center="AGENT"), _v("agent_loop", nodes=[LONG[:20], "B", "C"], center="X")],
  "vis_donut": [_v("donut", pct=68, label="of the desk is used", color="green"), _v("counter", value="200,000", label="tokens of space")],
 })
+
+# ---- brand logos / honest mockups
+def _b(kind, say, cap="KEY PHRASE HERE", **p):
+    d = _sc("vis", visual=dict(kind=kind, **p), caption=cap); d["say"] = say; d["sub"] = say; return d
+SAMPLES.update({
+ "vis_brands": [_b("brands", "It happens in ChatGPT, Claude, Gemini.", items=["chatgpt", "claude", "gemini"]), _b("brands", "Cursor, VS Code, Hugging Face, NVIDIA.", items=["cursor", "vscode", "huggingface", "nvidia"]),
+                _b("brands", LONG, items=["groq", "xai", "openrouter", "lmstudio", "cloudflare"])],
+ "vis_chatui": [_b("chatui", "Ask ChatGPT.", brand="chatgpt", msgs=[dict(who="user", text="Summarize our chat in 5 bullets."), dict(who="ai", text="Goals, decisions, files, open tasks, next step.")]),
+                _b("chatui", "Ask.", msgs=[dict(who="user", text=LONG), dict(who="ai", text=LONG), dict(who="user", text=LONG)])],
+ "vis_cliagent": [_b("cli_agent", "Open Claude Code in your terminal.", brand="claude-code", prompt="fix the login bug", steps=["Read(login.py)", "Edit(login.py)", "Run tests: 12 passed"]),
+                  _b("cli_agent", "x", prompt=LONG, steps=[LONG, "b", "c", "d"])],
+ "vis_strip": [_b("laptop", "Docker, Python, GitHub and Claude Code.", lines=["$ docker compose up", "ok"], status="ok"), _b("editor", "Python in Cursor and VS Code, with GitHub Copilot.", lines=["print('hi')"])],
+})
+
+# ---- real screenshots (assets/shots)
+def _s(sid, cap="KEY PHRASE HERE", **p):
+    d = _sc("vis", shot=dict(id=sid, **p)); d["caption"] = cap; return d
+SAMPLES.update({
+ "vis_shot": [_s("ep1-context-window-docs"), _s("ep2-caching-pricing-docs", zoom=1.6), _s("gh-claude-code-repo"), _s("ep3-claudemd-real-excerpt", frame="none"), _s("setup-github-api-repo"),
+              _s("ep4-agents-effective-agents", cap=LONG, zoom=2.2), _s("does-not-exist")],
+})
+
+SAMPLES.update({"vis_sources": [_sc("vis", visual=dict(kind="sources", items=[dict(shot="ep1-context-window-docs"), dict(label="Our own measurement", publisher="AutoViral", host="repo/benchmarks", date="2026-12-02")]), caption="SOURCES"),
+                                _sc("vis", visual=dict(kind="sources", items=[dict(label=LONG, publisher=LONG, host=LONG, date="2026-12-02")] * 3), caption=LONG)]})

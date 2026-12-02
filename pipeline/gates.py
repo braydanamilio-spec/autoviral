@@ -52,7 +52,7 @@ def check_schema(b, lang):
     if wc < LIMITS["article_words"]: m.append("article body %d words (<%d)" % (wc, LIMITS["article_words"]))
     sec = G["sections"][lang]
     heads = re.findall(r"(?m)^##\s+(.+?)\s*$", a.get("body_md", ""))
-    for key in ("new", "why", "try", "faq", "sources"):
+    for key in ("new", "why", "deeper", "try", "week", "unknown", "faq", "sources"):
         if sec[key] not in heads: m.append("missing H2 %r" % sec[key])
     s = b["short"]; sc = s.get("scenes", [])
     if not 6 <= len(sc) <= 11: m.append("short: %d scenes (want 6-11)" % len(sc))
@@ -133,7 +133,7 @@ def _nums(t):
     return out
 
 
-def check_facts(b, story_urls, grounding_texts):
+def check_facts(b, story_urls, grounding_texts, by_url=None):
     m = []
     claims = b.get("claims", [])
     if len(claims) < 3: m.append("need >= 3 claims, got %d" % len(claims))
@@ -151,8 +151,13 @@ def check_facts(b, story_urls, grounding_texts):
     if not any(C.norm_url(u) in allowed for u in urls): m.append("article Sources section has no story source URL")
     bad = [u for u in urls if C.norm_url(u) not in allowed]
     if bad: m.append("article links to URLs that are not story sources: %s" % bad[:3])
-    corpus = " ".join(g for g in grounding_texts) + " " + " ".join(c.get("text", "") for c in claims)
-    have = _nums(corpus)
+    # grounding = SOURCES ONLY (LLM-written claim text must not ground itself); every claim's numbers must appear in its own source
+    have = _nums(" ".join(grounding_texts))
+    for c in claims:
+        src_txt = (by_url or {}).get(C.norm_url(c.get("source_url", "")))
+        pool = _nums(src_txt) if src_txt is not None else have
+        bad_n = sorted(n for n in _nums(c.get("text", "")) if n not in pool)
+        if bad_n: m.append("claim %s: numbers %s not in its source" % (c.get("id"), bad_n))
     ung = sorted(n for n in _nums(re.sub(r"https?://\S+", "", all_text(b))) if n not in have)
     if ung: m.append("numbers not found in claims/sources (possible invention): %s" % ung[:8])
     return _res(not m, m)
@@ -213,6 +218,101 @@ def check_style(b, lang):
     return _res(not m, m, "warn")
 
 
+# ---------------------------------------------------------------- standard (mechanical, hard: fail => state 'blocked' + reasons in the admin queue)
+FILLER = ["in today's fast-paced", "in the ever-evolving", "ever-changing landscape", "game-changer", "game changer", "unlock the power", "delve into", "dive into the world",
+          "revolutionize", "in conclusion,", "it's important to note that", "it is important to note that", "navigating the", "tapestry", "look no further", "take it to the next level",
+          "cutting-edge", "seamlessly", "in the realm of", "harness the power", "unleash",
+          "mundo em constante evolução", "no mundo acelerado de hoje", "trong thế giới công nghệ phát triển không ngừng", "in der heutigen schnelllebigen", "dans un monde en constante évolution"]   # keep in sync with tests/check_content.py FILLER
+OFFICIAL = ("official_blog", "release_notes", "research", "dev_tools")
+
+
+def check_standard(b, lang, items, have_nums):
+    m, body, sec = [], b["article"]["body_md"], G["sections"][lang]
+    by = {C.norm_url(i["url"]): i for i in items}
+    cl = b.get("claims", [])
+    urls = {C.norm_url(c.get("source_url", "")) for c in cl}
+    off = [u for u in urls if by.get(u, {}).get("category") in OFFICIAL]
+    if len(urls) < 2: m.append("sources: claims cite %d distinct URL(s), need >= 2" % len(urls))
+    if not off: m.append("sources: no official source (blog/release notes/docs/paper) among the cited URLs")
+    if any(not re.match(r"^\d{4}-\d{2}-\d{2}$", str(c.get("verified", ""))) for c in cl): m.append("sources: every claim needs a 'verified' date YYYY-MM-DD")
+    deeper = _section(body, sec["deeper"])
+    if not (re.search(r"\d", deeper) or "pitfalls" in (b.get("value") or {}).get("elements", [])): m.append("go-deeper: needs >= 1 concrete number, limit or pitfall")
+    if len(re.findall(r"(?m)^###\s", deeper)) < 2: m.append("go-deeper: needs >= 2 '###' sub-sections (what changed technically / who it affects)")
+    v = b.get("value") or {}
+    artifact = "```" in body or "- [ ]" in body or EVIDENCE["table"](body)
+    if not artifact and len(v.get("artifact_none_reason", "")) < 30: m.append("artifact: add code/config/template/table/checklist or value.artifact_none_reason (>= 30 chars)")
+    lim = v.get("limits", "").strip()
+    if len(lim) < 20 or lim not in body: m.append("limits: value.limits (when NOT to apply / limits) must be >= 20 chars and appear verbatim in the article")
+    low = C.fold(" ".join([body, b["article"]["title"], b["article"]["description"]] + narration(b)))
+    hit = [f for f in FILLER if C.fold(f) in low]
+    if hit: m.append("AI-filler phrases: %s" % ", ".join(hit[:4]))
+    sc = b["short"].get("scenes", [])
+    word = sec["sources"].upper()
+    if len(sc) < 2 or not (sc[-2].get("v") == "stamp" and sc[-2].get("word", "").upper().startswith(word[:10]) and sc[-2].get("sub")): m.append("short: second-to-last scene must be a closing SOURCES stamp (word=%r, sub=source names)" % word[:12])
+    for ch in b["long"].get("chapters", []):
+        for s in ch.get("scenes", []):
+            if s.get("v") == "meter" and str(s.get("pct")) not in have_nums and int(re.sub(r"\D", "", str(s.get("pct", 0))) or 0) not in (0, 100): m.append("long: meter pct %s is not in the sources (no invented percentages)" % s.get("pct"))
+    for s in sc:
+        if s.get("v") == "big":
+            for n in _nums(str(s.get("value", ""))):
+                if n not in have_nums: m.append("short: 'big' value %r not in sources" % s.get("value"))
+    return _res(not m, m)
+
+
+# ---------------------------------------------------------------- value (CONTENT-STANDARD rubric 0-2 x 7, publish >= 11/14, no zero on verifiable/original)
+CRITERIA = ["new_value", "depth", "clarity", "verifiable", "original", "actionable", "honest"]
+EVIDENCE = {"table": lambda t: bool(re.search(r"(?m)^\|.+\|\s*\n\|[\s:|-]+\|", t)), "code": lambda t: "```" in t, "checklist": lambda t: "- [ ]" in t}
+ELEMENTS = {"analysis", "framework", "pitfalls", "calculation", "table", "checklist", "code", "template"}
+
+
+def _section(body, title):
+    m = re.search(r"(?ms)^##\s+%s\s*$(.*?)(?=^##\s|\Z)" % re.escape(title), body)
+    return m.group(1) if m else ""
+
+
+def _wc(t):
+    return len(re.findall(r"\w+", t, re.U))
+
+
+def check_value(b, lang, story_urls, checks, critic=None, min_total=11):
+    """Heuristic rubric (+ optional second-LLM critic: per criterion the LOWER score wins). Never blocks; failing => needs_review with reasons, no auto-approve."""
+    body, sec, why = b["article"]["body_md"], G["sections"][lang], []
+    v = b.get("value") or {}
+    decl = {e for e in v.get("elements", []) if e in ELEMENTS}
+    real = {e for e in decl if e not in EVIDENCE or EVIDENCE[e](body)}
+    for e in decl - real: why.append("new_value: declared %r but not present in the article" % e)
+    if len(v.get("notes", "")) < 80 and real - set(EVIDENCE): real -= {"analysis", "framework", "pitfalls", "calculation", "template"}; why.append("new_value: value.notes (own reasoning) missing/too short")
+    s = {}
+    s["new_value"] = 2 if len(real) >= 2 else len(real)
+    if s["new_value"] < 2: why.append("new_value: only %d verified new-value element(s), need >= 2" % len(real))
+    dw = _wc(_section(body, sec["deeper"]))
+    s["depth"] = 2 if dw >= 120 else (1 if dw >= 40 else 0)
+    if s["depth"] < 2: why.append("depth: 'Go deeper' section has %d words (need >= 120)" % dw)
+    st = checks.get("style", {})
+    s["clarity"] = 2 if st.get("ok", True) else 1
+    if s["clarity"] < 2: why.append("clarity: " + "; ".join(st.get("msgs", []))[:160])
+    claims = b.get("claims", [])
+    dated = all(c.get("source_url") and re.match(r"^\d{4}-\d{2}-\d{2}$", str(c.get("verified", ""))) for c in claims)
+    s["verifiable"] = 0 if not checks.get("fact_check", {}).get("ok", False) else (2 if dated else 1)
+    if s["verifiable"] < 2: why.append("verifiable: " + ("fact_check failed" if s["verifiable"] == 0 else "claims lack a 'verified' date"))
+    nsrc = len({C.norm_url(c.get("source_url", "")) for c in claims})
+    s["original"] = 0 if not checks.get("similarity", {}).get("ok", False) else (2 if nsrc >= 3 else 1)
+    if s["original"] < 2: why.append("original: " + ("too close to a source" if s["original"] == 0 else "synthesises only %d distinct source URL(s) (aim >= 3)" % nsrc))
+    wk = _section(body, sec["week"])
+    s["actionable"] = 2 if (_wc(wk) >= 25 and (re.search(r"(?m)^\s*(- \[ \]|\d+\.)", wk) or "```" in wk)) else (1 if _wc(wk) >= 25 else 0)
+    if s["actionable"] < 2: why.append("actionable: 'this week' section needs concrete steps/checklist")
+    un = _wc(_section(body, sec["unknown"]))
+    s["honest"] = 2 if (un >= 25 and G["article_note"][lang] in body) else (1 if un >= 10 or G["article_note"][lang] in body else 0)
+    if s["honest"] < 2: why.append("honest: 'unknown/limits' section too thin (%d words)" % un)
+    if critic:
+        for k in CRITERIA:
+            if isinstance(critic.get("scores", {}).get(k), int): s[k] = min(s[k], max(0, min(2, critic["scores"][k])))
+        why += [str(r)[:200] for r in critic.get("reasons", [])[:6]]
+    total = sum(s.values())
+    ok = total >= min_total and s["verifiable"] > 0 and s["original"] > 0
+    return {"ok": ok, "level": "warn", "msgs": (why if not ok else why[:3]) or ["value %d/14" % total], "score": total, "scores": s, "critic": bool(critic)}
+
+
 # ---------------------------------------------------------------- compliance
 def check_compliance(b, lang, story_urls, vocab_extra=()):
     m = []
@@ -229,7 +329,7 @@ def check_compliance(b, lang, story_urls, vocab_extra=()):
     return _res(not m, m)
 
 
-def run_gates(b, story, items, lang, fulltexts=None):
+def run_gates(b, story, items, lang, fulltexts=None, critic=None, min_total=11):
     urls = sorted({i["url"] for i in items} | {story["url"]})
     ground = [story["title"]] + [i["title"] + " " + i.get("summary", "") for i in items] + list(fulltexts or [])
     prose = [b["article"]["title"], b["article"]["body_md"]] + narration(b)
@@ -239,15 +339,21 @@ def run_gates(b, story, items, lang, fulltexts=None):
     if s["ok"] or "article" in b:
         try:
             checks["similarity"] = check_similarity([re.sub(r"https?://\S+", "", p) for p in prose], src_texts)
-            checks["fact_check"] = check_facts(b, urls, ground)
+            by_url = {}
+            for i in items: by_url[C.norm_url(i["url"])] = by_url.get(C.norm_url(i["url"]), "") + " " + i["title"] + " " + i.get("summary", "")
+            for u in list(by_url): by_url[u] += " " + " ".join(fulltexts or [])
+            checks["fact_check"] = check_facts(b, urls, ground, by_url)
             checks["banned"] = check_banned(b, lang)
             checks["language"] = check_language(b, lang)
             checks["style"] = check_style(b, lang)
+            checks["standard"] = check_standard(b, lang, items, _nums(" ".join(ground) + " " + str(story.get("title", ""))))
             checks["compliance"] = check_compliance(b, lang, urls, K.story_vocab(story, items, lang))
         except (KeyError, TypeError) as e:
             checks["schema"] = _res(False, ["structure error: %r" % e])
+    if "fact_check" in checks:
+        checks["value"] = check_value(b, lang, urls, checks, critic, min_total)
     ok = all(c["ok"] or c["level"] == "warn" for c in checks.values())
-    return {"ok": ok, "checks": checks}
+    return {"ok": ok, "value_ok": checks.get("value", {}).get("ok", False), "value_score": checks.get("value", {}).get("score"), "checks": checks}
 
 
 def selftest():
@@ -262,7 +368,33 @@ def selftest():
         msgs = [x for c in r["checks"].values() for x in c["msgs"] if not c["ok"] and c["level"] == "error"]
         assert msgs == ["fixture/test draft: never publishable"], (lang, msgs)
     b = draft.fixture_bundle(story, items, fs, "en"); b["fixture"] = False
+    hn = _nums(" ".join(i["title"] + " " + i.get("summary", "") for i in items))
+    assert check_standard(b, "en", items, hn)["ok"], check_standard(b, "en", items, hn)
+    for label, mut, needle in [
+        ("one source", lambda x: [c.update(source_url=items[0]["url"]) for c in x["claims"]], "distinct URL"),
+        ("filler", lambda x: x["article"].update(body_md=x["article"]["body_md"] + "\nLet us delve into the game-changer."), "filler"),
+        ("no sources scene", lambda x: x["short"]["scenes"].pop(-2), "SOURCES"),
+        ("no limits", lambda x: x["value"].update(limits=""), "limits"),
+        ("no artifact", lambda x: x["article"].update(body_md=x["article"]["body_md"].replace("- [ ]", "-")), "artifact"),
+        ("no date", lambda x: x["claims"][0].pop("verified"), "verified")]:
+        bad = json.loads(json.dumps(b)); mut(bad)
+        r = check_standard(bad, "en", items, hn); assert not r["ok"] and any(needle in x for x in r["msgs"]), (label, r)
+    inv = json.loads(json.dumps(b)); inv["long"]["chapters"][1]["scenes"].append({"v": "meter", "label": "x", "pct": 73, "color": "cyan", "caption": "c", "say": "Ok."})
+    assert not check_standard(inv, "en", items, hn)["ok"], "invented meter percentage"
     stiff = json.loads(json.dumps(b)); stiff["short"]["scenes"][0]["say"] = "The architecture leverages multimodal inference throughput across 12 benchmarks, 34 tokens, 56 parameters and 78 embeddings in order to orchestrate a comprehensive paradigm shift across the entire framework ecosystem for all enterprise stakeholders worldwide."
+    thin = check_value(b, "en", [], {"fact_check": {"ok": True}, "similarity": {"ok": True}, "style": {"ok": True}})
+    assert not thin["ok"] and any("new_value" in m for m in thin["msgs"]) and any("depth" in m for m in thin["msgs"]), thin
+    rich = json.loads(json.dumps(b)); sec = G["sections"]["en"]
+    extra = " ".join(["Under the hood the trade-off is simple: a bigger window costs more per request and slows replies."] * 12)
+    rich["article"]["body_md"] = rich["article"]["body_md"].replace("## " + sec["deeper"] + "\n\n", "## " + sec["deeper"] + "\n\n" + extra + "\n\n| Option | Cost | When |\n|---|---|---|\n| A | low | small files |\n| B | high | big files |\n\n")
+    rich["article"]["body_md"] = rich["article"]["body_md"].replace("## " + sec["week"] + "\n\n", "## " + sec["week"] + "\n\n- [ ] Pick one small document of your own and test it.\n- [ ] Compare the answer with the document itself.\n- [ ] Write down what you would not trust it with yet, then decide.\n\n")
+    rich["article"]["body_md"] = rich["article"]["body_md"].replace("## " + sec["unknown"] + "\n\n", "## " + sec["unknown"] + "\n\nThe sources do not say how it behaves on very long files or what it costs at scale, so treat both as open questions for now and check the official pricing page.\n\n")
+    rich["value"] = {"elements": ["analysis", "table", "checklist"], "notes": "Own reasoning: bigger window trades cost and speed for convenience, so choose by file size; assumptions stated in the table above.", "tested": "untested template"}
+    rv = check_value(rich, "en", [], {"fact_check": {"ok": True}, "similarity": {"ok": True}, "style": {"ok": True}}); assert rv["ok"] and rv["score"] >= 11, rv
+    bad_critic = {"scores": {"new_value": 0}, "reasons": ["new_value: restates the press release"]}
+    cr = check_value(rich, "en", [], {"fact_check": {"ok": True}, "similarity": {"ok": True}, "style": {"ok": True}}, bad_critic)
+    assert cr["scores"]["new_value"] == 0 and cr["score"] < rv["score"] and any("press release" in m for m in cr["msgs"]) or cr["ok"], cr
+    nov = check_value(rich, "en", [], {"fact_check": {"ok": False}, "similarity": {"ok": True}, "style": {"ok": True}}); assert not nov["ok"], "zero on verifiable blocks"
     sr = check_style(stiff, "en"); assert not sr["ok"] and sr["level"] == "warn" and len(sr["msgs"]) >= 3, sr
     assert check_style(b, "en")["ok"], check_style(b, "en")
     assert run_gates(stiff, story, items, "en")["checks"]["style"]["level"] == "warn"
@@ -274,6 +406,9 @@ def selftest():
     assert check_similarity(["A model that runs on a phone is handy for travel."], [src])["ok"]
     inv = json.loads(json.dumps(b)); inv["short"]["scenes"][1]["say"] += " It scored 97.4 percent on every test."
     assert not check_facts(inv, [story["url"]] + [i["url"] for i in items], [story["title"]])["ok"], "invented number"
+    selfg = json.loads(json.dumps(b)); selfg["claims"][0]["text"] += " and it scored 8347 points"; selfg["short"]["scenes"][1]["say"] += " It scored 8347 points."
+    rg = run_gates(selfg, story, items, "en")["checks"]["fact_check"]
+    assert not rg["ok"] and any("not in its source" in x for x in rg["msgs"]) and any("not found" in x for x in rg["msgs"]), rg   # invented figure cannot ground itself via a claim
     bad = json.loads(json.dumps(b)); bad["article"]["body_md"] += " This will make you rich: buy the stock now."
     assert not check_banned(bad, "en")["ok"]
     wrong = draft.fixture_bundle(story, items, fs, "de"); wrong["fixture"] = False

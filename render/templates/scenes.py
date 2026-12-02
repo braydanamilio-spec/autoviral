@@ -501,7 +501,12 @@ def install(R):
             c, r = divmod(i, per); col = C[COLS[i % 4]]; a = ease((t - i * .2) * 3); xx = x0 + c * (colw + 30); yy = ty + r * (rh + gap); nm = f"ir:r{i}"
             panel(d, xx, yy, xx + colw, yy + rh, col, a, name=nm, r=20); ic = rh - 28
             d.rounded_rectangle((xx + 14, yy + 14, xx + 14 + ic, yy + 14 + ic), 16, fill=mix(col, .18 * a), outline=mix(col, a), width=2); reg(f"ir:i{i}", (xx + 14, yy + 14, xx + 14 + ic, yy + 14 + ic), nm)
-            icon(d, it["icon"], xx + 14 + ic / 2, yy + 14 + ic / 2, ic * .62, col, a)
+            if it.get("brand"):
+                from . import logos as LG
+                t_ = LG.tile(it["brand"], int(ic)); 
+                if a < .999: t_ = t_.copy(); t_.putalpha(t_.getchannel("A").point(lambda v: int(v * max(0, a))))
+                d._image.paste(t_, (int(xx + 14), int(yy + 14 + R.YOFF)), t_)
+            else: icon(d, it["icon"], xx + 14 + ic / 2, yy + 14 + ic / 2, ic * .62, col, a)
             f, ls, lh = lines_fit(d, it["label"], 36, colw - ic - 70, rh - 20); block(d, f"ir:t{i}.", ls, f, lh, yy + (rh - len(ls) * lh) / 2 + 2, C["white"], a, x=xx + ic + 40, parent=nm)
 
     R.icon, R.lines_fit, R.block, R.panel, R.centre_txt, R.clip, R.text_r = icon, lines_fit, block, panel, centre_txt, clip, text_r

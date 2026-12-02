@@ -63,6 +63,18 @@
    }
   },
   {
+   "say": "Ça arrive dans ChatGPT, Claude, Gemini. Partout.",
+   "sub": "Ça arrive dans *ChatGPT*, *Claude*, *Gemini*. Partout.",
+   "caption": "PAREIL PARTOUT",
+   "visual": {
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
    "say": "L'IA ne lit pas les mots comme toi.",
    "sub": "L'IA ne lit pas les *mots* comme toi.",
    "caption": "MOTS → PETITS MORCEAUX",
@@ -76,7 +88,8 @@
      "artifi",
      "cielle"
     ],
-    "text": "J'aime l'intelligence artificielle"
+    "text": "J'aime l'intelligence artificielle",
+    "tool": "DÉCOUPAGE ILLUSTRATIF"
    }
   },
   {
@@ -111,8 +124,8 @@
    }
   },
   {
-   "say": "Un token, c'est environ quatre lettres.",
-   "sub": "Un token, c'est environ *quatre lettres*.",
+   "say": "En anglais, un token, c'est environ quatre lettres.",
+   "sub": "En anglais, un token, c'est environ *quatre lettres*.",
    "caption": "LE CHIFFRE : 4",
    "visual": {
     "terms": [
@@ -123,7 +136,7 @@
      "≈",
      {
       "t": "4 lettres",
-      "s": "un petit morceau"
+      "s": "en anglais"
      }
     ]
    }
@@ -221,6 +234,11 @@
    }
   },
   {
+   "say": "La doc d'Anthropic appelle ça la mémoire de travail.",
+   "sub": "La doc d'*Anthropic* appelle ça la *mémoire de travail*.",
+   "caption": "VRAIE DOC : MÉMOIRE DE TRAVAIL"
+  },
+  {
    "say": "Discussions, fichiers, longues réponses : tout y reste.",
    "sub": "Discussions, fichiers, longues réponses : *tout y reste*.",
    "caption": "CE QUI EST SUR LE BUREAU",
@@ -267,7 +285,7 @@
    "sub": "Chaque nouveau message prend *un peu plus de place*.",
    "caption": "ÇA SE REMPLIT...",
    "visual": {
-    "label": "LE BUREAU",
+    "label": "LE BUREAU (EXEMPLE)",
     "segments": [
      {
       "label": "Règles",
@@ -474,6 +492,14 @@
      "Bureau plein = oubli",
      "Repartir de zéro règle tout"
     ]
+   }
+  },
+  {
+   "say": "Source : la documentation d'Anthropic.",
+   "sub": "Source : la documentation d'*Anthropic*.",
+   "caption": "SOURCE",
+   "visual": {
+    "title": "SOURCES"
    }
   },
   {

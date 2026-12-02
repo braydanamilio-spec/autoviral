@@ -5,7 +5,7 @@ Usage: python3 render.py tokens.en.json out.mp4 [--eleven]
        python3 render.py --still a.json outdir 0,3,9  (PNG stills only)
      (--eleven uses ElevenLabs mp3 in ../out/audio if present)
 """
-import hashlib, json, math, os, re, subprocess, sys, tempfile
+import hashlib, json, math, os, re, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -57,25 +57,40 @@ def make_bg():
     im = ImageChops.add(im, glow)
     if THEME.get("light"):   # light themes: gentle blend toward haze colours instead of additive glow
         im = Image.blend(Image.new("RGB", (W, H), BG), glow, .5)
-    d = ImageDraw.Draw(im); gc = LINEC; pat = THEME["pattern"]; G = 40
+    global HAZEIM
+    HAZEIM = im.copy(); draw_pattern(ImageDraw.Draw(im), 0.0)
+    return im
+
+HAZEIM = None
+def draw_pattern(d, T):
+    """Background pattern, drifting slowly with absolute time T (seconds) so the frame is never perfectly still. Absolute line indices keep it flicker-free."""
+    gc = LINEC; pat = THEME["pattern"]; G = 40
     if pat in ("grid", "blueprint"):
-        for x in range(0, W, G): d.line([(x, 0), (x, H)], fill=gc, width=2 if (pat == "blueprint" and x % 200 == 0) else 1)
-        for y in range(0, H, G): d.line([(0, y), (W, y)], fill=gc, width=2 if (pat == "blueprint" and y % 200 == 0) else 1)
+        sx, sy = T * 7.0, T * 5.0
+        for k in range(int(sx // G) - 1, int(sx // G) + W // G + 2):
+            x = k * G - sx; d.line([(x, 0), (x, H)], fill=gc, width=2 if (pat == "blueprint" and k % 5 == 0) else 1)
+        for k in range(int(sy // G) - 1, int(sy // G) + H // G + 2):
+            y = k * G - sy; d.line([(0, y), (W, y)], fill=gc, width=2 if (pat == "blueprint" and k % 5 == 0) else 1)
     elif pat == "scan":
-        for y in range(0, H, 4): d.line([(0, y), (W, y)], fill=gc)
+        s = T * 12.0
+        for k in range(int(s // 4) - 1, int(s // 4) + H // 4 + 2): d.line([(0, k * 4 - s), (W, k * 4 - s)], fill=gc)
     elif pat == "ruled":
-        for y in range(120, H, 44): d.line([(0, y), (W, y)], fill=gc)
+        s = T * 4.0
+        for k in range(int(s // 44) - 3, int(s // 44) + H // 44 + 2): y = 120 + k * 44 - s; d.line([(0, y), (W, y)], fill=gc)
         d.line([(86, 0), (86, H)], fill=(230, 150, 150), width=2)
     elif pat == "dots":
-        for x in range(20, W, 36):
-            for y in range(20, H, 36): d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=gc)
+        s = T * 5.0
+        for kx in range(-1, W // 36 + 2):
+            for ky in range(int(s // 36) - 1, int(s // 36) + H // 36 + 2): x, y = 20 + kx * 36, 20 + ky * 36 - s; d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=gc)
     elif pat == "diag":
-        for k in range(-H, W, 56): d.line([(k, 0), (k + H, H)], fill=gc)
+        s = T * 8.0
+        for k in range(-H // 56 - 2, W // 56 + 2): x = k * 56 + s % 56; d.line([(x, 0), (x + H, H)], fill=gc)
     elif pat == "pixel":
-        for x in range(0, W, 32):
-            for y in range(0, H, 32):
-                if (x // 32 + y // 32) % 2 == 0: d.rectangle((x, y, x + 31, y + 31), fill=gc)
-    return im
+        s = T * 8.0
+        for kx in range(-1, W // 32 + 2):
+            for ky in range(int(s // 32) - 1, int(s // 32) + H // 32 + 2):
+                if (kx + ky) % 2 == 0: x, y = kx * 32, ky * 32 - s; d.rectangle((x, y, x + 31, y + 31), fill=gc)
+
 BGIM = make_bg()
 
 def set_theme(name):
@@ -153,10 +168,11 @@ def fit_font(d, s, size, maxw, bold=True, mono=False, minsize=18):
     while size > minsize and tw(d, s, font(size, bold, mono))[0] > maxw: size -= 2
     return font(size, bold, mono)
 
+PHASE = 0.0   # absolute time, drives the gentle glow 'breathing' of cards
 def box(d, x0, y0, x1, y1, col, a=1.0, fill=None, r=18, wd=3, name=None, parent=None, ticks=False):
     r = min(r, THEME["r"] + 4) if r != 999 else r
     if fill: d.rounded_rectangle((x0, y0, x1, y1), r, fill=mix(fill, a * (0.92 if fill == PANEL else 0.30)))
-    if THEME["glow"]: d.rounded_rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), r + 2, outline=mix(col, 0.25 * a), width=wd + 3)
+    if THEME["glow"]: d.rounded_rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), r + 2, outline=mix(col, 0.25 * a * (0.8 + 0.2 * math.sin(PHASE * 2.6))), width=wd + 3)
     d.rounded_rectangle((x0, y0, x1, y1), r, outline=mix(col, a), width=wd)
     if ticks and THEME["ticks"]: corner_ticks(d, x0, y0, x1, y1, col, a)
     if name: reg(name, (x0, y0, x1, y1), parent)
@@ -220,11 +236,16 @@ def sub_words(s):
 
 def subtitle(d, s, t):
     land = LAND(); f = font(28 if land else 34, True); words = sub_words(s); sp = f.getlength(" ")
-    maxw = W - 2 * MX - 48; lines, cur, cw_ = [], [], 0.0
-    for w, hl, glue in words:
-        ww = f.getlength(w); add = ww + (0 if (glue or not cur) else sp)
-        if cur and not glue and cw_ + add > maxw: lines.append(cur); cur, cw_ = [], 0.0; add = ww
-        cur.append((w, hl, ww, glue and bool(cur))); cw_ += add
+    maxw = W - 2 * MX - 48; groups = []
+    for w, hl, glue in words:   # glued words (punctuation / highlight edges) must stay with the previous word
+        item = (w, hl, f.getlength(w), False)
+        if glue and groups: groups[-1].append((w, hl, item[2], True))
+        else: groups.append([item])
+    lines, cur, cw_ = [], [], 0.0
+    for g in groups:
+        gw = sum(x[2] for x in g)
+        if cur and cw_ + sp + gw > maxw: lines.append(cur); cur, cw_ = [], 0.0
+        cw_ += gw + (sp if cur else 0); cur += g
     if cur: lines.append(cur)
     lines = lines[:(2 if land else 3)]
     pitch, hh = (44, 38) if land else (56, 52)
@@ -466,7 +487,7 @@ def p_next(d, sc, t, dur):
 
 P = {"hook": p_hook, "stamp": p_stamp, "tokens": p_tokens, "big": p_big, "bar": p_bar,
      "blocks": p_blocks, "question": p_question, "checklist": p_check, "recap": p_recap, "next": p_next}
-from templates import scenes as TS, variety as VAR, kit as KIT
+from templates import scenes as TS, variety as VAR, kit as KIT, logos as LG
 P.update(TS.install(sys.modules[__name__]))
 _vp, KIT_KINDS = KIT.install(sys.modules[__name__]); P.update(_vp)
 ALIAS169 = {   # legacy 9:16 scene types -> compatible new templates when rendering 16:9
@@ -511,13 +532,22 @@ def content_offset(sc, S):
         _OFFS[key] = int(max(Z_CONTENT[1] - y0, min(off, Z_CONTENT[3] - y1)))
     return _OFFS[key]
 
-def paint(im, sc, S, t, dur, total=0.5):
-    """One full frame; returns registered boxes. Used by the video loop, --still and --check."""
-    global YOFF
+def kb_zoom(im, t, dur, T):
+    """Slow whole-frame push-in (1.00 -> 1.035 over the scene, easeInOut) around the content centre + a tiny float, so nothing is ever static."""
+    x = max(0.0, min(1.0, t / max(dur, 0.5))); s = 1 + 0.035 * (3 * x * x - 2 * x ** 3)
+    px, py = (Z_CONTENT[0] + Z_CONTENT[2]) / 2, (Z_CONTENT[1] + Z_CONTENT[3]) / 2; dy = 2.0 * math.sin(T * 2.1); dx = 1.5 * math.sin(T * 1.3)
+    return im.transform((W, H), Image.EXTENT, (px - px / s + dx, py - py / s + dy, px + (W - px) / s + dx, py + (H - py) / s + dy), Image.BICUBIC)
+
+def paint(im, sc, S, t, dur, total=0.5, T=None):
+    """One full frame; returns registered boxes. T = absolute video time (animated background, Ken-Burns, glow breathing); None for check/still."""
+    global YOFF, PHASE
     sc = resolve(sc); YOFF = content_offset(sc, S); del LAY[:]
+    PHASE = T if T is not None else t
+    if T is not None: im.paste(HAZEIM); draw_pattern(ImageDraw.Draw(im), T)
+    P[sc["v"]](OD(ImageDraw.Draw(im)), sc, t, dur)
+    if T is not None: im.paste(kb_zoom(im, t, dur, T))
     d = ImageDraw.Draw(im)
     chrome(d, sc, S, t, total)
-    P[sc["v"]](OD(d), sc, t, dur)
     subtitle(d, sc.get("sub") or sc["say"], t)
     return list(LAY)
 
@@ -573,22 +603,40 @@ def voice_tempo(lang=None, fmt=None):
 def get_audio(i, sc, S, work):
     """Priority: ElevenLabs mp3 (out/audio/tokens.<lang>/NNN.mp3) > macOS say > None (silent, estimated timing)."""
     w = f"{work}/{i:03d}.wav"
-    el = os.path.join(os.path.dirname(__file__), "..", "out", "audio", S.get("_name") or f"tokens.{S['lang']}", f"{i:03d}.mp3")
+    el = os.path.join(os.path.dirname(__file__), "..", "out", "audio", (S.get("_name") or f"tokens.{S['lang']}") + (f".v-{os.environ['VOICE_TAG'][:10]}" if os.environ.get("VOICE_TAG") else ""), f"{i:03d}.mp3")
     text = ((sc.get("tag") or TAGS.get(sc.get("tagv", sc["v"]), "")) + " " + sc["say"]).strip()
     stamp = el[:-4] + ".txt"; h = hashlib.sha1(text.encode()).hexdigest()[:12]
     if os.path.exists(el) and os.path.exists(stamp) and open(stamp).read().strip() != h:   # script text changed since this mp3 was made
         os.replace(el, el[:-4] + ".stale.mp3")
-    if not os.path.exists(el):
-        eleven(text, S["lang"], el)
-        if os.path.exists(el): open(stamp, "w").write(h)
-    tempo = voice_tempo(S.get("lang"))
-    if os.path.exists(el):   # original eleven_v3 mp3 stays in the cache; the sped-up copy lives in the work dir
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", el, "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", w], check=True)
-    else:
+    def budget_ok():   # Shorts share the monthly ElevenLabs character counter with longform (render/tts.py)
+        try:
+            import tts
+            if tts.el_used() + len(text) > tts.el_limit(): print(f"[tts] ElevenLabs budget {tts.el_used()}/{tts.el_limit()} would be exceeded -> no new synthesis for scene {i}"); return False
+        except ImportError: pass
+        return True
+    def fetch():
+        if budget_ok():
+            eleven(text, S["lang"], el)
+            if os.path.exists(el):
+                open(stamp, "w").write(h)
+                try:
+                    import tts; tts._el_add(None, len(text))
+                except ImportError: pass
+    if not os.path.exists(el): fetch()
+    tempo = voice_tempo(S.get("lang")); ok = False
+    for attempt in (0, 1):
+        if not os.path.exists(el): break
+        try:   # original eleven_v3 mp3 stays in the cache; the sped-up copy lives in the work dir
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", el, "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", w], check=True, capture_output=True); ok = True; break
+        except (subprocess.CalledProcessError, OSError) as ex:   # corrupt/partial cached mp3: quarantine it, refetch once, else fall back
+            print(f"[audio] bad cached mp3 {os.path.basename(el)} ({type(ex).__name__}); renamed .bad"); os.replace(el, el[:-4] + ".bad.mp3")
+            if attempt == 0: fetch()
+    if not ok and shutil.which("say"):   # macOS voice fallback; absent on Linux CI -> silent video with estimated timing
         aiff = f"{work}/{i:03d}.aiff"
-        subprocess.run(["say", "-v", S["voice"], "-r", "175", "-o", aiff, sc["say"]], capture_output=True)
-        if dur_of(aiff) > 0.2:
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", aiff, "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", w], check=True)
+        try:
+            subprocess.run(["say", "-v", S["voice"], "-r", "175", "-o", aiff, sc["say"]], capture_output=True)
+            if dur_of(aiff) > 0.2: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", aiff, "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", w], check=True, capture_output=True)
+        except (subprocess.CalledProcessError, OSError): pass
     return w if dur_of(w) > 0.2 else None
 
 # ---------- script loading + variety plan ----------
@@ -671,6 +719,12 @@ def cli_sheet(kind, out):
         S = load_script(kind); apply_style(S["_style"]); items = S["scenes"]; cols_n, cw, chh = 9, 200, 356; rows_n = math.ceil(len(items) / cols_n)
         im = Image.new("RGB", (cw * cols_n, chh * rows_n))
         for i, sc in enumerate(items): im.paste(_cell(S, sc, cw, chh), ((i % cols_n) * cw, (i // cols_n) * chh))
+    elif kind == "logos":   # logo library contact sheet (registry order)
+        ids = list(LG.registry()); cols_n, cw, chh = 9, 150, 175; rows_n = math.ceil(len(ids) / cols_n); im = Image.new("RGB", (cw * cols_n, chh * rows_n), (10, 14, 26)); dd = ImageDraw.Draw(im)
+        for i, b in enumerate(ids):
+            x, y = (i % cols_n) * cw, (i // cols_n) * chh; t_ = LG.tile(b, 110); im.paste(t_, (x + 20, y + 12), t_); n = LG.registry()[b]["name"]
+            dd.text((x + cw / 2 - dd.textlength(n, font=font(16, True)) / 2, y + 132), n, font=font(16, True), fill=(230, 237, 247))
+            if LG.registry()[b]["kind"] == "badge": dd.text((x + 34, y + 154), "(neutral badge)", font=font(12, False), fill=(150, 160, 180))
     elif kind in ("kit", "kit16"):
         items = [(k, pick(k)) for k in SAMPLES if k.startswith("vis_")]; land = kind == "kit16"; cols_n, cw, chh = (3, 480, 270) if land else (5, 288, 512)
         rows_n = math.ceil(len(items) / cols_n); im = Image.new("RGB", (cw * cols_n, chh * rows_n)); apply_style(dict(theme="neon", motion="smooth", format="16:9" if land else "9:16", music=None)); S = sample_script([])
@@ -692,13 +746,64 @@ JARGON = ['context window', 'tokenization', 'tokenizer', 'parameters', 'inferenc
 def est_dur(sc, lang=None):  # same estimate the renderer uses when there is no audio (speech speed includes the voice.json tempo)
     return max(2.6 / voice_tempo(lang), len(sc["say"].split()) / 2.5 / voice_tempo(lang)) + 0.45
 
+def scene_brands(sc):
+    """(mentioned in say/sub/caption/headline, shown on screen) as registry ids. Non-`vis` scenes can never show logos."""
+    txt = " ".join(str(sc.get(k, "")) for k in ("say", "sub", "caption")) + " " + " ".join(sc.get("headline", []) if isinstance(sc.get("headline"), list) else [])
+    mention = LG.detect(txt)
+    if sc["v"] != "vis": return mention, []
+    in_visual = re.findall(r'"(?:brand|id)": "([a-z0-9-]+)"', json.dumps(sc.get("visual", {})))
+    vis = sc.get("visual", {})
+    if vis.get("kind") == "brands": shown = [(it["id"] if isinstance(it, dict) else it) for it in vis.get("items", [])]   # the logos on screen = the listed items
+    else: shown = list(sc["brand"]) if "brand" in sc else list(mention)
+    return mention, list(dict.fromkeys(shown + [b for b in in_visual if b in LG.registry()]))
+
+def brand_report(S, name):
+    """ERROR list + table 'product mentioned <-> logo shown'. Wrong logo = shown but not mentioned (whitelist per scene with `brand_ok`)."""
+    errs, rows = [], []
+    for i, sc in enumerate(S["scenes"]):
+        mention, shown = scene_brands(sc); ok = set(sc.get("brand_ok", []))
+        miss = [b for b in mention if b not in shown]; wrong = [b for b in shown if b not in mention and b not in ok]
+        if mention or shown: rows.append((i, mention, shown, "OK" if not (miss or wrong) else "ERROR"))
+        if miss: errs.append(f"{name}#{i}: says {miss} but no logo/icon shown ({'legacy scene type, use v:vis' if sc['v'] != 'vis' else 'add brand or fix brand list'})")
+        if wrong: errs.append(f"{name}#{i}: shows logo {wrong} that the voice-over does not mention (wrong logo? add brand_ok to allow)")
+    return errs, rows
+
+DATA_KINDS = {"bars", "equation", "table", "cache", "statgrid", "membar", "race", "timeline", "donut", "gauge", "counter", "ctxgrid", "cpugpu", "network", "versus", "beforeafter"}
+CODE_KINDS = {"editor", "cli_agent", "code", "chatui"}
+STRUCTURAL = {"hookq", "cta", "steps"}   # hooks/questions/recap/cliffhanger legitimately carry no new fact
+
+def info_score(sc, idx, n):
+    """Heuristic 'does this scene carry NEW information?' 0 = generic. +1 each: a number in say/caption, a named product/logo/real screenshot/source,
+    real code/command on screen, a data visual (bars, table, comparison...) whose labels carry values, a concrete example (capitalised name or code-like token)."""
+    txt = " ".join(str(sc.get(k, "")) for k in ("say", "caption")); vis = sc.get("visual", {}) or {}; kind = "shot" if sc.get("shot") else vis.get("kind", sc["v"]); sc_ = 0
+    if re.search(r"\d", txt): sc_ += 1
+    if sc.get("shot") or kind in ("brands", "sources") or LG.detect(txt) or sc.get("brand"): sc_ += 1
+    if kind in CODE_KINDS or (kind == "laptop" and any(str(l)[:1] in "$>" for l in vis.get("lines", []))): sc_ += 1
+    if kind in DATA_KINDS and re.search(r"\d", json.dumps(vis)): sc_ += 1
+    if re.search(r"[A-Za-z_]+\.[a-z]{2,4}\b|\w+\(\)|--\w+|/\w+", txt) or re.search(r"(?<!^)(?<![.!?] )\b[A-Z][a-zA-Z]{3,}\b", " ".join(str(sc.get("say", "")).split()[1:])): sc_ += 1
+    return sc_
+
+def KIT_shot_check(sid):
+    m = {e["id"]: e for e in json.load(open(os.path.join(os.path.dirname(__file__), "assets", "shots", "manifest.json")))["shots"]}
+    e = m[sid]
+    if not os.path.exists(os.path.join(os.path.dirname(__file__), "assets", "shots", e["file"])): raise FileNotFoundError(e["file"])
+
+def cli_attrib(paths):
+    """Description text for every screenshot used by the given scripts (Screenshots: ... + capture dates)."""
+    m = {e["id"]: e for e in json.load(open(os.path.join(os.path.dirname(__file__), "assets", "shots", "manifest.json")))["shots"]}; seen = []
+    for p in paths:
+        for sc in load_script(p)["scenes"]:
+            sid = (sc.get("shot") or {}).get("id")
+            if sid in m and sid not in seen: seen.append(sid)
+    if seen: print("Screenshots: " + " | ".join(f"{m[i]['attribution']} (captured {m[i].get('captured_at', '?')})" for i in seen))
+
 def cli_direct(paths):
     """Checklist for a script (warnings only): 28-45 scenes, 70-150 s, each scene 3-6 s, every scene has a `visual`, a concrete number/figure,
     a different visual kind than the previous scene, <=14 words and no jargon per `say`, hook <= 5 s, stamp/pattern-interrupt in scenes 1-3, mid question, recap, cliffhanger."""
-    bad = 0
+    bad = 0; brand_errs = []
     for p in paths:
         S = load_script(p); sc = S["scenes"]; w = []; durs = [est_dur(x, S.get('lang')) for x in sc]; total = sum(durs)
-        kinds = [(x.get("visual") or {}).get("kind", x["v"]) for x in sc]
+        kinds = ["shot" if x.get("shot") else (x.get("visual") or {}).get("kind", x["v"]) for x in sc]
         if not 28 <= len(sc) <= 45: w.append(f"{len(sc)} scenes (target 28-45)")
         if not 70 <= total <= 150: w.append(f"{total:.0f}s total (target 70-150)")
         longs = [i for i, x in enumerate(sc) if len(x["say"].split()) > 14]
@@ -709,7 +814,11 @@ def cli_direct(paths):
         if long_: w.append(f"scenes >6 s: {long_}")
         if short: w.append(f"scenes <2.2 s: {short}")
         if durs[0] > 5.5: w.append(f"hook {durs[0]:.1f}s (>5 s)")
-        novis = [i for i, x in enumerate(sc) if x["v"] == "vis" and not x.get("visual")] + [i for i, x in enumerate(sc) if x["v"] != "vis"]
+        novis = [i for i, x in enumerate(sc) if x["v"] == "vis" and not x.get("visual") and not x.get("shot")] + [i for i, x in enumerate(sc) if x["v"] != "vis"]
+        try:
+            for i, x in enumerate(sc):
+                if x.get("shot"): KIT_shot_check(x["shot"]["id"])
+        except Exception as ex: w.append(f"shot problem: {ex!r}")
         if novis: w.append(f"{len(novis)} scenes without `visual` (legacy types): {novis[:12]}")
         rep_ = [i for i in range(1, len(kinds)) if kinds[i] == kinds[i - 1]]
         if rep_: w.append(f"same visual kind twice in a row at scenes {rep_}")
@@ -721,12 +830,23 @@ def cli_direct(paths):
         if not any((x.get("visual") or {}).get("kind") == "steps" for x in sc[-6:]): w.append("no recap scene (a `steps` list in the last 6 scenes)")
         if kinds[-1] not in ("cta",) : w.append("last scene is not a cliffhanger/cta")
         print(f"{os.path.basename(p)}: {len(sc)} scenes, {total:.0f}s, {len(set(kinds))} distinct visual kinds -> " + ("OK" if not w else "; ".join(w))); bad += bool(w)
-    return bad
+        generic = [i for i, x in enumerate(sc) if i not in (0,) and (x.get("visual") or {}).get("kind", x["v"]) not in STRUCTURAL and info_score(x, i, len(sc)) == 0]
+        if len(generic) > len(sc) * .35: print(f"   WARNING: {len(generic)}/{len(sc)} scenes carry no new information (generic sentence, no number/name/command/comparison/source): {generic} -> replace with a concrete example (number, command, real screenshot, comparison)")
+        errs, rows = brand_report(S, os.path.basename(p))
+        if rows:
+            print("   product mentioned <-> logo shown:")
+            for i, m, sh, st in rows: print(f"     scene {i:02d}: {', '.join(m) or '-':28s} <-> {', '.join(sh) or '-':28s} {st}")
+        for e in errs: print("   ERROR:", e); brand_errs.append(e)
+    return bad, brand_errs
 
 # ---------- transitions ----------
+TRANS_T = {"fade": 0.35, "slide": 0.35, "wipe": 0.35, "cut": 0.15, "hard": 0.0}   # seconds; "cut" is a short crossfade (no jarring hard cut unless style says "hard")
 def transition(prev, cur, k, kind):
     k = max(0.0, min(1.0, k))
-    if kind == "fade": return Image.blend(prev, cur, k)
+    if kind in ("fade", "cut"):   # crossfade + a small slide-in of the new scene
+        s = int((1 - k) * 28); sh = cur.copy()
+        if s: sh.paste(cur.crop((0, 0, W - s, H)), (s, 0))
+        return Image.blend(prev, sh, k)
     if kind == "slide":
         im = Image.new("RGB", (W, H)); x = int(k * W); im.paste(prev, (-x, 0)); im.paste(cur, (W - x, 0)); return im
     if kind == "wipe":
@@ -735,17 +855,57 @@ def transition(prev, cur, k, kind):
         return im
     return cur
 
+def scene_timeline(durs):
+    starts = [sum(durs[:i]) for i in range(len(durs))]; return starts, sum(durs)
+
+def frame_at(S, st, durs, starts, total, T, cache):
+    """One composed video frame at absolute time T (scene paint + transition). Shared by the encoder, --strip and --freeze."""
+    si = max(i for i in range(len(starts)) if starts[i] <= T) if T >= 0 else 0
+    sc = S["scenes"][si]; t = T - starts[si]; im = BGIM.copy(); paint(im, sc, S, t, durs[si], T / total, T); TR = TRANS_T.get(st["transition"], .35)
+    if si > 0 and TR > 0 and t < TR:
+        if cache.get("si") != si:
+            pim = BGIM.copy(); paint(pim, S["scenes"][si - 1], S, durs[si - 1], durs[si - 1], T / total, T); cache["si"] = si; cache["im"] = pim
+        im = transition(cache["im"], im, ease(t / TR) if MOTION != "pop" else min(1.0, t / TR), st["transition"])
+    return im
+
+def est_durs(S): return [est_dur(sc, S.get("lang")) for sc in S["scenes"]]
+
+def cli_strip(path, start, out):
+    """Contact strip: 10 frames/second for 5 seconds (50 frames) of the estimated timeline, to eyeball motion/transition smoothness."""
+    S = load_script(path); apply_style(S["_style"]); durs = est_durs(S); starts, total = scene_timeline(durs); cache = {}; cols_n, cw, chh = 10, 144, 256
+    im = Image.new("RGB", (cw * cols_n, chh * 5))
+    for k in range(50): fr = frame_at(S, S["_style"], durs, starts, total, min(start + k / 10, total - .01), cache); im.paste(fr.resize((cw, chh), Image.LANCZOS), ((k % cols_n) * cw, (k // cols_n) * chh))
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True); im.save(out); print(out, im.size)
+
+def cli_freeze(path, start, seconds):
+    """Freeze detector on the real frame pipeline (30 fps, in memory, no video file): longest run of byte-identical consecutive frames must be <= 0.4 s."""
+    S = load_script(path); apply_style(S["_style"]); durs = est_durs(S); starts, total = scene_timeline(durs); cache = {}; prev = None; run = 0; longest = 0; at = 0
+    for k in range(int(seconds * FPS)):
+        T = min(start + k / FPS, total - .01); fr = frame_at(S, S["_style"], durs, starts, total, T, cache)
+        if prev is not None and ImageChops.difference(prev, fr).getbbox() is None: run += 1
+        else: run = 0
+        if run > longest: longest, at = run, T
+        prev = fr
+    sec = longest / FPS; print(f"freeze check {os.path.basename(path)} @{start:.1f}s+{seconds:.1f}s: longest identical run {sec:.2f}s (at {at:.1f}s) -> " + ("OK" if sec <= 0.4 else "FAIL"))
+    if sec > 0.4: sys.exit(1)
+
 def main():
     a1 = sys.argv[1]
     if a1 == "--check": return cli_check([x for x in sys.argv[2:] if x.endswith(".json")])
     if a1 == "--still": return cli_still(sys.argv[2], sys.argv[3], [int(x) for x in sys.argv[4].split(",")])
     if a1 == "--sheet": return cli_sheet(sys.argv[2], sys.argv[3])
+    if a1 == "--strip": return cli_strip(sys.argv[2], float(sys.argv[3]), sys.argv[4])
+    if a1 == "--freeze": return cli_freeze(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 10.0, float(sys.argv[4]) if len(sys.argv) > 4 else 6.0)
+    if a1 == "--attrib": return cli_attrib([x for x in sys.argv[2:] if x.endswith(".json")])
     if a1 == "--i18n":   # skeleton of a translation file that reuses the base script's visuals: render.py --i18n render/tokens.en.json pt-BR
         base, lang = sys.argv[2], sys.argv[3]; B = json.load(open(base)); keep = ("say", "sub", "caption", "headline", "tone", "tag", "step", "visual")
         out = dict(base=os.path.basename(base), lang=lang, series=B["series"], ep=B["ep"], title=B["title"], steps=B["steps"], voice="TODO",
                    scenes=[{k: sc[k] for k in keep if k in sc} for sc in B["scenes"]])
         dest = os.path.join(os.path.dirname(base), f"{os.path.basename(base).split('.')[0]}.{lang}.v2.json"); json.dump(out, open(dest, "w"), ensure_ascii=False, indent=1); print(dest, "-> translate say/sub/caption/headline and the text values inside visual (keep numbers, kind, icon, color)"); return
-    if a1 == "--direct": return cli_direct([x for x in sys.argv[2:] if x.endswith(".json") and not x.endswith("voice.json")])
+    if a1 == "--direct":
+        bad, be = cli_direct([x for x in sys.argv[2:] if x.endswith(".json") and not x.endswith("voice.json") and not os.path.basename(x).startswith("_")])
+        if be: print(f"{len(be)} BRAND LOGO ERRORS"); sys.exit(1)
+        return
     if a1 == "--plan":   # print the variety plan for scripts (no render)
         for p in sys.argv[2:]: S = load_script(p); print(os.path.basename(p), S["_style"])
         return
@@ -779,18 +939,16 @@ def main():
         cmd += ["-c:a", "aac", "-b:a", "160k", "-shortest"]
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    starts = [sum(durs[:i]) for i in range(len(durs))]; si = 0; TR = 0.28; prev = (None, None)
+    starts, _ = scene_timeline(durs); cache = {}
     for fr in range(nframes):
-        T = fr / FPS
-        while si + 1 < len(starts) and T >= starts[si + 1]: si += 1
-        sc = S["scenes"][si]; t = T - starts[si]
-        im = BGIM.copy(); paint(im, sc, S, t, durs[si], T / total)
-        if si > 0 and t < TR and st["transition"] != "cut":
-            if prev[0] != si:
-                pim = BGIM.copy(); paint(pim, S["scenes"][si - 1], S, durs[si - 1], durs[si - 1], T / total); prev = (si, pim)
-            im = transition(prev[1], im, ease(t / TR), st["transition"])
-        enc.stdin.write(im.tobytes())
-    enc.stdin.close(); enc.wait()
+        im = frame_at(S, st, durs, starts, total, fr / FPS, cache)
+        try: enc.stdin.write(im.tobytes())
+        except BrokenPipeError: break   # ffmpeg died: report below
+    try: enc.stdin.close()
+    except BrokenPipeError: pass
+    rc = enc.wait()
+    if rc != 0 or not os.path.exists(out) or os.path.getsize(out) < 1000:
+        print(f"ERROR: ffmpeg encode failed (exit {rc}); {out} is missing or truncated"); sys.exit(1)
     print(f"{out}: {total:.1f}s, {nframes} frames, style={st}")
 
 if __name__ == "__main__": main()

@@ -7,6 +7,7 @@
   --thumb PATH            -> after upload: thumbnails.set (50 units). PATH may contain {lang}
   --srt PATH              -> after upload: captions.insert (400 units, optional). PATH may contain {lang}
   --set-thumb <lang> <videoId> <img> | --set-srt <lang> <videoId> <srt>   -> same for an existing video
+  --send                  -> REQUIRED to really upload/schedule/update; without it everything is a dry-run (prints the plan, spends 0 quota)
   --quota                 -> print today's per-project quota units
 Credentials: env vars first (GitHub Actions secrets), else .env. Per channel: YT_CLIENT_ID_<KEY>/YT_CLIENT_SECRET_<KEY>/YT_REFRESH_TOKEN_<KEY>
 (KEY = PT_BR, EN, DE, FR, VI); falls back to shared YT_CLIENT_ID/YT_CLIENT_SECRET. Refresh tokens belong to the client that issued them.
@@ -30,12 +31,14 @@ def to_utc(s):
     if d <= datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=15): sys.exit("publish-at must be >15 min in the future")
     return d.strftime("%Y-%m-%dT%H:%M:%S.000Z")
 _pa = _pop("--publish-at"); publish_at = to_utc(_pa[0]) if _pa else None
+_send = _pop("--send", 0) is not None
 _thumb = _pop("--thumb"); _srt = _pop("--srt"); _long = _pop("--long", 0) is not None
 _sth = _pop("--set-thumb", 3); _ssr = _pop("--set-srt", 3); _qs = _pop("--quota", 0) is not None
 _st = _pop("--status", 0); _rs = _pop("--reschedule", 2); _clear = _pop("--clear", 0) is not None
 slug = sys.argv[1] if len(sys.argv) > 1 else "tokens"
 privacy = sys.argv[2] if len(sys.argv) > 2 else "private"
 only = sys.argv[3:]
+if privacy not in ("private", "unlisted"): sys.exit("privacy must be private|unlisted (public is never set from the API; publish via --publish-at after human approval, or in Studio)")
 if publish_at: privacy = "private"  # YouTube requires private + publishAt; it flips to public by itself
 cfg = json.load(open(f"{R}/config/channels.json")); copy = json.load(open(f"{R}/brand/channels.copy.json"))
 QF = f"{R}/out/yt-quota.json"
@@ -118,6 +121,36 @@ def guarded(key, kind, fn, note=""):
     if not can_spend(q, key, kind): print(f"quota guard: project {creds(key)[3]} cannot afford {kind} today"); return False
     fn(); charge(q, key, kind, note); return True
 
+
+CHUNK = 8 * 1024 * 1024  # multiple of 256 KiB
+def resumable_put(loc, path, size, tries=6):
+    """Chunked resumable upload: 308 = continue, retry 5xx/429/network with backoff, resume by asking the server for the received range."""
+    pos = 0; fails = 0
+    with open(path, "rb") as f:
+        while True:
+            f.seek(pos); data = f.read(CHUNK); end = pos + len(data) - 1
+            try:
+                req = urllib.request.Request(loc, data=data, method="PUT", headers={"Content-Length": str(len(data)), "Content-Range": f"bytes {pos}-{end}/{size}", "Content-Type": "video/mp4"})
+                try: r = urllib.request.urlopen(req, timeout=120); return json.load(r)
+                except urllib.error.HTTPError as e:
+                    if e.code != 308: raise
+                    rng = e.headers.get("Range"); pos = int(rng.split("-")[1]) + 1 if rng else 0; fails = 0
+            except urllib.error.HTTPError as e:
+                if e.code not in (429, 500, 502, 503, 504) or fails >= tries: raise
+                fails += 1; time.sleep(min(60, 2 ** fails)); pos = _probe(loc, size, pos)
+            except (urllib.error.URLError, OSError, TimeoutError):
+                if fails >= tries: raise
+                fails += 1; time.sleep(min(60, 2 ** fails)); pos = _probe(loc, size, pos)
+def _probe(loc, size, pos):
+    """Ask where the server is (PUT empty, Content-Range */size). 308 -> received range; 200/201 would mean finished (re-sent chunk then fails harmlessly)."""
+    try:
+        urllib.request.urlopen(urllib.request.Request(loc, data=b"", method="PUT", headers={"Content-Length": "0", "Content-Range": f"bytes */{size}"}), timeout=60)
+    except urllib.error.HTTPError as e:
+        if e.code == 308:
+            rng = e.headers.get("Range"); return int(rng.split("-")[1]) + 1 if rng else 0
+    except Exception: pass
+    return pos
+
 def get_status(at, vid):
     r = api("https://www.googleapis.com/youtube/v3/videos?part=status,snippet,contentDetails,processingDetails&id=" + vid, at)
     return r["items"][0] if r.get("items") else None
@@ -142,7 +175,9 @@ if _qs:
         p = q["projects"].get(creds(key_of(ch))[3]); print(ch["id"], creds(key_of(ch))[3], (p["units"], "units", p["uploads"], "uploads") if p else "0 units")
     sys.exit()
 if _sth or _ssr:
-    w, vid, f = (_sth or _ssr); k = lang_key(w); at = access_token(k)
+    w, vid, f = (_sth or _ssr); k = lang_key(w)
+    if not _send: sys.exit(f"DRY-RUN: would set {'thumbnail' if _sth else 'captions'} on {vid} (add --send)")
+    at = access_token(k)
     if _sth: guarded(k, "thumb", lambda: set_thumb(k, at, vid, f), vid)
     else: guarded(k, "srt", lambda: set_srt(k, at, vid, f, w), vid)
     sys.exit()
@@ -154,6 +189,7 @@ if _st is not None:
     sys.exit()
 if _rs:
     if not (publish_at or _clear): sys.exit("need --publish-at or --clear")
+    if not _send: sys.exit("DRY-RUN: would reschedule " + " ".join(_rs) + (" -> " + publish_at if publish_at else " (clear)") + " (add --send)")
     reschedule(_rs[0], _rs[1], _pa[0] if _pa else None, _clear); sys.exit()
 
 for ch in cfg["channels"]:
@@ -175,13 +211,15 @@ for ch in cfg["channels"]:
     meta = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": lang.split("-")[0], "defaultAudioLanguage": lang.split("-")[0]},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     if publish_at: meta["status"]["publishAt"] = publish_at
+    if not _send:
+        print(ch["id"], "DRY-RUN (add --send):", privacy, os.path.basename(mp4), "|", title, ("| publishAt " + publish_at) if publish_at else "", "| ~1600 units on", creds(key)[3]); continue
     try:
         at = access_token(key); size = os.path.getsize(mp4)
         init = post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=false",
                     json.dumps(meta).encode(), {"Authorization": f"Bearer {at}", "Content-Type": "application/json; charset=UTF-8",
                     "X-Upload-Content-Length": str(size), "X-Upload-Content-Type": "video/mp4"})
         loc = init.headers["Location"]
-        res = json.load(post(loc, open(mp4, "rb").read(), {"Content-Type": "video/mp4", "Content-Length": str(size)}, method="PUT"))
+        res = resumable_put(loc, mp4, size)
         charge(q, key, "upload", res["id"])
         print(ch["id"], "uploaded", privacy, ("scheduled " + publish_at) if publish_at else "", "https://youtu.be/" + res["id"])
         if _thumb:

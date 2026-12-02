@@ -63,6 +63,18 @@
    }
   },
   {
+   "say": "Das passiert bei ChatGPT, Claude, Gemini. Bei allen.",
+   "sub": "Das passiert bei *ChatGPT*, *Claude*, *Gemini*. Bei allen.",
+   "caption": "BEI JEDER KI GLEICH",
+   "visual": {
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
    "say": "Die KI liest Wörter nicht so wie du.",
    "sub": "Die KI liest *Wörter* nicht so wie du.",
    "caption": "WÖRTER → KLEINE STÜCKE",
@@ -76,7 +88,8 @@
      "Intelli",
      "genz"
     ],
-    "text": "Ich liebe künstliche Intelligenz"
+    "text": "Ich liebe künstliche Intelligenz",
+    "tool": "BEISPIEL-AUFTEILUNG"
    }
   },
   {
@@ -111,8 +124,8 @@
    }
   },
   {
-   "say": "Ein Token sind nur etwa vier Buchstaben.",
-   "sub": "Ein Token sind nur etwa *vier Buchstaben*.",
+   "say": "Auf Englisch ist ein Token nur etwa vier Buchstaben lang.",
+   "sub": "Auf Englisch ist ein Token nur etwa *vier Buchstaben* lang.",
    "caption": "DIE EINE ZAHL: 4",
    "visual": {
     "terms": [
@@ -123,7 +136,7 @@
      "≈",
      {
       "t": "4 Buchst.",
-      "s": "ein kleines Stück"
+      "s": "auf Englisch"
      }
     ]
    }
@@ -221,6 +234,11 @@
    }
   },
   {
+   "say": "Anthropics eigene Doku nennt das Arbeitsgedächtnis.",
+   "sub": "*Anthropics* eigene Doku nennt das *Arbeitsgedächtnis*.",
+   "caption": "ECHTE DOKU: ARBEITSGEDÄCHTNIS"
+  },
+  {
    "say": "Chats, Dateien, lange Antworten: alles liegt dort.",
    "sub": "Chats, Dateien, lange Antworten: *alles liegt dort*.",
    "caption": "WAS AUF DEM TISCH LIEGT",
@@ -267,7 +285,7 @@
    "sub": "Jede neue Nachricht braucht *etwas mehr Platz*.",
    "caption": "WIRD VOLLER...",
    "visual": {
-    "label": "DER TISCH",
+    "label": "DER TISCH (BEISPIEL)",
     "segments": [
      {
       "label": "Regeln",
@@ -474,6 +492,14 @@
      "Voller Tisch vergisst",
      "Neustart hilft"
     ]
+   }
+  },
+  {
+   "say": "Quelle: Anthropics Dokumentation.",
+   "sub": "Quelle: *Anthropics* Dokumentation.",
+   "caption": "QUELLE",
+   "visual": {
+    "title": "QUELLEN"
    }
   },
   {

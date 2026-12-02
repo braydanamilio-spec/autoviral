@@ -1,29 +1,41 @@
 name: render-long
-# 16:9 long-form (5-8 min). One parallel job per language (each <= 30 min). Free voice = edge-tts (no key, no quota).
+# 16:9 long-form (5-8 min). One job per language, run one at a time (shared ElevenLabs budget file). Free voice = edge-tts.
 on:
   workflow_dispatch:
     inputs:
       slug: { description: 'script slug (render/long/<slug>.<lang>.json)', default: 'context-windows' }
-      langs: { description: 'space-separated langs', default: 'en' }
+      langs: { description: 'space-separated langs: pt-BR en de fr vi', default: 'en' }
 permissions: { contents: read }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      month: ${{ steps.m.outputs.month }}
     steps:
       - id: m
-        env: { LANGS: "${{ inputs.langs }}" }
-        run: python3 -c "import json,os;print('matrix='+json.dumps({'lang':os.environ['LANGS'].split()}))" >> "$GITHUB_OUTPUT"
+        env: { LANGS: "${{ inputs.langs }}", SLUG: "${{ inputs.slug }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re, time
+          slug = os.environ["SLUG"]; langs = os.environ["LANGS"].split()
+          assert re.fullmatch(r"[a-z0-9-]+", slug), "bad slug"
+          assert langs and all(l in ("pt-BR", "en", "de", "fr", "vi") for l in langs), "bad lang"
+          print("matrix=" + json.dumps({"lang": langs})); print("month=" + time.strftime("%Y-%m"))
+          PY
   render:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    env: { SLUG: "${{ inputs.slug }}", LANG_: "${{ matrix.lang }}" }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil && pip install --user edge-tts
-      - uses: actions/cache@v4          # per-file audio cache (+ ElevenLabs monthly budget file) survives between runs
+      - uses: actions/cache/restore@v4   # per-file audio cache
         with: { path: out/audio-long, key: "audio-long-${{ inputs.slug }}-${{ matrix.lang }}-${{ github.run_id }}", restore-keys: "audio-long-${{ inputs.slug }}-${{ matrix.lang }}-" }
+      - uses: actions/cache/restore@v4   # ONE global ElevenLabs budget counter per month
+        with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.lang }}", restore-keys: "el-budget-${{ needs.plan.outputs.month }}-" }
       - name: Layout check + render
         working-directory: render
         env:
@@ -34,9 +46,15 @@ jobs:
           EL_VOICE_FR: ${{ secrets.EL_VOICE_FR }}
           EL_VOICE_VI: ${{ secrets.EL_VOICE_VI }}
         run: |
-          python3 render_long.py --check long/${{ inputs.slug }}.${{ matrix.lang }}.json
+          python3 render_long.py --check "long/$SLUG.$LANG_.json"
           mkdir -p ../out/long
-          python3 render_long.py long/${{ inputs.slug }}.${{ matrix.lang }}.json ../out/long
+          python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long
+      - uses: actions/cache/save@v4      # save even if render failed -> synthesised chars are never re-billed
+        if: always()
+        with: { path: out/audio-long, key: "audio-long-${{ inputs.slug }}-${{ matrix.lang }}-${{ github.run_id }}" }
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.lang }}" }
       - uses: actions/upload-artifact@v4
         with:
           name: long-${{ inputs.slug }}-${{ matrix.lang }}

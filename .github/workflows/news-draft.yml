@@ -35,8 +35,10 @@ jobs:
           NEWS_BREAKING_ONLY: ${{ inputs.breaking_only && 'true' || 'false' }}
         run: python3 pipeline/run.py draft
       - name: Commit drafts (JSON only)
+        if: ${{ always() }}      # keep partial drafts even if the run crashed/timed out
         run: |
           git config user.name "autoviral-news-bot"; git config user.email "news-bot@users.noreply.github.com"
           git add pipeline/data; [ -d pipeline/inbox ] && git add pipeline/inbox || true
           if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "news: drafts $(date -u +%FT%H:%MZ)" && git pull --rebase -q && git push; fi
+            git commit -m "news: drafts $(date -u +%FT%H:%MZ)"
+            for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*5)); done; fi

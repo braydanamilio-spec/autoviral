@@ -4,6 +4,7 @@
                  Needs `pip install edge-tts` (works on GitHub Actions runners; NOT installable in the local sandbox).
   - "elevenlabs" premium; reuses render.py's eleven() (key/voices from .env or Actions secrets). Free plan ~10k chars/month,
                  so a monthly budget guard falls back to "edge" automatically.
+Budget: one global monthly counter file out/el-budget/<YYYY-MM>.json (workflow caches it under key el-budget-<YYYY-MM>; fail-closed if unreadable).
 Per-file cache: <cache_dir>/<provider>/<sha1(provider|voice|rate|text)[:16]>.mp3  (identical text is never synthesised twice).
 
 API:   synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None) -> (path | None, provider_used)
@@ -23,18 +24,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def _month(): return time.strftime("%Y-%m")
 
-def _budget_path(cache_dir): return os.path.join(cache_dir, "_el_budget.json")
+def _budget_path(cache_dir=None):
+    """ONE global counter per month (not per slug/lang): out/el-budget/<YYYY-MM>.json, override with EL_BUDGET_FILE."""
+    return os.environ.get("EL_BUDGET_FILE") or os.path.join(HERE, "..", "out", "el-budget", _month() + ".json")
 
-def el_used(cache_dir):
-    try: return int(json.load(open(_budget_path(cache_dir))).get(_month(), 0))
-    except Exception: return 0
+def el_used(cache_dir=None):
+    """Chars used this month. Missing file = 0; unreadable/corrupt file = FAIL CLOSED (treated as limit reached)."""
+    p = _budget_path()
+    if not os.path.exists(p): return 0
+    try: return int(json.load(open(p))["used"])
+    except Exception: return 10 ** 9
 
 def _el_add(cache_dir, n):
-    p = _budget_path(cache_dir)
-    try: d = json.load(open(p))
-    except Exception: d = {}
-    d[_month()] = int(d.get(_month(), 0)) + n
-    os.makedirs(cache_dir, exist_ok=True); json.dump(d, open(p, "w"))
+    p = _budget_path(); os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump({"used": el_used() + n}, open(p + ".tmp", "w")); os.replace(p + ".tmp", p)
 
 def el_limit(): return int(os.environ.get("EL_MONTHLY_BUDGET", "9000"))
 

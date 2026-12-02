@@ -63,6 +63,18 @@
    }
   },
   {
+   "say": "Chuyện này xảy ra ở ChatGPT, Claude, Gemini. Ở tất cả.",
+   "sub": "Chuyện này xảy ra ở *ChatGPT*, *Claude*, *Gemini*. Ở tất cả.",
+   "caption": "AI NÀO CŨNG VẬY",
+   "visual": {
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
    "say": "AI không đọc từng chữ như bạn đâu.",
    "sub": "AI không đọc từng *chữ* như bạn đâu.",
    "caption": "CHỮ → MẨU NHỎ",
@@ -75,7 +87,8 @@
      "nhân",
      "tạo"
     ],
-    "text": "Tôi yêu trí tuệ nhân tạo"
+    "text": "Tôi yêu trí tuệ nhân tạo",
+    "tool": "MINH HOẠ"
    }
   },
   {
@@ -110,8 +123,8 @@
    }
   },
   {
-   "say": "Một token chỉ khoảng bốn chữ cái.",
-   "sub": "Một token chỉ khoảng *bốn chữ cái*.",
+   "say": "Với tiếng Anh, một token chỉ khoảng bốn chữ cái.",
+   "sub": "Với tiếng Anh, một token chỉ khoảng *bốn chữ cái*.",
    "caption": "CON SỐ CẦN NHỚ: 4",
    "visual": {
     "terms": [
@@ -122,7 +135,7 @@
      "≈",
      {
       "t": "4 chữ cái",
-      "s": "một mẩu nhỏ"
+      "s": "với tiếng Anh"
      }
     ]
    }
@@ -220,6 +233,11 @@
    }
   },
   {
+   "say": "Tài liệu của chính Anthropic gọi đó là bộ nhớ làm việc.",
+   "sub": "Tài liệu của chính *Anthropic* gọi đó là *bộ nhớ làm việc*.",
+   "caption": "TÀI LIỆU THẬT: BỘ NHỚ LÀM VIỆC"
+  },
+  {
    "say": "Trò chuyện, file, câu trả lời dài: tất cả nằm trên đó.",
    "sub": "Trò chuyện, file, câu trả lời dài: *tất cả nằm trên đó*.",
    "caption": "THỨ NẰM TRÊN BÀN",
@@ -266,7 +284,7 @@
    "sub": "Mỗi tin nhắn mới chiếm *thêm một chút chỗ*.",
    "caption": "ĐẦY DẦN...",
    "visual": {
-    "label": "CÁI BÀN",
+    "label": "CÁI BÀN (VÍ DỤ)",
     "segments": [
      {
       "label": "Quy tắc",
@@ -473,6 +491,14 @@
      "Bàn đầy thì quên",
      "Mở chat mới là xong"
     ]
+   }
+  },
+  {
+   "say": "Nguồn: tài liệu của Anthropic.",
+   "sub": "Nguồn: tài liệu của *Anthropic*.",
+   "caption": "NGUỒN",
+   "visual": {
+    "title": "NGUỒN"
    }
   },
   {

@@ -10,6 +10,8 @@ on:
       video: { description: "path of the mp4 in the repo", required: true }
       description: { description: "description (AI disclosure appended automatically)", required: false, default: "" }
       tags: { description: "comma separated", required: false, default: "" }
+      run_id: { description: "render workflow run id that produced the mp4 artifact (video must then be out/<file>.mp4)", required: false, default: "" }
+      artifact: { description: "artifact name, e.g. videos-<slug>", required: false, default: "" }
       send: { description: "true = really upload the draft", required: false, default: "false" }
       schedule_at: { description: "ISO UTC; needs send=true and an approved artifact", required: false, default: "" }
   workflow_call:
@@ -19,9 +21,11 @@ on:
       video: { type: string, required: true }
       description: { type: string, required: false, default: "" }
       tags: { type: string, required: false, default: "" }
+      run_id: { type: string, required: false, default: "" }
+      artifact: { type: string, required: false, default: "" }
       send: { type: string, required: false, default: "false" }
       schedule_at: { type: string, required: false, default: "" }
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
 concurrency: { group: facebook-publish, cancel-in-progress: false }
 jobs:
   publish:
@@ -49,6 +53,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Download rendered video (out/ is gitignored; render.yml uploads an artifact)
+        if: ${{ inputs.run_id != '' && inputs.artifact != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: out/
       - name: Check page access (read-only)
         run: python3 scripts/fb_reel_post.py --check --lang "$IN_LANG"
       - name: Post Reel

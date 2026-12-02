@@ -58,7 +58,7 @@
   "elevenlabs_chars_per_month": 10000,
   "elevenlabs_default": false,
   "max_stories_drafted_per_day": 3,
-  "max_llm_calls_per_day": 40
+  "max_llm_calls_per_day": 60
  },
  "topics": {
   "positive": {
@@ -124,5 +124,9 @@
   "porn",
   "nsfw",
   "casino"
- ]
+ ],
+ "value": {
+  "min_total": 11,
+  "llm_critic": true
+ }
 }

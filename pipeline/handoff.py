@@ -32,9 +32,8 @@ def build_long(story, b, lang, cfg):
 def run(dry=False, repo=C.REPO, data=C.DATA, today=None, only=None):
     cfg = C.load(os.path.join(C.ROOT, "config.json"))
     today = today or C.now().strftime("%Y-%m-%d")
-    idx = ST.rebuild_index(data)[0]
     written, cmds = [], {"short": {}, "long": {}}
-    for r in idx["artifacts"]:
+    for r in ST.all_artifacts(data, {"approved"}):
         if r["state"] != "approved" or (only is not None and (r["story_id"], r["key"]) not in only):
             continue
         sid, lang, kind = r["story_id"], r["lang"], r["kind"]

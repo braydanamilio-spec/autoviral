@@ -10,7 +10,7 @@
   "skip": "Skip to content",
   "hero_kicker": "Free AI guides, one step at a time",
   "hero_title": "Understand how AI tools work in minutes, free",
-  "hero_sub": "Plain-English guides, free cheat-sheets and 60-second videos on tokens, prompts, agents, RAG and Claude Code, in five languages.",
+  "hero_sub": "Plain-English guides, free cheat-sheets and 60-second videos on tokens, prompts, agents, RAG and Claude Code. The website is available in 15 languages; the video channels are currently in 5 languages (English, Vietnamese, Portuguese, German, French).",
   "cta_guides": "Read the guides",
   "cta_youtube": "Watch on YouTube",
   "what_title": "What we do",
@@ -86,7 +86,7 @@
   "how": "How we make content",
   "how_anchor": "how-we-work",
   "meta_home_title": "AI Step Guide: free AI guides and 60-second videos",
-  "meta_home_desc": "Plain-English AI guides, free cheat-sheets and 60-second videos on tokens, prompts, agents, RAG and Claude Code. Five languages, one step at a time.",
+  "meta_home_desc": "Plain-English AI guides, free cheat-sheets and 60-second videos on tokens, prompts, agents, RAG and Claude Code. Site in 15 languages.",
   "role_title": "I want to…",
   "role_sub": "Pick your goal and jump straight to the right guide.",
   "role_items": [
@@ -196,7 +196,12 @@
   "region_europe": "Europe",
   "region_americas": "Americas",
   "region_asia": "Asia-Pacific",
-  "region_mideast": "Middle East"
+  "region_mideast": "Middle East",
+  "footer_channels_other": "Channels in other languages",
+  "ch_note": "",
+  "pt_value": "Short, plain stories that help beginners understand AI, in 15 languages.",
+  "pt_cta_send": "Send a partnership proposal",
+  "pt_cta_ways": "See ways to partner"
  },
  "vi": {
   "locale": "vi_VN",
@@ -209,7 +214,7 @@
   "skip": "Bỏ qua, tới nội dung",
   "hero_kicker": "Hướng dẫn AI miễn phí, từng bước một",
   "hero_title": "Hiểu cách công cụ AI hoạt động chỉ trong vài phút, miễn phí",
-  "hero_sub": "Hướng dẫn dễ hiểu, cheat-sheet miễn phí và video 60 giây về token, prompt, agent, RAG và Claude Code, bằng năm ngôn ngữ.",
+  "hero_sub": "Hướng dẫn dễ hiểu, cheat-sheet miễn phí và video 60 giây về token, prompt, agent, RAG và Claude Code. Website có 15 ngôn ngữ; các kênh video hiện có 5 ngôn ngữ (tiếng Anh, tiếng Việt, tiếng Bồ Đào Nha, tiếng Đức, tiếng Pháp).",
   "cta_guides": "Đọc hướng dẫn",
   "cta_youtube": "Xem trên YouTube",
   "what_title": "Chúng tôi làm gì",
@@ -285,7 +290,7 @@
   "how": "Cách chúng tôi làm nội dung",
   "how_anchor": "cach-chung-toi-lam-viec",
   "meta_home_title": "AI Step Guide: hướng dẫn AI miễn phí, video 60 giây",
-  "meta_home_desc": "Hướng dẫn AI dễ hiểu, cheat-sheet miễn phí và video 60 giây về token, prompt, agent, RAG và Claude Code. Năm ngôn ngữ, từng bước một.",
+  "meta_home_desc": "Hướng dẫn AI dễ hiểu, cheat-sheet miễn phí và video 60 giây về token, prompt, agent, RAG và Claude Code. Website có 15 ngôn ngữ.",
   "role_title": "Tôi muốn…",
   "role_sub": "Chọn mục tiêu và đi thẳng tới bài phù hợp.",
   "role_items": [
@@ -395,7 +400,12 @@
   "region_europe": "Châu Âu",
   "region_americas": "Châu Mỹ",
   "region_asia": "Châu Á - Thái Bình Dương",
-  "region_mideast": "Trung Đông"
+  "region_mideast": "Trung Đông",
+  "footer_channels_other": "Kênh theo ngôn ngữ khác",
+  "ch_note": "",
+  "pt_value": "Những câu chuyện ngắn, dễ hiểu giúp người mới hiểu AI, bằng 15 ngôn ngữ.",
+  "pt_cta_send": "Gửi lời đề nghị hợp tác",
+  "pt_cta_ways": "Xem cách hợp tác"
  },
  "pt": {
   "locale": "pt_BR",
@@ -428,7 +438,12 @@
     "Agentes de IA",
     "O que são, como funcionam o loop e as ferramentas, e como começar com segurança."
    ]
-  ]
+  ],
+  "footer_channels_other": "Canais em outros idiomas",
+  "ch_note": "",
+  "pt_value": "Histórias curtas e claras que ajudam iniciantes a entender IA, em 15 idiomas.",
+  "pt_cta_send": "Enviar proposta de parceria",
+  "pt_cta_ways": "Ver formas de parceria"
  },
  "de": {
   "locale": "de_DE",
@@ -461,7 +476,12 @@
     "KI-Agenten erklärt",
     "Was sie sind, wie Schleife und Tools funktionieren und wie du sicher startest."
    ]
-  ]
+  ],
+  "footer_channels_other": "Kanäle in anderen Sprachen",
+  "ch_note": "",
+  "pt_value": "Kurze, verständliche Geschichten, die Einsteigern KI erklären, in 15 Sprachen.",
+  "pt_cta_send": "Kooperationsanfrage senden",
+  "pt_cta_ways": "Kooperationsformen ansehen"
  },
  "fr": {
   "locale": "fr_FR",
@@ -494,6 +514,11 @@
     "Les agents IA expliqués",
     "Ce que c'est, comment fonctionnent la boucle et les outils, et comment démarrer sans risque."
    ]
-  ]
+  ],
+  "footer_channels_other": "Chaînes dans d'autres langues",
+  "ch_note": "",
+  "pt_value": "Des histoires courtes et claires pour aider les débutants à comprendre l'IA, en 15 langues.",
+  "pt_cta_send": "Envoyer une proposition de partenariat",
+  "pt_cta_ways": "Voir les formes de partenariat"
  }
 }

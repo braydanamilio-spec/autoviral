@@ -1,0 +1,43 @@
+name: capture-shots
+# Re-captures real screenshots listed in render/assets/shots/manifest.json (Playwright, free runner).
+# Run by hand, or call from render.yml / the news pipeline:  uses: ./.github/workflows/capture-shots.yml
+on:
+  workflow_dispatch:
+    inputs:
+      only: { description: 'comma-separated shot ids (empty = all)', default: '' }
+      expired_only: { description: 'only shots past their expires_days', default: 'true' }
+      commit: { description: 'commit updated PNG + manifest to the repo', default: 'false' }
+  workflow_call:
+    inputs:
+      only: { type: string, default: '' }
+      expired_only: { type: string, default: 'true' }
+      commit: { type: string, default: 'false' }
+permissions: { contents: write }
+concurrency: { group: capture-shots, cancel-in-progress: false }
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-color-emoji
+      - name: Capture
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.only }}" ] && ARGS="$ARGS --only ${{ inputs.only }}"
+          [ "${{ inputs.expired_only }}" = "true" ] && ARGS="$ARGS --expired"
+          python scripts/capture_shots.py $ARGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: render/assets/shots
+          retention-days: 14
+      - name: Commit refreshed shots (only when asked)
+        if: ${{ inputs.commit == 'true' }}
+        run: |
+          git config user.name "autoviral-bot"; git config user.email "bot@users.noreply.github.com"
+          git add render/assets/shots
+          git diff --cached --quiet || (git commit -m "chore: refresh real screenshots" && git push)

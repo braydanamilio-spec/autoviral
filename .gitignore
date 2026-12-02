@@ -14,3 +14,10 @@ firebase-debug.log
 
 dashboard/config.js
 site/public/admin/config.js
+
+__pycache__/
+*.pyc
+node_modules/
+.lighthouseci/
+site/new-urls.txt
+site/due-now.txt

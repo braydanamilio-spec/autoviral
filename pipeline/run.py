@@ -32,18 +32,21 @@ if __name__ == "__main__":
     elif cmd == "publish":
         import budget, handoff, state
         if cfg["paused"] or os.environ.get("NEWS_PAUSED") == "true": print("paused"); sys.exit(0)
-        idx = state.rebuild_index()[0]
-        sc = {s["story_id"]: s for s in idx["stories"]}
-        appr = [r for r in idx["artifacts"] if r["state"] == "approved" and r["story_id"] in sc]
-        vids = [{"story_id": r["story_id"], "key": r["key"], "lang": r["lang"], "kind": r["kind"], "priority": sc[r["story_id"]]["priority"], "score": sc[r["story_id"]]["score"]} for r in appr]
-        plan = budget.plan_day(vids)
+        appr = state.all_artifacts(states={"approved"})           # from items/*/state.json, never the truncated index
+        plan = budget.plan_day([{k: r[k] for k in ("story_id", "key", "lang", "kind", "priority", "score")} for r in appr])
         only = {(p["story_id"], p["key"]) for p in plan} | {(r["story_id"], r["key"]) for r in appr if r["kind"] == "article"}
         written, cmds = handoff.run(only=only)
         now = C.iso(C.now())
-        for p in plan: state.set_state(p["story_id"], p["key"], "scheduled", note="plan_day", extra={"publish_at": p["publish_at"]})
+        for p in plan:
+            state.set_state(p["story_id"], p["key"], "scheduled", note="plan_day", extra={"publish_at": p["publish_at"]})
+            budget.note_upload(p["kind"], p["lang"], p["units"])  # quota reserved at scheduling => 5/day cap holds across runs
         for sid, key in only:
             if key.endswith(".article"): state.set_state(sid, key, "scheduled", note="handed to site", extra={"publish_at": now})
         up = ["python3 scripts/yt_upload.py news-%s private %s --publish-at %s   # %s (after the render artifact is in out/)" % (p["story_id"], p["lang"], p["publish_at"], p["kind"]) for p in plan]
-        if plan or only: C.save_if_changed(os.path.join(C.DATA, "plan.json"), {"generated": now, "render": cmds, "upload": up, "units": sum(p["units"] for p in plan), "items": plan})
+        planp = os.path.join(C.DATA, "plan.json")
+        if plan or only:
+            C.save_if_changed(planp, {"generated": now, "render": cmds, "upload": up, "units": sum(p["units"] for p in plan), "items": plan})
+        elif os.path.exists(planp):
+            os.remove(planp)                                       # never leave a stale plan behind
         state.rebuild_index(); print("\n".join(written + cmds + up))
     else: print(status())

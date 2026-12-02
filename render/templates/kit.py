@@ -3,7 +3,10 @@ CPU/GPU, icon flows, bars, equations, cache hit/miss, agent loop). Used through 
 "caption":"BIG KEY PHRASE","headline":["optional","hook lines"],"say":...,"sub":"with *highlighted* words"}.
 Other template names (donut, gauge, counter, versus, chat, steps, ...) are also valid visual kinds (they get the same area + caption).
 Every element is registered with R.reg() so render.py --check covers it. install(R) -> {"vis": painter}."""
-import json, math, re
+import json, math, os, re
+from urllib.parse import urlparse
+from PIL import Image, ImageDraw
+from . import logos as LG
 
 KEYWORDS = {"def", "return", "import", "from", "class", "for", "in", "if", "else", "elif", "await", "async", "const", "let", "function", "print", "True",
             "False", "None", "while", "try", "with", "as", "new", "model", "prompt", "claude", "messages", "client"}
@@ -73,9 +76,11 @@ def install(R):
         else:
             R.icon(d, kind, cx, cy, s, c, a)
 
-    def tile_icon(d, kind, cx, cy, s, c, a, name=None, parent=None):
-        d.rounded_rectangle((cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), 18, fill=mix(P(), 1), outline=mix(c, a), width=3)
-        glyph(d, kind, cx, cy, s * .62, c, a)
+    def tile_icon(d, kind, cx, cy, s, c, a, name=None, parent=None, brand=None):
+        if brand: paste_tile(d, brand, cx - s / 2, cy - s / 2, int(s), a)
+        else:
+            d.rounded_rectangle((cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), 18, fill=mix(P(), 1), outline=mix(c, a), width=3)
+            glyph(d, kind, cx, cy, s * .62, c, a)
         if name: reg(name, (cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), parent)
 
     def arrow(d, x0, y0, x1, y1, c, a=1.0, w=4):
@@ -300,7 +305,7 @@ def install(R):
             ins = 90; ww_ = w - 2 * ins; sz = min(110, (ww_ - (n - 1) * 70) / n); gap = (ww_ - n * sz) / max(1, n - 1); cy = y0 + h / 2 - 20
             for i, nd in enumerate(nodes):
                 cx = x0 + ins + sz / 2 + i * (sz + gap); c = col(nd.get("color", ["cyan", "yellow", "green", "orange", "red"][i % 5])); a = ease((t - i * .25) * 3)
-                tile_icon(d, nd["icon"], cx, cy, sz, c, a, name=f"fi:n{i}")
+                tile_icon(d, nd.get("icon", "gear"), cx, cy, sz, c, a, name=f"fi:n{i}", brand=nd.get("brand"))
                 lf_ = fit_font(d, nd["label"], 26, sz + gap - 10, True, minsize=16); text_c(d, R.clip(d, nd["label"], lf_, sz + gap - 10), cy + sz / 2 + 16, lf_, C["white"], a, glow=False, cx=cx, name=f"fi:l{i}")
                 if i < n - 1: arrow(d, cx + sz / 2 + 12, cy, cx + sz / 2 + gap - 12, cy, C["yellow"], a, 4)
             px = x0 + ins + sz / 2 + ph * (sz + gap); d.ellipse((px - 7, cy - 7 - sz / 2 - 24, px + 7, cy + 7 - sz / 2 - 24), fill=mix(C["yellow"], 1))
@@ -308,7 +313,7 @@ def install(R):
             sz = min(120, (h - (n - 1) * 54) / n); gap = (h - n * sz) / max(1, n - 1) if n > 1 else 0; cx = x0 + sz / 2 + 60
             for i, nd in enumerate(nodes):
                 cy = y0 + sz / 2 + i * (sz + gap); c = col(nd.get("color", ["cyan", "yellow", "green", "orange", "red"][i % 5])); a = ease((t - i * .25) * 3)
-                tile_icon(d, nd["icon"], cx, cy, sz, c, a, name=f"fi:n{i}")
+                tile_icon(d, nd.get("icon", "gear"), cx, cy, sz, c, a, name=f"fi:n{i}", brand=nd.get("brand"))
                 lf, ls, lh = R.lines_fit(d, nd["label"], 38, x1 - (cx + sz / 2 + 30), sz)
                 R.block(d, f"fi:l{i}.", ls, lf, lh, cy - len(ls) * lh / 2 + 2, C["white"], a, x=cx + sz / 2 + 30)
                 if i < n - 1: arrow(d, cx, cy + sz / 2 + 8, cx, cy + sz / 2 + gap - 8, C["yellow"], a, 4)
@@ -390,14 +395,189 @@ def install(R):
             nf = fit_font(d, nm_, 30, bw - 24, True, True, 16); text_c(d, R.clip(d, nm_, nf, bw - 24), y - 17, nf, C["white"], .55 + .45 * act, glow=False, cx=x, name=f"al:t{i}", parent=nm)
         text_c(d, V.get("center", "LOOP"), cy - 20, font(36, True, True), C["dim"], 1, glow=False, cx=cx, name="al:c")
 
+    # ================= brand logos =================
+    def paste_tile(d, bid, x, y, px, a=1.0):
+        t = LG.tile(bid, px)
+        if a < .999: t = t.copy(); t.putalpha(t.getchannel("A").point(lambda v: int(v * max(0, a))))
+        d._image.paste(t, (int(x), int(y)), t)
+
+    def brand_ids(sc):
+        """explicit scene["brand"] (list of registry ids, [] = none) else auto-detect product names in the spoken/caption text"""
+        if "brand" in sc: return list(sc["brand"])
+        txt = " ".join(str(sc.get(k, "")) for k in ("say", "sub", "caption")) + " " + " ".join(sc.get("headline", []))
+        return LG.detect(txt)
+
+    def brand_strip(d, ids, x0, y, x1, t):
+        ids = ids[:4]; f = font(28, True); ts = 60; gap = 14
+        wf = lambda: [ts + 14 + tw(d, LG.registry()[b]["name"], f)[0] + 30 for b in ids]; ws = wf()
+        while sum(ws) + gap * (len(ws) - 1) > x1 - x0 - 6 and (f.size > 16 or ts > 40): f = font(max(16, f.size - 2), True); ts = max(40, ts - 2); ws = wf()
+        names = sum(ws) + gap * (len(ws) - 1) <= x1 - x0 - 6
+        if not names: ws = [ts + 16 for _ in ids]   # logo-only chips when the names do not fit
+        x = (x0 + x1) / 2 - (sum(ws) + gap * (len(ws) - 1)) / 2
+        for i, b in enumerate(ids):
+            a = ease((t - .15 - i * .12) * 3); nm = f"brand:{i}"; box(d, x, y, x + ws[i], y + ts + 12, LG_color(b), a, fill=P(), r=18, wd=2, name=nm)
+            paste_tile(d, b, x + 8, y + 6, ts, a); reg(f"{nm}:logo", (x + 8, y + 6, x + 8 + ts, y + 6 + ts), nm)
+            if names: text_c(d, LG.registry()[b]["name"], y + 6 + (ts - f.size) / 2 - 2, f, C["white"], a, glow=False, x=x + 8 + ts + 14, name=f"{nm}:name", parent=nm)
+            x += ws[i] + gap
+
+    def LG_color(b):
+        c = LG.brand_color(b); return c if LG.lum(c) > .12 else C["dim"]
+
+    def brands(d, V, t, A):
+        x0, y0, x1, y1 = A; w, h = x1 - x0, y1 - y0; items = [it if isinstance(it, dict) else dict(id=it) for it in V["items"]]; n = len(items)
+        land = w > h * 1.3; cols_ = n if (n <= 3 or land) else 2; rows_ = math.ceil(n / cols_); gap = 28
+        cell_w = (w - 8 - (cols_ - 1) * gap) / cols_; ts = int(min(190, cell_w - 10, (h - (rows_ - 1) * gap) / rows_ - 56)); ts = max(70, ts); cell_w = min(cell_w, ts + 20); tot_w = cols_ * cell_w + (cols_ - 1) * gap; gx0 = (x0 + x1) / 2 - tot_w / 2; tot_h = rows_ * (ts + 52) + (rows_ - 1) * gap; gy0 = y0 + max(0, (h - tot_h) / 2)
+        for i, it in enumerate(items):
+            r_, c_ = divmod(i, cols_); cx = gx0 + c_ * (cell_w + gap) + cell_w / 2; y = gy0 + r_ * (ts + 52 + gap); a = ease((t - i * .18) * 3); nm = f"bd:{i}"
+            paste_tile(d, it["id"], cx - ts / 2, y, ts, a); reg(nm, (cx - ts / 2, y, cx + ts / 2, y + ts))
+            lab = it.get("label") or LG.registry()[it["id"]]["name"]; lf = fit_font(d, lab, 32, cell_w + gap - 6, True, minsize=16)
+            text_c(d, R.clip(d, lab, lf, cell_w + gap - 6), y + ts + 12, lf, C["white"], a, glow=False, cx=cx, name=f"bd:n{i}")
+
+    # ================= generic assistant chat UI (not a copy of any vendor UI) =================
+    def chatui(d, V, t, A):
+        x0, y0, x1, y1 = A; w = x1 - x0; msgs = V["msgs"]; bid = V.get("brand"); title = V.get("title") or (LG.registry()[bid]["name"] if bid else "AI assistant"); size = 30
+        hh = 76; ih = 70; avail = (y1 - y0) - hh - ih - 40
+        ml = 2 if w > (y1 - y0) * 1.3 else 3
+        while True:
+            f = font(size, True); lh = int(size * 1.22); rows = [wrap(d, m["text"], f, w * .74 - 40) for m in msgs]
+            rows = [r[:ml - 1] + [R.clip(d, " ".join(r[ml - 1:]), f, w * .74 - 40)] if len(r) > ml else r for r in rows]; hs = [28 + lh * len(r) for r in rows]
+            if sum(hs) + 18 * (len(msgs) - 1) <= avail: break
+            if size <= 18:
+                if ml > 1: ml -= 1; size = 24; continue
+                break
+            size -= 2
+        H_ = min(y1 - y0, hh + 20 + sum(hs) + 18 * (len(msgs) - 1) + 20 + ih); wy0 = y0 + max(0, (y1 - y0 - H_) / 2)
+        box(d, x0, wy0, x1, wy0 + H_, C["cyan"], 1, fill=P(), r=22, name="ui:win", ticks=True)
+        d.line([(x0 + 2, wy0 + hh), (x1 - 2, wy0 + hh)], fill=R.LINEC, width=2)
+        if bid: paste_tile(d, bid, x0 + 18, wy0 + 12, 52); reg("ui:logo", (x0 + 18, wy0 + 12, x0 + 70, wy0 + 64), "ui:win"); tx = x0 + 84
+        else: glyph(d, "agent", x0 + 44, wy0 + 38, 44, C["cyan"], 1); reg("ui:logo", (x0 + 20, wy0 + 14, x0 + 68, wy0 + 62), "ui:win"); tx = x0 + 84
+        text_c(d, title, wy0 + 22, font(28, True), C["white"], 1, glow=False, x=tx, name="ui:title", parent="ui:win")
+        y = wy0 + hh + 20
+        for i, m in enumerate(msgs):
+            user = m.get("who", "user") == "user"; a = ease((t - .2 - i * .45) * 3); c = C["cyan"] if user else C["green"]; bw = max(tw(d, l, f)[0] for l in rows[i]) + 40
+            bx = (x1 - 24 - bw) if user else (x0 + 24); box(d, bx, y, bx + bw, y + hs[i], c, a, fill=c, r=20, name=f"ui:b{i}", parent="ui:win")
+            R.block(d, f"ui:t{i}.", rows[i], f, lh, y + 14, C["white"], a, x=bx + 20, parent=f"ui:b{i}"); y += hs[i] + 18
+        iy = wy0 + H_ - ih + 8; box(d, x0 + 20, iy, x1 - 20, iy + ih - 24, C["dim"], 1, fill=None, r=24, wd=2, name="ui:input", parent="ui:win")
+        text_c(d, V.get("placeholder", "Message..."), iy + 14, font(24, False), C["dim"], 1, glow=False, x=x0 + 44, name="ui:ph", parent="ui:input")
+        d.ellipse((x1 - 70, iy + 3, x1 - 30, iy + 43), fill=mix(C["cyan"], .9)); arrow(d, x1 - 62, iy + 23, x1 - 38, iy + 23, (10, 14, 26), 1, 4); reg("ui:send", (x1 - 70, iy + 3, x1 - 30, iy + 43), "ui:input")
+
+    # ================= generic CLI coding-agent terminal =================
+    def cli_agent(d, V, t, A):
+        x0, y0, x1, y1 = A; w = x1 - x0; bid = V.get("brand"); steps = V.get("steps", []); prompt = V.get("prompt", ""); size = 28
+        while size > 18 and max([tw(d, "\u25cf " + sx, R.code_font(size))[0] for sx in steps] + [tw(d, "> " + prompt, R.code_font(size))[0]]) > w - 90: size -= 2
+        f = R.code_font(size); prompt = R.clip(d, prompt, f, w - 90 - tw(d, "> ", f)[0]); steps = [R.clip(d, sx, f, w - 90 - tw(d, "\u25cf ", f)[0]) for sx in steps]; lh = int(size * 1.7); hh = 62; H_ = min(y1 - y0, hh + 30 + (lh + 26) + lh * len(steps) + 30); wy0 = y0 + max(0, (y1 - y0 - H_) / 2)
+        box(d, x0, wy0, x1, wy0 + H_, C["green"], 1, fill=P(), r=16, name="cl:win", ticks=True); d.line([(x0 + 2, wy0 + hh), (x1 - 2, wy0 + hh)], fill=R.LINEC, width=2)
+        for i, c in enumerate((C["red"], C["yellow"], C["green"])): d.ellipse((x0 + 24 + i * 28, wy0 + 22, x0 + 40 + i * 28, wy0 + 38), fill=mix(c, 1))
+        reg("cl:dots", (x0 + 24, wy0 + 22, x0 + 92, wy0 + 38), "cl:win"); tx = x0 + 116
+        if bid: paste_tile(d, bid, tx, wy0 + 10, 42); reg("cl:logo", (tx, wy0 + 10, tx + 42, wy0 + 52), "cl:win"); tx += 54
+        text_c(d, V.get("title") or (LG.registry()[bid]["name"] if bid else "terminal"), wy0 + 18, font(22, True, True), C["dim"], 1, glow=False, x=tx, name="cl:title", parent="cl:win")
+        py = wy0 + hh + 22; box(d, x0 + 20, py, x1 - 20, py + lh + 16, C["cyan"], 1, fill=None, r=12, wd=2, name="cl:prompt", parent="cl:win")
+        typed = int(max(0, t - .2) * 60); txt = "> " + prompt; text_c(d, txt[:typed] if typed < len(txt) else txt, py + 8, f, C["white"], 1, glow=False, x=x0 + 40, name="cl:pt", parent="cl:prompt")
+        y = py + lh + 16 + 22; used = len(txt) + 8
+        for i, sx in enumerate(steps):
+            done = t > .6 + i * .55; a = ease((t - .5 - i * .55) * 4); mark = "\u2713" if (done and t > 1.0 + i * .55) else "\u25cf"; c = C["green"] if mark == "\u2713" else C["yellow"]
+            if a > 0: d.text((x0 + 40, y), mark, font=f, fill=mix(c, a)); d.text((x0 + 40 + tw(d, mark + " ", f)[0], y), sx, font=f, fill=mix(C["white"], a))
+            reg(f"cl:s{i}", (x0 + 40, y, x0 + 40 + tw(d, mark + " " + sx, f)[0], y + size), "cl:win"); y += lh
+
+    # ================= real screenshots (assets/shots + manifest.json; see docs/SHOTS.md) =================
+    _shots = {}; _warned = set()
+
+    def shot_entry(sid):
+        if "m" not in _shots:
+            base = os.path.join(os.path.dirname(os.path.abspath(R.__file__)), "assets", "shots")
+            _shots["base"] = base; _shots["m"] = {e["id"]: e for e in json.load(open(os.path.join(base, "manifest.json")))["shots"]}
+        e = _shots["m"][sid]; path = os.path.join(_shots["base"], e["file"])
+        if not os.path.exists(path): raise FileNotFoundError(path)
+        if sid not in _shots: _shots[sid] = Image.open(path).convert("RGBA")
+        return e, _shots[sid]
+
+    def shot(d, V, t, A):
+        e, im = shot_entry(V["id"]); iw, ih = im.size; x0, y0, x1, y1 = A; w, h = x1 - x0, y1 - y0; land = w > h
+        vp = e.get("viewport") or {}; frame = V.get("frame") or e.get("frame") or ("phone" if vp.get("w") == 390 else ("none" if e.get("method") == "terminal" else "browser"))
+        bar = 30 if frame == "browser" else 0; bez = 12 if frame == "phone" else 0; sh_pad = 14
+        if frame == "phone": ar = iw / ih
+        else: ar = 16 / 9 if land else (1.15 if iw / ih > 1.15 else iw / ih)
+        if land: wh = h - bar - 2 * bez - 2 * sh_pad; ww = min(wh * ar, w - 2 * bez - 2 * sh_pad); wh = ww / ar
+        else:
+            ww = min(w, 640) - 2 * bez - 2 * sh_pad; wh = ww / ar
+            if wh + bar + 2 * bez + 2 * sh_pad > h: wh = h - bar - 2 * bez - 2 * sh_pad; ww = wh * ar
+        ww, wh = int(ww), int(wh); cw_, ch_ = ww + 2 * bez, wh + bar + 2 * bez; cx0 = (x0 + x1) / 2 - cw_ / 2; cy0 = y0 + max(0, (h - ch_) / 2); wx, wy = cx0 + bez, cy0 + bar + bez
+        # card: shadow + border (+ browser bar / phone notch)
+        d.rounded_rectangle((cx0 + 8, cy0 + 12, cx0 + cw_ + 8, cy0 + ch_ + 12), 16, fill=mix((0, 0, 0), .55))
+        box(d, cx0, cy0, cx0 + cw_, cy0 + ch_, C["cyan"], 1, fill=P(), r=16, name="sh:card")
+        if frame == "browser":
+            for i, c in enumerate((C["red"], C["yellow"], C["green"])): d.ellipse((cx0 + 14 + i * 20, cy0 + 9, cx0 + 26 + i * 20, cy0 + 21), fill=mix(c, 1))
+            reg("sh:dots", (cx0 + 14, cy0 + 9, cx0 + 66, cy0 + 21), "sh:card"); host = urlparse(e.get("source_url", "")).netloc
+            hf = font(16, False, True); text_c(d, R.clip(d, host, hf, cw_ - 130), cy0 + 6, hf, C["dim"], 1, glow=False, x=cx0 + 84, name="sh:host", parent="sh:card")
+        elif frame == "phone": d.rounded_rectangle((cx0 + cw_ / 2 - 30, cy0 + 3, cx0 + cw_ / 2 + 30, cy0 + 9), 3, fill=mix(C["dim"], 1))
+        # Ken-Burns: full image (contained in the window) -> crop around focus_box
+        fb = V.get("focus_box") or e.get("focus_box") or [0, 0, 1, 1]; full_w = max(iw, ih * ar); full_h = full_w / ar
+        tw_ = max(fb[2] * iw * 1.2, fb[3] * ih * 1.2 * ar); zoom = V.get("zoom")
+        crop_w = full_w / zoom if zoom else tw_; crop_w = max(full_w / 2.2, min(full_w, crop_w)); derived = full_w / crop_w
+        crop_h = crop_w / ar; fcx, fcy = (fb[0] + fb[2] / 2) * iw, (fb[1] + fb[3] / 2) * ih
+        tcx = min(max(fcx, crop_w / 2), iw - crop_w / 2) if crop_w <= iw else iw / 2; tcy = min(max(fcy, crop_h / 2), ih - crop_h / 2) if crop_h <= ih else ih / 2
+        p = 1.0 if (not zoom and derived < 1.3) else max(0.0, min(1.0, ease(t / 1.7)))
+        cw_i = math.exp(math.log(full_w) * (1 - p) + math.log(crop_w) * p) if not (not zoom and derived < 1.3) else crop_w
+        cx_i = iw / 2 * (1 - p) + tcx * p; cy_i = ih / 2 * (1 - p) + tcy * p; ch_i = cw_i / ar
+        L, T = cx_i - cw_i / 2, cy_i - ch_i / 2
+        tr = im.transform((ww, wh), Image.EXTENT, (L, T, L + cw_i, T + ch_i), Image.BICUBIC); canvas = Image.new("RGB", (ww, wh), P()); canvas.paste(tr, (0, 0), tr)
+        cd = ImageDraw.Draw(canvas); sc_ = ww / cw_i; ha = max(0.0, min(1.0, ease((t - .45) * 2.5))) if p > .05 or (not zoom and derived < 1.3) else 0.0; lab_y = []
+        for k, hl in enumerate(e.get("highlights", [])):
+            bx = (hl["box"][0] * iw - L) * sc_; by = (hl["box"][1] * ih - T) * sc_; bw = hl["box"][2] * iw * sc_; bh = hl["box"][3] * ih * sc_
+            bx0, by0, bx1, by1 = max(2, bx), max(2, by), min(ww - 3, bx + bw), min(wh - 3, by + bh)
+            if ha > 0 and bx1 > bx0 + 6 and by1 > by0 + 6:
+                cd.rounded_rectangle((bx0 - 3, by0 - 3, bx1 + 3, by1 + 3), 8, outline=mix(C["yellow"], .35 * ha), width=7); cd.rounded_rectangle((bx0, by0, bx1, by1), 6, outline=mix(C["yellow"], ha), width=3)
+                if hl.get("label"):
+                    lf = font(18, True); lw, lh_ = tw(cd, hl["label"], lf); chw, chh = lw + 20, lh_ + 14
+                    cxl = min(max(bx0, 6), ww - chw - 6); cyl = by0 - chh - 6 if by0 - chh - 6 > 6 else by1 + 6
+                    cyl = min(cyl, wh - chh - 44)
+                    for yy in lab_y:   # keep label chips of several highlights apart
+                        if abs(yy - cyl) < chh + 4: cyl = yy + chh + 6
+                    cyl = min(cyl, wh - chh - 44); lab_y.append(cyl)
+                    cd.rounded_rectangle((cxl, cyl, cxl + chw, cyl + chh), 10, fill=mix(C["yellow"], .95 * ha)); cd.text((cxl + 10 - cd.textbbox((0, 0), hl["label"], font=lf)[0], cyl + 6), hl["label"], font=lf, fill=(20, 20, 24))
+                    reg(f"sh:hl{k}", (wx + cxl, wy + cyl, wx + cxl + chw, wy + cyl + chh), "sh:image")
+        # source credit chip (required)
+        cred = f"{e.get('publisher', '')} - {urlparse(e.get('source_url', '')).netloc}".strip(" -"); sf = font(15, True); sw = tw(cd, cred, sf)[0] + 20
+        if sw > ww - 20: cred = R.clip(d, cred, sf, ww - 40); sw = tw(cd, cred, sf)[0] + 20
+        cd.rounded_rectangle((8, wh - 32, 8 + sw, wh - 8), 8, fill=(14, 18, 30), outline=(60, 70, 96)); cd.text((18 - cd.textbbox((0, 0), cred, font=sf)[0], wh - 29), cred, font=sf, fill=(190, 200, 220))
+        reg("sh:credit", (wx + 8, wy + wh - 32, wx + 8 + sw, wy + wh - 8), "sh:image")
+        mask = Image.new("L", (ww, wh), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, ww - 1, wh - 1), 10, fill=255)
+        d._image.paste(canvas, (int(wx), int(wy + R.YOFF)), mask)
+        reg("sh:image", (wx, wy, wx + ww, wy + wh), "sh:card")
+
+    def sources(d, V, t, A):
+        """End-of-video source chips: items [{"shot": id} | {"label","publisher","host","date"}] (shot items read the manifest: title, publisher, host, capture date)."""
+        x0, y0, x1, y1 = A; w, h = x1 - x0, y1 - y0; rows = []
+        for it in V["items"]:
+            if it.get("shot"):
+                e, _ = shot_entry(it["shot"]); u = e.get("source_url", ""); rows.append((e.get("source_title", e["id"]), re.sub(r"^https?://", "", u), f"{e.get('publisher', '')} - verified {e.get('captured_at', '')}"))
+            else: rows.append((it["label"], it.get("url") or it.get("host", ""), f"{it.get('publisher', '')} - verified {it.get('date', '')}".strip(" -")))
+        ttl = V.get("title", "SOURCES"); text_c(d, ttl, y0, font(30, True, True), C["dim"], 1, glow=False, cx=(x0 + x1) / 2, name="src:title"); top = y0 + 56
+        rh = min(130, (y1 - top - 14 * (len(rows) - 1)) / len(rows))
+        for i, (a_, b_, c_) in enumerate(rows):
+            y = top + i * (rh + 14); aa = ease((t - i * .25) * 3); nm = f"src:r{i}"; box(d, x0, y, x1, y + rh, C["cyan"], aa, fill=P(), r=16, name=nm)
+            glyph(d, "doc", x0 + 52, y + rh / 2, 52, C["cyan"], aa); reg(f"src:i{i}", (x0 + 26, y + rh / 2 - 26, x0 + 78, y + rh / 2 + 26), nm); tx = x0 + 100; mw = x1 - tx - 20
+            f1 = font(26, True); f2 = font(20, False, True)
+            text_c(d, R.clip(d, a_, f1, mw), y + rh / 2 - 38, f1, C["white"], aa, glow=False, x=tx, name=f"src:a{i}", parent=nm)
+            text_c(d, R.clip(d, b_, f2, mw), y + rh / 2 - 2, f2, C["dim"], aa, glow=False, x=tx, name=f"src:b{i}", parent=nm)
+            if c_ and rh >= 96: text_c(d, R.clip(d, c_, f2, mw), y + rh / 2 + 24, f2, C["green"], aa, glow=False, x=tx, name=f"src:c{i}", parent=nm)
+
     _voff = {}
     KINDS = {"laptop": laptop, "editor": editor, "membar": membar, "ctxgrid": ctxgrid, "tokenize": tokenize, "bits": bits, "network": network, "cpugpu": cpugpu,
-             "flowicons": flowicons, "bars": bars, "equation": equation, "cache": cache, "agent_loop": agent_loop}
+             "flowicons": flowicons, "shot": shot, "sources": sources, "brands": brands, "chatui": chatui, "cli_agent": cli_agent, "bars": bars, "equation": equation, "cache": cache, "agent_loop": agent_loop}
 
     # ================= the one scene type =================
     def vis(d, sc, t, dur):
-        V = dict(sc["visual"]); kind = V.pop("kind"); x0, y0, x1, y1 = R.Z_CONTENT; w = x1 - x0; land = w > (y1 - y0)
-        top, bottom = y0, y1; head = sc.get("headline"); cap = sc.get("caption"); tone = col(sc.get("tone", "yellow"), "yellow")
+        V = None
+        if sc.get("shot"):   # real screenshot; unknown id / missing file -> fall back to `visual` (or a plain card) + warning
+            try: shot_entry(sc["shot"]["id"]); V = dict(sc["shot"]); kind = "shot"
+            except Exception as ex:
+                if str(ex) not in _warned: _warned.add(str(ex)); print(f"WARNING: shot {sc['shot'].get('id')!r} unavailable ({ex!r}); using fallback visual")
+        if V is None:
+            if sc.get("visual"): V = dict(sc["visual"]); kind = V.pop("kind")
+            else: V = dict(value="\u2026", color="cyan"); kind = "shock"
+        x0, y0, x1, y1 = R.Z_CONTENT; w = x1 - x0; land = w > (y1 - y0)
+        top, bottom = y0, y1; head = sc.get("headline"); cap = sc.get("caption") or (sc.get("shot") or {}).get("caption"); tone = col(sc.get("tone", "yellow"), "yellow")
         if head:
             hs = 56 if not land else 46; hf = font(hs, True); ls = []
             for h_ in head: ls += wrap(d, h_, hf, w - 20)
@@ -410,6 +590,8 @@ def install(R):
             cf = font(cs, True, True); ch_ = 36 + int(cs * 1.25) * len(cl); cy0 = y1 - ch_ - 4; bottom = cy0 - 24; a = ease((t - .35) * 3)
             box(d, x0 + 30, cy0, x1 - 30, cy0 + ch_, tone, a, fill=tone, r=18, name="cap:box", ticks=True)
             R.block(d, "cap:t", cl, cf, int(cs * 1.25), cy0 + 18, tone, a, cx=(x0 + x1) / 2, parent="cap:box", glow=True)
+        shown_in_visual = set(re.findall(r'"(?:brand|id)": "([a-z0-9-]+)"', json.dumps(sc.get("visual", {})))); bids = [b for b in brand_ids(sc) if b not in shown_in_visual] if kind != "brands" else []
+        if bids: brand_strip(d, bids, x0, top, x1, t); top += 84
         A = (x0, top, x1, bottom)
         if kind in KINDS: run = lambda dd, tt: KINDS[kind](dd, V, tt, A)
         elif kind in DELEGATE:

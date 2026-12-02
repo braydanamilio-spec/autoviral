@@ -45,12 +45,19 @@
    "say": "Você repete as mesmas regras toda vez."
   },
   {
-   "v": "big",
+   "v": "vis",
    "step": 2,
-   "value": "CLAUDE.md",
-   "label": "arquivo de instruções do projeto",
+   "say": "Crie um arquivo chamado CLAUDE ponto m d.",
    "sub": "Um texto simples na pasta do projeto",
-   "say": "Crie um arquivo chamado CLAUDE ponto m d."
+   "brand": [
+    "claude"
+   ],
+   "visual": {
+    "kind": "shock",
+    "value": "CLAUDE.md",
+    "label": "arquivo de instruções do projeto",
+    "color": "cyan"
+   }
   },
   {
    "v": "bar",

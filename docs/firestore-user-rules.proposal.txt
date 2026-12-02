@@ -1,0 +1,85 @@
+rules_version = '2';
+// PROPOSAL (not deployed). Merge into the untracked firestore.rules: keep the existing isOwner() + the catch-all owner
+// match, ADD the blocks below BEFORE the catch-all is fine (rules are OR-ed: a request is allowed if ANY match allows it).
+// The catch-all `match /{document=**} { allow read, write: if isOwner(); }` stays unchanged, so every existing admin
+// collection stays owner-only. The new blocks only open users/{uid}/** to that uid (and publicConfig/accounts read).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {                       // EXISTING function: keep your 3 emails exactly as is
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['OWNER_1', 'OWNER_2', 'OWNER_3'];
+    }
+
+    // ---------- NEW: user accounts ----------
+    function signedIn()   { return request.auth != null && request.auth.token.email_verified == true; }
+    function isMe(uid)    { return signedIn() && request.auth.uid == uid; }
+    // Cheap throwaway-mail deny (client list is longer). Keep short; each term costs nothing at runtime.
+    function disposable() {
+      return request.auth.token.email.matches('.*@(mailinator|guerrillamail|yopmail|10minutemail|tempmail|trashmail|sharklasers|getnada|maildrop|dispostable)\\..*');
+    }
+    function notBlocked(uid) {                  // owner sets users/{uid}.blocked = true to disable writes
+      return !(exists(/databases/$(database)/documents/users/$(uid))
+               && get(/databases/$(database)/documents/users/$(uid)).data.get('blocked', false) == true);
+    }
+    // min gap between writes of the same doc (server time based) -> caps write abuse at 1 write / 10 s / doc
+    function gapOk() { return resource == null || request.time > resource.data.updatedAt + duration.value(10, 's'); }
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    // Public kill-switch doc (read by the site once per session; written by owners only via the catch-all)
+    match /publicConfig/accounts {
+      allow read: if true;                      // contains only {signIn:bool, sync:bool}
+    }
+
+    match /users/{uid} {
+      // profile + prefs + consent (1 doc)
+      allow read: if isMe(uid) || isOwner();
+      allow create: if isMe(uid) && !disposable()
+        && request.resource.data.keys().hasOnly(['v','email','name','prefs','consent','createdAt','updatedAt'])
+        && request.resource.data.v == 1
+        && request.resource.data.email == request.auth.token.email
+        && str(request.resource.data.name, 80)
+        && request.resource.data.prefs is map && request.resource.data.prefs.size() <= 6
+        && request.resource.data.consent is map && request.resource.data.consent.size() <= 3
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isMe(uid) && notBlocked(uid) && gapOk()
+        // user may NOT touch `blocked` or counters (those are owner-only via the catch-all)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['blocked','createdAt','email'])
+        && request.resource.data.keys().hasOnly(['v','email','name','prefs','consent','createdAt','updatedAt','blocked'])
+        && str(request.resource.data.name, 80)
+        && request.resource.data.prefs is map && request.resource.data.prefs.size() <= 6
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isMe(uid);               // erasure must always work (even when blocked)
+
+      // sync doc: users/{uid}/data/main  (single compact doc = 1 read per session)
+      match /data/{docId} {
+        allow read: if isMe(uid) || isOwner();
+        allow create, update: if isMe(uid) && !disposable() && docId == 'main' && notBlocked(uid) && gapOk()
+          && request.resource.data.keys().hasOnly(['v','saved','fav','progress','presets','prompts','updatedAt'])
+          && request.resource.data.v == 1
+          && request.resource.data.saved    is map && request.resource.data.saved.size()    <= 600   // includes tombstones
+          && request.resource.data.fav      is map && request.resource.data.fav.size()      <= 150
+          && request.resource.data.progress is map && request.resource.data.progress.size() <= 250
+          && request.resource.data.presets  is map && request.resource.data.presets.size()  <= 150
+          && request.resource.data.prompts  is map && request.resource.data.prompts.size()  <= 150
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if isMe(uid);
+      }
+      // Anything else under users/{uid}/** is denied (no match) except for owners through the catch-all.
+    }
+
+    // ---------- EXISTING (unchanged) ----------
+    match /{document=**} {
+      allow read, write: if isOwner();
+    }
+  }
+}
+// Notes
+// * Rules cannot measure bytes inside map values; per-user worst case is the 1 MiB Firestore doc cap (self-inflicted only).
+//   The client enforces item counts, 4000 chars/prompt and shows a 200 KB budget meter.
+// * notBlocked() costs 1 extra read per write that passes through it (get()). It is skipped on delete. With the 10 s gap and the
+//   client 30 writes/day cap it adds <= 30 reads/user/day worst case, ~1.5 for normal users. Remove notBlocked() if the budget gets tight
+//   and rely on Auth "disable user" in the Console instead (the owner can disable a user there; admin UI only flags `blocked`).
+// * Hard kill switch: deploy with `function writesOn() { return false; }` ANDed into create/update (or the catch-all only) -> user writes stop in ~1 min.

@@ -1,0 +1,16 @@
+# CLAUDE.md
+
+Guidance for Claude Code and other coding agents working in this repository.
+
+## Security hardening for GitHub Actions
+
+Workflow jobs in this repository that call Claude run with three protections.
+Keep them when you add or edit a workflow.
+
+1. **Egress-firewall runner.** The job has `runs-on: ubuntu-24.04-firewall`,
+   a GitHub-hosted runner that filters the job's outbound network traffic. Do
+   not move a job that calls Claude to another runner.
+2. **Network allow list.** `.github/egress-firewall.yaml` lists the hosts
+   those jobs may reach, besides any that GitHub's firewall allows by default.
+   Keep `mode: enforce`, which is what makes the firewall block the rest. Follow
+   that file's header when you add a host.

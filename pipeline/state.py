@@ -86,6 +86,21 @@ def story_state(st):
     return min(live, key=order.index) if live else "closed"
 
 
+def all_artifacts(base=None, states=None):
+    """Scan items/*/state.json (NOT the truncated dashboard index). -> [{story_id,key,lang,kind,state,priority,score,breaking,...}]"""
+    root = os.path.join(base or C.DATA, "items")
+    out = []
+    for sid in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        st = load_story(sid, base)
+        if not st:
+            continue
+        for k, a in sorted(st["artifacts"].items()):
+            if states and a["state"] not in states:
+                continue
+            out.append({"story_id": sid, "key": k, "lang": k.split(".")[0], "kind": k.split(".")[1], "state": a["state"], "priority": st["priority"], "score": st["score"], "publish_at": a.get("publish_at")})
+    return out
+
+
 def rebuild_index(base=None, extra_status=None):
     """data/index.json = compact list the admin dashboard fetches; no secrets, no full drafts."""
     root = os.path.join(base or C.DATA, "items")
@@ -107,7 +122,7 @@ def rebuild_index(base=None, extra_status=None):
     for r in rows:
         counts[r["state"]] = counts.get(r["state"], 0) + 1
     cfg = C.load(os.path.join(C.ROOT, "config.json"), {})
-    idx = {"schema": 1, "paused": cfg.get("paused", False), "counts": counts, "stories": stories[:80], "artifacts": rows[:400]}
+    idx = {"schema": 1, "paused": cfg.get("paused", False), "counts": counts, "stories": stories[:80], "artifacts": [r for r in rows if r["state"] not in ("published", "rejected", "expired")] + [r for r in rows if r["state"] in ("published", "rejected", "expired")][:150]}
     ch = C.save_if_changed(os.path.join(base or C.DATA, "index.json"), idx)
     return idx, ch
 
@@ -145,9 +160,8 @@ if __name__ == "__main__":
     elif a[0] == "unschedule":
         print(bulk(a[1], a[2], "approved", "owner", "unscheduled", only_from={"scheduled"}), "unscheduled"); rebuild_index()
     elif a[0] == "published":      # published <story> <key> <video_id>   (called after upload; records quota)
-        import budget
         set_state(a[1], a[2], "published", "uploader", extra={"video_id": a[3]}); kind = a[2].split(".")[1]
-        if kind in ("short", "long"): budget.note_upload(kind, a[2].split(".")[0], budget.cost(kind, C.load(os.path.join(C.ROOT, "config.json"))["budget"]))
+        # quota was already counted when the item was scheduled (run.py publish -> budget.note_upload)
         rebuild_index()
     elif a[0] == "reindex":
         print(rebuild_index()[0]["counts"])

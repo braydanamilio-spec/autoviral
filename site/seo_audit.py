@@ -63,6 +63,40 @@ class P(HTMLParser):
         if self.in_article and not self.in_script and not self.in_style: self.words += _words(data)
 
 
+# ---------------------------------------------------------------- mixed-language detection (UI chrome only)
+BRANDS = ["Model Context Protocol", "Prompt Caching", "Context Window", "AI Step Guide", "AI Step by Step", "AI Từng Bước", "IA na Prática", "KI Schritt für Schritt", "L'IA pas à pas", "YouTube", "Facebook", "Claude Code", "Claude", "ChatGPT", "Gemini", "GitHub", "Anthropic", "OpenAI",
+          "Google", "n8n", "NotebookLM", "Cloudflare", "Turnstile", "Firebase", "PWA", "RSS", "MCP", "RAG", "LLM", "SEO", "JSON", "API", "AI", "IA", "KI", "PDF", "DMCA", "Markdown", "Video Maker", "Grabcast", "WhatsApp", "Zapier", "Make", "Copilot", "Canva", "Excel", "PowerPoint", "Microsoft", "Telegram", "Gmail"]
+EN_STOP = set("the and for with your you free how what why when this that from are is can using about read more download search guides resources privacy terms our their into".split())
+VI_CH = re.compile("[ơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ]", re.I)
+SCRIPT = {"ja": r"[\u3040-\u30ff\u3400-\u9fff]", "ko": r"[\uac00-\ud7af]", "ru": r"[\u0400-\u04ff]", "hi": r"[\u0900-\u097f]", "ar": r"[\u0600-\u06ff]", "th": r"[\u0e00-\u0e7f]"}
+LATIN = {"en", "vi", "pt", "de", "fr", "es", "id", "tr", "it"}
+
+
+def chrome_strings(h):
+    h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S)
+    h = re.sub(r'<article class="post".*?</article>', " ", h, flags=re.S)
+    h = re.sub(r'<a [^>]*\blang="[^"]+"[^>]*>.*?</a>', " ", h, flags=re.S)       # language names / foreign-language links
+    out = re.findall(r'(?:aria-label|alt|placeholder|title)="([^"]{2,200})"', h)
+    out += re.findall(r'<meta (?:name="description"|property="og:(?:title|description)") content="([^"]+)"', h)
+    for blk in re.findall(r"<(?:nav|header|footer|form)\b.*?</(?:nav|header|footer|form)>", h, flags=re.S):
+        out += [t.strip() for t in re.split(r"<[^>]+>", blk) if len(t.strip()) >= 3]
+    return [__import__("html").unescape(x) for x in out]
+
+
+def mixed(lang, t):
+    for b in sorted(BRANDS, key=len, reverse=True):
+        t = t.replace(b, " ")
+    t = re.sub(r"https?://\S+|[\w.+-]+@[\w.-]+", " ", t)
+    if lang in SCRIPT:
+        words = re.findall(r"[A-Za-z]{3,}", re.sub(SCRIPT[lang], " ", t))
+        return len(words) >= 2 and not re.search(SCRIPT[lang], t)
+    toks = [w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ']+", t)]
+    if lang != "vi" and VI_CH.search(t): return True
+    if lang != "en" and sum(1 for w in toks if w in EN_STOP) >= 2: return True
+    if lang == "en" and VI_CH.search(t): return True
+    return False
+
+
 def parse(path):
     p = P(); p.feed(open(path, encoding="utf-8").read()); return p
 
@@ -192,6 +226,9 @@ def main():
             check(os.path.exists(os.path.join(PUB, t.strip("/"), "index.html")) if t != "/" else True, "language switch link broken %s: %s" % (href, c))
         lang = re.search(r'<html lang="([^"]+)"', html_src).group(1).split("-")[0]
         check(('dir="rtl"' in html_src[:300]) == (lang == "ar"), "RTL attribute wrong for %s page: %s" % (lang, c))
+        for st in set(chrome_strings(html_src)):
+            if mixed(lang, st):
+                FAILS.append("mixed-language UI text on %s page %s: '%s'" % (lang, c, st[:60]))
         if lang != "en" and lang in STRS:
             txt = visible_text(html_src)
             own = " ".join(v for v in STRS[lang].values() if isinstance(v, str))
@@ -209,6 +246,52 @@ def main():
         for im in p.imgs:
             s = im.get("src", "")
             if s.startswith("/"): check(os.path.exists(os.path.join(PUB, s.lstrip("/"))), "image file missing %s: %s" % (s, ctx(f)))
+    # ---- scheduled articles: no leak of future items; every due article valid
+    from datetime import datetime, timezone
+    now = os.environ.get("BUILD_NOW") or os.environ.get("BUILD_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    if len(now) == 10: now += "T23:59"
+    future, due = [], []
+    for fp in glob.glob(os.path.join(ROOT, "content", "*", "articles", "*.md")):
+        lg = fp.split(os.sep)[-3]
+        raw = open(fp, encoding="utf-8").read()
+        mm = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+        fm = {k.strip(): v.strip() for k, v in (ln.split(":", 1) for ln in mm.group(1).split("\n") if ":" in ln)} if mm else {}
+        pa = fm.get("publish_at") or ((fm["publish_date"] + "T00:00") if fm.get("publish_date") else "")
+        slug = os.path.basename(fp)[:-3]
+        path = "%s/guides/%s/" % ("" if lg == "en" else "/" + lg, slug)
+        if pa and pa > now: future.append((lg, slug, path, pa))
+        elif pa: due.append((lg, slug, path, fm, mm.group(2) if mm else ""))
+    if future:
+        fpaths = {p for _, _, p, _ in future}
+        seen = set()
+        for r, _, fs in os.walk(PUB):
+            for x in fs:
+                if x.endswith((".html", ".xml", ".json", ".js", ".txt", ".webmanifest")):
+                    fp2 = os.path.join(r, x)
+                    if os.path.getsize(fp2) > 3_000_000: continue
+                    txt = open(fp2, encoding="utf-8", errors="ignore").read()
+                    for m in re.finditer(r"(/(?:[a-z]{2}/)?guides/[a-z0-9-]+/)", txt):
+                        if m.group(1) in fpaths: seen.add((m.group(1), fp2.replace(PUB, "")))
+        for p_, where in sorted(seen)[:20]:
+            check(False, "future article leaked: %s found in %s" % (p_, where))
+        check(not seen, "no future article referenced anywhere in public/")
+        for lg, slug, p_, pa in future:
+            check(not os.path.exists(os.path.join(PUB, p_.strip("/"), "index.html")), "future article built: %s" % p_)
+    for lg, slug, p_, fm, body in due:
+        cx = "%s/%s" % (lg, slug)
+        check(os.path.exists(os.path.join(PUB, p_.strip("/"), "index.html")), "due article not built: " + cx)
+        if fm.get("flow"):   # scheduled-style article: front-matter metadata must be complete
+            for k in ("id", "title", "description", "category", "tags", "tagkeys", "glance", "anchors", "sources", "related"):
+                check(bool(fm.get(k)), "due article missing front matter '%s': %s" % (k, cx))
+            check(len(fm.get("glance", "").split("|")) == 3, "glance must have 3 items: " + cx)
+            check(len([x for x in fm.get("sources", "").split(";;") if "|http" in x]) >= 3, "need >=3 sources with https URLs: " + cx)
+            check(len([x for x in fm.get("anchors", "").split("|") if x.strip()]) >= 3, "need >=3 anchors: " + cx)
+            check(fm.get("category") in ("basics", "prompting", "agents-tools", "workflows"), "bad category: " + cx)
+            h2 = [ln for ln in body.split("\n") if ln.startswith("## ")]
+            check(len(re.findall(r"^### ", body.split(h2[-1])[-1] if h2 else "", re.M)) >= 3, "last H2 must be an FAQ with >=3 questions: " + cx)
+            check(len(re.findall(r"\]\(@(?:guide|res|page):", body)) >= 5, "need >=5 internal @refs: " + cx)
+            check(len(set(re.findall(r"\]\((https?://[^)\s]+)", body)) | {x.rsplit("|", 1)[1] for x in fm.get("sources", "").split(";;") if "|http" in x}) >= 3, "need >=3 distinct external URLs (body + sources): " + cx)
+    NOTES.append("scheduled: %d future articles held back (none leaked) | %d scheduled-style articles due/published" % (len(future), len(due)))
     # sitemap / robots / feeds
     sm = open(os.path.join(PUB, "sitemap.xml"), encoding="utf-8").read()
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)

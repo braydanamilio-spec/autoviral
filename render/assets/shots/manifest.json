@@ -1,0 +1,535 @@
+{
+  "version": 1,
+  "doc": "docs/SHOTS.md",
+  "today": "2026-12-02",
+  "shots": [
+    {
+      "id": "ep1-context-window-docs",
+      "episode": "tokens",
+      "lang": "en",
+      "scene_hint": [
+        11,
+        15,
+        16,
+        17,
+        19
+      ],
+      "claim": "The AI's 'desk' = context window: working memory with a limit; long chats overflow",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "source_title": "Claude Docs: Context windows",
+      "publisher": "Anthropic",
+      "method": "page",
+      "viewport": {
+        "w": 1512,
+        "h": 807,
+        "dpr": 1,
+        "note": "desktop Chrome window, logged out"
+      },
+      "file": "ep1-context-window-docs.png",
+      "focus_box": [
+        0.27,
+        0.33,
+        0.44,
+        0.67
+      ],
+      "highlights": [
+        {
+          "type": "box",
+          "box": [
+            0.27,
+            0.355,
+            0.44,
+            0.115
+          ],
+          "label": "working memory"
+        }
+      ],
+      "captured_at": "2026-12-02",
+      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "attribution": "Source: Claude Docs: Context windows - Anthropic (https://platform.claude.com/docs/en/build-with-claude/context-windows), captured 2026-12-02",
+      "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
+      "expires_days": 30,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "Page shows 'working memory' definition + turn diagram; text legible at 1512px; logged-out ('Log in' visible), no personal data, no cookie banner. Mouse cursor visible mid-page (outside focus_box)."
+      },
+      "image_size": {
+        "w": 1512,
+        "h": 807
+      }
+    },
+    {
+      "id": "ep2-caching-pricing-docs",
+      "episode": "caching",
+      "lang": "en",
+      "scene_hint": [
+        7
+      ],
+      "claim": "Cache hits cost far less than normal input (about 90% less or more)",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "source_title": "Claude Docs: Prompt caching - Pricing",
+      "publisher": "Anthropic",
+      "method": "page",
+      "viewport": {
+        "w": 1512,
+        "h": 807,
+        "dpr": 1,
+        "note": "desktop Chrome window, logged out"
+      },
+      "file": "ep2-caching-pricing-docs.png",
+      "focus_box": [
+        0.27,
+        0.2,
+        0.44,
+        0.3
+      ],
+      "highlights": [
+        {
+          "type": "box",
+          "box": [
+            0.635,
+            0.2,
+            0.075,
+            0.3
+          ],
+          "label": "cache hit"
+        },
+        {
+          "type": "box",
+          "box": [
+            0.27,
+            0.424,
+            0.44,
+            0.07
+          ]
+        }
+      ],
+      "captured_at": "2026-12-02",
+      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "attribution": "Source: Claude Docs: Prompt caching - Pricing - Anthropic (https://platform.claude.com/docs/en/build-with-claude/prompt-caching), captured 2026-12-02",
+      "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
+      "expires_days": 14,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "Pricing table legible. CLAIM CHECK: 'about 90% less' is right for Haiku 5.5 (0.10->0.01) and conservative for Sonnet 5.5 ($2 -> $0.10 = 95%) / Opus 5.5 ($4 -> $0.20 = 95%); say 'up to 90% or more'. Prices are model-specific and change: expiry 14 d. No personal data, no banner."
+      },
+      "image_size": {
+        "w": 1512,
+        "h": 807
+      }
+    },
+    {
+      "id": "ep3-memory-docs",
+      "episode": "ctx-tips",
+      "lang": "en",
+      "scene_hint": [
+        4,
+        5
+      ],
+      "claim": "CLAUDE.md = persistent instructions Claude reads every session",
+      "source_url": "https://code.claude.com/docs/en/memory",
+      "source_title": "Claude Code Docs: How Claude remembers your project",
+      "publisher": "Anthropic",
+      "method": "page",
+      "viewport": {
+        "w": 1512,
+        "h": 807,
+        "dpr": 1,
+        "note": "desktop Chrome window, logged out"
+      },
+      "file": "ep3-memory-docs.png",
+      "focus_box": [
+        0.3,
+        0.14,
+        0.42,
+        0.4
+      ],
+      "highlights": [
+        {
+          "type": "box",
+          "box": [
+            0.305,
+            0.425,
+            0.375,
+            0.045
+          ],
+          "label": "CLAUDE.md files"
+        }
+      ],
+      "captured_at": "2026-12-02",
+      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "attribution": "Source: Claude Code Docs: How Claude remembers your project - Anthropic (https://code.claude.com/docs/en/memory), captured 2026-12-02",
+      "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
+      "expires_days": 30,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "Shows CLAUDE.md files = persistent instructions + auto memory; legible; logged-out; cursor visible near 'Auto memory' (outside highlight)."
+      },
+      "image_size": {
+        "w": 1512,
+        "h": 807
+      }
+    },
+    {
+      "id": "setup-install-claude-code-docs",
+      "episode": "setup",
+      "lang": "en",
+      "scene_hint": [],
+      "claim": "Official install command for Claude Code (macOS/Linux/WSL)",
+      "source_url": "https://code.claude.com/docs/en/overview",
+      "source_title": "Claude Code Docs: Overview - Get started",
+      "publisher": "Anthropic",
+      "method": "page",
+      "viewport": {
+        "w": 1554,
+        "h": 784,
+        "dpr": 1,
+        "note": "desktop Chrome window, logged out"
+      },
+      "file": "setup-install-claude-code-docs.png",
+      "focus_box": [
+        0.3,
+        0.6,
+        0.4,
+        0.18
+      ],
+      "highlights": [
+        {
+          "type": "box",
+          "box": [
+            0.306,
+            0.675,
+            0.375,
+            0.065
+          ],
+          "label": "install"
+        }
+      ],
+      "captured_at": "2026-12-02",
+      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "attribution": "Source: Claude Code Docs: Overview - Get started - Anthropic (https://code.claude.com/docs/en/overview), captured 2026-12-02",
+      "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
+      "expires_days": 14,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "macOS/Linux/WSL install line 'curl -fsSL https://claude.ai/install.sh | bash' legible; logged-out. Re-check before each use: install methods change."
+      },
+      "image_size": {
+        "w": 1554,
+        "h": 784
+      }
+    },
+    {
+      "id": "ep4-agents-effective-agents",
+      "episode": "agents",
+      "lang": "en",
+      "scene_hint": [
+        4,
+        5,
+        7
+      ],
+      "claim": "An agent is an LLM using tools in a loop with feedback from the environment",
+      "source_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "source_title": "Anthropic Engineering: Building effective agents",
+      "publisher": "Anthropic",
+      "method": "page",
+      "viewport": {
+        "w": 1554,
+        "h": 784,
+        "dpr": 1,
+        "note": "desktop Chrome window, logged out"
+      },
+      "file": "ep4-agents-effective-agents.png",
+      "focus_box": [
+        0.3,
+        0.5,
+        0.4,
+        0.5
+      ],
+      "highlights": [
+        {
+          "type": "box",
+          "box": [
+            0.31,
+            0.555,
+            0.38,
+            0.135
+          ],
+          "label": "LLMs using tools in a loop"
+        }
+      ],
+      "captured_at": "2026-12-02",
+      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "attribution": "Source: Anthropic Engineering: Building effective agents - Anthropic (https://www.anthropic.com/engineering/building-effective-agents), captured 2026-12-02",
+      "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
+      "expires_days": 30,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "Paragraph: agents are 'LLMs using tools based on environmental feedback in a loop' + Human/LLM/Environment diagram top visible. Page is Dec-2024 article with update note; keep caption to a short paraphrase."
+      },
+      "image_size": {
+        "w": 1554,
+        "h": 784
+      }
+    },
+    {
+      "id": "ep5-rag-contextual-retrieval",
+      "episode": "rag",
+      "lang": "en",
+      "scene_hint": [
+        4,
+        5,
+        7
+      ],
+      "claim": "RAG retrieves relevant info from a knowledge base and appends it to the prompt",
+      "source_url": "https://www.anthropic.com/news/contextual-retrieval",
+      "source_title": "Anthropic: Introducing Contextual Retrieval",
+      "publisher": "Anthropic",
+      "method": "page",
+      "viewport": {
+        "w": 1554,
+        "h": 784,
+        "dpr": 1,
+        "note": "desktop Chrome window, logged out"
+      },
+      "file": "ep5-rag-contextual-retrieval.png",
+      "focus_box": [
+        0.3,
+        0.36,
+        0.4,
+        0.24
+      ],
+      "highlights": [
+        {
+          "type": "box",
+          "box": [
+            0.31,
+            0.4,
+            0.38,
+            0.17
+          ],
+          "label": "RAG"
+        }
+      ],
+      "captured_at": "2026-12-02",
+      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "attribution": "Source: Anthropic: Introducing Contextual Retrieval - Anthropic (https://www.anthropic.com/news/contextual-retrieval), captured 2026-12-02",
+      "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
+      "expires_days": 30,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "RAG definition paragraph legible; matches 'search first, then answer'. No personal data; sticky header only has site nav."
+      },
+      "image_size": {
+        "w": 1554,
+        "h": 784
+      }
+    },
+    {
+      "id": "gh-claude-code-repo",
+      "episode": "setup",
+      "lang": "en",
+      "scene_hint": [],
+      "claim": "A real public GitHub repo page: files, stars, README link (anthropics/claude-code)",
+      "source_url": "https://github.com/anthropics/claude-code",
+      "source_title": "GitHub: anthropics/claude-code",
+      "publisher": "GitHub (anthropics/claude-code)",
+      "method": "page",
+      "viewport": {
+        "w": 1554,
+        "h": 784,
+        "dpr": 1,
+        "note": "desktop Chrome window, logged out"
+      },
+      "file": "gh-claude-code-repo.png",
+      "focus_box": [
+        0.17,
+        0.12,
+        0.66,
+        0.88
+      ],
+      "highlights": [
+        {
+          "type": "box",
+          "box": [
+            0.6,
+            0.135,
+            0.065,
+            0.04
+          ],
+          "label": "stars"
+        }
+      ],
+      "captured_at": "2026-12-02",
+      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "attribution": "Source: GitHub: anthropics/claude-code - GitHub (anthropics/claude-code) (https://github.com/anthropics/claude-code), captured 2026-12-02",
+      "license_note": "Repo content under its own LICENSE (see repo); short-lived commentary use, credit in description.",
+      "expires_days": 7,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "Repo file list, stars 157.8k, README link visible. Header bar (viewer avatar/notification icons of the logged-in browser) blanked by mask_rects; no private data left. Cursor visible (outside focus)."
+      },
+      "mask_rects": [
+        [
+          0,
+          0,
+          1,
+          0.105,
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      ],
+      "image_size": {
+        "w": 1554,
+        "h": 784
+      }
+    },
+    {
+      "id": "gh-claude-code-readme",
+      "episode": "setup",
+      "lang": "en",
+      "scene_hint": [],
+      "claim": "The repo README: what the tool is, demo image, get-started section",
+      "source_url": "https://github.com/anthropics/claude-code#readme",
+      "source_title": "GitHub: anthropics/claude-code README",
+      "publisher": "GitHub (anthropics/claude-code)",
+      "method": "element",
+      "viewport": {
+        "w": 1554,
+        "h": 784,
+        "dpr": 1,
+        "note": "desktop Chrome window, logged out"
+      },
+      "file": "gh-claude-code-readme.png",
+      "focus_box": [
+        0.19,
+        0.1,
+        0.45,
+        0.66
+      ],
+      "highlights": [
+        {
+          "type": "box",
+          "box": [
+            0.2,
+            0.12,
+            0.44,
+            0.1
+          ]
+        }
+      ],
+      "captured_at": "2026-12-02",
+      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "attribution": "Source: GitHub: anthropics/claude-code README - GitHub (anthropics/claude-code) (https://github.com/anthropics/claude-code#readme), captured 2026-12-02",
+      "license_note": "Repo content under its own LICENSE (see repo); short-lived commentary use, credit in description.",
+      "expires_days": 7,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "README top + demo image + 'Get started'. Demo image contains the path '/Users/boris/...' from Anthropic's own public README (not ours). No account UI."
+      },
+      "element": "article.markdown-body",
+      "image_size": {
+        "w": 1554,
+        "h": 784
+      }
+    },
+    {
+      "id": "ep3-claudemd-real-excerpt",
+      "episode": "ctx-tips",
+      "lang": "en",
+      "scene_hint": [
+        4,
+        5,
+        9,
+        10
+      ],
+      "claim": "A real CLAUDE.md from a public repo: plain rules the AI reads first",
+      "source_url": "https://github.com/anthropics/claude-code/blob/main/CLAUDE.md",
+      "source_title": "anthropics/claude-code CLAUDE.md (first 16 lines)",
+      "publisher": "GitHub (anthropics/claude-code)",
+      "method": "terminal",
+      "terminal": {
+        "command": "curl -s https://raw.githubusercontent.com/anthropics/claude-code/main/CLAUDE.md | head -16",
+        "output_file": "raw/ep3-claudemd-real.txt",
+        "title": "bash",
+        "max_cols": 72,
+        "font_px": 19,
+        "rerun": true
+      },
+      "file": "ep3-claudemd-real-excerpt.png",
+      "focus_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "highlights": [],
+      "captured_at": "2026-12-02",
+      "capture_tool": "real command output, rendered by scripts/capture_shots.py",
+      "attribution": "Source: anthropics/claude-code CLAUDE.md (github.com/anthropics/claude-code), captured 2026-12-02",
+      "license_note": "Excerpt (16 lines) of a public repo file; see repo LICENSE; commentary use.",
+      "expires_days": 60,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "Real output of the shown curl|head command (16 lines of a real public CLAUDE.md); legible; nothing invented."
+      },
+      "image_size": {
+        "w": 848,
+        "h": 840
+      }
+    },
+    {
+      "id": "setup-github-api-repo",
+      "episode": "setup",
+      "lang": "en",
+      "scene_hint": [],
+      "claim": "Real numbers for a public repo read from the GitHub API (stars change daily)",
+      "source_url": "https://api.github.com/repos/anthropics/claude-code",
+      "source_title": "GitHub REST API: repos/anthropics/claude-code",
+      "publisher": "GitHub",
+      "method": "terminal",
+      "terminal": {
+        "command": "curl -s https://api.github.com/repos/anthropics/claude-code | grep -E '\"(full_name|stargazers_count|forks_count|default_branch|pushed_at)\"'",
+        "output_file": "raw/gh-api-repo.txt",
+        "title": "bash",
+        "max_cols": 72,
+        "font_px": 19,
+        "rerun": true
+      },
+      "file": "setup-github-api-repo.png",
+      "focus_box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "highlights": [],
+      "captured_at": "2026-12-02",
+      "capture_tool": "real command output, rendered by scripts/capture_shots.py",
+      "attribution": "Source: GitHub REST API api.github.com/repos/anthropics/claude-code, captured 2026-12-02",
+      "license_note": "Public API facts; numbers change daily.",
+      "expires_days": 3,
+      "check": {
+        "status": "ok",
+        "checked_at": "2026-12-02",
+        "notes": "Real grep of the real API JSON (command re-run in capture); legible; numbers are dated 2026-12-02."
+      },
+      "image_size": {
+        "w": 848,
+        "h": 336
+      }
+    }
+  ]
+}

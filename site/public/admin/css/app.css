@@ -165,3 +165,16 @@ details.adv{border-top:1px solid var(--line);padding-top:8px}details.adv summary
 .bl{display:grid;grid-template-columns:90px 1fr 54px;gap:8px;align-items:center;font-size:12px;padding:3px 0}.bt{height:6px;background:var(--panel2);border-radius:9px;overflow:hidden}.bt i{display:block;height:100%;background:var(--ac)}.bl b{text-align:right;font-weight:500}
 .steps{margin:8px 0 0;padding-left:20px;line-height:1.6}.steps li{margin:4px 0}
 @media(max-width:900px){.krow{grid-template-columns:1fr}.kact{grid-column:1;grid-row:auto;justify-content:flex-start}.bigrow .v{font-size:20px}}
+/* v4 */
+.adm-tag{font:600 9.5px var(--mono);letter-spacing:.08em;color:var(--ac-t);border:1px solid var(--ac);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.nav .gh{font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);opacity:.75;padding:12px 9px 4px}
+.nav .cnt.bad{color:var(--bad);border-color:rgba(248,113,113,.45)}
+.sysban{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:var(--fg);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.sysban b{color:var(--bad)}.sysban .btn{margin-left:auto}
+.cmdk{gap:8px;min-width:190px;justify-content:flex-start;color:var(--mut)}.cmdk kbd{margin-left:auto;font:500 10.5px var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.pal{width:min(560px,92vw)}.pal input{width:100%;font:500 15px var(--hd);padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--fg);outline:none}.pal input:focus{border-color:var(--ac)}
+#pl{max-height:50vh;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:2px}
+.pitem{display:flex;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;color:var(--fg);padding:9px 10px;border-radius:6px;cursor:pointer;font:500 13.5px var(--hd)}.pitem.on,.pitem:hover{background:var(--ac-bg);color:var(--ac-t)}
+@media(max-width:900px){.cmdk{min-width:0}.cmdk-t,.cmdk kbd,.hide-s{display:none}}
+.alert b{font:600 14px var(--hd);display:block}.alert .sub{font:400 12px var(--hd)}
+dialog:has(.pal){overflow-x:hidden}.pal{width:min(520px,78vw)}

@@ -45,12 +45,19 @@
    "say": "You repeat the same rules every time."
   },
   {
-   "v": "big",
+   "v": "vis",
    "step": 2,
-   "value": "CLAUDE.md",
-   "label": "project instructions file",
+   "say": "Create a file called CLAUDE dot m d.",
    "sub": "A plain text file in your project",
-   "say": "Create a file called CLAUDE dot m d."
+   "brand": [
+    "claude"
+   ],
+   "visual": {
+    "kind": "shock",
+    "value": "CLAUDE.md",
+    "label": "project instructions file",
+    "color": "cyan"
+   }
   },
   {
    "v": "bar",

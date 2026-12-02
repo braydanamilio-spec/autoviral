@@ -17,21 +17,16 @@ jobs:
         with: { python-version: "3.12" }
       - run: python3 pipeline/selftest.py
       - name: Plan + hand-off
-        run: python3 pipeline/run.py publish
+        run: python3 pipeline/run.py publish | tee "$RUNNER_TEMP/publish.log"
       - name: Commit
-        id: commit
         run: |
           git config user.name "autoviral-news-bot"; git config user.email "news-bot@users.noreply.github.com"
-          git add pipeline/data render site/content
+          git add -A pipeline/data render site/content
           if git diff --cached --quiet; then echo "nothing to hand off"; else
-            git commit -m "news: hand-off approved items" && git pull --rebase -q && git push && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Dispatch renders (only when this run handed something off)
-        if: ${{ steps.commit.outputs.changed == 'true' }}
+            git commit -m "news: hand-off approved items"
+            for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*5)); done; fi
+      - name: Dispatch renders (only commands printed by THIS run)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          test -f pipeline/data/plan.json || { echo "no plan"; exit 0; }
-          python3 - <<'PY' > $RUNNER_TEMP/cmds.sh
-          import json; p = json.load(open("pipeline/data/plan.json"))
-          print("\n".join(p["render"]))
-          PY
-          bash $RUNNER_TEMP/cmds.sh
+          grep '^gh workflow run ' "$RUNNER_TEMP/publish.log" > "$RUNNER_TEMP/cmds.sh" || { echo "no render commands this run"; exit 0; }
+          bash "$RUNNER_TEMP/cmds.sh"

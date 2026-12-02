@@ -129,13 +129,15 @@ def crawl_source(src, cache, fetch=None):
             return [], "robots_disallow"
         _polite(src["url"])
         st, h, body = C.http_get(src["url"], etag=ent.get("etag"), last_mod=ent.get("lm"))
-    ent["last_fetch"] = time.time()
     if st == 304:
+        ent["last_fetch"] = time.time()
         cache[src["id"]] = ent
         return [], "not_modified"
+    items = _filter(parse_feed(body, src), src)          # parse FIRST: a failed parse must not store the ETag (else 304 hides it forever)
+    ent["last_fetch"] = time.time()
     ent["etag"], ent["lm"] = h.get("etag"), h.get("last-modified")
     cache[src["id"]] = ent
-    return _filter(parse_feed(body, src), src), "ok"
+    return items, "ok"
 
 
 def merge(store: dict, src, items, now):
@@ -173,9 +175,12 @@ def run(only=None, force=False, max_sources=None, fetch=None, items_path=ITEMS, 
     cache = C.load(cache_path, {})
     store = {x["id"]: x for x in (C.load(items_path, {}).get("items", []))}
     log, done = [], 0
+    t_start = time.time()
+    budget_s = float(os.environ.get("NEWS_CRAWL_BUDGET", "480"))   # whole-run deadline (job timeout is 12 min)
+    srcs = sorted(srcs, key=lambda x: cache.get(x["id"], {}).get("last_fetch", 0))   # starved sources first
     for src in srcs:
         sid = src["id"]
-        h = health.get(sid, {"status": "ok", "fails": 0})
+        h = health.get(sid, {"status": "ok"})
         if only and sid not in only:
             continue
         if not src.get("enabled", True) or h.get("disabled"):
@@ -185,26 +190,26 @@ def run(only=None, force=False, max_sources=None, fetch=None, items_path=ITEMS, 
             continue
         if max_sources and done >= max_sources:
             break
+        if not fetch and time.time() - t_start > budget_s:
+            log.append("deadline reached (%ds): remaining sources next run" % budget_s)
+            break
         done += 1
+        ent = cache.setdefault(sid, {})
         try:
             items, st = crawl_source(src, cache, fetch)
             n = merge(store, src, items, now)
             log.append("%-20s %-14s +%d" % (sid, st, n))
-            if st in ("ok", "not_modified"):
-                h = {"status": "ok", "fails": 0}
-            else:
-                h = {"status": st, "fails": h.get("fails", 0) + 1}
+            err = None if st in ("ok", "not_modified") else st
         except Exception as e:  # one broken source must never stop the run
-            h = {"status": "error", "fails": h.get("fails", 0) + 1, "error": str(e)[:80]}
+            err = "error"
             log.append("%-20s ERROR %s" % (sid, str(e)[:80]))
-        if h["fails"] >= MAX_FAILS:
-            h["disabled"] = True
-        old = health.get(sid, {"status": "ok", "fails": 0})
-        # only record on transition so the committed file is stable (fails counted in cache otherwise)
-        if h["status"] != old.get("status") or h.get("disabled") != old.get("disabled") or h["fails"] in (MAX_FAILS,):
-            health[sid] = h
-        elif h["status"] != "ok":
-            cache.setdefault(sid, {})["fails"] = h["fails"]
+        cache.setdefault(sid, {})   # crawl_source may have replaced it
+        ent = cache[sid]
+        ent["fails"] = (ent.get("fails", 0) + 1) if err else 0       # persisted in the Actions cache between runs
+        # committed health only records durable states (>=3 consecutive failures, or disabled at MAX_FAILS) => no commit churn
+        rec = {"status": err, "disabled": True} if (err and ent["fails"] >= MAX_FAILS) else ({"status": err} if (err and ent["fails"] >= 3) else {"status": "ok"})
+        if rec != {k: v for k, v in h.items() if k in ("status", "disabled")}:
+            health[sid] = rec
     prune(store, now)
     os.makedirs(os.path.dirname(cache_path), exist_ok=True)
     json.dump(cache, open(cache_path, "w"))
@@ -271,6 +276,14 @@ def selftest():
         log2, ch2 = run(fetch=fetch, items_path=ip, health_path=hp, cache_path=cp)
         assert not ch2, "second identical run must not change files: %s" % log2
         assert any(e == "W/1" for _, e in calls), "conditional GET sends ETag"
+        # failures persist + auto-disable; failed parse does not store ETag
+        bad_src = [{"id": "dead", "org": "d", "category": "official_blog", "lang": "en", "kind": "rss", "url": "https://t/dead", "max_items": 5}]
+        C.load = lambda p, default=None: {"sources": bad_src} if p == real else orig(p, default)
+        junk = lambda url, etag, lm: (200, {"etag": "BAD"}, b"<rss><channel><item>")
+        for _ in range(MAX_FAILS):
+            run(fetch=junk, force=True, items_path=ip, health_path=hp, cache_path=cp)
+        assert json.load(open(hp)).get("dead", {}).get("disabled") is True, json.load(open(hp))
+        assert json.load(open(cp))["dead"].get("etag") != "BAD", "ETag stored after failed parse"
     finally:
         C.load = orig
     print("crawl selftest OK")

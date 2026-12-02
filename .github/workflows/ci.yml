@@ -1,0 +1,160 @@
+name: ci
+# Quality gates on GitHub's free runners (never on the owner's Mac). Path-filtered + cached.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['pipeline/data/**', 'out/**']   # bot commits (news-crawl) do not trigger CI
+  pull_request:
+  schedule:
+    - cron: '17 3 * * *'      # nightly full run
+    - cron: '41 4 * * 1'      # weekly: price/limit freshness
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      site: ${{ steps.f.outputs.site }}
+      render: ${{ steps.f.outputs.render }}
+      pipeline: ${{ steps.f.outputs.pipeline }}
+      always: ${{ steps.f.outputs.always }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: f
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            site: ['site/**', 'tests/**', 'brand/**', 'docs/SITE.md']
+            render: ['render/**', 'tests/**']
+            pipeline: ['pipeline/**', 'prompts/**', 'tests/**']
+            always: ['.github/**', 'scripts/**', 'config/**', 'cloudflare/**', 'tests/**', '*.json']
+
+  lint:
+    # fast: always runs (cheap)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install pyyaml pyflakes shellcheck-py
+      - name: Workflow YAML + security lint
+        run: python3 tests/check_workflows.py
+      - name: JSON validity
+        run: python3 tests/check_json.py
+      - name: Python compile
+        run: python3 -m compileall -q render pipeline site scripts tests brand
+      - name: Pyflakes (undefined names / syntax; unused imports are noise)
+        run: |
+          git ls-files '*.py' | xargs python3 -m pyflakes 2>&1 | grep -v -e 'imported but unused' -e 'assigned to but never used' -e 'unable to detect undefined names' -e 'f-string is missing placeholders' | tee /tmp/pyflakes.txt || true
+          test ! -s /tmp/pyflakes.txt
+      - name: Shell syntax (+ shellcheck warnings)
+        run: bash tests/check_shell.sh
+      - name: Node syntax of worker/dashboard JS
+        run: |
+          for f in $(git ls-files 'cloudflare/*.js' 'site/static/*.js' 'dashboard/*.js' 'site/apps/**/*.js' 'site/tools/**/*.js'); do node --check "$f" 2>&1 | head -5 || true; done
+          fail=0; for f in $(git ls-files 'cloudflare/*.js' 'site/static/sw.js'); do node --check "$f" || fail=1; done; exit $fail
+      - name: Secret / email scan (same regex as scripts/sync.sh)
+        run: bash tests/scan_secrets.sh
+      - name: Licence / attribution manifests
+        run: python3 tests/check_licenses.py
+
+  render:
+    needs: changes
+    if: needs.changes.outputs.render == 'true' || needs.changes.outputs.always == 'true' || github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-core && pip install pillow
+      - name: Collision test (--check) on all Short scripts
+        working-directory: render
+        run: python3 render.py --check $(ls *.json | grep -v -e voice.json -e '^_')
+      - name: Direct-style lint (--direct, warnings; fails only on brand/logo errors)
+        working-directory: render
+        run: python3 render.py --direct $(ls *.json | grep -v -e voice.json -e '^_')
+
+  pipeline:
+    needs: changes
+    if: needs.changes.outputs.pipeline == 'true' || needs.changes.outputs.always == 'true' || github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python3 pipeline/selftest.py
+
+  site:
+    needs: changes
+    if: needs.changes.outputs.site == 'true' || needs.changes.outputs.always == 'true' || github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Build site
+        run: python3 site/build.py
+      - name: Build tools hub (if present)
+        run: test -f site/apps/build_apps.py && python3 site/apps/build_apps.py || true
+      - name: SEO audit (FAIL must be 0)
+        run: python3 site/seo_audit.py | tee /tmp/seo.txt; grep -q 'FAIL=0' /tmp/seo.txt
+      - name: Broken internal links
+        run: python3 tests/check_links.py site/public
+      - name: Size budgets (<150KB/page, repo size)
+        run: python3 tests/check_budget.py site/public
+      - name: Committed site/public is up to date with the generator
+        run: git diff --stat --exit-code -- site/public | tail -20
+        continue-on-error: true   # advisory until the website session confirms the build is deterministic
+      - uses: actions/upload-artifact@v4
+        with: { name: site-public, path: site/public, retention-days: 3 }
+
+  content-lint:
+    # docs/CONTENT-STANDARD.md mechanical checks. Report-only until the content upgrade lands, then switch to --strict.
+    needs: changes
+    if: needs.changes.outputs.site == 'true' || github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Content standard lint (Go deeper, sources + verified date, example, filler, duplicates)
+        run: python3 tests/check_content.py   # add --strict to make it a gate
+
+  lighthouse:
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: site-public, path: site/public }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Lighthouse CI (home, article, tools, ar, ja, 404; perf>=95 a11y>=95)
+        run: npx --yes @lhci/cli@0.14.0 autorun --config=tests/lighthouserc.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lighthouse, path: .lighthouseci, retention-days: 7 }
+
+  data-freshness:
+    # weekly (and on demand): prices / limits must stay verified
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Validate models.json and warn when older than 14 days
+        run: |
+          python3 site/apps/check_data.py --max-age 14 | tee /tmp/fresh.txt
+          if grep -qi 'verified .* days ago' /tmp/fresh.txt; then echo "::warning::price/limit data is stale - re-verify provider pages"; fi

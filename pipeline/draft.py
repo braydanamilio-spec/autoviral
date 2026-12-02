@@ -34,8 +34,11 @@ def parse_json(raw: str):
     except ValueError:
         a, b = s.find("{"), s.rfind("}")
         if a >= 0 and b > a:
-            return json.loads(s[a:b + 1])
-        raise DraftError("provider returned no JSON")
+            try:
+                return json.loads(s[a:b + 1])
+            except ValueError:
+                pass
+        raise DraftError("provider returned invalid/truncated JSON")
 
 
 # ------------------------------------------------------------------ providers
@@ -45,16 +48,27 @@ class Provider:
         raise NotImplementedError
 
 
+class QuotaExhausted(DraftError):
+    """Daily free-tier quota is gone: abort the whole run (retrying only burns minutes)."""
+
+
 def _post_json(url, body, headers, timeout=180, retries=4):
+    import budget
     for i in range(retries):
+        budget.note_llm(1)                                   # count real HTTP requests, not estimates
         req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", "User-Agent": C.UA, **headers})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 503) and i < retries - 1:
-                time.sleep(min(90, 15 * (i + 1))); continue
-            raise DraftError("LLM HTTP %s %s" % (e.code, e.read()[:160].decode("utf-8", "replace")))
+            txt = e.read()[:400].decode("utf-8", "replace")
+            if e.code == 429 and re.search(r"(?i)per.?day|daily|PerDay", txt):
+                raise QuotaExhausted("LLM daily quota exhausted: " + txt[:120])
+            if e.code in (429, 500, 502, 503, 504) and i < retries - 1:
+                ra = e.headers.get("Retry-After", "")
+                time.sleep(min(120, max(int(ra) if ra.isdigit() else 0, 60 if e.code == 429 else 10 * (i + 1))))
+                continue
+            raise DraftError("LLM HTTP %s %s" % (e.code, txt[:160]))
         except (urllib.error.URLError, TimeoutError) as e:
             if i == retries - 1: raise DraftError("LLM network error %s" % e)
             time.sleep(5 * (i + 1))
@@ -76,6 +90,8 @@ class GeminiProvider(Provider):
                         "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json", "maxOutputTokens": 16000}},
                        {"x-goog-api-key": self.key})
         try:
+            if r["candidates"][0].get("finishReason") not in (None, "STOP"):
+                raise DraftError("Gemini finishReason=%s (truncated/blocked output)" % r["candidates"][0].get("finishReason"))
             return "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
         except (KeyError, IndexError):
             raise DraftError("Gemini returned no candidates (safety block or quota): %s" % json.dumps(r)[:200])
@@ -133,7 +149,7 @@ FX = {  # per-language canned sentences (test-only content; every bundle is flag
 def fixture_bundle(story, items, fs, lang):
     t, g = FX[lang], G["sections"][lang]
     urls = [i["url"] for i in items]
-    body = "\n\n".join([t["intro"], "## " + g["new"], t["new"], "## " + g["why"], t["why"], "## " + g["try"], t["try_"], "## " + g["faq"], "### " + t["faq_q"], t["faq_a"],
+    body = "\n\n".join([t["intro"], "## " + g["new"], t["new"], "## " + g["why"], t["why"], "## " + g["deeper"], "### " + t["c_title"] + "\n\n" + t["why"] + " 3.", "### " + t["r_title"] + "\n\n" + t["why"], "## " + g["try"], t["try_"], "## " + g["week"], "\n".join("- [ ] " + x for x in t["c_items"]), "## " + g["unknown"], t["faq_a"], "## " + g["faq"], "### " + t["faq_q"], t["faq_a"],
                         "## " + g["sources"], "\n".join("- " + u for u in urls), G["article_note"][lang]])
     st = G["steps"][lang]
     sc = [{"v": "hook", "step": 0, "lines": t["hook"], "say": t["hook_say"]},
@@ -142,6 +158,7 @@ def fixture_bundle(story, items, fs, lang):
           {"v": "question", "step": 1, "text": t["q_text"], "sub": t["stamp_sub"], "say": t["q_say"]},
           {"v": "checklist", "step": 2, "show": 1, "title": t["c_title"], "items": t["c_items"], "sub": t["c_items"][0], "say": t["c_say"]},
           {"v": "recap", "step": 3, "title": t["r_title"], "items": t["r_items"], "sub": t["r_title"], "say": t["r_say"]},
+          {"v": "stamp", "step": 3, "word": g["sources"].upper()[:12], "sub": "example.com", "say": t["r_say"]},
           {"v": "next", "step": 3, "title": t["n_title"], "hint": t["n_hint"], "sub": t["n_hint"], "say": t["n_say"]}]
     chap = [{"title": "Intro", "intro": True, "scenes": [{"v": "title", "lines": ["NEW", "RELEASE"], "tag": t["stamp_sub"][:30], "say": t["hook_say"]}, {"v": "quote", "tag": g["new"].upper()[:20], "text": t["stamp_sub"], "say": t["intro"]}]},
             {"title": g["new"], "scenes": [{"v": "points", "title": g["new"][:24], "items": t["r_items"], "say": t["new"].replace("[c1][c2]", "")}]},
@@ -150,18 +167,20 @@ def fixture_bundle(story, items, fs, lang):
             {"title": t["r_title"], "scenes": [{"v": "points", "title": t["r_title"], "items": t["r_items"], "say": t["r_say"] + " " + t["n_say"]}]}]
     meta = build_meta_fields(story, items, lang, {"yt_title": G["title_templates"][lang].format(E="Model X"), "seo_title": G["title_templates"][lang].format(E="Model X")[:60], "meta_description": t["intro"][:158].rsplit(" ", 1)[0] + "."}, urls)
     return {"fixture": True, "claims": fs["claims"], "article": {"title": meta["seo_title"], "description": meta["meta_description"][:160], "slug": "model-x-whats-new-" + lang.lower().replace("-", ""), "body_md": body},
-            "short": {"title": meta["yt_title"], "steps": st, "scenes": sc}, "long": {"title": meta["yt_title"], "thumb": {"line1": "MODEL X", "line2": "IS HERE", "badge": "!", "tag": "AI NEWS"}, "chapters": chap}, "meta": meta}
+            "value": {"elements": ["table"], "notes": "fixture", "limits": t["faq_a"], "tested": "untested template"}, "short": {"title": meta["yt_title"], "steps": st, "scenes": sc}, "long": {"title": meta["yt_title"], "thumb": {"line1": "MODEL X", "line2": "IS HERE", "badge": "!", "tag": "AI NEWS"}, "chapters": chap}, "meta": meta}
 
 
 class FixtureProvider(Provider):
     name = "fixture"
     def factsheet(self, story, items):
-        cl = [{"id": "c%d" % (i + 1), "text": txt, "source_url": it["url"], "section": sec} for i, (it, txt, sec) in enumerate(
+        cl = [{"id": "c%d" % (i + 1), "text": txt, "source_url": it["url"], "section": sec, "verified": "2026-12-02"} for i, (it, txt, sec) in enumerate(
             [(items[0], "Acme announced Model X", "new"), (items[-1], "Model X can be used through the Acme API", "new"), (items[0], "A larger context lets a model read longer documents", "why"), (items[-1], "Developers can test it with a short document", "try")])]
         return {"headline": story["title"], "topic_summary": "Fixture", "claims": cl, "how_to_try": [], "unknowns": []}
     def complete(self, system, prompt, kind, key, ctx=None):
         fs = self.factsheet(ctx["story"], ctx["items"])
-        return json.dumps(fs if kind == "master" else {k: v for k, v in fixture_bundle(ctx["story"], ctx["items"], fs, ctx["lang"]).items() if k in ("article", "short", "long", "meta")})
+        if kind == "critic":
+            return json.dumps({"scores": {k: 1 for k in GT.CRITERIA}, "reasons": ["fixture critic: not a real review"]})
+        return json.dumps(fs if kind == "master" else {k: v for k, v in fixture_bundle(ctx["story"], ctx["items"], fs, ctx["lang"]).items() if k in ("article", "short", "long", "meta", "value")})
 
 
 # ------------------------------------------------------------------ pipeline
@@ -198,7 +217,12 @@ def validate_factsheet(fs, urls):
         if C.norm_url(c.get("source_url", "")) not in ok: raise DraftError("claim %s cites a URL outside the story sources" % c.get("id"))
         if not c.get("text") or c["id"] in seen: raise DraftError("bad claim " + str(c.get("id")))
         seen.add(c["id"])
+        c.setdefault("verified", C.now().strftime("%Y-%m-%d"))
     return fs
+
+
+def _is_corroborated(items):
+    return len({C.norm_url(i["url"]) for i in items}) >= 2
 
 
 def draft_story(story, items, provider, langs, fulltexts=None, base=None, cfg=None, sig=None, log=print):
@@ -206,6 +230,9 @@ def draft_story(story, items, provider, langs, fulltexts=None, base=None, cfg=No
     sid = story["id"]
     urls = sorted({i["url"] for i in items} | {story["url"]})
     ST.ensure_story(story, langs, base)
+    for k, a0 in ST.load_story(sid, base)["artifacts"].items():   # retry previously failed artifacts
+        if a0["state"] == "failed" and k.split(".")[0] in langs:
+            ST.set_state(sid, k, "queued", note="retry", base=base)
     d = ST.dir_for(sid, base)
     system = open(os.path.join(PROMPTS, "system.md"), encoding="utf-8").read()
     fs_path = os.path.join(d, "factsheet.json")
@@ -223,30 +250,42 @@ def draft_story(story, items, provider, langs, fulltexts=None, base=None, cfg=No
         sec = G["sections"][lang]
         prompt = _tpl("adapt.md", lang=lang, lang_name=LANG_NAME[lang], channel=cfg["channels"][lang], factsheet=json.dumps(fs, ensure_ascii=False),
                       primary=kw["keywords"]["primary"], secondary=", ".join(kw["keywords"]["secondary"][:8]), h_new=sec["new"], h_why=sec["why"], h_try=sec["try"],
-                      h_faq=sec["faq"], h_sources=sec["sources"], urls="\n".join(urls), article_note=G["article_note"][lang], disclosure=G["disclosure"][lang])
+                      h_faq=sec["faq"], h_deeper=sec["deeper"], h_week=sec["week"], h_unknown=sec["unknown"], h_sources=sec["sources"], urls="\n".join(urls), article_note=G["article_note"][lang], disclosure=G["disclosure"][lang])
         try:
             raw = provider.complete(system, prompt, "adapt", "%s.%s" % (sid, lang), {"story": story, "items": items, "lang": lang})
             out = parse_json(raw)
         except Pending:
             res[lang] = "pending"; continue
+        except QuotaExhausted:
+            raise
         except DraftError as e:
             for k in ST.KINDS: ST.set_state(sid, "%s.%s" % (lang, k), "failed", note=str(e)[:150], base=base)
             res[lang] = "failed: %s" % e; continue
         b = {"claims": fs["claims"], "article": out.get("article", {}), "short": out.get("short", {}), "long": out.get("long", {}),
-             "meta": build_meta_fields(story, items, lang, out.get("meta"), urls), "fixture": provider.name == "fixture"}
+             "value": out.get("value", {}), "meta": build_meta_fields(story, items, lang, out.get("meta"), urls), "fixture": provider.name == "fixture"}
         a = b["article"]
         if a.get("body_md") and G["article_note"][lang] not in a["body_md"]:
             a["body_md"] = a["body_md"].rstrip() + "\n\n" + G["article_note"][lang]
         C.save_if_changed(os.path.join(d, "draft.%s.json" % lang), b)
-        r = GT.run_gates(b, story, items, lang, fulltexts)
+        critic = None
+        if cfg.get("value", {}).get("llm_critic", True):
+            try:   # second opinion: other provider if NEWS_CRITIC_PROVIDER is set, else same provider with the adversarial critic prompt
+                cp = pick_provider(os.environ["NEWS_CRITIC_PROVIDER"]) if os.environ.get("NEWS_CRITIC_PROVIDER") else provider
+                craw = cp.complete("You are a strict reviewer. Output JSON only.", _tpl("critic.md", factsheet=json.dumps(fs, ensure_ascii=False)[:6000], article=a.get("body_md", "")[:12000],
+                                   narration=" ".join(GT.narration(b))[:6000]), "critic", "%s.%s.critic" % (sid, lang), {"story": story, "items": items, "lang": lang})
+                critic = parse_json(craw)
+            except (Pending, DraftError, ValueError, KeyError):
+                critic = None
+        r = GT.run_gates(b, story, items, lang, fulltexts, critic, cfg.get("value", {}).get("min_total", 11))
         C.save_if_changed(os.path.join(d, "gates.%s.json" % lang), r)
         for k in ST.KINDS:
             key = "%s.%s" % (lang, k)
             title = {"article": a.get("title"), "short": b["short"].get("title"), "long": b["long"].get("title")}[k]
-            ST.set_state(sid, key, "drafted", note=provider.name, extra={"title": title, "gates_ok": r["ok"], "path": "pipeline/data/items/%s/draft.%s.json" % (sid, lang)}, base=base)
+            ST.set_state(sid, key, "drafted", note=provider.name, extra={"title": title, "gates_ok": r["ok"], "value_score": r.get("value_score"), "value_ok": r.get("value_ok"), "path": "pipeline/data/items/%s/draft.%s.json" % (sid, lang)}, base=base)
             if r["ok"]:
-                ST.set_state(sid, key, "needs_review", base=base)
-                if cfg["auto_approve"].get(k):
+                vnote = "value %s/14%s" % (r.get("value_score"), "" if r.get("value_ok") else " BELOW STANDARD: " + "; ".join(r["checks"]["value"]["msgs"])[:150])
+                ST.set_state(sid, key, "needs_review", note=vnote, base=base)
+                if cfg["auto_approve"].get(k) and r.get("value_ok"):   # low value score => never auto-approved
                     ST.set_state(sid, key, "approved", by="auto", note="auto_approve[%s]" % k, base=base)
             else:
                 ST.set_state(sid, key, "blocked", note="; ".join(m for c in r["checks"].values() if not c["ok"] for m in c["msgs"])[:180], base=base)
@@ -270,23 +309,32 @@ def run_auto(provider_name=None, max_stories=None, langs=None, log=print):
     items = {i["id"]: i for i in C.load(os.path.join(C.DATA, "items.json"), {"items": []})["items"]}
     langs = langs or cfg["languages"]
     prov = pick_provider(provider_name)
-    todo = [s for s in stories if s["priority"] != "skip" and not ST.load_story(s["id"])]
+    def needs(s):                      # new story, or one with queued/failed artifacts (master/lang failure) and < 3 attempts
+        st = ST.load_story(s["id"])
+        return (not st) or (st.get("attempts", 0) < 3 and any(a["state"] in ("queued", "failed") for a in st["artifacts"].values()))
+    todo = [s for s in stories if s["priority"] != "skip" and needs(s)]
     if os.environ.get("NEWS_BREAKING_ONLY") == "true": todo = [s for s in todo if s["priority"] == "breaking"]
     todo.sort(key=lambda s: (s["priority"] != "breaking", -s["score"]))
     n = 0
     for s in todo[: (max_stories or cfg["budget"]["max_stories_drafted_per_day"])]:
-        calls = 1 + len(langs)
+        calls = 1 + len(langs) * (2 if cfg.get("value", {}).get("llm_critic", True) else 1)
         if not budget.can_draft(calls, s["priority"] == "breaking"):
             log("LLM/day budget reached"); break
         its = [items[i] for i in s["items"] if i in items]
+        if not _is_corroborated(its):
+            log("skip %s: needs >= 2 distinct source URLs (content standard)" % s["id"]); continue
         import crawl
         ft = [crawl.fetch_article_text(i["url"]) for i in its[:3]] if prov.name != "fixture" else []
         log("drafting %s [%s] %s" % (s["id"], s["priority"], s["title"][:60]))
+        ST.ensure_story(s, langs)
+        ss = ST.load_story(s["id"]); ss["attempts"] = ss.get("attempts", 0) + 1; C.save_if_changed(ST.path_for(s["id"]), ss)
         try:
             draft_story(s, its, prov, langs, ft, sig=K.Signals(), log=log)
+        except QuotaExhausted as e:
+            log("QUOTA EXHAUSTED, aborting run: %s" % e); break
         except (DraftError, Pending) as e:
             log("  stopped: %s" % e)
-        budget.note_llm(calls); n += 1
+        n += 1
     return n
 
 
@@ -316,9 +364,27 @@ def selftest():
     r2 = draft_story(st2, items, Echo(), ["en", "vi"], base=base, cfg=cfg, sig=sig, log=lambda *a: None)
     assert r2 == {"en": "ok", "vi": "ok"}, r2
     s2 = ST.load_story("s-echo0001", base)
+    assert "BELOW STANDARD" in s2["artifacts"]["en.short"]["history"][-1]["note"], s2["artifacts"]["en.short"]["history"][-1]
     assert s2["artifacts"]["en.short"]["state"] == "needs_review" and s2["artifacts"]["vi.long"]["state"] == "needs_review"
+    # auto-approve must NOT fire when value is below standard
+    cfg_auto = dict(cfg, auto_approve={"article": True, "short": True, "long": True})
+    draft_story({**story, "id": "s-auto0001"}, items, Echo(), ["en"], base=base, cfg=cfg_auto, sig=sig, log=lambda *a: None)
+    assert ST.load_story("s-auto0001", base)["artifacts"]["en.short"]["state"] == "needs_review", "low value must not auto-approve"
     try: validate_factsheet({"claims": [{"id": "c1", "text": "x", "source_url": "https://evil.example/x"}] * 3}, ["https://example.com/a"]); raise SystemExit("foreign url accepted")
     except DraftError: pass
+    try: parse_json('{"a": [1, 2'); raise SystemExit("truncated JSON accepted")
+    except DraftError: pass
+    # failed artifacts are retried
+    class Flaky(FixtureProvider):
+        name = "flaky"; n = 0
+        def complete(self, system, prompt, kind, key, ctx=None):
+            Flaky.n += 1
+            if kind == "adapt" and Flaky.n < 3: raise DraftError("boom")
+            return super().complete(system, prompt, kind, key, ctx)
+    st3 = {**story, "id": "s-flaky001"}
+    r3 = draft_story(st3, items, Flaky(), ["en"], base=base, cfg=cfg, sig=sig, log=lambda *a: None)
+    assert r3["en"].startswith("failed"), r3
+    assert draft_story(st3, items, Flaky(), ["en"], base=base, cfg=cfg, sig=sig, log=lambda *a: None)["en"] == "ok", "retry after failure"
     shutil.rmtree(base)
     print("draft selftest OK")
 

@@ -12,12 +12,12 @@
 <button class="btn hide" id="btn-other" style="margin-top:8px;width:100%;justify-content:center">Dùng tài khoản khác</button>
 <p class="sub" style="margin-top:18px"><a href="https://aistepguide.com">← Về website</a></p></main></div>
 <div class="app">
-<aside class="side"><div class="brand"><i>▶</i> AutoViral Studio</div>
+<aside class="side"><div class="brand"><i>▶</i> AutoViral <span class="adm-tag">ADMIN</span></div>
 <nav class="nav" id="nav" aria-label="Main"></nav>
 <div class="sfoot"><div class="row"><button class="btn sm" id="themebtn" title="t">◐ <span class="mono">T</span></button><button class="btn sm" id="langbtn" title="Language">VI</button><button class="btn sm hide" id="outbtn">⎋</button></div><div id="mode" class="mono" style="font-size:10.5px;word-break:break-all"></div><div id="age" class="mono" style="font-size:10px"></div></div></aside>
 <div class="main">
-<header class="top"><button class="btn ic menu-btn" aria-label="Menu">☰</button><h1 id="title"></h1><div class="sp"></div><label class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="Lọc kênh, video…" aria-label="Search"><kbd>/</kbd></label><button class="btn ic" id="refbtn" title="r" aria-label="Refresh">⟳</button></header>
-<main class="content"><div class="banner hide" id="banner"></div><div id="view"></div></main>
+<header class="top"><button class="btn ic menu-btn" aria-label="Menu">☰</button><h1 id="title"></h1><div class="sp"></div><button class="btn cmdk" id="cmdk" aria-label="Go to"><span aria-hidden="true">⌕</span><span class="cmdk-t">Đi tới…</span><kbd>⌘K</kbd></button><a class="btn sm hide-s" href="https://aistepguide.com" target="_blank" rel="noopener">↗ Website</a><label class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="Lọc kênh, video…" aria-label="Search"><kbd>/</kbd></label><button class="btn ic" id="refbtn" title="r" aria-label="Refresh">⟳</button></header>
+<main class="content"><div class="sysban hide" id="sysban" role="alert"></div><div class="banner hide" id="banner"></div><div id="view"></div></main>
 </div></div>
 <nav class="tabbar" id="tabbar" aria-label="Tabs"></nav>
 <dialog id="dlg"></dialog>
@@ -31,6 +31,6 @@ if(window.FIREBASE_CONFIG&&!new URLSearchParams(location.search).get('demo')){tr
  const app=A.initializeApp(window.FIREBASE_CONFIG);
  window.__fb={A,Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
 }catch(e){console.warn("Firebase load failed",e)}}
-for(const s of ["js/i18n.js","js/demo.js","js/vault.js","js/core.js","js/views.js","js/views2.js","js/app.js"]){await new Promise((ok,no)=>{const e=document.createElement("script");e.src=s;e.onload=ok;e.onerror=no;document.body.appendChild(e)})}
+for(const s of ["js/i18n.js","js/demo.js","js/vault.js","js/core.js","js/views.js","js/views2.js","js/views3.js","js/app.js"]){await new Promise((ok,no)=>{const e=document.createElement("script");e.src=s;e.onload=ok;e.onerror=no;document.body.appendChild(e)})}
 </script>
 </body></html>

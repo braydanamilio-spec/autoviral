@@ -83,6 +83,21 @@
   },
   {
    "v": "vis",
+   "step": 0,
+   "say": "It happens in ChatGPT, Claude, Gemini. All of them.",
+   "sub": "It happens in *ChatGPT*, *Claude*, *Gemini*. All of them.",
+   "visual": {
+    "kind": "brands",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   },
+   "caption": "SAME IN EVERY AI CHAT"
+  },
+  {
+   "v": "vis",
    "step": 1,
    "say": "Here's the thing. AI doesn't read words like you.",
    "sub": "AI doesn't read *words* like you.",
@@ -97,7 +112,8 @@
      "ligence"
     ],
     "text": "I love artificial intelligence",
-    "count": false
+    "count": false,
+    "tool": "ILLUSTRATIVE SPLIT"
    },
    "caption": "WORDS → LITTLE PIECES"
   },
@@ -149,8 +165,8 @@
   {
    "v": "vis",
    "step": 1,
-   "say": "One token is only about four letters.",
-   "sub": "One token is only about *four letters*.",
+   "say": "In English, one token is only about four letters.",
+   "sub": "In English, one token is only about *four letters*.",
    "visual": {
     "kind": "equation",
     "terms": [
@@ -161,7 +177,7 @@
      "≈",
      {
       "t": "4 letters",
-      "s": "a small chunk"
+      "s": "in English"
      }
     ]
    },
@@ -286,6 +302,16 @@
   {
    "v": "vis",
    "step": 2,
+   "say": "Anthropic's own docs call it working memory.",
+   "sub": "*Anthropic's* own docs call it *working memory*.",
+   "caption": "REAL DOCS: WORKING MEMORY",
+   "shot": {
+    "id": "ep1-context-window-docs"
+   }
+  },
+  {
+   "v": "vis",
+   "step": 2,
    "say": "Chats, files, long answers: they all sit there.",
    "sub": "Chats, files, long answers: *they all sit there*.",
    "visual": {
@@ -338,7 +364,7 @@
    "sub": "Every new message takes *a little more room*.",
    "visual": {
     "kind": "membar",
-    "label": "THE DESK",
+    "label": "THE DESK (EXAMPLE)",
     "total": 100,
     "unit": "%",
     "segments": [
@@ -600,6 +626,21 @@
      "Start fresh = fixed"
     ]
    }
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "Source: Anthropic's documentation.",
+   "sub": "Source: *Anthropic's* documentation.",
+   "visual": {
+    "kind": "sources",
+    "items": [
+     {
+      "shot": "ep1-context-window-docs"
+     }
+    ]
+   },
+   "caption": "SOURCE"
   },
   {
    "v": "vis",

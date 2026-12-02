@@ -302,7 +302,9 @@ def render_full(src, outdir, audio_only=False):
     for i, sc in enumerate(items):
         w, d = scene_audio(i, sc, S, work, cache); wavs.append(w)
         durs.append(2.4 if sc["v"] == "chapter" else (d + PAD if w else max(3.0, len(sc["say"].split()) / 2.6) + PAD))
-    total = sum(durs); print(f"{slug}: {len(items)} scenes, {total:.0f}s, voice={'ok' if all(w for w, s in zip(wavs, items) if s['v'] != 'chapter') else 'MISSING'}")
+    total = sum(durs); ok = all(w for w, s in zip(wavs, items) if s["v"] != "chapter")
+    print(f"{slug}: {len(items)} scenes, {total:.0f}s, voice={'ok' if ok else 'MISSING'}")
+    if not ok and "--allow-silent" not in sys.argv: sys.exit("ERROR: voice missing for some scenes (refusing to publish a silent video; use --allow-silent to override)")
     if audio_only: return
     starts = [sum(durs[:i]) for i in range(len(durs))]
     ticks = [starts[i] / total for i, s in enumerate(items) if s["v"] == "chapter"]

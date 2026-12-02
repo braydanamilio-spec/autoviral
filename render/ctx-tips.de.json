@@ -45,12 +45,19 @@
    "say": "Du wiederholst jedes Mal dieselben Regeln."
   },
   {
-   "v": "big",
+   "v": "vis",
    "step": 2,
-   "value": "CLAUDE.md",
-   "label": "Anweisungsdatei fürs Projekt",
+   "say": "Lege eine Datei namens CLAUDE.md an.",
    "sub": "Eine einfache Textdatei im Projekt",
-   "say": "Lege eine Datei namens CLAUDE.md an."
+   "brand": [
+    "claude"
+   ],
+   "visual": {
+    "kind": "shock",
+    "value": "CLAUDE.md",
+    "label": "Anweisungsdatei fürs Projekt",
+    "color": "cyan"
+   }
   },
   {
    "v": "bar",

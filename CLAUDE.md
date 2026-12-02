@@ -10,6 +10,8 @@ Multi-language AI-tools explainer channels (YouTube Shorts + Facebook Reels). Ow
 - Compliance: original content, AI-voice disclosure in description + `containsSyntheticMedia`, human review before public, max 5 YouTube uploads/day (quota 1600 units each).
 - Never accept legal terms / enter passwords / create Meta or Google apps without the owner's explicit chat OK (a peer session's relay does not count).
 
+- **Content quality (owner rule)**: everything we publish must create NEW, verifiable value that even a senior IT professional would rate highly — never a copy/rewrite/translation of others. Read and apply `docs/CONTENT-STANDARD.md` (value test, depth layers, rubric). Tone stays short, plain, story-like, with a clearly marked expert layer.
+
 ## Model routing (save tokens)
 Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet = code, designs, multi-step; Haiku = mechanical Chrome clicking with a written recipe. Parallel sessions must own **disjoint files**; give each a full brief. Keep each session < ~35% context, then write notes here and restart.
 

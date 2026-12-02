@@ -1,0 +1,49 @@
+name: site-deploy
+# Builds the blog/site, audits it, deploys to Firebase Hosting (Spark, free) and pings IndexNow.
+# Runs every 3 hours: articles with publish_at <= now go live automatically (later items stay hidden).
+# One-time owner step: add the repo secret FIREBASE_TOKEN (see docs/SITE.md "Auto-publish").
+on:
+  schedule: [{ cron: '10 */3 * * *' }]
+  workflow_dispatch:
+    inputs:
+      force: { description: 'Deploy even if nothing new is due', required: false, default: 'false' }
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site-deploy.yml']
+permissions: { contents: read }
+concurrency: { group: site-deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q pillow
+      - name: Build
+        run: python3 site/build.py
+      - name: SEO audit (must be FAIL=0)
+        run: python3 site/seo_audit.py
+      - name: Decide
+        id: gate
+        run: |
+          N=$(wc -l < site/due-now.txt | tr -d ' ')
+          echo "due_now=$N" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$N" = "0" ]; then echo "go=false" >> "$GITHUB_OUTPUT"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Check secret
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          if [ -z "$FIREBASE_TOKEN" ] && [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "::error::Add repo secret FIREBASE_TOKEN (see docs/SITE.md, Auto-publish)"; exit 1; fi
+        env: { FIREBASE_TOKEN: '${{ secrets.FIREBASE_TOKEN }}', FIREBASE_SERVICE_ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
+      - name: Deploy to Firebase Hosting
+        if: steps.gate.outputs.go == 'true'
+        working-directory: site
+        run: |
+          npm i -g firebase-tools@13 >/dev/null 2>&1
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"; export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"; unset FIREBASE_TOKEN; fi
+          firebase deploy --only hosting --project autoviral-studio-qk --non-interactive
+        env: { FIREBASE_TOKEN: '${{ secrets.FIREBASE_TOKEN }}', FIREBASE_SERVICE_ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
+      - name: IndexNow ping (new URLs only)
+        if: steps.gate.outputs.go == 'true'
+        run: python3 site/indexnow.py site/due-now.txt
