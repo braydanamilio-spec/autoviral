@@ -11,10 +11,11 @@ tagkeys: content-writing|ai-workflow|fact-check
 flow: Chốt góc nhìn>Lập dàn ý>AI viết nháp>Kiểm chứng từng ý>Biên tập giọng riêng
 glance: Số bước=7 bước|Ai chịu trách nhiệm=Người viết, không phải AI|Điểm then chốt=Kiểm chứng trước khi đăng
 anchors: quy trình viết content bằng AI|viết content bằng AI|viết bài bằng AI|quy trình viết bài với AI
-sources: Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google - Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;OpenAI - Prompt engineering guide|https://platform.openai.com/docs/guides/prompt-engineering
+sources: Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google - Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;OpenAI - Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, prompt-engineering-guide
 level: Trung cấp
-verified: 2026-12-29
+value: A claim-ledger table and an extraction prompt that turn fact-checking into a repeatable step, plus a decision table for whether the AI or the human drafts first.
+verified: 2026-12-02
 ---
 
 Mai làm marketing cho một công ty phần mềm nhỏ. Tuần trước cô nhờ AI viết bài blog 1.500 chữ về quản lý dự án, đọc lướt thấy ổn nên đăng luôn. Hai ngày sau, một khách hàng nhắn lại: bài có một con số "theo khảo sát" mà họ tìm mãi không thấy nguồn, và hai đoạn nghe y hệt bài của đối thủ. Mai mất cả buổi sáng để gỡ bài và xin lỗi. Bài học của cô: AI viết nhanh, nhưng người ký tên dưới bài mới là người chịu trách nhiệm.
@@ -117,6 +118,46 @@ Khi quy trình ổn, bạn có thể:
 - Biến bài viết thành video ngắn bằng cách [làm video miễn phí](@guide:free-ai-video-tools).
 - Nếu bạn làm kênh, tham khảo [AI cho người làm YouTube](@guide:ai-for-youtube-creators).
 - Tự động hóa các bước lặp lại như lưu bản nháp vào đúng thư mục bằng [n8n](@guide:n8n-tutorial-beginners), nhưng giữ bước kiểm chứng là việc của con người.
+
+## Đi sâu hơn: sổ nhận định và khi nào nên viết trước, AI sau
+
+### Sổ nhận định (claim ledger)
+
+Ở bước kiểm chứng, đừng chỉ gạch dưới. Hãy lập một bảng nhỏ, mỗi nhận định một dòng:
+
+| # | Nhận định trong bài | Loại | Nguồn (link) | Đã mở nguồn? | Quyết định |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [câu hoặc con số] | số liệu / tên / tính năng / luật | [URL] | có / không | giữ / sửa / xóa |
+
+Quy tắc: dòng nào "chưa mở nguồn" thì không được đăng. Bạn có thể nhờ AI trích sẵn danh sách nhận định từ bản nháp để điền bảng:
+
+```text
+Đọc bản nháp trong <ban_nhap>. Chỉ liệt kê, không sửa: mọi con số, tên riêng,
+ngày tháng, trích dẫn và khẳng định về tính năng sản phẩm, mỗi mục một dòng
+kèm câu gốc. Không đánh giá đúng sai.
+<ban_nhap>
+[dán bản nháp]
+</ban_nhap>
+```
+
+AI ở đây chỉ làm việc liệt kê, còn việc đúng sai vẫn do bạn kiểm tra với nguồn.
+
+### Chọn thứ tự: AI nháp trước hay bạn nháp trước
+
+| Tình huống | Chọn | Vì sao |
+| --- | --- | --- |
+| Chủ đề bạn rành, cần nhanh | AI nháp từ dàn ý và tư liệu của bạn | Bạn đủ kiến thức bắt lỗi |
+| Chủ đề mới, có rủi ro (y tế, luật, tài chính) | Bạn viết ý chính trước, AI chỉ biên tập | Không đủ kiến thức thì không kiểm chứng nổi bản nháp AI |
+| Bài mang tính cá nhân, câu chuyện, quan điểm | Bạn viết, AI phản biện | Giọng riêng là giá trị chính |
+
+### Lỗi thường gặp
+
+- Nhờ AI "thêm số liệu cho thuyết phục" rồi đăng, đây là cách nhanh nhất để đăng thông tin bịa.
+- Giữ nguyên các tiêu đề và cấu trúc "ai viết cũng giống nhau".
+- Dán tư liệu nội bộ mật vào công cụ khi chưa kiểm tra chính sách dữ liệu.
+- Nhờ AI tự kiểm tra bản nháp của chính nó rồi coi là đã xác minh.
+
+**Khi nào lời khuyên này không áp dụng:** với ghi chú nội bộ, nháp ý tưởng hay bài ít rủi ro, một sổ nhận định đầy đủ là quá nặng, chỉ cần đọc lại cẩn thận. Sổ này đáng công khi bài có số liệu, hứa hẹn hoặc nhắc tới người và công ty thật.
 
 Để có sườn quy trình in ra dùng ngay, hãy xem [quy trình AI miễn phí](@res:free-workflow) rồi điền công cụ bạn chọn vào từng bước.
 

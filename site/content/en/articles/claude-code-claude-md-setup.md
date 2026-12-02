@@ -14,7 +14,8 @@ anchors: CLAUDE.md|Claude Code CLAUDE.md setup|CLAUDE.md file|Claude Code projec
 sources: How Claude remembers your project (Claude Code docs)|https://code.claude.com/docs/en/memory;;Claude Code overview|https://code.claude.com/docs/en/overview;;Model Context Protocol|https://modelcontextprotocol.io;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
 related: claude-code, context, mcp-server-tutorial, ai-agents-examples
 level: Intermediate
-verified: 2026-12-22
+verified: 2026-12-02
+value: A verifiable-rules CLAUDE.md template, a path-scoped rule file, and a decision table for what belongs in CLAUDE.md versus rules versus permissions or hooks, with a test to prove the file is actually followed.
 ---
 
 By the fourth session on the same project, Dana noticed she was typing the same sentences again: "run the tests with this command", "we use tabs here", "never edit the generated folder", "the API lives in this directory". Each new session started from a blank page, so each one needed the same briefing. Then she wrote those sentences down once, in a file at the root of the project, and the repetition stopped.
@@ -117,6 +118,65 @@ Pair this with good prompting habits. Our guide to [writing better prompts](@gui
 ## How it fits with agents and tools
 
 CLAUDE.md is a small piece of a bigger picture. Claude Code can act as an agent that reads files, runs commands and uses connected tools. Anthropic's article on [building effective agents](https://www.anthropic.com/research/building-effective-agents) recommends clear instructions and sensible limits, which is exactly what a project notes file provides. To extend what the tool can reach, read about the [Model Context Protocol](https://modelcontextprotocol.io) and our [MCP server tutorial](@guide:mcp-server-tutorial). For a broader view of what small agents look like in practice, see our piece on [AI agents examples](@guide:ai-agents-examples).
+
+## Go deeper: rules, enforcement and a way to test your file
+
+Put each instruction where it fits. This table follows what the [memory docs](https://code.claude.com/docs/en/memory) say about CLAUDE.md being context rather than enforcement.
+
+| You want to... | Use | Why |
+| --- | --- | --- |
+| Share commands and conventions with the team | Project `CLAUDE.md` | Loaded every session, versioned in git |
+| Apply rules only to some files | `.claude/rules/*.md` with a `paths` field | Loads only when Claude touches matching files, saving context |
+| Keep personal sandbox URLs or test data | `CLAUDE.local.md`, gitignored | Private, same loading as CLAUDE.md |
+| Guarantee something never happens | Permission rules or a hook | Enforced by the client, not by the model's judgment |
+
+A starter template. Replace the angle-bracket parts and delete lines you cannot verify.
+
+```markdown
+# <Project name>
+<!-- Maintainer note: block-level HTML comments are stripped before loading, so they cost no context -->
+
+## Commands
+- Install: `<npm ci>`   Test: `<npm test>`   Lint: `<npm run lint>`
+
+## Rules
+- Run tests and lint before saying a task is done.
+- Do not edit `<src/generated/>`; regenerate with `<npm run codegen>`.
+- Ask before adding a new dependency.
+
+## More detail
+@docs/architecture.md
+```
+
+A path-scoped rule, saved as `.claude/rules/api.md`:
+
+```markdown
+---
+paths:
+  - "src/api/**/*.ts"
+---
+- Every endpoint validates input and returns the standard error shape.
+```
+
+To keep something out of reach, write a permission rule in `.claude/settings.json`. This example blocks reading a secrets file; check the permissions section of the official docs, reachable from the [overview](https://code.claude.com/docs/en/overview), for the current syntax before relying on it.
+
+```json
+{ "permissions": { "deny": ["Read(./.env)"] } }
+```
+
+How to test your file in ten minutes: start a fresh session, ask "What commands do you know for this project?" and check the answer against your file. Then give a task that should trigger one rule, such as editing a generated folder, and see whether Claude declines or asks. If a rule is ignored, make it shorter and more concrete before adding emphasis.
+
+Pitfalls from practice:
+
+- **Growing forever.** Every incident adds a line until nothing is followed. Prune monthly.
+- **Hidden conflicts.** A parent folder's CLAUDE.md, your user file and a nested file are all combined. Contradictions make behavior arbitrary.
+- **Imports as a trick.** An import loads the whole file, so it does not shrink the context cost.
+- **Secrets in the file.** It is committed to git. Use environment variables or permission rules instead.
+- **Cost.** A bigger file costs context in every session; our [tokens guide](@guide:tokens) explains why that adds up.
+
+If your repository already has an `AGENTS.md`, the docs say Claude can read it when no CLAUDE.md exists, and a CLAUDE.md can import it to avoid duplicating rules. Details depend on your version, so check the docs.
+
+**When this advice does NOT apply.** For a one-off script or a throwaway folder, a notes file is overkill; just state the task. And a note file never replaces tests, code review or permissions for anything risky.
 
 Want a quick reference while you set up? Download our free [Claude Code cheat sheet](@res:claude-code) and keep the commands and setup steps beside your terminal.
 

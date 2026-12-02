@@ -14,7 +14,8 @@ anchors: ChatGPT vs Claude para programar|ChatGPT o Claude para programar|IA par
 sources: Claude Code: documentación oficial|https://code.claude.com/docs/en/overview;;OpenAI Codex: página oficial|https://openai.com/codex/;;Anthropic: panorama de modelos|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI: documentación de modelos|https://developers.openai.com/api/docs/models
 related: compare, claude-code, hallucination, safety
 level: Intermedio
-verified: 2026-12-24
+verified: 2026-12-02
+value: A runnable decimal-rounding test (the exact bug in the story), a copy-paste diagnosis prompt and a scoring rubric for comparing any two coding assistants on your own repo.
 ---
 
 Son las siete de la tarde de un viernes y a Sergio le falla un cálculo de descuentos en una tienda en línea: a veces el total sale con un céntimo de diferencia. El error no aparece siempre, y eso lo vuelve irritante. Abre dos pestañas, pega el mismo código y el mismo mensaje de error en cada asistente y se pregunta algo que se repite en todos los equipos: **ChatGPT vs Claude para programar**, ¿cuál sirve mejor?
@@ -32,7 +33,7 @@ Además, programar no es una sola tarea. Corregir un bug de dos líneas, explica
 Antes de comparar, conviene aclarar que cada fabricante ofrece más de una forma de trabajar con código.
 
 - **Chat**: pegas fragmentos de código y conversas. Sirve para entender un error, pedir una idea o revisar una función. Tú copias y aplicas los cambios.
-- **Agente de código**: una herramienta que lee tu proyecto, edita archivos y ejecuta comandos. Claude Code, según su [documentación oficial](https://code.claude.com/docs/en/overview), es una herramienta de programación con agentes que lee tu código, edita archivos, ejecuta comandos y se integra con tus herramientas de desarrollo, y está disponible en terminal, IDE, aplicación de escritorio y navegador. Codex, de OpenAI, se describe en su [página oficial](https://openai.com/codex/) como un asistente de programación que puede abordar depuración, refactorizaciones y nuevas funciones, y se puede usar desde ChatGPT, la nube, una extensión de IDE, la línea de comandos o una aplicación de escritorio.
+- **Agente de código**: una herramienta que lee tu proyecto, edita archivos y ejecuta comandos. Claude Code, según su [documentación oficial](https://code.claude.com/docs/en/overview), es una herramienta de programación con agentes que lee tu código, edita archivos, ejecuta comandos y se integra con tus herramientas de desarrollo, y está disponible en terminal, IDE, aplicación de escritorio y navegador (la mayoría de las superficies requieren una suscripción de Claude o una cuenta de Anthropic Console). Codex, de OpenAI, se describe en su [página oficial](https://openai.com/codex/) como un asistente de programación que puede abordar depuración, refactorizaciones y nuevas funciones, y se puede usar desde ChatGPT, la nube, una extensión de IDE o la línea de comandos.
 
 Por eso, la pregunta «ChatGPT o Claude» a menudo esconde dos preguntas distintas: qué modelo razona mejor sobre tu código y qué herramienta se integra mejor en tu forma de trabajar. Si quieres profundizar en la segunda, nuestra [guía de Claude Code para principiantes](@guide:claude-code) explica cómo funciona un agente de código.
 
@@ -106,6 +107,39 @@ Muchos desarrolladores acaban usando ambos según la tarea y comparan resultados
 6. Anota qué aprendiste para el próximo prompt.
 
 Para ver cómo se compara el uso general de asistentes más allá de la programación, tienes nuestra comparativa de [ChatGPT, Claude y Gemini](@guide:compare). Y si quieres saber cómo cuidamos la exactitud de lo que publicamos, visita la página [sobre nosotros](@page:about).
+
+## Para ir más a fondo: el bug del céntimo como banco de pruebas
+
+El caso de Sergio es típico: calcular con decimales binarios (`float`) y redondear. Este ejemplo es pequeño y funciona tal cual (Python 3, ejecutado por nosotros con Python 3, compatible con `pytest`):
+
+```python
+from decimal import Decimal, ROUND_HALF_UP
+
+def precio_con_descuento(precio: Decimal, pct: Decimal) -> Decimal:
+    total = precio * (Decimal(100) - pct) / Decimal(100)
+    return total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+def test_mitad_de_centimo():
+    # 5,35 con 50 % = 2,675 -> debe redondear a 2,68
+    assert precio_con_descuento(Decimal("5.35"), Decimal("50")) == Decimal("2.68")
+```
+
+Con `float`, `round(5.35 * 50 / 100, 2)` da 2,67 en Python, porque 2,675 no se representa exactamente. Úsalo como bug de partida: dale a cada asistente la versión con `float` y el test que falla, y mira si diagnostica la causa (representación binaria) o solo cambia el redondeo.
+
+**Prompt de diagnóstico** (igual para ambos):
+
+```text
+Lenguaje y versión: <p. ej. Python 3.12>. Comportamiento esperado: <...>.
+Comportamiento real: <...>. Código: <fragmento mínimo>. Test que falla: <test>.
+1) Explica la causa raíz con evidencia. 2) Propón el cambio mínimo.
+3) Di qué no has podido comprobar y qué supones.
+```
+
+**Rúbrica (0-2 por línea):** causa raíz correcta; cambio mínimo; el test falla antes y pasa después; reconoce lo que no sabe; no inventa API. Suma sobre 10 y repite la prueba con dos o tres bugs distintos antes de sacar conclusiones: un solo caso es una anécdota, no una medida.
+
+**Marco de decisión:** si tu trabajo es de chat y fragmentos, compara respuestas con la rúbrica; si necesitas que la herramienta lea el repositorio, edite y ejecute pruebas, compara agentes (Claude Code, Codex) en una rama desechable y con permisos mínimos. No mezcles las dos comparaciones.
+
+**Cuándo estos consejos NO se aplican.** No hemos medido aquí a ningún asistente: este artículo te da el método, no un resultado. Si tu código es muy especializado (embebido, hardware, un marco poco común) o tus datos son confidenciales, el bug de práctica no representa tu caso; haz la prueba con una versión anonimizada o revisa antes las políticas de datos.
 
 ## Pasa de la teoría a tu propio repositorio
 

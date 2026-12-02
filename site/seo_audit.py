@@ -304,7 +304,12 @@ def main():
         u = BASE + url_of(f)
         if "noindex" not in p.meta.get("robots", ""): check(u in locs or u + "/" in locs, "indexable page missing from sitemap: %s" % u)
     rb = open(os.path.join(PUB, "robots.txt")).read()
-    check("Sitemap:" in rb and "Disallow: /admin/" in rb, "robots.txt incomplete")
+    check("Sitemap:" in rb and "/admin" not in rb, "robots.txt incomplete or lists /admin")
+    for r_, _, fs_ in os.walk(PUB):
+        if "%sadmin" % os.sep in r_ + os.sep: continue
+        for x_ in fs_:
+            if x_ != "sw.js" and x_.endswith((".html", ".xml", ".json", ".txt", ".js", ".webmanifest")) and os.path.getsize(os.path.join(r_, x_)) < 3_000_000:
+                if "/admin" in open(os.path.join(r_, x_), encoding="utf-8", errors="ignore").read(): FAILS.append("public file links/mentions /admin: " + os.path.join(r_, x_).replace(PUB, ""))
     for fe in ("feed.xml", "vi/feed.xml"):
         check(os.path.exists(os.path.join(PUB, fe)), "missing " + fe)
     check(os.path.exists(os.path.join(PUB, "404.html")), "missing 404.html")

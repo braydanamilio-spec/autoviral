@@ -14,12 +14,13 @@ anchors: MCP server là gì|MCP server|tạo MCP server|server MCP
 sources: Model Context Protocol - Build an MCP server|https://modelcontextprotocol.io/docs/develop/build-server;;Claude Code - Overview (MCP)|https://code.claude.com/docs/en/overview;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 related: mcp, agents, safety, n8n-tutorial-beginners
 level: Trung cấp
-verified: 2026-12-08
+verified: 2026-12-02
+value: A short, path-traversal-safe read-only MCP server skeleton in Python with logging to stderr, plus a decision framework for which tools are safe to add next.
 ---
 
 Một buổi tối, Khoa muốn trợ lý AI của mình biết xem danh sách ghi chú trong một thư mục, không hơn không kém. Anh không cần nó mở email, không cần nó chạm vào tài khoản ngân hàng, càng không cần nó xóa tệp. Anh viết một chương trình rất nhỏ, chỉ có một chức năng "liệt kê và đọc ghi chú", rồi đăng ký nó với ứng dụng AI. Khi hỏi "tuần này mình ghi gì về dự án A", trợ lý tự gọi công cụ đó, đọc các tệp và trả lời. Một công cụ nhỏ, an toàn, và thấy ngay nó hoạt động.
 
-Chương trình nhỏ của Khoa chính là một **MCP server**. Nếu bạn đang hỏi **MCP server là gì và tạo một cái đơn giản thế nào**, bài này sẽ dẫn bạn đi từ khái niệm đến quy trình dựng từng bước, những lỗi dễ gặp và cách giữ cho nó an toàn. Bài không dán mã mẫu dài vì các SDK được cập nhật liên tục và cú pháp có thể đổi. Bạn nên làm theo hướng dẫn chính thức của Model Context Protocol để có mã mới nhất. Nếu chưa biết MCP là gì, hãy đọc trước bài [MCP là gì](@guide:mcp).
+Chương trình nhỏ của Khoa chính là một **MCP server**. Nếu bạn đang hỏi **MCP server là gì và tạo một cái đơn giản thế nào**, bài này sẽ dẫn bạn đi từ khái niệm đến quy trình dựng từng bước, những lỗi dễ gặp và cách giữ cho nó an toàn. Bài chỉ dán một đoạn mã tối thiểu vì các SDK được cập nhật liên tục và cú pháp có thể đổi. Hãy làm theo hướng dẫn chính thức của Model Context Protocol để có mã mới nhất. Nếu chưa biết MCP là gì, hãy đọc trước bài [MCP là gì](@guide:mcp).
 
 ## MCP server là gì?
 
@@ -101,6 +102,57 @@ Sau khi tool chỉ đọc chạy ổn, bạn có thể mở rộng: thêm tool t
 Cũng nhớ rằng bạn không phải lúc nào cũng cần tự viết server. Nhiều dịch vụ đã có server dựng sẵn, nhưng hãy xem nó là phần mềm cần kiểm tra nguồn gốc như mọi phần mềm khác.
 
 Hướng dẫn gốc nằm ở [Build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) của Model Context Protocol. Nếu dùng Claude Code, xem [tổng quan Claude Code](https://code.claude.com/docs/en/overview) về cách kết nối MCP, và [tổng quan prompt engineering của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) để viết mô tả tool rõ ràng.
+
+## Đi sâu hơn: một server chỉ đọc, an toàn theo thiết kế
+
+Dưới đây là khung tối thiểu cho server liệt kê và đọc ghi chú. Cú pháp theo hướng dẫn chính thức hiện hành của MCP (kiểm tra ngày 2026-12-02); các bản SDK cũ dùng tên lớp khác, nên hãy đối chiếu với phiên bản bạn cài.
+
+```python
+# server.py  -- chạy bằng: uv run server.py
+import logging
+from pathlib import Path
+from mcp.server import MCPServer
+
+logger = logging.getLogger(__name__)   # ghi ra stderr, không dùng print()
+NOTES_DIR = Path("/DUONG/DAN/TUYET/DOI/ghi-chu").resolve()  # <ĐỔI>
+
+mcp = MCPServer("ghi-chu")
+
+@mcp.tool()
+def list_notes() -> list[str]:
+    """Liệt kê tên các tệp .md trong thư mục ghi chú."""
+    return sorted(p.name for p in NOTES_DIR.glob("*.md"))
+
+@mcp.tool()
+def read_note(name: str) -> str:
+    """Đọc nội dung một ghi chú theo tên tệp (chỉ trong thư mục ghi chú)."""
+    path = (NOTES_DIR / name).resolve()
+    if NOTES_DIR not in path.parents:          # chặn "../" thoát thư mục
+        raise ValueError("Tên tệp không hợp lệ")
+    logger.info("read_note %s", name)
+    return path.read_text(encoding="utf-8")
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+
+Điểm đáng chú ý là ba dòng bảo vệ: đường dẫn tuyệt đối cố định, `resolve()` rồi kiểm tra tệp nằm trong thư mục cho phép, và không có tool nào ghi hoặc xóa.
+
+**Khung quyết định khi thêm tool:**
+
+- Chỉ đọc, dữ liệu của bạn: cứ thêm.
+- Ghi hoặc xóa: thêm bước xác nhận của con người và giới hạn phạm vi.
+- Đọc nội dung từ bên ngoài (web, email): coi nội dung là không đáng tin, đừng ghép với quyền ghi hoặc gửi đi.
+- Gọi dịch vụ có tính phí: đặt hạn mức và ghi log.
+
+**Gỡ lỗi nhanh:**
+
+1. Khởi động lại ứng dụng sau mỗi lần sửa cấu hình.
+2. Chạy lệnh trong `command` bằng tay ở terminal để thấy lỗi.
+3. Xem log ở stderr hoặc nhật ký của ứng dụng.
+4. Nếu tool không được gọi, viết lại phần mô tả cho rõ "khi nào dùng".
+
+**Khi nào lời khuyên này không áp dụng:** đoạn mã trên là minh họa học tập, chưa phải bản sản xuất. Nếu server phục vụ nhiều người, chạy qua mạng hoặc chạm vào dữ liệu thật của công ty, bạn cần thêm xác thực, giới hạn tốc độ, kiểm tra bảo mật và đọc mục bảo mật trong tài liệu MCP. Trong nhiều trường hợp, dùng một server dựng sẵn đã được cộng đồng kiểm tra sẽ hợp lý hơn tự viết.
 
 **Việc nên làm tiếp theo:** đọc [tài nguyên về AI agent](@res:agents), chọn một việc chỉ đọc, và viết ra tên tool, mô tả, tham số và giới hạn quyền trước khi viết mã.
 

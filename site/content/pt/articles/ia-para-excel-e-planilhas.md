@@ -11,10 +11,11 @@ tagkeys: excel|spreadsheets|formulas
 flow: Descrever o problema>Pedir explicação da fórmula>Aplicar a correção>Testar numa amostra>Documentar
 glance: Melhor uso=explicar, corrigir e documentar fórmulas|Risco=fórmula que parece certa e calcula errado|Regra=testar com casos que você sabe o resultado
 anchors: IA para Excel|IA no Excel|IA para planilhas|corrigir fórmulas com IA
-sources: Perguntas frequentes sobre o Copilot no Excel (Microsoft)|https://support.microsoft.com/pt-br/Excel/copilot/frequently-asked-questions-about-copilot-in-excel;;Gemini no Google Planilhas (ajuda do Google)|https://support.google.com/docs/answer/14356410;;Perguntas frequentes do plano gratuito do ChatGPT|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq
+sources: Perguntas frequentes sobre o Copilot no Excel (Microsoft)|https://support.microsoft.com/pt-br/excel/copilot/frequently-asked-questions-about-copilot-in-excel;;Gemini no Google Planilhas (ajuda do Google)|https://support.google.com/docs/answer/14356410;;Perguntas frequentes do plano gratuito do ChatGPT|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq
 related: prompts, hallucination, free-workflow, safety
 level: Iniciante
-verified: 2026-12-18
+value: A lookup decision table (PROCV vs PROCX vs INDICE/CORRESP) with copy-paste pt-BR formulas, three reconciliation checks, and the silent-failure cases (approximate match, text numbers, SEERRO) where AI formulas look right but are wrong.
+verified: 2026-12-02
 ---
 
 O Thiago recebeu uma planilha de vendas que o antigo responsável deixou para trás. Na coluna de preços, uma fórmula de PROCV devolvia valores que "pareciam ok", mas o total do mês não batia com o relatório do financeiro. Em vez de passar a tarde caçando o erro, ele colou a fórmula em um assistente de IA e pediu duas coisas: que explicasse o que ela fazia e onde podia estar errada. Em um minuto, apareceu o culpado: faltava o último argumento do PROCV, e a busca estava sendo feita de forma aproximada.
@@ -38,7 +39,7 @@ Onde ela é fraca: fazer contas grandes de cabeça, "enxergar" uma planilha que 
 
 ### IA integrada ao programa
 
-O Microsoft Excel tem o Copilot, e o Google Planilhas tem o Gemini. Ambos funcionam dentro da planilha, mas **a disponibilidade depende de assinatura, tipo de conta e requisitos do arquivo**. Segundo a [ajuda da Microsoft](https://support.microsoft.com/pt-br/Excel/copilot/frequently-asked-questions-about-copilot-in-excel), o Copilot no Excel exige determinadas assinaturas e, entre outros requisitos, trabalha com arquivos salvos no OneDrive ou no SharePoint com o salvamento automático ativado e com dados organizados em tabela ou em intervalo com cabeçalho. No Google, a [página de ajuda do Gemini no Planilhas](https://support.google.com/docs/answer/14356410) explica como pedir fórmulas pelo painel. Como esses requisitos mudam, confirme na página oficial o que vale para a sua conta.
+O Microsoft Excel tem o Copilot, e o Google Planilhas tem o Gemini. Ambos funcionam dentro da planilha, mas **a disponibilidade depende de assinatura, tipo de conta e país**. Segundo a [ajuda da Microsoft](https://support.microsoft.com/pt-br/excel/copilot/frequently-asked-questions-about-copilot-in-excel) (verificada em 2026-12-02), o Copilot no Excel exige uma assinatura qualificada, como certos planos do Microsoft 365 com créditos de IA, o Microsoft 365 Premium ou uma assinatura comercial do Copilot, e a disponibilidade varia conforme a licença. No Google, a [página de ajuda do Gemini no Planilhas](https://support.google.com/docs/answer/14356410) explica como pedir fórmulas pelo painel. Como esses requisitos mudam, confirme na página oficial o que vale para a sua conta.
 
 ### Assistente de chat
 
@@ -101,6 +102,39 @@ Mais orientações em nosso guia de [uso seguro de IA](@guide:safety). Em caso d
 - Fórmulas novas, como as de matrizes dinâmicas, podem não existir em versões antigas do programa.
 - Recursos de IA integrados mudam e podem demorar a chegar a todos os países, idiomas e planos.
 - Decisões financeiras e relatórios oficiais exigem revisão humana.
+
+## Para ir mais fundo: a busca que parece certa e erra em silêncio
+
+O erro do Thiago é o mais caro de todos porque não mostra `#N/D`: devolve um número plausível. Estas são as quatro formas de buscar um preço, em português do Brasil (separador `;`). Troque abas e colunas pelas suas.
+
+```
+PROCV exato:    =PROCV(A2;Preços!A:B;2;FALSO)
+PROCX:          =PROCX(A2;Preços!A:A;Preços!B:B;"sem preço")
+ÍNDICE/CORRESP: =ÍNDICE(Preços!B:B;CORRESP(A2;Preços!A:A;0))
+Só trata o #N/D: =SE.NÃO.DISP(PROCV(A2;Preços!A:B;2;FALSO);"sem preço")
+```
+
+| Situação | Melhor escolha | Troca |
+| --- | --- | --- |
+| Arquivo será aberto em versões antigas do Excel | ÍNDICE/CORRESP | Mais longa de ler |
+| Excel recente, busca simples | PROCX (correspondência exata por padrão) | Pode não existir em versão antiga |
+| Coluna de retorno fica à esquerda da chave | PROCX ou ÍNDICE/CORRESP | PROCV só olha para a direita |
+| Tabela pequena e fixa | PROCV com `FALSO` | Quebra se alguém inserir colunas |
+
+**Três conferências de conciliação** (rode depois de qualquer fórmula que a IA escreveu):
+
+1. **Total por outro caminho:** `=SOMARPRODUTO(B2:B100;C2:C100)` deve bater com a soma das linhas calculadas.
+2. **Números gravados como texto:** `=CONT.VALORES(B2:B100)-CONT.NÚM(B2:B100)` deve dar 0. Qualquer valor acima de zero indica texto onde deveria haver número.
+3. **Chaves sem correspondência:** filtre as linhas que retornam "sem preço" e olhe espaços extras ou códigos digitados diferente.
+
+**Falhas silenciosas a procurar:**
+
+- **Correspondência aproximada.** PROCV sem o quarto argumento assume aproximada e exige a primeira coluna ordenada.
+- **SEERRO como tapete.** `SEERRO` esconde qualquer erro, inclusive os que você precisava ver. Prefira `SE.NÃO.DISP`, que só trata o `#N/D`.
+- **Intervalo que não acompanha os dados.** A IA escreve `B2:B100`, mas a planilha tem 400 linhas. Use tabelas do Excel ou confira o final do intervalo.
+- **Nomes de função em inglês** (`VLOOKUP`, `SUMIFS`): no Excel em português eles dão `#NOME?`.
+
+**Quando este conselho NÃO se aplica.** Para modelos financeiros, folha de pagamento, conciliação contábil ou qualquer planilha auditada, a fórmula da IA é só um rascunho: ela precisa de revisão por quem responde pelo número e, se a sua empresa exigir, de registro da mudança. E em planilhas com milhares de linhas e regras complexas, o melhor caminho pode ser Power Query ou banco de dados, não uma fórmula mais esperta.
 
 Sempre que usar IA em números que importam, consulte o [checklist de checagem de fatos em IA](@res:hallucination) e adapte-o à sua rotina de conferência de planilhas.
 

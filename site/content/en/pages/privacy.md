@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 This Privacy Policy explains how {{operator}} ("we", "us", "our") handles personal data when you visit AI Step Guide (the "Site"). The Site is a static educational website that also acts as a hub for our YouTube and Facebook channels. We designed it to collect as little personal data as possible, and this policy describes in plain language what that means in practice.
 
-In short: we do not run user accounts, comments, advertising or analytics, we do not use tracking cookies, and we do not sell or share your personal information. The only data we handle is technical data needed to deliver the Site, a small language preference stored in your own browser, and any messages you choose to send us.
+In short: we do not run user accounts, comments, advertising or ad-tracking, we do not use tracking cookies, and we do not sell or share your personal information. The only data we handle is technical data needed to deliver the Site, a small language preference stored in your own browser, and any messages you choose to send us. We measure visits only with privacy-friendly Cloudflare Web Analytics (no cookies, no cross-site tracking).
 
 ## 1. Who we are
 
@@ -38,7 +38,7 @@ If you contact us, for example by email or through the contact form, we receive 
 
 ### 2.3 Owner-only administration area
 
-The path /admin/ is an owner-only area used by the operator. It uses Google sign-in and exists only for the operator. It is not intended for visitors, there is nothing for you to sign in to, and we do not create accounts for visitors.
+There is an owner-only area used by the operator. It uses Google sign-in and exists only for the operator. It is not intended for visitors, there is nothing for you to sign in to, and we do not create accounts for visitors.
 
 ### 2.4 What happens in your browser (language preference)
 
@@ -63,7 +63,7 @@ To avoid any doubt, at the date of this policy the Site:
 - has **no comments**, forums or user-generated content;
 - has **no forms** that collect personal data other than the contact form described in section 2.2;
 - has **no advertising** and no advertising cookies or identifiers;
-- has **no analytics** and no tracking cookies or pixels;
+- uses only privacy-friendly Cloudflare Web Analytics (no cookies, no cross-site tracking) and has no other tracking cookies or pixels;
 - does **not use fingerprinting** or cross-site tracking;
 - does **not use IP geolocation services**;
 - does **not knowingly collect sensitive personal data** (such as health, biometric or financial data) or data about children.

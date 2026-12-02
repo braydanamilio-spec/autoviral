@@ -14,7 +14,8 @@ anchors: AI agent là gì|ví dụ AI agent|ví dụ agent thực tế|agent là
 sources: Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;n8n Docs|https://docs.n8n.io/;;Claude Code - How Claude remembers your project|https://code.claude.com/docs/en/memory;;Model Context Protocol|https://modelcontextprotocol.io/
 related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
 level: Người mới bắt đầu
-verified: 2026-12-17
+verified: 2026-12-02
+value: A workflow-vs-agent decision table, a copy-paste one-page agent spec template (goal, tools, permissions, stop rules, approval points) and a three-condition rule for when an agent must not hold send or pay permissions.
 ---
 
 Chị Lan phụ trách một nhóm nhỏ làm nội dung. Sáng thứ Hai nào chị cũng mất gần một tiếng để làm cùng một việc: mở hộp thư chung, đọc từng email, đoán xem cái nào là báo giá, cái nào là phản hồi, cái nào là thư rác, rồi chép tiêu đề vào bảng theo dõi. Một đồng nghiệp bảo: "Sao chị không nhờ một AI agent làm?" Chị gật đầu cho qua, nhưng thật ra chị chưa hiểu **AI agent là gì**, và nó khác gì so với việc dán email vào ChatGPT.
@@ -59,7 +60,7 @@ Một cửa hàng nhỏ có thư mục chứa chính sách đổi trả, bảng 
 
 Điểm mấu chốt là **trích nguồn**. Một câu trả lời không dẫn nguồn là câu trả lời bạn phải tự kiểm chứng lại từ đầu, và khi đó agent không tiết kiệm được gì.
 
-## Ví dụ 4: Agent không nên tồn tại
+### Ví dụ 4: Agent không nên tồn tại
 
 Bây giờ là ví dụ ngược. Một chủ shop nghĩ: "Cho agent toàn quyền trên hộp thư và tài khoản ngân hàng, tự đọc yêu cầu của khách, tự trả lời, tự hoàn tiền cho nhanh." Nghe hấp dẫn, nhưng đây là thiết kế nên tránh, vì ba lý do:
 
@@ -88,6 +89,38 @@ Bảng so sánh nhanh bốn ví dụ:
 4. Bạn có kiểm tra nhanh được kết quả không?
 
 Nếu cả bốn câu đều "có", đó là ứng viên tốt. Chỉ cần một câu "không", hãy giữ người ở giữa hoặc đừng tự động hóa việc đó. Khi thử, hãy bắt đầu với dữ liệu không nhạy cảm, bật xác nhận thủ công, và mở rộng quyền từng chút một. Bộ danh sách kiểm tra thiết kế agent có sẵn bên dưới sẽ giúp bạn không bỏ sót bước nào.
+
+## Đi sâu: workflow hay agent, và bản đặc tả một trang
+
+**Khi nào chọn gì?** Dựa trên cách phân biệt của Anthropic trong bài đã dẫn, hãy hỏi: các bước có biết trước không?
+
+| Tình huống | Chọn | Vì sao |
+| --- | --- | --- |
+| Các bước cố định, chỉ một bước cần AI (phân loại, tóm tắt) | Workflow | Dễ kiểm thử, chi phí ổn định, hành vi dự đoán được |
+| Số bước không biết trước (sửa lỗi trong mã, nghiên cứu nhiều nguồn) | Agent | Cần mô hình tự quyết bước kế tiếp |
+| Việc gây hậu quả tiền bạc hoặc pháp lý | Workflow có bước người duyệt | Agent càng tự chủ, càng khó đoán và khó gỡ lỗi |
+
+Agent thường gọi mô hình nhiều lần cho một việc, nên tốn thời gian và chi phí hơn một lần gọi duy nhất; lỗi ở bước đầu cũng có thể lan sang các bước sau. Đó là lý do lời khuyên "bắt đầu đơn giản" là lời khuyên về kỹ thuật chứ không chỉ về thận trọng.
+
+**Quy tắc ba điều kiện.** Một agent trở nên nguy hiểm khi hội đủ cả ba: (1) đọc nội dung không đáng tin (email, trang web của người lạ), (2) truy cập dữ liệu riêng tư, và (3) có thể gửi thứ gì đó ra ngoài (thư, yêu cầu mạng, chuyển tiền). Hãy cắt ít nhất một trong ba. Agent phân loại thư ở Ví dụ 1 an toàn vì thiếu điều kiện (3).
+
+**Bản đặc tả một trang, điền trước khi dựng bất kỳ agent nào** (thay phần trong ngoặc vuông):
+
+```
+MỤC TIÊU (một câu, đo được): [ví dụ: gắn nhãn 100% thư mới trong hộp thư chung]
+ĐẦU VÀO TIN CẬY / KHÔNG TIN CẬY: [tệp nội bộ / thư người lạ]
+CÔNG CỤ ĐƯỢC DÙNG: [đọc thư, ghi nhãn, ghi bảng]
+CÔNG CỤ CẤM: [gửi thư, xóa, chuyển tiền]
+QUYỀN TỐI THIỂU: [chỉ đọc thư mục X]
+ĐIỂM DỪNG: [không chắc chắn, hoặc quá N bước, thì dừng và hỏi người]
+CẦN NGƯỜI DUYỆT TRƯỚC KHI: [mọi hành động không đảo ngược]
+CÁCH KIỂM TRA: [mỗi sáng xem 10 kết quả ngẫu nhiên; đo tỉ lệ sai]
+NHẬT KÝ: [nơi lưu mọi hành động của agent]
+```
+
+**Lỗi hay gặp:** giao mục tiêu mơ hồ ("quản lý hộp thư"), cấp quyền rộng vì "cho tiện", không đặt giới hạn số bước nên agent chạy lặp, và không xem nhật ký nên không biết nó đã làm gì.
+
+**Khi lời khuyên này không áp dụng:** với việc làm một lần trong vài phút, tự làm hoặc dán vào chatbot nhanh hơn việc đặc tả. Với nhóm đã có quy trình kiểm soát truy cập và kiểm toán chặt, các quy tắc trên chỉ là điểm xuất phát; hãy theo chính sách của tổ chức.
 
 Một điều cần nói thẳng: các công cụ và tính năng agent thay đổi rất nhanh. Tên gọi, giá và giới hạn có thể khác khi bạn đọc bài này, nên hãy luôn kiểm tra trang tài liệu hiện hành của công cụ bạn chọn. Cái bền hơn là cách nghĩ: mục tiêu hẹp, quyền hẹp, kiểm tra dễ, người duyệt ở các điểm quan trọng.
 

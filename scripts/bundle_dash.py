@@ -6,6 +6,7 @@ h=open(d+'/index.html',encoding='utf-8').read()
 h=h.replace('<link rel="stylesheet" href="css/app.css">','<style>'+open(d+'/css/app.css',encoding='utf-8').read()+'</style>')
 js=''.join(open(d+'/js/%s.js'%n,encoding='utf-8').read()+'\n' for n in ['i18n','demo','vault','core','views','views2','views3','app'])
 h=re.sub(r'<script src="config.js".*?</script>','',h)
+h=h.replace('<script src="js/theme.js"></script>','')
 rep='<script>window.__fb=null;</script><script>'+js.replace('</script>','<\\/script>')+'</script>'
-h=re.sub(r'<script type="module">.*?</script>',lambda m:rep,h,flags=re.S)
+h=re.sub(r'<script type="module"[^>]*></script>',lambda m:rep,h,flags=re.S)
 open(sys.argv[1],'w',encoding='utf-8').write(h)

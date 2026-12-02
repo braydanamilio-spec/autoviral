@@ -11,10 +11,11 @@ tagkeys: email|career|prompting
 flow: Nêu mục đích và người nhận>Nhờ AI soạn nháp>Chỉnh giọng điệu>Sửa theo cách của bạn>Đọc lại rồi gửi
 glance: Cần đưa cho AI=Mục đích, người nhận, sự thật|Giữ giọng=Cho một đoạn mẫu của bạn|Trước khi gửi=Bạn tự đọc và duyệt
 anchors: AI viết email chuyên nghiệp|viết email bằng AI|AI viết email|nhờ AI soạn email
-sources: Claude Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;OpenAI Help: Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
+sources: Claude Docs: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
 related: prompts, safety, ai-resume-builder, prompt-engineering-guide
+value: A reusable voice-profile plus email-brief template with hard guardrails against invented promises, a decision table for when to draft by AI versus by hand, and a pre-send checklist built around the failure modes AI emails actually have.
 level: Người mới
-verified: 2026-12-14
+verified: 2026-12-02
 ---
 
 Quân là nhân viên kinh doanh và sáng nay anh phải viết một email khó: báo với khách hàng lớn rằng đợt giao hàng sẽ trễ vài ngày. Anh mở chatbot, gõ "viết email xin lỗi khách hàng" và nhận về một bức thư đầy những câu như "chúng tôi vô cùng tiếc nuối vì bất tiện này". Nghe lịch sự, nhưng không giống Quân chút nào. Khách quen của anh sẽ biết ngay đó không phải anh viết.
@@ -29,7 +30,7 @@ Mô hình ngôn ngữ học từ lượng văn bản khổng lồ nên có xu h�
 - **Không có mẫu giọng.** Mô hình không biết bạn thường mở đầu, kết thúc thế nào.
 - **Không giới hạn độ dài.** Kết quả thường dài và lặp ý.
 
-[Hướng dẫn prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) nhấn mạnh việc đưa chỉ dẫn rõ ràng, cho ví dụ và cung cấp ngữ cảnh. Những nguyên tắc đó áp dụng trực tiếp cho email. Bạn có thể đọc thêm trong bài [viết prompt tốt hơn](@guide:prompts).
+[Hướng dẫn viết prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) nhấn mạnh việc đưa chỉ dẫn rõ ràng, cho ví dụ và cung cấp ngữ cảnh. Những nguyên tắc đó áp dụng trực tiếp cho email. Bạn có thể đọc thêm trong bài [viết prompt tốt hơn](@guide:prompts).
 
 ## Bước 1: Cho AI đủ nguyên liệu
 
@@ -83,7 +84,7 @@ Nếu email thuộc loại nhạy cảm, như pháp lý, kỷ luật, tài chín
 
 ## Bảo vệ thông tin khách hàng khi nhờ AI
 
-Email công việc thường chứa tên khách, số đơn hàng, giá cả. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ ngôn ngữ công khai. Trang [Data Controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) cũng mô tả các tùy chọn về việc dùng cuộc trò chuyện để cải thiện mô hình và chat tạm thời. Hãy kiểm tra chính sách của công cụ bạn dùng, và xem quy định của công ty.
+Email công việc thường chứa tên khách, số đơn hàng, giá cả. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ ngôn ngữ công khai. Trang [trang Data controls của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) cũng mô tả các tùy chọn về việc dùng cuộc trò chuyện để cải thiện mô hình và chat tạm thời. Hãy kiểm tra chính sách của công cụ bạn dùng, và xem quy định của công ty.
 
 Mẹo thực tế: thay tên khách bằng "Khách A", bỏ số hợp đồng, rồi điền lại sau khi AI soạn xong. Thêm các thói quen khác ở bài [dùng AI an toàn](@guide:safety). Tương tự, nếu bạn đang chuẩn bị hồ sơ xin việc, hãy xem cách [viết CV bằng AI](@guide:ai-resume-builder) với cùng nguyên tắc: AI biên tập, bạn kiểm chứng.
 
@@ -96,6 +97,44 @@ Mẹo thực tế: thay tên khách bằng "Khách A", bỏ số hợp đồng, 
 | Dịch và chỉnh cho đối tác nước ngoài | Tốt | Nhờ người bản ngữ đọc nếu quan trọng |
 | Quyết định hứa hẹn, giá, điều khoản | Không nên | Quyết định của bạn |
 | Email chứa dữ liệu nhạy cảm | Cẩn thận | Che thông tin trước khi dán |
+
+## Đi sâu hơn: khung email dùng lại được và khi nào không nên nhờ AI
+
+**Khung dán sẵn.** Lưu khung này một lần, mỗi email chỉ thay phần trong ngoặc vuông:
+
+```text
+HỒ SƠ GIỌNG (dán đoạn mô tả phong cách của tôi từ lần trước):
+[5 gạch đầu dòng: cách mở, độ dài câu, từ hay dùng, cách kết, xưng hô]
+
+BỐI CẢNH:
+- Người nhận: [tên, vai trò, quan hệ]
+- Mục đích: [một câu]
+- Sự thật được phép dùng: [danh sách]
+- Chưa biết / chưa quyết: [danh sách. Không được điền thay tôi]
+
+RÀNG BUỘC:
+- Tối đa [150] từ, hành động cần người nhận làm nằm ở câu cuối.
+- Không thêm ngày, giá, giảm giá, cam kết nào ngoài mục "Sự thật".
+- Không dùng: [những cụm bạn ghét, ví dụ "vô cùng tiếc nuối"].
+Trả về 2 phương án có độ ấm khác nhau, kèm 1 dòng nói khác nhau ở đâu.
+```
+
+Mục "Chưa biết / chưa quyết" là phần giá trị nhất: nó biến những chỗ trống thành chỗ để mô hình để trống thay vì tự lấp.
+
+**Khi nào nhờ AI, khi nào tự viết:**
+
+| Tình huống | Gợi ý |
+| --- | --- |
+| Email thường lệ (xác nhận, hẹn lịch, nhắc việc) | AI soạn, bạn đọc lướt |
+| Email khó nhưng sự thật rõ (báo trễ, từ chối) | AI soạn nháp, bạn sửa kỹ |
+| Email cần sự đồng cảm cá nhân (chia buồn, xin lỗi nghiêm trọng) | Tự viết, AI chỉ soát lỗi |
+| Email pháp lý, kỷ luật, tài chính | Tự viết hoặc người chuyên môn duyệt; không để AI quyết nội dung |
+
+**Những lỗi AI hay mắc trong email:** xin lỗi quá nhiều lần hoặc quá nặng so với sự việc; tự thêm một mốc thời gian hoặc lời hứa cho "câu nghe chắc chắn"; giọng quá trang trọng sau nhiều lượt chỉnh; dùng sai cách xưng hô khi bạn không nói rõ; để lộ dấu vết như "Dưới đây là bản nháp" hoặc ngoặc vuông còn sót.
+
+**Danh sách soát trước khi bấm gửi (một phút):** tìm trong thư các ký tự `[` và `]` còn sót; kiểm từng ngày và số; xem lại người nhận trong ô Đến, Cc, Bcc; đọc dòng đầu tiên và dòng cuối cùng như thể đó là tất cả những gì người nhận đọc.
+
+**Khi lời khuyên này không phù hợp:** nếu email chỉ hai ba câu, tự viết thường nhanh hơn việc soạn prompt. Nếu công ty cấm đưa nội dung khách hàng vào công cụ AI công khai, quy định đó đi trước mọi mẹo ở đây.
 
 Khi bạn muốn có sẵn khung prompt cho mọi loại email, hãy tải [mẫu prompt cheat sheet miễn phí](@res:prompts) và lưu "hồ sơ giọng" của bạn cạnh đó. Muốn học thêm nguyên tắc viết prompt cho mọi việc, xem [hướng dẫn prompt toàn diện](@guide:prompt-engineering-guide) và thử các [công cụ AI miễn phí](@guide:best-free-ai-tools).
 

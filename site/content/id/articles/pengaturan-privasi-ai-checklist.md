@@ -11,10 +11,11 @@ tagkeys: ai-privacy|data-security|checklist
 flow: Cek akun>Matikan pelatihan>Atur riwayat>Bersihkan data>Biasakan aman
 glance: Waktu=sekitar sepuluh menit|Yang diatur=data controls, riwayat, memori, koneksi|Hasil=jejak data lebih kecil dan terkendali
 anchors: pengaturan privasi AI|privasi AI|checklist privasi AI|privasi data AI|keamanan data AI
-sources: OpenAI Help Center, Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Anthropic, mengubah pengaturan privasi di Claude|https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings;;Google, aktivitas Aplikasi Gemini|https://support.google.com/gemini/answer/13278892;;OWASP Top 10 untuk aplikasi LLM|https://owasp.org/www-project-top-10-for-large-language-model-applications/
+sources: OpenAI Help Center, Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Anthropic, mengubah pengaturan privasi di Claude|https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings;;Google, Gemini History dan retensi|https://support.google.com/gemini/answer/13278892;;OWASP Top 10 untuk aplikasi LLM|https://genai.owasp.org/llm-top-10/
 related: safety, hallucination, prompts
 level: Pemula
-verified: 2026-12-09
+value: A three-layer privacy model (what you send, what the vendor stores, who can access the account) with a copy-paste quarterly audit runbook and verified retention caveats per vendor.
+verified: 2026-12-02
 ---
 
 Sabtu pagi, Dimas membuka akun ChatGPT-nya untuk mencari ide menu sarapan. Di sidebar ia melihat daftar panjang percakapan lama: draf surat lamaran, rangkuman kontrak sewa, bahkan satu obrolan tentang cicilan. Ia sadar tidak pernah sekali pun membuka halaman pengaturan akunnya. Sepuluh menit kemudian ia sudah mematikan beberapa opsi, menghapus obrolan yang tidak perlu, dan merasa jauh lebih tenang.
@@ -40,8 +41,8 @@ Poin ketiga penting karena pengaturan terbaik pun tidak bisa menarik kembali inf
 Hampir semua layanan konsumen punya opsi apakah percakapanmu boleh dipakai untuk memperbaiki model.
 
 - **ChatGPT:** menurut pusat bantuan OpenAI, opsi "Improve the model for everyone" ada di Settings, lalu Data controls. Mematikannya menghentikan pemakaian percakapan baru untuk pelatihan, tetapi tidak menghapus riwayatmu. OpenAI juga mencatat bahwa jika kamu mengirim umpan balik jempol atas atau bawah, percakapan terkait bisa dipakai meski opsi itu dimatikan.
-- **Claude:** menurut pusat privasi Anthropic, pengaturan "Help improve Claude" ada di Settings, lalu Privacy. Anthropic menyebut masa penyimpanan data berbeda tergantung pilihan itu; baca keterangan terbarunya di halaman resmi.
-- **Gemini:** pengaturannya bernama Gemini Apps Activity (atau Keep Activity). Google menjelaskan bahwa aktivitas bisa dimatikan lewat halaman Activity, dan meski dimatikan, percakapan masih disimpan sementara untuk menyediakan layanan dan memproses umpan balik.
+- **Claude:** menurut pusat privasi Anthropic, tombol "Help Improve our AI models" ada di Settings, lalu Privacy. Anthropic menjelaskan bahwa jika dimatikan, percakapan dan sesi coding baru tidak dipakai untuk pelatihan berikutnya, sementara percakapan yang ditandai pengklasifikasi keamanan masih bisa dipakai untuk keperluan keamanan. Masa penyimpanan data dibahas di artikel terpisah di pusat privasi mereka.
+- **Gemini:** pengaturannya disebut Gemini History. Menurut Google, riwayat bisa dilihat, dihapus, atau dimatikan kapan saja, dan jika dimatikan percakapan tetap disimpan sekitar dua bulan untuk menyediakan layanan dan memproses umpan balik. Ada juga opsi hapus otomatis.
 
 Paket bisnis, kantor, dan pendidikan biasanya diatur berbeda dan sering dikendalikan administrator. Kalau kamu memakai akun kantor, tanyakan ke tim IT sebelum mengubah apa pun.
 
@@ -50,7 +51,7 @@ Paket bisnis, kantor, dan pendidikan biasanya diatur berbeda dan sering dikendal
 Riwayat percakapan memudahkan, tetapi juga menumpuk data lama. Lakukan hal berikut:
 
 1. Tinjau daftar percakapan dan hapus yang berisi informasi pribadi atau pekerjaan yang tidak lagi kamu perlukan.
-2. Gunakan mode sementara untuk topik sensitif. ChatGPT punya Temporary Chat yang, menurut OpenAI, tidak dipakai untuk meningkatkan model dan tidak muncul di riwayat, tetapi bisa disimpan sampai batas waktu tertentu untuk keperluan keamanan. Claude punya mode Incognito yang menurut Anthropic tidak dipakai untuk meningkatkan Claude.
+2. Gunakan mode sementara untuk topik sensitif. ChatGPT punya Temporary Chat yang, menurut OpenAI, tidak dipakai untuk meningkatkan model dan tidak muncul di riwayat, tetapi bisa disimpan sampai batas waktu tertentu untuk keperluan keamanan. Claude juga punya mode obrolan tanpa riwayat (Incognito); cek halaman bantuan Anthropic untuk perilaku terbarunya.
 3. Ingat bahwa menghapus obrolan di tampilan tidak selalu berarti data langsung hilang dari semua sistem. Baca kebijakan retensi masing-masing layanan.
 
 ## Langkah 3: Periksa memori dan personalisasi
@@ -68,7 +69,7 @@ Asisten modern bisa tersambung ke email, kalender, penyimpanan berkas, atau alat
 
 - Lihat daftar aplikasi yang terhubung dan cabut yang tidak dipakai.
 - Pilih izin sempit, misalnya hanya-baca, bukan akses penuh.
-- Perhatikan risiko penyuntikan prompt: teks berbahaya di halaman web atau email bisa mencoba mengarahkan AI. OWASP mencantumkan prompt injection dan pengungkapan informasi sensitif sebagai risiko utama aplikasi berbasis LLM.
+- Perhatikan risiko penyuntikan prompt: teks berbahaya di halaman web atau email bisa mencoba mengarahkan AI. OWASP Top 10 for LLM Applications (edisi 2025) mencantumkan prompt injection dan pengungkapan informasi sensitif sebagai dua risiko teratas.
 
 Kalau kamu memakai alat yang bertindak sendiri, pahami dulu cara kerja [agen AI](@guide:agents) dan mengapa persetujuan manual sebaiknya tetap aktif.
 
@@ -83,9 +84,9 @@ Kalau kamu memakai alat yang bertindak sendiri, pahami dulu cara kerja [agen AI]
 
 | Hal yang dicek | ChatGPT | Claude | Gemini |
 | --- | --- | --- | --- |
-| Penggunaan untuk pelatihan | Data controls | Pengaturan Privacy | Gemini Apps Activity |
-| Mode tanpa riwayat | Temporary Chat | Incognito | Obrolan sementara, cek menu aplikasi |
-| Hapus riwayat | Dari daftar obrolan atau pengaturan | Dari daftar obrolan | Dari halaman Activity |
+| Penggunaan untuk pelatihan | Data controls | Pengaturan Privacy | Pengaturan Gemini (History dan opsi pelatihan) |
+| Mode tanpa riwayat | Temporary Chat | Incognito (cek bantuan resmi) | Obrolan sementara, cek menu aplikasi |
+| Hapus riwayat | Dari daftar obrolan atau pengaturan | Dari daftar obrolan | Dari Gemini History |
 | Paket kantor | Diatur admin | Diatur admin | Diatur admin Workspace |
 
 Nama menu bisa berubah. Jika tampilan di akunmu berbeda, cari kata kunci yang sama di pusat bantuan resmi.
@@ -93,6 +94,35 @@ Nama menu bisa berubah. Jika tampilan di akunmu berbeda, cari kata kunci yang sa
 ## Contoh kasus: menyaring data sebelum menempel
 
 Misalkan kamu ingin AI merapikan email berisi keluhan pelanggan. Sebelum menempel, ganti nama pelanggan dengan "Pelanggan A", hapus nomor telepon dan alamat, serta buang nomor pesanan yang asli. Hasil rapiannya tetap berguna, dan kamu tidak membawa data orang lain ke layanan pihak ketiga. Kebiasaan menyaring ini hanya butuh satu atau dua menit, tetapi menutup sebagian besar risiko yang tidak bisa dicegah oleh pengaturan akun mana pun.
+
+## Go deeper: model ancaman dan pemeriksaan ulang yang bisa diulang
+
+Pengaturan akun hanya menjawab satu pertanyaan: apakah percakapanmu boleh dipakai untuk memperbaiki model. Pertanyaan lain, misalnya siapa yang bisa membuka akunmu atau apa yang bocor lewat koneksi, butuh kerangka berpikir yang lebih luas. Pakai tiga lapis ini:
+
+1. **Data yang kamu kirim.** Tidak ada pengaturan yang bisa menarik kembali teks yang sudah terkirim. Kontrolnya hanya satu: apa yang kamu ketik.
+2. **Data yang disimpan penyedia.** Di sini pengaturan bekerja: opsi pelatihan, riwayat, memori, dan mode sementara. Kontrol ini mengurangi pemakaian dan jejak, tidak menghilangkan pemrosesan.
+3. **Akses ke akunmu.** Kata sandi, verifikasi dua langkah, perangkat yang login, dan konektor. Akun yang diambil alih membuka seluruh riwayat sekaligus.
+
+Pegangan konkret dari halaman bantuan resmi (dicek 2026-12-02, bisa berubah): OpenAI menyatakan Temporary Chat tidak dipakai untuk pelatihan tetapi dapat disimpan hingga 30 hari untuk keperluan keamanan. Untuk Gemini, Google menyatakan bahwa dengan History dimatikan, percakapan tetap disimpan sekitar dua bulan untuk menyediakan layanan dan memproses umpan balik. Jadi "mode sementara" berarti "tidak masuk riwayatmu dan tidak melatih model", bukan "langsung terhapus".
+
+Salin runbook audit tiga bulanan ini ke catatanmu:
+
+```
+[ ] Tanggal audit: ____
+[ ] ChatGPT: Settings > Data controls. Opsi pelatihan = [pilihanku]
+[ ] Claude: Settings > Privacy. Opsi "Help Improve our AI models" = [pilihanku]
+[ ] Gemini: Gemini History = [on/off], auto-delete = [periode]
+[ ] Memori: hapus butir yang berisi data keuangan/kesehatan
+[ ] Konektor/aplikasi terhubung: cabut yang >30 hari tidak dipakai
+[ ] Perangkat login: keluarkan yang tidak dikenal
+[ ] 2FA aktif di akun email yang dipakai untuk login AI
+```
+
+Cara memastikan pengaturanmu berhasil: buka lagi halaman pengaturannya setelah menyimpan, dan catat tangkapan layar dengan tanggal. Itu bukti sederhana bila nanti ada perubahan kebijakan.
+
+Jebakan yang sering terjadi: mengira menghapus obrolan sama dengan mematikan pelatihan (keduanya terpisah); lupa bahwa umpan balik jempol atas atau bawah dapat membuat percakapan terkait dipakai meski kamu sudah memilih keluar, menurut OpenAI; dan mengunggah dokumen lewat akun pribadi padahal kantor menyediakan akun resmi. Untuk akun kerja atau sekolah, administrator sering mengatur retensi dan visibilitas, sehingga pilihanmu bisa dibatasi.
+
+Kapan saran ini tidak berlaku: jika kamu hanya bertanya hal umum tanpa data pribadi, audit tiga bulanan mungkin berlebihan. Sebaliknya, untuk data yang diatur hukum atau kontrak (kesehatan, klien), pengaturan konsumen tidak cukup; ikuti kebijakan organisasi dan tanyakan ke tim hukum atau IT.
 
 ## Kebiasaan harian yang lebih penting dari pengaturan apa pun
 

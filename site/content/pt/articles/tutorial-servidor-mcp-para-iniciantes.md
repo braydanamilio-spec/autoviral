@@ -14,7 +14,8 @@ anchors: tutorial de servidor MCP|servidor MCP|criar um servidor MCP|MCP server
 sources: Build an MCP server (documentação oficial)|https://modelcontextprotocol.io/docs/develop/build-server;;Site oficial do Model Context Protocol|https://modelcontextprotocol.io/;;SDK oficial de MCP para Python (GitHub)|https://github.com/modelcontextprotocol/python-sdk
 related: mcp, agents, claude-code, safety
 level: Iniciante
-verified: 2026-12-08
+value: A complete, copy-paste read-only MCP tool (world clock) with the exact Claude Desktop config, a stdio-vs-remote decision table, and a pitfall list covering PATH, stdout and tool-description issues.
+verified: 2026-12-02
 ---
 
 O Rafael já tinha ouvido a palavra "MCP" em três reuniões e não queria mais só concordar com a cabeça. Então decidiu fazer a coisa mais simples possível: dar ao assistente de IA **uma única ferramenta**, pequena e inofensiva, e ver com os próprios olhos o assistente decidir usá-la. Uma tarde depois, ele digitou "que horas são em Lisboa?" e a IA chamou a função que ele mesmo havia escrito. Foi aí que o conceito "caiu".
@@ -110,6 +111,66 @@ Veja mais no nosso guia de [uso seguro de IA](@guide:safety).
 ## Para onde ir depois
 
 Quando a primeira ferramenta funcionar, avance aos poucos: adicione uma segunda função, exponha um *resource* de leitura e escreva testes. Quando quiser algo mais ambicioso, estude como [agentes de IA](@guide:agents) encadeiam várias ferramentas e como o [RAG](@guide:rag) pode usar um servidor como ponte para buscar dados.
+
+## Para ir mais fundo: o servidor completo e as decisões que importam
+
+Aqui está o servidor inteiro, pequeno e somente leitura. Ele só consulta o relógio do sistema e nunca toca em arquivos ou na rede. A lógica da função foi testada por nós; o decorador e a execução seguem o guia oficial.
+
+```python
+# servidor.py  (rodar: uv run servidor.py)
+import logging
+import sys
+from datetime import datetime
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from mcp.server.fastmcp import FastMCP
+
+# Logs vão para stderr: com stdio, stdout é reservado ao protocolo.
+logging.basicConfig(stream=sys.stderr, level=logging.INFO)
+
+mcp = FastMCP("hora-mundial")
+
+@mcp.tool()
+def hora_em(fuso: str) -> str:
+    """Devolve a data e a hora atuais em um fuso horário.
+
+    Args:
+        fuso: nome IANA no formato Area/Cidade, por exemplo Europe/Lisbon.
+    """
+    try:
+        agora = datetime.now(ZoneInfo(fuso))
+    except (ZoneInfoNotFoundError, ValueError):
+        return f"Fuso desconhecido: {fuso}. Use o formato Area/Cidade."
+    return agora.strftime("%Y-%m-%d %H:%M:%S %Z")
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+
+Configuração no Claude Desktop (troque `/CAMINHO/ABSOLUTO/` pela pasta do projeto; se o aplicativo não achar o `uv`, coloque o caminho completo dele, que você descobre com `which uv`):
+
+```json
+{
+  "mcpServers": {
+    "hora-mundial": {
+      "command": "uv",
+      "args": ["--directory", "/CAMINHO/ABSOLUTO/hora-mundial", "run", "servidor.py"]
+    }
+  }
+}
+```
+
+**Local (stdio) ou remoto (HTTP)?** Local é o ponto de partida: nada sai da sua máquina, não há autenticação para montar e a aprovação acontece no aplicativo. Remoto faz sentido quando várias pessoas ou aplicativos precisam do mesmo servidor, mas aí você assume autenticação, controle de acesso, registro de uso e a exposição de uma porta. Se não sabe qual escolher, fique no local.
+
+**Armadilhas reais:**
+
+- **Aplicativo gráfico não herda o seu PATH do terminal.** Sintoma típico: o servidor roda no terminal, mas não aparece no aplicativo. Use o caminho completo do executável.
+- **Descrição ruim = ferramenta ignorada.** A docstring vira a descrição que o modelo lê, e ela ocupa espaço no contexto a cada conversa. Seja curta e precisa; muitas ferramentas com textos longos custam [contexto](@guide:context).
+- **Argumento livre demais.** Uma ferramenta que aceita "qualquer caminho de arquivo" é um risco. Valide e restrinja os valores.
+- **Erro que derruba o servidor.** Capture exceções e devolva uma mensagem clara, como no exemplo.
+- **Versões.** O SDK e o protocolo evoluem; se algo do tutorial não funcionar, a documentação oficial é a referência.
+
+**Quando este conselho NÃO se aplica.** Se você só quer usar servidores prontos, não precisa escrever código: instale um de fonte confiável, leia o que ele pode acessar e dê o mínimo de permissão. E, para integrações que mexem em dados de clientes, em dinheiro ou em produção, um servidor de brinquedo não ensina o bastante: peça revisão de segurança a quem opera esses sistemas.
 
 Para planejar seu primeiro agente com ferramentas, de forma organizada, baixe o [checklist de agentes de IA](@res:agents) e use-o antes de ampliar as permissões do seu servidor.
 

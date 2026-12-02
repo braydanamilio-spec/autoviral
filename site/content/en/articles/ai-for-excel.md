@@ -1,7 +1,7 @@
 ---
 id: ai-for-excel
 title: AI for Excel Spreadsheets: Fix Formulas and Double-Check
-description: Use AI for Excel spreadsheets to explain, fix and write formulas, then verify the result step by step so a confident wrong answer never reaches your report.
+description: Use AI for Excel spreadsheets to explain, fix and write formulas, then verify the result so a confident wrong answer never reaches your report.
 date: 2026-12-16
 publish_at: 2026-12-16T14:00
 order: 114
@@ -11,10 +11,11 @@ tagkeys: ai-excel|spreadsheet-formulas|data-checking
 flow: Describe the problem>Share a safe sample>Get formula and explanation>Test on known rows>Document and reuse
 glance: Best use=Explain and fix formulas|Never share=Real personal or client data|Always do=Test on rows you can check by hand
 anchors: AI for Excel|AI for Excel spreadsheets|Excel formulas with AI|ChatGPT for Excel|fix Excel formulas with AI
-sources: Microsoft Support: Get started with Copilot in Excel|https://support.microsoft.com/en-us/copilot-excel;;Microsoft Support: Evaluate a nested formula one step at a time|https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time;;Anthropic: prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;OpenAI Help: data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq
+sources: Microsoft Support: Get started with Copilot in Excel|https://support.microsoft.com/en-us/copilot-excel;;Microsoft Support: Evaluate a nested formula one step at a time|https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI Help: data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq
 related: prompts, hallucination, best-free-ai-tools, ai-for-research-papers
 level: Beginner
-verified: 2026-12-16
+verified: 2026-12-02
+value: A formula-failure runbook (the "" times a number #VALUE! trap, text-stored numbers, trailing spaces, version availability) with copy-paste check formulas that prove an AI-written formula is right.
 ---
 
 Nadia's monthly report had a column that said #VALUE! in forty rows, and the meeting was in an hour. The formula had been written by someone who had left the company. She pasted it into an assistant and asked what was wrong. In half a minute she had an explanation in plain English, a corrected version and, more importantly, a way to prove it was right. That is the best use of **AI for Excel spreadsheets**: not magic, but a patient colleague who explains and double-checks.
@@ -113,6 +114,39 @@ Our guide to [using AI safely](@guide:safety) goes deeper on this. If you work w
 - Prefer a simple formula you understand over a clever one you cannot explain.
 
 If you cannot explain a formula to a colleague after the AI has explained it to you, simplify it. Ask for "a version a beginner could maintain".
+
+## Go deeper: a runbook for formulas AI wrote
+
+Most bad AI formulas fail in the same few ways. Check these in order.
+
+1. **Blank-string trap.** A formula that returns `""` is text. If another cell multiplies it, you get #VALUE!. Nadia's forty errors were exactly this. Fix by returning 0 and hiding zeros with a number format, or wrap the consumer: `=IF(C2="", "", C2*D2)`.
+2. **Numbers stored as text.** Count them with this check cell (adjust the range):
+   `=SUMPRODUCT(NOT(ISNUMBER(B2:B100))*(B2:B100<>""))`
+   Anything above 0 means some entries are text.
+3. **Trailing spaces.** Lookups and SUMIFS do not match "Acme " with "Acme". Clean in a helper column with `=TRIM(A2)` and point the formula at it.
+4. **Version availability.** `XLOOKUP` exists in Microsoft 365 and Excel 2021 but not in older versions such as Excel 2016 or 2019. Tell the assistant your version, or ask for an INDEX/MATCH alternative.
+5. **Locale.** Some regional settings use semicolons instead of commas between arguments. A pasted formula may be rejected for that reason alone.
+6. **Edge rows.** Test a blank, a duplicate, a negative and a text value.
+
+**A reconciliation check cell.** If column F holds per-customer totals computed with SUMIFS from an Orders sheet, add:
+
+`=IF(ROUND(SUM(Orders!C:C)-SUM(F2:F50),2)=0, "OK", "MISMATCH")`
+
+If a customer is missing from the list, or a name has a stray space, the check shows MISMATCH. This is your independent second method, and it works whoever wrote the formula.
+
+**Decision framework: formula, Power Query or script?**
+
+| Need | Use | Trade-off |
+| --- | --- | --- |
+| One-off calculation | Formula | Quick, but logic is hidden in cells |
+| Repeated cleaning of messy imports | Power Query (Get & Transform) | Repeatable steps; a learning curve |
+| Very large or recurring pipelines | A script or database | More setup, easier testing |
+
+Ask the assistant which of these fits before it writes a 400-character formula.
+
+**Pitfalls:** pasting real salaries or client names into a chat, trusting a formula because the first row looks right, volatile functions that slow big files, and AI "fixes" that silently change rounding or the range.
+
+**When this advice does NOT apply.** If the spreadsheet drives financial reporting, audits or regulated figures, your organisation's review and change-control process comes first, and AI suggestions are only drafts. For a one-time personal list, this much checking is more than you need.
 
 ## Take the next step
 

@@ -14,7 +14,8 @@ anchors: AI meeting notes|AI note taking|meeting summaries|AI meeting summary|au
 sources: Google Meet Help: take notes with Gemini|https://support.google.com/meet/answer/14754931;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: safety, prompts, best-free-ai-tools, ai-tools-for-students
 level: Beginner
-verified: 2026-12-07
+value: A JSON note template that forces an evidence quote per decision and action, so meeting summaries can be verified and piped into task tools.
+verified: 2026-12-02
 ---
 
 The project call ran for an hour. People interrupted each other, two topics got mixed up, someone said "I'll take that" without saying what "that" was, and the call ended with a vague sense that everything was handled. Priya, who was meant to send follow-ups, stares at her scribbled page and realises she cannot tell which decisions were final. This is exactly the situation where **AI meeting notes** can help: not by replacing attention, but by turning a messy recording or transcript into a short list of decisions, owners and deadlines.
@@ -105,6 +106,47 @@ Plans and features change, so verify them on each vendor's own pages before rely
 - Weekly: delete transcripts you no longer need, following your retention policy.
 
 Saying actions aloud is the cheapest trick of all. It makes both the transcript and the summary better.
+
+## Go deeper: notes you can verify and pipe into tools
+
+Prose summaries are pleasant to read and hard to check. A structured output with evidence is the opposite, which is what you want for decisions and deadlines.
+
+### Template: JSON with an evidence quote
+
+Paste this as the instruction before the transcript. Replace nothing except your meeting text; the "not stated" rule does the work.
+
+```text
+From the transcript below, return only valid JSON with this shape:
+{
+  "summary": "three sentences max",
+  "decisions": [{"text": "", "decided_by": "not stated", "evidence_quote": ""}],
+  "actions": [{"owner": "not stated", "task": "", "deadline": "not stated", "evidence_quote": ""}],
+  "open_questions": [""]
+}
+Rules: use only information in the transcript. Every decision and action needs an exact
+quote from the transcript as evidence. If there is no quote, leave the item out.
+```
+
+The evidence field turns checking into a search: paste the quote into the transcript and confirm the owner really said it. It also makes it easy to import the actions into a task tool or an automation like the one in our [n8n tutorial](@guide:n8n-tutorial-beginners).
+
+### Decision framework: which route?
+
+| Route | Good when | Trade-off |
+| --- | --- | --- |
+| Built-in feature of your meeting app | Everyone already uses it | Plan, admin and language limits apply |
+| Transcript pasted into an assistant | You want your own template | You handle the privacy |
+| Human notes plus AI cleanup | High-stakes meetings | Slower, most reliable |
+
+Google's [Meet help page](https://support.google.com/meet/answer/14754931) shows how such limits look in practice: an eligible Workspace edition or Google AI plan, eight supported spoken languages, one language at a time, participant notification and an optional admin consent setting.
+
+### Failure modes and a retention checklist
+
+- **Owner swap.** Two people with the same first name get merged. Use full names in the meeting.
+- **Hedge becomes decision.** "Probably" turns into "agreed". The decided_by and quote fields expose it.
+- **Cumulative drift** when you summarise summaries. Always go back to the transcript.
+- **Forgotten transcripts.** Set a deletion date (for example 30 days, your policy decides) and put it in the invite.
+
+**When this advice does NOT apply.** Skip AI notes for legal, HR, medical or other sensitive conversations unless your organisation has approved a specific tool, and for tiny stand-ups where a shared checklist is enough.
 
 Ready to put this into a routine? Use the [free AI workflow checklist](@res:free-workflow) to chain transcript, summary and task tracking with tools that cost nothing.
 

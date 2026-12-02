@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.11', cache: pip }
+        with: { python-version: '3.11' }   # no pip cache: repo has no requirements file (setup-python fails on cache: pip without one)
       - run: pip install pyyaml pyflakes shellcheck-py
       - name: Workflow YAML + security lint
         run: python3 tests/check_workflows.py
@@ -71,7 +71,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.11', cache: pip }
+        with: { python-version: '3.11' }   # no pip cache: repo has no requirements file (setup-python fails on cache: pip without one)
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-core && pip install pillow
       - name: Collision test (--check) on all Short scripts
         working-directory: render

@@ -11,10 +11,11 @@ tagkeys: choose-model|comparison|cost
 flow: Mô tả nhiệm vụ>Xác định ràng buộc>Thử trên 3 ví dụ thật>So sánh kết quả và chi phí>Chốt và xem lại định kỳ
 glance: Câu hỏi đầu tiên=Nhiệm vụ của bạn là gì|Cách kiểm tra=Thử 3 ví dụ thật của bạn|Tần suất xem lại=Vài tháng một lần
 anchors: chọn mô hình AI nào cho công việc|chọn mô hình AI|nên dùng mô hình AI nào|chọn AI phù hợp công việc
-sources: Anthropic - Models overview|https://docs.anthropic.com/en/docs/about-claude/models/overview;;OpenAI - Models|https://platform.openai.com/docs/models;;Google - Gemini API models|https://ai.google.dev/gemini-api/docs/models;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Anthropic - Models overview|https://platform.claude.com/docs/en/models/overview;;OpenAI - Models|https://developers.openai.com/api/docs/models;;Google - Gemini API models|https://aistudio.google.com/docs/models;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: compare, tokens, caching, context
 level: Trung cấp
-verified: 2026-12-31
+value: A scoring sheet, an explicit-assumption cost formula and a small-first routing pattern for choosing a model from real tasks instead of release news.
+verified: 2026-12-02
 ---
 
 Chiều thứ Sáu, nhóm của Quân họp về chuyện "đổi sang mô hình mới". Một bạn nói mô hình A vừa ra, vượt mặt mọi bảng xếp hạng. Một bạn khác đã đọc bài so sánh nói mô hình B rẻ hơn nhiều. Cuối cùng cả nhóm đổi qua đổi lại ba lần trong hai tháng, mất công cập nhật prompt mà chất lượng công việc gần như không đổi. Quân rút ra: họ đã chọn theo tin tức, thay vì chọn theo nhiệm vụ.
@@ -23,7 +24,7 @@ Bài này đưa ra một lối đi để **chọn mô hình AI nào cho công vi
 
 ## Trước hết: sản phẩm khác mô hình
 
-Người dùng thường nhầm hai thứ. **Sản phẩm** là ứng dụng bạn mở, như ChatGPT, Claude hay Gemini. **Mô hình** là bộ máy bên dưới, và một sản phẩm thường cung cấp nhiều mô hình với mức cân bằng khác nhau giữa chất lượng, tốc độ và giá. Các nhà cung cấp mô tả điều này trong trang tài liệu mô hình của họ, như danh sách mô hình của [Anthropic](https://docs.anthropic.com/en/docs/about-claude/models/overview), [OpenAI](https://platform.openai.com/docs/models) và [Google](https://ai.google.dev/gemini-api/docs/models), nên khi cần chi tiết hiện hành hãy mở các trang đó.
+Người dùng thường nhầm hai thứ. **Sản phẩm** là ứng dụng bạn mở, như ChatGPT, Claude hay Gemini. **Mô hình** là bộ máy bên dưới, và một sản phẩm thường cung cấp nhiều mô hình với mức cân bằng khác nhau giữa chất lượng, tốc độ và giá. Các nhà cung cấp mô tả điều này trong trang tài liệu mô hình của họ, như danh sách mô hình của [Anthropic](https://platform.claude.com/docs/en/models/overview), [OpenAI](https://developers.openai.com/api/docs/models) và [Google](https://aistudio.google.com/docs/models), nên khi cần chi tiết hiện hành hãy mở các trang đó.
 
 Vì tên và phiên bản thay đổi liên tục, hãy nghĩ theo "nhóm năng lực" thay vì tên riêng:
 
@@ -89,6 +90,35 @@ Bạn không cần phản ứng với mỗi bản phát hành mới. Một quy t
 - **Đổi liên tục**: mỗi lần đổi đều tốn công cập nhật prompt và kiểm tra lại.
 
 Nếu bạn đang cân nhắc giữa các công cụ miễn phí cho công việc nhỏ, hãy xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) và nhớ rằng giới hạn gói miễn phí cũng nên được đưa vào ràng buộc ở Bước 2.
+
+## Đi sâu hơn: chấm điểm trên ví dụ thật và ước tính chi phí
+
+### Bảng chấm 3 ví dụ (copy vào bảng tính)
+
+```text
+mô_hình | ví_dụ | đúng_ý(0-2) | đúng_định_dạng(0-2) | có_bịa(0/1) | thời_gian_giây | token_vào | token_ra | ghi_chú
+```
+
+Đặt tiêu chí và trọng số trước khi chạy, để tránh chấm theo cảm tính sau khi đã thấy kết quả. Chạy mỗi ví dụ 2 đến 3 lần nếu có thể, vì đầu ra giữa các lần có thể khác nhau.
+
+### Ước tính chi phí theo giả định nêu rõ
+
+Công thức: `chi phí/ngày = số lượt × (token_vào × giá_vào + token_ra × giá_ra) / 1.000.000`, trong đó giá tính theo một triệu token và lấy từ trang giá chính thức của nhà cung cấp, ví dụ danh sách mô hình của [Anthropic](https://platform.claude.com/docs/en/models/overview) hay [OpenAI](https://developers.openai.com/api/docs/models).
+
+Giả định minh họa: 1.000 lượt mỗi ngày, mỗi lượt 800 token vào và 200 token ra. Khi đó mỗi ngày có 800.000 token vào và 200.000 token ra, nhân với giá của từng mô hình ứng viên là ra con số để so sánh. Đây là ví dụ cách tính, không phải số liệu thực tế của dịch vụ nào. Với prompt dài lặp lại, thử thêm [prompt caching](@guide:caching), nhưng hãy đọc bảng giá của nhà cung cấp về mức giảm và điều kiện.
+
+### Chạy mô hình nhỏ trước, chuyển lên khi cần
+
+Một mẫu định tuyến hay dùng: mô hình nhỏ xử lý trước, và chỉ chuyển sang mô hình mạnh khi thỏa điều kiện như "độ tự tin thấp", "đầu ra không đúng định dạng", hoặc "email thuộc nhóm khiếu nại pháp lý". Đánh đổi là hệ thống phức tạp hơn và bạn phải kiểm tra cả hai đường đi.
+
+### Lỗi thường gặp
+
+- So sánh hai mô hình với hai prompt khác nhau rồi kết luận về mô hình.
+- Thử chỉ một ví dụ dễ.
+- Quên rằng mô hình ở dạng tên "mới nhất" có thể đổi hành vi theo thời gian, nên ghi lại tên phiên bản cụ thể và ngày thử.
+- Không tính chi phí người sửa lại kết quả sai.
+
+**Khi nào lời khuyên này không áp dụng:** nếu bạn chỉ dùng AI vài lần mỗi tuần, đừng tốn thời gian tính chi phí từng token, hãy chọn mô hình mặc định của công cụ bạn đang dùng và xem lại khi gặp vấn đề. Tính toán chi tiết chỉ đáng khi khối lượng lớn hoặc rủi ro cao.
 
 Để có sẵn bảng so sánh điền tay theo các bước trên, bạn có thể tải [quy trình AI miễn phí](@res:free-workflow) và ghi kết quả ba ví dụ thật của mình vào đó khi so sánh các ứng viên.
 

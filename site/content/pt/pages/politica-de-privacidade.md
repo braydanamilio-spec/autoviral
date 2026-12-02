@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Esta Política de Privacidade explica como {{operator}} ("nós", "nosso") trata dados pessoais quando você visita o AI Step Guide (o "Site"). O Site é um site educacional estático que também funciona como ponto de encontro dos nossos canais no YouTube e no Facebook. Ele foi pensado para coletar o mínimo possível de dados pessoais, e esta política descreve, em linguagem simples, o que isso significa na prática.
 
-Resumindo: não temos contas de usuário, comentários, publicidade nem ferramentas de análise, não usamos cookies de rastreamento e não vendemos nem compartilhamos as suas informações pessoais. Os únicos dados que tratamos são os dados técnicos necessários para entregar o Site, uma pequena preferência de idioma guardada no seu próprio navegador e as mensagens que você decidir nos enviar.
+Resumindo: não temos contas de usuário, comentários, publicidade nem rastreamento publicitário, não usamos cookies de rastreamento e não vendemos nem compartilhamos as suas informações pessoais. Os únicos dados que tratamos são os dados técnicos necessários para entregar o Site, uma pequena preferência de idioma guardada no seu próprio navegador e as mensagens que você decidir nos enviar. Medimos as visitas apenas com o Cloudflare Web Analytics, que respeita a privacidade (sem cookies, sem rastreamento entre sites).
 
 ## 1. Quem somos
 
@@ -38,7 +38,7 @@ Se você entrar em contato conosco, por exemplo por e-mail ou pelo formulário d
 
 ### 2.3 Área administrativa exclusiva do operador
 
-O caminho /admin/ é uma área exclusiva do operador. Ela usa o login do Google e existe somente para o operador. Não é destinada a visitantes, não há nada ali em que você precise entrar e não criamos contas para visitantes.
+Existe uma área exclusiva do operador. Ela usa o login do Google e existe somente para o operador. Não é destinada a visitantes, não há nada ali em que você precise entrar e não criamos contas para visitantes.
 
 ### 2.4 O que acontece no seu navegador (preferência de idioma)
 
@@ -63,7 +63,7 @@ Para evitar qualquer dúvida, na data desta política o Site:
 - **não tem comentários**, fóruns nem conteúdo gerado por usuários;
 - **não tem formulários** que coletem dados pessoais, exceto o formulário de contato descrito na seção 2.2;
 - **não tem publicidade** nem cookies ou identificadores publicitários;
-- **não tem ferramentas de análise** nem cookies ou pixels de rastreamento;
+- usa apenas o Cloudflare Web Analytics, que respeita a privacidade (sem cookies, sem rastreamento entre sites), e não tem outros cookies ou pixels de rastreamento;
 - **não usa fingerprinting** (identificação por características do dispositivo) nem rastreamento entre sites;
 - **não usa serviços de geolocalização por IP**;
 - **não coleta intencionalmente dados pessoais sensíveis** (como dados de saúde, biométricos ou financeiros) nem dados de crianças.

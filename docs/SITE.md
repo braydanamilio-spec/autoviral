@@ -152,3 +152,9 @@ gh secret set FIREBASE_TOKEN --repo braydanamilio-spec/autoviral   # paste the t
 **Fallback (no Firebase):** Cloudflare Pages free plan: connect the repo, build command `python3 site/build.py`, output `site/public`, plus the same cron (or a Cloudflare Pages deploy hook called from the workflow) so due articles go live.
 
 **News-pipeline posts** join the same schedule: write `site/content/<lang>/articles/<slug>.md` with the front matter above and `publish_at` (a past/now time publishes at the next run, a future time is held back). Do not put secrets or personal emails in the file.
+
+## Design system v3 (home redesign, 2026-12)
+Tokens in `static/style.css` (`v3` block): type scale 14/16/18/24/32/48/64, spacing 4/8 grid, elevations `--e1..e3`, motion `--m1 150ms / --m2 250ms / --m3 400ms` with `cubic-bezier(.215,.61,.355,1)`, accent cyan + violet secondary. Home: hero (H1 up to 68 px, 2-line subhead, 1 primary + 1 secondary CTA, interactive approximate token splitter, "Covers" text pills) then "Start here" (3 equal cards), featured guides, resources, one channel card for the page language. Scroll reveal via IntersectionObserver (skipped for reduced-motion; content visible without JS). Before/after screenshots: `docs/shots-redesign/`. Channels: only the page language's channel is shown on pages; all five live on `/channels/` (15 languages).
+
+## Admin entry point (not advertised)
+The public site never links to `/admin/` (no footer link, none in legal pages, sitemap, search index, JSON-LD or robots.txt; `seo_audit.py` fails if `/admin` appears in any public file except `sw.js`, which only uses it as a never-cache path). The route still works for the owner (bookmark it); it stays noindex + `X-Robots-Tag: noindex, nofollow` + strict CSP.

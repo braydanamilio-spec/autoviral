@@ -11,10 +11,11 @@ tagkeys: rag|private-docs|internal-chatbot
 flow: Gom tài liệu>Chia thành đoạn>Tạo embedding>Tìm đoạn liên quan>Trả lời có nguồn
 glance: Ý tưởng=Tìm trước, trả lời sau|Khối chính=Chia đoạn, embedding, truy xuất|Kiểm thử=Bộ câu hỏi mẫu có đáp án
 anchors: RAG là gì|hướng dẫn làm RAG|làm RAG từng bước|RAG từng bước
-sources: Lewis và cộng sự: Retrieval-Augmented Generation (arXiv)|https://arxiv.org/abs/2005.11401;;OpenAI Docs: Embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Claude Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+sources: Lewis và cộng sự: Retrieval-Augmented Generation (arXiv)|https://arxiv.org/abs/2005.11401;;OpenAI Docs: Embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Claude Docs: Reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 related: rag, context, mcp-server-tutorial, prompt-engineering-guide
+value: A tested, dependency-free Python mini-RAG (heading-based chunking, retrieval, prompt builder, retrieval hit-rate test) that shows the whole pipeline end to end, plus a debugging order and a rule for when RAG is the wrong tool.
 level: Trung cấp
-verified: 2026-12-13
+verified: 2026-12-02
 ---
 
 Công ty nhỏ của chị Mai có một cuốn sổ tay nhân sự dài ba mươi trang: nghỉ phép, công tác phí, quy trình làm thêm giờ. Nhân viên mới hỏi gì chị cũng phải mở sổ ra tìm. Chị thử hỏi một chatbot phổ thông "công ty mình nghỉ phép thế nào" và nhận được câu trả lời rất tự tin, nhưng hoàn toàn không đúng với quy định thật. Chatbot đâu có đọc cuốn sổ tay của chị.
@@ -73,7 +74,7 @@ Bây giờ bạn đặt các đoạn vừa tìm được vào prompt cùng câu 
 - "Nếu các đoạn không chứa câu trả lời, hãy nói rằng bạn không tìm thấy và đề nghị liên hệ phòng nhân sự."
 - "Cuối mỗi ý, ghi tên mục và tài liệu làm căn cứ."
 
-Luật thứ hai là quan trọng nhất. Nó cho phép mô hình nói "không biết" thay vì đoán, đúng như các [tài liệu hướng dẫn prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) khuyến khích. Cách viết chỉ dẫn rõ ràng được bàn kỹ trong [hướng dẫn viết prompt](@guide:prompts).
+Luật thứ hai là quan trọng nhất. Nó cho phép mô hình nói "không biết" thay vì đoán, đúng như [tài liệu của Anthropic về giảm ảo giác](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) khuyến khích. Cách viết chỉ dẫn rõ ràng được bàn kỹ trong [hướng dẫn viết prompt](@guide:prompts).
 
 ## Bước 6: Kiểm thử với bộ câu hỏi có đáp án
 
@@ -95,6 +96,84 @@ Ghi lại kết quả mỗi lần chỉnh để biết thay đổi nào thật s
 | Câu trả lời lan man | Lấy quá nhiều đoạn | Giảm số đoạn, thêm lọc |
 
 Về mặt bảo mật, hãy nhớ rằng nội dung các đoạn được gửi cho nhà cung cấp mô hình. Đừng đưa dữ liệu nhạy cảm vào kho nếu chưa hiểu chính sách của họ, và xem thêm [dùng AI an toàn](@guide:safety). Nếu sau này bạn muốn trợ lý kết nối thẳng với công cụ và dữ liệu, bài [hướng dẫn MCP server](@guide:mcp-server-tutorial) là bước tiếp theo hợp lý. Trước đó, các [công cụ AI miễn phí](@guide:best-free-ai-tools) có thể giúp bạn thử ý tưởng mà chưa cần viết mã.
+
+## Đi sâu hơn: một RAG nhỏ chạy được và cách gỡ lỗi
+
+Đoạn mã dưới đây (Python 3, chỉ dùng thư viện chuẩn, đã chạy thử với một sổ tay mẫu 3 mục) làm trọn luồng: chia theo tiêu đề, truy xuất, dựng prompt, và đo xem đoạn đúng có được tìm ra không. Truy xuất ở đây dùng đếm từ để bạn thấy toàn bộ luồng mà không cần khóa API. Khi dùng embedding thật, chỉ thay hàm `retrieve()`.
+
+```python
+# mini_rag.py - RAG tối giản chạy offline (chỉ thư viện chuẩn của Python 3)
+# Truy xuất ở đây dùng đếm từ (TF-IDF đơn giản) để bạn thấy toàn bộ luồng.
+# Khi dùng embedding thật, chỉ thay hàm retrieve() bằng tìm kiếm vector.
+import math, re, sys
+from collections import Counter
+
+def chunk_by_heading(text):
+    """Cắt theo tiêu đề '## ' để mỗi đoạn là một mục trọn ý."""
+    chunks, title, buf = [], "Mở đầu", []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            if buf: chunks.append((title, " ".join(buf)))
+            title, buf = line[3:].strip(), []
+        else:
+            buf.append(line.strip())
+    if buf: chunks.append((title, " ".join(buf)))
+    return chunks
+
+def tokens(s):
+    return re.findall(r"\w+", s.lower())
+
+def retrieve(question, chunks, k=2):
+    n = len(chunks)
+    df = Counter(w for t, b in chunks for w in set(tokens(t + " " + b)))
+    q = tokens(question)
+    scored = []
+    for title, body in chunks:
+        tf = Counter(tokens(title + " " + body))
+        score = sum(tf[w] * math.log(1 + n / df[w]) for w in q if w in tf)
+        scored.append((score, title, body))
+    scored.sort(reverse=True)
+    return [(t, b) for s, t, b in scored[:k] if s > 0]
+
+def build_prompt(question, hits):
+    ctx = "\n\n".join(f"[Nguồn: {t}]\n{b}" for t, b in hits)
+    return ("Chỉ trả lời dựa trên các đoạn trích dưới đây. "
+            "Nếu không có câu trả lời, nói 'Tôi không tìm thấy trong tài liệu'. "
+            "Cuối mỗi ý ghi [Nguồn: tên mục].\n\n"
+            f"{ctx}\n\nCâu hỏi: {question}")
+
+if __name__ == "__main__":
+    handbook = open(sys.argv[1], encoding="utf-8").read()   # tệp .md có các mục '## ...'
+    chunks = chunk_by_heading(handbook)
+    # Bộ kiểm thử: (câu hỏi, mục đúng phải xuất hiện trong kết quả truy xuất)
+    tests = [("Làm thêm giờ có được trả thêm không", "Làm thêm giờ"),
+             ("Nghỉ phép năm được mấy ngày", "Nghỉ phép năm")]
+    ok = 0
+    for q, expected in tests:
+        hits = retrieve(q, chunks)
+        found = any(t == expected for t, _ in hits)
+        ok += found
+        print("ĐẠT" if found else "TRƯỢT", "|", q, "->", [t for t, _ in hits])
+    print(f"Truy xuất đúng: {ok}/{len(tests)}")
+    print(build_prompt(tests[0][0], retrieve(tests[0][0], chunks)))  # dán prompt này vào chatbot
+```
+
+Tệp đầu vào là Markdown có các mục `## Tên mục`. Chạy `python3 mini_rag.py so_tay.md`, sửa danh sách `tests` thành câu hỏi thật của bạn.
+
+**Thứ tự gỡ lỗi:** đo truy xuất trước, mô hình sau. Nếu đoạn đúng không nằm trong top-k thì sửa cách chia đoạn, thêm tiêu đề, hoặc đổi cách tìm. Chỉ khi đoạn đúng đã có mà câu trả lời vẫn sai mới đổi prompt hoặc mô hình.
+
+**Chọn giữa các hướng:**
+
+| Tình huống | Hướng hợp lý |
+| --- | --- |
+| Tài liệu ngắn, vừa cửa sổ ngữ cảnh | Dán cả tài liệu vào prompt, chưa cần RAG |
+| Tài liệu dài, hay đổi, cần dẫn nguồn | RAG |
+| Cần đổi giọng văn hay định dạng ổn định | Viết prompt tốt hoặc fine-tuning, không phải RAG |
+| Câu hỏi cần tổng hợp toàn bộ tài liệu ("tóm tắt cả sổ tay") | Truy xuất top-k dễ bỏ sót, cần cách khác |
+
+**Lỗi hay gặp trong thực tế:** từ đồng nghĩa hoặc cách nói khác với tài liệu khiến tìm theo từ khóa trượt (đây là lý do dùng embedding); bảng bị trích xuất thành dòng chữ lộn xộn; hai bản quy định cũ và mới cùng nằm trong kho; mục "Lương" lọt vào kho cho cả nhân viên thường đọc.
+
+**Khi lời khuyên này không phù hợp:** nếu sổ tay chỉ vài trang, đừng dựng RAG; dán thẳng vào chat rồi hỏi sẽ nhanh và đỡ lỗi hơn. Mã mẫu chỉ để học luồng, chưa có phân quyền, ghi log hay xử lý PDF, nên đừng đưa thẳng vào sản phẩm thật.
 
 Với bộ khung bắt đầu gọn gàng, hãy tải [danh sách kiểm tra RAG khởi đầu](@res:rag) miễn phí. Chị Mai dùng đúng cách đó: chia sổ tay theo mục, thử với hai mươi câu hỏi quen thuộc, và chỉ mở cho nhân viên khi hệ thống biết nói "mình không tìm thấy".
 

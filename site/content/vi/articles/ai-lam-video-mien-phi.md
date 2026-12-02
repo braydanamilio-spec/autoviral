@@ -11,10 +11,11 @@ tagkeys: ai-video|free-tools|creators
 flow: Viết kịch bản>Làm hình và cảnh>Thêm giọng đọc>Dựng và phụ đề>Kiểm tra và đăng
 glance: Sản phẩm mẫu=Video giải thích 60 giây|Chi phí tối thiểu=Có thể bắt đầu bằng gói miễn phí|Điểm cần canh=Giới hạn gói free và bản quyền
 anchors: AI làm video miễn phí|làm video bằng AI miễn phí|công cụ AI làm video|video giải thích bằng AI
-sources: YouTube - Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-contentrelated: free-workflow, safety, best-free-ai-tools, ai-for-youtube-creators
+sources: YouTube - Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 related: free-workflow, prompts, safety, compare
 level: Người mới bắt đầu
-verified: 2026-12-27
+value: A quota-budget formula with stated assumptions, a clip-vs-still decision table, and a provenance log template for free AI video work.
+verified: 2026-12-02
 ---
 
 Linh quản lý fanpage cho một tiệm bánh nhỏ ở Đà Nẵng. Cô muốn một video giải thích 60 giây về cách bảo quản bánh kem, nhưng không có ngân sách thuê quay dựng. Cuối tuần, cô thử ghép vài công cụ miễn phí: nhờ chatbot viết kịch bản, tạo vài cảnh minh họa, thu giọng đọc rồi dựng trong một ứng dụng chỉnh sửa. Video xong sau một buổi chiều, nhưng cô cũng chạm vào đủ thứ giới hạn: logo mờ, thời lượng cảnh quá ngắn, hết lượt tạo trong ngày.
@@ -87,6 +88,38 @@ Không dùng gương mặt hoặc giọng nói của người khác nếu chưa 
 [Google nêu rõ](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) rằng việc dùng AI không bị cấm, nhưng sản xuất hàng loạt nội dung kém giá trị chỉ để câu lượt xem thì có thể vi phạm chính sách spam. Hãy làm ít video nhưng có ích thật.
 
 Nếu bạn làm kênh YouTube lâu dài, bài [AI cho người làm YouTube](@guide:ai-for-youtube-creators) có thêm gợi ý về kế hoạch nội dung.
+
+## Đi sâu hơn: tính ngân sách lượt tạo và ghi lại bằng chứng giấy phép
+
+### Tính số lượt tạo cần thiết (giả định nêu rõ)
+
+Gói miễn phí hay tính theo lượt hoặc điểm, nên hãy tính trước. Công thức:
+
+`lượt cần = số cảnh AI × số lần thử trung bình mỗi cảnh`
+
+Ví dụ với giả định của riêng mình: video có 7 cảnh, trong đó 3 cảnh là clip AI, và mỗi cảnh thường phải thử 4 lần mới dùng được. Khi đó cần 3 × 4 = 12 lượt. Nếu hạn mức miễn phí của bạn chỉ cho vài lượt mỗi ngày, hãy chia dự án ra nhiều ngày hoặc đổi hai cảnh sang ảnh tĩnh có chuyển động trong phần mềm dựng. Các con số 7, 3 và 4 chỉ là giả định minh họa, hãy thay bằng số của bạn và hạn mức hiện hành trên trang giá.
+
+### Khi nào dùng clip AI, khi nào dùng ảnh tĩnh cộng chuyển động
+
+| Tình huống | Chọn | Lý do |
+| --- | --- | --- |
+| Cần chuyển cảnh hoặc cảnh mở đầu gây chú ý | Clip AI ngắn | Một vài giây đủ, lỗi ít lộ |
+| Cần giải thích quy trình, có chữ và con số | Ảnh tĩnh, chữ thêm trong phần mềm dựng | Chữ tiếng Việt có dấu chính xác, kiểm soát được |
+| Cần cảnh sản phẩm thật | Tự quay hoặc chụp | Tránh khách hiểu sai sản phẩm |
+| Cần người nói trước máy | Tự quay | Tránh rủi ro mô phỏng người thật |
+
+### Sổ ghi nguồn gốc để tự bảo vệ
+
+Với mỗi video, tạo một bảng nhỏ (bảng tính là đủ) với các cột: cảnh, công cụ và gói đang dùng, ngày tạo, link điều khoản về quyền thương mại, prompt hoặc nguồn ảnh, có người thật không. Khi bị nền tảng hỏi hoặc khi bạn chuyển sang kênh quảng cáo, bạn có bằng chứng ngay. Điều khoản thay đổi nên ghi cả ngày bạn đọc.
+
+### Các lỗi thường gặp
+
+- Hết lượt giữa chừng, các cảnh không đồng bộ phong cách. Tạo trước các cảnh quan trọng nhất.
+- Quên xuất thử một đoạn ngắn để kiểm tra watermark trước khi dựng cả video.
+- Phụ đề tự động sai dấu, đăng lên mà không đọc lại.
+- Dùng nhạc nền mà không kiểm tra giấy phép.
+
+**Khi nào lời khuyên này không áp dụng:** nếu video của bạn là quảng cáo trả tiền, nội dung nhạy cảm (y tế, tài chính) hoặc dùng hình ảnh thương hiệu lớn, gói miễn phí và quy trình tự làm có thể không đủ, hãy hỏi người am hiểu pháp lý hoặc dùng gói có điều khoản thương mại rõ ràng.
 
 Để lưu lại quy trình năm khâu này và tái dùng cho video sau, bạn có thể tải [quy trình AI miễn phí](@res:free-workflow) và điền công cụ bạn chọn vào từng khâu.
 

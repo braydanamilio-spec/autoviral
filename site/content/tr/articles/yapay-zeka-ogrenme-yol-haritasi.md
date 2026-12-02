@@ -11,10 +11,11 @@ tagkeys: roadmap|beginners|learning-plan
 flow: Temelleri öğren>İstem yaz>Araçları dene>Küçük proje yap>Güvenle kullan
 glance: Süre=30 gün, günde kısa çalışma|Hedef=Meraktan işe yarar kullanıma|Yöntem=Hafta hafta, uygulamalı
 anchors: yapay zeka öğrenme yol haritası|yapay zeka nasıl öğrenilir|yapay zeka öğrenme planı|yapay zekaya nereden başlanır|yeni başlayanlar için yapay zeka
-sources: OpenAI istem mühendisliği rehberi|https://platform.openai.com/docs/guides/prompt-engineering;;Anthropic istem mühendisliği belgeleri|https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview;;Model Context Protocol resmî sitesi|https://modelcontextprotocol.io/;;NIST Yapay Zeka Risk Yönetimi Çerçevesi|https://www.nist.gov/itl/ai-risk-management-framework
+sources: OpenAI istem mühendisliği rehberi|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic istem mühendisliği belgeleri|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Model Context Protocol resmî sitesi|https://modelcontextprotocol.io/;;NIST Yapay Zeka Risk Yönetimi Çerçevesi|https://www.nist.gov/itl/ai-risk-management-framework
 related: tokens, prompts, agents, safety
 level: Başlangıç
-verified: 2026-12-21
+verified: 2026-12-02
+value: A 30-day plan with a stated-assumption time calculation, a decision table for what to learn next by job type, and a copy-paste self-quiz prompt, plus honest limits on who this plan is not for.
 ---
 
 Murat bir muhasebe uzmanı. Son bir yıldır "yapay zekayı öğrenmem lazım" diyor ama her seferinde on farklı video, yirmi farklı araç ve yüzlerce terimle karşılaşıp bırakıyor. Sorun merakının az olması değil; önünde sakin, sıralı bir yol olmaması. Bu yazıda Murat'ın yerine sizi koyuyoruz ve o yolu çiziyoruz.
@@ -52,7 +53,7 @@ Hafta sonu kontrolü: Bir arkadaşınıza token ve bağlam penceresini iki cüml
 - Aynı görevi üç farklı istemle deneyin ve farkı not edin.
 - Örnek verin: "Şu stile benzer yaz" demek çoğu zaman uzun açıklamadan iyidir.
 
-Bu hafta [istem yazma rehberimizi](@guide:prompts) okuyun ve kendi işinizden üç tekrarlayan görev seçin; örneğin e-posta taslağı, toplantı özeti, rapor özeti. Her biri için bir "istem şablonu" kaydedin. Üretici sağlayıcıların kendi belgeleri de değerli: [OpenAI istem mühendisliği rehberi](https://platform.openai.com/docs/guides/prompt-engineering) ve [Anthropic istem mühendisliği belgeleri](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) iyi bir ikinci kaynak. Belgeler güncellendiği için ayrıntıları orada kontrol edin.
+Bu hafta [istem yazma rehberimizi](@guide:prompts) okuyun ve kendi işinizden üç tekrarlayan görev seçin; örneğin e-posta taslağı, toplantı özeti, rapor özeti. Her biri için bir "istem şablonu" kaydedin. Üretici sağlayıcıların kendi belgeleri de değerli: [OpenAI istem mühendisliği rehberi](https://developers.openai.com/api/docs/guides/prompt-engineering) ve [Anthropic istem mühendisliği belgeleri](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) iyi bir ikinci kaynak. Belgeler güncellendiği için ayrıntıları orada kontrol edin.
 
 ## Hafta 3: Araçları ve iş akışlarını tanıyın (15. ila 21. gün)
 
@@ -89,6 +90,36 @@ Her öğrenme planında tıkanma anları olur. İşte kısa bir kurtarma listesi
 - **Zaman bulamıyorsanız:** Günde on dakikalık bir hedef belirleyin; süreklilik süreden önemlidir.
 - **Çok araç görüp bunalıyorsanız:** Bir ay boyunca tek bir sohbet asistanı kullanın. Araç değiştirmek ilerleme değildir.
 - **Yanlış bilgiyle karşılaşırsanız:** Bunu başarısızlık değil, bir ders sayın; kaynağı kontrol etme alışkanlığı en değerli becerinizdir.
+
+## Daha derine: planı kendi hayatınıza göre ayarlayın
+
+**Zaman hesabı (varsayımlarımız belli):** hafta içi günde 25 dakika, hafta sonu 45 dakika ayırırsanız bir haftada 5 × 25 + 2 × 45 = 215 dakika, yani yaklaşık 3,6 saat eder. Dört hafta için bu yaklaşık 14 saat yapar. Bu rakam bir hedef değil, bir varsayımdır; günde 10 dakika ayırabiliyorsanız aynı hafta başlıklarını sekiz haftaya yayın ve sırayı değiştirmeyin.
+
+**Otuz günden sonra hangi yöne gidilir?**
+
+| Günlük işiniz | Sonraki adım | Neden |
+| --- | --- | --- |
+| Çok belge okuyor, rapor yazıyorsunuz | [RAG rehberi](@guide:rag) | Kendi belgelerinize dayalı yanıt almayı öğretir |
+| Tekrarlayan görevleri otomatikleştirmek istiyorsunuz | [Ajan rehberi](@guide:agents) ve [MCP rehberi](@guide:mcp) | Araç kullanımı ve onay adımlarını gösterir |
+| Kod yazıyor ya da okuyorsunuz | [Claude Code başlangıç rehberi](@guide:claude-code) | Kodlama ajanını güvenle kullanmayı anlatır |
+
+**Kopyalanabilir öz-sınav istemi** (hafta sonunda kullanın; köşeli parantezler sizin):
+
+```
+Bu hafta [konu] öğrendim. Notlarım aşağıda.
+Beni sına: bir yeni başlayana göre 5 soru sor, cevaplarımı değerlendir,
+yanlışlarımı açıkla. Notlarda olmayan bilgiyi doğru diye kabul etme.
+Notlarım: [buraya yapıştırın]
+```
+
+**Planı bozan hatalar**
+
+- Her hafta yeni bir araca geçmek; ilerleme sanılır ama öğrenme sıfırlanır.
+- Yalnızca video izlemek; her kavramı kendi işinizde deneyin.
+- Modelin öğretmen olarak verdiği her şeye güvenmek: kritik bir kavramı resmî belgeyle karşılaştırın.
+- Notları tutmamak; bir ay sonra neyi denediğinizi hatırlamazsınız.
+
+**Bu plan ne zaman uygun değildir?** Hedefiniz model eğitmek, araştırma yapmak ya da veri bilimi kariyeri kurmaksa, bu plan yalnızca bir kullanıcı girişidir; matematik, programlama ve veri bilgisi gerektiren ayrı bir müfredat gerekir.
 
 ## Otuz günden sonra
 

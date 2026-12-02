@@ -1,0 +1,46 @@
+{
+ "deploy": {
+  "etag_present": false,
+  "last_modified": null
+ },
+ "generated_at": "2026-12-02T05:25:06Z",
+ "kind": "content",
+ "last_ok_at": "2026-12-02T05:25:06Z",
+ "schema": 1,
+ "site": {
+  "articles": 188,
+  "pages_by_lang": {
+   "ar": 49,
+   "de": 48,
+   "en": 58,
+   "es": 49,
+   "fr": 48,
+   "hi": 49,
+   "id": 49,
+   "it": 49,
+   "ja": 49,
+   "ko": 49,
+   "pt": 49,
+   "ru": 49,
+   "th": 49,
+   "tr": 49,
+   "vi": 58
+  },
+  "pages_total": 751,
+  "sections": {
+   "guides": 203,
+   "resources": 169,
+   "tags": 66,
+   "tools": 45,
+   "topics": 75
+  }
+ },
+ "status": "ok",
+ "stories": {
+  "breaking": 0,
+  "by_state": {
+   "queued": 1
+  },
+  "total": 1
+ }
+}

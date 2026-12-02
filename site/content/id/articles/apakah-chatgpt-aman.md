@@ -11,10 +11,11 @@ tagkeys: chatgpt-safety|privacy|ai-risks
 flow: Kamu menekan Enter>Pesan dikirim ke server>Model memproses>Jawaban kembali>Data diatur kebijakan akun
 glance: Jawaban singkat=aman jika dipakai dengan bijak|Risiko utama=data sensitif dan jawaban keliru|Kendali=pengaturan data dan kebiasaan sendiri
 anchors: apakah ChatGPT aman|ChatGPT aman|keamanan ChatGPT|aman memakai ChatGPT|ChatGPT aman atau tidak
-sources: OpenAI Help Center, Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI Help Center, cara data dipakai untuk meningkatkan model|https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance;;OWASP Top 10 untuk aplikasi LLM|https://owasp.org/www-project-top-10-for-large-language-model-applications/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: OpenAI Help Center, Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI Help Center, cara data dipakai untuk meningkatkan model|https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance;;OWASP Top 10 untuk aplikasi LLM|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: safety, hallucination, prompts
 level: Pemula
-verified: 2026-12-24
+value: A four-class data classification table by account type plus a runnable Python masking script and verified OpenAI retention facts (30-day Temporary Chat, feedback exception) with their caveats.
+verified: 2026-12-02
 ---
 
 Bayangkan kamu mengetik pertanyaan tentang keluhan kesehatanmu ke ChatGPT, lalu menekan Enter. Dalam hitungan detik jawaban muncul. Tetapi apa yang sebenarnya terjadi pada pesan itu? Ke mana ia pergi, siapa yang bisa melihatnya, dan apakah akan dipakai untuk melatih model? Pertanyaan inilah yang membuat banyak orang bertanya: **apakah ChatGPT aman**?
@@ -39,7 +40,7 @@ Sebagai gambaran teknis, pesanmu dipecah menjadi [token](@guide:tokens) dan dima
 
 Ini yang paling sering ditanyakan. Menurut pusat bantuan OpenAI, untuk akun konsumen ada pengaturan "Improve the model for everyone" di bagian Data controls. Jika dimatikan, percakapan baru tidak dipakai untuk pelatihan, tetapi riwayatmu tidak otomatis terhapus. OpenAI juga menyebut bahwa jika kamu memberi umpan balik jempol atas atau bawah, percakapan terkait bisa dipakai meski kamu sudah memilih keluar. Untuk paket Business, Enterprise, Edu, dan API, OpenAI menyatakan secara bawaan input dan output tidak dipakai untuk meningkatkan model.
 
-Obrolan sementara (Temporary Chat) tidak muncul di riwayat dan, menurut OpenAI, tidak dipakai untuk meningkatkan model, meski dapat disimpan sampai batas waktu tertentu untuk keperluan keamanan. Karena detail ini bisa berubah, cek halaman bantuan resmi sebelum mengandalkannya.
+Obrolan sementara (Temporary Chat) tidak muncul di riwayat dan, menurut OpenAI, tidak dipakai untuk meningkatkan model, meski dapat disimpan hingga 30 hari untuk keperluan keamanan. Karena detail ini bisa berubah, cek halaman bantuan resmi sebelum mengandalkannya.
 
 ### 2. Risiko akurasi
 
@@ -47,7 +48,7 @@ ChatGPT bisa menghasilkan jawaban yang terdengar meyakinkan tetapi salah. Fenome
 
 ### 3. Risiko keamanan akun dan penyalahgunaan
 
-Risiko lain bukan dari ChatGPT sendiri, melainkan dari sekelilingnya: akun yang diretas karena kata sandi lemah, ekstensi peramban tidak jelas, tautan phishing yang menyamar sebagai ChatGPT, atau teks berbahaya yang menyusup lewat dokumen dan halaman web. OWASP mencatat prompt injection dan pengungkapan informasi sensitif sebagai risiko utama aplikasi berbasis model bahasa.
+Risiko lain bukan dari ChatGPT sendiri, melainkan dari sekelilingnya: akun yang diretas karena kata sandi lemah, ekstensi peramban tidak jelas, tautan phishing yang menyamar sebagai ChatGPT, atau teks berbahaya yang menyusup lewat dokumen dan halaman web. OWASP Top 10 for LLM Applications edisi 2025 mencantumkan prompt injection dan pengungkapan informasi sensitif sebagai dua risiko teratas.
 
 | Jenis risiko | Contoh | Cara menguranginya |
 | --- | --- | --- |
@@ -98,6 +99,43 @@ Sebelum mengunggah berkas, tanyakan pada diri sendiri tiga hal: apakah berkas in
 - **"Mode sementara membuat pesanku hilang seketika."** Menurut OpenAI, obrolan sementara dapat disimpan sampai batas tertentu untuk keamanan.
 - **"Kalau model dipakai bisnis, datanya pasti bocor."** Tidak otomatis; paket bisnis punya kebijakan berbeda dan kontrol administrator.
 - **"Jawaban ChatGPT pasti benar karena ditulis rapi."** Tidak. Gaya yang rapi bukan bukti kebenaran.
+
+## Go deeper: klasifikasi data dan masking sebelum mengirim
+
+Daripada bertanya "aman atau tidak" secara umum, klasifikasikan datamu. Kerangka sederhana:
+
+| Kelas data | Contoh | Akun pribadi | Akun bisnis resmi |
+| --- | --- | --- | --- |
+| Publik | Artikel yang sudah terbit | Boleh | Boleh |
+| Internal biasa | Draf email rutin tanpa nama | Boleh setelah disamarkan | Boleh sesuai kebijakan |
+| Sensitif | Data pelanggan, kontrak | Jangan | Hanya jika kebijakan mengizinkan |
+| Rahasia ketat | Kata sandi, OTP, kunci API, nomor identitas | Jangan | Jangan |
+
+Fakta yang kami verifikasi di halaman bantuan OpenAI (2026-12-02, bisa berubah): pada paket pribadi Free, Plus, dan Pro, pemakaian data untuk meningkatkan model aktif secara bawaan dan bisa dimatikan; Temporary Chat tidak dipakai untuk pelatihan tetapi dapat disimpan hingga 30 hari untuk keamanan; umpan balik jempol dapat membuat seluruh percakapan terkait dipakai meski kamu sudah memilih keluar; dan paket Business, Enterprise, Edu, serta API secara bawaan tidak dipakai untuk pelatihan.
+
+Untuk menyamarkan data secara otomatis sebelum menempel, skrip Python berikut bisa dijalankan apa adanya. Ini penyaring sederhana, bukan jaminan: ia hanya menangkap pola yang tertulis di dalamnya.
+
+```python
+import re, sys
+
+POLA = [
+    (r"[\w.+-]+@[\w-]+\.[\w.]+", "[EMAIL]"),
+    (r"\b\d{16}\b", "[NOMOR-16-DIGIT]"),            # contoh: NIK atau kartu
+    (r"(?:\+62|0)8\d{8,11}\b", "[TELEPON]"),          # nomor ponsel Indonesia
+    (r"\b\d{10,15}\b", "[NOMOR-PANJANG]"),          # rekening dan sejenisnya
+]
+
+teks = sys.stdin.read()
+for pola, ganti in POLA:
+    teks = re.sub(pola, ganti, teks)
+print(teks)
+```
+
+Cara pakai: simpan sebagai masker.py, lalu jalankan `python3 masker.py < draf.txt`. Cek hasilnya dengan mata sebelum menempel, karena nama orang dan alamat tidak ikut tersamarkan.
+
+Jebakan dari praktik: menempelkan tangkapan layar yang memuat data di sudut layar; mengira akun kantor otomatis aman padahal pengaturan diatur administrator; dan mengklik tautan "ChatGPT gratis" dari pesan yang tidak dikenal. Soal ancaman, OWASP Top 10 for LLM Applications edisi 2025 menempatkan prompt injection (LLM01) dan pengungkapan informasi sensitif (LLM02) di urutan teratas.
+
+Kapan saran ini tidak berlaku: kalau kamu hanya menanyakan hal umum tanpa data pribadi, klasifikasi dan masking tidak perlu. Dan bila organisasimu sudah punya kebijakan AI tertulis, kebijakan itu mengalahkan saran di sini.
 
 ## Ringkasan cara berpikir yang sehat
 

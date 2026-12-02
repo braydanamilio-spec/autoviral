@@ -78,12 +78,12 @@ function flush(){
   var jobs=[];dirty=false;lastWrite=now();
   jobs.push(fb.F.setDoc(ref("users/"+user.uid+"/data/main"),docData()));bump();
   if(dirtyPrefs){dirtyPrefs=false;jobs.push(fb.F.setDoc(ref("users/"+user.uid),profileDoc(false),{merge:true}));bump()}
-  return Promise.all(jobs).then(function(){emit("status",{s:"synced"})}).catch(function(e){dirty=true;emit("status",{s:"error",e:e&&e.code})})}
+  return Promise.all(jobs).then(function(){emit("status",{s:"synced"})}).catch(function(e){dirty=true;if(e&&e.code==="permission-denied")emit("error",{code:"blocked"});emit("status",{s:"error",e:e&&e.code})})}
 function firstSync(){
   var uid=user.uid;
   return Promise.all([fb.F.getDoc(ref("users/"+uid)),fb.F.getDoc(ref("users/"+uid+"/data/main"))]).then(function(r){
     var prof=r[0],data=r[1],merged=0;
-    if(prof.exists()){var p=prof.data();if(p.blocked){return fb.A.signOut(fb.auth).then(function(){emit("error",{code:"blocked"})})}
+    if(prof.exists()){var p=prof.data();
       var rp=p.prefs||{};if(!st.prefs.t||(p.updatedAt&&p.updatedAt.toMillis&&p.updatedAt.toMillis()>st.prefs.t)){if(rp.lang)st.prefs.lang=rp.lang;st.prefs.news=!!rp.news;if(rp.sync===false)st.prefs.sync=false;st.prefs.avatar=!!rp.avatar;if(p.name)st.prefs.name=p.name}}
     if(data.exists())merged=mergeAll(data.data());
     persist();synced=true;

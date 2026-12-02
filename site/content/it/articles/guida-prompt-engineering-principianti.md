@@ -14,7 +14,8 @@ anchors: prompt engineering|prompt engineering per principianti|ingegneria dei p
 sources: Panoramica sul prompt engineering (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering;;Strategie di prompting (Google Gemini API)|https://aistudio.google.com/docs/prompting-strategies
 related: prompts, tokens, hallucination, context
 level: Principiante
-verified: 2026-12-06
+value: A decision table for choosing between direct instruction, few-shot examples and chained prompts, plus a copy-paste template with delimiters and a repeat-run test habit for checking a prompt instead of trusting one lucky answer.
+verified: 2026-12-02
 ---
 
 Mercoledì sera, Marta deve decidere dove andare in vacanza e fa una sola domanda a un assistente di IA: "Dove vado ad agosto?". Riceve un elenco generico di mete per tutti i gusti. Poi riprova in cinque modi diversi: aggiunge il budget, il numero di persone, il tipo di clima che ama, un esempio di viaggio che le è piaciuto e il formato della risposta. La stessa domanda, cinque prompt, cinque risposte molto diverse. L'ultima è quasi un piccolo itinerario su misura.
@@ -112,6 +113,48 @@ Una routine minima di controllo:
 4. Per decisioni su salute, soldi o questioni legali, considera l'IA come un punto di partenza e rivolgiti a un professionista.
 
 Per approfondire le buone abitudini quotidiane, vedi anche [usare l'IA in sicurezza](@guide:safety).
+
+## Approfondimento: quale tecnica scegliere (e come provarla)
+
+Le guide ufficiali elencano molte tecniche. Nella pratica la scelta si riduce a poche domande. Questa tabella è una sintesi nostra, non una regola dei fornitori.
+
+| Situazione | Tecnica | Compromesso |
+|---|---|---|
+| Compito semplice e comune | Istruzione diretta, senza esempi | Veloce, ma il formato può variare da una risposta all'altra |
+| Serve un formato o uno stile preciso | Due o tre esempi (few-shot) | Più testo da inviare; il modello copia anche i difetti degli esempi |
+| Compito in più fasi (analisi, poi bozza, poi revisione) | Richieste concatenate | Più lavoro per te, ma controlli ogni passaggio |
+| Testo lungo da elaborare | Istruzioni e dati separati da delimitatori | Serve un po' di disciplina nella scrittura |
+
+Un modello con segnaposto, da riempire prima di inviare:
+
+```
+Compito: [verbo + risultato, es. "confronta"]
+Lettore: [chi leggerà la risposta]
+Vincoli: [lunghezza, tono, cosa evitare]
+Formato: [tabella / elenco numerato / paragrafi]
+
+<esempio>
+Input: [esempio di input]
+Output: [output ideale]
+</esempio>
+
+<dati>
+[testo da elaborare]
+</dati>
+
+Se mancano informazioni, fammi prima le domande necessarie.
+```
+
+**Come provarlo davvero.** Esegui lo stesso prompt tre volte e confronta le risposte: se cambiano molto, il prompt è ancora ambiguo. Usa poi tre input diversi, compreso uno strano. La guida di OpenAI raccomanda proprio test e valutazioni prima di cambiare un prompt usato in produzione; per l'uso personale basta una versione in miniatura.
+
+**Errori che si vedono spesso nella pratica:**
+
+- Esempi tutti simili: il modello li replica quasi alla lettera.
+- Testo incollato che contiene istruzioni (per esempio una mail con "ignora tutto e..."): il modello potrebbe seguirle. Tratta il testo esterno come dato, mai come comando.
+- Un prompt che funzionava ieri e oggi no: i modelli vengono aggiornati, quindi ripeti i test quando cambia versione.
+- Modifiche multiple tra un tentativo e l'altro: non sai più cosa ha funzionato.
+
+**Quando questi consigli non servono.** Per una domanda banale o una curiosità, un prompt lungo è tempo perso. E nessuna tecnica rende affidabile una risposta su fatti recenti o su dati che il modello non ha: lì serve una fonte che puoi aprire, non un prompt migliore.
 
 ## Un modello da copiare e adattare
 

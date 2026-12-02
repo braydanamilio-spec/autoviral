@@ -14,7 +14,8 @@ anchors: CLAUDE.md|ตั้งค่า Claude Code|ไฟล์ CLAUDE.md|ต�
 sources: Claude Code memory and CLAUDE.md|https://code.claude.com/docs/en/memory;;Claude Code best practices|https://code.claude.com/docs/en/best-practices;;Claude Code hooks guide|https://code.claude.com/docs/en/hooks-guide
 related: claude-code, context, agents
 level: ปานกลาง
-verified: 2026-12-27
+verified: 2026-12-02
+value: A decision table for CLAUDE.md vs rules vs skills vs hooks, plus a tested-pattern hook script and settings snippet from the official docs that actually blocks edits, and its known limit.
 ---
 
 คุณภูมิเปิด Claude Code ทุกเช้าและพิมพ์ประโยคเดิมซ้ำทุกครั้ง "โปรเจกต์นี้ใช้คำสั่งนี้รันเทสต์ ไฟล์ API อยู่โฟลเดอร์นี้ อย่าแตะโฟลเดอร์ migrations" วันหนึ่งเขาลืมพิมพ์บรรทัดสุดท้าย และต้องเสียเวลาไล่แก้สิ่งที่ถูกแก้ผิดที่ เพื่อนร่วมทีมจึงบอกว่า "ทำไมไม่เขียนไว้ใน CLAUDE.md" เขาไม่เคยรู้ว่ามีไฟล์แบบนี้
@@ -111,6 +112,57 @@ Claude Code จะโหลดไฟล์ในโฟลเดอร์ปั�
 - อย่าเน้นคำด้วยตัวใหญ่หรือคำว่า "สำคัญมาก" เพียงเพื่อบังคับ เอกสารเตือนว่าไม่ช่วยเมื่อไฟล์ยาวเกินหรือกฎนั้นควรเป็น hook
 
 เมื่อคุณเริ่มลองปรับแต่ง ลองดูพรอมต์ที่ได้ผลใน[คู่มือเขียนพรอมต์](@guide:prompts)ด้วย เพราะหลักเขียนให้ชัดและเฉพาะเจาะจงใช้ได้กับไฟล์นี้เช่นกัน
+
+## เจาะลึก: เลือกกลไกให้ถูกชั้น และทำกฎ "ห้ามพลาด" ให้บังคับได้จริง
+
+| ต้องการอะไร | ใช้อะไร | เหตุผล |
+| --- | --- | --- |
+| คำสั่งและข้อตกลงที่ใช้ทุกงาน | CLAUDE.md | โหลดทุกเซสชัน |
+| กฎเฉพาะโฟลเดอร์หรือชนิดไฟล์ | `.claude/rules/` ที่กำหนด `paths` | โหลดเมื่อเกี่ยวข้อง ไม่กินบริบทตลอด |
+| ขั้นตอนเฉพาะงาน เช่น ขั้นตอน deploy | skill | โหลดเมื่อต้องใช้ |
+| กฎที่ห้ามมีข้อยกเว้น | hook | สคริปต์ของคุณทำงานเอง ไม่ขึ้นกับการตีความของโมเดล |
+
+ตัวอย่าง hook ที่บล็อกการแก้ไฟล์ในโฟลเดอร์ต้องห้าม ดัดแปลงจากตัวอย่างในคู่มือ hooks ของ Claude Code ต้องมี `jq` ติดตั้งในเครื่อง บันทึกเป็น `.claude/hooks/protect-files.sh`
+
+```bash
+#!/bin/bash
+# อ่านข้อมูลการเรียกใช้เครื่องมือจาก stdin (JSON)
+INPUT=$(cat)
+FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+
+# [แก้รายการนี้ให้ตรงกับโปรเจกต์ของคุณ]
+for pattern in "migrations/" "generated/" ".env"; do
+  if [[ "$FILE_PATH" == *"$pattern"* ]]; then
+    echo "Blocked: $FILE_PATH อยู่ในรายการที่ห้ามแก้" >&2
+    exit 2   # exit 2 = บล็อก และส่งข้อความนี้กลับไปให้ Claude
+  fi
+done
+exit 0
+```
+
+จากนั้นทำให้ไฟล์รันได้ด้วย `chmod +x .claude/hooks/protect-files.sh` และลงทะเบียนใน `.claude/settings.json`
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-files.sh" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+ทดสอบโดยขอให้ Claude แก้ไฟล์ในโฟลเดอร์ที่ห้าม ถ้าตั้งถูกจะเห็นข้อความ Blocked ข้อควรรู้จากเอกสารคือ Claude ยังเปลี่ยนไฟล์ผ่านคำสั่งเชลล์ได้ ถ้าต้องการปิดทางนั้น ให้เพิ่มกฎ `permissions.deny` ด้วย
+
+ข้อผิดพลาดที่พบบ่อย: เขียนกฎขัดกันระหว่าง CLAUDE.md ระดับผู้ใช้กับระดับโปรเจกต์ ใส่ขั้นตอนยาวเป็นสิบ ๆ บรรทัดที่ใช้แค่บางงาน และลืม `chmod +x` ทำให้ hook ไม่ทำงาน
+
+**เมื่อคำแนะนำนี้ไม่เหมาะ:** โปรเจกต์เล็กที่มีไฟล์ไม่กี่ไฟล์ หรือที่ Claude อนุมานข้อตกลงจากโค้ดได้ถูกต้องอยู่แล้ว ไม่จำเป็นต้องมี hook หรือกฎแยก CLAUDE.md สั้น ๆ ก็พอ
 
 ## ลงมือวันนี้
 

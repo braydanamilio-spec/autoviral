@@ -11,10 +11,11 @@ tagkeys: summarize|documents|verification
 flow: Chuẩn bị PDF>Chia phần>Tóm tắt có cấu trúc>Đối chiếu nguồn>Bản một trang
 glance: Mục tiêu=Báo cáo dài thành bản tóm tắt một trang|Mẹo chính=Chia nhỏ, yêu cầu trích dẫn trang|Rủi ro=Bỏ sót ý hoặc thêm chi tiết không có trong tài liệu
 anchors: AI tóm tắt tài liệu PDF|tóm tắt PDF bằng AI|AI tóm tắt tài liệu|tóm tắt báo cáo dài|tóm tắt file PDF
-sources: Claude API Docs - PDF support|https://platform.claude.com/docs/en/build-with-claude/pdf-support;;Google NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;Gemini Apps Help|https://support.google.com/gemini;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
+sources: Claude API Docs - PDF support|https://platform.claude.com/docs/en/build-with-claude/pdf-support;;Google Help - Gemini Notebook (NotebookLM)|https://support.google.com/notebooklm/answer/16164461;;Gemini Apps Help|https://support.google.com/gemini;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
 related: context, hallucination, notebooklm-guide, ai-for-research-papers
 level: Người mới bắt đầu
-verified: 2026-12-20
+verified: 2026-12-02
+value: A copy-paste chapter-by-chapter summarize-then-merge prompt pair with page-cited claims, a claim-audit table for checking a summary in ten minutes, and a rule of thumb for when AI summaries should not be trusted at all.
 ---
 
 Cuối quý, anh Tuấn nhận một báo cáo thị trường dài hơn trăm trang từ đối tác, kèm yêu cầu của sếp: "Sáng mai cho anh bản một trang." Anh nhớ ra mình có thể dán cả tệp vào một trợ lý AI. Chưa đầy một phút sau, AI trả về bản tóm tắt rất trôi chảy. Nhưng khi anh đối chiếu với tài liệu gốc, một con số quan trọng bị lệch, và một kết luận được viết chắc chắn hơn nhiều so với những gì báo cáo thực sự nói.
@@ -84,7 +85,7 @@ Nhiều công cụ nhận PDF. Điều bạn nên so sánh là chúng làm gì v
 | Công cụ nghiên cứu theo nguồn như NotebookLM | Trả lời dựa trên nguồn bạn tải lên, có trích dẫn trong câu trả lời | Chỉ tốt khi nguồn đầy đủ; vẫn cần kiểm tra |
 | Quy trình tự động hóa | Chạy lặp lại với nhiều tệp | Cần thiết lập, và cần bước kiểm tra của người |
 
-Theo [trang trợ giúp của Google](https://support.google.com/notebooklm/answer/16164461), NotebookLM nhận nhiều loại nguồn như PDF, trang web, video YouTube và Google Docs, và trả lời dựa trên các nguồn đó với trích dẫn nội dòng. Để thử, hãy xem [hướng dẫn NotebookLM](@guide:notebooklm-guide). Nếu bạn là sinh viên, bài [AI cho sinh viên](@guide:ai-tools-for-students) và [AI đọc bài báo khoa học](@guide:ai-for-research-papers) có thêm mẹo cho tài liệu học thuật, còn với biên bản họp hãy xem [AI ghi chú cuộc họp](@guide:ai-meeting-notes). Tài liệu dạng bảng tính thì phù hợp hơn với [AI cho Excel](@guide:ai-for-excel). Tổng quan các công cụ nằm trong [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools). Giới hạn miễn phí và tên gói thay đổi thường xuyên, nên hãy xem trang chính thức.
+Theo [trang trợ giúp của Google](https://support.google.com/notebooklm/answer/16164461) (trang này hiện gọi sản phẩm là Gemini Notebook, tên có thể đổi), công cụ này nhận nhiều loại nguồn như PDF, trang web, video YouTube và Google Docs, và trả lời dựa trên các nguồn đó với trích dẫn nội dòng. Để thử, hãy xem [hướng dẫn NotebookLM](@guide:notebooklm-guide). Nếu bạn là sinh viên, bài [AI cho sinh viên](@guide:ai-tools-for-students) và [AI đọc bài báo khoa học](@guide:ai-for-research-papers) có thêm mẹo cho tài liệu học thuật, còn với biên bản họp hãy xem [AI ghi chú cuộc họp](@guide:ai-meeting-notes). Tài liệu dạng bảng tính thì phù hợp hơn với [AI cho Excel](@guide:ai-for-excel). Tổng quan các công cụ nằm trong [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools). Giới hạn miễn phí và tên gói thay đổi thường xuyên, nên hãy xem trang chính thức.
 
 ### Một mẫu quy trình bạn có thể dùng ngay
 
@@ -95,6 +96,44 @@ Giả sử bạn cần bản một trang cho báo cáo của anh Tuấn. Bạn c
 3. Gộp thành bản một trang gồm: bối cảnh, năm ý chính, ba rủi ro, đề xuất hành động nếu tài liệu có nêu.
 4. Đối chiếu số liệu và mệnh đề mạnh với trang gốc.
 5. Ghi chú ở cuối bản tóm tắt: "Tóm tắt có hỗ trợ AI, đã đối chiếu với tài liệu gốc."
+
+## Đi sâu: quy trình "tóm tắt từng chương, rồi gộp" có kiểm toán khẳng định
+
+**Cặp prompt chạy được.** Bước 1, chạy cho từng chương (thay phần trong ngoặc vuông):
+
+```
+Tài liệu: [TÊN], chương [SỐ], trang [X-Y].
+Chỉ dùng nội dung được dán bên dưới. Trả về:
+1. Tối đa 5 khẳng định chính, mỗi khẳng định kèm (trang N).
+2. Mọi con số quan trọng, trích nguyên văn kèm đơn vị.
+3. Những điều chương này NÓI RÕ là chưa chắc hoặc có hạn chế.
+4. Nếu thông tin không có: ghi "tài liệu không nói". Không suy đoán.
+[DÁN NỘI DUNG CHƯƠNG]
+```
+
+Bước 2, trong chat mới, dán các kết quả của bước 1:
+
+```
+Dưới đây là tóm tắt từng chương. Gộp thành bản một trang cho [NGƯỜI ĐỌC]
+gồm: bối cảnh, 5 ý chính, 3 rủi ro, điểm các chương nói khác nhau.
+Giữ nguyên dẫn chiếu trang. Không thêm thông tin ngoài phần dưới đây.
+```
+
+**Kiểm toán khẳng định trong mười phút.** Chọn các câu trong bản một trang rồi phân loại:
+
+| Loại khẳng định | Cách kiểm tra | Mức ưu tiên |
+| --- | --- | --- |
+| Con số, ngày, tên | Mở trang đã dẫn, so từng ký tự | Cao nhất |
+| Kết luận, khuyến nghị | Tìm câu gốc, so mức độ chắc chắn ("có thể" so với "sẽ") | Cao |
+| Mô tả bối cảnh | Lướt mục lục và phần mở đầu | Trung bình |
+
+Nếu quá hai khẳng định trong mười câu không khớp trang gốc, hãy bỏ bản tóm tắt đó và chạy lại với phần nhỏ hơn.
+
+**Về giới hạn kỹ thuật:** tài liệu của Anthropic (kiểm tra ngày 2026-12-02) ghi API Claude nhận tối đa 600 trang mỗi yêu cầu, hoặc 100 trang khi cửa sổ ngữ cảnh dưới 1 triệu token, và nêu rằng PDF dày đặc có thể đầy ngữ cảnh trước khi chạm giới hạn trang. Đây là giới hạn của API; ứng dụng trò chuyện và các hãng khác có giới hạn riêng, nên đừng suy từ con số này.
+
+**Lỗi hay gặp:** để AI tự đoán số trang (nó có thể đánh số theo trang PDF chứ không theo số in trên giấy, hãy ghi rõ dùng loại nào); tóm tắt bảng bằng văn bản mà không đối chiếu ô gốc; và gộp các bản tóm tắt chương mà bỏ phần "điều chưa chắc chắn", khiến bản cuối nghe chắc hơn tài liệu gốc.
+
+**Khi lời khuyên này không áp dụng:** với tài liệu ngắn dưới vài trang, đọc thẳng nhanh hơn. Với hợp đồng, báo cáo y tế, tài liệu pháp lý hay bất cứ thứ gì bạn sẽ ký hoặc ra quyết định tài chính dựa trên đó, bản tóm tắt AI chỉ là bản đồ để bạn biết nên đọc kỹ chỗ nào, không phải thứ thay thế việc đọc.
 
 Trước khi gửi, hãy đi qua [danh sách kiểm tra chống AI bịa](@res:hallucination) để chắc rằng bạn không bỏ sót bước kiểm chứng nào.
 

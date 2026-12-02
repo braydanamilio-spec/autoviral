@@ -14,7 +14,8 @@ anchors: AI ghi chép và tóm tắt cuộc họp|tóm tắt cuộc họp bằng
 sources: Google Meet Help - "Take notes for me"|https://support.google.com/meet/answer/14754931?hl=en;;OpenAI - Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 related: safety, prompts, best-free-ai-tools, prompt-engineering-guide
 level: Người mới
-verified: 2026-12-07
+verified: 2026-12-02
+value: A two-pass extract-then-challenge prompt that forces a verbatim quote for every decision and action item, plus a consent and redaction checklist.
 ---
 
 Cuộc họp dự án kéo dài gần một tiếng. Ba người cùng nói một lúc, có người đổi chủ đề giữa chừng, và đến cuối không ai chắc đã chốt điều gì. Ngày hôm sau, mỗi người nhớ một phiên bản khác nhau. Chị Thu, người phụ trách, thử một cách mới: dùng bản chép lời của cuộc họp, nhờ AI rút ra ba thứ, quyết định đã chốt, việc cần làm và người phụ trách, rồi gửi lại cho cả nhóm xem. Chị chỉ mất thời gian đọc và chỉnh vài chỗ, thay vì ngồi viết biên bản từ đầu.
@@ -25,7 +26,7 @@ Cuộc họp dự án kéo dài gần một tiếng. Ba người cùng nói mộ
 
 Bạn có thể có bản ghi chép cuộc họp bằng AI theo ba hướng chính:
 
-- **Dùng tính năng có sẵn trong ứng dụng họp**: nhiều ứng dụng có tính năng ghi chú hoặc tóm tắt tích hợp, thường tùy gói. Ví dụ, trang trợ giúp của Google Meet mô tả tính năng "Take notes for me" tạo ra một tài liệu Google Docs gồm ghi chú nhanh với các việc cần làm và ghi chú đầy đủ, nhưng yêu cầu người tổ chức có gói Google Workspace hoặc gói Google AI phù hợp.
+- **Dùng tính năng có sẵn trong ứng dụng họp**: nhiều ứng dụng có tính năng ghi chú hoặc tóm tắt tích hợp, thường tùy gói. Ví dụ, trang trợ giúp của Google Meet mô tả tính năng "Take notes for me" tạo một tài liệu ghi chú lưu trong Google Drive của người tổ chức, nhưng yêu cầu gói Google Workspace hoặc gói Google AI phù hợp.
 - **Dùng bản chép lời rồi nhờ trợ lý chat tóm tắt**: bạn có bản chép lời từ ứng dụng họp hoặc công cụ chuyển giọng nói thành văn bản, dán vào trợ lý như ChatGPT, Claude hoặc Gemini kèm chỉ dẫn. Cách này linh hoạt và hợp với ngân sách thấp, nhưng bạn phải tự quản lý dữ liệu.
 - **Tự ghi vắn tắt rồi nhờ AI hoàn thiện**: nếu không được ghi âm, bạn gõ các ý chính trong họp và nhờ AI sắp xếp lại sau. Đây là cách an toàn nhất về quyền riêng tư.
 
@@ -70,7 +71,7 @@ Câu cuối rất quan trọng. Nếu không có nó, mô hình có thể tự �
 
 ## Ngôn ngữ: lưu ý cho cuộc họp tiếng Việt
 
-Đây là chỗ nhiều người vấp. Theo trang trợ giúp Google Meet tại thời điểm mình kiểm tra, tính năng "Take notes for me" hỗ trợ một số ngôn ngữ như tiếng Anh, Pháp, Đức, Ý, Nhật, Hàn, Bồ Đào Nha và Tây Ban Nha, hỗ trợ mỗi lần một ngôn ngữ, và các cuộc họp trộn nhiều ngôn ngữ chưa được hỗ trợ. Tiếng Việt không nằm trong danh sách mình đọc được, nhưng danh sách có thể đã thay đổi, vì vậy hãy xem trang trợ giúp hiện hành trước khi dựa vào nó.
+Đây là chỗ nhiều người vấp. Theo trang trợ giúp Google Meet (kiểm tra ngày 2026-12-02), tính năng "Take notes for me" hỗ trợ một số ngôn ngữ như tiếng Anh, Pháp, Đức, Ý, Nhật, Hàn, Bồ Đào Nha và Tây Ban Nha, hỗ trợ mỗi lần một ngôn ngữ, và các cuộc họp trộn nhiều ngôn ngữ chưa được hỗ trợ. Tiếng Việt không nằm trong danh sách mình đọc được, nhưng danh sách có thể đã thay đổi, vì vậy hãy xem trang trợ giúp hiện hành trước khi dựa vào nó.
 
 Với cuộc họp tiếng Việt, hoặc trộn Việt và Anh, cách thực tế là kiểm tra riêng chất lượng chép lời, thử với một cuộc họp ngắn, và chuẩn bị sẵn bước đọc lại tên riêng và thuật ngữ. Sau khi có văn bản, các trợ lý chat thường xử lý tiếng Việt khá tốt cho việc tóm tắt, nhưng bạn vẫn cần kiểm tra.
 
@@ -89,6 +90,37 @@ Cách giảm rủi ro rất đơn giản: coi bản AI viết là bản nháp, v
 Giá trị thật nằm ở sau cuộc họp. Hãy sao các việc cần làm vào công cụ quản lý công việc của nhóm, đặt hạn rõ ràng và nhắc lại ở cuộc họp sau. Nếu bạn muốn tự động hóa bước này, ví dụ đẩy việc vào bảng tính hoặc gửi tin nhắn nhắc, bài [n8n là gì](@guide:n8n-tutorial-beginners) cho thấy cách nối các bước lại, nhưng hãy giữ bước con người duyệt trước khi gửi ra ngoài.
 
 Nếu dùng Google Meet, hãy đọc [trang trợ giúp Take notes for me](https://support.google.com/meet/answer/14754931?hl=en) để biết gói, ngôn ngữ và cài đặt đồng thuận hiện hành. Để viết chỉ dẫn tóm tắt tốt hơn, xem [hướng dẫn của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) và [của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview).
+
+## Đi sâu hơn: tóm tắt hai lượt có bằng chứng
+
+Lỗi nguy hiểm nhất của tóm tắt họp là một việc cần làm nghe rất hợp lý nhưng không ai từng nói. Cách giảm rủi ro là bắt mô hình trích nguyên văn rồi kiểm tra ở lượt thứ hai.
+
+**Lượt 1: trích xuất có bằng chứng** (thay phần trong < >):
+
+```text
+Dưới đây là bản chép lời cuộc họp. Trích xuất bảng gồm các cột:
+Loại (quyết định | việc cần làm | câu hỏi mở) | Nội dung | Người phụ trách | Hạn | Trích nguyên văn (một câu trong bản chép lời)
+Quy tắc: mỗi dòng PHẢI có câu trích nguyên văn. Không có thì không ghi.
+Người hoặc hạn không nói rõ thì ghi "chưa rõ". Không suy diễn.
+---
+<bản chép lời, đã ẩn thông tin nhạy cảm>
+---
+```
+
+**Lượt 2: tự phản biện.** Gửi tiếp: "Với từng dòng, câu trích có thực sự chứng minh nội dung không? Dòng nào chỉ là đề xuất chưa ai đồng ý, đánh dấu 'đề xuất'." Sau đó người phụ trách xác nhận từng dòng của họ.
+
+**Danh sách kiểm tra trước khi ghi:**
+
+1. Đã báo cho mọi người và chỉ tiếp tục khi không ai phản đối.
+2. Chính sách công ty có cho phép ghi và đưa bản chép lời lên dịch vụ này không.
+3. Đã ẩn tên khách hàng, số tiền hoặc dữ liệu cá nhân không cần thiết trước khi dán.
+4. Biết nơi lưu và thời hạn xóa bản chép lời.
+
+Với tính năng Google Meet, trang trợ giúp (kiểm tra ngày 2026-12-02) nói cuộc họp cần có độ dài trong một khoảng nhất định, mỗi cuộc họp dùng một ngôn ngữ, và ghi chú được lưu trong Google Drive của người tổ chức, gắn với sự kiện lịch. Bạn cần biết điều này vì ai có quyền với tài liệu cũng có thể đọc nội dung họp.
+
+**Lỗi thường gặp:** hai người trùng tên, đại từ mơ hồ, đơn vị tiền tệ hoặc con số nghe nhầm; cuộc họp trộn Việt và Anh làm bản chép lời sai thuật ngữ; bản tóm tắt gửi đi mà không ai đọc lại.
+
+**Khi nào lời khuyên này không áp dụng:** cuộc họp nhỏ, ngắn, chỉ vài việc thì ghi tay nhanh hơn. Cuộc họp nhân sự, kỷ luật, pháp lý hoặc đàm phán thường không nên ghi qua AI trừ khi quy định cho phép rõ ràng.
 
 **Mẫu để bắt đầu:** tải [mẫu quy trình công cụ AI miễn phí](@res:free-workflow) và thêm một dòng cho việc ghi chép cuộc họp, gồm công cụ, người xác nhận và nơi lưu kết quả.
 

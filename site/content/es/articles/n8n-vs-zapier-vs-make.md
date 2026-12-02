@@ -14,7 +14,8 @@ anchors: n8n vs Zapier vs Make|n8n o Zapier o Make|n8n frente a Zapier|automatiz
 sources: n8n: precios y conteo de ejecuciones|https://n8n.io/pricing/;;n8n: funciones de la edición Community|https://docs.n8n.io/hosting/community-edition-features/;;Zapier: cómo se mide el uso de tareas|https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier;;Make: créditos y operaciones|https://help.make.com/credits
 related: free-workflow, agents, mcp, safety
 level: Intermedio
-verified: 2026-12-29
+verified: 2026-12-02
+value: A worked monthly-usage calculation for the same three-step flow under per-task, per-credit and per-execution billing, plus a duplicate-and-retry pitfall list for form-to-AI-to-chat automations.
 ---
 
 Valeria gestiona la web de una pequeña consultora y cada mañana hace lo mismo: abre las respuestas del formulario de contacto, las lee, resume lo importante y avisa al equipo en un canal de chat. Son diez minutos diarios, pero los pierde siempre a la misma hora y a veces olvida alguna respuesta. Decide automatizarlo y descubre tres nombres que aparecen en todas las búsquedas: **n8n vs Zapier vs Make**.
@@ -91,6 +92,35 @@ Una automatización toca tus cuentas y tus datos, así que trátala con el mismo
 - **Alojamiento propio**: si usas n8n en tu servidor, aplica actualizaciones y limita el acceso.
 
 Repasa nuestra guía de [uso seguro de la IA](@guide:safety) para más hábitos, y la explicación de [MCP](@guide:mcp) si te interesa cómo se conectan las herramientas con los modelos. También puedes conocer cómo trabajamos en la página [sobre nosotros](@page:about).
+
+## Para ir más a fondo: el mismo flujo, tres formas de contar
+
+**Cálculo con supuestos declarados.** Supón 300 formularios al mes y el flujo de Valeria: disparador, paso de IA, aviso al chat y fila en la hoja (tres acciones tras el disparador). No usamos precios; solo contamos unidades de consumo según las reglas oficiales que verificamos el 2026-12-02:
+
+| Plataforma | Regla | Unidades al mes |
+| --- | --- | --- |
+| Zapier | El disparador no consume tareas; cada acción exitosa sí | 300 × 3 = 900 tareas |
+| Make | Una operación suele equivaler a un crédito; supongo que el disparador y cada módulo cuentan | 300 × 4 = 1.200 créditos (confirma cómo cuenta tu escenario) |
+| n8n Cloud | Una ejecución es una corrida completa del flujo | 300 ejecuciones |
+
+Si añades dos pasos más (por ejemplo, una condición con aviso distinto para quejas y otra fila), Zapier y Make crecen con cada paso que se ejecuta; n8n Cloud seguiría en 300 ejecuciones. El paso de IA puede facturarse aparte por tokens, según cómo conectes el proveedor.
+
+**Fallos típicos de este tipo de automatización**
+
+- **Duplicados**: un reintento o un reenvío del formulario crea dos avisos. Guarda un identificador por respuesta y comprueba si ya existe antes de actuar.
+- **Fallo silencioso**: el paso de IA devuelve un texto vacío y el flujo avisa igualmente. Añade una condición que detenga el flujo si el resumen está vacío.
+- **Clasificación dudosa**: pide que el modelo responda solo con una de las etiquetas permitidas y envía las demás a revisión humana.
+- **Datos personales**: el mensaje del cliente viaja a un proveedor de IA; revisa sus condiciones antes de enviarlo.
+
+**Plantilla de instrucción para el paso de IA** (sustituye lo que va entre `<>`):
+
+```text
+Resume en máximo 2 frases el mensaje siguiente y clasifícalo con UNA etiqueta
+de esta lista: consulta, queja, venta, dudoso. Responde en JSON:
+{"resumen": "...", "etiqueta": "..."}. Mensaje: <CAMPO_DEL_FORMULARIO>
+```
+
+**Cuándo estos consejos NO se aplican.** Si tu automatización es de un solo paso y se ejecuta pocas veces, la diferencia de conteo apenas importa: elige por comodidad. Y si necesitas cumplimiento estricto (datos regulados, auditoría), el factor decisivo no es el conteo sino dónde se almacenan los datos y quién los puede ver.
 
 ## Qué eligió Valeria y cómo decidir tú
 

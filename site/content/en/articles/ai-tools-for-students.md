@@ -14,7 +14,8 @@ anchors: AI tools for students|AI for studying|study with AI|AI study tools|AI f
 sources: UNESCO guidance on generative AI in education|https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Claude pricing page|https://claude.com/pricing
 related: hallucination, prompts, safety, best-free-ai-tools
 level: Beginner
-verified: 2026-12-04
+value: A green/amber/red decision table, an AI-use log with disclosure line, and study-habit failure modes that keep AI from doing the thinking.
+verified: 2026-12-02
 ---
 
 Noor has five exams in nine days and a laptop full of lecture slides she has barely opened. On Sunday evening she tries a plan: use free AI tools to organise the chaos, but never to do the thinking for her. She lets an assistant build a revision calendar, turn her notes into practice questions and explain a concept she missed. When it comes to writing answers and understanding the material, she does the work herself.
@@ -90,6 +91,46 @@ Be honest with yourself about these lines:
 ## Protecting your privacy and your account
 
 Free tools may use your inputs in ways described in their policies, so read them. Do not paste passwords, ID numbers or private messages. If you are under the age limit for a service, do not use it without your school or guardian's guidance. Our guide on [using AI safely](@guide:safety) covers the basics, and our [AI meeting notes](@guide:ai-meeting-notes) article covers consent when recording group sessions.
+
+## Go deeper: a policy-safe study system
+
+Most trouble starts in the gray zone between "help" and "do it for me". Use a repeatable test instead of a feeling.
+
+### Decision framework: green, amber, red
+
+| Use | Typical status | Rule of thumb |
+| --- | --- | --- |
+| Explain a concept, quiz you, make a timetable | Usually green | You still do the recall |
+| Feedback on your own draft | Amber | Allowed only if the course says so; keep your drafts |
+| Brainstorming topics or outlines | Amber | Disclose it if the course asks |
+| Generating text you submit as yours | Red unless explicitly permitted | Explain-it-aloud test fails |
+| Fake or unchecked citations | Red | Always open the source yourself |
+
+"Usually" is doing real work here: your syllabus overrides this table.
+
+### Template: AI-use log and disclosure line
+
+Keep a short log per assignment. It protects you if a question ever comes up.
+
+```text
+Course/assignment: <name>
+Tool and date: <tool>, <date>
+What I asked: <one line>
+What I used: <idea / explanation / nothing>
+What I verified and where: <textbook page, lecture, source>
+Disclosure line (if required): "I used <tool> to <purpose>; all writing and final answers are my own."
+```
+
+### Failure modes from real study habits
+
+- **The fluency trap.** Reading a clear AI summary feels like learning. Close it and write what you remember; that is the learning.
+- **Question drift.** Practice questions invented by a model may not match your exam style. Prefer past papers and your teacher's materials.
+- **Wrong formula, confident tone.** For maths and sciences, redo the working yourself and compare with the textbook.
+- **Detector panic.** UNESCO's [guidance](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research) stresses human-centred use and data privacy; neither is served by gaming detectors. Keep your process evidence instead.
+
+A simple self-check for the week: aim for most of your study time spent recalling and practising, and a minority spent reading AI output. That ratio is a personal rule of thumb, not a research result.
+
+**When this advice does NOT apply.** If your course bans AI entirely, none of the amber rows apply to you. If you are under a service's age limit, ask your school or guardian first, and never upload other people's data.
 
 Ready to use AI without crossing a line? Read the [AI safety checklist](@res:safety) before your next study session and pin it next to your timetable.
 

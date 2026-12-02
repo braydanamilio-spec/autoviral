@@ -49,7 +49,7 @@ Sono benvenute brevi citazioni con un link alla fonte, entro i limiti del fair u
 L'utente si impegna a utilizzare il Sito in modo lecito e rispettoso. Non deve:
 
 1. violare alcuna legge né ledere i diritti altrui, compresi i diritti di proprietà intellettuale e di riservatezza;
-2. tentare di ottenere un accesso non autorizzato al Sito, all'area di amministrazione in /admin/ (riservata al solo gestore), ad account, server o reti;
+2. tentare di ottenere un accesso non autorizzato al Sito, all'area di amministrazione (riservata al solo gestore), ad account, server o reti;
 3. introdurre malware, né interferire con il Sito o sovraccaricarlo, ad esempio con scraping automatizzato su scala dannosa, attacchi di tipo denial-of-service o sfruttamento di vulnerabilità senza autorizzazione;
 4. eludere i controlli di sicurezza o di accesso;
 5. impersonare altre persone o dichiarare falsamente un legame con noi;

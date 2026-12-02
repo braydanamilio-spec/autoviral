@@ -82,7 +82,7 @@ function mountPage(){var root=document.getElementById("av-account-page");if(!roo
     /* saved items + prompt library work signed in or out */
     root.appendChild(itemsCard());root.appendChild(promptsCard());
     var c=AV.store.counts(),used=AV.store.bytes(),max=L.docBudgetBytes||200000;
-    var meter=h("div",{class:"av-meter",role:"progressbar","aria-valuemin":0,"aria-valuemax":max,"aria-valuenow":used,"aria-label":t("p_meter")},[h("i",{style:"width:"+Math.min(100,Math.round(used/max*100))+"%"})]);
+    var meter=h("div",{class:"av-meter",role:"progressbar","aria-valuemin":0,"aria-valuemax":max,"aria-valuenow":used,"aria-label":t("p_meter")},[h("i")]);meter.firstChild.style.width=Math.min(100,Math.round(used/max*100))+"%";
     var data=[h("p",{class:"av-k",text:t("p_meter")}),meter,h("p",{class:"av-fine",text:t("p_meter_of",{used:AV.fmtBytes(used),max:AV.fmtBytes(max)})}),h("p",{class:"av-fine",text:t("p_counts",{saved:c.saved,fav:c.fav,prompts:c.prompts,presets:c.presets,progress:c.progress})}),
       h("button",{type:"button",class:"btn sm",text:t("p_export"),onclick:doExport}),h("p",{class:"av-fine",text:t("p_export_help")})];
     root.appendChild(card(t("p_data"),data));

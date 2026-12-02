@@ -83,3 +83,27 @@ Dashboard reads **one** doc per refresh: `{updated_at, days:[{d,visits,yt_views,
 - Web user accounts (docs/ACCOUNTS.md) not present yet → the Users page still shows admins/roles/audit only.
 
 - Security (QA): su() allows only http(s)/site-relative URLs for every data-driven href/src; root firebase.json has CSP + frame/nosniff/referrer headers. Same headers must be added for /admin/** in site/firebase.json (owned by website); script-src needs unsafe-inline for the inline module loader.
+
+## v5 (2026-12-02) — UX pass
+- Overview = "Hôm nay": 3 task cards (review/slot-or-news/alerts), 5 big KPIs (views today, active channels, today schedule, lowest quota left, system errors), review + today lists, recent activity. Pipeline bar and chips removed.
+- One compact demo strip (overview only); red system banner only on overview/alerts/health.
+- Design tokens (4/8 spacing, 3 elevations, 44px rows, 150-250ms motion, reduced-motion respected); view fade, skeleton on first paint; undo toast after quick-approve.
+- Before/after: docs/admin-design/shots/v5-*.jpg. Not done yet: bulk actions, per-table sort/filter, offline shell (service worker).
+
+## v6 (2026-12-02) — state notes
+- Stitch (project 8905538697921374939): Overview `74838c2eb20a4f4db93793f827bb7ac5`, Pipeline list+bulk `f4a1e9b3d1f8465cbc6decdc2cc4bb31`, Analytics `d2761c98b2104435aaa1a994bcf18f0a`; reference PNG docs/admin-design/stitch-v5-overview.png. Review + mobile screens not regenerated.
+- Done: Pipeline Board|List (js/views3.js) with sortable header, stage chips, filters, 48px rows, sticky header, bulk approve/move/reject + undo; undo toast on quick approve; quota-warning card on Today.
+- Not done: sort/filter/bulk on other tables (users, keys, articles), service-worker offline shell, Review screen redesign, mobile Stitch designs, Analytics visual polish vs Stitch.
+- Files: dashboard/js/views3.js (v4+v5+v6 views), css/app.css (v4–v6 blocks at end), js/app.js (nav groups, banner, undo toast).
+
+## v7 theme + auth (2026-12-02)
+- Default theme is dark regardless of OS; only an explicit light choice (localStorage `avt`, try/catch) switches. `js/theme.js` (blocking, external) sets data-theme before paint; login gate is dark too; meta color-scheme/theme-color = dark.
+- Sign-in: popup first, fallback `signInWithRedirect` on popup-blocked / unsupported.
+- CSP sources needed for Google/Firebase auth (no wider): script-src https://www.gstatic.com https://apis.google.com; frame-src https://*.firebaseapp.com https://accounts.google.com; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com. If redirect/popup still fails, the blocked host is in the browser console CSP violation.
+
+## v8 real data only (2026-12-02)
+- Live (real Firebase) no longer falls back to demo data: empty collections stay empty (S.empty flags), demo only with ?demo=1 / no Firebase. Seed-demo button removed from live (banner shows only in demo).
+- Metrics layer (js/views3.js): reads raw.githubusercontent.com/<repo>/main/pipeline/data/metrics/{web,facebook,system,content,quota}.json, 5-min localStorage cache `av2met`, manual refresh, 404 = "Chưa kết nối". Schema is mapWeb() in views3.js (web.json: today, days[date,views,visitors], countries[code,name,n], languages, devices, browsers, sources, top[title,url,views], cwv{lcp,inp,cls}); quota.json = meters shape; system.json failures_24h/workflows. Pending: confirm schema with `metrics` session; Facebook/content cards not yet wired.
+- Analytics rebuilt: 6 big KPI tiles, 14/28/90 dual-axis chart with hover tooltips, countries top10 with flags, top posts, sources/devices/browsers/languages, Core Web Vitals, Search Console CSV.
+
+- v9: mapper now follows docs/METRICS.md real schema (web.daily/hourly_48h/windows[14|28|90]/web_vitals_p75_28d, system.ci.failed_24h + workflows_7d). CI banner reads cached system.json (no GitHub API call from the browser on live). status not_connected → honest card with `reason`; status error → "dữ liệu cũ từ last_ok_at". Not wired yet: facebook.json, youtube.json, content.json, quota.json cards; no "online now" (shows 48h views).

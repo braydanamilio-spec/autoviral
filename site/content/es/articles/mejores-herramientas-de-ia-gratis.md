@@ -14,7 +14,8 @@ anchors: mejores herramientas de IA gratis|herramientas de IA gratis|IA gratis|p
 sources: Planes de Claude (precios vigentes)|https://claude.com/pricing;;NotebookLM: ayuda oficial|https://support.google.com/notebooklm/answer/16206563;;Canva: uso de Magic Design|https://www.canva.com/help/use-magic-design/;;Clipchamp: planes y funciones|https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work
 related: free-workflow, compare, safety, prompts
 level: Principiante
-verified: 2026-12-04
+verified: 2026-12-02
+value: A decision table and a copy-paste limits log for chaining free AI tiers with a plan B per deliverable, plus honest rules for when free stops being enough.
 ---
 
 Lucía es diseñadora independiente y acaba de quedarse sin dos clientes en el mismo mes. Tiene el portátil, una conexión a internet y cero euros para suscripciones. El lunes por la mañana se hace una pregunta muy concreta: ¿puedo llenar una semana entera de trabajo profesional usando solo planes gratuitos? Esa pregunta es la que se esconde detrás de casi todas las búsquedas de **mejores herramientas de IA gratis**, y la respuesta corta es que sí, con condiciones.
@@ -72,7 +73,7 @@ Tarde o temprano, el plan gratuito te dirá que has agotado tus mensajes. Tienes
 
 ## Jueves: diseño y presentaciones sin partir de cero
 
-El jueves Lucía prepara una presentación de servicios. En lugar de abrir una plantilla vacía, usa la función de generación con IA de una plataforma de diseño. La [ayuda de Canva sobre Magic Design](https://www.canva.com/help/use-magic-design/) explica que puedes describir tu idea o tu esquema y que, cuanto más detalle incluyas en la descripción, más se parecerá el resultado a lo que buscas. Algunas guías de terceros indican que estas funciones comparten un cupo de créditos de IA en el plan gratuito, así que revisa las condiciones vigentes.
+El jueves Lucía prepara una presentación de servicios. En lugar de abrir una plantilla vacía, usa la función de generación con IA de una plataforma de diseño. La [ayuda de Canva sobre Magic Design](https://www.canva.com/help/use-magic-design/) explica que puedes describir tu idea o tu esquema y que, cuanto más detalle incluyas en la descripción, más se parecerá el resultado a lo que buscas. Estas funciones pueden estar sujetas a créditos de IA o a límites según tu plan, así que revisa las condiciones vigentes en la ayuda de Canva.
 
 El resultado es un borrador, no un producto final. Lucía reemplaza los textos de relleno, ajusta colores a su marca y elimina diapositivas que no aportan. Si quieres ver cómo encaja este paso en un proceso completo de investigar, redactar y publicar, repasa nuestro [flujo con herramientas de IA gratis](@guide:free-workflow).
 
@@ -102,6 +103,36 @@ Trabajar gratis tiene un coste oculto que conviene reconocer:
 - **Calidad desigual**: los modelos gratuitos pueden ser menos capaces que los de pago en tareas complejas.
 
 Para elegir entre asistentes, nuestra comparativa de [ChatGPT, Claude y Gemini](@guide:compare) explica criterios que no caducan, y la [descripción del proyecto](@page:about) te cuenta por qué evitamos citar cifras que cambian cada mes.
+
+## Para ir más a fondo: cómo encadenar planes gratuitos sin quedarte tirado
+
+La trampa de trabajar gratis no es la calidad, sino la **fragilidad**: si una sola herramienta falla, se queda sin cupo o cambia sus condiciones, la entrega se cae. Lo que sigue es el criterio que usamos para evitarlo.
+
+**Marco de decisión: qué entra en un plan gratuito y qué no**
+
+| Pregunta | Si la respuesta es «sí» | Si es «no» |
+| --- | --- | --- |
+| ¿El resultado se puede rehacer en una hora con otra herramienta? | Plan gratuito sin problema | Guarda copia de las fuentes o paga |
+| ¿Contiene datos de clientes o información confidencial? | Revisa antes la política de privacidad del plan; si no queda claro, no lo subas | Plan gratuito |
+| ¿Hay fecha de entrega fija con un cliente? | Ten una segunda herramienta probada como plan B | Plan gratuito |
+
+**Fallos típicos que se repiten en la práctica**
+
+- Montar todo el flujo sobre una función concreta (por ejemplo, un formato de exportación) y descubrir el día de la entrega que ha cambiado de plan.
+- Agotar el cupo con un historial de chat larguísimo en vez de empezar una conversación nueva con un resumen.
+- Aceptar una exportación sin comprobar marca de agua, resolución o formato.
+- No anotar la fecha en que se comprobó un límite, de modo que nadie sabe si sigue vigente.
+
+**Plantilla: registro de límites** (copia en una hoja de cálculo y rellena con lo que veas en la página oficial de cada herramienta; no copies cifras de terceros):
+
+```text
+herramienta | para qué la uso | límite que he comprobado | fecha de comprobación | plan B
+<nombre>    | <tarea>         | <texto de la página oficial> | <AAAA-MM-DD> | <otra herramienta probada>
+```
+
+Regla práctica: ninguna entrega de cliente depende de una fila sin plan B ni de una comprobación de hace más de un mes. Este orden de trabajo encaja con nuestro [flujo con herramientas de IA gratis](@guide:free-workflow).
+
+**Cuándo estos consejos NO se aplican.** Si usas la IA varias horas al día, si trabajas con datos regulados o de terceros, o si un fallo te cuesta más que una suscripción, el plan gratuito deja de ser una buena idea: el tiempo perdido y el riesgo de privacidad suelen costar más que una cuota. Tampoco sirve para plazos que no admiten esperar a que se renueve un cupo.
 
 ## Cómo montar tu propia semana gratis
 

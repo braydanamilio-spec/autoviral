@@ -14,10 +14,11 @@ anchors: công cụ AI cho sinh viên|AI cho sinh viên|dùng AI để học|AI 
 sources: Google - NotebookLM is now Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/;;Google - AI plans|https://aistudio.google.com/docs/google-ai-plans;;OpenAI - Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 related: hallucination, prompts, safety, best-free-ai-tools
 level: Người mới
-verified: 2026-12-04
+verified: 2026-12-02
+value: A role-assignment table that says which part of thinking AI may do, a copy-paste Socratic tutor prompt, and a five-minute citation verification routine.
 ---
 
-Tuần thi đến, Nam có sáu môn, một chồng slide và rất ít thời gian. Anh mở một trợ lý AI, nhờ nó giải thích lại phần xác suất mà giảng viên lướt qua quá nhanh. Anh tải slide vào một công cụ đọc tài liệu để hỏi "chương này có những định nghĩa nào". Tối đó anh tự làm đề cũ và nhờ AI chỉ ra chỗ mình hiểu sai. Nhưng khi bạn cùng phòng gợi ý "nhờ nó viết luôn bài tiểu luận", Nam từ chối. Anh biết đó là ranh giới mà AI không nên bước qua thay mình.
+Tuần thi đến, Nam có sáu môn, cả chồng slide và rất ít thời gian. Anh mở một trợ lý AI, nhờ nó giải thích lại phần xác suất mà giảng viên lướt qua quá nhanh. Anh tải slide vào một công cụ đọc tài liệu để hỏi "chương này có những định nghĩa nào". Tối đó anh tự làm đề cũ và nhờ AI chỉ ra chỗ mình hiểu sai. Nhưng khi bạn cùng phòng gợi ý "nhờ nó viết luôn bài tiểu luận", Nam từ chối. Anh biết đó là ranh giới mà AI không nên bước qua thay mình.
 
 Bài này nói về **công cụ AI cho sinh viên**: nên dùng cho việc gì, kết hợp công cụ miễn phí ra sao trong một tuần ôn thi, và đâu là những việc bạn phải tự làm. Các gói miễn phí và tính năng thay đổi thường xuyên, vì vậy hãy xem trang chính thức của từng công cụ, và luôn đọc quy định của trường hoặc giảng viên về việc dùng AI trong bài làm.
 
@@ -89,6 +90,43 @@ Hạn mức free có thể hết đúng đêm trước kỳ thi. Hãy có phươ
 Có những lúc cách học tốt nhất là tắt công cụ: khi bạn đang học thuộc phần cốt lõi của môn, khi giảng viên yêu cầu làm bài không dùng AI, hoặc khi bạn nhận thấy mình hỏi AI ngay cả những điều chỉ cần nghĩ vài phút. Mục tiêu là trở nên giỏi hơn khi không có công cụ, chứ không phải giỏi hơn khi có nó.
 
 Để kiểm chứng thông tin về công cụ, hãy xem [thông báo của Google về Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/), [các gói Google AI](https://aistudio.google.com/docs/google-ai-plans) và [hướng dẫn prompt của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering).
+
+## Đi sâu hơn: quy tắc phân vai cho AI khi học
+
+Câu hỏi cần trả lời không phải "AI có giúp được không" mà là "AI đang làm phần suy nghĩ nào của mình". Một khung dễ nhớ:
+
+| Việc | Vai trò AI | Quy tắc |
+| --- | --- | --- |
+| Hiểu khái niệm | Giải thích, ví dụ | Tự diễn đạt lại bằng lời mình |
+| Ôn tập | Ra câu hỏi, chấm lỗi suy luận | Trả lời nháp trước khi xem gợi ý |
+| Viết bài | Phản biện bản nháp của bạn | Phần viết ra là của bạn |
+| Trích dẫn | Chỉ gợi hướng tìm | Tự mở nguồn gốc, không dùng nguồn chưa mở |
+| Bài thi, bài kiểm tra | Không dùng, trừ khi được cho phép | Theo quy định của giảng viên |
+
+**Prompt gia sư (sao chép, thay phần trong < >):**
+
+```text
+Bạn là gia sư môn <tên môn>. Tôi đang ôn <chương/chủ đề> cho kỳ thi <loại thi>.
+Chỉ dùng tài liệu tôi dán bên dưới. Hỏi tôi MỖI LẦN MỘT câu, từ dễ đến khó.
+Chờ tôi trả lời rồi mới nhận xét: nói đúng/sai ở đâu, không đưa đáp án đầy đủ ngay.
+Nếu tài liệu không đề cập, hãy nói "tài liệu không nói về điều này".
+---
+<dán tóm tắt hoặc slide>
+---
+```
+
+**Quy trình kiểm tra trích dẫn (khoảng năm phút mỗi nguồn):**
+
+1. Tìm nguồn trong thư viện hoặc công cụ tìm kiếm học thuật, không tìm bằng chính chatbot.
+2. Mở bản gốc, xác nhận tác giả, năm và nội dung có thật.
+3. Tìm đoạn nói đúng điều bài của bạn khẳng định.
+4. Nếu không tìm được ở bước 1 hoặc 2, bỏ nguồn đó.
+
+**Dòng khai báo mẫu** (dùng khi quy định yêu cầu): "Tôi dùng <tên công cụ> để <giải thích khái niệm / góp ý dàn ý>. Nội dung bài nộp do tôi tự viết." Hãy chỉnh theo quy định của trường.
+
+**Lỗi thường gặp:** AI giải thích theo chương trình khác với giáo trình môn bạn học; ký hiệu và định nghĩa lệch với bài giảng; cảm giác "hiểu rồi" vì đọc câu trả lời trơn tru, nhưng không tự giải được một bài tương tự. Phép thử đơn giản: gập màn hình lại và giải thích hoặc giải một bài mới.
+
+**Khi nào lời khuyên này không áp dụng:** nếu môn học hoặc trường quy định khác về AI (cấm hoàn toàn, hoặc yêu cầu khai báo theo mẫu riêng), quy định đó thắng bài này. Bài cũng không áp dụng cho học viên cao học hoặc nghiên cứu có chính sách riêng của tạp chí và hội đồng.
 
 **Việc nên làm trước kỳ thi:** tải [danh sách kiểm tra dùng AI an toàn](@res:safety), đọc một lượt và đối chiếu với quy định của trường bạn.
 

@@ -11,10 +11,11 @@ tagkeys: llm|language-models|ai-basics
 flow: Teks dipecah jadi token>Model menghitung kemungkinan>Memilih token berikutnya>Mengulang>Jawaban utuh
 glance: Definisi=model bahasa besar yang dilatih dari banyak teks|Cara kerja=memprediksi token berikutnya|Batasan=bisa keliru dan terbatas pada konteks
 anchors: LLM adalah|apa itu LLM|model bahasa besar|large language model|LLM itu apa
-sources: Dokumentasi Claude, ikhtisar model|https://docs.claude.com/en/docs/about-claude/models/overview;;Google, panduan machine learning tentang model bahasa besar|https://developers.google.com/machine-learning/resources/intro-llms;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Dokumentasi Claude, ikhtisar model|https://platform.claude.com/docs/en/about-claude/models/overview;;Google, panduan machine learning tentang model bahasa besar|https://developers.google.com/machine-learning/resources/intro-llms;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;OpenAI Help Center, praktik terbaik prompt|https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api
 related: tokens, context, hallucination
 level: Pemula
-verified: 2026-12-29
+value: A runnable 15-line bigram next-word toy in Python that shows why the same prompt gives different answers, plus a when-to-use-an-LLM-vs-search-calculator-rules decision list.
+verified: 2026-12-02
 ---
 
 Coba lakukan percobaan kecil. Ketik di ponselmu "Selamat pagi, apa kabar" lalu perhatikan saran kata di atas keyboard. Kemungkinan besar kamu melihat kata seperti "semua" atau "teman". Fitur itu menebak kata berikutnya dari kata-kata sebelumnya. Sekarang bayangkan tebakan itu dilakukan oleh sistem raksasa yang telah belajar dari teks dalam jumlah luar biasa, dan mampu menebak berulang-ulang sampai terbentuk satu esai utuh. Itulah gambaran kasar dari **LLM**.
@@ -78,6 +79,50 @@ Beberapa peneliti dan praktisi masih berdebat seberapa jauh model ini "memahami"
 - **[Agen AI](@guide:agents)** adalah sistem yang memakai LLM untuk merencanakan dan menjalankan beberapa langkah, sering dengan alat tambahan lewat standar seperti [MCP](@guide:mcp).
 
 Memahami perbedaan ini membantu saat kamu membaca berita atau memilih alat.
+
+## Go deeper: dari tebakan token ke sampling, dan kapan jangan pakai LLM
+
+Inti yang sering terlewat: pada tiap langkah model tidak menghasilkan satu kata, melainkan sebaran kemungkinan atas token berikutnya. Lalu satu token diambil dari sebaran itu. Pengaturan seperti temperature mengubah seberapa acak pengambilan itu. Menurut panduan OpenAI, nilai 0 cocok untuk tugas faktual seperti ekstraksi data, sedangkan nilai tinggi menghasilkan keluaran lebih acak. Tidak semua aplikasi menyediakan pengaturan ini; biasanya hanya lewat API.
+
+Untuk merasakan idenya, jalankan model tebak-kata paling sederhana, yaitu bigram. Ini hanya mainan, jauh lebih kecil dari LLM, tetapi prinsip "pilih kata berikutnya dari pola yang dipelajari" sama. Panduan Google tentang LLM juga memakai n-gram sebagai pengantar.
+
+```python
+import random
+from collections import defaultdict
+
+# Ganti dengan teks latihanmu sendiri (semakin banyak semakin baik)
+teks = "saya suka kopi hitam dan saya suka teh manis dan kopi hitam enak"
+kata = teks.split()
+
+tabel = defaultdict(list)           # kata -> daftar kata yang pernah menyusul
+for a, b in zip(kata, kata[1:]):
+    tabel[a].append(b)
+
+def lanjut(mulai, panjang=8, seed=1):
+    random.seed(seed)               # ganti seed untuk hasil berbeda
+    hasil = [mulai]
+    for _ in range(panjang):
+        pilihan = tabel.get(hasil[-1])
+        if not pilihan:             # kata terakhir belum pernah punya lanjutan
+            break
+        hasil.append(random.choice(pilihan))
+    return " ".join(hasil)
+
+print(lanjut("saya"))
+```
+
+Ubah nilai seed dan lihat keluarannya berbeda. Itulah mengapa pertanyaan yang sama bisa dijawab berbeda. Model mainan ini cepat macet karena hanya melihat satu kata sebelumnya, sedangkan LLM melihat seluruh konteks.
+
+Kerangka keputusan: kapan memakai LLM dan kapan alat lain?
+
+- **Pencarian biasa** jika kamu butuh fakta terbaru dengan sumber yang bisa dicek.
+- **Kalkulator atau spreadsheet** jika butuh angka pasti. LLM bisa keliru pada hitungan, jadi minta ia menulis rumusnya, lalu hitung di alat yang deterministik.
+- **Aturan tetap (rule-based)** jika hasil harus identik setiap kali, misalnya validasi format.
+- **LLM** jika tugasnya berbasis bahasa, toleran terhadap variasi, dan hasilnya akan kamu periksa.
+
+Implikasi biaya dan batas: teks yang kamu kirim dan jawaban yang dihasilkan sama-sama dihitung dalam token, dan ada batas total per percakapan. Panduan Google menyebut bahwa untuk bahasa Inggris satu token kira-kira tiga perempat kata; rasio untuk bahasa Indonesia berbeda antarmodel, jadi ukur dengan pengukur token penyedia.
+
+Kapan penjelasan ini tidak berlaku: gambaran "prediksi token berikutnya" menyederhanakan banyak hal, misalnya penyesuaian setelah pelatihan awal dan alat tambahan seperti pencarian. Untuk sistem produksi, baca dokumentasi resmi model yang kamu pakai.
 
 ## Cara memanfaatkan LLM dengan bijak: lima langkah
 

@@ -11,10 +11,11 @@ tagkeys: research-papers|research|summarizing
 flow: Lướt tóm tắt>Hỏi về phương pháp>Đọc kết quả>Kiểm tra trích dẫn>Ghi chú của bạn
 glance: Cách đọc=Từng lớp, từ tổng quan đến chi tiết|Rủi ro lớn nhất=Trích dẫn bịa|Kiểm tra=DOI và bản gốc
 anchors: AI đọc và tóm tắt bài báo khoa học|AI tóm tắt bài báo khoa học|tóm tắt bài báo khoa học bằng AI|đọc bài báo khoa học bằng AI
-sources: arXiv|https://arxiv.org/;;Crossref|https://www.crossref.org/;;OpenAI Docs: Embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Claude Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+sources: arXiv|https://arxiv.org/;;Crossref|https://www.crossref.org/;;OpenAI Docs: Embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Crossref REST API|https://www.crossref.org/documentation/retrieve-metadata/rest-api/;;Claude Docs: Reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 related: hallucination, rag, notebooklm-guide, ai-tools-for-students
+value: A verbatim-quote extraction prompt plus a runnable Crossref DOI/title check (curl) that catches fabricated or mismatched citations, with a decision table for paste vs upload vs RAG tool.
 level: Trung cấp
-verified: 2026-12-12
+verified: 2026-12-02
 ---
 
 Hạnh đang làm luận văn thạc sĩ và vừa tải về một bài báo tiếng Anh dài hai mươi trang, đầy ký hiệu và thuật ngữ. Buổi tối, cô nhờ một chatbot tóm tắt rồi nhờ thêm "cho tôi ba bài liên quan kèm trích dẫn". Chatbot trả lời rất trôi chảy. Sáng hôm sau, khi tìm từng bài trong thư viện, cô phát hiện hai trong ba bài không hề tồn tại.
@@ -45,7 +46,7 @@ Mục tiêu của lớp này là có một bản đồ trong đầu, chưa phả
 - "Những hạn chế mà chính tác giả thừa nhận là gì?"
 - "Có điều kiện nào khiến kết quả có thể không áp dụng được ngoài bối cảnh này?"
 
-Nếu AI không tìm thấy câu trả lời trong văn bản, hãy yêu cầu nó nói "không có trong bài" thay vì đoán. Tài liệu hướng dẫn prompt của Anthropic cũng khuyến khích đưa tài liệu vào ngữ cảnh và cho phép mô hình nói rằng nó không biết. Bạn có thể đọc thêm cách đặt câu hỏi trong bài [viết prompt tốt hơn](@guide:prompts).
+Nếu AI không tìm thấy câu trả lời trong văn bản, hãy yêu cầu nó nói "không có trong bài" thay vì đoán. [Tài liệu của Anthropic về giảm ảo giác](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) cũng khuyên cho phép mô hình nói rằng nó không biết. Bạn có thể đọc thêm cách đặt câu hỏi trong bài [viết prompt tốt hơn](@guide:prompts).
 
 ## Lớp 3: Kết quả, con số và hình
 
@@ -76,6 +77,45 @@ Hãy tải thêm [danh sách kiểm tra thông tin AI](@res:hallucination) để
 Có hai nhóm công cụ. Nhóm thứ nhất là chatbot tổng quát cho phép tải tệp PDF hoặc dán văn bản. Nhóm thứ hai là công cụ đặt câu trả lời trên tài liệu bạn tải lên và dẫn lại đoạn nguồn, như các sản phẩm theo kiểu NotebookLM. Cách hoạt động dựa trên tài liệu của bạn gần với kỹ thuật RAG, nơi hệ thống tìm đoạn liên quan rồi đưa vào ngữ cảnh. [Tài liệu của OpenAI về embeddings](https://developers.openai.com/api/docs/guides/embeddings) mô tả ý tưởng này: biến văn bản thành vector, tìm đoạn gần nhất với câu hỏi và đưa vào prompt. Bạn có thể xem thêm [RAG cho người mới](@guide:rag) và [hướng dẫn NotebookLM](@guide:notebooklm-guide).
 
 Tính năng, giới hạn dung lượng tệp và chính sách dữ liệu của từng công cụ thay đổi theo thời gian, vì vậy hãy xem trang chính thức. Nếu bạn là sinh viên, bài [công cụ AI cho sinh viên](@guide:ai-tools-for-students) liệt kê những lựa chọn đáng thử. Đừng quên kiểm tra xem bài báo chưa công bố hay dữ liệu nhạy cảm có được phép tải lên không.
+
+## Đi sâu hơn: kiểm chứng bằng máy thay vì bằng cảm giác
+
+**Prompt trích dẫn nguyên văn (dán được ngay):**
+
+```text
+Dưới đây là toàn văn một bài báo. Chỉ dùng nội dung trong đó.
+Nhiệm vụ: [điền câu hỏi, ví dụ "cỡ mẫu và cách chọn mẫu"].
+Quy tắc: mỗi ý trả lời phải kèm một câu trích NGUYÊN VĂN đặt trong dấu ngoặc kép.
+Nếu bài không nói, trả lời đúng cụm "không có trong bài". Không suy đoán.
+[DÁN TOÀN VĂN Ở ĐÂY]
+```
+
+Sau đó dùng chức năng tìm (Ctrl+F) trong PDF để kiểm tra từng câu trích có thật sự xuất hiện không. Câu nào không tìm thấy là câu AI diễn đạt lại hoặc bịa.
+
+**Kiểm tra DOI bằng dòng lệnh.** API công khai của Crossref trả về siêu dữ liệu của một DOI (đã chạy thử với một bài thật, 2026-12-02):
+
+```bash
+# Thay [DOI] bằng DOI cần kiểm tra, ví dụ 10.1038/nature14539
+curl -s "https://api.crossref.org/works/[DOI]" | python3 -c "import sys,json; m=json.load(sys.stdin)['message']; print(m['title'], m['issued'])"
+# DOI không tồn tại thì Crossref trả lỗi 404
+# Chỉ có tiêu đề? Tìm gần đúng:
+curl -s "https://api.crossref.org/works?query.bibliographic=[TIÊU+ĐỀ+VÀ+TÁC+GIẢ]&rows=3&select=DOI,title"
+```
+
+Hai điểm cần nhớ: DOI có thật chưa chắc đúng bài (AI hay ghép DOI thật với tiêu đề khác, nên phải so tiêu đề, tác giả, năm), và Crossref không chứa mọi bài; DOI của arXiv thuộc một cơ quan khác nên có thể không tra được ở đây. Khi đó hãy tìm trực tiếp trên arXiv.
+
+**Chọn cách đưa bài vào AI:**
+
+| Tình huống | Cách hợp lý |
+| --- | --- |
+| Bài ngắn, PDF có chữ chọn được | Dán toàn văn vào chatbot |
+| Nhiều bài, cần hỏi chéo | Công cụ dựa trên tài liệu bạn tải lên, có dẫn nguồn |
+| PDF là ảnh quét, nhiều công thức hoặc bảng phức tạp | Tự mở bảng, đừng tin phần AI đọc ra; thử văn bản trích xuất trước |
+| Bài chưa công bố hoặc đang phản biện | Hỏi quy định trước, thường không nên tải lên |
+
+**Lỗi hay gặp:** chỉ đọc bản tóm tắt của AI rồi trích dẫn; bảng bị trích xuất lệch cột nên con số gán sai nhóm; nhầm kết luận của phần giới thiệu (nói về nghiên cứu trước) với kết quả của chính bài; hỏi "bài này đáng tin không" rồi coi câu trả lời là phán quyết.
+
+**Khi lời khuyên này không phù hợp:** với bài rất ngắn hoặc bạn chỉ cần biết bài nói về chủ đề gì, đọc thẳng abstract nhanh hơn. Với đánh giá y khoa hay quyết định lâm sàng, bản tóm tắt AI không thay được việc đọc bài gốc và hướng dẫn chuyên môn.
 
 ## Ghi chú của chính bạn mới là sản phẩm cuối
 

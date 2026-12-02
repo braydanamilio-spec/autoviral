@@ -49,7 +49,7 @@ Les courtes citations accompagnées d'un lien vers la source sont les bienvenues
 Vous vous engagez à utiliser le Site de manière licite et respectueuse. Vous ne devez pas :
 
 1. enfreindre la loi ni porter atteinte aux droits de quiconque, notamment aux droits de propriété intellectuelle et au respect de la vie privée ;
-2. tenter d'obtenir un accès non autorisé au Site, à l'espace d'administration /admin/ (réservé à l'exploitant), à des comptes, serveurs ou réseaux ;
+2. tenter d'obtenir un accès non autorisé au Site, à l'espace d'administration (réservé à l'exploitant), à des comptes, serveurs ou réseaux ;
 3. introduire des logiciels malveillants, ni perturber ou surcharger le Site, par exemple par du scraping automatisé à une échelle nuisible, des attaques par déni de service ou l'exploitation de failles sans autorisation ;
 4. contourner les contrôles de sécurité ou d'accès ;
 5. usurper l'identité d'une personne ou présenter de façon trompeuse votre lien avec nous ;

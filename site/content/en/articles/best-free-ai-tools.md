@@ -14,7 +14,8 @@ anchors: best free AI tools|free AI tools|free tier|free AI assistants|AI tools 
 sources: ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing;;NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;n8n license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq
 related: free-workflow, compare, safety, prompt-engineering-guide
 level: Beginner
-verified: 2026-12-03
+value: A reusable tool-card template and decision table for building a free AI stack that survives plan changes, plus honest limits of free tiers.
+verified: 2026-12-02
 ---
 
 Maya is a freelance writer and part-time designer with no software budget at all. On Monday she has to research a client's industry, on Tuesday she drafts a proposal, on Wednesday she cleans up a pile of meeting notes, on Thursday she prepares a few visuals, and on Friday she sends invoices and follow-ups. She decides to run the whole week on free plans only, and keeps a simple notebook of what worked and what broke.
@@ -49,7 +50,7 @@ Rather than hunting for "the best" assistant, Maya matches a tool type to each j
 
 Maya starts with a general chat assistant to map the industry: key terms, typical problems, questions to ask the client. She treats the answers as a starting point, not as facts. Language models can state wrong things confidently, which is explained in our guide to [AI hallucinations](@guide:hallucination). Anything that ends up in a proposal gets checked against a real source.
 
-For the documents she actually has, such as the client's reports and brochures, she uses a tool that answers from uploaded files. Google's NotebookLM is built around this idea: its [help page](https://support.google.com/notebooklm/answer/16164461) describes adding sources such as PDFs, websites, YouTube videos, audio files, Google Docs and Slides, with answers that include inline citations. Google's help pages may present the product under a newer name, so check the current wording on its site. We cover it step by step in our [NotebookLM guide](@guide:notebooklm-guide).
+For the documents she actually has, such as the client's reports and brochures, she uses a tool that answers from uploaded files. Google's NotebookLM is built around this idea: its [help page](https://support.google.com/notebooklm/answer/16164461) describes adding sources such as PDFs, websites, YouTube videos, audio files, Google Docs and Slides, with answers that include inline citations. Google renamed NotebookLM to Gemini Notebook in July 2026, so help pages may use either name. We cover it step by step in our [NotebookLM guide](@guide:notebooklm-guide).
 
 ### Tuesday: drafting without losing your voice
 
@@ -96,6 +97,44 @@ For a wider view of how big assistants differ, see [ChatGPT vs Claude vs Gemini]
 5. Friday: automate one repetitive task and review what you learned.
 
 Maya's lesson at the end of the week was simple: free tools were enough because she kept each job small, checked the output herself and avoided depending on any single plan.
+
+## Go deeper: a free stack that survives limit changes
+
+The weak point of any zero-budget setup is not quality, it is change. A free plan gets tighter, a feature moves behind a paywall, and your Tuesday routine breaks. As of 2026-12-02, for example, ChatGPT's [pricing page](https://chatgpt.com/pricing) lists unlimited text chats for free users subject to abuse guardrails, but limits on uploads, image creation, voice and deep research, while Claude's [pricing page](https://claude.com/pricing) says free usage is limited and gives no numbers. Treat both as a snapshot.
+
+### Decision framework: how many tools?
+
+| Situation | Choose | Trade-off |
+| --- | --- | --- |
+| One or two jobs a week | One general assistant | Simple, but a cap stops you cold |
+| Daily work with your own documents | Assistant plus a source-grounded notebook | Two logins, much less copy-paste |
+| A chore that repeats on a schedule | Add a self-hosted workflow tool | You maintain it, and the license has limits |
+| A limit costs you paid hours | Pay for one plan, keep the rest free | The only case where paying is clearly rational |
+
+### Template: one tool card per job
+
+Keep this in a notes file and review it monthly. It is what makes switching tools take minutes.
+
+```yaml
+# tool-card.yaml - one per job (replace the <placeholders>)
+job: summarise client reports
+tool: <primary tool>
+plan: free
+limits_seen: "<what you hit, and the date>"
+data_rule: no client names, no NDA material
+prompt_file: prompts/summarise-report.md
+fallback: <second tool>
+last_checked: 2026-12-02
+```
+
+### Failure modes seen in practice
+
+- **Silent downgrade.** A free plan may fall back to a weaker model when you reach a cap. Re-run your 20-minute test when output quality suddenly drops.
+- **Prompt lock-in.** Prompts that lean on one tool's quirks fail elsewhere. Write them in plain, structured language.
+- **Data you cannot get back.** Notes living only inside one free tool vanish if the plan changes. Export your verified results monthly.
+- **License surprises.** Self-hosted does not mean unrestricted; read the terms before client work.
+
+**When this advice does NOT apply.** If your employer or school already provides a licensed tool, use that: its data terms are usually stronger than any free tier. And if you handle regulated or confidential data, free consumer plans are the wrong place for it, however good the output looks.
 
 Ready to build your own version? Grab the [free AI workflow checklist](@res:free-workflow) and use it to plan your first week step by step.
 

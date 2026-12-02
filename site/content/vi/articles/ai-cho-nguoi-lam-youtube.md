@@ -14,7 +14,8 @@ anchors: AI cho người làm YouTube|AI cho YouTuber|dùng AI làm video YouTub
 sources: YouTube Help - Tiết lộ nội dung AI|https://support.google.com/youtube/answer/14328491;;YouTube Help - Mô tả video|https://support.google.com/youtube/answer/12948449;;n8n Docs|https://docs.n8n.io/;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
 related: prompts, safety, free-workflow, prompt-engineering-guide
 level: Người mới bắt đầu
-verified: 2026-12-21
+verified: 2026-12-02
+value: A voice-matching script prompt with a built-in 'my own story goes here' slot, a pre-publish checklist covering facts, AI disclosure and licensing, and a decision table for which AI uses need YouTube disclosure.
 ---
 
 Bạn Quang làm kênh YouTube về nấu ăn cho sinh viên ở trọ. Mỗi video mất một buổi quay, một buổi dựng, và hai buổi tối ngồi nghĩ "nên mở đầu thế nào", "đặt tiêu đề gì", "mô tả viết sao cho đủ". Phần quay dựng Quang thích, còn phần chữ thì kéo dài vô tận. Một hôm Quang thử ném ý tưởng thô vào một trợ lý AI và nhận về ba bản mở đầu. Cả ba đều nghe giống hệt quảng cáo của ai đó, chẳng giống Quang chút nào.
@@ -95,6 +96,46 @@ Bài [dùng AI an toàn](@guide:safety) có thêm các nguyên tắc về dữ l
 ## Tự động hóa phần lặp lại một cách vừa phải
 
 Khi quy trình đã ổn, bạn có thể tự động hóa phần lặp lại, ví dụ mỗi khi bạn thả một ghi chú vào bảng, hệ thống sinh dàn ý nháp để bạn xem sau. Các công cụ như n8n làm được việc này (xem [tài liệu n8n](https://docs.n8n.io/)), và bài [n8n cho người mới](@guide:n8n-tutorial-beginners) hướng dẫn các khối cơ bản. Tuy nhiên đừng tự động đăng video hay bình luận: Anthropic, trong [bài viết về xây dựng agent](https://www.anthropic.com/engineering/building-effective-agents), nhấn mạnh việc bắt đầu đơn giản và chỉ thêm độ phức tạp khi nó thật sự cải thiện kết quả. Với kênh cá nhân, bước duyệt của bạn là phần giữ chất lượng.
+
+## Đi sâu: prompt giữ giọng và checklist trước khi bấm đăng
+
+**Prompt kịch bản có "chỗ trống cho câu chuyện của bạn".** Thay phần trong ngoặc vuông:
+
+```
+Kênh: [MÔ TẢ 2 CÂU: khán giả, giọng kênh]
+MẪU GIỌNG (lời tôi nói thật, phiên âm từ video cũ):
+[DÁN 150-300 CHỮ]
+DÀN Ý ĐÃ CHỐT: [DÁN]
+Viết kịch bản nháp cho từng phần:
+- Câu ngắn, dễ nói thành tiếng, bắt chước cách ngắt câu ở mẫu giọng.
+- 15 giây đầu nêu rõ người xem nhận được gì.
+- Ở mỗi phần, chừa một dòng [CÂU CHUYỆN CỦA TÔI] để tôi tự viết.
+- Mọi số liệu hoặc công thức: đánh dấu [CẦN KIỂM CHỨNG].
+```
+
+Hai dấu hiệu `[CÂU CHUYỆN CỦA TÔI]` và `[CẦN KIỂM CHỨNG]` giúp bạn nhìn thấy ngay phần nào chưa phải của bạn và phần nào chưa đáng tin.
+
+**Có cần khai báo nội dung AI không?** Theo [trang trợ giúp của YouTube](https://support.google.com/youtube/answer/14328491) (kiểm tra ngày 2026-12-02), hỗ trợ sản xuất như tạo hoặc cải thiện dàn ý, kịch bản, tiêu đề, thumbnail và ý tưởng không thuộc diện bắt buộc khai báo; còn nội dung thực tế bị tạo hoặc chỉnh sửa đáng kể thì cần. Khai báo ở mục "Attributes" khi tải lên trong YouTube Studio. Người bỏ qua nhiều lần có thể bị gắn nhãn hoặc chịu hình phạt như gỡ nội dung hay bị đình chỉ khỏi Chương trình Đối tác YouTube.
+
+| Bạn dùng AI để | Khai báo? |
+| --- | --- |
+| Nghĩ ý tưởng, dàn ý, kịch bản, tiêu đề | Không bắt buộc theo trang trợ giúp |
+| Làm giọng hoặc gương mặt giống người thật nói điều họ chưa nói | Có |
+| Tạo cảnh trông thật nhưng chưa từng xảy ra | Có |
+| Phần còn lại, không chắc | Đọc trang chính sách, nghiêng về khai báo |
+
+**Checklist trước khi đăng:**
+
+1. Mọi số liệu, công thức, thông số đã kiểm chứng ở nguồn đáng tin.
+2. Đã đọc to kịch bản, mọi chỗ nghe giả đã viết lại.
+3. Tiêu đề đúng với nội dung; 1-2 từ khóa chính có trong tiêu đề và mô tả.
+4. Mô tả riêng cho video, mấy dòng đầu nói rõ video nói gì, có chương.
+5. Nhạc, ảnh, cảnh quay có giấy phép; đã chọn "AI use" đúng.
+6. Đã ghi lại ngày, nguồn và bản nháp.
+
+**Lỗi hay gặp:** để AI viết hết rồi bạn chỉ đọc lại (mất giọng); dán tiêu đề "câu view" không khớp video; tin công thức hoặc thông số AI đưa ra; và tự động hóa việc đăng.
+
+**Khi lời khuyên này không áp dụng:** nếu giọng nói ngẫu hứng chính là thương hiệu của bạn (kênh vlog, livestream), kịch bản viết sẵn có thể làm mất sự tự nhiên; khi đó chỉ nên dùng AI cho tiêu đề, mô tả và checklist.
 
 Muốn biến những gì vừa đọc thành thói quen, hãy tải [quy trình AI miễn phí](@res:free-workflow) và điều chỉnh thành quy trình sản xuất video của riêng bạn.
 

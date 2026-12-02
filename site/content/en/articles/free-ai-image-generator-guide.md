@@ -14,7 +14,8 @@ anchors: free AI image generator|free AI image generators|AI image generator for
 sources: U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/;;YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 related: prompts, safety, free-workflow, hallucination
 level: Beginner
-verified: 2026-12-30
+verified: 2026-12-02
+value: A copy-paste provenance log for AI images and a decision table for when to generate, use stock or make an original instead, with licence checks tied to the plan you used.
 ---
 
 Priya needs a header picture for a newsletter about urban gardening. Her budget is zero. She types "a garden" into a free image generator and gets a glossy, strangely generic scene with a watermark in the corner and a gardener with six fingers. Twenty minutes and a dozen tries later she has something decent, and then a question stops her: am I even allowed to use this on my newsletter?
@@ -112,6 +113,49 @@ None of this is legal advice. If the image is central to a product, an ad or som
 - Google's guidance says AI-generated content is assessed on usefulness, and that scaled low-value content can breach spam rules, so images should serve the page, not just fill it. See [Google's guidance](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content).
 
 If your images are part of a video or a content series, our free [video tools article](@guide:free-ai-video-tools) and [AI writing workflow](@guide:ai-content-writing-workflow) show how the pieces fit together.
+
+## Go deeper: when to generate, and how to keep proof
+
+### Should this image be generated at all?
+
+| Need | Better choice | Reason |
+| --- | --- | --- |
+| Abstract header, mood or texture | Generate | Small flaws do not matter |
+| Chart, diagram or screenshot | Make it with a charting or design tool | Accuracy matters, and generators garble detail |
+| Photo of a real product, place or person | Real photography | An invented image can mislead readers |
+| Logo or brand mark | Design it deliberately | Generated logos are hard to protect or reuse |
+| Image central to a paid product or ad | Commission or license a named asset | Clear chain of rights |
+
+### A provenance log you can copy
+
+Keep one small file per image, or one table for the whole project:
+
+```yaml
+file: header-garden-v3.png
+tool: [TOOL NAME AND MODEL/VERSION IF SHOWN]
+plan: [free / paid]        # the licence depends on the plan
+date: [YYYY-MM-DD]
+prompt: "[EXACT PROMPT]"
+terms_url: [URL OF TERMS YOU READ]
+terms_saved: [FILE OR SCREENSHOT OF THE TERMS ON THAT DATE]
+human_edits: [crop, text added in editor, background redrawn]
+disclosed: [yes/no, where]
+```
+
+Terms change, and "the terms said so when I made it" is only provable if you saved them.
+
+### Pitfalls from practice
+
+- **Wrong plan:** you generate on a free tier, then upgrade or downgrade, and forget which terms applied to which image.
+- **Visible watermarks:** do not crop or remove them unless the terms say you may.
+- **Style-of-artist prompts:** they can create reputational and legal trouble for commercial use, even where the law is unsettled.
+- **Lost metadata:** content credentials can disappear when images are re-saved or uploaded to some platforms, so do not rely on them as your only record.
+- **Accessibility:** add alt text that describes what the image shows, not the prompt.
+- **Upscaling surprises:** a low-resolution export blown up for print looks soft. Decide the output size in Step 1.
+
+### When this advice does not apply
+
+The copyright points above describe the U.S. Copyright Office's published position and do not cover every country. If the image sits at the centre of a product, advertising or a contract, get qualified legal advice rather than relying on a blog post or on the tool's marketing page.
 
 ## Put it into practice
 

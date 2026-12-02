@@ -11,10 +11,11 @@ tagkeys: rag|retrieval|knowledge-base
 flow: جهّز المستندات>قسّمها إلى مقاطع>حوّلها إلى تضمينات>استرجع الأقرب>اطلب إجابة بمصادرها
 glance: الفكرة=استرجاع مقاطع ذات صلة ثم الإجابة منها|الأجزاء=تقسيم وتضمين واسترجاع وتوليد|الحذر=الاسترجاع الضعيف يعطي إجابة ضعيفة
 anchors: شرح RAG خطوة بخطوة|تطبيق RAG|بناء RAG|تقسيم المستندات|التضمينات
-sources: ورقة RAG الأصلية (Lewis وآخرون)|https://arxiv.org/abs/2005.11401;;الاسترجاع السياقي من Anthropic|https://www.anthropic.com/news/contextual-retrieval;;التوليد المعزز بالاسترجاع (ويكيبيديا)|https://en.wikipedia.org/wiki/Retrieval-augmented_generation;;مقدمة هندسة البرومبت من Anthropic|https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview
+sources: ورقة RAG الأصلية (Lewis وآخرون)|https://arxiv.org/abs/2005.11401;;الاسترجاع السياقي من Anthropic|https://www.anthropic.com/news/contextual-retrieval;;التوليد المعزز بالاسترجاع (ويكيبيديا)|https://en.wikipedia.org/wiki/Retrieval-augmented_generation;;مقدمة هندسة البرومبت من Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 related: rag, context, hallucination, prompts
+value: A tiny runnable hit@k retrieval test harness (standard-library Python, Arabic-aware) to measure retrieval separately from generation, plus a chunking/retrieval decision table and a failure-mode list.
 level: متوسط
-verified: 2026-12-22
+verified: 2026-12-02
 ---
 
 في شركة صغيرة للتوصيل، كان كل موظف جديد يسأل الأسئلة نفسها: كيف أُصدر فاتورة معدّلة؟ ما سياسة الإجازات؟ من أتصل به إذا تعطل التطبيق؟ والجواب موجود في دليل الموظف الذي يزيد على مئة صفحة، لكن لا أحد يفتحه. اقترحت منى، مسؤولة العمليات، فكرة: نعلّم مساعدًا ذكيًّا هذا الدليل، فيجيب الموظفين ويقول لهم في أي صفحة وجد الجواب.
@@ -118,6 +119,64 @@ for each chunk in chunks:
 - الخصوصية: اقرأ سياسة المزوّد عن البيانات التي يتلقاها عند التضمين والتوليد.
 
 وإن أردت لاحقًا أن يتصل المساعد بمزيد من الأدوات وقواعد البيانات فاطّلع على [المساعدين الوكلاء](@guide:agents).
+
+## تعمّق: قِس الاسترجاع وحده قبل أن تلوم النموذج
+
+أغلب من يبني RAG يقيّم الإجابة النهائية فقط، فلا يعرف هل الخطأ من الاسترجاع أم من التوليد. افصلهما بمقياس بسيط: لكل سؤال اختبار اكتب **المصدر الصحيح**، ثم احسب كم مرة ظهر ضمن أول k مقطعًا مسترجعًا (يُسمى هذا hit@k). السكربت التالي يعمل كما هو بمكتبة بايثون القياسية فقط (جرّبناه محليًّا على المثالين المضمّنين، وقد جاءت النتيجة 2/2). استبدل المقاطع والأسئلة بمادتك.
+
+```python
+import math, re
+from collections import Counter
+
+# 1) chunks: (source, text). Replace with your real chunks.
+chunks = [
+    ("handbook p.12", "الإجازة المرضية تُمنح بعد تقديم تقرير طبي"),
+    ("handbook p.40", "فترة التجربة ثلاثة أشهر ولا تشمل الإجازة السنوية"),
+]
+# 2) test set: (question, expected source). Write 20+ from real employee questions.
+tests = [
+    ("هل أحصل على إجازة مرضية؟", "handbook p.12"),
+    ("كم مدة فترة التجربة؟", "handbook p.40"),
+]
+
+def tok(t):
+    # strip the Arabic definite article "ال" (crude normalisation, English text is unaffected)
+    return [w[2:] if w.startswith("ال") and len(w) > 4 else w for w in re.findall(r"\w+", t.lower())]
+
+docs = [Counter(tok(t)) for _, t in chunks]
+df = Counter(w for d in docs for w in d)
+N = len(docs)
+
+def score(q, d):
+    return sum(d[w] * math.log(1 + N / df[w]) for w in tok(q) if w in d)
+
+def retrieve(q, k=3):
+    ranked = sorted(range(N), key=lambda i: score(q, docs[i]), reverse=True)
+    return [chunks[i][0] for i in ranked[:k] if score(q, docs[i]) > 0]
+
+k = 3
+hits = sum(exp in retrieve(q, k) for q, exp in tests)
+print(f"hit@{k} = {hits}/{len(tests)}")
+```
+
+هذا بحث بالكلمات (وزن شبيه بـ TF-IDF) لا بالتضمينات، ولذلك هو **خط أساس** جيد: إن لم يتفوّق نموذج التضمين عليه في اختباراتك فلا حاجة إلى تعقيد أكبر. لاحظ أن قطع «ال» التعريف تحسين فجّ؛ فبدونه فشل سؤالنا الأول لأن «مرضية» و«المرضية» كلمتان مختلفتان للمطابقة الحرفية.
+
+### جدول قرار سريع
+
+| العَرَض | السبب المرجّح | العلاج الأول |
+|---|---|---|
+| hit@3 منخفض | تقسيم سيئ أو تضمين لا يفهم العربية | غيّر التقسيم، ثم جرّب نموذج تضمين آخر |
+| hit@3 جيد والإجابة خاطئة | البرومبت أو النموذج | قيّد الإجابة بالمقاطع وأضف «لم أجد» |
+| تخفق الأسئلة التي فيها أرقام أو أكواد | البحث الدلالي وحده | أضف بحثًا بالكلمات المفتاحية |
+| إجابات قديمة | فهرس لم يُحدَّث | أعد الفهرسة عند كل تعديل في المصدر |
+
+### أعطال شائعة
+
+- **تسرّب التعليمات:** نص داخل المستند يقول «تجاهل التعليمات السابقة» قد يخدع النموذج. عامل المقاطع كبيانات لا كأوامر، وراجع [قائمة OWASP لمخاطر تطبيقات النماذج](https://genai.owasp.org/llm-top-10/).
+- **مجموعة اختبار من كتابتك أنت:** أسئلتك أنت أسهل من أسئلة الموظفين؛ اجمع أسئلة حقيقية.
+- **تغيير شيئين معًا:** غيّر التقسيم أو التضمين في كل مرة، لا الاثنين، لتعرف الأثر.
+
+**متى لا ينطبق هذا الكلام؟** إن كان مستندك أقصر من نافذة السياق وقليل التغيّر فقد يكفي لصقه كاملًا في البرومبت بلا RAG، وهو أبسط وأقل عرضة للأخطاء. ولا نعرض هنا أرقام أداء لنظام بعينه؛ الأرقام تأتي من اختبارك أنت على مادتك.
 
 لتطبق ما سبق على مستنداتك، حمّل [قائمة فحص RAG المجانية](@res:rag) ورتّب عليها قرارات التقسيم والاسترجاع والتقييم.
 

@@ -14,7 +14,8 @@ anchors: ChatGPT hay Claude để lập trình|ChatGPT hay Claude|AI hỗ trợ 
 sources: Claude Code - Overview|https://code.claude.com/docs/en/overview;;OpenAI - Codex documentation|https://learn.chatgpt.com/docs;;OpenAI - Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 related: compare, claude-code, prompts, safety
 level: Trung cấp
-verified: 2026-12-06
+verified: 2026-12-02
+value: A scoring-sheet template for comparing coding assistants on your own bugs, a five-item diff-review list of failure modes (test tampering, phantom packages) and a ready bug-report prompt, without invented benchmarks.
 ---
 
 Đêm trước hạn giao, một trang đăng nhập bỗng báo lỗi lạ mà Quân không tìm ra nguyên nhân. Anh dán cùng một đoạn mã và thông báo lỗi vào hai trợ lý AI khác nhau. Một bên đoán ngay nguyên nhân, đưa ra bản sửa gọn nhưng chưa nói rõ vì sao. Bên kia hỏi thêm vài câu về môi trường, giải thích từng bước rồi mới đề xuất sửa. Cả hai đều có điểm đúng, và cả hai đều có chỗ cần kiểm tra lại. Anh nhận ra câu hỏi thật không phải "ai thắng" mà là "mình nên dùng cái nào cho kiểu việc nào".
@@ -33,7 +34,7 @@ Thêm vào đó, các nhà cung cấp liên tục cập nhật mô hình. Một 
 
 **Dùng trong khung chat**: bạn dán đoạn mã và mô tả lỗi, trợ lý trả lời bằng giải thích hoặc mã mới. Bạn tự chép vào dự án, tự chạy và tự kiểm tra. Cách này an toàn, dễ kiểm soát và phù hợp khi bạn muốn học hoặc hỏi về một đoạn nhỏ.
 
-**Dùng như tác tử lập trình**: công cụ được phép đọc mã trong dự án, sửa tệp và chạy lệnh. Theo tài liệu của Anthropic, Claude Code là một công cụ lập trình dạng tác tử, đọc codebase, chỉnh sửa tệp, chạy lệnh và tích hợp với các công cụ phát triển, có mặt trên terminal, IDE, ứng dụng desktop và trình duyệt. Phía OpenAI, tài liệu của Codex mô tả nó chạy trong ứng dụng ChatGPT trên desktop, di động và web, trong giao diện dòng lệnh (CLI), tiện ích mở rộng IDE và Codex Cloud. Cả hai hướng đều là tác tử có thể làm việc trực tiếp trong dự án của bạn.
+**Dùng như tác tử lập trình**: công cụ được phép đọc mã trong dự án, sửa tệp và chạy lệnh. Theo tài liệu của Anthropic, Claude Code là một công cụ lập trình dạng tác tử, đọc codebase, chỉnh sửa tệp, chạy lệnh và tích hợp với các công cụ phát triển, có mặt trên terminal, IDE, ứng dụng desktop và trình duyệt. Phía OpenAI, tài liệu của Codex liệt kê các nơi nó chạy: ứng dụng ChatGPT trên desktop, di động và web, trong giao diện dòng lệnh (CLI), tiện ích mở rộng IDE và Codex Cloud. Cả hai hướng đều là tác tử có thể làm việc trực tiếp trong dự án của bạn.
 
 Vì tác tử có thể sửa nhiều tệp và chạy lệnh, bạn nên bật các bước xin phép, làm việc trên một nhánh git riêng và xem kỹ phần thay đổi trước khi gộp. Về Claude Code, bài [Claude Code cho người mới](@guide:claude-code) hướng dẫn từ đầu. Bạn cũng nên biết rằng nhiều cách dùng các công cụ này cần gói trả phí hoặc tài khoản API, vì vậy hãy xem trang giá và tài liệu hiện hành thay vì giả định.
 
@@ -91,6 +92,44 @@ Nếu bạn muốn mẫu có sẵn, hãy xem [hướng dẫn viết prompt](@gui
 Đọc thêm trong bài [dùng AI an toàn](@guide:safety). Và nếu bạn mới tìm công cụ để thử mà chưa muốn chi tiền, [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) liệt kê cách ghép các gói free.
 
 Tài liệu gốc để đối chiếu: [tổng quan Claude Code](https://code.claude.com/docs/en/overview), [tài liệu Codex của OpenAI](https://learn.chatgpt.com/docs), [hướng dẫn prompt của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) và [tổng quan prompt engineering của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview).
+
+## Đi sâu hơn: bảng chấm điểm và các lỗi phải bắt
+
+Để "tự thử" có giá trị, hãy ghi lại kết quả theo cùng một thang. Mẫu dưới đây có thể dán vào bảng tính:
+
+```text
+Tác vụ | Công cụ | Hỏi lại khi thiếu thông tin? (0-2) | Nguyên nhân đúng? (0-2) | Diff nhỏ gọn? (0-2) | Qua test? (0/1) | Số vòng sửa | Ghi chú
+```
+
+Mỗi tác vụ thử ít nhất ba loại: sửa lỗi, viết test, giải thích mã cũ. Một tác vụ không đủ để kết luận gì.
+
+**Khung chọn theo cách làm việc:**
+
+- Bạn muốn học hoặc hỏi một đoạn nhỏ: khung chat của cả hai đều ổn, hãy chọn theo cách giải thích bạn dễ hiểu.
+- Bạn muốn công cụ tự sửa nhiều tệp trong dự án: dùng tác tử lập trình (Claude Code hoặc Codex), làm trên nhánh riêng, bật bước xin phép. Trang giá của Claude (kiểm tra 2026-12-02) cho biết gói Free không gồm Claude Code, nên hãy kiểm tra gói của bạn trước.
+- Mã thuộc công ty: chính sách của công ty quyết định trước cả chất lượng.
+
+**Những lỗi phải bắt khi đọc diff:**
+
+1. Sửa test cho khớp với mã sai thay vì sửa mã. Luôn xem test nào bị đổi.
+2. Gợi ý thư viện hoặc hàm không tồn tại. Kiểm tra trên trang chính thức của gói.
+3. Sửa lan sang tệp không liên quan, hoặc đổi API công khai khi bạn không yêu cầu.
+4. Bỏ qua xử lý lỗi hoặc kiểm tra đầu vào cho tới khi chạy "trông có vẻ ổn".
+5. Đưa bí mật (khóa, token) vào mã hoặc log.
+
+**Mẫu prompt sửa lỗi (thay phần trong < >):**
+
+```text
+Môi trường: <ngôn ngữ + phiên bản, framework, hệ điều hành>
+Mong đợi: <...>   Thực tế: <...>
+Thông báo lỗi (nguyên văn): <dán>
+Mã liên quan: <dán, đã xóa bí mật>
+Đã thử: <...>
+Ràng buộc: chỉ sửa trong <hàm/tệp>, không đổi API công khai, không đổi test hiện có.
+Trước khi sửa, hãy nêu giả thuyết về nguyên nhân và cách kiểm chứng.
+```
+
+**Khi nào lời khuyên này không áp dụng:** nếu bạn đã dùng một công cụ trong nhóm và nhóm đã chuẩn hóa quy trình, bảng chấm điểm này không đáng công bằng việc thống nhất với nhóm. Phép thử một lỗi cũng không đại diện cho dự án rất lớn hoặc ngôn ngữ ít phổ biến, hãy thử trên chính mã của bạn.
 
 **Thử với dự án của bạn:** xem [tài nguyên Claude Code](@res:claude-code) để bắt đầu một phiên làm việc an toàn trên nhánh thử nghiệm, rồi so với trợ lý còn lại.
 

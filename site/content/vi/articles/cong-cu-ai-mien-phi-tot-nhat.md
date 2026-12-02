@@ -11,10 +11,11 @@ tagkeys: free-tools|freelancer|productivity
 flow: Liệt kê việc>Chọn nhóm công cụ>Thử gói free>Kiểm tra giới hạn>Ghép quy trình
 glance: Chi phí=Có thể bắt đầu với 0 đồng|Nguyên tắc=Chọn theo việc, không theo tên|Rủi ro=Hạn mức và dữ liệu riêng tư
 anchors: công cụ AI miễn phí|công cụ AI miễn phí tốt nhất|AI miễn phí|gói miễn phí của công cụ AI
-sources: ChatGPT - Plans and pricing|https://chatgpt.com/pricing/;;Claude - Pricing|https://claude.com/pricing;;Google AI plans (Gemini API)|https://aistudio.google.com/docs/google-ai-plans;;n8n - Sustainable Use License|https://docs.n8n.io/privacy-and-security/sustainable-use-license;;Google - NotebookLM is now Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/
+sources: ChatGPT - Plans and pricing|https://chatgpt.com/pricing/;;Claude - Pricing|https://claude.com/pricing;;Google AI plans (Gemini API)|https://aistudio.google.com/docs/google-ai-plans;;n8n - Sustainable Use License|https://github.com/n8n-io/n8n/blob/master/LICENSE.md;;Google - NotebookLM is now Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/
 related: compare, safety, prompt-engineering-guide, n8n-tutorial-beginners
 level: Người mới
-verified: 2026-12-03
+verified: 2026-12-02
+value: A copy-paste fallback-ladder template for free AI tiers plus decision rules for when free stops being worth it, with every pricing claim checked against the official pages.
 ---
 
 Linh là freelancer viết nội dung và làm báo cáo cho vài khách nhỏ. Đầu tháng, cô quyết định cắt mọi khoản đăng ký phần mềm không thật sự cần, và ngân sách cho công cụ AI về đúng bằng không. Thứ Hai, cô dùng một trợ lý chat để lên dàn ý. Thứ Ba, cô ném một chồng PDF của khách vào một công cụ đọc tài liệu. Thứ Tư, cô nhờ AI dọn lại biên bản cuộc họp. Đến thứ Sáu, cô nhận ra mình chưa trả một đồng nào mà vẫn giao đủ việc.
@@ -27,7 +28,7 @@ Các nhà cung cấp lớn đều có gói miễn phí vì họ muốn bạn th�
 
 Gói free thường khác gói trả phí ở ba điểm:
 
-- **Hạn mức sử dụng**: số tin nhắn, lượt tải tệp hoặc lượt tạo ảnh bị giới hạn và có thể tạm dừng khi bạn dùng nhiều. Ví dụ, trang trợ giúp của OpenAI nói rõ các cuộc chat văn bản thường ngày trên gói Free không bị giới hạn kiểu cứng nhưng vẫn có giới hạn riêng cho tải tệp, tạo ảnh, giọng nói và phân tích dữ liệu.
+- **Hạn mức sử dụng**: số tin nhắn, lượt tải tệp hoặc lượt tạo ảnh bị giới hạn và có thể tạm dừng khi bạn dùng nhiều. Ví dụ, trang giá của Claude mô tả gói Free có giới hạn sử dụng theo chu kỳ và theo tuần, đồng thời không gồm Claude Code (kiểm tra ngày 2026-12-02).
 - **Mô hình và tính năng**: bạn có thể dùng mô hình nhẹ hơn hoặc thiếu một số tính năng nâng cao.
 - **Ưu tiên**: khi hệ thống đông, người dùng free thường bị xếp sau.
 
@@ -53,7 +54,7 @@ Dưới đây là cách Linh sắp xếp tuần của mình. Bạn có thể tha
 - **Thứ Hai, lên kế hoạch**: dán danh sách việc vào trợ lý chat, nhờ nó nhóm theo mức ưu tiên và ước lượng thứ tự làm. Cô vẫn là người quyết định, AI chỉ gợi ý.
 - **Thứ Ba, nghiên cứu**: tải các tài liệu của khách vào công cụ đọc tài liệu rồi hỏi những câu cụ thể. Công cụ này cho bạn hỏi đáp có trích dẫn trên chính tài liệu của mình.
 - **Thứ Tư, viết nháp**: nhờ trợ lý chat viết bản nháp đầu, sau đó cô tự sửa giọng văn. Cô dùng các mẹo trong hướng dẫn [cách viết prompt](@guide:prompt-engineering-guide) để có bản nháp bớt chung chung.
-- **Thứ Năm, họp và ghi chép**: dùng tính năng ghi chú có sẵn của ứng dụng họp hoặc dán bản ghi vào trợ lý chat để rút ra quyết định và người phụ trách. Hãy nhớ xin phép mọi người trước khi ghi.
+- **Thứ Năm, họp và ghi chép**: dùng tính năng ghi chú có sẵn của ứng dụng họp hoặc dán bản ghi vào trợ lý chat để rút ra quyết định và người phụ trách. Hãy nhớ xin phép mọi người trước khi ghi âm.
 - **Thứ Sáu, tự động hóa**: cô dựng một quy trình nhỏ để việc lặp lại không cần làm tay nữa. Bài [n8n là gì](@guide:n8n-tutorial-beginners) hướng dẫn từ đầu.
 
 Điểm đáng chú ý: không bước nào ở trên cần gói trả phí, nhưng bước nào cũng có một khâu con người kiểm tra cuối cùng.
@@ -74,7 +75,7 @@ Công cụ free đôi khi hết hạn mức đúng lúc bạn cần gấp. Hãy 
 
 Mô hình ngôn ngữ có thể trả lời tự tin nhưng sai. Hiện tượng này được giải thích trong bài [AI bịa thông tin](@guide:hallucination). Số liệu, trích dẫn, tên người và điều khoản pháp lý luôn cần đối chiếu với nguồn gốc.
 
-Riêng với n8n, bản tự lưu trữ (self-host) được cấp phép theo Sustainable Use License, nghĩa là miễn phí cho mục đích nội bộ kinh doanh nhưng có những giới hạn. Tài liệu của n8n nói rõ trường hợp nào cần giấy phép thương mại, nên bạn hãy đọc kỹ nếu định dùng cho khách hàng.
+Riêng với n8n, bản tự lưu trữ (self-host) được cấp phép theo Sustainable Use License, nghĩa là miễn phí cho mục đích nội bộ kinh doanh nhưng có những giới hạn. Giấy phép chỉ cho dùng cho công việc nội bộ hoặc mục đích cá nhân phi thương mại, nên hãy đọc kỹ nếu định dùng cho khách hàng.
 
 ## Cách tự kiểm tra một công cụ free trước khi gắn bó
 
@@ -94,7 +95,40 @@ Sau vài tuần, bạn sẽ thấy mình dùng đi dùng lại một chuỗi nh�
 
 Nếu bạn là sinh viên, hãy nhớ rằng có những việc AI tuyệt đối không nên làm thay bạn. Nếu bạn muốn một bản mẫu sẵn để bắt đầu, hãy tải thứ bên dưới.
 
-Trước khi đăng ký bất kỳ gói nào, hãy đọc trực tiếp trang giá chính thức: [ChatGPT](https://chatgpt.com/pricing/), [Claude](https://claude.com/pricing) và [các gói Google AI](https://aistudio.google.com/docs/google-ai-plans). Với n8n, hãy đọc [trang giấy phép Sustainable Use License](https://docs.n8n.io/privacy-and-security/sustainable-use-license). Thông tin trên các trang này luôn mới hơn bất kỳ bài tổng hợp nào, kể cả bài này.
+Trước khi đăng ký bất kỳ gói nào, hãy đọc trực tiếp trang giá chính thức: [ChatGPT](https://chatgpt.com/pricing/), [Claude](https://claude.com/pricing) và [các gói Google AI](https://aistudio.google.com/docs/google-ai-plans). Với n8n, hãy đọc [tệp giấy phép Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md). Thông tin trên các trang này luôn mới hơn bất kỳ bài tổng hợp nào, kể cả bài này.
+
+## Đi sâu hơn: bậc thang dự phòng cho gói miễn phí
+
+Gói free là hạn mức, không phải cam kết. Trang giá của Claude (kiểm tra ngày 2026-12-02) ghi gói Free có giới hạn sử dụng theo chu kỳ vài giờ và theo tuần, và không bao gồm Claude Code. Trang giá của ChatGPT cũng có gói Free nhưng các giới hạn được nhà cung cấp tự điều chỉnh. Vì vậy, thay vì chọn một công cụ rồi hy vọng, hãy thiết kế quy trình chịu được việc một công cụ dừng giữa chừng.
+
+**Khung quyết định theo từng việc:**
+
+- Việc có hạn chót cứng: luôn có công cụ dự phòng thứ hai đã thử sẵn, vì hết hạn mức thường xảy ra lúc bạn dùng nhiều nhất.
+- Việc chứa dữ liệu khách hàng hoặc nội bộ: nếu chưa đọc điều khoản dữ liệu, hãy ẩn danh hoặc làm tay.
+- Việc lặp lại mỗi tuần: đáng tự động hóa. Việc chỉ làm một lần thì làm tay cho nhanh.
+
+**Mẫu ghi chép (sao chép, thay phần trong dấu < >):**
+
+```text
+Việc: <tên việc>
+Mức nhạy cảm: thấp | trung bình | cao   (cao = không dán vào dịch vụ bên ngoài)
+Công cụ chính: <A>
+Dự phòng 1: <B>      Dự phòng 2: làm tay / chờ hạn mức làm mới
+Người kiểm tra cuối: <ai, kiểm tra gì>
+Cách xuất dữ liệu: <định dạng, nơi lưu>
+Ngày xem lại giá và hạn mức: <YYYY-MM-DD>
+```
+
+**Cạm bẫy thường gặp trong thực tế:**
+
+- Mất lịch sử làm việc khi đổi công cụ vì không xuất ra tệp của riêng mình.
+- Tạo nhiều tài khoản để lách hạn mức: có thể vi phạm điều khoản sử dụng, nên hãy đọc kỹ trước khi làm.
+- Tưởng gói free luôn giữ nguyên tính năng. Tính năng có thể đổi, ví dụ NotebookLM đã được Google đổi tên thành Gemini Notebook, nên hướng dẫn cũ dễ lệch.
+- Dán nội dung khách hàng vào công cụ chưa kiểm tra chính sách dữ liệu.
+
+**Khi nào miễn phí không còn đáng:** nếu mỗi tuần bạn mất thêm nhiều giờ chỉ để xoay vòng giữa các công cụ, hoặc đã nhiều lần trễ việc vì hết hạn mức, hãy so thời gian bị mất với giá một gói trả phí và quyết định bằng con số của riêng bạn.
+
+**Khi nào lời khuyên này không áp dụng:** bài viết dành cho khối lượng công việc nhỏ của cá nhân. Nếu bạn là doanh nghiệp xử lý dữ liệu khách hàng nhạy cảm hằng ngày hoặc cần hạn mức ổn định có cam kết, gói doanh nghiệp với điều khoản dữ liệu rõ ràng là lựa chọn phù hợp hơn.
 
 **Bắt đầu ngay:** tải [mẫu quy trình công cụ AI miễn phí](@res:free-workflow) để điền vào việc của bạn, chọn công cụ và ghi lại điểm kiểm tra.
 

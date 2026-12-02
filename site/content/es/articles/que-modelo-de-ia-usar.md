@@ -14,7 +14,8 @@ anchors: qué modelo de IA usar|elegir un modelo de IA|qué modelo elegir|modelo
 sources: Anthropic: panorama de modelos|https://platform.claude.com/docs/en/about-claude/models/overview;;Anthropic: cómo elegir un modelo|https://platform.claude.com/docs/en/about-claude/models/choosing-a-model;;OpenAI: documentación de modelos|https://developers.openai.com/api/docs/models
 related: compare, tokens, caching, context
 level: Intermedio
-verified: 2026-12-19
+verified: 2026-12-02
+value: A copy-paste blind-evaluation sheet and a stated-assumptions cost formula, plus the effort-versus-model lever and a when-not-to-bother rule.
 ---
 
 Camila lleva un equipo pequeño de atención al cliente y cada semana alguien le pasa un enlace con la misma noticia: «ha salido un modelo nuevo, ¿lo cambiamos?». Hace dos meses cambió de modelo y las respuestas mejoraron un poco, pero la factura subió bastante. El mes pasado volvió al anterior y nadie notó la diferencia. Se pregunta si hay una forma de decidir sin vivir pendiente de cada lanzamiento.
@@ -110,6 +111,31 @@ Así conviertes una decisión emocional («ha salido uno nuevo») en una decisi�
 - No medir el coste real con el volumen de producción.
 
 Para saber más sobre cómo trabajamos y verificamos la información, visita la página [sobre nosotros](@page:about).
+
+## Para ir más a fondo: hoja de evaluación, fórmula de coste y la palanca del esfuerzo
+
+**Hoja de evaluación a ciegas** (una fila por ejemplo; la columna «modelo» la rellena otra persona o un script después de puntuar):
+
+```text
+id | entrada (resumen) | respuesta ideal | respuesta A | respuesta B | puntos A (0-2) | puntos B (0-2) | error grave (s/n) | modelo A/B
+```
+
+Puntuación: 2 = correcta y útil, 1 = utilizable con retoques, 0 = incorrecta. Un solo «error grave» en un caso crítico descarta al modelo aunque la media sea buena.
+
+**Fórmula de coste con supuestos declarados.** Coste mensual = peticiones × (tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000. Los precios por millón de tokens salen de la página oficial del proveedor el día que calculas; no los copies de un artículo. Ejemplo con números inventados solo para ilustrar el cálculo: 10.000 peticiones, 800 tokens de entrada, 200 de salida, 1 € por millón de entrada y 5 € por millón de salida dan 10.000 × (800 × 1 + 200 × 5) / 1.000.000 = 18 € al mes. Con ese mismo volumen, un modelo diez veces más caro costaría diez veces más: por eso importa medir si de verdad lo necesitas.
+
+**La palanca que se olvida: el esfuerzo.** La [guía de Anthropic para elegir modelo](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) señala que algunos modelos tienen un parámetro de esfuerzo que cambia inteligencia por latencia y coste dentro del mismo modelo, y que ajustarlo suele ser mejor palanca que cambiar de modelo (comprobado el 2026-12-02). Antes de saltar de nivel, prueba el mismo modelo con menos o más esfuerzo en tu hoja de evaluación. La misma guía describe dos puntos de partida: empezar por un modelo rápido y subir solo si hace falta, o empezar por uno potente y optimizar después.
+
+**Marco de decisión resumido:**
+
+| Señal en tus pruebas | Acción |
+| --- | --- |
+| Los tres niveles aciertan igual | Quédate con el más barato |
+| Falla en razonamiento largo o instrucciones complejas | Sube de nivel o de esfuerzo |
+| Acierta pero tarda demasiado | Baja de nivel o de esfuerzo; considera caché |
+| Falla solo en casos raros | Mejora el prompt o añade un revisor antes de pagar más |
+
+**Cuándo estos consejos NO se aplican.** Si solo usas un chat de forma ocasional, no necesitas hojas ni fórmulas: usa lo que ofrezca tu aplicación. Y si el proveedor decide por ti qué modelo responde (como en muchas aplicaciones de chat), la elección real es de plan, no de modelo.
 
 ## Tu primera tabla de decisión en 30 minutos
 

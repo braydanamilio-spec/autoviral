@@ -11,10 +11,11 @@ tagkeys: n8n|automation|beginners
 flow: Déclencheur>Récupérer les données>Transformer>Envoyer>Tester puis publier
 glance: Idée clé=un workflow est une chaîne de nœuds|Départ=un déclencheur (horaire, formulaire, message)|Réflexe=tester chaque nœud avant de publier
 anchors: tutoriel n8n|n8n pour débutants|workflow n8n|automatiser avec n8n|premier workflow n8n
-sources: Documentation n8n : premiers pas|https://docs.n8n.io/try-it-out/;;Documentation n8n : les workflows|https://docs.n8n.io/workflows/;;Documentation n8n : hébergement|https://docs.n8n.io/hosting/;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions
+sources: Documentation n8n : premiers pas|https://docs.n8n.io/build-your-first-workflow;;Documentation n8n : les workflows|https://docs.n8n.io/build/understand-workflows;;Documentation n8n : hébergement|https://docs.n8n.io/deploy/host-n8n;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions
 related: agents, safety, mcp, free-workflow
 level: Débutant
-verified: 2026-12-03
+value: A copy-paste empty-data guard for the n8n Code node, a trigger decision table, a list of silent failure modes and a pre-publish checklist for a first workflow.
+verified: 2026-12-02
 ---
 
 Chaque lundi matin, Camille ouvre le même tableur, copie la même ligne de chiffres, la colle dans un autre fichier, puis envoie un message à son équipe pour dire que c'est fait. Cela prend vingt minutes, rien de grave, mais elle le fait depuis des mois. Un jour, un collègue lui montre un petit schéma avec quatre cases reliées par des flèches. Le lundi suivant, la ligne se copie toute seule et le message part sans elle. Ce schéma, c'était un workflow construit avec n8n.
@@ -23,7 +24,7 @@ Ce **tutoriel n8n pour débutants** vous guide dans la même direction : compren
 
 ## Qu'est-ce que n8n, concrètement ?
 
-n8n est un outil d'automatisation visuel. Vous dessinez sur un canevas une suite d'étapes : « quand ceci arrive, récupère cela, transforme-le, envoie-le là-bas ». La [documentation officielle de n8n](https://docs.n8n.io/workflows/) définit un workflow comme un ensemble de nœuds reliés entre eux pour automatiser un processus. Vous pouvez en créer un de zéro ou partir d'un modèle.
+n8n est un outil d'automatisation visuel. Vous dessinez sur un canevas une suite d'étapes : « quand ceci arrive, récupère cela, transforme-le, envoie-le là-bas ». La [documentation officielle de n8n](https://docs.n8n.io/build/understand-workflows) définit un workflow comme un ensemble de nœuds reliés entre eux pour automatiser un processus. Vous pouvez en créer un de zéro ou partir d'un modèle.
 
 Le principe est le même que celui d'une chaîne de montage : chaque poste fait une seule chose et passe le résultat au suivant. Ce qui distingue n8n de beaucoup d'outils comparables, c'est la possibilité de l'héberger vous-même et de brancher des étapes d'IA au milieu du parcours. C'est aussi ce qui en fait un bon terrain d'entraînement avant de s'intéresser aux [agents IA](@guide:agents), qui décident eux-mêmes des étapes à suivre.
 
@@ -40,16 +41,16 @@ Quatre mots reviennent tout le temps. Les maîtriser vous évitera la moitié de
 | **Identifiant (credential)** | L'accès enregistré à un service externe | La connexion à votre compte de messagerie |
 | **Exécution (execution)** | Une passe complète du workflow | Celle de lundi 9 h, réussie ou en erreur |
 
-Les nœuds s'exécutent dans l'ordre, et la sortie de l'un devient l'entrée du suivant. Selon la [documentation de prise en main](https://docs.n8n.io/try-it-out/), un nœud « HTTP Request » appelle une adresse web et renvoie ses données, tandis qu'un nœud de modification de champs permet de créer ou transformer des valeurs avec des expressions qui insèrent des données en direct.
+Les nœuds s'exécutent dans l'ordre, et la sortie de l'un devient l'entrée du suivant. D'après la [documentation de prise en main](https://docs.n8n.io/build-your-first-workflow), un nœud « HTTP Request » appelle une adresse web et renvoie ses données, tandis qu'un nœud de modification de champs permet de créer ou transformer des valeurs avec des expressions qui insèrent des données en direct.
 
 ## Où faire tourner n8n : Cloud ou auto-hébergé ?
 
-Vous avez deux grandes familles d'options, détaillées dans la [documentation d'hébergement](https://docs.n8n.io/hosting/) :
+Vous avez deux grandes familles d'options, détaillées dans la [documentation d'hébergement](https://docs.n8n.io/deploy/host-n8n) :
 
 - **n8n Cloud** : un service hébergé, avec un essai gratuit à l'inscription. C'est le plus simple pour un premier tutoriel, car il n'y a rien à installer.
 - **Auto-hébergé** : vous faites tourner n8n sur votre machine ou sur un serveur, par exemple avec Docker. Sans clé de licence, l'installation fonctionne en édition Community gratuite, selon la documentation. Vous gardez la main sur vos données, mais vous devez aussi gérer les mises à jour, les sauvegardes et la sécurité.
 
-Les tarifs, les limites d'exécutions et les conditions de licence changent : consultez les pages officielles avant de choisir, et n'engagez pas d'abonnement sur la foi d'un article de blog, y compris celui-ci. Pour apprendre, l'essai Cloud suffit largement.
+Les tarifs, les limites d'exécutions et les conditions de licence changent : consultez les pages officielles avant de choisir, et n'engagez pas d'abonnement sur la foi d'un article de blog, y compris celui-ci. Pour apprendre, l'essai Cloud suffit largement (vérifié dans la documentation le 2 décembre 2026).
 
 ## Votre premier workflow, pas à pas
 
@@ -99,6 +100,55 @@ Un workflow automatique agit sans que vous regardiez. C'est son intérêt, et c'
 - Notez ce que fait chaque workflow : une ligne de description dans son nom suffit à vous éviter de longues recherches dans six mois.
 
 Pour aller plus loin sur le sujet, la [liste de contrôle sur la sécurité](@res:safety) rassemble les vérifications à faire avant de connecter un outil à vos comptes.
+
+## Aller plus loin : fiabiliser un workflow avant de le laisser seul
+
+Un workflow qui réussit en test peut échouer silencieusement le lundi suivant. Cette section rassemble les réglages qui font la différence entre un essai et un outil sur lequel on compte.
+
+### Quel déclencheur choisir ?
+
+| Besoin | Déclencheur | Compromis |
+| --- | --- | --- |
+| Rythme fixe (rapport du lundi) | Schedule Trigger | Simple, mais dépend du fuseau horaire et du workflow publié |
+| Réagir à un outil qui sait appeler une adresse web | Webhook | Immédiat, mais l'adresse doit être protégée |
+| Surveiller une application (tableur, messagerie) | Nœud déclencheur de l'application | Selon l'application, interrogation régulière ou notification : voir la fiche du nœud |
+
+### Un garde-fou contre les données vides
+
+Une colonne renommée ou un tableur vide ne provoque pas toujours d'erreur : le message part simplement vide. Placez ce nœud Code juste après la lecture. Il fait échouer l'exécution de façon visible plutôt que d'envoyer du vide.
+
+```javascript
+// Nœud Code, mode « Run Once for All Items »
+const lignes = $input.all();
+if (lignes.length === 0) {
+  throw new Error('Tableur vide : aucune ligne reçue'); // l'exécution passe en erreur
+}
+return lignes.slice(-1); // ne garde que la dernière ligne
+```
+
+Dans le nœud suivant, une valeur se lit avec une expression, par exemple `{{ $json["Chiffre d'affaires"] }}` (adaptez le nom exact de votre colonne, accents et espaces compris).
+
+### Les pannes les plus fréquentes
+
+- **Colonne renommée** : l'expression renvoie une valeur vide sans bruit.
+- **Fuseau horaire** : le déclencheur part à une heure inattendue. Vérifiez le fuseau dans les paramètres du workflow.
+- **Identifiant expiré** : mot de passe changé ou accès révoqué, l'exécution échoue sur l'authentification.
+- **Doublons** : relancer à la main une exécution déjà réussie renvoie le message une seconde fois.
+- **Boucle** : un workflow déclenché par une écriture que lui-même provoque.
+
+### Être prévenu quand cela casse
+
+n8n propose un nœud Error Trigger et un réglage « Error workflow » dans les paramètres : un second workflow, très court, vous envoie alors une alerte quand le premier échoue. Vérifiez l'intitulé exact dans votre version.
+
+### Liste de contrôle avant publication
+
+1. Chaque nœud a été exécuté seul avec des données réelles.
+2. Le cas « aucune donnée » a été testé.
+3. L'identifiant ne donne que les droits nécessaires.
+4. Une alerte d'erreur est configurée.
+5. Le nom du workflow dit ce qu'il fait.
+
+**Quand ces conseils ne s'appliquent pas.** Si la tâche revient une fois par an, ou si une règle intégrée à votre messagerie ou à votre tableur suffit, n8n est superflu. Pour des volumes importants ou des exigences de disponibilité strictes, cette introduction ne suffit pas : lisez la documentation d'hébergement et de mise à l'échelle.
 
 ## Et après ce premier workflow ?
 

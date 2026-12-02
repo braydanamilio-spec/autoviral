@@ -1,0 +1,25 @@
+{
+ "elevenlabs": {
+  "reason": "http 401 (key may lack user_read)",
+  "status": "unreadable"
+ },
+ "facebook_app_usage": {},
+ "gemini": {
+  "date": "2026-12-01",
+  "limit_note": "free tier, see docs/FREE-TIER.md",
+  "llm_calls_today": 6
+ },
+ "generated_at": "2026-12-02T05:24:23Z",
+ "grabcast": {
+  "counter": "not exposed by API",
+  "limits": "60 req/min, 3000 req/day per key; YouTube 10 uploads/24h/account"
+ },
+ "kind": "quota",
+ "last_ok_at": "2026-12-02T05:24:23Z",
+ "schema": 1,
+ "status": "ok",
+ "youtube_api": {
+  "note": "appeal pending (docs/YT-QUOTA.md)",
+  "status": "suspended"
+ }
+}

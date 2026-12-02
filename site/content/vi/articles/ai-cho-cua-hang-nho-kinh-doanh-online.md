@@ -14,7 +14,7 @@ anchors: AI cho cửa hàng nhỏ|AI cho kinh doanh online|dùng AI bán hàng o
 sources: Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;n8n Docs|https://docs.n8n.io/;;Gemini Apps Help - Dùng Gemini Apps trên máy tính|https://support.google.com/gemini/answer/13275745
 related: free-workflow, safety, prompts, n8n-tutorial-beginners
 level: Người mới bắt đầu
-verified: 2026-12-18
+verified: 2026-12-02
 value: A copy-paste grounded reply-drafting prompt that refuses to invent stock or prices, a break-even time calculation with stated assumptions, and a list of message types that must never be auto-answered.
 ---
 

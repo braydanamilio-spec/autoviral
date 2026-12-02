@@ -14,7 +14,8 @@ anchors: herramientas de IA para video gratis|IA para hacer videos|crear videos 
 sources: Clipchamp: planes y funciones|https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work;;DaVinci Resolve: sitio oficial|https://www.blackmagicdesign.com/products/davinciresolve;;Canva: ayuda de Magic Design|https://www.canva.com/help/use-magic-design/;;Planes de Claude (precios vigentes)|https://claude.com/pricing
 related: free-workflow, safety, prompts, hallucination
 level: Principiante
-verified: 2026-12-14
+verified: 2026-12-02
+value: A narration-length calculation with stated assumptions, a copy-paste shot-list template and a decision table for synthetic versus own voice, with a pre-publish failure checklist.
 ---
 
 Andrés da clases de fotografía en una academia pequeña y quiere explicar en un video corto cómo funciona la exposición. No tiene presupuesto, ni micrófono profesional, ni ganas de pasar tres noches aprendiendo un programa complicado. Lo que sí tiene es un tema que conoce bien y un portátil. Se pregunta si las **herramientas de IA para video gratis** le alcanzan para publicar algo digno el viernes.
@@ -43,7 +44,7 @@ Los planes cambian con frecuencia, así que describimos categorías y ejemplos, 
 | Voz y montaje | Editor de video | Clipchamp | Funciones que exigen un plan superior |
 | Edición avanzada | Editor profesional gratuito | DaVinci Resolve | Curva de aprendizaje y límites frente a su versión de pago |
 
-Según la [ayuda de Microsoft sobre Clipchamp](https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work), Clipchamp tiene un plan gratuito que permite exportar hasta 1080p sin marca de agua, e incluye subtítulos automáticos y texto a voz. La misma página advierte de que los videos que usan funciones de planes superiores pueden llevar marca de agua, así que exporta siempre una prueba. DaVinci Resolve, por su parte, tiene una versión gratuita de nivel profesional y una versión Studio de pago con funciones adicionales, según el [sitio oficial de DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve); revisa allí qué incluye cada una.
+Según la [ayuda de Microsoft sobre Clipchamp](https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work), Clipchamp tiene un plan gratuito que permite exportar hasta 1080p sin marca de agua en esa resolución, e menciona límites distintos según el plan; la página que consultamos (2026-12-02) no detalla subtítulos ni texto a voz, así que revisa la página de precios de Clipchamp para esas funciones. La misma página advierte de que los videos que usan funciones de planes superiores pueden llevar marca de agua, así que exporta siempre una prueba. DaVinci Resolve, por su parte, tiene una versión gratuita de nivel profesional y una versión Studio de pago con funciones adicionales, según el [sitio oficial de DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve); revisa allí qué incluye cada una.
 
 ## Paso 1: escribe un guion corto y claro
 
@@ -63,7 +64,7 @@ Para escribir mejores instrucciones, repasa nuestra [guía de prompts](@guide:pr
 Un explicativo funciona mejor cuando lo que se ve refuerza lo que se oye. Andrés combina tres fuentes:
 
 - **Capturas y fotos propias**, que no plantean dudas de licencia.
-- **Diapositivas sencillas** con un esquema o un gráfico, diseñadas en una herramienta gratuita. La [ayuda de Canva](https://www.canva.com/help/use-magic-design/) indica que su función de diseño con IA acepta una descripción de tu idea y que más detalle en la descripción acerca el resultado a lo que buscas, aunque puede estar sujeta a créditos en el plan gratuito.
+- **Diapositivas sencillas** con un esquema o un gráfico, diseñadas en una herramienta gratuita. La [ayuda de Canva sobre Magic Design](https://www.canva.com/help/use-magic-design/) describe su función de diseño con IA; los créditos y límites dependen del plan, así que compruébalos allí.
 - **Material de archivo** con licencia clara, si lo necesitas. Lee las condiciones antes de usarlo.
 
 Una advertencia: no uses imágenes de personas reales o marcas sin permiso, ni generes contenido que pueda confundirse con un testimonio auténtico. Más sobre esto en nuestra guía de [uso seguro de la IA](@guide:safety).
@@ -107,6 +108,30 @@ Trabajar sin coste es posible, pero tiene precio en tiempo y en control:
 - **Derechos**: la música, las imágenes y las voces tienen condiciones de uso distintas. Lee la licencia.
 
 Si el video es para un cliente o para tu marca, considera probar primero con material de bajo riesgo. Para ver cómo encaja esta cadena en un proceso más amplio de trabajo con herramientas gratuitas, consulta nuestro [flujo de trabajo con IA gratis](@guide:free-workflow) y la página [sobre nosotros](@page:about) para conocer cómo verificamos la información.
+
+## Para ir más a fondo: guion, tiempos y qué voz usar
+
+**Cálculo con supuestos declarados.** Supón que una narración en español se lee a unas 150 palabras por minuto (es una estimación habitual, no una medida nuestra; cronometra tu propia lectura). Entonces un explicativo de 75 segundos cabe en unas 185 palabras: 75 / 60 × 150 ≈ 187. Si tu borrador tiene 300 palabras, durará unos 120 segundos y tendrás que recortar o aceptar un video más largo. Haz esta cuenta antes de generar voz o montar nada: es la causa más común de reescribir a mitad del montaje.
+
+**Plantilla de lista de escenas** (cópiala en una hoja; una fila por escena):
+
+```text
+nº | frase del guion (máx. 20 palabras) | imagen o captura | duración (s) | licencia / origen
+1  | <gancho>                            | <captura propia> | 6            | propia
+```
+
+**Marco de decisión: voz sintética o tu propia voz**
+
+| Situación | Mejor opción | Motivo |
+| --- | --- | --- |
+| Muchas siglas, nombres propios o términos de otro idioma | Tu voz | Las voces sintéticas suelen fallar con ellos |
+| Necesitas cambiar el guion varias veces | Voz sintética | Regenerar es más rápido que volver a grabar |
+| Quieres cercanía (clases, marca personal) | Tu voz | Transmite más confianza |
+| No tienes un lugar silencioso | Voz sintética | Evita ruido de fondo |
+
+**Fallos que conviene vigilar:** desfase entre voz e imagen cuando cambias el guion después de montar; subtítulos automáticos que escriben mal un nombre propio en cada aparición; exportar solo la vista previa; música «gratis» sin comprobar su licencia; y usar clips de personas reales sin permiso.
+
+**Cuándo estos consejos NO se aplican.** Si necesitas video de alta calidad para publicidad, si el material incluye datos confidenciales o si debes cumplir requisitos de accesibilidad estrictos, una cadena gratuita improvisada no basta. Tampoco sirve para videos generados íntegramente por IA: esas herramientas cambian demasiado y no las evaluamos aquí.
 
 ## Una semana para publicar tu primer explicativo
 

@@ -11,10 +11,11 @@ tagkeys: gemini|beginners|free-account
 flow: Đăng nhập Google>Thử việc hằng ngày>Tải tệp lên>Kiểm tra kết quả>Chọn việc hợp nhất
 glance: Là gì=Trợ lý AI của Google, dùng với tài khoản Google|Thử miễn phí=Hỏi đáp, tóm tắt, viết, tải tệp (giới hạn đổi theo thời gian)|Cần nhớ=Kiểm chứng thông tin và đọc cài đặt dữ liệu
 anchors: Gemini là gì|cách dùng Gemini|Gemini cho người mới|hướng dẫn Gemini|dùng Gemini miễn phí
-sources: Gemini - Các gói và tính năng|https://gemini.google/plans/;;Gemini Apps Help - Chat tạm thời|https://support.google.com/gemini/answer/13275745;;Gemini API Docs|https://ai.google.dev/gemini-api/docs;;Google Help - Gemini Apps|https://support.google.com/gemini
+sources: Gemini - Các gói và tính năng|https://gemini.google/plans/;;Gemini Apps Help - Dùng Gemini Apps trên máy tính (có chat tạm thời)|https://support.google.com/gemini/answer/13275745;;Gemini API Docs|https://aistudio.google.com/docs;;Google Help - Gemini Apps|https://support.google.com/gemini
 related: compare, context, chatgpt-vs-claude-coding, best-free-ai-tools
 level: Người mới bắt đầu
-verified: 2026-12-19
+verified: 2026-12-02
+value: A reusable side-by-side test protocol for comparing Gemini with other assistants on your own tasks, a verification routine for AI answers, and a plain-language rule for what never to paste into a chatbot.
 ---
 
 Chị Hạnh là giáo viên cấp hai, có sẵn tài khoản Google vì dùng Gmail và Google Drive mỗi ngày. Một buổi tối cuối tuần, chị mở Gemini lần đầu chỉ vì tò mò. Chị không định "học AI". Chị chỉ muốn biết nó giúp được gì cho những việc rất đời thường: soạn email nhắc phụ huynh, tóm tắt một bài báo dài, nghĩ ra vài hoạt động cho tiết học. Mười lăm phút sau, chị đã có câu trả lời cho nhiều thứ, và cũng gặp hai câu trả lời nghe rất hợp lý nhưng sai.
@@ -85,9 +86,43 @@ Cách làm tốt: yêu cầu nêu nguồn, rồi tự mở nguồn kiểm tra; h
 
 ### Gemini so với các trợ lý khác
 
-Không có trợ lý nào thắng ở mọi việc. Gemini thuận tiện nếu bạn sống trong hệ sinh thái Google, còn ChatGPT hay Claude có thế mạnh và phong cách riêng. Chúng cũng đổi rất nhanh, nên cách đáng tin là tự thử cùng một yêu cầu trên hai công cụ. Nếu bạn là lập trình viên, [tài liệu Gemini API](https://ai.google.dev/gemini-api/docs) cũng đáng xem. Nếu bạn quan tâm đến lập trình, hãy đọc [ChatGPT và Claude cho lập trình](@guide:chatgpt-vs-claude-coding); còn để nhìn tổng quan, xem [chọn ChatGPT, Claude hay Gemini](@guide:compare) và [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools). Khi đã quen tay, bạn có thể nối trợ lý với các công cụ tự động hóa, bắt đầu bằng [hướng dẫn n8n](@guide:n8n-tutorial-beginners).
+Không có trợ lý nào thắng ở mọi việc. Gemini thuận tiện nếu bạn sống trong hệ sinh thái Google, còn ChatGPT hay Claude có thế mạnh và phong cách riêng. Chúng cũng đổi rất nhanh, nên cách đáng tin là tự thử cùng một yêu cầu trên hai công cụ. Nếu bạn là lập trình viên, [tài liệu Gemini API](https://aistudio.google.com/docs) cũng đáng xem. Nếu bạn quan tâm đến lập trình, hãy đọc [ChatGPT và Claude cho lập trình](@guide:chatgpt-vs-claude-coding); còn để nhìn tổng quan, xem [chọn ChatGPT, Claude hay Gemini](@guide:compare) và [danh sách công cụ AI miễn phí](@guide:best-free-ai-tools). Khi đã quen tay, bạn có thể nối trợ lý với các công cụ tự động hóa, bắt đầu bằng [hướng dẫn n8n](@guide:n8n-tutorial-beginners).
 
-Để có cái nhìn có hệ thống về từng trợ lý, hãy dùng [bảng so sánh các trợ lý AI](@res:free-workflow) và tự chấm theo nhu cầu của bạn thay vì dựa vào xếp hạng của người khác.
+## Đi sâu: tự đánh giá Gemini bằng bài kiểm tra của riêng bạn
+
+Đọc bài so sánh của người khác ít giá trị bằng việc tự chạy một bài kiểm tra nhỏ trên chính công việc của bạn. Đây là quy trình mười lăm phút:
+
+1. Chọn **ba việc thật** bạn làm hằng tuần, ví dụ soạn email, tóm tắt một tài liệu, lập kế hoạch.
+2. Viết mỗi việc thành một prompt theo khuôn bốn phần ở trên. Giữ **nguyên văn** prompt cho mọi công cụ.
+3. Chạy trên Gemini và một trợ lý khác, ở chế độ chat mới để không bị nhiễu bởi ngữ cảnh cũ.
+4. Chấm 0 đến 2 điểm cho bốn tiêu chí: đúng sự thật, đúng giọng tiếng Việt, đúng yêu cầu định dạng, mức độ bạn phải sửa.
+5. Ghi ngày chạy, vì mô hình và giới hạn đổi theo thời gian.
+
+Khi kết quả sai, đừng chỉ hỏi lại "chắc chưa?". Dùng prompt kiểm chứng này (thay phần trong ngoặc vuông):
+
+```
+Với câu trả lời ở trên, hãy:
+1. Liệt kê từng khẳng định có thể kiểm chứng (số liệu, ngày, tên, trích dẫn).
+2. Với mỗi khẳng định, ghi mức chắc chắn: cao / trung bình / không chắc.
+3. Chỉ rõ khẳng định nào bạn không có nguồn, thay vì đoán.
+[Dán đoạn cần kiểm tra nếu cuộc trò chuyện đã dài]
+```
+
+Mô hình tự đánh giá độ chắc chắn không hoàn hảo, nên danh sách này chỉ cho bạn biết **nên kiểm tra chỗ nào trước**; bạn vẫn phải mở nguồn gốc ra xem.
+
+**Chọn chế độ nào?**
+
+| Tình huống | Nên làm | Lý do |
+| --- | --- | --- |
+| Hỏi việc thường, không nhạy cảm | Chat thường | Tiện, giữ lịch sử để quay lại |
+| Có thông tin cá nhân hoặc nội bộ | Chat tạm thời, và vẫn ẩn bớt chi tiết | Giảm dấu vết, nhưng không phải bảo đảm tuyệt đối |
+| Tài liệu rất quan trọng (hợp đồng, y tế) | Dùng AI để tìm điểm cần hỏi, chốt bằng chuyên gia | AI có thể sai mà nghe rất chắc |
+
+**Lỗi hay gặp:** dán tài liệu dài rồi hỏi mơ hồ; tin trích dẫn mà không mở nguồn; cuộc trò chuyện kéo quá dài khiến AI lẫn thông tin; nhầm giữa ứng dụng Gemini cho người dùng và Gemini API dành cho lập trình viên (hai nơi có giới hạn và điều khoản khác nhau).
+
+**Khi lời khuyên này không áp dụng:** nếu bạn chỉ thỉnh thoảng hỏi vài câu vặt, không cần chấm điểm; chỉ cần nhớ kiểm chứng số liệu. Và nếu công việc của bạn yêu cầu tuân thủ dữ liệu nghiêm ngặt, hãy hỏi bộ phận IT về gói dành cho tổ chức thay vì dùng tài khoản cá nhân.
+
+Để tự so sánh một cách có hệ thống, hãy dùng [checklist quy trình AI miễn phí](@res:free-workflow) và chấm từng trợ lý theo nhu cầu của bạn thay vì dựa vào xếp hạng của người khác.
 
 ## Tóm tắt nhanh
 

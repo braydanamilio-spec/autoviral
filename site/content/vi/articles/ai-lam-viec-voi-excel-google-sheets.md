@@ -11,10 +11,11 @@ tagkeys: excel|google-sheets|formulas
 flow: Mô tả bảng và lỗi>Nhờ AI giải thích>Nhận công thức sửa>Thử trên dữ liệu mẫu>Kiểm tra bằng tay
 glance: AI giúp=Giải thích và viết công thức|Cần đưa=Cấu trúc bảng, ví dụ, thông báo lỗi|Luôn làm=Thử trên vài dòng và đối chiếu
 anchors: AI làm việc với Excel và Google Sheets|AI cho Excel|dùng AI với Excel|AI viết công thức Excel
-sources: Microsoft Support: Copilot trong Excel|https://support.microsoft.com/en-us/copilot-excel;;Google Docs Editors Help: Gemini trong Google Sheets|https://support.google.com/docs/answer/13447104;;Microsoft Support: Hàm XLOOKUP|https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929;;Claude Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+sources: Microsoft Support: Copilot trong Excel|https://support.microsoft.com/en-us/excel/copilot/get-started-with-copilot-in-excel;;Google Docs Editors Help: Gemini trong Google Sheets|https://support.google.com/docs/answer/13447104;;Microsoft Support: Hàm XLOOKUP|https://support.microsoft.com/en-us/excel/functions/xlookup-function
 related: prompts, hallucination, ai-for-research-papers, best-free-ai-tools
+value: A runnable diagnostic-formula kit for #N/A lookups (hidden spaces, non-breaking spaces, text-vs-number) with a five-row test-table method and a rule for when to stop using AI formulas and use a pivot or helper columns.
 level: Người mới
-verified: 2026-12-16
+verified: 2026-12-02
 ---
 
 Cuối tháng, chị Hoa ở phòng kế toán mở bảng theo dõi chi phí và thấy cả một cột đầy chữ #N/A. Công thức tra cứu mà chị chép từ một bảng cũ bỗng không còn tìm ra tên nhà cung cấp. Chị dán công thức vào một chatbot và hỏi: "Tại sao nó lỗi, và sửa giúp mình". Trong vài giây, chị nhận được lời giải thích rõ ràng và một công thức mới.
@@ -37,7 +38,7 @@ Còn những việc bạn cần cẩn thận: AI không nhìn thấy bảng củ
 
 **Chatbot bên ngoài** (ChatGPT, Claude, Gemini...): bạn mô tả bảng hoặc dán vài dòng dữ liệu mẫu, nhận công thức rồi tự dán vào bảng tính. Cách này linh hoạt, dùng được với mọi phần mềm, và bạn kiểm soát được dữ liệu nào được gửi đi.
 
-**AI tích hợp trong ứng dụng**: [Microsoft mô tả Copilot trong Excel](https://support.microsoft.com/en-us/copilot-excel) có thể tạo công thức, phân tích dữ liệu, tạo biểu đồ và PivotTable, nhưng cần giấy phép Copilot phù hợp. Nếu bạn không thấy Copilot, có thể gói của bạn không có hoặc tổ chức đã tắt. Google ghi trên [trang trợ giúp](https://support.google.com/docs/answer/13447104) rằng Gemini trong Google Sheets có các tính năng như hàm AI để tạo văn bản, tóm tắt hoặc phân loại dữ liệu ngay trong ô, và tính năng này thuộc Workspace Experiments, có thể không có ở mọi quốc gia hoặc ngôn ngữ. Các tính năng này thay đổi nhanh, hãy xem trang chính thức để biết điều kiện hiện hành.
+**AI tích hợp trong ứng dụng**: [Microsoft mô tả Copilot trong Excel](https://support.microsoft.com/en-us/excel/copilot/get-started-with-copilot-in-excel) có thể áp dụng công thức, phân tích dữ liệu, tạo biểu đồ và PivotTable, nhưng có thể không nằm trong gói Microsoft 365 của bạn hoặc bị tổ chức tắt. Nếu bạn không thấy Copilot, hãy hỏi bộ phận CNTT. Google ghi trên [trang trợ giúp](https://support.google.com/docs/answer/13447104) rằng Gemini trong Google Sheets có các tính năng như hàm AI để tạo văn bản, tóm tắt hoặc phân loại dữ liệu ngay trong ô, và tính năng này thuộc Workspace Experiments, có thể không có ở mọi quốc gia hoặc ngôn ngữ. Các tính năng này thay đổi nhanh, hãy xem trang chính thức để biết điều kiện hiện hành.
 
 ## Ví dụ: sửa một công thức tra cứu bị lỗi
 
@@ -66,7 +67,7 @@ Chị dùng một ô thử để kiểm tra độ dài của mã ở hai bảng,
 
 "Hãy viết công thức sửa, dùng hàm có trong Excel của tôi. Tôi dùng Excel 2019. Giải thích từng phần của công thức."
 
-Chi tiết phiên bản rất quan trọng. Theo [trang hỗ trợ của Microsoft](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929), hàm XLOOKUP không có trong Excel 2016 và Excel 2019. Nếu AI gợi ý XLOOKUP mà bạn dùng bản cũ, công thức sẽ không chạy. Khi đó hãy nhờ dùng VLOOKUP hoặc INDEX kết hợp MATCH. Ngoài ra, dấu phân cách giữa các đối số trong công thức có thể là dấu phẩy hoặc dấu chấm phẩy tùy cài đặt vùng và ngôn ngữ của máy bạn. Nếu công thức báo lỗi cú pháp, hãy thử đổi dấu phân cách.
+Chi tiết phiên bản rất quan trọng. Theo [trang hỗ trợ của Microsoft](https://support.microsoft.com/en-us/excel/functions/xlookup-function), hàm XLOOKUP không có trong Excel 2016 và Excel 2019. Nếu AI gợi ý XLOOKUP mà bạn dùng bản cũ, công thức sẽ không chạy. Khi đó hãy nhờ dùng VLOOKUP hoặc INDEX kết hợp MATCH. Ngoài ra, dấu phân cách giữa các đối số trong công thức có thể là dấu phẩy hoặc dấu chấm phẩy tùy cài đặt vùng và ngôn ngữ của máy bạn. Nếu công thức báo lỗi cú pháp, hãy thử đổi dấu phân cách.
 
 ### Bước 4: Thử trên dữ liệu mẫu, đối chiếu bằng tay
 
@@ -93,6 +94,40 @@ Bước đối chiếu này giúp bạn tránh một rủi ro phổ biến: côn
 
 Bảng tính hay chứa số liệu tài chính, danh sách khách hàng, lương nhân viên. Trước khi dán vào chatbot, hãy thay dữ liệu thật bằng dữ liệu mẫu giữ nguyên cấu trúc, ví dụ đổi tên khách thành "Khách 1". AI chỉ cần cấu trúc và kiểu dữ liệu để viết công thức, không cần thông tin thật. Nếu dùng Copilot hoặc Gemini trong ứng dụng, hãy kiểm tra chính sách dữ liệu của tổ chức và nhà cung cấp. Đọc thêm trong bài [dùng AI an toàn](@guide:safety).
 
+## Đi sâu hơn: bộ chẩn đoán và bảng kiểm thử cho công thức do AI viết
+
+**Ba công thức chẩn đoán** (phần sau `//` chỉ là chú thích, đừng dán vào ô; đặt ở cột phụ, thay `A2` và vùng cho đúng bảng của bạn; nếu máy dùng dấu chấm phẩy, đổi `,` thành `;`):
+
+```text
+=LEN(A2)<>LEN(TRIM(A2))          // TRUE nếu mã có khoảng trắng thừa ở đầu/cuối/giữa
+=ISNUMBER(A2)                    // TRUE nếu ô là số thật, FALSE nếu là chữ
+=ISNA(MATCH(A2, Danh_muc!$A$2:$A$500, 0))   // TRUE nếu mã không tồn tại ở danh mục
+```
+
+Nếu `TRIM` không làm hết lỗi, có thể mã chứa khoảng trắng không ngắt (mã ký tự 160, thường đến từ dữ liệu sao chép từ web hoặc phần mềm khác). Khi đó dùng `=TRIM(SUBSTITUTE(A2,CHAR(160)," "))`.
+
+**Công thức sửa dạng bền hơn** cho ví dụ của chị Hoa, chạy được cả Excel 2019 và Google Sheets:
+
+```text
+=IFNA(INDEX(Danh_muc!$B$2:$B$500, MATCH(TRIM(SUBSTITUTE(A2,CHAR(160)," ")), Danh_muc!$A$2:$A$500, 0)), "KHÔNG CÓ MÃ")
+```
+
+Dùng `IFNA` thay vì `IFERROR` có chủ ý: `IFNA` chỉ che lỗi "không tìm thấy", còn `IFERROR` che cả lỗi khác như #REF!, khiến sai sót bị giấu đi. Chữ "KHÔNG CÓ MÃ" cũng dễ lọc để rà tay.
+
+**Bảng kiểm thử năm dòng** (dán cạnh công thức, ghi kết quả mong đợi trước khi nhìn kết quả thật):
+
+| Tình huống | Đầu vào | Mong đợi |
+| --- | --- | --- |
+| Bình thường | NCC-014 | Tên nhà cung cấp đúng |
+| Khoảng trắng thừa | " NCC-014 " | Cùng tên như trên |
+| Chữ thường | ncc-014 | Cùng tên (MATCH không phân biệt hoa thường) |
+| Không có trong danh mục | NCC-999 | KHÔNG CÓ MÃ |
+| Ô trống | (trống) | KHÔNG CÓ MÃ, không phải một tên bất kỳ |
+
+**Lỗi hay gặp với công thức do AI viết:** dùng hàm chỉ có ở bản mới; viết cho Sheets nhưng dán vào Excel (và ngược lại); khóa địa chỉ sai nên phạm vi lệch khi kéo xuống; so khớp gần đúng thay vì chính xác (đối số cuối của MATCH phải là 0 ở ví dụ trên); và công thức mảng không chạy theo cách bạn nghĩ.
+
+**Khi lời khuyên này không phù hợp:** nếu bạn chỉ cần tổng hợp số liệu, PivotTable hoặc bảng tổng hợp thường nhanh và ít lỗi hơn công thức dài. Với bảng rất lớn hoặc dữ liệu lặp lại hằng tháng, tính năng nhập và biến đổi dữ liệu của ứng dụng bền hơn một chuỗi công thức lồng nhau.
+
 ## Khi nào nên dừng nhờ AI
 
 Nếu bạn nhờ AI ba lần mà công thức vẫn sai, hãy chia nhỏ bài toán: làm từng bước trong các cột phụ, kiểm tra kết quả giữa chừng, rồi mới gộp lại. Công thức dài lồng nhiều tầng khó bảo trì, và bạn là người sẽ phải sửa nó sau này. Một công thức bạn hiểu luôn tốt hơn một công thức "chạy được nhưng không ai dám đụng vào". Nếu bạn muốn khám phá thêm công cụ, xem [các công cụ AI miễn phí](@guide:best-free-ai-tools), và nếu bạn xử lý tài liệu nghiên cứu cùng số liệu, bài [AI đọc và tóm tắt bài báo khoa học](@guide:ai-for-research-papers) có cùng tinh thần kiểm chứng từng lớp.
@@ -116,7 +151,7 @@ Thường khá tốt với công thức phổ biến, nhưng vẫn có thể sai
 
 ### Copilot trong Excel hay Gemini trong Sheets có miễn phí không?
 
-Điều kiện thay đổi theo thời gian, gói đăng ký và quốc gia. Microsoft cho biết cần giấy phép Copilot phù hợp, còn Google nói một số tính năng thuộc Workspace Experiments với giới hạn về khu vực và ngôn ngữ. Hãy xem trang hỗ trợ chính thức hiện hành.
+Điều kiện thay đổi theo thời gian, gói đăng ký và quốc gia. Microsoft cho biết Copilot có thể không có trong gói đăng ký hoặc bị tổ chức tắt, còn Google nói một số tính năng thuộc Workspace Experiments với giới hạn về khu vực và ngôn ngữ. Hãy xem trang hỗ trợ chính thức hiện hành.
 
 ### Vì sao công thức AI đưa cho tôi báo lỗi cú pháp?
 

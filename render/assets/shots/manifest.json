@@ -118,6 +118,24 @@
       "image_size": {
         "w": 1512,
         "h": 807
+      },
+      "article": {
+        "article_id": "prompt-caching-explained",
+        "paragraph_hint": "How much does caching save?",
+        "alt": "Anthropic pricing table: cache hit price per million tokens vs normal input price",
+        "crop": [
+          0.26,
+          0.12,
+          0.46,
+          0.5
+        ],
+        "arrows": [],
+        "exported": {
+          "file": "prompt-caching-explained-ep2-caching-pricing-docs.webp",
+          "w": 1400,
+          "h": 814,
+          "at": "2026-12-02"
+        }
       }
     },
     {

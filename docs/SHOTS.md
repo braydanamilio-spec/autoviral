@@ -76,3 +76,13 @@ For a new story the pipeline appends entries to the manifest (id `news-YYYYMMDD-
 | setup-github-api-repo | setup/any | real GitHub API numbers (3 d expiry) |
 
 Not captured: `claude.ai/install.sh` raw text (empty response in the sandbox; the docs shot shows the same command), the real Claude app UI (needs login: forbidden), episodes 1-5 in other languages (reuse EN shots; docs pages have language variants: add `lang` entries later).
+
+## Article images (website, added 2026-12-02)
+Same manifest; an entry gets an `article` block:
+```json
+"article": {"article_id":"prompt-caching-explained","paragraph_hint":"How much does caching save?",
+            "alt":"what the image shows (for alt text)","crop":[x,y,w,h],"arrows":[{"from":[x,y],"to":[x,y]}],"out_name":"optional.webp"}
+```
+(`crop`/`arrows` normalised 0-1; highlights come from the entry's `highlights`; `claim`, `source_url`, `attribution`, `captured_at` as usual; sensitive areas via `mask_rects`.)
+Export: `python3 scripts/capture_shots.py --export-article ID|ALL --out-dir <dir given by the website session> [--width 1400]` -> WebP q90, 1280-1600 px wide, highlights/arrows drawn, size recorded in `article.exported`. Default out dir `render/assets/shots/articles/` (never writes into `site/`). The site shows the `attribution` as a figure caption (source link + capture date) and uses `alt`.
+Quality: Playwright captures use dpr 2 (crisp); hand captures from Chrome are dpr 1 and look soft above ~1000 px: prefer `capture-shots.yml` for final article images. Requests from the website session: `docs/ARTICLE-SHOTS-REQUEST.json` (list: article_id, paragraph_hint, claim, source_url|command, highlight, out_dir). Sample: `articles/prompt-caching-explained-ep2-caching-pricing-docs.webp`.

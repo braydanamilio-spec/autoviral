@@ -11,10 +11,11 @@ tagkeys: ai-glossary|beginners|plain-language
 flow: Nghe từ lạ>Xếp vào nhóm việc>Hiểu nghĩa đời thường>Thử một lần>Nhớ bằng ví dụ
 glance: Số nhóm thuật ngữ=5 nhóm theo việc bạn làm|Thời gian đọc=Khoảng 10 phút|Cần kiến thức nền=Không cần biết lập trình
 anchors: thuật ngữ AI|thuật ngữ AI thông dụng|từ điển AI|giải thích thuật ngữ AI
-sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;OpenAI Tokenizer|https://platform.openai.com/tokenizer;;Anthropic - Prompt engineering overview|https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview;;Model Context Protocol - Giới thiệu|https://modelcontextprotocol.io/introduction
+sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;OpenAI Tokenizer|https://platform.openai.com/tokenizer;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Model Context Protocol - Giới thiệu|https://modelcontextprotocol.io/introduction
 related: tokens, context, agents, llm-explained
 level: Người mới bắt đầu
-verified: 2026-12-25
+value: A glossary grouped by what you are doing, plus a decision table (prompt vs long context vs RAG vs fine-tuning) and a copy-paste prompt for learning any new term.
+verified: 2026-12-02
 ---
 
 Trong buổi họp thứ Hai, đồng nghiệp bảo: "Mình đang dùng agent có RAG, nhưng bị hallucination nhiều vì context window đầy." Bạn gật đầu, ghi chữ "RAG" vào sổ rồi lén tra Google dưới bàn. Nếu cảnh này nghe quen, bạn không một mình. Hầu hết người dùng ChatGPT, Claude hay Gemini đều từng nghe những từ mà không ai dừng lại giải thích.
@@ -89,6 +90,43 @@ Một cách phân biệt nhanh: workflow là đường ray đã đặt sẵn, c�
 5. Tra lại các định nghĩa chính xác trong [từ điển học máy của Google](https://developers.google.com/machine-learning/glossary) khi cần.
 
 Lưu ý quan trọng: lĩnh vực này đổi nhanh, tên sản phẩm và tính năng thay đổi liên tục. Khái niệm nền (token, ngữ cảnh, RAG, agent) bền hơn nhiều so với tên gọi của từng phiên bản.
+
+## Đi sâu hơn: chọn giữa prompt, RAG, fine-tuning và ngữ cảnh dài
+
+Người mới hay nghe bốn cách này như thể chúng thay thế nhau. Thực ra mỗi cách giải một vấn đề khác. Bảng dưới là khung quyết định mình dùng khi được hỏi "nên làm cái nào trước".
+
+| Vấn đề bạn gặp | Thử trước | Đánh đổi |
+| --- | --- | --- |
+| Câu trả lời sai định dạng hoặc giọng văn | Viết lại prompt, thêm 2 đến 3 ví dụ (few-shot) | Rẻ nhất, sửa trong vài phút |
+| Mô hình thiếu thông tin riêng của bạn, tài liệu ngắn | Dán hoặc đính kèm thẳng vào ngữ cảnh | Tốn token mỗi lượt, bị giới hạn bởi cửa sổ ngữ cảnh |
+| Kho tài liệu lớn, hay đổi, cần trích nguồn | RAG | Phải dựng bước tìm kiếm, chất lượng phụ thuộc việc cắt đoạn và tìm đúng đoạn |
+| Cần hành vi ổn định ở quy mô lớn, prompt đã tối ưu mà vẫn lệch | Fine-tuning | Cần dữ liệu mẫu sạch, tốn công bảo trì khi đổi mô hình |
+
+Quy tắc kinh nghiệm: đi từ trên xuống dưới, chỉ chuyển xuống hàng kế khi hàng trên đã thử nghiêm túc mà chưa đủ.
+
+### Những hiểu lầm hay gặp về thuật ngữ
+
+- **"Fine-tuning để AI nhớ tài liệu của tôi"**: không đáng tin cho mục đích này. Fine-tuning chủ yếu dạy phong cách và định dạng, còn tra cứu sự thật nên dùng RAG hoặc đưa tài liệu vào ngữ cảnh.
+- **"Cửa sổ ngữ cảnh lớn nghĩa là không cần RAG"**: nhồi quá nhiều vào một lượt vẫn tốn token và có thể làm mô hình bỏ sót chi tiết ở giữa. Hãy tự thử trên tài liệu thật.
+- **"Temperature bằng 0 nghĩa là luôn đúng"**: nó chỉ làm đầu ra ổn định hơn, không làm sự thật đúng hơn.
+- **"Agent" bị dùng như từ quảng cáo**: hỏi lại "nó có tự chọn bước tiếp theo không, hay chạy theo đường cố định?" để phân biệt agent với workflow.
+- **"Benchmark cao nghĩa là hợp với tôi"**: xem phần benchmark ở nhóm 5.
+
+### Mẫu prompt để tự học bất kỳ thuật ngữ nào
+
+Copy, thay phần trong ngoặc vuông:
+
+```text
+Tôi làm [nghề/vai trò]. Giải thích thuật ngữ "[thuật ngữ]" trong 3 phần:
+1) Một câu định nghĩa bằng lời đời thường.
+2) Một ví dụ từ công việc của tôi.
+3) Một hiểu lầm phổ biến và cách phân biệt với "[thuật ngữ dễ nhầm]".
+Nếu bạn không chắc về chi tiết nào, hãy nói rõ là không chắc.
+```
+
+Sau đó đối chiếu định nghĩa với [bảng thuật ngữ học máy của Google](https://developers.google.com/machine-learning/glossary), vì chatbot cũng có thể định nghĩa sai.
+
+**Khi nào lời khuyên này không áp dụng:** nếu bạn chỉ dùng chatbot để hỏi đáp thông thường, bạn không cần phân biệt RAG với fine-tuning. Bảng quyết định chỉ có ích khi bạn hoặc nhóm của bạn thực sự chuẩn bị xây hay mua một giải pháp AI.
 
 Nếu bạn muốn một điểm khởi đầu cụ thể, hãy lấy [bảng tra token miễn phí](@res:tokens) về làm tài liệu tham khảo cạnh bàn làm việc, vì token là khái niệm gắn với nhiều từ khác trong bài này.
 

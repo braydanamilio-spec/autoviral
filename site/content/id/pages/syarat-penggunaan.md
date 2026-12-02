@@ -49,7 +49,7 @@ Kutipan singkat dengan tautan kembali ke sumber diperbolehkan, dalam batas pengg
 Anda setuju memakai Situs secara sah dan sopan. Anda tidak boleh:
 
 1. melanggar hukum apa pun atau melanggar hak siapa pun, termasuk hak kekayaan intelektual dan hak privasi;
-2. mencoba memperoleh akses tanpa izin ke Situs, area administrasi di /admin/ (yang hanya untuk operator), akun, server, atau jaringan;
+2. mencoba memperoleh akses tanpa izin ke Situs, area administrasi (yang hanya untuk operator), akun, server, atau jaringan;
 3. memasukkan malware, atau mengganggu atau membebani Situs, misalnya melalui scraping otomatis dalam skala yang merugikan, serangan denial-of-service, atau eksploitasi kerentanan tanpa izin;
 4. menghindari kontrol keamanan atau akses;
 5. menyamar sebagai orang lain atau menyalahgambarkan afiliasi Anda dengan kami;

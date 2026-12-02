@@ -14,7 +14,7 @@ anchors: Cấu hình Claude Code cho dự án|CLAUDE.md là gì|tệp CLAUDE.md|
 sources: Claude Code - How Claude remembers your project|https://code.claude.com/docs/en/memory;;Claude Code - Hooks guide|https://code.claude.com/docs/en/hooks-guide;;Claude Code - Skills|https://code.claude.com/docs/en/skills;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
 related: claude-code, context, ai-agents-examples, mcp-server-tutorial
 level: Trung cấp
-verified: 2026-12-22
+verified: 2026-12-02
 value: A decision table for what belongs in CLAUDE.md vs path-scoped rules vs skills vs hooks, plus a copy-paste protect-files hook that actually enforces what CLAUDE.md can only request.
 ---
 

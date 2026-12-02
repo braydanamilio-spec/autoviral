@@ -11,10 +11,11 @@ tagkeys: writing|blogging|workflow
 flow: Brief>Outline>Draft with AI>Verify claims>Edit and publish
 glance: Rule=AI drafts, you own every claim|Steps=Seven, from brief to publish|Key check=Verify facts and add experience
 anchors: AI writing workflow|AI blog writing workflow|write a blog post with AI|AI content writing workflow
-sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://platform.openai.com/docs/guides/prompt-engineering
+sources: Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Google Search Central: Creating helpful, reliable, people-first content|https://developers.google.com/search/docs/fundamentals/creating-helpful-content;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
 level: Intermediate
-verified: 2026-12-29
+verified: 2026-12-02
+value: A copy-paste claim ledger plus a runnable link-check one-liner, and a table of which writing steps to delegate to AI and which never to.
 ---
 
 Lena publishes a small blog about home composting. One evening she asks an assistant for "a blog post about composting," pastes the result with a new title, and moves on. A week later a reader emails to say that one of the temperatures in the article is wrong, and that the advice about meat scraps contradicts what her local council says. Lena has learned the hard way that a draft is not the same as a finished post.
@@ -118,6 +119,54 @@ Use this quick list before you click publish:
 - **Privacy:** do not paste drafts that contain client details or unpublished confidential information into a tool you have not checked. Review the [privacy basics in our safety guide](@guide:safety).
 - **Tools:** you do not need a paid stack. Our [best free AI tools](@guide:best-free-ai-tools) roundup and [free workflow guide](@guide:free-workflow) show how to combine free tiers.
 - **Going further:** once the process works by hand, you can automate parts of it. See [n8n for beginners](@guide:n8n-tutorial-beginners). If your posts become scripts, the [AI for YouTube creators](@guide:ai-for-youtube-creators) guide continues from here.
+
+## Go deeper: a claim ledger and a link check
+
+Step 5 says "verify every claim". In practice that fails unless claims are written down somewhere. A ledger makes verification visible and repeatable.
+
+### The claim ledger
+
+Copy this table into a note and fill one row per checkable statement in the draft:
+
+```
+# | claim (exact words)            | type    | source URL you opened | quote/number in source | status
+1 | [e.g. "Cold compost needs..."] | number  | [URL]                 | [paste the line]       | ok / fix / cut
+```
+
+Rules: a claim with no opened source is cut or rewritten as your own experience. "Status ok" means you saw the number in the source, not that the AI said it was there.
+
+### A quick link check
+
+Save the draft as `draft.md` and run this in a terminal. It prints an HTTP status for every link:
+
+```
+grep -oE 'https?://[^ )>"]+' draft.md | sort -u | while read u; do
+  printf '%s %s\n' "$(curl -s -o /dev/null -L -m 15 -w '%{http_code}' "$u")" "$u"
+done
+```
+
+A 200 only proves the page exists. You still have to open it and confirm it supports the sentence it is attached to. Anything that returns 404 or an error code was probably invented or has moved.
+
+### What to delegate, and what not
+
+| Step | Delegate to AI? | Condition |
+| --- | --- | --- |
+| Outline variants, headline options | Yes | You choose and edit |
+| First draft of a section | Yes | Only from source excerpts you supplied |
+| Statistics, quotes, legal or medical claims | No | Source first, then write |
+| Examples and opinions | No | They must be yours |
+| Final read-through | No | You own the publish button |
+
+### Failure modes from practice
+
+- **Laundered citations:** a plausible source name, with a real-looking link, that does not say what the draft claims.
+- **Confident staleness:** product features and prices described as of the model's training period.
+- **Voice drift:** each section sounds like a different author. Read aloud once, in one sitting.
+- **Consensus fluff:** correct but identical to every other article. Add one example only you can supply.
+
+### When this advice does not apply
+
+For personal notes, internal drafts or a short social post, the full ledger is overkill, so check names and numbers and move on. For medical, legal or financial advice, no workflow replaces review by a qualified person.
 
 ## Build your own pipeline
 

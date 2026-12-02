@@ -14,7 +14,8 @@ anchors: CLAUDE.md|fichier CLAUDE.md|configurer Claude Code|mémoire de Claude C
 sources: Claude Code : comment Claude retient votre projet|https://code.claude.com/docs/en/memory;;Claude Code : bonnes pratiques|https://code.claude.com/docs/en/best-practices;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 related: claude-code, context, prompts, agents
 level: Intermédiaire
-verified: 2026-12-13
+value: A decision table for what belongs in CLAUDE.md vs path-scoped rules vs skills vs permissions or hooks, plus copy-paste rule and deny-list templates and a debugging checklist for when Claude ignores an instruction.
+verified: 2026-12-02
 ---
 
 Chaque matin, Antoine ouvre une nouvelle session de Claude Code et commence par les mêmes phrases : « Les tests se lancent avec cette commande », « On n'utilise pas cette bibliothèque », « Les messages de commit sont en français ». Au bout de trois semaines, il s'aperçoit qu'il passe plus de temps à rappeler les règles qu'à avancer. Un collègue lui souffle la solution : écrire tout cela une fois pour toutes dans un fichier à la racine du projet. Le fichier s'appelle **CLAUDE.md**.
@@ -111,6 +112,59 @@ Quelques techniques pour rester concis :
 - **Les règles périmées.** Un fichier jamais relu finit par contredire le code. Révisez-le à chaque changement de pratique.
 - **Croire à une garantie.** Si une règle est critique (ne jamais toucher à la production, par exemple), appuyez-la par des permissions ou un contrôle automatique, pas seulement par une phrase.
 - **Oublier la relecture humaine.** Même bien configuré, un agent peut se tromper. Relisez les modifications avant de les valider, comme expliqué dans l'article sur les [agents IA](@guide:agents).
+
+## Aller plus loin : où ranger chaque consigne, et que faire quand elle est ignorée
+
+### Quel mécanisme pour quelle consigne ?
+
+| Type de consigne | Où la mettre | Pourquoi |
+| --- | --- | --- |
+| Valable partout, courte (commande de test, conventions) | `CLAUDE.md` à la racine | Chargé à chaque session |
+| Valable seulement pour certains fichiers | `.claude/rules/` avec un champ `paths` | Chargé quand Claude touche ces fichiers |
+| Procédure longue, rare | Un skill | Chargé à la demande |
+| Interdiction réelle (lire `.env`, supprimer des fichiers) | Permissions ou hooks | Appliqué par l'outil, pas par la bonne volonté du modèle |
+| Préférence purement personnelle | `~/.claude/CLAUDE.md` ou `CLAUDE.local.md` | Ne pollue pas le dépôt |
+
+### Une règle limitée à certains fichiers
+
+Fichier `.claude/rules/api.md` (la documentation décrit ce champ `paths` en en-tête YAML) :
+
+```markdown
+---
+paths:
+  - "src/api/**/*.ts"
+---
+# Règles pour l'API
+- Toute route valide ses entrées avant de les traiter.
+- Les erreurs renvoient le format { code, message }.
+```
+
+### Une interdiction qui tient vraiment
+
+Une phrase dans CLAUDE.md reste une consigne. Pour bloquer l'accès à un fichier, déclarez-le dans les permissions, par exemple dans `.claude/settings.json` (vérifiez la syntaxe dans la documentation de votre version) :
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./secrets/**)"]
+  }
+}
+```
+
+### Deux détails utiles
+
+- Les commentaires HTML sur leur propre ligne (`<!-- note pour l'équipe -->`) sont retirés avant l'injection dans le contexte : parfait pour des notes de mainteneur qui ne coûtent rien.
+- Après `/compact`, le CLAUDE.md de la racine est relu depuis le disque. Une consigne donnée seulement dans la conversation, elle, peut disparaître : si elle compte, écrivez-la dans le fichier.
+
+### Claude ignore une consigne : par où commencer ?
+
+1. Ouvrez `/memory` pour voir quels fichiers sont réellement chargés.
+2. Cherchez deux règles qui se contredisent.
+3. Reformulez en phrase vérifiable (« fonctions de moins de 40 lignes », pas « code propre »).
+4. Vérifiez la taille : au-delà de 200 lignes, l'application des consignes se dégrade, selon la documentation.
+5. Si la règle est critique, passez aux permissions ou aux hooks.
+
+**Quand ces conseils ne s'appliquent pas.** Pour un petit script jetable, un CLAUDE.md est inutile : une phrase dans votre demande suffit. Et la structure ci-dessus vise surtout les dépôts partagés ; en solo sur un projet simple, un fichier d'une vingtaine de lignes est souvent le bon choix. Les noms de réglages, les versions et le comportement exact évoluent : (vérifié le 2 décembre 2026) la [documentation officielle](https://code.claude.com/docs/en/memory) prime.
 
 ## Faire vivre le fichier
 

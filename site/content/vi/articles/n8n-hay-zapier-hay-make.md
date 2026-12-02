@@ -11,10 +11,11 @@ tagkeys: comparison|automation|n8n
 flow: Chọn một việc lặp lại>Dựng trên 3 nền tảng>So sánh cách tính phí>Cân nhắc dữ liệu>Chọn và thử nhỏ
 glance: Dễ nhất cho người mới=Zapier|Linh hoạt, tự lưu trữ=n8n|Trực quan, nhiều nhánh=Make
 anchors: n8n hay Zapier hay Make|n8n vs Zapier|so sánh n8n Zapier Make|chọn công cụ tự động hóa
-sources: n8n Docs|https://docs.n8n.io/;;n8n Docs: Hosting|https://docs.n8n.io/hosting/;;Zapier: Pricing và cách tính task|https://zapier.com/pricing;;Make Help Center|https://help.make.com/
+sources: n8n Docs|https://docs.n8n.io/;;n8n Docs: Sustainable Use License|https://docs.n8n.io/n8n-community-license/sustainable-use-license;;Zapier: Pricing và cách tính task|https://zapier.com/pricing;;Make Help Center: Credits|https://help.make.com/credits
 related: automation, free-workflow, n8n-tutorial-beginners, best-free-ai-tools
+value: A stated-assumption task/credit cost estimate for the same three-step workflow on all three platforms, a reusable platform-neutral workflow spec, and a failure-mode list (duplicate runs, retries) with a rule for when not to automate.
 level: Người mới
-verified: 2026-12-10
+verified: 2026-12-02
 ---
 
 Anh Tuấn bán đồ thủ công qua một biểu mẫu đặt hàng. Mỗi đơn mới, anh phải làm ba việc bằng tay: chép thông tin sang bảng tính, nhờ AI soạn email xác nhận cho khách và nhắn một dòng vào nhóm chat để xưởng biết. Một buổi tối anh quyết định giao cả ba bước cho phần mềm, rồi phát hiện câu hỏi khó nhất không phải "làm thế nào" mà là **n8n hay Zapier hay Make**. Để khỏi cãi nhau với chính mình, anh dựng đúng một quy trình trên cả ba nền tảng và so sánh.
@@ -41,11 +42,11 @@ Trên Zapier, quy trình được gọi là Zap. Bạn chọn ứng dụng kích
 
 Make (trước đây là Integromat) trình bày quy trình thành một sơ đồ gồm các khối nối với nhau. Mỗi quy trình gọi là scenario. Bạn nhìn thấy dữ liệu chảy qua từng khối, rẽ nhánh, lặp qua danh sách và xử lý lỗi bằng đường riêng.
 
-Với quy trình ba bước của anh Tuấn, Make hơi "thừa sức", nhưng khi anh muốn thêm điều kiện như "đơn trên một mức nhất định thì báo riêng cho chủ xưởng" hoặc "nếu địa chỉ trống thì hỏi lại khách", sơ đồ trực quan trở nên rất dễ sửa. Đổi lại, người mới sẽ mất thêm thời gian làm quen với cách dữ liệu được đặt tên, ánh xạ và chuyển đổi giữa các khối. Cách tính phí của Make dựa trên số thao tác mà quy trình thực hiện, nên hãy đọc [trung tâm trợ giúp của Make](https://help.make.com/) để hiểu chính xác cách đếm cho gói bạn chọn.
+Với quy trình ba bước của anh Tuấn, Make hơi "thừa sức", nhưng khi anh muốn thêm điều kiện như "đơn trên một mức nhất định thì báo riêng cho chủ xưởng" hoặc "nếu địa chỉ trống thì hỏi lại khách", sơ đồ trực quan trở nên rất dễ sửa. Đổi lại, người mới sẽ mất thêm thời gian làm quen với cách dữ liệu được đặt tên, ánh xạ và chuyển đổi giữa các khối. Cách tính phí của Make dựa trên mức dùng: theo [trang trợ giúp của Make](https://help.make.com/credits), đơn vị tính hiện là credit (trước đây gọi là operation), với phần lớn thao tác thì một thao tác dùng một credit, còn tính năng AI có thể tốn khác. Hãy đọc trang đó để biết cách đếm cho gói bạn chọn.
 
 ## n8n: linh hoạt, có thể tự lưu trữ
 
-n8n cũng dùng sơ đồ gồm các nút (node), nhưng khác ở hai điểm. Thứ nhất, theo [tài liệu chính thức](https://docs.n8n.io/hosting/), n8n có thể tự lưu trữ trên máy chủ riêng, hạ tầng nội bộ hoặc đám mây riêng, và cũng có bản đám mây do n8n vận hành. Thứ hai, n8n mô tả mình là công cụ giấy phép "fair-code"; tài liệu cho biết không có khóa giấy phép thì n8n chạy ở bản Community miễn phí. Hãy đọc kỹ điều khoản giấy phép trước khi dùng cho mục đích thương mại.
+n8n cũng dùng sơ đồ gồm các nút (node), nhưng khác ở hai điểm. Thứ nhất, n8n có thể tự lưu trữ trên máy chủ của bạn, và cũng có bản đám mây trả phí do n8n vận hành. Thứ hai, bản tự lưu trữ (Community) dùng [Sustainable Use License](https://docs.n8n.io/n8n-community-license/sustainable-use-license), một giấy phép kiểu "fair-code": miễn phí cho việc dùng nội bộ, nhưng hạn chế việc bán lại hay cho người khác trả tiền để dùng n8n do bạn lưu trữ. Hãy đọc kỹ điều khoản trước khi dùng cho mục đích thương mại.
 
 Nếu bạn sẵn sàng bỏ công thiết lập, n8n cho phép kiểm soát nơi dữ liệu đi qua và dễ nhúng các bước tùy chỉnh. Cái giá là bạn phải tự lo cài đặt, cập nhật, sao lưu và bảo mật nếu tự lưu trữ. Nếu bạn mới bắt đầu, bài [hướng dẫn n8n cho người mới](@guide:n8n-tutorial-beginners) sẽ dẫn bạn dựng quy trình đầu tiên.
 
@@ -77,6 +78,39 @@ Thay vì tìm "nền tảng tốt nhất", hãy trả lời ba câu hỏi:
 - **Để AI gửi thẳng email cho khách mà không duyệt.** Trong quy trình của anh Tuấn, bước cuối chỉ lưu nháp để anh đọc trước khi gửi, vì mô hình đôi khi viết sai chi tiết. Bài [quy trình công cụ AI miễn phí](@guide:free-workflow) cũng nhắc về bước duyệt của con người.
 - **Dán khóa API vào chỗ không an toàn.** Dùng phần quản lý thông tin xác thực của nền tảng, đừng viết khóa vào ghi chú.
 
+## Đi sâu hơn: ước lượng chi phí và những lỗi hay gặp
+
+**Ước tính theo giả định rõ ràng.** Giả sử quy trình của anh Tuấn có 3 bước hành động mỗi đơn: gọi AI, lưu nháp email, đăng tin nhắn chat. Trên Zapier, bước kích hoạt không tính task nên mỗi đơn tốn khoảng 3 task (nếu mỗi bước tính một task; bước AI có thể tính khác). Trang giá Zapier ngày 2026-12-02 ghi gói miễn phí có 100 task mỗi tháng, tức chỉ khoảng 33 đơn, và Multi-step Zaps nằm trong danh sách tính năng của gói trả phí. Quy trình nhiều bước vì vậy có thể không chạy được trên gói miễn phí. Trên Make, mỗi khối chạy thường dùng một credit, nên ước tính 4 credit mỗi lần chạy nếu tính cả khối kích hoạt. Với n8n tự lưu trữ, bạn không trả theo bước mà trả tiền máy chủ và công bảo trì. Công thức chung: số đơn mỗi tháng nhân số bước nhân đơn giá, rồi cộng thêm phí mô hình AI. Đơn giá phải lấy từ trang giá hiện hành.
+
+**Khung chọn theo quy mô và nhu cầu:**
+
+| Tình huống | Nghiêng về |
+| --- | --- |
+| Dưới vài chục lần chạy mỗi tháng, cần xong ngay | Zapier, hoặc gói miễn phí của nền tảng nào chạy được quy trình của bạn |
+| Nhiều nhánh, lặp qua danh sách, chạy thường xuyên | Make hoặc n8n |
+| Dữ liệu khách hàng nhạy cảm, có người quản trị máy chủ | n8n tự lưu trữ |
+| Không ai bảo trì máy chủ | Bản đám mây, đừng tự lưu trữ |
+
+**Bản mô tả quy trình dùng chung** (dán vào ghi chú, dựng lại trên bất kỳ nền tảng nào, phần trong ngoặc vuông là chỗ bạn điền):
+
+```text
+Kích hoạt: [biểu mẫu/bảng tính] có dòng mới
+Khóa chống trùng: [mã đơn]   // bỏ qua nếu mã này đã xử lý
+Bước 1 (AI): soạn nháp email từ [tên sản phẩm] + [ghi chú khách]; cấm bịa giá, ngày giao
+Bước 2: LƯU NHÁP email (không gửi) và gán nhãn "chờ duyệt"
+Bước 3: đăng vào [kênh chat] "Đơn [mã đơn]: [tóm tắt]"
+Khi lỗi: báo cho [người phụ trách], không thử lại vô hạn
+```
+
+**Lỗi thường gặp trong thực tế:**
+
+- Chạy trùng: kích hoạt bắn hai lần hoặc bạn bật thử lại, khách nhận hai email. Dùng mã đơn làm khóa chống trùng.
+- Vòng lặp: bước cuối ghi vào chính bảng đang làm kích hoạt, tạo vô hạn lần chạy và đốt hạn mức.
+- Thiếu dữ liệu: ô địa chỉ trống làm AI đoán. Thêm điều kiện dừng và hỏi lại.
+- Quên theo dõi lỗi: quy trình hỏng im lặng cả tuần. Đặt thông báo khi lỗi.
+
+**Khi lời khuyên này không phù hợp:** nếu bạn chỉ xử lý vài đơn mỗi tuần, tự làm tay hoặc dùng mẫu email có sẵn có thể rẻ và an toàn hơn. Nếu quy trình đụng đến thanh toán hoặc dữ liệu y tế, hãy hỏi người phụ trách pháp lý và bảo mật trước, không chỉ so giá.
+
 ## Kết quả của anh Tuấn
 
 Sau khi dựng thử, anh chọn một nền tảng để chạy hằng ngày và giữ phương án còn lại làm dự phòng. Lý do không nằm ở "cái nào tốt hơn" mà ở việc nó khớp với thói quen và mức độ thoải mái của anh. Với bạn cũng vậy: chọn công cụ bạn sẽ thật sự mở ra bảo trì. Muốn có kế hoạch từng bước cho quy trình đầu tiên, hãy tải [kế hoạch tự động hóa đầu tiên miễn phí](@res:automation). Nếu còn đang tìm ý tưởng công cụ, xem thêm [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
@@ -97,7 +131,7 @@ Thông thường Zapier được xem là dễ làm quen nhất vì quy trình l�
 
 ### Có công cụ nào miễn phí hoàn toàn không?
 
-Các nền tảng đều có gói miễn phí hoặc bản dùng thử với giới hạn riêng, và n8n có bản Community có thể tự lưu trữ theo tài liệu chính thức. Giới hạn và điều khoản thay đổi, vì vậy hãy xem trang giá và giấy phép hiện hành.
+Các nền tảng đều có gói miễn phí hoặc bản dùng thử với giới hạn riêng, và n8n có bản Community tự lưu trữ theo giấy phép Sustainable Use. Giới hạn và điều khoản thay đổi, vì vậy hãy xem trang giá và giấy phép hiện hành.
 
 ### Tự lưu trữ n8n có đáng không?
 

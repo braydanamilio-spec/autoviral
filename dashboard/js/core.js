@@ -24,21 +24,21 @@ async function fetchLive(){
  cnt('r',out.channels.length+out.videos.length+out.activity.length+Object.keys(out.stats).length+out.admins.length+Object.keys(out.conn).length+4);
  return out}
 function apply(raw){
- var D=window.DEMO;S.demo={};
- function pick(key,val,dem,isEmpty){if(isEmpty){S.demo[key]=true;return dem}return val}
- S.ch=pick('channels',raw.channels,D.channels,!raw.channels||!raw.channels.length);
+ var D=window.DEMO;S.demo={};S.empty={};
+ function pick(key,val,dem,isEmpty,emp){if(isEmpty){S.empty[key]=true;if(S.live&&emp!==undefined)return emp;S.demo[key]=true;return dem}return val}
+ S.ch=pick('channels',raw.channels,D.channels,!raw.channels||!raw.channels.length,[]);
  if(!S.demo.channels)S.ch=S.ch.map(function(c){c=Object.assign({},c);if(!c.platform)c.platform='youtube';return c});
- S.vid=pick('videos',(raw.videos||[]).map(normVideo),D.videos,!raw.videos||!raw.videos.length);
- S.act=pick('activity',raw.activity,D.activity,!raw.activity||!raw.activity.length);
- S.meters=pick('meters',raw.meters,D.meters,!raw.meters);
- S.stats=pick('stats',raw.stats,D.stats,!raw.stats||!Object.keys(raw.stats).length);
- S.site=pick('site',raw.site,D.site,!raw.site);
- S.settings=pick('settings',raw.settings,D.settings,!raw.settings);
- S.admins=pick('admins',raw.admins,D.admins,!raw.admins||!raw.admins.length);
- S.conn=pick('conn',raw.conn,D.conn,!raw.conn||!Object.keys(raw.conn).length);
- S.analytics=pick('analytics',raw.analytics,D.analytics(),!raw.analytics);
+ S.vid=pick('videos',(raw.videos||[]).map(normVideo),D.videos,!raw.videos||!raw.videos.length,[]);
+ S.act=pick('activity',raw.activity,D.activity,!raw.activity||!raw.activity.length,[]);
+ S.meters=pick('meters',raw.meters,D.meters,!raw.meters,null);
+ S.stats=pick('stats',raw.stats,D.stats,!raw.stats||!Object.keys(raw.stats).length,{});
+ S.site=pick('site',raw.site,D.site,!raw.site,null);
+ S.settings=raw.settings||D.settings;if(!raw.settings)S.empty.settings=true;
+ S.admins=pick('admins',raw.admins,D.admins,!raw.admins||!raw.admins.length,[]);
+ S.conn=pick('conn',raw.conn,D.conn,!raw.conn||!Object.keys(raw.conn).length,{});
+ S.analytics=pick('analytics',raw.analytics,D.analytics(),!raw.analytics,null);
  var me=(S.user||'').toLowerCase(),a=S.admins.find(function(x){return (x.email||x.id||'').toLowerCase()===me});
- S.role=!S.live||S.demo.admins?'owner':(a?a.role:'viewer');S.bootstrap=S.live&&S.demo.admins;
+ S.role=!S.live||S.empty.admins?'owner':(a?a.role:'viewer');S.bootstrap=S.live&&!!S.empty.admins;
  var m=JSON.parse(localStorage.getItem('av2local')||'null');if(m&&S.demo.videos)applyLocal(m);
 }
 function normVideo(v){v=Object.assign({},v);v.format=v.format||((v.duration_s||v.dur||0)>180?'long':'short');v.duration_s=v.duration_s||v.dur||0;

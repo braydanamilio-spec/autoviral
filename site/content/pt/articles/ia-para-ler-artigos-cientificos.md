@@ -11,10 +11,11 @@ tagkeys: research-papers|research|students
 flow: Triagem do resumo>Leitura em camadas>Perguntas sobre o texto>Checar citações>Anotar com fontes
 glance: Método=ler em camadas, do geral ao detalhe|Risco principal=citações e referências inventadas|Regra=toda referência é conferida na fonte
 anchors: IA para ler artigos científicos|artigos científicos com IA|resumir artigos científicos|ler papers com IA
-sources: API REST da Crossref (documentação)|https://www.crossref.org/documentation/retrieve-metadata/rest-api/;;Envio de arquivos ao Claude (ajuda)|https://support.claude.com/en/articles/8241126;;NotebookLM|https://notebooklm.google/;;Perguntas frequentes do plano gratuito do ChatGPT|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq
+sources: API REST da Crossref (documentação)|https://www.crossref.org/documentation/retrieve-metadata/rest-api/;;Envio de arquivos ao Claude (ajuda)|https://support.claude.com/en/articles/8241126;;NotebookLM|https://notebooklm.google/;;Lost in the Middle: How Language Models Use Long Contexts (arXiv)|https://arxiv.org/abs/2307.03172
 related: hallucination, rag, context, prompts
 level: Intermediário
-verified: 2026-12-13
+value: A copy-paste quote-then-Ctrl+F prompt plus a tested Crossref DOI check script, with the DataCite and wrong-paper failure modes most citation checklists miss.
+verified: 2026-12-02
 ---
 
 Na véspera da entrega do projeto, a Camila abriu um artigo de quarenta páginas cheio de termos que ela nunca tinha visto. Colou o texto em um assistente e recebeu um resumo lindo, com três citações que "sustentavam" o argumento. Só que, ao procurar uma delas na biblioteca da faculdade, não achou nada: o título parecia real, os autores pareciam reais, mas o artigo não existia. A lição que ela tirou serve para qualquer pessoa: usar **IA para ler artigos científicos** é muito útil, desde que você nunca confie em uma referência sem conferir.
@@ -100,6 +101,40 @@ Usar IA para entender um artigo é diferente de usar IA para escrever o seu text
 - Anote dúvidas e confirme no original.
 - Verifique cada referência antes de citá-la.
 - Guarde um arquivo com o que você leu, as fontes e as suas conclusões.
+
+## Para ir mais fundo: verificação que você consegue rodar
+
+**1. Obrigue a IA a mostrar a frase.** Resumos em prosa escondem erros. Peça citação literal e confira com a busca do leitor de PDF (Ctrl+F). Se a frase não for encontrada, a afirmação não está sustentada.
+
+```
+Com base APENAS no PDF enviado, responda à pergunta abaixo.
+Para cada afirmação, copie a frase literal do artigo entre aspas e informe
+a seção e a página. Se não houver frase que sustente, escreva "não encontrado".
+Não cite nenhum trabalho que não esteja nas referências do próprio PDF.
+Pergunta: [SUA PERGUNTA]
+```
+
+**2. Cheque o DOI por script.** Este comando consulta a API pública da Crossref (o DOI de exemplo vem da própria documentação deles; troque pelo que você quer conferir):
+
+```bash
+DOI="10.1128/mbio.01735-25"   # troque pelo DOI a conferir
+curl -s -o r.json -w "HTTP %{http_code}\n" "https://api.crossref.org/works/$DOI"
+python3 -c "import json;m=json.load(open('r.json'))['message'];print(m['title'][0],'|',m.get('container-title'),'|',m['issued']['date-parts'][0][0])"
+```
+
+Testamos o comando em 2026-12-02: um DOI real devolveu HTTP 200 com título, revista e ano, e um DOI inexistente devolveu 404. Compare título, revista e ano com o que a IA informou. Para pedidos em volume, a documentação da Crossref explica o uso educado da API.
+
+**Pontos cegos do método:**
+
+- **404 nem sempre é invenção.** A Crossref cobre os DOIs registrados por ela; preprints e dados costumam ter DOI de outra agência (como a DataCite). Teste também em doi.org e na página do repositório.
+- **DOI real, artigo errado.** A IA pode juntar o título de um trabalho com o DOI de outro. Por isso comparar o título devolvido é obrigatório.
+- **Artigo retratado.** Confira na página da editora se há aviso de retratação antes de citar.
+- **PDF com duas colunas ou tabelas** pode ser lido fora de ordem. Se um número parece estranho, abra a página e olhe a tabela.
+- **Documento longo demais.** Quanto mais texto, mais fácil perder trechos do meio, efeito descrito no estudo [Lost in the Middle](https://arxiv.org/abs/2307.03172). Faça perguntas por seção.
+
+**Quando ler o artigo inteiro em vez de usar IA.** Se a decisão tem consequência (prática clínica, política pública, revisão sistemática, meta-análise, replicação de método), a IA serve só como apoio de vocabulário. E se o artigo é curto e você domina o tema, a triagem sozinho costuma ser mais rápida.
+
+**Quando este conselho NÃO se aplica.** O roteiro assume que você tem o texto do artigo. Sem o texto (só o título), qualquer "resumo" da IA vem do que ela aprendeu em treino e não do artigo, e deve ser tratado como palpite. Também não substitui as regras da sua instituição sobre uso de IA.
 
 Para ter um passo a passo de conferência sempre à mão, baixe o [checklist de checagem de fatos em IA](@res:hallucination) e use-o a cada vez que for citar algo que a IA mencionou.
 

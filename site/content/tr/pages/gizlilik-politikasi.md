@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Bu Gizlilik Politikası, {{operator}} ("biz", "bizim") tarafından işletilen AI Step Guide'ı ("Site") ziyaret ettiğinizde kişisel verilerinizin nasıl işlendiğini açıklar. Site, aynı zamanda YouTube ve Facebook kanallarımız için bir merkez görevi gören, statik ve eğitim amaçlı bir web sitesidir. Siteyi mümkün olan en az kişisel veri toplayacak şekilde tasarladık; bu politika bunun pratikte ne anlama geldiğini sade bir dille anlatır.
 
-Kısaca: kullanıcı hesabı, yorum, reklam veya analiz aracı işletmiyoruz, takip çerezleri kullanmıyoruz ve kişisel bilgilerinizi satmıyoruz ya da paylaşmıyoruz. İşlediğimiz tek veriler; Site'nin size ulaştırılması için gereken teknik veriler, kendi tarayıcınızda saklanan küçük bir dil tercihi ve bize göndermeyi seçtiğiniz mesajlardır.
+Kısaca: kullanıcı hesabı, yorum, reklam veya reklam takibi işletmiyoruz, takip çerezleri kullanmıyoruz ve kişisel bilgilerinizi satmıyoruz ya da paylaşmıyoruz. İşlediğimiz tek veriler; Site'nin size ulaştırılması için gereken teknik veriler, kendi tarayıcınızda saklanan küçük bir dil tercihi ve bize göndermeyi seçtiğiniz mesajlardır. Ziyaretleri yalnızca gizlilik dostu Cloudflare Web Analytics ile ölçüyoruz (çerez yok, siteler arası takip yok).
 
 ## 1. Biz kimiz
 
@@ -38,7 +38,7 @@ Bizimle örneğin e-posta ya da iletişim formu aracılığıyla iletişime geç
 
 ### 2.3 Yalnızca site sahibine açık yönetim alanı
 
-/admin/ yolu, işletmecinin kullandığı, yalnızca site sahibine açık bir alandır. Google ile oturum açmayı kullanır ve yalnızca işletmeci için vardır. Ziyaretçilere yönelik değildir, sizin oturum açabileceğiniz bir şey yoktur ve ziyaretçiler için hesap oluşturmuyoruz.
+İşletmecinin kullandığı, yalnızca site sahibine açık bir alan vardır. Google ile oturum açmayı kullanır ve yalnızca işletmeci için vardır. Ziyaretçilere yönelik değildir, sizin oturum açabileceğiniz bir şey yoktur ve ziyaretçiler için hesap oluşturmuyoruz.
 
 ### 2.4 Tarayıcınızda olanlar (dil tercihi)
 
@@ -63,7 +63,7 @@ Hiçbir tereddüt kalmaması için, bu politikanın tarihi itibarıyla Site:
 - **yorum**, forum veya kullanıcı tarafından oluşturulan içerik **içermez**;
 - 2.2 bölümünde açıklanan iletişim formu dışında kişisel veri toplayan **hiçbir form içermez**;
 - **reklam** içermez; reklam çerezi veya reklam kimliği kullanmaz;
-- **analiz aracı** kullanmaz; takip çerezi veya piksel kullanmaz;
+- yalnızca gizlilik dostu Cloudflare Web Analytics kullanır (çerez yok, siteler arası takip yok); başka takip çerezi veya piksel kullanmaz;
 - **parmak izi (fingerprinting)** veya siteler arası izleme **kullanmaz**;
 - **IP tabanlı konum hizmetleri kullanmaz**;
 - hassas kişisel verileri (sağlık, biyometrik veya finansal veriler gibi) ya da çocuklara ait verileri **bilerek toplamaz**.

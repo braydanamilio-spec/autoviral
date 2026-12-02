@@ -11,10 +11,11 @@ tagkeys: ai-safety|privacy|chatgpt
 flow: Bạn gõ tin nhắn>Gửi đến máy chủ>Mô hình tạo câu trả lời>Lưu trong lịch sử>Có thể dùng để cải thiện mô hình
 glance: Rủi ro chính=Dữ liệu bạn tự nhập vào|Kiểm soát=Cài đặt dữ liệu, chat tạm thời|Nguyên tắc=Không nhập thứ bạn không muốn lộ
 anchors: ChatGPT có an toàn không|ChatGPT an toàn|dùng ChatGPT an toàn|quyền riêng tư khi dùng ChatGPT
-sources: OpenAI Help: Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk;;Google Developers: Introduction to Large Language Models|https://developers.google.com/machine-learning/crash-course/llm
+sources: OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk;;Google Developers: Introduction to Large Language Models|https://developers.google.com/machine-learning/crash-course/llm
 related: safety, hallucination, best-free-ai-tools, prompt-engineering-guide
+value: A data-classification decision table plus a small runnable redaction script (emails, phone numbers, ID and card numbers, API keys) to run before pasting text into any chatbot, and an honest list of what such masking cannot catch.
 level: Người mới
-verified: 2026-12-11
+verified: 2026-12-02
 ---
 
 Minh, một nhân viên văn phòng, đang soạn báo cáo thì dừng lại trước một câu hỏi: nếu mình dán đoạn hợp đồng này vào ChatGPT, nó đi đâu? Anh gõ nửa chừng rồi xóa, vì không chắc. Câu hỏi "**ChatGPT có an toàn không**" nghe đơn giản nhưng câu trả lời trung thực là: tùy bạn gõ gì, dùng loại tài khoản nào và đã chỉnh cài đặt ra sao.
@@ -31,7 +32,7 @@ Minh, một nhân viên văn phòng, đang soạn báo cáo thì dừng lại tr
 
 ## Những gì tài liệu chính thức nói
 
-Theo trang [Data Controls FAQ của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) tại thời điểm viết bài:
+Theo trang [Data controls in ChatGPT của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) (kiểm tra ngày 2026-12-02):
 
 - Với tài khoản cá nhân (Free, Plus, Pro), tùy chọn "Improve the model for everyone" mặc định bật. Tắt đi thì các cuộc trò chuyện sẽ không dùng để huấn luyện, nhưng việc đó **không xóa** các cuộc trò chuyện đã lưu.
 - Gửi phản hồi bằng nút thích hoặc không thích có thể khiến toàn bộ cuộc trò chuyện liên quan đủ điều kiện được dùng để huấn luyện, kể cả khi bạn đã tắt tùy chọn.
@@ -76,6 +77,51 @@ Khi bạn dán một trang web hay tệp của người lạ vào để tóm t�
 3. **Che thông tin định danh** trước khi dán: thay tên thật bằng "Khách A", số tiền thật bằng số mẫu khi chỉ cần cấu trúc.
 4. **Kiểm chứng điều quan trọng** bằng nguồn gốc, đặc biệt là số liệu, luật và lời khuyên chuyên môn.
 5. **Dọn lịch sử định kỳ** và kiểm tra quy định của nơi làm việc trước khi dùng cho dữ liệu công ty.
+
+## Đi sâu hơn: phân loại dữ liệu và che trước khi dán
+
+**Khung quyết định theo loại dữ liệu.** Thay vì hỏi chung chung "an toàn không", hãy hỏi "loại dữ liệu này cho phép đi đâu":
+
+| Loại dữ liệu | Cách xử lý hợp lý |
+| --- | --- |
+| Công khai (bài báo, tài liệu đã đăng) | Dán thoải mái, nhớ kiểm chứng kết quả |
+| Nội bộ nhưng không nhạy cảm | Chỉ dùng tài khoản công ty cấp, theo quy định của công ty |
+| Cá nhân, khách hàng, hợp đồng | Che định danh trước, hoặc dùng công cụ được công ty duyệt |
+| Mật khẩu, khóa API, bệnh án, số thẻ | Không bao giờ dán |
+
+Lý do tài khoản quan trọng: theo trang trợ giúp của OpenAI, không gian làm việc Business, Enterprise, Edu mặc định không dùng nội dung để huấn luyện, còn tài khoản cá nhân thì mặc định cho phép. Cùng một đoạn văn, hai loại tài khoản cho hai mức rủi ro khác nhau.
+
+**Script che nhanh (Python 3, chạy trên máy bạn, không gửi gì đi đâu):**
+
+```python
+# redact.py - che thông tin dễ nhận ra trước khi dán vào chatbot
+# Dùng: python3 redact.py < ban_nhap.txt
+import re, sys
+
+RULES = [
+    (r"[\w.+-]+@[\w-]+\.[\w.-]+", "[EMAIL]"),
+    (r"sk-[A-Za-z0-9_-]{16,}", "[API_KEY]"),               # dạng khóa phổ biến, chỉnh theo nhà cung cấp của bạn
+    (r"(?<!\d)(?:\d[ -]?){13,19}(?!\d)", "[SO_THE]"),       # số thẻ 13-19 chữ số
+    (r"(?<!\d)\d{12}(?!\d)", "[SO_DINH_DANH]"),             # dãy 12 chữ số (ví dụ căn cước)
+    (r"(?<!\d)(?:\+84|0)\d{9}(?!\d)", "[SDT]"),            # số điện thoại Việt Nam
+]
+
+text = sys.stdin.read()
+for pattern, label in RULES:
+    text = re.sub(pattern, label, text)
+print(text)
+```
+
+Script chỉ bắt các mẫu có định dạng cố định. Nó **không** bắt tên người, tên công ty, địa chỉ hay một câu như "dự án X sắp thâu tóm Y", nên bạn vẫn phải đọc lại bằng mắt.
+
+**Lỗi hay gặp:**
+
+- Tin rằng tắt "Improve the model" là xong. Nó không xóa chat đã lưu, và phản hồi thích/không thích có thể khiến cuộc trò chuyện đó được dùng để huấn luyện.
+- Che tên nhưng giữ chi tiết đủ để suy ra người (chức danh hiếm, địa điểm, số tiền đặc thù).
+- Dán đoạn văn từ web lạ rồi làm theo kết quả mà không đọc lại, vì nội dung đó có thể chứa chỉ dẫn ẩn.
+- Dùng tiện ích trình duyệt không rõ nguồn gốc có quyền đọc trang.
+
+**Khi lời khuyên này không phù hợp:** nếu công ty bạn có hợp đồng và quy định riêng cho công cụ AI, quy định đó thắng bài này. Nếu dữ liệu thuộc diện luật bắt buộc (y tế, tài chính, dữ liệu trẻ em), che bằng script không đủ; hãy hỏi bộ phận pháp chế.
 
 Nhiều thói quen hơn có trong bài [dùng AI an toàn](@guide:safety). Nếu muốn một bản tóm tắt in ra được, hãy tải [danh sách kiểm tra an toàn miễn phí](@res:safety) ở cuối bài.
 

@@ -11,10 +11,11 @@ tagkeys: small-business|ai-tools|productivity
 flow: Repérer la corvée>Choisir un outil>Écrire un modèle>Relire>Mesurer
 glance: Bon départ=une tâche répétitive à faible risque|Règle=relire tout ce qui part chez un client|Garde-fou=aucune donnée sensible dans un outil non validé
 anchors: IA pour petite entreprise|outils IA pour petite entreprise|IA pour les TPE|IA pour indépendants|outils d'IA pour les PME
-sources: CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;OpenAI : guide de prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Aide NotebookLM|https://support.google.com/notebooklm/answer/16269187
+sources: CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;OpenAI : guide de prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Aide NotebookLM|https://support.google.com/gemininotebook/answer/16269187
 related: free-workflow, prompts, safety, hallucination
 level: Débutant
-verified: 2026-12-08
+value: A copy-paste customer-reply prompt that protects your voice and blocks invented facts, a risk-by-task decision table, and a worked time-saving calculation with stated assumptions for solo businesses.
+verified: 2026-12-02
 ---
 
 Léa tient seule une petite boutique de céramiques en ligne. Le soir, après l'atelier, elle répond aux messages des clients : où en est ma commande, est-ce lavable au lave-vaisselle, peut-on graver un prénom. Les mêmes questions reviennent chaque semaine. Elle a fini par préparer, avec un assistant IA, quelques réponses de base écrites dans son ton à elle, qu'elle relit et ajuste avant d'envoyer. Les clients reçoivent leur réponse plus vite, et personne n'a remarqué que ce n'est plus tout à fait elle qui tape chaque mot.
@@ -45,7 +46,7 @@ Plutôt qu'une liste de noms qui sera périmée dans trois mois, mieux vaut rais
 | Relier vos applications | Outil d'automatisation (n8n et équivalents) | Enchaîner des tâches répétitives sans y penser |
 | Créer des visuels | Générateur d'images | Illustrer une publication ou une maquette |
 
-Pour travailler à partir de vos propres documents, l'[aide officielle de NotebookLM](https://support.google.com/notebooklm/answer/16164461) présente ce que l'outil accepte comme sources. Pour comparer les assistants généralistes, notre article [ChatGPT, Claude ou Gemini : lequel choisir](@guide:compare) donne des critères de décision. Pour démarrer sans dépenser, le [workflow gratuit](@guide:free-workflow) montre comment combiner des outils aux offres gratuites.
+Pour travailler à partir de vos propres documents, l'[aide officielle de NotebookLM](https://support.google.com/gemininotebook/answer/16164461) présente ce que l'outil accepte comme sources. Pour comparer les assistants généralistes, notre article [ChatGPT, Claude ou Gemini : lequel choisir](@guide:compare) donne des critères de décision. Pour démarrer sans dépenser, le [workflow gratuit](@guide:free-workflow) montre comment combiner des outils aux offres gratuites.
 
 ## Une méthode en 5 étapes pour démarrer
 
@@ -93,6 +94,50 @@ Selon votre secteur et vos clients, il peut être pertinent, voire obligatoire d
 ### Dépendance et coûts
 
 Les offres gratuites changent, les limites aussi. Évitez de bâtir un processus vital sur une fonction dont vous ne maîtrisez pas la pérennité, et gardez une copie de vos modèles de demande dans vos propres fichiers.
+
+## Aller plus loin : décider quoi déléguer, et vérifier que cela rapporte
+
+### Un tableau de décision par niveau de risque
+
+| Tâche | Risque d'une erreur | Verdict |
+| --- | --- | --- |
+| Réponses types (livraison, entretien, horaires) | Faible | L'IA rédige, vous relisez avant envoi |
+| Publications, descriptions de produits | Faible à moyen | L'IA propose, vous ajoutez le détail personnel |
+| Devis et prix | Élevé | L'IA met en forme, **vous** calculez et vérifiez les montants |
+| Réclamation, litige, remboursement | Élevé | Vous écrivez ; l'IA peut seulement reformuler |
+| Conseil juridique, fiscal ou comptable | Très élevé | Pas d'IA seule : demandez un professionnel |
+
+### Un modèle de demande qui protège votre voix et bloque les inventions
+
+Copiez-le, remplacez les champs entre crochets, gardez-le dans un fichier à vous.
+
+```
+Tu rédiges des BROUILLONS de réponses pour [nom de la boutique]. Je relis avant l'envoi.
+Ton : [chaleureux / direct], [vouvoiement / tutoiement], phrases courtes, signature « [prénom] ».
+Mes vrais messages, pour imiter le style :
+1) [coller un message que vous aimez]
+2) [coller un deuxième message]
+Faits autorisés (seule source) : livraison [...], retours [...], entretien [...].
+Règle absolue : n'invente jamais un prix, un délai ou une règle. S'il manque une information,
+écris [À COMPLÉTER] à la place.
+Message du client :
+[coller le message]
+```
+
+La ligne « seule source » et le marqueur `[À COMPLÉTER]` sont les deux pièces qui comptent : le modèle n'a plus de raison de combler les vides, et vous repérez d'un coup d'œil ce qu'il reste à vérifier.
+
+### Un calcul à refaire avec vos chiffres
+
+Hypothèses (illustratives, à remplacer par les vôtres) : 10 messages répétitifs par semaine, 6 minutes à la main contre 3 minutes avec brouillon et relecture. Gain : 10 × 3 = 30 minutes par semaine, soit environ 2 heures par mois. Un outil payant n'est rentable que si ces 2 heures, valorisées à votre taux horaire, dépassent son prix mensuel, que vous lirez sur la page officielle. Si votre relecture dure autant que l'écriture, le gain est nul : mesurez-le d'abord sur deux semaines.
+
+### Les pièges rencontrés en pratique
+
+- **Le ton moyen** : sans exemples réels, tous les textes se ressemblent.
+- **La promesse inventée** : un délai ou une garantie que vous n'avez jamais donnés.
+- **Le texte collé tel quel** : coordonnées de clients envoyées à un outil non validé.
+- **La dérive** : après quelques semaines, on relit moins. Fixez-vous une relecture systématique pour tout message client.
+
+**Quand ces conseils ne s'appliquent pas.** Si vous traitez très peu de messages, ou si votre valeur tient à une relation très personnelle avec chaque client, le gain sera faible et l'effort de mise en place peut ne pas se justifier. Dans un secteur réglementé (santé, finance, droit), les règles de votre profession passent avant ces conseils généraux.
 
 ## Votre prochaine action
 

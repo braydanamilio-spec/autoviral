@@ -14,7 +14,8 @@ anchors: prompts ChatGPT pour le travail|modèles de prompts|prompts pour le tra
 sources: OpenAI : guide de prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions
 related: prompts, hallucination, context, safety
 level: Débutant
-verified: 2026-12-18
+value: A delimiter-based master template with a built-in "missing information" rule, a decision table (one prompt vs example vs chain), and a pitfall list for reusable work prompts.
+verified: 2026-12-02
 ---
 
 Le vendredi après-midi, Sarah rédige son compte rendu hebdomadaire. Elle ouvre ChatGPT, tape « fais-moi un résumé de ma semaine », colle quelques notes et obtient un texte tiède, plein de généralités. Le vendredi suivant, elle recommence, avec une demande à peine différente et un résultat tout aussi décevant. Puis elle prend dix minutes pour écrire une fois pour toutes un modèle : qui lit, quel ton, quelle longueur, quelles rubriques. Depuis, son compte rendu prend un quart d'heure, et il ressemble enfin à ce qu'elle aurait écrit.
@@ -143,6 +144,58 @@ Notre guide sur les [hallucinations de l'IA](@guide:hallucination) détaille ces
 Au travail, ne collez pas n'importe quoi dans un assistant en ligne. Données de clients, informations de santé, contrats confidentiels ou secrets de l'entreprise : renseignez-vous sur la politique de votre employeur et sur les conditions de l'outil. La CNIL a publié des [premières précisions sur le déploiement d'une IA générative](https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions) utiles pour se poser les bonnes questions. Pour un tour d'horizon pratique, consultez notre guide pour [utiliser l'IA en sécurité](@guide:safety).
 
 Remplacez les informations sensibles par des repères (« Client A », « Montant X ») quand cela suffit à obtenir la structure que vous cherchez.
+
+## Aller plus loin : un gabarit maître et les cas où il faut changer de méthode
+
+### Le gabarit maître avec délimiteurs
+
+Les deux guides cités plus haut recommandent de séparer clairement les consignes du contenu à traiter, par exemple avec des balises de type XML. Voici un gabarit réutilisable (les champs entre crochets sont à remplacer) :
+
+```
+<consignes>
+Rôle : [fonction de l'assistant].
+Tâche : [verbe d'action + résultat attendu].
+Public : [qui lira le résultat].
+Format : [liste, tableau, nombre de mots maximum].
+Règles : n'utilise que les informations de <texte>. Si une information manque,
+écris « à préciser ». À la fin, liste en une ligne ce dont tu n'es pas sûr.
+</consignes>
+
+<exemple>
+[un résultat que vous avez trouvé réussi, facultatif]
+</exemple>
+
+<texte>
+[coller ici notes, e-mail ou données]
+</texte>
+```
+
+La règle « n'utilise que » et la ligne finale d'incertitude coûtent dix secondes et réduisent le risque d'invention, sans le supprimer.
+
+### Un prompt, un exemple ou une chaîne ?
+
+| Situation | Méthode | Compromis |
+| --- | --- | --- |
+| Tâche simple et courante (reformuler un e-mail) | Un seul prompt clair | Rapide ; résultat parfois générique |
+| Format précis ou ton très particulier | Ajouter un ou deux exemples | Plus fiable ; chaque exemple allonge le prompt |
+| Tâche longue (analyser puis rédiger) | Enchaîner : d'abord extraire les faits, vérifier, puis rédiger | Plus de contrôle ; plus d'étapes manuelles |
+
+### Les pièges rencontrés en pratique
+
+- **Modèle trop long** : au-delà de quelques paragraphes de consignes, certaines se perdent. Gardez l'essentiel.
+- **Consignes contradictoires** : « très court » et « détaillé » dans le même prompt.
+- **Exemple trop marqué** : le modèle recopie ses phrases. Variez les exemples.
+- **Confiance dans les chiffres** : vérifiez chaque chiffre à la source, même quand le ton est assuré.
+- **Données sensibles dans le texte collé** : remplacez les noms par des repères avant l'envoi.
+
+### Liste de contrôle avant de ranger un modèle dans votre bibliothèque
+
+1. Testé sur trois cas réels différents.
+2. Le cas « information manquante » donne bien « à préciser ».
+3. Un exemple de bon résultat est conservé à côté.
+4. La date de dernière révision est notée.
+
+**Quand ces conseils ne s'appliquent pas.** Pour une question ponctuelle ou une exploration d'idées, un modèle rigide bride l'outil : discutez librement. Et si les consignes de votre employeur interdisent l'usage d'un assistant en ligne pour certaines données, elles priment sur tout modèle (comportements des outils vérifiés le 2 décembre 2026 ; ils évoluent).
 
 ## Construire votre bibliothèque de prompts
 

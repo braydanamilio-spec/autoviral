@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "kind": "web",
+ "status": "ok",
+ "generated_at": "2026-12-02T06:17:00Z",
+ "last_ok_at": "2026-12-02T06:17:00Z",
+ "source": "Cloudflare Web Analytics (cookieless)",
+ "FIXTURE": true,
+ "daily": [
+  {
+   "d": "2026-11-19",
+   "views": 120,
+   "visits": 70
+  },
+  {
+   "d": "2026-11-20",
+   "views": 137,
+   "visits": 79
+  },
+  {
+   "d": "2026-11-21",
+   "views": 154,
+   "visits": 88
+  },
+  {
+   "d": "2026-11-22",
+   "views": 171,
+   "visits": 97
+  },
+  {
+   "d": "2026-11-23",
+   "views": 188,
+   "visits": 106
+  },
+  {
+   "d": "2026-11-24",
+   "views": 205,
+   "visits": 115
+  },
+  {
+   "d": "2026-11-25",
+   "views": 222,
+   "visits": 124
+  },
+  {
+   "d": "2026-11-26",
+   "views": 239,
+   "visits": 133
+  },
+  {
+   "d": "2026-11-27",
+   "views": 256,
+   "visits": 142
+  },
+  {
+   "d": "2026-11-28",
+   "views": 273,
+   "visits": 151
+  },
+  {
+   "d": "2026-11-29",
+   "views": 290,
+   "visits": 160
+  },
+  {
+   "d": "2026-11-30",
+   "views": 307,
+   "visits": 169
+  },
+  {
+   "d": "2026-12-01",
+   "views": 324,
+   "visits": 178
+  },
+  {
+   "d": "2026-12-02",
+   "views": 341,
+   "visits": 187
+  }
+ ],
+ "hourly_48h": [
+  {
+   "t": "2026-12-02T05:00:00Z",
+   "views": 14,
+   "visits": 9
+  }
+ ],
+ "windows": {
+  "14": {
+   "views": 2800,
+   "visits": 1600,
+   "pages": [
+    {
+     "path": "/",
+     "views": 900,
+     "visits": 540
+    },
+    {
+     "path": "/guides/claude-code-cache/",
+     "views": 410,
+     "visits": 246
+    }
+   ],
+   "countries": [
+    {
+     "name": "Vietnam",
+     "views": 700,
+     "visits": 420
+    },
+    {
+     "name": "United States",
+     "views": 500,
+     "visits": 300
+    }
+   ],
+   "devices": [
+    {
+     "name": "mobile",
+     "views": 1700,
+     "visits": 1020
+    },
+    {
+     "name": "desktop",
+     "views": 1000,
+     "visits": 600
+    }
+   ],
+   "browsers": [
+    {
+     "name": "Chrome",
+     "views": 1500,
+     "visits": 900
+    },
+    {
+     "name": "Safari",
+     "views": 700,
+     "visits": 420
+    }
+   ],
+   "os": [
+    {
+     "name": "Android",
+     "views": 900,
+     "visits": 540
+    },
+    {
+     "name": "Windows",
+     "views": 600,
+     "visits": 360
+    }
+   ],
+   "referrers": [
+    {
+     "name": "(direct/unknown)",
+     "views": 1800,
+     "visits": 1080
+    },
+    {
+     "name": "google.com",
+     "views": 600,
+     "visits": 360
+    }
+   ]
+  },
+  "28": {},
+  "90": {}
+ },
+ "web_vitals_p75_28d": {
+  "lcp_ms": 1200,
+  "inp_ms": 80,
+  "cls": 0.01,
+  "fcp_ms": 800,
+  "ttfb_ms": 150,
+  "samples": 2100
+ }
+}

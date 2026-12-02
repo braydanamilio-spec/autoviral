@@ -14,7 +14,8 @@ anchors: NotebookLM tutorial|NotebookLM|NotebookLM guide|source-grounded noteboo
 sources: NotebookLM Help|https://support.google.com/notebooklm/answer/16164461;;Google: NotebookLM is now Gemini Notebook|https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/;;Google Workspace Updates: NotebookLM now Gemini Notebook|https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html
 related: rag, context, hallucination, best-free-ai-tools
 level: Beginner
-verified: 2026-12-05
+value: A claim-ledger template and citation-drift failure list that make source-grounded answers verifiable instead of merely cited.
+verified: 2026-12-02
 ---
 
 Imani has twelve PDFs on her desktop: three journal articles, a policy report, lecture slides and several scanned handouts for a literature review. She has read two of them. Scrolling through the rest for one remembered statistic is slow, and a general chatbot cannot see her files at all. So she tries a different kind of tool, one that only answers from the documents she gives it, and shows where each answer came from.
@@ -55,7 +56,7 @@ The instruction "if it does not say, tell me" is important. A grounded tool lowe
 
 ## What you can generate from a notebook
 
-The help page lists several output types, and Google continues to add more. Examples named there include study guides, briefings, Audio Overviews, mind maps, Video Overviews, flashcards and quizzes, infographics, slide decks and reports. Availability can vary, so look at the options inside your own notebook.
+The help page lists several output types, and Google continues to add more. Examples named there include study guides, briefings, Audio Overviews and mind maps, and related help pages cover flashcards and quizzes. Google keeps adding output types, and availability can vary, so look at the options inside your own notebook.
 
 | Output | Useful for | Check before trusting |
 | --- | --- | --- |
@@ -91,6 +92,48 @@ For a wider look at what else is available for free, see the [best free AI tools
 3. Ask the notebook to list what it could not find in the sources.
 4. Compare with a second source when the stakes are high.
 5. Keep a short note of what you verified.
+
+## Go deeper: source hygiene and a claim ledger
+
+A grounded tool is only as good as its inputs and your habits around it.
+
+### Decision framework: notebook, chat assistant or pasted text?
+
+| Situation | Best fit | Trade-off |
+| --- | --- | --- |
+| Many files, need cited answers | Source-grounded notebook | Check the plan's current source limits |
+| One short document | Paste it into any assistant | Fast, but no citation interface |
+| Need facts beyond your files | General assistant plus web checks | More risk of invented details |
+| Confidential material | Neither, until policy is checked | Anonymise or skip |
+
+Under the hood this is retrieval: the tool finds passages in your files and answers from them, which is why our [RAG guide](@guide:rag) explains the same limits. If the right passage is not retrieved, the answer can miss it without telling you.
+
+### Template: the claim ledger
+
+Never copy tool output straight into your work. Log each claim you use.
+
+```text
+| Claim (my wording) | Source file | Page / section | Verified by opening the passage? | Notes |
+| ------------------ | ----------- | -------------- | -------------------------------- | ----- |
+| <claim>            | <file>      | <p. 12>        | yes / no                         |       |
+```
+
+A prompt that feeds it:
+
+```text
+List the five most important claims about <topic>. For each give: the claim in one sentence,
+the source name, and the exact supporting sentence. If a claim has no direct support, say "no direct support".
+```
+
+### Failure modes
+
+- **Citation drift.** The cited passage sits next to the claim but does not support it. Always read the sentence.
+- **Bad extraction.** Scans with columns, tables or footnotes can scramble. Spot-check a table against the PDF.
+- **One mega-notebook.** Unrelated sources blur answers; keep one project per notebook.
+- **Outdated sources.** The tool cannot know a newer edition exists.
+- **Rename confusion.** Google's [announcement](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) is dated 16 July 2026, so tutorials may use either name.
+
+**When this advice does NOT apply.** If your sources are tiny or you need an answer that is not in them, a notebook adds friction. And a ledger is overkill for casual reading; use it when you will quote, cite or decide on the result.
 
 Before you rely on any answer, run through the [hallucination checklist](@res:hallucination), which gives you a simple routine for catching confident but wrong statements.
 

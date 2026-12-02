@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       slug: { description: 'script slug, e.g. tokens', default: 'tokens' }
-      langs: { description: 'space-separated script suffixes (lang or lang.v2, e.g. "en" or "vi.v2" -> <slug>.vi.v2.json)', default: 'pt-BR en de fr vi' }
+      langs: { description: 'space-separated script suffixes (lang or lang.v2, e.g. "en" or "vi.v2" -> <slug>.vi.v2.json)', default: 'vi.v2' }
+      estimate_only: { description: 'true = only print characters needed / budget left / cache hits (no TTS, no render)', default: 'false' }
+      fallback_free: { description: 'if ElevenLabs budget/quota is exhausted, render with the FREE edge-tts voice (file is named *.tempvoice.mp4); default false = fail the job', default: 'false' }
       voice_id: { description: 'OPTIONAL ElevenLabs voice id to try instead of the EL_VOICE_* secrets (cached separately; Adam cache untouched)', default: '' }
 permissions: { contents: read }
 concurrency: { group: render, cancel-in-progress: false }
@@ -33,6 +35,8 @@ jobs:
           SLUG: ${{ inputs.slug }}
           LANGS: ${{ inputs.langs }}
           VOICE_ID: ${{ inputs.voice_id }}
+          FALLBACK_FREE: ${{ inputs.fallback_free }}
+          ESTIMATE_ONLY: ${{ inputs.estimate_only }}
         run: |
           set -e
           printf '%s' "$SLUG" | grep -Eq '^[a-z0-9-]+$' || { echo "bad slug"; exit 1; }
@@ -44,9 +48,27 @@ jobs:
             echo "voice override active (cache suffix .v-${VOICE_ID:0:10})"
           fi
           mkdir -p ../out
-          for l in $LANGS; do python3 render.py "$SLUG.$l.json" "../out/$SLUG.$l.mp4"; done
+          FLAGS=""
+          if [ "$FALLBACK_FREE" = "true" ]; then pip install --quiet edge-tts && FLAGS="--fallback-free"; fi
+          if [ "$ESTIMATE_ONLY" = "true" ]; then FLAGS="$FLAGS --estimate-only"; fi
+          # never publish a silent video: render.py exits non-zero on missing audio / ElevenLabs quota / empty budget (add --silent-ok only by hand)
+          for l in $LANGS; do python3 render.py "$SLUG.$l.json" "../out/$SLUG.$l.mp4" $FLAGS; done
+      - name: Audio summary (characters, budget, cache hit rate)
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          print("### Audio / voice budget\n\n| script | voice | tempo | cache hits | chars needed | chars generated now | EL used / limit (left) | note |\n|---|---|---|---|---|---|---|---|")
+          for f in sorted(glob.glob("out/*.audio-stats.json")):
+              s = json.load(open(f)); note = ("TEMPORARY free voice" if s.get("mode") == "edge" else "") + (" API error: " + str(s["api_error"])[:120] if s.get("api_error") else "")
+              print(f"| {s['script']} | {s.get('voice_tag') or 'default'} | x{s['tempo']} | {s['cache_hits']}/{s['scenes']} ({int(s['cache_hit_rate']*100)}%) | {s['chars_needed']} | {s.get('chars_generated', 0)} | {s.get('el_used')} / {s.get('el_limit')} ({s.get('el_left')}) | {note} |")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: videos-${{ inputs.slug }}
-          path: out/*.mp4
+          path: |
+            out/*.mp4
+            out/*.srt
+            out/*.vtt
+            out/*.audio-stats.json
           retention-days: 14

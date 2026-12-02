@@ -14,7 +14,8 @@ anchors: IA para hacer presentaciones|presentaciones con IA|hacer presentaciones
 sources: Microsoft: crear una presentación con Copilot en PowerPoint|https://support.microsoft.com/en-us/copilot-powerpoint;;Canva: usar Magic Design|https://www.canva.com/help/use-magic-design/;;NotebookLM: ayuda oficial|https://support.google.com/notebooklm/answer/16206563
 related: prompts, free-workflow, hallucination, safety
 level: Principiante
-verified: 2026-12-09
+verified: 2026-12-02
+value: A copy-paste outline-to-deck prompt with a slide-density checklist and a decision table for choosing Copilot, a design platform or a sources notebook by where the truth of your content lives.
 ---
 
 Marta tiene que dar una charla de veinte minutos el jueves y lleva dos horas en el mismo punto: elegir una plantilla. Prueba una con fondo oscuro, la cambia por otra más clara, mueve un logo y, cuando se da cuenta, todavía no tiene ni una sola idea escrita en las diapositivas. Le pasa a mucha gente. El problema casi nunca es el diseño, sino empezar por la plantilla en lugar de empezar por lo que quieres decir.
@@ -45,7 +46,7 @@ No hace falta usar la más famosa. Lo que importa es dónde vas a presentar y qu
 
 | Opción | Se le da bien | Ten en cuenta |
 | --- | --- | --- |
-| Copilot en PowerPoint | Crear un borrador a partir de un documento de Word, con diseños, notas del orador y tema | Puede requerir una licencia concreta de Microsoft 365 y permisos sobre los archivos |
+| Copilot en PowerPoint | Crear un borrador a partir de un documento de Word estructurado | Puede requerir una licencia concreta de Microsoft 365 y permisos sobre los archivos |
 | Funciones de IA de plataformas de diseño, como Canva | Generar presentaciones desde una descripción, con control del estilo y la duración | Los créditos de IA pueden estar limitados en el plan gratuito |
 | Cuadernos con tus fuentes, como NotebookLM | Convertir un conjunto de documentos en resúmenes y material de apoyo, incluidas presentaciones | Conviene revisar que cada afirmación coincida con tus fuentes |
 | Asistente de chat general | Reorganizar el esquema, escribir títulos y notas | No crea el archivo por sí solo en todos los casos: puede darte solo el texto |
@@ -63,15 +64,15 @@ Cada herramienta tiene su propio camino, pero el patrón es parecido:
 
 ### Con Copilot en PowerPoint
 
-Según la [ayuda de Microsoft sobre Copilot en PowerPoint](https://support.microsoft.com/en-us/copilot-powerpoint), Copilot puede crear una presentación a partir de un documento de Word: genera diapositivas, aplica diseños, crea notas del orador y elige un tema. Microsoft recomienda dar estructura al documento con los estilos de título de Word, porque eso ayuda a Copilot a decidir cómo dividir el contenido en diapositivas, y avisa de que debes tener acceso a los archivos que uses. Algunas páginas de Microsoft difieren en qué tipos de archivo admiten, así que verifica en la ayuda vigente qué formatos funcionan con tu licencia.
+Según la [ayuda de Microsoft sobre Copilot en PowerPoint](https://support.microsoft.com/en-us/copilot-powerpoint), Copilot puede crear una presentación a partir de un documento de Word, y puedes pedirle después que la ajuste. Microsoft recomienda dar estructura al documento con los estilos de título de Word, porque eso ayuda a Copilot a decidir cómo dividir el contenido en diapositivas, y señala que necesitas Copilot incluido en tu suscripción de Microsoft 365 y que tu organización debe permitirlo. También sugiere archivos de Word de menos de 24 MB (comprobado el 2026-12-02). Verifica en la ayuda vigente qué formatos y licencias aplican a tu caso.
 
 ### Con una plataforma de diseño
 
-En Canva, por ejemplo, su [ayuda de Magic Design](https://www.canva.com/help/use-magic-design/) indica que puedes describir tu idea, tu esquema o tu contenido, y elegir opciones como el público, el estilo o la longitud antes de generar la presentación. Los nombres de los menús pueden variar con las actualizaciones, de modo que si un paso no coincide, busca el equivalente en la interfaz actual.
+En Canva, por ejemplo, su [ayuda de Magic Design](https://www.canva.com/help/use-magic-design/) explica cómo generar un diseño o una presentación a partir de una descripción (la página bloquea la lectura automática, así que comprueba allí las opciones disponibles). Los nombres de los menús pueden variar con las actualizaciones, de modo que si un paso no coincide, busca el equivalente en la interfaz actual.
 
 ### Con un cuaderno de fuentes
 
-Si tu charla se basa en informes o artículos, un cuaderno como NotebookLM te permite subir esas fuentes y generar materiales a partir de ellas. La [ayuda oficial de NotebookLM](https://support.google.com/notebooklm/answer/16206563) menciona entre sus resultados los resúmenes, los mapas mentales, las infografías y las presentaciones. Es una buena opción cuando necesitas que el contenido esté anclado a documentos concretos, algo parecido a la idea de [RAG](@guide:rag).
+Si tu charla se basa en informes o artículos, un cuaderno como NotebookLM te permite subir esas fuentes y generar materiales a partir de ellas. La [ayuda oficial de NotebookLM](https://support.google.com/notebooklm/answer/16206563) menciona entre sus resultados los informes, los mapas mentales, las infografías y las presentaciones (comprobado el 2026-12-02). Es una buena opción cuando necesitas que el contenido esté anclado a documentos concretos, algo parecido a la idea de [RAG](@guide:rag).
 
 ## Paso 4: edita como si el borrador fuera de otra persona
 
@@ -107,6 +108,41 @@ Un truco útil es pedir al asistente que te haga de público: pégale tu esquema
 - No guardar una copia del esquema original fuera de la herramienta.
 
 Si quieres saber más sobre quiénes somos y cómo trabajamos al comprobar información, visita la página [sobre nosotros](@page:about).
+
+## Para ir más a fondo: prompt reutilizable y cómo elegir según tus fuentes
+
+**Marco de decisión: dónde vive la verdad de tu contenido**
+
+| Tu punto de partida | Opción que suele encajar | Por qué |
+| --- | --- | --- |
+| Un documento de Word bien estructurado con estilos de título | Copilot en PowerPoint | Microsoft indica que los estilos ayudan a repartir el contenido en diapositivas |
+| Solo una idea y necesitas diseño rápido | Plataforma de diseño con IA | Describes la idea y editas el resultado |
+| Varios informes o artículos que debes citar fielmente | Cuaderno de fuentes (NotebookLM) | Las respuestas parten de los documentos que subes |
+
+**Plantilla de prompt** (sustituye lo que va entre `<>`):
+
+```text
+Actúa como editor de presentaciones. Voy a dar una charla de <MINUTOS> minutos
+a <AUDIENCIA>. Mensaje principal: <UNA FRASE>.
+Esquema: <PEGA TUS 3-5 BLOQUES>.
+Devuélveme una tabla con: nº de diapositiva | título que diga la conclusión |
+máximo 3 viñetas | qué imagen o gráfico haría falta | nota del orador (1 frase).
+No inventes cifras ni citas: si necesitas un dato, escribe [DATO PENDIENTE: ...].
+```
+
+El marcador `[DATO PENDIENTE]` es la parte útil: te obliga a ver dónde falta una fuente en lugar de esconderlo con una cifra verosímil.
+
+**Lista de comprobación de densidad** antes de ensayar:
+
+1. Cada título se entiende sin leer las viñetas.
+2. Ninguna diapositiva tiene más de tres viñetas ni dos ideas.
+3. Buscas en el archivo `PENDIENTE`, `Lorem` y `[` para no dejar marcadores.
+4. Cada cifra tiene fuente anotada en las notas.
+5. Las imágenes tienen licencia conocida.
+
+**Fallos reales que se repiten:** la herramienta convierte tu ejemplo propio en una frase genérica; reordena bloques y rompe el hilo; mete una estadística «redonda» que nadie puede localizar; o duplica una idea en dos diapositivas seguidas.
+
+**Cuándo estos consejos NO se aplican.** Si la presentación es muy visual (un portafolio de diseño, una demostración de producto) o si el formato lo impone una marca con plantillas estrictas, parte de la plantilla corporativa y usa la IA solo para el texto. Y si tu charla es muy corta (cinco minutos), a veces escribir cuatro diapositivas a mano es más rápido que revisar un borrador.
 
 ## Una rutina de 45 minutos para tu próxima charla
 

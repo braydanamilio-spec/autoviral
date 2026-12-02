@@ -14,7 +14,8 @@ anchors: MCP server tutorial|MCP server|build an MCP server|MCP tool|MCP for beg
 sources: MCP architecture overview|https://modelcontextprotocol.io/docs/learn/architecture;;Build an MCP server|https://modelcontextprotocol.io/docs/develop/build-server;;Claude Code overview|https://code.claude.com/docs/en/overview;;MCP documentation home|https://modelcontextprotocol.io
 related: mcp, agents, safety, n8n-tutorial-beginners
 level: Intermediate
-verified: 2026-12-08
+value: A runnable read-only Python MCP server with host config plus a threat checklist, written for a first tool that cannot do harm.
+verified: 2026-12-02
 ---
 
 Tomás has used AI assistants for months, but they always stop at the edge of the chat window. They cannot look at his task list or check a small file on his laptop. One weekend he decides to give an assistant exactly one new ability: reading a short list of tasks from a text file. Nothing that can delete, send or change anything. He starts the connection, asks "What is due this week?", and watches the assistant call his tool and answer with his own data. It is a small moment, and it explains MCP better than any diagram.
@@ -107,6 +108,73 @@ A server is code that acts for an AI, so apply the same caution you would to any
 ## Where to go next
 
 Once the first tool works, you can add a second tool, expose a file as a resource or write a prompt template. You can also see how coding assistants use servers: the [Claude Code overview](https://code.claude.com/docs/en/overview) lists MCP among the ways to extend it, and our [Claude Code guide](@guide:claude-code) covers the basics. If you prefer a no-code route to connect apps, the [n8n tutorial for beginners](@guide:n8n-tutorial-beginners) shows a different approach. For a wider view of free tools to practise with, see the [best free AI tools](@guide:best-free-ai-tools).
+
+## Go deeper: a runnable read-only server and a threat checklist
+
+Here is the "task list" tool from Tomás's story. It is adapted from the official Python quickstart (Python 3.10+ and a recent Python MCP SDK, per the [build guide](https://modelcontextprotocol.io/docs/develop/build-server)). SDK names change between releases, so compare the imports with the current guide; we adapted it but have not tested it on every SDK version.
+
+```python
+# tasks_server.py - one read-only tool. Replace the placeholder path.
+import logging
+from pathlib import Path
+
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+
+logger = logging.getLogger(__name__)      # stderr only: never print() in a stdio server
+mcp = MCPServer("tasks")
+TASKS_FILE = Path("/ABSOLUTE/PATH/TO/tasks.txt")   # placeholder
+
+@mcp.tool()
+def list_tasks(max_lines: int = 50) -> str:
+    """List tasks from the user's task file. Read-only. Use when asked what is due."""
+    if not 1 <= max_lines <= 200:
+        raise ToolError("max_lines must be between 1 and 200.")
+    try:
+        lines = TASKS_FILE.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        raise ToolError("Cannot read the task file.")
+    logger.info("list_tasks called")
+    return "\n".join(lines[:max_lines]) or "The task list is empty."
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+
+Register it in a host such as Claude Desktop, whose config uses a `mcpServers` entry with a command and arguments (paths are placeholders):
+
+```json
+{
+  "mcpServers": {
+    "tasks": {
+      "command": "uv",
+      "args": ["--directory", "/ABSOLUTE/PATH/TO/PROJECT", "run", "tasks_server.py"]
+    }
+  }
+}
+```
+
+### Why this design is safe-ish
+
+The path is fixed in code, not supplied by the model, so it cannot be steered to another file. The argument is bounded, errors are readable, and the description says when to use the tool. Never accept a file path from the model without confining it to one folder.
+
+### Decision framework: custom server or something else?
+
+| Need | Better choice |
+| --- | --- |
+| One local file or script for yourself | A small stdio server like this |
+| Standard app integration | An existing server from a source you trust, after reading its code |
+| Scheduled, rule-based chores | A fixed workflow instead of an agent |
+
+### Threat checklist before you add a second tool
+
+1. Does any tool both read untrusted text and write or send anything? Separate them.
+2. Is every argument validated and bounded?
+3. Could the output contain instructions? Treat tool output as data.
+4. Are secrets in environment variables, not code?
+5. Do approvals stay on for anything that changes state?
+
+**When this advice does NOT apply.** If you only want to use ready-made servers, you do not need to write one. And a stdio server on your laptop is a learning setup; a shared remote server needs authentication, logging and review beyond this checklist.
 
 Before you give any assistant a new power, read the [AI agents checklist](@res:agents), which helps you decide what an agent may do, what needs approval and what should stay off limits.
 

@@ -11,10 +11,11 @@ tagkeys: llm|language-model|basics
 flow: Văn bản được chia thành token>Mô hình tính xác suất>Chọn token tiếp theo>Lặp lại nhiều lần>Thành câu trả lời
 glance: Cốt lõi=Dự đoán token tiếp theo|Học từ=Lượng văn bản rất lớn|Điểm yếu=Có thể nói sai rất tự tin
 anchors: LLM là gì|mô hình ngôn ngữ lớn|LLM hoạt động thế nào|mô hình ngôn ngữ
-sources: Google Developers: Introduction to Large Language Models|https://developers.google.com/machine-learning/crash-course/llm;;OpenAI Docs: Embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Claude Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+sources: Google Developers: Introduction to Large Language Models|https://developers.google.com/machine-learning/crash-course/llm;;OpenAI Docs: Embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Claude Docs: Reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 related: tokens, context, hallucination, prompt-engineering-guide
+value: A runnable 15-line temperature/softmax demo that shows why identical prompts give different answers, a cost-and-latency reading of the one-token-at-a-time loop, and a decision table for when an LLM is the wrong tool.
 level: Người mới
-verified: 2026-12-15
+verified: 2026-12-02
 ---
 
 Trong lớp học tiếng Việt, cô giáo hay cho trò chơi nối từ: cô nói "hôm nay trời", cả lớp đồng thanh "nắng". Chẳng ai cần hiểu thiên văn học, các em chỉ đoán từ hợp lý tiếp theo dựa trên những gì đã nghe. Bây giờ hãy tưởng tượng một bạn học sinh đã đọc lượng sách báo khổng lồ và chơi trò nối từ đó hàng triệu lần mỗi ngày. Về bản chất, đó là điều xảy ra bên trong ChatGPT, Claude hay Gemini.
@@ -69,12 +70,52 @@ Nguyên nhân gốc là LLM được tối ưu để tạo văn bản hợp lý,
 
 Mỗi lần trả lời, LLM chỉ "thấy" lượng văn bản nằm trong cửa sổ ngữ cảnh của nó, gồm cả lời nhắc của bạn, tin nhắn trước đó và tài liệu bạn đính kèm. Khi vượt giới hạn, các phần cũ bị cắt hoặc tóm tắt. Bạn có thể đọc chi tiết trong bài [cửa sổ ngữ cảnh](@guide:context). Đây cũng là lý do ở các hệ thống hỏi đáp tài liệu, người ta tìm trước đoạn liên quan rồi mới đưa vào ngữ cảnh, kỹ thuật được nhắc đến trong [tài liệu embeddings của OpenAI](https://developers.openai.com/api/docs/guides/embeddings).
 
+## Đi sâu hơn: vòng lặp từng token và hệ quả thực tế
+
+**Nhiệt độ làm gì, thấy bằng mắt.** Sau mỗi bước, mô hình cho mỗi token ứng viên một điểm (logit), rồi chuyển thành xác suất bằng hàm softmax. Temperature chia các điểm đó trước khi chuyển. Đoạn mã dưới (Python 3, chỉ thư viện chuẩn; các logit là số minh họa của chúng tôi, không phải của mô hình thật) cho thấy hiệu ứng:
+
+```python
+# temperature_demo.py - xem nhiệt độ (temperature) thay đổi xác suất chọn token
+import math
+
+# logit giả định cho 4 token ứng viên sau "Hôm nay trời" (số minh họa, không phải của mô hình thật)
+logits = {"nắng": 3.0, "mưa": 2.0, "đẹp": 1.5, "lạnh": 0.5}
+
+def softmax(logits, temperature):
+    scaled = [v / temperature for v in logits.values()]
+    m = max(scaled)                                  # trừ max để tránh tràn số
+    exps = [math.exp(v - m) for v in scaled]
+    total = sum(exps)
+    return {tok: e / total for tok, e in zip(logits, exps)}
+
+for t in (0.5, 1.0, 2.0):
+    probs = softmax(logits, t)
+    print(f"temperature={t}:", {k: round(v, 2) for k, v in probs.items()})
+```
+
+Kết quả chạy thử: ở 0.5 token "nắng" chiếm khoảng 84%, ở 2.0 chỉ còn khoảng 42% và các token khác có cơ hội cao hơn. Nhiệt độ thấp cho câu trả lời ổn định hơn, nhiệt độ cao đa dạng hơn nhưng dễ lạc đề. Đó là lý do cùng một prompt có thể cho kết quả khác nhau. Tên và khoảng giá trị tham số khác nhau giữa các nhà cung cấp, hãy xem tài liệu API của nhà cung cấp bạn dùng.
+
+**Hệ quả về chi phí và độ trễ.** Vì mỗi token được sinh ra tuần tự và đưa lại vào mô hình, câu trả lời 300 token đòi hỏi 300 bước sinh, nên câu trả lời dài chậm hơn và thường tốn hơn câu ngắn. Phần chữ bạn gửi vào (prompt, tài liệu) cũng tính vào token. Nhiều dịch vụ tính phí theo token vào và token ra; con số cụ thể phải xem trang giá của nhà cung cấp. Muốn giảm tốn kém khi gửi lại một phần dài lặp đi lặp lại, xem bài [prompt caching](@guide:caching).
+
+**Khi nào KHÔNG nên dùng LLM:**
+
+| Việc | Công cụ phù hợp hơn |
+| --- | --- |
+| Tính toán chính xác, tổng hợp số liệu | Bảng tính hoặc mã, LLM chỉ giúp viết công thức |
+| Tra cứu sự kiện mới, giá hôm nay | Nguồn gốc hoặc tính năng tìm kiếm có dẫn nguồn |
+| Quy tắc cố định, cần kết quả giống hệt mỗi lần | Mã thông thường, if-else |
+| Cần chứng minh kết quả đúng | Kiểm thử hoặc người chuyên môn |
+
+**Hiểu lầm hay gặp:** "LLM tra cứu cơ sở dữ liệu rồi trả lời" (thường là không, trừ khi sản phẩm có công cụ tìm kiếm); "hỏi lại cùng câu thì sẽ ra cùng đáp án" (không nhất thiết); "nó đã nói chắc chắn nghĩa là đúng" (giọng tự tin không phải bằng chứng).
+
+**Khi mô tả "chỉ đoán token tiếp theo" không đủ:** đó là mô tả cho cơ chế sinh văn bản. Sản phẩm thực tế còn có huấn luyện bổ sung, công cụ bên ngoài, tìm kiếm và đôi khi các bước suy luận ẩn, nên hành vi của một sản phẩm chat không chỉ do vòng lặp này quyết định.
+
 ## Cách dùng LLM thông minh trong thực tế
 
 Khi hiểu cơ chế, bạn có vài thói quen đơn giản:
 
 - **Cho ngữ cảnh rõ ràng.** Mô hình đoán tốt hơn khi có thông tin cụ thể, vì vậy hãy nêu mục đích, người đọc và định dạng mong muốn. Xem [hướng dẫn viết prompt](@guide:prompt-engineering-guide).
-- **Cho phép nó nói không biết.** [Tài liệu hướng dẫn prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) khuyến khích đưa chỉ dẫn rõ ràng và cho mô hình lối thoát khi thiếu thông tin.
+- **Cho phép nó nói không biết.** [Tài liệu của Anthropic về giảm ảo giác](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) khuyên cho phép mô hình nói "không biết" khi thiếu thông tin.
 - **Kiểm chứng thông tin quan trọng.** Đừng dùng LLM như bách khoa toàn thư mà không đối chiếu nguồn.
 - **Đừng nhập dữ liệu nhạy cảm** khi chưa hiểu chính sách của nhà cung cấp.
 - **Thử nhiều công cụ.** Các mô hình khác nhau mạnh ở những việc khác nhau và thay đổi theo thời gian. Xem [các công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) để bắt đầu.

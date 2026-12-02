@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 La presente Informativa sulla privacy spiega come {{operator}} («noi», «nostro») tratta i dati personali quando si visita AI Step Guide (il «Sito»). Il Sito è un sito educativo statico che funge anche da punto di raccordo per i nostri canali YouTube e Facebook. È stato progettato per raccogliere il minor numero possibile di dati personali, e questa informativa descrive in linguaggio semplice che cosa significhi in concreto.
 
-In sintesi: non gestiamo account utente, commenti, pubblicità né strumenti di analisi, non utilizziamo cookie di tracciamento e non vendiamo né condividiamo le informazioni personali degli utenti. Gli unici dati che trattiamo sono i dati tecnici necessari per erogare il Sito, una piccola preferenza di lingua memorizzata nel browser dell'utente e i messaggi che l'utente sceglie di inviarci.
+In sintesi: non gestiamo account utente, commenti, pubblicità né tracciamento pubblicitario, non utilizziamo cookie di tracciamento e non vendiamo né condividiamo le informazioni personali degli utenti. Gli unici dati che trattiamo sono i dati tecnici necessari per erogare il Sito, una piccola preferenza di lingua memorizzata nel browser dell'utente e i messaggi che l'utente sceglie di inviarci. Misuriamo le visite solo con Cloudflare Web Analytics, rispettoso della privacy (senza cookie, senza tracciamento tra siti).
 
 ## 1. Chi siamo
 
@@ -38,7 +38,7 @@ Se l'utente ci contatta, ad esempio via email o tramite il modulo di contatto, r
 
 ### 2.3 Area di amministrazione riservata al titolare
 
-Il percorso /admin/ è un'area riservata al solo gestore del sito. Utilizza l'accesso con Google ed esiste unicamente per il gestore. Non è destinata ai visitatori, non c'è nulla a cui accedere e non creiamo account per i visitatori.
+Esiste un'area riservata al solo gestore del sito. Utilizza l'accesso con Google ed esiste unicamente per il gestore. Non è destinata ai visitatori, non c'è nulla a cui accedere e non creiamo account per i visitatori.
 
 ### 2.4 Che cosa avviene nel browser (preferenza di lingua)
 
@@ -63,7 +63,7 @@ Per evitare qualsiasi dubbio, alla data della presente informativa il Sito:
 - **non prevede commenti**, forum o contenuti generati dagli utenti;
 - **non prevede moduli** che raccolgano dati personali diversi dal modulo di contatto descritto alla sezione 2.2;
 - **non prevede pubblicità** né cookie o identificatori pubblicitari;
-- **non prevede strumenti di analisi** né cookie o pixel di tracciamento;
+- usa solo Cloudflare Web Analytics, rispettoso della privacy (senza cookie, senza tracciamento tra siti), e nessun altro cookie o pixel di tracciamento;
 - **non utilizza il fingerprinting** né il tracciamento tra siti diversi;
 - **non utilizza servizi di geolocalizzazione IP**;
 - **non raccoglie consapevolmente dati personali sensibili** (come dati sanitari, biometrici o finanziari) né dati relativi a minori.

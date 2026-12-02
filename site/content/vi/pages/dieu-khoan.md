@@ -49,7 +49,7 @@ Chúng tôi hoan nghênh việc trích dẫn ngắn kèm liên kết về nguồ
 Bạn đồng ý sử dụng Website hợp pháp và tôn trọng. Bạn không được:
 
 1. vi phạm pháp luật hoặc xâm phạm quyền của người khác, gồm quyền sở hữu trí tuệ và quyền riêng tư;
-2. cố gắng truy cập trái phép vào Website, khu vực quản trị tại /admin/ (chỉ dành cho người vận hành), tài khoản, máy chủ hoặc mạng;
+2. cố gắng truy cập trái phép vào Website, khu vực quản trị (chỉ dành cho người vận hành), tài khoản, máy chủ hoặc mạng;
 3. đưa mã độc, hoặc can thiệp hay làm quá tải Website, ví dụ thu thập dữ liệu tự động ở quy mô gây hại, tấn công từ chối dịch vụ hoặc khai thác lỗ hổng khi chưa được phép;
 4. vượt qua các biện pháp bảo mật hoặc kiểm soát truy cập;
 5. mạo danh bất kỳ ai hoặc xuyên tạc mối liên hệ của bạn với chúng tôi;

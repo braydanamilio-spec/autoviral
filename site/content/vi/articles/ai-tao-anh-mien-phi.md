@@ -11,10 +11,11 @@ tagkeys: image-generation|free-tools|licensing
 flow: Xác định mục đích>Viết mô tả ảnh>Tạo và chọn>Chỉnh sửa>Kiểm tra giấy phép
 glance: Công thức mô tả=Chủ thể + bối cảnh + phong cách + bố cục|Giới hạn hay gặp=Hạn mức tạo, watermark, chữ trong ảnh|Điểm cần hỏi=Quyền thương mại và bản quyền
 anchors: AI tạo ảnh miễn phí|tạo ảnh bằng AI miễn phí|công cụ AI tạo ảnh|AI vẽ ảnh miễn phí
-sources: US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;C2PA - Content provenance standard|https://c2pa.org/;;OpenAI - Image generation guide|https://platform.openai.com/docs/guides/image-generation;;Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+sources: US Copyright Office - Copyright and AI|https://www.copyright.gov/ai/;;C2PA - Content provenance standard|https://c2pa.org/;;OpenAI - Image generation guide|https://developers.openai.com/api/docs/guides/image-generation;;Google Search - Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 related: prompts, safety, best-free-ai-tools, free-ai-video-tools
 level: Người mới bắt đầu
-verified: 2026-12-30
+value: A source-choice table (AI vs stock vs own photo), a reusable image prompt that suppresses fake text, and a per-image licence log template.
+verified: 2026-12-02
 ---
 
 Thảo mở tiệm hoa nhỏ ở Cần Thơ và cần ảnh bìa cho bài đăng ngày 8/3. Cô gõ vào một công cụ tạo ảnh: "bó hoa đẹp". Kết quả là một bó hoa bóng loáng, màu rực, mà ba bông trong đó mọc ra từ cùng một cuống lạ. Lần thứ hai, cô mô tả kỹ hơn: loại hoa, ánh sáng buổi sáng, nền gỗ, chừa khoảng trống phía trên để chèn chữ. Kết quả dùng được ngay. Rồi cô tự hỏi một câu mà nhiều người bỏ qua: mình có được dùng ảnh này để bán hàng không?
@@ -97,6 +98,41 @@ Không tạo hay đăng ảnh mô phỏng người thật khi chưa được ph�
 
 Một số nền tảng và quảng cáo yêu cầu khai báo với hình ảnh chân thực. Ngoài ra, nhiều công cụ gắn siêu dữ liệu nguồn gốc theo chuẩn như [C2PA](https://c2pa.org/). Hãy đọc quy định của nơi bạn đăng, và minh bạch khi ảnh có thể khiến người xem tưởng là thật. Nếu bạn làm video, bài [AI làm video miễn phí](@guide:free-ai-video-tools) có thêm phần khai báo trên YouTube.
 
+## Đi sâu hơn: chọn nguồn ảnh và lưu bằng chứng giấy phép
+
+### Khi nào dùng ảnh AI, ảnh kho, hay tự chụp
+
+| Nhu cầu | Chọn | Đánh đổi |
+| --- | --- | --- |
+| Hình minh họa ý tưởng, nền, ảnh bìa bài viết | Ảnh AI | Nhanh, nhưng phải soát lỗi chi tiết và điều khoản |
+| Ảnh đời thường, người thật, địa điểm thật | Ảnh kho có giấy phép rõ ràng | Giấy phép rõ hơn, nhưng ít độc đáo |
+| Sản phẩm bạn bán, món ăn, cửa hàng | Tự chụp | Trung thực với khách, không rủi ro điều khoản |
+| Logo, hình thương hiệu | Thiết kế thủ công hoặc nhờ nhà thiết kế | Ảnh AI khó giữ nhất quán và có thể giống thương hiệu có sẵn |
+
+### Mẫu mô tả dùng lại (thay phần trong ngoặc vuông)
+
+```text
+[Ảnh chụp sản phẩm / minh họa phẳng / tranh màu nước] của [chủ thể cụ thể],
+[bối cảnh + thời điểm], ánh sáng [mô tả], tông màu [mô tả].
+Bố cục: góc [ngang / từ trên xuống], chừa khoảng trống [vị trí] để chèn chữ,
+tỷ lệ [1:1 / 16:9 / 9:16]. Không có chữ, không có logo trong ảnh.
+```
+
+Câu cuối "không có chữ, không có logo" giúp tránh chữ sai chính tả và logo giả. Sau khi chọn ảnh, bạn thêm chữ trong phần mềm thiết kế.
+
+### Sổ giấy phép cho mỗi ảnh
+
+Ghi vào bảng tính: tên file, công cụ và gói đã dùng, ngày tạo, prompt, link điều khoản về quyền thương mại tại ngày tạo, có người hay thương hiệu trong ảnh không, đã chỉnh sửa những gì. Sổ này có giá trị khi bạn cần chứng minh nguồn gốc ảnh, và cũng nhắc bạn rằng phần chỉnh sửa của con người là đóng góp rõ ràng nhất theo hướng dẫn của [Cơ quan Bản quyền Hoa Kỳ](https://www.copyright.gov/ai/).
+
+### Lỗi thường gặp
+
+- Dùng ảnh AI làm ảnh sản phẩm thật khiến khách nhận hàng khác mô tả.
+- Tải ảnh lưu lại bằng ảnh chụp màn hình, mất kích thước gốc, rồi in ra bị vỡ.
+- Một số công cụ gắn dữ liệu nguồn gốc theo chuẩn như [C2PA](https://c2pa.org/), nhưng dữ liệu này có thể bị mất khi bạn xuất lại hoặc nén ảnh, nên đừng coi nó là bằng chứng duy nhất.
+- Không kiểm tra điều khoản khi chuyển từ dùng cá nhân sang chạy quảng cáo.
+
+**Khi nào lời khuyên này không áp dụng:** nếu ảnh dùng cho tin tức, tài liệu pháp lý hay bất cứ thứ gì cần chứng minh là thật, không dùng ảnh AI. Với dự án thương hiệu lớn, hãy để người am hiểu pháp lý xem điều khoản, không chỉ dựa vào bài này.
+
 Khi bạn muốn ghép ảnh vào một quy trình hoàn chỉnh từ ý tưởng đến đăng bài, hãy tải [quy trình AI miễn phí](@res:free-workflow) để có sẵn khung các bước.
 
 ## Tóm tắt nhanh
@@ -119,7 +155,7 @@ Mô hình học các mẫu hình ảnh tổng quát chứ không "hiểu" cấu 
 
 ### Nên viết mô tả bằng tiếng Việt hay tiếng Anh?
 
-Nhiều công cụ hiểu tiếng Việt khá tốt (tài liệu tạo ảnh của [OpenAI](https://platform.openai.com/docs/guides/image-generation) là một ví dụ về cách mô tả yêu cầu) nhưng chất lượng khác nhau. Hãy thử cùng một mô tả bằng cả hai ngôn ngữ trên công cụ bạn dùng và chọn cách cho kết quả ổn hơn.
+Nhiều công cụ hiểu tiếng Việt khá tốt (tài liệu tạo ảnh của [OpenAI](https://developers.openai.com/api/docs/guides/image-generation) là một ví dụ về cách mô tả yêu cầu) nhưng chất lượng khác nhau. Hãy thử cùng một mô tả bằng cả hai ngôn ngữ trên công cụ bạn dùng và chọn cách cho kết quả ổn hơn.
 
 ### Làm sao tạo nhiều ảnh cùng phong cách?
 

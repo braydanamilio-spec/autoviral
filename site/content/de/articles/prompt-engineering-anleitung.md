@@ -14,7 +14,8 @@ anchors: Prompt Engineering|Prompt Engineering für Anfänger|Prompts schreiben|
 sources: Prompt engineering overview (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering;;Prompting best practices (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Glossar Generative KI (Google)|https://developers.google.com/machine-learning/glossary/generative
 related: prompts, tokens, hallucination, context
 level: Einsteiger
-verified: 2026-12-03
+verified: 2026-12-02
+value: A decision table for choosing between zero-shot, few-shot, chaining and clarifying questions, plus a copy-paste XML-tagged prompt template and a small test routine to compare prompt versions honestly.
 ---
 
 Lena sitzt vor einem leeren Chatfenster. Sie will wissen, wie sie ihrem Team eine neue Urlaubsregel erklärt. Sie probiert fünf Varianten derselben Frage aus. „Erkläre Urlaubsregeln.“ liefert einen Lexikoneintrag. „Schreib eine Mail zu Urlaubsregeln.“ liefert eine steife Mail. Erst der fünfte Versuch trifft: Er nennt Zielgruppe, Ton, Länge und ein Beispiel. Dieselbe Frage, fünf Prompts, fünf völlig verschiedene Antworten.
@@ -23,11 +24,11 @@ Genau das ist **Prompt Engineering**: die Kunst, einer KI so zu schreiben, dass 
 
 ## Was Prompt Engineering wirklich bedeutet
 
-Ein Prompt ist die Eingabe, die du an ein Sprachmodell schickst. Prompt Engineering beschreibt das gezielte Formulieren und Verbessern dieser Eingabe, damit die Antworten besser zu deinem Ziel passen. Das Google-Glossar für generative KI beschreibt es ähnlich: Man gestaltet Prompts so, dass das Modell die gewünschte Art von Antwort liefert.
+Ein Prompt ist die Eingabe, die du an ein Sprachmodell schickst. Prompt Engineering beschreibt das gezielte Formulieren und Verbessern dieser Eingabe, damit die Antworten besser zu deinem Ziel passen. Das [Google-Glossar für generative KI](https://developers.google.com/machine-learning/glossary/generative) beschreibt es ähnlich: Man gestaltet Prompts so, dass das Modell die gewünschte Art von Antwort liefert.
 
 Wichtig zu verstehen: Ein Sprachmodell liest nicht deine Gedanken. Es sieht nur den Text, den du ihm gibst, und sagt daraus wahrscheinlich passende Fortsetzungen voraus. Was du nicht schreibst, muss es raten. Jede Lücke im Prompt ist eine Einladung zum Raten, und manchmal rät das Modell daneben.
 
-Du brauchst dafür keine geheimen Zaubersprüche. Die Anbieter selbst betonen in ihren Anleitungen immer wieder dieselben Grundlagen: klare Anweisungen, ausreichend Kontext, Beispiele und ein Weg, das Ergebnis zu prüfen. Ein Teil davon hängt auch damit zusammen, wie viel Text ein Modell auf einmal verarbeiten kann. Mehr dazu findest du im Beitrag über das [Kontextfenster](@guide:context).
+Du brauchst dafür keine geheimen Zaubersprüche. Die Anbieter selbst ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)) betonen in ihren Anleitungen immer wieder dieselben Grundlagen: klare Anweisungen, ausreichend Kontext, Beispiele und ein Weg, das Ergebnis zu prüfen. Ein Teil davon hängt auch damit zusammen, wie viel Text ein Modell auf einmal verarbeiten kann. Mehr dazu findest du im Beitrag über das [Kontextfenster](@guide:context).
 
 ## Die vier Bausteine eines guten Prompts
 
@@ -115,6 +116,45 @@ Auch der Preis spielt eine Rolle: Lange Prompts verbrauchen mehr [Tokens](@guide
 
 Außerdem gilt: Sensible Daten gehören nicht in jeden Prompt. Lies vorher, wie dein Anbieter Eingaben verwendet, und beachte unsere Hinweise zum [sicheren Umgang mit KI](@guide:safety).
 
+## Vertiefung: Welche Technik wann? Und wie testest du sie?
+
+Wer Prompts regelmäßig nutzt, stellt irgendwann die Frage: Reicht ein Satz, oder lohnt sich mehr Aufwand? Diese Faustregel hilft bei der Entscheidung:
+
+| Situation | Sinnvoll | Preis dafür |
+| --- | --- | --- |
+| Einfache, einmalige Frage | Ein klarer Satz (Zero-Shot) | Kaum Aufwand, Stil bleibt dem Modell überlassen |
+| Fester Stil oder festes Ausgabeformat | Zwei bis drei unterschiedliche Beispiele (Few-Shot) | Mehr Tokens, Gefahr, dass das Modell ein Beispiel zu eng kopiert |
+| Große Aufgabe mit mehreren Teilen | Kette aus Einzelschritten | Mehr Durchläufe, dafür prüfbare Zwischenergebnisse |
+| Unklare Aufgabe, viele Annahmen | Rückfragen erlauben | Ein Hin und Her mehr, dafür weniger Raten |
+
+Diese Vorlage mit Tags kannst du kopieren. Alles in eckigen Klammern ist ein Platzhalter:
+
+```
+<aufgabe>[Was soll entstehen? Ein Verb, ein Ziel.]</aufgabe>
+<kontext>[Zielgruppe, Zweck, Rahmenbedingungen]</kontext>
+<material>[Text, Zahlen oder Notizen, mit denen gearbeitet werden soll]</material>
+<beispiel>[Ein guter Beispielausschnitt, optional]</beispiel>
+<format>[Länge, Gliederung, Sprache, du-Form oder Sie-Form]</format>
+<regeln>
+- Nutze nur Fakten aus <material>.
+- Fehlt etwas, stelle zuerst bis zu drei Rückfragen.
+- Markiere Unsicheres mit [prüfen].
+</regeln>
+```
+
+Die Tags sind keine Pflichtsyntax. Sie sorgen nur dafür, dass Material und Anweisung nicht ineinanderlaufen. Die Regel „Nutze nur Fakten aus dem Material“ senkt das Risiko erfundener Details, schließt es aber nicht aus.
+
+**Prompts ehrlich vergleichen:** Nimm drei echte Beispielaufgaben, lass jede Prompt-Version darüber laufen und bewerte die Ergebnisse mit festen Kriterien, etwa „Fakten korrekt“, „Länge eingehalten“, „Ton passt“. Ein einzelnes gutes Ergebnis beweist wenig, weil Modelle bei gleicher Eingabe unterschiedlich antworten können. OpenAI rät in seiner [Prompt-Anleitung](https://developers.openai.com/api/docs/guides/prompt-engineering) ebenfalls zu Tests und Auswertungen, wenn Prompts in Produkten laufen.
+
+**Typische Stolperfallen aus der Praxis:**
+
+- Du änderst Prompt und Material gleichzeitig und weißt danach nicht, was gewirkt hat.
+- Ein Beispiel ist so speziell, dass alle Antworten es nachahmen.
+- Widersprüchliche Regeln („kurz“ und „ausführlich“) stehen im selben Prompt.
+- Vertrauliche Daten landen im Prompt, obwohl ein anonymisierter Auszug gereicht hätte.
+
+**Wann dieser Rat nicht passt:** Für Gelegenheitsfragen ist die Vorlage übertrieben, da genügt ein guter Satz. Und wenn die Antworten trotz sauberer Prompts schlecht bleiben, liegt es oft am Modell oder am fehlenden Material, nicht am Wortlaut. Dann bringt ein weiterer Feinschliff wenig.
+
 ## Dein Prompt-Workflow für die Woche
 
 Wenn du heute anfangen willst, wähle eine wiederkehrende Aufgabe, etwa Zusammenfassungen von Meetings oder Antworten auf Standardmails. Schreibe einen Prompt nach der Vorlage, teste ihn dreimal mit unterschiedlichem Material und speichere die beste Version in einer Textdatei. Nach ein paar Wochen hast du eine kleine Bibliothek, die dir jedes Mal Zeit spart. Wie du solche Bausteine zu einem kompletten Ablauf verbindest, zeigt der Beitrag zu [kostenlosen KI-Tools im Workflow](@guide:free-workflow).
@@ -123,7 +163,7 @@ Wer tiefer einsteigen möchte, liest auch die Beschreibung von [KI-Agenten](@gui
 
 Hol dir jetzt die kostenlose [Prompt-Checkliste mit Vorlagen](@res:prompts) und probiere sie gleich an deiner nächsten Aufgabe aus. Mehr über uns erfährst du auf der Seite [Über uns](@page:about).
 
-## Key takeaways
+## Das Wichtigste auf einen Blick
 
 - Prompt Engineering heißt, dem Modell Aufgabe, Kontext, Format und Ton klar mitzugeben.
 - Je weniger das Modell raten muss, desto besser passt die Antwort.

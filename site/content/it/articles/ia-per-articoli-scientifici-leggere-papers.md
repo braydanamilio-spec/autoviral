@@ -14,7 +14,8 @@ anchors: IA per articoli scientifici|IA per leggere i paper|IA per la ricerca sc
 sources: Chat con le fonti in NotebookLM (Google)|https://support.google.com/notebooklm/answer/16179559;;API REST di Crossref|https://www.crossref.org/documentation/retrieve-metadata/rest-api/;;Contenuti generati dall'IA e Google Search|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 related: hallucination, rag, prompts, safety
 level: Intermedio
-verified: 2026-12-26
+value: A layered paper-reading protocol with a copy-paste citation-check prompt and a runnable Crossref DOI lookup command, plus a decision list of which parts of reading AI may and may not do.
+verified: 2026-12-02
 ---
 
 Sara è al primo anno di dottorato e ha davanti un paper di venti pagine, denso di formule e di tabelle. Chiede a un assistente di riassumerlo e riceve un testo ordinatissimo, con tre riferimenti bibliografici a studi "fondamentali" sul tema. Ne cerca uno e non lo trova. Nemmeno il secondo. Il riassunto era elegante, ma la bibliografia era in parte inventata. Da quel giorno Sara non chiede più "riassumi", ma legge il paper a strati e usa l'IA come guida, non come oracolo.
@@ -48,7 +49,7 @@ L'ordine conta: se parti dal riassunto finale, rischi di leggere tutto il paper 
 
 ## Come lavorare solo con le tue fonti
 
-Il modo più sicuro per ridurre le invenzioni è lavorare con strumenti che rispondono **a partire dai documenti che carichi**. Secondo il centro assistenza di Google, per esempio, [NotebookLM](https://support.google.com/notebooklm/answer/16179559) usa come citazioni brani, anche letterali, delle tue fonti, e passando il mouse sulla citazione puoi vedere il passaggio completo. La stessa pagina avverte comunque che lo strumento può sbagliare: la citazione ti aiuta a controllare, non ti dispensa dal farlo.
+Il modo più sicuro per ridurre le invenzioni è lavorare con strumenti che rispondono **a partire dai documenti che carichi**. Secondo il centro assistenza di Google (controllato il 2026-12-02), per esempio, [NotebookLM](https://support.google.com/notebooklm/answer/16179559) usa come citazioni brani, anche letterali, delle tue fonti, e passando il mouse sulla citazione puoi vedere il passaggio completo; la pagina usa anche il nome "Gemini Notebook", quindi i nomi possono cambiare. La stessa pagina avverte comunque che lo strumento può sbagliare: la citazione ti aiuta a controllare, non ti dispensa dal farlo.
 
 Questo approccio, in cui il modello risponde sulla base di documenti forniti, è vicino all'idea di [RAG](@guide:rag): cercare nei testi giusti e poi generare la risposta. Funziona meglio quando i documenti sono pertinenti e leggibili, per esempio PDF con testo selezionabile e non scansioni di cattiva qualità.
 
@@ -80,6 +81,37 @@ Una tabella ti aiuta a tenere traccia:
 | Autore, anno, titolo | sì / no | sì / no | sì / no / in parte | pagina o tabella |
 
 Se un riferimento non supera tutti i controlli, non entra nel tuo lavoro. Non esistono scorciatoie accettabili.
+
+## Approfondimento: verificare un DOI in pochi secondi
+
+L'API REST di Crossref non richiede registrazione. Dal terminale puoi interrogare un DOI e vedere i metadati registrati (sostituisci il segnaposto con il DOI da controllare):
+
+```
+curl -s "https://api.crossref.org/works/doi/[DOI]?mailto=[tua-email]"
+```
+
+La risposta è JSON: confronta `title`, `author`, `container-title` e l'anno con ciò che l'IA ha scritto. Il parametro `mailto` è facoltativo e serve a identificarti, come descritto nella documentazione. Un DOI che restituisce "Resource not found" non è registrato su Crossref: può essere inventato, ma anche appartenere a un altro registro (per esempio DataCite), quindi cercalo anche lì prima di concludere.
+
+Per le citazioni ricevute dall'IA, usa questo prompt prima di cercare a mano:
+
+```
+Per ogni riferimento che hai citato scrivi: titolo esatto, autori, anno,
+DOI e se sei sicuro che esista (sì / no / non so).
+Non aggiungere riferimenti nuovi. Se non sei sicuro, scrivi "non so".
+```
+
+Non fidarti di un "sì": serve a ordinare il lavoro (prima i "non so"), non a sostituire il controllo.
+
+**Quando fermarti.** Un criterio nostro, da adattare: se due riferimenti su cinque non superano il controllo, scarta la sessione e riparti dai documenti originali caricati, senza chiedere altre fonti.
+
+**Limiti del metodo a strati:**
+
+- I paper con molte formule o figure vengono spesso letti male da un modello: guarda tu grafici e tabelle.
+- I PDF scansionati possono perdere pezzi di testo senza avvisarti.
+- Una sintesi di un solo paper non dice se il campo è d'accordo: per quello servono revisioni sistematiche e il tuo relatore.
+- I preprint non sono ancora stati valutati da revisori: dillo nelle tue note.
+
+**Quando questo metodo non si applica.** Se devi fare una revisione sistematica con criteri formali, o lavori su dati clinici, le regole del tuo gruppo e dell'ente prevalgono su questa guida, e caricare i paper in uno strumento esterno può essere vietato.
 
 ## Cosa non delegare mai all'IA
 

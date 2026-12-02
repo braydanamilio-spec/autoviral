@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Chính sách riêng tư này giải thích cách {{operator}} ("chúng tôi") xử lý dữ liệu cá nhân khi bạn truy cập AI Step Guide ("Website"). Website là một trang giáo dục tĩnh, đồng thời là trung tâm dẫn tới các kênh YouTube và Facebook của chúng tôi. Chúng tôi thiết kế Website để thu thập ít dữ liệu cá nhân nhất có thể, và chính sách này mô tả bằng ngôn ngữ dễ hiểu điều đó có nghĩa là gì trong thực tế.
 
-Tóm lại: chúng tôi không có tài khoản người dùng, bình luận, quảng cáo hay công cụ phân tích, không dùng cookie theo dõi, và không bán hay chia sẻ thông tin cá nhân của bạn. Dữ liệu duy nhất chúng tôi xử lý là dữ liệu kỹ thuật cần thiết để cung cấp Website, một tùy chọn ngôn ngữ nhỏ lưu trong chính trình duyệt của bạn, và các tin nhắn bạn chủ động gửi cho chúng tôi.
+Tóm lại: chúng tôi không có tài khoản người dùng, bình luận, quảng cáo hay theo dõi quảng cáo, không dùng cookie theo dõi, và không bán hay chia sẻ thông tin cá nhân của bạn. Dữ liệu duy nhất chúng tôi xử lý là dữ liệu kỹ thuật cần thiết để cung cấp Website, một tùy chọn ngôn ngữ nhỏ lưu trong chính trình duyệt của bạn, và các tin nhắn bạn chủ động gửi cho chúng tôi. Chúng tôi chỉ đo lượt truy cập bằng Cloudflare Web Analytics thân thiện quyền riêng tư (không cookie, không theo dõi chéo trang).
 
 ## 1. Chúng tôi là ai
 
@@ -38,7 +38,7 @@ Nếu bạn liên hệ với chúng tôi, ví dụ qua email hoặc biểu mẫu
 
 ### 2.3 Khu vực quản trị chỉ dành cho chủ sở hữu
 
-Đường dẫn /admin/ là khu vực chỉ dành cho người vận hành. Khu vực này dùng đăng nhập Google và chỉ tồn tại cho người vận hành. Nó không dành cho khách truy cập, bạn không có gì để đăng nhập, và chúng tôi không tạo tài khoản cho khách truy cập.
+Có một khu vực chỉ dành cho người vận hành. Khu vực này dùng đăng nhập Google và chỉ tồn tại cho người vận hành. Nó không dành cho khách truy cập, bạn không có gì để đăng nhập, và chúng tôi không tạo tài khoản cho khách truy cập.
 
 ### 2.4 Điều gì xảy ra trong trình duyệt của bạn (tùy chọn ngôn ngữ)
 
@@ -63,7 +63,7 @@ Chúng tôi không thu thập dữ liệu cá nhân nào khác của khách truy
 - **không có bình luận**, diễn đàn hay nội dung do người dùng tạo;
 - **không có biểu mẫu** thu thập dữ liệu cá nhân, ngoài biểu mẫu liên hệ được mô tả ở mục 2.2;
 - **không có quảng cáo** và không có cookie hay mã định danh quảng cáo;
-- **không có công cụ phân tích**, cookie theo dõi hay pixel theo dõi;
+- chỉ dùng Cloudflare Web Analytics thân thiện quyền riêng tư (không cookie, không theo dõi chéo trang) và không có cookie hay pixel theo dõi khác;
 - **không dùng kỹ thuật nhận dạng thiết bị (fingerprinting)** hay theo dõi chéo giữa các website;
 - **không dùng dịch vụ định vị địa lý theo IP**;
 - **không cố ý thu thập dữ liệu cá nhân nhạy cảm** (như sức khỏe, sinh trắc học, tài chính) hay dữ liệu của trẻ em.

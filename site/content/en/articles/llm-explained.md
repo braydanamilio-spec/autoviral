@@ -11,10 +11,11 @@ tagkeys: llm|language-models|how-ai-works
 flow: Text becomes tokens>Model predicts next token>Repeat many times>Training shapes the guesses>Tools and checks
 glance: Core trick=Predict the next token|Learned from=Huge amounts of text|Main limit=Fluent is not the same as true
 anchors: what is an LLM|large language model|LLM explained|how LLMs work|large language models
-sources: Vaswani et al., Attention Is All You Need (arXiv)|https://arxiv.org/abs/1706.03762;;Ouyang et al., Training language models to follow instructions with human feedback (arXiv)|https://arxiv.org/abs/2203.02155;;Google for Developers: Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Anthropic: prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+sources: Vaswani et al., Attention Is All You Need (arXiv)|https://arxiv.org/abs/1706.03762;;Ouyang et al., Training language models to follow instructions with human feedback (arXiv)|https://arxiv.org/abs/2203.02155;;Google for Developers: Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: tokens, context, hallucination, prompts
 level: Beginner
-verified: 2026-12-15
+verified: 2026-12-02
+value: A runnable 15-line temperature and softmax demo that makes next-token sampling tangible, plus a decision table for when an LLM, a search engine or ordinary code is the right tool.
 ---
 
 A student once asked her teacher a fair question: "If it only guesses the next word, how can it write a whole essay?" The teacher smiled and played a game. "The cat sat on the..." The class said "mat". "Once upon a..." Everyone said "time". Then she asked them to keep going, one word at a time, for a full paragraph, and the room slowly realised that guessing the next word, over and over, can build something that looks like thought. That game is the heart of this guide to **what an LLM is**.
@@ -97,6 +98,48 @@ Understanding the mechanism leads to better habits:
 - **Verify** names, numbers, dates and citations.
 - **Iterate.** Treat the first answer as a draft and ask for improvements.
 - **Choose the right tool.** Our list of [best free AI tools](@guide:best-free-ai-tools) shows how different assistants fit different jobs, and features change often.
+
+## Go deeper: sampling, limits and the right tool
+
+**See sampling with your own eyes.** The model outputs a score (a logit) for every possible next token. A softmax turns the scores into probabilities, and temperature rescales them before sampling. This runs on any Python 3. The scores are made up for illustration, not taken from a real model:
+
+```python
+import math, random
+
+def softmax(logits, temperature=1.0):
+    scaled = [x / temperature for x in logits]
+    m = max(scaled)                      # subtract max for numeric stability
+    exps = [math.exp(x - m) for x in scaled]
+    total = sum(exps)
+    return [e / total for e in exps]
+
+tokens = ["mat", "floor", "sofa", "democracy"]
+logits = [4.0, 3.0, 2.5, -2.0]          # made-up scores
+for t in (0.2, 1.0, 2.0):
+    print(t, [f"{w}:{p:.2f}" for w, p in zip(tokens, softmax(logits, t))])
+print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
+```
+
+At temperature 0.2 "mat" gets about 0.99; at 2.0 it falls to about 0.47 and unlikely words gain share. Low temperature makes output steadier, high temperature more varied. Even at very low settings, hosted models are often not perfectly reproducible, so do not build a test that needs identical text twice.
+
+**Limits worth knowing.**
+
+- *Context cost:* in the standard transformer design, attention work grows faster than linearly with input length, which is one reason long inputs cost more and are slower. Providers bill by tokens and publish the current prices.
+- *Knowledge cutoff:* the model knows nothing after its training data ends unless a search or document tool supplies it.
+- *Fluency is not calibration:* a wrong answer and a right one can sound equally sure.
+
+**Which tool for which job**
+
+| Job | Best fit | Why |
+| --- | --- | --- |
+| Draft, rephrase, summarise supplied text | LLM | Language is its strength |
+| Look up a current fact | Search engine, or an LLM with search | Needs fresh, citable sources |
+| Exact arithmetic, dates, counts | Code or a calculator | Deterministic and testable |
+| Answers from your documents | LLM plus retrieval | Gives it the right text to read |
+
+**Pitfalls from practice:** asking for exact quotes or references from memory, trusting arithmetic written in prose, and hiding key instructions in the middle of a very long prompt.
+
+**When this advice does NOT apply.** The "predict the next token" picture is accurate for the core mechanism, but real products add training stages, tools, search and sometimes extra reasoning steps. For those systems, "it only guesses the next word" understates what the whole product does, while "it understands" overstates it.
 
 ## Practise with tokens
 

@@ -11,10 +11,11 @@ tagkeys: learn-ai|roadmap|beginners
 flow: Minggu 1 dasar>Minggu 2 prompt>Minggu 3 alat>Minggu 4 alur kerja>Evaluasi
 glance: Durasi=30 hari, sekitar 20 sampai 30 menit per hari|Syarat=tanpa coding|Hasil=satu alur kerja AI yang kamu pakai sendiri
 anchors: roadmap belajar AI|belajar AI dari nol|belajar AI untuk pemula|jalur belajar AI|rencana belajar AI
-sources: Dokumentasi Claude, praktik terbaik prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct;;OpenAI Help Center, praktik terbaik prompt|https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api;;Model Context Protocol, pengantar|https://modelcontextprotocol.io/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Dokumentasi Claude, praktik terbaik prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI Help Center, praktik terbaik prompt|https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api;;Model Context Protocol, pengantar|https://modelcontextprotocol.io/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: tokens, prompts, agents, free-workflow
 level: Pemula
-verified: 2026-12-14
+value: A choose-your-track decision table after week 3, a stated-assumption time budget, a copy-paste daily learning log, and a day-14 re-test to check learning is real.
+verified: 2026-12-02
 ---
 
 Ayu bekerja di bagian administrasi sebuah klinik di Yogyakarta. Setiap kali ada yang membicarakan AI di grup kantor, ia merasa tertinggal: ada yang bicara token, ada yang bicara agen, ada yang bicara RAG. Ia sudah menyimpan belasan tautan "untuk dibaca nanti", tetapi tidak pernah tahu mulai dari mana. Akhirnya ia memutuskan satu hal: cukup 25 menit sehari selama sebulan, dengan urutan yang jelas dan satu latihan kecil tiap hari.
@@ -94,6 +95,35 @@ Jika tiga dari empat jawabannya ya, kamu sudah berada di jalur yang benar. Untuk
 Jadwal yang terlalu ambisius biasanya gagal di minggu kedua. Coba pola sederhana ini: lima menit membaca satu konsep, lima belas menit berlatih dengan tugas nyata, lalu lima menit mencatat apa yang berhasil dan apa yang membingungkan. Catatan itu berharga karena menunjukkan pola kesulitanmu sendiri. Jika di hari tertentu kamu hanya punya sepuluh menit, kerjakan bagian latihan saja dan tunda bacaannya.
 
 Hari ketujuh, empat belas, dan dua puluh satu sebaiknya dipakai untuk mengulang. Buka kembali catatan minggu itu, ambil dua prompt terbaik, lalu coba pada tugas yang berbeda. Mengulang membuat konsep menempel, dan kamu akan sadar betapa banyak yang sudah berubah dalam cara berpikirmu tentang AI.
+
+## Go deeper: memilih jalur, menghitung waktu, dan mencatat kemajuan
+
+Setelah minggu ketiga, jalurmu bisa bercabang. Pakai tabel ini untuk memutuskan, bukan untuk membandingkan diri dengan orang lain:
+
+| Kondisi kamu | Jalur yang cocok | Alasan | Risikonya |
+| --- | --- | --- | --- |
+| Tugas utama berupa tulisan, ringkasan, analisis | Jalur pengguna: perdalam prompt dan template | Hasil cepat, biaya rendah | Terlalu bergantung pada satu asisten |
+| Sering mengulang tugas yang sama dengan langkah tetap | Jalur otomasi: pelajari agen dan alat | Menghemat waktu berulang | Butuh pengawasan manusia di tiap langkah |
+| Ingin membuat aplikasi atau skrip | Jalur pembangun: mulai dari [Claude Code](@guide:claude-code) | Kamu bisa membuat alat sendiri | Kurva belajar lebih curam |
+
+Hitungan waktu dengan asumsi yang jelas: 30 hari kali 25 menit per hari sama dengan 750 menit, atau 12,5 jam. Jika kamu hanya bisa 5 hari seminggu, totalnya sekitar 9 sampai 10 jam. Angka ini perkiraan kami untuk perencanaan, bukan hasil pengukuran terhadap pembelajar tertentu. Jadwal sebaiknya diukur ulang pada hari ke-7 sesuai kecepatanmu sendiri.
+
+Salin log harian ini ke catatanmu (placeholder dalam kurung siku):
+
+```
+Tanggal: [____]  Topik: [token / konteks / prompt / ...]
+Latihan yang kukerjakan: [satu kalimat]
+Hasil: [berhasil / setengah / gagal]
+Bukti: [tempel prompt atau hasil yang bisa dicek ulang]
+Pertanyaan yang masih mengganjal: [____]
+Besok kuulang atau lanjut: [ulang / lanjut]
+```
+
+Cara memverifikasi bahwa kamu benar-benar belajar: pada hari ke-14, ambil satu tugas dari hari ke-2 dan kerjakan ulang tanpa melihat catatan. Bandingkan hasilnya. Jika jelas lebih baik, belajarmu efektif. Jika tidak, ulangi minggu itu, bukan menambah topik baru.
+
+Jebakan yang sering muncul dalam praktik: mengganti-ganti alat tiap hari sehingga tidak ada pola yang bisa dipelajari; menyalin prompt orang lain tanpa mengujinya pada tugasmu; dan melewatkan bagian keamanan data karena terasa membosankan. Untuk sisi tata kelola, NIST AI Risk Management Framework memberi kosakata risiko, tetapi dokumen itu ditujukan bagi organisasi dan terlalu berat untuk pemula, jadi anggap sebagai bacaan opsional.
+
+Kapan roadmap ini tidak berlaku: jika kamu butuh keterampilan mendalam seperti melatih model atau membangun sistem produksi, 30 hari dengan 25 menit per hari tidak cukup, dan kamu perlu kursus terstruktur dengan matematika dan pemrograman. Roadmap ini dirancang untuk pengguna yang ingin memakai AI dengan percaya diri, bukan untuk menjadi peneliti.
 
 ## Kesalahan umum yang sebaiknya dihindari
 

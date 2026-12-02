@@ -14,7 +14,8 @@ anchors: IA per studenti|strumenti IA per studenti|intelligenza artificiale per 
 sources: Usare la chat in NotebookLM (Google)|https://support.google.com/notebooklm/answer/16179559;;Intelligenza artificiale e istruzione (UNESCO)|https://www.unesco.org/en/digital-education/artificial-intelligence;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: hallucination, prompts, safety, free-workflow
 level: Principiante
-verified: 2026-12-16
+value: A day-by-day exam-week plan where the student, not the AI, produces every answer, plus a copy-paste self-testing prompt and a decision rule for when AI help turns into passive reading.
+verified: 2026-12-02
 ---
 
 È lunedì della settimana degli esami e Luca ha quattro materie, un quaderno disordinato e poca voglia di aprire il manuale di storia contemporanea. Passa la settimana con strumenti gratuiti: carica gli appunti in un assistente per farsi spiegare i passaggi confusi, si fa generare domande di ripasso e prova a rispondere senza guardare. Il giovedì, però, gli viene la tentazione di chiedere all'IA di scrivere la sintesi per la prova orale. Si ferma: sa che la sintesi deve venire dalla sua testa, altrimenti all'esame non reggerà.
@@ -44,7 +45,7 @@ Le offerte gratuite cambiano spesso: limiti, funzioni e disponibilità variano d
 | Correttori e strumenti per scrivere | Ortografia, punteggiatura, stile | Non decidono al posto tuo cosa dire |
 | App di flashcard e pianificazione | Ripasso a intervalli, calendario | Funzionano solo se le usi con costanza |
 
-Per esempio, secondo il centro assistenza di Google, [NotebookLM](https://support.google.com/notebooklm/answer/16179559) risponde sulla base delle fonti che carichi e mostra citazioni collegate ai passaggi originali, il che ti permette di controllare da dove arriva ogni affermazione. Resta comunque uno strumento che può commettere errori: la pagina stessa lo avverte.
+Per esempio, secondo il centro assistenza di Google (controllato il 2026-12-02), [NotebookLM](https://support.google.com/notebooklm/answer/16179559) risponde sulla base delle fonti che carichi e mostra citazioni collegate ai passaggi originali, il che ti permette di controllare da dove arriva ogni affermazione. La pagina usa ora anche il nome "Gemini Notebook": i nomi cambiano, quindi cerca la funzione per quello che fa. Resta comunque uno strumento che può commettere errori: la pagina stessa lo avverte.
 
 ## Il piano per la settimana d'esame
 
@@ -80,6 +81,35 @@ Alcune attività sembrano comode da delegare, ma ti tolgono proprio l'allenament
 - **Ricerche senza fonti.** Se non puoi controllare una citazione, non usarla.
 
 L'UNESCO, nei suoi materiali sull'[intelligenza artificiale nell'istruzione](https://www.unesco.org/en/digital-education/artificial-intelligence), sottolinea un approccio centrato sulla persona: la tecnologia deve sostenere l'apprendimento, non sostituirlo. È una buona bussola anche per le decisioni di ogni giorno.
+
+## Approfondimento: uso attivo o passivo, come distinguerli
+
+Una regola pratica nostra: se dopo la sessione con l'IA non hai prodotto nulla con la tua testa (una risposta, uno schema, una spiegazione a voce), hai solo letto. Leggere sembra studio ma si ricorda poco.
+
+| Uso | Attivo o passivo | Come renderlo attivo |
+|---|---|---|
+| "Riassumimi il capitolo" | Passivo | Scrivi prima tu il riassunto e fallo criticare |
+| "Spiegami questo passaggio" | Passivo, ma utile per sbloccarti | Poi riscrivilo senza guardare |
+| "Fammi domande sugli appunti" | Attivo | Rispondi per iscritto prima di vedere la correzione |
+| "Trova i buchi nella mia risposta" | Attivo | Verifica ogni buco sul manuale |
+
+Un secondo prompt, per quando non capisci un passaggio senza farti dare la soluzione:
+
+```
+Sto studiando [materia]. Non darmi la soluzione.
+Il problema è: [testo del problema].
+Fammi 2-3 domande guida, una alla volta, per capire dove mi blocco.
+Dopo la mia risposta dimmi solo se sono sulla strada giusta.
+```
+
+**Errori frequenti nella settimana d'esame:**
+
+- Caricare tutto il manuale: le risposte diventano vaghe. Meglio un capitolo alla volta.
+- Studiare solo dal riassunto dell'IA e scoprire all'esame che mancava un punto richiesto dal docente. Confronta con il programma del corso.
+- Fidarsi di un esercizio risolto senza rifare i calcoli.
+- Usare lo strumento fino a notte fonda: il sonno pesa più di un'ora di quiz in più.
+
+**Quando questi consigli non si applicano.** Le regole sull'IA cambiano da corso a corso: alcuni docenti la vietano in certe prove, altri la richiedono. Vale sempre il regolamento del tuo istituto. E se hai difficoltà di apprendimento, strumenti e adattamenti specifici (anche non basati sull'IA) possono servire di più: parlane con il servizio di supporto del tuo ateneo o della tua scuola.
 
 ## Controlla sempre: allucinazioni e fonti
 

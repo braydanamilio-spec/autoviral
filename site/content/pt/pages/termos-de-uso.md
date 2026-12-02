@@ -49,7 +49,7 @@ Citações curtas com link para a fonte são bem-vindas, dentro dos limites das 
 Você concorda em usar o Site de forma lícita e respeitosa. Você não deve:
 
 1. violar nenhuma lei nem os direitos de ninguém, inclusive direitos de propriedade intelectual e de privacidade;
-2. tentar obter acesso não autorizado ao Site, à área administrativa em /admin/ (exclusiva do operador), a contas, servidores ou redes;
+2. tentar obter acesso não autorizado ao Site, à área administrativa (exclusiva do operador), a contas, servidores ou redes;
 3. introduzir malware nem interferir no Site ou sobrecarregá-lo, por exemplo por meio de coleta automatizada (scraping) em escala prejudicial, ataques de negação de serviço ou exploração de vulnerabilidades sem autorização;
 4. contornar controles de segurança ou de acesso;
 5. fazer-se passar por outra pessoa nem apresentar de forma falsa a sua relação conosco;

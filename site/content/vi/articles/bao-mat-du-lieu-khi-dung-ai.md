@@ -14,7 +14,8 @@ anchors: bảo mật dữ liệu khi dùng AI|quyền riêng tư khi dùng AI|b�
 sources: OpenAI - Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;Anthropic - How do I change my privacy settings|https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings;;Google - Gemini Apps Activity|https://support.google.com/gemini/answer/13278892;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: safety, hallucination, is-chatgpt-safe, best-free-ai-tools
 level: Người mới bắt đầu
-verified: 2026-12-28
+value: A risk table separating account takeover, training use, retention and injection, plus a runnable local redaction script for Vietnamese phone numbers, emails and 12-digit IDs.
+verified: 2026-12-02
 ---
 
 Tối chủ nhật, anh Dũng mở lại lịch sử ChatGPT để tìm một đoạn email cũ và giật mình. Trong hàng chục cuộc trò chuyện có bảng lương nhóm, một đoạn hợp đồng với khách, thậm chí cả ảnh chụp giấy tờ anh nhờ AI "đọc giúp". Anh chưa từng nghĩ mình đã đưa nhiều thứ nhạy cảm đến vậy. Điều anh cần không phải bỏ AI, mà là một buổi rà soát ngắn.
@@ -48,7 +49,7 @@ Mỗi nhà cung cấp đặt tên khác nhau. Bảng sau mô tả những mục 
 | Dịch vụ | Mục cần tìm | Điều cần kiểm tra |
 | --- | --- | --- |
 | ChatGPT | Settings, rồi Data Controls | Công tắc "Improve the model for everyone", cùng chế độ Temporary Chat cho cuộc trò chuyện không lưu vào lịch sử |
-| Claude | Settings, rồi Privacy | Công tắc "Help improve Claude" và chế độ trò chuyện ẩn danh |
+| Claude | Settings, rồi Privacy | Công tắc cho phép dùng cuộc trò chuyện để cải thiện mô hình (tên mục có thể thay đổi) và các chế độ riêng tư của ứng dụng nếu có |
 | Gemini | Gemini Apps Activity | Bật hoặc tắt hoạt động, thời gian tự động xóa, kiểm soát các ứng dụng được kết nối |
 
 Một vài lưu ý rút ra từ trang trợ giúp của các hãng:
@@ -89,6 +90,46 @@ Nếu công ty bạn có chính sách dùng AI, hãy làm theo chính sách đó
 ## Đừng quên rủi ro ngoài quyền riêng tư
 
 Bảo mật không chỉ là chuyện ai thấy dữ liệu của bạn. Câu trả lời của AI cũng có thể sai, và nếu bạn đưa nó vào tài liệu chính thức mà không kiểm tra thì rủi ro nằm ở chính bạn. Hãy đọc [AI bịa thông tin](@guide:hallucination) để nắm cách kiểm tra, và xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) để cân nhắc điều khoản dữ liệu trước khi chọn công cụ mới. [Khung quản lý rủi ro AI của NIST](https://www.nist.gov/itl/ai-risk-management-framework) là tài liệu tham khảo cho doanh nghiệp muốn có quy trình bài bản hơn.
+
+## Đi sâu hơn: mô hình rủi ro và script ẩn danh trước khi dán
+
+### Bốn kiểu rủi ro, mức xử lý khác nhau
+
+| Rủi ro | Ví dụ | Cách giảm hợp lý |
+| --- | --- | --- |
+| Chiếm tài khoản | Mật khẩu bị lộ, lịch sử bị đọc | Xác thực hai bước, mật khẩu riêng |
+| Dữ liệu dùng để huấn luyện | Nội dung trò chuyện mới | Tắt công tắc cải thiện mô hình, dùng trò chuyện tạm thời |
+| Lưu giữ vì vận hành, an toàn | Trò chuyện tạm thời vẫn được giữ ngắn hạn | Không dán dữ liệu nhạy cảm dù đã tắt các công tắc |
+| Chỉ dẫn độc hại qua kết nối | Trang web, email chứa lệnh giấu | Giảm quyền kết nối, giữ bước xác nhận của người |
+
+Theo trang trợ giúp hiện hành (kiểm tra ngày 2026-12-02), ChatGPT cho biết cuộc trò chuyện tạm thời có thể được giữ tới 30 ngày vì an toàn, còn Gemini mặc định tự xóa hoạt động cũ hơn 18 tháng và cho đổi sang 3 hoặc 36 tháng. Các mức này đổi theo thời gian, nên hãy xem lại trang gốc.
+
+### Script ẩn danh đơn giản (Python 3, chạy tại máy bạn)
+
+Nó thay email, số điện thoại Việt Nam và số 12 chữ số (như số căn cước) bằng nhãn trước khi bạn dán vào chatbot. Nó không bắt được tên người hay địa chỉ, nên bạn vẫn phải đọc lại.
+
+```python
+import re, sys
+RULES = [
+    (r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "[EMAIL]"),
+    (r"(?<!\d)(?:\+84|0)(?:[\s.-]?\d){9}(?!\d)", "[SDT]"),
+    (r"(?<!\d)\d{12}(?!\d)", "[SO_12_CHU_SO]"),
+]
+text = sys.stdin.read()
+for pattern, label in RULES:
+    text = re.sub(pattern, label, text)
+print(text)
+```
+
+Dùng: `python3 an_danh.py < ban_nhap.txt`. Thử trên một đoạn giả trước khi tin vào nó.
+
+### Lỗi thường gặp
+
+- Ẩn tên khách nhưng để nguyên mã đơn hàng cho phép tra ngược.
+- Tải ảnh chụp giấy tờ lên chỉ để "đọc giúp".
+- Tưởng tài khoản công ty là riêng tư, trong khi quản trị viên có thể có quyền xem theo chính sách.
+
+**Khi nào lời khuyên này không áp dụng:** nếu công ty bạn đã có công cụ AI được phê duyệt với hợp đồng xử lý dữ liệu riêng, hãy theo chính sách đó, nó có thể khác các mô tả cho tài khoản cá nhân ở trên. Và với dữ liệu chịu quy định chặt (y tế, tài chính), đừng dựa vào script này.
 
 Nếu bạn muốn một bản in sẵn để tick từng mục, hãy tải [checklist dùng AI an toàn](@res:safety) rồi dành mười phút cho mỗi tài khoản. Sau đó, đặt nhắc nhở ba tháng một lần để rà lại.
 

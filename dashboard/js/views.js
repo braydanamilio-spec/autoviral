@@ -115,7 +115,7 @@ R.settings=function(){var c=cfg(),cd=c.cadence||{long:1,short:1},tm=c.times||{},
  '<label>'+t('se_voice')+'<select class="sel" id="se-v"><option value="elevenlabs"'+(c.voice==='elevenlabs'?' selected':'')+'>ElevenLabs</option><option value="edge"'+(c.voice==='edge'?' selected':'')+'>Edge TTS (free)</option><option value="kokoro"'+(c.voice==='kokoro'?' selected':'')+'>Kokoro (free)</option></select></label>'+
  '<div><button class="btn pri" data-savesettings="1">'+t('se_save')+'</button></div></div></div>'+
  '<div class="card"><div class="form"><h3>'+t('se_links')+'</h3>'+[['site','Site'],['sitemap','Sitemap'],['github','GitHub'],['studio','YouTube Studio'],['elevenlabs','ElevenLabs']].map(function(k){return '<label>'+k[1]+'<input class="inp" id="lk-'+k[0]+'" value="'+esc(lk[k[0]]||'')+'"></label>'}).join('')+'<h3>'+t('se_shortcuts')+'</h3><div class="sub mono">'+t('se_sc')+'</div></div></div></div>'};
-window.UI={alerts:alerts,plat:plat,fmt:fmt,meter:meter,spark:spark,chName:chName,cFiltered:cFiltered,filterBar:filterBar,stPill:stPill,cfg:cfg};
+window.UI={vFiltered:vFiltered,stPill:stPill,alerts:alerts,todaySlots:todaySlots,reviewRow:reviewRow,plat:plat,fmt:fmt,meter:meter,spark:spark,chName:chName,cFiltered:cFiltered,filterBar:filterBar,stPill:stPill,cfg:cfg};
 window.VIEW_META={overview:['overview',function(){return (S.vid.filter(function(v){return v.stage==='review'}).length)}]};
 window.setSel=function(id){SEL=id};window.getSel=function(){return SEL};window.setWeek=function(n){WEEK=n===0?0:WEEK+n};
 })();

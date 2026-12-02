@@ -11,10 +11,11 @@ tagkeys: presentations|powerpoint|productivity
 flow: Write the message>Outline slides>Generate a draft>Edit and simplify>Rehearse
 glance: Best for=First drafts and structure|Start with=Your outline, not a template|Keep human=Message, facts, delivery
 anchors: AI presentation maker|AI presentation maker for PowerPoint|make slides with AI|AI PowerPoint
-sources: Create a new presentation with Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/copilot-powerpoint;;Welcome to Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NotebookLM|https://notebooklm.google/
+sources: Create a new presentation with Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/copilot-powerpoint;;Welcome to Copilot in PowerPoint (Microsoft Support)|https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Learn about Gemini Notebook (formerly NotebookLM)|https://support.google.com/notebooklm/answer/16164461
 related: prompts, free-workflow, best-free-ai-tools, ai-summarize-documents
 level: Beginner
-verified: 2026-12-23
+verified: 2026-12-02
+value: A copy-paste outline-to-slides prompt with a needs-source rule, a decision table for Copilot versus chat-outline-then-manual builds, and a fifteen-minute deck audit.
 ---
 
 Priya has a thirty-minute talk on Thursday and a long history of losing whole evenings to slide templates: choosing fonts, nudging boxes, searching for the perfect icon. This time she does it differently. She writes the message of her talk in three sentences, drafts an outline, and only then asks an AI tool to turn it into slides. The deck is not perfect, but it is a solid draft in minutes, and the evening goes to rehearsing instead of formatting.
@@ -62,9 +63,45 @@ A few more habits improve the result:
 
 ## What tools can do, and the limits
 
-Microsoft documents that Copilot in PowerPoint can create a first-draft presentation from a prompt or from a referenced file, using your theme or template. Its [support page](https://support.microsoft.com/en-us/copilot-powerpoint) also notes practical limits: it requires an eligible subscription or license, supported file types and the number of files depend on your plan, and some options are restricted. Other assistants can draft outlines, rewrite text and suggest structure, and Google's [Gemini Apps Help](https://support.google.com/gemini/answer/13275745) describes help with outlines, summaries and drafts. Because plans and features change quickly, read the current help pages for the tool you plan to use rather than relying on a feature list from months ago. Our roundup of [free AI tools](@guide:best-free-ai-tools) is a good place to try options without paying.
+Microsoft documents that Copilot in PowerPoint can create a first-draft presentation from a prompt or from a Word document, and can summarize a deck ([welcome page](https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint)). Its [support page on creating a presentation](https://support.microsoft.com/en-us/copilot-powerpoint) also notes practical limits: Copilot may not be included in your Microsoft 365 subscription or may be turned off by your organization's settings, and building from a Word file works best with clear Word Styles and, per that page when we checked on 2026-12-02, files under 24 MB. Other assistants can draft outlines, rewrite text and suggest structure, and Google's [Gemini Apps Help](https://support.google.com/gemini/answer/13275745) describes help with outlines, summaries and drafts. Because plans and features change quickly, read the current help pages for the tool you plan to use rather than relying on a feature list from months ago. Our roundup of [free AI tools](@guide:best-free-ai-tools) is a good place to try options without paying.
 
-If your talk is based on long source material, summarize it first and verify the summary. Our guide to [summarizing documents with AI](@guide:ai-summarize-documents) explains a trustworthy method, and tools built around your own sources, such as [NotebookLM](https://notebooklm.google/), can help organize the material. For student presentations, see also [AI tools for students](@guide:ai-tools-for-students).
+If your talk is based on long source material, summarize it first and verify the summary. Our guide to [summarizing documents with AI](@guide:ai-summarize-documents) explains a trustworthy method, and tools built around your own sources, such as Gemini Notebook (formerly NotebookLM, see its [help page](https://support.google.com/notebooklm/answer/16164461)), can help organize the material. For student presentations, see also [AI tools for students](@guide:ai-tools-for-students).
+
+## Go deeper: a slide-spec prompt and which route to take
+
+A spec beats a topic. Paste this after your edited outline into any assistant, replacing the angle-bracket parts.
+
+```text
+Audience: <who>. Talk length: <15 min>. Goal: <one sentence the audience should remember>.
+Make <10> slides from the outline below. For each slide output:
+1. Headline (a full sentence stating the takeaway, under 10 words)
+2. Up to 3 bullets, each under 12 words
+3. Speaker note (what I say, 2-3 sentences)
+4. Visual suggestion (chart type or diagram; no fake data)
+Rules: use ONLY facts in the outline. Where a claim needs evidence write "needs source".
+OUTLINE: <paste>
+```
+
+Which route fits you?
+
+| Situation | Route | Trade-off |
+| --- | --- | --- |
+| You have Copilot and a brand template | Generate in PowerPoint from your outline or Word file | Fast and on-brand, but you still edit; availability depends on your licence |
+| No Copilot | Chat assistant for the spec, build slides by hand | More clicks, full control, works with any free tool |
+| Talk based on long sources | Summarize and verify first, then spec | Slower start, far fewer wrong slides |
+| High-stakes or public talk | AI for outline only, you write the slides | Slowest, lowest risk |
+
+A fifteen-minute audit after generating: (1) read only the headlines in order; they should tell the story alone. (2) Delete any slide whose headline you cannot say in one breath. (3) Highlight every number and open its source. (4) Check alt text on key images. (5) Time one slide aloud and multiply by the slide count; if it overruns your slot, cut slides, not speaking speed.
+
+Pitfalls from practice:
+
+- **Inherited filler.** Generators pad with generic "benefits" slides. Delete them.
+- **Fake charts.** A visual suggestion is not data. Build charts from real figures you checked.
+- **Template mismatch.** Generated layouts may ignore your brand fonts. Apply the theme before editing, not after.
+- **Notes that read like an essay.** Speaker notes should be prompts, not a script you will read aloud.
+- **Confidential content.** Do not paste internal plans into a consumer tool without permission.
+
+**When this advice does NOT apply.** If your deck is mostly screenshots, data tables or a legal or financial presentation with strict wording, build it manually and use AI only for rehearsal questions. And for a five-minute informal talk, a plain outline on one page may beat any deck.
 
 ## Design checks that matter
 

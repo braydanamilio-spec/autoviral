@@ -14,7 +14,8 @@ anchors: RAGの作り方|RAGチュートリアル|RAGを作る|チャンク分�
 sources: Anthropic Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI Embeddings ガイド|https://developers.openai.com/api/docs/guides/embeddings;;Claude ドキュメント コンテキストウィンドウ|https://platform.claude.com/docs/en/build-with-claude/context-windows
 related: rag,context,prompts
 level: 中級
-verified: 2026-12-15
+value: A runnable ~20-line Python chunker and recall@k check you can drop onto any search function, plus a paste-vs-RAG-vs-hybrid decision table citing Anthropic's own measured retrieval numbers.
+verified: 2026-12-02
 ---
 
 総務のサトウさんの悩みは、毎日同じ質問に答えることでした。「有給の申請は何日前までですか」「出張費の精算は、どの書式ですか」。答えは社内ハンドブックに書いてあるのに、誰も分厚いPDFを開きません。そこでサトウさんは、「ハンドブックを読ませたAIに、代わりに答えてもらえないか」と考えました。
@@ -121,9 +122,7 @@ RAGは、作るより検証のほうに時間をかけるべき仕組みです�
 
 ## 運用で気をつけること
 
-RAGの土台になる「埋め込み」や「ベクトル」は、新しく学ぶ言葉が多い分野です。基本のしくみは[AIエージェントの解説](@guide:agents)とあわせて読むと、全体像がつかみやすくなります。また、検索の精度を上げる方法の最新情報は、[OpenAIの埋め込みガイド](https://developers.openai.com/api/docs/guides/embeddings)の更新も確認してください。
-
-試作がうまくいっても、そこから本番までにはいくつかの壁があります。
+検索と回答を自動で組み合わせて動かす段階になると、[AIエージェント](@guide:agents)の考え方も関わってきます。試作がうまくいっても、そこから本番までにはいくつかの壁があります。
 
 - **更新**：文書が変わったら、埋め込みも作り直します。更新の担当を決めておきます。
 - **権限**：見せてはいけない文書が、検索結果に混ざらないようにします。
@@ -132,6 +131,46 @@ RAGの土台になる「埋め込み」や「ベクトル」は、新しく学�
 - **人の確認**：重要な回答は、担当者が確認できる導線を残します。
 
 また、RAGは「ハルシネーションをゼロにする」仕組みではありません。検索がうまくいかなければ誤った根拠で答えますし、根拠があっても読み違えることがあります。回答に出典を付け、人が確かめられるようにしておくことが重要です。
+
+## さらに深く：貼るか、RAGか、ハイブリッドか
+
+最初の分かれ道は、次の表で決められます。
+
+| 文書の状況 | 選ぶ方法 |
+| --- | --- |
+| 1回の入力に余裕で収まり、更新が少ない | そのまま貼る |
+| 量が多い、更新が多い、根拠の提示が必須 | RAG |
+| 型番、条文番号など正確な語が多い | 埋め込み検索と語の一致検索（BM25）の併用 |
+
+Anthropicは自社のデータでの評価として、上位20件に正解が入らない割合が、基準の5.7%から、文脈つきの埋め込みと文脈つきBM25の併用で2.9%に下がったと報告しています。あなたの文書で同じ結果になる保証はないので、必ず自分の質問で測ってください。測る道具として、次の小さなコードを使えます（Python 3、外部ライブラリ不要です）。
+
+```python
+import re
+
+def chunk_by_heading(text, max_chars=800, overlap=100):
+    """見出し(# ～ ###)で分け、長い節は max_chars で切る（overlap文字ぶん重ねる）"""
+    chunks = []
+    for sec in re.split(r"(?m)^(?=#{1,3} )", text):
+        sec, i = sec.strip(), 0
+        while sec and i < len(sec):
+            chunks.append(sec[i:i + max_chars])
+            if i + max_chars >= len(sec):
+                break
+            i += max_chars - overlap
+    return chunks
+
+def recall_at_k(search, cases, k=3):
+    """cases: [(質問, 正解チャンクに含まれる文字列)]
+    search(質問, k) は、チャンクの文字列のリストを返す関数（自作の検索）"""
+    hit = sum(any(ans in c for c in search(q, k)) for q, ans in cases)
+    return hit / len(cases)
+```
+
+使い方は、答えが分かっている質問20個と、正解の根拠になる一節（の一部）を `cases` に入れ、`k` を1、3、5と変えて比べるだけです。k=3で取りこぼしが多いなら、回答のプロンプトではなく、チャンクの切り方や検索方法を直します。
+
+よくある失敗は3つです。(1) 検証用の質問を文書の文面からそのまま作り、検索が簡単になりすぎる。質問は、実際の利用者の言い方で作ります。(2) 文書を更新しても、古い埋め込みが残る。(3) 表や図入りのPDFが、文字にすると崩れている。
+
+この方法が当てはまらないのは、文書が短い場合や、一度きりの調べものの場合です。その場合は貼るほうが速く、確実です。また、閲覧権限が文書ごとに違う本番運用では、このコードだけでは足りません。
 
 RAGの設計と検証の流れを、1枚にまとめた[RAGチェックリスト](@res:rag)を用意しました。文書の準備から検証用の質問づくりまで、チェック項目に沿って進められます。まずは、短い文書1つと質問20個から始めて、チェックリストの順に試してみてください。
 

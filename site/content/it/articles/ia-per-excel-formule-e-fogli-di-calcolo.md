@@ -14,7 +14,8 @@ anchors: IA per Excel|IA per i fogli di calcolo|formule Excel con l'IA|corregger
 sources: Copilot in Excel (Supporto Microsoft)|https://support.microsoft.com/en-us/copilot-excel;;Gemini in Fogli Google (Guida di Google)|https://support.google.com/docs/answer/14218565;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, safety, free-workflow
 level: Principiante
-verified: 2026-12-31
+value: A formula-audit routine with a copy-paste prompt that forces the AI to list its assumptions, a test-table template with edge cases, and a decision rule for when a formula should be replaced by a pivot table or Power Query.
+verified: 2026-12-02
 ---
 
 Davide gestisce le spese di un piccolo negozio e ogni fine mese un foglio di calcolo gli restituisce un totale che non gli torna. In una cella c'è una formula lunga, scritta anni fa da un collega, e nessuno ricorda come funziona. Incolla la formula in un assistente e chiede: "Spiegami cosa fa, passo per passo". Scopre che somma anche le righe vuote di un intervallo mal impostato. Si fa proporre una correzione, la prova su cinque righe calcolate a mano e solo dopo la applica a tutta la colonna.
@@ -96,6 +97,39 @@ Un foglio di calcolo spesso contiene dati personali, stipendi, clienti, informaz
 - non inserire mai password, IBAN completi o dati sanitari.
 
 Per una panoramica più ampia leggi [usare l'IA in sicurezza](@guide:safety). Se invece vuoi inserire l'IA in una routine più larga di lavoro con strumenti gratuiti, dai un'occhiata al [flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
+
+## Approfondimento: audit di una formula prima di fidarti
+
+Chiedi all'IA non solo la formula ma anche le ipotesi su cui si regge. Questo prompt le rende esplicite:
+
+```
+Dopo la formula, elenca:
+1) le ipotesi che hai fatto sui miei dati,
+2) tre casi che la romperebbero (celle vuote, testo nei numeri, date come testo),
+3) un controllo alternativo con un metodo diverso (es. tabella pivot).
+```
+
+Poi costruisci una piccola tabella di test in un foglio a parte, con il risultato atteso calcolato a mano:
+
+| Caso | Input | Atteso (a mano) | Risultato formula | OK? |
+|---|---|---|---|---|
+| Normale | [riga tipica] | [valore] | [valore] | |
+| Cella vuota | [riga con buco] | [valore] | [valore] | |
+| Testo nel numero | "1.200 €" come testo | [valore] | [valore] | |
+| Categoria con spazio finale | "Affitto " | [valore] | [valore] | |
+
+L'ultimo caso è una causa classica di somme che non tornano: uno spazio invisibile fa fallire il confronto. Chiedi di verificare anche questo.
+
+**Formula, pivot o altro?** Una regola pratica nostra: se la stessa operazione si ripete su molti raggruppamenti (totali per categoria, per mese), una tabella pivot è più facile da controllare di dieci formule `SOMMA.SE`. Se devi pulire dati importati ogni mese, valuta Power Query in Excel invece di riscrivere formule ogni volta, ma verifica sulla guida Microsoft se è disponibile nella tua versione. Se il foglio è condiviso da più persone, evita formule che nessuno sa spiegare: documentale in una nota.
+
+**Insidie che si incontrano spesso:**
+
+- Formule in inglese incollate in un Excel italiano: errore di nome o di separatore.
+- Intervalli fissi (`C2:C100`) che ignorano le righe aggiunte dopo: usa tabelle strutturate o intervalli più ampi, e controlla.
+- Numeri memorizzati come testo, che sembrano giusti ma non si sommano.
+- Funzioni nuove che non esistono nella versione di un collega.
+
+**Quando questi consigli non si applicano.** Per modelli finanziari o fogli con conseguenze legali, un controllo a campione non basta: serve una revisione da parte di chi conosce il processo. E le funzioni di IA integrate possono modificare il file direttamente: nelle modalità che lo permettono lavora sempre su una copia.
 
 ## Errori comuni da evitare
 

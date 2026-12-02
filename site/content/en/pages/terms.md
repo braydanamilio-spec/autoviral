@@ -49,7 +49,7 @@ Short quotations with a link back to the source are welcome, within the limits o
 You agree to use the Site lawfully and respectfully. You must not:
 
 1. break any law or infringe anyone's rights, including intellectual property and privacy rights;
-2. attempt to gain unauthorised access to the Site, the administration area at /admin/ (which is for the operator only), accounts, servers or networks;
+2. attempt to gain unauthorised access to the Site, the operator's administration area (which is for the operator only), accounts, servers or networks;
 3. introduce malware, or interfere with or overload the Site, for example through automated scraping at a harmful scale, denial-of-service attacks or vulnerability exploitation without permission;
 4. circumvent security or access controls;
 5. impersonate any person or misrepresent your affiliation with us;

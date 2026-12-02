@@ -1,0 +1,43 @@
+{
+ "channel_stats": {
+  "reason": "YouTube API projects are suspended (appeal pending); subscriber/view counts need either the Data API or GrabCast analytics. Enable the public-API-key path with YT_PUBLIC_API=1 + YT_API_KEY + YT_CHANNEL_ID_<LANG>.",
+  "status": "not_connected"
+ },
+ "channels": {
+  "de": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "de"
+  },
+  "en": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "en"
+  },
+  "fr": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "fr"
+  },
+  "pt-BR": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "pt-BR"
+  },
+  "vi": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "vi"
+  }
+ },
+ "generated_at": "2026-12-02T05:24:15Z",
+ "grabcast": {
+  "autoviral_accounts": 5,
+  "reachable": true
+ },
+ "kind": "youtube",
+ "last_ok_at": "2026-12-02T05:24:15Z",
+ "mode": "grabcast",
+ "schema": 1,
+ "status": "ok"
+}

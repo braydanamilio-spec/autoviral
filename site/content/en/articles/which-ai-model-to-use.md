@@ -11,10 +11,11 @@ tagkeys: models|comparison|decision-guide
 flow: Define the task>Set constraints>Pick a tier>Test on your data>Review monthly
 glance: Method=Task first, model second|Tiers=Fast, balanced, most capable|Key test=Run your own examples
 anchors: which AI model to use|choosing an AI model|which AI model is best|how to choose an AI model
-sources: Anthropic Docs: Models overview|https://docs.anthropic.com/en/docs/about-claude/models/overview;;OpenAI Docs: Models|https://platform.openai.com/docs/models;;Google AI for Developers: Gemini models|https://ai.google.dev/gemini-api/docs/models;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Anthropic Docs: Models overview|https://platform.claude.com/docs/en/models/overview;;OpenAI Docs: Models|https://developers.openai.com/api/docs/models;;Google AI for Developers: Gemini models|https://aistudio.google.com/docs/models;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: compare, tokens, caching, context
 level: Beginner
-verified: 2026-12-31
+verified: 2026-12-02
+value: A cost-per-month calculation with stated placeholder prices, a copy-paste scoring sheet and an expected-cost-of-errors rule for deciding when to pay for a bigger model.
 ---
 
 Every few weeks a headline announces a "new best model," and Omar feels a small panic. Should he switch his whole workflow again? He spends a weekend reading comparison threads, ends up with six open tabs, and still cannot say which assistant to use for a Tuesday task: summarizing a long contract and drafting a polite reply.
@@ -27,7 +28,7 @@ Models differ in many ways at once: quality on different kinds of tasks, speed, 
 
 Public benchmarks can be useful hints, yet they test specific things under specific conditions. They rarely mirror your documents, your tone and your risk tolerance. Treat them as a way to build a shortlist, never as the verdict.
 
-Model names and versions also change quickly, which is why this guide avoids ranking products. For current lineups, go to the vendors' own pages: [Anthropic's models overview](https://docs.anthropic.com/en/docs/about-claude/models/overview), [OpenAI's models page](https://platform.openai.com/docs/models) and [Google's Gemini models page](https://ai.google.dev/gemini-api/docs/models).
+Model names and versions also change quickly, which is why this guide avoids ranking products. For current lineups, go to the vendors' own pages: [Anthropic's models overview](https://platform.claude.com/docs/en/models/overview), [OpenAI's models page](https://developers.openai.com/api/docs/models) and [Google's Gemini models page](https://aistudio.google.com/docs/models).
 
 ## Step 1: Describe the task in one sentence
 
@@ -90,6 +91,40 @@ Once you have chosen, give the decision a lifespan. Review it monthly or when so
 - **A high-stakes decision:** use the most capable option you have access to, then verify independently and involve a qualified person.
 
 If you want a side-by-side of the big assistants, read our [ChatGPT vs Claude vs Gemini comparison](@guide:compare), and for the broader toolbox see [best free AI tools](@guide:best-free-ai-tools).
+
+## Go deeper: put numbers on the decision
+
+### Estimate cost with stated assumptions
+
+If you use an API or any pay-per-use plan, cost per month is roughly: requests x (input tokens x input price + output tokens x output price). The prices below are **hypothetical placeholders**, not any vendor's real prices. Replace them with the numbers on the vendor's current pricing page.
+
+- Workload: 10,000 requests a month, each with 2,000 input tokens and 500 output tokens. That is 20 million input and 5 million output tokens.
+- Tier A (placeholder): 1 per million input, 4 per million output = 20 + 20 = 40 per month.
+- Tier B (placeholder): 5 per million input, 20 per million output = 100 + 100 = 200 per month.
+
+The gap is 160 a month. Move up a tier only if the better results are worth more than that, for example if a wrong answer costs you an hour of cleanup in even a few percent of cases. If the same long instructions repeat in every request, see [prompt caching](@guide:caching), which can change this arithmetic.
+
+### A scoring sheet you can copy
+
+```
+task: [ONE SENTENCE]       must-pass rule: [e.g. no invented numbers]
+example | model/tier | correct? (0-2) | tone ok? (0-2) | minutes to fix | seconds to reply
+1       | [A]        |                |                |                |
+1       | [B]        |                |                |                |
+```
+
+Use the same prompt for every row. Any failure of the must-pass rule disqualifies a model, whatever its other scores.
+
+### Pitfalls from practice
+
+- **Judging on one example:** a single lucky or unlucky answer proves little. Use at least three to five.
+- **Prompt tuned to one model:** you spend an hour on prompt A and then compare it unfairly against untuned prompt B.
+- **Ignoring retirement:** vendors retire older model versions on published schedules (see, for example, [Anthropic's deprecations page](https://platform.claude.com/docs/en/about-claude/model-deprecations)), so pin a version in automations and calendar a check.
+- **Data policy last:** work out account type and data terms before quality testing, not after.
+
+### When this advice does not apply
+
+If your assistant app chooses the model for you, or your employer mandates one, you cannot pick a tier, and the useful part is the test: learn what it does badly and compensate in your prompt. Prices and limits in this article are deliberately not real figures, so always check the vendors' pages.
 
 ## Grab the comparison sheet
 

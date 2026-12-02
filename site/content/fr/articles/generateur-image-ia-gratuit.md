@@ -14,7 +14,8 @@ anchors: générateur d'images IA gratuit|générateur d'images IA|générer des
 sources: US Copyright Office : copyright et intelligence artificielle|https://www.copyright.gov/ai/;;C2PA : standard d'authenticité des contenus|https://c2pa.org/;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions;;Anthropic : bonnes pratiques de prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 related: prompts, safety, free-workflow, hallucination
 level: Débutant
-verified: 2026-12-23
+value: A use-case licence-risk decision table, a copy-paste provenance log (CSV) and a structured image prompt with exclusions, so free AI images can be reused with a paper trail.
+verified: 2026-12-02
 ---
 
 Nadia prépare l'affiche de la fête de son association. Elle n'a ni graphiste ni budget, seulement une idée : une table de village sous des guirlandes, à la tombée du jour. Elle essaie un générateur d'images gratuit, tape une phrase, obtient quatre propositions dont une jolie, mais avec des mains étranges et un texte illisible sur une banderole. Après trois essais plus précis et une retouche, l'affiche est prête. Puis une question surgit : « Au fait, ai-je le droit de l'imprimer ? »
@@ -101,6 +102,48 @@ Selon le contexte, il est honnête, et parfois obligatoire, de signaler qu'une i
 ## Vos images, vos données
 
 Si vous téléversez une photo (la vôtre, celle d'un enfant, d'un client), vous la confiez à un service externe. Lisez la politique de confidentialité, évitez d'envoyer des images de personnes qui n'ont pas donné leur accord et gardez les documents d'identité hors de ces outils. Notre guide pour [utiliser l'IA en sécurité](@guide:safety) détaille ces réflexes.
+
+## Aller plus loin : un dossier de preuves et un tableau de risque
+
+### Quel risque selon l'usage ?
+
+| Usage | Point de vigilance principal | Réflexe |
+| --- | --- | --- |
+| Illustration personnelle, affiche de fête | Conditions de l'outil (offre gratuite) | Lire la page d'usage, garder une capture |
+| Publication d'un blog ou d'un réseau social | Transparence et droits de tiers | Pas de personne identifiable, pas de style d'artiste vivant |
+| Visuel de produit, emballage, publicité | Conditions commerciales de l'offre, protection juridique incertaine | Vérifier l'offre payante, avis d'un juriste |
+| Logo ou identité de marque | Protection juridique incertaine, risque de similarité avec des marques existantes | Faire créer ou retravailler par un humain, ne pas déposer tel quel |
+
+### Un journal de provenance à copier
+
+Un simple tableur suffit. Une ligne par image finale :
+
+```
+date,outil,offre,consigne,fichier,usage_prevu,conditions_lues_le,lien_conditions
+2026-12-23,[nom de l'outil],[gratuite/payante],"[consigne exacte]",affiche-v3.png,[associatif/commercial],2026-12-23,[URL des conditions]
+```
+
+Ajoutez une capture d'écran de la page des conditions dans le même dossier. Si l'outil change ses règles plus tard, vous prouvez celles qui s'appliquaient le jour de la création.
+
+### Une consigne structurée avec exclusions
+
+```
+Sujet : [une table dressée dans une rue de village]
+Moment et décor : [crépuscule, guirlandes allumées]
+Style : [illustration à l'aquarelle]
+Composition : [plan large, espace libre en haut pour le titre]
+Ambiance : [chaleureuse, tons pastel]
+À exclure : texte, logo, visage reconnaissable, marque
+```
+
+### Pièges rencontrés en pratique
+
+- **Résolution insuffisante pour l'impression** : une image correcte à l'écran devient floue sur une affiche. Vérifiez la taille avant de valider.
+- **Métadonnées perdues** : un export ou une capture peut effacer les informations d'origine ; votre journal reste alors votre seule preuve.
+- **Ressemblance involontaire** avec un personnage ou une marque : comparez à une recherche d'images avant publication.
+- **Images publiques par défaut** sur certains services gratuits : ne générez pas de contenu confidentiel.
+
+**Quand ces conseils ne s'appliquent pas.** Pour un usage strictement privé (fond d'écran, carte de vœux familiale), ce niveau de documentation est excessif. À l'inverse, pour un enjeu commercial important, aucun tableau générique ne remplace l'avis d'un juriste, et les règles (conditions des outils, droit applicable, obligations de transparence) évoluent : informations vérifiées le 2 décembre 2026.
 
 ## Une méthode simple pour obtenir une image utilisable
 

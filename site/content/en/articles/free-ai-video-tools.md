@@ -14,7 +14,8 @@ anchors: free AI video tools|free AI video generator|AI video maker|make a video
 sources: YouTube Help: Disclosing use of altered or synthetic content|https://support.google.com/youtube/answer/14328491;;U.S. Copyright Office: Copyright and Artificial Intelligence|https://www.copyright.gov/ai/;;Google Search Central: Using generative AI content|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Coalition for Content Provenance and Authenticity (C2PA)|https://c2pa.org/
 related: free-workflow, safety, prompts, hallucination
 level: Beginner
-verified: 2026-12-27
+verified: 2026-12-02
+value: A per-scene visual-source decision table, a copy-paste shot list, and a worked quota calculation (with stated placeholder numbers) that shows why generated clips should be the exception.
 ---
 
 Marta runs a small bakery and wants a sixty-second video that explains how her sourdough subscription works. She has no budget, no camera crew and one free evening. By midnight she has a script, a voice-over, a handful of clips and a finished export. Not everything went smoothly: one tool put a watermark on the video, another capped her daily exports, and she had to rewrite a line the voice tool kept mispronouncing.
@@ -92,6 +93,51 @@ Videos made with AI come with responsibilities that are easy to forget.
 - **Provenance:** the [C2PA standard](https://c2pa.org/) describes "content credentials" that record how media was made. Support varies by tool.
 
 For general safety habits with accounts and uploads, read [using AI safely](@guide:safety). If you publish on YouTube regularly, the [AI for YouTube creators](@guide:ai-for-youtube-creators) guide covers titles, scripts and a publishing checklist.
+
+## Go deeper: plan around the quota, not the dream
+
+The main constraint of free tiers is how many usable seconds you can generate, so plan the video backwards from that.
+
+### Choose a visual source per scene
+
+| Scene type | Best source | Why |
+| --- | --- | --- |
+| Explaining a process or product | Screen recording or animated slides | Accurate, repeatable, free |
+| Concept or mood shot | Generated clip or licensed stock | Generation is acceptable when small errors will not mislead |
+| Anything with legible text | Text added in your editor | Generators often garble letters |
+| People, hands, a real place | Your own footage | Generated people drift and can mislead |
+
+### A worked example with stated assumptions
+
+These numbers are placeholders, not any tool's real limits. Replace them with your plan's figures.
+
+- Target: 60 seconds, about ten scenes of six seconds.
+- Assume you generate only half the scenes, so five clips.
+- Assume a free tier gives 5 generations per day and you need about 3 attempts per usable clip.
+- Generations needed: 5 clips x 3 attempts = 15, which is 3 days of quota.
+
+Cut the generated scenes to two, and the same project fits in one day. Often the right fix is not a better prompt but fewer generated scenes.
+
+### A shot list you can copy
+
+```
+scene | seconds | narration line      | visual source        | licence noted? | text to add in editor
+1     | 6       | [LINE FROM SCRIPT]  | screen recording     | own work       | [TITLE]
+2     | 6       | [LINE]              | stock clip [SITE]    | [LINK/TERMS]   | none
+```
+
+Fill one row per scene before you generate anything. It doubles as your licence record.
+
+### Pitfalls from practice
+
+- Music can trigger automatic copyright claims on some platforms, so use a track whose licence you can document.
+- Voice tools often mispronounce names and acronyms. Spell them phonetically in the script, then listen to the whole take.
+- Burned-in captions cannot be edited later. Keep a separate caption file when your editor allows it.
+- Keep your script, project file and exports. If a tool changes its terms, you can rebuild.
+
+### When this advice does not apply
+
+If you need a consistent on-screen character, realistic people, or ad-grade polish, free generated clips will frustrate you. Record real footage or budget for a paid plan after checking its terms.
 
 ## A quick checklist before you publish
 

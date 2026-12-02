@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Diese Datenschutzerklärung erläutert, wie {{operator}} („wir“, „uns“) personenbezogene Daten verarbeitet, wenn Sie AI Step Guide (die „Website“) besuchen. Die Website ist ein statisches Bildungsangebot und zugleich die zentrale Anlaufstelle für unsere YouTube- und Facebook-Kanäle. Wir haben sie so gestaltet, dass möglichst wenige personenbezogene Daten anfallen. Diese Erklärung beschreibt in verständlicher Sprache, was das in der Praxis bedeutet.
 
-Kurz gefasst: Wir betreiben keine Nutzerkonten, keine Kommentarfunktion, keine Werbung und keine Analysedienste, wir setzen keine Tracking-Cookies ein und wir verkaufen Ihre personenbezogenen Daten weder noch geben wir sie zu Werbezwecken weiter. Wir verarbeiten lediglich technische Daten, die für die Auslieferung der Website erforderlich sind, eine kleine Spracheinstellung in Ihrem eigenen Browser sowie Nachrichten, die Sie uns freiwillig senden.
+Kurz gefasst: Wir betreiben keine Nutzerkonten, keine Kommentarfunktion, keine Werbung und kein Werbe-Tracking, wir setzen keine Tracking-Cookies ein und wir verkaufen Ihre personenbezogenen Daten weder noch geben wir sie zu Werbezwecken weiter. Wir verarbeiten lediglich technische Daten, die für die Auslieferung der Website erforderlich sind, eine kleine Spracheinstellung in Ihrem eigenen Browser sowie Nachrichten, die Sie uns freiwillig senden. Besuche messen wir nur mit dem datenschutzfreundlichen Cloudflare Web Analytics (keine Cookies, kein seitenübergreifendes Tracking).
 
 ## 1. Wer wir sind (Verantwortlicher)
 
@@ -38,7 +38,7 @@ Wenn Sie uns kontaktieren, zum Beispiel per E-Mail oder über das Kontaktformula
 
 ### 2.3 Administrationsbereich nur für den Betreiber
 
-Der Pfad /admin/ ist ein Bereich ausschließlich für den Betreiber. Er nutzt die Anmeldung über Google. Er richtet sich nicht an Besucher, es gibt dort nichts, wofür Sie sich anmelden könnten, und wir legen für Besucher keine Konten an.
+Es gibt einen Bereich ausschließlich für den Betreiber. Er nutzt die Anmeldung über Google. Er richtet sich nicht an Besucher, es gibt dort nichts, wofür Sie sich anmelden könnten, und wir legen für Besucher keine Konten an.
 
 ### 2.4 Was in Ihrem Browser geschieht (Spracheinstellung)
 
@@ -63,7 +63,7 @@ Zur Klarstellung: Zum Stand dieser Erklärung gilt für die Website Folgendes:
 - es gibt **keine Kommentare**, Foren oder nutzergenerierten Inhalte;
 - es gibt **keine Formulare**, die personenbezogene Daten erheben, außer dem in Abschnitt 2.2 beschriebenen Kontaktformular;
 - es gibt **keine Werbung** und keine Werbe-Cookies oder -Kennungen;
-- es gibt **keine Analysedienste** und keine Tracking-Cookies oder Pixel;
+- nutzt nur die datenschutzfreundliche Reichweitenmessung Cloudflare Web Analytics (keine Cookies, kein seitenübergreifendes Tracking) und keine weiteren Tracking-Cookies oder Pixel;
 - wir setzen **kein Fingerprinting** und kein websiteübergreifendes Tracking ein;
 - wir nutzen **keine IP-Geolokalisierungsdienste**;
 - wir erheben **wissentlich keine sensiblen personenbezogenen Daten** (etwa Gesundheits-, biometrische oder Finanzdaten) und keine Daten von Kindern.

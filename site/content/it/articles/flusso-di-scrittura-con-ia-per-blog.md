@@ -14,7 +14,8 @@ anchors: flusso di scrittura con IA|scrivere per il blog con l'IA|flusso di lavo
 sources: Linee guida di Google sui contenuti generati dall'IA|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Panoramica sul prompt engineering (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Guida al prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: prompts, hallucination, free-workflow, safety
 level: Intermedio
-verified: 2026-12-11
+value: A role-split table plus a copy-paste claim-extraction prompt and a claim register template, with a decision rule for when to skip the AI draft entirely.
+verified: 2026-12-02
 ---
 
 Giulia gestisce un piccolo blog di cucina regionale. Una domenica sera chiede a un assistente di scrivere un articolo sul ragù e lo pubblica quasi senza toccarlo. Due giorni dopo una lettrice le scrive: la "ricetta tradizionale" citata nel testo attribuiva a una città un piatto che non c'entra nulla, con tanto di anno inventato. Giulia capisce una cosa semplice: quando scrive l'IA, la responsabilità di ogni frase resta sua.
@@ -88,13 +89,46 @@ Se il testo finale potrebbe essere stato scritto da chiunque, non è ancora pron
 
 ## Trasparenza e rischi da tenere d'occhio
 
-Google osserva che indicare come è stato creato un contenuto, per esempio come è stata usata l'automazione, può dare contesto ai lettori. Decidi una regola per il tuo blog e applicala con coerenza. Ricorda inoltre che:
+Google suggerisce di valutare se aggiungere informazioni su come è stato creato un contenuto, per esempio come è stata usata l'automazione: può dare contesto ai lettori. Decidi una regola per il tuo blog e applicala con coerenza. Ricorda inoltre che:
 
 - non devi incollare nel prompt dati personali di terzi o informazioni riservate: vedi [usare l'IA in sicurezza](@guide:safety);
 - le immagini e i testi generati vanno controllati anche per diritti e correttezza;
 - le regole dei motori di ricerca e delle piattaforme cambiano: controlla le pagine ufficiali invece di fidarti di consigli vecchi.
 
 Per costruire un sistema completo con strumenti senza costi, trovi un percorso nel [flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
+
+## Approfondimento: il registro delle affermazioni e quando non usare la bozza dell'IA
+
+Il passo 4 funziona solo se lo rendi meccanico. Dopo la bozza, usa questo prompt per estrarre ciò che va controllato:
+
+```
+Leggi la bozza qui sotto. Restituisci una tabella con una riga per ogni
+affermazione verificabile (nomi, date, cifre, citazioni, funzioni di prodotti).
+Colonne: affermazione | tipo | frase originale | da dove la deduci
+(scrivi "non so" se non hai una fonte).
+Non correggere nulla e non aggiungere informazioni nuove.
+
+<bozza>
+[incolla qui la bozza]
+</bozza>
+```
+
+La colonna "da dove la deduci" è utile soprattutto quando scrive "non so": quelle righe sono le più a rischio. Poi tieni un registro tuo, anche in un foglio:
+
+| Affermazione | Fonte aperta (URL) | Cosa dice davvero | Data controllo | Esito |
+|---|---|---|---|---|
+| [es. nome del piatto, anno] | [link] | [citazione breve o parafrasi] | [data] | ok / corretto / tolto |
+
+**Quando conviene saltare la bozza dell'IA.** Usa questa regola semplice: se l'articolo si regge su un'esperienza che solo tu hai (una prova, un'intervista, un errore), scrivi tu il primo getto e usa l'IA solo per scaletta e rilettura. Se invece è un tema di consultazione con molti fatti, la bozza dell'IA è comoda, ma il carico di verifica cresce con il numero di fatti: più sono, più tempo serve.
+
+**Errori tipici di questo flusso:**
+
+- Chiedere all'IA di "aggiungere fonti": può produrre riferimenti dall'aspetto credibile ma inesistenti. Le fonti le cerchi tu.
+- Verificare un fatto con la stessa IA che lo ha scritto: non è un controllo indipendente.
+- Riscrivere solo lo stile e lasciare intatti gli errori di contenuto.
+- Aggiornare l'articolo senza ripetere il controllo delle fonti citate.
+
+**Quando questo metodo non si applica.** Per un post personale o un diario dove non fai affermazioni fattuali, il registro è eccessivo. E se pubblichi per un'azienda o in un settore regolato (salute, finanza), servono le procedure di revisione della tua organizzazione, non solo questo flusso.
 
 ## Un calendario editoriale semplice
 

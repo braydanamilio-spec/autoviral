@@ -11,10 +11,11 @@ tagkeys: summarize|documents|prompts
 flow: Preparar o arquivo>Definir o público>Resumir por partes>Conferir com o original>Entregar em uma página
 glance: Método=resumir por partes e depois juntar|Risco=número trocado ou ressalva omitida|Regra=cada afirmação importante volta ao original
 anchors: resumir PDF com IA|resumir documentos com IA|resumo de PDF|resumir relatórios com IA
-sources: Envio de arquivos ao Claude (ajuda)|https://support.claude.com/en/articles/8241126;;Suporte a PDF na API do Claude|https://platform.claude.com/docs/en/build-with-claude/pdf-support;;Perguntas frequentes do plano gratuito do ChatGPT|https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq;;NotebookLM|https://notebooklm.google/
+sources: Envio de arquivos ao Claude (ajuda)|https://support.claude.com/en/articles/8241126;;Suporte a PDF na API do Claude|https://platform.claude.com/docs/en/build-with-claude/pdf-support;;Lost in the Middle: How Language Models Use Long Contexts (arXiv)|https://arxiv.org/abs/2307.03172;;NotebookLM|https://notebooklm.google/
 related: context, hallucination, prompts, rag
 level: Iniciante
-verified: 2026-12-23
+value: A map-reduce summarization prompt pair plus a tested shell loop that checks every number in an AI summary against the PDF text, and a rule for when not to summarize at all.
+verified: 2026-12-02
 ---
 
 A Patrícia tinha uma reunião às nove da manhã e um relatório anual de muitas páginas sem ter lido. Na noite anterior, ela enviou o PDF a um assistente e pediu "um resumo". Saiu um texto bonito, mas genérico: dizia que a empresa "teve um bom ano" e que havia "desafios pela frente". Ela refez o pedido, desta vez dizendo para quem era o resumo, o que importava e como queria o formato, e conseguiu algo bem diferente: uma página com decisões, números-chave e dúvidas para levar à reunião.
@@ -27,7 +28,7 @@ Os resumos ruins quase sempre têm a mesma origem: pedidos vagos. "Resuma este d
 
 Os outros problemas vêm da natureza dos modelos:
 
-- **Omissão.** Em textos longos, partes do meio podem receber menos atenção e ficar de fora.
+- **Omissão.** Em textos longos, partes do meio podem receber menos atenção e ficar de fora, efeito descrito no estudo [Lost in the Middle](https://arxiv.org/abs/2307.03172).
 - **Distorção.** O resumo simplifica e, ao simplificar, pode perder ressalvas, condições e exceções.
 - **Número trocado.** Valores, datas e percentuais podem ser copiados errado, principalmente de tabelas.
 - **Invenção.** Quando falta informação, o modelo pode "completar" com algo plausível, o que chamamos de [alucinação](@guide:hallucination).
@@ -105,6 +106,35 @@ Vários assistentes aceitam envio de PDF, e algumas ferramentas, como o [Noteboo
 - Não pedir a localização das informações.
 - Aceitar números sem conferir.
 - Usar o resumo como base para decisões jurídicas, financeiras ou de saúde sem revisão humana.
+
+## Para ir mais fundo: resumo em duas etapas e conferência automática de números
+
+**Etapa 1, resumir cada parte (repita por capítulo, sempre com o mesmo molde):**
+
+```
+Texto da seção [NOME DA SEÇÃO, páginas X a Y] abaixo.
+Com base apenas nele, devolva em tópicos: (a) afirmações centrais,
+(b) todos os números com unidade e período, (c) ressalvas e condições
+("exceto", "desde que", "estimativa"), (d) o que a seção deixa em aberto.
+Cada tópico termina com [página]. Se não estiver no texto: "não informado".
+```
+
+**Etapa 2, juntar:** cole só os resumos parciais e peça: "Una em um brief de uma página para [PÚBLICO]. Preserve os números e as ressalvas exatamente como estão. Aponte contradições entre as seções." Manter as ressalvas dos parciais evita que a síntese as apague.
+
+**Conferência dos números por script.** Extraia o texto do PDF (com `pdftotext -layout relatorio.pdf relatorio.txt`, do pacote Poppler), escreva em `numeros.txt` um número do resumo por linha, exatamente como aparece no relatório, e rode:
+
+```bash
+# conta quantas vezes cada número do resumo aparece no texto do PDF
+while read -r n; do printf '%s -> ' "$n"; grep -c -F -- "$n" relatorio.txt; done < numeros.txt
+```
+
+Testamos esse laço com um arquivo de exemplo: número presente devolve 1 ou mais, número ausente devolve 0. Um 0 não prova erro (o formato pode diferir, como "12,5 %"), mas manda você ao trecho certo. Se `relatorio.txt` sair vazio, o PDF é imagem: o texto precisa de OCR ou de um serviço que leia imagens, e o resumo só vale depois de conferido à vista.
+
+**Quando não resumir.** Cláusulas contratuais, bulas, laudos, normas e qualquer texto em que uma exceção muda o sentido: leia o original e use a IA só para explicar trechos específicos. Documentos de duas ou três páginas costumam ser mais rápidos de ler do que de conferir.
+
+**Armadilhas frequentes:** tabelas extraídas em ordem errada (números trocados de coluna); notas de rodapé que contêm a condição mais importante; relatórios em que o resumo executivo diz uma coisa e o anexo outra (peça para apontar contradições); limites de arquivo e de páginas que variam por serviço e plano (veja a [ajuda do Claude sobre arquivos](https://support.claude.com/en/articles/8241126), verificada em 2026-12-02, que informa limites de tamanho e de páginas por tipo de uso).
+
+**Quando este conselho NÃO se aplica.** Se o documento é confidencial e o serviço não está aprovado pela sua organização, nenhum método de resumo compensa o risco de enviá-lo. E se a decisão depende de um único número ou de uma única cláusula, vá direto ao trecho.
 
 Quando a confiança no resumo importa, passe o resultado pelo [checklist de checagem de fatos em IA](@res:hallucination) antes de compartilhar com outras pessoas.
 

@@ -120,7 +120,15 @@ def set_format(fmt):
     FORMAT = fmt
     if fmt == "16:9": W, H, MX = 1280, 720, 60; Z_HUD = (0, 0, W, 92); Z_CONTENT = (MX, 108, W - MX, 596); Z_SUB = (MX, 612, W - MX, 702)
     else: W, H, MX = 720, 1280, 40; Z_HUD = (0, 0, W, 150); Z_CONTENT = (MX, 170, W - MX, 1000); Z_SUB = (MX, 1030, W - MX, 1210)
+    ZL.update(content=Z_CONTENT, sub=Z_SUB)
+    ZK.update(content=(MX, 170, W - MX, 785) if fmt == "9:16" else Z_CONTENT, sub=(MX, 800, W - MX, 940) if fmt == "9:16" else Z_SUB)   # karaoke layout keeps ~220 px at the bottom free of captions/platform UI
     ZONES = {"hud": Z_HUD, "content": Z_CONTENT, "sub": Z_SUB}; _OFFS.clear(); BGIM = make_bg()
+
+ZL, ZK = {}, {}
+def use_zones(karaoke):
+    """Switch content/subtitle zones for the scene about to be painted (karaoke captions sit higher; legacy scene types keep the old layout)."""
+    global Z_CONTENT, Z_SUB, ZONES
+    z = ZK if karaoke else ZL; Z_CONTENT, Z_SUB = z["content"], z["sub"]; ZONES = {"hud": Z_HUD, "content": Z_CONTENT, "sub": Z_SUB}
 
 # ---------- bbox registry (collision checker) ----------
 LAY = []   # (name, (x0,y0,x1,y1), parent, zone)
@@ -224,6 +232,116 @@ def chrome(d, sc, S, t, total):
 
 BPM = 0   # music tempo (set per video); drives a subtle HUD beat pulse
 
+SUBCFG = {"karaoke": False, "mode": "chunk", "burn_in": True, "word_highlight": False}
+def sub_cfg(lang=None, fmt=None):
+    """Caption style from render/voice.json -> subtitles[format] (+ subtitles_lang_override[lang]); karaoke on for Shorts, sentence captions for longform."""
+    try: cfg = json.load(open(os.path.join(os.path.dirname(__file__), "voice.json")))
+    except Exception: cfg = {}
+    out = dict({"karaoke": False, "mode": "chunk", "burn_in": True, "word_highlight": False}, **((cfg.get("subtitles") or {}).get(fmt or FORMAT) or {}))
+    out.update(((cfg.get("subtitles_lang_override") or {}).get(lang) or {}).get(fmt or FORMAT, {}) if isinstance((cfg.get("subtitles_lang_override") or {}).get(lang), dict) else {})
+    return out
+
+def attach_timing(S, durs, aligns=None):
+    """Give every scene `_kt` = displayed words with start/end seconds (after atempo). Source: ElevenLabs character alignment when cached
+    (<mp3>.align.json), else syllable-weighted estimate inside the scene's audio length."""
+    tempo = voice_tempo(S.get("lang"))
+    for i, sc in enumerate(S["scenes"]):
+        sw = sub_words(sc.get("sub") or sc["say"]); say = sc["say"]; D = max(0.8, durs[i] - 0.45)
+        st = SUBS.align_times(say, (aligns or {}).get(i), tempo) if (aligns or {}).get(i) else None
+        if st is None: st = SUBS.est_times(say.split(), D)
+        mapped = SUBS.map_to_sub(say, st, [w for w, _, _ in sw])
+        sc["_kt"] = [dict(w=w, hl=hl, glue=g, t0=a, t1=b) for (w, hl, g), (a, b) in zip(sw, mapped)]
+
+def sub_issues(S, tag=""):
+    """Karaoke caption rules: <= 2 lines, <= 5 words per chunk, inside the caption zone (right margin kept free)."""
+    use_zones(True); out = []; z = ZONES["sub"]
+    for i, sc in enumerate(S["scenes"]):
+        if sc["v"] != "vis" or not sc.get("_kt"): continue
+        for ci, ch in enumerate(kara_chunks(sc)):
+            sz, lines, y0, lh, boxes = kara_layout(ch); n = sum(len(u["items"]) for u in ch)
+            if len(lines) > 2: out.append(f"{tag}#{i} chunk {ci}: {len(lines)} lines (max 2)")
+            if len(ch) > 5: out.append(f"{tag}#{i} chunk {ci}: {len(ch)} words (max 5)")
+            if sum(len(u["w"]) for u in ch) + len(ch) - 1 > 22: out.append(f"{tag}#{i} chunk {ci}: {sum(len(u['w']) for u in ch) + len(ch) - 1} characters (target <= 18-20)")
+            for b in boxes:
+                if b[0] < z[0] or b[2] > z[2] - 40 or b[1] < z[1] or b[3] > z[3]: out.append(f"{tag}#{i} chunk {ci}: caption box {tuple(int(v) for v in b)} outside safe caption zone {z}")
+    return out
+
+def lerpc(a, b, k): return tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3))
+
+_KFONTS = {}
+def kfont(sz):
+    """Caption font: bundled Anton (OFL, heavy condensed, covers Latin + Vietnamese) so Mac previews and Actions look the same; falls back to the bold system face."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "fonts", "Anton-Regular.ttf"); k = int(sz)
+    if k not in _KFONTS: _KFONTS[k] = ImageFont.truetype(p, k) if os.path.exists(p) else font(k, True)
+    return _KFONTS[k]
+
+def kupper(w): return w.upper() if SUBCFG.get("upper", True) else w
+
+def kara_chunks(sc):
+    """Viral-style chunks: 1-3 words, <= 18 characters, ~0.3-0.6 s each (break after sentence punctuation). Unit = word with its glued punctuation."""
+    units = []
+    for it in sc["_kt"]:
+        if it["glue"] and units: units[-1]["items"].append(it)
+        else: units.append({"items": [it]})
+    for u in units:   # a word and the punctuation glued to it are ONE item (drawn/popped together)
+        its = u["items"]; u["w"] = "".join(i["w"] for i in its); u["t0"] = its[0]["t0"]; u["t1"] = its[-1]["t1"]
+        u["items"] = [dict(w=u["w"], hl=any(i["hl"] for i in its), glue=False, t0=u["t0"], t1=u["t1"])]
+    chunks, cur = [], []
+    def n_chars(us): return sum(len(u["w"]) for u in us) + max(0, len(us) - 1)
+    for i, u in enumerate(units):
+        if cur and (len(cur) >= 3 or n_chars(cur + [u]) > 18 or (u["t1"] - cur[0]["t0"] > 0.6 and cur[-1]["t1"] - cur[0]["t0"] >= 0.3)): chunks.append(cur); cur = []
+        cur.append(u)
+        if u["w"][-1:] in SUBS.END_PUNCT or (u["w"][-1:] in SUBS.SOFT_PUNCT and len(cur) >= 2): chunks.append(cur); cur = []
+    if cur:
+        if chunks and len(cur) == 1 and len(chunks[-1]) < 3 and n_chars(chunks[-1] + cur) <= 18 and chunks[-1][-1]["w"][-1:] not in SUBS.END_PUNCT: chunks[-1] += cur
+        else: chunks.append(cur)
+    return chunks
+
+def kara_layout(chunk, scale=1.0):
+    """Lay a chunk out (<= 2 lines, centred slightly left of the platform buttons). Returns (size, lines=[[(item, x, w)]], y0, line_h, boxes)."""
+    maxw = W - 2 * MX - 60; cx = W / 2 - 18
+    for sz in (84, 76, 68, 60, 52):
+        f = kfont(sz); sp = f.getlength(" ") + 12; lines = [[]]; lw = 0.0
+        for u in chunk:
+            uw = sum(f.getlength(kupper(i["w"])) for i in u["items"])
+            if lines[-1] and lw + sp + uw > maxw: lines.append([]); lw = 0.0
+            lines[-1].append(u); lw += uw + (sp if len(lines[-1]) > 1 else 0)
+        if len(lines) <= 2 and lw <= maxw: break
+    sz = int(sz * scale); f = kfont(sz); sp = f.getlength(" ") + 12; lh = int(sz * 1.08); zone = ZONES["sub"]; y0 = (zone[1] + zone[3]) / 2 - (lh * len(lines)) / 2; out = []; boxes = []
+    for li, ln in enumerate(lines):
+        w = sum(sum(f.getlength(kupper(i["w"])) for i in u["items"]) for u in ln) + sp * (len(ln) - 1); x = cx - w / 2; row = []
+        for u in ln:
+            for it in u["items"]: iw = f.getlength(kupper(it["w"])); row.append((it, x, iw)); x += iw
+            x += sp
+        out.append(row); boxes.append((cx - w / 2 - 8, y0 + li * lh - 4, cx + w / 2 + 8, y0 + li * lh + lh + 4))
+    return sz, out, y0, lh, boxes
+
+def _outback(x, k=1.70158): x = max(0.0, min(1.0, x)); return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2
+
+def karaoke_sub(d, sc, t):
+    """Viral karaoke: 1-3 words at a time, heavy Anton caps, 7 px black outline + drop shadow, current word yellow + 1.12 pop (ease-out-back 120 ms) exactly on its start time,
+    other words white, numbers/keywords in the accent colour, instant chunk swap with an 80 ms scale-in (no fade/flash)."""
+    chunks = kara_chunks(sc)
+    if not chunks: return
+    st = [0.0] + [max(0.0, c[0]["t0"] - 0.02) for c in chunks[1:]]; ci = max([i for i in range(len(chunks)) if st[i] <= t] or [0])
+    s_in = 0.88 + 0.12 * _outback((t - st[ci]) / 0.08) if t - st[ci] < 0.08 else 1.0
+    sz, lines, y0, lh, boxes = kara_layout(chunks[ci], s_in)
+    eff = {}; prev_t0 = 0.0
+    for ln in lines:
+        for it, _, _ in ln: eff[id(it)] = prev_t0 if it["glue"] else it["t0"]; prev_t0 = eff[id(it)]   # punctuation shares the previous word's state
+    cur = max([eff[id(it)] for ln in lines for it, _, _ in ln if eff[id(it)] <= t] or [-1]); f = kfont(sz); white = (255, 255, 255)
+    for li, row in enumerate(lines):
+        y = y0 + li * lh
+        for it, x, w in row:
+            key = it["hl"] or bool(re.search(r"\d", it["w"])); is_cur = eff[id(it)] == cur
+            col = C["yellow"] if (is_cur or False) else (C["cyan"] if key else white)
+            ff, xx, yy = f, x, y
+            if is_cur: s = 1 + 0.12 * _outback((t - eff[id(it)]) / 0.12); ff = kfont(int(sz * s)); wd = ff.getlength(kupper(it["w"])); xx = x - (wd - w) / 2; yy = y - (ff.size - sz) / 2
+            txt = kupper(it["w"]); ox = d.textbbox((0, 0), txt, font=ff)[0]
+            d.text((xx - ox, yy + 6), txt, font=ff, fill=(0, 0, 0), stroke_width=9, stroke_fill=(0, 0, 0))   # soft drop shadow
+            d.text((xx - ox, yy), txt, font=ff, fill=col, stroke_width=7, stroke_fill=(0, 0, 0))
+        reg(f"sub:k{li}", boxes[li], None, "sub")
+
 def sub_words(s):
     """'plain *highlighted* plain' -> [(word, highlighted, glued_to_previous)]  (asterisks only in `sub`, never in `say`)"""
     out = []; prev_end_nonspace = False
@@ -234,7 +352,8 @@ def sub_words(s):
             else: out.append((tok, hl, prev_end_nonspace and bool(out))); prev_end_nonspace = True
     return out
 
-def subtitle(d, s, t):
+def subtitle(d, s, t, sc=None):
+    if SUBCFG["karaoke"] and SUBCFG["mode"] == "chunk" and sc is not None and sc.get("_kt") and ZONES["sub"] == tuple(ZK["sub"]) and FORMAT == "9:16": return karaoke_sub(d, sc, t)
     land = LAND(); f = font(28 if land else 34, True); words = sub_words(s); sp = f.getlength(" ")
     maxw = W - 2 * MX - 48; groups = []
     for w, hl, glue in words:   # glued words (punctuation / highlight edges) must stay with the previous word
@@ -251,14 +370,15 @@ def subtitle(d, s, t):
     pitch, hh = (44, 38) if land else (56, 52)
     blockh = pitch * len(lines) - (pitch - hh)
     y = Z_SUB[1] + (Z_SUB[3] - Z_SUB[1] - blockh) / 2 + (4 if land else 6)
-    a = ease(t * 5)
+    a = ease(t * 5); widx = 0
     for k, ln in enumerate(lines):
         w = sum(x[2] + (0 if (x[3] or i == 0) else sp) for i, x in enumerate(ln)); x0 = W / 2 - w / 2 - 16
         d.rounded_rectangle((x0, y - 6, W / 2 + w / 2 + 16, y - 6 + hh), 12, fill=SUBBG, outline=SUBLINE)
         x = W / 2 - w / 2
         for i, (word, hl, ww, glued) in enumerate(ln):
             if i and not glued: x += sp
-            d.text((x - d.textbbox((0, 0), word, font=f)[0], y), word, font=f, fill=mix(C["yellow"] if hl else SUBTXT, a)); x += ww
+            gi = widx; widx += 1; curw = (SUBCFG["word_highlight"] and sc is not None and sc.get("_kt") and gi < len(sc["_kt"]) and sc["_kt"][gi]["t0"] <= t < sc["_kt"][gi]["t1"] + 0.15)
+            d.text((x - d.textbbox((0, 0), word, font=f)[0], y), word, font=f, fill=mix(C["cyan"] if curw else (C["yellow"] if hl else SUBTXT), a)); x += ww
         reg(f"sub:line{k}", (x0, y - 6, W / 2 + w / 2 + 16, y - 6 + hh), None, "sub")
         y += pitch
 
@@ -487,7 +607,7 @@ def p_next(d, sc, t, dur):
 
 P = {"hook": p_hook, "stamp": p_stamp, "tokens": p_tokens, "big": p_big, "bar": p_bar,
      "blocks": p_blocks, "question": p_question, "checklist": p_check, "recap": p_recap, "next": p_next}
-from templates import scenes as TS, variety as VAR, kit as KIT, logos as LG
+from templates import scenes as TS, variety as VAR, kit as KIT, logos as LG, subs as SUBS
 P.update(TS.install(sys.modules[__name__]))
 _vp, KIT_KINDS = KIT.install(sys.modules[__name__]); P.update(_vp)
 ALIAS169 = {   # legacy 9:16 scene types -> compatible new templates when rendering 16:9
@@ -522,7 +642,7 @@ def content_offset(sc, S):
     global YOFF
     sc = resolve(sc)
     if sc["v"] == "vis": return 0   # vis scenes position themselves (caption stays bottom-anchored)
-    key = (FORMAT, FACE, json.dumps(sc, sort_keys=True))
+    key = (FORMAT, FACE, Z_CONTENT, json.dumps(sc, sort_keys=True))
     if key not in _OFFS:
         YOFF = 0; del LAY[:]
         im = BGIM.copy(); P[sc["v"]](OD(ImageDraw.Draw(im)), sc, 3.0, 3.5)
@@ -538,22 +658,22 @@ def kb_zoom(im, t, dur, T):
     px, py = (Z_CONTENT[0] + Z_CONTENT[2]) / 2, (Z_CONTENT[1] + Z_CONTENT[3]) / 2; dy = 2.0 * math.sin(T * 2.1); dx = 1.5 * math.sin(T * 1.3)
     return im.transform((W, H), Image.EXTENT, (px - px / s + dx, py - py / s + dy, px + (W - px) / s + dx, py + (H - py) / s + dy), Image.BICUBIC)
 
-def paint(im, sc, S, t, dur, total=0.5, T=None):
+def paint(im, sc, S, t, dur, total=0.5, T=None, subs=True):
     """One full frame; returns registered boxes. T = absolute video time (animated background, Ken-Burns, glow breathing); None for check/still."""
     global YOFF, PHASE
-    sc = resolve(sc); YOFF = content_offset(sc, S); del LAY[:]
+    sc = resolve(sc); use_zones(bool(SUBCFG["karaoke"] and SUBCFG["mode"] == "chunk" and FORMAT == "9:16" and sc["v"] == "vis" and sc.get("_kt"))); YOFF = content_offset(sc, S); del LAY[:]
     PHASE = T if T is not None else t
     if T is not None: im.paste(HAZEIM); draw_pattern(ImageDraw.Draw(im), T)
     P[sc["v"]](OD(ImageDraw.Draw(im)), sc, t, dur)
     if T is not None: im.paste(kb_zoom(im, t, dur, T))
     d = ImageDraw.Draw(im)
     chrome(d, sc, S, t, total)
-    subtitle(d, sc.get("sub") or sc["say"], t)
+    if SUBCFG["burn_in"] and subs: subtitle(d, sc.get("sub") or sc["say"], t, sc)
     return list(LAY)
 
 def dur_of(p):
     try:
-        return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode())
+        return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], stderr=subprocess.DEVNULL).decode())
     except Exception:
         return 0.0
 
@@ -567,31 +687,42 @@ def load_env():
             if "=" in ln and not ln.startswith("#"):
                 k, v = ln.strip().split("=", 1); os.environ.setdefault(k, v)
 
+EL_ERROR = {}   # last ElevenLabs failure {code, body}: reported by the audio guard (e.g. 401 quota_exceeded)
+
 def eleven(text, lang, dest):
-    """ElevenLabs TTS -> dest mp3. Silent no-op (with one warning) if key/voice missing or API refuses."""
+    """ElevenLabs TTS -> dest mp3 (+ dest.align.json with per-character timings). Tries /with-timestamps first (same character cost; used for karaoke
+    captions) and falls back to the plain endpoint if the model/plan does not support it. Silent no-op (one warning) if key/voice missing or API refuses."""
     global _el_warned
-    import urllib.request, urllib.error
+    import urllib.request, urllib.error, base64, time
     load_env()
     key = os.environ.get("ELEVENLABS_API_KEY"); voice = os.environ.get("EL_VOICE_" + lang.upper().replace("-", "_"))
     if not (key and voice): return
-    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128",
-        data=json.dumps({"text": text, "model_id": os.environ.get("EL_MODEL", "eleven_v3"),
-                         "voice_settings": {"stability": 0.5}}).encode(),
-        headers={"xi-api-key": key, "content-type": "application/json"})
-    import time
-    for attempt in range(4):   # free plan: max 2 concurrent requests -> retry with backoff
-        try:
-            data = urllib.request.urlopen(req, timeout=60).read()
-            if len(data) > 1000:
-                os.makedirs(os.path.dirname(dest), exist_ok=True)
-                open(dest, "wb").write(data)   # written only after a complete read (no empty/partial cache files)
+    body = json.dumps({"text": text, "model_id": os.environ.get("EL_MODEL", "eleven_v3"), "voice_settings": {"stability": 0.5}}).encode()
+    base = f"https://api.elevenlabs.io/v1/text-to-speech/{voice}"
+    for url, ts in ((base + "/with-timestamps?output_format=mp3_44100_128", True), (base + "?output_format=mp3_44100_128", False)):
+        req = urllib.request.Request(url, data=body, headers={"xi-api-key": key, "content-type": "application/json"})
+        for attempt in range(4):   # free plan: max 2 concurrent requests -> retry with backoff
+            try:
+                raw = urllib.request.urlopen(req, timeout=90).read(); align = None
+                if ts:
+                    j = json.loads(raw); data = base64.b64decode(j["audio_base64"]); al = j.get("alignment") or {}
+                    if al.get("characters"): align = {"text": text, "chars": al["characters"], "start": al["character_start_times_seconds"], "end": al["character_end_times_seconds"]}
+                else: data = raw
+                if len(data) > 1000:
+                    os.makedirs(os.path.dirname(dest), exist_ok=True)
+                    open(dest, "wb").write(data)   # written only after a complete read (no empty/partial cache files)
+                    if align: json.dump(align, open(dest[:-4] + ".align.json", "w"))
+                    return
+            except urllib.error.HTTPError as e:
+                if e.code == 429: time.sleep(2 + attempt * 2); continue
+                if ts: print(f"[tts] /with-timestamps unavailable ({e.code}); using plain endpoint (captions fall back to estimated word timing)"); break
+                body_ = e.read()[:400].decode("utf-8", "replace"); EL_ERROR.update(code=e.code, body=body_)
+                if not _el_warned: print("ElevenLabs refused:", e.code, body_[:200]); _el_warned = True
                 return
-        except urllib.error.HTTPError as e:
-            if e.code != 429 and not _el_warned: print("ElevenLabs refused:", e.code, e.read()[:200]); _el_warned = True
-            if e.code != 429: return
-        except Exception as e:
-            if attempt == 3 and not _el_warned: print("ElevenLabs error:", e); _el_warned = True
-        time.sleep(2 + attempt * 2)
+            except Exception as e:
+                if attempt == 3 and not _el_warned: print("ElevenLabs error:", e); _el_warned = True
+                if ts and attempt == 3: break
+            time.sleep(2 + attempt * 2)
 
 def voice_tempo(lang=None, fmt=None):
     """atempo factor from render/voice.json (per format, optional per-language override). Applied after TTS, never costs characters."""
@@ -600,14 +731,57 @@ def voice_tempo(lang=None, fmt=None):
     t = (cfg.get("lang_override") or {}).get(lang) or (cfg.get("tempo") or {}).get(fmt or FORMAT) or 1.0
     return max(0.5, min(2.0, float(t)))
 
+def scene_text(sc): return ((sc.get("tag") or TAGS.get(sc.get("tagv", sc["v"]), "")) + " " + sc["say"]).strip()
+
+GEN_CHARS = 0   # characters actually sent to ElevenLabs in this run (for the summary)
+
+def audio_key(sc, S):
+    """Cache key = sentence text (+audio tag) + voice id + model: fixing one sentence re-synthesises only that sentence; moving/inserting scenes costs nothing."""
+    load_env(); voice = os.environ.get("EL_VOICE_" + S["lang"].upper().replace("-", "_"), ""); model = os.environ.get("EL_MODEL", "eleven_v3")
+    return hashlib.sha1(f"{scene_text(sc)}|{voice}|{model}".encode()).hexdigest()[:16]
+
+def audio_store_path(sc, S): return os.path.join(os.path.dirname(__file__), "..", "out", "audio", "_by_text", audio_key(sc, S) + ".mp3")
+
+def legacy_valid(i, sc, S):
+    """Old per-script index cache (out/audio/<script>/NNN.mp3): reusable when its stamp (if any) matches the sentence, so earlier paid audio is never wasted."""
+    el = audio_cache_path(i, S); stamp = el[:-4] + ".txt"
+    return os.path.exists(el) and (not os.path.exists(stamp) or open(stamp).read().strip() == hashlib.sha1(scene_text(sc).encode()).hexdigest()[:12])
+
+def adopt_legacy(i, sc, S):
+    st = audio_store_path(sc, S)
+    if not os.path.exists(st) and legacy_valid(i, sc, S):
+        el = audio_cache_path(i, S); os.makedirs(os.path.dirname(st), exist_ok=True); shutil.copy2(el, st)
+        if os.path.exists(el[:-4] + ".align.json"): shutil.copy2(el[:-4] + ".align.json", st[:-4] + ".align.json")
+    return st
+
+def audio_cache_path(i, S):
+    return os.path.join(os.path.dirname(__file__), "..", "out", "audio", (S.get("_name") or f"tokens.{S['lang']}") + (f".v-{os.environ['VOICE_TAG'][:10]}" if os.environ.get("VOICE_TAG") else ""), f"{i:03d}.mp3")
+
+def audio_plan(S):
+    """(characters to synthesise now, cached scene count)."""
+    need = hits = 0
+    for i, sc in enumerate(S["scenes"]):
+        if os.path.exists(audio_store_path(sc, S)) or legacy_valid(i, sc, S): hits += 1
+        else: need += len(scene_text(sc))
+    return need, hits
+
+def budget_left():
+    try:
+        import tts; return tts.el_limit() - tts.el_used(), tts.el_limit(), tts.el_used()
+    except Exception: return None, None, None
+
 def get_audio(i, sc, S, work):
     """Priority: ElevenLabs mp3 (out/audio/tokens.<lang>/NNN.mp3) > macOS say > None (silent, estimated timing)."""
     w = f"{work}/{i:03d}.wav"
-    el = os.path.join(os.path.dirname(__file__), "..", "out", "audio", (S.get("_name") or f"tokens.{S['lang']}") + (f".v-{os.environ['VOICE_TAG'][:10]}" if os.environ.get("VOICE_TAG") else ""), f"{i:03d}.mp3")
-    text = ((sc.get("tag") or TAGS.get(sc.get("tagv", sc["v"]), "")) + " " + sc["say"]).strip()
-    stamp = el[:-4] + ".txt"; h = hashlib.sha1(text.encode()).hexdigest()[:12]
-    if os.path.exists(el) and os.path.exists(stamp) and open(stamp).read().strip() != h:   # script text changed since this mp3 was made
-        os.replace(el, el[:-4] + ".stale.mp3")
+    text = scene_text(sc)
+    if S.get("_mode") == "edge":   # --fallback-free: free neural voice (render/tts.py), never ElevenLabs
+        import tts
+        p, _ = tts.synth(sc["say"], S["lang"], "edge", cache_dir=os.path.join(os.path.dirname(__file__), "..", "out", "audio-edge"))
+        if p and os.path.exists(p):
+            try: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-af", f"atempo={voice_tempo(S.get('lang')):.3f}", "-ar", "44100", "-ac", "1", w], check=True, capture_output=True)
+            except (subprocess.CalledProcessError, OSError): return None
+        return w if dur_of(w) > 0.2 else None
+    el = adopt_legacy(i, sc, S)   # content-addressed store out/audio/_by_text/<hash(text|voice|model)>.mp3
     def budget_ok():   # Shorts share the monthly ElevenLabs character counter with longform (render/tts.py)
         try:
             import tts
@@ -618,20 +792,27 @@ def get_audio(i, sc, S, work):
         if budget_ok():
             eleven(text, S["lang"], el)
             if os.path.exists(el):
-                open(stamp, "w").write(h)
+                global GEN_CHARS; GEN_CHARS += len(text)
                 try:
                     import tts; tts._el_add(None, len(text))
                 except ImportError: pass
+    ap = el[:-4] + ".align.json"
     if not os.path.exists(el): fetch()
+    if os.path.exists(ap) and os.path.exists(el):
+        try: S.setdefault("_align", {})[i] = json.load(open(ap))
+        except Exception: pass
     tempo = voice_tempo(S.get("lang")); ok = False
     for attempt in (0, 1):
         if not os.path.exists(el): break
         try:   # original eleven_v3 mp3 stays in the cache; the sped-up copy lives in the work dir
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", el, "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", w], check=True, capture_output=True); ok = True; break
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", el, "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", w], check=True, capture_output=True); ok = True
+            print(f"[audio] scene {i}: {dur_of(el):.2f}s x atempo {tempo:.3f} -> {dur_of(w):.2f}s")
+            break
         except (subprocess.CalledProcessError, OSError) as ex:   # corrupt/partial cached mp3: quarantine it, refetch once, else fall back
             print(f"[audio] bad cached mp3 {os.path.basename(el)} ({type(ex).__name__}); renamed .bad"); os.replace(el, el[:-4] + ".bad.mp3")
+            if os.path.exists(ap): os.remove(ap)
             if attempt == 0: fetch()
-    if not ok and shutil.which("say"):   # macOS voice fallback; absent on Linux CI -> silent video with estimated timing
+    if not ok and shutil.which("say") and not os.environ.get("AUTOVIRAL_NO_SAY"):   # macOS voice fallback; absent on Linux CI -> silent video with estimated timing
         aiff = f"{work}/{i:03d}.aiff"
         try:
             subprocess.run(["say", "-v", S["voice"], "-r", "175", "-o", aiff, sc["say"]], capture_output=True)
@@ -651,14 +832,19 @@ def load_script(path, over=None):
         B = json.load(open(os.path.join(os.path.dirname(path), S["base"])))
         scenes = [deep_merge(bs, S["scenes"][i] if i < len(S.get("scenes", [])) else {}) for i, bs in enumerate(B["scenes"])]
         S = dict(B, **{k: v for k, v in S.items() if k not in ("scenes", "base")}); S["scenes"] = scenes; S["_name"] = name
-    st = VAR.plan(S, name.split(".")[0]); st.update({k: v for k, v in (over or {}).items() if v}); S["_style"] = st
+    st = VAR.plan(S, name.split(".")[0]); st.update({k: v for k, v in (over or {}).items() if v}); st["lang"] = S.get("lang"); S["_style"] = st
     if st["hook"] in ("hookq", "shock") and S["scenes"] and S["scenes"][0]["v"] == "hook":   # (vis scenes pick their own hook visual)
         S["scenes"][0] = dict(S["scenes"][0], v=st["hook"], tagv="hook")
+    attach_timing(S, [est_dur(sc, S.get("lang")) for sc in S["scenes"]])
     return S
 
 def apply_style(st):
     global BPM
+    global SUBCFG
     set_format(st.get("format", "9:16")); set_theme(st["theme"]); set_motion(st["motion"]); BPM = TH.MUSIC.get(st.get("music"), 0)
+    SUBCFG = sub_cfg(st.get("lang"), st.get("format", "9:16")); SUBCFG.update(st.get("subtitles") or {})
+    if opt("--karaoke"): SUBCFG["karaoke"] = opt("--karaoke") == "on"
+    if opt("--sub-mode"): SUBCFG["mode"] = opt("--sub-mode")
 
 def opt(name, default=None):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
@@ -667,6 +853,7 @@ def opt(name, default=None):
 FACE_THEMES = {"sans": "neon", "serif": "paper", "round": "sunrise", "mono": "matrix"}   # widest metrics per font face
 
 def check_scenes(tag, S, scenes, errs):
+    if any("_kt" not in sc for sc in scenes): attach_timing({"lang": S.get("lang", "en"), "scenes": scenes}, [est_dur(sc, S.get("lang", "en")) for sc in scenes])
     for i, sc in enumerate(scenes):
         for tt in (0.25, 3.0):   # early (animation) + settled state
             im = BGIM.copy(); errs += check_layout(f"{tag}#{i}({sc['v']})@{tt}", paint(im, sc, S, tt, 3.5))
@@ -683,6 +870,7 @@ def cli_check(paths):
             apply_style(dict(theme=FACE_THEMES[face], motion="pop", format=fmt, music=None))
             for p, _ in scripts:
                 S = load_script(p, dict(hook="hook")); tag = f"{os.path.basename(p)}|{fmt}|{face}"; n += check_scenes(tag, S, S["scenes"], errs)
+                if fmt == "9:16" and SUBCFG["karaoke"]: errs += sub_issues(S, tag)
                 for hk in (("hookq", "shock") if S["scenes"][0]["v"] == "hook" else ()):
                     h = dict(S["scenes"][0], v=hk); n += check_scenes(tag + f"|{hk}", S, [h], errs)
             for typ, lst in SAMPLES.items():
@@ -830,6 +1018,10 @@ def cli_direct(paths):
         if not any((x.get("visual") or {}).get("kind") == "steps" for x in sc[-6:]): w.append("no recap scene (a `steps` list in the last 6 scenes)")
         if kinds[-1] not in ("cta",) : w.append("last scene is not a cliffhanger/cta")
         print(f"{os.path.basename(p)}: {len(sc)} scenes, {total:.0f}s, {len(set(kinds))} distinct visual kinds -> " + ("OK" if not w else "; ".join(w))); bad += bool(w)
+        apply_style(S["_style"])
+        if SUBCFG["karaoke"]:
+            si_ = sub_issues(S, "karaoke")
+            if si_: w.append("caption rules: " + "; ".join(si_[:4]))
         generic = [i for i, x in enumerate(sc) if i not in (0,) and (x.get("visual") or {}).get("kind", x["v"]) not in STRUCTURAL and info_score(x, i, len(sc)) == 0]
         if len(generic) > len(sc) * .35: print(f"   WARNING: {len(generic)}/{len(sc)} scenes carry no new information (generic sentence, no number/name/command/comparison/source): {generic} -> replace with a concrete example (number, command, real screenshot, comparison)")
         errs, rows = brand_report(S, os.path.basename(p))
@@ -861,14 +1053,41 @@ def scene_timeline(durs):
 def frame_at(S, st, durs, starts, total, T, cache):
     """One composed video frame at absolute time T (scene paint + transition). Shared by the encoder, --strip and --freeze."""
     si = max(i for i in range(len(starts)) if starts[i] <= T) if T >= 0 else 0
-    sc = S["scenes"][si]; t = T - starts[si]; im = BGIM.copy(); paint(im, sc, S, t, durs[si], T / total, T); TR = TRANS_T.get(st["transition"], .35)
+    sc = S["scenes"][si]; t = T - starts[si]; im = BGIM.copy(); paint(im, sc, S, t, durs[si], T / total, T, subs=False); TR = TRANS_T.get(st["transition"], .35)
     if si > 0 and TR > 0 and t < TR:
         if cache.get("si") != si:
-            pim = BGIM.copy(); paint(pim, S["scenes"][si - 1], S, durs[si - 1], durs[si - 1], T / total, T); cache["si"] = si; cache["im"] = pim
+            pim = BGIM.copy(); paint(pim, S["scenes"][si - 1], S, durs[si - 1], durs[si - 1], T / total, T, subs=False); cache["si"] = si; cache["im"] = pim
         im = transition(cache["im"], im, ease(t / TR) if MOTION != "pop" else min(1.0, t / TR), st["transition"])
+    sc_r = resolve(sc); use_zones(bool(SUBCFG["karaoke"] and SUBCFG["mode"] == "chunk" and FORMAT == "9:16" and sc_r["v"] == "vis" and sc_r.get("_kt")))
+    if SUBCFG["burn_in"]: subtitle(ImageDraw.Draw(im), sc.get("sub") or sc["say"], t, sc_r)   # captions on top of the finished frame: never cross-faded
     return im
 
 def est_durs(S): return [est_dur(sc, S.get("lang")) for sc in S["scenes"]]
+
+def caption_cues(S, durs, starts):
+    """One cue per scene: from the first spoken word to just after the last one (word timing already includes atempo)."""
+    cues = []
+    for i, sc in enumerate(S["scenes"]):
+        kt = sc.get("_kt") or []; a = starts[i] + (max(0.0, kt[0]["t0"] - 0.05) if kt else 0.05); b = min(starts[i] + durs[i] - 0.05, starts[i] + (kt[-1]["t1"] + 0.4 if kt else durs[i] - 0.2))
+        cues.append((a, max(b, a + 0.8), SUBS.plain(sc.get("sub") or sc["say"])))
+    return cues
+
+def write_captions(S, durs, starts, out_base):
+    cues = caption_cues(S, durs, starts); SUBS.write_srt(cues, out_base + ".srt"); SUBS.write_vtt(cues, out_base + ".vtt"); return out_base + ".srt"
+
+def write_audio_stats(S, out, need, hits, wavs, durs):
+    """<video>.audio-stats.json for the workflow summary: voice mode, cache hit rate, characters generated/needed, monthly budget, tempo."""
+    left, limit, used = budget_left(); tempo = voice_tempo(S.get("lang"))
+    st = dict(script=S.get("_name"), mode=S.get("_mode"), scenes=len(S["scenes"]), cache_hits=hits, cache_hit_rate=round(hits / max(1, len(S["scenes"])), 3), chars_needed=need, chars_generated=GEN_CHARS,
+              chars_total=sum(len(scene_text(sc)) for sc in S["scenes"]), el_used=used, el_limit=limit, el_left=left, api_error=EL_ERROR or None, tempo=tempo,
+              scenes_with_audio=sum(1 for w in wavs if w), audio_seconds=round(sum(durs), 1), voice_tag=os.environ.get("VOICE_TAG") or None)
+    try: json.dump(st, open(os.path.splitext(out)[0] + ".audio-stats.json", "w"), indent=1)
+    except OSError: pass
+    print("[audio] " + json.dumps({k: v for k, v in st.items() if v is not None}))
+
+def cli_srt(path, outdir):
+    S = load_script(path); apply_style(S["_style"]); durs = est_durs(S); starts, _ = scene_timeline(durs); os.makedirs(outdir, exist_ok=True)
+    print(write_captions(S, durs, starts, os.path.join(outdir, S["_name"])), "(estimated timing; the render writes exact .srt/.vtt next to the mp4)")
 
 def cli_strip(path, start, out):
     """Contact strip: 10 frames/second for 5 seconds (50 frames) of the estimated timeline, to eyeball motion/transition smoothness."""
@@ -894,6 +1113,19 @@ def main():
     if a1 == "--check": return cli_check([x for x in sys.argv[2:] if x.endswith(".json")])
     if a1 == "--still": return cli_still(sys.argv[2], sys.argv[3], [int(x) for x in sys.argv[4].split(",")])
     if a1 == "--sheet": return cli_sheet(sys.argv[2], sys.argv[3])
+    if a1 == "--voice-sample":   # credit-saving: a new voice may be tried with ONE sentence of < 150 characters
+        lang, text = sys.argv[2], sys.argv[3]
+        if len(text) >= 150: print("ERROR: voice sample must be < 150 characters (credit-saving protocol)"); sys.exit(2)
+        if len(sys.argv) > 4: os.environ["EL_VOICE_" + lang.upper().replace("-", "_")] = sys.argv[4]
+        left, limit, used = budget_left()
+        if left is not None and len(text) > left: print(f"ERROR: ELEVENLABS BUDGET: {len(text)} needed, {left} left"); sys.exit(3)
+        dest = os.path.join(os.path.dirname(__file__), "..", "out", "voice-samples", hashlib.sha1((text + str(sys.argv[4:5])).encode()).hexdigest()[:10] + ".mp3"); eleven(text, lang, dest)
+        if not os.path.exists(dest): print("ERROR: sample failed", EL_ERROR); sys.exit(2)
+        try:
+            import tts; tts._el_add(None, len(text))
+        except ImportError: pass
+        print("sample:", dest, f"({len(text)} characters)"); return
+    if a1 == "--srt": return cli_srt(sys.argv[2], sys.argv[3])
     if a1 == "--strip": return cli_strip(sys.argv[2], float(sys.argv[3]), sys.argv[4])
     if a1 == "--freeze": return cli_freeze(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 10.0, float(sys.argv[4]) if len(sys.argv) > 4 else 6.0)
     if a1 == "--attrib": return cli_attrib([x for x in sys.argv[2:] if x.endswith(".json")])
@@ -912,12 +1144,33 @@ def main():
     src, out = sys.argv[1], sys.argv[2]
     S = load_script(src, dict(theme=opt("--theme"), format=opt("--format"), hook=opt("--hook"), motion=opt("--motion"), transition=opt("--transition"), music=opt("--music")))
     apply_style(S["_style"]); st = S["_style"]; work = tempfile.mkdtemp(prefix="vid_")
-    durs, wavs = [], []
-    for i, sc in enumerate(S["scenes"]):
-        w = get_audio(i, sc, S, work)
-        wavs.append(w)
-        durs.append((dur_of(w) if w else est_dur(sc, S.get("lang")) - 0.45) + 0.45)
-    if "--audio-only" in sys.argv: print("audio ready:", sum(1 for w in wavs if w), "/", len(wavs)); return
+    fallback_free, silent_ok = "--fallback-free" in sys.argv, "--silent-ok" in sys.argv
+    def die(msg, code=2):
+        print("ERROR: " + msg); sys.exit(code)
+    need, hits = audio_plan(S); left, limit, used = budget_left(); S["_mode"] = "elevenlabs"
+    if need and left is not None and need > left:   # stop BEFORE burning leftover credits on a partial set
+        msg = f"ELEVENLABS BUDGET: {need} characters needed for {len(S['scenes']) - hits} uncached scenes, only {left} left this month (used {used} of {limit})"
+        if fallback_free: print(f"[audio] {msg} -> free edge-tts voice for the whole video (temporary voice)"); S["_mode"] = "edge"
+        else: die(msg + ". Use --fallback-free for a temporary free voice, or wait/raise the budget.", 3)
+    if "--estimate-only" in sys.argv:   # no TTS, no render: how many characters would this run spend?
+        print(f"[estimate] {S['_name']}: {need} characters to synthesise ({len(S['scenes']) - hits}/{len(S['scenes'])} uncached scenes), cache hits {hits}; ElevenLabs budget left {left} of {limit} (used {used}); tempo x{voice_tempo(S.get('lang')):.2f}")
+        S["_mode"] = "estimate"; write_audio_stats(S, out, need, hits, [None] * len(S["scenes"]), [0.0] * len(S["scenes"])); return
+    def gen():
+        d, wv = [], []
+        for i, sc in enumerate(S["scenes"]):
+            w = get_audio(i, sc, S, work); wv.append(w); d.append((dur_of(w) if w else est_dur(sc, S.get("lang")) - 0.45) + 0.45)
+        return d, wv
+    durs, wavs = gen()
+    if not all(wavs) and S["_mode"] == "elevenlabs" and fallback_free:   # TTS failed mid-way (quota_exceeded...): redo the whole video with the free voice (one consistent voice)
+        print(f"[audio] ElevenLabs failed ({EL_ERROR or 'no audio'}) -> free edge-tts voice for the whole video (temporary voice)"); S["_mode"] = "edge"; S.pop("_align", None); durs, wavs = gen()
+    miss = [i for i, w in enumerate(wavs) if not w]
+    if miss and not silent_ok:
+        why = ("ELEVENLABS QUOTA: " + str(EL_ERROR.get("body", ""))[:300]) if "quota" in json.dumps(EL_ERROR).lower() else (f"ELEVENLABS ERROR {EL_ERROR}" if EL_ERROR else "no voice available (missing key/voice id or empty cache)")
+        write_audio_stats(S, out, need, hits, wavs, durs); die(f"AUDIO MISSING for {len(miss)}/{len(wavs)} scenes (first: {miss[:6]}). {why}. Refusing to write a silent video; pass --silent-ok to allow one.", 2)
+    if S["_mode"] == "edge":   # label temporary-voice artifacts
+        root, ext = os.path.splitext(out); out = root + ".tempvoice" + ext
+    write_audio_stats(S, out, need, hits, wavs, durs)
+    if "--audio-only" in sys.argv: print("audio ready:", sum(1 for w in wavs if w), "/", len(wavs), f"(mode={S['_mode']})"); return
     have_audio = all(wavs)
     if not have_audio: print("WARNING: no voice available -> silent video with estimated timing (add ElevenLabs mp3s to out/audio/ and re-run)")
     voice = None
@@ -931,6 +1184,7 @@ def main():
         voice = f"{work}/voice.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/l.txt", "-c", "copy", voice], check=True)
     total = sum(durs); nframes = int(total * FPS)
+    attach_timing(S, durs, S.get("_align"))   # word timing from alignment (or estimate) for karaoke captions + SRT/VTT
     music = os.path.join(os.path.dirname(__file__), "..", "assets", "music", f"{st.get('music')}.mp3")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     if voice:
@@ -949,6 +1203,7 @@ def main():
     rc = enc.wait()
     if rc != 0 or not os.path.exists(out) or os.path.getsize(out) < 1000:
         print(f"ERROR: ffmpeg encode failed (exit {rc}); {out} is missing or truncated"); sys.exit(1)
-    print(f"{out}: {total:.1f}s, {nframes} frames, style={st}")
+    starts_, _ = scene_timeline(durs); cap = write_captions(S, durs, starts_, os.path.splitext(out)[0])
+    print(f"{out}: {total:.1f}s, {nframes} frames, style={st}, captions={cap}, karaoke={'on' if SUBCFG['karaoke'] else 'off'} ({'alignment' if S.get('_align') else 'estimated'} word timing)")
 
 if __name__ == "__main__": main()

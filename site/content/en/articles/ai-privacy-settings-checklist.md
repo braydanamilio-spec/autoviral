@@ -11,10 +11,11 @@ tagkeys: privacy|settings|safety
 flow: Open settings>Check training>Review memory>Clean history>Set habits
 glance: Time needed=About ten minutes|Covers=ChatGPT, Claude, Gemini|Key idea=Settings plus habits
 anchors: AI privacy settings checklist|AI privacy settings|ChatGPT privacy settings|AI privacy checklist
-sources: OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq;;Claude Privacy Center: Is my data used for model training?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;Google Gemini Help: Gemini Apps Activity|https://support.google.com/gemini/answer/13278892;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;Claude Privacy Center: Is my data used for model training?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;Google Gemini Help: Gemini Apps Activity|https://support.google.com/gemini/answer/13278892;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: safety, hallucination, context, prompts
 level: Beginner
-verified: 2026-12-28
+verified: 2026-12-02
+value: A copy-paste local redaction script and a green/amber/red data-classification table, built on settings details we re-verified against provider help pages on 2026-12-02.
 ---
 
 Sam opens a chat assistant to polish a message to a landlord and, halfway through, realizes the conversation includes a home address, a lease number and a phone number. He closes the tab and wonders: where did that text just go, who can see it, and is it being used to train anything? He has used the same account for a year and never opened its settings.
@@ -54,15 +55,15 @@ The names below come from the providers' help pages at the time of writing, but 
 
 ### ChatGPT
 
-OpenAI's help pages describe a **Data controls** area in Settings. Turning off the option called "Improve the model for everyone" excludes new conversations from model training, and the setting applies across the devices on your account. Memory is a separate control from model training, so check both. **Temporary Chats** do not create or update memories and are not used to improve models, according to OpenAI's documentation. Business, Enterprise and Edu workspaces are described as not using content for training by default. Read the current [OpenAI data controls page](https://help.openai.com/en/articles/7730893-data-controls-faq) for details, including how feedback buttons can affect a conversation.
+OpenAI's help pages describe a **Data controls** area in Settings. On personal Free, Plus and Pro workspaces, sharing for model improvement is on by default, and you can turn off "Improve the model for everyone" while keeping your history. The setting applies across your devices. Memory is a separate control, so check both. **Temporary chats** do not appear in history, do not create or update memories and are not used to improve models, though OpenAI says they may be kept for up to 30 days for safety purposes. Business and Enterprise workspaces are covered by separate terms. Read the current [OpenAI data controls page](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) for details, including how feedback buttons can affect a conversation.
 
 ### Claude
 
-On consumer plans, Anthropic provides a privacy setting named "Help improve Claude" under Settings, then Privacy. When it is off, Anthropic says new chats and coding sessions will not be used for future model training, though data already used in training runs stays in those models. Incognito chats are described as excluded from improvement even when the setting is on, and conversations flagged by safety systems may still be used for safety work. Commercial products such as Claude for Work and the API are covered by separate terms. See the [Claude privacy center](https://privacy.claude.com/) for the current text.
+On consumer plans (Free, Pro, Max), Anthropic lets you choose whether your chats and coding sessions may be used to improve Claude, in the Privacy settings; its help page currently calls this Model Improvement. Incognito chats are not used to improve Claude even when that setting is on, and conversations flagged for safety review may still be used for safety work. Commercial products such as Claude for Work and the API are covered by separate terms. See the [Claude privacy center](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) for the current text.
 
 ### Gemini
 
-Google's Gemini help describes **Gemini Apps Activity**, also called Keep Activity, which controls whether your conversations are saved to your Google account. Adults generally have it on by default. When it is off, Google states conversations can still be kept for a short period, up to 72 hours at the time of writing, to provide the service and process feedback. There are also auto-delete options and a "turn off and delete" choice. Work and school accounts may not let you change these settings. Check Google's [Gemini Apps Activity help page](https://support.google.com/gemini/answer/13278892).
+Google's Gemini help describes **Gemini Apps Activity**, also called Keep Activity, which controls whether your conversations are saved to your Google account. Defaults depend on your account and region. When it is off, Google says conversations can still be kept for a limited period to provide the service and process feedback, so read the page for the current duration. There are also auto-delete options and a "turn off and delete" choice. Work and school accounts may not let you change these settings. Check Google's [Gemini Apps Activity help page](https://support.google.com/gemini/answer/13278892).
 
 ## A comparison to keep in mind
 
@@ -86,6 +87,54 @@ Settings are half the job. The rest is what you type.
 - **Mind long chats.** What you wrote earlier stays in the conversation's context, which our [context window guide](@guide:context) explains.
 
 If you use AI at work, follow your employer's policy first, and ask before pasting client or customer data. For prompts that avoid private details altogether, see the [prompting guide](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide). The [best free AI tools](@guide:best-free-ai-tools) article also notes what free tiers typically trade off.
+
+## Go deeper: classify first, then scrub
+
+Settings only help if you know what you are protecting. A simple three-colour rule makes the decision in seconds.
+
+### Data classification before you paste
+
+| Colour | Examples | Rule |
+| --- | --- | --- |
+| Green | Public text, your own published writing | Paste freely |
+| Amber | Internal notes, names, drafts, anything about customers | Redact, use temporary mode, or use an approved work account |
+| Red | Passwords, card and ID numbers, health data, regulated or contract-protected data | Never paste into a consumer chat |
+
+### A local redaction script
+
+This Python script masks obvious patterns on your own computer before you paste. Save it as `scrub.py` and run `python3 scrub.py < draft.txt`.
+
+```python
+import re, sys
+
+# Order matters: card numbers first, so the phone pattern does not eat them.
+PATTERNS = [
+    ("EMAIL", r"[\w.+-]+@[\w-]+\.[\w.-]+"),
+    ("CARD", r"\b(?:\d[ -]?){13,19}\b"),
+    ("IBAN", r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b"),
+    ("PHONE", r"\+?\d[\d\s().-]{7,}\d"),
+]
+
+text = sys.stdin.read()
+for label, pattern in PATTERNS:
+    text = re.sub(pattern, f"[{label}]", text)
+print(text, end="")
+```
+
+It does not catch names, street addresses or free-text secrets, so read the result before you paste. Treat it as a safety net, not a guarantee.
+
+### Details that surprise people
+
+- **Temporary does not mean zero retention.** OpenAI's help page says temporary chats can still be retained for up to 30 days for safety purposes, although they are not used to improve models.
+- **Feedback buttons can copy a whole conversation.** Anthropic's privacy page says that using thumbs up or down stores the related conversation for up to five years, and that conversations flagged for safety review may be used for safety work.
+- **Saving a temporary chat changes its status.** OpenAI notes that a saved temporary chat follows your regular settings.
+- **Shared links and connectors outlive your attention.** Review them in each app's settings.
+
+These points come from the provider pages linked above, checked on 2026-12-02, and such terms change.
+
+### When this advice does not apply
+
+On a managed work or school account, your administrator's policy and contract override personal toggles, so ask them first. And no setting helps if someone else gets into your account, so two-step verification still comes first.
 
 ## Run your tune-up now
 

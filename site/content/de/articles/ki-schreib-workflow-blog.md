@@ -14,7 +14,8 @@ anchors: KI-Schreibworkflow|Schreibworkflow mit KI|Blog mit KI schreiben|Blogart
 sources: Using generative AI content (Google Search Central)|https://developers.google.com/search/docs/fundamentals/using-gen-ai-content;;Prompt engineering overview (Anthropic)|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering;;Building effective agents (Anthropic)|https://www.anthropic.com/engineering/building-effective-agents
 related: prompts, hallucination, free-workflow, safety
 level: Fortgeschrittene Einsteiger
-verified: 2026-12-28
+verified: 2026-12-02
+value: A claim-ledger template plus a prompt that extracts every checkable claim from a draft, and a risk-based decision table for how much AI drafting each type of blog post can take.
 ---
 
 Mara schreibt seit zwei Jahren einen Blog über nachhaltiges Wohnen. Neulich hat ihr ein Assistent in zehn Minuten einen Artikel geliefert, der glatt und überzeugend klang. Beim Gegenlesen stolperte sie über eine Studie, die sie nicht kannte. Nach zwanzig Minuten Suche war klar: Es gab sie nicht. Seitdem arbeitet Mara anders. Die KI entwirft, aber **sie** besitzt jede Behauptung im fertigen Text.
@@ -23,7 +24,7 @@ Genau darum geht es in diesem **KI-Schreibworkflow für Blogs**: ein Ablauf, der
 
 ## Warum ein fester Ablauf wichtig ist
 
-Sprachmodelle sagen wahrscheinlich passende Wortfolgen voraus. Sie schlagen Fakten nicht nach wie eine Bibliothekarin. Google schreibt in seiner Dokumentation zu KI-generierten Inhalten deshalb, es sei wichtig, KI-Inhalte vor der Veröffentlichung manuell auf Richtigkeit zu prüfen. Dieselbe Seite warnt davor, mit KI viele Seiten ohne Mehrwert für Nutzer zu erzeugen. Das kann gegen die Spam-Richtlinien zu massenhaft erzeugten Inhalten verstoßen.
+Sprachmodelle sagen wahrscheinlich passende Wortfolgen voraus. Sie schlagen Fakten nicht nach wie eine Bibliothekarin. Google schreibt in seiner [Dokumentation zu KI-generierten Inhalten](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) deshalb, es sei wichtig, KI-Inhalte vor der Veröffentlichung manuell auf Richtigkeit zu prüfen. Dieselbe Seite warnt davor, mit KI viele Seiten ohne Mehrwert für Nutzer zu erzeugen. Das kann gegen die Spam-Richtlinien zu massenhaft erzeugten Inhalten verstoßen.
 
 Dazu kommt ein praktischer Grund: Ohne Ablauf wiederholst du bei jedem Artikel dieselben Fehler. Mit einem Ablauf wird aus „mal sehen, was die KI macht“ ein Prozess, den du verbessern kannst.
 
@@ -82,7 +83,7 @@ Danach folgt die eigentliche Arbeit:
 4. Entferne Wiederholungen und Füllsätze.
 5. Prüfe, ob jeder Abschnitt wirklich die Frage seiner Überschrift beantwortet.
 
-Viele Anleitungen der Anbieter, darunter OpenAI und Anthropic, empfehlen Beispiele im Prompt, damit das Modell den gewünschten Stil erkennt. Zeig ihm also einen Absatz, den du selbst geschrieben hast.
+Viele Anleitungen der Anbieter, darunter [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) und [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), empfehlen Beispiele im Prompt, damit das Modell den gewünschten Stil erkennt. Zeig ihm also einen Absatz, den du selbst geschrieben hast.
 
 ## Schritt 5: Jede Aussage prüfen
 
@@ -105,11 +106,50 @@ Auch die Teile um den Text herum sollten stimmen. Google weist darauf hin, dass 
 - Titel und Beschreibung halten, was der Artikel verspricht.
 - Interne und externe Links funktionieren und führen zu seriösen Seiten.
 - Bilder: Rechte geklärt, Alternativtexte sinnvoll.
-- Hinweis, wie der Text entstanden ist, wenn dir Transparenz wichtig ist. Google empfiehlt ausdrücklich, Leserinnen und Leser darüber zu informieren, wie Inhalte erstellt wurden.
+- Hinweis, wie der Text entstanden ist, wenn dir Transparenz wichtig ist. Bei automatisch erzeugten Inhalten rät Google, zu erwägen, Leserinnen und Leser darüber zu informieren, wie die Inhalte entstanden sind.
 
 ## Schritt 7: Veröffentlichen und pflegen
 
 Nach dem Upload ist der Text nicht fertig. Notiere dir das Datum der letzten Prüfung und plane eine Überarbeitung, wenn sich etwas ändern kann, etwa bei Produkten, Preisen oder Regeln. Veraltete Angaben schaden deinem Ruf mehr als ein seltener Artikel.
+
+## Vertiefung: Behauptungsprotokoll und Risikostufen
+
+**Wie viel KI verträgt welcher Text?** Die Antwort hängt vom Schaden ab, den ein Fehler anrichten kann:
+
+| Textart | KI-Anteil | Prüfaufwand |
+| --- | --- | --- |
+| Lifestyle, Meinung, Erfahrungsbericht | Gliederung, Formulierungshilfe | Gering, die Substanz kommt von dir |
+| Anleitung mit Zahlen, Produkten, Preisen | Gerüst und Rohtext aus deinem Material | Hoch: jede Angabe an der Quelle |
+| Gesundheit, Recht, Finanzen | Höchstens Gliederung und Sprachpolitur | Sehr hoch, Fachleute einbeziehen |
+
+**Prompt, der prüfbare Behauptungen sichtbar macht.** Nach dem Rohtext lässt du die KI nicht „prüfen“, sondern nur auflisten, was du prüfen musst (Platzhalter in eckigen Klammern):
+
+```
+Lies den Text in <entwurf>. Liste jede prüfbare Behauptung auf:
+Zahlen, Daten, Namen, Zitate, Studien, Produktfunktionen, Rechtsaussagen.
+Format als Tabelle: Nr | Behauptung (wörtlich) | Art | Stand die Quelle im Material? (ja/nein)
+Bewerte nichts als wahr. Erfinde keine Quellen.
+<entwurf>
+[Text einfügen]
+</entwurf>
+```
+
+Die Tabelle übernimmst du als Protokoll und ergänzt zwei Spalten, die nur du füllen kannst:
+
+| Nr | Behauptung | Quelle (URL) | Geöffnet am | Ergebnis |
+| --- | --- | --- | --- | --- |
+| 1 | [wörtlich aus dem Text] | [Link] | [Datum] | belegt / geändert / gestrichen |
+
+Mit diesem Protokoll siehst du später, was geprüft wurde, und kannst bei Änderungen gezielt nachprüfen. Ein Modell, das die Liste erstellt, übersieht auch einmal eine Behauptung, deshalb liest du den Text trotzdem selbst mit dem Stift durch.
+
+**Typische Fehler aus der Praxis:**
+
+- Du lässt die KI Quellen „ergänzen“. Das ist die häufigste Ursache erfundener Studien und Links.
+- Du prüfst nur die auffälligen Zahlen, nicht die beiläufigen Aussagen wie „laut Experten“.
+- Du aktualisierst eine Zahl im Text, aber nicht in Titel und Beschreibung.
+- Du veröffentlichst viele ähnliche Texte in kurzer Zeit. Google nennt das Erzeugen vieler Seiten ohne Mehrwert als mögliches Spam-Problem.
+
+**Wann das nicht passt:** Für eine private Notiz oder einen schnellen internen Entwurf ist das Protokoll übertrieben. Und wenn dein Text fast nur aus eigener Erfahrung besteht, brauchst du es höchstens für die wenigen Fakten darin. Dieser Ablauf ersetzt auch keine Lektorin oder juristische Prüfung bei heiklen Themen.
 
 ## Deine Checkliste vor dem Klick auf „Veröffentlichen“
 
@@ -125,7 +165,7 @@ Zum Thema Daten im Prompt lohnt ein Blick auf [KI sicher nutzen](@guide:safety).
 
 Möchtest du den Ablauf direkt ausprobieren? Hol dir die kostenlose [Workflow-Vorlage](@res:free-workflow) und mache aus diesen sieben Schritten dein eigenes Schreibsystem. Wer mehr über unsere Arbeitsweise lesen will, findet sie auf der Seite [Über uns](@page:about).
 
-## Key takeaways
+## Das Wichtigste auf einen Blick
 
 - Die KI darf entwerfen, die Verantwortung für jede Behauptung bleibt bei dir.
 - Sammle Quellen selbst und gib sie dem Modell als Grundlage.
@@ -137,11 +177,11 @@ Möchtest du den Ablauf direkt ausprobieren? Hol dir die kostenlose [Workflow-Vo
 
 ### Darf ich Blogartikel mit KI schreiben?
 
-Ja. Google schreibt, dass KI bei Recherche und Struktur hilfreich sein kann, solange die Inhalte die Qualitätsanforderungen und Spam-Richtlinien erfüllen. Entscheidend sind Richtigkeit, Nutzen für Leser und deine Prüfung.
+Ja. Laut [Googles Hinweisen](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) kann KI bei Recherche und Struktur hilfreich sein kann, solange die Inhalte die Qualitätsanforderungen und Spam-Richtlinien erfüllen. Entscheidend sind Richtigkeit, Nutzen für Leser und deine Prüfung.
 
 ### Muss ich kennzeichnen, dass ein Text mit KI entstanden ist?
 
-Eine allgemeine Pflicht für Blogtexte kann ich dir hier nicht bestätigen, und Regeln unterscheiden sich je nach Land und Plattform. Google empfiehlt Transparenz darüber, wie Inhalte erstellt wurden. Prüfe zusätzlich die Vorgaben deiner Plattform und gegebenenfalls rechtlichen Rat.
+Eine allgemeine Pflicht für Blogtexte kann ich dir hier nicht bestätigen, und Regeln unterscheiden sich je nach Land und Plattform. Google rät bei automatisch erzeugten Inhalten dazu, Transparenz darüber zu erwägen, wie sie entstanden sind. Prüfe zusätzlich die Vorgaben deiner Plattform und gegebenenfalls rechtlichen Rat.
 
 ### Wie verhindere ich erfundene Fakten in KI-Texten?
 

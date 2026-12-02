@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 La présente Politique de confidentialité explique comment {{operator}} (« nous », « notre ») traite les données personnelles lorsque vous consultez AI Step Guide (le « Site »). Le Site est un site pédagogique statique, qui sert aussi de point de ralliement à nos chaînes YouTube et Facebook. Nous l'avons conçu pour collecter le moins de données personnelles possible, et cette politique décrit en termes simples ce que cela signifie concrètement.
 
-En résumé : nous ne proposons ni comptes utilisateurs, ni commentaires, ni publicité, ni outil de mesure d'audience, nous n'utilisons pas de cookies de traçage, et nous ne vendons ni ne partageons vos informations personnelles. Les seules données que nous traitons sont les données techniques nécessaires à l'affichage du Site, une petite préférence de langue enregistrée dans votre propre navigateur, et les messages que vous choisissez de nous envoyer.
+En résumé : nous ne proposons ni comptes utilisateurs, ni commentaires, ni publicité, ni suivi publicitaire, nous n'utilisons pas de cookies de traçage, et nous ne vendons ni ne partageons vos informations personnelles. Les seules données que nous traitons sont les données techniques nécessaires à l'affichage du Site, une petite préférence de langue enregistrée dans votre propre navigateur, et les messages que vous choisissez de nous envoyer. Nous mesurons la fréquentation uniquement avec Cloudflare Web Analytics, respectueux de la vie privée (sans cookies, sans suivi inter-sites).
 
 ## 1. Qui sommes-nous
 
@@ -38,7 +38,7 @@ Si vous nous contactez, par exemple par e-mail ou via le formulaire de contact, 
 
 ### 2.3 Espace d'administration réservé au propriétaire
 
-Le chemin /admin/ est un espace réservé à l'exploitant. Il utilise la connexion Google et n'existe que pour l'exploitant. Il n'est pas destiné aux visiteurs, vous n'avez rien à y faire et nous ne créons pas de comptes pour les visiteurs.
+Il existe un espace réservé à l'exploitant. Il utilise la connexion Google et n'existe que pour l'exploitant. Il n'est pas destiné aux visiteurs, vous n'avez rien à y faire et nous ne créons pas de comptes pour les visiteurs.
 
 ### 2.4 Ce qui se passe dans votre navigateur (préférence de langue)
 
@@ -63,7 +63,7 @@ Pour éviter tout doute, à la date de cette politique, le Site :
 - n'a **aucun commentaire**, forum ni contenu généré par les utilisateurs ;
 - n'a **aucun formulaire** collectant des données personnelles, hormis le formulaire de contact décrit à la section 2.2 ;
 - n'a **aucune publicité**, ni cookie ou identifiant publicitaire ;
-- n'a **aucun outil de mesure d'audience**, ni cookie ou pixel de traçage ;
+- utilise uniquement Cloudflare Web Analytics, respectueux de la vie privée (sans cookies, sans suivi inter-sites), et aucun autre cookie ou pixel de traçage ;
 - n'utilise **pas de fingerprinting** (empreinte numérique) ni de suivi inter-sites ;
 - n'utilise **aucun service de géolocalisation par IP** ;
 - ne **collecte pas sciemment de données sensibles** (par exemple de santé, biométriques ou financières) ni de données concernant des enfants.

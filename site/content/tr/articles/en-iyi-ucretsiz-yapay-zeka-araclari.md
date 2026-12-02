@@ -14,7 +14,8 @@ anchors: en iyi ücretsiz yapay zeka araçları|ücretsiz yapay zeka araçları|
 sources: ChatGPT fiyatlandırma ve plan sayfası|https://chatgpt.com/pricing;;Claude fiyatlandırma sayfası|https://claude.com/pricing;;Gemini abonelikleri|https://gemini.google/subscriptions/;;OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq
 related: compare, safety, prompts, tokens
 level: Başlangıç
-verified: 2026-12-06
+verified: 2026-12-02
+value: A decision table plus a copy-paste quota log for running a week of work on free tiers, with honest limits on when free tiers stop being the right base.
 ---
 
 Elif serbest çalışan bir metin yazarı ve çevirmen. Yeni yılın başında elinde tek bir kural var: aboneliklere ay başına tek kuruş ayırmayacak. Pazartesi sabahı önünde bir müşteri sunumu, bir blog yazısı, iki e-posta ve bir toplantı özeti var. Cuma akşamı hepsini teslim etmiş olmak istiyor. Peki yalnızca ücretsiz katmanlarla bu mümkün mü? Kısa cevap: evet, ama doğru sırayla ve limitlere saygı göstererek.
@@ -96,6 +97,37 @@ Bir çalışan veya freelancer olarak müşteri verisini işleme sorumluluğunuz
 - Hangi aracın size gerçekten zaman kazandırdığını not edin; kazandırmayanı bırakın.
 
 Elif haftanın sonunda bir not defteri açıp hangi adımın kaç dakika sürdüğünü yazdı. Böylece bir sonraki hafta için neyi hızlandırabileceğini, neyi tamamen bırakabileceğini görebildi. Siz de aynısını yapın. Çoğu zaman üç ila dört aracın yeterli olduğunu göreceksiniz. Araç sayısını artırmak verimi artırmaz, dağınıklığı artırır.
+
+## Daha derine: ücretsiz katmanı bir kaynak bütçesi gibi yönetin
+
+Ücretsiz katman bir hediye değil, değişken bir kaynaktır. Sağlayıcılar kotayı farklı biçimlerde tanımlar. Örneğin Claude'un fiyat sayfası (2026-12-02'de kontrol edildi) ücretsiz planın kullanımını 5 saatlik ve haftalık pencerelerle sınırladığını yazıyor; ChatGPT'nin sayfası ise ücretsiz plandaki yükleme, görsel oluşturma ve araştırma gibi özellikleri "sınırlı" olarak işaretliyor. Rakamlar sık değiştiği için burada vermiyoruz. Önemli olan kendi tüketiminizi ölçmeniz.
+
+**Karar çerçevesi: hangi iş hangi araca gitsin?**
+
+| İşin özelliği | Tercih | Gerekçe |
+| --- | --- | --- |
+| Kaynak belgeye dayalı, tekrar tekrar sorulacak | Belge tabanlı araç | Kaynağı bir kez yüklersiniz, her soruda yeniden yapıştırmazsınız |
+| Kısa, tek seferlik metin | Sohbet asistanı | Kurulum gerektirmez |
+| Gizli veya kişisel veri içeriyor | Ücretsiz araca vermeyin ya da anonimleştirin | OpenAI'nin veri denetimleri sayfasına göre kişisel Free, Plus ve Pro hesaplarda model geliştirme ayarı varsayılan olarak açık |
+| Haftada onlarca kez tekrarlanan iş | Ücretli plan veya otomasyonu hesaplayın | Ücretsiz kota burada darboğaz olur |
+
+**Kopyalanabilir kota günlüğü** (not defterine ya da tabloya yapıştırın; köşeli parantezler sizin):
+
+```
+Tarih | Araç | İş | Kaç mesaj/dosya | Limite takıldım mı? | Çıktı kullanılabildi mi (E/H)
+[gg.aa] | [araç] | [iş] | [sayı] | [E/H] | [E/H]
+```
+
+İki haftalık bir günlük, hangi aracın gerçekten işe yaradığını tahminden çok daha dürüst gösterir.
+
+**Sık yapılan hatalar**
+
+- Tek hesaba bağımlı kalmak: limit dolunca iş durur. Her tür için bir yedek araç belirleyin.
+- Uzun belgeyi parçalarken bağlamı kaybetmek: her parçanın başına tek satırlık bir özet ekleyin.
+- Çıktıyı doğrulamadan müşteriye göndermek: son kontrol adımı hiçbir araçta otomatik değildir.
+- Dosya yüklemeden önce sağlayıcının veri ayarlarını okumamak.
+
+**Bu öneriler ne zaman işe yaramaz?** Her gün yoğun kullanıyorsanız, müşteri verisiyle çalışıyorsanız ya da kurumsal bir sözleşme gerekiyorsa ücretsiz katman doğru zemin değildir. O durumda ücretli ve iş planlarını resmî sayfalardan karşılaştırın.
 
 Bu haftalık akışı hazır bir kontrol listesi olarak almak isterseniz [ücretsiz yapay zeka iş akışı kontrol listesini](@res:free-workflow) indirip kendi işlerinize göre uyarlayabilirsiniz.
 

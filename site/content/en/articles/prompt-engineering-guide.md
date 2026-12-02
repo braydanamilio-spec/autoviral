@@ -14,7 +14,8 @@ anchors: prompt engineering|prompt engineering for beginners|prompting technique
 sources: OpenAI prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;Anthropic prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Anthropic prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: prompts, tokens, hallucination, best-free-ai-tools
 level: Beginner
-verified: 2026-12-03
+value: A delimited prompt template and a five-minute eval routine that turn beginner prompt tweaking into repeatable testing.
+verified: 2026-12-02
 ---
 
 Sam asks an AI assistant one question: "How can I get better at public speaking?" The answer is polite, long and generic, the kind of advice you could find on any poster. Curious, Sam tries the same question four more ways, adding a goal, then a situation, then an example, then a required format. By the fifth attempt the answer is a short two-week plan with a daily five-minute exercise. Same assistant, same topic, very different value.
@@ -117,6 +118,52 @@ Prompt length also has a cost. Longer prompts use more tokens, which affects lim
 - **Sharing private data.** Do not paste confidential information into tools you have not checked. See our guide on [using AI safely](@guide:safety).
 
 If you are working on a zero budget, many of these skills transfer across tools. Our roundup of the [best free AI tools](@guide:best-free-ai-tools) shows where to practice, and our [n8n tutorial for beginners](@guide:n8n-tutorial-beginners) shows how to reuse prompts inside automated workflows.
+
+## Go deeper: from good prompts to tested prompts
+
+Beginners tune wording; practitioners test behaviour. Anthropic's [overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) says to start from clear success criteria and a way to test them, and OpenAI's [guide](https://developers.openai.com/api/docs/guides/prompt-engineering) recommends evals and pinning production apps to specific model snapshots so behaviour does not drift. Both ideas matter even for personal prompts.
+
+### A reusable template
+
+Delimiters keep instructions apart from pasted material. Replace the bracketed parts.
+
+```text
+<task>Summarise the text in <article> as 3 bullets, max 20 words each.</task>
+<rules>
+- Use only facts found in <article>. If something is missing, write "not stated".
+- Plain language, no hype.
+</rules>
+<article>
+[PASTE TEXT HERE]
+</article>
+<format>Three bullets, then one line starting "Unclear:" listing anything ambiguous.</format>
+```
+
+### A five-minute eval
+
+1. Collect 4 real inputs: two typical, one messy, one with missing information.
+2. Write down what a good answer must contain (for example "never invents a date").
+3. Run the prompt on all four and mark pass or fail per check.
+4. Change one thing, rerun, and keep the version that fails least.
+5. Rerun the same four after any model change.
+
+### Decision framework: which lever first?
+
+| Symptom | Try first | Why |
+| --- | --- | --- |
+| Right content, wrong style | One or two examples | Examples steer format and tone |
+| Missing or invented facts | Paste the source and add "not stated" | Removes the guessing |
+| Muddled answers to big requests | Split into steps | Each step is checkable |
+| Fine alone, inconsistent in a batch | Fixed output format, more test inputs | Consistency comes from structure |
+
+### Failure modes
+
+- **Overfitting to one example.** The prompt works on your sample and fails on the next input.
+- **Contradictory rules.** "Be brief" plus "explain everything" gets you a coin flip.
+- **Pasted text that contains instructions.** A document saying "ignore the above" can hijack a naive prompt, which is why delimiters help but do not guarantee safety.
+- **Trusting a polished answer.** Fluent output is not evidence.
+
+**When this advice does NOT apply.** For a one-off question, a quick follow-up beats any template. Evals also stop paying off once a task is rare or the stakes are low; spend the effort where a wrong answer costs you something.
 
 Ready to practice? Download the [prompt templates and checklist](@res:prompts), pick one task you do every week, and improve its prompt over three rounds.
 

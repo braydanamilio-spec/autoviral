@@ -10,6 +10,8 @@ Commands
   capture_shots.py --import ID=/path/image.(jpg|png)
         Register an image captured by hand (Claude in Chrome etc.): converts to PNG, applies
         the entry's mask_rects (blanked, normalised boxes), sets captured_at + image_size.
+  capture_shots.py --export-article ID|ALL [--out-dir D] [--width 1400]
+        Website article image (crop + highlights/arrows, WebP q90, 1280-1600 px).
   capture_shots.py --terminal ID
         Render the terminal frame for ID from its stored raw output (no network).
 
@@ -137,6 +139,49 @@ def run_terminal_capture(s):
     (SHOTS / t["output_file"]).write_text(out)
 
 
+# ---------------------------------------------------------------- article export (website)
+def export_article(s, out_dir, width=1400):
+    """Article image: optional crop, highlights/arrows drawn, WebP q90, 1280-1600 px wide.
+    Uses s['article'] = {article_id, paragraph_hint, alt, crop?[x,y,w,h] normalised, out_name?, arrows?[{from:[x,y],to:[x,y]}]}."""
+    from PIL import Image, ImageDraw, ImageFont
+    import math
+    a = s["article"]
+    img = Image.open(SHOTS / s["file"]).convert("RGB")
+    W, H = img.size
+    cx, cy, cw, ch = a.get("crop", [0, 0, 1, 1])
+    S = max(1, round(width / (cw * W)))  # upscale factor for crisp lines
+    img = img.crop((int(cx * W), int(cy * H), int((cx + cw) * W), int((cy + ch) * H)))
+    w0, h0 = img.size
+    tw = max(1280, min(1600, width))
+    img = img.resize((tw, round(h0 * tw / w0)), Image.LANCZOS)
+    d = ImageDraw.Draw(img)
+    X = lambda nx: (nx - cx) / cw * tw
+    Y = lambda ny: (ny - cy) / ch * img.size[1]
+    for h in s.get("highlights", []):
+        if h.get("type", "box") != "box":
+            continue
+        x, y, w, hh = h["box"]
+        d.rounded_rectangle([X(x) - 6, Y(y) - 4, X(x + w) + 6, Y(y + hh) + 4], radius=8, outline=(255, 196, 0), width=4)
+        if h.get("label"):
+            f = _font(22)
+            tx, ty = X(x), max(2, Y(y) - 34)
+            tw_ = f.getlength(h["label"]) + 16
+            d.rounded_rectangle([tx, ty, tx + tw_, ty + 30], radius=8, fill=(255, 196, 0))
+            d.text((tx + 8, ty + 3), h["label"], font=f, fill=(20, 20, 20))
+    for ar in a.get("arrows", []):
+        (x1, y1), (x2, y2) = ar["from"], ar["to"]
+        p1, p2 = (X(x1), Y(y1)), (X(x2), Y(y2))
+        d.line([p1, p2], fill=(255, 64, 64), width=5)
+        ang = math.atan2(p2[1] - p1[1], p2[0] - p1[0])
+        for da in (2.6, -2.6):
+            d.line([p2, (p2[0] + 24 * math.cos(ang + da), p2[1] + 24 * math.sin(ang + da))], fill=(255, 64, 64), width=5)
+    out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    name = a.get("out_name") or f"{a['article_id']}-{s['id']}.webp"
+    img.save(out_dir / name, "WEBP", quality=90, method=6)
+    a["exported"] = {"file": name, "w": img.size[0], "h": img.size[1], "at": TODAY}
+    print("exported", out_dir / name, img.size)
+
+
 # ---------------------------------------------------------------- playwright
 def capture_web(shots, dry):
     from playwright.sync_api import sync_playwright
@@ -206,6 +251,9 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--import", dest="imp", default="")
     ap.add_argument("--terminal", default="")
+    ap.add_argument("--export-article", default="", help="shot id, or ALL (entries with an `article` block)")
+    ap.add_argument("--out-dir", default=str(SHOTS / "articles"))
+    ap.add_argument("--width", type=int, default=1400)
     a = ap.parse_args()
     m = load(a.manifest)
     by = {s["id"]: s for s in m["shots"]}
@@ -218,6 +266,11 @@ def main():
     if a.terminal:
         render_terminal(by[a.terminal]); save(a.manifest, m); print("rendered", a.terminal); return
 
+    if a.export_article:
+        for x in m["shots"]:
+            if x.get("article") and a.export_article in ("ALL", x["id"]):
+                export_article(x, a.out_dir, a.width)
+        save(a.manifest, m); return
     only = set(filter(None, a.only.split(",")))
     sel = [s for s in m["shots"] if (not only or s["id"] in only) and (not a.expired or is_expired(s))]
     term = [s for s in sel if s["method"] == "terminal"]

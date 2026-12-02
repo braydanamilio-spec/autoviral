@@ -14,7 +14,7 @@ anchors: AI tools for small business|AI for small business|small business AI|AI 
 sources: AI and the FTC (US Federal Trade Commission)|https://www.ftc.gov/industry/artificial-intelligence;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
 related: automation, safety, best-free-ai-tools, prompts
 level: Beginner
-verified: 2026-12-18
+verified: 2026-12-02
 value: A copy-paste customer-reply prompt with a facts-sheet guard, a draft-versus-auto-send decision table and a worked time-saving calculation with stated assumptions.
 ---
 

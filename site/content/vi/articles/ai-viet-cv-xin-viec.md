@@ -15,7 +15,7 @@ sources: OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articl
 related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
 value: A copy-paste CV-editing prompt that forces line-by-line source tracing to your own notes, plus a list of the specific ways AI quietly inflates a CV and a rule for when not to use AI at all.
 level: Người mới
-verified: 2026-12-09
+verified: 2026-12-02
 ---
 
 Chị Lan làm kế toán đã sáu năm. Tối nọ chị mở CV cũ ra và thấy gần như toàn câu kiểu "chịu trách nhiệm lập báo cáo, hỗ trợ phòng ban". Đọc xong, chị không biết mình đã giỏi ở chỗ nào. Chị dán cả đống ghi chú công việc vào một ô chat và hỏi: "Bạn viết giúp mình CV nhé". Kết quả bóng bẩy đến mức chị giật mình, vì trong đó có cả một thành tích mà chị chưa từng đạt.

@@ -49,7 +49,7 @@ Las citas breves con un enlace a la fuente son bienvenidas, dentro de los límit
 Usted se compromete a utilizar el Sitio de forma lícita y respetuosa. No debe:
 
 1. infringir ninguna ley ni vulnerar los derechos de nadie, incluidos los derechos de propiedad intelectual y de privacidad;
-2. intentar obtener acceso no autorizado al Sitio, al área de administración en /admin/ (que es solo para el operador), a cuentas, servidores o redes;
+2. intentar obtener acceso no autorizado al Sitio, al área de administración (que es solo para el operador), a cuentas, servidores o redes;
 3. introducir malware, ni interferir con el Sitio o sobrecargarlo, por ejemplo mediante extracción automatizada (scraping) a una escala perjudicial, ataques de denegación de servicio o explotación de vulnerabilidades sin autorización;
 4. eludir los controles de seguridad o de acceso;
 5. suplantar a ninguna persona ni falsear su vinculación con nosotros;

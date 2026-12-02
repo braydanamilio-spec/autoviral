@@ -14,7 +14,8 @@ anchors: RAG Tutorial|RAG Schritt für Schritt|RAG selbst bauen|Chunking|Eigene 
 sources: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Introducing Contextual Retrieval (Anthropic)|https://www.anthropic.com/news/contextual-retrieval;;Building effective agents (Anthropic)|https://www.anthropic.com/engineering/building-effective-agents;;Prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
 related: rag, context, hallucination, prompts
 level: Fortgeschrittene Einsteiger
-verified: 2026-12-08
+verified: 2026-12-02
+value: A tested, dependency-free Python snippet for heading-based chunking with title prefixes and a hit-rate check for retrieval, plus a decision guide for full-prompt vs RAG vs hybrid search with honestly attributed vendor numbers.
 ---
 
 Tom hat ein Firmenhandbuch mit mehr als hundert Seiten. Neue Kolleginnen fragen ihn jeden Tag dasselbe: Wie beantrage ich Homeoffice? Wer genehmigt Reisekosten? Er lädt das PDF in einen Chat und bekommt zuerst gute Antworten, später aber Quatsch, weil das Dokument für den Chat zu groß wird. Dann baut er sich etwas Besseres: einen Assistenten, dem er das Handbuch Stück für Stück beibringt. Das ist ein **RAG Tutorial Schritt für Schritt** aus der Praxis.
@@ -23,13 +24,13 @@ In diesem Beitrag lernst du, wie ein solches System aufgebaut ist und wie du ein
 
 ## Was du vorher wissen solltest
 
-RAG steht für Retrieval-Augmented Generation. Der Begriff stammt aus einer Forschungsarbeit von Patrick Lewis und Kolleginnen und Kollegen aus dem Jahr 2020: Ein Sprachmodell wird mit einem durchsuchbaren Wissensspeicher kombiniert, damit es beim Antworten auf externes Wissen zugreifen kann. Im Alltag heißt das: Bevor die KI antwortet, sucht ein Programm passende Textstellen heraus und legt sie dem Modell vor.
+RAG steht für Retrieval-Augmented Generation. Der Begriff stammt aus einer [Forschungsarbeit von Patrick Lewis](https://arxiv.org/abs/2005.11401) und Kolleginnen und Kollegen aus dem Jahr 2020: Ein Sprachmodell wird mit einem durchsuchbaren Wissensspeicher kombiniert, damit es beim Antworten auf externes Wissen zugreifen kann. Im Alltag heißt das: Bevor die KI antwortet, sucht ein Programm passende Textstellen heraus und legt sie dem Modell vor.
 
 Das löst zwei typische Probleme. Erstens kennt das Modell deine privaten Dokumente nicht. Zweitens passen große Dokumentensammlungen nicht in jedes [Kontextfenster](@guide:context). Mit RAG schickst du nur die wenigen Stellen, die zur Frage passen.
 
 ### Wann du kein RAG brauchst
 
-Der Anthropic-Leitfaden zum Bau von Agenten rät, mit der einfachsten Lösung zu beginnen und nur dann Komplexität hinzuzufügen, wenn sie das Ergebnis messbar verbessert. Ist dein Material kurz, füge es einfach in den Prompt ein. RAG lohnt sich, wenn die Sammlung groß ist, sich oft ändert oder Antworten mit Quellen belegt sein sollen.
+Der [Anthropic-Leitfaden zum Bau von Agenten](https://www.anthropic.com/engineering/building-effective-agents) rät, mit der einfachsten Lösung zu beginnen und nur dann Komplexität hinzuzufügen, wenn sie das Ergebnis messbar verbessert. Ist dein Material kurz, füge es einfach in den Prompt ein. RAG lohnt sich, wenn die Sammlung groß ist, sich oft ändert oder Antworten mit Quellen belegt sein sollen.
 
 ## Schritt 1: Ziel und Testfragen festlegen
 
@@ -58,7 +59,7 @@ Eine feste Zahl, die immer passt, gibt es nicht. Zu kleine Chunks verlieren den 
 
 ### Kontext im Chunk bewahren
 
-Ein Chunk mit dem Satz „Die Frist beträgt vier Wochen“ sagt nichts, wenn nicht dabeisteht, wofür. Anthropic beschreibt dieses Problem in seinem Beitrag zu Contextual Retrieval: Ein aus dem Dokument gelöster Abschnitt nennt oft nicht, worauf er sich bezieht, und wird dann bei der Suche übersehen. Die vorgeschlagene Lösung ist, jedem Chunk vorab eine kurze Erklärung voranzustellen, wo er im Gesamtdokument steht. Für den Anfang genügt auch eine einfache Variante: Setze Dokumenttitel und Überschrift vor jeden Chunk.
+Ein Chunk mit dem Satz „Die Frist beträgt vier Wochen“ sagt nichts, wenn nicht dabeisteht, wofür. Anthropic beschreibt dieses Problem in seinem Beitrag zu [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval): Ein aus dem Dokument gelöster Abschnitt nennt oft nicht, worauf er sich bezieht, und wird dann bei der Suche übersehen. Die vorgeschlagene Lösung ist, jedem Chunk vorab eine kurze Erklärung voranzustellen, wo er im Gesamtdokument steht. Für den Anfang genügt auch eine einfache Variante: Setze Dokumenttitel und Überschrift vor jeden Chunk.
 
 ## Schritt 4: Embeddings erzeugen und speichern
 
@@ -114,13 +115,59 @@ Lass nun alle Testfragen durchlaufen und vergleiche die Antworten mit deinem Wis
 
 RAG ist kein Garant für Wahrheit. Das Modell kann auch bei guten Treffern falsch zusammenfassen, und eine schlechte Suche liefert schlechtes Material. Außerdem musst du den Index pflegen: Ändert sich das Handbuch, muss auch die Sammlung aktualisiert werden. Rechne außerdem damit, dass zusätzliche Treffer im Prompt mehr [Tokens](@guide:tokens) verbrauchen. Und bei sensiblen Fragen, etwa zu Recht, Gesundheit oder Finanzen, bleibt der Mensch verantwortlich.
 
+## Vertiefung: Entscheidungshilfe, Code und typische Stolperfallen
+
+**Ganzer Text im Prompt, RAG oder beides?** Anthropic empfiehlt in seinem Beitrag zu Contextual Retrieval, bei Wissensbasen unter etwa 200.000 Tokens auf RAG zu verzichten und alles in den Prompt zu legen, am besten mit [Prompt Caching](@guide:caching). Prüfe diese Zahl vor dem Einsatz, denn Kontextgrößen ändern sich. Dein Handbuch mit hundert Seiten könnte also schon ohne RAG funktionieren. RAG wird interessant, wenn die Sammlung wächst, sich oft ändert oder du Quellen pro Antwort brauchst.
+
+**Reine Bedeutungssuche oder Hybrid?** Embeddings finden Sinn, aber nicht immer exakte Begriffe wie „Formular A-17“. Eine zusätzliche Stichwortsuche (BM25) fängt das ab. Anthropic berichtet in seinen eigenen Tests, dass Kontext vor den Chunks, Stichwortsuche und Reranking die Zahl verfehlter Treffer schrittweise senken (von 35 über 49 bis 67 Prozent im besten Fall). Das sind Zahlen auf Anthropics Testdaten, keine Garantie für dein Handbuch. Miss es mit deinen Testfragen.
+
+Hier ein kleines Skript, das ich als Startpunkt empfehle. Es teilt Markdown an Überschriften, setzt Dokumenttitel und Überschrift vor jeden Chunk und misst, wie oft die richtige Stelle unter den Top-k-Treffern liegt. Es braucht nur Python 3:
+
+```python
+import re
+
+def chunk_markdown(text, doc_title, max_chars=1200):
+    """Teilt an Überschriften; Titel und Überschrift kommen vor jeden Chunk."""
+    chunks = []
+    for part in re.split(r"(?m)^(?=#{1,3} )", text):
+        part = part.strip()
+        if not part:
+            continue
+        heading = part.splitlines()[0].lstrip("# ").strip()
+        buf = ""
+        for para in part.split("\n\n"):      # zu lange Abschnitte weiter teilen
+            if buf and len(buf) + len(para) > max_chars:
+                chunks.append(f"{doc_title} > {heading}\n{buf.strip()}")
+                buf = ""
+            buf += para + "\n\n"
+        if buf.strip():
+            chunks.append(f"{doc_title} > {heading}\n{buf.strip()}")
+    return chunks
+
+def hit_rate(tests, search, k=5):
+    """tests: [(frage, erwarteter_text)]; search(frage, k) liefert eine Liste von Chunks."""
+    hits = sum(any(exp in c for c in search(q, k)) for q, exp in tests)
+    return hits / len(tests)   # 1.0 = jede Testfrage fand ihre Stelle
+```
+
+Setze für `search` deine eigene Suche ein. Sinkt `hit_rate` nach einer Änderung, hast du etwas verschlechtert.
+
+**Stolperfallen aus der Praxis:**
+
+- Die Embeddings stammen von einem anderen Modell als die Frage-Vektoren, oder du hast das Modell gewechselt, ohne neu zu indexieren.
+- Alte Handbuchversionen liegen weiter im Index und liefern widersprüchliche Treffer.
+- Tabellen werden beim PDF-Import zu Textsalat, und niemand merkt es, weil nur die Antworten geprüft werden, nicht die Chunks.
+- Zugriffsrechte fehlen: Das System findet Dokumente, die die fragende Person gar nicht sehen dürfte.
+
+**Wann das nicht passt:** Bei sehr kleinen Wissensbasen ist RAG unnötiger Aufwand. Bei Fragen, die viele Stellen gleichzeitig verknüpfen (etwa „Fasse alle Regeln zusammen“), liefert die Suche nach wenigen Chunks oft nur Bruchstücke. Dann ist ein anderer Ansatz besser.
+
 ## Dein Fahrplan für den Start
 
 Starte klein: zehn Dokumente, zwanzig Testfragen, ein Wochenende. Wenn die Ergebnisse stimmen, erweiterst du die Sammlung. Wer später aus dem Assistenten ein System bauen will, das selbstständig Werkzeuge nutzt, findet bei den [KI-Agenten](@guide:agents) den nächsten Schritt.
 
 Die kostenlose [RAG-Checkliste mit Testfragen-Vorlage](@res:rag) hilft dir, die sieben Schritte abzuhaken. Hol sie dir, bevor du dein erstes Dokument hochlädst.
 
-## Key takeaways
+## Das Wichtigste auf einen Blick
 
 - RAG sucht vor der Antwort passende Textstellen und legt sie dem Modell vor.
 - Die Qualität hängt stark von sauberen Quellen und sinnvollem Chunking ab.

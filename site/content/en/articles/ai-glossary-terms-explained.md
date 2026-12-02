@@ -11,10 +11,11 @@ tagkeys: glossary|jargon|beginners
 flow: Hear a term>Find its group>Read the plain meaning>Try it once>Reuse it
 glance: Terms covered=About 35 core words|Grouped by=What you are doing|Best for=Beginners and meeting-goers
 anchors: AI glossary|AI terms explained|AI jargon|AI terms for beginners
-sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://platform.openai.com/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;Anthropic Docs: Glossary|https://platform.claude.com/docs/en/about-claude/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: tokens, context, agents, hallucination
 level: Beginner
-verified: 2026-12-25
+verified: 2026-12-02
+value: A plain-English AI glossary grouped by task, plus a decision table for RAG vs fine-tuning vs prompting and a list of jargon traps that cost real money.
 ---
 
 Picture a Monday meeting. Someone says the team should "add RAG, tighten the system prompt, and watch the token bill," and a colleague nods along. You nod too, then quietly open a browser tab to look up what half of it means. If that sounds familiar, this **AI glossary** is for you.
@@ -102,7 +103,7 @@ Next time a strange term appears in a meeting or a headline, work through this s
 4. **Check one reliable source**, such as a vendor's documentation or the Google glossary linked below.
 5. **Use it once** in your own notes or in a prompt, so it moves from "heard" to "known".
 
-If you want a ready-made place to keep these notes, the free [tokens cheat sheet](@res:tokens) shows how a one-page reference can look. Keep it beside you while you read this month's other guides, starting with the [best free AI tools](@guide:best-free-ai-tools) and the [prompt engineering guide](@guide:prompt-engineering-guide).
+Keep your notes beside you while you read this month's other guides, starting with the [best free AI tools](@guide:best-free-ai-tools) and the [prompt engineering guide](@guide:prompt-engineering-guide).
 
 ## Common mix-ups to avoid
 
@@ -112,6 +113,45 @@ Some pairs of words get confused constantly:
 - **Context vs memory:** the context window is what the model sees right now. Memory features, where they exist, store notes between chats and are separate.
 - **RAG vs fine-tuning:** RAG fetches documents at answer time; fine-tuning changes the model itself.
 - **Agent vs automation:** a plain automation follows fixed steps; an agent chooses among steps.
+
+## Go deeper: the jargon that changes real decisions
+
+Most jargon is harmless. A handful of terms change what you pay, what you risk or what you build. Here is how practitioners tend to use them.
+
+### Decision table: giving a model knowledge or behavior it lacks
+
+| Situation | Try first | Trade-off |
+| --- | --- | --- |
+| Answers must come from documents that change | RAG | You own search quality and indexing; answers can cite the source passage |
+| You need a steady tone or output format | A prompt with two or three examples (few-shot) | Examples consume context on every call |
+| The same long material is sent in every request | Prompt caching, if the provider offers it | Savings and rules differ by vendor; read the pricing page |
+| Narrow, stable, high-volume task | Fine-tuning | Training effort, and a re-test whenever the base model changes |
+
+Start at the top and move down only when the cheaper option fails a test on your own examples.
+
+### Jargon traps from real practice
+
+- **Temperature 0 is not a guarantee.** Vendor documentation, including Anthropic's API reference, warns that outputs can still vary at zero. Do not build a process that needs byte-identical answers.
+- **Context window is shared.** Your input and the model's reply usually count against the same limit, and a bigger window does not mean perfect recall. Researchers found that models can miss details buried in the middle of long inputs ([Liu et al., "Lost in the Middle"](https://arxiv.org/abs/2307.03172)).
+- **"Open source" often means open-weight.** You may download the weights, but training data, code and permitted uses can still be restricted. Read the licence.
+- **"Agent" is used loosely.** Ask one question: does the system choose its own next step, or follow a fixed list?
+- **Benchmark scores** describe a test set, not your task.
+
+### A reusable prompt for any new term
+
+```
+Explain "[TERM]" to a [ROLE, e.g. project manager].
+1) One plain sentence that does not use the term itself.
+2) One everyday example.
+3) The word it is most often confused with, and the difference.
+4) What I should confirm in official documentation before relying on this.
+```
+
+Replace the bracketed parts. Because the assistant can hallucinate, treat the answer as a first draft and check it against one of the sources listed on this page.
+
+### When this advice does not apply
+
+If you only use a chat app for everyday writing, you can ignore the table above. The definitions here are deliberately simplified, and in research papers or contracts the same words are often used more strictly, so follow the document's own definitions there.
 
 ## Get the one-page version
 

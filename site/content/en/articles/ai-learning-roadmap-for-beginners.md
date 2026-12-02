@@ -11,10 +11,11 @@ tagkeys: roadmap|learning|beginners
 flow: Week 1 Basics>Week 2 Prompting>Week 3 Tools>Week 4 Workflow>Keep practicing
 glance: Length=30 days, about 20 minutes a day|Outcome=One working personal workflow|Level=No coding needed
 anchors: AI learning roadmap|AI learning roadmap for beginners|learn AI step by step|how to learn AI from scratch
-sources: Google Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;OpenAI Docs: Prompt engineering|https://platform.openai.com/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Google Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;OpenAI Docs: Prompt engineering|https://developers.openai.com/api/docs/guides/prompt-engineering;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: tokens, prompts, agents, free-workflow
 level: Beginner
-verified: 2027-01-01
+verified: 2026-12-02
+value: A time-budget calculation, a copy-paste learning log with a verify-it-worked column, and a decision table for choosing the next 30 days (use, automate or build).
 ---
 
 It is the first day of the year, and Jo has a list of resolutions that includes "finally understand AI." The trouble is the sheer volume: videos, newsletters, courses, a new tool every week. Jo opens six tabs, reads half of each, and closes the laptop feeling further behind than before.
@@ -58,7 +59,7 @@ The goal is a shared vocabulary so the rest of the month makes sense.
 6. **Day 6:** Write a one-paragraph explanation of how a chatbot works, as if for a friend.
 7. **Day 7:** Rest or review. Re-read your notes.
 
-**Week 1 project:** a one-page "cheat sheet" with your ten terms. The free [tokens resource](@res:tokens) shows a handy format.
+**Week 1 project:** a one-page "cheat sheet" with your ten terms.
 
 ## Week 2: Prompting (days 8 to 14)
 
@@ -72,7 +73,7 @@ Prompting is the highest-value skill for most beginners, because it improves eve
 - **Day 13:** Practice asking the assistant to challenge your plan and list assumptions.
 - **Day 14:** Review. Keep the five best prompts.
 
-**Week 2 project:** a note with five reusable prompts for tasks you really do. Vendor guidance, such as [OpenAI's prompt engineering guide](https://platform.openai.com/docs/guides/prompt-engineering), is a good reference when a prompt underperforms.
+**Week 2 project:** a note with five reusable prompts for tasks you really do. Vendor guidance, such as [OpenAI's prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering), is a good reference when a prompt underperforms.
 
 ## Week 3: Tools and trust (days 15 to 21)
 
@@ -100,7 +101,7 @@ This is where learning turns into time saved.
 6. **Day 27:** Optional: see how a no-code automation could take over a step, using [n8n for beginners](@guide:n8n-tutorial-beginners).
 7. **Day 28:** Time the whole thing and compare with how long it took before.
 
-**Week 4 project:** one documented workflow. The free [workflow resource](@res:free-workflow) provides a structure for it.
+**Week 4 project:** one documented workflow.
 
 ## Days 29 and 30: Review and choose what is next
 
@@ -113,6 +114,43 @@ Look back through your notes and answer five questions:
 - What do I still not understand?
 
 Pick one direction for the next month: deeper prompting, creator workflows such as [AI for YouTube creators](@guide:ai-for-youtube-creators), a [free content workflow](@guide:ai-content-writing-workflow), or a more technical path if you are curious.
+
+## Go deeper: make the 30 days measurable
+
+### The time budget
+
+Twenty minutes for 30 days is 600 minutes, or 10 hours. If you miss four days, it is 26 sessions, about 8.7 hours, which is still enough, because the projects are small. If your calendar allows only two 20-minute slots a week, stretch the plan to roughly 15 weeks rather than rushing, since the order of topics matters more than the pace.
+
+### A learning log you can copy
+
+Each day, write one line in a note:
+
+```
+date | what I did (guide / exercise) | one thing I can now explain | how I checked it worked
+[DATE] | [e.g. Day 5 hallucination exercise] | [one sentence] | [e.g. searched the 3 sources, 1 did not exist]
+```
+
+The last column is the point. "I checked it" turns reading into evidence, and it builds the habit of verifying outputs.
+
+### Where to go after day 30
+
+| Your goal | Next 30 days | Trade-off |
+| --- | --- | --- |
+| Use AI better at work | Deepen prompting, build two more workflows | Fastest payoff, little technical depth |
+| Automate repeat tasks | A no-code tool such as n8n, one automation at a time | Needs care with permissions and data |
+| Build products or models | Programming and the Google Machine Learning Crash Course | Much longer; real math and code |
+| Lead or govern AI use | Risk and policy reading, such as the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | Less hands-on, more judgment |
+
+### Pitfalls from practice
+
+- **Tutorial hopping:** adding a new video every day. Finish this week's project first.
+- **Tool hopping:** changing assistants weekly. Compare once, in week 3, then stay.
+- **Skipping the check:** a fluent answer is not a verified one.
+- **Pasting real data on day one:** build your never-paste list early and practise with fake or public material.
+
+### When this advice does not apply
+
+If you are changing careers into machine-learning engineering, 30 days of tool use is only the very first step, and you will need mathematics and programming. If your employer restricts AI tools, follow their policy and practise on public material only.
 
 ## Habits that make the plan work
 

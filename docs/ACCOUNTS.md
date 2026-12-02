@@ -3,7 +3,7 @@
 Status 2026-12-02: code + rules proposal ready, NOT deployed, NOT integrated into `site/build.py`. Logged-out visitors keep everything in `localStorage`; accounts only add sync + management. Free tier only: Firebase Auth Google + email link (no phone/SMS), Firestore Spark.
 
 ## Files
-- `site/account/` (copy as-is to `/account/` assets): `config.js` (public Firebase config, kill switch, limits), `disposable.js`, `i18n.js` (EN + VI; other 13 languages fall back to full English until a `S.<code>` object is added; never mixed), `account.js` (store + lazy Firebase), `account-ui.js` (modal, nav slot, page, auto-wiring), `account.css`, `page-fragment.html`, `preview.html` (standalone demo).
+- `site/account/` (copy as-is to `/account/` assets): `config.example.js` (tracked template; real `config.js` is GITIGNORED because the repo scan forbids Firebase API keys in tracked files: build/deploy copies the web config from `dashboard/config.js`, same values; kill switch, limits), `disposable.js`, `i18n.js` (EN + VI; other 13 languages fall back to full English until a `S.<code>` object is added; never mixed), `account.js` (store + lazy Firebase), `account-ui.js` (modal, nav slot, page, auto-wiring), `account.css`, `page-fragment.html`, `preview.html` (standalone demo).
 - `docs/firestore-user-rules.proposal.txt` (parent reviews/merges into untracked `firestore.rules`; admin collections stay owner-only via the unchanged catch-all).
 - Stitch project "AI Step Guide Accounts" `12458122124096541609` (generation timed out twice; no screens saved. UI follows SITE.md tokens directly).
 
@@ -16,7 +16,7 @@ Status 2026-12-02: code + rules proposal ready, NOT deployed, NOT integrated int
 6. Service worker: do not cache `gstatic.com` or `/account/` HTML network-first is fine; never cache Firebase responses.
 
 ## Data model (reads minimised)
-- `users/{uid}`: `{v,email,name,prefs{lang,news,sync,avatar},consent{at,ver},createdAt,updatedAt,blocked?}` (admin may set `blocked`).
+- `users/{uid}`: `{v,email,name,prefs{lang,news,sync,avatar},consent{at,ver},createdAt,updatedAt}` (no block flag here: a user could delete and recreate it).
 - `users/{uid}/data/main`: `{v,saved,fav,progress,presets,prompts,updatedAt}`; each section is a map `id -> {t:ms, v?, d?:1(tombstone)}`; merge = per-item last-write-wins, tombstones pruned after 30 days. Caps (client / rules): saved 500/600, fav 100/150, progress 200/250, presets 100/150, prompts 100/150, 4000 chars per prompt.
 - Photo URL is never stored (read live from the provider only if the user opts in).
 - Per session: 2 reads (profile + data) + optional 1 (kill switch, cached in sessionStorage) = 3; writes only on change, debounced 20 s, flushed on tab hide, min 10 s gap per doc (rules), max 30 writes/day/device (client), 3 email links/day/device.
@@ -33,7 +33,7 @@ Hard ceiling ≈ 13k DAU for writes (1.5/DAU) and ≈ 11k DAU for reads; beyond 
 ## Abuse and cost safety
 - Gate 1 (client): consent checkbox, disposable-domain list (`disposable.js`, ~65 domains) plus rules regex (10 domains), 3 link emails/day/device, optional Cloudflare Turnstile widget on the email form (set `turnstileSiteKey` in `config.js`; same site key as contact form needs `aistepguide.com` hostname; soft gate only, no server verification without Functions).
 - Gate 2 (free, real): **Firebase App Check** with reCAPTCHA v3/Enterprise (free tier) in the Console for Firestore + Auth; enable "Monitor" first, then "Enforce". Needs a site key from the owner (not in repo; public key can go in `config.js`; I did not wire `initializeAppCheck` because it needs that key; one line in `loadSDK()`).
-- Gate 3: Firestore rules (verified email only, schema, caps, 10 s gap, owner-only `blocked`).
+- Gate 3: Firestore rules (verified email only, schema, caps, 10 s gap, owner-only `blocklist/{uid}`).
 - Gate 4: Auth: Console → Authentication → Settings → "User account management": limit accounts per IP is automatic; use "Disable user" for abuse.
 - Kill switch: (a) `enabled:false` in `config.js` + redeploy = UI gone, no SDK; (b) Firestore doc `publicConfig/accounts` `{signIn:false}` (stops new sign-ins) / `{sync:false}` (read once per session; owner edits it in Console/admin); (c) hard stop: AND `writesOn()==false` into the rules.
 
@@ -42,7 +42,7 @@ New tab **Users** (owner-only, same one-shot cached reads as other tabs):
 1. Counters: total registered (`count()` aggregate on `users`), new in last 7 days (`where createdAt >= …` + count), newsletter opt-ins (`where prefs.news == true` count), blocked (count). 1 aggregate read each (cache 10 min).
 2. List: latest 50 `users` ordered by `createdAt desc` (fields shown: email, display name, createdAt, lang, news flag, blocked). No `data/main` reads, no saved items/prompts (personal content stays private). "Load more" with a cursor.
 3. Search by exact email (`where email == x`, 1 read).
-4. Actions: Block/Unblock = `updateDoc(users/{uid},{blocked:true|false})` (owner passes the catch-all); Delete data (rare, support requests) = delete `users/{uid}/data/main` and `users/{uid}` (Auth record must be removed in Console → Authentication, document that button as a link).
+4. Actions: Block/Unblock = create/delete doc `blocklist/{uid}` `{at, reason?}` (owner-only via catch-all; rules deny that user's create/update) AND Disable/Enable the user in Firebase Console → Authentication (stops token refresh); Delete data (rare, support requests) = delete `users/{uid}/data/main` and `users/{uid}` (Auth record must be removed in Console → Authentication, document that button as a link).
 5. Deletion requests: users delete themselves in-app, so no queue. For emailed requests use action 4 + Console.
 6. Usage counters: reuse the Quota page's read/write counters; add a line "accounts: est. reads/writes today = DAU × 4.5 / 1.5" from `count()` of users with `updatedAt >= today`.
 7. Kill switch toggles: edit `publicConfig/accounts` `{signIn,sync}` with two switches.
@@ -64,5 +64,11 @@ Demo data: add 5 fake users to `demo.js` so the tab works with `?demo=1`.
 3. (Recommended) App Check: Console → App Check → register web app with reCAPTCHA v3 (free) → send me/`website` the site key; Monitor 1 week, then Enforce for Firestore.
 4. Tell `website` to integrate, `admin-ui` to build the Users tab, and approve the privacy text.
 
+## CSP request for `/account/**` (security session §5.3; website to add in `site/firebase.json`)
+`Content-Security-Policy: default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://challenges.cloudflare.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://autoviral-studio-qk.firebaseapp.com https://accounts.google.com https://challenges.cloudflare.com; img-src 'self' data: https://*.googleusercontent.com; style-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'` (+ `Cache-Control: no-store`, `Referrer-Policy: same-origin`). Site-wide script tags on other pages need `https://www.gstatic.com` only after sign-in (dynamic import).
+Export + delete are on the account page (GDPR runbook): JSON download of local + server data; delete needs re-auth and removes `data/main`, `users/{uid}`, Auth user. `publicConfig/accounts` holds booleans only.
+
 ## Test status
 Static: `node --check` on all JS; node harness (stubbed DOM) passed for store (save/unsave tombstones, fav, progress, prompts, presets, 500-cap), disposable list, validation errors, i18n (vi, full-EN fallback for other languages). NOT done: real browser rendering/screenshots (sandbox blocks Chrome; the in-app browser shows `file://` as a static snapshot without scripts and cannot bind a port), real Google/email-link sign-in, rules emulator (no npm). No test users created in production. First live test must be done after deploy with one clearly named test user, then delete it via the Account page.
+
+**Key hygiene:** restrict the Firebase browser key in Google Cloud Console → Credentials: HTTP referrers `https://aistepguide.com/*`, `https://www.aistepguide.com/*`, `https://autoviral-studio-qk.firebaseapp.com/*`, `https://autoviral-studio-qk.web.app/*`; APIs: Identity Toolkit, Token Service, Firestore, Firebase Installations (owner step; SECURITY.md §4.3).

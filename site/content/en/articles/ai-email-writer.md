@@ -11,10 +11,11 @@ tagkeys: email-writer|email-prompts|professional-writing
 flow: Define the goal>Give context>Draft>Tune the tone>Check and send
 glance: Best use=Drafts and tone tuning|Never share=Private client data|Final step=You read and send
 anchors: AI email writer|write emails with AI|AI email assistant|email prompts|AI to write emails
-sources: Anthropic: prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;OpenAI Help: data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Google Workspace Help: Help me write in Gmail|https://support.google.com/mail/answer/13955415;;Microsoft Support: Copilot in Outlook|https://support.microsoft.com/en-us/copilot-outlook
+sources: Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI Help: data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Google Workspace Help: Help me write in Gmail|https://support.google.com/mail/answer/13955415;;Microsoft Support: Copilot in Outlook|https://support.microsoft.com/en-us/copilot-outlook
 related: prompts, safety, prompt-engineering-guide, ai-resume-builder
 level: Beginner
-verified: 2026-12-14
+verified: 2026-12-02
+value: A reusable style-note plus pre-send audit prompt pair for AI-drafted emails, a stakes-based decision table for when to draft with AI at all, and thread-leakage pitfalls most guides ignore.
 ---
 
 Omar had to tell a long-standing client that a project would be two weeks late. He rewrote the first sentence eleven times. Too apologetic, and it sounded weak. Too firm, and it sounded cold. In the end he tried an **AI email writer**, and the first draft was fine but sounded like a stranger wrote it. The second version, after he gave better instructions, sounded like him on a good day. This guide shows how to get the second version every time.
@@ -35,7 +36,7 @@ It is weaker when facts matter and are not in the prompt. A model does not know 
 
 ## The five-part email prompt
 
-Good email prompts look a lot like a good brief to a human assistant. Our [guide to writing better prompts](@guide:prompts) explains the general idea, and the vendor documentation, such as Anthropic's [prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), makes the same point: be clear and give context.
+Good email prompts look a lot like a good brief to a human assistant. Our [guide to writing better prompts](@guide:prompts) explains the general idea, and vendor documentation, such as Anthropic's [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), describes the same craft: clear instructions and relevant context.
 
 Use these five parts:
 
@@ -100,7 +101,7 @@ Email contains other people's information, and pasting it into a chatbot is a de
 
 Use [CLIENT] and [AMOUNT] instead, then fill in the details yourself. Check the data controls of the service you use; for example, OpenAI documents its settings in the [data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq). If you write on behalf of an employer, follow its AI policy. Our guide on [using AI safely](@guide:safety) goes into more depth.
 
-Built-in tools are another option. Email products such as Gmail with its [Help me write feature](https://support.google.com/mail/answer/13955415) and Outlook with [Copilot](https://support.microsoft.com/en-us/copilot-outlook) offer drafting inside the inbox. Availability depends on your plan, region and settings, so read your provider's help page to see what you have and how your data is handled.
+Built-in tools are another option. Email products such as Gmail with its [Help me write feature](https://support.google.com/mail/answer/13955415) and Outlook with [Copilot](https://support.microsoft.com/en-us/copilot-outlook) offer drafting inside the inbox. Google's help page says Help me write needs an eligible Google Workspace or Google AI plan and that personal accounts are limited to certain regions (checked 2026-12-02). Availability depends on your plan, region and settings, so read your provider's help page to see what you have and how your data is handled.
 
 ## Mistakes to avoid
 
@@ -109,6 +110,47 @@ Built-in tools are another option. Email products such as Gmail with its [Help m
 - **Forgetting the audience.** A tone that works for a friend does not work for a regulator.
 - **Letting AI decide the strategy.** Decide what you want first; use AI for how to say it.
 - **Using it for sensitive emotional messages** without adding your own words. People can usually tell.
+
+## Go deeper: a two-prompt system and a stakes rule
+
+One prompt writes; a second, separate prompt audits. Separating them catches the invented promise that the writing prompt just produced.
+
+**Prompt 1: your style note** (save it once, paste it at the start of each chat; fill in the brackets):
+
+```text
+I write emails as [ROLE]. My style: [short sentences / warm but direct / first names].
+I never use: [phrases you hate]. I always: [sign-off you use].
+Rules: use only the facts I give you; if a fact is missing ask me; never promise dates, prices or discounts I did not state.
+Here are two real emails of mine for voice: [EMAIL 1] [EMAIL 2]
+```
+
+**Prompt 2: the pre-send audit** (new chat, paste only the draft and your fact list):
+
+```text
+FACTS: [your facts]
+DRAFT: [the email]
+List every date, amount, name, commitment and request in the draft. Mark each as IN FACTS or NOT IN FACTS.
+Then list anything a reader could take as a promise. Do not rewrite.
+```
+
+**Decision framework: how much AI for how much risk**
+
+| Stakes | Example | Approach |
+| --- | --- | --- |
+| Low | Meeting reschedule | Let AI draft, skim, send |
+| Medium | Delay notice to a client | Your bullets, AI wording, audit prompt, you send |
+| High | Contract dispute, HR, legal or regulated notice | Write it yourself; AI may check tone only; get review |
+| Emotional | Condolences, apology to a friend | Your own words |
+
+**Pitfalls from practice:**
+
+- Pasting a full thread to get a reply also pastes other people's details and old attachments' text. Paste only the last message and your notes.
+- Reply-all and wrong-recipient mistakes are not fixed by better wording; check the To and Cc fields last.
+- Over-accommodating tone: models tend toward apology and agreement, which can read as accepting blame. Ask for "factual, no admission of fault" when that matters, and have a qualified person review anything with legal consequences.
+- Style drift: after many edits the draft stops sounding like you. Restart from your bullets.
+- Translation: for a second language, ask for a back-translation into your language to check the meaning.
+
+**When this advice does NOT apply.** Very short, routine messages ("Thanks, received") do not need a system. Teams with strict communications policies, such as regulated finance or healthcare, should use only approved templates and tools.
 
 ## Your reusable template
 

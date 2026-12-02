@@ -11,10 +11,11 @@ tagkeys: learning-roadmap|beginners|30-day-plan
 flow: Tuần 1 Khái niệm nền>Tuần 2 Viết prompt>Tuần 3 Dữ liệu và công cụ>Tuần 4 Quy trình và an toàn>Chọn một dự án nhỏ
 glance: Thời lượng=30 ngày, 20 đến 30 phút mỗi ngày|Yêu cầu=Không cần biết lập trình|Kết quả=Một quy trình AI dùng được cho việc của bạn
 anchors: lộ trình học AI cho người mới|lộ trình học AI|học AI từ đầu|bắt đầu học AI
-sources: Google - Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Microsoft - Generative AI for Beginners|https://microsoft.github.io/generative-ai-for-beginners/;;Anthropic - Prompt engineering overview|https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Google - Machine Learning Crash Course|https://developers.google.com/machine-learning/crash-course;;Microsoft - Generative AI for Beginners|https://microsoft.github.io/generative-ai-for-beginners/;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;NIST - AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: tokens, prompts, agents, ai-glossary
 level: Người mới bắt đầu
-verified: 2027-01-01
+value: A 30-day path where every week ends in a deliverable, plus a measurement sheet that counts checking time and a catch-up plan for falling behind.
+verified: 2026-12-02
 ---
 
 Đầu năm mới, Khoa tự hứa sẽ "học AI". Anh mở YouTube, thấy hàng trăm video và khóa học với những cái tên như agent, fine-tuning, RAG, rồi đóng tab sau mười lăm phút. Không phải anh thiếu thời gian, mà là thiếu một con đường: biết hôm nay học gì, mai học gì, và học đến đâu thì đủ dùng cho công việc.
@@ -50,7 +51,7 @@ Mục tiêu: biến yêu cầu mơ hồ thành yêu cầu rõ ràng, và lưu l�
 
 - **Ngày 8 đến 9**: đọc [cách viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide). Nhớ năm thành phần: bối cảnh, nhiệm vụ, đầu vào, định dạng, ràng buộc.
 - **Ngày 10 đến 11**: lấy một công việc thật và viết lại cùng một prompt ba lần, mỗi lần rõ hơn. So sánh kết quả.
-- **Ngày 12**: thử cho ví dụ mẫu trong prompt và so với không có ví dụ. Xem [tài liệu prompt engineering của Anthropic](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) để biết kỹ thuật này.
+- **Ngày 12**: thử cho ví dụ mẫu trong prompt và so với không có ví dụ. Xem [tài liệu prompt engineering của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) để biết kỹ thuật này.
 - **Ngày 13 đến 14**: tạo ba khung prompt cho ba việc lặp lại của bạn. Đó là sản phẩm tuần 2.
 
 Bạn có thể tải [bộ checklist viết prompt](@res:prompts) để làm điểm tựa trong tuần này.
@@ -79,8 +80,6 @@ Mục tiêu: có một quy trình hoàn chỉnh cho việc của bạn, kèm th�
 4. **Ngày 29**: đo thời gian tiết kiệm bằng cách so sánh với lúc chưa dùng AI. Dùng số liệu của chính bạn, đừng lấy từ bài viết khác.
 5. **Ngày 30**: viết một trang tổng kết: quy trình hoạt động thế nào, giới hạn nào còn đó, bước tiếp theo là gì.
 
-Để khung quy trình có sẵn, hãy tải [quy trình AI miễn phí](@res:free-workflow) và điền theo dự án của bạn.
-
 ## Sau 30 ngày: học tiếp theo hướng nào
 
 Tùy mục tiêu của bạn, hãy chọn một hướng và tiếp tục:
@@ -99,6 +98,46 @@ Với tổ chức, [khung quản lý rủi ro AI của NIST](https://www.nist.go
 - **Tin tuyệt đối vào kết quả**: luôn kiểm tra số liệu và nguồn.
 - **Học quá sâu quá sớm**: bạn chưa cần biết toán đằng sau mô hình để dùng AI hiệu quả.
 - **Quên tính thực tế**: mục tiêu là giải quyết việc của bạn, không phải học mọi thứ.
+
+## Đi sâu hơn: đo kết quả và xử lý khi bị chậm tiến độ
+
+### Bảng đo cho ngày 29 (số liệu của chính bạn)
+
+```text
+việc: [tên việc]            số lần/tuần: [n]
+trước khi dùng AI: [phút]   sau khi dùng AI (gồm cả thời gian kiểm tra): [phút]
+số lỗi tôi phải sửa/lần: [n]  số lần AI sai nghiêm trọng: [n]
+thời gian tiết kiệm/tuần = (trước - sau) × số lần/tuần
+```
+
+Nhớ tính cả thời gian kiểm tra và sửa. Nếu "sau" lớn hơn "trước", đó vẫn là kết quả hữu ích: bạn vừa biết việc này chưa nên giao cho AI hoặc prompt cần làm lại.
+
+### Nếu bạn bị trễ: cách cắt lộ trình
+
+1. Bỏ các tài liệu đọc thêm, giữ lại sản phẩm cuối mỗi tuần.
+2. Gộp ngày: ba ngày đọc khái niệm có thể thành một buổi cuối tuần dài hơn.
+3. Chỉ giữ một việc làm đề bài duy nhất cho cả tháng.
+4. Nếu trễ hơn một tuần, bắt đầu lại từ tuần 2, vì tuần 1 là khái niệm có thể học lại khi cần.
+
+### Chọn hướng tiếp theo sau 30 ngày
+
+| Dấu hiệu | Hướng nên chọn |
+| --- | --- |
+| Bạn lặp lại các việc viết, tóm tắt hằng tuần | Mở rộng thư viện khung prompt, thêm kiểm chứng |
+| Bạn muốn xuất bản nội dung | Quy trình viết hoặc làm ảnh, video có người duyệt |
+| Bạn có việc nhiều bước, ổn định | Thử tự động hóa nhỏ, giữ bước duyệt của người |
+| Bạn thích kỹ thuật | Học API, RAG, agent ở mức triển khai |
+
+### Lỗi thường gặp
+
+- Học cả bốn hướng cùng lúc và không xong cái nào.
+- Tự động hóa khi quy trình thủ công chưa ổn.
+- Đo thời gian tiết kiệm nhưng bỏ qua thời gian kiểm tra.
+- Bỏ bước bảo vệ dữ liệu vì "chỉ là thử".
+
+**Khi nào lời khuyên này không áp dụng:** nếu bạn đã dùng AI hằng ngày trong công việc, bạn có thể bỏ tuần 1 và 2 và bắt đầu từ tuần 3. Nếu bạn cần AI cho một nhiệm vụ gấp có rủi ro cao, đừng chờ hết 30 ngày, hãy nhờ đồng nghiệp có kinh nghiệm hướng dẫn trực tiếp.
+
+Để khung quy trình có sẵn, hãy tải [quy trình AI miễn phí](@res:free-workflow) và điền theo dự án của bạn.
 
 ## Tóm tắt nhanh
 

@@ -11,10 +11,11 @@ tagkeys: automation|n8n|beginners
 flow: Pick one chore>Add a trigger>Connect nodes>Test each step>Publish and monitor
 glance: Core idea=Trigger plus actions|Best for=Repetitive chores|Watch out=License and secrets
 anchors: n8n tutorial|n8n tutorial for beginners|n8n workflow|workflow automation|automate repetitive tasks
-sources: n8n: Build your first workflow|https://docs.n8n.io/build-your-first-workflow;;n8n license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Community Edition features|https://docs.n8n.io/deploy/host-n8n/community-edition-features/;;n8n workflow templates|https://n8n.io/workflows/
+sources: n8n: Build your first workflow|https://docs.n8n.io/build-your-first-workflow;;n8n license FAQ|https://docs.n8n.io/n8n-community-license/community-license/license-faq;;n8n Community Edition features|https://docs.n8n.io/deploy/host-n8n/community-edition-features/;;n8n error handling|https://docs.n8n.io/flow-logic/error-handling;;n8n workflow templates|https://n8n.io/workflows/
 related: agents, safety, best-free-ai-tools, prompt-engineering-guide
 level: Beginner
-verified: 2026-12-03
+value: An error-workflow setup, a fail-loudly Code node snippet and a stated-assumptions break-even calculation for deciding whether a chore is worth automating.
+verified: 2026-12-02
 ---
 
 Every Monday morning Lena opens a spreadsheet, copies the newest row of sales numbers, pastes it into a message and sends it to her team. It takes ten minutes. It is also exactly the kind of job she forgets when she is busy, and a reminder to do it is already one more thing on her list. One afternoon she decides to stop doing it by hand and builds a small workflow that does it for her.
@@ -103,6 +104,47 @@ Our guide to [using AI safely](@guide:safety) goes deeper on these habits. If yo
 - Add basic error handling so you hear about failures.
 - Document what the workflow does in one paragraph so a colleague, or future you, understands it.
 - If you are choosing tools on a tight budget, compare options in our list of the [best free AI tools](@guide:best-free-ai-tools).
+
+## Go deeper: make the workflow trustworthy
+
+A first workflow that runs once proves little. The question is what happens in week nine when the spreadsheet gets an empty row or the API times out.
+
+### Error handling, step by step
+
+n8n documents a dedicated [error workflow](https://docs.n8n.io/flow-logic/error-handling) pattern:
+
+1. Create a new workflow whose first node is an **Error Trigger**, add a node that notifies you, and save it as "Error Handler".
+2. Open the workflow you want to watch, go to Options, then Settings, and set **Error workflow** to the handler.
+3. Save. When the monitored workflow fails, the handler runs, and one handler can serve many workflows.
+
+Per the docs, the data it receives includes the execution ID, error message and workflow name, and has a different shape if the trigger itself failed.
+
+### A small Code node for the shaping step
+
+If an expression gets awkward, a Code node in "Run Once for All Items" mode can build the message. Field names are placeholders for your own data, and the item format is described in n8n's Code node docs, so check it for your version.
+
+```javascript
+// Code node: build the Monday message from the sheet rows
+const rows = $input.all();                 // all items from the previous node
+if (rows.length === 0) {
+  throw new Error("No rows found, check the sheet");  // fails loudly, triggers the error workflow
+}
+const latest = rows[rows.length - 1].json; // assumes the newest row is last
+return [{ json: { message: `Sales this week: ${latest.orders} orders` } }];
+```
+
+### Stated-assumptions calculation
+
+Is the chore worth automating? Assume 10 minutes a week by hand, 50 working weeks, and 2 hours to build and test. Hand work is about 500 minutes (8.3 hours) a year, so the break-even is roughly 12 weeks, before maintenance. If you must also fix it monthly for 15 minutes, add 3 hours a year and break-even moves to about 19 weeks. These are your numbers to replace, not benchmarks.
+
+### Failure modes
+
+- **Silent success.** A workflow that sends an empty message still shows green. Validate inputs and fail on purpose.
+- **Wrong time zone.** Schedules run in the zone you set; check it after daylight-saving changes.
+- **Duplicate runs.** Re-running a failed execution can send twice. Add an approval or a "sent" flag.
+- **Credential sprawl.** One shared admin credential for everything turns a small bug into a big one.
+
+**When this advice does NOT apply.** For a yearly chore, or one that needs judgment each time, a checklist beats automation. And if your use is client-facing, the license FAQ, not this article, decides what you may build.
 
 Want a map of how simple automations turn into agents? Download the [AI agents checklist](@res:agents) and use it to decide which of your chores deserves a workflow first.
 

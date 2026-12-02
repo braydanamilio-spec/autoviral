@@ -7,7 +7,7 @@
 Content: site/content/<lang>/{articles,resources,pages}/<slug>.md with `key: value` front matter.
 Pairs across languages are matched by the `id` front-matter field.
 """
-import hashlib, html, json, os, re, shutil, sys, unicodedata
+import base64, hashlib, html, json, os, re, shutil, sys, unicodedata
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 
@@ -369,7 +369,28 @@ FONT_PATH = next((p for p in ("/System/Library/Fonts/Supplemental/Arial Unicode.
 BUILD_H = hashlib.md5()
 
 
+BEACON = ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % CFG["cf_beacon_token"]) if CFG.get("cf_beacon_token") else ""   # cookieless Cloudflare Web Analytics (public pages only)
+
+
+def csp_meta(html_text):
+    """Phase-2 CSP: pin inline scripts by sha256 via <meta> (stricter than the header's 'unsafe-inline'); skipped when inline event handlers exist."""
+    if re.search(r"\son[a-z]+=\"", html_text) or "javascript:" in html_text:
+        return html_text
+    hs = []
+    for m in re.finditer(r"<script(?P<a>[^>]*)>(?P<c>.*?)</script>", html_text, re.S):
+        a = m.group("a")
+        if "src=" in a or "ld+json" in a or not m.group("c").strip():
+            continue
+        hs.append("'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group("c").encode("utf-8")).digest()).decode())
+    if not hs and "<script" not in html_text:
+        return html_text
+    meta = '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' %s https://challenges.cloudflare.com https://static.cloudflareinsights.com">' % " ".join(dict.fromkeys(hs))
+    return html_text.replace("<head>", "<head>" + meta, 1) if "<head>" in html_text else html_text
+
+
 def write(rel, content):
+    if rel.endswith(".html") and not rel.startswith(("admin/", "account/")) and isinstance(content, str):
+        content = csp_meta(content)
     BUILD_H.update(rel.encode()); BUILD_H.update(content.encode("utf-8") if isinstance(content, str) else content)
     path = os.path.join(OUT, rel.lstrip("/"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -618,8 +639,8 @@ def footer(lang):
     cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_explore"]), ul(explore))
     cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_legal"]), ul(legal))
     cols += "<div><h2>%s</h2><ul>%s</ul></div>" % (esc(lg["footer_channels"]), chs)
-    return ('<footer class="site"><div class="wrap"><div class="cols">%s</div><ul class="langs foot" aria-label="%s">%s</ul><p class="copy">&copy; %d %s. %s <a href="/admin/" rel="nofollow">%s</a></p></div></footer>'
-            % (cols, esc(S(lang, "lang_switch")), lang_items(lang, FOOT_ALT, False), datetime.now().year, SITE, esc(lg["copyright"]), ADMIN_LABEL.get(lang, "Admin")))
+    return ('<footer class="site"><div class="wrap"><div class="cols">%s</div><ul class="langs foot" aria-label="%s">%s</ul><p class="copy">&copy; %d %s. %s</p></div></footer>'
+            % (cols, esc(S(lang, "lang_switch")), lang_items(lang, FOOT_ALT, False), datetime.now().year, SITE, esc(lg["copyright"])))
 
 
 def meta_title(title, seo_title=None, full_title=None):
@@ -667,9 +688,9 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s%s%s%s'
            '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
-           '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script></body></html>'
+           '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
            % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
-              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts, PWA_JS))
+              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts, PWA_JS, BEACON))
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
         SITEMAP.append((url, lastmod or datetime.now(timezone.utc).strftime("%Y-%m-%d"), alt))
@@ -1036,11 +1057,49 @@ def build_channels(lang):
     for l in CH_LANGS:
         c = CHANNELS[CH_ID[l]]
         links = "".join(re.findall(r"<a .*?</a>", ch_links(c, s))).replace(esc(c["name"]) + " · ", "")
-        cards.append('<div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><div class="lang">%s</div><h3>%s</h3><div class="links">%s</div></div>'
+        cards.append('<div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><div class="lang">%s</div><h2>%s</h2><div class="links">%s</div></div>'
                      % (ACCENT[c["id"]], c["id"], esc(STR[l]["label"]), esc(c["name"]), links))
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["footer_channels"], PREFIX[lang] + "/channels/")]
     body = '%s<div class="pagebox"><article class="post"><h1>%s</h1><p class="lead">%s</p><div class="grid chgrid">%s</div></article></div>' % (crumbs_html(crumbs), esc(s["footer_channels"]), esc(s["channels_sub"]), "".join(cards))
-    render(lang, PREFIX[lang] + "/channels/", s["footer_channels"], s["channels_sub"], body, alt=alt_prefix("/channels/"), ld=[crumbs_ld(crumbs)], active="")
+    render(lang, PREFIX[lang] + "/channels/", s["footer_channels"], s["channels_sub"] + " " + s["footer_channels"] + ": YouTube, Facebook. " + s["footer_channels_other"] + ".", body, alt=alt_prefix("/channels/"), ld=[crumbs_ld(crumbs)], active="")
+
+
+def hero3(lang):
+    s = STR[lang]
+    oc, _ = own_ch(lang)
+    yt = ('<a class="btn lg" href="%s" rel="noopener" target="_blank">%s</a>' % (yt_url(oc), esc(s["cta_youtube"]))) if oc["handle"] else ""
+    sample = S(lang, "mock_text")
+    covers = "".join("<li>%s</li>" % x for x in ("ChatGPT", "Claude", "Gemini", "n8n", "NotebookLM", "MCP"))
+    demo = ('<div class="demo3"><div class="bar"><i></i><i></i><i></i><span>%s</span></div><div class="dbody">'
+            '<label class="dl" for="tk-in">%s</label><textarea id="tk-in" rows="3" spellcheck="false">%s</textarea>'
+            '<div class="tkout" id="tk-out" aria-live="polite">%s</div>'
+            '<div class="dres"><span>%s</span><b id="tk-n">%d</b></div></div></div>'
+            % (esc(s["mock_bar"]), esc(s["demo_hint"]), esc(sample), mock_tokens(sample), esc(s["demo_tokens"]), len(sample.split())))
+    return ('<section class="hero3"><div class="h3c"><span class="kicker">%s</span><h1>%s</h1><p class="sub3">%s</p>'
+            '<div class="btns"><a class="btn primary lg" href="%s/guides/">%s</a>%s</div>'
+            '<div class="works"><span>%s</span><ul>%s</ul></div></div>%s</section>'
+            % (esc(s["hero_kicker"]), esc(s["hero_title"]), esc(s["hero_sub2"]), PREFIX[lang], esc(s["cta_guides"]), yt, esc(s["hero_covers"]), covers, demo))
+
+
+def start3(lang):
+    s = STR[lang]
+    ids = [i for i in ("tokens", "context", "prompts") if i in DATA[lang]["article"]]
+    cards = []
+    for n, i in enumerate(ids, 1):
+        a = DATA[lang]["article"][i]
+        color = CAT_COLOR.get(a["_m"]["category"], "#22d3ee")
+        cards.append('<article class="sc" style="--c:%s"><span class="n">%02d</span><h3><a class="stretch" href="%s">%s</a></h3><p>%s</p><span class="go" aria-hidden="true">→</span></article>'
+                     % (color, n, a["url"], esc(a["title"]), esc(a["description"])))
+    return '<section class="block rv"><div class="shead"><h2>%s</h2></div><p class="sub">%s</p><div class="start3">%s</div></section>' % (esc(s["start_title"]), esc(s["start_sub"]), "".join(cards))
+
+
+HOME_JS = ("(function(){var i=document.getElementById('tk-in');if(i){var o=document.getElementById('tk-out'),n=document.getElementById('tk-n'),c=['tk','tk p','tk y','tk g'];"
+           "function up(){var t=[];(i.value.match(/[\\p{L}\\p{N}]+|[^\\s\\p{L}\\p{N}]/gu)||[]).forEach(function(w){if(w.length<=6){t.push(w)}else{for(var p=0;p<w.length;p+=4)t.push(w.slice(p,p+4))}});n.textContent=t.length;o.innerHTML='';t.slice(0,160).forEach(function(w,k){var s=document.createElement('span');s.className=c[k%4];s.textContent=w;o.appendChild(s);o.appendChild(document.createTextNode(' '))})}"
+           "i.addEventListener('input',up);up()}"
+           "var r=[].slice.call(document.querySelectorAll('.rv'));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;"
+           "var h=innerHeight;r.forEach(function(e){if(e.getBoundingClientRect().top<h)e.classList.add('in')});document.documentElement.classList.add('js');"
+           "var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});"
+           "r.forEach(function(e){if(!e.classList.contains('in'))io.observe(e)})})();")
 
 
 def build_home(lang):
@@ -1050,27 +1109,23 @@ def build_home(lang):
     alt = {l: home_url(l) for l in ORDER}
     what = "".join('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(p)) for t, p in s["what_cards"])
     body = (
-        '<section class="hero"><div><span class="kicker">%s</span><h1>%s</h1><p class="lead">%s</p><div class="btns"><a class="btn primary" href="%s/guides/">%s</a>'
-        '<a class="btn" href="#channels">%s</a></div>%s<ul class="stats"><li><b>%d</b> %s</li><li><b>%d</b> %s</li><li><b>%d</b> %s</li></ul></div>%s</section>'
-        % (esc(s["hero_kicker"]), esc(s["hero_title"]), esc(s["hero_sub"]), PREFIX[lang], esc(s["cta_guides"]), esc(s["cta_youtube"]), hero_chips(lang),
-           len(FULL), esc(s["stat_langs"]), len(DATA[lang]["article"]), esc(s["stat_guides"]), len(DATA[lang]["resource"]), esc(s["stat_res"]), hero_mock(lang))
-        + role_nav(lang)
-        + start_here(lang)
-        + ('<section class="block band"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s/tools/video-maker/">%s</a></div></section>' % (esc(s["vm_home_title"]), esc(s["vm_home_text"]), PREFIX[lang], esc(s["vm_cta"])) if "vm_home_title" in s else "")
-        + '<section class="block"><div class="shead"><h2>%s</h2><a href="%s/guides/">%s →</a></div>%s<div class="grid" id="fg">%s</div></section>' % (
+        hero3(lang)
+        + start3(lang)
+        + '<section class="block rv"><div class="shead"><h2>%s</h2><a href="%s/guides/">%s →</a></div>%s<div class="grid" id="fg">%s</div></section>' % (
             esc(s["latest_title"]), PREFIX[lang], esc(s["all_guides"]), tabs_html(lang), "".join(card_article(a, lang) for a in arts))
-        + '<section class="block"><div class="shead"><h2>%s</h2><a href="%s/resources/">%s →</a></div><p class="sub">%s</p><div class="grid">%s</div></section>' % (
+        + ('<section class="block band rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s/tools/video-maker/">%s</a></div></section>' % (esc(s["vm_home_title"]), esc(s["vm_home_text"]), PREFIX[lang], esc(s["vm_cta"])) if "vm_home_title" in s else "")
+        + '<section class="block rv"><div class="shead"><h2>%s</h2><a href="%s/resources/">%s →</a></div><p class="sub">%s</p><div class="grid">%s</div></section>' % (
             esc(s["res_title"]), PREFIX[lang], esc(s["all_res"]), esc(s["res_sub"]), "".join(res_card(r, lang) for r in ress))
-        + '<section class="block"><h2>%s</h2><div class="grid">%s</div></section>' % (esc(s["what_title"]), what)
-        + '<section class="block" id="channels"><h2>%s</h2><p class="sub">%s</p>%s</section>' % (esc(s["channels_title"]), esc(s["channels_sub"]), channel_cards(lang))
-        + '<section class="block band"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s">%s</a></div></section>' % (
+        + '<section class="block rv"><h2>%s</h2><div class="grid">%s</div></section>' % (esc(s["what_title"]), what)
+        + '<section class="block rv" id="channels"><h2>%s</h2>%s</section>' % (esc(s["channels_title"]), channel_cards(lang))
+        + '<section class="block band rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s">%s</a></div></section>' % (
             esc(s["partner_title"]), esc(s["partner_text"]), page_url(lang, "partnerships"), esc(s["partner_cta"]), page_url(lang, "affiliate"), esc(s["partner_cta2"])))
     ld = [{"@context": "https://schema.org", "@graph": [
         org_ld(),
         {"@type": "WebSite", "@id": BASE + "/#website-" + lang, "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang], "publisher": {"@id": BASE + "/#org"},
          "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + PREFIX[lang] + "/search/?q={search_term_string}"},
                              "query-input": "required name=search_term_string"}}]}]
-    render(lang, home_url(lang), SITE, s["meta_home_desc"], body, alt=alt, ld=ld, full_title=s["meta_home_title"], scripts="<script>%s</script>" % TABS_JS)
+    render(lang, home_url(lang), SITE, s["meta_home_desc"], body, alt=alt, ld=ld, full_title=s["meta_home_title"], scripts="<script>%s</script><script>%s</script>" % (TABS_JS, HOME_JS))
 
 
 def build_stub(lang):
@@ -1591,7 +1646,13 @@ def build_admin():
 
 
 def build_seo():
-    write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /search/\nDisallow: /vi/search/\n\nSitemap: %s/sitemap.xml\n" % BASE)
+    AI_BOTS = ['GPTBot', 'CCBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Bytespider', 'Amazonbot', 'PetalBot', 'Applebot-Extended', 'meta-externalagent', 'Diffbot', 'ImagesiftBot', 'omgili']   # AI-training crawlers (search/answer bots stay allowed)
+    write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /search/\nDisallow: /vi/search/\nDisallow: /trap/\n\n" + "".join("User-agent: %s\nDisallow: /\n\n" % bot for bot in AI_BOTS) + "Sitemap: %s/sitemap.xml\n" % BASE)
+    wk = os.path.join(ROOT, ".well-known")
+    if os.path.isdir(wk):   # security.txt, ai.txt (owned by the security session)
+        for fn in sorted(os.listdir(wk)):
+            if fn != "README.md" and os.path.isfile(os.path.join(wk, fn)):
+                write(".well-known/" + fn, open(os.path.join(wk, fn), encoding="utf-8").read())
     rows = []
     for url, lm, alt in sorted(set((u, l, tuple(sorted(a.items()))) for u, l, a in SITEMAP)):
         alt = dict(alt)

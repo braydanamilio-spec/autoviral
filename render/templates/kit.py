@@ -288,8 +288,10 @@ def install(R):
             px0 = x0 + (k * (cw_ + gap) if land else 0); py0 = y0 + (0 if land else k * (ch_ + gap)); c = col(sp.get("color", "cyan")); a = ease((t - k * .4) * 3); nm = f"cg{k}"
             box(d, px0, py0, px0 + cw_, py0 + ch_, c, a, fill=P(), r=20, name=nm, ticks=True)
             text_c(d, sp["name"], py0 + 18, font(40, True, True), c, a, glow=False, x=px0 + 28, name=f"{nm}:n", parent=nm)
-            cs = f"{sp['cores']:,} cores"; text_r(d, cs, px0 + cw_ - 28, py0 + 24, font(28, True, True), C["white"], a, f"{nm}:c", nm)
-            gx0, gy0, gx1, gy1 = px0 + 30, py0 + 84, px0 + cw_ - 30, py0 + ch_ - 70; cores = sp["cores"]; side = max(2, min(cores, 400)); cols_ = max(1, int(math.sqrt(side * (gx1 - gx0) / max(1, gy1 - gy0))))
+            cs = f"{sp['cores']:,} cores"; narrow = cw_ < 420
+            if narrow: text_c(d, cs, py0 + 62, font(24, True, True), C["white"], a, glow=False, x=px0 + 28, name=f"{nm}:c", parent=nm)
+            else: text_r(d, cs, px0 + cw_ - 28, py0 + 24, font(28, True, True), C["white"], a, f"{nm}:c", nm)
+            gx0, gy0, gx1, gy1 = px0 + 30, py0 + (116 if narrow else 84), px0 + cw_ - 30, py0 + ch_ - 70; cores = sp["cores"]; side = max(2, min(cores, 400)); cols_ = max(1, int(math.sqrt(side * (gx1 - gx0) / max(1, gy1 - gy0))))
             rows_ = math.ceil(side / cols_); cell = min((gx1 - gx0) / cols_, (gy1 - gy0) / rows_) * .78; sp_ = min((gx1 - gx0) / cols_, (gy1 - gy0) / rows_)
             ox = (gx0 + gx1) / 2 - cols_ * sp_ / 2; oy = (gy0 + gy1) / 2 - rows_ * sp_ / 2; lit = int(side * ease(t * .9))
             for i in range(side):

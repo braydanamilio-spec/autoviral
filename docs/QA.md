@@ -16,3 +16,6 @@ Rules: add a test in `tests/` when fixing a bug found by QA; keep the secret reg
 
 ## Content value rubric (docs/CONTENT-STANDARD.md §3)
 Score 0-2 each: New value · Depth for experts · Clarity for beginners · Verifiable sources · Original (not copied) · Actionable · Honest/limits. Publish only if total >= 11/14 and no 0 on Verifiable or Original. Reviewers (blog, video scripts, tools) apply it by sampling; the mechanical part runs in `content-lint`.
+
+## Rule: "done" means a green run
+Never report a fix as finished until the matching run is green on Actions. Check with `curl -s https://api.github.com/repos/braydanamilio-spec/autoviral/actions/runs?per_page=5` (conclusion per run) and `.../runs/<id>/jobs` (failed step). Never loosen an audit to turn a run green; a failing audit is either a real defect (send it to the owning session) or a narrowly-scoped, commented exemption.

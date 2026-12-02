@@ -14,7 +14,8 @@ anchors: server MCP|tutorial server MCP|creare un server MCP|server MCP per prin
 sources: Cos'è MCP (documentazione ufficiale)|https://modelcontextprotocol.io/docs/getting-started/intro;;Costruire un server MCP (documentazione ufficiale)|https://modelcontextprotocol.io/docs/develop/build-server;;SDK Python ufficiale per MCP|https://github.com/modelcontextprotocol/python-sdk
 related: mcp, agents, safety, claude-code
 level: Intermedio
-verified: 2026-12-21
+value: A read-only MCP tool pattern that hard-codes its path, plus a decision table for what a first tool should and should not be allowed to do and a pre-install security checklist for third-party servers.
+verified: 2026-12-02
 ---
 
 Elena ha un assistente di IA che le scrive ottime email, ma ogni mattina deve copiare e incollare a mano lo stesso elenco di promemoria da un file di testo. Un giorno decide di fare una prova minuscola: dare all'assistente **un solo strumento**, che legge quel file e basta. Non può modificarlo, non può cancellarlo, non può uscire dalla sua cartella. Alla prima richiesta "cosa devo fare oggi?" l'assistente chiama lo strumento da solo, legge il file e risponde. È la prima volta che Elena capisce cosa significa davvero MCP.
@@ -111,6 +112,43 @@ Un tool è un potere dato a un modello che può sbagliare. Per questo il princip
 - Installa solo server di cui ti fidi: un server di terzi esegue codice sul tuo computer.
 
 Per una panoramica più ampia di buone pratiche, leggi [come usare l'IA in sicurezza](@guide:safety). Se ti interessa vedere dove un tool MCP si inserisce in un ambiente di sviluppo, c'è anche la [guida a Claude Code](@guide:claude-code), uno dei client che supporta MCP.
+
+## Approfondimento: rendere il tool davvero a prova di errore
+
+Un tool in sola lettura con percorso fisso è già prudente, ma tre dettagli lo rendono più robusto. Questa variante limita la dimensione dell'output (un file enorme riempirebbe la [finestra di contesto](@guide:context) e costerebbe token) e gestisce gli errori di codifica:
+
+```python
+MAX_CARATTERI = 5000  # limite scelto da noi: adattalo
+
+@mcp.tool()
+def leggi_promemoria() -> str:
+    """Legge il file dei promemoria. Usalo solo quando l'utente
+    chiede cosa deve fare o quali scadenze ha. Non modifica nulla."""
+    if not FILE.exists():
+        return "Il file dei promemoria non esiste."
+    testo = FILE.read_text(encoding="utf-8", errors="replace")
+    return testo[:MAX_CARATTERI]
+```
+
+**Cosa dovrebbe (e non dovrebbe) poter fare un primo tool**
+
+| Capacità | Rischio | Regola |
+|---|---|---|
+| Leggere un file fisso | Basso | Va bene per iniziare |
+| Leggere un percorso scelto dal modello | Medio: può uscire dalla cartella | Valida e limita a una cartella |
+| Scrivere o cancellare file | Alto | Solo con conferma manuale per ogni azione |
+| Eseguire comandi o inviare messaggi | Molto alto | Non per un primo server |
+
+**Prima di installare un server scritto da altri:**
+
+- leggi il codice o scegli progetti con manutentori riconoscibili;
+- controlla quali permessi chiede (file, rete, variabili d'ambiente);
+- non passargli chiavi che non servono: un server locale può leggere ciò che il tuo utente può leggere;
+- ricorda che anche i risultati di un tool sono testo che il modello leggerà: un file con istruzioni nascoste può influenzarlo.
+
+**Per il debug**, il README dell'SDK descrive lo strumento MCP Inspector: avvia il server con il comando indicato lì (per esempio `uv run mcp dev promemoria.py`, da confrontare con la versione che usi) e provi il tool senza coinvolgere l'assistente.
+
+**Quando questo tutorial non si applica.** Se ti serve solo collegare servizi diffusi (calendario, note, repository), spesso esistono già connettori ufficiali: scrivere un server proprio ha senso per dati o procedure tue. E per ambienti aziendali, installare server non verificati è una decisione che spetta a chi gestisce la sicurezza.
 
 ## Dove andare dopo il primo tool
 

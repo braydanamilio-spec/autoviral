@@ -14,7 +14,8 @@ anchors: chatgpt güvenli mi|ChatGPT güvenli mi|chatgpt güvenliği|chatgpt giz
 sources: OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI bellek SSS|https://help.openai.com/en/articles/8590148-memory-faq;;OpenAI gizlilik politikası|https://openai.com/policies/privacy-policy/;;Kişisel Verileri Koruma Kurumu|https://www.kvkk.gov.tr/
 related: safety, hallucination, context, prompts
 level: Başlangıç
-verified: 2026-12-31
+verified: 2026-12-02
+value: A tested copy-paste Python masking script for Turkish identifiers (e-mail, IBAN, national ID format, mobile phone) before pasting into ChatGPT, plus a data-class decision table and the verified 30-day retention caveats.
 ---
 
 Akşamın geç saati. Bir müşteriye yazacağınız e-postanın taslağını ChatGPT'ye yapıştırıp Enter'a basıyorsunuz. Yanıt birkaç saniyede geliyor ve gayet iyi. Ama o birkaç saniyede mesajınıza ne oldu? Nereye gitti, kim görebilir, ne kadar kalır, bir gün başka birinin yanıtında karşınıza çıkabilir mi?
@@ -87,6 +88,43 @@ Aşağıdaki sırayı bir kez uygulayın:
 Gizlilik açısından hiçbir sohbet asistanı "sıfır risk" değildir. Sağlayıcılar eğitim, saklama ve bellek konularında farklı varsayılanlar ve farklı ayar adları kullanır; üstelik bunlar zamanla değişir. Bu yüzden "hangisi daha güvenli" sorusuna evrensel bir cevap vermek yerine, kullandığınız her aracın veri ayarlarını ayrı ayrı okumanızı öneririz. Araçları işlevleri açısından karşılaştırmak isterseniz [ChatGPT, Claude ve Gemini karşılaştırmamıza](@guide:compare) bakabilirsiniz. Hangi aracı seçerseniz seçin, aynı ilkeler geçerli: paylaşımı azaltın, ayarları bilin, hesabı koruyun ve çıktıyı doğrulayın.
 
 Özellikle ebeveynler için bir not: çocukların yapay zeka sohbet araçlarını kullanırken kişisel bilgi (okul, adres, telefon) paylaşmaması gerektiğini konuşun. Yaş sınırları ve ebeveyn denetimleri araca göre değişir; kullanım koşullarını ve yaş şartlarını resmî sayfalardan kontrol edin.
+
+## Daha derine: göndermeden önce maskelemek
+
+Ayarlar mesaj gönderildikten sonra devreye girer; en güçlü kontrol ise göndermeden önce uygulayabileceğiniz maskelemedir. Aşağıdaki küçük Python betiği yaygın kişisel verileri yer tutucuyla değiştirir. Biz kendi makinemizde örnek bir metinle denedik; yine de desenler her biçimi yakalamaz, sonucu göndermeden gözle kontrol edin. İsimleri ve adresleri yakalamaz.
+
+```python
+import re
+
+# Sıra önemli: önce daha özel desenler
+PATTERNS = [
+    ("EPOSTA", r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"),
+    ("IBAN", r"\bTR\d{2}(?:\s?\d{4}){5}\s?\d{2}\b"),
+    ("TCKN", r"\b[1-9]\d{10}\b"),          # 11 haneli kimlik no biçimi
+    ("TELEFON", r"(?:\+90|0)?\s?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b"),
+]
+
+def maskele(metin: str) -> str:
+    for etiket, desen in PATTERNS:
+        metin = re.sub(desen, f"[{etiket}]", metin)
+    return metin
+
+print(maskele(input("Metni yapıştırın: ")))
+```
+
+**Karar çerçevesi: hangi veriyle ne yapmalı?**
+
+| Veri | Davranış |
+| --- | --- |
+| Parola, anahtar, kimlik, kart | Asla yapıştırmayın; maskeleme bile yeterli değildir |
+| Müşteri ve çalışan bilgisi | Maskeleyin ya da kurumun onayladığı plan ve ayarları kullanın |
+| Kendi taslağınız, genel sorular | Ayarları bilerek kullanın |
+
+**Sık yapılan hatalar:** beğen/beğenme düğmesine basıp konuşmanın tamamını eğitime açmak; belleğe hassas bilgi kaydettirmek; ekran görüntüsündeki kişisel bilgiyi unutmak; geçici sohbeti "tamamen gizli" sanmak (OpenAI en fazla 30 gün güvenlik amaçlı saklama olabileceğini yazıyor, 2026-12-02'de kontrol edildi).
+
+**Gönderme öncesi on saniyelik kontrol:** (1) metinde bir kişiyi tek başına tanımlayan bilgi var mı; (2) yüklediğim dosyanın üst bilgisinde ya da ekran görüntüsünde isim, adres veya müşteri kodu kalmış mı; (3) aynı sonucu uydurma bir örnekle alabilir miyim; (4) geçici sohbet bu iş için yeterli mi, yoksa hiç paylaşmamam mı gerekiyor?
+
+**Bu öneriler ne zaman geçerli değil?** Kurumunuz kendi sözleşmeli ve yönetilen bir plan sunuyorsa kurallar o planın belgelerine göre belirlenir; kişisel hesap için yazdığımız ayar adımları orada farklı olabilir. Maskeleme ayrıca kişiyi tanımlayan bağlamı (nadir bir olay, benzersiz bir ünvan) gizlemez.
 
 ## Peki, sonuçta ChatGPT güvenli mi?
 

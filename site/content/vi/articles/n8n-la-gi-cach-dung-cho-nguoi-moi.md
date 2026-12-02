@@ -11,10 +11,11 @@ tagkeys: n8n|automation|beginners
 flow: Chọn việc lặp lại>Đặt trigger>Nối các node>Chạy thử>Bật và theo dõi
 glance: Bản chất=Công cụ tự động hóa dạng kéo thả|Khái niệm=Trigger, node, workflow|Lưu ý=Bảo mật và giấy phép
 anchors: n8n là gì|n8n|công cụ tự động hóa|workflow tự động
-sources: n8n Docs - Try it out|https://docs.n8n.io/try-it-out/;;n8n Docs - Trang chủ tài liệu|https://docs.n8n.io/;;n8n Docs - Sustainable Use License|https://docs.n8n.io/privacy-and-security/sustainable-use-license
+sources: n8n Docs - Try it out|https://docs.n8n.io/try-it-out/;;n8n Docs - Trang chủ tài liệu|https://docs.n8n.io/;;n8n - Sustainable Use License (LICENSE.md)|https://github.com/n8n-io/n8n/blob/master/LICENSE.md
 related: agents, safety, best-free-ai-tools, prompt-engineering-guide
 level: Người mới
-verified: 2026-12-03
+verified: 2026-12-02
+value: A pre-activation checklist, a copy-paste de-duplication snippet for the n8n Code node and a cloud vs self-host decision table that flags licence limits.
 ---
 
 Mỗi sáng thứ Hai, Hương mở một bảng tính, chép từng dòng đơn hàng cuối tuần sang bảng khác, rồi gửi một tin nhắn nhắc cả nhóm. Việc đó chỉ mất một lúc, nhưng cô làm đi làm lại hằng tuần và hay quên bước cuối. Một hôm, đồng nghiệp chỉ cho cô một quy trình tự động: hệ thống tự đọc bảng tính, sao chép dữ liệu và gửi tin nhắn đúng giờ. Từ đó thứ Hai của cô nhẹ đi.
@@ -23,7 +24,7 @@ Công cụ đứng sau những quy trình kiểu này có thể là **n8n**. N�
 
 ## n8n là gì?
 
-Theo tài liệu của chính n8n, đây là một công cụ tự động hóa quy trình làm việc theo giấy phép "fair-code", kết hợp tính năng AI với tự động hóa nghiệp vụ. Hiểu đơn giản: bạn nối các ứng dụng và dịch vụ lại với nhau trên một khung vẽ bằng cách kéo thả, và n8n tự chạy chuỗi bước đó khi có sự kiện xảy ra hoặc theo lịch.
+Trang chủ tài liệu của n8n mô tả đây là công cụ tự động hóa quy trình làm việc theo giấy phép "fair-code". Hiểu đơn giản: bạn nối các ứng dụng và dịch vụ lại với nhau trên một khung vẽ bằng cách kéo thả, và n8n tự chạy chuỗi bước đó khi có sự kiện xảy ra hoặc theo lịch.
 
 Một vài điểm giúp n8n khác với nhiều công cụ cùng loại:
 
@@ -71,7 +72,7 @@ Khi đã quen, bạn có thể thêm một node AI để tóm tắt, phân loạ
 - **Cloud**: nhanh để bắt đầu, không phải lo máy chủ. Chi phí và hạn mức theo gói, hãy xem trang giá hiện hành của n8n.
 - **Tự lưu trữ**: bạn kiểm soát môi trường và dữ liệu hơn, nhưng cũng phải tự cài đặt, cập nhật, sao lưu và bảo mật.
 
-Về giấy phép, theo trang giấy phép của n8n, Sustainable Use License áp dụng cho bản tự lưu trữ và giới hạn trong mục đích sử dụng nội bộ cho doanh nghiệp. Nếu bạn muốn dựng workflow cho khách hàng, hoặc để người ngoài tự tạo workflow trên hệ thống của bạn, hãy đọc kỹ các điều kiện này, vì có trường hợp cần giấy phép thương mại. Đừng dựa vào bài viết của bên thứ ba, hãy đọc trang giấy phép chính thức.
+Về giấy phép, theo tệp LICENSE trong kho mã của n8n, Sustainable Use License cho phép dùng cho công việc nội bộ của công ty hoặc mục đích cá nhân phi thương mại, và chia sẻ lại chỉ khi miễn phí và phi thương mại. Nếu bạn muốn dựng workflow cho khách hàng, hoặc để người ngoài tự tạo workflow trên hệ thống của bạn, hãy đọc kỹ các điều kiện này, vì có trường hợp cần giấy phép thương mại. Đừng dựa vào bài viết của bên thứ ba, hãy đọc trang giấy phép chính thức.
 
 Người mới hoàn toàn thường nên bắt đầu bằng bản dùng thử cloud hoặc bản chạy thử trên máy cá nhân để học khái niệm, rồi mới quyết định hướng lâu dài.
 
@@ -89,7 +90,47 @@ Một workflow tự động có thể đọc dữ liệu, gửi tin nhắn và c
 
 Workflow là chuỗi bước cố định do bạn thiết kế. Agent AI thì linh hoạt hơn: nó tự quyết định bước tiếp theo để đạt mục tiêu. Hai thứ này bổ sung cho nhau, và bạn nên bắt đầu từ workflow đơn giản trước. Để hiểu khác biệt, hãy đọc bài [AI agent là gì](@guide:agents). Nếu đang tìm công cụ nên thử trước khi chi tiền, bạn có thể xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
 
-Bạn nên đọc song song [tài liệu n8n](https://docs.n8n.io/), trang [dùng thử nhanh](https://docs.n8n.io/try-it-out/) và [trang giấy phép Sustainable Use License](https://docs.n8n.io/privacy-and-security/sustainable-use-license), vì giao diện và điều khoản có thể thay đổi. Nếu bạn đã quen với prompt, mục [prompt cho người mới](@guide:prompts) sẽ giúp bạn viết chỉ dẫn tốt hơn cho node AI.
+Bạn nên đọc song song [tài liệu n8n](https://docs.n8n.io/), trang [dùng thử nhanh](https://docs.n8n.io/try-it-out/) và [tệp giấy phép Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md), vì giao diện và điều khoản có thể thay đổi. Nếu bạn đã quen với prompt, mục [prompt cho người mới](@guide:prompts) sẽ giúp bạn viết chỉ dẫn tốt hơn cho node AI.
+
+## Đi sâu hơn: làm workflow đủ tin cậy để bật thật
+
+Workflow chạy được một lần chưa có nghĩa là chạy ổn mỗi thứ Hai. Ba chỗ người mới hay vấp là trùng dữ liệu, lỗi âm thầm và hành động không hoàn tác được.
+
+**Khung chọn môi trường:**
+
+| Tình huống | Nên chọn | Đánh đổi |
+| --- | --- | --- |
+| Học khái niệm, việc cá nhân | Bản cloud dùng thử | Phụ thuộc gói và hạn mức |
+| Dữ liệu phải nằm trong hạ tầng của bạn | Tự lưu trữ | Bạn tự cập nhật, sao lưu, bảo mật |
+| Làm dịch vụ cho khách hàng | Đọc giấy phép trước, có thể cần giấy phép thương mại | Chi phí và pháp lý |
+
+**Chống trùng dữ liệu.** Nếu workflow đọc bảng tính mỗi tuần, cùng một dòng có thể bị xử lý hai lần. Ví dụ một node Code lọc theo khóa duy nhất (minh họa, hãy thử với dữ liệu mẫu trước):
+
+```javascript
+// Node "Code", chế độ chạy một lần cho tất cả mục
+const seen = new Set();
+const out = [];
+for (const item of $input.all()) {
+  const id = item.json.order_id;   // <ĐỔI: tên cột là khóa duy nhất>
+  if (id && !seen.has(id)) { seen.add(id); out.push(item); }
+}
+return out;
+```
+
+Về lâu dài, hãy ghi lại ở đâu đó (một cột "đã xử lý") để lần chạy sau bỏ qua dòng cũ.
+
+**Danh sách kiểm tra trước khi bật workflow:**
+
+1. Đã chạy thử bằng tay trên dữ liệu mẫu và xem đầu ra của từng node.
+2. Người nhận thử nghiệm là chính bạn.
+3. Có cách biết khi workflow lỗi: thử tạo một workflow riêng để gửi cảnh báo, theo tài liệu hiện hành của n8n về xử lý lỗi.
+4. Credential chỉ có quyền tối thiểu cần thiết.
+5. Nếu có node AI: bắt đầu bằng đầu ra dạng nháp để con người duyệt, chưa cho gửi thẳng.
+6. Giao diện n8n không mở ra internet khi chưa có xác thực.
+
+**Lỗi thường gặp trong thực tế:** quên bật workflow sau khi thử xong nên lịch không chạy; sửa dữ liệu mẫu trong lúc thử rồi tưởng là dữ liệu thật; để hạn mức hoặc khóa API hết hạn mà không ai hay.
+
+**Khi nào lời khuyên này không áp dụng:** nếu việc chỉ làm một hai lần mỗi tháng và mất vài phút, tự động hóa tốn nhiều công hơn lợi ích. Còn nếu quy trình liên quan tiền bạc, hợp đồng hay dữ liệu cá nhân của người khác, hãy hỏi bộ phận phụ trách trước, đừng chỉ dựa vào hướng dẫn nhập môn này.
 
 **Thử ngay:** xem [tài nguyên về AI agent và tự động hóa](@res:agents) để chọn một việc lặp lại đầu tiên và vẽ ra các bước trước khi dựng trong n8n.
 

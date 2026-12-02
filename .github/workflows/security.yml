@@ -1,0 +1,177 @@
+name: security
+# Daily, free, read-only checks of the LIVE site + repo. Any failure opens (or comments on) ONE GitHub issue
+# labelled `security` + `ci-failure`. Never prints secrets. Owner: session `security` (docs/SECURITY.md §8).
+on:
+  schedule:
+    - cron: '23 5 * * *'     # daily
+    - cron: '53 * * * *'     # hourly uptime probe only (cheap)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: security, cancel-in-progress: false }
+env:
+  SITE: https://aistepguide.com
+jobs:
+  live:
+    # Uptime + TLS + headers + defacement/injection heuristics + sitemap.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4          # TODO(pin): Dependabot (github-actions) proposes SHA pins; see docs/SECURITY.md §4.6
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Uptime probe
+        run: |
+          set -u
+          for u in "$SITE/" "$SITE/robots.txt" "$SITE/sitemap.xml" "$SITE/vi/"; do
+            c=$(curl -s -o /dev/null -m 20 -w '%{http_code}' -A 'aistepguide-security-probe' "$u" || echo 000)
+            echo "$u -> $c"; [ "$c" = "200" ] || { echo "UPTIME FAIL $u ($c)" >> "$RUNNER_TEMP/fail.txt"; }
+          done
+      - name: TLS expiry and chain
+        if: github.event.schedule != '53 * * * *'
+        run: |
+          end=$(echo | openssl s_client -servername aistepguide.com -connect aistepguide.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "TLS days left: $days"
+          [ "$days" -ge 10 ] || echo "TLS FAIL: certificate expires in $days days" >> "$RUNNER_TEMP/fail.txt"
+          for h in www.aistepguide.com; do
+            curl -sS -o /dev/null -m 20 "https://$h/" || echo "TLS FAIL: $h handshake/HTTP error" >> "$RUNNER_TEMP/fail.txt"
+          done
+          # http must redirect to https
+          loc=$(curl -s -o /dev/null -m 20 -w '%{redirect_url}' http://aistepguide.com/ || true)
+          case "$loc" in https://*) ;; *) echo "TLS FAIL: http does not redirect to https ($loc)" >> "$RUNNER_TEMP/fail.txt";; esac
+      - name: Security header grade (curl)
+        if: github.event.schedule != '53 * * * *'
+        run: |
+          h=$(curl -sSI -m 20 "$SITE/")
+          echo "$h" | sed -E 's/^(set-cookie|authorization).*/\1: <hidden>/I' | head -30
+          need() { echo "$h" | grep -qi "^$1:" || echo "HEADER FAIL: missing $1" >> "$RUNNER_TEMP/fail.txt"; }
+          for k in strict-transport-security x-content-type-options referrer-policy permissions-policy content-security-policy; do need "$k"; done
+          echo "$h" | grep -i '^strict-transport-security:' | grep -qE 'max-age=([0-9]{8,})' || echo "HEADER FAIL: HSTS max-age < 1 year" >> "$RUNNER_TEMP/fail.txt"
+          ah=$(curl -sSI -m 20 "$SITE/admin/"); echo "$ah" | grep -qi '^x-robots-tag:.*noindex' || echo "HEADER FAIL: /admin/ not noindex" >> "$RUNNER_TEMP/fail.txt"
+      - name: Defacement / injection / sitemap / hreflang integrity
+        if: github.event.schedule != '53 * * * *'
+        shell: python
+        run: |
+          import os, re, sys, urllib.request, hashlib, random, json, xml.etree.ElementTree as ET
+          SITE = os.environ["SITE"]; fails = []
+          def get(u, ua="aistepguide-security-probe"):
+              last = None
+              for _ in range(3):
+                  try:
+                      r = urllib.request.Request(u, headers={"User-Agent": ua})
+                      with urllib.request.urlopen(r, timeout=30) as f: return f.status, f.read()
+                  except Exception as e: last = e
+              raise last
+          # 1) sitemap parses, URLs sampled return 200, hreflang return links exist
+          try:
+              _, x = get(SITE + "/sitemap.xml")
+              ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+              urls = [e.text.strip() for e in ET.fromstring(x).findall(".//s:loc", ns)]
+          except Exception as e:
+              fails.append("SITEMAP FAIL: %s" % e); urls = []
+          if urls and len(urls) < 100: fails.append("SITEMAP FAIL: only %d URLs (expected ~260+)" % len(urls))
+          random.seed(); sample = ["%s/" % SITE] + random.sample(urls, min(25, len(urls)))
+          # 2) host allow-list for any script/iframe/link/form (injected third-party code = red flag)
+          ALLOW = {"aistepguide.com", "www.aistepguide.com", "challenges.cloudflare.com", "www.youtube.com", "www.facebook.com",
+                   "schema.org", "youtu.be", "www.w3.org", "fonts.googleapis.com", "fonts.gstatic.com"}
+          SPAM = re.compile(r"\b(viagra|cialis|casino|porn|xxx|payday ?loan|crypto ?giveaway|escort|essay ?writing|replica watch|slot gacor|judi online)\b", re.I)
+          for u in sample:
+              try: st, b = get(u)
+              except Exception as e: fails.append("PAGE FAIL %s: %s" % (u, e)); continue
+              t = b.decode("utf-8", "replace")
+              if "<title>" not in t.lower() or "<h1" not in t.lower(): fails.append("SOFT-404/EMPTY %s" % u)
+              if SPAM.search(re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S)): fails.append("SPAM KEYWORD in %s" % u)
+              for m in re.finditer(r'<(?:script|iframe|embed|object|link|form)[^>]+(?:src|href|action)=["\'](https?://([^/"\']+))', t, re.I):
+                  tag = m.group(0).split()[0].lower()
+                  host = m.group(2).lower()
+                  if tag in ("<script", "<iframe", "<embed", "<object", "<form") and host not in ALLOW: fails.append("UNKNOWN EXTERNAL %s host %s on %s" % (tag, host, u))
+              if re.search(r'(display:\s*none|visibility:\s*hidden|text-indent:\s*-\d{4})[^>]*>[^<]*<a ', t, re.I): fails.append("HIDDEN LINK pattern on %s" % u)
+              if re.search(r'eval\(atob\(|document\.write\(unescape|String\.fromCharCode\(.{60,}', t): fails.append("OBFUSCATED JS on %s" % u)
+              m = re.search(r'<link rel="canonical" href="([^"]+)"', t)
+              if m and not m.group(1).startswith(SITE + "/"): fails.append("CANONICAL hijack %s -> %s" % (u, m.group(1)))
+              if re.search(r'<meta name="robots" content="[^"]*noindex', t, re.I) and u in ("%s/" % SITE,): fails.append("HOME NOINDEX")
+          # 3) static control files must equal the committed build (catches tampering with the hosting content)
+          for p in ("robots.txt", "sw.js", "manifest.webmanifest", "feed.xml"):
+              loc = os.path.join("site", "public", p)
+              if not os.path.exists(loc): continue
+              try: st, b = get(SITE + "/" + p)
+              except Exception as e: continue   # missing optional file is reported by uptime
+              if hashlib.sha256(b).hexdigest() != hashlib.sha256(open(loc, "rb").read()).hexdigest():
+                  print("note: %s differs from repo (deploy lag is normal for a few hours)" % p)
+          # robots must still block /admin/ and not carry a blanket Disallow: /
+          try:
+              _, rb = get(SITE + "/robots.txt"); rt = rb.decode()
+              if re.search(r"(?mi)^Disallow:\s*/\s*$", rt): fails.append("ROBOTS blocks whole site")
+              if "/admin" in rt: fails.append("ROBOTS lists /admin (owner rule: do not advertise the admin URL)")
+          except Exception: pass
+          # 4) Google bot vs browser parity (cloaking check on home)
+          try:
+              _, a = get(SITE + "/", "Mozilla/5.0 (X11; Linux x86_64) Chrome/126 Safari/537.36")
+              _, g = get(SITE + "/", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)")
+              if abs(len(a) - len(g)) > 0.02 * len(a): fails.append("CLOAKING parity: browser %d vs Googlebot-UA %d bytes" % (len(a), len(g)))
+          except Exception as e: print("parity skipped:", e)
+          open(os.environ["RUNNER_TEMP"] + "/fail.txt", "a").write("".join(f + "\n" for f in fails))
+          print("\n".join(fails) or "integrity OK (%d pages sampled, %d sitemap URLs)" % (len(sample), len(urls)))
+      - name: Report
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          f="$RUNNER_TEMP/fail.txt"; [ -s "$f" ] || { echo "no failures"; exit 0; }
+          gh label create security --color B60205 --description "Security finding" 2>/dev/null || true
+          gh label create ci-failure --color D93F0B --description "Automated check failed" 2>/dev/null || true
+          t="security: live site check failed"
+          n=$(gh issue list --label security --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          body=$(printf 'Run: %s/%s/actions/runs/%s\n\n```\n%s\n```\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(head -c 4000 "$f")")
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$t" --label security --label ci-failure --body "$body"; fi
+          exit 1
+
+  repo:
+    # Dependency + secret scan on the repository (no network secrets needed).
+    if: github.event.schedule != '53 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Secret scan (tracked files + history of last 200 commits)
+        run: |
+          git fetch --depth=200 origin >/dev/null 2>&1 || true
+          pat='(AIza[0-9A-Za-z_-]{35}|ghp_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{40,}|gho_[0-9A-Za-z]{36}|xox[baprs]-[0-9A-Za-z-]{10,}|sk_(live|test)_[0-9A-Za-z]{20,}|EAA[0-9A-Za-z]{80,}|-----BEGIN (RSA |EC |OPENSSH |)PRIVATE KEY-----|[0-9]{8,10}:AA[0-9A-Za-z_-]{33}|AKIA[0-9A-Z]{16}|[a-zA-Z0-9._%+-]+@gmail\.com)'
+          hits=$(git grep -InE "$pat" -- . ':!docs/SECURITY*.md' ':!SECURITY.md' ':!.github/workflows/security.yml' ':!tests' | sed -E 's/(.{0,60}).*/\1 [redacted]/' | head -20 || true)
+          hist=$(git log -n 200 -p --no-color -G"$pat" --format='commit %h' -- . ':!docs/SECURITY*.md' ':!SECURITY.md' ':!.github/workflows/security.yml' | grep -E '^commit ' | head -5 || true)
+          [ -z "$hits$hist" ] && echo "secret scan OK" || { echo "SECRET-LIKE strings in tracked files (values hidden):"; echo "$hits"; echo "$hist"; printf 'SECRET SCAN FAIL\n%s\n%s\n' "$hits" "$hist" >> "$RUNNER_TEMP/fail.txt"; }
+          test -f .env && echo ".env is tracked!" >> "$RUNNER_TEMP/fail.txt" || true
+          git ls-files | grep -E '(^|/)(\.env($|\.)|firestore\.rules$|.*service-account.*\.json$)' | grep -v '\.example$' | sed 's/^/TRACKED SENSITIVE FILE: /' >> "$RUNNER_TEMP/fail.txt" || true
+      - name: Workflow lint (least privilege, dangerous triggers)
+        run: |
+          grep -rlE 'pull_request_target' .github/workflows && echo "pull_request_target present (review!)" >> "$RUNNER_TEMP/fail.txt" || true
+          for f in .github/workflows/*.yml; do grep -qE '^permissions:' "$f" || echo "NO top-level permissions: in $f" >> "$RUNNER_TEMP/fail.txt"; done
+          grep -nE 'run:.*\$\{\{ *github\.(event\.(issue|pull_request|comment|head_commit)|head_ref)' .github/workflows/*.yml | sed 's/^/UNTRUSTED INPUT IN run: /' >> "$RUNNER_TEMP/fail.txt" || true
+          python3 - <<'PY'
+          import glob, os, subprocess
+          bad = []
+          for f in glob.glob(".github/workflows/*.yml"):
+              r = subprocess.run(["ruby", "-ryaml", "-e", "YAML.load_file(ARGV[0])", f], capture_output=True)
+              if r.returncode: bad.append("YAML INVALID " + f)
+          open(os.environ["RUNNER_TEMP"] + "/fail.txt", "a").write("".join(b + "\n" for b in bad))
+          PY
+      - name: Dependency audit
+        run: |
+          pip install -q pip-audit==2.7.3 || true
+          printf 'pillow\n' > "$RUNNER_TEMP/req.txt"
+          pip-audit -r "$RUNNER_TEMP/req.txt" 2>&1 | tail -15 || echo "PIP-AUDIT FAIL (vulnerable package)" >> "$RUNNER_TEMP/fail.txt"
+          if [ -f package-lock.json ]; then npm audit --package-lock-only --omit=dev --audit-level=high 2>&1 | tail -15 || echo "NPM-AUDIT FAIL (high/critical)" >> "$RUNNER_TEMP/fail.txt"; fi
+      - name: Report
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          f="$RUNNER_TEMP/fail.txt"; [ -s "$f" ] || { echo "no failures"; exit 0; }
+          gh label create security --color B60205 2>/dev/null || true; gh label create ci-failure --color D93F0B 2>/dev/null || true
+          t="security: repo scan failed"
+          n=$(gh issue list --label security --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          body=$(printf 'Run: %s/%s/actions/runs/%s\n\n```\n%s\n```\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(head -c 4000 "$f")")
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$t" --label security --label ci-failure --body "$body"; fi
+          exit 1

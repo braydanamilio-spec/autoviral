@@ -11,10 +11,11 @@ tagkeys: resume-builder|job-search|cv-writing
 flow: Collect facts>Paste job post>Rewrite>Fact-check>Format and export
 glance: Time=About one evening|Cost=Free tiers are enough|Risk=Invented skills and dates
 anchors: AI resume builder|AI CV writer|rewrite your CV with AI|AI resume tools|ATS-friendly resume
-sources: Responsible AI in Recruitment (UK Government)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: automated decision-making and profiling for recruitment|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center: common ATS formatting mistakes|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic prompting documentation|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+sources: Responsible AI in Recruitment (UK Government)|https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment;;ICO: automated decision-making and profiling for recruitment|https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection;;Santa Clara University Career Center: common ATS formatting mistakes|https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/;;Anthropic prompting documentation|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
 level: Beginner
-verified: 2026-12-09
+verified: 2026-12-02
+value: A claim-audit workflow for AI-edited CVs (evidence ledger, [NUMBER?] placeholders, second-pass unsupported-claim prompt) plus a decision table for tailoring versus keeping one master CV.
 ---
 
 Maya had a CV she was quietly embarrassed by. Four years of real work were in there, but it read like a list of duties copied from an old job advert. She opened a chatbot, typed "make my CV amazing" and got back a glossy page that claimed she had "led a team of twelve" and "mastered Kubernetes". She had done neither. That was the moment she realised the problem with using an **AI resume builder** carelessly: it will happily write a better person than you are.
@@ -82,7 +83,7 @@ Watch especially for upgraded verbs. "Helped with" becoming "led", "used" becomi
 
 ## Step 5: Make it readable for people and software
 
-Many employers use an applicant tracking system, or ATS, to store and search applications. Systems differ from company to company and nobody outside can promise how any one of them scores you, so treat advice as a way to avoid breakage, not as a magic formula. University career centres, such as the one at [Santa Clara University](https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/), commonly suggest:
+Many employers use an applicant tracking system, or ATS, to store and search applications. Systems differ from company to company and nobody outside can promise how any one of them scores you, so treat advice as a way to avoid breakage, not as a magic formula. Career-centre advice is a reasonable starting point. For example, the [Santa Clara University career centre](https://www.scu.edu/careercenter/toolkit/job-scan-common-ats-resume-formatting-mistakes/) warns that headers, footers and tables may not be parsed correctly and asks for consistent date formats. Other common suggestions, which that page does not necessarily cover, are:
 
 - a simple single-column layout, with plain headings such as Experience, Education and Skills
 - no critical information inside headers, footers, text boxes, tables or images
@@ -102,7 +103,37 @@ A useful trick is to ask the AI for three options and then combine your favourit
 
 ## A note on fairness and your rights
 
-Employers increasingly use automated tools to sort applications, and regulators have started to pay attention. The UK Information Commissioner's Office publishes [guidance on automated decision-making in recruitment](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection), and the UK government has published a guide called [Responsible AI in Recruitment](https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment) that discusses bias risks. Rules differ by country, so if you think an automated decision affected your application, look up the rules where you live.
+Employers increasingly use automated tools to sort applications, and regulators have started to pay attention. The UK Information Commissioner's Office publishes [guidance on automated decision-making in recruitment](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection/automated-decision-making-and-profiling-for-recruitment-and-selection), (the page notes the guidance is under review after a 2025 law change, so check its current status), and the UK government has published a guide called [Responsible AI in Recruitment](https://www.gov.uk/government/publications/responsible-ai-in-recruitment-guide/responsible-ai-in-recruitment) that discusses bias risks. Rules differ by country, so if you think an automated decision affected your application, look up the rules where you live.
+
+## Go deeper: an audit trail for every claim
+
+The red-yellow-green pass in Step 4 is fine for one evening. If you apply to many jobs, you need something sturdier, because every tailored version is another chance for a small lie to creep in.
+
+**Keep an evidence ledger.** One file, one row per claim: the bullet text, the real source (an old report, a performance review, a repository, a colleague who can confirm it) and a confidence note. A bullet without a source row does not leave the building. When a recruiter asks "how did you measure that?", the ledger is your answer.
+
+**Run a second-pass audit prompt.** After the rewrite, start a fresh chat and paste only the facts and the final bullets:
+
+```text
+You are a strict fact-checker, not an editor.
+FACTS: <paste source facts>
+DRAFT BULLETS: <paste final bullets>
+For every bullet, answer SUPPORTED, STRETCHED or UNSUPPORTED, and quote the fact it relies on.
+Do not rewrite anything. If no fact supports it, say UNSUPPORTED.
+```
+
+Treat this as a smoke test, not proof. A model checking a model can miss subtle upgrades, so your own read-through remains the final gate.
+
+**Decision table: master CV or tailored CV?**
+
+| Situation | Better choice | Why |
+| --- | --- | --- |
+| Applying to one kind of role | One master CV, light edits | Fewer versions, fewer errors to track |
+| Roles that value different skills | Tailored summary and skills, same facts | Wording changes, facts do not |
+| Hundreds of applications | Master CV plus a short tailored cover note | Full rewrites do not scale and invite mistakes |
+
+**Failure modes seen in practice:** verb inflation ("helped" becomes "led"), keyword stuffing that makes bullets unreadable, dates "smoothed" to hide a gap, tool lists that mix daily use with a single tutorial, and every bullet starting with the same verb because the prompt said so. Also remember that an inflated claim is easy to test in an interview or a technical screen.
+
+**When this advice does NOT apply.** Academic CVs, medical, legal and government applications, and any country or sector with fixed formats and verified credentials follow their own rules, and some require specific forms. Referrals and personal networks also change the picture, because a person reads your CV first. In those cases use AI only for proofreading and follow the official template.
 
 ## Try it with a reusable prompt
 

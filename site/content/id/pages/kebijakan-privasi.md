@@ -9,7 +9,7 @@ updated: 2026-12-02
 
 Kebijakan Privasi ini menjelaskan cara {{operator}} ("kami") menangani data pribadi ketika Anda mengunjungi AI Step Guide ("Situs"). Situs ini adalah situs edukasi statis yang juga berfungsi sebagai pusat bagi kanal YouTube dan Facebook kami. Kami merancangnya agar mengumpulkan data pribadi seminimal mungkin, dan kebijakan ini menjelaskan dengan bahasa sederhana apa artinya dalam praktik.
 
-Singkatnya: kami tidak menyediakan akun pengguna, komentar, iklan, atau analitik, kami tidak memakai cookie pelacakan, dan kami tidak menjual atau membagikan informasi pribadi Anda. Satu-satunya data yang kami tangani adalah data teknis yang diperlukan untuk menyajikan Situs, preferensi bahasa kecil yang disimpan di browser Anda sendiri, dan pesan yang Anda putuskan untuk dikirim kepada kami.
+Singkatnya: kami tidak menyediakan akun pengguna, komentar, iklan, atau pelacakan iklan, kami tidak memakai cookie pelacakan, dan kami tidak menjual atau membagikan informasi pribadi Anda. Satu-satunya data yang kami tangani adalah data teknis yang diperlukan untuk menyajikan Situs, preferensi bahasa kecil yang disimpan di browser Anda sendiri, dan pesan yang Anda putuskan untuk dikirim kepada kami. Kami mengukur kunjungan hanya dengan Cloudflare Web Analytics yang ramah privasi (tanpa cookie, tanpa pelacakan lintas situs).
 
 ## 1. Siapa kami
 
@@ -38,7 +38,7 @@ Jika Anda menghubungi kami, misalnya melalui email atau formulir kontak, kami me
 
 ### 2.3 Area administrasi khusus pemilik
 
-Jalur /admin/ adalah area khusus pemilik yang dipakai oleh operator. Area ini memakai login Google dan hanya ada untuk operator. Area ini tidak ditujukan bagi pengunjung, tidak ada yang perlu Anda masuki, dan kami tidak membuat akun untuk pengunjung.
+Ada area khusus pemilik yang dipakai oleh operator. Area ini memakai login Google dan hanya ada untuk operator. Area ini tidak ditujukan bagi pengunjung, tidak ada yang perlu Anda masuki, dan kami tidak membuat akun untuk pengunjung.
 
 ### 2.4 Apa yang terjadi di browser Anda (preferensi bahasa)
 
@@ -63,7 +63,7 @@ Agar tidak ada keraguan, pada tanggal kebijakan ini Situs:
 - **tidak memiliki komentar**, forum, atau konten buatan pengguna;
 - **tidak memiliki formulir** yang mengumpulkan data pribadi selain formulir kontak yang diuraikan di bagian 2.2;
 - **tidak memiliki iklan** serta tidak memakai cookie atau pengenal iklan;
-- **tidak memiliki analitik** serta tidak memakai cookie atau piksel pelacakan;
+- hanya memakai Cloudflare Web Analytics yang ramah privasi (tanpa cookie, tanpa pelacakan lintas situs) dan tidak memakai cookie atau piksel pelacakan lain;
 - **tidak memakai fingerprinting** atau pelacakan lintas situs;
 - **tidak memakai layanan geolokasi IP**;
 - **tidak dengan sengaja mengumpulkan data pribadi sensitif** (seperti data kesehatan, biometrik, atau keuangan) atau data tentang anak.

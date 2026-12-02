@@ -14,7 +14,7 @@ anchors: Gemini AI beginners guide|how to use Gemini|Google Gemini for beginners
 sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use Gems in Gemini Apps|https://support.google.com/gemini/answer/15146780;;File upload limits in Gemini Apps|https://support.google.com/gemini/answer/14903178;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Beginner
-verified: 2026-12-19
+verified: 2026-12-02
 value: A plain-English map of Gemini's free-account limits and the Gems-to-skills change, a copy-paste file-question prompt, and a check-before-you-trust routine for numbers and quotes.
 ---
 
@@ -118,7 +118,7 @@ How to decide where to do a job:
 | --- | --- | --- |
 | Draft or rewrite text you will edit anyway | Gemini on a free account | Low risk, quick feedback |
 | Your files already live in Google Drive or Docs | Gemini | Less copying around |
-| Many long sources you must cite exactly | A source-grounded tool such as [NotebookLM](@guide:notebooklm-guide) | Answers stay tied to your uploads |
+| Many long sources you must cite exactly | A source-grounded tool such as Gemini Notebook (formerly NotebookLM) | Answers stay tied to your uploads |
 | Private or regulated data | Check your organisation's rules first | A free consumer account may not be the right place |
 
 Common pitfalls:
@@ -138,7 +138,7 @@ Want a side-by-side scorecard for your own tasks? Download our free [comparison 
 - Start with low-stakes everyday tasks and improve answers through follow-up messages.
 - Specific prompts with context and constraints beat vague ones.
 - Check Google's help pages for current file limits and usage limits, since they change.
-- Create a Gem for any instruction you keep repeating.
+- Save any instruction you keep repeating as a Gem or skill, as your account allows.
 - Verify facts, numbers and sources before you rely on an answer.
 
 ## FAQ

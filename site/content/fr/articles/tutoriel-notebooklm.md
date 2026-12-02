@@ -11,10 +11,11 @@ tagkeys: notebooklm|study|sources
 flow: Rassembler les sources>Créer le carnet>Poser des questions>Vérifier les citations>Produire une synthèse
 glance: Principe=l'IA répond à partir de vos documents|Atout=des réponses avec citations vers la source|Limite=vérifier, car l'outil peut se tromper
 anchors: tutoriel NotebookLM|NotebookLM|utiliser NotebookLM|NotebookLM pour réviser|carnet NotebookLM
-sources: Aide Google : présentation de NotebookLM|https://support.google.com/notebooklm/answer/16164461;;Aide Google : créer un carnet|https://support.google.com/notebooklm/answer/16206563;;Aide Google : questions fréquentes|https://support.google.com/notebooklm/answer/16269187;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions
+sources: Aide Google : présentation de NotebookLM|https://support.google.com/gemininotebook/answer/16164461;;Aide Google : créer un carnet|https://support.google.com/gemininotebook/answer/16206563;;Aide Google : questions fréquentes|https://support.google.com/gemininotebook/answer/16269187;;Aide Google : ajouter des sources|https://support.google.com/gemininotebook/answer/16215270;;CNIL : déployer une IA générative|https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions
 related: rag, context, hallucination, safety
 level: Débutant
-verified: 2026-12-28
+value: A "canary question" test to audit a notebook before trusting it, a stated-assumptions source-budget calculation, copy-paste study prompts and a decision table for notebook-per-subject vs one big notebook.
+verified: 2026-12-02
 ---
 
 Inès a trois semaines avant un examen et un dossier qui ressemble à une avalanche : quatorze PDF de cours, deux articles, une captation vidéo et ses notes prises en vrac. Elle a essayé de tout coller dans un assistant généraliste, qui lui a répondu avec aplomb, mais en citant des choses qui ne figuraient nulle part dans ses documents. Elle change de méthode : elle dépose ses sources dans un carnet NotebookLM, pose ses questions, et clique sur chaque citation pour retrouver le passage d'origine. Son outil devient enfin un partenaire d'étude qui répond à partir de **ses** documents.
@@ -25,7 +26,7 @@ Ce **tutoriel NotebookLM** vous explique comment fonctionne l'outil de Google, c
 
 NotebookLM est un outil de Google qui s'appuie sur des documents que vous lui fournissez. Plutôt que de répondre depuis tout ce qu'il a « appris » à l'entraînement, il se concentre sur vos sources, et ses réponses s'accompagnent de citations qui renvoient aux passages utilisés. C'est le principe de la génération augmentée par récupération, que notre article sur le [RAG pour débutants](@guide:rag) explique sans jargon.
 
-Selon la [page d'aide de Google](https://support.google.com/notebooklm/answer/16164461), vous pouvez y ajouter notamment des PDF, des sites web, des vidéos YouTube, des fichiers audio, des Google Docs et des Google Slides. À partir de ces sources, l'outil peut répondre à vos questions avec des citations, et produire des formats dérivés comme des synthèses audio, des guides d'étude, des documents de synthèse ou des cartes mentales.
+Selon la [page d'aide de Google](https://support.google.com/gemininotebook/answer/16164461), vous pouvez y ajouter notamment des PDF, des sites web, des vidéos YouTube, des fichiers audio, des Google Docs et des Google Slides. À partir de ces sources, l'outil peut répondre à vos questions avec des citations, et produire des formats dérivés comme des synthèses audio, des guides d'étude, des documents de synthèse ou des cartes mentales.
 
 Petite remarque de vocabulaire : certaines pages d'aide récentes de Google désignent l'outil sous le nom « Gemini Notebook », tandis que d'autres parlent de NotebookLM. Si vous voyez les deux noms, il s'agit du même produit tel que présenté par Google à ce jour, et ces appellations peuvent encore changer.
 
@@ -54,12 +55,12 @@ Les points suivants viennent de l'aide officielle de Google et peuvent changer :
 - Il faut être connecté avec un compte Google, et l'outil est disponible dans les pays et territoires pris en charge. Une vérification d'âge peut s'appliquer.
 - Avec un compte professionnel ou scolaire, l'accès peut demander l'activation par un administrateur.
 - La taille d'une source est limitée : la page d'aide mentionne jusqu'à 500 000 mots par source, ou jusqu'à 200 Mo pour un fichier importé depuis votre ordinateur.
-- Les limites d'usage (nombre de questions, de synthèses audio, de sources par carnet) varient selon l'offre. Je ne détaille pas de chiffres ici, car ils changent : consultez la page des offres et la FAQ de Google avant de vous lancer dans un gros projet.
+- Les limites d'usage (nombre de questions, de synthèses audio, de sources par carnet) varient selon l'offre. Nous ne détaillons pas tous les chiffres ici, car ils changent : consultez la page des offres et la FAQ de Google avant de vous lancer dans un gros projet.
 
 ## Votre premier carnet, pas à pas
 
 1. **Rassemblez vos sources.** Triez avant d'importer : cours à jour, articles pertinents, notes lisibles. Des PDF scannés de mauvaise qualité donnent de moins bons résultats.
-2. **Créez un carnet.** Connectez-vous avec votre compte Google, ouvrez NotebookLM et créez un nouveau carnet, comme décrit dans la [page d'aide dédiée](https://support.google.com/notebooklm/answer/16206563).
+2. **Créez un carnet.** Connectez-vous avec votre compte Google, ouvrez NotebookLM et créez un nouveau carnet, comme décrit dans la [page d'aide dédiée](https://support.google.com/gemininotebook/answer/16206563).
 3. **Ajoutez vos sources.** Importez vos PDF, collez des liens ou ajoutez des documents depuis Google Drive. Donnez à chaque fichier un nom clair.
 4. **Posez une première question simple**, par exemple : « Quels sont les trois thèmes principaux de ces documents ? »
 5. **Cliquez sur les citations** pour vérifier que le passage cité dit bien ce que la réponse affirme.
@@ -101,6 +102,50 @@ Vos sources sont envoyées à un service en ligne. Les carnets sont privés par 
 - respectez les droits d'auteur des documents que vous importez, surtout si vous partagez le carnet.
 
 La CNIL propose des [premiers repères sur l'usage d'une IA générative](https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions), et notre guide pour [utiliser l'IA en sécurité](@guide:safety) rappelle les règles de base. Pour comprendre pourquoi la longueur de vos sources compte, lisez aussi l'article sur la [fenêtre de contexte](@guide:context).
+
+## Aller plus loin : auditer un carnet avant de lui faire confiance
+
+### Le test des questions témoins
+
+Avant de réviser, vérifiez que le carnet lit bien vos fichiers. Posez trois questions dont **vous** connaissez la réponse :
+
+1. Une question dont la réponse figure en toutes lettres dans une source (test de lecture).
+2. Une question qui demande de croiser deux sources (test de synthèse).
+3. Une question dont la réponse ne figure dans **aucune** source (test d'honnêteté). Si l'outil répond avec aplomb au lieu de dire que l'information manque, durcissez vos consignes et vérifiez davantage.
+
+Un PDF scanné sans texte exploitable peut être mal lu : ce test le révèle en une minute.
+
+### Un budget de sources, avec hypothèses
+
+D'après l'aide de Google, une source peut contenir jusqu'à 500 000 mots (ou 200 Mo en import local), et l'offre gratuite autorise un nombre limité de sources par carnet : 50 selon la [page d'aide sur l'ajout de sources](https://support.google.com/gemininotebook/answer/16215270) consultée le 2 décembre 2026, à revérifier. Hypothèses illustratives : 14 PDF de 40 pages, 450 mots par page, soit environ 252 000 mots au total. Les plafonds ne sont donc pas le vrai problème. Ce qui limite la qualité, c'est la cohérence du corpus : un carnet mêlant trois matières donne des réponses diluées.
+
+| Choix | Quand | Compromis |
+| --- | --- | --- |
+| Un carnet par matière | Révisions, un examen | Réponses ciblées ; plusieurs carnets à gérer |
+| Un carnet par projet (mémoire, dossier) | Sources qui se complètent | Bon pour comparer ; il faut nommer clairement les fichiers |
+| Un carnet fourre-tout | À éviter | Réponses plus floues |
+
+### Deux consignes à copier
+
+```
+Rôle : examinateur. À partir des seules sources de ce carnet, pose-moi une question
+sur [chapitre], attends ma réponse, puis corrige-la en citant le passage exact.
+Si mon erreur vient d'une confusion entre deux notions, dis-le.
+```
+
+```
+Pour chaque affirmation de ta réponse, indique la source et la citation.
+Termine par : « Points non couverts par les sources : » avec la liste.
+```
+
+### Pièges rencontrés en pratique
+
+- **Citation qui ne dit pas ce que la réponse prétend** : cliquez, relisez.
+- **Sources contradictoires** : la réponse peut lisser le désaccord. Demandez-le explicitement.
+- **Version périmée d'un cours** : un ancien fichier laissé dans le carnet pollue les réponses. Supprimez-le.
+- **Partage accidentel** : revérifiez les droits avant d'inviter quelqu'un.
+
+**Quand ces conseils ne s'appliquent pas.** Pour un texte court que vous lisez en dix minutes, lisez-le directement. Pour un sujet médical, juridique ou financier à enjeu réel, l'outil ne remplace pas un professionnel, comme le rappelle Google. Et si votre établissement interdit l'envoi de ses documents vers un service externe, suivez cette règle.
 
 ## Une routine de révision qui fonctionne
 

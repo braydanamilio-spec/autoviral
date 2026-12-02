@@ -49,7 +49,7 @@ Kurze Zitate mit Link zur Quelle sind willkommen, im Rahmen der gesetzlichen Sch
 Sie verpflichten sich, die Website rechtmäßig und respektvoll zu nutzen. Sie dürfen nicht:
 
 1. gegen Gesetze verstoßen oder Rechte anderer verletzen, einschließlich Rechten des geistigen Eigentums und Persönlichkeits- und Datenschutzrechten;
-2. versuchen, sich unbefugt Zugang zur Website, zum Administrationsbereich unter /admin/ (der nur dem Betreiber vorbehalten ist), zu Konten, Servern oder Netzwerken zu verschaffen;
+2. versuchen, sich unbefugt Zugang zur Website, zum Administrationsbereich (der nur dem Betreiber vorbehalten ist), zu Konten, Servern oder Netzwerken zu verschaffen;
 3. Schadsoftware einschleusen oder die Website stören oder überlasten, etwa durch automatisiertes Auslesen in schädlichem Umfang, Denial-of-Service-Angriffe oder das Ausnutzen von Schwachstellen ohne Erlaubnis;
 4. Sicherheits- oder Zugriffskontrollen umgehen;
 5. sich als eine andere Person ausgeben oder Ihre Verbindung zu uns falsch darstellen;

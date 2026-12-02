@@ -11,10 +11,11 @@ tagkeys: research|citations|verification
 flow: एब्स्ट्रैक्ट पढ़ें>ढाँचा समझें>मुख्य दावे निकालें>उद्धरण जाँचें>अपने नोट्स लिखें
 glance: सबसे अच्छा उपयोग=समझना, ढाँचा बनाना, सवाल पूछना|जोखिम=नकली उद्धरण और गलत सार|नियम=हर संदर्भ मूल स्रोत से जाँचें
 anchors: रिसर्च पेपर के लिए AI|रिसर्च पेपर पढ़ने के लिए AI|AI से रिसर्च पेपर पढ़ना|शोध-पत्र और AI|नकली उद्धरण
-sources: Crossref|https://www.crossref.org/;;Google Scholar|https://scholar.google.com/intl/en/scholar/about.html;;arXiv|https://arxiv.org/;;Anthropic: प्रॉम्प्टिंग की सर्वोत्तम पद्धतियाँ|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+sources: Crossref|https://www.crossref.org/;;Google Scholar|https://scholar.google.com/intl/en/scholar/about.html;;arXiv|https://arxiv.org/;;Crossref REST API|https://www.crossref.org/documentation/retrieve-metadata/rest-api/;;Anthropic: प्रॉम्प्टिंग की सर्वोत्तम पद्धतियाँ|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 related: hallucination, rag, prompts, context
+value: A short copy-paste script that checks an AI-supplied DOI against Crossref and flags title mismatches, plus a layered-reading prompt set and a list of why a "not found" result does not always mean the citation is fake.
 level: मध्यम
-verified: 2026-12-19
+verified: 2026-12-02
 ---
 
 शोध के पहले साल में मीरा के सामने एक बीस पन्नों का पेपर था: घना, तकनीकी शब्दों से भरा, और हर तीसरी पंक्ति में एक संदर्भ। उसने इसे एक AI असिस्टेंट में डालकर सारांश माँगा। सारांश साफ़ था, और साथ में तीन संदर्भ भी थे जो पेपर में नहीं थे। जब उसने उन्हें खोजा, तो उनमें से एक का कोई अस्तित्व ही नहीं था। उसी दिन उसने सीखा कि AI पढ़ने में साथी बन सकता है, पर सच्चाई की जाँच उसका काम नहीं है।
@@ -43,7 +44,7 @@ verified: 2026-12-19
 
 ### परत 2: ढाँचा
 
-अब पूरा पेपर या उसका एक भाग सौंपें और खंडों की रूपरेखा माँगें: कौन-सा खंड क्या करता है। लंबे दस्तावेज़ों के लिए Anthropic की प्रॉम्प्टिंग गाइड सुझाव देती है कि लंबा डेटा प्रॉम्प्ट के ऊपर रखें और सवाल नीचे। वही गाइड यह भी कहती है कि लंबे दस्तावेज़ वाले काम में पहले प्रासंगिक अंशों को शब्दशः उद्धृत करवाएँ, और फिर उन्हीं के आधार पर जवाब माँगें। [Anthropic की प्रॉम्प्टिंग गाइड](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) में यह विवरण है।
+अब पूरा पेपर या उसका एक भाग सौंपें और खंडों की रूपरेखा माँगें: कौन-सा खंड क्या करता है। लंबे दस्तावेज़ों के लिए Anthropic की प्रॉम्प्टिंग गाइड सुझाव देती है कि लंबा पाठ प्रॉम्प्ट के ऊपर रखें और सवाल उसके बाद। वही गाइड यह भी कहती है कि लंबे दस्तावेज़ वाले काम में पहले प्रासंगिक अंशों को शब्दशः उद्धृत करवाएँ, और फिर उन्हीं के आधार पर जवाब माँगें। [Anthropic की प्रॉम्प्टिंग गाइड](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) में यह विवरण है।
 
 ### परत 3: दावे और सबूत
 
@@ -91,6 +92,45 @@ AI से मिले हर संदर्भ को तब तक अनज�
 - **समीक्षक या सलाहकार** की भूमिका में मिले गोपनीय पेपर पर विशेष सावधानी रखें।
 - **अपने लेखन** में जहाँ AI ने मदद की हो, वहाँ संस्था या पत्रिका के प्रकटीकरण-नियम देखें।
 - AI के सारांश को कभी भी मूल पेपर के विकल्प के रूप में उद्धृत न करें। उद्धरण हमेशा मूल स्रोत का होना चाहिए।
+
+## और गहराई में: संदर्भ की जाँच को स्वचालित करें
+
+अगर AI ने दर्जनों संदर्भ दिए हैं, तो हर एक को हाथ से खोजना थकाता है। Crossref का [REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) किसी DOI का रिकॉर्ड `/works/{doi}` पर देता है। नीचे की छोटी स्क्रिप्ट DOI से शीर्षक और वर्ष निकालकर आपके दिए शीर्षक-अंश से मिलाती है। हमने इसे इस लेख के लिए चलाकर नहीं देखा है, इसलिए पहले किसी जाने-पहचाने DOI पर आज़माएँ।
+
+```python
+# check_doi.py : python3 check_doi.py "<DOI>" "<शीर्षक का एक अंश, अंग्रेज़ी में>"
+import json, sys, urllib.parse, urllib.request
+
+doi, claimed = sys.argv[1], sys.argv[2].lower()
+url = "https://api.crossref.org/works/" + urllib.parse.quote(doi)
+try:
+    with urllib.request.urlopen(url, timeout=20) as r:
+        m = json.load(r)["message"]
+except Exception as e:  # 404 का मतलब Crossref में रिकॉर्ड नहीं, "नकली" नहीं
+    sys.exit(f"Crossref में नहीं मिला या अनुरोध फ़ेल: {e}")
+
+title = (m.get("title") or [""])[0]
+year = ((m.get("issued", {}).get("date-parts") or [[None]])[0] or [None])[0]
+print("Crossref शीर्षक:", title, "| वर्ष:", year)
+print("शीर्षक मेल:", "हाँ" if claimed in title.lower() else "नहीं, हाथ से जाँचें")
+```
+
+**फ़ैसले का ढाँचा**
+
+| नतीजा | मतलब | अगला क़दम |
+| --- | --- | --- |
+| DOI मिला, शीर्षक मेल खाता है | संदर्भ असली है | अब जाँचें कि दावा पेपर में है या नहीं |
+| DOI मिला, शीर्षक अलग | असली DOI पर गलत शीर्षक जुड़ा है | संदर्भ हटाएँ या सही पेपर खोजें |
+| DOI नहीं मिला | अभी नकली मान लेना जल्दबाज़ी है | Scholar और प्रकाशक की साइट पर शीर्षक खोजें |
+
+**इस जाँच की सीमाएँ और आम गलतियाँ**
+
+- **हर DOI Crossref में नहीं होता।** अलग संस्थाएँ भी DOI पंजीकृत करती हैं, और arXiv के प्रीप्रिंट का अपना पहचानकर्ता है। इसलिए "नहीं मिला" का मतलब "नकली" नहीं है।
+- **शीर्षक मिल जाना काफ़ी नहीं।** असली पेपर से वह दावा जोड़ देना, जो उसमें है ही नहीं, मतिभ्रम का आम रूप है। परत 3 वाली शब्दशः उद्धरण की जाँच ज़रूर करें।
+- **सारांश के लिए पूरा पेपर चाहिए।** सिर्फ़ एब्स्ट्रैक्ट पर आधारित सारांश में विधि की कमज़ोरियाँ छूट जाती हैं।
+- **पेवॉल।** जिस पेपर का पूरा पाठ आप नहीं पढ़ सकते, उसके बारे में AI के "सार" को तथ्य न मानें।
+
+**यह सलाह कब लागू नहीं होती।** अगर आपको सिर्फ़ चार-पाँच संदर्भ जाँचने हैं, तो हाथ से Scholar में खोजना स्क्रिप्ट से तेज़ है। यह स्क्रिप्ट केवल यह बताती है कि DOI का रिकॉर्ड और शीर्षक मेल खाते हैं। यह नहीं बताती कि पेपर अच्छा है या आपके तर्क का समर्थन करता है।
 
 ## अगला क़दम
 

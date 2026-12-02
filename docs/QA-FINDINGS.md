@@ -22,7 +22,9 @@ Status: `FIXED` (by QA session) · `SENT→<session>` (fix request sent, waiting
 - **news-pipeline: all 12 P1 (a-l) FIXED** by the session (selftest 10/10 offline; not yet run on Actions).
 - **grabcast-post: P1 FIXED** (publish-grabcast/publish-facebook download the render artifact into out/ before posting).
 - **news-pipeline: content-standard value gate DONE** (`standard` gate in gates.py + prompts; failure = artifact `blocked`, not `failed`; FILLER list duplicated in gates.py and tests/check_content.py, keep in sync).
-- Waiting: graphics-v2, longform, website, admin-ui, yt-quota.
+- **website: site P1/P2 FIXED and deployed** (SW cache hashes all files, CSP/HSTS/COOP + /admin/** headers, RTL, og image JSON-LD, per-language WebSite @id, DE/FR imprint noindex). 142 new articles scheduled with Go deeper/sources/verified; 16 old EN/VI articles to be upgraded next. Legal entity facts still OWNER.
+- **Verified in code by QA (2026-12-02, idle sessions had already fixed them):** render.py (ffmpeg return code, `say` fallback, corrupt mp3 quarantine), logos `case:true`, tts.py global monthly fail-closed budget, render-long.yml `if: always()`, render_long.py refuses silent video, yt_upload.py (dry-run default, `--send`, private/unlisted only), YT-QUOTA.md deprecated sections, admin `su()` safe-URL + root firebase.json headers.
+- Not yet re-verified by a real Actions run: everything above (push + first `ci` run needed).
 
 ## Fixed by QA session this round
 `ci.yml` + `tests/` (new) · `render.yml` (cache before render, inputs via env + regex) · `scripts/sync.sh` (`-X ours` dropped code on conflict: now only `pipeline/data` auto-resolves, code conflicts stop the sync; commit errors no longer hidden) · secret regex widened in `sync.sh`, `make-public.sh`, `tests/scan_secrets.sh` (Google OAuth/refresh, Telegram, AWS, Slack, GitHub PAT, *_KEY=… assignments) · `make-public.sh` needs `--yes` and keeps a backup branch · `.gitignore` (+`__pycache__`, `*.pyc`, `.lighthouseci`) and two tracked `.pyc` untracked · HANDOFF/YOUTUBE-SETUP accuracy.
@@ -45,3 +47,10 @@ No secrets in tracked files or git history; 940 FAQ JSON-LD entries match visibl
 
 ## Tracking
 Update the Status column when a session confirms. CI (`ci.yml`) nightly + on push is the regression guard; first Actions run after the owner syncs will show real results (Lighthouse and full `render --check` have not run yet).
+
+## CI red on first push (2026-12-02 05:00 UTC) — root causes
+- `lint` failed at setup-python: `cache: pip` needs a requirements file. FIXED in ci.yml (cache removed).
+- `site` and `site-deploy` failed at `seo_audit.py`: reproduced on a clean `git ls-files` copy: `FAIL: public file links/mentions /admin: /sw.js` (the SW now mentions `/admin` to bypass caching; the audit forbids any public mention). Real conflict between two website-owned files: SENT→website (exempt exactly `/sw.js` in the audit with a comment, do not loosen the rule otherwise). Not fixed until a green run.
+## Further hardening backlog (P2)
+- CSP still has `script-src 'unsafe-inline'`: build.py should emit sha256 hashes for each inline script (or move inline JS to hashed files) and drop `unsafe-inline`; keep `frame-src challenges.cloudflare.com`.
+- HTML cached 300 s: acceptable, but pair with SW network-first for navigations so stale pages never outlive a deploy; verify SW update flow (skipWaiting + clients.claim + version bump) after the hash change.

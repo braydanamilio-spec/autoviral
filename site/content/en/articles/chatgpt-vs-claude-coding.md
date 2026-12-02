@@ -14,7 +14,8 @@ anchors: ChatGPT vs Claude for coding|ChatGPT vs Claude|AI coding assistant|AI f
 sources: Claude Code overview|https://code.claude.com/docs/en/overview;;OpenAI Codex documentation|https://learn.chatgpt.com/docs;;ChatGPT pricing page|https://chatgpt.com/pricing;;Claude pricing page|https://claude.com/pricing
 related: compare, claude-code, agents, prompt-engineering-guide
 level: Intermediate
-verified: 2026-12-06
+value: A repeatable branch-per-assistant runbook with a pre-written acceptance test and scoring sheet instead of a vibes-based verdict.
+verified: 2026-12-02
 ---
 
 Dev has a small web app where the "Save" button sometimes writes the same record twice. It only happens on slow connections, which makes it annoying to reproduce. He pastes the same description, the same function and the same error log into two assistants. One immediately proposes a fix and a short explanation. The other first asks which code path handles the retry, then suggests a smaller change and a test. Neither is perfect, but each is useful in a different way.
@@ -115,6 +116,61 @@ Choose by fit, not by hype:
 4. If your team already uses one ecosystem, factor in integrations and policy.
 
 Many developers use more than one assistant, using a second opinion for hard bugs. Nothing stops you from doing the same.
+
+## Go deeper: a fair test you can rerun
+
+Comparisons go wrong when each assistant gets a different prompt, different files or a different judge. Fix all three.
+
+### Runbook (about 30 minutes)
+
+```bash
+# one branch per assistant, same starting commit
+git switch main && git switch -c ai-test/assistant-a
+# ...let assistant A work, then commit and note the result...
+git switch main && git switch -c ai-test/assistant-b
+# ...same prompt, same files, then commit...
+git diff main..ai-test/assistant-a --stat   # size of the change
+git diff main..ai-test/assistant-b --stat
+```
+
+Write the acceptance test before either assistant sees the bug, so neither can bend the test to its fix. For Dev's double-save bug it could be:
+
+```python
+# test_save_idempotent.py - the fix must pass this (adapt the names to your app)
+def test_retry_does_not_duplicate(client):          # "client" = your test client fixture
+    headers = {"Idempotency-Key": "req-123"}        # placeholder: use your own dedupe mechanism
+    first = client.post("/save", json={"title": "A"}, headers=headers)
+    second = client.post("/save", json={"title": "A"}, headers=headers)
+    assert first.status_code in (200, 201) and second.status_code in (200, 201)
+    assert len(client.get("/records").json()) == 1  # still one record
+```
+
+### Scoring sheet
+
+| Criterion | Weight | Notes |
+| --- | --- | --- |
+| Acceptance test passes | Must | Fail means stop here |
+| Root cause, not symptom | High | Does the explanation match the code? |
+| Diff size and readability | Medium | Smaller is easier to review |
+| Invented APIs or flags | High | Zero tolerance |
+| Questions asked before acting | Low | Useful or just noise? |
+
+### Decision framework
+
+- **Chat** when you want an explanation or a second opinion on a snippet.
+- **Agent** when the task spans files and can be verified by a test; both [Claude Code](https://code.claude.com/docs/en/overview) and OpenAI's Codex ([docs](https://learn.chatgpt.com/docs)) work in your repo, so run them on a throwaway branch.
+- **Both** for hard bugs: let one propose, the other review the diff.
+
+### Failure modes
+
+- **Test rewritten to pass.** Agents can edit tests. Protect the acceptance test (review the diff of test files separately).
+- **Overbroad refactor** hiding the real fix in a 400-line diff.
+- **Leaked secrets** when an agent reads `.env`. Exclude it and use throwaway keys.
+- **One-run conclusions.** Rerun on a different day; results vary and plan limits differ.
+
+This is a test design; we have not run it against specific model versions, and any result you get applies to your code and the versions you used.
+
+**When this advice does NOT apply.** For a tiny script or a one-line fix, the process costs more than the bug. And if your team has mandated a tool, your real question is how to use it well, not which wins.
 
 Want to try the agent route safely? Use the [Claude Code checklist](@res:claude-code) to set up a throwaway project, approve changes step by step and review every diff before you keep it.
 

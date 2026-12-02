@@ -14,7 +14,8 @@ anchors: AI for YouTube creators|AI for YouTube|YouTube script with AI|AI YouTub
 sources: Disclosing use of altered or synthetic content (YouTube Help)|https://support.google.com/youtube/answer/14328491;;How we are helping creators disclose altered or synthetic content (YouTube Blog)|https://blog.youtube/news-and-events/disclosing-ai-generated-content;;Understanding How this content was made disclosures (YouTube Help)|https://support.google.com/youtube/answer/15447836;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745
 related: prompts, safety, best-free-ai-tools, prompt-engineering-guide
 level: Beginner
-verified: 2026-12-21
+verified: 2026-12-02
+value: A copy-paste claim-ledger prompt that separates what you tested from what the AI asserted, plus a disclosure decision table drawn from YouTube's own Help page.
 ---
 
 Leo has a notebook full of half ideas and a channel that publishes whenever motivation shows up. One evening he takes a single line, "why my old laptop still beats my new one for editing", and runs it through a simple process: an outline, a first script draft, ten title options and a checklist for publishing. He still records the video himself, in his own words. The AI just removes the blank page.
@@ -105,6 +106,42 @@ Using AI to brainstorm, outline or draft a script is a different matter from gen
 - **Honesty**: if you recommend something, say whether you tested it and whether you were paid.
 
 Our guide to [using AI safely](@guide:safety) lists everyday habits worth adopting, and our roundup of [free AI tools](@guide:best-free-ai-tools) helps you test options without spending money. If you want to automate repetitive steps, such as moving notes into a template, our [n8n beginner tutorial](@guide:n8n-tutorial-beginners) is a gentle start.
+
+## Go deeper: a claim ledger and a disclosure decision table
+
+The most expensive AI mistake on a channel is a confident wrong claim you read out on camera. Fix it before recording with a claim ledger. After the script draft, paste this prompt, replacing the angle-bracket parts.
+
+```text
+Below is my script draft. Do NOT rewrite it.
+List every factual claim as a table with columns:
+# | claim (exact words) | type (my test / product spec / price / statistic / opinion) | how to verify
+Mark anything I did not say came from my own testing as "NEEDS SOURCE".
+SCRIPT: <paste script>
+```
+
+Then fill a "source" column yourself with a primary link (maker's spec page, your own test notes) and delete or soften every line you cannot support. Specs and prices change, so say "at the time of recording" or "check the current price" on screen.
+
+Disclosure, in short. We checked YouTube's [Help page](https://support.google.com/youtube/answer/14328491) on 2026-12-02; it is the authority, so reread it before each upload:
+
+| What you did | Label needed? (per the Help page) |
+| --- | --- |
+| AI help with scripts, outlines, titles, thumbnails, brainstorming | No, counted as production assistance |
+| Minor edits such as colour correction, captions, upscaling | No |
+| Clearly unrealistic or animated content | No |
+| A realistic scene that did not happen, altered footage of a real event, a real person made to say or do something they did not | Yes, set "AI use" in the Attributes section during upload |
+
+The page also says repeated failure to disclose can lead to a label being added and to penalties such as removal or suspension from the YouTube Partner Program. Rules evolve, so treat this table as a summary, not legal advice.
+
+Cost and risk sums worth doing: if you generate 20 title options and test 3, you spend minutes, but a misleading title can cost audience trust for months. Judge each title with the honesty test from Step 4 before any click-through thinking.
+
+Pitfalls from real channel work:
+
+- **Voice flattening.** Every video starts to sound alike after heavy AI drafting. Keep one section per video entirely in your own words.
+- **Invented timestamps.** Models guess chapter times. Always rebuild them from the final edit.
+- **Hidden sponsor terms.** Do not paste confidential sponsor briefs into a tool whose data settings you have not read.
+- **Copied structure.** If an outline mirrors a competitor's video beat for beat, add your own test or story.
+
+**When this advice does NOT apply.** If your channel is mainly synthetic media, news or health content, the disclosure and accuracy bar is higher and policy specifics matter more than any workflow tip here. And if you already have a tight scripting routine that works, add AI only to the step that slows you down.
 
 ## A simple weekly rhythm
 

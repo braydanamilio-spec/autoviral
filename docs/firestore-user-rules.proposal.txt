@@ -19,9 +19,8 @@ service cloud.firestore {
     function disposable() {
       return request.auth.token.email.matches('.*@(mailinator|guerrillamail|yopmail|10minutemail|tempmail|trashmail|sharklasers|getnada|maildrop|dispostable)\\..*');
     }
-    function notBlocked(uid) {                  // owner sets users/{uid}.blocked = true to disable writes
-      return !(exists(/databases/$(database)/documents/users/$(uid))
-               && get(/databases/$(database)/documents/users/$(uid)).data.get('blocked', false) == true);
+    function notBlocked(uid) {                  // blocks live in owner-only blocklist/{uid} (catch-all); user cannot delete/recreate around it
+      return !exists(/databases/$(database)/documents/blocklist/$(uid));
     }
     // min gap between writes of the same doc (server time based) -> caps write abuse at 1 write / 10 s / doc
     function gapOk() { return resource == null || request.time > resource.data.updatedAt + duration.value(10, 's'); }
@@ -35,7 +34,7 @@ service cloud.firestore {
     match /users/{uid} {
       // profile + prefs + consent (1 doc)
       allow read: if isMe(uid) || isOwner();
-      allow create: if isMe(uid) && !disposable()
+      allow create: if isMe(uid) && !disposable() && notBlocked(uid)
         && request.resource.data.keys().hasOnly(['v','email','name','prefs','consent','createdAt','updatedAt'])
         && request.resource.data.v == 1
         && request.resource.data.email == request.auth.token.email
@@ -45,13 +44,12 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
       allow update: if isMe(uid) && notBlocked(uid) && gapOk()
-        // user may NOT touch `blocked` or counters (those are owner-only via the catch-all)
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['blocked','createdAt','email'])
-        && request.resource.data.keys().hasOnly(['v','email','name','prefs','consent','createdAt','updatedAt','blocked'])
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['createdAt','email'])
+        && request.resource.data.keys().hasOnly(['v','email','name','prefs','consent','createdAt','updatedAt'])
         && str(request.resource.data.name, 80)
         && request.resource.data.prefs is map && request.resource.data.prefs.size() <= 6
         && request.resource.data.updatedAt == request.time;
-      allow delete: if isMe(uid);               // erasure must always work (even when blocked)
+      allow delete: if isMe(uid);               // erasure always works; re-creating is stopped by notBlocked() on create too (see below)
 
       // sync doc: users/{uid}/data/main  (single compact doc = 1 read per session)
       match /data/{docId} {
@@ -79,7 +77,13 @@ service cloud.firestore {
 // Notes
 // * Rules cannot measure bytes inside map values; per-user worst case is the 1 MiB Firestore doc cap (self-inflicted only).
 //   The client enforces item counts, 4000 chars/prompt and shows a 200 KB budget meter.
-// * notBlocked() costs 1 extra read per write that passes through it (get()). It is skipped on delete. With the 10 s gap and the
+// * notBlocked() = exists() on blocklist/{uid}: 1 read per write (create/update only, never delete). It is skipped on delete. With the 10 s gap and the
 //   client 30 writes/day cap it adds <= 30 reads/user/day worst case, ~1.5 for normal users. Remove notBlocked() if the budget gets tight
-//   and rely on Auth "disable user" in the Console instead (the owner can disable a user there; admin UI only flags `blocked`).
+//   and rely on Auth "disable user" in the Console instead (Console -> Authentication -> user -> Disable; do BOTH: blocklist doc + Auth disable).
 // * Hard kill switch: deploy with `function writesOn() { return false; }` ANDed into create/update (or the catch-all only) -> user writes stop in ~1 min.
+
+// ---------- Emulator / Rules Playground tests to run before deploy (SECURITY.md 4.1 point 8) ----------
+// (a) anon read users/X -> DENY            (b) uid A read users/B -> DENY
+// (c) A create users/A with an extra key -> DENY   (d) A create/update users/A or data/main when blocklist/A exists -> DENY
+// (e) owner read any users/** and write blocklist/** -> ALLOW      (f) anon read publicConfig/accounts -> ALLOW (booleans only)
+// (g) everything else (e.g. A read blocklist/A, A write publicConfig/accounts, A write users/A/other/x) -> DENY

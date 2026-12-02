@@ -49,7 +49,7 @@ Kaynağa bağlantı veren kısa alıntılar, adil kullanım (fair use) veya huku
 Site'yi hukuka uygun ve saygılı biçimde kullanmayı kabul edersiniz. Şunları yapmamalısınız:
 
 1. fikri mülkiyet ve gizlilik hakları dahil herhangi bir yasayı çiğnemek veya başkalarının haklarını ihlal etmek;
-2. Site'ye, /admin/ adresindeki yönetim alanına (yalnızca işletmeciye aittir), hesaplara, sunuculara veya ağlara yetkisiz erişim sağlamaya çalışmak;
+2. Site'ye, yönetim alanına (yalnızca işletmeciye aittir), hesaplara, sunuculara veya ağlara yetkisiz erişim sağlamaya çalışmak;
 3. kötü amaçlı yazılım yaymak veya Site'ye müdahale etmek ya da onu aşırı yüklemek; örneğin zarar verecek ölçekte otomatik kazıma (scraping), hizmet engelleme saldırıları veya izinsiz güvenlik açığı istismarı yoluyla;
 4. güvenlik veya erişim kontrollerini aşmak;
 5. herhangi bir kişiyi taklit etmek veya bizimle bağlantınızı yanlış tanıtmak;

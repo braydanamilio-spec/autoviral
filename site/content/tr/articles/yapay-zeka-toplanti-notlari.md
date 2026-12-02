@@ -14,7 +14,8 @@ anchors: yapay zeka ile toplantı notları|toplantı notu alma|yapay zeka toplan
 sources: Google Meet notları yardım sayfası|https://support.google.com/meet/answer/14754931;;Teams'te Copilot ile toplantılara yetişme|https://support.microsoft.com/en-us/copilot-teams;;OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq;;Kişisel Verileri Koruma Kurumu|https://www.kvkk.gov.tr/
 related: safety, prompts, free-workflow, hallucination
 level: Başlangıç
-verified: 2026-12-26
+verified: 2026-12-02
+value: A two-pass chunked extraction prompt with mandatory transcript quotes for verification, plus a Turkish-specific check that Google Meet's note-taking does not list Turkish as a supported language (checked 2026-12-02).
 ---
 
 Cuma öğleden sonra, bir saat süren proje toplantısı yeni bitti. Beş kişi konuştu, iki kişi bölündü, biri "bunu ben alırım" dedi ama kimse hangi tarihe kadar olduğunu hatırlamıyor. Ertesi sabah herkesin kafasında farklı bir sürüm var. Bu tanıdık geliyorsa, toplantının asıl sorunu konuşulanlar değil; konuşulanların karara ve sorumluya dönüşmemesidir.
@@ -85,6 +86,37 @@ Bütçeniz sınırlıysa şu basit düzeni deneyebilirsiniz:
 
 Ücretsiz planların sınırları değişir; güncel durum için sağlayıcıların sayfalarına bakın. Daha geniş bir ücretsiz araç düzeni için [ücretsiz yapay zeka araçları iş akışı rehberimize](@guide:free-workflow) göz atabilirsiniz.
 
+## Daha derine: uzun transkript ve Türkçe için sağlamlaştırma
+
+**Önce dil kontrolü.** Google Meet'in yardım sayfasına göre (2026-12-02'de kontrol edildi) "Benim için not al" özelliğinin desteklediği konuşma dilleri arasında Türkçe yok; liste İngilizce, Fransızca, Almanca, İtalyanca, Japonca, Korece, Portekizce ve İspanyolca ile sınırlı ve toplantı başına tek dil destekleniyor. Türkçe toplantılarda bu yüzden kayıt ve transkripti başka bir araçla almak ya da kendi transkriptinizi işletmek gerekebilir. Liste değişebilir; önce kısa bir deneme yapın.
+
+**Karar çerçevesi**
+
+| Durum | Tercih |
+| --- | --- |
+| Hassas konu (İK, hukuk, finans) | Elle not; ya da yalnızca kurumun onayladığı araç |
+| Rutin ekip toplantısı, desteklenen dil | Platformun yerleşik özelliği |
+| Türkçe, platform desteklemiyor | Kendi transkriptiniz, isimler çıkarılmış hâlde |
+
+**Uzun transkript için iki aşamalı yöntem.** Modelin bir seferde işleyebileceği metin sınırlıdır ve uzun metinlerde ayrıntı kaybolabilir. Transkripti 15-20 dakikalık bölümlere ayırın; her bölüme şu istemi verin (köşeli parantezler sizin):
+
+```
+Aşağıdaki toplantı bölümünden yalnızca şunları çıkar:
+KARAR: [metinde açıkça verilen kararlar]
+GÖREV: ne | kim | ne zamana kadar (yoksa "belirtilmedi")
+AÇIK SORU: [cevaplanmamış sorular]
+Her madde için transkriptten kısa bir alıntı ver. Metinde olmayanı ekleme.
+Bölüm: [metin]
+```
+
+Sonra bütün bölüm çıktılarını tek mesajda birleştirip "Çelişen veya tekrarlanan maddeleri birleştir, alıntıları koru" deyin. Alıntı zorunluluğu doğrulamayı hızlandırır: göreve bakıp transkriptte o cümleyi bulursunuz.
+
+**Doğrulama kuralı:** her görev satırını, alıntısıyla toplantıdaki konuşmaya karşı kontrol edin; sorumlu kişi ve tarih alanlarında "belirtilmedi" görürseniz boşluğu kendiniz toplantıdan sonra doldurmayın, kişiye sorun.
+
+**Sık hatalar:** özel isimlerin ve ek almış sözcüklerin yanlış duyulması; ironinin ciddiye alınması; transkripte kişisel veri girdiği hâlde onu temizlemeden sohbet asistanına yapıştırmak; modelin "belirtilmedi" yerine tahmin yürütmesi.
+
+**Bu yöntem ne zaman geçerli değil?** Toplantı çok kısaysa (birkaç dakika) ya da zaten yazılı gündem ve karar maddeleri varsa elle not almak daha hızlıdır. Kayıt iznini alamıyorsanız ya da kurum kaydı yasaklıyorsa yöntemi hiç uygulamayın.
+
 ## Karar günlüğü: asıl kazanç
 
 Toplantı özetlerinin en büyük faydası, her toplantının sonunda aynı biçimde bir **karar günlüğü** üretmektir. Basit bir şablon:
@@ -124,7 +156,7 @@ Genellikle katılımcıları bilgilendirmek ve gerekli izinleri almak iyi uygula
 
 ### Türkçe toplantılarda yapay zeka iyi çalışır mı?
 
-Birçok araç Türkçeyi destekler ama kalite aracın ve ses koşullarının durumuna göre değişir. Bazı yerleşik özellikler yalnızca belirli dilleri destekler; kullandığınız aracın güncel dil listesini kontrol edin. Önce kısa bir deneme toplantısı yapın.
+Araca göre değişir. Örneğin Google Meet'in not alma özelliğinin desteklediği diller arasında 2026-12-02 itibarıyla Türkçe görünmüyor; başka araçlarda Türkçe desteği olabilir ama kalite ses koşullarına bağlıdır. Kullandığınız aracın güncel dil listesini kontrol edin ve önce kısa bir deneme toplantısı yapın.
 
 ### Transkripti sohbet asistanına yapıştırmak güvenli mi?
 

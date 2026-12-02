@@ -11,10 +11,11 @@ tagkeys: meeting-notes|productivity|workflow
 flow: Rekam atau transkrip>Bersihkan teks>Minta ringkasan>Cek manusia>Bagikan tindak lanjut
 glance: Hasil=keputusan, tugas, penanggung jawab, tenggat|Syarat=izin peserta dan pengecekan manusia|Alat=fitur bawaan rapat atau transkrip plus asisten AI
 anchors: AI notulen rapat|notulen rapat dengan AI|ringkasan rapat AI|catatan rapat AI|AI untuk notulen
-sources: Google, Take notes for me di Google Meet|https://support.google.com/meet/answer/14754931;;OpenAI Help Center, Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Dokumentasi Claude, praktik terbaik prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct;;OWASP Top 10 untuk aplikasi LLM|https://owasp.org/www-project-top-10-for-large-language-model-applications/
+sources: Google, Take notes for me di Google Meet|https://support.google.com/meet/answer/14754931;;OpenAI Help Center, Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;Dokumentasi Claude, praktik terbaik prompting|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OWASP Top 10 untuk aplikasi LLM|https://genai.owasp.org/llm-top-10/
 related: safety, prompts, free-workflow
 level: Pemula
-verified: 2026-12-19
+value: A two-pass extract-then-verify prompt that forces a source quote for every action item, a decision table by sensitivity, and a verified note that Google's Meet note-taking language list does not include Indonesian.
+verified: 2026-12-02
 ---
 
 Rapat evaluasi mingguan di kantor Wulan berlangsung hampir satu jam. Ada lima orang bicara bergantian, dua topik melebar ke hal lain, dan satu keputusan penting disebut di tengah obrolan tanpa ada yang mencatat. Dua hari kemudian, semua orang punya ingatan berbeda tentang siapa yang harus mengerjakan apa. Wulan akhirnya mencoba sesuatu yang baru: merekam rapat dengan izin tim, membuat transkrip, lalu meminta asisten AI mengubahnya menjadi keputusan, tugas, dan penanggung jawab.
@@ -43,7 +44,7 @@ Karena itu, aturan emasnya: **AI membuat draf, manusia menyetujui.** Sama sepert
 
 ### 1. Fitur bawaan di platform rapat
 
-Beberapa platform rapat menyediakan pencatatan berbantuan AI. Contohnya, Google Meet punya fitur "Take notes for me". Menurut pusat bantuan Google, ketersediaannya bergantung pada paket dan pengaturan akun, serta dukungan bahasa tertentu, jadi cek halaman resmi dan tanyakan ke administrator sebelum mengandalkannya. Keuntungan fitur bawaan adalah prosesnya sederhana dan sering sudah mengikuti kebijakan data organisasi.
+Beberapa platform rapat menyediakan pencatatan berbantuan AI. Contohnya, Google Meet punya fitur "Take notes for me". Menurut pusat bantuan Google, fitur ini memerlukan edisi Google Workspace atau paket Google AI yang memenuhi syarat, administrator bisa mematikannya atau mewajibkan persetujuan peserta, dan bahasanya terbatas pada daftar tertentu. Cek halaman resmi dan tanyakan ke administrator sebelum mengandalkannya. Keuntungan fitur bawaan adalah prosesnya sederhana dan sering sudah mengikuti kebijakan data organisasi.
 
 ### 2. Rekaman atau transkrip plus asisten AI
 
@@ -93,7 +94,7 @@ Rapat sering membahas hal sensitif: gaji, klien, strategi, atau masalah personal
 - Samarkan nama dan angka jika memang tidak perlu.
 - Jangan mengirim rapat yang bersifat hukum, medis, atau sangat rahasia ke alat yang tidak disetujui.
 
-Konteks yang lebih luas ada di [panduan memakai AI dengan aman](@guide:safety). Ingat juga bahwa teks dalam transkrip bisa berisi instruksi tersembunyi dari pihak luar; OWASP mencatat prompt injection sebagai risiko utama aplikasi berbasis model bahasa, jadi jangan beri alat AI akses otomatis untuk bertindak atas isi rapat tanpa persetujuan.
+Konteks yang lebih luas ada di [panduan memakai AI dengan aman](@guide:safety). Ingat juga bahwa teks dalam transkrip bisa berisi instruksi tersembunyi dari pihak luar; OWASP menempatkan prompt injection sebagai risiko teratas (LLM01 dalam edisi 2025) untuk aplikasi berbasis model bahasa, jadi jangan beri alat AI akses otomatis untuk bertindak atas isi rapat tanpa persetujuan.
 
 ## Tips agar notulen lebih akurat
 
@@ -106,6 +107,45 @@ Konteks yang lebih luas ada di [panduan memakai AI dengan aman](@guide:safety). 
 ## Contoh hasil notulen yang baik
 
 Notulen yang berguna singkat dan bisa ditindaklanjuti. Misalnya: "Keputusan: peluncuran fitur ditunda ke sprint berikutnya. Tugas: Budi memperbarui jadwal, tenggat belum ditentukan. Pertanyaan terbuka: siapa yang menghubungi vendor?" Perhatikan bahwa setiap butir menyebut siapa, apa, dan status tenggatnya. Kalau notulen hasil AI masih berupa paragraf panjang tanpa pemilik tugas, perbaiki promptmu dan minta format tabel.
+
+## Go deeper: rapat panjang, dua tahap, dan bukti kutipan
+
+Rapat satu jam menghasilkan transkrip yang panjang. Sebagai asumsi kasar (bukan pengukuran kami), orang berbicara sekitar 100 sampai 150 kata per menit, jadi satu jam bisa menjadi beberapa ribu kata. Ukur sendiri: tempel transkrip ke pengukur token milik penyedia yang kamu pakai, lalu bandingkan dengan batas di [jendela konteks](@guide:context). Jika mendekati batas, bagi per topik.
+
+Kerangka keputusan:
+
+| Situasi | Pilihan | Trade-off |
+| --- | --- | --- |
+| Rapat rutin, tidak sensitif, ada fitur bawaan | Fitur bawaan platform | Praktis, tetapi bahasa dan paket terbatas |
+| Perlu format sendiri (tabel tugas, laporan) | Transkrip plus asisten | Fleksibel, tetapi data keluar dari platform rapat |
+| Topik sensitif | Catatan manual dirapikan AI, atau tanpa AI | Lebih lambat, risiko terkecil |
+| Rapat panjang lebih dari satu topik | Ringkas per topik, lalu gabungkan | Dua putaran, tetapi lebih akurat |
+
+Pola dua tahap mengurangi karangan model. Tahap pertama mengekstrak, tahap kedua memverifikasi. Salin prompt tahap kedua ini (placeholder dalam kurung siku):
+
+```
+Berikut transkrip dan daftar tugas hasil ekstraksi.
+Untuk setiap tugas, tulis kutipan asli dari transkrip (maksimal satu kalimat) yang mendukungnya.
+Jika tidak ada kutipan yang mendukung, tulis "TIDAK ADA BUKTI" dan jangan ubah isi tugasnya.
+Transkrip: <transkrip>[tempel di sini]</transkrip>
+Daftar tugas: <tugas>[tempel di sini]</tugas>
+```
+
+Dengan cara ini, setiap baris tugas bisa kamu cocokkan ke ucapan asli dalam hitungan detik. Itu cara pemeriksaan manusia yang paling murah.
+
+Daftar periksa sebelum mengirim notulen:
+
+1. Nama penanggung jawab sama dengan yang disebut di rapat.
+2. Setiap tenggat punya tanggal yang jelas, bukan "minggu depan".
+3. Tidak ada keputusan yang sebenarnya hanya usulan.
+4. Data sensitif sudah disamarkan atau dihapus.
+5. Peserta tahu notulen ini dibuat dengan bantuan AI.
+
+Jebakan dari praktik: model mengisi penanggung jawab yang tidak disebut; singkatan internal diterjemahkan keliru; pembicara tertukar saat audio buruk; dan transkrip yang memuat teks dari pihak luar (misalnya pesan yang ditempel peserta) dapat menyisipkan instruksi, sehingga hasil ringkasan perlu dilihat sebagai draf.
+
+Soal bahasa: halaman bantuan Google untuk "Take notes for me" (dicek 2026-12-02) menyebut dukungan untuk Inggris, Prancis, Jerman, Italia, Jepang, Korea, Portugis, dan Spanyol, satu bahasa per rapat. Bahasa Indonesia tidak tercantum di halaman itu, jadi untuk rapat berbahasa Indonesia, uji alat lain atau gunakan transkrip plus asisten dan periksa hasilnya dengan teliti.
+
+Kapan saran ini tidak berlaku: untuk rapat singkat dengan dua atau tiga keputusan, mengetik catatan sendiri sering lebih cepat daripada menjalankan dua tahap.
 
 ## Kapan sebaiknya tidak memakai AI untuk notulen
 
@@ -133,7 +173,7 @@ Sebaiknya ya. Aturan bisa berbeda menurut negara dan organisasi, jadi beri tahu 
 
 ### Bisakah AI memahami rapat berbahasa Indonesia?
 
-Banyak alat mendukung bahasa Indonesia, tetapi kualitas dan daftar bahasa berbeda antarplatform dan bisa berubah. Cek halaman resmi alat yang kamu pakai dan uji dulu pada rapat singkat.
+Tergantung alatnya. Daftar bahasa fitur catatan bawaan Google Meet yang kami cek pada 2026-12-02 tidak mencantumkan bahasa Indonesia, sedangkan asisten seperti ChatGPT, Claude, atau Gemini umumnya bisa merangkum teks berbahasa Indonesia. Kualitas berbeda antaralat dan bisa berubah, jadi uji dulu pada rapat singkat.
 
 ### Apakah aman mengunggah transkrip rapat kantor ke ChatGPT atau asisten lain?
 

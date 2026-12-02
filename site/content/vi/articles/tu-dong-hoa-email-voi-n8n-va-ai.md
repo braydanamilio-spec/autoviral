@@ -14,7 +14,8 @@ anchors: Tự động hóa email với n8n|tự động hóa email bằng AI|n8n
 sources: n8n Docs - Gmail Trigger|https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.gmailtrigger/;;n8n Docs - Gmail node|https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/;;n8n Docs|https://docs.n8n.io/;;Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
 related: automation, safety, n8n-tutorial-beginners, n8n-vs-zapier-make
 level: Trung cấp
-verified: 2026-12-24
+verified: 2026-12-02
+value: A copy-paste n8n Code-node guard that forces any AI output into a closed label set with a safe default, a loop-prevention Gmail search filter, and a volume-based cost estimate template, for an approval-gated email triage workflow.
 ---
 
 Nhóm hỗ trợ khách hàng của một cửa hàng nhỏ dùng chung một hộp thư. Sáng nào cũng vậy, ai đến trước phải đọc một loạt thư lẫn lộn: hỏi giá, báo lỗi đơn hàng, quảng cáo rác, thư của đối tác. Chị Mai nghĩ ra một cách: để một workflow đọc thư mới, gắn nhãn và soạn sẵn bản nháp trả lời, còn việc bấm gửi vẫn là của người thật. Sáng hôm sau hộp thư đã được xếp gọn, và chị chỉ cần đọc, sửa, duyệt.
@@ -29,7 +30,7 @@ Trước khi kéo thả bất kỳ khối nào, hãy chốt nguyên tắc: **wor
 - Nội dung thư đến là dữ liệu không đáng tin; một email có thể chứa câu chữ cố tình "ra lệnh" cho AI (prompt injection).
 - AI có thể trả lời sai hoặc bịa thông tin, như đã giải thích trong bài [AI bịa thông tin](@guide:hallucination).
 
-Anthropic, trong [bài viết về cách xây dựng agent hiệu quả](https://www.anthropic.com/engineering/building-effective-agents), phân biệt workflow (các bước do bạn định sẵn) với agent (mô hình tự điều khiển). Với email, workflow có thứ tự cố định thường dễ kiểm soát hơn. Nếu bạn muốn nhìn các ví dụ agent rộng hơn, hãy đọc [AI agent là gì và ví dụ thực tế](@guide:agents) hoặc nhắc lại nền tảng trong [tự động hóa AI cho người mới](@guide:automation).
+Anthropic, trong [bài viết về cách xây dựng agent hiệu quả](https://www.anthropic.com/engineering/building-effective-agents), phân biệt workflow (các bước do bạn định sẵn) với agent (mô hình tự điều khiển). Với email, workflow có thứ tự cố định thường dễ kiểm soát hơn. Nếu bạn muốn nhìn các ví dụ agent rộng hơn, hãy đọc [AI agent là gì và cách hoạt động](@guide:agents) hoặc nhắc lại nền tảng trong [tự động hóa AI cho người mới](@guide:automation).
 
 Sơ đồ luồng chúng ta sẽ dựng:
 
@@ -94,6 +95,34 @@ Bài [dùng AI an toàn](@guide:safety) và [danh sách kiểm tra an toàn](@re
 5. **Rà soát hằng tháng**: nhãn nào ít dùng, chỗ nào AI hay sai.
 
 Nếu bạn thấy mình làm đi làm lại cùng một chỉnh sửa trong nháp, hãy đưa chỉnh sửa ấy vào kho thông tin hoặc prompt. Đó là cách workflow "học" mà không cần huấn luyện gì thêm. Tính năng của n8n và của các nhà cung cấp AI thay đổi theo thời gian, nên hãy đối chiếu tài liệu hiện hành khi dựng.
+
+## Đi sâu: chốt chặn bằng mã, chống lặp và ước tính chi phí
+
+**Ép đầu ra của AI vào danh sách nhãn đóng.** Đừng chỉ tin prompt; thêm một node Code (chế độ chạy cho từng mục) sau node AI để mọi giá trị lạ rơi về nhãn an toàn. Tên trường chứa câu trả lời phụ thuộc node AI bạn dùng, nên hãy mở bảng kết quả của node đó và sửa `text` cho đúng:
+
+```
+// Node Code, "Run Once for Each Item"
+const allowed = ['BAO_GIA','DON_HANG','HOI_DAP','DOI_TAC','RAC','CAN_NGUOI_XU_LY'];
+const raw = String($json.text ?? '').trim().toUpperCase(); // sửa 'text' nếu node AI dùng tên khác
+const label = allowed.includes(raw) ? raw : 'CAN_NGUOI_XU_LY'; // mặc định an toàn
+return { json: { ...$json, label } };
+```
+
+Node Switch phía sau chỉ rẽ nhánh theo `label`, nên dù mô hình trả về câu dài hay bị "dụ" bởi nội dung thư, bạn chỉ có sáu đường đi đã biết.
+
+**Chống xử lý lặp.** Trigger lấy thư theo bộ lọc, nên nếu không đánh dấu thì cùng một thư có thể bị xử lý lại khi bạn đổi cấu hình. Cách đơn giản: sau khi gắn nhãn phân loại, luôn thêm nhãn `AI_DA_XU_LY`, và đặt ô Search của trigger là `-label:AI_DA_XU_LY` (toán tử tìm kiếm Gmail). Tài liệu trigger cũng nêu mặc định chỉ lấy thư chưa đọc, và mỗi lần thăm dò lấy tối đa số thư đã cấu hình, phần dư chờ lần sau, nên khi thư dồn lại sẽ có độ trễ.
+
+**Ước tính chi phí theo giả định của bạn.** Số lần gọi AI mỗi ngày = (số thư) + (số thư thuộc nhóm cần nháp). Ví dụ giả định 60 thư mỗi ngày, trong đó 20 cần nháp: 80 lần gọi. Nhân với số token trung bình mỗi lần và giá hiện hành của nhà cung cấp bạn chọn (xem trang giá, vì đổi thường xuyên) để ra chi phí tháng. Rút gọn nội dung thư trước khi gửi cho mô hình (ví dụ chỉ lấy vài nghìn ký tự đầu, bỏ chữ ký và phần trích dẫn thư cũ) vừa giảm chi phí vừa giảm bề mặt tấn công.
+
+**Lỗi hay gặp:**
+
+- Bật trên hộp thư thật khi chưa thử: nhãn sai hàng loạt.
+- Cấp quyền Gmail rộng hơn cần thiết.
+- Thư có tệp đính kèm hoặc HTML rối khiến nội dung đưa vào AI nhiễu; hãy thử với vài thư thật trước.
+- Quên thông báo cho người duyệt nên nháp nằm im nhiều ngày.
+- Cho node AI thêm công cụ gửi thư "cho tiện".
+
+**Khi lời khuyên này không áp dụng:** nếu bạn nhận chỉ vài thư mỗi ngày, bộ lọc và nhãn thủ công của Gmail đủ dùng, không cần n8n. Với thư chứa dữ liệu y tế, tài chính hoặc pháp lý của khách, hãy xem lại chính sách dữ liệu và quy định trước khi gửi nội dung cho bất kỳ dịch vụ AI nào.
 
 Khi muốn lên kế hoạch có hệ thống cho workflow đầu tiên, hãy dùng [kế hoạch tự động hóa đầu tiên](@res:automation) để ghi mục tiêu, kiểm thử và các chốt an toàn trước khi bật.
 

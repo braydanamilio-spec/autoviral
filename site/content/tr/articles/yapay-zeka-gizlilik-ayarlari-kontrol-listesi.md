@@ -14,7 +14,8 @@ anchors: yapay zeka gizlilik ayarları|gizlilik ayarları kontrol listesi|yapay 
 sources: OpenAI veri denetimleri SSS|https://help.openai.com/en/articles/7730893-data-controls-faq;;OpenAI bellek SSS|https://help.openai.com/en/articles/8590148-memory-faq;;Claude gizlilik ayarlarını değiştirme|https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings;;Gemini Uygulamaları etkinliği|https://support.google.com/gemini/answer/13594961;;Kişisel Verileri Koruma Kurumu|https://www.kvkk.gov.tr/
 related: safety, hallucination, context, prompts
 level: Başlangıç
-verified: 2026-12-16
+verified: 2026-12-02
+value: A data-sensitivity decision table plus a copy-paste account inventory, with provider retention periods (Gemini, OpenAI) checked against official pages and a list of settings people confuse (training vs deletion vs memory).
 ---
 
 Cumartesi sabahı bir kahve alın, bilgisayarı açın ve yıllardır kullandığınız yapay zeka hesaplarını sayın. Büyük ihtimalle birden fazla var: bir sohbet asistanı, belki iş için ikincisi, bir de telefonda ses asistanı. Hiçbirinin ayarlarına bakmadınız çünkü "zaten çalışıyor". Oysa bu ayarlarda sohbet geçmişinizin ne kadar tutulacağı, konuşmalarınızın modelleri geliştirmek için kullanılıp kullanılmayacağı ve sistemin hakkınızda neleri hatırlayacağı gibi önemli kararlar var.
@@ -47,7 +48,7 @@ Eski, artık kullanmadığınız hesaplar en büyük sessiz risktir. Kullanmadı
 En önemli anahtar genellikle konuşmalarınızın modelleri geliştirmek için kullanılıp kullanılmayacağını belirleyen ayardır.
 
 - **ChatGPT:** OpenAI'nin [veri denetimleri sayfasına](https://help.openai.com/en/articles/7730893-data-controls-faq) göre profil menüsünden Ayarlar, sonra Veri denetimleri bölümüne girip "Modeli herkes için geliştir" ayarını kapatabilirsiniz. Aynı sayfa, bir yanıta beğen veya beğenme verdiğinizde ilgili tüm konuşmanın eğitimde kullanılabileceği konusunda uyarıyor. Ayrıca sayfa, eğitim ayarını kapatmanın kayıtlı sohbetlerinizi silmediğini de belirtiyor.
-- **Claude:** Anthropic'in [gizlilik ayarlarını değiştirme sayfasına](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings) göre gizlilik ayarlarında "Claude'u geliştirmeye yardım et" ayarını istediğiniz zaman açıp kapatabilirsiniz. Tüketici planları ile ticari planların koşulları farklıdır; kendi planınızı kontrol edin.
+- **Claude:** Anthropic'in [gizlilik ayarlarını değiştirme sayfasına](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings) göre Ayarlar, Gizlilik yolundaki "Help Improve our AI models" (yapay zeka modellerimizi geliştirmeye yardım et) anahtarını istediğiniz zaman açıp kapatabilirsiniz. Sayfaya göre kapatmak yeni sohbetlerin gelecekteki eğitimde kullanılmasını önler; eğitimi zaten başlamış veriler ve eğitilmiş modeller etkilenmez, güvenlik sınıflandırıcılarının işaretlediği konuşmalar ise güvenlik çalışmaları için yine kullanılabilir. Tüketici planları (Free, Pro, Max) ile ticari planların koşulları farklıdır; kendi planınızı kontrol edin.
 - **Gemini:** Google'ın [Gemini Uygulamaları yardım sayfasına](https://support.google.com/gemini/answer/13594961) göre etkinlik/geçmiş ayarı, sohbetlerinizin kaydedilip kaydedilmeyeceğini ve hizmetlerin geliştirilmesinde kullanılıp kullanılamayacağını etkiler. Aynı sayfa, geçmiş kapalı olsa bile sohbetlerin bir süre daha tutulabildiğini ve incelemeye alınmış sohbetlerin silseniz de uzun süre saklanabildiğini belirtiyor. Ayrıntıyı oradan okuyun.
 
 Bu üç sağlayıcıdaki ayarın adı ve konumu zamanla değişebilir. Önemli olan, "Bu konuşmalar modeli geliştirmek için kullanılabilir mi?" sorusunun cevabını bilmenizdir.
@@ -97,6 +98,35 @@ Gizlilik ayarları kadar hesabın kendisinin güvenliği de önemlidir:
 Bu kontrolü yılda iki kez tekrarlayın. Ayrıca her istemden önce şu kısa soruyu sorun: "Bu metin bir ekran görüntüsü olarak herkese açık bir yerde görünse sorun olur muydu?" Cevap "evet" ise metni sadeleştirin, isimleri ve rakamları yer tutucuyla değiştirin. Daha iyi istemler yazmayı da öğrenmek isterseniz [istem yazma rehberimiz](@guide:prompts) yardımcı olur.
 
 Türkiye'de yaşıyorsanız kişisel verilerin işlenmesiyle ilgili haklarınız ve yükümlülükleriniz için [Kişisel Verileri Koruma Kurumu](https://www.kvkk.gov.tr/) sayfalarına göz atabilirsiniz. Hukuki bir durumda uzmandan destek alın; bu yazı hukuki tavsiye değildir.
+
+## Daha derine: veri hassasiyetine göre karar çerçevesi
+
+Aynı ayar her veri için yeterli değildir. Şu tabloyu kendi hesaplarınıza uygulayın:
+
+| Veri türü | Ayar yeterli mi? | Önerilen davranış |
+| --- | --- | --- |
+| Genel sorular, öğrenme | Evet | Varsayılan ayarlar yeterli olabilir |
+| İş taslağı, kendi metniniz | Kısmen | Eğitim ayarını kapatın, geçici sohbet kullanın |
+| Müşteri verisi, kişisel veri | Hayır | Anonimleştirin ya da onaylı kurumsal araç kullanın |
+| Parola, kimlik, sağlık, hukuk | Hayır | Hiç yapıştırmayın |
+
+Saklama süreleri sağlayıcıya göre farklıdır ve değişir. Kontrol tarihimiz 2026-12-02: Google'ın Gemini sayfasına göre geçmiş açıkken sohbetler varsayılan olarak 18 ay sonra silinir (3, 36 ay veya süresiz olarak değiştirilebilir); geçmiş kapalıyken ve geçici sohbetlerde kayıtlar hesabınızla yaklaşık iki ay tutulur; insan incelemesine giren sohbetler hesabınızdan ayrılsa da 3 yıla kadar saklanabilir ve geçmişi silmek bunları kaldırmaz. OpenAI'ye göre geçici sohbetler en fazla 30 gün tutulabilir ve silinen kayıtlı belleklere ait günlükler 30 güne kadar saklanabilir.
+
+**Kopyalanabilir hesap envanteri** (tabloya yapıştırın, köşeli parantezleri doldurun):
+
+```
+Hesap | E-posta | Plan türü | Eğitim ayarı (A/K) | Bellek (A/K) | Bağlı uygulamalar | 2 adımlı doğrulama (E/H) | Son kontrol
+[ChatGPT] | [adres] | [Free/İş] | [ ] | [ ] | [liste] | [ ] | [gg.aa.yyyy]
+```
+
+**Sık yapılan hatalar**
+
+- Eğitimi kapatıp geçmişi silmemek: iki ayrı ayardır.
+- Beğen/beğenme düğmesine basmak: OpenAI'ye göre ilgili konuşmanın tamamı eğitim için kullanılabilir.
+- Bellekteki bir kaydı silip geldiği sohbeti bırakmak.
+- Kişisel hesabı işte kullanmak.
+
+**Bu öneriler ne zaman geçerli değil?** Yöneticisi olan iş, okul ve kurumsal hesaplarda bu ayarların çoğu kilitli ya da sözleşmeyle belirlenmiş olabilir; orada tek yetkili kaynak BT ekibinin politikasıdır.
 
 ## İş ve okul hesapları için ek notlar
 
