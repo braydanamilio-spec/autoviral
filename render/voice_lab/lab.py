@@ -997,10 +997,112 @@ def cmd_design2(part):
     json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1, default=str); print(json.dumps(rep, ensure_ascii=False, indent=1, default=str)[:5000])
 
 
+HD_SENT = [
+    "Mở Chrome, vào ChatGPT rồi dán prompt vào ô chat.",
+    "Claude và Gemini đều có context window rất lớn, nhưng token vẫn tính tiền.",
+    "Bật prompt caching qua API để giảm pricing khi gọi lặp lại.",
+    "Code nằm trên GitHub, mỗi lần push là workflow tự chạy và deploy.",
+    "Một agent biết đọc tài liệu bằng RAG sẽ trả lời chính xác hơn.",
+    "Bản open source này có plugin cho n8n, chạy khá nhẹ.",
+    "Dùng NotebookLM để tóm tắt tài liệu, rồi hỏi tiếp trong ChatGPT.",
+    "GitHub Copilot gợi ý code ngay trong editor, bạn chỉ cần nhấn Tab.",
+    "Gemini đọc được cả video, còn Claude mạnh ở phần viết code và agent.",
+    "Nhớ kiểm tra pricing trước khi gọi API, vì mỗi token đều có giá.",
+]
+HD_TERMS = ["Chrome", "ChatGPT", "Claude", "Gemini", "prompt", "token", "context window", "caching", "API", "GitHub", "workflow", "agent", "RAG", "open source", "plugin", "n8n", "NotebookLM", "Copilot", "deploy", "pricing"]
+HD_RESPELL = {
+    "Chrome": ["cr\u00f4m", "c\u1edd-r\u00f4m", "Krom"], "ChatGPT": ["ch\u00e1t gi pi ti", "chat-gi-pi-ti", "Chat G P T"], "Claude": ["cl\u1ed1t", "c\u1edd-l\u00f3t", "Cloud"],
+    "Gemini": ["Jemini", "Gi\u00ea-mi-nai", "gi\u00eam-ni"], "prompt": ["prom-p\u1edd", "pr\u00f4m", "prom"], "token": ["t\u00f4-ken", "t\u00e2u-k\u1edbn"],
+    "context window": ["con-text win-\u0111\u00e2u", "c\u00f4ng-t\u1ebfch quin-\u0111\u00e2u"], "caching": ["k\u00e9-sinh", "c\u00e1t-sinh"], "API": ["\u00e2y pi ai", "A P I"],
+    "GitHub": ["Gh\u00edt-h\u1ea5p", "Git-hap"], "workflow": ["qu\u1edbc-phl\u00e2u", "w\u1edbc-fl\u00e2u"], "agent": ["\u00e2y-gi\u1ea7n", "\u00eai-j\u1ea7n"], "RAG": ["r\u1eafc", "R A G", "r\u0103g"],
+    "open source": ["\u00e2u-ph\u1ea7n xo", "open-s\u00f3c"], "plugin": ["pl\u1eafc-in", "p\u1edd-l\u1eafc ghin"], "n8n": ["en t\u00e1m en", "n t\u00e1m n", "en-eight-en"],
+    "NotebookLM": ["n\u1ed1t-b\u00fac en-l\u1edd-em", "Notebook L M"], "Copilot": ["c\u00f4-pai-l\u1ee3t", "c\u1edd-pai-l\u1edbt"], "deploy": ["\u0111i-ploi", "\u0111\u00ec-pl\u00f4i"], "pricing": ["prai-sinh", "prai-xinh"],
+}
+HD_HYPHEN = {"ChatGPT": "Chat-GPT", "GitHub": "Git-Hub", "NotebookLM": "Notebook-LM", "n8n": "n-8-n", "RAG": "R-A-G", "API": "A-P-I", "context window": "context-window", "open source": "open-source"}
+HD_IPA = {"prompt": "pr\u0252mpt", "token": "t\u0259\u028ak\u0259n", "caching": "k\u00e6\u0283\u026a\u014b", "API": "e\u026a pi\u02d0 a\u026a", "GitHub": "\u0261\u026ath\u028cb", "Chrome": "kro\u028am"}
+
+
+def hd_sub(sent, fn, only=None):
+    out = sent
+    for t in sorted(HD_TERMS, key=len, reverse=True):
+        if only is not None and t not in only: continue
+        out = re.sub(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", lambda m, t=t: fn(t), out)
+    return out
+
+
+def hd_terms_in(sent):
+    return [t for t in HD_TERMS if re.search(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", sent)]
+
+
+def hd_flat(x): return strip_dia(norm_text(x))
+
+
+def cmd_hdeng():
+    """Hai Dang (VieNeu v3 Turbo) reading Vietnamese with real English product terms: raw vs quoting/commas, hyphen/caps, selective respelling dict (auto-picked per ASR hit), infer params. Score = share of English terms ASR hears + CER."""
+    import inspect
+    from vieneu import Vieneu
+    os.makedirs(RAW, exist_ok=True); od = os.path.join(OUT, "hdeng"); os.makedirs(od, exist_ok=True)
+    tts = Vieneu(); vid = vieneu_lookup(tts, "H\u1ea3i \u0110\u0103ng"); params = set(inspect.signature(tts.infer).parameters); rep = {"infer_params": sorted(params), "variants": {}}
+
+    def synth(text, name, idx, **kw):
+        d = cand_dir("vi", "hd_" + name); a = tts.infer(text=text, voice=vid, **kw); raw = os.path.join(d, f"raw{idx}.wav"); tts.save(a, raw)
+        w = os.path.join(d, f"s{idx}.wav"); to_wav(raw, w); return w
+
+    def fast(w):
+        p = w + ".t.wav"; sh("ffmpeg", "-v", "error", "-y", "-i", w, "-af", f"atempo={TEMPO}", p); return p
+
+    def run(name, texts, **kw):
+        kw = {k: v for k, v in kw.items() if k in params}
+        wavs = []; hits = tot = 0; cs = []; miss = {}; t1 = time.time()
+        for i, (t, ref) in enumerate(zip(texts, HD_SENT), 1):
+            w = synth(t, name, i, **kw); wavs.append(w); hyp = asr_text(fast(w), "vi"); fl = hd_flat(hyp); cs.append(cer(ref, hyp))
+            for term in hd_terms_in(ref):
+                tot += 1
+                if hd_flat(term) in fl: hits += 1
+                else: miss.setdefault(term, []).append(i)
+        out = os.path.join(od, f"hdeng_{name}.mp3"); build_track("vi", "hd_" + name, wavs, out)
+        r = {"term_hit": round(hits / tot, 3), "hits": f"{hits}/{tot}", "cer_mean": round(sum(c for c in cs if c is not None) / len(cs), 4), "missed": miss, "kw": {k: str(v)[:40] for k, v in kw.items()}, "wall_s": round(time.time() - t1, 1)}
+        rep["variants"][name] = r; print(name, r); return r
+
+    run("a_raw", HD_SENT, temperature=0.8)
+    run("b_quote", [hd_sub(s, lambda t: f'"{t}"') for s in HD_SENT], temperature=0.8)
+    run("b_comma", [hd_sub(s, lambda t: f", {t},").replace(" ,", ",").replace(",,", ",").replace(", .", ".") for s in HD_SENT], temperature=0.8)
+    run("d_hyphen", [hd_sub(s, lambda t: HD_HYPHEN.get(t, t)) for s in HD_SENT], temperature=0.8)
+    run("d_caps", [hd_sub(s, lambda t: t.upper()) for s in HD_SENT], temperature=0.8)
+    run("e_t06", HD_SENT, temperature=0.6)
+    run("e_t07", HD_SENT, temperature=0.7)
+    run("e_reppen", HD_SENT, temperature=0.8, repetition_penalty=1.1)
+    run("e_topk", HD_SENT, temperature=0.8, top_k=30)
+    run("e_ipa", HD_SENT, temperature=0.8, phoneme_dict=HD_IPA)
+    # c: selective respelling, only terms missed in a_raw, each candidate tested in the failing sentence
+    chosen = {}
+    for term, idxs in rep["variants"]["a_raw"]["missed"].items():
+        i = idxs[0]; sent = HD_SENT[i - 1]; best = None
+        for cand in HD_RESPELL.get(term, []):
+            try:
+                w = synth(hd_sub(sent, lambda t: cand, only=[term]), "probe", 90 + i, temperature=0.8); fl = hd_flat(asr_text(fast(w), "vi"))
+                if hd_flat(term) in fl: best = cand; break
+            except Exception as e: print("probe fail", term, cand, repr(e)[:80])
+        if best: chosen[term] = best
+    rep["respell_dict"] = chosen
+    run("c_dict", [hd_sub(s, lambda t: chosen.get(t, t)) for s in HD_SENT], temperature=0.8)
+    ranked = sorted(rep["variants"].items(), key=lambda kv: (-kv[1]["term_hit"], kv[1]["cer_mean"]))
+    base = next(n for n, _ in ranked if n not in ("c_dict", "a_raw")) if any(n not in ("c_dict", "a_raw") for n, _ in ranked) else "a_raw"
+    rep["best_non_dict"] = base
+    tfn = {"b_quote": lambda t: f'"{t}"', "d_hyphen": lambda t: HD_HYPHEN.get(t, t), "d_caps": lambda t: t.upper()}.get(base, lambda t: t)
+    kwb = {"e_t06": {"temperature": 0.6}, "e_t07": {"temperature": 0.7}, "e_reppen": {"temperature": 0.8, "repetition_penalty": 1.1}, "e_topk": {"temperature": 0.8, "top_k": 30}}.get(base, {"temperature": 0.8})
+    run("combo", [hd_sub(s, lambda t: tfn(chosen[t]) if t in chosen and base == "b_quote" else chosen.get(t, tfn(t))) for s in HD_SENT], **kwb)
+    ranked = sorted(rep["variants"].items(), key=lambda kv: (-kv[1]["term_hit"], kv[1]["cer_mean"])); rep["ranking"] = [(n, v["term_hit"], v["cer_mean"]) for n, v in ranked]
+    import shutil
+    shutil.copy(os.path.join(od, "hdeng_a_raw.mp3"), os.path.join(od, "hdeng_raw.mp3")); shutil.copy(os.path.join(od, f"hdeng_{ranked[0][0]}.mp3"), os.path.join(od, "hdeng_best.mp3")); rep["best"] = ranked[0][0]
+    json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1, default=str); print(json.dumps(rep, ensure_ascii=False, indent=1, default=str)[:4000])
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "clonevi": cmd_clonevi(sys.argv[2]); sys.exit()
     if c == "design2": cmd_design2(sys.argv[2]); sys.exit()
+    if c == "hdeng": cmd_hdeng(); sys.exit()
     if c == "voices2": cmd_voices2(sys.argv[2]); sys.exit()
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()

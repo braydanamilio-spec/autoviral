@@ -58,7 +58,7 @@ Question: ...
 ```
 
 **Q: Is it private?**
-That depends on where documents and embeddings are stored and which services process them. Read each provider's data policy and keep access controls in place. See also the [privacy checklist](https://aistepguide.com/guides/ai-privacy-settings-checklist/).
+That depends on where documents and embeddings are stored and which services process them. Read each provider's data policy and keep access controls in place. See also the privacy checklist.
 
 ## Decisions
 
@@ -122,7 +122,7 @@ Run it on 20 questions you wrote yourself. If the right chunk is missing from th
 - **Poisoned documents.** A retrieved page can contain instructions aimed at the model. Treat retrieved text as data and follow [OWASP's prompt-injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): least privilege, labelled untrusted content, human approval for risky actions.
 
 **Q: When does all this NOT apply?**
-If your whole corpus fits in one prompt, skip the pipeline. If questions need reasoning across many documents at once (for example "summarise every contract"), plain top-k retrieval is a poor fit; consider agentic search or pre-summarising. The original idea is in [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); treat it as background, not a recipe. For a code-first build, follow the [hands-on RAG tutorial](https://aistepguide.com/guides/rag-hands-on-tutorial/).
+If your whole corpus fits in one prompt, skip the pipeline. If questions need reasoning across many documents at once (for example "summarise every contract"), plain top-k retrieval is a poor fit; consider agentic search or pre-summarising. The original idea is in [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); treat it as background, not a recipe. For a code-first build, follow the hands-on RAG tutorial.
 
 ## Your first build, in seven lines
 

@@ -64,7 +64,7 @@ AI có thể sai nhưng nghe rất tự tin; bài [AI bịa thông tin](https://
 
 ## Đi sâu hơn: che dữ liệu, bài thử injection và bản đồ rủi ro
 
-Về cách đi qua từng trang cài đặt, xem [checklist riêng tư khi dùng AI](https://aistepguide.com/vi/guides/bao-mat-du-lieu-khi-dung-ai/); về một sản phẩm cụ thể, xem [ChatGPT có an toàn không](https://aistepguide.com/vi/guides/chatgpt-co-an-toan-khong/). Nếu nối công cụ qua [MCP](https://aistepguide.com/vi/guides/mcp-la-gi/), [đặc tả](https://modelcontextprotocol.io/specification/latest) nói host phải có sự đồng ý của người dùng trước khi gọi bất kỳ công cụ nào, và mô tả công cụ là không đáng tin trừ khi server đáng tin.
+Về cách đi qua từng trang cài đặt, xem checklist riêng tư khi dùng AI; về một sản phẩm cụ thể, xem ChatGPT có an toàn không. Nếu nối công cụ qua [MCP](https://aistepguide.com/vi/guides/mcp-la-gi/), [đặc tả](https://modelcontextprotocol.io/specification/latest) nói host phải có sự đồng ý của người dùng trước khi gọi bất kỳ công cụ nào, và mô tả công cụ là không đáng tin trừ khi server đáng tin.
 
 ### Script che dữ liệu lượt đầu
 

@@ -67,7 +67,7 @@ if __name__ == "__main__":
     mcp.run(transport="stdio")          # local server started by the AI app
 ```
 
-Two details show how the pieces connect. The docstring becomes the tool description the model reads, which is why the spec treats descriptions as untrusted input from untrusted servers. And the quickstart warns that a stdio server must never write to stdout (so no `print()`), because that corrupts the JSON-RPC messages. Log to stderr instead. For a full build, follow our [MCP server tutorial](https://aistepguide.com/guides/mcp-server-tutorial/).
+Two details show how the pieces connect. The docstring becomes the tool description the model reads, which is why the spec treats descriptions as untrusted input from untrusted servers. And the quickstart warns that a stdio server must never write to stdout (so no `print()`), because that corrupts the JSON-RPC messages. Log to stderr instead. For a full build, follow our MCP server tutorial.
 
 ## Where the analogy breaks: security internals
 

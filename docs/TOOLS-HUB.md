@@ -58,6 +58,13 @@ Every page has: H1, intro, the tool (one primary action), How to use, "How it wo
 - Prices were read from the providers' official pages on 2026-12-02 (Anthropic pricing + models + prompt-caching docs, OpenAI pricing + model pages, Google AI Studio pricing + model pages). None of those pages showed a "last updated" date, so `verified` is the date *we* read them. Mythos models (limited access), image/audio/embedding models and Gemini 4 Argon (same price as Carbon) are not listed; batch and fast-mode prices are not modelled.
 - Crawler list (`data/crawlers.json`): tokens and purposes copied from OpenAI, Anthropic, Google, Perplexity, Apple, Meta and Common Crawl documentation (URL per row). robots.txt is described as advisory.
 
+**Added 2026-12-02 (WP-A upgrade):**
+- **Model comparison pages** from `data/models.json` (`compare.py`): hub `/apps/compare/` and 13 head-to-head pairs `/apps/compare/<a>-vs-<b>/` (EN+VI, 28 pages). Each has a spec table, two sample monthly workloads computed from list prices, price-tier notes (long-context / scheduled changes), "what this does not compare", FAQ + JSON-LD, source links and the verified date. To add a pair edit `PAIRS` in `compare.py`, then re-run `make_og.py`.
+- **Share cards** (Canvas, 1200x630 PNG, never leaves the browser): buttons "Download share card" / "Copy card image" in the token counter and price compare (`AppKit.card/cardPng/cardCopy`).
+- **OG images**: `static/og/*.png` (33 files: hub, compare hub and every tool in EN+VI, plus one per comparison pair). Regenerate with `python3 site/apps/make_og.py` (needs Pillow + macOS Arial; PNGs are committed so the build stays stdlib-only). Pages reference `/apps/assets/og/<name>.png` with width/height and `twitter:image`.
+- **State**: URL hash wins; otherwise the last state is restored from `localStorage` (key `apps:<path>`, every access in try/catch, works with storage blocked). Token counter input is debounced.
+- **Per-model `verified`** in `models.json` (shown as a column and in the CSV); `check_data.py` warns per model.
+
 ## 3. Files (all under `site/apps/`)
 ```
 build_apps.py          generator (stdlib). build(out_dir, base, header_fn, footer_fn, ap, head_extra) -> list of built URLs
@@ -114,6 +121,8 @@ The news pipeline (`docs/NEWS-PIPELINE.md`) already watches provider announcemen
 8. **Privacy / AI-content pages.** Add one sentence to the Privacy policy (EN+VI): "Our tools under /apps/ run entirely in your browser. What you type is not sent to us. Share links keep settings in the URL fragment (after #), which browsers do not send to servers." (Each tool page already shows this note.)
 9. **Related guides.** Each tool links 3 guides; please add a reciprocal "Try the tool" link from `what-are-tokens`, `context-window-explained`, `prompt-caching-explained`, `chatgpt-vs-claude-vs-gemini`, `write-better-prompts`, `claude-code-beginner-guide`, `system-prompts-explained`, `using-ai-safely` (and VI equivalents).
 
+10. **Ship (updated).** `python3 site/apps/build_apps.py` writes a clean production build to `site/apps/dist/` (46 pages: `dist/apps/**`, `dist/vi/apps/**`, `dist/apps/assets/{apps.css,apps.js,og/*.png}`, `dist/apps/sitemap-apps.xml` with all comparison pages). Either call `build_apps.build(out_dir=PUBLIC, ...)` as in item 1 or copy `dist/apps` and `dist/vi` into `public/`. Largest page 30 KB. Also add the comparison hub (`/apps/compare/`) to the Tools nav/cards and search index.
+
 ## 6. Promotion ideas (free)
 - **YouTube/Shorts hook per tool**: "Will your PDF fit in Claude? 10-second check" (context checker), "I cached a 20K-token prompt and paid 73% less" (caching calculator; numbers from the tool itself), "ChatGPT vs Claude vs Gemini: what 1M tokens costs today" (price compare). Pin the tool URL in the first line of the description of every video, in all 5 languages.
 - **Facebook Reels / Page posts**: screen-record the tool with a preset; link in the first comment.
@@ -124,6 +133,9 @@ The news pipeline (`docs/NEWS-PIPELINE.md`) already watches provider announcemen
 - Do not buy traffic or backlinks. Add analytics only after the privacy policy is updated (Search Console is enough to start; use it to re-rank section 1).
 
 ## 7. Known limits / follow-ups
+- **2026-12-02 upgrade, tested:** all 8 tools + the compare pages built for EN+VI; the browser smoke test (click every button/chip, no console errors, no `localStorage` crash under `data:` URLs) passed for token counter (VI), price compare, context checker, caching calculator, prompt builder, CLAUDE.md generator and llms.txt generator. The in-app browser then refused to open files (it also never opened the injection-checklist pages), so the injection checklist logic was tested in node (rules/regex) and the compare pages by a static check (46 pages: no unfilled `{{}}`, valid tag nesting, JSON-LD parses, one H1, internal links resolve, all <150 KB). Visual/mobile check of the compare pages and share-card PNG appearance is still open; do a pass on the deployed site.
+- **Only EN+VI are built.** The 15-language site is not covered: other languages need `i18n/<l>.json` + `meta.json` strings (80 KB of copy per language); without them they should link to EN. Not started.
+- **Per-tool layout variety** (Variety rule) is not done: tools share the card/kpi kit, only content differs.
 - Pages were tested by loading the built pages in the in-app browser (desktop + 375 px mobile, no console errors, no horizontal scroll) and by checking the calculators' arithmetic by hand (for example caching example: 200 calls, 20K prefix, Sonnet 5.5 -> $9.00 without vs $2.40 with 90% hit rate). Share-link (`#hash`) restore could not be exercised in the preview (it renders pages as data: URLs); the code path is guarded with try/catch and should be smoke-tested on the deployed site. VI pages build with no missing strings but were not opened visually.
 - Headless Chrome/local servers are blocked in the sandbox, so no automated screenshot pipeline exists yet.
 - No OpenAI/Gemini caching modelling beyond the listed read prices and Gemini storage fee; the tool says so.

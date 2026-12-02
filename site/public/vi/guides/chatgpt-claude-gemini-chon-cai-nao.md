@@ -41,7 +41,7 @@ Bảng dưới ghép hoàn cảnh với thứ cần cân nhắc. Nó không gắ
 | Đang xây ứng dụng | API giá theo token tốt hơn và SDK cho ngôn ngữ của bạn | Gói chat không bao gồm dùng API |
 | Muốn ý kiến thứ hai cho việc quan trọng | Nhà cung cấp khác với trợ lý chính | Hai tài khoản và quy tắc dữ liệu nào vào đâu |
 
-Dùng nhiều hơn một trợ lý là hợp lý. Nhiều người giữ một trợ lý chính và một trợ lý phụ cho việc riêng, và gói miễn phí giúp thử rất rẻ. [Quy trình công cụ AI miễn phí](https://aistepguide.com/vi/guides/quy-trinh-cong-cu-ai-mien-phi/) cho thấy một cách kết hợp. Nếu bạn quan tâm riêng mảng code, xem [ChatGPT hay Claude để lập trình](https://aistepguide.com/vi/guides/chatgpt-hay-claude-de-lap-trinh/); còn chọn cỡ mô hình trong cùng một hãng thì xem [chọn mô hình AI nào](https://aistepguide.com/vi/guides/chon-mo-hinh-ai-nao-cho-cong-viec/).
+Dùng nhiều hơn một trợ lý là hợp lý. Nhiều người giữ một trợ lý chính và một trợ lý phụ cho việc riêng, và gói miễn phí giúp thử rất rẻ. [Quy trình công cụ AI miễn phí](https://aistepguide.com/vi/guides/quy-trinh-cong-cu-ai-mien-phi/) cho thấy một cách kết hợp. Nếu bạn quan tâm riêng mảng code, xem ChatGPT hay Claude để lập trình; còn chọn cỡ mô hình trong cùng một hãng thì xem chọn mô hình AI nào.
 
 ## Bài thử 3 tác vụ song song
 

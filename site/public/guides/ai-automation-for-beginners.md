@@ -77,7 +77,7 @@ Automations move data between services, so send only the data the AI step needs,
 
 Before you turn it on for real, you want one owner and one alert channel, a unique key per item, validated output, a monthly usage cap, and ten sample items passed including an empty one. Run it on a handful of real items first, keep notes of what changed so you can undo it, and keep the old manual process documented until the automation proves itself. Review a sample regularly even after you trust it, and loosen checks only as evidence builds.
 
-**When this does NOT apply:** a one-off task you will do twice is faster by hand, and open-ended goals suit an [AI agent](https://aistepguide.com/guides/ai-agents-explained/) more than a fixed flow. See [AI agent examples](https://aistepguide.com/guides/ai-agents-examples/) for that route, and the [n8n beginner tutorial](https://aistepguide.com/guides/n8n-tutorial-beginners/) for a longer hands-on build.
+**When this does NOT apply:** a one-off task you will do twice is faster by hand, and open-ended goals suit an [AI agent](https://aistepguide.com/guides/ai-agents-explained/) more than a fixed flow. See AI agent examples for that route, and the n8n beginner tutorial for a longer hands-on build.
 
 Want a one-page version of the plan before you open any tool? Download the free [first automation planner](https://aistepguide.com/resources/first-automation-planner/) and fill in goal, trigger, input, AI step, output, owner and failure plan.
 

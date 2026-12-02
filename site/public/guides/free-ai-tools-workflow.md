@@ -59,11 +59,11 @@ That one line is the most useful habit in this guide: a **limits log**, one row 
 
 - [ ] Read the privacy settings of every free tool. Free services may handle data differently from paid or business plans.
 - [ ] Never paste passwords, customer lists, unreleased financials or other confidential material into a tool you have not vetted.
-- [ ] Use the [privacy checklist](https://aistepguide.com/guides/ai-privacy-settings-checklist/) for the full settings walk-through.
+- [ ] Use the privacy checklist for the full settings walk-through.
 
 ## Go deeper: what the primary sources say, and when to pay
 
-**Checked 2026-12-02.** Google's help pages now title NotebookLM as "Gemini Notebook". Its [usage limits page](https://support.google.com/notebooklm/answer/17670842) gives no fixed number for the free "standard" tier, says quota refreshes every 5 hours until a weekly limit, and warns that limits may change. Its [plans page](https://support.google.com/notebooklm/answer/16213268) lists 100 notebooks per user and 50 sources per notebook without a plan. OpenAI's [data controls page](https://help.openai.com/en/articles/7730893-data-controls-faq) says the "Improve the model for everyone" setting is on by default for personal accounts and can be turned off while keeping history. For a product-by-product comparison see [best free AI tools](https://aistepguide.com/guides/best-free-ai-tools/).
+**Checked 2026-12-02.** Google's help pages now title NotebookLM as "Gemini Notebook". Its [usage limits page](https://support.google.com/notebooklm/answer/17670842) gives no fixed number for the free "standard" tier, says quota refreshes every 5 hours until a weekly limit, and warns that limits may change. Its [plans page](https://support.google.com/notebooklm/answer/16213268) lists 100 notebooks per user and 50 sources per notebook without a plan. OpenAI's [data controls page](https://help.openai.com/en/articles/7730893-data-controls-faq) says the "Improve the model for everyone" setting is on by default for personal accounts and can be turned off while keeping history. For a product-by-product comparison see best free AI tools.
 
 **Decision rule: when to pay.** Pay only if all three hold: the same limit blocks you at least weekly, the task earns or saves you money, and no free alternative covers that stage. Otherwise rotate tools by stage. The trade-off: rotating costs copy-paste time, and your notes must live in a plain file you control.
 

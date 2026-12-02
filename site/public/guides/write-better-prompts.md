@@ -4,7 +4,7 @@
 
 Why does the same AI give one person a sharp, usable answer and another person a bland one? Usually the model is the same and the difference is the prompt. A prompt is the text you give an AI model to say what you want. Good prompts are not magic spells. They are **clear instructions with enough context**, the kind you would give a capable new colleague who knows nothing about your situation.
 
-Instead of listing rules, this guide takes **one realistic weak prompt**, cuts it apart line by line, and rebuilds it. Each fix maps to a habit you can reuse. This is the everyday-user guide; if you build products or want the technique catalogue (chain of thought, evaluation, structured outputs), read our [prompt engineering guide](https://aistepguide.com/guides/prompt-engineering-guide/) next.
+Instead of listing rules, this guide takes **one realistic weak prompt**, cuts it apart line by line, and rebuilds it. Each fix maps to a habit you can reuse. This is the everyday-user guide; if you build products or want the technique catalogue (chain of thought, evaluation, structured outputs), read our prompt engineering guide next.
 
 ## The patient: one weak prompt (example)
 

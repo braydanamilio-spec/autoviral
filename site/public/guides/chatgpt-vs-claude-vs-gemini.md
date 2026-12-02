@@ -41,7 +41,7 @@ The table pairs situations with what to weigh. It names no brand as the winner b
 | Building an app | Has the better API price per token and SDK for your language | A chat subscription does not cover API use |
 | You want a second opinion on important questions | Is a different provider from your main one | Two accounts to manage, with a rule about which data goes where |
 
-Using more than one is legitimate. Many people keep one main assistant and a second for particular jobs, and free tiers make that cheap to try. Our [free AI tools workflow](https://aistepguide.com/guides/free-ai-tools-workflow/) shows one way to combine them. For a coding-specific angle see [ChatGPT vs Claude for coding](https://aistepguide.com/guides/chatgpt-vs-claude-coding/), and for choosing a model size inside one provider see [which AI model to use](https://aistepguide.com/guides/which-ai-model-to-use/).
+Using more than one is legitimate. Many people keep one main assistant and a second for particular jobs, and free tiers make that cheap to try. Our [free AI tools workflow](https://aistepguide.com/guides/free-ai-tools-workflow/) shows one way to combine them. For a coding-specific angle see ChatGPT vs Claude for coding, and for choosing a model size inside one provider see which AI model to use.
 
 ## The 3-task side-by-side test
 

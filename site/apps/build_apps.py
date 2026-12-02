@@ -105,7 +105,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             c = L(lang, m["lang"])
             cards += '<li><a href="%s/apps/%s/"><b>%s</b><span>%s</span></a></li>' % (PREFIX[lang], t, esc(c["name"]), esc(c["card"]))
         body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><ul class="tools-grid">%s</ul>'
-                '<p class="note">%s</p>' % (PREFIX[lang] or "/", esc(ui0["home"]), esc(ui0["nav_apps"]), esc(ui0["idx_h1"]), esc(ui0["idx_sub"]), cards, esc(ui0["privacy_local"])))
+                '<p><a href="%s/apps/compare/">%s</a></p><p class="note">%s</p>' % (PREFIX[lang] or "/", esc(ui0["home"]), esc(ui0["nav_apps"]), esc(ui0["idx_h1"]), esc(ui0["idx_sub"]), cards, PREFIX[lang], esc(ui0["cmp_more"]), esc(ui0["privacy_local"])))
         alts = {l: PREFIX[l] + "/apps/" for l in LANGS}
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": ui0["idx_h1"], "description": ui0["idx_sub"], "url": base + PREFIX[lang] + "/apps/"}]
         d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps"); os.makedirs(d, exist_ok=True)
@@ -115,7 +115,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             c = L(lang, m["lang"]); ui = dict(ui0); ui.update(L(lang, m["ui"]))
             tdir = os.path.join(HERE, "tools", t)
             raw = open(os.path.join(tdir, "body.html"), encoding="utf-8").read()
-            vals = dict(ui); vals.update({"h1": c["h1"], "sources_url": "#"})
+            vals = dict(ui); vals.update({"h1": c["h1"], "sources_url": "#", "cmp_href": PREFIX[lang] + "/apps/compare/"})
             tool_html = re.sub(r"\{\{(\w+)\}\}", lambda mo: esc(vals.get(mo.group(1), "{{%s}}" % mo.group(1))), raw)
             left = re.findall(r"\{\{(\w+)\}\}", tool_html)
             if left:
