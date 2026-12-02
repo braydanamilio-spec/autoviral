@@ -1,6 +1,6 @@
 # HyperFrames evaluation (2026-12-02)
 
-**Verdict: CHƯA KẾT LUẬN số đo — license PASS; đề xuất "adopt for some scenes" (kinetic title / chart / karaoke), giữ PIL cho phần còn lại, sau khi có số đo thật.**
+**Verdict tạm: license PASS, render mẫu OK (3,3 s/s video); chờ A/B qc_post. Đề xuất "adopt for some scenes" (kinetic title / chart / karaoke), giữ PIL cho phần còn lại, sau khi có số đo thật.**
 
 ## 1. License / cost (read from official repo `heygen-com/hyperframes`)
 - LICENSE = Apache-2.0 (đã đọc file gốc). Không phí mỗi lần render, không ngưỡng doanh thu. Tự chạy được trên GitHub Actions (Node ≥ 22.19 + FFmpeg + headless Chrome).
@@ -22,7 +22,12 @@
 ## 3. Mẫu thử
 `experiments/hyperframes/index.html` (9:16 1080×1920, 15 s, tiêu đề + 3 bullet animate + karaoke 28 từ, màu neon từ renderer). Workflow `.github/workflows/hyperframes-test.yml` (workflow_dispatch, không secret) in thời gian render + ffprobe vào Job Summary và upload artifact `hyperframes-sample`.
 
-**Trạng thái:** đã push, nhưng phiên này không dispatch được (`gh` trong sandbox lỗi TLS/keyring) ⇒ **chưa có mp4, chưa có số đo render**. Chủ chạy: Actions → hyperframes-test → Run workflow (hoặc `gh workflow run hyperframes-test.yml`). Sau đó điền số `RENDER_SECONDS` vào đây và xem frame.
+**Số đo thật (run 46903880014, ubuntu-latest):** render 15 s 9:16 1080x1920 30 fps = **50 s** (≈3,3 s render / 1 s video, gồm khởi động Chrome); cả job 1m53s gồm cài Node/Chrome; mp4 h264 895 KB. Xem frame: tiêu đề/bullet/karaoke rõ, dấu tiếng Việt (ê ầ ặ ắ ọ ả) đúng, màu neon khớp; karaoke highlight từng từ đúng nhịp ước lượng. Lỗi nhỏ: vùng giữa (y≈700–1150) trống, font là Inter bundled (chưa thử de/fr/pt), chưa test safe area nền tảng (sub nằm y≈1190–1490 — cần ≥220 px đáy trống như renderer cũ).
+
+## 3b. Hybrid đã dựng (mặc định TẮT)
+- `render/hf_scenes/build.py`: scene JSON render_long → 1 composition HTML cho mọi scene hero (title, flow, points), cùng palette/layout 1920x1080.
+- `render/hf_scenes/extract.py`: cắt mp4 thành frame theo scene. `render_long.py` đọc `HF_FRAMES` (env) để dùng frame HF làm nền, vẫn vẽ HUD/phụ đề/progress bằng PIL; không đặt env ⇒ đường PIL y nguyên.
+- `render-long.yml`: input `hf` (mặc định `false`). A/B = dispatch 2 lần cùng slug/lang (`hf=false` rồi `hf=true`, `draft=true` để khỏi tốn voice) và so điểm `qc_post` + thời gian job. Chưa chạy (cần dispatch từ session điều phối).
 
 ## 4. Quyết định sau khi có số
 - Nếu render ≤ ~2× thời gian PIL và hình rõ đẹp hơn → dùng cho scene mới (title, chart, karaoke) qua đường riêng, không đụng render.py.
