@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "site/public",
-      "url": ["/index.html", "/guides/ai-agents-explained/index.html", "/tools/index.html", "/ar/index.html", "/ja/index.html", "/404.html"],
+      "url": ["/index.html", "/guides/ai-agents-explained/index.html", "/apps/index.html", "/ar/index.html", "/ja/index.html", "/404.html"],
       "numberOfRuns": 1,
       "settings": { "chromeFlags": "--no-sandbox --headless=new", "preset": "desktop" }
     },

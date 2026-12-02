@@ -16,177 +16,162 @@ related: mcp, agents, safety, claude-code
 level: Intermedio
 value: A read-only MCP tool pattern that hard-codes its path, plus a decision table for what a first tool should and should not be allowed to do and a pre-install security checklist for third-party servers.
 verified: 2026-12-02
+format: mini-project
+opening: quote-from-docs
 ---
 
-Elena ha un assistente di IA che le scrive ottime email, ma ogni mattina deve copiare e incollare a mano lo stesso elenco di promemoria da un file di testo. Un giorno decide di fare una prova minuscola: dare all'assistente **un solo strumento**, che legge quel file e basta. Non può modificarlo, non può cancellarlo, non può uscire dalla sua cartella. Alla prima richiesta "cosa devo fare oggi?" l'assistente chiama lo strumento da solo, legge il file e risponde. È la prima volta che Elena capisce cosa significa davvero MCP.
+Parafrasando la documentazione ufficiale: MCP, il Model Context Protocol, è uno standard aperto per collegare le applicazioni di IA a strumenti e dati esterni, e la [panoramica sull'architettura](https://modelcontextprotocol.io/docs/learn/architecture) lo divide in host, client e server. Questo **tutorial sul server MCP per principianti** è un mini-progetto costruito su quell'idea. In 30-60 minuti creerai un solo strumento in sola lettura, lo collegherai a un'app di IA e vedrai l'assistente chiamarlo. Se vuoi prima il contesto, leggi la nostra introduzione a [che cos'è MCP](@guide:mcp).
 
-Questo **tutorial sul server MCP per principianti** segue la stessa idea: costruire un server piccolo, sicuro e comprensibile, e osservarne ogni passaggio. Non serve essere sviluppatori esperti, ma ti aiuta conoscere un po' di Python e il terminale. Alla fine saprai cosa fa un server MCP, come si scrive un tool, come lo collegheresti a un assistente e quali precauzioni prendere.
+## Che cosa costruisci
 
-## Che cos'è un server MCP, in breve
+Un server può offrire tre elementi base: **tool** (funzioni che il modello può chiamare), **risorse** (dati da leggere) e **prompt** (modelli riutilizzabili). Costruirai un solo tool, `list_tasks`, che legge un breve file di testo con le attività. Niente può cancellare, inviare o modificare nulla. I tre partecipanti:
 
-MCP, Model Context Protocol, è uno standard aperto per collegare applicazioni di IA a sistemi esterni, come file, database e strumenti. La [documentazione ufficiale](https://modelcontextprotocol.io/docs/getting-started/intro) lo paragona a una porta USB-C per le applicazioni di IA: un modo standard per collegare un assistente a ciò che sta fuori dalla chat. Se vuoi il quadro generale prima di procedere, leggi [cos'è MCP](@guide:mcp).
+```text
+ [ Host: Claude Desktop / IDE ]
+        |  contiene
+ [ Client ] ---- una connessione ---- [ Server: il tuo tasks_server.py ]
+                                              |
+                                        tasks.txt (sola lettura)
+```
 
-I ruoli sono tre:
+Requisiti: Python 3.10 o più recente e l'SDK Python di MCP, come descritto nella guida ufficiale [per costruire un server MCP](https://modelcontextprotocol.io/docs/develop/build-server). I nomi nell'SDK cambiano tra le versioni, quindi segui quella guida per i comandi aggiornati. Il codice qui sotto è adattato dal suo avvio rapido in Python, ma non lo abbiamo provato su ogni versione dell'SDK.
 
-- **Host o client:** l'applicazione di IA che parla con l'utente, per esempio un assistente desktop o un editor di codice compatibile.
-- **Server MCP:** un programma che espone capacità all'host.
-- **Capacità:** secondo la documentazione, un server può offrire *risorse* (dati simili a file), *tool* (funzioni che il modello può chiamare, con approvazione dell'utente) e *prompt* (modelli di richiesta già pronti).
+Usiamo **stdio**, un processo locale avviato dall'host. Non ha esposizione di rete e non richiede un login da progettare. L'altro trasporto, Streamable HTTP, serve ai server remoti e richiede un'autenticazione adeguata (la documentazione raccomanda OAuth per i token): rimandalo a dopo.
 
-In questo tutorial ci concentriamo su una sola capacità: un tool. È il caso più semplice e il più istruttivo, perché mostra come un [agente](@guide:agents) passa dal parlare al fare.
+## Tappa 1: crea il file delle attività
 
-## Prima di iniziare: scegli un compito piccolo e sicuro
+Crea una cartella e un file `tasks.txt` con tre o quattro righe, per esempio "Inviare il report - mar" e "Prenotare il dentista - gio".
 
-Il miglior primo tool è noioso. Ecco criteri utili:
+Risultato atteso: `cat tasks.txt` stampa le tue righe. Annota il percorso assoluto del file.
 
-- **Sola lettura.** Meglio leggere che scrivere.
-- **Un solo scopo.** Per esempio "leggi il file dei promemoria" o "converti un'unità di misura".
-- **Dati non sensibili.** Niente password, niente documenti riservati.
-- **Risultato facile da controllare.** Così capisci subito se funziona.
+## Tappa 2: scrivi il server
 
-Evita, per una prima prova, tool che inviano email, cancellano file o eseguono comandi. Ne parliamo nella sezione sulla sicurezza.
-
-## Passo per passo: il tuo primo server
-
-Il codice qui sotto segue lo schema dell'SDK Python ufficiale. Le librerie di MCP evolvono: nomi di classi e importazioni possono cambiare tra versioni, quindi confronta sempre con il [README dell'SDK](https://github.com/modelcontextprotocol/python-sdk) e con la [guida ufficiale per costruire un server](https://modelcontextprotocol.io/docs/develop/build-server) prima di copiare.
-
-1. **Prepara l'ambiente.** L'SDK richiede una versione recente di Python (controlla il requisito attuale nel README). La guida ufficiale usa `uv` per creare il progetto e installare il pacchetto con `uv add "mcp[cli]"`; in alternativa puoi usare `pip install "mcp[cli]"`.
-2. **Crea il file del server.** Per esempio `promemoria.py`.
-3. **Definisci il tool.** Una funzione con tipi chiari e una descrizione: il modello legge la descrizione per capire quando usarla.
-4. **Avvia il server in modalità stdio.** L'host lo lancerà come processo locale e parlerà con lui tramite standard input e output.
-5. **Registra il server nell'host.** Ogni client ha il proprio modo di farlo.
-6. **Prova con una richiesta semplice** e controlla cosa viene chiamato.
-
-### Un esempio minimo
-
-Questo esempio segue lo stile dell'esempio "Demo" del README dell'SDK, adattato a un tool in sola lettura:
+Salva questo come `tasks_server.py`, sostituendo il percorso segnaposto:
 
 ```python
+# tasks_server.py - un solo tool in sola lettura. Sostituisci il percorso segnaposto.
+import logging
 from pathlib import Path
+
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
-mcp = MCPServer("promemoria")
-
-FILE = Path(__file__).parent / "promemoria.txt"
+logger = logging.getLogger(__name__)      # solo stderr: mai print() in un server stdio
+mcp = MCPServer("tasks")
+TASKS_FILE = Path("/PERCORSO/ASSOLUTO/DI/tasks.txt")   # segnaposto
 
 @mcp.tool()
-def leggi_promemoria() -> str:
-    """Restituisce il contenuto del file dei promemoria."""
-    if not FILE.exists():
-        return "Il file dei promemoria non esiste."
-    return FILE.read_text(encoding="utf-8")
+def list_tasks(max_lines: int = 50) -> str:
+    """Elenca le attività dal file dell'utente. Sola lettura. Usalo quando chiedono cosa è in scadenza."""
+    if not 1 <= max_lines <= 200:
+        raise ToolError("max_lines deve essere tra 1 e 200.")
+    try:
+        lines = TASKS_FILE.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        raise ToolError("Impossibile leggere il file delle attività.")
+    logger.info("list_tasks chiamato")
+    return "\n".join(lines[:max_lines]) or "L'elenco delle attività è vuoto."
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
 ```
 
-Nota tre scelte deliberate: il percorso del file è fisso, quindi l'assistente non può scegliere quale file aprire; non c'è alcun argomento da cui far entrare percorsi arbitrari; e il tool non scrive nulla. Il nome della classe e la riga `mcp.run` possono variare con la versione dell'SDK: se il tuo ambiente segnala un errore di importazione, segui l'esempio aggiornato nella documentazione.
+Perché è fatto così: il percorso è fisso nel codice, quindi il modello non può indirizzarlo verso un altro file. L'argomento ha un limite, gli errori sono leggibili e la docstring dice quando usare il tool. Il modello sceglie i tool in base a nome e descrizione, quindi diciture vaghe portano a chiamate sbagliate. Un server stdio comunica su standard input e output: non usare mai `print()`; scrivi i log su standard error, altrimenti i messaggi del protocollo possono rovinarsi.
 
-### Un avvertimento che salva ore di lavoro
+Risultato atteso: se avvii il file da terminale, resta in attesa in silenzio, senza errori. Fermalo con Ctrl+C.
 
-Per i server che usano stdio, la guida ufficiale è esplicita: non scrivere mai sullo standard output. Un semplice `print()` rovina i messaggi JSON-RPC e il server smette di funzionare. Se ti serve un log, scrivi sullo standard error o su un file.
+## Tappe 3 e 4: prova, poi collega
 
-## Collegare il server all'assistente
+### Tappa 3: prova senza un modello di IA
 
-Con un client desktop compatibile, come Claude per Desktop, la guida ufficiale descrive un file di configurazione in cui elenchi i server sotto la chiave `mcpServers`, indicando il comando da eseguire e i relativi argomenti. Le posizioni del file e il formato esatto dipendono dal sistema operativo e dalla versione dell'app, quindi segui la documentazione del client che usi invece di fidarti di un percorso ricordato a memoria.
+Il progetto MCP elenca un Inspector tra gli strumenti di sviluppo: mostra l'elenco dei tool e ti permette di provare una chiamata senza alcun modello. Segui la guida alla costruzione per il comando aggiornato.
 
-Una volta riavviato il client, di solito comparirà un'indicazione che il server è attivo e la possibilità di vedere i tool disponibili. Chiedi allora: "Cosa devo fare oggi? Usa i miei promemoria." Per scrivere descrizioni di tool che il modello capisca, ti aiuta conoscere i [prompt efficaci](@guide:prompts). Quando il modello decide di chiamare il tool, il client dovrebbe chiederti conferma: leggi cosa sta per eseguire prima di approvare.
+Risultato atteso: vedi un solo tool, `list_tasks`, con la sua descrizione e l'argomento `max_lines`, e una chiamata restituisce le tue righe.
 
-## Cosa può andare storto (e come rimediare)
+### Tappa 4: registralo in un host
 
-| Sintomo | Causa probabile | Cosa fare |
-|---|---|---|
-| Il server non compare nel client | Errore nella configurazione o percorso sbagliato | Controlla il file di configurazione e i log del client |
-| Il server parte e si ferma subito | Output scritto su stdout o errore di importazione | Rimuovi i `print`, leggi l'errore sulla riga di comando |
-| L'assistente non usa il tool | Descrizione poco chiara | Riscrivi la docstring con scopo e quando usarlo |
-| Il tool restituisce dati strani | Formato del file inatteso | Gestisci i casi vuoti o mal formattati nella funzione |
+In un host come Claude Desktop la configurazione usa una voce `mcpServers` con un comando e degli argomenti (i percorsi sono segnaposto; la posizione del file cambia da host a host, quindi controlla la sua documentazione):
 
-## Sicurezza: i permessi minimi prima di tutto
-
-Un tool è un potere dato a un modello che può sbagliare. Per questo il principio guida è dare il minimo indispensabile:
-
-- Limita l'accesso a una cartella specifica e non a tutto il disco.
-- Preferisci tool in sola lettura finché non hai capito il comportamento.
-- Non mettere chiavi o password nel codice o nei prompt.
-- Diffida di testo proveniente da pagine web, email o file: può contenere istruzioni nascoste rivolte al modello. È il rischio di *prompt injection*.
-- Mantieni la conferma manuale per le azioni che modificano qualcosa.
-- Installa solo server di cui ti fidi: un server di terzi esegue codice sul tuo computer.
-
-Per una panoramica più ampia di buone pratiche, leggi [come usare l'IA in sicurezza](@guide:safety). Se ti interessa vedere dove un tool MCP si inserisce in un ambiente di sviluppo, c'è anche la [guida a Claude Code](@guide:claude-code), uno dei client che supporta MCP.
-
-## Approfondimento: rendere il tool davvero a prova di errore
-
-Un tool in sola lettura con percorso fisso è già prudente, ma tre dettagli lo rendono più robusto. Questa variante limita la dimensione dell'output (un file enorme riempirebbe la [finestra di contesto](@guide:context) e costerebbe token) e gestisce gli errori di codifica:
-
-```python
-MAX_CARATTERI = 5000  # limite scelto da noi: adattalo
-
-@mcp.tool()
-def leggi_promemoria() -> str:
-    """Legge il file dei promemoria. Usalo solo quando l'utente
-    chiede cosa deve fare o quali scadenze ha. Non modifica nulla."""
-    if not FILE.exists():
-        return "Il file dei promemoria non esiste."
-    testo = FILE.read_text(encoding="utf-8", errors="replace")
-    return testo[:MAX_CARATTERI]
+```json
+{
+  "mcpServers": {
+    "tasks": {
+      "command": "uv",
+      "args": ["--directory", "/PERCORSO/ASSOLUTO/DEL/PROGETTO", "run", "tasks_server.py"]
+    }
+  }
+}
 ```
 
-**Cosa dovrebbe (e non dovrebbe) poter fare un primo tool**
+Riavvia completamente l'host.
 
-| Capacità | Rischio | Regola |
-|---|---|---|
-| Leggere un file fisso | Basso | Va bene per iniziare |
-| Leggere un percorso scelto dal modello | Medio: può uscire dalla cartella | Valida e limita a una cartella |
-| Scrivere o cancellare file | Alto | Solo con conferma manuale per ogni azione |
-| Eseguire comandi o inviare messaggi | Molto alto | Non per un primo server |
+Risultato atteso: l'host mostra un nuovo tool o connettore chiamato "tasks".
 
-**Prima di installare un server scritto da altri:**
+## Tappa 5: fai una domanda che richiede il tool
 
-- leggi il codice o scegli progetti con manutentori riconoscibili;
-- controlla quali permessi chiede (file, rete, variabili d'ambiente);
-- non passargli chiavi che non servono: un server locale può leggere ciò che il tuo utente può leggere;
-- ricorda che anche i risultati di un tool sono testo che il modello leggerà: un file con istruzioni nascoste può influenzarlo.
+Chiedi: "Che cosa scade questa settimana?" L'host dovrebbe mostrare una richiesta di approvazione per `list_tasks`. È voluto: i tool sono funzioni che il modello può chiamare con l'approvazione dell'utente. Approva.
 
-**Per il debug**, il README dell'SDK descrive lo strumento MCP Inspector: avvia il server con il comando indicato lì (per esempio `uv run mcp dev promemoria.py`, da confrontare con la versione che usi) e provi il tool senza coinvolgere l'assistente.
+Risultato atteso: la risposta contiene le tue righe di attività. Che cosa è successo sotto il cofano: il client ha scoperto l'elenco dei tool, l'host ha dato al modello nomi, descrizioni e schemi, il modello ha prodotto una chiamata, l'host l'ha inviata al tuo server e il modello ha usato il risultato. Anche l'output dei tool occupa la [finestra di contesto](@guide:context), quindi restituisci solo ciò che serve.
 
-**Quando questo tutorial non si applica.** Se ti serve solo collegare servizi diffusi (calendario, note, repository), spesso esistono già connettori ufficiali: scrivere un server proprio ha senso per dati o procedure tue. E per ambienti aziendali, installare server non verificati è una decisione che spetta a chi gestisce la sicurezza.
+## Non ha funzionato: cause in ordine di probabilità
 
-## Dove andare dopo il primo tool
+| Sintomo | Causa più probabile | Controllo |
+| --- | --- | --- |
+| Il tool non compare | Host non riavviato del tutto, comando di avvio errato o server andato in errore | Esegui il comando a mano e leggi l'errore |
+| Il tool compare ma non viene mai chiamato | Descrizione vaga | Di' quando usarlo, aggiungi un esempio di input |
+| Strani errori di protocollo | Qualcosa scrive su standard output | Cerca `print(`; scrivi i log su stderr |
+| Risultato poco utile | Output troppo lungo o senza etichette | Restituisci testo breve e ben etichettato |
+| Smette di funzionare dopo un aggiornamento | MCP e gli SDK evolvono | Rileggi la documentazione della tua versione |
 
-Quando il piccolo server funziona, puoi crescere con ordine:
+## Approfondimento: sicurezza e quando andare oltre
 
-1. Aggiungi un secondo tool, sempre in sola lettura.
-2. Aggiungi gestione degli errori con messaggi chiari.
-3. Passa dai file a una sorgente di dati reale, come un calendario o un database di prova.
-4. Solo alla fine valuta azioni di scrittura, con conferma esplicita.
+Un server è codice che agisce per conto di un'IA, quindi usa la cautela che useresti con qualsiasi programma con accesso ai tuoi file. Le guide a [usare l'IA in sicurezza](@guide:safety) e agli [agenti di IA](@guide:agents) vanno più a fondo. L'essenziale: privilegio minimo (una cartella, non tutto il disco), prima la sola lettura, approvazioni attive finché non ti fidi, esegui solo server di fonti che conosci dopo aver letto il loro codice e tieni i segreti nelle variabili d'ambiente.
 
-Se vuoi una mappa per scegliere cosa automatizzare e con quali limiti, scarica la [checklist gratuita sugli agenti](@res:agents) e usala come promemoria prima di dare nuovi permessi a un assistente.
+Prima di aggiungere un secondo tool, fai questa verifica delle minacce:
+
+1. Esiste un tool che legge testo non attendibile e insieme scrive o invia qualcosa? Separali. Il testo in file o e-mail può contenere istruzioni rivolte al modello (prompt injection).
+2. Ogni argomento è validato e limitato?
+3. L'output potrebbe contenere istruzioni? Tratta l'output dei tool come dati.
+4. Le approvazioni restano attive per tutto ciò che cambia uno stato?
+
+| Esigenza | Scelta migliore |
+| --- | --- |
+| Un file o uno script locale per te | Un piccolo server stdio come questo |
+| Integrazione standard con un'app | Un server esistente di cui ti fidi, dopo aver letto il codice |
+| Faccende programmate e basate su regole | Un flusso fisso di automazione, non un server |
+
+Prossimi passi: aggiungere un secondo tool, esporre un file come risorsa o scrivere un modello di prompt. La [panoramica di Claude Code](https://code.claude.com/docs/en/overview) elenca MCP tra i modi per estenderlo (vedi anche la guida a [Claude Code](@guide:claude-code)), e la [pagina principale della documentazione MCP](https://modelcontextprotocol.io) rimanda al resto.
+
+**Quando questo NON vale.** Se vuoi solo usare server già pronti, non devi scriverne uno. E un server stdio sul tuo portatile è un ambiente di apprendimento: un server remoto condiviso richiede autenticazione, registrazione e revisione ben oltre questo elenco.
+
+Prima di dare a un assistente un nuovo potere, leggi la [checklist sugli agenti di IA](@res:agents), che ti aiuta a decidere che cosa un agente può fare, che cosa richiede approvazione e che cosa deve restare off-limits.
 
 ## Punti chiave
 
-- Un server MCP espone tool, risorse e prompt a un assistente tramite uno standard aperto.
-- Il primo tool ideale è piccolo, in sola lettura e basato su dati non sensibili.
-- Con stdio non scrivere mai sullo standard output: rompe la comunicazione.
-- Le API dell'SDK cambiano tra versioni: confronta sempre con la documentazione ufficiale.
-- Permessi minimi, conferma manuale e server fidati sono le tre regole di sicurezza di base.
+- Un server MCP è un piccolo programma che espone tool, risorse o prompt a un'app di IA tramite un client.
+- Parti da un solo tool in sola lettura e da una connessione stdio locale.
+- Nomi e descrizioni chiari dei tool permettono al modello di usarli correttamente.
+- Prova con uno strumento da sviluppatore prima di coinvolgere un assistente e segui la guida ufficiale per il codice aggiornato.
+- Usa il privilegio minimo, tieni attive le approvazioni e tratta ogni input come non attendibile.
 
 ## FAQ
 
-### Che cos'è un server MCP in parole semplici?
+### Che cos'è un server MCP?
 
-È un programma che offre a un assistente di IA alcune capacità, come leggere dati o eseguire funzioni, attraverso un protocollo standard. L'assistente può così usare strumenti esterni senza integrazioni su misura per ciascuno.
+È un programma che rende disponibili strumenti, dati o modelli di prompt alle applicazioni di IA tramite il Model Context Protocol. L'app di IA si collega con un client, scopre ciò che il server offre e può chiamarlo quando serve.
 
-### Serve saper programmare per creare un server MCP?
+### Devo saper programmare per creare un server MCP?
 
-Per costruirne uno sì, almeno nozioni di base di un linguaggio supportato, come Python. Per usare server già pronti spesso basta configurare il client, ma resta importante capire quali permessi stai concedendo.
+Sì, creare un server tuo richiede programmazione. Usare server già pronti può richiedere solo una configurazione nelle impostazioni di un'app. In ogni caso, leggi prima a che cosa può accedere il server.
 
-### Quale linguaggio conviene per iniziare?
+### Che differenza c'è tra un server MCP locale e uno remoto?
 
-La documentazione ufficiale offre guide per più linguaggi. Python è una scelta comune per iniziare perché il codice è breve e leggibile. Scegli il linguaggio che già conosci meglio.
+Un server locale gira sul tuo computer, di solito con il trasporto stdio. Uno remoto gira su una rete e si raggiunge con Streamable HTTP, di norma con autenticazione. Nessuno dei due è automaticamente più sicuro: giudica ciascuno da chi lo gestisce e da ciò che può raggiungere.
 
-### Un server MCP è sicuro?
+### Quali app di IA possono usare i server MCP?
 
-Dipende da cosa fa e da chi lo ha scritto. Un server in sola lettura con accesso limitato è molto più prudente di uno che può scrivere file o eseguire comandi. Usa permessi minimi e installa solo server di cui ti fidi.
+MCP è uno standard aperto, e la documentazione ufficiale cita vari host, tra cui Claude Desktop e Claude Code. Il supporto varia per app e versione: controlla la documentazione della tua app.
 
-### Perché il mio server non viene riconosciuto dall'assistente?
+### È sicuro collegare un server MCP al mio assistente?
 
-Le cause più frequenti sono un errore nella configurazione, un percorso sbagliato o un output sullo standard output che rompe il protocollo. Controlla i log del client e avvia il server da terminale per vedere eventuali errori.
+Può esserlo, se limiti l'accesso, usi server di fonti fidate e tieni attive le approvazioni. Il rischio dipende da ciò che il server può fare e dai contenuti che il modello legge, non dal solo protocollo.

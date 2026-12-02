@@ -16,159 +16,157 @@ related: compare, tokens, caching, context
 level: Intermedio
 verified: 2026-12-02
 value: A copy-paste blind-evaluation sheet and a stated-assumptions cost formula, plus the effort-versus-model lever and a when-not-to-bother rule.
+format: decision-tree
+opening: definition-contrast
 ---
 
-Camila lleva un equipo pequeño de atención al cliente y cada semana alguien le pasa un enlace con la misma noticia: «ha salido un modelo nuevo, ¿lo cambiamos?». Hace dos meses cambió de modelo y las respuestas mejoraron un poco, pero la factura subió bastante. El mes pasado volvió al anterior y nadie notó la diferencia. Se pregunta si hay una forma de decidir sin vivir pendiente de cada lanzamiento.
+Elegir un modelo no es elegir una marca. Una marca es un logotipo y una suscripción. Un modelo es una combinación concreta de calidad, velocidad, precio, cantidad de texto que puede considerar, herramientas que puede usar y política de datos aplicable, y todo eso varía según el nivel incluso dentro de una misma empresa. Preguntar «¿cuál es el mejor modelo?» mezcla ambas cosas, y ninguna clasificación puede responder por tu tarea de un martes cualquiera.
 
-La hay. Saber **qué modelo de IA usar** no consiste en memorizar nombres, sino en seguir un camino corto: partir de la tarea, elegir un nivel de modelo, probarlo con tus propios ejemplos y medir calidad frente a coste. En esta guía lo recorremos paso a paso, con criterios que siguen valiendo cuando cambian los nombres.
+Por eso esta guía parte de tu situación. Responde las preguntas de abajo en orden, sigue la rama y acabarás en un nivel y una pequeña prueba, no en el nombre de un producto. Los nombres cambian cada pocas semanas; para ver las gamas vigentes ve a las páginas de los propios fabricantes: el [panorama de modelos de Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview) y su guía para [elegir un modelo](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model), la [página de modelos de OpenAI](https://developers.openai.com/api/docs/models) y la [de modelos Gemini de Google](https://aistudio.google.com/docs/models). Los benchmarks públicos sirven para armar una lista corta, pero miden cosas concretas en condiciones concretas y rara vez se parecen a tus documentos, tu tono o tu tolerancia al riesgo.
 
-## Por qué los nombres de modelos no son una buena brújula
+## El árbol
 
-Los fabricantes lanzan versiones nuevas con frecuencia, retiran otras y cambian los precios. Cualquier tabla con nombres y cifras queda anticuada pronto, y por eso en esta guía no verás ninguna. Lo que sí se mantiene es la **estructura**: casi todos los proveedores ofrecen varios niveles de modelo, desde uno muy capaz y más lento hasta otro pequeño, rápido y barato.
+Léelo de arriba abajo. Detente en la primera rama que se cumpla.
 
-La [documentación de Anthropic sobre sus modelos](https://platform.claude.com/docs/en/about-claude/models/overview), por ejemplo, presenta una familia con descripciones distintas según el nivel: unos modelos pensados para razonamiento exigente y tareas largas, otros para un equilibrio entre velocidad e inteligencia, y otros para tareas de alto volumen y baja latencia, como clasificar, extraer datos o enrutar mensajes. La [documentación de modelos de OpenAI](https://developers.openai.com/api/docs/models) también orienta la elección por tipo de tarea: un modelo insignia para razonamiento y programación complejos, uno para el trabajo cotidiano y otro, más eficiente, para tareas enfocadas de gran volumen. Lo que importa es la idea, no los nombres, que cambian.
+```
+P1  ¿La entrada contendrá datos privados o confidenciales?
+ |- SÍ -> Revisa PRIMERO el tipo de cuenta y las condiciones de datos. ¿No son
+ |        aceptables? Para, o quita los datos. ¿Lo son? Pasa a P2 solo con
+ |        herramientas aprobadas.
+ '- NO -> P2
 
-## Paso 1: describe la tarea con precisión
+P2  ¿Una respuesta errónea te cuesta más de una hora de arreglos?
+ |- SÍ -> Hoja C (el más capaz) + verificación independiente
+ '- NO -> P3
 
-Antes de mirar modelos, responde por escrito a estas preguntas:
+P3  ¿La entrada es larga (un informe entero, un contrato, muchas páginas)?
+ |- SÍ -> Modelo con contexto suficiente; hoja B o C. Verifica con la fuente.
+ '- NO -> P4
 
-1. **¿Qué entra y qué sale?** Texto corto, documentos largos, imágenes, código.
-2. **¿Qué tan difícil es?** Clasificar un correo es distinto de razonar sobre un contrato.
-3. **¿Cuánto error tolero?** No es lo mismo un borrador interno que un texto legal.
-4. **¿Con qué frecuencia se repite?** Diez veces al día o diez mil.
-5. **¿Qué velocidad necesito?** Una respuesta en tiempo real o un proceso nocturno.
+P4  ¿Lo ejecutarás cientos o miles de veces (clasificar, etiquetar, extraer)?
+ |- SÍ -> Hoja A (rápido y barato) + lista clara de etiquetas + prueba con una muestra
+ '- NO -> P5
 
-Con eso ya sabes más de lo que parece. Una tarea sencilla, repetitiva y tolerante a errores pequeños pide un modelo ligero. Una tarea de razonamiento complejo, con poco margen de error y poco volumen, justifica uno potente.
-
-## Paso 2: elige un nivel, no una marca
-
-Piensa en tres niveles y empieza por el que parezca suficiente:
-
-| Nivel | Se le da bien | Ejemplos de tarea | Ten en cuenta |
-| --- | --- | --- | --- |
-| Potente | Razonamiento complejo, tareas largas, código difícil | Análisis de documentos densos, planificación de varios pasos | Suele costar más y tardar más |
-| Equilibrado | Trabajo cotidiano con buena calidad y velocidad razonable | Redacción, resúmenes, programación general | Es un buen punto de partida |
-| Rápido y económico | Alto volumen y tareas acotadas | Clasificar, extraer campos, enrutar consultas | Puede fallar en matices o razonamientos largos |
-
-Esta tabla es una orientación general, no una promesa sobre ningún modelo concreto: las capacidades reales deben comprobarse en la documentación vigente del proveedor y, sobre todo, con tus propias pruebas.
-
-Si dudas, la recomendación habitual es **empezar por el nivel equilibrado** y subir o bajar según lo que veas. Subir de nivel tiene sentido cuando el modelo falla en razonamiento o en seguir instrucciones largas; bajar tiene sentido cuando los resultados son iguales de buenos y quieres reducir coste o latencia.
-
-## Paso 3: prueba con tus propios ejemplos
-
-Las clasificaciones públicas son una pista, pero no conocen tu tarea. Lo único fiable es una pequeña prueba propia:
-
-1. Reúne entre diez y treinta ejemplos reales de tu trabajo, incluyendo casos difíciles.
-2. Escribe a mano, para cada uno, cómo sería una buena respuesta.
-3. Ejecuta el mismo prompt en dos o tres niveles de modelo.
-4. Compara los resultados a ciegas, sin saber qué modelo respondió cada vez.
-5. Puntúa con criterios simples: correcto, útil, tono adecuado, errores graves.
-
-Fíjate en que no hace falta un laboratorio. Una hoja de cálculo basta. Si en tus pruebas el modelo más económico acierta lo mismo que el potente, ya tienes tu respuesta. Para mejorar los prompts de prueba, repasa nuestra guía de [cómo escribir prompts](@guide:prompts).
-
-### Cuidado con los casos que no se ven en la prueba
-
-Un modelo puede brillar en veinte ejemplos y fallar en el vigésimo primero. Incluye al menos algunos ejemplos raros: datos incompletos, entradas ambiguas, textos largos o con errores. Y revisa siempre si hay [alucinaciones](@guide:hallucination), porque un modelo más potente no está libre de ellas.
-
-## Paso 4: mide calidad, coste y velocidad juntos
-
-Elegir solo por calidad lleva a gastar de más; elegir solo por precio lleva a rehacer trabajo. Para decidir con cabeza, mide los tres factores:
-
-- **Calidad**: porcentaje de respuestas aceptables según tus criterios.
-- **Coste**: la mayoría de las API cobran por [token](@guide:tokens), tanto de entrada como de salida. Consulta la página de precios vigente del proveedor y calcula con tu volumen real.
-- **Velocidad**: el tiempo de respuesta importa si hay una persona esperando.
-
-Dos ideas ayudan a reducir el coste sin cambiar de modelo. La primera es acortar lo que envías: cuanto más texto mandas, más tokens consumes, y la [ventana de contexto](@guide:context) no se llena gratis. La segunda es aprovechar el [prompt caching](@guide:caching) cuando repites un mismo bloque largo de instrucciones o documentos: los proveedores que lo ofrecen describen en su documentación cómo funciona y cuánto afecta al precio.
-
-## Paso 5: combina modelos cuando tiene sentido
-
-No tienes que usar un único modelo. Un patrón habitual es dividir el trabajo:
-
-- Un modelo rápido clasifica y filtra las consultas entrantes.
-- Un modelo equilibrado redacta las respuestas habituales.
-- Un modelo potente se reserva para los casos complejos o delicados.
-
-Este enfoque reduce coste y mantiene la calidad donde importa, aunque añade complejidad: más piezas que probar y mantener. Empieza simple y añade niveles solo si los números lo justifican.
-
-## Paso 6: decide cuándo cambiar de modelo
-
-Aquí vuelve Camila. Para no perseguir cada lanzamiento, fija una regla:
-
-1. Revisa novedades **una vez por trimestre** (Anthropic ofrece una [guía para elegir modelo](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)), o cuando un modelo que usas vaya a retirarse. Los proveedores publican sus calendarios de retirada en su documentación.
-2. Si hay un candidato interesante, pásalo por tu mismo conjunto de pruebas.
-3. Cambia solo si mejora calidad, coste o velocidad de forma clara para tu tarea.
-4. Guarda los resultados con fecha para poder comparar la próxima vez.
-
-Así conviertes una decisión emocional («ha salido uno nuevo») en una decisión de datos. Si quieres criterios generales para comparar asistentes de chat de uso cotidiano, lee nuestra comparativa de [ChatGPT, Claude y Gemini](@guide:compare).
-
-## Errores frecuentes al elegir un modelo
-
-- Usar siempre el más potente «por si acaso» y pagar de más.
-- Cambiar de modelo sin repetir las pruebas.
-- Fiarse de una sola clasificación pública.
-- Olvidar que los modelos pueden retirarse y no tener plan B.
-- Probar con ejemplos demasiado fáciles.
-- No medir el coste real con el volumen de producción.
-
-Para saber más sobre cómo trabajamos y verificamos la información, visita la página [sobre nosotros](@page:about).
-
-## Para ir más a fondo: hoja de evaluación, fórmula de coste y la palanca del esfuerzo
-
-**Hoja de evaluación a ciegas** (una fila por ejemplo; la columna «modelo» la rellena otra persona o un script después de puntuar):
-
-```text
-id | entrada (resumen) | respuesta ideal | respuesta A | respuesta B | puntos A (0-2) | puntos B (0-2) | error grave (s/n) | modelo A/B
+P5  ¿Necesitas búsqueda web, archivos, imágenes, hojas de cálculo o ejecutar código?
+ |- SÍ -> Elige la app o el plan que ofrezca la herramienta, y su nivel equilibrado (hoja B)
+ '- NO -> Hoja B (equilibrado); baja a A si es más de lo que necesitas
 ```
 
-Puntuación: 2 = correcta y útil, 1 = utilizable con retoques, 0 = incorrecta. Un solo «error grave» en un caso crítico descarta al modelo aunque la media sea buena.
+## Cómo leer cada rama
 
-**Fórmula de coste con supuestos declarados.** Coste mensual = peticiones × (tokens de entrada × precio de entrada + tokens de salida × precio de salida) / 1.000.000. Los precios por millón de tokens salen de la página oficial del proveedor el día que calculas; no los copies de un artículo. Ejemplo con números inventados solo para ilustrar el cálculo: 10.000 peticiones, 800 tokens de entrada, 200 de salida, 1 € por millón de entrada y 5 € por millón de salida dan 10.000 × (800 × 1 + 200 × 5) / 1.000.000 = 18 € al mes. Con ese mismo volumen, un modelo diez veces más caro costaría diez veces más: por eso importa medir si de verdad lo necesitas.
+### P1: primero la sensibilidad
 
-**La palanca que se olvida: el esfuerzo.** La [guía de Anthropic para elegir modelo](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) señala que algunos modelos tienen un parámetro de esfuerzo que cambia inteligencia por latencia y coste dentro del mismo modelo, y que ajustarlo suele ser mejor palanca que cambiar de modelo (comprobado el 2026-12-02). Antes de saltar de nivel, prueba el mismo modelo con menos o más esfuerzo en tu hoja de evaluación. La misma guía describe dos puntos de partida: empezar por un modelo rápido y subir solo si hace falta, o empezar por uno potente y optimizar después.
+Probar la calidad es tiempo perdido si el tipo de cuenta o las condiciones de datos descartan la herramienta, así que resuelve esto antes que nada. Nuestra guía de [uso seguro de la IA](@guide:safety) detalla qué mirar. Si no puedes confirmar las condiciones, quita los datos sensibles o usa otra herramienta aprobada.
 
-**Marco de decisión resumido:**
+### P2: el coste esperado de un error
 
-| Señal en tus pruebas | Acción |
-| --- | --- |
-| Los tres niveles aciertan igual | Quédate con el más barato |
-| Falla en razonamiento largo o instrucciones complejas | Sube de nivel o de esfuerzo |
-| Acierta pero tarda demasiado | Baja de nivel o de esfuerzo; considera caché |
-| Falla solo en casos raros | Mejora el prompt o añade un revisor antes de pagar más |
+Una regla sencilla: si una respuesta errónea te cuesta una hora de arreglos aunque solo sea en unos pocos casos de cada cien, un nivel más capaz puede salir rentable. Para una decisión de mucho riesgo, usa la opción más capaz a tu alcance, verifica por otra vía e involucra a una persona cualificada. La guía de [alucinaciones](@guide:hallucination) muestra cómo comprobar los resultados.
 
-**Cuándo estos consejos NO se aplican.** Si solo usas un chat de forma ocasional, no necesitas hojas ni fórmulas: usa lo que ofrezca tu aplicación. Y si el proveedor decide por ti qué modelo responde (como en muchas aplicaciones de chat), la elección real es de plan, no de modelo.
+### P3: la longitud
 
-## Tu primera tabla de decisión en 30 minutos
+¿Cuánto texto tiene que sostener el modelo a la vez? Lee sobre la [ventana de contexto](@guide:context) y los [tokens](@guide:tokens): las entradas largas cuestan más y pueden forzar a los modelos. Con un informe largo, entrega el texto completo y comprueba los puntos clave contra el original.
 
-Crea una hoja con cuatro columnas: tarea, nivel elegido, motivo y fecha de revisión. Rellénala con las cinco tareas de IA que más usas. Probablemente descubras que la mayoría funciona con un nivel equilibrado o ligero, y que solo una o dos justifican un modelo potente.
+### P4: el volumen
 
-Para calcular con criterio la parte del coste, descarga la [guía rápida de tokens](@res:tokens) y úsala como punto de partida para tus propias pruebas.
+¿Una pregunta al día o diez mil peticiones al mes? A gran volumen mandan el coste y la caché; mira [qué es el prompt caching](@guide:caching).
+
+### P5: herramientas y el resto
+
+No todos los modelos ni todas las apps ofrecen todas las herramientas. La velocidad y el presupuesto (gratis, suscripción o pago por uso; consulta la página de precios vigente) desempatan. Algunas apps eligen el modelo por ti automáticamente; en ese caso, los niveles de abajo siguen describiendo el patrón.
+
+## Las hojas: qué eliges y qué te cuesta
+
+La mayoría de los proveedores ofrece más o menos tres niveles. Los nombres difieren, pero las contrapartidas son estables.
+
+| Hoja | Nivel | Bueno para | Contrapartida |
+| --- | --- | --- | --- |
+| A | Rápido y pequeño | Reescribir, etiquetar, resúmenes cortos, borradores que vas a editar | Puede decepcionar en razonamiento sutil o documentos largos |
+| B | Equilibrado | Redacción cotidiana, análisis, ayuda con código | Una opción por defecto razonable, ni la más barata ni la más potente |
+| C | El más capaz (a menudo con razonamiento extendido) | Problemas difíciles, documentos largos, errores caros | Más lento y más caro |
+
+La regla práctica: **empieza por el medio, baja si es más de lo que necesitas y sube solo si los resultados se quedan cortos en tu prueba.** Subir debe responder a evidencia, no a publicidad.
+
+Dónde suelen caer las tareas comunes: reescribir un párrafo con un tono más cercano es A o B. Resumir un informe largo es B o C con verificación. Depurar un script es B o C, idealmente con ejecución de código o integración en el editor. Las preguntas cotidianas y el aprendizaje caben en un asistente gratuito. Clasificar cientos de mensajes de soporte es A con una lista clara de etiquetas. Para ver los grandes asistentes lado a lado, lee nuestra [comparativa de ChatGPT, Claude y Gemini](@guide:compare).
+
+## Prueba antes de comprometerte
+
+El árbol te da un candidato. Una prueba de diez minutos lo confirma.
+
+1. Reúne **de tres a cinco ejemplos reales** de tu tarea, sin datos sensibles.
+2. Escribe **un solo prompt claro**, con la misma redacción para todos los modelos (mira la guía de [prompts](@guide:prompts)).
+3. Pasa cada ejemplo por dos o tres modelos o niveles candidatos.
+4. **Puntúa los resultados** por exactitud, utilidad, tono y esfuerzo para corregirlos.
+5. Anota la **velocidad y el coste** junto a la calidad.
+6. **Quédate con la opción más barata que alcance tu listón** y apunta por qué.
+
+Puntúa tú mismo, o al menos comprueba por muestreo, en lugar de dejar que un modelo califique sus propias respuestas. Después ponle fecha de caducidad a la decisión: revísala cada mes o cuando cambie un precio, una política, un nivel o la tarea, e ignora los anuncios de lanzamientos entre medias. Cambiar constantemente te cuesta hábitos de prompts e instrucciones guardadas.
+
+## Para ir más a fondo: pon números a la decisión
+
+### Estima el coste con supuestos explícitos
+
+Con una API o cualquier plan de pago por uso, el coste mensual es aproximadamente peticiones x (tokens de entrada x precio de entrada + tokens de salida x precio de salida). Los precios de abajo son **marcadores hipotéticos**, no los precios reales de ningún fabricante. Sustitúyelos por las cifras de la página de precios vigente.
+
+| | Nivel A (marcador) | Nivel B (marcador) |
+| --- | --- | --- |
+| Precio de entrada por millón de tokens | 1 | 5 |
+| Precio de salida por millón de tokens | 4 | 20 |
+| Carga: 10.000 peticiones, 2.000 tokens de entrada y 500 de salida cada una (20 M de entrada, 5 M de salida) | 20 + 20 = 40 al mes | 100 + 100 = 200 al mes |
+
+La diferencia es de 160 al mes. Sube de nivel solo si los mejores resultados valen más que eso. Si las mismas instrucciones largas se repiten en cada petición, el [prompt caching](@guide:caching) puede cambiar la cuenta.
+
+### Una hoja de puntuación para copiar
+
+```
+tarea: [UNA FRASE]        regla obligatoria: [p. ej. ninguna cifra inventada]
+ejemplo | modelo/nivel | ¿correcto? (0-2) | ¿tono ok? (0-2) | min. para corregir | seg. de respuesta
+1       | [A]          |                  |                 |                    |
+1       | [B]          |                  |                 |                    |
+```
+
+Usa el mismo prompt en todas las filas. Si un modelo incumple la regla obligatoria, queda descalificado, sean cuales sean sus demás notas.
+
+### Trampas habituales
+
+- **Juzgar con un solo ejemplo:** usa al menos tres a cinco.
+- **Prompt afinado para un solo modelo:** una hora puliendo el prompt de A y luego una comparación injusta con un prompt B sin afinar.
+- **Ignorar las retiradas:** los fabricantes retiran versiones antiguas según calendarios publicados (mira la [página de retiradas de Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations)); fija una versión en tus automatizaciones y pon un recordatorio.
+- **Dejar la política de datos para el final:** por eso P1 está arriba del árbol.
+
+### Cuándo esto NO se aplica
+
+Si tu aplicación elige el modelo por ti, o tu empresa impone uno, no puedes escoger nivel, y lo útil es la prueba: aprende en qué falla y compénsalo en tu prompt. Los precios de este artículo no son cifras reales a propósito, así que consulta siempre las páginas de los fabricantes.
+
+## Descarga la hoja de comparación
+
+¿Quieres una estructura para tus propias pruebas? Usa el [recurso gratuito](@res:free-workflow) para anotar en un solo sitio tu tarea, tus restricciones, las puntuaciones y la elección final.
 
 ## Conclusiones clave
 
-- Elige por tarea y por nivel de modelo, no por el nombre del último lanzamiento.
-- Empieza por un nivel equilibrado y sube o baja según tus propias pruebas.
-- Prueba con diez o treinta ejemplos reales, a ciegas y con criterios simples.
-- Mide calidad, coste y velocidad juntos, y consulta siempre los precios vigentes.
-- Revisa novedades con una frecuencia fija y cambia solo si los datos lo justifican.
+- Empieza por la tarea y las restricciones, no por una clasificación ni una marca.
+- Resuelve primero la sensibilidad de los datos; luego el coste del error, la longitud, el volumen y las herramientas.
+- Piensa en niveles (rápido, equilibrado, el más capaz) y sube solo cuando tu prueba lo exija.
+- Prueba dos o tres opciones con tres a cinco ejemplos reales antes de decidir.
+- Fija una fecha de revisión e ignora el ruido de los lanzamientos entre tanto.
 
 ## Preguntas frecuentes
 
-### ¿Qué modelo de IA es el mejor en general?
+### ¿Cuál es el mejor modelo de IA en general?
 
-No existe uno mejor para todo. Depende de la tarea, del presupuesto y de la velocidad que necesites. Un modelo potente puede ser excesivo para clasificar mensajes, y uno ligero puede quedarse corto en razonamientos largos. Lo más fiable es probar con tus propios ejemplos.
+No existe un único mejor modelo para todas las tareas. La calidad, la velocidad, el coste y las herramientas varían, así que la mejor elección depende de tu trabajo, tus restricciones y una prueba rápida con tus propios ejemplos.
 
-### ¿Me conviene siempre el modelo más nuevo?
+### ¿Necesito siempre el modelo más reciente?
 
-No necesariamente. Los modelos nuevos suelen mejorar en algunos aspectos, pero pueden cambiar de coste o de comportamiento. Pásalos por tus pruebas y cambia solo si hay una mejora clara para tu caso.
+Normalmente no. El más nuevo o más capaz puede ser más lento y más caro, y uno más pequeño puede resolver tareas simples perfectamente. Cambia cuando tu propia prueba muestre una diferencia real.
 
-### ¿Cómo sé si un modelo más barato es suficiente?
+### ¿Son fiables las puntuaciones de los benchmarks para elegir?
 
-Compáralo con uno más potente usando los mismos ejemplos reales y puntuando a ciegas. Si el resultado es igual de bueno para tu tarea, el más económico es suficiente. Repite la prueba de vez en cuando.
+Sirven para armar una lista corta, pero miden tareas concretas en condiciones concretas. Tus propios documentos y tus criterios son mejor guía.
 
-### ¿Qué diferencia hay entre usar un chat y una API para elegir modelo?
+### ¿Uso un asistente para todo o varios?
 
-En el chat, la aplicación suele decidir qué modelos ofrece y con qué límites; en la API eliges tú el modelo y pagas normalmente por tokens. La lógica de elegir por tarea y probar es la misma en ambos casos.
+Uno es más sencillo, y a mucha gente le basta con un único asistente equilibrado. Usar un segundo para trabajos concretos, como documentos largos o código, tiene sentido cuando tienes pruebas de que ayuda.
 
-### ¿Con qué frecuencia debo revisar mi elección?
+### ¿Cada cuánto debo revisar mi elección?
 
-Una revisión trimestral suele bastar, además de cuando un proveedor anuncie la retirada de un modelo que uses. Así evitas perseguir cada novedad sin quedarte con una opción obsoleta.
+Una revisión mensual o trimestral basta para la mayoría. Hazla antes si cambian los precios, las políticas o tus tareas.

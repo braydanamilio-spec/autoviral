@@ -334,7 +334,7 @@ def main():
             for idx, label in ((1, "format"), (2, "opening")):
                 vals = [w[idx] for w in win if w[idx]]
                 for v in set(vals):
-                    if vals.count(v) >= (3 if idx == 1 else 4) and win[-1][idx] == v:
+                    if vals.count(v) >= ((3 if idx == 1 else 4) + (0 if lg in ("en", "vi") else 1)) and win[-1][idx] == v:   # smaller libraries (13 languages): one extra repeat allowed
                         check(False, "variety: %s '%s' repeated %dx within 10 items (%s/%s)" % (label, v, vals.count(v), lg, win[-1][3]))
         fmts = [a[1] for a in arr if a[1]]
         if fmts: check(fmts.count("checklist") * 5 <= len(fmts) + 4, "variety: too many checklist-format articles in %s" % lg)

@@ -16,147 +16,140 @@ related: hallucination, prompts, safety, free-workflow
 level: Principiante
 value: A day-by-day exam-week plan where the student, not the AI, produces every answer, plus a copy-paste self-testing prompt and a decision rule for when AI help turns into passive reading.
 verified: 2026-12-02
+format: myth-fact
+opening: generic-you-situation
 ---
 
-È lunedì della settimana degli esami e Luca ha quattro materie, un quaderno disordinato e poca voglia di aprire il manuale di storia contemporanea. Passa la settimana con strumenti gratuiti: carica gli appunti in un assistente per farsi spiegare i passaggi confusi, si fa generare domande di ripasso e prova a rispondere senza guardare. Il giovedì, però, gli viene la tentazione di chiedere all'IA di scrivere la sintesi per la prova orale. Si ferma: sa che la sintesi deve venire dalla sua testa, altrimenti all'esame non reggerà.
+Hai gli esami in arrivo, un portatile pieno di slide delle lezioni che hai sfogliato a malapena e un assistente di IA gratuito a una scheda di distanza. Tutto ciò che hai sentito sull'uso per studiare si riduce a "è copiare" oppure "fa il lavoro al posto tuo". Sono entrambi miti. Qui sotto trovi sei convinzioni diffuse sull'**IA per studenti**, ciascuna con ciò che è vero e le prove che possiamo indicare. Dove non abbiamo uno studio o una fonte ufficiale, lo diciamo e segnaliamo che è un nostro ragionamento.
 
-Questa storia riassume bene come usare l'**IA per studenti**: moltissimo per capire, esercitarsi e organizzarsi, pochissimo per pensare al posto tuo. Qui trovi una mappa degli usi sensati, un piano per la settimana d'esame, i limiti degli strumenti gratuiti e le regole per non cadere in errore.
+## Prima di tutto, la regola che prevale su tutto
 
-## Cosa può fare l'IA per chi studia
+Le regole cambiano tra scuole, corsi e perfino singoli elaborati. Alcuni permettono l'IA per trovare idee ma non per scrivere; altri la vietano per le prove valutate. Leggi il programma del corso o il regolamento, oppure chiedi al docente, per iscritto se la regola non è chiara. La [guida dell'UNESCO sull'IA generativa nell'istruzione e nella ricerca](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research) promuove un approccio centrato sulla persona e invita a curare la riservatezza dei dati e l'adeguatezza all'età; molte scuole la riprendono nei propri regolamenti. Un test semplice: se non sapresti spiegare ad alta voce il lavoro che consegni senza l'aiuto dell'IA, l'IA ha fatto troppo.
 
-Gli assistenti di IA sono bravi a lavorare sul testo. Per uno studente questo significa, ad esempio:
+## Sei miti, sei fatti
 
-- **Spiegare in modo diverso.** Se un capitolo non ti torna, chiedi una spiegazione con un esempio, un'analogia o un livello più semplice.
-- **Riassumere i tuoi appunti.** Utile per vedere la struttura di un argomento, a patto di confrontarla con la fonte.
-- **Generare domande di ripasso.** Quiz, domande aperte e flashcard dal tuo materiale.
-- **Organizzare il tempo.** Un piano di studio realistico a partire dalle date degli esami.
-- **Dare feedback.** Su chiarezza, struttura e coerenza di un testo che hai scritto tu.
+### Mito 1: usare l'IA per studiare è copiare
 
-Quello che non sanno fare in modo affidabile è garantire che ciò che dicono sia vero. Per questo la verifica sul materiale del corso resta la regola numero uno.
+**Che cosa è vero:** dipende dal regolamento della tua scuola e da come la usi. Chiedere una spiegazione, domande di esercizio o un piano di ripasso è spesso consentito. Consegnare come tuo un testo scritto dall'IA di solito non lo è, a meno che il corso lo permetta in modo esplicito e tu lo dichiari.
 
-## Strumenti gratuiti: cosa cercare
+**Prove:** la guida dell'UNESCO (qui sopra) imposta l'uso su autonomia della persona, riservatezza e adeguatezza all'età, senza un sì o un no generale. Il documento che decide è il programma del tuo corso, non un articolo di blog.
 
-Le offerte gratuite cambiano spesso: limiti, funzioni e disponibilità variano da un periodo all'altro e da un paese all'altro, quindi controlla sempre le pagine ufficiali prima di organizzare il tuo studio su un solo strumento. Più che un elenco, ti serve capire che tipo di aiuto ti dà ciascuna categoria.
+### Mito 2: un riassunto chiaro dell'IA significa che hai imparato
 
-| Tipo di strumento | In cosa è utile | Attenzione a |
-|---|---|---|
-| Assistenti generalisti (ChatGPT, Claude, Gemini) | Spiegazioni, esempi, domande di ripasso, correzioni di chiarezza | Possono sbagliare con tono sicuro |
-| Strumenti basati sui tuoi documenti (NotebookLM) | Fare domande ai tuoi appunti e vedere da dove viene la risposta | Dipendono dalla qualità delle fonti caricate |
-| Correttori e strumenti per scrivere | Ortografia, punteggiatura, stile | Non decidono al posto tuo cosa dire |
-| App di flashcard e pianificazione | Ripasso a intervalli, calendario | Funzionano solo se le usi con costanza |
+**Che cosa è vero:** leggere un riassunto scorrevole dà la sensazione di imparare, ma è un'attività passiva. Chiudilo e scrivi ciò che ricordi, poi chiedi cinque domande e rispondi a memoria prima di guardare il riscontro. L'apprendimento sta nel richiamare.
 
-Per esempio, secondo il centro assistenza di Google (controllato il 2026-12-02), [NotebookLM](https://support.google.com/notebooklm/answer/16179559) risponde sulla base delle fonti che carichi e mostra citazioni collegate ai passaggi originali, il che ti permette di controllare da dove arriva ogni affermazione. La pagina usa ora anche il nome "Gemini Notebook": i nomi cambiano, quindi cerca la funzione per quello che fa. Resta comunque uno strumento che può commettere errori: la pagina stessa lo avverte.
+**Prove:** è un nostro consiglio di studio, non un risultato che abbiamo misurato né uno studio che citiamo. Consideralo un'abitudine da mettere alla prova su di te, per esempio confrontando il punteggio su una prova degli anni passati dopo un esercizio di richiamo e dopo una semplice rilettura.
 
-## Il piano per la settimana d'esame
+### Mito 3: risposte, formule e riferimenti dell'IA si possono prendere così come sono
 
-Ecco un metodo concreto che puoi adattare a qualsiasi materia.
+**Che cosa è vero:** i modelli possono affermare con sicurezza fatti sbagliati, formule sbagliate e riferimenti falsi. Il tuo manuale, gli appunti e il docente restano il riferimento. In matematica e nelle scienze rifai tu i passaggi. Non copiare mai una citazione senza aprire la fonte e verificare che dica ciò che sostiene l'IA.
 
-1. **Lunedì: mappa.** Carica o incolla l'indice del corso e chiedi di trasformarlo in una lista di argomenti. Segna quelli che conosci poco.
-2. **Martedì: comprensione.** Per ogni argomento difficile, chiedi una spiegazione semplice, poi riscrivila con parole tue.
-3. **Mercoledì: domande.** Fatti generare domande dal tuo materiale e rispondi senza guardare gli appunti. Poi confronta.
-4. **Giovedì: errori.** Chiedi all'IA di indicare le lacune nelle tue risposte, ma verifica sul manuale.
-5. **Venerdì: simulazione.** Esercitati a esporre a voce, magari registrandoti, e usa l'IA solo per chiedere feedback.
-6. **Sabato: riposo e ripasso leggero.** Una passata finale sui punti deboli.
+**Prove:** il tipo di errore è descritto nella guida alle [allucinazioni dell'IA](@guide:hallucination). Uno strumento legato alle fonti riduce il problema: la [pagina di aiuto di NotebookLM](https://support.google.com/notebooklm/answer/16164461) descrive risposte ancorate alle fonti che carichi, con citazioni nel testo, oltre a guide di studio, quiz e flashcard. È lo stesso principio della [generazione aumentata dal recupero](@guide:rag). Ancorare alle fonti aiuta a controllare più in fretta, ma non rende giusta una risposta per definizione.
 
-### Un prompt utile per mettersi alla prova
+### Mito 4: un rilevatore di testo da IA può provare se l'hai usata
 
-```
-Sono uno studente universitario. Ecco i miei appunti sul tema [tema].
-Fammi una domanda alla volta, dalla più semplice alla più difficile.
-Aspetta la mia risposta prima di continuare.
-Dopo ogni risposta, dimmi cosa era corretto, cosa mancava
-e a quale parte degli appunti devo tornare.
-Se non sei sicuro di qualcosa, dillo.
-```
+**Che cosa è vero:** non dare per scontato che il punteggio di un rilevatore ti assolva o ti condanni, e non costruire le tue abitudini di studio per aggirarne uno. Conserva bozze, appunti e fonti, così puoi mostrare il tuo percorso.
 
-Per scrivere richieste più precise, torna alle basi dei [prompt efficaci](@guide:prompts): obiettivo, contesto e formato valgono anche per lo studio, come spiega anche la [guida di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering). Se vuoi capire perché conviene non incollare capitoli interi, leggi cos'è la [finestra di contesto](@guide:context).
+**Prove:** qui non citiamo uno studio sull'accuratezza dei rilevatori e non dichiariamo un tasso d'errore. La nostra posizione è un ragionamento, non un dato: le prove del processo le controlli tu, un punteggio no. L'impostazione centrata sulla persona dell'UNESCO va nella stessa direzione.
 
-## Dove l'IA non deve pensare al posto tuo
+### Mito 5: i piani gratuiti sono illimitati, quindi mi basta uno strumento
 
-Alcune attività sembrano comode da delegare, ma ti tolgono proprio l'allenamento che l'esame misura.
+**Che cosa è vero:** i piani gratuiti hanno limiti su messaggi, caricamenti e funzioni avanzate, e i limiti cambiano. Distribuisci le sessioni e tieni uno strumento di riserva.
 
-- **Tesine, temi e relazioni.** Consegnare un testo scritto dall'IA come tuo può violare il regolamento della scuola o dell'università. Leggi sempre le regole del tuo istituto: cambiano da un posto all'altro.
-- **Ragionamento e sintesi finale.** La sintesi che fai tu è già ripasso. Quella fatta dall'IA è lettura passiva.
-- **Calcoli e dimostrazioni.** Un passaggio sbagliato spiegato con sicurezza può insegnarti il metodo sbagliato.
-- **Ricerche senza fonti.** Se non puoi controllare una citazione, non usarla.
+**Prove:** la [pagina dei prezzi di Anthropic](https://claude.com/pricing) dice che l'uso gratuito è limitato e dipende dal modello, dalla lunghezza delle chat e dalle dimensioni dei file. Per scegliere e affiancare più strumenti gratuiti vedi il [flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
 
-L'UNESCO, nei suoi materiali sull'[intelligenza artificiale nell'istruzione](https://www.unesco.org/en/digital-education/artificial-intelligence), sottolinea un approccio centrato sulla persona: la tecnologia deve sostenere l'apprendimento, non sostituirlo. È una buona bussola anche per le decisioni di ogni giorno.
+### Mito 6: gli strumenti gratuiti sono riservati per impostazione predefinita
 
-## Approfondimento: uso attivo o passivo, come distinguerli
+**Che cosa è vero:** gli strumenti gratuiti possono usare ciò che scrivi nei modi descritti nelle loro politiche, quindi leggile. Non incollare password, codici identificativi, messaggi privati o dati di altre persone. Se sei sotto il limite d'età di un servizio, chiedi prima alla scuola o a chi esercita la responsabilità genitoriale.
 
-Una regola pratica nostra: se dopo la sessione con l'IA non hai prodotto nulla con la tua testa (una risposta, uno schema, una spiegazione a voce), hai solo letto. Leggere sembra studio ma si ricorda poco.
+**Prove:** la guida dell'UNESCO invita espressamente a curare la riservatezza dei dati e l'adeguatezza all'età. La guida a [usare l'IA in sicurezza](@guide:safety) copre le basi.
 
-| Uso | Attivo o passivo | Come renderlo attivo |
-|---|---|---|
-| "Riassumimi il capitolo" | Passivo | Scrivi prima tu il riassunto e fallo criticare |
-| "Spiegami questo passaggio" | Passivo, ma utile per sbloccarti | Poi riscrivilo senza guardare |
-| "Fammi domande sugli appunti" | Attivo | Rispondi per iscritto prima di vedere la correzione |
-| "Trova i buchi nella mia risposta" | Attivo | Verifica ogni buco sul manuale |
+## Portare i fatti in una sessione di studio
 
-Un secondo prompt, per quando non capisci un passaggio senza farti dare la soluzione:
+Buoni prompt ti tengono al volante. La formulazione qui sotto segue le basi della [guida al prompt engineering di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering): istruzioni chiare e un formato indicato. Il ragionamento è spiegato nella guida ai [prompt efficaci](@guide:prompts).
 
-```
-Sto studiando [materia]. Non darmi la soluzione.
-Il problema è: [testo del problema].
-Fammi 2-3 domande guida, una alla volta, per capire dove mi blocco.
-Dopo la mia risposta dimmi solo se sono sulla strada giusta.
+```text
+Interrogami su <argomento>, una domanda alla volta. Aspetta la mia risposta prima di darmi un riscontro.
+
+Ecco la mia risposta. Non riscriverla. Elenca che cosa non è chiaro, che cosa manca
+e una domanda su cui dovrei riflettere.
+
+Spiega <concetto> su tre livelli: una frase, un paragrafo, un esempio.
+
+Crea un piano di ripasso a partire da queste date e da questi vincoli.
+Prima fammi le domande di chiarimento.
 ```
 
-**Errori frequenti nella settimana d'esame:**
+| Compito | Tipo di strumento adatto | Cosa fai tu |
+| --- | --- | --- |
+| Spiegare e interrogare | Assistente di chat generale | Rispondi prima a memoria |
+| Studiare dai tuoi file | Quaderno legato alle fonti | Apri il passaggio citato |
+| Organizzare le scadenze | Calendario o app di attività, l'assistente abbozza il piano | Adatta il piano alle tue ore migliori |
+| Esercitarti a scrivere | Assistente come revisore, non come autore ombra | Scrivi tu ogni frase |
 
-- Caricare tutto il manuale: le risposte diventano vaghe. Meglio un capitolo alla volta.
-- Studiare solo dal riassunto dell'IA e scoprire all'esame che mancava un punto richiesto dal docente. Confronta con il programma del corso.
-- Fidarsi di un esercizio risolto senza rifare i calcoli.
-- Usare lo strumento fino a notte fonda: il sonno pesa più di un'ora di quiz in più.
+## Approfondimento: un sistema di studio compatibile con le regole
 
-**Quando questi consigli non si applicano.** Le regole sull'IA cambiano da corso a corso: alcuni docenti la vietano in certe prove, altri la richiedono. Vale sempre il regolamento del tuo istituto. E se hai difficoltà di apprendimento, strumenti e adattamenti specifici (anche non basati sull'IA) possono servire di più: parlane con il servizio di supporto del tuo ateneo o della tua scuola.
+I guai nascono quasi sempre nella zona grigia tra "aiutami" e "fallo al posto mio". Usa un test ripetibile invece di una sensazione.
 
-## Controlla sempre: allucinazioni e fonti
+### Verde, giallo, rosso
 
-Un assistente può inventare una data, attribuire una frase all'autore sbagliato o citare un libro che non esiste. Succede perché genera testo plausibile, non perché "mente". Il fenomeno si chiama [allucinazione](@guide:hallucination) ed è la ragione per cui ogni dato importante va confrontato con manuale, dispense o fonti ufficiali.
+| Uso | Stato tipico | Regola pratica |
+| --- | --- | --- |
+| Spiegare un concetto, interrogarti, fare un calendario | Di solito verde | Il richiamo lo fai tu |
+| Commenti su una tua bozza | Giallo | Solo se il corso lo prevede; conserva le bozze |
+| Trovare idee su temi o scalette | Giallo | Dichiaralo se il corso lo chiede |
+| Generare testo da consegnare come tuo | Rosso, salvo permesso esplicito | Il test della spiegazione ad alta voce fallisce |
+| Citazioni inventate o non verificate | Rosso | Apri sempre tu la fonte |
 
-Una regola pratica: se una risposta ti serve per un esame, deve avere una pagina del tuo materiale che la conferma. Se non la trovi, trattala come ipotesi.
+"Di solito" ha un peso reale: il programma del tuo corso prevale su questa tabella.
 
-## Privacy e sicurezza per chi studia
+### Registro d'uso dell'IA e frase di dichiarazione
 
-Prima di caricare materiale, pensa a cosa stai condividendo:
+Tieni un breve registro per ogni elaborato. Ti tutela se un giorno sorgono domande.
 
-- non inserire dati personali tuoi o di compagni, né documenti riservati;
-- controlla le impostazioni sulla privacy e sull'uso dei dati nello strumento che usi;
-- se il materiale è del docente, verifica che l'uso sia consentito.
+```text
+Corso/elaborato: <nome>
+Strumento e data: <strumento>, <data>
+Che cosa ho chiesto: <una riga>
+Che cosa ho usato: <idea / spiegazione / niente>
+Che cosa ho verificato e dove: <pagina del manuale, lezione, fonte>
+Frase di dichiarazione (se richiesta): "Ho usato <strumento> per <scopo>; la scrittura e le risposte finali sono mie."
+```
 
-Per approfondire, leggi la guida su come [usare l'IA in sicurezza](@guide:safety).
+### Come falliscono le abitudini di studio
 
-Un'ultima idea: crea un file con le regole del tuo metodo, cioè cosa chiedi all'IA e cosa non le chiedi mai. Se vuoi partire da una base già pronta, scarica la [checklist gratuita sull'uso sicuro dell'IA](@res:safety) e adattala al tuo corso di studi.
+Le domande di esercizio inventate da un modello possono non somigliare al tuo esame: preferisci le prove degli anni passati e i materiali del docente. Una regola pratica settimanale diffusa è dedicare la maggior parte del tempo a richiamare e a esercitarti, e una parte minore a leggere l'output dell'IA; quel rapporto è un nostro suggerimento, non un risultato di ricerca. Se incolli molti appunti in una sola chat, tieni presente anche i limiti della [finestra di contesto](@guide:context).
 
-Se ti interessa mettere insieme più strumenti in un'unica routine, trovi un percorso nel [flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
+**Quando questo NON vale.** Se il tuo corso vieta del tutto l'IA, nessuna delle righe gialle ti riguarda. Se sei sotto il limite d'età di un servizio, chiedi prima alla scuola o a chi ti rappresenta, e non caricare mai dati di altre persone.
+
+Vuoi usare l'IA senza oltrepassare il limite? Leggi la [checklist per usare l'IA in sicurezza](@res:safety) prima della prossima sessione di studio e tienila accanto al calendario degli esami.
 
 ## Punti chiave
 
-- Usa l'IA per capire, esercitarti e organizzarti, non per sostituire il tuo ragionamento.
-- Gli strumenti gratuiti cambiano spesso: controlla le pagine ufficiali per limiti e funzioni.
-- Conferma ogni dato importante sul materiale del corso o su fonti ufficiali.
-- Leggi il regolamento del tuo istituto sull'uso dell'IA nei compiti e negli esami.
-- Proteggi la privacy: niente dati personali o documenti riservati nei prompt.
+- Controlla il regolamento della tua scuola sull'IA prima di usare qualsiasi strumento per i compiti.
+- Usa l'IA per spiegare, interrogare, organizzare e rivedere; il richiamo e la scrittura li fai tu.
+- Verifica fatti e citazioni su manuali e docenti: i modelli possono inventarli.
+- Gli strumenti legati alle fonti aiutano con i tuoi appunti, ma vanno comunque controllati.
+- Proteggi i dati personali e conserva le bozze per mostrare il tuo percorso.
 
 ## FAQ
 
-### Gli studenti possono usare l'IA per studiare?
+### Quali sono i migliori strumenti di IA per studenti?
 
-Sì, in molti usi come spiegazioni, quiz di ripasso e organizzazione del tempo. Il limite lo stabilisce il regolamento del tuo istituto e il buon senso: l'IA deve aiutarti a imparare, non fare il compito al posto tuo.
+Dipende dal compito. Un assistente di chat generale è adatto a spiegazioni e interrogazioni, un quaderno legato alle fonti ai tuoi file, un'app di calendario alla pianificazione. Funzioni e limiti gratuiti cambiano: prova alcuni strumenti su un compito di studio reale.
 
-### Qual è il miglior strumento di IA gratuito per studiare?
+### Usare l'IA per i compiti è copiare?
 
-Dipende da cosa ti serve. Gli assistenti generalisti sono comodi per spiegazioni e domande, mentre strumenti basati sui tuoi documenti aiutano a lavorare sul materiale del corso. Le offerte gratuite cambiano, quindi consulta le pagine ufficiali.
+Dipende dalle regole della tua scuola e da come la usi. Chiedere spiegazioni o domande di esercizio è spesso consentito, mentre consegnare come tuo un lavoro scritto dall'IA di solito no. Nel dubbio chiedi al docente e dichiara ogni uso permesso.
 
-### Posso usare l'IA per scrivere la tesina?
+### Gli strumenti di IA possono aiutarmi a preparare gli esami?
 
-È rischioso. Molti istituti vietano o limitano consegnare testi generati dall'IA come propri. Puoi usarla per organizzare idee o ricevere feedback, ma solo se il regolamento lo permette e il lavoro resta tuo.
+Sì, come compagni di studio: possono spiegare argomenti, costruire calendari e interrogarti. Funzionano meglio se rispondi prima a memoria e controlli sul materiale affidabile del corso. Non sostituiscono l'esercizio sulle prove degli anni passati.
 
-### Come evito che l'IA mi dia informazioni sbagliate?
+### Bastano gli strumenti gratuiti a uno studente?
 
-Confronta sempre le risposte con manuali, dispense o fonti ufficiali, e chiedi di segnalare le incertezze. Se non trovi una conferma, considera l'informazione non verificata.
+Per la maggior parte dei compiti di studio i piani gratuiti possono bastare, con limiti su messaggi, file o funzioni avanzate. Se li raggiungi, distribuisci le sessioni o tieni uno strumento di riserva. Controlla la pagina dei prezzi di ogni fornitore per i limiti attuali.
 
-### L'IA mi aiuta davvero a ricordare di più?
+### Posso fidarmi delle risposte dell'IA?
 
-Aiuta se la usi per mettersi alla prova, per esempio con domande a cui rispondi senza guardare gli appunti. Se la usi solo per leggere riassunti già pronti, il beneficio è molto minore.
+Non alla cieca. L'IA può affermare con sicurezza fatti sbagliati, formule sbagliate e riferimenti falsi. Controlla ciò che conta sul manuale, sugli appunti o con il docente.

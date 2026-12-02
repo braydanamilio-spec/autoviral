@@ -2,176 +2,146 @@
 
 > Comment choisir un générateur d'images IA gratuit, écrire de bonnes consignes et se poser les bonnes questions de licence avant de publier vos visuels.
 
-Nadia prépare l'affiche de la fête de son association. Elle n'a ni graphiste ni budget, seulement une idée : une table de village sous des guirlandes, à la tombée du jour. Elle essaie un générateur d'images gratuit, tape une phrase, obtient quatre propositions dont une jolie, mais avec des mains étranges et un texte illisible sur une banderole. Après trois essais plus précis et une retouche, l'affiche est prête. Puis une question surgit : « Au fait, ai-je le droit de l'imprimer ? »
+Dans ses pages consacrées au droit d'auteur et à l'intelligence artificielle, l'Office américain du droit d'auteur indique que la protection suppose une création humaine, et qu'un simple prompt ne fait en général pas de vous l'auteur de ce que renvoie le modèle (paraphrase ; pour la formulation exacte, lisez les [pages IA du Copyright Office](https://www.copyright.gov/ai/)). Cette seule phrase corrige une croyance très répandue chez ceux qui essaient un **générateur d'images IA gratuit**, et ce n'est pas la seule.
 
-Cette double expérience, le plaisir de créer vite et le doute sur les droits, résume bien ce qu'il faut savoir sur un **générateur d'images IA gratuit**. Cet article vous aide à choisir un outil sans vous fier à un classement qui vieillirait mal, à obtenir des résultats exploitables et à vous poser les bonnes questions avant de publier.
+Voici six idées reçues, chacune avec ce qui est vrai et la preuve que vous pouvez vérifier vous-même. Ce guide ne désigne pas d'outil gagnant : les fonctions, les quotas et les conditions changent trop souvent. Quand la preuve consiste à « lire les conditions », c'est la réponse honnête : les conditions de votre formule font foi.
 
-## Comment fonctionne un générateur d'images IA ?
+## Six idées reçues sur les générateurs d'images IA gratuits
 
-Un générateur d'images est un modèle entraîné sur un très grand nombre d'images associées à des textes. Vous décrivez ce que vous voulez en langage courant (on parle de prompt, comme pour un assistant de texte), et le modèle produit une image correspondant à la description. Il ne « retrouve » pas une photo existante : il en fabrique une nouvelle, d'où des défauts typiques.
+### Idée reçue 1 : « Gratuit, donc sans contrepartie »
 
-Ces défauts reviennent souvent :
+**Ce qui est vrai :** une formule gratuite échange du confort contre des restrictions. Les chiffres exacts varient selon les produits et évoluent ; consultez la page tarifaire actuelle de chaque outil.
 
-- des **mains et des doigts** mal formés ;
-- du **texte** déformé ou inventé dans l'image ;
-- des **détails incohérents** (ombres, reflets, objets qui fusionnent) ;
-- des visages parfois trop lisses ou qui se ressemblent.
-
-Les modèles progressent vite, donc ces limites évoluent, mais il reste prudent de zoomer sur chaque image avant de l'utiliser. Pour comprendre pourquoi une IA peut produire du faux crédible, notre guide sur les [hallucinations](https://aistepguide.com/fr/guides/hallucinations-ia-explications/) s'applique aussi aux images.
-
-## Que signifie « gratuit » dans la pratique ?
-
-Presque tous les outils d'image proposent une formule gratuite. Elle ressemble rarement à un accès illimité. Les points à regarder :
-
-| Point à vérifier | Pourquoi c'est important |
+| Limite fréquente en gratuit | Que faire |
 | --- | --- |
-| **Quota** (crédits, nombre d'images par jour ou par mois) | Détermine ce que vous pouvez réellement produire |
-| **Résolution et qualité** | La version gratuite peut être limitée en taille ou en vitesse |
-| **Filigrane** | Certains outils ajoutent une marque visible ou invisible |
-| **Visibilité des créations** | Sur certains services, les images gratuites sont publiques par défaut |
-| **Usage commercial** | Parfois réservé aux offres payantes, parfois autorisé sous conditions |
-| **Données et confidentialité** | Que devient ce que vous téléversez ? |
+| Crédits limités par jour ou par mois | Préparez vos prompts, ne gaspillez pas de crédits en essais vagues |
+| Filigrane sur les exports | Vérifiez si vous avez le droit de le retirer, ou l'obligation de le garder |
+| Résolution réduite | Suffisant pour le web, risqué pour l'impression |
+| Usage commercial restreint | Lisez la licence avant d'illustrer une activité professionnelle |
+| Galeries publiques | Certains services affichent les créations du palier gratuit ; vérifiez avant d'envoyer du matériel privé |
 
-Ces conditions changent régulièrement : consultez la page officielle de chaque outil au moment où vous l'utilisez. Une information lue dans un article, y compris celui-ci, peut avoir changé depuis.
+**Preuve :** les pages de formule et de conditions de l'outil utilisé, à la date de génération. Faites-en une copie. Pour une vue plus large des solutions gratuites en écriture, image et automatisation, consultez notre [méthode de travail 100 % gratuite](https://aistepguide.com/fr/guides/outils-ia-gratuits-workflow/) et le [comparatif des assistants](https://aistepguide.com/fr/guides/chatgpt-claude-gemini-lequel-choisir/).
 
-## Quel type d'outil choisir ?
+### Idée reçue 2 : « J'ai écrit le prompt, donc j'ai le droit d'auteur »
 
-Plutôt que de nommer un gagnant, voici les grandes familles et ce pour quoi elles sont en général bonnes :
+**Ce qui est vrai :** les conditions de l'outil peuvent vous accorder certains droits, mais ce sont des clauses contractuelles, pas du droit d'auteur. L'Office américain a indiqué que la protection exige une contribution humaine suffisante, que le prompt seul ne suffit généralement pas, et que les modifications ou arrangements faits par un humain peuvent être protégés. Les règles diffèrent selon les pays : en France comme ailleurs en Europe, l'originalité d'une création humaine est une notion centrale, mais son application aux images générées reste à confirmer auprès d'un juriste.
 
-- **Les assistants conversationnels qui génèrent des images** (certaines offres de ChatGPT, Gemini ou d'autres) : pratiques pour affiner en discutant, avec des quotas qui varient selon l'offre.
-- **Les services dédiés à l'image**, souvent avec une communauté, des styles prédéfinis et un système de crédits : riches en réglages, mais plus de choix à comprendre.
-- **Les outils de design grand public** qui intègrent la génération d'images dans un éditeur : bien adaptés pour finir une affiche ou une publication.
-- **Les modèles ouverts installés en local** : plus de contrôle et de confidentialité, mais il faut un ordinateur adapté et un peu de technique.
+**Preuve :** les [pages IA du Copyright Office](https://www.copyright.gov/ai/). Concrètement, vos retouches, votre montage et votre sélection comptent ; une image purement générée peut bénéficier d'une protection limitée.
 
-Pour une première prise en main, un outil qui ne demande aucune installation suffit. Notre [workflow gratuit](https://aistepguide.com/fr/guides/outils-ia-gratuits-workflow/) explique comment combiner plusieurs outils sans dépenser au départ.
+### Idée reçue 3 : « Un bon prompt corrige les mains, les visages et le texte »
 
-## Écrire une consigne qui donne de bons résultats
+**Ce qui est vrai :** un meilleur prompt améliore la composition, le style et l'ambiance, mais un modèle d'image apprend des motifs visuels, pas les règles de l'orthographe ou de l'anatomie. Il peine souvent sur le texte dans l'image, les mains et les visages, les vrais logos et marques, les personnages identiques d'une image à l'autre, les schémas précis. Il s'en sort correctement pour les illustrations, les fonds abstraits, les ambiances et les esquisses rapides.
 
-La qualité de l'image dépend beaucoup de votre description. Une structure simple fonctionne bien :
+**Preuve :** zoomez à taille réelle sur n'importe quel résultat et regardez les mains, les yeux, les bords et les lettres. Un prompt structuré aide tout de même pour le reste :
 
-1. **Le sujet** : qui ou quoi (une table dressée dans une rue de village).
-2. **Le décor et le moment** : où et quand (au crépuscule, guirlandes allumées).
-3. **Le style** : photographie, illustration à l'aquarelle, dessin vectoriel plat.
-4. **La composition** : plan large, vue de dessus, gros plan, espace libre en haut pour du texte.
-5. **L'ambiance et les couleurs** : chaleureux, tons pastel, contraste fort.
-6. **Ce qu'il faut éviter** : pas de texte dans l'image, pas de logo.
+```
+Sujet : [ce qui figure dans l'image]
+Décor : [où, à quel moment de la journée]
+Style : [illustration à plat / aquarelle / quasi-photo / isométrique]
+Composition : [plan large, sujet à gauche, espace vide à droite]
+Ambiance et couleurs : [calme, verts chauds]
+À éviter : [texte, logos, visages]
+```
 
-Quelques réflexes :
+Demander « de l'espace vide pour un titre » permet d'ajouter le vrai texte dans un éditeur, ce qui vaut mieux que de demander au modèle de dessiner des lettres. Générez plusieurs variantes, ne changez qu'un paramètre à la fois, recadrez les défauts ou utilisez une fonction de retouche pour redessiner une petite zone. Notre [guide du prompting](https://aistepguide.com/fr/guides/mieux-ecrire-ses-prompts/) détaille la logique d'itération.
 
-- **Itérez** : changez un seul élément à la fois pour comprendre l'effet de chaque mot.
-- **Demandez plusieurs variantes** et gardez la meilleure plutôt que de corriger à l'infini.
-- **Ajoutez le texte à la main** dans un éditeur : les générateurs ratent souvent les lettres.
-- **Gardez un journal** de vos consignes réussies, comme un petit carnet de modèles. Les principes ressemblent à ceux de notre guide sur [l'écriture de bons prompts](https://aistepguide.com/fr/guides/mieux-ecrire-ses-prompts/).
+### Idée reçue 4 : « Si la formule autorise l'usage commercial, je suis couvert »
 
-## Les questions de licence à se poser
+**Ce qui est vrai :** une clause d'usage commercial répond à une seule question. Elle ne dit rien sur la ressemblance de l'image avec un artiste vivant, une marque ou une personne réelle. Des prompts qui imitent le style d'un artiste nommé, incluent des marques déposées ou représentent des personnes réelles sans leur accord peuvent causer des ennuis de réputation ou des litiges, même si le droit reste incertain. Envoyer des photos de tiers, d'enfants ou de documents confidentiels pose aussi une question de données : vérifiez si le service utilise vos prompts ou vos envois pour améliorer ses modèles.
 
-C'est le point que l'on néglige le plus. Une image « gratuite à produire » n'est pas forcément « libre de tout usage ». Quatre questions distinctes se mélangent souvent.
+**Preuve :** les conditions de la formule utilisée, plus votre propre relecture de l'image finale. Pour les bases de confidentialité, voyez notre [guide d'utilisation sûre de l'IA](https://aistepguide.com/fr/guides/utiliser-lia-en-securite/). Si l'image est centrale dans un produit, une publicité ou un contrat, consultez un professionnel qualifié. Rien de tout cela ne constitue un conseil juridique.
 
-### 1. Les conditions de l'outil
+### Idée reçue 5 : « Inutile de dire que c'est généré par IA »
 
-Chaque service définit ce que vous avez le droit de faire des images générées : usage personnel, usage commercial, mention de l'outil, restrictions selon l'offre gratuite ou payante. Ces conditions se trouvent dans les conditions d'utilisation et dans la page d'aide du service. Notez la date de lecture, car elles évoluent.
+**Ce qui est vrai :** certaines plateformes demandent une mention, et une image IA d'un événement, d'un résultat produit ou d'une personne « réels » peut induire en erreur. YouTube, par exemple, a des règles sur les contenus réalistes modifiés ou synthétiques. Par ailleurs, les consignes de Google précisent que le contenu généré par IA est jugé sur son utilité et que la production en masse de contenus sans valeur peut enfreindre les règles anti-spam : une image doit servir la page, pas seulement la remplir.
 
-### 2. La propriété et le droit d'auteur
+**Preuve :** la [page d'aide de YouTube sur la divulgation](https://support.google.com/youtube/answer/14328491) et les [consignes de Google sur le contenu généré par IA](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content). Signalez toute image qui pourrait passer pour une photographie.
 
-Avoir l'autorisation de l'outil n'est pas la même chose que détenir un droit d'auteur sur l'image. Selon les pays, la protection d'une œuvre dépend de la contribution créative d'une personne, et la situation des images produites par IA fait l'objet de débats et de décisions en cours. Le [Copyright Office américain](https://www.copyright.gov/ai/) consacre une section de son travail à la protection des contenus créés avec l'IA générative : c'est une lecture utile, même si le droit français ou européen répond à ses propres règles. Si l'enjeu est important (marque, logo, produit vendu), demandez conseil à un juriste.
+### Idée reçue 6 : « Les identifiants de contenu prouveront toujours l'origine d'une image »
 
-### 3. Les droits de tiers
+**Ce qui est vrai :** certains outils ajoutent des données de provenance au format décrit par le [standard C2PA](https://c2pa.org/). La prise en charge varie, et ces métadonnées peuvent disparaître lorsque l'image est réenregistrée, retouchée ou envoyée sur certaines plateformes. C'est un plus utile, pas votre unique trace.
 
-Un modèle peut produire une image qui ressemble à une œuvre protégée, à un personnage connu ou à une personne réelle. Évitez de demander « dans le style de » un artiste vivant pour un usage commercial, de reproduire des personnages ou des marques, et de représenter une personne identifiable sans son accord. Le droit à l'image et la protection des données personnelles s'appliquent aussi, comme le rappellent les recommandations de la CNIL sur l'[IA générative](https://cnil.fr/fr/comment-deployer-une-ia-generative-la-cnil-apporte-de-premieres-precisions).
+**Preuve :** ouvrez le fichier exporté dans un lecteur de métadonnées, réenregistrez-le, puis vérifiez à nouveau. Si les données ont disparu, c'est votre propre journal qui devra faire foi (modèle plus bas).
 
-### 4. La transparence
+Si vos images servent à une vidéo ou à une série de contenus, la [méthode gratuite de bout en bout](https://aistepguide.com/fr/guides/outils-ia-gratuits-workflow/) montre comment relier les étapes.
 
-Selon le contexte, il est honnête, et parfois obligatoire, de signaler qu'une image est générée par IA. Des initiatives comme [C2PA](https://c2pa.org/) travaillent sur des standards permettant d'attacher à un contenu des informations sur son origine. Pour une communication publique ou commerciale, mentionner l'usage de l'IA protège votre crédibilité.
+## Aller plus loin : quand générer, et comment garder une preuve
 
-## Vos images, vos données
+### Faut-il vraiment générer cette image ?
 
-Si vous téléversez une photo (la vôtre, celle d'un enfant, d'un client), vous la confiez à un service externe. Lisez la politique de confidentialité, évitez d'envoyer des images de personnes qui n'ont pas donné leur accord et gardez les documents d'identité hors de ces outils. Notre guide pour [utiliser l'IA en sécurité](https://aistepguide.com/fr/guides/utiliser-lia-en-securite/) détaille ces réflexes.
-
-## Aller plus loin : un dossier de preuves et un tableau de risque
-
-### Quel risque selon l'usage ?
-
-| Usage | Point de vigilance principal | Réflexe |
+| Besoin | Meilleur choix | Raison |
 | --- | --- | --- |
-| Illustration personnelle, affiche de fête | Conditions de l'outil (offre gratuite) | Lire la page d'usage, garder une capture |
-| Publication d'un blog ou d'un réseau social | Transparence et droits de tiers | Pas de personne identifiable, pas de style d'artiste vivant |
-| Visuel de produit, emballage, publicité | Conditions commerciales de l'offre, protection juridique incertaine | Vérifier l'offre payante, avis d'un juriste |
-| Logo ou identité de marque | Protection juridique incertaine, risque de similarité avec des marques existantes | Faire créer ou retravailler par un humain, ne pas déposer tel quel |
+| En-tête abstrait, ambiance, texture | Générer | Les petits défauts n'ont pas d'importance |
+| Graphique, schéma, capture d'écran | Un outil de graphisme ou de design | La précision compte, les générateurs brouillent les détails |
+| Photo d'un produit, d'un lieu ou d'une personne réels | Une vraie photographie | Une image inventée peut tromper les lecteurs |
+| Logo ou marque | Le concevoir délibérément | Un logo généré est difficile à protéger ou à réutiliser |
+| Image centrale d'un produit payant ou d'une publicité | Commander ou acheter une licence d'un visuel identifié | Chaîne de droits claire |
+
+Décidez de l'usage, de la taille et de l'ambiance avant d'ouvrir un générateur : un en-tête de lettre d'information demande un format large avec de la place pour un titre, une publication carrée peut demander un sujet centré.
 
 ### Un journal de provenance à copier
 
-Un simple tableur suffit. Une ligne par image finale :
+Gardez un petit fichier par image, ou un tableau pour tout le projet :
 
-```
-date,outil,offre,consigne,fichier,usage_prevu,conditions_lues_le,lien_conditions
-2026-12-23,[nom de l'outil],[gratuite/payante],"[consigne exacte]",affiche-v3.png,[associatif/commercial],2026-12-23,[URL des conditions]
-```
-
-Ajoutez une capture d'écran de la page des conditions dans le même dossier. Si l'outil change ses règles plus tard, vous prouvez celles qui s'appliquaient le jour de la création.
-
-### Une consigne structurée avec exclusions
-
-```
-Sujet : [une table dressée dans une rue de village]
-Moment et décor : [crépuscule, guirlandes allumées]
-Style : [illustration à l'aquarelle]
-Composition : [plan large, espace libre en haut pour le titre]
-Ambiance : [chaleureuse, tons pastel]
-À exclure : texte, logo, visage reconnaissable, marque
+```yaml
+fichier: entete-jardin-v3.png
+outil: [NOM DE L'OUTIL ET MODÈLE/VERSION SI AFFICHÉS]
+formule: [gratuite / payante]        # la licence dépend de la formule
+date: [AAAA-MM-JJ]
+prompt: "[PROMPT EXACT]"
+url_conditions: [URL DES CONDITIONS LUES]
+conditions_sauvegardees: [FICHIER OU CAPTURE DES CONDITIONS À CETTE DATE]
+retouches_humaines: [recadrage, texte ajouté dans un éditeur, fond redessiné]
+mention_ia: [oui/non, où]
 ```
 
-### Pièges rencontrés en pratique
+Les conditions changent, et « elles disaient cela quand j'ai créé l'image » n'est démontrable que si vous les avez sauvegardées.
 
-- **Résolution insuffisante pour l'impression** : une image correcte à l'écran devient floue sur une affiche. Vérifiez la taille avant de valider.
-- **Métadonnées perdues** : un export ou une capture peut effacer les informations d'origine ; votre journal reste alors votre seule preuve.
-- **Ressemblance involontaire** avec un personnage ou une marque : comparez à une recherche d'images avant publication.
-- **Images publiques par défaut** sur certains services gratuits : ne générez pas de contenu confidentiel.
+### Pièges de terrain
 
-**Quand ces conseils ne s'appliquent pas.** Pour un usage strictement privé (fond d'écran, carte de vœux familiale), ce niveau de documentation est excessif. À l'inverse, pour un enjeu commercial important, aucun tableau générique ne remplace l'avis d'un juriste, et les règles (conditions des outils, droit applicable, obligations de transparence) évoluent : informations vérifiées le 2 décembre 2026.
+- **Mauvaise formule :** vous générez en gratuit, passez ensuite à un abonnement ou l'inverse, et oubliez quelles conditions s'appliquaient à quelle image.
+- **Retirer les filigranes** sans que les conditions l'autorisent.
+- **Accessibilité :** rédigez un texte alternatif qui décrit ce que l'image montre, pas le prompt.
+- **Surprises d'agrandissement :** un export basse résolution agrandi pour l'impression sera flou ; choisissez d'abord la taille de sortie.
+- **Faux détails :** comme pour le texte, une image peut montrer avec assurance des éléments inventés ; le même réflexe de contrôle que pour une [hallucination](https://aistepguide.com/fr/guides/hallucinations-ia-explications/) s'applique.
 
-## Une méthode simple pour obtenir une image utilisable
+### Quand ceci ne s'applique pas
 
-1. **Formulez le besoin** : à quoi servira l'image, quel format, quelle taille minimale pour l'impression ou le web.
-2. **Choisissez un outil** et lisez en deux minutes ses conditions d'usage et ses quotas.
-3. **Générez plusieurs variantes** avec une consigne structurée.
-4. **Inspectez l'image** à fort zoom : mains, yeux, texte, objets en arrière-plan.
-5. **Retouchez** : recadrage, texte ajouté à la main, correction des défauts.
-6. **Archivez** l'image avec sa consigne, l'outil, la date et une capture des conditions d'usage au moment de la création.
-7. **Décidez** si l'usage est personnel, associatif ou commercial, et vérifiez que la licence le permet.
+Les points sur le droit d'auteur décrivent la position publiée de l'Office américain et ne couvrent pas tous les pays. Si l'image est au cœur d'un produit, d'une publicité ou d'un contrat, demandez un avis juridique qualifié plutôt que de vous fier à un article de blog ou à la page marketing d'un outil.
 
-L'étape 6 paraît fastidieuse, mais elle vous sauve en cas de question ultérieure.
+## Passer à la pratique
 
-Pour appliquer cette méthode dans un cadre plus large, prenez la [fiche pratique sur le workflow gratuit](https://aistepguide.com/fr/resources/checklist-workflow-ia-gratuit/) : elle propose une liste de contrôle à adapter, avec une ligne dédiée aux licences. Une question, une correction à suggérer ? Écrivez-nous via la [page de contact](https://aistepguide.com/fr/contact/).
+Envie de bâtir toute une chaîne d'outils gratuits autour de vos images ? Ouvrez la [ressource sur la méthode gratuite](https://aistepguide.com/fr/resources/checklist-workflow-ia-gratuit/) et ajoutez une ligne « licence de l'image » à votre liste de contrôle.
 
 ## À retenir
 
-- Un générateur d'images gratuit sert très bien pour des visuels rapides, mais avec des quotas et des conditions qui changent.
-- Une consigne structurée (sujet, décor, style, composition, ambiance, exclusions) améliore nettement le résultat.
-- Inspectez toujours l'image : mains, texte et détails sont des points faibles courants.
-- Distinguez la licence de l'outil, le droit d'auteur, les droits de tiers et la transparence.
-- Gardez une trace de la consigne, de l'outil et des conditions d'usage à la date de création.
+- Les formules gratuites ont des quotas, des filigranes et des limites de licence : lisez les conditions de votre formule exacte et gardez-en une copie.
+- Un prompt ne fait pas de vous le titulaire des droits ; vos retouches et votre sélection comptent.
+- Les prompts structurés aident, mais recadrez, redessinez ou ajoutez vous-même le texte pour les mains et les lettres.
+- Mentions, droit à l'image et règles de marque varient : tenez un journal et demandez conseil quand l'enjeu est réel.
+- Ne comptez pas sur les seules métadonnées comme preuve d'origine.
 
 ## Questions fréquentes
 
-### Quel est le meilleur générateur d'images IA gratuit ?
+### Puis-je utiliser commercialement les images d'un générateur gratuit ?
 
-Il n'y en a pas un seul : cela dépend de ce que vous cherchez (réalisme, illustration, rapidité, confidentialité) et de l'évolution constante des offres. Testez deux ou trois outils avec la même consigne, comparez les résultats et lisez leurs quotas et conditions d'usage actuels.
+Parfois, mais cela dépend de l'outil et de la formule. Lisez les conditions de la formule utilisée et gardez-en une copie : les paliers gratuits ont souvent des autorisations différentes de celles des offres payantes.
 
-### Puis-je utiliser une image générée par IA à des fins commerciales ?
+### Qui possède une image générée par IA ?
 
-Cela dépend des conditions de l'outil, souvent différentes entre l'offre gratuite et les offres payantes, ainsi que des droits de tiers éventuels. Lisez la page officielle de l'outil au moment de la création et conservez une trace. Pour un enjeu important, demandez l'avis d'un juriste.
+Les conditions de l'outil peuvent vous accorder certains droits, mais le droit d'auteur est une question distincte qui varie selon les pays. L'Office américain exige une création humaine : une image purement générée peut donc être peu protégée.
 
-### Une image générée par IA est-elle protégée par le droit d'auteur ?
+### Pourquoi l'IA rate-t-elle le texte et les mains dans les images ?
 
-La réponse varie selon les pays et fait l'objet de débats. Elle dépend notamment de la part de création humaine dans le résultat. Ne présumez pas qu'une image produite avec une simple phrase soit protégée, et renseignez-vous sur les règles du pays où vous publiez.
+Les modèles d'image apprennent des motifs visuels, pas les règles de l'orthographe ou de l'anatomie, donc les détails fins sortent souvent faux. Recadrez, retouchez la zone ou ajoutez le texte vous-même dans un outil de design.
 
-### Pourquoi le texte dans mes images est-il illisible ?
+### Dois-je signaler les images générées par IA ?
 
-Les générateurs reproduisent l'aspect visuel des lettres plus que leur sens, ce qui produit souvent des mots déformés. Les modèles progressent, mais la méthode la plus fiable reste de générer l'image sans texte, puis d'ajouter les mots dans un éditeur.
+Pas partout, mais certaines plateformes exigent une mention pour les contenus synthétiques réalistes, et c'est une bonne pratique si le public risque d'être trompé. Vérifiez les règles de chaque plateforme où vous publiez.
 
-### Dois-je indiquer qu'une image a été créée par IA ?
+### Comment rendre mes images IA moins génériques ?
 
-Selon le contexte et les règles applicables, c'est parfois exigé, et c'est souvent une bonne pratique pour préserver la confiance. Vérifiez les conditions de l'outil, les règles de la plateforme où vous publiez et la réglementation de votre secteur.
+Précisez le sujet, le style, la composition et la lumière, ajoutez une ligne « à éviter », et itérez en ne changeant qu'un élément à la fois. Combiner une base générée avec vos propres retouches ou photos aide aussi.
 
 ---
 AI Step Guide · https://aistepguide.com/fr/guides/generateur-image-ia-gratuit/

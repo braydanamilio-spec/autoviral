@@ -2,167 +2,139 @@
 
 > Aprende a usar IA para hacer presentaciones PowerPoint: del esquema de tu charla a una diapositiva limpia, sin perder horas con las plantillas.
 
-Marta tiene que dar una charla de veinte minutos el jueves y lleva dos horas en el mismo punto: elegir una plantilla. Prueba una con fondo oscuro, la cambia por otra más clara, mueve un logo y, cuando se da cuenta, todavía no tiene ni una sola idea escrita en las diapositivas. Le pasa a mucha gente. El problema casi nunca es el diseño, sino empezar por la plantilla en lugar de empezar por lo que quieres decir.
+Según las páginas de soporte de Microsoft, y en paráfrasis, Copilot en PowerPoint puede crear un primer borrador de presentación a partir de una indicación o de un documento de Word, y también resumir una presentación ([página de bienvenida](https://support.microsoft.com/en-us/powerpoint/welcome-to-copilot-in-powerpoint)). La palabra clave es «primer borrador». La **IA para hacer presentaciones PowerPoint** te da estructura rápido y deja en tus manos el mensaje, las pruebas y la forma de presentar.
 
-Usar **IA para hacer presentaciones en PowerPoint** (o en otras aplicaciones de diapositivas) funciona mejor cuando inviertes el orden: primero el esquema de tu charla, después el borrador automático y al final los ajustes. En esta guía verás un método paso a paso, qué ofrecen las herramientas más conocidas, qué revisar siempre y cuáles son sus límites reales.
+Este es un mini-proyecto que puedes terminar en 30 a 60 minutos: convertir una charla real en una presentación ensayada. Acabarás con un mensaje de una frase, un esquema corregido, un borrador generado, una presentación recortada y un ensayo cronometrado. Usa una charla que tengas pendiente de verdad: un tema inventado esconde justo los problemas que quieres descubrir.
 
-## Por qué empezar por el esquema y no por la plantilla
+## Qué necesitas antes de empezar
 
-Una diapositiva es la parte visible de una idea. Si la idea no está clara, ninguna plantilla la arregla. Cuando pides a una herramienta que genere una presentación a partir de una frase vaga como «charla sobre productividad», obtienes diapositivas genéricas: títulos amables, viñetas correctas y nada que suene a ti.
+- Una charla con fecha, público y franja horaria.
+- Tus apuntes en bruto, aunque estén desordenados.
+- Un asistente de chat cualquiera, más PowerPoint (con Copilot si tu licencia lo incluye) u otra herramienta de diapositivas.
 
-En cambio, si le das un esquema con tu mensaje principal, tres o cuatro ideas de apoyo y un ejemplo propio, la IA solo tiene que **ordenar y dar formato**. Esa es justo la parte en la que ahorra tiempo. El contenido sigue siendo tuyo, y la herramienta se ocupa de la maquetación, de proponer distribuciones y de sugerir imágenes.
+Los planes y las funciones cambian deprisa, así que lee la ayuda vigente de tu herramienta. La [página de soporte de Microsoft sobre crear una presentación](https://support.microsoft.com/en-us/copilot-powerpoint) advierte de que Copilot puede no estar incluido en tu suscripción de Microsoft 365 o estar desactivado por tu organización, y de que crear desde un archivo de Word funciona mejor con estilos de Word claros y, según esa página cuando la consultamos el 2026-12-02, con archivos de menos de 24 MB. La [ayuda de Gemini](https://support.google.com/gemini/answer/13275745) describe apoyo con esquemas, resúmenes y borradores, y [Canva Magic Design](https://www.canva.com/help/use-magic-design/) genera diseños a partir de una indicación.
 
-## Paso 1: escribe el esquema de la charla
+## Hitos
 
-Antes de abrir ninguna aplicación, escribe en un documento sencillo:
+### Hito 1: escribe el mensaje (10 minutos)
 
-1. **El mensaje principal**, en una frase: qué quieres que recuerde el público al salir.
-2. **La audiencia**: quién es, qué sabe ya y qué le preocupa.
-3. **El tiempo disponible**: una regla práctica habitual es calcular algo menos de una diapositiva por minuto, pero ajusta según tu estilo.
-4. **De tres a cinco bloques** con una idea cada uno y, si puedes, un ejemplo real.
-5. **La llamada a la acción**: qué debe hacer el público después.
+Responde en frases sencillas a cuatro preguntas: quién es el público y qué sabe ya; qué es lo único que debe recordar o hacer; de cuánto tiempo dispones; y qué pruebas respaldan tu idea. Luego redacta el mensaje de la charla en tres frases.
 
-Si te cuesta, pide a un asistente de IA que te haga preguntas sobre tu charla en lugar de que la escriba. Aplica los hábitos de nuestra [guía para escribir prompts](https://aistepguide.com/es/guides/como-escribir-prompts/): objetivo, contexto, formato y ejemplos. Un buen prompt de partida sería: «Voy a dar una charla de veinte minutos a un equipo de ventas. Hazme diez preguntas que me ayuden a definir el mensaje principal».
+**Resultado esperado:** media página de notas que podrías leerle a un compañero. Cuenta aproximadamente una idea principal por diapositiva y compara con tu tiempo, para no construir cuarenta diapositivas para diez minutos.
 
-## Paso 2: elige la herramienta que encaje con tu flujo
+### Hito 2: consigue un esquema con un asistente de chat (5 minutos)
 
-No hace falta usar la más famosa. Lo que importa es dónde vas a presentar y quién va a editar después. Este cuadro resume lo que hace bien cada familia de herramientas, sin entrar en precios, que cambian:
+Pega tus cuatro respuestas y tus notas. Compara una petición floja con una buena:
 
-| Opción | Se le da bien | Ten en cuenta |
+| Floja | Buena |
+| --- | --- |
+| «Haz una presentación sobre teletrabajo» | «Crea un esquema de 10 diapositivas para una charla de 15 minutos ante un equipo de responsables sobre cómo hacer reuniones remotas eficaces. Para cada diapositiva da un titular de menos de 10 palabras, tres viñetas cortas y una nota del orador. Usa solo los puntos que pego abajo.» |
+
+Pide además titulares escritos como frases completas que expresen la conclusión, una sugerencia visual por diapositiva (la construirás con datos reales) y la etiqueta «falta fuente» allí donde una afirmación requiera pruebas. Nuestra guía de [prompts](https://aistepguide.com/es/guides/como-escribir-prompts/) muestra cómo añadir contexto y restricciones.
+
+**Resultado esperado:** un esquema numerado con titular, viñetas y nota por diapositiva.
+
+### Hito 3: corrige tú el esquema (10 minutos)
+
+Elimina las diapositivas débiles, reordena y renombra. Arreglar la estructura aquí cuesta mucho menos que hacerlo con la presentación terminada.
+
+**Resultado esperado:** un esquema en el que basta leer los titulares en orden para entender la historia.
+
+### Hito 4: genera el borrador (5 minutos)
+
+Dale a la herramienta tu esquema corregido, no un tema vago. Puedes usar las funciones de IA de tu programa de presentaciones, herramientas específicas, o exportar el esquema para importarlo en las diapositivas. Si tu charla se apoya en fuentes largas, resúmelas y verifícalas antes; los cuadernos basados en tus propias fuentes, como Gemini Notebook (antes NotebookLM, mira su [página de ayuda](https://support.google.com/notebooklm/answer/16206563)), ayudan a organizar el material y funcionan con la idea de [RAG](https://aistepguide.com/es/guides/rag-ia-para-principiantes/), que responde a partir de documentos concretos. Con textos muy largos, repasa cómo funciona la [ventana de contexto](https://aistepguide.com/es/guides/ventana-de-contexto-ia/).
+
+**Resultado esperado:** una presentación en bruto con una diapositiva por fila del esquema. Se verá ordenada y genérica. Es normal.
+
+### Hito 5: simplifica y comprueba (15 minutos)
+
+Pasa esta auditoría, en orden:
+
+1. Lee solo los titulares: deben contar la historia por sí solos.
+2. Borra toda diapositiva cuyo titular no puedas decir de un tirón.
+3. Resalta cada cifra y abre su fuente.
+4. Revisa el texto alternativo de las imágenes clave.
+5. Elimina un tercio de las palabras.
+
+Después revisa el diseño: una idea por diapositiva (si necesitas «y» en un titular, quizá sean dos), texto legible desde el fondo de la sala, fuentes y colores coherentes con el tema, nada de imágenes decorativas que no digan nada, algo de aire en la página y que el significado no dependa solo del color.
+
+**Resultado esperado:** menos diapositivas, menos palabras y cada cifra rastreada hasta su fuente.
+
+### Hito 6: ensaya en voz alta (10 minutos)
+
+Lee las notas del orador en voz alta y cronometra una diapositiva; multiplica por el número de diapositivas. Si te pasas de tu franja, recorta diapositivas, no aceleres el ritmo. Pide a un compañero, o a un asistente de IA, que haga de público escéptico y enumere las tres preguntas más difíciles; prepara respuestas breves.
+
+**Resultado esperado:** un ensayo cronometrado y tres respuestas preparadas.
+
+## Si no funcionó
+
+| Qué ves | Causa probable | Solución |
 | --- | --- | --- |
-| Copilot en PowerPoint | Crear un borrador a partir de un documento de Word estructurado | Puede requerir una licencia concreta de Microsoft 365 y permisos sobre los archivos |
-| Funciones de IA de plataformas de diseño, como Canva | Generar presentaciones desde una descripción, con control del estilo y la duración | Los créditos de IA pueden estar limitados en el plan gratuito |
-| Cuadernos con tus fuentes, como NotebookLM | Convertir un conjunto de documentos en resúmenes y material de apoyo, incluidas presentaciones | Conviene revisar que cada afirmación coincida con tus fuentes |
-| Asistente de chat general | Reorganizar el esquema, escribir títulos y notas | No crea el archivo por sí solo en todos los casos: puede darte solo el texto |
+| No aparece la opción de Copilot | No está en tu suscripción o tu organización la desactivó | Consulta la página de soporte y a tu administrador; recurre a esquema en chat más diapositivas manuales |
+| Las diapositivas son relleno genérico de «beneficios» | La entrada era un tema, no un esquema | Borra el relleno y regenera desde tu esquema corregido |
+| Un gráfico parece convincente pero las cifras son inventadas | Una sugerencia visual no son datos | Rehaz el gráfico con cifras que hayas comprobado |
+| Las fuentes y los colores no siguen tu marca | El tema se aplicó después de generar | Aplica primero el tema y edita después |
+| Las notas del orador parecen un ensayo | Pediste un guion completo | Pide 2 o 3 frases a modo de apunte |
+| La importación desde Word sale mal | Estilos de Word débiles o archivo demasiado grande | Aplica estilos de encabezado y mantén el archivo bajo el límite indicado |
 
-Las funciones y los planes cambian a menudo, así que comprueba la ayuda oficial antes de decidir. Si quieres un recorrido más amplio por herramientas gratuitas, revisa nuestro [flujo con herramientas de IA gratis](https://aistepguide.com/es/guides/herramientas-de-ia-gratis-flujo-de-trabajo/).
+## Por dentro: un prompt de especificación y qué ruta elegir
 
-## Paso 3: genera el borrador
-
-Cada herramienta tiene su propio camino, pero el patrón es parecido:
-
-1. Pega tu esquema o sube el documento que lo contiene.
-2. Indica audiencia, tono y duración aproximada.
-3. Pide un número de diapositivas razonable y deja claro que cada una debe tener una sola idea.
-4. Genera el borrador y examina el resultado diapositiva por diapositiva.
-
-### Con Copilot en PowerPoint
-
-Según la [ayuda de Microsoft sobre Copilot en PowerPoint](https://support.microsoft.com/en-us/copilot-powerpoint), Copilot puede crear una presentación a partir de un documento de Word, y puedes pedirle después que la ajuste. Microsoft recomienda dar estructura al documento con los estilos de título de Word, porque eso ayuda a Copilot a decidir cómo dividir el contenido en diapositivas, y señala que necesitas Copilot incluido en tu suscripción de Microsoft 365 y que tu organización debe permitirlo. También sugiere archivos de Word de menos de 24 MB (comprobado el 2026-12-02). Verifica en la ayuda vigente qué formatos y licencias aplican a tu caso.
-
-### Con una plataforma de diseño
-
-En Canva, por ejemplo, su [ayuda de Magic Design](https://www.canva.com/help/use-magic-design/) explica cómo generar un diseño o una presentación a partir de una descripción (la página bloquea la lectura automática, así que comprueba allí las opciones disponibles). Los nombres de los menús pueden variar con las actualizaciones, de modo que si un paso no coincide, busca el equivalente en la interfaz actual.
-
-### Con un cuaderno de fuentes
-
-Si tu charla se basa en informes o artículos, un cuaderno como NotebookLM te permite subir esas fuentes y generar materiales a partir de ellas. La [ayuda oficial de NotebookLM](https://support.google.com/notebooklm/answer/16206563) menciona entre sus resultados los informes, los mapas mentales, las infografías y las presentaciones (comprobado el 2026-12-02). Es una buena opción cuando necesitas que el contenido esté anclado a documentos concretos, algo parecido a la idea de [RAG](https://aistepguide.com/es/guides/rag-ia-para-principiantes/).
-
-## Paso 4: edita como si el borrador fuera de otra persona
-
-Aquí es donde se gana o se pierde la calidad. Un borrador de IA suele tener estos defectos:
-
-- **Demasiado texto** por diapositiva, con viñetas que repiten la misma idea.
-- **Frases genéricas** que podrían aparecer en cualquier charla.
-- **Datos sin fuente** o cifras que suenan bien pero no puedes demostrar.
-- **Imágenes decorativas** que no aportan nada o que no tienen licencia clara.
-- **Un tono** que no es el tuyo.
-
-Para corregirlo, aplica una pasada por cada problema. Reduce cada diapositiva a un título que diga la conclusión y a un máximo de tres elementos de apoyo. Sustituye lo genérico por tu ejemplo. Y sobre todo, revisa cada cifra: las [alucinaciones](https://aistepguide.com/es/guides/alucinaciones-ia-que-son-y-como-evitarlas/) existen y una estadística inventada en una diapositiva puede arruinar tu credibilidad. Si no encuentras la fuente, quita el dato.
-
-## Paso 5: cuida las notas, las imágenes y la privacidad
-
-Las notas del orador generadas por IA sirven como punto de partida, pero no las leas literalmente: se notan. Reescríbelas con tus palabras y úsalas solo como recordatorio.
-
-Con las imágenes, comprueba de dónde vienen y qué condiciones de uso tienen, sobre todo si vas a publicar la presentación. Y con la información, piensa antes de subir nada: los documentos internos de tu empresa pueden tener restricciones. Nuestra guía de [uso seguro de la IA](https://aistepguide.com/es/guides/usar-ia-de-forma-segura/) explica qué evitar y cómo configurar la privacidad.
-
-## Paso 6: ensaya en voz alta
-
-Ninguna herramienta ensaya por ti. Haz un pase completo con un temporizador, anota las diapositivas donde te atascas y simplifícalas. Si una diapositiva necesita que la expliques durante demasiado tiempo, divídela. Si dos diapositivas dicen lo mismo, elimina una.
-
-Un truco útil es pedir al asistente que te haga de público: pégale tu esquema final y pídele las cinco preguntas más difíciles que alguien podría hacerte. Prepara las respuestas y guarda las mejores como diapositivas de reserva al final.
-
-## Errores frecuentes al hacer presentaciones con IA
-
-- Pedir «una presentación sobre X» sin esquema, audiencia ni duración.
-- Aceptar el primer borrador sin editar.
-- Dejar textos de relleno o marcadores sin sustituir.
-- Confiar en cifras que la herramienta ha añadido por su cuenta.
-- Cambiar de plantilla una y otra vez en lugar de ajustar el contenido.
-- No guardar una copia del esquema original fuera de la herramienta.
-
-Si quieres saber más sobre quiénes somos y cómo trabajamos al comprobar información, visita la página [sobre nosotros](https://aistepguide.com/es/acerca-de/).
-
-## Para ir más a fondo: prompt reutilizable y cómo elegir según tus fuentes
-
-**Marco de decisión: dónde vive la verdad de tu contenido**
-
-| Tu punto de partida | Opción que suele encajar | Por qué |
-| --- | --- | --- |
-| Un documento de Word bien estructurado con estilos de título | Copilot en PowerPoint | Microsoft indica que los estilos ayudan a repartir el contenido en diapositivas |
-| Solo una idea y necesitas diseño rápido | Plataforma de diseño con IA | Describes la idea y editas el resultado |
-| Varios informes o artículos que debes citar fielmente | Cuaderno de fuentes (NotebookLM) | Las respuestas parten de los documentos que subes |
-
-**Plantilla de prompt** (sustituye lo que va entre `<>`):
+Una especificación vale más que un tema. Pega esto después de tu esquema corregido y sustituye lo que va entre ángulos.
 
 ```text
-Actúa como editor de presentaciones. Voy a dar una charla de <MINUTOS> minutos
-a <AUDIENCIA>. Mensaje principal: <UNA FRASE>.
-Esquema: <PEGA TUS 3-5 BLOQUES>.
-Devuélveme una tabla con: nº de diapositiva | título que diga la conclusión |
-máximo 3 viñetas | qué imagen o gráfico haría falta | nota del orador (1 frase).
-No inventes cifras ni citas: si necesitas un dato, escribe [DATO PENDIENTE: ...].
+Público: <quién>. Duración de la charla: <15 min>. Objetivo: <una frase que el público debe recordar>.
+Crea <10> diapositivas a partir del esquema de abajo. Para cada una devuelve:
+1. Titular (frase completa con la conclusión, menos de 10 palabras)
+2. Hasta 3 viñetas de menos de 12 palabras cada una
+3. Nota del orador (lo que digo, 2 o 3 frases)
+4. Sugerencia visual (tipo de gráfico o diagrama; sin datos falsos)
+Reglas: usa SOLO hechos del esquema. Si una afirmación necesita pruebas, escribe "falta fuente".
+ESQUEMA: <pega aquí>
 ```
 
-El marcador `[DATO PENDIENTE]` es la parte útil: te obliga a ver dónde falta una fuente en lugar de esconderlo con una cifra verosímil.
+| Situación | Ruta | Compensación |
+| --- | --- | --- |
+| Tienes Copilot y una plantilla de marca | Generar en PowerPoint desde tu esquema o archivo de Word | Rápido y acorde a la marca, pero hay que editar; depende de tu licencia |
+| Sin Copilot | Asistente de chat para la especificación y diapositivas a mano | Más clics, control total, funciona con cualquier herramienta gratuita |
+| Charla basada en fuentes largas | Resumir y verificar primero, luego la especificación | Arranque más lento, muchas menos diapositivas erróneas |
+| Charla de alto riesgo o pública | IA solo para el esquema; las diapositivas las escribes tú | La más lenta, la de menor riesgo |
 
-**Lista de comprobación de densidad** antes de ensayar:
+Un borrador de IA puede incluir estadísticas inventadas, afirmaciones obsoletas o fuentes ficticias, un problema que explicamos en [alucinaciones de la IA](https://aistepguide.com/es/guides/alucinaciones-ia-que-son-y-como-evitarlas/). Considera cada cifra no verificada hasta cotejarla con el original y cítala en la diapositiva o en las notas. Revisa las licencias de las imágenes de stock o generadas y evita imágenes sintéticas realistas de personas reales. En entornos académicos o profesionales, valora si las normas exigen mencionar la ayuda de IA. No pegues material confidencial en una herramienta sin haber leído sus condiciones de privacidad y sin permiso de tu organización; mira [cómo usar la IA con seguridad](https://aistepguide.com/es/guides/usar-ia-de-forma-segura/).
 
-1. Cada título se entiende sin leer las viñetas.
-2. Ninguna diapositiva tiene más de tres viñetas ni dos ideas.
-3. Buscas en el archivo `PENDIENTE`, `Lorem` y `[` para no dejar marcadores.
-4. Cada cifra tiene fuente anotada en las notas.
-5. Las imágenes tienen licencia conocida.
+**Cuándo esto NO se aplica.** Si tu presentación son sobre todo capturas de pantalla o tablas de datos, o es jurídica o financiera con redacción estricta, constrúyela a mano y usa la IA solo para preguntas de ensayo. Para una charla informal de cinco minutos, un esquema sencillo de una página puede ser mejor que cualquier presentación.
 
-**Fallos reales que se repiten:** la herramienta convierte tu ejemplo propio en una frase genérica; reordena bloques y rompe el hilo; mete una estadística «redonda» que nadie puede localizar; o duplica una idea en dos diapositivas seguidas.
-
-**Cuándo estos consejos NO se aplican.** Si la presentación es muy visual (un portafolio de diseño, una demostración de producto) o si el formato lo impone una marca con plantillas estrictas, parte de la plantilla corporativa y usa la IA solo para el texto. Y si tu charla es muy corta (cinco minutos), a veces escribir cuatro diapositivas a mano es más rápido que revisar un borrador.
-
-## Una rutina de 45 minutos para tu próxima charla
-
-Puedes adaptar estos tiempos a tu caso, no son una norma: diez minutos para el esquema, diez para generar y comparar borradores, quince para editar el contenido y diez para ensayar. La clave es que la mayor parte del tiempo se va en pensar y revisar, no en pelearse con el diseño.
-
-Para llevarlo a la práctica con un proceso completo, descarga la [lista de comprobación del flujo gratuito](https://aistepguide.com/es/resources/lista-flujo-de-ia-gratis/) y úsala como guía cada vez que prepares una presentación.
+Para que toda la rutina sea repetible, descarga nuestra [lista de comprobación del flujo con IA](https://aistepguide.com/es/resources/lista-flujo-de-ia-gratis/) y reutilízala en cada charla.
 
 ## Conclusiones clave
 
-- Empieza por el esquema de tu charla y deja que la IA se ocupe de la maquetación, no del mensaje.
-- Elige la herramienta según dónde vas a presentar y quién editará el archivo.
-- Trata el resultado como un borrador: reduce texto, sustituye lo genérico y verifica cada dato.
-- Revisa licencias de imágenes y privacidad de los documentos que subes.
-- Ensaya en voz alta: ninguna herramienta puede hacerlo por ti.
+- Escribe el mensaje, el público y el límite de tiempo antes de tocar ninguna herramienta.
+- Genera primero un esquema claro, corrígelo tú y luego conviértelo en diapositivas.
+- Pide titulares cortos, viñetas limitadas y «falta fuente» en lugar de datos inventados.
+- Consulta la ayuda vigente para funciones, tipos de archivo y requisitos de licencia.
+- Simplifica el borrador: una idea por diapositiva, texto legible y recursos visuales con sentido.
+- Verifica cada estadística e imagen y ensaya en voz alta.
 
 ## Preguntas frecuentes
 
-### ¿Qué IA es mejor para hacer presentaciones en PowerPoint?
+### ¿Cuál es la mejor IA para hacer presentaciones PowerPoint?
 
-Depende de tu flujo. Si trabajas dentro de Microsoft 365, Copilot en PowerPoint es la opción integrada, aunque puede exigir una licencia. Si prefieres partir de una descripción y diseñar con plantillas, una plataforma de diseño puede ir bien. Comprueba siempre la ayuda oficial de cada una.
+Depende de tu entorno. Si ya usas Microsoft 365, las funciones de Copilot integradas pueden redactar diapositivas a partir de una indicación o un archivo, según la licencia. Si no, un asistente de chat puede redactar el esquema. Prueba una opción con una charla real antes de pagar.
 
-### ¿Se puede crear una presentación con IA gratis?
+### ¿Puede la IA hacer toda mi presentación?
 
-Hay herramientas con planes gratuitos que incluyen funciones de IA, normalmente con límites de créditos o de uso. Los detalles cambian con frecuencia, así que consulta la página de precios vigente antes de depender de una en una fecha de entrega.
+Puede crear un buen primer borrador, pero el mensaje, las pruebas y la exposición deben seguir siendo tuyos. Sin tu esquema y tus datos, el resultado tiende a ser genérico o a incluir afirmaciones que no puedes respaldar.
 
-### ¿La IA puede inventar datos en mis diapositivas?
+### ¿Es gratis hacer diapositivas con IA?
 
-Sí. Los modelos pueden generar cifras o afirmaciones que suenan plausibles pero son falsas. Comprueba cada dato con una fuente fiable y elimina los que no puedas verificar.
+Algunas herramientas ofrecen planes gratuitos o pruebas, y otras exigen un plan de pago o una licencia. Los precios y límites cambian a menudo, así que consulta las páginas vigentes de cada fabricante. Un asistente de chat gratuito te sirve igualmente para el esquema.
 
-### ¿Cuántas diapositivas debería tener una charla?
+### ¿Cómo evito que las diapositivas de IA se vean genéricas?
 
-No existe un número universal. Muchas personas calculan algo menos de una diapositiva por minuto, pero depende de cuánto texto tenga cada una y de tu estilo. Lo mejor es ensayar con temporizador y ajustar.
+Dale a la herramienta tu propio esquema, tus ejemplos y tu tono, y edita el borrador: acorta el texto, cambia las frases hechas y añade tus datos e historias. Usar el tema o la plantilla de tu organización también mantiene la coherencia.
 
-### ¿Puedo subir documentos internos de mi empresa a estas herramientas?
+### ¿Son exactas las presentaciones generadas con IA?
 
-Solo si las políticas de tu empresa y las condiciones de la herramienta lo permiten. Revisa la configuración de privacidad y, en caso de duda, consulta con el equipo responsable antes de subir información confidencial.
+No de forma automática. La IA puede incluir cifras o fuentes erróneas o inventadas. Verifica cada dato con el original, cita tus fuentes y elimina cualquier afirmación que no puedas confirmar.
 
 ---
 AI Step Guide · https://aistepguide.com/es/guides/ia-para-hacer-presentaciones-powerpoint/

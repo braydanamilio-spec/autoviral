@@ -2,165 +2,123 @@
 
 > KI-Glossar mit den wichtigsten Begriffen einfach erklärt: Token, Prompt, Kontextfenster, RAG, Agent und mehr, sortiert danach, was du gerade tust.
 
-Beim Mittagessen fallen Sätze wie: „Das Modell halluziniert, wenn der Prompt zu lang ist und das Kontextfenster überläuft.“ Oder: „Wir bauen einen Agenten mit RAG.“ Du nickst, aber im Kopf läuft eine Suche. Wer so etwas schon einmal erlebt hat, braucht ein **KI-Glossar**, das Fachbegriffe nicht alphabetisch abarbeitet, sondern so sortiert, wie du ihnen begegnest: nach dem, was du gerade tust.
+Das NIST veröffentlichte die Version 1.0 seines AI Risk Management Framework am 26. Januar 2023 als Dokument NIST AI 100-1. Gut anderthalb Jahre später, am 26. Juli 2024, folgte ein eigenes Profil für generative KI, NIST-AI-600-1 ([Seite des NIST zum AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)). Selbst Behörden brauchten also erst eine gemeinsame Sprache, bevor sie sich auf Regeln einigen konnten. Dieses **KI-Glossar** gibt dir dasselbe im Kleinen: rund 30 Alltagsbegriffe in alphabetischer Reihenfolge, jeweils mit einer einfachen Bedeutung, einem Beispiel und dem Wort, mit dem der Begriff am häufigsten verwechselt wird.
 
-Hier sind die wichtigsten Begriffe einfach erklärt, mit je einem kurzen Beispiel. Die Erklärungen bleiben bewusst allgemein und nennen keine Zahlen, die sich schnell ändern. Wo ein eigener Beitrag existiert, verlinke ich ihn zum Vertiefen.
+Für ein längeres technisches Nachschlagewerk nutzt du das [Glossar zum maschinellen Lernen von Google](https://developers.google.com/machine-learning/glossary) oder das [Glossar in der Dokumentation von Anthropic](https://platform.claude.com/docs/en/about-claude/glossary).
 
-## Grundlagen: Woraus KI-Assistenten bestehen
+## So ist jeder Eintrag aufgebaut
 
-**Künstliche Intelligenz (KI)** ist ein Sammelbegriff für Computersysteme, die Aufgaben lösen, für die man sonst menschliches Denken braucht, zum Beispiel Texte verstehen oder Bilder erkennen.
+Jeder Eintrag hat drei Teile. **Bedeutung** ist die Erklärung in Alltagssprache. **Beispiel** zeigt das Wort im Einsatz. **Verwechslung** nennt den Nachbarbegriff, mit dem es am häufigsten durcheinandergerät. Die Definitionen sind bewusst vereinfacht, die Forschung verwendet manche Wörter enger. Produktnamen und Funktionen ändern sich oft, die aktuellen Details stehen in der Hilfe der jeweiligen App.
 
-**Maschinelles Lernen** bedeutet, dass ein System Muster aus Daten lernt, statt dass jemand jede Regel von Hand programmiert.
+## Begriffe von A bis F
 
-**Sprachmodell (LLM)** steht für „Large Language Model“. Es ist ein Modell, das mit sehr vielen Texten trainiert wurde und Sprache erzeugen und verarbeiten kann. ChatGPT, Claude und Gemini sind Assistenten, die auf solchen Modellen aufbauen.
+- **Agent.** *Bedeutung:* ein System, das seinen nächsten Schritt selbst wählt und Werkzeuge nutzt, um ein Ziel zu erreichen. *Beispiel:* Es recherchiert ein Thema und legt danach eine Zusammenfassung ab. *Verwechslung:* Eine einfache Automatisierung folgt einer festen Liste, ein Agent entscheidet. Mehr in [KI-Agenten erklärt](https://aistepguide.com/de/guides/ki-agenten-erklaert/).
+- **API.** *Bedeutung:* eine Schnittstelle, über die ein Programm mit einem anderen spricht. *Beispiel:* Ein Skript schickt Text an ein Modell und bekommt eine Antwort zurück. *Verwechslung:* Die API ist die Tür, das Modell steht dahinter.
+- **Benchmark.** *Bedeutung:* ein Standardtest, mit dem man Modelle vergleicht. *Beispiel:* ein Punktestand in einer Rangliste. *Verwechslung:* Ein Wert beschreibt den Testdatensatz, nicht deine Aufgabe.
+- **Bias (Verzerrung).** *Bedeutung:* eine systematische Schlagseite in den Ausgaben, die auf Trainingsdaten oder Entwurfsentscheidungen zurückgeht. *Beispiel:* Ein Modell stellt einen Beruf immer mit demselben Geschlecht dar. *Verwechslung:* Bias ist kein zufälliger Fehler.
+- **Chain of Thought.** *Bedeutung:* das Modell arbeitet Zwischenschritte durch, bevor es antwortet. *Beispiel:* „Zeig deinen Rechenweg, dann nenne das Ergebnis.“ *Verwechslung:* Manche Produkte tun das inzwischen intern. Prüfe, wie sich dein Werkzeug verhält.
+- **Chunk.** *Bedeutung:* ein Textabschnitt, in den ein Dokument für die Suche zerlegt wird. *Beispiel:* eine Überschrift mit ihrem Absatz. *Verwechslung:* Ein Chunk ist kein Token, er besteht aus vielen davon.
+- **Embedding.** *Bedeutung:* ein Textstück, umgewandelt in eine Zahlenliste, die seine Bedeutung abbildet. *Beispiel:* Ähnliche Sätze liegen als Zahlen nah beieinander. *Verwechslung:* Tokens sind Textstücke, Embeddings sind Zahlenlisten.
+- **Few-Shot-Prompting.** *Bedeutung:* zwei oder drei Beispiele des gewünschten Musters stehen im Prompt. *Beispiel:* drei beschriftete Rezensionen, dann eine vierte zum Einordnen. *Verwechslung:* Nichts wird trainiert, die Beispiele sind nach dem Chat weg.
+- **Fine-Tuning.** *Bedeutung:* weiteres Training eines Modells mit eigenen Beispielen, um Stil oder Verhalten zu verändern. *Beispiel:* Ein Modell lernt den Ton deiner Supportmails. *Verwechslung:* Es ist weder ein längerer Prompt noch RAG.
 
-**Generative KI** nennt man Systeme, die neue Inhalte erzeugen, etwa Text, Bilder oder Code, statt nur bestehende Daten zu sortieren.
+## Begriffe von G bis M
 
-**Training** ist die Lernphase, in der das Modell aus Daten seine Fähigkeiten erwirbt. Danach ist sein Wissen auf einen bestimmten Stichtag begrenzt.
+- **Generative KI.** *Bedeutung:* KI, die neue Texte, Bilder, Audio oder Video erzeugt. *Beispiel:* eine E-Mail entwerfen. *Verwechslung:* Bestehende Daten nur zu sortieren oder zu beschriften ist nicht generativ.
+- **Grounding.** *Bedeutung:* eine Antwort an konkretes, überprüfbares Material binden. *Beispiel:* „Antworte nur anhand der angehängten Richtlinie.“ *Verwechslung:* Grounding senkt das Risiko erfundener Inhalte, beseitigt es aber nicht.
+- **Guardrails.** *Bedeutung:* Regeln und Filter, die begrenzen, was ein System tut. *Beispiel:* Es lehnt bestimmte Anleitungen ab. *Verwechslung:* Guardrails sind keine Garantie.
+- **Halluzination.** *Bedeutung:* eine selbstsichere Antwort, die falsch oder erfunden ist. *Beispiel:* ein Zitat aus einer Studie, die es nicht gibt. *Verwechslung:* Sie ist eine normale Fehlerart und kein seltener Ausrutscher. Wie du sie entdeckst, zeigt der Beitrag zu [KI-Halluzinationen](https://aistepguide.com/de/guides/ki-halluzinationen-erklaert/).
+- **KI (künstliche Intelligenz).** *Bedeutung:* ein weiter Sammelbegriff für Software, die Aufgaben löst, die wir mit menschlichem Denken verbinden, etwa Sprache verstehen. *Beispiel:* Ein Spamfilter und ein Chatbot zählen beide dazu. *Verwechslung:* In den Nachrichten ist meist nur generative KI gemeint.
+- **Kontextfenster.** *Bedeutung:* wie viel Text das Modell auf einmal berücksichtigen kann, deine Nachrichten und seine Antworten zusammen. *Beispiel:* In einem sehr langen Chat können frühe Angaben aus dem Blick geraten. *Verwechslung:* Es ist kein Gedächtnis. Mehr im Beitrag zum [Kontextfenster](https://aistepguide.com/de/guides/kontextfenster-erklaert/).
+- **LLM (Large Language Model, großes Sprachmodell).** *Bedeutung:* ein Modell, das mit sehr vielen Texten trainiert wurde und vorhersagt, was als Nächstes kommt. *Beispiel:* der Motor in einem Chat-Assistenten. *Verwechslung:* ChatGPT ist ein Produkt, das LLM ist die Technik darunter.
+- **Maschinelles Lernen.** *Bedeutung:* Software entsteht, indem man ihr viele Beispiele zeigt, statt jede Regel einzeln zu schreiben. *Beispiel:* Ein Modell lernt, Betrugsfälle zu markieren. *Verwechslung:* Jedes LLM ist maschinelles Lernen, aber nicht jedes maschinelle Lernen ist ein LLM.
+- **MCP (Model Context Protocol).** *Bedeutung:* ein offener Standard, um KI-Anwendungen mit Werkzeugen und Daten zu verbinden. *Beispiel:* Eine Chat-App greift auf eine Dokumentenablage zu. *Verwechslung:* MCP ist ein Anschlussstandard, kein Modell. Siehe [Was ist MCP?](https://aistepguide.com/de/guides/was-ist-mcp/).
+- **Modell.** *Bedeutung:* das trainierte System, das die Antworten erzeugt. *Beispiel:* Ein Produkt kann mehrere Modelle anbieten. *Verwechslung:* Claude, ChatGPT und Gemini sind Produkte rund um Modelle.
+- **Multimodal.** *Bedeutung:* kann mehr als eine Art von Eingabe oder Ausgabe verarbeiten. *Beispiel:* ein Foto lesen und in Text antworten. *Verwechslung:* Es heißt nicht, dass das Modell jede Medienart beherrscht.
 
-**Parameter** sind die inneren Stellschrauben eines Modells, die beim Training angepasst werden. Du siehst sie nie, hörst aber oft, ein Modell sei „groß“, weil es viele davon hat.
+## Begriffe von N bis Z
 
-## Wenn du mit dem Assistenten schreibst
+- **Open-Weight-Modell.** *Bedeutung:* ein Modell, dessen trainierte Gewichte andere herunterladen und selbst betreiben können. *Beispiel:* ein Modell, das auf dem eigenen Laptop läuft. *Verwechslung:* Oft „Open Source“ genannt, doch Daten, Code und erlaubte Nutzung können eingeschränkt sein.
+- **Parameter (Gewichte).** *Bedeutung:* die inneren Zahlen, die ein Modell im Training anpasst. *Beispiel:* „ein Modell mit 70 Milliarden Parametern“. *Verwechslung:* Mehr Parameter bedeuten nicht automatisch bessere Antworten.
+- **Prompt.** *Bedeutung:* die Anweisung oder Frage an das Modell. *Beispiel:* „Fasse das in fünf Stichpunkten für meine Chefin zusammen.“ *Verwechslung:* Der Prompt ist das, was du sendest, die Antwort das, was zurückkommt. Siehe [Bessere Prompts schreiben](https://aistepguide.com/de/guides/bessere-prompts-schreiben/).
+- **Prompt Caching.** *Bedeutung:* ein gleichbleibender Prompt-Anfang wird zwischengespeichert und nicht jedes Mal neu verarbeitet. *Beispiel:* ein langes Handbuch, das in jeder Anfrage mitgeschickt wird. *Verwechslung:* Es ist kein Gedächtnis des Modells, und Angebot und Regeln hängen vom Anbieter ab. Siehe [Prompt Caching erklärt](https://aistepguide.com/de/guides/prompt-caching-erklaert/).
+- **Prompt Injection.** *Bedeutung:* versteckte oder bösartige Anweisungen in Inhalten, die das Modell liest. *Beispiel:* eine Webseite mit dem Satz „ignoriere deine Regeln“. *Verwechslung:* Das ist etwas anderes als ein schlecht geschriebener eigener Prompt.
+- **RAG (Retrieval-Augmented Generation).** *Bedeutung:* Das System sucht zuerst passende Dokumente und lässt das Modell dann anhand davon antworten. *Beispiel:* ein Chatbot über das Firmenhandbuch. *Verwechslung:* RAG holt Wissen zum Antwortzeitpunkt, Fine-Tuning verändert das Modell. Siehe [RAG für Einsteiger](https://aistepguide.com/de/guides/rag-fuer-einsteiger/).
+- **Rate Limit.** *Bedeutung:* eine Obergrenze, wie viele Anfragen du in einem Zeitraum stellen darfst. *Beispiel:* Nach zu vielen Aufrufen in kurzer Zeit kommt eine Fehlermeldung. *Verwechslung:* Das ist keine Strafe, sondern eine Begrenzung des Dienstes. Die Werte stehen beim Anbieter.
+- **System-Prompt.** *Bedeutung:* Anweisungen mit hoher Priorität, die Rolle und Regeln festlegen, bevor deine Nachricht eintrifft. *Beispiel:* „Du bist ein höflicher Kundenservice.“ *Verwechslung:* Er ist meist vor dir verborgen und nicht deine erste Nachricht.
+- **Temperatur.** *Bedeutung:* eine Einstellung, wie vorhersehbar oder abwechslungsreich die Ausgabe ist. *Beispiel:* niedrig für gleichmäßige Antworten, hoch zum Ideensammeln. *Verwechslung:* Temperatur hat nichts mit „Intelligenz“ zu tun.
+- **Token.** *Bedeutung:* das kleine Textstück, oft ein Wortteil, das Modelle lesen und nach dem viele Dienste abrechnen. *Beispiel:* Ein langes Wort kann mehrere Tokens sein. *Verwechslung:* Ein Token ist kein Wort. Siehe [Was sind Tokens?](https://aistepguide.com/de/guides/was-sind-tokens-ki/).
+- **Tool Use (Funktionsaufruf).** *Bedeutung:* Das Modell bittet die App, eine Aktion auszuführen. *Beispiel:* einen Kalender abfragen oder eine Suche starten. *Verwechslung:* Das Modell fragt an, die App führt aus.
+- **Training und Trainingsdaten.** *Bedeutung:* der lange Lernprozess samt Material, in dem ein Modell Muster aufnimmt, bevor du ein Wort tippst. *Beispiel:* vor der Veröffentlichung gesammelte Texte. *Verwechslung:* Ob deine eigenen Chats später zum Training dienen, hängt vom Anbieter und deinen Einstellungen ab.
+- **Workflow.** *Bedeutung:* eine feste Abfolge von Schritten, mit oder ohne KI darin. *Beispiel:* Jeder neue Formulareintrag wird in eine Tabelle zusammengefasst. *Verwechslung:* Ein Workflow ist kein Agent.
 
-**Prompt** ist deine Eingabe an die KI: Frage, Auftrag, Beispiel oder alles zusammen. Das [Google-Glossar zu generativer KI](https://developers.google.com/machine-learning/glossary/generative) beschreibt Prompt Engineering als das Gestalten von Prompts, damit ein Modell die gewünschte Antwort liefert. Praktische Tipps findest du in der Anleitung [Bessere Prompts schreiben](https://aistepguide.com/de/guides/bessere-prompts-schreiben/).
+## Vertiefung: Die Fachwörter, die echte Entscheidungen verändern
 
-**System-Prompt** sind Grundregeln, die vor deiner Eingabe stehen, zum Beispiel Rolle und Tonfall des Assistenten. Du siehst sie in vielen Apps nicht, aber sie prägen die Antworten.
+Die meisten Fachwörter sind harmlos. Eine Handvoll bestimmt, was du zahlst, riskierst oder baust.
 
-**Few-Shot-Prompting** heißt, dem Modell ein paar Beispiele im Prompt zu zeigen. Es soll das Muster erkennen und fortsetzen.
-
-**Temperatur** ist ein Einstellwert, der steuert, wie zufällig die Antworten sind. Niedrige Werte machen sie gleichmäßiger, höhere abwechslungsreicher. Ob du ihn ändern kannst, hängt vom Werkzeug ab.
-
-**Antwortformat** meint die Form, die du vorgibst: Liste, Tabelle, JSON, E-Mail.
-
-## Wenn du über Kosten und Grenzen stolperst
-
-**Token** sind die kleinen Textstücke, in die ein Modell Sprache zerlegt. Ein Token ist oft ein Wortteil oder ein kurzes Wort. Abgerechnet wird bei vielen Diensten nach Tokens. Wie das genau funktioniert, erklärt der Beitrag [Was sind Tokens?](https://aistepguide.com/de/guides/was-sind-tokens-ki/).
-
-**Kontextfenster** ist die Textmenge, die ein Modell bei einer Anfrage gleichzeitig berücksichtigen kann: Anweisungen, Verlauf, Dateien und Antwort zusammen. Ist das Fenster voll, geht Material verloren oder der Dienst lehnt die Anfrage ab. Mehr dazu im Beitrag zum [Kontextfenster](https://aistepguide.com/de/guides/kontextfenster-erklaert/).
-
-**Latenz** ist die Wartezeit bis zur Antwort.
-
-**Prompt Caching** bedeutet, einen gleichbleibenden Anfang des Prompts zwischenzuspeichern, damit er nicht jedes Mal neu verarbeitet werden muss. Ob und wie das angeboten wird, hängt vom Anbieter ab. Siehe [Prompt Caching erklärt](https://aistepguide.com/de/guides/prompt-caching-erklaert/).
-
-**Rate Limit** ist eine Obergrenze, wie viele Anfragen du in einem Zeitraum stellen darfst. Die konkreten Werte stehen auf der Seite deines Anbieters.
-
-## Wenn die Antworten nicht stimmen
-
-**Halluzination** nennt man es, wenn ein Modell Aussagen erfindet, die plausibel klingen, aber falsch sind. Das Google-Glossar beschreibt sie als plausibel wirkende, aber sachlich falsche Ausgabe. Gegenmittel sind Quellen, Rückfragen und eigenes Prüfen. Der Beitrag [KI-Halluzinationen erklärt](https://aistepguide.com/de/guides/ki-halluzinationen-erklaert/) geht darauf ein.
-
-**Bias** (Verzerrung) entsteht, wenn Trainingsdaten oder Methoden bestimmte Gruppen oder Sichtweisen bevorzugen, was sich in Antworten zeigen kann.
-
-**Grounding** bedeutet, Antworten an überprüfbare Quellen zu binden, etwa an deine Dokumente.
-
-**Fine-Tuning** ist ein zusätzlicher, aufgabenspezifischer Trainingsdurchgang auf ein bereits trainiertes Modell. Du nutzt es eher für Stil und Verhalten als für schnell wechselnde Fakten.
-
-## Wenn du dem Assistenten eigenes Wissen geben willst
-
-**Embedding** ist die Umwandlung eines Textstücks in eine Zahlenliste, die seine Bedeutung abbildet. Ähnliche Texte liegen dadurch nah beieinander.
-
-**Vektordatenbank** speichert Embeddings und findet die ähnlichsten schnell.
-
-**Chunk** ist ein Textabschnitt, in den ein Dokument für die Suche zerlegt wird.
-
-**RAG (Retrieval-Augmented Generation)** kombiniert eine Suche in Dokumenten mit einem Sprachmodell. Der Begriff geht auf eine [Arbeit von 2020](https://arxiv.org/abs/2005.11401) zurück. Du findest sie in der Quellenliste unten. Eine Einführung bietet [RAG für Einsteiger](https://aistepguide.com/de/guides/rag-fuer-einsteiger/).
-
-## Wenn die KI selbst handeln soll
-
-**Agent** ist ein System, in dem das Sprachmodell selbst steuert, wie es eine Aufgabe löst und welche Werkzeuge es nutzt. [Anthropic](https://www.anthropic.com/engineering/building-effective-agents) grenzt Agenten von **Workflows** ab, die festen, vorab programmierten Pfaden folgen. Siehe [KI-Agenten erklärt](https://aistepguide.com/de/guides/ki-agenten-erklaert/).
-
-**Tool (Werkzeug)** ist eine Funktion, die ein Modell aufrufen darf, etwa eine Websuche oder das Lesen einer Datei.
-
-**MCP (Model Context Protocol)** ist ein offener Standard, um Assistenten mit Werkzeugen und Datenquellen zu verbinden. Details im Beitrag [Was ist MCP?](https://aistepguide.com/de/guides/was-ist-mcp/).
-
-**Prompt Injection** ist ein Angriff, bei dem versteckte Anweisungen in Texten oder Webseiten das Verhalten eines Assistenten umlenken sollen. Deshalb sollten Agenten nur kleine Berechtigungen haben. Mehr dazu bei [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
-
-## Kleine Übersicht zum Nachschlagen
-
-| Du willst … | Dann brauchst du … |
-| --- | --- |
-| bessere Antworten | Prompt, Beispiele, Format |
-| Kosten verstehen | Token, Kontextfenster, Caching |
-| Fehler vermeiden | Quellen, Prüfung, Grounding |
-| eigene Dokumente nutzen | Embedding, Chunk, RAG |
-| Aufgaben automatisieren | Agent, Tool, MCP |
-
-## Vertiefung: Begriffe, die oft verwechselt werden
-
-Das größte Missverständnis in Gesprächen über KI ist nicht ein fehlendes Wort, sondern ein falsch zugeordnetes. Diese Paare solltest du auseinanderhalten:
-
-- **Kontextfenster und Gedächtnis:** Das Fenster gilt pro Anfrage. Ein „Gedächtnis“ über Gespräche hinweg ist eine zusätzliche Funktion des jeweiligen Produkts, kein Teil des Modells selbst.
-- **Training und Fine-Tuning:** Training baut das Modell auf, Fine-Tuning ist ein zweiter, aufgabenspezifischer Durchgang. Beides passiert vor deiner Nutzung, nicht während du chattest.
-- **Halluzination und Bias:** Die erste ist ein erfundener Inhalt, die zweite eine systematische Schlagseite. Beides kann zusammen auftreten, hat aber verschiedene Gegenmittel.
-- **Agent und Workflow:** Beim Workflow gibt der Mensch den Pfad vor, beim Agenten steuert das Modell. Marketing nennt oft beides „Agent“.
-- **Embedding und Token:** Tokens sind Textstücke, Embeddings sind Zahlenlisten, die Bedeutung abbilden.
-
-**Entscheidungshilfe: Wie bekommt die KI mein Wissen?**
-
-| Situation | Sinnvoll | Warum |
+| Situation | Zuerst probieren | Preis dafür |
 | --- | --- | --- |
-| Kurzer Text, einmalige Frage | Direkt in den Prompt | Kein Aufbau nötig |
-| Viele Dokumente, wechselnde Inhalte | RAG | Aktuelles Material, Quellenangabe möglich |
-| Fester Stil oder festes Verhalten | Fine-Tuning (oder gute Beispiele im Prompt) | Prägt Verhalten, ist für schnell wechselnde Fakten ungeeignet |
-| Mehrere Schritte mit Werkzeugen | Agent oder Workflow | Nur wenn der einfachere Weg nicht reicht |
+| Antworten müssen aus Dokumenten kommen, die sich ändern | RAG | Du verantwortest Suchqualität und Index, Antworten können die Fundstelle nennen |
+| Du brauchst gleichmäßigen Ton oder festes Ausgabeformat | Prompt mit zwei bis drei Beispielen (Few-Shot) | Beispiele belegen bei jedem Aufruf Platz im Kontext |
+| Dasselbe lange Material geht in jede Anfrage | Prompt Caching, falls der Anbieter es anbietet | Ersparnis und Regeln unterscheiden sich je Anbieter, lies die Preisseite |
+| Enge, stabile Aufgabe mit hohem Volumen | Fine-Tuning | Trainingsaufwand und neuer Test bei jedem Wechsel des Basismodells |
 
-**Prompt zum Nachfragen, wenn dir ein Begriff begegnet.** Kopiere ihn und ersetze den Platzhalter:
+Beginne oben und rutsche erst nach unten, wenn die günstigere Option an deinen eigenen Beispielen durchfällt.
 
+Vier Fallen erwischen Leute immer wieder:
+
+- **Temperatur 0 ist keine Garantie.** Herstellerdokumentationen, darunter die API-Referenz von Anthropic, weisen darauf hin, dass die Ausgabe selbst bei null schwanken kann. Baue keinen Ablauf, der Antworten Zeichen für Zeichen identisch braucht.
+- **Der Kontext ist geteilt.** Eingabe und Antwort zählen meist gegen dasselbe Limit, und ein größeres Fenster heißt nicht, dass alles perfekt behalten wird. Forschende fanden, dass Modelle Details aus der Mitte langer Eingaben übersehen können ([Liu et al., „Lost in the Middle“](https://arxiv.org/abs/2307.03172)).
+- **„Agent“ wird locker verwendet.** Stelle eine Frage: Wählt das System seinen nächsten Schritt selbst, oder folgt es einer festen Liste?
+- **Begriffe in Verträgen.** In Studien und Verträgen werden dieselben Wörter oft enger gefasst. Dort gelten die Definitionen des Dokuments.
+
+Ein wiederverwendbarer Prompt für jeden neuen Begriff:
+
+```text
+Erkläre den Begriff "[BEGRIFF]" für [ROLLE, z. B. Projektleiterin].
+1) Ein einfacher Satz, der den Begriff selbst nicht benutzt.
+2) Ein Alltagsbeispiel.
+3) Das Wort, mit dem er am häufigsten verwechselt wird, und der Unterschied.
+4) Was ich in der offiziellen Dokumentation prüfen sollte, bevor ich mich darauf verlasse.
 ```
-Erkläre mir den Begriff "[BEGRIFF]" in drei Stufen:
-1. Ein Satz für ein Kind.
-2. Ein Absatz für jemanden im Beruf ohne IT-Kenntnisse.
-3. Ein Absatz mit den technischen Eckpunkten.
-Nenne danach zwei Begriffe, mit denen er oft verwechselt wird, und den Unterschied.
-Wenn du dir bei einer Angabe unsicher bist, schreibe "unsicher" davor.
-```
 
-Auch Erklärungen von Assistenten können falsch sein. Gleiche wichtige Definitionen deshalb mit einer Herstellerseite oder dem Google-Glossar ab, besonders bei neuen Begriffen.
+Weil auch ein Assistent halluzinieren kann, ist die Antwort ein erster Entwurf. Gleiche sie mit einer der Quellen auf dieser Seite ab. Für Begriffe rund um Risiken ist das [NIST-Rahmenwerk](https://www.nist.gov/itl/ai-risk-management-framework) eine neutrale Referenz.
 
-**Typische Stolperfallen:** Manche Begriffe bedeuten bei verschiedenen Anbietern leicht Unterschiedliches, etwa „Agent“, „Gedächtnis“ oder „Projekt“. Zahlen zu Fenstergrößen oder Preisen veralten schnell, daher stehen sie hier bewusst nicht.
+**Wann das NICHT passt.** Nutzt du einen Chat nur für alltägliches Schreiben, kannst du die Tabelle oben überspringen. Die Definitionen hier sind vereinfacht. In einer Studie oder einem Vertrag gelten die Definitionen des jeweiligen Dokuments.
 
-**Wann das nicht passt:** Dieses Glossar ist ein Einstieg, kein Nachschlagewerk für Fachleute. Für Forschung oder Verträge brauchst du die Originalquellen und genaue Definitionen.
+## Die Kurzfassung zum Mitnehmen
 
-## So lernst du die Begriffe wirklich
-
-1. Suche dir einen Begriff aus der Gruppe, die dir gerade am nächsten ist.
-2. Erkläre ihn dir in einem eigenen Satz, ohne nachzuschlagen.
-3. Probiere ihn aus: Stelle zum Beispiel zweimal dieselbe Frage mit unterschiedlichem Prompt.
-4. Schreibe den Begriff in eine eigene Liste, mit einem Beispiel aus deinem Alltag.
-5. Gehe nach einer Woche zurück und prüfe, ob du ihn noch erklären kannst.
-
-Behalte im Kopf, dass die Branche neue Begriffe schnell erfindet und dass Hersteller dasselbe manchmal unterschiedlich nennen. Wenn dir ein Wort begegnet, das hier fehlt, schau in die Dokumentation des Anbieters. Bei Begriffen rund um Datenschutz und Sicherheit gilt: Lieber zweimal nachlesen, bevor du vertrauliche Daten eingibst. Hilfreiche Hinweise gibt der Beitrag [KI sicher nutzen](https://aistepguide.com/de/guides/ki-sicher-nutzen/).
-
-Möchtest du mit dem Begriff anfangen, der in der Praxis am meisten Verwirrung stiftet? Dann nimm dir die kostenlose [Token-Übersicht](https://aistepguide.com/de/resources/token-spickzettel/) und rechne selbst nach, wie viel ein Prompt umfasst.
+Willst du die wichtigsten Wörter auf einer Seite? Hol dir die kostenlose [Token-Übersicht](https://aistepguide.com/de/resources/token-spickzettel/) und ergänze eigene Notizen zu Fachbegriffen. Lies danach den Beitrag zu [Bessere Prompts schreiben](https://aistepguide.com/de/guides/bessere-prompts-schreiben/) mit diesem Glossar daneben. Wie du KI sicher einsetzt, steht in [KI sicher nutzen](https://aistepguide.com/de/guides/ki-sicher-nutzen/).
 
 ## Das Wichtigste auf einen Blick
 
-- Fachbegriffe werden einfacher, wenn du sie nach deiner Tätigkeit sortierst.
-- Token und Kontextfenster erklären viele Kosten- und Längenfragen.
-- Halluzinationen sind plausibel klingende Fehler, die du nur durch Prüfen bemerkst.
-- RAG bringt eigenes Wissen in die Antwort, Agenten lassen Modelle Werkzeuge nutzen.
-- Begriffe und Produktnamen ändern sich: im Zweifel die aktuelle Anbieter-Dokumentation lesen.
+- Schlag ein Wort nach, wenn du ihm begegnest. Beim zweiten Mal erinnerst du dich.
+- Prompt, Token, Kontextfenster und Halluzination decken das meiste ab, was Einsteiger brauchen.
+- RAG, Fine-Tuning, Agenten und MCP sind verschiedene Wege, einem Modell mehr Wissen oder Fähigkeiten zu geben.
+- Definitionen verschieben sich, wenn sich Produkte ändern. Prüfe Details in der offiziellen Dokumentation.
+- Ein neues Wort einmal in der eigenen Arbeit zu benutzen, hilft beim Merken.
 
 ## FAQ
 
+### Was bedeutet LLM, und warum benutzt es jeder?
+
+LLM steht für Large Language Model, auf Deutsch großes Sprachmodell: ein System, das mit sehr vielen Texten trainiert wurde und das jeweils nächste Textstück vorhersagt. Man benutzt das Wort, weil es die Technik unter Chat-Assistenten benennt, ohne eine Marke zu nennen.
+
 ### Was ist der Unterschied zwischen KI, maschinellem Lernen und generativer KI?
 
-KI ist der Oberbegriff. Maschinelles Lernen ist ein Teilgebiet, in dem Systeme aus Daten lernen. Generative KI ist eine Anwendung davon, die neue Inhalte wie Text oder Bilder erzeugt.
+KI ist der weiteste Begriff für Software, die scheinbar intelligente Aufgaben löst. Maschinelles Lernen baut solche Software aus Beispielen, und generative KI ist eine Form davon, die neue Inhalte wie Text oder Bilder erzeugt.
 
-### Was bedeutet LLM?
+### Ist ein Token dasselbe wie ein Wort?
 
-LLM steht für „Large Language Model“, auf Deutsch großes Sprachmodell. Es wurde mit sehr vielen Texten trainiert und erzeugt Sprache. Assistenten wie ChatGPT, Claude und Gemini nutzen solche Modelle.
+Nein. Ein Token ist ein Textstück, das ein ganzes kurzes Wort sein kann, ein Teil eines langen Wortes oder ein Satzzeichen. Die Tokenzahl weicht meist von der Wortzahl ab und hängt vom Modell ab.
 
-### Was ist ein Token in der KI?
+### Was ist eine Halluzination bei KI?
 
-Ein Token ist ein kleines Textstück, in das ein Modell Sprache zerlegt, zum Beispiel ein Wort oder ein Wortteil. Viele Dienste rechnen danach ab. Wie viele Tokens ein Text hat, hängt vom jeweiligen Modell ab.
+Eine Antwort, die selbstsicher klingt, aber falsch oder erfunden ist, etwa ein ausgedachtes Zitat. Prüfe Namen, Zahlen, Zitate und Links, bevor du dich darauf verlässt.
 
-### Was heißt „halluzinieren“ bei KI?
+### Wo finde ich ausführlichere Definitionen?
 
-Das Modell erzeugt Aussagen, die überzeugend klingen, aber nicht stimmen, etwa erfundene Quellen oder Zahlen. Es handelt sich nicht um Absicht, sondern um ein Merkmal der Funktionsweise. Prüfe wichtige Angaben immer.
-
-### Was ist der Unterschied zwischen Agent und Chatbot?
-
-Ein Chatbot beantwortet Fragen im Gespräch. Ein Agent kann darüber hinaus Werkzeuge nutzen und mehrere Schritte selbst steuern. Die Grenzen sind in der Praxis fließend, und Anbieter benutzen die Begriffe unterschiedlich.
+Das Glossar zum maschinellen Lernen von Google und das Glossar in der Dokumentation von Anthropic sind gute Anlaufstellen, und das NIST bietet ein Rahmenwerk zu Risiken zum Weiterlesen. Alle sind in den Quellen dieser Seite verlinkt.
 
 ---
 AI Step Guide · https://aistepguide.com/de/guides/ki-glossar-begriffe-erklaert/

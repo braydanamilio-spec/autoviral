@@ -16,163 +16,142 @@ related: tokens, context, hallucination
 level: Pemula
 value: A runnable 15-line bigram next-word toy in Python that shows why the same prompt gives different answers, plus a when-to-use-an-LLM-vs-search-calculator-rules decision list.
 verified: 2026-12-02
+format: explainer-deep
+opening: question
 ---
 
-Coba lakukan percobaan kecil. Ketik di ponselmu "Selamat pagi, apa kabar" lalu perhatikan saran kata di atas keyboard. Kemungkinan besar kamu melihat kata seperti "semua" atau "teman". Fitur itu menebak kata berikutnya dari kata-kata sebelumnya. Sekarang bayangkan tebakan itu dilakukan oleh sistem raksasa yang telah belajar dari teks dalam jumlah luar biasa, dan mampu menebak berulang-ulang sampai terbentuk satu esai utuh. Itulah gambaran kasar dari **LLM**.
+Kalau model bahasa besar hanya menebak kata berikutnya, bagaimana ia bisa menulis satu esai utuh? Jawaban jujurnya: "menebak kata berikutnya" jauh lebih kaya daripada kedengarannya. Panduan ini menjelaskan **apa itu LLM** dengan membongkar mesinnya lapis demi lapis. LLM, atau large language model (model bahasa besar), adalah teknologi di balik ChatGPT, Claude, Gemini, dan banyak asisten lain. Kamu tidak perlu matematika, tetapi kita turun sampai demo yang bisa dijalankan.
 
-Jadi, **LLM adalah** singkatan dari large language model, atau model bahasa besar: sistem AI yang dilatih dengan banyak teks untuk memahami dan menghasilkan bahasa. ChatGPT, Claude, dan Gemini dibangun di atas model semacam ini. Panduan ini menjelaskan cara kerjanya tanpa matematika berat, apa yang bisa dan tidak bisa dilakukannya, serta cara memanfaatkannya dengan bijak.
+## Satu analogi: pelengkap otomatis yang membaca satu perpustakaan
 
-## Apa itu LLM, dalam satu paragraf
+Bayangkan baris saran kata di atas keyboard ponsel. Setelah "selamat pagi" ia menawarkan tiga kata. Sekarang bayangkan versi yang dilatih bukan dari pesanmu, melainkan dari kumpulan raksasa buku, artikel, kode, dan percakapan, serta dilatih mengikuti instruksi, bukan sekadar melanjutkan kalimat. Beri ia "Kucing itu duduk di atas" dan ia condong ke "tikar" atau "lantai". Beri satu paragraf lalu minta melanjutkan, dan ia terus memilih potongan berikutnya, berulang-ulang.
 
-LLM adalah model dalam bidang pembelajaran mesin yang mempelajari pola bahasa dari kumpulan teks yang sangat besar. Setelah dilatih, ia dapat menerima teks (prompt) dan menghasilkan lanjutan yang masuk akal: menjawab pertanyaan, meringkas, menerjemahkan, menulis kode, atau mengubah gaya tulisan. Kata "besar" merujuk pada ukuran model dan data pelatihannya, tetapi detail ukurannya berbeda-beda dan sering tidak dipublikasikan, jadi kita tidak membahas angka di sini.
+Analogi ini punya batas, dan kami tandai di sepanjang jalan. Keyboard ponsel hanya melihat satu-dua kata terakhir. LLM melihat seluruh percakapan sejauh ini. Perbedaan itulah yang melahirkan esai.
 
-## Bagaimana model yang hanya menebak kata berikutnya bisa menulis esai
+## Seluruh mesin dalam satu diagram
 
-Kedengarannya terlalu sederhana, tetapi inilah prosesnya.
-
-1. **Teks dipecah menjadi token.** Kata atau potongan kata diubah menjadi unit yang disebut [token](@guide:tokens). Model tidak membaca huruf seperti kita, melainkan token.
-2. **Model menghitung kemungkinan.** Berdasarkan seluruh token sebelumnya, model memperkirakan token mana yang paling mungkin menyusul.
-3. **Satu token dipilih.** Pemilihan tidak selalu yang tertinggi; ada unsur variasi sehingga jawaban bisa berbeda tiap kali.
-4. **Proses diulang.** Token baru ditambahkan ke teks, lalu model menebak lagi, dan seterusnya sampai jawaban selesai.
-
-Kuncinya: untuk menebak dengan baik, model harus menangkap tata bahasa, fakta umum, gaya, bahkan pola penalaran yang tersirat dalam data latihannya. Ketika tebakan-tebakan kecil itu dirangkai, hasilnya terbaca sebagai paragraf yang koheren. Itu sebabnya model yang "hanya" memprediksi kata berikutnya bisa menulis esai, tetapi juga mengapa ia bisa menghasilkan kalimat meyakinkan yang keliru.
-
-## Dari data mentah ke asisten yang membantu
-
-Secara garis besar, ada beberapa tahap, dan penyedia model biasanya menjelaskannya di dokumentasi masing-masing.
-
-- **Pelatihan awal:** model mempelajari pola dari kumpulan teks besar.
-- **Penyesuaian:** model dilatih lebih lanjut agar mengikuti instruksi dan menjawab dengan gaya yang membantu. Metode rincinya berbeda antarpenyedia.
-- **Pemakaian:** kamu mengirim prompt, dan model menghasilkan jawaban. Model tidak belajar dari percakapanmu secara otomatis saat itu juga; apakah data dipakai untuk perbaikan di masa depan diatur kebijakan layanan.
-
-Perlu dicatat, pengetahuan model punya batas waktu data latihannya, sehingga untuk informasi terbaru ia perlu alat tambahan seperti pencarian web atau [RAG](@guide:rag).
-
-## Apa yang bisa dilakukan LLM dengan baik
-
-LLM umumnya kuat dalam tugas berbasis bahasa:
-
-- merangkum dan menyusun ulang teks
-- menulis draf email, artikel, atau laporan
-- menjelaskan konsep dengan beberapa tingkat kesulitan
-- menerjemahkan dan menyesuaikan nada
-- membantu menulis dan menjelaskan kode
-- brainstorming dan mengusulkan struktur
-
-Kemampuan persisnya berbeda antarmodel dan terus berubah, jadi uji sendiri pada tugasmu. Untuk perbandingan asisten populer, baca [ChatGPT, Claude, atau Gemini](@guide:compare).
-
-## Keterbatasan yang perlu kamu pahami
-
-| Keterbatasan | Artinya bagimu | Yang bisa dilakukan |
-| --- | --- | --- |
-| Halusinasi | Bisa menyebut fakta atau sumber yang tidak ada | Verifikasi hal penting, pelajari [halusinasi AI](@guide:hallucination) |
-| Batas konteks | Hanya "melihat" sejumlah teks tertentu sekaligus | Ringkas atau pecah teks, pahami [jendela konteks](@guide:context) |
-| Batas pengetahuan | Tidak tahu kejadian setelah data latihan | Beri bahan atau pakai pencarian |
-| Sensitif pada prompt | Susunan kalimat memengaruhi hasil | Latih [menulis prompt](@guide:prompts) |
-| Tidak memahami seperti manusia | Bisa terlihat paham padahal hanya mengikuti pola | Perlakukan sebagai asisten, bukan otoritas |
-
-Beberapa peneliti dan praktisi masih berdebat seberapa jauh model ini "memahami" dunia. Kamu tidak perlu menyelesaikan debat itu; cukup tahu bahwa perilaku model bisa sangat berguna sekaligus tidak bisa dijamin benar.
-
-## LLM, chatbot, dan agen: apa bedanya?
-
-- **LLM** adalah mesin bahasanya.
-- **Chatbot** (misalnya ChatGPT) adalah aplikasi yang membungkus LLM dengan antarmuka obrolan, riwayat, dan fitur tambahan.
-- **[Agen AI](@guide:agents)** adalah sistem yang memakai LLM untuk merencanakan dan menjalankan beberapa langkah, sering dengan alat tambahan lewat standar seperti [MCP](@guide:mcp).
-
-Memahami perbedaan ini membantu saat kamu membaca berita atau memilih alat.
-
-## Go deeper: dari tebakan token ke sampling, dan kapan jangan pakai LLM
-
-Inti yang sering terlewat: pada tiap langkah model tidak menghasilkan satu kata, melainkan sebaran kemungkinan atas token berikutnya. Lalu satu token diambil dari sebaran itu. Pengaturan seperti temperature mengubah seberapa acak pengambilan itu. Menurut panduan OpenAI, nilai 0 cocok untuk tugas faktual seperti ekstraksi data, sedangkan nilai tinggi menghasilkan keluaran lebih acak. Tidak semua aplikasi menyediakan pengaturan ini; biasanya hanya lewat API.
-
-Untuk merasakan idenya, jalankan model tebak-kata paling sederhana, yaitu bigram. Ini hanya mainan, jauh lebih kecil dari LLM, tetapi prinsip "pilih kata berikutnya dari pola yang dipelajari" sama. Panduan Google tentang LLM juga memakai n-gram sebagai pengantar.
-
-```python
-import random
-from collections import defaultdict
-
-# Ganti dengan teks latihanmu sendiri (semakin banyak semakin baik)
-teks = "saya suka kopi hitam dan saya suka teh manis dan kopi hitam enak"
-kata = teks.split()
-
-tabel = defaultdict(list)           # kata -> daftar kata yang pernah menyusul
-for a, b in zip(kata, kata[1:]):
-    tabel[a].append(b)
-
-def lanjut(mulai, panjang=8, seed=1):
-    random.seed(seed)               # ganti seed untuk hasil berbeda
-    hasil = [mulai]
-    for _ in range(panjang):
-        pilihan = tabel.get(hasil[-1])
-        if not pilihan:             # kata terakhir belum pernah punya lanjutan
-            break
-        hasil.append(random.choice(pilihan))
-    return " ".join(hasil)
-
-print(lanjut("saya"))
+```text
+teks kamu
+   |
+   v
+[ 1. Tokenizer ]    "Kucing duduk" -> [Kucing][ duduk] -> angka
+   |
+   v
+[ 2. Transformer ]  banyak lapis; attention memilih token sebelumnya
+   |                yang penting untuk token berikutnya
+   v
+[ 3. Skor ]         satu skor untuk tiap kemungkinan token berikutnya
+   |
+   v
+[ 4. Pengambilan ]  softmax -> probabilitas -> pilih satu (temperature)
+   |
+   v
+token baru --> ditambahkan ke teks --> kembali ke langkah 1 (ulang)
 ```
 
-Ubah nilai seed dan lihat keluarannya berbeda. Itulah mengapa pertanyaan yang sama bisa dijawab berbeda. Model mainan ini cepat macet karena hanya melihat satu kata sebelumnya, sedangkan LLM melihat seluruh konteks.
+Setiap jawaban adalah putaran ini yang dijalankan berkali-kali. Pelatihan menentukan angka-angka di langkah 2. Sisanya urusan administrasi.
 
-Kerangka keputusan: kapan memakai LLM dan kapan alat lain?
+## Isi mesin, lapis demi lapis
 
-- **Pencarian biasa** jika kamu butuh fakta terbaru dengan sumber yang bisa dicek.
-- **Kalkulator atau spreadsheet** jika butuh angka pasti. LLM bisa keliru pada hitungan, jadi minta ia menulis rumusnya, lalu hitung di alat yang deterministik.
-- **Aturan tetap (rule-based)** jika hasil harus identik setiap kali, misalnya validasi format.
-- **LLM** jika tugasnya berbasis bahasa, toleran terhadap variasi, dan hasilnya akan kamu periksa.
+### Token: yang sebenarnya dibaca model
 
-Implikasi biaya dan batas: teks yang kamu kirim dan jawaban yang dihasilkan sama-sama dihitung dalam token, dan ada batas total per percakapan. Panduan Google menyebut bahwa untuk bahasa Inggris satu token kira-kira tiga perempat kata; rasio untuk bahasa Indonesia berbeda antarmodel, jadi ukur dengan pengukur token penyedia.
+Model tidak membaca kata seperti kamu. Teks dipotong menjadi **token**: kadang satu kata utuh, kadang bagian kata, tanda baca, atau spasi. Tiap token menjadi deretan angka. Batas, kecepatan, dan tagihan biasanya dihitung dalam token, bukan kata. Panduan [apa itu token](@guide:tokens) punya contohnya, dan [lembar contekan token](@res:tokens) gratis membantu memperkirakan biaya dan batas.
 
-Kapan penjelasan ini tidak berlaku: gambaran "prediksi token berikutnya" menyederhanakan banyak hal, misalnya penyesuaian setelah pelatihan awal dan alat tambahan seperti pencarian. Untuk sistem produksi, baca dokumentasi resmi model yang kamu pakai.
+### Attention: bagaimana "-nya" menemukan bendanya
 
-## Cara memanfaatkan LLM dengan bijak: lima langkah
+Penemuan kuncinya adalah **transformer**, diperkenalkan lewat makalah 2017 [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Mekanisme attention memungkinkan model menimbang token mana di depan yang paling penting untuk token berikutnya. Pada kalimat "Piala itu tidak muat di koper karena terlalu besar", attention membantu menghubungkan "terlalu besar" dengan piala, bukan koper. Menumpuk banyak lapis seperti ini membuat model sanggup menjaga benang sebuah esai sampai berparagraf-paragraf. Bagian inilah yang tidak bisa dijelaskan analogi keyboard.
 
-1. Tentukan tugas yang jelas dan tidak berisiko tinggi untuk memulai.
-2. Tulis prompt dengan tujuan, konteks, dan format yang diinginkan.
-3. Periksa hasilnya, terutama angka, nama, dan kutipan.
-4. Jangan kirim data sensitif; baca [panduan memakai AI dengan aman](@guide:safety).
-5. Simpan prompt yang berhasil sebagai template.
+### Pelatihan: dari mana angka-angka itu berasal
 
-Kamu juga bisa mulai membangun intuisi dengan memahami satuan dasarnya. Untuk itu, ambil [lembar token gratis](@res:tokens), lalu coba hitung berapa token yang dipakai paragraf pertama dari artikel ini. Penjelasan resmi tentang token dan model tersedia di dokumentasi penyedia, dan tentang halaman situs ini kamu bisa baca di [tentang kami](@page:about).
+Pelatihan berlangsung bertahap, dan rinciannya berbeda antarperusahaan.
 
-## Contoh nyata: satu prompt, dua hasil
+| Tahap | Yang terjadi | Dampak |
+| --- | --- | --- |
+| Pra-pelatihan | Membaca teks sangat besar dan belajar menebak token berikutnya | Kemampuan bahasa, pengetahuan luas |
+| Penyetelan instruksi | Dilatih dengan contoh pertanyaan dan jawaban yang baik | Menjalankan permintaan, bukan sekadar melanjutkan teks |
+| Pelatihan umpan balik | Umpan balik manusia atau otomatis meranking jawaban; model diarahkan ke yang disukai | Lebih membantu, lebih aman, format lebih rapi |
+| Evaluasi | Tim menguji kesalahan, bias, dan penyalahgunaan | Perbaikan dan versi baru |
 
-Misalkan kamu menulis "Ceritakan tentang Borobudur". Model akan menebak token demi token dan kemungkinan menghasilkan ringkasan umum. Sekarang tulis "Jelaskan Borobudur dalam tiga kalimat untuk siswa SD, dengan satu fakta menarik". Prompt kedua menyempitkan kemungkinan token berikutnya sehingga jawabannya lebih terarah. Ini menunjukkan mengapa cara kita menulis masukan berpengaruh besar, dan mengapa mengecek fakta yang disebutkan tetap perlu, apalagi untuk tanggal atau angka.
+Makalah tentang [melatih model mengikuti instruksi dengan umpan balik manusia](https://arxiv.org/abs/2203.02155) menggambarkan satu cara berpengaruh untuk tahap umpan balik. Untuk dasar yang lebih luas, ada [panduan Google tentang LLM](https://developers.google.com/machine-learning/resources/intro-llms) dan [ikhtisar model Claude](https://platform.claude.com/docs/en/about-claude/models/overview) sebagai contoh dokumentasi penyedia.
 
-Contoh ini juga memperlihatkan bahwa model tidak "membuka buku" saat menjawab. Ia menyusun jawaban dari pola yang telah dipelajari. Bila kamu butuh ketepatan tinggi, tempelkan bahan rujukan ke dalam prompt agar model mengacu padanya.
+### Mengapa sebuah esai bisa muncul
 
-## Mitos umum tentang LLM
+Agar pandai menebak token berikutnya di miliaran kalimat, model harus menangkap tata bahasa, gaya, fakta umum, struktur argumen, dan format kode. Esai tidak direncanakan seperti rencana manusia. Ia muncul dari ribuan pilihan token yang terinformasi, masing-masing dipengaruhi semua yang sebelumnya. Itu juga menjelaskan mengapa model bisa memulai kalimat dengan yakin lalu terjebak argumennya sendiri: ia tidak selalu tahu akhirnya ketika menulis awalnya.
 
-- **"LLM mencari jawaban di internet."** Tidak selalu. Model dasar menghasilkan jawaban dari pola yang dipelajari; pencarian web adalah fitur tambahan pada sebagian aplikasi.
-- **"LLM punya perasaan dan niat."** Tidak ada bukti ilmiah yang mapan untuk itu. Ia menghasilkan teks berdasarkan pola.
-- **"Makin panjang jawaban, makin benar."** Panjang tidak menjamin akurasi.
-- **"Semua LLM sama saja."** Tidak. Model berbeda dalam kemampuan, kebijakan data, dan fitur.
+## Lihat sendiri bagaimana token dipilih
+
+Model mengeluarkan skor (logit) untuk setiap kemungkinan token berikutnya. Softmax mengubah skor menjadi probabilitas, dan temperature menskalakannya sebelum satu token dipilih. Ini jalan di Python 3 mana pun. Skornya karangan untuk ilustrasi, bukan dari model sungguhan:
+
+```python
+import math, random
+
+def softmax(logits, temperature=1.0):
+    scaled = [x / temperature for x in logits]
+    m = max(scaled)                      # kurangi maks agar stabil secara numerik
+    exps = [math.exp(x - m) for x in scaled]
+    total = sum(exps)
+    return [e / total for e in exps]
+
+tokens = ["tikar", "lantai", "sofa", "demokrasi"]
+logits = [4.0, 3.0, 2.5, -2.0]          # skor karangan
+for t in (0.2, 1.0, 2.0):
+    print(t, [f"{w}:{p:.2f}" for w, p in zip(tokens, softmax(logits, t))])
+print(random.choices(tokens, weights=softmax(logits, 1.0))[0])
+```
+
+Pada temperature 0,2 "tikar" mendapat sekitar 0,99; pada 2,0 turun ke sekitar 0,47 dan kata yang kecil kemungkinannya mendapat bagian lebih besar. Temperature rendah membuat keluaran lebih stabil, yang tinggi lebih bervariasi. Bahkan pada pengaturan sangat rendah, model yang di-host sering tidak sepenuhnya bisa direproduksi, jadi jangan membuat uji yang menuntut teks identik dua kali. [Panduan prompt](@guide:prompts) menunjukkan cara bereksperimen dengan pengaturan ini.
+
+## Di mana analogi patah: batas dan alat yang tepat
+
+**Apa yang bukan LLM.** Ia bukan mesin pencari: kecuali tersambung ke alat pencarian atau dokumen, ia menghasilkan teks dari pola, bukan mencari rujukan. Ia bukan basis data fakta: ia menyimpan pola statistik, sehingga bisa mencampur atau mengarang detail. Kefasihannya adalah sifat tulisannya, bukan jaminan akurasi. Kerangka seperti [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) mengingatkan agar risiko ini dikelola, bukan diabaikan.
+
+**Mengapa ia mengarang.** Tujuannya adalah kelanjutan yang masuk akal, jadi ketika informasi andal tidak ada, teks yang paling masuk akal bisa salah. Lebih mungkin terjadi pada fakta langka, peristiwa terbaru, kutipan persis, angka, dan referensi. Lihat [halusinasi AI](@guide:hallucination).
+
+**Ingatan adalah jendela konteks.** Model hanya "melihat" token di dalam jendelanya: pesanmu, balasannya, serta berkas atau hasil alat. Ia tidak membawa ingatan tersembunyi dari chat lalu kecuali fitur memori aktif. Lihat [jendela konteks](@guide:context).
+
+**Biaya dan batas pengetahuan.** Pada desain transformer standar, kerja attention tumbuh lebih cepat daripada linear terhadap panjang masukan, salah satu sebab masukan panjang lebih mahal dan lebih lambat. Penyedia menagih per token dan menerbitkan harga terkini. Model juga tidak tahu apa pun setelah data pelatihannya berakhir kecuali ada alat yang memasoknya.
+
+| Pekerjaan | Paling cocok | Alasan |
+| --- | --- | --- |
+| Menyusun draf, menulis ulang, merangkum teks yang diberikan | LLM | Bahasa adalah kekuatannya |
+| Mencari fakta terbaru | Mesin pencari, atau LLM dengan pencarian | Butuh sumber segar yang bisa dikutip |
+| Hitungan, tanggal, jumlah yang pasti | Kode atau kalkulator | Deterministik dan bisa diuji |
+| Jawaban dari dokumenmu | LLM plus pengambilan dokumen ([RAG](@guide:rag)) | Memberinya teks yang tepat untuk dibaca |
+
+Kebiasaan praktis mengikuti mekanismenya: bersikap spesifik (lihat [menulis prompt yang lebih baik](@guide:prompts) dan [OpenAI tentang praktik terbaik prompt](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api)), sertakan teks sumber saat fakta penting, periksa nama, angka, tanggal, dan kutipan, dan perlakukan jawaban pertama sebagai draf. Bila model diberi alat untuk bertindak, itu masuk wilayah [agen AI](@guide:agents), dan kebiasaan di [memakai AI dengan aman](@guide:safety) makin penting.
+
+**Kapan ini tidak berlaku.** Gambaran "menebak token berikutnya" akurat untuk mekanisme inti, tetapi produk nyata menambahkan tahap pelatihan, alat, pencarian, dan kadang langkah penalaran tambahan. Untuk sistem seperti itu, "ia hanya menebak kata berikutnya" meremehkan apa yang dilakukan produknya, sedangkan "ia memahami" melebih-lebihkan. Ukuran model sering tidak dipublikasikan, jadi skeptislah pada satu angka parameter yang dikutip.
+
+## Latihan dengan token
+
+Cara tercepat merasakan cara kerja LLM adalah melihat token dan konteks dalam praktik. Buka [lembar contekan token](@res:tokens) gratis kami, coba satu prompt milikmu, dan lihat bagaimana pesan lebih panjang memakai lebih banyak jendela. Setelah itu, prediksi token berikutnya tak lagi abstrak.
 
 ## Poin penting
 
-- LLM atau model bahasa besar adalah sistem AI yang dilatih dari banyak teks untuk memahami dan menghasilkan bahasa.
-- Inti cara kerjanya adalah memprediksi token berikutnya berulang kali sampai jawaban selesai.
-- Kekuatannya ada pada tugas bahasa; kelemahannya mencakup halusinasi, batas konteks, dan batas pengetahuan.
-- LLM berbeda dari chatbot dan agen: LLM adalah mesinnya, yang lain adalah lapisan di atasnya.
-- Uji pada tugas nyata, periksa hasilnya, dan jaga data sensitif.
+- LLM adalah model bahasa besar yang dilatih menebak token berikutnya dalam teks.
+- Attention terhadap token sebelumnya, diulang dalam putaran, mengubah prediksi menjadi esai, kode, dan percakapan.
+- Pelatihan memadukan membaca teks dalam jumlah besar dengan contoh instruksi dan umpan balik.
+- LLM bukan mesin pencari atau basis data, dan teks yang fasih tetap bisa salah.
+- Beri konteks dan teks sumber, lalu verifikasi detail penting.
 
 ## FAQ
 
-### LLM adalah singkatan dari apa?
+### Apa itu LLM dengan kata sederhana?
 
-LLM adalah singkatan dari large language model, yang dalam bahasa Indonesia sering disebut model bahasa besar. Istilah ini merujuk pada model AI yang dilatih dengan banyak teks untuk bekerja dengan bahasa.
+LLM adalah program komputer yang dilatih dari teks dalam jumlah sangat besar untuk menebak kelanjutan sebuah kalimat. Dengan melakukannya berulang kali, ia bisa menjawab pertanyaan, merangkum, menerjemahkan, dan menulis. Ia tidak mencari jawaban kecuali tersambung ke alat.
 
-### Apakah ChatGPT sama dengan LLM?
+### Apakah ChatGPT itu LLM?
 
-Tidak persis. ChatGPT adalah aplikasi atau produk yang memakai LLM di belakangnya. Model dan aplikasinya bisa diperbarui dengan cara berbeda, sehingga tampilan yang kamu lihat bukan hanya modelnya.
+ChatGPT adalah produk obrolan yang dibangun di atas model bahasa besar. Modelnya adalah mesin; aplikasinya menambahkan antarmuka chat, aturan keamanan, dan kadang alat seperti pencarian atau pembaca berkas. Claude dan Gemini bekerja serupa.
 
-### Apakah LLM benar-benar memahami apa yang kukatakan?
+### Bagaimana LLM belajar?
 
-Model memproses pola bahasa dengan sangat baik sehingga responsnya terasa memahami. Seberapa jauh itu setara dengan pemahaman manusia masih diperdebatkan. Secara praktis, perlakukan jawabannya sebagai draf yang perlu diperiksa.
+Pertama mereka belajar pola bahasa dengan menebak teks dari kumpulan data sangat besar. Lalu mereka disetel dengan contoh jawaban baik dan umpan balik agar mengikuti instruksi dan berperilaku lebih membantu. Tiap perusahaan berbeda metode dan jarang membuka semua rincian.
 
-### Mengapa LLM kadang memberi jawaban salah dengan percaya diri?
+### Mengapa LLM salah soal fakta?
 
-Karena ia menghasilkan teks yang paling mungkin secara pola, bukan memeriksa kebenaran lewat sumber. Ketika pengetahuan kurang, ia tetap bisa menghasilkan kalimat yang masuk akal tetapi keliru. Karena itu verifikasi penting.
+Mereka menghasilkan teks yang masuk akal, bukan mengambil fakta terverifikasi. Bila informasi langka, hilang, atau ambigu, kelanjutan paling masuk akal bisa keliru. Beri model bahan sumber dan verifikasi apa pun yang penting.
 
-### Apakah saya perlu belajar matematika untuk memahami LLM?
+### Apakah LLM berpikir atau memahami?
 
-Untuk memakainya, tidak. Pemahaman konsep seperti token, konteks, dan prompt sudah cukup. Matematika baru diperlukan jika kamu ingin membangun atau melatih model sendiri.
+Ini diperdebatkan. Ia bisa mengerjakan tugas yang tampak seperti penalaran, tetapi bekerja dengan memproses angka yang dipelajari dari teks dan bisa gagal dengan cara mengejutkan. Paling aman memperlakukannya sebagai alat teks yang kuat dan hasilnya kamu periksa, bukan pikiran yang tak pernah salah.

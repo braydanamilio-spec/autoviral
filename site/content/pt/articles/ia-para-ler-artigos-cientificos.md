@@ -16,154 +16,157 @@ related: hallucination, rag, context, prompts
 level: Intermediário
 value: A copy-paste quote-then-Ctrl+F prompt plus a tested Crossref DOI check script, with the DataCite and wrong-paper failure modes most citation checklists miss.
 verified: 2026-12-02
+format: troubleshooting
+opening: command-or-code
 ---
 
-Na véspera da entrega do projeto, a Camila abriu um artigo de quarenta páginas cheio de termos que ela nunca tinha visto. Colou o texto em um assistente e recebeu um resumo lindo, com três citações que "sustentavam" o argumento. Só que, ao procurar uma delas na biblioteca da faculdade, não achou nada: o título parecia real, os autores pareciam reais, mas o artigo não existia. A lição que ela tirou serve para qualquer pessoa: usar **IA para ler artigos científicos** é muito útil, desde que você nunca confie em uma referência sem conferir.
-
-Este guia mostra como ler um artigo em camadas com ajuda de IA, que perguntas fazer, como evitar resumos que distorcem o texto e como verificar cada citação. A ideia não é terceirizar a leitura, e sim usar a IA como um tutor paciente que acelera a compreensão enquanto você continua responsável pelo conteúdo.
-
-## Por que a IA ajuda (e onde ela falha)
-
-Artigos científicos são densos: vocabulário técnico, estrutura rígida, muitos números e referências cruzadas. Um assistente de IA é bom em explicar termos, reorganizar ideias, comparar abordagens e responder perguntas sobre o texto que você forneceu. Para quem lê em um segundo idioma, também ajuda a destravar trechos difíceis.
-
-As falhas são conhecidas:
-
-- **Referências inventadas.** Modelos de linguagem geram texto plausível. Se você pedir "cite fontes" sem fornecer nenhuma, ele pode produzir títulos, autores e até DOIs que parecem corretos e não existem. Entenda o fenômeno em nosso guia sobre [alucinações de IA](@guide:hallucination).
-- **Resumo que simplifica demais.** Limitações, amostras pequenas e ressalvas dos autores costumam ser as primeiras a sumir.
-- **Números trocados.** Valores de tabelas podem ser copiados errado ou misturados.
-- **Texto incompleto.** Se o PDF tem colunas, fórmulas ou tabelas, a extração pode embaralhar o conteúdo.
-
-## O método das camadas
-
-Em vez de pedir "resuma este artigo", leia em camadas. Cada camada tem um objetivo e um tipo de pergunta.
-
-1. **Camada 1: triagem.** Leia você mesmo o título, o resumo (*abstract*) e as conclusões. Pergunte à IA: "Em linguagem simples, que pergunta este artigo tenta responder e para quem ele é relevante?" Decida se vale continuar.
-2. **Camada 2: estrutura.** Peça um mapa do artigo: objetivo, método, dados, principais resultados, limitações. Confirme cada item voltando ao texto.
-3. **Camada 3: método.** É aqui que se avalia a qualidade. Pergunte: como foram escolhidos os participantes ou os dados? Há grupo de controle? O que os autores dizem que não conseguiram medir?
-4. **Camada 4: termos e contexto.** Peça explicações de conceitos desconhecidos com exemplos do cotidiano. Anote os termos para pesquisar em fontes confiáveis.
-5. **Camada 5: suas anotações.** Escreva com suas palavras o que o artigo mostra e o que não mostra. Se não consegue explicar sem olhar, volte à camada 2 ou 3.
-
-## Como fornecer o artigo para a IA
-
-Muitos assistentes aceitam envio de PDF, mas as regras variam por serviço e plano. A [página de ajuda do Claude](https://support.claude.com/en/articles/8241126) sobre envio de arquivos, por exemplo, descreve tipos aceitos e limites, que podem mudar. Já o [NotebookLM](https://notebooklm.google/), do Google, foi pensado para trabalhar a partir das fontes que você adiciona. Antes de enviar, verifique:
-
-- **O arquivo é seu direito de uso?** Artigos de acesso aberto e materiais da sua instituição costumam ser seguros; documentos confidenciais ou sob embargo, não.
-- **O texto está legível?** PDFs escaneados em imagem podem render uma leitura ruim.
-- **O artigo cabe no limite?** Textos muito longos podem ser cortados ou perder detalhes. Entenda isso em nosso guia sobre [janela de contexto](@guide:context).
-
-Quando a IA responde com base no documento que você enviou, ela fica mais ancorada no texto. Essa ideia de buscar no material antes de responder é explicada em [RAG para iniciantes](@guide:rag). Ainda assim, "ancorada" não significa "infalível".
-
-## Perguntas que funcionam bem
-
-Bons pedidos dão papel, contexto e formato. Veja alguns modelos para adaptar, e confira mais técnicas em nosso guia de [prompts](@guide:prompts):
-
-- "Com base apenas no texto enviado, liste os objetivos, o método e os principais resultados. Para cada item, indique em qual seção do artigo isso aparece."
-- "Quais limitações os próprios autores reconhecem? Se o texto não menciona, diga 'não informado'."
-- "Explique o termo X como se eu fosse estudante do primeiro ano, usando um exemplo."
-- "Que perguntas um revisor crítico faria sobre o método?"
-
-A parte "com base apenas no texto" e a permissão de responder "não informado" reduzem a chance de a IA preencher lacunas com suposições.
-
-## A regra de ouro: verifique toda citação
-
-Esta é a parte que a Camila aprendeu do jeito difícil. Para qualquer referência que apareça em um resumo, siga este roteiro:
-
-1. **Procure o título exato** em uma base confiável, como o catálogo da sua biblioteca, o Google Acadêmico, o Semantic Scholar ou o site da editora.
-2. **Confira o DOI.** Cole o DOI em doi.org ou consulte os metadados na [API pública da Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/). Se o DOI não existe ou aponta para outro trabalho, descarte a referência.
-3. **Confirme autores, ano e revista** com a página oficial do artigo.
-4. **Abra o artigo e encontre o trecho** que supostamente sustenta a afirmação. Citações corretas podem ser usadas de forma errada.
-5. **Registre o link** na sua lista de leituras.
-
-Se alguma etapa falhar, a referência não entra no seu trabalho. Sem exceções.
-
-### Referência que existe, mas não diz o que a IA disse
-
-Há um erro mais sutil do que a referência inventada: o artigo existe, mas não afirma aquilo que o resumo atribui a ele. Só a leitura do trecho original resolve. Por isso a etapa 4 é a mais importante.
-
-## Tabela: tarefa, ajuda da IA e verificação
-
-| Tarefa | Como a IA ajuda | Como verificar |
-| --- | --- | --- |
-| Entender termos | Explica com exemplos | Conferir em dicionário técnico ou manual |
-| Resumir seções | Condensa o texto enviado | Reler a seção original |
-| Comparar artigos | Organiza semelhanças e diferenças | Checar números nas tabelas dos artigos |
-| Sugerir leituras | Dá palavras-chave de busca | Buscar em bases acadêmicas, nunca copiar referências |
-| Traduzir trechos | Facilita a leitura | Comparar termos técnicos com o original |
-
-## Integridade acadêmica e privacidade
-
-Usar IA para entender um artigo é diferente de usar IA para escrever o seu texto e atribuir a si o resultado. Siga as regras da sua instituição e das revistas em que pretende publicar, e declare o uso de ferramentas quando exigido. Evite enviar manuscritos inéditos, dados de pacientes ou material sob confidencialidade a serviços cujas políticas de dados você não conhece. Nosso texto sobre [uso seguro de IA](@guide:safety) detalha esses cuidados, e o [aviso legal](@page:disclaimer) lembra que este site não substitui orientação profissional.
-
-## Rotina rápida de leitura
-
-- Faça a triagem sozinho antes de pedir qualquer resumo.
-- Envie o texto e peça respostas com indicação da seção.
-- Anote dúvidas e confirme no original.
-- Verifique cada referência antes de citá-la.
-- Guarde um arquivo com o que você leu, as fontes e as suas conclusões.
-
-## Para ir mais fundo: verificação que você consegue rodar
-
-**1. Obrigue a IA a mostrar a frase.** Resumos em prosa escondem erros. Peça citação literal e confira com a busca do leitor de PDF (Ctrl+F). Se a frase não for encontrada, a afirmação não está sustentada.
-
-```
-Com base APENAS no PDF enviado, responda à pergunta abaixo.
-Para cada afirmação, copie a frase literal do artigo entre aspas e informe
-a seção e a página. Se não houver frase que sustente, escreva "não encontrado".
-Não cite nenhum trabalho que não esteja nas referências do próprio PDF.
-Pergunta: [SUA PERGUNTA]
-```
-
-**2. Cheque o DOI por script.** Este comando consulta a API pública da Crossref (o DOI de exemplo vem da própria documentação deles; troque pelo que você quer conferir):
-
 ```bash
-DOI="10.1128/mbio.01735-25"   # troque pelo DOI a conferir
-curl -s -o r.json -w "HTTP %{http_code}\n" "https://api.crossref.org/works/$DOI"
-python3 -c "import json;m=json.load(open('r.json'))['message'];print(m['title'][0],'|',m.get('container-title'),'|',m['issued']['date-parts'][0][0])"
+DOI="10.1038/s41598-023-41032-5"   # troque pelo DOI que você recebeu
+curl -s "https://api.crossref.org/works/$DOI" | python3 -c "
+import sys, json; m = json.load(sys.stdin)['message']
+print(m['title'][0], '|', m['container-title'][0], '|', m['issued']['date-parts'][0][0])"
 ```
 
-Testamos o comando em 2026-12-02: um DOI real devolveu HTTP 200 com título, revista e ano, e um DOI inexistente devolveu 404. Compare título, revista e ano com o que a IA informou. Para pedidos em volume, a documentação da Crossref explica o uso educado da API.
+Com esse DOI, o comando deve imprimir "Fabrication and errors in the bibliographic citations generated by ChatGPT", Scientific Reports, 2023. Se a referência que o seu chatbot entregou não volta assim, você encontrou o primeiro sintoma desta página.
 
-**Pontos cegos do método:**
+**IA para ler artigos científicos** funciona bem como guia de leitura e mal como fonte. Esta página está organizada por sintoma: o que você vê, as causas prováveis da mais para a menos comum, como confirmar qual é e a correção. Passe os olhos pelos títulos, vá ao que combina com o seu problema e use as seções finais para os hábitos que evitam quase tudo. Serve para estudantes, analistas e curiosos, com qualquer assistente capaz, de preferência um que trabalhe a partir de documentos que você fornece.
 
-- **404 nem sempre é invenção.** A Crossref cobre os DOIs registrados por ela; preprints e dados costumam ter DOI de outra agência (como a DataCite). Teste também em doi.org e na página do repositório.
-- **DOI real, artigo errado.** A IA pode juntar o título de um trabalho com o DOI de outro. Por isso comparar o título devolvido é obrigatório.
-- **Artigo retratado.** Confira na página da editora se há aviso de retratação antes de citar.
-- **PDF com duas colunas ou tabelas** pode ser lido fora de ordem. Se um número parece estranho, abra a página e olhe a tabela.
-- **Documento longo demais.** Quanto mais texto, mais fácil perder trechos do meio, efeito descrito no estudo [Lost in the Middle](https://arxiv.org/abs/2307.03172). Faça perguntas por seção.
+Por que essas falhas acontecem é assunto do guia sobre [alucinações de IA](@guide:hallucination): o modelo produz texto com cara de provável, e uma referência tem um padrão previsível de autores, título, revista e ano.
 
-**Quando ler o artigo inteiro em vez de usar IA.** Se a decisão tem consequência (prática clínica, política pública, revisão sistemática, meta-análise, replicação de método), a IA serve só como apoio de vocabulário. E se o artigo é curto e você domina o tema, a triagem sozinho costuma ser mais rápida.
+## Sintoma 1: uma referência que você não encontra
 
-**Quando este conselho NÃO se aplica.** O roteiro assume que você tem o texto do artigo. Sem o texto (só o título), qualquer "resumo" da IA vem do que ela aprendeu em treino e não do artigo, e deve ser tratado como palpite. Também não substitui as regras da sua instituição sobre uso de IA.
+*O assistente entregou uma citação elegante. Você procura e não aparece nada.*
 
-Para ter um passo a passo de conferência sempre à mão, baixe o [checklist de checagem de fatos em IA](@res:hallucination) e use-o a cada vez que for citar algo que a IA mencionou.
+**Causas prováveis, da mais para a menos comum:**
+
+1. A entrada foi inventada: título plausível, autores com nome verossímil e uma revista real.
+2. Foi montada errado: autor e revista reais ligados ao artigo, ao ano ou às páginas errados.
+3. É real, mas com detalhes ligeiramente errados, como um erro de digitação no DOI ou no título.
+4. É real, mas não tem DOI, ou o DOI foi registrado por uma agência que não é a Crossref (por exemplo, a DataCite, comum em preprints e conjuntos de dados).
+
+**Como confirmar.** Busque o título exato entre aspas num índice acadêmico ou no catálogo da biblioteca. Consulte o DOI com o comando acima, no [buscador de metadados da Crossref](https://search.crossref.org/) ou em doi.org. Depois confira se autores, ano, revista e páginas batem. Um 404 da API só diz que a Crossref não tem aquele DOI: pode ser erro de digitação, DOI inventado ou outra agência, então busque também pelo título. DOI ausente é motivo para investigar mais, não prova de invenção.
+
+**Correção.** Se duas ou três buscas não acham a referência, trate-a como não confiável e tire do texto. Nunca cite o que você não abriu; cite o original, não a descrição que a IA fez dele. Um estudo de Walters e Wilder na [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) examinou citações bibliográficas geradas pelo ChatGPT e encontrou fabricação e erros; leia o artigo para ver as taxas exatas e os modelos testados. As ferramentas melhoram, o hábito continua. O nosso [checklist de checagem de fatos em IA](@res:hallucination) transforma a conferência em rotina imprimível.
+
+## Sintoma 2: resumo que soa bem, mas parece raso ou torto
+
+*A visão geral é bem escrita, mas deixa de fora as limitações, ou você não sabe de onde saiu cada afirmação.*
+
+**Causas prováveis:**
+
+1. Você pediu "um resumo" de um artigo longo, e o modelo borrou ou pulou detalhes.
+2. Só o *abstract* foi usado, então o resumo repete o abstract.
+3. Não havia instrução para sinalizar lacunas, e a informação ausente foi preenchida com naturalidade.
+
+**Como confirmar.** Escolha três afirmações do resumo e tente achá-las no PDF. Se não as encontra rápido, o resumo não está ancorado.
+
+**Correção: leia em três camadas, cada uma com uma checagem embutida.**
+
+*Camada 1, o mapa.* Cole o abstract e os títulos das seções e pergunte: "Em linguagem simples, que pergunta este artigo faz, o que os autores fizeram e o que dizem ter encontrado? Use apenas o texto que colei." Abra o artigo e confira o abstract você mesmo. Cinco minutos aqui mostram se o artigo importa.
+
+*Camada 2, a estrutura.* Envie ou cole o texto completo (ou uma seção por vez, se for longo) e use o pedido de extração da seção "Para ir mais fundo", que exige página ou seção e a resposta "não informado" quando o artigo se cala.
+
+*Camada 3, o argumento.* Faça perguntas que obriguem a pensar: "Que premissas precisariam ser verdadeiras para esta conclusão valer?", "O que um revisor cético perguntaria sobre a amostra ou o método?", "Quais afirmações foram medidas diretamente e quais são interpretação?" Trate as respostas como perguntas para levar de volta ao artigo, não como veredito. Instruções claras importam em todas as camadas; veja o guia de [prompts](@guide:prompts).
+
+## Sintoma 3: números que não batem com o PDF
+
+*O modelo cita um tamanho de amostra, uma porcentagem ou um valor de p, e o artigo mostra outra coisa.*
+
+**Causas prováveis:**
+
+1. Uma tabela ou equação do PDF foi lida errado na extração do texto.
+2. O modelo misturou um número do abstract com um dos resultados, ou de outro experimento do mesmo artigo.
+3. O modelo arredondou ou "arrumou" o valor.
+
+**Como confirmar.** Abra o PDF na página citada e compare a olho. Peça ao modelo a frase exata entre aspas, com a localização.
+
+**Correção.** Verifique todo número que for usar. Ferramentas que trabalham a partir dos seus documentos recuperam trechos antes de responder, então uma pergunta vaga pode puxar o trecho errado. Faça perguntas estreitas ("Qual é o tamanho da amostra no experimento principal, e em que página?") e confira figuras e tabelas diretamente, porque tabelas e equações são onde o texto do PDF mais quebra. Documentos longos pioram o problema, efeito descrito no estudo [Lost in the Middle](https://arxiv.org/abs/2307.03172); veja também a explicação sobre [janela de contexto](@guide:context) e faça perguntas por seção.
+
+## Sintoma 4: a resposta não é sobre o seu artigo
+
+*Ela descreve um estudo plausível, mas não o que você enviou, ou cita coisas que não estão no seu texto.*
+
+**Causas prováveis:**
+
+1. O artigo não entrou de fato no pedido, ou entrou só em parte (o [envio de arquivos](https://support.claude.com/en/articles/8241126) tem tipos aceitos e limites que variam por serviço e plano).
+2. A pergunta era geral, e o modelo respondeu com a memória do treino.
+3. Você pediu que ele lembrasse artigos "de cabeça" ou procurasse trabalhos relacionados.
+4. O PDF é escaneado em imagem e o texto não foi lido.
+
+**Como confirmar.** Peça uma citação literal com página ou seção. Se ele não consegue, não está lendo o seu texto.
+
+**Correção.** Leve as fontes até a IA, não o contrário. Encontre artigos numa base da biblioteca, num buscador acadêmico ou num gerenciador de referências, baixe você mesmo e entregue à ferramenta. É a ideia por trás da [geração aumentada por recuperação](@guide:rag): o modelo responde a partir de texto recuperado, não de memória difusa. Ferramentas ancoradas nas fontes facilitam isso: o [NotebookLM](https://notebooklm.google/), do Google, [responde com base nas fontes enviadas e mostra citações](https://support.google.com/notebooklm/answer/16179559) (nomes de produto mudam, confira a página atual). Recuperar não é mágica: pode perder um trecho, e o resumo ainda pode borrar nuances.
+
+## Sintoma 5: artigo real que não diz aquilo
+
+*A citação resolve, mas a afirmação que você ligou a ela não está no artigo.*
+
+**Causas prováveis:**
+
+1. O artigo foi citado por algo que ele não afirma, em geral por leitura só do abstract.
+2. É um preprint citado como se fosse revisado por pares.
+3. Foi corrigido ou retratado.
+
+**Como confirmar.** Abra o artigo e ache a frase que sustenta a sua afirmação. Veja na página da editora se há aviso de correção ou retratação e qual é o status de revisão por pares.
+
+**Correção.** Escreva as notas com as suas palavras, a partir do próprio artigo, e junte a citação literal e a página a cada afirmação. Se a evidência não está lá, mude a afirmação, não a citação.
+
+## Para ir mais fundo: pedido de extração, escolha da ferramenta e integridade
+
+**Pedido de extração para a camada 2:**
+
+```text
+Com base APENAS no texto do artigo colado, preencha esta tabela. Escreva "não informado" se o texto não disser.
+Pergunta | Desenho do estudo | Amostra (tamanho, quem) | Resultado principal com os números exatos | Limitações declaradas pelos autores
+Em cada célula, acrescente a seção ou a página e uma citação literal curta entre aspas.
+Não cite nenhum trabalho que não esteja nas referências do próprio texto.
+```
+
+**Qual ferramenta para qual tarefa**
+
+| Tarefa | Escolha mais segura | Motivo |
+| --- | --- | --- |
+| Extrair afirmações de um artigo que você tem | Ferramenta ancorada nas fontes ou texto colado | A evidência está diante do modelo |
+| Achar trabalhos relacionados | Buscador acadêmico ou base da biblioteca | Um chatbot pode inventar títulos |
+| Conferir uma referência | Crossref ou página da editora | Independe do chatbot |
+| Avaliar a qualidade do estudo | Você, com uma lista de verificação de métodos | Exige julgamento da área |
+
+Dar ao modelo um papel, um formato e regras como "diga 'não informado' se o artigo não disser" é prática padrão; mais técnicas no guia de [prompts](@guide:prompts). Opções gratuitas de assistente estão em [ferramentas de IA grátis](@guide:free-workflow).
+
+**Integridade e privacidade.** Universidades e revistas têm políticas sobre uso de IA, e elas diferem. Leia a da sua instituição, declare o uso quando exigido e nunca apresente texto gerado como análise sua. Se o artigo está em revisão por pares, sob acordo de confidencialidade ou contém dados pessoais (como dados de pacientes), veja se enviá-lo a uma ferramenta de terceiros é permitido. O guia de [uso seguro de IA](@guide:safety) detalha esses cuidados.
+
+**Quando este conselho NÃO se aplica.** Para um artigo curto e familiar, a rotina completa é exagero: leia você mesmo. Revisões sistemáticas e pesquisa clínica ou jurídica têm métodos e regras de relato formais que um resumo de IA não substitui. E o roteiro assume que você tem o texto: sem ele (só o título), qualquer "resumo" vem do que o modelo aprendeu no treino e deve ser tratado como palpite.
+
+## Faça disso um hábito
+
+Você não precisa de ferramenta nova todo mês; precisa de uma rotina que previna os cinco sintomas. Use um modelo de anotação com campos para pergunta, método, resultados, limitações, citação, página e "verificado: sim ou não", e preencha das camadas 1 a 3. Leia o abstract e a conclusão antes de envolver a IA, confira no PDF as três citações e números mais importantes e verifique cada referência antes de ela entrar no rascunho. Mantenha o checklist de checagem de fatos ao lado das anotações.
 
 ## Principais pontos
 
-- Leia em camadas: triagem, estrutura, método, termos e anotações próprias.
-- Peça respostas baseadas apenas no texto enviado e com indicação da seção.
-- Nunca use uma referência sem encontrá-la em uma base confiável e conferir o DOI.
-- Uma citação existente também pode ser usada de forma errada: leia o trecho original.
-- Respeite as regras de integridade acadêmica e de privacidade.
+- Use a IA para ler, reorganizar e questionar um artigo, não como fonte de referências.
+- Leia em três camadas: o mapa, a estrutura com citações e localização, e o argumento.
+- Abra sempre o PDF para conferir citações-chave, números e cada referência que pretende usar.
+- Leve as suas fontes à ferramenta; as ancoradas facilitam a conferência, mas não eliminam erros.
+- Siga a política de IA da sua instituição e cuidado com material confidencial ou inédito.
 
 ## FAQ
 
-### É seguro resumir artigos científicos com IA?
+### A IA resume artigos científicos com precisão?
 
-É útil para ganhar visão geral, mas não é seguro como única fonte. Resumos podem omitir limitações e trocar números. Use a IA como apoio e confirme os pontos importantes no texto original.
+Ela dá uma boa visão geral, sobretudo quando recebe o texto completo, mas pode borrar detalhes ou perder limitações. Peça citações com seção ou página e confira as importantes no PDF original.
 
-### A IA inventa referências bibliográficas?
+### Por que o ChatGPT inventa referências?
 
-Pode inventar, sim. Quando solicitada a citar fontes sem receber documentos, ela gera referências plausíveis que podem não existir. Por isso, toda referência precisa ser buscada e conferida em bases confiáveis.
+Um modelo de linguagem gera texto com cara de provável, e uma referência tem padrão previsível de autores, título, revista e ano. Sem uma fonte real à frente, ele produz uma entrada que cabe no padrão, mas não existe. Por isso toda referência precisa ser verificada.
 
-### Como verificar se um DOI é real?
+### Qual é a melhor IA para ler artigos científicos?
 
-Cole o DOI em doi.org e veja se ele leva ao artigo correto. Você também pode consultar os metadados na API pública da Crossref, que cobre os DOIs registrados por ela. Confirme título, autores e ano.
+Ferramentas que trabalham com documentos enviados e mostram de onde veio cada resposta, como o NotebookLM, facilitam a conferência. Assistentes gerais também servem se você colar o texto. Recursos e limites mudam: teste com um artigo curto e compare com a sua leitura.
 
-### Posso enviar um artigo em PDF para o ChatGPT, o Claude ou o NotebookLM?
+### Posso usar IA numa revisão de literatura?
 
-Em geral, sim, mas os tipos de arquivo, os limites e os recursos mudam por serviço e plano. Consulte a ajuda oficial de cada um e, se o material for confidencial, não envie.
+Pode usar para organizar notas, comparar artigos que você já reuniu e sugerir perguntas ou temas. Encontre e leia os artigos você mesmo, verifique cada citação e siga as regras de IA da sua instituição.
 
-### Qual a melhor ferramenta de IA para artigos científicos?
+### Como saber se uma referência é real?
 
-Não há uma resposta única. Ferramentas que respondem a partir dos documentos enviados costumam ser mais adequadas para leitura, enquanto bases acadêmicas são melhores para encontrar artigos. Compare as opções em nosso guia de [ferramentas de IA grátis](@guide:free-workflow).
+Busque o título exato, consulte o DOI em um serviço como a Crossref e confirme se autores, revista, ano e páginas batem. Depois abra o artigo e veja se ele realmente sustenta a afirmação que você vai citar.

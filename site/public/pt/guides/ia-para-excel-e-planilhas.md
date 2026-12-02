@@ -2,155 +2,148 @@
 
 > Aprenda a usar IA para Excel e Google Planilhas: explicar e corrigir fórmulas, limpar dados e conferir cada resultado antes de confiar nele.
 
-O Thiago recebeu uma planilha de vendas que o antigo responsável deixou para trás. Na coluna de preços, uma fórmula de PROCV devolvia valores que "pareciam ok", mas o total do mês não batia com o relatório do financeiro. Em vez de passar a tarde caçando o erro, ele colou a fórmula em um assistente de IA e pediu duas coisas: que explicasse o que ela fazia e onde podia estar errada. Em um minuto, apareceu o culpado: faltava o último argumento do PROCV, e a busca estava sendo feita de forma aproximada.
+**Mito: se a IA escreveu a fórmula e o Excel mostrou um número, o número está certo.** Não está. O Excel só confere se a fórmula é válida, não se ela significa o que você queria dizer. Uma fórmula pode rodar sem erro e ainda assim somar as linhas erradas, ignorar nomes com espaço no fim ou arredondar cedo demais. **IA para Excel** é ótima para explicar e rascunhar, e pouco confiável como juíza do próprio trabalho.
 
-Esse é o uso mais valioso de **IA para Excel**: não adivinhar números por você, mas explicar, corrigir e documentar fórmulas que você consegue testar. Neste guia, você vai ver como pedir bem, como validar o resultado, o que mudou com os recursos de IA dentro do próprio Excel e do Google Planilhas e quais cuidados tomar com dados sensíveis.
+Por isso esta página segue o jeito como o problema chega: por sintoma. Ache o que você está vendo, percorra as causas prováveis em ordem, confirme cada uma com um teste rápido e só então aplique a correção. Vale para Excel, Google Planilhas e programas parecidos.
 
-## O que a IA faz bem em planilhas
+| O que você vê | Vá para |
+| --- | --- |
+| `#VALOR!` em muitas linhas | Sintoma 1 |
+| Total que está errado em silêncio, ou certo só na linha 2 | Sintoma 2 |
+| `#N/D`, `#NOME?` ou fórmula colada que o Excel recusa | Sintoma 3 |
+| Nenhum erro, mas você não confia no resultado | Prove a correção |
 
-Assistentes de IA são bons em tarefas de linguagem, e fórmulas são, em boa parte, linguagem. Em geral, ajudam em:
+## Antes de tudo: o que entregar ao assistente
 
-- **Explicar** uma fórmula longa em português simples, passo a passo.
-- **Escrever** uma fórmula a partir de uma descrição ("some as vendas do vendedor da coluna A quando o mês for janeiro").
-- **Corrigir** erros como `#N/D`, `#VALOR!`, `#REF!` e `#DIV/0!`.
-- **Sugerir alternativas**, como trocar PROCV por PROCX ou por ÍNDICE com CORRESP.
-- **Documentar** a lógica da planilha para o próximo usuário.
-- **Planejar a limpeza** de dados: separar nomes, padronizar datas, remover espaços extras.
+O modelo não enxerga o seu arquivo. Sem contexto, ele chuta colunas, intervalos e tipos de dado. Entregue isto, com valores fictícios no lugar dos reais:
 
-Onde ela é fraca: fazer contas grandes de cabeça, "enxergar" uma planilha que você não mostrou, e afirmar com confiança uma fórmula que parece certa e calcula errado. É a mesma [alucinação](https://aistepguide.com/pt/guides/alucinacoes-de-ia-o-que-sao/) de sempre, só que com cara de matemática.
+```text
+Uso o Excel do Microsoft 365 em português do Brasil (separador de argumentos: ponto e vírgula).
+Aba "Vendas": coluna A com código do produto (texto), coluna B com quantidade (número, algumas vazias).
+Aba "Preços": código na A, preço unitário na B. A coluna C deve mostrar quantidade x preço
+e ficar vazia quando a quantidade estiver em branco.
+Fórmula atual: [cole aqui]. Erro exibido: [mensagem exata].
+Explique o que está errado, dê a fórmula corrigida para a linha 2 e três casos de teste que eu consiga conferir de cabeça.
+```
 
-## Dois caminhos: dentro da planilha ou no chat
+A última frase é a mais importante: ela obriga o assistente a dizer como é uma resposta certa. Envie no máximo dez linhas anonimizadas, troque nomes, e-mails e valores, veja as configurações de dados da ferramenta (a OpenAI explica as opções no [FAQ do plano gratuito do ChatGPT](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)) e siga as regras da sua empresa; o guia de [uso seguro de IA](https://aistepguide.com/pt/guides/como-usar-ia-com-seguranca/) detalha o que nunca colar. Para entender por que contexto muda o resultado, veja [como escrever melhores prompts](https://aistepguide.com/pt/guides/como-escrever-melhores-prompts/).
 
-### IA integrada ao programa
+Sobre IA dentro do programa: o [Copilot no Excel](https://support.microsoft.com/pt-br/excel/copilot/frequently-asked-questions-about-copilot-in-excel) exige assinatura qualificada, e a [ajuda do Gemini no Google Planilhas](https://support.google.com/docs/answer/14356410) mostra como pedir fórmulas pelo painel. As condições mudam por plano, conta e país (verificado em 2026-12-02), então confirme nas páginas oficiais. Sem nenhum dos dois, um chat gratuito resolve: veja o [fluxo com ferramentas grátis](https://aistepguide.com/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/).
 
-O Microsoft Excel tem o Copilot, e o Google Planilhas tem o Gemini. Ambos funcionam dentro da planilha, mas **a disponibilidade depende de assinatura, tipo de conta e país**. Segundo a [ajuda da Microsoft](https://support.microsoft.com/pt-br/excel/copilot/frequently-asked-questions-about-copilot-in-excel) (verificada em 2026-12-02), o Copilot no Excel exige uma assinatura qualificada, como certos planos do Microsoft 365 com créditos de IA, o Microsoft 365 Premium ou uma assinatura comercial do Copilot, e a disponibilidade varia conforme a licença. No Google, a [página de ajuda do Gemini no Planilhas](https://support.google.com/docs/answer/14356410) explica como pedir fórmulas pelo painel. Como esses requisitos mudam, confirme na página oficial o que vale para a sua conta.
+## Sintoma 1: `#VALOR!` em muitas linhas
 
-### Assistente de chat
+**Causas prováveis, das mais comuns para as menos**
 
-Qualquer assistente de chat consegue ajudar se você colar a fórmula, descrever as colunas e dar alguns exemplos de linhas. A vantagem é que funciona com qualquer versão do programa e você controla o que compartilha. A desvantagem é que a IA não vê o arquivo, então depende da qualidade da sua descrição. Há opções gratuitas nos assistentes mais conhecidos, como o plano gratuito do [ChatGPT](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq); veja nossa lista de [ferramentas de IA grátis](https://aistepguide.com/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/).
+1. Uma fórmula anterior devolve `""` (texto vazio). Texto não multiplica, e o resultado é `#VALOR!`. Uma coluna inteira com erro, num relatório mensal, muitas vezes se resume a isso.
+2. Números gravados como texto, típico de arquivo CSV importado de outro sistema.
+3. Espaço comum ou espaço não separável dentro da célula do número.
+4. Um intervalo onde a função esperava um valor único.
 
-## Passo a passo: corrigindo uma fórmula quebrada
-
-Siga este roteiro, usando o caso do Thiago como exemplo.
-
-1. **Isole o problema.** Identifique a célula e anote o que ela deveria mostrar e o que mostra.
-2. **Copie a fórmula como texto.** Por exemplo, `=PROCV(A2;Preços!A:B;2)`. No Excel em português do Brasil, os argumentos são separados por ponto e vírgula.
-3. **Descreva a estrutura.** Diga quais colunas existem, em que aba estão os dados e como as informações são organizadas. Use dados fictícios se os reais forem sensíveis.
-4. **Peça duas coisas: explicação e hipóteses de erro.** "Explique esta fórmula e liste as causas mais prováveis de o resultado estar errado."
-5. **Peça a correção com justificativa.** "Mostre a fórmula corrigida e explique o que mudou."
-6. **Teste em uma amostra.** Aplique a nova fórmula em poucas linhas cujo resultado você conhece.
-7. **Documente.** Anote em um comentário da célula o que a fórmula faz.
-
-No exemplo, a correção foi acrescentar o argumento que exige correspondência exata (`FALSO`) ao PROCV. Sem ele, a função usa correspondência aproximada, que pressupõe a primeira coluna ordenada e pode devolver valores errados sem avisar. Essa é uma característica documentada do PROCV e justamente o tipo de armadilha que a IA costuma explicar bem.
-
-### Modelo de pedido
-
-Um pedido bem montado economiza várias rodadas. Para aprender a estruturar, veja nosso guia de [como escrever melhores prompts](https://aistepguide.com/pt/guides/como-escrever-melhores-prompts/):
-
-> Atue como especialista em Excel. Tenho uma aba "Vendas" com colunas A (código do produto), B (quantidade) e C (preço). Na aba "Preços" a coluna A tem o código e a B o preço. Esta fórmula está devolvendo valores errados: `=PROCV(A2;Preços!A:B;2)`. Explique o que ela faz, aponte o que pode estar errado e sugira uma versão corrigida. Use ponto e vírgula como separador.
-
-## Como conferir o resultado (sem pular essa parte)
-
-A fórmula "rodar sem erro" não significa "estar certa". Faça pelo menos três verificações:
-
-- **Teste de bolso.** Escolha três linhas, calcule o resultado à mão e compare.
-- **Teste de total.** Some o resultado por outro caminho (uma tabela dinâmica, por exemplo) e veja se os totais batem.
-- **Teste de borda.** Veja o que acontece com célula vazia, texto no lugar de número e valor repetido.
-
-Desconfie especialmente de números armazenados como texto, de datas em formatos misturados (dia/mês versus mês/dia) e de separadores decimais diferentes, comuns em arquivos vindos de outros sistemas.
-
-## Tabela: tipo de problema e como a IA ajuda
-
-| Problema | Exemplo | Como pedir | Como conferir |
-| --- | --- | --- | --- |
-| Fórmula confusa | SE aninhado enorme | "Explique em etapas" | Testar cada condição isolada |
-| Erro #N/D | PROCV não encontra | "Liste causas do #N/D" | Conferir espaços e tipos de dados |
-| Limpeza de dados | Nomes juntos em uma coluna | "Sugira fórmulas para separar" | Comparar com linhas conhecidas |
-| Soma condicional | Total por vendedor | "Use SOMASES" | Comparar com tabela dinâmica |
-| Documentação | Planilha herdada | "Descreva a lógica das abas" | Revisar com quem conhece o processo |
-
-## Boas práticas de segurança e privacidade
-
-Planilhas guardam dados de clientes, salários e números de negócios. Antes de colar qualquer coisa em um assistente, pergunte-se se esses dados poderiam estar ali. Prefira:
-
-- trocar nomes e valores reais por exemplos fictícios;
-- enviar apenas as linhas e colunas necessárias;
-- ler a política de dados do serviço e as configurações de privacidade;
-- seguir as regras da sua empresa sobre ferramentas de IA.
-
-Mais orientações em nosso guia de [uso seguro de IA](https://aistepguide.com/pt/guides/como-usar-ia-com-seguranca/). Em caso de dúvida sobre o que este site cobre e o que não cobre, consulte o [aviso legal](https://aistepguide.com/pt/aviso-legal/).
-
-## Limitações para manter em mente
-
-- A IA pode inventar funções que não existem ou misturar nomes em inglês e em português. Se o Excel disser que o nome é inválido, confira o nome da função na ajuda oficial.
-- Fórmulas novas, como as de matrizes dinâmicas, podem não existir em versões antigas do programa.
-- Recursos de IA integrados mudam e podem demorar a chegar a todos os países, idiomas e planos.
-- Decisões financeiras e relatórios oficiais exigem revisão humana.
-
-## Para ir mais fundo: a busca que parece certa e erra em silêncio
-
-O erro do Thiago é o mais caro de todos porque não mostra `#N/D`: devolve um número plausível. Estas são as quatro formas de buscar um preço, em português do Brasil (separador `;`). Troque abas e colunas pelas suas.
+**Como confirmar.** Clique numa célula com erro e use Fórmulas > Avaliar Fórmula (a Microsoft descreve o recurso em [Evaluate a nested formula one step at a time](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time)), que executa a conta por etapas e mostra em que ponto aparece o texto ou o erro. Para contar números gravados como texto (ajuste o intervalo):
 
 ```
-PROCV exato:    =PROCV(A2;Preços!A:B;2;FALSO)
-PROCX:          =PROCX(A2;Preços!A:A;Preços!B:B;"sem preço")
-ÍNDICE/CORRESP: =ÍNDICE(Preços!B:B;CORRESP(A2;Preços!A:A;0))
+=SOMARPRODUTO((B2:B100<>"")*NÃO(ÉNÚM(B2:B100)))
+```
+
+Qualquer resultado acima de 0 indica texto onde deveria haver número.
+
+**Como corrigir.** Na causa 1, devolva 0 em vez de `""` e esconda os zeros com formato de número, ou proteja quem consome: `=SE(C2="";"";C2*D2)`. Nas causas 2 e 3, converta numa coluna auxiliar (`=VALOR(ARRUMAR(SUBSTITUIR(B2;CARACT(160);"")))`) e aponte a fórmula para ela. Se o arquivo veio com vírgula decimal diferente da sua configuração, a conversão também falha: confira o separador.
+
+## Sintoma 2: o total está errado, ou só a linha 2 parece certa
+
+Não aparece erro nenhum, e é por isso que este é o perigoso.
+
+**Causas prováveis**
+
+1. Nomes com espaço no fim: `SOMASES` não casa "Padaria Central " com "Padaria Central".
+2. Intervalo que para antes das linhas novas, ou referências de coluna inteira misturadas com intervalos fixos.
+3. Arredondamento feito cedo demais, acumulando pequenas diferenças.
+4. Duplicatas contadas duas vezes, ou células vazias tratadas como zero quando deveriam ser ignoradas.
+5. Busca com `PROCV` sem o quarto argumento: sem `FALSO`, a correspondência é aproximada e exige a primeira coluna ordenada, então o valor devolvido parece plausível e está errado.
+
+**Como confirmar.** Filtre um cliente e some os valores à mão. Depois teste as linhas de borda: uma célula vazia, uma duplicata, um valor negativo, um texto, um cliente sem pedidos (aparece 0 ou um erro?).
+
+**Como corrigir.** Limpe os nomes numa coluna auxiliar com `=ARRUMAR(A2)`, converta a base numa Tabela (Ctrl+T) para que linhas novas entrem sozinhas, arredonde uma vez só, no fim, e acrescente `FALSO` ao `PROCV`. Peça ao assistente "uma versão que um iniciante consiga manter" em vez de uma fórmula de uma linha só, cheia de truques.
+
+## Sintoma 3: `#N/D`, `#NOME?` ou a fórmula é recusada
+
+**Causas prováveis**
+
+1. **`#NOME?` ou recusa** por função que a sua versão não tem. O `PROCX` existe no Microsoft 365 e no Excel 2021, mas não no 2016 nem no 2019.
+2. **Nome em inglês.** `VLOOKUP` e `SUMIFS` colados num Excel em português dão `#NOME?`; o programa espera `PROCV` e `SOMASES`.
+3. **Separador.** No Excel em português do Brasil, os argumentos vão separados por ponto e vírgula. Fórmula colada com vírgulas é rejeitada só por isso.
+4. **`#N/D`** em busca exata que não acha a chave: espaço no fim, ou número de um lado e texto do outro.
+5. Argumentos em ordem trocada, erro que os modelos às vezes cometem.
+
+**Como confirmar.** Diga ao assistente a sua versão e o separador, e peça uma alternativa com `ÍNDICE`/`CORRESP` se o `PROCX` for o problema. Teste a chave dos dois lados com `=ÉNÚM(A2)`.
+
+**Como corrigir.** Use a função compatível, troque vírgulas por ponto e vírgula, limpe as colunas de chave. Esta é a equivalência que mais salva tempo:
+
+```
+PROCV exato:     =PROCV(A2;Preços!A:B;2;FALSO)
+PROCX:           =PROCX(A2;Preços!A:A;Preços!B:B;"sem preço")
+ÍNDICE/CORRESP:  =ÍNDICE(Preços!B:B;CORRESP(A2;Preços!A:A;0))
 Só trata o #N/D: =SE.NÃO.DISP(PROCV(A2;Preços!A:B;2;FALSO);"sem preço")
 ```
 
-| Situação | Melhor escolha | Troca |
+Evite embrulhar tudo em `SEERRO`: ele esconde qualquer erro, inclusive os que você precisava ver. `SE.NÃO.DISP` só trata o `#N/D`.
+
+## Prove a correção: células que não confiam no autor
+
+Não importa quem escreveu a fórmula, acrescente um segundo método independente. Se a coluna F traz o total por cliente calculado com `SOMASES` a partir da aba Pedidos:
+
+```
+=SE(ARRED(SOMA(Pedidos!C:C)-SOMA(F2:F50);2)=0;"OK";"DIVERGE")
+```
+
+Cliente faltando na lista ou nome com espaço sobrando faz a célula mostrar DIVERGE. Mantenha uma aba de dados brutos que você nunca edita, monte as fórmulas em outra, pinte entradas e fórmulas de cores diferentes e registre em um comentário o propósito das fórmulas complexas. Se, depois de a IA explicar, você não consegue explicar a fórmula a um colega, simplifique.
+
+## Para ir mais fundo: qual ferramenta, e quando isto não vale
+
+Pergunte ao assistente qual abordagem cabe antes de ele escrever uma fórmula de 400 caracteres; dar função, formato e regras claras ao pedido é prática padrão, descrita nas [boas práticas de prompt da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). Contexto demais ou de menos também pesa, tema de [janela de contexto](https://aistepguide.com/pt/guides/janela-de-contexto-explicada/).
+
+| Necessidade | Use | Troca |
 | --- | --- | --- |
-| Arquivo será aberto em versões antigas do Excel | ÍNDICE/CORRESP | Mais longa de ler |
-| Excel recente, busca simples | PROCX (correspondência exata por padrão) | Pode não existir em versão antiga |
-| Coluna de retorno fica à esquerda da chave | PROCX ou ÍNDICE/CORRESP | PROCV só olha para a direita |
-| Tabela pequena e fixa | PROCV com `FALSO` | Quebra se alguém inserir colunas |
+| Cálculo pontual | Fórmula | Rápido, mas a lógica fica escondida nas células |
+| Limpeza repetida de importações bagunçadas | Power Query (Obter e Transformar) | Passos repetíveis; exige aprender |
+| Rotinas grandes ou recorrentes | Script ou banco de dados | Mais preparo, teste mais fácil |
 
-**Três conferências de conciliação** (rode depois de qualquer fórmula que a IA escreveu):
+Outros riscos: funções voláteis que deixam arquivos grandes lentos e "correções" da IA que mudam um intervalo ou um arredondamento sem avisar. Resposta confiante e errada é exatamente o padrão das [alucinações](https://aistepguide.com/pt/guides/alucinacoes-de-ia-o-que-sao/).
 
-1. **Total por outro caminho:** `=SOMARPRODUTO(B2:B100;C2:C100)` deve bater com a soma das linhas calculadas.
-2. **Números gravados como texto:** `=CONT.VALORES(B2:B100)-CONT.NÚM(B2:B100)` deve dar 0. Qualquer valor acima de zero indica texto onde deveria haver número.
-3. **Chaves sem correspondência:** filtre as linhas que retornam "sem preço" e olhe espaços extras ou códigos digitados diferente.
+**Quando este conselho NÃO se aplica.** Se a planilha alimenta balanço, auditoria ou números regulados, o processo de revisão e controle de mudanças da sua empresa vem primeiro, e a sugestão da IA é só rascunho. Para uma lista pessoal feita uma vez, esse nível de conferência é exagero.
 
-**Falhas silenciosas a procurar:**
+## Próximo passo
 
-- **Correspondência aproximada.** PROCV sem o quarto argumento assume aproximada e exige a primeira coluna ordenada.
-- **SEERRO como tapete.** `SEERRO` esconde qualquer erro, inclusive os que você precisava ver. Prefira `SE.NÃO.DISP`, que só trata o `#N/D`.
-- **Intervalo que não acompanha os dados.** A IA escreve `B2:B100`, mas a planilha tem 400 linhas. Use tabelas do Excel ou confira o final do intervalo.
-- **Nomes de função em inglês** (`VLOOKUP`, `SUMIFS`): no Excel em português eles dão `#NOME?`.
-
-**Quando este conselho NÃO se aplica.** Para modelos financeiros, folha de pagamento, conciliação contábil ou qualquer planilha auditada, a fórmula da IA é só um rascunho: ela precisa de revisão por quem responde pelo número e, se a sua empresa exigir, de registro da mudança. E em planilhas com milhares de linhas e regras complexas, o melhor caminho pode ser Power Query ou banco de dados, não uma fórmula mais esperta.
-
-Sempre que usar IA em números que importam, consulte o [checklist de checagem de fatos em IA](https://aistepguide.com/pt/resources/checklist-checagem-de-fatos-ia/) e adapte-o à sua rotina de conferência de planilhas.
+Salve o nosso [checklist de checagem de fatos em IA](https://aistepguide.com/pt/resources/checklist-checagem-de-fatos-ia/) e deixe ao lado da planilha em que você está trabalhando. As perguntas são as que mantêm honestas as fórmulas feitas com IA: de onde isso veio, dá para confirmar por um segundo caminho e o que acontece nas bordas.
 
 ## Principais pontos
 
-- A IA é ótima para explicar, corrigir e documentar fórmulas, mas não substitui a conferência.
-- Dentro do Excel ou do Planilhas, os recursos dependem de assinatura e requisitos: confirme na página oficial.
-- Descreva a estrutura da planilha e dê exemplos de linhas para obter respostas melhores.
-- Teste sempre com casos cujo resultado você conhece.
-- Não cole dados sensíveis; troque por exemplos fictícios.
+- Fórmula que devolve número não prova que o número está certo.
+- Parta do sintoma, siga as causas em ordem e confirme cada uma com um teste rápido.
+- Informe versão, idioma, conteúdo das colunas e a mensagem de erro exata, e peça casos de teste.
+- Acrescente uma célula de conciliação e anonimize os dados que enviar.
 
 ## FAQ
 
 ### A IA consegue corrigir fórmulas do Excel?
 
-Na maioria dos casos ela explica bem o que a fórmula faz e sugere correções plausíveis. Ainda assim, a sugestão pode estar errada, por isso teste com linhas cujo resultado você conhece antes de aplicar em toda a planilha.
+Em geral, sim: se você enviar a fórmula, o erro e a descrição das colunas, ela explica por que falha e sugere uma versão corrigida. Ela não vê o seu arquivo, então teste o resultado em linhas que você consegue calcular à mão.
 
-### O Copilot no Excel é gratuito?
+### É seguro enviar minha planilha para uma ferramenta de IA?
 
-O Copilot no Excel depende de assinatura e de requisitos do arquivo, conforme a página de ajuda da Microsoft. Como as condições mudam, confirme na página oficial o que vale para a sua conta e o seu país.
+Não sem pensar. Planilhas costumam ter dados pessoais ou confidenciais. Use amostras anonimizadas, confira as configurações de dados da ferramenta e siga a política da sua empresa. Para arquivos sensíveis, use só ferramentas aprovadas pela organização.
 
-### Posso usar IA grátis com planilhas?
+### Qual é a melhor IA para Excel?
 
-Sim. Você pode colar a fórmula e uma descrição das colunas em um assistente de chat que tenha plano gratuito. O Google Planilhas também oferece ajuda do Gemini, cuja disponibilidade depende da conta.
+Depende do seu caso. Assistentes integrados, como o Copilot, atuam na pasta de trabalho real quando estão disponíveis; chats gerais são flexíveis e bons para explicar fórmulas. Disponibilidade e limites mudam, então consulte a ajuda oficial e teste com um exemplo pequeno.
 
-### Posso enviar minha planilha inteira para a IA?
+### Por que a fórmula da IA não funciona no meu Excel?
 
-Só se os dados não forem sensíveis e as regras da sua empresa e do serviço permitirem. Em geral, é melhor enviar um trecho com dados fictícios ou anonimizados, o suficiente para a IA entender a estrutura.
+Motivos comuns: falta de contexto sobre o layout, função que a sua versão não tem, nome em inglês, vírgula no lugar de ponto e vírgula, argumentos em ordem trocada ou dados gravados como texto. Dê mais detalhes e peça casos de teste.
 
-### Por que a fórmula da IA deu erro no meu Excel?
+### A IA limpa dados bagunçados no Excel?
 
-As causas mais comuns são separador errado (vírgula em vez de ponto e vírgula no Excel em português do Brasil), nome de função em inglês, função inexistente na sua versão e descrição incompleta da planilha. Informe sua versão e o separador ao pedir a fórmula.
+Ela sugere fórmulas, funções de texto ou passos para separar, aparar e padronizar colunas. Aplique primeiro numa cópia e compare uma amostra com o original antes de substituir qualquer coisa.
 
 ---
 AI Step Guide · https://aistepguide.com/pt/guides/ia-para-excel-e-planilhas/

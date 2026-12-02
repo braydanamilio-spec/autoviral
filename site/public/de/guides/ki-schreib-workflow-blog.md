@@ -2,182 +2,176 @@
 
 > Ein KI-Schreibworkflow für Blogartikel: Die KI entwirft, du prüfst jede Aussage. Mit Schritten, Prompts und Checkliste für Qualität und Vertrauen.
 
-Mara schreibt seit zwei Jahren einen Blog über nachhaltiges Wohnen. Neulich hat ihr ein Assistent in zehn Minuten einen Artikel geliefert, der glatt und überzeugend klang. Beim Gegenlesen stolperte sie über eine Studie, die sie nicht kannte. Nach zwanzig Minuten Suche war klar: Es gab sie nicht. Seitdem arbeitet Mara anders. Die KI entwirft, aber **sie** besitzt jede Behauptung im fertigen Text.
+Der häufigste Fehler bei einem KI-gestützten Blogartikel ist zugleich der schnellste: Du bittest um „einen Blogartikel über X“, fügst das Ergebnis unter neuem Titel ein und veröffentlichst. Keine Stelle in diesem Ablauf prüft eine einzige Zahl, einen Namen oder einen Link. Stimmt einer davon nicht, findet ihn eine Leserin vor dir, und der Schaden trifft das Einzige, wovon ein Blog lebt: Vertrauen.
 
-Genau darum geht es in diesem **KI-Schreibworkflow für Blogs**: ein Ablauf, der Zeit spart und trotzdem dafür sorgt, dass dein Text stimmt, nach dir klingt und deinen Leserinnen und Lesern wirklich nützt. Du bekommst Schritte, Beispiel-Prompts und eine Checkliste, die du sofort einsetzen kannst.
+Dieser Beitrag ist entlang der Fehler aufgebaut, die wir bei einem **KI-Schreibworkflow für Blogs** immer wieder sehen, in der Reihenfolge, in der sie passieren. Jeder hat dieselben drei Teile: was passiert, warum es passiert und die Lösung. Setzt du die Lösungen zusammen, entsteht ein Ablauf in sieben Schritten, in dem die KI entwirft und du jede Behauptung verantwortest. Das ist langsamer als ein Knopfdruck und schneller, als alles allein zu schreiben.
 
-## Warum ein fester Ablauf wichtig ist
+Ein Sprachmodell ist gut bei Struktur, Formulierung und Tempo. Schwächer ist es bei der Frage, was wahr ist, was aktuell ist und was du selbst erlebt hast. Es kann Falsches selbstsicher behaupten, eine Fehlerart namens Halluzination, die wir im Beitrag zu [KI-Halluzinationen](https://aistepguide.com/de/guides/ki-halluzinationen-erklaert/) erklären. Jeder Fehler unten ist eine Spielart davon, das zu vergessen.
 
-Sprachmodelle sagen wahrscheinlich passende Wortfolgen voraus. Sie schlagen Fakten nicht nach wie eine Bibliothekarin. Google schreibt in seiner [Dokumentation zu KI-generierten Inhalten](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) deshalb, es sei wichtig, KI-Inhalte vor der Veröffentlichung manuell auf Richtigkeit zu prüfen. Dieselbe Seite warnt davor, mit KI viele Seiten ohne Mehrwert für Nutzer zu erzeugen. Das kann gegen die Spam-Richtlinien zu massenhaft erzeugten Inhalten verstoßen.
+## Fehler vor dem Entwurf
 
-Dazu kommt ein praktischer Grund: Ohne Ablauf wiederholst du bei jedem Artikel dieselben Fehler. Mit einem Ablauf wird aus „mal sehen, was die KI macht“ ein Prozess, den du verbessern kannst.
+### Fehler 1: Mit dem Prompt anfangen statt mit einem Briefing
 
-## Die Rollenverteilung: Wer macht was?
+**Was passiert:** Der Entwurf ist allgemein. Er hätte für jeden Leser geschrieben sein können und hilft deshalb keinem.
 
-| Aufgabe | KI | Du |
-| --- | --- | --- |
-| Thema und Zielgruppe festlegen | Vorschläge, Rückfragen | Entscheidung |
-| Quellen finden und lesen | Hilfe beim Zusammenfassen | Auswahl und Prüfung |
-| Gliederung | Entwurf | Anpassung |
-| Rohtext | Entwurf | Umschreiben in deiner Stimme |
-| Fakten, Zahlen, Zitate | Nur Hinweise | Prüfung an der Quelle |
-| Veröffentlichung | Keine | Verantwortung |
+**Warum:** Das Modell füllt jede Lücke mit der durchschnittlichsten Wahl. Ohne Leser, Ziel und Umfang entsteht ein Durchschnittstext.
 
-Die einfache Regel dahinter: Alles, was nach außen geht, hast du gelesen, verstanden und verantwortet.
+**Lösung:** Nimm dir fünf Minuten für ein Briefing und füge es in jede Anfrage ein. Es beantwortet fünf Fragen: Wer liest, und was weiß diese Person schon? Was soll sie danach können? Welche Suchphrase ist der Kern? Was weißt du oder hast du getan, was andere nicht haben? Was gehört nicht in den Text? Wie du Kontext in eine Anfrage packst, zeigt [Bessere Prompts schreiben](https://aistepguide.com/de/guides/bessere-prompts-schreiben/). Auch die [Prompt-Anleitung von OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) betont klare Anweisungen.
 
-## Schritt 1: Thema, Leser und Ziel festlegen
+### Fehler 2: Das Modell die Fakten liefern lassen
 
-Beginne ohne KI mit drei Sätzen auf Papier: Für wen schreibe ich? Was soll die Leserin nach dem Lesen können oder wissen? Welche eigene Erfahrung oder Perspektive bringe ich ein?
+**Was passiert:** Statistiken, Zitate und „Studien zeigen“-Sätze stehen im Entwurf, ohne dass jemand ihre Herkunft nennen könnte.
 
-Erst dann holst du den Assistenten dazu, zum Beispiel mit diesem Prompt:
+**Warum:** Das Modell erzeugt plausiblen Text, es ruft keinen abgelegten Text ab. Eine Zahl, die richtig klingt, ist für es genauso leicht zu erzeugen wie eine richtige.
 
-> Ich schreibe für einen Blog über nachhaltiges Wohnen. Zielgruppe: Mieterinnen ohne Vorkenntnisse. Thema: Stromverbrauch im Haushalt senken. Stelle mir fünf Rückfragen, die ich beantworten sollte, bevor ich einen Artikel plane.
+**Lösung:** Sammle zuerst drei bis fünf verlässliche Quellen: offizielle Dokumentation, Normungsstellen, Forschungsarbeiten, deine eigenen Notizen. Füge kurze Auszüge ein und sage dem Assistenten, dass er für Tatsachenbehauptungen nur dieses Material nutzen darf. Dieser eine Schritt bringt für die Genauigkeit mehr als alles, was du danach tust. Das Prinzip, mit ausgewähltem Material zu arbeiten, steckt auch hinter [RAG](https://aistepguide.com/de/guides/rag-fuer-einsteiger/).
 
-Mehr zur Technik hinter solchen Eingaben findest du in der Anleitung [Bessere Prompts schreiben](https://aistepguide.com/de/guides/bessere-prompts-schreiben/).
+### Fehler 3: Die erste Gliederung annehmen
 
-## Schritt 2: Recherche selbst sammeln
+**Was passiert:** Abschnitte wiederholen einander, und der beste Punkt steht erst unter der fünften Überschrift.
 
-Hier liegt der größte Unterschied zwischen soliden und fragwürdigen KI-Texten. Du sammelst die Quellen, nicht das Modell. Lege eine Liste mit Links zu offiziellen Seiten, Studien und Herstellerangaben an. Kopiere die wichtigsten Passagen in ein Dokument.
+**Lösung:** Bitte um eine Gliederung mit einem Zweck pro Überschrift in einer Zeile und bearbeite sie selbst. Streiche Doppelungen, ergänze den Abschnitt, den deine Leser brauchen, und rücke den stärksten Punkt nach oben.
 
-Dann gibst du dem Modell dieses Material und bittest es, nur darauf aufzubauen:
+## Fehler beim Entwerfen
 
-> Fasse die folgenden Quellen in Stichpunkten zusammen. Nutze nur Informationen aus dem Text unten. Wenn etwas fehlt, schreibe „nicht in den Quellen“. Nenne zu jedem Punkt, aus welcher Quelle er stammt.
+### Fehler 4: Den ganzen Artikel in einer Anfrage verlangen
 
-Dieses Vorgehen entspricht dem Grundgedanken von [RAG](https://aistepguide.com/de/guides/rag-fuer-einsteiger/): Das Modell antwortet auf Basis von Material, das du ausgewählt hast, statt aus dem Gedächtnis. Ganz ausschließen lassen sich Fehler dadurch nicht, aber du kannst sie leichter finden.
+**Was passiert:** Du bekommst 1.500 Wörter, die fertig aussehen und schwer zu prüfen sind. Fehler verstecken sich in der Menge.
 
-## Schritt 3: Gliederung entwerfen und anpassen
+**Warum:** Lange Ausgaben geben dir weniger Kontrolle, und in sehr langen Chats können frühe Angaben aus dem Blick geraten, wie das [Kontextfenster](https://aistepguide.com/de/guides/kontextfenster-erklaert/) erklärt.
 
-Bitte um eine Gliederung mit Überschriften, die zu den Fragen deiner Leser passen. Dann streichst, ergänzt und sortierst du. Wichtig sind dabei:
+**Lösung:** Entwirf pro Anfrage einen Abschnitt und gib Briefing, Gliederung und nur die Quellenauszüge mit, die dieser Abschnitt braucht. Eine wiederverwendbare Form:
 
-- Ein Hauptstichwort, das du in Titel, erstem Absatz und einer Überschrift natürlich einbaust.
-- Überschriften, die echte Fragen beantworten.
-- Platz für deine eigenen Beispiele, Fotos oder Zahlen aus eigener Erfahrung.
-
-Wenn du deinen Prompt später wiederverwenden willst, speichere die gute Gliederungsanfrage als Vorlage.
-
-## Schritt 4: Rohtext erzeugen und in deine Stimme bringen
-
-Jetzt lässt du abschnittsweise schreiben, nicht den ganzen Artikel auf einmal. Kürzere Aufträge sind leichter zu prüfen und zu korrigieren. Gib dem Modell Stilvorgaben mit: Du-Form, kurze Sätze, keine Floskeln, ein konkretes Beispiel pro Abschnitt.
-
-Danach folgt die eigentliche Arbeit:
-
-1. Lies jeden Absatz laut.
-2. Streiche, was nicht nach dir klingt.
-3. Ersetze allgemeine Beispiele durch eigene.
-4. Entferne Wiederholungen und Füllsätze.
-5. Prüfe, ob jeder Abschnitt wirklich die Frage seiner Überschrift beantwortet.
-
-Viele Anleitungen der Anbieter, darunter [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) und [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), empfehlen Beispiele im Prompt, damit das Modell den gewünschten Stil erkennt. Zeig ihm also einen Absatz, den du selbst geschrieben hast.
-
-## Schritt 5: Jede Aussage prüfen
-
-Das ist der Kern des Workflows. Gehe den Text mit einem Markierstift durch und markiere:
-
-- Zahlen, Prozente, Daten
-- Namen von Personen, Studien, Produkten
-- Zitate
-- Rechtliche, medizinische oder finanzielle Aussagen
-- Alles, was du selbst nicht sicher weißt
-
-Für jede markierte Stelle gilt: Finde sie in einer verlässlichen Quelle oder lösche sie. Ein Fehler wie Maras erfundene Studie fällt nur auf, wenn du die Quelle wirklich öffnest. Warum solche Fehler entstehen und wie du sie erkennst, erklärt der Beitrag zu [KI-Halluzinationen](https://aistepguide.com/de/guides/ki-halluzinationen-erklaert/).
-
-Praktisch hilft es, bei Aussagen ohne Beleg lieber vorsichtig zu formulieren („je nach Anbieter unterschiedlich, prüfe die aktuelle Preisseite“) als eine Zahl zu behaupten, die du nicht belegen kannst.
-
-## Schritt 6: Metadaten, Links und Bilder
-
-Auch die Teile um den Text herum sollten stimmen. Google weist darauf hin, dass Titel, Meta-Beschreibungen, strukturierte Daten und Bild-Alternativtexte in den Suchergebnissen auftauchen können und deshalb ebenfalls geprüft gehören. Kontrolliere deshalb:
-
-- Titel und Beschreibung halten, was der Artikel verspricht.
-- Interne und externe Links funktionieren und führen zu seriösen Seiten.
-- Bilder: Rechte geklärt, Alternativtexte sinnvoll.
-- Hinweis, wie der Text entstanden ist, wenn dir Transparenz wichtig ist. Bei automatisch erzeugten Inhalten rät Google, zu erwägen, Leserinnen und Leser darüber zu informieren, wie die Inhalte entstanden sind.
-
-## Schritt 7: Veröffentlichen und pflegen
-
-Nach dem Upload ist der Text nicht fertig. Notiere dir das Datum der letzten Prüfung und plane eine Überarbeitung, wenn sich etwas ändern kann, etwa bei Produkten, Preisen oder Regeln. Veraltete Angaben schaden deinem Ruf mehr als ein seltener Artikel.
-
-## Vertiefung: Behauptungsprotokoll und Risikostufen
-
-**Wie viel KI verträgt welcher Text?** Die Antwort hängt vom Schaden ab, den ein Fehler anrichten kann:
-
-| Textart | KI-Anteil | Prüfaufwand |
-| --- | --- | --- |
-| Lifestyle, Meinung, Erfahrungsbericht | Gliederung, Formulierungshilfe | Gering, die Substanz kommt von dir |
-| Anleitung mit Zahlen, Produkten, Preisen | Gerüst und Rohtext aus deinem Material | Hoch: jede Angabe an der Quelle |
-| Gesundheit, Recht, Finanzen | Höchstens Gliederung und Sprachpolitur | Sehr hoch, Fachleute einbeziehen |
-
-**Prompt, der prüfbare Behauptungen sichtbar macht.** Nach dem Rohtext lässt du die KI nicht „prüfen“, sondern nur auflisten, was du prüfen musst (Platzhalter in eckigen Klammern):
-
-```
-Lies den Text in <entwurf>. Liste jede prüfbare Behauptung auf:
-Zahlen, Daten, Namen, Zitate, Studien, Produktfunktionen, Rechtsaussagen.
-Format als Tabelle: Nr | Behauptung (wörtlich) | Art | Stand die Quelle im Material? (ja/nein)
-Bewerte nichts als wahr. Erfinde keine Quellen.
-<entwurf>
-[Text einfügen]
-</entwurf>
+```text
+Entwirf nur anhand der Quellenauszüge unten den Abschnitt "[Überschrift]" für [Leserschaft].
+Ton: [Ton]. Länge: etwa [N] Wörter.
+Markiere jede Aussage, die die Auszüge nicht stützen, mit [PRÜFEN].
+Erfinde keine Zahlen, Zitate oder Links.
+Quellen: [einfügen]
 ```
 
-Die Tabelle übernimmst du als Protokoll und ergänzt zwei Spalten, die nur du füllen kannst:
+Die Markierung `[PRÜFEN]` macht die Lücken des Modells zu deiner Aufgabenliste.
 
-| Nr | Behauptung | Quelle (URL) | Geöffnet am | Ergebnis |
-| --- | --- | --- | --- | --- |
-| 1 | [wörtlich aus dem Text] | [Link] | [Datum] | belegt / geändert / gestrichen |
+### Fehler 5: Jeden Abschnitt nach einer anderen Autorin klingen lassen
 
-Mit diesem Protokoll siehst du später, was geprüft wurde, und kannst bei Änderungen gezielt nachprüfen. Ein Modell, das die Liste erstellt, übersieht auch einmal eine Behauptung, deshalb liest du den Text trotzdem selbst mit dem Stift durch.
+**Was passiert:** Abschnitt drei ist plaudernd, Abschnitt vier liest sich wie ein Handbuch.
 
-**Typische Fehler aus der Praxis:**
+**Lösung:** Lege im Briefing eine kurze Stilnotiz ab (zwei oder drei Eigenschaften und ein Beispielabsatz von dir) und lies den zusammengesetzten Artikel einmal am Stück laut.
 
-- Du lässt die KI Quellen „ergänzen“. Das ist die häufigste Ursache erfundener Studien und Links.
-- Du prüfst nur die auffälligen Zahlen, nicht die beiläufigen Aussagen wie „laut Experten“.
-- Du aktualisierst eine Zahl im Text, aber nicht in Titel und Beschreibung.
-- Du veröffentlichst viele ähnliche Texte in kurzer Zeit. Google nennt das Erzeugen vieler Seiten ohne Mehrwert als mögliches Spam-Problem.
+## Fehler bei der Prüfung
 
-**Wann das nicht passt:** Für eine private Notiz oder einen schnellen internen Entwurf ist das Protokoll übertrieben. Und wenn dein Text fast nur aus eigener Erfahrung besteht, brauchst du es höchstens für die wenigen Fakten darin. Dieser Ablauf ersetzt auch keine Lektorin oder juristische Prüfung bei heiklen Themen.
+### Fehler 6: „Klingt richtig“ mit „ist richtig“ verwechseln
 
-## Deine Checkliste vor dem Klick auf „Veröffentlichen“
+**Was passiert:** Ein falsches Datum, ein falsch geschriebener Name oder ein erfundenes Zitat geht online.
 
-- [ ] Ziel und Leser sind klar benannt
-- [ ] Quellen habe ich selbst ausgewählt und geöffnet
-- [ ] Jede Zahl, jedes Zitat, jeder Name ist belegt oder gestrichen
-- [ ] Der Text klingt nach mir und enthält eigene Erfahrung
-- [ ] Titel, Beschreibung, Links und Bilder sind geprüft
-- [ ] Keine vertraulichen Daten im Prompt oder im Text
-- [ ] Datum der Prüfung notiert
+**Warum:** Flüssiger Text wirkt autoritativ. Unser Kopf überfliegt den Ton, nicht die Belege.
 
-Zum Thema Daten im Prompt lohnt ein Blick auf [KI sicher nutzen](https://aistepguide.com/de/guides/ki-sicher-nutzen/). Wenn du den Ablauf mit kostenlosen Werkzeugen verbinden willst, hilft der Beitrag [Kostenlose KI-Tools im Workflow](https://aistepguide.com/de/guides/kostenlose-ki-tools-workflow/).
+**Lösung:** Geh den Entwurf mit einem Textmarker durch. Zahlen und Daten müssen in einer Quelle stehen oder entfallen. Bei Namen und Titeln prüfst du Schreibweise und Funktion. Zitate bleiben nur, wenn du sie zurückverfolgen kannst. Produktfunktionen und Preise ändern sich, öffne die aktuelle offizielle Seite oder schreibe „aktuellen Preis auf der Preisseite prüfen“. Bei Gesundheit, Recht, Geld und Sicherheit ist besondere Sorgfalt nötig, manchmal eine Fachprüfung.
 
-Möchtest du den Ablauf direkt ausprobieren? Hol dir die kostenlose [Workflow-Vorlage](https://aistepguide.com/de/resources/checkliste-kostenloser-ki-workflow/) und mache aus diesen sieben Schritten dein eigenes Schreibsystem. Wer mehr über unsere Arbeitsweise lesen will, findet sie auf der Seite [Über uns](https://aistepguide.com/de/ueber-uns/).
+### Fehler 7: Links veröffentlichen, die du nie geöffnet hast
+
+**Was passiert:** Ein Beleg wirkt echt, mit glaubhaftem Quellennamen und echt aussehender Adresse, doch die Seite gibt es nicht oder sie sagt etwas anderes.
+
+**Lösung:** Öffne jeden Link und prüfe, ob er den Satz stützt, an dem er hängt. Im nächsten Abschnitt bekommst du ein Protokoll und einen Befehl, der das beschleunigt.
+
+### Fehler 8: Den Teil weglassen, den nur du schreiben kannst
+
+**Was passiert:** Der Text ist korrekt und vergessen, derselbe Artikel wie der erste Suchtreffer.
+
+**Lösung:** Ergänze pro Hauptabschnitt mindestens ein echtes Beispiel: den Fehler, den du gemacht hast, das Foto, das du aufgenommen hast, das Ergebnis, das du selbst gemessen hast, die Meinung, die du vertrittst, samt Begründung. Erfinde nie Erlebnisse, die es nicht gab.
+
+## Fehler beim Veröffentlichen
+
+### Fehler 9: Ignorieren, was Google und das Recht tatsächlich sagen
+
+**Was passiert:** Zwei entgegengesetzte Irrtümer. Die einen verschweigen KI-Nutzung aus Angst, die anderen veröffentlichen Dutzende dünne Seiten, weil das Werkzeug es leicht macht.
+
+**Warum:** Beide lesen die Quelle nicht. Googles Hinweise sagen, dass der Einsatz generativer KI für sich nicht gegen die Richtlinien verstößt, dass aber viele Seiten ohne Mehrwert für Leser gegen die Spam-Richtlinien verstoßen können und dass Inhalte danach beurteilt werden, ob sie hilfreich und verlässlich sind. Den genauen Wortlaut findest du in den Hinweisen zu [generativer KI](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) und zu [hilfreichen, auf Menschen ausgerichteten Inhalten](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+
+**Lösung:** Veröffentliche weniger Seiten mit echtem Wert. Ergänze eine kurze, klare Notiz zur KI-Nutzung, wenn Leser sich das vernünftigerweise fragen würden, und nenne keine KI als Autorin. Zum Urheberrecht: Das US Copyright Office hat erklärt, dass für Urheberrecht menschliche Urheberschaft nötig ist und Prompts allein Nutzer im Allgemeinen nicht zu Urhebern der KI-Ausgabe machen, während menschliche Bearbeitung und Auswahl geschützt sein können. Für Deutschland und die EU gelten eigene Regeln, im Zweifel brauchst du rechtlichen Rat. Die Sicht der US-Behörde steht auf der [KI-Seite des Copyright Office](https://www.copyright.gov/ai/).
+
+### Fehler 10: Vertrauliches in ein ungeprüftes Werkzeug einfügen
+
+**Was passiert:** Kundendaten oder unveröffentlichte Pläne landen in einem Dienst, dessen Datenrichtlinie du nie gelesen hast.
+
+**Lösung:** Entferne sensible Angaben oder verzichte darauf und lies die Grundlagen in [KI sicher nutzen](https://aistepguide.com/de/guides/ki-sicher-nutzen/). Du brauchst auch keinen bezahlten Werkzeugkasten: [Kostenlose KI-Tools im Workflow](https://aistepguide.com/de/guides/kostenlose-ki-tools-workflow/) zeigt, wie sich kostenlose Angebote kombinieren lassen.
+
+## Vertiefung: Behauptungsprotokoll, Link-Check und Aufgabenverteilung
+
+Die Fehler 6 und 7 halten sich, weil die Prüfung im Kopf bleibt. Schreibst du sie auf, wird sie wiederholbar.
+
+### Das Behauptungsprotokoll
+
+Kopiere dies in eine Notiz und fülle pro prüfbarer Aussage eine Zeile:
+
+```text
+Nr | Behauptung (wörtlich)          | Art   | Von dir geöffnete Quelle | Zitat/Zahl in der Quelle | Status
+1  | [z. B. "Kaltkompost braucht…"] | Zahl  | [URL]                    | [Zeile einfügen]         | ok / ändern / streichen
+```
+
+Eine Behauptung ohne geöffnete Quelle wird gestrichen oder als eigene Erfahrung umgeschrieben. „Status ok“ heißt, dass du die Zahl in der Quelle gesehen hast, nicht dass die KI sie dort verortet hat.
+
+### Ein schneller Link-Check
+
+Speichere den Entwurf als `entwurf.md` und führe dies im Terminal aus. Es gibt für jeden Link den HTTP-Status aus:
+
+```bash
+grep -oE 'https?://[^ )>"]+' entwurf.md | sort -u | while read u; do
+  printf '%s %s\n' "$(curl -s -o /dev/null -L -m 15 -w '%{http_code}' "$u")" "$u"
+done
+```
+
+Ein 200 beweist nur, dass die Seite existiert. Öffnen musst du sie trotzdem. Ein 404 oder ein Fehlercode heißt meist, dass der Link erfunden ist oder umgezogen.
+
+### Was du abgibst und was nie
+
+| Schritt | An die KI abgeben? | Bedingung |
+| --- | --- | --- |
+| Gliederungsvarianten, Titelvorschläge | Ja | Du wählst und bearbeitest |
+| Erster Entwurf eines Abschnitts | Ja | Nur aus Quellenauszügen, die du geliefert hast |
+| Statistiken, Zitate, rechtliche oder medizinische Aussagen | Nein | Erst die Quelle, dann das Schreiben |
+| Beispiele und Meinungen | Nein | Sie müssen deine sein |
+| Letzte Lektüre | Nein | Den Veröffentlichen-Knopf drückst du |
+
+Zwei weitere Fehlerbilder aus der Praxis: **selbstsichere Veraltung**, bei der Funktionen und Preise so beschrieben werden, wie sie zur Trainingszeit des Modells waren, und **Konsens-Watte**, die richtig ist, aber jedem anderen Artikel gleicht.
+
+### Wann das NICHT passt
+
+Für private Notizen, interne Entwürfe oder einen kurzen Social-Media-Beitrag ist das ganze Protokoll übertrieben. Prüfe Namen und Zahlen und mach weiter. Bei medizinischer, rechtlicher oder finanzieller Beratung ersetzt kein Ablauf die Prüfung durch eine qualifizierte Person.
+
+## Baue deine eigene Pipeline
+
+Du willst eine fertige Struktur? Lade die kostenlose [Workflow-Vorlage](https://aistepguide.com/de/resources/checkliste-kostenloser-ki-workflow/) herunter und ordne deine sieben Schritte den Werkzeugen zu, die du schon nutzt, mit einer Spalte dafür, wer was prüft.
 
 ## Das Wichtigste auf einen Blick
 
-- Die KI darf entwerfen, die Verantwortung für jede Behauptung bleibt bei dir.
-- Sammle Quellen selbst und gib sie dem Modell als Grundlage.
-- Prüfe Zahlen, Namen, Zitate und Fachaussagen an der Originalquelle.
-- Massenhaft erzeugte Texte ohne Mehrwert sind laut Google ein Risiko für die Sichtbarkeit.
-- Pflege veröffentlichte Artikel und notiere, wann du sie zuletzt geprüft hast.
+- Nutze KI für Struktur und Tempo, und behalte Fakten, Erfahrung und Urteil bei dir.
+- Schreibe zuerst ein Briefing und gib dem Modell Quellenauszüge, mit der Regel, keine Zahlen, Zitate oder Links zu erfinden.
+- Entwirf abschnittsweise, damit du jeden Teil prüfen kannst.
+- Prüfe jede Behauptung und öffne jeden Link vor der Veröffentlichung.
+- Ergänze echte Beispiele, die nur du liefern kannst, und sei ehrlich zur KI-Nutzung.
 
 ## FAQ
 
-### Darf ich Blogartikel mit KI schreiben?
+### Darf ich Blogartikel mit KI schreiben und trotzdem bei Google ranken?
 
-Ja. Laut [Googles Hinweisen](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) kann KI bei Recherche und Struktur hilfreich sein kann, solange die Inhalte die Qualitätsanforderungen und Spam-Richtlinien erfüllen. Entscheidend sind Richtigkeit, Nutzen für Leser und deine Prüfung.
+Google sagt, dass KI-erzeugte Inhalte für sich nicht gegen die Richtlinien verstoßen, aber danach beurteilt werden, ob sie nützlich und verlässlich sind, und dass die Massenproduktion von Seiten ohne Mehrwert gegen die Spam-Richtlinien verstoßen kann. Eigener Mehrwert und Richtigkeit zählen mehr als das Werkzeug.
 
-### Muss ich kennzeichnen, dass ein Text mit KI entstanden ist?
+### Sollte ich Lesern sagen, dass ich KI genutzt habe?
 
-Eine allgemeine Pflicht für Blogtexte kann ich dir hier nicht bestätigen, und Regeln unterscheiden sich je nach Land und Plattform. Google rät bei automatisch erzeugten Inhalten dazu, Transparenz darüber zu erwägen, wie sie entstanden sind. Prüfe zusätzlich die Vorgaben deiner Plattform und gegebenenfalls rechtlichen Rat.
+Google rät zu Transparenz, wenn Leser sich vernünftigerweise fragen würden, wie ein Inhalt entstanden ist, und manche Plattformen verlangen sie für bestimmte Inhalte. Ein kurzer, klarer Hinweis ist eine gute Gewohnheit, wenn KI den Text wesentlich geprägt hat.
 
-### Wie verhindere ich erfundene Fakten in KI-Texten?
+### Wie verhindere ich, dass die KI im Entwurf Fakten erfindet?
 
-Gib eigene Quellen vor, fordere Quellenangaben, markiere alle Zahlen und Namen und prüfe sie an der Originalseite. Streiche, was du nicht belegen kannst.
+Gib ihr Quellenauszüge, sage ihr, dass sie nur dieses Material nutzen soll, und lass sie nicht belegte Aussagen markieren. Prüfe danach Namen, Zahlen, Zitate und Links selbst.
 
-### Wie bekomme ich meinen eigenen Schreibstil in KI-Entwürfe?
+### Wem gehört ein mit KI entworfener Artikel?
 
-Zeige dem Modell Beispiele aus deinen Texten, gib Stilregeln vor und schreibe den Entwurf anschließend um. Eigene Erlebnisse und konkrete Details machen den Unterschied.
+Das hängt vom Land ab und davon, wie viel menschliche schöpferische Arbeit eingeflossen ist. Das US Copyright Office verlangt menschliche Urheberschaft. Bei allem, was etwas wert ist, hole dir amtliche Hinweise oder anwaltlichen Rat für dein Land.
 
-### Lohnt sich ein KI-Workflow für kleine Blogs?
+### Wie lange sollte der Bearbeitungsschritt dauern?
 
-Meist ja, weil er Zeit bei Gliederung und Rohtext spart. Der Gewinn hängt davon ab, wie diszipliniert du prüfst. Ohne Faktencheck kostet dich ein Fehler mehr Vertrauen, als der Workflow Zeit gespart hat.
+Ein festes Verhältnis gibt es nicht. Bei sachlichen Themen solltest du damit rechnen, dass Prüfung und persönliche Ergänzungen einen großen Teil deiner Zeit ausmachen, und sie nicht überspringen, um Minuten zu sparen.
 
 ---
 AI Step Guide · https://aistepguide.com/de/guides/ki-schreib-workflow-blog/

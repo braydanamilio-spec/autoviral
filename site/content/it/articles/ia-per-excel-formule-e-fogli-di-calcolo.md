@@ -16,157 +16,135 @@ related: prompts, hallucination, safety, free-workflow
 level: Principiante
 value: A formula-audit routine with a copy-paste prompt that forces the AI to list its assumptions, a test-table template with edge cases, and a decision rule for when a formula should be replaced by a pivot table or Power Query.
 verified: 2026-12-02
+format: troubleshooting
+opening: myth
 ---
 
-Davide gestisce le spese di un piccolo negozio e ogni fine mese un foglio di calcolo gli restituisce un totale che non gli torna. In una cella c'è una formula lunga, scritta anni fa da un collega, e nessuno ricorda come funziona. Incolla la formula in un assistente e chiede: "Spiegami cosa fa, passo per passo". Scopre che somma anche le righe vuote di un intervallo mal impostato. Si fa proporre una correzione, la prova su cinque righe calcolate a mano e solo dopo la applica a tutta la colonna.
+**Mito: se l'IA ha scritto la formula e Excel mostra un numero, il numero è giusto.** Non è così. Excel controlla solo che la formula sia valida, non che significhi ciò che intendevi. Una formula può funzionare senza errori e sommare comunque le righe sbagliate, saltare i nomi con uno spazio in fondo o arrotondare troppo presto. L'**IA per Excel e i fogli di calcolo** è ottima per spiegare e abbozzare, e inaffidabile come giudice di se stessa.
 
-È il modo giusto di usare l'**IA per Excel e per i fogli di calcolo**: come assistente che spiega, propone e rilegge, mentre tu controlli il risultato. In questa guida trovi cosa può fare l'IA, prompt pronti per formule e errori, una routine di verifica e i rischi da tenere d'occhio, in particolare con i dati riservati.
+Per questo la pagina è organizzata come arrivano davvero i problemi: per sintomo. Trova ciò che vedi, scorri le cause probabili in ordine, conferma ciascuna con un controllo rapido e poi applica la correzione. Le idee valgono per Excel, Google Fogli e strumenti simili.
 
-## Cosa può fare l'IA con un foglio di calcolo
+| Che cosa vedi | Vai a |
+| --- | --- |
+| #VALORE! in molte righe | Sintomo 1 |
+| Un totale sbagliato senza avvisi, o giusto solo sulla riga 2 | Sintomo 2 |
+| #N/D, #NOME? o una formula incollata che viene rifiutata | Sintomo 3 |
+| Nessun errore ma non ti fidi | Dimostra la correzione |
 
-Le funzioni di IA integrate cambiano spesso, per cui conviene leggere le pagine ufficiali. Secondo il supporto Microsoft, [Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel) può generare formule, riassumere dati, creare grafici e tabelle pivot, evidenziare, ordinare e filtrare, e richiede una licenza Copilot la cui disponibilità dipende dall'abbonamento e dalle impostazioni della tua organizzazione. La stessa pagina descrive modalità in cui l'assistente si limita a rispondere in chat, senza modificare il file, oppure propone un piano da approvare prima di intervenire.
+## Da dove partire: che cosa dare all'assistente
 
-Per Fogli Google, la [guida di Google](https://support.google.com/docs/answer/14218565) indica che Gemini può creare tabelle e formule, analizzare dati e costruire grafici, ma richiede un piano idoneo, funziona meglio con file nativi di Fogli (i file .xlsx vanno prima salvati come Fogli Google) e può dare risultati inesatti. Avverte inoltre che i grafici generati non si aggiornano se cambiano i dati di origine.
+Un modello non vede la tua cartella di lavoro se non gliela mostri, quindi tira a indovinare colonne, intervalli e tipi di dato. Dagli questo, con valori finti al posto di quelli veri:
 
-Anche senza strumenti integrati puoi usare un assistente generalista come ChatGPT, Claude o Gemini: descrivi i dati o incolla un piccolo esempio e chiedi la formula. È un buon punto di partenza, a patto di non caricare dati riservati (ne parliamo più avanti).
-
-## Quattro compiti in cui l'IA è davvero utile
-
-- **Spiegare una formula.** Ti dice, parte per parte, che cosa fa `SE`, `CERCA.VERT` o `CERCA.X` in quella cella.
-- **Scrivere una formula da una descrizione.** "Somma gli importi della colonna C solo se la colonna B contiene 'Affitto'".
-- **Trovare un errore.** Interpreta messaggi come `#VALORE!`, `#RIF!` o `#N/D` e propone cause probabili.
-- **Pulire dati.** Separare nome e cognome, uniformare le date, togliere spazi in eccesso.
-
-Attenzione alla lingua: in Excel italiano i nomi delle funzioni sono localizzati e il separatore degli argomenti è di solito il punto e virgola, mentre in inglese è la virgola. Dì all'assistente quale versione usi, altrimenti la formula potrebbe non funzionare quando la incolli.
-
-## Il metodo in cinque passi
-
-1. **Descrivi la struttura.** Indica nome delle colonne, tipo di dati (testo, numeri, date) e intervalli. Non serve incollare l'intero file: bastano intestazioni e tre righe di esempio.
-2. **Dì cosa vuoi ottenere.** Il risultato atteso, in una frase precisa.
-3. **Specifica programma e lingua.** Excel o Fogli Google, versione e lingua delle funzioni.
-4. **Chiedi la spiegazione, non solo la formula.** Una formula spiegata si può controllare, una formula nuda no.
-5. **Prova su pochi casi.** Calcola a mano tre o cinque righe, anche una con un valore anomalo, e confronta.
-
-### Un prompt di partenza
-
-```
-Uso Excel in italiano (separatore: punto e virgola).
-Colonne: A = data, B = categoria, C = importo.
-Ecco tre righe di esempio:
-01/11/2026 | Affitto | 800,00
-03/11/2026 | Forniture | 120,50
-05/11/2026 | Affitto | 50,00
-
-Voglio il totale degli importi della categoria "Affitto" per novembre 2026.
-Scrivimi la formula, spiegamela passo per passo e dimmi
-quali casi particolari potrebbero rompere il risultato.
+```text
+Uso Excel per Microsoft 365 su Windows, impostazioni italiane. Colonna A: codici prodotto (testo).
+Colonna B: quantità (numeri, alcune celle vuote). Foglio "Prezzi": codici in A, prezzi unitari in B.
+La colonna C deve mostrare quantità x prezzo, e niente quando la quantità è vuota.
+Formula: [formula]. Errore: [messaggio esatto].
+Spiega che cosa non va, dammi una formula corretta per la riga 2 e tre casi di prova da controllare a mano.
 ```
 
-Più sai spiegare il problema, meglio funziona: i principi dei [prompt efficaci](@guide:prompts) valgono anche qui, come ricorda la [guida di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) con l'invito a fornire esempi e a separare istruzioni e dati. Per i testi lunghi incollati nel prompt conta anche la [finestra di contesto](@guide:context).
+L'ultima frase è la più importante: obbliga l'assistente a dire che aspetto ha una risposta corretta. Usa dieci righe o meno, rese anonime: più dati incolli, più riempi la [finestra di contesto](@guide:context) senza guadagnare precisione. Sostituisci nomi, e-mail e importi, controlla le opzioni sui dati dello strumento (OpenAI le descrive nelle [FAQ sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq)) e rispetta le regole del tuo datore di lavoro; vedi [usare l'IA in sicurezza](@guide:safety). La guida ai [prompt efficaci](@guide:prompts) e le [buone pratiche di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) spiegano perché il contesto cambia i risultati. L'assistente di Microsoft è descritto in [Introduzione a Copilot in Excel](https://support.microsoft.com/en-us/copilot-excel); ciò che ottieni dipende da piano, piattaforma e impostazioni.
 
-## Confronto: formula scritta a mano e formula suggerita
+## Sintomo 1: #VALORE! in molte righe
 
-| Aspetto | A mano | Con l'IA |
-|---|---|---|
-| Velocità | Dipende dall'esperienza | Spesso rapida per formule complesse |
-| Comprensione | La capisci mentre la scrivi | Devi farti spiegare i passaggi |
-| Rischio d'errore | Errori di battitura e di intervallo | Formula plausibile ma con ipotesi sbagliate |
-| Controllo | Naturale, perché la conosci | Va fatto in modo esplicito |
+**Cause probabili, dalla più comune**
 
-## Verificare: il passo che evita i danni
+1. Una formula a monte restituisce `""` (stringa vuota). È testo, e moltiplicare testo dà #VALORE!. Un tipico report mensile con quaranta errori in una colonna spesso si riduce proprio a questo.
+2. Numeri memorizzati come testo, per esempio da un'importazione CSV.
+3. Uno spazio o uno spazio non separabile dentro una cella numerica.
+4. Un intervallo usato dove ci si aspetta un singolo valore.
 
-Una formula suggerita dall'IA può essere ben scritta e comunque sbagliata, per esempio perché ha frainteso quali colonne contano o perché usa un intervallo troppo corto. Questo rientra nel tema delle [allucinazioni dell'IA](@guide:hallucination): un'affermazione sicura non è per questo corretta.
+**Conferma.** Clicca su una cella con errore e usa Formule > Valuta formula, che Microsoft descrive in [Valutare una formula annidata un passaggio alla volta](https://support.microsoft.com/en-us/excel/evaluate-a-nested-formula-one-step-at-a-time). Procedi finché non trovi la prima parte che diventa errore o testo. Per contare i numeri salvati come testo (adatta l'intervallo):
 
-Una routine semplice:
-
-1. **Prova su un campione.** Calcola a mano alcune righe e confrontale con il risultato.
-2. **Testa i casi limite.** Celle vuote, testo al posto di numeri, date in formati diversi, valori negativi.
-3. **Controlla gli intervalli.** Verifica che la formula copra tutte le righe, comprese quelle aggiunte in futuro.
-4. **Usa un secondo controllo indipendente.** Una tabella pivot o un totale parziale ottenuto con un altro metodo.
-5. **Lavora su una copia.** Prima di applicare modifiche massicce, salva una versione di backup del file.
-6. **Annota la formula.** Scrivi in una cella di commento cosa fa e perché: sarai grato al te del futuro.
-
-Quando un assistente integrato può modificare il foglio, vale la stessa prudenza: preferisci le modalità che mostrano un piano o una risposta in chat prima di applicare, e controlla il risultato.
-
-## Dati e privacy: cosa non incollare
-
-Un foglio di calcolo spesso contiene dati personali, stipendi, clienti, informazioni finanziarie. Prima di incollarli in un assistente:
-
-- sostituisci nomi e codici con valori fittizi, o usa solo poche righe anonime;
-- controlla le impostazioni di privacy dello strumento e le regole della tua azienda;
-- non inserire mai password, IBAN completi o dati sanitari.
-
-Per una panoramica più ampia leggi [usare l'IA in sicurezza](@guide:safety). Se invece vuoi inserire l'IA in una routine più larga di lavoro con strumenti gratuiti, dai un'occhiata al [flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
-
-## Approfondimento: audit di una formula prima di fidarti
-
-Chiedi all'IA non solo la formula ma anche le ipotesi su cui si regge. Questo prompt le rende esplicite:
-
-```
-Dopo la formula, elenca:
-1) le ipotesi che hai fatto sui miei dati,
-2) tre casi che la romperebbero (celle vuote, testo nei numeri, date come testo),
-3) un controllo alternativo con un metodo diverso (es. tabella pivot).
+```excel
+=SOMMA.PRODOTTO(NON(VAL.NUMERO(B2:B100))*(B2:B100<>""))
 ```
 
-Poi costruisci una piccola tabella di test in un foglio a parte, con il risultato atteso calcolato a mano:
+Un valore maggiore di 0 significa che alcune voci sono testo.
 
-| Caso | Input | Atteso (a mano) | Risultato formula | OK? |
-|---|---|---|---|---|
-| Normale | [riga tipica] | [valore] | [valore] | |
-| Cella vuota | [riga con buco] | [valore] | [valore] | |
-| Testo nel numero | "1.200 €" come testo | [valore] | [valore] | |
-| Categoria con spazio finale | "Affitto " | [valore] | [valore] | |
+**Correzione.** Per la causa 1, restituisci 0 invece di `""` e nascondi gli zeri con un formato numerico, oppure proteggi chi usa il risultato: `=SE(C2="";"";C2*D2)`. Per le cause 2 e 3, converti in una colonna di appoggio e fai puntare la formula lì.
 
-L'ultimo caso è una causa classica di somme che non tornano: uno spazio invisibile fa fallire il confronto. Chiedi di verificare anche questo.
+## Sintomo 2: il totale è sbagliato, o solo la riga 2 sembra giusta
 
-**Formula, pivot o altro?** Una regola pratica nostra: se la stessa operazione si ripete su molti raggruppamenti (totali per categoria, per mese), una tabella pivot è più facile da controllare di dieci formule `SOMMA.SE`. Se devi pulire dati importati ogni mese, valuta Power Query in Excel invece di riscrivere formule ogni volta, ma verifica sulla guida Microsoft se è disponibile nella tua versione. Se il foglio è condiviso da più persone, evita formule che nessuno sa spiegare: documentale in una nota.
+Non compare alcun errore, e per questo è il sintomo pericoloso.
 
-**Insidie che si incontrano spesso:**
+**Cause probabili**
 
-- Formule in inglese incollate in un Excel italiano: errore di nome o di separatore.
-- Intervalli fissi (`C2:C100`) che ignorano le righe aggiunte dopo: usa tabelle strutturate o intervalli più ampi, e controlla.
-- Numeri memorizzati come testo, che sembrano giusti ma non si sommano.
-- Funzioni nuove che non esistono nella versione di un collega.
+1. Nomi con spazi finali: `SOMMA.PIÙ.SE` non abbina "Rossi " a "Rossi".
+2. Un intervallo che si ferma prima delle righe nuove, o riferimenti a colonna intera mescolati con intervalli fissi.
+3. Arrotondamenti applicati troppo presto, che accumulano piccole differenze.
+4. Duplicati contati due volte, o celle vuote trattate come zero quando andrebbero saltate.
 
-**Quando questi consigli non si applicano.** Per modelli finanziari o fogli con conseguenze legali, un controllo a campione non basta: serve una revisione da parte di chi conosce il processo. E le funzioni di IA integrate possono modificare il file direttamente: nelle modalità che lo permettono lavora sempre su una copia.
+**Conferma.** Filtra un cliente e somma gli importi a mano. Poi prova le righe limite: una vuota, un duplicato, un negativo, un valore di testo, un cliente senza ordini (mostra 0 e non un errore?).
 
-## Errori comuni da evitare
+**Correzione.** Pulisci i nomi in una colonna di appoggio con `=ANNULLA.SPAZI(A2)`, usa una tabella così le righe nuove sono incluse in automatico e arrotonda una sola volta, alla fine. Chiedi all'assistente "una versione che un principiante possa mantenere" invece di una riga astuta.
 
-- **Chiedere "sistemami il foglio" senza dettagli.** Il modello inventerà assunzioni.
-- **Copiare la formula senza adattare i riferimenti di cella.** Controlla sempre che le colonne siano quelle giuste.
-- **Fidarsi di una funzione che non conosci.** Cercala nella guida ufficiale del programma.
-- **Applicare a tutto il file al primo tentativo.** Prova su una copia.
-- **Dimenticare la versione.** Alcune funzioni esistono solo nelle versioni più recenti di Excel.
+## Sintomo 3: #N/D, #NOME? o la formula viene rifiutata
 
-Se vuoi un promemoria rapido su come individuare e controllare le risposte sbagliate dell'IA, scarica la [checklist gratuita contro le allucinazioni](@res:hallucination) e usala ogni volta che applichi una formula nuova.
+**Cause probabili**
+
+1. **#NOME?** o rifiuto per una funzione che la tua versione non ha. `CERCA.X` (in inglese `XLOOKUP`) esiste in Microsoft 365 e in Excel 2021, ma non in versioni più vecchie come Excel 2016 o 2019.
+2. **Impostazioni regionali.** In Italia gli argomenti si separano con il punto e virgola e i nomi delle funzioni sono in italiano. Una formula copiata da un sito o da un assistente in inglese, con virgole e `IF`, `SUMIFS`, `VLOOKUP`, viene rifiutata solo per questo.
+3. **#N/D** da una ricerca a corrispondenza esatta che non trova la chiave: ancora spazi finali, oppure numeri da una parte e testo dall'altra.
+4. Un ordine degli argomenti scambiato, che i modelli producono a volte.
+
+**Conferma.** Di' all'assistente la tua versione e le impostazioni regionali, e chiedi un'alternativa con `INDICE`/`CONFRONTA` se il problema è `CERCA.X`. Controlla la chiave di ricerca con `=VAL.NUMERO(A2)` su entrambi i lati.
+
+**Correzione.** Usa la funzione compatibile, sostituisci le virgole con il punto e virgola e i nomi inglesi con quelli italiani, e pulisci le colonne chiave. Chiedi direttamente all'assistente: "scrivi la formula con i nomi delle funzioni di Excel in italiano e il punto e virgola".
+
+## Dimostra la correzione: celle di controllo che non si fidano dell'autore
+
+Chiunque abbia scritto la formula, aggiungi un secondo metodo indipendente. Se la colonna F contiene i totali per cliente calcolati con `SOMMA.PIÙ.SE` da un foglio Ordini:
+
+```excel
+=SE(ARROTONDA(SOMMA(Ordini!C:C)-SOMMA(F2:F50);2)=0;"OK";"DIFFERENZA")
+```
+
+Un cliente mancante dall'elenco o un nome con uno spazio fuori posto fanno comparire DIFFERENZA. Tieni un foglio di dati grezzi che non modifichi mai, costruisci le formule su un altro foglio, colora gli input in modo diverso dalle formule e scrivi in un commento lo scopo delle formule complesse. Se dopo la spiegazione dell'IA non sai spiegare la formula a un collega, semplificala.
+
+## Approfondimento: quale strumento, e quando non vale
+
+Chiedi all'assistente quale approccio è adatto prima che scriva una formula di 400 caratteri.
+
+| Esigenza | Usa | Compromesso |
+| --- | --- | --- |
+| Calcolo una tantum | Formula | Rapido, ma la logica resta nascosta nelle celle |
+| Pulizia ripetuta di importazioni disordinate | Power Query (Recupera e trasforma dati) | Passaggi ripetibili; richiede un po' di studio |
+| Procedure grandi o ricorrenti | Uno script o un database | Più lavoro iniziale, test più semplici |
+
+Altre insidie: le funzioni volatili che rallentano i file grandi e le "correzioni" dell'IA che cambiano in silenzio un intervallo o un arrotondamento. Le risposte sbagliate dette con sicurezza sono lo schema descritto nella guida alle [allucinazioni dell'IA](@guide:hallucination), e per un assistente gratuito puoi partire dal [flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
+
+**Quando questo NON vale.** Se il foglio alimenta bilanci, verifiche o cifre regolamentate, prima viene il processo di revisione e di controllo delle modifiche della tua organizzazione, e i suggerimenti dell'IA sono solo bozze. Per un elenco personale usato una volta, questo livello di controllo è più di quanto serva.
+
+## Il passo successivo
+
+Scarica o salva la [checklist gratuita per verificare i fatti dell'IA](@res:hallucination) e tienila accanto al foglio su cui lavori. Le domande sono quelle che tengono onesto il lavoro con le formule dell'IA: da dove viene questo dato, posso confermarlo con un secondo metodo, che cosa succede ai margini.
 
 ## Punti chiave
 
-- L'IA è ottima per spiegare formule, proporre correzioni e pulire dati, ma non sostituisce il tuo controllo.
-- Descrivi struttura, risultato atteso, programma e lingua delle funzioni.
-- Fatti sempre spiegare la formula e provala su poche righe calcolate a mano.
-- Lavora su una copia e non incollare dati personali o riservati.
-- Le funzioni di IA integrate e le loro condizioni cambiano: consulta le pagine ufficiali di Microsoft e Google.
+- Una formula che restituisce un numero non è la prova che il numero sia corretto.
+- Parti dal sintomo, scorri le cause in ordine e conferma ciascuna con un controllo rapido.
+- Dai all'assistente versione, contenuto delle colonne ed errore esatto, e chiedi i casi di prova.
+- Aggiungi una cella di riconciliazione e rendi anonimi i dati che condividi.
 
 ## FAQ
 
-### Come uso l'IA per scrivere una formula Excel?
+### ChatGPT può correggere le formule di Excel?
 
-Descrivi le colonne, il risultato che vuoi e la lingua del tuo Excel, magari con tre righe di esempio. Chiedi poi la formula con la spiegazione dei passaggi e provala su pochi casi calcolati a mano.
+Sì, spesso riesce a spiegare perché una formula fallisce e a proporne una corretta se gli dai la formula, l'errore e una descrizione delle colonne. Non vede il tuo file, quindi prova il risultato su righe che sai calcolare a mano.
 
-### L'IA può correggere una formula che dà errore?
+### È sicuro caricare il mio foglio di calcolo su uno strumento di IA?
 
-Spesso sì: incollando la formula e il messaggio di errore, come `#VALORE!`, l'assistente può indicare le cause probabili. Verifica comunque la correzione, perché potrebbe basarsi su ipotesi sbagliate sui tuoi dati.
+Non senza riflettere. I fogli contengono spesso dati personali o riservati. Usa campioni anonimi, controlla le impostazioni sui dati dello strumento e segui la politica del tuo datore di lavoro. Per i file sensibili usa solo strumenti approvati dalla tua organizzazione.
 
-### Copilot in Excel è gratuito?
+### Qual è la migliore IA per Excel?
 
-Secondo il supporto Microsoft richiede una licenza Copilot, la cui disponibilità dipende dall'abbonamento e dalle impostazioni dell'organizzazione. Controlla la pagina ufficiale per le condizioni attuali.
+Dipende dalla tua situazione. Gli assistenti integrati come Copilot lavorano sul tuo file dove disponibili, mentre i chatbot generali sono flessibili e utili per spiegare le formule. Disponibilità e limiti cambiano: controlla le pagine di aiuto aggiornate e prova con un piccolo esempio.
 
-### È sicuro caricare un file Excel con dati dei clienti in un assistente?
+### Perché l'IA mi dà una formula che non funziona?
 
-In genere è meglio di no, a meno che le regole della tua azienda e dello strumento lo permettano. Anonimizza i dati o usa righe di esempio fittizie, e non inserire mai password o dati sanitari.
+I motivi comuni sono il contesto mancante sulla struttura del foglio, una funzione che la tua versione di Excel non ha, argomenti nell'ordine sbagliato, nomi di funzione in inglese con le impostazioni italiane, o dati salvati come testo invece che come numeri. Dai più dettagli e chiedi i casi di prova.
 
-### Come faccio a capire se la formula suggerita è giusta?
+### L'IA può pulire dati disordinati in Excel?
 
-Calcola a mano alcune righe, inclusi casi limite come celle vuote o testo, e confronta il risultato. Aggiungi un controllo indipendente, per esempio una tabella pivot, e lavora su una copia del file.
+Può suggerire formule, funzioni di testo o passaggi per separare, ripulire e uniformare le colonne. Applicali prima a una copia dei dati e confronta un campione dei risultati con l'originale prima di sostituire qualsiasi cosa.

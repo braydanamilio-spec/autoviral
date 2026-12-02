@@ -2,156 +2,127 @@
 
 > Cómo crear un video explicativo corto con herramientas de IA para video gratis: guion, voz, edición y subtítulos, con los límites que debes conocer.
 
-Andrés da clases de fotografía en una academia pequeña y quiere explicar en un video corto cómo funciona la exposición. No tiene presupuesto, ni micrófono profesional, ni ganas de pasar tres noches aprendiendo un programa complicado. Lo que sí tiene es un tema que conoce bien y un portátil. Se pregunta si las **herramientas de IA para video gratis** le alcanzan para publicar algo digno el viernes.
+El mito: «las herramientas de IA para video gratis generan un explicativo entero a partir de una sola frase». En la práctica, los planes gratuitos limitan créditos, duración, resolución y exportaciones, y los clips generados son la parte más débil de casi cualquier explicativo. Las **herramientas de IA para video gratis** sirven, pero lo que funciona es generar solo unas pocas escenas y resolver el resto con algo más sencillo. Esta página compara las tres fuentes de imagen entre las que de verdad vas a elegir para un video de 60 a 90 segundos y da un veredicto por criterio.
 
-La respuesta honesta es que sí, siempre que entiendas qué hace bien cada herramienta y dónde se queda corta. En esta guía armamos paso a paso un explicativo de uno o dos minutos con una cadena de herramientas gratuitas, sin prometer milagros: te contamos qué puede automatizar la IA, qué sigue dependiendo de ti y qué límites conviene mirar antes de empezar.
+Las contendientes: **A, clips generados** (un generador de texto a video en su plan gratuito), **B, grabaciones de pantalla y diapositivas animadas** (hechas en un editor gratuito o en una app de presentaciones) y **C, tu propio material o stock con licencia**. Los límites exactos varían según el producto y cambian a menudo, así que consulta la página vigente de precios y condiciones de cada herramienta en vez de fiarte de un artículo, este incluido.
 
-## Qué puede y qué no puede hacer la IA en un video explicativo
+## La tabla de criterios
 
-Un video explicativo tiene cuatro capas: el guion, la voz, las imágenes y el montaje con subtítulos. La IA ayuda en todas, pero no por igual:
-
-- **Guion**: un asistente de chat es muy bueno ordenando ideas, proponiendo estructura y adaptando el tono. Los datos, sin embargo, debes comprobarlos tú.
-- **Voz**: existen voces sintéticas integradas en algunos editores. Sirven para narraciones neutras, aunque pueden sonar poco naturales con términos técnicos o nombres propios.
-- **Imágenes**: puedes usar capturas de pantalla, fotos propias, diapositivas diseñadas en una herramienta gratuita o material con licencia clara. Las herramientas que generan clips con IA suelen tener planes gratuitos muy limitados o cambiantes, así que no construyas tu proyecto sobre ellas.
-- **Montaje y subtítulos**: los editores con subtítulos automáticos ahorran mucho tiempo, pero necesitan una revisión línea por línea.
-
-Piensa en la IA como un ayudante rápido que prepara borradores. La idea, el criterio y la responsabilidad de lo que se publica siguen siendo tuyos.
-
-## La cadena de herramientas gratuitas que usaremos
-
-Los planes cambian con frecuencia, así que describimos categorías y ejemplos, no precios. Comprueba siempre la página oficial de cada producto antes de empezar.
-
-| Capa | Tipo de herramienta | Ejemplo | Cuidado con |
+| Criterio | A: clips generados | B: pantalla / diapositivas | C: material propio / stock |
 | --- | --- | --- | --- |
-| Guion | Asistente de chat | ChatGPT, Claude o Gemini | Límites de mensajes y datos inventados |
-| Imágenes | Diseño de diapositivas | Plataformas como Canva | Créditos de IA limitados en planes gratuitos |
-| Voz y montaje | Editor de video | Clipchamp | Funciones que exigen un plan superior |
-| Edición avanzada | Editor profesional gratuito | DaVinci Resolve | Curva de aprendizaje y límites frente a su versión de pago |
+| Coste en plan gratuito | Créditos o cuota diaria | Gratis | Gratis o bajo; las licencias de stock varían |
+| Riesgo de marca de agua | Habitual en planes gratuitos | Ninguno | Ninguno |
+| Fidelidad de lo que se muestra | Baja a media | Alta | Alta |
+| Texto legible en pantalla | Suele salir deformado | Perfecto | Perfecto si lo añades en el editor |
+| Repetibilidad | Mismo prompt, clip distinto | Totalmente repetible | Fija una vez grabado |
+| Claridad de la licencia | Hay que leer los términos de cada herramienta | Tuya | Tuya o según el sitio de stock |
+| Tiempo por segundo útil | El mayor (reintentos) | Bajo | Medio |
+| Personas, manos, lugares reales | Se deforman y pueden engañar | No aplica | La mejor opción |
 
-Según la [ayuda de Microsoft sobre Clipchamp](https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work), Clipchamp tiene un plan gratuito que permite exportar hasta 1080p sin marca de agua en esa resolución, e menciona límites distintos según el plan; la página que consultamos (2026-12-02) no detalla subtítulos ni texto a voz, así que revisa la página de precios de Clipchamp para esas funciones. La misma página advierte de que los videos que usan funciones de planes superiores pueden llevar marca de agua, así que exporta siempre una prueba. DaVinci Resolve, por su parte, tiene una versión gratuita de nivel profesional y una versión Studio de pago con funciones adicionales, según el [sitio oficial de DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve); revisa allí qué incluye cada una.
+## Veredicto por criterio
 
-## Paso 1: escribe un guion corto y claro
+**Coste y cuota:** gana B. Los planes gratuitos están pensados para que pruebes la generación, no para que termines un proyecto con ella.
 
-Un explicativo de un minuto cabe en unas pocas frases bien pensadas. Pide a tu asistente que te ayude con un prompt así: «Tengo que explicar la exposición fotográfica a principiantes en 75 segundos. Dame un guion con gancho inicial, tres ideas y una frase final. Usa frases cortas pensadas para leerse en voz alta».
+**Fidelidad:** empatan B y C. Un clip generado puede mostrar cosas sutilmente erróneas, y eso pesa cuando explicas un proceso o un producto.
 
-Después edita tú:
+**Texto en pantalla:** gana B. Los generadores suelen deformar las letras, así que añade el texto en tu editor sea cual sea la fuente.
 
-1. Elimina cualquier dato que no puedas comprobar.
-2. Sustituye ejemplos genéricos por uno tuyo.
-3. Lee el texto en voz alta y corta lo que te haga tropezar.
-4. Divide el guion en escenas de pocos segundos, cada una con una sola idea.
+**Escenas de ambiente o conceptuales:** A es aceptable, porque un pequeño defecto no confunde a nadie.
 
-Para escribir mejores instrucciones, repasa nuestra [guía de prompts](https://aistepguide.com/es/guides/como-escribir-prompts/). Si el guion incluye afirmaciones técnicas, recuerda que los modelos pueden inventar cosas: nuestra explicación sobre las [alucinaciones](https://aistepguide.com/es/guides/alucinaciones-ia-que-son-y-como-evitarlas/) te dice cómo comprobarlas.
+**Claridad de licencia:** gana B y C se le acerca. En A, las reglas de uso comercial dependen del plan: léelas antes de publicar.
 
-## Paso 2: prepara las imágenes que acompañarán la voz
+**Velocidad:** gana B. Generar implica colas y reintentos.
 
-Un explicativo funciona mejor cuando lo que se ve refuerza lo que se oye. Andrés combina tres fuentes:
+## Elige A, B o C
 
-- **Capturas y fotos propias**, que no plantean dudas de licencia.
-- **Diapositivas sencillas** con un esquema o un gráfico, diseñadas en una herramienta gratuita. La [ayuda de Canva sobre Magic Design](https://www.canva.com/help/use-magic-design/) describe su función de diseño con IA; los créditos y límites dependen del plan, así que compruébalos allí.
-- **Material de archivo** con licencia clara, si lo necesitas. Lee las condiciones antes de usarlo.
+- **Elige A** si la escena es de ambiente o conceptual y un fallo no cambiaría el significado.
+- **Elige B** si explicas cómo funciona algo, enseñas un programa o presentas cifras.
+- **Elige C** si la escena necesita personas, manos o un lugar real. Grábate con el móvil en una habitación silenciosa; además evitas dudas de licencia sobre voces sintéticas.
 
-Una advertencia: no uses imágenes de personas reales o marcas sin permiso, ni generes contenido que pueda confundirse con un testimonio auténtico. Más sobre esto en nuestra guía de [uso seguro de la IA](https://aistepguide.com/es/guides/usar-ia-de-forma-segura/).
+La mayoría de los buenos explicativos gratuitos son sobre todo B, con algo de C y A como condimento. Si aún estás eligiendo el conjunto de herramientas, empieza por nuestra guía del [flujo de trabajo gratuito](https://aistepguide.com/es/guides/herramientas-de-ia-gratis-flujo-de-trabajo/) y por la [comparativa de asistentes](https://aistepguide.com/es/guides/chatgpt-vs-claude-vs-gemini-cual-elegir/).
 
-## Paso 3: monta la voz, las escenas y los subtítulos
+## La cadena de trabajo alrededor de las imágenes
 
-Con el guion y las imágenes listos, abre el editor y sigue este orden:
+Piensa la producción como cinco tareas, no como una herramienta: guion, voz, imágenes, edición y publicación.
 
-1. Crea un proyecto con la proporción que necesitas (horizontal para web, vertical para redes sociales).
-2. Genera la narración con la voz sintética o grábate tú mismo con un micrófono sencillo; la voz humana suele transmitir más cercanía.
-3. Coloca las imágenes en la línea de tiempo y ajusta cada escena a la duración de su frase.
-4. Añade música de fondo con licencia, a un volumen que no tape la voz.
-5. Genera los subtítulos automáticos y corrígelos uno a uno.
-6. Exporta una versión de prueba y comprueba que no tenga marca de agua inesperada.
+1. **Guion.** Pide a un asistente un borrador indicando el público, lo único que debe recordar el espectador y un presupuesto de palabras (en [escribir buenos prompts](https://aistepguide.com/es/guides/como-escribir-prompts/) tienes plantillas). Un discurso hablado suele rondar las dos o tres palabras por segundo, así que 60 segundos son unas 120 a 180 palabras; compruébalo leyéndolo en voz alta con un cronómetro.
+2. **Verificación.** Los asistentes pueden afirmar cosas falsas. Comprueba cada dato, cifra y nombre antes de grabar. La [guía sobre alucinaciones](https://aistepguide.com/es/guides/alucinaciones-ia-que-son-y-como-evitarlas/) tiene una rutina rápida. Ahora sale barato; después de renderizar, caro.
+3. **Voz.** Grábate o usa un sintetizador de voz cuyas condiciones permitan tu uso. No clones nunca la voz de nadie sin permiso.
+4. **Edición y subtítulos.** [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) y [Clipchamp](https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work) tienen versión gratuita en el momento de escribir esto; confirma las condiciones actuales (Clipchamp detalla en esa página qué incluye cada plan). Añade subtítulos, porque mucha gente ve los videos sin sonido. Para diapositivas y recursos gráficos, la [ayuda de Canva sobre Magic Design](https://www.canva.com/help/use-magic-design/) explica cómo genera borradores de diseño.
+5. **Revisión.** Míralo una vez con sonido y otra sin él. Revisa la pronunciación, la ortografía del texto en pantalla y cualquier clip generado que pueda inducir a error.
 
-### Cómo revisar la voz y los subtítulos
+## Divulgación, derechos y confianza
 
-Escucha el video completo con auriculares. Las voces sintéticas fallan con siglas, nombres propios y palabras de otro idioma: reescribe esas frases fonéticamente o grábalas tú. En los subtítulos, revisa mayúsculas, signos de puntuación y términos técnicos. Un subtítulo mal transcrito reduce la confianza en todo el video.
+**Reglas de la plataforma.** YouTube pide a los creadores que indiquen el contenido realista alterado de forma significativa o sintético, mediante un ajuste del proceso de subida. Su página de ayuda señala que declararlo no limita por sí solo la audiencia ni la monetización. Lee la [página de YouTube sobre divulgación](https://support.google.com/youtube/answer/14328491) vigente antes de publicar.
 
-## Paso 4: exporta, publica y registra los límites que encontraste
+**Derechos de autor.** La Oficina de Derechos de Autor de EE. UU. ha dicho que el material generado únicamente por IA carece en general de autoría humana, mientras que las aportaciones humanas sí pueden protegerse. Las leyes varían según el país; consulta las [páginas sobre IA de la Oficina](https://www.copyright.gov/ai/) y pide asesoramiento legal para proyectos reales.
 
-Antes de publicar, haz una última revisión con esta lista:
+**Buscadores.** Google indica que el contenido generado con IA se valora como el resto y que producir en masa páginas de poco valor puede infringir sus políticas contra el spam ([orientación de Google](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)).
 
-- ¿Todos los datos del guion tienen una fuente?
-- ¿Las imágenes y la música tienen licencia clara?
-- ¿La voz sintética se entiende bien y se indica si es sintética cuando procede?
-- ¿Los subtítulos están corregidos?
-- ¿El archivo exportado no lleva marca de agua ni elementos de prueba?
+**Procedencia.** El [estándar C2PA](https://c2pa.org/) describe credenciales de contenido que registran cómo se creó un archivo. El soporte varía según la herramienta.
 
-Anota qué límites encontraste y en qué fecha, porque los planes gratuitos cambian. Esa nota te ahorrará sorpresas la próxima vez.
+**Imagen de terceros.** No imites a personas reales ni uses su voz o su rostro sin permiso.
 
-## Límites honestos de una cadena gratuita
+Para cuidar tus cuentas y tus datos al subir material, lee [cómo usar la IA con seguridad](https://aistepguide.com/es/guides/usar-ia-de-forma-segura/).
 
-Trabajar sin coste es posible, pero tiene precio en tiempo y en control:
+## Para ir más a fondo: planifica según la cuota, no según el sueño
 
-- **Tiempo**: sin funciones avanzadas, tendrás que corregir más a mano.
-- **Calidad de la voz**: las voces gratuitas pueden sonar menos naturales que las de servicios de pago.
-- **Cupos**: algunas funciones de IA tienen límites de uso que cambian sin aviso.
-- **Marcas de agua y resolución**: depende del plan; verifica la exportación antes de comprometer una entrega.
-- **Privacidad**: no subas material confidencial de clientes o alumnos a servicios cuyas condiciones no has leído.
-- **Derechos**: la música, las imágenes y las voces tienen condiciones de uso distintas. Lee la licencia.
+Planifica el video hacia atrás, a partir de cuántos segundos generados utilizables puedes conseguir.
 
-Si el video es para un cliente o para tu marca, considera probar primero con material de bajo riesgo. Para ver cómo encaja esta cadena en un proceso más amplio de trabajo con herramientas gratuitas, consulta nuestro [flujo de trabajo con IA gratis](https://aistepguide.com/es/guides/herramientas-de-ia-gratis-flujo-de-trabajo/) y la página [sobre nosotros](https://aistepguide.com/es/acerca-de/) para conocer cómo verificamos la información.
+Un ejemplo con cifras de relleno que **no son los límites reales de ninguna herramienta**:
 
-## Para ir más a fondo: guion, tiempos y qué voz usar
+- Objetivo: 60 segundos, unas diez escenas de seis segundos.
+- Supón que solo generas la mitad de las escenas: cinco clips.
+- Supón que el plan gratuito da 5 generaciones al día y que necesitas unos 3 intentos por clip aprovechable.
+- Generaciones necesarias: 5 clips x 3 intentos = 15, es decir, 3 días de cuota.
 
-**Cálculo con supuestos declarados.** Supón que una narración en español se lee a unas 150 palabras por minuto (es una estimación habitual, no una medida nuestra; cronometra tu propia lectura). Entonces un explicativo de 75 segundos cabe en unas 185 palabras: 75 / 60 × 150 ≈ 187. Si tu borrador tiene 300 palabras, durará unos 120 segundos y tendrás que recortar o aceptar un video más largo. Haz esta cuenta antes de generar voz o montar nada: es la causa más común de reescribir a mitad del montaje.
+Si recortas las escenas generadas a dos, el mismo proyecto cabe en un día. La solución suele ser generar menos escenas, no escribir un prompt más ingenioso.
 
-**Plantilla de lista de escenas** (cópiala en una hoja; una fila por escena):
+Rellena una fila por escena antes de generar nada. Además te sirve de registro de licencias:
 
-```text
-nº | frase del guion (máx. 20 palabras) | imagen o captura | duración (s) | licencia / origen
-1  | <gancho>                            | <captura propia> | 6            | propia
+```
+escena | seg | línea de locución        | fuente de imagen      | ¿licencia anotada? | texto a añadir en el editor
+1      | 6   | [LÍNEA DEL GUION]        | grabación de pantalla | trabajo propio     | [TÍTULO]
+2      | 6   | [LÍNEA]                  | clip de stock [SITIO] | [ENLACE/TÉRMINOS]  | ninguno
 ```
 
-**Marco de decisión: voz sintética o tu propia voz**
+Trampas habituales: la música puede provocar reclamaciones automáticas de derechos, así que usa una pista cuya licencia puedas documentar; las voces sintéticas pronuncian mal nombres propios y siglas, por lo que conviene escribirlos fonéticamente y escuchar la toma entera; los subtítulos incrustados no se pueden editar después, así que guarda un archivo de subtítulos aparte; conserva el guion, el proyecto y las exportaciones por si una herramienta cambia sus condiciones.
 
-| Situación | Mejor opción | Motivo |
-| --- | --- | --- |
-| Muchas siglas, nombres propios o términos de otro idioma | Tu voz | Las voces sintéticas suelen fallar con ellos |
-| Necesitas cambiar el guion varias veces | Voz sintética | Regenerar es más rápido que volver a grabar |
-| Quieres cercanía (clases, marca personal) | Tu voz | Transmite más confianza |
-| No tienes un lugar silencioso | Voz sintética | Evita ruido de fondo |
+**Cuándo esto NO se aplica.** Si necesitas un personaje constante en pantalla, personas realistas o un acabado de anuncio, los clips generados gratis te frustrarán. Graba material real o presupuesta un plan de pago después de leer sus condiciones.
 
-**Fallos que conviene vigilar:** desfase entre voz e imagen cuando cambias el guion después de montar; subtítulos automáticos que escriben mal un nombre propio en cada aparición; exportar solo la vista previa; música «gratis» sin comprobar su licencia; y usar clips de personas reales sin permiso.
+## Planifica tu primer explicativo gratuito
 
-**Cuándo estos consejos NO se aplican.** Si necesitas video de alta calidad para publicidad, si el material incluye datos confidenciales o si debes cumplir requisitos de accesibilidad estrictos, una cadena gratuita improvisada no basta. Tampoco sirve para videos generados íntegramente por IA: esas herramientas cambian demasiado y no las evaluamos aquí.
-
-## Una semana para publicar tu primer explicativo
-
-Si quieres un calendario realista, puedes dividirlo así: un día para el guion y las fuentes, otro para las imágenes, otro para la voz y el montaje, otro para subtítulos y revisión, y un último día para exportar y publicar. No es una norma, sino una sugerencia para evitar la prisa, que es la causa de la mayoría de los errores.
-
-Para convertir todo esto en una rutina repetible, descarga la [lista de comprobación del flujo gratuito](https://aistepguide.com/es/resources/lista-flujo-de-ia-gratis/) y adáptala a tus propios videos.
+Abre el [recurso del flujo de trabajo gratuito](https://aistepguide.com/es/resources/lista-flujo-de-ia-gratis/), elige una fuente por escena con la tabla de arriba y apunta a un primer borrador de 60 segundos antes de pulir nada.
 
 ## Conclusiones clave
 
-- Las herramientas de IA para video gratis sirven para crear borradores rápidos, no para sustituir tu criterio.
-- Una cadena sencilla de asistente de chat, diseño de diapositivas y editor con plan gratuito cubre un explicativo corto.
-- Exporta siempre una prueba para detectar marcas de agua o límites de resolución.
-- Revisa a mano guion, voz, subtítulos, imágenes y licencias antes de publicar.
-- Anota los límites que encuentres y la fecha: los planes gratuitos cambian.
+- Los clips generados son la excepción en un explicativo gratuito; las grabaciones de pantalla y las diapositivas hacen casi todo el trabajo.
+- Los planes gratuitos suelen traer cuotas, marcas de agua, topes y límites de licencia: revisa las condiciones vigentes.
+- Verifica el guion antes de generar ninguna imagen.
+- Conserva un registro de fuentes y licencias de cada recurso.
+- Sigue las normas de divulgación de cada plataforma y no imites a personas reales.
 
 ## Preguntas frecuentes
 
-### ¿Hay herramientas de IA para video gratis sin marca de agua?
+### ¿Existen herramientas de IA para video gratis que valgan la pena?
 
-Algunas ofrecen exportación sin marca de agua en su plan gratuito, con límites de resolución o funciones. Según la ayuda de Microsoft, Clipchamp permite exportar hasta 1080p sin marca de agua en el plan gratuito, salvo que uses funciones de planes superiores. Comprueba siempre las condiciones vigentes.
+Sí, para clips cortos y explicativos sencillos. Espera límites de créditos, duración, resolución o marcas de agua, y revisa el plan vigente de cada herramienta antes de empezar.
 
-### ¿Puedo crear un video completo solo con IA?
+### ¿Puedo usar herramientas de IA para video gratis en proyectos comerciales?
 
-Puedes automatizar partes como el borrador del guion, la voz sintética y los subtítulos, pero el resultado suele necesitar edición humana. Las herramientas que generan clips completos con IA tienen planes cambiantes y límites estrictos, así que no conviene depender de ellas para un proyecto con fecha de entrega.
+A veces, pero depende de los términos de cada herramienta. Lee la licencia del plan que usas y guarda el origen de cada recurso.
 
-### ¿Qué editor gratuito es mejor para empezar?
+### ¿Tengo que avisar a los espectadores de que mi video usa IA?
 
-Para empezar rápido, un editor sencillo basado en navegador o en el sistema suele ser suficiente. Si quieres más control y estás dispuesto a aprender, DaVinci Resolve ofrece una versión gratuita de nivel profesional, aunque con una curva de aprendizaje mayor.
+Las reglas varían según la plataforma. YouTube, por ejemplo, pide declarar el contenido realista alterado de forma significativa o generado sintéticamente. Consulta las normas de la plataforma donde publiques.
 
-### ¿Tengo que avisar de que uso una voz generada por IA?
+### ¿Por qué los clips generados con IA salen inconsistentes?
 
-Depende de la plataforma donde publiques y de las normas de tu país, que cambian con el tiempo. Revisa las políticas de la plataforma y, como buena práctica, sé transparente cuando la voz o las imágenes sean sintéticas, sobre todo si podrían confundirse con una persona real.
+Los generadores actuales pueden dar resultados distintos con el mismo prompt, y los detalles como manos, rostros y texto en pantalla son puntos débiles frecuentes. Ayuda usar clips cortos y mezclar grabaciones de pantalla o diapositivas.
 
-### ¿Es seguro subir mis materiales a estas herramientas?
+### ¿Un video hecho con IA está protegido por derechos de autor?
 
-Depende del servicio. Lee su política de privacidad y evita subir información confidencial o datos personales de terceros sin su permiso. En caso de duda, utiliza material de ejemplo o sin datos sensibles.
+Depende de tu país y de cuánto trabajo creativo humano haya. La Oficina de Derechos de Autor de EE. UU. ha dicho que se requiere autoría humana; consulta la orientación oficial o a un abogado si es algo importante.
 
 ---
 AI Step Guide · https://aistepguide.com/es/guides/herramientas-ia-video-gratis/

@@ -16,183 +16,199 @@ related: rag, context, hallucination, prompts
 level: Fortgeschrittene Einsteiger
 verified: 2026-12-02
 value: A tested, dependency-free Python snippet for heading-based chunking with title prefixes and a hit-rate check for retrieval, plus a decision guide for full-prompt vs RAG vs hybrid search with honestly attributed vendor numbers.
+format: mini-project
+opening: quote-from-docs
 ---
 
-Tom hat ein Firmenhandbuch mit mehr als hundert Seiten. Neue Kolleginnen fragen ihn jeden Tag dasselbe: Wie beantrage ich Homeoffice? Wer genehmigt Reisekosten? Er lädt das PDF in einen Chat und bekommt zuerst gute Antworten, später aber Quatsch, weil das Dokument für den Chat zu groß wird. Dann baut er sich etwas Besseres: einen Assistenten, dem er das Handbuch Stück für Stück beibringt. Das ist ein **RAG Tutorial Schritt für Schritt** aus der Praxis.
+Die Forschungsarbeit, die RAG benannt hat, [Lewis und Kolleginnen und Kollegen](https://arxiv.org/abs/2005.11401), koppelt ein vortrainiertes Sprachmodell mit einem durchsuchbaren Speicher aus Dokumenten, damit das Modell nachschlagen kann, statt nur auf Auswendiggelerntes zu setzen (sinngemäß aus dem Abstract). Mehr steckt nicht hinter Retrieval-Augmented Generation, und eine funktionierende Miniaturversion baust du in unter einer Stunde. Dieses **RAG Tutorial Schritt für Schritt** ist ein Mini-Projekt mit fünf Meilensteinen, und nach jedem kannst du ein Ergebnis prüfen.
 
-In diesem Beitrag lernst du, wie ein solches System aufgebaut ist und wie du eine kleine erste Version selbst planst, testest und verbesserst. Wenn du RAG noch nie gehört hast, lies zuerst die Einführung [RAG für Einsteiger](@guide:rag). Hier geht es ums Machen.
+Wenn du erst das Konzept brauchst, lies vorher [RAG für Einsteiger](@guide:rag).
 
-## Was du vorher wissen solltest
+## Was du baust und was du brauchst
 
-RAG steht für Retrieval-Augmented Generation. Der Begriff stammt aus einer [Forschungsarbeit von Patrick Lewis](https://arxiv.org/abs/2005.11401) und Kolleginnen und Kollegen aus dem Jahr 2020: Ein Sprachmodell wird mit einem durchsuchbaren Wissensspeicher kombiniert, damit es beim Antworten auf externes Wissen zugreifen kann. Im Alltag heißt das: Bevor die KI antwortet, sucht ein Programm passende Textstellen heraus und legt sie dem Modell vor.
+Am Ende steht ein kleiner Assistent, der Fragen zu einem Mitarbeiterhandbuch beantwortet und den Abschnitt nennt, aus dem er die Antwort hat. Das System arbeitet in zwei Phasen: Beim **Indexieren** zerlegst du das Dokument in Chunks (Textabschnitte), wandelst jeden in einen Zahlen-Fingerabdruck um, ein sogenanntes Embedding, und speicherst alles. Beim **Antworten** wandelst du die Frage genauso um, suchst die nächstliegenden Chunks, legst sie in den Prompt und verlangst, dass das Modell nur daraus antwortet.
 
-Das löst zwei typische Probleme. Erstens kennt das Modell deine privaten Dokumente nicht. Zweitens passen große Dokumentensammlungen nicht in jedes [Kontextfenster](@guide:context). Mit RAG schickst du nur die wenigen Stellen, die zur Frage passen.
+Du brauchst Python 3 (nur Standardbibliothek), einen Texteditor und optional einen Chat-Assistenten für den fertigen Prompt. Zeitaufwand: 30 bis 60 Minuten. Das Embedding in diesem Projekt ist ein simpler Wortzähler als Platzhalter, damit alles offline läuft. In Meilenstein 5 siehst du, wo ein echtes Embedding-Modell hineinpasst.
 
-### Wann du kein RAG brauchst
+Den Code unten haben wir am 2026-12-02 mit Python 3 ausgeführt. Die gezeigten Ausgaben sind das, was wir bei dieser winzigen Beispieldatei beobachtet haben, keine Aussage über deine Dokumente.
 
-Der [Anthropic-Leitfaden zum Bau von Agenten](https://www.anthropic.com/engineering/building-effective-agents) rät, mit der einfachsten Lösung zu beginnen und nur dann Komplexität hinzuzufügen, wenn sie das Ergebnis messbar verbessert. Ist dein Material kurz, füge es einfach in den Prompt ein. RAG lohnt sich, wenn die Sammlung groß ist, sich oft ändert oder Antworten mit Quellen belegt sein sollen.
+## Die Meilensteine
 
-## Schritt 1: Ziel und Testfragen festlegen
+### Meilenstein 1: Eine kleine, saubere Quelldatei anlegen
 
-Bevor du irgendetwas baust, schreibe auf, wofür der Assistent da ist. Tom entscheidet: Er soll Fragen zu Urlaub, Homeoffice und Reisekosten beantworten und sagen, auf welcher Seite die Antwort steht.
+Speichere diesen Text als `handbuch.md`. Das Handbuch ist erfunden und nur für dieses Tutorial geschrieben:
 
-Schreibe dann 15 bis 20 echte Testfragen auf, deren Antwort du kennst. Dieser kleine Prüfstand ist dein wichtigstes Werkzeug. Ohne ihn weißt du später nicht, ob eine Änderung etwas verbessert oder verschlechtert hat. Die Anbieter-Dokumentationen von OpenAI und Anthropic betonen beide, dass man Prompts und Systeme mit Tests und Auswertungen verbessern sollte, statt nach Gefühl zu schrauben.
+```text
+# Urlaub
+Vollzeitbeschäftigte haben 28 Tage bezahlten Jahresurlaub. Beantrage Urlaub im Personalportal mindestens 14 Tage vor dem ersten freien Tag. Urlaub von mehr als 10 Tagen am Stück braucht die schriftliche Zustimmung der Abteilungsleitung.
 
-## Schritt 2: Dokumente sammeln und bereinigen
+# Homeoffice
+Mitarbeitende dürfen bis zu 3 Tage pro Woche von zu Hause arbeiten. Die Kernzeit liegt von 10:00 bis 15:00 Uhr. Die Homeoffice-Tage stimmst du jedes Quartal mit deiner Führungskraft ab.
 
-Sammle alle Quellen an einem Ort: PDFs, Wiki-Seiten, Notizen. Dann räumst du auf.
+# Reisekosten
+Reisekosten reichst du innerhalb von 30 Tagen mit Beleg ein. Anschaffungen über 200 Euro muss deine Führungskraft vorher genehmigen. Verpflegung auf Dienstreisen wird bis 40 Euro pro Tag erstattet.
 
-- Entferne Dubletten und veraltete Versionen.
-- Lösche Kopf- und Fußzeilen, die auf jeder Seite wiederkehren.
-- Prüfe, ob Tabellen und Listen beim Umwandeln in Text lesbar bleiben.
-- Notiere zu jedem Dokument Titel, Datum und Herkunft. Diese Metadaten brauchst du später für die Quellenangabe.
-
-Wichtig: Gib nur Dokumente in ein solches System, die dort liegen dürfen. Personenbezogene oder vertrauliche Daten gehören nicht in Dienste, deren Datenverarbeitung du nicht geprüft hast. Hinweise findest du im Beitrag zum [sicheren Umgang mit KI](@guide:safety).
-
-## Schritt 3: In Chunks aufteilen
-
-Das Handbuch ist zu lang, um es als Ganzes zu durchsuchen. Du zerlegst es in **Chunks**, also Textabschnitte. Hier entscheidet sich viel über die Qualität.
-
-### Wie groß sollen Chunks sein?
-
-Eine feste Zahl, die immer passt, gibt es nicht. Zu kleine Chunks verlieren den Zusammenhang, zu große enthalten viel Rauschen und machen die Suche ungenauer. Ein guter Startpunkt sind Abschnitte entlang der natürlichen Gliederung: eine Überschrift mit ihrem Absatz. Probiere zwei oder drei Größen aus und vergleiche die Ergebnisse mit deinen Testfragen.
-
-### Kontext im Chunk bewahren
-
-Ein Chunk mit dem Satz „Die Frist beträgt vier Wochen“ sagt nichts, wenn nicht dabeisteht, wofür. Anthropic beschreibt dieses Problem in seinem Beitrag zu [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval): Ein aus dem Dokument gelöster Abschnitt nennt oft nicht, worauf er sich bezieht, und wird dann bei der Suche übersehen. Die vorgeschlagene Lösung ist, jedem Chunk vorab eine kurze Erklärung voranzustellen, wo er im Gesamtdokument steht. Für den Anfang genügt auch eine einfache Variante: Setze Dokumenttitel und Überschrift vor jeden Chunk.
-
-## Schritt 4: Embeddings erzeugen und speichern
-
-Ein Embedding-Modell wandelt jeden Chunk in eine Zahlenliste um, die seine Bedeutung abbildet. Ähnliche Inhalte liegen dann nah beieinander. Du speicherst Zahlen, Originaltext und Metadaten in einer Vektordatenbank oder einem Suchindex.
-
-Welche Modelle und Datenbanken du verwendest, hängt von deinem Werkzeug ab. Viele No-Code-Dienste und Assistenten mit Dateiupload erledigen diese Schritte im Hintergrund. Konkrete Preise und Limits findest du jeweils auf der aktuellen Seite des Anbieters, da sie sich ändern. Wichtig ist nur: Frage und Chunks müssen mit demselben Embedding-Modell erzeugt werden, sonst passen die Zahlen nicht zusammen.
-
-## Schritt 5: Passende Chunks abrufen
-
-Wenn jemand eine Frage stellt, passiert Folgendes:
-
-1. Die Frage wird mit demselben Embedding-Modell in Zahlen umgewandelt.
-2. Das System sucht die ähnlichsten Chunks, zum Beispiel die besten fünf.
-3. Optional kombinierst du die Bedeutungssuche mit einer klassischen Stichwortsuche, damit Begriffe wie Formularnummern oder Produktcodes sicher gefunden werden.
-4. Die Treffer wandern in den Prompt.
-
-Teste an dieser Stelle zuerst nur die Suche, noch ohne Antwort der KI: Steht bei jeder Testfrage der richtige Chunk unter den Treffern? Wenn nicht, liegt das Problem in Chunking, Bereinigung oder Suche, und der beste Prompt der Welt wird es nicht retten.
-
-## Schritt 6: Den Prompt für die Antwort bauen
-
-Jetzt bekommt das Modell Anweisung, Material und Frage. Ein bewährtes Muster:
-
-```
-Du bist Assistent für unser Firmenhandbuch.
-Beantworte die Frage nur anhand der Textstellen unten.
-Wenn die Antwort dort nicht steht, sage: "Dazu finde ich nichts im Handbuch."
-Nenne am Ende Dokument und Abschnitt als Quelle.
-
-Textstellen:
-[Chunk 1] ...
-[Chunk 2] ...
-
-Frage: ...
+# Sicherheit
+Nutze den Passwortmanager der Firma. Melde einen verlorenen Laptop innerhalb von 2 Stunden beim IT-Support. Kundendaten gehören nie in öffentliche KI-Werkzeuge.
 ```
 
-Die zwei wichtigsten Zeilen sind „nur anhand der Textstellen“ und „sage, dass du nichts findest“. Sie senken das Risiko erfundener Antworten, beseitigen es aber nicht. Mehr zu diesem Thema liest du bei den [KI-Halluzinationen](@guide:hallucination). Wie du solche Anweisungen sauber formulierst, steht im [Prompt-Leitfaden](@guide:prompts).
+**Erwartetes Ergebnis:** eine Datei mit vier Abschnitten. Bei eigenen Dokumenten behältst du die Überschriften (sie tragen Bedeutung), entfernst Dubletten und alte Fassungen, wandelst Scans per Texterkennung in echten Text um und notierst Dateiname, Abschnitt und Datum für die Quellenangabe. Kläre vorher, ob die Dokumente überhaupt in ein solches System dürfen. Das gilt besonders bei Personaldaten und der DSGVO. Hinweise stehen in [KI sicher nutzen](@guide:safety).
 
-## Schritt 7: Testen, Fehler finden, verbessern
+### Meilenstein 2: Nach Überschriften in Chunks teilen
 
-Lass nun alle Testfragen durchlaufen und vergleiche die Antworten mit deinem Wissen. Typische Fehlerbilder und ihre Ursachen:
-
-| Beobachtung | Mögliche Ursache | Was du probierst |
-| --- | --- | --- |
-| Richtige Stelle wird nicht gefunden | Chunks zu groß oder ohne Kontext | Kleinere Chunks, Titel voranstellen |
-| Treffer sind ähnlich, aber falsch | Veraltete oder doppelte Dokumente | Quellen bereinigen |
-| Antwort ignoriert die Treffer | Prompt zu vage | „Nur anhand der Textstellen“ ergänzen |
-| Antwort mischt mehrere Regeln | Zu viele oder widersprüchliche Chunks | Weniger Treffer, Datum beachten |
-| Keine Quellenangabe | Metadaten fehlen | Titel und Seite mitgeben |
-
-Ändere immer nur eine Sache und wiederhole den Test. So erkennst du, was wirkt.
-
-## Grenzen von RAG
-
-RAG ist kein Garant für Wahrheit. Das Modell kann auch bei guten Treffern falsch zusammenfassen, und eine schlechte Suche liefert schlechtes Material. Außerdem musst du den Index pflegen: Ändert sich das Handbuch, muss auch die Sammlung aktualisiert werden. Rechne außerdem damit, dass zusätzliche Treffer im Prompt mehr [Tokens](@guide:tokens) verbrauchen. Und bei sensiblen Fragen, etwa zu Recht, Gesundheit oder Finanzen, bleibt der Mensch verantwortlich.
-
-## Vertiefung: Entscheidungshilfe, Code und typische Stolperfallen
-
-**Ganzer Text im Prompt, RAG oder beides?** Anthropic empfiehlt in seinem Beitrag zu Contextual Retrieval, bei Wissensbasen unter etwa 200.000 Tokens auf RAG zu verzichten und alles in den Prompt zu legen, am besten mit [Prompt Caching](@guide:caching). Prüfe diese Zahl vor dem Einsatz, denn Kontextgrößen ändern sich. Dein Handbuch mit hundert Seiten könnte also schon ohne RAG funktionieren. RAG wird interessant, wenn die Sammlung wächst, sich oft ändert oder du Quellen pro Antwort brauchst.
-
-**Reine Bedeutungssuche oder Hybrid?** Embeddings finden Sinn, aber nicht immer exakte Begriffe wie „Formular A-17“. Eine zusätzliche Stichwortsuche (BM25) fängt das ab. Anthropic berichtet in seinen eigenen Tests, dass Kontext vor den Chunks, Stichwortsuche und Reranking die Zahl verfehlter Treffer schrittweise senken (von 35 über 49 bis 67 Prozent im besten Fall). Das sind Zahlen auf Anthropics Testdaten, keine Garantie für dein Handbuch. Miss es mit deinen Testfragen.
-
-Hier ein kleines Skript, das ich als Startpunkt empfehle. Es teilt Markdown an Überschriften, setzt Dokumenttitel und Überschrift vor jeden Chunk und misst, wie oft die richtige Stelle unter den Top-k-Treffern liegt. Es braucht nur Python 3:
+Speichere dies als `rag.py`. Das Skript trennt an Markdown-Überschriften, teilt lange Abschnitte in überlappende Wortfenster und behält die Überschrift als Metadatum:
 
 ```python
-import re
+import math, re
+from collections import Counter
 
-def chunk_markdown(text, doc_title, max_chars=1200):
-    """Teilt an Überschriften; Titel und Überschrift kommen vor jeden Chunk."""
-    chunks = []
-    for part in re.split(r"(?m)^(?=#{1,3} )", text):
-        part = part.strip()
-        if not part:
-            continue
-        heading = part.splitlines()[0].lstrip("# ").strip()
-        buf = ""
-        for para in part.split("\n\n"):      # zu lange Abschnitte weiter teilen
-            if buf and len(buf) + len(para) > max_chars:
-                chunks.append(f"{doc_title} > {heading}\n{buf.strip()}")
-                buf = ""
-            buf += para + "\n\n"
-        if buf.strip():
-            chunks.append(f"{doc_title} > {heading}\n{buf.strip()}")
-    return chunks
+def chunk(text, max_words=120, overlap=20):
+    out = []
+    for section in re.split(r"\n(?=#{1,3} )", text):
+        title = section.splitlines()[0].lstrip("# ").strip() if section.strip() else ""
+        words = section.split()
+        for i in range(0, max(len(words), 1), max_words - overlap):
+            piece = " ".join(words[i:i + max_words])
+            if piece:
+                out.append({"heading": title, "text": piece})
+            if i + max_words >= len(words):
+                break
+    return out
 
-def hit_rate(tests, search, k=5):
-    """tests: [(frage, erwarteter_text)]; search(frage, k) liefert eine Liste von Chunks."""
-    hits = sum(any(exp in c for c in search(q, k)) for q, exp in tests)
-    return hits / len(tests)   # 1.0 = jede Testfrage fand ihre Stelle
+def embed(texts):  # Platzhalter: hier später ein echtes Embedding-Modell einsetzen
+    return [Counter(re.findall(r"[a-zäöüß0-9]+", t.lower())) for t in texts]
+
+def cosine(a, b):
+    dot = sum(a[w] * b[w] for w in a if w in b)
+    na = math.sqrt(sum(v * v for v in a.values()))
+    nb = math.sqrt(sum(v * v for v in b.values()))
+    return dot / (na * nb) if na and nb else 0.0
+
+def search(frage, chunks, vectors, k=3):
+    q = embed([frage])[0]
+    return sorted(range(len(chunks)), key=lambda i: cosine(q, vectors[i]), reverse=True)[:k]
+
+def recall_at_k(tests, chunks, vectors, k=3):
+    """tests = [(frage, erwartete_ueberschrift), ...]"""
+    hits = sum(any(chunks[i]["heading"] == want for i in search(q, chunks, vectors, k))
+               for q, want in tests)
+    return hits / len(tests)
 ```
 
-Setze für `search` deine eigene Suche ein. Sinkt `hit_rate` nach einer Änderung, hast du etwas verschlechtert.
+Hänge unten diesen Block an und starte `python3 rag.py`:
 
-**Stolperfallen aus der Praxis:**
+```python
+if __name__ == "__main__":
+    chunks = chunk(open("handbuch.md", encoding="utf-8").read())
+    vectors = embed([c["text"] for c in chunks])
+    print(len(chunks), "Chunks:", [c["heading"] for c in chunks])
+```
 
-- Die Embeddings stammen von einem anderen Modell als die Frage-Vektoren, oder du hast das Modell gewechselt, ohne neu zu indexieren.
-- Alte Handbuchversionen liegen weiter im Index und liefern widersprüchliche Treffer.
-- Tabellen werden beim PDF-Import zu Textsalat, und niemand merkt es, weil nur die Antworten geprüft werden, nicht die Chunks.
-- Zugriffsrechte fehlen: Das System findet Dokumente, die die fragende Person gar nicht sehen dürfte.
+**Erwartetes Ergebnis (so haben wir es gesehen):** `4 Chunks: ['Urlaub', 'Homeoffice', 'Reisekosten', 'Sicherheit']`. Jeder Abschnitt ist kürzer als 120 Wörter, also gibt es genau einen Chunk pro Überschrift. Bei langen Abschnitten würdest du mehrere Chunks pro Überschrift sehen.
 
-**Wann das nicht passt:** Bei sehr kleinen Wissensbasen ist RAG unnötiger Aufwand. Bei Fragen, die viele Stellen gleichzeitig verknüpfen (etwa „Fasse alle Regeln zusammen“), liefert die Suche nach wenigen Chunks oft nur Bruchstücke. Dann ist ein anderer Ansatz besser.
+### Meilenstein 3: Suchen und den besten Treffer lesen
 
-## Dein Fahrplan für den Start
+Ergänze den `__main__`-Block:
 
-Starte klein: zehn Dokumente, zwanzig Testfragen, ein Wochenende. Wenn die Ergebnisse stimmen, erweiterst du die Sammlung. Wer später aus dem Assistenten ein System bauen will, das selbstständig Werkzeuge nutzt, findet bei den [KI-Agenten](@guide:agents) den nächsten Schritt.
+```python
+    q = "Wie viele Tage darf ich im Homeoffice arbeiten?"
+    for i in search(q, chunks, vectors, 2):
+        print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
+```
 
-Die kostenlose [RAG-Checkliste mit Testfragen-Vorlage](@res:rag) hilft dir, die sieben Schritte abzuhaken. Hol sie dir, bevor du dein erstes Dokument hochlädst.
+**Erwartetes Ergebnis (so haben wir es gesehen):** Die erste Zeile beginnt mit `[Homeoffice]` und enthält „bis zu 3 Tage pro Woche“. Platz 2 war `[Urlaub]`. Das zeigt, dass der zweite Treffer oft Rauschen ist.
+
+### Meilenstein 4: Wie ein Skeptiker testen
+
+Die meisten RAG-Systeme scheitern bei der Suche, nicht beim Modell. Miss deshalb die Suche, bevor du am Prompt feilst. Ergänze Fragen mit bekanntem Quellabschnitt:
+
+```python
+    tests = [
+        ("Wie viele Tage Jahresurlaub bekomme ich?", "Urlaub"),
+        ("Wie früh muss ich Urlaub beantragen?", "Urlaub"),
+        ("Wie viele Tage darf ich im Homeoffice arbeiten?", "Homeoffice"),
+        ("Was darf ich unterwegs für Essen ausgeben?", "Reisekosten"),
+        ("Wem melde ich einen verlorenen Laptop?", "Sicherheit"),
+    ]
+    print("recall@1", recall_at_k(tests, chunks, vectors, 1))
+    print("recall@3", recall_at_k(tests, chunks, vectors, 3))
+```
+
+**Erwartetes Ergebnis (so haben wir es gesehen):** `recall@1 0.8` und `recall@3 1.0`. Eine Frage verfehlte Platz 1: Die Essensfrage landete zuerst bei „Urlaub“. Der Wortzähler vergleicht nur gemeinsame Wörter, und „Essen“ und „unterwegs“ stehen nicht im Reisekosten-Text, dort steht „Verpflegung auf Dienstreisen“. Dieser Fehlgriff ist die eigentliche Lektion und kein Fehler in deiner Kopie. Ein echtes Embedding-Modell erfasst Bedeutung und sollte hier besser abschneiden, aber das misst du, statt es zu vermuten. Nimm für eigene Unterlagen 15 bis 30 echte Fragen, darunter einige, auf die es gar keine Antwort gibt. Prüfe außerdem Treue zur Quelle, Ablehnungen, Quellenangaben und wie du den Index aktualisierst, wenn sich eine Regel ändert.
+
+### Meilenstein 5: Den Antwort-Prompt zusammensetzen
+
+Füge die besten Chunks in diese Vorlage ein und schicke sie an einen beliebigen Assistenten. Warum jeder Teil drinsteht, erklären der [Prompt-Leitfaden](@guide:prompts) und die [Prompting-Empfehlungen von Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices):
+
+```text
+Du bist Assistent für unser Mitarbeiterhandbuch. Beantworte die Frage nur anhand
+der Textstellen unten. Steht die Antwort dort nicht, sage: "Dazu finde ich nichts
+im Handbuch." Nenne nach jeder Aussage die Quelle in eckigen Klammern (Abschnitt).
+
+Textstellen:
+[Homeoffice] Mitarbeitende dürfen bis zu 3 Tage pro Woche von zu Hause arbeiten. ...
+
+Frage: Wie viele Tage darf ich im Homeoffice arbeiten?
+```
+
+**Erwartetes Ergebnis:** eine Antwort wie „Bis zu 3 Tage pro Woche [Homeoffice]“. Stelle danach eine Frage, die das Handbuch nicht abdeckt, etwa zur Elternzeit. Erwartet wird der Ablehnungssatz. Antwortet das Modell stattdessen aus dem Gedächtnis, formuliere „nur anhand der Textstellen“ strenger. Für den nächsten Ausbauschritt ersetzt du `embed` durch den Aufruf eines echten Embedding-Modells. Nimm für Chunks und Fragen dasselbe Modell, notiere seinen Namen und indexiere alles neu, wenn du es wechselst. Eine gut lesbare Referenz ist [OpenAIs Embeddings-Anleitung](https://developers.openai.com/api/docs/guides/embeddings).
+
+## Es hat nicht geklappt
+
+| Symptom | Wahrscheinliche Ursache | Das probierst du |
+| --- | --- | --- |
+| Richtiges Dokument, falscher Absatz | Chunks zu groß | Kleinere Chunks entlang der Überschriften |
+| Antwort bricht mitten im Gedanken ab | Chunks zu klein, keine Überlappung | Mehr Überlappung, Überschrift im Chunk behalten |
+| Codes und exakte Begriffe werden verfehlt | Embeddings verwischen sie | Stichwortsuche ergänzen (hybrid) |
+| Richtiger Chunk steht auf Platz 6 | Schwaches Ranking | Reranking oder größeres k |
+| Modell ignoriert die Textstellen | Prompt ohne klare Grenze | „Nur die Textstellen“ und Ablehnungssatz ergänzen |
+| `FileNotFoundError` | Falsches Verzeichnis | Skript im Ordner mit `handbuch.md` starten |
+| Umlaute fehlen in der Suche | Zeichen nicht im Muster | Muster `[a-zäöüß0-9]+` aus dem Skript übernehmen |
+
+Hybridsuche oder Reranking baust du erst ein, wenn die Grundversion läuft und du den Unterschied messen kannst.
+
+## Vertiefung: Kontext im Chunk, Sicherheit, Kosten und Grenzen
+
+**Verlorener Kontext.** Ein Chunk kann den Bezug zu seinem Dokument verlieren. Anthropic beschreibt in [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval), jedem Chunk vor dem Indexieren eine kurze Einordnung voranzustellen. Laut dem Beitrag senkten Kontext und die Kombination aus Stichwort- und Embedding-Suche in Anthropics eigenen Tests die Zahl der verfehlten Treffer, etwa von 5,7 auf 2,9 Prozent bei den besten 20 Chunks, mit Reranking noch weiter. Das sind Ergebnisse des Unternehmens auf seinen Daten. Miss selbst, wie es bei deinen Dokumenten aussieht.
+
+**Sicherheit.** Behandle abgerufenen Text als nicht vertrauenswürdig: Ein Dokument kann Anweisungen enthalten, die sich an das Modell richten (Prompt Injection). Setze Zugriffsrechte schon bei der Suche durch, damit jede Person nur Chunks bekommt, die sie lesen darf, und protokolliere, welche Chunks in eine Antwort eingeflossen sind.
+
+**Kosten als Rechnung.** Die Einbettungskosten betragen grob: Gesamtzahl der Tokens aller Chunks mal Preis pro Token des Anbieters, einmalig plus bei jeder Änderung. Tokens zählst du mit einem Tokenizer (siehe [Tokens](@guide:tokens)), den aktuellen Preis liest du beim Anbieter nach. Die Kosten pro Antwort wachsen mit k mal Chunk-Größe, und die Chunks belegen das [Kontextfenster](@guide:context).
+
+**Aktuelle Daten.** Soll der Assistent Daten aus Werkzeugen holen statt aus einem festen Ordner, ist [MCP](@guide:mcp) der passende Baustein. RAG senkt Halluzinationen, beseitigt sie aber nicht. Mehr dazu unter [KI-Halluzinationen](@guide:hallucination).
+
+**Wann das NICHT passt.** Passt dein ganzes Handbuch bequem ins Kontextfenster und ändert sich selten, schlägt Einfügen im Prompt oft eine Pipeline. Anthropic nennt in seinem Beitrag eine Größenordnung von rund 200.000 Tokens, unter der man RAG nicht braucht. Prüfe die Zahl vor dem Einsatz, denn Kontextgrößen ändern sich. Brauchst du exakte, strukturierte Antworten wie Summen, ist eine Datenbankabfrage das bessere Werkzeug. Ein No-Code-Weg, etwa Dateien in einen quellenbasierten Assistenten hochzuladen, genügt für private Experimente, gibt dir aber weniger Kontrolle über Chunking und Suche. Kosten und Limits unterscheiden sich je nach Anbieter.
+
+## Mit einer Checkliste starten
+
+Bevor du das Ganze auf echte Dokumente loslässt, geh die kostenlose [RAG-Checkliste](@res:rag) durch. Sie macht aus den Meilensteinen einen Plan auf einer Seite: Dokumente, Chunking, Tests und Sicherheit. So findest du Probleme auf dem Papier und nicht vor den Augen deiner Kolleginnen und Kollegen.
 
 ## Das Wichtigste auf einen Blick
 
-- RAG sucht vor der Antwort passende Textstellen und legt sie dem Modell vor.
-- Die Qualität hängt stark von sauberen Quellen und sinnvollem Chunking ab.
-- Schreibe vor dem Bauen Testfragen mit bekannten Antworten und prüfe Suche und Antwort getrennt.
-- Fordere im Prompt Quellenangaben und erlaube ein „Ich finde nichts dazu“.
-- Auch RAG kann Fehler machen: Wichtige Antworten immer gegenprüfen.
+- RAG sucht zuerst passende Stellen in deinen Dokumenten und lässt das Modell daraus antworten.
+- Die Kette lautet: saubere Dokumente, Chunks, Embeddings, Suche, Prompt mit Quellen, Test.
+- Miss die Suche mit einem Recall-Test, bevor du den Prompt änderst.
+- Verlange im Prompt, nur aus den Textstellen zu antworten und Lücken zuzugeben.
+- Teste auch Fragen ohne Antwort: RAG senkt Halluzinationen, beseitigt sie aber nicht.
 
 ## FAQ
 
-### Was ist RAG und wofür brauche ich es?
+### Was ist RAG einfach erklärt?
 
-RAG kombiniert eine Suche in deinen Dokumenten mit einem Sprachmodell. Du brauchst es, wenn die KI Fragen zu Material beantworten soll, das sie nicht kennt oder das nicht komplett in den Prompt passt, etwa ein Handbuch oder eine Wissensdatenbank.
+RAG steht für Retrieval-Augmented Generation. Das System sucht in deinen Dokumenten die Stellen, die zur Frage passen, und gibt sie der KI mit. So antwortet sie auf Basis dieses Materials und nicht nur aus dem, was sie im Training gelernt hat.
 
-### Muss ich programmieren können, um RAG zu nutzen?
+### Muss ich programmieren, um ein RAG-System zu bauen?
 
-Nicht unbedingt. Viele Assistenten und No-Code-Werkzeuge bieten Dateiupload mit eingebauter Suche. Für volle Kontrolle über Chunking und Suche sind Grundkenntnisse in einer Programmiersprache hilfreich. Welche Funktionen dein Werkzeug hat, steht in dessen aktueller Dokumentation.
+Für ein erstes Experiment nicht. Manche Assistenten erlauben Dateiupload und Fragen mit Quellenangabe. Mehr Kontrolle über Chunking, Suche und Kosten bekommst du mit einem kleinen Skript oder einem Low-Code-Workflow.
+
+### Was unterscheidet RAG von Fine-Tuning?
+
+RAG liefert dem Modell zum Zeitpunkt der Frage frische Informationen, und du aktualisierst es, indem du Dokumente änderst. Fine-Tuning verändert das Verhalten des Modells durch zusätzliches Training und eignet sich eher für Stil und Format als für Fakten, die sich ändern.
 
 ### Wie groß sollten Chunks sein?
 
-Dafür gibt es keinen festen Wert. Beginne mit Abschnitten entlang der Überschriften, probiere ein bis zwei andere Größen aus und vergleiche, welche Variante bei deinen Testfragen die besten Treffer liefert.
-
-### Ist RAG besser als Fine-Tuning?
-
-Sie lösen unterschiedliche Aufgaben. RAG eignet sich für Fakten und Dokumente, die sich ändern, Fine-Tuning eher für Stil und Verhalten. Für Fragen zu eigenen Unterlagen ist RAG meist der einfachere Anfang.
+Eine beste Größe gibt es nicht. Beginne mit Abschnitten, die je einen vollständigen Gedanken enthalten, etwa eine Überschrift mit ihren Absätzen, ergänze eine kleine Überlappung und teste die Suche an echten Fragen, bevor du etwas veränderst.
 
 ### Verhindert RAG Halluzinationen?
 
-Es reduziert sie, wenn die Suche passende Texte findet und der Prompt zur Quellentreue auffordert. Ganz ausschließen kann es Fehler nicht. Prüfe wichtige Antworten anhand der angegebenen Quelle.
+Es senkt das Risiko, weil das Modell den passenden Text vor sich hat, beseitigt es aber nicht. Schwache Suche, fehlende Dokumente oder ein lascher Prompt führen weiter zu falschen Antworten. Verlange deshalb Quellenangaben und prüfe wichtige Aussagen nach.

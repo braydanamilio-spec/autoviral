@@ -16,170 +16,137 @@ related: prompts, safety, free-workflow, hallucination
 level: Einsteiger
 verified: 2026-12-02
 value: A disclosure decision table mapped to what YouTube's help page lists as needing or not needing the AI label, a copy-paste script prompt that forces the model to use only the creator's own notes, and a fact-check log to catch AI errors before upload.
+format: mistakes
+opening: generic-you-situation
 ---
 
-Jonas betreibt einen kleinen Kanal über Fahrradreparaturen. Er hat eine vage Idee im Kopf: „Mal was über Kettenpflege machen.“ Früher saß er dafür einen Abend vor dem leeren Dokument. Heute sitzt er mit einem Assistenten da und geht den Weg Schritt für Schritt: aus der rohen Idee wird eine Gliederung, dann ein Skriptgerüst, dazu Titelideen und am Ende eine Checkliste für den Upload. Aber das Sprechen, das Schrauben und die Verantwortung für jeden Satz bleiben bei ihm.
+Du hast ein Notizbuch voller halber Ideen, einen Kanal, der immer dann etwas veröffentlicht, wenn die Motivation vorbeischaut, und einen KI-Assistenten, der in einem anderen Tab offen ist. Da liegt es nahe zu tippen: „Schreib mir ein Video darüber, dass mein alter Laptop meinen neuen beim Videoschnitt schlägt“, und dann einzusprechen, was zurückkommt. Die meisten Pannen bei **KI für YouTuber** beginnen genau hier. Dieser Beitrag listet die Fehler, die Leute machen, in der Reihenfolge, in der du ihnen von der Idee bis zum Upload begegnest: was passiert, warum, und wie du es behebst.
 
-So kann **KI für YouTuber** aussehen: als Werkstatt-Helfer, nicht als Ersatz für dich. Dieser Beitrag zeigt dir einen realistischen Ablauf von der Idee bis zur Veröffentlichung und worauf du bei den YouTube-Regeln achten musst.
+Die Kurzfassung der Lösung ist jedes Mal dieselbe. Lass die KI die lästigen Teile abkürzen (Struktur, Entwürfe, Checklisten) und behalte Meinung, Fakten und die letzte Stimme bei dir.
 
-## Wobei KI beim YouTube-Kanal wirklich hilft
+## Fehler vor dem Schreiben
 
-Sprachmodelle wie ChatGPT, Claude und Gemini sind gut darin, Text zu ordnen, Varianten zu erzeugen und Fragen zu stellen. Das passt zu mehreren Phasen der Videoproduktion:
+### Fehler 1: Ein Video bestellen, statt ein Versprechen zu schärfen
 
-- **Ideenfindung:** Brainstorming zu Themenwinkeln, Zielgruppenfragen und Reihen.
-- **Struktur:** Gliederung mit Hook, Hauptteil und Schluss.
-- **Skriptgerüst:** Erster Entwurf, den du in deine Sprache bringst.
-- **Titel und Beschreibung:** Mehrere Varianten zum Auswählen.
-- **Nachbereitung:** Kapitelmarken aus deinem Transkript, Zusammenfassungen, Ideen für Kurzvideos.
+**Was passiert.** Du bekommst ein Allerweltsskript, das zu jedem Kanal passen würde.
+**Warum.** Das Modell weiß nicht, was du getestet hast, was du glaubst und wer zuschaut. Also mittelt es das Internet.
+**Lösung.** Frage zuerst nur nach der Rahmung und nenne die Zielgruppe:
 
-Was KI nicht kann: dein Fachwissen ersetzen, deine Erfahrung erfinden oder garantieren, dass ein Video Aufrufe bekommt. Tools und Funktionen ändern sich laufend, deshalb beschreibe ich hier Aufgaben statt konkreter Produktfunktionen. Welche Version kostenlos ist und was sie kostet, steht auf der aktuellen Seite des Anbieters.
+> Ich mache Videos für Einsteiger über Videoschnitt am Heimrechner. Idee: „Warum mein alter Laptop beim Schneiden besser ist als mein neuer“. Gib mir fünf Möglichkeiten, das als klares Versprechen an Zuschauer zu formulieren, je ein Satz. Nenne danach drei Fragen, die ein skeptischer Zuschauer stellen würde.
 
-## Schritt 1: Von der rohen Idee zur klaren Zielgruppe
+Wähle eine Rahmung und schreibe sie oben in deine Notizen. Alles Weitere dient diesem Versprechen. Wie du Kontext ergänzt, damit Antworten konkret werden, erklärt der Beitrag [Bessere Prompts schreiben](@guide:prompts).
 
-Jonas beginnt nicht mit „Schreib mir ein Skript“, sondern mit einer Rückfrage-Runde. Ein guter Start-Prompt:
+### Fehler 2: Das Modell das Material erfinden lassen
 
-> Ich betreibe einen YouTube-Kanal über Fahrradreparaturen für Anfänger. Mein Thema: Kettenpflege. Stelle mir fünf Fragen, die ich beantworten sollte, bevor ich das Video plane (Zielgruppe, Vorwissen, Länge, Material, Ziel des Videos).
+**Was passiert.** In der Gliederung stehen „Tests“ und „Ergebnisse“, die du nie durchgeführt hast.
+**Warum.** Modelle füllen Lücken selbstsicher auf, ein Problem, das wir unter [KI-Halluzinationen](@guide:hallucination) erklären.
+**Lösung.** Füge deine eigenen Stichpunkte, Messwerte oder ein zweiminütiges Sprach-Transkript ein und bitte um eine Gliederung mit fünf bis sieben Abschnitten, jeweils mit geschätzter Sprechdauer. Schließe mit der Frage: „Welcher Teil ist am schwächsten oder verliert am ehesten Zuschauer?“
 
-Beantworte die Fragen knapp. Danach bittest du um drei Themenwinkel, etwa „Die häufigsten Fehler“, „In zehn Minuten erledigt“ oder „Was kostet gutes Öl wirklich?“. Wie du solche Anfragen sauber formulierst, erklärt der [Prompt-Leitfaden](@guide:prompts).
+## Fehler beim Skripten
 
-## Schritt 2: Gliederung und Skriptgerüst
+### Fehler 3: Den ersten Entwurf unverändert aufnehmen
 
-Wähle einen Winkel und lass dir eine Gliederung vorschlagen. Beispiel:
+**Was passiert.** Alle Videos klingen mit der Zeit gleich, und nicht nach dir.
+**Warum.** Viel maschinelles Entwerfen glättet die Stimme zu einem Standardstil.
+**Lösung.** Gib eine Stilprobe mit (ein Absatz aus einem alten Video) und lass den Entwurf in Teilen schreiben: Einstieg, Hauptteile, Schluss. Dann kommt der menschliche Durchgang. Streiche, was du so nie sagen würdest, ersetze allgemeine Beispiele durch deine eigenen Geschichten, ergänze Details, die nur du kennst (Gerätenamen, Einstellungen, eigene Fehler), und schreibe pro Video mindestens einen Abschnitt komplett in deinen Worten.
 
-1. Bitte um eine Gliederung mit Hook (erste Sätze), vier Abschnitten und einem Schluss mit Handlungsaufforderung.
-2. Ergänze dein eigenes Material: Stichpunkte aus deiner Erfahrung, Fotos, Fehler, die dir passiert sind.
-3. Lass dir pro Abschnitt Sprechtext in kurzen Sätzen entwerfen.
-4. Schreibe jeden Abschnitt in deinen Worten um und streiche, was nicht nach dir klingt.
+### Fehler 4: Behauptungen vorlesen, die niemand geprüft hat
 
-Der letzte Punkt ist entscheidend. Zuschauer folgen Menschen, nicht Textbausteinen. Ein Skript, das du nicht natürlich sprechen kannst, wirkt hölzern, egal wie gut es formuliert ist.
+**Was passiert.** Eine falsche Spezifikation, ein falscher Preis oder eine falsche Gesundheitsaussage geht vor die Kamera und bleibt für immer in den Kommentaren.
+**Warum.** Ein flüssiger Satz fühlt sich wahr an. Außerdem ändern sich Spezifikationen und Preise, nachdem das Modell trainiert wurde.
+**Lösung.** Nutze das Behauptungsprotokoll (siehe „Vertiefung“ unten) und sage im Bild „Stand zur Aufnahme“ oder „den aktuellen Preis prüfst du beim Hersteller“.
 
-## Schritt 3: Fakten prüfen
+### Fehler 5: Erfundenen Zeitmarken vertrauen
 
-KI kann überzeugend klingen und trotzdem falsch liegen. Das gilt für technische Angaben, Produktnamen, Normen und Zahlen. Jonas markiert deshalb alle Aussagen mit Zahlen oder Fachbegriffen und prüft sie in Herstellerangaben oder Fachquellen. Was er nicht belegen kann, streicht er oder formuliert es als eigene Erfahrung. Wie solche Fehler entstehen, liest du im Beitrag über [KI-Halluzinationen](@guide:hallucination).
+**Was passiert.** Kapitel springen an die falsche Stelle.
+**Warum.** Das Modell hat deinen fertigen Schnitt nie gesehen und rät.
+**Lösung.** Lass dir die Beschreibung nur als Zusammenfassung schreiben und baue jede Zeitmarke aus dem fertigen Schnitt neu.
 
-Google empfiehlt in seiner [Dokumentation zu KI-generierten Inhalten](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) ausdrücklich, Inhalte vor der Veröffentlichung manuell auf Richtigkeit zu prüfen. Das gilt zwar für die Websuche, ist aber auch für Videos ein vernünftiger Maßstab.
+## Fehler beim Veröffentlichen
 
-## Schritt 4: Titel, Thumbnails und Beschreibung
+### Fehler 6: Den zugkräftigsten Titel nehmen
 
-Lass dir zehn Titelvarianten erzeugen und wähle dann nach Bauchgefühl und Zielgruppe aus. Gib dem Modell Rahmenbedingungen:
+**Was passiert.** Du gewinnst einen Klick und verlierst Vertrauen, wenn das Video nicht liefert.
+**Warum.** Wer zwanzig Optionen verlangt, bekommt Übertreibung, solange du nicht selbst wertest.
+**Lösung.** Erzeuge zwanzig, wähle zwei oder drei aus und prüfe jede:
 
-- Das Hauptthema muss im Titel erkennbar sein.
-- Keine Übertreibungen, die das Video nicht einhält.
-- Eine Variante als Frage, eine mit konkretem Nutzen.
-
-Prüfe, ob der Titel hält, was das Video zeigt. Irreführende Titel verärgern Zuschauer, egal wer sie geschrieben hat. Für die Beschreibung bittest du um eine kurze Zusammenfassung, Kapitelmarken auf Basis deines Transkripts und einen Absatz mit Links. Kontrolliere die Zeitangaben im Video selbst, denn Modelle können sie vertauschen.
-
-## Schritt 5: Die YouTube-Regeln kennen
-
-Hier trennt sich solide Arbeit von Ärger. Zwei Regelbereiche solltest du kennen. Die Details ändern sich, lies deshalb immer die aktuelle Hilfe-Seite.
-
-### Offenlegung bei KI-Inhalten
-
-Laut [YouTube-Hilfe zur Offenlegung](https://support.google.com/youtube/answer/14328491) müssen Kanalbetreiber bei Upload angeben, wenn ein Video realistisch wirkende veränderte oder synthetische Inhalte enthält. Als Beispiele nennt YouTube unter anderem: eine echte Person scheint etwas zu sagen oder zu tun, was sie nicht getan hat, Aufnahmen eines echten Ereignisses oder Ortes wurden verändert, oder eine realistisch wirkende Szene wurde erzeugt, die so nie stattgefunden hat. Nicht offenlegen musst du demnach offensichtlich unrealistische Inhalte und kleine Bearbeitungen wie Beauty-Filter, Farbkorrekturen oder Untertitel. Wer bei Pflichtangaben wiederholt nicht offenlegt, kann laut YouTube Maßnahmen bis hin zum Ausschluss aus dem Partnerprogramm riskieren.
-
-Ein Skript, das du mit KI-Hilfe geschrieben und selbst eingesprochen hast, ist etwas anderes als eine täuschend echte KI-Stimme einer anderen realen Person. Im Zweifel schaust du in die Hilfe-Seite und entscheidest vorsichtig.
-
-### Monetarisierung und Massenware
-
-In den [Monetarisierungsrichtlinien](https://support.google.com/youtube/answer/1311392) spricht YouTube von „inauthentic content“, also unauthentischen Inhalten, und meint massenhaft produzierte, generische oder sich wiederholende Videos. Wenn du mit KI hundert fast gleiche Videos am Fließband erzeugst, bewegst du dich in dieser Richtung auf dünnem Eis. Eigene Perspektive, eigene Aufnahmen und echter Mehrwert sind die sichere Seite.
-
-## Schritt 6: Deine Veröffentlichungs-Checkliste
-
-Vor jedem Upload gehst du diese Liste durch:
-
-- [ ] Alle Fakten und Zahlen geprüft
-- [ ] Eigene Stimme und eigene Beispiele im Skript
-- [ ] Titel hält, was das Video zeigt
-- [ ] Beschreibung, Kapitel und Links kontrolliert
-- [ ] Verwendete Musik, Bilder und Clips: Rechte geklärt
-- [ ] KI-Offenlegung im Upload-Menü geprüft
-- [ ] Keine vertraulichen Daten im Material
-
-Auch für Datenschutz lohnt der Blick in [KI sicher nutzen](@guide:safety): Gib keine privaten Informationen anderer in öffentliche Chat-Tools ein.
-
-## Vertiefung: Offenlegung entscheiden und KI beim Skript an die Leine nehmen
-
-**Muss das Häkchen in YouTube Studio gesetzt werden?** Die YouTube-Hilfe nennt Beispiele für beide Seiten. Stand 2026-12-02 gilt laut dieser Seite grob Folgendes, aber prüfe sie vor jedem Upload erneut:
-
-| Dein Einsatz | Offenlegen? (laut Hilfe-Seite) |
+| Test | Frage |
 | --- | --- |
-| Skript, Titel oder Thumbnail-Idee mit KI entworfen | Nein, als Produktionshilfe aufgeführt |
-| Eigene Stimme geklont für Voiceover | Nein, so aufgeführt |
-| Untertitel, Upscaling, Tonreparatur | Nein |
-| Echte Person sagt etwas, was sie nie gesagt hat | Ja |
-| Aufnahmen eines echten Ortes oder Ereignisses verändert | Ja |
-| Realistisch wirkende, erfundene Szene | Ja |
-| KI-Musik als Hauptinhalt des Videos | Ja |
+| Ehrlich | Hält das Video genau, was der Titel verspricht? |
+| Klar | Versteht ein neuer Zuschauer ihn ohne Vorwissen? |
+| Konkret | Nennt er Thema oder Ergebnis, nicht nur Hype? |
+| Natürlich | Klingt er wie etwas, das ein Mensch sucht oder anklickt? |
 
-Die Tabelle ist unsere Lesart der Hilfe-Seite, keine Rechtsberatung. Bei Grenzfällen ist offenlegen die vorsichtigere Wahl.
+### Fehler 7: Die Kennzeichnungsregel erraten
 
-**Skript-Prompt, der die KI an dein Material bindet.** Das Hauptrisiko beim Skript ist nicht schlechter Stil, sondern erfundene Details. Diese Vorlage zwingt das Modell, bei deinen Notizen zu bleiben (Platzhalter in eckigen Klammern):
+**Was passiert.** Eine realistische synthetische Szene geht unmarkiert online, und es droht, dass ein Hinweis für dich ergänzt wird oder Sanktionen folgen.
+**Warum.** Die Regel richtet sich danach, was der Inhalt zeigt, und nicht danach, ob KI in deinem Ablauf vorkam. Das wird leicht verwechselt.
+**Lösung.** Lies vor jedem Upload die aktuelle Hilfeseite erneut. Die YouTube-Hilfe zur [Offenlegung veränderter oder synthetischer Inhalte](https://support.google.com/youtube/answer/14328491) erklärt, was einen Hinweis braucht und wo du ihn in YouTube Studio setzt. Der zugehörige [Beitrag im YouTube-Blog](https://blog.youtube/news-and-events/disclosing-ai-generated-content) liefert den Hintergrund. Ahme die Stimme oder das Gesicht einer echten Person nie ohne Erlaubnis nach.
 
+### Fehler 8: Privates in ein Werkzeug einfügen, dessen Bedingungen du nicht kennst
+
+**Was passiert.** Unveröffentlichte Sponsoring-Bedingungen oder private Nachrichten landen in einem Verbraucherdienst.
+**Warum.** Es ist der schnellste Weg zu einer Zusammenfassung.
+**Lösung.** Prüfe zuerst die Datenschutzeinstellungen des Werkzeugs. Der Beitrag [KI sicher nutzen](@guide:safety) listet Alltagsgewohnheiten, und wie du Angebote ohne Bezahlung ausprobierst, zeigt [Kostenlose KI-Tools im Workflow](@guide:free-workflow). Welcher Assistent zu dir passt, findest du im [Vergleich der Assistenten](@guide:compare) heraus.
+
+## Vertiefung: Behauptungsprotokoll und Kennzeichnungstabelle
+
+Der teuerste KI-Fehler auf einem Kanal ist eine selbstsichere falsche Behauptung, die du vor der Kamera vorliest. Füge nach dem Skriptentwurf diesen Prompt ein und ersetze die Teile in spitzen Klammern.
+
+```text
+Unten steht mein Skriptentwurf. Schreibe ihn NICHT um.
+Liste jede sachliche Behauptung als Tabelle mit den Spalten:
+Nr | Behauptung (wörtlich) | Art (eigener Test / Produktdaten / Preis / Statistik / Meinung) | So prüfe ich es
+Markiere alles, was nicht erkennbar aus meinen eigenen Tests stammt, mit "QUELLE FEHLT".
+SKRIPT: <Skript einfügen>
 ```
-Du bist Lektor für meinen YouTube-Kanal über [Thema].
-Schreibe aus meinen Notizen ein Sprechskript für [8] Minuten, kurze Sätze, du-Ansprache.
-REGELN:
-- Verwende nur Fakten, die in <notizen> stehen. Ergänze keine Zahlen, Marken oder Normen.
-- Fehlt eine Angabe, schreibe [HIER FAKT PRÜFEN] statt zu raten.
-- Ein Abschnitt pro Zwischenüberschrift, am Ende eine Liste aller Behauptungen mit Zahlen.
-<notizen>
-[Deine Stichpunkte, Fehler, Erfahrungen]
-</notizen>
-```
 
-Die Behauptungsliste am Ende ist dein **Faktencheck-Protokoll**: Hake jede Zeile ab, nenne die Quelle (Herstellerseite, Handbuch) und streiche, was du nicht belegen kannst.
+Danach trägst du selbst in eine Quellenspalte einen Primärlink ein (die Herstellerseite oder deine eigenen Testnotizen) und streichst oder entschärfst jede Zeile, die du nicht belegen kannst.
 
-**Typische Fehler aus der Praxis:**
+Zur Kennzeichnung in Kürze: Wir haben die [Hilfeseite von YouTube](https://support.google.com/youtube/answer/14328491) am 2026-12-02 geprüft. Sie ist maßgeblich, lies sie deshalb vor jedem Upload erneut.
 
-- Das Skript klingt auf dem Papier gut, beim Sprechen aber unnatürlich. Lies jeden Abschnitt laut, bevor du aufnimmst.
-- Ein KI-Titel verspricht mehr, als das Video hält. Das schadet dem Vertrauen.
-- Kapitelmarken stimmen nicht mit dem Video überein, weil das Modell Zeitangaben schätzt.
-- Fremdes Bild- oder Tonmaterial wird verwendet, nur weil „die KI es vorgeschlagen hat“.
+| Was du gemacht hast | Hinweis nötig? (laut Hilfeseite) |
+| --- | --- |
+| KI-Hilfe bei Skripten, Gliederungen, Titeln, Thumbnails, Ideensammlung | Nein, gilt als Produktionshilfe |
+| Kleine Bearbeitungen wie Farbkorrektur, Untertitel, Hochskalieren | Nein |
+| Erkennbar unrealistische oder animierte Inhalte | Nein |
+| Eine realistische Szene, die nie stattfand, veränderte Aufnahmen eines echten Ereignisses, eine echte Person, die etwas sagt oder tut, was sie nie getan hat | Ja, „KI-Nutzung“ beim Upload im Bereich Attribute setzen |
 
-**Wann das nicht passt:** Die Tabelle gilt für YouTube, nicht für andere Plattformen oder für Werbe- und Rechtsfragen in deinem Land. Wenn du mit dem Kanal Geld verdienst, ist der Blick in die Monetarisierungsrichtlinien Pflicht. Und wenn dein Thema Gesundheit, Recht oder Finanzen betrifft, reicht dieser Ablauf allein nicht: Dort braucht es Fachquellen oder Fachleute.
+Die Seite sagt außerdem, dass wiederholtes Nichtkennzeichnen dazu führen kann, dass ein Hinweis hinzugefügt wird, und zu Sanktionen wie dem Ausschluss aus dem YouTube-Partnerprogramm. Regeln entwickeln sich weiter, die Tabelle ist also eine Zusammenfassung und keine Rechtsberatung.
 
-## Ein Vergleich: Mit und ohne KI
+Eine Rechnung, die sich lohnt: Zwanzig Titel zu erzeugen und drei zu testen dauert Minuten, ein irreführender Titel kann Vertrauen beim Publikum monatelang kosten. Zwei weitere Fallen: eine Gliederung, die ein Konkurrenzvideo Szene für Szene spiegelt (bring einen eigenen Test oder eine eigene Geschichte ein), und ein Kalender ohne Rhythmus. Ein Muster, das für Einzelpersonen funktioniert: Montag Versprechen wählen, Dienstag gliedern und Belege sammeln, Mittwoch entwerfen und in die eigene Stimme bringen, Donnerstag aufnehmen und schneiden, Freitag Titel, Beschreibung und Checkliste, dann veröffentlichen.
 
-| Phase | Ohne KI | Mit KI als Helfer |
-| --- | --- | --- |
-| Ideen | Eigene Notizen | Zusätzliche Winkel und Rückfragen |
-| Gliederung | Leeres Dokument | Erster Vorschlag zum Umbauen |
-| Skript | Alles selbst | Gerüst, das du umschreibst |
-| Titel | Wenige Ideen | Viele Varianten zur Auswahl |
-| Faktencheck | Eigene Recherche | Bleibt bei dir |
+**Wann das NICHT passt.** Besteht dein Kanal hauptsächlich aus synthetischen Medien, Nachrichten oder Gesundheitsthemen, liegt die Latte für Kennzeichnung und Genauigkeit höher, und die Details der Richtlinien zählen mehr als jeder Tipp hier. Hast du bereits eine funktionierende Skript-Routine, setze KI nur an dem Schritt ein, der dich bremst. Auch für das Geldverdienen mit dem Kanal sind die [Monetarisierungsrichtlinien](https://support.google.com/youtube/answer/1311392) Pflichtlektüre, und Googles Hinweise zu [KI-generierten Inhalten](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) nennen manuelles Prüfen vor der Veröffentlichung als Maßstab.
 
-Wie du solche Schritte zu einem festen Ablauf verbindest, zeigt der Beitrag [Kostenlose KI-Tools im Workflow](@guide:free-workflow).
-
-## Dein nächster Schritt
-
-Nimm dein nächstes Videoprojekt und gehe die sechs Schritte einmal durch, ohne etwas zu überstürzen. Nach dem ersten Durchlauf weißt du, wo dir KI wirklich Zeit spart und wo du lieber selbst arbeitest. Lade dir die kostenlose [Workflow-Vorlage für KI-gestützte Inhalte](@res:free-workflow) herunter und passe sie an deinen Kanal an.
+Aus deinen eigenen Erfahrungen machst du eine wiederholbare Routine mit der kostenlosen [Workflow-Vorlage für KI-gestützte Inhalte](@res:free-workflow), die du an deinen Kanal anpasst.
 
 ## Das Wichtigste auf einen Blick
 
-- KI hilft bei Ideen, Gliederung, Skriptgerüst und Titelvarianten, nicht bei deiner Erfahrung.
-- Schreibe jedes Skript in deine eigenen Worte um und prüfe alle Fakten.
-- Laut YouTube-Hilfe musst du realistisch wirkende veränderte oder synthetische Inhalte beim Upload offenlegen.
-- Massenhaft erzeugte, generische Videos gefährden die Monetarisierung.
-- Eine feste Checkliste vor dem Upload verhindert die meisten Fehler.
+- Nutze KI für Ideen, Struktur, Entwürfe und Checklisten und halte Meinung und Fakten in deiner Hand.
+- Gib ihr deine eigenen Notizen oder ein Transkript, damit das Skript nach dir klingt.
+- Erzeuge viele Titel und wähle nach Ehrlichkeit, Klarheit und Konkretheit.
+- Prüfe jede sachliche Behauptung und nenne keine Preise, die du nicht kontrolliert hast.
+- Lies vor dem Veröffentlichen realistischer synthetischer Inhalte die aktuellen Kennzeichnungsregeln von YouTube.
+- Baue dir eine feste Checkliste für den Upload, damit jedes Video glatter läuft.
 
 ## FAQ
 
-### Darf ich KI für meine YouTube-Skripte nutzen?
+### Darf ich KI für YouTube-Skripte nutzen?
 
-Ja, die Nutzung ist grundsätzlich erlaubt. Du bleibst aber für Richtigkeit und Inhalt verantwortlich. Prüfe Fakten, schreibe in deinen Worten und beachte die Regeln zur Offenlegung und Monetarisierung in der aktuellen YouTube-Hilfe.
+Ja, als Entwurfshilfe. Gib ihr deine Notizen und eine Stilprobe, schreibe das Ergebnis in eigenen Worten um und prüfe alle Fakten. Ein Skript, das nach dir klingt und eigene Erfahrung enthält, hilft Zuschauern meist mehr als ein unbearbeiteter KI-Entwurf.
 
-### Muss ich KI-Nutzung bei YouTube kennzeichnen?
+### Muss ich YouTube sagen, dass ich KI genutzt habe?
 
-Nicht jede KI-Nutzung. Laut YouTube-Hilfe geht es um realistisch wirkende veränderte oder synthetische Inhalte, etwa die täuschende Darstellung echter Personen oder Ereignisse. Beim Skriptschreiben im Hintergrund besteht diese Pflicht nach dem dort beschriebenen Maßstab in der Regel nicht. Lies im Zweifel die Hilfe-Seite.
+Das hängt davon ab, was du erstellt hast. YouTube verlangt von Kanälen, realistische Inhalte offenzulegen, die wesentlich verändert oder synthetisch erzeugt wurden. Kleine Bearbeitungen und erkennbar unrealistische Inhalte brauchen im Allgemeinen keinen Hinweis. Lies die aktuelle Hilfeseite und nutze die Einstellung in YouTube Studio.
 
 ### Welche KI ist für YouTuber am besten?
 
-Das hängt von deiner Aufgabe ab. ChatGPT, Claude und Gemini sind alle für Text geeignet. Teste dieselbe Aufgabe in zwei Werkzeugen und wähle nach Ergebnis, Preis und Datenschutz. Mehr dazu im [Vergleich der Assistenten](@guide:compare).
+Ein bestes Werkzeug gibt es nicht. Allgemeine Assistenten eignen sich für Ideen, Gliederungen und Entwürfe, andere Werkzeuge übernehmen Schnitt oder Untertitel. Funktionen und Preise ändern sich, probiere deshalb zuerst eine kostenlose Variante an einem echten Video aus, bevor du zahlst.
 
-### Kann ich mit KI schneller mehr Videos veröffentlichen?
+### Schadet KI-generierter Inhalt meinem Kanal?
 
-Du sparst Zeit bei Entwürfen, aber nicht bei Dreh, Schnitt und Prüfung. Massenproduktion ohne eigenen Beitrag ist laut Monetarisierungsrichtlinien riskant. Qualität zählt mehr als Menge.
+Lieblose, sich wiederholende oder irreführende Videos können Vertrauen und Reichweite schaden, egal wie sie entstanden sind. KI für Planung und Entwürfe zu nutzen und eigene Erfahrung, ehrliche Titel und geprüfte Fakten hinzuzufügen, ist deutlich sicherer.
 
-### Wie vermeide ich, dass mein Skript nach KI klingt?
+### Wie sorge ich dafür, dass KI-Skripte nach mir klingen?
 
-Gib eigene Beispiele und Stichpunkte vor, bitte um kurze Sätze und schreibe jeden Abschnitt laut sprechend um. Streiche Floskeln und füge persönliche Erfahrungen hinzu.
+Füge eine Probe deines früheren Sprechens oder Schreibens ein, oder das Transkript, in dem du das Thema laut erklärst, und bitte das Modell, diesen Stil zu treffen. Bearbeite den Entwurf dann, indem du ihn laut liest und ersetzt, was du so nie sagen würdest.

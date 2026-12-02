@@ -1,0 +1,119 @@
+{
+ "en_clone_rtf": 6.33,
+ "pt-BR_clone_rtf": 6.16,
+ "de_clone_rtf": 5.96,
+ "fr_clone_rtf": 5.88,
+ "design2_en_clone": {
+  "cer": 0.1017,
+  "dur_s": 11.34,
+  "sims_between_parts": {
+   "min": 0.7667,
+   "mean": 0.7944,
+   "n": 3
+  },
+  "sim_to_ref": 0.8375,
+  "asr": "Your AI forgot the start of the conversation? There is a reason. Some models have a desk of about 200,000 tokens. In the next episode, how to pay less with prompt caching. Follow the channel so you don't miss it."
+ },
+ "design2_en_oneshot": {
+  "cer": 0.1017,
+  "dur_s": 10.41,
+  "sims_between_parts": {
+   "min": 0.6922,
+   "mean": 0.7323,
+   "n": 3
+  },
+  "sim_to_ref": 0.5767,
+  "asr": "Your AI forgot the start of the conversation. There is a reason. Some models have a desk of about 200,000 tokens. In the next episode, how to pay less with prompt caching. Follow the channel so you don't miss it."
+ },
+ "design2_en_old": {
+  "cer": 0.1017,
+  "dur_s": 11.12,
+  "sims_between_parts": {
+   "min": 0.3501,
+   "mean": 0.4354,
+   "n": 3
+  },
+  "sim_to_ref": 0.5364,
+  "asr": "Your AI forgot the start of the conversation? There is a reason. Some models have a desk of about 200,000 tokens. In the next episode, how to pay less with prompt caching. Follow the channel so you don't miss it."
+ },
+ "design2_pt_clone": {
+  "cer": 0.0727,
+  "dur_s": 11.24,
+  "sims_between_parts": {
+   "min": 0.7407,
+   "mean": 0.7725,
+   "n": 3
+  },
+  "sim_to_ref": 0.8097,
+  "asr": "Sua ia esquecer o começo da conversa? Isso tem um motivo. Alguns modelos têm uma mesa com cerca de 200 mil tokens. No próximo episódio, como pagar menos com caixa de prompt, siga o canal para não perder!"
+ },
+ "design2_pt_oneshot": {
+  "cer": 0.0667,
+  "dur_s": 10.26,
+  "sims_between_parts": {
+   "min": 0.6302,
+   "mean": 0.6884,
+   "n": 3
+  },
+  "sim_to_ref": 0.5487,
+  "asr": "Sua ia esqueceu o começo da conversa? Isso tem um motivo! Alguns modelos têm uma mesa com cerca de 200 mil tokens! No próximo episódio, como pagar menos com caixa de prompt! Siga o canal para não perder!"
+ },
+ "design2_de_clone": {
+  "cer": 0.0882,
+  "dur_s": 11.7,
+  "sims_between_parts": {
+   "min": 0.7599,
+   "mean": 0.7765,
+   "n": 3
+  },
+  "sim_to_ref": 0.8545,
+  "asr": "Deine KI hat den Anfang des Gesprächs vergessen? Dafür gibt es einen Grund! Manche Modelle haben einen Tisch mit etwa 200.000 Tokens. In der nächsten Folge, wie du mit Promptcaching weniger zahlst. Folge dem Kanal, um nichts zu verpassen!"
+ },
+ "design2_de_oneshot": {
+  "cer": 0.0931,
+  "dur_s": 12.41,
+  "sims_between_parts": {
+   "min": 0.7039,
+   "mean": 0.7529,
+   "n": 3
+  },
+  "sim_to_ref": 0.5744,
+  "asr": "Deine KI hat den Anfang des Gesprächs vergessen? Dafür gibt es einen Grund. Manche Modelle haben einen Tisch mit etwa 200.000 Tokens. In der nächsten Folge, wie du mit Prompt Caching weniger zahlst. Folge den Kanal, um nichts zu verpassen!"
+ },
+ "design2_fr_clone": {
+  "cer": 0.0714,
+  "dur_s": 9.37,
+  "sims_between_parts": {
+   "min": 0.7536,
+   "mean": 0.7642,
+   "n": 3
+  },
+  "sim_to_ref": 0.7953,
+  "asr": "Ton IA a oublié le début de la conversation ? Il y a une raison ! Certains modèles ont un bureau d'environ 200 000 tokens ! Dans le prochain épisode, comment payer moins avec le prompt caching ? Abonne-toi pour ne rien rater !"
+ },
+ "design2_fr_oneshot": {
+  "cer": 0.0989,
+  "dur_s": 11.16,
+  "sims_between_parts": {
+   "min": 0.6918,
+   "mean": 0.737,
+   "n": 3
+  },
+  "sim_to_ref": 0.4103,
+  "asr": "T'en y a à oublier le début de la conversation ? Il y a une raison ! Certains modèles ont un bureau d'environ 200 000 tokens. Dans le prochain épisode, comment payer moins avec le prompt caching ? Abonne-toi pour ne rien rater !"
+ },
+ "customvoice_Aiden_en": {
+  "sentence_sims": {
+   "min": 0.7748,
+   "mean": 0.7922,
+   "n": 3
+  }
+ },
+ "customvoice_Ryan_en": {
+  "sentence_sims": {
+   "min": 0.6812,
+   "mean": 0.7174,
+   "n": 3
+  }
+ }
+}

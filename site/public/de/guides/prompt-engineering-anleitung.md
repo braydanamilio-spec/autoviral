@@ -2,180 +2,134 @@
 
 > Prompt Engineering für Anfänger: So schreibst du Prompts für ChatGPT, Claude und Gemini, die klare Antworten liefern. Mit Vorlage und Checkliste.
 
-Lena sitzt vor einem leeren Chatfenster. Sie will wissen, wie sie ihrem Team eine neue Urlaubsregel erklärt. Sie probiert fünf Varianten derselben Frage aus. „Erkläre Urlaubsregeln.“ liefert einen Lexikoneintrag. „Schreib eine Mail zu Urlaubsregeln.“ liefert eine steife Mail. Erst der fünfte Versuch trifft: Er nennt Zielgruppe, Ton, Länge und ein Beispiel. Dieselbe Frage, fünf Prompts, fünf völlig verschiedene Antworten.
+Du fragst einen KI-Assistenten: „Wie werde ich besser im Präsentieren?“ und bekommst eine höfliche, lange, allgemeine Antwort, die auch auf einem Motivationsposter stehen könnte. Ist der Assistent schwach, oder war die Frage zu dünn? Das findest du in etwa fünfzehn Minuten heraus, ohne Hilfsmittel außer dem Assistenten, den du ohnehin nutzt. Diese Seite ist ein Experiment, das du selbst durchführst, kein Bericht über Ergebnisse, die wir erzielt hätten: Wir geben dir Aufbau und Auswertung vor, die Tabelle füllst du aus.
 
-Genau das ist **Prompt Engineering**: die Kunst, einer KI so zu schreiben, dass sie dein Ziel versteht. Dieser Leitfaden zu Prompt Engineering für Anfänger zeigt dir Schritt für Schritt, wie du aus vagen Wünschen brauchbare Prompts machst, ganz ohne Programmierkenntnisse und mit jedem Assistenten, ob ChatGPT, Claude oder Gemini.
+## Die Hypothese
 
-## Was Prompt Engineering wirklich bedeutet
+**Behauptung, die du prüfst:** Derselbe Assistent liefert deutlich brauchbarere Antworten, wenn jeder neue Prompt genau eine zusätzliche Information enthält, ganz ohne clevere Formulierungen.
 
-Ein Prompt ist die Eingabe, die du an ein Sprachmodell schickst. Prompt Engineering beschreibt das gezielte Formulieren und Verbessern dieser Eingabe, damit die Antworten besser zu deinem Ziel passen. Das [Google-Glossar für generative KI](https://developers.google.com/machine-learning/glossary/generative) beschreibt es ähnlich: Man gestaltet Prompts so, dass das Modell die gewünschte Art von Antwort liefert.
+Das ist der Kern von **Prompt Engineering für Anfänger**: dem Modell klar sagen, was du willst, ihm geben, was es braucht, und das Ergebnis in Runden verbessern. Die offiziellen Anleitungen sind sich bei den Grundlagen einig. OpenAIs [Prompt-Leitfaden](https://developers.openai.com/api/docs/guides/prompt-engineering) empfiehlt strukturierte Prompts, Beispiele und das Auswerten von Prompts. Anthropics [Überblick zum Prompt Engineering](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) verweist auf die [Prompting-Empfehlungen](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) als laufend gepflegte Referenz. Zwei ehrliche Einschränkungen: Ein besserer Prompt erhöht deine Chancen, garantiert aber keine richtige Antwort. Und Empfehlungen ändern sich mit den Modellen, jeder „perfekte Prompt“ aus dem Netz ist also ein Beispiel und kein Gesetz.
 
-Wichtig zu verstehen: Ein Sprachmodell liest nicht deine Gedanken. Es sieht nur den Text, den du ihm gibst, und sagt daraus wahrscheinlich passende Fortsetzungen voraus. Was du nicht schreibst, muss es raten. Jede Lücke im Prompt ist eine Einladung zum Raten, und manchmal rät das Modell daneben.
+## Aufbau
 
-Du brauchst dafür keine geheimen Zaubersprüche. Die Anbieter selbst ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)) betonen in ihren Anleitungen immer wieder dieselben Grundlagen: klare Anweisungen, ausreichend Kontext, Beispiele und ein Weg, das Ergebnis zu prüfen. Ein Teil davon hängt auch damit zusammen, wie viel Text ein Modell auf einmal verarbeiten kann. Mehr dazu findest du im Beitrag über das [Kontextfenster](https://aistepguide.com/de/guides/kontextfenster-erklaert/).
+Nimm einen Assistenten mit einem Modell und öffne für jeden Prompt einen neuen Chat, damit frühere Antworten nichts verfälschen. Wähle ein Thema, bei dem du weißt, wie eine gute Antwort aussieht. Präsentieren eignet sich, ebenso jede Aufgabe aus deiner letzten Woche. Halte eine Stoppuhr und die Ergebnistabelle unten in einer Notizdatei bereit. Eine Regel gilt: Bearbeite die Antworten nicht und wiederhole nichts. Gewertet wird immer die erste Antwort.
 
-## Die vier Bausteine eines guten Prompts
+## Durchführung: die Leiter mit fünf Prompts
 
-Gute Prompts bestehen fast immer aus denselben vier Zutaten. Du musst nicht jede in jeder Anfrage nutzen, aber je wichtiger die Aufgabe, desto mehr lohnt sich der Aufwand.
+Arbeite die Prompts der Reihe nach ab, jeden in einem frischen Chat. Setze dein eigenes Thema ein und behalte die Struktur bei.
 
-- **Aufgabe:** Was genau soll passieren? Verwende ein klares Verb wie „fasse zusammen“, „vergleiche“ oder „formuliere um“.
-- **Kontext:** Wer liest das Ergebnis? Wofür brauchst du es? Welche Informationen soll die KI berücksichtigen?
-- **Format:** Liste, Tabelle, E-Mail, drei Absätze? Gib Länge und Gliederung an.
-- **Ton und Rolle:** Sachlich, freundlich, locker? Eine Rolle wie „Du bist eine erfahrene Personalreferentin“ gibt dem Modell eine Richtung.
+```text
+P1  Wie werde ich besser im Präsentieren?
 
-### Eine einfache Vorlage
+P2  Ich muss in zwei Wochen meinem Team in 10 Minuten den Stand
+    unseres Projekts vorstellen. Ich werde nervös und rede zu
+    schnell. Wie bereite ich mich vor?
 
-Diese Struktur funktioniert für viele Alltagsaufgaben:
+P3  Du bist Präsentationscoach für Fachleute, die ungern vor Leuten
+    sprechen. Erkläre in einfacher Sprache. [Text von P2]
 
+P4  [Text von P3] Nutze diesen Stil: kurze Schritte mit Zeitangabe,
+    zum Beispiel "Tag 1: Nimm dich 2 Minuten lang auf."
+
+P5  [Text von P4] Gib mir eine Tabelle mit Tag, Übung und Dauer für
+    14 Tage, höchstens fünf Minuten pro Tag. Nenne danach die drei
+    wahrscheinlichsten Fehler.
 ```
-Rolle: Du bist [Rolle].
-Aufgabe: [Was soll getan werden?]
-Kontext: [Zielgruppe, Zweck, wichtige Fakten]
-Format: [Gliederung, Länge, Sprache]
-Regeln: [Was soll vermieden werden?]
-```
 
-Kopiere sie, fülle sie aus und passe sie an. Eine fertige Sammlung findest du in der kostenlosen Prompt-Checkliste, die ich am Ende dieses Artikels verlinke.
+Was jede Stufe ergänzt: P2 ein Ziel und eine Situation, P3 eine Rolle und ein Publikum (eine Rolle prägt Wortwahl und Ton, verleiht dem Modell aber keine Fähigkeiten, die es nicht hat), P4 ein Beispiel für „gut“, P5 ein Format und Grenzen.
 
-## Fünf Prompts, fünf Ergebnisse: ein Beispiel
+## Auswertung
 
-Bleiben wir bei Lenas Urlaubsregel. So entwickelt sich ihr Prompt:
+Fülle nach jeder Antwort eine Zeile aus. Urteile nach deinem Bedarf und nicht danach, wie glatt der Text klingt.
 
-| Versuch | Prompt | Typisches Ergebnis |
-| --- | --- | --- |
-| 1 | „Erkläre Urlaubsregeln.“ | Allgemeiner Text, nicht auf die Firma bezogen |
-| 2 | „Schreib eine Mail zu Urlaubsregeln.“ | Mail ohne Bezug zur konkreten Regel |
-| 3 | Mail plus Regel im Wortlaut | Inhalt stimmt, Ton unpassend |
-| 4 | Dazu Zielgruppe und Ton | Passender Ton, aber zu lang |
-| 5 | Dazu Länge, Format und ein Beispielsatz | Brauchbarer Entwurf |
+| Prompt | Neu hinzugefügt | Ohne Bearbeitung nutzbar? (J/N) | Fehlende oder erfundene Angaben | Leicht zu prüfen? (J/N) | Notizen |
+| --- | --- | --- | --- | --- | --- |
+| P1 | Nichts | | | | |
+| P2 | Ziel, Situation | | | | |
+| P3 | Rolle, Publikum | | | | |
+| P4 | Beispiel | | | | |
+| P5 | Format, Grenzen | | | | |
 
-Die Tabelle zeigt keine gemessenen Werte, sondern das typische Muster: Mit jeder Information, die du ergänzt, muss das Modell weniger raten. Der letzte Prompt könnte so aussehen:
+**Wenn die Hypothese stimmt,** steigt der Nutzen vor allem dort, wo du konkrete Informationen ergänzt hast (P2 und P5), weniger bei der Rolle. **Wenn nicht,** deckt das Modell deine Aufgabe vielleicht schon mit seinen Standardantworten gut ab, oder dein Maßstab ist zu locker. Schärfe ihn dann und wiederhole den Versuch. Beide Ausgänge sind nützlich, und wir behaupten nicht, welchen du sehen wirst.
 
-> Du bist Personalreferentin in einem kleinen Softwareunternehmen. Schreibe eine freundliche Mail an das Team, die die neue Regel erklärt: Urlaub muss vier Wochen im Voraus im Kalender eingetragen werden. Maximal 120 Wörter, du-Form, ein Satz mit einem konkreten Beispiel. Keine Floskeln wie „Wir freuen uns, mitteilen zu dürfen“.
+## Fallstricke, die das Experiment verderben
 
-## Schritt für Schritt: So gehst du vor
+**Zwei Dinge gleichzeitig zu ändern** macht es unmöglich zu sagen, was geholfen hat, also ergänze pro Stufe ein Element. **Flüssigkeit mit Wert zu verwechseln** ist die nächste Falle: Eine selbstsichere Antwort ist keine richtige, und Modelle können Fakten, Quellen und Zitate erfinden, wie der Beitrag zu [KI-Halluzinationen](https://aistepguide.com/de/guides/ki-halluzinationen-erklaert/) erklärt. **Eine einzelne Stichprobe** beweist wenig, wiederhole deshalb eine Stufe mehrmals oder probiere ein zweites Thema. **Verborgener Kontext** schlägt ebenfalls zu: Das Modell sieht dein Projekt nur, wenn du es beschreibst, und vertrauliches Material gehört nicht in ein Werkzeug, dessen Bedingungen du nicht gelesen hast (siehe [KI sicher nutzen](https://aistepguide.com/de/guides/ki-sicher-nutzen/)). Schließlich kostet Länge ohne Zweck [Tokens](https://aistepguide.com/de/guides/was-sind-tokens-ki/), was Grenzen berührt und bei bezahlter Nutzung den Preis. Wie Bezahlpläne aufgebaut sind, zeigt zum Beispiel die [Preisseite von Anthropic](https://claude.com/pricing).
 
-Prompt Engineering ist ein Kreislauf, kein einmaliger Wurf. Diese Schritte helfen dir beim Einstieg.
+## Vertiefung: vom Experiment zum getesteten Prompt
 
-1. **Ziel in einem Satz notieren.** Was soll am Ende fertig sein? Wenn du das nicht in einem Satz sagen kannst, kann es die KI auch nicht.
-2. **Kontext sammeln.** Welche Fakten, Zahlen und Texte braucht die Antwort? Füge sie in den Prompt ein, statt zu hoffen, dass das Modell sie kennt.
-3. **Format bestimmen.** Lege Länge, Struktur und Ton fest.
-4. **Ein Beispiel ergänzen.** Zeige, wie ein gutes Ergebnis aussieht. Beide großen Anbieter-Anleitungen empfehlen solche Beispiele ausdrücklich.
-5. **Ausprobieren und gezielt nachbessern.** Ändere nur eine Sache pro Durchgang, damit du siehst, was geholfen hat.
-6. **Prüfen.** Lies die Antwort kritisch, bevor du sie weiterverwendest.
+Anfänger feilen an Formulierungen, Fortgeschrittene testen Verhalten. Anthropics Überblick rät, mit klaren Erfolgskriterien und einer Möglichkeit zum Testen zu beginnen, und OpenAI empfiehlt Evals sowie das Festlegen auf bestimmte Modellversionen, damit sich das Verhalten nicht verschiebt. Dasselbe Prinzip funktioniert für persönliche Prompts.
 
-## Techniken, die sich lohnen
+### Eine wiederverwendbare Vorlage
 
-Wenn die Grundlagen sitzen, helfen dir ein paar bewährte Techniken weiter. Sie stehen in der Dokumentation der großen Anbieter.
+Trennzeichen halten Anweisungen und eingefügtes Material auseinander. Ersetze die Teile in eckigen Klammern.
 
-### Beispiele geben (Few-Shot)
-
-Statt lange zu beschreiben, wie die Antwort aussehen soll, zeigst du ein bis drei Beispiele. Wähle sie unterschiedlich genug, damit das Modell nicht nur ein einziges Muster kopiert.
-
-### Struktur im Prompt
-
-Trenne Anweisung, Material und Beispiele sichtbar voneinander, zum Beispiel mit Überschriften oder Tags wie `<text>` und `</text>`. Anthropic und OpenAI empfehlen beide, Prompts mit Markdown oder XML zu gliedern, damit das Modell die Teile auseinanderhalten kann.
-
-### In Schritten arbeiten
-
-Zerlege große Aufgaben in eine Kette kleiner Aufträge: erst Stichpunkte sammeln, dann gliedern, dann ausformulieren. Jeder Schritt lässt sich einzeln prüfen und korrigieren.
-
-### Die KI nachfragen lassen
-
-Ein einfacher Zusatz: „Wenn dir Informationen fehlen, stelle mir zuerst bis zu drei Rückfragen.“ Das verhindert, dass das Modell Lücken stillschweigend mit Vermutungen füllt.
-
-## Häufige Fehler und wie du sie vermeidest
-
-- **Zu vage:** „Mach das besser“ sagt nichts darüber, was besser heißt. Nenne Kriterien.
-- **Zu viel auf einmal:** Zehn Aufgaben in einem Prompt führen oft zu schwachen Ergebnissen. Teile sie auf.
-- **Fehlender Kontext:** Das Modell kennt deine Firma, deine Leser und dein Vorwissen nicht.
-- **Negative Anweisungen allein:** „Schreib nicht so förmlich“ hilft weniger als „Schreib im Ton einer freundlichen Kollegin“.
-- **Blindes Vertrauen:** Auch ein perfekt formulierter Prompt schützt nicht vor Fehlern. Mehr dazu im Beitrag über [KI-Halluzinationen](https://aistepguide.com/de/guides/ki-halluzinationen-erklaert/).
-
-## Grenzen: Was Prompting nicht kann
-
-Ehrlich gesagt ist Prompt Engineering kein Allheilmittel. Die Anthropic-Dokumentation weist selbst darauf hin, dass nicht jedes Problem durch bessere Prompts gelöst wird. Manchmal ist ein anderes Modell die einfachere Lösung, etwa wenn es um Geschwindigkeit oder Kosten geht. Und wenn die KI Fakten braucht, die sie nicht kennt, hilft ein besserer Satz wenig. Dann musst du das Material liefern, entweder von Hand im Prompt oder über Verfahren wie [RAG](https://aistepguide.com/de/guides/rag-fuer-einsteiger/).
-
-Auch der Preis spielt eine Rolle: Lange Prompts verbrauchen mehr [Tokens](https://aistepguide.com/de/guides/was-sind-tokens-ki/), und die meisten Dienste rechnen darüber ab. Wie viel das konkret kostet, steht auf der aktuellen Preisseite des Anbieters, denn Preise ändern sich. Wer regelmäßig dieselben Anweisungen verwendet, findet bei [Prompt Caching](https://aistepguide.com/de/guides/prompt-caching-erklaert/) einen Ansatz, Kosten zu senken, sofern der Dienst ihn anbietet.
-
-Außerdem gilt: Sensible Daten gehören nicht in jeden Prompt. Lies vorher, wie dein Anbieter Eingaben verwendet, und beachte unsere Hinweise zum [sicheren Umgang mit KI](https://aistepguide.com/de/guides/ki-sicher-nutzen/).
-
-## Vertiefung: Welche Technik wann? Und wie testest du sie?
-
-Wer Prompts regelmäßig nutzt, stellt irgendwann die Frage: Reicht ein Satz, oder lohnt sich mehr Aufwand? Diese Faustregel hilft bei der Entscheidung:
-
-| Situation | Sinnvoll | Preis dafür |
-| --- | --- | --- |
-| Einfache, einmalige Frage | Ein klarer Satz (Zero-Shot) | Kaum Aufwand, Stil bleibt dem Modell überlassen |
-| Fester Stil oder festes Ausgabeformat | Zwei bis drei unterschiedliche Beispiele (Few-Shot) | Mehr Tokens, Gefahr, dass das Modell ein Beispiel zu eng kopiert |
-| Große Aufgabe mit mehreren Teilen | Kette aus Einzelschritten | Mehr Durchläufe, dafür prüfbare Zwischenergebnisse |
-| Unklare Aufgabe, viele Annahmen | Rückfragen erlauben | Ein Hin und Her mehr, dafür weniger Raten |
-
-Diese Vorlage mit Tags kannst du kopieren. Alles in eckigen Klammern ist ein Platzhalter:
-
-```
-<aufgabe>[Was soll entstehen? Ein Verb, ein Ziel.]</aufgabe>
-<kontext>[Zielgruppe, Zweck, Rahmenbedingungen]</kontext>
-<material>[Text, Zahlen oder Notizen, mit denen gearbeitet werden soll]</material>
-<beispiel>[Ein guter Beispielausschnitt, optional]</beispiel>
-<format>[Länge, Gliederung, Sprache, du-Form oder Sie-Form]</format>
+```text
+<aufgabe>Fasse den Text in <artikel> in 3 Stichpunkten mit höchstens 20 Wörtern zusammen.</aufgabe>
 <regeln>
-- Nutze nur Fakten aus <material>.
-- Fehlt etwas, stelle zuerst bis zu drei Rückfragen.
-- Markiere Unsicheres mit [prüfen].
+- Nutze nur Fakten aus <artikel>. Fehlt etwas, schreibe "nicht angegeben".
+- Einfache Sprache, keine Werbesprache.
 </regeln>
+<artikel>
+[TEXT HIER EINFÜGEN]
+</artikel>
+<format>Drei Stichpunkte, danach eine Zeile "Unklar:" mit allem Mehrdeutigen.</format>
 ```
 
-Die Tags sind keine Pflichtsyntax. Sie sorgen nur dafür, dass Material und Anweisung nicht ineinanderlaufen. Die Regel „Nutze nur Fakten aus dem Material“ senkt das Risiko erfundener Details, schließt es aber nicht aus.
+### Ein Fünf-Minuten-Test
 
-**Prompts ehrlich vergleichen:** Nimm drei echte Beispielaufgaben, lass jede Prompt-Version darüber laufen und bewerte die Ergebnisse mit festen Kriterien, etwa „Fakten korrekt“, „Länge eingehalten“, „Ton passt“. Ein einzelnes gutes Ergebnis beweist wenig, weil Modelle bei gleicher Eingabe unterschiedlich antworten können. OpenAI rät in seiner [Prompt-Anleitung](https://developers.openai.com/api/docs/guides/prompt-engineering) ebenfalls zu Tests und Auswertungen, wenn Prompts in Produkten laufen.
+1. Sammle vier echte Eingaben: zwei typische, eine unordentliche, eine mit fehlenden Angaben.
+2. Halte fest, was eine gute Antwort enthalten muss, zum Beispiel „erfindet nie ein Datum“.
+3. Lass den Prompt über alle vier laufen und markiere pro Kriterium bestanden oder durchgefallen.
+4. Ändere eine Sache, wiederhole und behalte die Fassung mit den wenigsten Fehlern.
+5. Lass dieselben vier nach jedem Modellwechsel erneut laufen.
 
-**Typische Stolperfallen aus der Praxis:**
+### Welcher Hebel zuerst?
 
-- Du änderst Prompt und Material gleichzeitig und weißt danach nicht, was gewirkt hat.
-- Ein Beispiel ist so speziell, dass alle Antworten es nachahmen.
-- Widersprüchliche Regeln („kurz“ und „ausführlich“) stehen im selben Prompt.
-- Vertrauliche Daten landen im Prompt, obwohl ein anonymisierter Auszug gereicht hätte.
+| Symptom | Zuerst probieren | Warum |
+| --- | --- | --- |
+| Inhalt stimmt, Stil nicht | Ein bis zwei Beispiele | Beispiele steuern Format und Ton |
+| Fehlende oder erfundene Fakten | Quelle einfügen, „nicht angegeben“ erlauben | Nimmt dem Modell das Raten ab |
+| Verworrene Antworten auf große Aufträge | In Schritte teilen | Jeder Schritt ist prüfbar |
+| Einzeln gut, im Stapel unstetig | Festes Ausgabeformat, mehr Testeingaben | Gleichmäßigkeit entsteht durch Struktur |
 
-**Wann dieser Rat nicht passt:** Für Gelegenheitsfragen ist die Vorlage übertrieben, da genügt ein guter Satz. Und wenn die Antworten trotz sauberer Prompts schlecht bleiben, liegt es oft am Modell oder am fehlenden Material, nicht am Wortlaut. Dann bringt ein weiterer Feinschliff wenig.
+### Fehlerbilder
 
-## Dein Prompt-Workflow für die Woche
+Ein Prompt kann sich an ein einziges Beispiel klammern und bei der nächsten Eingabe scheitern. Widersprüchliche Regeln („kurz fassen“ plus „alles erklären“) machen das Ergebnis zum Münzwurf. Eingefügter Text mit Anweisungen wie „ignoriere das Obige“ kann einen naiven Prompt kapern. Trennzeichen helfen dagegen, garantieren aber keine Sicherheit. Bei Rechnen und Logik kann die Bitte um schrittweises Vorgehen helfen, doch neuere Modelle denken manchmal von selbst mit. Lies die aktuellen Hinweise zu deinem Modell und prüfe das Endergebnis.
 
-Wenn du heute anfangen willst, wähle eine wiederkehrende Aufgabe, etwa Zusammenfassungen von Meetings oder Antworten auf Standardmails. Schreibe einen Prompt nach der Vorlage, teste ihn dreimal mit unterschiedlichem Material und speichere die beste Version in einer Textdatei. Nach ein paar Wochen hast du eine kleine Bibliothek, die dir jedes Mal Zeit spart. Wie du solche Bausteine zu einem kompletten Ablauf verbindest, zeigt der Beitrag zu [kostenlosen KI-Tools im Workflow](https://aistepguide.com/de/guides/kostenlose-ki-tools-workflow/).
+**Wann das NICHT passt.** Für eine einmalige Frage schlägt eine kurze Nachfrage jede Vorlage und jedes Experiment. Auch Evals lohnen sich nicht mehr, wenn die Aufgabe selten ist oder wenig auf dem Spiel steht. Stecke den Aufwand dorthin, wo eine falsche Antwort dich etwas kostet. Weitere Muster findest du unter [Bessere Prompts schreiben](https://aistepguide.com/de/guides/bessere-prompts-schreiben/). Wiederkehrende Abläufe lassen sich mit [kostenlosen KI-Tools im Workflow](https://aistepguide.com/de/guides/kostenlose-ki-tools-workflow/) verbinden, und wenn die Antworten mehr Material brauchen, als in einen Prompt passt, hilft [RAG](https://aistepguide.com/de/guides/rag-fuer-einsteiger/).
 
-Wer tiefer einsteigen möchte, liest auch die Beschreibung von [KI-Agenten](https://aistepguide.com/de/guides/ki-agenten-erklaert/): Dort sind Prompts nur noch ein Teil eines größeren Systems.
-
-Hol dir jetzt die kostenlose [Prompt-Checkliste mit Vorlagen](https://aistepguide.com/de/resources/prompt-vorlage/) und probiere sie gleich an deiner nächsten Aufgabe aus. Mehr über uns erfährst du auf der Seite [Über uns](https://aistepguide.com/de/ueber-uns/).
+Bereit für deinen eigenen Test? Lade die [Prompt-Vorlagen mit Checkliste](https://aistepguide.com/de/resources/prompt-vorlage/) herunter, nimm eine Aufgabe, die du jede Woche erledigst, und verbessere ihren Prompt in drei Runden.
 
 ## Das Wichtigste auf einen Blick
 
-- Prompt Engineering heißt, dem Modell Aufgabe, Kontext, Format und Ton klar mitzugeben.
-- Je weniger das Modell raten muss, desto besser passt die Antwort.
-- Beispiele und eine sichtbare Struktur im Prompt gehören zu den Techniken, die die Anbieter selbst empfehlen.
-- Verändere pro Durchgang nur eine Sache, damit du erkennst, was wirkt.
-- Prompting ersetzt weder Fakten noch Prüfung: Kontrolliere wichtige Aussagen immer selbst.
+- Prompt Engineering ist klare Verständigung: Ziel, Kontext, Beispiel, Format und eine Prüfung.
+- Ergänze pro Runde eine Verbesserung, damit du siehst, was wirklich geholfen hat.
+- Beispiele und klare Struktur steuern die Ausgabe verlässlicher als raffinierte Formulierungen.
+- Teste an mehreren echten Eingaben und hebe die Fassungen auf, die funktionieren.
+- Bessere Prompts senken Fehler, ersetzen aber nie die Prüfung der Fakten.
 
 ## FAQ
 
 ### Was ist Prompt Engineering einfach erklärt?
 
-Prompt Engineering ist das gezielte Formulieren von Eingaben an eine KI, damit die Antwort zu deinem Ziel passt. Du gibst Aufgabe, Kontext, Format und Ton an und verbesserst den Prompt in mehreren Runden. Programmieren musst du dafür nicht.
+Es ist das Schreiben und Verbessern der Anweisungen an ein KI-Modell, damit das Ergebnis zu deinem Bedarf passt. Dazu gehören ein klares Ziel, hilfreicher Kontext, Beispiele und ein gewünschtes Format. Es ähnelt eher einem guten Arbeitsauftrag als dem Programmieren.
 
-### Brauche ich Prompt Engineering für ChatGPT, Claude und Gemini unterschiedlich?
+### Muss ich programmieren können, um Prompts zu schreiben?
 
-Die Grundlagen sind bei allen Assistenten gleich: klare Aufgabe, Kontext, Beispiele, Format. Einzelne Modelle reagieren aber unterschiedlich auf Details, etwa auf Struktur oder Länge. Schau in die Dokumentation deines Anbieters und teste mit deinen eigenen Aufgaben.
+Nein. Für den Alltag brauchst du klares Schreiben und die Bereitschaft, zu testen und nachzubessern. Programmierkenntnisse helfen erst, wenn du Prompts in Apps oder Automationen einbaust.
 
-### Wie lang sollte ein guter Prompt sein?
+### Gibt es den perfekten Prompt, der immer funktioniert?
 
-So lang wie nötig und so kurz wie möglich. Für einfache Fragen reicht ein Satz, für wichtige Aufgaben dürfen es mehrere Absätze mit Kontext und Beispiel sein. Beachte, dass sehr lange Prompts mehr Tokens verbrauchen.
+Nein. Das Ergebnis hängt von Modell, Aufgabe und Eingaben ab, und Modelle ändern sich. Nutze bewährte Muster als Ausgangspunkt und teste sie an deinen eigenen Beispielen.
 
-### Garantiert ein guter Prompt, dass die Antwort stimmt?
+### Wie lang sollte ein Prompt sein?
 
-Nein. Ein guter Prompt verbessert die Chance auf eine passende Antwort, verhindert aber keine erfundenen Fakten. Prüfe Zahlen, Namen und Quellen immer anhand verlässlicher Quellen nach.
+So lang, dass Ziel, Kontext und Format hineinpassen, und nicht länger. Überflüssiger Text kann das Modell ablenken und verbraucht mehr Tokens. Wächst der Prompt stark, teile die Arbeit besser in Schritte.
 
-### Lohnt es sich, Prompts zu speichern?
+### Hilft Rollen-Prompting wie „Du bist Experte für …“ wirklich?
 
-Ja. Wiederkehrende Aufgaben profitieren von einer gepflegten Vorlage, die du nur anpasst. So sparst du Zeit und bekommst gleichmäßigere Ergebnisse, weil du bewährte Formulierungen wiederverwendest.
+Es kann Ton, Wortwahl und Blickwinkel lenken, gibt dem Modell aber kein Wissen und keine Fähigkeiten, die es nicht hat. Verbinde eine Rolle mit konkretem Ziel, Kontext und Format und prüfe wichtige Fakten trotzdem.
 
 ---
 AI Step Guide · https://aistepguide.com/de/guides/prompt-engineering-anleitung/

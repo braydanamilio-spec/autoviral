@@ -1,7 +1,7 @@
 ---
 id: is-chatgpt-safe
-title: ChatGPT Güvenli mi? Mesajınıza Gerçekte Ne Olur?
-description: ChatGPT güvenli mi? Enter'a bastığınızda mesajınıza ne olduğunu, eğitim ve bellek ayarlarını ve nelerin paylaşılmaması gerektiğini öğrenin.
+title: ChatGPT Güvenli mi? 30 Günlük Dipnot ve Cevaplar
+description: ChatGPT güvenli mi? Şüpheci bir iş arkadaşının sorduğu gerçek sorulara kısa cevaplar: eğitim ayarı, geçici sohbet, bellek ve paylaşılmaması gerekenler.
 date: 2026-12-31
 publish_at: 2026-12-31T06:00
 order: 109
@@ -16,82 +16,75 @@ related: safety, hallucination, context, prompts
 level: Başlangıç
 verified: 2026-12-02
 value: A tested copy-paste Python masking script for Turkish identifiers (e-mail, IBAN, national ID format, mobile phone) before pasting into ChatGPT, plus a data-class decision table and the verified 30-day retention caveats.
+format: qa-interview
+opening: number-from-a-source
 ---
 
-Akşamın geç saati. Bir müşteriye yazacağınız e-postanın taslağını ChatGPT'ye yapıştırıp Enter'a basıyorsunuz. Yanıt birkaç saniyede geliyor ve gayet iyi. Ama o birkaç saniyede mesajınıza ne oldu? Nereye gitti, kim görebilir, ne kadar kalır, bir gün başka birinin yanıtında karşınıza çıkabilir mi?
+**30 gün.** OpenAI'nin yardım sayfalarına göre geçici bir sohbet geçmişinizde hiç görünmese bile güvenlik amacıyla bir kopyası bu süre kadar tutulabiliyor ([Geçici Sohbet SSS](https://help.openai.com/en/articles/8914046-temporary-chat-faq), 2026-12-02'de kontrol edildi). "ChatGPT güvenli mi?" sorusunun tek kelimelik cevabı olmamasının iyi bir örneği bu: kontrol var, işe yarıyor ve yine de dipnotu var.
 
-**ChatGPT güvenli mi?** sorusunun tek kelimelik bir cevabı yok; çünkü "güvenli", neyi paylaştığınıza, hangi ayarları kullandığınıza ve hangi plana sahip olduğunuza bağlı. Bu rehberde mesajınızın yolculuğunu adım adım izliyor, gerçek riskleri abartmadan ve küçümsemeden anlatıyor, size uygulayabileceğiniz basit önlemler veriyoruz. Not: Politikalar ve arayüzler değişir; kesin ve güncel bilgi için her zaman OpenAI'nin resmî sayfalarına bakın.
+Aşağıda şüpheci bir iş arkadaşınızın soracağı sorulardan oluşan bir soru-cevap oturumu var. Cevaplar kısa ve doğrudan. Dayanakları sağlayıcının kendi yardım sayfaları; bunlar değişir, bu yüzden bir ayrıntıya güvenmeden önce güncel hâline bakın.
 
-## Enter'a bastığınızda ne olur?
+## Kısa cevap ve "güvenli" ne demek
 
-Basitleştirilmiş hâliyle yolculuk şöyle:
+**S: Peki güvenli mi, değil mi?**
+C: Günlük, düşük riskli işlerde yaygın kullanılıyor ve sağlayıcı verileriniz için kontroller yayımlıyor. Ama "güvenli" evet ya da hayır diye cevaplanacak bir etiket değil. Dört ayrı soruya bölünür: gizlilik (yazdığınızı kim görür ve saklar), doğruluk (yanıta güvenebilir miyim), hesap güvenliği (hesap ya da bağlı araçlar kötüye kullanılabilir mi) ve davranış (kandırılabilir mi).
 
-1. **Mesajınız cihazınızdan ayrılır.** Metin (ve yüklediğiniz dosyalar) internet üzerinden sağlayıcının sunucularına gider. Yani işlem sizin bilgisayarınızda değil, uzaktaki sistemlerde yapılır.
-2. **Model mesajı işler.** Mesajınız, önceki konuşma ve varsa bellek bilgileriyle birleştirilip modele verilir. Bu mantığı [bağlam penceresi rehberimizde](@guide:context) anlattık.
-3. **Yanıt üretilir ve size döner.**
-4. **Konuşma hesabınıza kaydedilebilir.** Sohbet geçmişi açıksa konuşma hesabınızda görünür.
-5. **Ayarlarınıza göre başka kullanımlar olabilir.** Örneğin eğitim ayarı açıksa konuşmalar model geliştirmede kullanılabilir.
+**S: Neden bölüyoruz?**
+C: Bir araç birinde iyi, ötekinde zayıf olabilir. Yanlış cevap veren özel bir sohbet de sorundur, hiç paylaşmamanız gereken veriyle üretilmiş doğru bir cevap da.
 
-Bu zincirin her halkasında bir risk ve bir kontrol var. Aşağıda hepsine bakacağız.
+## Gizlilik soruları
 
-## Gerçek riskler neler?
+**S: Enter'a bastığımda mesajıma ne oluyor?**
+C: Metniniz, varsa dosya ya da görselle birlikte sağlayıcının sunucularına gider. Model yanıtı, mesajınızdan ve önceki konuşmadan, yani [bağlam penceresinden](@guide:context) üretir. Normal sohbette konuşma hesabınızın geçmişine kaydedilir. Bellek açıksa bilgiler sohbetler arasında taşınabilir.
 
-Korkutucu senaryolardan çok somut riskleri sıralamak daha faydalı.
+**S: Verilerim model eğitiminde kullanılıyor mu?**
+C: OpenAI'nin yardım sayfalarına göre kişisel Free, Plus ve Pro hesaplarda "Modeli herkes için geliştir" ayarı varsayılan olarak açık (2026-12-02'de kontrol edildi); Ayarlar altındaki Veri denetimleri'nden kapatmadıkça içerik modelleri geliştirmek için kullanılabilir. Business, Enterprise ve Edu çalışma alanlarının varsayılan olarak eğitimde kullanılmadığı belirtiliyor. Ayrıntılar [Veri denetimleri SSS](https://help.openai.com/en/articles/7730893-data-controls-faq) sayfasında ve [OpenAI gizlilik politikasında](https://openai.com/policies/privacy-policy/).
 
-- **Gereksiz paylaşım.** En yaygın risk, ChatGPT'nin kendisinden değil, sizin ona yapıştırdığınız şeyden gelir: parolalar, kimlik ve kart bilgileri, müşteri verileri, gizli sözleşmeler.
-- **Hesap ele geçirilmesi.** Zayıf parola veya iki adımlı doğrulama olmaması durumunda biri hesabınıza girerse tüm geçmişinizi okuyabilir.
-- **Saklanan veriler.** Silseniz bile bazı kayıtlar kısa süre tutulabilir. Örneğin OpenAI'ye göre geçici sohbetler güvenlik amacıyla en fazla 30 gün tutulabiliyor ve silinen kayıtlı bellekler için günlükler 30 güne kadar saklanabiliyor. Bu süreler değişebilir; güncel metne [veri denetimleri](https://help.openai.com/en/articles/7730893-data-controls-faq) ve [bellek SSS](https://help.openai.com/en/articles/8590148-memory-faq) sayfalarından bakın.
-- **Yanlış bilgi.** Güvenlik yalnızca gizlilik değildir. Model akıcı ve kendinden emin biçimde yanlış yazabilir. Bunun nedeni ve savunması için [halüsinasyon rehberimize](@guide:hallucination) bakın.
-- **Kötü niyetli içerik.** Başka kaynaktan aldığınız bir metin veya sayfa, modeli yönlendirmeye çalışan gizli talimatlar içerebilir. Dosya veya bağlantı işleyen özelliklerde bu risk artar.
+**S: Eğitimi kapatırsam veriler silinir mi?**
+C: Hayır. Kapatmak yalnızca eğitimde kullanımı durdurur; kayıtlı sohbetleri silmez. Sohbeti silmek onu görünümünüzden kaldırır; güvenlik ya da yasal nedenlerle kopyaların ne kadar tutulabileceğini sağlayıcının sayfaları anlatır.
 
-## Ayarlarınız ne kadar fark yaratır?
+**S: Geçici sohbet bu işi çözer mi?**
+C: Kısmen. Geçmişte görünmez ve model eğitiminde kullanılmaz, ama yukarıdaki 30 günlük güvenlik kopyası yüzünden kasa değildir.
 
-OpenAI'nin [veri denetimleri sayfasına](https://help.openai.com/en/articles/7730893-data-controls-faq) göre Ayarlar altındaki Veri denetimleri bölümünden "Modeli herkes için geliştir" ayarını kapatabilirsiniz. Aynı sayfa üç şeyi özellikle vurguluyor:
+**S: Beklemediğim bir tuzak var mı?**
+C: Beğen ve beğenme düğmeleri. OpenAI'nin yardım sayfalarına göre bir yanıta geri bildirim verirseniz, o geri bildirime bağlı konuşmanın tamamı, genel eğitimi kapatmış olsanız bile modelleri eğitmek için kullanılabilir. Hassas sohbetlerde bunlara basmayın.
 
-- Eğitim ayarını kapatmak, kayıtlı sohbetlerinizi silmez. Silme ayrı bir adımdır.
-- Bir yanıta beğen veya beğenme verirseniz, ilgili konuşmanın tamamı eğitim için kullanılabilir.
-- Geçici sohbet geçmişte görünmez, bellek oluşturmaz ve model geliştirmede kullanılmaz, ama güvenlik amacıyla sınırlı süre tutulabilir.
+**S: Bellek ne olacak?**
+C: [Bellek SSS](https://help.openai.com/en/articles/8590148-memory-faq) sayfası belleği Ayarlar, Kişiselleştirme, Bellek yolundan görüntüleyip tek tek silebileceğinizi ya da kapatabileceğinizi anlatıyor. Bir anıyı silmek geldiği sohbeti silmez; ikisini ayrı temizlemeniz gerekebilir.
 
-Bellek özelliği için [OpenAI bellek SSS](https://help.openai.com/en/articles/8590148-memory-faq) sayfası, belleği Ayarlar, Kişiselleştirme, Bellek yolundan görüntüleyip tek tek silebileceğinizi veya tamamen kapatabileceğinizi anlatıyor. Bir anıyı silmek, geldiği sohbeti silmez; ikisini ayrı temizlemeniz gerekebilir.
+**S: Asla neyi yapıştırmamalıyım?**
+C: Sohbet kutusunu kapalı zarf değil, açık kart gibi düşünün. Parola, tek kullanımlık kod, kurtarma ifadesi ve API anahtarı; kimlik numarası, banka ve kart bilgisi; başkalarının sağlık ya da hukuki bilgileri; kurumunuzun onaylamadığı araçta gizli şirket belgeleri; bir toplantıda sesli okunmasını istemeyeceğiniz her şey. Türkiye'deki çerçeve için [Kişisel Verileri Koruma Kurumu](https://www.kvkk.gov.tr/) sayfalarına bakabilirsiniz; bu yazı hukuki tavsiye değildir. Alışkanlığın tamamı için [güvenli kullanım rehberimize](@guide:safety) göz atın.
 
-Gizlilik ayarlarının tümünü sırayla gözden geçirmek için [güvenli kullanım rehberimize](@guide:safety) bakabilirsiniz.
+## Doğruluk soruları
 
-## Plan türü farkı yaratır mı?
+**S: Söylediğine güvenebilir miyim?**
+C: Körü körüne hayır. Akıcı ama yanlış metin üretebilir; buna halüsinasyon denir. ChatGPT'nin ürettiği kaynakçaları inceleyen ve [Scientific Reports](https://www.nature.com/articles/s41598-023-41032-5) dergisinde yayımlanan bir çalışma (Walters ve Wilder, 2023) kaynaklarda uydurma ve hata buldu; oranlar ve test edilen modeller için makalenin kendisine bakın. Önemli olan her şeyi, özellikle sağlık, hukuk, finans ve akademik iddiaları doğrulayın. Mekanizma için [halüsinasyon rehberimiz](@guide:hallucination) var.
 
-Evet, genellikle yaratır. Bireysel ücretsiz hesaplar ile iş, eğitim ve API planlarının veri koşulları farklı olabilir. Örneğin iş ve kurumsal planlarda verilerin yönetimi çoğunlukla yöneticilerin kontrolündedir ve sözleşmelerle düzenlenir. Hangi planda ne olduğunu varsaymayın; planınızın resmî belgelerine ve [OpenAI gizlilik politikasına](https://openai.com/policies/privacy-policy/) bakın. Çalışıyorsanız şirketinizin onayladığı aracı ve planı kullanın.
+**S: Hataları yakalamayı nasıl kolaylaştırırım?**
+C: Kaynak, belirsizlik ve adım adım gerekçe isteyin; nasıl yapılacağı [istem yazma rehberimizde](@guide:prompts) var.
 
-## Neleri paylaşmamalısınız?
+## Hesap ve araç güvenliği soruları
 
-Kural basit: ekran görüntüsü olarak herkese açık bir yerde görünse sorun olacak her şey, sohbete girmemeli veya önce anonimleştirilmeli.
+**S: Gerçekçi hesap riski ne?**
+C: Çoğunu temel hesap hijyeni karşılar: güçlü ve benzersiz parola ile iki adımlı doğrulama; taklit "ücretsiz" sitelere ve girişinizi isteyen tarayıcı eklentilerine değil, resmî uygulama ve siteye güvenmek; bağlı uygulama ve eklentileri gözden geçirip kullanmadıklarınızı kaldırmak; ortak bilgisayarda çıkış yapmak.
 
-- Parolalar, kurtarma kodları, API anahtarları.
-- Kimlik numarası, banka ve kart bilgileri.
-- Sağlık kayıtları ve başkalarının kişisel verileri.
-- Gizlilik sözleşmesi kapsamındaki iş belgeleri ve henüz açıklanmamış planlar.
-- Hukuki süreçlere veya soruşturmalara ilişkin belgeler.
+**S: İstem enjeksiyonu nedir?**
+C: Asistan güvenilmeyen web sayfaları ya da belgeler okuyor ve araçlara erişimi de varsa, gizli metin onu yönlendirmeye çalışabilir. Böyle bir asistana araç erişimi verirken dikkatli olun; bir yanıt sizden tıklamanızı, çalıştırmanızı ya da kurmanızı istiyorsa durun.
 
-Türkiye'de kişisel verilerin işlenmesiyle ilgili çerçeve için [Kişisel Verileri Koruma Kurumu](https://www.kvkk.gov.tr/) sayfalarına bakabilirsiniz; bu yazı hukuki tavsiye değildir.
+## Daha derine: veriyi kontrole eşleyin
 
-## Güvenli kullanım için on dakikalık plan
+"Güvenli mi?" sorusu, yapıştıracağınız şeyi sınıflandırınca cevaplanabilir hâle gelir. Tablo OpenAI'nin yardım sayfalarını 2026-12-02 itibarıyla yansıtır; planlar ve varsayılanlar değişir, yeniden okuyun.
 
-Aşağıdaki sırayı bir kez uygulayın:
+| Veri sınıfı | Örnek | Önerilen davranış |
+| --- | --- | --- |
+| Herkese açık | Özetlemek istediğiniz yayımlanmış bir makale | Herhangi bir sohbet olur |
+| Kişisel ama düşük riskli | Kendi ön yazı taslağınız | Eğitimi kapatın ya da geçici sohbet; iletişim bilgilerini çıkarın |
+| Başkalarının kişisel verisi | Bir müşteri e-posta zinciri | Önce maskeleyin ya da yalnızca işverenin onayladığı aracı kullanın |
+| Düzenlemeye tabi veya gizli | Sağlık kaydı, parola, açıklanmamış mali veri | Bireysel hesaba yapıştırmayın |
 
-1. **İki adımlı doğrulamayı açın** ve benzersiz, uzun bir parola kullanın.
-2. **Eğitim ayarına bakın** ve bilinçli bir seçim yapın.
-3. **Belleği gözden geçirin;** gereksiz veya hassas kayıtları silin.
-4. **Hassas konular için geçici sohbeti kullanın,** ama ne yaptığını resmî açıklamadan okuyun.
-5. **Eski sohbetleri temizleyin** ve paylaşılan bağlantıları kaldırın.
-6. **İstemleri anonimleştirmeyi alışkanlık yapın:** isimleri "Kişi A", tutarları yer tutucuyla değiştirin. İyi istem yazarak bunu verimli yapmak için [istem rehberimize](@guide:prompts) göz atabilirsiniz.
+**Her kontrolün neyi yapmadığını bilin.** Eğitimi kapatmak silme değildir. Geçici sohbet geçmişten ve eğitimden uzak tutar ama bir kopya 30 güne kadar saklanabilir. Sohbeti silmek her yerde anında silindiği anlamına gelmez. İş, kurumsal ve eğitim çalışma alanları varsayılan olarak eğitimin dışındadır, ama bu işvereninizin kendi saklama ve erişim kurallarını ortadan kaldırmaz.
 
-## ChatGPT ile rakipleri arasında fark var mı?
-
-Gizlilik açısından hiçbir sohbet asistanı "sıfır risk" değildir. Sağlayıcılar eğitim, saklama ve bellek konularında farklı varsayılanlar ve farklı ayar adları kullanır; üstelik bunlar zamanla değişir. Bu yüzden "hangisi daha güvenli" sorusuna evrensel bir cevap vermek yerine, kullandığınız her aracın veri ayarlarını ayrı ayrı okumanızı öneririz. Araçları işlevleri açısından karşılaştırmak isterseniz [ChatGPT, Claude ve Gemini karşılaştırmamıza](@guide:compare) bakabilirsiniz. Hangi aracı seçerseniz seçin, aynı ilkeler geçerli: paylaşımı azaltın, ayarları bilin, hesabı koruyun ve çıktıyı doğrulayın.
-
-Özellikle ebeveynler için bir not: çocukların yapay zeka sohbet araçlarını kullanırken kişisel bilgi (okul, adres, telefon) paylaşmaması gerektiğini konuşun. Yaş sınırları ve ebeveyn denetimleri araca göre değişir; kullanım koşullarını ve yaş şartlarını resmî sayfalardan kontrol edin.
-
-## Daha derine: göndermeden önce maskelemek
-
-Ayarlar mesaj gönderildikten sonra devreye girer; en güçlü kontrol ise göndermeden önce uygulayabileceğiniz maskelemedir. Aşağıdaki küçük Python betiği yaygın kişisel verileri yer tutucuyla değiştirir. Biz kendi makinemizde örnek bir metinle denedik; yine de desenler her biçimi yakalamaz, sonucu göndermeden gözle kontrol edin. İsimleri ve adresleri yakalamaz.
+**Küçük bir maskeleme betiği.** Düzenli ifadeler, yapıştırmadan önce bariz kimlikleri yakalar. Biz kendi makinemizde örnek bir metinle denedik; desenler her biçimi yakalamaz. Betiği `maskele.py` olarak kaydedin:
 
 ```python
 import re
@@ -112,65 +105,45 @@ def maskele(metin: str) -> str:
 print(maskele(input("Metni yapıştırın: ")))
 ```
 
-**Karar çerçevesi: hangi veriyle ne yapmalı?**
+İsimleri, adresleri ve kişiyi tanıtan bağlamı yakalamaz; uzun sayıları da fazladan eşleyebilir. Sonucu yapıştırmadan önce okuyun.
 
-| Veri | Davranış |
-| --- | --- |
-| Parola, anahtar, kimlik, kart | Asla yapıştırmayın; maskeleme bile yeterli değildir |
-| Müşteri ve çalışan bilgisi | Maskeleyin ya da kurumun onayladığı plan ve ayarları kullanın |
-| Kendi taslağınız, genel sorular | Ayarları bilerek kullanın |
+**Pratikten tuzaklar:** özel sohbetlerde geri bildirim düğmelerinin zararsız olduğunu varsaymak, iş konularında belleği açık bırakmak, sayfalarınızı okuyan taklit tarayıcı eklentileri kurmak ve tek paragraf yeterken bütün yazışmayı yapıştırmak.
 
-**Sık yapılan hatalar:** beğen/beğenme düğmesine basıp konuşmanın tamamını eğitime açmak; belleğe hassas bilgi kaydettirmek; ekran görüntüsündeki kişisel bilgiyi unutmak; geçici sohbeti "tamamen gizli" sanmak (OpenAI en fazla 30 gün güvenlik amaçlı saklama olabileceğini yazıyor, 2026-12-02'de kontrol edildi).
+**Bu öneri ne zaman geçerli değil?** Kurumunuz kendi sözleşmesi ve veri işleme şartlarıyla lisanslı bir asistan sunuyorsa, ne yapıştırabileceğinizi bu bireysel düzeydeki öneriler değil o şartlar belirler. Claude ya da Gemini gibi diğer asistanların varsayılanları farklıdır ve API kullanımı ayrı şartlara tabidir; karşılaştırma için [ChatGPT, Claude ve Gemini karşılaştırmamıza](@guide:compare) bakın.
 
-**Gönderme öncesi on saniyelik kontrol:** (1) metinde bir kişiyi tek başına tanımlayan bilgi var mı; (2) yüklediğim dosyanın üst bilgisinde ya da ekran görüntüsünde isim, adres veya müşteri kodu kalmış mı; (3) aynı sonucu uydurma bir örnekle alabilir miyim; (4) geçici sohbet bu iş için yeterli mi, yoksa hiç paylaşmamam mı gerekiyor?
+## Son soru: ben ne yapacağım?
 
-**Bu öneriler ne zaman geçerli değil?** Kurumunuz kendi sözleşmeli ve yönetilen bir plan sunuyorsa kurallar o planın belgelerine göre belirlenir; kişisel hesap için yazdığımız ayar adımları orada farklı olabilir. Maskeleme ayrıca kişiyi tanımlayan bağlamı (nadir bir olay, benzersiz bir ünvan) gizlemez.
+**S: Takip edebileceğim bir rutin verin.**
+C: Enter'a basmadan önce şunu çalıştırın. (1) Birinin özel bilgisi var mı? Değiştirin. (2) Sır, anahtar ya da parola mı? Yapıştırmayın. (3) Sohbet hassas mı? Geçici sohbet kullanın ya da önce veri ayarlarına bakın. (4) İş yerinde miyim? Kurumun yapay zeka politikasına uyun. (5) Yanıta göre hareket edecek miyim? Doğrulayın. (6) Yanıt tıklamamı, çalıştırmamı ya da kurmamı istiyor mu? Durup kontrol edin. (7) Özel bir sohbette geri bildirim verdim mi? Belki vermeyin.
 
-## Peki, sonuçta ChatGPT güvenli mi?
-
-Dürüst cevap şu: günlük, düşük riskli işlerde (taslak, fikir, öğrenme, genel sorular) çoğu insan için makul ölçüde güvenli bir araçtır ve ayarları bilinçli kullanırsanız riskiniz daha da düşer. Ancak hiçbir çevrimiçi servis mutlak güvenli değildir. Hassas veriler, hukuki ve tıbbi kararlar veya kurumunuzun yasakladığı kullanımlar için "güvenli mi?" sorusunu ayarlardan önce **"paylaşmam gerekiyor mu?"** sorusuyla değiştirin.
-
-## Yaygın efsaneler ve gerçekler
-
-- **"Yazdığım her şey başkasına gösteriliyor."** Eğitimde kullanılan veri, başka bir kullanıcıya kelimesi kelimesine gösterilmek anlamına gelmez; yine de bu konuda kesin garanti veremeyiz ve verinizi gereksiz yere paylaşmamalısınız.
-- **"Eğitimi kapattım, artık tamamen gizliyim."** Hayır. Kapatmak yalnızca bir kullanım türünü etkiler; kayıt, güvenlik ve yasal gerekçelerle işlem ayrı konulardır.
-- **"Ücretli plan otomatik olarak daha gizlidir."** Her zaman değil. Plan koşullarını okumadan varsaymayın.
-- **"Yanıt doğruysa güvenlidir."** Doğruluk ile gizlilik ayrı kavramlardır. Doğru bir yanıt için bile verinizi gereksiz paylaşmış olabilirsiniz.
-- **"Yapay zeka asla yanlış bilmez."** Yanılır; resmî, hukuki veya sağlıkla ilgili kararlarda mutlaka başka bir kaynakla doğrulayın.
-
-## Bir örnek: güvenli ve güvensiz istem
-
-Güvensiz: "Müşterim Ahmet Kaya'nın 12 Mart tarihli sözleşmesini, TC kimlik numarası ve adresiyle birlikte özetle." Güvenli: "Bir hizmet sözleşmesinin aşağıdaki maddelerini sade bir dille özetle; kişi isimlerini ve kimlik bilgilerini bilerek çıkardım." İkincisinde modelin işi aynı, ama paylaşılan veri çok daha az. Bu küçük alışkanlık, araç ne kadar güvenli olursa olsun riskinizi ciddi biçimde azaltır. Aynı mantığı çocuklarınıza ve iş arkadaşlarınıza da öğretin.
-
-Güvenli kullanım alışkanlıklarını tek yerde toplamak isterseniz [güvenli yapay zeka kullanımı kontrol listesini](@res:safety) indirip hesaplarınızda tek tek uygulayın.
+Yazdırılabilir bir sürüm için [güvenli yapay zeka kullanımı kontrol listesini](@res:safety) indirin; aileniz, öğrencileriniz ya da sohbet botlarına yeni başlayan ekibinizle paylaşmak kolay.
 
 ## Önemli çıkarımlar
 
-- Mesajınız sağlayıcının sunucularında işlenir; ne olacağı planınıza ve ayarlarınıza bağlıdır.
-- En büyük risk çoğu zaman sizin ne paylaştığınızdır, aracın kendisi değil.
-- Eğitim ayarını kapatmak sohbetleri silmez; silme ayrı bir adımdır.
-- Geçici sohbet ve bellek ayarları işe yarar ama kısıtlı sürelerle kayıt tutulabilir.
-- Hesabınızı iki adımlı doğrulamayla koruyun.
-- Yanıtların doğruluğunu da kontrol edin; güvenlik gizlilikle sınırlı değildir.
+- "ChatGPT güvenli mi?" aslında dört soru: gizlilik, doğruluk, hesap güvenliği ve davranış.
+- Bireysel planlarda veri denetimini kapatmadıkça içerik modelleri geliştirmek için kullanılabilir; iş planlarında varsayılan olarak kullanılmadığı belirtiliyor.
+- Geçici sohbet ve "Modeli herkes için geliştir" ayarı ayrı kontrollerdir; geri bildirim düğmelerinin kendi etkisi olabilir.
+- Parola, anahtar, kimlik numarası ve başkalarının özel bilgisini yapıştırmayın.
+- Önemli yanıtları doğrulayın; hesabınızı güçlü parola ve iki adımlı doğrulamayla koruyun.
 
 ## Sık sorulan sorular
 
-### ChatGPT konuşmalarımı okuyor mu?
+### Kişisel sorular için ChatGPT kullanmak güvenli mi?
 
-Konuşmalarınız sağlayıcının sistemlerinde işlenir ve ayarlarınıza göre kaydedilebilir veya model geliştirmede kullanılabilir. İnceleme ve kullanım koşulları planınıza ve ayarlarınıza göre değişir. Kesin bilgi için OpenAI'nin güncel gizlilik politikasını ve veri denetimleri sayfasını okuyun.
+Genel sorular için yaygın kullanılıyor; Veri denetimlerinden eğitimi kapatarak ve hassas konularda geçici sohbet kullanarak riski azaltabilirsiniz. Kimlik numarası, parola ve başkalarının özel bilgisini yazmayın. Sağlık ya da hukuk gibi önemli konularda bir uzmanla doğrulayın.
 
-### Sohbetlerimi silersem tamamen yok olur mu?
+### ChatGPT konuşmalarımı saklıyor mu?
 
-Silme davranışı hizmete ve plana bağlıdır. Bazı kayıtlar güvenlik veya yasal gerekçelerle sınırlı süre tutulabilir. Ayrıca bir anıyı silmek, geldiği sohbeti silmez; ikisi için ayrı işlem gerekebilir.
+Normal sohbetler, geri dönebilmeniz için hesap geçmişinize kaydedilir. Sohbeti silmek onu görünümünüzden kaldırır; bazı verilerin güvenlik ya da yasal nedenlerle ne kadar tutulabileceğini OpenAI'nin yardım sayfaları anlatır. Değişebileceği için güncel metni okuyun.
 
-### ChatGPT'ye parola veya kimlik numarası yazabilir miyim?
+### ChatGPT dosyalarımı ve parolalarımı okuyabilir mi?
 
-Hayır, yazmamalısınız. Yapay zekanın size yardım etmek için bu bilgilere ihtiyacı yoktur ve paylaşım gereksiz risk yaratır. Gerekirse değerleri yer tutucuyla değiştirin.
+Yalnızca sohbete yüklediğiniz ya da yapıştırdığınız şeyle ve açmayı seçtiğiniz bağlantılarla çalışabilir. Cihazınızı ya da kayıtlı parolalarınızı kendiliğinden görmez; yine de sohbete asla parola ya da sır yapıştırmayın.
 
-### Kişisel verileri korumak için en önemli ayar hangisi?
+### Ücretli sürüm ücretsizden daha mı güvenli?
 
-Tek bir ayar yoktur ama eğitim ayarı, geçmiş ve bellek yönetimi ile iki adımlı doğrulama birlikte güçlü bir temel oluşturur. Bunların hiçbiri hassas veri paylaşmama alışkanlığının yerini tutmaz.
+Ücretli bireysel planlar ile iş planları farklı şeylerdir. OpenAI, Business, Enterprise ve Edu çalışma alanlarını varsayılan olarak eğitimde kullanılmayan olarak tanımlıyor; bireysel planlarda ise veri ayarlarınız belirleyici. Ödeme yapmanın gizliliği değiştireceğini varsaymayın, plan sayfasını okuyun.
 
-### İş için ChatGPT kullanmak güvenli mi?
+### İş belgeleri için ChatGPT kullanabilir miyim?
 
-Kurumunuzun politikasına bağlıdır. Müşteri veya gizli verilerle çalışıyorsanız şirketinizin onayladığı plan ve ayarlarla kullanın, onaysız bireysel hesapları kullanmayın. Emin değilseniz BT veya veri koruma sorumlunuza danışın.
+Yalnızca işvereniniz izin veriyorsa. Birçok kurumun onaylı araçları, planları ve gizli veri kuralları var. Emin değilseniz müşteri ya da şirket verisi yapıştırmadan önce BT veya veri koruma sorumlunuza sorun.

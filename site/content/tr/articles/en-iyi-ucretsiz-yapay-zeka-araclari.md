@@ -1,7 +1,7 @@
 ---
 id: best-free-ai-tools
-title: En İyi Ücretsiz Yapay Zeka Araçları: Bütçesiz Bir Hafta
-description: En iyi ücretsiz yapay zeka araçlarını işe göre seçin: araştırma, yazı, görsel, not ve otomasyon için bütçesiz bir haftalık plan ve dürüst limitler.
+title: En İyi Ücretsiz Yapay Zeka Araçları: 3 Set Kıyaslandı
+description: En iyi ücretsiz yapay zeka araçlarını üç set halinde kıyasladık: tek asistan, asistan artı not defteri, otomasyonlu set. Hangisi kime uyar, burada.
 date: 2026-12-06
 publish_at: 2026-12-06T06:00
 order: 101
@@ -16,148 +16,129 @@ related: compare, safety, prompts, tokens
 level: Başlangıç
 verified: 2026-12-02
 value: A decision table plus a copy-paste quota log for running a week of work on free tiers, with honest limits on when free tiers stop being the right base.
+format: head-to-head
+opening: mistake
 ---
 
-Elif serbest çalışan bir metin yazarı ve çevirmen. Yeni yılın başında elinde tek bir kural var: aboneliklere ay başına tek kuruş ayırmayacak. Pazartesi sabahı önünde bir müşteri sunumu, bir blog yazısı, iki e-posta ve bir toplantı özeti var. Cuma akşamı hepsini teslim etmiş olmak istiyor. Peki yalnızca ücretsiz katmanlarla bu mümkün mü? Kısa cevap: evet, ama doğru sırayla ve limitlere saygı göstererek.
+Ücretsiz yapay zeka araçlarında en sık yapılan hata şudur: bir öğleden sonra altı araca üye olmak, her birinde tek bir kolay istem denemek ve "en akıllı hissettireni" tutmak. İki hafta sonra bir mesaj sınırı dolar ya da bir özellik ücretli plana taşınır, elinizde de başka araca geçmenizi sağlayacak tek satır not olmaz. Doğru soru "hangi araç kazanır?" değil, "plan değişse bile ayakta kalan küçük ücretsiz araç seti hangisi?" sorusudur.
 
-Bu rehberde **en iyi ücretsiz yapay zeka araçları** listesini bir "marka sıralaması" olarak değil, işe göre seçim mantığı olarak ele alıyoruz. Çünkü araçların adı, kotası ve ücretsiz kapsamı sık sık değişiyor; değişmeyen şey, hangi işin hangi tür araca uygun olduğu. Elif'in haftasını adım adım kuracağız ve sonunda kendi haftanız için kullanabileceğiniz bir şablon çıkaracağız.
+Bu karşılaştırma tek tek markaları değil, üç ücretsiz araç setini karşılaştırıyor; çünkü markalar ve limitler sık değişiyor. Bu sayfa için hiçbir ürünü ölçmedik. Aşağıdaki hükümler, üretici belgelerinden ve her setin nasıl kurulduğundan çıkan akıl yürütmedir; kaynaklar bağlantılı.
 
-## "En iyi" aracı aramak neden yanıltıcı?
+## Karşılaştırmadan önce: "ücretsiz" ne demek?
 
-"En iyi ücretsiz yapay zeka aracı hangisi?" sorusunun tek bir cevabı yok. Bir araç ücretsiz planında harika bir yazım asistanı olabilir ama uzun belge yüklerken sıkıntı çıkarır. Bir diğeri araştırmada güçlüdür ama biçimlendirmede zayıftır. Üstelik ücretsiz planlar şunlar yüzünden değişir:
+Ücretsizlik dört biçimde gelir ve her biri başka şekilde bozulur.
 
-- Günlük veya saatlik mesaj sınırları, yoğun saatlerde düşebilir.
-- Hangi modelin ücretsiz kullanıma açık olduğu zaman içinde güncellenir.
-- Dosya yükleme, görsel üretme ve gelişmiş araştırma gibi özellikler plana göre açılıp kapanır.
-
-Bu yüzden her aracın güncel durumunu resmî fiyatlandırma sayfasından kontrol edin; örneğin [ChatGPT planları](https://chatgpt.com/pricing), [Claude planları](https://claude.com/pricing) ve [Gemini abonelikleri](https://gemini.google/subscriptions/) sayfaları ücretsiz katmanın bugün neleri kapsadığını gösterir. Bu yazıdaki hiçbir kota veya fiyat bilgisini "kesin" saymayın; biz bilerek rakam vermiyoruz.
-
-Doğru soru şudur: **Bu görev için hangi tür araca ihtiyacım var ve ücretsiz planı bunu taşıyor mu?**
-
-## Araç türlerine göre ücretsiz seçenekler
-
-Araçları markadan değil işlevden gruplayın. Aşağıdaki tablo, her türün neyde iyi olduğunu ve nelere dikkat etmeniz gerektiğini özetliyor.
-
-| Araç türü | Ne işe yarar | Dikkat edilecekler |
+| Biçim | Örnek | Nasıl bozulur |
 | --- | --- | --- |
-| Sohbet asistanları (ChatGPT, Claude, Gemini gibi) | Taslak, özet, fikir, e-posta, kod açıklama | Mesaj limiti; yanıtları doğrulamak sizin işiniz |
-| Belge tabanlı araştırma araçları (NotebookLM gibi) | Yüklediğiniz kaynaklardan özet ve soru-cevap | Kaynak kalitesi sizden gelir; ücretsiz limitler değişebilir |
-| Görsel ve tasarım araçları | Kapak, sosyal medya görseli, basit düzen | Lisans ve kullanım koşullarını okuyun |
-| Toplantı ve ses notu araçları | Transkript ve karar listesi | Katılımcıların izni, veri gizliliği |
-| Otomasyon araçları | Tekrarlayan işleri birbirine bağlama | Ücretsiz plan genellikle sınırlıdır; kendi sunucunuzda çalıştırma seçeneği olanlar da var |
+| Ücretli ürünün ücretsiz katmanı | Mesaj ve yükleme sınırı olan sohbet asistanı | Sınırlar sıkılaşır, özellik ücretli plana geçer |
+| Ücretsiz ama kendi sunucunuzda | n8n topluluk sürümü | Bakımı size aittir, lisans bazı ticari kullanımları kısıtlar |
+| Deneme süresi | Kısa süre tam özellik | Süre bitince ödeme duvarı çıkar; günlük alışkanlık için riskli |
+| Veriyle ödenen ücretsizlik | Gevşek veri şartlı araçlar | Girdileriniz beklemediğiniz biçimde kullanılabilir |
 
-Bir görevi yanlış türe zorlamak, ücretsiz kotayı hızla eritir: örneğin elli sayfalık bir raporu sıradan bir sohbet penceresine yapıştırmak yerine belge tabanlı bir araca yüklemek hem daha düzenli hem daha tasarruflu olur. Hiçbir tür diğerinin yerini tutmaz. Güçlü bir sohbet asistanı bile, kaynağını bilmediğiniz bir iddiayı doğru yapmaz. Bu konuyu [yapay zeka halüsinasyonu rehberinde](@guide:hallucination) ayrıntılı anlatıyoruz.
+Anthropic'in [fiyatlandırma sayfası](https://claude.com/pricing) ücretsiz kullanımın sınırlı olduğunu ve sınıra ne kadar çabuk ulaşacağınızın modele, sohbet uzunluğuna ve dosya boyutuna bağlı olduğunu söylüyor. Her ücretsiz planı "gelecek ay değişebilir" diye düşünün. Veri tarafı için [güvenli yapay zeka kullanımı rehberimize](@guide:safety) bakın.
 
-## Elif'in bütçesiz haftası: gün gün plan
+## Üç aday
 
-Elif'in planı tek bir "süper araca" dayanmıyor; her gün farklı bir görev ve araç türü var.
+- **Set A: tek bir genel sohbet asistanı.** Araştırma, taslak, yeniden yazım ve açıklama tek yerde.
+- **Set B: asistan artı kaynağa dayalı not defteri.** İkinci araç yalnızca yüklediğiniz dosyalardan yanıt verir. Google'ın NotebookLM [yardım sayfası](https://support.google.com/notebooklm/answer/16164461) PDF, web sitesi, YouTube videosu, ses dosyası, Google Docs ve Slides gibi kaynakların eklenebildiğini ve yanıtlarda satır içi atıf bulunduğunu anlatıyor. Google, NotebookLM adını Temmuz 2026'da Gemini Notebook olarak değiştirdi; yardım sayfalarında iki ad da geçebilir.
+- **Set C: A ve B artı kendi sunucunuzda çalışan bir iş akışı aracı.** Zamanlanmış, tekrar eden işler için.
 
-### Pazartesi: araştırma ve çerçeve
+## Ölçüt tablosu
 
-Müşterinin sektörüyle ilgili elinde üç rapor ve iki makale var. Hepsini belge tabanlı bir araştırma aracına yüklüyor ve "Bu kaynaklara göre sunumun ana mesajı ne olmalı?" diye soruyor. Yanıtın hangi kaynağa dayandığını mutlaka kontrol ediyor. Kaynak göstermeyen cümleleri not alıp yeniden doğruluyor.
+Puanlar ölçüm değil, her setin çalışma biçiminden çıkardığımız nitel yargıdır. "Düşük / Orta / Yüksek" yalnızca bu üç set arasında göreli.
 
-### Salı: taslak
+| Ölçüt | Set A | Set B | Set C |
+| --- | --- | --- | --- |
+| Kurulum süresi | Düşük | Orta | Yüksek |
+| Kendi belgelerinizle çalışma | Zayıf (yalnızca yapıştırma) | Güçlü | Güçlü |
+| İş ortasında limite takılma riski | Yüksek | Orta | Orta |
+| Plan değişince değiştirmesi kolay mı | En kolay | Kolay | En zor |
+| Veri maruziyeti | Yapıştırdığınız her şey | Yüklediğiniz her şey | Akıştan geçen her şey, artı kimlik bilgileri |
+| Lisans veya bakım yükü | Yok | Yok | Sunucu, güncelleme, lisans şartları |
 
-Sohbet asistanına rolünü, hedef kitleyi ve çıktı biçimini yazıyor. İlk yanıt vasat; ama iyi bir istem yazınca fark ediyor. [İstem yazma rehberimiz](@guide:prompts) bu noktada işe yarıyor: rol, bağlam, görev ve biçim dörtlüsü yanıt kalitesini çarpıcı biçimde değiştirir.
+## Ölçüt ölçüt hüküm
 
-### Çarşamba: görsel ve düzen
+**Kurulum: A kazanır.** Tek giriş yeter. B ikinci bir hesap ve kaynak yükleme alışkanlığı ister. C öğrenilecek yeni bir araç ekler; yeni başlayan için bu gerçek bir maliyettir.
 
-Sunum kapağı ve sosyal medya görselleri için ücretsiz bir tasarım aracı kullanıyor. Yapay zeka ile ürettiği görsellerin kullanım koşullarını okuyor; ticari kullanımda şart olabilecek ayrıntıları atlamıyor.
+**Kendi belgeleriniz: B kazanır.** Sohbet asistanı yapıştırdığınız metne göre yanıt verir ve uzun yapıştırmalar kotayı hızla yer. Kaynağa dayalı not defteri yüklenen dosyalar etrafında kurulur ve her iddianın nereden geldiğini gösterir; kontrol hızlanır. Yine de kontrol şart: atıf yapılsa bile yanıt yanlış olabilir. Nedenini [halüsinasyon rehberinde](@guide:hallucination) anlattık.
 
-### Perşembe: e-posta ve toplantı
+**Limit riski: net kazanan yok.** 2026-12-02 itibarıyla ChatGPT'nin [fiyat sayfası](https://chatgpt.com/pricing) ücretsiz kullanıcılar için kötüye kullanım korumalarına bağlı sınırsız metin sohbeti, buna karşılık yükleme, görsel oluşturma, ses ve derin araştırmada sınır listeliyor; Claude'un sayfası ise rakam vermiyor. İkisini de anlık görüntü sayın. İşi iki araca bölmek (B) riski dağıtır ama ortadan kaldırmaz. Limitlerin arkasındaki birimi [token rehberinde](@guide:tokens) açıkladık.
 
-Müşteri toplantısının notlarını toplantı aracının yerleşik özetiyle çıkarıyor, ardından sohbet asistanından karar ve sorumlu listesi istiyor. Toplantıya katılanlara kaydın yapıldığını önceden bildiriyor.
+**Değiştirilebilirlik: A kazanır, C kaybeder.** Bir istem dosyasında yaşayan rutin dakikalar içinde başka asistana taşınır. Kimlik bilgisi, zamanlama ve hata yönetimi olan bir iş akışını yeniden kurmak bir öğleden sonra ya da daha fazlasını alır.
 
-### Cuma: kontrol ve teslim
+**Veri maruziyeti: size bağlı.** Hangi sete girerse girsin, yapıştırmadan veya yüklemeden önce isimleri, rakamları ve gizlilik sözleşmesi kapsamındaki her şeyi temizleyin. İş akışları yeni bir risk ekler: araçta saklanan kimlik bilgileri.
 
-Hiçbir şeyi olduğu gibi göndermiyor. Rakamları, isimleri ve alıntıları kaynağıyla karşılaştırıyor. Teslim öncesi son okuma tamamen onun işi.
+**Lisans: gerçek hukuki okuma yalnızca C'de.** Kendi sunucuda çalıştırmak sınırsız demek değildir. n8n'in [lisans SSS](https://docs.n8n.io/n8n-community-license/community-license/license-faq) sayfası müşteri işi ve barındırmanın nerede kısıtlandığını anlatıyor; sattığınız bir şeyi kurmadan önce okuyun.
 
-## Ücretsiz limitlerin içinde kalma adımları
+## A, B ya da C: kime hangisi?
 
-Ücretsiz planlarda en büyük verim kaybı, kotayı gereksiz yere harcamaktır. Şu sırayı deneyin:
+**A'yı seçin:** yapay zekayı haftada bir iki kez, çoğunlukla taslak ve soru için kullanıyorsanız ve en az çabayı istiyorsanız. İkinci bir asistanı yalnızca yedek olarak ekleyin.
 
-1. **Görevi önce kâğıtta netleştirin.** Hedef, okuyucu, uzunluk ve ton belliyse tek seferde iyi yanıt alma şansınız artar.
-2. **Tek mesajda tam bağlam verin.** Her ek mesaj kotanızdan yer. Ayrıntıları baştan yazın.
-3. **Uzun belgeleri parçalayın.** Modelin bir seferde işleyebileceği metin sınırlıdır; nedenini [token rehberinde](@guide:tokens) ve [bağlam penceresi rehberinde](@guide:context) bulabilirsiniz.
-4. **Taslakları tek araçta, kontrolü başka bir araçta yapın.** Aynı konuyu iki farklı asistana sormak hataları yakalamanın ucuz yoludur.
-5. **Limit dolduğunda ısrar etmeyin.** Başka bir araca geçin ya da işi ertesi güne bırakın; hesap açıp kapatarak sınırı aşmaya çalışmak hem kullanım koşullarına aykırı olabilir hem de güvenilmez.
+**B'yi seçin:** çoğu gün kendi rapor, not ya da ders materyalinizle çalışıyorsanız ve kopyala-yapıştır yavaşlatan kısım olduysa. A'dan sonra çoğu kişi için en iyi adım budur.
 
-## Ücretsiz ama ücretsiz değil: veri maliyeti
+**C'yi seçin:** bir iş net kurallarla zamanlanmış biçimde tekrar ediyorsa ve bir aracın bakımını üstlenmeye razıysanız. Bir limit ücretli saatlerinize mal olmaya başladıysa, tek bir planı ödeyip geri kalanı ücretsiz tutmak açıkça mantıklı olan tek durumdur.
 
-"Ücretsiz" kelimesi bazen farklı bir bedeli gizler: verinizin kullanılması. Bazı ücretsiz planlarda konuşmalarınız, siz kapatmazsanız modelleri geliştirmek için kullanılabilir. Örneğin OpenAI, [veri denetimleri sayfasında](https://help.openai.com/en/articles/7730893-data-controls-faq) bu ayarın nasıl kapatılacağını anlatıyor. Diğer sağlayıcılarda da benzer ayarlar var, ama yerleri ve adları farklı.
+Asistanlar arasında nasıl seçeceksiniz? Lansman gürültüsüne güvenmeyin; aşağıdaki 20 dakikalık testi yapın. Büyük asistanların genel görünümü için [ChatGPT, Claude ve Gemini karşılaştırmasına](@guide:compare) bakabilirsiniz.
 
-Bir çalışan veya freelancer olarak müşteri verisini işleme sorumluluğunuz var. Pratik kural: kişisel veri, sözleşme metni, parola ve gizli iş planlarını ücretsiz araçlara yapıştırmayın; gerekiyorsa isimleri ve rakamları yer tutucuyla değiştirin. Ayrıntılı alışkanlıklar için [güvenli kullanım rehberimize](@guide:safety) göz atın. Hangi sohbet asistanının size uyduğundan emin değilseniz [ChatGPT, Claude ve Gemini karşılaştırmamız](@guide:compare) iyi bir başlangıç.
+## Daha derine: değişime dayanan ücretsiz set
 
-## Kendi haftanızı kurmak için şablon
+### 20 dakikalık test
 
-- Haftalık işlerinizi beş türe ayırın: araştırma, yazı, görsel, iletişim, kontrol.
-- Her tür için bir ücretsiz araç seçin; ikinci bir yedek belirleyin.
-- Her işte "insan kontrolü" adımını planlayın; bu adımı atlamayın.
-- Ayda bir fiyatlandırma sayfalarına bakıp planınızı güncelleyin.
-- Hangi aracın size gerçekten zaman kazandırdığını not edin; kazandırmayanı bırakın.
+Gerçekten yaptığınız tek bir iş seçin; örneğin "bu raporu beş madde ve üç soruya özetle". Aynı cümlelerle iki üç araçta çalıştırın. Doğruluğu, kullanışlılığı ve ne kadar düzenleme gerektirdiğini puanlayın, takıldığınız limiti yazın ve en çok düzenleme süresi kazandıranı tutun. Kazanan istemi kaydedin; araçtan bağımsız, sade bir dille yazmak için [istem yazma rehberine](@guide:prompts) bakın.
 
-Elif haftanın sonunda bir not defteri açıp hangi adımın kaç dakika sürdüğünü yazdı. Böylece bir sonraki hafta için neyi hızlandırabileceğini, neyi tamamen bırakabileceğini görebildi. Siz de aynısını yapın. Çoğu zaman üç ila dört aracın yeterli olduğunu göreceksiniz. Araç sayısını artırmak verimi artırmaz, dağınıklığı artırır.
+### Her iş için bir araç kartı
 
-## Daha derine: ücretsiz katmanı bir kaynak bütçesi gibi yönetin
+Bunu bir not dosyasında tutun ve ayda bir gözden geçirin. Araç değiştirmeyi on dakikalık işe indiren şey budur.
 
-Ücretsiz katman bir hediye değil, değişken bir kaynaktır. Sağlayıcılar kotayı farklı biçimlerde tanımlar. Örneğin Claude'un fiyat sayfası (2026-12-02'de kontrol edildi) ücretsiz planın kullanımını 5 saatlik ve haftalık pencerelerle sınırladığını yazıyor; ChatGPT'nin sayfası ise ücretsiz plandaki yükleme, görsel oluşturma ve araştırma gibi özellikleri "sınırlı" olarak işaretliyor. Rakamlar sık değiştiği için burada vermiyoruz. Önemli olan kendi tüketiminizi ölçmeniz.
-
-**Karar çerçevesi: hangi iş hangi araca gitsin?**
-
-| İşin özelliği | Tercih | Gerekçe |
-| --- | --- | --- |
-| Kaynak belgeye dayalı, tekrar tekrar sorulacak | Belge tabanlı araç | Kaynağı bir kez yüklersiniz, her soruda yeniden yapıştırmazsınız |
-| Kısa, tek seferlik metin | Sohbet asistanı | Kurulum gerektirmez |
-| Gizli veya kişisel veri içeriyor | Ücretsiz araca vermeyin ya da anonimleştirin | OpenAI'nin veri denetimleri sayfasına göre kişisel Free, Plus ve Pro hesaplarda model geliştirme ayarı varsayılan olarak açık |
-| Haftada onlarca kez tekrarlanan iş | Ücretli plan veya otomasyonu hesaplayın | Ücretsiz kota burada darboğaz olur |
-
-**Kopyalanabilir kota günlüğü** (not defterine ya da tabloya yapıştırın; köşeli parantezler sizin):
-
-```
-Tarih | Araç | İş | Kaç mesaj/dosya | Limite takıldım mı? | Çıktı kullanılabildi mi (E/H)
-[gg.aa] | [araç] | [iş] | [sayı] | [E/H] | [E/H]
+```yaml
+# arac-karti.yaml - her iş için bir tane (<> içini doldurun)
+is: müşteri raporlarını özetle
+arac: <birincil araç>
+plan: ücretsiz
+gorulen_limit: "<takıldığınız limit ve tarih>"
+veri_kurali: müşteri adı yok, gizlilik sözleşmesi kapsamındaki içerik yok
+istem_dosyasi: istemler/rapor-ozetle.md
+yedek: <ikinci araç>
+son_kontrol: 2026-12-02
 ```
 
-İki haftalık bir günlük, hangi aracın gerçekten işe yaradığını tahminden çok daha dürüst gösterir.
+### Başarısızlık biçimleri
 
-**Sık yapılan hatalar**
+- **Sessiz düşüş.** Ücretsiz plan, limitte daha zayıf bir modele geçebilir. Kalite aniden düşerse testi yeniden çalıştırın.
+- **İstem kilidi.** Tek aracın huylarına yaslanan istemler başka yerde çöker.
+- **Geri alamadığınız veri.** Yalnızca ücretsiz bir aracın içinde duran notlar plan değişince kaybolur. Doğrulanmış sonuçları ayda bir dışa aktarın.
+- **Doğrulanmamış çıktı.** Rakam, isim ve alıntıyı kontrol edin; uzun belgelerde modelin görebildiği metin sınırlıdır, bkz. [bağlam penceresi rehberi](@guide:context).
 
-- Tek hesaba bağımlı kalmak: limit dolunca iş durur. Her tür için bir yedek araç belirleyin.
-- Uzun belgeyi parçalarken bağlamı kaybetmek: her parçanın başına tek satırlık bir özet ekleyin.
-- Çıktıyı doğrulamadan müşteriye göndermek: son kontrol adımı hiçbir araçta otomatik değildir.
-- Dosya yüklemeden önce sağlayıcının veri ayarlarını okumamak.
+**Bu öneri ne zaman geçerli değil?** İşvereniniz ya da okulunuz lisanslı bir araç sunuyorsa onu kullanın; veri şartları genellikle her ücretsiz katmandan güçlüdür. Düzenlemeye tabi veya gizli veri işliyorsanız, çıktı ne kadar iyi görünürse görünsün ücretsiz bireysel planlar doğru yer değildir.
 
-**Bu öneriler ne zaman işe yaramaz?** Her gün yoğun kullanıyorsanız, müşteri verisiyle çalışıyorsanız ya da kurumsal bir sözleşme gerekiyorsa ücretsiz katman doğru zemin değildir. O durumda ücretli ve iş planlarını resmî sayfalardan karşılaştırın.
-
-Bu haftalık akışı hazır bir kontrol listesi olarak almak isterseniz [ücretsiz yapay zeka iş akışı kontrol listesini](@res:free-workflow) indirip kendi işlerinize göre uyarlayabilirsiniz.
+Kendi setinizi kurmaya hazırsanız [ücretsiz yapay zeka iş akışı kontrol listesini](@res:free-workflow) indirip her iş için bir araç kartı doldurun. Rehber sürümü için [ücretsiz iş akışı rehberine](@guide:free-workflow) de göz atabilirsiniz.
 
 ## Önemli çıkarımlar
 
-- "En iyi" araç yoktur; işe uygun araç türü vardır. Önce görevi, sonra aracı seçin.
-- Ücretsiz planların kotaları ve kapsamı değişir; güncel durumu resmî sayfalardan kontrol edin.
-- İyi bir istem, ücretsiz kotanızı en çok koruyan şeydir.
-- Çıktıları doğrulamak her zaman sizin sorumluluğunuzdadır.
-- Müşteri ve kişisel verileri ücretsiz araçlara yapıştırmayın veya önce anonimleştirin.
-- Üç dört aracı iyi tanımak, on aracı yarım yamalak denemekten iyidir.
+- Tek tek markaları değil araç setlerini karşılaştırın: tek asistan, asistan artı not defteri ya da ikisi artı otomasyon.
+- Haftalık işinize uyan seti seçin; yeni aracı yalnızca kopyala-yapıştır veya tekrar darboğaz olunca ekleyin.
+- Ücretsiz limitler değişir: her sağlayıcının fiyat sayfasına bakın ve yedek araç tutun.
+- İstemlerinizi ve araç kartlarını bir not dosyasında saklayın; geçiş dakikalara insin.
+- İncelemediğiniz bir araca gizli veri yapıştırmayın.
 
 ## Sık sorulan sorular
 
-### Ücretsiz yapay zeka araçları gerçekten iş için yeterli mi?
+### Yeni başlayanlar için en iyi ücretsiz yapay zeka araçları hangileri?
 
-Birçok küçük iş için evet: taslak, özet, fikir üretme ve basit düzenleme ücretsiz planlarla yapılabilir. Yoğun kullanımda limitlere takılabilirsiniz. O zaman işi parçalara bölmek ya da bir yedek araç kullanmak çoğu zaman çözüm olur.
+Bir genel sohbet asistanıyla başlayın; yapıştırmak yavaşlayınca kendi dosyalarınızdan yanıt veren bir araç ekleyin. "En iyi" marka zamanla değişir; kendi gerçek işinizle iki üç aracı deneyin ve güncel limitler için fiyat sayfalarına bakın.
 
-### Ücretsiz planlarda hangi sınırlar var?
+### Ücretsiz yapay zeka araçları iş için güvenli mi?
 
-Genellikle mesaj sayısı, dosya yükleme, görsel üretme ve gelişmiş özelliklere erişimde sınırlar bulunur. Bu sınırlar sağlayıcıdan sağlayıcıya ve zamana göre değişir. Güncel bilgi için aracın fiyatlandırma sayfasına bakın.
+Ne yapıştırdığınıza dikkat ederseniz olabilir. Aracın veri politikasını ve işvereninizin kurallarını kontrol etmeden gizli müşteri verisi, parola ve kişisel bilgi girmeyin.
 
-### Ücretsiz yapay zeka araçları güvenli mi?
+### Yalnızca ücretsiz planlarla iş yürütebilir miyim?
 
-Güvenlik, araçtan çok ne paylaştığınıza bağlıdır. Hassas veriyi yapıştırmayın ve sağlayıcının veri ve eğitim ayarlarını kontrol edin. Birçok serviste konuşmaların modelleri geliştirmek için kullanılıp kullanılmayacağını siz belirleyebilirsiniz.
+Hafif kullanımda evet; birçok serbest çalışan yapıyor. Mesaj, yükleme ve gelişmiş özelliklerde sınır beklemeli ve bunların değişeceğini hesaba katmalısınız. Araçlar arasında taşınabilir rutinler kurun; ücretli plana yalnızca bir limit size gerçek zamana mal olunca geçin.
 
-### Tek bir aracı mı kullanmalıyım, birkaçını mı?
+### Ücretsiz yapay zeka araçlarının neden kullanım limiti var?
 
-Başlangıçta bir sohbet asistanı ve bir belge tabanlı araştırma aracı çoğu insana yeter. İhtiyaç doğdukça görsel veya toplantı aracı eklersiniz. Her yeni araç, öğrenme ve takip maliyeti getirir.
+Büyük modelleri çalıştırmak maliyetlidir, bu yüzden sağlayıcılar ücretsiz kullanımı sınırlar. Limit çoğunlukla modele, sohbet uzunluğuna ve dosya boyutuna bağlıdır; güncel sınırları sağlayıcının fiyat sayfası gösterir.
 
-### Ücretsiz araçlarla ürettiğim içeriği ticari olarak kullanabilir miyim?
+### Kendi sunucuda çalışan otomasyon gerçekten ücretsiz mi?
 
-Bu, aracın kullanım koşullarına bağlıdır. Özellikle görsel ve ses üreten araçlarda ticari kullanım şartlarını mutlaka okuyun. Emin değilseniz sağlayıcının resmî belgelerine bakın veya kullanım hakkı net olan bir alternatif seçin.
+Yazılım belirli lisanslar altında ücretsiz çalıştırılabilir ama sunucu ya da kendi emeğiniz için ödeme yapabilirsiniz. n8n topluluk lisansının ticari kullanıma dair kuralları var; bir müşteri ürününde kullanmadan önce lisans SSS'sini okuyun.

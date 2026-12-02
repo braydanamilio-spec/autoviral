@@ -159,7 +159,7 @@ jobs:
         with: { name: site-public, path: site/public }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - name: Lighthouse CI (home, article, tools, ar, ja, 404; perf>=95 a11y>=95)
+      - name: Lighthouse CI (home, article, apps hub, ar, ja, 404; perf>=95 a11y>=95)
         run: npx --yes @lhci/cli@0.14.0 autorun --config=tests/lighthouserc.json
       - uses: actions/upload-artifact@v4
         if: always()

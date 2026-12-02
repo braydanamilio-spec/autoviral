@@ -16,154 +16,143 @@ related: context, hallucination, prompts, rag
 level: Iniciante
 value: A map-reduce summarization prompt pair plus a tested shell loop that checks every number in an AI summary against the PDF text, and a rule for when not to summarize at all.
 verified: 2026-12-02
+format: experiment
+opening: definition-contrast
 ---
 
-A Patrícia tinha uma reunião às nove da manhã e um relatório anual de muitas páginas sem ter lido. Na noite anterior, ela enviou o PDF a um assistente e pediu "um resumo". Saiu um texto bonito, mas genérico: dizia que a empresa "teve um bom ano" e que havia "desafios pela frente". Ela refez o pedido, desta vez dizendo para quem era o resumo, o que importava e como queria o formato, e conseguiu algo bem diferente: uma página com decisões, números-chave e dúvidas para levar à reunião.
+**Resumo fluente não é resumo correto.** Um modelo de linguagem lê o seu texto e gera outro, mais curto, com cara de bom resumo. Ele não conhece o documento como alguém que leu com atenção. Fluência é o que ele foi feito para produzir; exatidão é algo que você precisa checar.
 
-É isso que muda quando você aprende a **resumir PDF com IA** do jeito certo. Neste guia, você vai ver como preparar o arquivo, escolher o método (inteiro ou por partes), montar um bom pedido, conferir o resultado e entregar um resumo em que você realmente possa confiar.
+Por isso, em vez de afirmar que um método funciona, esta página entrega um experimento para você rodar no seu próprio PDF. Nós não o executamos por você e não divulgamos resultados aqui. Você recebe hipótese, preparação, passos, um jeito de ler o desfecho e uma tabela em branco. Os defeitos típicos ao **resumir PDF com IA** são: distorção (um número ou uma direção muda), omissão (a ressalva some), invenção (um detalhe plausível que não está na fonte, tema do nosso guia sobre [alucinação](@guide:hallucination)), meio do texto ignorado em arquivos longos e leitura ruim de escaneamentos, tabelas e gráficos. Sobre o efeito do meio, veja o estudo [Lost in the Middle](https://arxiv.org/abs/2307.03172).
 
-## Por que resumos de IA decepcionam
+## A hipótese
 
-Os resumos ruins quase sempre têm a mesma origem: pedidos vagos. "Resuma este documento" não diz quem vai ler, o que é importante nem quanto detalhe é necessário. A IA preenche essas lacunas sozinha e produz um texto médio.
+Pedir número de página e citação literal, e depois conferir essas citações, pega mais erros do que ler um resumo comum e julgá-lo por impressão.
 
-Os outros problemas vêm da natureza dos modelos:
+Você compara duas condições sobre o mesmo PDF: o pedido simples "resuma este documento" contra um pedido estruturado com citação e página. O que se mede é quantos erros você encontra e quanto tempo leva para encontrá-los.
 
-- **Omissão.** Em textos longos, partes do meio podem receber menos atenção e ficar de fora, efeito descrito no estudo [Lost in the Middle](https://arxiv.org/abs/2307.03172).
-- **Distorção.** O resumo simplifica e, ao simplificar, pode perder ressalvas, condições e exceções.
-- **Número trocado.** Valores, datas e percentuais podem ser copiados errado, principalmente de tabelas.
-- **Invenção.** Quando falta informação, o modelo pode "completar" com algo plausível, o que chamamos de [alucinação](@guide:hallucination).
+## Preparação
 
-A boa notícia é que um processo simples reduz todos esses riscos.
+1. **Escolha um PDF que você conheça bem**, de 10 a 40 páginas, com números. Conhecer o conteúdo é o que permite enxergar o erro. Um relatório anual, um edital ou um estudo do seu setor servem.
+2. **Prefira arquivo com texto.** Se você consegue selecionar e copiar palavras, o texto é legível. Escaneamento obriga a ferramenta a ler imagem, o que é menos confiável. A [documentação do Claude sobre PDFs](https://platform.claude.com/docs/en/build-with-claude/pdf-support) explica como o arquivo é processado, e esses detalhes mudam.
+3. **Confira os limites de tamanho** da sua ferramenta. O Google documenta os do Gemini na [página de ajuda sobre limites de arquivos](https://support.google.com/gemini/answer/14903178) (até 10 arquivos por pedido e 100 MB por arquivo que não seja vídeo, na consulta de 2026-12-02); no Claude, veja a [ajuda sobre envio de arquivos](https://support.claude.com/en/articles/8241126). Limites mudam: leia a página atual do serviço que você usa.
+4. **Retire o que não deve sair do seu computador:** dados pessoais, senhas, seções confidenciais, a menos que você tenha lido os termos de privacidade (veja [uso seguro de IA](@guide:safety)). Respeite também licenças e acordos de confidencialidade.
+5. **Abra uma conversa nova para cada condição**, para que uma não contamine a outra.
 
-## Passo 1: prepare o arquivo
+## Passos
 
-Antes de enviar, olhe o PDF por um minuto.
+**Rodada A (controle).** Envie o PDF e escreva: "Resuma este documento."
 
-- **O texto é selecionável?** Se você consegue marcar palavras com o mouse, ótimo. Se for um escaneamento (uma imagem de páginas), o resultado pode piorar, a menos que o serviço leia imagens. Verifique na ajuda do serviço: a [documentação do Claude sobre PDFs](https://platform.claude.com/docs/en/build-with-claude/pdf-support), por exemplo, trata de como o arquivo é processado, e esses detalhes mudam.
-- **Há partes dispensáveis?** Capas, índices, anexos e avisos legais repetidos gastam espaço. Se possível, envie só o trecho que importa.
-- **Há dados sensíveis?** Nomes, documentos pessoais, informações de clientes e dados confidenciais não devem ir a serviços que você não avaliou. Leia nosso guia de [uso seguro de IA](@guide:safety).
-- **Você tem o direito de usar o material?** Respeite licenças e acordos de confidencialidade.
+**Rodada B (tratamento).** Em outra conversa, envie:
 
-## Passo 2: escolha o método
+> Resuma o relatório anexo para um gestor sem tempo. Entregue: (1) a conclusão principal em duas frases, (2) cinco achados-chave, cada um com número da página e uma citação literal de menos de 15 palavras, (3) as limitações e ressalvas que os autores mencionam, (4) decisões ou ações que o relatório recomenda. Se algo não estiver no documento, escreva "não informado". Não acrescente informação externa.
 
-Documentos pequenos podem ser enviados inteiros. Documentos grandes pedem outra estratégia, porque todo assistente tem um limite do que cabe de uma vez, a chamada [janela de contexto](@guide:context). Mesmo quando o arquivo cabe, respostas sobre textos muito longos podem perder detalhes.
+Por que cada parte existe: público e tamanho mantêm o foco; página e citação tornam cada afirmação pesquisável; a linha das ressalvas combate o hábito de cortar o que incomoda; e "não informado" dá ao modelo uma saída segura em vez de inventar. Para montar pedidos assim, veja [como escrever melhores prompts](@guide:prompts).
 
-| Situação | Método recomendado |
+**Audite as duas respostas.** Copie as citações da Rodada B para um arquivo de texto, uma por linha, e confira com o script abaixo. Depois faça a auditoria de dez minutos nas duas rodadas:
+
+| Verificação | Como fazer |
 | --- | --- |
-| Documento curto (algumas páginas) | Enviar inteiro e pedir o resumo |
-| Documento médio | Enviar inteiro, mas pedir um roteiro por seções |
-| Documento longo | Resumir capítulo a capítulo e depois resumir os resumos |
-| Vários documentos | Resumir cada um com o mesmo modelo de pedido e comparar |
+| Números | Confira cada valor, percentual e data no original |
+| Direção | Confirme palavras como aumento, queda, mais, menos |
+| Nomes e termos | Veja se pessoas, lugares e termos técnicos estão corretos |
+| O que faltou | Passe os olhos no sumário e pergunte "o que não está no resumo?" |
+| Conclusão | Leia a conclusão dos próprios autores e compare |
 
-O método "por partes" tem duas etapas: primeiro você resume cada seção com o mesmo formato; depois, junta os resumos parciais e pede uma síntese. Isso dá mais controle e facilita a conferência, porque cada resumo parcial corresponde a um trecho que você sabe onde encontrar.
+Por fim, em cada conversa pergunte: "Liste tudo no documento que contradiz ou limita as conclusões do seu resumo." Isso costuma trazer à tona ressalvas que foram cortadas.
 
-## Passo 3: monte um bom pedido
+## O script de conferência de citações
 
-Um pedido eficiente tem cinco elementos: **público, objetivo, formato, limites e regra de honestidade**. Veja um modelo para adaptar. Para mais técnicas, consulte nosso guia de [prompts](@guide:prompts).
+É um esboço: teste primeiro com um PDF e uma citação que você sabe estar certa. Precisa de PDF com texto e do pacote `pypdf` (`pip install pypdf`). Ele só prova que a citação existe no arquivo, não que ela sustenta a afirmação.
 
-> Você vai ler um relatório e preparar um resumo para um diretor que tem cinco minutos. Com base apenas no texto enviado, entregue: (1) resumo em até cinco linhas; (2) os cinco pontos mais importantes, cada um com a página ou a seção de onde saiu; (3) decisões que o documento pede; (4) riscos e ressalvas mencionados; (5) o que o documento não esclarece. Se uma informação não estiver no texto, escreva "não informado". Não use conhecimento externo.
+```python
+# conferir_citacoes.py  -  uso: python conferir_citacoes.py relatorio.pdf citacoes.txt
+# citacoes.txt: uma citação por linha, copiada da resposta da IA
+import re, sys
+from pypdf import PdfReader
 
-Repare nos detalhes: pedir a página ou a seção torna a conferência rápida; o item "o que o documento não esclarece" expõe lacunas; e a instrução "não informado" reduz invenções.
+def norm(t):  # ignora maiúsculas, hifenização e espaços
+    return re.sub(r"\s+", " ", t.replace("-\n", "")).lower().strip()
 
-### Variações úteis
-
-- **Para estudo:** "Crie um resumo em tópicos e cinco perguntas de revisão com gabarito."
-- **Para decisão:** "Liste prós, contras e perguntas que eu deveria fazer antes de aprovar."
-- **Para contratos:** "Liste prazos, valores, obrigações e condições de rescisão, citando a cláusula." Para contratos, o resumo serve apenas de apoio: a decisão exige leitura e, quando for o caso, orientação profissional.
-
-## Passo 4: confira antes de confiar
-
-Esta é a etapa que separa um resumo "bonito" de um resumo confiável. Use a lista abaixo:
-
-1. **Números.** Confira cada valor, data e percentual citados contra o original.
-2. **Afirmações centrais.** Para os três pontos mais importantes, abra a página indicada e leia o trecho.
-3. **Ressalvas.** Procure palavras como "exceto", "desde que", "estimativa" e "sujeito a" no original e veja se o resumo manteve essas condições.
-4. **Ausências.** Percorra o sumário e verifique se alguma seção relevante ficou de fora.
-5. **Coerência.** Se algo parecer bom demais ou vago demais, pergunte "em que trecho está isso?"
-
-Quando o assistente indicar uma página que não corresponde ao conteúdo, trate o resumo inteiro com mais desconfiança e refaça por partes.
-
-## Passo 5: transforme em um brief de uma página
-
-Com o conteúdo conferido, peça um formato final. Uma estrutura que funciona bem:
-
-- **Contexto** (duas linhas).
-- **Conclusões principais** (até cinco tópicos).
-- **Números-chave** (com a fonte e a página).
-- **Riscos e pontos de atenção.**
-- **Próximos passos ou perguntas.**
-
-Revise o texto com a sua voz. O resumo final é seu: se alguém perguntar de onde veio um dado, você precisa saber responder.
-
-## Ferramentas: o que procurar
-
-Vários assistentes aceitam envio de PDF, e algumas ferramentas, como o [NotebookLM](https://notebooklm.google/), trabalham a partir de fontes que você adiciona. Os formatos aceitos, o tamanho máximo e os recursos dependem do serviço e do plano e mudam com frequência; confira a ajuda oficial, como a [página do Claude sobre envio de arquivos](https://support.claude.com/en/articles/8241126). Para entender por que responder a partir dos seus documentos ajuda, leia sobre [RAG](@guide:rag). Outras opções sem custo estão em nosso guia de [ferramentas de IA grátis](@guide:free-workflow).
-
-## Erros comuns
-
-- Pedir "resuma" sem dizer para quem e para quê.
-- Enviar o documento inteiro quando só um capítulo importava.
-- Não pedir a localização das informações.
-- Aceitar números sem conferir.
-- Usar o resumo como base para decisões jurídicas, financeiras ou de saúde sem revisão humana.
-
-## Para ir mais fundo: resumo em duas etapas e conferência automática de números
-
-**Etapa 1, resumir cada parte (repita por capítulo, sempre com o mesmo molde):**
-
-```
-Texto da seção [NOME DA SEÇÃO, páginas X a Y] abaixo.
-Com base apenas nele, devolva em tópicos: (a) afirmações centrais,
-(b) todos os números com unidade e período, (c) ressalvas e condições
-("exceto", "desde que", "estimativa"), (d) o que a seção deixa em aberto.
-Cada tópico termina com [página]. Se não estiver no texto: "não informado".
+paginas = [norm(p.extract_text() or "") for p in PdfReader(sys.argv[1]).pages]
+for q in open(sys.argv[2], encoding="utf-8"):
+    q = norm(q)
+    if not q:
+        continue
+    achou = [i + 1 for i, p in enumerate(paginas) if q in p]
+    print(("ACHOU p." + ",".join(map(str, achou))) if achou else "NAO ACHOU", "|", q[:60])
 ```
 
-**Etapa 2, juntar:** cole só os resumos parciais e peça: "Una em um brief de uma página para [PÚBLICO]. Preserve os números e as ressalvas exatamente como estão. Aponte contradições entre as seções." Manter as ressalvas dos parciais evita que a síntese as apague.
+## Como ler o resultado
 
-**Conferência dos números por script.** Extraia o texto do PDF (com `pdftotext -layout relatorio.pdf relatorio.txt`, do pacote Poppler), escreva em `numeros.txt` um número do resumo por linha, exatamente como aparece no relatório, e rode:
+- **ACHOU na página citada e a citação sustenta a afirmação:** bom, mantenha.
+- **ACHOU, mas a citação não sustenta a afirmação:** o resumo distorceu. Conte como erro.
+- **ACHOU em página diferente da citada:** citação descuidada. Corrija o número.
+- **NAO ACHOU:** paráfrase ou invenção. Confira à mão e retire a afirmação até confirmar.
+- **Tudo NAO ACHOU num arquivo escaneado:** o PDF não tem camada de texto e o script não ajuda; é preciso OCR ou um serviço que leia imagens.
 
-```bash
-# conta quantas vezes cada número do resumo aparece no texto do PDF
-while read -r n; do printf '%s -> ' "$n"; grep -c -F -- "$n" relatorio.txt; done < numeros.txt
-```
+Uma ferramenta ancorada nas suas fontes facilita o rastreio. O [NotebookLM](https://notebooklm.google/) deixa você enviar PDFs e conversar com eles com citações no próprio texto. Mesmo assim, abra o trecho citado: citação é um ponteiro, não uma garantia. Para entender por que respostas baseadas nos seus documentos ajudam, leia sobre [RAG](@guide:rag).
 
-Testamos esse laço com um arquivo de exemplo: número presente devolve 1 ou mais, número ausente devolve 0. Um 0 não prova erro (o formato pode diferir, como "12,5 %"), mas manda você ao trecho certo. Se `relatorio.txt` sair vazio, o PDF é imagem: o texto precisa de OCR ou de um serviço que leia imagens, e o resumo só vale depois de conferido à vista.
+## Sua tabela de resultados
 
-**Quando não resumir.** Cláusulas contratuais, bulas, laudos, normas e qualquer texto em que uma exceção muda o sentido: leia o original e use a IA só para explicar trechos específicos. Documentos de duas ou três páginas costumam ser mais rápidos de ler do que de conferir.
+Preencha você mesmo. Deixamos em branco de propósito: os números precisam vir do seu documento e da sua ferramenta.
 
-**Armadilhas frequentes:** tabelas extraídas em ordem errada (números trocados de coluna); notas de rodapé que contêm a condição mais importante; relatórios em que o resumo executivo diz uma coisa e o anexo outra (peça para apontar contradições); limites de arquivo e de páginas que variam por serviço e plano (veja a [ajuda do Claude sobre arquivos](https://support.claude.com/en/articles/8241126), verificada em 2026-12-02, que informa limites de tamanho e de páginas por tipo de uso).
+| Medida | Rodada A (simples) | Rodada B (citação + página) |
+| --- | --- | --- |
+| Afirmações centrais conferidas | | |
+| Números ou direções errados | | |
+| Ressalvas perdidas encontradas | | |
+| Citações NAO ACHOU | n/a | |
+| Minutos gastos na auditoria | | |
+| Eu enviaria este resumo? (sim/não) | | |
 
-**Quando este conselho NÃO se aplica.** Se o documento é confidencial e o serviço não está aprovado pela sua organização, nenhum método de resumo compensa o risco de enviá-lo. E se a decisão depende de um único número ou de uma única cláusula, vá direto ao trecho.
+Se a Rodada B mostrar menos afirmações erradas ou permitir achá-las mais rápido, a hipótese se sustenta para aquele documento. Um PDF é um único ponto: repita com um segundo documento de outro tipo antes de generalizar.
 
-Quando a confiança no resumo importa, passe o resultado pelo [checklist de checagem de fatos em IA](@res:hallucination) antes de compartilhar com outras pessoas.
+## Para ir mais fundo: documentos longos e armadilhas
+
+Em arquivos longos, divida em seções, resuma cada uma e depois resuma os resumos. Há menos meios ignorados, mas os erros se acumulam e as ressalvas somem em silêncio, então mantenha as citações em cada etapa. Entradas muito grandes pressionam a memória de trabalho do modelo, assunto da explicação sobre [janela de contexto](@guide:context).
+
+| Situação | Abordagem | Custo |
+| --- | --- | --- |
+| Até cerca de 30 páginas, PDF com texto | Uma passada com citações e páginas | Rápido, mas ainda exige amostragem |
+| Relatório longo | Seção a seção, depois juntar | Mais etapas; guarde as citações de cada uma |
+| Várias fontes, com citações | Ferramenta ancorada nas fontes | Rastreio mais fácil; você ainda abre o trecho |
+| Contrato, bula ou texto regulado | Resumo só para preparar perguntas | Quem decide é um humano qualificado |
+
+Uma estimativa de tempo, com nossas próprias suposições e não medições: se o resumo tem 8 afirmações centrais e cada conferência leva cerca de 1 minuto, a verificação custa uns 8 minutos. Se isso for mais do que ler a seção relevante, pule o resumo daquele trecho.
+
+Armadilhas da prática: números em tabelas e gráficos são os que mais erram; percentuais sem a base se confundem; e o texto enviado pode conter instruções dirigidas ao modelo, então não dê a uma ferramenta de resumo o poder de enviar ou apagar coisas. Ajuste o pedido ao documento: para artigos científicos, peça pergunta, método, amostra, achados e limitações; para relatórios financeiros, números exatamente como escritos, com unidade e período; para transcrições, decisões, tarefas e pendências. Opções sem custo estão no guia de [ferramentas de IA grátis](@guide:free-workflow).
+
+**Quando este conselho NÃO se aplica.** Se o documento é curto, leia. Se um resumo errado pode causar dano, como em texto médico ou jurídico, use a IA só para localizar trechos que você mesmo vai ler. Se o documento é confidencial e o serviço não está aprovado pela sua organização, nenhum método compensa o risco de enviá-lo. A recomendação final do seu resumo escreva você: decidir é tarefa humana.
+
+Antes de compartilhar qualquer resumo feito com IA, passe-o pelo [checklist de checagem de fatos em IA](@res:hallucination) para verificar cada número e afirmação.
 
 ## Principais pontos
 
-- Um bom resumo começa por um bom pedido: público, objetivo, formato, limites e regra de honestidade.
-- Em documentos longos, resuma por partes e depois junte os resumos.
-- Peça sempre a página ou a seção de cada ponto importante.
-- Confira números, ressalvas e ausências no original.
-- Não envie dados sensíveis e não use o resumo como substituto da leitura em decisões de risco.
+- Resumo rápido não é resumo confiável; a verificação é o trabalho de verdade.
+- Prepare o arquivo: texto legível, limites respeitados, dados sensíveis removidos.
+- Peça público, estrutura, número de página e "não informado" para o que faltar.
+- Exija uma citação curta para cada afirmação central e procure-a no PDF.
+- Confira números, palavras de direção, nomes e o que ficou de fora.
+- Rode o experimento no seu documento e anote os seus resultados.
 
 ## FAQ
 
-### Como resumir um PDF com IA de graça?
+### A IA resume PDF com precisão?
 
-Vários assistentes têm plano gratuito e aceitam o envio de arquivos, com limites próprios de tamanho e de uso. Confira na ajuda de cada serviço o que o plano grátis inclui, porque as regras mudam.
+Ela produz um bom rascunho, mas a precisão varia com a ferramenta, o documento e o pedido. Números, ressalvas e tabelas são os pontos fracos. Peça páginas e citações e confira as afirmações centrais no original.
 
-### A IA consegue resumir um PDF muito grande?
+### Qual é o melhor pedido para resumir um PDF?
 
-Depende do serviço e do tamanho do arquivo. Quando o documento ultrapassa o que cabe de uma vez, o melhor caminho é resumir por capítulos e depois pedir uma síntese dos resumos parciais.
+Um bom pedido diz quem vai ler, qual estrutura você quer, manda escrever "não informado" quando faltar informação e pede número de página. Acrescentar "não use informação externa" reduz invenções. Adapte as seções ao tipo de documento.
 
-### O resumo da IA é confiável?
+### É seguro enviar documentos confidenciais para uma ferramenta de IA?
 
-Ele é um ponto de partida, não uma garantia. Pode omitir ressalvas e trocar números, por isso confira os pontos importantes no original, principalmente em decisões de risco.
+Não automaticamente. Leia os termos de privacidade e tratamento de dados, retire detalhes sensíveis e siga a política da sua organização. Se o documento precisa continuar privado, veja se existe uma ferramenta interna aprovada.
 
-### Posso enviar documentos confidenciais para a IA?
+### Por que a IA deixa partes de fora num PDF longo?
 
-Só se as regras da sua organização e a política de dados do serviço permitirem. Na dúvida, não envie, ou remova nomes e dados sensíveis antes.
+Documentos longos podem exceder ou pressionar a memória de trabalho do modelo, e páginas escaneadas ou tabelas complexas podem ser mal lidas. Dividir o arquivo em seções e resumir cada uma separadamente costuma dar melhor cobertura.
 
-### Qual é o melhor pedido para resumir documentos?
+### Como conferir rápido um resumo feito por IA?
 
-Informe quem vai ler, o objetivo, o formato e o limite de tamanho, e peça a indicação da página de cada ponto. Inclua a regra "se não estiver no texto, escreva não informado" para reduzir invenções.
+Peça uma citação curta para cada ponto, procure essas citações no PDF e verifique todo número e palavra de direção. Depois leia a conclusão dos autores e peça ao assistente que liste o que limita ou contradiz o resumo.

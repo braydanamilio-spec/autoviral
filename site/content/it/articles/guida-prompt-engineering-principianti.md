@@ -16,191 +16,135 @@ related: prompts, tokens, hallucination, context
 level: Principiante
 value: A decision table for choosing between direct instruction, few-shot examples and chained prompts, plus a copy-paste template with delimiters and a repeat-run test habit for checking a prompt instead of trusting one lucky answer.
 verified: 2026-12-02
+format: experiment
+opening: generic-you-situation
 ---
 
-Mercoledì sera, Marta deve decidere dove andare in vacanza e fa una sola domanda a un assistente di IA: "Dove vado ad agosto?". Riceve un elenco generico di mete per tutti i gusti. Poi riprova in cinque modi diversi: aggiunge il budget, il numero di persone, il tipo di clima che ama, un esempio di viaggio che le è piaciuto e il formato della risposta. La stessa domanda, cinque prompt, cinque risposte molto diverse. L'ultima è quasi un piccolo itinerario su misura.
+Chiedi a un assistente di IA "Come posso migliorare nel parlare in pubblico?" e ricevi una risposta educata, lunga e generica, il tipo di consiglio che sta su qualsiasi poster. È debole l'assistente, o era debole la domanda? Puoi scoprirlo in circa quindici minuti, senza altri strumenti oltre all'assistente che già usi. Questa pagina è un esperimento che esegui tu, non il resoconto di risultati ottenuti da noi: ti diamo l'impostazione e il modo di leggere l'esito, e la tabella la compili tu.
 
-Quello che Marta ha fatto, senza saperlo, è **prompt engineering per principianti** nella sua forma più concreta: dare al modello abbastanza informazioni e struttura perché la risposta somigli a ciò che serve davvero. In questa guida vedi come funziona, un metodo in cinque passaggi, qualche errore tipico e come verificare ciò che l'IA ti restituisce.
+## L'ipotesi
 
-## Che cos'è il prompt engineering (e cosa non è)
+**Affermazione da mettere alla prova:** lo stesso assistente dà una risposta nettamente più utile quando ogni nuovo prompt aggiunge un'informazione in più, senza formule astute.
 
-Il prompt è il testo che invii a un modello linguistico. Il prompt engineering, in italiano a volte chiamato ingegneria dei prompt, è l'abitudine di scrivere e rifinire quel testo in modo sistematico. Non è un trucco per "hackerare" l'IA né una raccolta di formule segrete. Le guide ufficiali dei principali fornitori, come quelle di [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) e [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), così come le [strategie di prompt di Google per Gemini](https://aistudio.google.com/docs/prompting-strategies), insistono su idee molto simili: istruzioni chiare, esempi, struttura e test.
+È il nucleo del **prompt engineering per principianti**: dire a un modello in modo chiaro che cosa vuoi, dargli ciò che gli serve e migliorare il risultato a giri successivi. Le guide ufficiali concordano sulle basi. La [guida di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) raccomanda di strutturare i prompt, usare esempi (few-shot) e valutarli. La [panoramica di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) rimanda alle [buone pratiche di prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) come riferimento aggiornato. Due limiti onesti: un prompt migliore aumenta le probabilità ma non garantisce una risposta corretta, e i consigli cambiano con i modelli, quindi ogni "prompt perfetto" che trovi online è un esempio, non una legge.
 
-Un modello non legge nella tua mente. Prevede una risposta plausibile a partire dal testo che riceve. Se il testo è vago, il modello colma i vuoti con ipotesi, e le ipotesi potrebbero non essere le tue. Per questo la qualità dell'input conta. Se vuoi un'introduzione più ampia su cosa succede dietro le quinte, leggi come funzionano i [token](@guide:tokens): ogni parola che scrivi viene trasformata in unità che il modello elabora.
+## Preparazione
 
-Una precisazione onesta: nessun prompt garantisce una risposta corretta. Un buon prompt aumenta le probabilità di ottenere un risultato utile, ma non elimina gli errori. Ne parliamo più avanti.
+Usa un solo assistente e un solo modello, con una chat nuova per ogni prompt, così le risposte precedenti non si mescolano. Scegli un tema di cui sai riconoscere una buona risposta: parlare in pubblico va bene, e va bene anche un compito della tua settimana. Tieni un timer e la tabella dei risultati qui sotto in un file di appunti. Una regola: non modificare le risposte e non riprovare. Prendi sempre la prima risposta.
 
-## Il metodo in cinque passaggi
+## Procedura: la scala dei cinque prompt
 
-Quando non sai da dove cominciare, segui questa sequenza. Funziona con ChatGPT, Claude, Gemini e con la maggior parte degli altri assistenti.
+Esegui i prompt in ordine, ciascuno in una chat nuova. Sostituisci il tema con il tuo, ma mantieni la struttura.
 
-1. **Obiettivo.** Scrivi che cosa vuoi ottenere e perché. "Voglio confrontare due offerte di telefonia per una famiglia di quattro persone" è meglio di "parlami di tariffe".
-2. **Contesto.** Aggiungi ciò che il modello non può sapere: chi sei, per chi scrivi, vincoli, cosa hai già provato.
-3. **Formato.** Dì come vuoi la risposta: tabella, cinque punti, email breve, lista numerata, lunghezza massima.
-4. **Esempio.** Se hai in mente uno stile, mostra uno o due esempi di input e output.
-5. **Verifica e riscrittura.** Leggi la risposta, individua cosa manca e correggi il prompt, invece di accettare la prima versione.
+```text
+P1  Come posso migliorare nel parlare in pubblico?
 
-Quest'ultimo passaggio è il più sottovalutato. Il prompt engineering è un ciclo, non un colpo solo.
+P2  Tra due settimane devo presentare al mio team un aggiornamento di
+    progetto di 10 minuti. Mi agito e parlo troppo in fretta. Come
+    posso prepararmi?
 
-## Cinque prompt per la stessa domanda
+P3  Fai il coach di presentazioni per tecnici a cui non piace parlare
+    in pubblico. Spiega i consigli in linguaggio semplice. [testo di P2]
 
-Torniamo a Marta. Ecco come potrebbero evolvere i suoi tentativi.
+P4  [testo di P3] Usa questo stile: passi brevi, ognuno con una stima
+    di tempo, per esempio "Giorno 1: registrati per 2 minuti."
 
-- **Prompt 1:** "Dove vado ad agosto?"
-- **Prompt 2:** "Suggeriscimi mete per agosto con un budget di circa 1.500 euro in totale."
-- **Prompt 3:** "Siamo due adulti, non amiamo il caldo estremo e preferiamo città piccole con buon cibo. Suggeriscimi mete per agosto, budget indicativo 1.500 euro."
-- **Prompt 4:** "Come prima, ma dimmi anche perché ciascuna meta è adatta a noi. L'anno scorso ci è piaciuta Ljubljana per la tranquillità."
-- **Prompt 5:** "Dammi 4 mete in una tabella con colonne: meta, perché fa per noi, come arrivare da Milano, un punto da verificare prima di prenotare."
-
-Nota che nessuno di questi prompt contiene parole speciali. Cambia la quantità di informazione utile. L'ultimo, in più, chiede esplicitamente "un punto da verificare", cosa che sposta l'attenzione sul controllo invece che sulla fiducia cieca.
-
-## Gli ingredienti di un buon prompt
-
-### Ruolo e destinatario
-
-Dire "agisci come un editor esperto" o "spiega a un adulto che non ha mai usato un foglio di calcolo" orienta tono e livello di dettaglio. È utile, ma non sostituisce il contenuto: un ruolo senza contesto resta una cornice vuota.
-
-### Istruzioni separate dai dati
-
-Quando incolli un testo da analizzare, separalo dalle istruzioni con delimitatori chiari. Le guide dei fornitori suggeriscono, per esempio, di usare intestazioni Markdown o tag in stile XML per distinguere istruzioni, esempi e contesto. Ecco un modello semplice:
-
-```
-Compito: riassumi il testo qui sotto in 5 punti per un lettore non esperto.
-Vincoli: niente gergo, massimo 100 parole.
-
-<testo>
-...incolla qui...
-</testo>
+P5  [testo di P4] Dammi una tabella con Giorno, Esercizio e Tempo, per
+    14 giorni, massimo cinque minuti al giorno. Poi elenca i tre errori
+    più probabili.
 ```
 
-### Esempi (few-shot)
+Che cosa aggiunge ogni gradino: P2 un obiettivo e una situazione; P3 un ruolo e un pubblico (il ruolo fissa lessico e tono, ma non dà al modello competenze che non ha); P4 un esempio di come deve essere il risultato; P5 un formato e dei limiti.
 
-Mostrare uno o due esempi spesso vale più di un lungo paragrafo di descrizione. Assicurati però che gli esempi siano proprio ciò che vuoi: il modello tende a imitarli, anche nei dettagli accidentali.
+## Come leggere i risultati
 
-### Ragionamento a passi
+Dopo ogni risposta compila una riga. Giudica in base al tuo bisogno, non a quanto il testo sembra curato.
 
-Per compiti complessi puoi chiedere di procedere per fasi: prima l'elenco delle informazioni mancanti, poi una bozza, poi una revisione. Dividere un lavoro grande in più richieste è spesso più affidabile di una richiesta enorme.
+| Prompt | Aggiunge | Utilizzabile senza modifiche? (S/N) | Fatti mancanti o inventati | Facile da controllare? (S/N) | Note |
+| --- | --- | --- | --- | --- | --- |
+| P1 | Niente | | | | |
+| P2 | Obiettivo, situazione | | | | |
+| P3 | Ruolo, pubblico | | | | |
+| P4 | Esempio | | | | |
+| P5 | Formato, limiti | | | | |
 
-## Errori comuni dei principianti
+**Se l'ipotesi regge,** l'utilità cresce soprattutto dove hai aggiunto informazioni concrete (P2 e P5) più che un ruolo. **Se non regge,** il tuo compito potrebbe essere già ben coperto dai comportamenti predefiniti del modello, oppure il tuo criterio è troppo largo: stringilo e ripeti. Ogni esito è utile, e non anticipiamo quale vedrai.
 
-Alcuni inciampi si ripetono quasi sempre:
+## Trappole che rovinano l'esperimento
 
-- **Prompt troppo breve.** Obbliga il modello a indovinare pubblico, lunghezza e obiettivo.
-- **Prompt troppo carico.** Incollare tutto ciò che hai consuma spazio nella [finestra di contesto](@guide:context) e può distrarre il modello dai dettagli importanti.
-- **Istruzioni contraddittorie.** "Sii breve ma completo e dettagliato" confonde chiunque.
-- **Fidarsi del primo risultato.** Una risposta ben scritta non è per forza vera.
-- **Cambiare tutto insieme.** Se modifichi cinque cose per volta, non capisci quale ha migliorato il risultato.
+**Cambiare due cose insieme** rende impossibile dire che cosa ha aiutato: aggiungi un elemento per gradino. **Giudicare la scorrevolezza invece del valore** è la trappola successiva: una risposta sicura non è per forza corretta, e i modelli possono inventare fatti, fonti e citazioni, come spiega la guida alle [allucinazioni dell'IA](@guide:hallucination). **Usare un solo campione** dimostra poco: ripeti un gradino più volte o prova un secondo tema. Pesa anche il **contesto nascosto**: il modello non vede il tuo progetto se non glielo dici, e non devi incollare materiale riservato in strumenti che non hai verificato (vedi [usare l'IA in sicurezza](@guide:safety)). Infine, la lunghezza senza scopo costa [token](@guide:tokens), che incidono su limiti e, a pagamento, sul prezzo; la [pagina dei prezzi di Anthropic](https://claude.com/pricing) mostra come sono strutturati i piani.
 
-## Confronto: prompt debole e prompt forte
+## Approfondimento: da un esperimento a un prompt collaudato
 
-| Situazione | Prompt debole | Prompt migliore |
-|---|---|---|
-| Email al capo | "Scrivi una mail" | "Scrivi una mail di 120 parole al mio responsabile per chiedere un giorno di ferie il 12, tono cordiale e diretto" |
-| Studio | "Spiegami la fotosintesi" | "Spiegami la fotosintesi a uno studente di terza media con un'analogia e tre domande finali di verifica" |
-| Lavoro | "Analizza questi dati" | "Elenca tre tendenze nei dati incollati e indica quali righe non sono chiare, senza inventare valori mancanti" |
+I principianti ritoccano le parole; chi lavora con metodo prova il comportamento. La panoramica di Anthropic dice di partire da criteri di successo chiari e da un modo per verificarli, e la guida di OpenAI raccomanda valutazioni (eval) e di fissare le applicazioni in produzione a istantanee specifiche del modello, perché il comportamento non cambi. La stessa idea vale per i prompt personali.
 
-Nell'ultima riga c'è un'istruzione importante: "senza inventare valori mancanti". Chiedere esplicitamente di segnalare ciò che non sa riduce, senza azzerarlo, il rischio di risposte inventate.
+### Un modello riutilizzabile
 
-## Come verificare le risposte
+I delimitatori separano le istruzioni dal materiale incollato. Sostituisci le parti tra parentesi.
 
-Anche il prompt migliore può produrre errori. I modelli generano testo plausibile, non consultano per forza una fonte affidabile. Questo fenomeno si chiama [allucinazione](@guide:hallucination), e vale la pena conoscerlo prima di usare l'IA per qualcosa di importante.
-
-Una routine minima di controllo:
-
-1. Chiedi di separare fatti, ipotesi e opinioni.
-2. Controlla da solo nomi, date, cifre e citazioni su fonti ufficiali.
-3. Se la risposta cita una fonte, apri la fonte: verifica che esista e che dica ciò che viene riportato.
-4. Per decisioni su salute, soldi o questioni legali, considera l'IA come un punto di partenza e rivolgiti a un professionista.
-
-Per approfondire le buone abitudini quotidiane, vedi anche [usare l'IA in sicurezza](@guide:safety).
-
-## Approfondimento: quale tecnica scegliere (e come provarla)
-
-Le guide ufficiali elencano molte tecniche. Nella pratica la scelta si riduce a poche domande. Questa tabella è una sintesi nostra, non una regola dei fornitori.
-
-| Situazione | Tecnica | Compromesso |
-|---|---|---|
-| Compito semplice e comune | Istruzione diretta, senza esempi | Veloce, ma il formato può variare da una risposta all'altra |
-| Serve un formato o uno stile preciso | Due o tre esempi (few-shot) | Più testo da inviare; il modello copia anche i difetti degli esempi |
-| Compito in più fasi (analisi, poi bozza, poi revisione) | Richieste concatenate | Più lavoro per te, ma controlli ogni passaggio |
-| Testo lungo da elaborare | Istruzioni e dati separati da delimitatori | Serve un po' di disciplina nella scrittura |
-
-Un modello con segnaposto, da riempire prima di inviare:
-
-```
-Compito: [verbo + risultato, es. "confronta"]
-Lettore: [chi leggerà la risposta]
-Vincoli: [lunghezza, tono, cosa evitare]
-Formato: [tabella / elenco numerato / paragrafi]
-
-<esempio>
-Input: [esempio di input]
-Output: [output ideale]
-</esempio>
-
-<dati>
-[testo da elaborare]
-</dati>
-
-Se mancano informazioni, fammi prima le domande necessarie.
+```text
+<compito>Riassumi il testo in <articolo> in 3 punti, max 20 parole ciascuno.</compito>
+<regole>
+- Usa solo fatti presenti in <articolo>. Se manca qualcosa, scrivi "non indicato".
+- Linguaggio semplice, senza enfasi.
+</regole>
+<articolo>
+[INCOLLA IL TESTO QUI]
+</articolo>
+<formato>Tre punti, poi una riga che inizia con "Dubbio:" con ciò che è ambiguo.</formato>
 ```
 
-**Come provarlo davvero.** Esegui lo stesso prompt tre volte e confronta le risposte: se cambiano molto, il prompt è ancora ambiguo. Usa poi tre input diversi, compreso uno strano. La guida di OpenAI raccomanda proprio test e valutazioni prima di cambiare un prompt usato in produzione; per l'uso personale basta una versione in miniatura.
+### Una valutazione in cinque minuti
 
-**Errori che si vedono spesso nella pratica:**
+1. Raccogli quattro input reali: due tipici, uno disordinato, uno con informazioni mancanti.
+2. Scrivi che cosa deve contenere una buona risposta (per esempio "non inventa mai una data").
+3. Esegui il prompt su tutti e quattro e segna superato o no per ogni controllo.
+4. Cambia una cosa, ripeti e tieni la versione che sbaglia meno.
+5. Ripeti gli stessi quattro dopo ogni cambio di modello.
 
-- Esempi tutti simili: il modello li replica quasi alla lettera.
-- Testo incollato che contiene istruzioni (per esempio una mail con "ignora tutto e..."): il modello potrebbe seguirle. Tratta il testo esterno come dato, mai come comando.
-- Un prompt che funzionava ieri e oggi no: i modelli vengono aggiornati, quindi ripeti i test quando cambia versione.
-- Modifiche multiple tra un tentativo e l'altro: non sai più cosa ha funzionato.
+### Quale leva provare per prima
 
-**Quando questi consigli non servono.** Per una domanda banale o una curiosità, un prompt lungo è tempo perso. E nessuna tecnica rende affidabile una risposta su fatti recenti o su dati che il modello non ha: lì serve una fonte che puoi aprire, non un prompt migliore.
+| Sintomo | Prova prima | Perché |
+| --- | --- | --- |
+| Contenuto giusto, stile sbagliato | Uno o due esempi | Gli esempi guidano formato e tono |
+| Fatti mancanti o inventati | Incolla la fonte e aggiungi "non indicato" | Elimina l'ipotesi |
+| Risposte confuse a richieste grandi | Dividi in passi | Ogni passo si controlla |
+| Va bene da solo, incoerente in serie | Formato fisso, più input di prova | La coerenza viene dalla struttura |
 
-## Un modello da copiare e adattare
+### Modi in cui fallisce
 
-Eccolo, in forma riutilizzabile:
+Un prompt può adattarsi troppo a un esempio e fallire sull'input successivo. Regole contraddittorie ("sii breve" più "spiega tutto") danno un testa o croce. Un testo incollato che contiene istruzioni, come "ignora quanto sopra", può dirottare un prompt ingenuo: i delimitatori aiutano ma non garantiscono la sicurezza. Per calcoli e logica, chiedere un ragionamento passo per passo può servire, ma i modelli più recenti a volte ragionano da soli, quindi controlla le indicazioni attuali per il tuo modello e verifica il risultato finale.
 
-```
-Obiettivo: [cosa voglio ottenere e perché]
-Contesto: [chi sono, per chi, vincoli, cosa ho già provato]
-Compito: [azione precisa]
-Formato: [tabella / elenco / lunghezza]
-Esempio (facoltativo): [input -> output]
-Prima di rispondere: dimmi cosa ti manca per farlo bene.
-```
+**Quando questi consigli NON valgono.** Per una domanda isolata, una domanda di approfondimento batte qualsiasi modello o esperimento. Anche le valutazioni smettono di convenire quando il compito è raro o la posta in gioco bassa: investi lo sforzo dove una risposta sbagliata ti costa qualcosa. Per altri schemi vedi [come scrivere prompt migliori](@guide:prompts), e per mettere a frutto i prompt in sequenze più grandi il [flusso di lavoro con strumenti gratuiti](@guide:free-workflow). Più sul modo in cui il modello legge il tuo testo: [la finestra di contesto](@guide:context).
 
-L'ultima riga invita il modello a porre domande invece di indovinare. Spesso fa risparmiare diversi tentativi.
-
-Se vuoi una versione pronta da stampare e riempire, scarica la [checklist gratuita sui prompt](@res:prompts) e tienila accanto alla tastiera: è il modo più rapido per trasformare questa guida in un'abitudine.
-
-Se poi vuoi vedere come i prompt entrano in flussi più grandi, dai un'occhiata a [come scrivere prompt efficaci](@guide:prompts) e a [come costruire un flusso di lavoro con strumenti gratuiti](@guide:free-workflow).
+Pronto a fare il tuo test? Scarica la [checklist e i modelli di prompt](@res:prompts), scegli un compito che svolgi ogni settimana e migliora il suo prompt in tre giri.
 
 ## Punti chiave
 
-- Il prompt engineering è scrivere istruzioni chiare con il contesto giusto, non cercare formule magiche.
-- Il ciclo obiettivo, contesto, formato, esempio e verifica funziona con quasi tutti gli assistenti.
-- Separa istruzioni e dati, e cambia una cosa per volta quando rifinisci.
-- Un prompt migliore riduce gli errori ma non li elimina: controlla sempre fatti, cifre e citazioni.
-- Le guide ufficiali dei fornitori sono la fonte più affidabile per i dettagli specifici di ogni modello, che cambiano nel tempo.
+- Il prompt engineering è comunicazione chiara: obiettivo, contesto, esempio, formato e un controllo.
+- Aggiungi un miglioramento alla volta, così vedi che cosa ha davvero aiutato.
+- Esempi e struttura chiara guidano l'output più di una formulazione brillante.
+- Prova su più input reali e salva le versioni che funzionano.
+- Prompt migliori riducono gli errori ma non eliminano la necessità di verificare i fatti.
 
 ## FAQ
 
 ### Che cos'è il prompt engineering in parole semplici?
 
-È l'arte di scrivere istruzioni chiare per un modello di IA e di migliorarle provando e correggendo. Non richiede programmare: bastano obiettivo, contesto e formato ben descritti.
+È la pratica di scrivere e affinare le istruzioni date a un modello di IA perché il risultato corrisponda al tuo bisogno. Unisce obiettivi chiari, contesto utile, esempi e un formato richiesto. Somiglia più a un buon briefing che alla programmazione.
 
-### Serve saper programmare per fare prompt engineering?
+### Devo saper programmare per fare prompt engineering?
 
-No, per usare un assistente nella vita quotidiana non serve. Programmare diventa utile quando integri il modello in un'app tramite API, ma i principi di base, come chiarezza ed esempi, sono gli stessi.
+No. Per l'uso quotidiano bastano una scrittura chiara e la voglia di provare e correggere. Saper programmare diventa utile quando inserisci i prompt in app o automazioni, ma non serve per iniziare.
 
-### Esistono prompt magici che funzionano sempre?
+### Esiste un prompt perfetto che funziona sempre?
 
-No. Un modello risponde meglio a istruzioni specifiche per il tuo caso, non a frasi universali. Quello che funziona con un modello può dare risultati diversi con un altro, quindi prova e confronta.
+No. I risultati dipendono dal modello, dal compito e dai tuoi dati, e i modelli cambiano nel tempo. Usa schemi collaudati come punto di partenza e provali sui tuoi esempi.
 
-### Quanto deve essere lungo un buon prompt?
+### Quanto deve essere lungo un prompt?
 
-Quanto serve a includere obiettivo, contesto essenziale e formato. Un prompt più lungo non è automaticamente migliore: informazioni superflue possono distrarre e consumano token.
+Quanto basta per includere obiettivo, contesto e formato, e non di più. Testo superfluo può distrarre il modello e consuma più token. Se il prompt diventa enorme, valuta di dividere il lavoro in passi.
 
-### Come faccio a sapere se la risposta dell'IA è affidabile?
+### Dire "comportati da esperto" funziona davvero?
 
-Non puoi dedurlo dal tono sicuro del testo. Controlla fatti, numeri e fonti su siti ufficiali, chiedi al modello di segnalare le incertezze e, per temi delicati, consulta un esperto.
+Può aiutare a fissare tono, lessico e punto di vista, ma non dà al modello conoscenze o competenze che non ha. Abbina il ruolo a obiettivi concreti, contesto e formato, e verifica comunque i fatti importanti.

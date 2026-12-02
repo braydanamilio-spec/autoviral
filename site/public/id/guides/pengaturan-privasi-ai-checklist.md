@@ -2,153 +2,134 @@
 
 > Checklist pengaturan privasi AI untuk ChatGPT, Claude, dan Gemini: kontrol data, riwayat, chat sementara, dan kebiasaan aman yang bisa kamu atur sekarang.
 
-Sabtu pagi, Dimas membuka akun ChatGPT-nya untuk mencari ide menu sarapan. Di sidebar ia melihat daftar panjang percakapan lama: draf surat lamaran, rangkuman kontrak sewa, bahkan satu obrolan tentang cicilan. Ia sadar tidak pernah sekali pun membuka halaman pengaturan akunnya. Sepuluh menit kemudian ia sudah mematikan beberapa opsi, menghapus obrolan yang tidak perlu, dan merasa jauh lebih tenang.
+Mitosnya begini: "Saya sudah mematikan pelatihan model, jadi chat saya privat." Faktanya, mematikan opsi peningkatan model hanya mengubah cara percakapan *berikutnya* boleh dipakai. Ia tidak menghapus chat yang sudah tersimpan, tidak menyembunyikannya dari semua sistem, dan tidak melindungi akun yang bisa dimasuki orang lain. **Checklist pengaturan privasi AI** ini adalah penyetelan sepuluh menit untuk akun yang sudah kamu punya, dikelompokkan supaya bisa dicentang satu per satu. Nama menu dan pengaturan bawaan sering berubah, jadi anggap langkah-langkahnya sebagai kata kunci pencarian dan konfirmasi di halaman bantuan resmi yang terbaru.
 
-Panduan ini adalah **checklist pengaturan privasi AI** yang bisa kamu kerjakan dengan cara yang sama. Kita akan melewati hal yang hampir selalu ada di asisten AI populer: kontrol data untuk pelatihan model, riwayat percakapan, obrolan sementara, memori, dan koneksi ke aplikasi lain. Nama menu bisa berubah dan berbeda antara akun pribadi dan akun kantor, jadi anggap ini peta umum, lalu cek halaman bantuan resmi untuk detail terbarunya.
+Tidak ada pengaturan yang membuat berbagi data sensitif bebas risiko. Langkah privasi terbaik tetap tidak menempelkan sesuatu yang bocornya tak sanggup kamu tanggung. Panduan [memakai AI dengan aman](https://aistepguide.com/id/guides/menggunakan-ai-dengan-aman/) membahas pola pikir itu.
 
-## Mengapa privasi AI layak dicek sekarang
+## Checklist utama
 
-Setiap kali kamu mengetik ke asisten AI, pesanmu diproses di server penyedia layanan. Apa yang terjadi setelahnya bergantung pada kebijakan dan pengaturan akunmu: apakah percakapan disimpan, berapa lama, dan apakah boleh dipakai untuk meningkatkan model. Pengaturan bawaan tidak selalu sama di setiap layanan atau setiap jenis paket.
+Nyalakan pengatur waktu dan kerjakan setiap kelompok untuk tiap asisten yang kamu pakai.
 
-Risiko lain datang dari sisi kita sendiri: menempelkan data sensitif tanpa sadar, atau membiarkan akun dipakai di perangkat bersama. Panduan [memakai AI dengan aman](https://aistepguide.com/id/guides/menggunakan-ai-dengan-aman/) membahas kebiasaan ini lebih luas. Di artikel ini fokusnya adalah pengaturan akun.
+### Kelompok 1: Akun
 
-## Sebelum mulai: siapkan tiga hal
+- [ ] Saya tahu ini akun pribadi, kantor, atau sekolah. Paket bisnis dan enterprise sering diatur ketentuan terpisah, dan administrator bisa mengendalikan sebagian pengaturan.
+- [ ] Akun memakai kata sandi kuat dan unik serta verifikasi dua langkah.
+- [ ] Saya menghapus tautan berbagi yang tidak lagi diperlukan.
+- [ ] Saya meninjau aplikasi, plugin, dan ekstensi browser yang tersambung, lalu mencabut yang tidak dipakai.
 
-1. Buka akun AI yang kamu pakai: ChatGPT, Claude, Gemini, atau lainnya.
-2. Siapkan kunci keamanan dasar: kata sandi unik dan verifikasi dua langkah di akun terkait.
-3. Tentukan jenis data yang tidak boleh masuk ke AI sama sekali, misalnya nomor KTP, nomor rekening, kata sandi, dan dokumen rahasia perusahaan.
+### Kelompok 2: Pelatihan dan memori
 
-Poin ketiga penting karena pengaturan terbaik pun tidak bisa menarik kembali informasi yang sudah kamu kirim.
+- [ ] Saya menemukan pengaturan pelatihan atau "improve the model" dan memilihnya dengan sadar.
+- [ ] Saya menemukan pengaturan memori dan memutuskan apakah ingin personalisasi antarchat.
+- [ ] Saya tahu mana mode chat sementara atau incognito, dan memakainya untuk pertanyaan sensitif sekali pakai.
 
-## Langkah 1: Kontrol penggunaan data untuk pelatihan model
+### Kelompok 3: Riwayat
 
-Hampir semua layanan konsumen punya opsi apakah percakapanmu boleh dipakai untuk memperbaiki model.
+- [ ] Saya menentukan berapa lama chat boleh tersimpan, dan mengatur hapus otomatis bila tersedia.
+- [ ] Saya menghapus chat lama yang berisi data pribadi.
+- [ ] Saya paham menghapus chat berarti hilang dari tampilan saya, belum tentu langsung hilang di mana-mana.
 
-- **ChatGPT:** menurut pusat bantuan OpenAI, opsi "Improve the model for everyone" ada di Settings, lalu Data controls. Mematikannya menghentikan pemakaian percakapan baru untuk pelatihan, tetapi tidak menghapus riwayatmu. OpenAI juga mencatat bahwa jika kamu mengirim umpan balik jempol atas atau bawah, percakapan terkait bisa dipakai meski opsi itu dimatikan.
-- **Claude:** menurut pusat privasi Anthropic, tombol "Help Improve our AI models" ada di Settings, lalu Privacy. Anthropic menjelaskan bahwa jika dimatikan, percakapan dan sesi coding baru tidak dipakai untuk pelatihan berikutnya, sementara percakapan yang ditandai pengklasifikasi keamanan masih bisa dipakai untuk keperluan keamanan. Masa penyimpanan data dibahas di artikel terpisah di pusat privasi mereka.
-- **Gemini:** pengaturannya disebut Gemini History. Menurut Google, riwayat bisa dilihat, dihapus, atau dimatikan kapan saja, dan jika dimatikan percakapan tetap disimpan sekitar dua bulan untuk menyediakan layanan dan memproses umpan balik. Ada juga opsi hapus otomatis.
+### Kelompok 4: Kebiasaan
 
-Paket bisnis, kantor, dan pendidikan biasanya diatur berbeda dan sering dikendalikan administrator. Kalau kamu memakai akun kantor, tanyakan ke tim IT sebelum mengubah apa pun.
+- [ ] Saya menulis daftar larangan tempel: kata sandi, nomor kartu dan KTP, data kesehatan, dan apa pun yang wajib saya lindungi.
+- [ ] Saya menyamarkan nama, alamat, dan nomor rekening sebelum menempel (skrip di bawah).
+- [ ] Saya hanya menempel paragraf yang relevan, bukan seluruh berkas.
+- [ ] Saya memasang pengingat untuk mengulang ini beberapa bulan lagi.
 
-## Langkah 2: Atur riwayat dan obrolan sementara
+## Letak pengaturan di tiap asisten
 
-Riwayat percakapan memudahkan, tetapi juga menumpuk data lama. Lakukan hal berikut:
+Nama di bawah berasal dari halaman bantuan penyedia saat artikel ini ditulis, tetapi pernah berganti nama sebelumnya.
 
-1. Tinjau daftar percakapan dan hapus yang berisi informasi pribadi atau pekerjaan yang tidak lagi kamu perlukan.
-2. Gunakan mode sementara untuk topik sensitif. ChatGPT punya Temporary Chat yang, menurut OpenAI, tidak dipakai untuk meningkatkan model dan tidak muncul di riwayat, tetapi bisa disimpan sampai batas waktu tertentu untuk keperluan keamanan. Claude juga punya mode obrolan tanpa riwayat (Incognito); cek halaman bantuan Anthropic untuk perilaku terbarunya.
-3. Ingat bahwa menghapus obrolan di tampilan tidak selalu berarti data langsung hilang dari semua sistem. Baca kebijakan retensi masing-masing layanan.
-
-## Langkah 3: Periksa memori dan personalisasi
-
-Beberapa asisten bisa "mengingat" detail tentangmu antarsesi. Ini nyaman, tetapi berarti ada ringkasan data pribadi yang tersimpan.
-
-- Buka bagian memori atau personalisasi di pengaturan.
-- Baca apa saja yang tersimpan, lalu hapus yang tidak kamu inginkan.
-- Matikan fitur memori jika kamu lebih nyaman tanpa itu.
-- Jangan menyimpan informasi finansial atau kesehatan di memori.
-
-## Langkah 4: Audit koneksi ke aplikasi lain
-
-Asisten modern bisa tersambung ke email, kalender, penyimpanan berkas, atau alat lain lewat konektor dan [MCP](https://aistepguide.com/id/guides/apa-itu-mcp/). Setiap koneksi memberi AI akses baru.
-
-- Lihat daftar aplikasi yang terhubung dan cabut yang tidak dipakai.
-- Pilih izin sempit, misalnya hanya-baca, bukan akses penuh.
-- Perhatikan risiko penyuntikan prompt: teks berbahaya di halaman web atau email bisa mencoba mengarahkan AI. OWASP Top 10 for LLM Applications (edisi 2025) mencantumkan prompt injection dan pengungkapan informasi sensitif sebagai dua risiko teratas.
-
-Kalau kamu memakai alat yang bertindak sendiri, pahami dulu cara kerja [agen AI](https://aistepguide.com/id/guides/agen-ai-adalah/) dan mengapa persetujuan manual sebaiknya tetap aktif.
-
-## Langkah 5: Bersihkan perangkat dan akun
-
-- Keluar dari akun di komputer bersama atau perangkat pinjaman.
-- Aktifkan verifikasi dua langkah.
-- Tinjau perangkat yang sedang login dan keluarkan yang tidak dikenal.
-- Hindari memasang ekstensi peramban AI yang tidak jelas pembuatnya, karena ekstensi bisa membaca isi halaman yang kamu buka.
-
-## Tabel ringkas: apa yang dicek di tiap layanan
-
-| Hal yang dicek | ChatGPT | Claude | Gemini |
+| Asisten | Cari di | Kata halaman bantuan | Sumber |
 | --- | --- | --- | --- |
-| Penggunaan untuk pelatihan | Data controls | Pengaturan Privacy | Pengaturan Gemini (History dan opsi pelatihan) |
-| Mode tanpa riwayat | Temporary Chat | Incognito (cek bantuan resmi) | Obrolan sementara, cek menu aplikasi |
-| Hapus riwayat | Dari daftar obrolan atau pengaturan | Dari daftar obrolan | Dari Gemini History |
-| Paket kantor | Diatur admin | Diatur admin | Diatur admin Workspace |
+| ChatGPT | Settings, Data controls | Pada akun pribadi Free, Plus, dan Pro, berbagi untuk peningkatan model aktif secara bawaan; matikan "Improve the model for everyone" dan riwayat tetap ada. Memori adalah kontrol terpisah. Chat sementara melewati riwayat, memori, dan peningkatan model, tetapi bisa disimpan hingga 30 hari untuk keamanan. | [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) |
+| Claude | Pengaturan Privacy | Pada paket konsumen (Free, Pro, Max) kamu memilih apakah chat dan sesi coding boleh meningkatkan Claude (Model Improvement). Chat Incognito tidak dipakai walau opsinya aktif. Percakapan yang ditandai tetap bisa dipakai untuk keamanan. Claude for Work dan API punya ketentuan terpisah. | [Anthropic](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings) |
+| Gemini | Gemini History (Keep Activity) | Mengatur apakah percakapan disimpan di akun Google. Bawaan bergantung akun dan wilayah. Saat dimatikan, percakapan masih bisa disimpan sementara. Ada hapus otomatis dan "matikan lalu hapus". Akun kantor atau sekolah mungkin tidak bisa mengubahnya. | [Google](https://support.google.com/gemini/answer/13278892) |
 
-Nama menu bisa berubah. Jika tampilan di akunmu berbeda, cari kata kunci yang sama di pusat bantuan resmi.
+## Apa yang dilakukan dan tidak dilakukan tiap kontrol
 
-## Contoh kasus: menyaring data sebelum menempel
+| Kontrol | Biasanya melakukan | Tidak melakukan |
+| --- | --- | --- |
+| Menolak pelatihan | Menghentikan chat berikutnya dipakai untuk meningkatkan model | Menghapus data yang sudah dipakai atau tersimpan |
+| Memori dimatikan | Menghentikan personalisasi antarchat | Menghapus chat lama dengan sendirinya |
+| Chat sementara atau incognito | Melewati memori dan pemakaian pelatihan | Membuat isinya tak terlihat oleh semua sistem |
+| Menghapus chat | Menghilangkannya dari tampilan dan riwayat | Menjamin terhapus seketika di mana-mana |
+| Keamanan akun kuat | Melindungi dari orang yang masuk sebagai kamu | Mengatur apa yang penyedia lakukan dengan data |
 
-Misalkan kamu ingin AI merapikan email berisi keluhan pelanggan. Sebelum menempel, ganti nama pelanggan dengan "Pelanggan A", hapus nomor telepon dan alamat, serta buang nomor pesanan yang asli. Hasil rapiannya tetap berguna, dan kamu tidak membawa data orang lain ke layanan pihak ketiga. Kebiasaan menyaring ini hanya butuh satu atau dua menit, tetapi menutup sebagian besar risiko yang tidak bisa dicegah oleh pengaturan akun mana pun.
+## Lebih dalam: golongkan dulu, lalu samarkan
 
-## Go deeper: model ancaman dan pemeriksaan ulang yang bisa diulang
+Pengaturan hanya berguna bila kamu tahu apa yang dilindungi. Aturan tiga warna memutuskannya dalam hitungan detik.
 
-Pengaturan akun hanya menjawab satu pertanyaan: apakah percakapanmu boleh dipakai untuk memperbaiki model. Pertanyaan lain, misalnya siapa yang bisa membuka akunmu atau apa yang bocor lewat koneksi, butuh kerangka berpikir yang lebih luas. Pakai tiga lapis ini:
+| Warna | Contoh | Aturan |
+| --- | --- | --- |
+| Hijau | Teks publik, tulisanmu sendiri yang sudah terbit | Tempel bebas |
+| Kuning | Catatan internal, nama, draf, apa pun tentang pelanggan | Samarkan, pakai mode sementara, atau pakai akun kerja yang disetujui |
+| Merah | Kata sandi, nomor kartu dan KTP, data kesehatan, data yang diatur hukum atau kontrak | Jangan pernah tempel ke chat konsumen |
 
-1. **Data yang kamu kirim.** Tidak ada pengaturan yang bisa menarik kembali teks yang sudah terkirim. Kontrolnya hanya satu: apa yang kamu ketik.
-2. **Data yang disimpan penyedia.** Di sini pengaturan bekerja: opsi pelatihan, riwayat, memori, dan mode sementara. Kontrol ini mengurangi pemakaian dan jejak, tidak menghilangkan pemrosesan.
-3. **Akses ke akunmu.** Kata sandi, verifikasi dua langkah, perangkat yang login, dan konektor. Akun yang diambil alih membuka seluruh riwayat sekaligus.
+Skrip Python ini menyamarkan pola yang jelas di komputermu sendiri sebelum kamu menempel. Simpan sebagai `scrub.py` lalu jalankan `python3 scrub.py < draf.txt`.
 
-Pegangan konkret dari halaman bantuan resmi (dicek 2026-12-02, bisa berubah): OpenAI menyatakan Temporary Chat tidak dipakai untuk pelatihan tetapi dapat disimpan hingga 30 hari untuk keperluan keamanan. Untuk Gemini, Google menyatakan bahwa dengan History dimatikan, percakapan tetap disimpan sekitar dua bulan untuk menyediakan layanan dan memproses umpan balik. Jadi "mode sementara" berarti "tidak masuk riwayatmu dan tidak melatih model", bukan "langsung terhapus".
+```python
+import re, sys
 
-Salin runbook audit tiga bulanan ini ke catatanmu:
+# Urutan penting: nomor kartu/KTP dulu agar pola telepon tidak memakannya.
+PATTERNS = [
+    ("EMAIL", r"[\w.+-]+@[\w-]+\.[\w.-]+"),
+    ("KARTU_ATAU_NIK", r"\b(?:\d[ -]?){13,19}\b"),
+    ("TELEPON", r"\+?\d[\d\s().-]{7,}\d"),
+]
 
+text = sys.stdin.read()
+for label, pattern in PATTERNS:
+    text = re.sub(pattern, f"[{label}]", text)
+print(text, end="")
 ```
-[ ] Tanggal audit: ____
-[ ] ChatGPT: Settings > Data controls. Opsi pelatihan = [pilihanku]
-[ ] Claude: Settings > Privacy. Opsi "Help Improve our AI models" = [pilihanku]
-[ ] Gemini: Gemini History = [on/off], auto-delete = [periode]
-[ ] Memori: hapus butir yang berisi data keuangan/kesehatan
-[ ] Konektor/aplikasi terhubung: cabut yang >30 hari tidak dipakai
-[ ] Perangkat login: keluarkan yang tidak dikenal
-[ ] 2FA aktif di akun email yang dipakai untuk login AI
-```
 
-Cara memastikan pengaturanmu berhasil: buka lagi halaman pengaturannya setelah menyimpan, dan catat tangkapan layar dengan tanggal. Itu bukti sederhana bila nanti ada perubahan kebijakan.
+Skrip ini tidak menangkap nama, alamat jalan, atau rahasia dalam teks bebas, jadi baca hasilnya sebelum menempel. Ia jaring pengaman, bukan jaminan.
 
-Jebakan yang sering terjadi: mengira menghapus obrolan sama dengan mematikan pelatihan (keduanya terpisah); lupa bahwa umpan balik jempol atas atau bawah dapat membuat percakapan terkait dipakai meski kamu sudah memilih keluar, menurut OpenAI; dan mengunggah dokumen lewat akun pribadi padahal kantor menyediakan akun resmi. Untuk akun kerja atau sekolah, administrator sering mengatur retensi dan visibilitas, sehingga pilihanmu bisa dibatasi.
+Hal yang sering mengejutkan, dari halaman penyedia di atas, dicek 2026-12-02 (ketentuan berubah):
 
-Kapan saran ini tidak berlaku: jika kamu hanya bertanya hal umum tanpa data pribadi, audit tiga bulanan mungkin berlebihan. Sebaliknya, untuk data yang diatur hukum atau kontrak (kesehatan, klien), pengaturan konsumen tidak cukup; ikuti kebijakan organisasi dan tanyakan ke tim hukum atau IT.
+- **Sementara tidak berarti nol penyimpanan.** OpenAI menyebut chat sementara bisa disimpan hingga 30 hari untuk keamanan, walau tidak dipakai meningkatkan model.
+- **Tombol umpan balik bisa menyalin seluruh percakapan.** Halaman Anthropic menyebut jempol naik atau turun menyimpan percakapan terkait hingga lima tahun. Pada OpenAI, umpan balik juga dapat membuat percakapan terkait dipakai walau pelatihan dimatikan.
+- **Menyimpan chat sementara mengubah statusnya.** OpenAI mencatat chat sementara yang disimpan mengikuti pengaturan biasamu.
+- **Konten tempelan bisa membawa instruksi.** Teks tersembunyi di dokumen atau halaman web dapat mengarahkan asisten, risiko yang disebut prompt injection dan masuk daftar [OWASP](https://genai.owasp.org/llm-top-10/). Periksa juga jawabannya; [halusinasi AI](https://aistepguide.com/id/guides/halusinasi-ai-adalah/) menunjukkan caranya, dan apa yang kamu tulis sebelumnya tetap ada di [jendela konteks](https://aistepguide.com/id/guides/jendela-konteks-ai-dijelaskan/).
 
-## Kebiasaan harian yang lebih penting dari pengaturan apa pun
+Konektor ke email, kalender, atau berkas, termasuk lewat [MCP](https://aistepguide.com/id/guides/apa-itu-mcp/), memberi AI akses baru; pilih izin hanya-baca bila bisa. Bila memakai AI di kantor, ikuti kebijakan kantor lebih dulu. Untuk prompt yang menghindari data pribadi sejak awal, lihat [menulis prompt](https://aistepguide.com/id/guides/cara-menulis-prompt-ai/).
 
-Pengaturan hanyalah lapisan pertama. Kebiasaan yang paling melindungi:
+**Kapan ini tidak berlaku.** Pada akun kantor atau sekolah yang dikelola, kebijakan dan kontrak administrator mengalahkan sakelar pribadimu, jadi tanyakan mereka dulu. Dan tidak ada pengaturan yang menolong bila orang lain masuk ke akunmu, jadi verifikasi dua langkah didahulukan.
 
-- Samarkan data sebelum menempel: ganti nama dan angka asli dengan placeholder.
-- Jangan masukkan kata sandi, kode OTP, atau nomor identitas.
-- Anggap jawaban AI sebagai draf. Periksa fakta penting, lihat juga cara kerja [halusinasi AI](https://aistepguide.com/id/guides/halusinasi-ai-adalah/).
-- Pisahkan akun pribadi dan akun kerja.
-- Tinjau pengaturan setiap beberapa bulan karena kebijakan dan menu bisa berubah.
+## Jalankan penyetelan sekarang
 
-Kalau kamu butuh versi cetak yang ringkas, kami menyiapkan daftar periksa gratis. Unduh [checklist keamanan AI](https://aistepguide.com/id/resources/checklist-penggunaan-ai-aman/) dan tandai satu per satu sambil membuka pengaturan akunmu. Pertanyaan lain bisa kamu kirim lewat halaman [kontak](https://aistepguide.com/id/kontak/), dan baca juga [disclaimer](https://aistepguide.com/id/penafian/) kami tentang batas informasi di panduan ini.
+Cetak atau simpan [daftar periksa keamanan AI](https://aistepguide.com/id/resources/checklist-penggunaan-ai-aman/) gratis, buka pengaturan tiap asisten, dan centang kelompok-kelompoknya selagi pengatur waktu berjalan.
 
 ## Poin penting
 
-- Sepuluh menit cukup untuk meninjau kontrol data, riwayat, memori, dan koneksi akun AI.
-- Mematikan penggunaan untuk pelatihan tidak sama dengan menghapus riwayat; keduanya diatur terpisah.
-- Mode sementara atau incognito berguna untuk topik sensitif, tetapi baca syarat retensi tiap layanan.
-- Cabut koneksi aplikasi yang tidak dipakai dan berikan izin seminimal mungkin.
-- Kebiasaan tidak mengirim data rahasia lebih kuat daripada pengaturan apa pun.
+- Privasi punya dua sisi: pengaturan penyedia dan apa yang kamu pilih untuk ditempel.
+- Cari pengaturan pelatihan, memori, riwayat, dan mode chat sementara di tiap asisten.
+- Menolak pelatihan memengaruhi pemakaian berikutnya dan tidak menghapus semuanya.
+- Jenis akun penting: akun kantor dan sekolah mengikuti aturan berbeda.
+- Samarkan data pribadi sebelum menempel, dan tinjau pengaturan beberapa bulan sekali.
 
 ## FAQ
 
-### Apakah mematikan pelatihan model membuat percakapanku sepenuhnya privat?
+### Bagaimana menghentikan ChatGPT melatih diri dari chat saya?
 
-Tidak sepenuhnya. Percakapan tetap diproses dan bisa disimpan sementara untuk menjalankan layanan, keamanan, atau umpan balik, tergantung kebijakan penyedia. Mematikan opsi itu hanya mengurangi penggunaan untuk meningkatkan model.
+Di pengaturan Data controls ChatGPT, matikan opsi untuk meningkatkan model bagi semua orang. Temporary Chat juga dijelaskan tidak dipakai untuk pelatihan. Cek halaman bantuan OpenAI yang terbaru karena nama menu berubah.
 
-### Apakah menghapus riwayat obrolan menghapus datanya dari server?
+### Apakah mematikan pelatihan menghapus percakapan lama saya?
 
-Belum tentu langsung. Masing-masing layanan punya aturan retensi sendiri, dan ada pengecualian untuk keperluan keamanan atau hukum. Periksa halaman bantuan resmi layanan yang kamu pakai.
+Tidak. Umumnya itu memengaruhi pemakaian percakapan berikutnya, dan chat tersimpan tetap ada sampai kamu menghapusnya. Menghapus adalah langkah terpisah.
 
-### Mana yang lebih aman: akun gratis atau berbayar?
+### Apakah mode incognito atau sementara sepenuhnya privat?
 
-Tidak ada jawaban umum. Yang lebih berpengaruh adalah jenis paketnya. Paket bisnis dan enterprise biasanya punya kebijakan data berbeda dari akun pribadi, tetapi cek ketentuan resmi dan tanyakan ke administrator.
+Tidak. Mode ini biasanya melewati memori dan pemakaian peningkatan model, tetapi penyedia tetap bisa memproses percakapan untuk menjawab, dan aturan tinjauan keamanan bisa berlaku. Jangan anggap itu izin menempel rahasia.
 
-### Bolehkah saya mengunggah dokumen pekerjaan ke AI?
+### Apakah akun AI kantor atau sekolah berbeda?
 
-Tergantung aturan kantormu dan jenis dokumennya. Dokumen rahasia atau berisi data pribadi orang lain sebaiknya tidak diunggah ke akun pribadi. Gunakan akun resmi yang disetujui perusahaan atau samarkan datanya.
+Sering ya. Paket bisnis dan pendidikan biasanya punya ketentuan data terpisah, dan administrator bisa mengatur pengaturannya. Tanya tim IT atau baca dokumentasi paketnya.
 
-### Seberapa sering saya perlu meninjau pengaturan ini?
+### Apa yang tidak boleh ditempel ke chat AI?
 
-Cukup beberapa bulan sekali, atau setiap ada pemberitahuan perubahan kebijakan. Fitur baru seperti memori atau konektor sering menambah pengaturan baru yang layak dicek.
+Kata sandi, nomor rekening, nomor identitas seperti KTP, data rahasia klien, dan apa pun yang wajib kamu lindungi secara hukum atau kontrak. Bila ragu, samarkan atau jangan ikut sertakan.
 
 ---
 AI Step Guide · https://aistepguide.com/id/guides/pengaturan-privasi-ai-checklist/

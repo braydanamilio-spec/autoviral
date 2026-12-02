@@ -16,147 +16,128 @@ related: free-workflow, compare, safety, prompts
 level: Iniciante
 value: A break-even formula with stated assumptions for when free tiers stop being enough, a copy-paste tool card that records limits, data rules and fallbacks, and a list of the failure modes that break a free-only week.
 verified: 2026-12-02
+format: head-to-head
+opening: mistake
 ---
 
-Era segunda-feira e a Marina, freelancer de redação e gestão de redes sociais, tinha uma agenda cheia e orçamento zero para ferramentas. Em vez de assinar cinco planos, ela fez uma pergunta mais útil: "o que cada ferramenta grátis faz bem o bastante para eu entregar o trabalho da semana?" Na sexta, tinha pesquisado três clientes, escrito os textos, organizado as planilhas e entregue as imagens, tudo dentro de planos gratuitos.
+O erro mais comum com ferramentas de IA grátis é criar conta em seis delas numa tarde, rodar um único pedido fácil em cada uma e ficar com a que "pareceu" mais esperta. Duas semanas depois, um limite de mensagens ou um recurso que mudou de lugar quebra a rotina, e não há nada anotado que permita trocar de ferramenta. A pergunta melhor não é "qual ferramenta ganha?", e sim "qual combinação pequena de ferramentas grátis sobrevive a uma mudança de plano?"
 
-Este guia mostra como fazer o mesmo. Em vez de uma lista infinita, você vai ver as **melhores ferramentas de IA grátis** por tipo de tarefa, o que esperar de cada uma, como montar uma semana de trabalho em cima delas e como evitar as armadilhas dos limites e da privacidade. Planos mudam o tempo todo, então nada aqui depende de número de mensagens ou de preço: o foco é no que cada ferramenta faz bem.
+Este confronto compara três pilhas de ferramentas gratuitas, não marcas isoladas, porque marcas e limites mudam o tempo todo. Não fizemos benchmark de nenhum produto para esta página: cada veredito abaixo é raciocínio a partir da documentação dos fornecedores e de como cada pilha é construída, com as fontes linkadas.
 
-## Como escolher: pela tarefa, não pela moda
+## O que "grátis" significa antes de comparar
 
-O erro mais comum é começar pela ferramenta. Comece pela tarefa e só depois pergunte qual ferramenta combina com ela. Quase todo trabalho cai em um destes grupos:
+Grátis vem em quatro formatos, e cada um quebra de um jeito.
 
-- **Conversar e escrever**: rascunhos, e-mails, ideias, explicações.
-- **Pesquisar com fontes**: encontrar informação e saber de onde ela veio.
-- **Ler documentos longos**: relatórios, contratos, artigos.
-- **Trabalhar com dados**: planilhas, fórmulas, limpeza de tabelas.
-- **Criar imagens e peças visuais**: posts, capas, apresentações.
-- **Automatizar**: ligar uma etapa à outra sem repetir cliques.
-
-Para cada grupo, um plano gratuito costuma ser suficiente para um volume pequeno ou médio. Quando o volume cresce, o limite aparece, e é aí que você decide se vale pagar. Até lá, não há motivo para gastar.
-
-## Assistentes de chat: a base de tudo
-
-Os assistentes generalistas são a porta de entrada. Os três mais conhecidos oferecem plano gratuito: o [ChatGPT](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), o [Claude](https://claude.com/pricing) e o Gemini. Todos conversam, resumem, reescrevem, explicam e ajudam a organizar ideias. As diferenças aparecem no estilo de resposta, nos recursos incluídos no plano grátis e nos limites de uso, e esses três pontos mudam com frequência. A própria OpenAI avisa na página do plano gratuito que o modelo padrão e os limites podem mudar com o tempo.
-
-Na prática, vale a pena ter dois assistentes à mão. Quando um atinge o limite do dia, você continua no outro. Para entender melhor as diferenças, leia nossa [comparação entre ChatGPT, Claude e Gemini](@guide:compare).
-
-### O que esperar de um plano grátis
-
-- Conversas de texto do dia a dia funcionam bem.
-- Recursos extras, como envio de arquivos, análise de dados, busca na web e geração de imagens, costumam ter limites próprios e mais apertados.
-- Os modelos mais avançados normalmente ficam reservados aos planos pagos ou aparecem com uso reduzido.
-- Os recursos disponíveis variam por país e mudam sem aviso. Confira sempre a página oficial. Por exemplo, a página do plano gratuito do ChatGPT informa que podem aparecer anúncios no plano grátis em alguns países (verificado em 2026-12-02).
-
-## Pesquisa e leitura de documentos
-
-Quando a tarefa é entender um material específico, uma ferramenta que trabalha **em cima das suas fontes** costuma ser melhor do que um chat aberto. O NotebookLM, do Google, é um exemplo: você adiciona documentos e faz perguntas sobre eles, e as respostas se baseiam nesse material. Isso reduz, mas não elimina, o risco de invenções. Esse princípio, responder a partir de documentos fornecidos, é o mesmo explicado em nosso guia de [RAG para iniciantes](@guide:rag).
-
-Para pesquisa na web com links, muitos assistentes têm um modo de busca. Use-o quando precisar de dados atuais e abra os links citados antes de repetir qualquer informação. Para artigos acadêmicos, o cuidado com citações inventadas é ainda maior: confira cada referência na fonte original antes de usá-la.
-
-## Planilhas e dados
-
-Se você usa o Google Planilhas, o Gemini pode ajudar a gerar e explicar fórmulas, conforme a [página de ajuda do Google](https://support.google.com/docs/answer/14356410). A disponibilidade depende do tipo de conta e do plano, então verifique o que aparece na sua. Mesmo sem esse recurso, qualquer assistente de chat consegue explicar uma fórmula colada no texto e sugerir uma correção. Só não esqueça de conferir o resultado numa amostra pequena antes de confiar.
-
-## Imagens e peças visuais
-
-Vários assistentes geram imagens dentro do plano grátis, com limites diários próprios. Ferramentas de design com recursos de IA também oferecem camadas gratuitas, em geral com marca d'água, biblioteca reduzida ou menos exportações. Antes de entregar uma peça a um cliente, leia os termos de uso da ferramenta para saber se o uso comercial é permitido no plano gratuito.
-
-## Tabela de decisão rápida
-
-| Tarefa | O que procurar | Cuidado principal |
+| Formato | Exemplo | Como quebra |
 | --- | --- | --- |
-| Escrever e reescrever | Assistente de chat generalista | Revisar tom e fatos |
-| Pesquisar | Modo de busca com links | Abrir as fontes |
-| Ler documentos | Ferramenta que responde a partir dos seus arquivos | Não enviar dados sensíveis |
-| Planilhas | Assistente com explicação de fórmulas | Testar numa amostra |
-| Imagens | Gerador no plano grátis | Termos de uso comercial |
+| Plano gratuito de um produto pago | Assistente de chat com limite de mensagens e envios | Limites apertam ou recursos passam para o plano pago |
+| Grátis, mas hospedado por você | n8n edição comunitária | Você mantém o servidor, e a licença restringe alguns usos comerciais |
+| Teste gratuito | Recursos completos por pouco tempo | O paywall chega; arriscado como hábito diário |
+| Grátis em troca de dados | Ferramentas com termos frouxos de dados | Suas entradas podem ser usadas de formas que você não esperava |
 
-## A semana da Marina, passo a passo
+A [página de preços do Claude](https://claude.com/pricing) diz que o uso gratuito é limitado e que a velocidade com que você chega ao limite depende do modelo, do tamanho das conversas e dos arquivos. A OpenAI avisa, no [FAQ do plano gratuito](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq), que o modelo padrão e os limites podem mudar, e que podem aparecer anúncios em alguns países (verificado em 2026-12-02). Trate todo plano gratuito como algo que pode mudar no mês que vem. O guia de [uso seguro de IA](@guide:safety) detalha o lado dos dados.
 
-Veja como o fluxo dela funcionou. Você pode copiar a estrutura e trocar as tarefas pelas suas.
+## As três concorrentes
 
-1. **Segunda: planejar.** Ela descreveu os três clientes ao assistente de chat e pediu uma lista de tarefas por dia, com prazo realista.
-2. **Terça: pesquisar.** Usou o modo de busca para levantar dados do setor de cada cliente e anotou as fontes em um documento.
-3. **Quarta: rascunhar.** Pediu rascunhos com o tom de voz de cada marca, colando exemplos de textos antigos como referência.
-4. **Quinta: revisar.** Pediu ao segundo assistente que apontasse erros, trechos confusos e afirmações sem fonte. Depois, ela mesma releu tudo.
-5. **Sexta: visuais e entrega.** Gerou imagens de apoio, montou as peças e enviou o material, sempre com revisão humana no final.
+- **Pilha A: um assistente de chat generalista.** Pesquisa, rascunho, reescrita e explicações num lugar só.
+- **Pilha B: assistente mais um caderno ancorado nas suas fontes.** A segunda ferramenta responde só a partir dos arquivos que você envia. A [página de ajuda do NotebookLM](https://support.google.com/notebooklm/answer/16164461) descreve a adição de fontes como PDFs, sites, vídeos do YouTube, áudios, Documentos e Apresentações Google, com citações no próprio texto das respostas. O Google renomeou o NotebookLM para Gemini Notebook em julho de 2026, então as páginas de ajuda podem usar um nome ou outro. A ideia de responder a partir dos seus arquivos é a do [RAG](@guide:rag).
+- **Pilha C: A e B mais uma ferramenta de fluxo hospedada por você.** Para tarefas que se repetem num horário. Para a planilha, o [Gemini no Google Planilhas](https://support.google.com/docs/answer/14356410) ajuda com fórmulas, se a sua conta tiver o recurso.
 
-Repare que a pessoa decide no começo (o que criar) e no fim (o que sai). A IA ajuda no meio. Esse é o desenho que funciona também em nosso [fluxo de trabalho com ferramentas grátis](@guide:free-workflow).
+## A tabela de critérios
 
-## Como ficar dentro dos limites
+As notas são nosso julgamento qualitativo a partir de como cada pilha funciona, não medições. "Baixo / Médio / Alto" é relativo entre as três.
 
-- **Quebre tarefas grandes.** Uma conversa muito longa consome mais do que várias curtas. Entenda por quê em nosso texto sobre [janela de contexto](@guide:context).
-- **Escreva bons prompts.** Pedidos claros evitam refazer a resposta e gastar uso à toa. Veja como [escrever melhores prompts](@guide:prompts).
-- **Use duas ferramentas.** Quando uma esgota o limite, a outra assume.
-- **Guarde o que deu certo.** Salve os prompts bons para reutilizar.
+| Critério | Pilha A | Pilha B | Pilha C |
+| --- | --- | --- | --- |
+| Tempo de preparo | Baixo | Médio | Alto |
+| Trabalha com seus documentos | Fraco (só colando) | Forte | Forte |
+| Risco de bater no limite no meio da tarefa | Alto | Médio | Médio |
+| Facilidade de trocar se o plano mudar | Mais fácil | Fácil | Mais difícil |
+| Exposição de dados | O que você colar | O que você enviar | O que passar pelo fluxo, mais credenciais |
+| Peso de licença ou manutenção | Nenhum | Nenhum | Servidor, atualizações, termos de licença |
 
-## Privacidade: o preço invisível do grátis
+## Veredito por critério
 
-Em muitos serviços, as conversas podem ser usadas para melhorar os produtos, a depender das configurações e dos termos. Procure na conta as opções de dados e privacidade e leia a política. Não cole dados de clientes, senhas, documentos confidenciais ou informações pessoais sensíveis. Nosso guia de [uso seguro de IA](@guide:safety) traz um passo a passo. Se tiver dúvidas sobre como tratamos o assunto neste site, veja a [nossa página sobre IA](@page:ai) e o [aviso legal](@page:disclaimer).
+**Tempo de preparo: A ganha.** Um login e você já trabalha. B acrescenta uma segunda conta e o hábito de subir fontes. C acrescenta uma ferramenta a aprender, custo real para quem está começando.
 
-## Limitações honestas
+**Seus próprios documentos: B ganha.** O assistente de chat responde com o que você cola, e colagens longas batem no limite rápido. Um caderno ancorado nas fontes gira em torno dos arquivos enviados e mostra de onde veio cada afirmação, o que acelera a conferência. Ainda assim é preciso conferir: a resposta pode estar errada mesmo citando uma fonte.
 
-Ferramentas grátis são ótimas para aprender e para volumes pequenos, mas têm limites reais: menos recursos, uso restrito, menos suporte e possibilidade de mudança de regras sem aviso. Nenhuma delas é infalível. Todas podem errar com segurança, o que chamamos de [alucinação](@guide:hallucination). Por isso, quanto mais importante o trabalho, mais revisão ele merece.
+**Risco de limite: sem vencedor claro.** Em 2026-12-02, a [página de preços do ChatGPT](https://chatgpt.com/pricing) listava conversas de texto sem limite fixo para usuários gratuitos, sujeitas a salvaguardas contra abuso, com limites em envios, criação de imagens, voz e pesquisa aprofundada, enquanto a página do Claude não dá números. Trate as duas como retrato do momento. Dividir o trabalho entre duas ferramentas (B) espalha o risco, mas não o elimina.
 
-## Para ir mais fundo: quando o grátis acaba e como não ser pego de surpresa
+**Facilidade de troca: A ganha, C perde.** Uma rotina que vive num arquivo de prompts muda de assistente em minutos. Um fluxo com credenciais, horários e tratamento de erro leva uma tarde ou mais para ser refeito.
 
-Plano grátis não é "plano pago pior". É um contrato diferente: o provedor pode mudar modelo, limite e recursos a qualquer momento (a própria página do ChatGPT diz isso). Por isso, trate cada ferramenta como uma dependência de projeto e registre o que você sabe sobre ela.
+**Exposição de dados: depende de você.** Tire nomes, números e qualquer coisa sob NDA antes de colar ou enviar em qualquer uma delas. Fluxos acrescentam um risco novo: credenciais guardadas na ferramenta.
 
-**Modelo de ficha de ferramenta.** Copie para o seu bloco de notas e preencha uma por ferramenta (troque os campos `___`):
+**Licença: só a C exige leitura jurídica.** Hospedar por conta própria não significa uso irrestrito. O [FAQ de licença do n8n](https://docs.n8n.io/n8n-community-license/community-license/license-faq) explica onde o trabalho para clientes e a hospedagem têm restrição; leia antes de construir algo que você vende.
 
+## Escolha A, B ou C
+
+**Escolha A se** você usa IA uma ou duas vezes por semana, sobretudo para rascunhos e dúvidas, e quer o menor esforço. Acrescente um segundo assistente apenas como reserva.
+
+**Escolha B se** trabalha quase todo dia com relatórios, anotações ou material de curso seus, e copiar e colar virou a parte lenta. É o melhor degrau acima da A para a maioria das pessoas.
+
+**Escolha C se** uma tarefa se repete num horário, com regras claras, e você aceita manter uma ferramenta. Se um limite começa a custar horas pagas do seu trabalho, é o único caso em que pagar um único plano e manter o resto grátis é claramente racional. Para comparar os assistentes entre si, veja [ChatGPT, Claude e Gemini lado a lado](@guide:compare).
+
+## Para ir mais fundo: uma pilha grátis que sobrevive a mudanças
+
+### O teste de 20 minutos
+
+Escolha uma tarefa que você realmente faz, como "resumir este relatório em cinco tópicos e três perguntas". Rode com texto idêntico em duas ou três ferramentas. Dê nota para exatidão, utilidade e quanto de edição precisou, anote qualquer limite atingido e fique com a que mais poupa tempo de edição. Salve o prompt vencedor; o guia de [prompts](@guide:prompts) ajuda a escrevê-lo em linguagem simples e neutra em relação à ferramenta.
+
+### Uma ficha por tarefa
+
+Guarde isto num arquivo de notas e revise todo mês. É o que transforma a troca de ferramenta em trabalho de dez minutos.
+
+```yaml
+# ficha-ferramenta.yaml - uma por tarefa (troque o que está entre <>)
+tarefa: resumir relatórios de clientes
+ferramenta: <ferramenta principal>
+plano: grátis
+limites_vistos: "<o que você atingiu, e a data>"
+regra_de_dados: sem nome de cliente, sem material sob NDA
+arquivo_do_prompt: prompts/resumir-relatorio.md
+reserva: <segunda ferramenta>
+ultima_conferencia: 2026-12-02
 ```
-Ferramenta: ___            Plano: grátis / pago
-Tarefa em que ela é a titular: ___
-Limite que eu já bati (dia e hora): ___
-Usa minhas conversas para melhorar o produto? ___ (onde conferi e quando: ___)
-Uso comercial do resultado permitido? ___ (link dos termos, data: ___)
-Dá para exportar meu trabalho? sim / não
-Plano B se ela cair ou mudar: ___
-```
 
-**Quando pagar? Uma conta simples.** Pague quando as horas que você economiza de forma recorrente valerem mais do que a mensalidade: `horas_economizadas_por_mês × valor_da_sua_hora > mensalidade`. Exemplo com números **hipotéticos**, só para mostrar a conta: com mensalidade de R$ 100 e hora valendo R$ 50, o plano só compensa se poupar mais de 2 horas por mês, todo mês. Troque pelos seus valores reais, que estão na página oficial de preços. Se o limite só estourou uma vez, o problema é de organização (veja abaixo), não de plano.
+### Como a semana grátis quebra
 
-**Como a semana grátis costuma quebrar (da prática comum):**
+- **Queda silenciosa de modelo.** Um plano grátis pode cair para um modelo mais fraco ao bater o limite. Rode seu teste de novo quando a qualidade despencar.
+- **Prompt preso a uma ferramenta.** Pedidos que dependem das manias de um serviço falham em outro.
+- **Dados que você não recupera.** Anotações que vivem só dentro de uma ferramenta grátis somem se o plano mudar. Exporte os resultados verificados todo mês.
+- **Saída sem verificação.** Assistentes afirmam coisas erradas com segurança, tema da [alucinação](@guide:hallucination). Confira números, nomes e citações que importam.
+- **Conversa gigante.** Chats enormes gastam mais e perdem detalhes; entenda por quê em [janela de contexto](@guide:context). Abra um chat por tarefa.
 
-- **O limite estoura na quinta.** O trabalho pesado ficou para o fim. Distribua os pedidos longos ao longo da semana e deixe a sexta para revisão.
-- **Tudo numa conversa só.** Chats enormes gastam mais e perdem detalhes. Abra um chat por tarefa e cole só o contexto necessário.
-- **Marca d'água ou licença.** Só descobrir isso na hora de entregar ao cliente. Confira os termos antes de produzir.
-- **Dados de cliente no plano pessoal.** Contas grátis são pessoais. Se a empresa do cliente exige contrato de tratamento de dados, o plano grátis não serve para aquele material.
-- **Dependência de um único provedor.** Mantenha o plano B da ficha.
+**Quando este conselho NÃO se aplica.** Se o seu empregador ou a escola oferece uma ferramenta licenciada, use essa: os termos de dados costumam ser melhores que os de qualquer plano gratuito. E se você lida com dados regulados ou confidenciais (de clientes, saúde, finanças), contas pessoais gratuitas são o lugar errado, por melhor que pareça a resposta. Quem usa IA por horas todos os dias também vai esbarrar no grátis: aí a conta de quanto o seu tempo vale decide.
 
-**Checklist de 10 minutos para a segunda-feira:** (1) listar as tarefas da semana por grupo; (2) escolher a ferramenta titular e a reserva de cada grupo; (3) preencher as fichas; (4) fazer um teste curto em cada uma para conferir que o recurso existe na sua conta e no seu país; (5) marcar na agenda o momento da revisão humana.
-
-**Quando este conselho NÃO se aplica.** Se você trabalha com dados sensíveis de clientes, saúde, finanças ou material sob confidencialidade, ou se a sua empresa tem política própria de IA, não use contas pessoais gratuitas: peça a solução corporativa. E se você usa IA todos os dias por horas, o grátis dificilmente aguentará o ritmo, e a conta acima vai apontar isso.
-
-Quer montar o seu fluxo? Use o checklist do [fluxo de IA grátis](@res:free-workflow) para anotar suas tarefas, escolher uma ferramenta para cada etapa e definir quando um humano revisa.
+Quer montar a sua pilha? Pegue o [checklist do fluxo de IA grátis](@res:free-workflow) e preencha uma ficha por tarefa. O roteiro do [fluxo de trabalho com ferramentas grátis](@guide:free-workflow) mostra como encadear as etapas.
 
 ## Principais pontos
 
-- Escolha pela tarefa e só depois pela ferramenta.
-- Mantenha dois assistentes de chat para não parar quando um atingir o limite.
-- Para trabalhar sobre documentos, prefira ferramentas que respondem a partir das suas fontes.
-- Planos grátis mudam: confira sempre a página oficial de preços e limites.
-- Nunca cole dados sensíveis e revise tudo antes de entregar.
+- Compare pilhas de ferramentas grátis, não marcas isoladas: um assistente, assistente mais caderno, ou os dois mais automação.
+- Escolha a pilha que combina com o seu trabalho semanal e só acrescente ferramentas quando copiar e colar ou repetir virar gargalo.
+- Limites grátis mudam: confira a página de preços de cada fornecedor e mantenha uma ferramenta reserva.
+- Guarde prompts e fichas num arquivo de notas para trocar de ferramenta em minutos.
+- Nunca cole dados confidenciais numa ferramenta que você não avaliou.
 
 ## FAQ
 
-### Quais são as melhores ferramentas de IA grátis hoje?
+### Quais são as melhores ferramentas de IA grátis para iniciantes?
 
-Depende da tarefa. Para conversar e escrever, os assistentes ChatGPT, Claude e Gemini têm planos gratuitos. Para trabalhar sobre seus documentos, o NotebookLM é uma opção. Como os planos mudam, confira as páginas oficiais antes de decidir.
+Comece com um assistente de chat generalista e acrescente uma ferramenta que responde a partir dos seus arquivos quando colar texto ficar lento. Qual marca é a "melhor" muda com o tempo: compare duas ou três com uma tarefa sua e confira os limites atuais nas páginas de preços.
 
-### Dá para trabalhar só com IA grátis?
+### Ferramentas de IA grátis são seguras para o trabalho?
 
-Para volumes pequenos e médios, sim, principalmente se você combinar duas ou três ferramentas e quebrar as tarefas em partes. Se o limite virar um gargalo frequente, aí vale avaliar um plano pago.
+Podem ser, se você tiver cuidado com o que cola. Evite dados confidenciais de clientes, senhas e informações pessoais, a menos que tenha conferido a política de dados da ferramenta e as regras da sua empresa.
 
-### As ferramentas grátis usam minhas conversas para treinar modelos?
+### Dá para tocar um negócio só com planos grátis?
 
-Depende do serviço, do plano e das suas configurações. Leia a política de privacidade e procure as opções de controle de dados na conta. Na dúvida, não envie nada confidencial.
+Para uso leve, sim, e muitos freelancers fazem isso. Espere limites de mensagens, envios e recursos avançados, e espere que mudem. Monte rotinas que possam migrar entre ferramentas e só pense em plano pago quando um limite custar tempo de verdade.
 
-### Posso usar o que a IA gera em trabalhos comerciais?
+### Por que as ferramentas grátis têm limite de uso?
 
-Em geral é possível, mas as regras variam por ferramenta e por plano. Leia os termos de uso, principalmente no caso de imagens, e lembre que você é responsável pelo que publica.
+Rodar modelos grandes custa dinheiro, então os fornecedores limitam o uso gratuito. O limite costuma depender do modelo, do tamanho das conversas e dos arquivos, e a página de preços do fornecedor informa os valores atuais.
 
-### Qual a diferença entre plano grátis e plano pago?
+### Automação hospedada por mim é realmente grátis?
 
-Normalmente o plano pago oferece mais uso, acesso a modelos mais avançados e recursos extras. Os detalhes mudam com frequência, então compare na página oficial de cada serviço.
+O software pode ser gratuito sob certas licenças, mas você pode pagar por servidor ou pelo seu próprio tempo. A licença comunitária do n8n tem regras sobre uso comercial: leia o FAQ de licença antes de usá-lo num produto para clientes.
