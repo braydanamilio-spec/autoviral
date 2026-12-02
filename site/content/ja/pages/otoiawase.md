@@ -23,3 +23,8 @@ updated: 2026-12-02
 ## ご注意
 
 お客様のアカウント、購入、投資に関する個別のアドバイスはできません。パスワード、APIキー、個人情報は、決して送らないでください。
+
+## その他の連絡先
+
+- サポート: support@aistepguide.com
+- セキュリティ報告: security@aistepguide.com ([security.txt](/.well-known/security.txt))

@@ -23,3 +23,8 @@ Pakai formulir di bawah untuk mengirim pertanyaan, koreksi, atau tawaran kemitra
 ## Perlu diketahui
 
 Kami tidak dapat memberikan saran yang dipersonalisasi tentang akun, pembelian, atau investasimu. Jangan pernah mengirim kata sandi, kunci API, atau data pribadi.
+
+## Alamat lain
+
+- Dukungan: support@aistepguide.com
+- Laporan keamanan: security@aistepguide.com ([security.txt](/.well-known/security.txt))

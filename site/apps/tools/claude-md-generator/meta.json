@@ -41,7 +41,8 @@
      "Should I put secrets in it?",
      "Never. The file is committed to your repository, so keep tokens, passwords and private URLs out of it."
     ]
-   ]
+   ],
+   "kw": "claude.md agents.md coding agent rules repo instructions"
   },
   "vi": {
    "name": "Trình tạo CLAUDE.md & AGENTS.md",
@@ -74,7 +75,8 @@
      "Có nên đặt bí mật vào đó không?",
      "Không bao giờ. Tệp được commit vào kho mã, nên đừng để token, mật khẩu hay URL riêng tư trong đó."
     ]
-   ]
+   ],
+   "kw": "claude.md agents.md agent lập trình quy tắc hướng dẫn repo"
   }
  },
  "ui": {
@@ -178,5 +180,6 @@
    "pr_py_style": "Theo PEP 8\nThêm type hint cho hàm công khai",
    "pr_py_dont": "Không sửa tệp trong data/raw\nKhông thêm thư viện mới khi chưa hỏi"
   }
- }
+ },
+ "cat": "workflow"
 }

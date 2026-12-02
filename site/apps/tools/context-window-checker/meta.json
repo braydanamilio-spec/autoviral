@@ -44,7 +44,8 @@
      "Are the token counts exact?",
      "No. They come from a rule of thumb; use the provider's token counting API when you are close to the limit."
     ]
-   ]
+   ],
+   "kw": "context window fit limit long document pdf length"
   },
   "vi": {
    "name": "Kiểm tra cửa sổ ngữ cảnh: có vừa không?",
@@ -77,7 +78,8 @@
      "Số token có chính xác không?",
      "Không. Đây là quy tắc kinh nghiệm; khi gần giới hạn hãy dùng API đếm token của nhà cung cấp."
     ]
-   ]
+   ],
+   "kw": "ngữ cảnh cửa sổ vừa giới hạn tài liệu dài pdf độ dài"
   }
  },
  "ui": {
@@ -123,5 +125,6 @@
    "rep_title": "Kiểm tra cửa sổ ngữ cảnh (aistepguide.com)",
    "need_is": "Token cần: {n}"
   }
- }
+ },
+ "cat": "context"
 }

@@ -22,3 +22,8 @@ Hãy dùng biểu mẫu bên dưới để gửi câu hỏi, góp ý sửa lỗi
 ## Lưu ý
 
 Chúng tôi không tư vấn cá nhân về tài khoản, giao dịch mua hay đầu tư của bạn. Xin đừng gửi mật khẩu, khóa API hay dữ liệu riêng tư.
+
+## Địa chỉ khác
+
+- Hỗ trợ: support@aistepguide.com
+- Báo lỗi bảo mật: security@aistepguide.com ([security.txt](/.well-known/security.txt))

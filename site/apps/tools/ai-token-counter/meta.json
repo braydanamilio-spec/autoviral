@@ -46,7 +46,8 @@
      "Does it include caching or batch discounts?",
      "No, it uses standard prices. See the prompt caching calculator for repeated prompts."
     ]
-   ]
+   ],
+   "kw": "tokens count cost price api estimate bill chatgpt claude gemini"
   },
   "vi": {
    "name": "Đếm token AI & tính chi phí API",
@@ -84,7 +85,8 @@
      "Có tính giảm giá cache hoặc batch không?",
      "Không, công cụ dùng giá tiêu chuẩn. Dùng công cụ tính prompt caching cho prompt lặp lại."
     ]
-   ]
+   ],
+   "kw": "đếm token chi phí giá api ước tính hóa đơn tiền bị tính phí"
   }
  },
  "ui": {
@@ -155,5 +157,6 @@
  },
  "data": [
   "models"
- ]
+ ],
+ "cat": "cost"
 }

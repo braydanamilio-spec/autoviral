@@ -23,3 +23,8 @@ Nutze das Formular unten für Fragen, Korrekturen oder Kooperationsanfragen, ode
 ## Bitte beachten
 
 Wir können keine persönliche Beratung zu deinen Konten, Käufen oder Geldanlagen geben. Schick uns bitte niemals Passwörter, API-Schlüssel oder private Daten.
+
+## Weitere Adressen
+
+- Support: support@aistepguide.com
+- Sicherheitsmeldungen: security@aistepguide.com ([security.txt](/.well-known/security.txt))

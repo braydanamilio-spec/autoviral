@@ -23,3 +23,8 @@ updated: 2026-12-02
 ## कृपया ध्यान दें
 
 हम आपके खातों, ख़रीदारियों या निवेशों पर व्यक्तिगत सलाह नहीं दे सकते। कृपया पासवर्ड, API कीज़ या निजी डेटा कभी न भेजें।
+
+## अन्य पते
+
+- सहायता: support@aistepguide.com
+- सुरक्षा रिपोर्ट: security@aistepguide.com ([security.txt](/.well-known/security.txt))

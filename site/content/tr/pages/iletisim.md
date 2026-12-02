@@ -23,3 +23,8 @@ Soru, düzeltme veya iş birliği teklifi göndermek için aşağıdaki formu ku
 ## Lütfen unutmayın
 
 Hesaplarınız, satın alımlarınız veya yatırımlarınız hakkında kişiye özel tavsiye veremeyiz. Lütfen parola, API anahtarı ya da özel veri göndermeyin.
+
+## Diğer adresler
+
+- Destek: support@aistepguide.com
+- Güvenlik bildirimleri: security@aistepguide.com ([security.txt](/.well-known/security.txt))

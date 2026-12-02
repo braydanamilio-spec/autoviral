@@ -23,3 +23,8 @@ Utilise le formulaire ci-dessous pour envoyer une question, une correction ou un
 ## À noter
 
 Nous ne pouvons pas donner de conseils personnalisés sur tes comptes, tes achats ou tes investissements. N'envoie jamais de mots de passe, de clés d'API ni de données privées.
+
+## Autres adresses
+
+- Assistance: support@aistepguide.com
+- Signalements de sécurité: security@aistepguide.com ([security.txt](/.well-known/security.txt))

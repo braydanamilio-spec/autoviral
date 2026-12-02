@@ -22,3 +22,8 @@ Use the form below to send a question, correction or partnership enquiry, or wri
 ## Please note
 
 We cannot give personalized advice about your accounts, purchases or investments. Please never send passwords, API keys or private data.
+
+## Other addresses
+
+- Support: support@aistepguide.com
+- Security reports: security@aistepguide.com ([security.txt](/.well-known/security.txt))

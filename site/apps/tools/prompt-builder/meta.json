@@ -41,7 +41,8 @@
      "Does a good prompt guarantee a correct answer?",
      "No. Models can still be wrong, so verify important facts. See our guide on AI hallucinations."
     ]
-   ]
+   ],
+   "kw": "prompt write template role task format xml markdown"
   },
   "vi": {
    "name": "Trình tạo prompt AI (vai trò, nhiệm vụ, định dạng)",
@@ -74,7 +75,8 @@
      "Prompt tốt có đảm bảo câu trả lời đúng không?",
      "Không. Mô hình vẫn có thể sai, nên hãy kiểm chứng thông tin quan trọng. Xem bài của chúng tôi về AI bịa thông tin."
     ]
-   ]
+   ],
+   "kw": "viết prompt mẫu vai trò nhiệm vụ định dạng xml markdown"
   }
  },
  "ui": {
@@ -186,5 +188,6 @@
    "tp_study_fmt": "Bảng gồm tuần, chủ đề, bài tập",
    "tp_study_tone": "Khích lệ, cụ thể"
   }
- }
+ },
+ "cat": "prompt"
 }
