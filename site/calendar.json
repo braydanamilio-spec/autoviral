@@ -572,7 +572,7 @@
    "topic": "n8n-tutorial-beginners",
    "lang": "vi",
    "publish_at": "2026-12-03T01:00",
-   "title": "n8n là gì? Cách dùng n8n cho người mới bắt đầu",
+   "title": "n8n là gì? Dựng workflow báo cáo tuần đầu tiên",
    "value": "A pre-activation checklist, a copy-paste de-duplication snippet for the n8n Code node and a cloud vs self-host decision table that flags licence limits.",
    "file": "n8n-la-gi-cach-dung-cho-nguoi-moi.md"
   },
@@ -580,7 +580,7 @@
    "topic": "prompt-engineering-guide",
    "lang": "vi",
    "publish_at": "2026-12-03T01:00",
-   "title": "Cách viết prompt cho ChatGPT, Gemini, Claude hiệu quả",
+   "title": "Cách viết prompt: thí nghiệm năm bước tự chạy",
    "value": "A copy-paste prompt skeleton with delimiters and few-shot slots plus a ten-minute five-input test routine that turns prompt tweaking into a repeatable check.",
    "file": "cach-viet-prompt-chatgpt-gemini-claude.md"
   },
@@ -588,7 +588,7 @@
    "topic": "best-free-ai-tools",
    "lang": "vi",
    "publish_at": "2026-12-03T01:00",
-   "title": "Công cụ AI miễn phí tốt nhất cho một tuần làm việc",
+   "title": "Công cụ AI miễn phí: so sánh ba bộ công cụ",
    "value": "A copy-paste fallback-ladder template for free AI tiers plus decision rules for when free stops being worth it, with every pricing claim checked against the official pages.",
    "file": "cong-cu-ai-mien-phi-tot-nhat.md"
   },
@@ -620,7 +620,7 @@
    "topic": "best-free-ai-tools",
    "lang": "en",
    "publish_at": "2026-12-03T14:00",
-   "title": "Best Free AI Tools: A Zero-Budget Weekly Workflow",
+   "title": "Best Free AI Tools: Three Free Stacks Compared",
    "value": "A reusable tool-card template and decision table for building a free AI stack that survives plan changes, plus honest limits of free tiers.",
    "file": "best-free-ai-tools.md"
   },
@@ -628,7 +628,7 @@
    "topic": "prompt-engineering-guide",
    "lang": "en",
    "publish_at": "2026-12-03T14:00",
-   "title": "Prompt Engineering for Beginners: A Practical Guide",
+   "title": "Prompt Engineering for Beginners: A 5-Prompt Test",
    "value": "A delimited prompt template and a five-minute eval routine that turn beginner prompt tweaking into repeatable testing.",
    "file": "prompt-engineering-guide.md"
   },
@@ -636,7 +636,7 @@
    "topic": "n8n-tutorial-beginners",
    "lang": "en",
    "publish_at": "2026-12-03T14:00",
-   "title": "n8n Tutorial for Beginners: Build Your First Workflow",
+   "title": "n8n Tutorial for Beginners: Build a Weekly Report",
    "value": "An error-workflow setup, a fail-loudly Code node snippet and a stated-assumptions break-even calculation for deciding whether a chore is worth automating.",
    "file": "n8n-tutorial-beginners.md"
   },
@@ -644,7 +644,7 @@
    "topic": "ai-tools-for-students",
    "lang": "vi",
    "publish_at": "2026-12-04T01:00",
-   "title": "Công cụ AI cho sinh viên: dùng thế nào để học thật",
+   "title": "Công cụ AI cho sinh viên: 6 lầm tưởng và sự thật",
    "value": "A role-assignment table that says which part of thinking AI may do, a copy-paste Socratic tutor prompt, and a five-minute citation verification routine.",
    "file": "cong-cu-ai-cho-sinh-vien.md"
   },
@@ -676,7 +676,7 @@
    "topic": "ai-tools-for-students",
    "lang": "en",
    "publish_at": "2026-12-04T14:00",
-   "title": "AI Tools for Students: Study Smarter Without Cheating",
+   "title": "AI Tools for Students: 6 Myths vs Facts",
    "value": "A green/amber/red decision table, an AI-use log with disclosure line, and study-habit failure modes that keep AI from doing the thinking.",
    "file": "ai-tools-for-students.md"
   },
@@ -748,7 +748,7 @@
    "topic": "chatgpt-vs-claude-coding",
    "lang": "en",
    "publish_at": "2026-12-06T14:00",
-   "title": "ChatGPT vs Claude for Coding: One Bug, Two Assistants",
+   "title": "ChatGPT vs Claude for Coding: Run the Test Yourself",
    "value": "A repeatable branch-per-assistant runbook with a pre-written acceptance test and scoring sheet instead of a vibes-based verdict.",
    "file": "chatgpt-vs-claude-coding.md"
   },
@@ -828,7 +828,7 @@
    "topic": "ai-resume-builder",
    "lang": "vi",
    "publish_at": "2026-12-09T01:00",
-   "title": "AI viết CV xin việc: viết lại CV trung thực, dễ đọc",
+   "title": "AI viết CV xin việc: 7 lỗi khiến CV thiếu trung thực",
    "value": "A copy-paste CV-editing prompt that forces line-by-line source tracing to your own notes, plus a list of the specific ways AI quietly inflates a CV and a rule for when not to use AI at all.",
    "file": "ai-viet-cv-xin-viec.md"
   },
@@ -860,7 +860,7 @@
    "topic": "ai-resume-builder",
    "lang": "en",
    "publish_at": "2026-12-09T14:00",
-   "title": "AI Resume Builder: Rewrite Your CV Honestly in 6 Steps",
+   "title": "AI Resume Builder: 7 Mistakes That Make a CV Untrue",
    "value": "A claim-audit workflow for AI-edited CVs (evidence ledger, [NUMBER?] placeholders, second-pass unsupported-claim prompt) plus a decision table for tailoring versus keeping one master CV.",
    "file": "ai-resume-builder.md"
   },
@@ -940,7 +940,7 @@
    "topic": "ai-for-research-papers",
    "lang": "vi",
    "publish_at": "2026-12-12T01:00",
-   "title": "AI đọc và tóm tắt bài báo khoa học theo từng lớp",
+   "title": "AI đọc bài báo khoa học: lỗi thường gặp và cách sửa",
    "value": "A verbatim-quote extraction prompt plus a runnable Crossref DOI/title check (curl) that catches fabricated or mismatched citations, with a decision table for paste vs upload vs RAG tool.",
    "file": "ai-doc-tom-tat-bai-bao-khoa-hoc.md"
   },
@@ -1268,7 +1268,7 @@
    "topic": "ai-for-youtube-creators",
    "lang": "vi",
    "publish_at": "2026-12-21T01:00",
-   "title": "AI cho người làm YouTube: từ ý tưởng đến kịch bản, tiêu đề",
+   "title": "8 lỗi khi dùng AI làm YouTube và cách sửa",
    "value": "A voice-matching script prompt with a built-in 'my own story goes here' slot, a pre-publish checklist covering facts, AI disclosure and licensing, and a decision table for which AI uses need YouTube disclosure.",
    "file": "ai-cho-nguoi-lam-youtube.md"
   },
@@ -1308,7 +1308,7 @@
    "topic": "claude-md-project-setup",
    "lang": "vi",
    "publish_at": "2026-12-22T01:00",
-   "title": "Cấu hình Claude Code cho dự án với CLAUDE.md từng bước",
+   "title": "Mổ xẻ một tệp CLAUDE.md: sửa từng dòng",
    "value": "A decision table for what belongs in CLAUDE.md vs path-scoped rules vs skills vs hooks, plus a copy-paste protect-files hook that actually enforces what CLAUDE.md can only request.",
    "file": "cau-hinh-claude-code-voi-claude-md.md"
   },
@@ -1340,7 +1340,7 @@
    "topic": "ai-presentations",
    "lang": "vi",
    "publish_at": "2026-12-23T01:00",
-   "title": "AI làm PowerPoint và slide: từ dàn ý đến bộ slide gọn",
+   "title": "Mini-project: AI làm PowerPoint từ dàn ý trong 1 giờ",
    "value": "A slide-budget formula and a one-prompt outline-to-slides template with [need data] placeholders, plus a decision table for chat assistant vs built-in deck AI, including the verified Gemini-in-Slides English/desktop-only limit that Vietnamese readers usually miss.",
    "file": "ai-lam-powerpoint-va-slide.md"
   },
@@ -1380,7 +1380,7 @@
    "topic": "automate-email-with-n8n",
    "lang": "vi",
    "publish_at": "2026-12-24T01:00",
-   "title": "Tự động hóa email với n8n và AI: hộp thư tự phân loại",
+   "title": "Email n8n và AI lỗi: tra theo triệu chứng và cách sửa",
    "value": "A copy-paste n8n Code-node guard that forces any AI output into a closed label set with a safe default, a loop-prevention Gmail search filter, and a volume-based cost estimate template, for an approval-gated email triage workflow.",
    "file": "tu-dong-hoa-email-voi-n8n-va-ai.md"
   },
@@ -1452,7 +1452,7 @@
    "topic": "prompt-templates-for-work",
    "lang": "vi",
    "publish_at": "2026-12-26T01:00",
-   "title": "Prompt mẫu cho công việc văn phòng: 7 khung dùng lại",
+   "title": "Prompt mẫu cho công việc văn phòng: 8 khung dùng lại",
    "value": "A versioned prompt skeleton with data delimiters and an injection-resistant constraint, plus a three-case test routine so prompt edits do not silently make results worse.",
    "file": "prompt-mau-cho-cong-viec-van-phong.md"
   },
@@ -1492,7 +1492,7 @@
    "topic": "free-ai-video-tools",
    "lang": "vi",
    "publish_at": "2026-12-27T01:00",
-   "title": "AI làm video miễn phí: quy trình và giới hạn thật",
+   "title": "AI làm video miễn phí: so sánh 3 nguồn hình ảnh",
    "value": "A quota-budget formula with stated assumptions, a clip-vs-still decision table, and a provenance log template for free AI video work.",
    "file": "ai-lam-video-mien-phi.md"
   },
@@ -1564,7 +1564,7 @@
    "topic": "ai-content-writing-workflow",
    "lang": "vi",
    "publish_at": "2026-12-29T01:00",
-   "title": "Quy trình viết content bằng AI: AI nháp, bạn duyệt",
+   "title": "Quy trình viết content bằng AI: 10 sai lầm và cách sửa",
    "value": "A claim-ledger table and an extraction prompt that turn fact-checking into a repeatable step, plus a decision table for whether the AI or the human drafts first.",
    "file": "quy-trinh-viet-content-bang-ai.md"
   },
@@ -1596,7 +1596,7 @@
    "topic": "ai-content-writing-workflow",
    "lang": "en",
    "publish_at": "2026-12-29T14:00",
-   "title": "AI Writing Workflow for Blog Posts: Draft, Verify, Own",
+   "title": "AI Writing Workflow for Blog Posts: Common Mistakes",
    "value": "A copy-paste claim ledger plus a runnable link-check one-liner, and a table of which writing steps to delegate to AI and which never to.",
    "file": "ai-writing-workflow-blog.md"
   },
@@ -1612,7 +1612,7 @@
    "topic": "free-ai-image-generators",
    "lang": "vi",
    "publish_at": "2026-12-30T01:00",
-   "title": "AI tạo ảnh miễn phí: cách dùng và lưu ý giấy phép",
+   "title": "AI tạo ảnh miễn phí: 6 lầm tưởng, đối chiếu nguồn",
    "value": "A source-choice table (AI vs stock vs own photo), a reusable image prompt that suppresses fake text, and a per-image licence log template.",
    "file": "ai-tao-anh-mien-phi.md"
   },
@@ -1620,7 +1620,7 @@
    "topic": "free-ai-image-generators",
    "lang": "en",
    "publish_at": "2026-12-30T14:00",
-   "title": "Free AI Image Generator Guide: Usable Images, Clear Licences",
+   "title": "Free AI Image Generators: 6 Myths, Checked",
    "value": "A copy-paste provenance log for AI images and a decision table for when to generate, use stock or make an original instead, with licence checks tied to the plan you used.",
    "file": "free-ai-image-generator-guide.md"
   },
@@ -1636,7 +1636,7 @@
    "topic": "choosing-an-ai-model",
    "lang": "vi",
    "publish_at": "2026-12-31T01:00",
-   "title": "Chọn mô hình AI nào cho công việc: đi từ nhiệm vụ",
+   "title": "Chọn mô hình AI nào? Cây quyết định theo nhiệm vụ",
    "value": "A scoring sheet, an explicit-assumption cost formula and a small-first routing pattern for choosing a model from real tasks instead of release news.",
    "file": "chon-mo-hinh-ai-nao-cho-cong-viec.md"
   },
@@ -1668,7 +1668,7 @@
    "topic": "choosing-an-ai-model",
    "lang": "en",
    "publish_at": "2026-12-31T14:00",
-   "title": "Which AI Model to Use? A Task-to-Model Decision Path",
+   "title": "Which AI Model to Use? A Decision Tree by Task",
    "value": "A cost-per-month calculation with stated placeholder prices, a copy-paste scoring sheet and an expected-cost-of-errors rule for deciding when to pay for a bigger model.",
    "file": "which-ai-model-to-use.md"
   },
@@ -1676,7 +1676,7 @@
    "topic": "ai-learning-roadmap",
    "lang": "vi",
    "publish_at": "2027-01-01T01:00",
-   "title": "Lộ trình học AI cho người mới: kế hoạch 30 ngày thực hành",
+   "title": "Lộ trình học AI: tự dựng kế hoạch 30 ngày trong 1 giờ",
    "value": "A 30-day path where every week ends in a deliverable, plus a measurement sheet that counts checking time and a catch-up plan for falling behind.",
    "file": "lo-trinh-hoc-ai-cho-nguoi-moi.md"
   },
@@ -1700,7 +1700,7 @@
    "topic": "ai-learning-roadmap",
    "lang": "en",
    "publish_at": "2027-01-01T14:00",
-   "title": "AI Learning Roadmap for Beginners: A 30-Day Plan",
+   "title": "AI Learning Roadmap: Build Your 30-Day Plan in 1 Hour",
    "value": "A time-budget calculation, a copy-paste learning log with a verify-it-worked column, and a decision table for choosing the next 30 days (use, automate or build).",
    "file": "ai-learning-roadmap-for-beginners.md"
   }

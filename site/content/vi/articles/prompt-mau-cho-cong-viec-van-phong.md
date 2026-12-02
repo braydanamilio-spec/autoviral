@@ -17,14 +17,14 @@ level: Người mới bắt đầu
 value: A versioned prompt skeleton with data delimiters and an injection-resistant constraint, plus a three-case test routine so prompt edits do not silently make results worse.
 verified: 2026-12-02
 format: catalog
-opening: number-from-a-source
+opening: question
 ---
 
-Hướng dẫn prompt của OpenAI mô tả một thông điệp dành cho nhà phát triển thường gồm bốn phần: Identity (vai trò), Instructions (chỉ dẫn), Examples (ví dụ) và Context (ngữ cảnh) ([hướng dẫn prompt engineering của OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)). Đó là toàn bộ ý tưởng của **prompt mẫu cho công việc văn phòng**: một prompt là tài liệu nhỏ có các phần, và các phần đó dùng lại được. Dưới đây là danh mục tám khung điền chỗ trống cho những việc nhiều người lặp lại hằng tuần. Mỗi khung có cùng một bố cục: dùng khi nào, khung mẫu, và một biến thể. Cả tám đều chạy được trên ChatGPT, Claude và Gemini.
+Bạn đã gõ lại gần như cùng một yêu cầu cho AI bao nhiêu lần trong tháng này: báo cáo tuần, email khó nói, biên bản họp? Nếu câu trả lời là "nhiều hơn ba lần", bạn không cần viết prompt mới mà cần một khung lưu sẵn. Dưới đây là danh mục **prompt mẫu cho công việc văn phòng**: tám khung điền chỗ trống, mỗi khung có cùng bố cục gồm dùng khi nào, khung mẫu và một biến thể. Cả tám đều chạy được trên ChatGPT, Claude và Gemini.
 
 ## Cách đọc danh mục
 
-Mọi khung đều có năm ô: tình huống, nhiệm vụ, ngữ cảnh, ràng buộc và định dạng đầu ra. Phần trong ngoặc vuông là chỗ bạn điền. Hướng dẫn của [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) và [Google](https://aistudio.google.com/docs/prompting-strategies) đều khuyên cùng một điều: nói rõ mục tiêu, cho ngữ cảnh, chỉ định định dạng và thử lại nhiều lần. Khung mẫu chỉ là cách ghi sẵn những lời khuyên đó. Nếu cần nền tảng, đọc [cách viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
+Hướng dẫn prompt của OpenAI mô tả một thông điệp dành cho nhà phát triển thường gồm bốn phần: Identity (vai trò), Instructions (chỉ dẫn), Examples (ví dụ) và Context (ngữ cảnh). Nghĩa là một prompt là tài liệu nhỏ có các phần, và các phần đó dùng lại được. Mọi khung bên dưới đều có năm ô: tình huống, nhiệm vụ, ngữ cảnh, ràng buộc và định dạng đầu ra. Phần trong ngoặc vuông là chỗ bạn điền. Hướng dẫn của [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) và [Google](https://aistudio.google.com/docs/prompting-strategies) đều khuyên cùng một điều: nói rõ mục tiêu, cho ngữ cảnh, chỉ định định dạng và thử lại nhiều lần. Khung mẫu chỉ là cách ghi sẵn những lời khuyên đó. Nếu cần nền tảng, đọc [cách viết prompt tốt hơn](@guide:prompts) và [hướng dẫn prompt engineering](@guide:prompt-engineering-guide).
 
 Khung gốc để cắt ra tám khung bên dưới:
 

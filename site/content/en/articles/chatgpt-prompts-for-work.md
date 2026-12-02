@@ -17,10 +17,10 @@ level: Beginner
 verified: 2026-12-02
 value: A hardened, copy-paste prompt skeleton with delimiters and a claims-to-verify list, plus a decision table for one-off prompt vs template vs standing instructions.
 format: catalog
-opening: number-from-a-source
+opening: question
 ---
 
-OpenAI's prompt guidance describes a typical developer message as having four sections: Identity, Instructions, Examples and Context ([OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)). That is the whole idea behind **ChatGPT prompts for work**: a prompt is a small document with parts, and parts can be reused. Below is a catalog of eight fill-in-the-blank templates for tasks many people repeat weekly. Each one has the same block: when to use it, the template, and one variation. They also work in Claude and Gemini.
+Why do you retype nearly the same request every Monday, when the parts that change are only the notes you paste in? That is the whole idea behind **ChatGPT prompts for work**: a prompt is a small document with parts, and parts can be reused. OpenAI's guidance describes a typical developer message as having four sections: Identity, Instructions, Examples and Context ([OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)). Below is a catalog of eight fill-in-the-blank templates for tasks many people repeat weekly. Each one has the same block: when to use it, the template, and one variation. They also work in Claude and Gemini.
 
 ## How to read the catalog
 

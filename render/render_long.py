@@ -283,6 +283,7 @@ def thumbnail(S, out):
     im.save(out); return out
 
 # ---------- audio ----------
+WORDFILES = {}
 def scene_audio(i, sc, S, work, cache):
     if sc["v"] == "chapter" or not sc.get("say"): return None, 0.0
     import tts
@@ -290,6 +291,10 @@ def scene_audio(i, sc, S, work, cache):
     if not mp3: return None, 0.0
     w = f"{work}/a{i:03d}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "44100", "-ac", "1", w], check=True)
+    if os.environ.get("TTS_WORDS") == "1" and used != "elevenlabs" and not os.path.exists(mp3 + ".words.json"):   # word timestamps for karaoke (faster-whisper), cached beside the mp3
+        try: json.dump(tts.word_times(mp3, S["lang"], sc["say"]), open(mp3 + ".words.json", "w"), ensure_ascii=False)
+        except Exception as e: print("[tts] word timestamps failed:", repr(e)[:160])
+    WORDFILES[i] = mp3 + ".words.json"
     return w, tts.duration(w)
 
 def fmt_t(s): return f"{int(s // 3600):02d}:{int(s // 60 % 60):02d}:{int(s % 60):02d},{int(s % 1 * 1000):03d}"
@@ -298,6 +303,7 @@ def render_full(src, outdir, audio_only=False):
     S = json.load(open(src)); slug = os.path.basename(src).split(".")[0] + "." + S["lang"]
     os.makedirs(outdir, exist_ok=True); work = tempfile.mkdtemp(prefix="long_")
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "audio-long")
+    import time as _t; T0 = _t.time(); TM = {}
     items = flatten(S); durs, wavs = [], []
     shard = next((sys.argv[k + 1] for k, x in enumerate(sys.argv) if x == "--shard"), None)   # "i/N": synthesise only scenes with idx % N == i (parallel TTS jobs)
     for i, sc in enumerate(items):
@@ -307,8 +313,13 @@ def render_full(src, outdir, audio_only=False):
     total = sum(durs); ok = all(w for w, s in zip(wavs, items) if s["v"] != "chapter" and s.get("say")) or bool(shard)
     print(f"{slug}: {len(items)} scenes, {total:.0f}s, voice={'ok' if ok else 'MISSING'}")
     if not ok and "--allow-silent" not in sys.argv: sys.exit("ERROR: voice missing for some scenes (refusing to publish a silent video; use --allow-silent to override)")
+    TM["voice (synth/cache)"] = _t.time() - T0
     import tts; tts.write_summary()
-    if audio_only: return
+    def timings():
+        f = os.environ.get("GITHUB_STEP_SUMMARY"); line = " | ".join(f"{k}: {v:.0f}s" for k, v in TM.items()); print("[time]", line)
+        if f: open(f, "a").write(f"### {slug} timings\n{line}\n")
+    if audio_only: timings(); return
+    T1 = _t.time()
     starts = [sum(durs[:i]) for i in range(len(durs))]
     ticks = [starts[i] / total for i, s in enumerate(items) if s["v"] == "chapter"]
     # per-chapter segments
@@ -351,7 +362,12 @@ def render_full(src, outdir, audio_only=False):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/segs.txt", "-c", "copy", "-movflags", "+faststart", mp4], check=True)
     with open(os.path.join(outdir, slug + ".srt"), "w") as f:
         for n, (a, b, t) in enumerate(srt, 1): f.write(f"{n}\n{fmt_t(a)} --> {fmt_t(b)}\n{t}\n\n")
-    thumbnail(S, os.path.join(outdir, slug + ".thumb.png")); print("done", mp4)
+    thumbnail(S, os.path.join(outdir, slug + ".thumb.png")); TM["frames + encode"] = _t.time() - T1
+    words = []
+    for i, f in WORDFILES.items():
+        if os.path.exists(f): words += [[w, round(a + starts[i], 3), round(b + starts[i], 3)] for w, a, b in json.load(open(f))]
+    if words: json.dump(words, open(os.path.join(outdir, slug + ".words.json"), "w"), ensure_ascii=False)
+    timings(); print("done", mp4)
 
 def main():
     a = sys.argv[1:]

@@ -16,84 +16,81 @@ related: safety, hallucination, is-chatgpt-safe, best-free-ai-tools
 level: Người mới bắt đầu
 value: A risk table separating account takeover, training use, retention and injection, plus a runnable local redaction script for Vietnamese phone numbers, emails and 12-digit IDs.
 verified: 2026-12-02
+format: checklist
+opening: myth
 ---
 
-Tối chủ nhật, anh Dũng mở lại lịch sử ChatGPT để tìm một đoạn email cũ và giật mình. Trong hàng chục cuộc trò chuyện có bảng lương nhóm, một đoạn hợp đồng với khách, thậm chí cả ảnh chụp giấy tờ anh nhờ AI "đọc giúp". Anh chưa từng nghĩ mình đã đưa nhiều thứ nhạy cảm đến vậy. Điều anh cần không phải bỏ AI, mà là một buổi rà soát ngắn.
+Có một niềm tin quen thuộc: "mình tắt huấn luyện rồi nên cuộc trò chuyện là riêng tư." Tắt công tắc cải thiện mô hình chỉ thay đổi cách các cuộc trò chuyện *sau này* có thể được dùng. Nó không xóa những cuộc đã lưu, không ẩn chúng khỏi mọi hệ thống và không bảo vệ tài khoản khi người khác đăng nhập được. Bài này là danh sách **bảo mật dữ liệu khi dùng AI** để rà soát trong khoảng mười phút cho những tài khoản bạn đã có, chia nhóm để bạn đánh dấu từng mục. Giao diện thay đổi thường xuyên, vì vậy hãy coi tên mục là từ khóa để tìm, và đối chiếu với trang trợ giúp hiện hành của nhà cung cấp.
 
-Bài này là bản hướng dẫn **bảo mật dữ liệu khi dùng AI** trong khoảng mười phút, dành cho những tài khoản bạn đã có. Mình không yêu cầu bạn cài thêm công cụ nào. Bạn chỉ cần mở phần cài đặt, kiểm tra vài mục và đặt ra vài quy tắc cho chính mình. Giao diện các ứng dụng thay đổi thường xuyên, vì vậy hãy xem mỗi bước là "tìm mục tương đương" nếu tên gọi khác đi.
+Không cài đặt nào khiến việc chia sẻ dữ liệu nhạy cảm hết rủi ro. Cách bảo vệ riêng tư tốt nhất vẫn là không dán thứ mà bạn không chịu nổi nếu bị lộ. Tư duy này nằm trong [dùng AI an toàn](@guide:safety) và bài [ChatGPT có an toàn không](@guide:is-chatgpt-safe).
 
-## Dữ liệu của bạn đi đâu khi bạn gõ vào chatbot
+## Danh sách rà soát
 
-Khi bạn gửi một tin nhắn, nội dung được gửi đến máy chủ của nhà cung cấp để mô hình xử lý. Từ đó có bốn câu hỏi bạn nên biết trả lời:
+Hẹn giờ mười phút và đi qua từng nhóm cho mọi trợ lý bạn dùng.
 
-- **Lưu bao lâu?** Lịch sử có hiện trong tài khoản của bạn và có thể được giữ thêm một thời gian vì lý do vận hành hoặc an toàn.
-- **Có dùng để cải thiện mô hình không?** Nhiều dịch vụ cho người dùng cá nhân có công tắc cho việc này, mặc định có thể khác nhau tùy sản phẩm và thời điểm.
-- **Ai có thể xem?** Nhân viên được ủy quyền hoặc người đánh giá có thể xem một số nội dung trong điều kiện nhất định, tùy chính sách.
-- **Ai quản lý tài khoản?** Tài khoản công việc hoặc trường học thường do quản trị viên điều khiển cài đặt dữ liệu, không phải bạn.
+### Nhóm 1: Tài khoản
 
-Mình không nêu con số cụ thể về thời gian lưu cho từng dịch vụ vì chúng thay đổi. Hãy đọc trang trợ giúp hiện hành của từng nhà cung cấp: [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt), [Anthropic](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings) và [Google Gemini](https://support.google.com/gemini/answer/13278892).
+- [ ] Tôi biết đây là tài khoản cá nhân, công việc hay trường học. Gói doanh nghiệp thường theo điều khoản riêng và quản trị viên có thể kiểm soát một số cài đặt.
+- [ ] Tôi đã đóng các tài khoản AI không còn dùng (liệt kê qua hộp thư hoặc trình quản lý mật khẩu).
+- [ ] Mỗi tài khoản có mật khẩu riêng, mạnh, và đã bật xác thực hai bước.
+- [ ] Tôi đã gỡ các liên kết chia sẻ không còn cần.
+- [ ] Tôi đã xem lại ứng dụng, plugin, tiện ích trình duyệt được cấp quyền và bỏ cái không dùng; ưu tiên quyền chỉ đọc.
+- [ ] Tôi đã xem quyền micro, camera, ảnh trên điện thoại của ứng dụng AI.
 
-## Bước 1: Liệt kê tài khoản AI bạn đang có
+### Nhóm 2: Huấn luyện và bộ nhớ
 
-1. Mở trình quản lý mật khẩu hoặc hộp thư, tìm email chào mừng từ các dịch vụ AI.
-2. Ghi ra: dịch vụ, email đăng ký, tài khoản cá nhân hay công việc.
-3. Xóa hoặc đóng những tài khoản bạn không còn dùng, vì mỗi tài khoản cũ là một nơi còn dữ liệu.
-4. Bật xác thực hai bước cho tài khoản nào hỗ trợ, và dùng mật khẩu riêng cho từng nơi.
+- [ ] Tôi đã tìm công tắc "cải thiện mô hình" và chọn có chủ đích.
+- [ ] Tôi đã tìm cài đặt bộ nhớ (memory) và quyết định có muốn cá nhân hóa giữa các cuộc trò chuyện không.
+- [ ] Tôi biết chế độ trò chuyện tạm thời hoặc ẩn danh nằm ở đâu và dùng nó cho câu hỏi nhạy cảm một lần.
 
-Đây là bước nhàm chán nhưng cho hiệu quả lớn nhất, vì một tài khoản bị chiếm quyền sẽ lộ toàn bộ lịch sử trò chuyện.
+### Nhóm 3: Lịch sử
 
-## Bước 2: Xem cài đặt dữ liệu của từng dịch vụ
+- [ ] Tôi đã quyết định lịch sử giữ bao lâu và bật tự động xóa nếu dịch vụ có.
+- [ ] Tôi đã xóa các cuộc trò chuyện cũ chứa thông tin cá nhân.
+- [ ] Tôi đã xem mục quản lý tệp để xóa các file từng tải lên.
+- [ ] Tôi hiểu xóa một cuộc trò chuyện nghĩa là nó biến mất khỏi tầm nhìn của tôi, chưa chắc biến mất khỏi mọi nơi cùng lúc.
 
-Mỗi nhà cung cấp đặt tên khác nhau. Bảng sau mô tả những mục cần tìm theo trang trợ giúp công khai của họ tại thời điểm viết, bạn hãy đối chiếu với giao diện thực tế.
+### Nhóm 4: Thói quen
 
-| Dịch vụ | Mục cần tìm | Điều cần kiểm tra |
+- [ ] Tôi đã viết danh sách "không dán": mật khẩu, mã OTP, số thẻ, số căn cước, khóa API, dữ liệu sức khỏe của người khác, hợp đồng có điều khoản bảo mật.
+- [ ] Tôi ẩn danh tên, số điện thoại, địa chỉ, mã đơn hàng trước khi dán (script ở phần dưới).
+- [ ] Tôi chỉ dán đoạn cần thiết, không dán cả file.
+- [ ] Với việc ở công ty, tôi làm theo chính sách dùng AI của công ty trước.
+- [ ] Tôi đặt nhắc nhở ba tháng một lần để rà lại.
+
+## Cài đặt nằm ở đâu theo từng dịch vụ
+
+Tên mục lấy từ trang trợ giúp của các hãng tại thời điểm viết và từng bị đổi tên.
+
+| Dịch vụ | Mục cần tìm | Trang trợ giúp nói gì | Nguồn |
+| --- | --- | --- | --- |
+| ChatGPT | Settings, Data Controls | Với gói cá nhân Free, Plus, Pro, việc chia sẻ để cải thiện mô hình mặc định bật; tắt "Improve the model for everyone" mà vẫn giữ lịch sử. Bộ nhớ là công tắc riêng. Temporary Chat không vào lịch sử, bộ nhớ hay cải thiện mô hình, nhưng có thể được giữ tới 30 ngày vì an toàn. | [OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) |
+| Claude | Settings, Privacy | Với gói cá nhân, bạn chọn có cho phép cuộc trò chuyện dùng để cải thiện Claude hay không (tên mục có thể đổi). Gói công việc và API theo điều khoản riêng. | [Anthropic](https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-privacy-settings) |
+| Gemini | Gemini Apps Activity | Bật hoặc tắt việc lưu hoạt động vào tài khoản Google, đặt thời gian tự xóa, quản lý ứng dụng kết nối. Tài khoản công việc hoặc trường học có thể do quản trị viên quyết định. | [Google](https://support.google.com/gemini/answer/13278892) |
+
+Theo trang trợ giúp hiện hành (kiểm tra ngày 2026-12-02), Gemini mặc định tự xóa hoạt động cũ hơn 18 tháng và cho đổi sang 3 hoặc 36 tháng. Các mức này đổi theo thời gian, hãy xem lại trang gốc.
+
+## Mỗi công tắc làm gì và không làm gì
+
+| Công tắc | Thường làm | Không làm |
 | --- | --- | --- |
-| ChatGPT | Settings, rồi Data Controls | Công tắc "Improve the model for everyone", cùng chế độ Temporary Chat cho cuộc trò chuyện không lưu vào lịch sử |
-| Claude | Settings, rồi Privacy | Công tắc cho phép dùng cuộc trò chuyện để cải thiện mô hình (tên mục có thể thay đổi) và các chế độ riêng tư của ứng dụng nếu có |
-| Gemini | Gemini Apps Activity | Bật hoặc tắt hoạt động, thời gian tự động xóa, kiểm soát các ứng dụng được kết nối |
+| Tắt cải thiện mô hình | Ngăn các cuộc trò chuyện mới dùng để huấn luyện | Rút lại dữ liệu đã dùng hoặc đã lưu |
+| Tắt bộ nhớ | Ngừng cá nhân hóa giữa các cuộc | Tự xóa các cuộc trò chuyện cũ |
+| Trò chuyện tạm thời, ẩn danh | Bỏ qua bộ nhớ và việc huấn luyện | Khiến nội dung vô hình với mọi hệ thống |
+| Xóa cuộc trò chuyện | Gỡ khỏi tầm nhìn và lịch sử của bạn | Bảo đảm xóa tức thì ở mọi nơi |
+| Bảo mật tài khoản mạnh | Chống người khác đăng nhập thay bạn | Kiểm soát nhà cung cấp xử lý dữ liệu ra sao |
 
-Một vài lưu ý rút ra từ trang trợ giúp của các hãng:
+## Đi sâu hơn: phân loại trước, ẩn danh sau
 
-- Tắt công tắc cải thiện mô hình thường áp dụng cho các cuộc trò chuyện mới. Dữ liệu đã dùng trước đó có thể không được rút lại, như Anthropic nêu về dữ liệu đã nằm trong quá trình huấn luyện.
-- Trò chuyện tạm thời hoặc ẩn danh có thể không xuất hiện trong lịch sử, nhưng vẫn có thể được giữ trong thời gian ngắn vì lý do an toàn hoặc vận hành. Hãy đọc kỹ mô tả của từng hãng thay vì cho rằng "không lưu là biến mất ngay".
-- Với tài khoản Google Workspace hoặc trường học, quản trị viên có thể quyết định cài đặt hoạt động Gemini.
-- Các gói doanh nghiệp thường có điều khoản dữ liệu khác với gói cá nhân. OpenAI, chẳng hạn, mô tả riêng chính sách cho gói Business và Enterprise.
+Cài đặt chỉ có ích khi bạn biết mình đang bảo vệ gì. Quy tắc ba màu giúp quyết định trong vài giây:
 
-## Bước 3: Rà soát kết nối và quyền truy cập
+| Màu | Ví dụ | Quy tắc |
+| --- | --- | --- |
+| Xanh | Văn bản công khai, bài do chính bạn đã đăng | Dán thoải mái |
+| Vàng | Ghi chú nội bộ, tên người, bản nháp, mọi thứ về khách hàng | Ẩn danh, dùng chế độ tạm thời hoặc tài khoản công việc được duyệt |
+| Đỏ | Mật khẩu, số thẻ, số căn cước, dữ liệu sức khỏe, dữ liệu chịu quy định hoặc hợp đồng bảo mật | Không bao giờ dán vào chatbot cá nhân |
 
-Nhiều trợ lý cho phép kết nối với email, lịch, ổ đĩa hoặc ứng dụng nhắn tin. Càng nhiều quyền, càng nhiều dữ liệu có thể bị đọc, và càng nhiều đường để một chỉ dẫn độc hại đi vào. Hãy kiểm tra:
-
-- Những ứng dụng, tiện ích mở rộng hoặc plugin nào đang được cấp quyền, bỏ cái bạn không dùng.
-- Quyền đọc hay quyền ghi, ưu tiên quyền chỉ đọc nếu có thể.
-- Tiện ích trình duyệt AI: chúng có thể đọc nội dung các trang bạn đang xem, nên chỉ cài từ nguồn đáng tin.
-- Quyền truy cập micro, camera và ảnh trên điện thoại cho ứng dụng AI.
-
-Khi một trợ lý có khả năng hành động như gửi thư hay sửa file, hãy giữ bước xác nhận của bạn. Bài [AI agent là gì](@guide:agents) giải thích vì sao rủi ro tăng khi AI có quyền hành động.
-
-## Bước 4: Dọn lịch sử cũ
-
-1. Mở danh sách cuộc trò chuyện, xem nhanh và xóa những cuộc có thông tin nhạy cảm.
-2. Dùng tùy chọn tự động xóa nếu dịch vụ có, ví dụ Gemini cho phép chọn khoảng thời gian tự xóa hoạt động.
-3. Với các file đã tải lên, kiểm tra có mục quản lý tệp để xóa không.
-4. Nếu cần xóa toàn bộ, tìm tùy chọn xóa dữ liệu hoặc xuất dữ liệu trong phần cài đặt tài khoản, rồi đọc kỹ thông báo vì có thể không hoàn tác được.
-
-## Bước 5: Đặt quy tắc "đừng dán cái này"
-
-Cài đặt chỉ giúp một phần. Thói quen mới là lớp bảo vệ chính. Hãy dán ba cột này lên màn hình hoặc ghi vào ghi chú:
-
-- **Không dán**: mật khẩu, mã OTP, số thẻ, số căn cước, khóa API, dữ liệu sức khỏe của người khác, hợp đồng có điều khoản bảo mật.
-- **Ẩn danh trước khi dán**: thay tên khách bằng "Khách A", xóa số điện thoại, địa chỉ, mã đơn hàng thật, rồi mới nhờ AI soạn thảo.
-- **Dán được**: văn bản công khai, nháp không nhạy cảm, câu hỏi chung.
-
-Nếu công ty bạn có chính sách dùng AI, hãy làm theo chính sách đó trước tiên. Nếu chưa có, hãy hỏi bộ phận IT hoặc quản lý trước khi đưa dữ liệu khách hàng vào công cụ cá nhân. Bạn có thể đọc thêm trong [dùng AI an toàn](@guide:safety) và bài [ChatGPT có an toàn không](@guide:is-chatgpt-safe).
-
-## Đừng quên rủi ro ngoài quyền riêng tư
-
-Bảo mật không chỉ là chuyện ai thấy dữ liệu của bạn. Câu trả lời của AI cũng có thể sai, và nếu bạn đưa nó vào tài liệu chính thức mà không kiểm tra thì rủi ro nằm ở chính bạn. Hãy đọc [AI bịa thông tin](@guide:hallucination) để nắm cách kiểm tra, và xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools) để cân nhắc điều khoản dữ liệu trước khi chọn công cụ mới. [Khung quản lý rủi ro AI của NIST](https://www.nist.gov/itl/ai-risk-management-framework) là tài liệu tham khảo cho doanh nghiệp muốn có quy trình bài bản hơn.
-
-## Đi sâu hơn: mô hình rủi ro và script ẩn danh trước khi dán
-
-### Bốn kiểu rủi ro, mức xử lý khác nhau
+Bốn kiểu rủi ro cần phân biệt, vì mỗi kiểu có cách xử lý khác nhau:
 
 | Rủi ro | Ví dụ | Cách giảm hợp lý |
 | --- | --- | --- |
@@ -102,11 +99,7 @@ Bảo mật không chỉ là chuyện ai thấy dữ liệu của bạn. Câu tr
 | Lưu giữ vì vận hành, an toàn | Trò chuyện tạm thời vẫn được giữ ngắn hạn | Không dán dữ liệu nhạy cảm dù đã tắt các công tắc |
 | Chỉ dẫn độc hại qua kết nối | Trang web, email chứa lệnh giấu | Giảm quyền kết nối, giữ bước xác nhận của người |
 
-Theo trang trợ giúp hiện hành (kiểm tra ngày 2026-12-02), ChatGPT cho biết cuộc trò chuyện tạm thời có thể được giữ tới 30 ngày vì an toàn, còn Gemini mặc định tự xóa hoạt động cũ hơn 18 tháng và cho đổi sang 3 hoặc 36 tháng. Các mức này đổi theo thời gian, nên hãy xem lại trang gốc.
-
-### Script ẩn danh đơn giản (Python 3, chạy tại máy bạn)
-
-Nó thay email, số điện thoại Việt Nam và số 12 chữ số (như số căn cước) bằng nhãn trước khi bạn dán vào chatbot. Nó không bắt được tên người hay địa chỉ, nên bạn vẫn phải đọc lại.
+Script Python dưới đây chạy ngay trên máy bạn: nó thay email, số điện thoại Việt Nam và số 12 chữ số (như số căn cước) bằng nhãn trước khi bạn dán vào chatbot. Lưu thành `an_danh.py` rồi chạy `python3 an_danh.py < ban_nhap.txt`.
 
 ```python
 import re, sys
@@ -121,26 +114,32 @@ for pattern, label in RULES:
 print(text)
 ```
 
-Dùng: `python3 an_danh.py < ban_nhap.txt`. Thử trên một đoạn giả trước khi tin vào nó.
+Nó không bắt được tên người, địa chỉ hay bí mật viết tự do, nên hãy đọc lại kết quả trước khi dán và thử trên một đoạn giả trước. Đây là lưới an toàn, không phải lời bảo đảm.
 
-### Lỗi thường gặp
+Vài chi tiết hay gây bất ngờ, lấy từ trang trợ giúp của các hãng, kiểm tra ngày 2026-12-02 (điều khoản có thể đổi):
 
-- Ẩn tên khách nhưng để nguyên mã đơn hàng cho phép tra ngược.
-- Tải ảnh chụp giấy tờ lên chỉ để "đọc giúp".
-- Tưởng tài khoản công ty là riêng tư, trong khi quản trị viên có thể có quyền xem theo chính sách.
+- **Tạm thời không có nghĩa là không lưu.** OpenAI cho biết trò chuyện tạm thời có thể được giữ tới 30 ngày vì an toàn, dù không dùng để cải thiện mô hình.
+- **Nút đánh giá có thể giữ cả cuộc trò chuyện.** Trang của [Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) nêu rằng bấm thích hoặc không thích sẽ lưu cuộc trò chuyện liên quan tới năm năm.
+- **Lưu một cuộc tạm thời sẽ đổi trạng thái của nó.** OpenAI ghi rằng cuộc tạm thời được lưu sẽ theo cài đặt thông thường của bạn.
+- **Nội dung dán vào có thể mang chỉ dẫn.** Chữ giấu trong tài liệu hay trang web có thể điều khiển trợ lý (prompt injection). Hãy giữ bước xác nhận khi AI có quyền hành động, xem [AI agent là gì](@guide:agents).
 
-**Khi nào lời khuyên này không áp dụng:** nếu công ty bạn đã có công cụ AI được phê duyệt với hợp đồng xử lý dữ liệu riêng, hãy theo chính sách đó, nó có thể khác các mô tả cho tài khoản cá nhân ở trên. Và với dữ liệu chịu quy định chặt (y tế, tài chính), đừng dựa vào script này.
+Câu trả lời của AI cũng có thể sai, nên hãy kiểm tra bằng cách trong [AI bịa thông tin](@guide:hallucination). Khi chọn công cụ mới, xem điều khoản dữ liệu trong [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools). [Khung quản lý rủi ro AI của NIST](https://www.nist.gov/itl/ai-risk-management-framework) là tài liệu trung lập cho doanh nghiệp muốn quy trình bài bản hơn.
 
-Nếu bạn muốn một bản in sẵn để tick từng mục, hãy tải [checklist dùng AI an toàn](@res:safety) rồi dành mười phút cho mỗi tài khoản. Sau đó, đặt nhắc nhở ba tháng một lần để rà lại.
+Các lỗi thường gặp: ẩn tên khách nhưng để nguyên mã đơn hàng cho phép tra ngược; tải ảnh chụp giấy tờ lên chỉ để "đọc giúp"; tưởng tài khoản công ty là riêng tư trong khi quản trị viên có thể có quyền xem theo chính sách.
+
+**Khi nào lời khuyên này không áp dụng:** nếu công ty bạn đã có công cụ AI được phê duyệt với hợp đồng xử lý dữ liệu riêng, hãy theo chính sách đó, nó có thể khác các mô tả cho tài khoản cá nhân ở trên. Với dữ liệu chịu quy định chặt như y tế, tài chính, đừng dựa vào script này. Và không cài đặt nào giúp được nếu người khác vào được tài khoản của bạn, nên xác thực hai bước đứng đầu.
+
+## Bắt đầu rà soát ngay
+
+Tải [checklist dùng AI an toàn](@res:safety) bản in sẵn, mở cài đặt của từng trợ lý và đánh dấu qua bốn nhóm trong lúc hẹn giờ chạy.
 
 ## Tóm tắt nhanh
 
-- Liệt kê tài khoản AI, đóng cái không dùng và bật xác thực hai bước.
-- Tìm công tắc cải thiện mô hình và chế độ trò chuyện tạm thời trong cài đặt của từng dịch vụ.
-- Kiểm tra các kết nối với email, ổ đĩa, tiện ích mở rộng và bỏ quyền không cần.
-- Xóa lịch sử cũ nhạy cảm và dùng tính năng tự động xóa nếu có.
-- Quy tắc quan trọng nhất: ẩn danh hoặc không dán dữ liệu nhạy cảm.
-- Cài đặt thay đổi theo thời gian, nên hãy rà lại định kỳ.
+- Riêng tư có hai nửa: cài đặt của nhà cung cấp và những gì bạn chọn dán vào.
+- Tìm công tắc huấn luyện, bộ nhớ, lịch sử và chế độ tạm thời ở mỗi trợ lý.
+- Tắt huấn luyện chỉ tác động đến việc dùng về sau, không xóa mọi thứ.
+- Loại tài khoản quan trọng: tài khoản công việc và trường học theo quy tắc khác.
+- Ẩn danh thông tin cá nhân trước khi dán và rà lại cài đặt mỗi ba tháng.
 
 ## Câu hỏi thường gặp
 

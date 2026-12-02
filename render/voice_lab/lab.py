@@ -739,10 +739,10 @@ def cmd_quick():
 
 
 DESIGN = {
-    "en": "Young energetic male tech reviewer, warm and friendly, fast-paced, clear natural American English, confident.",
-    "de": "Young energetic male tech reviewer with a native German accent, warm and friendly, quick pace, natural and clear.",
-    "pt-BR": "Young energetic male tech reviewer with a native Brazilian Portuguese accent, warm and friendly, quick pace, natural and clear.",
-    "fr": "Young energetic male tech reviewer with a native French accent from France, warm and friendly, quick pace, natural and clear.",
+    "en": "Young male tech reviewer, enthusiastic, confident, clear, professional. High energy but never shouting, friendly, natural American English, fast-paced.",
+    "de": "Young male tech reviewer with a native German accent, enthusiastic, confident, clear, professional. High energy but never shouting, friendly, fast-paced.",
+    "pt-BR": "Young male tech reviewer with a native Brazilian Portuguese accent, enthusiastic, confident, clear, professional. High energy but never shouting, friendly, fast-paced.",
+    "fr": "Young male tech reviewer with a native French accent from France, enthusiastic, confident, clear, professional. High energy but never shouting, friendly, fast-paced.",
 }
 Q3NAMES = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "French"}
 

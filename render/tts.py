@@ -16,7 +16,7 @@ API:  synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None,
       word_times(audio, lang, text) -> [(word,start,end)]  (faster-whisper + difflib, for karaoke when provider has no alignment)
       summary() -> text: providers used, chars, ElevenLabs chars this job + month
 CLI:  tts.py --deps script.json | --budget | --sample <lang> [--text T] [--out DIR] [--fmt 9:16] [--fallback] | --words audio lang "text" | <provider> <lang> "text" out.mp3
-Env:  EL_MONTHLY_BUDGET (9000), TTS_ORDER, TTS_NO_ELEVENLABS=1 (sharded jobs), EDGE_RATE, EDGE_VOICE_<LANG>, KOKORO_VOICE_<LANG>, PIPER_MODELS (dir),
+Env:  TTS_CACHE_ONLY=1 (never synthesise; fail loud if audio missing), EL_MONTHLY_BUDGET (9000), TTS_ORDER, TTS_NO_ELEVENLABS=1 (sharded jobs), EDGE_RATE, EDGE_VOICE_<LANG>, KOKORO_VOICE_<LANG>, PIPER_MODELS (dir),
       EL_BUDGET_FILE.
 """
 import asyncio, difflib, hashlib, json, os, re, subprocess, sys, time, unicodedata
@@ -214,6 +214,7 @@ def synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None, f
         # cache key excludes nothing that changes the sound; one raw file per (provider, voice, text)
         path = os.path.join(cache_dir, p, _key(p, v or "", lang, os.environ.get("EL_MODEL", "") if p == "elevenlabs" else "", text) + ".mp3")
         if os.path.exists(path) and audible(path): raw, used = path, p; break
+        if os.environ.get("TTS_CACHE_ONLY") == "1": STATS["fallbacks"].append(f"{p}: not in cache ({lang})"); continue     # render job: audio must come from the TTS jobs
         os.makedirs(os.path.dirname(path), exist_ok=True)
         try:
             ok = PROV[p](text, lang, path, v) and audible(path)
