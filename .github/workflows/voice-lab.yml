@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-d2-qwen-v1 }
@@ -55,7 +55,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-d2-kokoro-v1 }
@@ -74,7 +74,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
@@ -93,7 +93,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
@@ -111,7 +111,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-cv-clone-v1 }
@@ -132,7 +132,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-v2-design-v1 }
@@ -149,7 +149,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
@@ -166,7 +166,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-v2-qwen-v1 }
@@ -183,7 +183,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-v2-design-v1 }
@@ -201,7 +201,7 @@ jobs:
     permissions: { contents: read, actions: read }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-analyze-v1 }
@@ -220,7 +220,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-emo-vieneu-v1 }
@@ -237,7 +237,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-emo-kokoro-v1 }
@@ -254,7 +254,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
@@ -271,7 +271,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-r2-qwenvi-v1 }
@@ -288,7 +288,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-r2-kokoro-v1 }
@@ -305,7 +305,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-vieneu-v1 }
@@ -320,7 +320,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-chatterbox-v1 }
@@ -337,7 +337,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-qwen3-v1 }
@@ -354,7 +354,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-vieneu-v1 }
@@ -369,7 +369,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts
       - run: python lab.py andrew
@@ -381,7 +381,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts
       - run: python lab.py quick
@@ -395,7 +395,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface\nrender/voice_lab/piper_models", key: voicelab-light-v1 }
@@ -416,7 +416,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-vieneu-v1 }
@@ -434,7 +434,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: voicelab-vixtts-v1 }
@@ -455,7 +455,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface\n~/.cache/torch", key: voicelab-merge-v1 }

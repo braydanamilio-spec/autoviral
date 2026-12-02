@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }   # no pip cache: repo has no requirements file (setup-python fails on cache: pip without one)
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh && pip install pyyaml pyflakes shellcheck-py
       - name: Workflow YAML + security lint
@@ -70,7 +70,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }   # no pip cache: repo has no requirements file (setup-python fails on cache: pip without one)
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-core && pip install pillow
       - name: Collision test (--check) on all Short scripts
@@ -87,7 +87,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - run: python3 pipeline/selftest.py
 
@@ -98,7 +98,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - name: "Site build dependencies (Pillow for OG images, noto fonts; same as site-deploy.yml)"
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q -r site/requirements.txt
@@ -127,7 +127,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - name: Content standard lint (Go deeper, sources + verified date, example, filler, duplicates)
         run: python3 tests/check_content.py   # add --strict to make it a gate
@@ -155,7 +155,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - name: Validate models.json and warn when older than 14 days
         run: |

@@ -30,7 +30,7 @@ jobs:
     env: { LANG_: "${{ matrix.lang }}", TXT: "${{ inputs.text }}", FMT: "${{ inputs.fmt }}" }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.11' }
       - uses: actions/cache@v4
         with: { path: "~/.cache/huggingface", key: "tts-models-${{ matrix.lang }}-v1" }

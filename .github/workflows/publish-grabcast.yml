@@ -66,7 +66,7 @@ jobs:
       IN_SCHEDULE: ${{ inputs.schedule_at }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - name: Download rendered video (out/ is gitignored; render.yml uploads an artifact)
         if: ${{ inputs.run_id != '' && inputs.artifact != '' }}
