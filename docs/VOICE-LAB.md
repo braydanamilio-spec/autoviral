@@ -150,7 +150,10 @@ Owner question: "smoother, human-like intonation, free, self-run, commercial use
 - **Free GPU** (Kaggle/Colab): Kaggle's Terms of Use restrict use to internal personal non-commercial use, so generating monetised content there is a licence risk; Colab terms were not verified. Both need an owner account and are manual, not CI. Not registered, not recommended. Alternative: lower-cost GPU only if the owner approves spend.
 
 ### 10b. Lab run (mode=expressive: Chatterbox multilingual + Qwen3-TTS 0.6B, CPU, en/pt/de/fr, same 3 sentences, x1.22 + loudnorm)
-Results are appended below after the run.
+Run 46822494694.
+- **Qwen3-TTS 0.6B CustomVoice (speaker "Ryan")**: ran on the CPU runner; artifact `voice-lab-qwen3` (id 15576601376: `qwen3_en|pt|de|fr.mp3`). Load 27 s; **RTF 6.3–6.5** (≈ 6.4 CPU-seconds per audio second ⇒ a 60 s Short ≈ 6.5 min, 10 Shorts/day ≈ 65 min of free runner time; long-form 6 min ≈ 40 min → exceeds the 30-min job limit unless split per chapter). Apache-2.0. No CER computed (not in the merge job): listen first.
+- **Chatterbox Multilingual (default voice, exaggeration/cfg defaults)**: ran on CPU; artifact `voice-lab-chatterbox` (id 15577535844: `chatterbox_en|pt|de|fr.mp3`). Load 35 s; **RTF 4.1–4.7** (faster than Qwen3 here). MIT. No CER computed: listen first. The whole job took far longer than the generation itself (install + ~GB model download), so budget ~15–20 min of runner time per job even for short clips.
+- Both are CPU-feasible for batch jobs on Actions but far slower than Kokoro (RTF 0.3) and edge-tts. Use them only for hero Shorts in en/pt/de/fr if the owner prefers their intonation over Kokoro/edge; neither supports Vietnamese.
 
 ### 9d. Decision: VieNeu-TTS v3 Turbo = main FREE Vietnamese candidate (owner listened to `vieneu_vi.mp3`: "fairly good")
 - Licence status: model card says Apache-2.0 (web search). Codec `OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX`: only an aggregator shows `apache-2.0`; the OpenMOSS GitHub README says it follows the root LICENSE file → **not confirmed from the primary source yet**. `mode=vtune` pulls the real HF `cardData.license` + LICENSE text of both repos into `voice-lab-vtune/licences.json`; confirm before commercial use.
