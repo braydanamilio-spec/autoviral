@@ -6,6 +6,8 @@ date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
 seo_title: ChatGPT vs Claude vs Gemini: Cara Memilih yang Tepat
+value: A routing table, a worked token-cost calculation with stated assumptions and a pitfall list that make the 3-task test faster and harder to bias.
+verified: 2026-12-02
 ---
 
 "Asisten AI mana yang terbaik?" adalah salah satu pertanyaan yang paling sering diajukan pemula, sekaligus salah satu yang paling kurang berguna. Produk dari OpenAI, Anthropic, dan Google sering berubah. Fitur berpindah antarpaket, model baru bermunculan, dan peringkat apa pun yang kamu baca hari ini bisa jadi sudah usang bulan depan. Pertanyaan yang lebih tepat adalah: **asisten mana yang cocok dengan pekerjaan, anggaran, dan kebutuhan privasiku?**
@@ -16,7 +18,7 @@ Panduan perbandingan ChatGPT vs Claude vs Gemini ini tidak membuat peringkat dan
 
 Perbandingan yang beredar di publik sering punya tiga masalah:
 
-- **Cepat basi.** Model, batas pemakaian, dan paket diperbarui terus-menerus. Selalu cek dokumentasi terbaru tiap penyedia untuk tahu apa yang termasuk dalam sebuah paket.
+- **Cepat basi.** Model, batas pemakaian, dan paket diperbarui terus-menerus. Selalu cek dokumentasi terbaru tiap penyedia untuk tahu apa yang termasuk dalam sebuah paket, misalnya [ikhtisar model Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), [halaman model OpenAI](https://developers.openai.com/api/docs/models), dan [halaman model Gemini](https://aistudio.google.com/docs/models).
 - **Menguji tugas orang lain.** Tolok ukur soal teka-teki tidak banyak bercerita tentang apakah asisten bisa menulis email dengan nadamu atau membaca spreadsheetmu dengan masuk akal.
 - **Mengabaikan konteksmu.** Alat yang sempurna untuk pengembang bisa jadi tidak diperlukan oleh seorang guru, dan sebaliknya.
 
@@ -50,7 +52,7 @@ Jendela yang lebih besar tidak otomatis lebih baik. Masukan yang panjang memakan
 
 Sebelum menempelkan sesuatu yang sensitif, baca pengaturan privasi tiap produk. Cari jawaban atas pertanyaan berikut di dokumentasi terbaru penyedia:
 
-1. Apakah percakapanku dipakai untuk meningkatkan model, dan bisakah itu dimatikan?
+1. Apakah percakapanku dipakai untuk meningkatkan model, dan bisakah itu dimatikan? (Misalnya, [FAQ kontrol data OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) dan [artikel data pelatihan Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) masing-masing menjelaskan sakelar mereka dan apa yang terjadi pada chat sementara.)
 2. Berapa lama percakapan disimpan, dan bisakah saya menghapusnya?
 3. Apakah aturannya berbeda untuk paket gratis, berbayar, tim, dan enterprise?
 4. Apakah ada mode sementara atau penyamaran (incognito)?
@@ -113,6 +115,36 @@ Periksa fakta di setiap keluaran. Jawaban yang meyakinkan belum tentu benar, sep
 
 Kamu tidak harus memilih satu saja. Banyak orang memakai satu asisten utama untuk pekerjaan harian dan satu lagi untuk pekerjaan tertentu, atau membandingkan jawaban pada pertanyaan penting. Paket gratis membuat hal ini murah untuk dicoba, dan [alur kerja tools AI gratis](@guide:free-workflow) kami menunjukkan salah satu cara menggabungkannya. Cukup tetapkan aturan tentang data apa yang boleh masuk ke alat mana.
 
+## Pembahasan lebih dalam: pemetaan, hitungan biaya, dan jebakan
+
+Artikel ini tentang memilih untuk pekerjaan umum. Kalau kamu mau soal privasi lebih jauh, lihat [panduan keamanan AI](@guide:safety).
+
+### Tabel pemetaan, bukan satu pemenang
+
+| Kalau kebutuhan utamamu... | Timbang paling berat | Konsekuensi |
+| --- | --- | --- |
+| Menulis dan bertanya sesekali | Batas paket gratis, kemudahan pakai | Ada batas dan akses lebih lambat saat ramai |
+| Dokumen panjang | Batas konteks, aturan unggah file | Token lebih banyak berarti lebih mahal dan bisa dipakai tidak merata |
+| Bekerja di dalam satu suite kantor | Integrasi bawaan | Terikat pada satu ekosistem |
+| Data sensitif | Ketentuan data per paket, kontrol admin | Paket bisnis lebih mahal |
+| Membangun aplikasi | Harga API per token, kualitas SDK | Langganan chat tidak mencakup pemakaian API |
+
+### Hitungan biaya (asumsi disebutkan)
+
+Misalkan kamu meringkas laporan lewat API. Asumsi: 15.000 token input dan 1.000 token output per laporan, 100 laporan per bulan, dengan harga $2 per juta token input dan $10 per juta token output, sesuai yang dicantumkan [ikhtisar model Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview) untuk satu model pada 2026-12-02. Input: 15.000 x 100 = 1,5 juta token = $3,00. Output: 1.000 x 100 = 0,1 juta token = $1,00. Total sekitar $4 per bulan. Ganti dengan harga terbaru tiap kandidat dari halamannya sendiri dan jumlah token nyatamu (lihat [apa itu token](@guide:tokens)). Untuk pemakaian ringan, API bisa lebih murah daripada langganan, tetapi untuk pemakaian interaktif yang berat, paket tetap bisa lebih unggul. Hitung sesuai volumemu.
+
+### Jebakan yang membiaskan perbandingan
+
+- Menguji prompt yang berbeda, atau tingkat model yang berbeda, di tiap asisten.
+- Menilai dari balasan pertama saja, bukan dari suntingan lanjutan.
+- Menganggap jawaban yang panjang sebagai jawaban yang bagus.
+- Membandingkan paket gratis satu produk dengan paket berbayar produk lain.
+- Lupa bahwa produk berubah: tulis tanggal dan paket di samping setiap skor.
+
+Pakai juga kacamata risiko: [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) adalah panduan sukarela bagi organisasi yang butuh cara formal menilai alat AI, dan berguna sebagai kosakata kalau kantormu menanyakan alasan pilihanmu.
+
+**Kapan saran ini TIDAK berlaku:** kalau perusahaanmu sudah mewajibkan satu alat, atau hanya satu produk yang disetujui untuk datamu, perbandingan ini tidak relevan. Kalau kamu hanya chat beberapa kali seminggu, uji satu jam lebih repot daripada pilihannya.
+
 ## Poin penting
 
 - Peringkat dan tabel fitur cepat usang; kriteria dan ujimu sendiri tidak.
@@ -120,6 +152,15 @@ Kamu tidak harus memilih satu saja. Banyak orang memakai satu asisten utama untu
 - Uji tiga tugas nyatamu secara berdampingan dengan prompt yang identik dan beri skor.
 - Baca dokumentasi terbaru tiap penyedia untuk batas, paket, dan kebijakan data.
 - Verifikasi fakta apa pun asisten yang kamu pilih, dan hindari menempelkan data sensitif kecuali kamu paham pengaturannya.
+
+**Sumber (diperiksa 2026-12-02)**
+
+- [Ikhtisar model dan harga Claude, dokumentasi Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [Model OpenAI, dokumentasi API](https://developers.openai.com/api/docs/models)
+- [Model Gemini](https://aistudio.google.com/docs/models)
+- [FAQ kontrol data, OpenAI Help](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [Apakah data saya dipakai untuk pelatihan model? Pusat privasi Anthropic](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Pertanyaan yang sering diajukan
 

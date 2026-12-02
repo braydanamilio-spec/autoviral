@@ -7,6 +7,8 @@ order: 8
 resource: free-workflow
 related: prompts, tokens, rag
 seo_title: Tools AI Gratis: Alur Kerja Riset, Menulis, Berkarya
+value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+verified: 2026-12-02
 ---
 
 Kamu tidak perlu menumpuk langganan berbayar untuk menyelesaikan pekerjaan nyata dengan AI. Banyak asisten dan alat kreatif menawarkan paket gratis yang cukup untuk belajar, proyek sampingan, dan usaha kecil. Triknya bukan mencari satu tools AI gratis yang sempurna, tetapi **merangkai beberapa alat dalam urutan yang masuk akal** sambil menghormati batasnya. Panduan ini menunjukkan alur kerja yang bisa diulang, cara tetap dalam kuota gratis, dan hal-hal yang perlu diwaspadai.
@@ -29,13 +31,13 @@ Gunakan kebiasaan dari [panduan prompt](@guide:prompts) kami: tujuan yang jelas,
 
 ## Tahap 2: Riset (30 menit)
 
-Untuk membaca dan memahami sumber, alat yang dirancang di sekitar **dokumenmu sendiri** sangat membantu. Google NotebookLM, misalnya, memungkinkan kamu menambahkan sumber lalu mengajukan pertanyaan tentangnya, dan pernah menyediakan paket gratis. Ini adalah gagasan [RAG](@guide:rag) yang dikemas menjadi produk. Tambahkan sumber yang tepercaya, lalu minta ringkasan, perbandingan, dan kutipan beserta lokasinya agar kamu bisa memeriksanya.
+Untuk membaca dan memahami sumber, alat yang dirancang di sekitar **dokumenmu sendiri** sangat membantu. [NotebookLM](https://support.google.com/notebooklm/answer/17670842) dari Google, misalnya, memungkinkan kamu menambahkan sumber lalu mengajukan pertanyaan tentangnya, dan pernah menyediakan paket gratis. Ini adalah gagasan [RAG](@guide:rag) yang dikemas menjadi produk. Tambahkan sumber yang tepercaya, lalu minta ringkasan, perbandingan, dan kutipan beserta lokasinya agar kamu bisa memeriksanya.
 
 Aturan riset dengan AI:
 
 - Utamakan **sumber primer** seperti dokumentasi resmi, makalah, dan pengumuman perusahaan.
 - Minta **sitasi beserta rujukan halaman atau bagian**, lalu benar-benar buka rujukan itu.
-- Anggap statistik tanpa sumber sebagai belum terverifikasi. Jangan dipublikasikan.
+- Anggap statistik tanpa sumber sebagai belum terverifikasi (untuk memikirkan risiko AI, [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) adalah rujukan primer yang baik). Jangan dipublikasikan.
 - Catat tanggal kamu memeriksa fakta yang cepat berubah.
 
 ## Tahap 3: Draf (30 sampai 60 menit)
@@ -107,6 +109,32 @@ Pertimbangkan untuk membayar hanya ketika muncul hambatan nyata yang berulang, m
 | Kamis | Visual dan format | Alat desain gratis |
 | Jumat | Terbit, jadwalkan, catat masukan | Situs atau platform kamu |
 
+## Pembahasan lebih dalam: catatan batas dan aturan keputusan
+
+Paket gratis itu target yang bergerak, jadi keterampilan yang awet adalah memeriksanya dengan cepat. Untuk soal data, lihat juga [panduan keamanan AI](@guide:safety).
+
+**Apa kata sumber primer (diperiksa 2026-12-02).** Halaman bantuan Google kini menamai NotebookLM sebagai "Gemini Notebook". [Halaman batas pemakaiannya](https://support.google.com/notebooklm/answer/17670842) tidak menyebut angka tetap untuk tingkat "standard" yang gratis, menyatakan kuota diperbarui setiap 5 jam sampai mencapai batas mingguan, dan memperingatkan bahwa batas bisa berubah. [Halaman paketnya](https://support.google.com/notebooklm/answer/16213268) mencantumkan 100 notebook per pengguna dan 50 sumber per notebook tanpa paket berbayar. [Halaman kontrol data OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) menyebut pengaturan "Improve the model for everyone" aktif secara bawaan untuk akun pribadi dan bisa dimatikan tanpa kehilangan riwayat.
+
+**Catatan batas (salin dan isi, satu baris per alat).**
+
+```
+Alat | Dipakai untuk (tahap) | Jenis batas (pesan/komputasi/gambar) | Periode reset | Melatih dengan datamu? | Boleh komersial? | URL sumber | Tanggal cek
+[nama] | [riset] | [dari halaman resmi] | [dari halaman] | [ya/tidak/pengaturan] | [sesuai ketentuan] | [url] | [tanggal]
+```
+
+Cek ulang baris yang umurnya lebih dari sebulan sebelum kamu bergantung padanya.
+
+**Aturan keputusan: kapan membayar.** Bayar hanya jika ketiganya terpenuhi: batas yang sama menghalangimu setidaknya tiap minggu, tugasnya menghasilkan atau menghemat uang, dan tidak ada alternatif gratis yang menutup tahap itu. Kalau tidak, gilir alat per tahap. Konsekuensinya: bergilir memakan waktu salin-tempel, dan catatanmu harus tersimpan di file biasa yang kamu kendalikan.
+
+**Jebakan**
+
+- Memercayai batas yang dikutip blog. Angka basi dalam hitungan minggu; buka halaman vendornya.
+- Tombol umpan balik bisa mengubah apa yang layak dipakai untuk pelatihan di sebagian layanan. Baca halaman pengaturannya, bukan hanya nama sakelarnya.
+- Mencampur materi klien atau pelanggan ke akun konsumen gratis.
+- Menerbitkan angka dari asisten tanpa membuka sumbernya.
+
+**Kapan saran ini TIDAK berlaku.** Kalau kamu bekerja dengan akun kantor atau sekolah, ketentuan dan kontrol data organisasi menggantikan aturan konsumen di atas, dan sebaiknya tanya administratormu. Tim yang butuh jejak audit atau batas terjamin sebaiknya melihat paket bisnis.
+
 ## Poin penting
 
 - Rangkai alat per tahap: rencana, riset, draf, sunting, visual, terbit.
@@ -115,7 +143,14 @@ Pertimbangkan untuk membayar hanya ketika muncul hambatan nyata yang berulang, m
 - Paket gratis berubah, jadi cek sendiri batas dan ketentuannya.
 - Lindungi privasi dan sampaikan bantuan AI bila semestinya.
 
-Unduh daftar periksa alur kerja gratis di bawah ini dan pakai ulang untuk setiap proyek.
+Unduh [daftar periksa alur kerja](@res:free-workflow) gratis di bawah ini dan pakai ulang untuk setiap proyek.
+
+### Sumber (diperiksa 2026-12-02)
+
+- [Batas pemakaian Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/17670842)
+- [Paket Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/16213268)
+- [OpenAI, Kontrol data di ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Pertanyaan yang sering diajukan
 

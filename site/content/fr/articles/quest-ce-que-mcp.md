@@ -111,7 +111,7 @@ Désactive les serveurs que tu n'utilises pas, passe en revue de temps en temps 
 
 ## Pour aller plus loin : un serveur minimal, le modèle de menaces et une checklist
 
-MCP, c'est la tuyauterie ; les [agents IA](@guide:agents) en sont les utilisateurs. Voici la plus petite forme utile d'un serveur.
+MCP, c'est la tuyauterie ; les [agents IA](@guide:agents) en sont les utilisateurs. Voici la plus petite forme utile d'un serveur. Garde en tête que chaque description d'outil occupe de la place dans la [fenêtre de contexte](@guide:context) du modèle.
 
 ### Un serveur minimal (Python, stdio)
 

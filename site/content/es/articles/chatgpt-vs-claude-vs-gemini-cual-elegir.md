@@ -5,6 +5,9 @@ description: Un método con criterios para elegir asistente de IA: tarea, contex
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
+value: A routing table, a worked token-cost calculation with stated assumptions and a pitfall list that make the 3-task test faster and harder to bias.
+verified: 2026-12-02
+sources: Anthropic: panorama de modelos y precios|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI: documentación de modelos|https://developers.openai.com/api/docs/models;;Gemini: modelos|https://aistudio.google.com/docs/models;;OpenAI: preguntas frecuentes sobre controles de datos|https://help.openai.com/en/articles/7730893-data-controls-faq;;Anthropic: ¿se usan mis datos para entrenar modelos?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST: marco de gestión de riesgos de IA|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
 "¿Cuál es el mejor asistente de IA?" es una de las preguntas más frecuentes de los principiantes y una de las menos útiles. Los productos de OpenAI, Anthropic y Google cambian a menudo. Las funciones pasan de un plan a otro, aparecen modelos nuevos y cualquier clasificación que leas hoy puede estar desactualizada el mes que viene. Una pregunta mejor es: **¿qué asistente se ajusta a mi trabajo, a mi presupuesto y a mis necesidades de privacidad?**
@@ -15,7 +18,7 @@ Esta guía no clasifica **ChatGPT vs Claude vs Gemini** ni incluye tablas de fun
 
 Las comparativas públicas suelen tener tres problemas:
 
-- **Se quedan obsoletas.** Los modelos, los límites y los planes se actualizan con frecuencia. Consulta siempre la documentación vigente de cada proveedor para saber qué incluye un plan.
+- **Se quedan obsoletas.** Los modelos, los límites y los planes se actualizan con frecuencia. Consulta siempre la documentación vigente de cada proveedor para saber qué incluye un plan, como el [panorama de modelos de Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), la [página de modelos de OpenAI](https://developers.openai.com/api/docs/models) y la [página de modelos de Gemini](https://aistudio.google.com/docs/models).
 - **Prueban las tareas de otra persona.** Una prueba de rompecabezas dice poco sobre si el asistente escribe buenos correos con tu tono o interpreta con sensatez tus hojas de cálculo.
 - **Ignoran tu contexto.** Una herramienta perfecta para un desarrollador puede ser innecesaria para un docente, y al revés.
 
@@ -49,7 +52,7 @@ Una ventana mayor no es automáticamente mejor. Las entradas largas cuestan más
 
 Antes de pegar algo delicado, lee la configuración de privacidad de cada producto. Busca respuestas a estas preguntas en la documentación vigente del proveedor:
 
-1. ¿Se usa mi conversación para mejorar los modelos y puedo desactivarlo?
+1. ¿Se usa mi conversación para mejorar los modelos y puedo desactivarlo? (Por ejemplo, las [preguntas frecuentes de OpenAI sobre controles de datos](https://help.openai.com/en/articles/7730893-data-controls-faq) y el [artículo de Anthropic sobre datos de entrenamiento](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) describen cada uno su propio ajuste y qué hacen los chats temporales o de incógnito.)
 2. ¿Durante cuánto tiempo se conservan las conversaciones y puedo borrarlas?
 3. ¿Son distintas las reglas en los planes gratuito, de pago, de equipo y empresarial?
 4. ¿Existe un modo temporal o incógnito?
@@ -111,6 +114,36 @@ Verifica los datos en cada resultado. Una respuesta segura de sí misma no es ne
 ## Usar más de un asistente
 
 No tienes por qué elegir solo uno. Mucha gente mantiene un asistente principal para el día a día y un segundo para trabajos concretos, o compara respuestas en las preguntas importantes. Los planes gratuitos hacen que probarlo sea barato, y nuestro [flujo de trabajo con herramientas de IA gratis](@guide:free-workflow) muestra una forma de combinarlos. Solo mantén una regla sobre qué datos pueden entrar en qué herramienta.
+
+## Para ir más a fondo: rutas, cuentas de costo y trampas
+
+Este artículo trata de elegir para el trabajo general. Para ver cómo encaja con otras decisiones, mira nuestra guía de [herramientas de IA gratis](@guide:free-workflow).
+
+### Una tabla de rutas en lugar de un ganador
+
+| Si tu necesidad principal es... | Pesa sobre todo | Contrapartida |
+| --- | --- | --- |
+| Redactar y consultar de vez en cuando | Límites del plan gratuito, facilidad de uso | Topes y acceso más lento en horas punta |
+| Documentos largos | Límite de contexto, reglas de subida de archivos | Más tokens cuestan más y pueden usarse de forma desigual |
+| Trabajar dentro de una suite ofimática | Integración nativa | Quedas atado a un ecosistema |
+| Datos sensibles | Condiciones de datos del plan, controles de administración | Los planes de empresa cuestan más |
+| Crear una aplicación | Precio de la API por token, calidad del SDK | La suscripción de chat no cubre el uso de la API |
+
+### Cuenta de costo resuelta (con supuestos explícitos)
+
+Supón que resumes informes a través de una API. Supuestos: 15000 tokens de entrada y 1000 de salida por informe, 100 informes al mes y un precio de US$2 por millón de tokens de entrada y US$10 por millón de salida, que es lo que el [panorama de modelos](https://platform.claude.com/docs/en/about-claude/models/overview) de Anthropic indicaba para un modelo el 2026-12-02. Entrada: 15000 x 100 = 1,5 M de tokens = US$3,00. Salida: 1000 x 100 = 0,1 M de tokens = US$1,00. Total: unos US$4 al mes. Sustituye los datos por el precio vigente de cada candidato en su propia página y por tus recuentos reales de tokens (mira [qué son los tokens](@guide:tokens)). Con un uso ligero, la API puede costar menos que una suscripción, pero con un uso interactivo intenso puede ganar un plan de tarifa plana. Haz la cuenta con tu volumen.
+
+### Trampas que sesgan una comparación
+
+- Probar prompts distintos, o niveles de modelo distintos, en cada asistente.
+- Juzgar solo por la primera respuesta y no por una petición posterior de edición.
+- Confundir la longitud de la respuesta con la calidad.
+- Comparar el plan gratuito de un producto con el plan de pago de otro.
+- Olvidar que los productos cambian: anota la fecha y el plan junto a cada puntuación.
+
+Ten también presente la mirada de riesgo: el [marco de gestión de riesgos de IA del NIST](https://www.nist.gov/itl/ai-risk-management-framework) es una guía voluntaria para organizaciones que necesitan una manera formal de evaluar herramientas de IA, y sirve de vocabulario si en tu trabajo te preguntan por qué elegiste una (y para el día a día, nuestra guía de [uso seguro de la IA](@guide:safety)).
+
+**Cuándo este consejo NO aplica:** si tu empleador ya impone una herramienta, o solo hay un producto aprobado para tus datos, la comparación no tiene sentido. Y si solo chateas unas pocas veces por semana, una prueba de una hora es más esfuerzo del que merece la elección.
 
 ## Conclusiones clave
 

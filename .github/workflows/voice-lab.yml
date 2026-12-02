@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tempo: { description: 'atempo applied to every candidate', default: '1.22' }
-      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | emotion = VieNeu emotion cues + Kokoro am_puck prosody | round2 = VieNeu all voices+en/mix+prompt, Qwen3 Vietnamese, Kokoro voices | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
+      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | analyze = objective metrics of the emotion artifacts (run 46826750208) | emotion = VieNeu emotion cues + Kokoro am_puck prosody | round2 = VieNeu all voices+en/mix+prompt, Qwen3 Vietnamese, Kokoro voices | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
 permissions: { contents: read }
 env:
   LAB_TEMPO: ${{ inputs.tempo }}
@@ -13,6 +13,26 @@ env:
 defaults:
   run: { working-directory: render/voice_lab }
 jobs:
+  analyze:
+    if: ${{ inputs.mode == 'analyze' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read, actions: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-analyze-v1 }
+      - uses: actions/download-artifact@v4
+        with: { name: voice-lab-emotion-kokoro, path: render/voice_lab/in/emotion_kokoro, run-id: 46826750208, github-token: "${{ github.token }}", repository: "${{ github.repository }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice-lab-emotion-vieneu, path: render/voice_lab/in/emotion_vieneu, run-id: 46826750208, github-token: "${{ github.token }}", repository: "${{ github.repository }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
+      - run: pip install -q numpy librosa soundfile faster-whisper
+      - run: python lab.py analyze
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-analysis, path: render/voice_lab/out/analysis, retention-days: 14 }
   emo-vieneu:
     if: ${{ inputs.mode == 'emotion' }}
     runs-on: ubuntu-latest

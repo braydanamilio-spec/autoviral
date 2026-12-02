@@ -676,6 +676,40 @@ def cmd_emotion_kokoro():
     json.dump(rep, open(od + "/report.json", "w"), indent=1); print(rep)
 
 
+def audio_metrics(path, lang, ref_text, tags_expected=()):
+    import numpy as np, librosa
+    y, sr = librosa.load(path, sr=16000, mono=True); d = len(y) / sr
+    f0, vf, _ = librosa.pyin(y, fmin=65, fmax=450, sr=sr, frame_length=1024)
+    v = f0[~np.isnan(f0)]; st = 12 * np.log2(v / np.median(v)) if len(v) > 20 else np.array([0.0])
+    rms = librosa.feature.rms(y=y, frame_length=1024, hop_length=256)[0]; db = 20 * np.log10(rms + 1e-6); act = db[db > db.max() - 35]
+    iv = librosa.effects.split(y, top_db=35, frame_length=1024, hop_length=256); gaps = [(iv[i + 1][0] - iv[i][1]) / sr for i in range(len(iv) - 1)]; gaps = [g for g in gaps if g > 0.08]
+    hyp = asr_text(path, lang); ws = re.findall(r"\w+", hyp.lower()); tri = [tuple(ws[i:i + 3]) for i in range(len(ws) - 2)]
+    rep3 = len(tri) - len(set(tri)); rw = re.findall(r"\w+", ref_text.lower())
+    return {"dur_s": round(d, 1), "chars_per_s": round(len(ref_text) / d, 1), "f0_std_st": round(float(np.std(st)), 2), "f0_p10_p90_st": round(float(np.percentile(st, 90) - np.percentile(st, 10)), 2),
+            "voiced_ratio": round(float(len(v) / max(1, len(f0))), 2), "energy_std_db": round(float(np.std(act)), 2), "pauses_n": len(gaps), "pause_mean_s": round(float(np.mean(gaps)) if gaps else 0, 2),
+            "pause_p90_s": round(float(np.percentile(gaps, 90)) if gaps else 0, 2), "pauses_gt_0.6": sum(g > 0.6 for g in gaps), "pause_ratio": round(float(sum(gaps) / d), 2),
+            "cer": cer(ref_text, hyp), "tags_read_aloud": [t for t in tags_expected if t in hyp.lower()], "repeat_3grams": rep3, "len_ratio_asr_ref": round(len(ws) / max(1, len(rw)), 2),
+            "peak": round(float(np.max(np.abs(y))), 3), "asr": hyp[:400]}
+
+
+def cmd_analyze():
+    od = os.path.join(OUT, "analysis"); os.makedirs(od, exist_ok=True); res = {}
+    en_ref = " ".join(EMO_EN); vi_ref = " ".join(p[0] for p in EMO_VI)
+    for f in sorted(os.listdir("in/emotion_kokoro")) if os.path.isdir("in/emotion_kokoro") else []:
+        if f.endswith(".mp3"):
+            try: res[f] = audio_metrics(os.path.join("in/emotion_kokoro", f), "en", en_ref)
+            except Exception as e: res[f] = {"error": repr(e)[:200]}
+    for f in sorted(os.listdir("in/emotion_vieneu")) if os.path.isdir("in/emotion_vieneu") else []:
+        if f.endswith(".mp3"):
+            try: res[f] = audio_metrics(os.path.join("in/emotion_vieneu", f), "vi", vi_ref, ("cười", "thở dài", "hắng giọng") if "_tags" in f else ())
+            except Exception as e: res[f] = {"error": repr(e)[:200]}
+    json.dump(res, open(od + "/metrics.json", "w"), ensure_ascii=False, indent=1)
+    cols = ["dur_s", "chars_per_s", "f0_std_st", "f0_p10_p90_st", "energy_std_db", "pauses_n", "pause_mean_s", "pause_p90_s", "pauses_gt_0.6", "pause_ratio", "cer", "repeat_3grams", "len_ratio_asr_ref", "peak"]
+    lines = ["| file | " + " | ".join(cols) + " | tags_read |", "|" + "---|" * (len(cols) + 2)]
+    for f, m in res.items(): lines.append(f"| {f} | " + " | ".join(str(m.get(c, "")) for c in cols) + f" | {m.get('tags_read_aloud', '')} |" if "error" not in m else f"| {f} | ERR {m['error']}")
+    open(od + "/metrics.md", "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
+
+
 def cmd_andrew():
     """Same 3 sentences in 5 languages with en-US-AndrewMultilingualNeural (+ plain AndrewNeural for en), clearly named, tempo + loudnorm."""
     os.makedirs(OUT + "/andrew", exist_ok=True); rep = {}
@@ -708,6 +742,7 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()
+    if c == "analyze": cmd_analyze(); sys.exit()
     if c == "emotion": {"vieneu": cmd_emotion_vieneu, "kokoro": cmd_emotion_kokoro}[sys.argv[2]](); sys.exit()
     if c == "r2": {"vieneu": cmd_r2vieneu, "qwenvi": cmd_r2qwenvi, "kokoro": cmd_r2kokoro}[sys.argv[2]](); sys.exit()
     if c == "vtune": cmd_vlic(); cmd_vtune(); sys.exit()

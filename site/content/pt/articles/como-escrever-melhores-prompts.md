@@ -6,7 +6,11 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
+value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+verified: 2026-12-02
 ---
+
+Este é o guia para o uso do dia a dia: sete hábitos e um modelo pronto. Se você constrói produtos ou quer o catálogo completo de técnicas (cadeia de raciocínio, avaliação, saídas estruturadas), o caminho é a documentação dos fornecedores, citada nas fontes no fim.
 
 Um prompt é o texto que você entrega a um modelo de IA para dizer o que quer. Bons prompts não são feitiços nem frases secretas. São **instruções claras com contexto suficiente**, as mesmas que você daria a um colega novo e competente que não sabe nada sobre a sua situação. Neste guia sobre **como escrever prompts** melhores, você vê sete hábitos que melhoram os resultados em qualquer grande assistente, um modelo para reutilizar e um jeito simples de consertar uma resposta decepcionante.
 
@@ -31,7 +35,7 @@ O modelo não conhece a sua empresa, os seus arquivos, as suas restrições nem 
 - restrições como orçamento, prazo, ferramentas ou limite de palavras
 - o que você já tentou
 
-Mas não cole tudo. Texto a mais custa [tokens](/pt/guides/o-que-sao-tokens-em-ia/) e pode distrair. Inclua o que uma pessoa inteligente de fora precisaria saber.
+Mas não cole tudo. Texto a mais custa [tokens](@guide:tokens) e pode distrair. Inclua o que uma pessoa inteligente de fora precisaria saber.
 
 ## Hábito 3: Diga exatamente como a saída deve ser
 
@@ -43,7 +47,7 @@ Melhor: "Me dê 8 ideias de pauta para uma newsletter voltada a fotógrafos inic
 
 ## Hábito 4: Mostre um exemplo
 
-Um ou dois exemplos do estilo ou da estrutura que você quer muitas vezes valem mais do que parágrafos de descrição. Isso se chama **few-shot prompting** (prompt com exemplos).
+Um ou dois exemplos do estilo ou da estrutura que você quer muitas vezes valem mais do que parágrafos de descrição. Isso se chama **few-shot prompting** (prompt com exemplos). O [guia de prompts da Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) chama os exemplos de uma das formas mais confiáveis de orientar formato, tom e estrutura e sugere vários exemplos variados, e o [guia de engenharia de prompts da OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) recomenda alguns pares de entrada e saída diversos.
 
 ```
 Reescreva nomes de produtos neste estilo:
@@ -70,7 +74,7 @@ Você também pode pedir que o modelo planeje primeiro: "Antes de escrever, list
 
 Dê ao modelo critérios que ele possa verificar: "Use apenas os fatos do texto abaixo", "Mantenha as frases com menos de 20 palavras", "Cite o número do parágrafo de cada afirmação", "Se você não tiver certeza, diga isso em vez de chutar."
 
-Essa última instrução é importante. Modelos de linguagem podem produzir textos confiantes e errados, o que chamamos de alucinação. Pedir que separem fatos de suposições, e conferir você mesmo as afirmações importantes, faz parte de usar a IA com responsabilidade.
+Essa última instrução é importante. Modelos de linguagem podem produzir textos confiantes e errados, o que chamamos de [alucinação](@guide:hallucination). Pedir que separem fatos de suposições, e conferir você mesmo as afirmações importantes, faz parte de usar a IA com responsabilidade.
 
 ## Hábito 7: Itere como um editor
 
@@ -80,7 +84,7 @@ O seu primeiro prompt é um rascunho. Leia a resposta, encontre a lacuna e respo
 - "Mantenha as seções 1 e 3 e reescreva a seção 2 para iniciantes."
 - "Você presumiu um público dos EUA. Os leitores estão no Brasil."
 
-Um retorno específico vale mais que "tente de novo". Se a conversa ficar longa e bagunçada, abra um chat novo com um resumo curto do que você aprendeu. Veja o nosso guia da [janela de contexto](/pt/guides/janela-de-contexto-explicada/) para entender por que isso ajuda.
+Um retorno específico vale mais que "tente de novo". Se a conversa ficar longa e bagunçada, abra um chat novo com um resumo curto do que você aprendeu. Veja o nosso guia da [janela de contexto](@guide:context) para entender por que isso ajuda.
 
 ## Um modelo de prompt reutilizável
 
@@ -114,7 +118,45 @@ Frases como "respire fundo" ou "você é o maior especialista do mundo" são, na
 
 ## Noções básicas de segurança e privacidade
 
-Não cole senhas, dados privados de clientes nem documentos confidenciais em uma ferramenta sem entender e aceitar a política de dados dela. Confira nas configurações do aplicativo se as conversas podem ser usadas para melhorar os modelos.
+Não cole senhas, dados privados de clientes nem documentos confidenciais em uma ferramenta sem entender e aceitar a política de dados dela. Confira nas configurações do aplicativo se as conversas podem ser usadas para melhorar os modelos. Mais cuidados no nosso guia de [segurança](@guide:safety).
+
+## Para ir mais fundo
+
+**Qual hábito aplicar primeiro?**
+
+| Seu problema | Tente primeiro | Contrapartida |
+| --- | --- | --- |
+| A saída é genérica | Hábitos 1 e 2 (público, contexto) | Prompt mais longo, mais tokens |
+| O formato não para quieto | Hábito 3 e depois o 4 (exemplo) | O modelo pode copiar detalhes acidentais do exemplo |
+| Raciocínio ou tarefa em várias partes dá errado | Hábito 5 (etapas) | Mais turnos, mais custo |
+| Os fatos estão errados | Cole o texto-fonte e permita "não sei" | Você precisa fornecer e conferir a fonte |
+| Precisa do mesmo resultado todo dia | Salve um modelo e teste | Manutenção quando o modelo muda |
+
+**Modelo para material colado.** Isole o texto não confiável para que o modelo distinga dados de instruções. Os guias da OpenAI e da Anthropic sugerem delimitadores ou etiquetas no estilo XML para isso:
+
+```
+<instrucoes>
+Resuma o texto em <fonte> em 5 tópicos para [público].
+Use apenas fatos que estejam em <fonte>. Se algo faltar, escreva "não consta".
+</instrucoes>
+<fonte>
+[cole o texto aqui]
+</fonte>
+```
+
+Isso ajuda, mas não deixa você seguro. Se o texto colado vem de uma página da web ou de um e-mail, ele pode conter instruções próprias; leia a [entrada sobre injeção de prompt da OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) antes de dar ferramentas a um modelo.
+
+**Rotina de cinco casos de teste (15 minutos).** Antes de confiar em um prompt, rode-o com cinco entradas reais: duas típicas, uma muito curta, uma bagunçada e uma que deveria ser recusada ou respondida com "não sei". Anote antes o que você espera e depois compare. O guia da OpenAI também recomenda fixar a versão do modelo e montar avaliações para prompts em produção.
+
+**Armadilhas:**
+
+- Contradizer-se ("seja breve" e "cubra tudo").
+- Colar a mesma regra três vezes com palavras diferentes.
+- Exemplos todos iguais, e o modelo se agarra a eles.
+- Confiar em um prompt que funcionou uma vez. Varie a entrada.
+- Tratar um prompt viral como comprovado. Não fizemos benchmark próprio dos sete hábitos; eles vêm da orientação dos fornecedores e da prática.
+
+**Quando este conselho NÃO se aplica.** Para uma pergunta casual e pontual, uma frase simples basta. Em pipelines automatizados, acrescente saída estruturada e avaliação. Modelos de raciocínio podem precisar de menos orientação passo a passo, então consulte o guia atual do seu fornecedor.
 
 ## Pontos-chave
 
@@ -124,7 +166,13 @@ Não cole senhas, dados privados de clientes nem documentos confidenciais em uma
 - Peça que o modelo sinalize incertezas e confira os fatos importantes.
 - Guarde os prompts que funcionam como modelos.
 
-Baixe logo abaixo o modelo de prompt gratuito e o guia de diagnóstico para manter esses hábitos à mão.
+Baixe logo abaixo o [modelo de prompt gratuito e o guia de diagnóstico](@res:prompts) para manter esses hábitos à mão. Quer automatizar o que funcionou? Veja o [fluxo gratuito de trabalho com IA](@guide:free-workflow).
+
+**Fontes (conferidas em 02/12/2026)**
+
+- [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Perguntas frequentes
 

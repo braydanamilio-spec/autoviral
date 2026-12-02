@@ -6,9 +6,12 @@ date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
+value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+verified: 2026-12-02
+sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-Du bittest einen KI-Assistenten um eine Quelle, und er liefert dir eine ordentliche Literaturangabe mit Autoren, Fachzeitschrift und Jahr. Du suchst danach, und die Studie existiert nicht. Das ist eine **Halluzination**: eine Ausgabe, die flüssig und selbstsicher klingt, aber falsch, unbelegt oder erfunden ist. Wer KI für etwas Wichtiges nutzt, sollte diese Grenze gut verstehen.
+Du bittest einen KI-Assistenten um eine Quelle, und er liefert dir eine ordentliche Literaturangabe mit Autoren, Fachzeitschrift und Jahr. Du suchst danach, und die Studie existiert nicht. Das ist eine **Halluzination**: eine Ausgabe, die flüssig und selbstsicher klingt, aber falsch, unbelegt oder erfunden ist. Die Forschung beschäftigt sich seit Jahren damit, etwa in der [Übersichtsarbeit zu Halluzinationen in der Textgenerierung](https://arxiv.org/abs/2202.03629). Wer KI für etwas Wichtiges nutzt, sollte diese Grenze gut verstehen.
 
 Die gute Nachricht: KI-Halluzinationen sind kein Zufall und keine Magie. Sie folgen Mustern, und mit ein paar Gewohnheiten fängst du die meisten ab. Dieser Artikel erklärt in einfachen Worten, was dahintersteckt, und gibt dir eine praktische Routine, mit der du Halluzinationen erkennen und verringern kannst.
 
@@ -86,7 +89,7 @@ Zitiere den Satz, den du verwendet hast.
 </dokument>
 ```
 
-Ist die Quelle zu groß zum Einfügen, holt ein Verfahren namens **Retrieval-Augmented Generation** passende Textstellen automatisch. In unserem Artikel zu [RAG für Einsteiger](/de/guides/rag-fuer-einsteiger/) erfährst du, wie das funktioniert.
+Ist die Quelle zu groß zum Einfügen, holt ein Verfahren namens **Retrieval-Augmented Generation** passende Textstellen automatisch. In unserem Artikel zu [RAG für Einsteiger](@guide:rag) erfährst du, wie das funktioniert.
 
 ### Erlaube Unsicherheit und ein „Ich weiß es nicht“
 
@@ -100,7 +103,7 @@ Das Modell wird dadurch nicht perfekt kalibriert, aber erzwungenes Raten nimmt a
 
 ### Mach die Aufgabe enger
 
-Vage Prompts laden zu Füllmaterial ein. Klare, konkrete Anfragen helfen, wie in unserer Anleitung zu [besseren Prompts](/de/guides/bessere-prompts-schreiben/) beschrieben. Zerlege lange Aufträge in Schritte und prüfe jeden Schritt.
+Vage Prompts laden zu Füllmaterial ein. Klare, konkrete Anfragen helfen, wie in unserer Anleitung zu [besseren Prompts](@guide:prompts) beschrieben. Zerlege lange Aufträge in Schritte und prüfe jeden Schritt.
 
 ### Nutze Werkzeuge, die nachschlagen
 
@@ -118,6 +121,52 @@ Ein lockeres Brainstorming braucht kaum Kontrolle. Eine medizinische, rechtliche
 4. Ersetze alles, was du nicht belegen kannst, durch eine vorsichtige Formulierung oder lösche es.
 5. Notiere dir die verwendeten Quellen.
 
+## Vertiefung: Warum der Sockel nicht null ist und wie du damit arbeitest
+
+Ein theoretisches Ergebnis von [Kalai und Vempala](https://arxiv.org/abs/2311.14648) besagt: Ein statistisch kalibriertes Sprachmodell muss bei „beliebigen“ Fakten, die sich nicht aus den Trainingsdaten ableiten lassen, halluzinieren, und zwar ungefähr so oft, wie solche Fakten im Training nur ein einziges Mal vorkommen. Auf Deutsch: **Einmalige Fakten (das Gründungsdatum einer kleinen Firma, die Seitenzahl eines unbedeutenden Aufsatzes) sind die Stellen, an denen das Raten eingebaut ist.** Lies das als Grund zur Vorsicht und nicht als Messwert für ein bestimmtes Produkt.
+
+### Die Technik nach dem Einsatz wählen
+
+| Situation | Mindest-Routine | Preis dafür |
+| --- | --- | --- |
+| Brainstorming, eigenen Text umschreiben | Überfliegen | Schnell, wenig Schutz |
+| Fakten für eine interne Notiz | Jede Quelle öffnen, Zahlen stichprobenartig prüfen | Einige Minuten pro Seite |
+| Antworten zu einem langen Dokument | Zitat-zuerst-Prompt plus Textabgleich (siehe unten) | Längere Prompts, mehr Tokens |
+| Veröffentlichung, Recht, Medizin, Finanzen | Primärquelle plus qualifizierte Person | Am langsamsten, aber die einzig sichere Option |
+
+Die [Anleitung von Anthropic zu Halluzinationen](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) nennt dieselben Kernschritte: „Ich weiß es nicht“ erlauben, zuerst wörtliche Zitate herausziehen und jede Aussage mit einem Zitat belegen lassen. Dort steht auch, dass diese Schritte Halluzinationen verringern, aber nicht beseitigen.
+
+### Zitate prüfen, nicht Bauchgefühl
+
+Ein Modell kann auch ein „Zitat“ erfinden. Hast du Zitate aus einem Dokument verlangt, prüfe, ob sie dort stehen. Dieses kleine Skript (reines Python, keine Bibliotheken) meldet jedes Zitat, das nicht in deinem Text vorkommt:
+
+```python
+# Platzhalter: document.txt und die Liste quotes ersetzen.
+document = open("document.txt", encoding="utf-8").read()
+norm = lambda t: " ".join(t.split()).lower()   # Leerzeichen und Groß-/Kleinschreibung ignorieren
+
+quotes = [
+    "Zitat 1 aus der KI-Antwort einfügen",
+    "Zitat 2 aus der KI-Antwort einfügen",
+]
+for q in quotes:
+    status = "FOUND" if norm(q) in norm(document) else "NOT FOUND - treat as invented"
+    print(f"{status}: {q[:60]}")
+```
+
+### Ein Fragenset mit 10 Fragen für dein eigenes Fachgebiet
+
+Schreibe zehn Fragen, deren Antworten du schon kennst: vier mit gängigen Fakten, drei mit obskuren, zwei mit falscher Prämisse („Was stand im Bericht von X aus dem Jahr 2019?“, obwohl es keinen solchen Bericht gibt) und eine, die nach einer Quellenangabe fragt. Lass sie im Assistenten laufen, den du nutzt, notiere „richtig“, „falsch“ und „gab zu, es nicht zu wissen“, und wiederhole das nach jedem Modellwechsel. Das ist deine eigene Messung, du brauchst keine fremden Punktzahlen. Bei intensiver Nutzung lies auch den Beitrag zum [sicheren Umgang mit KI](@guide:safety) und zu den Grenzen des [Kontextfensters](@guide:context), die bei langen Dokumenten greifen.
+
+### Typische Fehlermuster
+
+- Einer Quellenangabe trauen, nur weil sie das Format einer DOI hat.
+- „Bist du sicher?“ fragen und die neue Antwort für geprüft halten.
+- Ein riesiges Dokument einfügen und annehmen, jeder Teil sei gleich stark genutzt worden.
+- Nur die erste Behauptung einer langen Antwort prüfen.
+
+**Wann dieser Rat nicht passt:** Beim kreativen Schreiben, bei Fiktion und beim Brainstorming ist Erfundenes der Sinn der Sache, dort ist Prüfen sinnlos. Gibt es für die Aufgabe einen automatischen Prüfer (Code mit Tests, Rechnungen zum Nachrechnen), lass diesen laufen statt einer manuellen Routine.
+
 ## Das Wichtigste auf einen Blick
 
 - Eine Halluzination ist eine flüssige, selbstsichere Ausgabe, die falsch oder unbelegt ist.
@@ -126,7 +175,15 @@ Ein lockeres Brainstorming braucht kaum Kontrolle. Eine medizinische, rechtliche
 - Prüfe Konkretes, öffne Quellen und gleiche wichtige Aussagen gegen.
 - Senke das Risiko, indem du Quelltext lieferst, „Ich weiß es nicht“ erlaubst, Aufgaben eingrenzt und so gründlich prüfst, wie der Einsatz es verlangt.
 
-Du möchtest eine druckbare Fassung? Lade dir unten die kostenlose Checkliste für den KI-Faktencheck herunter.
+Du möchtest eine druckbare Fassung? Lade dir unten die kostenlose [Checkliste für den KI-Faktencheck](@res:hallucination) herunter.
+
+**Quellen (geprüft am 2026-12-02)**
+
+- [Survey of Hallucination in Natural Language Generation, Ji et al.](https://arxiv.org/abs/2202.03629)
+- [Calibrated Language Models Must Hallucinate, Kalai und Vempala](https://arxiv.org/abs/2311.14648)
+- [Reduce hallucinations, Anthropic-Doku](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Häufige Fragen
 
