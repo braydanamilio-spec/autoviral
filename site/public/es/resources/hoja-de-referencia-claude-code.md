@@ -1,4 +1,4 @@
-# Hoja de referencia de Claude Code para principiantes (imprimible)
+# Hoja de referencia de Claude Code (imprimible)
 
 ## Primera sesión
 
@@ -45,7 +45,7 @@ Para los trabajos grandes añade: "Propón primero un plan. No edites nada todav
 - [ ] `/compact` cuando una tarea larga tiene un historial voluminoso.
 - [ ] Mantengo CLAUDE.md corto y exacto.
 
-Los comandos y las funciones cambian. La documentación oficial es la fuente de la verdad.
+Los comandos y las funciones cambian. La documentación oficial es la fuente de referencia.
 
 ---
 AI Step Guide · https://aistepguide.com/

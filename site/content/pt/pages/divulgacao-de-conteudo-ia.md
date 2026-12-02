@@ -14,7 +14,7 @@ O AI Step Guide ensina as pessoas a usar ferramentas de IA, então é justo que 
 - **Redação de textos:** usamos modelos de linguagem de IA para ajudar a pesquisar roteiros, redigir explicações e ajustar a redação. Os rascunhos não são publicados do jeito que saem.
 - **Imagens e diagramas:** muitos diagramas, gráficos e ilustrações são gerados por código (por exemplo, gráficos SVG produzidos por scripts), e não fotografados nem desenhados à mão. Algumas imagens podem ser criadas com ferramentas de imagem de IA. Não apresentamos imagens geradas como fotografias de acontecimentos ou pessoas reais.
 - **Narração de vídeos:** a voz dos nossos vídeos é gerada por síntese de voz (text-to-speech) de IA. Não é a gravação de uma pessoa real falando.
-- **Tradução:** as versões das páginas em inglês, vietnamita, português, alemão e francês podem ser produzidas com apoio de IA e conferidas por uma pessoa.
+- **Tradução:** as versões das páginas nos 15 idiomas podem ser produzidas com apoio de IA e conferidas por uma pessoa.
 
 ## 2. Revisão humana
 

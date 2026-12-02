@@ -14,7 +14,7 @@ AI Step Guide dạy mọi người dùng công cụ AI, vì vậy chúng tôi mi
 - **Soạn thảo văn bản:** chúng tôi dùng mô hình ngôn ngữ AI để hỗ trợ lập dàn ý, soạn bản nháp giải thích và chỉnh câu chữ. Bản nháp không được đăng nguyên trạng.
 - **Hình ảnh và sơ đồ:** nhiều sơ đồ, biểu đồ và hình minh họa được tạo bằng mã (ví dụ đồ họa SVG sinh ra từ tập lệnh) thay vì chụp hay vẽ tay. Một số hình có thể được tạo bằng công cụ ảnh AI. Chúng tôi không trình bày hình do máy tạo như ảnh chụp sự kiện hay người thật.
 - **Lồng tiếng video:** giọng đọc trong video do AI chuyển văn bản thành giọng nói tạo ra, không phải bản ghi âm của người thật.
-- **Dịch thuật:** bản tiếng Anh và tiếng Việt của các trang có thể được tạo với sự hỗ trợ của AI và được người kiểm tra.
+- **Dịch thuật:** các bản ngôn ngữ (15 ngôn ngữ) của các trang có thể được tạo với sự hỗ trợ của AI và được người kiểm tra.
 
 ## 2. Rà soát của con người
 

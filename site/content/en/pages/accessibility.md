@@ -23,7 +23,7 @@ Our goal is to meet the Web Content Accessibility Guidelines (WCAG) 2.1 and 2.2 
 - **Responsive layout:** pages adapt to small screens and to zoom up to 200 percent without loss of content, and text can be resized.
 - **No autoplay:** audio and video never start by themselves, and we do not use flashing content.
 - **Reduced motion:** if your device is set to prefer reduced motion (`prefers-reduced-motion`), we minimise animation and transitions.
-- **Language:** each page declares its language, and English and Vietnamese versions are available.
+- **Language:** each page declares its language, and versions in 15 languages are available.
 
 ## 3. Known limitations
 

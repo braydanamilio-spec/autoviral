@@ -174,7 +174,8 @@ def main():
     print("post", pid, "status", (d.get("post") or d).get("status"))
     if sched:
         st, d = gc("POST", "validate", {"post_id": pid, "scheduled_at": a.schedule_at})
-        if st >= 400 or d.get("ok") is False: sys.exit("validate failed: " + err(st, d) + " (post stays draft)")
+        if st == 403: print("validate skipped (not allowed for API keys)")   # field report: validate/storage → 403 api_key_not_allowed
+        elif st >= 400 or d.get("ok") is False: sys.exit("validate failed: " + err(st, d) + " (post stays draft)")
         st, d = gc("POST", f"posts/{pid}/schedule", {"scheduled_at": a.schedule_at, "consent": True})
         if st >= 400: sys.exit("schedule: " + err(st, d))
         print("scheduled", pid, a.schedule_at)

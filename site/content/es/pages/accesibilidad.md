@@ -23,7 +23,7 @@ Nuestro objetivo es cumplir las Pautas de Accesibilidad para el Contenido Web (W
 - **Diseño adaptable:** las páginas se adaptan a pantallas pequeñas y a un zoom de hasta el 200 por ciento sin pérdida de contenido, y el texto puede cambiar de tamaño.
 - **Sin reproducción automática:** el audio y el vídeo nunca se inician por sí solos y no utilizamos contenido parpadeante.
 - **Movimiento reducido:** si su dispositivo está configurado para preferir movimiento reducido (`prefers-reduced-motion`), minimizamos las animaciones y las transiciones.
-- **Idioma:** cada página declara su idioma, y hay versiones en varios idiomas, entre ellos español, inglés y vietnamita.
+- **Idioma:** cada página declara su idioma, y hay versiones en 15 idiomas, entre ellos español.
 
 ## 3. Limitaciones conocidas
 

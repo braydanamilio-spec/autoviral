@@ -10,7 +10,7 @@ O AI Step Guide é o site dos canais educativos **AI Step by Step**. Explicamos 
 
 ## O que publicamos
 
-- **Guias escritos** neste site, em português, inglês e vietnamita, sobre temas como tokens, janela de contexto, prompt caching, prompts, RAG, agentes de IA e assistentes de programação.
+- **Guias escritos** neste site, em 15 idiomas, incluindo português, sobre temas como tokens, janela de contexto, prompt caching, prompts, RAG, agentes de IA e assistentes de programação.
 - **Recursos grátis**: checklists e guias rápidos para imprimir que acompanham cada guia.
 - **Vídeos curtos** de cerca de 60 segundos no YouTube e no Facebook, em cinco idiomas.
 

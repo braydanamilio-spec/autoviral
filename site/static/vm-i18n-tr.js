@@ -1,0 +1,12 @@
+Object.assign(window.STR,{tr:{title:"Ücretsiz yapay zeka açıklayıcı video oluşturucu",lead:"Bir konuyu kısa, dikey bir açıklayıcı videoya dönüştürün. Her şey tarayıcınızda çalışır: ücretsiz, kayıt gerektirmez ve metniniz cihazınızdan çıkmaz.",
+ step1:"1. Konu",topic:"Konu",topicPh:"örn. Yapay zekada token nedir?",step2:"2. Görünüm",theme:"Stil",format:"Biçim",f916:"Dikey 9:16 (Shorts/Reels)",f169:"Yatay 16:9",
+ step3:"3. Senaryo",scriptHelp:"Her satır bir sahnedir. Dikey çizgiden önce isteğe bağlı başlık yazabilirsiniz: Başlık | seslendirilecek metin. Büyük bir sayı için satırı # ile başlatın (örn. # %90 | görev otomatikleştirilir).",
+ draft:"Benim için taslak hazırla",draftNote:"Çevrimdışı taslak yardımcısı (yapay zeka kullanmaz). İstediğiniz gibi düzenleyin.",ai:"Senaryoyu yapay zekayla yaz",aiOff:"Yapay zekayla yazma yardımcısı henüz etkin değil.",
+ step4:"4. Önizleme ve dışa aktarma",play:"Önizlemeyi oynat",stop:"Durdur",voice:"Önizlemede seslendirme (cihazınızın sesi)",music:"Dışa aktarıma hafif bir müzik ekle",
+ export:"Videoyu dışa aktar",exporting:"Kaydediliyor… bu sekmeyi açık tutun",done:"Bitti! Videonuz hazır.",download:"İndir",share:"Paylaş",
+ expNote:"Dışa aktarma gerçek zamanlı kayıt yapar (videonun süresi kadar sürer). Tarayıcı sesleri kaydedilemez; bu yüzden dosyada altyazı ve isteğe bağlı müzik bulunur. Kendi sesinizi herhangi bir düzenleyici ya da telefon uygulamasıyla ekleyebilirsiniz.",
+ unsupported:"Tarayıcınız video kaydedemiyor. Chrome, Edge, Firefox veya Safari'nin güncel bir sürümünü kullanın.",
+ scenes:"sahne",secs:"sn",wm:"AI Step Guide ile yapıldı · aistepguide.com",
+ ctaTitle:"Adım adım daha fazla yapay zeka ister misiniz?",ctaSub:"AI Step Guide'ı takip edin",ctaBtn:"Beğen · Paylaş · Abone ol",
+ sample:"Örnek deneyin",privacy:"Tarayıcınızda yerel olarak işlenir. Yükleme yok, hesap yok. Videolarda küçük bir AI Step Guide filigranı bulunur.",
+ honest:"Sizin için sonsuza dek ücretsiz: sunucu yok, kredi yok, kendi cihazınızın dışında sınır yok."}});

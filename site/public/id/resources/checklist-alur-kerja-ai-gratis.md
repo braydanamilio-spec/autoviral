@@ -23,7 +23,7 @@
 - [ ] Klaim yang butuh sumber sudah didaftar dan diperiksa.
 - [ ] Kalimat panjang dan istilah teknis sudah disederhanakan.
 - [ ] Nama, tanggal, dan angka konsisten.
-- [ ] Saya membacanya dengan suara keras sendiri.
+- [ ] Saya membacanya dengan lantang.
 
 ## 5. Visual
 

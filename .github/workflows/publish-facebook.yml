@@ -1,0 +1,64 @@
+name: publish-facebook
+# Facebook Page Reel via Graph API (direct, no YouTube quota). Default = DRY-RUN; send=true uploads a DRAFT reel;
+# schedule_at (ISO UTC) schedules ONLY if the artifact is `approved` in pipeline/data/items (the script refuses otherwise).
+# Never publishes immediately. Docs: docs/GRABCAST.md
+on:
+  workflow_dispatch:
+    inputs:
+      story: { description: "story id (s-...)", required: true }
+      lang: { description: "pt-BR | en | de | fr | vi", required: true }
+      video: { description: "path of the mp4 in the repo", required: true }
+      description: { description: "description (AI disclosure appended automatically)", required: false, default: "" }
+      tags: { description: "comma separated", required: false, default: "" }
+      send: { description: "true = really upload the draft", required: false, default: "false" }
+      schedule_at: { description: "ISO UTC; needs send=true and an approved artifact", required: false, default: "" }
+  workflow_call:
+    inputs:
+      story: { type: string, required: true }
+      lang: { type: string, required: true }
+      video: { type: string, required: true }
+      description: { type: string, required: false, default: "" }
+      tags: { type: string, required: false, default: "" }
+      send: { type: string, required: false, default: "false" }
+      schedule_at: { type: string, required: false, default: "" }
+permissions: { contents: write }
+concurrency: { group: facebook-publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FB_PAGE_ID_PT_BR: ${{ secrets.FB_PAGE_ID_PT_BR }}
+      FB_PAGE_ID_EN: ${{ secrets.FB_PAGE_ID_EN }}
+      FB_PAGE_ID_DE: ${{ secrets.FB_PAGE_ID_DE }}
+      FB_PAGE_ID_FR: ${{ secrets.FB_PAGE_ID_FR }}
+      FB_PAGE_ID_VI: ${{ secrets.FB_PAGE_ID_VI }}
+      FB_PAGE_TOKEN_PT_BR: ${{ secrets.FB_PAGE_TOKEN_PT_BR }}
+      FB_PAGE_TOKEN_EN: ${{ secrets.FB_PAGE_TOKEN_EN }}
+      FB_PAGE_TOKEN_DE: ${{ secrets.FB_PAGE_TOKEN_DE }}
+      FB_PAGE_TOKEN_FR: ${{ secrets.FB_PAGE_TOKEN_FR }}
+      FB_PAGE_TOKEN_VI: ${{ secrets.FB_PAGE_TOKEN_VI }}
+      IN_STORY: ${{ inputs.story }}
+      IN_LANG: ${{ inputs.lang }}
+      IN_VIDEO: ${{ inputs.video }}
+      IN_DESC: ${{ inputs.description }}
+      IN_TAGS: ${{ inputs.tags }}
+      IN_SEND: ${{ inputs.send }}
+      IN_SCHEDULE: ${{ inputs.schedule_at }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check page access (read-only)
+        run: python3 scripts/fb_reel_post.py --check --lang "$IN_LANG"
+      - name: Post Reel
+        run: |
+          args=(--story "$IN_STORY" --lang "$IN_LANG" --video "$IN_VIDEO" --description "$IN_DESC" --tags "$IN_TAGS")
+          if [ "$IN_SEND" = "true" ]; then args+=(--send); fi
+          if [ -n "$IN_SCHEDULE" ]; then args+=(--schedule-at "$IN_SCHEDULE"); fi
+          python3 scripts/fb_reel_post.py "${args[@]}"
+      - name: Commit daily guard
+        run: |
+          git config user.name "autoviral-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f out/grabcast-quota.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no guard change"; else git commit -m "facebook: daily guard" && git pull --rebase -q && git push; fi

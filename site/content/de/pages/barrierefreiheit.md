@@ -25,7 +25,7 @@ Ob das Barrierefreiheitsstärkungsgesetz (BFSG), das die europäische Richtlinie
 - **Responsives Layout:** Seiten passen sich kleinen Bildschirmen und einer Vergrößerung bis 200 Prozent ohne Inhaltsverlust an, und die Schrift kann vergrößert werden.
 - **Kein Autoplay:** Audio und Video starten nie von selbst, und wir verwenden keine blinkenden Inhalte.
 - **Reduzierte Bewegung:** Wenn Ihr Gerät auf reduzierte Bewegung eingestellt ist (`prefers-reduced-motion`), minimieren wir Animationen und Übergänge.
-- **Sprache:** Jede Seite deklariert ihre Sprache, und Fassungen in Englisch, Vietnamesisch, Deutsch und weiteren Sprachen sind verfügbar.
+- **Sprache:** Jede Seite deklariert ihre Sprache, und Fassungen in 15 Sprachen sind verfügbar.
 
 ## 3. Bekannte Einschränkungen
 

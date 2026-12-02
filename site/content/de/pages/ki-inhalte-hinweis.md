@@ -14,7 +14,7 @@ AI Step Guide zeigt, wie man KI-Tools nutzt, daher ist es nur fair, offen zu sag
 - **Texte entwerfen:** Wir nutzen KI-Sprachmodelle, um Gliederungen zu recherchieren, Erklärungen zu entwerfen und Formulierungen zu glätten. Entwürfe werden nicht unverändert veröffentlicht.
 - **Bilder und Diagramme:** Viele Diagramme, Grafiken und Illustrationen werden per Code erzeugt (zum Beispiel SVG-Grafiken, die Skripte erstellen), statt fotografiert oder von Hand gezeichnet zu werden. Manche Bilder entstehen möglicherweise mit KI-Bildwerkzeugen. Wir geben erzeugte Bilder nicht als Fotos echter Ereignisse oder echter Personen aus.
 - **Videovertonung:** Die Stimme in unseren Videos stammt aus einer KI-Sprachsynthese. Sie ist keine Aufnahme einer echten sprechenden Person.
-- **Übersetzung:** Die Sprachfassungen von Seiten (etwa Englisch, Vietnamesisch und Deutsch) können mit KI-Unterstützung entstehen und werden von einem Menschen geprüft.
+- **Übersetzung:** Die Sprachfassungen von Seiten (in 15 Sprachen) können mit KI-Unterstützung entstehen und werden von einem Menschen geprüft.
 
 ## 2. Menschliche Prüfung
 

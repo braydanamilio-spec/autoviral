@@ -9,7 +9,7 @@ AI Step Guide is the home of the **AI Step by Step** family of educational chann
 
 ## What we publish
 
-- **Written guides** on this site, in English and Vietnamese, about topics such as tokens, context windows, prompt caching, prompting, retrieval (RAG), AI agents and coding assistants.
+- **Written guides** on this site, in 15 languages, about topics such as tokens, context windows, prompt caching, prompting, retrieval (RAG), AI agents and coding assistants.
 - **Free resources**: printable checklists and cheat-sheets that go with each guide.
 - **Short videos** of about 60 seconds on YouTube and Facebook, in five languages.
 

@@ -14,7 +14,7 @@ AI Step Guide apprend aux gens à utiliser les outils d'IA ; il est donc normal 
 - **Rédaction de textes :** nous utilisons des modèles de langage d'IA pour aider à préparer des plans, rédiger des explications et peaufiner la formulation. Les brouillons ne sont pas publiés tels quels.
 - **Images et schémas :** de nombreux schémas, graphiques et illustrations sont générés par du code (par exemple des graphiques SVG produits par des scripts) plutôt que photographiés ou dessinés à la main. Certaines images peuvent être créées avec des outils d'IA de génération d'images. Nous ne présentons pas d'images générées comme des photographies d'événements ou de personnes réels.
 - **Narration vidéo :** la voix de nos vidéos est générée par une synthèse vocale d'IA. Il ne s'agit pas de l'enregistrement d'une personne réelle.
-- **Traduction :** les versions linguistiques des pages (anglais, vietnamien, portugais, allemand et français) peuvent être produites avec l'aide de l'IA et vérifiées par une personne.
+- **Traduction :** les versions linguistiques des pages (15 langues) peuvent être produites avec l'aide de l'IA et vérifiées par une personne.
 
 ## 2. Relecture humaine
 

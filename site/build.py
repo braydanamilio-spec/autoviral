@@ -362,6 +362,52 @@ def fallback_url(l):
     return home_url(l)
 
 
+
+INSTALL = {"en": "Install app", "vi": "Cài đặt ứng dụng", "pt": "Instalar app", "de": "App installieren", "fr": "Installer l'app", "es": "Instalar app", "id": "Instal aplikasi",
+           "hi": "ऐप इंस्टॉल करें", "ja": "アプリをインストール", "ko": "앱 설치", "ru": "Установить приложение", "tr": "Uygulamayı yükle", "it": "Installa l'app", "ar": "تثبيت التطبيق", "th": "ติดตั้งแอป"}
+OFFLINE = {"en": ("You are offline", "This page is not available offline yet. Check your connection and try again."),
+           "vi": ("Bạn đang ngoại tuyến", "Trang này chưa có sẵn khi ngoại tuyến. Hãy kiểm tra kết nối và thử lại."),
+           "pt": ("Você está offline", "Esta página ainda não está disponível offline. Verifique sua conexão e tente novamente."),
+           "de": ("Du bist offline", "Diese Seite ist offline noch nicht verfügbar. Prüfe deine Verbindung und versuche es erneut."),
+           "fr": ("Tu es hors ligne", "Cette page n'est pas encore disponible hors ligne. Vérifie ta connexion et réessaie."),
+           "es": ("Estás sin conexión", "Esta página aún no está disponible sin conexión. Revisa tu conexión e inténtalo de nuevo."),
+           "id": ("Kamu sedang offline", "Halaman ini belum tersedia secara offline. Periksa koneksimu lalu coba lagi."),
+           "hi": ("आप ऑफ़लाइन हैं", "यह पेज अभी ऑफ़लाइन उपलब्ध नहीं है। अपना कनेक्शन जाँचें और फिर कोशिश करें।"),
+           "ja": ("オフラインです", "このページはまだオフラインでは利用できません。接続を確認してもう一度お試しください。"),
+           "ko": ("오프라인 상태입니다", "이 페이지는 아직 오프라인에서 사용할 수 없습니다. 연결을 확인하고 다시 시도해 주세요."),
+           "ru": ("Нет подключения", "Эта страница пока недоступна офлайн. Проверьте подключение и попробуйте снова."),
+           "tr": ("Çevrimdışısınız", "Bu sayfa henüz çevrimdışı kullanılamıyor. Bağlantınızı kontrol edip tekrar deneyin."),
+           "it": ("Sei offline", "Questa pagina non è ancora disponibile offline. Controlla la connessione e riprova."),
+           "ar": ("أنت غير متصل بالإنترنت", "هذه الصفحة غير متاحة دون اتصال بعد. تحقق من اتصالك وحاول مرة أخرى."),
+           "th": ("คุณออฟไลน์อยู่", "หน้านี้ยังไม่พร้อมใช้งานแบบออฟไลน์ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง")}
+BNAV_ICONS = {"home": '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', "guides": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+              "tools": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-3 3-2.4-.6-.6-2.4z"/>', "res": '<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/>',
+              "search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'}
+
+
+def bottom_nav(lang, active):
+    s = STR[lang]
+    items = [("home", home_url(lang), s["breadcrumb_home"]), ("guides", PREFIX[lang] + "/guides/", s["nav_guides"]), ("tools", PREFIX[lang] + "/tools/", s["nav_tools"]),
+             ("res", PREFIX[lang] + "/resources/", s["nav_resources"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
+    li = "".join('<a href="%s"%s><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg><span>%s</span></a>'
+                 % (u, ' aria-current="page"' if k == active or (k == "home" and active == "home") else "", BNAV_ICONS[k], esc(t)) for k, u, t in items)
+    return '<nav class="bnav" aria-label="%s">%s</nav>' % (esc(s["nav_guides"]), li)
+
+
+SW_JS = """const V='asg-%s',SHELL=['/offline.html','/favicon.svg','/img/logo-horizontal.svg','/android-chrome-192x192.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+function trim(c){c.keys().then(k=>{if(k.length>80)c.delete(k[8]).then(()=>trim(c))})}
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
+ if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/admin')||u.pathname==='/sw.js')return;
+ if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>{const y=x.clone();caches.open(V).then(c=>{c.put(r,y);trim(c)});return x}).catch(()=>caches.match(r).then(m=>m||caches.match('/offline.html'))));return}
+ if(/^\\/(img|assets)\\//.test(u.pathname)||/\\.(png|svg|ico|webmanifest|js)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{const y=x.clone();caches.open(V).then(c=>c.put(r,y));return x})))}});
+"""
+PWA_JS = ("if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});"
+          "var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.querySelector('.install');if(b)b.hidden=false});"
+          "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.install');if(b&&dp){dp.prompt();dp=null;b.hidden=true}});")
+
+
 def lang_items(cur, alt, flags=True, only=None):
     li = []
     for l in (only or ORDER):
@@ -414,7 +460,7 @@ def header(lang, alt, active=""):
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
     return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"></a>%s%s</div></header>'
-            % (home_url(lang), nav, lang_switch(lang, alt)))
+            % (home_url(lang), nav, lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
 
 
 FOOT_ALT = {}
@@ -516,16 +562,14 @@ def footer(lang):
 
 
 def meta_title(title, seo_title=None, full_title=None):
+    def cap(t):
+        return t if len(t) <= 60 else t[:58].rsplit(" ", 1)[0].rstrip(" ,;:.-(|") + "…"
     if full_title:
-        return full_title
+        return cap(full_title)
     if seo_title:
-        return seo_title
+        return cap(seo_title)
     t = "%s | %s" % (title, SITE)
-    if len(t) <= 60:
-        return t
-    if len(title) > 60:   # safety net: keep <title> within 60 characters
-        title = title[:58].rsplit(" ", 1)[0].rstrip(" ,;:.-(") + "…"
-    return title
+    return t if len(t) <= 60 else cap(title)
 
 
 def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", active="", noindex=False, full_title=None, lastmod=None,
@@ -558,13 +602,13 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
         ("card", "summary_large_image"), ("title", ft), ("description", desc), ("image", (BASE + "/img/twitter-card.png") if not img else imgu)])
     feedl = ('<link rel="alternate" type="application/rss+xml" title="%s" href="%s%s/feed.xml">' % (esc(SITE), BASE, PREFIX[lang])) if feed and lang in FULL else ""
     robots = '<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'
-    doc = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    doc = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI Step Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s%s%s%s'
            '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
-           '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s</body></html>'
+           '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script></body></html>'
            % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
-              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), scripts))
+              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts, PWA_JS))
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
         SITEMAP.append((url, lastmod or datetime.now(timezone.utc).strftime("%Y-%m-%d"), alt))
@@ -1384,6 +1428,21 @@ def build_404():
     render("en", "/404.html", s["not_found"], s["not_found_text"], body, noindex=True, scripts="<script>%s</script>" % js)
 
 
+def build_pwa():
+    mf = json.load(open(os.path.join(REPO, "brand", "logo", "favicon", "site.webmanifest"), encoding="utf-8"))
+    mf.update({"id": "/", "scope": "/", "lang": "en", "dir": "auto", "categories": ["education", "productivity"], "display": "standalone", "orientation": "any",
+               "shortcuts": [{"name": "Guides", "url": "/guides/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
+                             {"name": "Tools", "url": "/tools/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
+                             {"name": "Search", "url": "/search/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]}]})
+    write("site.webmanifest", json.dumps(mf, ensure_ascii=False, indent=1))
+    write("sw.js", SW_JS % hashlib.md5((CSS_MIN + str(len(ALL_FILES))).encode()).hexdigest()[:8])
+    tr = {l: {"h": OFFLINE[l][0], "p": OFFLINE[l][1]} for l in ORDER}
+    js = ("(function(){var T=%s,p=location.pathname.split('/')[1],t=T[p]||T.en;document.querySelector('h1').textContent=t.h;document.querySelector('#nf p').textContent=t.p;"
+          "if(T[p]){document.documentElement.lang=p;if(p==='ar')document.documentElement.dir='rtl'}})();" % json.dumps(tr, ensure_ascii=False))
+    body = '<div id="nf"><h1>%s</h1><p>%s</p><p><a class="btn primary" href="/">AI Step Guide</a></p></div>' % (esc(OFFLINE["en"][0]), esc(OFFLINE["en"][1]))
+    render("en", "/offline.html", OFFLINE["en"][0], OFFLINE["en"][1], body, noindex=True, scripts="<script>%s</script>" % js)
+
+
 def build_assets():
     logo = os.path.join(REPO, "brand", "logo")
     fav = os.path.join(logo, "favicon")
@@ -1491,6 +1550,7 @@ def main():
     for l in STUB:
         build_stub(l)
     build_404()
+    build_pwa()
     build_admin()
     build_seo()
     check_links()

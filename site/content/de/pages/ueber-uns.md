@@ -10,7 +10,7 @@ AI Step Guide ist die Heimat der Bildungskanäle der Familie **AI Step by Step**
 
 ## Was wir veröffentlichen
 
-- **Geschriebene Guides** auf dieser Website, auf Deutsch, Englisch und weiteren Sprachen, zu Themen wie Tokens, Kontextfenster, Prompt Caching, Prompting, Retrieval (RAG), KI-Agenten und Coding-Assistenten.
+- **Geschriebene Guides** auf dieser Website, in 15 Sprachen, darunter Deutsch, zu Themen wie Tokens, Kontextfenster, Prompt Caching, Prompting, Retrieval (RAG), KI-Agenten und Coding-Assistenten.
 - **Kostenlose Ressourcen**: druckbare Checklisten und Spickzettel zu jedem Guide.
 - **Kurze Videos** von etwa 60 Sekunden auf YouTube und Facebook, in fünf Sprachen.
 

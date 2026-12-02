@@ -1,0 +1,12 @@
+Object.assign(window.STR,{it:{title:"Creatore gratuito di video esplicativi sull'IA",lead:"Trasforma un argomento in un breve video esplicativo verticale. Tutto funziona nel tuo browser: gratis, senza registrazione, il tuo testo non lascia mai il dispositivo.",
+ step1:"1. Argomento",topic:"Argomento",topicPh:"es.: Che cos'è un token nell'IA?",step2:"2. Aspetto",theme:"Stile",format:"Formato",f916:"Verticale 9:16 (Shorts/Reels)",f169:"Orizzontale 16:9",
+ step3:"3. Copione",scriptHelp:"Una scena per riga. Titolo facoltativo prima della barra verticale: Titolo | testo parlato. Inizia una riga con # per un numero grande (es.: # 90% | dei compiti è automatizzato).",
+ draft:"Scrivi una bozza per me",draftNote:"Aiuto offline per la scaletta (nessuna chiamata all'IA). Modificala liberamente.",ai:"Scrivi il copione con l'IA",aiOff:"L'assistente IA per la scrittura non è ancora attivo.",
+ step4:"4. Anteprima ed esportazione",play:"Avvia l'anteprima",stop:"Ferma",voice:"Voce narrante nell'anteprima (la voce del tuo dispositivo)",music:"Aggiungi una musica di sottofondo leggera all'esportazione",
+ export:"Esporta il video",exporting:"Registrazione in corso… tieni aperta questa scheda",done:"Fatto! Il tuo video è pronto.",download:"Scarica",share:"Condividi",
+ expNote:"L'esportazione registra in tempo reale (per quanto dura il video). Le voci del browser non possono essere registrate, quindi il file contiene sottotitoli e, se vuoi, musica; aggiungi la tua voce con qualsiasi editor o app del telefono.",
+ unsupported:"Il tuo browser non può registrare video. Usa una versione recente di Chrome, Edge, Firefox o Safari.",
+ scenes:"scene",secs:"s",wm:"Realizzato con AI Step Guide · aistepguide.com",
+ ctaTitle:"Vuoi più IA, passo dopo passo?",ctaSub:"Segui AI Step Guide",ctaBtn:"Mi piace · Condividi · Iscriviti",
+ sample:"Prova un esempio",privacy:"Elaborato in locale nel tuo browser. Nessun caricamento, nessun account. I video hanno una piccola filigrana di AI Step Guide.",
+ honest:"Gratis per sempre: niente server, niente crediti, nessun limite oltre a quelli del tuo dispositivo."}});

@@ -29,7 +29,7 @@ Como solo utilizamos lo estrictamente necesario o funcional a petición suya, no
 
 El Sitio almacena un elemento funcional en el localStorage de su navegador, y solo cuando usted actúa:
 
-- `lang`: se establece cuando usted elige manualmente un idioma en el selector de idioma. Su valor es un código de idioma como en, vi, pt, de, fr o es. Permite que el Sitio recuerde su elección en visitas posteriores.
+- `lang`: se establece cuando usted elige manualmente un idioma en el selector de idioma. Su valor es un código de idioma como en, vi, pt, de, fr, es, id, hi, ja, ko, ru, tr, it, ar, th. Permite que el Sitio recuerde su elección en visitas posteriores.
 - `langbar`: se establece en 1 si usted descarta el aviso de sugerencia de idioma, para que el aviso no vuelva a aparecer.
 
 Estos elementos no son cookies. Permanecen en su navegador, nunca se envían a nosotros ni a ningún servidor y no se utilizan para el seguimiento ni para elaborar perfiles. No se almacena nada a menos que usted haga la elección. Puede eliminarlos en cualquier momento borrando los datos del sitio o el almacenamiento local en la configuración de su navegador.

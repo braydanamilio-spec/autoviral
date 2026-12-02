@@ -23,7 +23,7 @@ Notre objectif est de respecter les Règles pour l'accessibilité des contenus W
 - **Mise en page adaptative :** les pages s'adaptent aux petits écrans et à un zoom jusqu'à 200 % sans perte de contenu, et la taille du texte peut être modifiée.
 - **Pas de lecture automatique :** l'audio et la vidéo ne démarrent jamais d'eux-mêmes, et nous n'utilisons pas de contenu clignotant.
 - **Mouvement réduit :** si votre appareil est réglé pour préférer un mouvement réduit (`prefers-reduced-motion`), nous limitons les animations et les transitions.
-- **Langue :** chaque page déclare sa langue, et des versions en anglais, vietnamien, portugais, allemand et français sont disponibles.
+- **Langue :** chaque page déclare sa langue, et des versions en 15 langues sont disponibles.
 
 ## 3. Limites connues
 

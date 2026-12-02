@@ -23,7 +23,7 @@ Tujuan kami adalah memenuhi Web Content Accessibility Guidelines (WCAG) 2.1 dan 
 - **Tata letak responsif:** halaman menyesuaikan dengan layar kecil dan perbesaran hingga 200 persen tanpa kehilangan konten, dan ukuran teks dapat diubah.
 - **Tanpa putar otomatis:** audio dan video tidak pernah mulai sendiri, dan kami tidak memakai konten yang berkedip.
 - **Gerakan berkurang:** jika perangkat Anda diatur untuk mengurangi gerakan (`prefers-reduced-motion`), kami meminimalkan animasi dan transisi.
-- **Bahasa:** setiap halaman mendeklarasikan bahasanya, dan versi bahasa Inggris, Vietnam, serta bahasa lain tersedia.
+- **Bahasa:** setiap halaman mendeklarasikan bahasanya, dan versi dalam 15 bahasa tersedia.
 
 ## 3. Keterbatasan yang diketahui
 

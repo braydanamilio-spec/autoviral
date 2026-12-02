@@ -1,0 +1,242 @@
+{
+ "categories": {
+  "basics": {
+   "name": "Yapay zeka temelleri",
+   "d": "Token, bağlam penceresi, istem önbellekleme ve ayarlar nasıl çalışır?"
+  },
+  "prompting": {
+   "name": "İstem yazımı",
+   "d": "İstemler, sistem istemleri, doğruluk ve istem, RAG ile ince ayar arasında seçim."
+  },
+  "agents-tools": {
+   "name": "Ajanlar ve araçlar",
+   "d": "Yapay zeka ajanları, RAG, MCP ve Claude Code."
+  },
+  "workflows": {
+   "name": "İş akışları ve güvenlik",
+   "d": "Ücretsiz iş akışları, otomasyon, yapay zeka asistanı seçimi ve yapay zekayı güvenle kullanma."
+  }
+ },
+ "articles": {
+  "tokens": {
+   "tags": [
+    "token",
+    "maliyet",
+    "yeni başlayanlar"
+   ],
+   "flow": "Metniniz>Tokenizer böler>Token kimlikleri>Model sonraki token'ı tahmin eder>Yanıt",
+   "glance": "Pratik kural=1 token yaklaşık 4 İngilizce karakterdir|Sayım=girdi ve çıktı birlikte sayılır|Faturalama=çoğu API token başına ücret alır",
+   "anchors": [
+    "token nedir",
+    "tokenlar",
+    "token'lar",
+    "token'ın",
+    "token'ı",
+    "token",
+    "token sayacı",
+    "token sayısı"
+   ]
+  },
+  "context": {
+   "tags": [
+    "bağlam penceresi",
+    "bellek",
+    "token"
+   ],
+   "flow": "Sistem kuralları>Sohbet geçmişi>Dosyalar ve araç sonuçları>Sorunuz>Yanıt aynı pencereyi kullanır",
+   "glance": "Pencere=istek başına en fazla token|Kapsam=girdi ve çıktı|Çözüm=özetleyin veya yeni sohbet açın",
+   "anchors": [
+    "bağlam penceresi",
+    "bağlam penceresini",
+    "bağlam penceresinin",
+    "bağlam penceresine",
+    "bağlam penceresinde",
+    "bağlam uzunluğu",
+    "sohbet geçmişi",
+    "bağlam"
+   ]
+  },
+  "caching": {
+   "tags": [
+    "istem önbellekleme",
+    "maliyet",
+    "gecikme"
+   ],
+   "flow": "Sabit önek>Önbelleğe yazma>Sonraki istek, aynı önek>Önbellekten okuma>Yalnızca yeni soru işlenir",
+   "glance": "Eşleşme=yalnızca aynı önek geçerlidir|Sıra=önce sabit, en son değişen kısım|Kontrol=kullanım verisindeki önbellekten okunan token'lar",
+   "anchors": [
+    "prompt caching",
+    "istem önbellekleme",
+    "istem önbelleğe alma",
+    "önbellekleme",
+    "önbelleğe alma",
+    "önbelleğe alınan",
+    "önbellek",
+    "önbelleği"
+   ]
+  },
+  "prompts": {
+   "tags": [
+    "istemler",
+    "istem mühendisliği",
+    "yeni başlayanlar"
+   ],
+   "flow": "Hedef ve kitle>Bağlam>Biçim>Örnek>Yanıtı gözden geçirin>İyileştirin",
+   "glance": "Net olun=hedef, kitle, biçim|Gösterin=bir iki örnek|Yineleyin='tekrar dene' yerine hedefli geri bildirim",
+   "anchors": [
+    "daha iyi istemler",
+    "iyi istem yazma",
+    "istem yazma",
+    "istem mühendisliği",
+    "prompt yazma",
+    "istemler",
+    "istem",
+    "prompt"
+   ]
+  },
+  "rag": {
+   "tags": [
+    "RAG",
+    "embedding",
+    "belgeler"
+   ],
+   "flow": "Belgeler>Parçalar>Embedding'ler>Dizin>Soru>En alakalı parçalar>Kaynaklı yanıt",
+   "glance": "Fikir=önce arayın, sonra yanıtlayın|En uygun olduğu yer=sık değişen bilgiler|Test=yanıtı bilinen 20 soru",
+   "anchors": [
+    "RAG",
+    "RAG'in",
+    "RAG'ı",
+    "geri getirme destekli üretim",
+    "bilgi getirme",
+    "anlamsal arama",
+    "vektör arama"
+   ]
+  },
+  "agents": {
+   "tags": [
+    "yapay zeka ajanları",
+    "araçlar",
+    "otomasyon"
+   ],
+   "flow": "Hedef>Model karar verir>Araç çalışır>Sonuç geri döner>Tekrarlar veya biter",
+   "glance": "Ajan=model + araçlar + döngü|Başlangıç=dar kapsamlı, salt okunur araçlarla|Güvenlik=sınırlar ve insan onayı",
+   "anchors": [
+    "yapay zeka ajanları",
+    "yapay zeka ajanı",
+    "yapay zeka ajanlarını",
+    "yapay zeka ajanlarının",
+    "yapay zeka ajanlarıyla",
+    "ajanlar",
+    "ajanları",
+    "ajan"
+   ]
+  },
+  "claude-code": {
+   "tags": [
+    "Claude Code",
+    "kodlama",
+    "terminal"
+   ],
+   "flow": "Projeyi açın>CLAUDE.md için /init çalıştırın>Düz dille isteyin>İzin isteklerini okuyun>Testleri çalıştırın>Diff'i inceleyin",
+   "glance": "Kurulum=resmî belgeleri izleyin|Güvenlik=Git, izinler, diff incelemesi|Bağlam=/clear ve /compact",
+   "anchors": [
+    "Claude Code",
+    "Claude Code'u",
+    "Claude Code'un",
+    "Claude Code ile",
+    "Claude Code'da",
+    "kodlama asistanı",
+    "kod asistanı"
+   ]
+  },
+  "free-workflow": {
+   "tags": [
+    "ücretsiz araçlar",
+    "iş akışı",
+    "verimlilik"
+   ],
+   "flow": "Planlayın>Araştırın>Taslak yazın>Düzenleyin>Görseller>Yayımlayın",
+   "glance": "Fikir=ücretsiz araçları aşamalara göre zincirleyin|Doğrulayın=yayımlamadan önce kaynakları|Limitler=ücretsiz planlar değişir, kontrol edin",
+   "anchors": [
+    "ücretsiz yapay zeka araçları",
+    "ücretsiz yapay zeka araçlarını",
+    "ücretsiz yapay zeka",
+    "ücretsiz plan",
+    "ücretsiz planlar",
+    "ücretsiz planlarla",
+    "ücretsiz iş akışı"
+   ]
+  },
+  "compare": {
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+   ],
+   "flow": "Görevlerinizi listeleyin>3 gerçek görev seçin>Yan yana çalıştırın>Sonuçları puanlayın>Gizlilik ve limitleri kontrol edin>Karar verin",
+   "glance": "Yöntem=kendi görevlerinizle test edin|Puan=doğruluk, açıklık, emek|Kontrol=gizlilik ayarları ve limitler",
+   "anchors": [
+    "asistan seçimi",
+    "asistan seçmek",
+    "yapay zeka asistanı seçme",
+    "hangi yapay zeka",
+    "yapay zeka asistanlarını karşılaştırma",
+    "ChatGPT, Claude ve Gemini karşılaştırması"
+   ]
+  },
+  "hallucination": {
+   "tags": [
+    "halüsinasyon",
+    "doğruluk",
+    "bilgi doğrulama"
+   ],
+   "flow": "Siz sorarsınız>Model makul görünen metin tahmin eder>İddiaları kaynaklarla kontrol edin>Kaynak ekleyin veya istemi düzeltin",
+   "glance": "Neden=doğrulanmış gerçekleri değil, makul metni tahmin eder|Riskli alanlar=sayılar, alıntılar, güncel olaylar|Savunma=kaynaklar ve doğrulama",
+   "anchors": [
+    "halüsinasyon",
+    "halüsinasyonlar",
+    "halüsinasyonları",
+    "halüsinasyonu",
+    "uydurma bilgi",
+    "uydurma bilgiler"
+   ]
+  },
+  "mcp": {
+   "tags": [
+    "MCP",
+    "araçlar",
+    "ajanlar"
+   ],
+   "flow": "Yapay zeka uygulaması (istemci)>MCP standardı>Sunucu>Araç veya veri kaynağı",
+   "glance": "MCP=yapay zeka uygulamalarını araçlara bağlamak için açık standart|Parçalar=istemci, sunucu, araçlar, kaynaklar, istemler|Kural=asgari yetki, yalnızca güvenilir sunucular",
+   "anchors": [
+    "MCP",
+    "MCP'nin",
+    "MCP'yi",
+    "MCP sunucusu",
+    "MCP sunucuları",
+    "Model Context Protocol",
+    "bağlayıcılar"
+   ]
+  },
+  "safety": {
+   "tags": [
+    "gizlilik",
+    "güvenlik",
+    "prompt injection"
+   ],
+   "flow": "Verilerinizi sınıflandırın>Araç ayarlarını kontrol edin>Yalnızca gerekeni paylaşın>Çıktıyı doğrulayın>Sonra harekete geçin",
+   "glance": "Asla yapıştırmayın=parolalar, anahtarlar, özel veriler|Kontrol edin=eğitim ve geçmiş ayarları|Doğrulayın=harekete geçmeden önce çıktıyı",
+   "anchors": [
+    "yapay zekayı güvenle kullanma",
+    "yapay zekayı güvenle kullanmak",
+    "yapay zeka güvenliği",
+    "güvenli yapay zeka kullanımı",
+    "gizlilik",
+    "güvenlik",
+    "kişisel veriler",
+    "kişisel verileri"
+   ]
+  }
+ }
+}

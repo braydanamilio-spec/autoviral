@@ -1,0 +1,206 @@
+{
+ "categories": {
+  "basics": {
+   "name": "Basi dell'IA",
+   "d": "Come funzionano token, finestra di contesto, caching e impostazioni."
+  },
+  "prompting": {
+   "name": "Prompt",
+   "d": "Prompt, system prompt, accuratezza e come scegliere tra prompt, RAG e fine-tuning."
+  },
+  "agents-tools": {
+   "name": "Agenti e strumenti",
+   "d": "Agenti IA, RAG, MCP e Claude Code."
+  },
+  "workflows": {
+   "name": "Flussi di lavoro e sicurezza",
+   "d": "Flussi gratuiti, automazione, come scegliere un assistente e come usare l'IA in sicurezza."
+  }
+ },
+ "articles": {
+  "tokens": {
+   "tags": [
+    "token",
+    "costi",
+    "principianti"
+   ],
+   "flow": "Il tuo testo>Il tokenizzatore lo divide>ID dei token>Il modello prevede il token successivo>Risposta",
+   "glance": "Regola pratica=1 token sono circa 4 caratteri in inglese|Conteggio=input e output insieme|Costo=la maggior parte delle API fa pagare a token",
+   "anchors": [
+    "token",
+    "cosa sono i token",
+    "contatore di token",
+    "tokenizzazione"
+   ]
+  },
+  "context": {
+   "tags": [
+    "finestra di contesto",
+    "memoria",
+    "token"
+   ],
+   "flow": "Regole di sistema>Cronologia della chat>File e risultati degli strumenti>La tua domanda>La risposta usa la stessa finestra",
+   "glance": "Finestra=massimo di token per richiesta|Include=input e output|Soluzione=riassumere o aprire una nuova chat",
+   "anchors": [
+    "finestra di contesto",
+    "finestre di contesto",
+    "lunghezza del contesto",
+    "cronologia della conversazione",
+    "contesto"
+   ]
+  },
+  "caching": {
+   "tags": [
+    "prompt caching",
+    "costi",
+    "latenza"
+   ],
+   "flow": "Prefisso stabile>Scrittura in cache>Richiesta successiva, stesso prefisso>Lettura dalla cache>Solo la nuova domanda viene elaborata",
+   "glance": "Corrispondenza=solo prefisso identico|Ordine=prima ciò che è stabile, per ultimo ciò che cambia|Verifica=token letti dalla cache nei dati d'uso",
+   "anchors": [
+    "prompt caching",
+    "caching",
+    "cache dei prompt",
+    "cache",
+    "in cache"
+   ]
+  },
+  "prompts": {
+   "tags": [
+    "prompt",
+    "prompt engineering",
+    "principianti"
+   ],
+   "flow": "Obiettivo e pubblico>Contesto>Formato>Esempio>Revisione della risposta>Affinamento",
+   "glance": "Sii specifico=obiettivo, pubblico, formato|Mostra=uno o due esempi|Itera=feedback mirato, non un semplice riprova",
+   "anchors": [
+    "scrivere prompt",
+    "prompt migliori",
+    "prompt engineering",
+    "prompt"
+   ]
+  },
+  "hallucination": {
+   "tags": [
+    "allucinazioni",
+    "accuratezza",
+    "verifica dei fatti"
+   ],
+   "flow": "Fai una domanda>Il modello prevede testo plausibile>Verifica le affermazioni sulle fonti>Aggiungi fonti o correggi il prompt",
+   "glance": "Causa=prevede testo plausibile, non fatti verificati|A rischio=numeri, citazioni, eventi recenti|Difesa=fonti e verifica",
+   "anchors": [
+    "allucinazioni",
+    "allucinazione",
+    "allucinare",
+    "informazioni inventate"
+   ]
+  },
+  "rag": {
+   "tags": [
+    "RAG",
+    "embedding",
+    "documenti"
+   ],
+   "flow": "Documenti>Chunk>Embedding>Indice>Domanda>Chunk più rilevanti>Risposta con fonti",
+   "glance": "Idea=prima si cerca, poi si risponde|Ideale per=informazioni che cambiano|Verifica=prova con 20 domande di cui conosci la risposta",
+   "anchors": [
+    "RAG",
+    "retrieval-augmented generation",
+    "recupero delle informazioni",
+    "generazione aumentata dal recupero",
+    "database vettoriale"
+   ]
+  },
+  "agents": {
+   "tags": [
+    "agenti IA",
+    "strumenti",
+    "automazione"
+   ],
+   "flow": "Obiettivo>Il modello decide>Lo strumento viene eseguito>Il risultato torna indietro>Ripeti o concludi",
+   "glance": "Agente=modello + strumenti + ciclo|Inizio=strumenti mirati e di sola lettura|Sicurezza=limiti e approvazione umana",
+   "anchors": [
+    "agente IA",
+    "agenti IA",
+    "agenti",
+    "agente"
+   ]
+  },
+  "mcp": {
+   "tags": [
+    "MCP",
+    "strumenti",
+    "agenti IA"
+   ],
+   "flow": "App di IA (client)>Standard MCP>Server>Strumento o fonte di dati",
+   "glance": "MCP=standard aperto per collegare le app di IA agli strumenti|Componenti=client, server, strumenti, risorse, prompt|Regola=minimo privilegio, solo server fidati",
+   "anchors": [
+    "MCP",
+    "Model Context Protocol",
+    "connettori",
+    "protocollo MCP",
+    "server MCP"
+   ]
+  },
+  "claude-code": {
+   "tags": [
+    "Claude Code",
+    "programmazione",
+    "terminale"
+   ],
+   "flow": "Apri il progetto>Esegui /init per CLAUDE.md>Chiedi in linguaggio naturale>Controlla le richieste di permesso>Esegui i test>Leggi il diff",
+   "glance": "Installazione=segui la documentazione ufficiale|Sicurezza=Git, permessi, revisione dei diff|Contesto=/clear e /compact",
+   "anchors": [
+    "Claude Code",
+    "assistente di programmazione",
+    "guida a Claude Code",
+    "agente di programmazione"
+   ]
+  },
+  "free-workflow": {
+   "tags": [
+    "strumenti gratuiti",
+    "flusso di lavoro",
+    "produttività"
+   ],
+   "flow": "Pianifica>Ricerca>Bozza>Revisione>Immagini>Pubblica",
+   "glance": "Idea=collega strumenti gratuiti per fase|Verifica=le fonti prima di pubblicare|Limiti=i piani gratuiti cambiano, controllali",
+   "anchors": [
+    "strumenti di IA gratuiti",
+    "piano gratuito",
+    "piani gratuiti",
+    "IA gratis"
+   ]
+  },
+  "compare": {
+   "tags": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+   ],
+   "flow": "Elenca i tuoi compiti>Scegli 3 compiti reali>Eseguili affiancati>Valuta i risultati>Controlla privacy e limiti>Scegli",
+   "glance": "Metodo=prova i tuoi compiti|Valutazione=accuratezza, chiarezza, fatica|Verifica=impostazioni di privacy e limiti",
+   "anchors": [
+    "scegliere un assistente",
+    "quale IA scegliere",
+    "ChatGPT, Claude e Gemini",
+    "confronto tra assistenti IA"
+   ]
+  },
+  "safety": {
+   "tags": [
+    "privacy",
+    "sicurezza",
+    "prompt injection"
+   ],
+   "flow": "Classifica i tuoi dati>Controlla le impostazioni degli strumenti>Condividi solo il necessario>Verifica l'output>Poi agisci",
+   "glance": "Mai incollare=password, chiavi, dati privati|Controlla=impostazioni su addestramento e cronologia|Verifica=l'output prima di agire",
+   "anchors": [
+    "usare l'IA in sicurezza",
+    "IA in sicurezza",
+    "privacy",
+    "sicurezza"
+   ]
+  }
+ }
+}

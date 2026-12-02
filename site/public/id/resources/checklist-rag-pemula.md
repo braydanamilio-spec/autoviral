@@ -34,7 +34,7 @@
 - [ ] Versi dokumen lama dihapus atau diberi label.
 - [ ] Kebijakan privasi semua penyedia yang terlibat sudah diperiksa.
 
-## Prompt untuk tahap penghasilan jawaban
+## Prompt untuk tahap pembuatan jawaban
 
 ```
 Jawab pertanyaan hanya dengan memakai bagian di bawah ini.

@@ -58,3 +58,7 @@ File ownership: render.py + render/templates → graphics-v2; render_long/tts �
 - **Google appeal status (2026-12-02)**: received by Google for project autoviral-youtube-516501, ticket `IG6QSOH4G2TG3SUIFZQFPZLHU4`, answer expected within ~2 business days (reply goes to the Google Cloud account mailbox). Until reinstated: no API uploads; check `python3 scripts/yt_upload.py --status en <videoId>` for `disabled_client` to detect recovery.
 - **Secrets refreshed 2026-12-02 night**: GitHub secrets updated (ElevenLabs key, EL_VOICE_* = Adam, Gemini); repo synced at f7e1a43.
 - **GrabCast posting (2026-12-02)**: `scripts/grabcast_post.py` + `publish-grabcast.yml` + `docs/GRABCAST.md` (dry-run mặc định, chỉ lịch khi approved); còn thiếu khóa API riêng (chủ tạo ở grabcast.click/account.html#api) và nối 5 kênh/5 Page.
+
+
+## Website update 2026-12-02 (website session)
+Site = 15 languages (en, vi, pt-BR, de, fr, es, id, hi, ja, ko, ru, tr, it, ar RTL, th), PWA (manifest + sw.js + offline + install button + mobile bottom nav), design system v2, contact form (Worker+Turnstile), tools hub (token estimator + video maker), /admin/. Details, authoring rules, legal assumptions and pipeline requirements: `docs/SITE.md` ("15 languages", "Design system v2"). Rebuild: `python3 site/build.py && python3 site/seo_audit.py` (must be FAIL=0), deploy with the Firebase CLI workaround from CLAUDE.md.

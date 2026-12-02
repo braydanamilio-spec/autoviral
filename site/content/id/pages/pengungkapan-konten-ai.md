@@ -14,7 +14,7 @@ AI Step Guide mengajarkan orang memakai alat AI, jadi sudah sewajarnya kami terb
 - **Menyusun teks:** kami memakai model bahasa AI untuk membantu meriset kerangka, menyusun draf penjelasan, dan merapikan kata-kata. Draf tidak diterbitkan begitu saja sebagaimana keluarannya.
 - **Gambar dan diagram:** banyak diagram, grafik, dan ilustrasi dibuat dengan kode (misalnya grafik SVG yang dihasilkan skrip), bukan difoto atau digambar tangan. Sebagian gambar mungkin dibuat dengan alat gambar AI. Kami tidak menyajikan gambar buatan sebagai foto peristiwa atau orang nyata.
 - **Narasi video:** suara dalam video kami dihasilkan oleh text-to-speech AI. Itu bukan rekaman orang sungguhan yang berbicara.
-- **Terjemahan:** versi bahasa Inggris, Vietnam, dan bahasa lain dari halaman dapat dibuat dengan bantuan AI dan diperiksa oleh manusia.
+- **Terjemahan:** versi 15 bahasa dari halaman dapat dibuat dengan bantuan AI dan diperiksa oleh manusia.
 
 ## 2. Peninjauan manusia
 

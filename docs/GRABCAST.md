@@ -23,13 +23,22 @@ python3 scripts/grabcast_post.py --story s-… --lang en --kind short --video ou
 - Env (`.env`, GitHub Secrets): `GRABCAST_API_KEY`, `GRABCAST_WORKSPACE`, `GRABCAST_API_BASE` (tuỳ chọn) và ánh xạ kênh → account id GrabCast: `GRABCAST_ACC_YT_<KEY>`, `GRABCAST_ACC_FB_<KEY>` với KEY ∈ PT_BR, EN, DE, FR, VI (lấy id từ `--list`).
 - Workflow: `.github/workflows/publish-grabcast.yml` (`workflow_dispatch` + `workflow_call`, secrets GRABCAST_*). Cần thêm các secret này vào repo (`scripts/set-secrets.sh`).
 
-## Trạng thái (2026-12-02)
-- Khóa: **chưa có khóa riêng cho AutoViral**. Trang https://grabcast.click/account.html#api (chủ đã đăng nhập) có 2 khóa của Lexkite (còn 1 chỗ trống trên tối đa 3). Tạo khóa mới "AutoViral publisher" (tick 2 quyền Social) bị bộ lọc quyền của phiên chặn; **không dùng lại khóa production của Lexkite**. Cần chủ: bấm tạo khóa trên trang đó, dán vào `.env` (`GRABCAST_API_KEY`), workspace Lexkite = `4` (không bí mật) hoặc workspace riêng nếu tạo.
-- Chưa kiểm tra danh sách tài khoản đã nối (chưa có khóa). Việc nối 5 kênh YouTube + 5 Page ở dashboard GrabCast cần consent của chủ.
-- Lưu ý: GrabCast vừa chuyển DB sang Supabase (2026-12-01); chạy `--list` (GET) trước khi ghi bất cứ gì.
+## Trạng thái (2026-12-02, cập nhật)
+- Khóa riêng "AutoViral publisher" (Social read + upload/schedule) đã có trong `.env`; `GRABCAST_API_BASE` + `GRABCAST_WORKSPACE=4` (workspace của Lexkite, không bí mật) đã ghi. `--list` chạy được (GET, 200).
+- **Workspace 4 có 34 tài khoản, toàn bộ là Lexkite/Grabcast (18 FB/IG, 15 YouTube, 1 TikTok). Chưa có kênh YouTube/Page nào của AutoViral** ⇒ chưa thể đăng. Mỗi kênh YouTube hiện 0/10 upload/24h.
+- **Đã nối 5 kênh YouTube AutoViral vào workspace 4** (id: vi=41, de=42, en=43, fr=44, pt-BR=45; `GRABCAST_ACC_YT_*` đã ghi `.env`; dry-run OK). **5 Page Facebook: chưa nối** (luồng Facebook đang chờ owner cấp quyền ở cửa sổ Facebook).
+- (Ghi chú cũ) nối 5 kênh + 5 Page cần owner cấp quyền OAuth ở https://grabcast.click/scheduler.html#accounts → Connect accounts. Chưa nối vì sẽ trộn kênh AutoViral vào workspace sản xuất của Lexkite (chung 3000 req/ngày, chung bảng tài khoản); chưa thấy cách tạo workspace riêng trên dashboard ⇒ cần owner quyết định.
+- Trang tài khoản ghi nhãn YouTube **"Private until review"** ⇒ cần xác nhận video YouTube qua GrabCast có bị khoá private hay không (Lexkite ghi GrabCast đã qua audit 10/11).
+- Bộ lập lịch (kiểm GET 04:11Z 02/12): 7 bài `scheduled` đều ở tương lai (từ 04:20Z), bài Lexkite đã đăng 5 phút/1 giờ trước ⇒ có vẻ đã hoạt động lại sau sự cố 01/12; vẫn đối soát bằng `published`. Dashboard báo "Publishing is paused for 2 accounts" (Grabcast.click, không liên quan AutoViral).
+
+## Kinh nghiệm thực tế (phiên video-social, LexKite → GrabCast, 2026-12-02)
+- YouTube trần **10 upload/24h/tài khoản** (422 `rate_cap` = hoãn, không phải lỗi); 503 `db_budget_guard` (hết ngân sách DB, hồi 00:00Z) = dừng cả lượt; 429 `too-fast`; 5xx/timeout retry có backoff.
+- Với khoá API: `validate` và `storage` trả **403 `api_key_not_allowed`** (script bỏ qua validate khi gặp 403). Giữ ≥4 giờ giữa hai bài cùng kênh; Idempotency-Key cố định theo (clip, kênh); tạo nháp rồi mới lên lịch; GET `posts/{id}` trước khi retry.
+- ⚠️ Sau khi GrabCast chuyển DB sang Supabase (01/12): bài ghi được `scheduled` nhưng **bộ lập lịch không đăng** (≥11 bài quá giờ, published=0). Đừng tin `scheduled` = sẽ đăng; đối soát bằng `published` + post ID và có đường dự phòng (Studio/Meta trực tiếp).
+- Chưa kiểm chứng qua API: consent, thumbnail, `contains_synthetic_media`, media hết hạn 24h; quota YouTube dùng chung còn lại: chưa ai đo được.
 
 ## Quota YouTube dùng chung
-GrabCast dùng project Google đã duyệt của họ: quota 10.000 units/ngày chia cho mọi người dùng GrabCast; `videos.insert` = 1.600 units ⇒ tối đa ~6 upload/ngày toàn hệ thống nếu chưa được nâng (Lexkite đặt trần 6/tài khoản/ngày). Nhu cầu của ta: 5 kênh × (1 long + 1 Short) = **10 upload/ngày ≈ 16.000 units** ⇒ **có thể không đủ**. Chưa có số liệu thật từ GrabCast ⇒ gửi email dưới đây (CHƯA gửi, chủ duyệt rồi mới gửi).
+GrabCast dùng project Google đã duyệt của họ: quota 10.000 units/ngày chia cho mọi người dùng GrabCast; `videos.insert` = 1.600 units ⇒ tối đa ~6 upload/ngày toàn hệ thống nếu chưa được nâng (trần thực tế GrabCast: 10 upload/24h/tài khoản, đã chạm thật). Nhu cầu của ta: 5 kênh × (1 long + 1 Short) = **10 upload/ngày ≈ 16.000 units** ⇒ **có thể không đủ**. Chưa có số liệu thật từ GrabCast ⇒ gửi email dưới đây (CHƯA gửi, chủ duyệt rồi mới gửi).
 
 ### Email nháp (EN)
 > Subject: Question about YouTube posting capacity for my workspace
@@ -44,6 +53,13 @@ GrabCast dùng project Google đã duyệt của họ: quota 10.000 units/ngày 
 >
 > Thank you,
 > (owner name)
+
+## Facebook: đăng trực tiếp qua Graph API (quyết định 2026-12-02)
+GrabCast không nối được 5 Page AutoViral (cần popup consent), nên Facebook đi **trực tiếp**, không tốn quota YouTube; YouTube đi qua GrabCast.
+- `python3 scripts/fb_reel_post.py --check` → `GET /{page-id}?fields=name` cho 5 Page (đã chạy: đủ 5 Page OK, token đọc từ `.env`, không in).
+- Reels 3 bước (`video_reels` start → upload tới `rupload.facebook.com` → finish). Mặc định dry-run; `--send` = **DRAFT** (không công khai); `--schedule-at` (10 phút..75 ngày) chỉ khi `approved`; **không có đường "đăng ngay"**. Guard 3 reel/Page/ngày (`out/grabcast-quota.json`).
+- Workflow `.github/workflows/publish-facebook.yml` (secrets `FB_PAGE_ID_<KEY>`, `FB_PAGE_TOKEN_<KEY>`).
+- ⚠️ Meta app ở chế độ **Development**: bài đăng bằng Page token có thể chỉ hiện với người có vai trò trong app (Admin/Dev/Tester) — chưa kiểm chứng. Cách test an toàn (CHƯA làm): `--send` một reel DRAFT, xem trong Meta Business Suite → Reels → Bản nháp; nếu cần kiểm tra hiển thị: lên lịch 1 reel xa nhất có thể (vd +60 ngày) rồi xoá trong Business Suite. Cần Page token có `pages_manage_posts` + `pages_read_engagement`; cần app Live (App Review) để mọi người xem được.
 
 ## Quy tắc
 Không đăng public nếu chưa `approved` trong admin; nháp → duyệt → lịch. Không in khóa; repo công khai nên không ghi email/khóa vào file tracked.

@@ -2,7 +2,7 @@
 id: partnerships
 title: Colabora con nosotros: alianzas y patrocinios
 short: Colaboraciones
-description: Kit de medios para marcas y creadores de herramientas: canales, formatos, principios editoriales y cómo iniciar un patrocinio o una alianza de afiliados.
+description: Kit de medios para marcas y creadores de herramientas: canales, formatos, principios editoriales y cómo iniciar un patrocinio o alianza de afiliados.
 updated: 2026-12-02
 ---
 

@@ -23,7 +23,7 @@ Mục tiêu của chúng tôi là đáp ứng Hướng dẫn Khả năng tiếp 
 - **Bố cục đáp ứng:** trang thích ứng màn hình nhỏ và phóng to đến 200% mà không mất nội dung, và có thể đổi cỡ chữ.
 - **Không tự phát:** âm thanh và video không bao giờ tự chạy, và chúng tôi không dùng nội dung nhấp nháy.
 - **Giảm chuyển động:** nếu thiết bị của bạn đặt ưu tiên giảm chuyển động (`prefers-reduced-motion`), chúng tôi giảm thiểu hiệu ứng và chuyển cảnh.
-- **Ngôn ngữ:** mỗi trang khai báo ngôn ngữ, và có bản tiếng Anh và tiếng Việt.
+- **Ngôn ngữ:** mỗi trang khai báo ngôn ngữ, và có bản bằng 15 ngôn ngữ.
 
 ## 3. Hạn chế đã biết
 

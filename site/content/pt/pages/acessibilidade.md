@@ -23,7 +23,7 @@ O nosso objetivo é atender às Diretrizes de Acessibilidade para Conteúdo Web 
 - **Layout responsivo:** as páginas se adaptam a telas pequenas e a zoom de até 200% sem perda de conteúdo, e o texto pode ser redimensionado.
 - **Sem reprodução automática:** áudio e vídeo nunca começam sozinhos, e não usamos conteúdo piscante.
 - **Movimento reduzido:** se o seu dispositivo estiver configurado para preferir movimento reduzido (`prefers-reduced-motion`), minimizamos animações e transições.
-- **Idioma:** cada página declara o seu idioma, e há versões em inglês, vietnamita, português, alemão e francês.
+- **Idioma:** cada página declara o seu idioma, e há versões em 15 idiomas.
 
 ## 3. Limitações conhecidas
 
