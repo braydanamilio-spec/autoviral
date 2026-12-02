@@ -489,6 +489,107 @@ def cmd_vlic():
     json.dump(res, open(OUT + "/vtune/licences.json", "w"), indent=1, ensure_ascii=False); print(json.dumps(res, indent=1, ensure_ascii=False)[:4000])
 
 
+_ASR = {}
+
+
+def asr_text(path, lang):
+    from faster_whisper import WhisperModel
+    m = _ASR.get("m") or WhisperModel(os.environ.get("LAB_ASR", "small"), device="cpu", compute_type="int8"); _ASR["m"] = m
+    segs, _ = m.transcribe(path, language=lang, beam_size=1)
+    return " ".join(x.text.strip() for x in segs)
+
+
+def ascii_name(x):
+    return re.sub(r"[^A-Za-z0-9]+", "_", unicodedata.normalize("NFKD", x.replace("đ", "d").replace("Đ", "D")).encode("ascii", "ignore").decode()).strip("_")
+
+
+def cmd_r2vieneu():
+    """Round 2 (VieNeu v3 Turbo): every preset voice x 3 vi sentences (raw text, temp 0.5, x1.22); English + code-switch test; 'prompt' pronunciation variants."""
+    from vieneu import Vieneu
+    od = os.path.join(OUT, "r2vieneu"); os.makedirs(od, exist_ok=True); rep = {"voices": {}, "en": {}, "prompt": {}}
+    tts = Vieneu(); voices = [tuple(v) if isinstance(v, (list, tuple)) else (str(v), v) for v in tts.list_preset_voices()]
+    # model card lines about language support
+    for mid in ("pnnbao-ump/VieNeu-TTS-v3-Turbo",):
+        try: rep["card_language_lines"] = [l for l in urllib.request.urlopen(f"https://huggingface.co/{mid}/raw/main/README.md", timeout=30).read().decode("utf8", "replace").splitlines() if re.search(r"english|tiếng anh|code.?switch|bilingual|multilingual|song ngữ", l, re.I)][:15]
+        except Exception as e: rep["card_language_lines"] = [repr(e)[:100]]
+
+    def say(texts, vid, name, lang, **kw):
+        d = cand_dir("vi", "r2_" + name); wavs = []
+        for i, t in enumerate(texts, 1):
+            a = tts.infer(text=t, voice=vid, **kw); w = os.path.join(d, f"raw{i}.wav"); tts.save(a, w); to_wav(w, os.path.join(d, f"s{i}.wav")); wavs.append(os.path.join(d, f"s{i}.wav"))
+        out = os.path.join(od, name + ".mp3"); build_track("vi", "r2_" + name, wavs, out)
+        return out, asr_text(out, lang)
+
+    for label, vid in voices:
+        try:
+            nm = "vieneu_" + ascii_name(str(vid)); out, hyp = say(TEXTS["vi"], vid, nm, "vi", temperature=0.5)
+            rep["voices"][nm] = {"label": label, "cer": cer(" ".join(TEXTS["vi"]), hyp), "dur_s": round(dur(out), 2), "asr": hyp}
+        except Exception as e: rep["voices"][str(vid)] = {"error": repr(e)[:200]}
+    mix = "Mở Chrome, dán prompt vào ChatGPT rồi bật prompt caching để tiết kiệm token."
+    for vid in ("Thiện Minh", "Trúc Ly"):
+        for tag, texts, lang in (("en", TEXTS["en"], "en"), ("mix", [mix], "vi")):
+            try:
+                nm = f"vieneu_{ascii_name(vid)}_{tag}"; out, hyp = say(texts, vid, nm, lang, temperature=0.5)
+                rep["en"][nm] = {"cer": cer(" ".join(texts), hyp), "asr": hyp, "dur_s": round(dur(out), 2)}
+            except Exception as e: rep["en"][f"{vid}_{tag}"] = {"error": repr(e)[:200]}
+    base = "Hãy dán prompt này vào ô chat rồi gửi."
+    variants = {"raw": (base, {}), "prom_po": (base.replace("prompt", "prom-pờ"), {}), "prom": (base.replace("prompt", "prôm"), {}), "pd_ipa": (base, {"phoneme_dict": {"prompt": "prɒmpt"}}), "pd_vi": (base, {"phoneme_dict": {"prompt": "prôm pờ"}})}
+    for k, (t, kw) in variants.items():
+        try:
+            out, hyp = say([t], "Thiện Minh", f"vieneu_prompt_{k}", "vi", temperature=0.5, **kw)
+            rep["prompt"][k] = {"asr": hyp, "has_prompt_word": "prompt" in hyp.lower()}
+        except Exception as e: rep["prompt"][k] = {"error": repr(e)[:200]}
+    json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1); print(json.dumps(rep, ensure_ascii=False, indent=1)[:5000])
+
+
+def cmd_r2qwenvi():
+    """Qwen3-TTS 0.6B reading Vietnamese (not an officially supported language): language=Auto/Vietnamese, speaker Ryan + another; ASR CER."""
+    import numpy as np, soundfile as sf, torch
+    from qwen_tts import Qwen3TTSModel
+    od = os.path.join(OUT, "r2qwenvi"); os.makedirs(od, exist_ok=True); rep = {}
+    model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", device_map="cpu", dtype=torch.float32)
+    spk = []
+    for m in ("get_supported_speakers", "list_speakers", "supported_speakers"):
+        if hasattr(model, m):
+            try: x = getattr(model, m); spk = list(x() if callable(x) else x); break
+            except Exception as e: rep["speakers_err"] = repr(e)[:120]
+    rep["speakers"] = [str(x) for x in spk][:30]
+    other = next((x for x in spk if str(x).lower() != "ryan"), "Aiden")
+    for sp, lg in (("Ryan", "Auto"), ("Ryan", "Vietnamese"), (other, "Auto")):
+        key = f"qwen3vi_{sp}_{lg}"
+        try:
+            d = cand_dir("vi", key); t1 = time.time(); total = 0.0
+            for i, t in enumerate(TEXTS["vi"], 1):
+                w, r = model.generate_custom_voice(text=t, language=lg, speaker=sp); a = np.asarray(w[0] if isinstance(w, (list, tuple)) else w).squeeze()
+                wp = os.path.join(d, f"raw{i}.wav"); sf.write(wp, a, r); to_wav(wp, os.path.join(d, f"s{i}.wav")); total += len(a) / r
+            out = os.path.join(od, key + ".mp3"); build_track("vi", key, [os.path.join(d, f"s{i}.wav") for i in (1, 2, 3)], out)
+            hyp = asr_text(out, "vi"); rep[key] = {"cer": cer(" ".join(TEXTS["vi"]), hyp), "asr": hyp, "rtf": round((time.time() - t1) / total, 2)}
+        except Exception as e:
+            traceback.print_exc(); rep[key] = {"error": repr(e)[:300]}
+    json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1); print(json.dumps(rep, ensure_ascii=False, indent=1)[:4000])
+
+
+def cmd_r2kokoro():
+    import numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    od = os.path.join(OUT, "r2kokoro"); os.makedirs(od, exist_ok=True); rep = {}
+    plan = [("en", "a", v) for v in ("am_liam", "am_michael", "am_eric", "am_echo", "am_puck", "am_onyx", "af_heart", "af_nicole", "af_sky", "af_bella")] + \
+           [("en", "b", v) for v in ("bm_lewis", "bm_daniel")] + [("pt-BR", "p", v) for v in ("pm_alex", "pm_santa", "pf_dora")] + [("fr", "f", "ff_siwis")]
+    pipes = {}
+    for lang, code, v in plan:
+        key = f"kokoro_{lang.split('-')[0] if lang != 'pt-BR' else 'pt'}_{v}"
+        try:
+            pipe = pipes.get(code) or KPipeline(lang_code=code); pipes[code] = pipe
+            d = cand_dir(lang, key); t1 = time.time(); total = 0.0
+            for i, t in enumerate(TEXTS[lang], 1):
+                a = np.concatenate([np.asarray(x) for _, _, x in pipe(t, voice=v, speed=1.0) if x is not None]); w = os.path.join(d, f"raw{i}.wav"); sf.write(w, a, 24000)
+                to_wav(w, os.path.join(d, f"s{i}.wav")); total += len(a) / 24000
+            build_track(lang, key, [os.path.join(d, f"s{i}.wav") for i in (1, 2, 3)], os.path.join(od, key + ".mp3")); rep[key] = {"rtf": round((time.time() - t1) / total, 2), "audio_s": round(total, 1)}
+        except Exception as e:
+            traceback.print_exc(); rep[key] = {"error": repr(e)[:200]}
+    json.dump(rep, open(od + "/report.json", "w"), indent=1); print(rep)
+
+
 def cmd_andrew():
     """Same 3 sentences in 5 languages with en-US-AndrewMultilingualNeural (+ plain AndrewNeural for en), clearly named, tempo + loudnorm."""
     os.makedirs(OUT + "/andrew", exist_ok=True); rep = {}
@@ -521,6 +622,7 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()
+    if c == "r2": {"vieneu": cmd_r2vieneu, "qwenvi": cmd_r2qwenvi, "kokoro": cmd_r2kokoro}[sys.argv[2]](); sys.exit()
     if c == "vtune": cmd_vlic(); cmd_vtune(); sys.exit()
     if c == "expr": cmd_expr(sys.argv[2]); sys.exit()
     if c == "vieneu": cmd_vieneu(); sys.exit()

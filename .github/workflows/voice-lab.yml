@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tempo: { description: 'atempo applied to every candidate', default: '1.22' }
-      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
+      mode: { description: 'full = all engines | quick-vi = edge-tts HoaiMy/NamMinh only (+ cached Adam clip) | andrew = AndrewMultilingual in 5 languages | vieneu = VieNeu-TTS vi only | vtune = VieNeu licences + phonetic terms + params | round2 = VieNeu all voices+en/mix+prompt, Qwen3 Vietnamese, Kokoro voices | expressive = Chatterbox-multilingual + Qwen3-TTS 0.6B (en/pt/de/fr, CPU)', default: 'full' }
 permissions: { contents: read }
 env:
   LAB_TEMPO: ${{ inputs.tempo }}
@@ -13,6 +13,57 @@ env:
 defaults:
   run: { working-directory: render/voice_lab }
 jobs:
+  r2-vieneu:
+    if: ${{ inputs.mode == 'round2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-r2-vieneu-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
+      - run: pip install -q soundfile numpy faster-whisper && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu
+        continue-on-error: true
+      - run: python lab.py r2 vieneu
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-r2vieneu, path: render/voice_lab/out/r2vieneu, retention-days: 14, if-no-files-found: ignore }
+  r2-qwenvi:
+    if: ${{ inputs.mode == 'round2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-r2-qwenvi-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
+      - run: pip install -q soundfile numpy faster-whisper && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts
+        continue-on-error: true
+      - run: python lab.py r2 qwenvi
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-r2qwenvi, path: render/voice_lab/out/r2qwenvi, retention-days: 14, if-no-files-found: ignore }
+  r2-kokoro:
+    if: ${{ inputs.mode == 'round2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: voicelab-r2-kokoro-v1 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
+      - run: pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2'
+        continue-on-error: true
+      - run: python lab.py r2 kokoro
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-lab-r2kokoro, path: render/voice_lab/out/r2kokoro, retention-days: 14, if-no-files-found: ignore }
   vtune:
     if: ${{ inputs.mode == 'vtune' }}
     runs-on: ubuntu-latest
