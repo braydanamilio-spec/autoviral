@@ -196,3 +196,33 @@ Results are appended below after the run.
 #### 10d results (run 46826750208, `mode=emotion`)
 - **Kokoro am_puck** (artifact `voice-lab-emotion-kokoro` 15578024172): A plain 26.8 s, B punctuation 29.1 s, C per-sentence speed 27.0 s, D punctuation+pauses 29.5 s (3 paragraphs, 11-13 sentences, x1.22). Judge by ear.
 - **VieNeu** (artifact `voice-lab-emotion-vieneu` 15577817332, 12 files `vieneu_emo_<voice>_<temp>_<plain|tags>.mp3`): default voice (voice=None, = the owner's chosen voice) at temperature 0.8 and 0.5, Trúc Ly, Thiện Minh, Mỹ Duyên, Mai Anh at 0.8. ASR shows **no cue word was read aloud** in any `tags` file (so `[cười] [thở dài] [hắng giọng]` are consumed as cues, not spoken); whether they actually sound like laughter/sighs must be judged by ear (experimental feature). Durations (3 paragraphs, x1.22): default t0.8 17.6/17.4 s, default t0.5 17.8/14.8 s (tags version 3 s shorter: faster/flatter?), Trúc Ly 16.6/17.0, Thiện Minh 17.8/19.5, Mai Anh 19.9/20.4, Mỹ Duyên 25.2/26.6 (slowest delivery).
+
+## Chốt cuối — emphasis/prosody settings (objective, run 46829691570 `mode=analyze`, artifact `voice-lab-analysis` 15580256373)
+Metrics per file (librosa pyin F0 in semitones, RMS dB spread, pause gaps >0.08 s at -35 dB, faster-whisper CER, 3-gram repeats, ASR/ref word-count ratio, peak). Rule: drop files with repeats/clipping/word drops, keep CER within +0.03 of the best comparable file, then take the highest F0 + energy variation. Caveats: 1 sample per config; CER is vs the plain text, so Kokoro B/D (which add 3 words such as "right?") show +0.03 CER that is NOT a real loss (ASR/ref length 1.00); no naturalness metric exists, this only measures delivery variation and stability.
+
+**Vietnamese: VieNeu v3 Turbo, default voice (the owner's `vieneu_vi`), plain text, NO tags, temperature 0.8.**
+| config (vi) | CER | F0 std st | F0 P10–P90 | energy std dB | pause mean s | ASR/ref words |
+|---|---|---|---|---|---|---|
+| **default t0.8 plain** | **0.069** | 3.38 | 9.2 | 7.35 | 0.24 | 0.99 |
+| default t0.5 plain | 0.083 | 3.42 | 8.9 | 7.05 | 0.26 | 0.99 |
+| default t0.8 **tags** | 0.163 | 3.43 | 8.9 | 8.21 | 0.26 | **0.92** (words dropped) |
+| default t0.5 **tags** | 0.229 | 3.37 | 8.9 | 7.16 | 0.26 | **0.83** (words dropped) |
+| Thiện Minh t0.8 plain | 0.083 | **4.14** | 10.5 | 7.37 | 0.21 | 0.99 |
+| Mỹ Duyên t0.8 plain | 0.052 | 3.85 | 10.6 | 7.82 | 0.30 | 0.99 (slow: 15.6 chars/s) |
+| Trúc Ly t0.8 plain | 0.090 | 3.22 | 8.3 | 6.04 | 0.25 | 0.99 |
+| Mai Anh t0.8 plain | 0.083 | 3.69 | 9.2 | 6.65 | 0.29 | 0.99 |
+- **Tags `[cười] [thở dài] [hắng giọng]` are rejected:** they did not raise pitch variation (3.43 vs 3.38) and swallowed neighbouring words (ASR/ref 0.92 and 0.83, CER ×2–3). Not read aloud, but they hurt intelligibility.
+- **Temperature 0.8 over 0.5:** lower CER, higher P10–P90 and energy variation; also the model-card default. Do not go above 0.8 (earlier test at 1.0 garbled words).
+- Keep the default voice (owner's choice): no other voice beats it by a decisive margin on both clarity and variation. Optional alternative if the owner wants livelier pitch: **Thiện Minh** (+22 % F0 std, same speed, CER 0.083, storytelling style) — judge by ear.
+- Pauses are already natural (mean 0.24 s, none >0.6 s). Write real punctuation in the script (`?`, `!`, `…`, `:`): VieNeu uses it.
+- Parameters to pass: `Vieneu()`; `tts.infer(text=<one paragraph ≤256 chars>, temperature=0.8)` (no `voice` = default voice; keep other defaults); text unchanged (no phonetic respelling, no tags); concat paragraphs with 0.35 s; ffmpeg `atempo=1.22,loudnorm=I=-16:TP=-1.5:LRA=11`.
+
+**English: Kokoro `am_puck`, variant B (punctuation-rich text), speed 1.0, per-sentence synthesis, then trim + controlled gaps (untested part flagged).**
+| variant | F0 std st | F0 P10–P90 | energy std dB | pause mean s | pause ratio | ASR/ref words |
+|---|---|---|---|---|---|---|
+| A plain | 3.58 | 8.8 | 7.73 | 0.96 | 0.36 | 0.99 |
+| **B punct** (`...`, `—`, `!`, `?`) | **4.01** | **9.44** | 7.68 | 0.94 | 0.39 | 1.00 |
+| C per-sentence speed 0.95–1.05 | 3.54 | 8.5 | 7.86 | 0.96 | 0.36 | 0.99 |
+| D punct + variable pauses | 3.79 | 9.1 | 7.82 | 0.96 | 0.39 | 1.00 |
+- **Punctuation (B) gives the most pitch variation (+12 % F0 std, +7 % P10–P90 vs plain); per-sentence speed (C) does nothing** (3.54 vs 3.58). Variable gaps (D) had no effect on pauses because every Kokoro sentence carries ~0.9 s of built-in silence (pause mean ≈ 0.95 s, 36–39 % of the time is silence versus 13–19 % for VieNeu): the pause pattern I requested was swamped. **Fix (not yet verified by a run): trim each synthesised sentence's leading/trailing silence** (`ffmpeg -af silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=1:stop_threshold=-45dB:stop_duration=0.1` or numpy trim, keep 0.05 s) **before** adding the intended gaps (0.25 s between sentences, 0.45 s after `?`, `:` and `...`, 0.6 s between paragraphs). Expect pause ratio ≈ 0.15–0.2 and a faster, less choppy delivery.
+- Parameters to pass: `KPipeline(lang_code="a")`; split script into sentences; `pipe(sentence, voice="am_puck", speed=1.0)`; text with punctuation as in variant B (use `...` for hesitation, `—` for asides, `!` for emphasis, `?`); trim silence; gaps as above; ffmpeg `atempo=1.22,loudnorm=I=-16:TP=-1.5:LRA=11`. Do not use per-sentence speed changes. Qwen3-TTS 0.6B (en, Apache-2.0, RTF ≈ 6.4) remains the backup voice.
