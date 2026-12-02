@@ -11,10 +11,10 @@ AI Step Guide enseña a usar herramientas de IA, así que es justo que seamos tr
 
 ## 1. Dónde se usa la IA
 
-- **Redacción de textos:** usamos modelos de lenguaje de IA para ayudar a investigar esquemas, redactar explicaciones y pulir la redacción. Los borradores no se publican tal como salen.
+- **Redacción de textos:** usamos modelos de lenguaje de IA para ayudar a investigar y preparar esquemas, redactar explicaciones y pulir la redacción. Los borradores no se publican tal como salen.
 - **Imágenes y diagramas:** muchos diagramas, gráficos e ilustraciones se generan mediante código (por ejemplo, gráficos SVG producidos por scripts) en lugar de fotografiarse o dibujarse a mano. Algunas imágenes pueden crearse con herramientas de imagen con IA. No presentamos imágenes generadas como fotografías de hechos o personas reales.
 - **Narración de vídeos:** la voz de nuestros vídeos la genera una síntesis de voz con IA (texto a voz). No es la grabación de una persona real hablando.
-- **Traducción:** las versiones en español, inglés y vietnamita, entre otros idiomas, de las páginas pueden elaborarse con ayuda de IA y ser revisadas por una persona.
+- **Traducción:** las versiones de las páginas en español, inglés, vietnamita y otros idiomas pueden elaborarse con ayuda de IA y ser revisadas por una persona.
 
 ## 2. Revisión humana
 

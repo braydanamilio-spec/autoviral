@@ -34,7 +34,7 @@ Nuestro objetivo es cumplir las Pautas de Accesibilidad para el Contenido Web (W
 
 ## 4. Cómo informar de un problema de accesibilidad
 
-Si no puede usar alguna parte del sitio, o necesita la información en otro formato, póngase en contacto con nosotros en {{contact}}. Indique la dirección de la página, describa el problema y, si lo desea, mencione la tecnología de apoyo o el navegador que utiliza. Intentaremos responder con prontitud y ofrecerle una forma alternativa de obtener la información. Pronto habrá un formulario de contacto (véanse el [Aviso Legal e Información del Editor](@page:imprint) y la página de [Contacto](@page:contact)).
+Si no puede usar alguna parte del sitio, o necesita la información en otro formato, póngase en contacto con nosotros en {{contact}}. Indique la dirección de la página, describa el problema y, si lo desea, mencione la tecnología de apoyo o el navegador que utiliza. Intentaremos responder con prontitud y ofrecerle una forma alternativa de obtener la información. También puede usar el formulario de la página de [Contacto](@page:contact) (véase además el [Aviso Legal e Información del Editor](@page:imprint)).
 
 ## 5. Si no está satisfecho
 

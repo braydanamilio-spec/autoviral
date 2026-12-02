@@ -31,7 +31,7 @@ Enlazamos a productos, plataformas y sitios web, como YouTube y Facebook, que no
 
 ## 6. Ejemplos de herramientas y marcas
 
-Los nombres de productos y empresas, los logotipos y las marcas que se mencionan pertenecen a sus respectivos titulares y se utilizan solo para identificar las herramientas de las que se trata, de forma descriptiva. No estamos afiliados a esos titulares, ni nos patrocinan ni nos respaldan, salvo que lo indiquemos expresamente. Las capturas de pantalla y los ejemplos de resultados de las herramientas se muestran con fines de comentario y educación.
+Los nombres de productos y empresas, los logotipos y las marcas que se mencionan pertenecen a sus respectivos titulares y se utilizan solo para identificar las herramientas de las que se trata, de forma descriptiva. No estamos afiliados a esos titulares ni ellos nos patrocinan o respaldan, salvo que lo indiquemos expresamente. Las capturas de pantalla y los ejemplos de resultados de las herramientas se muestran con fines de comentario y educación.
 
 ## 7. Uso bajo su propio riesgo
 
