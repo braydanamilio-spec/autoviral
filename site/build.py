@@ -1733,6 +1733,10 @@ def build_admin():
             for root, _, files in os.walk(d):
                 for fn in files:
                     rel = os.path.relpath(os.path.join(root, fn), src).replace(os.sep, "/")
+    for fn in ("og-default.png", "twitter-card.png"):   # final5 social cards override the final4 ones
+        f5 = os.path.join(REPO, "brand", "final5", fn)
+        if os.path.isfile(f5):
+            shutil.copy(f5, os.path.join(OUT, "img", fn))
                     p = os.path.join(root, fn)
                     if fn.endswith((".css", ".js", ".json", ".svg", ".txt")):
                         write("admin/" + rel, open(p, encoding="utf-8").read())
