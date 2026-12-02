@@ -67,3 +67,16 @@ Comparison at 16/32/48/200 px (dark + light + lockup): `brand/v3/compare.png`; f
 - **A / C2 Stair tile (recommended):** solid gradient tile, white 3-step path + spark. Best at 16/32 px (filled shape = high contrast), works as app icon/avatar; most distinctive colour.
 - **B / C3 Stepped S:** squared "S" = Step, a single path with the spark at its start. Ownable monogram, clean at 16 px, more "typographic".
 Each finalist kit: `brand/v3/<c2|c3>/favicon/` (svg with prefers-color-scheme, ico, png, apple-touch, android 192/512, maskable, pinned-tab, mstile, manifest, browserconfig, og, twitter), `logo/`, `channels/<lang>/` (yt/fb avatar, banner, cover + `-alt` light). After the owner picks, copy that folder's `favicon/*` to the site and upload channels; the v1/v2 kits stay as fallback.
+
+## Chốt (FINAL) — hướng A "Stair tile", `brand/final/`
+**Chọn A (C2, ô gradient + 3 bậc + tia sáng)** vì: (1) khối đặc, gradient cyan→tím nên đọc rõ nhất ở 16/32px và hợp avatar tròn/app icon; (2) hình riêng (bậc thang = "từng bước", tia sáng = hướng dẫn AI), nhớ được, không giống logo nổi tiếng; (3) không chứa chữ nên dùng nguyên cho 5 ngôn ngữ, chỉ đổi tên kênh/mã ngôn ngữ — một màu nhấn thống nhất cho web, avatar, banner. B (chữ S) giữ làm dự phòng ở `brand/v3/c3/`.
+Palette: gradient `#00f3ff → #6d7dff` (nền sáng `#00a3bd → #4a55e6`), nền `#0a0e1a`, chữ `#f4f7fb`, muted `#8a97b8`.
+
+Files:
+- `final/favicon/` favicon.svg (prefers-color-scheme), favicon.ico (16/32/48), favicon-16/32/48.png, apple-touch-icon.png, android-chrome-192x192/512x512.png, maskable-512x512.png, safari-pinned-tab.svg, mstile-150/310, site.webmanifest, browserconfig.xml, og-default.png, twitter-card.png.
+- `final/site/` = bản sẵn để chép vào gốc site (og/twitter trong `img/`).
+- `final/logo/` logo ngang/dọc + mark, nền tối/sáng (SVG+PNG).
+- `final/channels/<pt-BR|en|de|fr|vi>/`: `yt-avatar-800.png`, `fb-avatar-1080.png`, `yt-banner-2560x1440.png` (nội dung trong vùng an toàn 1546×423), `fb-cover-1640x624.png` (an toàn mobile 1000×400); hậu tố `-alt` = bản nền sáng.
+- Tái tạo: `python3 brand/logo/build_v3.py c2` rồi chép `brand/v3/c2` → `brand/final`.
+
+Snippet `<head>` (thay `<link rel="icon">`/manifest cũ trong `site/build.py`): dùng đúng khối ở mục "Site integration snippet" phía trên, với `og:image` = `/img/og-default.png`, `twitter:image` = `/img/twitter-card.png`, `mask-icon color="#00f3ff"`; JSON-LD logo → `https://aistepguide.com/android-chrome-512x512.png`.

@@ -6,6 +6,8 @@ date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
+value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
+verified: 2026-12-02
 ---
 
 Si tu développes avec des API d'IA, ou si tu utilises des outils qui reposent dessus, tu as sans doute remarqué que la plupart des requêtes répètent le même gros bloc de texte : de longues instructions, un guide de style, un résumé de code, un document de référence. Tu paies pour traiter ce texte identique encore et encore. Le **prompt caching** est une fonctionnalité que plusieurs fournisseurs proposent pour que la partie répétée soit réutilisée au lieu d'être recalculée, ce qui peut réduire à la fois le coût et le temps d'attente.
@@ -16,7 +18,7 @@ Ce guide explique l'idée sans supposer que tu sois développeur, puis montre ce
 
 Un modèle de langage lit l'intégralité de son entrée à chaque requête. Imagine un bot de support dont les instructions font 6 000 tokens, suivies d'une question client de 50 tokens. Sans cache, chacune des mille questions quotidiennes oblige le modèle à traiter environ 6 050 tokens, dont 99 % sont identiques à chaque fois.
 
-Cette répétition coûte de l'argent, car l'entrée est facturée au [token](/fr/guides/quest-ce-quun-token-ia/), et elle coûte du temps, car traiter une longue entrée prend plus longtemps qu'en traiter une courte.
+Cette répétition coûte de l'argent, car l'entrée est facturée au [token](@guide:tokens), et elle coûte du temps, car traiter une longue entrée prend plus longtemps qu'en traiter une courte.
 
 ## Ce que fait vraiment le prompt caching
 
@@ -32,9 +34,9 @@ Points essentiels :
 
 Les tarifs changent, prends donc ce qui suit comme un schéma général et confirme les chiffres sur la page de prix de ton fournisseur.
 
-- La documentation d'Anthropic décrit une **majoration pour l'écriture** d'un préfixe de prompt dans le cache et un **prix bien plus bas pour la lecture**. Les lectures du cache sont facturées à une petite fraction du prix normal de l'entrée.
-- OpenAI applique le caching automatiquement sur les modèles compatibles, pour les prompts suffisamment longs, et accorde une réduction sur la partie mise en cache de l'entrée.
-- Google propose le context caching pour Gemini, avec ses propres règles de stockage et de tarification.
+- La [documentation du prompt caching d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) décrit une **majoration à l'écriture** d'un préfixe (1,25 fois le prix d'entrée de base pour la durée de vie par défaut de 5 minutes, 2 fois pour l'option d'1 heure) et un **prix bien plus bas à la lecture** (0,1 fois par défaut, moins sur certains modèles), constats du 2026-12-02.
+- Le [guide du prompt caching d'OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) indique que le caching est activé par défaut sur les modèles compatibles et réduit le prix de l'entrée mise en cache, jusqu'à 95 % selon le modèle.
+- La [documentation de caching de Gemini](https://aistudio.google.com/docs/caching) distingue le caching implicite (actif par défaut, sans majoration à l'écriture) et le caching explicite que tu gères toi-même, avec des tarifs réduits en cas de succès de cache.
 
 Comme l'écriture peut coûter un peu plus, le caching devient rentable quand le même préfixe est réutilisé plusieurs fois pendant la durée de vie du cache. Pour un prompt envoyé une seule fois, il n'apporte rien.
 
@@ -76,7 +78,7 @@ Les fournisseurs exigent en général une longueur minimale de prompt avant que 
 
 ## Le caching dans les outils que tu utilises déjà
 
-Tu n'as pas besoin d'appeler une API pour en profiter. De nombreux assistants de programmation et outils de chat utilisent le caching en coulisses pour que les longues conversations et les gros contextes de projet restent abordables et réactifs. Même dans ce cas, tes habitudes comptent : garder une description de projet stable au début de ton contexte, et éviter de la retoucher inutilement, aide ces systèmes à réutiliser ce qu'ils ont déjà traité. Si tu utilises un assistant comme Claude Code, notre [guide pour débutants](/fr/guides/claude-code-guide-debutant/) explique comment les fichiers de projet et les sessions s'articulent avec tout cela.
+Tu n'as pas besoin d'appeler une API pour en profiter. De nombreux assistants de programmation et outils de chat utilisent le caching en coulisses pour que les longues conversations et les gros contextes de projet restent abordables et réactifs. Même dans ce cas, tes habitudes comptent : garder une description de projet stable au début de ton contexte, et éviter de la retoucher inutilement, aide ces systèmes à réutiliser ce qu'ils ont déjà traité. Si tu utilises un assistant comme Claude Code, notre [guide pour débutants](@guide:claude-code) explique comment les fichiers de projet et les sessions s'articulent avec tout cela.
 
 ## Prompt caching et autres moyens d'économiser
 
@@ -85,14 +87,51 @@ Tu n'as pas besoin d'appeler une API pour en profiter. De nombreux assistants de
 | Prompt caching | Coût et temps de l'entrée répétée | Exige des préfixes stables, stockage temporaire |
 | Prompts plus courts | Des tokens de toute sorte | Moins de détails pour le modèle |
 | Modèles plus petits | Prix par token | Qualité parfois moindre sur les tâches difficiles |
-| [RAG](/fr/guides/rag-pour-debutants/) | Évite d'envoyer des documents entiers | Demande une mise en place de la récupération |
+| [RAG](@guide:rag) | Évite d'envoyer des documents entiers | Demande une mise en place de la récupération |
 | Résumer l'historique | Tokens dans les longues conversations | Une partie du détail se perd |
 
-Ces approches se combinent bien. Une architecture courante associe un prompt système mis en cache, de la récupération pour les documents pertinents et un court résumé des tours précédents.
+Ces approches se combinent bien. Une architecture courante associe un prompt système mis en cache (voir nos [bases du prompt](@guide:prompts)), de la récupération pour les documents pertinents et un court résumé des tours précédents.
 
 ## Comment vérifier que ça marche
 
 Si tu utilises une API, lis les informations de consommation renvoyées avec chaque réponse. Les fournisseurs indiquent combien de tokens d'entrée ont été écrits dans le cache, lus depuis le cache et traités normalement. Si le chiffre de « lecture » reste à zéro alors que tu attends des succès, ton préfixe change probablement d'une requête à l'autre, ou le prompt est plus court que le minimum.
+
+## Aller plus loin
+
+**Calcul du seuil de rentabilité.** Hypothèses : cache par défaut d'Anthropic de 5 minutes, écriture à 1,25 fois et lecture à 0,1 fois le prix d'entrée de base (certains modèles lisent moins cher), un préfixe de P tokens, N requêtes dans la durée de vie du cache, chacune avec un succès de cache. Coût en unités de P x prix de base : sans cache, N ; avec cache, 1,25 + 0,1 x (N - 1). Pour N = 2, cela donne 1,35 contre 2. Pour N = 10, 2,15 contre 10. Pour N = 1, le cache coûte 1,25 contre 1 : il perd. Si les requêtes arrivent à plus de 5 minutes d'écart, chacune repaie l'écriture, et l'option d'1 heure (écriture à 2 fois) peut mieux convenir. Refais ce calcul avec la grille tarifaire actuelle de ton fournisseur.
+
+**Exemple à copier (API Messages d'Anthropic, SDK Python ; vérifie dans la documentation actuelle les noms et versions de modèles).**
+
+```python
+import anthropic
+
+client = anthropic.Anthropic()  # lit ANTHROPIC_API_KEY dans l'environnement
+resp = client.messages.create(
+    model="MODEL_ID_HERE",  # à remplacer : choisis un modèle actuel
+    max_tokens=300,
+    system=[{
+        "type": "text",
+        "text": LONG_STABLE_INSTRUCTIONS,           # ton préfixe stable
+        "cache_control": {"type": "ephemeral"},     # point de coupure après ce bloc
+    }],
+    messages=[{"role": "user", "content": "La question qui change va ici"}],
+)
+print(resp.usage.cache_creation_input_tokens, resp.usage.cache_read_input_tokens, resp.usage.input_tokens)
+```
+
+Lance-le deux fois en moins de cinq minutes. Le premier appel doit indiquer des tokens de création de cache, le second des tokens de lecture. D'après la documentation, l'entrée totale est la somme des tokens lus, créés et non mis en cache.
+
+**Procédure quand les succès restent à zéro :**
+
+1. Le préfixe dépasse-t-il la longueur minimale du modèle ? Anthropic indique des minimums de 512 à 4 096 tokens selon le modèle, et les prompts plus courts sont traités sans cache, sans erreur.
+2. Compare les 500 premiers caractères de deux requêtes. Horodatages et identifiants sont les coupables habituels.
+3. Les définitions d'outils ou leur ordre changent-elles ?
+4. Plus que la durée de vie du cache s'est-il écoulé entre deux appels ?
+5. Chez OpenAI, lis `cached_tokens` dans le détail de consommation et envisage une `prompt_cache_key` stable ; les clés influencent le routage mais ne garantissent pas un succès.
+
+**Sécurité et confidentialité.** Le contenu mis en cache reste ta donnée. Lis les conditions de conservation des données du fournisseur, et ne mets jamais de secrets propres à un utilisateur dans un préfixe partagé.
+
+**Quand ce conseil ne s'applique PAS.** Les applications à faible volume, les prompts sous le minimum et le trafic étalé sur des heures en tireront peu de bénéfice. Les utilisateurs d'applications de chat ne contrôlent rien de tout cela. Pour savoir où se placent les tokens en cache par rapport à la fenêtre, vois notre guide sur la [fenêtre de contexte](@guide:context).
 
 ## À retenir
 
@@ -102,7 +141,14 @@ Si tu utilises une API, lis les informations de consommation renvoyées avec cha
 - Ne te fie pas aux prix ou aux durées exacts d'un article : consulte la documentation actuelle du fournisseur.
 - Vérifie dans les rapports de consommation que les succès de cache ont bien lieu.
 
-Récupère la checklist gratuite ci-dessous pour auditer tes propres prompts avant de les mettre en production.
+Récupère la [checklist gratuite du prompt caching](@res:caching) ci-dessous pour auditer tes propres prompts avant de les mettre en production.
+
+**Sources (vérifiées le 2026-12-02)**
+
+- [Anthropic : Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- [OpenAI : Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+- [Google Gemini API : Context caching](https://aistudio.google.com/docs/caching)
+- [Anthropic : Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 
 ## Questions fréquentes
 

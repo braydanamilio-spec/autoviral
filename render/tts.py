@@ -1,96 +1,274 @@
 #!/usr/bin/env python3
-"""TTS abstraction for AutoViral long-form. Providers:
-  - "edge"       FREE neural voices via the `edge-tts` pip package (Microsoft Edge read-aloud service; no key, no quota).
-                 Needs `pip install edge-tts` (works on GitHub Actions runners; NOT installable in the local sandbox).
-  - "elevenlabs" premium; reuses render.py's eleven() (key/voices from .env or Actions secrets). Free plan ~10k chars/month,
-                 so a monthly budget guard falls back to "edge" automatically.
-Budget: one global monthly counter file out/el-budget/<YYYY-MM>.json (workflow caches it under key el-budget-<YYYY-MM>; fail-closed if unreadable).
-Per-file cache: <cache_dir>/<provider>/<sha1(provider|voice|rate|text)[:16]>.mp3  (identical text is never synthesised twice).
+"""TTS abstraction for AutoViral. Providers (each returns a raw audio file; failures fall through the chain):
+  elevenlabs  premium (render.eleven()); monthly character budget guard (ONE global counter, fail-closed)
+  edge        FREE cloud neural voices (edge-tts, unofficial Microsoft endpoint)
+  kokoro      FREE local, Kokoro-82M (en/fr/pt-BR; NO de/vi)            pip: kokoro soundfile torch(cpu) + apt espeak-ng
+  piper       FREE local ONNX (vi/de/fr/en/pt-BR)                       pip: piper-tts (models auto-downloaded from huggingface)
+  qwen3       FREE local, Qwen3-TTS 0.6B (Apache-2.0; slow, RTF~6.4)    pip: qwen-tts
+  vieneu      FREE local, VieNeu v3 Turbo (Vietnamese only, Apache-2.0) pip: vieneu
+Script JSON switches: "tts": "edge" (default, unchanged behaviour) | "elevenlabs" | "auto" | any provider name;  "tts_tier": "hero"|"volume".
+"auto" = ordered groups from env TTS_ORDER (default volume: "local,edge"; hero: "elevenlabs,local,edge"); group "local" = the per-language
+chain in CHAINS (voice.json "providers" overrides). ElevenLabs is only ever used for hero tier / explicit "elevenlabs" and only within budget.
+Post-processing (only when fmt is given, so render.py's own atempo is not doubled): ffmpeg atempo (voice.json tempo[fmt], lang_override) + loudnorm -16
+for EVERY provider; raw audio is cached per sentence, retiming is free.  Silent/short output counts as failure (fail loud).
 
-API:   synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None) -> (path | None, provider_used)
-CLI:   python3 tts.py --budget            show ElevenLabs usage this month
-       python3 tts.py edge en "Hello world" out.mp3   (quick test)
-Env:   EL_MONTHLY_BUDGET (default 9000 chars; leaves ~1k of the 10k free plan for safety), EDGE_RATE (default "+0%"),
-       EDGE_VOICE_<LANG> (override voice, e.g. EDGE_VOICE_EN=en-US-AriaNeural).
+API:  synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False) -> (path|None, provider_used)
+      word_times(audio, lang, text) -> [(word,start,end)]  (faster-whisper + difflib, for karaoke when provider has no alignment)
+      summary() -> text: providers used, chars, ElevenLabs chars this job + month
+CLI:  tts.py --deps script.json | --budget | --sample <lang> [--text T] [--out DIR] [--fmt 9:16] | --words audio lang "text" | <provider> <lang> "text" out.mp3
+Env:  EL_MONTHLY_BUDGET (9000), TTS_ORDER, TTS_NO_ELEVENLABS=1 (sharded jobs), EDGE_RATE, EDGE_VOICE_<LANG>, KOKORO_VOICE_<LANG>, PIPER_MODELS (dir),
+      VIENEU_CUES=1 (keep [cười]-style cues; off by default), EL_BUDGET_FILE.
 """
-import asyncio, hashlib, json, os, subprocess, sys, time
+import asyncio, difflib, hashlib, json, os, re, subprocess, sys, time, unicodedata
 
-# Default edge-tts voices (all exist in the public Edge voice list; list yours with `edge-tts --list-voices`).
-EDGE_VOICES = {
-    "en": "en-US-AndrewNeural", "pt-BR": "pt-BR-AntonioNeural", "de": "de-DE-ConradNeural",
-    "fr": "fr-FR-HenriNeural", "vi": "vi-VN-NamMinhNeural",
-}
 HERE = os.path.dirname(os.path.abspath(__file__))
+EDGE_VOICES = {"en": "en-US-AndrewNeural", "pt-BR": "pt-BR-AntonioNeural", "de": "de-DE-ConradNeural",
+               "fr": "fr-FR-HenriNeural", "vi": "vi-VN-NamMinhNeural"}
+KOKORO = {"en": ("a", "am_puck"), "pt-BR": ("p", "pm_alex"), "fr": ("f", "ff_siwis")}     # lang_code, voice
+PIPER = {"vi": "vi_VN-vais1000-medium", "de": "de_DE-thorsten-high", "fr": "fr_FR-siwis-medium", "en": "en_US-ryan-high", "pt-BR": "pt_BR-faber-medium"}
+QWEN_LANG = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "French"}
+# owner's choice: vi VieNeu | en Kokoro am_puck (backup Qwen3) | pt-BR Kokoro pm_alex | fr Kokoro ff_siwis (backup Piper) | de Qwen3 (backup Piper thorsten)
+CHAINS = {"vi": ["vieneu", "piper"], "en": ["kokoro", "qwen3", "piper"], "pt-BR": ["kokoro", "piper"], "fr": ["kokoro", "piper"], "de": ["qwen3", "piper"]}
 
+DEAD = set()   # providers whose package is missing in this job (skipped for the rest of the run)
+STATS = {"calls": {}, "chars": {}, "fallbacks": []}
+
+# ---------------------------------------------------------------- ElevenLabs monthly budget (one global counter)
 def _month(): return time.strftime("%Y-%m")
-
 def _budget_path(cache_dir=None):
-    """ONE global counter per month (not per slug/lang): out/el-budget/<YYYY-MM>.json, override with EL_BUDGET_FILE."""
     return os.environ.get("EL_BUDGET_FILE") or os.path.join(HERE, "..", "out", "el-budget", _month() + ".json")
-
 def el_used(cache_dir=None):
-    """Chars used this month. Missing file = 0; unreadable/corrupt file = FAIL CLOSED (treated as limit reached)."""
+    """Missing file = 0; unreadable/corrupt = FAIL CLOSED (limit treated as reached)."""
     p = _budget_path()
     if not os.path.exists(p): return 0
     try: return int(json.load(open(p))["used"])
     except Exception: return 10 ** 9
-
 def _el_add(cache_dir, n):
     p = _budget_path(); os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump({"used": el_used() + n}, open(p + ".tmp", "w")); os.replace(p + ".tmp", p)
-
 def el_limit(): return int(os.environ.get("EL_MONTHLY_BUDGET", "9000"))
 
-def _key(provider, voice, rate, text):
-    return hashlib.sha1(f"{provider}|{voice}|{rate}|{text}".encode()).hexdigest()[:16]
+# ---------------------------------------------------------------- helpers
+def _cfg():
+    try: return json.load(open(os.path.join(HERE, "voice.json")))
+    except Exception: return {}
+def _key(*a): return hashlib.sha1("|".join(str(x) for x in a).encode()).hexdigest()[:16]
+def sh(*a, **k): return subprocess.run(a, check=True, capture_output=True, text=True, **k)
+def duration(path):
+    try: return float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).stdout)
+    except Exception: return 0.0
+def audible(path):
+    """False for missing/too-short/silent audio (volumedetect max > -50 dB)."""
+    if not os.path.exists(path) or duration(path) < 0.3: return False
+    r = subprocess.run(["ffmpeg", "-v", "info", "-i", path, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"max_volume: (-?[\d.]+) dB", r.stderr)
+    return bool(m) and float(m.group(1)) > -50
+def _to_mp3(src, dst):
+    sh("ffmpeg", "-v", "error", "-y", "-i", src, "-ar", "44100", "-ac", "1", "-b:a", "128k", dst)
+def _concat(wavs, dst):
+    lst = dst + ".txt"; open(lst, "w").write("".join(f"file '{os.path.abspath(w)}'\n" for w in wavs))
+    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst); os.remove(lst)
+def _chunks(text, n=240):
+    out, cur = [], ""
+    for s in re.split(r"(?<=[.!?…])\s+", text.strip()):
+        if cur and len(cur) + len(s) + 1 > n: out.append(cur); cur = s
+        else: cur = (cur + " " + s).strip()
+    return out + ([cur] if cur else [])
+def tempo_for(lang, fmt):
+    c = _cfg(); t = (c.get("lang_override") or {}).get(lang) or (c.get("tempo") or {}).get(fmt) or 1.0
+    return max(0.5, min(2.0, float(t)))
+def finalize(raw, lang, fmt, cache_dir):
+    """atempo + loudnorm(-16) for every provider -> cached mp3; raw stays untouched (retime for free)."""
+    t = tempo_for(lang, fmt); c = _cfg().get("loudnorm") or {}
+    ln = f"loudnorm=I={c.get('I', -16)}:TP={c.get('TP', -1.5)}:LRA={c.get('LRA', 11)}"
+    out = os.path.join(cache_dir, "final", _key(raw, t, ln) + ".mp3"); os.makedirs(os.path.dirname(out), exist_ok=True)
+    if not os.path.exists(out):
+        sh("ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"atempo={t:.3f},{ln}", "-ar", "44100", "-ac", "1", "-b:a", "128k", out)
+    return out
 
-def _edge(text, voice, rate, dest):
-    import edge_tts  # lazy: only needed when the free provider is used
-    async def go(): await edge_tts.Communicate(text, voice, rate=rate).save(dest + ".part")
+# ---------------------------------------------------------------- providers: fn(text, lang, dest_mp3, voice) -> bool
+def _edge(text, lang, dest, voice=None):
+    import edge_tts
+    v = voice or os.environ.get("EDGE_VOICE_" + lang.upper().replace("-", "_")) or EDGE_VOICES[lang]; rate = os.environ.get("EDGE_RATE", "+0%")
+    async def go(): await edge_tts.Communicate(text, v, rate=rate).save(dest + ".part")
     last = None
     for a in range(4):
         try:
             asyncio.run(go())
-            if os.path.getsize(dest + ".part") > 1000:
-                os.replace(dest + ".part", dest); return True
-        except Exception as e:
-            last = e
+            if os.path.getsize(dest + ".part") > 1000: os.replace(dest + ".part", dest); return True
+        except Exception as e: last = e
         time.sleep(2 + 2 * a)
-    print("edge-tts failed:", repr(last)[:200]); return False
+    print("[tts] edge-tts failed:", repr(last)[:200]); return False
 
-def _eleven(text, lang, dest):
-    sys.path.insert(0, HERE)
-    import render  # read-only reuse of render.eleven(); silent no-op on failure
+def _eleven(text, lang, dest, voice=None):
+    if os.environ.get("TTS_NO_ELEVENLABS") == "1": return False
+    if el_used() + len(text) > el_limit():
+        print(f"[tts] ElevenLabs budget {el_used()}/{el_limit()} would be exceeded -> skipped"); return False
+    sys.path.insert(0, HERE); import render   # read-only reuse of render.eleven(); silent no-op on failure
     render.eleven(text, lang, dest)
-    return os.path.exists(dest)
+    if os.path.exists(dest): _el_add(None, len(text)); STATS["chars"]["elevenlabs"] = STATS["chars"].get("elevenlabs", 0) + len(text); return True
+    return False
 
-def synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None):
-    """Return (mp3 path or None, provider actually used). ElevenLabs over budget/failed -> edge fallback."""
-    text = text.strip()
-    rate = os.environ.get("EDGE_RATE", "+0%")
-    evoice = voice if (voice and provider == "edge") else os.environ.get("EDGE_VOICE_" + lang.upper().replace("-", "_")) or EDGE_VOICES[lang]
-    if provider == "elevenlabs":
-        p = os.path.join(cache_dir, "elevenlabs", _key("el", os.environ.get("EL_MODEL", "eleven_v3"), "", lang + text) + ".mp3")
-        if os.path.exists(p): return p, "elevenlabs"
-        if el_used(cache_dir) + len(text) <= el_limit():
-            os.makedirs(os.path.dirname(p), exist_ok=True)
-            if _eleven(text, lang, p):
-                _el_add(cache_dir, len(text)); return p, "elevenlabs"
-        else:
-            print(f"[tts] ElevenLabs budget {el_used(cache_dir)}/{el_limit()} would be exceeded -> edge fallback")
-        provider = "edge"
-    p = os.path.join(cache_dir, "edge", _key("edge", evoice, rate, text) + ".mp3")
-    if os.path.exists(p): return p, "edge"
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    return (p, "edge") if _edge(text, evoice, rate, p) else (None, "edge")
+_KP = {}
+def _kokoro(text, lang, dest, voice=None):
+    if lang not in KOKORO: return False
+    import numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    code, v = KOKORO[lang]; v = voice or os.environ.get("KOKORO_VOICE_" + lang.upper().replace("-", "_")) or v
+    pipe = _KP.get(code) or KPipeline(lang_code=code); _KP[code] = pipe
+    audio = np.concatenate([np.asarray(a) for _, _, a in pipe(text, voice=v) if a is not None])
+    w = dest + ".wav"; sf.write(w, audio, 24000); _to_mp3(w, dest); os.remove(w); return True
 
-def duration(path):
-    try: return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).decode())
-    except Exception: return 0.0
+def _piper_model(voice):
+    code, name, q = voice.split("-"); fam = code.split("_")[0]; d = os.environ.get("PIPER_MODELS", os.path.join(HERE, "..", "piper_models")); os.makedirs(d, exist_ok=True)
+    m = os.path.join(d, voice + ".onnx"); base = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/{fam}/{code}/{name}/{q}/{voice}"
+    import urllib.request
+    for ext, dst in ((".onnx", m), (".onnx.json", m + ".json")):
+        if not os.path.exists(dst): urllib.request.urlretrieve(base + ext, dst)
+    return m
+def _piper(text, lang, dest, voice=None):
+    if lang not in PIPER: return False
+    m = _piper_model(voice or PIPER[lang]); w = dest + ".wav"
+    r = subprocess.run([sys.executable, "-m", "piper", "-m", m, "-f", w], input=text, text=True, capture_output=True)
+    if not os.path.exists(w): print("[tts] piper failed:", (r.stderr or "")[-200:]); return False
+    _to_mp3(w, dest); os.remove(w); return True
+
+_QW = {}
+def _qwen3(text, lang, dest, voice=None):
+    if lang not in QWEN_LANG: return False
+    import numpy as np, soundfile as sf, torch
+    if "m" not in _QW:
+        from qwen_tts import Qwen3TTSModel
+        _QW["m"] = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", device_map="cpu", dtype=torch.float32)
+    w, sr = _QW["m"].generate_custom_voice(text=text, language=QWEN_LANG[lang], speaker=voice or "Ryan")
+    a = np.asarray(w[0] if isinstance(w, (list, tuple)) else w).squeeze(); f = dest + ".wav"; sf.write(f, a, sr); _to_mp3(f, dest); os.remove(f); return True
+
+_VN = {}
+def _vieneu(text, lang, dest, voice=None):
+    if lang != "vi": return False
+    if os.environ.get("VIENEU_CUES") != "1": text = re.sub(r"\s*\[[^\]]{1,20}\]", "", text)     # experimental cues off by default; text read verbatim otherwise
+    from vieneu import Vieneu
+    tts = _VN.get("m") or Vieneu(); _VN["m"] = tts; parts = []
+    for i, ch in enumerate(_chunks(text)):
+        a = tts.infer(text=ch); w = f"{dest}.{i}.wav"; tts.save(a, w); parts.append(w)    # default voice (Minh Quân), temperature 0.8
+    if len(parts) == 1: _to_mp3(parts[0], dest)
+    else:
+        _concat(parts, dest + ".cat.wav"); _to_mp3(dest + ".cat.wav", dest); os.remove(dest + ".cat.wav")
+    for w in parts: os.remove(w)
+    return True
+
+PROV = {"elevenlabs": _eleven, "edge": _edge, "kokoro": _kokoro, "piper": _piper, "qwen3": _qwen3, "vieneu": _vieneu}
+LOCAL = ("kokoro", "piper", "qwen3", "vieneu")
+
+def _plan(provider, lang, tier, strict):
+    """Ordered provider list for one sentence."""
+    if provider not in ("auto", "elevenlabs"): return [provider]
+    local = (_cfg().get("providers") or {}).get(lang) or CHAINS.get(lang, [])
+    if provider == "elevenlabs": order = ["elevenlabs", "local", "edge"]
+    else: order = [g.strip() for g in os.environ.get("TTS_ORDER", "elevenlabs,local,edge" if tier == "hero" else "local,edge").split(",")]
+    if tier != "hero" and provider == "auto": order = [g for g in order if g != "elevenlabs"]
+    out = []
+    for g in order:
+        out += local if g == "local" else [g]
+    out = [p for i, p in enumerate(out) if p in PROV and p not in out[:i]]
+    return out[:1] if strict else out
+
+def synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False):
+    """-> (mp3 path | None, provider actually used). fmt ("16:9"/"9:16") enables atempo+loudnorm post-processing; None = raw (render.py compat)."""
+    text = text.strip(); used = None; raw = None
+    for p in _plan(provider, lang, tier, strict):
+        if p in DEAD: continue
+        v = voice if (voice and p == provider) else None
+        # cache key excludes nothing that changes the sound; one raw file per (provider, voice, text)
+        path = os.path.join(cache_dir, p, _key(p, v or "", lang, os.environ.get("EL_MODEL", "") if p == "elevenlabs" else "", text) + ".mp3")
+        if os.path.exists(path) and audible(path): raw, used = path, p; break
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        try:
+            ok = PROV[p](text, lang, path, v) and audible(path)
+        except Exception as e:
+            print(f"[tts] {p} error: {repr(e)[:200]}"); ok = False
+            if isinstance(e, ImportError): DEAD.add(p)
+        if ok:
+            raw, used = path, p
+            if p != "elevenlabs": STATS["chars"][p] = STATS["chars"].get(p, 0) + len(text)
+            break
+        if os.path.exists(path): os.remove(path)
+        STATS["fallbacks"].append(f"{p}->next ({lang})")
+    if not raw: return None, (provider if used is None else used)
+    STATS["calls"][used] = STATS["calls"].get(used, 0) + 1
+    return (finalize(raw, lang, fmt, cache_dir) if fmt else raw), used
+
+def summary():
+    c = STATS["calls"]; ch = STATS["chars"]
+    lines = ["TTS providers used: " + (", ".join(f"{k}={v} sentences" for k, v in sorted(c.items())) or "none"),
+             f"ElevenLabs chars this job: {ch.get('elevenlabs', 0)} (month {_month()}: {el_used()}/{el_limit()})"]
+    if STATS["fallbacks"]: lines.append(f"fallbacks: {len(STATS['fallbacks'])} (e.g. {STATS['fallbacks'][0]})")
+    return "\n".join(lines)
+
+def write_summary():
+    s = summary(); print(s); f = os.environ.get("GITHUB_STEP_SUMMARY")
+    if f: open(f, "a").write("### TTS\n```\n" + s + "\n```\n")
+
+# ---------------------------------------------------------------- word timestamps (karaoke for providers without alignment)
+def _norm(s): return re.sub(r"[^\w]", "", unicodedata.normalize("NFC", s).lower())
+def word_times(audio, lang, text, model="small"):
+    """[(word, start, end)] for the script words: faster-whisper word_timestamps matched to the script with difflib; gaps interpolated."""
+    from faster_whisper import WhisperModel
+    asr = WhisperModel(model, device="cpu", compute_type="int8")
+    segs, _ = asr.transcribe(audio, language=lang.split("-")[0], word_timestamps=True, beam_size=1)
+    hw = [(_norm(w.word), w.start, w.end) for s in segs for w in s.words]
+    words = text.split(); a = [_norm(x) for x in words]; b = [h[0] for h in hw]; ts = [None] * len(words)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1): ts[i1 + k] = (hw[j1 + k][1], hw[j1 + k][2])
+    total = duration(audio)
+    for i in range(len(ts)):
+        if ts[i] is None:
+            pa = max([j for j in range(i) if ts[j]], default=None); nb = min([j for j in range(i + 1, len(ts)) if ts[j]], default=None)
+            lo = ts[pa][1] if pa is not None else 0.0; hi = ts[nb][0] if nb is not None else total
+            gap = [j for j in range(len(ts)) if ts[j] is None and (pa is None or j > pa) and (nb is None or j < nb)]
+            st = (hi - lo) / len(gap); k = gap.index(i); ts[i] = (lo + k * st, lo + (k + 1) * st)
+    return [(w, t[0], t[1]) for w, t in zip(words, ts)]
+
+# ---------------------------------------------------------------- CLI
+def deps(provider, lang, tier="volume"):
+    """pip packages (+ whether CPU torch is needed) for a script's provider choice, used by workflows. Primary local provider + piper (light backup) + edge-tts."""
+    ps = _plan(provider, lang, tier, False); pip = {"edge-tts"}; torch = False
+    local = [p for p in ps if p in LOCAL]
+    for p in local[:1] + [x for x in local if x == "piper"]:
+        if p == "kokoro": pip |= {"kokoro>=0.9.2", "soundfile", "numpy"}; torch = True
+        if p == "piper": pip.add("piper-tts")
+        if p == "qwen3": pip |= {"qwen-tts", "soundfile", "numpy"}; torch = True
+        if p == "vieneu": pip |= {"vieneu", "soundfile", "numpy"}; torch = True
+    return sorted(pip), torch
+
+def _sample(lang, text, outdir, fmt):
+    texts = [text] if text else json.load(open(os.path.join(HERE, "voice_lab", "texts.json"), encoding="utf-8"))[lang]
+    os.environ["TTS_NO_ELEVENLABS"] = "1"; os.makedirs(outdir, exist_ok=True); fin = []
+    for t in texts:
+        p, used = synth(t, lang, "auto", os.path.join(outdir, "_cache"), fmt=fmt, strict=True)    # strict: first local provider only, never a silent fallback
+        if not p: sys.exit(f"ERROR: {lang}: primary provider failed for: {t[:50]}")
+        fin.append(p); print(f"[{lang}] {used}: {t[:50]}")
+    sil = os.path.join(outdir, "_gap.wav"); sh("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", sil)
+    ws = []
+    for i, p in enumerate(fin):
+        w = os.path.join(outdir, f"_s{i}.wav"); sh("ffmpeg", "-v", "error", "-y", "-i", p, "-ar", "44100", "-ac", "1", w); ws += [w, sil]
+    _concat(ws[:-1], os.path.join(outdir, "_all.wav")); out = os.path.join(outdir, f"{lang}.mp3"); _to_mp3(os.path.join(outdir, "_all.wav"), out)
+    print("sample:", out, f"{duration(out):.1f}s"); write_summary()
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--budget":
-        print(f"ElevenLabs {_month()}: {el_used('out/audio-long')}/{el_limit()} chars"); sys.exit()
-    prov, lang, text, out = sys.argv[1:5]
+    a = sys.argv[1:]
+    if a and a[0] == "--budget": print(f"ElevenLabs {_month()}: {el_used()}/{el_limit()} chars"); sys.exit()
+    if a and a[0] == "--sample":
+        g = lambda f, d=None: a[a.index(f) + 1] if f in a else d
+        _sample(a[1], g("--text"), g("--out", "out/tts-sample"), g("--fmt", "9:16")); sys.exit()
+    if a and a[0] == "--deps":   # tts.py --deps <script.json>  -> lines PIP=... TORCH=0|1
+        S = json.load(open(a[1])); pip, tor = deps(S.get("tts", "edge"), S["lang"], S.get("tts_tier", "volume"))
+        print("PIP=" + " ".join(f"'{x}'" for x in pip)); print("TORCH=" + ("1" if tor else "0")); sys.exit()
+    if a and a[0] == "--words":
+        for w in word_times(a[1], a[2], a[3]): print(w)
+        sys.exit()
+    prov, lang, text, out = a[:4]
     p, used = synth(text, lang, prov, os.path.dirname(os.path.abspath(out)) + "/_tts")
     if p: os.replace(p, out); print(out, used)
+    else: sys.exit("ERROR: synthesis failed")

@@ -1,44 +1,88 @@
 name: render-long
-# 16:9 long-form (5-8 min). One job per language, run one at a time (shared ElevenLabs budget file). Free voice = edge-tts.
+# 16:9 long-form (5-8 min). Voice per script "tts": edge (default) | auto (free local models, see docs/LONGFORM.md) | elevenlabs.
+# Slow local models (Qwen3 ~RTF 6.4): set shards=4 -> parallel TTS-only jobs, then one render job. Jobs run one language at a time (shared ElevenLabs budget file).
 on:
   workflow_dispatch:
     inputs:
       slug: { description: 'script slug (render/long/<slug>.<lang>.json)', default: 'context-windows' }
       langs: { description: 'space-separated langs: pt-BR en de fr vi', default: 'en' }
+      shards: { description: 'parallel TTS shards (1 = no sharding; >1 never uses ElevenLabs)', default: '1' }
 permissions: { contents: read }
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      shardmatrix: ${{ steps.m.outputs.shardmatrix }}
+      shards: ${{ steps.m.outputs.shards }}
       month: ${{ steps.m.outputs.month }}
     steps:
       - id: m
-        env: { LANGS: "${{ inputs.langs }}", SLUG: "${{ inputs.slug }}" }
+        env: { LANGS: "${{ inputs.langs }}", SLUG: "${{ inputs.slug }}", SHARDS: "${{ inputs.shards }}" }
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, re, time
-          slug = os.environ["SLUG"]; langs = os.environ["LANGS"].split()
+          slug = os.environ["SLUG"]; langs = os.environ["LANGS"].split(); n = int(os.environ["SHARDS"])
           assert re.fullmatch(r"[a-z0-9-]+", slug), "bad slug"
           assert langs and all(l in ("pt-BR", "en", "de", "fr", "vi") for l in langs), "bad lang"
-          print("matrix=" + json.dumps({"lang": langs})); print("month=" + time.strftime("%Y-%m"))
+          assert 1 <= n <= 8, "bad shards"
+          print("matrix=" + json.dumps({"lang": langs}))
+          print("shardmatrix=" + json.dumps({"include": [{"lang": l, "shard": i} for l in langs for i in range(n)]}))
+          print(f"shards={n}"); print("month=" + time.strftime("%Y-%m"))
           PY
-  render:
+  tts:                     # only when shards > 1: synthesise sentences in parallel, upload the audio cache
     needs: plan
+    if: ${{ needs.plan.outputs.shards != '1' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy: { fail-fast: false, max-parallel: 1, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
-    env: { SLUG: "${{ inputs.slug }}", LANG_: "${{ matrix.lang }}" }
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: "${{ fromJSON(needs.plan.outputs.shardmatrix) }}" }
+    env: { SLUG: "${{ inputs.slug }}", LANG_: "${{ matrix.lang }}", SHARD: "${{ matrix.shard }}", NSH: "${{ needs.plan.outputs.shards }}", TTS_NO_ELEVENLABS: "1" }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil && pip install --user edge-tts
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\npiper_models", key: "tts-models-${{ matrix.lang }}-v1" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu
+      - name: Install voice deps
+        run: |
+          eval "$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json" | sed 's/^/export /')"
+          [ "$TORCH" = 1 ] && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          eval pip install -q $PIP
+      - run: cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --shard "$SHARD/$NSH"
+      - uses: actions/upload-artifact@v4
+        with: { name: "audio-${{ inputs.slug }}-${{ matrix.lang }}-${{ matrix.shard }}", path: out/audio-long, retention-days: 2 }
+  render:
+    needs: [plan, tts]
+    if: ${{ always() && needs.plan.result == 'success' && (needs.tts.result == 'success' || needs.tts.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: 1, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    env: { SLUG: "${{ inputs.slug }}", LANG_: "${{ matrix.lang }}", NSH: "${{ needs.plan.outputs.shards }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\npiper_models", key: "tts-models-${{ matrix.lang }}-v1" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu fonts-liberation && pip install -q pillow
+      - name: Install voice deps (skipped when shards already synthesised everything)
+        if: ${{ needs.plan.outputs.shards == '1' }}
+        run: |
+          eval "$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json" | sed 's/^/export /')"
+          [ "$TORCH" = 1 ] && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          eval pip install -q $PIP
       - uses: actions/cache/restore@v4   # per-file audio cache
         with: { path: out/audio-long, key: "audio-long-${{ inputs.slug }}-${{ matrix.lang }}-${{ github.run_id }}", restore-keys: "audio-long-${{ inputs.slug }}-${{ matrix.lang }}-" }
       - uses: actions/cache/restore@v4   # ONE global ElevenLabs budget counter per month
         with: { path: out/el-budget, key: "el-budget-${{ needs.plan.outputs.month }}-${{ github.run_id }}-${{ matrix.lang }}", restore-keys: "el-budget-${{ needs.plan.outputs.month }}-" }
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.plan.outputs.shards != '1' }}
+        with: { pattern: "audio-${{ inputs.slug }}-${{ matrix.lang }}-*", path: out/audio-long, merge-multiple: true }
       - name: Layout check + render
         working-directory: render
         env:
+          TTS_NO_ELEVENLABS: ${{ needs.plan.outputs.shards != '1' && '1' || '' }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           EL_VOICE_PT_BR: ${{ secrets.EL_VOICE_PT_BR }}
           EL_VOICE_EN: ${{ secrets.EL_VOICE_EN }}
@@ -49,7 +93,7 @@ jobs:
           python3 render_long.py --check "long/$SLUG.$LANG_.json"
           mkdir -p ../out/long
           python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long
-      - uses: actions/cache/save@v4      # save even if render failed -> synthesised chars are never re-billed
+      - uses: actions/cache/save@v4      # save even if render failed -> synthesised audio / chars never re-billed
         if: always()
         with: { path: out/audio-long, key: "audio-long-${{ inputs.slug }}-${{ matrix.lang }}-${{ github.run_id }}" }
       - uses: actions/cache/save@v4

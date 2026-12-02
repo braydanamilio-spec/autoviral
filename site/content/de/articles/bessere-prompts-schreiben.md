@@ -6,9 +6,11 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
+value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+verified: 2026-12-02
 ---
 
-Ein Prompt ist der Text, mit dem du einem KI-Modell sagst, was du willst. Gute Prompts sind keine Zaubersprüche und keine geheimen Formeln. Es sind **klare Anweisungen mit genug Kontext**, genau das, was du einer fähigen neuen Kollegin oder einem neuen Kollegen geben würdest, die von deiner Situation nichts wissen. Wer bessere Prompts schreiben will, braucht deshalb vor allem Gewohnheiten. Dieser Artikel zeigt dir sieben davon, die mit jedem großen Assistenten die Ergebnisse verbessern, dazu eine wiederverwendbare Vorlage und einen einfachen Weg, eine enttäuschende Antwort zu reparieren.
+Ein Prompt ist der Text, mit dem du einem KI-Modell sagst, was du willst. Gute Prompts sind keine Zaubersprüche und keine geheimen Formeln. Es sind **klare Anweisungen mit genug Kontext**, genau das, was du einer fähigen neuen Kollegin oder einem neuen Kollegen geben würdest, die von deiner Situation nichts wissen. Wer bessere Prompts schreiben will, braucht deshalb vor allem Gewohnheiten. Dies ist der Leitfaden für den Alltag. Wenn du Produkte baust und Techniken wie Chain of Thought, Evaluation oder strukturierte Ausgaben suchst, lies danach unsere ausführliche Anleitung zum Prompt Engineering. Dieser Artikel zeigt dir sieben davon, die mit jedem großen Assistenten die Ergebnisse verbessern, dazu eine wiederverwendbare Vorlage und einen einfachen Weg, eine enttäuschende Antwort zu reparieren.
 
 ## Warum Prompts wichtig sind
 
@@ -31,7 +33,7 @@ Das Modell kennt weder dein Unternehmen noch deine Dateien, deine Randbedingunge
 - Randbedingungen wie Budget, Frist, Werkzeuge oder Wortgrenzen
 - was du schon versucht hast
 
-Füge aber nicht alles ein. Zusätzlicher Text kostet [Tokens](/de/guides/was-sind-tokens-ki/) und kann ablenken. Liefere, was ein kluger Außenstehender bräuchte.
+Füge aber nicht alles ein. Zusätzlicher Text kostet [Tokens](@guide:tokens) und kann ablenken. Liefere, was ein kluger Außenstehender bräuchte.
 
 ## Gewohnheit 3: Sag genau, wie die Ausgabe aussehen soll
 
@@ -43,7 +45,7 @@ Besser: „Gib mir 8 Themenideen für einen Newsletter für Hobbyfotografen. Lie
 
 ## Gewohnheit 4: Zeig ein Beispiel
 
-Ein oder zwei Beispiele für Stil oder Struktur schlagen oft ganze Absätze an Beschreibung. Das nennt man **Few-Shot-Prompting**.
+Ein oder zwei Beispiele für Stil oder Struktur schlagen oft ganze Absätze an Beschreibung. Das nennt man **Few-Shot-Prompting**. Der [Prompting-Leitfaden von Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) nennt Beispiele einen der zuverlässigsten Wege, Format, Ton und Struktur zu steuern, und rät zu mehreren abwechslungsreichen. Der [Leitfaden zum Prompt Engineering von OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) empfiehlt einige unterschiedliche Paare aus Ein- und Ausgabe.
 
 ```
 Schreibe Produktnamen in diesem Stil um:
@@ -80,7 +82,7 @@ Dein erster Prompt ist ein Entwurf. Lies die Antwort, finde die Lücke und antwo
 - „Behalte Abschnitt 1 und 3, schreibe Abschnitt 2 für Einsteiger neu.“
 - „Du bist von einem US-Publikum ausgegangen. Die Leser sitzen in Deutschland.“
 
-Konkretes Feedback schlägt „versuch es nochmal“. Wird eine Unterhaltung lang und unübersichtlich, starte einen neuen Chat mit einer kurzen Zusammenfassung dessen, was du gelernt hast. Warum das hilft, steht in unserer Anleitung zum [Kontextfenster](/de/guides/kontextfenster-erklaert/).
+Konkretes Feedback schlägt „versuch es nochmal“. Wird eine Unterhaltung lang und unübersichtlich, starte einen neuen Chat mit einer kurzen Zusammenfassung dessen, was du gelernt hast. Warum das hilft, steht in unserer Anleitung zum [Kontextfenster](@guide:context).
 
 ## Eine wiederverwendbare Prompt-Vorlage
 
@@ -95,7 +97,7 @@ Format: [Struktur, Länge, Ton].
 Qualitätsmaßstab: [Regeln, die einzuhalten sind; sag es, wenn du unsicher bist].
 ```
 
-Du brauchst nicht jedes Mal jede Zeile. Eine kurze Anfrage mit klarem Ziel und Format schlägt bereits die meisten Ein-Satz-Prompts. Eine fertige Vorlage zum Ausdrucken findest du in unserem [Prompt-Vorlagen-Spickzettel](/de/resources/prompt-vorlage/).
+Du brauchst nicht jedes Mal jede Zeile. Eine kurze Anfrage mit klarem Ziel und Format schlägt bereits die meisten Ein-Satz-Prompts. Eine fertige Vorlage zum Ausdrucken findest du in unserem [Prompt-Vorlagen-Spickzettel](@res:prompts).
 
 ## Schwache Antworten reparieren: eine schnelle Diagnose
 
@@ -114,11 +116,49 @@ Formulierungen wie „atme tief durch“ oder „du bist der beste Experte der W
 
 ## Sicherheit und Datenschutz: die Basics
 
-Füge keine Passwörter, privaten Kundendaten oder vertraulichen Dokumente in ein Tool ein, wenn du dessen Datenrichtlinie nicht kennst und akzeptierst. Prüfe in den Einstellungen deiner App, ob Unterhaltungen zur Verbesserung von Modellen verwendet werden dürfen. In Deutschland und der EU genießen personenbezogene Daten besonderen Schutz. Bevor du sie in ein KI-Tool kopierst, sollte klar sein, ob und wie sie verarbeitet werden.
+Füge keine Passwörter, privaten Kundendaten oder vertraulichen Dokumente in ein Tool ein, wenn du dessen Datenrichtlinie nicht kennst und akzeptierst. Prüfe in den Einstellungen deiner App, ob Unterhaltungen zur Verbesserung von Modellen verwendet werden dürfen. Mehr dazu in unserem Leitfaden [KI sicher nutzen](@guide:safety). In Deutschland und der EU genießen personenbezogene Daten besonderen Schutz. Bevor du sie in ein KI-Tool kopierst, sollte klar sein, ob und wie sie verarbeitet werden.
 
 ## Ein vollständiges Beispiel zum Mitnehmen
 
 So kann ein Prompt aussehen, der alle sieben Gewohnheiten nutzt: „Du hilfst mir als Redakteur. Ich schreibe einen Blogartikel für Einsteiger, die noch nie eine KI genutzt haben. Ziel ist, dass sie nach dem Lesen ihren ersten Prompt schreiben können. Hier ist mein Entwurf der Einleitung: [Text]. Überarbeite ihn in höchstens 120 Wörtern, ohne Fachjargon, mit einem konkreten Alltagsbeispiel. Gib zuerst drei Stichpunkte, was du änderst, und danach den neuen Text. Wenn dir Informationen fehlen, stelle mir vorher bis zu drei Rückfragen." Das sind nur wenige Sätze, aber Ziel, Zielgruppe, Kontext, Format und Qualitätsmaßstab sind abgedeckt. Passt das Ergebnis nicht, korrigierst du gezielt, statt von vorn zu beginnen.
+
+## Go deeper: welche Gewohnheit zuerst?
+
+**Entscheidungshilfe.**
+
+| Dein Problem | Zuerst versuchen | Preis dafür |
+| --- | --- | --- |
+| Ausgabe ist zu allgemein | Gewohnheiten 1 und 2 (Zielgruppe, Kontext) | Längerer Prompt, mehr Tokens |
+| Das Format driftet immer wieder | Gewohnheit 3, dann 4 (Beispiel) | Das Modell kopiert womöglich zufällige Details deines Beispiels |
+| Logik oder mehrteilige Aufgabe geht schief | Gewohnheit 5 (Schritte) | Mehr Runden, mehr Kosten |
+| Fakten stimmen nicht | Quelltext einfügen, „unbekannt“ erlauben | Du musst die Quelle liefern und prüfen |
+| Du brauchst täglich dasselbe Ergebnis | Vorlage speichern und testen | Pflegeaufwand, wenn sich das Modell ändert |
+
+**Vorlage für eingefügtes Material.** Setze fremden Text in einen Rahmen, damit das Modell Daten von Anweisungen unterscheiden kann. Die Leitfäden von OpenAI und Anthropic empfehlen dafür Trennzeichen oder XML-artige Tags:
+
+```
+<instructions>
+Fasse den Text in <source> in 5 Stichpunkten für [Zielgruppe] zusammen.
+Nutze nur Fakten aus <source>. Fehlt etwas, schreibe "nicht angegeben".
+</instructions>
+<source>
+[Text hier einfügen]
+</source>
+```
+
+Das hilft, macht dich aber nicht sicher. Stammt der eingefügte Text von einer Webseite oder aus einer E-Mail, kann er eigene Anweisungen enthalten. Lies den OWASP-Eintrag zu [Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), bevor du einem Modell Werkzeuge in die Hand gibst. Wie das bei Agenten aussieht, zeigt unser Artikel über [KI-Agenten](@guide:agents).
+
+**Testroutine mit fünf Fällen (15 Minuten).** Bevor du dich auf einen Prompt verlässt, lass ihn über fünf echte Eingaben laufen: zwei typische, eine sehr kurze, eine unordentliche und eine, die abgelehnt oder mit „unbekannt“ beantwortet werden sollte. Schreibe vorher auf, was du erwartest, und vergleiche danach. OpenAI rät außerdem, für Produktiv-Prompts eine Modellversion festzulegen und Evals zu bauen.
+
+**Fehlerbilder:**
+
+- Dir selbst widersprechen („fass dich kurz“ und „deck alles ab“).
+- Dieselbe Regel dreimal in anderen Worten einfügen.
+- Beispiele, die alle gleich sind, sodass das Modell sich darauf festlegt.
+- Einem Prompt vertrauen, der einmal funktioniert hat. Variiere die Eingabe.
+- Einen viralen Prompt für bewiesen halten. Wir haben die sieben Gewohnheiten nicht selbst per Benchmark geprüft, sie stammen aus Anbieter-Leitfäden und der Praxis.
+
+**Wann dieser Rat NICHT gilt.** Bei einer beiläufigen Einzelfrage reicht ein einfacher Satz. Für automatisierte Pipelines brauchst du zusätzlich strukturierte Ausgaben und Evaluation. Reasoning-Modelle brauchen womöglich weniger Schritt-für-Schritt-Anleitung, schau also in den aktuellen Leitfaden deines Anbieters.
 
 ## Das Wichtigste auf einen Blick
 
@@ -128,7 +168,13 @@ So kann ein Prompt aussehen, der alle sieben Gewohnheiten nutzt: „Du hilfst mi
 - Lass das Modell Unsicherheit kennzeichnen und prüfe wichtige Fakten selbst.
 - Speichere Prompts, die funktionieren, als Vorlagen.
 
-Lade dir unten den kostenlosen Spickzettel mit Prompt-Vorlage und Diagnosetabelle herunter, damit du diese Gewohnheiten griffbereit hast.
+Lade dir unten den kostenlosen [Spickzettel mit Prompt-Vorlage und Diagnosetabelle](@res:prompts) herunter, damit du diese Gewohnheiten griffbereit hast. Zum Weiterlesen: [Halluzinationen](@guide:hallucination).
+
+**Quellen (geprüft am 2026-12-02)**
+
+- [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Häufige Fragen
 

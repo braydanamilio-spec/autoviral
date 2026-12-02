@@ -6,7 +6,11 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
+value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+verified: 2026-12-02
 ---
+
+Ini panduan untuk pengguna sehari-hari: tujuh kebiasaan dan satu template. Kalau kamu membangun produk atau butuh katalog teknik lanjutan (chain of thought, evaluasi, keluaran terstruktur), panduan ini baru langkah pertama.
 
 Prompt adalah teks yang kamu berikan kepada model AI untuk menyampaikan apa yang kamu inginkan. Prompt yang bagus bukan mantra ajaib atau frasa rahasia. Prompt yang bagus adalah **instruksi yang jelas dengan konteks yang cukup**, hal yang sama yang akan kamu berikan kepada rekan kerja baru yang cakap tetapi belum tahu apa-apa soal situasimu. Panduan ini membahas **cara menulis prompt AI yang benar** lewat tujuh kebiasaan yang meningkatkan hasil di asisten besar mana pun, sebuah template yang bisa kamu pakai ulang, dan cara sederhana untuk memperbaiki jawaban yang mengecewakan.
 
@@ -43,7 +47,7 @@ Lebih baik: "Beri saya 8 ide topik newsletter untuk fotografer pemula. Tampilkan
 
 ## Kebiasaan 4: Tunjukkan contoh
 
-Satu atau dua contoh gaya atau struktur yang kamu inginkan sering kali mengalahkan berparagraf-paragraf deskripsi. Teknik ini disebut **few-shot prompting**.
+Satu atau dua contoh gaya atau struktur yang kamu inginkan sering kali mengalahkan berparagraf-paragraf deskripsi. Teknik ini disebut **few-shot prompting**. [Panduan prompting Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) menyebut contoh sebagai salah satu cara paling andal untuk mengarahkan format, nada, dan struktur, serta menyarankan beberapa contoh yang bervariasi. [Panduan prompt engineering OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) menganjurkan beberapa pasangan input dan output yang beragam.
 
 ```
 Tulis ulang nama produk dengan gaya ini:
@@ -124,6 +128,44 @@ Frasa seperti "tarik napas dalam-dalam" atau "kamu adalah ahli terbaik di dunia"
 
 Jangan menempelkan kata sandi, data pelanggan yang bersifat pribadi, atau dokumen rahasia ke sebuah alat kecuali kamu memahami dan menerima kebijakan datanya. Periksa pengaturan aplikasi yang kamu pakai tentang apakah percakapan boleh dipakai untuk meningkatkan model.
 
+## Pembahasan lebih dalam
+
+**Kerangka keputusan: kebiasaan mana dulu?**
+
+| Masalahmu | Coba dulu | Konsekuensi |
+| --- | --- | --- |
+| Output terlalu umum | Kebiasaan 1 dan 2 (audiens, konteks) | Prompt lebih panjang, token lebih banyak |
+| Format terus melenceng | Kebiasaan 3, lalu 4 (contoh) | Model bisa menyalin detail kebetulan dari contohmu |
+| Penalaran atau tugas bertahap salah | Kebiasaan 5 (langkah) | Lebih banyak giliran, lebih mahal |
+| Fakta salah | Tempel teks sumber, izinkan jawaban "tidak tahu" | Kamu harus menyediakan dan memeriksa sumbernya |
+| Butuh hasil sama setiap hari | Simpan template dan uji | Perlu perawatan saat model berganti |
+
+**Template untuk materi tempelan.** Pagari teks yang tidak tepercaya agar model bisa membedakan data dari instruksi. Panduan OpenAI dan Anthropic sama-sama menyarankan pembatas atau tag gaya XML untuk ini:
+
+```
+<instructions>
+Rangkum teks di <source> dalam 5 poin untuk [audiens].
+Pakai hanya fakta di <source>. Kalau ada yang tidak ada, tulis "tidak disebutkan".
+</instructions>
+<source>
+[tempel teks di sini]
+</source>
+```
+
+Ini membantu, tetapi tidak membuatmu aman. Kalau teks tempelan berasal dari halaman web atau email, isinya bisa memuat instruksi sendiri; baca entri [prompt injection dari OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) sebelum memberi model alat apa pun. Topik ini juga dibahas di [panduan keamanan AI](@guide:safety).
+
+**Rutinitas uji lima kasus (15 menit).** Sebelum mengandalkan sebuah prompt, jalankan pada lima input nyata: dua yang umum, satu yang sangat pendek, satu yang berantakan, dan satu yang seharusnya ditolak atau dijawab "tidak tahu". Tulis dulu apa yang kamu harapkan, baru bandingkan. Panduan OpenAI juga menganjurkan mengunci versi model dan membuat evaluasi untuk prompt produksi.
+
+**Mode kegagalan:**
+
+- Bertentangan dengan diri sendiri ("singkat saja" sekaligus "cakup semuanya").
+- Menempel aturan yang sama tiga kali dengan kata-kata berbeda.
+- Contoh yang semuanya mirip, sehingga model terlalu menyesuaikan diri.
+- Memercayai prompt yang berhasil sekali. Variasikan inputnya.
+- Menganggap prompt viral sudah terbukti. Kami tidak menguji tujuh kebiasaan ini dengan tolok ukur sendiri; isinya berasal dari panduan vendor dan praktik.
+
+**Kapan saran ini TIDAK berlaku.** Untuk pertanyaan santai sekali pakai, satu kalimat biasa sudah cukup. Untuk pipeline otomatis, tambahkan keluaran terstruktur dan evaluasi. Model penalaran mungkin butuh lebih sedikit arahan langkah demi langkah, jadi cek panduan terbaru vendormu.
+
 ## Poin-poin penting
 
 - Spesifik mengalahkan cerdik: tujuan, audiens, konteks, format, dan standar kualitas.
@@ -132,7 +174,13 @@ Jangan menempelkan kata sandi, data pelanggan yang bersifat pribadi, atau dokume
 - Minta model menandai ketidakpastian, dan verifikasi sendiri fakta yang penting.
 - Simpan prompt yang berhasil sebagai template.
 
-Unduh template prompt dan lembar contekan diagnosis gratis di bawah agar kebiasaan-kebiasaan ini selalu ada di tanganmu.
+Unduh [template prompt dan lembar contekan diagnosis](@res:prompts) gratis di bawah agar kebiasaan-kebiasaan ini selalu ada di tanganmu. Bacaan terkait: [halusinasi AI](@guide:hallucination).
+
+**Sumber (diperiksa 2026-12-02)**
+
+- [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Tanya Jawab (FAQ)
 

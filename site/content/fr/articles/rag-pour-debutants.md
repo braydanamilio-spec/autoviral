@@ -6,6 +6,8 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
+value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+verified: 2026-12-02
 ---
 
 Les assistants d'IA savent beaucoup de choses, mais ils ne connaissent pas **tes** documents : le manuel interne de ton entreprise, tes notices produit, tes notes. Ils cessent aussi d'apprendre à une date limite d'entraînement. La **génération augmentée par récupération**, presque toujours abrégée en **RAG** (de l'anglais *retrieval-augmented generation*), est la méthode la plus courante pour combler cet écart. Ce guide sur le RAG en IA explique son fonctionnement, ses composants, ses pièges et la manière de construire une première petite version.
@@ -18,7 +20,7 @@ C'est comme un examen à livre ouvert. L'élève (le modèle) reste celui qui r�
 
 ## Pourquoi ne pas tout coller dans le prompt ?
 
-Si ton matériel est court, tu peux, et tu devrais. Pour une politique de trois pages, la coller est plus simple que de construire quoi que ce soit. Le problème apparaît quand la matière est volumineuse. Chaque modèle a une [fenêtre de contexte](/fr/guides/fenetre-de-contexte-expliquee/) limitée, et même quand une grosse collection y tient, tout envoyer à chaque question est lent, coûteux et peut noyer la partie utile. Le RAG résout cela en n'envoyant que les **quelques extraits les plus pertinents** pour chaque question.
+Si ton matériel est court, tu peux, et tu devrais. Pour une politique de trois pages, la coller est plus simple que de construire quoi que ce soit. Le problème apparaît quand la matière est volumineuse. Chaque modèle a une [fenêtre de contexte](@guide:context) limitée, et même quand une grosse collection y tient, tout envoyer à chaque question est lent, coûteux et peut noyer la partie utile. Le RAG résout cela en n'envoyant que les **quelques extraits les plus pertinents** pour chaque question.
 
 ## Comment fonctionne le RAG : le pipeline
 
@@ -106,13 +108,56 @@ Il existe des frameworks et des services gérés qui automatisent une grande par
 
 ## Quand tu n'as pas besoin de RAG
 
-- Ton matériel tient confortablement dans le prompt, éventuellement avec du [prompt caching](/fr/guides/prompt-caching-explique/) pour que les relectures répétées restent peu coûteuses.
+- Ton matériel tient confortablement dans le prompt, éventuellement avec du [prompt caching](@guide:caching) pour que les relectures répétées restent peu coûteuses.
 - La tâche demande du raisonnement ou de la rédaction, pas une recherche de faits.
 - Les connaissances sont assez petites et stables pour figurer dans les instructions.
 
 ## RAG et agents IA
 
-Un [agent IA](/fr/guides/agents-ia-expliques/) peut utiliser la récupération comme l'un de ses outils : il décide quand chercher, quoi chercher et s'il faut chercher de nouveau quand les premiers résultats sont faibles. Beaucoup de systèmes modernes mêlent les deux idées.
+Un [agent IA](@guide:agents) peut utiliser la récupération comme l'un de ses outils : il décide quand chercher, quoi chercher et s'il faut chercher de nouveau quand les premiers résultats sont faibles. Beaucoup de systèmes modernes mêlent les deux idées.
+
+## Aller plus loin : rendre la récupération mesurable
+
+Cet article présente le concept. Cette section sert à décider et à vérifier.
+
+**Cadre de décision**
+
+| Ta situation | À essayer en premier | Contrepartie |
+| --- | --- | --- |
+| Quelques dizaines de pages au plus, qui changent peu | Tout coller et le mettre en cache ([prompt caching](@guide:caching)) | Simple, mais le coût croît à chaque question |
+| Des centaines de pages, modifiées chaque semaine | RAG avec recherche hybride | Tu gères découpage, indexation et évaluation |
+| Les réponses doivent suivre un style maison, pas des faits | De meilleurs [prompts](@guide:prompts), puis le fine-tuning | Le fine-tuning n'ajoute pas de faits fiables ni citables |
+
+**Un contrôle de récupération minimal (environ 15 lignes).** Il suppose `pip install sentence-transformers numpy` ; le nom de modèle est une option légère courante, consulte la [documentation de Sentence Transformers](https://www.sbert.net/) pour les choix actuels.
+
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+chunks = ["...texte du chunk 0...", "...texte du chunk 1..."]   # tes propres chunks
+tests = [("Comment réinitialiser mon mot de passe ?", 0)]      # (question, indice du bon chunk)
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+emb = model.encode(chunks, normalize_embeddings=True)   # vecteurs unitaires : produit scalaire = cosinus
+
+hits = 0
+for question, right in tests:
+    q = model.encode([question], normalize_embeddings=True)[0]
+    top3 = np.argsort(-(emb @ q))[:3]
+    hits += right in top3
+print(f"taux de succès@3 : {hits}/{len(tests)}")
+```
+
+Lance-le sur tes 20 questions. Si le bon chunk n'apparaît pas dans les 3 premiers, corrige la récupération avant de toucher au prompt. Le chiffre affiché est le tien, pas un benchmark. Ce modèle d'embedding est surtout anglophone : pour du contenu en français, choisis un modèle multilingue dans la documentation et refais le test.
+
+**Pièges à connaître**
+
+- **Les chunks orphelins.** Un chunk qui dit « le chiffre d'affaires a progressé de 3 % » ne nomme pas l'entreprise. Le billet d'Anthropic sur la [récupération contextuelle](https://www.anthropic.com/news/contextual-retrieval) ajoute une courte explication en tête de chaque chunk ; sur ses propres jeux de test, combinée à la recherche par mots-clés, elle fait passer les échecs de récupération dans le top 20 de 5,7 % à 2,9 % (tes résultats seront différents).
+- **Le biais de position.** Les modèles exploitent moins fiablement l'information située au milieu d'une longue entrée qu'au début ou à la fin ([Liu et al.](https://arxiv.org/abs/2307.03172)). Place les meilleurs chunks en premier et garde leur nombre faible.
+- **Les documents empoisonnés.** Une page récupérée peut contenir des instructions visant le modèle. Traite le texte récupéré comme des données et suis les [recommandations de l'OWASP sur l'injection de prompt](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) : moindre privilège, contenu non fiable étiqueté, validation humaine pour les actions risquées.
+- **Les fuites d'accès.** Filtre selon les droits de la personne qui interroge avant la récupération, pas après la génération. Voir aussi notre guide sur l'[usage sûr de l'IA](@guide:safety).
+
+**Quand ce conseil ne s'applique PAS.** Si tout ton corpus tient dans un seul prompt, saute le pipeline. Si tes questions exigent de raisonner sur beaucoup de documents à la fois (par exemple « résume tous les contrats »), une simple récupération des k meilleurs passages convient mal : envisage une recherche pilotée par un agent ou des pré-résumés. L'idée d'origine est dans [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401) ; lis-la comme un contexte, pas comme une recette.
 
 ## À retenir
 
@@ -122,7 +167,15 @@ Un [agent IA](/fr/guides/agents-ia-expliques/) peut utiliser la récupération c
 - La qualité dépend surtout du découpage, de la récupération et de consignes claires.
 - Teste avec un jeu de questions fixe avant de lui faire confiance.
 
-Utilise la checklist de démarrage gratuite ci-dessous quand tu prépares ton premier projet.
+Utilise la [checklist de démarrage gratuite](@res:rag) ci-dessous quand tu prépares ton premier projet.
+
+### Sources (vérifiées le 2026-12-02)
+
+- [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
+- [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Documentation de Sentence Transformers](https://www.sbert.net/)
 
 ## Questions fréquentes
 

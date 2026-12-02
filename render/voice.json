@@ -22,5 +22,12 @@
     }
   },
   "subtitles_lang_override": {},
-  "_subtitles_help": "9:16 Shorts/Reels: karaoke chunks of 2-4 words (current word accent + pop), captions kept ~220 px above the bottom edge. 16:9: sentence captions (word_highlight true = current word tinted); set burn_in false to rely on the uploaded .srt/.vtt instead. Per-language override: {\"vi\": {\"9:16\": {\"karaoke\": false}}}. Every render also writes <video>.srt and <video>.vtt. Viral style: Anton caps (set \"upper\": false to keep case), 1-3 words/<=18 chars per chunk, current word yellow + 1.12 pop, captions at ~62-72% of the height."
+  "_subtitles_help": "9:16 Shorts/Reels: karaoke chunks of 2-4 words (current word accent + pop), captions kept ~220 px above the bottom edge. 16:9: sentence captions (word_highlight true = current word tinted); set burn_in false to rely on the uploaded .srt/.vtt instead. Per-language override: {\"vi\": {\"9:16\": {\"karaoke\": false}}}. Every render also writes <video>.srt and <video>.vtt. Viral style: Anton caps (set \"upper\": false to keep case), 1-3 words/<=18 chars per chunk, current word yellow + 1.12 pop, captions at ~62-72% of the height.",
+  "loudnorm": {
+    "I": -16,
+    "TP": -1.5,
+    "LRA": 11
+  },
+  "providers": {},
+  "_tts_help": "providers = per-language override of the free 'local' chain used by tts 'auto' (default in render/tts.py CHAINS: vi vieneu,piper | en kokoro,qwen3,piper | pt-BR kokoro,piper | fr kokoro,piper | de qwen3,piper). Example: {\"de\": [\"piper\"]}. loudnorm applies to every provider in tts.finalize()."
 }

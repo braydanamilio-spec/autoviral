@@ -6,13 +6,15 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
+value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+verified: 2026-12-02
 ---
 
 Du fügst ein langes Dokument in einen KI-Assistenten ein, stellst fünf Fragen, und irgendwo bei Frage sechs werden die Antworten schwammig. Oder die App meldet, die Unterhaltung sei zu lang. Die Ursache ist fast immer dieselbe: das **Kontextfenster der KI**. Wer es versteht, macht aus einer verwirrenden Einschränkung etwas, das er gezielt steuern kann.
 
 ## Was ist ein Kontextfenster?
 
-Das Kontextfenster ist die maximale Textmenge, gemessen in [Tokens](/de/guides/was-sind-tokens-ki/), die ein Modell auf einmal berücksichtigen kann. Stell dir das als **Arbeitsgedächtnis** vor oder als Schreibtisch mit fester Größe. Alles, was das Modell für die aktuelle Antwort braucht, muss auf diesen Tisch passen. Was nicht draufpasst, ist für das Modell schlicht unsichtbar.
+Das Kontextfenster ist die maximale Textmenge, gemessen in [Tokens](@guide:tokens), die ein Modell auf einmal berücksichtigen kann. Stell dir das als **Arbeitsgedächtnis** vor oder als Schreibtisch mit fester Größe. Alles, was das Modell für die aktuelle Antwort braucht, muss auf diesen Tisch passen. Was nicht draufpasst, ist für das Modell schlicht unsichtbar.
 
 Ein Sprachmodell erinnert sich zwischen Unterhaltungen nicht so an dich wie ein Mensch. Bei jeder Antwort bekommt es den relevanten Text erneut als Eingabe, und das Kontextfenster ist die Größenobergrenze für diese Eingabe plus die Antwort, die es gerade schreibt.
 
@@ -30,7 +32,7 @@ Deshalb kann sich ein Chat zehn Runden lang gut anfühlen und dann plötzlich an
 
 ## Wie groß sind Kontextfenster?
 
-Die Größen sind über die Jahre stark gewachsen, von wenigen tausend Tokens auf hunderttausende und bei manchen Modellen und Tarifen auf eine Million oder mehr. Sie unterscheiden sich je nach Modell und Produktstufe und ändern sich oft. Schau deshalb in die Dokumentation des Modells, das du wirklich nutzt, statt dich auf eine Zahl aus einem Artikel zu verlassen. Als grobe Orientierung: 100.000 Tokens entsprechen etwa 75.000 englischen Wörtern, also einem langen Buchkapitel oder mehreren langen Berichten.
+Die Größen sind über die Jahre stark gewachsen, von wenigen tausend Tokens auf hunderttausende und bei manchen Modellen und Tarifen auf eine Million oder mehr. Laut der [Kontextfenster-Dokumentation von Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) reicht das Fenster je nach Modell bis zu 1 Million Tokens, andere Modelle haben 200.000. Die Größen unterscheiden sich je nach Modell und Produktstufe und ändern sich oft. Schau deshalb in die Dokumentation des Modells, das du wirklich nutzt, statt dich auf eine Zahl aus einem Artikel zu verlassen. Als grobe Orientierung nach der [Token-Hilfeseite von OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them): 100 Tokens sind etwa 75 englische Wörter, 100.000 Tokens also etwa 75.000 Wörter, also einem langen Buchkapitel oder mehreren langen Berichten.
 
 Ein größeres Fenster ist nützlich, aber kein Zauber.
 
@@ -46,7 +48,7 @@ Variante 2 erklärt eine häufige Klage: „Das hat vergessen, was ich am Anfang
 
 ## Warum lange Chats schon vor dem Limit schlechter werden
 
-Forschende haben beobachtet, dass Modelle Informationen weniger zuverlässig nutzen, wenn sie mitten in sehr langen Eingaben vergraben sind. Dieses Muster nennt man oft „Lost in the Middle“. Auch ohne diesen Effekt steckt ein langer Chat voller alter, halb relevanter Texte, die mit deiner aktuellen Frage um Aufmerksamkeit konkurrieren. Ein riesiger Kontext kann außerdem langsamer und teurer sein, weil bei jeder Runde mehr Tokens verarbeitet werden müssen.
+Forschende (Liu et al., [„Lost in the Middle“](https://arxiv.org/abs/2307.03172)) haben beobachtet, dass Modelle Informationen weniger zuverlässig nutzen, wenn sie mitten in sehr langen Eingaben vergraben sind als am Anfang oder Ende. Die Anthropic-Dokumentation beschreibt einen ähnlichen Effekt als „Context Rot“: Mit wachsender Tokenzahl lassen Genauigkeit und Erinnerung nach. Auch ohne diesen Effekt steckt ein langer Chat voller alter, halb relevanter Texte, die mit deiner aktuellen Frage um Aufmerksamkeit konkurrieren. Ein riesiger Kontext kann außerdem langsamer und teurer sein, weil bei jeder Runde mehr Tokens verarbeitet werden müssen.
 
 Ein großes Fenster heißt also nicht, dass du es füllen solltest. Behandle es wie ein Budget.
 
@@ -66,11 +68,11 @@ Bitte das Modell: „Fasse unsere Entscheidungen, offenen Fragen und Randbedingu
 
 ### Den relevanten Ausschnitt senden, nicht die ganze Datei
 
-Wenn nur Kapitel 3 zählt, füge Kapitel 3 ein. Bei Code teilst du die Funktion samt direkten Abhängigkeiten statt des gesamten Repositorys. Bei sehr großen Dokumentsammlungen lohnt sich [Retrieval (RAG)](/de/guides/rag-fuer-einsteiger/), das passende Passagen automatisch findet.
+Wenn nur Kapitel 3 zählt, füge Kapitel 3 ein. Bei Code teilst du die Funktion samt direkten Abhängigkeiten statt des gesamten Repositorys. Bei sehr großen Dokumentsammlungen lohnt sich [Retrieval (RAG)](@guide:rag), das passende Passagen automatisch findet.
 
 ### Wiederkehrenden Kontext günstig wiederverwenden
 
-Wenn du bei jeder Anfrage dieselben langen Anweisungen oder dasselbe Referenzmaterial mitschickst, kann [Prompt Caching](/de/guides/prompt-caching-erklaert/) Kosten und Wartezeit für den wiederholten Teil senken, sofern dein Anbieter es unterstützt.
+Wenn du bei jeder Anfrage dieselben langen Anweisungen oder dasselbe Referenzmaterial mitschickst, kann [Prompt Caching](@guide:caching) Kosten und Wartezeit für den wiederholten Teil senken, sofern dein Anbieter es unterstützt.
 
 ### Das Ausgabebudget im Blick behalten
 
@@ -90,6 +92,35 @@ Ein paar Muster begegnen einem immer wieder. Erstens: Ein Chat wird tagelang wei
 
 Hilfreich ist eine kleine Routine: Lies vor dem Einfügen kurz durch, was du brauchst, schreibe Ziel und Format in ein bis zwei Sätzen auf und prüfe nach etwa zwanzig Runden, ob eine Zusammenfassung und ein frischer Start sinnvoll wären. Diese drei Handgriffe kosten wenige Sekunden und ersparen dir viel Frust mit langen Unterhaltungen.
 
+## Go deeper: Budget, Vorlage und Selbsttest
+
+**Budgetformel.** Nutzbare Eingabe = Fenster - reservierte Ausgabe - System-Prompt - Tool-Definitionen. Alles in einer Anfrage zählt mit, auch Tool-Ergebnisse, Bilder und bei vielen Modellen die Thinking-Tokens. Gecachte Präfixe belegen weiterhin Platz im Fenster: Caching verändert, was du zahlst, nicht ob sie zählen. Beispiel mit angenommenen Zahlen: 200.000 Fenster, 8.000 für die Antwort reserviert, 2.000 System-Prompt, 3.000 Tools. Dann bleiben etwa 187.000 für Dokumente und Verlauf. Zähle mit dem Werkzeug des Anbieters, statt zu raten.
+
+**Verhalten am Limit (Anthropic-API, laut Dokumentation).** Überschreitet allein die Eingabe das Fenster, antwortet die API mit einem 400-Fehler. Bei neueren Modellen darf Eingabe plus maximale Ausgabe das Fenster überschreiten, die Generierung endet dann mit einem eigenen Stop-Grund. Andere Anbieter verhalten sich anders, also teste es.
+
+**Vorlage für lange Dokumente.** Material zuerst, Frage zuletzt:
+
+```
+<documents>
+  <document><source>[Dateiname]</source><document_content>[Text]</document_content></document>
+</documents>
+<instructions>[Regeln, Ausgabeformat, "zitiere die Passage, auf die du dich stützt"]</instructions>
+<question>[deine Frage, hier am Ende noch einmal formuliert]</question>
+```
+
+Der [Prompting-Leitfaden von Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) empfiehlt diese Reihenfolge ab etwa 20.000 Tokens Eingabe und berichtet, eine Frage am Ende könne in den eigenen Tests die Qualität verbessern. Nimm das als Hinweis, den du an deiner Aufgabe überprüfst. Passend dazu: unsere [Prompt-Gewohnheiten](@guide:prompts).
+
+**Selbsttest (10 Minuten).** Nimm ein langes Dokument und einen Fakt, den du kennst. Stelle dieselbe Frage mit dem Fakt am Anfang, in der Mitte und am Ende. Wiederhole jede Variante dreimal und notiere die Treffer. So bekommst du eigene Belege für dein eigenes Modell. Einen Benchmark veröffentlichen wir hier nicht.
+
+**Fehlerbilder:**
+
+- Stilles Abschneiden in Chat-Apps, wodurch Regeln verschwinden.
+- Riesige Tool-Ausgaben, die ein Agent in jeder Runde erneut mitschickt.
+- Das Fenster füllen, nur weil es geht, und dann langsame, verwässerte Antworten bezahlen.
+- Memory-Funktionen, die unsichtbaren Text ergänzen.
+
+**Wann dieser Rat NICHT gilt.** Bei kurzen Chats und kleinen Dateien spielt all das keine Rolle. Und wenn dein Anbieter ältere Runden serverseitig zusammenfasst, prüfe zuerst, wie das funktioniert, bevor du etwas Eigenes baust.
+
 ## Das Wichtigste auf einen Blick
 
 - Das Kontextfenster ist die maximale Tokenzahl, die ein Modell auf einmal verarbeiten kann, Eingabe und Ausgabe zusammen.
@@ -98,7 +129,14 @@ Hilfreich ist eine kleine Routine: Lies vor dem Einfügen kurz durch, was du bra
 - Zusammenfassungen, frische Chats, gezielte Ausschnitte und Caching sind die wichtigsten Werkzeuge.
 - Fenstergrößen ändern sich oft. Prüfe die Dokumentation für dein konkretes Modell.
 
-Unsere kostenlose [Checkliste zum Kontextfenster](/de/resources/checkliste-kontextfenster/) unten gibt dir eine kurze Routine, bevor du ein großes Dokument einfügst oder einen langen Chat fortsetzt.
+Unsere kostenlose [Checkliste zum Kontextfenster](@res:context) unten gibt dir eine kurze Routine, bevor du ein großes Dokument einfügst oder einen langen Chat fortsetzt. Für Coding-Sitzungen lies unsere Anleitung zu [Claude Code](@guide:claude-code).
+
+**Quellen (geprüft am 2026-12-02)**
+
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Liu et al., Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Häufige Fragen
 

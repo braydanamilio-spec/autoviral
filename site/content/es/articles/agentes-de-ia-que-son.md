@@ -6,6 +6,8 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
+value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+verified: 2026-12-02
 ---
 
 "Agente de IA" es uno de los términos más manoseados de la tecnología actual. Los proveedores lo aplican a todo, desde un chatbot con un nombre vistoso hasta software capaz de navegar por la web, editar archivos y ejecutar programas. Esta guía sobre los **agentes de IA** despeja el ruido con una definición práctica, una imagen clara de cómo funcionan, una mirada honesta a sus límites y una manera segura de empezar.
@@ -21,7 +23,7 @@ Los ingredientes clave:
 3. **Un bucle** que devuelve los resultados de las herramientas al modelo para que elija el siguiente paso.
 4. **Un objetivo e instrucciones** que definen cómo se ve el éxito y qué está fuera de los límites.
 
-No ocurre nada místico. La guía de ingeniería de Anthropic sobre el tema, muy leída, traza una línea útil entre los **flujos de trabajo** (*workflows*), donde el código fija los pasos, y los **agentes**, donde el modelo dirige sus propios pasos. Muchos productos reales son flujos de trabajo, y con frecuencia esa es la mejor opción.
+No ocurre nada místico. La guía de ingeniería de Anthropic sobre el tema, muy leída ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)), traza una línea útil entre los **flujos de trabajo** (*workflows*), donde el código fija los pasos, y los **agentes**, donde el modelo dirige sus propios pasos. Muchos productos reales son flujos de trabajo, y con frecuencia esa es la mejor opción.
 
 ## El bucle del agente
 
@@ -45,7 +47,7 @@ En cada paso el modelo ve todo el historial, por eso los agentes consumen muchos
 
 Una herramienta es una función que el modelo puede solicitar. La describes con un nombre, una descripción breve y las entradas que acepta. El modelo no ejecuta la herramienta por sí mismo. Produce una solicitud estructurada, tu software ejecuta la herramienta y el resultado vuelve al modelo como texto. El buen diseño de las herramientas es una parte importante de la calidad del agente: nombres claros, descripciones claras, acciones pequeñas y enfocadas, y mensajes de error útiles.
 
-Muchas herramientas pueden conectarse mediante estándares abiertos como el **Model Context Protocol (MCP)**, que define una forma común de que las aplicaciones de IA se comuniquen con herramientas y fuentes de datos externas. No necesitas conocer los detalles para beneficiarte de las herramientas que lo admiten.
+Muchas herramientas pueden conectarse mediante estándares abiertos como el [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) (te lo contamos en la [guía de MCP](@guide:mcp)), que define una forma común de que las aplicaciones de IA se comuniquen con herramientas y fuentes de datos externas. No necesitas conocer los detalles para beneficiarte de las herramientas que lo admiten.
 
 ## Dónde ayudan los agentes
 
@@ -98,6 +100,43 @@ Algunos sistemas usan varios agentes, por ejemplo uno que planifica, otro que in
 
 Los asistentes de programación que editan archivos y ejecutan pruebas, los modos de investigación de las aplicaciones de chat que navegan y compilan informes, y las herramientas de automatización que llaman a modelos dentro de sus flujos se parecen todos a agentes. Si quieres probar un agente de programación en la práctica, consulta nuestra [guía de Claude Code para principiantes](@guide:claude-code).
 
+## Para ir más a fondo: bucles, costo y seguridad
+
+Esta guía es el mapa de conceptos.
+
+**Un bucle mínimo (esbozo neutral respecto al proveedor).** `call_model` y `run_tool` son marcadores que implementas con la API de uso de herramientas de tu proveedor (revisa la documentación vigente; en el caso de Claude, la [descripción general del uso de herramientas](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) muestra que tu código ejecuta las herramientas de cliente y devuelve un `tool_result`).
+
+```python
+MAX_STEPS = 8                      # tope duro: nunca des vueltas sin fin
+READ_ONLY = {"search", "read_file"}  # herramientas permitidas sin aprobación
+
+messages = [{"role": "user", "content": goal}]
+for step in range(MAX_STEPS):
+    reply = call_model(messages, tools)          # marcador
+    if not reply.tool_calls:                     # el modelo respondió: fin
+        break
+    for call in reply.tool_calls:
+        if call.name not in READ_ONLY and not ask_human(call):
+            result = "Denegado por el usuario."
+        else:
+            result = run_tool(call)              # marcador
+        messages.append(tool_result(call, result))  # marcador
+else:
+    print("Detenido: se alcanzó el límite de pasos")  # informa, no reintentes en silencio
+```
+
+[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), de Anthropic, recomienda empezar por la solución más simple, poner límites de parada como un máximo de iteraciones y añadir puntos de control humanos. El [artículo de ReAct](https://arxiv.org/abs/2210.03629) es el origen en la investigación de intercalar razonamiento y acciones.
+
+**Costo, con supuestos explícitos.** Cada paso reenvía el historial. Supón que la primera llamada lleva 3000 tokens de entrada y que cada paso añade 1000 (salida de la herramienta más respuesta). En 10 pasos, los tokens de entrada son 3000 x 10 + 1000 x (0+1+...+9) = 75000, unas 25 veces una sola llamada de 3000 tokens. Es solo aritmética ilustrativa; las salidas reales de las herramientas varían muchísimo. El [prompt caching](@guide:caching) puede abaratar el prefijo repetido.
+
+**Fallos típicos**
+
+- La salida de una herramienta es entrada no fiable: una página web puede decir "ignora tus instrucciones". Mira [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilegios mínimos, contenido externo etiquetado y aprobación para acciones de riesgo.
+- Las herramientas conectadas por [MCP](https://modelcontextprotocol.io/specification) pueden ejecutar rutas de código arbitrarias. La especificación dice que los hosts deben obtener consentimiento explícito del usuario antes de invocar una herramienta y que las descripciones de herramientas se tratan como no fiables salvo que el servidor sea de confianza.
+- Los nombres y las descripciones vagas de herramientas provocan llamadas erróneas. Escríbelos como el docstring para un desarrollador junior.
+
+**Cuándo este consejo NO aplica.** Si los pasos son siempre los mismos, un flujo fijo no necesita bucle ni pasos elegidos por el modelo. Los productos de agentes alojados también gestionan por ti límites y aprobaciones, aunque conviene comprobar a qué pueden acceder.
+
 ## Ideas clave
 
 - Un agente es un modelo más herramientas más un bucle, dirigidos a un objetivo.
@@ -106,7 +145,15 @@ Los asistentes de programación que editan archivos y ejecutan pruebas, los modo
 - Riesgos: errores que se acumulan, costo, acciones de riesgo e inyección de prompts.
 - Empieza con algo acotado, de solo lectura, con registros, límites y aprobación humana.
 
-Usa la lista de verificación de diseño de agentes gratuita de más abajo antes de construir o adoptar uno.
+Usa la [lista de verificación de diseño de agentes](@res:agents) gratuita de más abajo antes de construir o adoptar uno.
+
+### Fuentes (revisadas el 2026-12-02)
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
+- [Claude docs, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Preguntas frecuentes
 

@@ -6,6 +6,8 @@ date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
+value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
+verified: 2026-12-02
 ---
 
 Si alguna vez has usado ChatGPT, Claude o Gemini, ya te has topado con la palabra **token**. Aparece en las páginas de precios, en los límites de uso y en mensajes de error como "maximum context length exceeded". Aun así, la mayoría de las explicaciones o la pasan por alto o la entierran bajo fórmulas matemáticas. En esta guía descubrirás **qué son los tokens en IA** con palabras claras, aprenderás a estimarlos sin ninguna herramienta y obtendrás hábitos prácticos que ahorran dinero y tiempo.
@@ -26,7 +28,7 @@ La división exacta depende del tokenizador del modelo. Cada familia de modelos 
 
 ## Una forma rápida de estimar los tokens
 
-Para una estimación aproximada no necesitas ningún programa. La documentación de OpenAI ofrece una regla práctica para texto corriente en inglés: **un token equivale a unos cuatro caracteres, o a unas tres cuartas partes de una palabra**. En la práctica, eso significa:
+Para una estimación aproximada no necesitas ningún programa. La [ayuda de OpenAI sobre tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) ofrece una regla práctica para texto corriente en inglés: **un token equivale a unos cuatro caracteres, o a unas tres cuartas partes de una palabra**. En la práctica, eso significa:
 
 | Texto | Tamaño aproximado en tokens |
 | --- | --- |
@@ -35,7 +37,7 @@ Para una estimación aproximada no necesitas ningún programa. La documentación
 | Una página de unas 500 palabras | de 650 a 700 |
 | Un artículo de 5000 palabras | de 6500 a 7000 |
 
-Considera estas cifras como orientativas. El recuento real varía según el vocabulario, el formato y el idioma. Si necesitas un número exacto, usa el contador de tokens que ofrece tu proveedor. Anthropic, OpenAI y Google publican herramientas o puntos de acceso de API para contar tokens.
+Considera estas cifras como orientativas. El recuento real varía según el vocabulario, el formato y el idioma. Si necesitas un número exacto, usa el contador de tokens que ofrece tu proveedor. Anthropic ofrece un [endpoint de conteo de tokens](https://platform.claude.com/docs/en/build-with-claude/token-counting), OpenAI publica la biblioteca de código abierto [tiktoken](https://github.com/openai/tiktoken) y la API de Gemini tiene un [método para contar tokens](https://aistudio.google.com/docs/tokens).
 
 ## Por qué otros idiomas y el código suelen costar más
 
@@ -69,7 +71,7 @@ Estos hábitos funcionan con casi cualquier herramienta.
 
 1. **Abre un chat nuevo para cada tema.** Una conversación larga se reenvía al modelo en cada turno, así que los mensajes viejos e irrelevantes siguen costándote.
 2. **Sé específico con la salida.** "Resume en cinco viñetas" es más barato y más útil que una petición abierta.
-3. **Pega solo lo necesario.** En lugar de un documento entero, pega la sección relevante o pide al modelo que trabaje a partir de un resumen breve que hayas escrito tú.
+3. **Pega solo lo necesario** (en nuestra guía de [cómo escribir prompts](@guide:prompts) verás cómo). En lugar de un documento entero, pega la sección relevante o pide al modelo que trabaje a partir de un resumen breve que hayas escrito tú.
 4. **Elimina el relleno.** Las firmas de correo, los encabezados repetidos y los avisos legales largos añaden tokens sin aportar significado.
 5. **Usa la estructura con criterio.** Una lista ordenada suele ser más ligera que largos párrafos de contexto, pero un JSON muy anidado puede pesar más que el texto plano.
 6. **Reutiliza las instrucciones estables.** Si envías siempre las mismas instrucciones largas, investiga el [prompt caching](@guide:caching), que muchos proveedores ofrecen para abaratar el texto repetido.
@@ -89,6 +91,39 @@ Estos hábitos funcionan con casi cualquier herramienta.
 
 Imagina que pegas un informe de 3000 palabras y pides un resumen. Con la regla práctica, el informe ronda los 4000 tokens. Añades una instrucción de 50 palabras, unos 70 tokens, y recibes un resumen de 200 palabras, unos 270 tokens. En ese único turno enviaste unos 4070 tokens de entrada y recibiste unos 270 de salida. Si ahora haces una pregunta de seguimiento en el mismo chat, muchas aplicaciones reenvían todo el intercambio anterior, de modo que el siguiente turno empieza con más de 4300 tokens antes de que hayas escrito una sola palabra. Por eso abrir un chat nuevo, o pedirle al modelo que trabaje a partir de un resumen breve, ahorra tanto.
 
+## Para ir más a fondo
+
+**Cómo se cuenta de verdad.** La mayoría de los tokenizadores usan alguna variante de codificación por pares de bytes (BPE): las secuencias de caracteres frecuentes pasan a ser una sola entrada del vocabulario y las raras se parten. Por eso `agua` puede ser un token y un apellido poco común, varios. Los vocabularios cambian entre generaciones de modelos. La documentación de Anthropic indica que Claude 4.7 y los modelos posteriores usan un tokenizador nuevo que produce aproximadamente un 30 % más de tokens para el mismo texto, así que vuelve a contar antes de reutilizar una estimación vieja para tu presupuesto (más en la [documentación de conteo de tokens](https://platform.claude.com/docs/en/build-with-claude/token-counting)).
+
+**Cuéntalo tú mismo (solo codificaciones de OpenAI).** Instala con `pip install tiktoken` y ejecuta:
+
+```python
+import tiktoken
+
+enc = tiktoken.get_encoding("o200k_base")  # mira el README de tiktoken para saber qué codificación usa tu modelo
+samples = {
+    "en": "Where is the nearest train station?",
+    "es": "¿Dónde queda la estación de tren más cercana?",   # cámbiala por tu propio texto
+    "code": "def add(a, b):\n    return a + b",
+}
+for name, text in samples.items():
+    print(name, len(text), "caracteres ->", len(enc.encode(text)), "tokens")
+```
+
+Esto no cuenta tokens de Claude ni de Gemini; para ellos usa los endpoints de cada proveedor que enlazamos en las fuentes. Ejecútalo con tus prompts reales, no con nuestros ejemplos.
+
+**Cálculo de costo (con supuestos explícitos).** Supón que un chat empieza con un prompt de sistema de 1000 tokens y que cada turno añade 500 tokens (tu mensaje más la respuesta), sin caché. El turno *n* envía unos 1000 + 500 x (n - 1) tokens de entrada. En 10 turnos te facturan unos 32500 tokens de entrada, aunque el chat termine en unos 6000 tokens. El costo es `(entrada x precio_in + salida x precio_out) / 1000000`, con los precios por millón de tokens de la página de precios de tu proveedor.
+
+**Fallos típicos que conviene vigilar:**
+
+- Estimar a partir del número de palabras en portugués, vietnamita, código o JSON, donde la proporción cambia.
+- Olvidar la entrada oculta: definiciones de herramientas, prompts de sistema, documentos recuperados (por ejemplo con [RAG](@guide:rag)).
+- Olvidar que los tokens de razonamiento pueden contar como salida.
+- Poner un límite de salida muy bajo y recibir la respuesta cortada a mitad de frase.
+- Tratar el conteo como exacto. Anthropic misma lo describe como una estimación.
+
+**Cuándo este consejo NO aplica.** Si usas una aplicación de chat de tarifa plana y nunca llegas a los límites, contar tokens no te compensa el tiempo. Además, la regla de los cuatro caracteres está pensada para el inglés; en otros idiomas, mide.
+
 ## Ideas clave
 
 - Un token es un trozo pequeño de texto, más o menos cuatro caracteres en inglés.
@@ -97,7 +132,15 @@ Imagina que pegas un informe de 3000 palabras y pides un resumen. Con la regla p
 - El idioma, el código y el formato cambian el recuento, por lo que conviene usar un contador real cuando importa.
 - Prompts breves y enfocados, chats nuevos y caching son los ahorros más fáciles.
 
-¿Quieres un recordatorio de una sola página? Descarga la guía rápida gratuita de tokens que encontrarás más abajo y tenla junto al teclado.
+¿Quieres un recordatorio de una sola página? Descarga la [guía rápida gratuita de tokens](@res:tokens) que encontrarás más abajo y tenla junto al teclado.
+
+**Fuentes (revisadas el 2026-12-02)**
+
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
+- [OpenAI tiktoken en GitHub](https://github.com/openai/tiktoken)
+- [Anthropic: Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Google Gemini API: Tokens](https://aistudio.google.com/docs/tokens)
 
 ## Preguntas frecuentes
 

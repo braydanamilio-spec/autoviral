@@ -5,13 +5,15 @@ description: Um fluxo prático e sem custo que encadeia ferramentas de IA gráti
 date: 2026-11-25
 order: 8
 resource: free-workflow
+value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+verified: 2026-12-02
 related: prompts, tokens, rag
 seo_title: Ferramentas de IA grátis: fluxo para pesquisar e criar
 ---
 
 Você não precisa de uma pilha de assinaturas pagas para fazer um trabalho de verdade com IA. Muitos assistentes e **ferramentas de IA grátis** oferecem planos gratuitos bons o bastante para aprender, tocar projetos paralelos e atender pequenos negócios. O segredo não é achar a ferramenta perfeita, e sim **encadear algumas delas em uma ordem sensata** e respeitar seus limites. Este guia mostra um fluxo repetível, como ficar dentro das cotas gratuitas e o que observar pelo caminho.
 
-Um aviso antes de começar: os planos gratuitos mudam o tempo todo. Produtos passam a ter novos limites, renomeiam planos e às vezes retiram recursos. Por isso, evitamos de propósito citar números exatos. Antes de depender de uma ferramenta, confira a página atual de preços e de uso.
+Um aviso antes de começar: os planos gratuitos mudam o tempo todo. Produtos passam a ter novos limites, renomeiam planos e às vezes retiram recursos. Por isso, no corpo do guia evitamos números exatos, e na seção avançada citamos só os que conferimos nas páginas oficiais em 2026-12-02. Antes de depender de uma ferramenta, confira a página atual de preços e de uso.
 
 ## O fluxo de trabalho em resumo
 
@@ -25,22 +27,22 @@ Cada etapa tem uma função e um pequeno conjunto de tipos de ferramenta que com
 
 Escreva, com as suas palavras, quatro coisas: **o objetivo** (o que o material pronto deve fazer pelo leitor), **o público**, **o formato** (artigo, roteiro de vídeo curto, newsletter, esboço de slides) e **as restrições** (tamanho, prazo, tom). Cole isso em um assistente de IA de uso geral e peça um roteiro com tópicos e uma lista de perguntas que ele precisaria ver respondidas. Os assistentes das grandes empresas de IA oferecem planos gratuitos com limites diários ou periódicos. Usar um só para planejar mantém você bem abaixo deles.
 
-Aplique os hábitos do nosso guia de [como escrever melhores prompts](/pt/guides/como-escrever-melhores-prompts/): objetivo claro, contexto e formato.
+Aplique os hábitos do nosso guia de [como escrever melhores prompts](@guide:prompts): objetivo claro, contexto e formato.
 
 ## Etapa 2: pesquisar (30 minutos)
 
-Para ler e entender fontes, ferramentas pensadas em torno dos **seus próprios documentos** são muito úteis. O NotebookLM, do Google, por exemplo, permite adicionar fontes e fazer perguntas sobre elas, e já ofereceu um plano gratuito. É a ideia de [RAG](/pt/guides/rag-para-iniciantes/) empacotada como produto. Adicione fontes confiáveis e peça resumos, comparações e citações com a localização exata, para poder conferir.
+Para ler e entender fontes, ferramentas pensadas em torno dos **seus próprios documentos** são muito úteis. O [NotebookLM](https://support.google.com/notebooklm/answer/17670842), do Google, por exemplo, permite adicionar fontes e fazer perguntas sobre elas, e já ofereceu um plano gratuito. É a ideia de [RAG](@guide:rag) empacotada como produto. Adicione fontes confiáveis e peça resumos, comparações e citações com a localização exata, para poder conferir.
 
 Regras para pesquisar com IA:
 
 - Prefira **fontes primárias**, como documentação oficial, artigos científicos e comunicados das empresas.
 - Peça **citações e referências de página ou seção** e depois abra todas elas de verdade.
-- Considere qualquer estatística sem fonte como não verificada. Não publique.
+- Considere qualquer estatística sem fonte como não verificada (o [AI Risk Management Framework do NIST](https://www.nist.gov/itl/ai-risk-management-framework) é uma boa referência primária para pensar em risco de IA). Não publique.
 - Anote a data em que você conferiu um fato que muda rápido.
 
 ## Etapa 3: rascunhar (30 a 60 minutos)
 
-Agora escreva o rascunho com um assistente. Entregue o roteiro, as suas anotações e o público, e peça uma seção por vez. Pedidos curtos e específicos gastam menos [tokens](/pt/guides/o-que-sao-tokens-em-ia/) e ficam mais legíveis. Para manter a sua voz, cole um trecho curto de um texto seu e peça que o modelo imite o tom.
+Agora escreva o rascunho com um assistente. Entregue o roteiro, as suas anotações e o público, e peça uma seção por vez. Pedidos curtos e específicos gastam menos [tokens](@guide:tokens) e ficam mais legíveis. Para manter a sua voz, cole um trecho curto de um texto seu e peça que o modelo imite o tom.
 
 Se você bater no limite do plano gratuito, pode trocar para outro assistente na etapa seguinte ou voltar depois que o limite renovar. Guarde as suas anotações em um arquivo de texto simples, para migrar entre ferramentas sem perder o fio.
 
@@ -83,7 +85,7 @@ Depois de publicar, anote o que os leitores perguntaram ou entenderam errado e l
 As cotas gratuitas costumam ser medidas em mensagens, tokens, imagens ou minutos por dia ou por período. Para que durem:
 
 1. **Use a menor ferramenta que resolve o problema.** Reserve os modelos grandes para as etapas difíceis.
-2. **Abra conversas novas** a cada tarefa nova, para não arrastar contexto antigo. Veja o guia sobre [janela de contexto](/pt/guides/janela-de-contexto-explicada/).
+2. **Abra conversas novas** a cada tarefa nova, para não arrastar contexto antigo. Veja o guia sobre [janela de contexto](@guide:context).
 3. **Agrupe as perguntas** em uma mensagem bem estruturada, em vez de dez mensagens minúsculas.
 4. **Limite a resposta**: peça "cinco tópicos" ou "menos de 150 palavras".
 5. **Mantenha uma biblioteca de prompts** com modelos que já funcionam, para não gastar mensagens experimentando.
@@ -107,6 +109,32 @@ Pense em pagar apenas quando surgir um gargalo real e recorrente, como bater nos
 | Quinta | Imagens e formatação | Ferramenta de design gratuita |
 | Sexta | Publicar, agendar e anotar o retorno | Seu site ou plataforma |
 
+## Para ir mais fundo: um registro de limites e uma regra de decisão
+
+Os planos gratuitos são um alvo em movimento, então a habilidade que dura é conferir os limites rapidamente. Este guia é o fluxo de trabalho. Para decisões de privacidade em geral, veja também o guia de [segurança no uso de IA](@guide:safety).
+
+**O que as fontes primárias dizem (conferidas em 2026-12-02).** As páginas de ajuda do Google agora chamam o NotebookLM de "Gemini Notebook". A [página de limites de uso](https://support.google.com/notebooklm/answer/17670842) não informa um número fixo para o nível gratuito "standard", diz que a cota é renovada a cada 5 horas até atingir um limite semanal e avisa que os limites podem mudar. A [página de planos](https://support.google.com/notebooklm/answer/16213268) lista 100 cadernos por usuário e 50 fontes por caderno sem um plano pago. A [página de controles de dados](https://help.openai.com/en/articles/7730893-data-controls-faq) da OpenAI diz que a opção "Improve the model for everyone" vem ativada por padrão em contas pessoais e pode ser desligada sem perder o histórico.
+
+**Um registro de limites (copie e preencha, uma linha por ferramenta).**
+
+```
+Ferramenta | Usada em (etapa) | Tipo de limite (mensagens/computação/imagens) | Período de renovação | Treina com meus dados? | Uso comercial permitido? | URL da fonte | Data da conferência
+[nome] | [pesquisa] | [da página oficial] | [da página] | [sim/não/configuração] | [conforme os termos] | [url] | [data]
+```
+
+Reconfira qualquer linha com mais de um mês antes de depender dela.
+
+**Regra de decisão: quando pagar.** Pague só se as três condições valerem: o mesmo limite trava você pelo menos uma vez por semana, a tarefa gera ou economiza dinheiro e nenhuma alternativa gratuita cobre aquela etapa. Caso contrário, alterne as ferramentas por etapa. O custo dessa troca: você perde tempo copiando e colando, e suas anotações precisam morar em um arquivo simples que você controla.
+
+**Armadilhas**
+
+- Confiar no limite citado em um blog. Os números ficam velhos em semanas, então abra a página do fabricante.
+- Em alguns serviços, os botões de feedback podem mudar o que é elegível para treinamento. Leia a página de configurações, não só o nome da opção.
+- Misturar material de clientes em uma conta gratuita de uso pessoal.
+- Publicar um número que o assistente produziu sem abrir a fonte dele.
+
+**Quando este conselho NÃO se aplica.** Se você trabalha com uma conta de empresa ou de escola, os termos e os controles de dados da organização substituem as regras de conta pessoal acima, e vale perguntar ao administrador. Equipes que precisam de trilha de auditoria ou de limites garantidos devem olhar os planos empresariais.
+
 ## Pontos-chave
 
 - Encadeie as ferramentas por etapa: planejar, pesquisar, rascunhar, revisar, criar imagens e publicar.
@@ -115,7 +143,14 @@ Pense em pagar apenas quando surgir um gargalo real e recorrente, como bater nos
 - Os planos gratuitos mudam, então confira você mesmo os limites e os termos.
 - Proteja a privacidade e informe o uso de IA quando for apropriado.
 
-Baixe o checklist gratuito do fluxo de trabalho logo abaixo e reutilize em todo projeto.
+Baixe o checklist gratuito do fluxo de trabalho logo abaixo (@res:free-workflow) e reutilize em todo projeto.
+
+### Fontes (conferidas em 2026-12-02)
+
+- [Limites de uso do Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/17670842)
+- [Planos do Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/16213268)
+- [OpenAI, controles de dados no ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Perguntas frequentes
 

@@ -7,9 +7,11 @@ order: 7
 resource: claude-code
 related: agents, context, prompts
 seo_title: Claude Code untuk Pemula: Panduan Sesi Pertama
+value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+verified: 2026-12-02
 ---
 
-Claude Code adalah asisten pemrograman dari Anthropic yang berjalan di terminal kamu. Berbeda dengan jendela chat tempat kamu menyalin dan menempel kode bolak-balik, Claude Code bisa **membaca proyekmu, mengedit file, menjalankan perintah dan tes**, lalu menjelaskan apa yang sudah dikerjakannya, sambil meminta izinmu untuk tindakan yang penting. Panduan ini merangkum semua yang kamu butuhkan agar sesi pertama berjalan tenang dan produktif. Fitur dan perintah terus berkembang, jadi anggap dokumentasi resmi sebagai sumber kebenaran dan pakai artikel ini sebagai peta.
+Claude Code adalah asisten pemrograman dari Anthropic. Panduan ini memakai versi terminal (tersedia juga di aplikasi desktop, web, dan IDE). Berbeda dengan jendela chat tempat kamu menyalin dan menempel kode bolak-balik, Claude Code bisa **membaca proyekmu, mengedit file, menjalankan perintah dan tes**, lalu menjelaskan apa yang sudah dikerjakannya, sambil meminta izinmu untuk tindakan yang penting. Panduan ini merangkum semua yang kamu butuhkan agar sesi pertama berjalan tenang dan produktif. Fitur dan perintah terus berkembang, jadi anggap dokumentasi resmi sebagai sumber kebenaran dan pakai artikel ini sebagai peta.
 
 ## Apa itu Claude Code, dan apa yang bukan
 
@@ -31,13 +33,13 @@ Kamu membutuhkan:
 
 1. **Komputer dengan terminal** (macOS, Linux, atau Windows dengan pengaturan yang didukung).
 2. **Folder proyek**, sebaiknya dikelola dengan Git, supaya setiap perubahan mudah ditinjau dan dibatalkan.
-3. **Akun Anthropic atau akses lain yang kompatibel** dan mencakup Claude Code. Paket, batas pemakaian, dan opsi yang didukung bisa berubah, jadi cek dokumentasi terbaru untuk mengetahui apa saja yang termasuk.
+3. **Akun yang mencakup Claude Code**: menurut [quickstart](https://code.claude.com/docs/en/quickstart), yaitu langganan Claude (Pro, Max, Ultra, Team, atau Enterprise), akun Claude Console, atau penyedia cloud yang didukung. Paket dan batas pemakaian bisa berubah, jadi cek dokumentasi terbaru.
 
 Memakai Git adalah jaring pengaman terbaik. Lakukan commit sebelum mulai, dan kamu selalu bisa membandingkan atau mengembalikan kondisi semula.
 
 ## Cara instal dan memulai Claude Code
 
-Cara instalasi dijelaskan di halaman resmi Claude Code milik Anthropic dan sudah beberapa kali berubah, dengan opsi seperti installer bawaan dan paket npm. Ikuti petunjuk terbaru di sana, jangan menyalin perintah dari postingan blog. Setelah terpasang, cara memulainya kira-kira seperti ini:
+Cara instalasi dijelaskan di halaman resmi Claude Code milik Anthropic dan sudah beberapa kali berubah, dengan opsi seperti installer bawaan dan paket npm. Per 2026-12-02, [quickstart](https://code.claude.com/docs/en/quickstart) mencantumkan installer bawaan sebagai yang direkomendasikan, dan perintahnya bisa berubah, jadi pastikan di sana sebelum menyalin. Setelah terpasang, cek dengan `claude --version`, lalu mulai:
 
 ```
 cd path/ke/proyek-kamu
@@ -119,6 +121,46 @@ Claude Code bekerja di dalam [jendela konteks](@guide:context), dan sesi yang pa
 4. **Tidak menjalankan tes.** Asisten bisa saja bilang kodenya berfungsi. Buktikan sendiri.
 5. **Tidak pernah memulai dari awal.** Sesi yang panjang dan berantakan akan melenceng. Kosongkan percakapan dan tegaskan kembali tujuanmu.
 
+## Pembahasan lebih dalam: memori, izin, dan batasan
+
+Panduan ini membahas sesi pertama. Untuk menghubungkan alat eksternal, lihat [panduan MCP](@guide:mcp).
+
+**CLAUDE.md adalah konteks, bukan penegakan aturan.** [Dokumentasi memori](https://code.claude.com/docs/en/memory) Anthropic menyebut file ini diperlakukan sebagai konteks; untuk memblokir sebuah tindakan apa pun keputusan model, kamu butuh hook atau aturan izin. Mereka juga menyarankan setiap file di bawah sekitar 200 baris. Templat awal (placeholder dalam kurung siku):
+
+```markdown
+# Catatan proyek
+## Perintah
+- Tes: [perintah tesmu]
+- Lint: [perintah lintmu]
+## Aturan
+- Jangan edit [folder hasil generate]/
+- Tanya dulu sebelum menambah dependensi
+```
+
+**Aturan izin.** [Dokumentasi izin](https://code.claude.com/docs/en/permissions) menjelaskan aturan allow, ask, dan deny, diperiksa dengan urutan deny, ask, allow, sehingga deny selalu menang. Contoh berdasarkan sintaks dari dokumentasinya (lokasi file dan kunci bisa berubah, jadi cek dokumentasinya):
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(git commit *)"],
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  }
+}
+```
+
+Taruh `*` setelah subperintah: dokumentasi memperingatkan bahwa `Bash(git * main)` juga cocok dengan opsi git yang tidak kamu maksudkan.
+
+**Daftar jebakan**
+
+- Mengizinkan pola luas seperti `Bash(git *)` hanya agar tidak ditanya terus. Itu mengizinkan setiap subperintah git.
+- Menyimpan rahasia di file yang bisa dibaca alat.
+- Sesi panjang: menurut dokumentasi, setiap sesi dimulai dengan jendela konteks baru, jadi aturan yang harus awet ditaruh di CLAUDE.md, bukan di chat.
+- Memercayai "tes lulus" tanpa menjalankannya sendiri.
+
+**Cek instalasi.** [Quickstart](https://code.claude.com/docs/en/quickstart) mencantumkan installer bawaan untuk macOS, Linux, dan WSL (`curl -fsSL https://claude.ai/install.sh | bash`), plus varian Homebrew, WinGet, dan Windows. Verifikasi dengan `claude --version`. Perhatikan bahwa `curl | bash` menjalankan skrip dari jarak jauh, jadi baca dulu bila kebijakanmu mengharuskan. Tekan `Shift+Tab` untuk berganti mode izin, menurut halaman yang sama. Untuk kebiasaan keamanan lebih luas, lihat [panduan keamanan AI](@guide:safety).
+
+**Kapan saran ini TIDAK berlaku.** Kalau kamu tidak memakai terminal, Claude Code juga ada di aplikasi desktop, web, dan integrasi IDE, tempat langkah-langkahnya berbeda. Kalau tim kamu memakai pengaturan terkelola, aturan administrator bisa menimpa aturanmu.
+
 ## Poin penting
 
 - Claude Code adalah agen terminal yang membaca, mengedit, dan menjalankan kode dengan izinmu.
@@ -127,7 +169,14 @@ Claude Code bekerja di dalam [jendela konteks](@guide:context), dan sesi yang pa
 - Konteks dan token adalah anggaran. Jaga sesi tetap terfokus.
 - Selalu tinjau diff dan hasil tes sendiri.
 
-Unduh lembar contekan gratis di bawah ini untuk menyimpan hal-hal penting di samping terminalmu.
+Unduh [lembar contekan Claude Code](@res:claude-code) gratis di bawah ini untuk menyimpan hal-hal penting di samping terminalmu.
+
+### Sumber (diperiksa 2026-12-02)
+
+- [Quickstart Claude Code](https://code.claude.com/docs/en/quickstart)
+- [Cara Claude mengingat proyekmu (CLAUDE.md)](https://code.claude.com/docs/en/memory)
+- [Konfigurasi izin](https://code.claude.com/docs/en/permissions)
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ## Pertanyaan yang sering diajukan
 

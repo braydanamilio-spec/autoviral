@@ -6,9 +6,12 @@ description: C'est quoi MCP en IA ? Un standard ouvert pour relier assistants et
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
+value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+verified: 2026-12-02
+sources: Introducing the Model Context Protocol (Anthropic, 25 nov. 2024)|https://www.anthropic.com/news/model-context-protocol;;Spécification MCP|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (tutoriel officiel)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
 ---
 
-Si tu suis l'actualité de l'IA, tu as sûrement croisé les trois lettres **MCP** à côté de mots comme « connecteurs », « intégrations » et « agents ». Mais c'est quoi MCP, concrètement ? MCP signifie **Model Context Protocol**. C'est un standard ouvert qu'Anthropic a présenté fin 2024 pour offrir aux applications d'IA une manière commune de se connecter à des outils et à des données. Depuis, de nombreuses autres entreprises et projets open source l'ont pris en charge.
+Si tu suis l'actualité de l'IA, tu as sûrement croisé les trois lettres **MCP** à côté de mots comme « connecteurs », « intégrations » et « agents ». Mais c'est quoi MCP, concrètement ? MCP signifie **Model Context Protocol**. C'est un standard ouvert qu'Anthropic a [présenté le 25 novembre 2024](https://www.anthropic.com/news/model-context-protocol) pour offrir aux applications d'IA une manière commune de se connecter à des outils et à des données. Depuis, de nombreuses autres entreprises et projets open source l'ont pris en charge.
 
 Ce guide explique MCP sans jargon : quel problème il résout, comment s'articulent ses éléments, les trois concepts principaux, la différence entre serveurs locaux et distants, et les réflexes de sécurité à avoir avant de brancher quoi que ce soit.
 
@@ -16,7 +19,7 @@ Ce guide explique MCP sans jargon : quel problème il résout, comment s'articul
 
 Un modèle de langage seul ne peut travailler qu'avec le texte que tu lui donnes. Pour être utile dans le travail réel, il doit souvent sortir de sa bulle : lire un fichier, interroger une base de données, consulter un agenda, créer un ticket. Avant l'existence d'un standard partagé, chaque application d'IA nécessitait une intégration sur mesure pour chaque outil. Avec cinq applications et dix outils, cela pouvait faire jusqu'à cinquante connexions à développer et à maintenir.
 
-MCP propose une « prise » commune. Un outil est enveloppé une seule fois dans un **serveur** MCP, et toute application d'IA qui parle MCP peut l'utiliser. Une analogie courante est celle du port universel : au lieu d'un câble différent pour chaque appareil, tu utilises un seul connecteur standard.
+MCP propose une « prise » commune. Un outil est enveloppé une seule fois dans un **serveur** MCP, et toute application d'IA qui parle MCP peut l'utiliser. La [spécification](https://modelcontextprotocol.io/specification/latest) décrit des messages JSON-RPC 2.0 échangés entre hôtes, clients et serveurs, et s'inspire du Language Server Protocol. Une analogie courante est celle du port universel : au lieu d'un câble différent pour chaque appareil, tu utilises un seul connecteur standard.
 
 ## L'architecture de base
 
@@ -67,11 +70,11 @@ Quelques exemples du quotidien de ce qu'un assistant compatible MCP pourrait fai
 - créer ou mettre à jour des tâches dans un outil de gestion de projet ;
 - aider un assistant de programmation à inspecter un dépôt.
 
-MCP est l'une des façons dont un [agent IA](/fr/guides/agents-ia-expliques/) obtient ses mains et ses yeux. Des outils comme [Claude Code](/fr/guides/claude-code-guide-debutant/) peuvent utiliser des serveurs MCP pour étendre leurs capacités. Il complète aussi le [RAG](/fr/guides/rag-pour-debutants/) : un serveur peut servir de passerelle par laquelle un assistant récupère des données pertinentes.
+MCP est l'une des façons dont un [agent IA](@guide:agents) obtient ses mains et ses yeux. Des outils comme [Claude Code](@guide:claude-code) peuvent utiliser des serveurs MCP pour étendre leurs capacités. Il complète aussi le [RAG](@guide:rag) : un serveur peut servir de passerelle par laquelle un assistant récupère des données pertinentes.
 
 ## Sécurité : la partie à ne pas sauter
 
-Donner à une IA l'accès à des outils, c'est lui donner le pouvoir d'agir. Applique donc la même prudence qu'avec n'importe quel logiciel ayant accès à tes comptes.
+Donner à une IA l'accès à des outils, c'est lui donner le pouvoir d'agir. Applique donc la même prudence qu'avec n'importe quel logiciel ayant accès à tes comptes (notre guide pour [utiliser l'IA en sécurité](@guide:safety) détaille les réflexes généraux).
 
 ### Applique le principe du moindre privilège
 
@@ -106,6 +109,55 @@ Désactive les serveurs que tu n'utilises pas, passe en revue de temps en temps 
 5. Teste avec des données sans importance et observe ce que l'assistant demande de faire.
 6. Élargis étape par étape, seulement si tu es à l'aise.
 
+## Pour aller plus loin : un serveur minimal, le modèle de menaces et une checklist
+
+MCP, c'est la tuyauterie ; les [agents IA](@guide:agents) en sont les utilisateurs. Voici la plus petite forme utile d'un serveur.
+
+### Un serveur minimal (Python, stdio)
+
+Le [tutoriel officiel](https://modelcontextprotocol.io/docs/develop/build-server) installe `mcp[cli]` avec `uv`, exige Python 3.10 ou supérieur et demande d'utiliser le SDK Python 2.0.0 ou plus récent. Les noms de classes du SDK ont changé d'une version à l'autre : **vérifie la doc actuelle** avant de copier.
+
+```python
+# Esquisse inspirée du tutoriel officiel. Les noms entre guillemets sont des exemples.
+from mcp.server import MCPServer
+
+mcp = MCPServer("notes-demo")          # nom du serveur affiché au client
+
+@mcp.tool()
+async def word_count(text: str) -> str:
+    """Compte les mots d'un texte."""   # le modèle lit cette description
+    return str(len(text.split()))
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")          # serveur local lancé par l'application d'IA
+```
+
+Le tutoriel avertit qu'un serveur stdio ne doit jamais écrire sur la sortie standard (donc pas de `print()`), car cela corrompt les messages JSON-RPC. Écris tes logs sur stderr.
+
+### Menaces et parades
+
+Les [principes de sécurité de la spécification](https://modelcontextprotocol.io/specification/latest) disent que l'utilisateur doit consentir avant que des données soient partagées ou qu'un outil soit appelé, que les outils représentent de l'exécution de code arbitraire, et que les descriptions d'outils doivent être traitées comme non fiables sauf si le serveur l'est. Le protocole ne peut pas l'imposer lui-même : c'est à l'application hôte, et à toi, de le faire.
+
+| Risque | Exemple | Parade |
+| --- | --- | --- |
+| Périmètre trop large | Serveur de fichiers pointé sur tout ton disque | Un seul dossier, en lecture seule |
+| Texte d'outil non fiable | Une description ou un résultat contenant des instructions cachées | Sources de confiance uniquement, approbations actives |
+| Injection de prompt via le contenu | Une page web lue par l'assistant | Ne pas combiner entrée non fiable, données privées et outils d'envoi |
+| Autonomie excessive | Un outil qui peut supprimer ou payer | Séparer outils de lecture et d'écriture, exiger une confirmation |
+| Secrets divulgués | Un jeton dans une config que tu partages | Variables d'environnement, jetons étroits et de courte durée |
+
+Ces risques correspondent à des entrées comme Prompt Injection et Excessive Agency dans le [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+
+### Checklist avant d'installer un serveur tiers
+
+1. Qui le maintient, et peux-tu lire le code source ?
+2. Quelles permissions ou portées demande-t-il exactement ?
+3. Tourne-t-il en local avec tes droits d'utilisateur, ou à distance avec tes données qui quittent la machine ?
+4. Peux-tu commencer avec un compte jetable et un accès en lecture seule ?
+5. Sais-tu comment le désinstaller et révoquer son jeton ?
+
+**Quand ces conseils ne s'appliquent PAS :** si tu n'utilises que les connecteurs intégrés d'une application hébergée avec une politique gérée par un administrateur, une bonne partie de tout cela est déjà prise en charge, même si l'idée du moindre privilège reste valable. Et pour une tâche ponctuelle, un simple script ou un appel d'API peut être plus simple que MCP.
+
 ## À retenir
 
 - MCP est un standard ouvert, présenté par Anthropic fin 2024, pour relier des applications d'IA (clients) à des outils et des données (serveurs).
@@ -113,6 +165,13 @@ Désactive les serveurs que tu n'utilises pas, passe en revue de temps en temps 
 - Les serveurs peuvent proposer des outils (actions), des ressources (données) et des prompts (modèles).
 - Les serveurs locaux tournent sur ta machine, les serveurs distants en ligne. Aucun n'est sûr par nature.
 - Applique le moindre privilège, ne fais confiance qu'aux serveurs de confiance, surveille l'injection de prompt et garde les approbations actives.
+
+**Sources (vérifiées le 2026-12-02)**
+
+- [Introducing the Model Context Protocol, Anthropic, 25 novembre 2024](https://www.anthropic.com/news/model-context-protocol)
+- [Spécification MCP](https://modelcontextprotocol.io/specification/latest)
+- [Build an MCP server, tutoriel officiel](https://modelcontextprotocol.io/docs/develop/build-server)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## Questions fréquentes
 

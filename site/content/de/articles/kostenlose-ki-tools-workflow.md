@@ -5,12 +5,14 @@ description: Kostenlose KI Tools sinnvoll verketten: ein Workflow für Recherche
 date: 2026-11-25
 order: 8
 resource: free-workflow
+value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+verified: 2026-12-02
 related: prompts, tokens, rag
 ---
 
 Für echte Arbeit mit KI brauchst du keinen Stapel bezahlter Abos. Viele Assistenten und Kreativwerkzeuge haben kostenlose Stufen, die zum Lernen, für Nebenprojekte und für kleine Unternehmen völlig reichen. Der Trick besteht nicht darin, das eine perfekte Werkzeug zu finden, sondern **mehrere kostenlose KI Tools in sinnvoller Reihenfolge zu verketten** und ihre Grenzen zu respektieren. Dieser Artikel zeigt dir einen wiederholbaren Workflow, wie du in den Gratis-Kontingenten bleibst und worauf du achten musst.
 
-Vorab ein Hinweis: Kostenlose Stufen ändern sich häufig. Anbieter führen Limits ein, benennen Tarife um und streichen manchmal Funktionen. Wir nennen deshalb bewusst keine genauen Zahlen. Bevor du dich auf ein Werkzeug verlässt, wirf einen Blick auf die aktuelle Preis- und Nutzungsseite.
+Vorab ein Hinweis: Kostenlose Stufen ändern sich häufig. Anbieter führen Limits ein, benennen Tarife um und streichen manchmal Funktionen. Wir nennen deshalb bewusst keine festen Zahlen aus dem Gedächtnis. Bevor du dich auf ein Werkzeug verlässt, wirf einen Blick auf die aktuelle Preis- und Nutzungsseite.
 
 ## Der Workflow im Überblick
 
@@ -24,22 +26,22 @@ Jede Phase hat eine Aufgabe und eine kleine Auswahl passender Werkzeugtypen. Bea
 
 Schreibe mit eigenen Worten vier Dinge auf: **das Ziel** (was soll der fertige Beitrag für die Leserschaft leisten), **die Zielgruppe**, **das Format** (Artikel, kurzes Videoskript, Newsletter, Foliengliederung) und **die Rahmenbedingungen** (Länge, Frist, Tonalität). Füge das in einen allgemeinen KI-Assistenten ein und bitte um eine Gliederung sowie eine Liste von Fragen, die er noch beantwortet haben möchte. Die Assistenten der großen KI-Firmen bieten alle kostenlose Tarife mit täglichen oder periodischen Limits an. Wenn du sie nur zum Planen nutzt, bleibst du locker darunter.
 
-Nutze dafür die Gewohnheiten aus unserer Anleitung zu [besseren Prompts](/de/guides/bessere-prompts-schreiben/): klares Ziel, Kontext und Format.
+Nutze dafür die Gewohnheiten aus unserer Anleitung zu [besseren Prompts](@guide:prompts): klares Ziel, Kontext und Format.
 
 ## Phase 2: Recherchieren (30 Minuten)
 
-Zum Lesen und Verstehen von Quellen sind Werkzeuge praktisch, die um **deine eigenen Dokumente** herum gebaut sind. Googles NotebookLM etwa lässt dich Quellen hinzufügen und Fragen dazu stellen und hat eine kostenlose Stufe angeboten. Das ist die Idee von [RAG](/de/guides/rag-fuer-einsteiger/) als fertiges Produkt. Füge vertrauenswürdige Quellen hinzu und bitte dann um Zusammenfassungen, Vergleiche und Zitate mit Fundstelle, damit du sie prüfen kannst.
+Zum Lesen und Verstehen von Quellen sind Werkzeuge praktisch, die um **deine eigenen Dokumente** herum gebaut sind. Googles [NotebookLM](https://support.google.com/notebooklm/answer/17670842) etwa lässt dich Quellen hinzufügen und Fragen dazu stellen und hat eine kostenlose Stufe angeboten. Das ist die Idee von [RAG](@guide:rag) als fertiges Produkt. Füge vertrauenswürdige Quellen hinzu und bitte dann um Zusammenfassungen, Vergleiche und Zitate mit Fundstelle, damit du sie prüfen kannst.
 
 Regeln für die Recherche mit KI:
 
 - Bevorzuge **Primärquellen** wie offizielle Dokumentation, Fachartikel und Unternehmensmitteilungen.
 - Verlange **Quellenangaben samt Seiten- oder Abschnittsverweis** und öffne sie dann auch wirklich.
-- Betrachte jede Statistik ohne Quelle als ungeprüft. Veröffentliche sie nicht.
+- Betrachte jede Statistik ohne Quelle als ungeprüft und veröffentliche sie nicht. Für den Blick auf KI-Risiken ist das [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) eine gute Primärquelle.
 - Notiere das Datum, an dem du eine sich schnell ändernde Tatsache geprüft hast.
 
 ## Phase 3: Entwerfen (30 bis 60 Minuten)
 
-Jetzt entwirfst du mit dem Assistenten. Gib die Gliederung, deine Notizen und die Zielgruppe vor und bitte jeweils um einen Abschnitt. Kurze, konkrete Anfragen verbrauchen weniger [Tokens](/de/guides/was-sind-tokens-ki/) und bleiben gut lesbar. Deinen eigenen Stil behältst du, wenn du eine kurze Textprobe von dir einfügst und das Modell bittest, den Ton zu übernehmen.
+Jetzt entwirfst du mit dem Assistenten. Gib die Gliederung, deine Notizen und die Zielgruppe vor und bitte jeweils um einen Abschnitt. Kurze, konkrete Anfragen verbrauchen weniger [Tokens](@guide:tokens) und bleiben gut lesbar. Deinen eigenen Stil behältst du, wenn du eine kurze Textprobe von dir einfügst und das Modell bittest, den Ton zu übernehmen.
 
 Stößt du an ein Limit der kostenlosen Stufe, kannst du für den nächsten Abschnitt zu einem anderen Assistenten wechseln oder warten, bis das Limit zurückgesetzt wird. Führe deine Notizen in einer einfachen Textdatei, damit du zwischen den Werkzeugen wechseln kannst, ohne den Faden zu verlieren.
 
@@ -82,7 +84,7 @@ Notiere dir nach der Veröffentlichung, was die Leser gefragt oder missverstande
 Gratis-Kontingente werden meist in Nachrichten, Tokens, Bildern oder Minuten pro Tag oder Zeitraum gemessen. So reichen sie länger:
 
 1. **Nimm das kleinste Werkzeug, das die Aufgabe erledigt.** Große Modelle hebst du dir für schwierige Schritte auf.
-2. **Starte neue Chats** für neue Aufgaben, damit du keinen alten Kontext mitschleppst. Mehr dazu in der Anleitung zum [Kontextfenster](/de/guides/kontextfenster-erklaert/).
+2. **Starte neue Chats** für neue Aufgaben, damit du keinen alten Kontext mitschleppst. Mehr dazu in der Anleitung zum [Kontextfenster](@guide:context).
 3. **Bündle deine Fragen** in einer gut strukturierten Nachricht statt in zehn winzigen.
 4. **Begrenze die Ausgabe**: Bitte um „fünf Stichpunkte“ oder „unter 150 Wörtern“.
 5. **Pflege eine Prompt-Bibliothek** mit Vorlagen, die schon funktionieren, damit du keine Nachrichten mit Experimenten verschwendest.
@@ -106,6 +108,32 @@ Zahle erst dann, wenn ein echter, wiederkehrender Engpass auftritt: wenn du etwa
 | Donnerstag | Visuals, Formatierung | Kostenloses Design-Werkzeug |
 | Freitag | Veröffentlichen, planen, Feedback notieren | Deine Website oder Plattform |
 
+## Vertiefung: Limit-Protokoll und Entscheidungsregel
+
+Kostenlose Stufen sind ein bewegliches Ziel. Die dauerhafte Fähigkeit ist deshalb, sie schnell nachzuprüfen. Dieser Artikel beschreibt den Workflow. Wie du die Datenfreigaben deiner Konten einstellst, steht in der Anleitung zum [sicheren Umgang mit KI](@guide:safety).
+
+**Was die Primärquellen sagen (geprüft am 2026-12-02).** Googles Hilfeseiten nennen NotebookLM inzwischen „Gemini Notebook“. Die [Seite zu den Nutzungslimits](https://support.google.com/notebooklm/answer/17670842) nennt für die kostenlose Standardstufe keine feste Zahl, sagt, dass sich das Kontingent alle 5 Stunden bis zu einem Wochenlimit erneuert, und warnt, dass sich Limits ändern können. Die [Tarifseite](https://support.google.com/notebooklm/answer/16213268) nennt ohne Abo 100 Notebooks pro Nutzer und 50 Quellen pro Notebook. In der [OpenAI-Seite zu den Datenkontrollen](https://help.openai.com/en/articles/7730893-data-controls-faq) steht, dass die Einstellung „Das Modell für alle verbessern“ bei privaten Konten standardmäßig aktiv ist und sich abschalten lässt, ohne den Verlauf zu verlieren.
+
+**Limit-Protokoll (kopieren und ausfüllen, eine Zeile pro Werkzeug).**
+
+```
+Werkzeug | Genutzt für (Phase) | Limit-Art (Nachrichten/Rechenzeit/Bilder) | Zurücksetzung | Training mit meinen Daten? | Kommerziell erlaubt? | Quell-URL | Geprüft am
+[Name] | [Recherche] | [von der offiziellen Seite] | [von der Seite] | [ja/nein/Einstellung] | [laut Bedingungen] | [URL] | [Datum]
+```
+
+Prüfe jede Zeile, die älter als einen Monat ist, neu, bevor du dich darauf verlässt.
+
+**Entscheidungsregel: Wann zahlen?** Zahle nur, wenn alle drei Punkte zutreffen: Dasselbe Limit blockiert dich mindestens einmal pro Woche, die Aufgabe bringt Geld ein oder spart welches, und kein kostenloses Werkzeug deckt diese Phase ab. Sonst wechselst du die Werkzeuge nach Phase. Der Preis dafür: Das Wechseln kostet Zeit fürs Kopieren, und deine Notizen müssen in einer einfachen Datei liegen, die du selbst kontrollierst.
+
+**Fallstricke**
+
+- Dem Limit aus einem Blogbeitrag trauen. Zahlen sind nach wenigen Wochen veraltet, öffne die Seite des Anbieters.
+- Feedback-Buttons können bei manchen Diensten ändern, was fürs Training zulässig ist. Lies die Einstellungsseite und nicht nur den Namen des Schalters.
+- Kunden- oder Mandantenmaterial in ein kostenloses Privatkonto kippen.
+- Eine Zahl veröffentlichen, die der Assistent geliefert hat, ohne seine Quelle zu öffnen.
+
+**Wann dieser Rat nicht passt.** Arbeitest du mit einem Konto deines Arbeitgebers oder deiner Schule, ersetzen die Bedingungen und Datenkontrollen der Organisation die oben genannten Privatregeln. Frag dann deine Administratoren. Teams, die Audit-Spuren oder garantierte Limits brauchen, sollten sich stattdessen Business-Tarife ansehen.
+
 ## Das Wichtigste auf einen Blick
 
 - Verkette kostenlose KI Tools nach Phasen: planen, recherchieren, entwerfen, überarbeiten, Visuals, veröffentlichen.
@@ -114,7 +142,14 @@ Zahle erst dann, wenn ein echter, wiederkehrender Engpass auftritt: wenn du etwa
 - Kostenlose Stufen ändern sich, also prüfe Limits und Bedingungen selbst.
 - Schütze deine Daten und kennzeichne KI-Unterstützung, wo es angemessen ist.
 
-Lade dir unten die kostenlose Checkliste herunter und nutze sie für jedes Projekt wieder.
+Lade dir unten die kostenlose Checkliste herunter (@res:free-workflow) und nutze sie für jedes Projekt wieder.
+
+### Quellen (geprüft am 2026-12-02)
+
+- [Gemini Notebook (NotebookLM): Nutzungslimits](https://support.google.com/notebooklm/answer/17670842)
+- [Gemini Notebook (NotebookLM): Tarife](https://support.google.com/notebooklm/answer/16213268)
+- [OpenAI: Datenkontrollen in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Häufige Fragen
 

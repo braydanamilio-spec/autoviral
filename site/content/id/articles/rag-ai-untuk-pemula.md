@@ -6,6 +6,8 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
+value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+verified: 2026-12-02
 ---
 
 Asisten AI tahu banyak hal, tetapi mereka tidak tahu **dokumenmu**: buku panduan perusahaanmu, manual produkmu, catatanmu. Mereka juga berhenti belajar pada tanggal batas pelatihan. **Retrieval-augmented generation**, yang hampir selalu disingkat **RAG**, adalah cara paling umum untuk menjembatani celah itu. Panduan ini menjelaskan apa itu RAG AI, bagaimana cara kerjanya, apa saja komponennya, di mana ia sering gagal, dan bagaimana membuat versi kecil pertamamu.
@@ -114,6 +116,49 @@ Ada framework dan layanan terkelola yang mengotomatiskan sebagian besar langkah 
 
 Sebuah [agen AI](@guide:agents) dapat memakai retrieval sebagai salah satu alatnya, memutuskan kapan mencari, apa yang dicari, dan apakah perlu mencari lagi jika hasil pertama lemah. Banyak sistem modern adalah campuran dari kedua gagasan ini.
 
+## Pembahasan lebih dalam: membuat retrieval bisa diukur
+
+Artikel ini panduan konsep. Bagian ini fokus pada memutuskan dan memeriksa.
+
+**Kerangka keputusan**
+
+| Situasimu | Coba dulu | Konsekuensi |
+| --- | --- | --- |
+| Di bawah beberapa lusin halaman, jarang berubah | Tempel semuanya, lalu cache ([prompt caching](@guide:caching)) | Sederhana, tetapi biaya naik di setiap pertanyaan |
+| Ratusan halaman, berubah tiap minggu | RAG dengan hybrid search | Kamu mengurus chunking, indeks, dan evaluasi |
+| Jawaban butuh gaya khas, bukan fakta | Prompt yang lebih baik, baru fine-tuning | Fine-tuning tidak menambah fakta yang andal dan bisa dikutip |
+
+**Pemeriksaan retrieval minimal (sekitar 15 baris).** Asumsinya kamu sudah `pip install sentence-transformers numpy`; nama model di bawah hanyalah satu opsi kecil yang umum, jadi cek [dokumentasi Sentence Transformers](https://www.sbert.net/) untuk pilihan terbaru.
+
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+chunks = ["...teks chunk 0...", "...teks chunk 1..."]   # chunk milikmu sendiri
+tests = [("Bagaimana cara mengatur ulang kata sandi?", 0)]  # (pertanyaan, indeks chunk yang benar)
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+emb = model.encode(chunks, normalize_embeddings=True)   # vektor satuan, jadi dot product = cosine
+
+hits = 0
+for question, right in tests:
+    q = model.encode([question], normalize_embeddings=True)[0]
+    top3 = np.argsort(-(emb @ q))[:3]
+    hits += right in top3
+print(f"hit rate@3: {hits}/{len(tests)}")
+```
+
+Jalankan pada 20 pertanyaanmu. Kalau chunk yang benar tidak muncul di 3 teratas, perbaiki retrieval sebelum menyentuh prompt. Angka yang keluar adalah milikmu sendiri, bukan tolok ukur umum. Model sederhana ini dilatih terutama untuk bahasa Inggris; untuk dokumen berbahasa Indonesia, pilih model embedding multibahasa dan uji ulang.
+
+**Mode kegagalan yang perlu diketahui**
+
+- **Chunk yatim.** Chunk yang berbunyi "pendapatan naik 3%" tidak menyebut nama perusahaannya. Tulisan [contextual retrieval dari Anthropic](https://www.anthropic.com/news/contextual-retrieval) menambahkan penjelasan singkat di depan setiap chunk; pada set ujinya sendiri, kegagalan retrieval top-20 turun dari 5,7% ke 2,9% bila digabung dengan pencarian kata kunci (hasilmu akan berbeda).
+- **Bias posisi.** Model memakai informasi di tengah input panjang kurang andal dibanding di awal atau akhir ([Liu dkk.](https://arxiv.org/abs/2307.03172)). Taruh chunk terbaik di depan dan jaga jumlahnya tetap sedikit.
+- **Dokumen beracun.** Halaman yang diambil bisa memuat instruksi yang ditujukan ke model. Perlakukan teks hasil retrieval sebagai data dan ikuti [panduan prompt injection OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): hak akses minimum, konten tak tepercaya diberi label, tindakan berisiko perlu persetujuan manusia. Lihat juga [panduan keamanan AI](@guide:safety).
+- **Kebocoran akses.** Saring berdasarkan izin si penanya sebelum retrieval, bukan setelah jawaban dibuat.
+
+**Kapan saran ini TIDAK berlaku.** Kalau seluruh korpusmu muat dalam satu prompt, lewati pipeline ini. Kalau pertanyaanmu menuntut penalaran lintas banyak dokumen sekaligus (misalnya "rangkum semua kontrak"), top-k retrieval biasa kurang cocok, jadi pertimbangkan pencarian berbasis agen atau meringkas lebih dulu. Gagasan aslinya ada di [Lewis dkk. (2020)](https://arxiv.org/abs/2005.11401); anggap itu latar belakang, bukan resep.
+
 ## Poin-poin penting
 
 - RAG mengambil teks yang relevan lebih dulu, lalu meminta model menjawab berdasarkan teks itu.
@@ -122,7 +167,15 @@ Sebuah [agen AI](@guide:agents) dapat memakai retrieval sebagai salah satu alatn
 - Kualitas sebagian besar ditentukan oleh chunking, retrieval, dan instruksi yang jelas.
 - Uji dengan set pertanyaan tetap sebelum mempercayainya.
 
-Pakai checklist pemula gratis di bawah saat merencanakan proyek pertamamu.
+Pakai [checklist pemula RAG](@res:rag) gratis di bawah saat merencanakan proyek pertamamu.
+
+### Sumber (diperiksa 2026-12-02)
+
+- [Lewis dkk., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
+- [Liu dkk., Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Dokumentasi Sentence Transformers](https://www.sbert.net/)
 
 ## Tanya Jawab (FAQ)
 

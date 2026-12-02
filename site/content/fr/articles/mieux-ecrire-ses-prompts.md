@@ -6,6 +6,8 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
+value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+verified: 2026-12-02
 ---
 
 Un prompt est le texte que tu donnes à un modèle d'IA pour lui dire ce que tu veux. Les bons prompts ne sont ni des formules magiques ni des phrases secrètes. Ce sont des **consignes claires, avec assez de contexte**, exactement ce que tu donnerais à un collègue compétent qui débarque et ne sait rien de ta situation. Voici comment écrire un prompt efficace : sept réflexes qui améliorent les résultats avec n'importe quel grand assistant, un modèle à réutiliser et une méthode simple pour rattraper une réponse décevante.
@@ -31,7 +33,7 @@ Le modèle ne connaît ni ton entreprise, ni tes fichiers, ni tes contraintes, n
 - les contraintes : budget, délai, outils, nombre de mots
 - ce que tu as déjà essayé
 
-Ne colle pas tout, cependant. Le texte en trop coûte des [tokens](/fr/guides/quest-ce-quun-token-ia/) et peut distraire. Inclus ce dont aurait besoin un tiers intelligent.
+Ne colle pas tout, cependant. Le texte en trop coûte des [tokens](@guide:tokens) et peut distraire. Inclus ce dont aurait besoin un tiers intelligent.
 
 ## Réflexe 3 : dis exactement à quoi doit ressembler la sortie
 
@@ -43,7 +45,7 @@ Mieux : « Donne-moi 8 idées de sujets de newsletter pour des photographes déb
 
 ## Réflexe 4 : montre un exemple
 
-Un ou deux exemples du style ou de la structure voulus valent souvent mieux que des paragraphes de description. C'est ce qu'on appelle le **few-shot prompting** (prompt avec exemples).
+Un ou deux exemples du style ou de la structure voulus valent souvent mieux que des paragraphes de description. C'est ce qu'on appelle le **few-shot prompting** (prompt avec exemples). Le [guide de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) range les exemples parmi les moyens les plus fiables d'orienter format, ton et structure, et conseille d'en donner plusieurs, variés ; le [guide de prompt engineering d'OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) recommande lui aussi quelques paires entrée/sortie différentes les unes des autres.
 
 ```
 Réécris les noms de produits dans ce style :
@@ -70,7 +72,7 @@ Tu peux aussi demander au modèle de planifier d'abord : « Avant de rédiger, l
 
 Donne au modèle des critères qu'il peut vérifier : « Utilise uniquement les faits du texte ci-dessous », « Garde des phrases de moins de 20 mots », « Cite le numéro du paragraphe pour chaque affirmation », « Si tu n'es pas sûr, dis-le au lieu de deviner. »
 
-Cette dernière consigne est importante. Les modèles de langage peuvent produire un texte assuré, mais faux : c'est ce qu'on appelle une hallucination. Leur demander de distinguer les faits des hypothèses, et vérifier toi-même les affirmations importantes, fait partie d'un usage responsable.
+Cette dernière consigne est importante. Les modèles de langage peuvent produire un texte assuré, mais faux : c'est ce qu'on appelle une [hallucination](@guide:hallucination). Leur demander de distinguer les faits des hypothèses, et vérifier toi-même les affirmations importantes, fait partie d'un usage responsable.
 
 ## Réflexe 7 : itère comme un éditeur
 
@@ -80,7 +82,7 @@ Ton premier prompt est un brouillon. Lis la réponse, repère l'écart et répon
 - « Garde les parties 1 et 3, réécris la partie 2 pour des débutants. »
 - « Tu as supposé un public américain. Les lecteurs sont en France. »
 
-Un retour précis vaut mieux qu'un « recommence ». Si une conversation devient longue et brouillonne, ouvre-en une nouvelle avec un court résumé de ce que tu as appris. Notre guide sur la [fenêtre de contexte](/fr/guides/fenetre-de-contexte-expliquee/) explique pourquoi cela aide.
+Un retour précis vaut mieux qu'un « recommence ». Si une conversation devient longue et brouillonne, ouvre-en une nouvelle avec un court résumé de ce que tu as appris. Notre guide sur la [fenêtre de contexte](@guide:context) explique pourquoi cela aide.
 
 ## Un modèle de prompt à réutiliser
 
@@ -114,7 +116,45 @@ Des phrases comme « respire profondément » ou « tu es le meilleur expert du 
 
 ## Bases de sécurité et de confidentialité
 
-Ne colle pas de mots de passe, de données clients privées ni de documents confidentiels dans un outil, sauf si tu comprends et acceptes sa politique de données. Vérifie dans les paramètres de l'application si tes conversations peuvent servir à améliorer les modèles.
+Pour aller plus loin sur ce point, lis notre guide sur l'[usage sûr de l'IA](@guide:safety). Ne colle pas de mots de passe, de données clients privées ni de documents confidentiels dans un outil, sauf si tu comprends et acceptes sa politique de données. Vérifie dans les paramètres de l'application si tes conversations peuvent servir à améliorer les modèles.
+
+## Aller plus loin
+
+**Cadre de décision : quel réflexe d'abord ?**
+
+| Ton problème | À essayer en premier | Contrepartie |
+| --- | --- | --- |
+| La sortie est générique | Réflexes 1 et 2 (public, contexte) | Prompt plus long, plus de tokens |
+| Le format dérive sans cesse | Réflexe 3, puis 4 (exemple) | Le modèle peut copier des détails accidentels de ton exemple |
+| Le raisonnement ou la tâche en plusieurs parties déraille | Réflexe 5 (étapes) | Plus de tours, plus de coût |
+| Les faits sont faux | Colle le texte source, autorise « inconnu » | Tu dois fournir et contrôler la source |
+| Il te faut le même résultat chaque jour | Enregistre un modèle et teste-le | Entretien quand le modèle change |
+
+**Modèle pour du texte collé.** Encadre le texte non fiable pour que le modèle distingue les données des instructions. Les guides d'OpenAI et d'Anthropic suggèrent tous deux des délimiteurs ou des balises de type XML :
+
+```
+<instructions>
+Résume le texte de <source> en 5 puces pour [public].
+Utilise uniquement les faits de <source>. S'il manque quelque chose, écris « non précisé ».
+</instructions>
+<source>
+[colle le texte ici]
+</source>
+```
+
+Cela aide, mais ne te met pas à l'abri. Si le texte collé vient d'une page web ou d'un e-mail, il peut contenir ses propres instructions : lis l'[entrée sur l'injection de prompt de l'OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) avant de donner des outils à un modèle, et vois nos [agents IA](@guide:agents).
+
+**Routine de test en cinq cas (15 minutes).** Avant de t'appuyer sur un prompt, lance-le sur cinq entrées réelles : deux typiques, une très courte, une brouillonne, une qui doit être refusée ou recevoir « inconnu ». Note d'abord ce que tu attends, puis compare. Le guide d'OpenAI conseille aussi de figer une version de modèle et de construire des évaluations pour les prompts en production.
+
+**Pièges :**
+
+- Te contredire (« sois bref » et « couvre tout »).
+- Coller trois fois la même règle avec des mots différents.
+- Des exemples tous identiques : le modèle les sur-apprend.
+- Faire confiance à un prompt qui a marché une fois. Fais varier l'entrée.
+- Tenir un prompt viral pour prouvé. Nous n'avons pas mesuré nous-mêmes les sept réflexes : ils viennent des guides des éditeurs et de la pratique.
+
+**Quand ce conseil ne s'applique PAS.** Pour une question ponctuelle et sans enjeu, une simple phrase suffit. Pour des chaînes automatisées, ajoute des sorties structurées et de l'évaluation. Les modèles de raisonnement demandent parfois moins de guidage pas à pas : consulte le guide actuel de ton éditeur.
 
 ## À retenir
 
@@ -124,7 +164,13 @@ Ne colle pas de mots de passe, de données clients privées ni de documents conf
 - Demande au modèle de signaler ses incertitudes, et vérifie les faits importants.
 - Garde les prompts qui marchent comme modèles.
 
-Télécharge ci-dessous la fiche gratuite avec le modèle de prompt et le diagnostic pour garder ces réflexes à portée de main.
+Télécharge ci-dessous la [fiche gratuite avec le modèle de prompt et le diagnostic](@res:prompts) pour garder ces réflexes à portée de main. Pour enchaîner des outils gratuits autour de tes prompts, vois notre [workflow gratuit](@guide:free-workflow).
+
+**Sources (vérifiées le 2026-12-02)**
+
+- [Anthropic : Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI : Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [OWASP GenAI : LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Questions fréquentes
 

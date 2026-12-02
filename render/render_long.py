@@ -286,7 +286,7 @@ def thumbnail(S, out):
 def scene_audio(i, sc, S, work, cache):
     if sc["v"] == "chapter" or not sc.get("say"): return None, 0.0
     import tts
-    mp3, used = tts.synth(sc["say"], S["lang"], S.get("tts", "edge"), cache, S.get("voice"))
+    mp3, used = tts.synth(sc["say"], S["lang"], S.get("tts", "edge"), cache, S.get("voice"), fmt="16:9", tier=S.get("tts_tier", "volume"))
     if not mp3: return None, 0.0
     w = f"{work}/a{i:03d}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "44100", "-ac", "1", w], check=True)
@@ -299,12 +299,15 @@ def render_full(src, outdir, audio_only=False):
     os.makedirs(outdir, exist_ok=True); work = tempfile.mkdtemp(prefix="long_")
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "audio-long")
     items = flatten(S); durs, wavs = [], []
+    shard = next((sys.argv[k + 1] for k, x in enumerate(sys.argv) if x == "--shard"), None)   # "i/N": synthesise only scenes with idx % N == i (parallel TTS jobs)
     for i, sc in enumerate(items):
+        if shard and i % int(shard.split("/")[1]) != int(shard.split("/")[0]): wavs.append(None); durs.append(0); continue
         w, d = scene_audio(i, sc, S, work, cache); wavs.append(w)
         durs.append(2.4 if sc["v"] == "chapter" else (d + PAD if w else max(3.0, len(sc["say"].split()) / 2.6) + PAD))
-    total = sum(durs); ok = all(w for w, s in zip(wavs, items) if s["v"] != "chapter")
+    total = sum(durs); ok = all(w for w, s in zip(wavs, items) if s["v"] != "chapter" and s.get("say")) or bool(shard)
     print(f"{slug}: {len(items)} scenes, {total:.0f}s, voice={'ok' if ok else 'MISSING'}")
     if not ok and "--allow-silent" not in sys.argv: sys.exit("ERROR: voice missing for some scenes (refusing to publish a silent video; use --allow-silent to override)")
+    import tts; tts.write_summary()
     if audio_only: return
     starts = [sum(durs[:i]) for i in range(len(durs))]
     ticks = [starts[i] / total for i, s in enumerate(items) if s["v"] == "chapter"]

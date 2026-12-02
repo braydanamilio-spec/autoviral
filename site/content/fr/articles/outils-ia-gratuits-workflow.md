@@ -7,6 +7,8 @@ date: 2026-11-25
 order: 8
 resource: free-workflow
 related: prompts, tokens, rag
+value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+verified: 2026-12-02
 ---
 
 Pas besoin d'empiler les abonnements payants pour travailler sérieusement avec l'IA. Beaucoup d'assistants et d'outils créatifs proposent des offres gratuites largement suffisantes pour apprendre, mener des projets perso ou faire tourner une petite entreprise. L'astuce n'est pas de trouver l'outil parfait, mais d'**enchaîner quelques outils gratuits dans le bon ordre** en respectant leurs limites. Ce guide présente un workflow reproductible, des conseils pour ne pas dépasser les quotas et les pièges à éviter quand on choisit des outils IA gratuits.
@@ -25,22 +27,22 @@ Chaque étape a une mission et quelques types d'outils adaptés. Remarque que l'
 
 Note avec tes propres mots quatre éléments : **l'objectif** (ce que la version finale doit apporter au lecteur), **le public**, **le format** (article, script de vidéo courte, newsletter, plan de présentation) et **les contraintes** (longueur, échéance, ton). Colle le tout dans un assistant généraliste et demande un plan ainsi que la liste des questions auxquelles il aurait besoin de réponses. Les assistants des grands acteurs de l'IA proposent tous des offres gratuites avec des limites quotidiennes ou périodiques. Ne t'en servir que pour la planification te laisse très largement sous ces limites.
 
-Appuie-toi sur les réflexes de notre [guide pour mieux écrire ses prompts](/fr/guides/mieux-ecrire-ses-prompts/) : objectif clair, contexte et format.
+Appuie-toi sur les réflexes de notre [guide pour mieux écrire ses prompts](@guide:prompts) : objectif clair, contexte et format.
 
 ## Étape 2 : rechercher (30 minutes)
 
-Pour lire et comprendre des sources, les outils conçus autour de **tes propres documents** sont très pratiques. NotebookLM de Google, par exemple, te permet d'ajouter des sources et de les interroger, et il a proposé une offre gratuite. C'est le principe du [RAG](/fr/guides/rag-pour-debutants/) (génération augmentée par récupération) emballé dans un produit. Ajoute des sources fiables, puis demande des résumés, des comparaisons et des citations avec leur emplacement, pour pouvoir les vérifier.
+Pour lire et comprendre des sources, les outils conçus autour de **tes propres documents** sont très pratiques. [NotebookLM](https://support.google.com/notebooklm/answer/17670842) de Google, par exemple, te permet d'ajouter des sources et de les interroger, et il a proposé une offre gratuite. C'est le principe du [RAG](@guide:rag) (génération augmentée par récupération) emballé dans un produit. Ajoute des sources fiables, puis demande des résumés, des comparaisons et des citations avec leur emplacement, pour pouvoir les vérifier.
 
 Règles pour faire de la recherche avec l'IA :
 
 - Privilégie les **sources primaires** : documentation officielle, articles scientifiques, communiqués d'entreprises.
 - Demande des **citations et des références de page ou de section**, puis ouvre-les vraiment.
-- Considère toute statistique sans source comme non vérifiée. Ne la publie pas.
+- Considère toute statistique sans source comme non vérifiée (le [cadre de gestion des risques de l'IA du NIST](https://www.nist.gov/itl/ai-risk-management-framework) est une bonne référence primaire pour réfléchir aux risques). Ne la publie pas.
 - Note la date à laquelle tu as vérifié une information qui évolue vite.
 
 ## Étape 3 : rédiger (30 à 60 minutes)
 
-Passe maintenant à la rédaction avec un assistant. Donne le plan, tes notes et le public visé, puis demande une section à la fois. Des demandes courtes et précises consomment moins de [tokens](/fr/guides/quest-ce-quun-token-ia/) (jetons) et restent lisibles. Pour conserver ta voix, colle un court extrait de tes propres textes et demande au modèle d'en imiter le ton.
+Passe maintenant à la rédaction avec un assistant. Donne le plan, tes notes et le public visé, puis demande une section à la fois. Des demandes courtes et précises consomment moins de [tokens](@guide:tokens) (jetons) et restent lisibles. Pour conserver ta voix, colle un court extrait de tes propres textes et demande au modèle d'en imiter le ton.
 
 Si tu atteins la limite d'une offre gratuite, tu peux passer à un autre assistant pour la section suivante, ou revenir quand le quota se réinitialise. Garde tes notes dans un simple fichier texte pour changer d'outil sans perdre le fil.
 
@@ -83,7 +85,7 @@ Après la publication, note ce que les lecteurs ont demandé ou mal compris, et 
 Les quotas gratuits se mesurent généralement en messages, en tokens, en images ou en minutes par jour ou par période. Pour qu'ils durent :
 
 1. **Prends le plus petit outil qui fait le travail.** Garde les gros modèles pour les étapes difficiles.
-2. **Ouvre une nouvelle conversation** pour chaque nouvelle tâche, afin de ne pas traîner l'ancien contexte. Voir le [guide sur la fenêtre de contexte](/fr/guides/fenetre-de-contexte-expliquee/).
+2. **Ouvre une nouvelle conversation** pour chaque nouvelle tâche, afin de ne pas traîner l'ancien contexte. Voir le [guide sur la fenêtre de contexte](@guide:context).
 3. **Regroupe tes questions** dans un seul message bien structuré plutôt que dix minuscules.
 4. **Plafonne la sortie** : demande « cinq puces » ou « moins de 150 mots ».
 5. **Constitue une bibliothèque de prompts** : des modèles qui marchent déjà t'évitent de gaspiller des tours à tâtonner.
@@ -107,6 +109,32 @@ Ne pense à payer que lorsqu'un vrai blocage se répète : atteindre les limites
 | Jeudi | Visuels, mise en forme | Outil de design gratuit |
 | Vendredi | Publier, programmer, noter les retours | Ton site ou ta plateforme |
 
+## Pour aller plus loin : un journal des limites et une règle de décision
+
+Les offres gratuites sont une cible mouvante : la compétence durable, c'est de savoir les vérifier vite. Ce guide décrit le workflow ; pour la confidentialité, appuie-toi sur le [guide d'usage sûr de l'IA](@guide:safety).
+
+**Ce que disent les sources primaires (vérifiées le 2026-12-02).** Les pages d'aide de Google appellent désormais NotebookLM « Gemini Notebook ». Sa [page sur les limites d'usage](https://support.google.com/notebooklm/answer/17670842) ne donne aucun chiffre fixe pour l'offre gratuite « standard », indique que le quota se renouvelle toutes les 5 heures jusqu'à une limite hebdomadaire, et prévient que les limites peuvent changer. Sa [page des forfaits](https://support.google.com/notebooklm/answer/16213268) mentionne 100 carnets par utilisateur et 50 sources par carnet sans forfait payant. Côté OpenAI, la [page sur le contrôle des données](https://help.openai.com/en/articles/7730893-data-controls-faq) précise que l'option « Améliorer le modèle pour tous » est activée par défaut sur les comptes personnels et qu'on peut la désactiver tout en gardant son historique.
+
+**Un journal des limites (à copier et remplir, une ligne par outil).**
+
+```
+Outil | Usage (étape) | Type de limite (messages/calcul/images) | Période de reset | Entraîné sur mes données ? | Usage commercial OK ? | URL source | Date de vérif.
+[nom] | [recherche] | [selon la page officielle] | [selon la page] | [oui/non/réglage] | [selon les CGU] | [url] | [date]
+```
+
+Revérifie toute ligne vieille de plus d'un mois avant de t'y fier.
+
+**Règle de décision : quand payer.** Ne paie que si les trois conditions sont réunies : la même limite te bloque au moins une fois par semaine, la tâche te rapporte ou te fait économiser de l'argent, et aucune alternative gratuite ne couvre cette étape. Sinon, fais tourner les outils selon les étapes. Contrepartie : la rotation coûte du temps de copier-coller, et tes notes doivent vivre dans un fichier simple que tu maîtrises.
+
+**Les pièges**
+
+- Se fier à une limite citée dans un blog. Les chiffres périment en quelques semaines : ouvre la page de l'éditeur.
+- Les boutons de retour (pouce, signalement) peuvent changer ce qui est éligible à l'entraînement sur certains services. Lis la page de réglages, pas seulement le nom de l'interrupteur.
+- Mélanger des documents de clients dans un compte gratuit grand public.
+- Publier un chiffre produit par l'assistant sans avoir ouvert sa source.
+
+**Quand ces conseils ne s'appliquent PAS.** Si tu travailles avec un compte fourni par ton employeur ou ton école, ce sont les conditions et les contrôles de données de l'organisation qui remplacent les règles grand public ci-dessus : demande à ton administrateur. Les équipes qui ont besoin de traçabilité ou de limites garanties doivent plutôt regarder les forfaits professionnels.
+
 ## À retenir
 
 - Enchaîne les outils par étape : planifier, rechercher, rédiger, relire, visuels, publier.
@@ -115,7 +143,14 @@ Ne pense à payer que lorsqu'un vrai blocage se répète : atteindre les limites
 - Les offres gratuites changent : vérifie toi-même les limites et les conditions.
 - Protège ta vie privée et indique le recours à l'IA quand c'est approprié.
 
-Télécharge la checklist gratuite du workflow ci-dessous et réutilise-la pour chaque projet.
+Télécharge [la checklist gratuite du workflow](@res:free-workflow) ci-dessous et réutilise-la pour chaque projet.
+
+### Sources (vérifiées le 2026-12-02)
+
+- [Gemini Notebook (NotebookLM), limites d'usage](https://support.google.com/notebooklm/answer/17670842)
+- [Gemini Notebook (NotebookLM), forfaits](https://support.google.com/notebooklm/answer/16213268)
+- [OpenAI, contrôle des données dans ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Questions fréquentes
 

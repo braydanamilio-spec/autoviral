@@ -1,0 +1,62 @@
+name: tts-sample
+# One short sample per language with the OWNER-APPROVED free voice (render/tts.py chain, strict = primary provider only, never ElevenLabs).
+# vi VieNeu v3 Turbo | en Kokoro am_puck | pt-BR Kokoro pm_alex | fr Kokoro ff_siwis | de Qwen3-TTS 0.6B.  Artifact: tts-sample.
+on:
+  workflow_dispatch:
+    inputs:
+      lang: { description: 'all | vi | en | pt-BR | fr | de', default: 'all' }
+      text: { description: 'optional custom text (empty = 3 sentences from render/voice_lab/texts.json)', default: '' }
+      fmt: { description: 'tempo format from render/voice.json: 9:16 (x1.22) or 16:9 (x1.15)', default: '9:16' }
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    steps:
+      - id: m
+        env: { LANG_IN: "${{ inputs.lang }}", FMT: "${{ inputs.fmt }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          L = ["vi", "en", "pt-BR", "fr", "de"]; x = os.environ["LANG_IN"]
+          assert x == "all" or x in L, "bad lang"; assert os.environ["FMT"] in ("9:16", "16:9"), "bad fmt"
+          print("matrix=" + json.dumps({"lang": L if x == "all" else [x]}))
+          PY
+  sample:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    env: { LANG_: "${{ matrix.lang }}", TXT: "${{ inputs.text }}", FMT: "${{ inputs.fmt }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: "tts-models-${{ matrix.lang }}-v1" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - name: Install the language's voice engine
+        run: |
+          pip install -q soundfile numpy
+          case "$LANG_" in
+            vi) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu ;;
+            de) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts ;;
+            *)  pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2' ;;
+          esac
+      - name: Synthesise (no ElevenLabs)
+        run: |
+          mkdir -p out/tts-sample
+          if [ -n "$TXT" ]; then python3 render/tts.py --sample "$LANG_" --text "$TXT" --out out/tts-sample/work --fmt "$FMT"
+          else python3 render/tts.py --sample "$LANG_" --out out/tts-sample/work --fmt "$FMT"; fi
+          cp "out/tts-sample/work/$LANG_.mp3" out/tts-sample/
+      - uses: actions/upload-artifact@v4
+        with: { name: "tts-sample-${{ matrix.lang }}", path: "out/tts-sample/*.mp3", retention-days: 14 }
+  collect:
+    needs: sample
+    if: ${{ always() && needs.sample.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "tts-sample-*", path: tts-sample, merge-multiple: true }
+      - uses: actions/upload-artifact@v4
+        with: { name: tts-sample, path: "tts-sample/*.mp3", retention-days: 14 }

@@ -45,3 +45,20 @@ Optional: make `render.get_audio()` call `tts.synth(sc["say"], S["lang"], S.get(
 
 ## Request from render/ (graphics+voice): shared tempo
 `render/render.py` now reads `render/voice.json` (tempo per format: 9:16 = 1.22, 16:9 = 1.15, per-language override) and applies ffmpeg `atempo` to the cached eleven_v3 audio at render time (`voice_tempo(lang, fmt)` + get_audio). Please use the same helper/config in render_long.py / tts.py: keep the original mp3 in the cache, apply `-af atempo=<voice_tempo(lang,"16:9")>` only when making the track, and time scenes/subtitles from the tempo'd duration. Cache stamping: `NNN.txt` = sha1(tag + say)[:12]; if it differs the mp3 is regenerated (old one renamed `.stale.mp3`).
+
+## Voices v2 (owner-approved table; opt-in via `"tts": "auto"`, default stays `"edge"`)
+| lang | free chain (tts "auto", `voice.json "providers"` overrides) | notes |
+|---|---|---|
+| vi | **VieNeu v3 Turbo** (default voice Minh Quân, temperature 0.8, text read verbatim, no phonetic respelling; `[cười]` cues stripped unless `VIENEU_CUES=1`) → piper vais1000 → edge | pip `vieneu` |
+| en | **Kokoro am_puck** → Qwen3-TTS 0.6B (Ryan) → piper → edge | |
+| pt-BR | **Kokoro pm_alex** → piper faber → edge | |
+| fr | **Kokoro ff_siwis** → piper siwis → edge | |
+| de | **Qwen3-TTS 0.6B** → piper thorsten-high → edge | slow: RTF ≈ 6.4 |
+| hero videos | `"tts_tier":"hero"` (or `"tts":"elevenlabs"`): ElevenLabs Adam within the monthly budget, then the free chain | counter shared with render.py |
+`TTS_ORDER` env (comma groups `elevenlabs,local,edge`): volume default `local,edge`, hero default `elevenlabs,local,edge`. A provider that errors, is not installed, or returns silent/too-short audio (volumedetect) falls through to the next; if all fail `synth` returns None and `render_long.py` exits non-zero (no silent videos).
+- **Cache**: raw audio per sentence+provider+voice (`out/audio-long/<provider>/`), post-processed copy in `final/`. Post-processing for every provider: ffmpeg `atempo` from `voice.json` (9:16 = 1.22, 16:9 = 1.15, `lang_override`) + `loudnorm I=-16 TP=-1.5 LRA=11`. Changing tempo never re-voices. `synth(..., fmt=None)` returns raw audio (render.py applies its own tempo; not doubled).
+- **Summary**: `render_long.py` prints/appends to the Actions step summary: providers used (sentences), ElevenLabs chars this job and month total.
+- **Slow models**: `gh workflow run render-long.yml -f slug=X -f langs="de" -f shards=4` → 4 parallel TTS-only jobs (`render_long.py --audio-only --shard i/4`), then the render job merges their audio artifacts. Shards never use ElevenLabs. HuggingFace + `piper_models` are cached with actions/cache. Estimated Qwen3: 6-min video ≈ 38 min of CPU → 4 shards ≈ 10 min each.
+- **Karaoke without ElevenLabs alignment**: `tts.word_times(audio, lang, text)` (faster-whisper `word_timestamps` + difflib to the script, gaps interpolated; same method as voice_lab `whisper_times`, 43/43 vi, 42/42 en) — `pip install faster-whisper` needed; CLI `python3 render/tts.py --words audio.mp3 vi "script text"`. render.py would call it when no `.align.json` exists (not wired; render.py is not mine).
+- **Voice sample**: workflow `tts-sample.yml` (inputs `lang` all|vi|en|pt-BR|fr|de, optional `text`, `fmt`) → artifact `tts-sample` with one mp3 per language using only the approved primary provider (strict: no fallback, never ElevenLabs). Local equivalent: `python3 render/tts.py --sample vi --out out/s --fmt 9:16`.
+- Not verified here (no pip/models in sandbox): kokoro/piper/qwen3/vieneu runners are written from lab.py's working calls; tested only with fake providers (fall-through, silent rejection, cache, tempo/loudnorm, shard).

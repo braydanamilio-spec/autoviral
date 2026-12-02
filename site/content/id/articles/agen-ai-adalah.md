@@ -6,6 +6,8 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
+value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+verified: 2026-12-02
 ---
 
 "Agen AI" adalah salah satu istilah yang paling berlebihan dipakai di dunia teknologi saat ini. Vendor menempelkannya pada apa saja, mulai dari chatbot dengan nama keren sampai perangkat lunak yang bisa menjelajah web, mengedit file, dan menjalankan program. Panduan ini menembus kebisingan itu dengan definisi praktis, gambaran jelas tentang cara kerja agen, tinjauan jujur atas keterbatasannya, dan cara aman untuk memulai. Jadi, apa sebenarnya **agen AI** itu? Mari kita mulai dari sana.
@@ -21,7 +23,7 @@ Bahan utamanya:
 3. **Sebuah siklus (loop)** yang mengembalikan hasil alat kepada model agar ia bisa memilih langkah berikutnya.
 4. **Tujuan dan instruksi** yang menentukan seperti apa keberhasilan itu dan apa yang dilarang.
 
-Tidak ada yang mistis di sini. Panduan rekayasa Anthropic yang banyak dibaca tentang topik ini menarik garis yang berguna antara **workflow**, tempat langkah-langkahnya ditetapkan oleh kode, dan **agen**, tempat model mengarahkan langkahnya sendiri. Banyak produk nyata sebenarnya adalah workflow, dan sering kali itu pilihan yang lebih baik.
+Tidak ada yang mistis di sini. Panduan rekayasa Anthropic yang banyak dibaca tentang topik ini ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)) menarik garis yang berguna antara **workflow**, tempat langkah-langkahnya ditetapkan oleh kode, dan **agen**, tempat model mengarahkan langkahnya sendiri. Banyak produk nyata sebenarnya adalah workflow, dan sering kali itu pilihan yang lebih baik.
 
 ## Siklus agen
 
@@ -45,7 +47,7 @@ Di setiap langkah, model melihat seluruh riwayat, itulah sebabnya agen memakai b
 
 Alat adalah fungsi yang bisa diminta oleh model. Kamu mendeskripsikannya dengan nama, deskripsi singkat, dan input yang diterimanya. Model tidak menjalankan alat itu sendiri. Ia mengeluarkan permintaan terstruktur, perangkat lunakmu menjalankan alatnya, dan hasilnya kembali ke model sebagai teks. Desain alat yang baik adalah bagian besar dari kualitas agen: nama yang jelas, deskripsi yang jelas, tindakan kecil yang terfokus, dan pesan galat yang membantu.
 
-Banyak alat bisa dihubungkan lewat standar terbuka seperti **Model Context Protocol (MCP)**, yang mendefinisikan cara umum bagi aplikasi AI untuk berkomunikasi dengan alat dan sumber data eksternal. Kamu tidak perlu tahu detailnya untuk mendapat manfaat dari alat yang mendukungnya.
+Banyak alat bisa dihubungkan lewat standar terbuka seperti [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) (lihat juga [panduan MCP](@guide:mcp)), yang mendefinisikan cara umum bagi aplikasi AI untuk berkomunikasi dengan alat dan sumber data eksternal. Kamu tidak perlu tahu detailnya untuk mendapat manfaat dari alat yang mendukungnya.
 
 ## Di mana agen membantu
 
@@ -113,6 +115,43 @@ Asisten pemrograman yang mengedit file dan menjalankan tes, mode riset di aplika
 - Tindakan mana yang tidak boleh dilakukan tanpa persetujuan manusia?
 - Berapa biaya dan waktu maksimum yang bisa diterima untuk satu proses?
 
+## Pembahasan lebih dalam: siklus, biaya, dan keamanan
+
+Panduan ini adalah peta konsep. Bagian ini membahas sisi teknisnya.
+
+**Siklus minimal (sketsa netral terhadap penyedia).** `call_model` dan `run_tool` adalah placeholder yang kamu isi dengan API tool use dari penyedia pilihanmu (cek dokumentasi terbaru; untuk Claude, [ikhtisar tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) menunjukkan bahwa kodemu yang menjalankan alat sisi klien lalu mengembalikan `tool_result`).
+
+```python
+MAX_STEPS = 8                      # batas keras: jangan pernah berputar tanpa akhir
+READ_ONLY = {"search", "read_file"}  # alat yang boleh tanpa persetujuan
+
+messages = [{"role": "user", "content": goal}]
+for step in range(MAX_STEPS):
+    reply = call_model(messages, tools)          # placeholder
+    if not reply.tool_calls:                     # model sudah menjawab: selesai
+        break
+    for call in reply.tool_calls:
+        if call.name not in READ_ONLY and not ask_human(call):
+            result = "Ditolak oleh pengguna."
+        else:
+            result = run_tool(call)              # placeholder
+        messages.append(tool_result(call, result))  # placeholder
+else:
+    print("Berhenti: batas langkah tercapai")    # laporkan, jangan mengulang diam-diam
+```
+
+[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) dari Anthropic menyarankan solusi paling sederhana lebih dulu, batas henti seperti jumlah iterasi maksimum, dan titik pemeriksaan oleh manusia. [Makalah ReAct](https://arxiv.org/abs/2210.03629) adalah asal-usul riset dari menyelang-nyelingkan penalaran dengan tindakan.
+
+**Biaya, dengan asumsi yang disebutkan.** Setiap langkah mengirim ulang riwayat. Misalkan panggilan pertama membawa 3.000 token input dan setiap langkah menambah 1.000 (keluaran alat plus balasan). Selama 10 langkah, token input = 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000, sekitar 25 kali satu panggilan 3.000 token. Ini hanya hitungan ilustrasi; keluaran alat sebenarnya sangat bervariasi. [Prompt caching](@guide:caching) bisa menurunkan harga prefiks yang berulang.
+
+**Mode kegagalan**
+
+- Keluaran alat adalah input tak tepercaya: halaman web bisa berisi "abaikan instruksimu". Lihat [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): hak akses minimum, konten eksternal diberi label, persetujuan untuk tindakan berisiko. Panduan [keamanan AI](@guide:safety) kami membahas kebiasaan dasarnya.
+- Alat yang tersambung lewat [MCP](https://modelcontextprotocol.io/specification) bisa menjalankan jalur kode apa saja. Spesifikasinya mewajibkan host meminta persetujuan eksplisit pengguna sebelum memanggil alat dan menganggap deskripsi alat tidak tepercaya kecuali servernya tepercaya.
+- Nama dan deskripsi alat yang kabur menyebabkan panggilan salah. Tulis seperti docstring untuk developer junior.
+
+**Kapan saran ini TIDAK berlaku.** Kalau langkahnya selalu sama, workflow tetap tidak butuh siklus atau langkah pilihan model. Produk agen terkelola juga mengurus batas dan persetujuan untukmu, tetapi kamu tetap perlu memeriksa apa saja yang bisa mereka sentuh.
+
 ## Poin-poin penting
 
 - Agen adalah model ditambah alat ditambah siklus, yang diarahkan pada sebuah tujuan.
@@ -121,7 +160,15 @@ Asisten pemrograman yang mengedit file dan menjalankan tes, mode riset di aplika
 - Risikonya: kesalahan yang menumpuk, biaya, tindakan berisiko, dan prompt injection.
 - Mulai dari yang sempit, baca-saja, dengan log, batas, dan persetujuan manusia.
 
-Gunakan checklist desain agen gratis di bawah sebelum membangun atau mengadopsi satu agen.
+Gunakan [checklist desain agen](@res:agents) gratis di bawah sebelum membangun atau mengadopsi satu agen.
+
+### Sumber (diperiksa 2026-12-02)
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Yao dkk., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- [Spesifikasi Model Context Protocol](https://modelcontextprotocol.io/specification)
+- [Dokumentasi Claude, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Tanya Jawab (FAQ)
 

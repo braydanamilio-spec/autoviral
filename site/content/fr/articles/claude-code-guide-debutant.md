@@ -7,13 +7,15 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
+value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+verified: 2026-12-02
 ---
 
-Claude Code est l'assistant de programmation d'Anthropic qui tourne dans ton terminal. Contrairement à une fenêtre de chat où tu copies-colles du code dans les deux sens, il peut **lire ton projet, modifier des fichiers, lancer des commandes et des tests**, puis t'expliquer ce qu'il a fait, en te demandant ton accord pour les actions importantes. Ce guide t'accompagne pour une première session calme et productive. Les fonctionnalités et les commandes évoluent vite : considère la documentation officielle comme la référence, et cet article comme une carte du territoire.
+Claude Code est l'assistant de programmation d'Anthropic. Ce guide utilise la version terminal (elle existe aussi en application de bureau, sur le web et dans les IDE). Contrairement à une fenêtre de chat où tu copies-colles du code dans les deux sens, il peut **lire ton projet, modifier des fichiers, lancer des commandes et des tests**, puis t'expliquer ce qu'il a fait, en te demandant ton accord pour les actions importantes. Ce guide t'accompagne pour une première session calme et productive. Les fonctionnalités et les commandes évoluent vite : considère la documentation officielle comme la référence, et cet article comme une carte du territoire.
 
 ## Claude Code, c'est quoi (et ce que ça n'est pas)
 
-Claude Code est un [agent IA](/fr/guides/agents-ia-expliques/) spécialisé dans le travail sur du logiciel. Tu décris un objectif en langage naturel, puis il décide quels fichiers ouvrir, quoi modifier et quelles commandes exécuter, en boucle, jusqu'à estimer que la tâche est terminée.
+Claude Code est un [agent IA](@guide:agents) spécialisé dans le travail sur du logiciel. Tu décris un objectif en langage naturel, puis il décide quels fichiers ouvrir, quoi modifier et quelles commandes exécuter, en boucle, jusqu'à estimer que la tâche est terminée.
 
 Il est efficace pour :
 
@@ -31,13 +33,13 @@ Il te faut :
 
 1. **Un ordinateur avec un terminal** (macOS, Linux, ou Windows avec une configuration prise en charge).
 2. **Un dossier de projet**, idéalement versionné avec Git, pour que chaque changement soit facile à relire et à annuler.
-3. **Un compte Anthropic ou un accès compatible** qui inclut Claude Code. Les offres, les limites et les options prises en charge changent : vérifie dans la documentation actuelle ce qui est inclus.
+3. **Un compte qui inclut Claude Code** : d'après le [guide de démarrage](https://code.claude.com/docs/en/quickstart), un abonnement Claude (Pro, Max, Ultra, Team ou Enterprise), un compte Claude Console, ou un fournisseur cloud pris en charge. Les offres et les limites changent : vérifie la documentation actuelle.
 
 Git est le meilleur filet de sécurité qui soit. Fais un commit avant de commencer, et tu pourras toujours comparer ou revenir en arrière.
 
 ## Installer et lancer Claude Code
 
-La méthode d'installation est décrite sur les pages officielles de Claude Code chez Anthropic. Elle a évolué au fil du temps, avec des options comme un installateur natif ou un paquet npm. Suis les instructions en vigueur plutôt que de recopier des commandes trouvées dans un article de blog. Une fois l'installation faite, le démarrage de base ressemble à ceci :
+La méthode d'installation est décrite sur les pages officielles d'Anthropic et a évolué au fil du temps (installateur natif, paquet npm, etc.). Au 2026-12-02, le [guide de démarrage](https://code.claude.com/docs/en/quickstart) recommande l'installateur natif. Les commandes bougent : confirme-les là-bas avant de copier quoi que ce soit. Une fois installé, vérifie avec `claude --version`, puis lance :
 
 ```
 cd chemin/vers/ton-projet
@@ -84,7 +86,7 @@ Ton terminal peut aussi te permettre de passer en **mode plan** : Claude propose
 
 ## Des prompts qui fonctionnent bien
 
-Tout ce que dit notre [guide pour mieux écrire ses prompts](/fr/guides/mieux-ecrire-ses-prompts/) s'applique ici. Pour le code, ajoute :
+Tout ce que dit notre [guide pour mieux écrire ses prompts](@guide:prompts) s'applique ici. Pour le code, ajoute :
 
 - **L'objectif et le symptôme** : « La connexion échoue avec une erreur 500 quand l'adresse e-mail contient un signe plus. »
 - **La façon de vérifier** : « Lance les tests de `tests/auth` après la modification. »
@@ -95,11 +97,11 @@ Pour une grosse tâche, demande d'abord un plan : « Propose un plan avec les fi
 
 ## Gérer le contexte et le coût
 
-Claude Code travaille dans une [fenêtre de contexte](/fr/guides/fenetre-de-contexte-expliquee/), et les longues sessions la remplissent avec le contenu des fichiers, les sorties de commandes et les messages précédents. L'usage est aussi compté en [tokens](/fr/guides/quest-ce-quun-token-ia/) (jetons) sur ton forfait ou ta facture d'API. Quelques habitudes qui aident :
+Claude Code travaille dans une [fenêtre de contexte](@guide:context), et les longues sessions la remplissent avec le contenu des fichiers, les sorties de commandes et les messages précédents. L'usage est aussi compté en [tokens](@guide:tokens) (jetons) sur ton forfait ou ta facture d'API. Quelques habitudes qui aident :
 
 - Utilise `/clear` quand tu passes à une tâche sans rapport.
 - Utilise `/compact` quand une longue tâche se poursuit mais que l'historique devient volumineux.
-- Garde un CLAUDE.md concis, car il est chargé souvent. Les systèmes derrière ces outils s'appuient sur le [prompt caching](/fr/guides/prompt-caching-explique/) pour garder un coût raisonnable quand le même contexte revient : des notes de projet stables aident donc.
+- Garde un CLAUDE.md concis, car il est chargé souvent. Les systèmes derrière ces outils s'appuient sur le [prompt caching](@guide:caching) pour garder un coût raisonnable quand le même contexte revient : des notes de projet stables aident donc.
 - Demande un travail ciblé sur des fichiers précis plutôt que « améliore tout ».
 
 ## Checklist de sécurité
@@ -119,6 +121,46 @@ Claude Code travaille dans une [fenêtre de contexte](/fr/guides/fenetre-de-cont
 4. **Ne pas lancer les tests.** L'assistant peut affirmer que ça marche. Vérifie.
 5. **Ne jamais repartir de zéro.** Les sessions longues et embrouillées dérivent. Vide le contexte et reformule l'objectif.
 
+## Pour aller plus loin : mémoire, permissions et limites
+
+Ce guide couvre la première session. Pour brancher des outils externes, passe par le [guide MCP](@guide:mcp).
+
+**CLAUDE.md, c'est du contexte, pas une règle imposée.** La [documentation sur la mémoire](https://code.claude.com/docs/en/memory) le dit clairement : le fichier est traité comme du contexte, et pour bloquer une action quoi que le modèle décide, il faut un hook ou une règle de permission. Elle conseille aussi de garder chaque fichier sous environ 200 lignes. Un modèle de départ (les crochets sont à remplacer) :
+
+```markdown
+# Notes du projet
+## Commandes
+- Tests : [ta commande de test]
+- Lint : [ta commande de lint]
+## Règles
+- Ne jamais modifier [dossier généré]/
+- Demander avant d'ajouter une dépendance
+```
+
+**Règles de permissions.** La [documentation des permissions](https://code.claude.com/docs/en/permissions) décrit des règles allow (autoriser), ask (demander) et deny (refuser), évaluées dans l'ordre deny, ask, allow : un refus l'emporte donc toujours. Voici un exemple calqué sur la syntaxe de la doc (l'emplacement du fichier et les clés peuvent changer, vérifie la doc) :
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(git commit *)"],
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  }
+}
+```
+
+Mets l'`*` après la sous-commande : la doc prévient que `Bash(git * main)` correspond aussi à des options git que tu n'avais pas prévues.
+
+**Les pièges classiques**
+
+- Autoriser un motif trop large comme `Bash(git *)` juste pour ne plus voir de demandes : cela autorise toutes les sous-commandes git.
+- Laisser des secrets dans des fichiers que l'outil peut lire.
+- Les sessions interminables : d'après la doc, chaque session démarre avec une fenêtre de contexte neuve, donc les règles durables vont dans CLAUDE.md, pas dans le chat.
+- Croire « les tests passent » sans les avoir lancés toi-même.
+
+**Vérifier l'installation.** Le [guide de démarrage](https://code.claude.com/docs/en/quickstart) propose un installateur natif pour macOS, Linux et WSL (`curl -fsSL https://claude.ai/install.sh | bash`), ainsi que Homebrew, WinGet et des variantes Windows. Vérifie avec `claude --version`. Attention : `curl | bash` exécute un script distant, lis-le d'abord si ta politique de sécurité l'exige. La même page indique que `Shift+Tab` fait défiler les modes de permission.
+
+**Quand ces conseils ne s'appliquent PAS.** Si tu n'utilises pas de terminal, Claude Code existe aussi en application de bureau, sur le web et dans les IDE, où les étapes diffèrent. Si ton équipe impose des réglages gérés, les règles de ton administrateur peuvent écraser les tiennes.
+
 ## À retenir
 
 - Claude Code est un agent de terminal qui lit, modifie et exécute du code avec ton autorisation.
@@ -127,7 +169,14 @@ Claude Code travaille dans une [fenêtre de contexte](/fr/guides/fenetre-de-cont
 - Le contexte et les tokens sont un budget : garde des sessions ciblées.
 - Relis toujours les diffs et les résultats de tests toi-même.
 
-Télécharge l'aide-mémoire gratuit ci-dessous pour garder l'essentiel à côté de ton terminal.
+Télécharge [l'aide-mémoire gratuit](@res:claude-code) ci-dessous pour garder l'essentiel à côté de ton terminal.
+
+### Sources (vérifiées le 2026-12-02)
+
+- [Claude Code, guide de démarrage](https://code.claude.com/docs/en/quickstart)
+- [Comment Claude retient ton projet (CLAUDE.md)](https://code.claude.com/docs/en/memory)
+- [Configurer les permissions](https://code.claude.com/docs/en/permissions)
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ## Questions fréquentes
 

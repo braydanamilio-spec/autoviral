@@ -6,6 +6,8 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
+value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+verified: 2026-12-02
 ---
 
 Kamu menempelkan dokumen panjang ke asisten AI, mengajukan lima pertanyaan, lalu di sekitar pertanyaan keenam jawabannya mulai melenceng. Atau aplikasi memberi tahu bahwa percakapan sudah terlalu panjang. Penyebabnya hampir selalu sama: **jendela konteks**. Dengan memahaminya, keterbatasan yang membingungkan ini berubah menjadi sesuatu yang bisa kamu kelola dengan sengaja.
@@ -30,7 +32,7 @@ Itulah sebabnya sebuah chat bisa terasa lancar selama sepuluh giliran lalu tiba-
 
 ## Seberapa besar jendela konteks?
 
-Ukurannya sudah tumbuh pesat selama bertahun-tahun, dari beberapa ribu token menjadi ratusan ribu dan, untuk sebagian model dan paket, sekitar satu juta atau lebih. Ukuran berbeda menurut model dan tingkat produk, dan sering berubah, jadi periksa dokumentasi model yang kamu pakai, bukan mengandalkan angka yang pernah kamu baca di artikel. Sebagai gambaran kasar, 100.000 token setara dengan sekitar 75.000 kata bahasa Inggris, yaitu satu bab buku yang panjang atau beberapa laporan panjang.
+Ukurannya sudah tumbuh pesat selama bertahun-tahun, dari beberapa ribu token menjadi ratusan ribu. [Dokumentasi jendela konteks Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) menyebut jendelanya sampai 1 juta token tergantung model, sementara model lain 200.000. Ukuran berbeda menurut model dan tingkat produk, dan sering berubah, jadi periksa dokumentasi model yang kamu pakai, bukan mengandalkan angka yang pernah kamu baca di artikel. Sebagai gambaran kasar, [artikel bantuan OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) menyebut 100 token setara sekitar 75 kata bahasa Inggris, jadi 100.000 token kira-kira 75.000 kata, yaitu satu bab buku yang panjang atau beberapa laporan panjang.
 
 Jendela yang lebih besar memang berguna, tetapi bukan sulap.
 
@@ -46,7 +48,7 @@ Opsi kedua menjelaskan keluhan yang umum: "Dia lupa apa yang saya bilang di awal
 
 ## Mengapa percakapan panjang memburuk bahkan sebelum batas
 
-Para peneliti mengamati bahwa model bisa kurang andal memakai informasi yang terkubur di bagian tengah input yang sangat panjang, pola yang sering disebut "lost in the middle". Bahkan tanpa efek itu, chat panjang penuh dengan teks lama yang setengah relevan dan bersaing merebut perhatian dengan pertanyaanmu saat ini. Konteks yang sangat besar juga bisa lebih lambat dan lebih mahal, karena lebih banyak token yang harus diproses di setiap giliran.
+Para peneliti (Liu dkk., ["Lost in the Middle"](https://arxiv.org/abs/2307.03172)) menemukan bahwa model kurang andal memakai informasi yang terkubur di bagian tengah input panjang dibanding di awal atau akhir. Dokumentasi Anthropic menggambarkan efek serupa sebagai "context rot": makin banyak token, makin turun akurasi dan daya ingat. Bahkan tanpa efek itu, chat panjang penuh dengan teks lama yang setengah relevan dan bersaing merebut perhatian dengan pertanyaanmu saat ini. Konteks yang sangat besar juga bisa lebih lambat dan lebih mahal, karena lebih banyak token yang harus diproses di setiap giliran.
 
 Jadi, jendela yang besar bukan berarti harus kamu penuhi. Perlakukan ia sebagai anggaran.
 
@@ -95,6 +97,35 @@ Misalkan kamu menempelkan laporan tahunan lalu mengajukan pertanyaan satu per sa
 - **Lupa menyisakan ruang untuk jawaban.** Input yang hampir memenuhi jendela membuat balasan terpotong atau ditolak.
 - **Mengira fitur memori menggantikan konteks.** Memori hanya memasukkan kembali fakta pilihan, dan fakta itu tetap memakan sebagian jendela.
 
+## Pembahasan lebih dalam
+
+**Rumus anggaran.** Input yang bisa dipakai = jendela - output yang dicadangkan - system prompt - definisi alat. Semua isi permintaan dihitung, termasuk hasil alat, gambar, dan pada banyak model juga token berpikir. Prefiks yang di-cache tetap menempati jendela: caching mengubah berapa yang kamu bayar, bukan apakah ia dihitung. Contoh dengan angka asumsi: jendela 200.000, 8.000 dicadangkan untuk balasan, system prompt 2.000, alat 3.000, tersisa sekitar 187.000 untuk dokumen dan riwayat. Hitung dengan alat dari penyedia, jangan menebak.
+
+**Perilaku saat batas tercapai (API Anthropic, menurut dokumentasinya).** Kalau input saja sudah melebihi jendela, API mengembalikan galat 400. Pada model yang lebih baru, input ditambah output maksimum bisa melebihi jendela, dan generasi berhenti dengan alasan henti khusus. Penyedia lain berbeda, jadi uji sendiri.
+
+**Templat untuk dokumen panjang.** Taruh materi di awal dan pertanyaan di akhir:
+
+```
+<documents>
+  <document><source>[nama file]</source><document_content>[teks]</document_content></document>
+</documents>
+<instructions>[aturan, format output, "kutip bagian yang kamu andalkan"]</instructions>
+<question>[pertanyaanmu, ditulis ulang di sini di bagian akhir]</question>
+```
+
+[Panduan prompt Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) menyarankan urutan ini untuk input 20.000 token ke atas, dan melaporkan bahwa pertanyaan di akhir dapat meningkatkan kualitas dalam pengujian mereka. Anggap itu petunjuk yang perlu kamu uji pada tugasmu sendiri.
+
+**Uji mandiri (10 menit).** Ambil dokumen panjang dan satu fakta yang kamu tahu pasti. Ajukan pertanyaan yang sama dengan fakta itu di dekat awal, tengah, dan akhir. Jalankan masing-masing tiga kali dan catat berapa kali jawabannya benar. Itu bukti milikmu sendiri untuk modelmu sendiri; artikel ini tidak menerbitkan tolok ukur.
+
+**Mode kegagalan:**
+
+- Pemotongan diam-diam di aplikasi chat sehingga aturanmu hilang.
+- Mengirim ulang keluaran alat yang besar di setiap giliran pada agen.
+- Memenuhi jendela hanya karena bisa, lalu membayar jawaban yang lambat dan encer.
+- Fitur memori yang menambahkan teks tersembunyi.
+
+**Kapan saran ini TIDAK berlaku.** Untuk chat pendek dan file kecil, semua ini tidak penting. Dan kalau penyedia menawarkan perangkuman giliran lama di sisi server, pahami dulu cara kerjanya sebelum membuat versimu sendiri.
+
 ## Poin-poin penting
 
 - Jendela konteks adalah jumlah token maksimum yang bisa ditangani model sekaligus, input dan output digabung.
@@ -103,7 +134,14 @@ Misalkan kamu menempelkan laporan tahunan lalu mengajukan pertanyaan satu per sa
 - Ringkasan, chat baru, kutipan yang tepat sasaran, dan caching adalah alat utamanya.
 - Ukuran jendela sering berubah. Periksa dokumentasi untuk model yang kamu pakai.
 
-Checklist gratis di bawah memberi kamu rutinitas singkat untuk dijalankan sebelum menempelkan dokumen besar atau melanjutkan chat yang panjang.
+[Checklist jendela konteks](@res:context) gratis di bawah memberi kamu rutinitas singkat untuk dijalankan sebelum menempelkan dokumen besar atau melanjutkan chat yang panjang. Untuk sesi coding, lihat [Claude Code](@guide:claude-code), dan untuk struktur prompt lihat [kebiasaan menulis prompt](@guide:prompts).
+
+**Sumber (diperiksa 2026-12-02)**
+
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Liu dkk., Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Tanya Jawab (FAQ)
 

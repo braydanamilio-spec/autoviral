@@ -6,6 +6,8 @@ date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
+value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
+verified: 2026-12-02
 ---
 
 Kalau kamu pernah memakai ChatGPT, Claude, atau Gemini, kamu pasti pernah bertemu dengan kata **token**. Kata ini muncul di halaman harga, di batas pemakaian, dan di pesan galat seperti "maximum context length exceeded". Namun, kebanyakan penjelasan tentang token entah melewatkannya begitu saja atau menguburnya di balik rumus matematika. Panduan ini menjelaskan **apa itu token AI** dengan bahasa sehari-hari, menunjukkan cara memperkirakan jumlahnya tanpa alat apa pun, dan memberi kamu kebiasaan praktis yang menghemat uang sekaligus waktu.
@@ -26,7 +28,7 @@ Pembagian yang persis bergantung pada tokenizer milik model tersebut. Keluarga m
 
 ## Cara cepat memperkirakan jumlah token
 
-Untuk perkiraan kasar, kamu tidak butuh perangkat lunak. Dokumentasi OpenAI memberikan patokan untuk teks bahasa Inggris biasa: **satu token kira-kira empat karakter, atau sekitar tiga perempat kata**. Artinya:
+Untuk perkiraan kasar, kamu tidak butuh perangkat lunak. [Artikel bantuan OpenAI tentang token](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) memberikan patokan untuk teks bahasa Inggris biasa: **satu token kira-kira empat karakter, atau sekitar tiga perempat kata**. Artinya:
 
 | Teks | Perkiraan ukuran dalam token |
 | --- | --- |
@@ -35,7 +37,7 @@ Untuk perkiraan kasar, kamu tidak butuh perangkat lunak. Dokumentasi OpenAI memb
 | Satu halaman sekitar 500 kata | 650 sampai 700 |
 | Artikel 5.000 kata | 6.500 sampai 7.000 |
 
-Anggap angka-angka ini hanya sebagai gambaran kasar. Jumlah sebenarnya bervariasi menurut kosakata, format, dan bahasa. Kalau kamu butuh angka yang tepat, pakai penghitung token yang disediakan penyedia layananmu. Anthropic, OpenAI, dan Google sama-sama menyediakan alat atau endpoint API untuk menghitung token.
+Anggap angka-angka ini hanya sebagai gambaran kasar. Jumlah sebenarnya bervariasi menurut kosakata, format, dan bahasa. Kalau kamu butuh angka yang tepat, pakai penghitung token yang disediakan penyedia layananmu. Anthropic menyediakan [endpoint penghitung token](https://platform.claude.com/docs/en/build-with-claude/token-counting), OpenAI merilis pustaka sumber terbuka [tiktoken](https://github.com/openai/tiktoken), dan API Gemini punya [metode count tokens](https://aistudio.google.com/docs/tokens).
 
 ## Mengapa bahasa lain dan kode sering lebih boros
 
@@ -69,7 +71,7 @@ Berikut kebiasaan yang berlaku hampir di semua alat.
 
 1. **Buka chat baru untuk topik baru.** Percakapan yang panjang dikirim ulang ke model pada setiap giliran, jadi pesan lama yang tidak relevan terus memakan biaya.
 2. **Jelaskan output dengan spesifik.** "Rangkum dalam lima poin" lebih hemat dan lebih berguna daripada permintaan yang terbuka.
-3. **Tempel hanya yang dibutuhkan.** Alih-alih seluruh dokumen, tempel bagian yang relevan, atau minta model bekerja dari ringkasan singkat yang kamu tulis sendiri.
+3. **Tempel hanya yang dibutuhkan** (lihat [kebiasaan menulis prompt](@guide:prompts)). Alih-alih seluruh dokumen, tempel bagian yang relevan, atau minta model bekerja dari ringkasan singkat yang kamu tulis sendiri.
 4. **Buang teks pengisi.** Tanda tangan email, header yang berulang, dan penafian panjang menambah token tanpa menambah makna.
 5. **Gunakan struktur dengan bijak.** Daftar poin yang rapi biasanya lebih ringan daripada paragraf panjang berisi konteks, tetapi JSON dengan banyak tingkat bersarang bisa lebih berat daripada teks biasa.
 6. **Pakai ulang instruksi yang tetap.** Kalau kamu mengirim instruksi panjang yang sama setiap kali, pelajari [prompt caching](@guide:caching), yang ditawarkan banyak penyedia untuk menurunkan biaya teks yang berulang.
@@ -89,6 +91,39 @@ Berikut kebiasaan yang berlaku hampir di semua alat.
 
 Bayangkan kamu menempelkan laporan sepanjang 3.000 kata lalu meminta ringkasan. Dengan patokan tadi, laporan itu sekitar 4.000 token. Kamu menambahkan instruksi 50 kata, sekitar 70 token, dan menerima ringkasan 200 kata, sekitar 270 token. Dalam satu giliran itu kamu mengirim sekitar 4.070 token input dan menerima sekitar 270 token output. Kalau sekarang kamu mengajukan pertanyaan lanjutan di chat yang sama, banyak aplikasi mengirim ulang seluruh percakapan sebelumnya, sehingga giliran berikutnya sudah dimulai dengan lebih dari 4.300 token sebelum kamu mengetik sepatah kata pun. Itulah sebabnya memulai chat baru, atau meminta model bekerja dari ringkasan singkat, bisa menghemat begitu banyak.
 
+## Pembahasan lebih dalam
+
+**Cara penghitungan sebenarnya.** Kebanyakan tokenizer memakai varian byte pair encoding: rangkaian karakter yang sering muncul dijadikan satu entri kosakata, yang jarang dipecah. Itu sebabnya `water` bisa satu token, sedangkan nama yang langka terbelah jadi beberapa. Kosakata berubah antargenerasi model. Dokumentasi Anthropic menyebut model Claude 4.7 ke atas memakai [tokenizer](https://platform.claude.com/docs/en/build-with-claude/token-counting) yang lebih baru dan menghasilkan sekitar 30 persen lebih banyak token untuk teks yang sama, jadi hitung ulang sebelum memakai perkiraan lama untuk anggaran.
+
+**Hitung sendiri (khusus encoding OpenAI).** Pasang dengan `pip install tiktoken`, lalu:
+
+```python
+import tiktoken
+
+enc = tiktoken.get_encoding("o200k_base")  # cek README tiktoken untuk encoding model yang kamu pakai
+samples = {
+    "en": "Where is the nearest train station?",
+    "id": "Di mana stasiun kereta terdekat?",   # ganti dengan teksmu sendiri
+    "kode": "def add(a, b):\n    return a + b",
+}
+for name, text in samples.items():
+    print(name, len(text), "karakter ->", len(enc.encode(text)), "token")
+```
+
+Skrip ini tidak menghitung token Claude atau Gemini. Untuk keduanya, pakai endpoint penyedia yang ditautkan di bawah. Jalankan pada prompt aslimu, bukan pada contoh kami.
+
+**Hitungan biaya (dengan asumsi yang disebutkan).** Misalkan chat dimulai dengan system prompt 1.000 token dan setiap giliran menambah 500 token (pesanmu plus balasan), tanpa caching. Giliran ke-*n* mengirim sekitar 1.000 + 500 x (n - 1) token input. Selama 10 giliran kamu ditagih sekitar 32.500 token input, padahal chat-nya sendiri berakhir di kira-kira 6.000 token. Biaya = `(input x harga_input + output x harga_output) / 1.000.000`, memakai harga per juta token di halaman harga penyedia. Angka di atas hanya ilustrasi asumsi, bukan pengukuran.
+
+**Jebakan yang perlu diwaspadai:**
+
+- Memperkirakan dari jumlah kata untuk bahasa Vietnam, Portugis, kode, atau JSON, padahal rasionya bergeser.
+- Lupa pada input tersembunyi: definisi alat, system prompt, dokumen hasil pencarian.
+- Lupa bahwa token penalaran bisa dihitung sebagai output.
+- Menetapkan batas output terlalu kecil sehingga balasan terpotong di tengah kalimat.
+- Menganggap jumlah token itu pasti. Anthropic sendiri menyebut hitungannya sebagai perkiraan.
+
+**Kapan saran ini TIDAK berlaku.** Kalau kamu hanya memakai aplikasi chat berlangganan tarif tetap dan tidak pernah kena batas, menghitung token tidak sepadan dengan waktumu. Aturan empat karakter juga berpusat pada bahasa Inggris. Untuk bahasa Indonesia dan bahasa lain, ukur sendiri.
+
 ## Poin-poin penting
 
 - Token adalah potongan kecil teks, kira-kira empat karakter dalam bahasa Inggris.
@@ -97,7 +132,15 @@ Bayangkan kamu menempelkan laporan sepanjang 3.000 kata lalu meminta ringkasan. 
 - Bahasa, kode, dan format mengubah jumlahnya, jadi gunakan penghitung sungguhan saat hasilnya penting.
 - Prompt yang singkat dan fokus, chat baru, dan caching adalah penghematan yang paling mudah.
 
-Mau pengingat satu halaman? Unduh lembar contekan token gratis di bawah dan simpan di dekat keyboard-mu.
+Mau pengingat satu halaman? Unduh [lembar contekan token](@res:tokens) gratis di bawah dan simpan di dekat keyboard-mu.
+
+**Sumber (diperiksa 2026-12-02)**
+
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
+- [OpenAI tiktoken di GitHub](https://github.com/openai/tiktoken)
+- [Anthropic: Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Google Gemini API: Tokens](https://aistudio.google.com/docs/tokens)
 
 ## Tanya Jawab (FAQ)
 

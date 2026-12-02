@@ -6,6 +6,8 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
+value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+verified: 2026-12-02
 ---
 
 Pegas un documento largo en un asistente de IA, le haces cinco preguntas y, hacia la sexta, las respuestas empiezan a desviarse. O la aplicación te avisa de que la conversación es demasiado larga. Casi siempre la causa es la misma: la **ventana de contexto**. Entenderla convierte una limitación confusa en algo que puedes gestionar a propósito.
@@ -30,7 +32,7 @@ Por eso un chat puede ir bien durante diez turnos y de pronto chocar con el lím
 
 ## ¿Qué tamaño tienen las ventanas de contexto?
 
-Los tamaños han crecido mucho con los años: de unos pocos miles de tokens a cientos de miles y, en algunos modelos y planes, alrededor de un millón o más. Varían según el modelo y el nivel del producto, y cambian con frecuencia, así que consulta la documentación del modelo exacto que usas en lugar de fiarte de una cifra que viste en un artículo. Como referencia aproximada, 100 000 tokens equivalen más o menos a 75 000 palabras en inglés, es decir, un capítulo largo de un libro o varios informes extensos.
+Los tamaños han crecido mucho con los años: de unos pocos miles de tokens a cientos de miles y, en algunos modelos y planes, hasta 1 millón de tokens según el modelo en la [documentación de ventana de contexto de Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows), con otros modelos en 200000. Varían según el modelo y el nivel del producto, y cambian con frecuencia, así que consulta la documentación del modelo exacto que usas en lugar de fiarte de una cifra que viste en un artículo. Como referencia aproximada, la [ayuda de OpenAI sobre tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) calcula que 100 tokens son unas 75 palabras en inglés, así que 100000 tokens son unas 75000 palabras, es decir, un capítulo largo de un libro o varios informes extensos.
 
 Una ventana grande es útil, pero no es magia.
 
@@ -46,7 +48,7 @@ La opción 2 explica una queja habitual: "Se olvidó de lo que le dije al princi
 
 ## Por qué las conversaciones largas empeoran incluso antes del límite
 
-Los investigadores han observado que los modelos pueden aprovechar con menos fiabilidad la información que queda enterrada en medio de entradas muy largas, un patrón conocido a menudo como "lost in the middle" (perdido en el medio). Aun sin ese efecto, un chat largo está lleno de texto viejo y solo a medias relevante que compite por la atención con tu pregunta actual. Un contexto gigantesco también puede ser más lento y más caro, porque en cada turno hay que procesar más tokens.
+Los investigadores (Liu et al., ["Lost in the Middle"](https://arxiv.org/abs/2307.03172)) comprobaron que los modelos aprovechan con menos fiabilidad la información que queda en medio de entradas largas que la del principio o del final. La documentación de Anthropic describe un efecto parecido como "context rot": al crecer el número de tokens, bajan la precisión y la capacidad de recordar. Aun sin ese efecto, un chat largo está lleno de texto viejo y solo a medias relevante que compite por la atención con tu pregunta actual. Un contexto gigantesco también puede ser más lento y más caro, porque en cada turno hay que procesar más tokens.
 
 Que una ventana sea grande no significa que debas llenarla. Trátala como un presupuesto.
 
@@ -84,6 +86,35 @@ Muchos asistentes ofrecen hoy una función de "memoria" que guarda datos sobre t
 
 Imagina una pizarra de tamaño fijo. En cada turno, tú y la aplicación escriben en ella. Cuando se llena, alguien tiene que borrar algo o empezar una pizarra nueva. El modelo solo puede razonar sobre lo que hay en la pizarra en ese momento. Tu trabajo es mantenerla ordenada: escribir lo que importa, borrar lo que no y poner los datos clave donde sean fáciles de encontrar.
 
+## Para ir más a fondo
+
+**Fórmula del presupuesto.** Entrada útil = ventana - salida reservada - prompt de sistema - definiciones de herramientas. Todo lo que va en la petición cuenta: resultados de herramientas, imágenes y, en muchos modelos, los tokens de razonamiento. Los prefijos en caché siguen ocupando la ventana: el caching cambia lo que pagas, no si cuentan. Ejemplo con números supuestos: ventana de 200000, 8000 reservados para la respuesta, 2000 de prompt de sistema y 3000 de herramientas dejan unos 187000 para documentos e historial. Cuenta con la herramienta del proveedor en vez de adivinar.
+
+**Comportamiento al llegar al límite (API de Anthropic, según su documentación).** Si solo la entrada ya supera la ventana, la API devuelve un error 400. En los modelos más nuevos, entrada más salida máxima puede superar la ventana, y entonces la generación se detiene con un motivo de parada propio. Otros proveedores se comportan distinto, así que pruébalo.
+
+**Plantilla para documentos largos.** Pon el material primero y la pregunta al final:
+
+```
+<documents>
+  <document><source>[nombre del archivo]</source><document_content>[texto]</document_content></document>
+</documents>
+<instructions>[reglas, formato de salida, "cita el pasaje en el que te apoyas"]</instructions>
+<question>[tu pregunta, repetida aquí al final]</question>
+```
+
+La [guía de prompting de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recomienda este orden para entradas de 20000 tokens o más y afirma que poner la consulta al final puede mejorar la calidad en sus pruebas. Tómalo como una pista que debes comprobar con tu tarea.
+
+**Autoprueba (10 minutos).** Elige un documento largo y un dato que conozcas. Haz la misma pregunta con el dato al principio, en el medio y al final. Repite cada caso tres veces y anota los aciertos. Es evidencia propia para tu modelo; en este artículo no publicamos ningún benchmark.
+
+**Fallos típicos:**
+
+- Truncado silencioso en las aplicaciones de chat, de modo que las reglas desaparecen.
+- Reenviar salidas enormes de herramientas en cada turno de un [agente](@guide:agents).
+- Llenar la ventana solo porque se puede y pagar respuestas lentas y diluidas.
+- Funciones de memoria que añaden texto oculto.
+
+**Cuándo este consejo NO aplica.** En chats cortos y archivos pequeños, nada de esto importa. Y si tu proveedor ofrece resumir turnos antiguos en el servidor, revisa cómo funciona antes de montar tu propio sistema.
+
 ## Ideas clave
 
 - La ventana de contexto es el máximo de tokens que un modelo puede manejar a la vez, sumando entrada y salida.
@@ -92,7 +123,14 @@ Imagina una pizarra de tamaño fijo. En cada turno, tú y la aplicación escribe
 - Los resúmenes, los chats nuevos, los fragmentos selectivos y el caching son las herramientas principales.
 - Los tamaños de ventana cambian a menudo. Consulta la documentación de tu modelo exacto.
 
-Nuestra lista de verificación gratuita, más abajo, te da una rutina breve para aplicar antes de pegar un documento grande o de seguir con un chat largo.
+Nuestra [lista de verificación gratuita de contexto](@res:context), más abajo, te da una rutina breve para aplicar antes de pegar un documento grande o de seguir con un chat largo. Si programas con IA, mira [Claude Code](@guide:claude-code), y para estructurar el prompt, nuestros [hábitos para escribir prompts](@guide:prompts).
+
+**Fuentes (revisadas el 2026-12-02)**
+
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Liu et al., Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Preguntas frecuentes
 

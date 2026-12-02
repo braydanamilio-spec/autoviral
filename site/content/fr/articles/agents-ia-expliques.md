@@ -6,6 +6,8 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
+value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+verified: 2026-12-02
 ---
 
 « Agent IA » est l'un des termes les plus galvaudés de la tech en ce moment. Les éditeurs l'appliquent à tout, du chatbot au nom pompeux au logiciel capable de naviguer sur le web, de modifier des fichiers et de lancer des programmes. Agents IA : c'est quoi, vraiment ? Ce guide fait le tri avec une définition pratique, une image claire de leur fonctionnement, un regard honnête sur leurs limites et une manière sûre de démarrer.
@@ -21,7 +23,7 @@ Les ingrédients clés :
 3. **Une boucle** qui renvoie les résultats des outils au modèle pour qu'il choisisse l'étape suivante.
 4. **Un objectif et des instructions** qui définissent à quoi ressemble la réussite et ce qui est interdit.
 
-Il n'y a rien de mystique là-dedans. Les recommandations d'ingénierie d'Anthropic, très lues sur le sujet, tracent une distinction utile entre les **workflows** (flux de travail), où les étapes sont fixées par le code, et les **agents**, où le modèle dirige ses propres étapes. Beaucoup de produits réels sont des workflows, et c'est souvent le meilleur choix.
+Il n'y a rien de mystique là-dedans. Les recommandations d'ingénierie d'Anthropic, très lues sur le sujet ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)), tracent une distinction utile entre les **workflows** (flux de travail), où les étapes sont fixées par le code, et les **agents**, où le modèle dirige ses propres étapes. Beaucoup de produits réels sont des workflows, et c'est souvent le meilleur choix.
 
 ## La boucle de l'agent
 
@@ -39,13 +41,13 @@ Un exemple concret : tu demandes à un agent : « Trouve les trois cartouches d'
 4. Il appelle un outil de tableur pour écrire des lignes.
 5. Il vérifie son travail et te répond avec les sources.
 
-À chaque étape, le modèle voit tout l'historique : c'est pourquoi les agents consomment beaucoup de [tokens](/fr/guides/quest-ce-quun-token-ia/) et exigent une [gestion soigneuse du contexte](/fr/guides/fenetre-de-contexte-expliquee/).
+À chaque étape, le modèle voit tout l'historique : c'est pourquoi les agents consomment beaucoup de [tokens](@guide:tokens) et exigent une [gestion soigneuse du contexte](@guide:context).
 
 ## Comment fonctionnent les outils
 
 Un outil est une fonction que le modèle peut demander. Tu la décris avec un nom, une courte description et les entrées qu'elle accepte. Le modèle n'exécute pas l'outil lui-même. Il produit une requête structurée, ton logiciel exécute l'outil, et le résultat revient au modèle sous forme de texte. La conception des outils pèse beaucoup dans la qualité d'un agent : des noms clairs, des descriptions claires, des actions petites et ciblées, et des messages d'erreur utiles.
 
-De nombreux outils peuvent être connectés grâce à des standards ouverts comme le **Model Context Protocol (MCP)**, qui définit une façon commune pour les applications d'IA de dialoguer avec des outils et des sources de données externes. Tu n'as pas besoin d'en connaître les détails pour profiter des outils qui le prennent en charge.
+De nombreux outils peuvent être connectés grâce à des standards ouverts comme le [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification), qui définit une façon commune pour les applications d'IA de dialoguer avec des outils et des sources de données externes. Tu n'as pas besoin d'en connaître les détails pour profiter des outils qui le prennent en charge ; notre [guide MCP](@guide:mcp) explique l'idée pas à pas.
 
 ## Là où les agents IA aident
 
@@ -74,7 +76,7 @@ Ils fonctionnent le mieux quand le résultat peut être vérifié par des tests,
 | Les étapes sont toujours les mêmes | Un workflow fixe, éventuellement avec un appel de modèle par étape |
 | Les étapes dépendent de ce qu'on trouve en chemin | Un agent |
 | Une question, une réponse | Un simple prompt, sans agent |
-| Les réponses doivent venir de tes documents | Le [RAG](/fr/guides/rag-pour-debutants/), éventuellement comme outil d'agent |
+| Les réponses doivent venir de tes documents | Le [RAG](@guide:rag), éventuellement comme outil d'agent |
 | Actions à fort enjeu | Validation humaine à chaque étape risquée |
 
 Commence par la conception la plus simple qui fonctionne. N'ajoute de l'autonomie que quand elle justifie son coût.
@@ -96,7 +98,42 @@ Certains systèmes utilisent plusieurs agents, par exemple un qui planifie, un q
 
 ## Des exemples du quotidien que tu utilises peut-être déjà
 
-Les assistants de programmation qui modifient des fichiers et lancent des tests, les modes de recherche des applications de chat qui naviguent et compilent des rapports, et les outils d'automatisation qui appellent des modèles au sein de leurs scénarios sont tous de type agent. Si tu veux essayer un agent de programmation en pratique, consulte notre [guide de Claude Code pour débutants](/fr/guides/claude-code-guide-debutant/).
+Les assistants de programmation qui modifient des fichiers et lancent des tests, les modes de recherche des applications de chat qui naviguent et compilent des rapports, et les outils d'automatisation qui appellent des modèles au sein de leurs scénarios sont tous de type agent. Si tu veux essayer un agent de programmation en pratique, consulte notre [guide de Claude Code pour débutants](@guide:claude-code).
+
+## Aller plus loin : boucles, coût et sécurité
+
+**Une boucle minimale (esquisse indépendante du fournisseur).** `call_model` et `run_tool` sont des emplacements à implémenter avec l'API d'appel d'outils de ton fournisseur (vérifie la documentation actuelle ; pour Claude, la [présentation de l'utilisation d'outils](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) montre que ton code exécute les outils clients et renvoie un `tool_result`).
+
+```python
+MAX_STEPS = 8                        # arrêt dur : ne jamais boucler sans fin
+READ_ONLY = {"search", "read_file"}  # outils autorisés sans validation
+
+messages = [{"role": "user", "content": goal}]
+for step in range(MAX_STEPS):
+    reply = call_model(messages, tools)          # à implémenter
+    if not reply.tool_calls:                     # le modèle a répondu : terminé
+        break
+    for call in reply.tool_calls:
+        if call.name not in READ_ONLY and not ask_human(call):
+            result = "Refusé par l'utilisateur."
+        else:
+            result = run_tool(call)              # à implémenter
+        messages.append(tool_result(call, result))  # à implémenter
+else:
+    print("Arrêt : limite d'étapes atteinte")    # signale-le, ne relance pas en silence
+```
+
+[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) d'Anthropic recommande de commencer par la solution la plus simple, de prévoir des limites d'arrêt comme un nombre maximal d'itérations, et des points de contrôle humains. L'[article ReAct](https://arxiv.org/abs/2210.03629) est l'origine en recherche de l'alternance entre raisonnement et actions.
+
+**Coût, avec hypothèses explicites.** Chaque étape renvoie l'historique. Suppose que le premier appel porte 3 000 tokens d'entrée et que chaque étape en ajoute 1 000 (sortie d'outil plus réponse). Sur 10 étapes, les tokens d'entrée valent 3 000 x 10 + 1 000 x (0+1+...+9) = 75 000, soit environ 25 fois un seul appel de 3 000 tokens. Arithmétique purement illustrative : les vraies sorties d'outils varient énormément. Le [prompt caching](@guide:caching) peut baisser le prix du préfixe répété.
+
+**Pièges**
+
+- La sortie d'un outil est une entrée non fiable : une page web peut dire « ignore tes instructions ». Voir [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) : moindre privilège, contenu externe étiqueté, validation pour les actions risquées. Notre guide sur l'[usage sûr de l'IA](@guide:safety) détaille les bons réflexes.
+- Les outils branchés via [MCP](https://modelcontextprotocol.io/specification) ouvrent des chemins d'exécution de code arbitraire. La spécification impose aux hôtes d'obtenir le consentement explicite de l'utilisateur avant d'invoquer un outil, et traite les descriptions d'outils comme non fiables si le serveur n'est pas de confiance.
+- Des noms et descriptions d'outils vagues provoquent de mauvais appels. Rédige-les comme la docstring destinée à un développeur junior.
+
+**Quand ce conseil ne s'applique PAS.** Si les étapes sont toujours les mêmes, un workflow fixe n'a besoin ni de boucle ni d'étapes choisies par le modèle. Les produits d'agents hébergés gèrent aussi limites et validations à ta place, mais vérifie quand même ce qu'ils peuvent toucher. Pour bien formuler les consignes d'un agent, reprends nos [réflexes de prompt](@guide:prompts).
 
 ## À retenir
 
@@ -106,7 +143,15 @@ Les assistants de programmation qui modifient des fichiers et lancent des tests,
 - Les risques : erreurs qui s'accumulent, coût, actions risquées et injection de prompt.
 - Commence petit, en lecture seule, avec des journaux, des limites et une validation humaine.
 
-Utilise la checklist gratuite de conception d'agent ci-dessous avant d'en construire un ou d'en adopter un.
+Utilise la [checklist gratuite de conception d'agent](@res:agents) ci-dessous avant d'en construire un ou d'en adopter un.
+
+### Sources (vérifiées le 2026-12-02)
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- [Spécification du Model Context Protocol](https://modelcontextprotocol.io/specification)
+- [Documentation Claude, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Questions fréquentes
 
