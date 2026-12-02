@@ -58,10 +58,11 @@ jobs:
         run: |
           t0=$(date +%s)
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
-          eval "$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json" | sed 's/^/export /')"
-          [ "$TORCH" = 1 ] && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          [ -n "$TTS_WORDS" ] && PIP="$PIP faster-whisper"
-          eval pip install -q $PIP
+          D="$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json")"
+          PIP="$(printf '%s\n' "$D" | sed -n "s/^PIP=//p" | tr -d "'")"; TORCH="$(printf '%s\n' "$D" | sed -n 's/^TORCH=//p')"
+          if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
+          if [ -n "$TTS_WORDS" ]; then PIP="$PIP faster-whisper"; fi
+          pip install -q $PIP
           echo "- $SLUG.$LANG_ shard $SHARD: install deps $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Voice (fails loudly on silence / missing audio)
         run: cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --shard "$SHARD/$NSH"
@@ -86,9 +87,10 @@ jobs:
         if: ${{ matrix.hero && inputs.draft != 'true' }}
         run: |
           sudo apt-get install -y -qq espeak-ng sox libsox-fmt-all
-          eval "$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json" | sed 's/^/export /')"
-          [ "$TORCH" = 1 ] && pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          eval pip install -q $PIP
+          D="$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json")"
+          PIP="$(printf '%s\n' "$D" | sed -n "s/^PIP=//p" | tr -d "'")"; TORCH="$(printf '%s\n' "$D" | sed -n 's/^TORCH=//p')"
+          if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
+          pip install -q $PIP
       - uses: actions/cache/restore@v4   # per-file audio cache (hero scripts synthesise here)
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-${{ github.run_id }}", restore-keys: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-" }
       - uses: actions/cache/restore@v4   # ONE global ElevenLabs budget counter per month
