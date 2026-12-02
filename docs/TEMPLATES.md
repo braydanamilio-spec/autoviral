@@ -147,7 +147,7 @@ Cause of the silent "Will" run: ElevenLabs 401 `quota_exceeded` -> old code warn
  "draft":{"mp4":"out/tokens.vi.v2.draft.mp4","timing":"out/tokens.vi.v2.draft.timing.json","sheet":"out/tokens.vi.v2.draft.sheet.png","seconds":97.3,"chars_spent":0,"at":"..."},
  "visual_approved":{"by":"owner","at":"..."}, "final":{"mp4":"out/tokens.vi.v2.mp4","mode":"elevenlabs","chars_generated":1408,"at":"..."}}
 ```
-States: `draft_silent` (render.py) -> `visual_approved` (set by admin/review queue) -> `voiced` (render.py after final) -> `final_review` -> `approved` (queue). render.py only writes `draft_silent` and `voiced`; the others belong to the queue.
+States: `draft_silent` (render.py) -> `visual_approved` (set by admin/review queue) -> `voiced` (render.py after final) -> `final_review` -> `approved` (queue). render.py only writes `draft_silent` and `voiced`; the others belong to the queue. **QC gates (docs/QC-GATES.md)**: `draft_silent` is allowed only with `qc_pre` >= 92 and no critical fail; `final_review` only with `qc_post` >= 92 and no critical fail (and complete run). Otherwise the item is `qc_failed` with the fix list from the QC JSON.
 
 Vietnamese fonts: Menlo/DejaVu-mono lack many tone-mark glyphs (tofu boxes in HUD/caption pills were found in the first draft sheet). For `lang: vi` render.py now uses the sans face for labels and bundled IBM Plex Mono (`assets/fonts`, OFL) for code windows; karaoke uses Anton (full Vietnamese). Known gap: arrows/check glyphs inside vi code windows.
 

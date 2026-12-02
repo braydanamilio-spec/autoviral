@@ -16,6 +16,8 @@ Multi-language AI-tools explainer channels (YouTube Shorts + Facebook Reels). Ow
 
 - **Video stages (owner rule)**: 1) script/visual approval on a SILENT draft render (free, estimated timing, karaoke text timed by estimate, "DRAFT" chip, no TTS calls); 2) owner approves visuals/subtitles; 3) ONLY THEN voice (ElevenLabs/free TTS) + alignment + final re-timed render = last step. Never spend voice credits before the silent draft is approved. Review queue states: `draft_silent` → `visual_approved` → `voiced` → `final_review` → `approved`.
 
+- **QC gates (owner rule 2026-12-02)**: before AND after rendering, `scripts/qc_pre.py` (script) and `scripts/qc_post.py` (mp4) must score >= 92/100 with no critical fail, else state `qc_failed` + fix list; nothing is published/stored otherwise. See `docs/QC-GATES.md`.
+
 ## Model routing (save tokens)
 Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet = code, designs, multi-step; Haiku = mechanical Chrome clicking with a written recipe. Parallel sessions must own **disjoint files**; give each a full brief. Keep each session < ~35% context, then write notes here and restart.
 

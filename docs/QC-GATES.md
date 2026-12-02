@@ -1,0 +1,51 @@
+# QC GATES — score >= 92/100 before AND after rendering (owner rule 2026-12-02)
+
+Publish is allowed only if **PRE >= 92 and POST >= 92 and no critical fail** (and the POST run is complete). Otherwise state = `qc_failed` + fix list. Free, CPU only, no secrets, runs in GitHub Actions.
+
+| gate | tool | input | blocks |
+|---|---|---|---|
+| PRE | `python3 scripts/qc_pre.py render/long/<slug>.<lang>.json [--judge judge.json] [--json out.json]` | script/scene JSON (long or short) | `draft_silent` (needs PRE >= 92) and the whole `render-long` run (job `plan`, input `qc=enforce`, default) |
+| POST | `python3 scripts/qc_post.py out/long/<slug>.<lang>.mp4 --script render/long/<slug>.<lang>.json` | final mp4 + srt + thumb.png (+ script for ASR/CER) | `final_review` (needs POST >= 92) and job `store-drive` (job `qc-post` runs before it) |
+
+Exit code 0 = pass, 1 = `qc_failed`. Both write a JSON (`--json`) and a GitHub step summary with the fix list. `qc=report` input = print only (debug), never for publishing. Review queue (`docs/TEMPLATES.md`): `draft_silent` needs PRE >= 92; `final_review` needs POST >= 92.
+
+## PRE rubric (100) — mapping of CONTENT-STANDARD /14
+| key | pts | CONTENT-STANDARD item | deterministic checks (code) | LLM judge (`prompts/qc-judge.md`) |
+|---|---|---|---|---|
+| new_value | 15 | 1 New value / 5 Actionable | `value_types` >= 2 declared and visible in scene templates (compare/meter/stat/code/pitfall words); own evidence | is it really new, not a rewrite |
+| depth | 12 | 2 Depth layers | plain intro first; marked expert layer (chapter "Go deeper"/`layer:"expert"`) after the first 35% | does a veteran learn something |
+| sources | 15 | 3 Verifiable | `sources[]` >= 3 with https + `verified` date, >= 2 primary hosts, every number-bearing scene has `src` | claims actually match the sources |
+| hook | 12 | story hook | first sentence <= ~1.5x the words of 3 s, hook device (question/number/contradiction), first scene has real text, no greeting | does it create tension |
+| structure | 10 | formats §2 | duration 5-8 min (long), 28-45 scenes, 4-8 chapters, no scene > 24 s or < 2.5 s, ends with recap + action | pacing, payoff |
+| variety | 10 | Variety rule | `format` in `pipeline/gates.py FORMATS`, not in last 3; scene-template sequence not >85% equal to >= 2 of last 10 scripts; opening not repeated; no template x3 in a row (reuses gates.py constants) | rhythm differs |
+| language | 8 | tone/locale | stopword ratio proves the locale (gates.py), vi diacritics, avg sentence <= 18 / max 32 words, final punctuation, no placeholder, no AI filler | native, natural |
+| scene_purpose | 10 | Top-1 bar for video | no stock keys (`stock`, `bg_video`, `broll`, `pexels`...) = critical; every scene has on-screen content; known templates; visual diversity; stat numbers spoken | each visual adds something |
+| compliance | 8 | 6 Honest, CLAUDE.md | AI disclosure (`disclosure` or spoken/meta), banned/financial phrases (critical), clickbait, series/ep/title/thumb | honest limits |
+
+Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,verified,claim}]`, `disclosure`, scene `src`, scene `layer:"expert"`. They are metadata only: `render_long.py` ignores them.
+**Critical fails** (block regardless of score): no verifiable sources, banned/partnership phrases, stock scenes, placeholder text, wrong language, no opening narration, greeting hook, duration < 3 or > 12 min.
+**Judge step**: Opus/human fills the JSON in `prompts/qc-judge.md`; `--judge` takes the LOWER of code and judge per criterion and adds its fixes/criticals. Without a judge file the score is labelled "deterministic only" (the queue should then ask the reviewer).
+
+## POST rubric (100)
+| key | pts | checks |
+|---|---|---|
+| technical | 10 | 1920x1080 (1080x1920 with `--short`), fps 24-30, h264+aac, yuv420p, duration vs script estimate +-25%, within 270-520 s (long) |
+| loudness | 12 | integrated -16 LUFS +-1.5 (loudnorm pass 1), true peak <= -1 dBTP, LRA <= 14; > 3 LU off = critical |
+| silence | 8 | no silence (-42 dB) longer than 1.2 s |
+| voice_asr | 18 | voice present >= 70% of runtime (5); faster-whisper CER vs script `say` text (13): full marks <= vi 10% / pt-BR 7% / en 6% / de,fr 8%, 0 at +15 pts; CER > 25% = critical |
+| sync | 10 | SRT cue start vs ASR word time (SequenceMatcher on tokens): median <= 0.25 s, p90 <= 0.6 s, >= 90% cues matched |
+| layout | 18 | 40 sampled frames: no bright text in side gutters (<52 px), in the content/subtitle gap (y884-897) or below subtitles (y1046-1062), or between HUD rule and content; > 25% bad frames = critical |
+| frames | 8 | no black >= 0.4 s (total > 2 s = critical); no frozen picture >= 14 s |
+| brand | 8 | series label in HUD at t=1 s and last second, not black, progress bar complete at the end |
+| thumbnail | 8 | thumb.png exists (missing = critical), 1280x720, WCAG-style contrast (95th vs 5th luminance percentile) >= 7, bright-text area 4-40%, < 2 MB |
+
+**Incomplete runs never pass**: a check that cannot run (e.g. faster-whisper not installed, no script, no srt) is listed as `skipped`, earns 0 points and marks the result `incomplete`. The `words.json` produced by the TTS job is script-aligned, so it is NOT used as independent ASR (shown as a note only).
+
+## Thresholds and how to calibrate
+- Threshold 92 is the owner's bar and is not tuned per video. `--threshold` exists only for experiments.
+- Calibrate **constants**, not the bar: after each batch, read `out/qc/post-*.json` (`measurements`) and compare with a human listen/watch. If the gate says fail but a human says fine (or vice versa), change one constant (CER_OK, silence limits, gutter px) in the code, add a regression case in `tests/check_qc.py`, and note the change + why in this file's log below. Never lower a limit just to get a particular video through.
+- Known design tension: the auto **chapter card** (2.4 s) is silent, so every chapter start is a silence gap > 1.2 s. The spec says no gaps > 1.2 s, so the gate reports them as failures; the fix is in the renderer (voice a one-line chapter intro over the card, or shorten the card to <= 1.2 s) — owned by `longform`.
+- Tests: `python3 -W ignore tests/check_qc.py` (CI job `qc`).
+
+## Calibration log
+- 2026-12-02 first run on `context-windows.vi` (run 46898573971): see HANDOFF for scores. Local run had no faster-whisper (CER/sync skipped -> incomplete); CI installs it.

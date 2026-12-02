@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Unit tests for scripts/qc_pre.py and scripts/qc_post.py (synthetic fixtures; needs ffmpeg + Pillow). Usage: python3 tests/check_qc.py"""
+import json, os, subprocess, sys, tempfile, unittest
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import qc_pre, qc_post
+
+def good_script():
+    say = lambda t: t
+    intro = [{"v": "title", "say": "Why does AI forget? Ten messages later, it is gone.", "lines": ["AI FORGETS", "WHY?"], "tag": "CONTEXT"}]
+    def sc(i): return {"v": ["stat", "flow", "compare", "points", "meter", "quote"][i % 6], "say": "Scene %d explains one idea with 3 clear steps." % i, "value": "%d tokens" % (i + 100), "label": "tokens in use", "src": "s%d" % (i % 3),
+                       "nodes": ["a", "b"], "caption": "caption text here", "left": {"title": "left", "items": ["x"]}, "right": {"title": "right", "items": ["y"]}, "items": ["one point", "two point"], "pct": 50, "color": "cyan", "text": "quote text here", "tag": "TAG"}
+    chaps = [{"title": "Intro", "intro": True, "scenes": intro}]
+    for c in range(5):
+        chaps.append({"title": ("Go deeper: internals" if c == 3 else "Part %d" % c), "scenes": [sc(c * 6 + k) for k in range(6)]})
+    chaps[-1]["scenes"][-1]["say"] = "Recap: try this checklist today. Next step: test it yourself."
+    for ch in chaps[1:]:
+        for s in ch["scenes"]:
+            s["say"] = " ".join(["Plain words make this idea clear and short."] * 7) + " Try it now."
+    return {"lang": "en", "series": "AI STEP BY STEP", "ep": "LONG 9", "title": "Test", "thumb": {"line1": "A", "line2": "B", "badge": "?", "tag": "T"}, "format": "benchmark",
+            "value_types": ["own_benchmark", "calculation", "comparison_table"], "disclosure": "AI-generated voice.",
+            "sources": [{"url": "https://docs.anthropic.com/x", "verified": "2026-12-01", "claim": "a"}, {"url": "https://platform.openai.com/docs", "verified": "2026-12-01", "claim": "b"}, {"url": "https://arxiv.org/abs/1", "verified": "2026-12-01", "claim": "c"}],
+            "chapters": chaps}
+
+class Pre(unittest.TestCase):
+    def ev(self, S):
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "t9.en.json"); json.dump(S, open(p, "w")); return qc_pre.evaluate(p, hist_base=td)
+    def test_good_scores_high(self):
+        r = self.ev(good_script()); self.assertGreaterEqual(r["score"], 85, r["fixes"]); self.assertEqual(r["critical"], [])
+    def test_no_sources_is_critical(self):
+        S = good_script(); S.pop("sources"); r = self.ev(S)
+        self.assertTrue(any("sources" in c for c in r["critical"])); self.assertEqual(r["status"], "qc_failed")
+    def test_stock_and_banned(self):
+        S = good_script(); S["chapters"][1]["scenes"][0]["stock"] = "pexels:ocean"; S["chapters"][1]["scenes"][1]["say"] += " This is a miracle."
+        r = self.ev(S); self.assertTrue(any("stock" in c for c in r["critical"])); self.assertTrue(any("banned" in c for c in r["critical"]))
+    def test_hook_greeting_critical(self):
+        S = good_script(); S["chapters"][0]["scenes"][0]["say"] = "Hello and welcome to my channel today."; self.assertTrue(any("greeting" in c for c in self.ev(S)["critical"]))
+    def test_weights_sum(self): self.assertEqual(sum(qc_pre.WEIGHTS.values()), 100)
+    def test_judge_lowers_only(self):
+        S = good_script()
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "t9.en.json"); json.dump(S, open(p, "w")); base = qc_pre.evaluate(p, hist_base=td)
+            j = {"criteria": {"depth": {"score": 2, "max": 12, "fixes": ["thin"]}, "hook": {"score": 12, "max": 12}}}
+            r = qc_pre.evaluate(p, hist_base=td, judge=j)
+        self.assertLess(r["score"], base["score"]); self.assertIn("[depth/judge] thin", r["fixes"])
+
+def ff(args): subprocess.run(["ffmpeg", "-v", "error", "-y"] + args, check=True)
+
+class Post(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.td = tempfile.mkdtemp(); d = cls.td
+        # clean: 1920x1080, tone at about -16 LUFS, with a series-yellow HUD label and full progress bar at the end
+        vf = "drawbox=x=90:y=30:w=300:h=30:color=0xFFD23C:t=fill,drawbox=x=0:y=1074:w=iw:h=6:color=0x00D0FF:t=fill"
+        base = ["-f", "lavfi", "-i", "color=c=0x0a0e1a:s=1920x1080:r=24:d=8", "-f", "lavfi", "-i", "sine=f=220:d=8"]
+        ff(base + ["-vf", vf, "-af", "volume=0.3", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", os.path.join(d, "ok.mp4")])
+        ff(base + ["-vf", vf + ",drawbox=x=6:y=300:w=30:h=200:color=white:t=fill", "-af", "volume=0.3", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", os.path.join(d, "gutter.mp4")])
+        ff(base + ["-vf", vf, "-af", "volume=0.001", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", os.path.join(d, "quiet.mp4")])
+    def ev(self, n, **kw): return qc_post.evaluate(os.path.join(self.td, n), do_asr=False, frames=8, **kw)
+    def test_clean_layout_and_tech(self):
+        r = self.ev("ok.mp4"); self.assertEqual(r["criteria"]["layout"]["score"], 18); self.assertEqual(r["criteria"]["technical"]["checks"][0]["fraction"], 1)
+        self.assertTrue(r["incomplete"]); self.assertEqual(r["status"], "qc_failed")   # ASR/thumb skipped -> can never pass
+    def test_gutter_text_detected(self):
+        r = self.ev("gutter.mp4"); self.assertLess(r["criteria"]["layout"]["score"], 5); self.assertTrue(any("layout" in c for c in r["critical"]))
+    def test_quiet_audio_loudness_critical(self):
+        r = self.ev("quiet.mp4"); self.assertTrue(any("loudness" in c for c in r["critical"])); self.assertEqual(r["criteria"]["loudness"]["checks"][0]["fraction"], 0)
+    def test_silence_gap(self):
+        self.assertEqual(len(qc_post.silences(os.path.join(self.td, "quiet.mp4"), 8)), 1)
+    def test_cer_math(self):
+        self.assertEqual(qc_post.edit_distance("kitten", "sitting"), 3)
+        cues = [(0.0, 1.0, "hello world"), (2.0, 3.0, "second cue here")]; words = [("hello", 0.1, 0.3), ("world", 0.4, 0.8), ("second", 2.6, 2.9), ("cue", 3.0, 3.1), ("here", 3.2, 3.4)]
+        dr, cov = qc_post.sync_drift(cues, words); self.assertAlmostEqual(dr[0], 0.1); self.assertAlmostEqual(dr[1], 0.6); self.assertEqual(cov, 1)
+    def test_lin(self): self.assertEqual(qc_post.lin(0.1, 0.1, 0.25), 1); self.assertEqual(qc_post.lin(0.4, 0.1, 0.25), 0)
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

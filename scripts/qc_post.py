@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""POST-render QC gate (docs/QC-GATES.md). Scores a rendered mp4 0-100. CPU only: ffmpeg/ffprobe + Pillow (+ optional faster-whisper). No network, no secrets.
+  python3 scripts/qc_post.py out/long/<slug>.<lang>.mp4 [--script render/long/<slug>.<lang>.json] [--srt f.srt] [--thumb f.png] [--words f.words.json]
+                             [--json out.json] [--threshold 92] [--asr-model small] [--no-asr] [--short]
+Exit 0 pass, 1 qc_failed (fix list), 2 usage. Checks that cannot run (e.g. faster-whisper missing) are reported as SKIPPED, the result is then
+marked incomplete and CANNOT pass (publish needs a complete run) unless --allow-incomplete is given (local debugging only)."""
+import json, os, re, subprocess, sys, tempfile, statistics
+
+W_LONG, H_LONG = 1920, 1080
+MX = 90                                              # render_long.py margin; content zone y130-880, subtitle y900-1040, progress bar y>=1072
+WEIGHTS = {"technical": 10, "loudness": 12, "silence": 8, "voice_asr": 18, "sync": 10, "layout": 18, "frames": 8, "brand": 8, "thumbnail": 8}
+assert sum(WEIGHTS.values()) == 100
+THRESHOLD = 92
+CER_OK = {"vi": 0.10, "pt-BR": 0.07, "en": 0.06, "de": 0.08, "fr": 0.08}   # full marks at/below; 0 at +0.15 (see docs/QC-GATES.md, calibrate with real runs)
+WHISPER_LANG = {"vi": "vi", "pt-BR": "pt", "en": "en", "de": "de", "fr": "fr"}
+
+
+def run(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+def probe(path):
+    r = run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", path])
+    return json.loads(r.stdout or "{}")
+
+
+class Crit:
+    def __init__(s, k): s.k, s.checks, s.skipped = k, [], []
+    def add(s, name, w, frac, note=""): s.checks.append((name, w, max(0.0, min(1.0, frac)), note))
+    def skip(s, name, w, why): s.skipped.append((name, w, why))
+    def score(s):
+        tw = sum(w for _, w, _, _ in s.checks) + sum(w for _, w, _ in s.skipped)       # skipped checks earn 0 points (never inflate the score)
+        return WEIGHTS[s.k] * sum(w * f for _, w, f, _ in s.checks) / tw if tw else 0.0
+
+
+def lin(v, good, bad):
+    """1.0 at/below good, 0.0 at/above bad (works for good<bad); mirrored if good>bad."""
+    if good <= bad: return 1.0 if v <= good else 0.0 if v >= bad else 1 - (v - good) / (bad - good)
+    return 1.0 if v >= good else 0.0 if v <= bad else 1 - (good - v) / (good - bad)
+
+
+# ---------------------------------------------------------------- audio analysis
+def loudness(path):
+    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"])
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S)
+    if not m: return None
+    d = json.loads(m.group(0)); return {"lufs": float(d["input_i"]), "tp": float(d["input_tp"]), "lra": float(d["input_lra"])}
+
+
+def silences(path, dur):
+    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "silencedetect=noise=-42dB:d=0.4", "-f", "null", "-"])
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
+    en = [(float(a), float(b)) for a, b in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", r.stderr)]
+    gaps = []
+    for i, s in enumerate(st):
+        d = en[i][1] if i < len(en) else max(0.0, dur - s)
+        gaps.append((s, d))
+    return gaps
+
+
+# ---------------------------------------------------------------- text helpers
+def norm(t): return " ".join(re.findall(r"[^\W_]+", (t or "").lower(), re.U))
+
+
+def edit_distance(a, b):
+    if not a: return len(b)
+    if not b: return len(a)
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1): cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        prev = cur
+    return prev[-1]
+
+
+def parse_srt(p):
+    cues = []
+    for blk in re.split(r"\n\s*\n", open(p, encoding="utf-8").read().strip()):
+        ls = blk.strip().splitlines()
+        m = re.search(r"(\d+):(\d+):(\d+)[,.](\d+) --> (\d+):(\d+):(\d+)[,.](\d+)", blk)
+        if not m: continue
+        g = [int(x) for x in m.groups()]
+        cues.append((g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000, g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000, " ".join(ls[2:] if len(ls) > 2 else ls[1:])))
+    return cues
+
+
+def script_text(S):
+    sc = [sc for ch in S.get("chapters", []) for sc in ch.get("scenes", [])] or S.get("scenes", [])
+    return " ".join(x.get("say", "") for x in sc)
+
+
+def asr(path, lang, model_name):
+    """faster-whisper on CPU. Returns list of (word, start, end) or None if not installed."""
+    try: from faster_whisper import WhisperModel
+    except Exception: return None
+    with tempfile.TemporaryDirectory() as td:
+        wav = os.path.join(td, "a.wav"); run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", "16000", wav])
+        m = WhisperModel(model_name, device="cpu", compute_type="int8")
+        segs, _ = m.transcribe(wav, language=WHISPER_LANG.get(lang, lang), word_timestamps=True, vad_filter=False, beam_size=1)
+        return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
+
+
+def sync_drift(cues, words):
+    """Per cue: time of its first ASR-matched word minus cue start. SequenceMatcher on token streams (cue text vs ASR words)."""
+    import difflib
+    cw, owner = [], []
+    for i, (_s, _e, t) in enumerate(cues):
+        for tok in norm(t).split(): cw.append(tok); owner.append(i)
+    aw = [(norm(w), s) for w, s, _e in words]; atok = [a for a, _ in aw]
+    sm = difflib.SequenceMatcher(None, cw, atok, autojunk=False); first = {}
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            c = owner[blk.a + k]
+            if c not in first: first[c] = aw[blk.b + k][1]
+    return [first[i] - cues[i][0] for i in sorted(first)], len(first) / max(1, len(cues))
+
+
+# ---------------------------------------------------------------- frames
+def grab(path, t, out):
+    run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % t, "-i", path, "-frames:v", "1", out])
+    return out if os.path.exists(out) else None
+
+
+def bright_count(im, box, thr=170):
+    from PIL import Image
+    c = im.crop(box).convert("L").point(lambda v: 255 if v >= thr else 0)
+    return c.histogram()[255]
+
+
+def frame_checks(path, dur, w, h, n=40):
+    from PIL import Image
+    sx, sy = w / 1920.0, h / 1080.0
+    bad = []; margins = []; samples = []
+    with tempfile.TemporaryDirectory() as td:
+        for k in range(n):
+            t = dur * (k + 0.5) / n; p = grab(path, t, os.path.join(td, "f%03d.png" % k))
+            if not p: continue
+            im = Image.open(p).convert("RGB"); samples.append(t); probs = []
+            # safe-area: bright (text-like) pixels in the side gutters / bottom gutter -> text outside the 90 px margin
+            for nm, box in (("left-gutter", (0, 110, int(52 * sx), int(1060 * sy))), ("right-gutter", (w - int(52 * sx), 110, w, int(1060 * sy)))):
+                if bright_count(im, box) > 25: probs.append(nm)
+            # gap between content zone (ends y880) and subtitle zone (starts y900), and below subtitles (>1040 .. progress bar 1066): must stay empty
+            for nm, box in (("content/subtitle gap", (MX, int(884 * sy), w - MX, int(897 * sy))), ("below subtitles", (MX, int(1046 * sy), w - MX, int(1062 * sy)))):
+                if bright_count(im, box) > 40: probs.append(nm)
+            # HUD/content collision: bright text between HUD rule (y90) and content top (y130) beyond title bands
+            if bright_count(im, (MX, int(96 * sy), w - MX, int(124 * sy))) > 80: probs.append("hud/content gap")
+            if probs: bad.append((round(t, 1), probs))
+    return len(samples), bad
+
+
+def brand_checks(path, dur, w, h):
+    from PIL import Image
+    out = {}
+    with tempfile.TemporaryDirectory() as td:
+        for nm, t in (("intro", 1.0), ("outro", max(0, dur - 1.0))):
+            p = grab(path, t, os.path.join(td, nm + ".png"))
+            if not p: out[nm] = None; continue
+            im = Image.open(p).convert("RGB"); sx = w / 1920.0
+            hud = im.crop((int(MX * sx), int(24 * sx), int(700 * sx), int(80 * sx)))
+            yellow = sum(1 for px in hud.getdata() if px[0] > 190 and px[1] > 150 and px[2] < 130)   # series label colour (yellow) in the HUD
+            lum = sum(im.convert("L").resize((64, 36)).getdata()) / (64 * 36)
+            pb = im.crop((0, h - 6, w, h - 2)).getdata(); cy = sum(1 for px in pb if px[2] > 150 and px[0] < 120) / max(1, len(pb))
+            out[nm] = {"hud_brand_px": yellow, "mean_luma": round(lum, 1), "progress_fill": round(cy, 2)}
+    return out
+
+
+def thumb_checks(p):
+    from PIL import Image, ImageStat
+    im = Image.open(p).convert("RGB"); g = im.convert("L"); st = ImageStat.Stat(g)
+    hist = g.resize((320, 180)).histogram(); tot = sum(hist)
+    def pct(q):
+        acc = 0
+        for i, v in enumerate(hist):
+            acc += v
+            if acc >= tot * q: return i
+    lo, hi = pct(0.05), pct(0.97)
+    def rl(v): v /= 255.0; return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    cr = (rl(hi) + 0.05) / (rl(lo) + 0.05)
+    bright = sum(hist[200:]) / tot
+    return {"size": im.size, "contrast_ratio": round(cr, 1), "bright_share": round(bright, 3), "stdev": round(st.stddev[0], 1), "bytes": os.path.getsize(p)}
+
+
+# ---------------------------------------------------------------- main evaluation
+def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="small", do_asr=True, short=False, threshold=THRESHOLD, frames=40):
+    S = json.load(open(script, encoding="utf-8")) if script and os.path.exists(script) else None
+    lang = (S or {}).get("lang") or (os.path.basename(mp4).split(".")[-2] if mp4.count(".") >= 2 else "en")
+    info = probe(mp4); fmt = info.get("format", {}); dur = float(fmt.get("duration", 0) or 0)
+    v = next((s for s in info.get("streams", []) if s["codec_type"] == "video"), {}); a = next((s for s in info.get("streams", []) if s["codec_type"] == "audio"), {})
+    w, h = int(v.get("width", 0)), int(v.get("height", 0)); exp = (1080, 1920) if short else (1920, 1080)
+    num, den = (v.get("r_frame_rate", "0/1").split("/") + ["1"])[:2]; fps = float(num) / max(1.0, float(den))
+    crit = {k: Crit(k) for k in WEIGHTS}; critical = []; fixes = []; meas = {"duration": round(dur, 2), "lang": lang}
+    def fix(k, m): fixes.append("[%s] %s" % (k, m))
+
+    c = crit["technical"]
+    c.add("resolution %dx%d" % exp, 3, 1 if (w, h) == exp else 0, "%dx%d" % (w, h))
+    if (w, h) != exp: critical.append("resolution %dx%d != %dx%d" % (w, h, *exp))
+    c.add("fps 24-30", 2, 1 if 23.9 <= fps <= 30.1 else 0, "%.2f" % fps)
+    c.add("h264 + aac", 2, 1 if v.get("codec_name") == "h264" and a.get("codec_name") == "aac" else 0, "%s/%s" % (v.get("codec_name"), a.get("codec_name")))
+    c.add("pix_fmt yuv420p (platform compatible)", 1, 1 if v.get("pix_fmt") == "yuv420p" else 0, v.get("pix_fmt", ""))
+    est = None
+    if S:
+        words = len(script_text(S).split()); est = words / {"vi": 165, "pt-BR": 160, "de": 140}.get(lang, 150) * 60
+        dev = abs(dur - est) / max(1, est); meas["script_est_s"] = round(est)
+        c.add("duration vs script estimate (+-25%)", 2, lin(dev, 0.25, 0.6), "%.0f s vs est %.0f s" % (dur, est))
+    else: c.skip("duration vs script estimate", 2, "no --script")
+    lo, hi = (20, 95) if short else (270, 520)
+    c.add("duration in %d-%d s" % (lo, hi), 2, 1 if lo <= dur <= hi else lin(abs(dur - (lo if dur < lo else hi)), 0, 60), "%.0f s" % dur)
+    if not a: critical.append("no audio stream"); fix("technical", "mp4 has no audio stream")
+    if not v: critical.append("no video stream")
+    if not (lo <= dur <= hi): fix("technical", "duration %.0f s outside %d-%d s target" % (dur, lo, hi))
+
+    # loudness / peaks
+    c = crit["loudness"]; L = loudness(mp4) if a else None
+    if L:
+        meas.update(L); d = abs(L["lufs"] + 16)
+        c.add("integrated loudness -16 LUFS +-1.5", 8, 1 if d <= 1.5 else lin(d, 1.5, 4.0), "%.1f LUFS" % L["lufs"])
+        c.add("true peak <= -1.0 dBTP", 3, 1 if L["tp"] <= -1.0 else lin(L["tp"], -1.0, 0.5), "%.1f dBTP" % L["tp"])
+        c.add("loudness range <= 14 LU", 1, lin(L["lra"], 14, 20), "%.1f LU" % L["lra"])
+        if d > 3.0: critical.append("loudness %.1f LUFS is %.1f LU off -16" % (L["lufs"], d))
+        if d > 1.5: fix("loudness", "integrated %.1f LUFS: re-run loudnorm I=-16 on the final mix (tts.py post-process)" % L["lufs"])
+        if L["tp"] > -1.0: fix("loudness", "true peak %.1f dBTP > -1.0 (clipping risk): lower TP target" % L["tp"])
+    else: c.skip("loudness", 12, "no audio")
+
+    # silence + voice presence
+    c = crit["silence"]; gaps = silences(mp4, dur) if a else []; long_ = [(round(s, 1), round(d, 1)) for s, d in gaps if d > 1.2]
+    meas["silence_gaps_gt_1_2s"] = long_; sil_total = sum(d for _s, d in gaps)
+    c.add("no silence gap > 1.2 s", 8, 1 if not long_ else lin(len(long_), 0, 6), "%d gap(s): %s" % (len(long_), long_[:8]))
+    if long_: fix("silence", "%d silent gaps > 1.2 s at %s s (chapter cards / missing voice): add narration or shorten the card" % (len(long_), [g[0] for g in long_][:10]))
+    speech_ratio = 1 - sil_total / dur if dur else 0; meas["speech_ratio"] = round(speech_ratio, 3)
+
+    c = crit["voice_asr"]
+    c.add("voice present (non-silent >= 70% of runtime)", 5, lin(speech_ratio, 0.70, 0.45), "%.0f%%" % (speech_ratio * 100))
+    if speech_ratio < 0.45: critical.append("voice missing: only %.0f%% of the audio is above -42 dB" % (speech_ratio * 100))
+    aw = None; asr_src = None
+    if do_asr:
+        try: aw = asr(mp4, lang, model); asr_src = "faster-whisper:" + model if aw is not None else None
+        except Exception as e: meas["asr_error"] = repr(e)[:160]
+    ref = script_text(S) if S else None
+    if aw and ref:
+        hyp = norm(" ".join(x[0] for x in aw)); rf = norm(ref); cer = edit_distance(rf, hyp) / max(1, len(rf)); meas["cer"] = round(cer, 4); ok = CER_OK.get(lang, 0.08)
+        c.add("ASR-vs-script CER <= %.0f%% (%s)" % (ok * 100, lang), 13, lin(cer, ok, ok + 0.15), "CER %.1f%%" % (cer * 100))
+        wpm = len(aw) / dur * 60; meas["asr_wpm"] = round(wpm)
+        if cer > 0.25: critical.append("ASR CER %.0f%%: narration does not match the script (wrong/garbled voice?)" % (cer * 100))
+        if cer > ok: fix("voice_asr", "CER %.1f%% > %.0f%%: listen for mispronounced terms; add phonetic spelling in `say` or switch voice" % (cer * 100, ok * 100))
+    else: c.skip("ASR-vs-script CER", 13, "faster-whisper not installed" if do_asr and aw is None else ("no script" if not ref else "ASR disabled"))
+
+    # subtitle sync
+    c = crit["sync"]; cues = parse_srt(srt) if srt and os.path.exists(srt) else None
+    wsrc = aw
+    if not wsrc and words_file and os.path.exists(words_file): meas["sync_words_proxy"] = "words.json is script-aligned (not independent ASR): not scored"
+    if cues and wsrc:
+        dr, cov = sync_drift(cues, wsrc)
+        if dr:
+            ad = sorted(abs(x) for x in dr); med = statistics.median(ad); p90 = ad[int(0.9 * (len(ad) - 1))]
+            meas.update({"sync_median_s": round(med, 2), "sync_p90_s": round(p90, 2), "sync_matched": round(cov, 2)})
+            c.add("median subtitle drift <= 0.25 s", 5, lin(med, 0.25, 0.8), "%.2f s" % med)
+            c.add("p90 drift <= 0.6 s", 4, lin(p90, 0.6, 1.6), "%.2f s" % p90)
+            c.add("cues matched to speech >= 90%", 1, lin(cov, 0.9, 0.5) if cov < 0.9 else 1, "%.0f%%" % (cov * 100))
+            if med > 0.25 or p90 > 0.6: fix("sync", "subtitle drift median %.2f s / p90 %.2f s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate" % (med, p90))
+        else: c.skip("subtitle sync", 10, "no cue could be matched to speech")
+    else: c.skip("subtitle sync", 10, "need .srt and ASR/words" if not cues else "no ASR words (install faster-whisper or pass --words)")
+
+    # frames: layout, black/frozen, brand
+    c = crit["layout"]
+    try:
+        n, bad = frame_checks(mp4, dur, w, h, frames); meas["layout_frames"] = n; meas["layout_bad_frames"] = bad[:10]
+        c.add("sampled frames free of text outside safe area / zone gaps", 14, 1 - len(bad) / max(1, n), "%d/%d frames flagged" % (len(bad), n))
+        c.add("no frame collides in >10%% of samples", 4, 1 if len(bad) <= 0.1 * n else lin(len(bad) / n, 0.1, 0.4))
+        if len(bad) > 0.25 * n: critical.append("layout: %d/%d sampled frames have text outside safe area/zone" % (len(bad), n))
+        if bad: fix("layout", "text near/over safe-area or zone gaps at t=%s s (%s)" % ([b[0] for b in bad][:8], sorted({p for b in bad for p in b[1]})))
+    except Exception as e: c.skip("frame layout", 18, "PIL/ffmpeg frame grab failed: %r" % e)
+
+    c = crit["frames"]
+    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-an", "-vf", "blackdetect=d=0.4:pix_th=0.12,freezedetect=n=-48dB:d=14", "-f", "null", "-"])
+    blacks = [(float(s), float(d)) for s, d in re.findall(r"black_start:([\d.]+) black_end:[\d.]+ black_duration:([\d.]+)", r.stderr)]
+    frozen = [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
+    meas["black"] = blacks[:6]; meas["frozen_s"] = frozen[:6]
+    c.add("no black segment >= 0.4 s", 5, 1 if not blacks else lin(sum(d for _s, d in blacks), 0, 3), "%s" % blacks[:4])
+    c.add("no frozen picture >= 14 s", 3, 1 if not frozen else lin(len(frozen), 0, 3), "%s" % frozen[:4])
+    if sum(d for _s, d in blacks) > 2: critical.append("black frames total %.1f s" % sum(d for _s, d in blacks))
+    if blacks: fix("frames", "black segments at %s s" % [round(b[0], 1) for b in blacks[:6]])
+    if frozen: fix("frames", "picture frozen > 14 s (%s): add a visual beat" % frozen[:4])
+
+    c = crit["brand"]
+    try:
+        b = brand_checks(mp4, dur, w, h); meas["brand"] = b
+        i, o = b.get("intro"), b.get("outro")
+        c.add("intro frame (t=1 s) shows series brand in HUD", 3, 1 if i and i["hud_brand_px"] > 150 else 0, str(i))
+        c.add("outro frame (last second) shows series brand", 2, 1 if o and o["hud_brand_px"] > 150 else 0, str(o))
+        c.add("not black at start/end", 1, 1 if i and o and i["mean_luma"] > 6 and o["mean_luma"] > 6 else 0)
+        c.add("progress bar complete at the end", 2, 1 if o and o["progress_fill"] > 0.9 else lin(o["progress_fill"] if o else 0, 0.9, 0.5))
+        if not (i and i["hud_brand_px"] > 150): fix("brand", "no brand label in the intro HUD")
+        if not (o and o["hud_brand_px"] > 150): fix("brand", "outro has no brand label/end card: add a closing brand + subscribe card")
+    except Exception as e: c.skip("brand", 8, repr(e))
+
+    c = crit["thumbnail"]
+    tp = thumb or (re.sub(r"\.mp4$", ".thumb.png", mp4))
+    if os.path.exists(tp):
+        t = thumb_checks(tp); meas["thumb"] = t
+        c.add("1280x720", 2, 1 if t["size"] == (1280, 720) else 0, str(t["size"]))
+        c.add("contrast ratio (95th vs 5th luminance pct) >= 7", 4, lin(t["contrast_ratio"], 7, 3), "%.1f" % t["contrast_ratio"])
+        c.add("text-bright area 4-40% of pixels", 1, 1 if 0.04 <= t["bright_share"] <= 0.4 else 0.3, "%.1f%%" % (t["bright_share"] * 100))
+        c.add("file < 2 MB", 1, 1 if t["bytes"] < 2e6 else 0)
+        if t["contrast_ratio"] < 7: fix("thumbnail", "contrast %.1f < 7: stronger text/background separation" % t["contrast_ratio"])
+    else:
+        c.skip("thumbnail", 8, "no thumb.png"); critical.append("thumbnail missing (%s)" % tp)
+
+    per = {k: {"score": round(cr.score(), 2), "max": WEIGHTS[k], "checks": [{"name": n, "weight": w_, "fraction": round(f, 2), "note": nt} for n, w_, f, nt in cr.checks],
+               "skipped": [{"name": n, "reason": why} for n, _w, why in cr.skipped]} for k, cr in crit.items()}
+    total = sum(x["score"] for x in per.values()); skipped = [("%s: %s" % (k, s["name"]), s["reason"]) for k, x in per.items() for s in x["skipped"]]
+    incomplete = bool(skipped)
+    status = "pass" if total >= threshold and not critical and not incomplete else "qc_failed"
+    if incomplete: fix("run", "incomplete: %s (publish requires a complete post-render QC run)" % "; ".join("%s (%s)" % s for s in skipped))
+    return {"file": mp4, "gate": "post", "lang": lang, "score": round(total, 1), "threshold": threshold, "criteria": per, "critical": critical, "fixes": fixes,
+            "measurements": meas, "incomplete": incomplete, "skipped": skipped, "status": status}
+
+
+def main(argv):
+    o = {"script": None, "srt": None, "thumb": None, "words": None, "json": None, "model": "small", "thr": THRESHOLD, "asr": True, "short": False, "allow_incomplete": False}
+    files = []; i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("--script", "--srt", "--thumb", "--words", "--json", "--asr-model", "--threshold"):
+            k = {"--asr-model": "model", "--threshold": "thr"}.get(a, a[2:]); o[k] = float(argv[i + 1]) if a == "--threshold" else argv[i + 1]; i += 1
+        elif a == "--no-asr": o["asr"] = False
+        elif a == "--short": o["short"] = True
+        elif a == "--allow-incomplete": o["allow_incomplete"] = True
+        else: files.append(a)
+        i += 1
+    if len(files) != 1: print(__doc__); return 2
+    mp4 = files[0]; base = re.sub(r"\.mp4$", "", mp4)
+    slug_lang = os.path.basename(base)
+    o["script"] = o["script"] or next((p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "render", "long", slug_lang + ".json"),) if os.path.exists(p)), None)
+    o["srt"] = o["srt"] or (base + ".srt"); o["words"] = o["words"] or (base + ".words.json")
+    r = evaluate(mp4, o["script"], o["srt"], o["thumb"], o["words"], o["model"], o["asr"], o["short"], o["thr"])
+    if o["allow_incomplete"] and r["incomplete"] and r["score"] >= o["thr"] and not r["critical"]: r["status"] = "pass"; r["fixes"].append("[run] passed ONLY because --allow-incomplete (debug)")
+    print("%s  POST %.1f/100 (min %g) -> %s%s" % (os.path.basename(mp4), r["score"], o["thr"], r["status"].upper(), "  [INCOMPLETE]" if r["incomplete"] else ""))
+    for k, v in r["criteria"].items(): print("   %-10s %5.1f / %d%s" % (k, v["score"], v["max"], ("   skipped: " + ", ".join(s["name"] for s in v["skipped"])) if v["skipped"] else ""))
+    for x in r["critical"]: print("   CRITICAL:", x)
+    for x in r["fixes"]: print("   fix:", x)
+    if o["json"]: json.dump(r, open(o["json"], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    sm = os.environ.get("GITHUB_STEP_SUMMARY")
+    if sm:
+        with open(sm, "a", encoding="utf-8") as fh:
+            fh.write("### QC post `%s` — %.1f/100 — **%s**\n%s\n\n" % (os.path.basename(mp4), r["score"], r["status"], "\n".join("- " + x for x in (["CRITICAL: " + c for c in r["critical"]] + r["fixes"])[:30])))
+    return 0 if r["status"] == "pass" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

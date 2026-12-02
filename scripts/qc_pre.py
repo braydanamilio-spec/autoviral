@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""PRE-render QC gate (docs/QC-GATES.md). Scores a script JSON 0-100 with a transparent rubric. Stdlib only, no network.
+  python3 scripts/qc_pre.py render/long/<slug>.<lang>.json [more.json ...] [--judge judge.json] [--json out.json] [--threshold 92]
+Exit 0 = pass (score >= threshold and no critical fail), 1 = qc_failed (fix list printed), 2 = usage error.
+Optional script fields (see docs/QC-GATES.md): format, value_types[], sources[{url,verified,claim}], disclosure, scene.src / scene.layer."""
+import json, os, re, sys, glob
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(REPO, "pipeline"))
+try:
+    import common as C
+except Exception:                                    # keep the gate runnable even without pipeline/
+    import unicodedata
+    class C:                                         # minimal stand-in
+        LANGS = ["en", "vi", "pt-BR", "de", "fr"]
+        @staticmethod
+        def fold(s):
+            s = unicodedata.normalize("NFKD", (s or "").lower())
+            return "".join(c for c in s if not unicodedata.combining(c)).replace("đ", "d")
+        @staticmethod
+        def words(s): return re.findall(r"[^\W_]+", C.fold(s))
+try:
+    import gates as G                                # reuse banned/filler/format lists and variety constants from the news pipeline
+    BANNED, FILLER, FORMATS = G.BANNED, G.FILLER, G.FORMATS
+    SKELETON_MAX, FORMAT_COOLDOWN, HIST_N = G.SKELETON_MAX, G.FORMAT_COOLDOWN, G.HIST_N
+    CLICKBAIT = G.G["clickbait"]; STOP = G.G["stopwords"]
+except Exception:
+    BANNED = {"en": ["guaranteed returns", "financial advice", "miracle", "make money fast"]}
+    FILLER = ["in today's fast-paced", "game-changer", "delve into", "unlock the power", "in conclusion,"]
+    FORMATS = ["case_study", "comparison", "teardown", "troubleshooting", "myth_vs_fact", "benchmark", "qa", "mini_project", "decision_tree", "mistakes", "glossary", "explainer"]
+    SKELETON_MAX, FORMAT_COOLDOWN, HIST_N = 2, 3, 10
+    CLICKBAIT = {"en": []}; STOP = {}
+
+WEIGHTS = {"new_value": 15, "depth": 12, "sources": 15, "hook": 12, "structure": 10, "variety": 10, "language": 8, "scene_purpose": 10, "compliance": 8}
+assert sum(WEIGHTS.values()) == 100
+THRESHOLD = 92
+WPM = {"en": 150, "vi": 165, "pt-BR": 160, "de": 140, "fr": 150}   # spoken words/min for duration estimates (tempo 1.15 already in voice chain)
+LONG_TEMPLATES = {"title", "stat", "flow", "points", "compare", "meter", "quote"}
+STOCK_KEYS = {"stock", "bg_video", "broll", "b_roll", "pexels", "pixabay", "video_url", "keyword_video"}
+DEEP_RE = re.compile(r"(?i)(go deeper|deep dive|under the hood|expert|inside|internals|bên trong|chuyên sâu|nâng cao|por dentro|aprofund|expert|tiefer|innen|en profondeur|dans les coulisses|coulisses)")
+RECAP_RE = re.compile(r"(?i)(recap|summary|next|do this|try|checklist|tóm lại|tóm tắt|mẹo|làm ngay|hãy thử|resumo|próximo|dica|fazer|fazit|nächste|tipp|jetzt|résumé|prochaine|astuce|conseil)")
+DISCLOSE_RE = re.compile(r"(?i)(ai[- ]generated|synthetic|ai voice|ai-voice|giọng (đọc )?ai|giọng nói (do )?ai|voz (gerada|sintética)|ia\b.{0,30}voz|ki-stimme|synthetische|voix (de synthèse|générée|ia)|voz de ia)")
+HOOK_PATTERNS = [r"\?", r"\d", r"(?i)\b(never|nobody|stop|wrong|myth|but|actually|không phải|chưa bao giờ|đừng|nhưng|nunca|ninguém|mas|errado|nie|niemand|aber|falsch|jamais|personne|mais|faux)\b"]
+SOURCE_HOSTS_PREF = re.compile(r"(?i)(docs?\.|developer\.|github\.com|arxiv\.org|openai\.com|anthropic\.com|google|microsoft|aws\.amazon|learn\.|\.gov|\.edu|ietf\.org|w3\.org|huggingface\.co)")
+
+
+def sent_split(t): return [x for x in re.split(r"(?<=[.!?…])\s+", (t or "").strip()) if x]
+def nwords(t): return len(re.findall(r"\w+", t or "", re.U))
+
+
+def load(path):
+    S = json.load(open(path, encoding="utf-8"))
+    if "chapters" in S:                              # long-form
+        kind, chaps = "long", S["chapters"]
+        scenes = [dict(sc, _ch=i, _chtitle=ch.get("title", ""), _intro=bool(ch.get("intro"))) for i, ch in enumerate(chaps) for sc in ch.get("scenes", [])]
+    else:                                            # short
+        kind, scenes = "short", [dict(sc, _ch=0, _chtitle="", _intro=(i == 0)) for i, sc in enumerate(S.get("scenes", []))]
+        chaps = [{"title": "", "scenes": S.get("scenes", [])}]
+    return S, kind, chaps, scenes
+
+
+def visible_text(sc):
+    out = []
+    def walk(v):
+        if isinstance(v, str): out.append(v)
+        elif isinstance(v, list): [walk(x) for x in v]
+        elif isinstance(v, dict): [walk(x) for k, x in v.items() if not k.startswith("_") and k not in ("say", "src", "layer")]
+    walk({k: v for k, v in sc.items() if k not in ("v", "say")}); return " ".join(out)
+
+
+class Crit:
+    """One rubric criterion = list of (name, weight, fraction 0-1, note). Critical fails are collected separately."""
+    def __init__(s, key): s.key, s.checks = key, []
+    def add(s, name, w, frac, note=""): s.checks.append((name, w, max(0.0, min(1.0, frac)), note))
+    def score(s):
+        tw = sum(w for _, w, _, _ in s.checks) or 1
+        return WEIGHTS[s.key] * sum(w * f for _, w, f, _ in s.checks) / tw
+
+
+def history(lang, slug, base=None):
+    """Last HIST_N other scripts in the same language (render/long/*.<lang>.json), newest mtime first -> variety baseline."""
+    rows = []
+    for p in glob.glob(os.path.join(base or os.path.join(REPO, "render", "long"), "*.%s.json" % lang)):
+        if os.path.basename(p).startswith(slug + "."): continue
+        try: S, kind, _c, sc = load(p)
+        except Exception: continue
+        rows.append((os.path.getmtime(p), p, S, sc))
+    rows.sort(reverse=True)
+    return [{"p": p, "title": S.get("title", ""), "format": S.get("format", ""), "first": sent_split((sc[0].get("say") if sc else ""))[:1] and sent_split(sc[0].get("say"))[0] or "",
+             "skeleton": [s.get("v") for s in sc]} for _m, p, S, sc in rows[:HIST_N]]
+
+
+def evaluate(path, hist_base=None, judge=None):
+    S, kind, chaps, scenes = load(path)
+    lang = S.get("lang", "en"); slug = os.path.basename(path).split(".")[0]
+    says = [sc.get("say", "") for sc in scenes]
+    allsay = " ".join(says)
+    nw = nwords(allsay); est_min = nw / WPM.get(lang, 150) / 1.0
+    crit, critical, fixes = {}, [], []
+    def C_(k): crit[k] = Crit(k); return crit[k]
+    def fix(c, msg): fixes.append("[%s] %s" % (c, msg))
+
+    # ---- new value (15)
+    c = C_("new_value")
+    vt = [v for v in S.get("value_types", []) if isinstance(v, str)]
+    c.add("declared value types >=2", 5, len(set(vt)) / 2, "%d declared" % len(set(vt)))
+    if len(set(vt)) < 2: fix("new_value", "add top-level value_types (>=2 of: analysis, own_benchmark, runnable_code, decision_framework, pitfalls, calculation, comparison_table, checklist) and make scenes actually show them")
+    tpl = [sc.get("v") for sc in scenes]
+    ev = {"comparison_table": "compare" in tpl, "calculation": "meter" in tpl or any(re.search(r"\d", str(sc.get("value", ""))) for sc in scenes if sc.get("v") == "stat"),
+          "decision_framework": "compare" in tpl or "flow" in tpl, "runnable_code": any(re.search(r"(?m)^\s*[$>]|```", visible_text(sc)) for sc in scenes),
+          "pitfalls": bool(re.search(r"(?i)(pitfall|mistake|trap|wrong|sai lầm|lỗi|bẫy|armadilha|erro|fehler|falle|erreur|piège)", allsay)), "checklist": "points" in tpl}
+    backed = [t for t in vt if ev.get(t, t in ("analysis", "own_benchmark"))]
+    c.add("declared types are visible in scenes", 6, (len(backed) / max(1, len(vt))) if vt else 0, "backed: %s" % backed)
+    c.add("own evidence (benchmark/code/real numbers)", 4, 1 if ({"own_benchmark", "runnable_code", "calculation"} & set(vt) and any(ev.get(t) for t in ("runnable_code", "calculation"))) else 0)
+    if not ({"own_benchmark", "runnable_code", "calculation"} & set(vt)): fix("new_value", "no own measurement/code/calculation scene: add a tested example or a calculation with stated assumptions")
+
+    # ---- depth layers (12)
+    c = C_("depth")
+    has_plain = bool(chaps) and (chaps[0].get("intro") or kind == "short")
+    deep = [i for i, sc in enumerate(scenes) if sc.get("layer") == "expert" or DEEP_RE.search(sc["_chtitle"])]
+    c.add("plain-language opening", 3, 1 if has_plain else 0)
+    c.add("marked expert layer (chapter title or scene.layer=expert)", 6, min(1, len(deep) / 3.0), "%d expert scenes" % len(deep))
+    if not deep: fix("depth", "no marked expert layer: add a chapter titled 'Go deeper' (or scene layer:'expert') with internals, limits, numbers, cost/security notes")
+    late = bool(deep) and min(deep) >= len(scenes) * 0.35
+    c.add("expert layer comes after the plain explanation", 3, 1 if late else 0)
+
+    # ---- sources (15)
+    c = C_("sources")
+    src = [x for x in S.get("sources", []) if isinstance(x, dict)]
+    good = [x for x in src if str(x.get("url", "")).startswith("https://") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("verified", "")))]
+    pref = [x for x in good if SOURCE_HOSTS_PREF.search(x["url"])]
+    c.add(">=3 sources with https URL + verified date", 7, len(good) / 3.0, "%d valid of %d" % (len(good), len(src)))
+    c.add("primary/official sources", 3, min(1, len(pref) / 2.0))
+    numeric = [sc for sc in scenes if sc.get("v") in ("stat", "meter") or re.search(r"\d", visible_text(sc))]
+    numeric_src = [sc for sc in numeric if sc.get("src") is not None or sc.get("claim_id") is not None]
+    c.add("every number-bearing scene cites a source (scene.src)", 5, (len(numeric_src) / len(numeric)) if numeric else 1, "%d/%d" % (len(numeric_src), len(numeric)))
+    if not good:
+        critical.append("no verifiable sources (CONTENT-STANDARD §1.3: zero on Verifiable blocks publishing)")
+        fix("sources", "add top-level sources[] = {url (https, official docs first), verified:'YYYY-MM-DD', claim} and scene.src on each stat/meter/number scene")
+    elif len(good) < 3: fix("sources", "need >=3 independent sources")
+    if numeric and len(numeric_src) < len(numeric): fix("sources", "scenes with numbers but no src: %s" % [scenes.index(s) for s in numeric if s not in numeric_src][:12])
+
+    # ---- hook (12)
+    c = C_("hook")
+    first = sent_split(says[0])[0] if says and says[0] else ""
+    # first 3 s of spoken audio ~ words/3s
+    w3 = WPM.get(lang, 150) / 60 * 3
+    hits = sum(1 for p in HOOK_PATTERNS if re.search(p, " ".join(sent_split(says[0])[:2]) if says else ""))
+    c.add("first sentence lands within ~3 s (<= %.0f words)" % (w3 * 1.5), 4, 1 if 0 < nwords(first) <= w3 * 1.5 else max(0, 1 - (nwords(first) - w3 * 1.5) / 15), "%d words" % nwords(first))
+    c.add("hook device (question / number / contradiction)", 5, min(1, hits / 2.0), "%d device(s)" % hits)
+    c.add("first scene is visual-purposeful (title/stat with text)", 3, 1 if scenes and scenes[0].get("v") in ("title", "stat", "quote") and visible_text(scenes[0]).strip() else 0)
+    if not first: critical.append("no opening narration")
+    elif nwords(first) > w3 * 1.5: fix("hook", "first sentence has %d words (~%.0fs): cut to <= %d words or split" % (nwords(first), nwords(first) / (w3 / 3), w3 * 1.5))
+    if hits < 2: fix("hook", "open with a question + a concrete number or a contradiction/mistake in the first 2 sentences")
+    if re.match(r"(?i)\s*(hi|hello|hey|welcome|xin chào|chào các bạn|olá|oi|hallo|willkommen|bonjour|salut)\b", first): critical.append("hook starts with a greeting")
+
+    # ---- structure / pacing (10)
+    c = C_("structure")
+    target = (5, 8) if kind == "long" else (0.4, 1.6)
+    c.add("estimated duration %.1f min in %s" % (est_min, target), 3, 1 if target[0] <= est_min <= target[1] else max(0, 1 - abs(est_min - (target[0] if est_min < target[0] else target[1])) / target[0]))
+    nsc = len(scenes); lo, hi = (28, 45) if kind == "long" else (5, 14)
+    c.add("scene count %d in %d-%d" % (nsc, lo, hi), 2, 1 if lo <= nsc <= hi else max(0, 1 - abs(nsc - (lo if nsc < lo else hi)) / hi))
+    wl = [nwords(s) / (WPM.get(lang, 150) / 60) for s in says if s]
+    longest = max(wl) if wl else 0; shortest = min(wl) if wl else 0
+    c.add("no scene longer than 24 s / shorter than 2.5 s of speech", 2, 1 if longest <= 24 and shortest >= 2.5 else 0.4, "max %.0fs min %.1fs" % (longest, shortest))
+    nch = len([ch for ch in chaps if not ch.get("intro")])
+    c.add("chapters 4-8" if kind == "long" else "steps", 1, 1 if (4 <= nch <= 8 or kind == "short") else 0.3)
+    last_ok = bool(scenes) and bool(RECAP_RE.search(says[-1] + " " + scenes[-1]["_chtitle"] + " " + visible_text(scenes[-1])))
+    c.add("ends with recap / next action", 2, 1 if last_ok else 0)
+    if not (target[0] <= est_min <= target[1]): fix("structure", "estimated %.1f min, target %s" % (est_min, target))
+    if not last_ok: fix("structure", "final scene must recap and give the viewer one thing to do next")
+    if est_min < 3 and kind == "long" or est_min > 12 and kind == "long": critical.append("duration %.1f min far outside 5-8 min long-form target" % est_min)
+
+    # ---- variety vs last 10 (10)
+    c = C_("variety")
+    recent = history(lang, slug, hist_base)
+    fmt = S.get("format", "")
+    c.add("format tag from the allowed list", 3, 1 if fmt in FORMATS else 0, fmt or "missing")
+    if fmt not in FORMATS: fix("variety", "set top-level format: one of " + "/".join(FORMATS))
+    cd = [r["format"] for r in recent[:FORMAT_COOLDOWN]]
+    c.add("format not used in last %d items" % FORMAT_COOLDOWN, 2, 0 if fmt and fmt in cd else 1, "recent: %s" % cd)
+    if fmt and fmt in cd: fix("variety", "format %r was used in the last %d scripts" % (fmt, FORMAT_COOLDOWN))
+    sk = [s.get("v") for s in scenes]
+    same = [r for r in recent if r["skeleton"] == sk]
+    # compare template histogram too (skeletons rarely identical): >0.9 sequence similarity
+    import difflib
+    sim = [r for r in recent if difflib.SequenceMatcher(None, r["skeleton"], sk).ratio() > 0.85]
+    c.add("scene-template skeleton differs from recent (< %d similar)" % SKELETON_MAX, 3, 1 if len(sim) < SKELETON_MAX else 0, "%d similar of %d" % (len(sim), len(recent)))
+    if len(sim) >= SKELETON_MAX: fix("variety", "scene-template sequence is >85%% identical to %d of the last %d scripts - change visual types" % (len(sim), len(recent)))
+    ft = set(C.words(first)[:8]); clash = [r for r in recent if ft and set(C.words(r["first"])[:8]) and len(ft & set(C.words(r["first"])[:8])) / len(ft | set(C.words(r["first"])[:8])) >= 0.6]
+    c.add("opening differs from recent openings", 2, 0 if clash else 1)
+    if clash: fix("variety", "first sentence repeats the opening of %s" % os.path.basename(clash[0]["p"]) if "p" in clash[0] else "first sentence repeats a recent opening")
+    runs = max((len(list(g)) for _, g in __import__("itertools").groupby(sk)), default=0)
+    if runs > 2: fix("variety", "same template used %d times in a row" % runs)
+    c.add("no template repeated >2 in a row", 1, 1 if runs <= 2 else 0.3)
+    if not recent: c.checks.append(("no history to compare (baseline run)", 0, 1, ""))
+
+    # ---- language quality (8)
+    c = C_("language")
+    prose = allsay
+    ws = C.words(re.sub(r"https?://\S+", "", prose))
+    ratio = {l: sum(1 for w in ws if w in {C.fold(x) for x in STOP.get(l, [])}) / max(1, len(ws)) for l in C.LANGS if STOP.get(l)}
+    best = max(ratio, key=ratio.get) if ratio else lang
+    right = (not ratio) or (ratio.get(lang, 0) >= 0.05 and not (best != lang and ratio[best] > ratio[lang] * 1.5))
+    c.add("text is really %s (stopword ratio)" % lang, 3, 1 if right else 0, str({k: round(v, 3) for k, v in ratio.items()}))
+    if not right: critical.append("narration does not look like %s" % lang)
+    if lang == "vi":
+        al = sum(ch.isalpha() for ch in prose) or 1
+        dia = sum(1 for ch in prose if ord(ch) > 127 and ch.isalpha()) / al
+        c.add("Vietnamese diacritics present", 1, 1 if dia >= 0.12 else 0, "%.2f" % dia)
+    sl = [nwords(x) for x in sent_split(prose)] or [0]
+    avg = sum(sl) / len(sl)
+    c.add("short sentences (avg <= 18, max <= 32 words)", 2, (1 if avg <= 18 else max(0, 1 - (avg - 18) / 10)) * (1 if max(sl) <= 32 else 0.6), "avg %.1f max %d" % (avg, max(sl)))
+    if avg > 18 or max(sl) > 32: fix("language", "sentences too long (avg %.1f, max %d): split them" % (avg, max(sl)))
+    bad = [sc for sc in says if sc and not re.search(r"[.!?…。]$", sc.strip())]
+    c.add("each narration ends with punctuation (TTS pacing)", 1, 1 - len(bad) / max(1, len(says)))
+    if bad: fix("language", "%d narration lines lack final punctuation (TTS pauses)" % len(bad))
+    ph = re.search(r"(?i)(\{\{|\bTODO\b|lorem ipsum|as an ai language model|\[fixture\]|\bTBD\b|xxx)", json.dumps(S, ensure_ascii=False))
+    c.add("no placeholders / leftovers", 1, 0 if ph else 1)
+    if ph: critical.append("placeholder text: %r" % ph.group(0))
+    low = C.fold(allsay + " " + " ".join(visible_text(s) for s in scenes))
+    fl = [f for f in FILLER if C.fold(f) in low]
+    c.add("no AI-filler phrases", 1, 1 if not fl else 0)
+    if fl: fix("language", "filler phrases: %s" % fl)
+
+    # ---- scene purpose (10)
+    c = C_("scene_purpose")
+    stock = [i for i, sc in enumerate(scenes) if STOCK_KEYS & set(sc)]
+    if stock: critical.append("stock/keyword-video scenes %s (Top-1 bar: no generic stock filler)" % stock[:8])
+    c.add("no stock / b-roll keys", 3, 0 if stock else 1)
+    empty = [i for i, sc in enumerate(scenes) if sc.get("v") != "title" and len(visible_text(sc).strip()) < 8]
+    c.add("every scene carries real content on screen", 3, 1 - len(empty) / max(1, nsc), "empty: %s" % empty[:8])
+    if empty: fix("scene_purpose", "scenes with (almost) no on-screen content: %s" % empty[:10])
+    unk = [i for i, sc in enumerate(scenes) if kind == "long" and sc.get("v") not in LONG_TEMPLATES]
+    c.add("known purpose-built templates", 1, 1 - len(unk) / max(1, nsc))
+    diversity = len(set(sk)) / (7.0 if kind == "long" else 4.0)
+    c.add("visual-type diversity", 2, min(1, diversity), "%d types" % len(set(sk)))
+    # visual numbers should be spoken: a number shown but never said = disconnected visual
+    mism = 0
+    for sc in scenes:
+        nums = set(re.findall(r"\d[\d.,]*", visible_text(sc))) - {"1", "2", "3", "4", "5"}
+        spoken = re.sub(r"[^\d]", "", sc.get("say", ""))
+        if nums and not any(re.sub(r"[^\d]", "", n) in spoken or re.sub(r"[^\d]", "", n) == "" for n in nums) and not re.search(r"\d", sc.get("say", "")) and sc.get("v") in ("stat", "meter"): mism += 1
+    c.add("stat/meter numbers are explained in the narration", 1, 1 - mism / max(1, sum(1 for s in scenes if s.get("v") in ("stat", "meter"))))
+
+    # ---- compliance (8)
+    c = C_("compliance")
+    dis = bool(S.get("disclosure")) or bool(DISCLOSE_RE.search(allsay + " " + json.dumps(S.get("meta", {}), ensure_ascii=False)))
+    c.add("AI-voice disclosure (script.disclosure or spoken/meta)", 3, 1 if dis else 0)
+    if not dis: fix("compliance", "add top-level disclosure (text used in description + containsSyntheticMedia=true) or a spoken line")
+    b = [w for w in BANNED.get(lang, []) + BANNED.get("en", []) if C.fold(w) in low]
+    c.add("no banned / financial-advice phrases", 2, 0 if b else 1)
+    if b: critical.append("banned phrases: %s" % b)
+    cb = [w for w in CLICKBAIT.get(lang, []) + CLICKBAIT.get("en", []) if w != "!!!" and C.fold(w) in low]
+    c.add("no clickbait", 1, 0 if cb else 1)
+    if cb: fix("compliance", "clickbait phrases: %s" % cb)
+    c.add("series, ep, title, thumb present", 1, 1 if all(S.get(k) for k in ("series", "ep", "title")) and (kind == "short" or S.get("thumb")) else 0)
+    if re.search(r"(?i)\b(official partner|sponsored by|in partnership with)\b", low): critical.append("implies partnership/sponsorship")
+
+    per = {k: {"score": round(cr.score(), 2), "max": WEIGHTS[k], "checks": [{"name": n, "weight": w, "fraction": round(f, 2), "note": note} for n, w, f, note in cr.checks]} for k, cr in crit.items()}
+    total = sum(v["score"] for v in per.values())
+    judge_info = None
+    if judge:                                        # human/Opus review: per criterion keep the LOWER of deterministic and judge score
+        jc = judge.get("criteria", {})
+        for k in per:
+            if k in jc:
+                js = max(0, min(1, float(jc[k].get("score", 0)) / float(jc[k].get("max", WEIGHTS[k]))))
+                per[k]["judge"] = round(js * WEIGHTS[k], 2); per[k]["score"] = round(min(per[k]["score"], js * WEIGHTS[k]), 2)
+                for m in jc[k].get("fixes", []): fixes.append("[%s/judge] %s" % (k, m))
+        total = sum(v["score"] for v in per.values())
+        critical += ["judge: " + x for x in judge.get("critical", [])]
+        judge_info = {"model": judge.get("model"), "reviewed": judge.get("reviewed")}
+    return {"file": path, "kind": kind, "lang": lang, "gate": "pre", "score": round(total, 1), "threshold": THRESHOLD, "criteria": per, "critical": critical,
+            "fixes": fixes, "judge": judge_info, "stats": {"scenes": nsc, "words": nw, "est_min": round(est_min, 2)},
+            "status": "pass" if total >= THRESHOLD and not critical else "qc_failed" if total < THRESHOLD or critical else "pass"}
+
+
+def main(argv):
+    thr = THRESHOLD; out = None; judge = None; files = []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--threshold": thr = float(argv[i + 1]); i += 1
+        elif a == "--json": out = argv[i + 1]; i += 1
+        elif a == "--judge": judge = json.load(open(argv[i + 1], encoding="utf-8")); i += 1
+        else: files.append(a)
+        i += 1
+    if not files: print(__doc__); return 2
+    res = []; rc = 0
+    for f in files:
+        r = evaluate(f, judge=judge); r["threshold"] = thr
+        r["status"] = "pass" if r["score"] >= thr and not r["critical"] else "qc_failed"
+        res.append(r); rc |= r["status"] != "pass"
+        print("%s  PRE %.1f/100 (min %g) -> %s%s" % (os.path.basename(f), r["score"], thr, r["status"].upper(), "" if judge else "  [deterministic only; LLM judge not applied]"))
+        for k, v in r["criteria"].items(): print("   %-14s %5.1f / %d" % (k, v["score"], v["max"]))
+        for x in r["critical"]: print("   CRITICAL:", x)
+        for x in r["fixes"]: print("   fix:", x)
+    if out: json.dump(res if len(res) > 1 else res[0], open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    sm = os.environ.get("GITHUB_STEP_SUMMARY")
+    if sm:
+        with open(sm, "a", encoding="utf-8") as fh:
+            for r in res: fh.write("### QC pre `%s` — %.1f/100 — **%s**\n%s\n\n" % (os.path.basename(r["file"]), r["score"], r["status"], "\n".join("- " + x for x in (["CRITICAL: " + c for c in r["critical"]] + r["fixes"])[:30])))
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

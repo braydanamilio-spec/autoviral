@@ -9,6 +9,7 @@ on:
       langs: { description: 'space-separated langs: pt-BR en de fr vi', default: 'en' }
       shards: { description: 'TTS shards per video (1-8). Qwen3 (de) needs ~50 min on 1 shard -> use 4', default: '1' }
       words: { description: 'also produce word timestamps (faster-whisper) for non-ElevenLabs voices', default: 'false' }
+      qc: { description: 'QC gates (docs/QC-GATES.md): enforce = pre/post score >= 92 required | report = print scores, never block (debug only)', default: 'enforce' }
       draft: { description: 'SILENT DRAFT: skip all TTS (no voice, no cost), render layout/subtitles with estimated timing; for visual review only', default: 'false' }
 permissions: { contents: read }
 jobs:
@@ -39,6 +40,17 @@ jobs:
           print("shardmatrix=" + json.dumps({"include": [dict(p, shard=i) for p in pairs if not p["hero"] for i in range(n)]}))
           print("par=" + ("1" if any(p["hero"] for p in pairs) else "20")); print("month=" + time.strftime("%Y-%m"))
           PY
+      - name: QC gate PRE-render (script score >= 92, no critical fail; docs/QC-GATES.md)
+        env: { LANGS: "${{ inputs.langs }}", SLUGS: "${{ inputs.slug }}", QC: "${{ inputs.qc }}" }
+        run: |
+          mkdir -p out/qc; rc=0
+          for s in $SLUGS; do for l in $LANGS; do
+            python3 scripts/qc_pre.py "render/long/$s.$l.json" --json "out/qc/pre-$s.$l.json" || rc=1
+          done; done
+          if [ "$rc" != 0 ] && [ "$QC" != report ]; then echo "::error::qc_failed (pre-render): fix list above / in the step summary"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qc-pre, path: out/qc, if-no-files-found: ignore, retention-days: 14 }
   tts:
     needs: plan
     if: ${{ inputs.draft != 'true' }}
@@ -126,9 +138,33 @@ jobs:
             out/long/*.thumb.png
             out/long/*.words.json
           retention-days: 14
-  store-drive:       # final videos only (never silent drafts): shared Lexkite Drive pool, Lexkite Library/AutoViral/<lang>/<slug>/ ; skips softly without LEXKITE_DRIVE_CLI_KEY
+  qc-post:           # POST-render gate on the final mp4: score >= 92 and no critical fail, else qc_failed (nothing is stored/published). Skipped for silent drafts.
     needs: [plan, render]
     if: ${{ always() && inputs.draft != 'true' && needs.render.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", QC: "${{ inputs.qc }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: "qc-whisper-small-v1" }
+      - uses: actions/download-artifact@v4
+        with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu && pip install -q pillow faster-whisper
+      - name: QC gate POST-render (loudness, silence, ASR CER, subtitle sync, layout, frames, brand, thumbnail)
+        run: |
+          mkdir -p out/qc
+          python3 scripts/qc_post.py "out/long/$SLUG.$LANG_.mp4" --script "render/long/$SLUG.$LANG_.json" --json "out/qc/post-$SLUG.$LANG_.json" || rc=$?
+          if [ "${rc:-0}" != 0 ] && [ "$QC" != report ]; then echo "::error::qc_failed (post-render): see fix list"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "qc-post-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc, if-no-files-found: ignore, retention-days: 14 }
+  store-drive:       # final videos only (never silent drafts): shared Lexkite Drive pool, Lexkite Library/AutoViral/<lang>/<slug>/ ; skips softly without LEXKITE_DRIVE_CLI_KEY
+    needs: [plan, render, qc-post]
+    if: ${{ always() && inputs.draft != 'true' && needs.render.result == 'success' && needs.qc-post.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }

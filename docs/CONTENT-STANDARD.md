@@ -30,3 +30,6 @@ Owner: "kêu viết chất lượng mà bài nào cũng na ná cùng 1 motif". A
 - Rotate **openings** (situation, surprising number, question, mistake, quote from docs) and **structures** (no fixed "checklist + 4 bullets" pattern; checklists only when the topic is truly a checklist, max 1 in 5 pieces).
 - Rotate **visual types**: screenshots, diagrams, tables, code diffs, charts, before/after; not the same card layout.
 - Gate: before publishing, compare against the last 10 items (title pattern, first sentence, section skeleton, format tag); if 3+ share the skeleton, rewrite. Record `format:` in front matter.
+
+## Top-1 bar for video (owner rule, 2026-12-02)
+Target is the best explainer in the world on each topic, not "good enough automation". Therefore: no generic stock-footage filler, no auto "keyword -> video" tools (e.g. MoneyPrinterTurbo-style) as the main look; every scene must be purpose-built (real screen captures, original diagrams/animations, verified numbers) and pass the rubric. Stock b-roll or music only as a minor, licensed accent, never as the core.
