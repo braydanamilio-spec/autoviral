@@ -146,17 +146,19 @@ def s_compare(c, sc, u):
         x0 = MX + k * (W - 2 * MX) / 2 + (0 if k == 0 else 30); x1 = x0 + (W - 2 * MX) / 2 - 30
         a = ease(u * 3 - k * .5)
         c.box(x0, 260, x1, 840, col, a, fill=(12, 20, 38), r=26, name=f"p{k}", ticks=True)
-        f = fit_font(c.d, S["title"], 54, x1 - x0 - 60, True)
+        f = fit_font(c.d, S["title"], 66, x1 - x0 - 60, True)
         c.text(S["title"], (x0 + x1) / 2, 290, f, col, a, "c", name=f"p{k}.title", parent=f"p{k}")
-        fi, _, _ = fit_wrap(c, " ".join(S["items"]), (40, 36, 32), x1 - x0 - 120, 99)
-        y = 390
+        fi, _, _ = fit_wrap(c, " ".join(S["items"]), (52, 48, 44, 40, 36), x1 - x0 - 120, 99)
+        lh = int(fi.size * 1.3); tot = sum(lh * len(wrap(c.d, it, fi, x1 - x0 - 110)) + 30 for it in S["items"]) - 30
+        y = 410 + max(0, (410 - tot) // 2)
         for i, it in enumerate(S["items"]):
             ls = wrap(c.d, it, fi, x1 - x0 - 110)
             ai = ease(u * 3 - k * .5 - .4 - i * .3)
-            c.d.ellipse((x0 + 34, y + 14, x0 + 50, y + 30), fill=mix(col, ai))
-            c.reg(f"p{k}.dot{i}", (x0 + 34, y + 14, x0 + 50, y + 30), f"p{k}")
-            for j, l in enumerate(ls): c.text(l, x0 + 72, y + 52 * j, fi, C["white"], ai, glow=False, name=f"p{k}.i{i}.{j}", parent=f"p{k}")
-            y += 52 * len(ls) + 26
+            dy = fi.size // 2 - 4
+            c.d.ellipse((x0 + 34, y + dy, x0 + 54, y + dy + 20), fill=mix(col, ai))
+            c.reg(f"p{k}.dot{i}", (x0 + 34, y + dy, x0 + 54, y + dy + 20), f"p{k}")
+            for j, l in enumerate(ls): c.text(l, x0 + 76, y + lh * j, fi, C["white"], ai, glow=False, name=f"p{k}.i{i}.{j}", parent=f"p{k}")
+            y += lh * len(ls) + 30
 
 def s_meter(c, sc, u):
     col = C[sc.get("color", "cyan")]; pct = sc["pct"] * ease(u * 1.2)
@@ -180,10 +182,10 @@ def s_meter(c, sc, u):
 def s_quote(c, sc, u):
     a = ease(u * 3)
     c.box(200, 240, W - 200, 780, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
-    c.text(sc.get("tag", "KEY IDEA"), 250, 275, font(30, True, True), C["green"], a, glow=False, name="tag", parent="card")
-    f, ls, _ = fit_wrap(c, sc["text"], (68, 60, 52, 46), W - 2 * 200 - 120, 5)
-    y = 510 - 40 * len(ls) + 20
-    for j, l in enumerate(ls): c.text(l, W / 2, y + 82 * j, f, C["white"], ease(u * 3 - .3 - j * .25), "c", name=f"q{j}", parent="card")
+    c.text(sc.get("tag", "KEY IDEA"), 250, 285, font(40, True, True), C["green"], a, glow=False, name="tag", parent="card")
+    f, ls, _ = fit_wrap(c, sc["text"], (92, 84, 76, 68, 60, 52), W - 2 * 200 - 120, 4)
+    lh = int(f.size * 1.3); y = 520 - lh * len(ls) / 2 + 30
+    for j, l in enumerate(ls): c.text(l, W / 2, y + lh * j, f, C["white"], ease(u * 3 - .3 - j * .25), "c", name=f"q{j}", parent="card")
 
 def s_chapter(c, sc, u):    # auto-generated chapter card
     col = CH_COL[sc["idx"] % 8]; a = ease(u * 3)
@@ -249,6 +251,7 @@ def _hf_base(sc, idx, u):
     return Image.open(f).convert("RGB") if os.path.exists(f) else None
 
 def paint(S, sc, u, sub=None, frac=0.0, ticks=()):
+    R.VI_MODE = S.get("lang") != "en"   # non-English: HUD/labels use the sans face (Menlo/DejaVu-mono lack tone-mark glyphs)
     hf = _hf_base(sc, sc.get("_i"), u) if HF_FRAMES and sc.get("_i") is not None and sc["v"] in P else None
     c = Cv(hf if hf is not None else BGIM.copy())
     if hf is None:
@@ -268,6 +271,7 @@ def check_script(path):
 
 # ---------- thumbnail 1280x720 ----------
 def thumbnail(S, out):
+    R.VI_MODE = S.get("lang") != "en"
     TW, TH = 1280, 720; th = S["thumb"]
     im = Image.new("RGB", (TW, TH), R.BG); g = Image.new("RGB", (TW, TH), (0, 0, 0)); gd = ImageDraw.Draw(g)
     gd.ellipse((-100, -100, 900, 700), fill=(16, 52, 78)); gd.ellipse((700, 250, 1500, 900), fill=(52, 24, 84))

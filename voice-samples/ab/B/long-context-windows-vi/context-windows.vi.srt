@@ -1,0 +1,404 @@
+1
+00:00:00,000 --> 00:00:02,124
+Vì sao AI quên bạn vừa nói gì sau mười tin nhắn?
+
+2
+00:00:02,124 --> 00:00:02,743
+Nó không hỏng.
+
+3
+00:00:02,743 --> 00:00:05,222
+Nó đang chạy đúng thiết kế, và đây là cách nó hoạt động.
+
+4
+00:00:05,722 --> 00:00:06,487
+Đây là lộ trình.
+
+5
+00:00:06,487 --> 00:00:08,494
+Đầu tiên, cửa sổ ngữ cảnh thực chất là gì.
+
+6
+00:00:08,494 --> 00:00:10,310
+Sau đó là token, đơn vị dùng để đo nó.
+
+7
+00:00:10,310 --> 00:00:12,173
+Rồi chuyện gì xảy ra bên trong mô hình.
+
+8
+00:00:12,173 --> 00:00:14,897
+Và cuối cùng, cách làm việc cùng nó thay vì chống lại nó.
+
+9
+00:00:17,364 --> 00:00:19,686
+Mô hình ngôn ngữ không nhớ cuộc trò chuyện của bạn.
+
+10
+00:00:19,686 --> 00:00:22,645
+Mỗi lần bạn bấm gửi, ứng dụng gói toàn bộ cuộc trò chuyện từ đầu.
+
+11
+00:00:22,645 --> 00:00:25,012
+Rồi nó đưa lại cho mô hình, bắt đầu lại từ số không.
+
+12
+00:00:25,512 --> 00:00:27,017
+Hãy nghĩ nó như một cuốn sổ nháp.
+
+13
+00:00:27,017 --> 00:00:30,437
+Tin nhắn của bạn, câu trả lời, các tệp bạn dán đều được ghi lên cuốn sổ đó.
+
+14
+00:00:30,437 --> 00:00:31,942
+Chỉ dẫn ẩn của ứng dụng cũng vậy.
+
+15
+00:00:31,942 --> 00:00:34,358
+Mô hình đọc toàn bộ cuốn sổ, rồi viết phần tiếp theo.
+
+16
+00:00:34,858 --> 00:00:36,871
+Kích thước cuốn sổ đó chính là cửa sổ ngữ cảnh.
+
+17
+00:00:36,871 --> 00:00:39,570
+Đó là lượng văn bản tối đa mô hình nhìn được trong một yêu cầu.
+
+18
+00:00:39,570 --> 00:00:42,311
+Thứ gì nằm ngoài giới hạn thì với mô hình coi như không tồn tại.
+
+19
+00:00:42,811 --> 00:00:44,731
+Vậy bộ nhớ và ngữ cảnh là hai thứ khác nhau.
+
+20
+00:00:44,731 --> 00:00:47,043
+Con người nhớ chuyện tuần trước mà không cần đọc lại.
+
+21
+00:00:47,043 --> 00:00:48,919
+Mô hình chỉ biết những gì đang nằm trên sổ.
+
+22
+00:00:48,919 --> 00:00:51,929
+Các tính năng gọi là bộ nhớ chỉ lưu vài ghi chú ngắn rồi dán lại vào.
+
+23
+00:00:54,127 --> 00:00:55,968
+Cửa sổ không được đo bằng từ hay chữ cái.
+
+24
+00:00:55,968 --> 00:00:56,955
+Nó được đo bằng token.
+
+25
+00:00:56,955 --> 00:00:59,334
+Bộ tách token cắt văn bản của bạn thành các mảnh nhỏ.
+
+26
+00:00:59,334 --> 00:01:01,579
+Mỗi mảnh ứng với một con số mà mô hình xử lý được.
+
+27
+00:01:02,079 --> 00:01:05,977
+Trong tiếng Anh, một token trung bình khoảng bốn ký tự, tức khoảng ba phần tư một từ.
+
+28
+00:01:05,977 --> 00:01:09,326
+Vậy một nghìn token là chừng bảy trăm năm mươi từ, khoảng một trang rưỡi.
+
+29
+00:01:09,826 --> 00:01:10,403
+Hãy tính thử.
+
+30
+00:01:10,403 --> 00:01:12,091
+Giả sử cửa sổ là hai trăm nghìn token.
+
+31
+00:01:12,091 --> 00:01:15,601
+Bạn dán một tài liệu năm mươi nghìn token, và đã chat được ba mươi nghìn token.
+
+32
+00:01:15,601 --> 00:01:18,844
+Còn lại một trăm hai mươi nghìn token cho câu trả lời và mọi thứ sắp tới.
+
+33
+00:01:18,844 --> 00:01:20,754
+Đây là phép tính bạn nên làm trước khi dán.
+
+34
+00:01:21,254 --> 00:01:22,937
+Từ phổ biến thường chỉ là một token.
+
+35
+00:01:22,937 --> 00:01:25,367
+Từ hiếm, tên riêng và code bị chặt thành nhiều mảnh.
+
+36
+00:01:25,367 --> 00:01:27,237
+Con số và emoji cũng có thể tốn bất ngờ.
+
+37
+00:01:27,737 --> 00:01:28,793
+Ngôn ngữ cũng quan trọng.
+
+38
+00:01:28,793 --> 00:01:30,779
+Bộ tách token chủ yếu được xây quanh tiếng Anh.
+
+39
+00:01:30,779 --> 00:01:33,272
+Nên nhiều ngôn ngữ khác cần nhiều token hơn cho cùng một ý.
+
+40
+00:01:33,272 --> 00:01:36,863
+Cùng một tin nhắn bằng tiếng Việt hay tiếng Bồ Đào Nha có thể chiếm nhiều cửa sổ hơn.
+
+41
+00:01:37,363 --> 00:01:38,405
+Và cửa sổ là dùng chung.
+
+42
+00:01:38,405 --> 00:01:41,617
+Câu hỏi, tệp, lịch sử và câu trả lời đang viết đều tính vào cùng một tổng.
+
+43
+00:01:41,617 --> 00:01:44,264
+Một câu trả lời rất dài sẽ để lại ít chỗ cho mọi thứ còn lại.
+
+44
+00:01:44,764 --> 00:01:48,637
+Các mô hình suy nghĩ từng bước trước khi trả lời cũng tốn token cho phần suy nghĩ đó.
+
+45
+00:01:48,637 --> 00:01:52,829
+Token suy luận chiếm chỗ y như văn bản thường, nên câu hỏi khó có thể ngốn cửa sổ rất nhanh.
+
+46
+00:01:54,671 --> 00:01:56,931
+Bên trong mô hình có một cơ chế gọi là attention.
+
+47
+00:01:56,931 --> 00:02:00,344
+Nó cho phép mỗi token nhìn các token khác để quyết định cái gì quan trọng.
+
+48
+00:02:00,344 --> 00:02:03,019
+Nhờ vậy từ nó được nối đúng với danh từ cách đó nhiều câu.
+
+49
+00:02:03,519 --> 00:02:04,643
+Điều này mạnh nhưng đắt.
+
+50
+00:02:04,643 --> 00:02:08,906
+Nếu làm ngây thơ, so mỗi token với mọi token khác thì chi phí tăng theo bình phương độ dài.
+
+51
+00:02:08,906 --> 00:02:11,249
+Văn bản gấp đôi thì phần việc đó tăng gần gấp bốn.
+
+52
+00:02:11,749 --> 00:02:13,949
+Các kỹ sư chống lại điều này bằng nhiều mẹo khéo.
+
+53
+00:02:13,949 --> 00:02:17,811
+Attention tối ưu, lưu đệm kết quả trung gian và các phương pháp thưa đều giảm chi phí.
+
+54
+00:02:17,811 --> 00:02:20,101
+Nhưng đầu vào dài vẫn chậm và đắt hơn đầu vào ngắn.
+
+55
+00:02:20,601 --> 00:02:21,461
+Bộ đệm cũng có giá.
+
+56
+00:02:21,461 --> 00:02:24,718
+Để khỏi tính lại quá khứ, mô hình lưu giá trị trung gian cho từng token.
+
+57
+00:02:24,718 --> 00:02:27,974
+Bộ nhớ đó tăng theo độ dài cuộc trò chuyện và phải nằm trên card đồ họa.
+
+58
+00:02:28,474 --> 00:02:29,365
+Đây là phần bất ngờ.
+
+59
+00:02:29,365 --> 00:02:32,261
+Một mô hình có thể nhận cửa sổ khổng lồ mà vẫn dùng nó không đều.
+
+60
+00:02:32,261 --> 00:02:34,355
+Các nghiên cứu về prompt dài cho thấy một điều.
+
+61
+00:02:34,355 --> 00:02:37,652
+Mô hình dùng thông tin ở đầu và cuối tốt hơn những dữ kiện bị chôn ở giữa.
+
+62
+00:02:40,124 --> 00:02:43,619
+Khi cuộc chat dài ra, cuốn sổ đầy dần tin nhắn cũ, ngõ cụt và các lần sửa.
+
+63
+00:02:43,619 --> 00:02:47,777
+Độ chính xác thường giảm khi prompt dài hơn, ngay cả trước khi chạm giới hạn chính thức.
+
+64
+00:02:48,277 --> 00:02:49,408
+Nhiều thứ hỏng cùng lúc.
+
+65
+00:02:49,408 --> 00:02:50,586
+Chỉ dẫn ban đầu bị loãng.
+
+66
+00:02:50,586 --> 00:02:52,001
+Tin nhắn mâu thuẫn làm nó rối.
+
+67
+00:02:52,001 --> 00:02:54,169
+Nội dung không liên quan tranh giành sự chú ý.
+
+68
+00:02:54,169 --> 00:02:56,431
+Và ở giới hạn, phần cũ nhất bị cắt hoặc tóm tắt.
+
+69
+00:02:56,931 --> 00:02:57,965
+Chi phí cũng quan trọng.
+
+70
+00:02:57,965 --> 00:03:00,333
+Hầu hết dịch vụ tính tiền mọi token đầu vào ở mỗi lượt.
+
+71
+00:03:00,333 --> 00:03:04,423
+Cuộc trò chuyện dài nghĩa là bạn trả tiền để gửi lại cùng một lịch sử hết lần này đến lần khác.
+
+72
+00:03:04,423 --> 00:03:05,629
+Và câu trả lời đến chậm hơn.
+
+73
+00:03:06,129 --> 00:03:08,992
+Có một mẹo hữu ích từ phía nhà cung cấp gọi là prompt caching.
+
+74
+00:03:08,992 --> 00:03:12,409
+Nếu phần đầu prompt giữ nguyên, hệ thống có thể dùng lại công việc đã làm.
+
+75
+00:03:12,409 --> 00:03:14,626
+Nhờ vậy các yêu cầu lặp lại rẻ hơn và nhanh hơn.
+
+76
+00:03:15,126 --> 00:03:16,072
+Ba lỗi hay gặp nhất.
+
+77
+00:03:16,072 --> 00:03:17,821
+Dán cả tài liệu khi chỉ cần vài đoạn.
+
+78
+00:03:17,821 --> 00:03:19,050
+Giữ một chat cho mọi việc.
+
+79
+00:03:19,050 --> 00:03:21,083
+Và quên rằng câu trả lời dài cũng ăn token.
+
+80
+00:03:21,083 --> 00:03:23,541
+Tránh ba lỗi này là bạn đã khá hơn đa số người dùng.
+
+81
+00:03:25,596 --> 00:03:27,631
+Thứ nhất, hãy mở chat mới cho mỗi việc mới.
+
+82
+00:03:27,631 --> 00:03:31,797
+Một cuốn sổ sạch tốt hơn một cuốn sổ chen chúc, và không gì từ chủ đề cũ can thiệp được.
+
+83
+00:03:32,297 --> 00:03:35,916
+Thứ hai, khi buộc phải tiếp tục một chat, hãy nhờ mô hình viết bản tóm tắt ngắn.
+
+84
+00:03:35,916 --> 00:03:37,636
+Gồm các quyết định và dữ kiện đến giờ.
+
+85
+00:03:37,636 --> 00:03:39,536
+Sau đó mở chat mới và chỉ dán bản tóm tắt.
+
+86
+00:03:39,536 --> 00:03:41,346
+Bạn giữ được kiến thức và bỏ được nhiễu.
+
+87
+00:03:41,846 --> 00:03:44,190
+Thứ ba, đặt tài liệu quan trọng ở nơi mô hình chú ý.
+
+88
+00:03:44,190 --> 00:03:46,174
+Đặt chỉ dẫn chính ở đầu, đặt câu hỏi ở cuối.
+
+89
+00:03:46,174 --> 00:03:49,015
+Rồi nhắc lại ngắn gọn các quy tắc then chốt trước yêu cầu cuối.
+
+90
+00:03:49,515 --> 00:03:51,997
+Thứ tư, đừng dán cả một thư viện khi bạn chỉ cần vài đoạn.
+
+91
+00:03:51,997 --> 00:03:56,063
+Hệ thống truy xuất tìm trong tài liệu của bạn trước, rồi chỉ gửi các đoạn liên quan vào cửa sổ.
+
+92
+00:03:56,563 --> 00:03:59,944
+Và hãy nhớ, cửa sổ lớn hơn là cuốn sổ lớn hơn, không phải bộ não tốt hơn.
+
+93
+00:03:59,944 --> 00:04:01,519
+Nó cho phép bạn đưa vào nhiều hơn.
+
+94
+00:04:01,519 --> 00:04:04,853
+Nhưng chất lượng vẫn phụ thuộc vào thứ bạn đưa vào và vị trí bạn đặt nó.
+
+95
+00:04:06,402 --> 00:04:07,140
+Hãy tóm tắt lại.
+
+96
+00:04:07,140 --> 00:04:10,187
+Mô hình không có bộ nhớ, chỉ có một cuốn sổ được gửi lại mỗi lượt.
+
+97
+00:04:10,187 --> 00:04:14,202
+Kích thước cuốn sổ là cửa sổ ngữ cảnh, đo bằng token, dùng chung cho đầu vào và đầu ra.
+
+98
+00:04:14,702 --> 00:04:16,289
+Vậy hãy giữ chat ngắn và tập trung.
+
+99
+00:04:16,289 --> 00:04:18,147
+Khi nó trôi dạt, tóm tắt rồi bắt đầu lại.
+
+100
+00:04:18,147 --> 00:04:21,049
+Đặt phần quan trọng ở đầu và cuối, và chỉ gửi thứ công việc cần.
+
+101
+00:04:21,049 --> 00:04:24,313
+Nếu video này hữu ích, hãy đăng ký để xem hướng dẫn từng bước tiếp theo.
+

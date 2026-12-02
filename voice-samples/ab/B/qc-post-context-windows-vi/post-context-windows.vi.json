@@ -1,0 +1,283 @@
+{
+ "file": "out/long/context-windows.vi.mp4",
+ "gate": "post",
+ "lang": "vi",
+ "score": 98.1,
+ "threshold": 92,
+ "criteria": {
+  "technical": {
+   "score": 9.11,
+   "max": 10,
+   "checks": [
+    {
+     "name": "resolution 1920x1080",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": "1920x1080"
+    },
+    {
+     "name": "fps 24-30",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": "24.00"
+    },
+    {
+     "name": "h264 + aac",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": "h264/aac"
+    },
+    {
+     "name": "pix_fmt yuv420p (platform compatible)",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": "yuv420p"
+    },
+    {
+     "name": "duration vs script estimate (+-25%)",
+     "weight": 2,
+     "fraction": 0.55,
+     "note": "265 s vs est 447 s"
+    },
+    {
+     "name": "duration in 270-520 s",
+     "weight": 2,
+     "fraction": 0.92,
+     "note": "265 s"
+    }
+   ],
+   "skipped": []
+  },
+  "loudness": {
+   "score": 12.0,
+   "max": 12,
+   "checks": [
+    {
+     "name": "integrated loudness -16 LUFS +-1.5",
+     "weight": 8,
+     "fraction": 1.0,
+     "note": "-17.3 LUFS"
+    },
+    {
+     "name": "true peak <= -1.0 dBTP",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": "-1.2 dBTP"
+    },
+    {
+     "name": "loudness range <= 14 LU",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": "2.1 LU"
+    }
+   ],
+   "skipped": []
+  },
+  "silence": {
+   "score": 8.0,
+   "max": 8,
+   "checks": [
+    {
+     "name": "no silence gap > 1.2 s",
+     "weight": 8,
+     "fraction": 1.0,
+     "note": "0 gap(s): []"
+    }
+   ],
+   "skipped": []
+  },
+  "voice_asr": {
+   "score": 18.0,
+   "max": 18,
+   "checks": [
+    {
+     "name": "voice present (non-silent >= 70% of runtime)",
+     "weight": 5,
+     "fraction": 1.0,
+     "note": "90%"
+    },
+    {
+     "name": "ASR-vs-script CER <= 10% (vi)",
+     "weight": 13,
+     "fraction": 1.0,
+     "note": "CER 8.6%"
+    }
+   ],
+   "skipped": []
+  },
+  "sync": {
+   "score": 9.74,
+   "max": 10,
+   "checks": [
+    {
+     "name": "median subtitle drift <= 0.25 s",
+     "weight": 5,
+     "fraction": 0.95,
+     "note": "0.28 s"
+    },
+    {
+     "name": "p90 drift <= 0.6 s",
+     "weight": 4,
+     "fraction": 1.0,
+     "note": "0.52 s"
+    },
+    {
+     "name": "cues matched to speech >= 90%",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": "99%"
+    }
+   ],
+   "skipped": []
+  },
+  "layout": {
+   "score": 18.0,
+   "max": 18,
+   "checks": [
+    {
+     "name": "sampled frames free of text outside safe area / zone gaps",
+     "weight": 14,
+     "fraction": 1.0,
+     "note": "0/40 frames flagged"
+    },
+    {
+     "name": "no frame collides in >10%% of samples",
+     "weight": 4,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ],
+   "skipped": []
+  },
+  "frames": {
+   "score": 8.0,
+   "max": 8,
+   "checks": [
+    {
+     "name": "no black segment >= 0.4 s",
+     "weight": 5,
+     "fraction": 1.0,
+     "note": "[]"
+    },
+    {
+     "name": "no frozen picture >= 14 s",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": "[]"
+    }
+   ],
+   "skipped": []
+  },
+  "brand": {
+   "score": 8.0,
+   "max": 8,
+   "checks": [
+    {
+     "name": "intro frame (t=1 s) shows series brand in HUD",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": "{'hud_brand_px': 1321, 'mean_luma': 25.4, 'progress_fill': 0.0}"
+    },
+    {
+     "name": "outro frame (last second) shows series brand",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": "{'hud_brand_px': 1348, 'mean_luma': 28.5, 'progress_fill': 1.0}"
+    },
+    {
+     "name": "not black at start/end",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "progress bar complete at the end",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ],
+   "skipped": []
+  },
+  "thumbnail": {
+   "score": 7.3,
+   "max": 8,
+   "checks": [
+    {
+     "name": "1280x720",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": "(1280, 720)"
+    },
+    {
+     "name": "contrast ratio (95th vs 5th luminance pct) >= 7",
+     "weight": 4,
+     "fraction": 1.0,
+     "note": "10.9"
+    },
+    {
+     "name": "text-bright area 4-40% of pixels",
+     "weight": 1,
+     "fraction": 0.3,
+     "note": "3.4%"
+    },
+    {
+     "name": "file < 2 MB",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ],
+   "skipped": []
+  }
+ },
+ "critical": [],
+ "fixes": [
+  "[technical] duration 265 s outside 270-520 s target",
+  "[sync] subtitle drift median 0.28 s / p90 0.52 s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate"
+ ],
+ "measurements": {
+  "duration": 264.93,
+  "lang": "vi",
+  "script_est_s": 447,
+  "lufs": -17.28,
+  "tp": -1.2,
+  "lra": 2.1,
+  "silence_gaps_gt_1_2s": [],
+  "speech_ratio": 0.897,
+  "cer": 0.086,
+  "asr_wpm": 279,
+  "sync_median_s": 0.28,
+  "sync_p90_s": 0.52,
+  "sync_matched": 0.99,
+  "layout_frames": 40,
+  "layout_bad_frames": [],
+  "black": [],
+  "frozen_s": [],
+  "brand": {
+   "intro": {
+    "hud_brand_px": 1321,
+    "mean_luma": 25.4,
+    "progress_fill": 0.0
+   },
+   "outro": {
+    "hud_brand_px": 1348,
+    "mean_luma": 28.5,
+    "progress_fill": 1.0
+   }
+  },
+  "thumb": {
+   "size": [
+    1280,
+    720
+   ],
+   "contrast_ratio": 10.9,
+   "bright_share": 0.034,
+   "stdev": 46.0,
+   "bytes": 170812
+  }
+ },
+ "incomplete": false,
+ "skipped": [],
+ "status": "pass"
+}

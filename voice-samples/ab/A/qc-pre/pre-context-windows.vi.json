@@ -1,0 +1,304 @@
+{
+ "file": "render/long/context-windows.vi.json",
+ "kind": "long",
+ "lang": "vi",
+ "gate": "pre",
+ "score": 96.5,
+ "threshold": 92,
+ "criteria": {
+  "new_value": {
+   "score": 15.0,
+   "max": 15,
+   "checks": [
+    {
+     "name": "declared value types >=2",
+     "weight": 5,
+     "fraction": 1.0,
+     "note": "4 declared"
+    },
+    {
+     "name": "declared types are visible in scenes",
+     "weight": 6,
+     "fraction": 1.0,
+     "note": "backed: ['calculation', 'comparison_table', 'pitfalls', 'decision_framework']"
+    },
+    {
+     "name": "own evidence (benchmark/code/real numbers)",
+     "weight": 4,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ]
+  },
+  "depth": {
+   "score": 12.0,
+   "max": 12,
+   "checks": [
+    {
+     "name": "plain-language opening",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "marked expert layer (chapter title or scene.layer=expert)",
+     "weight": 6,
+     "fraction": 1.0,
+     "note": "5 expert scenes"
+    },
+    {
+     "name": "expert layer comes after the plain explanation",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ]
+  },
+  "sources": {
+   "score": 14.23,
+   "max": 15,
+   "checks": [
+    {
+     "name": ">=3 sources with https URL + verified date",
+     "weight": 7,
+     "fraction": 1.0,
+     "note": "4 valid of 4"
+    },
+    {
+     "name": "primary/official sources",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "every number-bearing scene cites a source (scene.src)",
+     "weight": 5,
+     "fraction": 0.85,
+     "note": "11/13"
+    }
+   ]
+  },
+  "hook": {
+   "score": 9.5,
+   "max": 12,
+   "checks": [
+    {
+     "name": "first sentence lands within ~3 s (<= 12 words)",
+     "weight": 4,
+     "fraction": 1.0,
+     "note": "12 words"
+    },
+    {
+     "name": "hook device (question / number / contradiction)",
+     "weight": 5,
+     "fraction": 0.5,
+     "note": "1 device(s)"
+    },
+    {
+     "name": "first scene is visual-purposeful (title/stat with text)",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ]
+  },
+  "structure": {
+   "score": 10.0,
+   "max": 10,
+   "checks": [
+    {
+     "name": "estimated duration 7.5 min in (5, 8)",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "scene count 30 in 28-45",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "no scene longer than 24 s / shorter than 2.5 s of speech",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": "max 20s min 10.2s"
+    },
+    {
+     "name": "chapters 4-8",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "ends with recap / next action",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ]
+  },
+  "variety": {
+   "score": 10.0,
+   "max": 10,
+   "checks": [
+    {
+     "name": "format tag from the allowed list",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": "explainer"
+    },
+    {
+     "name": "format not used in last 3 items",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": "recent: []"
+    },
+    {
+     "name": "scene-template skeleton differs from recent (< 2 similar)",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": "0 similar of 0"
+    },
+    {
+     "name": "opening differs from recent openings",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "no template repeated >2 in a row",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "no history to compare (baseline run)",
+     "weight": 0,
+     "fraction": 1,
+     "note": ""
+    }
+   ]
+  },
+  "language": {
+   "score": 8.0,
+   "max": 8,
+   "checks": [
+    {
+     "name": "text is really vi (stopword ratio)",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": "{'en': 0.005, 'vi': 0.159, 'pt-BR': 0.031, 'de': 0.002, 'fr': 0.022}"
+    },
+    {
+     "name": "Vietnamese diacritics present",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": "0.30"
+    },
+    {
+     "name": "short sentences (avg <= 18, max <= 32 words)",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": "avg 12.2 max 22"
+    },
+    {
+     "name": "each narration ends with punctuation (TTS pacing)",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "no placeholders / leftovers",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "no AI-filler phrases",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ]
+  },
+  "scene_purpose": {
+   "score": 9.75,
+   "max": 10,
+   "checks": [
+    {
+     "name": "no stock / b-roll keys",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "every scene carries real content on screen",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": "empty: []"
+    },
+    {
+     "name": "known purpose-built templates",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "visual-type diversity",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": "7 types"
+    },
+    {
+     "name": "stat/meter numbers are explained in the narration",
+     "weight": 1,
+     "fraction": 0.75,
+     "note": ""
+    }
+   ]
+  },
+  "compliance": {
+   "score": 8.0,
+   "max": 8,
+   "checks": [
+    {
+     "name": "AI-voice disclosure (script.disclosure or spoken/meta)",
+     "weight": 3,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "no banned / financial-advice phrases",
+     "weight": 2,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "no clickbait",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    },
+    {
+     "name": "series, ep, title, thumb present",
+     "weight": 1,
+     "fraction": 1.0,
+     "note": ""
+    }
+   ]
+  }
+ },
+ "critical": [],
+ "fixes": [
+  "[sources] scenes with numbers but no src: [4, 21]",
+  "[hook] open with a question + a concrete number or a contradiction/mistake in the first 2 sentences"
+ ],
+ "judge": null,
+ "stats": {
+  "scenes": 30,
+  "words": 1230,
+  "est_min": 7.45
+ },
+ "status": "pass"
+}
