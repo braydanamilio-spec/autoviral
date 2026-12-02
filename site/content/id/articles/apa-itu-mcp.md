@@ -6,9 +6,11 @@ date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
 seo_title: Apa Itu MCP dalam AI? Panduan Pemula
+value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+verified: 2026-12-02
 ---
 
-Kalau kamu mengikuti berita AI, kamu pasti pernah melihat huruf **MCP** di samping kata seperti "konektor", "integrasi", dan "agen". Banyak yang bertanya: apa itu MCP? MCP adalah singkatan dari **Model Context Protocol**. Ini adalah standar terbuka yang diperkenalkan Anthropic pada akhir 2024 untuk memberi aplikasi AI satu cara bersama dalam terhubung ke alat dan data. Sejak itu, banyak perusahaan lain dan proyek open source ikut membangun dukungan untuknya.
+Kalau kamu mengikuti berita AI, kamu pasti pernah melihat huruf **MCP** di samping kata seperti "konektor", "integrasi", dan "agen". Banyak yang bertanya: apa itu MCP? MCP adalah singkatan dari **Model Context Protocol**. Ini adalah standar terbuka yang [diumumkan Anthropic pada 25 November 2024](https://www.anthropic.com/news/model-context-protocol) untuk memberi aplikasi AI satu cara bersama dalam terhubung ke alat dan data. Sejak itu, banyak perusahaan lain dan proyek open source ikut membangun dukungan untuknya.
 
 Panduan ini menjelaskan MCP tanpa jargon: masalah apa yang dipecahkannya, bagaimana bagian-bagiannya saling terhubung, tiga konsep utamanya, perbedaan server lokal dan remote, serta kebiasaan keamanan yang kamu perlukan sebelum menyambungkan apa pun.
 
@@ -16,7 +18,7 @@ Panduan ini menjelaskan MCP tanpa jargon: masalah apa yang dipecahkannya, bagaim
 
 Model bahasa sendirian hanya bisa bekerja dengan teks yang kamu berikan. Agar berguna dalam pekerjaan nyata, ia sering perlu menjangkau ke luar: membaca file, mencari di basis data, memeriksa kalender, membuat tiket. Sebelum ada standar bersama, setiap aplikasi AI membutuhkan integrasi khusus untuk setiap alat. Kalau ada lima aplikasi dan sepuluh alat, bisa ada sampai lima puluh koneksi terpisah yang harus dibangun dan dirawat.
 
-MCP menawarkan "bentuk colokan" yang sama. Sebuah alat dibungkus sekali sebagai **server** MCP, dan aplikasi AI mana pun yang mendukung MCP bisa memakainya. Analogi yang populer adalah port universal: alih-alih kabel berbeda untuk setiap perangkat, kamu memakai satu konektor standar.
+MCP menawarkan "bentuk colokan" yang sama. Sebuah alat dibungkus sekali sebagai **server** MCP, dan aplikasi AI mana pun yang mendukung MCP bisa memakainya. [Spesifikasinya](https://modelcontextprotocol.io/specification/latest) menjelaskan pesan JSON-RPC 2.0 antara host, klien, dan server, dan terinspirasi dari Language Server Protocol. Analogi yang populer adalah port universal: alih-alih kabel berbeda untuk setiap perangkat, kamu memakai satu konektor standar.
 
 ## Arsitektur dasar
 
@@ -71,7 +73,7 @@ MCP adalah salah satu cara [agen AI](@guide:agents) mendapatkan tangan dan matan
 
 ## Keamanan: bagian yang jangan dilewatkan
 
-Memberi AI akses ke alat berarti memberinya kekuatan untuk bertindak, jadi terapkan kehati-hatian yang sama seperti pada perangkat lunak apa pun yang punya akses ke akunmu.
+Memberi AI akses ke alat berarti memberinya kekuatan untuk bertindak, jadi terapkan kehati-hatian yang sama seperti pada perangkat lunak apa pun yang punya akses ke akunmu (panduan [memakai AI dengan aman](@guide:safety) membahas kebiasaan umumnya).
 
 ### Terapkan hak akses minimal
 
@@ -106,6 +108,55 @@ Nonaktifkan server yang tidak kamu pakai, tinjau daftar yang terhubung sesekali,
 5. Uji dengan data yang tidak berbahaya dan perhatikan apa yang diminta asisten untuk dilakukan.
 6. Perluas langkah demi langkah hanya jika kamu sudah nyaman.
 
+## Pembahasan lebih dalam: server minimal, model ancaman, dan daftar periksa
+
+MCP adalah pipanya; [agen AI](@guide:agents) adalah pemakainya. Berikut bentuk paling singkat yang berguna.
+
+### Server minimal (Python, stdio)
+
+[Panduan cepat resmi](https://modelcontextprotocol.io/docs/develop/build-server) memasang `mcp[cli]` dengan `uv`, membutuhkan Python 3.10 ke atas, dan meminta SDK Python 2.0.0 ke atas. Nama kelas SDK berubah antarversi, jadi **cek dokumentasi terbaru** sebelum menyalin.
+
+```python
+# Sketsa berdasarkan panduan cepat resmi. Nama dalam tanda kutip adalah placeholder.
+from mcp.server import MCPServer
+
+mcp = MCPServer("notes-demo")          # nama server yang tampil di klien
+
+@mcp.tool()
+async def word_count(text: str) -> str:
+    """Hitung jumlah kata dalam sebuah teks."""   # deskripsi ini dibaca oleh model
+    return str(len(text.split()))
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")          # server lokal yang dijalankan aplikasi AI
+```
+
+Panduan cepat itu mengingatkan bahwa server stdio tidak boleh menulis ke stdout (jadi tidak ada `print()`), karena itu merusak pesan JSON-RPC. Catat log ke stderr.
+
+### Ancaman dan mitigasi
+
+[Prinsip keamanan dalam spesifikasi](https://modelcontextprotocol.io/specification/latest) menyatakan pengguna harus memberi persetujuan sebelum data dibagikan atau alat apa pun dipanggil, bahwa alat mewakili eksekusi kode sembarang, dan bahwa deskripsi alat harus dianggap tidak tepercaya kecuali servernya tepercaya. Protokol tidak bisa memaksakan ini, jadi host dan kamulah yang harus menegakkannya.
+
+| Risiko | Contoh | Mitigasi |
+| --- | --- | --- |
+| Cakupan terlalu luas | Server file diarahkan ke seluruh disk | Satu folder, hanya-baca |
+| Teks alat tak tepercaya | Deskripsi atau hasil berisi instruksi tersembunyi | Hanya sumber tepercaya, persetujuan tetap aktif |
+| Prompt injection lewat konten | Halaman web yang dibaca asisten | Jangan gabungkan input tak tepercaya, data pribadi, dan alat pengirim keluar |
+| Kewenangan berlebih | Alat yang bisa menghapus atau membayar | Pisahkan alat baca dan tulis, wajibkan konfirmasi |
+| Kebocoran rahasia | Token di konfigurasi yang dibagikan | Variabel lingkungan, token sempit berumur pendek |
+
+Semua ini berkaitan dengan entri seperti Prompt Injection dan Excessive Agency dalam [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+
+### Daftar periksa sebelum memasang
+
+1. Siapa yang memeliharanya, dan bisakah kamu membaca kode sumbernya?
+2. Izin atau cakupan persis apa yang ia minta?
+3. Apakah ia berjalan lokal dengan hak penggunamu, atau jarak jauh sehingga datamu keluar dari mesin?
+4. Bisakah kamu mulai dengan akun percobaan dan akses hanya-baca?
+5. Apakah kamu tahu cara menghapusnya dan mencabut tokennya?
+
+**Kapan saran ini TIDAK berlaku:** kalau kamu hanya memakai konektor bawaan aplikasi terkelola dengan kebijakan yang diatur admin, sebagian besar hal ini sudah ditangani untukmu, meski prinsip hak akses minimal tetap berlaku. Dan untuk tugas sekali jalan, skrip biasa atau panggilan API mungkin lebih sederhana daripada MCP.
+
 ## Poin penting
 
 - MCP adalah standar terbuka, diperkenalkan Anthropic pada akhir 2024, untuk menghubungkan aplikasi AI (klien) ke alat dan data (server).
@@ -113,6 +164,13 @@ Nonaktifkan server yang tidak kamu pakai, tinjau daftar yang terhubung sesekali,
 - Server bisa menawarkan tools (tindakan), resources (data), dan prompts (templat).
 - Server lokal berjalan di mesinmu; server remote berjalan secara online. Tidak ada yang otomatis aman.
 - Terapkan hak akses minimal, percayai hanya server yang kamu percaya, waspadai prompt injection, dan biarkan persetujuan tetap aktif.
+
+**Sumber (diperiksa 2026-12-02)**
+
+- [Introducing the Model Context Protocol, Anthropic, 25 Nov 2024](https://www.anthropic.com/news/model-context-protocol)
+- [Spesifikasi MCP](https://modelcontextprotocol.io/specification/latest)
+- [Build an MCP server, panduan cepat resmi](https://modelcontextprotocol.io/docs/develop/build-server)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## Pertanyaan yang sering diajukan
 

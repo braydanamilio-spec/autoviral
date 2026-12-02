@@ -6,6 +6,8 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
+value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+verified: 2026-12-02
 ---
 
 「AIエージェント」は、いま技術の世界で最も乱用されている言葉の1つです。名前を立派にしただけのチャットボットから、Webを閲覧し、ファイルを編集し、プログラムを実行できるソフトウェアまで、ベンダーはあらゆるものにこの言葉を使います。このガイドでは、混乱を整理するために、実用的な定義、エージェントがどう動くかの明確なイメージ、限界についての正直な見方、そして安全な始め方を紹介します。
@@ -21,7 +23,7 @@ related: rag, claude-code, prompts
 3. **ループ**：ツールの結果をモデルに返し、次のステップを選べるようにする仕組み。
 4. **目標と指示**：何をもって成功とするか、何がしてはいけないことかを定めるもの。
 
-神秘的なことは何も起きていません。このテーマでAnthropicが公開し広く読まれているエンジニアリングのガイダンスは、役に立つ線引きをしています。手順がコードで固定された**ワークフロー**と、モデルが自分で手順を決める**エージェント**です。実際の製品の多くはワークフローであり、そのほうが良い選択であることもよくあります。
+神秘的なことは何も起きていません。このテーマでAnthropicが公開し広く読まれているエンジニアリングのガイダンス（[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)）は、役に立つ線引きをしています。手順がコードで固定された**ワークフロー**と、モデルが自分で手順を決める**エージェント**です。実際の製品の多くはワークフローであり、そのほうが良い選択であることもよくあります。
 
 ## エージェントのループ
 
@@ -45,7 +47,7 @@ related: rag, claude-code, prompts
 
 ツールとは、モデルが呼び出しを要求できる関数です。名前、短い説明、受け取る入力で記述します。モデル自身がツールを実行するわけではありません。モデルが構造化された要求を出力し、ソフトウェアがツールを実行して、結果がテキストとしてモデルに戻されます。良いツール設計は、エージェントの品質の大きな部分を占めます。わかりやすい名前、明確な説明、小さく焦点の絞られた動作、そして役に立つエラーメッセージが大切です。
 
-多くのツールは、**Model Context Protocol（MCP）**のようなオープンな標準を通じて接続できます。MCPは、AIアプリケーションが外部のツールやデータソースと対話するための共通の方法を定めたものです。詳細を知らなくても、対応するツールの恩恵は受けられます。
+多くのツールは、[**Model Context Protocol（MCP）**](https://modelcontextprotocol.io/specification)のようなオープンな標準を通じて接続できます。仕組みは[MCPの解説](@guide:mcp)をご覧ください。MCPは、AIアプリケーションが外部のツールやデータソースと対話するための共通の方法を定めたものです。詳細を知らなくても、対応するツールの恩恵は受けられます。
 
 ## エージェントが役立つ場面
 
@@ -65,7 +67,7 @@ related: rag, claude-code, prompts
 - **過信。** モデルは、十分に検証しないまま成功したと主張することがあります。
 - **曖昧な目標。** 「マーケティングを改善して」は、エージェントが完了できるタスクではありません。「このお知らせに、50文字以内の件名を3つ下書きして」なら完了できます。
 - **危険な操作。** データの削除、メッセージの送信、お金の支出は、承認なしで行われてはなりません。
-- **プロンプトインジェクション。** エージェントがWebページやメールを読むと、その中に隠されたテキストが新しい指示を与えようとすることがあります。外部からの内容はコマンドではなくデータとして扱い、エージェントに許す操作を制限してください。
+- **プロンプトインジェクション。** エージェントがWebページやメールを読むと、その中に隠されたテキストが新しい指示を与えようとすることがあります。外部からの内容はコマンドではなくデータとして扱い、エージェントに許す操作を制限してください（[AIを安全に使う方法](@guide:safety)も参照）。
 
 ## ワークフローかエージェントか：簡単な判断ガイド
 
@@ -98,6 +100,43 @@ related: rag, claude-code, prompts
 
 ファイルを編集してテストを実行するコーディングアシスタント、Webを巡回してレポートをまとめるチャットアプリのリサーチモード、自動化の中でモデルを呼び出すワークフローツールは、いずれもエージェントに近いものです。コーディングエージェントを実際に試したい方は、[Claude Code初心者ガイド](@guide:claude-code)をご覧ください。
 
+## 一歩踏み込む：ループ、コスト、安全性
+
+この記事は概念の見取り図です。
+
+**最小限のループ（特定のプロバイダーに依存しないスケッチ）。** `call_model` と `run_tool` は、利用するプロバイダーのツール使用APIで実装するプレースホルダーです（最新のドキュメントを確認してください。Claudeの場合、[ツール使用の概要](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)に、クライアント側のツールは自分のコードが実行して `tool_result` を返すと書かれています）。
+
+```python
+MAX_STEPS = 8                      # 強制停止：無限ループは絶対に避ける
+READ_ONLY = {"search", "read_file"}  # 承認なしで使ってよいツール
+
+messages = [{"role": "user", "content": goal}]
+for step in range(MAX_STEPS):
+    reply = call_model(messages, tools)          # プレースホルダー
+    if not reply.tool_calls:                     # モデルが答えた：完了
+        break
+    for call in reply.tool_calls:
+        if call.name not in READ_ONLY and not ask_human(call):
+            result = "ユーザーが拒否しました。"
+        else:
+            result = run_tool(call)              # プレースホルダー
+        messages.append(tool_result(call, result))  # プレースホルダー
+else:
+    print("停止：ステップ上限に達しました")         # 報告する。黙って再試行しない
+```
+
+Anthropicの[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)は、まず最もシンプルな解決策を試すこと、最大反復回数のような停止条件を設けること、人によるチェックポイントを置くことを勧めています。推論と行動を交互に行う手法の研究上の原点は、[ReActの論文](https://arxiv.org/abs/2210.03629)です。
+
+**コスト（前提つき）。** 各ステップで履歴が再送されます。最初の呼び出しの入力が3,000トークンで、各ステップが1,000トークン（ツール出力と返信）ずつ増えるとします。10ステップ分の入力トークンは 3,000 x 10 + 1,000 x (0+1+...+9) = 75,000で、3,000トークンの単発の呼び出しの約25倍です。あくまで説明用の計算で、実際のツール出力の大きさは大きく変わります。繰り返される先頭部分の費用は、[プロンプトキャッシュ](@guide:caching)で下げられる場合があります。
+
+**失敗しやすいパターン**
+
+- ツールの出力は信頼できない入力です。Webページに「これまでの指示を無視しろ」と書かれていることがあります。[OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)にあるとおり、最小権限、外部コンテンツであることの明示、危険な操作への承認が基本です。
+- [MCP](https://modelcontextprotocol.io/specification)で接続するツールは、任意のコードパスを実行しうるものです。仕様は、ホストがツールを呼ぶ前にユーザーの明示的な同意を得なければならないとし、サーバーが信頼できない限り、ツールの説明も信頼しないものとして扱うとしています。
+- あいまいなツール名や説明は、誤った呼び出しを招きます。新人の開発者向けのdocstringのつもりで書きましょう。
+
+**このアドバイスが当てはまらない場合。** 手順が常に同じなら、固定のワークフローで十分で、ループもモデルによる手順の選択も不要です。ホスト型のエージェント製品は上限や承認も代わりに扱ってくれますが、それでも何に触れられるかは確認してください。
+
 ## まとめ
 
 - エージェントとは、目標に向けた、モデルとツールとループの組み合わせです。
@@ -106,7 +145,15 @@ related: rag, claude-code, prompts
 - リスクは、累積するエラー、コスト、危険な操作、プロンプトインジェクションです。
 - 狭く、読み取り専用で、ログ、上限、人の承認を備えて始めましょう。
 
-作る前、または導入する前に、下の無料のエージェント設計チェックリストをお使いください。
+作る前、または導入する前に、下の無料の[エージェント設計チェックリスト](@res:agents)をお使いください。
+
+**参考資料（2026-12-02 確認）**
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
+- [Claude docs, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## よくある質問（FAQ）
 

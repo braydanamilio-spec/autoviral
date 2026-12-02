@@ -6,6 +6,8 @@ date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
+value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
+verified: 2026-12-02
 ---
 
 Yapay zeka API'leriyle bir şeyler geliştiriyorsanız ya da bunların üzerine kurulu araçları kullanıyorsanız, isteklerin çoğunun aynı büyük metin bloğunu tekrarladığını fark etmiş olabilirsiniz: uzun talimatlar, bir stil rehberi, bir kod tabanı özeti, bir referans belge. Aynı metni defalarca işlemek için ödeme yaparsınız. **Prompt caching** (istem önbellekleme), birkaç sağlayıcının sunduğu bir özelliktir; tekrarlanan kısmın yeniden hesaplanmak yerine yeniden kullanılmasını sağlar ve hem maliyeti hem de bekleme süresini düşürebilir.
@@ -32,9 +34,9 @@ Sağlayıcı isteminizi işlediğinde o metnin içsel bir temsilini oluşturur. 
 
 Fiyat ayrıntıları değişir; bu yüzden bunu bir örüntü olarak ele alın ve rakamları sağlayıcınızın fiyat sayfasından doğrulayın.
 
-- Anthropic'in dokümantasyonu, bir istem önekini önbelleğe **yazmak için ek bir ücret**, önbellekten **okumak için ise çok daha düşük bir fiyat** tanımlar. Önbellek okumaları normal girdi fiyatının küçük bir kesri olarak fiyatlandırılır.
-- OpenAI, desteklenen modellerde yeterince uzun istemler için önbelleklemeyi otomatik uygular ve girdinin önbelleğe alınan kısmında indirim verir.
-- Google, Gemini için kendi depolama ve fiyat kuralları olan bağlam önbellekleme sunar.
+- Anthropic'in [prompt caching dokümantasyonu](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), bir önekin önbelleğe **yazılması için ek ücret** (varsayılan 5 dakikalık ömürde taban girdi fiyatının 1,25 katı, 1 saatlik seçenekte 2 katı) ve **okuma için çok daha düşük bir fiyat** (varsayılan olarak 0,1 kat, bazı modellerde daha da düşük) tanımlar; 2026-12-02 tarihinde kontrol edildi.
+- OpenAI'ın [prompt caching rehberi](https://developers.openai.com/api/docs/guides/prompt-caching), önbelleklemenin desteklenen modellerde varsayılan olarak açık olduğunu ve önbelleğe alınan girdide modele göre yüzde 95'e varan indirim uygulandığını söylüyor.
+- Google'ın [Gemini önbellekleme dokümanları](https://aistudio.google.com/docs/caching), örtük önbelleklemeyi (varsayılan açık, yazma ek ücreti yok) ve kendinizin yönettiği açık önbelleklemeyi anlatır; önbellek isabetlerinde indirimli fiyat uygulanır.
 
 Yazma biraz daha pahalı olabileceğinden, önbellekleme aynı önek önbellek ömrü içinde birkaç kez yeniden kullanıldığında karşılığını verir. Yalnızca bir kez göndereceğiniz bir istem için faydası yoktur.
 
@@ -100,6 +102,43 @@ Bir şirketin, politikaları ve üslup kurallarını içeren uzun bir sistem ist
 
 Bu yüzden önbellek dostu bir istem, iyi düzenlenmiş bir dosya dolabına benzer: değişmeyen belgeler hep aynı rafta ve aynı sırada durur, günlük evrak ise en öne konur.
 
+## Derinlemesine: başa baş hesabı, kod ve hata ayıklama
+
+**Başa baş hesabı.** Varsayımlar: Anthropic'in varsayılan 5 dakikalık önbelleği, yazma taban girdi fiyatının 1,25 katı, okuma 0,1 katı (bazı modellerde okuma daha ucuz); önek P token, önbellek ömrü içinde N istek, her istek isabet alıyor. Maliyeti P x taban fiyat biriminde ifade edersek: önbelleksiz N; önbellekle 1,25 + 0,1 x (N - 1). N = 2 için 1,35 karşı 2; N = 10 için 2,15 karşı 10. N = 1 için önbellekle 1,25 karşı 1 olduğundan kaybedersiniz. İstekler arasında 5 dakikadan fazla geçiyorsa her biri yazma bedelini yeniden öder; o durumda 1 saatlik seçenek (2 kat yazma) daha uygun olabilir. Hesabı sağlayıcınızın güncel fiyat listesiyle yeniden yapın.
+
+**Kopyala-yapıştır örnek (Anthropic Messages API, Python SDK; model adları ve sürümler için güncel dokümantasyona bakın).**
+
+```python
+import anthropic
+
+client = anthropic.Anthropic()  # ANTHROPIC_API_KEY ortam değişkeninden okunur
+resp = client.messages.create(
+    model="MODEL_ID_HERE",  # yer tutucu: güncel bir model seçin
+    max_tokens=300,
+    system=[{
+        "type": "text",
+        "text": LONG_STABLE_INSTRUCTIONS,           # sabit önekiniz
+        "cache_control": {"type": "ephemeral"},     # bu bloktan sonra önbellek noktası
+    }],
+    messages=[{"role": "user", "content": "Değişen soru buraya gelir"}],
+)
+print(resp.usage.cache_creation_input_tokens, resp.usage.cache_read_input_tokens, resp.usage.input_tokens)
+```
+
+Beş dakika içinde iki kez çalıştırın. İlk çağrıda önbellek oluşturma token'ları, ikincisinde önbellek okuma token'ları görünmelidir. Dokümantasyona göre toplam girdi = okunan + oluşturulan + önbelleksiz token'lardır.
+
+**İsabet sıfırda kalıyorsa kontrol listesi:**
+
+1. Önek, modelin asgari uzunluğunun üstünde mi? Anthropic modele göre 512 ile 4.096 token arasında asgari değerler listeliyor; daha kısa istemler sessizce önbelleksiz işlenir.
+2. İki isteğin ilk 500 karakterini karşılaştırın (diff). Zaman damgaları ve kimlikler genellikle suçludur.
+3. Araç tanımları ya da sıraları değişiyor mu?
+4. Çağrılar arasında önbellek ömründen fazla süre geçti mi?
+5. OpenAI'da kullanım ayrıntılarındaki `cached_tokens` değerini okuyun ve sabit bir `prompt_cache_key` kullanmayı düşünün; anahtarlar yönlendirmeyi etkiler ama isabeti garanti etmez.
+
+**Güvenlik ve gizlilik.** Önbelleğe alınan içerik hâlâ sizin verinizdir. Sağlayıcının veri saklama koşullarını okuyun ve paylaşılan bir öneke asla kullanıcıya özel sırlar koymayın.
+
+**Bu öneriler ne zaman geçerli değil?** Düşük hacimli uygulamalar, asgari uzunluğun altındaki istemler ve trafiği saatlere yayılmış sistemler çok az fayda görür. Sohbet uygulaması kullanıcıları bunların hiçbirini kontrol edemez. Önbelleğe alınmış token'ların pencereye göre yeri için [bağlam penceresi rehberimize](@guide:context) bakın.
+
 ## Önemli çıkarımlar
 
 - Prompt caching, birebir aynı istem önekinin işlenmiş hâlini yeniden kullanır.
@@ -109,6 +148,13 @@ Bu yüzden önbellek dostu bir istem, iyi düzenlenmiş bir dosya dolabına benz
 - Önbellek isabetlerinin gerçekten gerçekleştiğini kullanım raporlarından doğrulayın.
 
 İstemlerinizi yayına almadan önce denetlemek için aşağıdaki ücretsiz [prompt caching kontrol listesini](@res:caching) edinin.
+
+**Kaynaklar (kontrol: 2026-12-02)**
+
+- [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- [OpenAI: Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
+- [Google Gemini API: Context caching](https://aistudio.google.com/docs/caching)
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 
 ## Sık sorulan sorular
 

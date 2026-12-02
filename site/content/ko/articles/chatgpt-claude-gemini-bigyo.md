@@ -5,6 +5,9 @@ description: 챗GPT, 클로드, 제미나이 중 무엇을 고를지 작업 적�
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
+value: A routing table, a worked token-cost calculation with stated assumptions and a pitfall list that make the 3-task test faster and harder to bias.
+verified: 2026-12-02
+sources: Claude models overview and pricing (Anthropic docs)|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI models (API docs)|https://developers.openai.com/api/docs/models;;Gemini models|https://aistudio.google.com/docs/models;;Data controls FAQ (OpenAI Help)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Is my data used for model training? (Anthropic privacy center)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
 "어떤 AI 도우미가 가장 좋아요?"는 초보자가 가장 자주 묻는 질문이면서 가장 도움이 되지 않는 질문이기도 합니다. OpenAI, Anthropic, Google의 제품은 자주 바뀝니다. 기능이 요금제 사이를 옮겨 다니고, 새 모델이 나오고, 오늘 읽은 순위는 다음 달이면 낡은 정보가 됩니다. 더 나은 질문은 이것입니다. **어떤 도우미가 내 업무, 예산, 개인정보 기준에 맞는가?**
@@ -15,7 +18,7 @@ related: context, prompts, free-workflow
 
 공개된 비교 글에는 대체로 세 가지 문제가 있습니다.
 
-- **금방 낡습니다.** 모델, 한도, 요금제가 자주 업데이트됩니다. 요금제에 무엇이 포함되는지는 항상 각 제공사의 최신 문서를 확인하세요.
+- **금방 낡습니다.** 모델, 한도, 요금제가 자주 업데이트됩니다. 요금제에 무엇이 포함되는지는 항상 각 제공사의 최신 문서를 확인하세요. [Anthropic 모델 개요](https://platform.claude.com/docs/en/about-claude/models/overview), [OpenAI 모델 페이지](https://developers.openai.com/api/docs/models), [Gemini 모델 페이지](https://aistudio.google.com/docs/models)가 그 예입니다.
 - **남의 작업으로 테스트합니다.** 퍼즐 문제를 푸는 벤치마크는 내 말투로 좋은 이메일을 쓰는지, 내 스프레드시트를 제대로 읽는지는 거의 알려 주지 않습니다.
 - **내 상황을 무시합니다.** 개발자에게 완벽한 도구가 교사에게는 필요 없을 수 있고, 반대도 마찬가지입니다.
 
@@ -49,7 +52,7 @@ related: context, prompts, free-workflow
 
 민감한 내용을 붙여넣기 전에 각 제품의 개인정보 설정을 읽으세요. 제공사의 최신 문서에서 다음 질문의 답을 찾아보세요.
 
-1. 내 대화가 모델 개선에 쓰이는가? 끌 수 있는가?
+1. 내 대화가 모델 개선에 쓰이는가? 끌 수 있는가? (예를 들어 [OpenAI 데이터 제어 FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)와 [Anthropic의 학습 데이터 안내](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)는 각자의 설정 방식과 임시 채팅의 동작을 설명합니다.)
 2. 대화는 얼마나 오래 보관되고, 삭제할 수 있는가?
 3. 무료, 유료, 팀, 엔터프라이즈 요금제의 규칙이 다른가?
 4. 임시 모드 또는 시크릿 모드가 있는가?
@@ -112,6 +115,36 @@ related: context, prompts, free-workflow
 
 꼭 하나만 고를 필요는 없습니다. 많은 사람이 일상 업무용 주력 도우미를 하나 두고, 특정 작업에는 두 번째 도우미를 쓰거나, 중요한 질문에서 답을 비교합니다. 무료 요금제 덕분에 부담 없이 써 볼 수 있고, [무료 AI 도구 워크플로](@guide:free-workflow)에서 조합하는 한 가지 방법을 보여 드립니다. 다만 어떤 데이터를 어느 도구에 넣어도 되는지는 규칙으로 정해 두세요.
 
+## 더 깊이 알아보기: 용도별 선택표, 비용 계산, 함정
+
+이 글은 일반 업무용 선택을 다룹니다. 코딩 용도는 [Claude Code 가이드](@guide:claude-code)를 참고하고, 데이터를 다룰 때의 수칙은 [AI 안전하게 쓰기](@guide:safety)에서 확인하세요.
+
+### 하나의 우승자 대신 용도별 선택표
+
+| 주된 필요 | 가장 비중을 둘 것 | 트레이드오프 |
+| --- | --- | --- |
+| 가끔 글쓰기와 질문 | 무료 요금제 한도, 사용 편의성 | 한도, 혼잡한 시간대의 느린 접속 |
+| 긴 문서 | 컨텍스트 한도, 파일 업로드 규칙 | 토큰이 많을수록 비용이 늘고 활용이 고르지 않을 수 있음 |
+| 하나의 업무용 도구 모음 안에서 작업 | 내장된 연동 | 한 생태계에 묶임 |
+| 민감한 데이터 | 요금제별 데이터 약관, 관리자 통제 | 비즈니스 요금제는 더 비쌈 |
+| 앱 개발 | 토큰당 API 가격, SDK 품질 | 채팅 구독에는 API 사용이 포함되지 않음 |
+
+### 비용 계산 예시(가정 명시)
+
+API로 보고서를 요약한다고 해 볼게요. 가정은 이렇습니다. 보고서 한 건당 입력 15,000토큰과 출력 1,000토큰, 월 100건, 가격은 입력 100만 토큰당 2달러와 출력 100만 토큰당 10달러입니다. 이는 Anthropic [모델 개요](https://platform.claude.com/docs/en/about-claude/models/overview)가 2026-12-02에 한 모델에 대해 게시한 가격이에요. 입력은 15,000 x 100 = 150만 토큰이라 3.00달러, 출력은 1,000 x 100 = 10만 토큰이라 1.00달러이고, 합계는 월 약 4달러입니다. 후보 각각의 최신 가격은 해당 제공사 페이지에서 가져오고, 토큰 수는 실제 값으로 바꿔 계산하세요([토큰이란](@guide:tokens) 참고). 가볍게 쓴다면 API가 구독보다 쌀 수 있지만, 대화형으로 많이 쓴다면 정액제가 유리할 수 있습니다. 한국어는 같은 내용도 토큰이 더 나올 수 있으니, 내 사용량으로 직접 계산해 보세요.
+
+### 비교를 왜곡하는 함정
+
+- 도우미마다 다른 프롬프트나 다른 모델 등급으로 테스트하는 경우
+- 첫 답변만 보고 후속 수정 요청은 보지 않는 경우
+- 답변 길이를 품질로 착각하는 경우
+- 한 제품의 무료 등급과 다른 제품의 유료 등급을 비교하는 경우
+- 제품이 바뀐다는 점을 잊는 경우. 점수 옆에 날짜와 요금제를 적어 두세요.
+
+위험의 관점도 갖춰 두세요. [NIST AI 위험 관리 프레임워크](https://www.nist.gov/itl/ai-risk-management-framework)는 AI 도구를 체계적으로 평가해야 하는 조직을 위한 자율적 지침이며, 직장에서 왜 그 도구를 골랐는지 물을 때 쓸 만한 용어를 제공합니다.
+
+**이 조언이 맞지 않는 경우.** 회사가 이미 특정 도구를 지정했거나 내 데이터에는 한 제품만 승인되어 있다면 비교는 의미가 없습니다. 일주일에 몇 번만 대화하는 정도라면, 한 시간짜리 테스트는 선택의 무게에 비해 과합니다.
+
 ## 핵심 정리
 
 - 순위와 기능표는 금방 낡지만, 기준과 내 테스트는 그렇지 않습니다.
@@ -119,6 +152,15 @@ related: context, prompts, free-workflow
 - 똑같은 프롬프트로 내 실제 작업 세 가지를 나란히 테스트하고 점수를 매기세요.
 - 한도, 요금제, 데이터 정책은 각 제공사의 최신 문서에서 확인하세요.
 - 어떤 도우미를 쓰든 사실을 확인하고, 설정을 이해하지 못했다면 민감한 데이터를 붙여 넣지 마세요.
+
+**출처 (2026-12-02 확인)**
+
+- [Claude models overview and pricing, Anthropic docs](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [OpenAI models, API docs](https://developers.openai.com/api/docs/models)
+- [Gemini models](https://aistudio.google.com/docs/models)
+- [Data controls FAQ, OpenAI Help](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [Is my data used for model training? Anthropic privacy center](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## 자주 묻는 질문
 

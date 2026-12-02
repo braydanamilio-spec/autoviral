@@ -6,9 +6,11 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
+value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+verified: 2026-12-02
 ---
 
-Claude Code, Anthropic'in terminalinizde çalışan kodlama asistanıdır. Kodu sürekli sohbet penceresine yapıştırıp geri kopyaladığınız bir sohbet aracının aksine, **projenizi okuyabilir, dosyaları düzenleyebilir, komut ve test çalıştırabilir** ve ne yaptığını size anlatır; önemli işlemler için ise izin ister. Bu rehber, sakin ve verimli bir ilk oturum için bilmeniz gerekenleri anlatıyor. Özellikler ve komutlar zamanla değiştiği için resmî belgeleri esas kaynak olarak görün, bu yazıyı ise bir harita gibi kullanın.
+Claude Code, Anthropic'in kodlama asistanıdır. Bu rehber terminal sürümünü kullanıyor (masaüstü uygulamasında, web'de ve IDE'lerde de bulunur). Kodu sürekli sohbet penceresine yapıştırıp geri kopyaladığınız bir sohbet aracının aksine, **projenizi okuyabilir, dosyaları düzenleyebilir, komut ve test çalıştırabilir** ve ne yaptığını size anlatır; önemli işlemler için ise izin ister. Bu rehber, sakin ve verimli bir ilk oturum için bilmeniz gerekenleri anlatıyor. Özellikler ve komutlar zamanla değiştiği için resmî belgeleri esas kaynak olarak görün, bu yazıyı ise bir harita gibi kullanın.
 
 ## Claude Code nedir, ne değildir?
 
@@ -32,7 +34,7 @@ Doğru kodun garantisi **değildir**. Çıktısına, hızlı çalışan ama yeni
 
 1. **Terminali olan bir bilgisayar** (macOS, Linux veya desteklenen bir kurulumla Windows).
 2. **Bir proje klasörü**; ideal olarak Git ile sürüm kontrolü altında, böylece her değişikliği incelemek ve geri almak kolay olur.
-3. **Claude Code'u kapsayan bir Anthropic hesabı veya uyumlu erişim.** Planlar, limitler ve desteklenen seçenekler değişir; nelerin dahil olduğunu güncel belgelerden kontrol edin.
+3. **Claude Code'u kapsayan bir hesap.** [Hızlı başlangıca](https://code.claude.com/docs/en/quickstart) göre bir Claude aboneliği (Pro, Max, Ultra, Team veya Enterprise), bir Claude Console hesabı ya da desteklenen bir bulut sağlayıcısı. Planlar ve limitler değişir; güncel belgeleri kontrol edin.
 
 Bu üç şey hazırsa ilk oturum için eksiğiniz yok demektir; özel bir donanım ya da karmaşık bir kurulum gerekmez. Yine de proje klasörünüzün neresinde çalıştığınızı bilmek, hatalı bir klasörde işlem yapma riskini ortadan kaldırır.
 
@@ -40,7 +42,7 @@ Git kullanmak tek başına en iyi güvenlik ağıdır. Başlamadan önce commit 
 
 ## Kurulum ve başlatma
 
-Kurulum yöntemi Anthropic'in resmî Claude Code sayfalarında anlatılır ve zaman içinde değişmiştir; yerel kurulum aracı ve npm paketi gibi seçenekler olmuştur. Bir blog yazısından komut kopyalamak yerine oradaki güncel talimatları izleyin. Kurulumdan sonra temel başlatma şöyledir:
+Kurulum yöntemi Anthropic'in resmî Claude Code sayfalarında anlatılır ve zaman içinde değişmiştir; yerel kurulum aracı ve npm paketi gibi seçenekler olmuştur. 2026-12-02 itibarıyla [hızlı başlangıç sayfası](https://code.claude.com/docs/en/quickstart) yerel yükleyiciyi önerilen yol olarak listeliyor; komutlar değiştiği için kopyalamadan önce orada doğrulayın. Kurulumdan sonra `claude --version` ile kontrol edin, sonra başlatın:
 
 ```
 cd proje-klasorunuz
@@ -126,6 +128,46 @@ Bu önlemlerin hiçbiri karmaşık değildir; hepsi birkaç saniyelik alışkanl
 4. **Test çalıştırmamak.** Asistan çalıştığını söyleyebilir. Siz doğrulayın.
 5. **Hiç yeniden başlamamak.** Uzun ve karışmış oturumlar yoldan sapar. Temizleyin ve hedefi yeniden anlatın.
 
+## Derinlemesine: bellek, izinler ve sınırlar
+
+Bu rehber ilk oturum içindir. Araçları bağlamak için [MCP rehberine](@guide:mcp) bakabilirsiniz.
+
+**CLAUDE.md bağlamdır, zorlama değildir.** Anthropic'in [bellek dokümantasyonu](https://code.claude.com/docs/en/memory) dosyanın bağlam olarak ele alındığını söylüyor; modelin ne karar verdiğinden bağımsız olarak bir eylemi engellemek istiyorsanız bunun yerine bir hook ya da izin kuralı gerekir. Ayrıca her dosyayı yaklaşık 200 satırın altında tutmayı öneriyorlar. Başlangıç şablonu (köşeli parantezler yer tutucudur):
+
+```markdown
+# Proje notları
+## Komutlar
+- Test: [test komutunuz]
+- Lint: [lint komutunuz]
+## Kurallar
+- [üretilen klasör]/ dizinini asla düzenleme
+- Bağımlılık eklemeden önce sor
+```
+
+**İzin kuralları.** [İzin dokümantasyonu](https://code.claude.com/docs/en/permissions) izin ver (allow), sor (ask) ve reddet (deny) kurallarını anlatır; sıra reddet, sor, izin ver şeklinde denetlenir, yani reddetme her zaman kazanır. Dokümantasyonun kendi sözdizimine dayanan bir örnek (dosya konumu ve anahtarlar değişebilir, belgeye bakın):
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(git commit *)"],
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  }
+}
+```
+
+`*` işaretini alt komutun sonuna koyun: belge, `Bash(git * main)` kalıbının istemediğiniz git seçeneklerini de eşleştirdiği konusunda uyarıyor.
+
+**Tuzaklar**
+
+- Sorular dursun diye `Bash(git *)` gibi geniş bir kalıba izin vermek. Bu, her git alt komutuna izin verir.
+- Sırları aracın okuyabileceği dosyalarda tutmak.
+- Uzun oturumlar: belgeye göre her oturum taze bir bağlam penceresiyle başlar; kalıcı kurallar sohbette değil CLAUDE.md içinde durmalıdır.
+- "Testler geçti" sözüne kendiniz çalıştırmadan güvenmek.
+
+**Kurulum kontrolü.** [Hızlı başlangıç sayfası](https://code.claude.com/docs/en/quickstart), macOS, Linux ve WSL için bir yerel yükleyici (`curl -fsSL https://claude.ai/install.sh | bash`) ile Homebrew, WinGet ve Windows seçeneklerini listeliyor. `claude --version` ile doğrulayın. `curl | bash` uzak bir betiği çalıştırır; kuruluşunuzun politikası gerektiriyorsa önce betiği okuyun. Aynı sayfaya göre `Shift+Tab` izin modları arasında geçiş yapar.
+
+**Bu öneriler ne zaman geçerli değil?** Terminal kullanmıyorsanız Claude Code masaüstü uygulamasında, web'de ve IDE entegrasyonlarında da bulunur; oradaki adımlar farklıdır. Ekibinizin yönetilen ayarları varsa yöneticinizin kuralları sizinkileri geçersiz kılabilir.
+
 ## Önemli çıkarımlar
 
 - Claude Code, izninizle kodu okuyan, düzenleyen ve çalıştıran bir terminal ajanıdır.
@@ -134,7 +176,14 @@ Bu önlemlerin hiçbiri karmaşık değildir; hepsi birkaç saniyelik alışkanl
 - Bağlam ve token bir bütçedir. Oturumları odaklı tutun.
 - Farkları ve test sonuçlarını her zaman kendiniz inceleyin.
 
-Temel bilgileri terminalinizin yanında tutmak için aşağıdaki ücretsiz özet kılavuzu indirin.
+Temel bilgileri terminalinizin yanında tutmak için aşağıdaki ücretsiz [özet kılavuzu](@res:claude-code) indirin.
+
+**Kaynaklar (kontrol: 2026-12-02)**
+
+- [Claude Code hızlı başlangıç](https://code.claude.com/docs/en/quickstart)
+- [Claude projenizi nasıl hatırlar (CLAUDE.md)](https://code.claude.com/docs/en/memory)
+- [İzinleri yapılandırma](https://code.claude.com/docs/en/permissions)
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ## Sık sorulan sorular
 

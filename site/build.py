@@ -367,6 +367,7 @@ FONT_PATH = next((p for p in ("/System/Library/Fonts/Supplemental/Arial Unicode.
 
 
 BUILD_H = hashlib.md5()
+ICON_V = hashlib.md5(open(os.path.join(REPO, "brand", "final", "site", "favicon.svg"), "rb").read()).hexdigest()[:8]
 
 
 BEACON = ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % CFG["cf_beacon_token"]) if CFG.get("cf_beacon_token") else ""   # cookieless Cloudflare Web Analytics (public pages only)
@@ -691,6 +692,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
            % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
               esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts, PWA_JS, BEACON))
+    doc = re.sub(r'href="(/(?:favicon\.ico|favicon\.svg|favicon-\d+\.png|apple-touch-icon\.png|safari-pinned-tab\.svg|site\.webmanifest))"', lambda m: 'href="%s?v=%s"' % (m.group(1), ICON_V), doc)   # cache-busting for icons
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
         SITEMAP.append((url, lastmod or datetime.now(timezone.utc).strftime("%Y-%m-%d"), alt))
@@ -1572,7 +1574,7 @@ def build_404():
 
 
 def build_pwa():
-    mf = json.load(open(os.path.join(REPO, "brand", "logo", "favicon", "site.webmanifest"), encoding="utf-8"))
+    mf = json.load(open(os.path.join(REPO, "brand", "final", "site", "site.webmanifest"), encoding="utf-8"))
     mf.update({"id": "/", "scope": "/", "lang": "en", "dir": "auto", "categories": ["education", "productivity"], "display": "standalone", "orientation": "any",
                "shortcuts": [{"name": "Guides", "url": "/guides/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
                              {"name": "Tools", "url": "/tools/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
@@ -1587,26 +1589,31 @@ def build_pwa():
 
 
 def build_assets():
-    logo = os.path.join(REPO, "brand", "logo")
-    fav = os.path.join(logo, "favicon")
+    """Final brand kit (brand/final): favicons + manifest icons + OG images from brand/final/site, logo from brand/final/logo."""
+    fin = os.path.join(REPO, "brand", "final")
+    fav = os.path.join(fin, "site")
     os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
     for fn in os.listdir(fav):
         src = os.path.join(fav, fn)
-        if fn in ("og-default.png", "twitter-card.png"):
-            dst = os.path.join(OUT, "img", fn)
-        else:
-            dst = os.path.join(OUT, fn)
+        if fn == "site.webmanifest" or not os.path.isfile(src):
+            continue
+        dst = os.path.join(OUT, fn)
         shutil.copy(src, dst)
         ALL_FILES.add(dst.replace(OUT, ""))
-    shutil.copy(os.path.join(logo, "svg", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
+    for fn in os.listdir(os.path.join(fav, "img")):
+        if fn.endswith((".png", ".svg")):
+            shutil.copy(os.path.join(fav, "img", fn), os.path.join(OUT, "img", fn))
+            ALL_FILES.add("/img/" + fn)
+    shutil.copy(os.path.join(fin, "logo", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
     ALL_FILES.add("/img/logo-horizontal.svg")
+    logo = os.path.join(REPO, "brand", "logo")
     try:
         from PIL import Image
     except ImportError:
         warn("Pillow missing: channel avatars skipped")
         return
     for cid in ACCENT:
-        for src in (os.path.join(logo, "channels", "avatar.%s.png" % cid), os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)):
+        for src in (os.path.join(fin, "channels", cid, "yt-avatar-800.png"), os.path.join(logo, "channels", "avatar.%s.png" % cid), os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)):
             if os.path.exists(src):
                 Image.open(src).convert("RGBA").resize((128, 128), Image.LANCZOS).save(os.path.join(OUT, "img", "avatar-%s.png" % cid), optimize=True)
                 break

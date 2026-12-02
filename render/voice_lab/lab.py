@@ -687,7 +687,7 @@ def audio_metrics(path, lang, ref_text, tags_expected=()):
     rep3 = len(tri) - len(set(tri)); rw = re.findall(r"\w+", ref_text.lower())
     return {"dur_s": round(d, 1), "chars_per_s": round(len(ref_text) / d, 1), "f0_std_st": round(float(np.std(st)), 2), "f0_p10_p90_st": round(float(np.percentile(st, 90) - np.percentile(st, 10)), 2),
             "voiced_ratio": round(float(len(v) / max(1, len(f0))), 2), "energy_std_db": round(float(np.std(act)), 2), "pauses_n": len(gaps), "pause_mean_s": round(float(np.mean(gaps)) if gaps else 0, 2),
-            "pause_p90_s": round(float(np.percentile(gaps, 90)) if gaps else 0, 2), "pauses_gt_0.6": sum(g > 0.6 for g in gaps), "pause_ratio": round(float(sum(gaps) / d), 2),
+            "pause_p90_s": round(float(np.percentile(gaps, 90)) if gaps else 0, 2), "pauses_gt_0.6": int(sum(g > 0.6 for g in gaps)), "pause_ratio": round(float(sum(gaps) / d), 2),
             "cer": cer(ref_text, hyp), "tags_read_aloud": [t for t in tags_expected if t in hyp.lower()], "repeat_3grams": rep3, "len_ratio_asr_ref": round(len(ws) / max(1, len(rw)), 2),
             "peak": round(float(np.max(np.abs(y))), 3), "asr": hyp[:400]}
 
@@ -703,7 +703,7 @@ def cmd_analyze():
         if f.endswith(".mp3"):
             try: res[f] = audio_metrics(os.path.join("in/emotion_vieneu", f), "vi", vi_ref, ("cười", "thở dài", "hắng giọng") if "_tags" in f else ())
             except Exception as e: res[f] = {"error": repr(e)[:200]}
-    json.dump(res, open(od + "/metrics.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(res, open(od + "/metrics.json", "w"), ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     cols = ["dur_s", "chars_per_s", "f0_std_st", "f0_p10_p90_st", "energy_std_db", "pauses_n", "pause_mean_s", "pause_p90_s", "pauses_gt_0.6", "pause_ratio", "cer", "repeat_3grams", "len_ratio_asr_ref", "peak"]
     lines = ["| file | " + " | ".join(cols) + " | tags_read |", "|" + "---|" * (len(cols) + 2)]
     for f, m in res.items(): lines.append(f"| {f} | " + " | ".join(str(m.get(c, "")) for c in cols) + f" | {m.get('tags_read_aloud', '')} |" if "error" not in m else f"| {f} | ERR {m['error']}")

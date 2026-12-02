@@ -6,9 +6,11 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
+value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+verified: 2026-12-02
 ---
 
-Yapay zeka asistanları çok şey bilir; ama **sizin** belgelerinizi bilmez: şirket el kitabınızı, ürün kılavuzlarınızı, notlarınızı. Üstelik eğitim tarihlerinin bittiği bir noktada öğrenmeyi bırakmışlardır. **Retrieval-augmented generation**, neredeyse her zaman **RAG** diye kısaltılır ve Türkçede "getirmeyle zenginleştirilmiş üretim" diye karşılanabilir; bu boşluğu kapatmanın en yaygın yoludur. Bu rehber, **RAG nedir** sorusunu yanıtlıyor: nasıl çalıştığını, parçalarını, nerede yanlış gidebileceğini ve küçük bir ilk sürümü nasıl kuracağınızı anlatıyor.
+Yapay zeka asistanları çok şey bilir; ama **sizin** belgelerinizi bilmez: şirket el kitabınızı, ürün kılavuzlarınızı, notlarınızı. Üstelik eğitim tarihlerinin bittiği bir noktada öğrenmeyi bırakmışlardır. **Retrieval-augmented generation**, neredeyse her zaman **RAG** diye kısaltılır ve Türkçede "getirmeyle zenginleştirilmiş üretim" diye karşılanabilir; bu boşluğu kapatmanın en yaygın yoludur. Bu rehber, [Lewis ve ark. (2020)](https://arxiv.org/abs/2005.11401) çalışmasına dayanan **RAG nedir** sorusunu yanıtlıyor: nasıl çalıştığını, parçalarını, nerede yanlış gidebileceğini ve küçük bir ilk sürümü nasıl kuracağınızı anlatıyor.
 
 ## Fikir tek cümlede
 
@@ -114,6 +116,49 @@ Bunun büyük kısmını otomatikleştiren çerçeveler ve yönetilen hizmetler 
 
 Bir [yapay zeka ajanı](@guide:agents) getirmeyi araçlarından biri olarak kullanabilir: ne zaman arayacağına, neyi arayacağına ve ilk sonuçlar zayıfsa yeniden arayıp aramayacağına kendisi karar verir. Birçok modern sistem her iki fikrin karışımıdır.
 
+## Derinlemesine: getirmeyi ölçülebilir yapın
+
+Bu yazı kavram rehberidir; bu bölüm karar vermek ve doğrulamak içindir.
+
+**Karar çerçevesi**
+
+| Durumunuz | Önce şunu deneyin | Takas |
+| --- | --- | --- |
+| Birkaç düzine sayfanın altında, nadiren değişiyor | Hepsini yapıştırın, önbelleğe alın ([prompt caching](@guide:caching)) | Basit, ama maliyet her soruyla büyür |
+| Yüzlerce sayfa, haftalık değişiyor | Hibrit aramalı RAG | Parçalama, dizinleme ve değerlendirme sizin sorumluluğunuzda |
+| Cevaplar olgu değil, kurum üslubu gerektiriyor | Önce daha iyi istemler, sonra ince ayar | İnce ayar güvenilir, atıf yapılabilir olgular eklemez |
+
+**Asgari bir getirme testi (yaklaşık 15 satır).** `pip install sentence-transformers numpy` kurulu olduğunu varsayar; model adı yaygın küçük seçeneklerden biridir, güncel seçenekler için [Sentence Transformers dokümantasyonuna](https://www.sbert.net/) bakın.
+
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+chunks = ["...parça 0 metni...", "...parça 1 metni..."]   # kendi parçalarınız
+tests = [("Parolamı nasıl sıfırlarım?", 0)]                # (soru, doğru parçanın indeksi)
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+emb = model.encode(chunks, normalize_embeddings=True)   # birim vektörler: nokta çarpımı = kosinüs
+
+hits = 0
+for question, right in tests:
+    q = model.encode([question], normalize_embeddings=True)[0]
+    top3 = np.argsort(-(emb @ q))[:3]
+    hits += right in top3
+print(f"isabet oranı@3: {hits}/{len(tests)}")
+```
+
+20 sorunuzla çalıştırın. Doğru parça ilk 3'te yoksa isteme dokunmadan önce getirmeyi düzeltin. Yazdırdığı sayı sizin sayınızdır, bir kıyaslama sonucu değildir. Not: all-MiniLM-L6-v2 ağırlıklı olarak İngilizce üzerine eğitilmiş küçük bir modeldir; Türkçe belgelerde çok dilli bir embedding modeli seçip aynı testi onunla da çalıştırın.
+
+**Bilinmesi gereken hata biçimleri**
+
+- **Yetim parçalar.** "Gelir yüzde 3 arttı" diyen bir parça şirketin adını içermez. Anthropic'in [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) yazısı her parçanın başına kısa bir açıklama ekler; kendi test setlerinde anahtar sözcük aramasıyla birleştirildiğinde ilk 20'de getirme hatalarının yüzde 5,7'den yüzde 2,9'a indiğini bildiriyor (sizin sonuçlarınız farklı olacaktır).
+- **Konum yanlılığı.** Modeller uzun girdilerin ortasındaki bilgiyi başa ya da sona göre daha az güvenilir kullanır ([Liu ve ark.](https://arxiv.org/abs/2307.03172)). En iyi parçaları öne koyun ve sayıyı küçük tutun.
+- **Zehirlenmiş belgeler.** Getirilen bir sayfa modele yönelik talimatlar içerebilir. Getirilen metni veri sayın ve [OWASP'ın prompt injection rehberini](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) izleyin: en az ayrıcalık, güvenilmeyen içeriği etiketleme, riskli eylemler için insan onayı.
+- **Erişim sızıntıları.** Yetkiye göre süzmeyi üretimden sonra değil, getirmeden önce yapın.
+
+**Bu öneriler ne zaman geçerli değil?** Bütün derleminiz tek bir isteme sığıyorsa işlem hattını atlayın. Sorularınız birçok belge üzerinde birlikte akıl yürütmeyi gerektiriyorsa (örneğin "tüm sözleşmeleri özetle"), düz top-k getirme zayıf kalır; ajan tabanlı arama ya da önceden özetleme düşünün. Özgün fikir [Lewis ve ark. (2020)](https://arxiv.org/abs/2005.11401) çalışmasındadır; onu tarif değil, arka plan olarak okuyun.
+
 ## Önemli çıkarımlar
 
 - RAG önce ilgili metni getirir, sonra modelden bu metne dayanarak cevap vermesini ister.
@@ -123,6 +168,14 @@ Bir [yapay zeka ajanı](@guide:agents) getirmeyi araçlarından biri olarak kull
 - Güvenmeden önce sabit bir soru setiyle test edin.
 
 İlk projenizi planlarken aşağıdaki ücretsiz [RAG başlangıç kontrol listesini](@res:rag) kullanın.
+
+**Kaynaklar (kontrol: 2026-12-02)**
+
+- [Lewis ve ark., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
+- [Liu ve ark., Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Sentence Transformers dokümantasyonu](https://www.sbert.net/)
 
 ## Sık sorulan sorular
 

@@ -6,9 +6,11 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
+value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+verified: 2026-12-02
 ---
 
-클로드 코드 사용법을 찾고 있다면 먼저 개념부터 잡는 것이 좋습니다. 클로드 코드(Claude Code)는 Anthropic이 만든 코딩 도우미로, 터미널에서 실행됩니다. 채팅창에서 코드를 복사해 붙여 넣고 다시 가져오는 방식과 달리, **프로젝트를 읽고, 파일을 수정하고, 명령어와 테스트를 실행**한 뒤 무엇을 했는지 설명해 줍니다. 중요한 작업을 할 때는 먼저 허락을 구합니다. 이 글은 차분하고 생산적인 첫 세션을 위해 알아야 할 내용을 담았습니다. 기능과 명령어는 계속 바뀌므로 공식 문서를 기준으로 삼고, 이 글은 지도처럼 활용하세요.
+클로드 코드 사용법을 찾고 있다면 먼저 개념부터 잡는 것이 좋습니다. 클로드 코드(Claude Code)는 Anthropic이 만든 코딩 도우미입니다. 이 글은 터미널 버전을 기준으로 하며, 데스크톱 앱, 웹, IDE에서도 쓸 수 있습니다. 채팅창에서 코드를 복사해 붙여 넣고 다시 가져오는 방식과 달리, **프로젝트를 읽고, 파일을 수정하고, 명령어와 테스트를 실행**한 뒤 무엇을 했는지 설명해 줍니다. 중요한 작업을 할 때는 먼저 허락을 구합니다. 이 글은 차분하고 생산적인 첫 세션을 위해 알아야 할 내용을 담았습니다. 기능과 명령어는 계속 바뀌므로 공식 문서를 기준으로 삼고, 이 글은 지도처럼 활용하세요.
 
 ## 클로드 코드란 무엇이고, 무엇이 아닌가요
 
@@ -30,13 +32,13 @@ related: agents, context, prompts
 
 1. **터미널을 쓸 수 있는 컴퓨터**: macOS, Linux, 또는 지원되는 환경을 갖춘 Windows
 2. **프로젝트 폴더**: 가능하면 Git으로 버전 관리를 하고 있어야 모든 변경을 쉽게 검토하고 되돌릴 수 있습니다.
-3. **클로드 코드가 포함된 Anthropic 계정 또는 호환되는 이용 권한**: 요금제, 한도, 지원 방식은 바뀌므로 무엇이 포함되는지는 최신 공식 문서에서 확인하세요.
+3. **클로드 코드가 포함된 계정**: [퀵스타트](https://code.claude.com/docs/en/quickstart)에 따르면 Claude 구독(Pro, Max, Ultra, Team, Enterprise), Claude Console 계정, 또는 지원되는 클라우드 제공사 중 하나가 필요합니다. 요금제와 한도는 바뀌므로 최신 공식 문서를 확인하세요.
 
 Git은 가장 좋은 안전망입니다. 시작하기 전에 커밋해 두면 언제든 비교하거나 되돌릴 수 있습니다.
 
 ## 설치와 첫 실행
 
-설치 방법은 Anthropic의 공식 클로드 코드 페이지에 안내되어 있으며, 네이티브 설치 프로그램이나 npm 패키지 같은 방식이 시기에 따라 달라졌습니다. 블로그에서 명령어를 복사하기보다 공식 페이지의 최신 안내를 따르세요. 설치한 뒤 기본 실행은 다음과 같습니다.
+설치 방법은 Anthropic의 공식 클로드 코드 페이지에 안내되어 있으며, 네이티브 설치 프로그램이나 npm 패키지 같은 방식이 시기에 따라 달라졌습니다. 2026-12-02 기준으로 [퀵스타트](https://code.claude.com/docs/en/quickstart)는 네이티브 설치 프로그램을 권장하고 있으며, 명령어는 바뀔 수 있으니 복사하기 전에 그 페이지에서 확인하세요. 설치한 뒤 `claude --version`으로 확인하고 다음처럼 시작합니다.
 
 ```
 cd path/to/your-project
@@ -83,7 +85,7 @@ claude
 
 ## 잘 통하는 프롬프트
 
-[프롬프트 작성법](@guide:prompts)에서 다룬 내용은 모두 그대로 적용됩니다. 코드 작업에는 다음을 더하세요.
+[프롬프트 작성법](@guide:prompts)에서 다룬 내용은 모두 그대로 적용되고, 그 뒤의 반복 구조는 [AI 에이전트 가이드](@guide:agents)에서 설명합니다. 코드 작업에는 다음을 더하세요.
 
 - **목표와 증상**: "이메일에 플러스 기호가 있으면 로그인이 500 오류로 실패해요."
 - **검증 방법**: "변경한 뒤 `tests/auth`의 테스트를 실행해 줘."
@@ -118,6 +120,46 @@ claude
 4. **테스트하지 않기.** 도우미가 잘 작동한다고 말해도 직접 확인하세요.
 5. **새로 시작하지 않기.** 길고 얽힌 세션은 방향을 잃기 쉽습니다. 대화를 비우고 목표를 다시 설명하세요.
 
+## 더 깊이 알아보기: 메모리, 권한, 한계
+
+이 글은 첫 세션을 위한 안내입니다. 외부 도구를 연결하려면 [MCP 가이드](@guide:mcp)를 이어서 보세요.
+
+**CLAUDE.md는 강제가 아니라 컨텍스트입니다.** Anthropic의 [메모리 문서](https://code.claude.com/docs/en/memory)는 CLAUDE.md를 컨텍스트로 다룬다고 설명하며, 모델의 판단과 상관없이 어떤 동작을 막으려면 훅이나 권한 규칙이 필요하다고 안내합니다. 파일 하나당 200줄 안팎으로 유지하라는 권고도 있습니다. 시작용 템플릿입니다(대괄호는 자리 표시자).
+
+```markdown
+# 프로젝트 메모
+## 명령어
+- 테스트: [테스트 명령어]
+- 린트: [린트 명령어]
+## 규칙
+- [자동 생성 폴더]/는 절대 수정하지 않기
+- 의존성을 추가하기 전에 먼저 물어보기
+```
+
+**권한 규칙.** [권한 문서](https://code.claude.com/docs/en/permissions)는 allow, ask, deny 규칙을 설명하며, deny, ask, allow 순서로 검사되므로 deny가 항상 우선합니다. 문서의 문법을 바탕으로 한 예시입니다(파일 위치와 키는 바뀔 수 있으니 문서를 확인하세요).
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(git commit *)"],
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  }
+}
+```
+
+`*`는 하위 명령어 뒤에 두세요. 문서는 `Bash(git * main)` 같은 패턴이 의도하지 않은 git 옵션과도 맞을 수 있다고 경고합니다.
+
+**함정 목록**
+
+- 권한 요청을 없애려고 `Bash(git *)`처럼 넓은 패턴을 허용하는 경우. 모든 git 하위 명령어가 허용됩니다.
+- 도구가 읽을 수 있는 파일에 비밀 정보를 두는 경우
+- 긴 세션. 문서에 따르면 세션마다 새 컨텍스트 윈도우로 시작하므로, 오래 가야 할 규칙은 채팅이 아니라 CLAUDE.md에 두어야 합니다.
+- 직접 실행해 보지 않고 "테스트 통과"라는 말을 믿는 경우
+
+**설치 확인.** [퀵스타트](https://code.claude.com/docs/en/quickstart)는 macOS, Linux, WSL용 네이티브 설치 프로그램(`curl -fsSL https://claude.ai/install.sh | bash`)과 Homebrew, WinGet, Windows용 방식을 안내합니다. `claude --version`으로 확인하세요. `curl | bash`는 원격 스크립트를 그대로 실행하므로, 조직 정책상 필요하면 먼저 내용을 읽어 보세요. 같은 페이지에 따르면 `Shift+Tab`으로 권한 모드를 순환할 수 있습니다.
+
+**이 조언이 맞지 않는 경우.** 터미널을 쓰지 않는다면 데스크톱 앱, 웹, IDE 연동으로도 쓸 수 있으며 그 경우 단계가 다릅니다. 팀에 관리형 설정이 있다면 관리자의 규칙이 여러분의 설정보다 우선할 수 있습니다.
+
 ## 핵심 정리
 
 - 클로드 코드는 내 허락 아래 코드를 읽고, 수정하고, 실행하는 터미널 에이전트입니다.
@@ -126,7 +168,14 @@ claude
 - 컨텍스트와 토큰은 한정된 예산입니다. 세션을 한 가지 주제에 집중시키세요.
 - diff와 테스트 결과는 항상 직접 검토하세요.
 
-터미널 옆에 두고 볼 수 있도록 아래의 무료 치트시트를 내려받아 핵심만 챙기세요.
+터미널 옆에 두고 볼 수 있도록 아래의 무료 [클로드 코드 치트시트](@res:claude-code)를 내려받아 핵심만 챙기세요.
+
+### 출처 (2026-12-02 확인)
+
+- [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
+- [How Claude remembers your project (CLAUDE.md)](https://code.claude.com/docs/en/memory)
+- [Configure permissions](https://code.claude.com/docs/en/permissions)
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ## 자주 묻는 질문
 

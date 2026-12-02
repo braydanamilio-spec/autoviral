@@ -116,7 +116,7 @@ Frases como "respira hondo" o "eres el mejor experto del mundo" son sobre todo f
 
 ## Nociones básicas de seguridad y privacidad
 
-No pegues contraseñas, datos privados de clientes ni documentos confidenciales en una herramienta a menos que entiendas y aceptes su política de datos. Revisa los ajustes de la aplicación que usas para saber si las conversaciones pueden emplearse para mejorar los modelos.
+No pegues contraseñas, datos privados de clientes ni documentos confidenciales en una herramienta a menos que entiendas y aceptes su política de datos. Revisa los ajustes de la aplicación que usas para saber si las conversaciones pueden emplearse para mejorar los modelos (por ejemplo, los [controles de datos de OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq)). Tienes más en nuestra guía de [uso seguro de la IA](@guide:safety).
 
 ## Para ir más a fondo
 

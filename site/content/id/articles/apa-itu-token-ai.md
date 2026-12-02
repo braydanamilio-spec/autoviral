@@ -49,6 +49,8 @@ Pelajaran praktisnya: **ukur, jangan menebak**, terutama kalau kamu bekerja deng
 
 ## Mengapa token penting
 
+Token juga menentukan seberapa mahal sebuah [agen AI](@guide:agents) yang berputar banyak langkah, karena setiap langkah mengirim ulang riwayat.
+
 ### 1. Token menentukan harga
 
 Sebagian besar API AI menagih per token. Biasanya ada satu tarif untuk **token input** (apa yang kamu kirim) dan tarif lain, yang sering kali lebih mahal, untuk **token output** (apa yang ditulis balik oleh model). Langganan seperti aplikasi chat menyembunyikan hal ini di balik harga bulanan, tetapi tetap ada batas pemakaian, dan batas itu terkait dengan konsumsi token.

@@ -7,9 +7,11 @@ order: 10
 resource: hallucination
 related: rag, prompts, tokens
 seo_title: Halusinasi AI Adalah: Mengapa Model Mengarang Jawaban
+value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+verified: 2026-12-02
 ---
 
-Kamu meminta sumber kepada asisten AI dan ia memberi sitasi yang rapi, lengkap dengan penulis, jurnal, dan tahun. Kamu mencarinya, dan makalah itu tidak ada. Inilah **halusinasi AI**: keluaran yang terdengar lancar dan meyakinkan tetapi salah, tidak berdasar, atau dikarang. Ini salah satu keterbatasan terpenting yang perlu dipahami kalau kamu memakai AI untuk hal yang berarti.
+Kamu meminta sumber kepada asisten AI dan ia memberi sitasi yang rapi, lengkap dengan penulis, jurnal, dan tahun. Kamu mencarinya, dan makalah itu tidak ada. Inilah **halusinasi AI**: keluaran yang terdengar lancar dan meyakinkan tetapi salah, tidak berdasar, atau dikarang. Para peneliti sudah lama mempelajarinya, misalnya dalam [survei halusinasi pada pembangkitan bahasa alami](https://arxiv.org/abs/2202.03629). Ini salah satu keterbatasan terpenting yang perlu dipahami kalau kamu memakai AI untuk hal yang berarti.
 
 Kabar baiknya, halusinasi bukan sihir acak. Ia punya pola, dan beberapa kebiasaan sudah cukup untuk menangkap sebagian besarnya. Panduan ini menjelaskan apa yang terjadi dengan bahasa sederhana dan memberimu rutinitas praktis untuk mendeteksi serta menguranginya.
 
@@ -119,6 +121,52 @@ Curah gagasan santai hampir tidak perlu diperiksa. Klaim medis, hukum, keuangan,
 4. Ganti apa pun yang tidak bisa diverifikasi dengan kalimat yang lebih berhati-hati, atau hapus.
 5. Simpan catatan sumber yang kamu pakai.
 
+## Pembahasan lebih dalam: mengapa batas bawahnya bukan nol
+
+Sebuah hasil teoretis dari [Kalai dan Vempala](https://arxiv.org/abs/2311.14648) berargumen bahwa model bahasa yang terkalibrasi secara statistik pasti berhalusinasi pada fakta "sembarang" yang tidak bisa diturunkan dari data pelatihannya, kira-kira sebesar laju fakta semacam itu hanya muncul satu kali dalam pelatihan. Dengan kata sederhana: **fakta yang hanya muncul sekali (tanggal berdirinya perusahaan kecil, nomor halaman makalah minor) adalah tempat tebakan sudah menjadi bagian dari mekanismenya.** Anggap ini alasan untuk berhati-hati, bukan pengukuran terhadap produk tertentu.
+
+### Sesuaikan teknik dengan taruhannya
+
+| Situasi | Rutinitas minimum | Konsekuensi |
+| --- | --- | --- |
+| Curah gagasan, menulis ulang teksmu sendiri | Baca sekilas | Cepat, perlindungan rendah |
+| Fakta untuk catatan internal | Buka setiap sumber, periksa angka secara acak | Beberapa menit per halaman |
+| Jawaban tentang dokumen panjang | Prompt kutip-dulu plus pengecekan string (di bawah) | Prompt lebih panjang, token lebih banyak |
+| Terbit, hukum, medis, keuangan | Sumber primer plus manusia berkualifikasi | Paling lambat, satu-satunya yang aman |
+
+[Panduan mengurangi halusinasi dari Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) mencantumkan langkah inti yang sama: izinkan "saya tidak tahu", ambil kutipan kata demi kata lebih dulu, dan buat setiap klaim merujuk pada kutipan; dokumen itu menyatakan langkah-langkah ini mengurangi halusinasi tetapi tidak menghilangkannya.
+
+### Verifikasi kutipannya, bukan kesannya
+
+Model juga bisa mengarang "kutipan". Kalau kamu meminta kutipan dari sebuah dokumen, periksa bahwa kutipan itu ada. Skrip kecil ini (Python biasa, tanpa pustaka) menandai kutipan yang tidak ada di teksmu:
+
+```python
+# Placeholder: ganti document.txt dan daftar quotes.
+document = open("document.txt", encoding="utf-8").read()
+norm = lambda t: " ".join(t.split()).lower()   # abaikan spasi dan huruf besar/kecil
+
+quotes = [
+    "tempel kutipan 1 dari jawaban AI",
+    "tempel kutipan 2 dari jawaban AI",
+]
+for q in quotes:
+    status = "DITEMUKAN" if norm(q) in norm(document) else "TIDAK DITEMUKAN - anggap karangan"
+    print(f"{status}: {q[:60]}")
+```
+
+### Set uji 10 pertanyaan untuk bidangmu sendiri
+
+Tulis sepuluh pertanyaan yang jawabannya sudah kamu ketahui: empat fakta umum, tiga yang langka, dua dengan premis palsu ("Apa isi laporan 2019 oleh X?" padahal laporan itu tidak ada), dan satu yang meminta sitasi. Jalankan di asisten yang kamu pakai, catat benar, salah, dan "mengaku tidak tahu", lalu ulangi setelah model berganti. Ini pengukuranmu sendiri, jadi kamu tidak butuh skor orang lain. Untuk pemakaian yang lebih berat, lihat [kebiasaan aman memakai AI](@guide:safety) dan batas [jendela konteks](@guide:context) yang memengaruhi dokumen panjang.
+
+### Mode kegagalan yang umum
+
+- Memercayai sitasi hanya karena formatnya mirip DOI.
+- Bertanya "kamu yakin?" lalu menganggap jawaban barunya sudah terverifikasi.
+- Menempel dokumen yang sangat besar dan mengira setiap bagiannya dipakai sama rata.
+- Hanya memeriksa klaim pertama dalam jawaban yang panjang.
+
+**Kapan saran ini TIDAK berlaku:** untuk tulisan kreatif, fiksi, atau curah gagasan, konten "karangan" justru tujuannya dan verifikasi tidak ada artinya. Untuk tugas yang punya pemeriksa deterministik (kode dengan tes, hitungan yang bisa kamu ulang), jalankan pemeriksa itu, bukan rutinitas manual.
+
 ## Poin penting
 
 - Halusinasi adalah keluaran yang fasih dan meyakinkan tetapi salah atau tidak berdasar.
@@ -127,7 +175,15 @@ Curah gagasan santai hampir tidak perlu diperiksa. Klaim medis, hukum, keuangan,
 - Periksa hal-hal spesifik, buka sumber, dan silangkan klaim yang penting.
 - Kurangi risiko dengan memberi teks sumber, mengizinkan "saya tidak tahu," mempersempit tugas, dan memverifikasi sebanding dengan taruhannya.
 
-Ingin versi cetak? Unduh daftar periksa cek fakta AI gratis di bawah ini.
+Ingin versi cetak? Unduh [daftar periksa cek fakta AI](@res:hallucination) gratis di bawah ini.
+
+**Sumber (diperiksa 2026-12-02)**
+
+- [Survey of Hallucination in Natural Language Generation, Ji dkk.](https://arxiv.org/abs/2202.03629)
+- [Calibrated Language Models Must Hallucinate, Kalai dan Vempala](https://arxiv.org/abs/2311.14648)
+- [Reduce hallucinations, dokumentasi Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Pertanyaan yang sering diajukan
 

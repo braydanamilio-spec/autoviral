@@ -5,9 +5,12 @@ description: MCP(Model Context Protocol)란 무엇인지, 클라이언트와 서
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
+value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+verified: 2026-12-02
+sources: Introducing the Model Context Protocol (Anthropic, 25 Nov 2024)|https://www.anthropic.com/news/model-context-protocol;;MCP specification|https://modelcontextprotocol.io/specification/latest;;Build an MCP server (official quickstart)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/
 ---
 
-AI 소식을 챙겨 보다 보면 "커넥터", "연동", "에이전트" 같은 단어 옆에 **MCP**라는 알파벳이 자주 보입니다. MCP란 무엇일까요? **Model Context Protocol**(모델 컨텍스트 프로토콜)의 약자로, Anthropic이 2024년 말에 공개한 개방형 표준입니다. AI 애플리케이션이 도구와 데이터에 연결되는 공통된 방법을 제공하는 것이 목표입니다. 이후 많은 다른 기업과 오픈 소스 프로젝트가 이 표준을 지원하게 되었습니다.
+AI 소식을 챙겨 보다 보면 "커넥터", "연동", "에이전트" 같은 단어 옆에 **MCP**라는 알파벳이 자주 보입니다. MCP란 무엇일까요? **Model Context Protocol**(모델 컨텍스트 프로토콜)의 약자로, Anthropic이 [2024년 11월 25일에 공개한](https://www.anthropic.com/news/model-context-protocol) 개방형 표준입니다. AI 애플리케이션이 도구와 데이터에 연결되는 공통된 방법을 제공하는 것이 목표입니다. 이후 많은 다른 기업과 오픈 소스 프로젝트가 이 표준을 지원하게 되었습니다.
 
 이 글에서는 전문 용어를 줄여서 MCP를 설명합니다. 어떤 문제를 해결하는지, 구성 요소가 어떻게 맞물리는지, 세 가지 핵심 개념, 로컬 서버와 원격 서버의 차이, 무언가를 연결하기 전에 갖춰야 할 보안 습관까지 다룹니다.
 
@@ -15,7 +18,7 @@ AI 소식을 챙겨 보다 보면 "커넥터", "연동", "에이전트" 같은 �
 
 언어 모델은 혼자서는 내가 준 텍스트만 다룰 수 있습니다. 실제 업무에서 쓸모가 있으려면 바깥에 손을 뻗어야 하는 경우가 많습니다. 파일을 읽고, 데이터베이스를 검색하고, 캘린더를 확인하고, 티켓을 만드는 일입니다. 공통 표준이 없던 시절에는 AI 앱마다, 도구마다 맞춤형 연동을 만들어야 했습니다. 앱이 다섯 개이고 도구가 열 개라면 만들고 유지해야 할 연결이 최대 쉰 개가 될 수 있습니다.
 
-MCP는 공통된 "플러그 모양"을 제안합니다. 도구를 MCP **서버**로 한 번 감싸 두면, MCP를 이해하는 어떤 AI 앱이든 그 도구를 쓸 수 있습니다. 흔히 쓰는 비유는 범용 포트입니다. 기기마다 다른 케이블을 쓰는 대신 하나의 표준 커넥터를 쓰는 것과 같습니다.
+MCP는 공통된 "플러그 모양"을 제안합니다. 도구를 MCP **서버**로 한 번 감싸 두면, MCP를 이해하는 어떤 AI 앱이든 그 도구를 쓸 수 있습니다. [명세](https://modelcontextprotocol.io/specification/latest)는 호스트, 클라이언트, 서버 사이를 JSON-RPC 2.0 메시지로 주고받도록 정하고 있으며, Language Server Protocol에서 영감을 받았습니다. 흔히 쓰는 비유는 범용 포트입니다. 기기마다 다른 케이블을 쓰는 대신 하나의 표준 커넥터를 쓰는 것과 같습니다.
 
 ## 기본 구조
 
@@ -70,7 +73,7 @@ MCP는 [AI 에이전트](@guide:agents)가 손과 눈을 얻는 방법 가운데
 
 ## 보안: 건너뛰면 안 되는 부분
 
-AI에게 도구 접근 권한을 준다는 것은 행동할 힘을 준다는 뜻이므로, 내 계정에 접근하는 다른 소프트웨어를 대할 때와 같은 주의를 기울이세요.
+AI에게 도구 접근 권한을 준다는 것은 행동할 힘을 준다는 뜻이므로, 내 계정에 접근하는 다른 소프트웨어를 대할 때와 같은 주의를 기울이세요. 일반 수칙은 [AI 안전하게 쓰기](@guide:safety)에서 다룹니다.
 
 ### 최소 권한 원칙 적용하기
 
@@ -105,13 +108,69 @@ AI에게 도구 접근 권한을 준다는 것은 행동할 힘을 준다는 뜻
 5. 해가 없는 데이터로 테스트하면서 도우미가 무엇을 하려는지 지켜보세요.
 6. 마음이 편할 때만 한 단계씩 넓혀 가세요.
 
+## 더 깊이 알아보기: 최소 서버, 위협 모델, 점검표
+
+MCP는 배관이고, [AI 에이전트](@guide:agents)는 그것을 쓰는 쪽입니다. 가장 짧지만 쓸모 있는 형태를 보여 드립니다.
+
+### 최소 서버(Python, stdio)
+
+[공식 퀵스타트](https://modelcontextprotocol.io/docs/develop/build-server)는 `uv`로 `mcp[cli]`를 설치하고, Python 3.10 이상이 필요하며, Python SDK 2.0.0 이상을 쓰라고 안내합니다. SDK 클래스 이름은 버전마다 바뀌었으니 복사하기 전에 **최신 문서를 확인하세요.**
+
+```python
+# 공식 퀵스타트를 바탕으로 한 스케치. 따옴표 안의 이름은 자리 표시자입니다.
+from mcp.server import MCPServer
+
+mcp = MCPServer("notes-demo")          # 클라이언트에 표시되는 서버 이름
+
+@mcp.tool()
+async def word_count(text: str) -> str:
+    """텍스트의 단어 수를 센다."""         # 모델이 이 설명을 읽는다
+    return str(len(text.split()))
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")          # AI 앱이 시작하는 로컬 서버
+```
+
+퀵스타트는 stdio 서버가 stdout에 절대 쓰면 안 된다고 경고합니다(`print()` 금지). JSON-RPC 메시지가 깨지기 때문이에요. 로그는 stderr로 보내세요.
+
+### 위협과 완화책
+
+명세의 [보안 원칙](https://modelcontextprotocol.io/specification/latest)은 데이터를 공유하거나 도구를 호출하기 전에 사용자의 동의가 있어야 하고, 도구는 임의 코드 실행에 해당하며, 서버를 신뢰하지 않는 한 도구 설명도 신뢰할 수 없는 것으로 다뤄야 한다고 밝힙니다. 프로토콜이 이를 강제할 수는 없으니, 호스트와 여러분이 지켜야 합니다.
+
+| 위험 | 예 | 완화책 |
+| --- | --- | --- |
+| 지나치게 넓은 범위 | 디스크 전체를 가리키는 파일 서버 | 폴더 하나, 읽기 전용 |
+| 신뢰할 수 없는 도구 텍스트 | 숨은 지시가 든 설명이나 결과 | 신뢰하는 출처만, 승인 요청 유지 |
+| 콘텐츠를 통한 프롬프트 인젝션 | 도우미가 읽는 웹 페이지 | 신뢰할 수 없는 입력, 비공개 데이터, 외부 전송 도구를 함께 주지 않기 |
+| 과도한 대리 권한 | 삭제나 결제가 가능한 도구 | 읽기와 쓰기 도구를 분리하고 확인 요구 |
+| 비밀 정보 유출 | 공유하는 설정 파일 속 토큰 | 환경 변수, 짧은 수명의 좁은 권한 토큰 |
+
+이 항목들은 [OWASP LLM 애플리케이션 Top 10](https://genai.owasp.org/llm-top-10/)의 프롬프트 인젝션, 과도한 대리 권한 같은 항목과 대응합니다.
+
+### 설치 전 점검표
+
+1. 누가 관리하고, 소스를 읽어 볼 수 있는가?
+2. 정확히 어떤 권한이나 스코프를 요구하는가?
+3. 내 사용자 권한으로 로컬에서 실행되는가, 아니면 내 데이터가 컴퓨터 밖으로 나가는 원격인가?
+4. 일회용 계정과 읽기 전용 접근으로 시작할 수 있는가?
+5. 제거하는 법과 토큰을 폐기하는 법을 아는가?
+
+**이 조언이 맞지 않는 경우:** 관리자가 정책을 관리하는 호스팅 앱의 내장 커넥터만 쓴다면 상당 부분은 대신 처리되지만, 최소 권한의 원칙은 여전히 유효합니다. 또 일회성 작업이라면 MCP보다 간단한 스크립트나 API 호출이 더 쉬울 수 있습니다.
+
 ## 핵심 정리
 
-- MCP는 Anthropic이 2024년 말에 공개한 개방형 표준으로, AI 앱(클라이언트)을 도구와 데이터(서버)에 연결합니다.
+- MCP는 Anthropic이 2024년 11월에 공개한 개방형 표준으로, AI 앱(클라이언트)을 도구와 데이터(서버)에 연결합니다.
 - 수많은 맞춤형 연동을 하나의 공통된 연결 방식으로 대체합니다.
 - 서버는 도구(동작), 리소스(데이터), 프롬프트(템플릿)를 제공할 수 있습니다.
 - 로컬 서버는 내 컴퓨터에서, 원격 서버는 온라인에서 실행됩니다. 어느 쪽도 저절로 안전하지는 않습니다.
 - 최소 권한, 신뢰하는 서버만 사용, 프롬프트 인젝션 경계, 승인 요청 유지를 실천하세요.
+
+**출처 (2026-12-02 확인)**
+
+- [Introducing the Model Context Protocol, Anthropic, 2024-11-25](https://www.anthropic.com/news/model-context-protocol)
+- [MCP specification](https://modelcontextprotocol.io/specification/latest)
+- [Build an MCP server, official quickstart](https://modelcontextprotocol.io/docs/develop/build-server)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## 자주 묻는 질문
 

@@ -6,9 +6,11 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
+value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+verified: 2026-12-02
 ---
 
-Prompt (istem), bir yapay zeka modeline ne istediğinizi söylemek için verdiğiniz metindir. İyi istemler sihirli büyüler ya da gizli kalıplar değildir. Onlar, **yeterli bağlamla verilmiş net talimatlardır**; durumunuz hakkında hiçbir şey bilmeyen yetkin bir yeni iş arkadaşına vereceğiniz şeylerin aynısı. Bu rehber, büyük asistanların hepsinde sonuçları iyileştiren yedi alışkanlığı, yeniden kullanabileceğiniz bir şablonu ve hayal kırıklığı yaratan bir cevabı onarmanın basit bir yolunu veriyor. Yani **prompt nasıl yazılır** sorusuna uygulamalı bir yanıt.
+Prompt (istem), bir yapay zeka modeline ne istediğinizi söylemek için verdiğiniz metindir. Bu yazı gündelik kullanıcılar içindir. İyi istemler sihirli büyüler ya da gizli kalıplar değildir. Onlar, **yeterli bağlamla verilmiş net talimatlardır**; durumunuz hakkında hiçbir şey bilmeyen yetkin bir yeni iş arkadaşına vereceğiniz şeylerin aynısı. Bu rehber, büyük asistanların hepsinde sonuçları iyileştiren yedi alışkanlığı, yeniden kullanabileceğiniz bir şablonu ve hayal kırıklığı yaratan bir cevabı onarmanın basit bir yolunu veriyor. Yani **prompt nasıl yazılır** sorusuna uygulamalı bir yanıt.
 
 ## İstemler neden önemlidir?
 
@@ -43,7 +45,7 @@ Daha iyi: "Yeni başlayan fotoğrafçılar için 8 bülten konusu öner. Çıkt�
 
 ## Alışkanlık 4: Bir örnek gösterin
 
-İstediğiniz üslubun ya da yapının bir iki örneği, çoğu zaman paragraflarca açıklamadan daha iyidir. Buna **few-shot prompting** (birkaç örnekle istem) denir.
+İstediğiniz üslubun ya da yapının bir iki örneği, çoğu zaman paragraflarca açıklamadan daha iyidir. Buna **few-shot prompting** (birkaç örnekle istem) denir. Anthropic'in [istem rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) örnekleri biçimi, tonu ve yapıyı yönlendirmenin en güvenilir yollarından biri sayıyor ve birkaç çeşitli örnek öneriyor; OpenAI'ın [istem mühendisliği rehberi](https://developers.openai.com/api/docs/guides/prompt-engineering) de birkaç farklı girdi-çıktı çifti tavsiye ediyor.
 
 ```
 Ürün adlarını bu tarzda yeniden yaz:
@@ -124,6 +126,44 @@ Güçlü istem: "Aşağıdaki toplantı notlarını, toplantıya katılmamış b
 
 İkinci istem hedef kitleyi, biçimi, uzunluğu ve kalite ölçütünü içerir; hepsi yukarıdaki alışkanlıkların doğrudan uygulamasıdır. Cevap yine de sizi tatmin etmezse, tek bir noktayı hedefleyen kısa bir düzeltme yapın: "Kararları tarihleriyle birlikte yaz."
 
+## Derinlemesine: hangi alışkanlıkla başlamalı?
+
+**Karar çerçevesi.**
+
+| Sorununuz | Önce şunu deneyin | Takas |
+| --- | --- | --- |
+| Çıktı genel ve sıradan | Alışkanlık 1 ve 2 (hedef kitle, bağlam) | Daha uzun istem, daha çok token |
+| Biçim sürekli kayıyor | Alışkanlık 3, sonra 4 (örnek) | Model örneğinizdeki tesadüfi ayrıntıları kopyalayabilir |
+| Muhakeme ya da çok parçalı görev bozuluyor | Alışkanlık 5 (adımlar) | Daha çok tur, daha çok maliyet |
+| Olgular yanlış | Kaynak metni yapıştırın, "bilinmiyor" demeye izin verin | Kaynağı sizin sağlamanız ve kontrol etmeniz gerekir |
+| Her gün aynı sonuç lazım | Şablon kaydedin ve test edin | Model değişince bakım gerekir |
+
+**Yapıştırılan metin için şablon.** Güvenilmeyen metni sınırlayın ki model veriyi talimattan ayırabilsin. Hem OpenAI hem Anthropic rehberleri bunun için ayraçlar ya da XML tarzı etiketler öneriyor:
+
+```
+<instructions>
+<source> içindeki metni [hedef kitle] için 5 maddede özetle.
+Yalnızca <source> içindeki olguları kullan. Bir şey eksikse "belirtilmemiş" yaz.
+</instructions>
+<source>
+[metni buraya yapıştırın]
+</source>
+```
+
+Bu yardımcı olur ama sizi güvende kılmaz. Yapıştırdığınız metin bir web sayfasından ya da e-postadan geliyorsa kendi talimatlarını içerebilir; modele herhangi bir araç vermeden önce OWASP'ın [prompt injection maddesine](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) bakın.
+
+**Beş vakalı test rutini (15 dakika).** Bir isteme güvenmeden önce onu beş gerçek girdide çalıştırın: ikisi tipik, biri çok kısa, biri dağınık, biri de reddedilmesi ya da "bilinmiyor" diye yanıtlanması gereken. Önce ne beklediğinizi yazın, sonra karşılaştırın. OpenAI rehberi ayrıca üretimdeki istemler için model sürümünü sabitlemeyi ve değerlendirme (eval) kurmayı öneriyor.
+
+**Hata biçimleri:**
+
+- Kendiyle çelişmek ("kısa ol" ve "her şeyi kapsa").
+- Aynı kuralı üç kez, farklı sözcüklerle yapıştırmak.
+- Hepsi birbirinin aynısı örnekler; model ezberler.
+- Bir kez işe yarayan isteme güvenmek. Girdiyi çeşitlendirin.
+- Viral bir istemi kanıtlanmış saymak. Yedi alışkanlığı biz ayrıca kıyaslamadık; satıcı rehberlerinden ve uygulamadan geliyorlar.
+
+**Bu öneriler ne zaman geçerli değil?** Tek seferlik, gündelik sorularda düz bir cümle yeterlidir. Otomatik süreçlerde yapılandırılmış çıktı ve değerlendirme eklemeniz gerekir. Muhakeme modelleri adım adım yönlendirmeye daha az ihtiyaç duyabilir; satıcınızın güncel rehberine bakın.
+
 ## Önemli çıkarımlar
 
 - Zekice olan değil, belirli olan kazanır: amaç, hedef kitle, bağlam, biçim ve kalite ölçütü.
@@ -132,7 +172,13 @@ Güçlü istem: "Aşağıdaki toplantı notlarını, toplantıya katılmamış b
 - Modelden belirsizliği belirtmesini isteyin ve önemli olguları doğrulayın.
 - İşe yarayan istemleri şablon olarak kaydedin.
 
-Bu alışkanlıkları elinizin altında tutmak için aşağıdaki ücretsiz [prompt şablonu ve teşhis kopya kağıdını](@res:prompts) indirin.
+Bu alışkanlıkları elinizin altında tutmak için aşağıdaki ücretsiz [prompt şablonu ve teşhis kopya kağıdını](@res:prompts) indirin. İlgili okuma: uydurma cevaplar için [halüsinasyon rehberi](@guide:hallucination), ajanlar için [yapay zeka ajanları](@guide:agents).
+
+**Kaynaklar (kontrol: 2026-12-02)**
+
+- [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Sık sorulan sorular
 

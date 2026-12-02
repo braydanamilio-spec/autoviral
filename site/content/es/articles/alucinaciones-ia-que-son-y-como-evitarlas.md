@@ -6,9 +6,12 @@ date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
+value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+verified: 2026-12-02
+sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai y Vempala)|https://arxiv.org/abs/2311.14648;;Reducir las alucinaciones (documentación de Anthropic)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 para aplicaciones LLM|https://genai.owasp.org/llm-top-10/;;NIST: marco de gestión de riesgos de IA|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-Le pides una fuente a un asistente de IA y te da una cita impecable, con autores, una revista y un año. La buscas y el artículo no existe. Eso es una **alucinación**: un resultado que suena fluido y seguro, pero es falso, carece de respaldo o está inventado. Es uno de los límites más importantes que debes entender si usas la IA para algo que importa.
+Le pides una fuente a un asistente de IA y te da una cita impecable, con autores, una revista y un año. La buscas y el artículo no existe. Eso es una **alucinación**: un resultado que suena fluido y seguro, pero es falso, carece de respaldo o está inventado. Los investigadores lo estudian desde hace años, por ejemplo en este [estudio sobre alucinación en la generación de lenguaje natural](https://arxiv.org/abs/2202.03629). Es uno de los límites más importantes que debes entender si usas la IA para algo que importa.
 
 La buena noticia es que las **alucinaciones de la IA** no son magia aleatoria. Siguen patrones y unos cuantos hábitos permiten detectar la mayoría. Esta guía explica con palabras sencillas lo que está pasando y te da una rutina práctica para detectarlas y reducirlas.
 
@@ -118,6 +121,52 @@ Una lluvia de ideas informal necesita poca comprobación. Una afirmación médic
 4. Sustituye lo que no puedas verificar por una expresión matizada o bórralo.
 5. Guarda una nota con las fuentes que usaste.
 
+## Para ir más a fondo: por qué el suelo no es cero y cómo trabajar con ello
+
+Un resultado teórico de [Kalai y Vempala](https://arxiv.org/abs/2311.14648) sostiene que un modelo de lenguaje estadísticamente calibrado tiene que alucinar con hechos "arbitrarios" que no se pueden deducir de sus datos de entrenamiento, aproximadamente en la proporción en que esos hechos aparecen una sola vez en el entrenamiento. En palabras llanas: **los datos que aparecen una sola vez (la fecha de fundación de una empresa pequeña, el número de página de un artículo menor) son donde la conjetura viene incorporada.** Tómalo como una razón para ser prudente, no como una medición de ningún producto. La [lista OWASP Top 10 para aplicaciones LLM](https://genai.owasp.org/llm-top-10/) incluye la desinformación como riesgo propio, y el [marco de gestión de riesgos de IA del NIST](https://www.nist.gov/itl/ai-risk-management-framework) ofrece vocabulario si necesitas un proceso formal.
+
+### Ajusta la técnica a lo que está en juego
+
+| Situación | Rutina mínima | Contrapartida |
+| --- | --- | --- |
+| Lluvia de ideas, reescribir tu propio texto | Un vistazo | Rápido, poca protección |
+| Datos para una nota interna | Abre cada fuente y comprueba al azar las cifras | Minutos por página |
+| Respuestas sobre un documento largo | Prompt que cita primero más comprobación de cadenas (abajo) | Prompts más largos, más tokens |
+| Publicación, temas legales, médicos o financieros | Fuente primaria más una persona cualificada | Lo más lento, y la única opción segura |
+
+La propia [guía de Anthropic sobre alucinaciones](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) enumera las mismas jugadas básicas: permitir el "no lo sé", extraer primero citas literales y hacer que cada afirmación cite una de ellas; y aclara que esto reduce las alucinaciones, pero no las elimina.
+
+### Verifica las citas, no las sensaciones
+
+Un modelo también puede inventar una "cita textual". Si pediste citas de un documento, comprueba que existen. Este pequeño script (Python puro, sin bibliotecas) marca cualquier cita que no esté en tu texto:
+
+```python
+# Marcadores: sustituye document.txt y la lista de citas.
+document = open("document.txt", encoding="utf-8").read()
+norm = lambda t: " ".join(t.split()).lower()   # ignora espacios y mayúsculas
+
+quotes = [
+    "pega aquí la cita 1 de la respuesta de la IA",
+    "pega aquí la cita 2 de la respuesta de la IA",
+]
+for q in quotes:
+    status = "ENCONTRADA" if norm(q) in norm(document) else "NO ENCONTRADA - trátala como inventada"
+    print(f"{status}: {q[:60]}")
+```
+
+### Un conjunto de 10 preguntas de prueba para tu propio ámbito
+
+Escribe diez preguntas cuya respuesta ya conozcas: cuatro datos comunes, tres poco conocidos, dos con una premisa falsa ("¿Qué decía el informe de 2019 de X?", cuando ese informe no existe) y una que pida una cita bibliográfica. Pásalas por el asistente que usas, anota aciertos, errores y "reconoció no saber", y repite la prueba cuando cambie el modelo. Es tu propia medición, así que no necesitas la puntuación de nadie más. Si lo usas mucho, mira los [hábitos seguros con la IA](@guide:safety) y los límites de la [ventana de contexto](@guide:context), que afectan a los documentos largos.
+
+### Fallos típicos
+
+- Fiarte de una cita porque tiene formato de DOI.
+- Preguntar "¿estás seguro?" y dar por verificada la nueva respuesta.
+- Pegar un documento enorme y suponer que se usó cada parte por igual.
+- Comprobar solo la primera afirmación de una respuesta larga.
+
+**Cuándo este consejo NO aplica:** en escritura creativa, ficción o lluvia de ideas, el contenido "inventado" es justo lo que se busca y verificarlo no tiene sentido. En tareas con un verificador determinista (código con pruebas, cálculos que puedes rehacer), ejecuta ese verificador en lugar de una rutina manual.
+
 ## Conclusiones clave
 
 - Una alucinación es un resultado fluido y seguro que es falso o carece de respaldo.
@@ -126,7 +175,7 @@ Una lluvia de ideas informal necesita poca comprobación. Una afirmación médic
 - Comprueba lo específico, abre las fuentes y contrasta las afirmaciones importantes.
 - Reduce el riesgo aportando el texto de origen, permitiendo el "no lo sé", acotando las tareas y verificando en proporción a lo que está en juego.
 
-¿Quieres una versión imprimible? Descarga la lista de verificación gratuita de comprobación de datos de IA que aparece más abajo.
+¿Quieres una versión imprimible? Descarga la [lista de verificación gratuita de comprobación de datos de IA](@res:hallucination) que aparece más abajo.
 
 ## Preguntas frecuentes
 

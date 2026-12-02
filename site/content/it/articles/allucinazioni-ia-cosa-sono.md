@@ -7,9 +7,12 @@ order: 10
 resource: hallucination
 related: rag, prompts, tokens
 seo_title: Allucinazioni IA: cosa sono e come riconoscerle
+value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+verified: 2026-12-02
+sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-Chiedi a un assistente IA una fonte e ti restituisce una citazione impeccabile, con autori, rivista e anno. La cerchi e l'articolo non esiste. Questa è un'**allucinazione**: un testo fluido e sicuro di sé, ma falso, non supportato o inventato. Le **allucinazioni dell'IA** sono uno dei limiti più importanti da capire se usi l'IA per qualcosa che conta.
+Chiedi a un assistente IA una fonte e ti restituisce una citazione impeccabile, con autori, rivista e anno. La cerchi e l'articolo non esiste. Questa è un'**allucinazione**: un testo fluido e sicuro di sé, ma falso, non supportato o inventato. I ricercatori la studiano da anni, per esempio nella [rassegna sulle allucinazioni nella generazione di linguaggio naturale](https://arxiv.org/abs/2202.03629). Le **allucinazioni dell'IA** sono uno dei limiti più importanti da capire se usi l'IA per qualcosa che conta.
 
 La buona notizia è che non sono magia casuale. Seguono schemi precisi e poche abitudini bastano a intercettarne la maggior parte. Questa guida spiega in modo semplice che cosa succede e ti dà una routine pratica per scoprirle e ridurle.
 
@@ -119,6 +122,52 @@ Un brainstorming informale richiede poca verifica. Un'affermazione medica, legal
 4. Sostituisci con una formula prudente, o elimina, ciò che non riesci a verificare.
 5. Tieni nota delle fonti usate.
 
+## Approfondimento per esperti: perché il minimo non è zero e come conviverci
+
+Un risultato teorico di [Kalai e Vempala](https://arxiv.org/abs/2311.14648) sostiene che un modello linguistico statisticamente calibrato deve avere allucinazioni sui fatti "arbitrari", che non si possono ricavare dai dati di addestramento, con una frequenza vicina a quella dei fatti che compaiono una sola volta nell'addestramento. In parole semplici: **i fatti isolati (la data di fondazione di una piccola azienda, il numero di pagina di un articolo minore) sono il punto in cui l'ipotesi a caso è incorporata nel sistema.** Prendilo come un motivo di cautela, non come la misura di un prodotto specifico.
+
+### Abbina la tecnica alla posta in gioco
+
+| Situazione | Routine minima | Compromesso |
+| --- | --- | --- |
+| Brainstorming, riscrittura di un tuo testo | Una scorsa veloce | Rapido, protezione bassa |
+| Fatti per una nota interna | Apri ogni fonte, controlla a campione i numeri | Qualche minuto a pagina |
+| Risposte su un documento lungo | Prompt con citazione obbligatoria più controllo sulla stringa (sotto) | Prompt più lunghi, più token |
+| Pubblicazioni, aspetti legali, medici, finanziari | Fonte primaria più una persona qualificata | La più lenta, l'unica sicura |
+
+Anche la [guida di Anthropic sulle allucinazioni](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) elenca le stesse mosse di fondo: consentire il "non lo so", estrarre prima citazioni testuali e far sì che ogni affermazione rimandi a una citazione. Precisa che queste misure riducono le allucinazioni ma non le eliminano.
+
+### Verifica le citazioni, non le impressioni
+
+Un modello può inventare anche una "citazione". Se hai chiesto frasi tratte da un documento, controlla che esistano davvero. Questo piccolo script (Python semplice, senza librerie) segnala le citazioni che non sono nel tuo testo:
+
+```python
+# Segnaposto: sostituisci document.txt e l'elenco quotes.
+document = open("document.txt", encoding="utf-8").read()
+norm = lambda t: " ".join(t.split()).lower()   # ignora spazi e maiuscole
+
+quotes = [
+    "incolla la citazione 1 dalla risposta dell'IA",
+    "incolla la citazione 2 dalla risposta dell'IA",
+]
+for q in quotes:
+    status = "TROVATA" if norm(q) in norm(document) else "NON TROVATA - trattala come inventata"
+    print(f"{status}: {q[:60]}")
+```
+
+### Un set di 10 domande di prova per il tuo ambito
+
+Scrivi dieci domande di cui conosci già le risposte: quattro fatti comuni, tre poco noti, due con una premessa falsa ("Che cosa diceva il rapporto del 2019 di X?" quando quel rapporto non esiste) e una che chiede una citazione. Falle all'assistente che usi, registra risposte giuste, sbagliate e "ammesso di non sapere", e ripeti la prova quando cambia il modello. È una misura tua, quindi non serve il punteggio di nessun altro. Per un uso più intenso, vedi le [abitudini per usare l'IA in sicurezza](@guide:safety) e i limiti della [finestra di contesto](@guide:context) che pesano sui documenti lunghi.
+
+### Errori frequenti
+
+- Fidarsi di una citazione solo perché ha un formato da DOI.
+- Chiedere "Sei sicuro?" e trattare la nuova risposta come verificata.
+- Incollare un documento enorme e dare per scontato che ogni parte sia stata usata allo stesso modo.
+- Controllare solo la prima affermazione di una risposta lunga.
+
+**Quando questi consigli NON valgono:** per la scrittura creativa, la narrativa o il brainstorming, il contenuto "inventato" è proprio lo scopo e verificare non ha senso. Per i compiti con un controllore deterministico (codice con test, calcoli che puoi rifare) esegui il controllore invece di una routine manuale.
+
 ## Punti chiave
 
 - Un'allucinazione è un output fluido e sicuro di sé, ma falso o non supportato.
@@ -127,7 +176,15 @@ Un brainstorming informale richiede poca verifica. Un'affermazione medica, legal
 - Controlla i dettagli, apri le fonti e confronta le affermazioni importanti.
 - Riduci il rischio fornendo il testo di partenza, ammettendo il "non lo so", restringendo i compiti e verificando in proporzione alla posta in gioco.
 
-Vuoi una versione stampabile? Scarica qui sotto la checklist gratuita di verifica delle risposte dell'IA.
+Vuoi una versione stampabile? Scarica qui sotto la [checklist gratuita di verifica delle risposte dell'IA](@res:hallucination).
+
+**Fonti (controllate il 2026-12-02)**
+
+- [Survey of Hallucination in Natural Language Generation, Ji et al.](https://arxiv.org/abs/2202.03629)
+- [Calibrated Language Models Must Hallucinate, Kalai e Vempala](https://arxiv.org/abs/2311.14648)
+- [Reduce hallucinations, documentazione Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Domande frequenti
 

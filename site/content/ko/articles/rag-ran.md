@@ -6,6 +6,8 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
+value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+verified: 2026-12-02
 ---
 
 AI 어시스턴트는 아는 게 많지만 **여러분의** 문서는 몰라요. 회사 규정집, 제품 매뉴얼, 개인 메모 같은 것들 말이에요. 게다가 학습 기준 시점 이후의 일은 배우지 못했죠. **검색 증강 생성(Retrieval-Augmented Generation)**, 흔히 **RAG**라고 줄여 부르는 방식이 이 간극을 메우는 가장 대표적인 방법이에요. 이 글에서는 **RAG란** 무엇인지, 어떤 부품으로 이뤄지는지, 어디서 문제가 생기는지, 작은 첫 버전을 어떻게 만드는지 알려 드려요.
@@ -49,7 +51,7 @@ RAG는 **모델이 답하기 전에 믿을 만한 출처에서 관련 정보를 
 
 임베딩은 텍스트를 거대하고 보이지 않는 지도 위에 배치하는 방법이에요. 의미가 비슷한 텍스트는 서로 가까이 놓입니다. "비밀번호를 어떻게 초기화하나요?"와 "로그인 정보를 잊어버렸어요"는 겹치는 단어가 거의 없는데도 서로 가까워요. 그래서 RAG는 표현이 달라도 관련 구절을 찾을 수 있고, 키워드 검색만으로는 놓치기 쉬운 부분을 보완합니다.
 
-실제 서비스에서는 둘을 함께 쓰는 경우가 많아요. 제품 코드 같은 정확한 용어에는 키워드 검색을, 의미에는 임베딩 검색을 쓰는 거죠. 이를 흔히 **하이브리드 검색**이라고 합니다.
+실제 서비스에서는 둘을 함께 쓰는 경우가 많아요. 제품 코드 같은 정확한 용어에는 키워드 검색을, 의미에는 임베딩 검색을 쓰는 거죠. 이를 흔히 **하이브리드 검색**이라고 합니다. 이 개념의 출발점은 [Lewis 외(2020) 논문](https://arxiv.org/abs/2005.11401)이에요.
 
 ## RAG와 파인튜닝의 차이
 
@@ -114,6 +116,49 @@ RAG가 자동으로 정확하다는 뜻은 아니에요. 실패의 대부분은 
 
 [AI 에이전트](@guide:agents)는 검색을 도구 중 하나로 쓸 수 있어요. 언제 검색할지, 무엇을 검색할지, 첫 결과가 부실하면 다시 검색할지를 스스로 결정합니다. 최근의 많은 시스템은 두 아이디어를 섞어서 쓰고 있어요.
 
+## 더 깊이 알아보기: 검색 품질을 측정 가능하게 만들기
+
+이 글은 개념 안내서이고, 이 절은 판단하고 점검하는 방법을 다뤄요.
+
+**판단 틀**
+
+| 상황 | 먼저 시도할 것 | 트레이드오프 |
+| --- | --- | --- |
+| 수십 페이지 이하, 거의 안 바뀜 | 전부 붙여 넣고 캐싱 ([프롬프트 캐싱](@guide:caching)) | 간단하지만 질문마다 비용이 늘어요 |
+| 수백 페이지, 매주 바뀜 | 하이브리드 검색을 쓰는 RAG | 청킹, 인덱싱, 평가를 직접 맡아야 해요 |
+| 사실이 아니라 고유한 문체가 필요 | 프롬프트 개선, 그다음 파인튜닝 | 파인튜닝으로는 믿을 만하고 출처를 댈 수 있는 사실을 얻기 어려워요 |
+
+**최소 검색 점검 코드(약 15줄).** `pip install sentence-transformers numpy`를 전제로 해요. 아래 모델 이름은 흔히 쓰는 작은 다국어 모델 중 하나이니, 최신 선택지는 [Sentence Transformers 문서](https://www.sbert.net/)에서 확인하세요. 한국어 문서라면 영어 전용 모델은 피하세요.
+
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+chunks = ["...청크 0 본문...", "...청크 1 본문..."]   # 직접 나눈 청크
+tests = [("비밀번호를 어떻게 초기화하나요?", 0)]      # (질문, 정답 청크의 인덱스)
+
+model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+emb = model.encode(chunks, normalize_embeddings=True)   # 단위 벡터이므로 내적 = 코사인 유사도
+
+hits = 0
+for question, right in tests:
+    q = model.encode([question], normalize_embeddings=True)[0]
+    top3 = np.argsort(-(emb @ q))[:3]
+    hits += right in top3
+print(f"hit rate@3: {hits}/{len(tests)}")
+```
+
+앞서 만든 20개 질문으로 돌려 보세요. 정답 청크가 상위 3개에 없다면 프롬프트를 만지기 전에 검색부터 고쳐야 해요. 출력되는 숫자는 여러분의 데이터에서 나온 값이며 벤치마크가 아닙니다.
+
+**알아 둘 만한 실패 유형**
+
+- **고아 청크.** "매출이 3% 늘었다"라는 청크에는 어느 회사인지 적혀 있지 않아요. Anthropic의 [컨텍스추얼 리트리벌](https://www.anthropic.com/news/contextual-retrieval) 글은 각 청크 앞에 짧은 설명을 붙이는 방법을 소개하고, 자체 테스트 세트에서 키워드 검색과 함께 쓰면 상위 20개 검색 실패율이 5.7%에서 2.9%로 줄었다고 보고해요. (여러분의 결과는 다를 수 있어요.)
+- **위치 편향.** 모델은 긴 입력의 중간에 있는 정보를 처음이나 끝보다 덜 안정적으로 활용해요 ([Liu 외](https://arxiv.org/abs/2307.03172)). 가장 좋은 청크를 앞에 두고 개수는 적게 유지하세요.
+- **오염된 문서.** 검색된 페이지 안에 모델을 겨냥한 지시가 숨어 있을 수 있어요. 검색된 텍스트는 데이터로 다루고 [OWASP의 프롬프트 인젝션 가이드](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)를 따르세요. 최소 권한, 신뢰할 수 없는 내용 표시, 위험한 작업은 사람이 승인하는 것이 핵심이에요. ([AI 안전하게 쓰기](@guide:safety)도 참고하세요.)
+- **접근 권한 유출.** 권한 필터는 생성 뒤가 아니라 검색 전에 질문자의 권한 기준으로 적용하세요.
+
+**이 조언이 맞지 않는 경우.** 전체 자료가 프롬프트 하나에 들어간다면 파이프라인은 건너뛰세요. 여러 문서에 걸친 추론이 필요한 질문(예: "모든 계약서를 요약해 줘")에는 단순한 상위 k개 검색이 맞지 않으니, 에이전트식 검색이나 사전 요약을 고려하세요. 원래 아이디어는 [Lewis 외(2020)](https://arxiv.org/abs/2005.11401)에 있지만, 레시피가 아니라 배경지식으로 읽으세요.
+
 ## 핵심 정리
 
 - RAG는 관련 텍스트를 먼저 찾은 뒤, 모델이 그것을 바탕으로 답하게 해요.
@@ -122,7 +167,15 @@ RAG가 자동으로 정확하다는 뜻은 아니에요. 실패의 대부분은 
 - 품질은 대부분 청킹, 검색, 명확한 지시에 좌우됩니다.
 - 믿고 쓰기 전에 고정된 질문 세트로 테스트하세요.
 
-첫 프로젝트를 계획할 때 아래의 무료 시작 체크리스트를 활용해 보세요.
+첫 프로젝트를 계획할 때 아래의 무료 [RAG 시작 체크리스트](@res:rag)를 활용해 보세요.
+
+### 출처 (2026-12-02 확인)
+
+- [Lewis 외, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
+- [Liu 외, Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Sentence Transformers documentation](https://www.sbert.net/)
 
 ## 자주 묻는 질문 (FAQ)
 

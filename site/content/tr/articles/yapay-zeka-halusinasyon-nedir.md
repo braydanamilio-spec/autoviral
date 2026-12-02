@@ -6,9 +6,12 @@ date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
+value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+verified: 2026-12-02
+sources: Survey of Hallucination in Natural Language Generation (Ji ve ark.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai ve Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic dokümanları)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-Bir yapay zeka asistanından kaynak istiyorsunuz ve size yazar, dergi ve yıl içeren derli toplu bir atıf veriyor. Aratıyorsunuz ve makale yok. İşte bu bir **halüsinasyon**: akıcı ve kendinden emin duran ama yanlış, desteksiz veya uydurma çıktı. Yapay zekayı önemli bir iş için kullanıyorsanız anlamanız gereken en önemli sınırlardan biri.
+Bir yapay zeka asistanından kaynak istiyorsunuz ve size yazar, dergi ve yıl içeren derli toplu bir atıf veriyor. Aratıyorsunuz ve makale yok. İşte bu bir **halüsinasyon**: akıcı ve kendinden emin duran ama yanlış, desteksiz veya uydurma çıktı. Araştırmacılar bunu yıllardır inceliyor; örneğin [doğal dil üretiminde halüsinasyon taraması](https://arxiv.org/abs/2202.03629) bunlardan biri. Yapay zekayı önemli bir iş için kullanıyorsanız anlamanız gereken en önemli sınırlardan biri.
 
 İyi haber şu: **yapay zeka halüsinasyonu** rastgele bir sihir değil. Belirli örüntüleri izler ve birkaç alışkanlık çoğunu yakalamanızı sağlar. Bu rehber ne olup bittiğini sade bir dille açıklıyor ve halüsinasyonları tespit etmek ile azaltmak için pratik bir rutin sunuyor.
 
@@ -128,6 +131,54 @@ Bu rutin birkaç kez uygulandığında doğal bir refleks olur. Zamanla hangi t�
 
 Çalışma ortamınızda birden fazla kişi yapay zeka kullanıyorsa, bu doğrulama adımlarını ortak bir kural olarak yazmak faydalıdır. Böylece "kim neyi kontrol etti" sorusu belirsiz kalmaz ve hatalı bir bilgi bir raporun ya da müşteri yazışmasının içine sessizce girmez.
 
+## Derinlemesine: taban neden sıfır değil ve onunla nasıl çalışılır
+
+[Kalai ve Vempala](https://arxiv.org/abs/2311.14648) tarafından ortaya konan kuramsal bir sonuç, istatistiksel olarak kalibre edilmiş bir dil modelinin, eğitim verisinden türetilemeyen "keyfi" olgularda, bu olguların eğitimde yalnızca bir kez görünme oranına yakın bir sıklıkta halüsinasyon görmek zorunda olduğunu savunur. Sade söyleyelim: **tek seferlik olgular (küçük bir şirketin kuruluş tarihi, ikinci planda bir makalenin sayfa numarası) tahminin yapıya gömülü olduğu yerlerdir.** Bunu bir ölçüm değil, temkin gerekçesi olarak alın; hiçbir ürünün ölçümü değildir.
+
+### Tekniği riske göre seçin
+
+| Durum | Asgari rutin | Takas |
+| --- | --- | --- |
+| Fikir üretme, kendi metninizi yeniden yazma | Göz gezdirme | Hızlı, düşük koruma |
+| İç not için olgular | Her kaynağı açın, sayıları örnekleyerek kontrol edin | Sayfa başına dakikalar |
+| Uzun bir belge hakkında cevaplar | Önce alıntı isteyen istem artı dize kontrolü (aşağıda) | Daha uzun istemler, daha çok token |
+| Yayımlanacak, hukuki, tıbbi, finansal | Birincil kaynak artı nitelikli bir insan | En yavaşı, tek güvenli yol |
+
+Anthropic'in kendi [halüsinasyon rehberi](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) aynı temel hamleleri sıralar: "bilmiyorum" demeye izin vermek, önce kelimesi kelimesine alıntı çıkarmak ve her iddiayı bir alıntıya dayandırmak; bunların halüsinasyonu azalttığını ama ortadan kaldırmadığını da belirtir.
+
+### Hissi değil, alıntıyı doğrulayın
+
+Model "alıntı" da uydurabilir. Belgeden alıntı istediyseniz bunların gerçekten var olup olmadığını kontrol edin. Bu küçük betik (düz Python, kütüphanesiz), metninizde olmayan alıntıları işaretler:
+
+```python
+# Yer tutucular: document.txt dosyasını ve quotes listesini değiştirin.
+document = open("document.txt", encoding="utf-8").read()
+norm = lambda t: " ".join(t.split()).lower()   # boşluk ve harf büyüklüğünü yok say
+
+quotes = [
+    "yapay zeka cevabındaki 1. alıntıyı yapıştırın",
+    "yapay zeka cevabındaki 2. alıntıyı yapıştırın",
+]
+for q in quotes:
+    status = "BULUNDU" if norm(q) in norm(document) else "BULUNAMADI - uydurma say"
+    print(f"{status}: {q[:60]}")
+```
+
+Not: `lower()` Türkçede "I" ve "İ" harflerini kusursuz eşlemez; Türkçe alıntılarda büyük-küçük harf farkından yanlış "bulunamadı" çıkarsa, karşılaştırmayı harf büyüklüğünü yok saymadan yapın ve eşleşmeyen satırı elle kontrol edin.
+
+### Kendi alanınız için 10 soruluk sınama seti
+
+Cevabını zaten bildiğiniz on soru yazın: dört yaygın olgu, üç az bilinen olgu, ikisi yanlış öncüllü ("X'in 2019'daki raporu ne diyordu?" ama böyle bir rapor yok) ve biri atıf isteyen. Kullandığınız asistanda çalıştırın, doğru, yanlış ve "bilmediğini kabul etti" sonuçlarını kaydedin, model değiştiğinde yineleyin. Bu sizin kendi ölçümünüzdür; başkasının puanına gerek yoktur. Yoğun kullanım için [güvenli yapay zeka alışkanlıkları](@guide:safety) ve uzun belgeleri etkileyen [bağlam penceresi](@guide:context) sınırlarına bakın.
+
+### Sık görülen hata biçimleri
+
+- Bir atıfa DOI benzeri biçimi var diye güvenmek.
+- "Emin misin?" diye sorup yeni cevabı doğrulanmış saymak.
+- Dev bir belge yapıştırıp her bölümün eşit kullanıldığını varsaymak.
+- Uzun bir cevapta yalnızca ilk iddiayı kontrol etmek.
+
+**Bu öneriler ne zaman geçerli değil?** Yaratıcı yazıda, kurguda ve fikir üretmede "uydurma" içerik amacın kendisidir; doğrulamanın anlamı yoktur. Belirleyici bir denetleyicisi olan işlerde (testli kod, yeniden hesaplayabileceğiniz matematik) elle rutin yerine denetleyiciyi çalıştırın.
+
 ## Önemli çıkarımlar
 
 - Halüsinasyon, akıcı ve kendinden emin ama yanlış veya desteksiz çıktıdır.
@@ -136,7 +187,15 @@ Bu rutin birkaç kez uygulandığında doğal bir refleks olur. Zamanla hangi t�
 - Ayrıntıları kontrol edin, kaynakları açın, önemli iddiaları çapraz doğrulayın.
 - Kaynak metin vererek, "bilmiyorum" demeye izin vererek, görevi daraltarak ve riske göre doğrulayarak azaltın.
 
-Yazdırılabilir sürüm mü istiyorsunuz? Aşağıdaki ücretsiz yapay zeka doğrulama kontrol listesini indirin.
+Yazdırılabilir sürüm mü istiyorsunuz? Aşağıdaki ücretsiz [yapay zeka doğrulama kontrol listesini](@res:hallucination) indirin.
+
+**Kaynaklar (kontrol: 2026-12-02)**
+
+- [Survey of Hallucination in Natural Language Generation, Ji ve ark.](https://arxiv.org/abs/2202.03629)
+- [Calibrated Language Models Must Hallucinate, Kalai ve Vempala](https://arxiv.org/abs/2311.14648)
+- [Reduce hallucinations, Anthropic dokümanları](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Sık sorulan sorular
 

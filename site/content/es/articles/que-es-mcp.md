@@ -5,9 +5,12 @@ description: MCP es un estándar abierto para conectar apps de IA con herramient
 date: 2026-11-29
 order: 12
 related: agents, claude-code, rag
+value: A copy-paste minimal MCP server, a threat-to-mitigation table based on the spec's own security principles and a pre-install checklist for third-party servers.
+verified: 2026-12-02
+sources: Presentación del Model Context Protocol (Anthropic, 25 nov 2024)|https://www.anthropic.com/news/model-context-protocol;;Especificación de MCP|https://modelcontextprotocol.io/specification/latest;;Crear un servidor MCP (guía oficial)|https://modelcontextprotocol.io/docs/develop/build-server;;OWASP Top 10 para aplicaciones LLM|https://genai.owasp.org/llm-top-10/
 ---
 
-Si sigues las noticias de IA, habrás visto las siglas **MCP** junto a palabras como "conectores", "integraciones" y "agentes". MCP significa **Model Context Protocol** (protocolo de contexto de modelos). Es un estándar abierto que Anthropic presentó a finales de 2024 para dar a las aplicaciones de IA una forma común de conectarse con herramientas y datos. Desde entonces, muchas otras empresas y proyectos de código abierto han incorporado su compatibilidad.
+Si sigues las noticias de IA, habrás visto las siglas **MCP** junto a palabras como "conectores", "integraciones" y "agentes". MCP significa **Model Context Protocol** (protocolo de contexto de modelos). Es un estándar abierto que Anthropic [presentó el 25 de noviembre de 2024](https://www.anthropic.com/news/model-context-protocol) para dar a las aplicaciones de IA una forma común de conectarse con herramientas y datos. Desde entonces, muchas otras empresas y proyectos de código abierto han incorporado su compatibilidad.
 
 Esta guía explica **qué es MCP** sin jerga: qué problema resuelve, cómo encajan las piezas, los tres conceptos principales, la diferencia entre servidores locales y remotos y los hábitos de seguridad que necesitas antes de conectar nada.
 
@@ -104,6 +107,55 @@ Desactiva los servidores que no estés usando, revisa de vez en cuando tu lista 
 4. Mantén activada la aprobación manual.
 5. Prueba con datos inofensivos y observa lo que el asistente pide hacer.
 6. Amplía paso a paso, solo si te sientes cómodo.
+
+## Para ir más a fondo: un servidor mínimo, el modelo de amenazas y una lista de comprobación
+
+MCP es la fontanería; los [agentes de IA](@guide:agents) son quienes la usan. Esta es la forma útil más corta (para los hábitos generales, mira [usar la IA de forma segura](@guide:safety); y si te preocupa que el asistente invente datos, las [alucinaciones](@guide:hallucination)).
+
+### Un servidor mínimo (Python, stdio)
+
+La [guía oficial de inicio](https://modelcontextprotocol.io/docs/develop/build-server) instala `mcp[cli]` con `uv`, pide Python 3.10 o superior e indica usar el SDK de Python 2.0.0 o superior. Los nombres de las clases del SDK han cambiado entre versiones, así que **revisa la documentación vigente** antes de copiar.
+
+```python
+# Esbozo basado en la guía oficial. Los nombres entre comillas son marcadores.
+from mcp.server import MCPServer
+
+mcp = MCPServer("notes-demo")          # nombre del servidor que ve el cliente
+
+@mcp.tool()
+async def word_count(text: str) -> str:
+    """Cuenta las palabras de un texto."""   # el modelo lee esta descripción
+    return str(len(text.split()))
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")          # servidor local que lanza la app de IA
+```
+
+La guía advierte de que un servidor stdio nunca debe escribir en la salida estándar (o sea, nada de `print()`), porque eso corrompe los mensajes JSON-RPC. Escribe los registros en stderr.
+
+### Amenazas y mitigaciones
+
+Los [principios de seguridad](https://modelcontextprotocol.io/specification/latest) de la especificación dicen que los usuarios deben dar su consentimiento antes de que se compartan datos o se invoque una herramienta, que las herramientas representan ejecución arbitraria de código y que las descripciones de herramientas deben tratarse como no fiables salvo que el servidor sea de confianza. El protocolo no puede imponerlo, así que tienen que hacerlo el host y tú.
+
+| Riesgo | Ejemplo | Mitigación |
+| --- | --- | --- |
+| Alcance demasiado amplio | Un servidor de archivos apuntando a todo tu disco | Una sola carpeta, solo lectura |
+| Texto de herramienta no fiable | Una descripción o un resultado con instrucciones ocultas | Solo fuentes de confianza, aprobaciones activadas |
+| Inyección de prompts por el contenido | Una página web que lee el asistente | No combines entrada no fiable, datos privados y herramientas que envían al exterior |
+| Exceso de autonomía | Una herramienta que puede borrar o pagar | Separa herramientas de lectura y de escritura y exige confirmación |
+| Secretos filtrados | Un token en una configuración que compartes | Variables de entorno, tokens estrechos y de corta duración |
+
+Esto se corresponde con entradas como Prompt Injection y Excessive Agency del [OWASP Top 10 para aplicaciones LLM](https://genai.owasp.org/llm-top-10/).
+
+### Lista de comprobación antes de instalar
+
+1. ¿Quién lo mantiene y puedes leer el código fuente?
+2. ¿Qué permisos o ámbitos pide exactamente?
+3. ¿Se ejecuta en local con tus derechos de usuario, o en remoto con tus datos saliendo de la máquina?
+4. ¿Puedes empezar con una cuenta desechable y acceso de solo lectura?
+5. ¿Sabes cómo quitarlo y revocar su token?
+
+**Cuándo este consejo NO aplica:** si solo usas los conectores integrados de una aplicación alojada con una política gestionada por un administrador, buena parte de esto ya está resuelto, aunque la idea del mínimo privilegio sigue valiendo. Y para una tarea puntual, un script o una llamada a una API puede ser más simple que MCP.
 
 ## Conclusiones clave
 

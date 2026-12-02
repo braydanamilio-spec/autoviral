@@ -5,6 +5,8 @@ description: ChatGPT、Claude、Geminiをどう選ぶか。用途への適合、
 date: 2026-11-26
 order: 9
 related: context, prompts, free-workflow
+value: A routing table, a worked token-cost calculation with stated assumptions and a pitfall list that make the 3-task test faster and harder to bias.
+verified: 2026-12-02
 seo_title: ChatGPT・Claude・Gemini比較｜用途別の選び方
 ---
 
@@ -16,7 +18,7 @@ seo_title: ChatGPT・Claude・Gemini比較｜用途別の選び方
 
 世の中の比較記事には、よく次の3つの問題があります。
 
-- **すぐに古くなる。** モデル、上限、プランは頻繁に更新されます。プランに何が含まれるかは、必ず各社の最新のドキュメントで確認してください。
+- **すぐに古くなる。** モデル、上限、プランは頻繁に更新されます。プランに何が含まれるかは、必ず各社の最新のドキュメント、たとえば[Anthropicのモデル一覧](https://platform.claude.com/docs/en/about-claude/models/overview)、[OpenAIのモデルのページ](https://developers.openai.com/api/docs/models)、[Geminiのモデルのページ](https://aistudio.google.com/docs/models)で確認してください。
 - **他人の作業でテストしている。** パズルのベンチマークの結果から、あなたの口調で良いメールを書けるか、表計算を適切に読めるかはわかりません。
 - **あなたの状況を無視している。** 開発者にぴったりのツールが教師には不要だったり、その逆だったりします。
 
@@ -50,7 +52,7 @@ seo_title: ChatGPT・Claude・Gemini比較｜用途別の選び方
 
 機密性のあるものを貼る前に、各製品のプライバシー設定を読んでください。提供元の最新のドキュメントで、次の点を確認します。
 
-1. 会話はモデルの改善に使われるか。オフにできるか。
+1. 会話はモデルの改善に使われるか。オフにできるか。（たとえば[OpenAIのデータ管理FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)と[Anthropicの学習データに関する記事](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)は、それぞれの設定項目と、一時チャットやシークレットチャットの扱いを説明しています。）
 2. 会話はどのくらいの期間保存されるか。削除できるか。
 3. 無料、有料、チーム、エンタープライズでルールは違うか。
 4. 一時チャットやシークレットのようなモードはあるか。
@@ -113,6 +115,36 @@ seo_title: ChatGPT・Claude・Gemini比較｜用途別の選び方
 
 1つに絞る必要はありません。日常の作業用のメインと、特定の作業用のサブを持つ人や、重要な質問で答えを比べる人は多くいます。無料プランなら手軽に試せますし、[無料AIツールのワークフロー](@guide:free-workflow)では組み合わせ方の一例を紹介しています。ただし、どのデータをどのツールに入れてよいか、ルールを決めておきましょう。
 
+## 一歩踏み込む：用途別の選び方、コスト計算、落とし穴
+
+この記事は、一般的な仕事向けの選び方を扱っています。
+
+### 勝者を1つ決める代わりの、用途別の早見表
+
+| 主な用途 | 重視すること | トレードオフ |
+| --- | --- | --- |
+| ときどきの文章作成や質問 | 無料プランの上限、使いやすさ | 上限があり、混雑時は遅くなることがある |
+| 長い文書 | コンテキストの上限、ファイルのアップロード規則 | トークンが増えるほど費用が上がり、情報が均等には使われない場合もある |
+| 1つのオフィススイートの中での作業 | 組み込み済みの連携 | 特定のエコシステムに縛られる |
+| 機密データ | プランごとのデータ規約、管理者向けの制御 | 法人向けプランは高くなる |
+| アプリの開発 | トークン単価のAPI料金、SDKの品質 | チャットの契約ではAPI利用はまかなえない |
+
+### コスト計算の例（前提を明記）
+
+APIでレポートを要約するとします。前提は、1件あたり入力15,000トークン、出力1,000トークン、月に100件、価格は入力100万トークンあたり2ドル、出力100万トークンあたり10ドルです。これは、2026-12-02時点でAnthropicの[モデル一覧](https://platform.claude.com/docs/en/about-claude/models/overview)に1つのモデルについて記載されていた価格です。入力は15,000 x 100 = 150万トークンで3.00ドル、出力は1,000 x 100 = 10万トークンで1.00ドル、合計で月およそ4ドルになります。実際には、候補それぞれの現在の価格を各社のページで確認し、自分の実際のトークン数（[トークンとは何か](@guide:tokens)を参照）に置き換えて計算してください。軽い利用ならAPIのほうがサブスクより安くなることがあり、頻繁に対話的に使うなら定額プランが得になる場合があります。自分の利用量で計算してみましょう。
+
+### 比較を歪める落とし穴
+
+- アシスタントごとに、プロンプトやモデルの階層を変えてテストする。
+- 最初の返信だけで判断し、追加の編集依頼を試さない。
+- 回答の長さを品質だと読み違える。
+- ある製品の無料プランと、別の製品の有料プランを比べる。
+- 製品が変わることを忘れる。点数の横に、日付とプランを書いておきましょう。
+
+リスクの観点も持っておきましょう。[NISTのAIリスクマネジメントフレームワーク](https://www.nist.gov/itl/ai-risk-management-framework)は、AIツールを正式に評価する必要がある組織向けの任意のガイダンスです。職場でなぜそのツールを選んだのかを問われたときに、役立つ語彙になります。
+
+**このアドバイスが当てはまらない場合：** 勤務先がすでにツールを指定している、またはあなたのデータに使ってよい製品が1つだけに決まっているなら、比較する意味はありません。また、チャットの利用が週に数回程度なら、1時間のテストは、選択にかける手間として大きすぎます。
+
 ## この記事のまとめ
 
 - ランキングや機能表はすぐに古くなりますが、基準と自分のテストは古くなりません。
@@ -120,6 +152,15 @@ seo_title: ChatGPT・Claude・Gemini比較｜用途別の選び方
 - 自分の実際のタスク3つを、同じプロンプトで並べて試し、採点します。
 - 上限、プラン、データの扱いは、各社の最新のドキュメントで確認します。
 - どのアシスタントでも事実を確認し、設定を理解しないまま機密データを貼らないようにします。
+
+**参考資料（2026-12-02 確認）**
+
+- [Claude models overview and pricing, Anthropic docs](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [OpenAI models, API docs](https://developers.openai.com/api/docs/models)
+- [Gemini models](https://aistudio.google.com/docs/models)
+- [Data controls FAQ, OpenAI Help](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [Is my data used for model training? Anthropic privacy center](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## よくある質問（FAQ）
 

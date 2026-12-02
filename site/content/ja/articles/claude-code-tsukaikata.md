@@ -6,6 +6,8 @@ date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
+value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+verified: 2026-12-02
 seo_title: Claude Codeの使い方｜初心者向けガイド
 ---
 
@@ -31,13 +33,13 @@ Claude Codeは、ソフトウェア開発に特化した[AIエージェント](@
 
 1. **ターミナルが使えるコンピューター**（macOS、Linux、または対応する環境のWindows）。
 2. **プロジェクトのフォルダー**。できればGitでバージョン管理されているもの。そうすれば、すべての変更を確認しやすく、元に戻しやすくなります。
-3. **Claude Codeを利用できるAnthropicアカウントなどのアクセス権**。プランや利用上限、対応する方式は変わるため、含まれる内容は最新のドキュメントで確認してください。
+3. **Claude Codeを利用できるアカウント**。[クイックスタート](https://code.claude.com/docs/en/quickstart)によると、Claudeのサブスクリプション（Pro、Max、Ultra、Team、Enterprise）、Claude Consoleのアカウント、または対応するクラウドプロバイダーのいずれかです。プランや利用上限は変わるため、最新のドキュメントで確認してください。
 
 Gitは、最も効果的な安全網です。始める前にコミットしておけば、いつでも差分を比べたり元に戻したりできます。
 
 ## インストールと起動
 
-インストール方法はAnthropicの公式ページに載っています。ネイティブインストーラーやnpmパッケージなど、時期によって方法が変わってきました。ブログ記事のコマンドをそのままコピーせず、必ず最新の手順に従ってください。インストールが終わったら、基本の起動は次のとおりです。
+インストール方法はAnthropicの公式ページに載っています。ネイティブインストーラーやnpmパッケージなど、時期によって方法が変わってきました。2026-12-02時点で、[クイックスタート](https://code.claude.com/docs/en/quickstart)はネイティブインストーラーを推奨としています。コマンドは変わるため、ブログ記事からそのままコピーせず、必ず公式で確認してください。インストールが終わったら、`claude --version` でバージョンを確認し、次のように起動します。
 
 ```
 cd path/to/your-project
@@ -84,7 +86,7 @@ claude
 
 ## うまくいくプロンプトの書き方
 
-[プロンプトの書き方ガイド](@guide:prompts)の内容は、そのまま当てはまります。コードの場合は、次の点を加えましょう。
+[プロンプトの書き方ガイド](@guide:prompts)の内容は、そのまま当てはまり、その裏で動くループは[AIエージェントの解説](@guide:agents)で説明しています。コードの場合は、次の点を加えましょう。
 
 - **目的と症状**：「メールアドレスにプラス記号が含まれるとログインが500エラーで失敗します」
 - **確認方法**：「変更後に`tests/auth`のテストを実行してください」
@@ -119,6 +121,46 @@ Claude Codeは[コンテキストウィンドウ](@guide:context)の中で動い
 4. **テストを実行しない。** アシスタントが「動きます」と言っても、自分で確かめましょう。
 5. **新しく始め直さない。** 長く絡まったセッションはぶれていきます。クリアして、目標を改めて伝えましょう。
 
+## 一歩踏み込む：メモリ、権限、限界
+
+この記事は最初のセッション向けのガイドです。接続できるツールについては[MCPの解説](@guide:mcp)をご覧ください。
+
+**CLAUDE.mdは文脈であり、強制ではありません。** Anthropicの[メモリに関するドキュメント](https://code.claude.com/docs/en/memory)は、CLAUDE.mdがコンテキストとして扱われると説明しています。モデルの判断に関係なく操作を止めたいなら、フックか権限ルールが必要です。また、1ファイルは200行程度までに収めるよう勧めています。出発点になるテンプレートを示します（括弧の部分は置き換えてください）。
+
+```markdown
+# プロジェクトのメモ
+## コマンド
+- テスト：[テストのコマンド]
+- Lint：[Lintのコマンド]
+## ルール
+- [自動生成フォルダー]/ は編集しない
+- 依存パッケージを追加する前に確認する
+```
+
+**権限ルール。** [権限に関するドキュメント](https://code.claude.com/docs/en/permissions)では、allow（許可）、ask（確認）、deny（拒否）のルールが、deny、ask、allowの順に評価されると説明されています。つまり、denyが常に優先されます。ドキュメントの書式にならった例を示します（ファイルの場所やキーは変わることがあるため、公式で確認してください）。
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(git commit *)"],
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  }
+}
+```
+
+`*` はサブコマンドの後ろに置きます。ドキュメントは、`Bash(git * main)` のような書き方だと、意図しないgitのオプションにも一致してしまうと注意しています。
+
+**やりがちな落とし穴**
+
+- 確認を減らしたくて、`Bash(git *)` のような広いパターンを許可する。gitのすべてのサブコマンドを許可することになります。
+- ツールが読めるファイルに秘密情報を置く。
+- 長いセッションに頼る。ドキュメントによると、各セッションは新しいコンテキストウィンドウで始まるため、長く守らせたいルールはチャットではなくCLAUDE.mdに書きます。
+- 「テストは通りました」という報告を、自分で実行せずに信じる。
+
+**インストールの確認。** [クイックスタート](https://code.claude.com/docs/en/quickstart)には、macOS、Linux、WSL向けのネイティブインストーラー（`curl -fsSL https://claude.ai/install.sh | bash`）のほか、Homebrew、WinGet、Windows向けの方法が載っています。`claude --version` で確認しましょう。`curl | bash` は外部のスクリプトを実行するため、組織の方針で求められる場合は、先に中身を読んでください。同じページによると、`Shift+Tab` で権限モードを切り替えられます。
+
+**このアドバイスが当てはまらない場合。** ターミナルを使わない方向けに、Claude Codeにはデスクトップアプリ、Web、IDE連携もあり、手順は異なります。チームで管理された設定がある場合は、管理者のルールが自分の設定より優先されることがあります。
+
 ## この記事のまとめ
 
 - Claude Codeは、許可を得ながらコードを読み、編集し、実行するターミナル上のエージェントです。
@@ -127,7 +169,14 @@ Claude Codeは[コンテキストウィンドウ](@guide:context)の中で動い
 - コンテキストとトークンは予算です。セッションは目的を絞って使います。
 - 差分とテスト結果は、必ず自分で確認します。
 
-ターミナルの横に置いておける無料のチートシートを、下からダウンロードできます。
+ターミナルの横に置いておける無料の[Claude Codeチートシート](@res:claude-code)を、下からダウンロードできます。
+
+**参考資料（2026-12-02 確認）**
+
+- [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
+- [How Claude remembers your project (CLAUDE.md)](https://code.claude.com/docs/en/memory)
+- [Configure permissions](https://code.claude.com/docs/en/permissions)
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ## よくある質問（FAQ）
 

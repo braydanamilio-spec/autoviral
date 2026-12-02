@@ -6,6 +6,8 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
+value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+verified: 2026-12-02
 ---
 
 AIアシスタントは多くのことを知っていますが、**あなたの**文書、たとえば社内ハンドブックや製品マニュアル、自分のメモまでは知りません。しかも、学習データの締め切り日以降のことは学べません。その溝を埋める最も一般的な方法が、**検索拡張生成（Retrieval-Augmented Generation）**、通称**RAG**です。このガイドでは、RAGの仕組み、構成要素、つまずきやすい点、小さな最初のバージョンの作り方を説明します。
@@ -90,7 +92,7 @@ RAGは自動的に正確になるわけではありません。失敗の多く�
 質問：...
 ```
 
-このプロンプト1つで、多くのハルシネーションを防げ、回答も確認しやすくなります。
+このプロンプト1つで、多くの[ハルシネーション](@guide:hallucination)を防げ、回答も確認しやすくなります。
 
 ## 最初のRAGを作る手順
 
@@ -114,6 +116,49 @@ RAGは自動的に正確になるわけではありません。失敗の多く�
 
 [AIエージェント](@guide:agents)は、検索をツールの1つとして使えます。いつ検索するか、何を検索するか、最初の結果が弱ければもう一度検索するか、を自分で判断するのです。最近のシステムの多くは、両方の考え方を組み合わせたものです。
 
+## 一歩踏み込む：検索の質を数字で確かめる
+
+この記事は概念のガイドです。ここでは「選ぶ」と「確かめる」に絞って説明します。
+
+**判断の枠組み**
+
+| 状況 | まず試すこと | トレードオフ |
+| --- | --- | --- |
+| 数十ページ以内で、ほとんど変わらない | 全部貼り、[プロンプトキャッシュ](@guide:caching)で安くする | 簡単だが、質問のたびにコストが増える |
+| 数百ページで、毎週更新される | ハイブリッド検索のRAG | チャンク分割、インデックス作成、評価を自分で担う |
+| 求めるのは事実ではなく、社内の文体 | プロンプトの改善、次にファインチューニング | ファインチューニングでは、信頼できて出典を示せる事実は増えない |
+
+**最小限の検索チェック（約15行）。** `pip install sentence-transformers numpy` を前提にしています。モデル名はよく使われる小さな例なので、最新の選択肢は[Sentence Transformersのドキュメント](https://www.sbert.net/)で確認してください。
+
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+chunks = ["...チャンク0の本文...", "...チャンク1の本文..."]   # 自分のチャンク
+tests = [("パスワードをリセットするには？", 0)]               # (質問, 正解チャンクの番号)
+
+model = SentenceTransformer("all-MiniLM-L6-v2")  # 日本語が中心なら多言語対応のモデルに替える
+emb = model.encode(chunks, normalize_embeddings=True)   # 単位ベクトルなので、内積 = コサイン類似度
+
+hits = 0
+for question, right in tests:
+    q = model.encode([question], normalize_embeddings=True)[0]
+    top3 = np.argsort(-(emb @ q))[:3]
+    hits += right in top3
+print(f"hit rate@3: {hits}/{len(tests)}")
+```
+
+20問で実行してみてください。正解のチャンクが上位3件に入っていなければ、プロンプトをいじる前に検索を直します。表示される数字はあなた自身の測定値で、公開ベンチマークではありません。日本語の文書が中心なら、日本語に対応した埋め込みモデルを選ぶ点も忘れないでください。
+
+**知っておきたい失敗パターン**
+
+- **文脈の失われたチャンク。** 「売上は3%増えた」というだけのチャンクには、どの会社の話かが書かれていません。Anthropicの[Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)の記事では、各チャンクの先頭に短い説明を付け、キーワード検索と組み合わせています。同社のテストセットでは、上位20件に正解が入らない失敗が5.7%から2.9%に減ったと報告されています（結果はデータによって異なります）。
+- **位置による偏り。** モデルは、長い入力の中ほどにある情報を、先頭や末尾にある情報ほど確実には使えません（[Liuら](https://arxiv.org/abs/2307.03172)）。最良のチャンクを先頭に置き、個数は絞りましょう。
+- **汚染された文書。** 取り出したページに、モデルを狙った指示が含まれていることがあります。取り出したテキストはデータとして扱い、[OWASPのプロンプトインジェクションに関する指針](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)に従ってください。最小権限、信頼できない内容であることの明示、危険な操作への人の承認が柱です。
+- **アクセス権の漏れ。** 絞り込みは、回答を生成した後ではなく、検索の前に質問者の権限で行います。
+
+**このアドバイスが当てはまらない場合。** 資料全体が1つのプロンプトに収まるなら、パイプラインは不要です。「すべての契約書を要約して」のように、多くの文書をまたいだ推論が必要な質問には、単純な上位k件の検索は向きません。エージェント的な検索や、事前の要約を検討してください。元になった考え方は[Lewisら（2020）](https://arxiv.org/abs/2005.11401)の論文にありますが、レシピではなく背景知識として読むのがよいでしょう。
+
 ## まとめ
 
 - RAGは、まず関連するテキストを取り出し、それをもとにモデルに答えさせます。
@@ -122,7 +167,15 @@ RAGは自動的に正確になるわけではありません。失敗の多く�
 - 品質は、主にチャンク分割、検索、明確な指示で決まります。
 - 信頼する前に、固定の質問セットでテストしましょう。
 
-最初のプロジェクトを計画するときに、下の無料スターターチェックリストをお使いください。
+最初のプロジェクトを計画するときに、下の無料の[RAGスターターチェックリスト](@res:rag)をお使いください。
+
+**参考資料（2026-12-02 確認）**
+
+- [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
+- [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Sentence Transformers documentation](https://www.sbert.net/)
 
 ## よくある質問（FAQ）
 

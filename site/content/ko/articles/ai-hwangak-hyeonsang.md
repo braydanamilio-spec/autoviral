@@ -6,9 +6,12 @@ date: 2026-11-27
 order: 10
 resource: hallucination
 related: rag, prompts, tokens
+value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
+verified: 2026-12-02
+sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-AI 도우미에게 출처를 물었더니 저자, 학술지, 연도까지 갖춘 깔끔한 인용을 알려 줍니다. 그런데 검색해 보니 그런 논문은 존재하지 않습니다. 이것이 **환각**입니다. 겉으로는 유창하고 자신감 있게 들리지만 사실은 거짓이거나, 근거가 없거나, 지어낸 출력을 말합니다. 중요한 일에 AI를 쓴다면 가장 먼저 이해해야 할 한계 가운데 하나입니다.
+AI 도우미에게 출처를 물었더니 저자, 학술지, 연도까지 갖춘 깔끔한 인용을 알려 줍니다. 그런데 검색해 보니 그런 논문은 존재하지 않습니다. 이것이 **환각**입니다. 겉으로는 유창하고 자신감 있게 들리지만 사실은 거짓이거나, 근거가 없거나, 지어낸 출력을 말합니다. 연구자들도 오래전부터 이 문제를 다뤄 왔습니다(예: [자연어 생성의 환각 서베이](https://arxiv.org/abs/2202.03629)). 중요한 일에 AI를 쓴다면 가장 먼저 이해해야 할 한계 가운데 하나입니다.
 
 다행히 AI 환각 현상은 무작위적인 마법이 아닙니다. 일정한 패턴이 있고, 몇 가지 습관만으로 대부분 걸러 낼 수 있습니다. 이 글에서는 무슨 일이 벌어지는지 쉬운 말로 설명하고, 환각을 찾아내고 줄이기 위한 실용적인 루틴을 알려 드립니다.
 
@@ -118,6 +121,52 @@ AI 도우미에게 출처를 물었더니 저자, 학술지, 연도까지 갖춘
 4. 검증할 수 없는 내용은 완곡한 표현으로 바꾸거나 삭제하세요.
 5. 사용한 출처를 메모해 두세요.
 
+## 더 깊이 알아보기: 왜 0이 될 수 없는지, 그리고 어떻게 함께 일할지
+
+[Kalai와 Vempala](https://arxiv.org/abs/2311.14648)의 이론 결과는, 통계적으로 보정된 언어 모델이라면 학습 데이터에서 유도할 수 없는 "임의의" 사실에 대해 환각을 낼 수밖에 없고, 그 비율은 대략 그런 사실이 학습에서 한 번만 등장하는 비율과 비슷하다고 주장합니다. 쉽게 말해 **딱 한 번 등장하는 사실(작은 회사의 창립일, 마이너한 논문의 쪽수)은 추측이 구조적으로 끼어드는 지점**입니다. 이는 조심해야 할 이유로 읽어야 하며, 특정 제품의 측정값은 아닙니다.
+
+### 중요도에 맞는 기법 고르기
+
+| 상황 | 최소한의 루틴 | 트레이드오프 |
+| --- | --- | --- |
+| 브레인스토밍, 내 글 다시 쓰기 | 훑어보기 | 빠르지만 보호는 약함 |
+| 사내 메모용 사실 | 모든 출처를 열고 숫자를 표본 확인 | 한 페이지에 몇 분 |
+| 긴 문서에 대한 답변 | 인용을 먼저 하게 하는 프롬프트와 문자열 검사(아래) | 프롬프트가 길어지고 토큰이 늘어남 |
+| 공개용, 법률, 의료, 금융 | 1차 자료와 자격 있는 전문가 | 가장 느리지만 유일하게 안전한 방법 |
+
+Anthropic의 [환각 줄이기 가이드](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)도 같은 핵심 방법을 제시합니다. "모르겠다"고 답하도록 허용하고, 먼저 원문 그대로의 인용을 뽑게 하고, 각 주장이 인용을 근거로 대게 하라는 것입니다. 그러면서도 이런 방법은 환각을 줄일 뿐 없애지는 못한다고 밝힙니다.
+
+### 분위기가 아니라 인용을 검증하기
+
+모델은 "인용문"도 지어낼 수 있습니다. 문서에서 인용을 요청했다면 그 문장이 실제로 있는지 확인하세요. 아래의 작은 스크립트(라이브러리 없는 순수 파이썬)는 내 텍스트에 없는 인용을 표시해 줍니다.
+
+```python
+# 자리 표시자: document.txt와 quotes 목록을 바꾸세요.
+document = open("document.txt", encoding="utf-8").read()
+norm = lambda t: " ".join(t.split()).lower()   # 띄어쓰기와 대소문자는 무시
+
+quotes = [
+    "AI 답변에서 가져온 인용문 1",
+    "AI 답변에서 가져온 인용문 2",
+]
+for q in quotes:
+    status = "있음" if norm(q) in norm(document) else "없음 - 지어낸 것으로 취급"
+    print(f"{status}: {q[:60]}")
+```
+
+### 내 분야용 10문항 점검 세트
+
+답을 이미 아는 질문 열 개를 적어 보세요. 흔한 사실 네 개, 잘 알려지지 않은 사실 세 개, 거짓 전제가 있는 질문 두 개("X가 2019년에 낸 보고서에는 뭐라고 쓰여 있어?"라고 물었는데 그런 보고서는 없는 경우), 인용을 요구하는 질문 한 개입니다. 평소 쓰는 도우미에서 실행해 맞음, 틀림, "모른다고 인정함"을 기록하고, 모델이 바뀐 뒤에 다시 돌려 보세요. 내 환경에서 직접 잰 값이라 남의 점수가 필요 없습니다. 더 자주 쓴다면 [AI 안전하게 쓰기](@guide:safety)와, 긴 문서에 영향을 주는 [컨텍스트 윈도우](@guide:context)의 한계도 참고하세요.
+
+### 자주 하는 실수
+
+- DOI처럼 생긴 형식이라는 이유로 인용을 믿는 경우
+- "확실해?"라고 되묻고 새로 나온 답을 검증된 것으로 취급하는 경우
+- 거대한 문서를 붙여 넣고 모든 부분이 똑같이 쓰였다고 가정하는 경우
+- 긴 답변에서 첫 번째 주장만 확인하는 경우
+
+**이 조언이 맞지 않는 경우:** 창작, 소설, 브레인스토밍에서는 "지어낸" 내용이 곧 목적이므로 검증이 의미가 없습니다. 결정적인 검사기가 있는 작업(테스트가 있는 코드, 다시 계산할 수 있는 수학)에는 수동 루틴 대신 그 검사기를 돌리세요.
+
 ## 핵심 정리
 
 - 환각은 유창하고 자신 있게 표현되었지만 거짓이거나 근거 없는 출력입니다.
@@ -126,7 +175,15 @@ AI 도우미에게 출처를 물었더니 저자, 학술지, 연도까지 갖춘
 - 구체적인 정보를 확인하고, 출처를 열어 보고, 중요한 주장은 교차 확인하세요.
 - 원문 제공, "모른다"고 답할 수 있게 허용하기, 작업 범위 좁히기, 중요도에 비례한 검증으로 위험을 줄이세요.
 
-인쇄용 자료가 필요하면 아래의 무료 AI 팩트체크 체크리스트를 내려받으세요.
+인쇄용 자료가 필요하면 아래의 무료 [AI 팩트체크 체크리스트](@res:hallucination)를 내려받으세요.
+
+**출처 (2026-12-02 확인)**
+
+- [Survey of Hallucination in Natural Language Generation, Ji 외](https://arxiv.org/abs/2202.03629)
+- [Calibrated Language Models Must Hallucinate, Kalai와 Vempala](https://arxiv.org/abs/2311.14648)
+- [Reduce hallucinations, Anthropic docs](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## 자주 묻는 질문
 

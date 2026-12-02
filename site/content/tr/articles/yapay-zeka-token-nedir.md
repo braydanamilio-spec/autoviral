@@ -6,6 +6,8 @@ date: 2026-11-18
 order: 1
 resource: tokens
 related: context, caching, prompts
+value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
+verified: 2026-12-02
 ---
 
 ChatGPT, Claude veya Gemini kullandıysanız **token** kelimesiyle mutlaka karşılaşmışsınızdır. Fiyat sayfalarında, kullanım limitlerinde ve "maximum context length exceeded" gibi hata mesajlarında karşınıza çıkar. Buna rağmen çoğu anlatım ya konuyu atlar ya da matematiğin içine gömer. Bu rehberde **yapay zeka token nedir** sorusunu sade bir Türkçeyle yanıtlıyor, hiçbir araç kullanmadan nasıl tahmin yürütebileceğinizi gösteriyor ve hem para hem zaman kazandıran pratik alışkanlıklar öneriyoruz.
@@ -26,7 +28,7 @@ Bölünmenin tam biçimi modelin tokenizer'ına bağlıdır. Farklı model ailel
 
 ## Token sayısını hızlıca tahmin etmek
 
-Kaba bir tahmin için yazılıma ihtiyacınız yok. OpenAI'ın dokümantasyonu, sıradan İngilizce metin için pratik bir kural verir: **bir token yaklaşık dört karakter ya da bir sözcüğün yaklaşık dörtte üçü** kadardır. Bu kurala göre:
+Kaba bir tahmin için yazılıma ihtiyacınız yok. OpenAI'ın [token yardım makalesi](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them), sıradan İngilizce metin için pratik bir kural verir: **bir token yaklaşık dört karakter ya da bir sözcüğün yaklaşık dörtte üçü** kadardır. Bu kurala göre:
 
 | Metin | Yaklaşık token sayısı |
 | --- | --- |
@@ -35,7 +37,7 @@ Kaba bir tahmin için yazılıma ihtiyacınız yok. OpenAI'ın dokümantasyonu, 
 | Yaklaşık 500 sözcüklük bir sayfa | 650 ile 700 arası |
 | 5.000 sözcüklük bir makale | 6.500 ile 7.000 arası |
 
-Bu rakamları yalnızca yaklaşık değerler olarak görün. Gerçek sayı sözcük dağarcığına, biçimlendirmeye ve dile göre değişir. Kesin bir sayıya ihtiyacınız varsa sağlayıcınızın sunduğu token sayacını kullanın. Anthropic, OpenAI ve Google token saymak için araçlar ya da API uç noktaları yayımlıyor.
+Bu rakamları yalnızca yaklaşık değerler olarak görün. Gerçek sayı sözcük dağarcığına, biçimlendirmeye ve dile göre değişir. Kesin bir sayıya ihtiyacınız varsa sağlayıcınızın sunduğu token sayacını kullanın. Anthropic bir [token sayma uç noktası](https://platform.claude.com/docs/en/build-with-claude/token-counting) sunuyor, OpenAI açık kaynak [tiktoken](https://github.com/openai/tiktoken) kütüphanesini yayımlıyor, Gemini API'sinde de bir [token sayma yöntemi](https://aistudio.google.com/docs/tokens) var.
 
 ## Türkçe ve kod neden çoğu zaman daha fazla token harcar?
 
@@ -69,7 +71,7 @@ Aşağıdaki alışkanlıklar hemen her araçta işe yarar.
 
 1. **Yeni konu için yeni sohbet açın.** Uzun bir konuşma her turda modele yeniden gönderilir; bu yüzden eski ve alakasız mesajlar size maliyet çıkarmaya devam eder.
 2. **Çıktıyı net tarif edin.** "Beş madde hâlinde özetle" demek, açık uçlu bir istekten hem daha ucuz hem daha faydalıdır.
-3. **Yalnızca gerekeni yapıştırın.** Belgenin tamamı yerine ilgili bölümü yapıştırın ya da modelden sizin yazdığınız kısa bir özet üzerinden çalışmasını isteyin.
+3. **Yalnızca gerekeni yapıştırın** ([istem alışkanlıklarımız](@guide:prompts) nasıl yapılacağını gösteriyor). Belgenin tamamı yerine ilgili bölümü yapıştırın ya da modelden sizin yazdığınız kısa bir özet üzerinden çalışmasını isteyin.
 4. **Gereksiz kalıp metinleri silin.** E-posta imzaları, tekrar eden başlıklar ve uzun yasal uyarılar anlam katmadan token ekler.
 5. **Yapıyı akıllıca kullanın.** Düzenli bir madde listesi genellikle uzun paragraflardan hafiftir; ama derin iç içe JSON düz metinden ağır olabilir.
 6. **Sabit talimatları yeniden kullanın.** Her seferinde aynı uzun talimatları gönderiyorsanız, birçok sağlayıcının sunduğu ve tekrarlanan metnin maliyetini düşüren [prompt caching](@guide:caching) özelliğine bakın.
@@ -89,6 +91,39 @@ Aşağıdaki alışkanlıklar hemen her araçta işe yarar.
 
 3.000 sözcüklük bir raporu yapıştırdığınızı ve özet istediğinizi düşünün. Pratik kurala göre rapor kabaca 4.000 token eder. Buna 50 sözcüklük bir talimat ekliyorsunuz; bu yaklaşık 70 token. Karşılığında 200 sözcüklük bir özet alıyorsunuz; bu da yaklaşık 270 token. Yani tek turda yaklaşık 4.070 girdi token'ı gönderdiniz ve yaklaşık 270 çıktı token'ı aldınız. Aynı sohbette bir takip sorusu sorarsanız birçok uygulama önceki yazışmanın tamamını yeniden gönderir; dolayısıyla tek kelime yazmadan sonraki tur 4.300'ün üzerinde token ile başlar. Yeni bir sohbet açmanın ya da modelden kısa bir özet üzerinden çalışmasını istemenin bu kadar tasarruf sağlamasının nedeni budur.
 
+## Derinlemesine: sayım, maliyet ve tuzaklar
+
+**Sayım gerçekte nasıl çalışır?** Çoğu tokenizer, bayt çifti kodlaması (byte pair encoding) benzeri bir yöntem kullanır: sık geçen karakter dizileri sözlükte tek kayıt olur, nadir olanlar parçalanır. `water` kelimesinin tek token, nadir bir özel adın birkaç token olmasının nedeni budur. Sözlükler model nesilleri arasında değişir. Anthropic'in dokümantasyonuna göre Claude 4.7 ve sonrası modeller yeni bir tokenizer kullanıyor ve aynı metin için yaklaşık yüzde 30 daha fazla token üretiyor; bütçe yaparken eski bir tahmini yeniden kullanmadan önce mutlaka yeniden sayın.
+
+**Kendiniz sayın (yalnızca OpenAI kodlamaları).** `pip install tiktoken` ile kurun, sonra şunu çalıştırın:
+
+```python
+import tiktoken
+
+enc = tiktoken.get_encoding("o200k_base")  # modelinizin kodlamasını tiktoken README'sinden kontrol edin
+samples = {
+    "en": "Where is the nearest train station?",
+    "tr": "En yakın tren istasyonu nerede?",   # kendi metninizle değiştirin
+    "kod": "def add(a, b):\n    return a + b",
+}
+for name, text in samples.items():
+    print(name, len(text), "karakter ->", len(enc.encode(text)), "token")
+```
+
+Bu betik Claude ya da Gemini token'larını saymaz; onlar için aşağıdaki sağlayıcı uç noktalarını kullanın. Örnek cümlelerimizi değil, kendi gerçek istemlerinizi ölçün. Türkçe metinde karakter başına token oranının İngilizceden yüksek çıkması beklenir; ama oran modele göre değiştiği için sabit bir çarpan vermiyoruz.
+
+**Maliyet hesabı (varsayımlar açık).** Bir sohbetin 1.000 token'lık bir sistem istemiyle başladığını ve her turun (mesajınız artı cevap) 500 token eklediğini varsayalım; önbellek yok. *n*. tur yaklaşık 1.000 + 500 x (n - 1) girdi token'ı gönderir. 10 turda, sohbetin kendisi yaklaşık 6.000 token'da bitse bile yaklaşık 32.500 girdi token'ı için ücretlendirilirsiniz. Maliyet formülü: `(girdi x girdi_fiyatı + çıktı x çıktı_fiyatı) / 1.000.000`; fiyatları sağlayıcınızın fiyat sayfasındaki milyon token başına değerlerden alın.
+
+**Dikkat edilecek hata biçimleri:**
+
+- Türkçe, Portekizce, kod ya da JSON için sözcük sayısından token tahmin etmek; oran kayar.
+- Gizli girdiyi unutmak (özellikle [ajanlarda](@guide:agents) her turda geri gelen araç çıktıları): araç tanımları, sistem istemleri, getirilen belgeler.
+- Muhakeme (reasoning) token'larının çıktı sayılabileceğini unutmak.
+- Çıktı sınırını düşük tutup cevabın cümle ortasında kesilmesi.
+- Token sayısını kesin sanmak. Anthropic kendi sayısına "tahmin" diyor.
+
+**Bu öneriler ne zaman geçerli değil?** Sabit ücretli bir sohbet uygulaması kullanıyor ve hiç limite takılmıyorsanız token saymak zamanınıza değmez. Dört karakter kuralı da İngilizce odaklıdır; Türkçe için ölçün.
+
 ## Önemli çıkarımlar
 
 - Token, İngilizce için kabaca dört karakterlik küçük bir metin parçasıdır.
@@ -98,6 +133,14 @@ Aşağıdaki alışkanlıklar hemen her araçta işe yarar.
 - Kısa ve odaklı istemler, yeni sohbetler ve önbellekleme en kolay tasarruf yollarıdır.
 
 Tek sayfalık bir hatırlatıcı mı istiyorsunuz? Aşağıdaki ücretsiz [token hızlı rehberini](@res:tokens) indirip klavyenizin yanında tutabilirsiniz.
+
+**Kaynaklar (kontrol: 2026-12-02)**
+
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
+- [OpenAI tiktoken, GitHub](https://github.com/openai/tiktoken)
+- [Anthropic: Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Google Gemini API: Tokens](https://aistudio.google.com/docs/tokens)
 
 ## Sık sorulan sorular
 

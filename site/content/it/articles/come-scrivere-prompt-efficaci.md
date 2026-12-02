@@ -6,7 +6,11 @@ date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
+value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
+verified: 2026-12-02
 ---
+
+Questa è la guida per l'uso quotidiano: sette abitudini e un modello da copiare. Se invece sviluppi prodotti o ti serve il catalogo delle tecniche avanzate (catena di ragionamento, valutazioni, output strutturati), cerca la nostra guida al prompt engineering per chi comincia.
 
 Un prompt è il testo che dai a un modello di IA per dirgli cosa vuoi. I buoni prompt non sono formule magiche né frasi segrete. Sono **istruzioni chiare con il contesto giusto**, le stesse che daresti a un collega capace appena arrivato, che non sa nulla della tua situazione. Se ti chiedi come scrivere prompt per intelligenza artificiale che diano risultati migliori, questa guida ti offre sette abitudini valide con qualsiasi assistente importante, un modello da riutilizzare e un metodo semplice per riparare una risposta deludente.
 
@@ -43,7 +47,7 @@ Meglio: "Dammi 8 idee di argomenti per una newsletter rivolta a fotografi princi
 
 ## Abitudine 4: mostra un esempio
 
-Uno o due esempi dello stile o della struttura che vuoi spesso battono paragrafi di descrizione. Si chiama **few-shot prompting**.
+Uno o due esempi dello stile o della struttura che vuoi spesso battono paragrafi di descrizione. Si chiama **few-shot prompting**. La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) considera gli esempi uno dei modi più affidabili per orientare formato, tono e struttura e ne suggerisce diversi e vari, mentre la [guida al prompt engineering di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) raccomanda poche coppie di input e output differenziate.
 
 ```
 Riscrivi i nomi dei prodotti in questo stile:
@@ -64,13 +68,13 @@ Richieste ampie e ingarbugliate producono risposte confuse. Dividi il lavoro:
 3. Chiedi ogni sezione una alla volta.
 4. Chiedi una revisione finale in base a una checklist.
 
-Puoi anche chiedere al modello di pianificare prima: "Prima di scrivere, elenca i passaggi che seguirai e le informazioni che ti mancano." Lasciare che il modello ponga domande fa spesso risparmiare diversi giri di correzioni.
+Puoi anche chiedere al modello di pianificare prima: "Prima di scrivere, elenca i passaggi che seguirai e le informazioni che ti mancano." Lasciare che il modello ponga domande fa spesso risparmiare diversi giri di correzioni. Quando il lavoro a passaggi diventa automatico, con strumenti e cicli, si entra nel territorio degli [agenti IA](@guide:agents).
 
 ## Abitudine 6: definisci cosa significa "buono"
 
 Dai al modello criteri su cui verificarsi: "Usa solo i fatti presenti nel testo qui sotto", "Mantieni le frasi sotto le 20 parole", "Indica il numero del paragrafo per ogni affermazione", "Se non sei sicuro, dillo invece di tirare a indovinare."
 
-Quell'ultima istruzione è importante. I modelli linguistici possono produrre testo sicuro di sé ma sbagliato. Chiedere loro di distinguere i fatti dalle ipotesi, e verificare tu stesso le affermazioni importanti, fa parte di un uso responsabile.
+Quell'ultima istruzione è importante. I modelli linguistici possono produrre testo sicuro di sé ma sbagliato (le [allucinazioni](@guide:hallucination)). Chiedere loro di distinguere i fatti dalle ipotesi, e verificare tu stesso le affermazioni importanti, fa parte di un uso responsabile.
 
 ## Abitudine 7: itera come un editor
 
@@ -114,7 +118,45 @@ Frasi come "fai un respiro profondo" o "sei il miglior esperto al mondo" sono pe
 
 ## Sicurezza e privacy: le basi
 
-Non incollare password, dati privati dei clienti o documenti riservati in uno strumento se non ne comprendi e accetti la politica sui dati. Controlla nelle impostazioni dell'app che usi se le conversazioni possono essere utilizzate per migliorare i modelli.
+Non incollare password, dati privati dei clienti o documenti riservati in uno strumento se non ne comprendi e accetti la politica sui dati. Controlla nelle impostazioni dell'app che usi se le conversazioni possono essere utilizzate per migliorare i modelli (per esempio, le [FAQ di OpenAI sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) spiegano come funziona l'interruttore). Per un quadro completo, leggi la guida a come [usare l'IA in sicurezza](@guide:safety).
+
+## Approfondimento per esperti
+
+**Schema decisionale: quale abitudine per prima?**
+
+| Il tuo problema | Prova prima | Compromesso |
+| --- | --- | --- |
+| L'output è generico | Abitudini 1 e 2 (destinatario, contesto) | Prompt più lungo, più token |
+| Il formato continua a sfuggire | Abitudine 3, poi 4 (esempio) | Il modello può copiare dettagli casuali del tuo esempio |
+| Un compito di ragionamento o in più parti va storto | Abitudine 5 (passaggi) | Più turni, più costo |
+| I fatti sono sbagliati | Incolla il testo di partenza, ammetti "non so" | Il testo devi fornirlo e controllarlo tu |
+| Ti serve lo stesso risultato ogni giorno | Salva un modello e testalo | Manutenzione quando cambia il modello |
+
+**Modello per il materiale incollato.** Racchiudi il testo non fidato tra delimitatori, così il modello distingue i dati dalle istruzioni. Sia la guida di OpenAI sia quella di Anthropic suggeriscono delimitatori o tag in stile XML a questo scopo:
+
+```
+<instructions>
+Riassumi il testo in <source> in 5 punti per [destinatario].
+Usa solo i fatti presenti in <source>. Se manca qualcosa, scrivi "non indicato".
+</instructions>
+<source>
+[incolla qui il testo]
+</source>
+```
+
+Aiuta, ma non ti mette al sicuro. Se il testo incollato viene da una pagina web o da un'email, può contenere istruzioni proprie: prima di dare strumenti a un modello leggi la voce di OWASP sulla [prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+
+**Routine di test su cinque casi (15 minuti).** Prima di fare affidamento su un prompt, provalo su cinque input reali: due tipici, uno cortissimo, uno disordinato, uno che dovrebbe essere rifiutato o ricevere la risposta "non so". Scrivi prima cosa ti aspetti, poi confronta. La guida di OpenAI consiglia inoltre di fissare una versione del modello e di costruire valutazioni (eval) per i prompt in produzione.
+
+**Errori tipici:**
+
+- Contraddirsi da soli ("sii breve" e "copri tutto").
+- Incollare la stessa regola tre volte con parole diverse.
+- Esempi tutti uguali, così il modello si adatta troppo.
+- Fidarsi di un prompt che ha funzionato una volta sola: varia l'input.
+- Considerare collaudato un prompt virale. Le sette abitudini non le abbiamo sottoposte a un benchmark nostro: derivano dalle guide dei fornitori e dalla pratica.
+
+**Quando questi consigli NON valgono.** Per domande casuali e una tantum basta una frase semplice. Per le pipeline automatiche servono output strutturato e valutazione, che richiedono un approccio più ingegneristico. I modelli di ragionamento possono aver bisogno di meno guida passo passo: controlla la guida aggiornata del tuo fornitore.
 
 ## Punti chiave da ricordare
 
@@ -124,7 +166,14 @@ Non incollare password, dati privati dei clienti o documenti riservati in uno st
 - Chiedi al modello di segnalare le incertezze e verifica i fatti importanti.
 - Salva come modelli i prompt che funzionano.
 
-Scarica qui sotto il modello di prompt gratuito e la scheda di diagnosi per avere queste abitudini sempre a portata di mano.
+Scarica qui sotto il [modello di prompt gratuito e la scheda di diagnosi](@res:prompts) per avere queste abitudini sempre a portata di mano.
+
+**Fonti (controllate il 2026-12-02)**
+
+- [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [OpenAI Help: Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)
 
 ## Domande frequenti
 

@@ -6,6 +6,8 @@ date: 2026-11-25
 order: 8
 resource: free-workflow
 related: prompts, tokens, rag
+value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+verified: 2026-12-02
 ---
 
 Gerçek iş çıkarmak için bir yığın ücretli aboneliğe ihtiyacınız yok. Pek çok asistan ve yaratıcı araç, öğrenmek, yan projeler ve küçük işletmeler için yeterince iyi olan ücretsiz katmanlar sunuyor. Püf noktası tek bir kusursuz araç bulmak değil, birkaç aracı **mantıklı bir sırayla zincirlemek** ve limitlerine saygı göstermek. Bu rehberde tekrarlanabilir bir iş akışını, ücretsiz kotalar içinde nasıl kalacağınızı ve nelere dikkat etmeniz gerektiğini anlatıyoruz. Odağımız, yani **ücretsiz yapay zeka araçları** ile verimli çalışmak, her zaman aynı: doğru aracı doğru aşamada kullanmak.
@@ -30,13 +32,13 @@ Kendi cümlelerinizle dört şey yazın: **hedef** (bitmiş içerik okuyucuya ne
 
 ## 2. Aşama: Araştırma (30 dakika)
 
-Kaynakları okuyup anlamak için **kendi belgelerinizi** merkeze alan araçlar çok işe yarar. Örneğin Google'ın NotebookLM'i kaynak eklemenizi ve bunlar hakkında soru sormanızı sağlar; ücretsiz bir katman da sunmuştur. Bu, ürün haline getirilmiş [RAG](@guide:rag) fikridir. Güvenilir kaynakları ekleyin, sonra özet, karşılaştırma ve kontrol edebilmeniz için konum belirtilmiş alıntılar isteyin.
+Kaynakları okuyup anlamak için **kendi belgelerinizi** merkeze alan araçlar çok işe yarar. Örneğin Google'ın [NotebookLM](https://support.google.com/notebooklm/answer/17670842)'i kaynak eklemenizi ve bunlar hakkında soru sormanızı sağlar; ücretsiz bir katman da sunmuştur. Bu, ürün haline getirilmiş [RAG](@guide:rag) fikridir. Güvenilir kaynakları ekleyin, sonra özet, karşılaştırma ve kontrol edebilmeniz için konum belirtilmiş alıntılar isteyin.
 
 Yapay zekayla araştırmanın kuralları:
 
 - **Birincil kaynakları** tercih edin: resmî belgeler, makaleler, şirket duyuruları.
 - **Atıf ve sayfa veya bölüm referansı** isteyin, ardından bunları gerçekten açın.
-- Kaynağı olmayan her istatistiği doğrulanmamış sayın. Yayımlamayın.
+- Kaynağı olmayan her istatistiği doğrulanmamış sayın ([NIST Yapay Zeka Risk Yönetimi Çerçevesi](https://www.nist.gov/itl/ai-risk-management-framework), yapay zeka riskini düşünmek için iyi bir birincil referanstır). Yayımlamayın.
 - Hızlı değişen bir bilgiyi kontrol ettiğiniz tarihi not edin.
 
 ## 3. Aşama: Taslak (30-60 dakika)
@@ -116,6 +118,32 @@ Aşağıdaki hafta planı yalnızca bir örnektir; kendi temponuza ve işin büy
 
 Bu akışı bir kez kurduğunuzda, yeni bir araç çıktığında onu da ilgili aşamaya yerleştirip denemeniz kolaylaşır. Araç değişse bile aşamalar aynı kalır.
 
+## Derinlemesine: limit günlüğü ve ödeme kuralı
+
+Ücretsiz katmanlar hareketli bir hedeftir; kalıcı beceri, onları hızlıca kontrol edebilmektir. Bu rehber iş akışıdır; ürün karşılaştırması için kendi tablonuzu kullanın; ChatGPT, Claude ve Gemini'nin yan yana karşılaştırması [karşılaştırma rehberimizde](@guide:compare), veri tarafı ise [güvenli kullanım rehberimizde](@guide:safety) var.
+
+**Birincil kaynaklar ne diyor? (kontrol: 2026-12-02).** Google'ın yardım sayfaları NotebookLM'i artık "Gemini Notebook" başlığıyla yayımlıyor. [Kullanım limitleri sayfası](https://support.google.com/notebooklm/answer/17670842) ücretsiz "standart" katman için sabit bir sayı vermiyor, kotanın haftalık bir sınıra kadar her 5 saatte yenilendiğini söylüyor ve limitlerin değişebileceği uyarısını yapıyor. [Planlar sayfası](https://support.google.com/notebooklm/answer/16213268) plan olmadan kullanıcı başına 100 not defteri ve not defteri başına 50 kaynak listeliyor. OpenAI'ın [veri kontrolleri sayfası](https://help.openai.com/en/articles/7730893-data-controls-faq), "Improve the model for everyone" ayarının kişisel hesaplarda varsayılan olarak açık olduğunu ve geçmişi koruyarak kapatılabildiğini belirtiyor.
+
+**Limit günlüğü (kopyalayın ve doldurun, araç başına bir satır).**
+
+```
+Araç | Kullanım (aşama) | Limit türü (mesaj/hesaplama/görsel) | Sıfırlanma süresi | Verilerimle eğitiyor mu? | Ticari kullanım uygun mu? | Kaynak URL | Kontrol tarihi
+[ad] | [araştırma] | [resmî sayfadan] | [sayfadan] | [evet/hayır/ayar] | [koşullara göre] | [url] | [tarih]
+```
+
+Bir ayı aşan her satırı, güvenmeden önce yeniden kontrol edin.
+
+**Karar kuralı: ne zaman ödemeli?** Yalnızca üçü de geçerliyse ödeyin: aynı limit sizi en az haftada bir engelliyor, görev size kazanç sağlıyor ya da para tasarrufu getiriyor ve o aşamayı karşılayan ücretsiz bir alternatif yok. Aksi hâlde araçları aşamaya göre döndürün. Takas: döndürmek kopyala-yapıştır zamanına mal olur ve notlarınızın kendi kontrol ettiğiniz düz bir dosyada durmasını gerektirir.
+
+**Tuzaklar**
+
+- Bir blogda alıntılanan limite güvenmek. Sayılar haftalar içinde eskir; satıcının sayfasını açın.
+- Bazı hizmetlerde geri bildirim düğmeleri neyin eğitime uygun sayılacağını değiştirebilir. Yalnızca düğmenin adına değil, ayar sayfasına bakın.
+- Müşteri ya da iş ortağı materyalini ücretsiz bir tüketici hesabına karıştırmak.
+- Asistanın ürettiği bir sayıyı kaynağını açmadan yayımlamak.
+
+**Bu öneriler ne zaman geçerli değil?** İşveren ya da okul hesabıyla çalışıyorsanız yukarıdaki tüketici kuralları yerine kurumun koşulları ve veri kontrolleri geçerlidir; yöneticinize sorun. Denetim izi ya da garantili limit isteyen ekipler iş planlarına bakmalıdır.
+
 ## Önemli çıkarımlar
 
 - Araçları aşamalara göre zincirleyin: planla, araştır, taslak yaz, düzenle, görsel hazırla, yayımla.
@@ -124,7 +152,14 @@ Bu akışı bir kez kurduğunuzda, yeni bir araç çıktığında onu da ilgili 
 - Ücretsiz katmanlar değişir; limit ve koşulları kendiniz kontrol edin.
 - Gizliliği koruyun ve uygun yerlerde yapay zeka desteğini belirtin.
 
-Aşağıdaki ücretsiz iş akışı kontrol listesini indirin ve her proje için yeniden kullanın.
+Aşağıdaki ücretsiz [iş akışı kontrol listesini](@res:free-workflow) indirin ve her proje için yeniden kullanın.
+
+**Kaynaklar (kontrol: 2026-12-02)**
+
+- [Gemini Notebook (NotebookLM) kullanım limitleri](https://support.google.com/notebooklm/answer/17670842)
+- [Gemini Notebook (NotebookLM) planları](https://support.google.com/notebooklm/answer/16213268)
+- [OpenAI, ChatGPT'de veri kontrolleri](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Sık sorulan sorular
 

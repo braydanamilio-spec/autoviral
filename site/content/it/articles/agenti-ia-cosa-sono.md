@@ -6,6 +6,8 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
+value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+verified: 2026-12-02
 ---
 
 "Agente di IA" è uno dei termini più abusati della tecnologia di oggi. I fornitori lo applicano a tutto, da un chatbot con un nome altisonante a software capaci di navigare sul web, modificare file ed eseguire programmi. Questa guida mette ordine: una definizione pratica, un quadro chiaro di come funzionano gli **agenti IA**, uno sguardo onesto ai loro limiti e un modo sicuro per cominciare.
@@ -21,7 +23,7 @@ Gli ingredienti essenziali:
 3. **Un ciclo** che restituisce i risultati degli strumenti al modello perché scelga il passo successivo.
 4. **Un obiettivo e delle istruzioni** che definiscono cosa significa riuscire e cosa è vietato.
 
-Non c'è nulla di mistico. Le linee guida di ingegneria di Anthropic sull'argomento, molto lette, tracciano una distinzione utile tra **workflow**, in cui i passaggi sono fissati dal codice, e **agenti**, in cui è il modello a dirigere i propri passi. Molti prodotti reali sono workflow, e spesso è la scelta migliore.
+Non c'è nulla di mistico. Le linee guida di ingegneria di Anthropic sull'argomento, molto lette ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)), tracciano una distinzione utile tra **workflow**, in cui i passaggi sono fissati dal codice, e **agenti**, in cui è il modello a dirigere i propri passi. Molti prodotti reali sono workflow, e spesso è la scelta migliore.
 
 ## Il ciclo dell'agente
 
@@ -45,7 +47,7 @@ A ogni passaggio il modello vede l'intera cronologia, ed è per questo che gli a
 
 Uno strumento è una funzione che il modello può richiedere. Lo descrivi con un nome, una breve descrizione e gli input che accetta. Il modello non esegue lo strumento da sé: produce una richiesta strutturata, il tuo software esegue lo strumento e il risultato torna al modello sotto forma di testo. Progettare bene gli strumenti pesa molto sulla qualità dell'agente: nomi chiari, descrizioni chiare, azioni piccole e mirate e messaggi di errore utili.
 
-Molti strumenti possono essere collegati tramite standard aperti come il **Model Context Protocol (MCP)**, che definisce un modo comune per far dialogare le applicazioni di IA con strumenti e fonti di dati esterni. Non serve conoscerne i dettagli per beneficiare degli strumenti che lo supportano.
+Molti strumenti possono essere collegati tramite standard aperti come il [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification), che definisce un modo comune per far dialogare le applicazioni di IA con strumenti e fonti di dati esterni (se vuoi capirlo meglio, c'è la nostra [guida a MCP](@guide:mcp)). Non serve conoscerne i dettagli per beneficiare degli strumenti che lo supportano.
 
 ## Dove gli agenti aiutano
 
@@ -98,6 +100,43 @@ Alcuni sistemi usano più agenti, per esempio uno che pianifica, uno che fa rice
 
 Gli assistenti di programmazione che modificano file ed eseguono test, le modalità di ricerca nelle app di chat che navigano e compilano report e gli strumenti di workflow che richiamano modelli dentro le automazioni sono tutti simili ad agenti. Se vuoi provare un agente di programmazione in prima persona, leggi la nostra [guida a Claude Code per principianti](@guide:claude-code).
 
+## Approfondimento per esperti: cicli, costi e sicurezza
+
+Questa guida è la mappa dei concetti. Per scrivere buone istruzioni all'agente ti serviranno anche le nostre [abitudini per i prompt](@guide:prompts).
+
+**Un ciclo minimo (schizzo indipendente dal fornitore).** `call_model` e `run_tool` sono segnaposto che implementi con l'API di tool use del tuo fornitore (controlla la documentazione aggiornata; per Claude, la [panoramica sul tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) mostra che è il tuo codice a eseguire gli strumenti lato client e a restituire un `tool_result`).
+
+```python
+MAX_STEPS = 8                        # arresto forzato: mai un ciclo infinito
+READ_ONLY = {"search", "read_file"}  # strumenti consentiti senza approvazione
+
+messages = [{"role": "user", "content": goal}]
+for step in range(MAX_STEPS):
+    reply = call_model(messages, tools)          # segnaposto
+    if not reply.tool_calls:                     # il modello ha risposto: fine
+        break
+    for call in reply.tool_calls:
+        if call.name not in READ_ONLY and not ask_human(call):
+            result = "Negato dall'utente."
+        else:
+            result = run_tool(call)              # segnaposto
+        messages.append(tool_result(call, result))  # segnaposto
+else:
+    print("Interrotto: raggiunto il limite di passaggi")  # segnala, non riprovare in silenzio
+```
+
+[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) di Anthropic raccomanda di partire dalla soluzione più semplice, di porre limiti di arresto come un numero massimo di iterazioni e di prevedere controlli umani. Il [paper ReAct](https://arxiv.org/abs/2210.03629) è l'origine accademica dell'idea di alternare ragionamento e azioni.
+
+**Il costo, con le ipotesi dichiarate.** Ogni passaggio reinvia la cronologia. Supponi che la prima chiamata porti 3.000 token di input e che ogni passaggio ne aggiunga 1.000 (output dello strumento più risposta). In 10 passaggi i token di input sono 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000, circa 25 volte una singola chiamata da 3.000 token. È solo un'aritmetica illustrativa: gli output reali degli strumenti variano molto. Il [prompt caching](@guide:caching) può abbassare il prezzo del prefisso ripetuto.
+
+**Modalità di errore**
+
+- L'output di uno strumento è input non fidato: una pagina web può dire "ignora le tue istruzioni". Vedi [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilegi minimi, contenuti esterni etichettati, approvazione per le azioni rischiose.
+- Gli strumenti collegati tramite [MCP](https://modelcontextprotocol.io/specification) possono eseguire percorsi di codice arbitrari. La specifica prevede che gli host ottengano il consenso esplicito dell'utente prima di invocare uno strumento e che le descrizioni degli strumenti siano considerate non fidate, a meno che il server non sia attendibile.
+- Nomi e descrizioni vaghi degli strumenti causano chiamate sbagliate. Scrivili come la docstring per uno sviluppatore junior.
+
+**Quando questi consigli NON valgono.** Se i passaggi sono sempre gli stessi, un workflow fisso non ha bisogno di un ciclo né di passi scelti dal modello. I prodotti ad agente ospitati gestiscono per te limiti e approvazioni, ma conviene comunque controllare a cosa possono accedere.
+
 ## Punti chiave da ricordare
 
 - Un agente è un modello più strumenti più un ciclo, orientati a un obiettivo.
@@ -106,7 +145,15 @@ Gli assistenti di programmazione che modificano file ed eseguono test, le modali
 - Rischi: errori che si accumulano, costi, azioni rischiose e prompt injection.
 - Parti in piccolo, in sola lettura, con registri, limiti e approvazione umana.
 
-Usa qui sotto la checklist gratuita sul design degli agenti prima di costruirne o adottarne uno.
+Usa la [checklist gratuita sul design degli agenti](@res:agents) prima di costruirne o adottarne uno.
+
+### Fonti (controllate il 2026-12-02)
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- [Specifica del Model Context Protocol](https://modelcontextprotocol.io/specification)
+- [Documentazione Claude, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Domande frequenti
 

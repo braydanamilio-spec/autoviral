@@ -6,6 +6,8 @@ date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
+value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
+verified: 2026-12-02
 ---
 
 Gli assistenti di IA sanno moltissime cose, ma non conoscono **i tuoi** documenti: il manuale della tua azienda, le schede dei tuoi prodotti, i tuoi appunti. Inoltre smettono di imparare a una certa data di addestramento. La **retrieval-augmented generation**, quasi sempre abbreviata in **RAG** (in italiano si può rendere come generazione aumentata dal recupero), è il modo più comune per colmare questa lacuna. Questa guida al RAG nell'IA spiega come funziona, da quali parti è composto, dove sbaglia e come costruire una piccola prima versione.
@@ -90,7 +92,7 @@ Passaggi:
 Domanda: ...
 ```
 
-Questo singolo prompt previene molte allucinazioni e rende le risposte più facili da verificare.
+Questo singolo prompt previene molte [allucinazioni](@guide:hallucination) e rende le risposte più facili da verificare.
 
 ## Come costruire il tuo primo RAG, passo dopo passo
 
@@ -114,6 +116,49 @@ Esistono framework e servizi gestiti che automatizzano buona parte del lavoro, e
 
 Un [agente di IA](@guide:agents) può usare il recupero come uno dei suoi strumenti, decidendo quando cercare, cosa cercare e se cercare di nuovo quando i primi risultati sono deboli. Molti sistemi moderni sono un misto delle due idee.
 
+## Approfondimento per esperti: rendere misurabile il recupero
+
+Questo articolo è la guida ai concetti. Qui si tratta di decidere e di controllare.
+
+**Schema decisionale**
+
+| La tua situazione | Prova prima | Compromesso |
+| --- | --- | --- |
+| Poche decine di pagine, che cambiano di rado | Incolla tutto e usa la cache ([prompt caching](@guide:caching)) | Semplice, ma il costo cresce a ogni domanda |
+| Centinaia di pagine, che cambiano ogni settimana | RAG con ricerca ibrida | Chunking, indicizzazione e valutazione sono a tuo carico |
+| Le risposte richiedono uno stile aziendale, non fatti | Prompt migliori, poi fine-tuning | Il fine-tuning non aggiunge fatti affidabili e citabili |
+
+**Un controllo minimo del recupero (circa 15 righe).** Presuppone `pip install sentence-transformers numpy`; il nome del modello è una piccola scelta comune, quindi consulta la [documentazione di Sentence Transformers](https://www.sbert.net/) per le opzioni attuali.
+
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+chunks = ["...testo del chunk 0...", "...testo del chunk 1..."]   # i tuoi chunk
+tests = [("Come reimposto la password?", 0)]                    # (domanda, indice del chunk giusto)
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+emb = model.encode(chunks, normalize_embeddings=True)   # vettori unitari: prodotto scalare = coseno
+
+hits = 0
+for domanda, giusto in tests:
+    q = model.encode([domanda], normalize_embeddings=True)[0]
+    top3 = np.argsort(-(emb @ q))[:3]
+    hits += giusto in top3
+print(f"hit rate@3: {hits}/{len(tests)}")
+```
+
+Eseguilo sulle tue 20 domande. Se il chunk giusto non compare nei primi 3, correggi il recupero prima di toccare il prompt. Il numero che stampa è tuo, non un benchmark.
+
+**Modalità di errore da conoscere**
+
+- **Chunk orfani.** Un chunk che dice "il fatturato è cresciuto del 3%" non nomina l'azienda. L'articolo di Anthropic sul [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) antepone a ogni chunk una breve spiegazione; sui propri insiemi di test riporta che i fallimenti nei primi 20 risultati scendono dal 5,7% al 2,9% in combinazione con la ricerca per parole chiave (i tuoi risultati saranno diversi).
+- **Bias di posizione.** I modelli usano in modo meno affidabile le informazioni a metà di input lunghi rispetto a inizio e fine ([Liu e colleghi](https://arxiv.org/abs/2307.03172)). Metti per primi i chunk migliori e tieni basso il numero.
+- **Documenti avvelenati.** Una pagina recuperata può contenere istruzioni rivolte al modello. Tratta il testo recuperato come dato e segui le [indicazioni OWASP sulla prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilegi minimi, contenuti non fidati etichettati come tali, approvazione umana per le azioni rischiose.
+- **Fughe di accesso.** Filtra in base ai permessi di chi chiede prima del recupero, non dopo la generazione.
+
+**Quando questi consigli NON valgono.** Se l'intero corpus sta in un solo prompt, salta la pipeline. Se le domande richiedono di ragionare su molti documenti insieme (per esempio "riassumi tutti i contratti"), il semplice recupero top-k è poco adatto: valuta una ricerca ad agente o riassunti preparati in anticipo. L'idea originale è in [Lewis e colleghi (2020)](https://arxiv.org/abs/2005.11401); consideralo un riferimento di fondo, non una ricetta.
+
 ## Punti chiave da ricordare
 
 - Il RAG recupera prima il testo rilevante, poi chiede al modello di rispondere a partire da esso.
@@ -122,7 +167,15 @@ Un [agente di IA](@guide:agents) può usare il recupero come uno dei suoi strume
 - La qualità dipende soprattutto da chunking, recupero e istruzioni chiare.
 - Prova con un insieme fisso di domande prima di fidarti.
 
-Usa qui sotto la checklist gratuita quando pianifichi il tuo primo progetto.
+Usa la [checklist gratuita di partenza sul RAG](@res:rag) quando pianifichi il tuo primo progetto.
+
+### Fonti (controllate il 2026-12-02)
+
+- [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
+- [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Documentazione di Sentence Transformers](https://www.sbert.net/)
 
 ## Domande frequenti
 

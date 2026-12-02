@@ -6,6 +6,8 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
+value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
+verified: 2026-12-02
 ---
 
 "AI 에이전트"는 지금 기술 업계에서 가장 남용되는 용어 중 하나예요. 이름만 거창한 챗봇부터 웹을 탐색하고 파일을 고치고 프로그램을 실행하는 소프트웨어까지, 업체마다 모두 이 말을 붙입니다. 이 글은 **AI 에이전트란** 무엇인지 실용적인 정의로 정리하고, 에이전트가 어떻게 동작하는지 선명하게 보여 주며, 한계를 솔직하게 짚고, 안전하게 시작하는 방법을 알려 드려요.
@@ -21,7 +23,7 @@ related: rag, claude-code, prompts
 3. **반복 구조(루프)**: 도구의 결과를 모델에게 돌려줘서 다음 단계를 고를 수 있게 하는 흐름
 4. **목표와 지시**: 무엇이 성공인지, 무엇이 금지인지 정의하는 부분
 
-신비로운 일이 벌어지는 건 아니에요. 이 주제에 관한 Anthropic의 널리 읽힌 엔지니어링 가이드는 유용한 구분선을 긋습니다. 단계가 코드로 고정된 **워크플로**와, 모델이 스스로 단계를 이끄는 **에이전트**예요. 실제 제품의 상당수는 워크플로이고, 그쪽이 더 나은 선택인 경우도 많습니다.
+신비로운 일이 벌어지는 건 아니에요. 이 주제에 관한 Anthropic의 널리 읽힌 엔지니어링 가이드([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents))는 유용한 구분선을 긋습니다. 단계가 코드로 고정된 **워크플로**와, 모델이 스스로 단계를 이끄는 **에이전트**예요. 실제 제품의 상당수는 워크플로이고, 그쪽이 더 나은 선택인 경우도 많습니다.
 
 ## 에이전트 루프
 
@@ -45,7 +47,7 @@ related: rag, claude-code, prompts
 
 도구는 모델이 요청할 수 있는 함수예요. 이름, 짧은 설명, 받는 입력값으로 도구를 정의합니다. 모델이 도구를 직접 실행하는 건 아니에요. 모델은 구조화된 요청을 출력하고, 여러분의 소프트웨어가 도구를 실행하며, 그 결과가 텍스트로 모델에게 돌아갑니다. 좋은 도구 설계가 에이전트 품질의 큰 부분을 차지해요. 명확한 이름, 분명한 설명, 작고 집중된 동작, 도움이 되는 오류 메시지가 핵심입니다.
 
-많은 도구는 **모델 컨텍스트 프로토콜(MCP)** 같은 개방형 표준으로 연결할 수 있어요. AI 애플리케이션이 외부 도구와 데이터 소스와 통신하는 공통된 방식을 정의한 표준입니다. 세부 사항을 몰라도 이를 지원하는 도구의 혜택을 누릴 수 있어요.
+많은 도구는 [**모델 컨텍스트 프로토콜(MCP)**](https://modelcontextprotocol.io/specification)([MCP 가이드](@guide:mcp)) 같은 개방형 표준으로 연결할 수 있어요. AI 애플리케이션이 외부 도구와 데이터 소스와 통신하는 공통된 방식을 정의한 표준입니다. 세부 사항을 몰라도 이를 지원하는 도구의 혜택을 누릴 수 있어요.
 
 ## 에이전트가 도움이 되는 곳
 
@@ -102,6 +104,44 @@ related: rag, claude-code, prompts
 
 에이전트가 잘 만들어졌는지는 결과 하나만 보고 판단하기 어려워요. 같은 작업을 여러 번 실행했을 때 성공하는 비율, 한 번 실행하는 데 드는 비용과 시간, 실패했을 때 어느 단계에서 어긋났는지를 함께 봐야 합니다. 그래서 처음부터 기록을 남기고, 작은 평가 세트를 만들어 두고, 도구나 지시를 바꿀 때마다 같은 세트로 다시 돌려 보는 습관이 중요해요. 결과가 좋아 보여도 비용이 지나치게 크거나 가끔 위험한 행동을 시도한다면 아직 배포할 단계가 아닙니다.
 
+## 더 깊이 알아보기: 루프, 비용, 안전
+
+이 글은 개념 지도예요. 에이전트를 직접 만지는 첫걸음은 [Claude Code 가이드](@guide:claude-code)에서, 쓰기 좋은 프롬프트는 [프롬프트 작성법](@guide:prompts)에서 이어서 보세요.
+
+**최소한의 루프(제공사에 구애받지 않는 스케치).** `call_model`과 `run_tool`은 제공사의 도구 사용 API로 직접 구현할 자리 표시자예요. 최신 문서를 확인하세요. Claude의 경우 [도구 사용 개요](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)에서 클라이언트 도구는 여러분의 코드가 실행하고 `tool_result`로 돌려준다고 설명해요.
+
+```python
+MAX_STEPS = 8                        # 하드 스톱: 절대 무한 반복하지 않기
+READ_ONLY = {"search", "read_file"}  # 승인 없이 허용하는 도구
+
+messages = [{"role": "user", "content": goal}]
+for step in range(MAX_STEPS):
+    reply = call_model(messages, tools)          # 자리 표시자
+    if not reply.tool_calls:                     # 모델이 답했으면 종료
+        break
+    for call in reply.tool_calls:
+        if call.name not in READ_ONLY and not ask_human(call):
+            result = "사용자가 거부했습니다."
+        else:
+            result = run_tool(call)              # 자리 표시자
+        messages.append(tool_result(call, result))  # 자리 표시자
+else:
+    print("중단: 단계 한도에 도달")               # 보고하고, 조용히 재시도하지 않기
+```
+
+Anthropic의 [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)는 가장 단순한 해법부터 쓰고, 최대 반복 횟수 같은 중단 한도를 두고, 사람이 확인하는 지점을 넣으라고 권해요. 추론과 행동을 번갈아 하는 방식의 연구 출발점은 [ReAct 논문](https://arxiv.org/abs/2210.03629)입니다.
+
+**비용 계산(가정 명시).** 단계마다 지금까지의 기록이 다시 전송돼요. 첫 호출의 입력이 3,000토큰이고 매 단계마다 1,000토큰(도구 출력과 답변)이 늘어난다고 가정해 볼게요. 10단계 동안의 입력 토큰은 3,000 x 10 + 1,000 x (0+1+...+9) = 75,000이고, 3,000토큰짜리 단일 호출의 약 25배예요. 어디까지나 설명용 계산이며, 실제 도구 출력은 크게 달라집니다. 반복되는 앞부분의 가격은 [프롬프트 캐싱](@guide:caching)으로 낮출 수 있어요.
+
+**실패 유형**
+
+- 도구 출력은 믿을 수 없는 입력이에요. 웹 페이지가 "지시를 무시해"라고 써 둘 수 있습니다. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)이 말하는 최소 권한, 외부 콘텐츠 표시, 위험한 행동의 승인을 지키세요.
+- [MCP](https://modelcontextprotocol.io/specification)로 연결한 도구는 임의의 코드 경로를 실행할 수 있어요. 명세는 호스트가 도구를 호출하기 전에 사용자의 명시적 동의를 받아야 하고, 서버를 신뢰하지 않는 한 도구 설명을 신뢰할 수 없는 것으로 다뤄야 한다고 해요.
+- 모호한 도구 이름과 설명은 잘못된 호출을 낳아요. 신입 개발자를 위한 docstring처럼 쓰세요.
+- 에이전트에 권한을 줄 때의 일반 수칙은 [AI 안전하게 쓰기](@guide:safety)에서 확인할 수 있어요.
+
+**이 조언이 맞지 않는 경우.** 단계가 항상 같다면 고정 워크플로에는 루프도, 모델이 고르는 단계도 필요 없어요. 호스팅형 에이전트 제품은 한도와 승인을 대신 처리해 주지만, 그래도 그 에이전트가 무엇을 건드릴 수 있는지는 확인하세요.
+
 ## 핵심 정리
 
 - 에이전트는 모델, 도구, 루프를 목표에 맞춰 조합한 것이에요.
@@ -110,7 +150,15 @@ related: rag, claude-code, prompts
 - 위험은 누적되는 오류, 비용, 위험한 행동, 프롬프트 인젝션입니다.
 - 좁게, 읽기 전용으로, 로그, 한도, 사람의 승인과 함께 시작하세요.
 
-에이전트를 만들거나 도입하기 전에 아래의 무료 에이전트 설계 체크리스트를 활용하세요.
+에이전트를 만들거나 도입하기 전에 아래의 무료 [에이전트 설계 체크리스트](@res:agents)를 활용하세요.
+
+### 출처 (2026-12-02 확인)
+
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Yao 외, ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
+- [Claude docs, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## 자주 묻는 질문 (FAQ)
 

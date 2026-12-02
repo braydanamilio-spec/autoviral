@@ -7,11 +7,13 @@ order: 8
 resource: free-workflow
 related: prompts, tokens, rag
 seo_title: Strumenti IA gratuiti: flusso di lavoro dalla A alla Z
+value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
+verified: 2026-12-02
 ---
 
 Non servono una pila di abbonamenti a pagamento per lavorare davvero con l'IA. Molti assistenti e strumenti creativi offrono piani gratuiti più che sufficienti per imparare, per progetti personali e per piccole attività. Il trucco non è trovare lo strumento perfetto, ma **concatenarne alcuni nell'ordine giusto** e rispettarne i limiti. Questa guida mostra un flusso ripetibile con gli **strumenti IA gratuiti**, come restare entro le quote e a che cosa fare attenzione.
 
-Una precisazione prima di cominciare: i piani gratuiti cambiano spesso. I prodotti aggiungono limiti, rinominano i piani e a volte tolgono funzioni. Evitiamo volutamente di citare numeri esatti. Prima di fare affidamento su uno strumento, controlla la sua pagina aggiornata di prezzi e utilizzo.
+Una precisazione prima di cominciare: i piani gratuiti cambiano spesso. I prodotti aggiungono limiti, rinominano i piani e a volte tolgono funzioni. Evitiamo volutamente di citare numeri esatti, tranne quelli che trovi nelle pagine ufficiali citate nell'approfondimento, con la data del controllo. Prima di fare affidamento su uno strumento, controlla la sua pagina aggiornata di prezzi e utilizzo.
 
 ## Il flusso con gli strumenti IA gratuiti in sintesi
 
@@ -29,13 +31,13 @@ Applica le abitudini della nostra [guida ai prompt](@guide:prompts): obiettivo c
 
 ## Fase 2: ricerca (30 minuti)
 
-Per leggere e capire le fonti sono molto comodi gli strumenti costruiti attorno ai **tuoi documenti**. NotebookLM di Google, per esempio, ti permette di aggiungere fonti e fare domande su di esse, e ha offerto un piano gratuito. È l'idea del [RAG](@guide:rag) confezionata come prodotto. Aggiungi fonti affidabili, poi chiedi riassunti, confronti e citazioni con l'indicazione del punto esatto, così puoi controllarle.
+Per leggere e capire le fonti sono molto comodi gli strumenti costruiti attorno ai **tuoi documenti**. [NotebookLM](https://support.google.com/notebooklm/answer/17670842) di Google, per esempio, ti permette di aggiungere fonti e fare domande su di esse, e ha offerto un piano gratuito. È l'idea del [RAG](@guide:rag) confezionata come prodotto. Aggiungi fonti affidabili, poi chiedi riassunti, confronti e citazioni con l'indicazione del punto esatto, così puoi controllarle.
 
 Regole per fare ricerca con l'IA:
 
 - Preferisci le **fonti primarie**, come documentazione ufficiale, articoli scientifici e comunicati delle aziende.
 - Chiedi **citazioni e riferimenti a pagina o sezione**, poi aprili davvero.
-- Considera non verificata qualsiasi statistica senza fonte. Non pubblicarla.
+- Considera non verificata qualsiasi statistica senza fonte (per ragionare sui rischi dell'IA, un buon riferimento primario è il [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)). Non pubblicarla. Ricorda che i modelli possono inventare: ne parliamo nella guida alle [allucinazioni](@guide:hallucination).
 - Annota la data in cui hai controllato un dato che cambia in fretta.
 
 ## Fase 3: bozza (da 30 a 60 minuti)
@@ -91,7 +93,7 @@ Le quote gratuite si misurano di solito in messaggi, token, immagini o minuti pe
 
 ## Privacy sui piani gratuiti
 
-I servizi gratuiti possono trattare i tuoi dati in modo diverso dai piani a pagamento o aziendali. Per esempio, le conversazioni potrebbero essere usate per migliorare i modelli a meno che tu non cambi un'impostazione. Leggi le impostazioni sulla privacy, disattiva l'addestramento o la cronologia dove puoi e non incollare mai password, elenchi di clienti, bilanci non ancora pubblici o altro materiale riservato in uno strumento che non hai valutato.
+I servizi gratuiti possono trattare i tuoi dati in modo diverso dai piani a pagamento o aziendali. Per esempio, le conversazioni potrebbero essere usate per migliorare i modelli a meno che tu non cambi un'impostazione. Leggi le impostazioni sulla privacy, disattiva l'addestramento o la cronologia dove puoi e non incollare mai password, elenchi di clienti, bilanci non ancora pubblici o altro materiale riservato in uno strumento che non hai valutato. Per un quadro più ampio, vedi la guida su come [usare l'IA in sicurezza](@guide:safety).
 
 ## Quando il gratuito non basta
 
@@ -107,6 +109,32 @@ Valuta di pagare solo quando emerge un collo di bottiglia reale e ricorrente, pe
 | Giovedì | Immagini, impaginazione | Strumento di grafica gratuito |
 | Venerdì | Pubblicare, programmare, annotare i riscontri | Il tuo sito o la tua piattaforma |
 
+## Approfondimento per esperti: registro dei limiti e regola decisionale
+
+I piani gratuiti sono un bersaglio mobile, quindi la competenza che dura è saperli controllare in fretta. Questa guida descrive il flusso di lavoro, non confronta i singoli prodotti.
+
+**Cosa dicono le fonti primarie (controllate il 2026-12-02).** Le pagine di aiuto di Google ora intitolano NotebookLM "Gemini Notebook". La [pagina sui limiti d'uso](https://support.google.com/notebooklm/answer/17670842) non indica un numero fisso per il livello gratuito "standard", dice che la quota si rinnova ogni 5 ore fino a un limite settimanale e avverte che i limiti possono cambiare. La [pagina dei piani](https://support.google.com/notebooklm/answer/16213268) indica 100 quaderni per utente e 50 fonti per quaderno senza un piano a pagamento. La [pagina di OpenAI sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) dice che l'impostazione "Improve the model for everyone" è attiva di default sugli account personali e può essere disattivata mantenendo la cronologia.
+
+**Un registro dei limiti (copia e compila, una riga per strumento).**
+
+```
+Strumento | Usato per (fase) | Tipo di limite (messaggi/calcolo/immagini) | Periodo di azzeramento | Addestra sui miei dati? | Uso commerciale OK? | URL della fonte | Data del controllo
+[nome] | [ricerca] | [dalla pagina ufficiale] | [dalla pagina] | [sì/no/impostazione] | [secondo i termini] | [url] | [data]
+```
+
+Ricontrolla ogni riga più vecchia di un mese prima di farci affidamento.
+
+**Regola decisionale: quando pagare.** Paga solo se valgono tutte e tre le condizioni: lo stesso limite ti blocca almeno una volta alla settimana, il compito ti fa guadagnare o risparmiare e nessuna alternativa gratuita copre quella fase. Altrimenti ruota gli strumenti per fase. Il compromesso: ruotare costa tempo di copia e incolla e significa che gli appunti devono vivere in un file semplice che controlli tu.
+
+**Trappole**
+
+- Fidarsi del limite citato da un blog. I numeri invecchiano in poche settimane: apri la pagina del fornitore.
+- I pulsanti di feedback possono cambiare ciò che è idoneo all'addestramento su alcuni servizi. Leggi la pagina delle impostazioni, non solo il nome dell'interruttore.
+- Mescolare materiale di clienti in un account consumer gratuito.
+- Pubblicare un numero prodotto dall'assistente senza aprire la sua fonte.
+
+**Quando questi consigli NON valgono.** Se lavori con un account aziendale o scolastico, valgono i termini e i controlli sui dati dell'organizzazione al posto delle regole consumer qui sopra, e conviene chiedere all'amministratore. I team che hanno bisogno di tracciabilità o di limiti garantiti dovrebbero guardare ai piani business.
+
 ## Punti chiave
 
 - Concatena gli strumenti per fasi: pianifica, ricerca, bozza, revisione, immagini, pubblicazione.
@@ -115,7 +143,14 @@ Valuta di pagare solo quando emerge un collo di bottiglia reale e ricorrente, pe
 - I piani gratuiti cambiano, quindi controlla tu limiti e condizioni.
 - Proteggi la privacy e dichiara l'uso dell'IA dove opportuno.
 
-Scarica qui sotto la checklist gratuita del flusso di lavoro e riusala per ogni progetto.
+Scarica qui sotto la [checklist gratuita del flusso di lavoro](@res:free-workflow) e riusala per ogni progetto.
+
+### Fonti (controllate il 2026-12-02)
+
+- [Gemini Notebook (NotebookLM): limiti d'uso](https://support.google.com/notebooklm/answer/17670842)
+- [Gemini Notebook (NotebookLM): piani](https://support.google.com/notebooklm/answer/16213268)
+- [OpenAI, Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Domande frequenti
 

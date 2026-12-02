@@ -126,7 +126,7 @@ Frasa seperti "tarik napas dalam-dalam" atau "kamu adalah ahli terbaik di dunia"
 
 ## Dasar keamanan dan privasi
 
-Jangan menempelkan kata sandi, data pelanggan yang bersifat pribadi, atau dokumen rahasia ke sebuah alat kecuali kamu memahami dan menerima kebijakan datanya. Periksa pengaturan aplikasi yang kamu pakai tentang apakah percakapan boleh dipakai untuk meningkatkan model.
+Jangan menempelkan kata sandi, data pelanggan yang bersifat pribadi, atau dokumen rahasia ke sebuah alat kecuali kamu memahami dan menerima kebijakan datanya. Periksa pengaturan aplikasi yang kamu pakai tentang apakah percakapan boleh dipakai untuk meningkatkan model (contoh: [FAQ kontrol data OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq)).
 
 ## Pembahasan lebih dalam
 

@@ -7,9 +7,11 @@ order: 7
 resource: claude-code
 related: agents, context, prompts
 seo_title: Claude Code per principianti: guida alla prima sessione
+value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
+verified: 2026-12-02
 ---
 
-Claude Code è l'assistente per la programmazione di Anthropic che gira nel tuo terminale. A differenza di una finestra di chat, in cui copi e incolli pezzi di codice avanti e indietro, può **leggere il tuo progetto, modificare i file, eseguire comandi e test** e spiegarti che cosa ha fatto, chiedendoti sempre il permesso per le azioni importanti. Questa guida raccoglie ciò che ti serve per una prima sessione serena e produttiva. Funzioni e comandi cambiano spesso, quindi considera la documentazione ufficiale la fonte di verità e usa questo testo come una mappa.
+Claude Code è l'assistente per la programmazione di Anthropic. Questa guida usa la versione da terminale (esiste anche nell'app desktop, sul web e negli IDE). A differenza di una finestra di chat, in cui copi e incolli pezzi di codice avanti e indietro, può **leggere il tuo progetto, modificare i file, eseguire comandi e test** e spiegarti che cosa ha fatto, chiedendoti sempre il permesso per le azioni importanti. Questa guida raccoglie ciò che ti serve per una prima sessione serena e produttiva. Funzioni e comandi cambiano spesso, quindi considera la documentazione ufficiale la fonte di verità e usa questo testo come una mappa.
 
 ## Che cos'è Claude Code e che cosa non è
 
@@ -31,13 +33,13 @@ Ti serviranno:
 
 1. **Un computer con un terminale** (macOS, Linux oppure Windows con una configurazione supportata).
 2. **Una cartella di progetto**, possibilmente sotto controllo di versione con Git, così ogni modifica è facile da rivedere e da annullare.
-3. **Un account Anthropic o un accesso compatibile** che includa Claude Code. Piani, limiti e opzioni supportate cambiano, quindi controlla nella documentazione attuale che cosa è incluso.
+3. **Un account che includa Claude Code**: secondo la [guida rapida](https://code.claude.com/docs/en/quickstart) serve un abbonamento Claude (Pro, Max, Ultra, Team o Enterprise), un account Claude Console o un provider cloud supportato. Piani e limiti cambiano, quindi controlla la documentazione attuale.
 
 Usare Git è la migliore rete di sicurezza in assoluto. Fai un commit prima di cominciare e potrai sempre confrontare o tornare indietro.
 
 ## Installazione e avvio
 
-Il metodo di installazione è descritto nelle pagine ufficiali di Claude Code di Anthropic ed è cambiato nel tempo, con opzioni come un installer nativo e un pacchetto npm. Segui le istruzioni aggiornate di quelle pagine invece di copiare comandi da un blog. Dopo l'installazione, l'avvio di base è questo:
+Il metodo di installazione è descritto nelle pagine ufficiali di Claude Code di Anthropic ed è cambiato nel tempo, con opzioni come un installer nativo e un pacchetto npm. Al 2026-12-02 la [guida rapida](https://code.claude.com/docs/en/quickstart) indica come consigliato l'installer nativo, e i comandi cambiano: confermali lì prima di copiarli. Dopo l'installazione controlla con `claude --version`, poi avvia:
 
 ```
 cd percorso/del-tuo-progetto
@@ -84,7 +86,7 @@ Il tuo terminale potrebbe anche permetterti di passare a una **modalità piano**
 
 ## Prompt che funzionano bene
 
-Tutto ciò che trovi nella nostra [guida ai prompt](@guide:prompts) vale anche qui. Per il codice aggiungi:
+Tutto ciò che trovi nella nostra [guida ai prompt](@guide:prompts) vale anche qui, e la nostra [guida agli agenti IA](@guide:agents) spiega il ciclo che sta dietro. Per il codice aggiungi:
 
 - **L'obiettivo e il sintomo**: "Il login fallisce con un errore 500 quando l'email contiene il segno più."
 - **Come verificare**: "Dopo la modifica, esegui i test in `tests/auth`."
@@ -119,6 +121,46 @@ Claude Code lavora dentro una [finestra di contesto](@guide:context) e le sessio
 4. **Non eseguire i test.** L'assistente può dire che funziona. Verifica.
 5. **Non ricominciare mai da capo.** Le sessioni lunghe e ingarbugliate vanno alla deriva. Svuota e riformula l'obiettivo.
 
+## Approfondimento per esperti: memoria, permessi e limiti
+
+Questa guida copre la prima sessione. Per collegare strumenti esterni a Claude Code c'è la nostra [guida a MCP](@guide:mcp).
+
+**CLAUDE.md è contesto, non un blocco.** La [documentazione sulla memoria](https://code.claude.com/docs/en/memory) di Anthropic spiega che il file viene trattato come contesto e che, per impedire un'azione a prescindere da ciò che decide il modello, servono invece un hook o una regola di permesso. Suggerisce anche di tenere ogni file sotto le 200 righe circa. Un modello di partenza (segnaposto tra parentesi quadre):
+
+```markdown
+# Appunti di progetto
+## Comandi
+- Test: [il tuo comando di test]
+- Lint: [il tuo comando di lint]
+## Regole
+- Non modificare mai [cartella generata]/
+- Chiedi prima di aggiungere dipendenze
+```
+
+**Regole di permesso.** La [documentazione sui permessi](https://code.claude.com/docs/en/permissions) descrive regole allow, ask e deny, valutate nell'ordine deny, ask, allow: un deny vince sempre. Un esempio basato sulla sintassi della documentazione stessa (posizione del file e chiavi possono cambiare, quindi controlla):
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(git commit *)"],
+    "deny": ["Bash(git push *)", "Read(./.env)"]
+  }
+}
+```
+
+Metti l'`*` dopo il sottocomando: la documentazione avverte che `Bash(git * main)` corrisponde anche a opzioni di git che non volevi includere.
+
+**Elenco delle trappole**
+
+- Consentire un pattern troppo ampio come `Bash(git *)` solo per non vedere più le richieste: così permetti ogni sottocomando di git.
+- Mettere segreti in file che lo strumento può leggere.
+- Sessioni lunghe: secondo la documentazione ogni sessione parte con una finestra di contesto nuova, quindi le regole durevoli vanno in CLAUDE.md, non nella chat.
+- Fidarsi di "i test passano" senza eseguirli tu stesso.
+
+**Verifica dell'installazione.** La [guida rapida](https://code.claude.com/docs/en/quickstart) indica un installer nativo per macOS, Linux e WSL (`curl -fsSL https://claude.ai/install.sh | bash`), più varianti per Homebrew, WinGet e Windows. Verifica con `claude --version`. Attenzione: `curl | bash` esegue uno script remoto, quindi leggilo prima se la tua policy lo richiede. Con `Shift+Tab` si passa da una modalità di permessi all'altra, secondo la stessa pagina.
+
+**Quando questi consigli NON valgono.** Se non usi il terminale, Claude Code esiste anche nell'app desktop, sul web e nelle integrazioni con gli IDE, dove i passaggi sono diversi. Se il tuo team usa impostazioni gestite, le regole dell'amministratore possono prevalere sulle tue.
+
 ## Punti chiave
 
 - Claude Code è un agente da terminale che legge, modifica ed esegue codice con il tuo permesso.
@@ -127,7 +169,14 @@ Claude Code lavora dentro una [finestra di contesto](@guide:context) e le sessio
 - Contesto e token sono un budget. Mantieni le sessioni focalizzate.
 - Rivedi sempre tu i diff e i risultati dei test.
 
-Scarica qui sotto la scheda gratuita, così tieni l'essenziale accanto al terminale.
+Scarica qui sotto la [scheda gratuita su Claude Code](@res:claude-code), così tieni l'essenziale accanto al terminale.
+
+### Fonti (controllate il 2026-12-02)
+
+- [Guida rapida di Claude Code](https://code.claude.com/docs/en/quickstart)
+- [Come Claude ricorda il tuo progetto (CLAUDE.md)](https://code.claude.com/docs/en/memory)
+- [Configurare i permessi](https://code.claude.com/docs/en/permissions)
+- [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 
 ## Domande frequenti
 

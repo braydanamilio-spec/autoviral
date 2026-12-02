@@ -6,6 +6,8 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
+value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+verified: 2026-12-02
 ---
 
 긴 문서를 AI 어시스턴트에 붙여 넣고 질문을 다섯 개쯤 했는데, 여섯 번째쯤부터 답변이 슬슬 엇나가기 시작한 적 있으신가요? 아니면 앱이 대화가 너무 길다고 알려 준 적은요? 원인은 거의 늘 같아요. 바로 **컨텍스트 윈도우**입니다. **컨텍스트 윈도우란** 무엇인지 이해하면, 헷갈리던 한계를 의도적으로 관리할 수 있는 대상으로 바꿀 수 있어요.
@@ -30,7 +32,7 @@ related: tokens, caching, claude-code
 
 ## 컨텍스트 윈도우는 얼마나 클까요?
 
-크기는 몇 년 사이에 크게 늘어서, 몇천 토큰 수준에서 수십만 토큰, 일부 모델과 요금제에서는 100만 토큰 안팎 또는 그 이상까지 커졌어요. 크기는 모델과 제품 등급마다 다르고 자주 바뀌니, 기사에서 본 숫자보다는 실제로 쓰는 모델의 문서를 확인하세요. 대략적인 감을 잡자면, 10만 토큰은 영어 약 7만 5천 단어에 해당하고, 책의 긴 한 장이나 긴 보고서 여러 건 분량이에요.
+크기는 몇 년 사이에 크게 늘어서, 몇천 토큰 수준에서 수십만 토큰까지 커졌어요. Anthropic의 [컨텍스트 윈도우 문서](https://platform.claude.com/docs/en/build-with-claude/context-windows)에 따르면 모델에 따라 최대 100만 토큰, 다른 모델은 20만 토큰이에요. 크기는 모델과 제품 등급마다 다르고 자주 바뀌니, 기사에서 본 숫자보다는 실제로 쓰는 모델의 문서를 확인하세요. 대략적인 감을 잡자면, OpenAI [토큰 도움말](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)은 100토큰을 영어 약 75단어로 보니 10만 토큰은 영어 약 7만 5천 단어에 해당하고, 책의 긴 한 장이나 긴 보고서 여러 건 분량이에요.
 
 큰 윈도우는 유용하지만 마법은 아닙니다.
 
@@ -46,7 +48,7 @@ related: tokens, caching, claude-code
 
 ## 한도에 닿기 전에도 긴 대화가 나빠지는 이유
 
-연구자들은 아주 긴 입력의 한가운데에 묻힌 정보를 모델이 덜 안정적으로 활용하는 경향을 관찰했고, 이를 흔히 "lost in the middle(중간에서 길을 잃음)"이라고 불러요. 그 효과가 아니더라도, 긴 채팅에는 오래되고 관련성이 애매한 텍스트가 가득해서 지금의 질문과 주의를 놓고 경쟁합니다. 게다가 컨텍스트가 크면 매 턴 처리할 토큰이 많아져서 더 느리고 비쌀 수 있어요.
+연구자들(Liu 외, ["Lost in the Middle"](https://arxiv.org/abs/2307.03172))은 아주 긴 입력의 한가운데에 묻힌 정보를 모델이 처음이나 끝에 있는 정보보다 덜 안정적으로 활용한다는 점을 발견했어요. Anthropic 문서도 비슷한 현상을 "context rot"이라 부르며, 토큰 수가 늘수록 정확도와 회상률이 떨어진다고 설명합니다. 이 효과가 없더라도, 긴 채팅에는 오래되고 관련성이 애매한 텍스트가 가득해서 지금의 질문과 주의를 놓고 경쟁합니다. 게다가 컨텍스트가 크면 매 턴 처리할 토큰이 많아져서 더 느리고 비쌀 수 있어요.
 
 그러니 윈도우가 크다고 꽉 채울 필요는 없어요. 예산이라고 생각하고 쓰세요.
 
@@ -92,6 +94,35 @@ related: tokens, caching, claude-code
 
 하나의 채팅에 번역, 코드 리뷰, 기획안 작성을 모두 몰아넣는 경우가 많아요. 하지만 작업마다 필요한 자료와 지시가 다르기 때문에 한 채팅에 섞이면 서로 방해가 됩니다. 작업 하나에 채팅 하나를 쓰고, 채팅의 첫 메시지에 목표와 규칙을 적어 두면 윈도우를 훨씬 깔끔하게 쓸 수 있어요. 나중에 이어서 작업해야 한다면 마지막 메시지에 "다음에 이어서 할 일"을 정리해 달라고 요청해 두세요.
 
+## 더 깊이 알아보기
+
+**예산 공식.** 쓸 수 있는 입력 = 윈도우 - 답변용 예약분 - 시스템 프롬프트 - 도구 정의. 요청에 들어가는 건 전부 계산돼요. 도구 결과, 이미지, 많은 모델에서는 사고(thinking) 토큰도 포함됩니다. 캐싱된 앞부분도 윈도우를 차지해요. 캐싱은 청구 금액을 바꿀 뿐, 계산에서 빼 주지는 않습니다. 가정을 둔 예시를 들어 볼게요. 윈도우 200,000, 답변 예약 8,000, 시스템 프롬프트 2,000, 도구 정의 3,000이면 문서와 대화 기록에 쓸 수 있는 몫은 약 187,000이에요. 추측하지 말고 제공사 도구로 직접 세세요.
+
+**한도 초과 시 동작(Anthropic API, 공식 문서 기준).** 입력만으로 윈도우를 넘으면 API가 400 오류를 돌려줘요. 최신 모델에서는 입력과 최대 출력의 합이 윈도우를 넘을 수 있고, 그러면 생성이 전용 중단 사유(stop reason)와 함께 멈춥니다. 다른 제공사는 다를 수 있으니 직접 시험해 보세요.
+
+**긴 문서용 템플릿.** 자료를 먼저, 질문을 마지막에 두세요.
+
+```
+<documents>
+  <document><source>[파일 이름]</source><document_content>[본문]</document_content></document>
+</documents>
+<instructions>[규칙, 출력 형식, "근거로 삼은 구절을 인용해 줘"]</instructions>
+<question>[질문, 맨 끝에 다시 적기]</question>
+```
+
+Anthropic의 [프롬프트 가이드](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)는 입력이 2만 토큰 이상일 때 이 순서를 권하고, 자체 테스트에서 질문을 끝에 두면 품질이 좋아질 수 있다고 보고해요. 다만 어디까지나 힌트이니 여러분의 작업에서 확인해 보세요. ([프롬프트 작성 습관](@guide:prompts)도 함께 보시면 좋아요.)
+
+**셀프 테스트(10분).** 긴 문서와 여러분이 답을 아는 사실 하나를 고르세요. 그 사실이 문서의 앞, 중간, 끝에 있을 때 같은 질문을 각각 세 번씩 하고 맞힌 횟수를 기록해 보세요. 여러분이 쓰는 모델에 대한 여러분만의 근거가 됩니다. 이 글은 벤치마크 수치를 따로 싣지 않아요.
+
+**실수하기 쉬운 지점:**
+
+- 채팅 앱이 조용히 오래된 내용을 잘라 내서 규칙이 사라지는 경우
+- 에이전트가 매 턴 거대한 도구 출력을 다시 보내는 경우
+- 채울 수 있다는 이유로 윈도우를 가득 채우고는 느리고 희석된 답변에 비용을 내는 경우
+- 메모리 기능이 보이지 않는 텍스트를 덧붙이는 경우
+
+**이 조언이 맞지 않는 경우.** 짧은 채팅과 작은 파일에서는 이런 관리가 필요 없어요. 또 제공사가 오래된 턴을 서버에서 대신 요약해 주는 기능을 제공한다면, 직접 만들기 전에 그 동작 방식부터 확인하세요.
+
 ## 핵심 정리
 
 - 컨텍스트 윈도우는 모델이 한 번에 처리할 수 있는 최대 토큰 수이고, 입력과 출력을 합친 값이에요.
@@ -100,7 +131,14 @@ related: tokens, caching, claude-code
 - 요약, 새 채팅, 필요한 부분만 발췌하기, 캐싱이 핵심 도구예요.
 - 윈도우 크기는 자주 바뀌니, 사용하는 모델의 문서를 확인하세요.
 
-아래의 무료 체크리스트에는 큰 문서를 붙여 넣거나 긴 채팅을 이어 가기 전에 돌려 볼 짧은 점검 순서가 들어 있어요.
+아래의 무료 [컨텍스트 윈도우 체크리스트](@res:context)에는 큰 문서를 붙여 넣거나 긴 채팅을 이어 가기 전에 돌려 볼 짧은 점검 순서가 들어 있어요. 코딩 세션이라면 [Claude Code](@guide:claude-code) 가이드도 참고하세요.
+
+**출처 (2026-12-02 확인)**
+
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Liu 외, Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## 자주 묻는 질문 (FAQ)
 

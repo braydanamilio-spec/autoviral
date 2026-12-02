@@ -6,6 +6,8 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
+value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
+verified: 2026-12-02
 ---
 
 Yapay zeka asistanına uzun bir belge yapıştırıyor, beş soru soruyorsunuz ve altıncı sorulara doğru cevaplar sapmaya başlıyor. Ya da uygulama konuşmanın çok uzadığını söylüyor. Neredeyse her zaman nedeni aynıdır: **bağlam penceresi**. Bu kavramı anlamak, kafa karıştıran bir sınırlamayı bilinçli olarak yönetebileceğiniz bir şeye dönüştürür.
@@ -30,7 +32,7 @@ Bir sohbetin on tur boyunca sorunsuz gidip sonra birden sınıra dayanmasının 
 
 ## Bağlam pencereleri ne kadar büyüktür?
 
-Pencere boyutları yıllar içinde epey büyüdü: birkaç bin token'dan yüz binlerce token'a, bazı model ve planlarda ise yaklaşık bir milyon ve üzerine. Boyutlar model ve ürün katmanına göre değişir ve sık sık güncellenir; bu yüzden bir yazıda gördüğünüz sayıya güvenmek yerine kullandığınız modelin dokümantasyonuna bakın. Kaba bir fikir vermek gerekirse 100.000 token, İngilizce yaklaşık 75.000 sözcüğe denk gelir; bu da uzun bir kitap bölümü ya da birkaç uzun rapor demektir.
+Pencere boyutları yıllar içinde epey büyüdü: birkaç bin token'dan yüz binlerce token'a. Anthropic'in [bağlam penceresi dokümantasyonu](https://platform.claude.com/docs/en/build-with-claude/context-windows), modele göre pencerenin 1 milyon token'a kadar çıktığını, diğer modellerde ise 200.000 olduğunu belirtiyor. Boyutlar model ve ürün katmanına göre değişir ve sık sık güncellenir; bu yüzden bir yazıda gördüğünüz sayıya güvenmek yerine kullandığınız modelin dokümantasyonuna bakın. Kaba bir fikir vermek gerekirse OpenAI'ın [token yardım makalesi](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) 100 token'ı yaklaşık 75 İngilizce sözcük olarak veriyor; yani 100.000 token, yaklaşık 75.000 sözcüğe denk gelir; bu da uzun bir kitap bölümü ya da birkaç uzun rapor demektir.
 
 Büyük bir pencere işe yarar; ama sihirli değildir.
 
@@ -46,7 +48,7 @@ Farklı ürünler dolu bir pencereyi farklı biçimlerde ele alır:
 
 ## Uzun konuşmalar sınırdan önce de neden kötüleşir?
 
-Araştırmacılar, modellerin çok uzun girdilerin ortasına gömülü bilgiyi daha az güvenilir kullanabildiğini gözlemlemiştir; bu örüntü sıklıkla "lost in the middle" (ortada kaybolma) olarak anılır. Bu etki olmasa bile uzun bir sohbet, güncel sorunuzla dikkat için yarışan eski ve yarı ilgili metinlerle doludur. Dev bir bağlam ayrıca daha yavaş ve daha pahalı olabilir; çünkü her turda daha fazla token işlenmesi gerekir.
+Araştırmacılar (Liu ve ark., ["Lost in the Middle"](https://arxiv.org/abs/2307.03172)), modellerin çok uzun girdilerin ortasına gömülü bilgiyi daha az güvenilir kullanabildiğini gözlemlemiştir; bu örüntü sıklıkla "lost in the middle" (ortada kaybolma) olarak anılır. Bu etki olmasa bile uzun bir sohbet, güncel sorunuzla dikkat için yarışan eski ve yarı ilgili metinlerle doludur. Anthropic'in dokümantasyonu benzer bir etkiyi "context rot" olarak tanımlıyor: token sayısı arttıkça doğruluk ve hatırlama düşüyor. Dev bir bağlam ayrıca daha yavaş ve daha pahalı olabilir; çünkü her turda daha fazla token işlenmesi gerekir.
 
 Yani pencerenin büyük olması, onu doldurmanız gerektiği anlamına gelmez. Onu bir bütçe olarak görün.
 
@@ -95,6 +97,35 @@ Diyelim ki 40 sayfalık bir sözleşmeyi yapıştırdınız ve hakkında on soru
 - **Pencerenin büyüklüğüne güvenip dosyaları olduğu gibi yüklemek.** Sığması, iyi kullanılacağı anlamına gelmez.
 - **Cevap için yer bırakmamak.** Girdiyi sınırın hemen altına kadar doldurmak, uzun bir cevabın yarıda kesilmesine yol açabilir.
 
+## Derinlemesine: bütçe formülü, şablon ve kendi testiniz
+
+**Bütçe formülü.** Kullanılabilir girdi = pencere - ayrılan çıktı payı - sistem istemi - araç tanımları. İstekteki her şey sayılır: araç sonuçları, görseller ve birçok modelde düşünme (thinking) token'ları da. Önbelleğe alınmış önekler de pencerede yer kaplar; önbellek ne ödediğinizi değiştirir, sayılıp sayılmadığını değil. Varsayımsal bir örnek: 200.000'lik pencere, cevap için ayrılan 8.000, sistem istemi 2.000, araçlar 3.000 token ise belgeler ve geçmiş için yaklaşık 187.000 token kalır. Tahmin yürütmek yerine sağlayıcının sayacıyla ölçün.
+
+**Sınır davranışı (Anthropic API, kendi dokümantasyonuna göre).** Yalnızca girdi bile pencereyi aşarsa API 400 hatası döndürür. Daha yeni modellerde girdi artı en yüksek çıktı pencereyi aşabilir ve üretim ayrı bir durdurma nedeniyle sonlanır. Diğer sağlayıcılar farklı davranır; kendiniz deneyin.
+
+**Uzun belgeler için şablon.** Materyali başa, soruyu sona koyun:
+
+```
+<documents>
+  <document><source>[dosya adı]</source><document_content>[metin]</document_content></document>
+</documents>
+<instructions>[kurallar, çıktı biçimi, "dayandığın pasajı alıntıla"]</instructions>
+<question>[sorunuz, burada sonda yeniden yazılmış]</question>
+```
+
+Anthropic'in [istem yazma rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), 20.000 token ve üzeri girdiler için bu sırayı öneriyor ve kendi testlerinde sorunun sonda olmasının kaliteyi artırabildiğini bildiriyor. Bunu kendi işinizde doğrulamanız gereken bir ipucu olarak alın.
+
+**Kendi testiniz (10 dakika).** Uzun bir belge ve doğru cevabını bildiğiniz bir bilgi seçin. Aynı soruyu bilgi başta, ortada ve sonda olacak şekilde sorun. Her birini üç kez çalıştırıp isabetleri not edin. Bu, kendi modeliniz için kendi kanıtınızdır; yazımızda bir kıyaslama sonucu yayımlamıyoruz.
+
+**Hata biçimleri:**
+
+- Sohbet uygulamalarında sessiz kırpma yüzünden kuralların kaybolması.
+- Bir ajanda dev araç çıktılarının her turda yeniden gönderilmesi.
+- Doldurabildiğiniz için pencereyi doldurup yavaş ve sulanmış cevaplara para ödemek.
+- Bellek özelliklerinin gizlice metin eklemesi.
+
+**Bu öneriler ne zaman geçerli değil?** Kısa sohbetlerde ve küçük dosyalarda bunların hiçbiri önemli değildir. Sağlayıcınız eski turları sunucu tarafında özetliyorsa, kendi çözümünüzü kurmadan önce bunun nasıl çalıştığını kontrol edin.
+
 ## Önemli çıkarımlar
 
 - Bağlam penceresi, bir modelin aynı anda işleyebileceği en yüksek token sayısıdır; girdi ve çıktı birlikte sayılır.
@@ -103,7 +134,14 @@ Diyelim ki 40 sayfalık bir sözleşmeyi yapıştırdınız ve hakkında on soru
 - Özetler, yeni sohbetler, hedefli alıntılar ve önbellekleme başlıca araçlardır.
 - Pencere boyutları sık değişir; tam modelinizin dokümantasyonuna bakın.
 
-Aşağıdaki ücretsiz [bağlam penceresi kontrol listesi](@res:context), büyük bir belge yapıştırmadan ya da uzun bir sohbeti sürdürmeden önce izleyebileceğiniz kısa bir rutin sunar.
+Aşağıdaki ücretsiz [bağlam penceresi kontrol listesi](@res:context), büyük bir belge yapıştırmadan ya da uzun bir sohbeti sürdürmeden önce izleyebileceğiniz kısa bir rutin sunar. Kodlama oturumları için [Claude Code](@guide:claude-code) rehberine, istem yapısı için [istem alışkanlıklarımıza](@guide:prompts) bakabilirsiniz.
+
+**Kaynaklar (kontrol: 2026-12-02)**
+
+- [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Anthropic: Prompting best practices (uzun bağlam)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Liu ve ark., Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Sık sorulan sorular
 
