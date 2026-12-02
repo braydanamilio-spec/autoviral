@@ -629,13 +629,17 @@ def cmd_emotion_vieneu():
     from vieneu import Vieneu
     od = os.path.join(OUT, "emotion_vieneu"); os.makedirs(od, exist_ok=True); rep = {}
     tts = Vieneu()
-    for vid in ("Trúc Ly", "Thiện Minh", "Mỹ Duyên", "Mai Anh"):
+    try: rep["default_voice_resolved"] = str(tts.resolve_voice_name(None))
+    except Exception as e: rep["default_voice_resolved"] = "n/a " + repr(e)[:80]
+    rep["default_voice_param"] = "voice=None -> README says default voice = Minh Quân"
+    cfgs = [("default_t0.8", None, 0.8), ("default_t0.5", None, 0.5)] + [(ascii_name(v) + "_t0.8", v, 0.8) for v in ("Trúc Ly", "Thiện Minh", "Mỹ Duyên", "Mai Anh")]
+    for cname, vid, temp in cfgs:
         for var, idx in (("plain", 0), ("tags", 1)):
-            key = f"vieneu_emo_{ascii_name(vid)}_{var}"
+            key = f"vieneu_emo_{cname}_{var}"
             try:
                 d = cand_dir("vi", key); wavs = []
                 for i, pair in enumerate(EMO_VI, 1):
-                    a = tts.infer(text=pair[idx], voice=vid, temperature=float(os.environ.get("LAB_EMO_TEMP", "0.8"))); w = os.path.join(d, f"raw{i}.wav"); tts.save(a, w); to_wav(w, os.path.join(d, f"s{i}.wav")); wavs.append(os.path.join(d, f"s{i}.wav"))
+                    a = tts.infer(text=pair[idx], **({"voice": vid} if vid else {}), temperature=temp); w = os.path.join(d, f"raw{i}.wav"); tts.save(a, w); to_wav(w, os.path.join(d, f"s{i}.wav")); wavs.append(os.path.join(d, f"s{i}.wav"))
                 out = os.path.join(od, key + ".mp3"); build_track("vi", key, wavs, out); hyp = asr_text(out, "vi")
                 rep[key] = {"dur_s": round(dur(out), 1), "asr": hyp, "tag_words_read_aloud": [t for t in ("cười", "thở dài", "hắng giọng") if t in hyp.lower()] if var == "tags" else []}
             except Exception as e:
