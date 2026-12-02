@@ -1,142 +1,128 @@
 ---
 id: prompts
-title: Come scrivere prompt efficaci: 7 abitudini che funzionano
-description: Sette abitudini per scrivere prompt per IA più chiari: esempi prima e dopo, un modello riutilizzabile e come correggere risposte deboli.
+title: Prompt sezionato: correggere un prompt debole riga per riga
+description: Analisi riga per riga di un prompt debole: cosa costa ogni riga, come riscriverla, con un modello riutilizzabile e una routine di test.
 date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
 verified: 2026-12-02
+format: teardown
+opening: question
 ---
 
-Questa è la guida per l'uso quotidiano: sette abitudini e un modello da copiare. Se invece sviluppi prodotti o ti serve il catalogo delle tecniche avanzate (catena di ragionamento, valutazioni, output strutturati), cerca la nostra guida al prompt engineering per chi comincia.
+Perché la stessa IA dà a una persona una risposta precisa e utilizzabile e a un'altra una risposta insipida? Di solito il modello è lo stesso e la differenza sta nel prompt. Il prompt è il testo che dai a un modello per dirgli cosa vuoi. I buoni prompt non sono formule magiche: sono **istruzioni chiare con abbastanza contesto**, come quelle che daresti a un collega bravo ma appena arrivato, che non sa nulla della tua situazione.
 
-Un prompt è il testo che dai a un modello di IA per dirgli cosa vuoi. I buoni prompt non sono formule magiche né frasi segrete. Sono **istruzioni chiare con il contesto giusto**, le stesse che daresti a un collega capace appena arrivato, che non sa nulla della tua situazione. Se ti chiedi come scrivere prompt per intelligenza artificiale che diano risultati migliori, questa guida ti offre sette abitudini valide con qualsiasi assistente importante, un modello da riutilizzare e un metodo semplice per riparare una risposta deludente.
+Invece di elencare regole, questa guida prende **un prompt debole realistico**, lo smonta riga per riga e lo ricostruisce. Ogni correzione corrisponde a un'abitudine che puoi riutilizzare. È la guida per l'uso quotidiano; se sviluppi prodotti o ti serve il catalogo delle tecniche (catena di ragionamento, valutazioni, output strutturati), cerca la nostra guida al prompt engineering per chi comincia.
 
-## Perché i prompt contano
+## Il paziente: un prompt debole (esempio)
 
-Un modello prevede una risposta utile a partire dal testo che riceve. Se la tua richiesta è vaga, il modello deve indovinare pubblico, lunghezza, formato e obiettivo, e le sue ipotesi spesso differiranno da quelle che avevi in mente. La soluzione raramente è "una formulazione più astuta". Di solito sono **informazioni più specifiche**.
+Il prompt qui sotto è un **esempio scritto da noi per questa analisi**. È tipico di ciò che si invia, non è la citazione di una persona reale né un benchmark.
 
-## Abitudine 1: indica l'obiettivo e il destinatario
+```
+1  Sei il miglior esperto di marketing del mondo. Fai un bel respiro.
+2  Scrivi qualcosa sul nostro nuovo abbonamento al caffè per la newsletter.
+3  Fallo bene, non troppo lungo, creativo ma professionale.
+4  Ecco i miei appunti: [tre pagine di appunti incollati]
+5  Non fare errori.
+```
 
-Debole: "Spiega i token."
+Di solito ottieni un paragrafo generico ed entusiasta, con dettagli inventati, lunghezza sbagliata e un tono che andrebbe bene per qualsiasi prodotto. Vediamo perché, riga per riga.
 
-Meglio: "Spiega cosa sono i token a un titolare di piccola impresa che non ha mai usato un'API di IA. Vuole capire perché la sua fattura aumenta."
+## Smontaggio: cosa fa ogni riga
 
-Nominare il lettore dice al modello cosa includere, cosa tralasciare e quale tono usare. Nominare lo scopo gli dice che aspetto ha una buona risposta.
+Numeri delle abitudini usati qui sotto: 1 obiettivo e destinatario, 2 contesto mancante, 3 formato dell'output, 4 esempi, 5 passi più piccoli, 6 una definizione di "buono", 7 iterare come un editor.
 
-## Abitudine 2: fornisci il contesto che il modello non può conoscere
+**Riga 1: "miglior esperto di marketing del mondo... fai un bel respiro".** In gran parte folklore. Un ruolo può aiutare il modello a scegliere lessico e livello, ma lusinghe e formule rituali non aggiungono informazione. Prova le modifiche sul tuo compito invece di fidarti di un trucco virale. La riga inoltre non dice chi è il lettore. *Rimedio: sostituiscila con obiettivo e destinatario (abitudine 1).* Nominare il lettore dice al modello cosa includere, cosa tralasciare e che tono usare.
 
-Il modello non conosce la tua azienda, i tuoi file, i tuoi vincoli né ciò che hai provato ieri. Aggiungi i fatti che contano:
+> Debole: "Spiega i token."
+> Meglio: "Spiega cosa sono i token a una titolare di una piccola attività che non ha mai usato un'API di IA. Vuole capire perché la sua fattura sale."
 
-- chi sei e a cosa serve il compito
-- il contesto rilevante, incollato o riassunto
-- vincoli come budget, scadenza, strumenti o limiti di parole
-- ciò che hai già provato
+**Riga 2: "Scrivi qualcosa sul nostro nuovo abbonamento al caffè."** "Qualcosa" lascia al caso tipo di testo, scopo e invito all'azione. Il modello deve indovinare, e le sue ipotesi spesso differiscono dalle tue. *Rimedio: dichiara a cosa serve il risultato e qual è l'unico compito (abitudini 1 e 3).*
 
-Non incollare tutto, però. Il testo in più costa [token](@guide:tokens) e può distrarre. Includi ciò che servirebbe a una persona intelligente ma esterna alla situazione.
-
-## Abitudine 3: di' esattamente che aspetto deve avere l'output
-
-Descrivi il formato: una tabella, cinque punti elenco, un'email di 150 parole, un JSON con campi nominati, un piano numerato. Se vuoi un certo ordine o certi titoli, elencali.
-
-Debole: "Dammi idee per una newsletter."
-
-Meglio: "Dammi 8 idee di argomenti per una newsletter rivolta a fotografi principianti. Presenta una tabella con tre colonne: titolo, taglio in una frase e perché i lettori la aprirebbero."
-
-## Abitudine 4: mostra un esempio
-
-Uno o due esempi dello stile o della struttura che vuoi spesso battono paragrafi di descrizione. Si chiama **few-shot prompting**. La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) considera gli esempi uno dei modi più affidabili per orientare formato, tono e struttura e ne suggerisce diversi e vari, mentre la [guida al prompt engineering di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) raccomanda poche coppie di input e output differenziate.
+**Riga 3: "Fallo bene, non troppo lungo, creativo ma professionale."** Ogni aggettivo è impossibile da misurare. "Non troppo lungo" non ha un numero, "bene" non ha un test e "creativo ma professionale" tira in due direzioni. *Rimedio: descrivi il formato e dai limiti verificabili: una tabella, cinque punti, un'email di 150 parole, campi con nome (abitudine 3).* Ancora meglio, mostra un esempio (abitudine 4). La [guida al prompting di Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) considera gli esempi uno dei modi più affidabili per orientare formato, tono e struttura e ne suggerisce diversi e vari. La [guida al prompt engineering di OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) raccomanda poche coppie di input e output differenziate.
 
 ```
 Riscrivi i nomi dei prodotti in questo stile:
 Input: "Super Mega Frullatore 3000"
-Output: "Frullatore 3000 - silenzioso, caraffa da 1,5 L"
+Output: "Frullatore 3000 - silenzioso, brocca da 1,5 l"
 Input: "Ultra Pulito Aspira X"
 Output:
 ```
 
-Assicurati che gli esempi corrispondano a ciò che vuoi davvero, perché il modello copierà i loro schemi, compresi quelli accidentali.
+Assicurati che gli esempi corrispondano a ciò che vuoi davvero, perché il modello ne copia gli schemi, anche quelli casuali.
 
-## Abitudine 5: scomponi i compiti grandi in passaggi
+**Riga 4: gli appunti incollati.** L'istinto è giusto (abitudine 2: dare il contesto che il modello non può conoscere), ma con due difetti. Tre pagine costano [token](@guide:tokens) (l'[articolo di aiuto di OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) spiega come contarli) e possono seppellire l'istruzione, e nulla separa i dati dalle istruzioni. *Rimedio: includi solo ciò che serve a un estraneo intelligente e racchiudi il testo incollato tra tag.* Decidi anche se il compito è a un passo o a più passi (abitudine 5): per i lavori grandi chiedi prima una scaletta, rivedila, poi chiedi ogni sezione.
 
-Richieste ampie e ingarbugliate producono risposte confuse. Dividi il lavoro:
+**Riga 5: "Non fare errori."** Non è verificabile, quindi non cambia nulla. Aiuta una regola che il modello può seguire: "Usa solo i fatti presenti negli appunti", "Se manca qualcosa, dillo invece di indovinare" (abitudine 6). I modelli linguistici possono produrre testo sicuro di sé ma sbagliato, quindi chiedere di distinguere fatti da ipotesi e verificare di persona le affermazioni importanti fa parte dell'uso responsabile. La nostra [guida alle allucinazioni](@guide:hallucination) approfondisce.
 
-1. Chiedi una scaletta.
-2. Rivedila e correggila.
-3. Chiedi ogni sezione una alla volta.
-4. Chiedi una revisione finale in base a una checklist.
+## La ricostruzione: prima e dopo
 
-Puoi anche chiedere al modello di pianificare prima: "Prima di scrivere, elenca i passaggi che seguirai e le informazioni che ti mancano." Lasciare che il modello ponga domande fa spesso risparmiare diversi giri di correzioni. Quando il lavoro a passaggi diventa automatico, con strumenti e cicli, si entra nel territorio degli [agenti IA](@guide:agents).
+```diff
+- Sei il miglior esperto di marketing del mondo. Fai un bel respiro.
+- Scrivi qualcosa sul nostro nuovo abbonamento al caffè per la newsletter.
+- Fallo bene, non troppo lungo, creativo ma professionale.
+- Ecco i miei appunti: [tre pagine di appunti incollati]
+- Non fare errori.
++ Ruolo: sei un copywriter che aiuta una piccola torrefazione.
++ Obiettivo: annunciare il nuovo abbonamento ai clienti attuali perché provino il primo mese.
++ Destinatari: appassionati di caffè a casa che già comprano i nostri chicchi; tono cordiale, niente gergo.
++ Compito: scrivi il testo breve per la newsletter.
++ Formato: un oggetto, poi da 90 a 110 parole, chiuso da una frase di invito all'azione.
++ Criterio di qualità: usa solo i fatti in <appunti>. Se mancano prezzo o data di consegna, scrivi "non indicato".
++ <appunti>
++ [solo i paragrafi pertinenti, non tre pagine]
++ </appunti>
+```
 
-## Abitudine 6: definisci cosa significa "buono"
+Guarda cosa è cambiato: cinque righe vaghe sono diventate sei righe con etichetta più un blocco delimitato. Ogni etichetta risponde a una domanda su cui il modello altrimenti indovinerebbe. Il prompt è un po' più lungo e costa qualche token in più, ma elimina le congetture che causano un secondo e un terzo giro di correzioni.
 
-Dai al modello criteri su cui verificarsi: "Usa solo i fatti presenti nel testo qui sotto", "Mantieni le frasi sotto le 20 parole", "Indica il numero del paragrafo per ogni affermazione", "Se non sei sicuro, dillo invece di tirare a indovinare."
+## Dopo la prima risposta: correggi come un editor (abitudine 7)
 
-Quell'ultima istruzione è importante. I modelli linguistici possono produrre testo sicuro di sé ma sbagliato (le [allucinazioni](@guide:hallucination)). Chiedere loro di distinguere i fatti dalle ipotesi, e verificare tu stesso le affermazioni importanti, fa parte di un uso responsabile.
+Il tuo primo prompt è una bozza. Leggi la risposta, trova la lacuna e rispondi con una correzione mirata: "Più corto, e togli il gergo." "Tieni l'oggetto, riscrivi il corpo per principianti." "Hai dato per scontato un pubblico americano. I lettori sono in Italia." Un riscontro specifico batte "riprova". Se la conversazione si allunga e si ingarbuglia, apri una chat nuova con un breve riassunto di ciò che hai imparato, come spiega la nostra guida alla [finestra di contesto](@guide:context).
 
-## Abitudine 7: itera come un editor
+Quando la risposta resta debole, usa questa tabella per trovare la causa:
 
-Il tuo primo prompt è una bozza. Leggi la risposta, individua la lacuna e rispondi con una correzione mirata:
+| Sintomo | Causa probabile | Rimedio |
+| --- | --- | --- |
+| Troppo generico | Mancano destinatario o contesto | Aggiungi per chi è e uno scenario concreto |
+| Formato sbagliato | Formato non dichiarato | Specifica struttura e lunghezza |
+| Troppo lungo | Nessun limite di lunghezza | Fissa un numero di parole o di voci |
+| Fatti inventati | Il modello indovina | Fornisci il testo fonte, chiedi "non so" se è incerto |
+| Ignora una regola | Regola sepolta in un prompt lungo | Spostala in fondo, rendila breve ed esplicita |
+| Incoerente tra una prova e l'altra | Istruzione vaga | Aggiungi un esempio e una checklist |
 
-- "Più breve, e togli il gergo."
-- "Tieni le sezioni 1 e 3, riscrivi la sezione 2 per principianti."
-- "Hai ipotizzato un pubblico statunitense. I lettori sono in Italia."
+## Modello riutilizzabile
 
-Un feedback specifico batte "riprova". Se la conversazione si fa lunga e confusa, apri una nuova chat con un breve riassunto di ciò che hai imparato. Nella nostra guida sulla [finestra di contesto](@guide:context) trovi il perché funziona.
-
-## Un modello di prompt riutilizzabile
-
-Copia questo schema e compila le parentesi:
+Copia e compila le parentesi. Non servono tutte le righe ogni volta: una richiesta breve con obiettivo e formato chiari batte già la maggior parte dei prompt da una riga.
 
 ```
-Ruolo: Sei [ruolo] e aiuti [destinatario].
+Ruolo: sei [ruolo] e aiuti [destinatari].
 Obiettivo: [a cosa serve il risultato].
 Contesto: [fatti, materiale incollato, vincoli].
 Compito: [la cosa specifica da fare].
 Formato: [struttura, lunghezza, tono].
-Criteri di qualità: [regole da rispettare; di' se non sei sicuro].
+Criterio di qualità: [regole da seguire; di' se non sei sicuro].
 ```
-
-Non servono tutte le righe ogni volta. Una richiesta breve con obiettivo e formato chiari batte già la maggior parte dei prompt di una riga.
-
-## Correggere una risposta debole: una diagnosi rapida
-
-| Sintomo | Causa probabile | Rimedio |
-| --- | --- | --- |
-| Troppo generica | Mancano destinatario o contesto | Aggiungi a chi è rivolta e uno scenario concreto |
-| Formato sbagliato | Formato non indicato | Specifica struttura e lunghezza |
-| Troppo lunga | Nessun limite di lunghezza | Fissa un numero di parole o di elementi |
-| Fatti inventati | Il modello tira a indovinare | Fornisci il testo di partenza, chiedi di rispondere "non so" se incerto |
-| Ignora una regola | Regola sepolta in un prompt lungo | Spostala in fondo, rendila breve ed esplicita |
-| Incoerente tra una prova e l'altra | Istruzione vaga | Aggiungi un esempio e una checklist |
-
-## Le parole magiche servono?
-
-Frasi come "fai un respiro profondo" o "sei il miglior esperto al mondo" sono per lo più folclore. Le istruzioni di ruolo possono aiutare il modello a scegliere vocabolario e livello, ma un compito concreto, il contesto e il formato contano molto di più. Prova le modifiche sul tuo compito invece di fidarti di un consiglio virale.
-
-## Sicurezza e privacy: le basi
-
-Non incollare password, dati privati dei clienti o documenti riservati in uno strumento se non ne comprendi e accetti la politica sui dati. Controlla nelle impostazioni dell'app che usi se le conversazioni possono essere utilizzate per migliorare i modelli (per esempio, le [FAQ di OpenAI sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) spiegano come funziona l'interruttore). Per un quadro completo, leggi la guida a come [usare l'IA in sicurezza](@guide:safety).
 
 ## Approfondimento per esperti
 
-**Schema decisionale: quale abitudine per prima?**
+**Schema decisionale: quale correzione per prima?**
 
-| Il tuo problema | Prova prima | Compromesso |
+| Il tuo problema | Prova per prima | Compromesso |
 | --- | --- | --- |
-| L'output è generico | Abitudini 1 e 2 (destinatario, contesto) | Prompt più lungo, più token |
-| Il formato continua a sfuggire | Abitudine 3, poi 4 (esempio) | Il modello può copiare dettagli casuali del tuo esempio |
-| Un compito di ragionamento o in più parti va storto | Abitudine 5 (passaggi) | Più turni, più costo |
-| I fatti sono sbagliati | Incolla il testo di partenza, ammetti "non so" | Il testo devi fornirlo e controllarlo tu |
-| Ti serve lo stesso risultato ogni giorno | Salva un modello e testalo | Manutenzione quando cambia il modello |
+| L'output è generico | Destinatario e contesto (abitudini 1 e 2) | Prompt più lungo, più token |
+| Il formato continua a sfuggire | Formato, poi esempio (abitudini 3 e 4) | Il modello può copiare dettagli casuali del tuo esempio |
+| Un compito di ragionamento o a più parti va storto | Passi (abitudine 5) | Più turni, più costo |
+| I fatti sono sbagliati | Incolla il testo fonte, ammetti "non so" | Devi fornire e controllare la fonte |
+| Ti serve lo stesso risultato ogni giorno | Salva un modello e collaudalo | Manutenzione quando il modello cambia |
 
-**Modello per il materiale incollato.** Racchiudi il testo non fidato tra delimitatori, così il modello distingue i dati dalle istruzioni. Sia la guida di OpenAI sia quella di Anthropic suggeriscono delimitatori o tag in stile XML a questo scopo:
+**Modello per il materiale incollato.** Racchiudi il testo non fidato perché il modello distingua dati e istruzioni. Le guide sia di OpenAI sia di Anthropic suggeriscono delimitatori o tag in stile XML:
 
 ```
 <instructions>
-Riassumi il testo in <source> in 5 punti per [destinatario].
+Riassumi il testo in <source> in 5 punti per [destinatari].
 Usa solo i fatti presenti in <source>. Se manca qualcosa, scrivi "non indicato".
 </instructions>
 <source>
@@ -144,29 +130,31 @@ Usa solo i fatti presenti in <source>. Se manca qualcosa, scrivi "non indicato".
 </source>
 ```
 
-Aiuta, ma non ti mette al sicuro. Se il testo incollato viene da una pagina web o da un'email, può contenere istruzioni proprie: prima di dare strumenti a un modello leggi la voce di OWASP sulla [prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+Aiuta, ma non ti mette al sicuro. Se il testo incollato viene da una pagina web o da un'email, può contenere istruzioni proprie: prima di dare strumenti a un modello leggi la voce di OWASP sulla [prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) e la nostra [guida agli agenti](@guide:agents) per capire cosa cambiano gli strumenti.
 
-**Routine di test su cinque casi (15 minuti).** Prima di fare affidamento su un prompt, provalo su cinque input reali: due tipici, uno cortissimo, uno disordinato, uno che dovrebbe essere rifiutato o ricevere la risposta "non so". Scrivi prima cosa ti aspetti, poi confronta. La guida di OpenAI consiglia inoltre di fissare una versione del modello e di costruire valutazioni (eval) per i prompt in produzione.
+**Routine di cinque casi (15 minuti).** Prima di fare affidamento su un prompt, eseguilo su cinque input reali: due tipici, uno cortissimo, uno disordinato, uno che dovrebbe essere rifiutato o ricevere "non so". Scrivi prima cosa ti aspetti, poi confronta. La guida di OpenAI consiglia anche di fissare la versione del modello e costruire valutazioni per i prompt in produzione.
 
-**Errori tipici:**
+**Modi di fallire:**
 
-- Contraddirsi da soli ("sii breve" e "copri tutto").
+- Contraddirsi ("sii breve" e "copri tutto").
 - Incollare la stessa regola tre volte con parole diverse.
 - Esempi tutti uguali, così il modello si adatta troppo.
-- Fidarsi di un prompt che ha funzionato una volta sola: varia l'input.
-- Considerare collaudato un prompt virale. Le sette abitudini non le abbiamo sottoposte a un benchmark nostro: derivano dalle guide dei fornitori e dalla pratica.
+- Fidarsi di un prompt che ha funzionato una volta. Varia l'input.
 
-**Quando questi consigli NON valgono.** Per domande casuali e una tantum basta una frase semplice. Per le pipeline automatiche servono output strutturato e valutazione, che richiedono un approccio più ingegneristico. I modelli di ragionamento possono aver bisogno di meno guida passo passo: controlla la guida aggiornata del tuo fornitore.
+**Privacy.** Non incollare password, dati privati dei clienti o documenti riservati in uno strumento se non ne comprendi e accetti la politica sui dati. Controlla nelle impostazioni se le conversazioni possono essere usate per migliorare i modelli (le [FAQ di OpenAI sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) spiegano come funziona l'interruttore). Per un quadro completo, leggi la guida a come [usare l'IA in sicurezza](@guide:safety).
+
+**Quando questo NON vale.** Per domande casuali una tantum, una frase semplice basta. Per le pipeline automatizzate servono output strutturato e valutazione. I modelli di ragionamento possono richiedere meno guida passo per passo: controlla la guida attuale del fornitore. Non abbiamo misurato noi queste abitudini: vengono dalle indicazioni dei fornitori e dalla pratica, e il prompt d'esempio qui sopra è illustrativo.
 
 ## Punti chiave da ricordare
 
-- Meglio specifico che ingegnoso: obiettivo, destinatario, contesto, formato e criteri di qualità.
+- Meglio specifico che furbo: obiettivo, destinatario, contesto, formato e criterio di qualità.
+- Sostituisci gli aggettivi con limiti verificabili.
 - Gli esempi insegnano lo stile più in fretta delle descrizioni.
-- Scomponi i lavori grandi in passaggi e itera con feedback mirato.
-- Chiedi al modello di segnalare le incertezze e verifica i fatti importanti.
+- Spezza i lavori grandi in passi e itera con correzioni mirate.
+- Chiedi al modello di segnalare l'incertezza e verifica i fatti importanti.
 - Salva come modelli i prompt che funzionano.
 
-Scarica qui sotto il [modello di prompt gratuito e la scheda di diagnosi](@res:prompts) per avere queste abitudini sempre a portata di mano.
+Scarica qui sotto il [modello di prompt e la scheda di diagnosi](@res:prompts) gratuiti per avere queste abitudini a portata di mano.
 
 **Fonti (controllate il 2026-12-02)**
 
@@ -174,25 +162,26 @@ Scarica qui sotto il [modello di prompt gratuito e la scheda di diagnosi](@res:p
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
 - [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [OpenAI Help: Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Domande frequenti
 
 ### Quanto deve essere lungo un prompt?
 
-Quanto serve per includere l'obiettivo, il contesto essenziale e il formato, e non di più. Un prompt breve e preciso batte uno lungo e vago.
+Quanto serve per includere obiettivo, contesto essenziale e formato, e non di più. Un prompt breve e preciso batte uno lungo e vago.
 
 ### Devo essere gentile con l'IA?
 
-Per i risultati la gentilezza è facoltativa. Contano di più istruzioni chiare. Usa il tono che ti mantiene coerente e che mette a suo agio il tuo team.
+La cortesia non è necessaria per i risultati. Contano di più le istruzioni chiare. Usa il tono che ti mantiene coerente e mette a suo agio il tuo team.
 
 ### I prompt funzionano allo stesso modo su ogni modello?
 
 Le abitudini si trasferiscono bene, ma i modelli differiscono per stile e punti di forza. Se un prompt rende poco, prova piccole modifiche sul modello specifico che usi.
 
-### Che differenza c'è tra system prompt e prompt dell'utente?
+### Che differenza c'è tra prompt di sistema e prompt dell'utente?
 
-Un system prompt fissa regole permanenti e ruolo per l'intera conversazione, ed è spesso inserito dall'app o dallo sviluppatore. Il prompt dell'utente è la tua richiesta del momento. Entrambi contano nella finestra di contesto.
+Il prompt di sistema fissa regole e ruolo validi per tutta la conversazione, di solito inseriti dall'app o dallo sviluppatore. Il prompt dell'utente è la tua richiesta del momento. Entrambi contano per la finestra di contesto.
 
-### L'IA può scrivere i miei prompt?
+### Può l'IA scrivere i miei prompt?
 
-Sì. Puoi chiedere a un modello di trasformare un'idea grezza in un prompt strutturato oppure di farti prima delle domande di chiarimento. Rivedi il risultato e provalo prima di farci affidamento.
+Sì. Puoi chiedere a un modello di trasformare un'idea grezza in un prompt strutturato oppure di farti prima delle domande di chiarimento. Rivedi il risultato e collaudalo prima di fidarti.

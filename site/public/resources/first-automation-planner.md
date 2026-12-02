@@ -107,7 +107,7 @@ Two habits pay off early. Validate the model's output before using it: if the la
 
 ### Do I need to code to build this?
 
-No. Visual tools such as n8n, Zapier or Make can run a trigger, an AI step and a draft action. Our n8n tutorial shows one.
+No. Visual tools such as n8n, Zapier or Make can run a trigger, an AI step and a draft action. Our [n8n tutorial](/guides/n8n-tutorial-beginners/) shows one.
 
 ### When should I let it send automatically?
 
@@ -125,8 +125,8 @@ Last verified: 2026-12-02.
 ## Related
 
 - [AI automation for beginners](/guides/ai-automation-for-beginners/)
-- n8n tutorial for beginners
-- Automate email with AI and n8n
+- [n8n tutorial for beginners](/guides/n8n-tutorial-beginners/)
+- [Automate email with AI and n8n](/guides/automate-email-with-ai-n8n/)
 - [Safe AI use checklist](/resources/safe-ai-use-checklist/)
 - [Write better prompts](/guides/write-better-prompts/)
 

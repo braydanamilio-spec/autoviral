@@ -1,7 +1,7 @@
 ---
 id: hallucination
-title: Allucinazioni dell'IA: perché i modelli inventano
-description: Che cosa sono le allucinazioni dell'IA, perché accadono, dove il rischio è maggiore e le abitudini per scoprire e ridurre le risposte inventate.
+title: Allucinazioni dell'IA: 7 errori comuni e come evitarli
+description: Che cosa sono le allucinazioni dell'IA, perché accadono e i sette errori più comuni nel gestirle, con un rimedio per ciascuno e una routine di verifica.
 date: 2026-11-27
 order: 10
 resource: hallucination
@@ -10,75 +10,57 @@ seo_title: Allucinazioni IA: cosa sono e come riconoscerle
 value: A stakes-based decision table, a quote-verification snippet and a 10-question probe set that turn hallucination advice into a routine you can run today.
 verified: 2026-12-02
 sources: Survey of Hallucination in Natural Language Generation (Ji et al.)|https://arxiv.org/abs/2202.03629;;Calibrated Language Models Must Hallucinate (Kalai and Vempala)|https://arxiv.org/abs/2311.14648;;Reduce hallucinations (Anthropic docs)|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations;;OWASP Top 10 for LLM Applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+format: mistakes
+opening: generic-you-situation
 ---
 
-Chiedi a un assistente IA una fonte e ti restituisce una citazione impeccabile, con autori, rivista e anno. La cerchi e l'articolo non esiste. Questa è un'**allucinazione**: un testo fluido e sicuro di sé, ma falso, non supportato o inventato. I ricercatori la studiano da anni, per esempio nella [rassegna sulle allucinazioni nella generazione di linguaggio naturale](https://arxiv.org/abs/2202.03629). Le **allucinazioni dell'IA** sono uno dei limiti più importanti da capire se usi l'IA per qualcosa che conta.
+Chiedi a un assistente IA una fonte e ti restituisce una citazione ordinata, con autori, rivista e anno. La cerchi e l'articolo non esiste. Questa è un'**allucinazione**: un testo fluido e sicuro di sé, ma falso, non supportato o inventato. I ricercatori la studiano da anni, per esempio nella [rassegna sulle allucinazioni nella generazione di linguaggio naturale](https://arxiv.org/abs/2202.03629). Il modello non ha alcuna intenzione di ingannare: ha prodotto un testo che sembrava giusto.
 
-La buona notizia è che non sono magia casuale. Seguono schemi precisi e poche abitudini bastano a intercettarne la maggior parte. Questa guida spiega in modo semplice che cosa succede e ti dà una routine pratica per scoprirle e ridurle.
+Le allucinazioni seguono schemi precisi, e lo stesso vale per gli errori che facciamo quando ce le troviamo davanti. Qui sotto trovi sette errori che si ripetono sempre uguali. Per ciascuno: che cosa succede, perché succede e come rimediare.
 
-## Che cos'è un'allucinazione dell'IA?
+## Errori su ciò che sembra giusto (1-3)
 
-Un'allucinazione è una risposta che non si basa sulla realtà né sul materiale che hai fornito, ma viene presentata come se fosse vera. Le forme più comuni sono:
+### Errore 1: scambiare il fluido per vero
 
-- un fatto, una data o un nome inventati
-- una citazione, un link o una frase riportata falsi o sbagliati
-- una funzione, un'impostazione o un comando di un software che non esistono
-- un riassunto sicuro di un documento che dice cose che il documento non dice
-- un'affermazione su un evento che il modello non poteva conoscere
+**Che cosa succede:** un paragrafo scorrevole e sicuro di sé finisce in una relazione senza alcun controllo.
 
-Nota che le allucinazioni non sono bugie nel senso umano. Il modello non ha alcuna intenzione di ingannare. Ha semplicemente prodotto un testo che sembrava giusto.
+**Perché:** un modello linguistico è addestrato a prevedere il testo che probabilmente segue. Il suo compito di fondo è produrre testo **plausibile**, non verificare testo **vero**, e usa lo stesso tono sicuro sia per i fatti che conosce bene sia per quelli che ricorda a metà. La conoscenza è inoltre compressa, non conservata come un ordinato database, quindi i dettagli rari possono risultare sfocati o mancanti, e c'è una data limite dell'addestramento.
 
-## Perché si verificano le allucinazioni dell'IA
+**Rimedio:** considera ogni output una bozza da verificare. Parti dalle affermazioni più facili da falsificare: nomi, numeri, date, citazioni e link.
 
-A livello concettuale, un modello linguistico è addestrato a prevedere quale testo è probabile che segua. Su enormi quantità di testo impara schemi del linguaggio e molte conoscenze generali. Ma il suo compito di fondo è produrre testo **plausibile**, non verificare testo **vero**.
+### Errore 2: fidarsi di una citazione perché ha l'aspetto di una citazione
 
-Ne derivano diverse conseguenze:
+**Che cosa succede:** tieni un riferimento perché ha un autore plausibile, una rivista e un formato da DOI.
 
-- **La fluidità non è una prova.** Una frase scorrevole può essere sbagliata. Il modello usa lo stesso stile sicuro per i fatti che conosce bene e per quelli che ricorda a metà.
-- **I vuoti vengono riempiti.** Quando al modello mancano le informazioni, può comunque produrre qualcosa che ha la forma di una risposta, come una citazione che somiglia a una citazione.
-- **La conoscenza è compressa.** L'addestramento non conserva un ordinato database di fatti. I dettagli rari possono risultare sfocati o mancanti.
-- **La conoscenza ha una data limite.** Il modello può non conoscere gli eventi recenti, a meno che non possa cercare o che tu fornisca le informazioni.
-- **Le domande possono spingere verso una risposta.** Se chiedi "Che cosa diceva il rapporto del 2019 di X su Y?", il modello può dare per scontato che il rapporto esista e riempire i dettagli.
+**Perché:** il *formato* di una citazione si imita facilmente senza che esista un articolo vero. Quando al modello mancano le informazioni, i vuoti vengono riempiti con qualcosa che ha la forma di una risposta.
 
-Niente di tutto questo significa che i modelli siano inutili. Significa che devi considerare l'output una **bozza da verificare**, soprattutto quando la posta in gioco è alta.
+**Rimedio:** cerca titolo e autore in una biblioteca, in una banca dati o sul sito dell'editore. Se non lo trovi, presumi che non sia reale. Apri ogni link e leggi il passaggio che dovrebbe sostenere l'affermazione.
 
-## Dove il rischio è più alto
+### Errore 3: fare domande che suggeriscono la risposta
 
-Le allucinazioni non sono ugualmente probabili ovunque. Fai particolare attenzione a:
+**Che cosa succede:** chiedi "Che cosa diceva il rapporto del 2019 di X su Y?" e ottieni un riassunto dettagliato di un rapporto che non è mai esistito.
 
-| Area a rischio più alto | Perché |
-| --- | --- |
-| Fatti poco noti | Poco materiale di addestramento, quindi il modello tira a indovinare |
-| Numeri, statistiche e date | È facile produrre valori plausibili ma sbagliati |
-| Citazioni, link e frasi riportate | Il formato si imita facilmente senza che sia reale |
-| Eventi recenti | La conoscenza può essere datata |
-| Dettagli tecnici di nicchia | Nomi esatti, parametri e versioni si confondono facilmente |
-| Aspetti legali, medici e finanziari | Gli errori possono causare danni reali |
-| Ragionamenti lunghi in più passaggi | Piccoli errori iniziali si trascinano fino alla fine |
+**Perché:** la domanda dà per scontato il rapporto, quindi il modello costruisce sulla premessa invece di metterla in discussione.
 
-Il rischio è più basso, ma mai nullo, quando riscrivi un testo che hai fornito, fai brainstorming, formatti o spieghi concetti molto noti.
+**Rimedio:** formula la domanda in modo neutro ("Esiste un rapporto del 2019 di X su Y?") e consenti il rifiuto: "Se non sei sicuro, dillo. Non inventare fonti."
 
-## Come riconoscere le allucinazioni
+## Errori sulle domande di controllo e sulle fonti (4-5)
 
-Inserisci queste abitudini nella tua routine:
+### Errore 4: affidarsi a "Sei sicuro?"
 
-1. **Cerca i dettagli specifici.** Nomi, numeri, date, citazioni e link sono le affermazioni da controllare per prime.
-2. **Verifica tu le fonti.** Cerca titolo e autore in una biblioteca, in una banca dati o sul sito dell'editore. Se non lo trovi, presumi che non sia reale.
-3. **Apri i link.** Controlla che la pagina esista e che dica davvero ciò che la risposta sostiene.
-4. **Confronta con una seconda fonte.** Usa un riferimento affidabile, la documentazione ufficiale o un esperto.
-5. **Chiedi al modello su che cosa si basa.** "Quale parte del testo sostiene questa affermazione?" può rivelare un'affermazione non supportata.
-6. **Riformula la domanda.** Se la risposta cambia da un tentativo all'altro, considerala incerta.
-7. **Diffida delle risposte troppo perfette.** Una risposta ordinata a una domanda vaga o poco nota merita sospetto.
+**Che cosa succede:** insisti, il modello si scusa e cambia una risposta giusta, oppure difende una sbagliata.
 
-Per una routine stampabile, usa la nostra checklist gratuita di verifica alla fine di questa guida.
+**Perché:** la seconda risposta è un'altra generazione di testo plausibile, non una revisione della prima.
 
-## Come ridurre le allucinazioni
+**Rimedio:** chiedi su che cosa si basa: "Riporta la frase del testo che sostiene questa affermazione." Oppure riformula la domanda in un altro modo: se la risposta cambia da un tentativo all'altro, considerala incerta. Meglio ancora, controlla su una fonte indipendente.
 
-Non puoi eliminarle, ma puoi abbassarne la probabilità.
+### Errore 5: non fornire al modello il testo di partenza
 
-### Dai al modello il testo di partenza
+**Che cosa succede:** chiedi di un documento a memoria e ricevi un riassunto sicuro che dice cose che il documento non dice.
 
-La tecnica più efficace è fornire il materiale e chiedere al modello di rispondere **solo in base a quello**. Per esempio:
+**Perché:** senza materiale su cui appoggiarsi, il modello ripiega su schemi generali.
+
+**Rimedio:** incolla il testo e di' al modello di rispondere solo in base a quello:
 
 ```
 Rispondi usando solo il testo tra i tag <document>.
@@ -90,56 +72,42 @@ Riporta la frase che hai usato.
 </document>
 ```
 
-Quando la fonte è troppo grande per essere incollata, una tecnica chiamata **generazione aumentata dal recupero** (retrieval-augmented generation) preleva automaticamente i passaggi rilevanti. La nostra guida al [RAG per principianti](@guide:rag) la spiega.
+Quando la fonte è troppo grande per essere incollata, la [generazione aumentata dal recupero](@guide:rag) preleva automaticamente i passaggi rilevanti. Per gli incolla lunghi ricorda il limite della [finestra di contesto](@guide:context) e il fatto che i testi molto lunghi possono essere usati in modo disomogeneo. Anche una richiesta vaga invita al riempitivo: restringi il compito come spieghiamo in [scrivere prompt migliori](@guide:prompts).
 
-### Chiedi di dichiarare l'incertezza e permetti il "non lo so"
+## Errori sulla quantità di controllo (6-7)
 
-I modelli cercano spesso di essere utili rispondendo sempre. Puoi cambiare questo comportamento:
+### Errore 6: credere che la ricerca sul web renda tutto sicuro
 
-- "Se non sei sicuro, dillo e spiega che cosa è incerto."
-- "Separa ciò di cui sei sicuro da ciò che stai ipotizzando."
-- "Non inventare fonti. Se non riesci a indicarne una reale, dillo."
+**Che cosa succede:** l'assistente mostra le fonti e tu smetti di controllare.
 
-Questo non rende il modello perfettamente calibrato, ma riduce le ipotesi forzate.
+**Perché:** un assistente con ricerca può leggere male una pagina, riassumerla in modo eccessivo o citare una fonte che non sostiene l'affermazione.
 
-### Restringi il compito
-
-I prompt vaghi invitano al riempitivo. Richieste chiare e precise aiutano, come spieghiamo nella guida per [scrivere prompt migliori](@guide:prompts). Spezza i lavori lunghi in passaggi e controlla ciascuno.
-
-### Usa strumenti che vanno a cercare
-
-Alcuni assistenti possono cercare sul web o aprire file. Quelle risposte possono essere meglio fondate, ma controllale comunque: il modello può leggere male o riassumere in modo eccessivo una pagina. Preferisci le risposte che mostrano le fonti e apri quelle fonti.
-
-### Verifica in proporzione alla posta in gioco
-
-Un brainstorming informale richiede poca verifica. Un'affermazione medica, legale, finanziaria o destinata alla pubblicazione richiede una verifica completa e spesso una persona qualificata.
-
-## Un rapido flusso di verifica
-
-1. Evidenzia ogni affermazione verificabile: nomi, numeri, date, citazioni, link.
-2. Segna ciascuna come **controllata**, **da controllare** o **rimossa**.
-3. Verifica con una fonte primaria o autorevole.
-4. Sostituisci con una formula prudente, o elimina, ciò che non riesci a verificare.
-5. Tieni nota delle fonti usate.
-
-## Approfondimento per esperti: perché il minimo non è zero e come conviverci
-
-Un risultato teorico di [Kalai e Vempala](https://arxiv.org/abs/2311.14648) sostiene che un modello linguistico statisticamente calibrato deve avere allucinazioni sui fatti "arbitrari", che non si possono ricavare dai dati di addestramento, con una frequenza vicina a quella dei fatti che compaiono una sola volta nell'addestramento. In parole semplici: **i fatti isolati (la data di fondazione di una piccola azienda, il numero di pagina di un articolo minore) sono il punto in cui l'ipotesi a caso è incorporata nel sistema.** Prendilo come un motivo di cautela, non come la misura di un prodotto specifico.
-
-### Abbina la tecnica alla posta in gioco
+**Rimedio:** apri le fonti e leggi la parte rilevante. Preferisci le risposte che mostrano le fonti e dosa lo sforzo sulla posta in gioco:
 
 | Situazione | Routine minima | Compromesso |
 | --- | --- | --- |
 | Brainstorming, riscrittura di un tuo testo | Una scorsa veloce | Rapido, protezione bassa |
 | Fatti per una nota interna | Apri ogni fonte, controlla a campione i numeri | Qualche minuto a pagina |
-| Risposte su un documento lungo | Prompt con citazione obbligatoria più controllo sulla stringa (sotto) | Prompt più lunghi, più token |
+| Risposte su un documento lungo | Prompt con citazione obbligatoria più controllo sulla stringa (sotto) | Prompt più lunghi, più [token](@guide:tokens) |
 | Pubblicazioni, aspetti legali, medici, finanziari | Fonte primaria più una persona qualificata | La più lenta, l'unica sicura |
 
-Anche la [guida di Anthropic sulle allucinazioni](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) elenca le stesse mosse di fondo: consentire il "non lo so", estrarre prima citazioni testuali e far sì che ogni affermazione rimandi a una citazione. Precisa che queste misure riducono le allucinazioni ma non le eliminano.
+### Errore 7: controllare solo la prima affermazione
+
+**Che cosa succede:** la frase iniziale regge, quindi le dieci successive passano senza controllo.
+
+**Perché:** nelle risposte lunghe e in più passaggi, piccoli errori iniziali si trascinano fino alla fine, e numeri, statistiche e dettagli oscuri sono proprio dove si nascondono i valori plausibili ma sbagliati.
+
+**Rimedio:** fai un passaggio semplice. Evidenzia ogni affermazione verificabile, segnala ciascuna come **controllata**, **da controllare** o **rimossa**, verifica su una fonte primaria, sostituisci con una formula prudente (o elimina) ciò che non riesci a verificare e tieni nota delle fonti.
+
+## Approfondimento: il minimo non è zero
+
+Un risultato teorico di [Kalai e Vempala](https://arxiv.org/abs/2311.14648) sostiene che un modello linguistico statisticamente calibrato deve avere allucinazioni sui fatti "arbitrari", che non si possono ricavare dai dati di addestramento, con una frequenza vicina a quella dei fatti che compaiono una sola volta nell'addestramento. In parole semplici: **i fatti isolati (la data di fondazione di una piccola azienda, il numero di pagina di un articolo minore) sono il punto in cui l'ipotesi a caso è incorporata nel sistema.** Prendilo come un motivo di cautela, non come la misura di un prodotto specifico.
+
+Anche la [guida di Anthropic sulle allucinazioni](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) elenca le stesse mosse di fondo: consentire il "non lo so", estrarre prima citazioni testuali e far sì che ogni affermazione rimandi a una citazione. Precisa che queste misure riducono le allucinazioni ma non le eliminano. La [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) tratta la disinformazione come una categoria di rischio a sé; per le abitudini sicure oltre i fatti leggi l'[uso sicuro dell'IA](@guide:safety).
 
 ### Verifica le citazioni, non le impressioni
 
-Un modello può inventare anche una "citazione". Se hai chiesto frasi tratte da un documento, controlla che esistano davvero. Questo piccolo script (Python semplice, senza librerie) segnala le citazioni che non sono nel tuo testo:
+Un modello può inventare anche una "citazione". Questo piccolo script (Python semplice, senza librerie) segnala le citazioni che non sono nel tuo testo:
 
 ```python
 # Segnaposto: sostituisci document.txt e l'elenco quotes.
@@ -157,16 +125,11 @@ for q in quotes:
 
 ### Un set di 10 domande di prova per il tuo ambito
 
-Scrivi dieci domande di cui conosci già le risposte: quattro fatti comuni, tre poco noti, due con una premessa falsa ("Che cosa diceva il rapporto del 2019 di X?" quando quel rapporto non esiste) e una che chiede una citazione. Falle all'assistente che usi, registra risposte giuste, sbagliate e "ammesso di non sapere", e ripeti la prova quando cambia il modello. È una misura tua, quindi non serve il punteggio di nessun altro. Per un uso più intenso, vedi le [abitudini per usare l'IA in sicurezza](@guide:safety) e i limiti della [finestra di contesto](@guide:context) che pesano sui documenti lunghi.
-
-### Errori frequenti
-
-- Fidarsi di una citazione solo perché ha un formato da DOI.
-- Chiedere "Sei sicuro?" e trattare la nuova risposta come verificata.
-- Incollare un documento enorme e dare per scontato che ogni parte sia stata usata allo stesso modo.
-- Controllare solo la prima affermazione di una risposta lunga.
+Scrivi dieci domande di cui conosci già le risposte: quattro fatti comuni, tre poco noti, due con una premessa falsa (un rapporto che non esiste) e una che chiede una citazione. Falle all'assistente che usi, registra risposte giuste, sbagliate e "ammesso di non sapere", e ripeti la prova quando cambia il modello. È una misura tua, quindi non serve il punteggio di nessun altro.
 
 **Quando questi consigli NON valgono:** per la scrittura creativa, la narrativa o il brainstorming, il contenuto "inventato" è proprio lo scopo e verificare non ha senso. Per i compiti con un controllore deterministico (codice con test, calcoli che puoi rifare) esegui il controllore invece di una routine manuale.
+
+Vuoi una versione stampabile? Scarica qui sotto la [checklist gratuita di verifica delle risposte dell'IA](@res:hallucination).
 
 ## Punti chiave
 
@@ -175,8 +138,6 @@ Scrivi dieci domande di cui conosci già le risposte: quattro fatti comuni, tre 
 - Il rischio sale con fatti poco noti, numeri, citazioni ed eventi recenti.
 - Controlla i dettagli, apri le fonti e confronta le affermazioni importanti.
 - Riduci il rischio fornendo il testo di partenza, ammettendo il "non lo so", restringendo i compiti e verificando in proporzione alla posta in gioco.
-
-Vuoi una versione stampabile? Scarica qui sotto la [checklist gratuita di verifica delle risposte dell'IA](@res:hallucination).
 
 **Fonti (controllate il 2026-12-02)**
 

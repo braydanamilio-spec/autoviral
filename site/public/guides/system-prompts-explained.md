@@ -87,7 +87,7 @@ This table is blank on purpose. Fill it in with your own runs, and write the mod
 | Off-topic request | Steers back | | |
 | Asks for another customer's order | Refuses | | |
 
-Run each case several times, because outputs vary. Related craft is covered in [writing better prompts](https://aistepguide.com/guides/write-better-prompts/) and the prompt engineering guide.
+Run each case several times, because outputs vary. Related craft is covered in [writing better prompts](https://aistepguide.com/guides/write-better-prompts/) and the [prompt engineering guide](https://aistepguide.com/guides/prompt-engineering-guide/).
 
 ## Under the hood: where the prompt lives and what it cannot do
 

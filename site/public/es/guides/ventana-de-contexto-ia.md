@@ -1,90 +1,88 @@
-# Ventana de contexto en IA: la memoria de trabajo del modelo
+# Ventana de contexto: por qué tu IA "olvida" y qué hacer
 
-> Qué es la ventana de contexto en IA, qué la llena, por qué los chats largos empeoran y cómo gestionarla con ChatGPT, Claude o Gemini.
+> Diagnostica los problemas de la ventana de contexto: instrucciones olvidadas, respuestas que se desvían, errores de "demasiado largo" y datos ignorados.
 
-Pegas un documento largo en un asistente de IA, le haces cinco preguntas y, hacia la sexta, las respuestas empiezan a desviarse. O la aplicación te avisa de que la conversación es demasiado larga. Casi siempre la causa es la misma: la **ventana de contexto**. Entenderla convierte una limitación confusa en algo que puedes gestionar a propósito.
+El error más común con los chats largos de IA es culpar al modelo. "Se le olvidó lo que le dije" suena a descuido, y entonces repites la instrucción más fuerte, en mayúsculas. Casi siempre el modelo no olvidó nada: el texto nunca estuvo sobre su escritorio, o quedó tan enterrado que apenas pesó. Ese escritorio es la **ventana de contexto**: la cantidad máxima de texto, medida en [tokens](https://aistepguide.com/es/guides/que-son-los-tokens-en-ia/), que un modelo puede considerar a la vez. El modelo no te recuerda entre turnos. Cada respuesta se escribe a partir del texto que recibe de nuevo como entrada, y la ventana es el límite de tamaño de esa entrada más la respuesta que va a escribir.
 
-## ¿Qué es la ventana de contexto en IA?
+Esta página está organizada por síntoma. Busca el tuyo, lee las causas probables en orden, haz la comprobación rápida y aplica el arreglo.
 
-La ventana de contexto es la cantidad máxima de texto, medida en [tokens](https://aistepguide.com/es/guides/que-son-los-tokens-en-ia/), que un modelo puede considerar a la vez. Piensa en ella como la **memoria de trabajo** del modelo, o como un escritorio de tamaño fijo. Todo lo que el modelo necesita para la respuesta actual tiene que caber sobre el escritorio. Lo que no cabe, simplemente es invisible para él.
+## Índice de síntomas
 
-Un modelo de lenguaje no te recuerda entre conversaciones como lo haría una persona. Cada vez que responde, recibe de nuevo el texto relevante como entrada, y la ventana de contexto es el límite de tamaño para esa entrada más la respuesta que está a punto de escribir.
+| Lo que ves | Causa más probable | Ir a |
+| --- | --- | --- |
+| Ignoró mi primera instrucción | Se descartaron mensajes viejos o quedaron enterrados | Síntoma 1 |
+| Las respuestas se vuelven vagas conforme crece el chat | Atención diluida en una ventana saturada | Síntoma 2 |
+| Error de "demasiado largo" o un 400 | Entrada más respuesta superan la ventana | Síntoma 3 |
+| No encuentra un dato que pegué | El dato está en medio de una entrada muy larga | Síntoma 4 |
+| El chat va lento y sale caro | Se reenvía todo en cada turno | Síntoma 5 |
 
-## ¿Qué cuenta dentro de la ventana?
+## Síntoma 1: "Se olvidó de lo que le dije al principio"
 
-Mucha gente supone que solo cuenta su último mensaje. En realidad, la ventana suele contener todo esto:
+**Causas probables, en orden**
 
-- **Las instrucciones del sistema**, definidas por la aplicación o por ti, como "Eres un tutor atento".
-- **Toda la conversación hasta el momento**: tus mensajes y las respuestas anteriores del modelo.
-- **El material adjunto o pegado**: documentos, código, hojas de cálculo, páginas web, imágenes.
-- **Los resultados de herramientas y búsquedas** que la aplicación obtuvo por ti.
-- **La respuesta que se está escribiendo**, que también necesita espacio.
+1. La aplicación descartó en silencio los mensajes más antiguos cuando la ventana se llenó. Los productos tratan una ventana llena de tres maneras: se niegan a seguir, eliminan mensajes viejos o resumen las partes antiguas y conservan el resumen.
+2. La instrucción sigue ahí, pero quedó enterrada bajo muchos mensajes posteriores.
+3. Una función de "memoria" insertó otro texto que compite con ella. La memoria guarda datos seleccionados y los reinserta en chats futuros, así que vuelve a usar la ventana cada vez.
 
-Por eso un chat puede ir bien durante diez turnos y de pronto chocar con el límite. Cada turno añade algo al montón.
+**Cómo confirmarlo.** Pregunta: "Cita palabra por palabra mi primera instrucción". Si no puede, el texto ya no está (causa 1). Si la cita pero no la sigue, sospecha de la causa 2.
 
-## ¿Qué tamaño tienen las ventanas de contexto?
+**Arreglo.** Repite las reglas clave en un mensaje reciente y mantenlas cortas. Para un proyecto largo, abre un chat nuevo con un resumen: "Resume nuestras decisiones, dudas abiertas y restricciones en menos de 200 palabras". Es compresión manual de contexto y funciona en cualquier aplicación.
 
-Los tamaños han crecido mucho con los años: de unos pocos miles de tokens a cientos de miles y, en algunos modelos y planes, hasta 1 millón de tokens según el modelo en la [documentación de ventana de contexto de Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows), con otros modelos en 200000. Varían según el modelo y el nivel del producto, y cambian con frecuencia, así que consulta la documentación del modelo exacto que usas en lugar de fiarte de una cifra que viste en un artículo. Como referencia aproximada, la [ayuda de OpenAI sobre tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) calcula que 100 tokens son unas 75 palabras en inglés, así que 100000 tokens son unas 75000 palabras, es decir, un capítulo largo de un libro o varios informes extensos.
+## Síntoma 2: "Las respuestas empeoran cuanto más largo es el chat"
 
-Una ventana grande es útil, pero no es magia.
+**Causas probables, en orden**
 
-## ¿Qué pasa cuando llegas al límite?
+1. Desorden. Texto viejo y a medias relevante compite con tu pregunta actual. La documentación de Anthropic lo llama "context rot": a medida que crece el número de tokens, bajan la precisión y la capacidad de recuperar datos.
+2. Contradicciones entre instrucciones tempranas y tardías.
+3. Resultados enormes de herramientas o búsquedas pegados en el chat y nunca retirados.
 
-Los distintos productos manejan una ventana llena de maneras diferentes:
+**Cómo confirmarlo.** Pega tu última pregunta en un chat totalmente nuevo, con solo los datos que necesita. Si la respuesta mejora de forma clara, el desorden era el problema.
 
-1. **Se niegan a seguir** y te piden que acortes la entrada o abras un chat nuevo.
-2. **Descartan los mensajes más antiguos** en silencio, de modo que el modelo olvida el principio.
-3. **Resumen** las partes anteriores de la conversación y conservan el resumen en su lugar.
+**Arreglo.** Tarea nueva, chat nuevo, y arrastra solo un resumen corto. No llenes la ventana solo porque puedes: una ventana grande te permite incluir más, pero cada turno puede salir más lento y más caro.
 
-La opción 2 explica una queja habitual: "Se olvidó de lo que le dije al principio". Lo más probable es que la instrucción haya salido de la ventana.
+## Síntoma 3: "Mensaje demasiado largo" o un error 400 de la API
 
-## Por qué las conversaciones largas empeoran incluso antes del límite
+**Causas probables, en orden**
 
-Los investigadores (Liu et al., ["Lost in the Middle"](https://arxiv.org/abs/2307.03172)) comprobaron que los modelos aprovechan con menos fiabilidad la información que queda en medio de entradas largas que la del principio o del final. La documentación de Anthropic describe un efecto parecido como "context rot": al crecer el número de tokens, bajan la precisión y la capacidad de recordar. Aun sin ese efecto, un chat largo está lleno de texto viejo y solo a medias relevante que compite por la atención con tu pregunta actual. Un contexto gigantesco también puede ser más lento y más caro, porque en cada turno hay que procesar más tokens.
+1. Solo la entrada ya supera la ventana.
+2. La entrada cabe, pero entrada más la respuesta reservada no caben.
+3. Entrada oculta que no contaste: prompt de sistema, definiciones de herramientas, documentos recuperados, imágenes, tokens de razonamiento.
 
-Que una ventana sea grande no significa que debas llenarla. Trátala como un presupuesto.
+**Cómo confirmarlo.** Cuenta con la herramienta de tu proveedor en vez de adivinar. Como orientación, el [artículo de ayuda de OpenAI sobre tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) equipara 100 tokens a unas 75 palabras en inglés, así que 100000 tokens son del orden de 75000 palabras. Los tamaños cambian según modelo y plan: la [documentación de ventanas de contexto de Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) habla de hasta 1 millón de tokens en algunos modelos y 200000 en otros. Comprueba el modelo exacto que usas.
 
-## Formas prácticas de gestionar la ventana
+**Arreglo.** Envía la porción relevante, no el archivo entero: pega el capítulo 3 si solo importa el capítulo 3, o comparte una función y sus dependencias directas en vez de todo el repositorio. Para colecciones grandes de documentos, la [recuperación (RAG)](https://aistepguide.com/es/guides/rag-ia-para-principiantes/) localiza los pasajes relevantes por ti. Reduce la longitud pedida de la respuesta si es ella la que desborda el límite.
 
-### Coloca las instrucciones más importantes donde se vean
+## Síntoma 4: "Ignoró un dato que pegué"
 
-Expresa con claridad tu objetivo, tus restricciones y el formato de salida, y repite las reglas clave en un mensaje posterior si el chat es largo. En una tarea con un documento extenso, coloca la pregunta cerca del material al que se refiere, o vuelve a formularla al final.
+**Causas probables, en orden**
 
-### Empieza de nuevo cuando cambie el tema
+1. La posición. Liu et al., en ["Lost in the Middle"](https://arxiv.org/abs/2307.03172), encontraron que los modelos usan con menos fiabilidad la información situada en medio de una entrada larga que la del principio o del final.
+2. La pregunta está lejos del material al que se refiere.
+3. El dato era ambiguo o estaba formulado distinto a la pregunta.
 
-Tarea nueva, chat nuevo. No pierdes nada importante y el modelo empieza con el escritorio despejado. Si necesitas continuidad, escribe un resumen breve de las decisiones tomadas hasta ahora y pégalo en el chat nuevo.
+**Cómo confirmarlo.** Haz la autoprueba de posición de la sección "Para ir más a fondo". Lleva unos 10 minutos y te da evidencia sobre tu propio modelo.
 
-### Resume en lugar de arrastrarlo todo
+**Arreglo.** Pon primero el material largo y al final la pregunta, repite la pregunta al cierre y pídele al modelo que cite el pasaje en el que se apoya. Abajo tienes una plantilla.
 
-Pídele al modelo: "Resume nuestras decisiones, dudas pendientes y restricciones en menos de 200 palabras". Después abre un chat nuevo con ese resumen. Es una compresión manual del contexto y funciona en cualquier aplicación.
+## Síntoma 5: "El chat va lento y sale caro"
 
-### Envía el fragmento relevante, no el archivo entero
+**Causas probables, en orden**
 
-Si solo importa el capítulo 3, pega el capítulo 3. En el caso del código, comparte la función y sus dependencias directas en lugar de todo el repositorio. Para colecciones muy grandes de documentos, considera la [recuperación (RAG)](https://aistepguide.com/es/guides/rag-ia-para-principiantes/), que encuentra los pasajes relevantes de forma automática.
+1. Toda la conversación se reenvía en cada turno, así que el costo y la espera crecen con la longitud del chat.
+2. Resultados grandes de herramientas se reenvían en cada vuelta de un bucle de agente (mira nuestra [guía de agentes](https://aistepguide.com/es/guides/agentes-de-ia-que-son/)).
+3. Un prefijo largo e inalterado se recalcula cada vez.
 
-### Reutiliza el contexto repetido de forma económica
+**Cómo confirmarlo.** Mira las cifras de uso que devuelve la API o muestra tu aplicación. Si los tokens de entrada crecen en cada turno, queda confirmada la causa 1.
 
-Si envías las mismas instrucciones largas o el mismo material de referencia en cada solicitud, el [prompt caching](https://aistepguide.com/es/guides/prompt-caching-que-es/) puede reducir el costo y la latencia de la parte repetida en los proveedores que lo admiten.
-
-### Ten presente el presupuesto de salida
-
-La respuesta también necesita espacio. Si pegas una entrada muy larga y pides una salida muy larga, el total puede superar el límite aunque la entrada por sí sola quepa.
-
-## Ventana de contexto frente a funciones de memoria
-
-Muchos asistentes ofrecen hoy una función de "memoria" que guarda datos sobre ti entre chats. Es algo distinto de la ventana de contexto. Las funciones de memoria guardan información seleccionada y la insertan en conversaciones futuras, lo que significa que vuelve a ocupar parte de la ventana cada vez. No le da al modelo un recuerdo ilimitado. La ventana sigue siendo el límite estricto para cualquier respuesta individual.
-
-## Un modelo mental sencillo
-
-Imagina una pizarra de tamaño fijo. En cada turno, tú y la aplicación escriben en ella. Cuando se llena, alguien tiene que borrar algo o empezar una pizarra nueva. El modelo solo puede razonar sobre lo que hay en la pizarra en ese momento. Tu trabajo es mantenerla ordenada: escribir lo que importa, borrar lo que no y poner los datos clave donde sean fáciles de encontrar.
+**Arreglo.** Resume el historial, recorta los resultados de herramientas y reutiliza el texto estable con [prompt caching](https://aistepguide.com/es/guides/prompt-caching-que-es/) cuando el proveedor lo ofrezca. El caching cambia lo que pagas, no si el texto cuenta para la ventana.
 
 ## Para ir más a fondo
 
-**Fórmula del presupuesto.** Entrada útil = ventana - salida reservada - prompt de sistema - definiciones de herramientas. Todo lo que va en la petición cuenta: resultados de herramientas, imágenes y, en muchos modelos, los tokens de razonamiento. Los prefijos en caché siguen ocupando la ventana: el caching cambia lo que pagas, no si cuentan. Ejemplo con números supuestos: ventana de 200000, 8000 reservados para la respuesta, 2000 de prompt de sistema y 3000 de herramientas dejan unos 187000 para documentos e historial. Cuenta con la herramienta del proveedor en vez de adivinar.
+**Fórmula de presupuesto.** Entrada utilizable = ventana - salida reservada - prompt de sistema - definiciones de herramientas. Todo lo que va en la petición cuenta: resultados de herramientas, imágenes y, en muchos modelos, tokens de razonamiento. Ejemplo con cifras supuestas: ventana de 200000, 8000 reservados para la respuesta, 2000 de prompt de sistema y 3000 de herramientas dejan unos 187000 para documentos e historial.
 
-**Comportamiento al llegar al límite (API de Anthropic, según su documentación).** Si solo la entrada ya supera la ventana, la API devuelve un error 400. En los modelos más nuevos, entrada más salida máxima puede superar la ventana, y entonces la generación se detiene con un motivo de parada propio. Otros proveedores se comportan distinto, así que pruébalo.
+**Qué pasa en el límite (API de Anthropic, según su documentación).** Si solo la entrada ya excede la ventana, la API devuelve un error 400. En modelos más nuevos, entrada más salida máxima pueden exceder la ventana y la generación se detiene con un motivo de parada específico. Otros proveedores se comportan distinto, así que prueba.
 
-**Plantilla para documentos largos.** Pon el material primero y la pregunta al final:
+**Plantilla para documentos largos.** Material primero, pregunta al final:
 
 ```
 <documents>
@@ -94,28 +92,35 @@ Imagina una pizarra de tamaño fijo. En cada turno, tú y la aplicación escribe
 <question>[tu pregunta, repetida aquí al final]</question>
 ```
 
-La [guía de prompting de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recomienda este orden para entradas de 20000 tokens o más y afirma que poner la consulta al final puede mejorar la calidad en sus pruebas. Tómalo como una pista que debes comprobar con tu tarea.
+La [guía de prompts de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recomienda este orden para entradas de 20000 tokens o más, e indica que poner la consulta al final puede mejorar la calidad en sus pruebas. Tómalo como una pista que debes verificar con tu tarea.
 
-**Autoprueba (10 minutos).** Elige un documento largo y un dato que conozcas. Haz la misma pregunta con el dato al principio, en el medio y al final. Repite cada caso tres veces y anota los aciertos. Es evidencia propia para tu modelo; en este artículo no publicamos ningún benchmark.
+**Autoprueba de posición (10 minutos).** Elige un documento largo y un dato que conozcas. Haz la misma pregunta con el dato cerca del inicio, del medio y del final. Repite cada caso tres veces y anota los aciertos.
+
+| Posición del dato | Prueba 1 | Prueba 2 | Prueba 3 |
+| --- | --- | --- | --- |
+| Inicio | | | |
+| Medio | | | |
+| Final | | | |
+
+Es tu propia evidencia sobre tu propio modelo. Este artículo no publica ningún benchmark.
 
 **Fallos típicos:**
 
-- Truncado silencioso en las aplicaciones de chat, de modo que las reglas desaparecen.
-- Reenviar salidas enormes de herramientas en cada turno de un [agente](https://aistepguide.com/es/guides/agentes-de-ia-que-son/).
-- Llenar la ventana solo porque se puede y pagar respuestas lentas y diluidas.
+- Truncamiento silencioso en las aplicaciones de chat, de modo que las reglas desaparecen.
+- Reenviar resultados enormes de herramientas en cada vuelta de un agente.
 - Funciones de memoria que añaden texto oculto.
 
-**Cuándo este consejo NO aplica.** En chats cortos y archivos pequeños, nada de esto importa. Y si tu proveedor ofrece resumir turnos antiguos en el servidor, revisa cómo funciona antes de montar tu propio sistema.
+**Cuándo esto NO aplica.** En chats cortos y archivos pequeños nada de esto importa. Y si el proveedor resume por su cuenta los turnos viejos, revisa cómo funciona antes de montar tu propio sistema. Para sesiones de programación, cómo usan la ventana los archivos de proyecto y las sesiones se explica en nuestra [guía de Claude Code](https://aistepguide.com/es/guides/claude-code-para-principiantes/).
+
+Nuestra [lista de verificación gratuita sobre la ventana de contexto](https://aistepguide.com/es/resources/checklist-ventana-de-contexto/) te da una rutina corta para ejecutar antes de pegar un documento grande o de seguir con un chat largo.
 
 ## Ideas clave
 
-- La ventana de contexto es el máximo de tokens que un modelo puede manejar a la vez, sumando entrada y salida.
-- Las instrucciones, el historial, los archivos, los resultados de herramientas y la respuesta comparten ese espacio.
-- Los chats largos pueden empeorar antes de llegar al límite, así que mantenlos enfocados.
-- Los resúmenes, los chats nuevos, los fragmentos selectivos y el caching son las herramientas principales.
-- Los tamaños de ventana cambian a menudo. Consulta la documentación de tu modelo exacto.
-
-Nuestra [lista de verificación gratuita de contexto](https://aistepguide.com/es/resources/checklist-ventana-de-contexto/), más abajo, te da una rutina breve para aplicar antes de pegar un documento grande o de seguir con un chat largo. Si programas con IA, mira [Claude Code](https://aistepguide.com/es/guides/claude-code-para-principiantes/), y para estructurar el prompt, nuestros [hábitos para escribir prompts](https://aistepguide.com/es/guides/como-escribir-prompts/).
+- La ventana de contexto es el máximo de tokens que un modelo maneja a la vez, entrada y salida juntas.
+- Instrucciones, historial, archivos, resultados de herramientas y respuesta comparten ese espacio.
+- Los chats largos pueden degradarse antes de llegar al límite: mantenlos enfocados.
+- Resúmenes, chats nuevos, extractos precisos y caching son los arreglos principales.
+- Los tamaños de ventana cambian a menudo: consulta la documentación de tu modelo exacto.
 
 **Fuentes (revisadas el 2026-12-02)**
 
@@ -128,23 +133,23 @@ Nuestra [lista de verificación gratuita de contexto](https://aistepguide.com/es
 
 ### ¿La ventana de contexto es lo mismo que la memoria del modelo?
 
-En términos generales, es la memoria de trabajo a corto plazo del modelo para la respuesta actual. No es un almacenamiento a largo plazo. Las funciones de memoria de algunas aplicaciones son una capa aparte que vuelve a insertar datos guardados en la ventana.
+En términos generales, es la memoria de trabajo a corto plazo del modelo para la respuesta en curso. No es almacenamiento a largo plazo. Las funciones de memoria de algunas aplicaciones son una capa aparte que reinserta datos guardados en la ventana.
 
-### ¿Una ventana de contexto mayor siempre da mejores respuestas?
+### ¿Una ventana más grande siempre da mejores respuestas?
 
-No. Una ventana mayor permite incluir más material, pero las entradas muy largas pueden ser más lentas, más costosas y a veces menos fiables al usar detalles que están en el medio. Un contexto enfocado suele ganar.
+No. Una ventana mayor permite incluir más material, pero las entradas muy largas pueden ser más lentas, más caras y a veces menos fiables con los detalles del medio. Un contexto enfocado suele ganar.
 
-### ¿Por qué la IA olvidó mi primera instrucción?
+### ¿Por qué la IA ignoró mi primera instrucción?
 
-O bien la conversación superó la ventana y se descartaron los mensajes más antiguos, o bien la instrucción quedó enterrada entre muchos mensajes posteriores. Vuelve a formular las reglas clave y mantén los chats cortos.
+O la conversación superó la ventana y se descartaron los mensajes más antiguos, o la instrucción quedó enterrada entre muchos mensajes posteriores. Repite las reglas clave y mantén los chats cortos.
 
-### ¿Cómo puedo saber cuánto de la ventana he usado?
+### ¿Cómo sé cuánto de la ventana he usado?
 
-Algunas aplicaciones y API muestran el consumo. Si no, estima con la regla de unos cuatro caracteres por token o usa el contador de tokens de tu proveedor.
+Algunas aplicaciones y API muestran el uso. Si no, estima con la regla de unos cuatro caracteres por token o usa el contador de tokens de tu proveedor.
 
 ### ¿Puedo hacer la ventana más grande?
 
-No por tu cuenta. Es una propiedad del modelo y, a veces, de tu plan. Lo que sí puedes hacer es usarla con más eficiencia o elegir un modelo con una ventana mayor.
+Por tu cuenta, no. Es una propiedad del modelo y a veces de tu plan. Lo que sí puedes es aprovecharla mejor o elegir un modelo con una ventana mayor.
 
 ---
 AI Step Guide · https://aistepguide.com/es/guides/ventana-de-contexto-ia/

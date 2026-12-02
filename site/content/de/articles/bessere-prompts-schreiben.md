@@ -1,199 +1,188 @@
 ---
 id: prompts
-title: Bessere Prompts schreiben: 7 Gewohnheiten, die wirken
-description: Bessere Prompts schreiben: sieben praktische Gewohnheiten mit Vorher-nachher-Beispielen, einer Vorlage und Tipps gegen schwache Antworten.
+title: Prompt-Analyse: Ein schwacher Prompt, Zeile für Zeile
+description: Ein schwacher KI-Prompt wird Zeile für Zeile zerlegt: was jede Zeile kostet, wie die Neufassung aussieht, dazu eine Vorlage und eine Testroutine.
 date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
 verified: 2026-12-02
+format: teardown
+opening: question
 ---
 
-Ein Prompt ist der Text, mit dem du einem KI-Modell sagst, was du willst. Gute Prompts sind keine Zaubersprüche und keine geheimen Formeln. Es sind **klare Anweisungen mit genug Kontext**, genau das, was du einer fähigen neuen Kollegin oder einem neuen Kollegen geben würdest, die von deiner Situation nichts wissen. Wer bessere Prompts schreiben will, braucht deshalb vor allem Gewohnheiten. Dies ist der Leitfaden für den Alltag. Wenn du Produkte baust und Techniken wie Chain of Thought, Evaluation oder strukturierte Ausgaben suchst, lies danach unsere ausführliche Anleitung zum Prompt Engineering. Dieser Artikel zeigt dir sieben davon, die mit jedem großen Assistenten die Ergebnisse verbessern, dazu eine wiederverwendbare Vorlage und einen einfachen Weg, eine enttäuschende Antwort zu reparieren.
+Warum bekommt dieselbe KI bei der einen Person eine treffsichere, brauchbare Antwort und bei der anderen Beliebiges? Meist ist das Modell identisch, der Unterschied liegt im Prompt. Ein Prompt ist der Text, mit dem du einem KI-Modell sagst, was du willst. Gute Prompts sind keine Zaubersprüche. Es sind **klare Anweisungen mit genug Kontext**, so wie du sie einer fähigen neuen Kollegin geben würdest, die von deiner Situation nichts weiß.
 
-## Warum Prompts wichtig sind
+Statt Regeln aufzuzählen, nimmt dieser Leitfaden **einen realistischen schwachen Prompt**, zerlegt ihn Zeile für Zeile und baut ihn neu. Jede Korrektur entspricht einer Gewohnheit, die du wiederverwenden kannst. Das ist die Anleitung für den Alltag. Wenn du Produkte baust oder den Katalog der Techniken suchst (Chain of Thought, Evaluation, strukturierte Ausgaben), lies danach unsere ausführliche Anleitung zum Prompt Engineering.
 
-Ein Modell sagt aus dem Text, den es bekommt, eine nützliche Antwort voraus. Ist deine Anfrage vage, muss es Zielgruppe, Länge, Format und Ziel erraten, und seine Vermutungen weichen oft von deiner Vorstellung ab. Die Lösung ist selten „cleverere Formulierungen“. Meist sind es **konkretere Informationen**.
+## Der Patient: ein schwacher Prompt (Beispiel)
 
-## Gewohnheit 1: Nenne Ziel und Zielgruppe
+Der folgende Prompt ist ein **Beispiel, das wir für diese Analyse geschrieben haben**. Er ist typisch für das, was Leute abschicken, aber weder ein Zitat noch ein Benchmark.
 
-Schwach: „Erkläre Tokens.“
+```
+1  Du bist der beste Marketing-Experte der Welt. Atme tief durch.
+2  Schreib etwas über unser neues Kaffee-Abo für den Newsletter.
+3  Mach es gut, nicht zu lang, kreativ aber seriös.
+4  Hier meine Notizen: [drei Seiten eingefügte Notizen]
+5  Mach bloß keine Fehler.
+```
 
-Besser: „Erkläre Tokens einer Kleinunternehmerin, die noch nie eine KI-API genutzt hat. Sie will verstehen, warum ihre Rechnung steigt.“
+Was du typischerweise zurückbekommst: einen allgemeinen, begeisterten Absatz mit erfundenen Details, in der falschen Länge und mit einem Ton, der zu jedem Produkt passen würde. Warum, zeigen die nächsten Abschnitte Zeile für Zeile.
 
-Wer die Leserschaft nennt, sagt dem Modell, was hinein soll, was weggelassen wird und welchen Ton es treffen soll. Wer den Zweck nennt, sagt ihm, wie eine gute Antwort aussieht.
+## Zeile für Zeile: Was jede Zeile bewirkt
 
-## Gewohnheit 2: Gib den Kontext, den das Modell nicht kennen kann
+Die Gewohnheiten, auf die verwiesen wird: 1 Ziel und Zielgruppe, 2 fehlender Kontext, 3 Ausgabeformat, 4 Beispiele, 5 kleinere Schritte, 6 eine Definition von „gut“, 7 nachbessern wie ein Lektor.
 
-Das Modell kennt weder dein Unternehmen noch deine Dateien, deine Randbedingungen oder das, was du gestern ausprobiert hast. Ergänze die Fakten, die zählen:
+**Zeile 1: „bester Marketing-Experte der Welt ... atme tief durch.“** Überwiegend Folklore. Eine Rolle kann dem Modell helfen, Wortwahl und Niveau zu treffen, aber Schmeichelei und Ritualformeln liefern keine Information. Teste Änderungen an deiner eigenen Aufgabe, statt einem viralen Tipp zu glauben. Außerdem sagt die Zeile nicht, wer liest. *Korrektur: Ersetze sie durch Ziel und Zielgruppe (Gewohnheit 1).* Wer die Leserschaft nennt, sagt dem Modell, was hinein soll, was wegfällt und welchen Ton es braucht.
 
-- wer du bist und wofür die Aufgabe gedacht ist
-- relevanter Hintergrund, eingefügt oder zusammengefasst
-- Randbedingungen wie Budget, Frist, Werkzeuge oder Wortgrenzen
-- was du schon versucht hast
+> Schwach: „Erkläre Tokens.“
+> Besser: „Erkläre Tokens einer Inhaberin eines kleinen Ladens, die noch nie eine KI-Schnittstelle genutzt hat. Sie will verstehen, warum ihre Rechnung steigt.“
 
-Füge aber nicht alles ein. Zusätzlicher Text kostet [Tokens](@guide:tokens) und kann ablenken. Liefere, was ein kluger Außenstehender bräuchte.
+**Zeile 2: „Schreib etwas über unser neues Kaffee-Abo.“** „Etwas“ überlässt Textsorte, Zweck und Handlungsaufforderung dem Zufall. Das Modell muss raten, und seine Vermutungen weichen oft von deinen ab. *Korrektur: Sag, wofür das Ergebnis dient und was genau die Aufgabe ist (Gewohnheiten 1 und 3).*
 
-## Gewohnheit 3: Sag genau, wie die Ausgabe aussehen soll
-
-Beschreibe das Format: eine Tabelle, fünf Stichpunkte, eine E-Mail mit 150 Wörtern, JSON mit benannten Feldern, ein nummerierter Plan. Wenn du eine bestimmte Reihenfolge oder Überschriften willst, zähle sie auf.
-
-Schwach: „Gib mir Ideen für einen Newsletter.“
-
-Besser: „Gib mir 8 Themenideen für einen Newsletter für Hobbyfotografen. Liefere eine Tabelle mit drei Spalten: Titel, Blickwinkel in einem Satz und Grund, warum Leser ihn öffnen würden.“
-
-## Gewohnheit 4: Zeig ein Beispiel
-
-Ein oder zwei Beispiele für Stil oder Struktur schlagen oft ganze Absätze an Beschreibung. Das nennt man **Few-Shot-Prompting**. Der [Prompting-Leitfaden von Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) nennt Beispiele einen der zuverlässigsten Wege, Format, Ton und Struktur zu steuern, und rät zu mehreren abwechslungsreichen. Der [Leitfaden zum Prompt Engineering von OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) empfiehlt einige unterschiedliche Paare aus Ein- und Ausgabe.
+**Zeile 3: „Mach es gut, nicht zu lang, kreativ aber seriös.“** Jedes Adjektiv ist unmessbar. „Nicht zu lang“ hat keine Zahl, „gut“ keinen Test, und „kreativ aber seriös“ zieht in zwei Richtungen. *Korrektur: Beschreibe das Format und gib prüfbare Grenzen vor: eine Tabelle, fünf Stichpunkte, eine E-Mail mit 150 Wörtern, benannte Felder (Gewohnheit 3).* Noch besser ist ein Beispiel (Gewohnheit 4). Anthropic nennt Beispiele in seinem [Leitfaden zum Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) einen der verlässlichsten Wege, Format, Ton und Struktur zu steuern, und empfiehlt mehrere unterschiedliche. Der [Prompt-Engineering-Leitfaden von OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) rät zu einigen abwechslungsreichen Paaren aus Eingabe und Ausgabe.
 
 ```
 Schreibe Produktnamen in diesem Stil um:
 Eingabe: "Super Mega Mixer 3000"
-Ausgabe: "Mixer 3000 - leise, 1,5-Liter-Behälter"
+Ausgabe: "Mixer 3000 - leise, 1,5-Liter-Krug"
 Eingabe: "Ultra Clean Sauger X"
 Ausgabe:
 ```
 
-Achte darauf, dass deine Beispiele wirklich zeigen, was du willst. Das Modell übernimmt deren Muster, auch zufällige.
+Achte darauf, dass deine Beispiele zeigen, was du wirklich willst, denn das Modell kopiert ihre Muster, auch zufällige.
 
-## Gewohnheit 5: Zerlege große Aufgaben in Schritte
+**Zeile 4: eingefügte Notizen.** Der Instinkt ist richtig (Gewohnheit 2: Kontext liefern, den das Modell nicht kennen kann), aber es gibt zwei Mängel. Drei Seiten kosten [Tokens](@guide:tokens) (wie du sie zählst, erklärt die [Hilfeseite von OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)) und können die Anweisung verschütten, und nichts trennt Daten von Anweisungen. *Korrektur: Nimm nur auf, was ein kluger Außenstehender braucht, und umschließe den eingefügten Text mit Markierungen.* Entscheide außerdem, ob die Aufgabe ein Schritt oder mehrere ist (Gewohnheit 5): Bei großen Aufträgen bitte erst um eine Gliederung, prüfe sie und lass dann jeden Abschnitt schreiben.
 
-Große, verworrene Anfragen liefern verworrene Antworten. Teile die Arbeit auf:
+**Zeile 5: „Mach bloß keine Fehler.“** Das lässt sich nicht prüfen und ändert deshalb nichts. Hilfreich sind Regeln, die das Modell befolgen kann: „Nutze nur Fakten aus den Notizen“, „Wenn etwas fehlt, sag das, statt zu raten“ (Gewohnheit 6). Sprachmodelle können selbstsicher Falsches schreiben. Sie zu bitten, Fakten und Annahmen zu trennen, und wichtige Aussagen selbst zu prüfen, gehört zum verantwortungsvollen Umgang. Mehr dazu in unserem Leitfaden zu [Halluzinationen](@guide:hallucination).
 
-1. Bitte um eine Gliederung.
-2. Prüfe und korrigiere sie.
-3. Bitte der Reihe nach um jeden Abschnitt.
-4. Bitte um eine abschließende Überarbeitung anhand einer Checkliste.
+## Die Neufassung: vorher und nachher
 
-Du kannst das Modell auch zuerst planen lassen: „Liste vor dem Schreiben die Schritte auf, die du gehen willst, und die Informationen, die dir fehlen.“ Wenn das Modell Rückfragen stellen darf, spart das oft mehrere Korrekturrunden.
-
-## Gewohnheit 6: Definiere, was „gut“ bedeutet
-
-Gib dem Modell Kriterien, an denen es sich prüfen kann: „Nutze nur die Fakten aus dem folgenden Text“, „Halte Sätze unter 20 Wörtern“, „Nenne zu jeder Aussage die Absatznummer“, „Wenn du unsicher bist, sag es, statt zu raten.“
-
-Der letzte Satz ist wichtig. Sprachmodelle können selbstsicher Falsches schreiben (eine **Halluzination**). Das Modell Fakten von Annahmen trennen zu lassen und wichtige Aussagen selbst zu prüfen, gehört zum verantwortungsvollen Umgang.
-
-## Gewohnheit 7: Iteriere wie ein Lektor
-
-Dein erster Prompt ist ein Entwurf. Lies die Antwort, finde die Lücke und antworte mit einer gezielten Korrektur:
-
-- „Kürzer und ohne Fachjargon.“
-- „Behalte Abschnitt 1 und 3, schreibe Abschnitt 2 für Einsteiger neu.“
-- „Du bist von einem US-Publikum ausgegangen. Die Leser sitzen in Deutschland.“
-
-Konkretes Feedback schlägt „versuch es nochmal“. Wird eine Unterhaltung lang und unübersichtlich, starte einen neuen Chat mit einer kurzen Zusammenfassung dessen, was du gelernt hast. Warum das hilft, steht in unserer Anleitung zum [Kontextfenster](@guide:context).
-
-## Eine wiederverwendbare Prompt-Vorlage
-
-Kopiere sie und fülle die Klammern aus:
-
-```
-Rolle: Du bist [Rolle] und hilfst [Zielgruppe].
-Ziel: [wofür das Ergebnis gedacht ist].
-Kontext: [Fakten, eingefügtes Material, Randbedingungen].
-Aufgabe: [die konkrete Tätigkeit].
-Format: [Struktur, Länge, Ton].
-Qualitätsmaßstab: [Regeln, die einzuhalten sind; sag es, wenn du unsicher bist].
+```diff
+- Du bist der beste Marketing-Experte der Welt. Atme tief durch.
+- Schreib etwas über unser neues Kaffee-Abo für den Newsletter.
+- Mach es gut, nicht zu lang, kreativ aber seriös.
+- Hier meine Notizen: [drei Seiten eingefügte Notizen]
+- Mach bloß keine Fehler.
++ Rolle: Du bist Texterin und unterstützt eine kleine Kaffeerösterei.
++ Ziel: Das neue Abo Bestandskunden so ankündigen, dass sie die Probelieferung buchen.
++ Zielgruppe: Menschen, die zu Hause aufbrühen und schon unsere Bohnen kaufen; freundlicher Ton, kein Fachjargon.
++ Aufgabe: Schreibe den Newsletter-Teaser.
++ Format: eine Betreffzeile, dann 90 bis 110 Wörter, am Ende ein Satz mit Handlungsaufforderung.
++ Qualitätsmaßstab: Nutze nur Fakten aus <notizen>. Fehlen Preis oder Liefertermin, schreibe "nicht angegeben".
++ <notizen>
++ [nur die relevanten Absätze, nicht drei Seiten]
++ </notizen>
 ```
 
-Du brauchst nicht jedes Mal jede Zeile. Eine kurze Anfrage mit klarem Ziel und Format schlägt bereits die meisten Ein-Satz-Prompts. Eine fertige Vorlage zum Ausdrucken findest du in unserem [Prompt-Vorlagen-Spickzettel](@res:prompts).
+Zähl nach, was sich geändert hat: Aus fünf vagen Zeilen wurden sechs beschriftete Zeilen plus ein abgegrenzter Block. Jede Beschriftung beantwortet eine Frage, die das Modell sonst erraten müsste. Der Prompt ist etwas länger und kostet ein paar Tokens mehr, spart aber die Raterei, die eine zweite und dritte Korrekturrunde auslöst.
 
-## Schwache Antworten reparieren: eine schnelle Diagnose
+## Nach der ersten Antwort: nachbessern wie ein Lektor (Gewohnheit 7)
 
-| Symptom | Wahrscheinliche Ursache | Lösung |
+Dein erster Prompt ist ein Entwurf. Lies die Antwort, finde die Lücke und antworte mit einer gezielten Korrektur: „Kürzer, und ohne Fachbegriffe.“ „Betreffzeile behalten, Text für Einsteiger neu schreiben.“ „Du bist von einem Publikum in den USA ausgegangen. Die Lesenden sitzen in Österreich.“ Konkrete Rückmeldung schlägt „versuch es nochmal“. Wird das Gespräch lang und unübersichtlich, beginne einen neuen Chat mit einer kurzen Zusammenfassung, wie es unser Leitfaden zum [Kontextfenster](@guide:context) beschreibt.
+
+Ist die Antwort weiter schwach, hilft diese Tabelle bei der Ursachensuche:
+
+| Symptom | Wahrscheinliche Ursache | Abhilfe |
 | --- | --- | --- |
-| Zu allgemein | Zielgruppe oder Kontext fehlt | Ergänze, für wen es ist, und ein konkretes Szenario |
+| Zu allgemein | Zielgruppe oder Kontext fehlt | Ergänze, für wen der Text ist, und ein konkretes Szenario |
 | Falsches Format | Format nicht genannt | Struktur und Länge festlegen |
-| Zu lang | Keine Längenvorgabe | Wortzahl oder Anzahl der Punkte festlegen |
-| Erfundene Fakten | Modell rät | Quelltext liefern, bei Unsicherheit „unbekannt“ verlangen |
+| Zu lang | Keine Längenvorgabe | Wortzahl oder Anzahl der Punkte setzen |
+| Erfundene Fakten | Das Modell rät | Quelltext mitliefern, „unbekannt“ erlauben |
 | Regel wird ignoriert | Regel in langem Prompt vergraben | Ans Ende setzen, kurz und ausdrücklich formulieren |
-| Uneinheitlich über mehrere Läufe | Vage Anweisung | Beispiel und Checkliste hinzufügen |
+| Ergebnis schwankt | Vage Anweisung | Beispiel und Checkliste ergänzen |
 
-## Helfen Zauberworte?
+## Wiederverwendbare Vorlage
 
-Formulierungen wie „atme tief durch“ oder „du bist der beste Experte der Welt“ sind überwiegend Folklore. Rollenanweisungen können dem Modell helfen, Wortwahl und Niveau zu treffen, doch eine konkrete Aufgabe, Kontext und Format sind weit wichtiger. Teste Änderungen an deiner eigenen Aufgabe, statt einem viralen Tipp zu vertrauen.
+Kopiere sie und fülle die Klammern aus. Du brauchst nicht jedes Mal jede Zeile. Eine kurze Bitte mit klarem Ziel und Format schlägt schon die meisten Ein-Zeilen-Prompts.
 
-## Sicherheit und Datenschutz: die Basics
+```
+Rolle: Du bist [Rolle] und unterstützt [Zielgruppe].
+Ziel: [wofür das Ergebnis dient].
+Kontext: [Fakten, eingefügtes Material, Rahmenbedingungen].
+Aufgabe: [die konkrete Handlung].
+Format: [Struktur, Länge, Ton].
+Qualitätsmaßstab: [Regeln; sag Bescheid, wenn du unsicher bist].
+```
 
-Füge keine Passwörter, privaten Kundendaten oder vertraulichen Dokumente in ein Tool ein, wenn du dessen Datenrichtlinie nicht kennst und akzeptierst. Prüfe in den Einstellungen deiner App, ob Unterhaltungen zur Verbesserung von Modellen verwendet werden dürfen. Mehr dazu in unserem Leitfaden [KI sicher nutzen](@guide:safety). In Deutschland und der EU genießen personenbezogene Daten besonderen Schutz. Bevor du sie in ein KI-Tool kopierst, sollte klar sein, ob und wie sie verarbeitet werden.
+Dauerhafte Regeln für jeden Chat gehören in einen System-Prompt. Auch er zählt zum Kontextfenster, genau wie deine eigene Nachricht.
 
-## Ein vollständiges Beispiel zum Mitnehmen
+## Für Neugierige: Entscheidungshilfe, Vorlage für Fremdtext, Tests
 
-So kann ein Prompt aussehen, der alle sieben Gewohnheiten nutzt: „Du hilfst mir als Redakteur. Ich schreibe einen Blogartikel für Einsteiger, die noch nie eine KI genutzt haben. Ziel ist, dass sie nach dem Lesen ihren ersten Prompt schreiben können. Hier ist mein Entwurf der Einleitung: [Text]. Überarbeite ihn in höchstens 120 Wörtern, ohne Fachjargon, mit einem konkreten Alltagsbeispiel. Gib zuerst drei Stichpunkte, was du änderst, und danach den neuen Text. Wenn dir Informationen fehlen, stelle mir vorher bis zu drei Rückfragen." Das sind nur wenige Sätze, aber Ziel, Zielgruppe, Kontext, Format und Qualitätsmaßstab sind abgedeckt. Passt das Ergebnis nicht, korrigierst du gezielt, statt von vorn zu beginnen.
+**Entscheidungshilfe: Welche Korrektur zuerst?**
 
-## Go deeper: welche Gewohnheit zuerst?
-
-**Entscheidungshilfe.**
-
-| Dein Problem | Zuerst versuchen | Preis dafür |
+| Dein Problem | Zuerst probieren | Preis dafür |
 | --- | --- | --- |
-| Ausgabe ist zu allgemein | Gewohnheiten 1 und 2 (Zielgruppe, Kontext) | Längerer Prompt, mehr Tokens |
-| Das Format driftet immer wieder | Gewohnheit 3, dann 4 (Beispiel) | Das Modell kopiert womöglich zufällige Details deines Beispiels |
-| Logik oder mehrteilige Aufgabe geht schief | Gewohnheit 5 (Schritte) | Mehr Runden, mehr Kosten |
+| Ergebnis ist allgemein | Zielgruppe und Kontext (Gewohnheiten 1 und 2) | Längerer Prompt, mehr Tokens |
+| Format driftet immer wieder | Format, dann ein Beispiel (Gewohnheiten 3 und 4) | Das Modell kopiert womöglich zufällige Details des Beispiels |
+| Mehrteilige Aufgabe läuft schief | Schritte (Gewohnheit 5) | Mehr Runden, mehr Kosten |
 | Fakten stimmen nicht | Quelltext einfügen, „unbekannt“ erlauben | Du musst die Quelle liefern und prüfen |
-| Du brauchst täglich dasselbe Ergebnis | Vorlage speichern und testen | Pflegeaufwand, wenn sich das Modell ändert |
+| Täglich dasselbe Ergebnis nötig | Vorlage speichern und testen | Pflegeaufwand bei Modellwechseln |
 
-**Vorlage für eingefügtes Material.** Setze fremden Text in einen Rahmen, damit das Modell Daten von Anweisungen unterscheiden kann. Die Leitfäden von OpenAI und Anthropic empfehlen dafür Trennzeichen oder XML-artige Tags:
+**Vorlage für eingefügtes Material.** Grenze fremden Text ab, damit das Modell Daten von Anweisungen unterscheiden kann. Die Leitfäden von OpenAI und Anthropic empfehlen dafür Trennzeichen oder XML-ähnliche Tags:
 
 ```
-<instructions>
-Fasse den Text in <source> in 5 Stichpunkten für [Zielgruppe] zusammen.
-Nutze nur Fakten aus <source>. Fehlt etwas, schreibe "nicht angegeben".
-</instructions>
-<source>
+<anweisungen>
+Fasse den Text in <quelle> in 5 Stichpunkten für [Zielgruppe] zusammen.
+Nutze nur Fakten aus <quelle>. Fehlt etwas, schreibe "nicht angegeben".
+</anweisungen>
+<quelle>
 [Text hier einfügen]
-</source>
+</quelle>
 ```
 
-Das hilft, macht dich aber nicht sicher. Stammt der eingefügte Text von einer Webseite oder aus einer E-Mail, kann er eigene Anweisungen enthalten. Lies den OWASP-Eintrag zu [Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), bevor du einem Modell Werkzeuge in die Hand gibst. Wie das bei Agenten aussieht, zeigt unser Artikel über [KI-Agenten](@guide:agents).
+Das hilft, macht dich aber nicht sicher. Stammt der eingefügte Text von einer Webseite oder aus einer E-Mail, kann er eigene Anweisungen enthalten. Lies den Eintrag von OWASP zu [Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), bevor du einem Modell Werkzeuge gibst, und sieh dir in unserem Leitfaden zu [KI-Agenten](@guide:agents) an, was Werkzeuge verändern.
 
-**Testroutine mit fünf Fällen (15 Minuten).** Bevor du dich auf einen Prompt verlässt, lass ihn über fünf echte Eingaben laufen: zwei typische, eine sehr kurze, eine unordentliche und eine, die abgelehnt oder mit „unbekannt“ beantwortet werden sollte. Schreibe vorher auf, was du erwartest, und vergleiche danach. OpenAI rät außerdem, für Produktiv-Prompts eine Modellversion festzulegen und Evals zu bauen.
+**Testroutine mit fünf Fällen (15 Minuten).** Bevor du dich auf einen Prompt verlässt, lass ihn über fünf echte Eingaben laufen: zwei typische, eine sehr kurze, eine unordentliche und eine, die abgelehnt oder mit „unbekannt“ beantwortet werden sollte. Schreibe vorher auf, was du erwartest, und vergleiche dann. OpenAI rät außerdem, für Prompts im Produktivbetrieb eine Modellversion festzuhalten und Evaluierungen aufzubauen.
 
 **Fehlerbilder:**
 
-- Dir selbst widersprechen („fass dich kurz“ und „deck alles ab“).
-- Dieselbe Regel dreimal in anderen Worten einfügen.
-- Beispiele, die alle gleich sind, sodass das Modell sich darauf festlegt.
+- Widersprüche im eigenen Prompt („fass dich kurz“ und „deck alles ab“).
+- Dieselbe Regel dreimal mit anderen Worten.
+- Lauter gleichartige Beispiele, die das Modell überanpassen lassen.
 - Einem Prompt vertrauen, der einmal funktioniert hat. Variiere die Eingabe.
-- Einen viralen Prompt für bewiesen halten. Wir haben die sieben Gewohnheiten nicht selbst per Benchmark geprüft, sie stammen aus Anbieter-Leitfäden und der Praxis.
 
-**Wann dieser Rat NICHT gilt.** Bei einer beiläufigen Einzelfrage reicht ein einfacher Satz. Für automatisierte Pipelines brauchst du zusätzlich strukturierte Ausgaben und Evaluation. Reasoning-Modelle brauchen womöglich weniger Schritt-für-Schritt-Anleitung, schau also in den aktuellen Leitfaden deines Anbieters.
+**Datenschutz.** Füge keine Passwörter, Kundendaten oder vertraulichen Dokumente in ein Werkzeug ein, solange du dessen Datenrichtlinie nicht verstanden und akzeptiert hast. Prüfe auch, ob Gespräche zur Verbesserung von Modellen verwendet werden dürfen.
+
+**Wann das nicht zutrifft.** Für beiläufige Einzelfragen genügt ein normaler Satz. Bei automatisierten Abläufen kommen strukturierte Ausgabe und Evaluierung hinzu. Reasoning-Modelle brauchen womöglich weniger Schritt-für-Schritt-Anleitung, prüfe also den aktuellen Leitfaden deines Anbieters. Wir haben diese Gewohnheiten nicht selbst per Benchmark getestet: Sie stammen aus Anbieterempfehlungen und Praxis, und der Beispiel-Prompt oben ist ein anschauliches Beispiel.
 
 ## Das Wichtigste auf einen Blick
 
 - Konkret schlägt clever: Ziel, Zielgruppe, Kontext, Format und Qualitätsmaßstab.
+- Ersetze Adjektive durch prüfbare Grenzen.
 - Beispiele vermitteln Stil schneller als Beschreibungen.
-- Zerlege große Aufgaben in Schritte und verbessere mit gezieltem Feedback.
-- Lass das Modell Unsicherheit kennzeichnen und prüfe wichtige Fakten selbst.
-- Speichere Prompts, die funktionieren, als Vorlagen.
+- Zerlege große Aufgaben in Schritte und bessere mit gezielter Rückmeldung nach.
+- Bitte das Modell, Unsicherheit zu kennzeichnen, und prüfe wichtige Fakten selbst.
+- Speichere funktionierende Prompts als Vorlagen.
 
-Lade dir unten den kostenlosen [Spickzettel mit Prompt-Vorlage und Diagnosetabelle](@res:prompts) herunter, damit du diese Gewohnheiten griffbereit hast. Zum Weiterlesen: [Halluzinationen](@guide:hallucination).
+Lade dir den kostenlosen [Spickzettel mit Prompt-Vorlage und Fehlerdiagnose](@res:prompts) unten herunter, damit du diese Gewohnheiten griffbereit hast.
 
 **Quellen (geprüft am 2026-12-02)**
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
 - [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Häufige Fragen
 
 ### Wie lang sollte ein Prompt sein?
 
-So lang, wie nötig, um Ziel, wesentlichen Kontext und Format zu enthalten, und nicht länger. Ein kurzer, präziser Prompt schlägt einen langen, vagen.
+So lang, dass Ziel, wesentlicher Kontext und Format hineinpassen, und nicht länger. Ein kurzer, präziser Prompt schlägt einen langen, vagen.
 
-### Sollte ich zur KI höflich sein?
+### Soll ich zur KI höflich sein?
 
-Für das Ergebnis ist Höflichkeit optional. Klare Anweisungen sind wichtiger. Wähle den Ton, mit dem du und dein Team euch wohlfühlt, und bleib dabei.
+Für das Ergebnis ist Höflichkeit optional. Klare Anweisungen zählen mehr. Wähle den Ton, mit dem du konsequent bleibst und der für dein Team passt.
 
 ### Funktionieren Prompts bei jedem Modell gleich?
 
-Die Gewohnheiten lassen sich gut übertragen, aber Modelle unterscheiden sich in Stil und Stärken. Wenn ein Prompt schwächelt, teste kleine Änderungen am konkreten Modell, das du nutzt.
+Die Gewohnheiten lassen sich gut übertragen, die Modelle unterscheiden sich aber in Stil und Stärken. Schwächelt ein Prompt, teste kleine Änderungen am konkreten Modell.
 
 ### Was ist der Unterschied zwischen System-Prompt und Nutzer-Prompt?
 
-Ein System-Prompt legt dauerhafte Regeln und die Rolle für die ganze Unterhaltung fest und stammt oft von der App oder dem Entwickler. Ein Nutzer-Prompt ist deine Anfrage im Moment. Beide zählen zum Kontextfenster.
+Ein System-Prompt legt dauerhafte Regeln und Rolle für das ganze Gespräch fest und stammt oft von der App oder dem Entwickler. Ein Nutzer-Prompt ist deine Bitte im Moment. Beide zählen zum Kontextfenster.
 
-### Kann KI meine Prompts schreiben?
+### Kann die KI meine Prompts schreiben?
 
 Ja. Du kannst ein Modell bitten, aus einer groben Idee einen strukturierten Prompt zu machen oder dir zuerst Rückfragen zu stellen. Prüfe das Ergebnis und teste es, bevor du dich darauf verlässt.

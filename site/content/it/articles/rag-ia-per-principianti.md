@@ -1,89 +1,64 @@
 ---
 id: rag
-title: RAG IA per principianti: dai all'IA i tuoi documenti
-description: Cos'è il RAG (retrieval-augmented generation), come funziona, quando preferirlo al fine-tuning e come costruire una prima versione semplice.
+title: RAG per principianti: le domande di un collega scettico
+description: Il RAG spiegato con le domande di un collega scettico: cos'è, quando evitarlo, come fallisce e come misurarne la qualità con un test semplice.
 date: 2026-11-22
 order: 5
 resource: rag
 related: context, caching, agents
 value: A measurable retrieval check, a decision table for paste vs RAG vs fine-tuning, and sourced failure modes.
 verified: 2026-12-02
+format: qa-interview
+opening: mistake
 ---
 
-Gli assistenti di IA sanno moltissime cose, ma non conoscono **i tuoi** documenti: il manuale della tua azienda, le schede dei tuoi prodotti, i tuoi appunti. Inoltre smettono di imparare a una certa data di addestramento. La **retrieval-augmented generation**, quasi sempre abbreviata in **RAG** (in italiano si può rendere come generazione aumentata dal recupero), è il modo più comune per colmare questa lacuna. Questa guida al RAG nell'IA spiega come funziona, da quali parti è composto, dove sbaglia e come costruire una piccola prima versione.
+L'errore più comune con il RAG è costruirlo troppo presto: un team mette in piedi un database vettoriale, una pipeline di embedding e uno script di suddivisione per un regolamento di tre pagine che sarebbe entrato tranquillamente nel prompt. L'errore opposto è altrettanto frequente: incollare mille pagine a ogni richiesta e poi stupirsi che sia lento, costoso e impreciso. Questa pagina è un colloquio a domande e risposte, costruito sulle obiezioni che un collega scettico di solito fa prima di approvare un progetto RAG. Le risposte sono brevi di proposito.
 
-## L'idea in una frase
+## Le basi
 
-RAG significa: **prima che il modello risponda, cerca le informazioni rilevanti in una fonte attendibile e inseriscile nel prompt**, così il modello risponde usando quel materiale e non solo la memoria.
+**D: Cos'è il RAG in una frase?**
+Prima che il modello risponda, il tuo software cerca il testo pertinente in una fonte fidata e lo mette nel prompt, così il modello risponde da quel materiale e non solo dalla memoria. Il nome sta per retrieval-augmented generation, cioè generazione aumentata dal recupero.
 
-È come un esame a libro aperto. Chi scrive la risposta è sempre lo studente (il modello), ma può prima consultare il manuale, e tu puoi vedere quali pagine ha usato.
+**D: Perché non incollare semplicemente tutti i documenti nel prompt?**
+Se ci stanno, fai proprio così. Ogni modello ha una [finestra di contesto](@guide:context) limitata e, anche quando una grande raccolta ci sta, inviarla tutta a ogni domanda è lento, costoso e può seppellire il passaggio giusto. Il RAG invia per ogni domanda solo i pochi pezzi più pertinenti.
 
-## Perché non incollare semplicemente tutto nel prompt?
-
-Se il materiale è breve, puoi farlo e dovresti farlo. Per una policy di 3 pagine, incollarla è più semplice che costruire qualcosa. Il problema nasce quando il materiale è grande. Ogni modello ha una [finestra di contesto](@guide:context) limitata e, anche quando una grande raccolta ci sta, inviarla tutta a ogni domanda è lento e costoso e può seppellire la parte rilevante. Il RAG risolve il problema inviando solo i **pochi pezzi più pertinenti** per ogni domanda.
-
-## Come funziona il RAG: la pipeline
-
-Un tipico sistema RAG ha due fasi.
-
-### Fase 1: preparare la conoscenza (si fa in anticipo)
-
-1. **Raccogli** i documenti: PDF, pagine web, pagine di wiki, ticket di assistenza, appunti.
-2. **Puliscili**: elimina menu, duplicati e rumore evidente.
-3. **Dividili in chunk**: spezza ogni documento in brani, per esempio di poche centinaia di parole ciascuno, spesso con una piccola sovrapposizione per non tagliare a metà le idee. Dividere lungo confini naturali come titoli e paragrafi di solito funziona meglio che tagliare a lunghezza fissa.
-4. **Crea gli embedding**: un modello di embedding trasforma ogni chunk in un elenco di numeri che ne cattura il significato. I chunk su argomenti simili finiscono con numeri simili.
-5. **Archivia** gli embedding e il testo originale in un **database vettoriale** o in un indice di ricerca. Molti database generalisti supportano ormai anche la ricerca vettoriale.
-
-### Fase 2: rispondere a una domanda (ogni volta che qualcuno chiede)
-
-1. **Calcola l'embedding della domanda** con lo stesso modello di embedding.
-2. **Recupera** i chunk i cui embedding sono più vicini alla domanda. Si chiama ricerca per similarità.
-3. **Costruisci il prompt**: istruzioni, chunk recuperati e domanda.
-4. **Genera** la risposta, idealmente con riferimenti a quali chunk sono stati usati.
+**D: Quali sono le parti in movimento?**
+Due fasi. In anticipo raccogli, ripulisci, dividi in blocchi (chunk), calcoli gli embedding e archivi i documenti. Per ogni domanda calcoli l'embedding della domanda, recuperi i blocchi più vicini, costruisci il prompt e generi.
 
 ```
-domanda -> embedding -> ricerca nell'indice -> chunk migliori
-                                               |
-   prompt = istruzioni + chunk + domanda -> modello -> risposta + fonti
+domanda -> embedding -> ricerca nell'indice -> blocchi migliori
+                                                   |
+     prompt = istruzioni + blocchi + domanda -> modello -> risposta + fonti
 ```
 
-## Gli embedding in parole semplici
+**D: Cos'è davvero un embedding?**
+Un elenco di numeri che colloca un pezzo di testo su una mappa dei significati. "Come reimposto la password?" e "Ho dimenticato le credenziali di accesso" finiscono vicine pur condividendo poche parole. Per questo il recupero trova passaggi che la ricerca per parole chiave perde. Molti sistemi in produzione uniscono le due cose, spesso chiamata ricerca ibrida, così codici prodotto e altri termini esatti trovano comunque corrispondenza.
 
-Un embedding è un modo per collocare il testo su un'enorme mappa invisibile, in modo che testi dal significato simile stiano vicini. "Come reimposto la password?" e "Ho dimenticato il mio login" stanno vicine anche se hanno poche parole in comune. Per questo il RAG riesce a trovare passaggi rilevanti anche quando la formulazione è diversa, cosa che la sola ricerca per parole chiave spesso non riesce a fare.
+## Le obiezioni dello scettico
 
-Molti sistemi in produzione combinano entrambi gli approcci: la ricerca per parole chiave per termini esatti come i codici prodotto e la ricerca per embedding per il significato. Spesso si chiama **ricerca ibrida**.
-
-## RAG o fine-tuning
-
-Spesso ci si chiede se convenga "addestrare il modello sui nostri dati". Fine-tuning e RAG risolvono problemi diversi.
+**D: Il fine-tuning non è il modo "giusto" per insegnare al modello i nostri dati?**
+Di solito no, per i fatti. Il fine-tuning cambia comportamento e stile; non ti dà una conoscenza affidabile, citabile e facile da aggiornare.
 
 | | RAG | Fine-tuning |
 | --- | --- | --- |
-| Ideale per | Fatti, documenti, informazioni che cambiano spesso | Stile, formato, comportamenti specializzati |
-| Aggiornare la conoscenza | Sostituire o aggiungere documenti | Riaddestrare il modello |
+| Ideale per | Fatti, documenti, informazioni che cambiano | Stile, formato, comportamenti specializzati |
+| Aggiornare la conoscenza | Sostituisci o aggiungi documenti | Riaddestri il modello |
 | Può mostrare le fonti | Sì | Non in modo naturale |
-| Impegno di avvio | Moderato | Più alto |
-| Rischio di risposte obsolete | Basso se l'indice viene aggiornato | Più alto |
+| Impegno di avvio | Moderato | Maggiore |
 
-Per "rispondere a domande a partire dai nostri documenti", il RAG è di solito la prima scelta giusta.
+**D: Il RAG elimina le allucinazioni?**
+No. Le riduce ancorando la risposta al testo fornito. I modelli possono comunque fraintendere un passaggio, fondere male due passaggi o rispondere oltre ciò che il testo dice. Per il quadro generale vedi la guida alle [allucinazioni](@guide:hallucination).
 
-## Dove il RAG sbaglia
+**D: Posso fidarmi se la risposta cita una fonte?**
+Solo se controlli che il passaggio citato sostenga davvero l'affermazione. Una citazione dimostra cosa è stato recuperato, non che il modello l'abbia letto bene. Controlla a campione le citazioni a mano.
 
-Il RAG non garantisce precisione in automatico. La maggior parte dei fallimenti dipende da poche cause:
-
-- **Chunk fatti male.** Se un chunk taglia a metà una tabella o perde il suo titolo, il modello vede un testo confuso.
-- **Recupero sbagliato.** Il passaggio giusto esiste ma non è tra i primi risultati. Tra i rimedi: un chunking migliore, la ricerca ibrida e il riordino dei risultati con un altro modello (re-ranking).
-- **Troppo contesto o troppo poco.** Recuperare dieci chunk solo vagamente affini può distrarre il modello. Recuperarne uno può far perdere la risposta.
-- **Il modello ignora le fonti.** Diglielo in modo esplicito: rispondi solo in base ai passaggi forniti e di' "non lo so" se la risposta non c'è.
-- **Documenti obsoleti o contraddittori.** Vecchie versioni di una policy nell'indice portano a risposte vecchie. Tieni aggiornato l'indice ed etichetta le versioni.
-- **Esposizione di dati sensibili.** Se le domande di tutti gli utenti cercano nello stesso indice, assicurati che le regole di accesso siano rispettate, così ciascuno recupera solo ciò che può vedere.
-
-## Un'istruzione semplice per la fase di generazione
+**D: Quale istruzione conviene per la fase di generazione?**
+Qualcosa di secco:
 
 ```
 Rispondi alla domanda usando solo i passaggi qui sotto.
-Se i passaggi non contengono la risposta, di' che non l'hai trovata.
-Dopo ogni affermazione, cita il numero del passaggio, per esempio [2].
+Se i passaggi non contengono la risposta, dì che non l'hai trovata.
+Dopo ogni affermazione cita il numero del passaggio, per esempio [2].
 
 Passaggi:
 [1] ...
@@ -92,109 +67,119 @@ Passaggi:
 Domanda: ...
 ```
 
-Questo singolo prompt previene molte [allucinazioni](@guide:hallucination) e rende le risposte più facili da verificare.
+**D: È privato?**
+Dipende da dove sono archiviati documenti ed embedding e da quali servizi li elaborano. Leggi le politiche sui dati di ciascun provider e mantieni i controlli di accesso. Per le basi vedi anche come [usare l'IA in sicurezza](@guide:safety).
 
-## Come costruire il tuo primo RAG, passo dopo passo
+## Le decisioni
 
-1. **Scegli un caso d'uso piccolo e reale**: per esempio una FAQ di 30 pagine o una cartella di manuali di prodotto.
-2. **Scrivi 20 domande di prova** con le risposte corrette e le pagine in cui si trovano. È il tuo insieme di valutazione.
-3. **Parti da una configurazione semplice**: dividi per titoli, calcola gli embedding con un modello ospitato, archivia in un vector store leggero o anche in un file locale per un prototipo.
-4. **Recupera i 3-5 chunk migliori** e usa l'istruzione qui sopra.
-5. **Esegui le tue 20 domande** e segna ogni risposta come corretta, parzialmente corretta o sbagliata. Annota se l'errore è stato di recupero o di generazione.
-6. **Migliora una cosa alla volta**: dimensione dei chunk, ricerca ibrida, re-ranking, formulazione del prompt.
-7. **Mostra le fonti agli utenti** e prevedi un modo per segnalare le risposte sbagliate.
+**D: Quando conviene saltare il RAG?**
+Quando il materiale ci sta comodamente nel prompt (magari con il [prompt caching](@guide:caching) per tenere economiche le letture ripetute), quando il compito è ragionare o scrivere e non cercare fatti, o quando la conoscenza è abbastanza piccola e stabile da stare nelle istruzioni.
 
-Esistono framework e servizi gestiti che automatizzano buona parte del lavoro, e diversi prodotti di IA includono funzioni integrate di "chatta con i tuoi file". Sono un buon modo per imparare il concetto prima di scrivere codice.
+**D: Come scelgo tra incollare, RAG e fine-tuning?**
 
-## Quando non ti serve il RAG
-
-- Il materiale sta comodamente nel prompt, magari con il [prompt caching](@guide:caching) per rendere economiche le letture ripetute.
-- Il compito richiede ragionamento o scrittura, non la ricerca di fatti.
-- La conoscenza è abbastanza piccola e stabile da essere inclusa nelle istruzioni.
-
-## RAG e agenti
-
-Un [agente di IA](@guide:agents) può usare il recupero come uno dei suoi strumenti, decidendo quando cercare, cosa cercare e se cercare di nuovo quando i primi risultati sono deboli. Molti sistemi moderni sono un misto delle due idee.
-
-## Approfondimento per esperti: rendere misurabile il recupero
-
-Questo articolo è la guida ai concetti. Qui si tratta di decidere e di controllare.
-
-**Schema decisionale**
-
-| La tua situazione | Prova prima | Compromesso |
+| La tua situazione | Prova per prima | Compromesso |
 | --- | --- | --- |
-| Poche decine di pagine, che cambiano di rado | Incolla tutto e usa la cache ([prompt caching](@guide:caching)) | Semplice, ma il costo cresce a ogni domanda |
-| Centinaia di pagine, che cambiano ogni settimana | RAG con ricerca ibrida | Chunking, indicizzazione e valutazione sono a tuo carico |
+| Poche decine di pagine, raramente modificate | Incolla tutto e usa la cache | Semplice, ma il costo cresce a ogni domanda |
+| Centinaia di pagine, aggiornate ogni settimana | RAG con ricerca ibrida | Gestisci tu suddivisione, indice e valutazione |
 | Le risposte richiedono uno stile aziendale, non fatti | Prompt migliori, poi fine-tuning | Il fine-tuning non aggiunge fatti affidabili e citabili |
 
-**Un controllo minimo del recupero (circa 15 righe).** Presuppone `pip install sentence-transformers numpy`; il nome del modello è una piccola scelta comune, quindi consulta la [documentazione di Sentence Transformers](https://www.sbert.net/) per le opzioni attuali.
+**D: Che rapporto c'è tra RAG e agenti?**
+Un [agente IA](@guide:agents) può usare il recupero come uno dei suoi strumenti, decidendo quando cercare, cosa cercare e se cercare di nuovo quando i risultati sono deboli. Molti sistemi moderni mescolano le due cose.
+
+## Come fallisce
+
+**D: Perché i sistemi RAG danno risposte sbagliate?**
+Soprattutto per cinque motivi, grosso modo nell'ordine in cui conviene controllarli:
+
+- Blocchi sbagliati: un blocco taglia a metà una tabella o perde il titolo.
+- Recupero sbagliato: il passaggio giusto esiste ma non è tra i primi risultati. Aiutano una suddivisione migliore, la ricerca ibrida e il re-ranking.
+- Quantità di contesto sbagliata: dieci blocchi vagamente pertinenti distraggono, uno solo può non contenere la risposta.
+- Il modello ignora le fonti: digli esplicitamente di rispondere solo da quelle.
+- Documenti obsoleti o in contraddizione: vecchie versioni di un regolamento nell'indice producono risposte vecchie.
+
+**D: E il controllo degli accessi?**
+Filtra in base ai permessi di chi chiede prima del recupero, non dopo la generazione. Altrimenti un utente può ricevere testo che non dovrebbe vedere.
+
+## Approfondimento: rendere misurabile il recupero
+
+**D: Come faccio a sapere se il mio recupero è buono?**
+Misuralo prima di toccare il prompt. Lo schema qui sotto presuppone `pip install sentence-transformers numpy`. Il modello indicato è una comune opzione piccola e multilingue, adatta all'italiano: controlla la [documentazione di Sentence Transformers](https://www.sbert.net/) per le scelte attuali.
 
 ```python
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
-chunks = ["...testo del chunk 0...", "...testo del chunk 1..."]   # i tuoi chunk
-tests = [("Come reimposto la password?", 0)]                    # (domanda, indice del chunk giusto)
+blocchi = ["...testo del blocco 0...", "...testo del blocco 1..."]   # i tuoi blocchi
+prove = [("Come reimposto la password?", 0)]    # (domanda, indice del blocco giusto)
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
-emb = model.encode(chunks, normalize_embeddings=True)   # vettori unitari: prodotto scalare = coseno
+modello = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
+emb = modello.encode(blocchi, normalize_embeddings=True)   # vettori unitari: prodotto scalare = coseno
 
-hits = 0
-for domanda, giusto in tests:
-    q = model.encode([domanda], normalize_embeddings=True)[0]
+successi = 0
+for domanda, giusto in prove:
+    q = modello.encode([domanda], normalize_embeddings=True)[0]
     top3 = np.argsort(-(emb @ q))[:3]
-    hits += giusto in top3
-print(f"hit rate@3: {hits}/{len(tests)}")
+    successi += giusto in top3
+print(f"hit rate@3: {successi}/{len(prove)}")
 ```
 
-Eseguilo sulle tue 20 domande. Se il chunk giusto non compare nei primi 3, correggi il recupero prima di toccare il prompt. Il numero che stampa è tuo, non un benchmark.
+Eseguilo su 20 domande scritte da te. Se il blocco giusto non compare nei primi 3, sistema prima il recupero. Il numero che stampa è tuo, non un benchmark.
 
-**Modalità di errore da conoscere**
+**D: Quali modi di fallire preoccupano gli esperti?**
 
-- **Chunk orfani.** Un chunk che dice "il fatturato è cresciuto del 3%" non nomina l'azienda. L'articolo di Anthropic sul [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) antepone a ogni chunk una breve spiegazione; sui propri insiemi di test riporta che i fallimenti nei primi 20 risultati scendono dal 5,7% al 2,9% in combinazione con la ricerca per parole chiave (i tuoi risultati saranno diversi).
-- **Bias di posizione.** I modelli usano in modo meno affidabile le informazioni a metà di input lunghi rispetto a inizio e fine ([Liu e colleghi](https://arxiv.org/abs/2307.03172)). Metti per primi i chunk migliori e tieni basso il numero.
-- **Documenti avvelenati.** Una pagina recuperata può contenere istruzioni rivolte al modello. Tratta il testo recuperato come dato e segui le [indicazioni OWASP sulla prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilegi minimi, contenuti non fidati etichettati come tali, approvazione umana per le azioni rischiose.
-- **Fughe di accesso.** Filtra in base ai permessi di chi chiede prima del recupero, non dopo la generazione.
+- **Blocchi orfani.** Un blocco che dice "il fatturato è cresciuto del 3%" non nomina l'azienda. L'articolo di Anthropic sul [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) antepone a ogni blocco una breve spiegazione; sui propri set di test riporta che i fallimenti di recupero nei primi 20 scendono dal 5,7% al 2,9% in combinazione con la ricerca per parole chiave (i tuoi risultati saranno diversi).
+- **Bias di posizione.** I modelli usano in modo meno affidabile le informazioni a metà di un input lungo rispetto a inizio o fine ([Liu et al.](https://arxiv.org/abs/2307.03172)). Metti i blocchi migliori per primi e tieni il numero basso.
+- **Documenti avvelenati.** Una pagina recuperata può contenere istruzioni rivolte al modello. Tratta il testo recuperato come dati e segui le [indicazioni OWASP sulla prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilegi minimi, contenuto non fidato etichettato, approvazione umana per le azioni a rischio.
 
-**Quando questi consigli NON valgono.** Se l'intero corpus sta in un solo prompt, salta la pipeline. Se le domande richiedono di ragionare su molti documenti insieme (per esempio "riassumi tutti i contratti"), il semplice recupero top-k è poco adatto: valuta una ricerca ad agente o riassunti preparati in anticipo. L'idea originale è in [Lewis e colleghi (2020)](https://arxiv.org/abs/2005.11401); consideralo un riferimento di fondo, non una ricetta.
+**D: Quando tutto questo NON vale?**
+Se l'intero corpus entra in un solo prompt, salta la pipeline. Se le domande richiedono ragionamento su molti documenti insieme (per esempio "riassumi tutti i contratti"), il semplice recupero dei primi k blocchi non è adatto: valuta una ricerca di tipo agente o riassunti preparati in anticipo. L'idea originale è in [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); consideralo un riferimento di base, non una ricetta.
+
+## La tua prima costruzione, in sette righe
+
+1. Scegli un caso d'uso reale e piccolo, per esempio una FAQ di 30 pagine.
+2. Scrivi 20 domande di prova con la risposta corretta e le pagine in cui si trova.
+3. Dividi per titoli, calcola gli embedding, archivia in un indice leggero.
+4. Recupera i 3-5 blocchi migliori e usa l'istruzione qui sopra.
+5. Segna ogni risposta come corretta, parziale o sbagliata, e annota se ha fallito il recupero o la generazione.
+6. Cambia una cosa alla volta: dimensione dei blocchi, ricerca ibrida, re-ranking, formulazione.
+7. Mostra le fonti agli utenti e dai loro un modo per segnalare le risposte sbagliate.
+
+Usa la [checklist di partenza gratuita](@res:rag) qui sotto quando pianifichi il tuo primo progetto.
 
 ## Punti chiave da ricordare
 
-- Il RAG recupera prima il testo rilevante, poi chiede al modello di rispondere a partire da esso.
-- La pipeline: dividere in chunk, creare embedding, archiviare, recuperare, generare con citazioni.
-- È meglio del fine-tuning per fatti che cambiano e può mostrare le fonti.
-- La qualità dipende soprattutto da chunking, recupero e istruzioni chiare.
+- Il RAG recupera prima il testo pertinente, poi chiede al modello di rispondere da quello.
+- Saltalo quando il materiale sta nel prompt.
+- Batte il fine-tuning per i fatti che cambiano e può mostrare le fonti.
+- La qualità dipende soprattutto da suddivisione, recupero e istruzioni secche.
 - Prova con un insieme fisso di domande prima di fidarti.
 
-Usa la [checklist gratuita di partenza sul RAG](@res:rag) quando pianifichi il tuo primo progetto.
-
-### Fonti (controllate il 2026-12-02)
+**Fonti (controllate il 2026-12-02)**
 
 - [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
 - [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
 - [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- [Documentazione di Sentence Transformers](https://www.sbert.net/)
+- [Sentence Transformers documentation](https://www.sbert.net/)
 
 ## Domande frequenti
 
 ### Cosa significa RAG?
 
-Retrieval-augmented generation: la generazione del modello viene arricchita con informazioni recuperate.
+Retrieval-augmented generation: la generazione del modello è aumentata da informazioni recuperate.
 
 ### Il RAG elimina del tutto le allucinazioni?
 
-No. Le riduce ancorando le risposte al testo fornito, ma i modelli possono comunque fraintendere o generalizzare troppo. Citazioni, istruzioni rigorose e valutazione aiutano.
+No. Le riduce ancorando le risposte al testo fornito, ma i modelli possono comunque fraintendere o generalizzare troppo. Aiutano citazioni, istruzioni rigide e valutazione.
 
 ### Mi serve un database vettoriale?
 
-Per un piccolo prototipo non necessariamente. Può bastare un semplice file o un indice in memoria. Per raccolte grandi o aggiornate di frequente è pratico un database vettoriale o un database con ricerca vettoriale.
+Per un piccolo prototipo, non necessariamente: può bastare un file semplice o un indice in memoria. Per raccolte grandi o aggiornate di frequente è pratico un database vettoriale o un database con ricerca vettoriale.
 
-### Quanto devono essere grandi i chunk?
+### Quanto grandi devono essere i blocchi?
 
-Non esiste un numero universale. Molti progetti partono da poche centinaia di parole e correggono dopo i test. Rispetta i confini naturali come i titoli e prova più dimensioni sul tuo insieme di domande.
+Non esiste un numero universale. Molti progetti partono da alcune centinaia di parole e correggono dopo i test. Rispetta i confini naturali come i titoli e prova diverse dimensioni sul tuo insieme di domande.
 
 ### Il RAG è privato?
 
-Dipende da dove sono archiviati i tuoi documenti e gli embedding e da quali servizi li elaborano. Leggi le politiche sui dati di tutti i provider coinvolti e mantieni attivi i controlli di accesso.
+Dipende da dove sono archiviati documenti ed embedding e da quali servizi li elaborano. Leggi le politiche sui dati di tutti i provider coinvolti e mantieni i controlli di accesso.

@@ -91,7 +91,7 @@ The original RAG paper, [Lewis et al. 2020](https://arxiv.org/abs/2005.11401), f
 
 **Failure modes:** fine-tuning on facts that change monthly; RAG over messy documents with no test of retrieval quality; no held-out test set, so gains are imagined; changing prompt, retrieval and model at once so nothing can be attributed; and fine-tuning a model that the provider is retiring. Check availability: the OpenAI guide notes a cut-off date for new training jobs for existing eligible customers.
 
-**When this does NOT apply:** tiny volumes where any engineering costs more than the tokens saved, or regulated settings where policy dictates the approach. For retrieval details, see the hands-on RAG tutorial and the [context window guide](https://aistepguide.com/guides/context-window-explained/).
+**When this does NOT apply:** tiny volumes where any engineering costs more than the tokens saved, or regulated settings where policy dictates the approach. For retrieval details, see the [hands-on RAG tutorial](https://aistepguide.com/guides/rag-hands-on-tutorial/) and the [context window guide](https://aistepguide.com/guides/context-window-explained/).
 
 Want a printable version of the tree? Download the free [Prompt, RAG or Fine-Tune decision sheet](https://aistepguide.com/resources/prompt-rag-finetune-decision-sheet/) and keep it beside your test cases.
 

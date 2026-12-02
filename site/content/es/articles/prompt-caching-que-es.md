@@ -1,147 +1,154 @@
 ---
 id: caching
-title: Prompt caching: qué es y cómo pagar menos por lo repetido
-description: Qué es el prompt caching: cómo los proveedores de IA reutilizan la entrada repetida, por qué reduce costo y latencia y cómo ordenar tus prompts.
+title: Prompt caching en 45 minutos: pruébalo con un script
+description: Mini proyecto de prompt caching: un script en Python que escribe, acierta y rompe la caché para que veas el ahorro real y calcules tu punto de equilibrio.
 date: 2026-11-20
 order: 3
 resource: caching
 related: tokens, context, claude-code
 value: Adds a break-even calculation from published price multipliers, a correct cache_control snippet and a hit-rate debugging runbook.
 verified: 2026-12-02
+format: mini-project
+opening: quote-from-docs
 ---
 
-Si desarrollas con API de IA, o usas herramientas construidas sobre ellas, quizá hayas notado que la mayoría de las solicitudes repiten el mismo bloque grande de texto: instrucciones largas, una guía de estilo, un resumen del código fuente, un documento de referencia. Pagas por procesar ese texto idéntico una y otra vez. El **prompt caching** es una función que ofrecen varios proveedores para que la parte repetida se reutilice en lugar de recalcularse, lo que puede reducir tanto el costo como el tiempo de espera.
+La documentación de prompt caching de Anthropic dice, en esencia (es nuestra paráfrasis), que el proveedor puede reutilizar un prefijo guardado de tu prompt en lugar de procesarlo otra vez, y que el informe de uso te indica cuánto se escribió y cuánto se leyó. Las guías de OpenAI y de Google describen la misma idea con sus propios detalles. Leerlo es fácil de asentir. Ver cómo cambian los números en tu propia pantalla es mejor.
 
-Esta guía explica la idea sin suponer que eres desarrollador y después muestra qué cambia si lo eres.
+En este mini proyecto vas a construir un script pequeño en Python, ejecutarlo cuatro veces y observar cómo la caché se escribe, acierta, se rompe y se recupera. Calcula entre 30 y 45 minutos y unos pocos centavos de uso de API. Necesitas una clave de API de Anthropic en el entorno y Python 3. Si solo usas aplicaciones de chat, no controlas el caching (las herramientas que usas pueden aplicarlo por detrás), pero el modelo mental de abajo te sirve igual para ordenar prompts largos.
 
-## El problema que resuelve el caching
+## Por qué molestarse: el problema en un párrafo
 
-Un modelo de lenguaje lee toda su entrada cada vez que le envías una solicitud. Imagina un bot de atención al cliente cuyas instrucciones ocupan 6000 tokens, seguidas de una pregunta de cliente de 50 tokens. Sin caching, cada una de las mil preguntas diarias obliga al modelo a procesar unos 6050 tokens, y el 99 por ciento de ellos es idéntico en todas.
+Un modelo de lenguaje lee toda su entrada en cada petición. Imagina un bot de atención al cliente con 6000 tokens de instrucciones y una pregunta de 50 tokens. Sin caching, cada una de las mil preguntas diarias hace que el modelo procese unos 6050 tokens, y el 99 % es idéntico. La entrada se factura por [token](@guide:tokens) y, además, una entrada larga tarda más en procesarse. Con caching, el proveedor guarda durante un tiempo limitado el estado ya procesado del **comienzo** de tu prompt. Si la siguiente petición empieza exactamente con el mismo texto, carga ese estado y solo procesa la parte nueva. La respuesta es el mismo tipo de respuesta: el caching cambia cómo se procesa y se factura la entrada, no el comportamiento del modelo.
 
-Esa repetición cuesta dinero, porque la entrada se factura por [token](@guide:tokens), y cuesta tiempo, porque procesar una entrada larga tarda más que procesar una corta.
+## El proyecto, hito a hito
 
-## Qué hace realmente el prompt caching
-
-Cuando el proveedor procesa tu prompt, construye una representación interna de ese texto. Con el caching, el proveedor puede **guardar ese estado ya procesado para el comienzo de tu prompt** durante un período breve. Si tu siguiente solicitud empieza exactamente con el mismo texto, el proveedor carga el estado guardado en lugar de recalcularlo y solo procesa la parte nueva.
-
-Puntos clave:
-
-- La coincidencia debe producirse al **comienzo** del prompt y ser **idéntica**, carácter por carácter. Esto se llama coincidencia de prefijo.
-- El estado guardado es temporal. Los proveedores lo conservan durante un tiempo limitado, a menudo minutos, y renuevan ese plazo cuando se reutiliza. Las duraciones exactas varían y a veces son configurables, así que lee la documentación.
-- La respuesta que obtienes es del mismo tipo que la que obtendrías sin caching. El caching es una optimización de cómo se procesa la entrada, no un cambio en el comportamiento del modelo.
-
-## Cómo suelen funcionar los precios
-
-Los detalles de precios cambian, así que toma esto como un patrón y confirma las cifras en la página de precios de tu proveedor.
-
-- La [documentación de prompt caching de Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) describe un **recargo por escribir** un prefijo (1,25 veces el precio base de entrada para la vida útil por defecto de 5 minutos, 2 veces para la opción de 1 hora) y un precio **mucho menor por leer** (0,1 veces por defecto, menos en algunos modelos), según la comprobación del 2026-12-02.
-- La [guía de prompt caching de OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) indica que el caching viene activado por defecto en los modelos compatibles y descuenta la entrada en caché hasta un 95 por ciento según el modelo.
-- La [documentación de caching de Gemini](https://aistudio.google.com/docs/caching) describe el caching implícito (activado por defecto, sin recargo de escritura) y el explícito, que gestionas tú, con precios reducidos en los aciertos.
-
-Como escribir puede costar un poco más, el caching compensa cuando el mismo prefijo se reutiliza varias veces dentro de la vida útil de la caché. Para un prompt que envías una sola vez, no sirve de nada.
-
-## Cuándo vale la pena usar caching
-
-Buenos candidatos:
-
-1. **Prompts de sistema largos** compartidos por todos los usuarios, como políticas, guías de tono y descripciones de herramientas.
-2. **Documentos de referencia** sobre los que se hacen muchas preguntas: un manual, un contrato, un artículo científico.
-3. **Ejemplos few-shot**, las entradas y salidas de muestra que incluyes para enseñar un formato.
-4. **Conversaciones de varios turnos y agentes**, donde la parte anterior de la conversación se repite en cada turno.
-5. **Grandes bases de código o de conocimiento** entregadas como contexto a un asistente de programación.
-
-Malos candidatos: prompts cortos, prompts que cambian por completo en cada solicitud y tareas puntuales.
-
-## Cómo estructurar los prompts para el caching
-
-Como solo se puede reutilizar un **prefijo** idéntico, el orden importa.
-
-**Pon primero el contenido estable y al final el contenido cambiante.**
+### Hito 0: preparación (5 minutos)
 
 ```
-[ estable ] instrucciones del sistema
-[ estable ] documentos de referencia
-[ estable ] ejemplos
-[ cambiante ] la pregunta actual del usuario
+pip install anthropic
+export ANTHROPIC_API_KEY="tu clave"   # nunca la pegues en el código ni en un chat
 ```
 
-Errores comunes que rompen la caché:
+Elige un nombre de modelo vigente de la lista de modelos de Anthropic y déjalo a mano. Abajo usamos un marcador a propósito, porque los nombres de modelos cambian.
 
-- Poner una marca de tiempo, un nombre de usuario o un ID aleatorio al principio del prompt.
-- Cambiar el orden de los ejemplos o de las herramientas entre solicitudes.
-- Hacer pequeñas ediciones en las instrucciones, que alteran el prefijo e inician una nueva entrada de caché.
-- Insertar un elemento cambiante en el medio y esperar que el texto posterior se reutilice. Todo lo que sigue a la primera diferencia se recalcula.
+**Resultado esperado:** `python -c "import anthropic"` no imprime nada y termina sin errores.
 
-## Longitud mínima y otros límites
+### Hito 1: construir un prefijo suficientemente largo (5 minutos)
 
-Los proveedores suelen exigir una longitud mínima del prompt para que el caching se aplique, y ese mínimo varía según el proveedor y el modelo. Los prompts muy cortos simplemente no se almacenan en caché. Los proveedores también limitan cuántos puntos de caché separados puedes marcar y cuánto tiempo viven las entradas. Consulta siempre la documentación vigente del modelo que usas, porque estos detalles se actualizan a menudo.
-
-## Caching en las herramientas que ya usas
-
-No hace falta llamar a una API para beneficiarte. Muchos asistentes de programación y herramientas basadas en chat usan caching entre bastidores para que las conversaciones largas y los contextos de proyecto grandes sigan siendo asequibles y ágiles. Incluso así, tus hábitos cuentan: mantener una descripción estable del proyecto al comienzo de tu contexto y evitar ediciones innecesarias en ella ayuda a esos sistemas a reutilizar lo que ya han procesado. Si usas un asistente como Claude Code, nuestra [guía para principiantes](@guide:claude-code) explica cómo encajan los archivos de proyecto y las sesiones.
-
-## Caching frente a otras ideas para ahorrar
-
-| Técnica | Qué ahorra | Contrapartida |
-| --- | --- | --- |
-| Prompt caching | Costo y tiempo de la entrada repetida | Requiere prefijos estables y almacenamiento temporal |
-| Prompts más cortos | Tokens de todo tipo | Menos detalle para el modelo |
-| Modelos más pequeños | Precio por token | Puede bajar la calidad en tareas difíciles |
-| [RAG](@guide:rag) | Evita enviar documentos enteros | Requiere montar un sistema de recuperación |
-| Resumir el historial | Tokens en chats largos | Se pierde algo de detalle |
-
-Estos enfoques se combinan bien. Un diseño habitual es un prompt de sistema en caché (más sobre [cómo escribir buenos prompts](@guide:prompts)), recuperación para los documentos relevantes y un resumen breve de los turnos anteriores.
-
-## Cómo comprobar que funciona
-
-Si usas una API, lee la información de uso que se devuelve con cada respuesta. Los proveedores indican cuántos tokens de entrada se escribieron en la caché, cuántos se leyeron de ella y cuántos se procesaron de forma normal. Si el número de "lectura" se queda en cero cuando esperas aciertos, lo más probable es que el prefijo cambie entre solicitudes o que el prompt sea más corto que el mínimo.
-
-## Para ir más a fondo
-
-**Cálculo del punto de equilibrio.** Supuestos: caché por defecto de Anthropic de 5 minutos, escritura a 1,25 veces y lectura a 0,1 veces el precio base de entrada (algunos modelos leen más barato), un prefijo de P tokens, N solicitudes dentro de la vida útil de la caché y acierto en todas. El costo, en unidades de P x precio base, es N sin caching y 1,25 + 0,1 x (N - 1) con caching. Para N = 2 son 1,35 frente a 2. Para N = 10, 2,15 frente a 10. Para N = 1, el caching cuesta 1,25 frente a 1, así que pierde. Si las solicitudes llegan con más de 5 minutos de diferencia, cada una paga de nuevo la escritura, y la opción de 1 hora (escritura a 2x) puede encajar mejor. Rehaz la cuenta con la lista de precios vigente de tu proveedor.
-
-**Ejemplo para copiar (API Messages de Anthropic, SDK de Python; revisa la documentación vigente para nombres de modelo y versiones).**
+Los proveedores exigen una longitud mínima antes de aplicar caching. Anthropic indica mínimos de entre 512 y 4096 tokens según el modelo, y los prompts más cortos se procesan sin caché y sin error. Así que haz claramente largo el bloque estable. Guarda esto como `cache_test.py`:
 
 ```python
+import sys, time
 import anthropic
 
 client = anthropic.Anthropic()  # lee ANTHROPIC_API_KEY del entorno
-resp = client.messages.create(
-    model="MODEL_ID_HERE",  # marcador: elige un modelo vigente
-    max_tokens=300,
-    system=[{
-        "type": "text",
-        "text": LONG_STABLE_INSTRUCTIONS,           # tu prefijo estable
-        "cache_control": {"type": "ephemeral"},     # punto de corte tras este bloque
-    }],
-    messages=[{"role": "user", "content": "Aquí va la pregunta que cambia"}],
-)
-print(resp.usage.cache_creation_input_tokens, resp.usage.cache_read_input_tokens, resp.usage.input_tokens)
+MODEL = "MODEL_ID_HERE"         # marcador: elige un modelo vigente
+
+SENTENCE = "Los reembolsos los revisa el equipo de soporte dentro del plazo de la política descrita en la sección cuatro. "
+STABLE = "Eres un asistente de soporte. Sigue esta política.\n" + SENTENCE * 400   # largo y nunca cambia
+
+def ask(question, prefix=STABLE):
+    resp = client.messages.create(
+        model=MODEL,
+        max_tokens=100,
+        system=[{
+            "type": "text",
+            "text": prefix,
+            "cache_control": {"type": "ephemeral"},   # punto de corte tras este bloque
+        }],
+        messages=[{"role": "user", "content": question}],
+    )
+    u = resp.usage
+    print("creados:", u.cache_creation_input_tokens or 0,
+          "| leídos:", u.cache_read_input_tokens or 0,
+          "| sin caché:", u.input_tokens)
+
+mode = sys.argv[1]
+if mode == "a":
+    ask("Resume la política en una frase.")
+elif mode == "b":
+    ask("¿Cómo se llama el plazo de revisión?")
+elif mode == "c":   # rompe el prefijo a propósito
+    ask("Resume la política en una frase.", prefix=f"Hora: {time.time()}\n" + STABLE)
 ```
 
-Ejecútalo dos veces en menos de cinco minutos. La primera llamada debería informar tokens de creación de caché y la segunda, tokens de lectura. Según la documentación, la entrada total es lectura + creación + tokens sin caché.
+**Resultado esperado:** el archivo se ejecuta sin errores de sintaxis. Reemplaza `MODEL_ID_HERE` antes del siguiente paso.
 
-**Guía de diagnóstico cuando los aciertos se quedan en cero:**
+### Hito 2: escribir la caché (5 minutos)
 
-1. ¿El prefijo supera la longitud mínima del modelo? Anthropic indica mínimos de 512 a 4096 tokens según el modelo, y los prompts más cortos se procesan sin caché y sin avisar.
-2. Compara los primeros 500 caracteres de dos solicitudes. Las marcas de tiempo y los ID suelen ser los culpables.
-3. ¿Cambian las definiciones de herramientas o su orden?
-4. ¿Pasó más tiempo que la vida útil de la caché entre las llamadas?
-5. En OpenAI, lee `cached_tokens` en los detalles de uso y valora una `prompt_cache_key` estable; las claves influyen en el enrutamiento, pero no garantizan un acierto.
+Ejecuta `python cache_test.py a`.
 
-**Seguridad y privacidad.** El contenido en caché sigue siendo tu dato. Lee las condiciones de retención de datos del proveedor y nunca pongas secretos de un usuario concreto en un prefijo compartido (más en [usar IA de forma segura](@guide:safety)).
+**Resultado esperado:** `creados` es un número grande (el tamaño de tu prefijo), `leídos` es 0 y `sin caché` es pequeño (solo tu pregunta). Según la documentación, la entrada total es la suma de leídos, creados y sin caché. La escritura puede costar un poco más que la entrada normal; es el precio de entrada.
 
-**Cuándo este consejo NO aplica.** Las aplicaciones de poco volumen, los prompts por debajo del mínimo y el tráfico repartido a lo largo de muchas horas apenas se beneficiarán. Quien usa una aplicación de chat no puede controlar nada de esto. Para ver dónde encajan los tokens en caché respecto a la ventana, consulta nuestra [guía de la ventana de contexto](@guide:context).
+### Hito 3: acertar la caché (5 minutos)
+
+Antes de que pasen cinco minutos, ejecuta `python cache_test.py b`. La pregunta es otra, pero el prefijo es idéntico.
+
+**Resultado esperado:** `leídos` queda ahora cerca del `creados` anterior, `creados` es 0 y `sin caché` sigue pequeño. Eso es un acierto de caché: pagaste la tarifa baja de lectura por la parte larga.
+
+### Hito 4: romperla a propósito (5 minutos)
+
+Ejecuta `python cache_test.py c`. Esto pone una marca de tiempo cambiante justo al principio.
+
+**Resultado esperado:** `leídos` vuelve a 0 y `creados` es grande otra vez. Un cambio mínimo al comienzo invalidó todo lo que viene después, porque la coincidencia debe ser al inicio e idéntica carácter por carácter (coincidencia de prefijo).
+
+El orden importa, así que este es el esquema que conviene mantener en proyectos reales:
+
+```
+[ estable ]   instrucciones del sistema
+[ estable ]   documentos de referencia
+[ estable ]   ejemplos
+[ variable ]  la pregunta actual del usuario
+```
+
+Otros saboteadores habituales: un nombre de usuario o un ID aleatorio arriba del todo, cambiar el orden de ejemplos o herramientas entre peticiones, ediciones mínimas en las instrucciones y un elemento variable en el medio (todo lo que sigue a la primera diferencia se recalcula).
+
+### Hito 5: calcula tu punto de equilibrio (5 a 10 minutos)
+
+Con los multiplicadores publicados por Anthropic, revisados el 2026-12-02 (escritura 1,25x para la duración predeterminada de 5 minutos, 2x para la opción de 1 hora, lectura 0,1x por defecto), el costo en unidades de tamaño del prefijo por precio base de entrada es:
+
+| Peticiones dentro de la vida de la caché (N) | Sin caching | Con caching |
+| --- | --- | --- |
+| 1 | 1 | 1,25 |
+| 2 | 2 | 1,35 |
+| 10 | 10 | 2,15 |
+
+La fórmula es `1,25 + 0,1 x (N - 1)`, suponiendo que todas las peticiones aciertan. Para prompts de una sola vez, el caching pierde. Si las peticiones llegan con más de 5 minutos de separación, cada una paga la escritura de nuevo y la opción de 1 hora puede encajar mejor. Rehaz las cuentas con la lista de precios vigente de tu proveedor. Otros proveedores difieren: la [guía de prompt caching de OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) dice que el caching viene activado por defecto en los modelos compatibles y que descuenta la entrada en caché hasta un 95 % según el modelo, y la [documentación de caché de Gemini](https://aistudio.google.com/docs/caching) describe un caching implícito (sin recargo de escritura) y otro explícito que gestionas tú.
+
+**Resultado esperado:** un valor de N a partir del cual el caching empieza a ganar para tu propio tráfico.
+
+## Si no funcionó: guía de diagnóstico
+
+Si `leídos` se queda en 0 cuando esperas aciertos, sigue este orden:
+
+1. ¿El prefijo supera la longitud mínima del modelo? Los prompts cortos no se cachean en silencio. Añade más frases repetidas y reintenta.
+2. Compara los primeros 500 caracteres de dos peticiones. Las marcas de tiempo y los ID son el culpable habitual.
+3. ¿Cambian las definiciones de herramientas, o su orden, entre llamadas?
+4. ¿Pasó más tiempo que la vida de la caché entre llamadas? Ejecuta a y luego b seguidas.
+5. ¿El bloque `cache_control` está en el último bloque estable, y el nombre del modelo es el mismo en ambas llamadas?
+6. En OpenAI, mira `cached_tokens` en los detalles de uso y considera una `prompt_cache_key` estable; las claves influyen en el enrutamiento pero no garantizan un acierto.
+
+## Para ir más a fondo
+
+**Dónde encaja el caching.** Es una palanca de costo entre varias. Los prompts más cortos ahorran tokens de todo tipo, los modelos más pequeños bajan el precio por token, el [RAG](@guide:rag) evita enviar documentos enteros y resumir el historial recorta los chats largos. Un diseño común combina un prompt de sistema cacheado, recuperación de documentos relevantes y un resumen breve de los turnos anteriores. Los tokens cacheados siguen ocupando la ventana: el caching cambia lo que pagas, no si cuentan. Mira nuestra [guía de la ventana de contexto](@guide:context).
+
+**Vida útil y límites.** El estado guardado es temporal, a menudo de minutos, y se renueva cuando se reutiliza. Los proveedores también limitan cuántos puntos de caché puedes marcar. Las duraciones y los mínimos cambian a menudo: lee la documentación vigente de tu modelo.
+
+**Caching que ya usas.** Muchos asistentes de programación lo aplican por detrás para que las sesiones largas sean asequibles. Mantener una descripción estable del proyecto al principio del contexto les ayuda a reutilizarla. Nuestra [guía de Claude Code](@guide:claude-code) explica cómo encajan los archivos de proyecto y las sesiones.
+
+**Seguridad y privacidad.** El contenido en caché sigue siendo tu dato. Lee las condiciones de retención de datos del proveedor y nunca pongas secretos de un usuario concreto en un prefijo compartido.
+
+**Cuándo esto NO aplica.** Las aplicaciones de poco volumen, los prompts por debajo del mínimo y el tráfico muy repartido a lo largo de las horas verán poco beneficio. Quien usa una aplicación de chat no controla nada de esto. Además, nuestros números salen de multiplicadores publicados y de un script ilustrativo; no medimos latencia, así que mide la tuya.
+
+Descarga la [lista de verificación gratuita de prompt caching](@res:caching) que aparece más abajo para auditar tus prompts antes de ponerlos en producción.
 
 ## Ideas clave
 
 - El prompt caching reutiliza la forma ya procesada de un prefijo de prompt idéntico.
-- Reduce el costo y la latencia del contenido repetido, no de los prompts únicos.
+- Reduce costo y latencia en el contenido repetido, no en prompts de una sola vez.
 - Pon el contenido estable primero y el variable al final.
-- No te fíes de precios ni límites de tiempo exactos que veas en un artículo. Consulta la documentación actual del proveedor.
-- Verifica con los informes de uso que realmente se producen aciertos de caché.
-
-Descarga la [lista de verificación gratuita de prompt caching](@res:caching) de más abajo para revisar tus propios prompts antes de ponerlos en producción.
+- No te fíes de precios ni tiempos exactos de un artículo: consulta la documentación vigente del proveedor.
+- Verifica con las cifras de uso que hay aciertos de caché, como en los hitos 2 a 4.
 
 **Fuentes (revisadas el 2026-12-02)**
 
@@ -152,22 +159,22 @@ Descarga la [lista de verificación gratuita de prompt caching](@res:caching) de
 
 ## Preguntas frecuentes
 
-### ¿El prompt caching cambia las respuestas que obtengo?
+### ¿El prompt caching cambia las respuestas que recibo?
 
-No. Cambia cómo se procesa y se factura la entrada, no lo que se le pregunta al modelo. No debería afectar a la calidad de la respuesta.
+No. Cambia cómo se procesa y se factura la entrada, no lo que se le pregunta al modelo. No debería afectar la calidad de la salida.
 
 ### ¿Cuánto dura un prompt en caché?
 
-Depende del proveedor y de la configuración. Muchas cachés duran unos minutos y se renuevan cada vez que se usan, y algunos proveedores ofrecen opciones más largas. Consulta la documentación para conocer las cifras exactas.
+Depende del proveedor y de la configuración. Muchas cachés duran unos minutos y se renuevan cada vez que se usan, y algunos proveedores ofrecen opciones más largas. Consulta la documentación para las cifras exactas.
 
 ### ¿Necesito ser desarrollador para usarlo?
 
-El control directo requiere acceso a la API. Las personas que no programan se benefician de forma indirecta, porque muchos productos de IA usan caching internamente.
+El control directo requiere acceso a la API. Quienes no programan se benefician de forma indirecta, porque muchos productos de IA usan caching internamente.
 
-### ¿Es lo mismo el caching que una memoria del modelo sobre mí?
+### ¿El caching es lo mismo que el modelo me recuerde?
 
-No. El caching es una optimización temporal del rendimiento sobre texto idéntico. No es una memoria sobre ti ni sobre tus chats anteriores.
+No. El caching es una optimización temporal de rendimiento sobre texto idéntico. No es memoria de ti ni de tus chats anteriores.
 
 ### ¿Qué rompe un acierto de caché?
 
-Cualquier cambio en el prefijo: una redacción distinta, contenido reordenado, una marca de tiempo nueva o un modelo o una lista de herramientas diferente. Mantén estable el comienzo del prompt.
+Cualquier cambio en el prefijo: otra redacción, contenido reordenado, una marca de tiempo nueva o un modelo o una lista de herramientas distintos. Mantén estable el comienzo del prompt.

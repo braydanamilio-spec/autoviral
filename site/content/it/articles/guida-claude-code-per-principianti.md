@@ -1,131 +1,58 @@
 ---
 id: claude-code
-title: Claude Code per principianti: guida alla prima sessione
-description: Cos'è Claude Code, come installarlo e avviarlo, i comandi e le abitudini che contano di più e come restare al sicuro mentre modifica i tuoi file.
+title: Claude Code: mini-progetto per la prima sessione
+description: Un mini-progetto di 45 minuti per installare Claude Code, fargli spiegare un progetto e rivedere una piccola modifica testata, con permessi e rimedi.
 date: 2026-11-24
 order: 7
 resource: claude-code
 related: agents, context, prompts
-seo_title: Claude Code per principianti: guida alla prima sessione
+seo_title: Claude Code: mini-progetto per la prima sessione
 value: A verified install path, a CLAUDE.md template, and allow/deny permission rules with their precedence.
 verified: 2026-12-02
+format: mini-project
+opening: generic-you-situation
 ---
 
-Claude Code è l'assistente per la programmazione di Anthropic. Questa guida usa la versione da terminale (esiste anche nell'app desktop, sul web e negli IDE). A differenza di una finestra di chat, in cui copi e incolli pezzi di codice avanti e indietro, può **leggere il tuo progetto, modificare i file, eseguire comandi e test** e spiegarti che cosa ha fatto, chiedendoti sempre il permesso per le azioni importanti. Questa guida raccoglie ciò che ti serve per una prima sessione serena e produttiva. Funzioni e comandi cambiano spesso, quindi considera la documentazione ufficiale la fonte di verità e usa questo testo come una mappa.
+Hai un terminale aperto e una cartella di codice che capisci solo a metà. Hai sentito dire che un assistente di programmazione può leggere il progetto, modificare i file ed eseguire i test al posto tuo, e vorresti provarlo senza mettere a rischio il tuo lavoro. Questo mini-progetto nasce per quel momento. In circa 45 minuti installerai Claude Code, gli farai spiegare un progetto, aggiungerai una piccola modifica testata e ne rivedrai tu stesso il risultato. Funzioni e comandi cambiano spesso: considera la documentazione ufficiale la fonte di verità e questa pagina una mappa.
 
-## Che cos'è Claude Code e che cosa non è
+**Che cosa costruirai:** una piccola modifica testata in un repository Git usa e getta, più un breve CLAUDE.md e due regole di permesso.
 
-Claude Code è un [agente di IA](@guide:agents) specializzato nel lavoro sul software. Descrivi un obiettivo in linguaggio naturale e Claude Code decide quali file aprire, che cosa cambiare e quali comandi eseguire, ripetendo il ciclo finché ritiene di aver finito.
+**Tempo:** da 30 a 60 minuti. **Che cosa ti serve:** un terminale (macOS, Linux oppure Windows con una configurazione supportata), Git e un account che includa Claude Code. Secondo la [guida rapida](https://code.claude.com/docs/en/quickstart) significa un abbonamento Claude (Pro, Max, Ultra, Team o Enterprise), un account Claude Console o un provider cloud supportato. Piani e limiti cambiano, quindi controlla la pagina aggiornata.
 
-Funziona bene per:
+## Il lavoro, traguardo per traguardo
 
-- spiegare una base di codice che non conosci
-- correggere un bug a partire dalla descrizione del sintomo
-- aggiungere una piccola funzionalità o scrivere dei test
-- fare refactoring ripetitivi su molti file
-- preparare messaggi di commit e documentazione
+### Traguardo 0: prepara un terreno sicuro (5 minuti)
 
-**Non** garantisce codice corretto. Tratta il suo lavoro come quello di un collega junior molto veloce: utile, spesso giusto e sempre da rivedere.
-
-## Prima di iniziare
-
-Ti serviranno:
-
-1. **Un computer con un terminale** (macOS, Linux oppure Windows con una configurazione supportata).
-2. **Una cartella di progetto**, possibilmente sotto controllo di versione con Git, così ogni modifica è facile da rivedere e da annullare.
-3. **Un account che includa Claude Code**: secondo la [guida rapida](https://code.claude.com/docs/en/quickstart) serve un abbonamento Claude (Pro, Max, Ultra, Team o Enterprise), un account Claude Console o un provider cloud supportato. Piani e limiti cambiano, quindi controlla la documentazione attuale.
-
-Usare Git è la migliore rete di sicurezza in assoluto. Fai un commit prima di cominciare e potrai sempre confrontare o tornare indietro.
-
-## Installazione e avvio
-
-Il metodo di installazione è descritto nelle pagine ufficiali di Claude Code di Anthropic ed è cambiato nel tempo, con opzioni come un installer nativo e un pacchetto npm. Al 2026-12-02 la [guida rapida](https://code.claude.com/docs/en/quickstart) indica come consigliato l'installer nativo, e i comandi cambiano: confermali lì prima di copiarli. Dopo l'installazione controlla con `claude --version`, poi avvia:
+Scegli un progetto che puoi permetterti di rovinare: la copia di un progetto personale, oppure una cartella nuova con una funzione e un test. Mettilo sotto Git e fai un commit, così ogni modifica sarà facile da rivedere e da annullare.
 
 ```
+git status          # deve dire: nothing to commit, working tree clean
+git switch -c prova-claude
+```
+
+**Risultato atteso:** un albero di lavoro pulito su un nuovo ramo. Se `git status` mostra modifiche, fai prima un commit o uno stash.
+
+### Traguardo 1: installa e avvia (10 minuti)
+
+Al 2026-12-02 la [guida rapida](https://code.claude.com/docs/en/quickstart) indica come consigliato un installer nativo per macOS, Linux e WSL (`curl -fsSL https://claude.ai/install.sh | bash`), più varianti per Homebrew, WinGet e Windows. I comandi cambiano, quindi confermali su quella pagina prima di copiarli. Attenzione: `curl | bash` esegue uno script remoto, quindi leggilo prima se la tua policy lo richiede.
+
+```
+claude --version
 cd percorso/del-tuo-progetto
 claude
 ```
 
-Al primo avvio vieni guidato nell'accesso all'account. Poi compare un prompt in cui scrivi le richieste in linguaggio normale.
+**Risultato atteso:** compare un numero di versione; al primo avvio vieni guidato nell'accesso, poi appare un prompt dove scrivi le richieste in italiano normale.
 
-## La tua prima sessione, passo dopo passo
+### Traguardo 2: giro in sola lettura (5 minuti)
 
-### 1. Chiedigli di spiegare il progetto
+Chiedi: "Dammi una panoramica di questo progetto: che cosa fa, come è organizzato e come si avvia." Stai verificando se capisce la tua base di codice e impari come legge i file. Su disco non deve cambiare nulla.
 
-Parti in sola lettura. Prova con: "Dammi una panoramica di questo progetto: che cosa fa, come è organizzato e come si avvia." Così capisci come Claude Code legge i file e vedi se comprende davvero la tua base di codice.
+**Risultato atteso:** un riassunto in parole semplici. Con `git status` controlla che l'albero sia ancora pulito.
 
-### 2. Esegui `/init`
+### Traguardo 3: crea il CLAUDE.md (5 minuti)
 
-Il comando `/init` analizza il progetto e crea un file chiamato **CLAUDE.md**. Questo file contiene le istruzioni permanenti del progetto: come compilare e testare, le convenzioni di codice, le cartelle importanti e regole come "non modificare mai i file generati". Claude Code lo legge all'inizio delle sessioni, quindi funziona come un blocco di appunti persistente. Rivedilo e correggilo. Note brevi e accurate valgono più di note lunghe.
-
-### 3. Fai una sola piccola modifica
-
-Chiedi qualcosa di poco rischioso: "Aggiungi un test unitario per la funzione che analizza le date" oppure "Rinomina questa variabile in tutto il progetto." Osserva che cosa propone.
-
-### 4. Leggi le richieste di permesso
-
-Claude Code chiede conferma prima di modificare file o eseguire comandi, a meno che tu non li abbia già autorizzati. Leggi ogni richiesta. Puoi approvare una volta sola, approvare per tutta la sessione oppure rifiutare e spiegare che cosa vuoi invece. Fai particolare attenzione ai comandi che cancellano, installano pacchetti, cambiano impostazioni di sistema o usano la rete.
-
-### 5. Controlla tu il risultato
-
-Esegui i test. Leggi la differenza con `git diff`. Chiedi a Claude di spiegarti tutto ciò che non capisci. Se la modifica è sbagliata, di' con precisione che cosa non va.
-
-## I comandi da imparare per primi
-
-I comandi si scrivono con una barra iniziale. L'elenco esatto cambia da una versione all'altra, quindi digita `/help` per vedere che cosa offre la tua. Questi sono di solito i più utili:
-
-| Comando | A che cosa serve |
-| --- | --- |
-| `/help` | Mostra i comandi disponibili |
-| `/init` | Crea un CLAUDE.md iniziale per il progetto |
-| `/clear` | Svuota la conversazione, così un nuovo compito parte da zero |
-| `/compact` | Riassume la conversazione per liberare spazio |
-| `/model` | Sceglie quale modello usare |
-
-Il tuo terminale potrebbe anche permetterti di passare a una **modalità piano**, in cui Claude propone un piano e aspetta la tua approvazione prima di cambiare qualcosa. È ottima per i compiti più grandi. Controlla nella documentazione la scorciatoia da tastiera e il comportamento attuali.
-
-## Prompt che funzionano bene
-
-Tutto ciò che trovi nella nostra [guida ai prompt](@guide:prompts) vale anche qui, e la nostra [guida agli agenti IA](@guide:agents) spiega il ciclo che sta dietro. Per il codice aggiungi:
-
-- **L'obiettivo e il sintomo**: "Il login fallisce con un errore 500 quando l'email contiene il segno più."
-- **Come verificare**: "Dopo la modifica, esegui i test in `tests/auth`."
-- **I limiti**: "Non cambiare l'API pubblica" oppure "Tocca solo i file in `src/billing`."
-- **I file di riferimento**: cita i nomi dei file rilevanti, così non deve cercare alla cieca.
-
-Per i compiti grandi, chiedi prima un piano: "Proponi un piano con i file che cambieresti. Per ora non modificare nulla."
-
-## Gestire contesto e costi
-
-Claude Code lavora dentro una [finestra di contesto](@guide:context) e le sessioni lunghe la riempiono con il contenuto dei file, l'output dei comandi e i messaggi precedenti. L'uso viene inoltre conteggiato in [token](@guide:tokens) sul tuo piano o sulla fattura delle API. Alcune abitudini aiutano:
-
-- Usa `/clear` quando passi a un compito che non c'entra con il precedente.
-- Usa `/compact` quando un lavoro lungo è ancora in corso ma la cronologia è ingombrante.
-- Tieni CLAUDE.md conciso, perché viene caricato spesso. I sistemi dietro questi strumenti si appoggiano al [prompt caching](@guide:caching) per mantenere economico il contesto ripetuto, quindi note di progetto stabili aiutano.
-- Chiedi lavori mirati su file precisi invece di "migliora tutto".
-
-## Lista di controllo per la sicurezza
-
-- Lavora in un repository Git e fai un commit prima delle modifiche importanti.
-- Non salvare segreti come le chiavi API in file che lo strumento può leggere, a meno che tu non ne sia certo. Usa variabili d'ambiente e un gestore di segreti, e aggiungi i file con i segreti all'elenco di quelli ignorati.
-- Leggi i comandi prima di approvarli, soprattutto quelli con `rm`, `sudo`, `curl | sh` o installazioni di pacchetti.
-- Prova gli esperimenti rischiosi in un branch separato o in una copia usa e getta del progetto.
-- Fai attenzione quando lo strumento legge contenuti non attendibili, come issue o pagine web, perché possono contenere testo che cerca di influenzarlo.
-- Rivedi ogni diff prima di fare commit o di pubblicare.
-
-## Errori comuni dei principianti
-
-1. **Chiedere troppo in una volta.** Dividi il lavoro in passi piccoli e verificabili.
-2. **Saltare CLAUDE.md.** Senza appunti, ripeti le stesse istruzioni a ogni sessione.
-3. **Approvare tutto senza leggere.** Le richieste di permesso sono il tuo punto di controllo.
-4. **Non eseguire i test.** L'assistente può dire che funziona. Verifica.
-5. **Non ricominciare mai da capo.** Le sessioni lunghe e ingarbugliate vanno alla deriva. Svuota e riformula l'obiettivo.
-
-## Approfondimento per esperti: memoria, permessi e limiti
-
-Questa guida copre la prima sessione. Per collegare strumenti esterni a Claude Code c'è la nostra [guida a MCP](@guide:mcp).
-
-**CLAUDE.md è contesto, non un blocco.** La [documentazione sulla memoria](https://code.claude.com/docs/en/memory) di Anthropic spiega che il file viene trattato come contesto e che, per impedire un'azione a prescindere da ciò che decide il modello, servono invece un hook o una regola di permesso. Suggerisce anche di tenere ogni file sotto le 200 righe circa. Un modello di partenza (segnaposto tra parentesi quadre):
+Esegui `/init`. Analizza il progetto e scrive un file **CLAUDE.md** con i comandi di build e di test, le convenzioni e le cartelle importanti. Aprilo e taglia tutto ciò che è sbagliato o vago. La [documentazione sulla memoria](https://code.claude.com/docs/en/memory) di Anthropic spiega che il file è trattato come contesto, non come un vincolo, e suggerisce di tenerlo sotto le 200 righe circa. Un modello di partenza (segnaposto tra parentesi quadre):
 
 ```markdown
 # Appunti di progetto
@@ -137,7 +64,32 @@ Questa guida copre la prima sessione. Per collegare strumenti esterni a Claude C
 - Chiedi prima di aggiungere dipendenze
 ```
 
-**Regole di permesso.** La [documentazione sui permessi](https://code.claude.com/docs/en/permissions) descrive regole allow, ask e deny, valutate nell'ordine deny, ask, allow: un deny vince sempre. Un esempio basato sulla sintassi della documentazione stessa (posizione del file e chiavi possono cambiare, quindi controlla):
+**Risultato atteso:** un CLAUDE.md breve nella radice del progetto, con un comando che esegue davvero i tuoi test.
+
+### Traguardo 4: una piccola modifica, con un piano (10 minuti)
+
+Scegli qualcosa di poco rischioso: "Aggiungi un test unitario per la funzione che analizza le date." Comincia chiedendo un piano: "Proponi un piano con i file che cambieresti. Per ora non modificare nulla." Il tuo terminale può offrire una modalità piano, in cui Claude propone e aspetta la tua approvazione; con `Shift+Tab` si passa da una modalità di permessi all'altra, secondo la guida rapida. Poi approva.
+
+Un buon prompt ha quattro parti: l'obiettivo e il sintomo ("Il login fallisce con un errore 500 quando l'email contiene il segno più"), come verificare ("Esegui i test in `tests/auth`"), i limiti ("Tocca solo i file in `src/billing`") e i nomi dei file rilevanti. Approfondisci nella [guida ai prompt](@guide:prompts).
+
+Davanti a ogni richiesta di permesso, leggila. Puoi approvare una volta sola, approvare per la sessione oppure rifiutare e spiegare che cosa vuoi. Fai la massima attenzione ai comandi che cancellano, installano pacchetti, cambiano impostazioni di sistema o usano la rete.
+
+**Risultato atteso:** un piano che hai capito, poi una piccola differenza che tocca solo i file previsti.
+
+### Traguardo 5: verifica tu (5 minuti)
+
+```
+git diff
+[il tuo comando di test]
+```
+
+Leggi la differenza. Esegui tu i test invece di credere a "i test passano". Chiedi a Claude di spiegarti ciò che non capisci; se sbaglia, di' con precisione che cosa non va.
+
+**Risultato atteso:** i test passano nel tuo terminale e sai spiegare ogni riga modificata. A quel punto fai `git commit` sul ramo di prova.
+
+### Traguardo 6: fissa due regole (5 minuti)
+
+La [documentazione sui permessi](https://code.claude.com/docs/en/permissions) descrive regole allow, ask e deny, valutate nell'ordine deny, ask, allow: un deny vince sempre. Un esempio basato sulla sintassi della documentazione stessa (posizione del file e chiavi possono cambiare, quindi controlla):
 
 ```json
 {
@@ -150,26 +102,33 @@ Questa guida copre la prima sessione. Per collegare strumenti esterni a Claude C
 
 Metti l'`*` dopo il sottocomando: la documentazione avverte che `Bash(git * main)` corrisponde anche a opzioni di git che non volevi includere.
 
-**Elenco delle trappole**
+**Risultato atteso:** i comandi di routine smettono di chiedere conferma, mentre il push e la lettura di `.env` restano bloccati.
 
-- Consentire un pattern troppo ampio come `Bash(git *)` solo per non vedere più le richieste: così permetti ogni sottocomando di git.
-- Mettere segreti in file che lo strumento può leggere.
-- Sessioni lunghe: secondo la documentazione ogni sessione parte con una finestra di contesto nuova, quindi le regole durevoli vanno in CLAUDE.md, non nella chat.
-- Fidarsi di "i test passano" senza eseguirli tu stesso.
+## Non ha funzionato: rimedi rapidi
 
-**Verifica dell'installazione.** La [guida rapida](https://code.claude.com/docs/en/quickstart) indica un installer nativo per macOS, Linux e WSL (`curl -fsSL https://claude.ai/install.sh | bash`), più varianti per Homebrew, WinGet e Windows. Verifica con `claude --version`. Attenzione: `curl | bash` esegue uno script remoto, quindi leggilo prima se la tua policy lo richiede. Con `Shift+Tab` si passa da una modalità di permessi all'altra, secondo la stessa pagina.
+- **`claude` non viene trovato dopo l'installazione.** Apri un nuovo terminale così il percorso si aggiorna, poi ripeti `claude --version` e confronta con la guida rapida.
+- **Modifica più file di quelli richiesti.** Rifiuta, ripeti il limite ("tocca solo `src/billing`") e chiedi prima un piano.
+- **Dice che i test passano, ma da te falliscono.** Fidati del tuo terminale. Incolla l'errore e chiedi una correzione.
+- **Le risposte vanno alla deriva in una sessione lunga.** Usa `/clear` per un nuovo compito o `/compact` per riassumerne uno lungo, secondo le buone abitudini sulla [finestra di contesto](@guide:context).
+- **Le richieste non finiscono mai.** Resisti alla tentazione di una regola larga come `Bash(git *)`: autorizza ogni sottocomando di git.
 
-**Quando questi consigli NON valgono.** Se non usi il terminale, Claude Code esiste anche nell'app desktop, sul web e nelle integrazioni con gli IDE, dove i passaggi sono diversi. Se il tuo team usa impostazioni gestite, le regole dell'amministratore possono prevalere sulle tue.
+## Approfondimento: memoria, costi e limiti
+
+Claude Code lavora dentro una finestra di contesto che le sessioni lunghe riempiono con il contenuto dei file e l'output dei comandi, e l'uso viene conteggiato in [token](@guide:tokens) sul tuo piano o sulla fattura delle API. Tieni il CLAUDE.md conciso, perché viene caricato spesso; i sistemi dietro questi strumenti si appoggiano al [prompt caching](@guide:caching) per rendere sostenibile il contesto ripetuto. Secondo la documentazione ogni sessione parte con una finestra di contesto nuova, quindi le regole durevoli vanno nel CLAUDE.md, non nella chat. Claude Code è un [agente di IA](@guide:agents) specializzato nel software; per collegare strumenti esterni c'è la [guida a MCP](@guide:mcp).
+
+**Abitudini di sicurezza:** non lasciare segreti nei file che lo strumento può leggere; usa variabili d'ambiente ed elenchi di esclusione. Diffida dei contenuti non fidati, come issue o pagine web, che possono contenere testo pensato per dirottare lo strumento. Prova gli esperimenti rischiosi su un ramo.
+
+**Quando questi consigli NON valgono.** Se non usi il terminale, Claude Code esiste anche nell'app desktop, sul web e nelle integrazioni con gli IDE, dove i passaggi sono diversi. Se il tuo team usa impostazioni gestite, le regole dell'amministratore possono prevalere sulle tue. Tratta il suo lavoro come quello di un collega junior molto veloce: utile, spesso giusto, sempre da rivedere.
+
+Scarica qui sotto la [scheda gratuita su Claude Code](@res:claude-code), così tieni l'essenziale accanto al terminale.
 
 ## Punti chiave
 
-- Claude Code è un agente da terminale che legge, modifica ed esegue codice con il tuo permesso.
-- Usa Git, parti in sola lettura, esegui `/init` e fai prima piccole modifiche.
-- Impara `/help`, `/clear`, `/compact`, `/model` e prova la modalità piano per i lavori più grandi.
-- Contesto e token sono un budget. Mantieni le sessioni focalizzate.
-- Rivedi sempre tu i diff e i risultati dei test.
-
-Scarica qui sotto la [scheda gratuita su Claude Code](@res:claude-code), così tieni l'essenziale accanto al terminale.
+- Lavora su un ramo Git, parti in sola lettura, esegui `/init` e fai una sola piccola modifica.
+- Chiedi un piano prima delle modifiche e leggi ogni richiesta di permesso.
+- Verifica con il tuo `git diff` e con i test eseguiti da te.
+- I deny vincono: evita regole allow troppo larghe solo per far tacere le richieste.
+- Sessioni focalizzate: `/clear` tra un compito e l'altro, `/compact` per quelli lunghi.
 
 ### Fonti (controllate il 2026-12-02)
 

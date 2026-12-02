@@ -126,7 +126,7 @@ Type `/` to see everything available to you; the list depends on your version, p
 
 **Context is the budget.** Each session begins with a fresh context window. Use `/context` to see usage, `/compact` to summarize a long job (you can pass focus instructions), and `/clear` between unrelated tasks. The docs say conversations are also compacted automatically before the window fills, so manual compaction is for steering what is kept.
 
-**CLAUDE.md versus auto memory.** CLAUDE.md is yours: coding standards, workflows, architecture. Auto memory is notes Claude writes itself from your corrections. See the memory docs for scopes and load limits, and our CLAUDE.md setup guide.
+**CLAUDE.md versus auto memory.** CLAUDE.md is yours: coding standards, workflows, architecture. Auto memory is notes Claude writes itself from your corrections. See the memory docs for scopes and load limits, and our [CLAUDE.md setup guide](/guides/claude-code-claude-md-setup/).
 
 **Rules that cannot have exceptions** belong in deny rules, sandboxing or hooks, not in prompts. A model's judgment can be wrong; the docs say so about auto mode itself.
 
@@ -161,9 +161,9 @@ Last verified: 2026-12-02.
 ## Related
 
 - [Claude Code guide](/guides/claude-code-beginner-guide/)
-- CLAUDE.md project setup
+- [CLAUDE.md project setup](/guides/claude-code-claude-md-setup/)
 - [Context windows explained](/guides/context-window-explained/)
-- Choosing an AI model
+- [Choosing an AI model](/guides/which-ai-model-to-use/)
 - [MCP explained](/guides/what-is-mcp/)
 
 ## Printable checklist {#print}

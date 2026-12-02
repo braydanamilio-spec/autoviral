@@ -1,205 +1,188 @@
 ---
 id: prompts
-title: Cara Menulis Prompt AI yang Benar: 7 Kebiasaan Efektif
-description: Cara menulis prompt AI yang benar lewat tujuh kebiasaan praktis, contoh sebelum-sesudah, template, dan cara memperbaiki jawaban lemah.
+title: Bedah Prompt: Memperbaiki Satu Prompt Lemah per Baris
+description: Bedah satu prompt AI yang lemah baris demi baris, lihat apa yang hilang di tiap baris, rewrite-nya, plus templat dan rutinitas uji yang bisa dipakai ulang.
 date: 2026-11-21
 order: 4
 resource: prompts
 related: tokens, agents, free-workflow
 value: Adds a quick decision framework for which habit to apply, a delimiter-based template for pasted text, a five-case test routine and a failure-mode list with vendor guide links.
 verified: 2026-12-02
+format: teardown
+opening: question
 ---
 
-Ini panduan untuk pengguna sehari-hari: tujuh kebiasaan dan satu template. Kalau kamu membangun produk atau butuh katalog teknik lanjutan (chain of thought, evaluasi, keluaran terstruktur), panduan ini baru langkah pertama.
+Kenapa AI yang sama memberi satu orang jawaban tajam dan siap pakai, sementara orang lain hanya mendapat jawaban hambar? Biasanya modelnya sama, yang berbeda adalah prompt-nya. Prompt adalah teks yang kamu berikan ke model AI untuk menyampaikan apa yang kamu mau. Prompt yang bagus bukan mantra. Ia adalah **instruksi yang jelas dengan konteks yang cukup**, seperti yang akan kamu berikan kepada rekan kerja baru yang cakap tetapi belum tahu apa-apa soal situasimu.
 
-Prompt adalah teks yang kamu berikan kepada model AI untuk menyampaikan apa yang kamu inginkan. Prompt yang bagus bukan mantra ajaib atau frasa rahasia. Prompt yang bagus adalah **instruksi yang jelas dengan konteks yang cukup**, hal yang sama yang akan kamu berikan kepada rekan kerja baru yang cakap tetapi belum tahu apa-apa soal situasimu. Panduan ini membahas **cara menulis prompt AI yang benar** lewat tujuh kebiasaan yang meningkatkan hasil di asisten besar mana pun, sebuah template yang bisa kamu pakai ulang, dan cara sederhana untuk memperbaiki jawaban yang mengecewakan.
+Alih-alih mendaftar aturan, panduan ini mengambil **satu prompt lemah yang realistis**, membedahnya baris demi baris, lalu membangunnya ulang. Setiap perbaikan terhubung ke kebiasaan yang bisa kamu pakai lagi. Panduan ini untuk pengguna sehari-hari. Kalau kamu membangun produk atau butuh katalog teknik lanjutan (chain of thought, evaluasi, keluaran terstruktur), baca panduan prompt engineering lanjutan setelah ini.
 
-## Mengapa prompt penting
+## Pasiennya: satu prompt lemah (contoh)
 
-Model memprediksi balasan yang berguna dari teks yang ia terima. Kalau permintaanmu kabur, model harus menebak audiens, panjang, format, dan tujuannya, dan tebakannya sering berbeda dari yang ada di kepalamu. Solusinya jarang berupa "kata-kata yang lebih cerdik". Biasanya solusinya adalah **informasi yang lebih spesifik**.
+Prompt di bawah adalah **contoh yang kami tulis untuk bedah ini**. Ia mewakili apa yang sering dikirim orang, bukan kutipan dari orang sungguhan atau hasil tolok ukur.
 
-## Kebiasaan 1: Sebutkan tujuan dan audiens
+```
+1  Kamu adalah ahli pemasaran terbaik di dunia. Tarik napas dalam-dalam.
+2  Tulis sesuatu tentang langganan kopi baru kami untuk newsletter.
+3  Buat bagus, jangan terlalu panjang, kreatif tapi profesional.
+4  Ini catatanku: [tiga halaman catatan yang ditempel]
+5  Jangan sampai ada kesalahan.
+```
 
-Lemah: "Jelaskan token."
+Biasanya hasilnya paragraf generik yang ceria dengan detail karangan, panjang yang meleset, dan nada yang cocok untuk produk apa pun. Sekarang kita lihat sebabnya, baris demi baris.
 
-Lebih baik: "Jelaskan apa itu token kepada pemilik usaha kecil yang belum pernah memakai API AI. Ia ingin mengerti mengapa tagihannya naik."
+## Bedah: apa yang dilakukan tiap baris
 
-Menyebut pembaca memberi tahu model apa yang perlu disertakan, apa yang dilewatkan, dan nada apa yang dipakai. Menyebut tujuan memberi tahu seperti apa jawaban yang baik.
+Nomor kebiasaan di bawah: 1 tujuan dan audiens, 2 konteks yang hilang, 3 format keluaran, 4 contoh, 5 langkah yang lebih kecil, 6 definisi "bagus", 7 iterasi seperti editor.
 
-## Kebiasaan 2: Berikan konteks yang tidak mungkin diketahui model
+**Baris 1: "ahli pemasaran terbaik di dunia... tarik napas."** Kebanyakan folklor. Peran memang bisa membantu model memilih kosakata dan tingkat bahasa, tetapi pujian dan frasa ritual tidak menambah informasi. Uji perubahan pada tugasmu sendiri, jangan percaya tips viral. Baris ini juga tidak pernah menyebut siapa pembacanya. *Perbaikan: ganti dengan tujuan dan audiens (kebiasaan 1).* Menyebut pembaca memberi tahu model apa yang dimasukkan, apa yang dilewati, dan nada apa yang dipakai.
 
-Model tidak tahu perusahaanmu, file-filemu, batasan-batasanmu, atau apa yang kamu coba kemarin. Tambahkan fakta yang penting:
+> Lemah: "Jelaskan token."
+> Lebih baik: "Jelaskan apa itu token kepada pemilik toko online yang belum pernah memakai API AI. Mereka ingin paham mengapa tagihannya naik."
 
-- siapa kamu dan untuk apa tugas ini
-- latar belakang yang relevan, ditempel atau diringkas
-- batasan seperti anggaran, tenggat, alat, atau jumlah kata
-- apa yang sudah kamu coba
+**Baris 2: "Tulis sesuatu tentang langganan kopi baru kami."** "Sesuatu" menyerahkan jenis tulisan, tujuan, dan ajakan bertindak pada tebakan. Tebakan model sering berbeda dari yang kamu bayangkan. *Perbaikan: sebut untuk apa hasilnya dan satu tugas yang diminta (kebiasaan 1 dan 3).*
 
-Namun jangan menempelkan semuanya. Teks berlebih memakan [token](@guide:tokens) dan bisa mengalihkan perhatian. Sertakan apa yang dibutuhkan oleh orang luar yang cerdas.
-
-## Kebiasaan 3: Katakan persis seperti apa output yang diinginkan
-
-Jelaskan formatnya: tabel, lima poin, email 150 kata, JSON dengan field bernama, rencana bernomor. Kalau kamu ingin urutan atau judul tertentu, sebutkan daftarnya.
-
-Lemah: "Beri saya ide untuk newsletter."
-
-Lebih baik: "Beri saya 8 ide topik newsletter untuk fotografer pemula. Tampilkan dalam tabel dengan tiga kolom: judul, sudut pandang satu kalimat, dan alasan pembaca akan membukanya."
-
-## Kebiasaan 4: Tunjukkan contoh
-
-Satu atau dua contoh gaya atau struktur yang kamu inginkan sering kali mengalahkan berparagraf-paragraf deskripsi. Teknik ini disebut **few-shot prompting**. [Panduan prompting Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) menyebut contoh sebagai salah satu cara paling andal untuk mengarahkan format, nada, dan struktur, serta menyarankan beberapa contoh yang bervariasi. [Panduan prompt engineering OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) menganjurkan beberapa pasangan input dan output yang beragam.
+**Baris 3: "Buat bagus, jangan terlalu panjang, kreatif tapi profesional."** Semua kata sifat itu tidak terukur. "Tidak terlalu panjang" tanpa angka, "bagus" tanpa uji, dan "kreatif tapi profesional" menarik ke dua arah. *Perbaikan: jelaskan format dan beri batas yang bisa diperiksa: tabel, lima poin, email 150 kata, kolom bernama (kebiasaan 3).* Lebih baik lagi, tunjukkan contoh (kebiasaan 4). [Panduan prompting Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) menyebut contoh sebagai salah satu cara paling andal mengarahkan format, nada, dan struktur, dan menyarankan beberapa contoh yang bervariasi. [Panduan prompt engineering OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering) merekomendasikan beberapa pasangan input dan output yang beragam.
 
 ```
 Tulis ulang nama produk dengan gaya ini:
-Input: "Blender Super Mega 3000"
-Output: "Blender 3000 - senyap, teko 1,5 L"
-Input: "Penyedot Debu Ultra Bersih X"
+Input: "Kopi Super Mega Nikmat 3000"
+Output: "Kopi Gayo 3000 - seduhan lembut, 200 g"
+Input: "Kopi Ultra Segar X"
 Output:
 ```
 
-Pastikan contohmu sesuai dengan yang benar-benar kamu inginkan, karena model akan menyalin polanya, termasuk pola yang tidak disengaja.
+Pastikan contohmu cocok dengan yang kamu inginkan, karena model meniru pola contoh, termasuk pola yang tidak disengaja.
 
-## Kebiasaan 5: Pecah tugas besar menjadi langkah-langkah
+**Baris 4: catatan yang ditempel.** Naluri ini benar (kebiasaan 2: beri konteks yang tidak mungkin diketahui model), tetapi punya dua cacat. Tiga halaman memakan [token](@guide:tokens) (artikel bantuan OpenAI tentang [cara menghitung token](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) menjelaskannya) dan bisa mengubur instruksi, dan tidak ada yang memisahkan data dari instruksi. *Perbaikan: masukkan hanya yang dibutuhkan orang luar yang cerdas, dan pagari teks tempelan dengan tag.* Putuskan juga apakah tugasnya satu langkah atau beberapa (kebiasaan 5): untuk pekerjaan besar, minta kerangka dulu, tinjau, lalu minta tiap bagian.
 
-Permintaan besar yang kusut menghasilkan jawaban yang kacau. Bagi pekerjaannya:
+**Baris 5: "Jangan sampai ada kesalahan."** Tidak bisa diperiksa, jadi tidak mengubah apa pun. Yang membantu adalah aturan yang bisa diikuti model: "Gunakan hanya fakta di catatan", "Kalau ada yang kurang, katakan, jangan menebak" (kebiasaan 6). Model bahasa bisa menghasilkan teks yang meyakinkan tetapi salah, jadi meminta model memisahkan fakta dari asumsi, lalu memeriksa sendiri klaim penting, adalah bagian dari pemakaian yang bertanggung jawab. [Panduan halusinasi](@guide:hallucination) membahasnya lebih jauh.
 
-1. Minta kerangka.
-2. Tinjau dan koreksi.
-3. Minta setiap bagian satu per satu.
-4. Minta penyuntingan akhir berdasarkan checklist.
+## Rakit ulang: sebelum dan sesudah
 
-Kamu juga bisa meminta model merencanakan dulu: "Sebelum menulis, daftar langkah yang akan kamu ambil dan informasi apa saja yang masih kurang." Membiarkan model bertanya sering menghemat beberapa putaran revisi.
+```diff
+- Kamu adalah ahli pemasaran terbaik di dunia. Tarik napas dalam-dalam.
+- Tulis sesuatu tentang langganan kopi baru kami untuk newsletter.
+- Buat bagus, jangan terlalu panjang, kreatif tapi profesional.
+- Ini catatanku: [tiga halaman catatan yang ditempel]
+- Jangan sampai ada kesalahan.
++ Peran: Kamu penulis naskah iklan yang membantu sebuah roastery kopi kecil.
++ Tujuan: Umumkan layanan langganan baru ke pelanggan lama agar mereka mencoba.
++ Audiens: penyeduh rumahan yang sudah membeli biji kami; nada ramah, tanpa jargon.
++ Tugas: Tulis blurb newsletter.
++ Format: satu baris subjek, lalu 90 sampai 110 kata, ditutup satu kalimat ajakan bertindak.
++ Standar mutu: Gunakan hanya fakta di <catatan>. Kalau harga atau tanggal kirim tidak ada, tulis "tidak disebutkan".
++ <catatan>
++ [hanya paragraf yang relevan, bukan tiga halaman]
++ </catatan>
+```
 
-## Kebiasaan 6: Tentukan arti "bagus"
+Hitung apa yang berubah: lima baris samar menjadi enam baris berlabel plus satu blok berpagar. Setiap label menjawab satu pertanyaan yang kalau tidak akan ditebak model. Prompt jadi sedikit lebih panjang dan memakai beberapa token lebih banyak, tetapi tebakan yang memicu revisi kedua dan ketiga hilang.
 
-Beri model kriteria yang bisa ia periksa: "Gunakan hanya fakta dalam teks di bawah", "Jaga agar kalimat kurang dari 20 kata", "Sebutkan nomor paragraf untuk setiap klaim", "Kalau kamu tidak yakin, katakan saja, jangan menebak."
+## Setelah jawaban pertama: menyunting seperti editor (kebiasaan 7)
 
-Instruksi terakhir itu penting. Model bahasa bisa menghasilkan teks yang meyakinkan tetapi salah. Meminta mereka memisahkan fakta dari asumsi, dan memverifikasi sendiri klaim yang penting, adalah bagian dari memakai AI secara bertanggung jawab.
+Prompt pertamamu adalah draf. Baca jawabannya, temukan celahnya, lalu balas dengan perbaikan yang tepat: "Lebih pendek, dan buang jargon." "Pertahankan subjeknya, tulis ulang isi untuk pemula." "Kamu mengira pembacanya di Amerika. Pembacanya di Indonesia." Masukan spesifik mengalahkan "coba lagi". Kalau percakapan makin panjang dan berantakan, buka chat baru dengan ringkasan singkat dari yang sudah kamu pelajari, seperti dijelaskan di [panduan jendela konteks](@guide:context).
 
-## Kebiasaan 7: Iterasi seperti seorang editor
+Kalau jawabannya masih lemah, pakai tabel ini untuk menemukan penyebabnya:
 
-Prompt pertamamu adalah draf. Baca jawabannya, temukan celahnya, dan balas dengan perbaikan yang tepat sasaran:
+| Gejala | Penyebab mungkin | Perbaikan |
+| --- | --- | --- |
+| Terlalu generik | Audiens atau konteks hilang | Tambahkan untuk siapa dan skenario konkret |
+| Format salah | Format tidak disebut | Tentukan struktur dan panjang |
+| Terlalu panjang | Tidak ada batas panjang | Tetapkan jumlah kata atau butir |
+| Fakta karangan | Model menebak | Beri teks sumber, izinkan jawaban "tidak tahu" |
+| Aturan diabaikan | Aturan terkubur di prompt panjang | Pindahkan ke akhir, buat pendek dan eksplisit |
+| Hasil tidak konsisten | Instruksi samar | Tambahkan contoh dan daftar periksa |
 
-- "Lebih pendek, dan hilangkan istilah teknisnya."
-- "Pertahankan bagian 1 dan 3, tulis ulang bagian 2 untuk pemula."
-- "Kamu mengasumsikan audiens Amerika. Pembacanya ada di Indonesia."
+## Templat yang bisa dipakai ulang
 
-Umpan balik yang spesifik mengalahkan "coba lagi". Kalau percakapan jadi panjang dan berantakan, mulai chat baru dengan ringkasan singkat tentang apa yang sudah kamu pelajari. Lihat panduan kami tentang [jendela konteks](@guide:context) untuk mengetahui mengapa cara ini membantu.
-
-## Template prompt yang bisa dipakai ulang
-
-Salin ini dan isi bagian dalam kurung siku:
+Salin ini dan isi bagian dalam kurung. Kamu tidak perlu semua baris setiap kali. Permintaan singkat dengan tujuan dan format yang jelas sudah mengalahkan kebanyakan prompt satu baris.
 
 ```
-Peran: Kamu adalah [peran] yang membantu [audiens].
-Tujuan: [untuk apa hasil ini].
-Konteks: [fakta, materi yang ditempel, batasan].
-Tugas: [hal spesifik yang harus dikerjakan].
+Peran: Kamu [peran] yang membantu [audiens].
+Tujuan: [hasil ini untuk apa].
+Konteks: [fakta, materi tempelan, batasan].
+Tugas: [hal spesifik yang dikerjakan].
 Format: [struktur, panjang, nada].
-Standar kualitas: [aturan yang harus diikuti; katakan jika tidak yakin].
+Standar mutu: [aturan yang diikuti; katakan jika ragu].
 ```
 
-Kamu tidak perlu semua baris setiap kali. Permintaan singkat dengan tujuan dan format yang jelas pun sudah mengalahkan sebagian besar prompt satu baris.
+Aturan tetap yang berlaku di setiap chat sebaiknya ditaruh di system prompt, yang ikut dihitung dalam jendela konteks seperti pesanmu sendiri.
 
-## Contoh: dari prompt lemah ke prompt kuat
+## Lebih dalam: kerangka keputusan, pagar teks, dan uji lima kasus
 
-Prompt lemah: "Tulis email untuk pelanggan."
+**Kerangka keputusan: perbaikan mana dulu?**
 
-Prompt yang diperbaiki dengan kebiasaan di atas: "Kamu membantu tim layanan pelanggan toko online kecil. Tulis email 120 kata kepada pelanggan yang paketnya terlambat tiga hari. Nada: ramah dan jujur. Sertakan permintaan maaf, penyebab keterlambatan yang disebut secara umum, dan satu langkah berikutnya yang jelas. Jangan menjanjikan tanggal yang belum pasti. Kalau ada informasi yang kurang, ajukan pertanyaan dulu."
-
-Prompt kedua menyebut tujuan, audiens, batasan, format, dan standar kualitas, sehingga model tidak perlu menebak. Perhatikan bahwa prompt itu tidak memakai kata-kata ajaib, hanya informasi yang spesifik.
-
-## Memperbaiki jawaban yang lemah: diagnosis cepat
-
-| Gejala | Kemungkinan penyebab | Perbaikan |
+| Masalahmu | Coba dulu | Trade-off |
 | --- | --- | --- |
-| Terlalu umum | Audiens atau konteks kurang | Tambahkan untuk siapa dan skenario yang konkret |
-| Format salah | Format tidak disebutkan | Tentukan struktur dan panjang |
-| Terlalu panjang | Tanpa batas panjang | Tetapkan jumlah kata atau jumlah butir |
-| Fakta karangan | Model menebak | Berikan teks sumber, minta jawab "tidak tahu" jika ragu |
-| Aturan diabaikan | Aturan terkubur di prompt yang panjang | Pindahkan ke akhir, buat singkat dan eksplisit |
-| Tidak konsisten antarproses | Instruksi kabur | Tambahkan contoh dan checklist |
+| Keluaran generik | Audiens dan konteks (kebiasaan 1 dan 2) | Prompt lebih panjang, token lebih banyak |
+| Format terus melenceng | Format, lalu contoh (kebiasaan 3 dan 4) | Model bisa menyalin detail kebetulan dari contohmu |
+| Penalaran atau tugas bertahap salah | Langkah (kebiasaan 5) | Lebih banyak giliran, lebih mahal |
+| Fakta salah | Tempel teks sumber, izinkan "tidak tahu" | Kamu harus menyediakan dan memeriksa sumbernya |
+| Butuh hasil sama tiap hari | Simpan templat dan uji | Perlu perawatan saat model berganti |
 
-## Apakah kata-kata ajaib membantu?
-
-Frasa seperti "tarik napas dalam-dalam" atau "kamu adalah ahli terbaik di dunia" sebagian besar hanyalah cerita rakyat. Instruksi peran memang bisa membantu model memilih kosakata dan tingkat bahasa, tetapi tugas yang konkret, konteks, dan format jauh lebih berpengaruh. Uji perubahan pada tugasmu sendiri, jangan percaya begitu saja pada tips viral.
-
-## Dasar keamanan dan privasi
-
-Jangan menempelkan kata sandi, data pelanggan yang bersifat pribadi, atau dokumen rahasia ke sebuah alat kecuali kamu memahami dan menerima kebijakan datanya. Periksa pengaturan aplikasi yang kamu pakai tentang apakah percakapan boleh dipakai untuk meningkatkan model (contoh: [FAQ kontrol data OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq)).
-
-## Pembahasan lebih dalam
-
-**Kerangka keputusan: kebiasaan mana dulu?**
-
-| Masalahmu | Coba dulu | Konsekuensi |
-| --- | --- | --- |
-| Output terlalu umum | Kebiasaan 1 dan 2 (audiens, konteks) | Prompt lebih panjang, token lebih banyak |
-| Format terus melenceng | Kebiasaan 3, lalu 4 (contoh) | Model bisa menyalin detail kebetulan dari contohmu |
-| Penalaran atau tugas bertahap salah | Kebiasaan 5 (langkah) | Lebih banyak giliran, lebih mahal |
-| Fakta salah | Tempel teks sumber, izinkan jawaban "tidak tahu" | Kamu harus menyediakan dan memeriksa sumbernya |
-| Butuh hasil sama setiap hari | Simpan template dan uji | Perlu perawatan saat model berganti |
-
-**Template untuk materi tempelan.** Pagari teks yang tidak tepercaya agar model bisa membedakan data dari instruksi. Panduan OpenAI dan Anthropic sama-sama menyarankan pembatas atau tag gaya XML untuk ini:
+**Templat untuk materi tempelan.** Pagari teks yang tidak tepercaya agar model bisa membedakan data dari instruksi. Panduan OpenAI dan Anthropic sama-sama menyarankan pembatas atau tag ala XML untuk ini:
 
 ```
-<instructions>
-Rangkum teks di <source> dalam 5 poin untuk [audiens].
-Pakai hanya fakta di <source>. Kalau ada yang tidak ada, tulis "tidak disebutkan".
-</instructions>
-<source>
+<instruksi>
+Ringkas teks di <sumber> menjadi 5 poin untuk [audiens].
+Gunakan hanya fakta di <sumber>. Kalau ada yang kurang, tulis "tidak disebutkan".
+</instruksi>
+<sumber>
 [tempel teks di sini]
-</source>
+</sumber>
 ```
 
-Ini membantu, tetapi tidak membuatmu aman. Kalau teks tempelan berasal dari halaman web atau email, isinya bisa memuat instruksi sendiri; baca entri [prompt injection dari OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) sebelum memberi model alat apa pun. Topik ini juga dibahas di [panduan keamanan AI](@guide:safety).
+Ini membantu, tetapi tidak membuatmu aman sepenuhnya. Kalau teks tempelan berasal dari halaman web atau email, ia bisa memuat instruksinya sendiri. Baca entri [prompt injection dari OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) sebelum memberi model alat apa pun, dan lihat [panduan agen](@guide:agents) untuk apa yang berubah ketika alat dilibatkan.
 
-**Rutinitas uji lima kasus (15 menit).** Sebelum mengandalkan sebuah prompt, jalankan pada lima input nyata: dua yang umum, satu yang sangat pendek, satu yang berantakan, dan satu yang seharusnya ditolak atau dijawab "tidak tahu". Tulis dulu apa yang kamu harapkan, baru bandingkan. Panduan OpenAI juga menganjurkan mengunci versi model dan membuat evaluasi untuk prompt produksi.
+**Rutinitas uji lima kasus (15 menit).** Sebelum mengandalkan sebuah prompt, jalankan pada lima input nyata: dua yang umum, satu yang sangat pendek, satu yang berantakan, dan satu yang seharusnya ditolak atau dijawab "tidak tahu". Tulis dulu hasil yang kamu harapkan, baru bandingkan. Panduan OpenAI juga menyarankan mengunci versi model dan membuat evaluasi untuk prompt produksi.
 
 **Mode kegagalan:**
 
-- Bertentangan dengan diri sendiri ("singkat saja" sekaligus "cakup semuanya").
+- Bertentangan dengan diri sendiri ("singkat" sekaligus "bahas semuanya").
 - Menempel aturan yang sama tiga kali dengan kata-kata berbeda.
-- Contoh yang semuanya mirip, sehingga model terlalu menyesuaikan diri.
+- Contoh yang semuanya mirip, sehingga model terlalu menirunya.
 - Memercayai prompt yang berhasil sekali. Variasikan inputnya.
-- Menganggap prompt viral sudah terbukti. Kami tidak menguji tujuh kebiasaan ini dengan tolok ukur sendiri; isinya berasal dari panduan vendor dan praktik.
 
-**Kapan saran ini TIDAK berlaku.** Untuk pertanyaan santai sekali pakai, satu kalimat biasa sudah cukup. Untuk pipeline otomatis, tambahkan keluaran terstruktur dan evaluasi. Model penalaran mungkin butuh lebih sedikit arahan langkah demi langkah, jadi cek panduan terbaru vendormu.
+**Privasi.** Jangan menempel kata sandi, data pelanggan pribadi, atau dokumen rahasia ke alat apa pun kecuali kamu paham dan menerima kebijakan datanya, dan periksa apakah percakapan boleh dipakai untuk melatih model. Daftar periksa keamanan lengkap ada di [panduan keamanan](@guide:safety).
+
+**Kapan ini TIDAK berlaku.** Untuk pertanyaan santai sekali pakai, satu kalimat biasa sudah cukup. Untuk jalur otomatis, tambahkan keluaran terstruktur dan evaluasi. Model penalaran mungkin butuh lebih sedikit arahan langkah demi langkah, jadi cek panduan terbaru vendor. Kami tidak menguji kebiasaan ini dengan tolok ukur sendiri. Kebiasaan ini berasal dari panduan vendor dan praktik, dan contoh prompt di atas bersifat ilustrasi.
+
+Unduh [templat prompt dan lembar contekan diagnosis](@res:prompts) gratis di bawah supaya kebiasaan ini selalu dekat.
 
 ## Poin-poin penting
 
-- Spesifik mengalahkan cerdik: tujuan, audiens, konteks, format, dan standar kualitas.
+- Spesifik mengalahkan pintar: tujuan, audiens, konteks, format, dan standar mutu.
+- Ganti kata sifat dengan batas yang bisa diperiksa.
 - Contoh mengajarkan gaya lebih cepat daripada deskripsi.
-- Pecah pekerjaan besar menjadi langkah-langkah dan iterasi dengan umpan balik yang tepat sasaran.
-- Minta model menandai ketidakpastian, dan verifikasi sendiri fakta yang penting.
-- Simpan prompt yang berhasil sebagai template.
-
-Unduh [template prompt dan lembar contekan diagnosis](@res:prompts) gratis di bawah agar kebiasaan-kebiasaan ini selalu ada di tanganmu. Bacaan terkait: [halusinasi AI](@guide:hallucination).
+- Pecah pekerjaan besar menjadi langkah dan perbaiki lewat masukan yang tepat.
+- Minta model menandai ketidakpastian, dan periksa sendiri fakta penting.
+- Simpan prompt yang berhasil sebagai templat.
 
 **Sumber (diperiksa 2026-12-02)**
 
 - [Anthropic: Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [OpenAI: Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
 - [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Tanya Jawab (FAQ)
 
-### Seberapa panjang sebaiknya sebuah prompt?
+### Seberapa panjang sebuah prompt seharusnya?
 
-Sepanjang yang diperlukan untuk memuat tujuan, konteks esensial, dan format, dan tidak lebih. Prompt yang singkat dan tepat mengalahkan prompt yang panjang tapi kabur.
+Sepanjang yang dibutuhkan untuk memuat tujuan, konteks penting, dan format, dan tidak lebih. Prompt singkat yang presisi mengalahkan prompt panjang yang samar.
 
-### Haruskah saya bersikap sopan kepada AI?
+### Apakah saya perlu sopan kepada AI?
 
-Kesopanan tidak wajib demi hasil. Instruksi yang jelas lebih penting. Pakai nada apa pun yang membuatmu konsisten dan timmu nyaman.
+Kesopanan tidak wajib demi hasil. Instruksi yang jelas lebih penting. Pakai nada yang membuatmu dan timmu konsisten dan nyaman.
 
 ### Apakah prompt bekerja sama di semua model?
 
-Kebiasaannya berlaku luas, tetapi model berbeda dalam gaya dan kekuatannya. Kalau sebuah prompt hasilnya kurang baik, uji perubahan kecil pada model spesifik yang kamu pakai.
+Kebiasaannya berpindah dengan baik, tetapi model berbeda gaya dan kekuatan. Kalau prompt kurang memuaskan, uji perubahan kecil pada model yang kamu pakai.
 
 ### Apa beda system prompt dan user prompt?
 
-System prompt menetapkan aturan tetap dan peran untuk seluruh percakapan, biasanya dipasang oleh aplikasi atau developer. User prompt adalah permintaanmu saat itu. Keduanya dihitung dalam jendela konteks.
+System prompt menetapkan aturan tetap dan peran untuk seluruh percakapan, sering dipasang oleh aplikasi atau developer. User prompt adalah permintaanmu saat itu. Keduanya dihitung dalam jendela konteks.
 
-### Bisakah AI menulis prompt saya?
+### Bisakah AI menulis prompt-ku?
 
-Bisa. Kamu dapat meminta model mengubah ide kasar menjadi prompt terstruktur atau mengajukan pertanyaan klarifikasi lebih dulu. Tinjau hasilnya dan ujilah sebelum mengandalkannya.
+Bisa. Kamu dapat meminta model mengubah gagasan kasar menjadi prompt terstruktur, atau bertanya dulu soal hal yang belum jelas. Tinjau dan uji hasilnya sebelum mengandalkannya.

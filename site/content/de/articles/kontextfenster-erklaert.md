@@ -1,102 +1,96 @@
 ---
 id: context
-title: Kontextfenster KI erklärt: Das Arbeitsgedächtnis
-description: Was ist das Kontextfenster einer KI? Was es füllt, warum lange Chats schlechter werden und wie du es mit ChatGPT, Claude und Gemini clever nutzt.
+title: Kontextfenster-Probleme: Warum deine KI vergisst
+description: Probleme mit dem Kontextfenster beheben: vergessene Anweisungen, abdriftende Antworten, Zu-lang-Fehler und übersehene Fakten, mit Ursachen und Abhilfe.
 date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
 value: Adds a context-budget formula, a long-document prompt template, a position self-test and a failure-mode list, all tied to primary sources.
 verified: 2026-12-02
+format: troubleshooting
+opening: mistake
 ---
 
-Du fügst ein langes Dokument in einen KI-Assistenten ein, stellst fünf Fragen, und irgendwo bei Frage sechs werden die Antworten schwammig. Oder die App meldet, die Unterhaltung sei zu lang. Die Ursache ist fast immer dieselbe: das **Kontextfenster der KI**. Wer es versteht, macht aus einer verwirrenden Einschränkung etwas, das er gezielt steuern kann.
+Der häufigste Fehler bei langen KI-Chats ist, dem Modell die Schuld zu geben. „Es hat vergessen, was ich gesagt habe“ klingt nach Nachlässigkeit, also wiederholt man sich lauter. Meistens hat das Modell nichts vergessen. Der Text lag nie auf seinem Schreibtisch, oder er war so tief vergraben, dass er kaum zählte. Dieser Schreibtisch ist das **Kontextfenster**: die maximale Textmenge, gemessen in [Tokens](@guide:tokens), die ein Modell auf einmal berücksichtigen kann. Zwischen zwei Nachrichten erinnert sich das Modell nicht an dich. Jede Antwort entsteht aus dem Text, den es erneut als Eingabe bekommt, und das Fenster ist die Größenbegrenzung für diese Eingabe plus die Antwort, die es gleich schreibt.
 
-## Was ist ein Kontextfenster?
+Diese Seite ist nach Symptomen geordnet. Such deins, lies die wahrscheinlichen Ursachen in dieser Rangfolge, führe die kurze Prüfung aus und wende dann die Abhilfe an.
 
-Das Kontextfenster ist die maximale Textmenge, gemessen in [Tokens](@guide:tokens), die ein Modell auf einmal berücksichtigen kann. Stell dir das als **Arbeitsgedächtnis** vor oder als Schreibtisch mit fester Größe. Alles, was das Modell für die aktuelle Antwort braucht, muss auf diesen Tisch passen. Was nicht draufpasst, ist für das Modell schlicht unsichtbar.
+## Symptomübersicht
 
-Ein Sprachmodell erinnert sich zwischen Unterhaltungen nicht so an dich wie ein Mensch. Bei jeder Antwort bekommt es den relevanten Text erneut als Eingabe, und das Kontextfenster ist die Größenobergrenze für diese Eingabe plus die Antwort, die es gerade schreibt.
+| Was du siehst | Wahrscheinlichste Ursache | Springe zu |
+| --- | --- | --- |
+| Meine erste Anweisung ist vergessen | Alte Nachrichten wurden verworfen oder sind verschüttet | Symptom 1 |
+| Antworten werden vager, je länger der Chat läuft | Aufmerksamkeit verwässert durch ein überladenes Fenster | Symptom 2 |
+| „Zu lang“ oder ein 400-Fehler | Eingabe plus Antwort überschreitet das Fenster | Symptom 3 |
+| Ein eingefügter Fakt wird übersehen | Der Fakt steht in der Mitte einer sehr langen Eingabe | Symptom 4 |
+| Der Chat ist langsam und teuer | Bei jeder Runde wird alles erneut gesendet | Symptom 5 |
 
-## Was zählt zum Kontextfenster?
+## Symptom 1: „Es hat vergessen, was ich am Anfang gesagt habe“
 
-Viele nehmen an, nur ihre letzte Nachricht zähle. Tatsächlich enthält das Fenster meist all dies:
+**Wahrscheinliche Ursachen, nach Rang**
 
-- **System-Anweisungen**, die die App oder du festgelegt hast, etwa „Du bist ein hilfsbereiter Tutor“.
-- **Die gesamte bisherige Unterhaltung**: deine Nachrichten und die früheren Antworten des Modells.
-- **Eingefügtes oder angehängtes Material**: Dokumente, Code, Tabellen, Webseiten, Bilder.
-- **Ergebnisse von Tools und Suchen**, die die App in deinem Auftrag geholt hat.
-- **Die Antwort, die gerade entsteht**, denn auch sie braucht Platz.
+1. Die App hat beim vollen Fenster still die ältesten Nachrichten verworfen. Produkte gehen mit einem vollen Fenster auf drei Arten um: Sie lehnen ab, verwerfen alte Nachrichten oder fassen ältere Teile zusammen und behalten die Zusammenfassung.
+2. Die Anweisung ist noch da, liegt aber unter vielen späteren Nachrichten.
+3. Eine „Gedächtnis“-Funktion hat anderen Text eingefügt, der mit ihr konkurriert. Das Gedächtnis speichert ausgewählte Fakten und fügt sie in künftige Chats wieder ein, belegt das Fenster also jedes Mal erneut.
 
-Deshalb kann sich ein Chat zehn Runden lang gut anfühlen und dann plötzlich an die Grenze stoßen. Jede Runde legt etwas auf den Stapel.
+**So bestätigst du es.** Frag: „Zitiere meine erste Anweisung wörtlich.“ Kann sie das Modell nicht, ist der Text weg (Ursache 1). Zitiert es sie, hält sich aber nicht daran, vermute Ursache 2.
 
-## Wie groß sind Kontextfenster?
+**Abhilfe.** Wiederhole die wichtigsten Regeln in einer aktuellen Nachricht, halte Regeln kurz und lege dauerhafte Regeln in einen System-Prompt, wo das Produkt es erlaubt. Starte bei langen Projekten einen neuen Chat mit einer Zusammenfassung: „Fasse unsere Entscheidungen, offenen Fragen und Rahmenbedingungen in unter 200 Wörtern zusammen.“ Das ist manuelle Kontextkompression und funktioniert in jeder App.
 
-Die Größen sind über die Jahre stark gewachsen, von wenigen tausend Tokens auf hunderttausende und bei manchen Modellen und Tarifen auf eine Million oder mehr. Laut der [Kontextfenster-Dokumentation von Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) reicht das Fenster je nach Modell bis zu 1 Million Tokens, andere Modelle haben 200.000. Die Größen unterscheiden sich je nach Modell und Produktstufe und ändern sich oft. Schau deshalb in die Dokumentation des Modells, das du wirklich nutzt, statt dich auf eine Zahl aus einem Artikel zu verlassen. Als grobe Orientierung nach der [Token-Hilfeseite von OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them): 100 Tokens sind etwa 75 englische Wörter, 100.000 Tokens also etwa 75.000 Wörter, also einem langen Buchkapitel oder mehreren langen Berichten.
+## Symptom 2: „Die Antworten werden schlechter, je länger der Chat wird“
 
-Ein größeres Fenster ist nützlich, aber kein Zauber.
+**Wahrscheinliche Ursachen, nach Rang**
 
-## Was passiert, wenn das Limit erreicht ist?
+1. Unordnung. Alter, nur halb relevanter Text konkurriert mit deiner aktuellen Frage um Aufmerksamkeit. Anthropic nennt das in der Dokumentation „context rot“: Mit wachsender Token-Zahl lassen Genauigkeit und Erinnerungsvermögen nach.
+2. Widersprüche zwischen frühen und späten Anweisungen.
+3. Große Werkzeug- oder Suchausgaben, die in den Chat kopiert und nie wieder entfernt wurden.
 
-Die Produkte gehen unterschiedlich mit einem vollen Fenster um:
+**So bestätigst du es.** Füge deine letzte Frage in einen ganz neuen Chat ein, nur mit den Fakten, die sie braucht. Ist die Antwort deutlich besser, war die Unordnung das Problem.
 
-1. **Sie lehnen ab** und bitten dich, die Eingabe zu kürzen oder einen neuen Chat zu starten.
-2. **Sie werfen die ältesten Nachrichten stillschweigend raus**, sodass das Modell den Anfang vergisst.
-3. **Sie fassen ältere Teile zusammen** und behalten nur die Zusammenfassung.
+**Abhilfe.** Neue Aufgabe, neuer Chat. Nimm nur eine kurze Zusammenfassung mit. Füll das Fenster nicht, nur weil es geht: Ein großes Fenster erlaubt mehr Material, kann aber bei jeder Runde langsamer und teurer sein.
 
-Variante 2 erklärt eine häufige Klage: „Das hat vergessen, was ich am Anfang gesagt habe.“ Die Anweisung wurde wahrscheinlich aus dem Fenster geschoben.
+## Symptom 3: „Nachricht zu lang“ oder ein API-Fehler 400
 
-## Warum lange Chats schon vor dem Limit schlechter werden
+**Wahrscheinliche Ursachen, nach Rang**
 
-Forschende (Liu et al., [„Lost in the Middle“](https://arxiv.org/abs/2307.03172)) haben beobachtet, dass Modelle Informationen weniger zuverlässig nutzen, wenn sie mitten in sehr langen Eingaben vergraben sind als am Anfang oder Ende. Die Anthropic-Dokumentation beschreibt einen ähnlichen Effekt als „Context Rot“: Mit wachsender Tokenzahl lassen Genauigkeit und Erinnerung nach. Auch ohne diesen Effekt steckt ein langer Chat voller alter, halb relevanter Texte, die mit deiner aktuellen Frage um Aufmerksamkeit konkurrieren. Ein riesiger Kontext kann außerdem langsamer und teurer sein, weil bei jeder Runde mehr Tokens verarbeitet werden müssen.
+1. Die Eingabe allein überschreitet das Fenster.
+2. Die Eingabe passt, aber Eingabe plus reservierte Antwort nicht.
+3. Versteckte Eingaben, die du nicht mitgezählt hast: System-Prompt, Werkzeugdefinitionen, abgerufene Dokumente, Bilder, Thinking-Tokens.
 
-Ein großes Fenster heißt also nicht, dass du es füllen solltest. Behandle es wie ein Budget.
+**So bestätigst du es.** Zähle mit dem Werkzeug deines Anbieters, statt zu raten. Als grobe Orientierung nennt die [Hilfeseite von OpenAI zu Tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) für 100 Tokens etwa 75 englische Wörter, 100.000 Tokens entsprechen also in der Größenordnung 75.000 Wörtern. Bei deutschem Text rechne mit weniger Wörtern pro Token. Die Größen hängen von Modell und Tarif ab: Laut [Dokumentation zu Context Windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) bietet Anthropic bei manchen Modellen bis zu 1 Million Tokens, bei anderen 200.000. Prüfe das genaue Modell, das du nutzt.
 
-## So gehst du praktisch mit dem Kontextfenster um
+**Abhilfe.** Schick den relevanten Ausschnitt statt der ganzen Datei: Füge Kapitel 3 ein, wenn nur Kapitel 3 zählt, oder teile eine Funktion samt ihren direkten Abhängigkeiten statt des ganzen Repositorys. Bei großen Dokumentsammlungen findet [Retrieval (RAG)](@guide:rag) die passenden Stellen für dich. Verringere die verlangte Antwortlänge, wenn erst die Antwort das Fass zum Überlaufen bringt.
 
-### Wichtige Anweisungen dort platzieren, wo sie gesehen werden
+## Symptom 4: „Es hat einen Fakt ignoriert, den ich eingefügt habe“
 
-Formuliere Ziel, Randbedingungen und Ausgabeformat klar und wiederhole Kernregeln in einer späteren Nachricht, wenn der Chat lang ist. Bei Aufgaben mit langen Dokumenten setzt du die Frage nahe an das Material, auf das sie sich bezieht, oder wiederholst sie am Ende.
+**Wahrscheinliche Ursachen, nach Rang**
 
-### Bei neuem Thema neu starten
+1. Die Position. Liu et al. haben in ["Lost in the Middle"](https://arxiv.org/abs/2307.03172) festgestellt, dass Modelle Informationen aus der Mitte einer langen Eingabe weniger zuverlässig nutzen als vom Anfang oder Ende.
+2. Die Frage steht weit entfernt vom Material, auf das sie sich bezieht.
+3. Der Fakt war mehrdeutig oder anders formuliert als die Frage.
 
-Neue Aufgabe, neuer Chat. Du verlierst nichts Wichtiges, und das Modell beginnt mit einem leeren Schreibtisch. Brauchst du Kontinuität, schreibe eine kurze Zusammenfassung der bisherigen Entscheidungen und füge sie in den neuen Chat ein.
+**So bestätigst du es.** Führe den Positionstest unter „Für Neugierige“ unten durch. Er dauert etwa 10 Minuten und liefert Belege für dein eigenes Modell.
 
-### Zusammenfassen, statt alles mitzuschleppen
+**Abhilfe.** Setze langes Material zuerst und die Frage zuletzt, wiederhole die Frage am Ende und bitte das Modell, die Passage zu zitieren, auf die es sich stützt. Eine Vorlage steht unten.
 
-Bitte das Modell: „Fasse unsere Entscheidungen, offenen Fragen und Randbedingungen in unter 200 Wörtern zusammen.“ Starte dann einen neuen Chat mit dieser Zusammenfassung. Das ist manuelle Kontextkompression, und sie funktioniert in jeder App.
+## Symptom 5: „Der Chat ist langsam und teuer“
 
-### Den relevanten Ausschnitt senden, nicht die ganze Datei
+**Wahrscheinliche Ursachen, nach Rang**
 
-Wenn nur Kapitel 3 zählt, füge Kapitel 3 ein. Bei Code teilst du die Funktion samt direkten Abhängigkeiten statt des gesamten Repositorys. Bei sehr großen Dokumentsammlungen lohnt sich [Retrieval (RAG)](@guide:rag), das passende Passagen automatisch findet.
+1. Das ganze Gespräch wird in jeder Runde erneut gesendet, Kosten und Wartezeit wachsen also mit der Chat-Länge.
+2. Große Werkzeugausgaben werden in jeder Runde einer Agenten-Schleife erneut gesendet (siehe unseren Leitfaden zu [KI-Agenten](@guide:agents)).
+3. Ein langer, unveränderter Anfang wird jedes Mal neu berechnet.
 
-### Wiederkehrenden Kontext günstig wiederverwenden
+**So bestätigst du es.** Sieh dir die Verbrauchszahlen an, die die API liefert oder deine App anzeigt. Wachsende Eingabe-Tokens von Runde zu Runde bestätigen Ursache 1.
 
-Wenn du bei jeder Anfrage dieselben langen Anweisungen oder dasselbe Referenzmaterial mitschickst, kann [Prompt Caching](@guide:caching) Kosten und Wartezeit für den wiederholten Teil senken, sofern dein Anbieter es unterstützt.
+**Abhilfe.** Fasse den Verlauf zusammen, kürze Werkzeugergebnisse und verwende stabilen Text mit [Prompt Caching](@guide:caching) wieder, wo der Anbieter es unterstützt. Caching ändert, was du zahlst, nicht ob der Text zum Fenster zählt.
 
-### Das Ausgabebudget im Blick behalten
+## Für Neugierige: Budgetformel, Vorlage, Positionstest
 
-Auch die Antwort braucht Platz. Wenn du eine sehr lange Eingabe einfügst und eine sehr lange Ausgabe verlangst, kann die Summe das Limit überschreiten, obwohl die Eingabe allein hineinpasst.
+**Budgetformel.** Nutzbare Eingabe = Fenster - reservierte Ausgabe - System-Prompt - Werkzeugdefinitionen. Alles in einer Anfrage zählt, auch Werkzeugergebnisse, Bilder und bei vielen Modellen Thinking-Tokens. Beispiel mit angenommenen Zahlen: 200.000 Fenster, 8.000 für die Antwort reserviert, 2.000 System-Prompt und 3.000 Werkzeuge lassen etwa 187.000 für Dokumente und Verlauf.
 
-## Kontextfenster oder Memory-Funktion?
-
-Viele Assistenten bieten inzwischen eine „Memory“-Funktion, die Fakten über dich chatübergreifend speichert. Das ist etwas anderes als das Kontextfenster. Memory-Funktionen sichern ausgewählte Informationen und fügen sie in künftige Unterhaltungen ein, sie belegen also jedes Mal wieder einen Teil des Fensters. Das Modell bekommt dadurch kein unbegrenztes Erinnerungsvermögen. Für jede einzelne Antwort bleibt das Fenster die harte Grenze.
-
-## Ein einfaches Denkmodell
-
-Stell dir ein Whiteboard fester Größe vor. In jeder Runde schreibt ihr beide darauf, du und die App. Ist es voll, muss jemand etwas wegwischen oder ein neues Board beginnen. Das Modell kann nur über das nachdenken, was gerade auf dem Board steht. Deine Aufgabe ist, das Board ordentlich zu halten: Schreib auf, was zählt, wisch weg, was nicht, und setz die wichtigen Fakten dorthin, wo man sie leicht findet.
-
-## Typische Fehler im Umgang mit dem Kontextfenster
-
-Ein paar Muster begegnen einem immer wieder. Erstens: Ein Chat wird tagelang weitergeführt, obwohl sich das Thema längst geändert hat. Das Modell schleppt dann alte Entwürfe, verworfene Ideen und überholte Randbedingungen mit, und die Antworten werden unschärfer. Zweitens: Ein ganzes PDF wird eingefügt, obwohl nur zwei Seiten relevant sind. Das kostet Tokens und lenkt vom Wesentlichen ab. Drittens: Die wichtigste Regel steht ganz am Anfang eines sehr langen Chats und wird nie wiederholt. Wenn das Modell sie später ignoriert, liegt das selten an bösem Willen, sondern daran, dass sie aus dem Fenster gerutscht oder unter neuem Material begraben ist.
-
-Hilfreich ist eine kleine Routine: Lies vor dem Einfügen kurz durch, was du brauchst, schreibe Ziel und Format in ein bis zwei Sätzen auf und prüfe nach etwa zwanzig Runden, ob eine Zusammenfassung und ein frischer Start sinnvoll wären. Diese drei Handgriffe kosten wenige Sekunden und ersparen dir viel Frust mit langen Unterhaltungen.
-
-## Go deeper: Budget, Vorlage und Selbsttest
-
-**Budgetformel.** Nutzbare Eingabe = Fenster - reservierte Ausgabe - System-Prompt - Tool-Definitionen. Alles in einer Anfrage zählt mit, auch Tool-Ergebnisse, Bilder und bei vielen Modellen die Thinking-Tokens. Gecachte Präfixe belegen weiterhin Platz im Fenster: Caching verändert, was du zahlst, nicht ob sie zählen. Beispiel mit angenommenen Zahlen: 200.000 Fenster, 8.000 für die Antwort reserviert, 2.000 System-Prompt, 3.000 Tools. Dann bleiben etwa 187.000 für Dokumente und Verlauf. Zähle mit dem Werkzeug des Anbieters, statt zu raten.
-
-**Verhalten am Limit (Anthropic-API, laut Dokumentation).** Überschreitet allein die Eingabe das Fenster, antwortet die API mit einem 400-Fehler. Bei neueren Modellen darf Eingabe plus maximale Ausgabe das Fenster überschreiten, die Generierung endet dann mit einem eigenen Stop-Grund. Andere Anbieter verhalten sich anders, also teste es.
+**Verhalten an der Grenze (Anthropic-API, laut Dokumentation).** Überschreitet allein die Eingabe das Fenster, liefert die API einen 400-Fehler. Bei neueren Modellen kann Eingabe plus maximale Ausgabe das Fenster übersteigen, die Generierung endet dann mit einem eigenen Stop-Grund. Andere Anbieter verhalten sich anders, also teste.
 
 **Vorlage für lange Dokumente.** Material zuerst, Frage zuletzt:
 
@@ -105,31 +99,38 @@ Hilfreich ist eine kleine Routine: Lies vor dem Einfügen kurz durch, was du bra
   <document><source>[Dateiname]</source><document_content>[Text]</document_content></document>
 </documents>
 <instructions>[Regeln, Ausgabeformat, "zitiere die Passage, auf die du dich stützt"]</instructions>
-<question>[deine Frage, hier am Ende noch einmal formuliert]</question>
+<question>[deine Frage, hier am Ende wiederholt]</question>
 ```
 
-Der [Prompting-Leitfaden von Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) empfiehlt diese Reihenfolge ab etwa 20.000 Tokens Eingabe und berichtet, eine Frage am Ende könne in den eigenen Tests die Qualität verbessern. Nimm das als Hinweis, den du an deiner Aufgabe überprüfst. Passend dazu: unsere [Prompt-Gewohnheiten](@guide:prompts).
+Anthropics [Prompting-Leitfaden](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) empfiehlt diese Reihenfolge ab Eingaben von 20.000 Tokens und berichtet, eine Frage am Ende könne in den eigenen Tests die Qualität verbessern. Nimm das als Hinweis, den du an deiner Aufgabe prüfst.
 
-**Selbsttest (10 Minuten).** Nimm ein langes Dokument und einen Fakt, den du kennst. Stelle dieselbe Frage mit dem Fakt am Anfang, in der Mitte und am Ende. Wiederhole jede Variante dreimal und notiere die Treffer. So bekommst du eigene Belege für dein eigenes Modell. Einen Benchmark veröffentlichen wir hier nicht.
+**Positionstest (10 Minuten).** Nimm ein langes Dokument und einen Fakt, den du kennst. Stelle dieselbe Frage mit dem Fakt am Anfang, in der Mitte und am Ende. Führe jede Variante dreimal aus und notiere die Treffer.
+
+| Position des Fakts | Lauf 1 | Lauf 2 | Lauf 3 |
+| --- | --- | --- | --- |
+| Anfang | | | |
+| Mitte | | | |
+| Ende | | | |
+
+Das sind deine eigenen Belege für dein eigenes Modell. Einen Benchmark veröffentlichen wir in diesem Artikel nicht.
 
 **Fehlerbilder:**
 
 - Stilles Abschneiden in Chat-Apps, wodurch Regeln verschwinden.
-- Riesige Tool-Ausgaben, die ein Agent in jeder Runde erneut mitschickt.
-- Das Fenster füllen, nur weil es geht, und dann langsame, verwässerte Antworten bezahlen.
-- Memory-Funktionen, die unsichtbaren Text ergänzen.
+- Riesige Werkzeugausgaben, die ein Agent in jeder Runde erneut sendet.
+- Gedächtnis-Funktionen, die versteckten Text hinzufügen.
 
-**Wann dieser Rat NICHT gilt.** Bei kurzen Chats und kleinen Dateien spielt all das keine Rolle. Und wenn dein Anbieter ältere Runden serverseitig zusammenfasst, prüfe zuerst, wie das funktioniert, bevor du etwas Eigenes baust.
+**Wann das nicht zutrifft.** Bei kurzen Chats und kleinen Dateien spielt das alles keine Rolle. Und wenn ein Anbieter alte Runden serverseitig zusammenfasst, prüfe, wie das funktioniert, bevor du selbst etwas baust. Wie bei Programmiersitzungen Projektdateien und Sitzungen das Fenster nutzen, steht in unserem [Claude-Code-Leitfaden](@guide:claude-code).
 
 ## Das Wichtigste auf einen Blick
 
-- Das Kontextfenster ist die maximale Tokenzahl, die ein Modell auf einmal verarbeiten kann, Eingabe und Ausgabe zusammen.
-- Anweisungen, Verlauf, Dateien, Tool-Ergebnisse und die Antwort teilen sich diesen Platz.
-- Lange Chats können schon vor dem Limit nachlassen, halte sie deshalb fokussiert.
-- Zusammenfassungen, frische Chats, gezielte Ausschnitte und Caching sind die wichtigsten Werkzeuge.
-- Fenstergrößen ändern sich oft. Prüfe die Dokumentation für dein konkretes Modell.
+- Das Kontextfenster ist die maximale Token-Menge, die ein Modell auf einmal verarbeitet, Eingabe und Ausgabe zusammen.
+- Anweisungen, Verlauf, Dateien, Werkzeugergebnisse und die Antwort teilen sich diesen Platz.
+- Lange Chats können schon vor dem Limit schlechter werden, halte sie also fokussiert.
+- Zusammenfassungen, frische Chats, gezielte Ausschnitte und Caching sind die wichtigsten Abhilfen.
+- Fenstergrößen ändern sich oft. Prüfe die Dokumentation für dein genaues Modell.
 
-Unsere kostenlose [Checkliste zum Kontextfenster](@res:context) unten gibt dir eine kurze Routine, bevor du ein großes Dokument einfügst oder einen langen Chat fortsetzt. Für Coding-Sitzungen lies unsere Anleitung zu [Claude Code](@guide:claude-code).
+Die kostenlose [Checkliste zum Kontextfenster](@res:context) unten gibt dir eine kurze Routine für den Moment, bevor du ein großes Dokument einfügst oder einen langen Chat fortsetzt. Zur Struktur von Prompts siehe unsere [Prompt-Gewohnheiten](@guide:prompts).
 
 **Quellen (geprüft am 2026-12-02)**
 
@@ -142,20 +143,20 @@ Unsere kostenlose [Checkliste zum Kontextfenster](@res:context) unten gibt dir e
 
 ### Ist das Kontextfenster dasselbe wie das Gedächtnis des Modells?
 
-Ungefähr: Es ist das Kurzzeit-Arbeitsgedächtnis für die aktuelle Antwort, kein Langzeitspeicher. Memory-Funktionen in manchen Apps sind eine getrennte Schicht, die gespeicherte Fakten wieder ins Fenster einfügt.
+Ungefähr: Es ist das Kurzzeit-Arbeitsgedächtnis für die aktuelle Antwort, kein Langzeitspeicher. Gedächtnis-Funktionen mancher Apps sind eine eigene Schicht, die gespeicherte Fakten wieder ins Fenster einfügt.
 
 ### Liefert ein größeres Kontextfenster immer bessere Antworten?
 
-Nein. Ein größeres Fenster erlaubt mehr Material, aber sehr lange Eingaben können langsamer und teurer sein und nutzen Details aus der Mitte manchmal weniger zuverlässig. Fokussierter Kontext gewinnt meist.
+Nein. Ein größeres Fenster erlaubt mehr Material, aber sehr lange Eingaben können langsamer, teurer und manchmal unzuverlässiger bei Details aus der Mitte sein. Fokussierter Kontext gewinnt meist.
 
 ### Warum hat die KI meine erste Anweisung vergessen?
 
-Entweder hat die Unterhaltung das Fenster überschritten und die ältesten Nachrichten wurden verworfen, oder die Anweisung ging zwischen vielen späteren Nachrichten unter. Wiederhole wichtige Regeln und halte Chats kurz.
+Entweder hat das Gespräch das Fenster überschritten und die ältesten Nachrichten wurden verworfen, oder die Anweisung liegt unter vielen späteren Nachrichten. Wiederhole wichtige Regeln und halte Chats kurz.
 
-### Wie sehe ich, wie viel vom Fenster ich schon belegt habe?
+### Wie sehe ich, wie viel vom Fenster ich verbraucht habe?
 
-Manche Apps und APIs zeigen den Verbrauch an. Andernfalls schätzt du mit der Regel von etwa vier Zeichen pro Token oder nutzt den Token-Zähler deines Anbieters.
+Manche Apps und APIs zeigen den Verbrauch an. Sonst schätze mit der Regel von etwa vier Zeichen pro Token oder nutze den Token-Zähler deines Anbieters.
 
-### Kann ich das Kontextfenster vergrößern?
+### Kann ich das Fenster vergrößern?
 
 Nicht selbst. Es ist eine Eigenschaft des Modells und manchmal deines Tarifs. Du kannst es aber effizienter nutzen oder ein Modell mit größerem Fenster wählen.

@@ -2,160 +2,100 @@
 
 > O que é MCP: um padrão aberto para conectar apps de IA a ferramentas e dados. Veja clientes, servidores, tools, resources, prompts e segurança.
 
-Se você acompanha as notícias de IA, já deve ter visto a sigla **MCP** ao lado de palavras como "conectores", "integrações" e "agentes". MCP significa **Model Context Protocol** (protocolo de contexto de modelo). É um padrão aberto que a Anthropic [anunciou em 25 de novembro de 2024](https://www.anthropic.com/news/model-context-protocol) para dar aos aplicativos de IA uma forma comum de se conectar a ferramentas e dados. Desde então, muitas outras empresas e projetos de código aberto passaram a oferecer suporte a ele.
+O erro mais comum de quem começa com MCP é mais ou menos assim: você encontra um servidor de arquivos, aponta para a sua pasta pessoal inteira, desliga os pedidos de aprovação "para economizar cliques" e manda o assistente "arrumar tudo". Nada no protocolo impediu isso, porque o MCP é encanamento, não um sistema de segurança. Para evitar o erro, é preciso ter uma imagem clara do que o MCP é e de onde fica cada peça. É isso que este guia monta, partindo de uma analogia e chegando aos detalhes de baixo nível.
 
-Este guia responde à pergunta "o que é MCP" sem jargão: que problema ele resolve, como as peças se encaixam, os três conceitos principais, a diferença entre servidores locais e remotos e os hábitos de segurança de que você precisa antes de conectar qualquer coisa.
+**MCP** significa **Model Context Protocol** (protocolo de contexto de modelo). É um padrão aberto que a Anthropic [anunciou em 25 de novembro de 2024](https://www.anthropic.com/news/model-context-protocol) para dar aos aplicativos de IA uma forma comum de se conectar a ferramentas e dados. Desde então, muitas outras empresas e projetos de código aberto passaram a oferecer suporte a ele.
 
-## O que é MCP e que problema ele resolve
+## Uma analogia: a tomada universal
 
-Um modelo de linguagem, sozinho, só trabalha com o texto que você entrega. Para ser útil no trabalho real, ele muitas vezes precisa alcançar o que está fora: ler um arquivo, consultar um banco de dados, verificar uma agenda, criar um chamado. Antes de existir um padrão comum, cada aplicativo de IA precisava de uma integração própria para cada ferramenta. Com cinco aplicativos e dez ferramentas, isso poderia significar até cinquenta conexões separadas para construir e manter.
+Antes de existir um padrão compartilhado, cada aplicativo de IA precisava de uma integração sob medida para cada ferramenta. Com cinco aplicativos e dez ferramentas, isso podia significar até cinquenta conexões separadas para construir e manter. Pense em um notebook com uma entrada diferente para cada aparelho que você tem. O MCP é a porta padrão única: você encapsula uma ferramenta uma vez como servidor MCP, e qualquer aplicativo que fale MCP consegue se plugar nela. A [especificação](https://modelcontextprotocol.io/specification/latest) diz que as mensagens são JSON-RPC 2.0 e que o desenho se inspirou no Language Server Protocol.
 
-O MCP oferece um "formato de plugue" comum. Uma ferramenta é empacotada uma única vez como um **servidor** MCP, e qualquer aplicativo de IA que fale MCP pode usá-la. A [especificação](https://modelcontextprotocol.io/specification/latest) descreve mensagens em JSON-RPC 2.0 entre hosts, clientes e servidores, e se inspirou no Language Server Protocol. Uma analogia popular é a da porta universal: em vez de um cabo diferente para cada aparelho, você usa um único conector padrão.
+A analogia tem um limite que vale lembrar: uma tomada só leva energia. Ela não decide se o aparelho do outro lado é confiável. O MCP também só leva dados.
 
-## A arquitetura básica
+## O desenho em palavras
 
-O MCP tem três papéis:
+```
+  VOCÊ
+   |  pede, aprova ou nega
+   v
++--------------------------+        +-------------------+
+| HOST (o aplicativo de IA)|        | MODELO            |
+|  +--------------------+  | <----> | decide se usa     |
+|  | CLIENTE MCP        |  |        | uma ferramenta    |
+|  +---------+----------+  |        +-------------------+
++------------|-------------+
+             |  mensagens JSON-RPC 2.0
+             |  (local: stdio  |  remoto: rede)
+             v
++--------------------------+
+| SERVIDOR MCP             |   expõe: tools / resources / prompts
+|  encapsula arquivos, um  |
+|  banco de dados, agenda  |
++--------------------------+
+```
 
-- **Aplicativo host ou cliente**: o aplicativo de IA que você usa, como um assistente de chat, uma ferramenta de programação ou um framework de agentes. Ele contém um **cliente** MCP que conversa com os servidores.
-- **Servidor**: um pequeno programa que expõe capacidades de alguma ferramenta ou fonte de dados, como um sistema de arquivos, um banco de dados, uma agenda ou um gerenciador de projetos.
-- **O modelo**: ele decide, com base no seu pedido, se vai usar o que os servidores oferecem.
+O fluxo tem cinco passos. Você configura um servidor no seu aplicativo de IA. O aplicativo pergunta ao servidor o que ele oferece. Quando você faz um pedido, o modelo pode escolher chamar uma capacidade. O aplicativo envia essa chamada ao servidor e devolve o resultado ao modelo. O modelo usa o resultado para responder a você. Muitos aplicativos pedem a sua aprovação antes de uma chamada ser executada: mantenha isso ligado até entender bem o servidor.
 
-O fluxo é este:
+## Dentro da caixa: as três coisas que um servidor oferece
 
-1. Você conecta (configura) um servidor no seu aplicativo de IA.
-2. O aplicativo pergunta ao servidor o que ele oferece.
-3. Quando você faz um pedido, o modelo pode escolher chamar uma capacidade.
-4. O aplicativo envia essa chamada ao servidor e devolve o resultado ao modelo.
-5. O modelo usa o resultado para responder a você.
+| Conceito | O que é | Quem controla | Exemplo simples |
+| --- | --- | --- | --- |
+| **Tools** (ferramentas) | Ações que o modelo pode pedir para executar | O modelo propõe, você aprova | "Criar um evento na agenda", "rodar uma consulta no banco" |
+| **Resources** (recursos) | Dados que o aplicativo pode ler como contexto | O aplicativo ou o usuário seleciona | Um arquivo, um documento, um registro do banco |
+| **Prompts** | Modelos de prompt reutilizáveis | O usuário escolhe um | "Resumir este relatório em um formato padrão" |
 
-Muitos aplicativos pedem que você aprove uma chamada antes de ela ser executada. Mantenha essa etapa de aprovação ligada até entender por completo o que um servidor faz.
+Regra prática: **tools fazem coisas, resources fornecem informação, prompts fornecem pontos de partida.** Um servidor pode oferecer um dos três ou todos, e nem todo aplicativo aceita todos os conceitos, então confira a documentação do aplicativo que você usa.
 
-## Os três conceitos centrais
+Os servidores também rodam em dois lugares. **Servidores locais** rodam no seu computador, muitas vezes iniciados pelo próprio aplicativo, e podem alcançar tudo o que a sua conta de usuário alcança. **Servidores remotos** rodam na internet, geralmente operados por um provedor, então você confia a esse provedor os seus pedidos e dados. Nenhum dos dois é automaticamente mais seguro. Pergunte: quem escreveu este servidor, a que ele tem acesso e o que faz com os meus dados? Na prática, o MCP é uma das formas de um [agente de IA](https://aistepguide.com/pt/guides/agentes-de-ia-explicados/) ganhar mãos e olhos, ferramentas como o [Claude Code](https://aistepguide.com/pt/guides/claude-code-para-iniciantes/) podem usar servidores para ampliar o que fazem, e um servidor pode ser a ponte pela qual um assistente busca dados, complementando o [RAG](https://aistepguide.com/pt/guides/rag-para-iniciantes/).
 
-Os servidores MCP podem oferecer três tipos de coisa:
+## Um servidor mínimo (Python, stdio)
 
-| Conceito | O que é | Exemplo simples |
-| --- | --- | --- |
-| **Tools** (ferramentas) | Ações que o modelo pode pedir para executar | "Criar um evento na agenda", "rodar uma consulta no banco de dados" |
-| **Resources** (recursos) | Dados que o aplicativo pode ler como contexto | Um arquivo, um documento, um registro do banco de dados |
-| **Prompts** | Modelos de prompt reutilizáveis que o usuário pode escolher | "Resumir este relatório em um formato padrão" |
-
-Uma regra prática: **tools fazem coisas, resources fornecem informação, prompts fornecem pontos de partida.** Um mesmo servidor pode oferecer só um deles ou os três. Nem todo aplicativo de IA oferece suporte a todos os conceitos, então consulte a documentação do aplicativo que você usa. Se quiser construir um, existe um tutorial de servidor MCP para iniciantes aqui no site.
-
-## Servidores locais versus remotos
-
-Os servidores podem rodar em dois lugares:
-
-- **Servidores locais** rodam no seu próprio computador, muitas vezes iniciados pelo seu aplicativo de IA. São práticos para trabalhar com os seus arquivos ou ferramentas locais. Eles podem ter acesso a tudo o que a sua conta de usuário alcança, então tenha cuidado com o que lhes é permitido tocar.
-- **Servidores remotos** rodam na internet, em geral operados por um provedor de serviço. Você se conecta pela rede, muitas vezes com uma tela de login ou de permissão. São convenientes para serviços online, mas você está confiando seus pedidos e dados a esse provedor.
-
-Nenhum dos dois é automaticamente mais seguro. A pergunta certa é: quem escreveu este servidor, a que ele tem acesso e o que faz com os meus dados?
-
-## O que dá para fazer com o MCP?
-
-Alguns exemplos do dia a dia do que um assistente com MCP poderia fazer, dependendo dos servidores que você conectar:
-
-- ler e resumir arquivos de uma pasta escolhida
-- consultar informações em um site de documentação
-- consultar um banco de dados em modo somente leitura
-- criar ou atualizar tarefas em uma ferramenta de projetos
-- ajudar um assistente de programação a inspecionar um repositório
-
-O MCP é uma das formas pelas quais um [agente de IA](https://aistepguide.com/pt/guides/agentes-de-ia-explicados/) ganha mãos e olhos. Ferramentas como o [Claude Code](https://aistepguide.com/pt/guides/claude-code-para-iniciantes/) podem usar servidores MCP para ampliar o que conseguem fazer. Ele também complementa o [RAG](https://aistepguide.com/pt/guides/rag-para-iniciantes/): um servidor pode ser a ponte pela qual um assistente recupera dados relevantes.
-
-## Segurança: a parte que você não pode pular
-
-Dar a uma IA acesso a ferramentas é dar a ela o poder de agir, então aplique o mesmo cuidado que teria com qualquer software que acessa as suas contas (o nosso guia de [como usar IA com segurança](https://aistepguide.com/pt/guides/como-usar-ia-com-seguranca/) reúne os hábitos gerais).
-
-### Use o princípio do menor privilégio
-
-Dê a cada servidor o menor acesso de que ele precisa. Prefira acesso somente leitura quando possível. Limite um servidor de arquivos a uma pasta, não ao disco inteiro. Use contas ou tokens com permissões restritas e evite conectar uma conta principal de administrador.
-
-### Confie apenas em servidores em que você confia
-
-Um servidor é um código que pode rodar na sua máquina ou lidar com os seus dados. Instale servidores apenas de origens que você reconhece, leia as permissões que eles pedem e consulte a documentação atual do projeto. Desconfie de pacotes desconhecidos com nome chamativo.
-
-### Cuidado com a injeção de prompt
-
-O texto que o modelo lê pode conter instruções escondidas, por exemplo em uma página da web, em um e-mail ou em um documento. Isso se chama **injeção de prompt** (*prompt injection*). Se um assistente lê conteúdo não confiável e também tem ferramentas poderosas, um atacante pode tentar enganá-lo para que as use de forma indevida. Reduza o risco:
-
-- mantendo ligados os pedidos de aprovação para ações sensíveis
-- não combinando conteúdo não confiável com acesso a dados privados e com a capacidade de enviá-los para fora
-- revisando o que o assistente pretende fazer antes de permitir
-
-### Proteja os segredos
-
-Mantenha chaves e tokens fora de prompts e documentos compartilhados. Use as opções seguras de configuração que o aplicativo ou o servidor oferece e revogue os acessos que você não usa mais.
-
-### Mantenha tudo organizado
-
-Desative os servidores que você não está usando, revise de vez em quando a lista de conexões e confira na documentação atual do provedor se há atualizações e avisos de segurança.
-
-## Um jeito seguro de começar
-
-1. Escolha um caso de uso de baixo risco, como ler uma pasta de anotações sem dados sensíveis.
-2. Escolha um servidor de uma origem que você reconheça e leia a documentação dele.
-3. Conceda acesso somente leitura e bem restrito.
-4. Mantenha a aprovação manual ligada.
-5. Teste com dados inofensivos e observe o que o assistente pede para fazer.
-6. Amplie aos poucos, só se você se sentir à vontade.
-
-## Para ir mais fundo: um servidor mínimo, o modelo de ameaças e um checklist
-
-O MCP é o encanamento, e os [agentes de IA](https://aistepguide.com/pt/guides/agentes-de-ia-explicados/) são quem o usa. Aqui está a forma mais curta que ainda é útil.
-
-### Um servidor mínimo (Python, stdio)
-
-O [quickstart oficial](https://modelcontextprotocol.io/docs/develop/build-server) instala o `mcp[cli]` com o `uv`, exige Python 3.10 ou superior e manda usar o SDK Python 2.0.0 ou superior. Os nomes das classes do SDK mudaram entre versões, então **confira a documentação atual** antes de copiar.
+O [quickstart oficial](https://modelcontextprotocol.io/docs/develop/build-server) instala o `mcp[cli]` com o `uv`, exige Python 3.10 ou superior e manda usar o SDK Python 2.0.0 ou superior. Os nomes das classes do SDK já mudaram entre versões, então **confira a documentação atual** antes de copiar.
 
 ```python
-# Esboço baseado no quickstart oficial. Os nomes entre aspas são fictícios.
+# Esboço baseado no quickstart oficial. Os nomes entre aspas são exemplos.
 from mcp.server import MCPServer
 
-mcp = MCPServer("notes-demo")          # nome do servidor mostrado ao cliente
+mcp = MCPServer("notas-demo")          # nome do servidor mostrado ao cliente
 
 @mcp.tool()
-async def word_count(text: str) -> str:
+async def contar_palavras(texto: str) -> str:
     """Conta as palavras de um texto."""   # o modelo lê esta descrição
-    return str(len(text.split()))
+    return str(len(texto.split()))
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")          # servidor local iniciado pelo app de IA
 ```
 
-O quickstart avisa que um servidor stdio nunca deve escrever na saída padrão (ou seja, nada de `print()`), porque isso corrompe as mensagens JSON-RPC. Registre logs em stderr.
+Dois detalhes mostram como as peças se ligam. O docstring vira a descrição da ferramenta que o modelo lê, e é por isso que a especificação trata as descrições como entrada não confiável vinda de servidores não confiáveis. E o quickstart avisa que um servidor stdio nunca deve escrever na saída padrão (ou seja, nada de `print()`), porque isso corrompe as mensagens JSON-RPC. Registre logs no stderr. Descrições e resultados de ferramentas também ocupam a [janela de contexto](https://aistepguide.com/pt/guides/janela-de-contexto-explicada/), então servidores com muita saída têm um custo além da segurança.
 
-### Ameaças e mitigações
+## Onde a analogia quebra: a segurança por dentro
 
-Os [princípios de segurança](https://modelcontextprotocol.io/specification/latest) da especificação dizem que o usuário precisa consentir antes de dados serem compartilhados ou de qualquer ferramenta ser chamada, que as tools representam execução arbitrária de código e que as descrições das tools devem ser tratadas como não confiáveis, a menos que o servidor seja confiável. O protocolo não consegue impor isso sozinho, então o host e você precisam fazê-lo.
+Os [princípios de segurança](https://modelcontextprotocol.io/specification/latest) da especificação dizem que o usuário deve consentir antes de dados serem compartilhados ou de qualquer ferramenta ser chamada, que as ferramentas representam execução arbitrária de código e que as descrições de ferramentas devem ser tratadas como não confiáveis, a menos que o servidor seja confiável. O protocolo não consegue impor isso, então o host e você precisam impor. Os hábitos gerais estão em [como usar IA com segurança](https://aistepguide.com/pt/guides/como-usar-ia-com-seguranca/).
 
 | Risco | Exemplo | Mitigação |
 | --- | --- | --- |
 | Escopo amplo demais | Servidor de arquivos apontado para o disco inteiro | Uma pasta, somente leitura |
-| Texto de tool não confiável | Uma descrição ou um resultado com instruções escondidas | Só fontes confiáveis, aprovações ligadas |
-| Injeção de prompt por conteúdo | Uma página da web que o assistente lê | Não combine entrada não confiável, dados privados e tools que enviam para fora |
-| Autonomia excessiva | Uma tool que pode apagar ou pagar | Separe tools de leitura e de escrita, exija confirmação |
-| Segredos vazados | Token em um arquivo de configuração compartilhado | Variáveis de ambiente, tokens restritos e de curta duração |
+| Texto de ferramenta não confiável | Uma descrição ou resultado com instruções escondidas | Só fontes confiáveis, aprovações ligadas |
+| Injeção de prompt via conteúdo | Uma página da web lida pelo assistente | Não combine entrada não confiável, dados privados e ferramentas que enviam para fora |
+| Autonomia excessiva | Uma ferramenta que pode apagar ou pagar | Separe ferramentas de leitura e de escrita, exija confirmação |
+| Segredos vazados | Token em uma configuração compartilhada | Variáveis de ambiente, tokens curtos e restritos |
 
-Esses riscos correspondem a itens como Prompt Injection e Excessive Agency no [OWASP Top 10 para aplicações com LLM](https://genai.owasp.org/llm-top-10/).
+**Injeção de prompt** é um texto que o modelo lê, em uma página da web, e-mail ou documento, e que contém instruções tentando fazê-lo executar algo que você não pediu. Esses riscos correspondem a itens como Prompt Injection e Excessive Agency no [OWASP Top 10 para aplicações com LLM](https://genai.owasp.org/llm-top-10/).
 
-### Checklist antes de instalar
+Antes de instalar um servidor de terceiros, responda a cinco perguntas: quem o mantém e dá para ler o código-fonte; que permissões ou escopos exatos ele pede; se ele roda localmente com os seus direitos de usuário ou remotamente, com os seus dados saindo da máquina; se você pode começar com uma conta descartável e acesso somente leitura; e se você sabe removê-lo e revogar o token dele. Depois comece pequeno: um caso de uso de baixo risco, como uma pasta de notas não sensíveis, acesso somente leitura, aprovação manual ligada, dados de teste inofensivos, e vá ampliando aos poucos.
 
-1. Quem mantém o servidor, e dá para ler o código-fonte?
-2. Que permissões ou escopos exatos ele pede?
-3. Ele roda localmente com os seus direitos de usuário, ou remotamente, com os seus dados saindo da máquina?
-4. Dá para começar com uma conta descartável e acesso somente leitura?
-5. Você sabe como removê-lo e revogar o token dele?
+**Quando este conselho NÃO se aplica:** se você só usa os conectores embutidos de um aplicativo hospedado, com uma política gerenciada por um administrador, boa parte disso já é tratada por você, embora a ideia do menor privilégio continue valendo. E, para uma tarefa pontual, um script simples ou uma chamada de API pode ser mais fácil do que o MCP.
 
-**Quando este conselho NÃO se aplica:** se você usa só os conectores embutidos de um aplicativo hospedado, com uma política gerenciada pelo administrador, boa parte disso já é tratada para você, embora a ideia do menor privilégio continue valendo. E, para uma tarefa pontual, um script simples ou uma chamada de API pode ser mais fácil do que o MCP.
+Vai dar ferramentas a um assistente? Baixe o nosso [checklist gratuito de desenho de agentes](https://aistepguide.com/pt/resources/checklist-agentes-de-ia/) e percorra objetivo, ferramentas, limites e pontos de revisão antes de conectar qualquer coisa.
 
 ## Pontos-chave
 
 - O MCP é um padrão aberto, apresentado pela Anthropic em novembro de 2024, para conectar aplicativos de IA (clientes) a ferramentas e dados (servidores).
-- Ele substitui muitas integrações sob medida por uma forma comum de conectar.
-- Os servidores podem oferecer tools (ações), resources (dados) e prompts (modelos).
-- Servidores locais rodam na sua máquina; os remotos rodam online. Nenhum é seguro automaticamente.
-- Use o menor privilégio, confie só em servidores confiáveis, fique atento à injeção de prompt e mantenha as aprovações ligadas.
+- Ele troca muitas integrações sob medida por uma forma comum de conectar.
+- Servidores podem oferecer tools (ações), resources (dados) e prompts (modelos).
+- Servidores locais rodam na sua máquina e remotos rodam online. Nenhum é seguro por padrão.
+- Use o menor privilégio, confie só em servidores em que confia, fique atento à injeção de prompt e mantenha as aprovações ligadas.
 
 **Fontes (conferidas em 2026-12-02)**
 

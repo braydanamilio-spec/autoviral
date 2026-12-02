@@ -85,7 +85,7 @@ The NIST AI Risk Management Framework gives teams a vocabulary for written polic
 
 ### Is it safe to use ChatGPT, Claude or Gemini at all?
 
-For low-risk tasks with masked data and sensible settings, usually yes. Risk comes from what you paste and what you let the tool do. See Is ChatGPT safe? for the detailed view.
+For low-risk tasks with masked data and sensible settings, usually yes. Risk comes from what you paste and what you let the tool do. See [Is ChatGPT safe?](/guides/is-chatgpt-safe/) for the detailed view.
 
 ### If I delete a chat, is it gone?
 
@@ -109,7 +109,7 @@ Last verified: 2026-12-02.
 
 - [Using AI safely](/guides/using-ai-safely/)
 - [AI privacy settings checklist](/guides/temperature-and-top-p-explained/)
-- Is ChatGPT safe?
+- [Is ChatGPT safe?](/guides/is-chatgpt-safe/)
 - [AI fact-check checklist](/resources/ai-fact-check-checklist/)
 - [What are AI agents?](/guides/ai-agents-explained/)
 

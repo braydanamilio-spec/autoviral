@@ -7,101 +7,61 @@ order: 9
 related: context, prompts, free-workflow
 value: A routing table, a worked token-cost calculation with stated assumptions and a pitfall list that make the 3-task test faster and harder to bias.
 verified: 2026-12-02
+format: head-to-head
+opening: question
 sources: Claude modellerine genel bakış ve fiyatlar (Anthropic dokümanları)|https://platform.claude.com/docs/en/about-claude/models/overview;;OpenAI modelleri (API dokümanları)|https://developers.openai.com/api/docs/models;;Gemini modelleri|https://aistudio.google.com/docs/models;;Veri kontrolleri SSS (OpenAI Help)|https://help.openai.com/en/articles/7730893-data-controls-faq;;Verilerim model eğitimi için kullanılıyor mu? (Anthropic gizlilik merkezi)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
 ---
 
-"En iyi yapay zeka asistanı hangisi?" yeni başlayanların en sık sorduğu sorulardan biri ve aynı zamanda en az işe yarayanlardan biri. OpenAI, Anthropic ve Google'ın ürünleri sık değişiyor. Özellikler planlar arasında yer değiştiriyor, yeni modeller çıkıyor ve bugün okuduğunuz bir sıralama gelecek ay eskimiş olabilir. Daha iyi soru şu: **Hangi asistan benim işime, bütçeme ve gizlilik ihtiyaçlarıma uyuyor?**
+Üç asistan da sorunuza akıcı bir cevap veriyorsa, tam olarak neyi karşılaştırıyorsunuz? Akıcılığı değil: üçünde de var. Önemli farklar beş yerde ortaya çıkar ve çoğu ürüne değil, size bağlıdır. OpenAI, Anthropic ve Google'ın modelleri, limitleri ve planları da sık değişir; bu yüzden bizimki dahil her sabit sıralama eskir. Bu sayfa önce ölçütleri, sonra her ölçüt için nasıl hüküm vereceğinizi ve kısa bir "şunu seç" rehberini sunuyor. Ardından son kararı kendi kanıtlarınıza dayandırmanız için bir saatlik bir test veriyor.
 
-Bu **ChatGPT, Claude ve Gemini karşılaştırma** rehberi üçünü sıralamıyor ve kısa sürede eskiyecek özellik tabloları vermiyor. Bunun yerine size bir dizi ölçüt ve basit bir yöntem sunuyor: kendi gerçek işlerinizden üçünü yan yana çalıştırın, sonuçları puanlayın ve kanıta dayanarak karar verin. Ürünler nasıl değişirse değişsin bu yöntem işe yarar.
+## Ölçütler tek bakışta
 
-## Sıralamalar ve özellik listeleri neden yanıltır?
+| Ölçüt | Neyi karşılaştırmalı? | Cevap nerede? | Kim karar verir? |
+| --- | --- | --- | --- |
+| Görev uyumu | Kendi işlerinizde ton, yapı, talimata uyma | Kendi yan yana testiniz | Siz |
+| Bağlam ve dosyalar | Girdi boyutu, dosya kuralları, sınır aşılınca davranış | [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), [OpenAI](https://developers.openai.com/api/docs/models) ve [Gemini](https://aistudio.google.com/docs/models) model sayfaları | Belgeleriniz |
+| Gizlilik ve veri | Eğitim ayarı, saklama süresi, geçici sohbetler, plan farkları | [OpenAI veri kontrolleri](https://help.openai.com/en/articles/7730893-data-controls-faq), [Anthropic eğitim verisi makalesi](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) | Verileriniz ve işvereniniz |
+| Fiyat modeli | Ücretsiz katman limiti, sabit ya da kullanım bazlı, sohbet ve API faturası | Her sağlayıcının güncel fiyat sayfası | Kullanım hacminiz |
+| Ekosistem | Bağlayıcılar, uygulamalar, API, içinde yaşadığınız paket | Her ürünün entegrasyon belgeleri | Günlük araçlarınız |
 
-Kamuya açık karşılaştırmaların genellikle üç sorunu vardır:
+Tabloyu puan tablosu değil, harita olarak okuyun. Beş satırın hiçbirinde kalıcı bir kazanan yok.
 
-- **Eskirler.** Modeller, limitler ve planlar sık güncellenir. Bir planın neleri kapsadığını her zaman sağlayıcının güncel belgelerinden kontrol edin: [Anthropic modellere genel bakış](https://platform.claude.com/docs/en/about-claude/models/overview), [OpenAI modeller sayfası](https://developers.openai.com/api/docs/models) ve [Gemini modeller sayfası](https://aistudio.google.com/docs/models).
-- **Başkasının görevlerini test ederler.** Bulmacalar üzerine bir kıyaslama, asistanın sizin tonunuzda iyi e-posta yazıp yazmadığı veya tablolarınızı mantıklı okuyup okumadığı hakkında çok az şey söyler.
-- **Sizin bağlamınızı yok sayarlar.** Bir yazılımcı için mükemmel olan araç bir öğretmen için gereksiz olabilir, tersi de geçerlidir.
+## Ölçüt ölçüt hüküm
 
-Bu yüzden bizimki dahil her "kazanan" iddiasına temkinli yaklaşın. Bunun yerine ölçütleri kullanın.
+**Görev uyumu: evrensel kazanan yok ve varmış gibi yapmayacağız.** Asistanlar üslupta, talimatlara ne kadar sıkı uydukları ve sizin türünüzdeki materyali nasıl ele aldıklarında ayrışır. Bu farklar gerçek ama kişiseldir. Bulmacalar üzerine bir kıyaslama, birinin e-postaları sizin tonunuzda yazıp yazmadığı hakkında çok az şey söyler. Hüküm: yalnızca kendi görevleriniz belirler (aşağıdaki teste bakın).
 
-Özetle, bu yazıdaki ölçütler sizi "hangisi en iyi" sorusundan "hangisi bana en çok yarar sağlıyor" sorusuna taşır. İkinci sorunun yanıtını bulmak her zaman daha kolaydır.
+**Bağlam ve dosyalar: sayıyı belgelerinize göre seçin.** [Bağlam penceresi](@guide:context), modelin aynı anda değerlendirebildiği metin miktarıdır. Daha büyük pencere kendiliğinden daha iyi değildir: uzun girdiler daha çok [token](@guide:tokens) harcar, yanıtı yavaşlatabilir ve model çok uzun bir girdideki bilgiyi daha az güvenilir kullanabilir. Sohbet uygulaması ile geliştirici API'sinin farklı limitleri olup olmadığına da bakın. Hüküm: sayfadaki en büyük rakamı değil, gerçek belgelerinizin gerektirdiği boyutu seçin.
 
-## Ölçüt 1: Görev uyumu
+**Gizlilik: ilkede berabere, ayarlarda farklı.** Her sağlayıcı model eğitimi ayarını ve geçici sohbet davranışını kendi belgelerinde açıklar; kurallar ücretsiz, ücretli, ekip ve kurumsal planlar arasında çoğu zaman değişir. İş ya da okul hesapları genellikle kişisel hesaplardan daha katıdır. Hüküm: daha iyi ürün, güncel belgesini okuduğunuz ve ayarlarını yaptığınız üründür. Kurumunuzun bir politikası varsa o önce gelir.
 
-Gerçekte ne yaptığınızdan başlayın. En sık yaptığınız beş görevi yazın, örneğin:
+**Fiyat: başlıktaki fiyatı değil, ödeme modelini karşılaştırın.** Sabit abonelik öngörülebilirdir. Kullanım bazlı faturalama hafif ya da otomatik kullanımda daha ucuz olabilir. Sohbet aboneliği çoğu zaman API kullanımını kapsamaz. Hüküm: hesabı kendi hacminizle yapın (uzmanlar bölümünde örnek var).
 
-- metin yazmak ve düzenlemek
-- uzun belgeleri özetlemek
-- fikir üretmek
-- veri veya tablo analiz etmek
-- kod yazmak veya gözden geçirmek
-- kaynaklarla bir konuyu araştırmak
-- görsel, ses veya video ile çalışmak
+**Ekosistem: çoğu zaman asıl belirleyici.** Beş kez kopyalayıp yapıştırmanız gerekiyorsa en iyi cevap bile işe yaramaz. Tek bir şirketin çalışma paketinde yaşıyorsanız oradaki asistanın yerleşik olup olmadığına bakın. Bir şey geliştiriyorsanız API'yi, SDK'ları ve [MCP](@guide:mcp) gibi standartları karşılaştırın. Hüküm: günlük konforu çoğu zaman ham model kalitesinden çok, kullandığınız araçlarla entegrasyon belirler.
 
-Asistanlar ton, yapı, talimatlara ne kadar sıkı uydukları ve sizin türünüzdeki materyali nasıl ele aldıkları bakımından farklıdır. Bu farklar gerçektir ama kişiseldir: siz bir yazı üslubunu, iş arkadaşınız başkasını tercih edebilir. Hangisinin size uyduğunu yalnızca kendi görevleriniz gösterir.
+## A'yı, B'yi ya da C'yi seçin eğer...
 
-## Ölçüt 2: Bağlam boyutu ve dosya işleme
+Tablo durumları, tartılacak şeylerle eşleştiriyor. Ürün bilgileri değiştiği için hiçbir markayı kazanan ilan etmiyor; neyi kontrol edeceğinizi söylüyor.
 
-[Bağlam penceresi](@guide:context), modelin aynı anda değerlendirebildiği metin miktarıdır. Uzun raporlar, sözleşmeler, döküm metinleri veya büyük kod tabanlarıyla çalışıyorsanız şunlara bakın:
+| Durumunuz... | Şunu öne çıkarın: asistan... | Takas |
+| --- | --- | --- |
+| Ara sıra yazı ve soru | Cömert bir ücretsiz katmanı ve size en kolay gelen arayüzü olan | Mesaj sınırları, yoğun saatlerde yavaş erişim |
+| Uzun raporlar, sözleşmeler, döküm metinleri | En uzun gerçek dosyanızı kırpmadan kabul eden | Daha çok token daha pahalı ve eşit kullanılmayabilir |
+| Gününüzün çoğu tek bir ofis paketinde geçiyor | O pakete yerleşik olan | Tek bir ekosisteme bağlanırsınız |
+| Hassas ya da düzenlemeye tabi veri | Doğrulayabileceğiniz plan düzeyinde veri koşulları ve yönetici denetimleri sunan | İş planları daha pahalı |
+| Uygulama geliştiriyorsunuz | Token başına API fiyatı ve dilinize uygun SDK'sı daha iyi olan | Sohbet aboneliği API kullanımını kapsamaz |
+| Önemli sorularda ikinci görüş istiyorsunuz | Ana asistanınızdan farklı bir sağlayıcıya ait olan | İki hesap ve hangi verinin nereye gireceğine dair kural |
 
-- ürünün tek bir konuşmada ne kadar metin veya kaç dosya kabul ettiği
-- sınırı aştığınızda ne olduğu (hata, kırpma veya otomatik özet)
-- sohbet uygulaması ile geliştirici API'sinin farklı limitlere sahip olup olmadığı
-
-Daha büyük pencere otomatik olarak daha iyi değildir. Uzun girdiler daha fazla [token](@guide:tokens) harcar, yanıtları yavaşlatabilir ve modeller çok uzun bir girdideki bilgiyi daha az güvenilir kullanabilir. En büyük sayıyı seçmek yerine boyutu gerçek belgelerinize göre belirleyin.
-
-Test sırasında şu küçük ayrıntıları da not edin: asistan belirsiz bir isteğe karşı soru soruyor mu, yoksa tahmin mi yürütüyor? Uzun bir yanıtı kısaltmanızı istediğinizde ana noktaları koruyor mu? Aynı isteği ikinci kez verdiğinizde benzer kalitede bir sonuç veriyor mu? Bu gözlemler, tek bir yanıta bakarak göremeyeceğiniz tutarlılığı gösterir.
-
-## Ölçüt 3: Gizlilik ve veri kontrolleri
-
-Hassas bir şey yapıştırmadan önce her ürünün gizlilik ayarlarını okuyun. Sağlayıcının güncel belgelerinde şu soruların cevabını arayın:
-
-1. Konuşmam modelleri geliştirmek için kullanılıyor mu ve bunu kapatabilir miyim? (Örneğin [OpenAI'ın veri kontrolleri SSS](https://help.openai.com/en/articles/7730893-data-controls-faq) ve [Anthropic'in eğitim verisi makalesi](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) kendi ayarlarını ve geçici ya da gizli sohbetlerin ne yaptığını anlatır.)
-2. Konuşmalar ne kadar süre saklanıyor ve silebilir miyim?
-3. Kurallar ücretsiz, ücretli, ekip ve kurumsal planlarda farklı mı?
-4. Geçici veya gizli bir mod var mı?
-5. Kurumumda paylaşılan sohbetleri kimler görebilir?
-
-İş veya okul hesaplarının kuralları genellikle kişisel hesaplardan daha katıdır. Kurumunuzun bir politikası varsa önce ona uyun. Emin değilseniz yapıştırmadan önce isimleri, hesap numaralarını ve gizli ayrıntıları çıkarın.
-
-## Ölçüt 4: Fiyatlandırma modeli
-
-Yalnızca aylık fiyatı karşılaştırmayın. **Ödeme modelini** karşılaştırın:
-
-| Soru | Neden önemli? |
-| --- | --- |
-| Ücretsiz katman var mı, limitleri ne? | Hafif kullanım için yeterli mi, yoksa sürekli sınıra mı takılıyorsunuz? |
-| Plan sabit abonelik mi, kullanım bazlı mı? | Öngörülebilir maliyet ya da kullandığınız kadar ödeme |
-| Kullanım sınırında ne oluyor? | Beklemek, daha küçük modele düşmek veya daha fazla ödemek |
-| Sohbet ve API ayrı mı faturalanıyor? | Sohbet aboneliği çoğu zaman API kullanımını kapsamaz |
-| Ekip özellikleri kullanıcı başına mı fiyatlanıyor? | Birkaç kişi paylaşacaksa önemli |
-
-Fiyatlar ve limitler değişir; bu yazı dahil makalelere güvenmek yerine her zaman güncel fiyat sayfasını okuyun.
-
-## Ölçüt 5: Ekosistem ve entegrasyonlar
-
-Bir asistan, zaten kullandığınız araçlara bağlandığında daha faydalı olur. Şunları düşünün:
-
-- E-postanız, takviminiz, belgeleriniz veya bulut depolamanızla çalışıyor mu?
-- Çalışma tarzınıza uyan bir mobil ve masaüstü uygulaması var mı?
-- Eklentiler, bağlayıcılar veya [MCP](@guide:mcp) gibi standartlar üzerinden başka araçlara bağlanabiliyor mu?
-- Bir şeyler geliştiriyorsanız API, SDK'lar ve geliştirici araçları nasıl?
-- Zaten bir şirketin ekosisteminin içinde misiniz (örneğin her gün kullandığınız bir çalışma alanı paketi) ve orada hazır bir asistan var mı?
-
-Entegrasyon, günlük konforu çoğu zaman ham model kalitesinden daha çok belirler; çünkü en iyi yanıt, beş kez kopyalayıp yapıştırmanız gerekiyorsa işe yaramaz.
+Birden fazlasını kullanmak meşrudur. Pek çok kişi bir ana asistan ve belirli işler için ikincisini tutar; ücretsiz katmanlar bunu denemeyi ucuz kılar. [Ücretsiz yapay zeka araçları iş akışımız](@guide:free-workflow) bunları birleştirmenin bir yolunu gösteriyor.
 
 ## 3 görevlik yan yana test
 
-İşte yaklaşık bir saat süren, size fikir yerine kanıt veren bir yöntem.
+Yaklaşık bir saat sürer ve fikirlerin yerine kanıt koyar.
 
-1. **Kendi işinizden üç gerçek görev seçin.** Farklı türler olsun: örneğin bir yazı görevi, bir analiz veya özet görevi ve dosyalarınızı ya da daha uzun bir girdiyi kullanan bir görev.
-2. **Görev başına bir istem yazın** ve asistanlar arasında aynı tutun. İyi bir başlangıç noktası [daha iyi istem yazma](@guide:prompts) rehberimizdir.
-3. **Her istemi her asistanda çalıştırın**; gerçekten ödeyeceğiniz veya zaten kullandığınız planı baz alın. Çıktıları kaydedin.
-4. **Her sonucu 1'den 5'e puanlayın**, aynı ölçütlerle. Bir arkadaşınız dosyaları karıştırabiliyorsa hangi yanıtın hangi asistandan geldiğine bakmadan yapın.
-5. **Pratik puanları ekleyin**: hız, kullanım kolaylığı, gizlilik rahatlığı ve maliyet.
-6. **Bir kez daha tekrarlayın**, bu sefer "daha kısa ve daha resmî yap" gibi bir takip isteğiyle; her birinin düzenlemeyi nasıl ele aldığını görün.
-
-Basit bir puan tablosu:
+1. Kendi işinizden üç gerçek görev seçin: bir yazı görevi, bir analiz ya da özet görevi ve dosyalarınızı ya da daha uzun bir girdiyi kullanan bir görev.
+2. Görev başına bir istem yazın ve asistanlar arasında aynı tutun ([daha iyi istem yazma](@guide:prompts) rehberine bakın).
+3. Her istemi her asistanda, gerçekten ödeyeceğiniz plan üzerinde çalıştırın. Çıktıları kaydedin.
+4. Her sonucu 1'den 5'e puanlayın; mümkünse kör olarak: bir arkadaşınız dosyaları karıştırsın ki hangisinin hangi asistandan geldiğini bilmeyin.
+5. Bir kez daha, "daha kısa ve daha resmî yap" gibi bir takip isteğiyle tekrarlayın; düzenlemeyi nasıl ele aldıklarını görün.
 
 | Ölçüt (1-5) | Asistan A | Asistan B | Asistan C |
 | --- | --- | --- | --- |
@@ -113,33 +73,13 @@ Basit bir puan tablosu:
 | Gizlilik rahatlığı | | | |
 | Maliyet uyumu | | | |
 
-Her çıktıdaki gerçekleri kontrol edin. Kendinden emin bir yanıt mutlaka doğru değildir; bunu [yapay zeka halüsinasyonları](@guide:hallucination) yazımızda anlattık.
+Her çıktıdaki gerçekleri kontrol edin. Kendinden emin bir cevap mutlaka doğru değildir; bunu [yapay zeka halüsinasyonları](@guide:hallucination) yazımızda anlattık.
 
-Testi tekrarlamak da değerlidir: modeller ve planlar değiştiğinde, birkaç ayda bir aynı üç görevi yeniden çalıştırmak, seçiminizin hâlâ size uyup uymadığını gösterir. Eski puan tablonuzu saklarsanız değişimi de görebilirsiniz.
-
-## Birden fazla asistan kullanmak
-
-Yalnızca birini seçmek zorunda değilsiniz. Birçok kişi günlük iş için ana bir asistan, belirli işler için ikincisini kullanır ya da önemli sorularda yanıtları karşılaştırır. Ücretsiz katmanlar bunu denemeyi ucuz kılar; [ücretsiz yapay zeka araçları iş akışımız](@guide:free-workflow) bunları birleştirmenin bir yolunu gösteriyor. Yalnızca hangi verinin hangi araca girebileceğine dair bir kural koyun.
-
-Son olarak, kararınızı bir kez verip unutmak zorunda değilsiniz. Ürünler değiştikçe ihtiyaçlarınız da değişir; bu yüzden seçiminizi düzenli aralıklarla gözden geçirmek, hem maliyeti hem de iş kalitesini dengede tutmanın en sağlam yoludur.
-
-## Derinlemesine: yönlendirme tablosu, maliyet hesabı ve tuzaklar
-
-Bu yazı genel işler için seçim yapmakla ilgilidir. Aynı sağlayıcının içinde model boyutu seçimi için [bağlam penceresi](@guide:context) ve [token](@guide:tokens) rehberlerimize bakın.
-
-### Tek kazanan yerine yönlendirme tablosu
-
-| Asıl ihtiyacınız... | En çok tartın | Takas |
-| --- | --- | --- |
-| Ara sıra yazı ve soru | Ücretsiz katman limitleri, kullanım kolaylığı | Sınırlar ve yoğun saatlerde yavaş erişim |
-| Uzun belgeler | Bağlam sınırı, dosya yükleme kuralları | Daha çok token daha pahalıdır ve eşit kullanılmayabilir |
-| Tek bir ofis paketi içinde çalışmak | Yerleşik entegrasyon | Tek bir ekosisteme bağlanırsınız |
-| Hassas veri | Plan düzeyinde veri koşulları, yönetici denetimleri | İş planları daha pahalıdır |
-| Uygulama geliştirmek | Token başına API fiyatı, SDK kalitesi | Sohbet aboneliği API kullanımını kapsamaz |
+## Derinlemesine: maliyet hesabı ve yanlılık tuzakları
 
 ### Maliyet hesabı (varsayımlar açık)
 
-Raporları bir API üzerinden özetlediğinizi varsayalım. Varsayımlar: rapor başına 15.000 girdi ve 1.000 çıktı token'ı, ayda 100 rapor ve milyon token başına 2 dolar girdi, 10 dolar çıktı fiyatı; Anthropic'in [modellere genel bakış sayfası](https://platform.claude.com/docs/en/about-claude/models/overview) 2026-12-02 tarihinde bir model için bunu listeliyordu. Girdi: 15.000 x 100 = 1,5 milyon token = 3,00 dolar. Çıktı: 1.000 x 100 = 0,1 milyon token = 1,00 dolar. Toplam ayda yaklaşık 4 dolar. Her aday için kendi sayfasındaki güncel fiyatı ve gerçek token sayılarınızı koyun ([token nedir](@guide:tokens) yazımıza bakın). Hafif kullanımda API bir abonelikten ucuz olabilir; yoğun etkileşimli kullanımda sabit plan kazanabilir. Hesabı kendi hacminizle yapın.
+Raporları bir API üzerinden özetlediğinizi varsayalım. Varsayımlar: rapor başına 15.000 girdi ve 1.000 çıktı token'ı, ayda 100 rapor ve milyon token başına 2 dolar girdi, 10 dolar çıktı fiyatı; Anthropic'in [modellere genel bakış sayfası](https://platform.claude.com/docs/en/about-claude/models/overview) 2026-12-02 tarihinde bir model için bunu listeliyordu. Girdi: 15.000 x 100 = 1,5 milyon token = 3,00 dolar. Çıktı: 1.000 x 100 = 0,1 milyon token = 1,00 dolar. Toplam ayda yaklaşık 4 dolar. Her aday için kendi sayfasındaki güncel fiyatı ve gerçek token sayılarınızı koyun. Hafif kullanımda API bir abonelikten ucuz olabilir; yoğun etkileşimli kullanımda sabit plan kazanabilir.
 
 ### Karşılaştırmayı çarpıtan tuzaklar
 
@@ -149,18 +89,19 @@ Raporları bir API üzerinden özetlediğinizi varsayalım. Varsayımlar: rapor 
 - Bir ürünün ücretsiz katmanını başka bir ürünün ücretli katmanıyla kıyaslamak.
 - Ürünlerin değiştiğini unutmak: her puanın yanına tarih ve planı yazın.
 
-Bir de risk gözlüğü takın: [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), yapay zeka araçlarını resmî biçimde değerlendirmesi gereken kuruluşlar için gönüllü bir rehberdir; işyeriniz neden birini seçtiğinizi sorarsa ortak bir sözlük sağlar.
+İşyeriniz neden bir aracı seçtiğinizi sorarsa, gönüllü [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) size bunun için ortak bir sözlük sağlar.
 
 **Bu öneriler ne zaman geçerli değil?** İşvereniniz bir aracı zorunlu kılıyorsa ya da verileriniz için yalnızca tek bir ürün onaylıysa karşılaştırma anlamsızdır. Haftada birkaç kez sohbet ediyorsanız, bir saatlik test seçimin hak ettiğinden fazla emektir.
+
+Yan yana kullanabileceğiniz yeniden kullanılabilir bir puan kartı ister misiniz? Ücretsiz [karşılaştırma kontrol listemizi](@res:free-workflow) indirin ve iki asistanı aynı istemlerle deneyin.
 
 ## Önemli çıkarımlar
 
 - Sıralamalar ve özellik tabloları çabuk eskir; ölçütler ve kendi testleriniz eskimez.
-- Beş şeyi değerlendirin: görev uyumu, bağlam boyutu, gizlilik ayarları, fiyatlandırma modeli ve ekosistem.
+- Beş şeyi değerlendirin: görev uyumu, bağlam boyutu, gizlilik ayarları, fiyat modeli ve ekosistem.
 - Aynı istemlerle kendi gerçek görevlerinizden üçünü yan yana test edin ve puanlayın.
 - Limitler, planlar ve veri politikaları için her sağlayıcının güncel belgelerini okuyun.
 - Hangi asistanı seçerseniz seçin gerçekleri doğrulayın; ayarları anlamadan hassas veri yapıştırmayın.
-- Güvenli kullanım için [yapay zekayı güvenli kullanma rehberimize](@guide:safety) bakın.
 
 **Kaynaklar (kontrol: 2026-12-02)**
 

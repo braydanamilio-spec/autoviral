@@ -1,161 +1,155 @@
-# Jendela Konteks AI: Memori Kerja Model Dijelaskan
+# Jendela Konteks AI: Kenapa Chat Panjang Mulai Lupa
 
-> Apa itu jendela konteks AI, apa saja yang mengisinya, mengapa chat panjang memburuk, dan cara mengelolanya di ChatGPT, Claude, atau Gemini.
+> Atasi masalah jendela konteks AI: instruksi terlupa, jawaban makin melantur, galat terlalu panjang, dan fakta terabaikan, lengkap dengan penyebab dan solusi.
 
-Kamu menempelkan dokumen panjang ke asisten AI, mengajukan lima pertanyaan, lalu di sekitar pertanyaan keenam jawabannya mulai melenceng. Atau aplikasi memberi tahu bahwa percakapan sudah terlalu panjang. Penyebabnya hampir selalu sama: **jendela konteks**. Dengan memahaminya, keterbatasan yang membingungkan ini berubah menjadi sesuatu yang bisa kamu kelola dengan sengaja.
+Kesalahan paling umum di chat AI yang panjang adalah menyalahkan modelnya. "Dia lupa yang tadi kubilang" terasa seperti kecerobohan, jadi orang mengulang perintah dengan huruf kapital dan tanda seru. Padahal dalam kebanyakan kasus model tidak melupakan apa pun. Teksnya memang tidak ada di mejanya, atau terkubur begitu dalam sehingga nyaris tidak dihitung. Meja itu adalah **jendela konteks** (context window): jumlah teks maksimum, diukur dalam [token](https://aistepguide.com/id/guides/apa-itu-token-ai/), yang bisa dipertimbangkan model sekaligus. Model tidak mengingat kamu di antara dua giliran. Setiap balasan ditulis dari teks yang dikirim ulang sebagai input, dan jendela adalah batas ukuran untuk input itu ditambah balasan yang akan ditulis.
 
-## Apa itu jendela konteks?
+Halaman ini disusun menurut gejala. Cari gejalamu, baca penyebab yang mungkin menurut urutan kemungkinan, jalankan pengecekan cepat, lalu terapkan solusinya.
 
-Jendela konteks adalah jumlah teks maksimum, diukur dalam [token](https://aistepguide.com/id/guides/apa-itu-token-ai/), yang bisa dipertimbangkan model dalam satu waktu. Bayangkan sebagai **memori kerja** model, atau meja dengan ukuran tetap. Semua yang dibutuhkan model untuk jawaban saat ini harus muat di atas meja itu. Apa pun yang tidak muat sama sekali tidak terlihat olehnya.
+## Indeks gejala
 
-Model bahasa tidak mengingatmu antarpercakapan seperti manusia. Setiap kali membalas, ia menerima kembali teks yang relevan sebagai input, dan jendela konteks adalah batas ukuran untuk input itu ditambah balasan yang akan ia tulis.
+| Yang kamu lihat | Penyebab paling mungkin | Lompat ke |
+| --- | --- | --- |
+| Instruksi pertamaku terlupa | Pesan lama terbuang atau terkubur | Gejala 1 |
+| Jawaban makin kabur seiring chat memanjang | Perhatian model terpecah di jendela yang penuh sesak | Gejala 2 |
+| Muncul "terlalu panjang" atau galat 400 | Input ditambah balasan melebihi jendela | Gejala 3 |
+| Fakta yang kutempel tidak dipakai | Fakta berada di tengah input yang sangat panjang | Gejala 4 |
+| Chat lambat dan mahal | Semuanya dikirim ulang di setiap giliran | Gejala 5 |
 
-## Apa saja yang dihitung dalam jendela?
+## Gejala 1: "Dia lupa instruksi di awal chat"
 
-Orang sering mengira hanya pesan terakhir mereka yang dihitung. Kenyataannya, jendela biasanya berisi semua hal berikut:
+**Penyebab yang mungkin, berurutan**
 
-- **Instruksi sistem** yang ditetapkan oleh aplikasi atau olehmu, seperti "Kamu adalah tutor yang membantu."
-- **Seluruh percakapan sejauh ini**, baik pesanmu maupun jawaban model sebelumnya.
-- **Materi yang dilampirkan atau ditempel**: dokumen, kode, spreadsheet, halaman web, gambar.
-- **Hasil alat dan pencarian** yang diambil aplikasi atas namamu.
-- **Balasan yang sedang ditulis**, yang juga butuh ruang.
+1. Aplikasi diam-diam membuang pesan tertua ketika jendela penuh. Produk punya tiga cara menangani jendela yang penuh: menolak, membuang pesan lama, atau meringkas bagian lama lalu menyimpan ringkasannya.
+2. Instruksinya masih ada, tetapi tertimbun banyak pesan sesudahnya.
+3. Fitur "memori" menyisipkan teks lain yang bersaing dengan instruksimu. Memori menyimpan fakta pilihan lalu memasukkannya lagi ke chat berikutnya, jadi setiap kali ia memakai jendela lagi.
 
-Itulah sebabnya sebuah chat bisa terasa lancar selama sepuluh giliran lalu tiba-tiba mentok di batas. Setiap giliran menambah tumpukan.
+**Cara memastikan.** Tanyakan: "Kutip instruksi pertamaku kata demi kata." Kalau ia tidak bisa, teksnya sudah hilang (penyebab 1). Kalau ia bisa mengutipnya tetapi tetap mengabaikannya, curigai penyebab 2.
 
-## Seberapa besar jendela konteks?
+**Solusi.** Tulis ulang aturan kuncinya di pesan yang baru, jaga aturan tetap pendek, dan taruh aturan tetap di system prompt kalau produknya menyediakan. Untuk proyek panjang, buka chat baru dengan ringkasan: "Ringkas keputusan, pertanyaan terbuka, dan batasan kita dalam kurang dari 200 kata." Ini kompresi konteks manual yang berjalan di aplikasi apa pun.
 
-Ukurannya sudah tumbuh pesat selama bertahun-tahun, dari beberapa ribu token menjadi ratusan ribu. [Dokumentasi jendela konteks Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) menyebut jendelanya sampai 1 juta token tergantung model, sementara model lain 200.000. Ukuran berbeda menurut model dan tingkat produk, dan sering berubah, jadi periksa dokumentasi model yang kamu pakai, bukan mengandalkan angka yang pernah kamu baca di artikel. Sebagai gambaran kasar, [artikel bantuan OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) menyebut 100 token setara sekitar 75 kata bahasa Inggris, jadi 100.000 token kira-kira 75.000 kata, yaitu satu bab buku yang panjang atau beberapa laporan panjang.
+## Gejala 2: "Jawaban makin buruk ketika chat makin panjang"
 
-Jendela yang lebih besar memang berguna, tetapi bukan sulap.
+**Penyebab yang mungkin, berurutan**
 
-## Apa yang terjadi saat batas tercapai?
+1. Kekacauan. Teks lama yang setengah relevan bersaing dengan pertanyaanmu saat ini untuk mendapat perhatian. Dokumentasi Anthropic menyebut gejala ini "context rot": makin banyak token, akurasi dan daya ingat menurun.
+2. Instruksi awal dan akhir saling bertentangan.
+3. Keluaran alat atau hasil pencarian yang besar ditempel ke chat dan tidak pernah dibuang.
 
-Produk yang berbeda menangani jendela yang penuh dengan cara berbeda:
+**Cara memastikan.** Tempel pertanyaan terbarumu ke chat yang benar-benar baru, hanya dengan fakta yang dibutuhkan. Kalau jawabannya jelas lebih baik, kekacauan itulah biangnya.
 
-1. **Menolak** dan meminta kamu mempersingkat input atau memulai chat baru.
-2. **Membuang pesan paling lama** secara diam-diam, sehingga model melupakan bagian awal.
-3. **Merangkum** bagian percakapan yang lebih lama dan menyimpan ringkasannya saja.
+**Solusi.** Tugas baru, chat baru. Bawa saja ringkasan singkat. Jangan memenuhi jendela hanya karena bisa: jendela besar memang memungkinkan kamu memasukkan lebih banyak, tetapi tiap giliran bisa jadi lebih lambat dan lebih mahal.
 
-Opsi kedua menjelaskan keluhan yang umum: "Dia lupa apa yang saya bilang di awal." Instruksinya kemungkinan besar sudah terdorong keluar dari jendela.
+## Gejala 3: "Pesan terlalu panjang" atau galat API 400
 
-## Mengapa percakapan panjang memburuk bahkan sebelum batas
+**Penyebab yang mungkin, berurutan**
 
-Para peneliti (Liu dkk., ["Lost in the Middle"](https://arxiv.org/abs/2307.03172)) menemukan bahwa model kurang andal memakai informasi yang terkubur di bagian tengah input panjang dibanding di awal atau akhir. Dokumentasi Anthropic menggambarkan efek serupa sebagai "context rot": makin banyak token, makin turun akurasi dan daya ingat. Bahkan tanpa efek itu, chat panjang penuh dengan teks lama yang setengah relevan dan bersaing merebut perhatian dengan pertanyaanmu saat ini. Konteks yang sangat besar juga bisa lebih lambat dan lebih mahal, karena lebih banyak token yang harus diproses di setiap giliran.
+1. Input saja sudah melebihi jendela.
+2. Input muat, tetapi input ditambah ruang yang dicadangkan untuk balasan tidak muat.
+3. Input tersembunyi yang tidak kamu hitung: system prompt, definisi alat, dokumen hasil pencarian, gambar, token thinking.
 
-Jadi, jendela yang besar bukan berarti harus kamu penuhi. Perlakukan ia sebagai anggaran.
+**Cara memastikan.** Hitung dengan alat dari penyedia, jangan menebak. Sebagai gambaran kasar, [artikel bantuan token OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) menyebut 100 token setara sekitar 75 kata bahasa Inggris, jadi 100.000 token kira-kira 75.000 kata. Ukuran jendela berbeda menurut model dan paket: [dokumentasi context window Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) menyebut hingga 1 juta token di sebagian model dan 200.000 di model lain. Cek model yang kamu pakai.
 
-## Cara praktis mengelola jendela
+**Solusi.** Kirim irisan yang relevan, bukan seluruh file: tempel bab 3 kalau hanya bab 3 yang penting, atau bagikan satu fungsi beserta dependensi langsungnya, bukan seluruh repositori. Untuk kumpulan dokumen yang besar, [RAG](https://aistepguide.com/id/guides/rag-ai-untuk-pemula/) menemukan bagian yang relevan untukmu. Kecilkan panjang balasan yang diminta kalau balasanlah yang membuat total melewati batas.
 
-### Taruh instruksi terpenting di tempat yang akan terbaca
+## Gejala 4: "Fakta yang kutempel diabaikan"
 
-Nyatakan tujuan, batasan, dan format output dengan jelas, dan ulangi aturan kunci di pesan berikutnya kalau chat sudah panjang. Pada tugas dokumen panjang, letakkan pertanyaan dekat dengan materi yang dirujuk, atau tulis ulang di bagian akhir.
+**Penyebab yang mungkin, berurutan**
 
-### Mulai dari awal saat topik berganti
+1. Posisi. Liu dan kawan-kawan dalam ["Lost in the Middle"](https://arxiv.org/abs/2307.03172) menemukan bahwa model memakai informasi kurang andal ketika informasi itu berada di tengah input yang panjang dibanding di awal atau di akhir.
+2. Pertanyaan letaknya jauh dari materi yang dirujuknya.
+3. Faktanya ambigu atau dirumuskan berbeda dari pertanyaan.
 
-Tugas baru, chat baru. Kamu tidak kehilangan apa pun yang penting, dan model mulai dengan meja yang bersih. Kalau butuh kesinambungan, tulis ringkasan singkat berisi keputusan sejauh ini dan tempel ke chat baru.
+**Cara memastikan.** Jalankan uji posisi di bagian "Lebih dalam" di bawah. Butuh sekitar 10 menit dan memberimu bukti untuk modelmu sendiri.
 
-### Rangkum, jangan bawa semuanya
+**Solusi.** Taruh materi panjang di depan dan pertanyaan di akhir, ulangi pertanyaan di bagian penutup, dan minta model mengutip bagian yang ia andalkan. Templatnya ada di bawah.
 
-Minta model: "Rangkum keputusan, pertanyaan yang belum terjawab, dan batasan kita dalam kurang dari 200 kata." Lalu mulai chat baru dengan ringkasan itu. Ini adalah pemadatan konteks secara manual, dan berhasil di aplikasi apa pun.
+## Gejala 5: "Chat lambat dan mahal"
 
-### Kirim bagian yang relevan, bukan seluruh file
+**Penyebab yang mungkin, berurutan**
 
-Kalau hanya bab 3 yang penting, tempel bab 3. Untuk kode, bagikan fungsi beserta dependensi langsungnya, bukan seluruh repositori. Untuk kumpulan dokumen yang sangat besar, pertimbangkan [retrieval (RAG)](https://aistepguide.com/id/guides/rag-ai-untuk-pemula/), yang menemukan bagian relevan secara otomatis.
+1. Seluruh percakapan dikirim ulang di setiap giliran, sehingga biaya dan jeda naik seiring panjang chat.
+2. Keluaran alat yang besar dikirim ulang di setiap putaran agen (lihat [panduan agen](https://aistepguide.com/id/guides/agen-ai-adalah/)).
+3. Awalan panjang yang tidak berubah dihitung ulang setiap kali.
 
-### Pakai ulang konteks yang berulang dengan murah
+**Cara memastikan.** Lihat angka pemakaian yang dikembalikan API atau ditampilkan aplikasimu. Token input yang naik di tiap giliran membenarkan penyebab 1.
 
-Kalau kamu mengirim instruksi panjang atau materi referensi yang sama di setiap permintaan, [prompt caching](https://aistepguide.com/id/guides/prompt-caching-adalah/) bisa menurunkan biaya dan latensi untuk bagian yang berulang itu pada penyedia yang mendukungnya.
+**Solusi.** Ringkas riwayat, pangkas hasil alat, dan pakai ulang teks yang stabil lewat [prompt caching](https://aistepguide.com/id/guides/prompt-caching-adalah/) bila penyedia mendukung. Caching mengubah apa yang kamu bayar, bukan apakah teks itu dihitung dalam jendela.
 
-### Ingat anggaran untuk output
+## Lebih dalam: rumus anggaran, templat, dan uji posisi
 
-Balasan juga butuh ruang. Kalau kamu menempelkan input yang sangat panjang dan meminta output yang sangat panjang, totalnya bisa melebihi batas meski inputnya saja masih muat.
+**Rumus anggaran.** Input yang bisa dipakai = jendela - ruang balasan - system prompt - definisi alat. Semua yang ada di permintaan dihitung, termasuk hasil alat, gambar, dan di banyak model token thinking. Contoh dengan angka asumsi: jendela 200.000, 8.000 dicadangkan untuk balasan, 2.000 system prompt, 3.000 alat, menyisakan sekitar 187.000 untuk dokumen dan riwayat.
 
-## Jendela konteks versus fitur memori
+**Perilaku saat melewati batas (API Anthropic, menurut dokumentasinya).** Jika input saja melebihi jendela, API mengembalikan galat 400. Pada model yang lebih baru, input ditambah output maksimum bisa melebihi jendela, dan pembuatan teks berhenti dengan stop reason khusus. Penyedia lain berbeda, jadi uji sendiri.
 
-Banyak asisten kini menawarkan fitur "memori" yang menyimpan fakta tentang kamu lintas chat. Ini terpisah dari jendela konteks. Fitur memori menyimpan informasi pilihan dan memasukkannya ke percakapan berikutnya, yang berarti ia memakai sebagian jendela lagi setiap kali. Fitur itu tidak memberi model ingatan tanpa batas. Jendela tetap menjadi batas keras untuk setiap satu respons.
-
-## Model mental yang sederhana
-
-Bayangkan papan tulis berukuran tetap. Di setiap giliran, kamu dan aplikasi menulis di atasnya. Saat penuh, seseorang harus menghapus sesuatu atau memulai papan baru. Model hanya bisa bernalar tentang apa yang ada di papan saat ini. Tugasmu menjaga papan tetap rapi: tulis yang penting, hapus yang tidak, dan letakkan fakta kunci di tempat yang mudah ditemukan.
-
-## Contoh kasus: menganalisis laporan panjang
-
-Misalkan kamu menempelkan laporan tahunan lalu mengajukan pertanyaan satu per satu. Pada giliran pertama, jendela berisi instruksi sistem, laporan, pertanyaanmu, dan jawabannya. Pada giliran kelima, jendela berisi semua itu ditambah empat pertanyaan dan empat jawaban sebelumnya. Laporannya tidak berubah, tetapi tumpukan di sekelilingnya terus tumbuh. Kalau pertanyaan keenam menyangkut topik yang sama sekali berbeda, cara yang lebih rapi adalah membuka chat baru, menempelkan hanya bagian laporan yang relevan, dan bertanya lagi dari awal. Hasilnya biasanya lebih fokus dan lebih murah.
-
-## Kesalahan yang sering terjadi
-
-- **Menganggap jendela besar sebagai alasan untuk menempel apa saja.** Materi yang tidak relevan tetap memakan ruang dan perhatian.
-- **Menaruh instruksi penting hanya di pesan pertama** pada chat yang sangat panjang, lalu heran ketika instruksi itu tidak diikuti.
-- **Lupa menyisakan ruang untuk jawaban.** Input yang hampir memenuhi jendela membuat balasan terpotong atau ditolak.
-- **Mengira fitur memori menggantikan konteks.** Memori hanya memasukkan kembali fakta pilihan, dan fakta itu tetap memakan sebagian jendela.
-
-## Pembahasan lebih dalam
-
-**Rumus anggaran.** Input yang bisa dipakai = jendela - output yang dicadangkan - system prompt - definisi alat. Semua isi permintaan dihitung, termasuk hasil alat, gambar, dan pada banyak model juga token berpikir. Prefiks yang di-cache tetap menempati jendela: caching mengubah berapa yang kamu bayar, bukan apakah ia dihitung. Contoh dengan angka asumsi: jendela 200.000, 8.000 dicadangkan untuk balasan, system prompt 2.000, alat 3.000, tersisa sekitar 187.000 untuk dokumen dan riwayat. Hitung dengan alat dari penyedia, jangan menebak.
-
-**Perilaku saat batas tercapai (API Anthropic, menurut dokumentasinya).** Kalau input saja sudah melebihi jendela, API mengembalikan galat 400. Pada model yang lebih baru, input ditambah output maksimum bisa melebihi jendela, dan generasi berhenti dengan alasan henti khusus. Penyedia lain berbeda, jadi uji sendiri.
-
-**Templat untuk dokumen panjang.** Taruh materi di awal dan pertanyaan di akhir:
+**Templat untuk dokumen panjang.** Taruh materi di depan, pertanyaan di akhir:
 
 ```
 <documents>
   <document><source>[nama file]</source><document_content>[teks]</document_content></document>
 </documents>
-<instructions>[aturan, format output, "kutip bagian yang kamu andalkan"]</instructions>
-<question>[pertanyaanmu, ditulis ulang di sini di bagian akhir]</question>
+<instructions>[aturan, format keluaran, "kutip bagian yang kamu andalkan"]</instructions>
+<question>[pertanyaanmu, diulang di sini di bagian akhir]</question>
 ```
 
-[Panduan prompt Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) menyarankan urutan ini untuk input 20.000 token ke atas, dan melaporkan bahwa pertanyaan di akhir dapat meningkatkan kualitas dalam pengujian mereka. Anggap itu petunjuk yang perlu kamu uji pada tugasmu sendiri.
+[Panduan prompting Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) menyarankan urutan ini untuk input 20.000 token ke atas, dan melaporkan bahwa pertanyaan di akhir bisa meningkatkan kualitas dalam pengujian mereka. Anggap itu petunjuk yang perlu kamu uji pada tugasmu sendiri.
 
-**Uji mandiri (10 menit).** Ambil dokumen panjang dan satu fakta yang kamu tahu pasti. Ajukan pertanyaan yang sama dengan fakta itu di dekat awal, tengah, dan akhir. Jalankan masing-masing tiga kali dan catat berapa kali jawabannya benar. Itu bukti milikmu sendiri untuk modelmu sendiri; artikel ini tidak menerbitkan tolok ukur.
+**Uji posisi (10 menit).** Pilih dokumen panjang dan satu fakta yang sudah kamu ketahui. Ajukan pertanyaan yang sama dengan fakta di dekat awal, tengah, dan akhir. Jalankan masing-masing tiga kali dan catat berapa kali ia benar.
+
+| Posisi fakta | Percobaan 1 | Percobaan 2 | Percobaan 3 |
+| --- | --- | --- | --- |
+| Awal | | | |
+| Tengah | | | |
+| Akhir | | | |
+
+Ini bukti milikmu untuk modelmu. Artikel ini tidak menerbitkan tolok ukur.
 
 **Mode kegagalan:**
 
-- Pemotongan diam-diam di aplikasi chat sehingga aturanmu hilang.
-- Mengirim ulang keluaran alat yang besar di setiap giliran pada agen.
-- Memenuhi jendela hanya karena bisa, lalu membayar jawaban yang lambat dan encer.
-- Fitur memori yang menambahkan teks tersembunyi.
+- Pemotongan diam-diam di aplikasi chat, sehingga aturan menghilang.
+- Mengirim ulang keluaran alat yang sangat besar di setiap giliran agen.
+- Fitur memori yang menambah teks tersembunyi.
 
-**Kapan saran ini TIDAK berlaku.** Untuk chat pendek dan file kecil, semua ini tidak penting. Dan kalau penyedia menawarkan perangkuman giliran lama di sisi server, pahami dulu cara kerjanya sebelum membuat versimu sendiri.
+**Kapan ini TIDAK berlaku.** Untuk chat singkat dan file kecil, semua ini tidak penting. Kalau penyedia menawarkan peringkasan giliran lama di sisi server, pahami dulu cara kerjanya sebelum membuat sendiri. Untuk sesi coding, cara berkas proyek dan sesi memakai jendela dibahas di [panduan Claude Code](https://aistepguide.com/id/guides/claude-code-untuk-pemula/).
+
+Lembar [daftar periksa jendela konteks](https://aistepguide.com/id/resources/checklist-jendela-konteks/) gratis di bawah memberimu rutinitas singkat yang bisa dijalankan sebelum menempelkan dokumen besar atau melanjutkan chat panjang. Untuk struktur prompt, lihat juga [kebiasaan menulis prompt](https://aistepguide.com/id/guides/cara-menulis-prompt-ai/).
 
 ## Poin-poin penting
 
-- Jendela konteks adalah jumlah token maksimum yang bisa ditangani model sekaligus, input dan output digabung.
-- Instruksi, riwayat, file, hasil alat, dan balasan semuanya berbagi ruang itu.
-- Chat panjang bisa menurun kualitasnya sebelum mencapai batas, jadi jaga agar tetap fokus.
-- Ringkasan, chat baru, kutipan yang tepat sasaran, dan caching adalah alat utamanya.
-- Ukuran jendela sering berubah. Periksa dokumentasi untuk model yang kamu pakai.
-
-[Checklist jendela konteks](https://aistepguide.com/id/resources/checklist-jendela-konteks/) gratis di bawah memberi kamu rutinitas singkat untuk dijalankan sebelum menempelkan dokumen besar atau melanjutkan chat yang panjang. Untuk sesi coding, lihat [Claude Code](https://aistepguide.com/id/guides/claude-code-untuk-pemula/), dan untuk struktur prompt lihat [kebiasaan menulis prompt](https://aistepguide.com/id/guides/cara-menulis-prompt-ai/).
+- Jendela konteks adalah jumlah token maksimum yang bisa ditangani model sekaligus, input dan output bersama-sama.
+- Instruksi, riwayat, file, hasil alat, dan balasan berbagi ruang yang sama.
+- Chat panjang bisa menurun kualitasnya sebelum menyentuh batas, jadi jaga tetap fokus.
+- Ringkasan, chat baru, kutipan yang tepat sasaran, dan caching adalah solusi utamanya.
+- Ukuran jendela sering berubah. Cek dokumentasi untuk model yang kamu pakai.
 
 **Sumber (diperiksa 2026-12-02)**
 
 - [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Anthropic: Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-- [Liu dkk., Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
+- [Liu et al., Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
 - [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Tanya Jawab (FAQ)
 
 ### Apakah jendela konteks sama dengan memori model?
 
-Kira-kira ya, ia adalah memori kerja jangka pendek model untuk respons yang sedang dibuat. Ia bukan penyimpanan jangka panjang. Fitur memori di sebagian aplikasi adalah lapisan terpisah yang memasukkan kembali fakta tersimpan ke dalam jendela.
+Kurang lebih, ia adalah memori kerja jangka pendek model untuk respons yang sedang dibuat. Ia bukan penyimpanan jangka panjang. Fitur memori di sebagian aplikasi adalah lapisan terpisah yang memasukkan kembali fakta tersimpan ke dalam jendela.
 
 ### Apakah jendela konteks yang lebih besar selalu menghasilkan jawaban lebih baik?
 
-Tidak. Jendela yang lebih besar memungkinkan kamu menyertakan lebih banyak materi, tetapi input yang sangat panjang bisa lebih lambat, lebih mahal, dan kadang kurang andal dalam memakai detail di bagian tengah. Konteks yang fokus biasanya lebih unggul.
+Tidak. Jendela besar memungkinkan kamu memasukkan lebih banyak materi, tetapi input yang sangat panjang bisa lebih lambat, lebih mahal, dan kadang kurang andal memakai detail di bagian tengah. Konteks yang fokus biasanya menang.
 
-### Mengapa AI melupakan instruksi pertama saya?
+### Mengapa AI melupakan instruksi pertamaku?
 
-Bisa jadi percakapan melewati jendela dan pesan tertua dibuang, atau instruksinya tertimbun di antara banyak pesan berikutnya. Tulis ulang aturan kunci dan jaga agar chat tetap pendek.
+Entah percakapan melebihi jendela sehingga pesan tertua dibuang, atau instruksinya tertimbun di antara banyak pesan berikutnya. Tulis ulang aturan kunci dan jaga chat tetap pendek.
 
-### Bagaimana cara memeriksa seberapa banyak jendela yang sudah terpakai?
+### Bagaimana cara tahu seberapa banyak jendela yang sudah terpakai?
 
-Sebagian aplikasi dan API menampilkan pemakaiannya. Kalau tidak, perkirakan dengan aturan sekitar empat karakter per token, atau pakai penghitung token dari penyedia layananmu.
+Sebagian aplikasi dan API menampilkan pemakaiannya. Kalau tidak, perkirakan dengan patokan sekitar empat karakter per token, atau pakai penghitung token milik penyedia.
 
 ### Bisakah saya memperbesar jendela konteks?
 
-Tidak sendiri. Ukuran itu adalah properti model dan kadang paket langgananmu. Yang bisa kamu lakukan adalah memakainya lebih efisien atau memilih model dengan jendela yang lebih besar.
+Tidak sendiri. Ukurannya adalah sifat model dan kadang paket langgananmu. Yang bisa kamu lakukan adalah memakainya lebih efisien atau memilih model dengan jendela lebih besar.
 
 ---
 AI Step Guide · https://aistepguide.com/id/guides/jendela-konteks-ai-dijelaskan/

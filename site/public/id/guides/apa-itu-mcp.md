@@ -2,189 +2,129 @@
 
 > MCP adalah standar terbuka untuk menghubungkan aplikasi AI ke alat dan data. Pelajari klien, server, tools, resources, prompts, dan dasar keamanannya.
 
-Kalau kamu mengikuti berita AI, kamu pasti pernah melihat huruf **MCP** di samping kata seperti "konektor", "integrasi", dan "agen". Banyak yang bertanya: apa itu MCP? MCP adalah singkatan dari **Model Context Protocol**. Ini adalah standar terbuka yang [diumumkan Anthropic pada 25 November 2024](https://www.anthropic.com/news/model-context-protocol) untuk memberi aplikasi AI satu cara bersama dalam terhubung ke alat dan data. Sejak itu, banyak perusahaan lain dan proyek open source ikut membangun dukungan untuknya.
+Kesalahan pertama yang paling sering terjadi pada MCP kira-kira begini: kamu menemukan server file, mengarahkannya ke seluruh folder home, mematikan permintaan persetujuan "biar tidak repot klik", lalu menyuruh asisten "rapikan semuanya". Tidak ada yang menghentikanmu di level protokol, karena MCP itu pipa, bukan sistem keamanan. Supaya tidak jatuh ke kesalahan itu, kamu perlu gambaran jelas tentang apa itu MCP dan di mana letak tiap bagiannya. Itulah yang dibangun panduan ini, mulai dari satu perumpamaan sampai detail di tingkat kabel.
 
-Panduan ini menjelaskan MCP tanpa jargon: masalah apa yang dipecahkannya, bagaimana bagian-bagiannya saling terhubung, tiga konsep utamanya, perbedaan server lokal dan remote, serta kebiasaan keamanan yang kamu perlukan sebelum menyambungkan apa pun.
+**MCP** adalah singkatan dari **Model Context Protocol**. Ini standar terbuka yang [diumumkan Anthropic pada 25 November 2024](https://www.anthropic.com/news/model-context-protocol) agar aplikasi AI punya satu cara bersama untuk terhubung ke alat dan data. Sejak itu, banyak perusahaan dan proyek sumber terbuka lain ikut mendukungnya.
 
-## Apa itu MCP dan masalah yang dipecahkannya
+## Satu perumpamaan: colokan serbaguna
 
-Model bahasa sendirian hanya bisa bekerja dengan teks yang kamu berikan. Agar berguna dalam pekerjaan nyata, ia sering perlu menjangkau ke luar: membaca file, mencari di basis data, memeriksa kalender, membuat tiket. Sebelum ada standar bersama, setiap aplikasi AI membutuhkan integrasi khusus untuk setiap alat. Kalau ada lima aplikasi dan sepuluh alat, bisa ada sampai lima puluh koneksi terpisah yang harus dibangun dan dirawat.
+Sebelum ada standar bersama, setiap aplikasi AI membutuhkan integrasi khusus untuk setiap alat. Dengan lima aplikasi dan sepuluh alat, bisa ada sampai lima puluh sambungan terpisah yang harus dibuat dan dirawat. Bayangkan laptop dengan lubang colokan berbeda untuk setiap perangkat yang kamu punya. MCP adalah satu lubang standar: bungkus sebuah alat sekali sebagai server MCP, dan aplikasi mana pun yang paham MCP bisa memakainya. [Spesifikasinya](https://modelcontextprotocol.io/specification/latest) menyebut pesan memakai JSON-RPC 2.0 dan desainnya terinspirasi dari Language Server Protocol.
 
-MCP menawarkan "bentuk colokan" yang sama. Sebuah alat dibungkus sekali sebagai **server** MCP, dan aplikasi AI mana pun yang mendukung MCP bisa memakainya. [Spesifikasinya](https://modelcontextprotocol.io/specification/latest) menjelaskan pesan JSON-RPC 2.0 antara host, klien, dan server, dan terinspirasi dari Language Server Protocol. Analogi yang populer adalah port universal: alih-alih kabel berbeda untuk setiap perangkat, kamu memakai satu konektor standar.
+Perumpamaan ini punya batas yang perlu diingat: colokan hanya memindahkan data, tidak lebih. Ia tidak menentukan apakah perangkat di ujung sana layak dipercaya.
 
-## Arsitektur dasar
+## Gambarnya, dalam kata-kata
 
-MCP punya tiga peran:
+```
+  KAMU
+   |  bertanya, menyetujui atau menolak
+   v
++--------------------------+        +-------------------+
+| HOST (aplikasi AI)       |        | MODEL             |
+|  +--------------------+  | <----> | memutuskan perlu  |
+|  | KLIEN MCP          |  |        | tidaknya pakai    |
+|  +---------+----------+  |        | sebuah tool       |
++------------|-------------+        +-------------------+
+             |  pesan JSON-RPC 2.0
+             |  (lokal: stdio  |  jarak jauh: jaringan)
+             v
++--------------------------+
+| SERVER MCP               |   menyediakan: tools / resources / prompts
+|  membungkus sistem file, |
+|  basis data, kalender... |
++--------------------------+
+```
 
-- **Aplikasi host atau klien**: aplikasi AI yang kamu pakai, seperti asisten chat, alat pemrograman, atau kerangka kerja agen. Di dalamnya ada **klien** MCP yang berbicara dengan server.
-- **Server**: program kecil yang membuka kemampuan dari sebuah alat atau sumber data, seperti sistem file, basis data, kalender, atau pelacak proyek.
-- **Model**: ia memutuskan, berdasarkan permintaanmu, apakah akan memakai apa yang ditawarkan server.
+Alurnya lima langkah. Kamu mengatur sebuah server di aplikasi AI. Aplikasi menanyakan ke server apa yang ia tawarkan. Saat kamu membuat permintaan, model bisa memilih memanggil satu kemampuan. Aplikasi meneruskan panggilan itu ke server dan mengembalikan hasilnya ke model. Model memakai hasil itu untuk menjawabmu. Banyak aplikasi meminta persetujuanmu sebelum panggilan dijalankan: biarkan tetap aktif sampai kamu benar-benar paham servernya.
 
-Alurnya seperti ini:
+## Isi kotaknya: tiga hal yang ditawarkan server
 
-1. Kamu menghubungkan (mengonfigurasi) sebuah server di aplikasi AI-mu.
-2. Aplikasi bertanya kepada server apa yang ia tawarkan.
-3. Ketika kamu membuat permintaan, model bisa memilih untuk memanggil sebuah kemampuan.
-4. Aplikasi mengirim panggilan itu ke server dan mengembalikan hasilnya ke model.
-5. Model memakai hasil itu untuk menjawabmu.
+| Konsep | Apa itu | Siapa yang mengendalikan | Contoh sederhana |
+| --- | --- | --- | --- |
+| **Tools** | Aksi yang bisa diminta model untuk dijalankan | Model mengusulkan, kamu menyetujui | "Buat acara kalender", "jalankan kueri basis data" |
+| **Resources** | Data yang bisa dibaca aplikasi sebagai konteks | Aplikasi atau pengguna memilihnya | Sebuah file, dokumen, atau catatan basis data |
+| **Prompts** | Templat prompt yang bisa dipakai ulang | Pengguna memilih salah satu | "Ringkas laporan ini dengan format standar" |
 
-Banyak aplikasi meminta persetujuanmu sebelum sebuah panggilan dijalankan. Biarkan langkah persetujuan itu menyala sampai kamu benar-benar paham apa yang dilakukan sebuah server.
+Pegangan mudahnya: **tools melakukan sesuatu, resources memberi informasi, prompts memberi titik awal.** Sebuah server bisa menawarkan satu atau ketiganya, dan tidak semua aplikasi mendukung semua konsep, jadi cek dokumentasi aplikasi yang kamu pakai.
 
-## Tiga konsep inti
+Server juga berjalan di dua tempat. **Server lokal** berjalan di komputermu sendiri, sering dijalankan oleh aplikasinya, dan bisa menjangkau apa pun yang bisa dijangkau akun penggunamu. **Server jarak jauh** berjalan di internet, biasanya dioperasikan sebuah penyedia, sehingga kamu mempercayakan permintaan dan datamu kepada penyedia itu. Tidak ada yang otomatis lebih aman. Tanyakan: siapa yang menulis server ini, apa yang bisa diaksesnya, dan apa yang dilakukannya dengan datamu? Dalam praktik, MCP adalah salah satu cara [agen AI](https://aistepguide.com/id/guides/agen-ai-adalah/) mendapat tangan dan mata, alat seperti [Claude Code](https://aistepguide.com/id/guides/claude-code-untuk-pemula/) bisa memakai server untuk memperluas kemampuannya, dan sebuah server bisa menjadi jembatan bagi asisten untuk mengambil data, melengkapi [RAG](https://aistepguide.com/id/guides/rag-ai-untuk-pemula/).
 
-Server MCP bisa menawarkan tiga jenis hal:
+## Server minimal (Python, stdio)
 
-| Konsep | Apa itu | Contoh sederhana |
-| --- | --- | --- |
-| **Tools** | Tindakan yang bisa diminta model untuk dijalankan | "Buat acara kalender," "jalankan kueri basis data" |
-| **Resources** | Data yang bisa dibaca aplikasi sebagai konteks | Sebuah file, dokumen, atau rekaman basis data |
-| **Prompts** | Templat prompt yang bisa dipakai ulang dan dipilih pengguna | "Ringkas laporan ini dalam format standar" |
-
-Patokan mudahnya: **tools melakukan sesuatu, resources memberi informasi, prompts memberi titik awal.** Satu server bisa menawarkan salah satunya atau ketiganya. Tidak semua aplikasi AI mendukung semua konsep, jadi cek dokumentasi aplikasi yang kamu pakai.
-
-## Server lokal versus server remote
-
-Server bisa berjalan di dua tempat:
-
-- **Server lokal** berjalan di komputermu sendiri, sering dijalankan oleh aplikasi AI-mu. Cocok untuk bekerja dengan file atau alat lokalmu. Ia mungkin punya akses ke apa pun yang bisa dijangkau akun penggunamu, jadi hati-hati dengan apa yang boleh disentuhnya.
-- **Server remote** berjalan di internet, biasanya dioperasikan oleh penyedia layanan. Kamu terhubung lewat jaringan, sering dengan layar login atau izin. Ini praktis untuk layanan online, tetapi kamu mempercayakan permintaan dan datamu kepada penyedia itu.
-
-Tidak ada yang otomatis lebih aman. Pertanyaan yang tepat: siapa yang menulis server ini, apa yang bisa diaksesnya, dan apa yang dilakukannya dengan dataku?
-
-## Apa yang bisa dilakukan dengan MCP?
-
-Beberapa contoh sehari-hari yang bisa dilakukan asisten berkemampuan MCP, tergantung server yang kamu sambungkan:
-
-- membaca dan meringkas file dari folder yang kamu pilih
-- mencari informasi di situs dokumentasi
-- menjalankan kueri ke basis data dalam mode hanya-baca
-- membuat atau memperbarui tugas di alat manajemen proyek
-- membantu asisten pemrograman memeriksa sebuah repositori
-
-MCP adalah salah satu cara [agen AI](https://aistepguide.com/id/guides/agen-ai-adalah/) mendapatkan tangan dan matanya. Alat seperti [Claude Code](https://aistepguide.com/id/guides/claude-code-untuk-pemula/) bisa memakai server MCP untuk memperluas kemampuannya. MCP juga melengkapi [RAG](https://aistepguide.com/id/guides/rag-ai-untuk-pemula/): sebuah server bisa menjadi jembatan tempat asisten mengambil data yang relevan.
-
-## Keamanan: bagian yang jangan dilewatkan
-
-Memberi AI akses ke alat berarti memberinya kekuatan untuk bertindak, jadi terapkan kehati-hatian yang sama seperti pada perangkat lunak apa pun yang punya akses ke akunmu (panduan [memakai AI dengan aman](https://aistepguide.com/id/guides/menggunakan-ai-dengan-aman/) membahas kebiasaan umumnya).
-
-### Terapkan hak akses minimal
-
-Beri tiap server akses sekecil yang ia butuhkan. Pilih akses hanya-baca bila mungkin. Batasi server file pada satu folder, bukan seluruh disk. Gunakan akun atau token dengan izin sempit, dan hindari menghubungkan akun administrator utama.
-
-### Percayai hanya server yang kamu percaya
-
-Server adalah kode yang bisa berjalan di mesinmu atau menangani datamu. Pasang server hanya dari sumber yang kamu kenal, baca izin yang diminta, dan cek dokumentasi terbaru proyeknya. Waspadai paket asing dengan nama yang menarik.
-
-### Waspadai prompt injection
-
-Teks yang dibaca model bisa memuat instruksi tersembunyi, misalnya di halaman web, email, atau dokumen. Ini disebut **prompt injection**. Jika asisten membaca konten yang tidak tepercaya dan juga memiliki alat yang kuat, penyerang bisa mencoba menipunya agar menyalahgunakan alat itu. Kurangi risikonya dengan:
-
-- membiarkan permintaan persetujuan tetap aktif untuk tindakan sensitif
-- tidak menggabungkan konten tak tepercaya dengan akses ke data pribadi dan kemampuan mengirimkannya keluar
-- meninjau apa yang akan dilakukan asisten sebelum kamu mengizinkannya
-
-### Lindungi rahasia
-
-Jauhkan kunci dan token dari prompt dan dokumen bersama. Gunakan opsi konfigurasi aman yang disediakan aplikasi atau server, dan cabut akses yang tidak lagi dipakai.
-
-### Jaga tetap rapi
-
-Nonaktifkan server yang tidak kamu pakai, tinjau daftar yang terhubung sesekali, dan cek dokumentasi terbaru penyedia untuk pembaruan dan pemberitahuan keamanan.
-
-## Cara aman untuk memulai
-
-1. Pilih satu kasus pemakaian berisiko rendah, misalnya membaca folder berisi catatan yang tidak sensitif.
-2. Pilih server dari sumber yang kamu kenal dan baca dokumentasinya.
-3. Berikan akses hanya-baca dengan cakupan yang sempit.
-4. Biarkan persetujuan manual tetap aktif.
-5. Uji dengan data yang tidak berbahaya dan perhatikan apa yang diminta asisten untuk dilakukan.
-6. Perluas langkah demi langkah hanya jika kamu sudah nyaman.
-
-## Pembahasan lebih dalam: server minimal, model ancaman, dan daftar periksa
-
-MCP adalah pipanya; [agen AI](https://aistepguide.com/id/guides/agen-ai-adalah/) adalah pemakainya. Berikut bentuk paling singkat yang berguna.
-
-### Server minimal (Python, stdio)
-
-[Panduan cepat resmi](https://modelcontextprotocol.io/docs/develop/build-server) memasang `mcp[cli]` dengan `uv`, membutuhkan Python 3.10 ke atas, dan meminta SDK Python 2.0.0 ke atas. Nama kelas SDK berubah antarversi, jadi **cek dokumentasi terbaru** sebelum menyalin.
+[Quickstart resminya](https://modelcontextprotocol.io/docs/develop/build-server) memasang `mcp[cli]` dengan `uv`, membutuhkan Python 3.10 atau lebih baru, dan menyarankan memakai Python SDK 2.0.0 atau lebih baru. Nama kelas SDK pernah berubah antarversi, jadi **cek dokumentasi terbaru** sebelum menyalin.
 
 ```python
-# Sketsa berdasarkan panduan cepat resmi. Nama dalam tanda kutip adalah placeholder.
+# Sketsa berdasarkan quickstart resmi. Nama dalam tanda kutip hanyalah placeholder.
 from mcp.server import MCPServer
 
 mcp = MCPServer("notes-demo")          # nama server yang tampil di klien
 
 @mcp.tool()
 async def word_count(text: str) -> str:
-    """Hitung jumlah kata dalam sebuah teks."""   # deskripsi ini dibaca oleh model
+    """Hitung jumlah kata dalam sebuah teks."""   # deskripsi ini dibaca model
     return str(len(text.split()))
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")          # server lokal yang dijalankan aplikasi AI
 ```
 
-Panduan cepat itu mengingatkan bahwa server stdio tidak boleh menulis ke stdout (jadi tidak ada `print()`), karena itu merusak pesan JSON-RPC. Catat log ke stderr.
+Dua detail menunjukkan bagaimana bagian-bagiannya tersambung. Docstring menjadi deskripsi tool yang dibaca model, itulah sebabnya spesifikasi memperlakukan deskripsi sebagai masukan yang tak tepercaya dari server yang tak tepercaya. Lalu quickstart mengingatkan bahwa server stdio tidak boleh menulis ke stdout (jadi jangan pakai `print()`), karena itu merusak pesan JSON-RPC. Catat log ke stderr sebagai gantinya.
 
-### Ancaman dan mitigasi
+## Tempat perumpamaannya patah: bagian dalam keamanan
 
-[Prinsip keamanan dalam spesifikasi](https://modelcontextprotocol.io/specification/latest) menyatakan pengguna harus memberi persetujuan sebelum data dibagikan atau alat apa pun dipanggil, bahwa alat mewakili eksekusi kode sembarang, dan bahwa deskripsi alat harus dianggap tidak tepercaya kecuali servernya tepercaya. Protokol tidak bisa memaksakan ini, jadi host dan kamulah yang harus menegakkannya.
+[Prinsip keamanan](https://modelcontextprotocol.io/specification/latest) dalam spesifikasi menyatakan pengguna harus memberi persetujuan sebelum data dibagikan atau tool dipanggil, bahwa tools berarti eksekusi kode sembarang, dan bahwa deskripsi tool harus dianggap tak tepercaya kecuali servernya tepercaya. Protokol tidak bisa memaksakan hal ini, jadi host dan kamulah yang harus. Kebiasaan umumnya ada di [panduan menggunakan AI dengan aman](https://aistepguide.com/id/guides/menggunakan-ai-dengan-aman/), dan karena hasil tool bisa memuat klaim keliru, ingat juga [halusinasi AI](https://aistepguide.com/id/guides/halusinasi-ai-adalah/).
 
 | Risiko | Contoh | Mitigasi |
 | --- | --- | --- |
-| Cakupan terlalu luas | Server file diarahkan ke seluruh disk | Satu folder, hanya-baca |
-| Teks alat tak tepercaya | Deskripsi atau hasil berisi instruksi tersembunyi | Hanya sumber tepercaya, persetujuan tetap aktif |
-| Prompt injection lewat konten | Halaman web yang dibaca asisten | Jangan gabungkan input tak tepercaya, data pribadi, dan alat pengirim keluar |
-| Kewenangan berlebih | Alat yang bisa menghapus atau membayar | Pisahkan alat baca dan tulis, wajibkan konfirmasi |
-| Kebocoran rahasia | Token di konfigurasi yang dibagikan | Variabel lingkungan, token sempit berumur pendek |
+| Cakupan terlalu luas | Server file diarahkan ke seluruh disk | Satu folder saja, hanya-baca |
+| Teks tool tak tepercaya | Deskripsi atau hasil dengan instruksi tersembunyi | Hanya sumber tepercaya, persetujuan tetap aktif |
+| Prompt injection lewat konten | Halaman web yang dibaca asisten | Jangan gabungkan masukan tak tepercaya, data pribadi, dan tool pengirim keluar |
+| Kewenangan berlebih | Tool yang bisa menghapus atau membayar | Pisahkan tool baca dan tulis, wajibkan konfirmasi |
+| Rahasia bocor | Token di berkas konfigurasi yang dibagikan | Variabel lingkungan, token sempit berumur pendek |
 
-Semua ini berkaitan dengan entri seperti Prompt Injection dan Excessive Agency dalam [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+**Prompt injection** adalah teks yang dibaca model, di halaman web, email, atau dokumen, yang berisi instruksi untuk membuatnya melakukan sesuatu yang tidak kamu minta. Risiko ini sepadan dengan entri seperti Prompt Injection dan Excessive Agency di [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
 
-### Daftar periksa sebelum memasang
+Sebelum memasang server pihak ketiga, jawab lima pertanyaan: siapa yang merawatnya dan bisakah kamu membaca kodenya; izin atau cakupan persis apa yang diminta; apakah ia berjalan lokal dengan hak penggunamu atau jarak jauh sehingga datamu keluar dari mesin; apakah kamu bisa mulai dengan akun percobaan dan akses hanya-baca; dan apakah kamu tahu cara menghapusnya serta mencabut tokennya. Lalu mulai kecil: satu kasus berisiko rendah seperti folder catatan yang tidak sensitif, akses hanya-baca, persetujuan manual aktif, data uji yang tidak berbahaya, lalu perluas bertahap.
 
-1. Siapa yang memeliharanya, dan bisakah kamu membaca kode sumbernya?
-2. Izin atau cakupan persis apa yang ia minta?
-3. Apakah ia berjalan lokal dengan hak penggunamu, atau jarak jauh sehingga datamu keluar dari mesin?
-4. Bisakah kamu mulai dengan akun percobaan dan akses hanya-baca?
-5. Apakah kamu tahu cara menghapusnya dan mencabut tokennya?
+**Kapan saran ini TIDAK berlaku:** kalau kamu hanya memakai konektor bawaan sebuah aplikasi yang kebijakannya diatur administrator, sebagian besar hal di atas sudah ditangani untukmu, meski prinsip hak akses minimum tetap berlaku. Untuk tugas sekali jalan, skrip biasa atau panggilan API mungkin lebih sederhana daripada MCP.
 
-**Kapan saran ini TIDAK berlaku:** kalau kamu hanya memakai konektor bawaan aplikasi terkelola dengan kebijakan yang diatur admin, sebagian besar hal ini sudah ditangani untukmu, meski prinsip hak akses minimal tetap berlaku. Dan untuk tugas sekali jalan, skrip biasa atau panggilan API mungkin lebih sederhana daripada MCP.
+Berencana memberi asisten sejumlah tools? Unduh [daftar periksa desain agen](https://aistepguide.com/id/resources/checklist-desain-agen-ai/) gratis kami dan telusuri tujuan, tools, batasan, dan titik tinjau sebelum menyambungkan apa pun.
 
 ## Poin penting
 
-- MCP adalah standar terbuka, diperkenalkan Anthropic pada akhir 2024, untuk menghubungkan aplikasi AI (klien) ke alat dan data (server).
-- Ia menggantikan banyak integrasi khusus dengan satu cara koneksi yang sama.
-- Server bisa menawarkan tools (tindakan), resources (data), dan prompts (templat).
-- Server lokal berjalan di mesinmu; server remote berjalan secara online. Tidak ada yang otomatis aman.
-- Terapkan hak akses minimal, percayai hanya server yang kamu percaya, waspadai prompt injection, dan biarkan persetujuan tetap aktif.
+- MCP adalah standar terbuka, diperkenalkan Anthropic pada November 2024, untuk menghubungkan aplikasi AI (klien) ke alat dan data (server).
+- Ia menggantikan banyak integrasi khusus dengan satu cara sambung yang sama.
+- Server bisa menawarkan tools (aksi), resources (data), dan prompts (templat).
+- Server lokal berjalan di mesinmu; server jarak jauh berjalan secara daring. Tidak ada yang otomatis aman.
+- Terapkan hak akses minimum, percayai hanya server yang kamu percaya, waspadai prompt injection, dan biarkan persetujuan tetap aktif.
 
 **Sumber (diperiksa 2026-12-02)**
 
 - [Introducing the Model Context Protocol, Anthropic, 25 Nov 2024](https://www.anthropic.com/news/model-context-protocol)
 - [Spesifikasi MCP](https://modelcontextprotocol.io/specification/latest)
-- [Build an MCP server, panduan cepat resmi](https://modelcontextprotocol.io/docs/develop/build-server)
+- [Build an MCP server, quickstart resmi](https://modelcontextprotocol.io/docs/develop/build-server)
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 ## Pertanyaan yang sering diajukan
 
 ### Apakah MCP hanya untuk Claude?
 
-Tidak. Anthropic yang memperkenalkannya, tetapi ini adalah standar terbuka dan aplikasi serta alat AI lain bisa mendukungnya. Cek dokumentasi tiap aplikasi untuk melihat apa yang didukung.
+Tidak. Anthropic yang memperkenalkannya, tetapi ini standar terbuka dan aplikasi serta alat AI lain bisa mendukungnya. Cek dokumentasi tiap aplikasi untuk tahu apa yang didukung.
 
 ### Apakah saya perlu bisa coding untuk memakai MCP?
 
-Tidak selalu. Banyak aplikasi memungkinkan kamu menambahkan server siap pakai lewat pengaturan. Membangun server sendiri memang membutuhkan kemampuan pemrograman.
+Tidak selalu. Banyak aplikasi memungkinkan kamu menambah server siap pakai lewat pengaturan. Membuat server sendiri memang butuh kemampuan pemrograman.
 
 ### Apa bedanya MCP dengan API?
 
-API adalah antarmuka khusus untuk satu layanan. MCP adalah protokol bersama yang memungkinkan aplikasi AI menemukan dan memakai kemampuan dari banyak server dengan cara yang konsisten, dan sebuah server sering membungkus API di bawahnya.
+API adalah antarmuka khusus untuk satu layanan. MCP adalah protokol bersama yang memungkinkan aplikasi AI menemukan dan memakai kemampuan dari banyak server secara konsisten, dan server sering membungkus sebuah API di bawahnya.
 
 ### Apakah MCP aman?
 
-Protokolnya hanyalah cara menghubungkan hal-hal, jadi keamanan bergantung pada server yang kamu pilih, izin yang kamu berikan, dan pengaturanmu. Terapkan hak akses minimal dan biarkan persetujuan tetap aktif.
+Protokol hanyalah cara menghubungkan, jadi keamanan bergantung pada server yang kamu pilih, izin yang kamu berikan, dan pengaturanmu. Terapkan hak akses minimum dan biarkan persetujuan tetap aktif.
 
 ### Apa itu prompt injection?
 
-Yaitu ketika teks yang dibaca AI, seperti halaman web atau email, memuat instruksi yang mencoba membuat AI melakukan sesuatu yang tidak kamu minta. Ini alasan yang baik untuk berhati-hati dengan alat yang kuat dan konten yang tidak tepercaya.
+Yaitu ketika teks yang dibaca AI, seperti halaman web atau email, berisi instruksi yang berusaha membuat AI melakukan hal yang tidak kamu minta. Ini alasan bagus untuk berhati-hati dengan tools yang berkuasa dan konten yang tak tepercaya.
 
 ---
 AI Step Guide · https://aistepguide.com/id/guides/apa-itu-mcp/

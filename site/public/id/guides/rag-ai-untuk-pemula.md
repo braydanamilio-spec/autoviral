@@ -1,80 +1,53 @@
-# RAG AI Adalah: Panduan untuk Pemula
+# RAG untuk Pemula: Jawaban atas Pertanyaan Skeptis
 
-> RAG AI adalah retrieval-augmented generation. Pahami cara kerjanya, kapan memilihnya dibanding fine-tuning, dan cara membuat versi pertamamu.
+> RAG (retrieval-augmented generation) lewat pertanyaan rekan yang skeptis: apa itu, kapan tidak perlu, bagaimana gagal, dan cara mengujinya sendiri.
 
-Asisten AI tahu banyak hal, tetapi mereka tidak tahu **dokumenmu**: buku panduan perusahaanmu, manual produkmu, catatanmu. Mereka juga berhenti belajar pada tanggal batas pelatihan. **Retrieval-augmented generation**, yang hampir selalu disingkat **RAG**, adalah cara paling umum untuk menjembatani celah itu. Panduan ini menjelaskan apa itu RAG AI, bagaimana cara kerjanya, apa saja komponennya, di mana ia sering gagal, dan bagaimana membuat versi kecil pertamamu.
+Kesalahan RAG yang paling sering terjadi adalah membangunnya terlalu dini: tim memasang basis data vektor, jalur embedding, dan skrip pemotong teks untuk kebijakan tiga halaman yang sebenarnya muat di dalam prompt. Kesalahan sebaliknya sama umumnya: menempel seribu halaman ke setiap permintaan lalu heran kenapa lambat, mahal, dan jawabannya kabur. Halaman ini berbentuk tanya jawab, disusun dari pertanyaan yang biasanya diajukan rekan kerja yang skeptis sebelum menyetujui proyek RAG. Jawabannya sengaja pendek.
 
-## Idenya dalam satu kalimat
+## Dasar-dasarnya
 
-RAG berarti: **sebelum model menjawab, cari informasi yang relevan dari sumber tepercaya dan masukkan ke dalam prompt**, sehingga model menjawab memakai materi itu dan tidak hanya mengandalkan ingatannya.
+**T: Apa itu RAG dalam satu kalimat?**
+Sebelum model menjawab, perangkat lunakmu mencari teks yang relevan dari sumber tepercaya dan memasukkannya ke prompt, sehingga model menjawab dari bahan itu, bukan hanya dari ingatannya. Namanya retrieval-augmented generation.
 
-Ini seperti ujian buka buku. Siswa (model) tetap yang menulis jawaban, tetapi ia boleh membuka buku teks terlebih dahulu, dan kamu bisa melihat halaman mana yang ia pakai.
+**T: Kenapa tidak tempel saja semua dokumen kita ke prompt?**
+Kalau muat, lakukan persis itu. Setiap model punya [jendela konteks](https://aistepguide.com/id/guides/jendela-konteks-ai-dijelaskan/) yang terbatas, dan bahkan ketika kumpulan dokumen besar muat, mengirim semuanya di setiap pertanyaan itu lambat, mahal, dan bisa menenggelamkan bagian yang relevan. RAG hanya mengirim beberapa potongan paling relevan untuk tiap pertanyaan.
 
-## Mengapa tidak tempel semuanya saja ke prompt?
-
-Kalau materimu pendek, boleh, dan sebaiknya begitu. Untuk kebijakan 3 halaman, menempelkannya lebih sederhana daripada membangun sesuatu. Masalah muncul saat materinya besar. Setiap model punya [jendela konteks](https://aistepguide.com/id/guides/jendela-konteks-ai-dijelaskan/) yang terbatas, dan meskipun kumpulan yang besar muat, mengirim semuanya di setiap pertanyaan itu lambat dan mahal, serta bisa mengubur bagian yang relevan. RAG mengatasinya dengan hanya mengirim **beberapa potongan paling relevan** untuk setiap pertanyaan.
-
-## Cara kerja RAG: alur kerjanya
-
-Sistem RAG yang umum punya dua fase.
-
-### Fase 1: Menyiapkan pengetahuan (dikerjakan di muka)
-
-1. **Kumpulkan** dokumenmu: PDF, halaman web, halaman wiki, tiket dukungan, catatan.
-2. **Bersihkan**: buang menu, duplikat, dan noise yang jelas.
-3. **Pecah menjadi chunk**: bagi setiap dokumen menjadi bagian-bagian, misalnya beberapa ratus kata masing-masing, sering dengan sedikit tumpang tindih agar gagasan tidak terpotong di tengah. Memecah di batas yang alami seperti judul dan paragraf biasanya lebih baik daripada memotong pada panjang tetap.
-4. **Buat embedding**: model embedding mengubah setiap chunk menjadi daftar angka yang menangkap maknanya. Chunk dengan topik yang mirip akan mendapat angka yang mirip.
-5. **Simpan** embedding beserta teks aslinya di **vector database** atau indeks pencarian. Banyak database serbaguna sekarang juga mendukung pencarian vektor.
-
-### Fase 2: Menjawab pertanyaan (setiap kali ada yang bertanya)
-
-1. **Ubah pertanyaan menjadi embedding** dengan model embedding yang sama.
-2. **Ambil (retrieve)** chunk yang embedding-nya paling dekat dengan pertanyaan. Ini disebut pencarian kemiripan.
-3. **Susun prompt**: instruksi, chunk yang diambil, dan pertanyaan.
-4. **Hasilkan jawaban**, idealnya dengan rujukan ke chunk mana yang dipakai.
+**T: Apa saja bagian yang bergerak?**
+Dua fase. Sebelumnya, kamu mengumpulkan, membersihkan, memotong menjadi chunk, meng-embed, dan menyimpan dokumen. Untuk tiap pertanyaan, kamu meng-embed pertanyaan, mengambil chunk terdekat, menyusun prompt, lalu membuat jawaban.
 
 ```
-pertanyaan -> embedding -> cari di indeks -> chunk teratas
-                                              |
-        prompt = instruksi + chunk + pertanyaan -> model -> jawaban + sumber
+pertanyaan -> embed -> cari di indeks -> chunk teratas
+                                          |
+     prompt = instruksi + chunk + pertanyaan -> model -> jawaban + sumber
 ```
 
-## Embedding dengan kata-kata sederhana
+**T: Embedding itu sebenarnya apa?**
+Daftar angka yang menempatkan sepotong teks pada peta makna. "Bagaimana cara reset kata sandi?" dan "Aku lupa login" mendarat berdekatan meski hampir tidak berbagi kata. Itu sebabnya pencarian ini menemukan bagian yang terlewat oleh pencarian kata kunci. Banyak sistem produksi menggabungkan keduanya, sering disebut hybrid search, agar istilah persis seperti kode produk tetap cocok.
 
-Embedding adalah cara menempatkan teks pada peta raksasa yang tak terlihat, sehingga teks dengan makna serupa berada berdekatan. "Bagaimana cara mengatur ulang kata sandi?" dan "Saya lupa login" berdekatan meski hanya sedikit kata yang sama. Itulah sebabnya RAG bisa menemukan bagian yang relevan walaupun pilihan katanya berbeda, sesuatu yang sering terlewat oleh pencarian kata kunci saja.
+## Keberatan sang skeptis
 
-Banyak sistem produksi menggabungkan keduanya: pencarian kata kunci untuk istilah persis seperti kode produk, dan pencarian embedding untuk makna. Ini sering disebut **hybrid search**.
-
-## RAG versus fine-tuning
-
-Orang sering bertanya apakah mereka sebaiknya "melatih model dengan data kita". Fine-tuning dan RAG menyelesaikan masalah yang berbeda.
+**T: Bukankah fine-tuning cara yang "benar" untuk mengajari model data kita?**
+Biasanya bukan untuk fakta. Fine-tuning mengubah perilaku dan gaya, bukan memberi pengetahuan yang andal, bisa dikutip, dan mudah diperbarui.
 
 | | RAG | Fine-tuning |
 | --- | --- | --- |
-| Paling cocok untuk | Fakta, dokumen, informasi yang sering berubah | Gaya, format, perilaku khusus |
+| Paling cocok untuk | Fakta, dokumen, informasi yang berubah | Gaya, format, perilaku khusus |
 | Memperbarui pengetahuan | Ganti atau tambah dokumen | Latih ulang model |
-| Bisa menampilkan sumber | Ya | Tidak secara alami |
-| Upaya penyiapan | Sedang | Lebih tinggi |
-| Risiko jawaban usang | Rendah jika indeks diperbarui | Lebih tinggi |
+| Bisa menunjukkan sumber | Ya | Tidak secara alami |
+| Usaha penyiapan | Sedang | Lebih tinggi |
 
-Untuk kebutuhan "menjawab pertanyaan dari dokumen kita", RAG biasanya pilihan pertama yang tepat.
+**T: Apakah RAG menghentikan halusinasi?**
+Tidak. Ia mengurangi halusinasi dengan mendasarkan jawaban pada teks yang diberikan. Model tetap bisa salah membaca satu bagian, menggabungkan dua bagian dengan keliru, atau menjawab melampaui isi teks. Gambaran umumnya ada di [panduan halusinasi](https://aistepguide.com/id/guides/halusinasi-ai-adalah/).
 
-## Di mana RAG sering gagal
+**T: Bisakah saya percaya jawaban yang mencantumkan sumber?**
+Hanya kalau kamu memeriksa bahwa bagian yang dikutip memang mendukung klaimnya. Kutipan membuktikan apa yang berhasil diambil, bukan bahwa model membacanya dengan benar. Ambil sampel kutipan dan periksa dengan tangan.
 
-RAG bukan akurasi otomatis. Kebanyakan kegagalan berasal dari beberapa penyebab:
-
-- **Chunk yang buruk.** Kalau sebuah chunk memotong tabel menjadi dua atau kehilangan judulnya, model melihat teks yang membingungkan.
-- **Retrieval yang salah.** Bagian yang tepat ada, tetapi tidak muncul di hasil teratas. Perbaikannya termasuk chunking yang lebih baik, hybrid search, dan mengurutkan ulang hasil (re-ranking) dengan model lain.
-- **Konteks terlalu banyak atau terlalu sedikit.** Mengambil sepuluh chunk yang hanya sedikit relevan bisa mengganggu model. Mengambil hanya satu bisa melewatkan jawabannya.
-- **Model mengabaikan sumber.** Katakan secara eksplisit: jawab hanya dari bagian yang diberikan, dan katakan "saya tidak tahu" jika jawabannya tidak ada.
-- **Dokumen usang atau bertentangan.** Versi lama sebuah kebijakan di dalam indeks menghasilkan jawaban lama. Jaga indeks tetap mutakhir dan beri label versi.
-- **Paparan data sensitif.** Kalau pertanyaan semua pengguna mencari di indeks yang sama, pastikan aturan akses dihormati, sehingga orang hanya mengambil apa yang boleh mereka lihat.
-
-## Instruksi sederhana untuk tahap pembuatan jawaban
+**T: Instruksi apa untuk langkah penjawab?**
+Yang lugas:
 
 ```
-Jawab pertanyaan hanya dengan memakai bagian di bawah ini.
-Jika bagian tersebut tidak memuat jawabannya, katakan bahwa kamu tidak menemukannya.
+Jawab pertanyaan hanya dengan memakai bagian di bawah.
+Jika bagian-bagian itu tidak memuat jawabannya, katakan kamu tidak menemukannya.
 Setelah setiap klaim, sebutkan nomor bagian seperti [2].
 
 Bagian:
@@ -84,50 +57,50 @@ Bagian:
 Pertanyaan: ...
 ```
 
-Satu prompt ini mencegah banyak halusinasi dan membuat jawaban lebih mudah diperiksa.
+**T: Apakah ini privat?**
+Tergantung di mana dokumen dan embedding disimpan dan layanan apa yang memprosesnya. Baca kebijakan data tiap penyedia dan pertahankan kontrol akses. Lihat juga [panduan keamanan penggunaan AI](https://aistepguide.com/id/guides/menggunakan-ai-dengan-aman/).
 
-## Cara membuat RAG pertamamu, langkah demi langkah
+## Keputusan
 
-1. **Pilih kasus penggunaan yang kecil dan nyata**: misalnya FAQ 30 halaman atau satu folder manual produk.
-2. **Tulis 20 pertanyaan uji** beserta jawaban yang benar dan halaman tempat jawabannya berada. Inilah set evaluasimu.
-3. **Mulai dengan penyiapan sederhana**: pecah berdasarkan judul, buat embedding dengan model embedding hosted, simpan di vector store yang ringan atau bahkan file lokal untuk prototipe.
-4. **Ambil 3 sampai 5 chunk teratas** dan pakai instruksi di atas.
-5. **Jalankan 20 pertanyaanmu** dan tandai setiap jawaban sebagai benar, sebagian benar, atau salah. Catat apakah kegagalannya di retrieval atau di generation.
-6. **Perbaiki satu hal dalam satu waktu**: ukuran chunk, hybrid search, re-ranking, redaksi prompt.
-7. **Tampilkan sumber kepada pengguna** dan sediakan cara untuk melaporkan jawaban yang buruk.
+**T: Kapan sebaiknya melewatkan RAG?**
+Saat bahan muat dengan lega di prompt (mungkin dengan [prompt caching](https://aistepguide.com/id/guides/prompt-caching-adalah/) agar pembacaan berulang tetap murah), saat tugasnya penalaran atau penulisan bukan pencarian fakta, atau saat pengetahuannya cukup kecil dan stabil untuk ditaruh di instruksi.
 
-Ada framework dan layanan terkelola yang mengotomatiskan sebagian besar langkah ini, dan beberapa produk AI sudah menyertakan fitur bawaan "chat dengan file-mu". Itu cara yang baik untuk mempelajari konsepnya sebelum menulis kode.
+**T: Bagaimana memilih antara tempel, RAG, dan fine-tuning?**
 
-## Kapan kamu tidak membutuhkan RAG
-
-- Materimu muat dengan nyaman di dalam prompt, mungkin dengan [prompt caching](https://aistepguide.com/id/guides/prompt-caching-adalah/) agar pembacaan berulang tetap murah.
-- Tugasnya membutuhkan penalaran atau penulisan, bukan pencarian fakta.
-- Pengetahuannya cukup kecil dan stabil untuk dimasukkan ke dalam instruksi.
-
-## RAG dan agen
-
-Sebuah [agen AI](https://aistepguide.com/id/guides/agen-ai-adalah/) dapat memakai retrieval sebagai salah satu alatnya, memutuskan kapan mencari, apa yang dicari, dan apakah perlu mencari lagi jika hasil pertama lemah. Banyak sistem modern adalah campuran dari kedua gagasan ini.
-
-## Pembahasan lebih dalam: membuat retrieval bisa diukur
-
-Artikel ini panduan konsep. Bagian ini fokus pada memutuskan dan memeriksa.
-
-**Kerangka keputusan**
-
-| Situasimu | Coba dulu | Konsekuensi |
+| Situasimu | Coba dulu | Trade-off |
 | --- | --- | --- |
-| Di bawah beberapa lusin halaman, jarang berubah | Tempel semuanya, lalu cache ([prompt caching](https://aistepguide.com/id/guides/prompt-caching-adalah/)) | Sederhana, tetapi biaya naik di setiap pertanyaan |
+| Di bawah beberapa lusin halaman, jarang berubah | Tempel semuanya, cache | Sederhana, tetapi biaya naik di setiap pertanyaan |
 | Ratusan halaman, berubah tiap minggu | RAG dengan hybrid search | Kamu mengurus chunking, indeks, dan evaluasi |
-| Jawaban butuh gaya khas, bukan fakta | Prompt yang lebih baik, baru fine-tuning | Fine-tuning tidak menambah fakta yang andal dan bisa dikutip |
+| Jawaban butuh gaya khas, bukan fakta | Prompt yang lebih baik, lalu fine-tuning | Fine-tuning tidak menambah fakta yang andal dan bisa dikutip |
 
-**Pemeriksaan retrieval minimal (sekitar 15 baris).** Asumsinya kamu sudah `pip install sentence-transformers numpy`; nama model di bawah hanyalah satu opsi kecil yang umum, jadi cek [dokumentasi Sentence Transformers](https://www.sbert.net/) untuk pilihan terbaru.
+**T: Apa hubungan RAG dengan agen?**
+[Agen AI](https://aistepguide.com/id/guides/agen-ai-adalah/) bisa memakai pencarian sebagai salah satu alat, memutuskan kapan mencari, apa yang dicari, dan apakah perlu mencari lagi bila hasilnya lemah. Banyak sistem modern memadukan keduanya.
+
+## Cara RAG gagal
+
+**T: Mengapa sistem RAG memberi jawaban buruk?**
+Terutama karena lima hal, kira-kira dalam urutan yang sebaiknya kamu periksa:
+
+- Chunk buruk: potongan memotong tabel jadi dua atau kehilangan judulnya.
+- Pencarian salah: bagian yang tepat ada, tetapi tidak masuk hasil teratas. Chunking yang lebih baik, hybrid search, dan re-ranking membantu.
+- Jumlah konteks keliru: sepuluh chunk yang setengah relevan mengganggu, satu chunk mungkin tidak memuat jawabannya.
+- Model mengabaikan sumber: katakan secara eksplisit agar menjawab hanya dari sumber.
+- Dokumen usang atau bertentangan: versi kebijakan lama di indeks menghasilkan jawaban lama.
+
+**T: Bagaimana dengan kontrol akses?**
+Saring berdasarkan izin penanya sebelum pencarian, bukan setelah jawaban dibuat. Kalau tidak, pengguna bisa menerima teks yang tidak boleh ia lihat.
+
+## Lebih dalam: membuat pencarian terukur
+
+**T: Bagaimana saya tahu pencarian saya sudah bagus?**
+Ukur sebelum menyentuh prompt. Sketsa di bawah mengasumsikan `pip install sentence-transformers numpy`. Nama model adalah satu opsi kecil yang umum, jadi cek [dokumentasi Sentence Transformers](https://www.sbert.net/) untuk pilihan terbaru.
 
 ```python
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
-chunks = ["...teks chunk 0...", "...teks chunk 1..."]   # chunk milikmu sendiri
-tests = [("Bagaimana cara mengatur ulang kata sandi?", 0)]  # (pertanyaan, indeks chunk yang benar)
+chunks = ["...teks chunk 0...", "...teks chunk 1..."]       # chunk milikmu sendiri
+tests = [("Bagaimana cara reset kata sandi?", 0)]            # (pertanyaan, indeks chunk yang benar)
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
 emb = model.encode(chunks, normalize_embeddings=True)   # vektor satuan, jadi dot product = cosine
@@ -140,56 +113,60 @@ for question, right in tests:
 print(f"hit rate@3: {hits}/{len(tests)}")
 ```
 
-Jalankan pada 20 pertanyaanmu. Kalau chunk yang benar tidak muncul di 3 teratas, perbaiki retrieval sebelum menyentuh prompt. Angka yang keluar adalah milikmu sendiri, bukan tolok ukur umum. Model sederhana ini dilatih terutama untuk bahasa Inggris; untuk dokumen berbahasa Indonesia, pilih model embedding multibahasa dan uji ulang.
+Jalankan pada 20 pertanyaan yang kamu tulis sendiri. Kalau chunk yang benar tidak masuk 3 teratas, benahi pencarian dulu. Angka yang tercetak adalah milikmu, bukan tolok ukur.
 
-**Mode kegagalan yang perlu diketahui**
+**T: Apa mode kegagalan yang dikhawatirkan para ahli?**
 
-- **Chunk yatim.** Chunk yang berbunyi "pendapatan naik 3%" tidak menyebut nama perusahaannya. Tulisan [contextual retrieval dari Anthropic](https://www.anthropic.com/news/contextual-retrieval) menambahkan penjelasan singkat di depan setiap chunk; pada set ujinya sendiri, kegagalan retrieval top-20 turun dari 5,7% ke 2,9% bila digabung dengan pencarian kata kunci (hasilmu akan berbeda).
-- **Bias posisi.** Model memakai informasi di tengah input panjang kurang andal dibanding di awal atau akhir ([Liu dkk.](https://arxiv.org/abs/2307.03172)). Taruh chunk terbaik di depan dan jaga jumlahnya tetap sedikit.
-- **Dokumen beracun.** Halaman yang diambil bisa memuat instruksi yang ditujukan ke model. Perlakukan teks hasil retrieval sebagai data dan ikuti [panduan prompt injection OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): hak akses minimum, konten tak tepercaya diberi label, tindakan berisiko perlu persetujuan manusia. Lihat juga [panduan keamanan AI](https://aistepguide.com/id/guides/menggunakan-ai-dengan-aman/).
-- **Kebocoran akses.** Saring berdasarkan izin si penanya sebelum retrieval, bukan setelah jawaban dibuat.
+- **Chunk yatim.** Chunk yang berbunyi "pendapatan naik 3%" tidak menyebut nama perusahaannya. Tulisan [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) dari Anthropic menambahkan penjelasan singkat di depan tiap chunk. Pada set uji mereka sendiri, kegagalan pencarian top-20 turun dari 5,7% ke 2,9% jika digabung dengan pencarian kata kunci (hasilmu akan berbeda).
+- **Bias posisi.** Model memakai informasi di tengah input panjang kurang andal dibanding di awal atau akhir ([Liu dkk.](https://arxiv.org/abs/2307.03172)). Taruh chunk terbaik di depan dan jaga jumlahnya kecil.
+- **Dokumen beracun.** Halaman yang diambil bisa memuat instruksi yang ditujukan ke model. Perlakukan teks hasil pencarian sebagai data dan ikuti [panduan prompt injection OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): hak akses minimum, konten tidak tepercaya diberi label, persetujuan manusia untuk tindakan berisiko.
 
-**Kapan saran ini TIDAK berlaku.** Kalau seluruh korpusmu muat dalam satu prompt, lewati pipeline ini. Kalau pertanyaanmu menuntut penalaran lintas banyak dokumen sekaligus (misalnya "rangkum semua kontrak"), top-k retrieval biasa kurang cocok, jadi pertimbangkan pencarian berbasis agen atau meringkas lebih dulu. Gagasan aslinya ada di [Lewis dkk. (2020)](https://arxiv.org/abs/2005.11401); anggap itu latar belakang, bukan resep.
+**T: Kapan semua ini TIDAK berlaku?**
+Kalau seluruh korpusmu muat dalam satu prompt, lewati jalurnya. Kalau pertanyaan butuh penalaran lintas banyak dokumen sekaligus (misalnya "ringkas semua kontrak"), pencarian top-k biasa kurang cocok. Pertimbangkan pencarian berbasis agen atau peringkasan di muka. Gagasan aslinya ada di [Lewis dkk. (2020)](https://arxiv.org/abs/2005.11401), anggap sebagai latar belakang, bukan resep. Untuk membangun lewat kode, ikuti tutorial RAG praktik kami.
+
+## Membangun versi pertamamu, tujuh langkah
+
+Pilih kasus nyata yang kecil, misalnya FAQ 30 halaman. Tulis 20 pertanyaan uji beserta jawaban benar dan halaman asalnya. Pecah dokumen berdasarkan judul, embed, dan simpan di indeks ringan. Ambil 3 sampai 5 chunk teratas dan pakai instruksi di atas. Tandai tiap jawaban benar, sebagian benar, atau salah, dan catat apakah pencarian atau penjawabnya yang gagal. Ubah satu hal setiap kali (ukuran chunk, hybrid search, re-ranking, redaksi), lalu tampilkan sumber ke pengguna dan beri mereka cara melaporkan jawaban buruk.
+
+Pakai [daftar periksa awal RAG](https://aistepguide.com/id/resources/checklist-rag-pemula/) gratis di bawah saat merencanakan proyek pertamamu.
 
 ## Poin-poin penting
 
-- RAG mengambil teks yang relevan lebih dulu, lalu meminta model menjawab berdasarkan teks itu.
-- Alurnya: chunk, embed, simpan, ambil, hasilkan jawaban dengan kutipan.
-- Lebih baik daripada fine-tuning untuk fakta yang berubah, dan bisa menampilkan sumber.
-- Kualitas sebagian besar ditentukan oleh chunking, retrieval, dan instruksi yang jelas.
-- Uji dengan set pertanyaan tetap sebelum mempercayainya.
-
-Pakai [checklist pemula RAG](https://aistepguide.com/id/resources/checklist-rag-pemula/) gratis di bawah saat merencanakan proyek pertamamu.
+- RAG mengambil teks relevan lebih dulu, lalu meminta model menjawab darinya.
+- Lewati saja bila bahannya muat di prompt.
+- Ia mengungguli fine-tuning untuk fakta yang berubah, dan bisa menunjukkan sumber.
+- Mutu bergantung terutama pada chunking, pencarian, dan instruksi yang lugas.
+- Uji dengan set pertanyaan tetap sebelum memercayainya.
 
 ### Sumber (diperiksa 2026-12-02)
 
-- [Lewis dkk., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
-- [Liu dkk., Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)](https://arxiv.org/abs/2005.11401)
+- [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172)
 - [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
 - [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- [Dokumentasi Sentence Transformers](https://www.sbert.net/)
+- [Sentence Transformers documentation](https://www.sbert.net/)
 
 ## Tanya Jawab (FAQ)
 
 ### RAG singkatan dari apa?
 
-Retrieval-augmented generation: generasi jawaban oleh model diperkaya dengan informasi yang diambil.
+Retrieval-augmented generation: pembuatan jawaban oleh model diperkaya dengan informasi hasil pencarian.
 
 ### Apakah RAG menghentikan halusinasi sepenuhnya?
 
-Tidak. Ia menguranginya dengan mendasarkan jawaban pada teks yang diberikan, tetapi model masih bisa salah membaca atau menggeneralisasi berlebihan. Kutipan, instruksi yang ketat, dan evaluasi membantu.
+Tidak. Ia menguranginya dengan mendasarkan jawaban pada teks yang diberikan, tetapi model masih bisa salah membaca atau menggeneralisasi berlebihan. Kutipan sumber, instruksi yang ketat, dan evaluasi membantu.
 
-### Apakah saya butuh vector database?
+### Apakah saya butuh basis data vektor?
 
-Untuk prototipe kecil, belum tentu. File sederhana atau indeks di memori mungkin sudah cukup. Untuk kumpulan yang besar atau sering diperbarui, vector database atau database dengan pencarian vektor lebih praktis.
+Untuk prototipe kecil, belum tentu. File sederhana atau indeks di memori mungkin cukup. Untuk kumpulan besar atau yang sering diperbarui, basis data vektor atau basis data dengan pencarian vektor lebih praktis.
 
-### Seberapa besar sebaiknya chunk?
+### Seberapa besar chunk seharusnya?
 
-Tidak ada angka yang berlaku universal. Banyak proyek mulai dengan beberapa ratus kata lalu menyesuaikan setelah pengujian. Hormati batas alami seperti judul, dan uji beberapa ukuran terhadap set pertanyaanmu.
+Tidak ada angka yang berlaku universal. Banyak proyek mulai dari beberapa ratus kata lalu menyesuaikan setelah pengujian. Hormati batas alami seperti judul, dan uji beberapa ukuran dengan set pertanyaanmu.
 
 ### Apakah RAG itu privat?
 
-Tergantung di mana dokumen dan embedding-mu disimpan dan layanan mana yang memprosesnya. Baca kebijakan data semua penyedia yang terlibat, dan pertahankan kontrol akses.
+Tergantung di mana dokumen dan embedding-mu disimpan dan layanan apa yang memprosesnya. Baca kebijakan data setiap penyedia yang terlibat, dan pertahankan kontrol akses.
 
 ---
 AI Step Guide · https://aistepguide.com/id/guides/rag-ai-untuk-pemula/

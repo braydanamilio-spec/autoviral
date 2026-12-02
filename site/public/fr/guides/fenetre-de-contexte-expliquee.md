@@ -1,150 +1,155 @@
-# Fenêtre de contexte IA : la mémoire de travail
+# Fenêtre de contexte : pourquoi ton IA oublie
 
-> Fenêtre de contexte IA : ce qui la remplit, pourquoi les longues conversations se dégradent et comment la gérer avec ChatGPT, Claude ou Gemini.
+> Dépanne les problèmes de fenêtre de contexte : consignes oubliées, réponses qui dérivent, erreurs « trop long », faits ignorés, avec causes et remèdes.
 
-Tu colles un long document dans un assistant IA, tu poses cinq questions, et vers la sixième les réponses commencent à dériver. Ou alors l'application t'annonce que la conversation est trop longue. La cause est presque toujours la même : la **fenêtre de contexte**. Comprendre la fenêtre de contexte d'une IA transforme une limite déroutante en quelque chose que tu peux gérer volontairement.
+L'erreur la plus fréquente avec les longues conversations IA, c'est d'accuser le modèle. « Il a oublié ce que j'ai dit » ressemble à de l'inattention, alors on répète plus fort. Dans la plupart des cas, le modèle n'a rien oublié : le texte n'était tout simplement plus sur son bureau, ou il était enfoui si profond qu'il pesait à peine. Ce bureau, c'est la **fenêtre de contexte** : la quantité maximale de texte, mesurée en [tokens](https://aistepguide.com/fr/guides/quest-ce-quun-token-ia/), qu'un modèle peut considérer en une fois. Le modèle ne se souvient pas de toi d'un tour à l'autre. Chaque réponse est écrite à partir du texte qu'on lui renvoie en entrée, et la fenêtre est la limite de cette entrée plus la réponse à venir.
 
-## Qu'est-ce que la fenêtre de contexte d'une IA ?
+Cette page est organisée par symptôme. Repère le tien, lis les causes probables dans l'ordre, fais la vérification rapide, puis applique le remède.
 
-La fenêtre de contexte est la quantité maximale de texte, mesurée en [tokens](https://aistepguide.com/fr/guides/quest-ce-quun-token-ia/), qu'un modèle peut prendre en compte en une seule fois. Imagine sa **mémoire de travail**, ou un bureau de taille fixe. Tout ce dont le modèle a besoin pour la réponse en cours doit tenir sur le bureau. Ce qui n'y tient pas lui est tout simplement invisible.
+## Index des symptômes
 
-Un modèle de langage ne se souvient pas de toi d'une conversation à l'autre comme le ferait une personne. À chaque réponse, il reçoit de nouveau le texte utile en entrée, et la fenêtre de contexte est la limite de taille de cette entrée, additionnée de la réponse qu'il s'apprête à écrire.
+| Ce que tu observes | Cause la plus probable | Aller à |
+| --- | --- | --- |
+| Il a oublié ma première consigne | Anciens messages supprimés ou enfouis | Symptôme 1 |
+| Les réponses deviennent vagues quand la conversation s'allonge | Attention diluée dans une fenêtre encombrée | Symptôme 2 |
+| « Trop long » ou erreur 400 | Entrée plus réponse dépassent la fenêtre | Symptôme 3 |
+| Il rate un fait que j'ai collé | Le fait est au milieu d'une très longue entrée | Symptôme 4 |
+| La conversation est lente et chère | Tout est renvoyé à chaque tour | Symptôme 5 |
 
-## Qu'est-ce qui occupe la fenêtre ?
+## Symptôme 1 : « Il a oublié ce que je lui ai dit au début »
 
-On croit souvent que seul ton dernier message compte. En réalité, la fenêtre contient généralement tout ceci :
+**Causes probables, par ordre**
 
-- **Les instructions système**, définies par l'application ou par toi, par exemple « Tu es un tuteur bienveillant ».
-- **Toute la conversation jusqu'ici**, tes messages comme les réponses précédentes du modèle.
-- **Le matériel collé ou joint** : documents, code, tableurs, pages web, images.
-- **Les résultats d'outils et de recherche** que l'application a récupérés pour toi.
-- **La réponse en cours d'écriture**, qui a aussi besoin de place.
+1. L'application a supprimé en silence les plus anciens messages quand la fenêtre s'est remplie. Les produits gèrent une fenêtre pleine de trois façons : ils refusent, ils suppriment les vieux messages, ou ils résument les parties anciennes et gardent le résumé.
+2. La consigne est toujours là, mais noyée sous de nombreux messages plus récents.
+3. Une fonction de « mémoire » a inséré d'autre texte qui lui fait concurrence. La mémoire enregistre des faits choisis et les réinsère dans les futures conversations : elle consomme donc de nouveau de la fenêtre.
 
-C'est pourquoi une conversation peut se passer très bien pendant dix tours, puis buter soudain sur la limite. Chaque tour s'ajoute au tas.
+**Pour confirmer.** Demande : « Cite ma première consigne mot pour mot. » S'il en est incapable, le texte a disparu (cause 1). S'il la cite mais l'ignore, soupçonne la cause 2.
 
-## Quelle est la taille des fenêtres de contexte ?
+**Remède.** Reformule les règles clés dans un message récent, garde-les courtes, et place les règles permanentes dans un prompt système là où le produit le permet. Pour un long projet, repars d'une conversation neuve avec un résumé : « Résume nos décisions, les questions ouvertes et les contraintes en moins de 200 mots. » C'est de la compression de contexte manuelle, et elle marche dans n'importe quelle application.
 
-Les tailles ont beaucoup augmenté au fil des ans, de quelques milliers de tokens à des centaines de milliers. La [documentation d'Anthropic sur les fenêtres de contexte](https://platform.claude.com/docs/en/build-with-claude/context-windows) indique jusqu'à 1 million de tokens selon le modèle, et 200 000 pour les autres. Les tailles varient selon le modèle et la formule, et elles changent souvent : consulte la documentation du modèle exact que tu utilises plutôt que de te fier à un chiffre lu dans un article. Pour un ordre de grandeur, l'[article d'aide d'OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) compte 100 tokens pour environ 75 mots anglais : 100 000 tokens font donc de l'ordre de 75 000 mots, soit un long chapitre de livre ou plusieurs longs rapports.
+## Symptôme 2 : « Les réponses se dégradent quand la conversation s'allonge »
 
-Une grande fenêtre est utile, mais elle n'a rien de magique.
+**Causes probables, par ordre**
 
-## Que se passe-t-il quand tu atteins la limite ?
+1. L'encombrement. De vieux textes à moitié pertinents rivalisent avec ta question actuelle. La documentation d'Anthropic parle de « context rot » : plus le nombre de tokens grandit, plus la précision et le rappel se dégradent.
+2. Des contradictions entre consignes anciennes et récentes.
+3. De grosses sorties d'outils ou de recherche collées dans la conversation et jamais retirées.
 
-Les produits gèrent une fenêtre pleine de façons différentes :
+**Pour confirmer.** Colle ta dernière question dans une conversation toute neuve, avec seulement les faits nécessaires. Si la réponse est nettement meilleure, l'encombrement était le problème.
 
-1. **Ils refusent** et te demandent de raccourcir l'entrée ou d'ouvrir une nouvelle conversation.
-2. **Ils suppriment les plus anciens messages** sans rien dire : le modèle oublie alors le début.
-3. **Ils résument** les parties anciennes de la conversation et gardent le résumé à leur place.
+**Remède.** Nouvelle tâche, nouvelle conversation, avec un court résumé en guise de bagage. Ne remplis pas la fenêtre sous prétexte que tu le peux : une grande fenêtre permet d'en mettre plus, mais elle peut rendre chaque tour plus lent et plus coûteux.
 
-Le deuxième cas explique une plainte très courante : « Il a oublié ce que je lui ai dit au début. » La consigne a probablement été expulsée de la fenêtre.
+## Symptôme 3 : « Message trop long » ou erreur 400 de l'API
 
-## Pourquoi les longues conversations se dégradent avant même la limite
+**Causes probables, par ordre**
 
-Des chercheurs (Liu et al., [« Lost in the Middle »](https://arxiv.org/abs/2307.03172)) ont observé que les modèles exploitent moins fiablement une information enfouie au milieu d'entrées très longues que celle placée au début ou à la fin. La documentation d'Anthropic décrit un effet voisin sous le nom de « context rot » : plus le nombre de tokens grandit, plus la précision et le rappel se dégradent. Même sans cet effet, une longue conversation est pleine de texte ancien, à moitié pertinent, qui rivalise d'attention avec ta question actuelle. Un contexte gigantesque peut aussi être plus lent et plus coûteux, puisqu'il faut traiter plus de tokens à chaque tour.
+1. L'entrée seule dépasse la fenêtre.
+2. L'entrée tient, mais pas avec la place réservée à la réponse.
+3. De l'entrée cachée que tu n'as pas comptée : prompt système, définitions d'outils, documents récupérés, images, tokens de réflexion.
 
-Une grande fenêtre ne signifie donc pas qu'il faille la remplir. Traite-la comme un budget.
+**Pour confirmer.** Compte avec l'outil de ton fournisseur au lieu de deviner. Comme ordre de grandeur, l'[article d'aide d'OpenAI sur les tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) estime 100 tokens à environ 75 mots anglais : 100 000 tokens, c'est donc de l'ordre de 75 000 mots, et un peu moins en français. Les tailles varient selon le modèle et l'offre : la [documentation d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/context-windows) mentionne jusqu'à 1 million de tokens sur certains modèles et 200 000 sur d'autres. Vérifie le modèle exact que tu utilises.
 
-## Comment gérer concrètement la fenêtre de contexte
+**Remède.** Envoie la tranche utile, pas tout le fichier : colle le chapitre 3 si seul le chapitre 3 compte, ou une fonction et ses dépendances directes plutôt que tout le dépôt. Pour de grandes collections de documents, la [récupération (RAG)](https://aistepguide.com/fr/guides/rag-pour-debutants/) retrouve les passages pertinents à ta place. Réduis la longueur de réponse demandée si c'est elle qui fait déborder.
 
-### Place les consignes importantes là où elles seront vues
+## Symptôme 4 : « Il a ignoré un fait que j'avais collé »
 
-Énonce clairement ton objectif, tes contraintes et le format de sortie, et répète les règles clés dans un message ultérieur si la conversation est longue. Pour une tâche sur un long document, mets la question près du passage concerné, ou reformule-la à la fin.
+**Causes probables, par ordre**
 
-### Repars de zéro quand le sujet change
+1. La position. Liu et al., [« Lost in the Middle »](https://arxiv.org/abs/2307.03172), ont constaté que les modèles exploitent moins bien l'information située au milieu d'une longue entrée qu'au début ou à la fin.
+2. La question est loin du passage auquel elle renvoie.
+3. Le fait était ambigu ou formulé autrement que la question.
 
-Nouvelle tâche, nouvelle conversation. Tu ne perds rien d'important, et le modèle repart avec un bureau dégagé. Si tu as besoin de continuité, écris un court résumé des décisions prises et colle-le dans la nouvelle conversation.
+**Pour confirmer.** Fais le test de position de la section « Aller plus loin » ci-dessous : une dizaine de minutes pour obtenir une preuve sur ton propre modèle.
 
-### Résume au lieu de tout traîner
+**Remède.** Place la matière longue d'abord et la question en dernier, répète la question à la fin, et demande au modèle de citer le passage sur lequel il s'appuie. Un gabarit suit.
 
-Demande au modèle : « Résume nos décisions, nos questions en suspens et nos contraintes en moins de 200 mots. » Puis ouvre une nouvelle conversation avec ce résumé. C'est de la compression de contexte manuelle, et cela marche dans n'importe quelle application.
+## Symptôme 5 : « La conversation est lente et chère »
 
-### Envoie la tranche utile, pas le fichier entier
+**Causes probables, par ordre**
 
-Si seul le chapitre 3 compte, colle le chapitre 3. Pour du code, partage la fonction et ses dépendances directes plutôt que tout le dépôt. Pour de très grandes collections de documents, pense à la [génération augmentée par récupération (RAG)](https://aistepguide.com/fr/guides/rag-pour-debutants/), qui retrouve automatiquement les passages pertinents.
+1. Toute la conversation est renvoyée à chaque tour : coût et délai croissent avec sa longueur.
+2. De grosses sorties d'outils sont renvoyées à chaque tour d'une boucle d'[agent](https://aistepguide.com/fr/guides/agents-ia-expliques/).
+3. Un long préfixe inchangé est recalculé à chaque fois.
 
-### Réutilise à moindre coût le contexte répété
+**Pour confirmer.** Regarde les chiffres d'usage renvoyés par l'API ou affichés par ton application. Des tokens d'entrée qui grossissent à chaque tour confirment la cause 1.
 
-Si tu envoies à chaque requête les mêmes longues instructions ou les mêmes documents de référence, le [prompt caching](https://aistepguide.com/fr/guides/prompt-caching-explique/) peut réduire le coût et la latence de la partie répétée chez les fournisseurs qui le proposent.
-
-### Garde en tête le budget de sortie
-
-La réponse a aussi besoin de place. Si tu colles une entrée très longue et réclames une sortie très longue, le total peut dépasser la limite même si l'entrée seule y tient.
-
-## Fenêtre de contexte et fonctions de mémoire
-
-De nombreux assistants proposent désormais une fonction de « mémoire » qui conserve des informations sur toi d'une conversation à l'autre. C'est distinct de la fenêtre de contexte. Ces fonctions enregistrent certaines informations et les réinsèrent dans les conversations futures, ce qui consomme à nouveau une partie de la fenêtre à chaque fois. Elles ne donnent pas au modèle un rappel illimité. La fenêtre reste la limite stricte pour chaque réponse.
-
-## Un modèle mental simple
-
-Imagine un tableau blanc de taille fixe. À chaque tour, toi et l'application y écrivez. Quand il est plein, il faut effacer quelque chose ou prendre un nouveau tableau. Le modèle ne peut raisonner que sur ce qui est au tableau à cet instant. Ton rôle est de le garder propre : écrire ce qui compte, effacer ce qui ne compte pas, et placer les faits clés là où ils se repèrent facilement.
+**Remède.** Résume l'historique, élague les résultats d'outils, et réutilise le texte stable avec le [prompt caching](https://aistepguide.com/fr/guides/prompt-caching-explique/) quand le fournisseur le propose. Le caching change ce que tu paies, pas le fait que le texte compte dans la fenêtre.
 
 ## Aller plus loin
 
-**Formule de budget.** Entrée utile = fenêtre - sortie réservée - prompt système - définitions d'outils. Tout ce qui figure dans une requête compte : résultats d'outils, images et, sur beaucoup de modèles, tokens de réflexion. Les préfixes en cache occupent eux aussi la fenêtre : le caching change ce que tu paies, pas le fait qu'ils comptent. Exemple avec des chiffres supposés : fenêtre de 200 000, 8 000 réservés pour la réponse, 2 000 de prompt système et 3 000 d'outils laissent environ 187 000 tokens pour les documents et l'historique. Compte avec l'outil du fournisseur plutôt que de deviner.
+**Formule de budget.** Entrée utilisable = fenêtre - sortie réservée - prompt système - définitions d'outils. Tout ce qui figure dans une requête compte, y compris résultats d'outils, images et, sur beaucoup de modèles, tokens de réflexion. Exemple avec des chiffres supposés : fenêtre de 200 000, 8 000 réservés pour la réponse, 2 000 de prompt système et 3 000 d'outils laissent environ 187 000 pour les documents et l'historique.
 
-**Comportement à la limite (API Anthropic, d'après sa documentation).** Si l'entrée seule dépasse la fenêtre, l'API renvoie une erreur 400. Sur les modèles récents, entrée plus sortie maximale peut dépasser la fenêtre : la génération s'arrête alors avec un motif d'arrêt dédié. Les autres fournisseurs se comportent différemment : teste.
+**Comportement aux limites (API Anthropic, d'après sa documentation).** Si l'entrée seule dépasse la fenêtre, l'API renvoie une erreur 400. Sur les modèles récents, entrée plus sortie maximale peuvent dépasser la fenêtre et la génération s'arrête alors avec un motif d'arrêt dédié. Les autres fournisseurs diffèrent : teste.
 
-**Modèle pour les longs documents.** Mets la matière d'abord et la question à la fin :
+**Gabarit pour les longs documents.** Matière d'abord, question en dernier :
 
 ```
 <documents>
   <document><source>[nom du fichier]</source><document_content>[texte]</document_content></document>
 </documents>
 <instructions>[règles, format de sortie, « cite le passage sur lequel tu t'appuies »]</instructions>
-<question>[ta question, reformulée ici à la fin]</question>
+<question>[ta question, répétée ici à la fin]</question>
 ```
 
-Le [guide de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recommande cet ordre pour les entrées de 20 000 tokens ou plus, et indique qu'une question placée à la fin peut améliorer la qualité dans ses propres tests. Prends cela comme une piste à vérifier sur ta tâche.
+Le [guide de prompting d'Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) recommande cet ordre pour les entrées de 20 000 tokens et plus, et indique qu'une question placée à la fin peut améliorer la qualité dans ses tests. Prends cela comme une piste à vérifier sur ta tâche.
 
-**Auto-test (10 minutes).** Prends un long document et un fait que tu connais. Pose la même question avec le fait au début, au milieu, puis à la fin. Lance chaque variante trois fois et note les réussites. Tu obtiens ta propre preuve pour ton propre modèle ; notre article ne publie aucun benchmark.
+**Test de position (10 minutes).** Choisis un long document et un fait que tu connais. Pose la même question avec le fait au début, au milieu et à la fin. Lance chaque cas trois fois et note les réussites.
 
-**Pièges :**
+| Position du fait | Essai 1 | Essai 2 | Essai 3 |
+| --- | --- | --- | --- |
+| Début | | | |
+| Milieu | | | |
+| Fin | | | |
 
-- La troncature silencieuse dans les applications de chat : les règles disparaissent sans prévenir.
-- Renvoyer d'énormes sorties d'outils à chaque tour d'un [agent](https://aistepguide.com/fr/guides/agents-ia-expliques/).
-- Remplir la fenêtre parce qu'on le peut, puis payer des réponses lentes et diluées.
-- Les fonctions de mémoire qui ajoutent du texte caché.
+C'est ta preuve à toi, sur ton modèle à toi. Cet article ne publie aucun benchmark.
 
-**Quand ce conseil ne s'applique PAS.** Pour de courtes conversations et de petits fichiers, rien de tout cela n'a d'importance. Et si ton fournisseur résume côté serveur les anciens tours, regarde comment cela fonctionne avant de bricoler ta propre solution.
+**Modes de défaillance :**
+
+- Troncature silencieuse dans les applications de chat : les règles s'évaporent.
+- Renvoi de sorties d'outils énormes à chaque tour d'un agent.
+- Fonctions de mémoire qui ajoutent du texte caché.
+
+**Quand ce conseil ne s'applique PAS.** Pour les conversations courtes et les petits fichiers, rien de tout cela n'a d'importance. Et si un fournisseur résume côté serveur les anciens tours, vérifie comment avant de bricoler le tien. Pour les sessions de programmation, la façon dont fichiers de projet et sessions occupent la fenêtre est détaillée dans notre [guide de Claude Code](https://aistepguide.com/fr/guides/claude-code-guide-debutant/).
 
 ## À retenir
 
-- La fenêtre de contexte est le nombre maximal de tokens qu'un modèle traite à la fois, entrée et sortie confondues.
-- Instructions, historique, fichiers, résultats d'outils et réponse se partagent cet espace.
-- Les longues conversations peuvent se dégrader avant d'atteindre la limite : garde-les ciblées.
-- Résumés, conversations neuves, extraits ciblés et caching sont les principaux leviers.
-- Les tailles de fenêtre changent souvent. Vérifie la documentation de ton modèle exact.
+- La fenêtre de contexte est le maximum de tokens qu'un modèle traite à la fois, entrée et sortie confondues.
+- Consignes, historique, fichiers, résultats d'outils et réponse se partagent le même espace.
+- Une longue conversation peut se dégrader avant d'atteindre la limite : garde-la ciblée.
+- Résumés, conversations neuves, extraits ciblés et caching sont les principaux remèdes.
+- Les tailles de fenêtre changent souvent : vérifie la documentation de ton modèle exact.
 
-Notre [checklist gratuite sur la fenêtre de contexte](https://aistepguide.com/fr/resources/checklist-fenetre-de-contexte/) ci-dessous te donne une courte routine à suivre avant de coller un gros document ou de poursuivre une longue conversation. Pour les sessions de programmation, vois [Claude Code](https://aistepguide.com/fr/guides/claude-code-guide-debutant/) ; pour structurer tes consignes, nos [réflexes de prompt](https://aistepguide.com/fr/guides/mieux-ecrire-ses-prompts/).
+Notre [checklist gratuite sur la fenêtre de contexte](https://aistepguide.com/fr/resources/checklist-fenetre-de-contexte/) ci-dessous te donne une courte routine à suivre avant de coller un gros document ou de poursuivre une longue conversation. Pour structurer tes consignes, vois nos [réflexes de prompt](https://aistepguide.com/fr/guides/mieux-ecrire-ses-prompts/).
 
 **Sources (vérifiées le 2026-12-02)**
 
 - [Anthropic : Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
-- [Anthropic : Prompting best practices (contexte long)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Anthropic : Prompting best practices (long context)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [Liu et al., Lost in the Middle (arXiv 2307.03172)](https://arxiv.org/abs/2307.03172)
 - [OpenAI : What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 
 ## Questions fréquentes
 
-### La fenêtre de contexte est-elle la même chose que la mémoire du modèle ?
+### La fenêtre de contexte, c'est la mémoire du modèle ?
 
-À peu près : c'est la mémoire de travail à court terme du modèle pour la réponse en cours. Ce n'est pas un stockage à long terme. Les fonctions de mémoire de certaines applications forment une couche distincte, qui réinsère des informations enregistrées dans la fenêtre.
+À peu près : c'est sa mémoire de travail à court terme pour la réponse en cours, pas un stockage durable. Les fonctions de mémoire de certaines applications sont une couche à part qui réinsère des faits enregistrés dans la fenêtre.
 
-### Une plus grande fenêtre de contexte donne-t-elle toujours de meilleures réponses ?
+### Une fenêtre plus grande donne-t-elle toujours de meilleures réponses ?
 
-Non. Une grande fenêtre permet d'inclure plus de matière, mais des entrées très longues peuvent être plus lentes, plus coûteuses et parfois moins fiables pour exploiter les détails situés au milieu. Un contexte ciblé l'emporte généralement.
+Non. Une grande fenêtre permet d'inclure plus de matière, mais de très longues entrées peuvent être plus lentes, plus chères et parfois moins fiables pour exploiter les détails du milieu. Un contexte ciblé gagne généralement.
 
 ### Pourquoi l'IA a-t-elle oublié ma première consigne ?
 
-Soit la conversation a dépassé la fenêtre et les plus anciens messages ont été supprimés, soit la consigne s'est retrouvée noyée sous de nombreux messages ultérieurs. Reformule les règles clés et garde des conversations courtes.
+Soit la conversation a dépassé la fenêtre et les plus anciens messages ont été supprimés, soit la consigne était noyée parmi de nombreux messages plus récents. Reformule les règles clés et garde des conversations courtes.
 
 ### Comment savoir quelle part de la fenêtre j'ai utilisée ?
 
-Certaines applications et API affichent la consommation. Sinon, estime avec la règle d'environ quatre caractères par token, ou utilise le compteur de tokens de ton fournisseur.
+Certaines applications et API affichent la consommation. Sinon, estime avec la règle d'environ quatre caractères par token ou utilise le compteur de ton fournisseur.
 
 ### Puis-je agrandir la fenêtre ?
 
-Pas toi-même. C'est une propriété du modèle et parfois de ton offre. Tu peux en revanche l'utiliser plus efficacement ou choisir un modèle à plus grande fenêtre.
+Pas toi-même : c'est une propriété du modèle, parfois de ton offre. Tu peux l'utiliser plus efficacement ou choisir un modèle à plus grande fenêtre.
 
 ---
 AI Step Guide · https://aistepguide.com/fr/guides/fenetre-de-contexte-expliquee/

@@ -1,149 +1,97 @@
-# ChatGPT vs Claude vs Gemini: qual escolher para você
+# ChatGPT vs Claude vs Gemini: critérios e veredito
 
 > Compare ChatGPT, Claude e Gemini por critérios: tarefas, contexto, privacidade, preço e ecossistema, com um teste de 3 tarefas que você mesmo faz.
 
-"Qual é a melhor IA: ChatGPT, Claude ou Gemini?" é uma das perguntas mais comuns de quem está começando e uma das menos úteis. Os produtos da OpenAI, da Anthropic e do Google mudam o tempo todo. Recursos migram entre planos, surgem modelos novos e qualquer ranking que você leia hoje pode estar desatualizado no mês que vem. Uma pergunta melhor é: **qual assistente se encaixa no meu trabalho, no meu orçamento e nas minhas necessidades de privacidade?**
+Quando três assistentes respondem à sua pergunta com fluência, o que exatamente você está comparando? Fluência não é: os três têm. As diferenças que importam aparecem em cinco lugares, e a maioria depende de você, não do produto. Além disso, modelos, limites e planos da OpenAI, da Anthropic e do Google mudam com frequência, então qualquer ranking fixo, inclusive um nosso, envelhece. Por isso esta página entrega primeiro os critérios, depois um veredito sobre como julgar cada um e um guia curto de "escolha este se". No fim, você recebe um teste de uma hora para que a decisão final repouse nas suas próprias evidências.
 
-Esta comparação de **ChatGPT vs Claude vs Gemini** não monta um ranking nem lista tabelas de recursos que envelheceriam mal. Em vez disso, entrega um conjunto de critérios e um método simples: rodar três tarefas reais suas lado a lado, dar nota aos resultados e decidir com evidências. O método continua valendo, não importa como os produtos mudem.
+## Os critérios num relance
 
-## Por que rankings e listas de recursos enganam
+| Critério | O que comparar | Onde está a resposta | Quem decide |
+| --- | --- | --- | --- |
+| Adequação à tarefa | Tom, estrutura, obediência às instruções nas suas tarefas | O seu teste lado a lado | Você |
+| Contexto e arquivos | Tamanho da entrada, regras para arquivos, comportamento ao passar do limite | Páginas de modelos da [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), da [OpenAI](https://developers.openai.com/api/docs/models) e do [Gemini](https://aistudio.google.com/docs/models) | Os seus documentos |
+| Privacidade e dados | Chave de treinamento, retenção, conversas temporárias, diferenças entre planos | [Controles de dados da OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq), [artigo da Anthropic sobre treinamento](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) | Seus dados e o seu empregador |
+| Modelo de preço | Limites do plano gratuito, valor fixo ou por uso, cobrança de chat x API | A página de preços atual de cada um | O seu volume |
+| Ecossistema | Conectores, aplicativos, API, o pacote de escritório em que você já vive | A documentação de integrações de cada produto | Suas ferramentas do dia a dia |
 
-Comparações públicas costumam ter três problemas:
+Leia a tabela como um mapa, não como um placar. Nenhuma das cinco linhas tem um vencedor permanente.
 
-- **Ficam velhas.** Modelos, limites e planos são atualizados com frequência. Sempre confira na documentação atual de cada empresa o que um plano inclui, como a [visão geral dos modelos da Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), a [página de modelos da OpenAI](https://developers.openai.com/api/docs/models) e a [página de modelos do Gemini](https://aistudio.google.com/docs/models).
-- **Testam as tarefas de outra pessoa.** Um benchmark de quebra-cabeças diz pouco sobre se o assistente escreve bons e-mails no seu tom ou lê as suas planilhas de maneira sensata.
-- **Ignoram o seu contexto.** Uma ferramenta perfeita para quem programa pode ser desnecessária para um professor, e vice-versa.
+## Veredito, critério por critério
 
-Por isso, desconfie de qualquer afirmação de "vencedor", inclusive a nossa. Use critérios.
+**Adequação à tarefa: não há vencedor universal, e não vamos fingir o contrário.** Os assistentes diferem no estilo, na fidelidade às instruções e no jeito de lidar com o seu tipo de material. Essas diferenças são reais, mas pessoais. Um benchmark de quebra-cabeças diz pouco sobre se algum deles escreve e-mails no seu tom. Veredito: só as suas tarefas decidem (veja o teste abaixo).
 
-## Critério 1: adequação às tarefas
+**Contexto e arquivos: ajuste o número aos seus documentos.** A [janela de contexto](https://aistepguide.com/pt/guides/janela-de-contexto-explicada/) é a quantidade de texto que o modelo consegue considerar de uma vez. Uma janela maior não é automaticamente melhor: entradas longas custam mais [tokens](https://aistepguide.com/pt/guides/o-que-sao-tokens-em-ia/), podem deixar as respostas mais lentas, e os modelos podem usar com menos confiabilidade a informação de uma entrada muito longa. Confira também se o aplicativo de chat e a API para desenvolvedores têm limites diferentes. Veredito: escolha o tamanho que os seus documentos reais pedem, não o maior número de uma página.
 
-Comece pelo que você realmente faz. Anote as suas tarefas mais comuns, por exemplo:
+**Privacidade: empate em princípio, diferença nas configurações.** Cada fornecedor documenta a sua própria chave de treinamento de modelos e o seu comportamento em conversas temporárias, e as regras costumam variar entre planos gratuito, pago, de equipe e empresarial. Contas de trabalho ou de escola normalmente são mais rígidas que as pessoais. Veredito: o melhor produto é aquele cuja documentação atual você leu e cujas configurações você ajustou. Se a sua organização tem uma política, ela vem primeiro.
 
-- escrever e editar textos
-- resumir documentos longos
-- gerar ideias
-- analisar dados ou tabelas
-- escrever ou revisar código
-- pesquisar um assunto com fontes
-- trabalhar com imagens, áudio ou vídeo
+**Preço: compare o modelo de pagamento, não o preço de vitrine.** Uma assinatura fixa é previsível. A cobrança por uso pode sair mais barata para uso leve ou automatizado. Uma assinatura de chat muitas vezes não inclui o uso da API. Veredito: faça a conta para o seu volume (há um exemplo na seção avançada). Lembre também que muitos preços são em dólar, então o valor em reais oscila com o câmbio e pode ter impostos.
 
-Os assistentes diferem em tom, estrutura, fidelidade às instruções e no jeito de lidar com o seu tipo de material. Essas diferenças são reais, mas pessoais: você pode preferir um estilo de escrita e o seu colega outro. Só as suas próprias tarefas mostram qual combina com você.
+**Ecossistema: muitas vezes é o verdadeiro desempate.** A melhor resposta é inútil se você precisa copiar e colar cinco vezes. Se você vive dentro do pacote de uma empresa, veja se o assistente dela já vem embutido. Se você constrói coisas, compare a API, os SDKs e padrões como o [MCP](https://aistepguide.com/pt/guides/o-que-e-mcp/). Veredito: a integração com as ferramentas que você já usa costuma decidir o conforto diário mais do que a qualidade bruta do modelo.
 
-## Critério 2: tamanho do contexto e manuseio de arquivos
+## Escolha A, B ou C se...
 
-A [janela de contexto](https://aistepguide.com/pt/guides/janela-de-contexto-explicada/) é a quantidade de texto que o modelo consegue considerar de uma vez. Se você trabalha com relatórios longos, contratos, transcrições ou bases de código grandes, verifique:
+A tabela liga situações ao que pesar. Ela não nomeia nenhuma marca como vencedora, porque os fatos dos produtos mudam: diz o que você deve conferir.
 
-- quanto texto ou quantos arquivos o produto aceita em uma única conversa
-- o que acontece quando você passa do limite (erro, corte do texto ou resumo automático)
-- se o aplicativo de chat e a API para desenvolvedores têm limites diferentes
+| Se a sua situação é... | Incline-se para o assistente que... | Contrapartida |
+| --- | --- | --- |
+| Textos e perguntas ocasionais | Tem um plano gratuito generoso e a interface mais fácil para você | Limite de mensagens e acesso mais lento em horários cheios |
+| Relatórios, contratos e transcrições longos | Aceita o seu maior arquivo real sem cortar | Mais tokens custam mais e podem ser aproveitados de forma desigual |
+| A maior parte do dia dentro de um único pacote de escritório | Já vem embutido nesse pacote | Você fica preso a um ecossistema |
+| Dados sensíveis ou regulados | Oferece termos de dados por plano e controles de administração verificáveis | Planos empresariais custam mais |
+| Construir um aplicativo | Tem o melhor preço de API por token e um SDK para a sua linguagem | A assinatura de chat não cobre o uso da API |
+| Você quer uma segunda opinião em perguntas importantes | É de um fornecedor diferente do seu principal | Duas contas para gerenciar, com uma regra sobre quais dados vão para onde |
 
-Uma janela maior não é automaticamente melhor. Entradas longas consomem mais [tokens](https://aistepguide.com/pt/guides/o-que-sao-tokens-em-ia/), podem deixar as respostas mais lentas, e os modelos podem usar de forma menos confiável as informações de uma entrada muito longa. Ajuste o tamanho aos seus documentos reais, em vez de escolher o maior número.
+Usar mais de um é legítimo. Muita gente mantém um assistente principal e um segundo para tarefas específicas, e os planos gratuitos tornam isso barato de testar. O nosso [fluxo com ferramentas de IA grátis](https://aistepguide.com/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/) mostra uma forma de combiná-los.
 
-## Critério 3: privacidade e controle dos dados
+## O teste de 3 tarefas lado a lado
 
-Antes de colar qualquer coisa sensível, leia as configurações de privacidade de cada produto. Procure estas respostas na documentação atual da empresa:
+Leva cerca de uma hora e troca opiniões por evidências.
 
-1. A minha conversa é usada para melhorar os modelos, e posso desativar isso? (O [FAQ de controles de dados da OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) e o [artigo da Anthropic sobre treinamento](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) descrevem, cada um, a sua própria opção e o que fazem os chats temporários ou anônimos.)
-2. Por quanto tempo as conversas ficam guardadas, e posso apagá-las?
-3. As regras são diferentes nos planos gratuito, pago, de equipe e empresarial?
-4. Existe um modo temporário ou anônimo?
-5. Quem na minha organização consegue ver chats compartilhados?
-
-Contas de trabalho ou de escola costumam ter regras mais rígidas que as pessoais. Se a sua organização tem uma política, siga-a primeiro. Na dúvida, remova nomes, números de conta e detalhes confidenciais antes de colar. Vale lembrar também que, no Brasil, dados pessoais de terceiros pedem cuidado à luz da LGPD.
-
-## Critério 4: modelo de preço
-
-Não compare apenas o valor mensal. Compare o **modelo de cobrança**:
-
-| Pergunta | Por que importa |
-| --- | --- |
-| Existe plano gratuito, e quais são os limites? | Basta para o uso leve ou você vai bater nos limites o tempo todo? |
-| O plano é uma assinatura fixa ou cobrado por uso? | Custo previsível versus pagar conforme o consumo |
-| O que acontece ao atingir o limite de uso? | Esperar, cair para um modelo menor ou pagar mais? |
-| Chat e API são cobrados separadamente? | A assinatura do chat muitas vezes não inclui o uso da API |
-| Os recursos de equipe são cobrados por usuário? | Importa quando várias pessoas compartilham |
-
-Preços e limites mudam, então leia sempre a página atual de preços em vez de confiar em artigos, inclusive este. Confira também em que moeda e com quais impostos a cobrança é feita para quem paga no Brasil.
-
-## Critério 5: ecossistema e integrações
-
-Um assistente é mais útil quando se conecta às ferramentas que você já usa. Considere:
-
-- Ele funciona com o seu e-mail, calendário, documentos ou armazenamento em nuvem?
-- Há aplicativo para celular e para computador que combinem com a sua rotina?
-- Ele consegue se conectar a outras ferramentas por plugins, conectores ou padrões como o [MCP](https://aistepguide.com/pt/guides/o-que-e-mcp/)?
-- Se você desenvolve, como são a API, os SDKs e as ferramentas para desenvolvedores?
-- Você já está dentro do ecossistema de uma empresa (por exemplo, um pacote de escritório que usa todo dia) em que um assistente já vem embutido?
-
-A integração muitas vezes decide o conforto do dia a dia mais do que a qualidade bruta do modelo, porque a melhor resposta de nada serve se você precisa copiar e colar cinco vezes.
-
-## O teste lado a lado com 3 tarefas
-
-Este é um método que leva cerca de uma hora e dá evidências em vez de opiniões.
-
-1. **Escolha três tarefas reais** do seu trabalho. Pegue tipos diferentes, como uma de escrita, uma de análise ou resumo e uma que use os seus arquivos ou uma entrada mais longa.
-2. **Escreva um prompt por tarefa** e mantenha-o idêntico entre os assistentes. Um bom ponto de partida é o nosso guia de [como escrever melhores prompts](https://aistepguide.com/pt/guides/como-escrever-melhores-prompts/).
-3. **Rode cada prompt em cada assistente**, usando o plano que você de fato pagaria ou já usa. Salve as respostas.
-4. **Dê nota a cada resultado** de 1 a 5 com os mesmos critérios. Se um amigo puder embaralhar os arquivos, dê as notas sem saber qual assistente gerou qual resposta.
-5. **Some as notas práticas**: velocidade, facilidade de uso, tranquilidade com a privacidade e custo.
-6. **Repita uma vez** com um pedido de ajuste, como "deixe mais curto e mais formal", para ver como cada um lida com edição.
-
-Uma planilha de notas simples:
+1. Escolha três tarefas reais do seu trabalho: uma de redação, uma de análise ou resumo e uma que use os seus arquivos ou uma entrada mais longa.
+2. Escreva um prompt por tarefa e mantenha-o idêntico em todos os assistentes (veja [como escrever melhores prompts](https://aistepguide.com/pt/guides/como-escrever-melhores-prompts/)).
+3. Rode cada prompt em cada assistente, no plano que você realmente pagaria. Salve as respostas.
+4. Dê nota de 1 a 5 a cada resultado, de preferência às cegas: um amigo embaralha os arquivos para você não saber qual assistente escreveu qual.
+5. Repita uma vez com um pedido de ajuste, como "deixe mais curto e mais formal", para ver como cada um lida com a edição.
 
 | Critério (1 a 5) | Assistente A | Assistente B | Assistente C |
 | --- | --- | --- | --- |
-| Precisão do conteúdo | | | |
+| Correção do conteúdo | | | |
 | Segue as minhas instruções | | | |
 | Estilo e tom adequados | | | |
-| Lida com os meus arquivos ou com o tamanho | | | |
+| Lida com meus arquivos ou tamanho | | | |
 | Velocidade e facilidade de uso | | | |
-| Tranquilidade com a privacidade | | | |
-| Custo compatível | | | |
+| Conforto com a privacidade | | | |
+| Adequação do custo | | | |
 
-Confira os fatos em todas as respostas. Uma resposta confiante não é necessariamente correta, como explicamos no artigo sobre [alucinações de IA](https://aistepguide.com/pt/guides/alucinacoes-de-ia-o-que-sao/).
+Confira os fatos de cada resposta. Uma resposta confiante não é necessariamente correta, como explicamos em [alucinações de IA](https://aistepguide.com/pt/guides/alucinacoes-de-ia-o-que-sao/).
 
-## ChatGPT, Claude ou Gemini: usar mais de um assistente
+## Para ir mais fundo: conta de custo e armadilhas de viés
 
-Você não precisa escolher só um. Muita gente mantém um assistente principal para o dia a dia e um segundo para trabalhos específicos, ou compara respostas em perguntas importantes. Os planos gratuitos tornam isso barato de testar, e o nosso guia de [ferramentas de IA grátis e fluxo de trabalho](https://aistepguide.com/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/) mostra uma forma de combiná-los. Apenas mantenha uma regra sobre quais dados podem entrar em qual ferramenta.
+### Cálculo de custo (com as premissas declaradas)
 
-## Para ir mais fundo: roteamento, conta de custo e armadilhas
+Suponha que você resuma relatórios por uma API. Premissas: 15.000 tokens de entrada e 1.000 de saída por relatório, 100 relatórios por mês e um preço de US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de tokens de saída, que é o que a [visão geral dos modelos](https://platform.claude.com/docs/en/about-claude/models/overview) da Anthropic listava para um modelo em 2026-12-02. Entrada: 15.000 x 100 = 1,5 milhão de tokens = US$ 3,00. Saída: 1.000 x 100 = 0,1 milhão de tokens = US$ 1,00. Total de cerca de US$ 4 por mês. Troque pelos preços atuais de cada candidato, tirados da página dele, e pelas suas contagens reais de tokens (veja [o que são tokens](https://aistepguide.com/pt/guides/o-que-sao-tokens-em-ia/)). Para uso leve, a API pode custar menos que uma assinatura, enquanto para uso interativo pesado um plano fixo pode sair na frente.
 
-Este artigo trata da escolha para o trabalho em geral. Para um recorte de programação, o guia de [Claude Code para iniciantes](https://aistepguide.com/pt/guides/claude-code-para-iniciantes/) é um bom ponto de partida.
-
-### Uma tabela de roteamento em vez de um vencedor
-
-| Se a sua necessidade principal é... | O que pesar mais | Contrapartida |
-| --- | --- | --- |
-| Escrever de vez em quando e tirar dúvidas | Limites do plano gratuito, facilidade de uso | Limites e acesso mais lento nos horários de pico |
-| Documentos longos | Limite de contexto, regras de envio de arquivos | Mais tokens custam mais e podem ser aproveitados de forma desigual |
-| Trabalhar dentro de um pacote de escritório | Integração nativa | Fica preso a um ecossistema |
-| Dados sensíveis | Termos de dados do plano, controles de administrador | Planos empresariais custam mais |
-| Criar um aplicativo | Preço da API por token, qualidade do SDK | A assinatura do chat não cobre o uso da API |
-
-### Conta de custo passo a passo (premissas declaradas)
-
-Suponha que você resuma relatórios por API. Premissas: 15.000 tokens de entrada e 1.000 de saída por relatório, 100 relatórios por mês e um preço de US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de tokens de saída, que foi o que a [visão geral dos modelos](https://platform.claude.com/docs/en/about-claude/models/overview) da Anthropic listava para um dos modelos em 2026-12-02. Entrada: 15.000 x 100 = 1,5 milhão de tokens = US$ 3,00. Saída: 1.000 x 100 = 0,1 milhão de tokens = US$ 1,00. Total de cerca de US$ 4 por mês. Troque pelo preço atual de cada candidato, na página dele, e pelas contagens reais de tokens (veja [o que são tokens](https://aistepguide.com/pt/guides/o-que-sao-tokens-em-ia/)). Em uso leve, a API pode custar menos que uma assinatura, mas em uso interativo pesado um plano fixo pode sair na frente. Faça a conta com o seu volume e lembre que o valor em reais depende do câmbio e dos impostos do dia.
-
-### Armadilhas que distorcem a comparação
+### Armadilhas que enviesam uma comparação
 
 - Testar prompts diferentes, ou níveis de modelo diferentes, em cada assistente.
-- Julgar só pela primeira resposta, sem um pedido de ajuste depois.
-- Confundir tamanho da resposta com qualidade.
+- Julgar só pela primeira resposta, sem um pedido de edição depois.
+- Confundir o tamanho da resposta com qualidade.
 - Comparar o plano gratuito de um produto com o plano pago de outro.
 - Esquecer que os produtos mudam: anote a data e o plano ao lado de cada nota.
 
-Mantenha também uma lente de risco: o [AI Risk Management Framework do NIST](https://www.nist.gov/itl/ai-risk-management-framework) é um guia voluntário para organizações que precisam de uma forma estruturada de avaliar ferramentas de IA, e dá um vocabulário útil se o seu trabalho perguntar por que você escolheu uma delas.
+Se o seu local de trabalho perguntar por que você escolheu uma ferramenta, o [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), voluntário, oferece um vocabulário para justificar.
 
-**Quando este conselho NÃO se aplica:** se a sua empresa já impõe uma ferramenta, ou só um produto está aprovado para os seus dados, a comparação perde o sentido. Se você conversa com a IA poucas vezes por semana, um teste de uma hora dá mais trabalho do que a escolha merece.
+**Quando este conselho NÃO se aplica:** se o seu empregador já impõe uma ferramenta, ou só um produto está aprovado para os seus dados, a comparação perde o sentido. Se você conversa com a IA poucas vezes por semana, um teste de uma hora dá mais trabalho do que a escolha merece.
+
+Quer um quadro de notas reutilizável? Baixe o nosso [checklist gratuito](https://aistepguide.com/pt/resources/checklist-fluxo-de-ia-gratis/) e teste dois assistentes com os mesmos prompts.
 
 ## Pontos-chave
 
-- Rankings e tabelas de recursos envelhecem rápido; critérios e os seus próprios testes, não.
-- Avalie cinco coisas: adequação às tarefas, tamanho do contexto, configurações de privacidade, modelo de preço e ecossistema.
+- Rankings e tabelas de recursos envelhecem rápido. Critérios e testes seus, não.
+- Avalie cinco coisas: adequação à tarefa, tamanho do contexto, configurações de privacidade, modelo de preço e ecossistema.
 - Teste três tarefas reais suas lado a lado, com prompts idênticos, e dê notas.
-- Leia a documentação atual de cada empresa sobre limites, planos e políticas de dados.
-- Verifique os fatos qualquer que seja o assistente escolhido e evite colar dados sensíveis sem entender as configurações.
+- Leia a documentação atual de cada fornecedor sobre limites, planos e políticas de dados.
+- Verifique os fatos qualquer que seja o assistente e evite colar dados sensíveis sem entender as configurações.
 
 **Fontes (conferidas em 2026-12-02)**
 

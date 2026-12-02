@@ -64,7 +64,7 @@ AI can be wrong while sounding certain; see [AI hallucinations](https://aistepgu
 
 ## Go deeper: redaction, an injection test and a risk map
 
-For a settings walk-through see the AI privacy settings checklist, and for a verdict on one product see is ChatGPT safe. If you connect tools through [MCP](https://aistepguide.com/guides/what-is-mcp/), the protocol's [specification](https://modelcontextprotocol.io/specification/latest) says hosts must get user consent before invoking any tool and that tool descriptions are untrusted unless the server is.
+For a settings walk-through see the [AI privacy settings checklist](https://aistepguide.com/guides/ai-privacy-settings-checklist/), and for a verdict on one product see [is ChatGPT safe](https://aistepguide.com/guides/is-chatgpt-safe/). If you connect tools through [MCP](https://aistepguide.com/guides/what-is-mcp/), the protocol's [specification](https://modelcontextprotocol.io/specification/latest) says hosts must get user consent before invoking any tool and that tool descriptions are untrusted unless the server is.
 
 ### A first-pass redaction script
 

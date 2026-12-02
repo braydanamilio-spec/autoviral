@@ -1,140 +1,90 @@
-# Kostenlose KI Tools: Workflow von Recherche bis Design
+# Kostenlose KI-Tools: Workflow-Checkliste zum Abhaken
 
-> Kostenlose KI Tools sinnvoll verketten: ein Workflow für Recherche, Entwurf, Lektorat und Bilder, plus Tipps, wie du in den Gratis-Limits bleibst.
-
-Für echte Arbeit mit KI brauchst du keinen Stapel bezahlter Abos. Viele Assistenten und Kreativwerkzeuge haben kostenlose Stufen, die zum Lernen, für Nebenprojekte und für kleine Unternehmen völlig reichen. Der Trick besteht nicht darin, das eine perfekte Werkzeug zu finden, sondern **mehrere kostenlose KI Tools in sinnvoller Reihenfolge zu verketten** und ihre Grenzen zu respektieren. Dieser Artikel zeigt dir einen wiederholbaren Workflow, wie du in den Gratis-Kontingenten bleibst und worauf du achten musst.
-
-Vorab ein Hinweis: Kostenlose Stufen ändern sich häufig. Anbieter führen Limits ein, benennen Tarife um und streichen manchmal Funktionen. Wir nennen deshalb bewusst keine festen Zahlen aus dem Gedächtnis. Bevor du dich auf ein Werkzeug verlässt, wirf einen Blick auf die aktuelle Preis- und Nutzungsseite.
-
-## Der Workflow im Überblick
+> Checkliste, die kostenlose KI-Tools für Planung, Recherche, Entwurf, Lektorat und Bilder verkettet, mit Limit-Protokoll und einer Regel, wann sich Zahlen lohnt.
 
 ```
-1 Planen  ->  2 Recherchieren  ->  3 Entwerfen  ->  4 Überarbeiten  ->  5 Visuals  ->  6 Veröffentlichen und auswerten
+Tool | Phase | Limit-Art | Zurücksetzung | Training mit meinen Daten? | Kommerziell erlaubt? | Quell-URL | Geprüft am
 ```
 
-Jede Phase hat eine Aufgabe und eine kleine Auswahl passender Werkzeugtypen. Beachte, dass der Mensch am Anfang und am Ende die Kontrolle behält: Du entscheidest, was entsteht, und du gibst frei, was rausgeht.
+Diese eine Zeile ist die nützlichste Gewohnheit in diesem Artikel: ein **Limit-Protokoll** mit einer Zeile pro kostenlosem Tool. Gratis-Stufen ändern sich oft, die dauerhafte Fähigkeit ist also, sie schnell zu prüfen, statt Zahlen auswendig zu lernen. Unten steht der ganze Workflow als Checkliste, die du bei jedem Projekt durchgehst: planen, recherchieren, entwerfen, lektorieren, Bilder, veröffentlichen. Konkrete Limits nennen wir bewusst nicht. Öffne die Seite des Anbieters und notiere, was dort heute steht.
 
-## Phase 1: Planen (10 Minuten)
+## Vorbereitung: bevor ein Projekt startet
 
-Schreibe mit eigenen Worten vier Dinge auf: **das Ziel** (was soll der fertige Beitrag für die Leserschaft leisten), **die Zielgruppe**, **das Format** (Artikel, kurzes Videoskript, Newsletter, Foliengliederung) und **die Rahmenbedingungen** (Länge, Frist, Tonalität). Füge das in einen allgemeinen KI-Assistenten ein und bitte um eine Gliederung sowie eine Liste von Fragen, die er noch beantwortet haben möchte. Die Assistenten der großen KI-Firmen bieten alle kostenlose Tarife mit täglichen oder periodischen Limits an. Wenn du sie nur zum Planen nutzt, bleibst du locker darunter.
+- [ ] Lege das Limit-Protokoll (oben) in einer einfachen Textdatei an, die dir gehört, damit die Notizen zwischen Tools wandern können.
+- [ ] Fülle für jedes geplante Tool die Zeile von der offiziellen Seite aus, nicht aus einem Blogbeitrag.
+- [ ] Prüfe jede Zeile, die älter als einen Monat ist, erneut, bevor du dich darauf verlässt.
+- [ ] Schalte Training oder Verlauf ab, wo das Tool es erlaubt (siehe Datenschutz unten).
+- [ ] Lege fest, welches Tool für welche Phase zuständig ist, damit das stärkste Modell für den schwierigen Schritt übrig bleibt.
 
-Nutze dafür die Gewohnheiten aus unserer Anleitung zu [besseren Prompts](https://aistepguide.com/de/guides/bessere-prompts-schreiben/): klares Ziel, Kontext und Format.
+## Phase 1 und 2: planen und recherchieren
 
-## Phase 2: Recherchieren (30 Minuten)
+- [ ] Schreibe vier Zeilen in eigenen Worten: Ziel, Zielgruppe, Format und Rahmen (Länge, Frist, Ton).
+- [ ] Gib sie einem allgemeinen Assistenten und bitte um eine Gliederung plus die Fragen, die er beantwortet haben möchte. Nutze die Gewohnheiten aus dem [Prompt-Leitfaden](https://aistepguide.com/de/guides/bessere-prompts-schreiben/): klares Ziel, Kontext, Format.
+- [ ] Lade vertrauenswürdige Quellen in ein dokumentenbasiertes Recherchewerkzeug wie Googles NotebookLM. Es ist die [RAG](https://aistepguide.com/de/guides/rag-fuer-einsteiger/)-Idee als Produkt.
+- [ ] Lass dir Zusammenfassungen, Vergleiche und Zitate **mit Fundstelle** geben und öffne die Fundstellen.
+- [ ] Bevorzuge Primärquellen: offizielle Dokumentation, Studien, Mitteilungen der Unternehmen.
+- [ ] Behandle jede Zahl ohne Quelle als ungeprüft und veröffentliche sie nicht. Das [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) ist eine gute Primärquelle, um über KI-Risiken nachzudenken.
+- [ ] Notiere das Datum, an dem du jeden schnelllebigen Fakt geprüft hast.
 
-Zum Lesen und Verstehen von Quellen sind Werkzeuge praktisch, die um **deine eigenen Dokumente** herum gebaut sind. Googles [NotebookLM](https://support.google.com/notebooklm/answer/17670842) etwa lässt dich Quellen hinzufügen und Fragen dazu stellen und hat eine kostenlose Stufe angeboten. Das ist die Idee von [RAG](https://aistepguide.com/de/guides/rag-fuer-einsteiger/) als fertiges Produkt. Füge vertrauenswürdige Quellen hinzu und bitte dann um Zusammenfassungen, Vergleiche und Zitate mit Fundstelle, damit du sie prüfen kannst.
+## Phase 3 und 4: entwerfen und lektorieren
 
-Regeln für die Recherche mit KI:
+- [ ] Gib dem Assistenten Gliederung, Notizen und Zielgruppe und bitte um jeweils einen Abschnitt. Kurze, konkrete Anfragen verbrauchen weniger [Tokens](https://aistepguide.com/de/guides/was-sind-tokens-ki/).
+- [ ] Füge eine kurze Probe deines eigenen Schreibstils ein und bitte darum, den Ton zu treffen.
+- [ ] Stößt du an ein Limit, wechsle fürs nächste Kapitel das Tool oder warte auf die Zurücksetzung.
+- [ ] Tausche fürs Lektorat die Rollen: Der Assistent ist Lektor, nicht Autor. Lass ihn Aussagen auflisten, die einen Beleg brauchen, Sätze über 25 Wörter finden, Fachjargon markieren und Namen, Daten und Zahlen prüfen.
+- [ ] Lies den Text selbst laut und korrigiere, was holprig klingt.
+- [ ] Lass eine normale Rechtschreib- und Grammatikprüfung laufen.
 
-- Bevorzuge **Primärquellen** wie offizielle Dokumentation, Fachartikel und Unternehmensmitteilungen.
-- Verlange **Quellenangaben samt Seiten- oder Abschnittsverweis** und öffne sie dann auch wirklich.
-- Betrachte jede Statistik ohne Quelle als ungeprüft und veröffentliche sie nicht. Für den Blick auf KI-Risiken ist das [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) eine gute Primärquelle.
-- Notiere das Datum, an dem du eine sich schnell ändernde Tatsache geprüft hast.
+## Phase 5 und 6: Bilder und Veröffentlichung
 
-## Phase 3: Entwerfen (30 bis 60 Minuten)
+- [ ] Prüfe Lizenz und Nutzungsbedingungen für die kommerzielle Verwendung generierter oder vorlagenbasierter Bilder.
+- [ ] Ergänze Alternativtexte bei wichtigen Bildern.
+- [ ] Erzeuge keine irreführenden Bilder echter Personen.
+- [ ] Kennzeichne KI-generierte Medien, wo die Plattform es verlangt oder Leser es vernünftigerweise erwarten.
+- [ ] Prüfe Fakten und Zahlen an den Quellen und stelle sicher, dass keine privaten oder vertraulichen Informationen im Text stecken.
+- [ ] Klicke jeden Link an und bestätige, dass Hinweise (KI-Unterstützung, Affiliate-Links) vorhanden sind.
+- [ ] Lass einen Menschen gegenlesen, möglichst nicht nur den Autor.
+- [ ] Notiere nach der Veröffentlichung, was Leser gefragt oder missverstanden haben, und nimm es in die nächste Planung auf.
 
-Jetzt entwirfst du mit dem Assistenten. Gib die Gliederung, deine Notizen und die Zielgruppe vor und bitte jeweils um einen Abschnitt. Kurze, konkrete Anfragen verbrauchen weniger [Tokens](https://aistepguide.com/de/guides/was-sind-tokens-ki/) und bleiben gut lesbar. Deinen eigenen Stil behältst du, wenn du eine kurze Textprobe von dir einfügst und das Modell bittest, den Ton zu übernehmen.
+## Gratis-Limits länger strecken
 
-Stößt du an ein Limit der kostenlosen Stufe, kannst du für den nächsten Abschnitt zu einem anderen Assistenten wechseln oder warten, bis das Limit zurückgesetzt wird. Führe deine Notizen in einer einfachen Textdatei, damit du zwischen den Werkzeugen wechseln kannst, ohne den Faden zu verlieren.
+- [ ] Nimm das kleinste Tool, das die Aufgabe erledigt.
+- [ ] Beginne für neue Aufgaben einen frischen Chat, damit sich alter Kontext nicht auftürmt (siehe [Kontextfenster](https://aistepguide.com/de/guides/kontextfenster-erklaert/)).
+- [ ] Bündele Fragen in einer gut gegliederten Nachricht.
+- [ ] Begrenze die Ausgabe: „fünf Stichpunkte“ oder „unter 150 Wörtern“.
+- [ ] Führe eine Prompt-Sammlung mit Vorlagen, die schon funktionieren.
+- [ ] Plane aufwendige Aufgaben rund um die Zurücksetzung der Kontingente.
 
-## Phase 4: Überarbeiten (20 Minuten)
+## Datenschutz
 
-Beim Überarbeiten entsteht die Qualität. Setze den Assistenten als Lektor ein, nicht als Autor:
+- [ ] Lies die Datenschutzeinstellungen jedes kostenlosen Tools. Gratis-Dienste gehen mit Daten womöglich anders um als Bezahl- oder Business-Tarife.
+- [ ] Füge nie Passwörter, Kundenlisten, unveröffentlichte Zahlen oder andere vertrauliche Unterlagen in ein Tool ein, das du nicht geprüft hast. Wer personenbezogene Daten aus der EU verarbeitet, muss die DSGVO beachten.
+- [ ] Die ausführliche Einstellungsrunde findest du im Leitfaden [KI sicher nutzen](https://aistepguide.com/de/guides/ki-sicher-nutzen/).
 
-- „Liste Behauptungen in diesem Entwurf auf, die eine Quelle brauchen.“
-- „Finde Sätze mit mehr als 25 Wörtern und schlage kürzere Fassungen vor.“
-- „Markiere Fachjargon, den Einsteiger nicht kennen.“
-- „Prüfe Namen, Daten und Zahlen auf Einheitlichkeit.“
+## Vertiefung: was die Primärquellen sagen und wann Zahlen sinnvoll ist
 
-Lies den Text danach selbst laut. Korrigiere alles, was falsch klingt. Lass zusätzlich eine normale Rechtschreib- und Grammatikprüfung laufen.
+**Geprüft am 2026-12-02.** Googles Hilfeseiten nennen NotebookLM inzwischen „Gemini Notebook“. Die [Seite zu den Nutzungslimits](https://support.google.com/notebooklm/answer/17670842) nennt für die kostenlose „Standard“-Stufe keine feste Zahl, sagt, dass sich das Kontingent alle 5 Stunden bis zu einem Wochenlimit erneuert, und warnt, dass sich Limits ändern können. Die [Seite zu den Tarifen](https://support.google.com/notebooklm/answer/16213268) nennt ohne Tarif 100 Notizbücher pro Nutzer und 50 Quellen pro Notizbuch. Laut [Datenkontrollen-FAQ von OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) ist die Einstellung „Das Modell für alle verbessern“ bei persönlichen Konten standardmäßig an und lässt sich abschalten, ohne den Verlauf zu verlieren. Einen Vergleich der großen Assistenten findest du im [Vergleich ChatGPT, Claude und Gemini](https://aistepguide.com/de/guides/chatgpt-claude-gemini-vergleich/).
 
-## Phase 5: Visuals und Extras (30 Minuten)
-
-Kostenlose Stufen von Design-Werkzeugen und KI-Bildgeneratoren liefern Titelbilder, Diagramme und Social-Media-Grafiken. Beachte dabei:
-
-- Prüfe **Lizenz und Nutzungsbedingungen** für die kommerzielle Verwendung generierter Bilder oder Vorlagen.
-- Ergänze **Alternativtexte** bei wichtigen Bildern, damit sie barrierefrei sind.
-- Erzeuge keine irreführenden Bilder echter Personen.
-- Kennzeichne KI-generierte Medien, wo die Plattform es verlangt oder wo Leser es vernünftigerweise wissen möchten.
-
-Einfache Diagramme, die du selbst mit einem kostenlosen Zeichenprogramm erstellst, erklären oft mehr als ein aufwendig generiertes Bild.
-
-## Phase 6: Veröffentlichen und auswerten
-
-Gehe vor der Veröffentlichung diese kurze Prüfung durch:
-
-1. Fakten und Zahlen sind mit Quellen belegt.
-2. Es sind keine privaten oder vertraulichen Informationen enthalten.
-3. Links funktionieren und führen dorthin, wo du es erwartest.
-4. Hinweise sind vorhanden: KI-Unterstützung, wo relevant, und Affiliate-Links, falls es welche gibt.
-5. Ein Mensch, möglichst nicht nur die Autorin oder der Autor, hat den Text gelesen.
-
-Notiere dir nach der Veröffentlichung, was die Leser gefragt oder missverstanden haben, und lass das in die nächste Planung einfließen.
-
-## So halten die kostenlosen Limits länger
-
-Gratis-Kontingente werden meist in Nachrichten, Tokens, Bildern oder Minuten pro Tag oder Zeitraum gemessen. So reichen sie länger:
-
-1. **Nimm das kleinste Werkzeug, das die Aufgabe erledigt.** Große Modelle hebst du dir für schwierige Schritte auf.
-2. **Starte neue Chats** für neue Aufgaben, damit du keinen alten Kontext mitschleppst. Mehr dazu in der Anleitung zum [Kontextfenster](https://aistepguide.com/de/guides/kontextfenster-erklaert/).
-3. **Bündle deine Fragen** in einer gut strukturierten Nachricht statt in zehn winzigen.
-4. **Begrenze die Ausgabe**: Bitte um „fünf Stichpunkte“ oder „unter 150 Wörtern“.
-5. **Pflege eine Prompt-Bibliothek** mit Vorlagen, die schon funktionieren, damit du keine Nachrichten mit Experimenten verschwendest.
-6. **Plane rund um die Zurücksetzung**: Erledige aufwendige Aufgaben, wenn dein Kontingent frisch ist.
-
-## Datenschutz bei kostenlosen Tarifen
-
-Kostenlose Dienste gehen mit deinen Daten möglicherweise anders um als Bezahl- oder Business-Tarife. So können Unterhaltungen zur Verbesserung der Modelle genutzt werden, solange du die Einstellung nicht änderst. Lies die Datenschutzeinstellungen, schalte Training oder Verlauf ab, wo es geht, und füge niemals Passwörter, Kundenlisten, unveröffentlichte Finanzzahlen oder andere vertrauliche Unterlagen in ein Werkzeug ein, das du nicht geprüft hast. Besonders in Deutschland und der EU solltest du bei personenbezogenen Daten die DSGVO im Blick haben.
-
-## Wenn kostenlos nicht mehr reicht
-
-Zahle erst dann, wenn ein echter, wiederkehrender Engpass auftritt: wenn du etwa täglich an Limits stößt bei einer Aufgabe, die Geld einbringt oder spart, oder wenn du Funktionen wie ein größeres Kontextfenster, Datenschutzgarantien oder Teamfreigaben brauchst. Bezahle für den einen Engpass, nicht für jedes Werkzeug.
-
-## Eine Beispielwoche
-
-| Tag | Aufgabe | Werkzeuge |
-| --- | --- | --- |
-| Montag | Thema wählen, gliedern, Quellen sammeln | Assistent + dokumentbasiertes Recherchewerkzeug |
-| Dienstag | Abschnitte entwerfen | Assistent |
-| Mittwoch | Überarbeiten, Fakten prüfen | Assistent als Lektor + deine eigene Kontrolle |
-| Donnerstag | Visuals, Formatierung | Kostenloses Design-Werkzeug |
-| Freitag | Veröffentlichen, planen, Feedback notieren | Deine Website oder Plattform |
-
-## Vertiefung: Limit-Protokoll und Entscheidungsregel
-
-Kostenlose Stufen sind ein bewegliches Ziel. Die dauerhafte Fähigkeit ist deshalb, sie schnell nachzuprüfen. Dieser Artikel beschreibt den Workflow. Wie du die Datenfreigaben deiner Konten einstellst, steht in der Anleitung zum [sicheren Umgang mit KI](https://aistepguide.com/de/guides/ki-sicher-nutzen/).
-
-**Was die Primärquellen sagen (geprüft am 2026-12-02).** Googles Hilfeseiten nennen NotebookLM inzwischen „Gemini Notebook“. Die [Seite zu den Nutzungslimits](https://support.google.com/notebooklm/answer/17670842) nennt für die kostenlose Standardstufe keine feste Zahl, sagt, dass sich das Kontingent alle 5 Stunden bis zu einem Wochenlimit erneuert, und warnt, dass sich Limits ändern können. Die [Tarifseite](https://support.google.com/notebooklm/answer/16213268) nennt ohne Abo 100 Notebooks pro Nutzer und 50 Quellen pro Notebook. In der [OpenAI-Seite zu den Datenkontrollen](https://help.openai.com/en/articles/7730893-data-controls-faq) steht, dass die Einstellung „Das Modell für alle verbessern“ bei privaten Konten standardmäßig aktiv ist und sich abschalten lässt, ohne den Verlauf zu verlieren.
-
-**Limit-Protokoll (kopieren und ausfüllen, eine Zeile pro Werkzeug).**
-
-```
-Werkzeug | Genutzt für (Phase) | Limit-Art (Nachrichten/Rechenzeit/Bilder) | Zurücksetzung | Training mit meinen Daten? | Kommerziell erlaubt? | Quell-URL | Geprüft am
-[Name] | [Recherche] | [von der offiziellen Seite] | [von der Seite] | [ja/nein/Einstellung] | [laut Bedingungen] | [URL] | [Datum]
-```
-
-Prüfe jede Zeile, die älter als einen Monat ist, neu, bevor du dich darauf verlässt.
-
-**Entscheidungsregel: Wann zahlen?** Zahle nur, wenn alle drei Punkte zutreffen: Dasselbe Limit blockiert dich mindestens einmal pro Woche, die Aufgabe bringt Geld ein oder spart welches, und kein kostenloses Werkzeug deckt diese Phase ab. Sonst wechselst du die Werkzeuge nach Phase. Der Preis dafür: Das Wechseln kostet Zeit fürs Kopieren, und deine Notizen müssen in einer einfachen Datei liegen, die du selbst kontrollierst.
+**Faustregel: wann zahlen?** Zahle nur, wenn alle drei Punkte zutreffen: Dasselbe Limit bremst dich mindestens wöchentlich, die Aufgabe bringt oder spart dir Geld, und kein kostenloses Tool deckt diese Phase ab. Sonst wechselst du die Tools je nach Phase. Der Preis dafür: Das Wechseln kostet Kopierzeit, und deine Notizen müssen in einer einfachen Datei liegen, die dir gehört.
 
 **Fallstricke**
 
-- Dem Limit aus einem Blogbeitrag trauen. Zahlen sind nach wenigen Wochen veraltet, öffne die Seite des Anbieters.
-- Feedback-Buttons können bei manchen Diensten ändern, was fürs Training zulässig ist. Lies die Einstellungsseite und nicht nur den Namen des Schalters.
+- Dem Limit aus einem Blogbeitrag trauen; Zahlen veralten in Wochen.
+- Feedback-Schaltflächen können bei manchen Diensten ändern, was fürs Training infrage kommt. Lies die Einstellungsseite, nicht nur den Namen des Schalters.
 - Kunden- oder Mandantenmaterial in ein kostenloses Privatkonto kippen.
-- Eine Zahl veröffentlichen, die der Assistent geliefert hat, ohne seine Quelle zu öffnen.
+- Eine Zahl veröffentlichen, die der Assistent geliefert hat, ohne ihre Quelle zu öffnen.
 
-**Wann dieser Rat nicht passt.** Arbeitest du mit einem Konto deines Arbeitgebers oder deiner Schule, ersetzen die Bedingungen und Datenkontrollen der Organisation die oben genannten Privatregeln. Frag dann deine Administratoren. Teams, die Audit-Spuren oder garantierte Limits brauchen, sollten sich stattdessen Business-Tarife ansehen.
+**Wann das nicht passt.** Arbeitest du mit einem Konto deines Arbeitgebers oder deiner Schule, ersetzen dessen Bedingungen und Datenkontrollen die obigen Verbraucherregeln; frag deine Administration. Teams, die Prüfpfade oder garantierte Limits brauchen, sollten Business-Tarife prüfen.
+
+Lade dir unten die kostenlose Workflow-Checkliste herunter (@res:free-workflow) und nutze sie für jedes Projekt.
 
 ## Das Wichtigste auf einen Blick
 
-- Verkette kostenlose KI Tools nach Phasen: planen, recherchieren, entwerfen, überarbeiten, Visuals, veröffentlichen.
-- Nutze dokumentbasierte Werkzeuge für die Recherche und prüfe mit Primärquellen nach.
-- Sieh KI als Hilfe beim Entwerfen und Überarbeiten, nicht als Wahrheitsquelle.
-- Kostenlose Stufen ändern sich, also prüfe Limits und Bedingungen selbst.
-- Schütze deine Daten und kennzeichne KI-Unterstützung, wo es angemessen ist.
-
-Lade dir unten die kostenlose Checkliste herunter (@res:free-workflow) und nutze sie für jedes Projekt wieder.
+- Verkette Tools nach Phase: planen, recherchieren, entwerfen, lektorieren, Bilder, veröffentlichen.
+- Führe ein Limit-Protokoll aus offiziellen Seiten und prüfe es monatlich neu.
+- Sieh KI als Entwurfs- und Lektoratshilfe, nicht als Wahrheitsquelle.
+- Zahle für einen belegten Engpass, nicht für jedes Tool.
+- Schütze Daten und kennzeichne KI-Unterstützung, wo es angemessen ist.
 
 ### Quellen (geprüft am 2026-12-02)
 
@@ -147,23 +97,23 @@ Lade dir unten die kostenlose Checkliste herunter (@res:free-workflow) und nutze
 
 ### Welches kostenlose KI-Tool ist das beste?
 
-Das eine beste Werkzeug gibt es nicht. Verschiedene Assistenten sind bei unterschiedlichen Aufgaben stärker, und ihre kostenlosen Tarife und Modelle ändern sich oft. Probiere zwei oder drei an deinen eigenen Aufgaben aus und behalte die, die zu dir passen.
+Das eine beste Tool gibt es nicht. Verschiedene Assistenten sind bei verschiedenen Aufgaben stärker, und ihre Gratis-Tarife und Modelle ändern sich oft. Probiere zwei oder drei an deinen eigenen Aufgaben aus und behalte, was zu dir passt.
 
 ### Darf ich KI-generierte Inhalte kommerziell nutzen?
 
-Oft ja, aber es hängt von den Bedingungen des jeweiligen Werkzeugs, vom geltenden Recht und von der Plattform ab, auf der du veröffentlichst. Lies die Lizenzbedingungen und kennzeichne die KI-Nutzung, wenn es verlangt wird.
+Oft ja, aber es hängt von den Bedingungen des jeweiligen Tools, vom geltenden Recht und von der Plattform ab, auf der du veröffentlichst. Lies die Lizenzbedingungen und kennzeichne den KI-Einsatz, wo es verlangt wird.
 
 ### Wie vermeide ich falsche Fakten?
 
-Verlange Quellen, öffne sie, gleiche sie mit Primärdokumenten ab und veröffentliche niemals ungeprüfte Statistiken. Modelle können selbstsicher klingen, obwohl sie falschliegen.
+Frage nach Quellen, öffne sie, gleiche sie mit Primärdokumenten ab und veröffentliche nie ungeprüfte Statistiken. Modelle können überzeugend klingen, obwohl sie falsch liegen.
 
 ### Schützen kostenlose Tarife meine Daten?
 
-Nicht unbedingt. Die Bedingungen unterscheiden sich. Prüfe die Datenschutzeinstellungen und füge keine vertraulichen Inhalte ein.
+Nicht unbedingt. Die Bedingungen unterscheiden sich. Prüfe die Datenschutzeinstellungen und füge keine vertraulichen Unterlagen ein.
 
-### Was tun, wenn mir mitten im Projekt das kostenlose Kontingent ausgeht?
+### Was, wenn mir mitten im Projekt das Gratis-Kontingent ausgeht?
 
-Sichere deine Notizen in einer einfachen Datei, wechsle für den nächsten Schritt zu einem anderen Werkzeug oder warte auf die Zurücksetzung. Wenn du in Phasen planst, klappt das problemlos.
+Sichere deine Notizen in einer einfachen Datei, wechsle für den nächsten Schritt das Tool oder warte auf die Zurücksetzung. Wer in Phasen plant, hat das schnell erledigt.
 
 ---
 AI Step Guide · https://aistepguide.com/de/guides/kostenlose-ki-tools-workflow/

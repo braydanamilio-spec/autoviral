@@ -1,101 +1,88 @@
-# Bağlam Penceresi Nedir? Yapay Zekanın Çalışma Belleği
+# Bağlam Penceresi Sorunları: Yapay Zeka Neden Unutuyor?
 
-> Bağlam penceresi nedir, neleri doldurur, uzun sohbetler neden kötüleşir? ChatGPT, Claude veya Gemini'de pratik yönetim yöntemleri.
+> Bağlam penceresi sorunlarını giderin: unutulan talimat, bozulan cevaplar, "çok uzun" hatası ve gözden kaçan bilgi için sıralı nedenler ve çözümler.
 
-Yapay zeka asistanına uzun bir belge yapıştırıyor, beş soru soruyorsunuz ve altıncı sorulara doğru cevaplar sapmaya başlıyor. Ya da uygulama konuşmanın çok uzadığını söylüyor. Neredeyse her zaman nedeni aynıdır: **bağlam penceresi**. Bu kavramı anlamak, kafa karıştıran bir sınırlamayı bilinçli olarak yönetebileceğiniz bir şeye dönüştürür.
+Uzun yapay zeka sohbetlerinde en sık yapılan hata, suçu modele atmaktır. "Söylediğimi unuttu" cümlesi dikkatsizlik gibi geldiği için insanlar aynı şeyi daha yüksek sesle tekrarlar. Oysa çoğu durumda model hiçbir şeyi unutmamıştır; metin ya masasına hiç gelmemiştir ya da o kadar derine gömülmüştür ki neredeyse sayılmamıştır. Bu masanın adı **bağlam penceresi**dir: bir modelin aynı anda dikkate alabileceği en yüksek metin miktarı ve ölçü birimi [token](https://aistepguide.com/tr/guides/yapay-zeka-token-nedir/). Model turlar arasında sizi hatırlamaz; her cevap, ona yeniden verilen metinden yazılır ve pencere, bu girdi artı yazılacak cevabın boyut sınırıdır.
 
-## Bağlam penceresi nedir?
+Bu sayfa belirtiye göre düzenlendi. Kendi belirtinizi bulun, olası nedenleri sıralı okuyun, hızlı kontrolü yapın, sonra çözümü uygulayın.
 
-Bağlam penceresi, bir modelin aynı anda dikkate alabileceği en yüksek metin miktarıdır ve [token](https://aistepguide.com/tr/guides/yapay-zeka-token-nedir/) cinsinden ölçülür. Bunu modelin **çalışma belleği** ya da sabit boyutlu bir çalışma masası gibi düşünebilirsiniz. Modelin o anki cevap için ihtiyaç duyduğu her şeyin masaya sığması gerekir. Sığmayan her şey model için görünmezdir.
+## Belirti dizini
 
-Bir dil modeli, bir insanın yaptığı gibi konuşmalar arasında sizi hatırlamaz. Her cevap verişinde ilgili metin girdi olarak ona yeniden verilir; bağlam penceresi de bu girdinin ve yazılmak üzere olan cevabın toplam boyut sınırıdır.
+| Gördüğünüz | En olası neden | Bölüm |
+| --- | --- | --- |
+| İlk talimatımı unuttu | Eski mesajlar atıldı ya da gömüldü | Belirti 1 |
+| Sohbet uzadıkça cevaplar bulanıklaşıyor | Dağınık pencerede dikkat dağılıyor | Belirti 2 |
+| "Çok uzun" ya da 400 hatası | Girdi artı cevap pencereyi aşıyor | Belirti 3 |
+| Yapıştırdığım bilgiyi görmedi | Bilgi çok uzun girdinin ortasında | Belirti 4 |
+| Sohbet yavaş ve pahalı | Her turda her şey yeniden gönderiliyor | Belirti 5 |
 
-## Pencereye neler dahildir?
+## Belirti 1: "Başta söylediğimi unuttu"
 
-İnsanlar çoğunlukla yalnızca son mesajlarının sayıldığını sanır. Gerçekte pencere genellikle şunların hepsini barındırır:
+**Olası nedenler, sıralı**
 
-- Uygulamanın ya da sizin belirlediğiniz **sistem talimatları**, örneğin "Sen yardımsever bir öğretmensin."
-- **Şimdiye kadarki bütün konuşma**: sizin mesajlarınız ve modelin önceki cevapları.
-- **Eklenen ya da yapıştırılan materyal**: belgeler, kod, tablolar, web sayfaları, görseller.
-- Uygulamanın sizin adınıza getirdiği **araç ve arama sonuçları**.
-- Yazılmakta olan **cevabın kendisi**; onun da yere ihtiyacı vardır.
+1. Pencere dolunca uygulama en eski mesajları sessizce attı. Ürünler dolu pencereyi üç yoldan biriyle ele alır: reddeder, eski mesajları atar ya da eski kısımları özetleyip özeti tutar.
+2. Talimat duruyor ama sonraki birçok mesajın altında gömülü.
+3. Bir "bellek" özelliği, onunla yarışan başka metin ekledi. Bellek seçilmiş bilgileri saklar ve sonraki sohbetlere yeniden ekler; yani her seferinde pencereden yer harcar.
 
-Bir sohbetin on tur boyunca sorunsuz gidip sonra birden sınıra dayanmasının nedeni budur. Her tur yığına bir şey ekler.
+**Nasıl doğrularsınız.** Şunu sorun: "İlk talimatımı kelimesi kelimesine alıntıla." Alıntılayamıyorsa metin gitmiştir (neden 1). Alıntılıyor ama uymuyorsa neden 2'den şüphelenin.
 
-## Bağlam pencereleri ne kadar büyüktür?
+**Çözüm.** Kilit kuralları yakın bir mesajda yeniden yazın, kuralları kısa tutun. Uzun projelerde özetle yeni sohbet açın: "Kararlarımızı, açık sorularımızı ve kısıtlarımızı 200 sözcüğün altında özetle." Bu, elle yapılan bağlam sıkıştırmasıdır ve her uygulamada çalışır.
 
-Pencere boyutları yıllar içinde epey büyüdü: birkaç bin token'dan yüz binlerce token'a. Anthropic'in [bağlam penceresi dokümantasyonu](https://platform.claude.com/docs/en/build-with-claude/context-windows), modele göre pencerenin 1 milyon token'a kadar çıktığını, diğer modellerde ise 200.000 olduğunu belirtiyor. Boyutlar model ve ürün katmanına göre değişir ve sık sık güncellenir; bu yüzden bir yazıda gördüğünüz sayıya güvenmek yerine kullandığınız modelin dokümantasyonuna bakın. Kaba bir fikir vermek gerekirse OpenAI'ın [token yardım makalesi](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) 100 token'ı yaklaşık 75 İngilizce sözcük olarak veriyor; yani 100.000 token, yaklaşık 75.000 sözcüğe denk gelir; bu da uzun bir kitap bölümü ya da birkaç uzun rapor demektir.
+## Belirti 2: "Sohbet uzadıkça cevaplar kötüleşiyor"
 
-Büyük bir pencere işe yarar; ama sihirli değildir.
+**Olası nedenler, sıralı**
 
-## Sınıra ulaşınca ne olur?
+1. Dağınıklık. Eski ve yarı ilgili metin, güncel sorunuzla dikkat için yarışır. Anthropic'in dokümantasyonu bunu "context rot" diye tanımlar: token sayısı arttıkça doğruluk ve hatırlama düşer.
+2. Erken ve geç talimatlar arasındaki çelişkiler.
+3. Sohbete yapıştırılıp hiç temizlenmeyen büyük araç ya da arama çıktıları.
 
-Farklı ürünler dolu bir pencereyi farklı biçimlerde ele alır:
+**Nasıl doğrularsınız.** Son sorunuzu, yalnızca gereken bilgilerle yepyeni bir sohbete yapıştırın. Cevap belirgin biçimde iyiyse sorun dağınıklıktı.
 
-1. **Reddederler** ve girdiyi kısaltmanızı ya da yeni bir sohbet açmanızı isterler.
-2. **En eski mesajları sessizce atarlar**; böylece model konuşmanın başını unutur.
-3. **Özetlerler**: konuşmanın eski kısımlarını özetleyip yerine özeti tutarlar.
+**Çözüm.** Yeni görev, yeni sohbet. Yanınıza yalnızca kısa bir özet alın. Doldurabildiğiniz için pencereyi doldurmayın: büyük pencere daha fazla materyal eklemenize izin verir ama her turda daha yavaş ve pahalı olabilir.
 
-İkinci seçenek yaygın bir şikâyeti açıklar: "Başta söylediğimi unuttu." Talimat büyük olasılıkla pencerenin dışına itilmiştir.
+## Belirti 3: "Mesaj çok uzun" ya da API 400 hatası
 
-## Uzun konuşmalar sınırdan önce de neden kötüleşir?
+**Olası nedenler, sıralı**
 
-Araştırmacılar (Liu ve ark., ["Lost in the Middle"](https://arxiv.org/abs/2307.03172)), modellerin çok uzun girdilerin ortasına gömülü bilgiyi daha az güvenilir kullanabildiğini gözlemlemiştir; bu örüntü sıklıkla "lost in the middle" (ortada kaybolma) olarak anılır. Bu etki olmasa bile uzun bir sohbet, güncel sorunuzla dikkat için yarışan eski ve yarı ilgili metinlerle doludur. Anthropic'in dokümantasyonu benzer bir etkiyi "context rot" olarak tanımlıyor: token sayısı arttıkça doğruluk ve hatırlama düşüyor. Dev bir bağlam ayrıca daha yavaş ve daha pahalı olabilir; çünkü her turda daha fazla token işlenmesi gerekir.
+1. Yalnızca girdi pencereyi aşıyor.
+2. Girdi sığıyor ama girdi artı ayrılan cevap payı sığmıyor.
+3. Saymadığınız gizli girdi: sistem istemi, araç tanımları, getirilen belgeler, görseller, düşünme token'ları.
 
-Yani pencerenin büyük olması, onu doldurmanız gerektiği anlamına gelmez. Onu bir bütçe olarak görün.
+**Nasıl doğrularsınız.** Tahmin yerine sağlayıcınızın aracıyla sayın. Kaba bir fikir için OpenAI'ın [token yardım makalesi](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) 100 token'ı yaklaşık 75 İngilizce sözcük sayar; yani 100.000 token yaklaşık 75.000 sözcük mertebesindedir. Boyutlar modele ve plana göre değişir: Anthropic'in [bağlam penceresi dokümantasyonu](https://platform.claude.com/docs/en/build-with-claude/context-windows) bazı modellerde 1 milyon, bazılarında 200.000 token'a kadar çıktığını söyler. Kullandığınız modelin kendi değerine bakın. Türkçe metinde İngilizceden daha fazla token çıkması beklenir; ölçün.
 
-## Pencereyi yönetmenin pratik yolları
+**Çözüm.** Tüm dosyayı değil ilgili dilimi gönderin: yalnızca 3. bölüm önemliyse 3. bölümü yapıştırın, kod için tüm depo yerine bir fonksiyonu ve doğrudan bağımlılıklarını verin. Büyük belge koleksiyonlarında [RAG](https://aistepguide.com/tr/guides/rag-nedir/) ilgili pasajları sizin yerinize bulur. Pencereyi aşıran cevap payıysa istenen cevap uzunluğunu düşürün.
 
-### En önemli talimatları görülecekleri yere koyun
+## Belirti 4: "Yapıştırdığım bilgiyi görmezden geldi"
 
-Amacınızı, kısıtlarınızı ve çıktı biçimini açıkça yazın; sohbet uzunsa önemli kuralları sonraki bir mesajda tekrarlayın. Uzun bir belge işinde soruyu atıfta bulunduğu materyale yakın yerleştirin ya da sonda yeniden belirtin.
+**Olası nedenler, sıralı**
 
-### Konu değişince temiz sayfa açın
+1. Konum. Liu ve ark.'nın ["Lost in the Middle"](https://arxiv.org/abs/2307.03172) çalışması, modellerin uzun girdinin ortasındaki bilgiyi başındaki ya da sonundakinden daha az güvenilir kullandığını bulmuştur.
+2. Soru, atıfta bulunduğu materyalden uzakta duruyor.
+3. Bilgi belirsizdi ya da sorudakinden farklı ifade edilmişti.
 
-Yeni görev, yeni sohbet. Önemli hiçbir şey kaybetmezsiniz ve model temiz bir masayla başlar. Süreklilik gerekiyorsa şimdiye kadarki kararların kısa bir özetini yazıp yeni sohbete yapıştırın.
+**Nasıl doğrularsınız.** Aşağıdaki "Derine inin" bölümündeki konum testini çalıştırın. Yaklaşık 10 dakika sürer ve kendi modeliniz için kanıt verir.
 
-### Her şeyi taşımak yerine özetleyin
+**Çözüm.** Uzun materyali başa, soruyu sona koyun, soruyu sonda yeniden yazın ve modelden dayandığı pasajı alıntılamasını isteyin. Şablon aşağıda.
 
-Modele şunu söyleyin: "Kararlarımızı, açık sorularımızı ve kısıtlarımızı 200 sözcüğün altında özetle." Ardından bu özetle yeni bir sohbet başlatın. Bu, elle yapılan bir bağlam sıkıştırmasıdır ve her uygulamada çalışır.
+## Belirti 5: "Sohbet yavaş ve pahalı"
 
-### Dosyanın tamamını değil, ilgili kısmı gönderin
+**Olası nedenler, sıralı**
 
-Yalnızca 3. bölüm önemliyse 3. bölümü yapıştırın. Kodda tüm depo yerine fonksiyonu ve doğrudan bağımlılıklarını paylaşın. Çok büyük belge koleksiyonları için ilgili pasajları otomatik bulan [getirme tabanlı yaklaşımı (RAG)](https://aistepguide.com/tr/guides/rag-nedir/) düşünebilirsiniz.
+1. Her turda konuşmanın tamamı yeniden gönderiliyor; maliyet ve gecikme sohbet uzunluğuyla büyür.
+2. Bir ajan döngüsünün her turunda büyük araç çıktıları yeniden gönderiliyor ([ajan rehberimize](https://aistepguide.com/tr/guides/yapay-zeka-ajanlari/) bakın).
+3. Uzun ve değişmeyen bir önek her seferinde yeniden hesaplanıyor.
 
-### Tekrarlanan bağlamı ucuza kullanın
+**Nasıl doğrularsınız.** API'nin döndürdüğü ya da uygulamanın gösterdiği kullanım rakamlarına bakın. Girdi token'ları her turda artıyorsa neden 1 doğrulanır.
 
-Her istekte aynı uzun talimatları ya da referans materyalini gönderiyorsanız, destekleyen sağlayıcılarda [prompt caching](https://aistepguide.com/tr/guides/prompt-caching-nedir/) tekrarlanan kısmın maliyetini ve gecikmesini düşürebilir.
+**Çözüm.** Geçmişi özetleyin, araç sonuçlarını kırpın ve sağlayıcı destekliyorsa sabit metni [istem önbellekleme](https://aistepguide.com/tr/guides/prompt-caching-nedir/) ile yeniden kullanın. Önbellek ne ödediğinizi değiştirir; metnin pencereye sayılıp sayılmadığını değil.
 
-### Çıktı bütçesini unutmayın
+## Derine inin
 
-Cevabın da yere ihtiyacı vardır. Çok uzun bir girdi yapıştırıp çok uzun bir çıktı isterseniz, girdi tek başına sığsa bile toplam sınırı aşabilir.
+**Bütçe formülü.** Kullanılabilir girdi = pencere - ayrılan çıktı payı - sistem istemi - araç tanımları. İstekteki her şey sayılır: araç sonuçları, görseller ve birçok modelde düşünme token'ları. Varsayımsal örnek: 200.000'lik pencere, cevap için ayrılan 8.000, sistem istemi 2.000, araçlar 3.000 token ise belgeler ve geçmiş için yaklaşık 187.000 token kalır. Önbelleğe alınmış önekler de pencerede yer kaplar.
 
-## Bağlam penceresi ile bellek özellikleri
+**Sınır davranışı (Anthropic API, kendi dokümantasyonuna göre).** Yalnızca girdi pencereyi aşarsa API 400 hatası verir. Daha yeni modellerde girdi artı en yüksek çıktı pencereyi aşabilir ve üretim ayrı bir durdurma nedeniyle sona erer. Diğer sağlayıcılar farklıdır; deneyin.
 
-Birçok asistan artık sohbetler arasında sizinle ilgili bilgileri saklayan bir "bellek" özelliği sunuyor. Bu, bağlam penceresinden ayrı bir şeydir. Bellek özellikleri seçilmiş bilgileri kaydeder ve gelecek konuşmalara ekler; yani her seferinde pencerenin bir kısmını yeniden tüketir. Modele sınırsız hatırlama gücü vermez. Tek bir cevap için sert sınır yine bağlam penceresidir.
-
-## Basit bir zihinsel model
-
-Sabit boyutlu bir beyaz tahta düşünün. Her turda siz ve uygulama tahtaya yazıyorsunuz. Tahta dolunca birinin bir şeyi silmesi ya da yeni bir tahtaya geçilmesi gerekir. Model yalnızca o anda tahtada olanlar üzerinde akıl yürütebilir. Sizin işiniz tahtayı derli toplu tutmaktır: önemli olanı yazın, olmayanı silin ve kilit bilgileri kolay bulunacak yere koyun.
-
-## Küçük bir uygulamalı örnek
-
-Diyelim ki 40 sayfalık bir sözleşmeyi yapıştırdınız ve hakkında on soru soracaksınız. Sözleşme tek başına pencerenin önemli bir kısmını kaplar ve her yeni soru, önceki cevapların da pencerede kalması demektir. Daha akıllı bir yol şudur: önce "Bu sözleşmenin ödeme ve fesih maddelerini listele" gibi dar bir istekle ilgili bölümleri bulun, sonra yalnızca o bölümleri yeni bir sohbete taşıyıp sorularınızı orada sorun. Böylece model daha az metne odaklanır, cevaplar daha hızlı gelir ve talimatlarınızın pencerenin dışına itilme ihtimali azalır. Konuşma yine uzarsa, yukarıdaki özet yöntemiyle kararları taşıyıp temiz bir masayla devam edebilirsiniz.
-
-## Sık yapılan hatalar
-
-- **Her şeyi tek sohbette yapmak.** Farklı görevleri aynı konuşmada üst üste yığmak hem pencereyi doldurur hem de modelin dikkatini böler.
-- **Talimatları yalnızca başta vermek.** Konuşma uzadıkça ilk mesajlar etkisini yitirebilir; kritik kuralları gerektiğinde yeniden yazın.
-- **Pencerenin büyüklüğüne güvenip dosyaları olduğu gibi yüklemek.** Sığması, iyi kullanılacağı anlamına gelmez.
-- **Cevap için yer bırakmamak.** Girdiyi sınırın hemen altına kadar doldurmak, uzun bir cevabın yarıda kesilmesine yol açabilir.
-
-## Derinlemesine: bütçe formülü, şablon ve kendi testiniz
-
-**Bütçe formülü.** Kullanılabilir girdi = pencere - ayrılan çıktı payı - sistem istemi - araç tanımları. İstekteki her şey sayılır: araç sonuçları, görseller ve birçok modelde düşünme (thinking) token'ları da. Önbelleğe alınmış önekler de pencerede yer kaplar; önbellek ne ödediğinizi değiştirir, sayılıp sayılmadığını değil. Varsayımsal bir örnek: 200.000'lik pencere, cevap için ayrılan 8.000, sistem istemi 2.000, araçlar 3.000 token ise belgeler ve geçmiş için yaklaşık 187.000 token kalır. Tahmin yürütmek yerine sağlayıcının sayacıyla ölçün.
-
-**Sınır davranışı (Anthropic API, kendi dokümantasyonuna göre).** Yalnızca girdi bile pencereyi aşarsa API 400 hatası döndürür. Daha yeni modellerde girdi artı en yüksek çıktı pencereyi aşabilir ve üretim ayrı bir durdurma nedeniyle sonlanır. Diğer sağlayıcılar farklı davranır; kendiniz deneyin.
-
-**Uzun belgeler için şablon.** Materyali başa, soruyu sona koyun:
+**Uzun belgeler için şablon.** Materyal önce, soru en sonda:
 
 ```
 <documents>
@@ -105,28 +92,35 @@ Diyelim ki 40 sayfalık bir sözleşmeyi yapıştırdınız ve hakkında on soru
 <question>[sorunuz, burada sonda yeniden yazılmış]</question>
 ```
 
-Anthropic'in [istem yazma rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), 20.000 token ve üzeri girdiler için bu sırayı öneriyor ve kendi testlerinde sorunun sonda olmasının kaliteyi artırabildiğini bildiriyor. Bunu kendi işinizde doğrulamanız gereken bir ipucu olarak alın.
+Anthropic'in [istem yazma rehberi](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), 20.000 token ve üzeri girdiler için bu sırayı önerir ve kendi testlerinde sonda sorunun kaliteyi artırabildiğini bildirir. Bunu kendi işinizde doğrulayacağınız bir ipucu sayın.
 
-**Kendi testiniz (10 dakika).** Uzun bir belge ve doğru cevabını bildiğiniz bir bilgi seçin. Aynı soruyu bilgi başta, ortada ve sonda olacak şekilde sorun. Her birini üç kez çalıştırıp isabetleri not edin. Bu, kendi modeliniz için kendi kanıtınızdır; yazımızda bir kıyaslama sonucu yayımlamıyoruz.
+**Konum testi (10 dakika).** Uzun bir belge ve içindeki bildiğiniz bir bilgiyi seçin. Aynı soruyu bilgi başta, ortada ve sonda olacak şekilde sorun; her birini üç kez çalıştırıp isabetleri yazın.
+
+| Bilginin konumu | 1. deneme | 2. deneme | 3. deneme |
+| --- | --- | --- | --- |
+| Baş | | | |
+| Orta | | | |
+| Son | | | |
+
+Bu, kendi modeliniz için kendi kanıtınızdır; yazımızda bir kıyaslama sonucu yayımlamıyoruz.
 
 **Hata biçimleri:**
 
 - Sohbet uygulamalarında sessiz kırpma yüzünden kuralların kaybolması.
-- Bir ajanda dev araç çıktılarının her turda yeniden gönderilmesi.
-- Doldurabildiğiniz için pencereyi doldurup yavaş ve sulanmış cevaplara para ödemek.
+- Bir ajanın her turunda dev araç çıktılarının yeniden gönderilmesi.
 - Bellek özelliklerinin gizlice metin eklemesi.
 
-**Bu öneriler ne zaman geçerli değil?** Kısa sohbetlerde ve küçük dosyalarda bunların hiçbiri önemli değildir. Sağlayıcınız eski turları sunucu tarafında özetliyorsa, kendi çözümünüzü kurmadan önce bunun nasıl çalıştığını kontrol edin.
+**Bu ne zaman geçerli değil?** Kısa sohbetlerde ve küçük dosyalarda bunların hiçbiri önemli değildir. Sağlayıcınız eski turları sunucu tarafında özetliyorsa, kendi çözümünüzü kurmadan önce nasıl çalıştığına bakın. Kodlama oturumlarında proje dosyalarının ve oturumların pencereyi nasıl kullandığı [Claude Code rehberimizde](https://aistepguide.com/tr/guides/claude-code-baslangic-rehberi/) anlatılıyor.
 
 ## Önemli çıkarımlar
 
-- Bağlam penceresi, bir modelin aynı anda işleyebileceği en yüksek token sayısıdır; girdi ve çıktı birlikte sayılır.
+- Bağlam penceresi, modelin aynı anda işleyebileceği en yüksek token sayısıdır; girdi ve çıktı birlikte sayılır.
 - Talimatlar, geçmiş, dosyalar, araç sonuçları ve cevap aynı alanı paylaşır.
-- Uzun sohbetler sınıra gelmeden de bozulabilir; bu yüzden onları odaklı tutun.
-- Özetler, yeni sohbetler, hedefli alıntılar ve önbellekleme başlıca araçlardır.
+- Uzun sohbetler sınıra gelmeden de bozulabilir; odaklı tutun.
+- Özetler, yeni sohbetler, hedefli alıntılar ve önbellekleme başlıca çözümlerdir.
 - Pencere boyutları sık değişir; tam modelinizin dokümantasyonuna bakın.
 
-Aşağıdaki ücretsiz [bağlam penceresi kontrol listesi](https://aistepguide.com/tr/resources/baglam-penceresi-kontrol-listesi/), büyük bir belge yapıştırmadan ya da uzun bir sohbeti sürdürmeden önce izleyebileceğiniz kısa bir rutin sunar. Kodlama oturumları için [Claude Code](https://aistepguide.com/tr/guides/claude-code-baslangic-rehberi/) rehberine, istem yapısı için [istem alışkanlıklarımıza](https://aistepguide.com/tr/guides/prompt-nasil-yazilir/) bakabilirsiniz.
+Aşağıdaki ücretsiz [bağlam penceresi kontrol listesi](https://aistepguide.com/tr/resources/baglam-penceresi-kontrol-listesi/), büyük bir belge yapıştırmadan ya da uzun bir sohbeti sürdürmeden önce izleyeceğiniz kısa bir rutin verir. İstem yapısı için [istem alışkanlıklarımıza](https://aistepguide.com/tr/guides/prompt-nasil-yazilir/) bakabilirsiniz.
 
 **Kaynaklar (kontrol: 2026-12-02)**
 
@@ -139,7 +133,7 @@ Aşağıdaki ücretsiz [bağlam penceresi kontrol listesi](https://aistepguide.c
 
 ### Bağlam penceresi, modelin belleğiyle aynı şey mi?
 
-Kabaca, o anki cevap için modelin kısa süreli çalışma belleğidir. Uzun süreli depolama değildir. Bazı uygulamalardaki bellek özellikleri ise kaydedilmiş bilgileri pencereye yeniden ekleyen ayrı bir katmandır.
+Kabaca, o anki cevap için modelin kısa süreli çalışma belleğidir; uzun süreli depolama değildir. Bazı uygulamalardaki bellek özellikleri, kaydedilmiş bilgileri pencereye yeniden ekleyen ayrı bir katmandır.
 
 ### Daha büyük bağlam penceresi her zaman daha iyi cevap verir mi?
 
@@ -149,13 +143,13 @@ Hayır. Büyük pencere daha fazla materyal eklemenize izin verir; ama çok uzun
 
 Ya konuşma pencereyi aştı ve en eski mesajlar atıldı ya da talimat sonraki birçok mesajın arasında kayboldu. Önemli kuralları yeniden belirtin ve sohbetleri kısa tutun.
 
-### Pencerenin ne kadarını kullandığımı nasıl kontrol edebilirim?
+### Pencerenin ne kadarını kullandığımı nasıl görebilirim?
 
 Bazı uygulamalar ve API'ler kullanımı gösterir. Göstermiyorsa token başına yaklaşık dört karakter kuralıyla tahmin edin ya da sağlayıcınızın token sayacını kullanın.
 
 ### Pencereyi büyütebilir miyim?
 
-Kendi başınıza hayır. Bu, modelin ve bazen planınızın bir özelliğidir. Yapabileceğiniz şey, onu daha verimli kullanmak ya da daha büyük pencereli bir model seçmektir.
+Kendi başınıza hayır; bu modelin ve bazen planınızın bir özelliğidir. Yapabileceğiniz şey onu daha verimli kullanmak ya da daha büyük pencereli bir model seçmektir.
 
 ---
 AI Step Guide · https://aistepguide.com/tr/guides/baglam-penceresi-nedir/

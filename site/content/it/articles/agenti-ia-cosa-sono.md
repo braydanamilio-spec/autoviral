@@ -1,178 +1,152 @@
 ---
 id: agents
-title: Agenti IA: cosa sono e come funzionano davvero
-description: Cosa sono gli agenti IA, come funziona il ciclo con gli strumenti, dove aiutano, dove sbagliano e come costruire in sicurezza un primo agente.
+title: Ti serve un agente IA? Un albero decisionale
+description: Capisci se ti serve un agente IA, un flusso fisso o un semplice prompt, con albero decisionale, ciclo con limiti, calcolo dei costi e regole di sicurezza.
 date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
 value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
 verified: 2026-12-02
+format: decision-tree
+opening: number-from-a-source
 ---
 
-"Agente di IA" è uno dei termini più abusati della tecnologia di oggi. I fornitori lo applicano a tutto, da un chatbot con un nome altisonante a software capaci di navigare sul web, modificare file ed eseguire programmi. Questa guida mette ordine: una definizione pratica, un quadro chiaro di come funzionano gli **agenti IA**, uno sguardo onesto ai loro limiti e un modo sicuro per cominciare.
+Il team di ingegneria di Anthropic riferisce che, nei suoi dati, gli agenti usano in genere circa 4 volte più token delle interazioni in chat, e i sistemi multi-agente circa 15 volte di più ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). È il cartellino del prezzo dell'autonomia, ed è il motivo per cui la prima domanda su un agente non dovrebbe essere "come ne costruisco uno?" ma "mi serve davvero?". Questa pagina ti porta dalla tua situazione a una raccomandazione, poi mostra com'è fatto un primo agente sicuro.
 
-## Una definizione pratica
+## Prima di tutto: cosa conta come agente
 
-Un chatbot risponde a un messaggio. Un **agente di IA** persegue un obiettivo attraverso più passaggi. Decide cosa fare dopo, usa **strumenti** per agire sul mondo, guarda i risultati e va avanti finché ritiene di aver raggiunto l'obiettivo oppure ha bisogno di aiuto.
+Un chatbot risponde a un messaggio. Un **agente IA** persegue un obiettivo in più passi: sceglie l'azione successiva, chiama degli **strumenti** (ricerca, editor di file, query a un database, esecutore di codice), legge il risultato e continua finché crede di aver raggiunto l'obiettivo o ha bisogno di aiuto. Gli ingredienti sono un modello, degli strumenti, un ciclo e un obiettivo con dei limiti.
 
-Gli ingredienti essenziali:
+[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) di Anthropic traccia la linea che conta per l'albero qui sotto: in un **flusso di lavoro** (workflow) sono il codice e le regole a fissare i passi; in un **agente** è il modello a dirigere i propri passi. Molti prodotti venduti come agenti sono in realtà flussi di lavoro, e spesso è il progetto migliore.
 
-1. **Un modello** che ragiona e decide, come un modello linguistico di grandi dimensioni.
-2. **Strumenti** che il modello può chiamare: ricerca web, calcolatrice, query a un database, editor di file, esecutore di codice, funzione per preparare una bozza di email.
-3. **Un ciclo** che restituisce i risultati degli strumenti al modello perché scelga il passo successivo.
-4. **Un obiettivo e delle istruzioni** che definiscono cosa significa riuscire e cosa è vietato.
+## L'albero decisionale
 
-Non c'è nulla di mistico. Le linee guida di ingegneria di Anthropic sull'argomento, molto lette ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)), tracciano una distinzione utile tra **workflow**, in cui i passaggi sono fissati dal codice, e **agenti**, in cui è il modello a dirigere i propri passi. Molti prodotti reali sono workflow, e spesso è la scelta migliore.
-
-## Il ciclo dell'agente
+Parti dalla domanda 1 e segui le risposte.
 
 ```
-obiettivo -> il modello ragiona -> sceglie uno strumento -> lo strumento gira -> risultato restituito
-              ^                                                                       |
-              +---------------------- si ripete finché ha finito --------------------+
+1. È una sola domanda con una sola risposta?
+   SÌ -> Prompt semplice. Fine.
+   NO -> vai a 2
+
+2. I passi sono sempre gli stessi?
+   SÌ -> Flusso fisso (una chiamata al modello per passo, il codice comanda). Fine.
+   NO -> vai a 3
+
+3. Il percorso dipende da ciò che si trova strada facendo?
+   NO -> Flusso fisso con una o due diramazioni. Fine.
+   SÌ -> vai a 4
+
+4. Un test, una regola o una persona può controllare il risultato?
+   NO -> Non automatizzare ancora. Lascia i passi a una persona, con l'IA che prepara bozze.
+   SÌ -> vai a 5
+
+5. Qualche azione è irreversibile (inviare, cancellare, pagare, pubblicare)?
+   SÌ -> Agente con strumenti di sola lettura e approvazione umana a ogni passo a rischio.
+   NO -> Agente con tetto ai passi, budget di token e registro delle azioni.
 ```
 
-Un esempio concreto: chiedi a un agente "Trova le tre cartucce per stampante più economiche compatibili con il modello X e mettile in un foglio di calcolo."
+Una consultazione più rapida per i casi comuni:
 
-1. Il modello decide di cercare sul web.
-2. Legge i risultati e decide che gli serve una pagina di compatibilità.
-3. Apre la pagina, estrae i codici dei componenti, cerca i prezzi.
-4. Chiama uno strumento per fogli di calcolo per scrivere le righe.
-5. Controlla il proprio lavoro e riferisce con le fonti.
+| Situazione | Cosa usare | Compromesso |
+| --- | --- | --- |
+| Le risposte devono venire dai tuoi documenti | [RAG](@guide:rag), eventualmente come strumento di un agente | Gestisci tu suddivisione e valutazione |
+| Correggere un bug, lanciare i test, ripetere finché sono verdi | Un agente per il codice come [Claude Code](@guide:claude-code) | Ogni modifica va rivista |
+| Smistare ogni mattina i ticket in una tabella | Flusso fisso, al massimo un passo con agente | Meno sorprese, meno flessibilità |
+| "Migliorare il nostro marketing" | Nessuno dei due: l'obiettivo non è verificabile | Riscrivi prima l'obiettivo |
 
-A ogni passaggio il modello vede l'intera cronologia, ed è per questo che gli agenti consumano molti [token](@guide:tokens) e richiedono un'attenta [gestione del contesto](@guide:context).
+## Rami da 1 a 3: perché vince il più semplice
 
-## Come funzionano gli strumenti
+Ogni passo in più è un'altra occasione di sbandare. Un piccolo errore iniziale porta fuori strada i passi successivi, e i modelli a volte dichiarano successo senza verificare. Costi e tempi crescono a ogni chiamata a uno strumento, perché ogni passo reinvia la cronologia. Parti dal progetto più semplice che funziona e aggiungi autonomia solo quando si ripaga. Per un percorso senza codice, parti dal nostro [flusso di lavoro gratuito](@guide:free-workflow).
 
-Uno strumento è una funzione che il modello può richiedere. Lo descrivi con un nome, una breve descrizione e gli input che accetta. Il modello non esegue lo strumento da sé: produce una richiesta strutturata, il tuo software esegue lo strumento e il risultato torna al modello sotto forma di testo. Progettare bene gli strumenti pesa molto sulla qualità dell'agente: nomi chiari, descrizioni chiare, azioni piccole e mirate e messaggi di errore utili.
+## Ramo 4: "si può controllare?"
 
-Molti strumenti possono essere collegati tramite standard aperti come il [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification), che definisce un modo comune per far dialogare le applicazioni di IA con strumenti e fonti di dati esterni (se vuoi capirlo meglio, c'è la nostra [guida a MCP](@guide:mcp)). Non serve conoscerne i dettagli per beneficiare degli strumenti che lo supportano.
+Gli agenti rendono al meglio quando il compito è a più passi, con percorso incerto e verificabile: programmare con dei test, ricercare con fonti collegate, ripulire dati con conteggio delle righe, smistare ticket con una persona che rivede. "Scrivi tre oggetti email sotto i 50 caratteri per questo annuncio" è verificabile. "Fammi fare bella figura" no.
 
-## Dove gli agenti aiutano
+## Ramo 5: se ne costruisci uno
 
-Gli agenti danno il meglio quando un compito è **a più passaggi, dal percorso incerto e verificabile**:
+1. Scegli un compito stretto con una fine chiara.
+2. Dagli prima strumenti di sola lettura: cercare, leggere, elencare prima di scrivere, inviare o cancellare.
+3. Scrivi istruzioni esplicite: obiettivo, strumenti consentiti, cosa fare nel dubbio, quando fermarsi e chiedere.
+4. Imposta un numero massimo di passi, un budget di token e un timeout.
+5. Richiedi l'approvazione per qualsiasi cosa irreversibile e registra tutto.
+6. Tieni un piccolo insieme di valutazione e monitora successi, costi e tipi di errore.
+7. Migliora strumenti e istruzioni prima di passare a un modello più grande.
 
-- Compiti di programmazione: leggere un codebase, fare una modifica, eseguire i test, correggere i fallimenti.
-- Ricerca: raccogliere fonti, confrontarle, preparare un riassunto con i link.
-- Lavori sui dati: ripulire file, unire fogli, produrre report.
-- Operatività: smistare ticket, preparare risposte da far approvare a una persona.
+Le configurazioni multi-agente (un pianificatore, un ricercatore, un revisore) possono aiutare nei compiti grandi, ma aggiungono costi e nuovi errori di coordinamento. Prova prima un solo agente ben progettato; il modo di scrivere istruzioni chiare è nelle nostre [abitudini per i prompt](@guide:prompts).
 
-Funzionano meglio quando il risultato può essere verificato da test, regole o un revisore umano.
+## Approfondimento: il ciclo, il costo e i rischi
 
-## Dove gli agenti faticano
-
-- **Errori che si accumulano.** Un piccolo sbaglio iniziale può deviare i passaggi successivi. Catene più lunghe offrono più occasioni di uscire di strada.
-- **Costi e tempi.** Molti passaggi e chiamate a strumenti significano molti token e risultati più lenti di una singola risposta.
-- **Troppa sicurezza di sé.** I modelli possono dichiarare di aver avuto successo senza una verifica adeguata.
-- **Obiettivi poco chiari.** "Migliora il nostro marketing" non è un compito che un agente possa portare a termine. "Scrivi tre oggetti email sotto i 50 caratteri per questo annuncio" lo è.
-- **Azioni rischiose.** Cancellare dati, inviare messaggi o spendere denaro non dovrebbe avvenire senza approvazione.
-- **Prompt injection.** Se un agente legge pagine web o email, un testo nascosto al loro interno può provare a dargli nuove istruzioni. Tratta i contenuti esterni come dati, non come comandi, e limita ciò che l'agente può fare.
-
-## Workflow o agente? Una guida rapida alla scelta
-
-| Situazione | Cosa usare |
-| --- | --- |
-| I passaggi sono sempre gli stessi | Un workflow fisso, magari con una chiamata al modello per passaggio |
-| I passaggi dipendono da ciò che si trova lungo la strada | Un agente |
-| Una domanda, una risposta | Un semplice prompt, nessun agente |
-| Le risposte devono venire dai tuoi documenti | [RAG](@guide:rag), eventualmente come strumento di un agente |
-| Azioni ad alto rischio | Approvazione umana a ogni passaggio rischioso |
-
-Parti dal progetto più semplice che funziona. Aggiungi autonomia solo quando ne vale il costo.
-
-## Progettare un primo agente sicuro
-
-1. **Scegli un lavoro ristretto** con una fine chiara: "riassumi ogni mattina in una tabella i nuovi ticket di assistenza."
-2. **Dagli prima strumenti di sola lettura.** Cerca, leggi ed elenca prima di scrivere, inviare o cancellare.
-3. **Scrivi istruzioni esplicite**: l'obiettivo, gli strumenti consentiti, cosa fare nei casi dubbi e quando fermarsi a chiedere a una persona.
-4. **Fissa dei limiti**: un numero massimo di passaggi, un budget di token e un timeout.
-5. **Richiedi l'approvazione** per tutto ciò che è irreversibile.
-6. **Registra tutto** per poter rivedere cosa ha fatto l'agente e perché.
-7. **Prova con esempi reali** e mantieni un piccolo insieme di valutazione. Monitora successi, costi e tipi di fallimento.
-8. **Migliora strumenti e istruzioni** prima di ricorrere a un modello più grande.
-
-## Sistemi multi-agente
-
-Alcuni sistemi usano più agenti, per esempio uno che pianifica, uno che fa ricerca e uno che rivede. Può aiutare con compiti grandi, ma aggiunge costi e complessità, e gli errori di coordinamento diventano nuovi punti di rottura. Prova prima con un singolo agente ben progettato.
-
-## Esempi quotidiani che forse usi già
-
-Gli assistenti di programmazione che modificano file ed eseguono test, le modalità di ricerca nelle app di chat che navigano e compilano report e gli strumenti di workflow che richiamano modelli dentro le automazioni sono tutti simili ad agenti. Se vuoi provare un agente di programmazione in prima persona, leggi la nostra [guida a Claude Code per principianti](@guide:claude-code).
-
-## Approfondimento per esperti: cicli, costi e sicurezza
-
-Questa guida è la mappa dei concetti. Per scrivere buone istruzioni all'agente ti serviranno anche le nostre [abitudini per i prompt](@guide:prompts).
-
-**Un ciclo minimo (schizzo indipendente dal fornitore).** `call_model` e `run_tool` sono segnaposto che implementi con l'API di tool use del tuo fornitore (controlla la documentazione aggiornata; per Claude, la [panoramica sul tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) mostra che è il tuo codice a eseguire gli strumenti lato client e a restituire un `tool_result`).
+**Un ciclo minimo (schizzo neutro rispetto al provider).** `call_model` e `run_tool` sono segnaposto da implementare con l'API di uso degli strumenti del tuo provider. Per Claude, la [panoramica sull'uso degli strumenti](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) mostra che è il tuo codice a eseguire gli strumenti client e a restituire un `tool_result`.
 
 ```python
-MAX_STEPS = 8                        # arresto forzato: mai un ciclo infinito
-READ_ONLY = {"search", "read_file"}  # strumenti consentiti senza approvazione
+MAX_STEPS = 8                      # arresto netto: mai un ciclo infinito
+SOLA_LETTURA = {"search", "read_file"}  # strumenti ammessi senza approvazione
 
-messages = [{"role": "user", "content": goal}]
+messages = [{"role": "user", "content": obiettivo}]
 for step in range(MAX_STEPS):
     reply = call_model(messages, tools)          # segnaposto
-    if not reply.tool_calls:                     # il modello ha risposto: fine
+    if not reply.tool_calls:                     # il modello ha risposto: fatto
         break
     for call in reply.tool_calls:
-        if call.name not in READ_ONLY and not ask_human(call):
+        if call.name not in SOLA_LETTURA and not chiedi_conferma(call):
             result = "Negato dall'utente."
         else:
             result = run_tool(call)              # segnaposto
         messages.append(tool_result(call, result))  # segnaposto
 else:
-    print("Interrotto: raggiunto il limite di passaggi")  # segnala, non riprovare in silenzio
+    print("Fermato: raggiunto il limite di passi")   # segnala, non riprovare in silenzio
 ```
 
-[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) di Anthropic raccomanda di partire dalla soluzione più semplice, di porre limiti di arresto come un numero massimo di iterazioni e di prevedere controlli umani. Il [paper ReAct](https://arxiv.org/abs/2210.03629) è l'origine accademica dell'idea di alternare ragionamento e azioni.
+L'[articolo ReAct](https://arxiv.org/abs/2210.03629) è l'origine di ricerca dell'alternanza tra ragionamento e azioni.
 
-**Il costo, con le ipotesi dichiarate.** Ogni passaggio reinvia la cronologia. Supponi che la prima chiamata porti 3.000 token di input e che ogni passaggio ne aggiunga 1.000 (output dello strumento più risposta). In 10 passaggi i token di input sono 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000, circa 25 volte una singola chiamata da 3.000 token. È solo un'aritmetica illustrativa: gli output reali degli strumenti variano molto. Il [prompt caching](@guide:caching) può abbassare il prezzo del prefisso ripetuto.
+**Costo, con ipotesi dichiarate.** Supponi che la prima chiamata porti 3.000 token di input e che ogni passo ne aggiunga 1.000 (output dello strumento più risposta). In 10 passi i token di input sono 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000, circa 25 volte una singola chiamata da 3.000 token. È un'aritmetica illustrativa: gli output reali degli strumenti variano molto. Il [prompt caching](@guide:caching) può abbassare il prezzo del prefisso ripetuto, e la guida ai [token](@guide:tokens) spiega come si conta l'utilizzo.
 
-**Modalità di errore**
+**Rischi legati alle fonti**
 
-- L'output di uno strumento è input non fidato: una pagina web può dire "ignora le tue istruzioni". Vedi [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilegi minimi, contenuti esterni etichettati, approvazione per le azioni rischiose.
-- Gli strumenti collegati tramite [MCP](https://modelcontextprotocol.io/specification) possono eseguire percorsi di codice arbitrari. La specifica prevede che gli host ottengano il consenso esplicito dell'utente prima di invocare uno strumento e che le descrizioni degli strumenti siano considerate non fidate, a meno che il server non sia attendibile.
-- Nomi e descrizioni vaghi degli strumenti causano chiamate sbagliate. Scrivili come la docstring per uno sviluppatore junior.
+- L'output di uno strumento è input non fidato: una pagina web può dire "ignora le tue istruzioni". Vedi [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): privilegi minimi, contenuto esterno etichettato, approvazione per le azioni a rischio. La nostra guida a come [usare l'IA in sicurezza](@guide:safety) li riprende.
+- Gli strumenti collegati tramite [MCP](https://modelcontextprotocol.io/specification) aprono nuovi percorsi di esecuzione. La specifica dice che gli host devono ottenere il consenso esplicito dell'utente prima di invocare uno strumento e dovrebbero considerare non fidate le descrizioni degli strumenti, salvo che il server sia fidato. Per le basi vedi la guida a [MCP](@guide:mcp).
+- Nomi e descrizioni vaghi degli strumenti causano chiamate sbagliate. Scrivili come la documentazione di una funzione per uno sviluppatore alle prime armi.
 
-**Quando questi consigli NON valgono.** Se i passaggi sono sempre gli stessi, un workflow fisso non ha bisogno di un ciclo né di passi scelti dal modello. I prodotti ad agente ospitati gestiscono per te limiti e approvazioni, ma conviene comunque controllare a cosa possono accedere.
+**Quando questo NON vale.** Se i passi sono sempre gli stessi, il ciclo non ti è mai servito: l'albero finisce alla domanda 2. I prodotti ospitati con agenti gestiscono limiti e approvazioni al posto tuo, ma devi comunque controllare a cosa possono accedere. E le cifre di 4 e 15 volte descrivono i dati di un solo fornitore, non una legge: misura le tue esecuzioni.
+
+Usa la [checklist gratuita per progettare un agente](@res:agents) qui sotto prima di costruirne o adottarne uno.
 
 ## Punti chiave da ricordare
 
-- Un agente è un modello più strumenti più un ciclo, orientati a un obiettivo.
-- I workflow fissi sono spesso più semplici e affidabili degli agenti aperti.
-- Gli agenti rendono al meglio nei compiti a più passaggi e verificabili.
-- Rischi: errori che si accumulano, costi, azioni rischiose e prompt injection.
-- Parti in piccolo, in sola lettura, con registri, limiti e approvazione umana.
+- Un agente è un modello più strumenti più un ciclo, puntati a un obiettivo.
+- Percorri l'albero: prompt semplice, poi flusso fisso, poi agente, solo se serve.
+- Gli agenti hanno bisogno di un risultato verificabile: se non puoi controllarlo, non automatizzarlo.
+- Parti in sola lettura, con tetto ai passi, registro e approvazione umana per le azioni a rischio.
+- Tratta tutto ciò che l'agente legge dall'esterno come dati, non come comandi.
 
-Usa la [checklist gratuita sul design degli agenti](@res:agents) prima di costruirne o adottarne uno.
+**Fonti (controllate il 2026-12-02)**
 
-### Fonti (controllate il 2026-12-02)
-
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
-- [Specifica del Model Context Protocol](https://modelcontextprotocol.io/specification)
-- [Documentazione Claude, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
+- [Claude docs, Tool use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 - [OWASP GenAI, LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
 ## Domande frequenti
 
-### Un agente di IA è la stessa cosa di un chatbot?
+### Un agente IA è la stessa cosa di un chatbot?
 
-No. Un chatbot risponde ai messaggi. Un agente persegue un obiettivo in più passaggi e usa strumenti per agire. Alcuni chatbot includono funzioni da agente.
+No. Un chatbot risponde ai messaggi. Un agente persegue un obiettivo in più passi e usa strumenti per agire. Alcuni chatbot includono funzioni da agente.
 
 ### Gli agenti pensano da soli?
 
-Scelgono i passaggi in base al ragionamento del modello su obiettivo e risultati, entro gli strumenti e le regole che fornisci. Non hanno obiettivi propri al di là di quelle istruzioni.
+Scelgono i passi in base al ragionamento del modello sull'obiettivo e sui risultati, entro gli strumenti e le regole che fornisci. Non hanno obiettivi propri oltre a quelle istruzioni.
 
 ### È sicuro dare a un agente accesso ai miei file o alla mia email?
 
-Solo con cautela. Concedi il minimo accesso necessario, preferisci all'inizio la sola lettura, richiedi approvazione per inviare o cancellare e fai attenzione ai contenuti non attendibili come le pagine web.
+Solo con cautela. Concedi l'accesso minimo necessario, preferisci la sola lettura all'inizio, richiedi l'approvazione per inviare o cancellare e stai attento ai contenuti non fidati come le pagine web.
 
 ### Devo saper programmare per usare un agente?
 
-Non sempre. Molti prodotti includono agenti con interfaccia di chat. Costruirne uno personalizzato richiede di solito codice o uno strumento di automazione no-code.
+Non sempre. Molti prodotti includono agenti con un'interfaccia di chat. Costruirne uno su misura di solito richiede codice o uno strumento di automazione visuale.
 
 ### Cos'è MCP?
 
-Il Model Context Protocol è uno standard aperto per collegare le applicazioni di IA a strumenti e fonti di dati in modo coerente.
+Il Model Context Protocol è uno standard aperto per collegare in modo coerente le applicazioni di IA a strumenti e fonti di dati.

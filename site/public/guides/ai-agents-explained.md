@@ -63,7 +63,7 @@ Agents shine when a task is multi-step, uncertain in path and checkable: coding 
 6. Keep a small evaluation set and track success, cost and failure types.
 7. Improve the tools and instructions before reaching for a bigger model.
 
-Multi-agent setups (a planner, a researcher, a reviewer) can help with large tasks but add cost and new coordination failures. Try one well-designed agent first. For concrete cases see AI agents in practice.
+Multi-agent setups (a planner, a researcher, a reviewer) can help with large tasks but add cost and new coordination failures. Try one well-designed agent first. For concrete cases see [AI agents in practice](https://aistepguide.com/guides/ai-agents-examples/).
 
 ## Go deeper: the loop, the cost and the risks
 

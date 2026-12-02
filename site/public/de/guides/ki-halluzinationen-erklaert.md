@@ -1,178 +1,137 @@
-# KI-Halluzinationen erkennen und vermeiden: Erklärt
+# KI-Halluzinationen: 7 typische Fehler und ihre Korrektur
 
-> Was KI-Halluzinationen sind, warum sie entstehen, wo das Risiko am größten ist und wie du erfundene Antworten erkennst und reduzierst.
+> Was KI-Halluzinationen sind, warum sie entstehen, wo das Risiko am größten ist und welche Gewohnheiten erfundene Antworten aufspüren und verringern.
 
-Du bittest einen KI-Assistenten um eine Quelle, und er liefert dir eine ordentliche Literaturangabe mit Autoren, Fachzeitschrift und Jahr. Du suchst danach, und die Studie existiert nicht. Das ist eine **Halluzination**: eine Ausgabe, die flüssig und selbstsicher klingt, aber falsch, unbelegt oder erfunden ist. Die Forschung beschäftigt sich seit Jahren damit, etwa in der [Übersichtsarbeit zu Halluzinationen in der Textgenerierung](https://arxiv.org/abs/2202.03629). Wer KI für etwas Wichtiges nutzt, sollte diese Grenze gut verstehen.
+Du bittest einen KI-Assistenten um eine Quelle, und er liefert dir eine ordentliche Literaturangabe mit Autoren, Fachzeitschrift und Jahr. Du suchst danach, und die Studie existiert nicht. Das ist eine **Halluzination**: eine Ausgabe, die flüssig und selbstsicher klingt, aber falsch, unbelegt oder erfunden ist. Die Forschung beschäftigt sich seit Jahren damit, etwa in der [Übersichtsarbeit zu Halluzinationen in der Textgenerierung](https://arxiv.org/abs/2202.03629). Das Modell will dich nicht täuschen; es hat einen Text erzeugt, der richtig aussah.
 
-Die gute Nachricht: KI-Halluzinationen sind kein Zufall und keine Magie. Sie folgen Mustern, und mit ein paar Gewohnheiten fängst du die meisten ab. Dieser Artikel erklärt in einfachen Worten, was dahintersteckt, und gibt dir eine praktische Routine, mit der du Halluzinationen erkennen und verringern kannst.
+Halluzinationen folgen Mustern, und die Fehler im Umgang damit ebenfalls. Hier sind sieben Fehler, die Menschen immer wieder machen. Zu jedem steht, was passiert, warum es passiert und wie du es behebst.
 
-## Was ist eine KI-Halluzination?
+## Fehler über das, was richtig aussieht (1 bis 3)
 
-Eine Halluzination ist eine Antwort, die weder in der Realität noch im von dir bereitgestellten Material verankert ist, aber so präsentiert wird, als wäre sie wahr. Typische Formen sind:
+### Fehler 1: Flüssig mit wahr verwechseln
 
-- eine erfundene Tatsache, ein erfundenes Datum oder ein erfundener Name
-- eine gefälschte oder falsche Quellenangabe, ein toter Link oder ein erfundenes Zitat
-- eine ausgedachte Funktion, Einstellung oder ein ausgedachter Befehl in einer Software
-- eine selbstsichere Zusammenfassung eines Dokuments, die etwas behauptet, das im Dokument nicht steht
-- eine Aussage über ein Ereignis, das das Modell gar nicht kennen konnte
+**Was passiert:** Ein glatter, selbstsicherer Absatz wandert ungeprüft in einen Bericht.
 
-Beachte: Halluzinationen sind keine Lügen im menschlichen Sinn. Das Modell will niemanden täuschen. Es hat schlicht Text erzeugt, der richtig aussah.
+**Warum:** Ein Sprachmodell wird darauf trainiert, plausiblen Anschlusstext vorherzusagen. Seine Kernaufgabe ist, **plausiblen** Text zu erzeugen, nicht **wahren** Text zu prüfen, und es nutzt denselben selbstsicheren Ton für Fakten, die es gut kennt, und für solche, an die es sich nur halb erinnert. Wissen ist außerdem komprimiert und nicht als saubere Datenbank abgelegt, sodass seltene Details verschwommen sein oder fehlen können. Dazu kommt ein Wissensstichtag.
 
-## Warum Halluzinationen entstehen
+**Korrektur:** Behandle jede Ausgabe als Entwurf, der geprüft werden muss. Beginne mit den Aussagen, die sich am leichtesten erfinden lassen: Namen, Zahlen, Daten, Zitate und Links.
 
-Vereinfacht gesagt wird ein Sprachmodell darauf trainiert vorherzusagen, welcher Text als Nächstes wahrscheinlich folgt. Aus riesigen Textmengen lernt es Sprachmuster und viel Allgemeinwissen. Seine Kernaufgabe ist aber, **plausiblen** Text zu erzeugen, nicht **wahren** Text zu prüfen.
+### Fehler 2: Zitaten trauen, weil sie wie Zitate aussehen
 
-Daraus folgt einiges:
+**Was passiert:** Du behältst eine Quellenangabe, weil sie einen plausiblen Autor, eine Zeitschrift und ein DOI-ähnliches Format hat.
 
-- **Flüssigkeit ist kein Beweis.** Ein eleganter Satz kann falsch sein. Das Modell verwendet denselben selbstsicheren Stil für Dinge, die es gut kennt, und für solche, an die es sich nur halb erinnert.
-- **Lücken werden gefüllt.** Fehlt dem Modell die Information, kann es trotzdem etwas liefern, das zum Muster einer Antwort passt, etwa eine Quellenangabe, die wie eine Quellenangabe aussieht.
-- **Wissen ist komprimiert.** Beim Training entsteht keine saubere Faktendatenbank. Seltene Details können verschwommen sein oder fehlen.
-- **Wissen hat einen Stichtag.** Von aktuellen Ereignissen weiß das Modell nichts, solange es nicht suchen kann oder du die Information lieferst.
-- **Fragen können Antworten erzwingen.** Fragst du „Was stand im Bericht von X aus dem Jahr 2019 zu Y?“, nimmt das Modell vielleicht an, dass es den Bericht gibt, und erfindet Details dazu.
+**Warum:** Das *Format* einer Quellenangabe lässt sich leicht nachahmen, ohne dass eine echte Arbeit dahintersteht. Fehlt dem Modell die Information, füllt es die Lücke mit etwas, das zum Muster einer Antwort passt.
 
-Das heißt nicht, dass Modelle nutzlos sind. Es heißt, dass du die Ausgabe als **Entwurf zum Überprüfen** behandeln solltest, besonders wenn viel auf dem Spiel steht.
+**Korrektur:** Suche Titel und Autor in einer Bibliothek, einer Datenbank oder auf der Seite des Verlags. Findest du nichts, geh davon aus, dass es die Quelle nicht gibt. Öffne jeden Link und lies die Stelle, die die Aussage stützen soll.
 
-## Wo das Risiko höher ist
+### Fehler 3: Suggestivfragen stellen
 
-Halluzinationen sind nicht überall gleich wahrscheinlich. Sei besonders aufmerksam bei:
+**Was passiert:** Du fragst „Was stand im Bericht von X aus dem Jahr 2019 zu Y?“ und bekommst eine detaillierte Zusammenfassung eines Berichts, den es nie gab.
 
-| Risikoreicherer Bereich | Warum |
-| --- | --- |
-| Obskure Fakten | Wenig Trainingsmaterial, deshalb rät das Modell |
-| Zahlen, Statistiken und Daten | Plausible, aber falsche Werte sind leicht erzeugt |
-| Quellenangaben, Links und Zitate | Das Format ist leicht nachzuahmen, ohne echt zu sein |
-| Aktuelle Ereignisse | Das Wissen kann veraltet sein |
-| Technische Nischendetails | Exakte Namen, Parameter und Versionen verschwimmen leicht |
-| Rechtliche, medizinische und finanzielle Einzelheiten | Fehler können echten Schaden anrichten |
-| Lange, mehrstufige Gedankengänge | Kleine frühe Fehler setzen sich fort |
+**Warum:** Die Frage setzt den Bericht voraus, also baut das Modell auf der Annahme auf, statt sie zu hinterfragen.
 
-Geringer, aber nie null ist das Risiko beim Umschreiben von Text, den du geliefert hast, beim Ideensammeln, beim Formatieren und beim Erklären allgemein bekannter Konzepte.
+**Korrektur:** Frage neutral („Gibt es einen Bericht von X aus 2019 zu Y?“) und erlaube eine Absage: „Wenn du dir nicht sicher bist, sag es. Erfinde keine Quellen.“
 
-## So erkennst du Halluzinationen
+## Fehler bei Nachfragen und Quellen (4 und 5)
 
-Mach diese Gewohnheiten zu deiner Routine:
+### Fehler 4: Sich auf „Bist du sicher?“ verlassen
 
-1. **Achte auf Konkretes.** Namen, Zahlen, Daten, Zitate und Links sind die Behauptungen, die du zuerst prüfst.
-2. **Prüfe Quellenangaben selbst.** Suche Titel und Autor in einer Bibliothek, einer Datenbank oder auf der Seite des Verlags. Findest du nichts, geh davon aus, dass es die Quelle nicht gibt.
-3. **Öffne Links.** Kontrolliere, ob die Seite existiert und wirklich das sagt, was die Antwort behauptet.
-4. **Gleiche mit einer zweiten Quelle ab.** Nutze ein vertrauenswürdiges Nachschlagewerk, offizielle Dokumentation oder eine Fachperson.
-5. **Frag nach der Grundlage.** „Welche Stelle im Text belegt das?“ kann eine unbelegte Behauptung entlarven.
-6. **Frag anders noch einmal.** Ändert sich die Antwort zwischen den Versuchen, gilt sie als unsicher.
-7. **Sei bei zu perfekten Antworten misstrauisch.** Eine glatte Antwort auf eine vage oder obskure Frage verdient Skepsis.
+**Was passiert:** Du widersprichst, das Modell entschuldigt sich und ändert eine richtige Antwort oder verteidigt eine falsche.
 
-Für eine druckbare Routine nutze unsere kostenlose Faktencheck-Checkliste am Ende dieses Artikels.
+**Warum:** Eine zweite Antwort ist eine neue Erzeugung plausiblen Textes, keine Prüfung der ersten.
 
-## So reduzierst du Halluzinationen
+**Korrektur:** Frage nach der Grundlage: „Zitiere den Satz im Text, der das belegt.“ Oder stelle die Frage anders noch einmal. Ändert sich die Antwort zwischen den Versuchen, gilt sie als unsicher. Noch besser ist der Abgleich mit einer unabhängigen Quelle.
 
-Ganz verhindern kannst du sie nicht, aber du kannst die Wahrscheinlichkeit senken. So lassen sich KI-Halluzinationen vermeiden, soweit das möglich ist.
+### Fehler 5: Dem Modell den Quelltext nicht mitgeben
 
-### Gib dem Modell den Quelltext
+**Was passiert:** Du fragst aus dem Gedächtnis nach einem Dokument und erhältst eine selbstsichere Zusammenfassung, die etwas sagt, das im Dokument nicht steht.
 
-Die stärkste Technik: Liefere das Material und bitte das Modell, **ausschließlich daraus** zu antworten. Zum Beispiel:
+**Warum:** Ohne Material, auf dem es stehen kann, greift das Modell auf allgemeine Muster zurück.
+
+**Korrektur:** Gib den Text mit und weise das Modell an, nur daraus zu antworten:
 
 ```
-Antworte nur anhand des Textes zwischen den <dokument>-Tags.
-Wenn die Antwort nicht im Text steht, sage „Im Dokument nicht gefunden.“
+Antworte nur mit dem Text zwischen den <document>-Tags.
+Steht die Antwort nicht im Text, schreibe „Im Dokument nicht gefunden.“
 Zitiere den Satz, den du verwendet hast.
 
-<dokument>
+<document>
 ...Text hier einfügen...
-</dokument>
+</document>
 ```
 
-Ist die Quelle zu groß zum Einfügen, holt ein Verfahren namens **Retrieval-Augmented Generation** passende Textstellen automatisch. In unserem Artikel zu [RAG für Einsteiger](https://aistepguide.com/de/guides/rag-fuer-einsteiger/) erfährst du, wie das funktioniert.
+Ist die Quelle zu groß zum Einfügen, holt [Retrieval-Augmented Generation](https://aistepguide.com/de/guides/rag-fuer-einsteiger/) passende Abschnitte automatisch. Beim Einfügen langer Texte denke an die Grenze des [Kontextfensters](https://aistepguide.com/de/guides/kontextfenster-erklaert/) und daran, dass lange Eingaben ungleichmäßig genutzt werden können. Auch eine schwammige Anfrage lädt zu Füllmaterial ein; grenze die Aufgabe ein, wie in [bessere Prompts schreiben](https://aistepguide.com/de/guides/bessere-prompts-schreiben/) beschrieben.
 
-### Erlaube Unsicherheit und ein „Ich weiß es nicht“
+## Fehler beim Maß der Prüfung (6 und 7)
 
-Modelle versuchen oft, hilfreich zu sein, indem sie immer antworten. Das kannst du ändern:
+### Fehler 6: Glauben, Websuche mache es sicher
 
-- „Wenn du dir nicht sicher bist, sag es und erkläre, was unsicher ist.“
-- „Trenne, was du sicher weißt, von dem, was du vermutest.“
-- „Erfinde keine Quellen. Wenn du keine echte nennen kannst, sag das.“
+**Was passiert:** Der Assistent zeigt Quellen an, und du hörst auf zu prüfen.
 
-Das Modell wird dadurch nicht perfekt kalibriert, aber erzwungenes Raten nimmt ab.
+**Warum:** Ein Assistent mit Suche kann eine Seite falsch lesen, zu stark zusammenfassen oder eine Quelle nennen, die die Aussage nicht stützt.
 
-### Mach die Aufgabe enger
+**Korrektur:** Öffne die Quellen und lies die relevante Stelle. Bevorzuge Antworten, die ihre Quellen zeigen, und richte deinen Aufwand nach dem Einsatz:
 
-Vage Prompts laden zu Füllmaterial ein. Klare, konkrete Anfragen helfen, wie in unserer Anleitung zu [besseren Prompts](https://aistepguide.com/de/guides/bessere-prompts-schreiben/) beschrieben. Zerlege lange Aufträge in Schritte und prüfe jeden Schritt.
-
-### Nutze Werkzeuge, die nachschlagen
-
-Manche Assistenten können im Web suchen oder Dateien öffnen. Solche Antworten sind oft besser belegt, aber prüfe sie trotzdem: Das Modell kann eine Seite falsch lesen oder zu stark verkürzen. Bevorzuge Antworten, die ihre Quellen zeigen, und öffne diese Quellen.
-
-### Prüfe so gründlich, wie der Einsatz es verlangt
-
-Ein lockeres Brainstorming braucht kaum Kontrolle. Eine medizinische, rechtliche, finanzielle oder zur Veröffentlichung bestimmte Aussage braucht vollständige Überprüfung und oft einen qualifizierten Menschen.
-
-## Ein schneller Prüf-Workflow
-
-1. Markiere jede prüfbare Behauptung: Namen, Zahlen, Daten, Zitate, Links.
-2. Kennzeichne jede als **geprüft**, **ungeprüft** oder **entfernt**.
-3. Überprüfe sie mit einer Primärquelle oder maßgeblichen Quelle.
-4. Ersetze alles, was du nicht belegen kannst, durch eine vorsichtige Formulierung oder lösche es.
-5. Notiere dir die verwendeten Quellen.
-
-## Vertiefung: Warum der Sockel nicht null ist und wie du damit arbeitest
-
-Ein theoretisches Ergebnis von [Kalai und Vempala](https://arxiv.org/abs/2311.14648) besagt: Ein statistisch kalibriertes Sprachmodell muss bei „beliebigen“ Fakten, die sich nicht aus den Trainingsdaten ableiten lassen, halluzinieren, und zwar ungefähr so oft, wie solche Fakten im Training nur ein einziges Mal vorkommen. Auf Deutsch: **Einmalige Fakten (das Gründungsdatum einer kleinen Firma, die Seitenzahl eines unbedeutenden Aufsatzes) sind die Stellen, an denen das Raten eingebaut ist.** Lies das als Grund zur Vorsicht und nicht als Messwert für ein bestimmtes Produkt.
-
-### Die Technik nach dem Einsatz wählen
-
-| Situation | Mindest-Routine | Preis dafür |
+| Situation | Mindestroutine | Preis dafür |
 | --- | --- | --- |
-| Brainstorming, eigenen Text umschreiben | Überfliegen | Schnell, wenig Schutz |
-| Fakten für eine interne Notiz | Jede Quelle öffnen, Zahlen stichprobenartig prüfen | Einige Minuten pro Seite |
-| Antworten zu einem langen Dokument | Zitat-zuerst-Prompt plus Textabgleich (siehe unten) | Längere Prompts, mehr Tokens |
-| Veröffentlichung, Recht, Medizin, Finanzen | Primärquelle plus qualifizierte Person | Am langsamsten, aber die einzig sichere Option |
+| Ideen sammeln, eigenen Text umformulieren | Überfliegen | Schnell, wenig Schutz |
+| Fakten für eine interne Notiz | Jede Quelle öffnen, Zahlen stichprobenartig prüfen | Minuten pro Seite |
+| Antworten zu einem langen Dokument | Prompt mit Zitat zuerst plus Textabgleich (unten) | Längere Prompts, mehr [Tokens](https://aistepguide.com/de/guides/was-sind-tokens-ki/) |
+| Veröffentlicht, rechtlich, medizinisch, finanziell | Primärquelle plus qualifizierter Mensch | Am langsamsten, die einzige sichere Option |
 
-Die [Anleitung von Anthropic zu Halluzinationen](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) nennt dieselben Kernschritte: „Ich weiß es nicht“ erlauben, zuerst wörtliche Zitate herausziehen und jede Aussage mit einem Zitat belegen lassen. Dort steht auch, dass diese Schritte Halluzinationen verringern, aber nicht beseitigen.
+### Fehler 7: Nur die erste Aussage prüfen
 
-### Zitate prüfen, nicht Bauchgefühl
+**Was passiert:** Der erste Satz stimmt, also gehen die nächsten zehn ungeprüft durch.
 
-Ein Modell kann auch ein „Zitat“ erfinden. Hast du Zitate aus einem Dokument verlangt, prüfe, ob sie dort stehen. Dieses kleine Skript (reines Python, keine Bibliotheken) meldet jedes Zitat, das nicht in deinem Text vorkommt:
+**Warum:** In langen, mehrstufigen Antworten setzen sich kleine frühe Fehler fort, und gerade Zahlen, Statistiken und entlegene Details sind der Ort, an dem plausible, aber falsche Werte sitzen.
+
+**Korrektur:** Gehe nach einem einfachen Muster vor. Markiere jede prüfbare Aussage und setze sie auf **geprüft**, **ungeprüft** oder **gestrichen**. Verifiziere sie an einer Primärquelle, ersetze Unbelegbares durch eine Einschränkung oder lösche es, und notiere die Quellen.
+
+## Vertiefung: die Untergrenze ist nicht null
+
+Ein theoretisches Ergebnis von [Kalai und Vempala](https://arxiv.org/abs/2311.14648) argumentiert, dass ein statistisch kalibriertes Sprachmodell bei „beliebigen“ Fakten halluzinieren muss, die sich nicht aus den Trainingsdaten ableiten lassen, und zwar etwa mit der Rate, mit der solche Fakten im Training nur ein einziges Mal vorkommen. Einfach gesagt: **Einmalige Fakten (das Gründungsjahr einer kleinen Firma, die Seitenzahl einer unbedeutenden Studie) sind der Ort, an dem Raten eingebaut ist.** Nimm das als Grund zur Vorsicht, nicht als Messwert für ein bestimmtes Produkt.
+
+Anthropics eigene [Hinweise gegen Halluzinationen](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) nennen dieselben Kernzüge: „Ich weiß es nicht“ erlauben, zuerst wörtliche Zitate herausziehen und jede Aussage durch ein Zitat belegen lassen. Sie halten fest, dass das Halluzinationen verringert, aber nicht beseitigt. Die [OWASP Top 10 für LLM-Anwendungen](https://genai.owasp.org/llm-top-10/) führen Fehlinformation als eigene Risikokategorie, und für sichere Gewohnheiten über Fakten hinaus gibt es [KI sicher nutzen](https://aistepguide.com/de/guides/ki-sicher-nutzen/).
+
+### Zitate prüfen, nicht Stimmungen
+
+Ein Modell kann ein „Zitat“ erfinden. Dieses kleine Skript (reines Python, ohne Bibliotheken) meldet jedes Zitat, das nicht in deinem Text steht:
 
 ```python
 # Platzhalter: document.txt und die Liste quotes ersetzen.
 document = open("document.txt", encoding="utf-8").read()
-norm = lambda t: " ".join(t.split()).lower()   # Leerzeichen und Groß-/Kleinschreibung ignorieren
+norm = lambda t: " ".join(t.split()).lower()   # Leerraum und Groß-/Kleinschreibung ignorieren
 
 quotes = [
     "Zitat 1 aus der KI-Antwort einfügen",
     "Zitat 2 aus der KI-Antwort einfügen",
 ]
 for q in quotes:
-    status = "FOUND" if norm(q) in norm(document) else "NOT FOUND - treat as invented"
+    status = "GEFUNDEN" if norm(q) in norm(document) else "NICHT GEFUNDEN - als erfunden behandeln"
     print(f"{status}: {q[:60]}")
 ```
 
-### Ein Fragenset mit 10 Fragen für dein eigenes Fachgebiet
+### Ein Test mit 10 Fragen für dein eigenes Gebiet
 
-Schreibe zehn Fragen, deren Antworten du schon kennst: vier mit gängigen Fakten, drei mit obskuren, zwei mit falscher Prämisse („Was stand im Bericht von X aus dem Jahr 2019?“, obwohl es keinen solchen Bericht gibt) und eine, die nach einer Quellenangabe fragt. Lass sie im Assistenten laufen, den du nutzt, notiere „richtig“, „falsch“ und „gab zu, es nicht zu wissen“, und wiederhole das nach jedem Modellwechsel. Das ist deine eigene Messung, du brauchst keine fremden Punktzahlen. Bei intensiver Nutzung lies auch den Beitrag zum [sicheren Umgang mit KI](https://aistepguide.com/de/guides/ki-sicher-nutzen/) und zu den Grenzen des [Kontextfensters](https://aistepguide.com/de/guides/kontextfenster-erklaert/), die bei langen Dokumenten greifen.
+Schreibe zehn Fragen, deren Antworten du schon kennst: vier gängige Fakten, drei entlegene, zwei mit falscher Voraussetzung (ein Bericht, den es nicht gibt) und eine, die nach einer Quellenangabe fragt. Lass sie im Assistenten laufen, den du nutzt, halte richtig, falsch und „gab zu, es nicht zu wissen“ fest, und wiederhole den Test nach einem Modellwechsel. Das ist deine eigene Messung, du brauchst also keinen fremden Wert.
 
-### Typische Fehlermuster
+**Wann das nicht passt:** Beim kreativen Schreiben, bei Fiktion oder beim Brainstorming ist „Erfundenes“ gerade der Zweck, und Prüfen ist sinnlos. Bei Aufgaben mit einem deterministischen Prüfer (Code mit Tests, Rechnungen, die du nachrechnen kannst) lässt du den Prüfer laufen statt einer manuellen Routine.
 
-- Einer Quellenangabe trauen, nur weil sie das Format einer DOI hat.
-- „Bist du sicher?“ fragen und die neue Antwort für geprüft halten.
-- Ein riesiges Dokument einfügen und annehmen, jeder Teil sei gleich stark genutzt worden.
-- Nur die erste Behauptung einer langen Antwort prüfen.
-
-**Wann dieser Rat nicht passt:** Beim kreativen Schreiben, bei Fiktion und beim Brainstorming ist Erfundenes der Sinn der Sache, dort ist Prüfen sinnlos. Gibt es für die Aufgabe einen automatischen Prüfer (Code mit Tests, Rechnungen zum Nachrechnen), lass diesen laufen statt einer manuellen Routine.
+Du möchtest eine druckbare Fassung? Lade unten die kostenlose [Faktencheck-Checkliste für KI](https://aistepguide.com/de/resources/checkliste-ki-faktencheck/) herunter.
 
 ## Das Wichtigste auf einen Blick
 
-- Eine Halluzination ist eine flüssige, selbstsichere Ausgabe, die falsch oder unbelegt ist.
-- Modelle sagen plausiblen Text voraus und können Lücken mit erfundenen Details füllen.
-- Das Risiko steigt bei obskuren Fakten, Zahlen, Quellenangaben und aktuellen Ereignissen.
-- Prüfe Konkretes, öffne Quellen und gleiche wichtige Aussagen gegen.
-- Senke das Risiko, indem du Quelltext lieferst, „Ich weiß es nicht“ erlaubst, Aufgaben eingrenzt und so gründlich prüfst, wie der Einsatz es verlangt.
-
-Du möchtest eine druckbare Fassung? Lade dir unten die kostenlose [Checkliste für den KI-Faktencheck](https://aistepguide.com/de/resources/checkliste-ki-faktencheck/) herunter.
+- Eine Halluzination ist flüssige, selbstsichere Ausgabe, die falsch oder unbelegt ist.
+- Modelle sagen plausiblen Text voraus und können Lücken deshalb mit erfundenen Details füllen.
+- Das Risiko steigt bei entlegenen Fakten, Zahlen, Quellenangaben und jüngsten Ereignissen.
+- Prüfe Einzelheiten, öffne Quellen und gleiche wichtige Aussagen gegen.
+- Verringere das Risiko, indem du Quelltext mitgibst, „Ich weiß es nicht“ erlaubst, Aufgaben eingrenzt und im Verhältnis zum Einsatz prüfst.
 
 **Quellen (geprüft am 2026-12-02)**
 
 - [Survey of Hallucination in Natural Language Generation, Ji et al.](https://arxiv.org/abs/2202.03629)
 - [Calibrated Language Models Must Hallucinate, Kalai und Vempala](https://arxiv.org/abs/2311.14648)
-- [Reduce hallucinations, Anthropic-Doku](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [Reduce hallucinations, Anthropic-Dokumentation](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
 - [OWASP Top 10 for LLM Applications (LLM09 Misinformation)](https://genai.owasp.org/llm-top-10/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
@@ -180,23 +139,23 @@ Du möchtest eine druckbare Fassung? Lade dir unten die kostenlose [Checkliste f
 
 ### Heißt Halluzination, dass die KI lügt?
 
-Nein. Lügen setzt Absicht voraus. Das Modell erzeugt Text, der zu Mustern passt, und manchmal ist dieser Text falsch. Für dich ist die Wirkung ähnlich, deshalb bleibt die Überprüfung wichtig.
+Nein. Lügen setzt Absicht voraus. Das Modell erzeugt Text, der zu Mustern passt, und manchmal ist er falsch. Für dich ist die Wirkung ähnlich, deshalb bleibt das Prüfen wichtig.
 
-### Hören neuere Modelle irgendwann ganz auf zu halluzinieren?
+### Hören neuere Modelle ganz auf zu halluzinieren?
 
-Anbieter arbeiten daran, Halluzinationen zu verringern, aber du solltest nicht davon ausgehen, dass sie verschwunden sind. Behandle jedes Modell als fehlbar und lies die aktuelle Dokumentation zu bekannten Einschränkungen.
+Anbieter arbeiten daran, Halluzinationen zu verringern, aber es ist unklug, davon auszugehen, dass sie verschwunden sind. Rechne bei jedem Modell mit Fehlern und lies in der aktuellen Dokumentation die bekannten Einschränkungen.
 
-### Behebt die Nachfrage „Bist du sicher?“ eine falsche Antwort?
+### Behebt „Bist du sicher?“ eine falsche Antwort?
 
-Nicht verlässlich. Das Modell ändert vielleicht eine richtige Antwort oder verteidigt eine falsche. Besser ist es, nach der Textstelle in deinem Quelltext zu fragen oder die Aussage mit einer unabhängigen Quelle zu prüfen.
+Nicht verlässlich. Das Modell kann eine richtige Antwort ändern oder eine falsche verteidigen. Besser: Lass es die Stelle in deinem Quelltext zitieren oder prüfe die Aussage mit einer unabhängigen Quelle.
 
-### Reicht Websuche, um Halluzinationen zu vermeiden?
+### Reicht die Websuche, um Halluzinationen zu vermeiden?
 
-Sie hilft, ist aber keine Garantie. Der Assistent kann eine Seite falsch verstehen oder eine Quelle nennen, die die Aussage nicht stützt. Öffne die Quellen und lies die betreffende Stelle.
+Sie hilft, ist aber keine Garantie. Der Assistent kann eine Seite falsch lesen oder eine Quelle nennen, die die Aussage nicht stützt. Öffne die Quellen und lies die relevante Stelle.
 
-### Kann ich der KI bei Zusammenfassungen meiner eigenen Dokumente vertrauen?
+### Kann ich KI bei Zusammenfassungen meiner eigenen Dokumente trauen?
 
-Zusammenfassungen von Text, den du selbst lieferst, sind im Allgemeinen weniger riskant als Antworten aus dem Gedächtnis. Fehler kommen trotzdem vor, etwa verlorene Nuancen oder hinzugefügte Details. Prüfe die wichtigsten Punkte stichprobenartig am Original.
+Zusammenfassungen von Text, den du selbst mitgibst, sind meist weniger riskant als Antworten aus dem Gedächtnis, aber Fehler kommen vor, etwa fehlende Nuancen oder hinzugefügte Details. Prüfe die Kernaussagen stichprobenartig am Original.
 
 ---
 AI Step Guide · https://aistepguide.com/de/guides/ki-halluzinationen-erklaert/

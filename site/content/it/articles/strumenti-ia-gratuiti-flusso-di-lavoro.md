@@ -1,7 +1,7 @@
 ---
 id: free-workflow
-title: Strumenti IA gratuiti: un flusso di lavoro completo
-description: Un flusso di lavoro a costo zero che concatena strumenti IA gratuiti per ricerca, bozza, revisione e immagini, con consigli per restare nei limiti.
+title: Strumenti IA gratuiti: checklist di un flusso completo
+description: Una checklist che concatena strumenti IA gratuiti per pianificare, cercare, scrivere, rivedere e illustrare, con registro dei limiti e regola per pagare.
 date: 2026-11-25
 order: 8
 resource: free-workflow
@@ -9,147 +9,99 @@ related: prompts, tokens, rag
 seo_title: Strumenti IA gratuiti: flusso di lavoro dalla A alla Z
 value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
 verified: 2026-12-02
+format: checklist
+opening: command-or-code
 ---
 
-Non servono una pila di abbonamenti a pagamento per lavorare davvero con l'IA. Molti assistenti e strumenti creativi offrono piani gratuiti più che sufficienti per imparare, per progetti personali e per piccole attività. Il trucco non è trovare lo strumento perfetto, ma **concatenarne alcuni nell'ordine giusto** e rispettarne i limiti. Questa guida mostra un flusso ripetibile con gli **strumenti IA gratuiti**, come restare entro le quote e a che cosa fare attenzione.
-
-Una precisazione prima di cominciare: i piani gratuiti cambiano spesso. I prodotti aggiungono limiti, rinominano i piani e a volte tolgono funzioni. Evitiamo volutamente di citare numeri esatti, tranne quelli che trovi nelle pagine ufficiali citate nell'approfondimento, con la data del controllo. Prima di fare affidamento su uno strumento, controlla la sua pagina aggiornata di prezzi e utilizzo.
-
-## Il flusso con gli strumenti IA gratuiti in sintesi
-
 ```
-1 Pianifica  ->  2 Ricerca  ->  3 Bozza  ->  4 Revisione  ->  5 Immagini  ->  6 Pubblica e verifica
+Strumento | Fase | Tipo di limite | Reset | Addestra sui miei dati? | Uso commerciale? | URL fonte | Data verifica
 ```
 
-Ogni fase ha un compito e un piccolo gruppo di tipi di strumento adatti. Nota che le persone restano al comando all'inizio e alla fine: decidi tu che cosa creare e approvi tu ciò che esce.
+Questa riga è l'abitudine più utile di tutta la guida: un **registro dei limiti**, con una riga per ogni strumento gratuito. I piani gratuiti cambiano spesso, quindi la competenza che dura non è memorizzare i numeri, ma controllarli in fretta. Qui sotto trovi l'intero flusso come checklist da spuntare a ogni progetto: pianificare, cercare, scrivere, rivedere, illustrare, pubblicare. Di proposito non citiamo limiti esatti: apri la pagina di ciascun fornitore e annota che cosa dice oggi.
 
-## Fase 1: pianificare (10 minuti)
+## Preparazione: prima di iniziare qualsiasi progetto
 
-Scrivi con parole tue quattro cose: **l'obiettivo** (che cosa deve ottenere il pezzo finito per chi lo legge), **il pubblico**, **il formato** (articolo, copione di un video breve, newsletter, scaletta di slide) e **i vincoli** (lunghezza, scadenza, tono). Incolla tutto in un assistente IA generalista e chiedi una scaletta più un elenco di domande a cui dovresti rispondere. Gli assistenti delle grandi aziende di IA offrono tutti piani gratuiti con limiti giornalieri o periodici. Usarne uno solo per pianificare ti tiene ben dentro quei limiti.
+- [ ] Crea il registro dei limiti (sopra) in un file di testo semplice che controlli tu, così gli appunti si spostano tra strumenti diversi.
+- [ ] Per ogni strumento che pensi di usare, compila la riga dalla pagina ufficiale, non da un blog.
+- [ ] Ricontrolla ogni riga più vecchia di un mese prima di farci affidamento.
+- [ ] Disattiva addestramento o cronologia dove lo strumento lo permette (vedi il gruppo sulla privacy più sotto).
+- [ ] Decidi quale strumento serve a quale fase, così il modello più potente resta per il passaggio difficile.
 
-Applica le abitudini della nostra [guida ai prompt](@guide:prompts): obiettivo chiaro, contesto e formato.
+## Fasi 1 e 2: pianificare e cercare
 
-## Fase 2: ricerca (30 minuti)
+- [ ] Scrivi quattro righe con parole tue: obiettivo, pubblico, formato e vincoli (lunghezza, scadenza, tono).
+- [ ] Incollale in un assistente generico e chiedi una scaletta più le domande a cui deve rispondere. Usa le abitudini della nostra [guida ai prompt](@guide:prompts): obiettivo chiaro, contesto, formato.
+- [ ] Carica fonti affidabili in uno strumento di ricerca basato sui documenti, come NotebookLM di Google: è l'idea del [RAG](@guide:rag) trasformata in prodotto.
+- [ ] Chiedi riassunti, confronti e citazioni **con le posizioni**, poi apri davvero quelle posizioni.
+- [ ] Preferisci le fonti primarie: documentazione ufficiale, articoli scientifici, comunicati delle aziende.
+- [ ] Considera non verificata qualsiasi statistica senza fonte e non pubblicarla. Il [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) è un buon riferimento primario per ragionare sul rischio dell'IA.
+- [ ] Annota la data in cui hai controllato ogni dato che cambia in fretta.
 
-Per leggere e capire le fonti sono molto comodi gli strumenti costruiti attorno ai **tuoi documenti**. [NotebookLM](https://support.google.com/notebooklm/answer/17670842) di Google, per esempio, ti permette di aggiungere fonti e fare domande su di esse, e ha offerto un piano gratuito. È l'idea del [RAG](@guide:rag) confezionata come prodotto. Aggiungi fonti affidabili, poi chiedi riassunti, confronti e citazioni con l'indicazione del punto esatto, così puoi controllarle.
+## Fasi 3 e 4: scrivere e rivedere
 
-Regole per fare ricerca con l'IA:
+- [ ] Dai all'assistente la scaletta, i tuoi appunti e il pubblico; chiedi una sezione alla volta. Richieste brevi e precise consumano meno [token](@guide:tokens).
+- [ ] Incolla un breve campione di tuoi testi e chiedi di imitarne il tono.
+- [ ] Se raggiungi un limite, passa a un altro strumento per la sezione successiva oppure aspetta il reset.
+- [ ] Cambia ruolo in revisione: l'assistente fa da redattore, non da autore. Chiedigli di elencare le affermazioni che richiedono una fonte, trovare le frasi oltre le 25 parole, segnalare il gergo e controllare nomi, date e numeri.
+- [ ] Leggi il testo ad alta voce tu stesso e correggi ciò che suona male.
+- [ ] Passa un normale controllo ortografico e grammaticale.
 
-- Preferisci le **fonti primarie**, come documentazione ufficiale, articoli scientifici e comunicati delle aziende.
-- Chiedi **citazioni e riferimenti a pagina o sezione**, poi aprili davvero.
-- Considera non verificata qualsiasi statistica senza fonte (per ragionare sui rischi dell'IA, un buon riferimento primario è il [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)). Non pubblicarla. Ricorda che i modelli possono inventare: ne parliamo nella guida alle [allucinazioni](@guide:hallucination).
-- Annota la data in cui hai controllato un dato che cambia in fretta.
+## Fasi 5 e 6: immagini e pubblicazione
 
-## Fase 3: bozza (da 30 a 60 minuti)
+- [ ] Controlla licenza e condizioni d'uso per l'impiego commerciale di immagini generate o di modelli grafici.
+- [ ] Aggiungi il testo alternativo alle immagini importanti.
+- [ ] Non generare immagini ingannevoli di persone reali.
+- [ ] Dichiara i contenuti generati con l'IA dove la piattaforma lo richiede o dove i lettori vorrebbero ragionevolmente saperlo.
+- [ ] Verifica fatti e numeri sulle fonti e assicurati che non ci siano informazioni private o riservate.
+- [ ] Clicca ogni link; conferma che le dichiarazioni (uso dell'IA, link di affiliazione) siano presenti.
+- [ ] Fai leggere il testo a una persona, meglio se non soltanto l'autore.
+- [ ] Dopo la pubblicazione annota che cosa hanno chiesto o frainteso i lettori e riportalo nel prossimo piano.
 
-Adesso scrivi la bozza con un assistente. Fornisci la scaletta, i tuoi appunti e il pubblico, poi chiedi una sezione alla volta. Richieste brevi e precise consumano meno [token](@guide:tokens) e restano leggibili. Per mantenere la tua voce, incolla un breve esempio dei tuoi testi e chiedi al modello di imitarne il tono.
+## Far durare i limiti gratuiti
 
-Se raggiungi il limite del piano gratuito, puoi passare a un altro assistente per la sezione successiva oppure tornare quando il limite si azzera. Tieni gli appunti in un semplice file di testo, così puoi spostarti da uno strumento all'altro senza perdere il filo.
+- [ ] Usa lo strumento più piccolo che basta al compito.
+- [ ] Apri una chat nuova per ogni nuovo compito, così il vecchio contesto non si accumula (vedi la [guida alla finestra di contesto](@guide:context)).
+- [ ] Raggruppa le domande in un unico messaggio ben strutturato.
+- [ ] Limita l'output: "cinque punti" oppure "meno di 150 parole".
+- [ ] Tieni una libreria di prompt già collaudati.
+- [ ] Pianifica i lavori pesanti attorno ai reset delle quote.
 
-## Fase 4: revisione (20 minuti)
+## Gruppo privacy
 
-È nella revisione che si costruisce la qualità. Usa l'assistente come redattore, non come autore:
+- [ ] Leggi le impostazioni di privacy di ogni strumento gratuito: i servizi gratuiti possono trattare i dati in modo diverso dai piani a pagamento o aziendali.
+- [ ] Non incollare mai password, elenchi di clienti, bilanci non ancora pubblicati o altro materiale riservato in uno strumento che non hai valutato. Se tratti dati personali di terzi, ricorda che nell'UE si applica il GDPR.
+- [ ] Per il percorso completo delle impostazioni usa la nostra guida sull'[uso sicuro dell'IA](@guide:safety).
 
-- "Elenca le affermazioni di questa bozza che hanno bisogno di una fonte."
-- "Trova le frasi più lunghe di 25 parole e proponi versioni più brevi."
-- "Segnala il gergo che un principiante non conoscerebbe."
-- "Controlla la coerenza di nomi, date e numeri."
+## Approfondimento: che cosa dicono le fonti primarie e quando pagare
 
-Poi rileggi il testo ad alta voce tu stesso. Correggi tutto ciò che suona male. Passa anche un normale controllo ortografico e grammaticale.
+**Controllato il 2026-12-02.** Le pagine di aiuto di Google ora intitolano NotebookLM "Gemini Notebook". La sua [pagina sui limiti d'uso](https://support.google.com/notebooklm/answer/17670842) non indica un numero fisso per il livello gratuito "standard", dice che la quota si rinnova ogni 5 ore fino a un limite settimanale e avverte che i limiti possono cambiare. La [pagina dei piani](https://support.google.com/notebooklm/answer/16213268) indica 100 quaderni per utente e 50 fonti per quaderno senza un piano a pagamento. La [pagina sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) di OpenAI spiega che l'impostazione "Improve the model for everyone" è attiva per impostazione predefinita sugli account personali e si può disattivare mantenendo la cronologia. Per un confronto assistente per assistente c'è il [confronto tra ChatGPT, Claude e Gemini](@guide:compare).
 
-## Fase 5: immagini ed extra (30 minuti)
-
-I piani gratuiti degli strumenti di grafica e dei generatori di immagini con IA possono produrre copertine, schemi e immagini per i social. Tieni a mente queste regole:
-
-- Controlla **licenza e condizioni d'uso** per l'uso commerciale di immagini generate o di modelli.
-- Aggiungi il **testo alternativo** alle immagini importanti, così sono accessibili.
-- Non generare immagini di persone reali in modo ingannevole.
-- Dichiara i contenuti generati con l'IA dove la piattaforma lo richiede o dove i lettori ragionevolmente vorrebbero saperlo.
-
-Spesso un semplice schema disegnato da te con uno strumento di disegno gratuito comunica meglio di un'immagine generata più appariscente.
-
-## Fase 6: pubblicare e verificare
-
-Prima di pubblicare, fai questo breve controllo:
-
-1. Fatti e numeri verificati sulle fonti.
-2. Nessuna informazione privata o riservata.
-3. I link funzionano e portano dove ti aspetti.
-4. Le dichiarazioni sono presenti: uso dell'IA dove serve, link di affiliazione se ce ne sono.
-5. Un'altra persona, meglio se non solo l'autore, ha letto il testo.
-
-Dopo la pubblicazione, annota che cosa hanno chiesto o frainteso i lettori e usalo per il piano successivo.
-
-## Restare entro i limiti gratuiti
-
-Le quote gratuite si misurano di solito in messaggi, token, immagini o minuti per giorno o per periodo. Per farle durare:
-
-1. **Usa lo strumento più piccolo che basta.** Tieni i modelli grandi per i passaggi difficili.
-2. **Apri chat nuove** per i compiti nuovi, così non ti porti dietro il vecchio contesto. Vedi la [guida alla finestra di contesto](@guide:context).
-3. **Raggruppa le domande** in un unico messaggio ben strutturato invece di dieci messaggini.
-4. **Limita la risposta**: chiedi "cinque punti elenco" oppure "meno di 150 parole".
-5. **Costruisci una libreria di prompt** con modelli che funzionano già, per non sprecare tentativi in esperimenti.
-6. **Pianifica intorno agli azzeramenti**: lascia i compiti pesanti al momento in cui la quota si rinnova.
-
-## Privacy sui piani gratuiti
-
-I servizi gratuiti possono trattare i tuoi dati in modo diverso dai piani a pagamento o aziendali. Per esempio, le conversazioni potrebbero essere usate per migliorare i modelli a meno che tu non cambi un'impostazione. Leggi le impostazioni sulla privacy, disattiva l'addestramento o la cronologia dove puoi e non incollare mai password, elenchi di clienti, bilanci non ancora pubblici o altro materiale riservato in uno strumento che non hai valutato. Per un quadro più ampio, vedi la guida su come [usare l'IA in sicurezza](@guide:safety).
-
-## Quando il gratuito non basta
-
-Valuta di pagare solo quando emerge un collo di bottiglia reale e ricorrente, per esempio se raggiungi ogni giorno i limiti su un compito che ti fa guadagnare o risparmiare, oppure se ti servono funzioni come un contesto più ampio, garanzie sulla privacy o la condivisione in team. Paga per quell'unico collo di bottiglia, non per ogni strumento.
-
-## Una settimana di esempio
-
-| Giorno | Attività | Strumenti |
-| --- | --- | --- |
-| Lunedì | Scegliere l'argomento, scaletta, raccogliere le fonti | Assistente + strumento di ricerca basato sui documenti |
-| Martedì | Scrivere le sezioni | Assistente |
-| Mercoledì | Revisione, verifica dei fatti | Assistente come redattore + la tua rilettura |
-| Giovedì | Immagini, impaginazione | Strumento di grafica gratuito |
-| Venerdì | Pubblicare, programmare, annotare i riscontri | Il tuo sito o la tua piattaforma |
-
-## Approfondimento per esperti: registro dei limiti e regola decisionale
-
-I piani gratuiti sono un bersaglio mobile, quindi la competenza che dura è saperli controllare in fretta. Questa guida descrive il flusso di lavoro, non confronta i singoli prodotti.
-
-**Cosa dicono le fonti primarie (controllate il 2026-12-02).** Le pagine di aiuto di Google ora intitolano NotebookLM "Gemini Notebook". La [pagina sui limiti d'uso](https://support.google.com/notebooklm/answer/17670842) non indica un numero fisso per il livello gratuito "standard", dice che la quota si rinnova ogni 5 ore fino a un limite settimanale e avverte che i limiti possono cambiare. La [pagina dei piani](https://support.google.com/notebooklm/answer/16213268) indica 100 quaderni per utente e 50 fonti per quaderno senza un piano a pagamento. La [pagina di OpenAI sui controlli dei dati](https://help.openai.com/en/articles/7730893-data-controls-faq) dice che l'impostazione "Improve the model for everyone" è attiva di default sugli account personali e può essere disattivata mantenendo la cronologia.
-
-**Un registro dei limiti (copia e compila, una riga per strumento).**
-
-```
-Strumento | Usato per (fase) | Tipo di limite (messaggi/calcolo/immagini) | Periodo di azzeramento | Addestra sui miei dati? | Uso commerciale OK? | URL della fonte | Data del controllo
-[nome] | [ricerca] | [dalla pagina ufficiale] | [dalla pagina] | [sì/no/impostazione] | [secondo i termini] | [url] | [data]
-```
-
-Ricontrolla ogni riga più vecchia di un mese prima di farci affidamento.
-
-**Regola decisionale: quando pagare.** Paga solo se valgono tutte e tre le condizioni: lo stesso limite ti blocca almeno una volta alla settimana, il compito ti fa guadagnare o risparmiare e nessuna alternativa gratuita copre quella fase. Altrimenti ruota gli strumenti per fase. Il compromesso: ruotare costa tempo di copia e incolla e significa che gli appunti devono vivere in un file semplice che controlli tu.
+**Regola per decidere quando pagare.** Paga solo se valgono tutte e tre: lo stesso limite ti blocca almeno una volta alla settimana, il lavoro ti fa guadagnare o risparmiare denaro e nessuna alternativa gratuita copre quella fase. Altrimenti ruota gli strumenti per fase. Il compromesso: ruotare costa tempo di copia e incolla e obbliga a tenere gli appunti in un file semplice che controlli tu.
 
 **Trappole**
 
-- Fidarsi del limite citato da un blog. I numeri invecchiano in poche settimane: apri la pagina del fornitore.
-- I pulsanti di feedback possono cambiare ciò che è idoneo all'addestramento su alcuni servizi. Leggi la pagina delle impostazioni, non solo il nome dell'interruttore.
+- Fidarsi del limite citato da un blog: i numeri invecchiano in poche settimane.
+- I pulsanti di feedback possono cambiare ciò che è idoneo all'addestramento in alcuni servizi: leggi la pagina delle impostazioni, non solo il nome dell'interruttore.
 - Mescolare materiale di clienti in un account consumer gratuito.
-- Pubblicare un numero prodotto dall'assistente senza aprire la sua fonte.
+- Pubblicare un numero prodotto dall'assistente senza aprirne la fonte (vedi le [allucinazioni dell'IA](@guide:hallucination)).
 
-**Quando questi consigli NON valgono.** Se lavori con un account aziendale o scolastico, valgono i termini e i controlli sui dati dell'organizzazione al posto delle regole consumer qui sopra, e conviene chiedere all'amministratore. I team che hanno bisogno di tracciabilità o di limiti garantiti dovrebbero guardare ai piani business.
+**Quando questi consigli NON valgono.** Se lavori con un account aziendale o scolastico, i termini e i controlli dei dati dell'organizzazione sostituiscono le regole consumer descritte qui: chiedi al tuo amministratore. I team che hanno bisogno di tracce di audit o di limiti garantiti dovrebbero guardare ai piani business.
+
+Scarica qui sotto la [checklist gratuita del flusso di lavoro](@res:free-workflow) e riutilizzala a ogni progetto.
 
 ## Punti chiave
 
-- Concatena gli strumenti per fasi: pianifica, ricerca, bozza, revisione, immagini, pubblicazione.
-- Usa strumenti basati sui documenti per la ricerca e verifica con le fonti primarie.
+- Concatena gli strumenti per fase: pianificare, cercare, scrivere, rivedere, illustrare, pubblicare.
+- Tieni un registro dei limiti compilato dalle pagine ufficiali e ricontrollalo ogni mese.
 - Considera l'IA un aiuto per bozza e revisione, non una fonte di verità.
-- I piani gratuiti cambiano, quindi controlla tu limiti e condizioni.
-- Proteggi la privacy e dichiara l'uso dell'IA dove opportuno.
-
-Scarica qui sotto la [checklist gratuita del flusso di lavoro](@res:free-workflow) e riusala per ogni progetto.
+- Paga per un collo di bottiglia provato, non per ogni strumento.
+- Proteggi la privacy e dichiara l'uso dell'IA quando è opportuno.
 
 ### Fonti (controllate il 2026-12-02)
 
-- [Gemini Notebook (NotebookLM): limiti d'uso](https://support.google.com/notebooklm/answer/17670842)
-- [Gemini Notebook (NotebookLM): piani](https://support.google.com/notebooklm/answer/16213268)
-- [OpenAI, Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [Limiti d'uso di Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/17670842)
+- [Piani di Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/16213268)
+- [OpenAI, Controlli dei dati in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Domande frequenti

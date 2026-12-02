@@ -4,7 +4,7 @@
 
 Vì sao cùng một AI, người này nhận được câu trả lời sắc gọn dùng ngay, còn người kia nhận về một đoạn nhạt nhẽo? Thường thì mô hình giống nhau, khác nhau nằm ở prompt. Prompt là đoạn văn bản bạn đưa cho mô hình để nói bạn muốn gì. Prompt hay không phải câu thần chú, mà là **chỉ dẫn rõ ràng kèm đủ ngữ cảnh**, đúng thứ bạn sẽ đưa cho một đồng nghiệp mới giỏi việc nhưng chưa biết gì về hoàn cảnh của bạn.
 
-Thay vì liệt kê quy tắc, bài này lấy **một prompt yếu rất điển hình**, mổ xẻ từng dòng rồi dựng lại. Mỗi lần sửa gắn với một thói quen bạn dùng lại được. Đây là bài cho người dùng hằng ngày; nếu bạn xây sản phẩm hoặc muốn danh mục kỹ thuật (chain of thought, đánh giá, đầu ra có cấu trúc), hãy đọc tiếp hướng dẫn prompt engineering.
+Thay vì liệt kê quy tắc, bài này lấy **một prompt yếu rất điển hình**, mổ xẻ từng dòng rồi dựng lại. Mỗi lần sửa gắn với một thói quen bạn dùng lại được. Đây là bài cho người dùng hằng ngày; nếu bạn xây sản phẩm hoặc muốn danh mục kỹ thuật (chain of thought, đánh giá, đầu ra có cấu trúc), hãy đọc tiếp [hướng dẫn prompt engineering](https://aistepguide.com/vi/guides/cach-viet-prompt-chatgpt-gemini-claude/).
 
 ## Ca bệnh: một prompt yếu (ví dụ)
 

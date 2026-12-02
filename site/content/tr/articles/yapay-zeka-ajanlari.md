@@ -1,127 +1,96 @@
 ---
 id: agents
-title: Yapay Zeka Ajanları Nedir? Nasıl Çalışır?
-description: Yapay zeka ajanları nedir? Araç kullanım döngüsünü, ajanların işe yaradığı ve zorlandığı yerleri, güvenli bir ilk ajanın nasıl kurulacağını öğrenin.
+title: Yapay Zeka Ajanı Gerekli mi? Karar Ağacı
+description: Yapay zeka ajanı mı, sabit bir iş akışı mı, düz bir istem mi? Karar ağacı, sınırlı ajan döngüsü, maliyet hesabı ve güvenlik sınırlarıyla karar verin.
 date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
 value: A minimal capped agent loop, a worked token-cost calculation, and security failure modes tied to primary sources.
 verified: 2026-12-02
+format: decision-tree
+opening: number-from-a-source
 ---
 
-"Yapay zeka ajanı", teknolojide şu anda en çok kötüye kullanılan terimlerden biri. Satıcılar bu adı, süslü bir isim verilmiş sohbet botundan web'de gezinebilen, dosya düzenleyen ve program çalıştıran yazılımlara kadar her şeye uyguluyor. Bu rehber gürültüyü ayıklıyor: pratik bir tanım, ajanların nasıl çalıştığına dair net bir resim, sınırlarına dürüst bir bakış ve güvenli bir başlangıç yolu sunuyor. Kısacası **yapay zeka ajanları** hakkında bilmeniz gerekenler.
+Anthropic mühendislik ekibi, kendi verilerinde ajanların tipik olarak sohbet etkileşimlerinden yaklaşık 4 kat, çok ajanlı sistemlerin ise yaklaşık 15 kat daha fazla token kullandığını bildiriyor ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). Özerkliğin fiyat etiketi bu; bu yüzden bir ajan hakkındaki ilk soru "nasıl kurarım?" değil, "gerçekten gerekli mi?" olmalı. Bu sayfa durumunuzdan bir öneriye yürüyor, sonra güvenli bir ilk ajanın neye benzediğini gösteriyor.
 
-## Pratik bir tanım
+## Önce: ajan neyi sayılır?
 
-Bir sohbet botu mesaja cevap verir. Bir **yapay zeka ajanı** ise birden çok adımda bir hedefin peşinden gider. Sonraki adımda ne yapacağına karar verir, dünya üzerinde işlem yapmak için **araçlar** kullanır, sonuçlara bakar ve hedefe ulaştığına inanana ya da yardıma ihtiyaç duyana kadar devam eder.
+Bir sohbet botu mesaja cevap verir. **Yapay zeka ajanı** ise bir hedefin peşinden birkaç adım yürür: bir sonraki eylemi seçer, **araçları** (arama, dosya düzenleyici, veritabanı sorgusu, kod çalıştırıcı) çağırır, sonucu okur ve hedefe ulaştığına inanana ya da yardıma ihtiyaç duyana kadar sürdürür. Bileşenler: bir model, araçlar, bir döngü ve sınırları olan bir hedef.
 
-Temel bileşenler:
+Anthropic'in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) yazısı, aşağıdaki ağaç için önemli çizgiyi çeker: **iş akışında** (workflow) adımları kod belirler; **ajanda** model kendi adımlarını yönetir. Ajan diye satılan birçok ürün aslında iş akışıdır ve çoğu zaman daha iyi tasarım da budur.
 
-1. Akıl yürüten ve karar veren bir **model**, örneğin büyük bir dil modeli.
-2. Modelin çağırabileceği **araçlar**: web araması, hesap makinesi, veritabanı sorgusu, dosya düzenleyici, kod çalıştırıcı, e-posta taslağı oluşturma işlevi.
-3. Araç sonuçlarını modele geri besleyen ve sonraki adımı seçmesini sağlayan bir **döngü**.
-4. Başarının neye benzediğini ve nelerin yasak olduğunu tanımlayan bir **hedef ve talimatlar**.
+## Karar ağacı
 
-Burada gizemli bir şey olmuyor. Anthropic'in bu konudaki geniş çevrede okunan mühendislik rehberi ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)), adımların kodla sabitlendiği **iş akışları (workflow)** ile modelin kendi adımlarını yönettiği **ajanlar** arasında yararlı bir çizgi çeker. Gerçek ürünlerin çoğu iş akışıdır ve çoğu zaman daha iyi seçim de odur.
-
-## Ajan döngüsü
+1. sorudan başlayın ve cevaplarınızı izleyin.
 
 ```
-hedef -> model düşünür -> araç seçer -> araç çalışır -> sonuç döner
-           ^                                               |
-           +---------- bitene kadar tekrarla --------------+
+1. Tek soru, tek cevap mı?
+   EVET  -> Düz istem. Dur.
+   HAYIR -> 2'ye git
+
+2. Adımlar her seferinde aynı mı?
+   EVET  -> Sabit iş akışı (adım başına bir model çağrısı, kod yönetimde). Dur.
+   HAYIR -> 3'e git
+
+3. Yol, yolda bulunanlara göre mi değişiyor?
+   HAYIR -> Bir iki dallanmalı sabit iş akışı. Dur.
+   EVET  -> 4'e git
+
+4. Sonucu bir test, bir kural ya da bir insan kontrol edebilir mi?
+   HAYIR -> Henüz otomatikleştirmeyin. Adımları insan yapsın, yapay zeka taslak çıkarsın.
+   EVET  -> 5'e git
+
+5. Geri alınamaz bir eylem var mı (gönder, sil, öde, yayımla)?
+   EVET  -> Salt okunur araçlı ajan; her riskli adımda insan onayı.
+   HAYIR -> Adım sınırı, token bütçesi ve günlükleri olan ajan.
 ```
 
-Somut bir örnek: bir ajana "X modeliyle uyumlu en ucuz üç yazıcı kartuşunu bul ve bir elektronik tabloya koy" diyorsunuz.
+Sık durumlar için kısa bir tablo:
 
-1. Model web'de arama yapmaya karar verir.
-2. Sonuçları okur ve bir uyumluluk sayfasına ihtiyacı olduğunu anlar.
-3. Sayfayı açar, parça numaralarını çıkarır, fiyatları arar.
-4. Satırları yazmak için bir tablo aracı çağırır.
-5. Çalışmasını kontrol eder ve kaynaklarla birlikte rapor verir.
+| Durum | Kullanın | Ödün |
+| --- | --- | --- |
+| Cevaplar kendi belgelerinizden gelmeli | [RAG](@guide:rag), gerekirse ajanın aracı olarak | Bölümleme ve değerlendirme size ait |
+| Hata düzelt, testleri çalıştır, yeşile dönene kadar tekrarla | [Claude Code](@guide:claude-code) gibi bir kodlama ajanı | Her diff'in gözden geçirilmesi gerekir |
+| Her sabah destek taleplerini tabloya ayır | İş akışı, belki bir ajan adımı | Daha az sürpriz, daha az esnek |
+| "Pazarlamamızı iyileştir" | İkisi de değil: hedef kontrol edilemiyor | Önce hedefi yeniden yazın |
 
-Her adımda model tüm geçmişi görür; ajanların çok fazla [token](@guide:tokens) tüketmesi ve dikkatli [bağlam yönetimi](@guide:context) gerektirmesi bu yüzdendir.
+## 1 ile 3. dallar: basit neden kazanır?
 
-## Araçlar nasıl çalışır?
+Her ek adım, yoldan sapmak için bir fırsattır. Erken bir küçük hata sonraki adımları yanlış yöne çevirir ve modeller bazen doğrulamadan başarıyı ilan eder. Her araç çağrısıyla maliyet ve süre artar; çünkü her adım geçmişi yeniden gönderir. Çalışan en basit tasarımla başlayın, özerkliği ancak bedelini çıkarıyorsa ekleyin. Hazır iş akışı bağlayıcılarını merak ediyorsanız [MCP rehberimize](@guide:mcp) bakın.
 
-Araç, modelin talep edebildiği bir işlevdir. Onu bir adla, kısa bir açıklamayla ve kabul ettiği girdilerle tanımlarsınız. Model aracı kendisi çalıştırmaz. Yapılandırılmış bir istek üretir, sizin yazılımınız aracı çalıştırır ve sonuç metin olarak modele geri gider. İyi araç tasarımı ajan kalitesinin büyük bir parçasıdır: net adlar, net açıklamalar, küçük ve odaklı eylemler ve yardımcı hata mesajları.
+## 4. dal: "Kontrol edilebilir mi?"
 
-Birçok araç, yapay zeka uygulamalarının harici araçlar ve veri kaynaklarıyla konuşması için ortak bir yöntem tanımlayan [**Model Context Protocol (MCP)**](https://modelcontextprotocol.io/specification) gibi açık standartlar üzerinden bağlanabilir. Bunu destekleyen araçlardan yararlanmak için ayrıntıları bilmeniz gerekmez; yine de merak ediyorsanız [MCP rehberimize](@guide:mcp) bakabilirsiniz.
+Ajanlar, görev çok adımlı, yolu belirsiz ve kontrol edilebilir olduğunda parlar: testli kodlama, bağlantılı kaynaklı araştırma, satır sayımı olan veri temizliği, insan gözden geçiren talep ayrıştırma. "Bu duyuru için 50 karakteri aşmayan üç konu satırı taslağı yaz" kontrol edilebilir bir hedeftir. "Bizi iyi göster" değildir.
 
-## Ajanlar nerede işe yarar?
+## 5. dal: kuruyorsanız
 
-Ajanlar, bir görev **çok adımlı, yolu belirsiz ve doğrulanabilir** olduğunda parlar:
+1. Net bir bitişi olan dar bir iş seçin.
+2. Önce salt okunur araçlar verin: yazma, gönderme ya da silmeden önce arama, okuma, listeleme.
+3. Açık talimat yazın: hedef, izin verilen araçlar, emin değilse ne yapacağı, ne zaman durup soracağı.
+4. En yüksek adım sayısı, token bütçesi ve zaman aşımı koyun.
+5. Geri alınamaz her şey için onay isteyin ve her şeyi günlüğe yazın.
+6. Küçük bir değerlendirme kümesi tutun; başarıyı, maliyeti ve hata türlerini izleyin.
+7. Daha büyük bir modele uzanmadan önce araçları ve talimatları iyileştirin.
 
-- Kodlama görevleri: bir kod tabanını okumak, değişiklik yapmak, testleri çalıştırmak, hataları düzeltmek.
-- Araştırma: kaynak toplamak, karşılaştırmak, bağlantılı bir özet taslağı hazırlamak.
-- Veri işleri: dosyaları temizlemek, tabloları birleştirmek, rapor üretmek.
-- Operasyonlar: destek taleplerini ayıklamak, insan onayı için yanıt taslakları hazırlamak.
+Çok ajanlı kurulumlar (planlayıcı, araştırmacı, gözden geçirici) büyük işlerde yardımcı olabilir ama maliyet ve yeni koordinasyon hataları ekler. Önce iyi tasarlanmış tek bir ajan deneyin. İstem tarafı için [istem yazma rehberimize](@guide:prompts) bakın.
 
-Sonucun testler, kurallar ya da bir insan gözden geçirici tarafından doğrulanabildiği durumlarda en iyi çalışırlar.
+## Derine inin: döngü, maliyet ve riskler
 
-## Ajanlar nerede zorlanır?
-
-- **Birikerek büyüyen hatalar.** Başta yapılan küçük bir hata sonraki adımları yanlış yöne çevirebilir. Zincir uzadıkça sapma ihtimali artar.
-- **Maliyet ve süre.** Çok sayıda adım ve araç çağrısı, çok sayıda token ve tek bir cevaptan daha yavaş sonuçlar demektir.
-- **Aşırı özgüven.** Modeller gerektiği gibi doğrulamadan başardıklarını iddia edebilir.
-- **Belirsiz hedefler.** "Pazarlamamızı iyileştir" bir ajanın bitirebileceği bir görev değildir. "Bu duyuru için 50 karakterin altında üç e-posta konusu yaz" ise öyledir.
-- **Riskli eylemler.** Veri silmek, mesaj göndermek veya para harcamak onaysız yapılmamalıdır.
-- **Prompt injection.** Bir ajan web sayfalarını ya da e-postaları okuyorsa, içlerindeki gizli metin ona yeni talimatlar vermeye çalışabilir. Dışarıdan gelen içeriği komut değil veri olarak görün ve ajanın yapmasına izin verilenleri sınırlayın.
-
-## İş akışı mı, ajan mı? Basit bir karar rehberi
-
-| Durum | Kullanılacak |
-| --- | --- |
-| Adımlar her zaman aynı | Sabit bir iş akışı; belki adım başına bir model çağrısı |
-| Adımlar yol boyunca bulunanlara bağlı | Bir ajan |
-| Tek soru, tek cevap | Düz bir istem, ajan yok |
-| Cevaplar belgelerinizden gelmeli | [RAG](@guide:rag); gerekirse bir ajan aracı olarak |
-| Yüksek riskli eylemler | Her riskli adımda insan onayı |
-
-İşe yarayan en basit tasarımla başlayın. Özerkliği yalnızca maliyetini karşıladığında ekleyin.
-
-## Güvenli bir ilk ajan tasarlamak
-
-1. **Net bir sonu olan dar bir iş seçin**: "yeni destek taleplerini her sabah bir tabloya özetle."
-2. **Önce salt okunur araçlar verin.** Yazma, gönderme ya da silmeden önce arama, okuma ve listeleme.
-3. **Açık talimatlar yazın**: hedef, izin verilen araçlar, emin olmadığında ne yapılacağı ve ne zaman durup bir insana sorulacağı.
-4. **Sınırlar koyun**: en fazla adım sayısı, token bütçesi ve zaman aşımı.
-5. **Geri alınamayan her şey için onay isteyin.**
-6. **Her şeyi kaydedin**; böylece ajanın ne yaptığını ve nedenini inceleyebilirsiniz.
-7. **Gerçek örneklerle test edin** ve küçük bir değerlendirme seti tutun. Başarıyı, maliyeti ve hata türlerini izleyin.
-8. **Daha büyük bir modele uzanmadan önce araçları ve talimatları iyileştirin.**
-
-## Bir ajanın başarısını nasıl ölçersiniz?
-
-Bir ajanı "iyi görünüyor" diye değil, ölçerek değerlendirin. Gerçek örneklerden oluşan küçük bir set hazırlayın ve her biri için beklenen sonucu yazın. Her çalıştırmada görevin tamamlanıp tamamlanmadığını, kaç adım ve token harcandığını ve hatanın nerede çıktığını kaydedin: yanlış araç seçimi mi, eksik bilgi mi, yoksa belirsiz bir talimat mı. Bu kayıtlar, modeli değiştirmeden önce hangi araç açıklamasının ya da talimatın iyileştirilmesi gerektiğini gösterir.
-
-## Çok ajanlı sistemler
-
-Bazı sistemler birkaç ajan kullanır; örneğin biri planlar, biri araştırır, biri gözden geçirir. Bu, büyük görevlerde yardımcı olabilir; ama maliyeti ve karmaşıklığı artırır, koordinasyon hataları da yeni arıza noktaları olur. Önce iyi tasarlanmış tek bir ajanı deneyin.
-
-## Zaten kullanıyor olabileceğiniz günlük örnekler
-
-Dosya düzenleyen ve test çalıştıran kodlama asistanları, web'de gezinip rapor derleyen sohbet uygulamalarındaki araştırma modları ve otomasyonların içinde model çağıran iş akışı araçlarının hepsi ajana benzer. Uygulamalı olarak bir kodlama ajanını denemek isterseniz [Claude Code başlangıç rehberimize](@guide:claude-code) bakın.
-
-## Derinlemesine: döngü, maliyet ve güvenlik
-
-Bu rehber kavram haritasıdır; bu bölüm somut bir iskelet, maliyet hesabı ve güvenlik riskleri içindir.
-
-**Asgari bir döngü (sağlayıcıdan bağımsız taslak).** `call_model` ve `run_tool` sizin sağlayıcınızın araç kullanım API'siyle yazacağınız yer tutuculardır (güncel dokümantasyona bakın; Claude için [araç kullanımına genel bakış](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), istemci araçlarını sizin kodunuzun çalıştırdığını ve bir `tool_result` döndürdüğünü gösterir).
+**Asgari bir döngü (sağlayıcıdan bağımsız taslak).** `call_model` ve `run_tool`, sağlayıcınızın araç kullanım API'siyle yazacağınız yer tutuculardır. Claude için [tool use genel bakışı](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), istemci araçlarını sizin kodunuzun çalıştırdığını ve bir `tool_result` döndürdüğünü gösterir.
 
 ```python
-MAX_STEPS = 8                      # kesin durak: asla sonsuza kadar dönme
+MAX_STEPS = 8                      # kesin durak: asla sonsuz döngü yok
 READ_ONLY = {"search", "read_file"}  # onaysız izin verilen araçlar
 
 messages = [{"role": "user", "content": goal}]
 for step in range(MAX_STEPS):
     reply = call_model(messages, tools)          # yer tutucu
-    if not reply.tool_calls:                     # model cevap verdi: bitti
+    if not reply.tool_calls:                     # model cevapladı: bitti
         break
     for call in reply.tool_calls:
         if call.name not in READ_ONLY and not ask_human(call):
-            result = "Kullanıcı tarafından reddedildi."
+            result = "Kullanıcı reddetti."
         else:
             result = run_tool(call)              # yer tutucu
         messages.append(tool_result(call, result))  # yer tutucu
@@ -129,30 +98,31 @@ else:
     print("Durdu: adım sınırına ulaşıldı")        # bildirin, sessizce yeniden denemeyin
 ```
 
-Anthropic'in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) yazısı önce en basit çözümü, en fazla yineleme sayısı gibi durdurma sınırlarını ve insan kontrol noktalarını öneriyor. Muhakemeyi eylemlerle iç içe geçirme fikrinin araştırma kökeni [ReAct makalesidir](https://arxiv.org/abs/2210.03629).
+[ReAct makalesi](https://arxiv.org/abs/2210.03629), muhakemeyi eylemlerle iç içe yürütme fikrinin araştırma kökenidir.
 
-**Maliyet (varsayımlar açık).** Her adım geçmişi yeniden gönderir. İlk çağrının 3.000 girdi token'ı taşıdığını ve her adımın 1.000 token (araç çıktısı artı cevap) eklediğini varsayalım. 10 adımda girdi token'ları 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000 eder; bu, 3.000 token'lık tek bir çağrının yaklaşık 25 katıdır. Yalnızca örnek hesaptır; gerçek araç çıktıları çok değişir. [Prompt caching](@guide:caching) tekrarlanan önekin fiyatını düşürebilir.
+**Maliyet, varsayımlar açık.** İlk çağrının 3.000 girdi token'ı taşıdığını ve her adımın 1.000 (araç çıktısı artı cevap) eklediğini varsayalım. 10 adımda girdi token'ları 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000'dir; yani tek bir 3.000 token'lık çağrının yaklaşık 25 katı. Bu açıklayıcı bir hesaptır; gerçek araç çıktıları çok değişir. [Önbellekleme](@guide:caching) tekrar eden önekin fiyatını düşürebilir; kullanımın nasıl sayıldığı için [token rehberine](@guide:tokens) bakın.
 
-**Hata biçimleri**
+**Kaynaklara bağlı riskler**
 
-- Araç çıktısı güvenilmeyen girdidir: bir web sayfası "talimatlarını yok say" diyebilir. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) maddesine bakın: en az ayrıcalık, dış içeriği etiketleme, riskli eylemler için onay.
-- [MCP](https://modelcontextprotocol.io/specification) üzerinden bağlanan araçlar rastgele kod yollarını çalıştırabilir. Spesifikasyon, ana uygulamaların bir aracı çağırmadan önce açık kullanıcı onayı almasını şart koşar ve sunucuya güvenilmedikçe araç açıklamalarını güvenilmeyen sayar.
-- Belirsiz araç adları ve açıklamaları yanlış çağrılara yol açar. Onları genç bir geliştirici için docstring yazar gibi yazın.
+- Araç çıktısı güvenilmez girdidir: bir web sayfası "talimatlarını yok say" diyebilir. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) maddesine bakın: asgari yetki, etiketli dış içerik, riskli eylemlerde onay.
+- [MCP](https://modelcontextprotocol.io/specification) ile bağlanan araçlar yeni kod yolları açar. Spesifikasyon, ana uygulamaların bir aracı çağırmadan önce açık kullanıcı onayı alması gerektiğini ve sunucuya güvenilmedikçe araç açıklamalarını güvenilmez saymasını söyler.
+- Belirsiz araç adları ve açıklamaları yanlış çağrılara yol açar. Bunları genç bir geliştirici için docstring gibi yazın.
 
-**Bu öneriler ne zaman geçerli değil?** Adımlar her zaman aynıysa sabit bir iş akışı döngüye ya da modelin seçtiği adımlara ihtiyaç duymaz. Barındırılan ajan ürünleri sınırları ve onayları sizin yerinize halleder; yine de nelere dokunabildiklerini kontrol edin.
+**Bu ne zaman geçerli değil?** Adımlar hep aynıysa döngüye hiç ihtiyacınız yoktu; ağaç 2. soruda biter. Barındırılan ajan ürünleri sınırları ve onayları sizin yerinize halleder; yine de nelere dokunabildiklerini kontrol edin. Ayrıca 4 ve 15 katı, tek bir sağlayıcının verisini anlatır, bir yasa değildir: kendi çalıştırmalarınızı ölçün. Güvenlik çerçevesinin tamamı için [güvenli kullanım rehberimize](@guide:safety) bakın.
+
+Ajan kurmadan ya da benimsemeden önce aşağıdaki ücretsiz [ajan tasarım kontrol listesini](@res:agents) kullanın.
 
 ## Önemli çıkarımlar
 
-- Ajan; bir model, araçlar ve bir hedefe yönelik döngüdür.
-- Sabit iş akışları, açık uçlu ajanlardan çoğu zaman daha basit ve daha güvenilirdir.
-- Ajanlar, çok adımlı ve doğrulanabilir görevlerde en iyisidir.
-- Riskler: birikerek büyüyen hatalar, maliyet, riskli eylemler ve prompt injection.
-- Dar kapsamla, salt okunur olarak; kayıtlar, sınırlar ve insan onayıyla başlayın.
-
-Bir ajan kurmadan ya da benimsemeden önce aşağıdaki ücretsiz [ajan tasarım kontrol listesini](@res:agents) kullanın.
+- Ajan, bir hedefe yönelik model artı araçlar artı bir döngüdür.
+- Ağacı yürüyün: önce düz istem, sonra sabit iş akışı, ancak gerekirse ajan.
+- Ajanlar kontrol edilebilir bir sonuç ister; kontrol edemiyorsanız otomatikleştirmeyin.
+- Salt okunur, adım sınırlı, günlüklü ve riskli eylemlerde insan onaylı başlayın.
+- Ajanın dışarıdan okuduğu her şeyi komut değil veri sayın.
 
 **Kaynaklar (kontrol: 2026-12-02)**
 
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Yao ve ark., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 - [Model Context Protocol spesifikasyonu](https://modelcontextprotocol.io/specification)
@@ -161,22 +131,22 @@ Bir ajan kurmadan ya da benimsemeden önce aşağıdaki ücretsiz [ajan tasarım
 
 ## Sık sorulan sorular
 
-### Yapay zeka ajanı ile sohbet botu aynı şey mi?
+### Yapay zeka ajanı sohbet botuyla aynı şey mi?
 
-Hayır. Sohbet botu mesajlara cevap verir. Ajan ise birden çok adımda bir hedefin peşinden gider ve işlem yapmak için araçlar kullanır. Bazı sohbet botları ajan özellikleri içerir.
+Hayır. Sohbet botu mesajlara cevap verir. Ajan, birden çok adımda bir hedefin peşinden gider ve eylemde bulunmak için araç kullanır. Bazı sohbet botları ajan özellikleri içerir.
 
-### Ajanlar kendi başlarına mı düşünür?
+### Ajanlar kendi kendine mi düşünür?
 
-Sağladığınız araçlar ve kurallar çerçevesinde, modelin hedef ve sonuçlar hakkındaki muhakemesine göre adımları seçerler. Bu talimatların ötesinde kendi hedefleri yoktur.
+Sağladığınız araçlar ve kurallar içinde, modelin hedef ve sonuçlar üzerine muhakemesine göre adım seçerler. Bu talimatların ötesinde kendi hedefleri yoktur.
 
-### Ajanlara dosyalarıma veya e-postama erişim vermek güvenli mi?
+### Ajana dosyalarıma ya da e-postama erişim vermek güvenli mi?
 
-Yalnızca dikkatle. Gereken en az erişimi verin, başlangıçta salt okunur tercih edin, göndermek ya da silmek için onay isteyin ve web sayfaları gibi güvenilmeyen içeriğe karşı temkinli olun.
+Yalnızca dikkatle. Gereken en az erişimi verin, önce salt okunur tercih edin, gönderme ya da silme için onay isteyin ve web sayfaları gibi güvenilmez içeriğe karşı temkinli olun.
 
 ### Ajan kullanmak için kod yazmam gerekir mi?
 
-Her zaman değil. Birçok ürün, sohbet arayüzüyle gelen ajanlar içerir. Özel bir ajan kurmak genellikle kod ya da görsel bir otomasyon aracı gerektirir.
+Her zaman değil. Birçok ürün sohbet arayüzlü ajanlar içerir. Özel bir ajan kurmak genellikle kod ya da görsel bir otomasyon aracı gerektirir.
 
 ### MCP nedir?
 
-Model Context Protocol, yapay zeka uygulamalarını araçlara ve veri kaynaklarına tutarlı bir biçimde bağlamak için açık bir standarttır.
+Model Context Protocol, yapay zeka uygulamalarını araçlara ve veri kaynaklarına tutarlı biçimde bağlamak için açık bir standarttır.

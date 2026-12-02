@@ -2,7 +2,7 @@
 <p>!<a href="/img/resources/cheat-sheet-token.svg">Token đầu vào tăng dần theo từng lượt chat|Ví dụ: báo cáo 3.000 token và ba câu hỏi ngắn. Minh họa, không phải số đo thực tế.</a></p>
 <p>Bài này đi qua sáu lầm tưởng về token. Mỗi lầm tưởng có sự thật, một phép đếm bạn lặp lại được và cách tự kiểm tra. Checklist in được nằm ở cuối bài.</p>
 <h2 id="trước-hết-token-là-gì">Trước hết, token là gì</h2>
-<p>Token là một mẩu văn bản mà mô hình đọc hoặc viết. Nó có thể là cả một từ, một phần của từ, một dấu câu hoặc một đoạn mã. Một chương trình gọi là tokenizer cắt văn bản của bạn thành các mẩu này trước khi mô hình nhìn thấy. Xem hướng dẫn LLM dễ hiểu để biết nó nằm ở đâu.</p>
+<p>Token là một mẩu văn bản mà mô hình đọc hoặc viết. Nó có thể là cả một từ, một phần của từ, một dấu câu hoặc một đoạn mã. Một chương trình gọi là tokenizer cắt văn bản của bạn thành các mẩu này trước khi mô hình nhìn thấy. Xem <a href="/vi/guides/llm-la-gi/">hướng dẫn LLM dễ hiểu</a> để biết nó nằm ở đâu.</p>
 <p>Với tiếng Anh thông thường, một quy tắc gần đúng đủ dùng để lên kế hoạch:</p>
 <table><thead><tr><th>Mục</th><th>Số token xấp xỉ</th></tr></thead><tbody><tr><td>1 token</td><td>khoảng 4 ký tự hoặc 0,75 từ</td></tr><tr><td>100 từ</td><td>130 đến 140</td></tr><tr><td>1 trang (500 từ)</td><td>650 đến 700</td></tr><tr><td>1.000 từ</td><td>1.300 đến 1.400</td></tr></tbody></table>
 <p>Đây là số ước lượng. Số chính xác phụ thuộc mô hình, vì mỗi dòng mô hình có tokenizer riêng.</p>
@@ -38,7 +38,7 @@
 <p><strong>Tokenizer khác nhau.</strong> Cùng một văn bản cho số đếm khác nhau ở các mô hình khác nhau, nên ngân sách dựa trên một tokenizer có thể lệch ở tokenizer khác. Hãy đếm bằng tokenizer của mô hình bạn sẽ gọi.</p>
 <p><strong>Caching đổi giá của phần đầu vào lặp lại.</strong> Nếu bạn gửi cùng chỉ dẫn hoặc tài liệu dài ở mọi lệnh gọi, <a href="/vi/guides/prompt-caching-la-gi/">prompt caching</a> có thể giảm chi phí phần lặp. Mức hỗ trợ, kích thước tối thiểu và thời hạn khác nhau theo nhà cung cấp, nên hãy đọc tài liệu hiện hành. Xem <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching" rel="noopener" target="_blank">tài liệu prompt caching của Anthropic</a>.</p>
 <p><strong>Truy xuất thay vì dán.</strong> Nếu nguồn lớn, <a href="/vi/guides/rag-cho-nguoi-moi/">truy xuất (RAG)</a> chỉ gửi các đoạn liên quan cho từng câu hỏi.</p>
-<p><strong>Chọn mô hình.</strong> Mô hình nhỏ hơn thường đủ cho tác vụ đơn giản. Hướng dẫn chọn mô hình có phương pháp quyết định.</p>
+<p><strong>Chọn mô hình.</strong> Mô hình nhỏ hơn thường đủ cho tác vụ đơn giản. <a href="/vi/guides/chon-mo-hinh-ai-nao-cho-cong-viec/">Hướng dẫn chọn mô hình</a> có phương pháp quyết định.</p>
 <p><strong>Khi lời khuyên này không áp dụng.</strong> Nếu bạn dùng gói chat giá cố định và không gọi API, có thể bạn không trả tiền theo token. Giới hạn ngữ cảnh và tốc độ vẫn áp dụng.</p>
 <h2 id="câu-hỏi-thường-gặp">Câu hỏi thường gặp</h2>
 <h3 id="1-000-từ-là-bao-nhiêu-token">1.000 từ là bao nhiêu token?</h3>

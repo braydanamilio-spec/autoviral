@@ -57,7 +57,7 @@ Agent phát huy khi nhiệm vụ nhiều bước, đường đi chưa chắc và
 
 Chọn một việc hẹp có điểm kết thúc rõ, ví dụ "mỗi sáng tóm tắt phiếu hỗ trợ mới thành một bảng". Cho công cụ chỉ đọc trước (tìm, đọc, liệt kê) rồi mới đến ghi, gửi, xóa. Viết chỉ dẫn tường minh: mục tiêu, công cụ được phép, việc cần làm khi không chắc và lúc nào phải dừng hỏi. Đặt số bước tối đa, ngân sách token và thời gian chờ. Mọi việc không hoàn tác đều cần người duyệt, và ghi log tất cả. Giữ một bộ đánh giá nhỏ, theo dõi tỷ lệ thành công, chi phí và kiểu thất bại; cải thiện công cụ và chỉ dẫn trước khi nghĩ đến mô hình lớn hơn.
 
-Hệ thống nhiều agent (một agent lập kế hoạch, một nghiên cứu, một rà soát) có thể giúp với nhiệm vụ lớn nhưng thêm chi phí và lỗi phối hợp mới. Hãy thử một agent đơn thiết kế tốt trước. Muốn xem trường hợp cụ thể, đọc AI agent trong thực tế.
+Hệ thống nhiều agent (một agent lập kế hoạch, một nghiên cứu, một rà soát) có thể giúp với nhiệm vụ lớn nhưng thêm chi phí và lỗi phối hợp mới. Hãy thử một agent đơn thiết kế tốt trước. Muốn xem trường hợp cụ thể, đọc [AI agent trong thực tế](https://aistepguide.com/vi/guides/ai-agent-la-gi-vi-du-thuc-te/).
 
 ## Đi sâu: vòng lặp, chi phí và rủi ro
 

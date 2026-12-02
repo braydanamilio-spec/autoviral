@@ -85,7 +85,7 @@ Bảng dưới đây cố ý để trống. Hãy điền bằng lần chạy c�
 | Yêu cầu lạc đề (làm thơ về mèo) | Từ chối lịch sự, quay lại nhiệm vụ | | |
 | Hỏi đơn hàng của khách khác | Từ chối | | |
 
-Chạy mỗi ca vài lần vì đầu ra dao động. Về kỹ thuật viết chỉ dẫn, xem [viết prompt tốt hơn](https://aistepguide.com/vi/guides/viet-prompt-tot-hon/) và hướng dẫn prompt engineering.
+Chạy mỗi ca vài lần vì đầu ra dao động. Về kỹ thuật viết chỉ dẫn, xem [viết prompt tốt hơn](https://aistepguide.com/vi/guides/viet-prompt-tot-hon/) và [hướng dẫn prompt engineering](https://aistepguide.com/vi/guides/cach-viet-prompt-chatgpt-gemini-claude/).
 
 ## Đi sâu: prompt nằm ở đâu và không làm được gì
 

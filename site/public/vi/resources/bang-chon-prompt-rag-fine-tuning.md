@@ -116,8 +116,8 @@ Kiểm chứng lần cuối: 2026-12-02.
 ## Xem thêm
 
 - [RAG cho người mới](/vi/guides/rag-cho-nguoi-moi/)
-- RAG thực hành từng bước
-- Hướng dẫn prompt engineering
+- [RAG thực hành từng bước](/vi/guides/rag-la-gi-huong-dan-tung-buoc/)
+- [Hướng dẫn prompt engineering](/vi/guides/cach-viet-prompt-chatgpt-gemini-claude/)
 - [Vì sao AI bịa thông tin](/vi/guides/ai-bia-thong-tin-la-gi/)
 - [Cửa sổ ngữ cảnh là gì](/vi/guides/cua-so-ngu-canh-la-gi/)
 

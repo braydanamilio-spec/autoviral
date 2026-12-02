@@ -74,7 +74,7 @@ Công cụ miễn phí rất khác nhau và hay đổi quy định. Bài này kh
 
 **Chuyện gì xảy ra.** Dịch vụ miễn phí thường xử lý cuộc trò chuyện của bạn khác với gói trả phí. Bạn dán danh sách khách hàng để "làm sạch".
 
-**Cách sửa.** Kiểm tra xem cuộc trò chuyện có thể được dùng để cải thiện mô hình không, và đổi cài đặt nếu được. Không dán mật khẩu, danh sách khách hàng hay tệp mật. Thay tên thật bằng ký hiệu giữ chỗ. Xem checklist quyền riêng tư khi dùng AI.
+**Cách sửa.** Kiểm tra xem cuộc trò chuyện có thể được dùng để cải thiện mô hình không, và đổi cài đặt nếu được. Không dán mật khẩu, danh sách khách hàng hay tệp mật. Thay tên thật bằng ký hiệu giữ chỗ. Xem [checklist quyền riêng tư khi dùng AI](/vi/guides/bao-mat-du-lieu-khi-dung-ai/).
 
 **Cách kiểm.** Với mỗi công cụ, bạn nói được nó có lưu cuộc trò chuyện không và đổi ở đâu.
 
@@ -121,11 +121,11 @@ Kiểm chứng lần cuối: 2026-12-02.
 
 ## Xem thêm
 
-- Quy trình viết nội dung với AI
-- Công cụ AI miễn phí tốt nhất
-- Công cụ tạo ảnh AI miễn phí
+- [Quy trình viết nội dung với AI](/vi/guides/quy-trinh-viet-content-bang-ai/)
+- [Công cụ AI miễn phí tốt nhất](/vi/guides/cong-cu-ai-mien-phi-tot-nhat/)
+- [Công cụ tạo ảnh AI miễn phí](/vi/guides/ai-tao-anh-mien-phi/)
 - [Vì sao AI bịa thông tin](/vi/guides/ai-bia-thong-tin-la-gi/)
-- Checklist quyền riêng tư khi dùng AI
+- [Checklist quyền riêng tư khi dùng AI](/vi/guides/bao-mat-du-lieu-khi-dung-ai/)
 
 ## Checklist in được {#print}
 

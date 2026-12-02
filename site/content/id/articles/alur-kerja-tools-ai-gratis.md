@@ -1,175 +1,129 @@
 ---
 id: free-workflow
-title: Tools AI Gratis: Alur Kerja Riset, Menulis, Berkarya
-description: Alur kerja praktis tanpa biaya yang merangkai tools AI gratis untuk riset, draf, sunting, dan visual, plus tips agar tetap dalam batas paket gratis.
+title: Tools AI Gratis: Daftar Periksa Alur Kerja
+description: Daftar periksa yang merangkai tools AI gratis untuk rencana, riset, draf, sunting, dan visual, plus catatan batas pakai dan aturan kapan harus bayar.
 date: 2026-11-25
 order: 8
 resource: free-workflow
 related: prompts, tokens, rag
-seo_title: Tools AI Gratis: Alur Kerja Riset, Menulis, Berkarya
+seo_title: Tools AI Gratis: Daftar Periksa Alur Kerja
 value: A limits-log template and a pay-or-rotate rule, backed by the vendors' own current limits and data-control pages.
 verified: 2026-12-02
+format: checklist
+opening: command-or-code
 ---
 
-Kamu tidak perlu menumpuk langganan berbayar untuk menyelesaikan pekerjaan nyata dengan AI. Banyak asisten dan alat kreatif menawarkan paket gratis yang cukup untuk belajar, proyek sampingan, dan usaha kecil. Triknya bukan mencari satu tools AI gratis yang sempurna, tetapi **merangkai beberapa alat dalam urutan yang masuk akal** sambil menghormati batasnya. Panduan ini menunjukkan alur kerja yang bisa diulang, cara tetap dalam kuota gratis, dan hal-hal yang perlu diwaspadai.
-
-Satu catatan sebelum mulai: paket gratis sering berubah. Produk menambah batasan, mengganti nama paket, dan kadang menghapus fitur. Karena itu kami sengaja tidak menyebut angka pasti. Sebelum bergantung pada sebuah alat, cek halaman harga dan batas pemakaiannya yang terbaru.
-
-## Gambaran umum alur kerja
-
 ```
-1 Rencana  ->  2 Riset  ->  3 Draf  ->  4 Sunting  ->  5 Visual  ->  6 Terbit dan evaluasi
+Tool | Tahap | Jenis batas | Reset | Dipakai melatih model? | Boleh komersial? | URL sumber | Tanggal cek
 ```
 
-Setiap tahap punya tugas dan beberapa jenis alat yang cocok. Perhatikan bahwa manusia tetap memegang kendali di awal dan di akhir: kamu yang memutuskan apa yang dibuat, dan kamu yang menyetujui apa yang dipublikasikan.
+Satu baris di atas adalah kebiasaan paling berguna di panduan ini: sebuah **catatan batas pakai**, satu baris untuk setiap tools gratis. Paket gratis berubah cepat, jadi keterampilan yang awet bukan menghafal angka, melainkan mengecek dengan cepat. Di bawah ini seluruh alur kerjanya disusun sebagai daftar periksa yang bisa kamu centang untuk setiap proyek: rencana, riset, draf, sunting, visual, terbit. Kami sengaja tidak menyebut angka batas yang rawan basi. Buka halaman resmi tiap vendor, lalu tulis apa yang tertera hari ini.
 
-## Tahap 1: Rencana (10 menit)
+Cara pakai: salin daftar ini ke catatan teks biasa, centang per proyek, dan hapus butir yang tidak relevan. Daftar yang pendek dan benar-benar dipakai lebih berguna daripada daftar lengkap yang tak pernah dibuka.
 
-Tuliskan dengan kata-katamu sendiri empat hal: **tujuan** (apa yang harus dilakukan karya jadi bagi pembaca), **audiens**, **format** (artikel, naskah video pendek, newsletter, kerangka slide), dan **batasan** (panjang, tenggat, nada). Tempel ke asisten AI serbaguna dan minta kerangka beserta daftar pertanyaan yang perlu kamu jawab. Asisten dari perusahaan-perusahaan AI besar semuanya menyediakan paket gratis dengan batas harian atau berkala. Memakainya hanya untuk perencanaan akan membuatmu aman jauh di bawah batas itu.
+## Persiapan sebelum proyek dimulai
 
-Gunakan kebiasaan dari [panduan prompt](@guide:prompts) kami: tujuan yang jelas, konteks, dan format.
+- [ ] Buat catatan batas pakai (baris di atas) dalam file teks biasa yang kamu pegang sendiri, supaya catatan bisa pindah antar-tools.
+- [ ] Untuk setiap tools yang akan dipakai, isi barisnya dari halaman resmi, bukan dari blog atau video.
+- [ ] Cek ulang baris yang umurnya lebih dari sebulan sebelum kamu bergantung padanya.
+- [ ] Matikan pelatihan model atau riwayat bila tools memberi pilihan itu (lihat kelompok privasi di bawah).
+- [ ] Tentukan tools mana untuk tahap mana, agar model terbesar disimpan untuk tahap tersulit.
 
-## Tahap 2: Riset (30 menit)
+## Tahap 1 dan 2: rencana dan riset
 
-Untuk membaca dan memahami sumber, alat yang dirancang di sekitar **dokumenmu sendiri** sangat membantu. [NotebookLM](https://support.google.com/notebooklm/answer/17670842) dari Google, misalnya, memungkinkan kamu menambahkan sumber lalu mengajukan pertanyaan tentangnya, dan pernah menyediakan paket gratis. Ini adalah gagasan [RAG](@guide:rag) yang dikemas menjadi produk. Tambahkan sumber yang tepercaya, lalu minta ringkasan, perbandingan, dan kutipan beserta lokasinya agar kamu bisa memeriksanya.
+- [ ] Tulis empat baris dengan kata-katamu sendiri: tujuan, pembaca, format, dan batasan (panjang, tenggat, nada).
+- [ ] Tempel keempatnya ke asisten umum dan minta kerangka beserta pertanyaan yang ia butuhkan. Pakai kebiasaan dari [panduan prompt](@guide:prompts): tujuan jelas, konteks, format.
+- [ ] Masukkan sumber tepercaya ke tools riset berbasis dokumen seperti NotebookLM dari Google. Ini gagasan [RAG](@guide:rag) yang sudah dikemas jadi produk.
+- [ ] Minta ringkasan, perbandingan, dan kutipan **beserta lokasinya**, lalu buka lokasi itu satu per satu.
+- [ ] Utamakan sumber primer: dokumentasi resmi, makalah, pengumuman perusahaan, siaran pers lembaga.
+- [ ] Anggap statistik tanpa sumber sebagai belum terverifikasi, dan jangan diterbitkan. [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) adalah rujukan primer yang baik untuk berpikir soal risiko AI.
+- [ ] Catat tanggal kamu mengecek tiap fakta yang cepat berubah, misalnya harga atau kebijakan.
 
-Aturan riset dengan AI:
+## Tahap 3 dan 4: draf dan sunting
 
-- Utamakan **sumber primer** seperti dokumentasi resmi, makalah, dan pengumuman perusahaan.
-- Minta **sitasi beserta rujukan halaman atau bagian**, lalu benar-benar buka rujukan itu.
-- Anggap statistik tanpa sumber sebagai belum terverifikasi (untuk memikirkan risiko AI, [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) adalah rujukan primer yang baik). Jangan dipublikasikan.
-- Catat tanggal kamu memeriksa fakta yang cepat berubah.
+- [ ] Beri asisten kerangka, catatanmu, dan gambaran pembaca; minta satu bagian per permintaan. Permintaan yang pendek dan spesifik memakai lebih sedikit [token](@guide:tokens).
+- [ ] Tempel contoh singkat tulisanmu sendiri dan minta ia menyesuaikan gaya.
+- [ ] Kalau kena batas, pindah ke tools lain untuk bagian berikutnya, atau tunggu reset.
+- [ ] Tukar peran saat menyunting: asisten jadi editor, bukan penulis. Minta ia mendaftar klaim yang butuh sumber, kalimat lebih dari 25 kata, istilah teknis, serta nama, tanggal, dan angka yang perlu dicek.
+- [ ] Baca naskah dengan suara keras sendiri dan perbaiki yang terdengar janggal.
+- [ ] Jalankan pemeriksa ejaan dan tata bahasa biasa, termasuk untuk istilah baku dan tanda baca.
 
-## Tahap 3: Draf (30 sampai 60 menit)
+## Tahap 5 dan 6: visual dan terbit
 
-Sekarang buat draf bersama asisten. Berikan kerangka, catatanmu, dan audiensnya, lalu minta satu bagian dalam satu waktu. Permintaan yang pendek dan spesifik memakai lebih sedikit [token](@guide:tokens) dan hasilnya tetap mudah dibaca. Jaga gayamu sendiri dengan menempelkan contoh singkat tulisanmu dan meminta model menyesuaikan nadanya.
+- [ ] Cek lisensi dan syarat pemakaian untuk penggunaan komersial gambar buatan AI maupun templat.
+- [ ] Tambahkan teks alternatif pada gambar penting.
+- [ ] Jangan membuat gambar yang menyesatkan tentang orang sungguhan.
+- [ ] Beri keterangan bila media dibuat AI, jika platform mewajibkan atau pembaca wajar ingin tahu.
+- [ ] Cocokkan fakta dan angka dengan sumbernya, dan pastikan tidak ada data pribadi atau rahasia yang terbawa.
+- [ ] Klik setiap tautan; pastikan keterangan (bantuan AI, tautan afiliasi) sudah ada.
+- [ ] Minta orang lain, sebaiknya bukan hanya penulisnya, membaca naskah sebelum terbit.
+- [ ] Setelah terbit, catat apa yang ditanyakan atau disalahpahami pembaca, lalu masukkan ke rencana berikutnya.
 
-Kalau kamu menyentuh batas paket gratis, kamu bisa pindah ke asisten lain untuk bagian berikutnya, atau kembali setelah batasnya direset. Simpan catatanmu di file teks biasa agar kamu bisa berpindah antar alat tanpa kehilangan arah.
+## Membuat jatah gratis tahan lama
 
-## Tahap 4: Sunting (20 menit)
+- [ ] Pakai tools terkecil yang cukup untuk tugasnya.
+- [ ] Mulai obrolan baru untuk tugas baru agar konteks lama tidak menumpuk (lihat [jendela konteks](@guide:context)).
+- [ ] Gabungkan beberapa pertanyaan dalam satu pesan yang tertata.
+- [ ] Batasi keluaran: "lima poin" atau "di bawah 150 kata".
+- [ ] Simpan pustaka prompt berisi templat yang sudah terbukti jalan.
+- [ ] Jadwalkan pekerjaan berat mendekati waktu reset kuota.
 
-Penyuntingan adalah tempat kualitas terbentuk. Pakai asisten sebagai editor, bukan penulis:
+## Kelompok privasi
 
-- "Daftar klaim dalam draf ini yang perlu sumber."
-- "Cari kalimat yang lebih panjang dari 25 kata dan usulkan versi yang lebih pendek."
-- "Tunjukkan istilah teknis yang tidak dipahami pemula."
-- "Periksa konsistensi nama, tanggal, dan angka."
+- [ ] Baca pengaturan privasi setiap tools gratis. Layanan gratis bisa memperlakukan data berbeda dari paket berbayar atau bisnis.
+- [ ] Jangan tempel kata sandi, daftar pelanggan, laporan keuangan yang belum rilis, atau data rahasia lain ke tools yang belum kamu periksa.
+- [ ] Untuk pengaturan lebih lengkap, baca [panduan menggunakan AI dengan aman](@guide:safety).
 
-Lalu bacalah tulisan itu dengan lantang. Perbaiki apa pun yang terdengar janggal. Jalankan juga pemeriksa ejaan dan tata bahasa biasa.
+## Pembahasan lebih dalam: apa kata sumber primer, dan kapan harus bayar
 
-## Tahap 5: Visual dan pelengkap (30 menit)
+**Dicek 2026-12-02.** Halaman bantuan Google kini menamai NotebookLM sebagai "Gemini Notebook". [Halaman batas pemakaiannya](https://support.google.com/notebooklm/answer/17670842) tidak menyebut angka tetap untuk tingkat "standar" yang gratis, menyatakan kuota diperbarui tiap 5 jam sampai mencapai batas mingguan, dan memperingatkan bahwa batas bisa berubah. [Halaman paketnya](https://support.google.com/notebooklm/answer/16213268) mencantumkan 100 notebook per pengguna dan 50 sumber per notebook tanpa paket berbayar. [Halaman kontrol data OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) menyebut pengaturan "Improve the model for everyone" aktif secara bawaan untuk akun pribadi dan bisa dimatikan tanpa kehilangan riwayat. Untuk membandingkan produk satu per satu, lihat [perbandingan ChatGPT, Claude, dan Gemini](@guide:compare).
 
-Paket gratis dari alat desain dan generator gambar AI bisa menghasilkan sampul, diagram, dan gambar untuk media sosial. Ingat aturan berikut:
+**Aturan keputusan: kapan bayar.** Bayar hanya jika ketiganya terpenuhi: batas yang sama menghambatmu setidaknya seminggu sekali, tugasnya menghasilkan atau menghemat uang, dan tidak ada alternatif gratis untuk tahap itu. Selain itu, putar saja tools per tahap. Konsekuensinya: berpindah-pindah memakan waktu salin-tempel, dan catatanmu harus tersimpan di file teks yang kamu kuasai.
 
-- Periksa **lisensi dan ketentuan penggunaan** untuk pemakaian komersial gambar hasil generate atau template.
-- Tambahkan **teks alternatif (alt text)** pada gambar penting agar mudah diakses.
-- Jangan membuat gambar orang sungguhan dengan cara yang menyesatkan.
-- Sampaikan bila media dibuat dengan AI jika platform mewajibkannya atau jika pembaca wajar ingin mengetahuinya.
+**Jebakan yang sering terjadi**
 
-Diagram sederhana yang kamu gambar sendiri dengan alat gambar gratis sering menyampaikan pesan lebih baik daripada gambar hasil generate yang mewah.
-
-## Tahap 6: Terbit dan evaluasi
-
-Sebelum menerbitkan, jalankan pemeriksaan singkat ini:
-
-1. Fakta dan angka sudah diverifikasi dengan sumber.
-2. Tidak ada informasi pribadi atau rahasia yang ikut tertulis.
-3. Tautan berfungsi dan mengarah ke tempat yang kamu harapkan.
-4. Pengungkapan sudah ada: bantuan AI bila relevan, dan tautan afiliasi jika ada.
-5. Seorang manusia, sebaiknya bukan hanya penulisnya, sudah membacanya.
-
-Setelah terbit, catat apa yang ditanyakan atau disalahpahami pembaca dan jadikan masukan untuk rencana berikutnya.
-
-## Cara membuat kuota tools AI gratis tahan lama
-
-Kuota gratis biasanya diukur dalam pesan, token, gambar, atau menit per hari atau per periode. Supaya awet:
-
-1. **Pakai alat terkecil yang cukup.** Simpan model besar untuk langkah yang sulit.
-2. **Mulai chat baru** untuk tugas baru agar tidak membawa konteks lama. Lihat [panduan jendela konteks](@guide:context).
-3. **Gabungkan pertanyaan** dalam satu pesan yang tersusun baik, bukan sepuluh pesan kecil.
-4. **Batasi keluaran**: minta "lima poin" atau "di bawah 150 kata".
-5. **Simpan pustaka prompt** berisi templat yang sudah terbukti agar tidak membuang giliran untuk bereksperimen.
-6. **Atur jadwal sesuai reset**: kerjakan tugas berat saat kuotamu diperbarui.
-
-## Privasi di paket gratis
-
-Layanan gratis bisa memperlakukan datamu berbeda dari paket berbayar atau bisnis. Misalnya, percakapan mungkin dipakai untuk meningkatkan model kecuali kamu mengubah pengaturannya. Baca pengaturan privasi, matikan pelatihan atau riwayat bila bisa, dan jangan pernah menempelkan kata sandi, daftar pelanggan, laporan keuangan yang belum dirilis, atau materi rahasia lain ke alat yang belum kamu periksa.
-
-## Kapan gratis saja tidak cukup
-
-Pertimbangkan untuk membayar hanya ketika muncul hambatan nyata yang berulang, misalnya menabrak batas setiap hari pada tugas yang menghasilkan atau menghemat uangmu, atau membutuhkan fitur seperti konteks lebih besar, jaminan privasi, atau berbagi dengan tim. Bayar untuk satu hambatan itu, bukan untuk semua alat.
-
-## Contoh satu minggu kerja
-
-| Hari | Tugas | Alat |
-| --- | --- | --- |
-| Senin | Pilih topik, buat kerangka, kumpulkan sumber | Asisten + alat riset berbasis dokumen |
-| Selasa | Menulis draf per bagian | Asisten |
-| Rabu | Menyunting, memverifikasi fakta | Asisten sebagai editor + pemeriksaanmu sendiri |
-| Kamis | Visual dan format | Alat desain gratis |
-| Jumat | Terbit, jadwalkan, catat masukan | Situs atau platform kamu |
-
-## Pembahasan lebih dalam: catatan batas dan aturan keputusan
-
-Paket gratis itu target yang bergerak, jadi keterampilan yang awet adalah memeriksanya dengan cepat. Untuk soal data, lihat juga [panduan keamanan AI](@guide:safety).
-
-**Apa kata sumber primer (diperiksa 2026-12-02).** Halaman bantuan Google kini menamai NotebookLM sebagai "Gemini Notebook". [Halaman batas pemakaiannya](https://support.google.com/notebooklm/answer/17670842) tidak menyebut angka tetap untuk tingkat "standard" yang gratis, menyatakan kuota diperbarui setiap 5 jam sampai mencapai batas mingguan, dan memperingatkan bahwa batas bisa berubah. [Halaman paketnya](https://support.google.com/notebooklm/answer/16213268) mencantumkan 100 notebook per pengguna dan 50 sumber per notebook tanpa paket berbayar. [Halaman kontrol data OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) menyebut pengaturan "Improve the model for everyone" aktif secara bawaan untuk akun pribadi dan bisa dimatikan tanpa kehilangan riwayat.
-
-**Catatan batas (salin dan isi, satu baris per alat).**
-
-```
-Alat | Dipakai untuk (tahap) | Jenis batas (pesan/komputasi/gambar) | Periode reset | Melatih dengan datamu? | Boleh komersial? | URL sumber | Tanggal cek
-[nama] | [riset] | [dari halaman resmi] | [dari halaman] | [ya/tidak/pengaturan] | [sesuai ketentuan] | [url] | [tanggal]
-```
-
-Cek ulang baris yang umurnya lebih dari sebulan sebelum kamu bergantung padanya.
-
-**Aturan keputusan: kapan membayar.** Bayar hanya jika ketiganya terpenuhi: batas yang sama menghalangimu setidaknya tiap minggu, tugasnya menghasilkan atau menghemat uang, dan tidak ada alternatif gratis yang menutup tahap itu. Kalau tidak, gilir alat per tahap. Konsekuensinya: bergilir memakan waktu salin-tempel, dan catatanmu harus tersimpan di file biasa yang kamu kendalikan.
-
-**Jebakan**
-
-- Memercayai batas yang dikutip blog. Angka basi dalam hitungan minggu; buka halaman vendornya.
-- Tombol umpan balik bisa mengubah apa yang layak dipakai untuk pelatihan di sebagian layanan. Baca halaman pengaturannya, bukan hanya nama sakelarnya.
-- Mencampur materi klien atau pelanggan ke akun konsumen gratis.
+- Memercayai angka batas dari blog; angka basi dalam hitungan minggu.
+- Tombol umpan balik pada sebagian layanan bisa mengubah apa yang layak dipakai untuk pelatihan. Baca halaman pengaturannya, bukan hanya nama tombolnya.
+- Mencampur data klien atau pelanggan ke akun konsumen gratis.
 - Menerbitkan angka dari asisten tanpa membuka sumbernya.
 
-**Kapan saran ini TIDAK berlaku.** Kalau kamu bekerja dengan akun kantor atau sekolah, ketentuan dan kontrol data organisasi menggantikan aturan konsumen di atas, dan sebaiknya tanya administratormu. Tim yang butuh jejak audit atau batas terjamin sebaiknya melihat paket bisnis.
+**Kapan ini TIDAK berlaku.** Kalau kamu bekerja memakai akun kantor atau sekolah, syarat dan kontrol data lembaga itu menggantikan aturan konsumen di atas; tanyakan ke administrator. Tim yang butuh jejak audit atau batas pemakaian yang terjamin sebaiknya melihat paket bisnis.
+
+Unduh daftar periksa alur kerja gratis di bawah ini (@res:free-workflow) dan pakai ulang untuk setiap proyek.
 
 ## Poin penting
 
-- Rangkai alat per tahap: rencana, riset, draf, sunting, visual, terbit.
-- Pakai alat berbasis dokumen untuk riset dan verifikasi dengan sumber primer.
-- Perlakukan AI sebagai bantuan menulis dan menyunting, bukan sumber kebenaran.
-- Paket gratis berubah, jadi cek sendiri batas dan ketentuannya.
-- Lindungi privasi dan sampaikan bantuan AI bila semestinya.
-
-Unduh [daftar periksa alur kerja](@res:free-workflow) gratis di bawah ini dan pakai ulang untuk setiap proyek.
+- Rangkai tools per tahap: rencana, riset, draf, sunting, visual, terbit.
+- Simpan catatan batas pakai dari halaman resmi dan cek ulang tiap bulan.
+- Perlakukan AI sebagai pembantu menulis dan menyunting, bukan sumber kebenaran.
+- Bayar untuk satu hambatan yang terbukti, bukan untuk semua tools.
+- Lindungi privasi dan beri keterangan bantuan AI bila pantas.
 
 ### Sumber (diperiksa 2026-12-02)
 
 - [Batas pemakaian Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/17670842)
 - [Paket Gemini Notebook (NotebookLM)](https://support.google.com/notebooklm/answer/16213268)
-- [OpenAI, Kontrol data di ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
+- [OpenAI, Data controls di ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
 
 ## Pertanyaan yang sering diajukan
 
 ### Tools AI gratis mana yang terbaik?
 
-Tidak ada satu alat terbaik. Asisten yang berbeda unggul pada tugas yang berbeda, dan paket gratis serta modelnya sering berubah. Coba dua atau tiga pada tugasmu sendiri dan pertahankan yang paling cocok.
+Tidak ada yang terbaik untuk semua orang. Tiap asisten unggul di tugas berbeda, dan paket gratis serta modelnya sering berubah. Coba dua atau tiga pada tugasmu sendiri, lalu simpan yang paling cocok.
 
 ### Bolehkah saya memakai konten buatan AI untuk keperluan komersial?
 
-Sering kali boleh, tetapi bergantung pada ketentuan tiap alat, hukum setempat, dan platform tempat kamu menerbitkan. Baca syarat lisensinya dan sampaikan penggunaan AI bila diwajibkan.
+Sering boleh, tetapi bergantung pada syarat tiap tools, hukum setempat, dan platform tempat kamu menerbitkan. Baca syarat lisensinya dan beri keterangan penggunaan AI bila diwajibkan.
 
 ### Bagaimana cara menghindari fakta yang salah?
 
-Minta sumber, buka sumber itu, silangkan dengan dokumen primer, dan jangan pernah menerbitkan statistik yang belum diverifikasi. Model bisa terdengar yakin padahal salah.
+Minta sumber, buka sumbernya, cocokkan dengan dokumen primer, dan jangan menerbitkan statistik yang belum diverifikasi. Model bisa terdengar yakin padahal keliru.
 
 ### Apakah paket gratis melindungi data saya?
 
-Belum tentu. Ketentuannya beragam. Cek pengaturan privasi dan hindari menempelkan materi rahasia.
+Belum tentu. Syaratnya berbeda-beda. Periksa pengaturan privasi dan hindari menempel materi rahasia.
 
 ### Bagaimana kalau jatah gratis habis di tengah proyek?
 
-Simpan catatanmu di file biasa, pindah ke alat lain untuk langkah berikutnya, atau tunggu sampai direset. Merencanakan per tahap membuat hal ini mudah.
+Simpan catatanmu di file teks biasa, pindah ke tools lain untuk langkah berikutnya, atau tunggu reset. Merencanakan per tahap membuat perpindahan ini mudah.

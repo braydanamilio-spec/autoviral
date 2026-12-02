@@ -59,11 +59,11 @@ Dòng duy nhất trên đây là thói quen hữu ích nhất của bài này: m
 
 - [ ] Đọc cài đặt quyền riêng tư của mọi công cụ miễn phí. Dịch vụ miễn phí có thể xử lý dữ liệu khác gói trả phí hay gói doanh nghiệp.
 - [ ] Không bao giờ dán mật khẩu, danh sách khách hàng, báo cáo tài chính chưa công bố hay tài liệu mật vào công cụ bạn chưa thẩm định.
-- [ ] Xem checklist quyền riêng tư khi dùng AI để đi hết các cài đặt.
+- [ ] Xem [checklist quyền riêng tư khi dùng AI](https://aistepguide.com/vi/guides/bao-mat-du-lieu-khi-dung-ai/) để đi hết các cài đặt.
 
 ## Đi sâu: nguồn gốc nói gì, và khi nào nên trả phí
 
-**Đã kiểm tra 2026-12-02.** Các trang trợ giúp của Google hiện đặt tên NotebookLM là "Gemini Notebook". [Trang giới hạn sử dụng](https://support.google.com/notebooklm/answer/17670842) không nêu con số cố định cho gói "standard" miễn phí, nói hạn mức làm mới mỗi 5 giờ cho đến một giới hạn theo tuần, và cảnh báo giới hạn có thể thay đổi. [Trang về các gói](https://support.google.com/notebooklm/answer/16213268) ghi 100 notebook mỗi người dùng và 50 nguồn mỗi notebook khi chưa dùng gói trả phí. [Trang kiểm soát dữ liệu của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) nói tùy chọn "Improve the model for everyone" mặc định bật với tài khoản cá nhân và có thể tắt mà vẫn giữ lịch sử. Muốn so sánh từng sản phẩm, xem công cụ AI miễn phí tốt nhất.
+**Đã kiểm tra 2026-12-02.** Các trang trợ giúp của Google hiện đặt tên NotebookLM là "Gemini Notebook". [Trang giới hạn sử dụng](https://support.google.com/notebooklm/answer/17670842) không nêu con số cố định cho gói "standard" miễn phí, nói hạn mức làm mới mỗi 5 giờ cho đến một giới hạn theo tuần, và cảnh báo giới hạn có thể thay đổi. [Trang về các gói](https://support.google.com/notebooklm/answer/16213268) ghi 100 notebook mỗi người dùng và 50 nguồn mỗi notebook khi chưa dùng gói trả phí. [Trang kiểm soát dữ liệu của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) nói tùy chọn "Improve the model for everyone" mặc định bật với tài khoản cá nhân và có thể tắt mà vẫn giữ lịch sử. Muốn so sánh từng sản phẩm, xem [công cụ AI miễn phí tốt nhất](https://aistepguide.com/vi/guides/cong-cu-ai-mien-phi-tot-nhat/).
 
 **Quy tắc khi nào trả phí.** Chỉ trả khi cả ba điều đều đúng: cùng một giới hạn chặn bạn ít nhất mỗi tuần, việc đó giúp bạn kiếm hoặc tiết kiệm tiền, và không công cụ miễn phí nào lo được giai đoạn đó. Nếu không, hãy luân phiên công cụ theo giai đoạn. Đánh đổi: luân phiên tốn thời gian sao chép, và ghi chú của bạn phải nằm trong một tệp thuần do bạn nắm.
 
@@ -74,7 +74,7 @@ Dòng duy nhất trên đây là thói quen hữu ích nhất của bài này: m
 - Trộn tài liệu của khách hàng vào tài khoản miễn phí cá nhân.
 - Đăng một con số trợ lý đưa ra mà không mở nguồn của nó.
 
-**Khi nào KHÔNG áp dụng.** Nếu bạn dùng tài khoản của cơ quan hoặc trường học, điều khoản và kiểm soát dữ liệu của tổ chức thay thế các quy tắc cá nhân ở trên; hãy hỏi quản trị viên. Nhóm cần dấu vết kiểm toán hoặc hạn mức được đảm bảo nên xem các gói doanh nghiệp. Nếu dùng AI ở quy mô tổ chức, khung của NIST ở trên là điểm tham chiếu. Với việc viết blog sâu hơn, xem quy trình viết nội dung bằng AI.
+**Khi nào KHÔNG áp dụng.** Nếu bạn dùng tài khoản của cơ quan hoặc trường học, điều khoản và kiểm soát dữ liệu của tổ chức thay thế các quy tắc cá nhân ở trên; hãy hỏi quản trị viên. Nhóm cần dấu vết kiểm toán hoặc hạn mức được đảm bảo nên xem các gói doanh nghiệp. Nếu dùng AI ở quy mô tổ chức, khung của NIST ở trên là điểm tham chiếu. Với việc viết blog sâu hơn, xem [quy trình viết nội dung bằng AI](https://aistepguide.com/vi/guides/quy-trinh-viet-content-bang-ai/).
 
 Hãy tải checklist quy trình miễn phí bên dưới (@res:free-workflow) và dùng lại cho mọi dự án.
 

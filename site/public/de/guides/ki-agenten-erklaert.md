@@ -1,112 +1,79 @@
-# KI-Agenten erklärt: Was sie sind und wie sie arbeiten
+# Brauchst du einen KI-Agenten? Ein Entscheidungsbaum
 
-> Was sind KI-Agenten? Wie die Tool-Schleife funktioniert, wo Agenten helfen, wo sie scheitern und wie du sicher mit einem ersten Agenten startest.
+> Brauchst du einen KI-Agenten, einen festen Ablauf oder nur einen Prompt? Entscheidungsbaum mit Schleife samt Limit, Kostenrechnung und Sicherheitsregeln.
 
-„KI-Agent“ gehört derzeit zu den am meisten überstrapazierten Begriffen der Technik. Anbieter verwenden ihn für alles Mögliche, vom Chatbot mit schickem Namen bis zur Software, die im Web surft, Dateien bearbeitet und Programme ausführt. Dieser Artikel räumt auf: mit einer praxistauglichen Definition, einem klaren Bild davon, wie KI-Agenten funktionieren, einem ehrlichen Blick auf ihre Grenzen und einem sicheren Einstieg.
+Das Engineering-Team von Anthropic berichtet, dass Agenten in seinen Daten typischerweise etwa viermal so viele Tokens verbrauchen wie Chat-Interaktionen und Multi-Agenten-Systeme etwa fünfzehnmal so viele ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). Das ist das Preisschild der Autonomie. Deshalb lautet die erste Frage zu einem Agenten nicht „Wie baue ich einen?“, sondern „Brauche ich überhaupt einen?“. Diese Seite führt dich von deiner Lage zu einer Empfehlung und zeigt dann, wie ein sicherer erster Agent aussieht.
 
-## Eine praktische Definition
+## Zuerst: Was ist überhaupt ein Agent?
 
-Ein Chatbot beantwortet eine Nachricht. Ein **KI-Agent** verfolgt über mehrere Schritte ein Ziel. Er entscheidet, was als Nächstes zu tun ist, nutzt **Tools**, um in der Welt zu handeln, wertet die Ergebnisse aus und macht weiter, bis er das Ziel für erreicht hält oder Hilfe braucht.
+Ein Chatbot beantwortet eine Nachricht. Ein **KI-Agent** verfolgt ein Ziel über mehrere Schritte: Er wählt die nächste Aktion, ruft **Werkzeuge** auf (Suche, Dateieditor, Datenbankabfrage, Code-Ausführung), liest das Ergebnis und macht weiter, bis er das Ziel für erreicht hält oder Hilfe braucht. Die Zutaten sind ein Modell, Werkzeuge, eine Schleife und ein Ziel mit Grenzen.
 
-Die wichtigsten Zutaten:
+Anthropic zieht in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) die Linie, auf die es im Baum unten ankommt: In einem **Workflow** legt Code die Schritte fest, bei einem **Agenten** lenkt das Modell seine Schritte selbst. Viele als Agenten verkaufte Produkte sind Workflows, und oft ist das die bessere Konstruktion.
 
-1. **Ein Modell**, das überlegt und entscheidet, etwa ein großes Sprachmodell.
-2. **Tools**, die das Modell aufrufen kann: Websuche, Taschenrechner, Datenbankabfrage, Dateieditor, Code-Ausführung, eine Funktion zum Entwerfen von E-Mails.
-3. **Eine Schleife**, die Tool-Ergebnisse an das Modell zurückgibt, damit es den nächsten Schritt wählen kann.
-4. **Ein Ziel und Anweisungen**, die definieren, wie Erfolg aussieht und was tabu ist.
+## Der Entscheidungsbaum
 
-Mystisches passiert hier nicht. Die viel gelesene Engineering-Anleitung [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) von Anthropic zieht eine nützliche Linie zwischen **Workflows**, bei denen der Code die Schritte festlegt, und **Agenten**, bei denen das Modell seine Schritte selbst lenkt. Viele echte Produkte sind Workflows, und oft ist das die bessere Wahl.
-
-## Die Agenten-Schleife
+Beginne bei Frage 1 und folge den Antworten.
 
 ```
-Ziel -> Modell überlegt -> wählt ein Tool -> Tool läuft -> Ergebnis zurück
-          ^                                                    |
-          +--------------- wiederholen, bis fertig ------------+
+1. Ist es eine Frage und eine Antwort?
+   JA   -> Einfacher Prompt. Fertig.
+   NEIN -> weiter zu 2
+
+2. Sind die Schritte jedes Mal gleich?
+   JA   -> Fester Workflow (ein Modellaufruf pro Schritt, Code führt). Fertig.
+   NEIN -> weiter zu 3
+
+3. Hängt der Weg davon ab, was unterwegs gefunden wird?
+   NEIN -> Fester Workflow mit ein, zwei Verzweigungen. Fertig.
+   JA   -> weiter zu 4
+
+4. Kann ein Test, eine Regel oder ein Mensch das Ergebnis prüfen?
+   NEIN -> Noch nicht automatisieren. Ein Mensch macht die Schritte, die KI entwirft.
+   JA   -> weiter zu 5
+
+5. Ist eine Aktion nicht umkehrbar (senden, löschen, bezahlen, veröffentlichen)?
+   JA   -> Agent mit Nur-Lese-Werkzeugen und menschlicher Freigabe bei jedem riskanten Schritt.
+   NEIN -> Agent mit Schrittlimit, Token-Budget und Protokoll.
 ```
 
-Ein konkretes Beispiel: Du bittest einen Agenten: „Finde die drei günstigsten Druckerpatronen, die zu Modell X passen, und trage sie in eine Tabelle ein.“
+Eine kürzere Übersicht für häufige Fälle:
 
-1. Das Modell beschließt, im Web zu suchen.
-2. Es liest die Ergebnisse und erkennt, dass es eine Kompatibilitätsseite braucht.
-3. Es öffnet die Seite, zieht Teilenummern heraus und sucht Preise.
-4. Es ruft ein Tabellen-Tool auf, um Zeilen zu schreiben.
-5. Es prüft seine Arbeit und berichtet mit den Quellen zurück.
+| Lage | Einsatz | Preis dafür |
+| --- | --- | --- |
+| Antworten müssen aus deinen Dokumenten stammen | [RAG](https://aistepguide.com/de/guides/rag-fuer-einsteiger/), eventuell als Werkzeug eines Agenten | Chunking und Bewertung liegen bei dir |
+| Fehler beheben, Tests ausführen, wiederholen bis grün | Ein Coding-Agent wie [Claude Code](https://aistepguide.com/de/guides/claude-code-anleitung-fuer-anfaenger/) | Jeder Diff muss geprüft werden |
+| Tickets jeden Morgen in eine Tabelle einsortieren | Workflow, höchstens ein Agent-Schritt | Weniger Überraschungen, weniger flexibel |
+| „Unser Marketing verbessern“ | Keins von beiden: Das Ziel ist nicht prüfbar | Zuerst das Ziel umschreiben |
 
-In jedem Schritt sieht das Modell den gesamten Verlauf. Deshalb verbrauchen Agenten viele [Tokens](https://aistepguide.com/de/guides/was-sind-tokens-ki/) und brauchen ein sorgfältiges [Kontextmanagement](https://aistepguide.com/de/guides/kontextfenster-erklaert/).
+## Zweige 1 bis 3: warum das Einfachere gewinnt
 
-## Wie Tools funktionieren
+Jeder zusätzliche Schritt ist eine weitere Gelegenheit, vom Weg abzukommen. Ein kleiner früher Fehler lenkt spätere Schritte in die Irre, und Modelle melden manchmal Erfolg, ohne ihn zu prüfen. Kosten und Zeit wachsen mit jedem Werkzeugaufruf, weil jeder Schritt den Verlauf erneut sendet. Beginne mit dem einfachsten Entwurf, der funktioniert, und füge Autonomie erst hinzu, wenn sie ihre Kosten verdient.
 
-Ein Tool ist eine Funktion, die das Modell anfordern kann. Du beschreibst sie mit einem Namen, einer kurzen Beschreibung und den Eingaben, die sie akzeptiert. Das Modell führt das Tool nicht selbst aus. Es gibt eine strukturierte Anfrage aus, deine Software führt das Tool aus, und das Ergebnis geht als Text an das Modell zurück. Gutes Tool-Design ist ein großer Teil der Agentenqualität: klare Namen, klare Beschreibungen, kleine fokussierte Aktionen und hilfreiche Fehlermeldungen.
+## Zweig 4: „Lässt es sich prüfen?“
 
-Viele Tools lassen sich über offene Standards wie das **Model Context Protocol ([MCP](https://aistepguide.com/de/guides/was-ist-mcp/))** anbinden, das eine gemeinsame Art definiert, wie KI-Anwendungen mit externen Tools und Datenquellen sprechen. Die Details musst du nicht kennen, um von Tools zu profitieren, die es unterstützen.
+Agenten glänzen bei Aufgaben, die mehrschrittig sind, einen ungewissen Weg haben und sich prüfen lassen: Programmieren mit Tests, Recherche mit verlinkten Quellen, Datenbereinigung mit Zeilenzahlen, Ticket-Sortierung mit menschlicher Kontrolle. „Entwirf drei Betreffzeilen mit höchstens 50 Zeichen für diese Ankündigung“ ist prüfbar. „Lass uns gut aussehen“ nicht.
 
-## Wo Agenten helfen
+## Zweig 5: Wenn du einen baust
 
-Agenten glänzen, wenn eine Aufgabe **mehrstufig, im Ablauf nicht vorhersehbar und überprüfbar** ist:
+1. Wähle eine enge Aufgabe mit klarem Ende.
+2. Gib zuerst nur Nur-Lese-Werkzeuge: suchen, lesen, auflisten, bevor schreiben, senden oder löschen dazukommt.
+3. Schreibe ausdrückliche Anweisungen: Ziel, erlaubte Werkzeuge, was bei Unsicherheit zu tun ist, wann er anhalten und fragen soll.
+4. Setze eine Höchstzahl an Schritten, ein Token-Budget und ein Zeitlimit.
+5. Verlange Freigabe für alles, was sich nicht rückgängig machen lässt, und protokolliere alles.
+6. Halte ein kleines Bewertungsset bereit und verfolge Erfolg, Kosten und Fehlerarten.
+7. Verbessere Werkzeuge und Anweisungen, bevor du zu einem größeren Modell greifst.
 
-- Programmieraufgaben: Codebasis lesen, eine Änderung vornehmen, Tests ausführen, Fehler beheben.
-- Recherche: Quellen sammeln, vergleichen und eine Zusammenfassung mit Links entwerfen.
-- Datenarbeit: Dateien bereinigen, Tabellen zusammenführen, Berichte erstellen.
-- Betrieb: Tickets sortieren, Antworten zur Freigabe durch Menschen entwerfen.
+Multi-Agenten-Aufbauten (Planer, Rechercheur, Prüfer) können bei großen Aufgaben helfen, bringen aber Mehrkosten und neue Abstimmungsfehler mit. Probiere zuerst einen gut entworfenen Agenten. Wie sich einfachere Abläufe ohne Code lösen lassen, erfährst du bei den Werkzeugen im [kostenlosen Workflow](https://aistepguide.com/de/guides/kostenlose-ki-tools-workflow/).
 
-Am besten funktionieren sie, wenn sich das Ergebnis durch Tests, Regeln oder eine menschliche Prüfung verifizieren lässt.
+## Für Neugierige: Schleife, Kosten, Risiken
 
-## Wo Agenten Schwierigkeiten haben
-
-- **Sich aufschaukelnde Fehler.** Ein kleiner Fehler am Anfang kann spätere Schritte in die falsche Richtung lenken. Längere Ketten bieten mehr Gelegenheiten abzudriften.
-- **Kosten und Zeit.** Viele Schritte und Tool-Aufrufe bedeuten viele Tokens und langsamere Ergebnisse als eine einzelne Antwort.
-- **Übermäßiges Selbstvertrauen.** Modelle melden womöglich Erfolg, ohne sauber zu prüfen.
-- **Unklare Ziele.** „Verbessere unser Marketing“ ist keine Aufgabe, die ein Agent abschließen kann. „Entwirf drei Betreffzeilen unter 50 Zeichen für diese Ankündigung“ schon.
-- **Riskante Aktionen.** Daten löschen, Nachrichten senden oder Geld ausgeben sollte nicht ohne Freigabe geschehen.
-- **Prompt Injection.** Liest ein Agent Webseiten oder E-Mails, kann versteckter Text darin versuchen, ihm neue Anweisungen zu geben. Behandle Inhalte von außen als Daten, nicht als Befehle, und begrenze, was der Agent tun darf (mehr zu den Risiken in unserem Leitfaden [KI sicher nutzen](https://aistepguide.com/de/guides/ki-sicher-nutzen/)).
-
-## Workflow oder Agent? Eine einfache Entscheidungshilfe
-
-| Situation | Einsatz |
-| --- | --- |
-| Die Schritte sind immer gleich | Ein fester Workflow, eventuell mit einem Modellaufruf pro Schritt |
-| Die Schritte hängen davon ab, was unterwegs gefunden wird | Ein Agent |
-| Eine Frage, eine Antwort | Ein einfacher Prompt, kein Agent |
-| Antworten müssen aus deinen Dokumenten stammen | [RAG](https://aistepguide.com/de/guides/rag-fuer-einsteiger/), gegebenenfalls als Agenten-Tool |
-| Aktionen mit hohem Risiko | Menschliche Freigabe bei jedem riskanten Schritt |
-
-Beginne mit dem einfachsten Design, das funktioniert. Füge Autonomie erst hinzu, wenn sie ihre Kosten wert ist.
-
-## Einen sicheren ersten Agenten entwerfen
-
-1. **Wähle eine enge Aufgabe** mit klarem Ende: „Neue Support-Tickets jeden Morgen in einer Tabelle zusammenfassen.“
-2. **Gib ihm zuerst nur lesende Tools.** Suchen, lesen und auflisten, bevor schreiben, senden oder löschen dazukommt.
-3. **Schreibe ausdrückliche Anweisungen**: das Ziel, die erlaubten Tools, was bei Unsicherheit zu tun ist und wann er anhalten und einen Menschen fragen soll.
-4. **Setze Grenzen**: eine maximale Schrittzahl, ein Token-Budget und ein Zeitlimit.
-5. **Verlange eine Freigabe** für alles Unumkehrbare.
-6. **Protokolliere alles**, damit du nachvollziehen kannst, was der Agent getan hat und warum.
-7. **Teste mit echten Beispielen** und führe ein kleines Evaluationsset. Verfolge Erfolg, Kosten und Fehlerarten.
-8. **Verbessere Tools und Anweisungen**, bevor du zu einem größeren Modell greifst. Wie du Anweisungen sauber schreibst, steht in unseren [Prompt-Gewohnheiten](https://aistepguide.com/de/guides/bessere-prompts-schreiben/).
-
-## Multi-Agenten-Systeme
-
-Manche Systeme setzen mehrere Agenten ein, etwa einen, der plant, einen, der recherchiert, und einen, der prüft. Das kann bei großen Aufgaben helfen, erhöht aber Kosten und Komplexität, und Abstimmungsfehler werden zu neuen Fehlerquellen. Versuche es zuerst mit einem einzelnen, gut entworfenen Agenten.
-
-## Alltagsbeispiele, die du vielleicht schon nutzt
-
-Coding-Assistenten, die Dateien bearbeiten und Tests ausführen, Recherche-Modi in Chat-Apps, die browsen und Berichte zusammenstellen, und Workflow-Tools, die Modelle in Automatisierungen aufrufen, sind alle agentenartig. Wenn du einen Coding-Agenten praktisch ausprobieren möchtest, lies unsere [Claude-Code-Anleitung für Einsteiger](https://aistepguide.com/de/guides/claude-code-anleitung-fuer-anfaenger/).
-
-## Woran du einen guten Agenten erkennst
-
-Ein guter Agent ist nicht der, der am meisten selbstständig tut, sondern der, dessen Verhalten du nachvollziehen und begrenzen kannst. Er hält sich an seine Anweisungen, meldet Unsicherheit, statt zu raten, und bricht ab, wenn ihm etwas nicht geheuer ist. Du erkennst ihn daran, dass seine Protokolle verständlich sind, seine Kosten pro Aufgabe vorhersehbar bleiben und Fehler früh auffallen. Fehlt dir diese Transparenz, ist ein einfacherer Workflow meist die bessere Wahl.
-
-## Go deeper: Schleife, Kosten und Sicherheit
-
-Dieser Artikel ist die Übersichtskarte. Konkrete Einsatzfälle findest du in unserem Artikel „KI-Agenten: Beispiele aus der Praxis“.
-
-**Eine minimale Schleife (herstellerneutrale Skizze).** `call_model` und `run_tool` sind Platzhalter, die du mit der Tool-Use-API deines Anbieters umsetzt (aktuelle Doku prüfen; bei Claude zeigt die [Übersicht zu Tool Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), dass dein Code Client-Tools ausführt und ein `tool_result` zurückgibt).
+**Eine minimale Schleife (anbieterneutrale Skizze).** `call_model` und `run_tool` sind Platzhalter, die du mit der Tool-Use-API deines Anbieters umsetzt. Bei Claude zeigt die [Übersicht zu Tool Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview), dass dein Code Client-Werkzeuge ausführt und ein `tool_result` zurückgibt.
 
 ```python
-MAX_STEPS = 8                        # harter Stopp: niemals endlos schleifen
-READ_ONLY = {"search", "read_file"}  # Tools, die ohne Freigabe laufen dürfen
+MAX_STEPS = 8                      # harter Stopp: nie endlos laufen
+READ_ONLY = {"search", "read_file"}  # Werkzeuge ohne Freigabe erlaubt
 
-messages = [{"role": "user", "content": goal}]
+messages = [{"role": "user", "content": ziel}]
 for step in range(MAX_STEPS):
     reply = call_model(messages, tools)          # Platzhalter
     if not reply.tool_calls:                     # Modell hat geantwortet: fertig
@@ -118,33 +85,34 @@ for step in range(MAX_STEPS):
             result = run_tool(call)              # Platzhalter
         messages.append(tool_result(call, result))  # Platzhalter
 else:
-    print("Gestoppt: Schrittlimit erreicht")      # melden, nicht stillschweigend wiederholen
+    print("Gestoppt: Schrittlimit erreicht")     # melden, nicht stillschweigend wiederholen
 ```
 
-[Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) von Anthropic empfiehlt, mit der einfachsten Lösung zu beginnen, Stopp-Grenzen wie eine maximale Iterationszahl zu setzen und menschliche Kontrollpunkte einzubauen. Die Forschungsquelle für das Verzahnen von Denken und Handeln ist das [ReAct-Paper](https://arxiv.org/abs/2210.03629).
+Das [ReAct-Paper](https://arxiv.org/abs/2210.03629) ist der Forschungsursprung des Verzahnens von Denken und Handeln.
 
-**Kosten, mit offengelegten Annahmen.** Jeder Schritt sendet den Verlauf erneut. Angenommen, der erste Aufruf trägt 3.000 Eingabe-Tokens und jeder Schritt fügt 1.000 hinzu (Tool-Ausgabe plus Antwort). Über 10 Schritte ergeben sich 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000 Eingabe-Tokens, rund das 25-Fache eines einzelnen Aufrufs mit 3.000 Tokens. Das ist reine Beispielrechnung, echte Tool-Ausgaben schwanken stark. [Prompt Caching](https://aistepguide.com/de/guides/prompt-caching-erklaert/) kann den Preis für das wiederholte Präfix senken.
+**Kosten mit offengelegten Annahmen.** Angenommen, der erste Aufruf trägt 3.000 Eingabe-Tokens, und jeder Schritt fügt 1.000 hinzu (Werkzeugausgabe plus Antwort). Über 10 Schritte ergeben sich 3.000 x 10 + 1.000 x (0+1+...+9) = 75.000 Eingabe-Tokens, etwa das 25-Fache eines einzelnen Aufrufs mit 3.000 Tokens. Das ist anschauliche Rechnerei, echte Werkzeugausgaben schwanken stark. [Prompt Caching](https://aistepguide.com/de/guides/prompt-caching-erklaert/) kann den Preis des wiederholten Präfixes senken, und im Artikel zu [Tokens](https://aistepguide.com/de/guides/was-sind-tokens-ki/) steht, wie der Verbrauch gezählt wird.
 
-**Fehlerbilder**
+**Risiken mit Quellenbezug**
 
-- Tool-Ausgaben sind nicht vertrauenswürdige Eingaben: Eine Webseite kann „ignoriere deine Anweisungen“ enthalten. Siehe [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): minimale Rechte, gekennzeichnete externe Inhalte, Freigabe bei riskanten Aktionen.
-- Tools, die über [MCP](https://modelcontextprotocol.io/specification) angebunden werden, können beliebige Codepfade auslösen. Die Spezifikation verlangt, dass Hosts vor dem Aufruf eines Tools die ausdrückliche Zustimmung der Nutzer einholen, und behandelt Tool-Beschreibungen als nicht vertrauenswürdig, solange dem Server nicht vertraut wird.
-- Vage Tool-Namen und -Beschreibungen führen zu falschen Aufrufen. Schreib sie wie einen Docstring für einen Junior-Entwickler.
+- Werkzeugausgaben sind nicht vertrauenswürdige Eingaben: Eine Webseite kann „ignoriere deine Anweisungen“ enthalten. Siehe [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/): minimale Rechte, gekennzeichnete externe Inhalte, Freigabe bei riskanten Aktionen.
+- Über [MCP](https://aistepguide.com/de/guides/was-ist-mcp/) angebundene Werkzeuge öffnen neue Codepfade. Die [Spezifikation](https://modelcontextprotocol.io/specification) verlangt, dass Hosts vor dem Aufruf eines Werkzeugs ausdrücklich die Zustimmung der Nutzenden einholen, und Werkzeugbeschreibungen sollen als nicht vertrauenswürdig gelten, solange der Server nicht vertrauenswürdig ist.
+- Vage Namen und Beschreibungen von Werkzeugen führen zu falschen Aufrufen. Schreibe sie wie einen Docstring für eine Nachwuchsentwicklerin.
 
-**Wann dieser Rat NICHT gilt.** Sind die Schritte immer gleich, braucht ein fester Workflow weder Schleife noch vom Modell gewählte Schritte. Gehostete Agenten-Produkte übernehmen Limits und Freigaben zwar für dich, trotzdem solltest du prüfen, worauf sie zugreifen können. Beim Personenbezug gilt auch hier die DSGVO: Gib einem Agenten nur Daten, deren Verarbeitung du verantworten kannst.
+**Wann das nicht zutrifft.** Sind die Schritte immer gleich, brauchtest du die Schleife nie, und der Baum endet bei Frage 2. Gehostete Agenten-Produkte übernehmen Limits und Freigaben für dich, trotzdem solltest du prüfen, worauf sie zugreifen dürfen. Und die Faktoren 4 und 15 beschreiben die Daten eines Anbieters, kein Naturgesetz: Miss deine eigenen Läufe.
+
+Nutze die kostenlose [Checkliste zum Agenten-Entwurf](https://aistepguide.com/de/resources/checkliste-ki-agenten/) unten, bevor du einen Agenten baust oder einführst.
 
 ## Das Wichtigste auf einen Blick
 
-- Ein Agent ist ein Modell plus Tools plus eine Schleife, ausgerichtet auf ein Ziel.
-- Feste Workflows sind oft einfacher und verlässlicher als offene Agenten.
-- Agenten sind bei mehrstufigen, überprüfbaren Aufgaben am besten.
-- Risiken: sich aufschaukelnde Fehler, Kosten, riskante Aktionen und Prompt Injection.
-- Starte eng, nur lesend, mit Protokollen, Limits und menschlicher Freigabe.
-
-Nutze unten die kostenlose [Checkliste für KI-Agenten](https://aistepguide.com/de/resources/checkliste-ki-agenten/), bevor du einen Agenten baust oder einführst.
+- Ein Agent ist ein Modell plus Werkzeuge plus Schleife, ausgerichtet auf ein Ziel.
+- Geh den Baum durch: erst einfacher Prompt, dann fester Workflow, dann Agent, nur bei Bedarf.
+- Agenten brauchen ein prüfbares Ergebnis. Was du nicht prüfen kannst, automatisiere nicht.
+- Starte nur lesend, mit Schrittlimit, Protokoll und menschlicher Freigabe bei riskanten Aktionen.
+- Behandle alles, was der Agent von außen liest, als Daten, nicht als Befehle.
 
 **Quellen (geprüft am 2026-12-02)**
 
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Anthropic, Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 - [Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 - [Model Context Protocol specification](https://modelcontextprotocol.io/specification)
@@ -155,23 +123,23 @@ Nutze unten die kostenlose [Checkliste für KI-Agenten](https://aistepguide.com/
 
 ### Ist ein KI-Agent dasselbe wie ein Chatbot?
 
-Nein. Ein Chatbot antwortet auf Nachrichten. Ein Agent verfolgt ein Ziel über mehrere Schritte und nutzt Tools, um zu handeln. Manche Chatbots enthalten Agenten-Funktionen.
+Nein. Ein Chatbot antwortet auf Nachrichten. Ein Agent verfolgt ein Ziel über mehrere Schritte und nutzt Werkzeuge, um zu handeln. Manche Chatbots enthalten Agenten-Funktionen.
 
 ### Denken Agenten selbstständig?
 
-Sie wählen Schritte anhand der Überlegungen des Modells zu Ziel und Ergebnissen, innerhalb der Tools und Regeln, die du vorgibst. Eigene Ziele jenseits dieser Anweisungen haben sie nicht.
+Sie wählen Schritte anhand der Überlegungen des Modells zu Ziel und Ergebnissen, innerhalb der Werkzeuge und Regeln, die du vorgibst. Eigene Ziele jenseits dieser Anweisungen haben sie nicht.
 
-### Ist es sicher, Agenten Zugriff auf meine Dateien oder E-Mails zu geben?
+### Ist es sicher, einem Agenten Zugriff auf meine Dateien oder E-Mails zu geben?
 
-Nur mit Vorsicht. Gib den minimal nötigen Zugriff, bevorzuge anfangs nur lesende Rechte, verlange Freigaben fürs Senden oder Löschen und sei vorsichtig bei nicht vertrauenswürdigen Inhalten wie Webseiten.
+Nur mit Vorsicht. Gib den minimal nötigen Zugriff, setze anfangs auf reines Lesen, verlange Freigabe beim Senden oder Löschen und sei vorsichtig mit nicht vertrauenswürdigen Inhalten wie Webseiten.
 
 ### Muss ich programmieren können, um einen Agenten zu nutzen?
 
-Nicht immer. Viele Produkte enthalten Agenten mit Chat-Oberfläche. Ein eigener Agent erfordert meist Code oder ein visuelles Automatisierungstool.
+Nicht immer. Viele Produkte bringen Agenten mit Chat-Oberfläche mit. Einen eigenen zu bauen, braucht meist Code oder ein visuelles Automatisierungswerkzeug.
 
 ### Was ist MCP?
 
-Das Model Context Protocol ist ein offener Standard, um KI-Anwendungen einheitlich mit Tools und Datenquellen zu verbinden.
+Das Model Context Protocol ist ein offener Standard, der KI-Anwendungen einheitlich mit Werkzeugen und Datenquellen verbindet.
 
 ---
 AI Step Guide · https://aistepguide.com/de/guides/ki-agenten-erklaert/
