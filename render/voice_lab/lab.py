@@ -590,6 +590,88 @@ def cmd_r2kokoro():
     json.dump(rep, open(od + "/report.json", "w"), indent=1); print(rep)
 
 
+EMO_VI = [
+    ("Bạn từng dặn AI một điều, rồi nó quên mất? Khoan đã... không phải lỗi của bạn đâu. Lý do nằm ở một thứ rất nhỏ: token.",
+     "Bạn từng dặn AI một điều, rồi nó quên mất? [thở dài] Khoan đã... không phải lỗi của bạn đâu! Lý do nằm ở một thứ rất nhỏ: [hắng giọng] token."),
+    ("Mỗi cuộc trò chuyện giống như một chiếc bàn. Chiếc bàn có khoảng hai trăm nghìn token; đầy rồi thì phần đầu bị đẩy ra ngoài. Nghe vô lý, nhưng đúng là vậy!",
+     "Mỗi cuộc trò chuyện giống như một chiếc bàn. Chiếc bàn có khoảng hai trăm nghìn token; đầy rồi thì phần đầu bị đẩy ra ngoài. [cười] Nghe vô lý, nhưng đúng là vậy!"),
+    ("Cách xử lý thì đơn giản: mở chat mới cho mỗi việc, và nhờ AI tóm tắt trước khi đi tiếp. Thử đi, bạn sẽ thấy khác ngay!",
+     "Cách xử lý thì đơn giản: mở chat mới cho mỗi việc, và nhờ AI tóm tắt trước khi đi tiếp. [cười] Thử đi, bạn sẽ thấy khác ngay!"),
+]
+EMO_EN = [
+    "Ever told your AI something, and it forgot? Hold on. It's not your fault. The reason is something tiny: a token.",
+    "Think of every chat as a desk. That desk holds about two hundred thousand tokens. When it's full, the oldest part falls off. Sounds unfair, but that's how it works!",
+    "The fix is simple. Open a fresh chat for each task, and ask the AI for a summary before you continue. Try it, and you'll feel the difference!",
+]
+EMO_EN_PUNCT = [
+    "Ever told your AI something... and it forgot? Hold on \u2014 it's not your fault! The reason is something tiny: a token.",
+    "Think of every chat as a desk. That desk holds about two hundred thousand tokens. And when it's full... the oldest part falls off. Sounds unfair, right? But that's how it works!",
+    "The fix is simple: open a fresh chat for each task, and ask the AI for a summary \u2014 before you continue. Try it! You'll feel the difference.",
+]
+
+
+def build_gap_track(wavs, gaps, out):
+    parts = []
+    for i, (w, g) in enumerate(zip(wavs, gaps)):
+        parts.append(w)
+        if i < len(wavs) - 1:
+            sf_ = os.path.join(RAW, f"_gap_{int(g * 1000)}.wav")
+            if not os.path.exists(sf_): sh("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", str(g), sf_)
+            parts.append(sf_)
+    lst = out + ".txt"
+    open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in parts))
+    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-af", f"atempo={TEMPO},loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), "-ac", "1", "-b:a", "128k", out)
+    os.remove(lst)
+
+
+def cmd_emotion_vieneu():
+    """VieNeu v3 Turbo emotion cues ([cười] [thở dài] [hắng giọng], experimental per the model card): 3 storytelling paragraphs with and without cues, x1.22."""
+    from vieneu import Vieneu
+    od = os.path.join(OUT, "emotion_vieneu"); os.makedirs(od, exist_ok=True); rep = {}
+    tts = Vieneu()
+    for vid in ("Trúc Ly", "Thiện Minh", "Mỹ Duyên", "Mai Anh"):
+        for var, idx in (("plain", 0), ("tags", 1)):
+            key = f"vieneu_emo_{ascii_name(vid)}_{var}"
+            try:
+                d = cand_dir("vi", key); wavs = []
+                for i, pair in enumerate(EMO_VI, 1):
+                    a = tts.infer(text=pair[idx], voice=vid, temperature=float(os.environ.get("LAB_EMO_TEMP", "0.8"))); w = os.path.join(d, f"raw{i}.wav"); tts.save(a, w); to_wav(w, os.path.join(d, f"s{i}.wav")); wavs.append(os.path.join(d, f"s{i}.wav"))
+                out = os.path.join(od, key + ".mp3"); build_track("vi", key, wavs, out); hyp = asr_text(out, "vi")
+                rep[key] = {"dur_s": round(dur(out), 1), "asr": hyp, "tag_words_read_aloud": [t for t in ("cười", "thở dài", "hắng giọng") if t in hyp.lower()] if var == "tags" else []}
+            except Exception as e:
+                traceback.print_exc(); rep[key] = {"error": repr(e)[:200]}
+    json.dump(rep, open(od + "/report.json", "w"), ensure_ascii=False, indent=1); print(json.dumps(rep, ensure_ascii=False, indent=1)[:4000])
+
+
+def cmd_emotion_kokoro():
+    """Kokoro am_puck expressiveness without other models: plain / punctuation / per-sentence speed 0.95-1.05 / variable pauses."""
+    import numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code="a"); od = os.path.join(OUT, "emotion_kokoro"); os.makedirs(od, exist_ok=True); rep = {}
+
+    def synth(t, speed, path):
+        a = np.concatenate([np.asarray(x) for _, _, x in pipe(t, voice="am_puck", speed=speed) if x is not None]); sf.write(path, a, 24000); return path
+
+    def sents(txt): return [x.strip() for x in re.findall(r"[^.?!]+[.?!]+|[^.?!]+$", txt) if x.strip()]
+    variants = {"A_plain": (EMO_EN, lambda i, j, s: 1.0, lambda s: 0.35),
+                "B_punct": (EMO_EN_PUNCT, lambda i, j, s: 1.0, lambda s: 0.35),
+                "C_speed": (EMO_EN, lambda i, j, s: [0.95, 0.95, 1.0, 1.05][min(j, 3)] if not s.endswith("!") else 1.05, lambda s: 0.35),
+                "D_pauses": (EMO_EN_PUNCT, lambda i, j, s: 0.97 if s.endswith("?") else 1.0, lambda s: 0.7 if s.endswith(("?", ":")) else (0.5 if s.endswith("!") else 0.25))}
+    for name, (paras, spd, gap) in variants.items():
+        key = f"kokoro_puck_{name}"
+        try:
+            d = cand_dir("en", key); wavs = []; gaps = []; n = 0
+            for i, para in enumerate(paras):
+                ss = sents(para)
+                for j, sn in enumerate(ss):
+                    n += 1; wavs.append(synth(sn, spd(i, j, sn), os.path.join(d, f"r{n}.wav"))); w2 = os.path.join(d, f"s{n}.wav"); to_wav(wavs[-1], w2); wavs[-1] = w2
+                    gaps.append(gap(sn) + (0.35 if j == len(ss) - 1 and i < len(paras) - 1 else 0))
+            out = os.path.join(od, key + ".mp3"); build_gap_track(wavs, gaps, out); rep[key] = {"sentences": n, "dur_s": round(dur(out), 1)}
+        except Exception as e:
+            traceback.print_exc(); rep[key] = {"error": repr(e)[:200]}
+    json.dump(rep, open(od + "/report.json", "w"), indent=1); print(rep)
+
+
 def cmd_andrew():
     """Same 3 sentences in 5 languages with en-US-AndrewMultilingualNeural (+ plain AndrewNeural for en), clearly named, tempo + loudnorm."""
     os.makedirs(OUT + "/andrew", exist_ok=True); rep = {}
@@ -622,6 +704,7 @@ if __name__ == "__main__":
     c = sys.argv[1]
     if c == "quick": cmd_quick(); sys.exit()
     if c == "andrew": cmd_andrew(); sys.exit()
+    if c == "emotion": {"vieneu": cmd_emotion_vieneu, "kokoro": cmd_emotion_kokoro}[sys.argv[2]](); sys.exit()
     if c == "r2": {"vieneu": cmd_r2vieneu, "qwenvi": cmd_r2qwenvi, "kokoro": cmd_r2kokoro}[sys.argv[2]](); sys.exit()
     if c == "vtune": cmd_vlic(); cmd_vtune(); sys.exit()
     if c == "expr": cmd_expr(sys.argv[2]); sys.exit()
