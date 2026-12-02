@@ -59,7 +59,7 @@ class Post(unittest.TestCase):
         ff(base + ["-vf", vf, "-af", "volume=0.001", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", os.path.join(d, "quiet.mp4")])
     def ev(self, n, **kw): return qc_post.evaluate(os.path.join(self.td, n), do_asr=False, frames=8, **kw)
     def test_clean_layout_and_tech(self):
-        r = self.ev("ok.mp4"); self.assertEqual(r["criteria"]["layout"]["score"], 18); self.assertEqual(r["criteria"]["technical"]["checks"][0]["fraction"], 1)
+        r = self.ev("ok.mp4"); self.assertEqual(r["criteria"]["layout"]["score"], 6); self.assertEqual(r["criteria"]["technical"]["checks"][0]["fraction"], 1)
         self.assertTrue(r["incomplete"]); self.assertEqual(r["status"], "qc_failed")   # ASR/thumb skipped -> can never pass
     def test_gutter_text_detected(self):
         r = self.ev("gutter.mp4"); self.assertLess(r["criteria"]["layout"]["score"], 5); self.assertTrue(any("layout" in c for c in r["critical"]))
@@ -71,6 +71,14 @@ class Post(unittest.TestCase):
         self.assertEqual(qc_post.edit_distance("kitten", "sitting"), 3)
         cues = [(0.0, 1.0, "hello world"), (2.0, 3.0, "second cue here")]; words = [("hello", 0.1, 0.3), ("world", 0.4, 0.8), ("second", 2.6, 2.9), ("cue", 3.0, 3.1), ("here", 3.2, 3.4)]
         dr, cov = qc_post.sync_drift(cues, words); self.assertAlmostEqual(dr[0], 0.1); self.assertAlmostEqual(dr[1], 0.6); self.assertEqual(cov, 1)
+    def test_empty_card_is_sparse_and_full_card_is_not(self):
+        from PIL import Image, ImageDraw
+        def card(lines):
+            im = Image.new("RGB", (1920, 1080), (10, 14, 26)); d = ImageDraw.Draw(im); d.rounded_rectangle((100, 150, 1820, 860), 20, outline=(0, 200, 255), width=4)
+            for i in range(lines): d.rectangle((300, 200 + i * 80, 1500, 250 + i * 80), fill=(240, 240, 240))
+            return im
+        e = qc_post.frame_visual(card(1)); f = qc_post.frame_visual(card(8))
+        self.assertLess(e["fill"], 0.36); self.assertGreaterEqual(f["fill"], 0.36); self.assertLess(e["tb"], 0.35)
     def test_lin(self): self.assertEqual(qc_post.lin(0.1, 0.1, 0.25), 1); self.assertEqual(qc_post.lin(0.4, 0.1, 0.25), 0)
 
 

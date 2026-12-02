@@ -29,19 +29,22 @@ Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,ver
 ## POST rubric (100)
 | key | pts | checks |
 |---|---|---|
-| technical | 10 | 1920x1080 (1080x1920 with `--short`), fps 24-30, h264+aac, yuv420p, duration vs script estimate +-25%, within 270-520 s (long) |
-| loudness | 12 | integrated -16 LUFS +-1.5 (loudnorm pass 1), true peak <= -1 dBTP, LRA <= 14; > 3 LU off = critical |
-| silence | 8 | no silence (-42 dB) longer than 1.2 s |
-| voice_asr | 18 | voice present >= 70% of runtime (5); faster-whisper CER vs script `say` text (13): full marks <= vi 10% / pt-BR 7% / en 6% / de,fr 8%, 0 at +15 pts; CER > 25% = critical |
-| sync | 10 | SRT cue start vs ASR word time (SequenceMatcher on tokens): median <= 0.25 s, p90 <= 0.6 s, >= 90% cues matched |
-| layout | 18 | 40 sampled frames: no bright text in side gutters (<52 px), in the content/subtitle gap (y884-897) or below subtitles (y1046-1062), or between HUD rule and content; > 25% bad frames = critical |
-| frames | 8 | no black >= 0.4 s (total > 2 s = critical); no frozen picture >= 14 s |
-| brand | 8 | series label in HUD at t=1 s and last second, not black, progress bar complete at the end |
-| thumbnail | 8 | thumb.png exists (missing = critical), 1280x720, WCAG-style contrast (95th vs 5th luminance percentile) >= 7, bright-text area 4-40%, < 2 MB |
+| technical | 8 | 1920x1080 (1080x1920 with `--short`), fps 24-30, h264+aac, yuv420p, duration vs script estimate +-25%, within 270-520 s (long) |
+| loudness | 10 | integrated -16 LUFS +-1.5 (loudnorm pass 1), true peak <= -1 dBTP, LRA <= 14; > 3 LU off = critical |
+| silence | 6 | no silence (-42 dB) longer than 1.2 s |
+| voice_asr | 16 | voice present >= 70% of runtime (5); faster-whisper CER vs script `say` text (13): full marks <= vi 10% / pt-BR 7% / en 6% / de,fr 8%, 0 at +15 pts; CER > 25% = critical |
+| sync | 8 | SRT cue start vs ASR word time (SequenceMatcher on tokens): median <= 0.25 s, p90 <= 0.6 s, >= 90% cues matched |
+| layout | 6 | 40 sampled frames: no bright text in side gutters (<52 px), in the content/subtitle gap (y884-897) or below subtitles (y1046-1062), or between HUD rule and content; > 25% bad frames = critical |
+| frames | 6 | no black >= 0.4 s (total > 2 s = critical); no frozen picture >= 14 s |
+| brand | 6 | series label in HUD at t=1 s and last second, not black, progress bar complete at the end |
+| visual | 28 | **per-scene frame analysis** (scene cuts via ffmpeg, one frame per scene at +3 s, 1080p-normalised): (10) no mostly-empty scene: text rows fill < 36% of their card AND < 45% of the 24x12 grid; full marks <= 5% sparse scenes, 0 at 30% (>30% = critical); (4) balance: bottom half of a tall card holds < 35% of the top half's ink, or left/right ink ratio < 0.3; (3) smallest text line >= 20 px; (1) text/background contrast; (3) no 3 consecutive scenes with the same 8x4 ink layout; (4) each chapter has a wow element (type >= 150 px or >= 4.5% saturated diagram/meter colour); (2) OCR (tesseract) of the HUD chapter title and subtitle band vs script/srt, CER <= 20% (catches stray marks / broken diacritics; skipped = incomplete when tesseract is missing) |
+| thumbnail | 6 | thumb.png exists (missing = critical), 1280x720, WCAG-style contrast (95th vs 5th luminance percentile) >= 7, bright-text area 4-40%, < 2 MB |
 
 **Incomplete runs never pass**: a check that cannot run (e.g. faster-whisper not installed, no script, no srt) is listed as `skipped`, earns 0 points and marks the result `incomplete`. The `words.json` produced by the TTS job is script-aligned, so it is NOT used as independent ASR (shown as a note only).
 
 **Sound design (opt-in, `docs/SOUND-DESIGN.md`)**: when `<video>.sound.json` exists next to the mp4, POST adds audio-mix checks (music/voice ratio, ducking, SFX never over speech, clipping, TP <= -1.5) as a multiplier on the `loudness` criterion; voice-only videos are scored exactly as before.
+
+**Why `visual` exists (2026-12-02)**: the first POST version scored two videos 98+ while a human saw near-empty cards and broken Vietnamese diacritics in the HUD; layout-only checks (safe area) cannot see emptiness. `visual` is 28 of 100, so a video with many empty cards cannot reach 92 even if audio is perfect. Thresholds are heuristics measured on the context-windows.vi A/B renders; recalibrate against human judgement per the log.
 
 ## Thresholds and how to calibrate
 - Threshold 92 is the owner's bar and is not tuned per video. `--threshold` exists only for experiments.
@@ -51,3 +54,4 @@ Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,ver
 
 ## Calibration log
 - 2026-12-02 first run on `context-windows.vi` (run 46898573971): see HANDOFF for scores. Local run had no faster-whisper (CER/sync skipped -> incomplete); CI installs it.
+- 2026-12-02 weights rebalanced (visual 28). context-windows.vi A/B: before 98.3/98.1, after the visual criterion both fail with 7-8 of ~26 scenes flagged empty (see HANDOFF). Font floor 20 px, sparse limit 36%/45% chosen from those frames, not from the pass mark.

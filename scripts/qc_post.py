@@ -8,7 +8,7 @@ import json, os, re, subprocess, sys, tempfile, statistics
 
 W_LONG, H_LONG = 1920, 1080
 MX = 90                                              # render_long.py margin; content zone y130-880, subtitle y900-1040, progress bar y>=1072
-WEIGHTS = {"technical": 10, "loudness": 12, "silence": 8, "voice_asr": 18, "sync": 10, "layout": 18, "frames": 8, "brand": 8, "thumbnail": 8}
+WEIGHTS = {"technical": 8, "loudness": 10, "silence": 6, "voice_asr": 16, "sync": 8, "layout": 6, "frames": 6, "brand": 6, "thumbnail": 6, "visual": 28}
 assert sum(WEIGHTS.values()) == 100
 THRESHOLD = 92
 CER_OK = {"vi": 0.10, "pt-BR": 0.07, "en": 0.06, "de": 0.08, "fr": 0.08}   # full marks at/below; 0 at +0.15 (see docs/QC-GATES.md, calibrate with real runs)
@@ -235,6 +235,108 @@ def thumb_checks(p):
     return {"size": im.size, "contrast_ratio": round(cr, 1), "bright_share": round(bright, 3), "stdev": round(st.stddev[0], 1), "bytes": os.path.getsize(p)}
 
 
+# ---------------------------------------------------------------- visual quality (per-scene frame analysis; Pillow only, no numpy)
+def scene_times(path, dur):
+    """Scene cut times via ffmpeg scene detection on a 480 px proxy; returns [(start, end)] segments."""
+    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-an", "-vf", "scale=480:-1,select='gt(scene,0.1)',showinfo", "-f", "null", "-"])
+    cuts = [0.0] + [float(x) for x in re.findall(r"pts_time:([\d.]+)", r.stderr)] + [dur]
+    segs = [(a, b) for a, b in zip(cuts, cuts[1:]) if b - a >= 0.8]
+    return segs
+
+
+def _proj(mask, W, H):
+    row = list(mask.resize((1, H), 2).getdata()); col = list(mask.resize((W, 1), 2).getdata())    # BOX filter = ink fraction per row/col (0..255)
+    return [v / 255.0 for v in row], [v / 255.0 for v in col]
+
+
+def _runs(vals, thr, gap=0):
+    out = []; start = None; last = None
+    for i, v in enumerate(vals):
+        if v >= thr:
+            if start is None: start = i
+            elif gap and last is not None and i - last > gap: out.append((start, last)); start = i
+            last = i
+    if start is not None: out.append((start, last))
+    return out
+
+
+def frame_visual(im, sx=1.0):
+    """Metrics of one 1080p-normalised frame. Content zone y130-880 x90-1830. Outline rows/cols (card borders) are separated from text ink."""
+    from PIL import ImageFilter
+    X0, Y0, X1, Y1 = [int(v * sx) for v in (90, 130, 1830, 880)]
+    zone = im.crop((X0, Y0, X1, Y1)).convert("RGB"); W, H = zone.size
+    L = zone.convert("L"); ink = L.point(lambda v: 255 if v >= 140 else 0)
+    row, col = _proj(ink, W, H)
+    long_rows = [i for i, v in enumerate(row) if v > 0.45]; long_cols = [i for i, v in enumerate(col) if v > 0.30]
+    box_rows = _runs([1 if v > 0.45 else 0 for v in row], 1); has_box = len(long_rows) >= 4
+    lr_s, lc_s = set(long_rows), set(long_cols)
+    rowt = [0 if i in lr_s else v for i, v in enumerate(row)]; colt = [0 if i in lc_s else v for i, v in enumerate(col)]
+    rr = _runs(rowt, 0.004); cc = _runs(colt, 0.004)
+    m = {"dots": False, "has_box": has_box}
+    # chapter card = row of coloured progress dots at y740-752 (render_long s_chapter)
+    dots = zone.crop((int(W * 0.25), max(0, int(740 * sx) - Y0), int(W * 0.75), min(H, int(752 * sx) - Y0)))
+    sat = sum(1 for px in dots.getdata() if max(px) - min(px) > 90 and max(px) > 150)
+    m["dots"] = sat > 300 * sx
+    if not rr or not cc:
+        m.update(tb=1.0, lr=1.0, contrast_l=(0, 0), text_h=0, text_w=0, fill=0.0, bslack=1.0, cx=0.5, cy=0.5, minline=99, maxline=0, sat=0.0, cells=0.0); return m
+    t0, t1, c0, c1 = rr[0][0], rr[-1][1], cc[0][0], cc[-1][1]
+    cont_t, cont_b = (long_rows[0], long_rows[-1]) if has_box else (0, H - 1)
+    ch = max(1, cont_b - cont_t)
+    lines = _runs(rowt, 0.004, gap=int(6 * sx)); lh = [(b - a + 1) / sx for a, b in lines if (b - a + 1) / sx >= 14]   # runs < 14 px are borders/noise, not text
+    mid = (cont_t + cont_b) // 2; top = sum(rowt[cont_t:mid]); bot = sum(rowt[mid:cont_b])
+    lmass = sum(colt[:W // 2]); rmass = sum(colt[W // 2:])
+    srt = sorted(L.resize((W // 8, H // 8)).getdata()); contrast_l = (srt[int(len(srt) * .99)] / 255.0, srt[len(srt) // 2] / 255.0)
+    cells = ink.resize((24, 12), 2); cv = [v for v in cells.getdata()]
+    sat_share = sum(1 for px in zone.resize((W // 8, H // 8)).getdata() if max(px) - min(px) > 110 and max(px) > 120) / float((W // 8) * (H // 8))
+    # "ink" mass inside the container, excluding outline rows: how much of the container is occupied by text lines
+    textrows = sum(1 for v in rowt[cont_t:cont_b] if v > 0.004)
+    m.update(text_h=(t1 - t0) / sx, text_w=(c1 - c0) / sx, fill=textrows / ch, bslack=max(0.0, (cont_b - t1) / ch), tslack=max(0.0, (t0 - cont_t) / ch),
+             cx=((c0 + c1) / 2) / W, cy=((t0 + t1) / 2 - cont_t) / ch, minline=min(lh) if lh else 99, maxline=max(lh) if lh else 0, sat=sat_share,
+             cells=sum(1 for v in cv if v > 6) / 288.0, nlines=len(lines), cont_h=ch / sx,
+             tb=(bot / top) if top > 0 else 1.0, lr=(min(lmass, rmass) / max(lmass, rmass)) if max(lmass, rmass) > 0 else 1.0, contrast_l=contrast_l)
+    return m
+
+
+def visual_checks(path, dur, w, h, max_scenes=60):
+    from PIL import Image
+    sx = w / 1920.0; segs = scene_times(path, dur)
+    if len(segs) < 12: segs = [(dur * i / 40.0, dur * (i + 1) / 40.0) for i in range(40)]
+    rows = []
+    with tempfile.TemporaryDirectory() as td:
+        for k, (a, b) in enumerate(segs[:max_scenes * 2]):
+            t = a + min(3.2, (b - a) * 0.8); p = grab(path, t, os.path.join(td, "v%03d.png" % k))
+            if not p: continue
+            m = frame_visual(Image.open(p).convert("RGB"), sx); m["t"] = round(t, 1); m["seg"] = (round(a, 1), round(b, 1))
+            # fingerprint = coarse 8x4 ink layout, for the "no 3 identical layouts in a row" rule
+            im = Image.open(p).convert("L").crop((int(90 * sx), int(130 * sx), int(1830 * sx), int(880 * sx))).point(lambda v: 255 if v >= 140 else 0).resize((8, 4), 2)
+            m["fp"] = tuple(1 if v > 8 else 0 for v in im.getdata()); rows.append(m)
+    return rows
+
+def ocr_glyphs(path, dur, w, h, S, cues, n=10):
+    """OCR (tesseract) of the HUD chapter title and the subtitle band vs the script/srt text. None if tesseract is missing."""
+    import shutil
+    if not shutil.which("tesseract"): return None
+    from PIL import Image
+    lang = (S or {}).get("lang", "en"); tl = {"vi": "vie", "pt-BR": "por", "de": "deu", "fr": "fra", "en": "eng"}.get(lang, "eng"); sx = w / 1920.0
+    titles = [norm(ch.get("title", "")) for ch in (S or {}).get("chapters", []) if not ch.get("intro")]
+    out = []
+    with tempfile.TemporaryDirectory() as td:
+        for k in range(n):
+            t = dur * (k + 0.5) / n; p = grab(path, t, os.path.join(td, "o%d.png" % k))
+            if not p: continue
+            im = Image.open(p).convert("L")
+            def read(box):
+                c = im.crop(tuple(int(v * sx) for v in box)); c = c.resize((c.width * 2, c.height * 2)); q = os.path.join(td, "c.png"); c.save(q)
+                r = run(["tesseract", q, "stdout", "-l", tl, "--psm", "7"]); return norm(r.stdout)
+            cue = next((x for x in (cues or []) if x[0] <= t <= x[1]), None)
+            if cue:
+                got = read((90, 900, 1830, 1040)); exp = norm(cue[2]); out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
+            hud = read((900, 20, 1830, 76))
+            if titles and hud and "/" in hud or titles and hud:
+                best = min(titles, key=lambda x: edit_distance(x, re.sub(r"^\d+\s*\d+\s*", "", hud)) / max(1, len(x)))
+                got = re.sub(r"^\d+\s*\d+\s*", "", hud); out.append({"t": round(t, 1), "expected": best, "got": got, "cer": edit_distance(best, got) / max(1, len(best))})
+    return out
+
 # ---------------------------------------------------------------- main evaluation
 def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="small", do_asr=True, short=False, threshold=THRESHOLD, frames=40):
     S = json.load(open(script, encoding="utf-8")) if script and os.path.exists(script) else None
@@ -331,6 +433,49 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
         if len(bad) > 0.25 * n: critical.append("layout: %d/%d sampled frames have text outside safe area/zone" % (len(bad), n))
         if bad: fix("layout", "text near/over safe-area or zone gaps at t=%s s (%s)" % ([b[0] for b in bad][:8], sorted({p for b in bad for p in b[1]})))
     except Exception as e: c.skip("frame layout", 18, "PIL/ffmpeg frame grab failed: %r" % e)
+
+    # ---- visual quality: per-scene frame analysis (empty cards, balance, font size, contrast, layout variety, wow per chapter, glyphs via OCR)
+    c = crit["visual"]
+    try:
+        vs = visual_checks(mp4, dur, w, h); cards = [m for m in vs if not m["dots"]]; n = max(1, len(cards))
+        meas["visual_scenes"] = len(vs)
+        sparse = [m for m in cards if m["fill"] < 0.36 and m["cells"] < 0.45]
+        c.add("no mostly-empty scene (text fills >= 36%% of its card / >= 45%% of the grid; <= 5%% sparse)", 10, lin(len(sparse) / n, 0.05, 0.30), "%d/%d sparse at t=%s" % (len(sparse), len(cards), [m["t"] for m in sparse][:12]))
+        if sparse: fix("visual", "%d/%d scenes are mostly empty cards (t=%s s): fill the card (bigger type, add a diagram/number/example) or merge scenes" % (len(sparse), len(cards), [m["t"] for m in sparse][:10]))
+        if len(sparse) > 0.30 * n: critical.append("visual: %d/%d scenes are mostly empty" % (len(sparse), len(cards)))
+        lop = [m for m in cards if (m["tb"] < 0.35 and m["fill"] > 0 and m["cont_h"] > 250) or m["lr"] < 0.30]
+        c.add("balanced layout (top/bottom and left/right ink mass)", 4, lin(len(lop) / n, 0.05, 0.25), "%d/%d lopsided at t=%s" % (len(lop), len(cards), [m["t"] for m in lop][:10]))
+        if lop: fix("visual", "lopsided scenes (content crammed in one half) at t=%s s" % [m["t"] for m in lop][:10])
+        small = [m for m in cards if m["minline"] < 20]
+        c.add("smallest text line >= 20 px (1080p)", 3, lin(len(small) / n, 0.0, 0.2), "%d scenes, min %s px" % (len(small), min([m["minline"] for m in cards] or [0])))
+        if small: fix("visual", "text smaller than 20 px at t=%s s" % [m["t"] for m in small][:10])
+        lowc = [m for m in cards if m["contrast_l"][1] > 0 and (m["contrast_l"][0] + 0.05) / (m["contrast_l"][1] + 0.05) < 3.0]
+        c.add("text/background contrast", 1, 1 - len(lowc) / n)
+        streak = 1; worst = 1; where = None
+        for a, b in zip(cards, cards[1:]):
+            streak = streak + 1 if sum(x != y for x, y in zip(a["fp"], b["fp"])) <= 1 else 1
+            if streak > worst: worst, where = streak, b["t"]
+        c.add("no 3 consecutive scenes with the same layout", 3, 1 if worst < 3 else lin(worst, 2, 5), "longest run %d (t=%s)" % (worst, where))
+        if worst >= 3: fix("visual", "%d consecutive scenes share one layout near t=%s s: vary the visual type" % (worst, where))
+        K = len([ch for ch in (S or {}).get("chapters", []) if not ch.get("intro")]) if S else 0
+        if K and S:
+            ws = [sum(len(x.get("say", "").split()) for x in ch["scenes"]) for ch in S["chapters"]]; tot = float(sum(ws) or 1); edges = [0.0]
+            for x in ws: edges.append(edges[-1] + x / tot * dur)
+            nowow = []
+            for ci, ch in enumerate(S["chapters"]):
+                if ch.get("intro"): continue
+                fr = [m for m in vs if edges[ci] <= m["t"] < edges[ci + 1]]
+                if fr and not any(m["maxline"] >= 150 or m["sat"] >= 0.045 for m in fr): nowow.append(ch.get("title", ci))
+            c.add("each chapter has a 'wow' element (big number >= 150 px type, or diagram/meter colour)", 4, 1 - len(nowow) / K, "no wow in: %s" % nowow)
+            if nowow: fix("visual", "chapters without a wow visual (big stat, animated diagram, meter): %s" % nowow)
+        else: c.skip("wow per chapter", 4, "no --script")
+        og = ocr_glyphs(mp4, dur, w, h, S, parse_srt(srt) if srt and os.path.exists(srt) else None)
+        if og is None: c.skip("glyph/diacritic OCR of HUD + subtitles", 2, "tesseract not installed")
+        else:
+            bad_o = [x for x in og if x["cer"] > 0.2]; meas["ocr_checked"] = len(og)
+            c.add("HUD/subtitle glyphs read back correctly (OCR CER <= 20%)", 2, 1 - len(bad_o) / max(1, len(og)), "%d/%d regions off" % (len(bad_o), len(og)))
+            if bad_o: fix("visual", "OCR does not read the on-screen text (stray marks / broken diacritics, e.g. %s): fix font/glyph fallback" % [(x["t"], x["expected"][:30], x["got"][:30]) for x in bad_o][:3])
+    except Exception as e: c.skip("visual quality", 28, "frame analysis failed: %r" % e)
 
     c = crit["frames"]
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-an", "-vf", "blackdetect=d=0.4:pix_th=0.12,freezedetect=n=-48dB:d=14", "-f", "null", "-"])
