@@ -75,7 +75,7 @@ class Post(unittest.TestCase):
         from PIL import Image, ImageDraw
         def card(lines):
             im = Image.new("RGB", (1920, 1080), (10, 14, 26)); d = ImageDraw.Draw(im); d.rounded_rectangle((100, 150, 1820, 860), 20, outline=(0, 200, 255), width=4)
-            for i in range(lines): d.rectangle((300, 200 + i * 80, 1500, 250 + i * 80), fill=(240, 240, 240))
+            for i in range(lines): d.rectangle((300, 200 + i * 80, 900, 250 + i * 80), fill=(240, 240, 240))
             return im
         e = qc_post.frame_visual(card(1)); f = qc_post.frame_visual(card(8))
         self.assertLess(e["fill"], 0.36); self.assertGreaterEqual(f["fill"], 0.36); self.assertLess(e["tb"], 0.35)
