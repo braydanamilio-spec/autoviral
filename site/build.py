@@ -232,10 +232,9 @@ def ch_links(c, s, tag="li"):
 
 
 def other_ch_html(lang):
-    """other-language channels as native language-name links (YouTube)"""
+    """one small link to /channels/ (all channels live there, not on every page)"""
     s = STR[lang]
-    items = "".join('<a href="%s" rel="noopener" target="_blank" lang="%s">%s</a>' % (yt_url(CHANNELS[CH_ID[l]]), l, esc(STR[l]["label"])) for l in CH_LANGS if l != lang and CHANNELS[CH_ID[l]]["handle"])
-    return '<p class="chother"><span>%s:</span> %s</p>' % (esc(s["footer_channels_other"]), items)
+    return '<p class="chother"><a href="%s/channels/">%s →</a></p>' % (PREFIX[lang], esc(s["footer_channels_other"]))
 
 
 def yt_url(ch):
@@ -611,7 +610,8 @@ def footer(lang):
         if pg:
             legal.append((pg["url"], (pg.get("short") or pg["title"]) + ("" if lang in FULL else " (EN)")))
     oc, has = own_ch(lang)
-    chs = ch_links(oc, lg) + ("" if has else '<li class="note">%s</li>' % esc(lg.get("ch_note", "")))
+    chs = "".join("<li>%s</li>" % x for x in re.findall(r"<a .*?</a>", ch_links(oc, lg))).replace(esc(oc["name"]) + " · ", "")
+    chs += ("" if has else '<li class="note">%s</li>' % esc(lg.get("ch_note", "")))
     chs += '<li class="other">%s</li>' % other_ch_html(lang if lang in FULL else "en")
     ul = lambda it: "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a></li>' % (u, esc(t)) for u, t in it)
     cols = '<div><h2>%s</h2><p>%s</p></div>' % (SITE, esc(lg["footer_about"]))
@@ -1028,6 +1028,19 @@ def role_nav(lang):
 
 
 
+
+
+def build_channels(lang):
+    s = STR[lang]
+    cards = []
+    for l in CH_LANGS:
+        c = CHANNELS[CH_ID[l]]
+        links = "".join(re.findall(r"<a .*?</a>", ch_links(c, s))).replace(esc(c["name"]) + " · ", "")
+        cards.append('<div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><div class="lang">%s</div><h3>%s</h3><div class="links">%s</div></div>'
+                     % (ACCENT[c["id"]], c["id"], esc(STR[l]["label"]), esc(c["name"]), links))
+    crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["footer_channels"], PREFIX[lang] + "/channels/")]
+    body = '%s<div class="pagebox"><article class="post"><h1>%s</h1><p class="lead">%s</p><div class="grid chgrid">%s</div></article></div>' % (crumbs_html(crumbs), esc(s["footer_channels"]), esc(s["channels_sub"]), "".join(cards))
+    render(lang, PREFIX[lang] + "/channels/", s["footer_channels"], s["channels_sub"], body, alt=alt_prefix("/channels/"), ld=[crumbs_ld(crumbs)], active="")
 
 
 def build_home(lang):
@@ -1611,6 +1624,7 @@ def main():
     build_assets()
     for l in FULL:
         build_home(l)
+        build_channels(l)
         build_indexes(l)
         for a in DATA[l]["article"].values():
             build_article(l, a)

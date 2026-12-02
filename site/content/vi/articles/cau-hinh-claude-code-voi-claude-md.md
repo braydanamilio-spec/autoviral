@@ -15,6 +15,7 @@ sources: Claude Code - How Claude remembers your project|https://code.claude.com
 related: claude-code, context, ai-agents-examples, mcp-server-tutorial
 level: Trung cấp
 verified: 2026-12-22
+value: A decision table for what belongs in CLAUDE.md vs path-scoped rules vs skills vs hooks, plus a copy-paste protect-files hook that actually enforces what CLAUDE.md can only request.
 ---
 
 Phiên thứ mười hai trong tuần, bạn Dũng lại gõ cùng một đoạn: "Dự án này dùng pnpm, không dùng npm. Chạy kiểm thử bằng lệnh này. Đừng sửa thư mục generated. Nhớ viết thông báo lỗi bằng tiếng Việt." Mỗi phiên Claude Code bắt đầu với một cửa sổ ngữ cảnh trống, nên những điều đó phải được nhắc lại. Rồi một đồng nghiệp chỉ cho Dũng một tệp có tên CLAUDE.md, và đoạn lặp đi lặp lại ấy chỉ còn phải viết đúng một lần.
@@ -97,6 +98,58 @@ Nếu nhóm bạn dùng công cụ khác có tệp AGENTS.md, tài liệu mô t�
 ## Rà soát định kỳ và liên hệ với bức tranh lớn
 
 CLAUDE.md là tài liệu sống. Mỗi vài tuần, hãy đọc lại: dòng nào đã lỗi thời, dòng nào mâu thuẫn, dòng nào Claude luôn làm đúng dù không cần nhắc. Xóa bớt thường hiệu quả hơn thêm mới. Nếu bạn dùng Claude Code như một agent làm nhiều bước, hãy xem các ví dụ trong bài [AI agent là gì và ví dụ thực tế](@guide:ai-agents-examples), và khi muốn nối nó với dữ liệu hoặc công cụ ngoài, bài [hướng dẫn tạo MCP server](@guide:mcp-server-tutorial) là bước tiếp theo. Với những dự án có kho tri thức lớn, [RAG thực hành](@guide:rag-hands-on-tutorial) cho thấy một hướng khác để cung cấp thông tin mà không nhồi hết vào một tệp. Anthropic cũng khuyên, trong [bài về cách xây dựng agent hiệu quả](https://www.anthropic.com/engineering/building-effective-agents), nên giữ thiết kế đơn giản, một nguyên tắc rất hợp với việc viết CLAUDE.md ngắn gọn.
+
+## Đi sâu: chọn đúng nơi cho từng chỉ dẫn
+
+Một lỗi hay gặp là nhét mọi thứ vào CLAUDE.md. Hãy hỏi: chỉ dẫn này cần có mặt ở **mọi** phiên, chỉ ở **một số tệp**, chỉ khi **làm một việc cụ thể**, hay phải **được cưỡng chế**?
+
+| Nhu cầu | Nơi đặt | Đánh đổi |
+| --- | --- | --- |
+| Luôn đúng, ngắn (lệnh build, quy ước chung) | CLAUDE.md | Nạp mỗi phiên, tốn ngữ cảnh |
+| Chỉ đúng cho một loại tệp hoặc thư mục | `.claude/rules/` có `paths` | Chỉ nạp khi Claude đụng tới tệp khớp |
+| Quy trình dài, chỉ dùng thỉnh thoảng | Skill | Nạp khi cần, phải đặt mô tả tốt |
+| Tuyệt đối không được vi phạm | Hook `PreToolUse` hoặc quyền | Cần viết và kiểm thử script |
+
+Ví dụ một quy tắc theo đường dẫn, lưu ở `.claude/rules/api.md` (đổi `src/api/**` cho khớp dự án của bạn):
+
+```
+---
+paths:
+  - "src/api/**"
+---
+# Quy tắc cho lớp API
+- Mọi endpoint phải kiểm tra dữ liệu đầu vào trước khi xử lý.
+- Lỗi trả về theo định dạng chung của dự án, không lộ chi tiết nội bộ.
+```
+
+Khi cần **chặn thật**, dùng hook. Đây là script theo mẫu trong [hướng dẫn hooks](https://code.claude.com/docs/en/hooks-guide), lưu ở `.claude/hooks/protect-files.sh` và chạy `chmod +x` cho nó:
+
+```
+#!/bin/bash
+# Chặn Claude sửa các tệp nhạy cảm (mã thoát 2 = chặn)
+INPUT=$(cat)
+FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+for p in ".env" "package-lock.json" ".git/"; do   # sửa danh sách theo dự án
+  if [[ "$FILE_PATH" == *"$p"* ]]; then
+    echo "Blocked: $FILE_PATH khớp mẫu bảo vệ '$p'" >&2
+    exit 2
+  fi
+done
+exit 0
+```
+
+Đăng ký trong `.claude/settings.json`: một mục `PreToolUse` với `matcher` là `Edit|Write` và lệnh `"$CLAUDE_PROJECT_DIR"/.claude/hooks/protect-files.sh`. Lưu ý chính tài liệu cũng cảnh báo Claude vẫn có thể đổi tệp bằng lệnh shell, nên hãy bổ sung quy tắc từ chối trong `permissions.deny`.
+
+Các lỗi thường gặp:
+
+- **Chỉ dẫn mâu thuẫn** giữa CLAUDE.md gốc, tệp trong thư mục con và rules: Claude có thể chọn tùy ý.
+- **Tệp phình thành "nhật ký"**: ghi cả lịch sử quyết định thay vì quy ước hiện hành.
+- **Dùng import để "giảm" chi phí**: import không làm giảm ngữ cảnh nạp vào.
+- **Ghi bí mật** vào tệp được commit.
+
+Cách kiểm tra bạn đã viết đủ tốt: mở phiên mới, giao một việc điển hình mà không nhắc gì thêm, và xem Claude có theo đúng quy ước không. Chỗ nào sai thì sửa đúng một dòng.
+
+**Khi lời khuyên này không áp dụng:** với dự án rất nhỏ hoặc việc làm một lần, chạy `/init` rồi dừng là đủ; viết quy tắc phân tầng chỉ đáng khi nhiều người cùng dùng hoặc tệp đã vượt khoảng 200 dòng. Hook cũng không thay thế phân quyền ở cấp hệ thống nếu bạn cần bảo mật nghiêm ngặt.
 
 Để có sẵn một tờ tham khảo cạnh bàn làm việc, hãy tải [cheat sheet Claude Code](@res:claude-code) và đối chiếu với tệp CLAUDE.md đầu tiên của bạn.
 

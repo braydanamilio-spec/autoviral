@@ -11,8 +11,9 @@ tagkeys: resume|career|prompting
 flow: Gom thành tích thật>Dán mô tả công việc>Nhờ AI viết lại>Kiểm tra từng dòng>Gửi đi
 glance: Mục tiêu=CV rõ ràng, trung thực|AI làm tốt=Viết lại, sắp xếp, rút gọn|Bạn phải làm=Kiểm chứng mọi con số
 anchors: AI viết CV xin việc|viết CV bằng AI|dùng AI viết CV|CV xin việc bằng AI
-sources: OpenAI Help: Data Controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk;;Claude Docs: Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+sources: OpenAI Help: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt;;NCSC: ChatGPT và các mô hình ngôn ngữ lớn, rủi ro là gì|https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk;;Claude Docs: Reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
 related: prompts, hallucination, prompt-engineering-guide, best-free-ai-tools
+value: A copy-paste CV-editing prompt that forces line-by-line source tracing to your own notes, plus a list of the specific ways AI quietly inflates a CV and a rule for when not to use AI at all.
 level: Người mới
 verified: 2026-12-09
 ---
@@ -56,7 +57,7 @@ CV tốt là CV được viết cho một vị trí cụ thể. Hãy dán mô t�
 4. Nêu định dạng: "Mỗi vị trí 3 đến 5 gạch đầu dòng, bắt đầu bằng động từ hành động, tối đa hai dòng mỗi gạch."
 5. Yêu cầu đánh dấu: "Với mỗi gạch, ghi chú nó dựa trên dòng nào trong ghi chú của tôi."
 
-Bước đánh dấu nguồn ở cuối là mẹo đáng giá nhất. Khi AI buộc phải chỉ ra căn cứ, những câu bịa lộ ra rất nhanh. [Tài liệu hướng dẫn prompt của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) cũng khuyên nên đưa chỉ dẫn rõ ràng và cho phép mô hình nói "không biết" thay vì đoán.
+Bước đánh dấu nguồn ở cuối là mẹo đáng giá nhất. Khi AI buộc phải chỉ ra căn cứ, những câu bịa lộ ra rất nhanh. [Tài liệu của Anthropic về giảm ảo giác](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) cũng khuyên cho phép mô hình nói "không biết" thay vì đoán.
 
 ### Một ví dụ trước và sau
 
@@ -89,9 +90,46 @@ Một mẹo nhỏ: nhờ một người bạn đọc và hỏi "bạn nghĩ mìn
 
 ## Bảo vệ dữ liệu cá nhân khi dùng AI
 
-CV chứa họ tên, số điện thoại, địa chỉ email, lịch sử làm việc. Trước khi dán vào bất kỳ chatbot nào, hãy cân nhắc. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ AI công khai, vì câu hỏi có thể được lưu và nhà cung cấp có thể đọc. [Trang trợ giúp của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) cho biết người dùng cá nhân có thể tắt tùy chọn dùng hội thoại để cải thiện mô hình, và có chế độ chat tạm thời. Hãy đọc trang đó vì chính sách có thể thay đổi.
+CV chứa họ tên, số điện thoại, địa chỉ email, lịch sử làm việc. Trước khi dán vào bất kỳ chatbot nào, hãy cân nhắc. Cơ quan an ninh mạng [NCSC của Anh](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk) khuyên đừng đưa thông tin nhạy cảm vào các công cụ AI công khai, vì câu hỏi có thể được lưu và nhà cung cấp có thể đọc. [Trang trợ giúp của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) cho biết với tài khoản cá nhân, bạn có thể tắt tùy chọn "Improve the model for everyone", và chế độ chat tạm thời không dùng để cải thiện mô hình nhưng có thể được giữ tối đa 30 ngày vì mục đích an toàn (kiểm tra ngày 2026-12-02; chính sách hay đổi, hãy đọc lại trang đó).
 
 Thói quen an toàn: tạm xóa số điện thoại, địa chỉ nhà, số căn cước và email cá nhân khỏi bản nháp khi nhờ AI chỉnh sửa, rồi điền lại sau. Tìm hiểu thêm trong bài [dùng AI an toàn](@guide:safety) và [danh sách kiểm tra an toàn](@res:safety).
+
+## Đi sâu hơn: một quy trình kiểm soát AI khi sửa CV
+
+Phần trên đủ để bạn làm ngay. Phần này dành cho ai muốn kiểm soát chặt hơn.
+
+**Khung prompt dán được ngay** (thay phần trong ngoặc vuông):
+
+```text
+Vai trò: biên tập viên CV.
+Luật cứng:
+- Chỉ dùng dữ kiện trong [GHI CHÚ]. Không thêm số liệu, công cụ, chức danh hay mốc thời gian.
+- Thiếu dữ kiện thì hỏi lại tôi, không đoán.
+- Giữ nguyên mọi con số và động từ mức độ như tôi viết ("hỗ trợ" không được đổi thành "quản lý").
+Định dạng: [3-5] gạch đầu dòng mỗi vị trí, mỗi gạch tối đa 2 dòng.
+Cuối mỗi gạch ghi (nguồn: dòng N của GHI CHÚ).
+
+[GHI CHÚ]
+1. [việc thật, viết bằng lời thường]
+2. [...]
+
+[MÔ TẢ CÔNG VIỆC]
+[dán JD]
+```
+
+**Những chỗ AI hay "nâng cấp" CV mà không báo**
+
+- Đổi động từ yếu thành động từ mạnh: "hỗ trợ" thành "dẫn dắt", "tham gia" thành "chịu trách nhiệm".
+- Làm tròn hoặc làm mạnh số: "khoảng 20 hồ sơ" thành "hàng chục hồ sơ".
+- Chép từ khóa của JD vào mục kỹ năng của bạn dù bạn chưa dùng.
+- Gộp hai việc thành một thành tích nghe đẹp hơn.
+- Dịch thuật ngữ sát nghĩa nhưng sai ngành, nhất là khi bạn nhờ dịch CV sang tiếng Anh.
+
+**Quy trình rà soát nhanh (khoảng 10 phút):** đặt hai cột cạnh nhau, ghi chú gốc bên trái và bản AI bên phải. Với mỗi gạch, gạch chân mọi con số, động từ và tên công cụ, rồi tìm chỗ tương ứng ở bên trái. Gạch nào không tìm thấy thì xóa hoặc viết lại bằng tay. Việc này không tốn tiền nhưng chặn được phần lớn lỗi nguy hiểm.
+
+**Chọn một bản hay nhiều bản?** Nếu bạn ứng tuyển cùng một loại vị trí, hãy giữ một CV gốc đầy đủ (CV master, không gửi đi) và mỗi lần chỉ cắt tỉa thành bản ngắn cho từng JD. Ưu điểm: dữ kiện chỉ phải kiểm một lần. Nhược điểm: bạn phải tự quyết định bỏ gì mỗi lần. Nếu hai vị trí khác hẳn nhau, hãy làm hai CV master riêng thay vì ép một bản làm cả hai việc.
+
+**Khi lời khuyên này không phù hợp:** nếu bạn nộp hồ sơ ở nơi cấm dùng AI, hoặc hồ sơ chứa thông tin mà bạn không được phép chia sẻ (hợp đồng bảo mật, dự án của khách hàng), đừng dán gì vào chatbot công khai. Với CV ngắn dưới nửa trang, tự viết thường nhanh hơn việc kiểm lại bản AI.
 
 ## Khi nào nên dừng nhờ AI
 

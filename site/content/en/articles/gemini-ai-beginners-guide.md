@@ -15,6 +15,7 @@ sources: Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;Use
 related: compare, context, best-free-ai-tools, chatgpt-vs-claude-coding
 level: Beginner
 verified: 2026-12-19
+value: A plain-English map of Gemini's free-account limits and the Gems-to-skills change, a copy-paste file-question prompt, and a check-before-you-trust routine for numbers and quotes.
 ---
 
 Sam has a free Google account, a slow Saturday and no idea whether Gemini is worth the effort. So instead of reading a feature list, he tries it on real chores: rewriting an awkward email, planning a weekend trip, making sense of a PDF and turning a pile of notes into a checklist. By the end of the afternoon he knows what it is good at, where it needs supervision and which habits make the answers better.
@@ -59,7 +60,7 @@ Our guide to [writing better prompts](@guide:prompts) explains why specifics bea
 
 ## Using files and long documents
 
-You can add a file or image to a prompt using the "Add files" option, but only when you are signed in. Google documents limits for uploads on its [file limits help page](https://support.google.com/gemini/answer/14903178), including a cap on how many files fit in one prompt, size limits for different file types and rolling usage limits over time. The exact numbers can change, so read that page rather than trusting a blog post, including this one.
+You can add a file or image to a prompt using the "Add files" option, but only when you are signed in. Google documents limits for uploads on its [file limits help page](https://support.google.com/gemini/answer/14903178). When we checked on 2026-12-02 it listed up to 10 files per prompt, up to 100 MB per file for most types and up to 2 GB per video, plus shorter audio and video length caps on the basic tier and rolling usage limits with no published numbers. These figures can change, so read that page rather than trusting a blog post, including this one.
 
 Practical tips for files:
 
@@ -70,11 +71,13 @@ Practical tips for files:
 
 The help page also says Gemini can create files in several formats, such as Docs, Sheets, PDF, DOCX and CSV, and that most can be downloaded or exported to Google Drive. Availability depends on your account and plan.
 
-## Gems: reusable helpers for repeated jobs
+## Gems: reusable helpers for repeated jobs (and a change to know about)
 
-If you keep pasting the same instructions, a Gem saves the effort. Google describes [Gems](https://support.google.com/gemini/answer/15146780) as custom versions of Gemini that you create and save for specific needs. The official steps are to open the Gem manager, create a new Gem, give it a name and add instructions. Gems need you to be signed in, and they are not available in temporary chats.
+If you keep pasting the same instructions, a saved helper saves the effort. Google describes [Gems](https://support.google.com/gemini/answer/15146780) as custom versions of Gemini that you create and save for specific needs. On a computer, the help page's steps are: open Gemini, choose Settings, then Gems, click New Gem, add a name and instructions, optionally add files under Knowledge, and save.
 
-Good ideas for a first Gem:
+One honest warning, checked 2026-12-02: the same help page says that starting in November 2026, Gems on personal Google accounts go away and automatically transition to skills. So the button names and screens you see may differ from this guide. The idea underneath stays the same: write good, reusable instructions once. Read the help page for what your account shows today.
+
+Good ideas for a first saved helper (Gem or skill):
 
 1. **Email polisher**: "Rewrite my drafts in a warm, concise tone. Keep all dates and numbers unchanged."
 2. **Study buddy**: "Quiz me one question at a time on the topic I give you. Wait for my answer."
@@ -95,6 +98,37 @@ Our guide to [AI hallucinations](@guide:hallucination) explains why errors happe
 ## How Gemini compares with other assistants
 
 People often wonder whether to pick Gemini, ChatGPT or Claude. The honest answer is that they overlap a lot, differ in style and keep changing. Gemini fits naturally if you already live in Google's apps and account. The best test is to run the same three real tasks in two assistants and compare, which our [ChatGPT, Claude and Gemini comparison](@guide:compare) shows how to do. If coding is your main use, see the [ChatGPT versus Claude coding comparison](@guide:chatgpt-vs-claude-coding), and for a wider look at no-cost options, browse our [free AI tools roundup](@guide:best-free-ai-tools).
+
+## Go deeper: a file-question prompt and when Gemini is the wrong pick
+
+Most bad answers about documents come from vague questions. This template forces evidence. Paste it after you attach a file, and replace the angle-bracket parts.
+
+```text
+Use ONLY the attached file. Question: <your question>.
+For every claim, give the page or section and a short quote (under 15 words).
+If the file does not say, answer "not in the file". Do not guess.
+At the end, list anything you were unsure about.
+```
+
+Then run the three-check routine in the next section on the quotes. A fast way to test it: ask a question you already know the answer to, and see whether it admits the file does not cover something.
+
+How to decide where to do a job:
+
+| Situation | Better choice | Why |
+| --- | --- | --- |
+| Draft or rewrite text you will edit anyway | Gemini on a free account | Low risk, quick feedback |
+| Your files already live in Google Drive or Docs | Gemini | Less copying around |
+| Many long sources you must cite exactly | A source-grounded tool such as [NotebookLM](@guide:notebooklm-guide) | Answers stay tied to your uploads |
+| Private or regulated data | Check your organisation's rules first | A free consumer account may not be the right place |
+
+Common pitfalls:
+
+- **Assuming limits are fixed.** Upload and usage limits differ by plan and change, and rolling limits have no published numbers. If a long job stops halfway, wait or split it.
+- **Trusting a summary of a scanned PDF.** Poor scans lose text. Spot-check three facts against the original.
+- **Letting chat history shape answers.** Start a new chat for an unrelated task so earlier context does not leak in.
+- **Treating personalization as neutral.** Check what your account saves and change it in your Google settings if you prefer.
+
+**When this advice does NOT apply.** If you use a work or school account, your administrator may enable different features and limits. And if the task carries legal, medical or financial weight, Gemini is at most a way to prepare questions for a professional.
 
 Want a side-by-side scorecard for your own tasks? Download our free [comparison checklist](@res:free-workflow) and test two assistants on the same prompts.
 
@@ -123,7 +157,7 @@ When you are signed in, you can add files to a prompt. Google publishes limits o
 
 ### What is a Gem in Gemini?
 
-A Gem is a saved, customized version of Gemini with your own instructions for a specific purpose, such as polishing emails or quizzing you on a topic. You create it in the Gem manager while signed in, then reuse it whenever you need that helper.
+A Gem is a saved, customized version of Gemini with your own instructions for a specific purpose, such as polishing emails or quizzing you on a topic. Google's help page says Gems on personal accounts are transitioning to skills from November 2026, so check what your account shows now.
 
 ### Is Gemini accurate?
 

@@ -15,6 +15,7 @@ sources: AI and the FTC (US Federal Trade Commission)|https://www.ftc.gov/indust
 related: automation, safety, best-free-ai-tools, prompts
 level: Beginner
 verified: 2026-12-18
+value: A copy-paste customer-reply prompt with a facts-sheet guard, a draft-versus-auto-send decision table and a worked time-saving calculation with stated assumptions.
 ---
 
 Imagine a one-person candle shop. Every morning the owner opens the same inbox: where is my order, do you ship abroad, can I change the scent, is this safe for pets. The questions repeat, the answers barely change, and replying takes the first two hours of the day. Then she sets up a small system: an assistant drafts replies from her own notes, she edits two words, and she presses send. Customers hear back sooner, and the messages still sound like her.
@@ -80,7 +81,7 @@ Customer data deserves care. Before pasting anything into an AI tool:
 - Read the privacy settings of the tool, including whether your conversations may be used to improve the product.
 - Never paste passwords, card numbers or other secrets.
 
-Be honest in marketing as well. The US Federal Trade Commission publishes [guidance and actions on AI](https://www.ftc.gov/industry/artificial-intelligence), and its message is consistent: claims about what your product or service can do must be truthful, whether or not AI wrote the sentence. Rules differ by country and industry, so check your local requirements. Our guide to [using AI safely](@guide:safety) covers the everyday habits, and the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a free reference if you want a more formal way to think about risk.
+Be honest in marketing as well. The US Federal Trade Commission publishes [guidance and actions on AI](https://www.ftc.gov/industry/artificial-intelligence), and the general principle it applies is that claims about what your product or service can do must be truthful (the page changes as new cases are added), whether or not AI wrote the sentence. Rules differ by country and industry, so check your local requirements. Our guide to [using AI safely](@guide:safety) covers the everyday habits, and the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a free reference if you want a more formal way to think about risk.
 
 ## How to measure whether it is working
 
@@ -90,6 +91,44 @@ Resist the urge to judge by feel. Pick two numbers and track them for a month:
 - **Editing effort**: how many seconds you spend fixing each draft.
 
 If drafts still need heavy rewriting, improve your facts sheet and voice rules before blaming the tool. If time saved is small, try a different chore. Review once a week, change one thing at a time and keep what helps.
+
+## Go deeper: a reply prompt, a send rule and a break-even sum
+
+Here is the reply prompt the candle shop story is built on. Paste it into any assistant, replace the angle-bracket parts, and keep the facts sheet short and current.
+
+```text
+You draft email replies for <SHOP NAME>.
+VOICE: <5 bullets: greeting, favourite words, words to avoid, max length, sign-off>
+FACTS (the only source you may use):
+<shipping times, returns, materials, hours, FAQ answers>
+RULES:
+- Use only FACTS. If the answer is not there, write: "[CHECK: <what is missing>]".
+- Never promise a delivery date, refund or discount.
+- Never mention allergies, safety or legal claims; write "[OWNER: safety question]".
+- Keep it under <120> words.
+CUSTOMER MESSAGE:
+<paste message with name and address removed>
+```
+
+When should a draft go out without you? Use this table.
+
+| Message type | Draft only | Auto-send OK? |
+| --- | --- | --- |
+| Order status with a tracking link | Yes at first | Maybe, after weeks of clean drafts |
+| Refund, price, custom order | Yes | No |
+| Safety, allergy, legal, complaint | Yes, and rewrite by hand | No |
+| New or angry customer | Yes | No |
+
+A break-even sum, with assumptions you should replace with your own: if you answer 20 messages a day, and a draft saves 2 minutes per message after editing, that is about 40 minutes a day. Put your own hourly value on it, subtract the plan price and the 15 minutes a week you spend updating the facts sheet. If the result is not clearly positive after a month, use a free tier or stop. These numbers are an illustration, not a measurement we made.
+
+Failure modes worth watching:
+
+- **Stale facts sheet.** The assistant will happily quote last season's return policy. Put a date at the top and review it monthly.
+- **Pasting whole threads.** Old messages may contain addresses and order details. Trim them first.
+- **Voice drift.** After many edits your prompt grows messy. Re-read it once a month and cut anything contradictory.
+- **Overclaiming in listings.** Product copy drafted by AI can add benefits you cannot support. Check every claim against what you can prove.
+
+**When this advice does NOT apply.** If you handle regulated data such as health or financial records, or sell products where wrong information could hurt someone, get professional guidance before any AI step. And if you receive only a handful of messages a week, a saved-replies folder in your email is simpler and costs nothing.
 
 Ready to put this into practice? Download our free [AI workflow checklist](@res:free-workflow) and map your first chore, tool and review step in one sitting.
 

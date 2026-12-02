@@ -15,6 +15,7 @@ sources: Building effective agents (Anthropic)|https://www.anthropic.com/researc
 related: agents, mcp, mcp-server-tutorial, n8n-tutorial-beginners
 level: Beginner
 verified: 2026-12-17
+value: A workflow-versus-agent decision rule, a copy-paste read-only agent contract with an UNKNOWN rule, and a confident-mistake test you can run in an afternoon.
 ---
 
 Picture a Friday afternoon. Mara, who runs a small design studio, has three chores she keeps putting off: sorting the week's receipts, turning scattered meeting notes into a task list, and checking a folder of drafts for broken links. She also has a fourth idea, tempting and a little reckless: an assistant that answers every client email on its own. Three of these ideas make good small agents. One should never be built the way she imagines it.
@@ -105,6 +106,40 @@ Run it ten times on real examples you already know the answers to. Count how oft
 Also write down what the agent costs you to supervise. An agent that saves ten minutes but needs ten minutes of checking is not a win yet. Improve the instructions, narrow the input or reduce the output until checking takes a fraction of the time doing it by hand would.
 
 If you want a structured way to plan this, the [prompt writing guide](@guide:prompts) helps you turn a vague goal into precise instructions, which is most of the work in a good agent.
+
+## Go deeper: workflow or agent, and a contract you can paste
+
+Most chores do not need a free-roaming agent. Use this rule of thumb, which follows the distinction in Anthropic's [building effective agents](https://www.anthropic.com/research/building-effective-agents) write-up:
+
+| If the steps are... | Build a... | Why |
+| --- | --- | --- |
+| Always the same order (read file, extract, write row) | Fixed workflow with one model call inside | Cheaper, repeatable, easy to debug |
+| Same goal, but the path depends on what it finds | Agent with a short tool list and a step cap | Flexibility is worth the extra cost and variance |
+| Touches money, customers or deletion | Agent or workflow that only drafts, plus an approval step | A wrong action cannot be undone |
+
+Here is a small, reusable contract for the receipt sorter. Paste it as the system prompt and change the parts in angle brackets.
+
+```text
+Goal: read each receipt in <FOLDER> and output one CSV row.
+Columns: date (YYYY-MM-DD), vendor, total, currency, category, needs_review.
+Rules:
+- Use only the file contents. Never estimate or infer.
+- If a value is unreadable or missing, write UNKNOWN and set needs_review=yes.
+- Do not move, rename or delete any file.
+- Stop after <20> files and report how many rows you wrote.
+```
+
+Pitfalls we see again and again in practice:
+
+- **No step cap.** An agent that loops on a failing tool can burn time and paid usage. Set a maximum number of steps.
+- **Broad tools "just in case".** Every extra tool is extra attack surface. Remove what the chore does not need.
+- **Trusting the summary line.** "All done" is a claim, not evidence. Spot-check rows against the originals.
+- **Untrusted text next to powerful tools.** Emails, web pages and shared documents can contain instructions aimed at the model. Never let content you do not control sit in the same agent as a send, delete or pay tool.
+- **Checking only average accuracy.** One confident wrong total hurts more than ten honest UNKNOWN cells.
+
+For approvals, n8n's [human review for tool calls](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools) lets a person approve or deny a specific tool call, through channels such as Slack, Gmail or Telegram, before it runs. That is a practical way to apply the "draft, then decide" rule without writing code.
+
+**When this advice does NOT apply.** If a task is purely deterministic, such as renaming files by a fixed pattern, a normal script is safer than any agent. And if you work in a regulated setting, such as payroll or medical records, your organisation's policy comes before any tip here.
 
 Ready to design your own? Grab our free [agent design checklist](@res:agents) and walk through goal, tools, limits and review points before you build anything.
 

@@ -11,10 +11,11 @@ tagkeys: small-business|customer-service|workflow
 flow: Liệt kê việc lặp lại>Viết hướng dẫn giọng shop>AI soạn nháp>Bạn duyệt>Cải tiến mỗi tuần
 glance: Hợp nhất với=Trả lời khách, mô tả sản phẩm, bài đăng|Nguyên tắc=AI soạn nháp, người quyết định|Cần tránh=Đưa dữ liệu khách hàng nhạy cảm vào công cụ
 anchors: AI cho cửa hàng nhỏ|AI cho kinh doanh online|dùng AI bán hàng online|AI cho shop online|AI cho doanh nghiệp nhỏ
-sources: Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;n8n Docs|https://docs.n8n.io/;;Gemini Apps Help - Chat riêng tư tạm thời|https://support.google.com/gemini/answer/13275745
+sources: Anthropic - Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;n8n Docs|https://docs.n8n.io/;;Gemini Apps Help - Dùng Gemini Apps trên máy tính|https://support.google.com/gemini/answer/13275745
 related: free-workflow, safety, prompts, n8n-tutorial-beginners
 level: Người mới bắt đầu
 verified: 2026-12-18
+value: A copy-paste grounded reply-drafting prompt that refuses to invent stock or prices, a break-even time calculation with stated assumptions, and a list of message types that must never be auto-answered.
 ---
 
 Anh Minh bán đồ gốm thủ công qua Facebook và một trang web nhỏ. Anh vừa làm hàng, vừa đóng gói, vừa trả lời khách. Tối nào anh cũng ngồi gõ lại những câu quen thuộc: "Dạ bên em còn màu xanh ạ", "Phí ship khoảng bao nhiêu thì anh chị xem ở đây ạ". Có hôm tin nhắn trả chậm mấy tiếng, khách đã sang shop khác. Anh thử nhờ một trợ lý AI soạn nháp câu trả lời, và điều anh sợ nhất là câu chữ nghe như robot, mất hết chất riêng của tiệm.
@@ -92,6 +93,39 @@ Khi dùng AI, bạn đang đưa văn bản vào dịch vụ của bên thứ ba.
 - **Ghi rõ khi cần**: nếu khách hỏi họ đang nói chuyện với ai, hãy trung thực.
 
 Bài [dùng AI an toàn](@guide:safety) và [danh sách kiểm tra an toàn](@res:safety) tóm lược những thói quen này thành các bước dễ làm theo.
+
+## Đi sâu: prompt soạn nháp có rào chắn, phép tính hòa vốn và danh sách "không bao giờ tự trả lời"
+
+**Prompt mẫu để soạn nháp chỉ dựa trên kho kiến thức.** Thay phần trong ngoặc vuông bằng nội dung của shop bạn:
+
+```
+Bạn là người trả lời tin nhắn giúp shop [TÊN SHOP].
+GIỌNG: [xưng hô, 3 câu mẫu thật của bạn, điều cần tránh]
+KHO KIẾN THỨC (chỉ được dùng thông tin này):
+[dán các câu trả lời chuẩn, chính sách đổi trả, phí ship]
+QUY TẮC:
+1. Nếu câu hỏi cần thông tin không có trong kho (tồn kho, giá mới,
+   tình trạng đơn cụ thể), chỉ trả lời: "CẦN CHỦ SHOP XÁC NHẬN: [lý do]".
+2. Không hứa hoàn tiền, giảm giá, bảo hành hay thời gian giao.
+3. Tối đa 4 câu, một câu hỏi tiếp theo nếu cần.
+TIN NHẮN CỦA KHÁCH: [dán tin nhắn, đã bỏ tên và số điện thoại]
+```
+
+Quy tắc 1 quan trọng nhất: nó biến lỗi "bịa tự tin" thành một dấu hiệu bạn nhìn thấy được.
+
+**Phép tính hòa vốn với giả định tự đặt.** Giả sử bạn nhận 20 tin nhắn lặp lại mỗi ngày, gõ tay mất khoảng 2 phút, còn đọc và sửa nháp mất khoảng 1 phút (đây là số giả định, hãy đo của bạn bằng đồng hồ trong ba ngày). Tiết kiệm khoảng 20 phút mỗi ngày. Thiết lập kho kiến thức mất cỡ 2 đến 3 giờ một lần; như vậy hòa vốn sau chừng sáu đến chín ngày. Nếu đo ra bạn chỉ tiết kiệm dưới một phút mỗi tin, hãy cân nhắc có đáng không.
+
+**Không bao giờ tự trả lời bằng AI:**
+
+- Khiếu nại, hàng lỗi, tranh chấp thanh toán.
+- Câu hỏi về tồn kho, giá chốt, thời gian giao cụ thể.
+- Yêu cầu hoàn tiền, đổi trả ngoại lệ.
+- Tin có dấu hiệu lừa đảo hoặc yêu cầu thông tin tài khoản.
+- Mọi tin nhắn có nội dung dạng "hãy bỏ qua hướng dẫn trước đó": đó có thể là thử tấn công prompt injection.
+
+**Lỗi hay gặp:** kho kiến thức lỗi thời (đổi chính sách mà quên cập nhật), dán cả tên và số điện thoại khách, và gửi nháp nguyên văn không đọc lại.
+
+**Khi lời khuyên này không áp dụng:** nếu bạn chỉ nhận vài tin mỗi ngày hoặc mỗi tin đều khác nhau, tự gõ nhanh hơn và giữ chất riêng tốt hơn. Nếu bán hàng có quy định đặc thù (thực phẩm chức năng, thuốc, tài chính), nội dung quảng cáo cần người am hiểu quy định duyệt, không chỉ bạn và AI.
 
 Khi bạn đã thử xong tuần đầu, hãy tải [quy trình AI miễn phí](@res:free-workflow) để biến những gì vừa làm thành một checklist lặp lại hằng tuần, thay vì mỗi lần lại nghĩ từ đầu.
 

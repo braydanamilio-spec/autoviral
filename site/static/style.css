@@ -275,3 +275,4 @@ header.site{padding-top:env(safe-area-inset-top)}
 footer.site .copy a{text-decoration:underline;text-underline-offset:3px;color:#c4cfe6;opacity:1}
 
 .post .lead{font-size:1.15rem;color:var(--text,#e6ecf8);margin:6px 0 14px}.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}.ctas .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#04222a;font-weight:700;text-decoration:none}.ctas .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}.facts{color:var(--dim);font-size:.95rem;margin:4px 0 14px}
+.chgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.chgrid>*{min-width:0}.ch{min-width:0}
