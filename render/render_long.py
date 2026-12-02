@@ -239,7 +239,7 @@ def flatten(S):
         cn = None
         if not ch.get("intro"):
             cn = k; k += 1
-            items.append({"v": "chapter", "idx": cn, "n": n, "title": ch["title"], "ch": ci, "cn": cn, "nch": n, "say": ""})
+            items.append({"v": "chapter", "idx": cn, "n": n, "title": ch["title"], "ch": ci, "cn": cn, "nch": n, "say": "", "vsay": ch["title"]})
         for sc in ch["scenes"]: items.append(dict(sc, ch=ci, cn=cn, nch=n))
     return items
 
@@ -285,14 +285,15 @@ def thumbnail(S, out):
 # ---------- audio ----------
 WORDFILES = {}
 def scene_audio(i, sc, S, work, cache):
-    if sc["v"] == "chapter" or not sc.get("say"): return None, 0.0
+    text = sc.get("vsay") or sc.get("say")   # chapter cards voice their title (no subtitle) so the card is never a silent gap > 1.2 s
+    if not text: return None, 0.0
     import tts
-    mp3, used = tts.synth(sc["say"], S["lang"], S.get("tts", "edge"), cache, S.get("voice"), fmt="16:9", tier=S.get("tts_tier", "volume"))
+    mp3, used = tts.synth(text, S["lang"], S.get("tts", "edge"), cache, S.get("voice"), fmt="16:9", tier=S.get("tts_tier", "volume"))
     if not mp3: return None, 0.0
     w = f"{work}/a{i:03d}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "44100", "-ac", "1", w], check=True)
     if os.environ.get("TTS_WORDS") == "1" and used != "elevenlabs" and not os.path.exists(mp3 + ".words.json"):   # word timestamps for karaoke (faster-whisper), cached beside the mp3
-        try: json.dump(tts.word_times(mp3, S["lang"], sc["say"]), open(mp3 + ".words.json", "w"), ensure_ascii=False)
+        try: json.dump(tts.word_times(mp3, S["lang"], text), open(mp3 + ".words.json", "w"), ensure_ascii=False)
         except Exception as e: print("[tts] word timestamps failed:", repr(e)[:160])
     WORDFILES[i] = mp3 + ".words.json"
     return w, tts.duration(w)
@@ -309,8 +310,8 @@ def render_full(src, outdir, audio_only=False):
     for i, sc in enumerate(items):
         if shard and i % int(shard.split("/")[1]) != int(shard.split("/")[0]): wavs.append(None); durs.append(0); continue
         w, d = scene_audio(i, sc, S, work, cache); wavs.append(w)
-        durs.append(2.4 if sc["v"] == "chapter" else (d + PAD if w else max(3.0, len(sc["say"].split()) / 2.6) + PAD))
-    total = sum(durs); ok = all(w for w, s in zip(wavs, items) if s["v"] != "chapter" and s.get("say")) or bool(shard)
+        durs.append(2.4 if (sc["v"] == "chapter" and not w) else (d + PAD if w else max(3.0, len(sc["say"].split()) / 2.6) + PAD))
+    total = sum(durs); ok = all(w for w, s in zip(wavs, items) if s.get("vsay") or s.get("say")) or bool(shard)
     print(f"{slug}: {len(items)} scenes, {total:.0f}s, voice={'ok' if ok else 'MISSING'}")
     if not ok and "--allow-silent" not in sys.argv: sys.exit("ERROR: voice missing for some scenes (refusing to publish a silent video; use --allow-silent to override)")
     TM["voice (synth/cache)"] = _t.time() - T0

@@ -17,7 +17,7 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Bạn dán một tài liệu dài vào khung chat AI, và mười tin nhắn sau nó đã quên bạn nói gì. AI bị hỏng à? Không. Nó đang hoạt động đúng thiết kế, và trong vài phút tới bạn sẽ thấy vì sao.",
+     "say": "Vì sao AI quên bạn vừa nói gì sau mười tin nhắn? Nó không hỏng. Nó đang chạy đúng thiết kế, và đây là cách nó hoạt động.",
      "lines": [
       "CỬA SỔ NGỮ CẢNH",
       "CỦA AI"
@@ -26,7 +26,7 @@
     },
     {
      "v": "quote",
-     "say": "Đây là lộ trình. Đầu tiên, cửa sổ ngữ cảnh thực chất là gì. Sau đó là token, đơn vị dùng để đo nó. Rồi chuyện gì xảy ra bên trong mô hình, và cuối cùng là cách làm việc cùng nó thay vì chống lại nó.",
+     "say": "Đây là lộ trình. Đầu tiên, cửa sổ ngữ cảnh thực chất là gì. Sau đó là token, đơn vị dùng để đo nó. Rồi chuyện gì xảy ra bên trong mô hình. Và cuối cùng, cách làm việc cùng nó thay vì chống lại nó.",
      "tag": "LỘ TRÌNH",
      "text": "Cửa sổ → Token → Bên trong mô hình → Mẹo thực tế"
     }
@@ -37,13 +37,13 @@
    "scenes": [
     {
      "v": "quote",
-     "say": "Mô hình ngôn ngữ không nhớ cuộc trò chuyện của bạn. Mỗi lần bạn bấm gửi, ứng dụng gói toàn bộ cuộc trò chuyện từ đầu và đưa lại cho mô hình, bắt đầu lại từ số không.",
+     "say": "Mô hình ngôn ngữ không nhớ cuộc trò chuyện của bạn. Mỗi lần bạn bấm gửi, ứng dụng gói toàn bộ cuộc trò chuyện từ đầu. Rồi nó đưa lại cho mô hình, bắt đầu lại từ số không.",
      "tag": "Ý CHÍNH",
      "text": "Mô hình không có trạng thái. App gửi lại mọi thứ, mỗi lượt."
     },
     {
      "v": "flow",
-     "say": "Hãy nghĩ nó như một cuốn sổ nháp. Tin nhắn của bạn, câu trả lời, các tệp bạn dán và chỉ dẫn ẩn của ứng dụng đều được ghi lên cuốn sổ đó. Mô hình đọc toàn bộ cuốn sổ, rồi viết phần tiếp theo.",
+     "say": "Hãy nghĩ nó như một cuốn sổ nháp. Tin nhắn của bạn, câu trả lời, các tệp bạn dán đều được ghi lên cuốn sổ đó. Chỉ dẫn ẩn của ứng dụng cũng vậy. Mô hình đọc toàn bộ cuốn sổ, rồi viết phần tiếp theo.",
      "title": "MỘT YÊU CẦU",
      "nodes": [
       "Tin nhắn của bạn",
@@ -88,7 +88,7 @@
    "scenes": [
     {
      "v": "flow",
-     "say": "Cửa sổ không được đo bằng từ hay chữ cái. Nó được đo bằng token. Bộ tách token cắt văn bản của bạn thành các mảnh nhỏ, và mỗi mảnh ứng với một con số mà mô hình xử lý được.",
+     "say": "Cửa sổ không được đo bằng từ hay chữ cái. Nó được đo bằng token. Bộ tách token cắt văn bản của bạn thành các mảnh nhỏ. Mỗi mảnh ứng với một con số mà mô hình xử lý được.",
      "title": "TỪ CHỮ THÀNH SỐ",
      "nodes": [
       "Văn bản gốc",
@@ -102,7 +102,15 @@
      "v": "stat",
      "say": "Trong tiếng Anh, một token trung bình khoảng bốn ký tự, tức khoảng ba phần tư một từ. Vậy một nghìn token là chừng bảy trăm năm mươi từ, khoảng một trang rưỡi.",
      "value": "≈ 750 từ",
-     "label": "tương đương khoảng 1.000 token tiếng Anh"
+     "label": "tương đương khoảng 1.000 token tiếng Anh",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+    },
+    {
+     "v": "stat",
+     "say": "Hãy tính thử. Giả sử cửa sổ là hai trăm nghìn token. Bạn dán một tài liệu năm mươi nghìn token, và đã chat được ba mươi nghìn token. Còn lại một trăm hai mươi nghìn token cho câu trả lời và mọi thứ sắp tới. Đây là phép tính bạn nên làm trước khi dán.",
+     "value": "200K − 50K − 30K = 120K",
+     "label": "Ví dụ tính: còn lại bao nhiêu token cho câu trả lời",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",
@@ -117,7 +125,7 @@
     },
     {
      "v": "compare",
-     "say": "Ngôn ngữ cũng quan trọng. Bộ tách token chủ yếu được xây quanh tiếng Anh, nên nhiều ngôn ngữ khác cần nhiều token hơn cho cùng một ý. Cùng một tin nhắn bằng tiếng Việt hay tiếng Bồ Đào Nha có thể chiếm nhiều cửa sổ hơn.",
+     "say": "Ngôn ngữ cũng quan trọng. Bộ tách token chủ yếu được xây quanh tiếng Anh. Nên nhiều ngôn ngữ khác cần nhiều token hơn cho cùng một ý. Cùng một tin nhắn bằng tiếng Việt hay tiếng Bồ Đào Nha có thể chiếm nhiều cửa sổ hơn.",
      "title": "CÙNG Ý, KHÁC CHI PHÍ",
      "left": {
       "title": "Tiếng Anh",
@@ -141,7 +149,8 @@
      "label": "MỘT NGÂN SÁCH CHUNG",
      "pct": 70,
      "color": "cyan",
-     "caption": "Đầu vào + lịch sử + đầu ra = cửa sổ"
+     "caption": "Đầu vào + lịch sử + đầu ra = cửa sổ",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "quote",
@@ -156,7 +165,7 @@
    "scenes": [
     {
      "v": "flow",
-     "say": "Bên trong mô hình, một cơ chế gọi là attention cho phép mỗi token nhìn các token khác để quyết định cái gì quan trọng. Nhờ vậy từ nó được nối đúng với danh từ cách đó nhiều câu.",
+     "say": "Bên trong mô hình có một cơ chế gọi là attention. Nó cho phép mỗi token nhìn các token khác để quyết định cái gì quan trọng. Nhờ vậy từ nó được nối đúng với danh từ cách đó nhiều câu.",
      "title": "ATTENTION",
      "nodes": [
       "Token",
@@ -170,7 +179,8 @@
      "v": "stat",
      "say": "Điều này mạnh nhưng đắt. Nếu làm ngây thơ, so mỗi token với mọi token khác thì chi phí tăng theo bình phương độ dài. Văn bản gấp đôi thì phần việc đó tăng gần gấp bốn.",
      "value": "Gấp 2 văn bản → gấp 4 việc",
-     "label": "Chi phí attention cơ bản tăng theo bình phương"
+     "label": "Chi phí attention cơ bản tăng theo bình phương",
+     "src": "https://arxiv.org/abs/1706.03762"
     },
     {
      "v": "points",
@@ -189,11 +199,12 @@
      "label": "BỘ ĐỆM KEY-VALUE",
      "pct": 55,
      "color": "yellow",
-     "caption": "Nhiều token hơn nghĩa là nhiều bộ nhớ hơn cho mỗi người dùng"
+     "caption": "Nhiều token hơn nghĩa là nhiều bộ nhớ hơn cho mỗi người dùng",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "quote",
-     "say": "Đây là phần bất ngờ. Một mô hình có thể nhận cửa sổ khổng lồ mà vẫn dùng nó không đều. Các nghiên cứu về prompt dài cho thấy mô hình dùng thông tin ở đầu và cuối tốt hơn những dữ kiện bị chôn ở giữa.",
+     "say": "Đây là phần bất ngờ. Một mô hình có thể nhận cửa sổ khổng lồ mà vẫn dùng nó không đều. Các nghiên cứu về prompt dài cho thấy một điều. Mô hình dùng thông tin ở đầu và cuối tốt hơn những dữ kiện bị chôn ở giữa.",
      "tag": "LẠC Ở GIỮA",
      "text": "Đầu và cuối được chú ý. Phần giữa thì mờ."
     }
@@ -208,7 +219,8 @@
      "label": "MỘT CUỘC CHAT ĐANG ĐẦY",
      "pct": 88,
      "color": "red",
-     "caption": "Nhiễu chồng chất rất lâu trước giới hạn"
+     "caption": "Nhiễu chồng chất rất lâu trước giới hạn",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",
@@ -223,7 +235,7 @@
     },
     {
      "v": "compare",
-     "say": "Chi phí cũng quan trọng. Hầu hết dịch vụ tính tiền mọi token đầu vào ở mỗi lượt. Cuộc trò chuyện dài nghĩa là bạn trả tiền để gửi lại cùng một lịch sử hết lần này đến lần khác, và câu trả lời đến chậm hơn.",
+     "say": "Chi phí cũng quan trọng. Hầu hết dịch vụ tính tiền mọi token đầu vào ở mỗi lượt. Cuộc trò chuyện dài nghĩa là bạn trả tiền để gửi lại cùng một lịch sử hết lần này đến lần khác. Và câu trả lời đến chậm hơn.",
      "title": "CHAT NGẮN vs DÀI",
      "left": {
       "title": "Chat ngắn, tập trung",
@@ -245,9 +257,20 @@
     },
     {
      "v": "stat",
-     "say": "Có một mẹo hữu ích từ phía nhà cung cấp gọi là prompt caching. Nếu phần đầu prompt giữ nguyên, hệ thống có thể dùng lại công việc đã làm, giúp các yêu cầu lặp lại rẻ hơn và nhanh hơn.",
+     "say": "Có một mẹo hữu ích từ phía nhà cung cấp gọi là prompt caching. Nếu phần đầu prompt giữ nguyên, hệ thống có thể dùng lại công việc đã làm. Nhờ vậy các yêu cầu lặp lại rẻ hơn và nhanh hơn.",
      "value": "CÙNG PHẦN ĐẦU",
      "label": "Phần đầu giống hệt có thể được nhà cung cấp lưu đệm"
+    },
+    {
+     "v": "points",
+     "say": "Ba lỗi hay gặp nhất. Dán cả tài liệu khi chỉ cần vài đoạn. Giữ một chat cho mọi việc. Và quên rằng câu trả lời dài cũng ăn token. Tránh ba lỗi này là bạn đã khá hơn đa số người dùng.",
+     "title": "3 LỖI HAY GẶP",
+     "items": [
+      "Dán cả tài liệu, chỉ cần vài đoạn",
+      "Một chat cho mọi việc",
+      "Quên rằng câu trả lời cũng tốn token"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     }
    ]
   },
@@ -262,11 +285,12 @@
       "Mỗi chat một việc",
       "Đổi chủ đề thì mở chat mới",
       "Đừng dán thứ không cần"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "flow",
-     "say": "Thứ hai, khi buộc phải tiếp tục một chat, hãy nhờ mô hình viết bản tóm tắt ngắn các quyết định và dữ kiện đến giờ. Sau đó mở chat mới và chỉ dán bản tóm tắt. Bạn giữ được kiến thức và bỏ được nhiễu.",
+     "say": "Thứ hai, khi buộc phải tiếp tục một chat, hãy nhờ mô hình viết bản tóm tắt ngắn. Gồm các quyết định và dữ kiện đến giờ. Sau đó mở chat mới và chỉ dán bản tóm tắt. Bạn giữ được kiến thức và bỏ được nhiễu.",
      "title": "MẸO 2 · TÓM TẮT RỒI BẮT ĐẦU LẠI",
      "nodes": [
       "Chat dài",
@@ -274,18 +298,20 @@
       "Chat mới",
       "Chỉ dán bản tóm tắt"
      ],
-     "caption": "Mang theo kiến thức, bỏ lại nhiễu"
+     "caption": "Mang theo kiến thức, bỏ lại nhiễu",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "points",
-     "say": "Thứ ba, đặt tài liệu quan trọng ở nơi mô hình chú ý. Đặt chỉ dẫn chính ở đầu, đặt câu hỏi ở cuối, và nhắc lại ngắn gọn các quy tắc then chốt trước yêu cầu cuối.",
+     "say": "Thứ ba, đặt tài liệu quan trọng ở nơi mô hình chú ý. Đặt chỉ dẫn chính ở đầu, đặt câu hỏi ở cuối. Rồi nhắc lại ngắn gọn các quy tắc then chốt trước yêu cầu cuối.",
      "title": "MẸO 3 · DÙNG HAI ĐẦU",
      "items": [
       "Chỉ dẫn trước",
       "Câu hỏi sau cùng",
       "Nhắc lại quy tắc then chốt một lần",
       "Đừng chôn dữ kiện chính ở giữa"
-     ]
+     ],
+     "src": "https://arxiv.org/abs/2307.03172"
     },
     {
      "v": "compare",
@@ -307,11 +333,12 @@
        "Chi phí thấp hơn"
       ]
      },
-     "bad_left": true
+     "bad_left": true,
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "quote",
-     "say": "Và hãy nhớ, cửa sổ lớn hơn là cuốn sổ lớn hơn, không phải bộ não tốt hơn. Nó cho phép bạn đưa vào nhiều hơn, nhưng chất lượng vẫn phụ thuộc vào thứ bạn đưa vào và vị trí bạn đặt nó.",
+     "say": "Và hãy nhớ, cửa sổ lớn hơn là cuốn sổ lớn hơn, không phải bộ não tốt hơn. Nó cho phép bạn đưa vào nhiều hơn. Nhưng chất lượng vẫn phụ thuộc vào thứ bạn đưa vào và vị trí bạn đặt nó.",
      "tag": "HÃY NHỚ",
      "text": "Cửa sổ lớn ≠ suy nghĩ tốt hơn. Hãy chọn lọc đầu vào."
     }
@@ -333,11 +360,41 @@
     },
     {
      "v": "quote",
-     "say": "Vậy hãy giữ chat ngắn và tập trung, tóm tắt rồi bắt đầu lại khi nó trôi dạt, đặt phần quan trọng ở đầu và cuối, và chỉ gửi thứ công việc cần. Nếu video này hữu ích, hãy đăng ký để xem hướng dẫn từng bước tiếp theo.",
+     "say": "Vậy hãy giữ chat ngắn và tập trung. Khi nó trôi dạt, tóm tắt rồi bắt đầu lại. Đặt phần quan trọng ở đầu và cuối, và chỉ gửi thứ công việc cần. Nếu video này hữu ích, hãy đăng ký để xem hướng dẫn từng bước tiếp theo.",
      "tag": "BƯỚC TIẾP THEO",
      "text": "Chat ngắn. Tóm tắt. Hai đầu. Chỉ gửi thứ cần."
     }
    ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo (VieNeu) và hình ảnh dựng bằng mã; nội dung do đội ngũ AutoViral biên soạn và kiểm chứng với tài liệu gốc.",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-02",
+   "claim": "Cửa sổ ngữ cảnh là lượng văn bản tối đa mô hình nhìn được; đầu vào và đầu ra dùng chung"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-02",
+   "claim": "Lost in the Middle: mô hình dùng thông tin ở đầu và cuối tốt hơn ở giữa"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-02",
+   "claim": "Attention: chi phí tăng theo bình phương độ dài chuỗi"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "verified": "2026-12-02",
+   "claim": "Prompt caching dùng lại phần đầu prompt giống hệt để giảm chi phí và độ trễ"
   }
  ]
 }
