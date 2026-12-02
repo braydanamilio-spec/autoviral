@@ -1,0 +1,444 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Context Window Checker: Will My Text Fit? (Claude, GPT)</title><meta name="description" content="Free context window checker. Paste text or enter a token count and see which Claude, GPT and Gemini models it fits in, with room left for the answer."><link rel="canonical" href="https://aistepguide.com/apps/context-window-checker/"><link rel="alternate" hreflang="en" href="https://aistepguide.com/apps/context-window-checker/"><link rel="alternate" hreflang="vi" href="https://aistepguide.com/vi/apps/context-window-checker/"><link rel="alternate" hreflang="x-default" href="https://aistepguide.com/apps/context-window-checker/"><meta property="og:title" content="Context Window Checker: Will My Text Fit? (Claude, GPT)"><meta property="og:description" content="Free context window checker. Paste text or enter a token count and see which Claude, GPT and Gemini models it fits in, with room left for the answer."><meta property="og:type" content="website"><meta property="og:url" content="https://aistepguide.com/apps/context-window-checker/"><meta property="og:image" content="https://aistepguide.com/apps/assets/og/tool-context-window-checker-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://aistepguide.com/apps/assets/og/tool-context-window-checker-en.png"><meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark light"><script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light'}catch(e){}var d=document.documentElement;d.setAttribute('data-theme',t);d.style.colorScheme=t;d.style.background=t==='light'?'#f6f8fc':'#0a0e1a';var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#f6f8fc':'#0a0e1a')})();</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/apps/assets/apps.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Context Window Checker: Will It Fit?", "description": "Free context window checker. Paste text or enter a token count and see which Claude, GPT and Gemini models it fits in, with room left for the answer.", "url": "https://aistepguide.com/apps/context-window-checker/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens if my text is larger than the context window?", "acceptedAnswer": {"@type": "Answer", "text": "The request is rejected or must be shortened. Common fixes are summarising in chunks, retrieving only relevant passages (RAG) or choosing a model with a larger window."}}, {"@type": "Question", "name": "Does the output count toward the window?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for most providers the reply shares the window with the input, so reserve space for it."}}, {"@type": "Question", "name": "Is a bigger window always better?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily: long prompts cost more and models can miss details in very long inputs. Prompt caching can reduce the cost of repeated long context."}}, {"@type": "Question", "name": "Are the token counts exact?", "acceptedAnswer": {"@type": "Answer", "text": "No. They come from a rule of thumb; use the provider's token counting API when you are close to the limit."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aistepguide.com/"}, {"@type": "ListItem", "position": 2, "name": "Free AI tools", "item": "https://aistepguide.com/apps/"}, {"@type": "ListItem", "position": 3, "name": "Context Window Checker: Will It Fit?", "item": "https://aistepguide.com/apps/context-window-checker/"}]}</script><link rel="stylesheet" href="/assets/site-b2508b57.css"><script>(function(){var d=document.documentElement;function ap(t){d.setAttribute('data-theme',t);d.style.colorScheme=t;d.style.background=t==='light'?'#f6f8fc':'#0a0e1a';var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#f6f8fc':'#0a0e1a');var b=document.querySelector('.themebtn');if(b)b.setAttribute('aria-pressed',t==='light'?'true':'false')}ap(d.getAttribute('data-theme')==='light'?'light':'dark');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.themebtn');if(!b)return;var t=d.getAttribute('data-theme')==='light'?'dark':'light';ap(t);try{localStorage.setItem('theme',t)}catch(x){}})})();if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.querySelector('.install');if(b)b.hidden=false});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.install');if(b&&dp){dp.prompt();dp=null;b.hidden=true}});document.addEventListener('keydown',function(e){var t=document.activeElement,n=t&&t.tagName;if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(n)||(t&&t.isContentEditable))return;var q=document.getElementById('q');if(q){e.preventDefault();q.focus();return}var a=document.querySelector('nav.main a[href$="/search/"]');if(a){e.preventDefault();location.href=a.href}});</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c50b0fe0a1b047e2bac8e3e7d7875e54"}'></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap"><a class="brand" href="/"><img class="lg-d" src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"><img class="lg-l" src="/img/logo-horizontal-light.svg" width="106" height="30" alt="" aria-hidden="true" loading="lazy"></a><nav class="main" aria-label="Main"><a href="/guides/">Guides</a><a href="/resources/">Free resources</a><a href="/apps/" aria-current="page">Tools</a><a href="/about/">About</a><a href="/partnerships/">Work with us</a><a href="/search/">Search</a></nav><button class="themebtn" type="button" aria-label="Switch light/dark theme" aria-pressed="false" title="Switch light/dark theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><details class="langsel"><summary aria-label="Language">🌐 English</summary><div class="lpanel"><input type="search" class="lsearch" placeholder="Search language" aria-label="Search language" autocomplete="off"><ul><li class="lh" role="presentation">Global</li><li><a href="/apps/" hreflang="en" lang="en" data-lang="en" aria-current="true">🇺🇸 English</a></li><li class="lh" role="presentation">Europe</li><li><a href="/de/" hreflang="de" lang="de" data-lang="de">🇩🇪 Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">🇫🇷 Français</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">🇪🇸 Español</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">🇷🇺 Русский</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">🇹🇷 Türkçe</a></li><li><a href="/it/" hreflang="it" lang="it" data-lang="it">🇮🇹 Italiano</a></li><li class="lh" role="presentation">Americas</li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">🇧🇷 Português</a></li><li class="lh" role="presentation">Asia-Pacific</li><li><a href="/vi/apps/" hreflang="vi" lang="vi" data-lang="vi">🇻🇳 Tiếng Việt</a></li><li><a href="/id/" hreflang="id" lang="id" data-lang="id">🇮🇩 Bahasa Indonesia</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">🇮🇳 हिन्दी</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">🇯🇵 日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">🇰🇷 한국어</a></li><li><a href="/th/" hreflang="th" lang="th" data-lang="th">🇹🇭 ไทย</a></li><li class="lh" role="presentation">Middle East</li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">🌍 العربية</a></li></ul></div></details><button class="install" type="button" hidden>Install app</button></div></header><main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="//">Home</a> / <a href="/apps/">Free AI tools</a> / Context Window Checker: Will It Fit?</nav><h1>Context window checker: will my document fit?</h1><p class="sub">A model can only read a limited number of tokens at once. Paste your document (or type a token count) and see, model by model, how much of the context window it uses once you reserve space for the reply.</p><p><span class="badge free">100% free</span> <span class="badge">Runs in your browser</span></p><section class="card tool">
+ <h2 class="sr">Context window checker: will my document fit?</h2>
+ <label for="txt">Your text (optional)</label>
+ <textarea id="txt" spellcheck="false" placeholder="Paste your document here, or enter a token count below…"></textarea>
+ <div class="grid g3">
+  <div><label for="tk">Or token count</label><input id="tk" type="number" min="0" step="1000" inputmode="numeric" placeholder="e.g. 85000"></div>
+  <div><label for="rsv">Reserve for the answer (tokens)</label><input id="rsv" type="number" min="0" step="500" value="4000" inputmode="numeric"></div>
+  <div><label for="cust">Custom window (tokens)</label><input id="cust" type="number" min="0" step="1000" inputmode="numeric" placeholder="128000"></div>
+ </div>
+ <div class="chips"><span class="small">Examples:</span><button class="chip" type="button" data-n="3000">Email (~3K)</button><button class="chip" type="button" data-n="20000">Paper (~20K)</button><button class="chip" type="button" data-n="150000">Book (~150K)</button><button class="chip" type="button" data-n="600000">Codebase (~600K)</button></div>
+ <div class="kpis" aria-live="polite"><div class="kpi"><div class="v" id="kNeed">0</div><div class="k">Tokens needed (input + reply)</div></div><div class="kpi"><div class="v" id="kPages">0</div><div class="k">≈ pages of text (500 words)</div></div><div class="kpi good"><div class="v" id="kFit">0</div><div class="k">Models it fits</div></div></div>
+ <div id="list"></div>
+ <div class="row"><button class="btn primary" type="button" id="cpy">Copy result</button><button class="btn" type="button" data-share>Copy share link</button></div>
+ <p class="note">Estimate only: this tool uses a rule-of-thumb counter, not the model&#x27;s real tokenizer, so counts can be off by a noticeable margin (more for code, emoji and non-English text). For billing-grade numbers use the provider&#x27;s own token-counting API.</p>
+ <p class="small"><span class="badge free" id="upd"></span></p>
+</section>
+<h2>How to use it</h2><ol><li>Paste your text, or type a token count if you already know it. Presets show typical sizes (email, paper, book, codebase).</li><li>Set how many tokens to reserve for the model&#x27;s answer.</li><li>Read the bars: blue fits comfortably, yellow is above 80%, red does not fit.</li><li>Add a custom window size to test any other model.</li></ol><h2>How it works (and its limits)</h2><p>Needed tokens = your input (heuristic estimate unless you type an exact count) + the reserved output. Each bar compares that to the context window published by the provider (links and verified date are in the price comparison tool). Some providers count input and output in one window, others cap the input separately, so treat a result above ~90% as too tight. Page equivalents assume 500 words per page and 0.75 words per token, a rough rule of thumb.</p><h2>FAQ</h2><details><summary>What happens if my text is larger than the context window?</summary><p>The request is rejected or must be shortened. Common fixes are summarising in chunks, retrieving only relevant passages (RAG) or choosing a model with a larger window.</p></details><details><summary>Does the output count toward the window?</summary><p>Yes, for most providers the reply shares the window with the input, so reserve space for it.</p></details><details><summary>Is a bigger window always better?</summary><p>Not necessarily: long prompts cost more and models can miss details in very long inputs. Prompt caching can reduce the cost of repeated long context.</p></details><details><summary>Are the token counts exact?</summary><p>No. They come from a rule of thumb; use the provider&#x27;s token counting API when you are close to the limit.</p></details><h2>Related guides</h2><ul class="related"><li><a href="/guides/context-window-explained/">Context Window Problems: Why Your AI Forgets</a></li><li><a href="/guides/what-are-tokens/">Tokens in AI: 6 Myths That Cost You Money</a></li><li><a href="/guides/rag-for-beginners/">RAG for Beginners: Skeptic&#x27;s Questions Answered</a></li></ul><h2>More free tools</h2><ul class="related"><li><a href="/apps/ai-token-counter/">AI Token Counter &amp; Cost Calculator</a></li><li><a href="/apps/ai-model-price-compare/">AI Model Price Comparison &amp; Picker</a></li><li><a href="/apps/prompt-caching-calculator/">Prompt Caching Savings Calculator</a></li></ul><p class="note">Privacy: these tools run entirely in your browser. What you type is never sent to our servers or stored by us. Share links keep your settings in the part of the URL after # which browsers do not send to servers.</p></main><footer class="site"><div class="wrap"><div class="cols"><div><h2>AI Step Guide</h2><p>Free, original AI guides and short videos. Narration in our videos is AI-generated and every video is reviewed by a person before publishing.</p></div><div><h2>Explore</h2><ul><li><a href="/guides/">Guides</a></li><li><a href="/topics/">Topics</a></li><li><a href="/resources/">Free resources</a></li><li><a href="/apps/">Tools</a></li><li><a href="/about/">About</a></li><li><a href="/about/#how-we-work">How we make content</a></li><li><a href="/partnerships/">Work with us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/feed.xml">RSS feed</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/cookie-policy/">Cookies</a></li><li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li><li><a href="/ai-content-disclosure/">AI-content disclosure</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/copyright-and-takedown/">Copyright and takedown</a></li><li><a href="/imprint/">Imprint</a></li><li><a href="/accessibility/">Accessibility</a></li></ul></div><div><h2>Channels</h2><ul><li><a href="https://www.youtube.com/@aistep-tech" rel="noopener" target="_blank">YouTube</a></li><li><a href="https://www.facebook.com/profile.php?id=102751802131709" rel="noopener" target="_blank">Facebook</a></li></ul></div></div><ul class="langs foot" aria-label="Language"><li><a href="/offline.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li></ul><p class="copy">&copy; 2026 AI Step Guide. All rights reserved.</p></div></footer><script id="i18n" type="application/json">{"skip": "Skip to content", "home": "Home", "nav_guides": "Guides", "nav_apps": "Free AI tools", "nav_estimator": "Quick estimator", "free_badge": "100% free", "local_badge": "Runs in your browser", "idx_title": "Free AI Tools: Token Counter, Prompt Builder, More", "idx_h1": "Free AI tools", "idx_sub": "Small, fast tools for people who use ChatGPT, Claude and Gemini. No sign-up, no ads, nothing uploaded: everything runs in your browser.", "privacy_local": "Privacy: these tools run entirely in your browser. What you type is never sent to our servers or stored by us. Share links keep your settings in the part of the URL after # which browsers do not send to servers.", "how_h": "How to use it", "method_h": "How it works (and its limits)", "faq_h": "FAQ", "related_h": "Related guides", "more_tools": "More free tools", "copied": "Copied!", "copy": "Copy", "download": "Download", "share": "Copy share link", "reset": "Reset", "clear": "Clear", "presets": "Examples", "updated": "Prices last verified", "deprecated": "deprecated", "model": "Model", "sources_all": "Official price pages (links in the table on the price comparison tool)", "estimate_note": "Estimate only: this tool uses a rule-of-thumb counter, not the model's real tokenizer, so counts can be off by a noticeable margin (more for code, emoji and non-English text). For billing-grade numbers use the provider's own token-counting API.", "card_dl": "Download share card (PNG)", "card_copy": "Copy card image", "card_foot": "aistepguide.com/apps · estimate, runs in your browser", "card_kick": "AI Step Guide · free AI tools", "cheapest": "Cheapest for this workload", "per_month": "per month", "verified_on": "verified", "model_verified": "Verified", "cmp_more": "Head-to-head model comparisons (price, context, sample monthly cost)", "hub_search": "Search tools (press / to focus)", "hub_all": "All", "hub_fav": "Favorites", "hub_recent": "Continue where you left off", "hub_empty": "No tool matches. Try another word or clear the filter.", "hub_fav_empty": "No favorites yet: star a tool to keep it here.", "hub_count": "{n} tools", "star": "Add to favorites", "unstar": "Remove from favorites", "cat_cost": "Cost", "cat_context": "Context", "cat_prompt": "Prompt", "cat_safety": "Safety", "cat_workflow": "Workflows", "cmp_card_name": "AI model comparisons", "cmp_card": "Head-to-head price, context and sample monthly cost for popular models.", "verified_badge": "Verified {d}", "cmp_kw": "compare versus vs price context claude gpt gemini", "in_label": "Your text (optional)", "in_ph": "Paste your document here, or enter a token count below…", "tok_label": "Or token count", "tok_ph": "e.g. 85000", "reserve": "Reserve for the answer (tokens)", "custom": "Custom window (tokens)", "p_email": "Email (~3K)", "p_paper": "Paper (~20K)", "p_book": "Book (~150K)", "p_repo": "Codebase (~600K)", "k_need": "Tokens needed (input + reply)", "k_pages": "≈ pages of text (500 words)", "k_fit": "Models it fits", "copy_result": "Copy result", "fits": "fits", "nofit": "too big", "custom_name": "Custom window", "rep_title": "Context window check (aistepguide.com)", "need_is": "Tokens needed: {n}"}</script><script id="data-models" type="application/json">{
+ "updated": "2026-12-02",
+ "unit": "USD per 1M tokens, standard (non-batch) tier, text",
+ "disclaimer": "Copied by hand from each provider's public pricing page on the verified date. Prices change: always confirm on the source page before budgeting.",
+ "providers": {
+  "anthropic": {
+   "name": "Anthropic (Claude)",
+   "price_src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "limits_src": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "cache_src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-02",
+   "cache_note": "Cache write 1.25x (5 min) or 2x (1 h) base input; cache reads priced per model; prompts below the model minimum are not cached."
+  },
+  "openai": {
+   "name": "OpenAI",
+   "price_src": "https://developers.openai.com/api/docs/pricing",
+   "limits_src": "https://developers.openai.com/api/docs/models",
+   "verified": "2026-12-02",
+   "cache_note": "Cached input is discounted automatically; only some newer models list a separate cache-write price."
+  },
+  "google": {
+   "name": "Google (Gemini API)",
+   "price_src": "https://aistudio.google.com/docs/pricing",
+   "limits_src": "https://aistudio.google.com/docs/models",
+   "verified": "2026-12-02",
+   "cache_note": "Context caching has a read price plus an hourly storage fee for some models."
+  }
+ },
+ "models": [
+  {
+   "id": "claude-fable-5-2",
+   "p": "anthropic",
+   "n": "Claude Fable 5.2",
+   "in": 8,
+   "out": 40,
+   "cr": 0.2,
+   "cw": 10,
+   "cw1": 16,
+   "min": 512,
+   "ctx": 1000000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-fable-5-1",
+   "p": "anthropic",
+   "n": "Claude Fable 5.1",
+   "in": 10,
+   "out": 50,
+   "cr": 0.25,
+   "cw": 12.5,
+   "cw1": 20,
+   "min": 512,
+   "ctx": 1000000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-opus-5-5",
+   "p": "anthropic",
+   "n": "Claude Opus 5.5",
+   "in": 4,
+   "out": 20,
+   "cr": 0.2,
+   "cw": 5,
+   "cw1": 8,
+   "min": 512,
+   "ctx": 1000000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-opus-5",
+   "p": "anthropic",
+   "n": "Claude Opus 5",
+   "in": 5,
+   "out": 25,
+   "cr": 0.5,
+   "cw": 6.25,
+   "cw1": 10,
+   "min": 512,
+   "ctx": 1000000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-opus-4-8",
+   "p": "anthropic",
+   "n": "Claude Opus 4.8",
+   "in": 5,
+   "out": 25,
+   "cr": 0.5,
+   "cw": 6.25,
+   "cw1": 10,
+   "min": 1024,
+   "ctx": 1000000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "p": "anthropic",
+   "n": "Claude Sonnet 5.5",
+   "in": 2,
+   "out": 10,
+   "cr": 0.1,
+   "cw": 2.5,
+   "cw1": 4,
+   "min": 512,
+   "ctx": 1000000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-sonnet-5",
+   "p": "anthropic",
+   "n": "Claude Sonnet 5",
+   "in": 2,
+   "out": 10,
+   "cr": 0.2,
+   "cw": 2.5,
+   "cw1": 4,
+   "min": 1024,
+   "ctx": 1000000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-sonnet-4-6",
+   "p": "anthropic",
+   "n": "Claude Sonnet 4.6",
+   "in": 3,
+   "out": 15,
+   "cr": 0.3,
+   "cw": 3.75,
+   "cw1": 6,
+   "min": 1024,
+   "ctx": 1000000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "p": "anthropic",
+   "n": "Claude Haiku 5.5",
+   "in": 0.1,
+   "out": 0.5,
+   "cr": 0.01,
+   "cw": 0.125,
+   "cw1": 0.2,
+   "min": 512,
+   "ctx": 1000000,
+   "max": 128000,
+   "long": {
+    "over": 100000,
+    "in": 0.5,
+    "out": 2.5,
+    "cr": 0.05,
+    "cw": 0.625,
+    "cw1": 1
+   },
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "claude-haiku-4-5-20251001",
+   "p": "anthropic",
+   "n": "Claude Haiku 4.5",
+   "in": 1,
+   "out": 5,
+   "cr": 0.1,
+   "cw": 1.25,
+   "cw1": 2,
+   "min": 4096,
+   "ctx": 200000,
+   "max": 64000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-6.2-astra",
+   "p": "openai",
+   "n": "GPT-6.2 Astra",
+   "in": 8,
+   "out": 40,
+   "cr": 0.4,
+   "ctx": 1050000,
+   "max": 128000,
+   "long": {
+    "over": 272000,
+    "in": 16,
+    "out": 60,
+    "cr": 0.8
+   },
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-6.2-sol",
+   "p": "openai",
+   "n": "GPT-6.2 Sol",
+   "in": 2,
+   "out": 10,
+   "cr": 0.1,
+   "ctx": 1050000,
+   "max": 128000,
+   "long": {
+    "over": 272000,
+    "in": 4,
+    "out": 15,
+    "cr": 0.2
+   },
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-6.1-terra",
+   "p": "openai",
+   "n": "GPT-6.1 Terra",
+   "in": 1,
+   "out": 5,
+   "cr": 0.05,
+   "ctx": 1050000,
+   "max": 128000,
+   "long": {
+    "over": 272000,
+    "in": 2,
+    "out": 7.5,
+    "cr": 0.1
+   },
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-6-luna",
+   "p": "openai",
+   "n": "GPT-6 Luna",
+   "in": 0.1,
+   "out": 0.5,
+   "cr": 0.01,
+   "ctx": 1050000,
+   "max": 128000,
+   "long": {
+    "over": 272000,
+    "in": 0.2,
+    "out": 0.75,
+    "cr": 0.02
+   },
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-5.5",
+   "p": "openai",
+   "n": "GPT-5.5",
+   "in": 5,
+   "out": 30,
+   "cr": 0.5,
+   "ctx": 1050000,
+   "max": 128000,
+   "long": {
+    "over": 272000,
+    "in": 10,
+    "out": 45,
+    "cr": 1
+   },
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-5.4",
+   "p": "openai",
+   "n": "GPT-5.4",
+   "in": 2.5,
+   "out": 15,
+   "cr": 0.25,
+   "ctx": 1050000,
+   "max": 128000,
+   "long": {
+    "over": 272000,
+    "in": 5,
+    "out": 22.5,
+    "cr": 0.5
+   },
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-5.4-mini",
+   "p": "openai",
+   "n": "GPT-5.4 mini",
+   "in": 0.75,
+   "out": 4.5,
+   "cr": 0.075,
+   "ctx": 400000,
+   "max": 128000,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-4.1",
+   "p": "openai",
+   "n": "GPT-4.1",
+   "in": 2,
+   "out": 8,
+   "cr": 0.5,
+   "ctx": 1047576,
+   "max": 32768,
+   "dep": true,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gpt-4o-mini",
+   "p": "openai",
+   "n": "GPT-4o mini",
+   "in": 0.15,
+   "out": 0.6,
+   "cr": 0.075,
+   "ctx": 128000,
+   "max": 16384,
+   "dep": true,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gemini-4-carbon",
+   "p": "google",
+   "n": "Gemini 4 Carbon",
+   "in": 4,
+   "out": 20,
+   "cr": 0.2,
+   "ctx": 1048576,
+   "max": 65536,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gemini-4-neon",
+   "p": "google",
+   "n": "Gemini 4 Neon",
+   "in": 3,
+   "out": 15,
+   "cr": 0.15,
+   "ctx": 1048576,
+   "max": 65536,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "p": "google",
+   "n": "Gemini 4 Hydrogen",
+   "in": 1.5,
+   "out": 7.5,
+   "cr": 0.075,
+   "ctx": 1048576,
+   "max": 65536,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gemini-3.8-flash",
+   "p": "google",
+   "n": "Gemini 3.8 Flash",
+   "in": 0.75,
+   "out": 3.75,
+   "cr": 0.075,
+   "stor": 0.5,
+   "ctx": 1048576,
+   "max": 65536,
+   "sched": {
+    "from": "2027-01-01",
+    "in": 1.5,
+    "out": 7.5,
+    "cr": 0.15,
+    "stor": 1.0
+   },
+   "note": "Price doubles on 2027-01-01 per Google's page.",
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gemini-3.5-flash-lite",
+   "p": "google",
+   "n": "Gemini 3.5 Flash-Lite",
+   "in": 0.3,
+   "out": 2.5,
+   "cr": 0.03,
+   "stor": 1.0,
+   "ctx": 1048576,
+   "max": 65536,
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gemini-3.1-pro-preview",
+   "p": "google",
+   "n": "Gemini 3.1 Pro (preview)",
+   "in": 2,
+   "out": 12,
+   "cr": 0.2,
+   "stor": 4.5,
+   "ctx": 1048576,
+   "max": 65536,
+   "long": {
+    "over": 200000,
+    "in": 4,
+    "out": 18,
+    "cr": 0.4
+   },
+   "verified": "2026-12-02"
+  },
+  {
+   "id": "gemini-3-flash-preview",
+   "p": "google",
+   "n": "Gemini 3 Flash (preview)",
+   "in": 0.5,
+   "out": 3,
+   "cr": 0.05,
+   "stor": 1.0,
+   "ctx": 1048576,
+   "max": 65536,
+   "verified": "2026-12-02"
+  }
+ ]
+}</script><script src="/apps/assets/apps.js"></script><script>(function(){var K=AppKit,$=K.$,D,cur=[];
+var ta=$('#txt'),tk=$('#tk'),rsv=$('#rsv'),cu=$('#cust');
+function need(){return tk.value!==''?+tk.value:K.estimate(ta.value)}
+function run(){if(!D)return;var n=need(),r=Math.max(0,+rsv.value||0),tot=n+r;
+ var list=D.models.map(function(m){return {n:m.n,ctx:m.ctx,p:m.p}});if(+cu.value>0)list.push({n:K.t('custom_name'),ctx:+cu.value,p:'custom'});
+ list.sort(function(a,b){return a.ctx-b.ctx||a.n.localeCompare(b.n)});
+ var fit=0,html='';cur=[];
+ list.forEach(function(m){var pct=tot/m.ctx*100,ok=pct<=100;if(ok)fit++;
+  html+='<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>'+m.n+'</b><span class="small">'+K.num(m.ctx)+' · '+(ok?'✓ '+K.t('fits'):'✗ '+K.t('nofit'))+' · '+(pct<0.1?'<0.1':K.num(pct,1))+'%</span></div><div class="bar'+(pct>100?' over':pct>80?' warn':'')+'" role="img" aria-label="'+m.n+' '+K.num(Math.min(pct,999),1)+'%"><i style="width:'+Math.min(100,pct)+'%"></i></div></div>';
+  cur.push(m.n+': '+(ok?'fits':'does not fit')+' ('+K.num(pct,1)+'% of '+K.num(m.ctx)+')')});
+ $('#list').innerHTML=html;$('#kNeed').textContent=(tk.value!==''?'':'≈ ')+K.num(tot);$('#kPages').textContent='≈ '+K.num(n*0.75/500,0);$('#kFit').textContent=fit+' / '+list.length;
+ K.state.set({n:tk.value,r:rsv.value,c:cu.value,t:ta.value.length<1200?ta.value:''})}
+K.models().then(function(d){D=d;var s=K.state.get();if(s.n)tk.value=s.n;if(s.r)rsv.value=s.r;if(s.c)cu.value=s.c;ta.value=s.t||'';K.badge($('#upd'),d);run()});
+[ta,tk,rsv,cu].forEach(function(e){e.addEventListener('input',run)});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b){tk.value=b.getAttribute('data-n');run()}});
+$('#cpy').addEventListener('click',function(){K.copy(K.t('rep_title')+'\n'+K.t('need_is',{n:K.num(need()+(+rsv.value||0))})+'\n'+cur.join('\n')+'\n'+location.href.split('#')[0],this)});
+})();
+</script></body></html>
