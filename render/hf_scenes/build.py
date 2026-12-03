@@ -75,46 +75,46 @@ def body(sc):
 
 CSS = """
 html,body{margin:0;background:#0a0e1a}
-#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#e6edf7;
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:BVP,sans-serif;color:#e6edf7;
  background:radial-gradient(ellipse 60% 50% at 50% 35%,#0e283e 0%,transparent 70%),radial-gradient(ellipse 40% 45% at 85% 85%,#221438 0%,transparent 70%),#0a0e1a}
 #stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#121a2e 2px,transparent 2px),linear-gradient(90deg,#121a2e 2px,transparent 2px);background-size:60px 60px}
 .slot{position:absolute;inset:0}
-.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;align-items:baseline;font:700 26px PlexMono,monospace;letter-spacing:1px}
-.hs{color:#facc15;opacity:.85}.hch{color:#22d3ee;max-width:1100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Inter,sans-serif;font-weight:700;font-size:28px}
+.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;align-items:baseline;font:700 30px PlexMono,monospace;letter-spacing:1px}
+.hs{color:#facc15;opacity:.85}.hch{color:#22d3ee;max-width:1100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:BVP,sans-serif;font-weight:700;font-size:28px}
 .hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
 .big{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.05;padding:0 130px}.w{color:#e6edf7}.y{color:#facc15}
 .tag{position:absolute;left:0;right:0;text-align:center;font:700 40px PlexMono,monospace;color:#22d3ee;letter-spacing:3px}
 .rib{position:absolute;left:110px;top:770px;display:flex;gap:16px}.rib i{width:70px;height:30px;border:2px solid;border-radius:8px;display:block}
-.t{position:absolute;left:0;right:0;top:140px;text-align:center;font-weight:900;font-size:62px;color:#facc15}
+.t{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:900;font-size:62px;color:#facc15}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
 .chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:700 44px PlexMono,monospace;letter-spacing:6px}
 .cht{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
 .dots{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:18px}.dots i{width:56px;height:12px;border-radius:6px;display:block}
 .qcard{position:absolute;left:170px;right:170px;top:230px;height:580px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
 .qtag{position:absolute;left:60px;top:40px;font:700 34px PlexMono,monospace;color:#4ade80;letter-spacing:3px}
-.qm{position:absolute;left:56px;top:70px;font:900 260px/1 Inter,serif;color:#facc15;opacity:.25}
+.qm{position:absolute;left:56px;top:70px;font:900 260px/1 BVP,serif;color:#facc15;opacity:.25}
 .qt{position:absolute;left:110px;right:110px;top:150px;bottom:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.2}
 .scard{position:absolute;left:260px;right:260px;top:230px;height:400px;border:4px solid #22d3ee;border-radius:34px;background:linear-gradient(160deg,#22d3ee22,#0c1426 60%);box-shadow:0 0 60px #22d3ee22}
-.live{position:absolute;left:40px;top:30px;font:700 28px PlexMono,monospace;color:#4ade80}
+.live{position:absolute;left:40px;top:30px;font:700 30px PlexMono,monospace;color:#4ade80}
 .sval{position:absolute;left:30px;right:30px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;color:#22d3ee;line-height:1.05;white-space:normal}
-.slab{position:absolute;left:260px;right:260px;top:670px;font:800 48px Inter,sans-serif;color:#facc15;line-height:1.25}
-.ssrc{position:absolute;left:0;right:0;top:830px;font:600 26px PlexMono,monospace;color:#5a6987}
+.slab{position:absolute;left:260px;right:260px;top:670px;font:800 48px BVP,sans-serif;color:#facc15;line-height:1.25}
+.ssrc{position:absolute;left:0;right:0;top:830px;font:600 30px PlexMono,monospace;color:#5a6987}
 .node{position:absolute;top:290px;height:270px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:800;line-height:1.15}
 .node em{position:absolute;left:22px;top:-22px;font:700 30px PlexMono,monospace;font-style:normal;color:#0a0e1a;border-radius:12px;padding:4px 16px}
 .arr{position:absolute;top:422px;height:6px;background:#5a6987;border-radius:3px}
 .arr:after{content:"";position:absolute;right:-24px;top:-13px;border-left:26px solid #5a6987;border-top:16px solid transparent;border-bottom:16px solid transparent}
-.cap{position:absolute;left:150px;right:150px;top:640px;font-weight:800;font-size:46px;line-height:1.3;color:#facc15;font-family:Inter,sans-serif;letter-spacing:0}
+.cap{position:absolute;left:150px;right:150px;top:640px;font-weight:800;font-size:46px;line-height:1.3;color:#facc15;font-family:BVP,sans-serif;letter-spacing:0}
 .row{position:absolute;left:150px;right:150px;display:flex;align-items:center;gap:44px;border:3px solid;border-radius:22px;padding:0 50px;font-weight:700;line-height:1.2;box-sizing:border-box}
-.row b{flex:0 0 76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 40px Inter,sans-serif;color:#0a0e1a}
+.row b{flex:0 0 76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 40px BVP,sans-serif;color:#0a0e1a}
 .cmp{position:absolute;top:230px;width:840px;height:600px;border:4px solid;border-radius:30px;box-sizing:border-box;padding:36px 50px 30px;display:flex;flex-direction:column}
 .cmp h3{margin:0;font-size:58px;font-weight:900;text-align:center;line-height:1.1}
 .cmp ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.cmp li{display:flex;gap:24px;align-items:center;font-size:54px;font-weight:700;line-height:1.2;margin:0}
 .cmp u{text-decoration:none;font-weight:900;flex:0 0 56px}
-.vs{position:absolute;left:900px;top:490px;width:120px;height:120px;border-radius:50%;background:#0a0e1a;border:4px solid #5a6987;display:flex;align-items:center;justify-content:center;font:900 44px Inter,sans-serif;color:#e6edf7;z-index:5}
+.vs{position:absolute;left:900px;top:490px;width:120px;height:120px;border-radius:50%;background:#0a0e1a;border:4px solid #5a6987;display:flex;align-items:center;justify-content:center;font:900 44px BVP,sans-serif;color:#e6edf7;z-index:5}
 .mlab{position:absolute;left:0;right:0;top:170px;text-align:center;font:700 70px PlexMono,monospace}
 .mpan{position:absolute;left:160px;right:160px;top:300px;height:400px;border:4px solid;border-radius:32px;background:#0c1426}
 .segs{position:absolute;left:40px;right:40px;top:50px;height:150px;display:flex;gap:8px}.segs i{flex:1;border-radius:6px;display:block;opacity:.12}
-.mpct{position:absolute;left:0;right:0;top:225px;text-align:center;font:900 130px Inter,sans-serif}
+.mpct{position:absolute;left:0;right:0;top:225px;text-align:center;font:900 130px BVP,sans-serif}
 """
 
 JS = """
@@ -145,6 +145,8 @@ def main():
     OV = json.load(open(ov_path)) if os.path.exists(ov_path) else {}
     import expert as X
     os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
+    for _f in ("BeVietnamPro-Medium.ttf", "BeVietnamPro-Bold.ttf", "BeVietnamPro-ExtraBold.ttf", "BeVietnamPro-Black.ttf"):   # Vietnamese-complete font (OFL), bundled: no fallback glyph mixing
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", _f), os.path.join(out, "assets", "fonts"))
     shutil.copy(os.path.join(os.path.dirname(RL.__file__), "assets", "fonts", "IBMPlexMono-Bold.ttf"), os.path.join(out, "assets", "fonts"))
     slots, xjs, kinds, used = "", "", [], []
     for i, sc in enumerate(items):
@@ -152,16 +154,23 @@ def main():
         if v and v.get("expect") not in (None, sc["v"]): print(f"WARN overlay {i}: expected {v['expect']}, script has {sc['v']} -> ignored"); v = None
         if v:
             h, j = X.T[v["v"]](dict(v, _dur=durs[i]), f"s{i}", t0); xjs += j; kinds.append({"v": "expert"}); used.append(i)
+            if v.get("callout"):   # big 'wow' number (>= 150 px) popping in mid-scene
+                cx, cy = v.get("callout_pos", [320, 300])
+                h += f'<div class="callout" style="left:{cx}px;top:{cy}px">{e(v["callout"])}</div>'
+                xjs += f"tl.fromTo('#s{i} .callout',{{autoAlpha:0,scale:.6}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.8)'}},{t0 + durs[i] * .55:.2f});"
         else:
             h = body(sc); kinds.append({"v": sc["v"]})
         slots += f'<div class="slot clip" id="s{i}" data-start="{t0:.4f}" data-duration="{durs[i]:.4f}" data-track-index="0">{hud(S, sc)}<div class="cam">{h}</div></div>'
-    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 50%}}.src{{position:absolute;left:130px;top:254px;font:600 24px Inter,sans-serif;color:#7c8aa8}}</style></head><body>
+    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Medium.ttf");font-weight:500}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Bold.ttf");font-weight:600 700}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-ExtraBold.ttf");font-weight:800}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Black.ttf");font-weight:900}}@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 47%}}.src{{position:absolute;left:130px;top:254px;font:600 30px BVP,sans-serif;color:#7c8aa8}}</style></head><body>
 <div id="stage" data-composition-id="hero" data-start="0" data-duration="{sum(durs):.4f}" data-width="1920" data-height="1080">{slots}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>const STARTS={json.dumps(starts)},DURS={json.dumps(durs)};const fmt=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?Math.round(v/1e3)+'K':Math.round(v)+'';
 {JS % (json.dumps(kinds), ANIM)}
 {xjs}
-STARTS.forEach((t,i)=>tl.fromTo('#s'+i+' .cam',{{scale:1,x:0,y:0}},{{scale:1.04,x:(i%2?-16:16),y:-6,duration:DURS[i],ease:'sine.inOut'}},t));
+STARTS.forEach((t,i)=>{{tl.fromTo('#s'+i+' .cam',{{scale:1,x:0}},{{scale:1.012,x:(i%2?-6:6),duration:DURS[i],ease:'sine.inOut'}},t);
+  // pacing: one gentle accent every ~2.6 s after the intro (pulse the next card/row/chip), so no frame is static > 3 s and beats stay ~23/min
+  const C=[...document.querySelectorAll('#s'+i+' .cam :is(.row,.node,.cmp,.qcard,.scard,.mpan,.card,.chip,.tgr,.lgi,.st-p,.ch-bar,.msg,.win,.term,.callout,.big,.cht)')];
+  if(!C.length)return; for(let k=0,tt=t+2.6;tt<t+DURS[i]-.6;k++,tt+=2.6){{const el=C[k%C.length];tl.to(el,{{scale:1.035,duration:.25,ease:'power1.out',yoyo:true,repeat:1}},tt);}}}});
 window.__timelines=window.__timelines||{{}}; window.__timelines.hero=tl;
 const m=location.hash.match(/t=([\\d.]+)/);if(m)tl.seek(+m[1]);</script></div></body></html>"""
     open(os.path.join(out, "index.html"), "w").write(page)

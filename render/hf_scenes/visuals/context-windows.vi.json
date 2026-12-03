@@ -665,7 +665,12 @@
     "color": "#4ade80"
    }
   ],
-  "src": "giả định: hợp đồng 20.000 token, tóm tắt 2.000 token"
+  "src": "giả định: hợp đồng 20.000 token, tóm tắt 2.000 token",
+  "callout": "10× nhẹ hơn",
+  "callout_pos": [
+   300,
+   290
+  ]
  },
  "30": {
   "expect": "flow",
@@ -688,6 +693,31 @@
     "who": "note",
     "text": "→ Mở chat mới, chỉ dán bản tóm tắt này."
    }
+  ]
+ },
+ "32": {
+  "expect": "compare",
+  "v": "chart",
+  "title": "Gửi ít hơn nhưng tốt hơn",
+  "unit": "token mỗi lượt",
+  "max": 50000,
+  "bars": [
+   {
+    "label": "Dán cả tài liệu",
+    "sub": "ví dụ 50K token",
+    "value": 50000
+   },
+   {
+    "label": "Truy xuất 3 đoạn",
+    "sub": "3 × 500 token",
+    "value": 1500
+   }
+  ],
+  "src": "ví dụ giả định: tài liệu 50.000 token, 3 đoạn 500 token",
+  "callout": "≈ 33× ít hơn",
+  "callout_pos": [
+   700,
+   470
   ]
  }
 }
