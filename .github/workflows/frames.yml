@@ -31,8 +31,10 @@ jobs:
       - name: Extract
         env: { TIMES: "${{ inputs.times }}", EVERY: "${{ inputs.every }}" }
         run: |
-          printf '%s' "$EVERY" | grep -Eq '^[0-9]+(\.[0-9]+)?$' || { echo "bad every"; exit 1; }
-          printf '%s' "$TIMES" | grep -Eq '^([0-9]+(\.[0-9]+)? ?)*$' || { echo "bad times"; exit 1; }
+          trap 'echo "::error::frames Extract failed at line $LINENO: $BASH_COMMAND"; echo "Extract failed at line $LINENO: $BASH_COMMAND" >> "$GITHUB_STEP_SUMMARY"' ERR
+          # printf needs the trailing newline: with an empty TIMES grep sees no line at all and returns 1
+          printf '%s\n' "$EVERY" | grep -Eq '^[0-9]+(\.[0-9]+)?$' || { echo "::error::bad every"; exit 1; }
+          printf '%s\n' "$TIMES" | grep -Eq '^([0-9]+(\.[0-9]+)? ?)*$' || { echo "::error::bad times"; exit 1; }
           mkdir -p out
           find in -name '*.mp4' | while read -r v; do
             b=$(basename "$v" .mp4)
@@ -49,6 +51,9 @@ jobs:
             b=$(basename "$v" .mp4); s="render/long/$b.json"; [ -f "$s" ] || continue
             python3 scripts/qc_post.py "$v" --script "$s" --json "out/qc-post-$b.json" > "out/qc-post-$b.txt" 2>&1 || true
             grep -E ' POST |visual|pacing|layout' "out/qc-post-$b.txt" | head -20 >> "$GITHUB_STEP_SUMMARY" || true
+            # annotation too: readable on the public run page without signing in (newlines as %0A)
+            msg=$(head -c 3500 "out/qc-post-$b.txt" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::notice title=QC $b::$msg"
           done
       - uses: actions/upload-artifact@v4
         with: { name: "frames-${{ inputs.run_id }}", path: out, retention-days: 14 }
