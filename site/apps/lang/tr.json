@@ -1404,6 +1404,109 @@
     "s_docs": "Model API belgeleri",
     "verified": "Doğrulandı: {d}"
    }
+  },
+  "speech-to-text": {
+   "lang": {
+    "name": "Sesi Yazıya Dökme (Whisper, tarayıcınızda)",
+    "card": "Ses veya videoyu Whisper ile metne çevirin; ücretsiz ve çevrimdışı da çalışır. Hiçbir şey yüklenmez.",
+    "title": "Ücretsiz Sesi Yazıya Çevirme, Tarayıcıda (Whisper)",
+    "h1": "Sesi yazıya dökün, ücretsiz ve gizli",
+    "desc": "Ses veya videoyu Whisper ile doğrudan tarayıcınızda metne dökün. Vietnamca dahil 99 dil, SRT altyazı, kayıt yok, yükleme yok.",
+    "intro": "Bir ses veya video dosyası bırakın ya da mikrofonla kaydedin; Whisper konuşmayı kendi cihazınızda metne çevirsin. Düz metin veya SRT altyazı olarak dışa aktarın.",
+    "how": [
+     "Bir model seçin: tiny hızlıdır, base daha doğrudur.",
+     "Konuşulan dili seçin veya Whisper'ın algılamasına izin verin.",
+     "Bir ses veya video dosyası ekleyin ya da mikrofonla kaydedin.",
+     "Yazıya dök'e basın. İlk çalıştırmada model bir kez indirilir; sonrasında çevrimdışı çalışır.",
+     "Metni kopyalayın veya .txt ya da .srt altyazı olarak indirin."
+    ],
+    "method": "Araç, OpenAI'nin Whisper modelini (Hugging Face topluluğu tarafından ONNX'e dönüştürülmüş) transformers.js ve ONNX Runtime Web ile arka plandaki bir worker'da çalıştırır. Ses tarayıcıda 16 kHz mono'ya çözülür ve örtüşen 30 saniyelik pencerelerle yazıya dökülür; SRT için zaman damgaları da buradan gelir. Doğruluk model boyutuna, ses kalitesine ve dile bağlıdır; tiny ve base en küçük Whisper modelleridir, bu yüzden yayımlamadan önce isimleri ve sayıları kontrol edin.",
+    "faq": [
+     [
+      "Sesim bir yere yükleniyor mu?",
+      "Hayır. Model dosyaları Hugging Face'ten indirilir, ancak sesiniz yalnızca kendi cihazınızda işlenir."
+     ],
+     [
+      "Vietnamca için çalışır mı?",
+      "Evet, Whisper çok dillidir. Vietnamca'yı veya otomatik algılamayı seçin; Vietnamca için base modeli tiny'den belirgin şekilde daha iyidir."
+     ],
+     [
+      "İlk çalıştırma neden yavaş?",
+      "Model (yaklaşık 44 veya 80 MB) bir kez indirilir ve tarayıcınızın önbelleğinde tutulur. Sonrasında çevrimdışı bile saniyeler içinde başlar."
+     ],
+     [
+      "Kayıt ne kadar uzun olabilir?",
+      "Uzun dosyalar da çalışır, ancak işlem süresi uzunlukla ve cihazınızın hızıyla birlikte artar. Önce kısa bir klip deneyin."
+     ]
+    ],
+    "kw": "sesi yazıya çevirme ses kaydını yazıya dökme konuşmayı metne çevirme transkripsiyon altyazı srt whisper speech to text transcribe"
+   },
+   "ui": {
+    "f_model": "Model",
+    "m_tiny": "Whisper tiny (hızlı, ~44 MB)",
+    "m_base": "Whisper base (daha doğru, ~80 MB)",
+    "f_lang": "Konuşulan dil",
+    "l_auto": "Otomatik algıla",
+    "f_file": "Ses veya video dosyası",
+    "rec": "Mikrofonla kaydet",
+    "stop": "Kaydı durdur",
+    "go": "Yazıya dök",
+    "f_out": "Döküm",
+    "out_ph": "Metin burada görünür.",
+    "copy": "Metni kopyala",
+    "download": "İndir",
+    "privacy": "transformers.js üzerinden Whisper (OpenAI, MIT lisansı) ile tamamen tarayıcınızda çalışır. Ses cihazınızdan hiç çıkmaz.",
+    "reading": "Ses okunuyor…",
+    "bad_file": "Bu dosya okunamadı. MP3, WAV, M4A veya MP4 deneyin.",
+    "no_mic": "Bu tarayıcıda mikrofon kullanılamıyor.",
+    "rec_name": "Kayıt",
+    "recording": "Kaydediliyor… durdurmak için tekrar basın."
+   }
+  },
+  "background-remover": {
+   "lang": {
+    "name": "Portreler için Arka Plan Silici (tarayıcınızda)",
+    "card": "Fotoğraflardaki kişileri kesip şeffaf PNG alın; ücretsiz ve gizli. Hiçbir şey yüklenmez.",
+    "title": "Portre Fotoğraf Arka Planı Silme, Ücretsiz (PNG)",
+    "h1": "Portre fotoğrafın arka planını silin",
+    "desc": "Portre fotoğrafların arka planını doğrudan tarayıcınızda silin. Şeffaf PNG veya yeni bir renk; ücretsiz, kayıt yok, yükleme yok.",
+    "intro": "Bir kişinin fotoğrafını ekleyin; MODNet modeli onu kendi cihazınızda arka plandan ayırsın. Arka planı şeffaf bırakın veya düz bir renk koyun, ardından PNG indirin.",
+    "how": [
+     "Bir fotoğraf seçin veya panodan bir görsel yapıştırın.",
+     "Arka planı sil'e basın. İlk çalıştırmada ~7 MB'lık model bir kez indirilir.",
+     "Yeni arka plan seçin: şeffaf, beyaz, siyah veya herhangi bir renk.",
+     "PNG'yi indirin."
+    ],
+    "method": "MODNet bir portre matting ağıdır: her pikselin ne kadarının kişiye ait olduğunu tahmin eder (alfa maskesi), böylece saç kenarları yumuşak kalır. transformers.js onu arka plandaki bir worker'da ONNX Runtime Web ile çalıştırır ve maskeyi orijinal piksellerinize uygular. İnsanlar için yapılmıştır; ürünler, hayvanlar veya kalabalık sahneler kaba kesilebilir.",
+    "faq": [
+     [
+      "Fotoğrafım yükleniyor mu?",
+      "Hayır. Yalnızca model dosyaları Hugging Face'ten gelir; fotoğrafınız kendi cihazınızda işlenir."
+     ],
+     [
+      "Ürünler veya evcil hayvanlar için çalışır mı?",
+      "İnsanlar üzerinde eğitildiği için diğer nesneler kötü kesilebilir. Portreler, profil fotoğrafları ve vesikalık tarzı fotoğraflar için kullanın."
+     ],
+     [
+      "Hangi çözünürlüğü alırım?",
+      "PNG fotoğrafınızın orijinal boyutunu korur; maske daha küçük boyutta hesaplanıp büyütülür."
+     ]
+    ],
+    "kw": "arka plan silme fotoğraf arka planı kaldırma şeffaf png dekupe portre arka plan temizleme remove background"
+   },
+   "ui": {
+    "f_file": "Fotoğraf (veya görsel yapıştırın)",
+    "f_bg": "Yeni arka plan",
+    "bg_none": "Şeffaf",
+    "bg_white": "Beyaz",
+    "bg_black": "Siyah",
+    "bg_custom": "Özel renk",
+    "go": "Arka planı sil",
+    "before": "Orijinal",
+    "after": "Sonuç",
+    "download": "İndir",
+    "privacy": "transformers.js üzerinden MODNet (Apache-2.0) ile tamamen tarayıcınızda çalışır. Fotoğrafınız cihazınızdan hiç çıkmaz."
+   }
   }
  }
 }

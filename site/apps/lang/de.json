@@ -1404,6 +1404,109 @@
     "s_docs": "Model-API-Doku",
     "verified": "Geprüft am {d}"
    }
+  },
+  "speech-to-text": {
+   "lang": {
+    "name": "Sprache zu Text (Whisper, in deinem Browser)",
+    "card": "Mach aus Audio oder Video Text mit Whisper, kostenlos und auch offline nutzbar. Nichts wird hochgeladen.",
+    "title": "Sprache in Text umwandeln, kostenlos im Browser (Whisper)",
+    "h1": "Sprache zu Text, kostenlos und privat",
+    "desc": "Audio oder Video mit Whisper direkt im Browser in Text umwandeln. 99 Sprachen inkl. Vietnamesisch, SRT-Untertitel, ohne Anmeldung, ohne Upload.",
+    "intro": "Zieh eine Audio- oder Videodatei hinein oder nimm mit dem Mikrofon auf, und Whisper macht die Sprache auf deinem eigenen Gerät zu Text. Exportiere reinen Text oder SRT-Untertitel.",
+    "how": [
+     "Wähle ein Modell: tiny ist schnell, base ist genauer.",
+     "Wähle die gesprochene Sprache oder lass Whisper sie erkennen.",
+     "Füge eine Audio- oder Videodatei hinzu oder nimm mit dem Mikrofon auf.",
+     "Klicke auf Transkribieren. Beim ersten Mal wird das Modell einmalig heruntergeladen; danach läuft es offline.",
+     "Kopiere den Text oder lade ihn als .txt oder als .srt-Untertitel herunter."
+    ],
+    "method": "Das Tool führt Whisper von OpenAI (von der Hugging-Face-Community nach ONNX konvertiert) mit transformers.js und ONNX Runtime Web in einem Hintergrund-Worker aus. Das Audio wird im Browser in 16 kHz Mono dekodiert und in überlappenden 30-Sekunden-Fenstern transkribiert, die auch die Zeitstempel für SRT liefern. Die Genauigkeit hängt von Modellgröße, Audioqualität und Sprache ab; tiny und base sind die kleinsten Whisper-Modelle, also prüfe Namen und Zahlen, bevor du veröffentlichst.",
+    "faq": [
+     [
+      "Wird mein Audio irgendwohin hochgeladen?",
+      "Nein. Die Modelldateien werden von Hugging Face geladen, aber dein Audio wird nur auf deinem Gerät verarbeitet."
+     ],
+     [
+      "Funktioniert es mit Vietnamesisch?",
+      "Ja, Whisper ist mehrsprachig. Wähle Vietnamesisch oder die automatische Erkennung; für Vietnamesisch ist das base-Modell spürbar besser als tiny."
+     ],
+     [
+      "Warum ist der erste Durchlauf langsam?",
+      "Das Modell (etwa 44 oder 80 MB) wird einmal heruntergeladen und von deinem Browser zwischengespeichert. Danach startet es in Sekunden, auch offline."
+     ],
+     [
+      "Wie lang darf die Aufnahme sein?",
+      "Lange Dateien funktionieren, aber die Verarbeitungszeit wächst mit der Länge und der Geschwindigkeit deines Geräts. Probier zuerst einen kurzen Ausschnitt."
+     ]
+    ],
+    "kw": "sprache in text umwandeln transkribieren transkription audio in text spracherkennung untertitel srt whisper speech to text transcribe"
+   },
+   "ui": {
+    "f_model": "Modell",
+    "m_tiny": "Whisper tiny (schnell, ~44 MB)",
+    "m_base": "Whisper base (genauer, ~80 MB)",
+    "f_lang": "Gesprochene Sprache",
+    "l_auto": "Automatisch erkennen",
+    "f_file": "Audio- oder Videodatei",
+    "rec": "Mit Mikrofon aufnehmen",
+    "stop": "Aufnahme beenden",
+    "go": "Transkribieren",
+    "f_out": "Transkript",
+    "out_ph": "Hier erscheint der Text.",
+    "copy": "Text kopieren",
+    "download": "Herunterladen",
+    "privacy": "Läuft komplett in deinem Browser mit Whisper (OpenAI, MIT-Lizenz) über transformers.js. Das Audio verlässt nie dein Gerät.",
+    "reading": "Audio wird gelesen…",
+    "bad_file": "Diese Datei konnte nicht gelesen werden. Versuch MP3, WAV, M4A oder MP4.",
+    "no_mic": "In diesem Browser ist kein Mikrofon verfügbar.",
+    "rec_name": "Aufnahme",
+    "recording": "Aufnahme läuft… erneut klicken zum Beenden."
+   }
+  },
+  "background-remover": {
+   "lang": {
+    "name": "Hintergrund entfernen für Porträts (in deinem Browser)",
+    "card": "Stell Personen auf Fotos frei und erhalte ein transparentes PNG, kostenlos und privat. Nichts wird hochgeladen.",
+    "title": "Hintergrund entfernen bei Porträts, kostenlos (PNG)",
+    "h1": "Hintergrund aus einem Porträt entfernen",
+    "desc": "Entferne den Hintergrund von Porträtfotos direkt im Browser. Transparentes PNG oder neue Farbe, kostenlos, ohne Anmeldung, ohne Upload.",
+    "intro": "Füge ein Foto einer Person hinzu, und das Modell MODNet trennt sie auf deinem Gerät vom Hintergrund. Lass ihn transparent oder setz eine einfarbige Fläche dahinter und lade dann ein PNG herunter.",
+    "how": [
+     "Wähle ein Foto oder füge ein Bild aus der Zwischenablage ein.",
+     "Klicke auf Hintergrund entfernen. Beim ersten Mal wird einmalig ein Modell von ~7 MB heruntergeladen.",
+     "Wähle einen neuen Hintergrund: transparent, weiß, schwarz oder eine beliebige Farbe.",
+     "Lade das PNG herunter."
+    ],
+    "method": "MODNet ist ein Netz für Porträt-Matting: Es schätzt für jedes Pixel, wie viel davon zur Person gehört (eine Alpha-Maske), sodass Haarkanten weich bleiben. transformers.js führt es mit ONNX Runtime Web in einem Hintergrund-Worker aus und wendet die Maske auf deine Originalpixel an. Es ist für Menschen gemacht; Produkte, Tiere oder unruhige Szenen können grob ausgeschnitten werden.",
+    "faq": [
+     [
+      "Wird mein Foto hochgeladen?",
+      "Nein. Nur die Modelldateien kommen von Hugging Face; dein Foto wird auf deinem Gerät verarbeitet."
+     ],
+     [
+      "Funktioniert es auch für Produkte oder Haustiere?",
+      "Es ist auf Menschen trainiert, andere Motive werden daher oft schlecht ausgeschnitten. Nutze es für Porträts, Profilbilder und Passfoto-ähnliche Aufnahmen."
+     ],
+     [
+      "Welche Auflösung bekomme ich?",
+      "Das PNG behält die Originalgröße deines Fotos; die Maske wird kleiner berechnet und hochskaliert."
+     ]
+    ],
+    "kw": "hintergrund entfernen bild freistellen foto hintergrund transparent png porträt freisteller remove background"
+   },
+   "ui": {
+    "f_file": "Foto (oder Bild einfügen)",
+    "f_bg": "Neuer Hintergrund",
+    "bg_none": "Transparent",
+    "bg_white": "Weiß",
+    "bg_black": "Schwarz",
+    "bg_custom": "Eigene Farbe",
+    "go": "Hintergrund entfernen",
+    "before": "Original",
+    "after": "Ergebnis",
+    "download": "Herunterladen",
+    "privacy": "Läuft komplett in deinem Browser mit MODNet (Apache-2.0) über transformers.js. Dein Foto verlässt nie dein Gerät."
+   }
   }
  }
 }

@@ -1404,6 +1404,109 @@
     "s_docs": "Documentación de Model API",
     "verified": "Verificado {d}"
    }
+  },
+  "speech-to-text": {
+   "lang": {
+    "name": "Voz a texto (Whisper, en tu navegador)",
+    "card": "Convierte audio o vídeo en texto con Whisper, gratis y también sin conexión. No se sube nada.",
+    "title": "Voz a texto gratis en tu navegador (Whisper, sin subir)",
+    "h1": "Voz a texto, gratis y privado",
+    "desc": "Transcribe audio o vídeo a texto con Whisper en tu navegador. 99 idiomas, incluido el vietnamita, subtítulos SRT, sin registro y sin subir archivos.",
+    "intro": "Suelta un archivo de audio o vídeo, o graba con el micrófono, y Whisper convierte la voz en texto en tu propio dispositivo. Exporta texto plano o subtítulos SRT.",
+    "how": [
+     "Elige un modelo: tiny es rápido, base es más preciso.",
+     "Elige el idioma hablado o deja que Whisper lo detecte.",
+     "Añade un archivo de audio o vídeo, o graba con el micrófono.",
+     "Pulsa Transcribir. La primera vez se descarga el modelo una sola vez; después funciona sin conexión.",
+     "Copia el texto o descárgalo como .txt o subtítulos .srt."
+    ],
+    "method": "La herramienta ejecuta Whisper de OpenAI (convertido a ONNX por la comunidad de Hugging Face) con transformers.js y ONNX Runtime Web en un worker en segundo plano. El audio se decodifica a 16 kHz mono en el navegador y se transcribe en ventanas de 30 segundos solapadas, que también dan las marcas de tiempo del SRT. La precisión depende del tamaño del modelo, la calidad del audio y el idioma; tiny y base son los modelos Whisper más pequeños, así que revisa nombres y cifras antes de publicar.",
+    "faq": [
+     [
+      "¿Se sube mi audio a algún sitio?",
+      "No. Los archivos del modelo se descargan de Hugging Face, pero tu audio se procesa solo en tu dispositivo."
+     ],
+     [
+      "¿Funciona con vietnamita?",
+      "Sí, Whisper es multilingüe. Elige vietnamita o la detección automática; para vietnamita, el modelo base es claramente mejor que tiny."
+     ],
+     [
+      "¿Por qué la primera vez es lenta?",
+      "El modelo (unos 44 u 80 MB) se descarga una vez y el navegador lo guarda en caché. Después arranca en segundos, incluso sin conexión."
+     ],
+     [
+      "¿Cuánto puede durar la grabación?",
+      "Los archivos largos funcionan, pero el tiempo de proceso crece con la duración y la velocidad de tu dispositivo. Prueba antes con un fragmento corto."
+     ]
+    ],
+    "kw": "voz a texto transcribir audio a texto transcripción de audio convertir audio en texto subtítulos srt whisper speech to text transcribe"
+   },
+   "ui": {
+    "f_model": "Modelo",
+    "m_tiny": "Whisper tiny (rápido, ~44 MB)",
+    "m_base": "Whisper base (más preciso, ~80 MB)",
+    "f_lang": "Idioma hablado",
+    "l_auto": "Detectar automáticamente",
+    "f_file": "Archivo de audio o vídeo",
+    "rec": "Grabar con el micrófono",
+    "stop": "Detener grabación",
+    "go": "Transcribir",
+    "f_out": "Transcripción",
+    "out_ph": "El texto aparece aquí.",
+    "copy": "Copiar texto",
+    "download": "Descargar",
+    "privacy": "Funciona por completo en tu navegador con Whisper (OpenAI, licencia MIT) mediante transformers.js. El audio nunca sale de tu dispositivo.",
+    "reading": "Leyendo el audio…",
+    "bad_file": "No se pudo leer este archivo. Prueba con MP3, WAV, M4A o MP4.",
+    "no_mic": "Micrófono no disponible en este navegador.",
+    "rec_name": "Grabación",
+    "recording": "Grabando… pulsa de nuevo para detener."
+   }
+  },
+  "background-remover": {
+   "lang": {
+    "name": "Quitar fondo de retratos (en tu navegador)",
+    "card": "Recorta personas de tus fotos y obtén un PNG transparente, gratis y privado. No se sube nada.",
+    "title": "Quitar fondo de retratos gratis (sin subir, PNG)",
+    "h1": "Quita el fondo de un retrato",
+    "desc": "Quita el fondo de fotos de retrato en tu navegador. PNG transparente o un color nuevo, gratis, sin registro y sin subir archivos.",
+    "intro": "Añade una foto de una persona y el modelo MODNet la separa del fondo en tu dispositivo. Déjalo transparente o pon un color liso detrás, y descarga un PNG.",
+    "how": [
+     "Elige una foto o pega una imagen desde el portapapeles.",
+     "Pulsa Quitar fondo. La primera vez se descarga una sola vez un modelo de ~7 MB.",
+     "Elige un fondo nuevo: transparente, blanco, negro o cualquier color.",
+     "Descarga el PNG."
+    ],
+    "method": "MODNet es una red de recorte de retratos (portrait matting): para cada píxel estima qué parte pertenece a la persona (una máscara alfa), lo que mantiene suaves los bordes del pelo. transformers.js la ejecuta con ONNX Runtime Web en un worker en segundo plano y aplica la máscara a tus píxeles originales. Está pensada para personas; productos, animales o escenas recargadas pueden quedar mal recortados.",
+    "faq": [
+     [
+      "¿Se sube mi foto?",
+      "No. Solo los archivos del modelo vienen de Hugging Face; tu foto se procesa en tu dispositivo."
+     ],
+     [
+      "¿Funciona con productos o mascotas?",
+      "Está entrenada para personas, así que otros sujetos pueden recortarse mal. Úsala para retratos, fotos de perfil y fotos tipo carné."
+     ],
+     [
+      "¿Qué resolución obtengo?",
+      "El PNG conserva el tamaño original de tu foto; la máscara se calcula a menor tamaño y se amplía."
+     ]
+    ],
+    "kw": "quitar fondo de foto eliminar fondo de imagen fondo transparente png recortar persona retrato remove background"
+   },
+   "ui": {
+    "f_file": "Foto (o pega una imagen)",
+    "f_bg": "Fondo nuevo",
+    "bg_none": "Transparente",
+    "bg_white": "Blanco",
+    "bg_black": "Negro",
+    "bg_custom": "Color personalizado",
+    "go": "Quitar fondo",
+    "before": "Original",
+    "after": "Resultado",
+    "download": "Descargar",
+    "privacy": "Funciona por completo en tu navegador con MODNet (Apache-2.0) mediante transformers.js. Tu foto nunca sale de tu dispositivo."
+   }
   }
  }
 }

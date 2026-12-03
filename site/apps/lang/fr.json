@@ -1404,6 +1404,109 @@
     "s_docs": "Documentation de la Model API",
     "verified": "Vérifié le {d}"
    }
+  },
+  "speech-to-text": {
+   "lang": {
+    "name": "Transcription audio en texte (Whisper, dans votre navigateur)",
+    "card": "Transformez un audio ou une vidéo en texte avec Whisper, gratuit et utilisable hors ligne. Rien n'est envoyé.",
+    "title": "Transcription audio en texte gratuite (Whisper, sans envoi)",
+    "h1": "Transcription audio en texte, gratuite et privée",
+    "desc": "Transcrivez un audio ou une vidéo en texte avec Whisper dans votre navigateur. 99 langues dont le vietnamien, sous-titres SRT, sans inscription ni envoi.",
+    "intro": "Déposez un fichier audio ou vidéo, ou enregistrez avec votre micro, et Whisper transforme la parole en texte sur votre propre appareil. Exportez du texte brut ou des sous-titres SRT.",
+    "how": [
+     "Choisissez un modèle : tiny est rapide, base est plus précis.",
+     "Choisissez la langue parlée, ou laissez Whisper la détecter.",
+     "Ajoutez un fichier audio ou vidéo, ou enregistrez avec votre micro.",
+     "Cliquez sur Transcrire. Le premier lancement télécharge le modèle une seule fois ; ensuite, tout fonctionne hors ligne.",
+     "Copiez le texte ou téléchargez-le en .txt ou en sous-titres .srt."
+    ],
+    "method": "L'outil exécute Whisper d'OpenAI (converti en ONNX par la communauté Hugging Face) avec transformers.js et ONNX Runtime Web dans un worker en arrière-plan. L'audio est décodé en 16 kHz mono dans le navigateur, puis transcrit par fenêtres de 30 secondes qui se chevauchent, ce qui fournit aussi les horodatages du SRT. La précision dépend de la taille du modèle, de la qualité audio et de la langue ; tiny et base sont les plus petits modèles Whisper, vérifiez donc les noms et les chiffres avant de publier.",
+    "faq": [
+     [
+      "Mon audio est-il envoyé quelque part ?",
+      "Non. Les fichiers du modèle sont téléchargés depuis Hugging Face, mais votre audio est traité uniquement sur votre appareil."
+     ],
+     [
+      "Est-ce que ça marche pour le vietnamien ?",
+      "Oui, Whisper est multilingue. Choisissez le vietnamien ou la détection automatique ; pour le vietnamien, le modèle base est nettement meilleur que tiny."
+     ],
+     [
+      "Pourquoi le premier lancement est-il lent ?",
+      "Le modèle (environ 44 ou 80 Mo) est téléchargé une fois et mis en cache par votre navigateur. Ensuite, il démarre en quelques secondes, même hors ligne."
+     ],
+     [
+      "Quelle durée d'enregistrement est possible ?",
+      "Les fichiers longs fonctionnent, mais le temps de traitement augmente avec la durée et la vitesse de votre appareil. Essayez d'abord un court extrait."
+     ]
+    ],
+    "kw": "transcription audio en texte transcrire audio convertir audio en texte reconnaissance vocale sous-titres srt whisper speech to text transcribe"
+   },
+   "ui": {
+    "f_model": "Modèle",
+    "m_tiny": "Whisper tiny (rapide, ~44 Mo)",
+    "m_base": "Whisper base (plus précis, ~80 Mo)",
+    "f_lang": "Langue parlée",
+    "l_auto": "Détection automatique",
+    "f_file": "Fichier audio ou vidéo",
+    "rec": "Enregistrer avec le micro",
+    "stop": "Arrêter l'enregistrement",
+    "go": "Transcrire",
+    "f_out": "Transcription",
+    "out_ph": "Le texte s'affiche ici.",
+    "copy": "Copier le texte",
+    "download": "Télécharger",
+    "privacy": "Fonctionne entièrement dans votre navigateur avec Whisper (OpenAI, licence MIT) via transformers.js. L'audio ne quitte jamais votre appareil.",
+    "reading": "Lecture de l'audio…",
+    "bad_file": "Impossible de lire ce fichier. Essayez MP3, WAV, M4A ou MP4.",
+    "no_mic": "Micro indisponible dans ce navigateur.",
+    "rec_name": "Enregistrement",
+    "recording": "Enregistrement… cliquez à nouveau pour arrêter."
+   }
+  },
+  "background-remover": {
+   "lang": {
+    "name": "Suppression d'arrière-plan pour portraits (dans votre navigateur)",
+    "card": "Détourez les personnes sur vos photos et obtenez un PNG transparent, gratuit et privé. Rien n'est envoyé.",
+    "title": "Supprimer l'arrière-plan d'un portrait, gratuit (PNG)",
+    "h1": "Supprimez l'arrière-plan d'un portrait",
+    "desc": "Supprimez l'arrière-plan de vos portraits dans le navigateur. PNG transparent ou nouvelle couleur, gratuit, sans inscription ni envoi.",
+    "intro": "Ajoutez la photo d'une personne et le modèle MODNet la sépare de l'arrière-plan sur votre appareil. Gardez un fond transparent ou placez une couleur unie derrière, puis téléchargez un PNG.",
+    "how": [
+     "Choisissez une photo, ou collez une image depuis le presse-papiers.",
+     "Cliquez sur Supprimer l'arrière-plan. Le premier lancement télécharge une seule fois un modèle d'environ 7 Mo.",
+     "Choisissez un nouveau fond : transparent, blanc, noir ou n'importe quelle couleur.",
+     "Téléchargez le PNG."
+    ],
+    "method": "MODNet est un réseau de détourage de portraits (portrait matting) : pour chaque pixel, il estime quelle part appartient à la personne (un masque alpha), ce qui garde des contours de cheveux doux. transformers.js l'exécute avec ONNX Runtime Web dans un worker en arrière-plan et applique le masque à vos pixels d'origine. Il est conçu pour les personnes ; produits, animaux ou scènes chargées peuvent être détourés grossièrement.",
+    "faq": [
+     [
+      "Ma photo est-elle envoyée ?",
+      "Non. Seuls les fichiers du modèle viennent de Hugging Face ; votre photo est traitée sur votre appareil."
+     ],
+     [
+      "Est-ce que ça marche pour des produits ou des animaux ?",
+      "Il est entraîné sur des personnes, donc d'autres sujets peuvent être mal détourés. Utilisez-le pour des portraits, photos de profil et photos d'identité."
+     ],
+     [
+      "Quelle résolution vais-je obtenir ?",
+      "Le PNG garde la taille d'origine de votre photo ; le masque est calculé en plus petit puis agrandi."
+     ]
+    ],
+    "kw": "supprimer arrière-plan photo enlever le fond détourer image fond transparent png portrait remove background"
+   },
+   "ui": {
+    "f_file": "Photo (ou collez une image)",
+    "f_bg": "Nouveau fond",
+    "bg_none": "Transparent",
+    "bg_white": "Blanc",
+    "bg_black": "Noir",
+    "bg_custom": "Couleur personnalisée",
+    "go": "Supprimer l'arrière-plan",
+    "before": "Original",
+    "after": "Résultat",
+    "download": "Télécharger",
+    "privacy": "Fonctionne entièrement dans votre navigateur avec MODNet (Apache-2.0) via transformers.js. Votre photo ne quitte jamais votre appareil."
+   }
   }
  }
 }

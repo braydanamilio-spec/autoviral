@@ -1404,6 +1404,109 @@
     "s_docs": "Dokumentasi Model API",
     "verified": "Diverifikasi {d}"
    }
+  },
+  "speech-to-text": {
+   "lang": {
+    "name": "Suara ke Teks (Whisper, di browser Anda)",
+    "card": "Ubah audio atau video jadi teks dengan Whisper, gratis dan bisa offline. Tidak ada yang diunggah.",
+    "title": "Ubah Suara ke Teks Gratis di Browser (Whisper, tanpa unggah)",
+    "h1": "Suara ke teks, gratis dan privat",
+    "desc": "Transkripsi audio atau video ke teks dengan Whisper langsung di browser. 99 bahasa termasuk Vietnam, takarir SRT, tanpa daftar, tanpa unggah.",
+    "intro": "Letakkan file audio atau video, atau rekam dengan mikrofon, dan Whisper mengubah ucapan jadi teks di perangkat Anda sendiri. Ekspor teks biasa atau takarir SRT.",
+    "how": [
+     "Pilih model: tiny cepat, base lebih akurat.",
+     "Pilih bahasa yang diucapkan, atau biarkan Whisper mendeteksinya.",
+     "Tambahkan file audio atau video, atau rekam dengan mikrofon.",
+     "Tekan Transkripsikan. Saat pertama kali, model diunduh sekali; setelah itu bisa jalan offline.",
+     "Salin teksnya atau unduh sebagai .txt atau takarir .srt."
+    ],
+    "method": "Alat ini menjalankan Whisper dari OpenAI (dikonversi ke ONNX oleh komunitas Hugging Face) dengan transformers.js dan ONNX Runtime Web di worker latar belakang. Audio didekode menjadi 16 kHz mono di browser lalu ditranskripsi per jendela 30 detik yang saling tumpang tindih, yang juga memberi stempel waktu untuk SRT. Akurasi bergantung pada ukuran model, kualitas audio, dan bahasa; tiny dan base adalah model Whisper terkecil, jadi periksa nama dan angka sebelum dipublikasikan.",
+    "faq": [
+     [
+      "Apakah audio saya diunggah ke mana pun?",
+      "Tidak. File model diunduh dari Hugging Face, tetapi audio Anda hanya diproses di perangkat Anda."
+     ],
+     [
+      "Apakah bisa untuk bahasa Vietnam?",
+      "Ya, Whisper mendukung banyak bahasa. Pilih bahasa Vietnam atau deteksi otomatis; untuk bahasa Vietnam, model base jauh lebih baik daripada tiny."
+     ],
+     [
+      "Kenapa percobaan pertama lambat?",
+      "Model (sekitar 44 atau 80 MB) diunduh sekali dan disimpan di cache browser. Setelah itu model mulai dalam hitungan detik, bahkan saat offline."
+     ],
+     [
+      "Berapa lama rekaman yang bisa diproses?",
+      "File panjang bisa, tetapi waktu proses bertambah sesuai durasi dan kecepatan perangkat Anda. Coba klip pendek dulu."
+     ]
+    ],
+    "kw": "ubah suara ke teks transkripsi audio ke teks speech to text bahasa indonesia takarir srt whisper transkrip rekaman transcribe"
+   },
+   "ui": {
+    "f_model": "Model",
+    "m_tiny": "Whisper tiny (cepat, ~44 MB)",
+    "m_base": "Whisper base (lebih akurat, ~80 MB)",
+    "f_lang": "Bahasa yang diucapkan",
+    "l_auto": "Deteksi otomatis",
+    "f_file": "File audio atau video",
+    "rec": "Rekam dengan mikrofon",
+    "stop": "Hentikan rekaman",
+    "go": "Transkripsikan",
+    "f_out": "Transkrip",
+    "out_ph": "Teks akan muncul di sini.",
+    "copy": "Salin teks",
+    "download": "Unduh",
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan Whisper (OpenAI, lisensi MIT) melalui transformers.js. Audio tidak pernah keluar dari perangkat Anda.",
+    "reading": "Membaca audio…",
+    "bad_file": "File ini tidak dapat dibaca. Coba MP3, WAV, M4A, atau MP4.",
+    "no_mic": "Mikrofon tidak tersedia di browser ini.",
+    "rec_name": "Rekaman",
+    "recording": "Merekam… tekan lagi untuk berhenti."
+   }
+  },
+  "background-remover": {
+   "lang": {
+    "name": "Hapus Latar Foto Potret (di browser Anda)",
+    "card": "Potong orang dari foto dan dapatkan PNG transparan, gratis dan privat. Tidak ada yang diunggah.",
+    "title": "Hapus Latar Belakang Foto Potret Gratis (tanpa unggah, PNG)",
+    "h1": "Hapus latar belakang foto potret",
+    "desc": "Hapus latar belakang foto potret langsung di browser. PNG transparan atau warna baru, gratis, tanpa daftar, tanpa unggah.",
+    "intro": "Tambahkan foto seseorang dan model MODNet memisahkannya dari latar belakang di perangkat Anda. Biarkan transparan atau beri warna polos di belakangnya, lalu unduh PNG.",
+    "how": [
+     "Pilih foto, atau tempel gambar dari papan klip.",
+     "Tekan Hapus latar. Saat pertama kali, model ~7 MB diunduh sekali.",
+     "Pilih latar baru: transparan, putih, hitam, atau warna apa pun.",
+     "Unduh PNG-nya."
+    ],
+    "method": "MODNet adalah jaringan portrait matting: untuk setiap piksel, ia memperkirakan seberapa besar bagian yang milik orang tersebut (alpha matte), sehingga tepi rambut tetap halus. transformers.js menjalankannya dengan ONNX Runtime Web di worker latar belakang lalu menerapkan matte ke piksel asli Anda. Model ini dibuat untuk orang; produk, hewan, atau adegan ramai bisa terpotong kasar.",
+    "faq": [
+     [
+      "Apakah foto saya diunggah?",
+      "Tidak. Hanya file model yang berasal dari Hugging Face; foto Anda diproses di perangkat Anda."
+     ],
+     [
+      "Apakah bisa untuk produk atau hewan peliharaan?",
+      "Model ini dilatih untuk orang, jadi objek lain bisa terpotong kurang rapi. Gunakan untuk potret, foto profil, dan foto bergaya pasfoto."
+     ],
+     [
+      "Resolusi apa yang saya dapat?",
+      "PNG mempertahankan ukuran asli foto Anda; mask dihitung pada ukuran lebih kecil lalu diperbesar."
+     ]
+    ],
+    "kw": "hapus latar belakang foto hapus background foto latar transparan png potong orang foto potret remove background"
+   },
+   "ui": {
+    "f_file": "Foto (atau tempel gambar)",
+    "f_bg": "Latar baru",
+    "bg_none": "Transparan",
+    "bg_white": "Putih",
+    "bg_black": "Hitam",
+    "bg_custom": "Warna pilihan",
+    "go": "Hapus latar",
+    "before": "Asli",
+    "after": "Hasil",
+    "download": "Unduh",
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan MODNet (Apache-2.0) melalui transformers.js. Foto Anda tidak pernah keluar dari perangkat."
+   }
   }
  }
 }

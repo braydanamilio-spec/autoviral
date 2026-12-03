@@ -1404,6 +1404,109 @@
     "s_docs": "Documentazione Model API",
     "verified": "Verificato {d}"
    }
+  },
+  "speech-to-text": {
+   "lang": {
+    "name": "Da voce a testo (Whisper, nel tuo browser)",
+    "card": "Trasforma audio o video in testo con Whisper, gratis e anche offline. Non viene caricato nulla.",
+    "title": "Trascrizione audio gratis nel browser (Whisper, no upload)",
+    "h1": "Da voce a testo, gratis e privato",
+    "desc": "Trascrivi audio o video in testo con Whisper direttamente nel browser. 99 lingue, vietnamita incluso, sottotitoli SRT, senza registrazione né upload.",
+    "intro": "Trascina un file audio o video, oppure registra con il microfono, e Whisper trasforma il parlato in testo sul tuo dispositivo. Esporta testo semplice o sottotitoli SRT.",
+    "how": [
+     "Scegli un modello: tiny è veloce, base è più preciso.",
+     "Scegli la lingua parlata o lascia che Whisper la rilevi.",
+     "Aggiungi un file audio o video, oppure registra con il microfono.",
+     "Premi Trascrivi. La prima volta il modello viene scaricato una sola volta; poi funziona offline.",
+     "Copia il testo o scaricalo come .txt o sottotitoli .srt."
+    ],
+    "method": "Lo strumento esegue Whisper di OpenAI (convertito in ONNX dalla community di Hugging Face) con transformers.js e ONNX Runtime Web in un worker in background. L'audio viene decodificato a 16 kHz mono nel browser e trascritto in finestre di 30 secondi sovrapposte, che forniscono anche i tempi per l'SRT. La precisione dipende dalla dimensione del modello, dalla qualità dell'audio e dalla lingua; tiny e base sono i modelli Whisper più piccoli, quindi controlla nomi e numeri prima di pubblicare.",
+    "faq": [
+     [
+      "Il mio audio viene caricato da qualche parte?",
+      "No. I file del modello vengono scaricati da Hugging Face, ma il tuo audio viene elaborato solo sul tuo dispositivo."
+     ],
+     [
+      "Funziona con il vietnamita?",
+      "Sì, Whisper è multilingue. Scegli il vietnamita o il rilevamento automatico; per il vietnamita il modello base è nettamente migliore di tiny."
+     ],
+     [
+      "Perché la prima volta è lenta?",
+      "Il modello (circa 44 o 80 MB) viene scaricato una volta e salvato nella cache del browser. Dopo si avvia in pochi secondi, anche offline."
+     ],
+     [
+      "Quanto può durare la registrazione?",
+      "I file lunghi funzionano, ma il tempo di elaborazione cresce con la durata e la velocità del tuo dispositivo. Prova prima con una clip breve."
+     ]
+    ],
+    "kw": "trascrizione audio da voce a testo trascrivere audio in testo convertire audio in testo sottotitoli srt whisper speech to text transcribe"
+   },
+   "ui": {
+    "f_model": "Modello",
+    "m_tiny": "Whisper tiny (veloce, ~44 MB)",
+    "m_base": "Whisper base (più preciso, ~80 MB)",
+    "f_lang": "Lingua parlata",
+    "l_auto": "Rileva automaticamente",
+    "f_file": "File audio o video",
+    "rec": "Registra con il microfono",
+    "stop": "Ferma registrazione",
+    "go": "Trascrivi",
+    "f_out": "Trascrizione",
+    "out_ph": "Il testo appare qui.",
+    "copy": "Copia testo",
+    "download": "Scarica",
+    "privacy": "Funziona interamente nel tuo browser con Whisper (OpenAI, licenza MIT) tramite transformers.js. L'audio non lascia mai il tuo dispositivo.",
+    "reading": "Lettura dell'audio…",
+    "bad_file": "Impossibile leggere questo file. Prova MP3, WAV, M4A o MP4.",
+    "no_mic": "Microfono non disponibile in questo browser.",
+    "rec_name": "Registrazione",
+    "recording": "Registrazione… premi di nuovo per fermare."
+   }
+  },
+  "background-remover": {
+   "lang": {
+    "name": "Rimuovi sfondo dai ritratti (nel tuo browser)",
+    "card": "Scontorna le persone nelle foto e ottieni un PNG trasparente, gratis e privato. Non viene caricato nulla.",
+    "title": "Rimuovi lo sfondo dai ritratti gratis (no upload, PNG)",
+    "h1": "Rimuovi lo sfondo da un ritratto",
+    "desc": "Rimuovi lo sfondo dalle foto ritratto direttamente nel browser. PNG trasparente o un nuovo colore, gratis, senza registrazione né upload.",
+    "intro": "Aggiungi la foto di una persona e il modello MODNet la separa dallo sfondo sul tuo dispositivo. Lascialo trasparente o metti dietro un colore pieno, poi scarica un PNG.",
+    "how": [
+     "Scegli una foto o incolla un'immagine dagli appunti.",
+     "Premi Rimuovi sfondo. La prima volta viene scaricato una sola volta un modello di ~7 MB.",
+     "Scegli un nuovo sfondo: trasparente, bianco, nero o qualsiasi colore.",
+     "Scarica il PNG."
+    ],
+    "method": "MODNet è una rete di scontorno per ritratti (portrait matting): per ogni pixel stima quanto appartiene alla persona (una maschera alfa), così i bordi dei capelli restano morbidi. transformers.js la esegue con ONNX Runtime Web in un worker in background e applica la maschera ai pixel originali. È pensata per le persone; prodotti, animali o scene affollate possono venire scontornati in modo grossolano.",
+    "faq": [
+     [
+      "La mia foto viene caricata?",
+      "No. Solo i file del modello arrivano da Hugging Face; la tua foto viene elaborata sul tuo dispositivo."
+     ],
+     [
+      "Funziona per prodotti o animali?",
+      "È addestrata sulle persone, quindi altri soggetti possono essere scontornati male. Usala per ritratti, foto profilo e foto tipo documento."
+     ],
+     [
+      "Che risoluzione ottengo?",
+      "Il PNG mantiene la dimensione originale della foto; la maschera viene calcolata più piccola e poi ingrandita."
+     ]
+    ],
+    "kw": "rimuovere sfondo foto togliere sfondo immagine scontornare sfondo trasparente png ritratto remove background"
+   },
+   "ui": {
+    "f_file": "Foto (o incolla un'immagine)",
+    "f_bg": "Nuovo sfondo",
+    "bg_none": "Trasparente",
+    "bg_white": "Bianco",
+    "bg_black": "Nero",
+    "bg_custom": "Colore personalizzato",
+    "go": "Rimuovi sfondo",
+    "before": "Originale",
+    "after": "Risultato",
+    "download": "Scarica",
+    "privacy": "Funziona interamente nel tuo browser con MODNet (Apache-2.0) tramite transformers.js. La tua foto non lascia mai il tuo dispositivo."
+   }
   }
  }
 }
