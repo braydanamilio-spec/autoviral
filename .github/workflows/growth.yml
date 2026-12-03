@@ -1,7 +1,7 @@
 name: growth
 # Nightly free growth report -> pipeline/data/metrics/growth.{json,md} (docs/GROWTH.md). Same push pattern as metrics.yml.
 on:
-  schedule: [{ cron: '47 5 * * *' }]   # after the 05:23 metrics run, so web.json is fresh
+  schedule: [{ cron: '47 5 * * *' }]   # after the 04:27 metrics run, so web.json is fresh
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: news-data, cancel-in-progress: false }

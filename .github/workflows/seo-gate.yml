@@ -8,7 +8,7 @@ on:
     paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py']
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "seo-gate-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "seo-gate-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
 jobs:
   gate:
     runs-on: ubuntu-latest
