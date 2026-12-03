@@ -19,13 +19,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Apply
+      - name: Apply and commit
         env: { SID: "${{ inputs.story_id }}", PAT: "${{ inputs.pattern }}", ACT: "${{ inputs.action }}", NOTE: "${{ inputs.note }}" }
-        run: python3 pipeline/state.py "$ACT" "$SID" "$PAT" --by owner --note "$NOTE"
-      - name: Commit
         run: |
           git config user.name "autoviral-news-bot"; git config user.email "news-bot@users.noreply.github.com"
-          git add pipeline/data
-          if git diff --cached --quiet; then echo "nothing changed"; else
-            git commit -m "news: ${{ inputs.action }} ${{ inputs.story_id }}"
-            for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && break; sleep $((i*5)); done; fi
+          # On a rejected push, re-apply the decision on fresh main instead of rebasing (state files are shared).
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD && git clean -qfd pipeline/data
+            python3 pipeline/state.py "$ACT" "$SID" "$PAT" --by owner --note "$NOTE"
+            git add pipeline/data
+            if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+            git commit -qm "news: $ACT $SID"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i*5))
+          done
+          echo "::error::could not push the review decision"; exit 1

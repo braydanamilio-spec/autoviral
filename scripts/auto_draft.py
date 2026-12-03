@@ -107,6 +107,9 @@ def cmd_record(a):
     d = load(); by = {x.get("id"): x for x in d["items"]}
     p = {x["id"]: x for x in json.load(open(a.pick, encoding="utf-8"))["items"]}[a.id]
     it = by.get(a.id)
+    if it is not None and it.get("stage") not in REDRAFT_STAGES:
+        print(f"skip {a.id}: item moved to stage {it.get('stage')} meanwhile", file=sys.stderr)
+        return
     if it is None:
         it = {"id": a.id, "slug": p["slug"], "lang": p["lang"].split(".")[0]}
         d["items"].append(it)

@@ -12,13 +12,14 @@ on:
       run_id: { description: 'render-long run id', required: true }
       visuals: { description: 'auto = use render/hf_scenes/visuals/<slug>.<lang>.json if present (hf=true render) | none (hf=false render)', default: 'auto' }
 permissions: { contents: write, actions: read }
-# No shared concurrency group: it drops all but one pending run (lost drafts). The commit step is race-safe instead.
+# Workflow group is per run; the job joins the videos.json writer group (queue: max keeps every pending run).
 concurrency: { group: "video-post-${{ inputs.run_id || github.event.workflow_run.id }}", cancel-in-progress: false }
 jobs:
   draft:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency: { group: review-data, cancel-in-progress: false, queue: max }
     steps:
       - uses: actions/checkout@v4
       - name: Tools (ffmpeg for frame grabs, Pillow for WebP)
