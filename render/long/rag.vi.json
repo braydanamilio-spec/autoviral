@@ -1,0 +1,536 @@
+{
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 4",
+ "title": "RAG từ con số 0: cho AI đọc 2000 trang tài liệu của bạn (có tính toán thật)",
+ "thumb": {
+  "line1": "AI ĐỌC",
+  "line2": "2000 TRANG?",
+  "badge": "RAG",
+  "tag": "TÌM TRƯỚC, TRẢ LỜI SAU"
+ },
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo (VieNeu) và hình ảnh dựng bằng mã; nội dung do đội ngũ AutoViral biên soạn và kiểm chứng với tài liệu gốc. Các con số có ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-03",
+   "claim": "Bài báo RAG gốc (2020): Wikipedia cắt thành đoạn 100 từ, tổng 21 triệu đoạn; truy xuất rồi sinh câu trả lời; có thể thay chỉ mục mà không huấn luyện lại"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-03",
+   "claim": "Dưới 200.000 token (~500 trang) có thể đưa cả tài liệu vào prompt; đoạn thường vài trăm token, ví dụ 800 token; lấy 20 đoạn; trượt 5,7% → 2,9% (−49%), có xếp hạng lại 1,9% (−67%), lấy 150 rồi giữ 20"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/embeddings",
+   "verified": "2026-12-03",
+   "claim": "text-embedding-3-small: véc-tơ 1536 chiều; khoảng 62.500 trang mỗi đô la; dùng độ tương đồng cô-sin"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-03",
+   "claim": "Lost in the Middle (2023): mô hình dùng thông tin ở đầu và cuối ngữ cảnh tốt hơn ở giữa"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-03",
+   "claim": "Cho phép mô hình nói không biết, trích dẫn nguyên văn và chỉ dùng tài liệu được cung cấp để giảm bịa"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-03",
+   "claim": "Cửa sổ ngữ cảnh dùng chung cho đầu vào, lịch sử và đầu ra"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Chatbot đọc bao nhiêu trang trong 2000 trang tài liệu của bạn? Với RAG, câu trả lời là chừng 20 đoạn ngắn, chọn đúng chỗ. Hôm nay mình dựng thử một hệ thống như vậy, có số liệu thật.",
+     "lines": [
+      "RAG: CHO AI ĐỌC",
+      "TÀI LIỆU CỦA BẠN"
+     ],
+     "tag": "TÌM TRƯỚC, TRẢ LỜI SAU",
+     "src": "https://www.anthropic.com/news/contextual-retrieval"
+    },
+    {
+     "v": "quote",
+     "say": "Lộ trình hôm nay. Trước hết, vì sao AI không biết tài liệu của bạn. Tiếp theo, RAG chạy qua từng bước thế nào. Sau đó, mình làm thử một phép tính thật. Cuối cùng là phần chuyên sâu và các lỗi hay gặp.",
+     "tag": "LỘ TRÌNH",
+     "text": "Vấn đề → Quy trình → Làm thử → Chuyên sâu → Lỗi",
+     "beats": [
+      "Tiếp theo",
+      "Sau đó",
+      "Cuối cùng"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vì sao AI không biết tài liệu của bạn",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Mô hình học từ dữ liệu công khai, đến một ngày cắt nhất định. Sổ tay công ty, hợp đồng, phiếu hỗ trợ của bạn không nằm trong đó. Nên khi bạn hỏi, nó chỉ có hai nguồn: thứ đã học, và thứ đang nằm trong prompt.",
+     "tag": "SỰ THẬT",
+     "text": "Model chỉ biết thứ đã học, cộng thứ bạn đưa vào prompt.",
+     "beats": [
+      "Sổ tay",
+      "Nên khi"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Hỏi thẳng, mô hình đoán từ trí nhớ cũ. Thiếu dữ kiện, nó có thể bịa ra câu trả lời nghe rất hợp lý. Có RAG, nó đọc đúng đoạn văn của bạn trước, rồi trả lời và chỉ ra nguồn.",
+     "title": "HỎI THẲNG vs CÓ RAG",
+     "left": {
+      "title": "Hỏi thẳng",
+      "items": [
+       "Đoán từ trí nhớ cũ",
+       "Dễ bịa khi thiếu dữ kiện",
+       "Không chỉ ra nguồn"
+      ]
+     },
+     "right": {
+      "title": "Có RAG",
+      "items": [
+       "Đọc đoạn văn của bạn",
+       "Trả lời dựa trên dữ kiện",
+       "Trích được nguồn"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "Thiếu",
+      "Có RAG",
+      "nguồn"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Câu hỏi đầu tiên luôn là: có cần RAG không? Anthropic gợi ý một ngưỡng. Nếu toàn bộ tài liệu dưới 200000 token, tức khoảng 500 trang, cứ đưa hết vào prompt là được.",
+     "value": "200K token ≈ 500 trang",
+     "label": "Dưới ngưỡng này: đưa cả tài liệu vào prompt, chưa cần RAG",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "toàn bộ"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Vậy quy tắc rất đơn giản. Đếm token của tài liệu trước. Dưới ngưỡng đó, đưa hết vào và dùng prompt caching cho rẻ. Vượt ngưỡng, hoặc tài liệu đổi mỗi ngày, lúc đó RAG mới đáng công.",
+     "title": "CÓ CẦN RAG KHÔNG?",
+     "nodes": [
+      "Đếm token tài liệu",
+      "Dưới 200K: đưa hết",
+      "Trên 200K: dùng RAG"
+     ],
+     "caption": "Ngưỡng tham khảo, không phải luật cứng",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Dưới",
+      "Vượt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Quy trình RAG từng bước",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "RAG là viết tắt của tạo sinh có truy xuất. Bài báo gốc năm 2020 đã đặt tên cho ý tưởng này. Quy trình có bốn bước: cắt tài liệu, nhúng thành véc-tơ, tìm đoạn gần nhất, rồi dán vào prompt.",
+     "title": "RAG TRONG 4 BƯỚC",
+     "nodes": [
+      "Cắt tài liệu",
+      "Nhúng thành véc-tơ",
+      "Tìm đoạn gần nhất",
+      "Dán vào prompt"
+     ],
+     "caption": "Tìm trước, trả lời sau",
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "nhúng",
+      "tìm",
+      "dán"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Bước một, cắt tài liệu thành đoạn nhỏ. Anthropic cho biết mỗi đoạn thường không quá vài trăm token. Cắt theo đoạn văn hay tiêu đề, đừng cắt giữa câu. Và gắn kèm tên tệp, tên mục để sau này trích nguồn.",
+     "title": "BƯỚC 1 · CẮT NHỎ",
+     "items": [
+      "Mỗi đoạn vài trăm token",
+      "Cắt theo ý, không cắt giữa câu",
+      "Gắn tên tệp và tên mục"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Cắt theo",
+      "gắn kèm"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Bước hai, mô hình nhúng biến mỗi đoạn thành một dãy số gọi là véc-tơ. Mô hình nhúng nhỏ của OpenAI cho ra 1536 con số cho mỗi đoạn. Đoạn nói cùng một ý sẽ có véc-tơ nằm gần nhau.",
+     "title": "BƯỚC 2 · NHÚNG",
+     "value": "1536 con số",
+     "label": "Mỗi đoạn thành một véc-tơ 1536 chiều (mô hình nhỏ của OpenAI)",
+     "src": "https://platform.openai.com/docs/guides/embeddings",
+     "beats": [
+      "Mô hình nhúng nhỏ"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Bước ba, câu hỏi của người dùng cũng được nhúng thành véc-tơ. Hệ thống so nó với mọi đoạn đã lưu, thường bằng độ tương đồng cô-sin. Rồi lấy ra các đoạn gần nhất, ví dụ 20 đoạn.",
+     "title": "BƯỚC 3 · TÌM KIẾM",
+     "nodes": [
+      "Câu hỏi",
+      "Thành véc-tơ",
+      "So độ gần",
+      "Lấy 20 đoạn"
+     ],
+     "caption": "Đo bằng độ tương đồng cô-sin",
+     "src": "https://platform.openai.com/docs/guides/embeddings",
+     "beats": [
+      "véc-tơ",
+      "so nó",
+      "lấy ra"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Bước bốn, dán các đoạn tìm được vào prompt, kèm chỉ dẫn rõ ràng. Chỉ trả lời dựa trên các đoạn này, ghi nguồn, và nói không biết nếu không tìm thấy. Câu cuối đó cho mô hình một lối thoát, thay vì phải bịa.",
+     "tag": "BƯỚC 4 · TRẢ LỜI",
+     "text": "Chỉ dùng các đoạn dưới đây. Ghi nguồn. Không có thì nói không biết.",
+     "src": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "beats": [
+      "Chỉ trả lời",
+      "Câu cuối"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Làm thử: sổ tay 2000 trang",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Giờ làm thử. Giả định công ty bạn có bộ sổ tay 2000 trang. Theo tỉ lệ 200000 token cho 500 trang, mỗi trang khoảng 400 token. Vậy cả bộ là 800000 token, gấp bốn lần ngưỡng. Đây là lúc cần RAG.",
+     "value": "2000 × 400 = 800K",
+     "label": "Giả định: 400 token mỗi trang (từ tỉ lệ 200K ≈ 500 trang)",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Vậy cả bộ"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Cắt mỗi đoạn 800 token, đúng cỡ Anthropic dùng trong ví dụ chi phí của họ. 800000 chia 800 là 1000 đoạn. Mỗi đoạn được nhúng một lần, rồi lưu vào kho véc-tơ.",
+     "title": "CẮT THÀNH ĐOẠN",
+     "nodes": [
+      "800K token",
+      "Đoạn 800 token",
+      "= 1000 đoạn",
+      "Lưu kho véc-tơ"
+     ],
+     "caption": "800 token mỗi đoạn: cỡ ví dụ của Anthropic",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800 token",
+      "chia",
+      "lưu"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Nhúng có đắt không? Bảng giá của OpenAI ghi mô hình nhúng nhỏ xử lý khoảng 62500 trang mỗi đô la. 2000 trang chỉ tốn chừng 3 xu. Phần đắt thật nằm ở chỗ khác.",
+     "value": "≈ 0,03 USD",
+     "label": "Nhúng 2000 trang: mô hình nhỏ xử lý ~62.500 trang mỗi đô la",
+     "src": "https://platform.openai.com/docs/guides/embeddings",
+     "beats": [
+      "2000 trang"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Phần đắt là mỗi câu hỏi. Đưa cả bộ là 800000 token mỗi lần hỏi. Với RAG, 20 đoạn nhân 800 token là 16000 token. Nhỏ hơn 50 lần, và mô hình chỉ đọc phần liên quan.",
+     "title": "MỖI CÂU HỎI GỬI BAO NHIÊU?",
+     "left": {
+      "title": "Đưa cả bộ",
+      "items": [
+       "800.000 token",
+       "Quá lớn cho nhiều model",
+       "Chậm và đắt"
+      ]
+     },
+     "right": {
+      "title": "RAG 20 đoạn",
+      "items": [
+       "16.000 token",
+       "Nhỏ hơn 50 lần",
+       "Chỉ phần liên quan"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800000",
+      "Với RAG",
+      "Nhỏ hơn"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Thêm một phép tính. Giả định cửa sổ 200000 token, thì 16000 token chỉ chiếm 8%. Phần còn lại dành cho lịch sử chat, chỉ dẫn và câu trả lời.",
+     "label": "20 ĐOẠN TRONG CỬA SỔ",
+     "pct": 8,
+     "color": "green",
+     "caption": "16K trên cửa sổ 200K (giả định)",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "Phần còn lại"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chuyên sâu: vì sao tìm kiếm hay trượt",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Vào phần chuyên sâu. Tìm theo véc-tơ giỏi bắt ý, nhưng có điểm mù. Một đoạn ghi doanh thu tăng 3% mà không nói công ty nào, quý nào, thì gần như vô dụng. Mã lỗi và tên riêng cũng khó khớp theo nghĩa.",
+     "title": "VÌ SAO TÌM SAI",
+     "items": [
+      "Đoạn mất ngữ cảnh",
+      "Mã lỗi, tên riêng khó khớp",
+      "Câu hỏi diễn đạt khác tài liệu",
+      "Ý chính bị cắt đôi"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Mã lỗi",
+      "diễn đạt",
+      "cắt"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Anthropic đo trên nhiều bộ dữ liệu. Với cách nhúng thông thường và lấy 20 đoạn, việc tìm vẫn trượt 5,7% số lần. Nghe nhỏ, nhưng cứ 100 câu hỏi thì gần 6 câu mô hình không có đoạn đúng để đọc.",
+     "label": "TÌM TRÚNG KHI LẤY 20 ĐOẠN",
+     "pct": 94.3,
+     "color": "yellow",
+     "caption": "Cách nhúng thông thường: trượt 5,7% số lần",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Nghe nhỏ"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Cách sửa của Anthropic gọi là truy xuất theo ngữ cảnh. Trước khi nhúng, nhờ một mô hình viết thêm một câu cho biết đoạn đó nằm ở đâu trong tài liệu. Rồi kết hợp tìm theo nghĩa với tìm theo từ khóa BM25.",
+     "title": "THÊM NGỮ CẢNH TRƯỚC KHI NHÚNG",
+     "nodes": [
+      "Đoạn gốc",
+      "Thêm 1 câu ngữ cảnh",
+      "Nhúng + BM25",
+      "Ít trượt hơn"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "viết thêm",
+      "kết hợp",
+      "từ khóa"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Kết quả: tỉ lệ trượt giảm từ 5,7% xuống 2,9%, tức giảm 49%. Chỉ bằng việc thêm một câu ngữ cảnh cho mỗi đoạn, và tìm thêm theo từ khóa.",
+     "value": "5,7% → 2,9%",
+     "label": "Ngữ cảnh + BM25: giảm 49% số lần tìm trượt",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Chỉ bằng"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Tầng tiếp theo là xếp hạng lại. Lấy rộng 150 đoạn, cho một mô hình chấm điểm từng đoạn với câu hỏi, rồi giữ 20 đoạn tốt nhất. Tỉ lệ trượt xuống 1,9%, giảm 67% so với ban đầu. Đổi lại, mỗi câu hỏi chậm hơn và tốn thêm một lần gọi mô hình.",
+     "title": "CÓ XẾP HẠNG LẠI KHÔNG?",
+     "left": {
+      "title": "Không xếp lại",
+      "items": [
+       "Lấy 20 đoạn",
+       "Trượt 2,9%",
+       "Nhanh hơn"
+      ]
+     },
+     "right": {
+      "title": "Xếp hạng lại",
+      "items": [
+       "Lấy 150, giữ 20",
+       "Trượt 1,9%",
+       "Chậm hơn một chút"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Lấy rộng",
+      "1,9%",
+      "Đổi lại"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Còn một bẫy ở phía mô hình. Nghiên cứu năm 2023 về prompt dài cho thấy mô hình dùng thông tin ở đầu và cuối tốt hơn ở giữa. Nên hãy đặt đoạn điểm cao nhất lên đầu, và câu hỏi ở cuối.",
+     "tag": "LẠC Ở GIỮA",
+     "text": "Đoạn đúng mà nằm giữa đống đoạn khác vẫn có thể bị bỏ qua.",
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "Nghiên cứu",
+      "Nên hãy"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lỗi hay gặp khi làm RAG",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Năm lỗi hay gặp nhất. Cắt đoạn quá to hoặc quá vụn. Bỏ mất tên tệp và tên mục. Không đo tỉ lệ tìm trúng. Không cho phép nói không biết. Và để kho véc-tơ cũ khi tài liệu đã đổi.",
+     "title": "5 LỖI HAY GẶP",
+     "items": [
+      "Đoạn quá to hoặc quá vụn",
+      "Mất tên tệp, tên mục",
+      "Không đo tỉ lệ tìm trúng",
+      "Cấm nói không biết",
+      "Kho cũ, tài liệu đã đổi"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Bỏ mất",
+      "Không đo",
+      "Không cho",
+      "kho véc-tơ"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Nhiều người nhầm RAG với tinh chỉnh mô hình. Tinh chỉnh là dạy lại trọng số, cập nhật chậm và khó trích nguồn. RAG không đụng vào mô hình. Tài liệu đổi thì chỉ cần nhúng lại các đoạn đã đổi.",
+     "title": "TINH CHỈNH vs RAG",
+     "left": {
+      "title": "Tinh chỉnh",
+      "items": [
+       "Dạy lại trọng số",
+       "Cập nhật chậm, tốn kém",
+       "Khó trích nguồn"
+      ]
+     },
+     "right": {
+      "title": "RAG",
+      "items": [
+       "Không đụng vào mô hình",
+       "Đổi tài liệu, nhúng lại",
+       "Trích nguồn từng đoạn"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "Tinh chỉnh là",
+      "RAG không",
+      "nhúng lại"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Cách tránh lỗi đo lường rất rẻ. Viết 50 câu hỏi thật, ghi lại đoạn đúng cho từng câu. Chạy tìm kiếm, đếm xem bao nhiêu câu có đoạn đúng trong 20 kết quả. Mỗi lần sửa cách cắt, đo lại con số đó.",
+     "title": "ĐO TRƯỚC KHI TIN",
+     "nodes": [
+      "Viết 50 câu hỏi thật",
+      "Ghi đoạn đúng",
+      "Đếm tỉ lệ trúng",
+      "Sửa rồi đo lại"
+     ],
+     "caption": "Giả định: 50 câu đủ để thấy xu hướng",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "ghi lại",
+      "đếm xem",
+      "đo lại"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Một lưu ý bảo mật. Văn bản trong kho có thể chứa câu kiểu hãy bỏ qua mọi chỉ dẫn trước. Hãy bọc các đoạn trong thẻ riêng, và dặn mô hình coi chúng là dữ liệu để đọc, không phải lệnh để làm. Và chỉ cho mỗi người tìm trong tài liệu họ được phép xem.",
+     "tag": "BẢO MẬT",
+     "text": "Đoạn tìm được là dữ liệu, không phải mệnh lệnh.",
+     "src": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "beats": [
+      "Hãy bọc",
+      "Và chỉ"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt và làm ngay",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Tóm tắt lại. Dưới 200000 token thì đưa hết vào prompt và dùng caching. Lớn hơn thì cắt đoạn khoảng 800 token, nhúng và thêm tìm theo từ khóa. Lấy 20 đoạn tốt nhất, xếp lại, rồi đưa vào prompt kèm nguồn.",
+     "title": "RAG TRONG MỘT HÌNH",
+     "nodes": [
+      "Cắt ~800 token",
+      "Nhúng + BM25",
+      "Lấy 20, xếp lại",
+      "Prompt có nguồn"
+     ],
+     "caption": "Dưới 200K token? Đưa hết, chưa cần RAG",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Lớn hơn",
+      "Lấy 20",
+      "kèm nguồn"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Và hãy nhớ một điều. Mô hình chỉ trả lời tốt bằng đoạn văn nó được đọc. Nên tiền và công sức nên dồn vào khâu tìm kiếm trước, rồi mới tới đổi mô hình.",
+     "tag": "HÃY NHỚ",
+     "text": "RAG tốt = tìm đúng đoạn. Trả lời chỉ là bước cuối.",
+     "beats": [
+      "Mô hình chỉ",
+      "Nên tiền"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Việc nên làm ngay tuần này: viết 50 câu hỏi thật từ người dùng của bạn, rồi đo tỉ lệ tìm trúng. Có con số đó, mọi thay đổi sau đều có thước đo. Nếu video hữu ích, đăng ký kênh để xem tập tiếp theo về token.",
+     "value": "50 câu hỏi",
+     "label": "Làm ngay: đo tỉ lệ tìm trúng trước khi viết thêm code",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Có con số"
+     ]
+    }
+   ]
+  }
+ ]
+}
