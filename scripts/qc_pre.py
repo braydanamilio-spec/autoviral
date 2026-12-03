@@ -166,16 +166,25 @@ def load(path):
     return S, kind, chaps, scenes
 
 
+PANEL_KEYS = ("term", "cc", "editor")       # uikit long scenes: v=terminal -> term{}, v=claudecode -> cc{}; Shorts: visual{kind: terminal|claudecode|editor}
+ID_KEYS = ("brands", "shot")                 # logo / screenshot ids, not on-screen text
+
+
+def panels(sc):
+    """Terminal / Claude Code / editor panel dicts of a scene (their text is code or UI, not prose)."""
+    v = sc.get("visual"); out = [sc[k] for k in PANEL_KEYS if isinstance(sc.get(k), dict)]
+    if isinstance(v, dict) and v.get("kind") in UI_KINDS + ("editor",): out.append(v)
+    return out
+
+
 def ui_text(sc):
-    """Text inside terminal / Claude Code panels (scene.visual of kind terminal|claudecode)."""
-    v = sc.get("visual")
-    if not (isinstance(v, dict) and v.get("kind") in UI_KINDS): return ""
+    """Text inside the scene's panels: checked only for real misspellings (non-ASCII syllables), never as prose / numbers needing a source."""
     out = []
     def walk(x):
         if isinstance(x, str): out.append(x)
         elif isinstance(x, list): [walk(y) for y in x]
         elif isinstance(x, dict): [walk(y) for k, y in x.items() if not k.startswith("_") and k != "kind"]
-    walk(v); return " ".join(out)
+    walk(panels(sc)); return " ".join(out)
 
 
 def tkey(sc):
@@ -187,17 +196,15 @@ def tkey(sc):
 
 def ui_code(sc):
     """True if the scene shows a terminal / Claude Code / editor panel with a real command, prompt or tool call (runnable_code evidence)."""
-    panels = [sc.get("visual")] if sc.get("v") not in ("terminal", "claudecode") else [sc.get("visual"), sc, sc.get("term"), sc.get("cc")]
-    for p in panels:
-        if not isinstance(p, dict) or (p is sc.get("visual") and p.get("kind") not in UI_KINDS + ("editor",) and sc.get("v") not in ("terminal", "claudecode")): continue
-        if p.get("prompt") or any(isinstance(l, dict) and l.get("cmd") for l in p.get("lines") or []) or any(isinstance(e, dict) and e.get("tool") for e in p.get("events") or []): return True
-    return False
+    return any(p.get("prompt") or any(isinstance(l, dict) and l.get("cmd") for l in p.get("lines") or []) or any(isinstance(e, dict) and e.get("tool") for e in p.get("events") or [])
+               for p in panels(sc))
 
 
 def visible_text(sc):
     out = []
     v = sc.get("visual")
-    if isinstance(v, dict) and v.get("kind") in UI_KINDS + ("logos",): sc = {k: x for k, x in sc.items() if k != "visual"}   # UI panels: ui_text(); logos: brand ids
+    drop = set(PANEL_KEYS + ID_KEYS) | ({"visual"} if isinstance(v, dict) and v.get("kind") in UI_KINDS + ("editor", "logos") else set())   # panels: ui_text(); ids are not text
+    sc = {k: x for k, x in sc.items() if k not in drop}
     def walk(v):
         if isinstance(v, str): out.append(v)
         elif isinstance(v, list): [walk(x) for x in v]
