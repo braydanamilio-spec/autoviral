@@ -158,14 +158,14 @@ html,body{margin:0;background:#0a0e1a}
 .ch-title,.cd-title,.tk-title{position:absolute;left:110px;top:150px;font-weight:800;font-size:62px;line-height:1.15;color:#facc15}
 .ch-panel{position:absolute;left:110px;right:110px;top:250px;height:610px;border:3px solid #1f2d4d;border-radius:28px;background:#0c1426cc}
 .ch-grid{position:absolute;top:300px;height:520px;width:2px;background:#1a2640}
-.ch-tick{position:absolute;top:826px;width:200px;text-align:center;font:700 30px PlexMono,monospace;color:#7c8aa8}
+.ch-tick{position:absolute;top:822px;width:200px;text-align:center;font:700 36px PlexMono,monospace;color:#9aa8c4}
 .ch-lab{position:absolute;left:130px;width:490px;white-space:nowrap;display:flex;align-items:center;gap:22px}
 .ch-dot{flex:0 0 22px;height:22px;border-radius:50%}.ch-ico{flex:0 0 76px;height:76px;border:3px solid;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#0a0e1a}
 .ch-lab b{display:block;font-size:40px;font-weight:800;line-height:1.1}.ch-lab i{display:block;font-style:normal;font-size:32px;color:#9aa8c4;margin-top:4px}
 .ch-track{position:absolute;border-radius:14px;background:#141e36}
 .ch-bar{position:absolute;border-radius:14px;box-shadow:0 0 30px #22d3ee33}
 .ch-val{position:absolute;display:flex;align-items:center;font:900 52px BVP,sans-serif}
-.ch-unit{position:absolute;right:110px;top:250px;font:700 30px BVP,sans-serif;color:#7c8aa8}
+.ch-unit{position:absolute;right:130px;top:262px;font:700 30px BVP,sans-serif;color:#66748f}
 /* code */
 .win{position:absolute;left:90px;top:250px;width:1020px;height:610px;border:3px solid #1f2d4d;border-radius:24px;background:#0b1122;overflow:hidden}
 .bar{height:58px;background:#111a30;display:flex;align-items:center;gap:12px;padding:0 24px;font:700 30px PlexMono,monospace;color:#7c8aa8}
@@ -183,7 +183,7 @@ html,body{margin:0;background:#0a0e1a}
 .chips{position:absolute;left:110px;right:110px;top:290px;display:flex;flex-wrap:wrap;gap:16px}.chips.big{top:310px;bottom:200px;justify-content:center;align-content:center;gap:26px}.chips.big .chip{padding:18px 30px;border-width:4px;border-radius:24px}.chips.big .chip b{font-size:var(--cs)}.chips.big .chip i{font-size:var(--ci)}.cen{left:0!important;right:0;text-align:center}.tk-src.cen{top:235px}
 .chip{border:3px solid;border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;align-items:center;min-width:60px}
 .chip b{font:800 44px BVP,sans-serif;white-space:pre}.chip i{font:700 34px PlexMono,monospace;font-style:normal;margin-top:4px}
-.tk-count{position:absolute;right:110px;top:160px;font:700 34px PlexMono,monospace;color:#7c8aa8}.tkn{font:900 64px BVP,sans-serif;color:#22d3ee}
+.tk-count{position:absolute;right:110px;top:160px;font:700 36px PlexMono,monospace;color:#9aa8c4}.tkn{font:900 64px BVP,sans-serif;color:#22d3ee}
 .cw-lab{position:absolute;left:110px;top:590px;display:flex;align-items:center;gap:16px;font:800 38px BVP,sans-serif;color:#22d3ee}
 .cw{position:absolute;left:110px;width:1690px;top:650px;height:110px;border:4px solid #22d3ee;border-radius:20px;overflow:hidden;background:#0c1426}
 .strip{position:absolute;left:12px;top:15px;display:flex;gap:12px}.strip i{display:block;width:50px;height:72px;border-radius:10px;opacity:0}
@@ -277,8 +277,8 @@ def line(sc, sid, t0):
     D = sc.get("_dur", 5.0); step = min(1.6, D * .5 / len(sc["series"]))
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
- q('.pl').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dashoffset':0}},duration:.85,ease:'power1.inOut'}},{t0}+.3+k*.12));
- q('.lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.3}},{t0}+1.0+k*.12));
+ q('.pl').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dashoffset':0}},duration:.7,ease:'power1.inOut'}},{t0}+.15+k*.1));
+ q('.lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.3}},{t0}+.5+k*.1));
 }})();"""
     return h, js
 
@@ -293,12 +293,12 @@ def stack(sc, sid, t0):
         leg += f'<div class="st-l" style="color:{col}"><i style="background:{col}"></i>{e(p["label"])}</div>'
         x += w
     h += f'</div><div class="st-leg">{leg}</div><div class="st-eq a-eq">{e(sc.get("equation", ""))}</div>' + (f'<div class="src">Nguồn: {e(sc["src"])}</div>' if sc.get("src") else "")
-    D = sc.get("_dur", 5.0); n = len(sc["parts"]); step = min(.25, .8 / n)
+    D = sc.get("_dur", 5.0); n = len(sc["parts"]); step = min(.15, .6 / n)
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.15));
- q('.st-p').forEach((el,k)=>tl.fromTo(el,{{scaleX:0,transformOrigin:'left'}},{{scaleX:1,duration:.55,ease:'power3.out'}},{t0}+{beat(sc,0,.4,.4):.2f}+k*{step:.2f}));
- q('.st-l').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},{t0}+{beat(sc,0,.4,.4):.2f}+k*{step:.2f}+.2));
- tl.fromTo(s+' .a-eq',{{autoAlpha:0,scale:.9}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.6)'}},{t0}+{beat(sc,0,.4,.4):.2f}+{n}*{step:.2f}+.2);
+ q('.st-p').forEach((el,k)=>tl.fromTo(el,{{scaleX:0,transformOrigin:'left'}},{{scaleX:1,duration:.55,ease:'power3.out'}},{t0}+{beat(sc,0,.15,.15):.2f}+k*{step:.2f}));
+ q('.st-l').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},{t0}+{beat(sc,0,.15,.15):.2f}+k*{step:.2f}+.1));
+ tl.fromTo(s+' .a-eq',{{autoAlpha:0,scale:.9}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.6)'}},{t0}+{beat(sc,0,.15,.15):.2f}+{n}*{step:.2f}+.1);
 }})();"""
     return h, js
 
@@ -314,11 +314,11 @@ def chat(sc, sid, t0):
         h += f'<div class="pay a-in"><div class="pt">{icon("file-text", 30, "#facc15")}<span>{e(sc["payload"])}</span></div><div class="pl2">'
         h += "".join(f'<div class="pi {m["who"]}">{e(m["text"][:34] + ("…" if len(m["text"]) > 34 else ""))}</div>' for m in msgs if m["who"] == "user" or m["who"] == "ai")
         h += f'</div><div class="pn"><span class="pc">0</span> {e(sc.get("payload_unit", "tin nhắn gửi lại"))}</div></div>'
-    D = sc.get("_dur", 5.0); n = len(msgs); step = min(.25, 1.0 / n)
+    D = sc.get("_dur", 5.0); n = len(msgs); step = min(.18, .8 / n)
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
  const pi=q('.pi'),pc=document.querySelector(s+' .pc');
- q('.msg').forEach((el,k)=>{{const t={t0}+{beat(sc,0,.4,.4):.2f}+k*{step:.2f};tl.fromTo(el,{{autoAlpha:0,y:30}},{{autoAlpha:1,y:0,duration:.4,ease:'power2.out'}},t);
+ q('.msg').forEach((el,k)=>{{const t={t0}+{beat(sc,0,.2,.2):.2f}+k*{step:.2f};tl.fromTo(el,{{autoAlpha:0,y:30}},{{autoAlpha:1,y:0,duration:.4,ease:'power2.out'}},t);
    if(pi[k]){{tl.fromTo(pi[k],{{autoAlpha:0,x:-40}},{{autoAlpha:1,x:0,duration:.35}},t+.25);if(pc){{const o={{v:k}};tl.to(o,{{v:k+1,duration:.3,onUpdate:()=>{{pc.textContent=Math.round(o.v)}}}},t+.25)}}}}}});
 }})();"""
     return h, js
@@ -326,7 +326,7 @@ def chat(sc, sid, t0):
 T.update({"tokgroups": tokgroups, "donut": donut, "line": line, "stack": stack, "chat": chat})
 CSS += """
 .tg{position:absolute;left:110px;right:110px;top:300px;display:flex;flex-direction:column;gap:9px}
-.tgr{display:flex;align-items:center;gap:30px;border:2px solid #1f2d4d;border-radius:20px;background:#0c1426cc;padding:4px 26px;height:86px;box-sizing:border-box}
+.tgr{position:relative;display:flex;align-items:center;gap:30px;border:2px solid #1f2d4d;border-radius:20px;background:#0c1426cc;padding:4px 26px;height:86px;box-sizing:border-box}
 .tgw{flex:0 0 420px;font:800 40px BVP,sans-serif;white-space:nowrap;overflow:hidden}.tgc{flex:1;display:flex;gap:14px;flex-wrap:nowrap;justify-content:center}.tgn{font:900 60px BVP,sans-serif;width:90px;text-align:right}
 .chip.sm{padding:2px 16px;min-width:70px}.chip.sm b{font-size:36px;line-height:1.05}.chip.sm i{font-size:32px;line-height:1.05;margin-top:0}
 .dn{position:absolute;left:170px;top:230px;width:600px;height:600px}.dn-c{position:absolute;left:170px;top:230px;width:600px;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -334,8 +334,8 @@ CSS += """
 .lg{position:absolute;left:880px;right:110px;top:300px;display:flex;flex-direction:column;gap:30px}.lgi{display:flex;align-items:center;gap:24px;font:700 46px BVP,sans-serif}
 .lgi i{width:36px;height:36px;border-radius:10px;display:block;flex:0 0 36px}.lgi span{flex:1}.lgi b{font:900 56px BVP,sans-serif}
 .dn-cap{position:absolute;left:880px;right:110px;top:690px;font:800 40px/1.3 BVP,sans-serif;color:#facc15}
-.ln-svg{position:absolute;inset:0;width:1920px;height:1080px}.ax{font:700 30px PlexMono,monospace;fill:#7c8aa8}.lab{font:800 38px BVP,sans-serif}
-.ax-x{position:absolute;left:260px;right:280px;top:822px;text-align:center;font:700 28px BVP,sans-serif;color:#9aa8c4}.ax-y{position:absolute;left:-200px;top:520px;width:600px;text-align:center;transform:rotate(-90deg);font:700 28px BVP,sans-serif;color:#9aa8c4}
+.ln-svg{position:absolute;inset:0;width:1920px;height:1080px}.ax{font:700 36px PlexMono,monospace;fill:#9aa8c4}.lab{font:800 38px BVP,sans-serif}
+.ax-x{position:absolute;left:260px;right:280px;top:822px;text-align:center;font:700 34px BVP,sans-serif;color:#9aa8c4}.ax-y{position:absolute;left:-200px;top:520px;width:600px;text-align:center;transform:rotate(-90deg);font:700 34px BVP,sans-serif;color:#9aa8c4}
 .st-leg{position:absolute;left:150px;right:150px;top:560px;text-align:center}.st-total{position:absolute;right:150px;top:160px;font:700 36px BVP,sans-serif;color:#9aa8c4}.st-total b{color:#22d3ee;font-size:52px}
 .st-bar{position:absolute;left:150px;width:1620px;top:330px;height:170px;border-radius:24px;background:#141e36}
 .st-p{position:absolute;top:0;height:170px;border-radius:24px;display:flex;align-items:center;justify-content:center;font:900 64px BVP,sans-serif;color:#f4f7fb}
@@ -345,13 +345,13 @@ CSS += """
 .side{width:260px;background:#0f0f0f;padding:20px 16px;display:flex;flex-direction:column;gap:10px}.nb{font:700 32px BVP,sans-serif;color:#e6edf7;border:2px solid #333;border-radius:12px;padding:10px 14px}
 .hist{font:600 32px BVP,sans-serif;color:#9aa0a6;padding:8px 12px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hist.on{background:#262626;color:#e6edf7}
 .main{flex:1;display:flex;flex-direction:column}.top{height:64px;display:flex;align-items:center;padding:0 26px;font:700 32px BVP,sans-serif;color:#9aa0a6;border-bottom:1px solid #262626}
-.thread{flex:1;padding:20px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden}
+.thread{flex:1;padding:20px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;overflow:hidden}
 .msg{display:flex}.msg span{font:500 34px/1.35 BVP,sans-serif;max-width:640px;text-wrap:balance}.msg.user{justify-content:flex-end}.msg.user span{background:#2f2f2f;border-radius:24px;padding:12px 22px}
 .msg.ai span{color:#ececec;padding:4px 0}.msg.note span{color:#facc15;font-weight:700}
 .comp{margin:0 40px 26px;border:2px solid #3a3a3a;border-radius:28px;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 28px;font:500 32px BVP,sans-serif;color:#8e8e8e;background:#212121}
 .comp b{width:46px;height:46px;border-radius:50%;background:#e6edf7;color:#171717;display:flex;align-items:center;justify-content:center;font-size:28px}
 .pay{position:absolute;left:1230px;right:110px;top:250px;height:610px;border:3px dashed #facc15;border-radius:22px;background:#0c1426;padding:24px}
-.pt{display:flex;align-items:center;gap:12px;font:800 36px BVP,sans-serif;color:#facc15}.pl2{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.pt{display:flex;align-items:center;gap:12px;font:800 36px BVP,sans-serif;color:#facc15}.pl2{position:absolute;left:24px;right:24px;top:90px;bottom:110px;display:flex;flex-direction:column;justify-content:space-evenly}
 .pi{font:600 34px BVP,sans-serif;border-left:6px solid #22d3ee;background:#22d3ee14;padding:8px 14px;border-radius:6px;white-space:nowrap;overflow:hidden}.pi.ai{border-color:#4ade80;background:#4ade8014}
 .pn{position:absolute;left:24px;right:24px;bottom:22px;font:700 34px BVP,sans-serif;color:#9aa8c4}.pc{font:900 64px BVP,sans-serif;color:#facc15}
 """

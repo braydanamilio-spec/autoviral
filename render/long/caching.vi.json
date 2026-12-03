@@ -373,14 +373,42 @@
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
-     "v": "stat",
+     "v": "terminal",
      "say": "Đừng đoán, hãy đo. Phản hồi của Anthropic có một trường riêng cho số token đọc từ cache. OpenAI và Gemini cũng trả về số token đã cache. Nếu con số này luôn bằng 0, cache của bạn đang không trúng.",
      "value": "ĐO, ĐỪNG ĐOÁN",
      "label": "Xem số token đọc từ cache trong mỗi phản hồi",
      "beats": [
       "nếu"
      ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+     "title": "ĐO, ĐỪNG ĐOÁN",
+     "term": {
+      "title": "zsh — usage",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Câu hỏi số 2\" | jq .usage"
+       },
+       {
+        "out": "{"
+       },
+       {
+        "out": "  \"input_tokens\": 52,"
+       },
+       {
+        "out": "  \"cache_creation_input_tokens\": 0,"
+       },
+       {
+        "out": "  \"cache_read_input_tokens\": 10000,"
+       },
+       {
+        "out": "  \"output_tokens\": 310"
+       },
+       {
+        "out": "}"
+       }
+      ]
+     }
     },
     {
      "v": "flow",

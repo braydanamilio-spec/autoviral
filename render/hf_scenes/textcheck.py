@@ -12,7 +12,7 @@ import render_long as RL
 
 TONES = {"̀", "́", "̃", "̉", "̣"}
 VOW = set("aeiouy")
-SKIP = {"_about", "_i", "src", "verify", "tokens", "groups", "code", "sentences", "expect", "v", "color", "icon", "who"}
+SKIP = {"_about", "_i", "src", "verify", "tokens", "groups", "code", "sentences", "expect", "v", "color", "icon", "who", "cmd", "out", "arg", "result", "diff", "cwd", "shot"}   # terminal / Claude Code panels: code and tool output, verbatim by design
 
 def strings(o, path=""):
     if isinstance(o, str): yield path, o

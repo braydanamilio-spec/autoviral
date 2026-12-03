@@ -208,14 +208,46 @@
      ]
     },
     {
-     "v": "stat",
+     "v": "terminal",
      "say": "Mình đo thử bằng Python. Cụm trí tuệ nhân tạo có 16 ký tự nhưng chiếm 22 byte. Cụm tiếng Anh cùng nghĩa có 23 ký tự và đúng 23 byte. Byte chưa phải token, nhưng là nguyên liệu đầu vào của bộ tách.",
      "value": "16 ký tự → 22 byte",
      "label": "\"Trí tuệ nhân tạo\" mã hóa UTF-8 (đo bằng Python)",
      "src": "https://datatracker.ietf.org/doc/html/rfc3629",
      "beats": [
       "Cụm tiếng Anh"
-     ]
+     ],
+     "title": "16 KÝ TỰ, 22 BYTE",
+     "term": {
+      "title": "python3",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "s = \"Trí tuệ nhân tạo\"",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(s), len(s.encode(\"utf-8\"))",
+        "prompt": ">>> "
+       },
+       {
+        "out": "(16, 22)"
+       },
+       {
+        "cmd": "e = \"artificial intelligence\"",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(e), len(e.encode(\"utf-8\"))",
+        "prompt": ">>> "
+       },
+       {
+        "out": "(23, 23)"
+       }
+      ]
+     }
     },
     {
      "v": "compare",
@@ -359,7 +391,7 @@
    "title": "Đếm token thế nào cho đúng?",
    "scenes": [
     {
-     "v": "flow",
+     "v": "terminal",
      "say": "Cách chắc nhất là để chính nhà cung cấp đếm. Anthropic có API đếm token, nhận đúng dữ liệu như khi gửi tin nhắn. Nó miễn phí, chỉ giới hạn số lần gọi mỗi phút, và kết quả là ước lượng rất sát.",
      "title": "ĐẾM TRƯỚC KHI GỬI",
      "nodes": [
@@ -374,7 +406,31 @@
       "API đếm",
       "miễn phí",
       "ước lượng"
-     ]
+     ],
+     "term": {
+      "title": "python3 — SDK",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "client = Anthropic()",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "req = dict(model=MODEL, messages=msgs)",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "client.messages.count_tokens(**req)",
+        "prompt": ">>> "
+       },
+       {
+        "out": "MessageTokensCount(input_tokens=2095)"
+       }
+      ]
+     }
     },
     {
      "v": "points",

@@ -380,9 +380,12 @@ def install_long(RL):
     base = os.path.join(HERE, "..", "assets", "shots"); man = {}
 
     def area(c, sc, u):
-        RL.title_of(c, sc, u); top = 240 if sc.get("title") else 150; bot = 870
+        """Panel box under the title. sc['_html_text']: title/caption are drawn by the HyperFrames layer (hf_scenes/build.py), only reserve room."""
+        html = sc.get("_html_text"); top = 240 if sc.get("title") else 150; bot = 870
+        if not html: RL.title_of(c, sc, u)
         if sc.get("caption"):
-            f = RL.font(40, True); c.text(sc["caption"], RL.W / 2, 820, f, RL.C["yellow"], RL.A(sc, u, 9, .6), "c", glow=False, name="cap"); bot = 800
+            bot = 800
+            if not html: f = RL.font(40, True); c.text(sc["caption"], RL.W / 2, 820, f, RL.C["yellow"], RL.A(sc, u, 9, .6), "c", glow=False, name="cap")
         return (RL.MX + 60, top, RL.W - RL.MX - 60, bot)
 
     def reg_of(c):
@@ -390,7 +393,8 @@ def install_long(RL):
 
     def s_terminal(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)
-        terminal(c.im, (cx - w / 2, y0, cx + w / 2, y1), sc["term"], u, a=RL.ease(u * 4), scale=1.25); c.reg("term", (cx - w / 2, y0, cx + w / 2, y1))
+        n = len(sc["term"].get("lines", [])) + 2; k = min(1.7, max(1.25, .8 * (y1 - y0) / (88 + 46.5 * n)))   # short sessions get bigger type: the panel fills ~80% of the area
+        terminal(c.im, (cx - w / 2, y0, cx + w / 2, y1), sc["term"], u, a=RL.ease(u * 4), scale=k); c.reg("term", (cx - w / 2, y0, cx + w / 2, y1))
 
     def s_claudecode(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)

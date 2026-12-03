@@ -56,10 +56,24 @@ def body(sc):
         if sc.get("caption"): b += f'<div class="cap a-tag">{e(sc["caption"])}</div>'
     elif v == "points":
         b += title_of(sc); n = len(sc["items"]); top = 150 + (100 if sc.get("title") else 0); avail = 870 - top
-        gap = 26; rh = min(170, (avail - gap * (n - 1)) / n); size = 50 if rh > 120 else 44
-        for k, it in enumerate(sc["items"]):
-            col = COL[k % 4]
-            b += f'<div class="row a-row" style="top:{top + k * (rh + gap):.0f}px;height:{rh:.0f}px;border-color:{col};background:linear-gradient(90deg,{col}2a,#0c1426 60%)"><b style="background:{col}">{k + 1}</b><span style="font-size:{size}px">{e(it)}</span></div>'
+        pv = sc.get("_pv", 0) if 2 <= n <= 4 else 0   # layout variant (rows / grid / columns) so consecutive list scenes never look the same
+        if pv == 1:      # 2 x 2 grid (3 items: 2 + 1 centred)
+            cw, chh, gx, gy = 790, (avail - 40) / 2, 40, 40
+            for k, it in enumerate(sc["items"]):
+                col = COL[k % 4]; r_, c_ = divmod(k, 2); x = 150 + c_ * (cw + gx) if not (n == 3 and k == 2) else (1920 - cw) / 2
+                b += (f'<div class="gcell a-row" style="left:{x:.0f}px;top:{top + r_ * (chh + gy):.0f}px;width:{cw}px;height:{chh:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}2e,#0c1426 65%)">'
+                      f'<b style="background:{col}">{k + 1}</b><span style="font-size:{fs(it, [(26, 54), (44, 48), (999, 42)])}px">{e(it)}</span></div>')
+        elif pv == 2:    # side-by-side columns, big numeral on top
+            gx = 36; cw = (1620 - gx * (n - 1)) / n
+            for k, it in enumerate(sc["items"]):
+                col = COL[k % 4]
+                b += (f'<div class="pcol a-row" style="left:{150 + k * (cw + gx):.0f}px;top:{top + 10}px;width:{cw:.0f}px;height:{avail - 30}px;border-color:{col};background:linear-gradient(180deg,{col}30,#0c1426 60%)">'
+                      f'<b style="color:{col}">{k + 1}</b><span style="font-size:{fs(it, [(20, 50), (34, 44), (999, 38)])}px">{e(it)}</span></div>')
+        else:
+            gap = 26; rh = min(170, (avail - gap * (n - 1)) / n); size = 50 if rh > 120 else 44
+            for k, it in enumerate(sc["items"]):
+                col = COL[k % 4]
+                b += f'<div class="row a-row" style="top:{top + k * (rh + gap):.0f}px;height:{rh:.0f}px;border-color:{col};background:linear-gradient(90deg,{col}2a,#0c1426 60%)"><b style="background:{col}">{k + 1}</b><span style="font-size:{size}px">{e(it)}</span></div>'
     elif v == "compare":
         b += title_of(sc)
         for k, side in enumerate(("left", "right")):
@@ -109,6 +123,14 @@ html,body{margin:0;background:#0a0e1a}
 .arr:after{content:"";position:absolute;right:-24px;top:-13px;border-left:26px solid #5a6987;border-top:16px solid transparent;border-bottom:16px solid transparent}
 .cap{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;top:680px;text-align:center;font-weight:700;font-size:46px;line-height:1.3;color:#facc15;font-family:BVP,sans-serif;letter-spacing:0}
 .row{position:absolute;left:150px;right:150px;display:flex;align-items:center;gap:44px;border:3px solid;border-radius:22px;padding:0 50px;font-weight:700;line-height:1.2;box-sizing:border-box}
+.row span{flex:1;text-align:center;padding-right:120px}
+.gcell{position:absolute;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 56px;font-weight:700;line-height:1.25}
+.gcell b{position:absolute;left:24px;top:-26px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0a0e1a}
+.pcol{position:absolute;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:30px 28px;font-weight:700;line-height:1.25}
+.pcol b{font:900 150px/1 BVP,sans-serif}
+.flash{position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;pointer-events:none;display:block}
+.callout{position:absolute;font:900 150px/1 BVP,sans-serif;color:#facc15;text-shadow:0 0 50px #facc1566;white-space:nowrap;z-index:6}
+.kitw{position:absolute;left:0;top:110px;width:1920px;height:780px}.kitw img{position:absolute;inset:0;width:1920px;height:780px;opacity:0;visibility:hidden}
 .row b{flex:0 0 76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 40px BVP,sans-serif;color:#0a0e1a}
 .cmp{position:absolute;top:240px;width:820px;height:600px;border:4px solid;border-radius:30px;box-sizing:border-box;padding:36px 50px 30px;display:flex;flex-direction:column}
 .cmp h3{margin:0;font-size:58px;font-weight:900;text-align:center;line-height:1.1}
@@ -130,14 +152,42 @@ D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i; const $
   $('.a-big').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:60,scale:.95},{autoAlpha:1,y:0,scale:1,duration:A,ease:'back.out(1.4)'},t0+.15+k*.2));
   $('.a-node').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:50,scale:.9},{autoAlpha:1,y:0,scale:1,duration:.35,ease:'back.out(1.4)'},t0+.05+k*.07));
   $('.a-arr').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleX:0,transformOrigin:'left'},{autoAlpha:1,scaleX:1,duration:.25},t0+.15+k*.07));
-  $('.a-row').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-120},{autoAlpha:1,x:0,duration:.45,ease:'power3.out'},t0+.1+k*.15));
+  $('.a-row').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-120},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'},t0+.05+k*.1));
   $('.a-li').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.4},t0+.3+k*.12));
   $('.a-rib').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleY:.2},{autoAlpha:d.v==='chapter'?1:1,scaleY:1,duration:.35,ease:'power2.out'},t0+.4+k*.02));
-  $('.a-tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.55));
+  $('.a-tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.3));   // every element in by ~0.6 s: QC samples at arbitrary times
   const segs=$('.a-seg'); segs.forEach((el,k)=>{if(el.dataset.on==='1')tl.fromTo(el,{backgroundColor:'rgba(0,0,0,0)',borderColor:el.style.borderColor},{backgroundColor:el.dataset.c,borderColor:el.dataset.c,duration:.15},t0+.2+k*(1.0/segs.length))});
   $('.mpct').forEach(el=>{const o={v:0};tl.to(o,{v:+el.dataset.pct,duration:1.0,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'%%'}},t0+.2)});
 });
 """
+
+def unpremul(c, a):
+    """colour channel drawn on black / alpha (Pillow >= 10.3 lambda_eval; ImageMath.eval was removed in Pillow 12)."""
+    from PIL import ImageMath
+    f = lambda A: A["convert"](A["min"](A["float"](A["c"]) * 255.0 / A["max"](A["float"](A["a"]), 1.0), 255.0), "L")
+    if hasattr(ImageMath, "lambda_eval"): return ImageMath.lambda_eval(f, c=c, a=a)
+    return ImageMath.eval("convert(min(float(c) * 255.0 / max(float(a), 1.0), 255.0), 'L')", c=c, a=a)
+
+KIT = {"terminal": (12, .08), "claudecode": (12, .08), "shot": (4, .45), "logos": (3, .3)}   # steps, crossfade s
+def kit(sc, i, t0, dur, out):
+    """Real-UI scene (templates/uikit.py) on the HTML timeline: the PIL panel is rendered at N progress steps (typing, tool calls,
+    Ken-Burns + highlight), background keyed out so the HF grid shows through, then stepped/cross-faded by GSAP. Title + caption are HTML."""
+    from PIL import Image, ImageChops
+    n, xf = KIT[sc["v"]]; span = max(1.4, .75 * dur); os.makedirs(os.path.join(out, "assets", "kit"), exist_ok=True)
+    def draw(col, p):
+        c = RL.Cv(Image.new("RGB", (RL.W, RL.H), col)); RL.P[sc["v"]](c, dict(sc, _html_text=True), p)
+        return c.im.crop((0, 110, RL.W, 890))
+    imgs = ""; js = f"(()=>{{const s='#s{i}';tl.fromTo(s+' .kitw',{{autoAlpha:0,y:30}},{{autoAlpha:1,y:0,duration:.4,ease:'power3.out'}},{t0:.3f});"
+    for k in range(n + 1):
+        p = .06 + .94 * k / n; b, w = draw((0, 0, 0), p), draw((255, 255, 255), p)      # two-background matte: exact alpha for shadows/AA edges
+        d = ImageChops.subtract(w, b).split(); al = ImageChops.invert(ImageChops.lighter(ImageChops.lighter(d[0], d[1]), d[2]))
+        ch = [unpremul(x, al) for x in b.split()]
+        fn = f"assets/kit/s{i}_{k:02d}.png"; Image.merge("RGBA", ch + [al]).save(os.path.join(out, fn), optimize=True)
+        imgs += f'<img src="{fn}" alt="">'; tk = t0 + (0 if k == 0 else span * k / n)
+        js += f"tl.to(s+' .kitw img:nth-child({k + 1})',{{autoAlpha:1,duration:{xf if k else .01}}},{tk:.3f});"
+        if k: js += f"tl.to(s+' .kitw img:nth-child({k})',{{autoAlpha:0,duration:{xf}}},{tk + xf:.3f});"
+    cap = f'<div class="cap a-tag" style="top:812px;font-size:40px">{e(sc["caption"])}</div>' if sc.get("caption") else ""
+    return title_of(sc) + f'<div class="kitw">{imgs}</div>' + cap, js + "})();"
 
 def main():
     """build.py SCRIPT.json OUTDIR [--durs DURS.json]   DURS = {"durs": [...]} from render_long (HF_DURS_OUT); without it every slot is 2 s (preview)."""
@@ -152,9 +202,11 @@ def main():
     for _f in ("BeVietnamPro-Medium.ttf", "BeVietnamPro-Bold.ttf", "BeVietnamPro-ExtraBold.ttf", "BeVietnamPro-Black.ttf"):   # Vietnamese-complete font (OFL), bundled: no fallback glyph mixing
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", _f), os.path.join(out, "assets", "fonts"))
     shutil.copy(os.path.join(os.path.dirname(RL.__file__), "assets", "fonts", "IBMPlexMono-Bold.ttf"), os.path.join(out, "assets", "fonts"))
-    slots, xjs, kinds, used = "", "", [], []
+    RL.R.VI_MODE = S.get("lang") != "en"   # same face rules as render_long.paint (kit panels/titles in PIL)
+    slots, xjs, kinds, used = "", "", [], []; npv = 0
     for i, sc in enumerate(items):
         v = OV.get(str(i)); t0 = starts[i]
+        if sc["v"] == "points" and not v: sc = dict(sc, _pv=npv % 3); npv += 1
         if v and v.get("expect") not in (None, sc["v"]): print(f"WARN overlay {i}: expected {v['expect']}, script has {sc['v']} -> ignored"); v = None
         if v:
             h, j = X.T[v["v"]](dict(v, _dur=durs[i]), f"s{i}", t0); xjs += j; kinds.append({"v": "expert"}); used.append(i)
@@ -162,10 +214,12 @@ def main():
                 cx, cy = v.get("callout_pos", [320, 300])
                 h += f'<div class="callout" style="left:{cx}px;top:{cy}px">{e(v["callout"])}</div>'
                 xjs += f"tl.fromTo('#s{i} .callout',{{autoAlpha:0,scale:.6}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.8)'}},{t0 + durs[i] * .55:.2f});"
+        elif sc["v"] in KIT:
+            h, j = kit(sc, i, t0, durs[i], out); xjs += j; kinds.append({"v": sc["v"]})
         else:
             h = body(sc); kinds.append({"v": sc["v"]})
         slots += f'<div class="slot clip" id="s{i}" data-start="{t0:.4f}" data-duration="{durs[i]:.4f}" data-track-index="0">{hud(S, sc)}<div class="cam">{h}</div></div>'
-    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Medium.ttf");font-weight:500}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Bold.ttf");font-weight:600 700}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-ExtraBold.ttf");font-weight:800}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Black.ttf");font-weight:900}}@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 47%}}.src{{position:absolute;left:130px;top:254px;font:600 30px BVP,sans-serif;color:#7c8aa8}}</style></head><body>
+    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Medium.ttf");font-weight:500}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Bold.ttf");font-weight:600 700}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-ExtraBold.ttf");font-weight:800}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Black.ttf");font-weight:900}}@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 47%}}.src{{position:absolute;left:130px;top:254px;font:600 30px BVP,sans-serif;color:#66748f}}</style></head><body>
 <div id="stage" data-composition-id="hero" data-start="0" data-duration="{sum(durs):.4f}" data-width="1920" data-height="1080">{slots}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>const STARTS={json.dumps(starts)},DURS={json.dumps(durs)};const fmt=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?Math.round(v/1e3)+'K':Math.round(v)+'';
@@ -173,8 +227,11 @@ def main():
 {xjs}
 STARTS.forEach((t,i)=>{{tl.fromTo('#s'+i+' .cam',{{scale:1,x:0}},{{scale:1.012,x:(i%2?-6:6),duration:DURS[i],ease:'sine.inOut'}},t);
   // pacing: one gentle accent every ~2.6 s after the intro (pulse the next card/row/chip), so no frame is static > 3 s and beats stay ~23/min
-  const C=[...document.querySelectorAll('#s'+i+' .cam :is(.row,.node,.cmp,.qcard,.scard,.mpan,.card,.chip,.tgr,.lgi,.st-p,.ch-bar,.msg,.win,.term,.callout,.big,.cht)')];
-  if(!C.length)return; for(let k=0,tt=t+2.6;tt<t+DURS[i]-.6;k++,tt+=2.6){{const el=C[k%C.length];tl.to(el,{{scale:1.035,duration:.25,ease:'power1.out',yoyo:true,repeat:1}},tt);}}}});
+  const C=[...document.querySelectorAll('#s'+i+' .cam :is(.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.card,.chip,.tgr,.lgi,.st-p,.ch-bar,.ch-panel,.app,.pay,.win,.term,.callout,.big,.cht)')];
+  if(!C.length)return; for(let k=0,tt=t+2.4;tt<t+DURS[i]-.6;k++,tt+=2.4){{const el=C[k%C.length];
+    if(el.matches('.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.ch-panel,.app,.pay,.win,.term,.tgr')){{let f=el.querySelector(':scope>.flash');if(!f){{f=document.createElement('i');f.className='flash';el.appendChild(f);}}
+      tl.to(f,{{opacity:.13,duration:.15}},tt);tl.to(f,{{opacity:0,duration:.3}},tt+1.0);}}
+    else tl.to(el,{{scale:1.035,duration:.25,ease:'power1.out',yoyo:true,repeat:1}},tt);}}}});
 window.__timelines=window.__timelines||{{}}; window.__timelines.hero=tl;
 const m=location.hash.match(/t=([\\d.]+)/);if(m)tl.seek(+m[1]);</script></div></body></html>"""
     open(os.path.join(out, "index.html"), "w").write(page)

@@ -1,5 +1,5 @@
 {
- "_about": "Overlay of expert visuals for render/long/context-windows.vi.json, keyed by flatten() index; 'expect' guards against index drift. Token data measured with tiktoken o200k_base on 2026-12-03.",
+ "_about": "Overlay of expert visuals for render/long/context-windows.vi.json, keyed by flatten() index; 'expect' guards against index drift. Token data measured with tiktoken o200k_base on 2026-12-03. Indices 5/8/22/30 are real-UI kit scenes (templates/uikit.py), drawn by build.kit().",
  "3": {
   "expect": "quote",
   "v": "chat",
@@ -33,93 +33,6 @@
   ],
   "payload": "Gửi cho mô hình ở lượt này",
   "payload_unit": "tin nhắn được gửi lại"
- },
- "5": {
-  "expect": "stat",
-  "v": "chart",
-  "title": "Mỗi mô hình đọc tối đa bao nhiêu token?",
-  "unit": "token / yêu cầu",
-  "max": 1000000,
-  "bars": [
-   {
-    "label": "GPT-4o",
-    "sub": "OpenAI",
-    "value": 128000,
-    "brand": "openai"
-   },
-   {
-    "label": "Claude Sonnet 4",
-    "sub": "Anthropic · mức chuẩn",
-    "value": 200000,
-    "brand": "anthropic"
-   },
-   {
-    "label": "Gemini 2.5 Pro",
-    "sub": "Google",
-    "value": 1000000,
-    "brand": "google"
-   }
-  ],
-  "src": "tài liệu model của OpenAI, Anthropic, Google",
-  "verify": [
-   "https://platform.openai.com/docs/models/gpt-4o",
-   "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-   "https://ai.google.dev/gemini-api/docs/models"
-  ]
- },
- "8": {
-  "expect": "flow",
-  "v": "tokens",
-  "no_window": true,
-  "title": "Từ chữ thành số",
-  "sentence": "“Cửa sổ ngữ cảnh đo bằng token.”",
-  "tokenizer": "o200k_base",
-  "tokens": [
-   [
-    "C",
-    34
-   ],
-   [
-    "ửa",
-    60213
-   ],
-   [
-    " s",
-    265
-   ],
-   [
-    "ổ",
-    4511
-   ],
-   [
-    " ng",
-    1657
-   ],
-   [
-    "ữ",
-    9028
-   ],
-   [
-    " cảnh",
-    115564
-   ],
-   [
-    " đo",
-    63358
-   ],
-   [
-    " bằng",
-    58539
-   ],
-   [
-    " token",
-    6602
-   ],
-   [
-    ".",
-    13
-   ]
-  ]
  },
  "10": {
   "expect": "stat",
@@ -380,7 +293,7 @@
       64
      ]
     ],
-    "color": "#5a6987"
+    "color": "#9aa8c4"
    },
    {
     "label": "Attention cơ bản: n²",
@@ -426,134 +339,6 @@
    }
   ],
   "src": "arxiv.org/abs/1706.03762"
- },
- "22": {
-  "expect": "meter",
-  "v": "tokens",
-  "title": "Cuộc chat đầy dần",
-  "sentence": "“Luôn trả lời bằng 3 gạch đầu dòng. Giải thích token. Thêm ví dụ. Sửa lại đoạn 2.”",
-  "tokenizer": "o200k_base",
-  "tokens": [
-   [
-    "Lu",
-    52700
-   ],
-   [
-    "ôn",
-    15835
-   ],
-   [
-    " trả",
-    119617
-   ],
-   [
-    " lời",
-    105999
-   ],
-   [
-    " bằng",
-    58539
-   ],
-   [
-    " ",
-    220
-   ],
-   [
-    "3",
-    18
-   ],
-   [
-    " g",
-    329
-   ],
-   [
-    "ạch",
-    60181
-   ],
-   [
-    " đầu",
-    34692
-   ],
-   [
-    " dòng",
-    132011
-   ],
-   [
-    ".",
-    13
-   ],
-   [
-    " Gi",
-    15507
-   ],
-   [
-    "ải",
-    20048
-   ],
-   [
-    " thích",
-    85293
-   ],
-   [
-    " token",
-    6602
-   ],
-   [
-    ".",
-    13
-   ],
-   [
-    " Th",
-    748
-   ],
-   [
-    "êm",
-    14562
-   ],
-   [
-    " ví",
-    14663
-   ],
-   [
-    " dụ",
-    27193
-   ],
-   [
-    ".",
-    13
-   ],
-   [
-    " S",
-    336
-   ],
-   [
-    "ửa",
-    60213
-   ],
-   [
-    " lại",
-    31640
-   ],
-   [
-    " đoạn",
-    144356
-   ],
-   [
-    " ",
-    220
-   ],
-   [
-    "2",
-    17
-   ],
-   [
-    ".",
-    13
-   ]
-  ],
-  "window": 27,
-  "window_label": "Cửa sổ ngữ cảnh (giới hạn)",
-  "drop_label": "Chạm giới hạn: phần đầu bị đẩy ra, kể cả chỉ dẫn ban đầu"
  },
  "25": {
   "expect": "flow",
@@ -612,7 +397,7 @@
       800000
      ]
     ],
-    "color": "#f85050"
+    "color": "#ff7b7b"
    },
    {
     "label": "Gửi bản tóm tắt 2K",
@@ -670,29 +455,6 @@
   "callout_pos": [
    320,
    330
-  ]
- },
- "30": {
-  "expect": "flow",
-  "v": "chat",
-  "title": "Tóm tắt rồi bắt đầu lại",
-  "history": [
-   "Hợp đồng thuê nhà (dài)",
-   "Ý tưởng bài viết"
-  ],
-  "messages": [
-   {
-    "who": "user",
-    "text": "Tóm tắt các quyết định và dữ kiện đến giờ, dưới 200 từ."
-   },
-   {
-    "who": "ai",
-    "text": "Tóm tắt: thuê 12 tháng; cọc 2 tháng; trả nhà sớm mất 1 tháng cọc."
-   },
-   {
-    "who": "note",
-    "text": "→ Mở chat mới, chỉ dán bản tóm tắt này."
-   }
   ]
  },
  "32": {

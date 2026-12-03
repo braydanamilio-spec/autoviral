@@ -336,6 +336,16 @@
         "result": "Read 1240 lines"
        },
        {
+        "tool": "Read",
+        "arg": "ghi-chu-40-luot-chat.md",
+        "result": "Read 860 lines"
+       },
+       {
+        "tool": "Grep",
+        "arg": "\"trả nhà sớm\"",
+        "result": "Found 14 matches"
+       },
+       {
         "say": "Mục 7: trả nhà sớm thì mất một tháng tiền cọc."
        }
       ]
@@ -464,7 +474,16 @@
       "context_left": 91,
       "events": [
        {
-        "say": "Đã nén cuộc trò chuyện thành bản tóm tắt: giữ quyết định và dữ kiện, bỏ phần thừa."
+        "say": "Đã tóm tắt cuộc trò chuyện. Bản tóm tắt giữ lại:"
+       },
+       {
+        "say": "Quyết định: thuê 12 tháng, đặt cọc 2 tháng."
+       },
+       {
+        "say": "Dữ kiện: Mục 7, trả nhà sớm thì mất một tháng cọc."
+       },
+       {
+        "say": "Còn lại: kiểm tra điều khoản gia hạn."
        }
       ]
      }

@@ -341,7 +341,7 @@
      ]
     },
     {
-     "v": "flow",
+     "v": "shot",
      "say": "Cách sửa của Anthropic gọi là truy xuất theo ngữ cảnh. Trước khi nhúng, nhờ một mô hình viết thêm một câu cho biết đoạn đó nằm ở đâu trong tài liệu. Rồi kết hợp tìm theo nghĩa với tìm theo từ khóa BM25.",
      "title": "THÊM NGỮ CẢNH TRƯỚC KHI NHÚNG",
      "nodes": [
@@ -355,7 +355,8 @@
       "viết thêm",
       "kết hợp",
       "từ khóa"
-     ]
+     ],
+     "shot": "ep5-rag-contextual-retrieval"
     },
     {
      "v": "stat",
@@ -459,7 +460,7 @@
      ]
     },
     {
-     "v": "flow",
+     "v": "terminal",
      "say": "Cách tránh lỗi đo lường rất rẻ. Viết 50 câu hỏi thật, ghi lại đoạn đúng cho từng câu. Chạy tìm kiếm, đếm xem bao nhiêu câu có đoạn đúng trong 20 kết quả. Mỗi lần sửa cách cắt, đo lại con số đó.",
      "title": "ĐO TRƯỚC KHI TIN",
      "nodes": [
@@ -468,13 +469,31 @@
       "Đếm tỉ lệ trúng",
       "Sửa rồi đo lại"
      ],
-     "caption": "Giả định: 50 câu đủ để thấy xu hướng",
+     "caption": "Ví dụ minh hoạ: đo lại sau mỗi lần sửa",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "ghi lại",
       "đếm xem",
       "đo lại"
-     ]
+     ],
+     "term": {
+      "title": "python3 — eval",
+      "cwd": "~/rag",
+      "lines": [
+       {
+        "cmd": "python3 eval.py --top-k 20"
+       },
+       {
+        "out": "50 câu hỏi · tìm trúng 43/50 (86%)"
+       },
+       {
+        "cmd": "python3 eval.py --top-k 20 --chunk 400"
+       },
+       {
+        "out": "50 câu hỏi · tìm trúng 46/50 (92%)"
+       }
+      ]
+     }
     },
     {
      "v": "quote",
