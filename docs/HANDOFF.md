@@ -163,3 +163,37 @@ longform = `render/render_long.py`, `render/beats.py`, `render/tts.py`, `render/
 **site-qa 2026-12-03 (free-tools) — MVP live, TODO for later:** `.github/workflows/site-qa.yml` runs after every green site-deploy (or workflow_dispatch, input `langs`). Code `site/qa/` (`checks.js` runs in the page, `site_qa.mjs` drives Playwright, `allow.json` = allowed strings / console noise). MVP = Chromium, 375 px, 15 languages × home, 3 guides, /apps/, 5 tools, account (if enabled), 404: fails on sideways overflow, raw i18n keys / `{{x}}` / undefined, wrong `<html lang>`/dir, console errors. Table in the job summary, artifact `site-qa-chromium` (results.json, summary.md, `shots/site-qa-{vi,en,ar,ja,de}-375.jpg`, failing-page shots). Local dry run of the DOM checks with jsdom works (`NODE_PATH=<jsdom> node` + `window.eval(checks.js)`); browsers can't launch in the sandbox.
 - **TODO (code already written, enable with env `FULL=1`, then tune false positives from one run):** WebKit (`BROWSERS=chromium,webkit`), 1280 px + light theme, tap targets < 24 px, clipped text, off-screen elements, wrong-language detector (English/Vietnamese stopwords per language, external-link citations exempt), canonical/hreflang checks, shared-shell parts + site font + off-token colours, PWA (manifest/icons, SW active, offline page, installability via CDP), then make site-qa a required check.
 - **TODO website:** 404 page is English in all 15 languages (`lang="en"`, no rtl on /ar/) — currently a warning (`lang-404`); localise it (Firebase hosting i18n or path-based strings), then drop `lang-404,dir-404` from `WARN` in `site_qa.mjs`. `/vi/guides/cach-viet-prompt-chatgpt-gemini-claude/` has no hreflang links.
+
+### 11.x Visual kit — what exists, how to use it, gaps (visual-kit session, 2026-12-03)
+**What it does.** Real-UI scenes drawn in PIL (`render/templates/uikit.py`), used by Shorts (`templates/kit.py`) and long-form.
+In production long renders (hf=true) `render/hf_scenes/build.py:kit()` renders each kit panel at N progress steps (two-background
+alpha matte → `assets/kit/s{i}_{k}.png`) and GSAP steps/cross-fades them every ~2 s; title/caption are HTML.
+Expert data visuals (chart, line, stack, donut, code, chat, tokens, tokgroups) are in `render/hf_scenes/expert.py`, applied through an
+overlay file `render/hf_scenes/visuals/<slug>.<lang>.json` keyed by `RL.flatten()` index (chapter cards count!) with an `expect` guard.
+
+**Scene types in long scripts** (`render/long/*.json`, keep `say`, `title`, `beats`, `src`):
+- `"v":"terminal"` + `"term":{"title","cwd","lines":[{"cmd":..},{"out":..}]}` — real commands, real outputs only.
+- `"v":"claudecode"` + `"cc":{"cwd","prompt","events":[{"tool":"Bash|Read|Grep|Update","arg","result"|"diff":[[line,"-|+",text]]},{"say":..}]}`.
+- `"v":"shot"` + `"shot":"<capture id>"` (+ `caption`) — 2x Playwright capture with Ken-Burns + highlight; manifest in `scripts/capture_shots.py`.
+- `"v":"logos"` — real Simple Icons logos on neutral cards (trademark rule: unmodified, no implied partnership; disclaimer in descriptions).
+- Overlay (any script `v`): `{"expect":"<script v>","v":"code|chart|line|stack|donut|chat|tokens|tokgroups", ...}` — see context-windows / agents overlays as examples.
+
+**Pilot: agents.vi** (this commit): 13/29 scenes real visuals (code panels for tool_use JSON / agent loop / prompt-injection README /
+tool descriptions; 0,95ⁿ decay line; 95%→36% bars; 4×/15× bars; token-growth line; context stack; Claude Code fix-a-test,
+Claude Code permission prompt before DROP TABLE; terminal 5-loop agent run). Quote/big-word cards 4/29. PRE 97.6.
+Reference style: context-windows.
+
+**QC facts** (scripts/qc_post.py frame_visual): content zone x90–1830 y130–880; ink = luma ≥140; rows >45% ink = box borders;
+sampled at scene start + min(3.2 s, 80%) then every 7 s → everything must be visible by ~1.5 s (kit first step already shows a
+partly-typed panel: terminal p .75, cc .7, shot .35). Small text = ink-run height <20 px → use ≥34 px. Draft renders skip QC POST:
+use `frames.yml` with `-f qc=true` on a render run to get a POST report (silent drafts fail audio criteria by design).
+
+**Known gaps / next steps**
+1. Lower ~25% of frames above the karaoke is often empty: raise content zone use (bigger panels/charts, y up to ~880).
+2. Quote and chapter cards are still plain; give them a visual (icon/diagram) or cut them to ≤15%.
+3. Apply the agents pilot pattern to caching, rag, tokens (context-windows already ~similar).
+4. qc_pre (longform) still spell-checks code inside terminal/code panels (`cart.py  orders.py`, `zsh`, JSON keys) — skip
+   `term.lines`, `cc.events`, overlay `code` like `hf_scenes/textcheck.py` SKIP does.
+5. Shorts: `render.py` uses kit kinds `terminal`/`claudecode`/`logos` via templates/kit.py (wired, CI-proven in run 47048947364);
+   no HyperFrames path for Shorts yet; `shot` is long-form only.
+6. A voiced (non-draft) render is needed to confirm POST ≥92 for context-windows (voiced 87.9 before the kit/QC fixes).

@@ -426,14 +426,34 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "stat",
+     "v": "claudecode",
      "say": "Và một quy tắc an toàn đơn giản. Hành động không đảo ngược được, như gửi tiền, xóa dữ liệu hay gửi tin nhắn, phải có người xác nhận. Agent đề xuất, con người bấm nút.",
      "value": "NGƯỜI DUYỆT",
      "label": "Hành động không đảo ngược luôn cần người xác nhận",
      "beats": [
       "agent đề"
      ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "title": "NGƯỜI DUYỆT VIỆC KHÔNG ĐẢO NGƯỢC",
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Dọn dữ liệu test cũ trong database",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"SELECT count(*) FROM orders_test\"",
+        "result": "12408"
+       },
+       {
+        "say": "Lệnh tiếp theo xóa dữ liệu và không hoàn tác được. Cần bạn xác nhận trước khi chạy."
+       },
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"DROP TABLE orders_test\"",
+        "result": "Chờ người duyệt: Yes / No"
+       }
+      ]
+     }
     }
    ]
   },
@@ -487,7 +507,7 @@
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
-     "v": "points",
+     "v": "terminal",
      "say": "Muốn thử trong 10 phút? Viết một công cụ nhỏ, ví dụ tra thời tiết. Gửi nó kèm mô tả cho mô hình qua API. Đặt giới hạn 5 vòng. Rồi in ra từng lượt gọi để thấy vòng lặp chạy thế nào.",
      "title": "THỬ NGAY TRONG 10 PHÚT",
      "items": [
@@ -501,7 +521,28 @@
       "giới",
       "in ra"
      ],
-     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+     "term": {
+      "title": "zsh — agent 5 vòng",
+      "cwd": "~/thu-agent",
+      "lines": [
+       {
+        "cmd": "python3 agent.py \"Thời tiết Hà Nội mai thế nào?\""
+       },
+       {
+        "out": "vòng 1  tool_use  get_weather(city=\"Hà Nội\")"
+       },
+       {
+        "out": "vòng 1  kết quả   {\"temp_c\": 31, \"rain\": 0.6}"
+       },
+       {
+        "out": "vòng 2  end_turn  \"Mai 31°C, khả năng mưa 60%.\""
+       },
+       {
+        "out": "xong sau 2/5 vòng · 1.240 token"
+       }
+      ]
+     }
     }
    ]
   },
