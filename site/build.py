@@ -912,27 +912,84 @@ def svg_wrap(w, h, inner, label):
             % (w, h, w, h, esc(label), w, h, w - 2, h - 2, inner)), (w, h)
 
 
+def _tw(s):   # text width in "latin char" units (CJK/Hangul/Thai-wide ≈ 1.8)
+    return sum(1.8 if _cjk(c) else 1.0 for c in s)
+
+
+def flow_wrap(text, n):
+    """Wrap to lines of <= n units; never lets a token overflow (long German/Russian words, Thai/CJK runs are split by character)."""
+    out, cur = [], ""
+    for w in text.split():
+        while _tw(w) > n:                           # token wider than the box: hard split
+            room = n - (_tw(cur) + 1 if cur else 0)
+            if room < 3:
+                out.append(cur); cur = ""; room = n
+            k, wd = 0, 0.0
+            while k < len(w) and wd + _tw(w[k]) <= room - (0 if _cjk(w[k]) else 1):
+                wd += _tw(w[k]); k += 1
+            k = max(k, 1)
+            piece = w[:k] + ("" if _cjk(w[k - 1]) else "-")
+            cur = (cur + " " + piece).strip(); out.append(cur); cur = ""; w = w[k:]
+        if cur and _tw(cur) + 1 + _tw(w) > n:
+            out.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        out.append(cur)
+    return out or [""]
+
+
+FLOW_FS, FLOW_LH, FLOW_CW = 14, 18, 0.6    # font px, line height, avg char width / font size (safe for Latin/Cyrillic)
+
+
+def _flow_badge(cx, cy, num, color):
+    return ('<circle cx="%.0f" cy="%d" r="12" fill="%s"/>' % (cx, cy, color)) + tsp([str(num)], int(cx), cy + 5, 13, 14, "#04121a", "middle", "700")
+
+
 def svg_flow(steps, color, label):
+    """Horizontal flow (>600 px). Each box: badge row on top (own space), text below; all boxes in a row share the tallest height."""
     W, per = 760, 4 if len(steps) > 5 else 5
     rows = [steps[i:i + per] for i in range(0, len(steps), per)]
-    gap, pad = 34, 24
-    bh, parts = 84, []
-    H = pad * 2 + len(rows) * bh + (len(rows) - 1) * 44
+    gap, pad, ip, top = 34, 24, 10, 40               # ip = inner side padding, top = badge band height
+    cols = min(per, len(steps))
+    bw = (W - pad * 2 - gap * (cols - 1)) / cols
+    n = max(6, int((bw - 2 * ip) / (FLOW_FS * FLOW_CW)))
+    wrapped = [[flow_wrap(t, n) for t in row] for row in rows]
+    rh = [top + max(len(l) for l in r) * FLOW_LH + 14 for r in wrapped]
+    H = pad * 2 + sum(rh) + (len(rows) - 1) * 28
+    parts, y = [], pad
     for r, row in enumerate(rows):
-        n = len(row)
-        bw = (W - pad * 2 - gap * (per - 1)) / per
-        y = pad + r * (bh + 44)
-        for i, t in enumerate(row):
+        bh = rh[r]
+        for i, lines in enumerate(wrapped[r]):
             x = pad + i * (bw + gap)
-            num = r * per + i + 1
             parts.append('<rect x="%.0f" y="%d" width="%.0f" height="%d" rx="12" fill="#101a33" stroke="%s" stroke-width="2"/>' % (x, y, bw, bh, color))
-            parts.append('<circle cx="%.0f" cy="%d" r="11" fill="%s"/>' % (x + 16, y + 16, color))
-            parts.append(tsp([str(num)], int(x + 16), y + 21, 12, 14, "#04121a", "middle", "700"))
-            lines = wrap(t, max(8, int(bw / 9.2)), 3)
-            parts.append(tsp(lines, int(x + bw / 2), y + 40 - (len(lines) - 1) * 7, 14, 17, "#e8edf8", "middle"))
-            if i < n - 1:
-                ax = x + bw + 6
-                parts.append('<path d="M%.0f %d h%d m-6 -5 l6 5 l-6 5" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' % (ax, y + bh // 2, gap - 14, color))
+            parts.append(_flow_badge(x + bw / 2, y + 20, r * per + i + 1, color))
+            parts.append(tsp(lines, int(x + bw / 2), y + top + FLOW_FS, FLOW_FS, FLOW_LH, "#e8edf8", "middle"))
+            if i < len(row) - 1:
+                parts.append('<path d="M%.0f %d h%d m-6 -5 l6 5 l-6 5" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' % (x + bw + 6, y + bh // 2, gap - 14, color))
+        y += bh + 28
+    return svg_wrap(W, H, "".join(parts), label)
+
+
+def svg_flow_v(steps, color, label):
+    """Vertical flow for narrow screens (<=600 px): badge column on the left, text column on the right, arrows down."""
+    W, pad, gap, bx = 360, 16, 22, 52                # bx = text start inside the box (badge column)
+    bw = W - pad * 2
+    n = max(8, int((bw - bx - 12) / (FLOW_FS * FLOW_CW)))
+    wrapped = [flow_wrap(t, n) for t in steps]
+    hs = [max(48, len(l) * FLOW_LH + 24) for l in wrapped]
+    H = pad * 2 + sum(hs) + gap * (len(steps) - 1)
+    parts, y = [], pad
+    for i, lines in enumerate(wrapped):
+        h = hs[i]
+        parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="12" fill="#101a33" stroke="%s" stroke-width="2"/>' % (pad, y, bw, h, color))
+        parts.append(_flow_badge(pad + 26, y + h // 2, i + 1, color))
+        ty = y + h // 2 - (len(lines) - 1) * FLOW_LH // 2 + 5
+        parts.append(tsp(lines, pad + bx, ty, FLOW_FS, FLOW_LH, "#e8edf8"))
+        if i < len(steps) - 1:
+            ax = pad + 26
+            parts.append('<path d="M%d %d v%d m-5 -6 l5 6 l5 -6" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' % (ax, y + h + 3, gap - 6, color))
+        y += h + gap
     return svg_wrap(W, H, "".join(parts), label)
 
 
@@ -964,10 +1021,15 @@ def svg_take(title, bullets, color, label):
     return svg_wrap(W, H, "".join(parts), label)
 
 
-def fig_html(lang, slug, n, svg, size, alt, cap):
+def fig_html(lang, slug, n, svg, size, alt, cap, narrow=None):
+    """narrow = (svg, size): stacked variant served at <=600 px via <picture> (flow diagram)."""
     write("img/fig/%s-%s-%d.svg" % (lang, slug, n), svg)
-    return ('<figure class="fig"><img src="/img/fig/%s-%s-%d.svg" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>'
-            % (lang, slug, n, size[0], size[1], esc(alt), esc(cap)))
+    src = ""
+    if narrow:
+        write("img/fig/%s-%s-%dv.svg" % (lang, slug, n), narrow[0])
+        src = '<source media="(max-width:600px)" srcset="/img/fig/%s-%s-%dv.svg" width="%d" height="%d">' % (lang, slug, n, narrow[1][0], narrow[1][1])
+    img = ('<img src="/img/fig/%s-%s-%d.svg" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">' % (lang, slug, n, size[0], size[1], esc(alt)))
+    return '<figure class="fig">%s<figcaption>%s</figcaption></figure>' % (("<picture>%s%s</picture>" % (src, img)) if src else img, esc(cap))
 
 
 # ---------------------------------------------------------------- guide images v2 (real screenshots; scripts/guide_shots.mjs on CI)
@@ -1543,9 +1605,11 @@ def build_article(lang, a):
     steps = [x.strip() for x in tx["flow"].split(">")]
     gl = [tuple(x.split("=", 1)) for x in tx["glance"].split("|")]
     f1, sz1 = svg_flow(steps, color, "flow")
+    f1v, sz1v = svg_flow_v(steps, color, "flow")
     f2, sz2 = svg_glance(gl, color, "glance")
     figs["{{fig1}}"] = fig_html(lang, a["slug"], 1, f1.replace('aria-label="flow"', 'aria-label="%s"' % esc(a["title"])), sz1,
-                                "%s %s: %s" % (s["fig1_alt"], a["title"], " → ".join(steps)), s["fig1_cap"])
+                                "%s %s: %s" % (s["fig1_alt"], a["title"], " → ".join(steps)), s["fig1_cap"],
+                                (f1v.replace('aria-label="flow"', 'aria-label="%s"' % esc(a["title"])), sz1v))
     figs["{{fig2}}"] = fig_html(lang, a["slug"], 2, f2.replace('aria-label="glance"', 'aria-label="%s"' % esc(a["title"])), sz2,
                                 "%s %s" % (s["fig2_alt"], "; ".join("%s: %s" % kv for kv in gl)), s["fig2_cap"])
     marks = []
