@@ -28,7 +28,7 @@
     "Optional: generate the AI voice with your Gemini key (recorded into the video, captions follow it) or upload your own voice-over.",
     "Render the video (it records in real time), then download it plus the SRT captions and the script JSON."
    ],
-   "method": "The script is split into blocks and sentences, then into scenes of at most 7 seconds. Each word gets a duration from its length, digits and punctuation pauses at a per-language speaking rate (for example 2.7 words per second in English, 3.3 syllables per second in Vietnamese, characters per second in Japanese and Thai), divided by your speed setting. A browser voice can measure each scene instead, and an uploaded voice-over rescales the whole timeline. Each scene gets a visual beat in every window of at most 2.5 seconds, placed on the strongest spoken keyword (long words, numbers, names) and topped up so no gap exceeds 3 seconds. Captions are cut into cues of at most two lines, breaking at punctuation and at the measured line width. Frames are drawn on a canvas (1080×1920 or 1920×1080 design size) and recorded with the browser's MediaRecorder: MP4 where the browser supports it (Safari, recent Chrome), otherwise WebM. Limits: timing is an estimate, not forced alignment; recording runs in real time and stops if the tab is hidden; built-in browser voices cannot be recorded; very long scripts may be slow on old phones.",
+   "method": "The script is split into blocks and sentences, then into scenes of at most 7 seconds. Each word gets a duration from its length, digits and punctuation pauses at a per-language speaking rate (for example 2.7 words per second in English, 3.3 syllables per second in Vietnamese, characters per second in Japanese and Thai), divided by your speed setting. A browser voice can measure each scene instead, and an uploaded voice-over rescales the whole timeline. Each scene gets a visual beat in every window of at most 2.5 seconds, placed on the strongest spoken keyword (long words, numbers, names) and topped up so no gap exceeds 3 seconds. Captions are cut into cues of at most two lines, breaking at punctuation and at the measured line width. Frames are drawn on a canvas (1080×1920 or 1920×1080 design size) and recorded with the browser's MediaRecorder: MP4 where the browser supports it (Safari, recent Chrome), otherwise WebM. With the AI voice (Gemini TTS, your own key) each scene is spoken separately, trimmed, measured and set to about −16 dBFS, and the scene is timed to its clip. Limits: inside a scene, word timing is spread by length, not forced alignment; recording runs in real time and stops if the tab is hidden; built-in browser voices cannot be recorded; very long scripts may be slow on old phones.",
    "faq": [
     [
      "Is it really free, and is my script uploaded?",
@@ -68,7 +68,7 @@
     "Không bắt buộc: tạo giọng AI bằng khóa Gemini của bạn (được ghi vào video, phụ đề chạy theo giọng) hoặc tải lên tệp giọng đọc của bạn.",
     "Xuất video (ghi theo thời gian thực), rồi tải video cùng phụ đề SRT và JSON kịch bản."
    ],
-   "method": "Kịch bản được chia thành khối và câu, rồi thành cảnh dài tối đa 7 giây. Mỗi từ có thời lượng tính theo độ dài, chữ số và chỗ ngắt câu, với tốc độ đọc riêng cho từng ngôn ngữ (ví dụ 2,7 từ/giây tiếng Anh, 3,3 âm tiết/giây tiếng Việt, ký tự/giây với tiếng Nhật và tiếng Thái), chia cho tốc độ bạn chọn. Giọng của trình duyệt có thể đo thật từng cảnh, còn tệp giọng đọc tải lên sẽ co giãn toàn bộ dòng thời gian. Mỗi cảnh có một nhịp hình ảnh trong mỗi khoảng tối đa 2,5 giây, đặt vào từ khóa nổi bật nhất đang được đọc (từ dài, con số, tên riêng) và được bổ sung để không khoảng nào quá 3 giây. Phụ đề được cắt thành từng đoạn tối đa hai dòng, ngắt ở dấu câu và theo bề rộng đo được. Khung hình được vẽ trên canvas (kích thước thiết kế 1080×1920 hoặc 1920×1080) và ghi bằng MediaRecorder của trình duyệt: MP4 nếu trình duyệt hỗ trợ (Safari, Chrome mới), nếu không thì WebM. Giới hạn: thời gian là ước tính, không phải căn chỉnh cưỡng bức; ghi theo thời gian thực và dừng nếu thẻ bị ẩn; không ghi được giọng có sẵn của trình duyệt; kịch bản rất dài có thể chậm trên điện thoại cũ.",
+   "method": "Kịch bản được chia thành khối và câu, rồi thành cảnh dài tối đa 7 giây. Mỗi từ có thời lượng tính theo độ dài, chữ số và chỗ ngắt câu, với tốc độ đọc riêng cho từng ngôn ngữ (ví dụ 2,7 từ/giây tiếng Anh, 3,3 âm tiết/giây tiếng Việt, ký tự/giây với tiếng Nhật và tiếng Thái), chia cho tốc độ bạn chọn. Giọng của trình duyệt có thể đo thật từng cảnh, còn tệp giọng đọc tải lên sẽ co giãn toàn bộ dòng thời gian. Mỗi cảnh có một nhịp hình ảnh trong mỗi khoảng tối đa 2,5 giây, đặt vào từ khóa nổi bật nhất đang được đọc (từ dài, con số, tên riêng) và được bổ sung để không khoảng nào quá 3 giây. Phụ đề được cắt thành từng đoạn tối đa hai dòng, ngắt ở dấu câu và theo bề rộng đo được. Khung hình được vẽ trên canvas (kích thước thiết kế 1080×1920 hoặc 1920×1080) và ghi bằng MediaRecorder của trình duyệt: MP4 nếu trình duyệt hỗ trợ (Safari, Chrome mới), nếu không thì WebM. Với giọng AI (Gemini TTS, khóa của bạn), mỗi cảnh được đọc riêng, cắt khoảng lặng, đo độ dài và chỉnh mức về khoảng −16 dBFS, rồi cảnh được căn theo đúng đoạn giọng đó. Giới hạn: bên trong mỗi cảnh, thời gian từng từ được chia theo độ dài, không phải căn chỉnh cưỡng bức; ghi theo thời gian thực và dừng nếu thẻ bị ẩn; không ghi được giọng có sẵn của trình duyệt; kịch bản rất dài có thể chậm trên điện thoại cũ.",
    "faq": [
     [
      "Có thật miễn phí không, kịch bản có bị tải lên không?",
@@ -115,12 +115,9 @@
    "f_paste": "Chatbot reply (JSON)",
    "b_paste": "Use this reply",
    "f_model": "Gemini model",
-   "f_key": "Your Gemini API key",
-   "f_remember": "Remember the key on this device (localStorage)",
    "key_note": "Your key goes only from your browser to Google, never to us. Unless you tick the box it is kept only until you close the tab. On the free tier Google may use prompts to improve its products. Free key:",
    "key_price": "free tier and limits",
    "b_gen": "Write script with Gemini",
-   "b_forget": "Forget key",
    "f_script": "Script (edit freely)",
    "syn_h": "Script syntax",
    "syn": "# Chapter title          -> chapter card + label on top\nBlank line               -> new block (long blocks are split into scenes of 7 s or less)\n[icon: rocket]           -> concept icon (list below)\n[chart: A=12; B=30 | unit | source]   -> bar chart, axis from 0, source shown\n[stat: 73% | label | source]           -> big number that counts up\n[code: bash] ... [/code]               -> code panel, lines typed on the beats",
@@ -157,8 +154,6 @@
    "m_copied": "Prompt copied. Paste the chatbot's JSON reply below.",
    "m_json_ok": "Reply converted into an editable script.",
    "e_json": "That is not the JSON we asked for. Copy the whole reply, including the braces.",
-   "m_forgot": "Key removed from this device.",
-   "e_key": "Paste your Gemini API key first.",
    "m_wait": "Writing… (usually 5–20 s)",
    "m_gen_ok": "Script ready. Check every fact and number before you render.",
    "e_gen": "Gemini returned an error:",
@@ -191,8 +186,6 @@
    "m_webm": "WebM plays in Chrome and uploads to YouTube; for Instagram or iPhone, render in Safari (MP4) or convert it.",
    "s4": "Preview",
    "s5": "Export",
-   "f_consent": "Your text is sent directly from your browser to Google; we never see it. I understand.",
-   "e_consent": "Tick the notice first: your text goes from your browser to Google.",
    "b_next": "Next",
    "b_prev": "Back",
    "tl_l": "Timeline: scenes and beats (click to jump)",
@@ -215,7 +208,7 @@
    "m_tts_ok": "AI voice ready ({d} s). It plays in the preview and is recorded into the video.",
    "m_tts_wait": "Rate limit reached, waiting {s} s…",
    "e_tts": "AI voice failed: {e}",
-   "e_needkey": "Add your Gemini key and tick the notice in step 1 (Optional: your own AI key) first.",
+   "e_needkey": "Connect your Gemini key in {k} first.",
    "m_tts_stale": "The script changed after the AI voice was made. Generate it again to keep voice and captions in sync.",
    "tts_cost": "About {c} for this voice on the paid tier ({n} scenes, about {s} s of audio).",
    "bv_h": "Browser voice (preview only) or your own recording",
@@ -233,7 +226,10 @@
    "q_loud": "Voice level about {l} dBFS RMS, peak {p} dBFS (target −20 to −14, peak at most −1).",
    "q_loud_bad": "Voice level {l} dBFS RMS, peak {p} dBFS: aim for −20 to −14 dBFS RMS and a peak of at most −1 dBFS.",
    "q_src": "Every chart and stat names its source.",
-   "q_nosrc": "{n} chart or stat without a source: add one."
+   "q_nosrc": "{n} chart or stat without a source: add one.",
+   "b_keys": "AI connections",
+   "g_on": "Gemini is connected. Your text goes from your browser straight to Google; we never see it.",
+   "g_off": "Gemini is not connected. Open {k}, paste your key and tick the notice. Without a key, the template mode works fully."
   },
   "vi": {
    "steps_l": "Các bước",
@@ -256,12 +252,9 @@
    "f_paste": "Câu trả lời của chatbot (JSON)",
    "b_paste": "Dùng câu trả lời này",
    "f_model": "Mô hình Gemini",
-   "f_key": "Khóa Gemini API của bạn",
-   "f_remember": "Nhớ khóa trên thiết bị này (localStorage)",
    "key_note": "Khóa chỉ đi từ trình duyệt của bạn tới Google, không bao giờ tới chúng tôi. Nếu không đánh dấu ô trên, khóa chỉ được giữ tới khi bạn đóng thẻ. Ở gói miễn phí, Google có thể dùng câu lệnh để cải thiện sản phẩm. Lấy khóa miễn phí:",
    "key_price": "gói miễn phí và giới hạn",
    "b_gen": "Viết kịch bản bằng Gemini",
-   "b_forget": "Xóa khóa",
    "f_script": "Kịch bản (sửa thoải mái)",
    "syn_h": "Cú pháp kịch bản",
    "syn": "# Tên chương             -> thẻ chương + nhãn phía trên\nDòng trống               -> khối mới (khối dài được chia thành cảnh tối đa 7 giây)\n[icon: rocket]           -> biểu tượng khái niệm (danh sách bên dưới)\n[chart: A=12; B=30 | đơn vị | nguồn]   -> biểu đồ cột, trục từ 0, có ghi nguồn\n[stat: 73% | nhãn | nguồn]             -> con số lớn chạy đếm\n[code: bash] ... [/code]               -> khung code, từng dòng hiện theo nhịp",
@@ -298,8 +291,6 @@
    "m_copied": "Đã sao chép câu lệnh. Dán câu trả lời JSON của chatbot vào ô bên dưới.",
    "m_json_ok": "Đã chuyển câu trả lời thành kịch bản có thể sửa.",
    "e_json": "Đây không phải JSON như yêu cầu. Hãy sao chép toàn bộ câu trả lời, kể cả dấu ngoặc nhọn.",
-   "m_forgot": "Đã xóa khóa khỏi thiết bị này.",
-   "e_key": "Hãy dán khóa Gemini API trước.",
    "m_wait": "Đang viết… (thường 5–20 giây)",
    "m_gen_ok": "Kịch bản đã sẵn sàng. Hãy kiểm tra mọi thông tin và con số trước khi xuất.",
    "e_gen": "Gemini báo lỗi:",
@@ -332,8 +323,6 @@
    "m_webm": "WebM phát được trên Chrome và tải lên YouTube được; với Instagram hoặc iPhone, hãy xuất bằng Safari (MP4) hoặc chuyển đổi định dạng.",
    "s4": "Xem trước",
    "s5": "Xuất",
-   "f_consent": "Văn bản của bạn được gửi thẳng từ trình duyệt tới Google; chúng tôi không bao giờ thấy nó. Tôi hiểu.",
-   "e_consent": "Hãy đánh dấu ô thông báo trước: văn bản sẽ đi từ trình duyệt của bạn tới Google.",
    "b_next": "Tiếp",
    "b_prev": "Quay lại",
    "tl_l": "Dòng thời gian: cảnh và nhịp (bấm để nhảy tới)",
@@ -356,7 +345,7 @@
    "m_tts_ok": "Giọng AI đã sẵn sàng ({d} giây). Giọng phát trong bản xem trước và được ghi vào video.",
    "m_tts_wait": "Đã chạm giới hạn tốc độ, chờ {s} giây…",
    "e_tts": "Tạo giọng AI thất bại: {e}",
-   "e_needkey": "Hãy nhập khóa Gemini và đánh dấu ô thông báo ở bước 1 (Tùy chọn: khóa AI của riêng bạn) trước.",
+   "e_needkey": "Hãy kết nối khóa Gemini trong {k} trước.",
    "m_tts_stale": "Kịch bản đã đổi sau khi tạo giọng AI. Hãy tạo lại để giọng và phụ đề khớp nhau.",
    "tts_cost": "Khoảng {c} cho giọng này ở gói trả phí ({n} cảnh, khoảng {s} giây âm thanh).",
    "bv_h": "Giọng trình duyệt (chỉ để nghe thử) hoặc bản ghi của bạn",
@@ -374,7 +363,10 @@
    "q_loud": "Mức giọng khoảng {l} dBFS RMS, đỉnh {p} dBFS (mục tiêu −20 đến −14, đỉnh tối đa −1).",
    "q_loud_bad": "Mức giọng {l} dBFS RMS, đỉnh {p} dBFS: nên ở khoảng −20 đến −14 dBFS RMS và đỉnh tối đa −1 dBFS.",
    "q_src": "Mọi biểu đồ và số liệu đều ghi nguồn.",
-   "q_nosrc": "{n} biểu đồ hoặc số liệu chưa có nguồn: hãy thêm nguồn."
+   "q_nosrc": "{n} biểu đồ hoặc số liệu chưa có nguồn: hãy thêm nguồn.",
+   "b_keys": "Kết nối AI",
+   "g_on": "Đã kết nối Gemini. Văn bản đi thẳng từ trình duyệt của bạn tới Google; chúng tôi không bao giờ thấy nó.",
+   "g_off": "Chưa kết nối Gemini. Mở {k}, dán khóa và đánh dấu ô thông báo. Không có khóa, chế độ mẫu vẫn dùng đầy đủ."
   }
  }
 }

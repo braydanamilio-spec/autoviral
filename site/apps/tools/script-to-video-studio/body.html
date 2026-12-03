@@ -32,14 +32,11 @@
     <div class="row"><button class="btn" type="button" id="bPaste">{{b_paste}}</button></div>
    </div>
    <div class="svs-pane" data-pane="key" hidden>
-    <div class="grid g2" style="gap:0 12px">
-     <div><label for="gmodel">{{f_model}}</label><input id="gmodel" value="gemini-3.8-flash" spellcheck="false" autocomplete="off"></div>
-     <div><label for="gkey">{{f_key}}</label><input id="gkey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"></div>
-    </div>
-    <label class="svs-ck"><input type="checkbox" id="consent"> {{f_consent}}</label>
-    <label class="svs-ck"><input type="checkbox" id="remember"> {{f_remember}}</label>
+    <p class="small" id="kStat" role="status" aria-live="polite"></p>
+    <div class="row"><button class="btn sm" type="button" data-keys="gemini">{{b_keys}}</button></div>
+    <label for="gmodel">{{f_model}}</label><input id="gmodel" value="gemini-3.8-flash" spellcheck="false" autocomplete="off">
     <p class="note">{{key_note}} <a href="https://aistudio.google.com/apikey" rel="noopener">aistudio.google.com/apikey</a> · <a href="https://aistudio.google.com/docs/pricing" rel="noopener">{{key_price}}</a></p>
-    <div class="row"><button class="btn" type="button" id="bGen" disabled>{{b_gen}}</button><button class="btn sm" type="button" id="bTest" disabled>{{b_test}}</button><button class="btn sm" type="button" id="bForget">{{b_forget}}</button></div>
+    <div class="row"><button class="btn" type="button" id="bGen" disabled>{{b_gen}}</button><button class="btn sm" type="button" id="bTest" disabled>{{b_test}}</button></div>
     <p class="small" id="testMsg" role="status" aria-live="polite"></p>
     <p class="small" id="costL"></p>
    </div>

@@ -107,6 +107,7 @@
   "d_p_langs": "Sprache",
   "d_p_empty": "Nichts gefunden.",
   "d_quick": "Schnell öffnen",
+  "d_next": "Weiter mit",
   "k_title": "KI-Verbindungen",
   "k_intro": "Optional. Jedes Tool funktioniert ohne Schlüssel; mit eigenem Schlüssel bieten manche Tools einen KI-Modus ✦.",
   "k_key": "API-Schlüssel",
@@ -1018,7 +1019,7 @@
      "Optional: Erzeuge die KI-Stimme mit deinem Gemini-Schlüssel (wird ins Video aufgenommen, die Untertitel folgen ihr) oder lade deinen eigenen Sprechertext hoch.",
      "Rendere das Video (die Aufnahme läuft in Echtzeit) und lade es dann mit den SRT-Untertiteln und dem Skript-JSON herunter."
     ],
-    "method": "Das Skript wird in Blöcke und Sätze geteilt, dann in Szenen von höchstens 7 Sekunden. Jedes Wort bekommt eine Dauer aus Länge, Ziffern und Satzzeichenpausen bei einer Sprechgeschwindigkeit pro Sprache (zum Beispiel 2,7 Wörter pro Sekunde auf Englisch, 3,3 Silben pro Sekunde auf Vietnamesisch, Zeichen pro Sekunde auf Japanisch und Thai), geteilt durch deine Tempo-Einstellung. Eine Browserstimme kann stattdessen jede Szene messen, und ein hochgeladener Sprechertext skaliert die ganze Zeitachse. Jede Szene bekommt in jedem Fenster von höchstens 2,5 Sekunden einen visuellen Akzent, gesetzt auf das stärkste gesprochene Schlüsselwort (lange Wörter, Zahlen, Namen) und so ergänzt, dass keine Lücke länger als 3 Sekunden ist. Untertitel werden in Einblendungen von höchstens zwei Zeilen geteilt, umbrochen an Satzzeichen und an der gemessenen Zeilenbreite. Die Bilder werden auf ein Canvas gezeichnet (Designgröße 1080×1920 oder 1920×1080) und mit dem MediaRecorder des Browsers aufgenommen: MP4, wo der Browser es kann (Safari, aktuelles Chrome), sonst WebM. Grenzen: Das Timing ist eine Schätzung, keine erzwungene Ausrichtung; die Aufnahme läuft in Echtzeit und stoppt, wenn der Tab verborgen ist; eingebaute Browserstimmen lassen sich nicht aufnehmen; sehr lange Skripte können auf alten Handys langsam sein.",
+    "method": "Das Skript wird in Blöcke und Sätze geteilt, dann in Szenen von höchstens 7 Sekunden. Jedes Wort bekommt eine Dauer aus Länge, Ziffern und Satzzeichenpausen bei einer Sprechgeschwindigkeit pro Sprache (zum Beispiel 2,7 Wörter pro Sekunde auf Englisch, 3,3 Silben pro Sekunde auf Vietnamesisch, Zeichen pro Sekunde auf Japanisch und Thai), geteilt durch deine Tempo-Einstellung. Eine Browserstimme kann stattdessen jede Szene messen, und ein hochgeladener Sprechertext skaliert die ganze Zeitachse. Jede Szene bekommt in jedem Fenster von höchstens 2,5 Sekunden einen visuellen Akzent, gesetzt auf das stärkste gesprochene Schlüsselwort (lange Wörter, Zahlen, Namen) und so ergänzt, dass keine Lücke länger als 3 Sekunden ist. Untertitel werden in Einblendungen von höchstens zwei Zeilen geteilt, umbrochen an Satzzeichen und an der gemessenen Zeilenbreite. Die Bilder werden auf ein Canvas gezeichnet (Designgröße 1080×1920 oder 1920×1080) und mit dem MediaRecorder des Browsers aufgenommen: MP4, wo der Browser es kann (Safari, aktuelles Chrome), sonst WebM. Mit der KI-Stimme (Gemini TTS, Ihr eigener Schlüssel) wird jede Szene einzeln gesprochen, beschnitten, gemessen und auf etwa −16 dBFS gebracht, und die Szene richtet sich nach ihrem Clip. Grenzen: Innerhalb einer Szene wird das Wort-Timing nach Länge verteilt, keine erzwungene Ausrichtung; die Aufnahme läuft in Echtzeit und stoppt, wenn der Tab verborgen ist; eingebaute Browserstimmen lassen sich nicht aufnehmen; sehr lange Skripte können auf alten Handys langsam sein.",
     "faq": [
      [
       "Ist das wirklich kostenlos, und wird mein Skript hochgeladen?",
@@ -1063,12 +1064,9 @@
     "f_paste": "Antwort des Chatbots (JSON)",
     "b_paste": "Diese Antwort verwenden",
     "f_model": "Gemini-Modell",
-    "f_key": "Dein Gemini-API-Schlüssel",
-    "f_remember": "Schlüssel auf diesem Gerät merken (localStorage)",
     "key_note": "Dein Schlüssel geht nur von deinem Browser an Google, nie an uns. Ohne Häkchen bleibt er nur gespeichert, bis du den Tab schließt. Im kostenlosen Tarif kann Google Prompts zur Verbesserung seiner Produkte nutzen. Kostenloser Schlüssel:",
     "key_price": "kostenloser Tarif und Limits",
     "b_gen": "Skript mit Gemini schreiben",
-    "b_forget": "Schlüssel vergessen",
     "f_script": "Skript (frei bearbeitbar)",
     "syn_h": "Skript-Syntax",
     "syn": "# Chapter title          -> Kapitelkarte + Label oben\nLeerzeile                -> neuer Block (lange Blöcke werden in Szenen bis 7 s geteilt)\n[icon: rocket]           -> Konzept-Icon (Liste unten)\n[chart: A=12; B=30 | unit | source]   -> Balkendiagramm, Achse ab 0, Quelle wird angezeigt\n[stat: 73% | label | source]           -> große Zahl, die hochzählt\n[code: bash] ... [/code]               -> Code-Panel, Zeilen im Takt getippt",
@@ -1105,8 +1103,6 @@
     "m_copied": "Prompt kopiert. Füge die JSON-Antwort des Chatbots unten ein.",
     "m_json_ok": "Antwort in ein bearbeitbares Skript umgewandelt.",
     "e_json": "Das ist nicht das JSON, das wir angefragt haben. Kopiere die ganze Antwort, mit den geschweiften Klammern.",
-    "m_forgot": "Schlüssel von diesem Gerät entfernt.",
-    "e_key": "Füge zuerst deinen Gemini-API-Schlüssel ein.",
     "m_wait": "Schreibe… (meist 5–20 s)",
     "m_gen_ok": "Skript fertig. Prüfe jeden Fakt und jede Zahl, bevor du renderst.",
     "e_gen": "Gemini hat einen Fehler gemeldet:",
@@ -1139,8 +1135,6 @@
     "m_webm": "WebM läuft in Chrome und lässt sich auf YouTube hochladen; für Instagram oder iPhone renderst du in Safari (MP4) oder konvertierst die Datei.",
     "s4": "Vorschau",
     "s5": "Export",
-    "f_consent": "Dein Text wird direkt von deinem Browser an Google gesendet; wir sehen ihn nie. Ich habe das verstanden.",
-    "e_consent": "Bestätige zuerst den Hinweis: Dein Text geht von deinem Browser an Google.",
     "b_next": "Weiter",
     "b_prev": "Zurück",
     "tl_l": "Zeitleiste: Szenen und Beats (zum Springen klicken)",
@@ -1163,7 +1157,7 @@
     "m_tts_ok": "KI-Stimme fertig ({d} s). Sie läuft in der Vorschau und wird ins Video aufgenommen.",
     "m_tts_wait": "Anfragelimit erreicht, warte {s} s…",
     "e_tts": "KI-Stimme fehlgeschlagen: {e}",
-    "e_needkey": "Füge zuerst deinen Gemini-Schlüssel hinzu und hake den Hinweis in Schritt 1 ab (Optional: eigener KI-Schlüssel).",
+    "e_needkey": "Verbinden Sie zuerst Ihren Gemini-Schlüssel unter {k}.",
     "m_tts_stale": "Das Skript wurde geändert, nachdem die KI-Stimme erstellt wurde. Erzeuge sie neu, damit Stimme und Untertitel synchron bleiben.",
     "tts_cost": "Etwa {c} für diese Stimme im kostenpflichtigen Tarif ({n} Szenen, etwa {s} s Audio).",
     "bv_h": "Browserstimme (nur Vorschau) oder deine eigene Aufnahme",
@@ -1181,7 +1175,10 @@
     "q_loud": "Stimmpegel etwa {l} dBFS RMS, Spitze {p} dBFS (Ziel −20 bis −14, Spitze höchstens −1).",
     "q_loud_bad": "Stimmpegel {l} dBFS RMS, Spitze {p} dBFS: Ziel sind −20 bis −14 dBFS RMS und eine Spitze von höchstens −1 dBFS.",
     "q_src": "Jedes Diagramm und jede Kennzahl nennt ihre Quelle.",
-    "q_nosrc": "{n} Diagramm oder Kennzahl ohne Quelle: Füge eine hinzu."
+    "q_nosrc": "{n} Diagramm oder Kennzahl ohne Quelle: Füge eine hinzu.",
+    "b_keys": "KI-Verbindungen",
+    "g_on": "Gemini ist verbunden. Ihr Text geht direkt von Ihrem Browser an Google; wir sehen ihn nie.",
+    "g_off": "Gemini ist nicht verbunden. Öffnen Sie {k}, fügen Sie Ihren Schlüssel ein und bestätigen Sie den Hinweis. Ohne Schlüssel funktioniert der Vorlagenmodus vollständig."
    }
   },
   "muse-model-compare": {

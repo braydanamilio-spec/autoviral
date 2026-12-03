@@ -107,6 +107,7 @@
   "d_p_langs": "Lingua",
   "d_p_empty": "Nessun risultato.",
   "d_quick": "Apertura rapida",
+  "d_next": "Continua con",
   "k_title": "Connessioni IA",
   "k_intro": "Facoltativo. Ogni strumento funziona senza chiave; con la tua chiave alcuni strumenti aggiungono una modalità IA ✦.",
   "k_key": "Chiave API",
@@ -1018,7 +1019,7 @@
      "Facoltativo: genera la voce IA con la tua chiave Gemini (registrata nel video, i sottotitoli la seguono) o carica la tua voce fuori campo.",
      "Crea il video (si registra in tempo reale), poi scaricalo insieme ai sottotitoli SRT e al JSON del copione."
     ],
-    "method": "Il copione viene diviso in blocchi e frasi, poi in scene di massimo 7 secondi. Ogni parola riceve una durata in base a lunghezza, cifre e pause di punteggiatura, a una velocità di lettura propria di ogni lingua (per esempio 2,7 parole al secondo in inglese, 3,3 sillabe al secondo in vietnamita, caratteri al secondo in giapponese e thailandese), divisa per la velocità che imposti. In alternativa una voce del browser può misurare ogni scena, e una voce fuori campo caricata riscala l'intera timeline. Ogni scena riceve un elemento visivo in ogni finestra di massimo 2,5 secondi, posto sulla parola chiave pronunciata più forte (parole lunghe, numeri, nomi) e integrato in modo che nessuna pausa superi i 3 secondi. I sottotitoli sono tagliati in blocchi di massimo due righe, spezzati alla punteggiatura e in base alla larghezza misurata della riga. I fotogrammi sono disegnati su un canvas (dimensione di progetto 1080×1920 o 1920×1080) e registrati con il MediaRecorder del browser: MP4 se il browser lo supporta (Safari, Chrome recente), altrimenti WebM. Limiti: il ritmo è una stima, non un allineamento forzato; la registrazione avviene in tempo reale e si ferma se la scheda viene nascosta; le voci integrate del browser non si possono registrare; i copioni molto lunghi possono essere lenti sui telefoni vecchi.",
+    "method": "Il copione viene diviso in blocchi e frasi, poi in scene di massimo 7 secondi. Ogni parola riceve una durata in base a lunghezza, cifre e pause di punteggiatura, a una velocità di lettura propria di ogni lingua (per esempio 2,7 parole al secondo in inglese, 3,3 sillabe al secondo in vietnamita, caratteri al secondo in giapponese e thailandese), divisa per la velocità che imposti. In alternativa una voce del browser può misurare ogni scena, e una voce fuori campo caricata riscala l'intera timeline. Ogni scena riceve un elemento visivo in ogni finestra di massimo 2,5 secondi, posto sulla parola chiave pronunciata più forte (parole lunghe, numeri, nomi) e integrato in modo che nessuna pausa superi i 3 secondi. I sottotitoli sono tagliati in blocchi di massimo due righe, spezzati alla punteggiatura e in base alla larghezza misurata della riga. I fotogrammi sono disegnati su un canvas (dimensione di progetto 1080×1920 o 1920×1080) e registrati con il MediaRecorder del browser: MP4 se il browser lo supporta (Safari, Chrome recente), altrimenti WebM. Con la voce IA (Gemini TTS, la tua chiave), ogni scena viene letta separatamente, rifilata, misurata e portata a circa −16 dBFS, e la scena segue la durata della sua clip. Limiti: all'interno di una scena il ritmo delle parole è distribuito in base alla lunghezza, non è un allineamento forzato; la registrazione avviene in tempo reale e si ferma se la scheda viene nascosta; le voci integrate del browser non si possono registrare; i copioni molto lunghi possono essere lenti sui telefoni vecchi.",
     "faq": [
      [
       "È davvero gratis? Il mio copione viene caricato?",
@@ -1063,12 +1064,9 @@
     "f_paste": "Risposta del chatbot (JSON)",
     "b_paste": "Usa questa risposta",
     "f_model": "Modello Gemini",
-    "f_key": "La tua chiave API Gemini",
-    "f_remember": "Ricorda la chiave su questo dispositivo (localStorage)",
     "key_note": "La tua chiave va solo dal tuo browser a Google, mai a noi. Se non spunti la casella, resta salvata solo finché non chiudi la scheda. Nel piano gratuito Google può usare i prompt per migliorare i suoi prodotti. Chiave gratuita:",
     "key_price": "piano gratuito e limiti",
     "b_gen": "Scrivi il copione con Gemini",
-    "b_forget": "Dimentica chiave",
     "f_script": "Copione (modificalo liberamente)",
     "syn_h": "Sintassi del copione",
     "syn": "# Titolo del capitolo     -> scheda capitolo + etichetta in alto\nRiga vuota               -> nuovo blocco (quelli lunghi diventano scene di 7 s o meno)\n[icon: rocket]           -> icona del concetto (elenco sotto)\n[chart: A=12; B=30 | unit | source]   -> grafico a barre, asse da 0, fonte visibile\n[stat: 73% | label | source]           -> numero grande che sale contando\n[code: bash] ... [/code]               -> pannello di codice, righe digitate sui ritmi",
@@ -1105,8 +1103,6 @@
     "m_copied": "Prompt copiato. Incolla qui sotto la risposta JSON del chatbot.",
     "m_json_ok": "Risposta convertita in un copione modificabile.",
     "e_json": "Questo non è il JSON richiesto. Copia l'intera risposta, parentesi graffe comprese.",
-    "m_forgot": "Chiave rimossa da questo dispositivo.",
-    "e_key": "Incolla prima la tua chiave API Gemini.",
     "m_wait": "Scrittura in corso… (di solito 5–20 s)",
     "m_gen_ok": "Copione pronto. Controlla ogni fatto e ogni numero prima di creare il video.",
     "e_gen": "Gemini ha restituito un errore:",
@@ -1139,8 +1135,6 @@
     "m_webm": "WebM si riproduce in Chrome e si carica su YouTube; per Instagram o iPhone, crea il video in Safari (MP4) o convertilo.",
     "s4": "Anteprima",
     "s5": "Esporta",
-    "f_consent": "Il tuo testo viene inviato direttamente dal tuo browser a Google; noi non lo vediamo mai. Ho capito.",
-    "e_consent": "Prima spunta l'avviso: il tuo testo va dal tuo browser a Google.",
     "b_next": "Avanti",
     "b_prev": "Indietro",
     "tl_l": "Timeline: scene e momenti (clicca per saltare)",
@@ -1163,7 +1157,7 @@
     "m_tts_ok": "Voce IA pronta ({d} s). Si sente nell'anteprima e viene registrata nel video.",
     "m_tts_wait": "Limite di richieste raggiunto, attendo {s} s…",
     "e_tts": "Voce IA non riuscita: {e}",
-    "e_needkey": "Prima aggiungi la tua chiave Gemini e spunta l'avviso nel passaggio 1 (Facoltativo: la tua chiave IA).",
+    "e_needkey": "Collega prima la tua chiave Gemini in {k}.",
     "m_tts_stale": "Lo script è cambiato dopo la creazione della voce IA. Generala di nuovo per tenere voce e sottotitoli sincronizzati.",
     "tts_cost": "Circa {c} per questa voce nel piano a pagamento ({n} scene, circa {s} s di audio).",
     "bv_h": "Voce del browser (solo anteprima) o la tua registrazione",
@@ -1181,7 +1175,10 @@
     "q_loud": "Livello della voce circa {l} dBFS RMS, picco {p} dBFS (obiettivo da −20 a −14, picco al massimo −1).",
     "q_loud_bad": "Livello della voce {l} dBFS RMS, picco {p} dBFS: punta a −20/−14 dBFS RMS e a un picco di al massimo −1 dBFS.",
     "q_src": "Ogni grafico e dato cita la sua fonte.",
-    "q_nosrc": "{n} grafico o dato senza fonte: aggiungine una."
+    "q_nosrc": "{n} grafico o dato senza fonte: aggiungine una.",
+    "b_keys": "Connessioni IA",
+    "g_on": "Gemini è connesso. Il tuo testo va direttamente dal tuo browser a Google; noi non lo vediamo mai.",
+    "g_off": "Gemini non è connesso. Apri {k}, incolla la tua chiave e spunta l'avviso. Senza chiave, la modalità modello funziona completamente."
    }
   },
   "muse-model-compare": {

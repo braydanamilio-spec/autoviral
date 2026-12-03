@@ -107,6 +107,7 @@
   "d_p_langs": "Idioma",
   "d_p_empty": "Nada encontrado.",
   "d_quick": "Abertura rápida",
+  "d_next": "Continuar com",
   "k_title": "Conexões de IA",
   "k_intro": "Opcional. Todas as ferramentas funcionam sem chave; com a sua própria chave, algumas ganham um modo IA ✦.",
   "k_key": "Chave de API",
@@ -1018,7 +1019,7 @@
      "Opcional: gere a voz de IA com sua chave do Gemini (gravada no vídeo, as legendas a acompanham) ou envie sua própria narração.",
      "Gere o vídeo (a gravação é em tempo real) e depois baixe-o junto com as legendas SRT e o JSON do roteiro."
     ],
-    "method": "O roteiro é dividido em blocos e frases, e depois em cenas de no máximo 7 segundos. Cada palavra recebe uma duração conforme seu tamanho, dígitos e pausas de pontuação, com uma velocidade de fala por idioma (por exemplo 2,7 palavras por segundo em inglês, 3,3 sílabas por segundo em vietnamita, caracteres por segundo em japonês e tailandês), dividida pela velocidade escolhida. Uma voz do navegador pode medir cada cena, e uma narração enviada reescala toda a linha do tempo. Cada cena recebe um destaque visual em cada janela de no máximo 2,5 segundos, colocado na palavra-chave falada mais forte (palavras longas, números, nomes) e completado para que nenhum intervalo passe de 3 segundos. As legendas são cortadas em blocos de no máximo duas linhas, quebrando na pontuação e na largura medida da linha. Os quadros são desenhados em um canvas (tamanho de projeto 1080×1920 ou 1920×1080) e gravados com o MediaRecorder do navegador: MP4 onde o navegador suporta (Safari, Chrome recente), senão WebM. Limites: o tempo é uma estimativa, não um alinhamento forçado; a gravação é em tempo real e para se a aba ficar oculta; as vozes nativas do navegador não podem ser gravadas; roteiros muito longos podem ficar lentos em celulares antigos.",
+    "method": "O roteiro é dividido em blocos e frases, e depois em cenas de no máximo 7 segundos. Cada palavra recebe uma duração conforme seu tamanho, dígitos e pausas de pontuação, com uma velocidade de fala por idioma (por exemplo 2,7 palavras por segundo em inglês, 3,3 sílabas por segundo em vietnamita, caracteres por segundo em japonês e tailandês), dividida pela velocidade escolhida. Uma voz do navegador pode medir cada cena, e uma narração enviada reescala toda a linha do tempo. Cada cena recebe um destaque visual em cada janela de no máximo 2,5 segundos, colocado na palavra-chave falada mais forte (palavras longas, números, nomes) e completado para que nenhum intervalo passe de 3 segundos. As legendas são cortadas em blocos de no máximo duas linhas, quebrando na pontuação e na largura medida da linha. Os quadros são desenhados em um canvas (tamanho de projeto 1080×1920 ou 1920×1080) e gravados com o MediaRecorder do navegador: MP4 onde o navegador suporta (Safari, Chrome recente), senão WebM. Com a voz de IA (Gemini TTS, com a sua chave), cada cena é falada separadamente, aparada, medida e ajustada para cerca de −16 dBFS, e a cena segue a duração do seu clipe. Limites: dentro de cada cena, o tempo das palavras é distribuído pelo comprimento, não por alinhamento forçado; a gravação é em tempo real e para se a aba ficar oculta; as vozes nativas do navegador não podem ser gravadas; roteiros muito longos podem ficar lentos em celulares antigos.",
     "faq": [
      [
       "É grátis mesmo? Meu roteiro é enviado?",
@@ -1063,12 +1064,9 @@
     "f_paste": "Resposta do chatbot (JSON)",
     "b_paste": "Usar esta resposta",
     "f_model": "Modelo do Gemini",
-    "f_key": "Sua chave da API do Gemini",
-    "f_remember": "Lembrar a chave neste aparelho (localStorage)",
     "key_note": "Sua chave vai só do seu navegador para o Google, nunca para nós. Se você não marcar a caixa, ela fica guardada só até você fechar a aba. No plano gratuito, o Google pode usar os prompts para melhorar seus produtos. Chave grátis:",
     "key_price": "plano gratuito e limites",
     "b_gen": "Escrever roteiro com o Gemini",
-    "b_forget": "Esquecer chave",
     "f_script": "Roteiro (edite à vontade)",
     "syn_h": "Sintaxe do roteiro",
     "syn": "# Chapter title          -> cartão de capítulo + rótulo no topo\nLinha em branco          -> novo bloco (blocos longos viram cenas de até 7 s)\n[icon: rocket]           -> ícone de conceito (lista abaixo)\n[chart: A=12; B=30 | unit | source]   -> gráfico de barras, eixo a partir de 0, fonte exibida\n[stat: 73% | label | source]           -> número grande com contagem animada\n[code: bash] ... [/code]               -> painel de código, linhas digitadas no ritmo",
@@ -1105,8 +1103,6 @@
     "m_copied": "Prompt copiado. Cole abaixo a resposta em JSON do chatbot.",
     "m_json_ok": "Resposta convertida em um roteiro editável.",
     "e_json": "Isso não é o JSON que pedimos. Copie a resposta inteira, incluindo as chaves.",
-    "m_forgot": "Chave removida deste aparelho.",
-    "e_key": "Cole primeiro sua chave da API do Gemini.",
     "m_wait": "Escrevendo… (normalmente 5–20 s)",
     "m_gen_ok": "Roteiro pronto. Confira cada fato e número antes de gerar o vídeo.",
     "e_gen": "O Gemini retornou um erro:",
@@ -1139,8 +1135,6 @@
     "m_webm": "WebM roda no Chrome e pode ser enviado ao YouTube; para Instagram ou iPhone, gere no Safari (MP4) ou converta o arquivo.",
     "s4": "Prévia",
     "s5": "Exportar",
-    "f_consent": "Seu texto é enviado diretamente do seu navegador para o Google; nós nunca o vemos. Entendo.",
-    "e_consent": "Marque o aviso primeiro: seu texto vai do seu navegador para o Google.",
     "b_next": "Próximo",
     "b_prev": "Voltar",
     "tl_l": "Linha do tempo: cenas e batidas (clique para pular)",
@@ -1163,7 +1157,7 @@
     "m_tts_ok": "Voz de IA pronta ({d} s). Ela toca na prévia e é gravada no vídeo.",
     "m_tts_wait": "Limite de solicitações atingido, aguardando {s} s…",
     "e_tts": "Falha na voz de IA: {e}",
-    "e_needkey": "Primeiro adicione sua chave do Gemini e marque o aviso na etapa 1 (Opcional: sua própria chave de IA).",
+    "e_needkey": "Conecte primeiro sua chave Gemini em {k}.",
     "m_tts_stale": "O roteiro mudou depois que a voz de IA foi gerada. Gere-a novamente para manter voz e legendas sincronizadas.",
     "tts_cost": "Cerca de {c} por esta voz no nível pago ({n} cenas, cerca de {s} s de áudio).",
     "bv_h": "Voz do navegador (só prévia) ou sua própria gravação",
@@ -1181,7 +1175,10 @@
     "q_loud": "Nível da voz cerca de {l} dBFS RMS, pico {p} dBFS (meta −20 a −14, pico no máximo −1).",
     "q_loud_bad": "Nível da voz {l} dBFS RMS, pico {p} dBFS: busque −20 a −14 dBFS RMS e pico de no máximo −1 dBFS.",
     "q_src": "Todo gráfico e dado cita sua fonte.",
-    "q_nosrc": "{n} gráfico ou dado sem fonte: adicione uma."
+    "q_nosrc": "{n} gráfico ou dado sem fonte: adicione uma.",
+    "b_keys": "Conexões de IA",
+    "g_on": "Gemini conectado. Seu texto vai direto do seu navegador para o Google; nós nunca o vemos.",
+    "g_off": "Gemini não está conectado. Abra {k}, cole sua chave e marque o aviso. Sem chave, o modo de modelo funciona por completo."
    }
   },
   "muse-model-compare": {

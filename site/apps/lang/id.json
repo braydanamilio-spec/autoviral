@@ -107,6 +107,7 @@
   "d_p_langs": "Bahasa",
   "d_p_empty": "Tidak ada hasil.",
   "d_quick": "Buka cepat",
+  "d_next": "Lanjutkan dengan",
   "k_title": "Koneksi AI",
   "k_intro": "Opsional. Semua alat berjalan tanpa kunci; dengan kunci sendiri, beberapa alat mendapat mode AI ✦.",
   "k_key": "Kunci API",
@@ -1018,7 +1019,7 @@
      "Opsional: buat suara AI dengan kunci Gemini Anda (direkam ke video, takarir mengikutinya) atau unggah sulih suara Anda sendiri.",
      "Render video (perekaman berjalan secara real time), lalu unduh video, takarir SRT dan JSON naskah."
     ],
-    "method": "Naskah dibagi menjadi blok dan kalimat, lalu menjadi adegan maksimal 7 detik. Setiap kata mendapat durasi dari panjangnya, angka dan jeda tanda baca, dengan laju bicara per bahasa (misalnya 2,7 kata per detik dalam bahasa Inggris, 3,3 suku kata per detik dalam bahasa Vietnam, karakter per detik dalam bahasa Jepang dan Thai), dibagi dengan pengaturan kecepatan Anda. Suara browser bisa mengukur tiap adegan, dan sulih suara yang diunggah menskalakan ulang seluruh linimasa. Setiap adegan mendapat beat visual di tiap jendela maksimal 2,5 detik, ditempatkan pada kata kunci terucap yang paling kuat (kata panjang, angka, nama) dan ditambah agar tidak ada jeda lebih dari 3 detik. Takarir dipotong menjadi isyarat maksimal dua baris, dipenggal pada tanda baca dan lebar baris yang diukur. Bingkai digambar di kanvas (ukuran desain 1080×1920 atau 1920×1080) dan direkam dengan MediaRecorder browser: MP4 jika browser mendukung (Safari, Chrome terbaru), selain itu WebM. Batasan: waktu adalah perkiraan, bukan penyelarasan paksa; perekaman berjalan real time dan berhenti jika tab disembunyikan; suara bawaan browser tidak dapat direkam; naskah yang sangat panjang bisa lambat di ponsel lama.",
+    "method": "Naskah dibagi menjadi blok dan kalimat, lalu menjadi adegan maksimal 7 detik. Setiap kata mendapat durasi dari panjangnya, angka dan jeda tanda baca, dengan laju bicara per bahasa (misalnya 2,7 kata per detik dalam bahasa Inggris, 3,3 suku kata per detik dalam bahasa Vietnam, karakter per detik dalam bahasa Jepang dan Thai), dibagi dengan pengaturan kecepatan Anda. Suara browser bisa mengukur tiap adegan, dan sulih suara yang diunggah menskalakan ulang seluruh linimasa. Setiap adegan mendapat beat visual di tiap jendela maksimal 2,5 detik, ditempatkan pada kata kunci terucap yang paling kuat (kata panjang, angka, nama) dan ditambah agar tidak ada jeda lebih dari 3 detik. Takarir dipotong menjadi isyarat maksimal dua baris, dipenggal pada tanda baca dan lebar baris yang diukur. Bingkai digambar di kanvas (ukuran desain 1080×1920 atau 1920×1080) dan direkam dengan MediaRecorder browser: MP4 jika browser mendukung (Safari, Chrome terbaru), selain itu WebM. Dengan suara AI (Gemini TTS, kunci Anda sendiri), setiap adegan diucapkan terpisah, dipangkas, diukur, dan disetel ke sekitar −16 dBFS, lalu durasi adegan mengikuti klipnya. Batasan: di dalam adegan, waktu tiap kata dibagi menurut panjangnya, bukan penyelarasan paksa; perekaman berjalan real time dan berhenti jika tab disembunyikan; suara bawaan browser tidak dapat direkam; naskah yang sangat panjang bisa lambat di ponsel lama.",
     "faq": [
      [
       "Apakah benar gratis, dan apakah naskah saya diunggah?",
@@ -1063,12 +1064,9 @@
     "f_paste": "Balasan chatbot (JSON)",
     "b_paste": "Pakai balasan ini",
     "f_model": "Model Gemini",
-    "f_key": "Kunci API Gemini Anda",
-    "f_remember": "Ingat kunci di perangkat ini (localStorage)",
     "key_note": "Kunci Anda hanya dikirim dari browser Anda ke Google, tidak pernah ke kami. Kecuali Anda mencentang kotak, kunci hanya disimpan sampai tab ditutup. Pada tingkat gratis, Google dapat memakai prompt untuk meningkatkan produknya. Kunci gratis:",
     "key_price": "tingkat gratis dan batasnya",
     "b_gen": "Tulis naskah dengan Gemini",
-    "b_forget": "Lupakan kunci",
     "f_script": "Naskah (sunting bebas)",
     "syn_h": "Sintaks naskah",
     "syn": "# Chapter title          -> kartu bab + label di atas\nBlank line               -> blok baru (blok panjang dibagi jadi adegan 7 dtk atau kurang)\n[icon: rocket]           -> ikon konsep (daftar di bawah)\n[chart: A=12; B=30 | unit | source]   -> grafik batang, sumbu dari 0, sumber ditampilkan\n[stat: 73% | label | source]           -> angka besar yang menghitung naik\n[code: bash] ... [/code]               -> panel kode, baris diketik mengikuti beat",
@@ -1105,8 +1103,6 @@
     "m_copied": "Prompt disalin. Tempel balasan JSON chatbot di bawah.",
     "m_json_ok": "Balasan diubah menjadi naskah yang bisa disunting.",
     "e_json": "Itu bukan JSON yang kami minta. Salin seluruh balasan, termasuk kurung kurawalnya.",
-    "m_forgot": "Kunci dihapus dari perangkat ini.",
-    "e_key": "Tempel kunci API Gemini Anda terlebih dahulu.",
     "m_wait": "Menulis… (biasanya 5–20 dtk)",
     "m_gen_ok": "Naskah siap. Periksa setiap fakta dan angka sebelum render.",
     "e_gen": "Gemini mengembalikan galat:",
@@ -1139,8 +1135,6 @@
     "m_webm": "WebM bisa diputar di Chrome dan diunggah ke YouTube; untuk Instagram atau iPhone, render di Safari (MP4) atau konversi.",
     "s4": "Pratinjau",
     "s5": "Ekspor",
-    "f_consent": "Teks Anda dikirim langsung dari browser Anda ke Google; kami tidak pernah melihatnya. Saya mengerti.",
-    "e_consent": "Centang pemberitahuan terlebih dahulu: teks Anda dikirim dari browser Anda ke Google.",
     "b_next": "Berikutnya",
     "b_prev": "Kembali",
     "tl_l": "Linimasa: adegan dan ketukan (klik untuk melompat)",
@@ -1163,7 +1157,7 @@
     "m_tts_ok": "Suara AI siap ({d} dtk). Suara diputar di pratinjau dan direkam ke video.",
     "m_tts_wait": "Batas permintaan tercapai, menunggu {s} dtk…",
     "e_tts": "Suara AI gagal: {e}",
-    "e_needkey": "Tambahkan dulu kunci Gemini Anda dan centang pemberitahuan di langkah 1 (Opsional: kunci AI Anda sendiri).",
+    "e_needkey": "Hubungkan dulu kunci Gemini Anda di {k}.",
     "m_tts_stale": "Naskah berubah setelah suara AI dibuat. Buat ulang agar suara dan takarir tetap sinkron.",
     "tts_cost": "Sekitar {c} untuk suara ini di tingkat berbayar ({n} adegan, sekitar {s} dtk audio).",
     "bv_h": "Suara browser (hanya pratinjau) atau rekaman Anda sendiri",
@@ -1181,7 +1175,10 @@
     "q_loud": "Level suara sekitar {l} dBFS RMS, puncak {p} dBFS (target −20 hingga −14, puncak maksimal −1).",
     "q_loud_bad": "Level suara {l} dBFS RMS, puncak {p} dBFS: usahakan −20 hingga −14 dBFS RMS dan puncak maksimal −1 dBFS.",
     "q_src": "Setiap grafik dan angka menyebutkan sumbernya.",
-    "q_nosrc": "{n} grafik atau angka tanpa sumber: tambahkan sumbernya."
+    "q_nosrc": "{n} grafik atau angka tanpa sumber: tambahkan sumbernya.",
+    "b_keys": "Koneksi AI",
+    "g_on": "Gemini terhubung. Teks Anda dikirim langsung dari browser ke Google; kami tidak pernah melihatnya.",
+    "g_off": "Gemini belum terhubung. Buka {k}, tempel kunci Anda, dan centang pemberitahuannya. Tanpa kunci, mode templat tetap berfungsi penuh."
    }
   },
   "muse-model-compare": {

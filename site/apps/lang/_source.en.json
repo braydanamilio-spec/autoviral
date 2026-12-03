@@ -1140,7 +1140,7 @@
      "Optional: upload your voice-over so it is in the video; timing and captions stretch to fit it.",
      "Render the video (it records in real time), then download it plus the SRT captions and the script JSON."
     ],
-    "method": "The script is split into blocks and sentences, then into scenes of at most 7 seconds. Each word gets a duration from its length, digits and punctuation pauses at a per-language speaking rate (for example 2.7 words per second in English, 3.3 syllables per second in Vietnamese, characters per second in Japanese and Thai), divided by your speed setting. A browser voice can measure each scene instead, and an uploaded voice-over rescales the whole timeline. Each scene gets a visual beat in every window of at most 2.5 seconds, placed on the strongest spoken keyword (long words, numbers, names) and topped up so no gap exceeds 3 seconds. Captions are cut into cues of at most two lines, breaking at punctuation and at the measured line width. Frames are drawn on a canvas (1080×1920 or 1920×1080 design size) and recorded with the browser's MediaRecorder: MP4 where the browser supports it (Safari, recent Chrome), otherwise WebM. Limits: timing is an estimate, not forced alignment; recording runs in real time and stops if the tab is hidden; built-in browser voices cannot be recorded; very long scripts may be slow on old phones.",
+    "method": "The script is split into blocks and sentences, then into scenes of at most 7 seconds. Each word gets a duration from its length, digits and punctuation pauses at a per-language speaking rate (for example 2.7 words per second in English, 3.3 syllables per second in Vietnamese, characters per second in Japanese and Thai), divided by your speed setting. A browser voice can measure each scene instead, and an uploaded voice-over rescales the whole timeline. Each scene gets a visual beat in every window of at most 2.5 seconds, placed on the strongest spoken keyword (long words, numbers, names) and topped up so no gap exceeds 3 seconds. Captions are cut into cues of at most two lines, breaking at punctuation and at the measured line width. Frames are drawn on a canvas (1080×1920 or 1920×1080 design size) and recorded with the browser's MediaRecorder: MP4 where the browser supports it (Safari, recent Chrome), otherwise WebM. With the AI voice (Gemini TTS, your own key) each scene is spoken separately, trimmed, measured and set to about −16 dBFS, and the scene is timed to its clip. Limits: inside a scene, word timing is spread by length, not forced alignment; recording runs in real time and stops if the tab is hidden; built-in browser voices cannot be recorded; very long scripts may be slow on old phones.",
     "faq": [
      [
       "Is it really free, and is my script uploaded?",
@@ -1185,12 +1185,9 @@
     "f_paste": "Chatbot reply (JSON)",
     "b_paste": "Use this reply",
     "f_model": "Gemini model",
-    "f_key": "Your Gemini API key",
-    "f_remember": "Remember the key on this device (localStorage)",
     "key_note": "Your key goes only from your browser to Google, never to us. Unless you tick the box it is kept only until you close the tab. On the free tier Google may use prompts to improve its products. Free key:",
     "key_price": "free tier and limits",
     "b_gen": "Write script with Gemini",
-    "b_forget": "Forget key",
     "f_script": "Script (edit freely)",
     "syn_h": "Script syntax",
     "syn": "# Chapter title          -> chapter card + label on top\nBlank line               -> new block (long blocks are split into scenes of 7 s or less)\n[icon: rocket]           -> concept icon (list below)\n[chart: A=12; B=30 | unit | source]   -> bar chart, axis from 0, source shown\n[stat: 73% | label | source]           -> big number that counts up\n[code: bash] ... [/code]               -> code panel, lines typed on the beats",
@@ -1227,8 +1224,6 @@
     "m_copied": "Prompt copied. Paste the chatbot's JSON reply below.",
     "m_json_ok": "Reply converted into an editable script.",
     "e_json": "That is not the JSON we asked for. Copy the whole reply, including the braces.",
-    "m_forgot": "Key removed from this device.",
-    "e_key": "Paste your Gemini API key first.",
     "m_wait": "Writing… (usually 5–20 s)",
     "m_gen_ok": "Script ready. Check every fact and number before you render.",
     "e_gen": "Gemini returned an error:",
@@ -1261,14 +1256,16 @@
     "m_webm": "WebM plays in Chrome and uploads to YouTube; for Instagram or iPhone, render in Safari (MP4) or convert it.",
     "s4": "Preview",
     "s5": "Export",
-    "f_consent": "Your text is sent directly from your browser to Google; we never see it. I understand.",
-    "e_consent": "Tick the notice first: your text goes from your browser to Google.",
     "b_next": "Next",
     "b_prev": "Back",
     "tl_l": "Timeline: scenes and beats (click to jump)",
     "sc_n": "Scene {n}",
     "voice_note": "Pick a browser voice to preview and time the scenes to it, or upload your voice-over; the timeline then fits its length.",
-    "prev_help": "The preview updates as you change these. Text is never smaller than 24 px in the full-size frame."
+    "prev_help": "The preview updates as you change these. Text is never smaller than 24 px in the full-size frame.",
+    "b_keys": "AI connections",
+    "g_on": "Gemini is connected. Your text goes from your browser straight to Google; we never see it.",
+    "g_off": "Gemini is not connected. Open {k}, paste your key and tick the notice. Without a key, the template mode works fully.",
+    "e_needkey": "Connect your Gemini key in {k} first."
    }
   },
   "tokenizer-visualizer": {

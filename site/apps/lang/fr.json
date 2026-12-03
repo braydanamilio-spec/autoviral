@@ -107,6 +107,7 @@
   "d_p_langs": "Langue",
   "d_p_empty": "Aucun résultat.",
   "d_quick": "Ouverture rapide",
+  "d_next": "Continuer avec",
   "k_title": "Connexions IA",
   "k_intro": "Facultatif. Chaque outil fonctionne sans clé ; avec votre propre clé, certains outils ajoutent un mode IA ✦.",
   "k_key": "Clé API",
@@ -1018,7 +1019,7 @@
      "Facultatif : générez la voix IA avec votre clé Gemini (enregistrée dans la vidéo, les sous-titres la suivent) ou importez votre propre voix off.",
      "Générez la vidéo (l'enregistrement se fait en temps réel), puis téléchargez-la avec les sous-titres SRT et le JSON du script."
     ],
-    "method": "Le script est découpé en blocs et en phrases, puis en scènes de 7 secondes au maximum. Chaque mot reçoit une durée selon sa longueur, ses chiffres et les pauses de ponctuation, à un débit de parole propre à chaque langue (par exemple 2,7 mots par seconde en anglais, 3,3 syllabes par seconde en vietnamien, des caractères par seconde en japonais et en thaï), divisé par votre réglage de vitesse. Une voix du navigateur peut aussi mesurer chaque scène, et une voix off importée remet toute la timeline à l'échelle. Chaque scène reçoit un temps fort visuel dans chaque fenêtre de 2,5 secondes au maximum, placé sur le mot-clé prononcé le plus fort (mots longs, nombres, noms) et complété pour qu'aucun écart ne dépasse 3 secondes. Les sous-titres sont coupés en blocs de deux lignes au maximum, avec des retours à la ponctuation et selon la largeur de ligne mesurée. Les images sont dessinées sur un canvas (taille de conception 1080×1920 ou 1920×1080) et enregistrées avec le MediaRecorder du navigateur : MP4 si le navigateur le permet (Safari, Chrome récent), sinon WebM. Limites : le minutage est une estimation, pas un alignement forcé ; l'enregistrement se fait en temps réel et s'arrête si l'onglet est masqué ; les voix intégrées du navigateur ne peuvent pas être enregistrées ; les scripts très longs peuvent être lents sur d'anciens téléphones.",
+    "method": "Le script est découpé en blocs et en phrases, puis en scènes de 7 secondes au maximum. Chaque mot reçoit une durée selon sa longueur, ses chiffres et les pauses de ponctuation, à un débit de parole propre à chaque langue (par exemple 2,7 mots par seconde en anglais, 3,3 syllabes par seconde en vietnamien, des caractères par seconde en japonais et en thaï), divisé par votre réglage de vitesse. Une voix du navigateur peut aussi mesurer chaque scène, et une voix off importée remet toute la timeline à l'échelle. Chaque scène reçoit un temps fort visuel dans chaque fenêtre de 2,5 secondes au maximum, placé sur le mot-clé prononcé le plus fort (mots longs, nombres, noms) et complété pour qu'aucun écart ne dépasse 3 secondes. Les sous-titres sont coupés en blocs de deux lignes au maximum, avec des retours à la ponctuation et selon la largeur de ligne mesurée. Les images sont dessinées sur un canvas (taille de conception 1080×1920 ou 1920×1080) et enregistrées avec le MediaRecorder du navigateur : MP4 si le navigateur le permet (Safari, Chrome récent), sinon WebM. Avec la voix IA (Gemini TTS, votre propre clé), chaque scène est dite séparément, rognée, mesurée et réglée à environ −16 dBFS, et la scène est calée sur son extrait. Limites : dans une scène, le minutage des mots est réparti selon leur longueur, pas un alignement forcé ; l'enregistrement se fait en temps réel et s'arrête si l'onglet est masqué ; les voix intégrées du navigateur ne peuvent pas être enregistrées ; les scripts très longs peuvent être lents sur d'anciens téléphones.",
     "faq": [
      [
       "Est-ce vraiment gratuit, et mon script est-il envoyé ?",
@@ -1063,12 +1064,9 @@
     "f_paste": "Réponse du chatbot (JSON)",
     "b_paste": "Utiliser cette réponse",
     "f_model": "Modèle Gemini",
-    "f_key": "Votre clé API Gemini",
-    "f_remember": "Mémoriser la clé sur cet appareil (localStorage)",
     "key_note": "Votre clé va uniquement de votre navigateur à Google, jamais chez nous. Si vous ne cochez pas la case, elle n'est gardée que jusqu'à la fermeture de l'onglet. Avec l'offre gratuite, Google peut utiliser les prompts pour améliorer ses produits. Clé gratuite :",
     "key_price": "offre gratuite et limites",
     "b_gen": "Écrire le script avec Gemini",
-    "b_forget": "Oublier la clé",
     "f_script": "Script (modifiable librement)",
     "syn_h": "Syntaxe du script",
     "syn": "# Chapter title          -> carte de chapitre + libellé en haut\nLigne vide               -> nouveau bloc (les longs blocs sont découpés en scènes de 7 s max)\n[icon: rocket]           -> icône de concept (liste ci-dessous)\n[chart: A=12; B=30 | unit | source]   -> graphique en barres, axe depuis 0, source affichée\n[stat: 73% | label | source]           -> grand nombre qui s'incrémente\n[code: bash] ... [/code]               -> panneau de code, lignes tapées au rythme",
@@ -1105,8 +1103,6 @@
     "m_copied": "Prompt copié. Collez ci-dessous la réponse JSON du chatbot.",
     "m_json_ok": "Réponse convertie en script modifiable.",
     "e_json": "Ce n'est pas le JSON demandé. Copiez toute la réponse, accolades comprises.",
-    "m_forgot": "Clé supprimée de cet appareil.",
-    "e_key": "Collez d'abord votre clé API Gemini.",
     "m_wait": "Écriture… (en général 5–20 s)",
     "m_gen_ok": "Script prêt. Vérifiez chaque fait et chaque chiffre avant de générer.",
     "e_gen": "Gemini a renvoyé une erreur :",
@@ -1139,8 +1135,6 @@
     "m_webm": "Le WebM se lit dans Chrome et s'importe sur YouTube ; pour Instagram ou l'iPhone, générez dans Safari (MP4) ou convertissez-le.",
     "s4": "Aperçu",
     "s5": "Export",
-    "f_consent": "Votre texte est envoyé directement de votre navigateur à Google ; nous ne le voyons jamais. J'ai compris.",
-    "e_consent": "Cochez d'abord l'avis : votre texte part de votre navigateur vers Google.",
     "b_next": "Suivant",
     "b_prev": "Retour",
     "tl_l": "Chronologie : scènes et temps forts (cliquez pour y aller)",
@@ -1163,7 +1157,7 @@
     "m_tts_ok": "Voix IA prête ({d} s). Elle est lue dans l'aperçu et enregistrée dans la vidéo.",
     "m_tts_wait": "Limite de requêtes atteinte, attente de {s} s…",
     "e_tts": "Échec de la voix IA : {e}",
-    "e_needkey": "Ajoutez d'abord votre clé Gemini et cochez l'avis à l'étape 1 (Facultatif : votre propre clé IA).",
+    "e_needkey": "Connectez d'abord votre clé Gemini dans {k}.",
     "m_tts_stale": "Le script a changé après la création de la voix IA. Générez-la à nouveau pour garder voix et sous-titres synchronisés.",
     "tts_cost": "Environ {c} pour cette voix en offre payante ({n} scènes, environ {s} s d'audio).",
     "bv_h": "Voix du navigateur (aperçu seulement) ou votre propre enregistrement",
@@ -1181,7 +1175,10 @@
     "q_loud": "Niveau de la voix environ {l} dBFS RMS, crête {p} dBFS (objectif −20 à −14, crête au plus −1).",
     "q_loud_bad": "Niveau de la voix {l} dBFS RMS, crête {p} dBFS : visez −20 à −14 dBFS RMS et une crête d'au plus −1 dBFS.",
     "q_src": "Chaque graphique et chiffre cite sa source.",
-    "q_nosrc": "{n} graphique ou chiffre sans source : ajoutez-en une."
+    "q_nosrc": "{n} graphique ou chiffre sans source : ajoutez-en une.",
+    "b_keys": "Connexions IA",
+    "g_on": "Gemini est connecté. Votre texte part directement de votre navigateur vers Google ; nous ne le voyons jamais.",
+    "g_off": "Gemini n'est pas connecté. Ouvrez {k}, collez votre clé et cochez l'avis. Sans clé, le mode modèle fonctionne entièrement."
    }
   },
   "muse-model-compare": {

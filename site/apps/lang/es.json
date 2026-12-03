@@ -107,6 +107,7 @@
   "d_p_langs": "Idioma",
   "d_p_empty": "No se encontró nada.",
   "d_quick": "Apertura rápida",
+  "d_next": "Continuar con",
   "k_title": "Conexiones de IA",
   "k_intro": "Opcional. Todas las herramientas funcionan sin clave; con tu propia clave, algunas añaden un modo IA ✦.",
   "k_key": "Clave de API",
@@ -1018,7 +1019,7 @@
      "Opcional: genera la voz de IA con tu clave de Gemini (se graba en el vídeo y los subtítulos la siguen) o sube tu propia locución.",
      "Genera el vídeo (se graba en tiempo real) y descárgalo junto con los subtítulos SRT y el JSON del guion."
     ],
-    "method": "El guion se divide en bloques y frases, y después en escenas de 7 segundos como máximo. Cada palabra recibe una duración según su longitud, sus cifras y las pausas de puntuación, a una velocidad de habla propia de cada idioma (por ejemplo 2,7 palabras por segundo en inglés, 3,3 sílabas por segundo en vietnamita, caracteres por segundo en japonés y tailandés), dividida por tu ajuste de velocidad. También puede medir cada escena una voz del navegador, y una locución subida reescala toda la línea de tiempo. Cada escena recibe un apoyo visual en cada ventana de 2,5 segundos como máximo, colocado en la palabra clave hablada más fuerte (palabras largas, números, nombres) y completado para que ningún hueco supere los 3 segundos. Los subtítulos se cortan en bloques de dos líneas como máximo, partiendo en la puntuación y según el ancho de línea medido. Los fotogramas se dibujan en un canvas (tamaño de diseño 1080×1920 o 1920×1080) y se graban con el MediaRecorder del navegador: MP4 si el navegador lo admite (Safari, Chrome reciente) y WebM en otro caso. Límites: el ritmo es una estimación, no una alineación forzada; la grabación es en tiempo real y se detiene si la pestaña queda oculta; las voces integradas del navegador no se pueden grabar; los guiones muy largos pueden ir lentos en móviles antiguos.",
+    "method": "El guion se divide en bloques y frases, y después en escenas de 7 segundos como máximo. Cada palabra recibe una duración según su longitud, sus cifras y las pausas de puntuación, a una velocidad de habla propia de cada idioma (por ejemplo 2,7 palabras por segundo en inglés, 3,3 sílabas por segundo en vietnamita, caracteres por segundo en japonés y tailandés), dividida por tu ajuste de velocidad. También puede medir cada escena una voz del navegador, y una locución subida reescala toda la línea de tiempo. Cada escena recibe un apoyo visual en cada ventana de 2,5 segundos como máximo, colocado en la palabra clave hablada más fuerte (palabras largas, números, nombres) y completado para que ningún hueco supere los 3 segundos. Los subtítulos se cortan en bloques de dos líneas como máximo, partiendo en la puntuación y según el ancho de línea medido. Los fotogramas se dibujan en un canvas (tamaño de diseño 1080×1920 o 1920×1080) y se graban con el MediaRecorder del navegador: MP4 si el navegador lo admite (Safari, Chrome reciente) y WebM en otro caso. Con la voz IA (Gemini TTS, tu propia clave), cada escena se locuta por separado, se recorta, se mide y se ajusta a unos −16 dBFS, y la escena dura lo que su clip. Límites: dentro de una escena, el ritmo de las palabras se reparte según su longitud, no es una alineación forzada; la grabación es en tiempo real y se detiene si la pestaña queda oculta; las voces integradas del navegador no se pueden grabar; los guiones muy largos pueden ir lentos en móviles antiguos.",
     "faq": [
      [
       "¿De verdad es gratis? ¿Se sube mi guion?",
@@ -1063,12 +1064,9 @@
     "f_paste": "Respuesta del chatbot (JSON)",
     "b_paste": "Usar esta respuesta",
     "f_model": "Modelo de Gemini",
-    "f_key": "Tu clave de API de Gemini",
-    "f_remember": "Recordar la clave en este dispositivo (localStorage)",
     "key_note": "Tu clave va solo de tu navegador a Google, nunca a nosotros. Si no marcas la casilla, se guarda solo hasta que cierres la pestaña. En el nivel gratuito, Google puede usar los prompts para mejorar sus productos. Clave gratis:",
     "key_price": "nivel gratuito y límites",
     "b_gen": "Escribir guion con Gemini",
-    "b_forget": "Olvidar clave",
     "f_script": "Guion (edítalo libremente)",
     "syn_h": "Sintaxis del guion",
     "syn": "# Título del capítulo     -> tarjeta de capítulo + etiqueta arriba\nLínea en blanco          -> nuevo bloque (los largos se dividen en escenas de 7 s o menos)\n[icon: rocket]           -> icono de concepto (lista abajo)\n[chart: A=12; B=30 | unit | source]   -> gráfico de barras, eje desde 0, con fuente\n[stat: 73% | label | source]           -> número grande que cuenta hacia arriba\n[code: bash] ... [/code]               -> panel de código, líneas tecleadas en cada apoyo",
@@ -1105,8 +1103,6 @@
     "m_copied": "Prompt copiado. Pega abajo la respuesta JSON del chatbot.",
     "m_json_ok": "Respuesta convertida en un guion editable.",
     "e_json": "Eso no es el JSON que pedimos. Copia la respuesta completa, con las llaves.",
-    "m_forgot": "Clave eliminada de este dispositivo.",
-    "e_key": "Primero pega tu clave de API de Gemini.",
     "m_wait": "Escribiendo… (suele tardar 5–20 s)",
     "m_gen_ok": "Guion listo. Revisa cada dato y cada número antes de generar el vídeo.",
     "e_gen": "Gemini devolvió un error:",
@@ -1139,8 +1135,6 @@
     "m_webm": "WebM se reproduce en Chrome y se puede subir a YouTube; para Instagram o iPhone, genera el vídeo en Safari (MP4) o conviértelo.",
     "s4": "Vista previa",
     "s5": "Exportar",
-    "f_consent": "Tu texto se envía directamente desde tu navegador a Google; nosotros nunca lo vemos. Lo entiendo.",
-    "e_consent": "Marca primero el aviso: tu texto va desde tu navegador a Google.",
     "b_next": "Siguiente",
     "b_prev": "Atrás",
     "tl_l": "Línea de tiempo: escenas y momentos (haz clic para saltar)",
@@ -1163,7 +1157,7 @@
     "m_tts_ok": "Voz de IA lista ({d} s). Suena en la vista previa y se graba en el vídeo.",
     "m_tts_wait": "Límite de solicitudes alcanzado, esperando {s} s…",
     "e_tts": "Error en la voz de IA: {e}",
-    "e_needkey": "Primero añade tu clave de Gemini y marca el aviso en el paso 1 (Opcional: tu propia clave de IA).",
+    "e_needkey": "Conecta primero tu clave de Gemini en {k}.",
     "m_tts_stale": "El guion cambió después de crear la voz de IA. Vuelve a generarla para mantener voz y subtítulos sincronizados.",
     "tts_cost": "Unos {c} por esta voz en el nivel de pago ({n} escenas, unos {s} s de audio).",
     "bv_h": "Voz del navegador (solo vista previa) o tu propia grabación",
@@ -1181,7 +1175,10 @@
     "q_loud": "Nivel de voz de unos {l} dBFS RMS, pico {p} dBFS (objetivo −20 a −14, pico como máximo −1).",
     "q_loud_bad": "Nivel de voz {l} dBFS RMS, pico {p} dBFS: apunta a −20 a −14 dBFS RMS y un pico de como máximo −1 dBFS.",
     "q_src": "Cada gráfico y dato cita su fuente.",
-    "q_nosrc": "{n} gráfico o dato sin fuente: añade una."
+    "q_nosrc": "{n} gráfico o dato sin fuente: añade una.",
+    "b_keys": "Conexiones de IA",
+    "g_on": "Gemini está conectado. Tu texto va directamente de tu navegador a Google; nunca lo vemos.",
+    "g_off": "Gemini no está conectado. Abre {k}, pega tu clave y marca el aviso. Sin clave, el modo plantilla funciona por completo."
    }
   },
   "muse-model-compare": {

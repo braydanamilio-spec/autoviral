@@ -107,6 +107,7 @@
   "d_p_langs": "Dil",
   "d_p_empty": "Hiçbir şey bulunamadı.",
   "d_quick": "Hızlı aç",
+  "d_next": "Şununla devam et",
   "k_title": "Yapay zekâ bağlantıları",
   "k_intro": "İsteğe bağlı. Her araç anahtarsız çalışır; kendi anahtarınızla bazı araçlara yapay zekâ modu ✦ eklenir.",
   "k_key": "API anahtarı",
@@ -1018,7 +1019,7 @@
      "İsteğe bağlı: Gemini anahtarınızla yapay zekâ sesini oluşturun (videoya kaydedilir, altyazılar onu izler) veya kendi seslendirmenizi yükleyin.",
      "Videoyu oluşturun (gerçek zamanlı kaydedilir), ardından videoyu, SRT altyazıları ve senaryo JSON dosyasını indirin."
     ],
-    "method": "Senaryo bloklara ve cümlelere, sonra en fazla 7 saniyelik sahnelere bölünür. Her kelime; uzunluğuna, rakamlarına ve noktalama duraklarına göre, dile özgü bir konuşma hızıyla süre alır (örneğin İngilizcede saniyede 2,7 kelime, Vietnamcada saniyede 3,3 hece, Japonca ve Taycada saniyede karakter) ve hız ayarınıza bölünür. Bunun yerine tarayıcı sesi her sahneyi ölçebilir; yüklenen seslendirme ise tüm zaman çizelgesini yeniden ölçekler. Her sahne, en fazla 2,5 saniyelik her pencerede bir görsel vuruş alır; vuruş en güçlü söylenen anahtar kelimeye (uzun kelimeler, sayılar, adlar) yerleştirilir ve hiçbir boşluk 3 saniyeyi aşmayacak şekilde tamamlanır. Altyazılar en fazla iki satırlık parçalara bölünür; noktalamada ve ölçülen satır genişliğinde kesilir. Kareler bir tuvale çizilir (1080×1920 veya 1920×1080 tasarım boyutu) ve tarayıcının MediaRecorder'ı ile kaydedilir: tarayıcı destekliyorsa MP4 (Safari, güncel Chrome), aksi halde WebM. Sınırlar: zamanlama bir tahmindir, zorunlu hizalama değildir; kayıt gerçek zamanlı çalışır ve sekme gizlenirse durur; tarayıcının yerleşik sesleri kaydedilemez; çok uzun senaryolar eski telefonlarda yavaş olabilir.",
+    "method": "Senaryo bloklara ve cümlelere, sonra en fazla 7 saniyelik sahnelere bölünür. Her kelime; uzunluğuna, rakamlarına ve noktalama duraklarına göre, dile özgü bir konuşma hızıyla süre alır (örneğin İngilizcede saniyede 2,7 kelime, Vietnamcada saniyede 3,3 hece, Japonca ve Taycada saniyede karakter) ve hız ayarınıza bölünür. Bunun yerine tarayıcı sesi her sahneyi ölçebilir; yüklenen seslendirme ise tüm zaman çizelgesini yeniden ölçekler. Her sahne, en fazla 2,5 saniyelik her pencerede bir görsel vuruş alır; vuruş en güçlü söylenen anahtar kelimeye (uzun kelimeler, sayılar, adlar) yerleştirilir ve hiçbir boşluk 3 saniyeyi aşmayacak şekilde tamamlanır. Altyazılar en fazla iki satırlık parçalara bölünür; noktalamada ve ölçülen satır genişliğinde kesilir. Kareler bir tuvale çizilir (1080×1920 veya 1920×1080 tasarım boyutu) ve tarayıcının MediaRecorder'ı ile kaydedilir: tarayıcı destekliyorsa MP4 (Safari, güncel Chrome), aksi halde WebM. Yapay zekâ sesiyle (Gemini TTS, kendi anahtarınız) her sahne ayrı seslendirilir, sessizlikleri kırpılır, ölçülür ve yaklaşık −16 dBFS'ye getirilir; sahnenin süresi kendi klibine göre belirlenir. Sınırlar: bir sahnenin içinde kelime zamanlaması uzunluğa göre dağıtılır, zorunlu hizalama değildir; kayıt gerçek zamanlı çalışır ve sekme gizlenirse durur; tarayıcının yerleşik sesleri kaydedilemez; çok uzun senaryolar eski telefonlarda yavaş olabilir.",
     "faq": [
      [
       "Gerçekten ücretsiz mi, senaryom yükleniyor mu?",
@@ -1063,12 +1064,9 @@
     "f_paste": "Sohbet botu yanıtı (JSON)",
     "b_paste": "Bu yanıtı kullan",
     "f_model": "Gemini modeli",
-    "f_key": "Gemini API anahtarınız",
-    "f_remember": "Anahtarı bu cihazda hatırla (localStorage)",
     "key_note": "Anahtarınız yalnızca tarayıcınızdan Google'a gider, bize asla gelmez. Kutuyu işaretlemezseniz yalnızca sekmeyi kapatana kadar saklanır. Ücretsiz katmanda Google, istemleri ürünlerini geliştirmek için kullanabilir. Ücretsiz anahtar:",
     "key_price": "ücretsiz katman ve sınırlar",
     "b_gen": "Gemini ile senaryo yaz",
-    "b_forget": "Anahtarı unut",
     "f_script": "Senaryo (serbestçe düzenleyin)",
     "syn_h": "Senaryo sözdizimi",
     "syn": "# Chapter title          -> bölüm kartı + üstte etiket\nBlank line               -> yeni blok (uzun bloklar 7 sn veya daha kısa sahnelere bölünür)\n[icon: rocket]           -> kavram ikonu (liste aşağıda)\n[chart: A=12; B=30 | unit | source]   -> çubuk grafik, eksen 0'dan, kaynak gösterilir\n[stat: 73% | label | source]           -> sayarak artan büyük sayı\n[code: bash] ... [/code]               -> kod paneli, satırlar vuruşlarla yazılır",
@@ -1105,8 +1103,6 @@
     "m_copied": "İstem kopyalandı. Sohbet botunun JSON yanıtını aşağıya yapıştırın.",
     "m_json_ok": "Yanıt düzenlenebilir bir senaryoya dönüştürüldü.",
     "e_json": "Bu istediğimiz JSON değil. Süslü parantezler dahil yanıtın tamamını kopyalayın.",
-    "m_forgot": "Anahtar bu cihazdan silindi.",
-    "e_key": "Önce Gemini API anahtarınızı yapıştırın.",
     "m_wait": "Yazılıyor… (genellikle 5–20 sn)",
     "m_gen_ok": "Senaryo hazır. Oluşturmadan önce her bilgiyi ve sayıyı kontrol edin.",
     "e_gen": "Gemini bir hata döndürdü:",
@@ -1139,8 +1135,6 @@
     "m_webm": "WebM, Chrome'da oynar ve YouTube'a yüklenir; Instagram veya iPhone için Safari'de (MP4) oluşturun ya da dönüştürün.",
     "s4": "Önizleme",
     "s5": "Dışa aktar",
-    "f_consent": "Metniniz doğrudan tarayıcınızdan Google'a gönderilir; biz onu asla görmeyiz. Anladım.",
-    "e_consent": "Önce bildirimi işaretleyin: metniniz tarayıcınızdan Google'a gider.",
     "b_next": "İleri",
     "b_prev": "Geri",
     "tl_l": "Zaman çizelgesi: sahneler ve vuruşlar (atlamak için tıklayın)",
@@ -1163,7 +1157,7 @@
     "m_tts_ok": "Yapay zekâ sesi hazır ({d} sn). Önizlemede çalar ve videoya kaydedilir.",
     "m_tts_wait": "İstek sınırına ulaşıldı, {s} sn bekleniyor…",
     "e_tts": "Yapay zekâ sesi başarısız: {e}",
-    "e_needkey": "Önce 1. adımda (İsteğe bağlı: kendi yapay zekâ anahtarınız) Gemini anahtarınızı ekleyin ve bildirimi işaretleyin.",
+    "e_needkey": "Önce Gemini anahtarınızı {k} bölümünde bağlayın.",
     "m_tts_stale": "Yapay zekâ sesi oluşturulduktan sonra senaryo değişti. Ses ve altyazıların uyumlu kalması için yeniden oluşturun.",
     "tts_cost": "Ücretli katmanda bu ses için yaklaşık {c} ({n} sahne, yaklaşık {s} sn ses).",
     "bv_h": "Tarayıcı sesi (yalnızca önizleme) veya kendi kaydınız",
@@ -1181,7 +1175,10 @@
     "q_loud": "Ses seviyesi yaklaşık {l} dBFS RMS, tepe {p} dBFS (hedef −20 ile −14 arası, tepe en fazla −1).",
     "q_loud_bad": "Ses seviyesi {l} dBFS RMS, tepe {p} dBFS: −20 ile −14 dBFS RMS arasını ve en fazla −1 dBFS tepeyi hedefleyin.",
     "q_src": "Her grafik ve veri kaynağını belirtiyor.",
-    "q_nosrc": "Kaynaksız {n} grafik veya veri var: bir kaynak ekleyin."
+    "q_nosrc": "Kaynaksız {n} grafik veya veri var: bir kaynak ekleyin.",
+    "b_keys": "Yapay zekâ bağlantıları",
+    "g_on": "Gemini bağlı. Metniniz tarayıcınızdan doğrudan Google'a gider; biz onu asla görmeyiz.",
+    "g_off": "Gemini bağlı değil. {k} bölümünü açın, anahtarınızı yapıştırın ve bildirimi işaretleyin. Anahtar olmadan da şablon modu tam çalışır."
    }
   },
   "muse-model-compare": {
