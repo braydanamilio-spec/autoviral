@@ -84,22 +84,19 @@ def fit_wrap(c, s, sizes, maxw, maxlines, bold=True, mono=False):
 
 # ---------- scene templates (u = 0..1 animation progress; 1 = settled) ----------
 def s_title(c, sc, u):
-    y = 300
+    nl = len(sc["lines"]); y = 505 - (150 * nl + (90 if sc.get("tag") else 0)) / 2 + 20
     for i, ln in enumerate(sc["lines"]):
         f = fit_font(c.d, ln, 120 if i == 0 else 104, W - 2 * MX - 40, True)
         c.text(ln, W / 2, y, f, C["white"] if i == 0 else C["yellow"], ease(u * 3 - i * .4), "c", name=f"t{i}"); y += 150
     if sc.get("tag"):
         f = font(40, True, True)
         c.text(sc["tag"], W / 2, y + 40, f, C["cyan"], ease(u * 3 - 1.2), "c", glow=False, name="tag")
-    for i in range(20):   # token ribbon decoration
-        x0 = MX + 20 + i * 86
-        c.box(x0, 770, x0 + 70, 800, CH_COL[i % 4], ease(u * 3 - 1.5 - i * .05) * .8, fill=CH_COL[i % 4], r=8, wd=2, name=f"rib{i}")
 
 def s_stat(c, sc, u):
     title_of(c, sc, u)
     a = ease(u * 3); x0, x1, y0, y1 = 360, W - 360, 230, 620
     c.box(x0, y0, x1, y1, C["cyan"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
-    c.text("● LIVE", x0 + 36, y0 + 28, font(26, True, True), C["green"], a, glow=False, name="live", parent="card")
+    c.text("● LIVE", x0 + 36, y0 + 28, font(34, True, True), C["green"], a, glow=False, name="live", parent="card")
     f = fit_font(c.d, sc["value"], int(120 + 120 * a), x1 - x0 - 80, True, True)
     h = tw(c.d, sc["value"], f)[1]
     c.text(sc["value"], W / 2, y0 + (y1 - y0) / 2 - h / 2 + 6, f, C["cyan"], min(1, a * 1.5), "c", name="value", parent="card")
@@ -114,7 +111,7 @@ def s_flow(c, sc, u):
     for i, t in enumerate(sc["nodes"]):
         a = ease(u * 3 - i * .35); x0 = MX + i * (bw + gap); col = CH_COL[i % 4]
         c.box(x0, y0, x0 + bw, y1, col, a, fill=col, r=22, name=f"n{i}", ticks=(i == n - 1))
-        f, ls, _ = fit_wrap(c, t, (46, 40, 34, 30), bw - 40, 3)
+        f, ls, _ = fit_wrap(c, t, (48, 44, 40, 36, 34), bw - 40, 3)
         by = (y0 + y1) / 2 - 28 * len(ls)
         for j, l in enumerate(ls): c.text(l, x0 + bw / 2, by + 56 * j, f, C["white"], a, "c", glow=False, name=f"n{i}.{j}", parent=f"n{i}")
         if i < n - 1:
@@ -135,7 +132,7 @@ def s_points(c, sc, u):
         c.box(MX + 60, y, W - MX - 60, y + h, col, a, fill=col, r=18, name=f"row{i}", ticks=(i == len(sc["items"]) - 1))
         c.d.ellipse((MX + 100, y + h / 2 - 24, MX + 148, y + h / 2 + 24), outline=mix(col, a), width=3)
         c.reg(f"ico{i}", (MX + 100, y + h / 2 - 24, MX + 148, y + h / 2 + 24), f"row{i}")
-        c.text(str(i + 1), MX + 124, y + h / 2 - 20, font(32, True, True), col, a, "c", glow=False, name=f"num{i}", parent=f"ico{i}")
+        c.text(str(i + 1), MX + 124, y + h / 2 - 20, font(36, True, True), col, a, "c", glow=False, name=f"num{i}", parent=f"ico{i}")
         for j, l in enumerate(ls): c.text(l, MX + 190, y + 20 + 54 * j, f, C["white"], a, glow=False, name=f"t{i}.{j}", parent=f"row{i}")
         y += h + 24
 
@@ -148,7 +145,7 @@ def s_compare(c, sc, u):
         c.box(x0, 260, x1, 840, col, a, fill=(12, 20, 38), r=26, name=f"p{k}", ticks=True)
         f = fit_font(c.d, S["title"], 66, x1 - x0 - 60, True)
         c.text(S["title"], (x0 + x1) / 2, 290, f, col, a, "c", name=f"p{k}.title", parent=f"p{k}")
-        fi, _, _ = fit_wrap(c, " ".join(S["items"]), (52, 48, 44, 40, 36), x1 - x0 - 120, 99)
+        fi, _, _ = fit_wrap(c, " ".join(S["items"]), (52, 48, 44, 40), x1 - x0 - 120, 99)
         lh = int(fi.size * 1.3); tot = sum(lh * len(wrap(c.d, it, fi, x1 - x0 - 110)) + 30 for it in S["items"]) - 30
         y = 410 + max(0, (410 - tot) // 2)
         for i, it in enumerate(S["items"]):
@@ -173,7 +170,7 @@ def s_meter(c, sc, u):
         x = sx0 + i * (sw + 8); c.d.rounded_rectangle((x, sy0, x + sw, sy1), 6, fill=mix(cc, .9) if on else (20, 30, 52))
     c.reg("meter", (sx0, sy0, sx1, sy1), "panel")
     for v, xx in ((0, sx0), (50, (sx0 + sx1) / 2), (100, sx1)):
-        c.text(str(v), xx, sy1 + 16, font(26, False, True), C["dim"], 1, "c", glow=False, name=f"tick{v}", parent="panel")
+        c.text(str(v), xx, sy1 + 16, font(32, True, True), C["dim"], 1, "c", glow=False, name=f"tick{v}", parent="panel")
     c.text(f"{int(pct)}%", W / 2, py0 + 235, font(96, True, True), col, 1, "c", name="pct", parent="panel")
     if sc.get("caption"):
         f, ls, _ = fit_wrap(c, sc["caption"], (46, 40, 36), W - 2 * MX - 100, 2)
@@ -308,6 +305,13 @@ def scene_audio(i, sc, S, work, cache):
     WORDFILES[i] = mp3 + ".words.json"
     return w, tts.duration(w)
 
+def _words_for(i, say):
+    """Script-aligned [(word, start, end)] for scene i if the TTS job produced them and they match the subtitle words, else None."""
+    f = WORDFILES.get(i)
+    try: w = json.load(open(f)) if f and os.path.exists(f) else None
+    except (OSError, ValueError): return None
+    return w if w and len(w) == len(say.split()) else None
+
 def fmt_t(s): return f"{int(s // 3600):02d}:{int(s // 60 % 60):02d}:{int(s % 60):02d},{int(s % 1 * 1000):03d}"
 
 def render_full(src, outdir, audio_only=False):
@@ -352,10 +356,17 @@ def render_full(src, outdir, audio_only=False):
         for i in idxs:
             sc = items[i]; dur = durs[i]; nfr = int(round(dur * FPS))
             chunks = sub_chunks(probe.d, sc["say"]) if sc["say"] else []
-            cl = [len(x) for x in chunks]; tot = max(1, sum(cl)); bounds = []; acc = 0
-            for x in cl: acc += x; bounds.append(acc / tot * (dur - PAD))
+            cl = [len(x) for x in chunks]; tot = max(1, sum(cl)); bounds = []; acc = 0; first = 0.0
+            wt = _words_for(i, sc["say"]) if chunks else None
+            if wt:   # word timestamps (TTS_WORDS=1): cue k runs from its first word's start to the next cue's first word
+                n0 = [0]
+                for x in chunks: n0.append(n0[-1] + len(x.split()))
+                first = max(0.0, wt[0][1] - 0.05)
+                bounds = [min(dur, wt[n0[k + 1]][1] - 0.05) if k + 1 < len(chunks) else min(dur, wt[-1][2] + 0.3) for k in range(len(chunks))]
+            else:
+                for x in cl: acc += x; bounds.append(acc / tot * (dur - PAD))
             for k, ctext in enumerate(chunks):
-                s0 = (bounds[k - 1] if k else 0)
+                s0 = (bounds[k - 1] if k else first)
                 srt.append((starts[i] + s0, starts[i] + bounds[k], ctext))
             cache_f = {}
             for fr in range(nfr):

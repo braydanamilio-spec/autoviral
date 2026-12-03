@@ -256,6 +256,19 @@
      "bad_left": false
     },
     {
+     "v": "flow",
+     "say": "Một ví dụ cụ thể. Bạn chat bốn mươi lượt về một bản hợp đồng dài hai mươi nghìn token. Mỗi lượt, toàn bộ hợp đồng được gửi lại. Bốn mươi nhân hai mươi nghìn là tám trăm nghìn token đầu vào, chỉ cho một tài liệu. Mở chat mới với bản tóm tắt hai nghìn token thì mỗi lượt nhẹ hơn mười lần.",
+     "title": "VÍ DỤ: 40 LƯỢT CHAT",
+     "nodes": [
+      "Hợp đồng 20K token",
+      "Gửi lại 40 lượt",
+      "= 800K token đầu vào",
+      "Tóm tắt 2K: nhẹ hơn 10 lần"
+     ],
+     "caption": "Giả định: tài liệu 20.000 token, 40 lượt hỏi",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+    },
+    {
      "v": "stat",
      "say": "Có một mẹo hữu ích từ phía nhà cung cấp gọi là prompt caching. Nếu phần đầu prompt giữ nguyên, hệ thống có thể dùng lại công việc đã làm. Nhờ vậy các yêu cầu lặp lại rẻ hơn và nhanh hơn.",
      "value": "CÙNG PHẦN ĐẦU",
@@ -348,21 +361,23 @@
    "title": "Tóm tắt",
    "scenes": [
     {
-     "v": "points",
+     "v": "flow",
      "say": "Hãy tóm tắt lại. Mô hình không có bộ nhớ, chỉ có một cuốn sổ được gửi lại mỗi lượt. Kích thước cuốn sổ là cửa sổ ngữ cảnh, đo bằng token, dùng chung cho đầu vào và đầu ra.",
-     "title": "TÓM TẮT",
-     "items": [
-      "Không có bộ nhớ, chỉ có sổ gửi lại",
-      "Cửa sổ đo bằng token",
-      "Đầu vào và đầu ra chung ngân sách",
-      "Prompt dài tốn kém và không đều"
-     ]
+     "title": "TÓM TẮT TRONG 4 BƯỚC",
+     "nodes": [
+      "Sổ nháp gửi lại mỗi lượt",
+      "Đo bằng token",
+      "Đầu vào + đầu ra chung",
+      "Dài thì đắt và lệch"
+     ],
+     "caption": "Không có bộ nhớ, chỉ có cửa sổ ngữ cảnh",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
-     "v": "quote",
+     "v": "stat",
      "say": "Vậy hãy giữ chat ngắn và tập trung. Khi nó trôi dạt, tóm tắt rồi bắt đầu lại. Đặt phần quan trọng ở đầu và cuối, và chỉ gửi thứ công việc cần. Nếu video này hữu ích, hãy đăng ký để xem hướng dẫn từng bước tiếp theo.",
-     "tag": "BƯỚC TIẾP THEO",
-     "text": "Chat ngắn. Tóm tắt. Hai đầu. Chỉ gửi thứ cần."
+     "value": "4 QUY TẮC",
+     "label": "Chat ngắn · Tóm tắt · Hai đầu · Chỉ gửi thứ cần"
     }
    ]
   }
