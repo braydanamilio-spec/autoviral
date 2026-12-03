@@ -51,6 +51,7 @@ jobs:
           - { name: secrets,   cmd: 'bash tests/scan_secrets.sh', pip: '', apt: '' }
           - { name: licenses,  cmd: 'python3 tests/check_licenses.py', pip: '', apt: '' }
           - { name: admin-i18n, cmd: 'bash tests/ci_run.sh admin-i18n python3 scripts/test_i18n.py', pip: '', apt: '' }
+          - { name: apps-calc, cmd: 'node site/apps/tests/test_calc.cjs', pip: '', apt: '' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
