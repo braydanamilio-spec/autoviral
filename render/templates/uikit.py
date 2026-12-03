@@ -393,16 +393,16 @@ def install_long(RL):
 
     def s_terminal(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)
-        T = sc["term"]; rows = T.get("lines", []); n = len(rows) + 2; k = min(1.9, max(1.25, .9 * (y1 - y0) / (88 + 46.5 * n)))   # short sessions get bigger type
+        T = sc["term"]; rows = T.get("lines", []); n = len(rows) + 2; k = min(2.0, max(1.5, .9 * (y1 - y0) / (88 + 46.5 * n)))   # mobile: >= 45 px type at 1080p   # short sessions get bigger type
         pr = T.get("cwd", "~/my-app") + " ❯ "; longest = max([len(r.get("prompt", pr)) + len(r["cmd"]) if "cmd" in r else len(r.get("out", "")) for r in rows if isinstance(r, dict)] + [20])
-        k = min(k, max(1.0, (1380 - 70 * k) / (longest * mono(int(30 * k)).getlength("M")) * k))   # shrink before the panel's own fit loop would
+        k = min(k, max(1.3, (1680 - 70 * k) / (longest * mono(int(30 * k)).getlength("M")) * k))   # shrink before the panel's own fit loop would
         w = min(w, max(900, longest * mono(int(30 * k)).getlength("M") + 110 * k))                   # panel hugs the longest line: text mass stays centred
         terminal(c.im, (cx - w / 2, y0, cx + w / 2, y1), dict(T, _border=(34, 211, 238), _bw=4), u, a=RL.ease(u * 4), scale=k); c.reg("term", (cx - w / 2, y0, cx + w / 2, y1))
 
     def s_claudecode(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)
         ev = sc["cc"].get("events", []); nrows = 2 + sum(2 + len(e.get("diff", [])) if "tool" in e else 1 + len(e.get("say", "")) // 55 for e in ev)
-        claude_code(c.im, (cx - w / 2, y0, cx + w / 2, y1), dict(sc["cc"], _border=(240, 140, 100), _bw=4), u, a=RL.ease(u * 4), scale=1.45 if nrows <= 9 else 1.3)   # big type, but long sessions keep every step on screen; c.reg("cc", (cx - w / 2, y0, cx + w / 2, y1))
+        claude_code(c.im, (cx - w / 2, y0, cx + w / 2, y1), dict(sc["cc"], _border=(240, 140, 100), _bw=4), u, a=RL.ease(u * 4), scale=1.75 if nrows <= 9 else 1.55)   # big type, but long sessions keep every step on screen; c.reg("cc", (cx - w / 2, y0, cx + w / 2, y1))
 
     def s_shot(c, sc, u):
         if not man: man.update({e["id"]: e for e in json.load(open(os.path.join(base, "manifest.json")))["shots"]})

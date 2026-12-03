@@ -1,0 +1,291 @@
+{
+ "_about": "Overlay of expert visuals for render/long/tokens.vi.json, keyed by flatten() index; 'expect' guards index drift.",
+ "6": {
+  "expect": "compare",
+  "v": "tokgroups",
+  "title": "Từ phổ biến: 1 token · từ hiếm, tên riêng: nhiều mảnh",
+  "groups": [
+   [
+    "the",
+    [
+     [
+      "the",
+      3086
+     ]
+    ]
+   ],
+   [
+    "tokenization",
+    [
+     [
+      "token",
+      10346
+     ],
+     [
+      "ization",
+      2860
+     ]
+    ]
+   ],
+   [
+    "Nguyễn",
+    [
+     [
+      "Ng",
+      22602
+     ],
+     [
+      "uyễn",
+      131125
+     ]
+    ]
+   ],
+   [
+    "3.14159265",
+    [
+     [
+      "3",
+      18
+     ],
+     [
+      ".",
+      13
+     ],
+     [
+      "141",
+      16926
+     ],
+     [
+      "592",
+      40146
+     ],
+     [
+      "65",
+      3898
+     ]
+    ]
+   ],
+   [
+    "😀👍",
+    [
+     [
+      "😀",
+      84083
+     ],
+     [
+      "👍",
+      82514
+     ]
+    ]
+   ],
+   [
+    "for i in range(10):",
+    [
+     [
+      "for",
+      1938
+     ],
+     [
+      " i",
+      575
+     ],
+     [
+      " in",
+      306
+     ],
+     [
+      " range",
+      3352
+     ],
+     [
+      "(",
+      7
+     ],
+     [
+      "10",
+      702
+     ],
+     [
+      "):",
+      3127
+     ]
+    ]
+   ]
+  ],
+  "src": "Đo bằng tiktoken, bộ mã o200k_base"
+ },
+ "8": {
+  "expect": "stat",
+  "v": "chart",
+  "title": "Bộ tách mới từ Claude 4.7: cùng văn bản, thêm ~30% token",
+  "unit": "token (tương đối)",
+  "max": 140,
+  "bars": [
+   {
+    "label": "Mô hình cũ",
+    "value": 100
+   },
+   {
+    "label": "Từ Claude 4.7",
+    "sub": "≈ +30%",
+    "value": 130
+   }
+  ]
+ },
+ "16": {
+  "expect": "compare",
+  "v": "chart",
+  "title": "Claude Sonnet 4.6: đầu ra đắt gấp 5 lần",
+  "unit": "USD / triệu token",
+  "max": 16,
+  "bars": [
+   {
+    "label": "Đầu vào",
+    "value": 3
+   },
+   {
+    "label": "Đầu ra",
+    "value": 15
+   }
+  ]
+ },
+ "17": {
+  "expect": "stat",
+  "v": "stack",
+  "title": "1000 lượt/ngày: 2000 token vào + 500 token ra",
+  "total": 13.5,
+  "total_label": "Mỗi ngày",
+  "unit": "USD",
+  "parts": [
+   {
+    "label": "Đầu vào 2 triệu token",
+    "value": 6,
+    "color": "#22d3ee"
+   },
+   {
+    "label": "Đầu ra 500K token",
+    "value": 7.5,
+    "color": "#fb923c"
+   }
+  ]
+ },
+ "18": {
+  "expect": "meter",
+  "v": "donut",
+  "title": "Đầu ra ít token hơn 4 lần, nhưng chiếm 56% hóa đơn",
+  "total": 13.5,
+  "unit": "USD/ngày",
+  "parts": [
+   {
+    "label": "Đầu vào",
+    "value": 6
+   },
+   {
+    "label": "Đầu ra",
+    "value": 7.5
+   }
+  ]
+ },
+ "19": {
+  "expect": "flow",
+  "v": "chart",
+  "title": "Hai nút giảm giá chính thức",
+  "unit": "% giá đầu vào",
+  "max": 100,
+  "bars": [
+   {
+    "label": "Giá thường",
+    "value": 100
+   },
+   {
+    "label": "Gửi theo lô",
+    "sub": "−50% cả vào lẫn ra",
+    "value": 50
+   },
+   {
+    "label": "Đọc từ cache",
+    "sub": "0,1 lần giá",
+    "value": 10
+   }
+  ]
+ },
+ "20": {
+  "expect": "quote",
+  "v": "stack",
+  "title": "Token vô hình trong một yêu cầu có công cụ (ví dụ)",
+  "total": 2797,
+  "total_label": "Đầu vào",
+  "unit": "token",
+  "parts": [
+   {
+    "label": "Prompt của bạn",
+    "value": 2000,
+    "color": "#22d3ee"
+   },
+   {
+    "label": "Chỉ dẫn ẩn khi bật công cụ (Sonnet 4.6)",
+    "value": 497,
+    "color": "#ff7b7b"
+   },
+   {
+    "label": "Mô tả công cụ",
+    "value": 300,
+    "color": "#a78bfa"
+   }
+  ]
+ },
+ "24": {
+  "expect": "stat",
+  "v": "chart",
+  "title": "Mốc ước lượng nhanh (tài liệu Anthropic)",
+  "unit": "token",
+  "max": 125000,
+  "bars": [
+   {
+    "label": "Trang web 10 KB",
+    "value": 2500
+   },
+   {
+    "label": "Bài báo PDF 500 KB",
+    "value": 125000
+   }
+  ]
+ },
+ "29": {
+  "expect": "quote",
+  "v": "code",
+  "title": "Cần dữ liệu? Đòi JSON gọn",
+  "file": "response.txt",
+  "code": [
+   "// Dài dòng",
+   "Chào bạn! Cảm ơn câu hỏi rất hay.",
+   "Bạn hỏi về trạng thái đơn hàng A123.",
+   "Đơn hàng A123 của bạn đã được giao",
+   "cho đơn vị vận chuyển. Chúc bạn một ngày tốt lành!",
+   "",
+   "// Gọn",
+   "{\"order_id\": \"A123\", \"status\": \"shipped\"}"
+  ],
+  "run": "python3 ask.py --json",
+  "out": "JSON",
+  "out_label": "Không lời chào, không nhắc lại câu hỏi"
+ },
+ "30": {
+  "expect": "stat",
+  "v": "chart",
+  "title": "Đầu vào mỗi ngày khi 1500/2000 token đọc từ cache",
+  "unit": "USD/ngày",
+  "max": 6,
+  "bars": [
+   {
+    "label": "Không cache",
+    "value": 6
+   },
+   {
+    "label": "Có cache",
+    "sub": "chưa tính phí ghi",
+    "value": 1.95
+   }
+  ]
+ }
+}

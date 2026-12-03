@@ -481,5 +481,112 @@
    700,
    470
   ]
+ },
+ "14": {
+  "expect": "quote",
+  "v": "stack",
+  "title": "Token suy luận cũng chiếm cửa sổ (ví dụ, câu hỏi khó)",
+  "total": 200000,
+  "total_label": "Cửa sổ",
+  "unit": "token",
+  "parts": [
+   {
+    "label": "Tài liệu",
+    "value": 50000,
+    "color": "#fb923c"
+   },
+   {
+    "label": "Lịch sử chat",
+    "value": 30000,
+    "color": "#a78bfa"
+   },
+   {
+    "label": "Suy luận",
+    "value": 40000,
+    "color": "#ff7b7b"
+   },
+   {
+    "label": "Trả lời",
+    "value": 4000,
+    "color": "#22d3ee"
+   },
+   {
+    "label": "Còn trống",
+    "value": 76000,
+    "color": "#34d399"
+   }
+  ]
+ },
+ "20": {
+  "expect": "quote",
+  "v": "line",
+  "title": "Đầu và cuối được chú ý, phần giữa thì mờ",
+  "x_label": "Vị trí thông tin cần tìm (trong 20 đoạn)",
+  "y_label": "Độ chính xác (%, minh họa theo Liu et al. 2023)",
+  "x_max": 20,
+  "y_max": 100,
+  "series": [
+   {
+    "label": "Độ chính xác",
+    "points": [
+     [
+      1,
+      75
+     ],
+     [
+      5,
+      57
+     ],
+     [
+      10,
+      53
+     ],
+     [
+      15,
+      55
+     ],
+     [
+      20,
+      63
+     ]
+    ],
+    "color": "#fb923c"
+   }
+  ]
+ },
+ "26": {
+  "expect": "stat",
+  "v": "chart",
+  "title": "Prompt caching: phần đầu giữ nguyên, đọc lại rẻ hơn tới 90%",
+  "unit": "% giá đầu vào",
+  "max": 100,
+  "bars": [
+   {
+    "label": "Gửi lại bình thường",
+    "value": 100
+   },
+   {
+    "label": "Đọc từ cache",
+    "value": 10
+   }
+  ]
+ },
+ "31": {
+  "expect": "points",
+  "v": "code",
+  "title": "Mẹo 3: chỉ dẫn ở đầu, câu hỏi ở cuối",
+  "file": "prompt.txt",
+  "code": [
+   "Bạn là trợ lý đọc hợp đồng. Chỉ trả lời theo hợp đồng.",
+   "<hop_dong>",
+   "... 20.000 token nội dung hợp đồng ...",
+   "</hop_dong>",
+   "",
+   "Nhắc lại: chỉ dựa vào hợp đồng, ghi rõ điều khoản.",
+   "Câu hỏi: trả nhà sớm thì mất cọc không?"
+  ],
+  "run": "python3 ask.py",
+  "out": "đầu + cuối",
+  "out_label": "Nơi mô hình chú ý nhiều nhất"
  }
 }

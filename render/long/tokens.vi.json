@@ -158,7 +158,7 @@
      ]
     },
     {
-     "v": "points",
+     "v": "logos",
      "say": "Quan trọng: mỗi hãng có bộ tách riêng. Cùng một câu đưa vào Claude, GPT hay Gemini sẽ ra số token khác nhau. Nên đừng mang con số đếm của hãng này sang hãng khác.",
      "title": "MỖI HÃNG MỘT BỘ TÁCH",
      "items": [
@@ -172,7 +172,13 @@
       "GPT",
       "Gemini",
       "đừng mang"
-     ]
+     ],
+     "brands": [
+      "claude",
+      "chatgpt",
+      "gemini"
+     ],
+     "caption": "Cùng một câu, ba bộ tách, ba con số token khác nhau"
     },
     {
      "v": "stat",
@@ -433,7 +439,7 @@
      }
     },
     {
-     "v": "points",
+     "v": "logos",
      "say": "Mỗi hãng có công cụ riêng. Claude có API đếm token. Gemini có hàm đếm token trong thư viện. OpenAI có trang tách token để xem văn bản bị cắt thế nào. Và mỗi phản hồi đều trả về số token thật đã dùng, hãy ghi lại.",
      "title": "4 CÁCH ĐẾM",
      "items": [
@@ -447,7 +453,13 @@
       "Gemini",
       "OpenAI",
       "mỗi phản hồi"
-     ]
+     ],
+     "brands": [
+      "claude",
+      "gemini",
+      "openai"
+     ],
+     "caption": "Claude: API đếm token · Gemini: hàm đếm token · OpenAI: trang tách token"
     },
     {
      "v": "stat",

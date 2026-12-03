@@ -192,7 +192,7 @@
    "title": "So sánh 3 nhà cung cấp",
    "scenes": [
     {
-     "v": "compare",
+     "v": "shot",
      "say": "So sánh hai nhà cung cấp lớn. Với Anthropic, ghi cache 5 phút tốn thêm 25%, tức 1,25 lần giá đầu vào. Đọc cache chỉ 10% giá, vài mô hình mới còn thấp hơn. OpenAI bật cache sẵn, giá đọc tùy mô hình. Các mô hình mới nhất của họ cũng tính phí ghi.",
      "title": "ANTHROPIC vs OPENAI",
      "left": {
@@ -217,7 +217,9 @@
       "openai",
       "các mô"
      ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+     "shot": "ep2-caching-pricing-docs",
+     "caption": "Bảng giá Anthropic: ghi cache 5 phút = 1,25× giá đầu vào, đọc = 0,1×"
     },
     {
      "v": "stat",
@@ -230,7 +232,7 @@
      "src": "https://platform.openai.com/docs/guides/prompt-caching"
     },
     {
-     "v": "quote",
+     "v": "logos",
      "say": "Khác biệt lớn nhất là ai quyết định chỗ cache. Anthropic cho bạn chọn: tự động hoặc tự đặt điểm ngắt. OpenAI và Gemini mặc định tự tìm phần đầu chung. Tiện hơn, nhưng bạn càng phải giữ phần đầu ổn định.",
      "tag": "KHÁC BIỆT CHÍNH",
      "text": "Tự động thì tiện. Nhưng phần đầu vẫn phải ổn định.",
@@ -238,7 +240,14 @@
       "Anthropic cho",
       "OpenAI và"
      ],
-     "src": "https://platform.openai.com/docs/guides/prompt-caching"
+     "src": "https://platform.openai.com/docs/guides/prompt-caching",
+     "title": "AI QUYẾT ĐỊNH CHỖ CACHE?",
+     "brands": [
+      "anthropic",
+      "openai",
+      "gemini"
+     ],
+     "caption": "Anthropic: bạn chọn (tự động hoặc điểm ngắt) · OpenAI, Gemini: tự tìm phần đầu chung"
     },
     {
      "v": "stat",
@@ -411,7 +420,7 @@
      }
     },
     {
-     "v": "flow",
+     "v": "terminal",
      "say": "Thử ngay trong 10 phút. Gửi cùng một prompt dài 2 lần, cách nhau vài giây. Xem số token đọc từ cache ở lần thứ hai. Nếu bằng 0, so hai prompt để tìm chỗ khác nhau ở phần đầu.",
      "title": "KIỂM TRA TRONG 10 PHÚT",
      "nodes": [
@@ -424,7 +433,28 @@
       "xem",
       "nếu"
      ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+     "term": {
+      "title": "zsh — kiểm tra cache",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Câu 1\" | jq .usage.cache_creation_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "cmd": "./ask.sh \"Câu 2\" | jq .usage.cache_read_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "out": "# lần 2 bằng 0? so phần đầu hai prompt"
+       }
+      ]
+     }
     },
     {
      "v": "compare",

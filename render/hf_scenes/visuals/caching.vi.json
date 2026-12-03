@@ -1,0 +1,527 @@
+{
+ "_about": "Overlay of expert visuals for render/long/caching.vi.json, keyed by flatten() index; 'expect' guards index drift.",
+ "3": {
+  "expect": "flow",
+  "v": "stack",
+  "title": "Mỗi lượt, app gửi lại TẤT CẢ (ví dụ)",
+  "total": 10500,
+  "total_label": "Một yêu cầu",
+  "unit": "token",
+  "parts": [
+   {
+    "label": "Chỉ dẫn hệ thống",
+    "value": 1500,
+    "color": "#9aa8c4"
+   },
+   {
+    "label": "Tài liệu dài",
+    "value": 8000,
+    "color": "#fb923c"
+   },
+   {
+    "label": "Lịch sử chat",
+    "value": 950,
+    "color": "#a78bfa"
+   },
+   {
+    "label": "Câu hỏi mới",
+    "value": 50,
+    "color": "#34d399"
+   }
+  ]
+ },
+ "5": {
+  "expect": "quote",
+  "v": "line",
+  "title": "Không cache: trả tiền cho cùng một phần đầu, mỗi lượt",
+  "x_label": "Số câu hỏi",
+  "y_label": "Nghìn đơn vị giá (cộng dồn)",
+  "x_max": 20,
+  "y_max": 200,
+  "series": [
+   {
+    "label": "Không cache",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      20
+     ],
+     [
+      3,
+      30
+     ],
+     [
+      4,
+      40
+     ],
+     [
+      5,
+      50
+     ],
+     [
+      6,
+      60
+     ],
+     [
+      7,
+      70
+     ],
+     [
+      8,
+      80
+     ],
+     [
+      9,
+      90
+     ],
+     [
+      10,
+      100
+     ],
+     [
+      11,
+      110
+     ],
+     [
+      12,
+      120
+     ],
+     [
+      13,
+      130
+     ],
+     [
+      14,
+      140
+     ],
+     [
+      15,
+      150
+     ],
+     [
+      16,
+      160
+     ],
+     [
+      17,
+      170
+     ],
+     [
+      18,
+      180
+     ],
+     [
+      19,
+      190
+     ],
+     [
+      20,
+      200
+     ]
+    ],
+    "color": "#ff7b7b"
+   },
+   {
+    "label": "Có cache",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      12.5
+     ],
+     [
+      2,
+      13.5
+     ],
+     [
+      3,
+      14.5
+     ],
+     [
+      4,
+      15.5
+     ],
+     [
+      5,
+      16.5
+     ],
+     [
+      6,
+      17.5
+     ],
+     [
+      7,
+      18.5
+     ],
+     [
+      8,
+      19.5
+     ],
+     [
+      9,
+      20.5
+     ],
+     [
+      10,
+      21.5
+     ],
+     [
+      11,
+      22.5
+     ],
+     [
+      12,
+      23.5
+     ],
+     [
+      13,
+      24.5
+     ],
+     [
+      14,
+      25.5
+     ],
+     [
+      15,
+      26.5
+     ],
+     [
+      16,
+      27.5
+     ],
+     [
+      17,
+      28.5
+     ],
+     [
+      18,
+      29.5
+     ],
+     [
+      19,
+      30.5
+     ],
+     [
+      20,
+      31.5
+     ]
+    ],
+    "color": "#34d399"
+   }
+  ]
+ },
+ "6": {
+  "expect": "stat",
+  "v": "chart",
+  "title": "Giá trên Anthropic, so với token đầu vào thường",
+  "unit": "%",
+  "max": 130,
+  "bars": [
+   {
+    "label": "Đầu vào thường",
+    "value": 100
+   },
+   {
+    "label": "Ghi cache (5 phút)",
+    "value": 125
+   },
+   {
+    "label": "Đọc cache",
+    "value": 10
+   }
+  ]
+ },
+ "9": {
+  "expect": "quote",
+  "v": "code",
+  "title": "Khác 1 token ở đầu, phần sau mất cache",
+  "file": "prompt.txt",
+  "code": [
+   "# Lượt 1",
+   "Bây giờ: 09:00:01        <- đổi mỗi lượt",
+   "[Chỉ dẫn hệ thống: 1.500 token]",
+   "[Tài liệu: 8.000 token]",
+   "",
+   "# Lượt 2",
+   "Bây giờ: 09:00:07        <- khác!",
+   "[Chỉ dẫn hệ thống: 1.500 token]",
+   "[Tài liệu: 8.000 token]"
+  ],
+  "run": "./ask.sh lượt 2",
+  "out": "0",
+  "out_label": "cache_read_input_tokens: không trúng"
+ },
+ "12": {
+  "expect": "points",
+  "v": "code",
+  "title": "Bật cache trên Anthropic: đặt điểm ngắt",
+  "file": "ask.py",
+  "code": [
+   "resp = client.messages.create(",
+   "    model=MODEL, max_tokens=1024,",
+   "    system=[{",
+   "        \"type\": \"text\",",
+   "        \"text\": LONG_DOC,",
+   "        \"cache_control\": {\"type\": \"ephemeral\"}",
+   "    }],",
+   "    messages=[{\"role\": \"user\", \"content\": q}])"
+  ],
+  "run": "python3 ask.py",
+  "out": "≤ 4",
+  "out_label": "điểm ngắt; đặt ở cuối phần cố định"
+ },
+ "17": {
+  "expect": "stat",
+  "v": "chart",
+  "title": "Token đã cache rẻ hơn bao nhiêu? (tối đa)",
+  "unit": "%",
+  "max": 100,
+  "bars": [
+   {
+    "label": "Anthropic",
+    "sub": "đọc = 10% giá",
+    "value": 90
+   },
+   {
+    "label": "OpenAI",
+    "sub": "tùy mô hình",
+    "value": 95
+   },
+   {
+    "label": "Gemini 2.5 / 3",
+    "value": 90
+   },
+   {
+    "label": "Gemini 4",
+    "value": 95
+   }
+  ]
+ },
+ "20": {
+  "expect": "flow",
+  "v": "chart",
+  "title": "20 câu hỏi, phần đầu 10.000 token",
+  "unit": "đơn vị giá",
+  "max": 200000,
+  "bars": [
+   {
+    "label": "Không cache",
+    "sub": "20 × 10.000",
+    "value": 200000
+   },
+   {
+    "label": "Có cache",
+    "sub": "12.500 + 19 × 1.000",
+    "value": 31500
+   }
+  ]
+ },
+ "21": {
+  "expect": "meter",
+  "v": "donut",
+  "title": "Tiết kiệm ≈ 84% cho phần đầu prompt",
+  "total": 200000,
+  "unit": "đơn vị giá",
+  "parts": [
+   {
+    "label": "Vẫn trả (có cache)",
+    "value": 31500
+   },
+   {
+    "label": "Tiết kiệm",
+    "value": 168500
+   }
+  ]
+ },
+ "22": {
+  "expect": "stat",
+  "v": "chart",
+  "title": "Hòa vốn chỉ sau 2 lượt",
+  "unit": "× giá đầu vào",
+  "max": 2.2,
+  "bars": [
+   {
+    "label": "2 lượt, không cache",
+    "sub": "1 + 1",
+    "value": 2
+   },
+   {
+    "label": "2 lượt, có cache",
+    "sub": "1,25 + 0,1",
+    "value": 1.35
+   }
+  ]
+ },
+ "27": {
+  "expect": "quote",
+  "v": "line",
+  "title": "Ghi mà không đọc lại: trả thêm 25% mỗi lượt",
+  "x_label": "Số lượt",
+  "y_label": "× giá đầu vào (cộng dồn)",
+  "x_max": 10,
+  "y_max": 13,
+  "series": [
+   {
+    "label": "Phần đầu đổi mỗi lượt: chỉ ghi",
+    "points": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      1.25
+     ],
+     [
+      2,
+      2.5
+     ],
+     [
+      3,
+      3.75
+     ],
+     [
+      4,
+      5.0
+     ],
+     [
+      5,
+      6.25
+     ],
+     [
+      6,
+      7.5
+     ],
+     [
+      7,
+      8.75
+     ],
+     [
+      8,
+      10.0
+     ],
+     [
+      9,
+      11.25
+     ],
+     [
+      10,
+      12.5
+     ]
+    ],
+    "color": "#ff7b7b"
+   },
+   {
+    "label": "Không cache",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      10,
+      10
+     ]
+    ],
+    "color": "#9aa8c4"
+   },
+   {
+    "label": "Cache trúng",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1.25
+     ],
+     [
+      2,
+      1.35
+     ],
+     [
+      3,
+      1.45
+     ],
+     [
+      4,
+      1.55
+     ],
+     [
+      5,
+      1.65
+     ],
+     [
+      6,
+      1.75
+     ],
+     [
+      7,
+      1.85
+     ],
+     [
+      8,
+      1.95
+     ],
+     [
+      9,
+      2.05
+     ],
+     [
+      10,
+      2.15
+     ]
+    ],
+    "color": "#34d399"
+   }
+  ]
+ }
+}

@@ -96,16 +96,19 @@ def hl(line):
 
 def code(sc, sid, t0):
     lines = sc["code"]; n = len(lines); per = min(.25, 1.0 / n)
-    h = f'<div class="cd-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="win a-in"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
+    fs = max(26, min(34, int(1500 / max(30, max(len(l) for l in lines)))))   # code type fits the 1020 px window (mono .6 em), never below 26 px
+    LH = min(round(fs * 1.9), int(490 / n)); fs = min(fs, int(LH / 1.3))   # all lines inside the 610 px window
+    o = str(sc.get("out", "")); ofs = 220 if len(o) <= 4 else max(48, min(150, int(1100 / max(1, len(o)) ** .5 * 1.6)) if len(o) <= 12 else 48)
+    h = f'<div class="cd-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="win a-in" style="--fs:{fs}px;--lh:{LH}px"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
     for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{beat(sc, i, .4 + i * per, .4 + i * per):.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
     h += '</pre></div>'
     h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 28, "#5a6987")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
-    h += f'<div class="out">{e(sc.get("out", ""))}</div><div class="outl">{e(sc.get("out_label", ""))}</div></div>'
+    h += f'<div class="out" style="font-size:{ofs}px;margin:40px 30px 0;text-wrap:balance">{e(o)}</div><div class="outl">{e(sc.get("out_label", ""))}</div></div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
  const act=document.querySelector(s+' .act');
  q('.ty').forEach((el,i)=>{{const t={t0}+(+el.parentNode.dataset.t);tl.fromTo(el,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:Math.min(.6,{per}*.9),ease:'steps('+Math.min(40,+el.dataset.len)+')'}},t);
-   tl.to(act,{{y:i*60,duration:.3,ease:'power2.out'}},t)}});
+   tl.to(act,{{y:i*{LH},duration:.3,ease:'power2.out'}},t)}});
  const tend={t0}+{beat(sc, n, .5 + n * per, 1.3):.2f};
  tl.fromTo(s+' .cmd',{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},tend);
  tl.fromTo(s+' .out',{{autoAlpha:0,scale:.6}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'}},tend+.4);
@@ -170,9 +173,9 @@ html,body{margin:0;background:#0a0e1a}
 .win{position:absolute;left:90px;top:250px;width:1020px;height:610px;border:3px solid #1f2d4d;border-radius:24px;background:#0b1122;overflow:hidden}
 .bar{height:58px;background:#111a30;display:flex;align-items:center;gap:12px;padding:0 24px;font:700 30px PlexMono,monospace;color:#7c8aa8}
 .bar i{width:18px;height:18px;border-radius:50%;background:#f85050;display:block}.bar i:nth-child(2){background:#facc15}.bar i:nth-child(3){background:#4ade80}.bar span{margin-left:14px;display:flex;align-items:center}
-.win pre{margin:0;padding:26px 0;font:700 30px/60px PlexMono,monospace;position:relative}
+.win pre{margin:0;padding:26px 0;font:700 var(--fs,30px)/var(--lh,60px) PlexMono,monospace;position:relative}
 .ln{display:flex;white-space:pre}.ln u{text-decoration:none;width:84px;text-align:right;padding-right:28px;color:#3b4a6b;flex:0 0 auto}
-.act{position:absolute;left:0;right:0;top:84px;height:60px;background:#22d3ee18;border-left:6px solid #22d3ee}
+.act{position:absolute;left:0;right:0;top:84px;height:var(--lh,60px);background:#22d3ee18;border-left:6px solid #22d3ee}
 .k{color:#f472b6}.s{color:#4ade80}.c{color:#6b7a99}.n{color:#fb923c}.f{color:#22d3ee}
 .term{position:absolute;left:1150px;right:110px;top:250px;height:610px;border:3px solid #1f2d4d;border-radius:24px;background:#060912;overflow:hidden}
 .cmd{padding:30px 34px 0;font:700 32px PlexMono,monospace;color:#4ade80}

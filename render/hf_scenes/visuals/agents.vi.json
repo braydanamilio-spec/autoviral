@@ -385,5 +385,44 @@
   "run": "python3 agent.py",
   "out": "Gọi đúng tham số ngay lần đầu",
   "out_label": "Mô tả rõ = ít vòng thừa"
+ },
+ "4": {
+  "expect": "quote",
+  "v": "code",
+  "title": "Quy trình cố định: code cầm lái. Agent: mô hình cầm lái",
+  "file": "so_sanh.py",
+  "code": [
+   "# Quy trình cố định: bạn viết sẵn từng bước",
+   "text = extract(pdf)",
+   "summary = llm(text)",
+   "send_email(summary)",
+   "",
+   "# Agent: mô hình chọn bước tiếp theo",
+   "while not done:",
+   "    action = llm(goal, history)",
+   "    history.append(run(action))"
+  ],
+  "run": "python3 so_sanh.py",
+  "out": "3 bước vs ? bước",
+  "out_label": "Agent tự quyết số vòng"
+ },
+ "30": {
+  "expect": "quote",
+  "v": "code",
+  "title": "Một lệnh gọi là đủ? Đừng dựng agent",
+  "file": "tom_tat.py",
+  "code": [
+   "from anthropic import Anthropic",
+   "",
+   "client = Anthropic()",
+   "msg = client.messages.create(",
+   "    model=MODEL, max_tokens=500,",
+   "    messages=[{\"role\": \"user\",",
+   "               \"content\": \"Tóm tắt: \" + doc}])",
+   "print(msg.content[0].text)"
+  ],
+  "run": "python3 tom_tat.py",
+  "out": "1 lượt",
+  "out_label": "Không vòng lặp, không công cụ"
  }
 }

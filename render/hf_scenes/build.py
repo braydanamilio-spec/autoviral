@@ -36,7 +36,9 @@ def body(sc):
         for top in (190, 780): b += f'<div class="rib" style="top:{top}px">' + "".join(f'<i class="a-rib" style="border-color:{COL[n % 4]};background:{COL[n % 4]}44"></i>' for n in range(20)) + "</div>"
     elif v == "chapter":
         col = COL[sc["idx"] % 4]
-        b += f'<div class="chn a-t" style="color:{col}">{sc["idx"] + 1:02d}</div><div class="chk a-tag" style="color:{col}">CHAPTER {sc["idx"] + 1} / {sc["n"]}</div>'
+        tl_ = sc.get("_titles") or []   # roadmap diagram: every chapter as a node, done / now / next
+        b += '<div class="rmap">' + "".join(f'<div class="rnode a-row{" now" if k == sc["idx"] else (" done" if k < sc["idx"] else "")}" style="--c:{COL[k % 4]}"><b>{k + 1}</b><span>{e(t_)}</span></div>' for k, t_ in enumerate(tl_)) + '</div>'
+        b += f'<div class="chk a-tag" style="color:{col}">CHAPTER {sc["idx"] + 1} / {sc["n"]}</div>'
         b += f'<div class="cht a-big" style="font-size:{fs(sc["title"], [(22, 120), (38, 100), (60, 84), (999, 70)])}px">{e(sc["title"])}</div><div class="dots">'
         b += "".join(f'<i class="a-rib" style="background:{COL[i % 4]};opacity:{1 if i <= sc["idx"] else .18}"></i>' for i in range(sc["n"])) + "</div>"
     elif v == "quote":
@@ -107,7 +109,13 @@ html,body{margin:0;background:#0a0e1a}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
 .chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:800 46px BVP,sans-serif;letter-spacing:4px}
 .cht{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
-.dots{position:absolute;left:0;right:0;top:734px;display:flex;justify-content:center;gap:18px}.dots i{width:56px;height:24px;border-radius:12px;display:block}
+.dots{position:absolute;left:0;right:0;top:734px;display:flex;justify-content:center;gap:18px}
+.rmap{position:absolute;left:100px;right:100px;top:128px;display:flex;gap:18px;align-items:stretch}
+.rnode{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 12px 20px;border-radius:20px;border:3px solid #1f2d4d;background:#0b1122}.rnode>*{opacity:.55}
+.rnode b{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0b1122;background:#5a6987}
+.rnode span{font:700 28px/1.2 BVP,sans-serif;color:#9aa8c4;text-align:center;text-wrap:balance}
+.rnode.done>*{opacity:.85}.rnode.done b{background:var(--c)}
+.rnode.now>*{opacity:1}.rnode.now{border-color:var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}.rnode.now b{background:var(--c)}.rnode.now span{color:#e6edf7}.dots i{width:56px;height:24px;border-radius:12px;display:block}
 .qcard{position:absolute;left:170px;right:170px;top:230px;height:580px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
 .qtag{position:absolute;left:60px;top:40px;font:800 36px BVP,sans-serif;color:#4ade80;letter-spacing:2px}
 .qm{position:absolute;left:56px;top:70px;font:900 260px/1 BVP,serif;color:#facc15;opacity:.25}
@@ -168,7 +176,7 @@ def unpremul(c, a):
     if hasattr(ImageMath, "lambda_eval"): return ImageMath.lambda_eval(f, c=c, a=a)
     return ImageMath.eval("convert(min(float(c) * 255.0 / max(float(a), 1.0), 255.0), 'L')", c=c, a=a)
 
-KIT = {"terminal": (.75, .12), "claudecode": (.7, .12), "shot": (.35, .5), "logos": (0, .3)}   # first progress step (never an empty panel on screen), crossfade s
+KIT = {"terminal": (.75, .12), "claudecode": (.7, .12), "shot": (.35, .5), "logos": (.45, .3)}   # first progress step (never an empty panel on screen), crossfade s
 def kit(sc, i, t0, dur, out):
     """Real-UI scene (templates/uikit.py) on the HTML timeline: the PIL panel is rendered at N progress steps (typing, tool calls,
     Ken-Burns + highlight), background keyed out so the HF grid shows through, then stepped/cross-faded by GSAP. Title + caption are HTML."""
@@ -220,7 +228,7 @@ def main():
         elif sc["v"] in KIT:
             h, j = kit(sc, i, t0, durs[i], out); xjs += j; kinds.append({"v": sc["v"]})
         else:
-            h = body(sc); kinds.append({"v": sc["v"]})
+            h = body(dict(sc, _titles=[c_["title"] for c_ in S["chapters"] if not c_.get("intro")]) if sc["v"] == "chapter" else sc); kinds.append({"v": sc["v"]})
         slots += f'<div class="slot clip" id="s{i}" data-start="{t0:.4f}" data-duration="{durs[i]:.4f}" data-track-index="0">{hud(S, sc)}<div class="cam">{h}</div></div>'
     page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Medium.ttf");font-weight:500}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Bold.ttf");font-weight:600 700}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-ExtraBold.ttf");font-weight:800}}@font-face{{font-family:"BVP";src:url("assets/fonts/BeVietnamPro-Black.ttf");font-weight:900}}@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 47%}}.src{{position:absolute;left:130px;top:254px;font:600 30px BVP,sans-serif;color:#66748f}}</style></head><body>
 <div id="stage" data-composition-id="hero" data-start="0" data-duration="{sum(durs):.4f}" data-width="1920" data-height="1080">{slots}
