@@ -28,7 +28,11 @@ jobs:
         run: python3 -c "import sys; sys.path.insert(0, 'site/apps'); import build_apps; build_apps.build(out_dir='apps-out')"
       - name: Install Playwright
         working-directory: site/apps/ci
-        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium webkit
+        # current Playwright (as in the green ui-webkit workflow): 1.49's WebKit deps no longer install on ubuntu-latest (apt exit 100)
+        run: |
+          sudo apt-get update -qq
+          npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
+          npx playwright install --with-deps chromium webkit
       - name: Smoke
         working-directory: site/apps/ci
         run: node smoke.mjs "$GITHUB_WORKSPACE/apps-out"
