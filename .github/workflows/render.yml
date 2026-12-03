@@ -41,6 +41,16 @@ jobs:
           path: out/audio
           key: audio-${{ matrix.slug }}-${{ github.run_id }}
           restore-keys: audio-${{ matrix.slug }}-
+      - name: Real screenshots used by this script, re-captured at 2x (Playwright; on any failure the committed PNG is used)
+        continue-on-error: true
+        timeout-minutes: 6
+        env: { SLUG: "${{ matrix.slug }}", LANGS: "${{ inputs.langs }}" }
+        run: |
+          printf '%s' "$LANGS" | grep -Eq '^[A-Za-z0-9.-]+( [A-Za-z0-9.-]+)*$' || exit 1
+          F=""; for l in $LANGS; do F="$F render/$SLUG.$l.json"; done
+          python3 scripts/capture_shots.py --for-scripts $F --dry-run | head -1 | grep -q -- '-> (none)' && exit 0
+          python3 -m venv /tmp/cap && /tmp/cap/bin/pip install -q playwright pillow && /tmp/cap/bin/python -m playwright install --with-deps chromium >/dev/null
+          /tmp/cap/bin/python scripts/capture_shots.py --for-scripts $F --dpr 2
       - name: "Render (languages one by one - ElevenLabs free plan allows 2 concurrent requests)"
         working-directory: render
         env:

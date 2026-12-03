@@ -6,7 +6,7 @@ Every element is registered with R.reg() so render.py --check covers it. install
 import json, math, os, re
 from urllib.parse import urlparse
 from PIL import Image, ImageDraw
-from . import logos as LG
+from . import logos as LG, uikit as UK
 
 KEYWORDS = {"def", "return", "import", "from", "class", "for", "in", "if", "else", "elif", "await", "async", "const", "let", "function", "print", "True",
             "False", "None", "while", "try", "with", "as", "new", "model", "prompt", "claude", "messages", "client"}
@@ -567,9 +567,27 @@ def install(R):
             text_c(d, R.clip(d, b_, f2, mw), y + rh / 2 - 2, f2, C["dim"], aa, glow=False, x=tx, name=f"src:b{i}", parent=nm)
             if c_ and rh >= 96: text_c(d, R.clip(d, c_, f2, mw), y + rh / 2 + 24, f2, C["green"], aa, glow=False, x=tx, name=f"src:c{i}", parent=nm)
 
+    # ================= faithful product UI (templates/uikit.py) =================
+    def _ui(fn):
+        """Wrap a uikit painter: scene time -> reveal progress (done by ~75% of the scene, so the last beat holds the finished state),
+        YOFF centring shift, collision registry."""
+        def run(d, V, t, A):
+            dur = V.get("_dur", 4.0); p = max(0.0, min(1.0, t / max(1.4, .75 * dur))); yo = R.YOFF
+            box_ = (A[0], A[1] + yo, A[2], A[3] + yo)
+            rg = lambda n, b, parent=None: reg(n, (b[0], b[1] - yo, b[2], b[3] - yo), None) if parent is None else None
+            fn(d._image, box_, {k: v for k, v in V.items() if not k.startswith("_")}, p, a=ease(t * 3), reg=rg, scale=1.0 if R.FORMAT == "9:16" else None)
+        return run
+
+    def logos_kind(d, V, t, A):
+        yo = R.YOFF; p = max(0.0, min(1.0, t / 1.6)); n = len(V["items"]); h = min(A[3] - A[1], 330 if n <= 4 else 560)
+        cy = (A[1] + A[3]) / 2; ids = [it if isinstance(it, str) else it["id"] for it in V["items"]]
+        UK.logo_row(d._image, (A[0], cy - h / 2 + yo, A[2], cy + h / 2 + yo), ids, p, label_col=C["white"], max_tile=200)
+        reg("logos:row", (A[0], cy - h / 2, A[2], cy + h / 2))
+
     _voff = {}
     KINDS = {"laptop": laptop, "editor": editor, "membar": membar, "ctxgrid": ctxgrid, "tokenize": tokenize, "bits": bits, "network": network, "cpugpu": cpugpu,
-             "flowicons": flowicons, "shot": shot, "sources": sources, "brands": brands, "chatui": chatui, "cli_agent": cli_agent, "bars": bars, "equation": equation, "cache": cache, "agent_loop": agent_loop}
+             "flowicons": flowicons, "shot": shot, "sources": sources, "brands": brands, "chatui": chatui, "cli_agent": cli_agent, "bars": bars, "equation": equation, "cache": cache, "agent_loop": agent_loop,
+             "terminal": _ui(UK.terminal), "claudecode": _ui(UK.claude_code), "logos": logos_kind}
 
     # ================= the one scene type =================
     def vis(d, sc, t, dur):
@@ -581,6 +599,7 @@ def install(R):
         if V is None:
             if sc.get("visual"): V = dict(sc["visual"]); kind = V.pop("kind")
             else: V = dict(value="\u2026", color="cyan"); kind = "shock"
+            if kind in ("terminal", "claudecode"): V["_dur"] = round(dur, 2)
         x0, y0, x1, y1 = R.Z_CONTENT; w = x1 - x0; land = w > (y1 - y0)
         top, bottom = y0, y1; head = sc.get("headline"); cap = sc.get("caption") or (sc.get("shot") or {}).get("caption"); tone = col(sc.get("tone", "yellow"), "yellow")
         if head:
@@ -595,7 +614,7 @@ def install(R):
             cf = font(cs, True, True); ch_ = 36 + int(cs * 1.25) * len(cl); cy0 = y1 - ch_ - 4; bottom = cy0 - 24; a = ease((t - .35) * 3)
             box(d, x0 + 30, cy0, x1 - 30, cy0 + ch_, tone, a, fill=tone, r=18, name="cap:box", ticks=True)
             R.block(d, "cap:t", cl, cf, int(cs * 1.25), cy0 + 18, tone, a, cx=(x0 + x1) / 2, parent="cap:box", glow=True)
-        shown_in_visual = set(re.findall(r'"(?:brand|id)": "([a-z0-9-]+)"', json.dumps(sc.get("visual", {})))); bids = [b for b in brand_ids(sc) if b not in shown_in_visual] if kind != "brands" else []
+        shown_in_visual = set(re.findall(r'"(?:brand|id)": "([a-z0-9-]+)"', json.dumps(sc.get("visual", {})))); bids = [b for b in brand_ids(sc) if b not in shown_in_visual] if kind not in ("brands", "logos", "claudecode") else []
         if bids: brand_strip(d, bids, x0, top, x1, t); top += 84
         A = (x0, top, x1, bottom)
         if kind in KINDS: run = lambda dd, tt: KINDS[kind](dd, V, tt, A)

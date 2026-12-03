@@ -9,8 +9,22 @@ Usage (sample): python3 expert.py SCENES.json OUTDIR   -> OUTDIR/index.html (+ a
 import html, json, os, re, shutil, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 e = lambda s: html.escape(unicodedata.normalize("NFC", str(s)))
-# Text-only wordmarks (owner decision 2026-12-03, assets/brand-logos/SOURCES.md): our font + identity colour, never a logo file.
+# Real logos (owner decision 2026-12-03 evening, CLAUDE.md): Simple Icons CC0 SVG on a neutral card + official colour (render/templates/logos.py).
 BRAND_COLORS = {"openai": "#e6edf7", "anthropic": "#d97757", "google": "#4285f4"}
+_BRAND_ALIAS = {"openai": "chatgpt", "google": "gemini"}
+def brand_logo(bid, size=56):
+    """Inline <span> logo card for a registry brand id (neutral card, real SVG path in its official colour); '' if unknown."""
+    try:
+        reg = json.load(open(os.path.join(HERE, "..", "assets", "logos", "registry.json")))["brands"]
+        b = reg.get(_BRAND_ALIAS.get(bid, bid)) or reg.get(bid)
+        if not b or not b.get("file"): return ""
+        svg = open(os.path.join(HERE, "..", "assets", "logos", b["file"])).read()
+        col = "#0d0d0d" if _BRAND_ALIAS.get(bid, bid) in ("chatgpt", "openai") else "#" + b["hex"]
+        svg = re.sub(r"<title>.*?</title>", "", svg).replace("<svg ", f'<svg width="{int(size * .6)}" height="{int(size * .6)}" fill="{col}" ', 1)
+        return (f'<span style="display:inline-flex;align-items:center;justify-content:center;width:{size}px;height:{size}px;border-radius:{int(size * .24)}px;'
+                f'background:#f7f7f9;border:1px solid #d6d8e0;margin-right:14px;flex:none">{svg}</span>')
+    except Exception:
+        return ""
 PAL = ["#22d3ee", "#facc15", "#4ade80", "#fb923c", "#a78bfa", "#f472b6"]
 _TF = {}
 def tfit(text, base=62, maxw=1100, weight="ExtraBold"):
@@ -54,7 +68,7 @@ def chart(sc, sid, t0):
         h += f'<div class="ch-grid" style="left:{x:.0f}px"></div><div class="ch-tick" style="left:{x - 100:.0f}px">{e(fmt(vmax * k / 4, sc.get("unit", "")))}</div>'
     for i, r in enumerate(rows):
         y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
-        mark = (f'<span class="ch-ico" style="border-color:{col};color:{col}">' + icon(r["icon"], 40, col) + '</span>') if r.get("icon") else f'<span class="ch-dot" style="background:{col}"></span>'
+        mark = brand_logo(r["brand"]) if r.get("brand") and brand_logo(r["brand"]) else ((f'<span class="ch-ico" style="border-color:{col};color:{col}">' + icon(r["icon"], 40, col) + '</span>') if r.get("icon") else f'<span class="ch-dot" style="background:{col}"></span>')
         h += (f'<div class="ch-lab" data-t="{beat(sc, i, .3 + i * step, .3 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
               f'<span><b style="color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'

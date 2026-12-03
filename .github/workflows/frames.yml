@@ -1,0 +1,35 @@
+name: frames
+# Still frames + contact sheet from a rendered video artifact, on CI (never extract frames on the owner's Mac).
+# Usage: gh workflow run frames.yml -f run_id=<render run id> -f artifact=<artifact name> [-f times="3 9.5 21"] [-f every=4]
+# Output artifact "frames-<run_id>": <video>.t<sec>.jpg (1080 px tall max, q85) + <video>.sheet.jpg (every N s, 6 columns).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'workflow run id that produced the video artifact', required: true }
+      artifact: { description: 'artifact name (e.g. videos-tokens, long-context-windows-vi)', required: true }
+      times: { description: 'space-separated timestamps in seconds for single stills (empty = none)', default: '' }
+      every: { description: 'contact sheet: one frame every N seconds', default: '4' }
+permissions: { contents: read, actions: read }
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ inputs.artifact }}", run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}", path: in }
+      - name: Extract
+        env: { TIMES: "${{ inputs.times }}", EVERY: "${{ inputs.every }}" }
+        run: |
+          printf '%s' "$EVERY" | grep -Eq '^[0-9]+(\.[0-9]+)?$' || { echo "bad every"; exit 1; }
+          printf '%s' "$TIMES" | grep -Eq '^([0-9]+(\.[0-9]+)? ?)*$' || { echo "bad times"; exit 1; }
+          mkdir -p out
+          find in -name '*.mp4' | while read -r v; do
+            b=$(basename "$v" .mp4)
+            for t in $TIMES; do ffmpeg -v error -ss "$t" -i "$v" -frames:v 1 -vf "scale='if(gt(ih,1080),-2,iw)':'min(ih,1080)'" -q:v 3 "out/$b.t$t.jpg"; done
+            ffmpeg -v error -i "$v" -vf "fps=1/$EVERY,scale=320:-2,tile=6x8:padding=4" -frames:v 1 -q:v 4 "out/$b.sheet.jpg" || true
+            echo "- $b: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$v") s" >> "$GITHUB_STEP_SUMMARY"
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ inputs.run_id }}", path: out, retention-days: 14 }

@@ -1,6 +1,6 @@
 """Brand logo library: SVG path rasteriser (PIL only, no cairo), registry (aliases in several languages), brand detection, tiles/badges.
 Logos are Simple Icons SVGs (CC0-1.0 files; the logos themselves remain trademarks of their owners). Products without an icon get a
-NEUTRAL text badge with the exact product name - we never draw fake logos."""
+neutral card with the exact product name - we never draw fake logos or letter placeholders."""
 import json, math, os, re
 from PIL import Image, ImageDraw, ImageChops
 
@@ -141,20 +141,41 @@ def detect(text):
     return [b for _, b in sorted(found)]
 
 
+CARD = (247, 247, 249)          # neutral card: every logo keeps its official colour and all tiles look like one family on any theme
+GLYPH = {"chatgpt": "0D0D0D", "openai": "0D0D0D"}   # ChatGPT / OpenAI marks are shown black on white, as in their own apps
+GRADIENT = {"gemini": ["4796E3", "9177C7", "CA6673"]}   # Gemini sparkle gradient (blue -> violet -> rose)
+
+
+def glyph_color(bid):
+    b = registry()[bid]; return _hex(GLYPH.get(bid) or b.get("hex") or "465270")
+
+
 def tile(bid, px, bg_override=None):
-    """RGBA square tile: brand-colour rounded square with the logo glyph (white or black for contrast); neutral text badge when no icon file."""
+    """RGBA logo card: neutral off-white rounded square + soft inner border, the REAL logo (Simple Icons, CC0) in its official colour.
+    Products without an icon file get the exact product name set in Inter on the same card - never a letter placeholder."""
     key = ("tile", bid, px, bg_override)
     if key in _cache: return _cache[key]
-    b = registry()[bid]; bg = bg_override or brand_color(bid); im = Image.new("RGBA", (px, px), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    r = int(px * .22); d.rounded_rectangle((0, 0, px - 1, px - 1), r, fill=bg + (255,))
-    fg = (255, 255, 255) if lum(bg) < .62 else (20, 20, 24)
+    b = registry()[bid]; bg = bg_override or CARD; S = 3; P = px * S
+    im = Image.new("RGBA", (P, P), (0, 0, 0, 0)); d = ImageDraw.Draw(im); r = int(P * .24)
+    d.rounded_rectangle((0, 0, P - 1, P - 1), r, fill=bg + (255,), outline=(214, 216, 224, 255), width=max(2, P // 60))
+    im = im.resize((px, px), Image.LANCZOS)
     if b.get("file"):
-        g = int(px * .62); mask = svg_mask(os.path.join(DIR, b["file"]), g); glyph = Image.new("RGBA", (g, g), fg + (255,)); glyph.putalpha(mask); im.alpha_composite(glyph, ((px - g) // 2, (px - g) // 2))
-    else:   # neutral badge: initials only (the exact name is shown next to it)
+        g = int(px * .58); mask = svg_mask(os.path.join(DIR, b["file"]), g)
+        if bid in GRADIENT:
+            cs = [_hex(h) for h in GRADIENT[bid]]; glyph = Image.new("RGBA", (g, g)); gd = ImageDraw.Draw(glyph)
+            for k in range(2 * g):   # diagonal gradient
+                u = k / (2 * g - 1); seg = min(len(cs) - 2, int(u * (len(cs) - 1))); v = u * (len(cs) - 1) - seg
+                c = tuple(int(cs[seg][j] + (cs[seg + 1][j] - cs[seg][j]) * v) for j in range(3)); gd.line([(k, 0), (0, k)], fill=c + (255,), width=2)
+        else: glyph = Image.new("RGBA", (g, g), glyph_color(bid) + (255,))
+        glyph.putalpha(mask); im.alpha_composite(glyph, ((px - g) // 2, (px - g) // 2))
+    else:
         from PIL import ImageFont
-        txt = "".join(w[0] for w in re.split(r"[\s.-]+", b["name"]) if w)[:2].upper(); fpath = None
-        for p in ("/System/Library/Fonts/HelveticaNeue.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
-            if os.path.exists(p): fpath = p; break
-        f = ImageFont.truetype(fpath, int(px * .42), index=1 if fpath and fpath.endswith(".ttc") else 0) if fpath else ImageFont.load_default()
-        bb = d.textbbox((0, 0), txt, font=f); d.text(((px - (bb[0] + bb[2])) / 2, (px - (bb[1] + bb[3])) / 2), txt, font=f, fill=fg + (255,))
+        fp = os.path.join(HERE, "..", "assets", "fonts", "Inter.ttf"); name = b["name"]; d = ImageDraw.Draw(im); sz = int(px * .3)
+        while True:
+            f = ImageFont.truetype(fp, sz) if os.path.exists(fp) else ImageFont.load_default()
+            try: f.set_variation_by_name("Bold")
+            except Exception: pass
+            if f.getlength(name) <= px * .84 or sz <= 8: break
+            sz -= 1
+        d.text((px / 2, px / 2), name, font=f, fill=(28, 30, 36, 255), anchor="mm")
     _cache[key] = im; return im

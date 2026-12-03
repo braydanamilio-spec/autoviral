@@ -41,7 +41,9 @@
             0.44,
             0.115
           ],
-          "label": "working memory"
+          "label": "working memory",
+          "text": "refers to all the text a language model can reference",
+          "selector": "p"
         }
       ],
       "captured_at": "2026-12-02",
@@ -57,6 +59,11 @@
       "image_size": {
         "w": 1512,
         "h": 807
+      },
+      "anchor": {
+        "text": "refers to all the text a language model can reference",
+        "selector": "p",
+        "at": 0.3
       }
     },
     {
@@ -93,16 +100,9 @@
             0.075,
             0.3
           ],
-          "label": "cache hit"
-        },
-        {
-          "type": "box",
-          "box": [
-            0.27,
-            0.424,
-            0.44,
-            0.07
-          ]
+          "label": "cache hit",
+          "text": "Hits and refreshes",
+          "selector": "th,td,div"
         }
       ],
       "captured_at": "2026-12-02",
@@ -136,7 +136,13 @@
           "h": 814,
           "at": "2026-12-02"
         }
-      }
+      },
+      "anchor": {
+        "text": "Prompt caching has its own pricing",
+        "selector": "p",
+        "at": 0.12
+      },
+      "focus_from_highlights": false
     },
     {
       "id": "ep3-memory-docs",
@@ -317,21 +323,23 @@
       },
       "file": "ep5-rag-contextual-retrieval.png",
       "focus_box": [
-        0.3,
-        0.36,
-        0.4,
-        0.24
+        0.29,
+        0.5,
+        0.42,
+        0.3
       ],
       "highlights": [
         {
           "type": "box",
           "box": [
             0.31,
-            0.4,
+            0.585,
             0.38,
-            0.17
+            0.15
           ],
-          "label": "RAG"
+          "label": "−49% · −67%",
+          "text": "reduce the number of failed retrievals by 49%",
+          "selector": "p"
         }
       ],
       "captured_at": "2026-12-02",
@@ -347,6 +355,11 @@
       "image_size": {
         "w": 1554,
         "h": 784
+      },
+      "anchor": {
+        "text": "Developers typically enhance an AI model",
+        "selector": "p",
+        "at": 0.25
       }
     },
     {

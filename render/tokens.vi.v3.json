@@ -42,12 +42,15 @@
  "scenes": [
   {
    "visual": {
-    "lines": [
-     "$ claude",
-     "> Câu hỏi đầu tiên của tôi là gì?",
-     "AI: Ừm... tôi không thấy.",
-     "⚠ nó không còn thấy"
-    ]
+    "kind": "claudecode",
+    "cwd": "~/du-an",
+    "prompt": "Câu hỏi đầu tiên của tôi là gì?",
+    "events": [
+     {
+      "say": "Tôi không còn thấy câu hỏi đó: tin nhắn cũ đã bị cắt khỏi ngữ cảnh."
+     }
+    ],
+    "context_left": 0
    },
    "say": "AI quên lời dặn? Token chừng 4 ký tự.",
    "sub": "AI *quên* lời dặn? Token chừng *4 ký tự*.",
@@ -92,7 +95,15 @@
   {
    "say": "ChatGPT, Claude, Gemini: tất cả đều vậy.",
    "sub": "*ChatGPT*, *Claude*, *Gemini*: tất cả đều vậy.",
-   "caption": "AI NÀO CŨNG VẬY"
+   "caption": "AI NÀO CŨNG VẬY",
+   "visual": {
+    "kind": "logos",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
   },
   {
    "say": "AI không đọc chữ. Nó đọc mảnh.",
@@ -137,10 +148,32 @@
   {
    "say": "Token có mã số. Máy chỉ thấy số.",
    "sub": "Token có *mã số*. Máy chỉ thấy số.",
-   "caption": "MẢNH → CON SỐ",
+   "caption": "MẢNH THÀNH CON SỐ",
    "visual": {
-    "token": "trí",
-    "label": "máy chỉ thấy con số"
+    "kind": "terminal",
+    "title": "python3 — tiktoken",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "python3"
+     },
+     {
+      "cmd": "import tiktoken as t",
+      "prompt": ">>> "
+     },
+     {
+      "cmd": "e = t.get_encoding(\"o200k_base\")",
+      "prompt": ">>> "
+     },
+     {
+      "cmd": "e.encode(\"Cửa sổ\")",
+      "prompt": ">>> "
+     },
+     {
+      "out": "[34, 60213, 265, 4511]"
+     }
+    ],
+    "_note": "real ids: tiktoken o200k_base, measured 2026-12-03 (render/hf_scenes/visuals/context-windows.vi.json #8)"
    }
   },
   {
@@ -367,11 +400,15 @@
    "sub": "Và AI *không còn nhìn thấy* nó.",
    "caption": "KHÔNG PHỚT LỜ. MẤT RỒI.",
    "visual": {
-    "lines": [
-     "> Tôi đã dặn gì đầu tiên?",
-     "AI: Xin lỗi, tôi không thấy.",
-     "⚠ tin nhắn cũ đã bị cắt"
-    ]
+    "kind": "claudecode",
+    "cwd": "~/du-an",
+    "prompt": "Tôi đã dặn gì đầu tiên?",
+    "events": [
+     {
+      "say": "Xin lỗi, tôi không thấy tin nhắn đó nữa."
+     }
+    ],
+    "context_left": 0
    }
   },
   {

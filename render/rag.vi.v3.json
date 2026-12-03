@@ -106,14 +106,16 @@
    "layer": "expert"
   },
   {
-   "v": "big",
+   "v": "vis",
    "step": 3,
-   "value": "−49%",
-   "label": "tỉ lệ trượt: 5,7% → 2,9%",
-   "sub": "Thêm xếp hạng lại: còn 1,9% (−67%)",
+   "layer": "expert",
    "say": "Trượt giảm còn 2,9%. Thêm xếp hạng lại, còn 1,9%.",
+   "sub": "Thêm xếp hạng lại: còn 1,9% (−67%)",
    "src": "https://www.anthropic.com/news/contextual-retrieval",
-   "layer": "expert"
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "TRƯỢT: 5,7% → 2,9% → 1,9%"
   },
   {
    "v": "bar",

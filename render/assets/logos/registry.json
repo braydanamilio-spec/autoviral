@@ -1,6 +1,6 @@
 {
  "meta": {
-  "_note": "Logos identify the products discussed; they imply no endorsement/partnership. Trademarks belong to their owners. Add products here (aliases per language) and drop the SVG next to this file. `needs`: an alias only counts when one of these context words also appears in the same text (avoids 'Meta de economia', 'React to the error'). Ambiguous everyday words use case:true. Per-scene override: \"brand\": [] hides all logos for that scene (then --direct still errors if the voice-over names a registry product, so reword or whitelist with brand_ok). TEXT-ONLY since 2026-12-03 (owner decision, assets/brand-logos/SOURCES.md): no logo files; tiles show the brand's initials in its colour and the exact name as text.",
+  "_note": "Logos identify the products discussed; they imply no endorsement/partnership. Trademarks belong to their owners. Add products here (aliases per language) and drop the SVG next to this file. `needs`: an alias only counts when one of these context words also appears in the same text (avoids 'Meta de economia', 'React to the error'). Ambiguous everyday words use case:true. Per-scene override: \"brand\": [] hides all logos for that scene (then --direct still errors if the voice-over names a registry product, so reword or whitelist with brand_ok). REAL LOGOS since 2026-12-03 evening (owner decision, CLAUDE.md 26a5c888; assets/brand-logos/SOURCES.md): Simple Icons CC0 SVGs, shown on a neutral card with the logo in its official colour; products without an icon get a neutral name badge (never a letter placeholder).",
   "simple_icons_versions": [
    "16.30.0",
    "15.0.0 (openai only: removed from later releases)"
@@ -14,10 +14,11 @@
     "claude.ai"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "D97757",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "claude.svg"
   },
   "claude-code": {
    "name": "Claude Code",
@@ -26,10 +27,11 @@
     "claude-code"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "D97757",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "claude.svg"
   },
   "anthropic": {
    "name": "Anthropic",
@@ -37,10 +39,11 @@
     "anthropic"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "191919",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "anthropic.svg"
   },
   "chatgpt": {
    "name": "ChatGPT",
@@ -53,10 +56,11 @@
     "gpt5"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "412991",
    "source": "Simple Icons v15.0.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "15.0.0"
+   "version": "15.0.0",
+   "file": "openai.svg"
   },
   "openai": {
    "name": "OpenAI",
@@ -64,10 +68,11 @@
     "openai"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "412991",
    "source": "Simple Icons v15.0.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "15.0.0"
+   "version": "15.0.0",
+   "file": "openai.svg"
   },
   "gemini": {
    "name": "Gemini",
@@ -76,10 +81,11 @@
     "google gemini"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "8E75B2",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "googlegemini.svg"
   },
   "google": {
    "name": "Google",
@@ -87,10 +93,11 @@
     "google"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "4285F4",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "google.svg"
   },
   "cursor": {
    "name": "Cursor",
@@ -98,7 +105,7 @@
     "Cursor"
    ],
    "case": true,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0",
@@ -117,7 +124,8 @@
     "código",
     "code",
     "coding"
-   ]
+   ],
+   "file": "cursor.svg"
   },
   "github": {
    "name": "GitHub",
@@ -125,10 +133,11 @@
     "github"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "181717",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "github.svg"
   },
   "copilot": {
    "name": "GitHub Copilot",
@@ -137,10 +146,11 @@
     "copilot"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "githubcopilot.svg"
   },
   "vscode": {
    "name": "VS Code",
@@ -152,7 +162,8 @@
    "case": false,
    "kind": "badge",
    "hex": null,
-   "source": "no icon available: neutral text badge (exact product name), no logo drawn"
+   "source": "no icon available: neutral text badge (exact product name), no logo drawn",
+   "file": null
   },
   "huggingface": {
    "name": "Hugging Face",
@@ -161,10 +172,11 @@
     "huggingface"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "FFD21E",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "huggingface.svg"
   },
   "python": {
    "name": "Python",
@@ -172,10 +184,11 @@
     "python"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "3776AB",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "python.svg"
   },
   "docker": {
    "name": "Docker",
@@ -183,10 +196,11 @@
     "docker"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "2496ED",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "docker.svg"
   },
   "notion": {
    "name": "Notion",
@@ -194,10 +208,11 @@
     "Notion"
    ],
    "case": true,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "notion.svg"
   },
   "perplexity": {
    "name": "Perplexity",
@@ -205,10 +220,11 @@
     "perplexity"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "1FB8CD",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "perplexity.svg"
   },
   "ollama": {
    "name": "Ollama",
@@ -216,10 +232,11 @@
     "ollama"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "ollama.svg"
   },
   "llama": {
    "name": "LLaMA",
@@ -229,10 +246,11 @@
     "Llama 3"
    ],
    "case": true,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "0467DF",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "meta.svg"
   },
   "meta": {
    "name": "Meta",
@@ -241,10 +259,11 @@
     "Meta Platforms"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "0467DF",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "meta.svg"
   },
   "mistral": {
    "name": "Mistral",
@@ -253,10 +272,11 @@
     "Mistral AI"
    ],
    "case": true,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "FA520F",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "mistralai.svg"
   },
   "deepseek": {
    "name": "DeepSeek",
@@ -264,10 +284,11 @@
     "deepseek"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "5786FE",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "deepseek.svg"
   },
   "langchain": {
    "name": "LangChain",
@@ -275,10 +296,11 @@
     "langchain"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "7FC8FF",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "langchain.svg"
   },
   "pytorch": {
    "name": "PyTorch",
@@ -286,10 +308,11 @@
     "pytorch"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "EE4C2C",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "pytorch.svg"
   },
   "tensorflow": {
    "name": "TensorFlow",
@@ -297,10 +320,11 @@
     "tensorflow"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "FF6F00",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "tensorflow.svg"
   },
   "nvidia": {
    "name": "NVIDIA",
@@ -309,10 +333,11 @@
     "cuda"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "76B900",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "nvidia.svg"
   },
   "nodejs": {
    "name": "Node.js",
@@ -321,10 +346,11 @@
     "nodejs"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "5FA04E",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "nodedotjs.svg"
   },
   "typescript": {
    "name": "TypeScript",
@@ -332,10 +358,11 @@
     "typescript"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "3178C6",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "typescript.svg"
   },
   "javascript": {
    "name": "JavaScript",
@@ -343,10 +370,11 @@
     "javascript"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "F7DF1E",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "javascript.svg"
   },
   "react": {
    "name": "React",
@@ -354,7 +382,7 @@
     "React"
    ],
    "case": true,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "61DAFB",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0",
@@ -372,7 +400,8 @@
     "ui",
     "componente",
     "componentes"
-   ]
+   ],
+   "file": "react.svg"
   },
   "linux": {
    "name": "Linux",
@@ -380,10 +409,11 @@
     "linux"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "FCC624",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "linux.svg"
   },
   "vercel": {
    "name": "Vercel",
@@ -391,10 +421,11 @@
     "vercel"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "vercel.svg"
   },
   "supabase": {
    "name": "Supabase",
@@ -402,10 +433,11 @@
     "supabase"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "3FCF8E",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "supabase.svg"
   },
   "postgres": {
    "name": "PostgreSQL",
@@ -414,10 +446,11 @@
     "postgres"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "4169E1",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "postgresql.svg"
   },
   "zapier": {
    "name": "Zapier",
@@ -425,10 +458,11 @@
     "zapier"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "FF4F00",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "zapier.svg"
   },
   "n8n": {
    "name": "n8n",
@@ -436,10 +470,11 @@
     "n8n"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "EA4B71",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "n8n.svg"
   },
   "windsurf": {
    "name": "Windsurf",
@@ -447,10 +482,11 @@
     "windsurf"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "0B100F",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "windsurf.svg"
   },
   "openrouter": {
    "name": "OpenRouter",
@@ -458,10 +494,11 @@
     "openrouter"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "94A3B8",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "openrouter.svg"
   },
   "lmstudio": {
    "name": "LM Studio",
@@ -470,10 +507,11 @@
     "lmstudio"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "lmstudio.svg"
   },
   "cloudflare": {
    "name": "Cloudflare",
@@ -481,10 +519,11 @@
     "cloudflare"
    ],
    "case": false,
-   "kind": "wordmark",
+   "kind": "logo",
    "hex": "F38020",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
-   "version": "16.30.0"
+   "version": "16.30.0",
+   "file": "cloudflare.svg"
   },
   "groq": {
    "name": "Groq",
@@ -494,7 +533,8 @@
    "case": false,
    "kind": "badge",
    "hex": null,
-   "source": "no icon available: neutral text badge (exact product name), no logo drawn"
+   "source": "no icon available: neutral text badge (exact product name), no logo drawn",
+   "file": null
   },
   "xai": {
    "name": "xAI Grok",
@@ -505,7 +545,8 @@
    "case": false,
    "kind": "badge",
    "hex": null,
-   "source": "no icon available: neutral text badge (exact product name), no logo drawn"
+   "source": "no icon available: neutral text badge (exact product name), no logo drawn",
+   "file": null
   }
  }
 }

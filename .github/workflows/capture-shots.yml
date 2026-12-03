@@ -7,11 +7,15 @@ on:
       only: { description: 'comma-separated shot ids (empty = all)', default: '' }
       expired_only: { description: 'only shots past their expires_days', default: 'true' }
       commit: { description: 'commit updated PNG + manifest to the repo', default: 'false' }
+      scripts: { description: 'space-separated script JSONs (e.g. "render/tokens.vi.v3.json render/long/context-windows.vi.json"): re-capture every shot they use (overrides only/expired)', default: '' }
+      dpr: { description: 'device scale factor for web captures (2 = crisp Ken-Burns zoom)', default: '2' }
   workflow_call:
     inputs:
       only: { type: string, default: '' }
       expired_only: { type: string, default: 'true' }
       commit: { type: string, default: 'false' }
+      scripts: { type: string, default: '' }
+      dpr: { type: string, default: '2' }
 permissions: { contents: write }
 concurrency: { group: capture-shots, cancel-in-progress: false }
 jobs:
@@ -25,11 +29,18 @@ jobs:
       - run: pip install playwright pillow && python -m playwright install --with-deps chromium
       - run: sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-color-emoji
       - name: Capture
+        env: { ONLY: "${{ inputs.only }}", EXPIRED: "${{ inputs.expired_only }}", SCRIPTS: "${{ inputs.scripts }}", DPR: "${{ inputs.dpr }}" }
         run: |
-          ARGS=""
-          [ -n "${{ inputs.only }}" ] && ARGS="$ARGS --only ${{ inputs.only }}"
-          [ "${{ inputs.expired_only }}" = "true" ] && ARGS="$ARGS --expired"
-          python scripts/capture_shots.py $ARGS
+          printf '%s' "$DPR" | grep -Eq '^[0-9](\.[0-9])?$' || { echo "bad dpr"; exit 1; }
+          if [ -n "$SCRIPTS" ]; then
+            for f in $SCRIPTS; do printf '%s' "$f" | grep -Eq '^render/[A-Za-z0-9/._-]+\.json$' || { echo "bad script path"; exit 1; }; done
+            python scripts/capture_shots.py --for-scripts $SCRIPTS --dpr "$DPR"
+          else
+            ARGS=""
+            [ -n "$ONLY" ] && ARGS="$ARGS --only $ONLY"
+            [ "$EXPIRED" = "true" ] && ARGS="$ARGS --expired"
+            python scripts/capture_shots.py $ARGS --dpr "$DPR"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: shots
@@ -40,4 +51,4 @@ jobs:
         run: |
           git config user.name "autoviral-bot"; git config user.email "bot@users.noreply.github.com"
           git add render/assets/shots
-          git diff --cached --quiet || (git commit -m "chore: refresh real screenshots" && git push)
+          git diff --cached --quiet || (git commit -m "chore: refresh real screenshots (Playwright, 2x)" && git pull --rebase -q && git push)

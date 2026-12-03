@@ -12,6 +12,10 @@ Commands
         the entry's mask_rects (blanked, normalised boxes), sets captured_at + image_size.
   capture_shots.py --export-article ID|ALL [--out-dir D] [--width 1400]
         Website article image (crop + highlights/arrows, WebP q90, 1280-1600 px).
+  capture_shots.py --for-scripts render/x.vi.v3.json [render/long/y.vi.json ...] [--dpr 2]
+        Re-capture (always, not only expired) every shot a video script references (scene "shot", visual kind "shot",
+        sources items; also the script's "base" file), at device scale --dpr (default 2 = crisp Ken-Burns zoom). CI runs this
+        right before rendering; a failed capture keeps the committed PNG.
   capture_shots.py --terminal ID
         Render the terminal frame for ID from its stored raw output (no network).
 
@@ -32,6 +36,8 @@ COOKIE_SELECTORS = [
     "[class*=consent i]", "[aria-label*=cookie i]", "[data-testid*=cookie i]",
     "#CybotCookiebotDialog", ".fc-consent-root", "[id*=gdpr i]", "[class*=gdpr i]",
 ]
+FIND_JS = ("const __find=(sel,text)=>{const c=[...document.querySelectorAll(sel)].filter(x=>x.offsetParent!==null&&x.textContent.includes(text));"
+           "c.sort((a,b)=>a.textContent.length-b.textContent.length);return c[0]||null};")
 FREEZE_CSS = "*{animation:none!important;transition:none!important;caret-color:transparent!important}html{scroll-behavior:auto!important}"
 
 
@@ -213,8 +219,11 @@ def capture_web(shots, dry):
                 page.add_style_tag(content=",".join(hide) + "{display:none!important}")
                 for sel in s.get("blur", []):
                     page.add_style_tag(content=f"{sel}{{filter:blur(12px)!important}}")
-                sc = s.get("scroll_to")
-                if sc:
+                sc = s.get("scroll_to"); anc = s.get("anchor")
+                if anc:   # scroll the element holding anchor.text to anchor.at (fraction of the viewport height)
+                    page.evaluate(FIND_JS + "([sel,text,at])=>{const e=__find(sel,text);if(e){e.scrollIntoView();window.scrollBy(0,-window.innerHeight*at)}}",
+                                  [anc.get("selector", "p,h1,h2,h3,li,th,td"), anc["text"], anc.get("at", .3)])
+                elif sc:
                     page.evaluate(
                         "([sel,off,text])=>{let e=text?[...document.querySelectorAll(sel)].find(x=>x.textContent.trim().startsWith(text)):document.querySelector(sel);"
                         "if(e){e.scrollIntoView();window.scrollBy(0,off||0)}}",
@@ -224,6 +233,17 @@ def capture_web(shots, dry):
                 if s.get("wait_for"):
                     page.wait_for_selector(s["wait_for"], timeout=15000)
                 page.wait_for_timeout(800)
+                boxes = []
+                for hl in s.get("highlights", []):   # text-anchored highlights: box measured on THIS capture (normalised to the viewport)
+                    if hl.get("text") and s["method"] == "page":
+                        b = page.evaluate(FIND_JS + "([sel,text])=>{const e=__find(sel,text);if(!e)return null;const r=e.getBoundingClientRect();"
+                                          "return [r.left/innerWidth,r.top/innerHeight,r.width/innerWidth,r.height/innerHeight]}",
+                                          [hl.get("selector", "p,h1,h2,h3,li,th,td"), hl["text"]])
+                        if b and 0 <= b[1] < 1: hl["box"] = [round(v, 4) for v in b]; boxes.append(hl["box"])
+                        else: print(f"  highlight text not found/visible: {hl['text']!r} (kept old box)")
+                if boxes and s.get("focus_from_highlights", True):
+                    x0 = min(b[0] for b in boxes); y0 = min(b[1] for b in boxes); x1 = max(b[0] + b[2] for b in boxes); y1 = max(b[1] + b[3] for b in boxes)
+                    s["focus_box"] = [round(max(0, x0 - .03), 4), round(max(0, y0 - .06), 4), round(min(1, x1 + .03) - max(0, x0 - .03), 4), round(min(1, y1 + .06) - max(0, y0 - .06), 4)]
                 if s["method"] == "element":
                     png = page.locator(s["element"]).first.screenshot()
                 elif s["method"] == "region":
@@ -243,6 +263,29 @@ def capture_web(shots, dry):
         browser.close()
 
 
+def script_shot_ids(paths):
+    """Shot ids referenced anywhere in these script JSONs (and their `base` files)."""
+    ids, seen = [], set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "shot" and isinstance(v, str): ids.append(v)
+                elif k == "shot" and isinstance(v, dict) and isinstance(v.get("id"), str): ids.append(v["id"])
+                elif k == "kind" and v == "shot" and isinstance(o.get("id"), str): ids.append(o["id"])
+                else: walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+
+    todo = [Path(p) for p in paths]
+    while todo:
+        p = todo.pop()
+        if p in seen or not p.exists(): continue
+        seen.add(p); j = load(p); walk(j)
+        if isinstance(j, dict) and j.get("base"): todo.append(p.parent / j["base"])
+    return list(dict.fromkeys(ids))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
@@ -254,6 +297,8 @@ def main():
     ap.add_argument("--export-article", default="", help="shot id, or ALL (entries with an `article` block)")
     ap.add_argument("--out-dir", default=str(SHOTS / "articles"))
     ap.add_argument("--width", type=int, default=1400)
+    ap.add_argument("--for-scripts", nargs="*", default=None)
+    ap.add_argument("--dpr", type=float, default=0)
     a = ap.parse_args()
     m = load(a.manifest)
     by = {s["id"]: s for s in m["shots"]}
@@ -271,6 +316,10 @@ def main():
             if x.get("article") and a.export_article in ("ALL", x["id"]):
                 export_article(x, a.out_dir, a.width)
         save(a.manifest, m); return
+    if a.for_scripts is not None:
+        ids = script_shot_ids(a.for_scripts); a.only = ",".join(i for i in ids if i in by); a.expired = False
+        print("shots used by", " ".join(a.for_scripts), "->", a.only or "(none)")
+        if not a.only: return
     only = set(filter(None, a.only.split(",")))
     sel = [s for s in m["shots"] if (not only or s["id"] in only) and (not a.expired or is_expired(s))]
     term = [s for s in sel if s["method"] == "terminal"]
@@ -281,6 +330,8 @@ def main():
             if s["terminal"].get("rerun", True):
                 run_terminal_capture(s)
             render_terminal(s)
+    if a.dpr:
+        for s_ in web: s_["viewport"] = dict(s_.get("viewport") or {"w": 1280, "h": 720}, dpr=a.dpr)
     if web:
         capture_web(web, a.dry_run)
     if not a.dry_run:
