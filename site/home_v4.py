@@ -68,7 +68,12 @@ def body(lang, g):
         if k == "a" and v in arts:
             return arts[v]["url"]
         return turl
-    chips = "".join('<a class="goal" data-cat="%s" href="%s"><i></i>%s</a>' % (c, goal_href(d), esc(t(lang, k)))
+    ccount = {}
+    for a in arts.values():
+        ccount[a["_m"]["category"]] = ccount.get(a["_m"]["category"], 0) + 1
+    def goal_n(c, d):
+        return ccount.get(c, 0) if d.startswith("c:") else (len(tools) if d == "tools" else 0)
+    chips = "".join('<a class="goal" data-cat="%s" href="%s"><i></i>%s%s</a>' % (c, goal_href(d), esc(t(lang, k)), ('<b class="gn">%d</b>' % goal_n(c, d)) if goal_n(c, d) else "")
                     for c, d, k in GOALS if not (d.startswith("a:") and d[2:] not in arts))
     hero = ('<section class="h4"><span class="kicker">%s</span><h1>%s</h1><p class="sub4">%s</p>'
             '<form class="hsearch" role="search" action="%s/search/" method="get">%s<label class="vh" for="q">%s</label>'
@@ -106,7 +111,7 @@ def body(lang, g):
                            (' · <span class="la">%s%s</span>' % (ic("listen", 13), esc(t(lang, "listen")))) if has_audio(lang, arts[i]) else "")
                         for k, i in enumerate(ids))
         tabs.append('<button type="button" role="tab" aria-selected="%s" aria-controls="pp-%s" id="pt-%s">%s</button>' % ("true" if not tabs else "false", lv, lv, esc(t(lang, "path_" + lv))))
-        lis.append('<ol class="path" id="pp-%s" role="tabpanel" aria-labelledby="pt-%s">%s</ol>' % (lv, lv, steps))
+        lis.append('<div class="ppan" id="pp-%s" role="tabpanel" aria-labelledby="pt-%s"><ol class="path">%s</ol></div>' % (lv, lv, steps))
     path = ('<section class="block rv"><div class="shead"><h2 class="h4t">%s</h2></div><p class="sub">%s</p><div class="ptabs" role="tablist">%s</div>%s</section>'
             % (esc(t(lang, "path_title")), esc(t(lang, "path_sub")), "".join(tabs), "".join(lis))) if lis else ""
 
