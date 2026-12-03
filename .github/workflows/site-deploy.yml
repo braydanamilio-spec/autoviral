@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: 'blob:none' }   # full history: sitemap lastmod comes from git
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q -r site/requirements.txt
@@ -50,6 +51,9 @@ jobs:
         run: |
           if [ -z "$FIREBASE_TOKEN" ] && [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "::error::Add repo secret FIREBASE_TOKEN (see docs/SITE.md, Auto-publish)"; exit 1; fi
         env: { FIREBASE_TOKEN: '${{ secrets.FIREBASE_TOKEN }}', FIREBASE_SERVICE_ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
+      - name: Snapshot live page hashes (before deploy)
+        if: steps.gate.outputs.go == 'true'
+        run: python3 site/indexnow.py --snapshot "$RUNNER_TEMP/live-hashes.json"
       - name: Deploy to Firebase Hosting
         if: steps.gate.outputs.go == 'true'
         working-directory: site
@@ -58,6 +62,6 @@ jobs:
           if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"; export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"; unset FIREBASE_TOKEN; fi
           firebase deploy --only hosting --project autoviral-studio-qk --non-interactive
         env: { FIREBASE_TOKEN: '${{ secrets.FIREBASE_TOKEN }}', FIREBASE_SERVICE_ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
-      - name: IndexNow ping (new URLs only)
+      - name: IndexNow ping (changed URLs only)
         if: steps.gate.outputs.go == 'true'
-        run: python3 site/indexnow.py site/due-now.txt
+        run: python3 site/indexnow.py --diff "$RUNNER_TEMP/live-hashes.json"

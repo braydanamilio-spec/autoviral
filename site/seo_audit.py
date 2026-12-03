@@ -4,6 +4,8 @@
     python3 site/seo_audit.py            # prints pass/fail report, exit 1 if any FAIL
 """
 import glob, gzip, json, os, re, sys
+from collections import Counter
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -140,6 +142,104 @@ def visible_text(h):
     return re.sub(r"\s+", " ", h)
 
 
+class Links(HTMLParser):
+    """prose: guide links in the article body (not TOC/aside/nav); out: every link except the language switcher."""
+    def __init__(self):
+        super().__init__(); self.art = False; self.skip = []; self.prose = set(); self.out = set()
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs); cl = d.get("class") or ""
+        if tag == "article" and "post" in cl: self.art = True
+        if tag in ("aside", "nav", "details") or (tag == "section" and "takeaways" in cl): self.skip.append(tag)
+        if tag == "a" and "data-lang" not in d and (d.get("href") or "").startswith("/"):
+            h = d["href"].split("#")[0].split("?")[0]
+            self.out.add(h)
+            if self.art and not self.skip and "/guides/" in h: self.prose.add(h)
+
+    def handle_endtag(self, tag):
+        if tag == "article": self.art = False
+        if self.skip and self.skip[-1] == tag: self.skip.pop()
+
+
+def seo_extra(pages, check):
+    inbound, indexable = set(), []
+    sm = open(os.path.join(PUB, "sitemap.xml"), encoding="utf-8").read()
+    rows = {u: b for u, b in re.findall(r"<url><loc>([^<]+)</loc>(.*?)</url>", sm)}
+    for f, p in pages.items():
+        u = url_of(f); c = ctx(f)
+        x = Links(); x.feed(open(f, encoding="utf-8").read())
+        inbound |= x.out - {u}
+        if re.search(r"/guides/[^/]+/index\.html$", f):
+            n = len(x.prose - {u})
+            check(n >= 3, "contextual (in-text) guide links %d < 3: %s" % (n, c))
+        if "noindex" in p.meta.get("robots", ""): continue
+        indexable.append(u)
+        check("x-default" in p.alts and BASE + u in p.alts.values(), "hreflang self/x-default missing: %s" % c)
+        row = rows.get(BASE + u, "")
+        check(set(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', row)) == set(p.alts.items()), "sitemap hreflang differs from page: %s" % c)
+    for u in indexable:
+        if u not in ("/",): check(u in inbound, "orphan (only the language switcher links it): %s" % u)
+    today = (os.environ.get("BUILD_NOW") or os.environ.get("BUILD_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%d"))[:10]
+    lms = {u: m.group(1) for u, b in rows.items() for m in [re.search(r"<lastmod>([^<]*)</lastmod>", b)] if m}
+    check(all(re.fullmatch(r"\d{4}-\d\d-\d\d", v) and v <= today for v in lms.values()), "sitemap lastmod invalid or in the future")
+    for f, p in pages.items():   # article lastmod must equal its own dateModified
+        if re.search(r"/guides/[^/]+/index\.html$", f) and "noindex" not in p.meta.get("robots", ""):
+            m = re.search(r'"dateModified": ?"([^"]+)"', " ".join(p.ld))
+            check(bool(m) and lms.get(BASE + url_of(f)) == m.group(1)[:10], "lastmod != dateModified: %s" % ctx(f))
+    NOTES.append("sitemap lastmod: %d of %d URLs dated, %d distinct days" % (len(lms), len(rows), len(set(lms.values()))))
+    md = json.load(open(os.path.join(ROOT, "firebase.json"), encoding="utf-8"))["hosting"]["headers"]
+    check(any(h["source"] == "**/*.md" and any(k["key"] == "X-Robots-Tag" and "noindex" in k["value"] for k in h["headers"]) for h in md), "firebase.json: **/*.md must send X-Robots-Tag: noindex")
+    if os.environ.get("CI"):
+        have = {h["source"] for h in md}
+        miss = [p_ for p_ in glob.glob(os.path.join(PUB, "**", "*.md"), recursive=True) if p_[len(PUB):] not in have]
+        check(not miss, "firebase.json: %d .md files without a canonical Link header" % len(miss))
+    off = [l for l in ("", "vi/", "ja/", "ar/") if not os.path.exists(os.path.join(PUB, l, "offline", "index.html"))]
+    check(not off, "localized offline page missing: %s" % off)
+    thin_report(pages)
+
+
+class Blocks(HTMLParser):
+    TAGS = {"p", "li", "h1", "h2", "h3", "h4", "td", "th", "dt", "dd", "summary", "div", "section", "label", "figcaption", "pre", "option", "button"}
+
+    def __init__(self):
+        super().__init__(); self.main = False; self.skip = 0; self.buf = []; self.blocks = []
+
+    def flush(self):
+        t = " ".join("".join(self.buf).split()); self.buf = []
+        if t: self.blocks.append(t)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "main": self.main = True
+        if tag in ("script", "style", "svg", "select"): self.skip += 1
+        if tag in self.TAGS: self.flush()
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "svg", "select"): self.skip = max(0, self.skip - 1)
+        if tag in self.TAGS: self.flush()
+        if tag == "main": self.flush(); self.main = False
+
+    def handle_data(self, data):
+        if self.main and not self.skip: self.buf.append(data)
+
+
+def thin_report(pages, limit=600):
+    """Report only (never fails): indexable pages with < limit words of text that appears on no other page. Owner decides what to do."""
+    blocks, seen = {}, Counter()
+    for f, p in pages.items():
+        if "noindex" in p.meta.get("robots", ""): continue
+        b = Blocks(); b.feed(open(f, encoding="utf-8").read())
+        blocks[url_of(f)] = b.blocks
+        seen.update(set(b.blocks))
+    thin = sorted((n, u) for u, bl in blocks.items() for n in [sum(_words(t) for t in set(bl) if seen[t] == 1)] if n < limit)
+    kinds = Counter(re.sub(r"^/[a-z]{2}/", "/", u).split("/")[1] or "home" for _, u in thin)
+    NOTES.append("thin content (report only): %d of %d indexable pages under %d unique words: %s" % (len(thin), len(blocks), limit, dict(kinds)))
+    rep = "# Thin content (report only)\n\n| unique words | page |\n|---:|---|\n" + "".join("| %d | %s |\n" % x for x in thin)
+    open(os.path.join(ROOT, "thin-content.md"), "w", encoding="utf-8").write(rep)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as s:
+            s.write("<details><summary>Thin content: %d pages</summary>\n\n%s\n</details>\n" % (len(thin), rep))
+
+
 def main():
     pages = {}
     for f in glob.glob(os.path.join(PUB, "**", "*.html"), recursive=True):
@@ -250,7 +350,6 @@ def main():
             s = im.get("src", "")
             if s.startswith("/"): check(os.path.exists(os.path.join(PUB, s.split("?")[0].lstrip("/"))), "image file missing %s: %s" % (s, ctx(f)))
     # ---- scheduled articles: no leak of future items; every due article valid
-    from datetime import datetime, timezone
     now = os.environ.get("BUILD_NOW") or os.environ.get("BUILD_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
     if len(now) == 10: now += "T23:59"
     future, due = [], []
@@ -342,6 +441,7 @@ def main():
         fmts = [a[1] for a in arr if a[1]]
         if fmts: check(fmts.count("checklist") * 5 <= len(fmts) + 4, "variety: too many checklist-format articles in %s" % lg)
     NOTES.append("scheduled: %d future articles held back (none leaked) | %d scheduled-style articles due/published" % (len(future), len(due)))
+    seo_extra(pages, check)
     # sitemap / robots / feeds
     sm = open(os.path.join(PUB, "sitemap.xml"), encoding="utf-8").read()
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)

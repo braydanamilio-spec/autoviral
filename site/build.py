@@ -7,6 +7,7 @@
 Content: site/content/<lang>/{articles,resources,pages}/<slug>.md with `key: value` front matter.
 Pairs across languages are matched by the `id` front-matter field.
 """
+import subprocess
 import base64, glob, hashlib, html, urllib.parse, json, os, re, shutil, sys, unicodedata
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -626,14 +627,14 @@ def bottom_nav(lang, active):
     return '<nav class="bnav" aria-label="%s">%s</nav>' % (esc(s["nav_guides"]), li)
 
 
-SW_JS = """const V='asg-%s',SHELL=['/offline.html','/favicon.svg','/img/logo-horizontal.svg','/android-chrome-192x192.png'];
+SW_JS = """const V='asg-%s',OFF=%s,SHELL=[...Object.values(OFF),'/favicon.svg','/img/logo-horizontal.svg','/android-chrome-192x192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-function trim(c){c.keys().then(k=>{if(k.length>80)c.delete(k[8]).then(()=>trim(c))})}
+function trim(c){c.keys().then(k=>{if(k.length>80+SHELL.length)c.delete(k[SHELL.length]).then(()=>trim(c))})}
 function put(r,x){if(x&&x.ok&&x.type==='basic'){const y=x.clone();caches.open(V).then(c=>{c.put(r,y);trim(c)})}return x}
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/adm'+'in')||u.pathname.startsWith('/account')||u.pathname==='/sw.js')return;
- if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>put(r,x)).catch(()=>caches.match(r).then(m=>m||caches.match('/offline.html'))));return}
+ if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>put(r,x)).catch(()=>caches.match(r).then(m=>m||caches.match(OFF[u.pathname.split('/')[1]]||OFF.en))));return}
  if(/\\.(js|webmanifest|json)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>{const f=fetch(r).then(x=>put(r,x)).catch(()=>m);return m||f}));return}
  if(/^\\/(img|assets|apps\\/assets)\\//.test(u.pathname)||/\\.(png|svg|ico|css)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>put(r,x))))}});
 """
@@ -863,7 +864,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
     doc = re.sub(r'href="(/(?:favicon\.ico|favicon\.svg|favicon-\d+\.png|apple-touch-icon\.png|safari-pinned-tab\.svg|site\.webmanifest))"', lambda m: 'href="%s?v=%s"' % (m.group(1), ICON_V), doc)   # cache-busting for icons
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
-        SITEMAP.append((url, lastmod or datetime.now(timezone.utc).strftime("%Y-%m-%d"), alt))
+        SITEMAP.append((url, lastmod or "", alt))   # empty = derived in build_seo, never "today"
 
 
 # ---------------------------------------------------------------- figures (self-drawn SVG, no external assets)
@@ -1702,7 +1703,7 @@ def build_article(lang, a):
     body = ('%s<div class="art"><article class="post%s">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
             % (head, " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
-              "datePublished": a["date"], "dateModified": max(a.get("updated", a["date"]), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
+              "datePublished": a["date"], "dateModified": max(a["date"], a.get("updated", ""), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
               "image": [img if (img or "").startswith("https://") else BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),
               "author": {"@type": "Organization", "name": s["team"], "url": BASE + page_url(lang, "about")},
               "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"}},
@@ -1712,7 +1713,7 @@ def build_article(lang, a):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(re.sub(r"\s+", " ", ans))}} for q, ans in faqs]})
     render(lang, a["url"], a["title"], a["description"], body, alt=alt_for("article", a["id"]), ld=ld, og_type="article", active="guides",
-           lastmod=max(a.get("updated", a["date"]), ver), img=img, seo_title=a.get("seo_title"), scripts="<script>%s</script>" % (ART_JS + (vx["js"] if vx else "")), extra_css=(vx["css"] if vx else ""))
+           lastmod=max(a["date"], a.get("updated", ""), ver), img=img, seo_title=a.get("seo_title"), scripts="<script>%s</script>" % (ART_JS + (vx["js"] if vx else "")), extra_css=(vx["css"] if vx else ""))
 
 
 def build_resource(lang, r):
@@ -2003,12 +2004,13 @@ def build_pwa():
                              {"name": "Search", "url": "/search/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]}]})
     write("site.webmanifest", json.dumps(mf, ensure_ascii=False, indent=1))
     BUILD_H.update(SW_JS.encode())   # SW logic changes always bump the cache version
-    write("sw.js", SW_JS % BUILD_H.hexdigest()[:10])
-    tr = {l: {"h": OFFLINE[l][0], "p": OFFLINE[l][1]} for l in ORDER}
-    js = ("(function(){var T=%s,p=location.pathname.split('/')[1],t=T[p]||T.en;document.querySelector('h1').textContent=t.h;document.querySelector('#nf p').textContent=t.p;"
-          "if(T[p]){document.documentElement.lang=p;if(p==='ar')document.documentElement.dir='rtl'}})();" % json.dumps(tr, ensure_ascii=False))
-    body = '<div id="nf"><h1>%s</h1><p>%s</p><p><a class="btn primary" href="/">AI Step Guide</a></p></div>' % (esc(OFFLINE["en"][0]), esc(OFFLINE["en"][1]))
-    render("en", "/offline.html", OFFLINE["en"][0], OFFLINE["en"][1], body, noindex=True, scripts="<script>%s</script>" % js)
+    off = {l: PREFIX[l] + "/offline/" for l in FULL}
+    write("sw.js", SW_JS % (BUILD_H.hexdigest()[:10], json.dumps(off)))
+    alt = {l: PREFIX[l] + "/offline/" for l in FULL}
+    for l in FULL:
+        h, p = OFFLINE[l]
+        body = '<div id="nf"><h1>%s</h1><p>%s</p><p><a class="btn primary" href="%s">%s</a></p></div>' % (esc(h), esc(p), home_url(l), esc(STR[l]["breadcrumb_home"]))
+        render(l, alt[l], h, p if len(p) >= 50 else p + " · " + SITE + " · " + STR[l]["label"], body, alt=alt, noindex=True)
 
 
 def build_assets():
@@ -2190,7 +2192,7 @@ def build_apps_hub():
         x = open(sm, encoding="utf-8").read()
         for blk in re.findall(r"<url>(.*?)</url>", x, re.S):
             loc = re.search(r"<loc>%s(.*?)</loc>" % re.escape(BASE), blk).group(1)
-            lm = (re.search(r"<lastmod>(.*?)</lastmod>", blk) or [None, TODAY])[1] if re.search(r"<lastmod>", blk) else TODAY
+            lm = (re.search(r"<lastmod>(.*?)</lastmod>", blk) or [None, ""])[1] or app_lastmod(loc)
             alts = {}
             for hl, href in re.findall(r'hreflang="([^"]+)" href="%s([^"]*)"' % re.escape(BASE), blk):
                 for l_ in APPS_LANGS:
@@ -2199,6 +2201,87 @@ def build_apps_hub():
             SITEMAP.append((loc, lm, alts or {"en": loc}))
         os.remove(sm)
         ALL_FILES.discard("/apps/sitemap-apps.xml")
+
+
+_GIT = {}
+
+
+def git_date(*paths):
+    """Day of the last commit touching these paths; "" when unknown (no git, or a shallow clone, which would report the deploy commit)."""
+    if None not in _GIT:
+        r = subprocess.run(["git", "-C", REPO, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True)
+        _GIT[None] = r.returncode == 0 and r.stdout.strip() == "false"
+        if not _GIT[None]:
+            warn("sitemap: git history unavailable (shallow clone?), undated pages get no lastmod")
+    if not _GIT[None]:
+        return ""
+    if paths not in _GIT:
+        _GIT[paths] = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%cs", "--"] + list(paths), capture_output=True, text=True).stdout.strip()
+    return _GIT[paths]
+
+
+def app_lastmod(url):
+    parts = url.strip("/").split("/")
+    lang = parts.pop(0) if parts[0] != "apps" else "en"
+    strings = "site/apps/%s/%s.json" % ("i18n" if os.path.exists(os.path.join(ROOT, "apps", "i18n", lang + ".json")) else "lang", lang)
+    tool = parts[1] if len(parts) > 1 else ""
+    if tool == "compare":
+        return git_date("site/apps/data/models.json", "site/apps/compare.py")
+    if tool and os.path.isdir(os.path.join(ROOT, "apps", "tools", tool)):
+        return git_date("site/apps/tools/" + tool, strings)
+    return git_date("site/apps/registry.json", strings)
+
+
+def page_file(url):
+    return os.path.join(OUT, url.lstrip("/"), "index.html") if url.endswith("/") else os.path.join(OUT, url.lstrip("/"))
+
+
+def main_html(h):
+    m = re.search(r"<main\b.*?</main>", h, re.S)
+    return m.group(0) if m else h
+
+
+def fill_lastmod():
+    """Home, listings, topics, tags: newest dated page they link to. Anything still unknown stays without <lastmod>."""
+    known = {u: lm for u, lm, _ in SITEMAP if lm}
+    for _ in range(2):   # 2nd pass: indexes of indexes (/topics/ -> topic pages)
+        for url, lm, _a in SITEMAP:
+            if not lm and url not in known:
+                links = re.findall(r'href="(/[^"#?]*)"', main_html(open(page_file(url), encoding="utf-8").read()))
+                d = max((known[h] for h in links if h in known and h != url), default="")
+                if d:
+                    known[url] = d
+    SITEMAP[:] = [(u, min(lm or known.get(u, ""), TODAY), a) for u, lm, a in SITEMAP]
+
+
+def write_page_hashes():
+    """url -> hash of title, description and main text; indexnow.py compares it with the live copy to ping only changed URLs."""
+    d = {}
+    for url, _, _ in SITEMAP:
+        h = open(page_file(url), encoding="utf-8").read()
+        head = re.findall(r'<title>[^<]*</title>|<meta name="description"[^>]*>', h)
+        text = re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", main_html(h), flags=re.S)
+        d[BASE + url] = hashlib.sha1(" ".join(head + text.split()).encode()).hexdigest()[:12]
+    write("page-hashes.json", json.dumps(d, sort_keys=True, separators=(",", ":")))
+
+
+def md_headers():
+    """Raw .md copies: noindex (static rule) + a canonical Link header per file (Firebase cannot template it, so CI adds one rule per file)."""
+    rules = []
+    for r_, _, fs in os.walk(OUT):
+        for fn in sorted(fs):
+            if fn.endswith(".md"):
+                p = os.path.join(r_, fn)[len(OUT):].replace(os.sep, "/")
+                if os.path.exists(page_file(p[:-3] + "/")):
+                    rules.append({"source": p, "headers": [{"key": "Link", "value": '<%s%s/>; rel="canonical"' % (BASE, p[:-3])}]})
+    rules.sort(key=lambda x: x["source"])
+    if os.environ.get("CI"):   # only the deploy machine rewrites the tracked config
+        f = os.path.join(ROOT, "firebase.json")
+        cfg = json.load(open(f, encoding="utf-8"))
+        h = cfg["hosting"]["headers"]
+        cfg["hosting"]["headers"] = [x for x in h if not x["source"].endswith(".md") or "*" in x["source"]] + rules
+        json.dump(cfg, open(f, "w", encoding="utf-8"), indent=1)
+    return rules
 
 
 def build_seo():
@@ -2213,13 +2296,15 @@ def build_seo():
         for fn in sorted(os.listdir(wk)):
             if fn != "README.md" and os.path.isfile(os.path.join(wk, fn)):
                 write(".well-known/" + fn, open(os.path.join(wk, fn), encoding="utf-8").read())
+    fill_lastmod()
+    write_page_hashes()
     rows = []
     for url, lm, alt in sorted(set((u, l, tuple(sorted(a.items()))) for u, l, a in SITEMAP)):
         alt = dict(alt)
-        links = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (HREFLANG[l], BASE, alt[l]) for l in ORDER if l in alt) if len(alt) > 1 else ""
+        links = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (HREFLANG[l], BASE, alt[l]) for l in ORDER if l in alt)
         if links:
             links += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (BASE, alt.get("en", url))
-        rows.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (BASE, url, lm, links))
+        rows.append("<url><loc>%s%s</loc>%s%s</url>" % (BASE, url, "<lastmod>%s</lastmod>" % lm if lm else "", links))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % "".join(rows))
     # per-language sitemaps + sitemap index (sitemap.xml stays the full urlset: security/metrics monitors read it)
     by = {}
@@ -2232,8 +2317,8 @@ def build_seo():
     for lg in ORDER:
         if lg in by:
             write("sitemaps/%s.xml" % lg, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % "".join(by[lg]))
-            lm_ = max(re.search(r"<lastmod>([^<]*)</lastmod>", r_).group(1) for r_ in by[lg])
-            idx += "<sitemap><loc>%s/sitemaps/%s.xml</loc><lastmod>%s</lastmod></sitemap>" % (BASE, lg, lm_)
+            lm_ = max(re.findall(r"<lastmod>([^<]*)</lastmod>", "".join(by[lg])), default="")
+            idx += "<sitemap><loc>%s/sitemaps/%s.xml</loc>%s</sitemap>" % (BASE, lg, "<lastmod>%s</lastmod>" % lm_ if lm_ else "")
     write("sitemap_index.xml", '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</sitemapindex>' % idx)
 
 
@@ -2281,6 +2366,7 @@ def main():
     build_apps_hub()
     build_seo()
     build_llms()
+    md_headers()
     check_links()
     since = (datetime.strptime(TODAY, "%Y-%m-%d") - timedelta(days=2)).strftime("%Y-%m-%d")   # last 3 days, so a missed cron day is still pinged
     new = [BASE + a["url"] for l in FULL for a in DATA[l]["article"].values() if a.get("_pa") and a["date"] >= since]
