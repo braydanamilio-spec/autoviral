@@ -1,0 +1,129 @@
+{
+ "cat": "create",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "background-remover",
+  "image-to-text"
+ ],
+ "lang": {
+  "en": {
+   "name": "Image Compressor & Converter (WebP, JPEG, PNG, AVIF)",
+   "card": "Shrink and convert up to 20 images at once to WebP, JPEG, PNG or AVIF, resize, and compare before and after. Free, nothing uploaded.",
+   "title": "Free Image Compressor: WebP, JPEG, PNG, AVIF (no upload)",
+   "h1": "Compress and convert images",
+   "desc": "Compress and convert up to 20 images to WebP, JPEG, PNG or AVIF, resize them, and make a YouTube thumbnail under 2 MB. Free, in your browser.",
+   "intro": "Drop your images, pick a format and quality, and get smaller files in seconds. Everything runs on your device with the same codecs as Google's Squoosh.",
+   "how": [
+    "Add up to 20 images: choose files, drop them on the box or paste one.",
+    "Pick a preset (YouTube thumbnail, web, social) or set the format, quality and maximum size yourself.",
+    "Press Compress. Each file shows its new size and how much you saved.",
+    "Click a file name to compare before and after with the slider, then download one file or all of them."
+   ],
+   "method": "Images are decoded by your browser, resized with a Lanczos3 filter and encoded by jSquash, a WebAssembly build of the Squoosh codecs: MozJPEG, libwebp, oxipng and libavif. The YouTube preset crops to 16:9, makes the image exactly 1280 × 720 and lowers the JPEG quality step by step until the file is under 2 MB, which is YouTube's limit for custom thumbnails. AVIF gives the smallest files but encodes slowly, especially on phones. Metadata such as location is not copied into the new files.",
+   "faq": [
+    [
+     "Are my images uploaded?",
+     "No. They are compressed in this tab; nothing is sent to a server."
+    ],
+    [
+     "Which format should I pick?",
+     "WebP for websites (small, works everywhere), JPEG for photos that must open anywhere, PNG for screenshots and logos with sharp edges or transparency, AVIF for the smallest size when you can wait a little."
+    ],
+    [
+     "Why is a file sometimes bigger?",
+     "An image that was already well compressed, or a photo saved as PNG, can grow. Try WebP or JPEG, or lower the quality."
+    ]
+   ],
+   "kw": "image compressor compress image convert to webp jpg to webp png to jpg avif converter resize image reduce image size youtube thumbnail 2mb"
+  },
+  "vi": {
+   "name": "Nén & chuyển đổi ảnh (WebP, JPEG, PNG, AVIF)",
+   "card": "Nén và chuyển tối đa 20 ảnh cùng lúc sang WebP, JPEG, PNG hoặc AVIF, đổi kích thước, so sánh trước và sau. Miễn phí, không tải lên.",
+   "title": "Nén ảnh miễn phí: WebP, JPEG, PNG, AVIF (không tải lên)",
+   "h1": "Nén và chuyển đổi ảnh",
+   "desc": "Nén và chuyển tối đa 20 ảnh sang WebP, JPEG, PNG hoặc AVIF, đổi kích thước, làm ảnh thumbnail YouTube dưới 2 MB. Miễn phí, ngay trong trình duyệt.",
+   "intro": "Thả ảnh vào, chọn định dạng và chất lượng, nhận file nhẹ hơn sau vài giây. Mọi thứ chạy trên máy bạn với cùng bộ mã hoá như Squoosh của Google.",
+   "how": [
+    "Thêm tối đa 20 ảnh: chọn file, kéo thả vào ô hoặc dán ảnh.",
+    "Chọn mẫu có sẵn (thumbnail YouTube, web, mạng xã hội) hoặc tự đặt định dạng, chất lượng và kích thước tối đa.",
+    "Bấm Nén ảnh. Mỗi file hiện dung lượng mới và phần trăm tiết kiệm.",
+    "Bấm tên file để so sánh trước và sau bằng thanh trượt, rồi tải từng file hoặc tải tất cả."
+   ],
+   "method": "Ảnh được trình duyệt giải mã, đổi kích thước bằng bộ lọc Lanczos3 và mã hoá bằng jSquash, bản WebAssembly của bộ mã hoá Squoosh: MozJPEG, libwebp, oxipng và libavif. Mẫu YouTube cắt ảnh về tỉ lệ 16:9, đưa về đúng 1280 × 720 và giảm dần chất lượng JPEG đến khi file dưới 2 MB, giới hạn của YouTube cho thumbnail tuỳ chỉnh. AVIF cho file nhỏ nhất nhưng mã hoá chậm, nhất là trên điện thoại. Siêu dữ liệu như vị trí không được chép sang file mới.",
+   "faq": [
+    [
+     "Ảnh của tôi có bị tải lên không?",
+     "Không. Ảnh được nén ngay trong thẻ trình duyệt này; không gì được gửi lên máy chủ."
+    ],
+    [
+     "Nên chọn định dạng nào?",
+     "WebP cho website (nhẹ, chạy mọi nơi), JPEG cho ảnh chụp cần mở ở bất cứ đâu, PNG cho ảnh chụp màn hình và logo có nét sắc hoặc nền trong suốt, AVIF khi cần file nhỏ nhất và chờ được một chút."
+    ],
+    [
+     "Sao có file lại to hơn?",
+     "Ảnh đã được nén kỹ, hoặc ảnh chụp lưu dạng PNG, có thể nặng hơn. Hãy thử WebP hoặc JPEG, hoặc giảm chất lượng."
+    ]
+   ],
+   "kw": "nén ảnh giảm dung lượng ảnh chuyển ảnh sang webp jpg sang webp png sang jpg avif đổi kích thước ảnh thumbnail youtube 2mb image compressor"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_file": "Images (up to 20)",
+   "drop_hint": "Choose files, drop them here or paste an image.",
+   "f_preset": "Preset",
+   "p_custom": "Custom",
+   "p_yt": "YouTube thumbnail (1280×720, ≤ 2 MB)",
+   "p_web": "Web (WebP, max 1920 px)",
+   "p_social": "Social post (1080×1350 max)",
+   "f_fmt": "Format",
+   "f_q": "Quality",
+   "f_w": "Max width (px)",
+   "f_h": "Max height (px)",
+   "orig": "Original",
+   "avif_note": "AVIF makes the smallest files but is slow, especially on phones: large photos can take a minute each.",
+   "go": "Compress",
+   "dl_all": "Download all",
+   "before": "Before",
+   "after": "After",
+   "slider": "Drag to compare before and after",
+   "max20": "Up to 20 images at a time.",
+   "count": "{n} of {max} images ready",
+   "saved": "{n} done · {a} → {b} · saved {p}%",
+   "busy": "Working…",
+   "err": "Could not compress this file",
+   "download": "Download",
+   "remove": "Remove",
+   "privacy": "Runs entirely in your browser with jSquash (Apache-2.0, Squoosh codecs). Your images never leave your device."
+  },
+  "vi": {
+   "f_file": "Ảnh (tối đa 20)",
+   "drop_hint": "Chọn file, kéo thả vào đây hoặc dán ảnh.",
+   "f_preset": "Mẫu",
+   "p_custom": "Tự chọn",
+   "p_yt": "Thumbnail YouTube (1280×720, ≤ 2 MB)",
+   "p_web": "Web (WebP, tối đa 1920 px)",
+   "p_social": "Bài mạng xã hội (tối đa 1080×1350)",
+   "f_fmt": "Định dạng",
+   "f_q": "Chất lượng",
+   "f_w": "Chiều rộng tối đa (px)",
+   "f_h": "Chiều cao tối đa (px)",
+   "orig": "Giữ nguyên",
+   "avif_note": "AVIF cho file nhỏ nhất nhưng chậm, nhất là trên điện thoại: ảnh lớn có thể mất cả phút mỗi ảnh.",
+   "go": "Nén ảnh",
+   "dl_all": "Tải tất cả",
+   "before": "Trước",
+   "after": "Sau",
+   "slider": "Kéo để so sánh trước và sau",
+   "max20": "Tối đa 20 ảnh mỗi lần.",
+   "count": "{n} / {max} ảnh sẵn sàng",
+   "saved": "Xong {n} ảnh · {a} → {b} · tiết kiệm {p}%",
+   "busy": "Đang xử lý…",
+   "err": "Không nén được file này",
+   "download": "Tải",
+   "remove": "Xoá",
+   "privacy": "Chạy hoàn toàn trong trình duyệt với jSquash (Apache-2.0, bộ mã hoá Squoosh). Ảnh của bạn không rời khỏi máy."
+  }
+ }
+}

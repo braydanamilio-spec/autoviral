@@ -1,0 +1,37 @@
+name: apps-smoke
+# Real-output smoke tests of the in-browser file tools (site/apps/ci/smoke.mjs) in Chromium + WebKit at 375 and 1280 px,
+# against a fresh apps-only build served by request interception. Unit tests run first.
+on:
+  push:
+    paths: ['site/apps/**', '.github/workflows/apps-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apps-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: site/apps }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Unit tests
+        working-directory: site/apps
+        run: for t in tests/test_*.cjs; do node "$t"; done
+      - name: Build /apps (fetches the sha256-pinned vendor files)
+        run: python3 -c "import sys; sys.path.insert(0, 'site/apps'); import build_apps; build_apps.build(out_dir='apps-out')"
+      - name: Install Playwright
+        working-directory: site/apps/ci
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium webkit
+      - name: Smoke
+        working-directory: site/apps/ci
+        run: node smoke.mjs "$GITHUB_WORKSPACE/apps-out"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: apps-smoke, path: site/apps/ci/smoke, retention-days: 14 }

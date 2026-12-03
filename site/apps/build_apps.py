@@ -81,15 +81,22 @@ def _ver(f):
 VENDOR = {"https://registry.npmjs.org/@huggingface/transformers/-/transformers-4.3.2.tgz": {"package/dist/transformers.min.js": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"},
           "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.0-dev.20260914-8d85527a0.tgz": {"package/dist/ort-wasm-simd-threaded.mjs": "c57ca56328877353a575e51bbca6f18450027d6c9bf2307a2cb2c41363b4de9f"},
           "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz": {"package/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"},
-          "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz": {"package/dist/tesseract.min.js": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e", "package/dist/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"}}  # the 14 MB ONNX .wasm is fetched by ml-worker.js from jsDelivr (pinned, SHA-256 checked), keeping the site under its 80 MB budget
+          "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz": {"package/dist/tesseract.min.js": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e", "package/dist/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"},
+          "https://registry.npmjs.org/@jsquash/webp/-/webp-1.5.0.tgz": {"package/codec/enc/webp_enc.js": ["5fd62301662e37785aec38e38807926f72933d4c8b919018a43faf1b1ca760f6", "jsquash/webp_enc.js"], "package/codec/enc/webp_enc.wasm": ["b6085bb6702f144e9dc6016d58d230b34a84976bf0d080b7390b4b4b137d6ab7", "jsquash/webp_enc.wasm"], "package/codec/enc/webp_enc_simd.js": ["3038e60ebba6252baba08c691e31d1efe5036a185435daa7b4afaef3cc9273f9", "jsquash/webp_enc_simd.js"], "package/codec/enc/webp_enc_simd.wasm": ["39c279269ec1163b987b6d69749458e3d5b03b9585f58b6ca5455b76b504a305", "jsquash/webp_enc_simd.wasm"]},
+          "https://registry.npmjs.org/@jsquash/jpeg/-/jpeg-1.6.0.tgz": {"package/codec/enc/mozjpeg_enc.js": ["93d3b28a4c9d3278acbbe0e23ff244ec3a6bfb13e51647b87eea311a8d747694", "jsquash/mozjpeg_enc.js"], "package/codec/enc/mozjpeg_enc.wasm": ["24d4177f1c4963e2058b107189249651c61fdef125570e79b1dfb63c8bb49326", "jsquash/mozjpeg_enc.wasm"]},
+          "https://registry.npmjs.org/@jsquash/oxipng/-/oxipng-2.3.0.tgz": {"package/codec/pkg/squoosh_oxipng.js": ["ac29a688c0311c09a809e33d06c9702e84c9242169f81a04589d69a8ad6a782b", "jsquash/squoosh_oxipng.js"], "package/codec/pkg/squoosh_oxipng_bg.wasm": ["5ea3e53c0b4fc1b4e8d1511d35b89329d9376bec75a9c4d3c054774487e5f9a3", "jsquash/squoosh_oxipng_bg.wasm"]},
+          "https://registry.npmjs.org/@jsquash/resize/-/resize-2.1.1.tgz": {"package/lib/resize/pkg/squoosh_resize.js": ["e974c442bb6a7f2b57a7c86a879f55a008ffd6fccea5f9ed9fee14900ae56225", "jsquash/squoosh_resize.js"], "package/lib/resize/pkg/squoosh_resize_bg.wasm": ["5b1f702d502c4d0a70b99f78691bd554d566ba95859e4c57af5435955a1d74a5", "jsquash/squoosh_resize_bg.wasm"]},
+          "https://registry.npmjs.org/@jsquash/avif/-/avif-2.1.1.tgz": {"package/codec/enc/avif_enc.js": ["c6805e62cae5c1b9870fcc0448437da9e4edfc58c3da264af52361281082c63c", "jsquash/avif_enc.js"], "package/codec/enc/avif_enc.wasm": ["d9f2a95164362af48558d176e619becfd49dd97b50b86c679b47100860522b3d", "jsquash/avif_enc.wasm"]}}  # the 14 MB ONNX .wasm is fetched by ml-worker.js from jsDelivr (pinned, SHA-256 checked), keeping the site under its 80 MB budget
 
 
 def vendor():
     import hashlib, io, tarfile, urllib.request
     vd = os.path.join(HERE, "static", "vendor")
     for url, files in VENDOR.items():
-        want = {m: os.path.join(vd, os.path.basename(m)) for m in files}
-        if all(os.path.exists(p) and hashlib.sha256(open(p, "rb").read()).hexdigest() == files[m] for m, p in want.items()):
+        # value: sha256, or [sha256, "sub/dir/name"] to keep a package's files together (wasm is located next to its .js)
+        sha = {m: (v[0] if isinstance(v, list) else v) for m, v in files.items()}
+        want = {m: os.path.join(vd, v[1] if isinstance(v, list) else os.path.basename(m)) for m, v in files.items()}
+        if all(os.path.exists(p) and hashlib.sha256(open(p, "rb").read()).hexdigest() == sha[m] for m, p in want.items()):
             continue
         try:
             data = b""
@@ -104,8 +111,9 @@ def vendor():
             with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
                 for m, p in want.items():
                     b = tf.extractfile(m).read()
-                    if hashlib.sha256(b).hexdigest() != files[m]:
+                    if hashlib.sha256(b).hexdigest() != sha[m]:
                         raise ValueError("sha256 mismatch for " + m)
+                    os.makedirs(os.path.dirname(p), exist_ok=True)
                     open(p, "wb").write(b)
         except Exception as e:   # offline local builds still work; only the in-browser ML tools need these files
             print("WARN vendor fetch failed (%s): %s" % (url.rsplit("/", 1)[-1], e))
@@ -137,7 +145,7 @@ def css_tag(ap):
 def js_tag(ap):
     if ap is None:
         return "<script>%s</script>" % open(os.path.join(HERE, "static", "apps.js"), encoding="utf-8").read()
-    return '<script src="%sapps.js?v=%s" data-mlv="%s"></script>' % (ap, _ver("apps.js"), _ver("ml-worker.js"))
+    return '<script src="%sapps.js?v=%s" data-mlv="%s" data-imv="%s"></script>' % (ap, _ver("apps.js"), _ver("ml-worker.js"), _ver("img-worker.js"))
 
 
 IDX = {}   # lang -> command-palette JSON (filled by build())
@@ -179,7 +187,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     for l in ALL_LANGS:   # clean every language, so tools removed or language-gated leave no stale pages
         shutil.rmtree(os.path.join(out_dir, PREFIX[l].lstrip("/"), "apps"), ignore_errors=True)
     a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
-    for f in ("apps.css", "apps.js", "ml-worker.js"):
+    for f in ("apps.css", "apps.js", "ml-worker.js", "img-worker.js"):
         shutil.copy(os.path.join(HERE, "static", f), a_out)
     vendor()
     shutil.copytree(os.path.join(HERE, "static", "vendor"), os.path.join(a_out, "vendor"), dirs_exist_ok=True,
