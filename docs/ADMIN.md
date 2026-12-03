@@ -171,3 +171,6 @@ Reads `pipeline/data/index.json` + `items/<id>/state.json` (public). Approve/Rej
 | Keys (vault) | Firestore `vault` | ✅ client-side AES-GCM |
 | Settings | Firestore `settings/main` | ✅ |
 | Speed < 2 s | — | not measured with login yet |
+
+## v15 (2026-12-03) — Today / Video studio / Calendar from the review JSON
+On live, items of `pipeline/data/review/videos.json` are merged into the video list (`src:'review'`): stage map draft_silent/visual_approved→voice, voiced→render, final_review/approved→review, fix requested→render; each `reviews.sched[channel]` of an approved item becomes a scheduled slot (one per channel). Calendar edits (drag, reschedule, approve & schedule) on these items write `reviews/{id}` instead of `videos`. Facebook lanes now accept long videos. Mobile: stage tiles 3 per row at ≤600 px.

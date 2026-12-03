@@ -69,7 +69,7 @@ R.calendar=function(){
  var byslot={};S.vid.forEach(function(v){if(v.scheduled_at&&(v.stage==='scheduled'||v.stage==='published'||v.stage==='approved')){byslot[v.channel+'|'+dayKey(v.scheduled_at)+'|'+v.format]=v}});
  var wd=['T2','T3','T4','T5','T6','T7','CN'];if(LANG==='en')wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  var h='<div class="ch"><div class="row"><button class="btn sm" data-wk="-1">‹ '+t('cal_prev')+'</button><button class="btn sm" data-wk="0">'+t('cal_today')+'</button><button class="btn sm" data-wk="1">'+t('cal_next')+' ›</button></div><span class="sub" id="calcov"></span></div>'+filterBar({nofmt:1})+'<div class="legend"><span><i style="background:var(--warn)"></i>Long</span><span><i style="background:var(--ac)"></i>Short</span><span>'+t('cal_hint')+'</span></div><div class="tscroll"><div class="cal"><div class="hd"></div>'+days.map(function(d,i){return '<div class="hd '+(dayKey(d)===tk?'today':'')+'">'+wd[i]+' '+fmtD(d)+'</div>'}).join('');
- chs.forEach(function(c){var slots=c.platform==='facebook'?['short']:['long','short'];
+ chs.forEach(function(c){var slots=['long','short'];
   h+='<div class="rn">'+plat(c.platform)+'<span title="'+esc(c.name)+'">'+(LANGS[c.lang]||'')+' '+esc(c.name)+'</span></div>';
   days.forEach(function(d){var k=dayKey(d);h+='<div class="cell'+(k===tk?' today':'')+'" data-ch="'+c.id+'" data-day="'+k+'">'+['long','short'].map(function(f){
    if(slots.indexOf(f)<0)return '';total++;var v=byslot[c.id+'|'+k+'|'+f],tm=times[f]||'';

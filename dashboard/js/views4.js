@@ -13,7 +13,7 @@ function rr(){if(window.CURPAGE&&(window.CURPAGE()==='review'||window.CURPAGE()=
 function getJ(path){return fetch(RAW+path+'?t='+Math.floor(Date.now()/TTL),{cache:'no-store'}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
 function loadVid(force){if(busy('vid')||(!force&&!stale('vid')))return;V.loading.vid=1;
  Promise.all([getJ('pipeline/data/review/videos.json').then(function(j){return j||window.__DEV_REVIEW||null},function(e){if(window.__DEV_REVIEW)return window.__DEV_REVIEW;throw e}),S.live?window.fsList('reviews',200).catch(function(e){return []}):Promise.resolve([])]).then(function(a){
-  V.vid=(a[0]&&a[0].items)||[];V.vidMissing=!a[0];V.rev={};(a[1]||[]).forEach(function(d){V.rev[d.id]=d});V.vidErr=null}).catch(function(e){V.vidErr=String(e.message||e);V.vid=V.vid||[]}).then(function(){V.loading.vid=0;V.at.vid=Date.now();rr()})}
+  V.vid=(a[0]&&a[0].items)||[];V.vidMissing=!a[0];V.rev={};(a[1]||[]).forEach(function(d){V.rev[d.id]=d});V.vidErr=null}).catch(function(e){V.vidErr=String(e.message||e);V.vid=V.vid||[]}).then(function(){V.loading.vid=0;V.at.vid=Date.now();mergeReview();if(window.CURPAGE&&['overview','pipeline','calendar'].indexOf(window.CURPAGE())>=0)window.rerender();rr()})}
 function loadBlog(force){if(busy('blog')||(!force&&!stale('blog')))return;V.loading.blog=1;
  getJ('pipeline/data/index.json').then(function(j){V.blog=(j&&j.stories)||[];V.blogErr=null}).catch(function(e){V.blogErr=String(e.message||e);V.blog=V.blog||[]}).then(function(){V.loading.blog=0;V.at.blog=Date.now();rr()})}
 function loadStory(id){if(V.st[id]||busy('st'+id))return;V.loading['st'+id]=1;
@@ -82,7 +82,7 @@ function now(){return new Date().toISOString()}
 async function setStage(x,stage,note,fix){var r=V.rev[x.id]||{id:x.id},h=(r.history||[]).concat([{stage:stage,note:note||'',by:S.user||'',at:now()}]).slice(-30);
  var patch={fix:!!fix,stage:stage,note:note||'',by:S.user||'',at:now(),history:h,slug:x.slug||'',lang:x.lang||''};
  if(!S.live){V.rev[x.id]=Object.assign(r,patch);return}
- await window.fsSet('reviews',x.id,patch,true);V.rev[x.id]=Object.assign(r,patch);window.logAct&&window.logAct(x.id+' → '+stage,'review',x.id)}
+ await window.fsSet('reviews',x.id,patch,true);V.rev[x.id]=Object.assign(r,patch);mergeReview();window.logAct&&window.logAct(x.id+' → '+stage,'review',x.id)}
 function toast(m){var e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove()},3200)}
 document.addEventListener('click',async function(e){var b=e.target.closest('[data-v4tab],[data-v4sel],[data-v4bsel],[data-v4copy],[data-v4],[data-u4]');if(!b)return;
  if(b.dataset.v4tab){V.tab=b.dataset.v4tab;return rr()}
@@ -98,7 +98,7 @@ document.addEventListener('click',async function(e){var b=e.target.closest('[dat
   if(a==='fix'&&x){var n=(($('v4-note')||{}).value||'').trim();if(!n){toast(t('rv4_need_note'));$('v4-note')&&$('v4-note').focus();return}await setStage(x,stageOf(x),n,true);toast(t('rv4_saved'))}
   if(a==='sched'){var id=$('v4-sv').value,ch=$('v4-sc').value,at=$('v4-sa').value;if(!at){toast(t('rv4_need_time'));return}var iso=new Date(at).toISOString(),L=lanes(),c=L.find(function(l){return l.id===ch}),lim=limits(),k2=dayKey(iso),same=schedAll().filter(function(s){var cc=L.find(function(l){return l.id===s.ch});return dayKey(s.at)===k2&&(c.platform==='youtube'?cc&&cc.platform==='youtube':s.ch===ch)}).length;
    if(same>=(c.platform==='youtube'?lim.yt:lim.fb)&&!confirm(t('rv4_over')))return;
-   var r=V.rev[id]||{id:id},sc=Object.assign({},r.sched||{});sc[ch]=iso;if(S.live)await window.fsSet('reviews',id,{sched:sc},true);V.rev[id]=Object.assign(r,{sched:sc});toast(t('rv4_saved'))}
+   var r=V.rev[id]||{id:id},sc=Object.assign({},r.sched||{});sc[ch]=iso;if(S.live)await window.fsSet('reviews',id,{sched:sc},true);V.rev[id]=Object.assign(r,{sched:sc});mergeReview();toast(t('rv4_saved'))}
  }catch(err){toast(t('rv4_fail')+': '+(err.message||err))}
  rr()});
 /* ---------- Site accounts (Users tab) ---------- */
@@ -142,5 +142,21 @@ async function uAct(b){var a=b.dataset.u4,id=b.dataset.id,f=F();if(!f||!S.live)r
  rr()}
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='u4-q'){var b=document.querySelector('[data-u4="find"]');b&&b.click()}});
 var oldUsers=R.users;R.users=function(){return accounts()+'<h3 style="margin:22px 0 8px">'+t('ua_admins')+'</h3>'+oldUsers()};
-window.REVIEW4=V;
+
+/* ---------- v15: feed Today / Video studio / Calendar from the review JSON (Firestore `videos` is not written by CI) ---------- */
+var CORE={draft_silent:'voice',visual_approved:'voice',voiced:'render',final_review:'review',approved:'review'};
+function mergeReview(){if(!S.live||!V.vid)return;var keep=(S.vid||[]).filter(function(v){return v.src!=='review'}),out=[];
+ V.vid.forEach(function(x){var r=(V.rev&&V.rev[x.id])||{},st=stageOf(x),sc=r.sched||{},chs=Object.keys(sc).filter(function(k){return sc[k]});
+  var base={id:x.id,rid:x.id,src:'review',title:x.title||x.slug||x.id,lang:x.lang||'',platform:'youtube',channel:'yt-'+(x.lang||''),format:'long',duration_s:x.duration_s||0,file:x.mp4||'',updated_at:x.updated||r.at||'',stage:r.fix?'render':CORE[st]||'render',qc:x.qc};
+  if(st==='approved'&&chs.length)chs.forEach(function(ch){var L=lanes().find(function(l){return l.id===ch})||{};out.push(Object.assign({},base,{id:x.id+'@'+ch,channel:ch,platform:L.platform||(ch.indexOf('fb')===0?'facebook':'youtube'),stage:'scheduled',scheduled_at:sc[ch]}))});
+  else out.push(base)});
+ var seen={};keep.forEach(function(v){seen[v.id]=1});S.vid=keep.concat(out.filter(function(v){return !seen[v.id]}))}
+var _pv=window.patchVideo;window.patchVideo=async function(v,patch){if(!v||v.src!=='review')return _pv.apply(this,arguments);
+ var x=(V.vid||[]).find(function(y){return y.id===v.rid});if(!x)return;Object.assign(v,patch);
+ if(patch.scheduled_at!==undefined){var r=V.rev[x.id]||{id:x.id},sc=Object.assign({},r.sched||{});if(patch.scheduled_at)sc[v.channel]=patch.scheduled_at;else delete sc[v.channel];if(S.live)await window.fsSet('reviews',x.id,{sched:sc},true);V.rev[x.id]=Object.assign(r,{sched:sc})}
+ if(patch.stage==='scheduled'&&stageOf(x)!=='approved')await setStage(x,'approved','');
+ else if(patch.stage==='failed')await setStage(x,stageOf(x),'failed',true);
+ mergeReview()};
+var _la=window.loadAll;window.loadAll=async function(force){await _la.apply(this,arguments);if(force){V.at.vid=0}loadVid(force);mergeReview()};
+window.REVIEW4=V;window.mergeReview=mergeReview;
 })();

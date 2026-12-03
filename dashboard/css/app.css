@@ -249,3 +249,4 @@ table.sched td,table.sched th{min-width:92px;vertical-align:top;font-size:12px}
 table.sched td.has{background:rgba(90,167,255,.06)}table.sched td.over{background:rgba(248,113,113,.12);outline:1px solid rgba(248,113,113,.5)}
 table.sched .chip{display:block;margin:2px 0;padding:2px 6px;border-radius:6px;background:var(--panel2);font:500 11px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}.dot.yt{background:#ff4d4d}.dot.fb{background:#4d8bff}
+@media(max-width:600px){.ktiles.k5{grid-template-columns:repeat(3,1fr);gap:6px}.ktiles.k5 .kt{padding:8px}.ktiles.k5 .v{font-size:20px}.ktiles.k5 .l{font-size:10px;letter-spacing:0}.seg{max-width:100%;overflow-x:auto}}
