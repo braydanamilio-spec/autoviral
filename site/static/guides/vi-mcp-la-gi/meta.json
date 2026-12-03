@@ -1,0 +1,44 @@
+{
+ "lang": "vi",
+ "slug": "mcp-la-gi",
+ "captured": "2026-12-03",
+ "shots": [
+  {
+   "n": 1,
+   "widths": [
+    400,
+    800,
+    1200
+   ],
+   "w": 1539,
+   "h": 603,
+   "alt": "Sơ đồ trong tài liệu MCP: MCP là giao thức chuẩn nối ứng dụng AI với nguồn dữ liệu và công cụ",
+   "src": "MCP Docs",
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "mark": false
+  },
+  {
+   "n": 2,
+   "widths": [
+    400,
+    800,
+    1200
+   ],
+   "w": 1587,
+   "h": 483,
+   "alt": "Sơ đồ kiến trúc MCP: một host (ứng dụng AI) chứa nhiều MCP client, mỗi client nối với một MCP server cục bộ hoặc từ xa",
+   "src": "MCP Docs",
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "mark": false
+  }
+ ],
+ "thumb": {
+  "n": 1,
+  "widths": [
+   400,
+   800
+  ],
+  "w": 800,
+  "h": 450
+ }
+}
