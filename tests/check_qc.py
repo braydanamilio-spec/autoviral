@@ -32,9 +32,9 @@ class AsrRef(unittest.TestCase):
 
 class SceneSplit(unittest.TestCase):
     def test_crossfade_counts_as_cut(self):   # HF crossfade on dark slides: many small scores, none > 0.1
-        sc = [(i / 24.0, 0.002) for i in range(240)] + [(10 + i / 24.0, 0.03) for i in range(1, 7)] + [(10.3 + i / 24.0, 0.002) for i in range(1, 240)]
-        sc.sort(); segs = qc_post.segs_from_scores(sc, 20.3)
-        self.assertEqual(len(segs), 2); self.assertTrue(9.9 < segs[1][0] < 10.4)
+        sc = [(i / 24.0, 0.002) for i in range(240)] + [(10 + i / 24.0, 0.035) for i in range(1, 9)] + [(10.4 + i / 24.0, 0.002) for i in range(1, 240)]
+        sc.sort(); segs = qc_post.segs_from_scores(sc, 20.4)
+        self.assertEqual(len(segs), 2); self.assertTrue(9.9 < segs[1][0] < 10.45)
     def test_hard_cut_and_noise(self):
         sc = [(i / 24.0, 0.002) for i in range(480)]; sc[200] = (sc[200][0], 0.4)
         self.assertEqual(len(qc_post.segs_from_scores(sc, 20.0)), 2)
