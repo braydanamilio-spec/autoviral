@@ -30,6 +30,10 @@ LANGMETA = {
     "ru": ("Русский", "ru", "ru_RU", "ltr", "europe", "\U0001F1F7\U0001F1FA"), "tr": ("Türkçe", "tr", "tr_TR", "ltr", "europe", "\U0001F1F9\U0001F1F7"),
     "it": ("Italiano", "it", "it_IT", "ltr", "europe", "\U0001F1EE\U0001F1F9"), "ar": ("العربية", "ar", "ar_AR", "rtl", "mideast", "\U0001F30D"),
     "th": ("ไทย", "th", "th_TH", "ltr", "asia", "\U0001F1F9\U0001F1ED")}
+try:
+    sys.path.insert(0, ROOT); import video_block as _VB
+except Exception:
+    _VB = None
 REGIONS = ["global", "europe", "americas", "asia", "mideast"]
 
 
@@ -419,7 +423,7 @@ def listen_asset(lang):
 
 
 LISTEN_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>'
-LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),S=window.speechSynthesis,A=b&&b.getAttribute('data-audio');if(!b||(!A&&(!S||!window.SpeechSynthesisUtterance)))return;"
+LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),S=window.speechSynthesis,A=b&&b.getAttribute('data-audio');if(!b||document.documentElement.classList.contains('embed')||(!A&&(!S||!window.SpeechSynthesisUtterance)))return;"
     "var L=(document.documentElement.lang||'en').toLowerCase().split('-')[0],res=false,ld=0;"
     "function ok(){if(A){b.hidden=false;return}var v=S.getVoices();if(!v.length)return;var has=v.some(function(x){return (x.lang||'').toLowerCase().replace('_','-').split('-')[0]===L});b.hidden=false;"
     "if(!has){b.disabled=true;b.setAttribute('aria-disabled','true');b.title=b.getAttribute('data-nov')}else{b.disabled=false;b.removeAttribute('aria-disabled');b.removeAttribute('title')}}"
@@ -1427,6 +1431,7 @@ def hero_banner(lang, a, color):
 
 
 def build_article(lang, a):
+    vx = _VB.extras(lang, a, ROOT, OUT, ALL_FILES, BASE) if (_VB and a.get("video")) else None
     s = STR[lang]
     tx = a["_m"]
     color = CAT_COLOR[tx["category"]]
@@ -1484,6 +1489,7 @@ def build_article(lang, a):
         marks.append((take_i, "{{fig3}}"))
     for i, mk in sorted(marks, key=lambda x: -x[0]):
         lines.insert(i, mk + "\n")
+    if vx: figs.update(vx["hooks"])
     body_html, heads = md("\n".join(lines), figs)
     if ADS_ON:   # in-article slot after the 4th paragraph (only when the article has enough text)
         parts = body_html.split("</p>")
@@ -1529,6 +1535,7 @@ def build_article(lang, a):
         for t in tx["tagkeys"]))
     ver = tx.get("verified", a.get("updated", a["date"]))
     img = og_image(lang, a["slug"], a["title"], cat[lang], color)
+    if vx and vx["og"]: img = vx["og"]
     take_html = ('<section class="takeaways"><h2>%s</h2><ul>%s</ul></section>' % (esc(take_title), "".join("<li>%s</li>" % inline(x) for x in bullets[:5]))) if bullets else ""
     dl = ('<div class="dl"><h2>%s</h2><p>%s</p><a class="btn free" href="%s" download>%s</a><p style="margin:.6em 0 0"><a href="%s">%s</a></p></div>'
           % (esc(s["res_cta"]), esc(res["title"]), res["mdurl"], esc(s["res_dl"]), res["url"], esc(s["res_view"]))) if res else ""
@@ -1557,12 +1564,12 @@ def build_article(lang, a):
               "author": {"@type": "Organization", "name": s["team"], "url": BASE + page_url(lang, "about")},
               "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"}},
               "wordCount": a["words"], "isAccessibleForFree": True}
-    ld = [art_ld, crumbs_ld(crumbs)]
+    ld = [art_ld, crumbs_ld(crumbs)] + (vx["ld"] if vx else [])
     if faqs:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(re.sub(r"\s+", " ", ans))}} for q, ans in faqs]})
     render(lang, a["url"], a["title"], a["description"], body, alt=alt_for("article", a["id"]), ld=ld, og_type="article", active="guides",
-           lastmod=max(a.get("updated", a["date"]), ver), img=img, seo_title=a.get("seo_title"), scripts="<script>%s</script>" % ART_JS)
+           lastmod=max(a.get("updated", a["date"]), ver), img=img, seo_title=a.get("seo_title"), scripts="<script>%s</script>" % (ART_JS + (vx["js"] if vx else "")), extra_css=(vx["css"] if vx else ""))
 
 
 def build_resource(lang, r):
