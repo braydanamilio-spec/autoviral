@@ -1086,7 +1086,7 @@
     "b_gen": "Escribir guion con Gemini",
     "f_script": "Guion (edítalo libremente)",
     "syn_h": "Sintaxis del guion",
-    "syn": "# Título del capítulo     -> tarjeta de capítulo + etiqueta arriba\nLínea en blanco          -> nuevo bloque (los largos se dividen en escenas de 7 s o menos)\n[icon: rocket]           -> icono de concepto (lista abajo)\n[chart: A=12; B=30 | unit | source]   -> gráfico de barras, eje desde 0, con fuente\n[stat: 73% | label | source]           -> número grande que cuenta hacia arriba\n[code: bash] ... [/code]               -> panel de código, líneas tecleadas en cada apoyo",
+    "syn": "# Título del capítulo     -> tarjeta de capítulo + etiqueta arriba\nLínea en blanco          -> nuevo bloque (los largos se dividen en escenas de 7 s o menos)\n[icon: rocket]           -> icono de concepto (lista abajo)\n[chart: A=12; B=30 | unit | source]   -> gráfico de barras, eje desde 0, con fuente\n[stat: 73% | label | source]           -> número grande que cuenta hacia arriba\n[code: bash] ... [/code]               -> panel de código, líneas tecleadas en cada apoyo\n[source: https://…]                 -> fuente del gráfico o dato de este bloque (también gráficos automáticos)",
     "icons_l": "Iconos",
     "f_aspect": "Formato",
     "f_qual": "Calidad",
@@ -1163,7 +1163,7 @@
     "e_test": "Error de conexión: {e}",
     "cost_l": "Coste estimado por ejecución con tu clave en el nivel de pago: guion unos {s}, voz de IA unos {v} (precios revisados el {d}). En el nivel gratuito cuesta 0 $, pero Google puede usar los prompts del nivel gratuito para mejorar sus productos.",
     "tts_h": "Voz de IA (grabada en el vídeo)",
-    "tts_help": "Usa tu clave de Gemini del paso 1 (Opcional: tu propia clave de IA). El estudio envía una solicitud por escena, mide cada clip y ajusta la escena a él, así el karaoke sigue la voz real y la voz queda en el archivo exportado.",
+    "tts_help": "Usa tu clave de Gemini o ElevenLabs de las conexiones de IA. El estudio envía una solicitud por escena, mide cada clip y ajusta la escena a él; ElevenLabs además devuelve el tiempo de cada carácter, así que el karaoke sigue cada palabra. La voz se graba en el archivo exportado.",
     "f_tmodel": "Modelo de voz",
     "f_tvoice": "Voz",
     "f_tstyle": "Estilo de habla",
@@ -1195,7 +1195,11 @@
     "q_nosrc": "{n} gráfico o dato sin fuente: añade una.",
     "b_keys": "Conexiones de IA",
     "g_on": "Gemini está conectado. Tu texto va directamente de tu navegador a Google; nunca lo vemos.",
-    "g_off": "Gemini no está conectado. Abre {k}, pega tu clave y marca el aviso. Sin clave, el modo plantilla funciona por completo."
+    "g_off": "Gemini no está conectado. Abre {k}, pega tu clave y marca el aviso. Sin clave, el modo plantilla funciona por completo.",
+    "f_autoc": "Gráficos automáticos a partir de los números del guion (añade [source: URL] para citar la fuente)",
+    "m_el_voices": "Conecta ElevenLabs en {k} para elegir una voz",
+    "e_needel": "Conecta primero tu clave de ElevenLabs en {k}.",
+    "q_sync_w": "Karaoke sincronizado palabra por palabra con las marcas de tiempo de la propia voz."
    }
   },
   "muse-model-compare": {

@@ -1190,7 +1190,7 @@
     "b_gen": "Write script with Gemini",
     "f_script": "Script (edit freely)",
     "syn_h": "Script syntax",
-    "syn": "# Chapter title          -> chapter card + label on top\nBlank line               -> new block (long blocks are split into scenes of 7 s or less)\n[icon: rocket]           -> concept icon (list below)\n[chart: A=12; B=30 | unit | source]   -> bar chart, axis from 0, source shown\n[stat: 73% | label | source]           -> big number that counts up\n[code: bash] ... [/code]               -> code panel, lines typed on the beats",
+    "syn": "# Chapter title          -> chapter card + label on top\nBlank line               -> new block (long blocks are split into scenes of 7 s or less)\n[icon: rocket]           -> concept icon (list below)\n[chart: A=12; B=30 | unit | source]   -> bar chart, axis from 0, source shown\n[stat: 73% | label | source]           -> big number that counts up\n[code: bash] ... [/code]               -> code panel, lines typed on the beats\n[source: https://…]                 -> source for this block's chart or stat (auto charts too)",
     "icons_l": "Icons",
     "f_aspect": "Format",
     "f_qual": "Quality",
@@ -1265,7 +1265,12 @@
     "b_keys": "AI connections",
     "g_on": "Gemini is connected. Your text goes from your browser straight to Google; we never see it.",
     "g_off": "Gemini is not connected. Open {k}, paste your key and tick the notice. Without a key, the template mode works fully.",
-    "e_needkey": "Connect your Gemini key in {k} first."
+    "e_needkey": "Connect your Gemini key in {k} first.",
+    "f_autoc": "Auto charts from numbers in the script (add [source: URL] to cite them)",
+    "m_el_voices": "Connect ElevenLabs in {k} to choose a voice",
+    "e_needel": "Connect your ElevenLabs key in {k} first.",
+    "q_sync_w": "Karaoke timed word by word from the voice's own timestamps.",
+    "tts_help": "Uses your Gemini or ElevenLabs key from AI connections. The studio sends one request per scene, measures each clip and times the scene to it; ElevenLabs also returns the timing of every character, so the karaoke follows each word. The voice is recorded into the exported file."
    }
   },
   "tokenizer-visualizer": {

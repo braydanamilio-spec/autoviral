@@ -1325,7 +1325,7 @@ def build_home(lang):
         + start3(lang)
         + '<section class="block rv"><div class="shead"><h2>%s</h2><a href="%s/guides/">%s →</a></div>%s<div class="grid" id="fg">%s</div></section>' % (
             esc(s["latest_title"]), PREFIX[lang], esc(s["all_guides"]), tabs_html(lang), "".join(card_article(a, lang) for a in arts))
-        + ('<section class="block band rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s/tools/video-maker/">%s</a></div></section>' % (esc(s["vm_home_title"]), esc(s["vm_home_text"]), PREFIX[lang], esc(s["vm_cta"])) if "vm_home_title" in s else "")
+        + ('<section class="block band rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s/apps/script-to-video-studio/">%s</a></div></section>' % (esc(s["vm_home_title"]), esc(s["vm_home_text"]), PREFIX[lang], esc(s["vm_cta"])) if "vm_home_title" in s else "")
         + '<section class="block rv"><div class="shead"><h2>%s</h2><a href="%s/resources/">%s →</a></div><p class="sub">%s</p><div class="grid">%s</div></section>' % (
             esc(s["res_title"]), PREFIX[lang], esc(s["all_res"]), esc(s["res_sub"]), "".join(res_card(r, lang) for r in ress))
         + '<section class="block rv"><h2>%s</h2><div class="grid">%s</div></section>' % (esc(s["what_title"]), what)
@@ -1725,6 +1725,7 @@ def build_account():
 
 
 def build_app_pages():
+    return  # /tools/video-maker/ is 301-redirected to /apps/script-to-video-studio/ (firebase.json); the Studio replaces it
     for app in APPS:
         src = os.path.join(ROOT, app["src"])
         idx = os.path.join(src, "index.html")
@@ -1800,8 +1801,6 @@ def build_search(lang):
             idx.append({"t": t_, "u": u_, "d": d_, "g": s["nav_tools"]})
     if lang not in APPS_LANGS:
         idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
-    if "vm_title" in s:
-        idx.append({"t": s["vm_title"], "u": PREFIX[lang] + "/tools/video-maker/", "d": s["vm_meta_desc"], "g": s["nav_tools"]})
     write(PREFIX[lang] + "/search-index.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
     js = ("(function(){var i=document.getElementById('q'),o=document.getElementById('res'),n=document.getElementById('cnt'),D=[];"
           "function g(){return new URLSearchParams(location.search).get('q')||''}"

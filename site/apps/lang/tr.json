@@ -1086,7 +1086,7 @@
     "b_gen": "Gemini ile senaryo yaz",
     "f_script": "Senaryo (serbestçe düzenleyin)",
     "syn_h": "Senaryo sözdizimi",
-    "syn": "# Chapter title          -> bölüm kartı + üstte etiket\nBlank line               -> yeni blok (uzun bloklar 7 sn veya daha kısa sahnelere bölünür)\n[icon: rocket]           -> kavram ikonu (liste aşağıda)\n[chart: A=12; B=30 | unit | source]   -> çubuk grafik, eksen 0'dan, kaynak gösterilir\n[stat: 73% | label | source]           -> sayarak artan büyük sayı\n[code: bash] ... [/code]               -> kod paneli, satırlar vuruşlarla yazılır",
+    "syn": "# Chapter title          -> bölüm kartı + üstte etiket\nBlank line               -> yeni blok (uzun bloklar 7 sn veya daha kısa sahnelere bölünür)\n[icon: rocket]           -> kavram ikonu (liste aşağıda)\n[chart: A=12; B=30 | unit | source]   -> çubuk grafik, eksen 0'dan, kaynak gösterilir\n[stat: 73% | label | source]           -> sayarak artan büyük sayı\n[code: bash] ... [/code]               -> kod paneli, satırlar vuruşlarla yazılır\n[source: https://…]                 -> bu bloğun grafiği veya verisi için kaynak (otomatik grafikler dahil)",
     "icons_l": "İkonlar",
     "f_aspect": "Biçim",
     "f_qual": "Kalite",
@@ -1163,7 +1163,7 @@
     "e_test": "Bağlantı başarısız: {e}",
     "cost_l": "Ücretli katmanda kendi anahtarınızla çalıştırma başına tahmini maliyet: senaryo yaklaşık {s}, yapay zekâ sesi yaklaşık {v} (fiyatlar {d} tarihinde kontrol edildi). Ücretsiz katmanda maliyet 0 $'dır, ancak Google ücretsiz katman istemlerini ürünlerini geliştirmek için kullanabilir.",
     "tts_h": "Yapay zekâ sesi (videoya kaydedilir)",
-    "tts_help": "1. adımdaki Gemini anahtarınızı kullanır (İsteğe bağlı: kendi yapay zekâ anahtarınız). Stüdyo her sahne için bir istek gönderir, her klibi ölçer ve sahneyi ona göre zamanlar; böylece karaoke gerçek sesi izler ve ses dışa aktarılan dosyada yer alır.",
+    "tts_help": "Yapay zekâ bağlantılarındaki Gemini veya ElevenLabs anahtarınızı kullanır. Stüdyo her sahne için bir istek gönderir, her klibi ölçer ve sahneyi ona göre ayarlar; ElevenLabs her karakterin zamanlamasını da döndürdüğü için karaoke her kelimeyi izler. Ses, dışa aktarılan dosyaya kaydedilir.",
     "f_tmodel": "Ses modeli",
     "f_tvoice": "Ses",
     "f_tstyle": "Konuşma tarzı",
@@ -1195,7 +1195,11 @@
     "q_nosrc": "Kaynaksız {n} grafik veya veri var: bir kaynak ekleyin.",
     "b_keys": "Yapay zekâ bağlantıları",
     "g_on": "Gemini bağlı. Metniniz tarayıcınızdan doğrudan Google'a gider; biz onu asla görmeyiz.",
-    "g_off": "Gemini bağlı değil. {k} bölümünü açın, anahtarınızı yapıştırın ve bildirimi işaretleyin. Anahtar olmadan da şablon modu tam çalışır."
+    "g_off": "Gemini bağlı değil. {k} bölümünü açın, anahtarınızı yapıştırın ve bildirimi işaretleyin. Anahtar olmadan da şablon modu tam çalışır.",
+    "f_autoc": "Senaryodaki sayılardan otomatik grafikler (kaynak için [source: URL] ekleyin)",
+    "m_el_voices": "Ses seçmek için {k} bölümünde ElevenLabs'i bağlayın",
+    "e_needel": "Önce ElevenLabs anahtarınızı {k} bölümünde bağlayın.",
+    "q_sync_w": "Karaoke, sesin kendi zaman damgalarıyla kelime kelime eşlendi."
    }
   },
   "muse-model-compare": {

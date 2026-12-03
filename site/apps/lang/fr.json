@@ -1086,7 +1086,7 @@
     "b_gen": "Écrire le script avec Gemini",
     "f_script": "Script (modifiable librement)",
     "syn_h": "Syntaxe du script",
-    "syn": "# Chapter title          -> carte de chapitre + libellé en haut\nLigne vide               -> nouveau bloc (les longs blocs sont découpés en scènes de 7 s max)\n[icon: rocket]           -> icône de concept (liste ci-dessous)\n[chart: A=12; B=30 | unit | source]   -> graphique en barres, axe depuis 0, source affichée\n[stat: 73% | label | source]           -> grand nombre qui s'incrémente\n[code: bash] ... [/code]               -> panneau de code, lignes tapées au rythme",
+    "syn": "# Chapter title          -> carte de chapitre + libellé en haut\nLigne vide               -> nouveau bloc (les longs blocs sont découpés en scènes de 7 s max)\n[icon: rocket]           -> icône de concept (liste ci-dessous)\n[chart: A=12; B=30 | unit | source]   -> graphique en barres, axe depuis 0, source affichée\n[stat: 73% | label | source]           -> grand nombre qui s'incrémente\n[code: bash] ... [/code]               -> panneau de code, lignes tapées au rythme\n[source: https://…]                 -> source du graphique ou du chiffre de ce bloc (graphiques automatiques compris)",
     "icons_l": "Icônes",
     "f_aspect": "Format",
     "f_qual": "Qualité",
@@ -1163,7 +1163,7 @@
     "e_test": "Échec de la connexion : {e}",
     "cost_l": "Coût estimé par génération avec votre clé en offre payante : script environ {s}, voix IA environ {v} (tarifs vérifiés le {d}). En offre gratuite, c'est 0 $, mais Google peut utiliser les prompts de l'offre gratuite pour améliorer ses produits.",
     "tts_h": "Voix IA (enregistrée dans la vidéo)",
-    "tts_help": "Utilise votre clé Gemini de l'étape 1 (Facultatif : votre propre clé IA). Le studio envoie une requête par scène, mesure chaque extrait et cale la scène dessus : le karaoké suit la vraie voix et la voix est dans le fichier exporté.",
+    "tts_help": "Utilise votre clé Gemini ou ElevenLabs des connexions IA. Le studio envoie une requête par scène, mesure chaque extrait et cale la scène dessus ; ElevenLabs renvoie aussi le minutage de chaque caractère, donc le karaoké suit chaque mot. La voix est enregistrée dans le fichier exporté.",
     "f_tmodel": "Modèle de voix",
     "f_tvoice": "Voix",
     "f_tstyle": "Style de diction",
@@ -1195,7 +1195,11 @@
     "q_nosrc": "{n} graphique ou chiffre sans source : ajoutez-en une.",
     "b_keys": "Connexions IA",
     "g_on": "Gemini est connecté. Votre texte part directement de votre navigateur vers Google ; nous ne le voyons jamais.",
-    "g_off": "Gemini n'est pas connecté. Ouvrez {k}, collez votre clé et cochez l'avis. Sans clé, le mode modèle fonctionne entièrement."
+    "g_off": "Gemini n'est pas connecté. Ouvrez {k}, collez votre clé et cochez l'avis. Sans clé, le mode modèle fonctionne entièrement.",
+    "f_autoc": "Graphiques automatiques à partir des chiffres du script (ajoutez [source: URL] pour citer la source)",
+    "m_el_voices": "Connectez ElevenLabs dans {k} pour choisir une voix",
+    "e_needel": "Connectez d'abord votre clé ElevenLabs dans {k}.",
+    "q_sync_w": "Karaoké calé mot par mot sur les horodatages de la voix elle-même."
    }
   },
   "muse-model-compare": {

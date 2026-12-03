@@ -253,6 +253,231 @@
     ],
     "redirects": [
       {
+        "source": "/tools/video-maker",
+        "destination": "/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/tools/video-maker/",
+        "destination": "/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/tools/video-maker/**",
+        "destination": "/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/vi/tools/video-maker",
+        "destination": "/vi/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/vi/tools/video-maker/",
+        "destination": "/vi/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/vi/tools/video-maker/**",
+        "destination": "/vi/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/pt/tools/video-maker",
+        "destination": "/pt/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/pt/tools/video-maker/",
+        "destination": "/pt/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/pt/tools/video-maker/**",
+        "destination": "/pt/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/de/tools/video-maker",
+        "destination": "/de/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/de/tools/video-maker/",
+        "destination": "/de/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/de/tools/video-maker/**",
+        "destination": "/de/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/fr/tools/video-maker",
+        "destination": "/fr/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/fr/tools/video-maker/",
+        "destination": "/fr/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/fr/tools/video-maker/**",
+        "destination": "/fr/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/es/tools/video-maker",
+        "destination": "/es/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/es/tools/video-maker/",
+        "destination": "/es/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/es/tools/video-maker/**",
+        "destination": "/es/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/it/tools/video-maker",
+        "destination": "/it/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/it/tools/video-maker/",
+        "destination": "/it/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/it/tools/video-maker/**",
+        "destination": "/it/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ru/tools/video-maker",
+        "destination": "/ru/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ru/tools/video-maker/",
+        "destination": "/ru/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ru/tools/video-maker/**",
+        "destination": "/ru/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ja/tools/video-maker",
+        "destination": "/ja/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ja/tools/video-maker/",
+        "destination": "/ja/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ja/tools/video-maker/**",
+        "destination": "/ja/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ko/tools/video-maker",
+        "destination": "/ko/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ko/tools/video-maker/",
+        "destination": "/ko/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ko/tools/video-maker/**",
+        "destination": "/ko/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/hi/tools/video-maker",
+        "destination": "/hi/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/hi/tools/video-maker/",
+        "destination": "/hi/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/hi/tools/video-maker/**",
+        "destination": "/hi/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/id/tools/video-maker",
+        "destination": "/id/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/id/tools/video-maker/",
+        "destination": "/id/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/id/tools/video-maker/**",
+        "destination": "/id/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/th/tools/video-maker",
+        "destination": "/th/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/th/tools/video-maker/",
+        "destination": "/th/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/th/tools/video-maker/**",
+        "destination": "/th/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/tr/tools/video-maker",
+        "destination": "/tr/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/tr/tools/video-maker/",
+        "destination": "/tr/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/tr/tools/video-maker/**",
+        "destination": "/tr/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ar/tools/video-maker",
+        "destination": "/ar/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ar/tools/video-maker/",
+        "destination": "/ar/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
+        "source": "/ar/tools/video-maker/**",
+        "destination": "/ar/apps/script-to-video-studio/",
+        "type": 301
+      },
+      {
         "source": "/tools",
         "destination": "/apps/",
         "type": 301

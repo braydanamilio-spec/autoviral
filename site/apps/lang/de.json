@@ -1086,7 +1086,7 @@
     "b_gen": "Skript mit Gemini schreiben",
     "f_script": "Skript (frei bearbeitbar)",
     "syn_h": "Skript-Syntax",
-    "syn": "# Chapter title          -> Kapitelkarte + Label oben\nLeerzeile                -> neuer Block (lange Blöcke werden in Szenen bis 7 s geteilt)\n[icon: rocket]           -> Konzept-Icon (Liste unten)\n[chart: A=12; B=30 | unit | source]   -> Balkendiagramm, Achse ab 0, Quelle wird angezeigt\n[stat: 73% | label | source]           -> große Zahl, die hochzählt\n[code: bash] ... [/code]               -> Code-Panel, Zeilen im Takt getippt",
+    "syn": "# Chapter title          -> Kapitelkarte + Label oben\nLeerzeile                -> neuer Block (lange Blöcke werden in Szenen bis 7 s geteilt)\n[icon: rocket]           -> Konzept-Icon (Liste unten)\n[chart: A=12; B=30 | unit | source]   -> Balkendiagramm, Achse ab 0, Quelle wird angezeigt\n[stat: 73% | label | source]           -> große Zahl, die hochzählt\n[code: bash] ... [/code]               -> Code-Panel, Zeilen im Takt getippt\n[source: https://…]                 -> Quelle für Diagramm oder Kennzahl dieses Blocks (auch für automatische Diagramme)",
     "icons_l": "Icons",
     "f_aspect": "Format",
     "f_qual": "Qualität",
@@ -1163,7 +1163,7 @@
     "e_test": "Verbindung fehlgeschlagen: {e}",
     "cost_l": "Geschätzte Kosten pro Durchlauf mit deinem Schlüssel im kostenpflichtigen Tarif: Skript etwa {s}, KI-Stimme etwa {v} (Preise geprüft am {d}). Im kostenlosen Tarif kostet es 0 $, aber Google darf Prompts aus dem kostenlosen Tarif zur Verbesserung seiner Produkte nutzen.",
     "tts_h": "KI-Stimme (wird ins Video aufgenommen)",
-    "tts_help": "Nutzt deinen Gemini-Schlüssel aus Schritt 1 (Optional: eigener KI-Schlüssel). Das Studio sendet eine Anfrage pro Szene, misst jeden Clip und richtet die Szene danach aus, sodass das Karaoke der echten Stimme folgt und die Stimme in der exportierten Datei ist.",
+    "tts_help": "Nutzt Ihren Gemini- oder ElevenLabs-Schlüssel aus den KI-Verbindungen. Das Studio sendet eine Anfrage pro Szene, misst jeden Clip und richtet die Szene danach aus; ElevenLabs liefert zusätzlich das Timing jedes Zeichens, sodass das Karaoke jedem Wort folgt. Die Stimme wird in die exportierte Datei aufgenommen.",
     "f_tmodel": "Stimmmodell",
     "f_tvoice": "Stimme",
     "f_tstyle": "Sprechstil",
@@ -1195,7 +1195,11 @@
     "q_nosrc": "{n} Diagramm oder Kennzahl ohne Quelle: Füge eine hinzu.",
     "b_keys": "KI-Verbindungen",
     "g_on": "Gemini ist verbunden. Ihr Text geht direkt von Ihrem Browser an Google; wir sehen ihn nie.",
-    "g_off": "Gemini ist nicht verbunden. Öffnen Sie {k}, fügen Sie Ihren Schlüssel ein und bestätigen Sie den Hinweis. Ohne Schlüssel funktioniert der Vorlagenmodus vollständig."
+    "g_off": "Gemini ist nicht verbunden. Öffnen Sie {k}, fügen Sie Ihren Schlüssel ein und bestätigen Sie den Hinweis. Ohne Schlüssel funktioniert der Vorlagenmodus vollständig.",
+    "f_autoc": "Automatische Diagramme aus Zahlen im Skript (mit [source: URL] die Quelle angeben)",
+    "m_el_voices": "Verbinden Sie ElevenLabs unter {k}, um eine Stimme zu wählen",
+    "e_needel": "Verbinden Sie zuerst Ihren ElevenLabs-Schlüssel unter {k}.",
+    "q_sync_w": "Karaoke Wort für Wort nach den Zeitstempeln der Stimme selbst."
    }
   },
   "muse-model-compare": {

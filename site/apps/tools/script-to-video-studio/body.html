@@ -61,7 +61,7 @@
    <h3 class="svs-h" style="margin-top:0">{{tts_h}}</h3>
    <p class="small">{{tts_help}}</p>
    <div class="grid g2" style="gap:0 12px">
-    <div><label for="tmodel">{{f_tmodel}}</label><select id="tmodel"><option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS</option><option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS</option></select></div>
+    <div><label for="tmodel">{{f_tmodel}}</label><select id="tmodel"><option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS</option><option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS</option><option value="eleven_flash_v2_5">ElevenLabs Flash v2.5</option><option value="eleven_v3">ElevenLabs v3</option></select></div>
     <div><label for="tvoice">{{f_tvoice}}</label><select id="tvoice"></select></div>
    </div>
    <label for="tstyle">{{f_tstyle}}</label><input id="tstyle" maxlength="160" value="{{tstyle_def}}">
@@ -79,6 +79,7 @@
    <span class="lbl" id="aspL">{{f_aspect}}</span><div class="chips" role="group" aria-labelledby="aspL"><button class="chip" type="button" data-asp="v" aria-pressed="true">9:16</button><button class="chip" type="button" data-asp="h" aria-pressed="false">16:9</button></div>
    <label for="qual">{{f_qual}}</label><select id="qual"><option value="720">720p</option><option value="1080">1080p</option></select>
    <label class="svs-ck"><input type="checkbox" id="caps" checked> {{f_caps}}</label>
+   <label class="svs-ck"><input type="checkbox" id="autoc" checked> {{f_autoc}}</label>
    <label class="svs-ck"><input type="checkbox" id="mark" checked> {{f_mark}}</label>
    <p class="small">{{prev_help}}</p>
   </div>

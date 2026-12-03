@@ -1086,7 +1086,7 @@
     "b_gen": "Tulis naskah dengan Gemini",
     "f_script": "Naskah (sunting bebas)",
     "syn_h": "Sintaks naskah",
-    "syn": "# Chapter title          -> kartu bab + label di atas\nBlank line               -> blok baru (blok panjang dibagi jadi adegan 7 dtk atau kurang)\n[icon: rocket]           -> ikon konsep (daftar di bawah)\n[chart: A=12; B=30 | unit | source]   -> grafik batang, sumbu dari 0, sumber ditampilkan\n[stat: 73% | label | source]           -> angka besar yang menghitung naik\n[code: bash] ... [/code]               -> panel kode, baris diketik mengikuti beat",
+    "syn": "# Chapter title          -> kartu bab + label di atas\nBlank line               -> blok baru (blok panjang dibagi jadi adegan 7 dtk atau kurang)\n[icon: rocket]           -> ikon konsep (daftar di bawah)\n[chart: A=12; B=30 | unit | source]   -> grafik batang, sumbu dari 0, sumber ditampilkan\n[stat: 73% | label | source]           -> angka besar yang menghitung naik\n[code: bash] ... [/code]               -> panel kode, baris diketik mengikuti beat\n[source: https://…]                 -> sumber untuk grafik atau angka di blok ini (termasuk grafik otomatis)",
     "icons_l": "Ikon",
     "f_aspect": "Format",
     "f_qual": "Kualitas",
@@ -1163,7 +1163,7 @@
     "e_test": "Koneksi gagal: {e}",
     "cost_l": "Perkiraan biaya per proses dengan kunci Anda di tingkat berbayar: naskah sekitar {s}, suara AI sekitar {v} (harga dicek {d}). Di tingkat gratis biayanya $0, tetapi Google dapat memakai prompt tingkat gratis untuk meningkatkan produknya.",
     "tts_h": "Suara AI (direkam ke dalam video)",
-    "tts_help": "Memakai kunci Gemini Anda dari langkah 1 (Opsional: kunci AI Anda sendiri). Studio mengirim satu permintaan per adegan, mengukur setiap klip, dan menyesuaikan durasi adegan dengannya, sehingga karaoke mengikuti suara asli dan suara masuk ke file ekspor.",
+    "tts_help": "Memakai kunci Gemini atau ElevenLabs Anda dari koneksi AI. Studio mengirim satu permintaan per adegan, mengukur tiap klip, dan menyesuaikan adegan dengannya; ElevenLabs juga mengembalikan waktu setiap karakter sehingga karaoke mengikuti setiap kata. Suara direkam ke file yang diekspor.",
     "f_tmodel": "Model suara",
     "f_tvoice": "Suara",
     "f_tstyle": "Gaya bicara",
@@ -1195,7 +1195,11 @@
     "q_nosrc": "{n} grafik atau angka tanpa sumber: tambahkan sumbernya.",
     "b_keys": "Koneksi AI",
     "g_on": "Gemini terhubung. Teks Anda dikirim langsung dari browser ke Google; kami tidak pernah melihatnya.",
-    "g_off": "Gemini belum terhubung. Buka {k}, tempel kunci Anda, dan centang pemberitahuannya. Tanpa kunci, mode templat tetap berfungsi penuh."
+    "g_off": "Gemini belum terhubung. Buka {k}, tempel kunci Anda, dan centang pemberitahuannya. Tanpa kunci, mode templat tetap berfungsi penuh.",
+    "f_autoc": "Grafik otomatis dari angka dalam naskah (tambahkan [source: URL] untuk mencantumkan sumber)",
+    "m_el_voices": "Hubungkan ElevenLabs di {k} untuk memilih suara",
+    "e_needel": "Hubungkan dulu kunci ElevenLabs Anda di {k}.",
+    "q_sync_w": "Karaoke diselaraskan per kata dari stempel waktu suara itu sendiri."
    }
   },
   "muse-model-compare": {

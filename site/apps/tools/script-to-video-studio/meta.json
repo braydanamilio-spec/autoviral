@@ -120,7 +120,7 @@
    "b_gen": "Write script with Gemini",
    "f_script": "Script (edit freely)",
    "syn_h": "Script syntax",
-   "syn": "# Chapter title          -> chapter card + label on top\nBlank line               -> new block (long blocks are split into scenes of 7 s or less)\n[icon: rocket]           -> concept icon (list below)\n[chart: A=12; B=30 | unit | source]   -> bar chart, axis from 0, source shown\n[stat: 73% | label | source]           -> big number that counts up\n[code: bash] ... [/code]               -> code panel, lines typed on the beats",
+   "syn": "# Chapter title          -> chapter card + label on top\nBlank line               -> new block (long blocks are split into scenes of 7 s or less)\n[icon: rocket]           -> concept icon (list below)\n[chart: A=12; B=30 | unit | source]   -> bar chart, axis from 0, source shown\n[stat: 73% | label | source]           -> big number that counts up\n[code: bash] ... [/code]               -> code panel, lines typed on the beats\n[source: https://…]                 -> source for this block's chart or stat (auto charts too)",
    "icons_l": "Icons",
    "f_aspect": "Format",
    "f_qual": "Quality",
@@ -197,7 +197,7 @@
    "e_test": "Connection failed: {e}",
    "cost_l": "Estimated cost per run with your key on the paid tier: script about {s}, AI voice about {v} (prices checked {d}). On the free tier it costs $0, but Google may use free-tier prompts to improve its products.",
    "tts_h": "AI voice (recorded into the video)",
-   "tts_help": "Uses your Gemini key from step 1 (Optional: your own AI key). The studio sends one request per scene, measures each clip and times the scene to it, so the karaoke follows the real voice and the voice is in the exported file.",
+   "tts_help": "Uses your Gemini or ElevenLabs key from AI connections. The studio sends one request per scene, measures each clip and times the scene to it; ElevenLabs also returns the timing of every character, so the karaoke follows each word. The voice is recorded into the exported file.",
    "f_tmodel": "Voice model",
    "f_tvoice": "Voice",
    "f_tstyle": "Speaking style",
@@ -229,7 +229,11 @@
    "q_nosrc": "{n} chart or stat without a source: add one.",
    "b_keys": "AI connections",
    "g_on": "Gemini is connected. Your text goes from your browser straight to Google; we never see it.",
-   "g_off": "Gemini is not connected. Open {k}, paste your key and tick the notice. Without a key, the template mode works fully."
+   "g_off": "Gemini is not connected. Open {k}, paste your key and tick the notice. Without a key, the template mode works fully.",
+   "f_autoc": "Auto charts from numbers in the script (add [source: URL] to cite them)",
+   "m_el_voices": "Connect ElevenLabs in {k} to choose a voice",
+   "e_needel": "Connect your ElevenLabs key in {k} first.",
+   "q_sync_w": "Karaoke timed word by word from the voice's own timestamps."
   },
   "vi": {
    "steps_l": "Các bước",
@@ -257,7 +261,7 @@
    "b_gen": "Viết kịch bản bằng Gemini",
    "f_script": "Kịch bản (sửa thoải mái)",
    "syn_h": "Cú pháp kịch bản",
-   "syn": "# Tên chương             -> thẻ chương + nhãn phía trên\nDòng trống               -> khối mới (khối dài được chia thành cảnh tối đa 7 giây)\n[icon: rocket]           -> biểu tượng khái niệm (danh sách bên dưới)\n[chart: A=12; B=30 | đơn vị | nguồn]   -> biểu đồ cột, trục từ 0, có ghi nguồn\n[stat: 73% | nhãn | nguồn]             -> con số lớn chạy đếm\n[code: bash] ... [/code]               -> khung code, từng dòng hiện theo nhịp",
+   "syn": "# Tên chương             -> thẻ chương + nhãn phía trên\nDòng trống               -> khối mới (khối dài được chia thành cảnh tối đa 7 giây)\n[icon: rocket]           -> biểu tượng khái niệm (danh sách bên dưới)\n[chart: A=12; B=30 | đơn vị | nguồn]   -> biểu đồ cột, trục từ 0, có ghi nguồn\n[stat: 73% | nhãn | nguồn]             -> con số lớn chạy đếm\n[code: bash] ... [/code]               -> khung code, từng dòng hiện theo nhịp\n[source: https://…]                 -> nguồn cho biểu đồ hoặc số liệu của khối này (cả biểu đồ tự tạo)",
    "icons_l": "Biểu tượng",
    "f_aspect": "Khung hình",
    "f_qual": "Chất lượng",
@@ -334,7 +338,7 @@
    "e_test": "Kết nối thất bại: {e}",
    "cost_l": "Chi phí ước tính mỗi lần chạy với khóa của bạn ở gói trả phí: kịch bản khoảng {s}, giọng AI khoảng {v} (giá kiểm tra ngày {d}). Ở gói miễn phí chi phí là $0, nhưng Google có thể dùng lời nhắc ở gói miễn phí để cải thiện sản phẩm.",
    "tts_h": "Giọng AI (được ghi vào video)",
-   "tts_help": "Dùng khóa Gemini của bạn ở bước 1 (Tùy chọn: khóa AI của riêng bạn). Xưởng gửi một yêu cầu cho mỗi cảnh, đo độ dài từng đoạn và căn thời gian cảnh theo đó, nên phụ đề karaoke chạy theo giọng thật và giọng có trong tệp video xuất ra.",
+   "tts_help": "Dùng khóa Gemini hoặc ElevenLabs của bạn trong Kết nối AI. Xưởng gửi một yêu cầu cho mỗi cảnh, đo từng đoạn và căn cảnh theo đó; ElevenLabs còn trả về thời điểm của từng ký tự nên karaoke chạy theo từng từ. Giọng được ghi vào tệp video xuất ra.",
    "f_tmodel": "Mô hình giọng",
    "f_tvoice": "Giọng",
    "f_tstyle": "Phong cách đọc",
@@ -366,7 +370,11 @@
    "q_nosrc": "{n} biểu đồ hoặc số liệu chưa có nguồn: hãy thêm nguồn.",
    "b_keys": "Kết nối AI",
    "g_on": "Đã kết nối Gemini. Văn bản đi thẳng từ trình duyệt của bạn tới Google; chúng tôi không bao giờ thấy nó.",
-   "g_off": "Chưa kết nối Gemini. Mở {k}, dán khóa và đánh dấu ô thông báo. Không có khóa, chế độ mẫu vẫn dùng đầy đủ."
+   "g_off": "Chưa kết nối Gemini. Mở {k}, dán khóa và đánh dấu ô thông báo. Không có khóa, chế độ mẫu vẫn dùng đầy đủ.",
+   "f_autoc": "Tự tạo biểu đồ từ số liệu trong kịch bản (thêm [source: URL] để ghi nguồn)",
+   "m_el_voices": "Kết nối ElevenLabs trong {k} để chọn giọng",
+   "e_needel": "Hãy kết nối khóa ElevenLabs trong {k} trước.",
+   "q_sync_w": "Karaoke căn theo từng từ, dựa trên mốc thời gian của chính giọng đọc."
   }
  }
 }

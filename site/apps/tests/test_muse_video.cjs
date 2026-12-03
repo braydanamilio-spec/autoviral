@@ -219,5 +219,54 @@ ok('warns: min 16, contributor data use, contributor max effort', ['w_min16', 'w
   ok('qc: weights sum without loudness', S.qc(PX, {}).rows.reduce((a, r) => a + r.w, 0) === 90);
 }
 
+/* ---- wave A2: auto charts, [source:], ElevenLabs timestamps, word-level karaoke ---- */
+{
+  ok('locNum: vi decimal comma', S.locNum('2,5', 'vi') === 2.5);
+  ok('locNum: vi thousands dot', S.locNum('1.000', 'vi') === 1000);
+  ok('locNum: en thousands comma', S.locNum('1,200', 'en') === 1200);
+  ok('locNum: en decimal', S.locNum('3.75', 'en') === 3.75);
+  const c = S.autoVis('Claude scores 72%, GPT scores 68% and Gemini scores 70%.', 'en');
+  ok('autoVis: chart from 3 percentages', c && c.type === 'chart' && c.items.length === 3 && c.auto === 1, JSON.stringify(c));
+  ok('autoVis: labels are the words before', c && c.items[0].label === 'Claude scores' && c.items[1].raw === '68%');
+  ok('autoVis: no invented source', c && c.source === '');
+  const s1 = S.autoVis('Costs fell by 40% this year.', 'en');
+  ok('autoVis: single % -> stat', s1 && s1.type === 'stat' && s1.value === '40%');
+  ok('autoVis: plain numbers ignored', S.autoVis('There are 3 steps and 2 tips in 2026.', 'en') === null);
+  ok('autoVis: model names ignored', S.autoVis('Claude 5.5 and GPT 6 launched.', 'en') === null);
+  const v = S.autoVis('Gói A giá $2,5, gói B giá $4.', 'vi');
+  ok('autoVis: vi currency chart', v && v.type === 'chart' && v.items[0].value === 2.5 && v.items[1].value === 4, JSON.stringify(v));
+  const P1 = S.plan('Claude scores 72%, GPT scores 68%.\n[source: https://example.org/bench]', { lang: 'en' });
+  ok('plan: auto chart with [source:]', P1.blocks[0].vis && P1.blocks[0].vis.type === 'chart' && P1.blocks[0].vis.source === 'https://example.org/bench');
+  const P2 = S.plan('Claude scores 72%, GPT scores 68%.', { lang: 'en', autoVis: false });
+  ok('plan: auto charts can be turned off', !P2.blocks[0].vis);
+  ok('plan: [source:] line is not spoken', P1.scenes.every(s => s.words.every(w => !/source/.test(w.w))));
+  ok('qc: unsourced auto chart is flagged', S.qc(S.plan('A is 10%, B is 20%.', { lang: 'en' }), {}).rows.some(r => r.key === 'q_nosrc'));
+  /* ElevenLabs request + alignment */
+  ok('elPath: with-timestamps, pcm 24 kHz', S.elPath('abc') === '/v1/text-to-speech/abc/with-timestamps?output_format=pcm_24000');
+  const eb = S.elBody('Xin chào', 'eleven_flash_v2_5', 'vi');
+  ok('elBody: text, model, language', eb.text === 'Xin chào' && eb.model_id === 'eleven_flash_v2_5' && eb.language_code === 'vi');
+  ok('elCost: flash $0.04 per 1K chars', Math.abs(S.elCost(1000, 'eleven_flash_v2_5') - 0.04) < 1e-9 && Math.abs(S.elCost(500, 'eleven_v3') - 0.04) < 1e-9);
+  ok('isEL', S.isEL('eleven_v3') && !S.isEL('gemini-3.8-flash-tts'));
+  const ws = ['Hello', 'big', 'world.'], txt = ws.join(' ');
+  const al = { characters: txt.split(''), character_start_times_seconds: txt.split('').map((_, i) => i * 0.1), character_end_times_seconds: txt.split('').map((_, i) => i * 0.1 + 0.1) };
+  const sp = S.wordSpans(ws, ' ', al);
+  ok('wordSpans: one span per word', sp && sp.length === 3);
+  ok('wordSpans: exact char starts/ends', sp && Math.abs(sp[1][0] - 0.6) < 1e-9 && Math.abs(sp[1][1] - 0.9) < 1e-9 && Math.abs(sp[2][1] - 1.6) < 1e-9, JSON.stringify(sp));
+  const sp2 = S.wordSpans(ws, ' ', { characters: (txt + '  ').split(''), character_start_times_seconds: (txt + '  ').split('').map((_, i) => i * 0.1), character_end_times_seconds: (txt + '  ').split('').map((_, i) => i * 0.1 + 0.1) });
+  ok('wordSpans: mismatched alignment maps proportionally', sp2 && sp2.length === 3 && sp2[0][0] === 0 && sp2[2][1] > sp2[1][1]);
+  ok('wordSpans: no alignment -> null', S.wordSpans(ws, ' ', null) === null);
+  const f = new Float32Array(24000); f.fill(0.3, 12000);
+  ok('trimHead: seconds trimmed before speech (with pad)', Math.abs(S.trimHead(f, 24000) - 0.44) < 0.001);
+  /* word-level timing in the plan */
+  const src = 'Hello big world.';
+  const p0 = S.plan(src, { lang: 'en' });
+  const P3 = S.plan(src, { lang: 'en', measured: [2], wordTimes: [[[0.1, 0.4], [0.5, 0.7], [0.9, 1.5]]] });
+  ok('plan: word times placed from the timestamps', Math.abs(P3.scenes[0].words[1].t0 - (S.LEAD + 0.5)) < 1e-9 && Math.abs(P3.scenes[0].words[2].t1 - (S.LEAD + 1.5)) < 1e-9, JSON.stringify(P3.scenes[0].words.map(w => [w.t0, w.t1])));
+  const P4 = S.plan(src, { lang: 'en', measured: [2], wordTimes: [[[0.1, 0.4]]] });
+  ok('plan: wrong word count falls back to scaling', P4.scenes[0].words.length === p0.scenes[0].words.length && Math.abs(P4.scenes[0].words[0].t0 - S.LEAD) < 1e-9);
+  const q = S.qc(P3, { timing: 'words', voice: true });
+  ok('qc: word timestamps score full sync', q.rows.some(r => r.key === 'q_sync_w' && r.got === 15));
+}
+
 console.log((fail ? 'FAILED ' : 'ok ') + (n - fail) + '/' + n + ' checks');
 process.exit(fail ? 1 : 0);
