@@ -29,6 +29,7 @@ if (args[0] === '--live') {               // before/after page shots of the live
       await p.goto(u, { waitUntil: 'networkidle', timeout: 60000 });
       await p.evaluate(async () => { document.documentElement.style.scrollBehavior = 'auto'; for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } scrollTo(0, 0); });
       await p.waitForFunction(() => scrollY === 0);
+      await p.evaluate(() => Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); })));
       await p.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 20000 }).catch(() => {});
       await p.evaluate(() => document.querySelectorAll('body *').forEach(e => { if (getComputedStyle(e).position === 'fixed') e.style.visibility = 'hidden'; }));   // bottom nav etc. would float mid-page in a full-page shot
       await p.waitForTimeout(600);
