@@ -30,7 +30,9 @@ def main(argv):
         if k in argv: args.remove(opt(k, None))
     ref = args[0]; warn = float(opt("--warn", 85)); rep = {"ref": os.path.basename(ref)}
     if not has_libvmaf():
-        rep["skipped"] = "ffmpeg built without libvmaf"; print(json.dumps(rep)); return 0
+        rep["skipped"] = "ffmpeg built without libvmaf"; print(json.dumps(rep))
+        if "--json" in argv: json.dump(rep, open(opt("--json", None), "w"), indent=1)
+        return 0
     with tempfile.TemporaryDirectory() as td:
         dist = args[1] if len(args) > 1 else None
         if "--transcode" in argv or not dist:

@@ -47,12 +47,14 @@ def emissions(wav, mid):
     """-> (log_probs [T, V] float32, seconds per frame)."""
     import torch
     proc, mdl = _load(mid)
-    hop, ov = int(CHUNK_S * SR), int(OVERLAP_S * SR); out = []; spf = None
+    hop, ov = int(CHUNK_S * SR), int(OVERLAP_S * SR); out = []
+    stride = 1
+    for k in (getattr(mdl.config, "conv_stride", None) or [5, 2, 2, 2, 2, 2, 2]): stride *= k
+    spf = stride / SR                     # exact frame hop (320 samples = 20 ms); deriving it from len/T drifts ~0.07%, i.e. 0.2 s over 5 min
     for s in range(0, max(1, len(wav)), hop):
         a, b = max(0, s - ov), min(len(wav), s + hop + ov)
         x = proc(wav[a:b], sampling_rate=SR, return_tensors="pt").input_values
         with torch.inference_mode(): lp = torch.log_softmax(mdl(x).logits[0], dim=-1).numpy()
-        spf = spf or (b - a) / SR / max(1, lp.shape[0])
         cut0 = int(round((s - a) / SR / spf)); cut1 = cut0 + int(round((min(len(wav), s + hop) - s) / SR / spf))
         out.append(lp[cut0:cut1])
         if b >= len(wav): break
