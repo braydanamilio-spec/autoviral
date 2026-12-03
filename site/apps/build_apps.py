@@ -129,7 +129,7 @@ def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, foot
             '<script>if(/[?&]embed=1(&|$)/.test(location.search)&&window.top!==window)document.documentElement.classList.add(\'embed\')</script><meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark light"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.svg" type="image/svg+xml">%s%s%s</head><body>'
             '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s%s%s</body></html>'
             % (lang, ' dir="rtl"' if lang in RTL else "", esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
-               esc(title), esc(desc), base, canonical, base, og, base, og, css_tag(ap), "", ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), ('<script id="apps-idx" type="application/json">%s</script>' % IDX[lang]) if lang in IDX else "", script))
+               esc(title), esc(desc), base, canonical, base, og, base, og, css_tag(ap), '<link rel="manifest" href="%s/apps/manifest.webmanifest">' % PREFIX[lang], ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), ('<script id="apps-idx" type="application/json">%s</script>' % IDX[lang]) if lang in IDX else "", script))
 
 
 def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_fn=None, ap="/apps/assets/", head_extra=""):
@@ -183,6 +183,15 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
                                 "l": [[common[l].get("lang_name", l), PREFIX[l] + "/apps/"] for l in LANGS]}, ensure_ascii=False).replace("</", "<\\/")
         hub_script = ('<script id="i18n" type="application/json">%s</script>%s<script>%s</script>'
                       % (json.dumps(ui0, ensure_ascii=False).replace("</", "<\\/"), js_tag(ap), open(os.path.join(HERE, "hub", "hub.js"), encoding="utf-8").read()))
+        # installable "Free AI tools" app per language: scope /<l>/apps/; the site's root /sw.js (versioned cache, never /admin/) controls these pages
+        top = sorted(ents, key=lambda e: e["rank"])[:4]
+        mf = {"id": P + "/apps/", "name": ui0["idx_h1"], "short_name": ui0["nav_apps"], "description": ui0["idx_sub"], "lang": lang, "dir": "rtl" if lang in RTL else "ltr",
+              "start_url": P + "/apps/", "scope": P + "/apps/", "display": "standalone", "background_color": "#0a0e1a", "theme_color": "#0a0e1a", "categories": ["productivity", "utilities", "developer"],
+              "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                        {"src": "/maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+              "shortcuts": [{"name": e["name"], "url": e["url"], "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]} for e in top if e["url"].startswith(P + "/apps/")]}
+        md = os.path.join(out_dir, P.lstrip("/"), "apps"); os.makedirs(md, exist_ok=True)
+        open(os.path.join(md, "manifest.webmanifest"), "w", encoding="utf-8").write(json.dumps(mf, ensure_ascii=False, separators=(",", ":")))
         for cat in [None] + [c for c in _dash.CATS if any(e["cat"] == c for e in ents)]:
             body, shown = _dash.render(lang, P, ui0, ents, cat)
             rel = "/apps/" + ("c/%s/" % cat if cat else "")
