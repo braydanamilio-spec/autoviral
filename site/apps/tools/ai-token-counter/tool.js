@@ -18,7 +18,7 @@ function run(){
  $('#agentHint').hidden=r<5;cur={m:m,e:e,o:o,r:r,c:c}}
 function report(){var q=cur;return [K.t('rep_title'),'model: '+q.m.n+' ('+q.m.id+')','input tokens: '+(q.e.exact?'':'~')+q.e.n+(q.e.exact?' (exact, user supplied)':' (heuristic estimate)'),'output tokens: '+q.o,'requests: '+q.r,'cost: '+K.usd(q.c.cin+q.c.cout)+' (input '+K.usd(q.c.cin)+', output '+K.usd(q.c.cout)+')','prices: $'+q.c.p.in+' in / $'+q.c.p.out+' out per 1M tokens, verified '+D.updated,location.href.split('#')[0]].join('\n')}
 K.models().then(function(d){D=d;K.fillModels(mdl,d.models,d.providers);
- var s=K.state.get();mdl.value=s.m||'claude-sonnet-5-5';if(s.o)outT.value=s.o;if(s.r)req.value=s.r;if(s.x)ex.value=s.x;ta.value=s.t||K.t('pre1_text');
+ var s=K.state.get();mdl.value=s.m||'claude-sonnet-5-5';if(s.o)outT.value=s.o;if(s.r)req.value=s.r;if(s.x)ex.value=s.x;ta.value=s.t||K.t(K.lang==='en'?'pre1_text':'pre2_text');
  K.badge($('#upd'),d);var a=$('#srcLink');a.href=d.providers.anthropic.price_src;a.textContent=K.t('sources_all');run()});
 var runD=K.debounce(run,80);[ta,mdl,outT,req,ex].forEach(function(el){el.addEventListener('input',runD)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pre]');if(b){var pn=b.getAttribute('data-pre');ta.value=K.t('pre'+pn+'_text');if(pn==='4'){outT.value=600;req.value=25}run()}

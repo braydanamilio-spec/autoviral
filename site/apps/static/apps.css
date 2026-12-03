@@ -39,7 +39,7 @@ input[type=checkbox],input[type=radio]{width:auto;min-height:0;accent-color:var(
 .bar{height:16px;background:var(--inp);border:1px solid var(--bd);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}.bar.over>i{background:var(--bad)}.bar.warn>i{background:var(--feat)}
 .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--feat);padding:4px 12px;margin:12px 0;background:rgba(250,204,21,.05)}
 .badge{display:inline-block;font-size:.78rem;border:1px solid var(--bd);border-radius:99px;padding:3px 10px;color:var(--muted);background:var(--s1)}.badge.free{color:var(--free);border-color:rgba(74,222,128,.4)}
-table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:.8rem;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:start;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:.8rem;white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 pre.out{background:var(--code);border:1px solid var(--bd);border-radius:12px;padding:14px;overflow:auto;font:.85rem/1.55 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:480px;margin:8px 0}
@@ -77,7 +77,7 @@ main.wrap .kpi.good .v{color:var(--free)}.kpi.bad .v{color:var(--bad)}.kpi.feat 
 main.wrap .bar{height:16px;background:var(--inp);border:1px solid var(--bd);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}.bar.over>i{background:var(--bad)}.bar.warn>i{background:var(--feat)}
 main.wrap .note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--feat);padding:4px 12px;margin:12px 0;background:rgba(250,204,21,.05)}
 main.wrap .badge{display:inline-block;font-size:.78rem;border:1px solid var(--bd);border-radius:99px;padding:3px 10px;color:var(--muted);background:var(--s1)}.badge.free{color:var(--free);border-color:rgba(74,222,128,.4)}
-main.wrap table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:.8rem;white-space:nowrap}
+main.wrap table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:start;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:.8rem;white-space:nowrap}
 main.wrap td.n,main.wrap th.n{text-align:right;font-variant-numeric:tabular-nums}
 main.wrap .scroll{overflow-x:auto}
 main.wrap pre.out{background:var(--code);border:1px solid var(--bd);border-radius:12px;padding:14px;overflow:auto;font:.85rem/1.55 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:480px;margin:8px 0}
@@ -94,13 +94,13 @@ main.wrap .tools-grid li{position:relative}main.wrap .tools-grid li[hidden]{disp
 main.wrap .tools-grid a{display:flex;flex-direction:column;gap:4px;padding:16px 44px 14px 16px;min-height:132px}
 main.wrap .tools-grid .cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);font-weight:700}
 main.wrap .tools-grid .d{flex:1}main.wrap .tools-grid .meta{font-size:.75rem;color:var(--dim)}
-main.wrap .star{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:transparent;color:var(--feat);font-size:1.4rem;cursor:pointer;border-radius:10px;line-height:1}
+main.wrap .star{position:absolute;top:8px;inset-inline-end:8px;width:40px;height:40px;border:0;background:transparent;color:var(--feat);font-size:1.4rem;cursor:pointer;border-radius:10px;line-height:1}
 main.wrap .star:hover{background:var(--s2)}
 main.wrap .steps{display:flex;align-items:flex-end;gap:2px;height:120px;padding:6px;background:var(--inp);border:1px solid var(--bd);border-radius:12px}
 main.wrap .steps i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-width:2px}
 main.wrap .toks{display:flex;flex-wrap:wrap;gap:3px;padding:10px;background:var(--inp);border:1px solid var(--bd);border-radius:12px;max-height:320px;overflow:auto;font:.9rem/1.4 var(--mono);margin:10px 0;min-height:52px;contain:content}
 main.wrap .tk{padding:2px 5px;border-radius:5px;color:var(--text);white-space:pre}
-main.wrap .tk sup{font-size:.65em;color:var(--muted);margin-left:2px}
+main.wrap .tk sup{font-size:.65em;color:var(--muted);margin-inline-start:2px}
 main.wrap .tk.c0{background:rgba(34,211,238,.18)}main.wrap .tk.c1{background:rgba(250,204,21,.18)}main.wrap .tk.c2{background:rgba(74,222,128,.18)}main.wrap .tk.c3{background:rgba(192,132,252,.2)}main.wrap .tk.c4{background:rgba(251,113,133,.18)}
 main.wrap .pr{display:grid;grid-template-columns:7.5em 1fr 4.5em;gap:10px;align-items:center;margin:6px 0}main.wrap .pr b{text-align:right;font-variant-numeric:tabular-nums}
 main.wrap input[type=range]{padding:0;min-height:36px;accent-color:var(--acc);background:transparent;border:0}
@@ -112,3 +112,13 @@ main.wrap .btn:disabled{opacity:.5;cursor:not-allowed}
 :root[data-theme=light] body{background-image:radial-gradient(900px 480px at 50% -120px,rgba(14,116,144,.09),transparent 70%)}
 :root[data-theme=light] html{background:#f6f8fc}
 img,canvas,video{background:var(--s1)}svg{color:currentColor}
+/* shortcuts dialog, error banner */
+main.wrap .kbbtn,.kbbtn{cursor:pointer;font:inherit;font-size:.78rem}
+kbd{font-family:var(--mono);font-size:.8em;border:1px solid var(--bd);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--s2);color:var(--text)}
+dialog.kb{background:var(--s1);color:var(--text);border:1px solid var(--bd);border-radius:var(--r);padding:20px 24px;max-width:min(92vw,440px);box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+dialog.kb::backdrop{background:rgba(5,8,16,.6)}
+dialog.kb h2{margin:0 0 10px;font-size:1.15rem}dialog.kb td{border:0;padding:6px 8px}dialog.kb form{margin-top:12px;text-align:end}
+.err{border:1px solid var(--bad);background:rgba(251,113,133,.08);color:var(--text);border-radius:10px;padding:10px 14px;margin:12px 0}
+:root[data-theme=light] .err{background:#fff1f2;border-color:#e11d48}
+:root[data-theme=light] dialog.kb::backdrop{background:rgba(15,23,42,.35)}
+[dir=rtl] .note,[dir=rtl] main.wrap .note{border-left:0;border-right:3px solid var(--feat)}

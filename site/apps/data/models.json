@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "unit": "USD per 1M tokens, standard (non-batch) tier, text",
  "disclaimer": "Copied by hand from each provider's public pricing page on the verified date. Prices change: always confirm on the source page before budgeting.",
  "providers": {
@@ -8,21 +8,21 @@
    "price_src": "https://platform.claude.com/docs/en/about-claude/pricing",
    "limits_src": "https://platform.claude.com/docs/en/about-claude/models/overview",
    "cache_src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-   "verified": "2026-12-02",
+   "verified": "2026-12-03",
    "cache_note": "Cache write 1.25x (5 min) or 2x (1 h) base input; cache reads priced per model; prompts below the model minimum are not cached."
   },
   "openai": {
    "name": "OpenAI",
    "price_src": "https://developers.openai.com/api/docs/pricing",
    "limits_src": "https://developers.openai.com/api/docs/models",
-   "verified": "2026-12-02",
+   "verified": "2026-12-03",
    "cache_note": "Cached input is discounted automatically; only some newer models list a separate cache-write price."
   },
   "google": {
    "name": "Google (Gemini API)",
    "price_src": "https://aistudio.google.com/docs/pricing",
    "limits_src": "https://aistudio.google.com/docs/models",
-   "verified": "2026-12-02",
+   "verified": "2026-12-03",
    "cache_note": "Context caching has a read price plus an hourly storage fee for some models."
   }
  },
@@ -39,7 +39,7 @@
    "min": 512,
    "ctx": 1000000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-fable-5-1",
@@ -53,7 +53,7 @@
    "min": 512,
    "ctx": 1000000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-opus-5-5",
@@ -67,7 +67,7 @@
    "min": 512,
    "ctx": 1000000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-opus-5",
@@ -81,7 +81,7 @@
    "min": 512,
    "ctx": 1000000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-opus-4-8",
@@ -95,7 +95,7 @@
    "min": 1024,
    "ctx": 1000000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-sonnet-5-5",
@@ -109,7 +109,7 @@
    "min": 512,
    "ctx": 1000000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-sonnet-5",
@@ -123,7 +123,7 @@
    "min": 1024,
    "ctx": 1000000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-sonnet-4-6",
@@ -137,7 +137,7 @@
    "min": 1024,
    "ctx": 1000000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-haiku-5-5",
@@ -159,7 +159,7 @@
     "cw": 0.625,
     "cw1": 1
    },
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "claude-haiku-4-5-20251001",
@@ -173,7 +173,7 @@
    "min": 4096,
    "ctx": 200000,
    "max": 64000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-6.2-astra",
@@ -190,7 +190,7 @@
     "out": 60,
     "cr": 0.8
    },
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-6.2-sol",
@@ -207,7 +207,7 @@
     "out": 15,
     "cr": 0.2
    },
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-6.1-terra",
@@ -224,7 +224,7 @@
     "out": 7.5,
     "cr": 0.1
    },
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-6-luna",
@@ -241,7 +241,7 @@
     "out": 0.75,
     "cr": 0.02
    },
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-5.5",
@@ -258,7 +258,7 @@
     "out": 45,
     "cr": 1
    },
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-5.4",
@@ -275,7 +275,7 @@
     "out": 22.5,
     "cr": 0.5
    },
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-5.4-mini",
@@ -286,7 +286,7 @@
    "cr": 0.075,
    "ctx": 400000,
    "max": 128000,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-4.1",
@@ -298,7 +298,7 @@
    "ctx": 1047576,
    "max": 32768,
    "dep": true,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gpt-4o-mini",
@@ -310,7 +310,7 @@
    "ctx": 128000,
    "max": 16384,
    "dep": true,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gemini-4-carbon",
@@ -321,7 +321,7 @@
    "cr": 0.2,
    "ctx": 1048576,
    "max": 65536,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gemini-4-neon",
@@ -332,7 +332,7 @@
    "cr": 0.15,
    "ctx": 1048576,
    "max": 65536,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gemini-4-hydrogen",
@@ -343,7 +343,7 @@
    "cr": 0.075,
    "ctx": 1048576,
    "max": 65536,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gemini-3.8-flash",
@@ -363,7 +363,7 @@
     "stor": 1.0
    },
    "note": "Price doubles on 2027-01-01 per Google's page.",
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gemini-3.5-flash-lite",
@@ -375,7 +375,7 @@
    "stor": 1.0,
    "ctx": 1048576,
    "max": 65536,
-   "verified": "2026-12-02"
+   "verified": "2026-12-03"
   },
   {
    "id": "gemini-3.1-pro-preview",

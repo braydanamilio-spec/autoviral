@@ -10,7 +10,7 @@ function temp(){var T=+tm.value,pr=K.softmax(LOG,T);$('#tmpV').textContent=T.toF
 function sample(){var pr=temp(),cnt=CAND.map(function(){return 0});for(var j=0;j<20;j++){var r=Math.random(),a=0;for(var i=0;i<pr.length;i++){a+=pr[i];if(r<=a||i===pr.length-1){cnt[i]++;break}}}
  $('#smpOut').textContent=K.t('sample_res')+' '+CAND.map(function(c,i){return cnt[i]?c+' ×'+cnt[i]:''}).filter(Boolean).join(', ')}
 function save(){var s={T:tm.value};if(ta.value.length<1200)s.t=ta.value;K.state.set(s)}
-var s0=K.state.get();ta.value=s0.t!=null?s0.t:K.t('ex1_text');if(s0.T)tm.value=s0.T;
+var s0=K.state.get();ta.value=s0.t!=null?s0.t:K.t(K.lang==='en'?'ex1_text':'ex2_text');if(s0.T)tm.value=s0.T;
 draw();temp();
 ta.addEventListener('input',K.debounce(draw,80));tm.addEventListener('input',temp);
 document.addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(b){ta.value=K.t('ex'+b.getAttribute('data-x')+'_text');draw()}if(e.target.closest('[data-clear]')){ta.value='';draw();ta.focus()}});
