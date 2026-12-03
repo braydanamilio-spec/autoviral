@@ -84,11 +84,11 @@ const inline = el => getComputedStyle(el).display === 'inline' && el.parentEleme
 for (let i = 0; i < tg.length; i++) { const a = tg[i]; if ((a.r.width >= 44 && a.r.height >= 44) || inline(a.el)) continue;
   for (let j = 0; j < tg.length; j++) { if (i === j) continue; const b = tg[j]; if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
     const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-    if (ix > 1 && iy > 1) { add('tap', a.el, b.el, { size: [Math.round(a.r.width), Math.round(a.r.height)] }); break; } } }
+    if (ix > 4 && iy > Math.max(4, 0.3 * Math.min(a.r.height, b.r.height))) { add('tap', a.el, b.el, { size: [Math.round(a.r.width), Math.round(a.r.height)] }); break; } } }
 
 // focus ring clipped by an overflow-hidden ancestor (first 80 targets)
 for (const { el } of tg.slice(0, 80)) { try { el.focus({ preventScroll: true, focusVisible: true }); } catch (e) { continue; } if (document.activeElement !== el) continue;
-  const s = getComputedStyle(el); const ow = s.outlineStyle !== 'none' ? parseFloat(s.outlineWidth) + Math.max(0, parseFloat(s.outlineOffset) || 0) : 0;
+  const s = getComputedStyle(el); const ow = s.outlineStyle !== 'none' ? Math.max(0, parseFloat(s.outlineWidth) + (parseFloat(s.outlineOffset) || 0)) : 0;
   const ring = Math.max(ow, s.boxShadow !== 'none' ? 2 : 0); if (!ring) continue; const r = el.getBoundingClientRect();
   for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (ps.overflowX === 'visible' && ps.overflowY === 'visible') continue;
     const pr = p.getBoundingClientRect(); const bl = parseFloat(ps.borderLeftWidth) || 0, bt = parseFloat(ps.borderTopWidth) || 0;
@@ -209,7 +209,7 @@ def main():
     groups = {}
     for i in rep["issues"]: groups.setdefault((i["type"], i["comp"]), []).append(i)
     rep["by_component"] = sorted(({"type": t, "comp": c, "count": len(v), "pages": sorted({x["kind"] for x in v}), "langs": sorted({x["lang"] for x in v}),
-                                   "widths": sorted({x["w"] for x in v}), "example": {k: v[0][k] for k in ("url", "w", "sel", "text", "other", "otherText")}}
+                                   "widths": sorted({x["w"] for x in v}), "example": {k: v[0].get(k) for k in ("url", "w", "sel", "text", "other", "otherText")}}
                                   for (t, c), v in groups.items()), key=lambda g: -g["count"])
     json.dump(rep, open(os.path.join(out, "report.json"), "w"), ensure_ascii=False, indent=1)
     print("\n%d issues (%d new vs baseline) on %d page loads. Top components:" % (len(rep["issues"]), len(new), len(rep["pages"])))

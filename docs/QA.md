@@ -10,6 +10,7 @@
 | site | build, `seo_audit.py` FAIL=0, broken links, size budget (<150KB/page) | `python3 tests/check_links.py`, `python3 tests/check_budget.py` |
 | content-lint | `docs/CONTENT-STANDARD.md` mechanical checks on EN articles: Go deeper section, external source + verified date, worked example, AI-filler phrases, duplicate paragraphs (report-only; `--strict` later) | `python3 tests/check_content.py` |
 | lighthouse | home, article, tools, ar, ja, 404: perf>=95, a11y>=95 (seo/best-practices warn) | Actions only |
+| ui-overlap (own workflow `ui-overlap.yml`) | 15 langs x 375/768/1440 on home, guides hub, guide, resources hub+detail, apps hub+tool, admin login: text overlapping text/badges/icons, clipped text (no ellipsis), horizontal scroll, overlapping <44px tap targets, clipped focus rings; plus every diagram SVG (badge/label collisions, labels out of their box). Fails only on keys not in `tests/ui_overlap_baseline.json`; delete keys when fixed. Annotated screenshots + report.json as artifacts | `python3 tests/ui_overlap.py --dir site/public --langs en` (needs Playwright) |
 | data-freshness | `site/apps/check_data.py --max-age 14` | `python3 site/apps/check_data.py` |
 
 Rules: add a test in `tests/` when fixing a bug found by QA; keep the secret regex in `scripts/sync.sh`, `scripts/make-public.sh`, `tests/scan_secrets.sh` identical. Findings and status: `docs/QA-FINDINGS.md`.
