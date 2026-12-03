@@ -211,6 +211,8 @@ def s_chapter(c, sc, u):    # auto-generated chapter card
     c.reg("dots", (W / 2 - sc["n"] * 35, 740, W / 2 + sc["n"] * 35 - 18, 752))
 
 P = {"title": s_title, "stat": s_stat, "flow": s_flow, "points": s_points, "compare": s_compare, "meter": s_meter, "quote": s_quote, "chapter": s_chapter}
+try: from templates import uikit as _UK; _UK.install_long(sys.modules[__name__])   # terminal / claudecode / shot / logos scenes (real UI + real logos, render/templates/uikit.py)
+except ImportError as e: print("[uikit] not available:", e, file=sys.stderr)
 
 # ---------- chrome, progress, subtitles ----------
 def chrome(c, S, chap, nchap, ctitle):

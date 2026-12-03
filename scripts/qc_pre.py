@@ -50,7 +50,8 @@ VI_RHYME = r"(?:o|u)?(?:iê|yê|ia|ya|uô|ua|ươ|ưa|oo|a|ă|â|e|ê|i|o|ô|ơ|
 VI_SYL = re.compile("^" + VI_ONSET + VI_RHYME + "$")
 TONES = {"\u0300", "\u0301", "\u0303", "\u0309", "\u0323"}               # huyền sắc ngã hỏi nặng
 STRAY = re.compile(r"[^\W\d_]['’`´][^\W\d_]")                            # letter'letter: stray glyph (e.g. sổ'nháp)
-# Third-party brands are TEXT-ONLY (owner decision 2026-12-03, assets/brand-logos/SOURCES.md): no logo files, official name spelling.
+# Third-party brands: REAL logos (owner decision 2026-12-03 evening, CLAUDE.md): Simple Icons CC0 SVGs in render/assets/logos, each listed in
+# registry.json with a source; official name spelling everywhere.
 OFFICIAL_NAMES = ["ChatGPT", "GPT-4o mini", "GPT-4o", "GPT-4.1", "GPT-5", "OpenAI", "Claude Opus 4", "Claude Sonnet 4", "Claude Haiku", "Claude", "Anthropic",
                   "Gemini 2.5 Pro", "Gemini 2.5 Flash", "Gemini", "Google", "DeepSeek", "Llama", "Meta AI", "Mistral", "Grok", "xAI", "Perplexity",
                   "Midjourney", "Notion", "Canva", "GitHub Copilot", "Microsoft Copilot", "Copilot", "GitHub", "YouTube", "Hugging Face", "Cursor", "Microsoft"]
@@ -76,6 +77,23 @@ def brand_name_errors(text):
             if got in (n, n.upper()) or (n in AMBIG_NAMES and got.islower()): continue
             out.append((m.start(), got, n))
     return [(g, n) for _p, g, n in sorted(out)]
+
+
+UI_KINDS = ("terminal", "claudecode")      # code / CLI panels: commands are not prose (no unknown-word or brand-case checks), Vietnamese in them still spell-checked
+LOGO_DIR = os.path.join(REPO, "render", "assets", "logos")
+
+
+def registered_logos():
+    """{file: source} for the logo files listed in render/assets/logos/registry.json."""
+    try: B = json.load(open(os.path.join(LOGO_DIR, "registry.json"), encoding="utf-8")).get("brands", {})
+    except (OSError, ValueError): return {}
+    return {b["file"]: b.get("source", "") for b in (B.values() if isinstance(B, dict) else B) if isinstance(b, dict) and b.get("file")}
+
+
+def unregistered_logos():
+    """Brand logo files that are NOT in render/assets/logos with a registry.json entry carrying a source."""
+    reg = registered_logos()
+    return [f for f in logo_files() if not (os.path.dirname(os.path.join(REPO, f)) == LOGO_DIR and reg.get(os.path.basename(f), "").strip())]
 
 
 def logo_files():
@@ -148,8 +166,22 @@ def load(path):
     return S, kind, chaps, scenes
 
 
+def ui_text(sc):
+    """Text inside terminal / Claude Code panels (scene.visual of kind terminal|claudecode)."""
+    v = sc.get("visual")
+    if not (isinstance(v, dict) and v.get("kind") in UI_KINDS): return ""
+    out = []
+    def walk(x):
+        if isinstance(x, str): out.append(x)
+        elif isinstance(x, list): [walk(y) for y in x]
+        elif isinstance(x, dict): [walk(y) for k, y in x.items() if not k.startswith("_") and k != "kind"]
+    walk(v); return " ".join(out)
+
+
 def visible_text(sc):
     out = []
+    v = sc.get("visual")
+    if isinstance(v, dict) and v.get("kind") in UI_KINDS + ("logos",): sc = {k: x for k, x in sc.items() if k != "visual"}   # UI panels: ui_text(); logos: brand ids
     def walk(v):
         if isinstance(v, str): out.append(v)
         elif isinstance(v, list): [walk(x) for x in v]
@@ -357,6 +389,9 @@ def evaluate(path, hist_base=None, judge=None):
         cr_, so_ = spelling_issues(txt, lang, allow); sc_crit += [(where,) + x for x in cr_]; sc_soft += [(where,) + x for x in so_]
     for where, txt in subs:
         cr_, so_ = spelling_issues(txt, lang, allow); su_crit += [(where,) + x for x in cr_]; su_soft += [(where,) + x for x in so_]
+    for i, sc in enumerate(scenes):   # terminal / Claude Code panels: only real misspellings (non-ASCII syllables), code tokens are not words
+        t = ui_text(sc)
+        if t: sc_crit += [("scene %d ui" % i,) + x for x in spelling_issues(t, lang, allow)[0]]
     c.add("on-screen text: no misspelled syllable / stray glyph", 4, 0 if sc_crit else 1, "%d" % len(sc_crit))
     c.add("subtitles (narration): no misspelled syllable / stray glyph", 2, 0 if su_crit else 1, "%d" % len(su_crit))
     c.add("no typography slips (doubled word, spacing, brackets, unknown words)", 2, lin_(len(sc_soft) + len(su_soft), 0, 8), "%d" % (len(sc_soft) + len(su_soft)))
@@ -365,11 +400,9 @@ def evaluate(path, hist_base=None, judge=None):
 
     # ---- visual facts: logos, chart numbers, chart axes (6)
     c = C_("visual_facts")
-    lf = logo_files()
-    c.add("no third-party logo files in assets/ or render/ (text-only wordmarks)", 1, 0 if lf else 1, "%d files" % len(lf))
-    if lf: critical.append("third-party logo files present (owner rule: text-only wordmarks): %s" % lf[:6])
-    logo_sc = [(i, sc.get("logo")) for i, sc in enumerate(scenes) if sc.get("logo") or sc.get("icon_brand")]
-    if logo_sc: critical.append("scenes ask for a brand logo (use a drawn wordmark instead): %s" % logo_sc[:6])
+    lf = unregistered_logos()
+    c.add("every brand logo file is in render/assets/logos/registry.json with a source", 1, 0 if lf else 1, "%d unregistered" % len(lf))
+    if lf: critical.append("brand logo files without a registry.json entry + source (render/assets/logos): %s" % lf[:6])
     bn = [(where, g, n) for where, txt in screen + subs for g, n in brand_name_errors(txt)]
     c.add("product names in official spelling", 1, 0 if bn else 1, "%d" % len(bn))
     if bn: critical.append("product names not in official spelling: %s" % ["%s: %r -> %r" % x for x in bn[:8]])

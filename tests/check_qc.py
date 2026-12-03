@@ -88,14 +88,20 @@ class Spelling(unittest.TestCase):
     def test_brand_names_official_spelling(self):
         self.assertEqual(qc_pre.brand_name_errors("Chat GPT, gpt-4o, Claude sonnet 4, Github"), [("Chat GPT", "ChatGPT"), ("gpt-4o", "GPT-4o"), ("Claude sonnet 4", "Claude Sonnet 4"), ("Github", "GitHub")])
         self.assertEqual(qc_pre.brand_name_errors("ChatGPT, GPT-4o mini, CLAUDE SONNET 4, Gemini 2.5 Pro, the notion of a mistral wind"), [])
-    def test_logo_files_are_critical(self):
-        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "logos")); open(os.path.join(d, "logos", "openai.svg"), "w").write("<svg/>"); open(os.path.join(d, "logos", "arrow.svg"), "w").write("<svg/>")
-        old = qc_pre.LOGO_SCAN; qc_pre.LOGO_SCAN = [d]
+    def test_unregistered_logo_files_are_critical(self):   # real logos allowed (owner 2026-12-03) only from the registry, with a source
+        d = tempfile.mkdtemp(); L = os.path.join(d, "logos"); os.makedirs(L)
+        for f in ("openai.svg", "github.svg", "arrow.svg"): open(os.path.join(L, f), "w").write("<svg/>")
+        json.dump({"brands": {"openai": {"file": "openai.svg", "source": "Simple Icons (CC0)"}, "github": {"file": "github.svg"}}}, open(os.path.join(L, "registry.json"), "w"))
+        old = (qc_pre.LOGO_SCAN, qc_pre.LOGO_DIR, qc_pre.REPO); qc_pre.LOGO_SCAN, qc_pre.LOGO_DIR, qc_pre.REPO = [d], L, d
         try:
-            self.assertEqual([os.path.basename(x) for x in qc_pre.logo_files()], ["openai.svg"])
-            r = self.write(lambda S: None); self.assertTrue(any("third-party logo files" in c for c in r["critical"]))
-            qc_pre.LOGO_SCAN = [os.path.join(d, "none")]; r = self.write(lambda S: None); self.assertFalse(any("logo" in c for c in r["critical"]))
-        finally: qc_pre.LOGO_SCAN = old
+            self.assertEqual(sorted(os.path.basename(x) for x in qc_pre.logo_files()), ["github.svg", "openai.svg"])
+            self.assertEqual([os.path.basename(x) for x in qc_pre.unregistered_logos()], ["github.svg"])   # listed, but no source
+        finally: qc_pre.LOGO_SCAN, qc_pre.LOGO_DIR, qc_pre.REPO = old
+    def test_ui_panels_and_logo_ids(self):
+        sc = {"v": "x", "visual": {"kind": "terminal", "lines": [{"cmd": "jq .usage phan-hoi.json"}, {"out": "sửa lôi"}]}}
+        self.assertEqual(qc_pre.visible_text(sc), ""); self.assertIn("jq .usage", qc_pre.ui_text(sc))
+        self.assertEqual(qc_pre.visible_text({"visual": {"kind": "logos", "items": ["chatgpt", "claude"]}}), "")
+        self.assertIn("Bàn", qc_pre.visible_text({"visual": {"label": "Bàn"}}))
 
 
 class Post(unittest.TestCase):
