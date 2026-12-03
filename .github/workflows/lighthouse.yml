@@ -8,20 +8,33 @@ on:
     types: [completed]
   schedule: [{ cron: '47 2 * * *' }]   # nightly full run on latest main
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lighthouse.yml', 'tests/lighthouserc.live*.json']
 permissions: { contents: read }
 concurrency: { group: "lighthouse", cancel-in-progress: false }   # every run finishes: 1 running + 1 queued (newer push replaces the queued one)
 jobs:
   lighthouse:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     strategy: { fail-fast: false, matrix: { form: [desktop, mobile] } }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: tests }
+        with:
+          sparse-checkout: |
+            tests
+            .github
       - name: Wait for CDN
         if: github.event_name == 'workflow_run'
         run: sleep 60
+      - name: Warm the CDN (a deploy purges it; a cold first hit measures the origin, not the page)
+        run: |
+          grep -oE '^ +https://aistepguide\.com[^ ]*$' .github/workflows/lighthouse.yml | while read -r u; do
+            for a in "$u" $(curl -s --compressed "$u" | grep -oE '(href|src)="/[^"]+\.(css|js)(\?[^"]*)?"' | cut -d'"' -f2 | sed 's#^#https://aistepguide.com#'); do
+              curl -s --compressed -o /dev/null "$a" || true
+            done
+          done
       - name: Lighthouse (${{ matrix.form }})
         id: lh
         uses: treosh/lighthouse-ci-action@v12
