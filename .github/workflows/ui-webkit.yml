@@ -26,8 +26,8 @@ jobs:
       - name: Bundle the admin dashboard (demo data)
         run: mkdir -p out && python3 scripts/bundle_dash.py out/dash.html
       - name: Run checks
-        env: { PAGES: '${{ inputs.pages }}' }
-        run: python3 tests/ui_webkit.py --base "${{ inputs.base || 'https://aistepguide.com' }}" --dash out/dash.html --pages "$PAGES"
+        env: { PAGES: '${{ inputs.pages }}', BASE: "${{ inputs.base || 'https://aistepguide.com' }}" }
+        run: python3 tests/ui_webkit.py --base "$BASE" --dash out/dash.html --pages "$PAGES"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ui-webkit, path: out/ui-webkit, retention-days: 14 }
