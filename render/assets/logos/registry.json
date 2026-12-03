@@ -1,6 +1,6 @@
 {
  "meta": {
-  "_note": "Logos identify the products discussed; they imply no endorsement/partnership. Trademarks belong to their owners. Add products here (aliases per language) and drop the SVG next to this file. `needs`: an alias only counts when one of these context words also appears in the same text (avoids 'Meta de economia', 'React to the error'). Ambiguous everyday words use case:true. Per-scene override: \"brand\": [] hides all logos for that scene (then --direct still errors if the voice-over names a registry product, so reword or whitelist with brand_ok).",
+  "_note": "Logos identify the products discussed; they imply no endorsement/partnership. Trademarks belong to their owners. Add products here (aliases per language) and drop the SVG next to this file. `needs`: an alias only counts when one of these context words also appears in the same text (avoids 'Meta de economia', 'React to the error'). Ambiguous everyday words use case:true. Per-scene override: \"brand\": [] hides all logos for that scene (then --direct still errors if the voice-over names a registry product, so reword or whitelist with brand_ok). TEXT-ONLY since 2026-12-03 (owner decision, assets/brand-logos/SOURCES.md): no logo files; tiles show the brand's initials in its colour and the exact name as text.",
   "simple_icons_versions": [
    "16.30.0",
    "15.0.0 (openai only: removed from later releases)"
@@ -15,7 +15,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "claude.svg",
    "hex": "D97757",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -28,7 +27,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "claude.svg",
    "hex": "D97757",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -40,7 +38,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "anthropic.svg",
    "hex": "191919",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -57,7 +54,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "openai.svg",
    "hex": "412991",
    "source": "Simple Icons v15.0.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "15.0.0"
@@ -69,7 +65,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "openai.svg",
    "hex": "412991",
    "source": "Simple Icons v15.0.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "15.0.0"
@@ -82,7 +77,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "googlegemini.svg",
    "hex": "8E75B2",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -94,7 +88,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "google.svg",
    "hex": "4285F4",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -106,7 +99,6 @@
    ],
    "case": true,
    "kind": "logo",
-   "file": "cursor.svg",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0",
@@ -134,7 +126,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "github.svg",
    "hex": "181717",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -147,7 +138,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "githubcopilot.svg",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -161,7 +151,6 @@
    ],
    "case": false,
    "kind": "badge",
-   "file": null,
    "hex": null,
    "source": "no icon available: neutral text badge (exact product name), no logo drawn"
   },
@@ -173,7 +162,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "huggingface.svg",
    "hex": "FFD21E",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -185,7 +173,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "python.svg",
    "hex": "3776AB",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -197,7 +184,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "docker.svg",
    "hex": "2496ED",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -209,7 +195,6 @@
    ],
    "case": true,
    "kind": "logo",
-   "file": "notion.svg",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -221,7 +206,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "perplexity.svg",
    "hex": "1FB8CD",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -233,7 +217,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "ollama.svg",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -247,7 +230,6 @@
    ],
    "case": true,
    "kind": "logo",
-   "file": "meta.svg",
    "hex": "0467DF",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -260,7 +242,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "meta.svg",
    "hex": "0467DF",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -273,7 +254,6 @@
    ],
    "case": true,
    "kind": "logo",
-   "file": "mistralai.svg",
    "hex": "FA520F",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -285,7 +265,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "deepseek.svg",
    "hex": "5786FE",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -297,7 +276,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "langchain.svg",
    "hex": "7FC8FF",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -309,7 +287,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "pytorch.svg",
    "hex": "EE4C2C",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -321,7 +298,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "tensorflow.svg",
    "hex": "FF6F00",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -334,7 +310,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "nvidia.svg",
    "hex": "76B900",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -347,7 +322,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "nodedotjs.svg",
    "hex": "5FA04E",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -359,7 +333,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "typescript.svg",
    "hex": "3178C6",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -371,7 +344,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "javascript.svg",
    "hex": "F7DF1E",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -383,7 +355,6 @@
    ],
    "case": true,
    "kind": "logo",
-   "file": "react.svg",
    "hex": "61DAFB",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0",
@@ -410,7 +381,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "linux.svg",
    "hex": "FCC624",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -422,7 +392,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "vercel.svg",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -434,7 +403,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "supabase.svg",
    "hex": "3FCF8E",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -447,7 +415,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "postgresql.svg",
    "hex": "4169E1",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -459,7 +426,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "zapier.svg",
    "hex": "FF4F00",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -471,7 +437,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "n8n.svg",
    "hex": "EA4B71",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -483,7 +448,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "windsurf.svg",
    "hex": "0B100F",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -495,7 +459,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "openrouter.svg",
    "hex": "94A3B8",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -508,7 +471,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "lmstudio.svg",
    "hex": "000000",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -520,7 +482,6 @@
    ],
    "case": false,
    "kind": "logo",
-   "file": "cloudflare.svg",
    "hex": "F38020",
    "source": "Simple Icons v16.30.0 (icons CC0-1.0); logo is a trademark of its owner",
    "version": "16.30.0"
@@ -532,7 +493,6 @@
    ],
    "case": false,
    "kind": "badge",
-   "file": null,
    "hex": null,
    "source": "no icon available: neutral text badge (exact product name), no logo drawn"
   },
@@ -544,7 +504,6 @@
    ],
    "case": false,
    "kind": "badge",
-   "file": null,
    "hex": null,
    "source": "no icon available: neutral text badge (exact product name), no logo drawn"
   }
