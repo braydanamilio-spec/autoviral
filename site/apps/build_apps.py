@@ -6,6 +6,7 @@ Default out = site/apps/dist (preview). For production the website build should 
 build(out_dir=<public>, base=...) so files land in <public>/apps/ and <public>/vi/apps/.
 Hooks: build(..., header_fn=lang->html, footer_fn=lang->html) lets build.py inject the real site header/footer.
 """
+from datetime import datetime, timezone
 import json, os, re, shutil, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compare as _cmp
@@ -45,6 +46,10 @@ def jload(p):
         return json.load(f)
 
 
+# Same clock as site/build.py (UTC; BUILD_NOW / BUILD_DATE override) so links match what it publishes.
+NOW = os.environ.get("BUILD_NOW") or os.environ.get("BUILD_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+
+
 def articles(lang):
     """id -> (slug, title) read from site/content/<lang>/articles/*.md front matter."""
     out = {}
@@ -53,6 +58,10 @@ def articles(lang):
         for fn in os.listdir(d):
             t = open(os.path.join(d, fn), encoding="utf-8").read(2000)
             i = re.search(r"^id:\s*(.+)$", t, re.M); ti = re.search(r"^title:\s*(.+)$", t, re.M)
+            pa = re.search(r"^publish_at:\s*(\S+)", t, re.M); pd = re.search(r"^publish_date:\s*(\S+)", t, re.M)
+            when = pa.group(1) if pa else (pd.group(1) + "T00:00" if pd else "")
+            if when and when > NOW:   # scheduled guide: site/build.py does not build it yet, so do not link it
+                continue
             if i and ti:
                 out[i.group(1).strip()] = (fn[:-3], ti.group(1).strip().strip('"\''))
     return out
