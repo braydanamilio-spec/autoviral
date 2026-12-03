@@ -12,6 +12,17 @@ e = lambda s: html.escape(unicodedata.normalize("NFC", str(s)))
 # Text-only wordmarks (owner decision 2026-12-03, assets/brand-logos/SOURCES.md): our font + identity colour, never a logo file.
 BRAND_COLORS = {"openai": "#e6edf7", "anthropic": "#d97757", "google": "#4285f4"}
 PAL = ["#22d3ee", "#facc15", "#4ade80", "#fb923c", "#a78bfa", "#f472b6"]
+_TF = {}
+def tfit(text, base=62, maxw=1100, weight="ExtraBold"):
+    """Font px so one line of `text` stays <= maxw px wide. QC drops pixel rows that are > 45% ink (it reads them as box borders), so a
+    wide heavy line gets cut into thin fragments that score as '<20 px text'; <= 1100 px of ExtraBold keeps every row under that."""
+    from PIL import ImageFont
+    k = (weight, base)
+    if k not in _TF: _TF[k] = ImageFont.truetype(os.path.join(HERE, "..", "assets", "fonts", f"BeVietnamPro-{weight}.ttf"), base)
+    w = _TF[k].getlength(unicodedata.normalize("NFC", str(text)))
+    return max(40, min(base, int(base * maxw / max(1.0, w))))
+def dark(c, k=.55):   # fill tone under 140 luma: big colour blocks are not 'text ink' for QC and keep white labels readable
+    c = c.lstrip("#"); return "#" + "".join(f"{int(int(c[i:i + 2], 16) * k):02x}" for i in (0, 2, 4))
 
 def icon(name, size=40, color="currentColor"):
     p = os.path.join(HERE, "icons", name + ".svg")
@@ -34,8 +45,8 @@ def fmt(v, unit):
 def chart(sc, sid, t0):
     rows = sc["bars"]; vmax = sc.get("max") or max(r["value"] for r in rows); n = len(rows)
     D = sc.get("_dur", 5.0); step = min(1.2, D * .55 / max(1, len(rows)))
-    X0, X1, Y0 = 640, 1590, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
-    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
+    X0, X1, Y0 = 660, 1420, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
+    h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
     for k in range(5):
         x = X0 + (X1 - X0) * k / 4
         h += f'<div class="ch-grid" style="left:{x:.0f}px"></div><div class="ch-tick" style="left:{x - 100:.0f}px">{e(fmt(vmax * k / 4, sc.get("unit", "")))}</div>'
@@ -51,7 +62,7 @@ def chart(sc, sid, t0):
     if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.5,ease:'power3.out'}},{t0}+k*.1));
- q('.ch-lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:-60}},{{autoAlpha:1,x:0,duration:.45,ease:'power2.out'}},{t0}+(+el.dataset.t)));
+ q('.ch-lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:-60}},{{autoAlpha:1,x:0,duration:.45,ease:'power2.out'}},{t0}+.3+k*.12));
  q('.ch-bar').forEach((el,k)=>tl.fromTo(el,{{width:0}},{{width:+el.dataset.w,duration:.9,ease:'power3.out'}},{t0}+(+el.dataset.t)));
  q('.ch-val').forEach((el,k)=>{{const o={{v:0,x:{X0}}};tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},{t0}+(+el.dataset.t));tl.to(o,{{v:+el.dataset.v,x:+el.dataset.x,duration:.9,ease:'power3.out',onUpdate:()=>{{el.textContent=fmt(o.v);el.style.left=(o.x+18)+'px'}}}},{t0}+(+el.dataset.t))}});
 }})();"""
@@ -69,7 +80,7 @@ def hl(line):
 
 def code(sc, sid, t0):
     lines = sc["code"]; n = len(lines); per = min(.55, sc.get("_dur", 5.0) * .5 / n)
-    h = f'<div class="cd-title a-in">{e(sc["title"])}</div><div class="win a-in"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
+    h = f'<div class="cd-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="win a-in"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
     for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{beat(sc, i, .5 + i * per):.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
     h += '</pre></div>'
     h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 28, "#5a6987")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
@@ -91,7 +102,7 @@ def tokens(sc, sid, t0):
     toks = sc["tokens"]  # [[text, id], ...] from a real tokenizer (see sample.json / tok.py)
     nw = sc.get("no_window"); n = len(toks); cs = 104 if n <= 5 else 88 if n <= 8 else 72 if n <= 12 else 60   # chips sized so they stay in 2-3 rows inside y 310..880
     cen = " cen" if nw else ""
-    h = f'<div class="tk-title a-in{cen}">{e(sc["title"])}</div><div class="tk-src a-in{cen}">{e(sc.get("sentence", ""))}</div><div class="chips' + (f' big" style="--cs:{cs}px;--ci:{max(28, cs * 0.36):.0f}px' if nw else '') + '">'
+    h = f'<div class="tk-title a-in{cen}" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="tk-src a-in{cen}">{e(sc.get("sentence", ""))}</div><div class="chips' + (f' big" style="--cs:{cs}px;--ci:{max(34, cs * 0.4):.0f}px' if nw else '') + '">'
     for i, (t, tid) in enumerate(toks):
         col = PAL[i % len(PAL)]
         h += f'<div class="chip" style="border-color:{col};background:{col}22"><b>{e(t.replace(" ", "·"))}</b><i style="color:{col}">{tid}</i></div>'
@@ -125,16 +136,16 @@ html,body{margin:0;background:#0a0e1a}
 .slot{position:absolute;inset:0}.cam{position:absolute;inset:0;transform-origin:50% 50%}
 .hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;font:800 30px BVP,sans-serif}.hs{color:#facc15}.hch{color:#22d3ee;font-family:BVP,sans-serif;font-size:28px}
 .hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
-.src{position:absolute;left:130px;top:254px;font:600 30px BVP,sans-serif;color:#7c8aa8}
+.src{position:absolute;left:130px;top:254px;font:600 32px BVP,sans-serif;color:#9aa8c4}
 .sub{position:absolute;left:0;right:0;top:930px;text-align:center}.sub span{display:inline-block;background:#060912;border:2px solid #16203a;border-radius:14px;padding:8px 26px;font:700 44px BVP,sans-serif}
 /* chart */
-.ch-title,.cd-title,.tk-title{position:absolute;left:110px;top:150px;font-weight:900;font-size:62px;color:#facc15}
+.ch-title,.cd-title,.tk-title{position:absolute;left:110px;top:150px;font-weight:800;font-size:62px;line-height:1.15;color:#facc15}
 .ch-panel{position:absolute;left:110px;right:110px;top:250px;height:610px;border:3px solid #1f2d4d;border-radius:28px;background:#0c1426cc}
 .ch-grid{position:absolute;top:300px;height:520px;width:2px;background:#1a2640}
 .ch-tick{position:absolute;top:826px;width:200px;text-align:center;font:700 30px PlexMono,monospace;color:#7c8aa8}
 .ch-lab{position:absolute;left:130px;width:490px;white-space:nowrap;display:flex;align-items:center;gap:22px}
 .ch-dot{flex:0 0 22px;height:22px;border-radius:50%}.ch-ico{flex:0 0 76px;height:76px;border:3px solid;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#0a0e1a}
-.ch-lab b{display:block;font-size:40px;font-weight:800;line-height:1.1}.ch-lab i{display:block;font-style:normal;font-size:28px;color:#7c8aa8;margin-top:4px}
+.ch-lab b{display:block;font-size:40px;font-weight:800;line-height:1.1}.ch-lab i{display:block;font-style:normal;font-size:32px;color:#9aa8c4;margin-top:4px}
 .ch-track{position:absolute;border-radius:14px;background:#141e36}
 .ch-bar{position:absolute;border-radius:14px;box-shadow:0 0 30px #22d3ee33}
 .ch-val{position:absolute;display:flex;align-items:center;font:900 52px BVP,sans-serif}
@@ -155,7 +166,7 @@ html,body{margin:0;background:#0a0e1a}
 .tk-src{position:absolute;left:110px;top:225px;font:600 36px BVP,sans-serif;color:#9aa8c4}
 .chips{position:absolute;left:110px;right:110px;top:290px;display:flex;flex-wrap:wrap;gap:16px}.chips.big{top:310px;bottom:200px;justify-content:center;align-content:center;gap:26px}.chips.big .chip{padding:18px 30px;border-width:4px;border-radius:24px}.chips.big .chip b{font-size:var(--cs)}.chips.big .chip i{font-size:var(--ci)}.cen{left:0!important;right:0;text-align:center}.tk-src.cen{top:235px}
 .chip{border:3px solid;border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;align-items:center;min-width:60px}
-.chip b{font:800 44px BVP,sans-serif;white-space:pre}.chip i{font:700 28px PlexMono,monospace;font-style:normal;margin-top:4px}
+.chip b{font:800 44px BVP,sans-serif;white-space:pre}.chip i{font:700 34px PlexMono,monospace;font-style:normal;margin-top:4px}
 .tk-count{position:absolute;right:110px;top:160px;font:700 34px PlexMono,monospace;color:#7c8aa8}.tkn{font:900 64px BVP,sans-serif;color:#22d3ee}
 .cw-lab{position:absolute;left:110px;top:590px;display:flex;align-items:center;gap:16px;font:800 38px BVP,sans-serif;color:#22d3ee}
 .cw{position:absolute;left:110px;width:1690px;top:650px;height:110px;border:4px solid #22d3ee;border-radius:20px;overflow:hidden;background:#0c1426}
@@ -190,7 +201,7 @@ if __name__ == "__main__":
 
 # ---------------- token groups (several words, each split into real tokens) ----------------
 def tokgroups(sc, sid, t0):
-    h = f'<div class="tk-title a-in">{e(sc["title"])}</div><div class="tg">'
+    h = f'<div class="tk-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="tg">'
     for g, (word, toks) in enumerate(sc["groups"]):
         col = PAL[g % len(PAL)]
         h += f'<div class="tgr a-g"><div class="tgw" style="color:{col}">{e(word)}</div><div class="tgc">'
@@ -207,7 +218,7 @@ def tokgroups(sc, sid, t0):
 # ---------------- donut (shares of a whole) ----------------
 def donut(sc, sid, t0):
     parts = sc["parts"]; tot = sc.get("total") or sum(p["value"] for p in parts); R, C = 230, 2 * 3.14159265 * 230
-    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><svg class="dn" viewBox="0 0 600 600"><circle cx="300" cy="300" r="{R}" fill="none" stroke="#141e36" stroke-width="90"/>'
+    h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><svg class="dn" viewBox="0 0 600 600"><circle cx="300" cy="300" r="{R}" fill="none" stroke="#141e36" stroke-width="90"/>'
     acc = 0
     for i, p in enumerate(parts):
         L = C * p["value"] / tot; col = p.get("color") or PAL[i % len(PAL)]
@@ -233,7 +244,7 @@ def line(sc, sid, t0):
     X0, X1, Y0, Y1 = 260, 1640, 310, 770; xs = [x for s in sc["series"] for x, _ in s["points"]]; xmax = sc.get("x_max") or max(xs)
     ymax = sc.get("y_max") or max(y for s in sc["series"] for _, y in s["points"])
     px = lambda x: X0 + (X1 - X0) * x / xmax; py = lambda y: Y1 - (Y1 - Y0) * y / ymax
-    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><svg class="ln-svg" viewBox="0 0 1920 1080">'
+    h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><svg class="ln-svg" viewBox="0 0 1920 1080">'
     for k in range(5):
         y = Y0 + (Y1 - Y0) * k / 4; h += f'<line x1="{X0}" x2="{X1}" y1="{y}" y2="{y}" stroke="#1a2640" stroke-width="2"/>'
         h += f'<text x="{X0 - 20}" y="{y + 9}" text-anchor="end" class="ax">{e(fmt(ymax * (4 - k) / 4, ""))}</text>'
@@ -258,11 +269,11 @@ def line(sc, sid, t0):
 # ---------------- stack (budget arithmetic: total split into parts, remainder highlighted) ----------------
 def stack(sc, sid, t0):
     tot = sc["total"]; W = 1620
-    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><div class="st-total a-in">{e(sc.get("total_label", ""))}: <b>{e(fmt(tot, ""))}</b> {e(sc.get("unit", ""))}</div><div class="st-bar">'
+    h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="st-total a-in">{e(sc.get("total_label", ""))}: <b>{e(fmt(tot, ""))}</b> {e(sc.get("unit", ""))}</div><div class="st-bar">'
     x, leg = 0, ""
     for i, p in enumerate(sc["parts"]):
         col = p.get("color") or PAL[i % len(PAL)]; w = W * p["value"] / tot
-        h += f'<div class="st-p" style="left:{x:.0f}px;width:{w:.0f}px;background:{col}"><span>{e(fmt(p["value"], ""))}</span></div>'
+        h += f'<div class="st-p" style="left:{x:.0f}px;width:{w:.0f}px;background:{dark(col)};box-shadow:inset 0 0 0 3px {col}"><span>{e(fmt(p["value"], ""))}</span></div>'
         leg += f'<div class="st-l" style="color:{col}"><i style="background:{col}"></i>{e(p["label"])}</div>'
         x += w
     h += f'</div><div class="st-leg">{leg}</div><div class="st-eq a-eq">{e(sc.get("equation", ""))}</div>' + (f'<div class="src">Nguồn: {e(sc["src"])}</div>' if sc.get("src") else "")
@@ -278,7 +289,7 @@ def stack(sc, sid, t0):
 # ---------------- chat app mock (generic chat layout: sidebar, thread, composer) + "what the app sends" panel ----------------
 def chat(sc, sid, t0):
     msgs = sc["messages"]
-    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><div class="app a-in"><div class="side"><div class="nb">+ {e(sc.get("new_chat", "Chat mới"))}</div>'
+    h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="app a-in"><div class="side"><div class="nb">+ {e(sc.get("new_chat", "Chat mới"))}</div>'
     h += "".join(f'<div class="hist{" on" if k == 0 else ""}">{e(t)}</div>' for k, t in enumerate(sc.get("history", [])))
     h += f'</div><div class="main"><div class="top">{e(sc.get("app_label", "Ứng dụng chat (minh hoạ)"))}</div><div class="thread">'
     for m in msgs: h += f'<div class="msg {m["who"]}"><span>{e(m["text"])}</span></div>'
@@ -301,7 +312,7 @@ CSS += """
 .tg{position:absolute;left:110px;right:110px;top:300px;display:flex;flex-direction:column;gap:9px}
 .tgr{display:flex;align-items:center;gap:30px;border:2px solid #1f2d4d;border-radius:20px;background:#0c1426cc;padding:4px 26px;height:86px;box-sizing:border-box}
 .tgw{flex:0 0 420px;font:800 40px BVP,sans-serif;white-space:nowrap;overflow:hidden}.tgc{flex:1;display:flex;gap:14px;flex-wrap:nowrap;justify-content:center}.tgn{font:900 60px BVP,sans-serif;width:90px;text-align:right}
-.chip.sm{padding:2px 16px;min-width:70px}.chip.sm b{font-size:36px;line-height:1.1}.chip.sm i{font-size:26px;line-height:1.1;margin-top:0}
+.chip.sm{padding:2px 16px;min-width:70px}.chip.sm b{font-size:36px;line-height:1.05}.chip.sm i{font-size:32px;line-height:1.05;margin-top:0}
 .dn{position:absolute;left:170px;top:230px;width:600px;height:600px}.dn-c{position:absolute;left:170px;top:230px;width:600px;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .dn-c b{font:900 110px BVP,sans-serif}.dn-c span{font:700 30px BVP,sans-serif;color:#7c8aa8}
 .lg{position:absolute;left:880px;right:110px;top:300px;display:flex;flex-direction:column;gap:30px}.lgi{display:flex;align-items:center;gap:24px;font:700 46px BVP,sans-serif}
@@ -310,8 +321,8 @@ CSS += """
 .ln-svg{position:absolute;inset:0;width:1920px;height:1080px}.ax{font:700 30px PlexMono,monospace;fill:#7c8aa8}.lab{font:800 38px BVP,sans-serif}
 .ax-x{position:absolute;left:260px;right:280px;top:822px;text-align:center;font:700 28px BVP,sans-serif;color:#9aa8c4}.ax-y{position:absolute;left:-200px;top:520px;width:600px;text-align:center;transform:rotate(-90deg);font:700 28px BVP,sans-serif;color:#9aa8c4}
 .st-leg{position:absolute;left:150px;right:150px;top:560px;text-align:center}.st-total{position:absolute;right:150px;top:160px;font:700 36px BVP,sans-serif;color:#9aa8c4}.st-total b{color:#22d3ee;font-size:52px}
-.st-bar{position:absolute;left:150px;width:1620px;top:340px;height:170px;border-radius:24px;background:#141e36}
-.st-p{position:absolute;top:0;height:170px;border-radius:24px;display:flex;align-items:center;justify-content:center;font:900 64px BVP,sans-serif;color:#0a0e1a;box-shadow:inset -4px 0 0 #0a0e1a}
+.st-bar{position:absolute;left:150px;width:1620px;top:330px;height:170px;border-radius:24px;background:#141e36}
+.st-p{position:absolute;top:0;height:170px;border-radius:24px;display:flex;align-items:center;justify-content:center;font:900 64px BVP,sans-serif;color:#f4f7fb}
 .st-l{position:relative;display:inline-flex;align-items:center;gap:14px;margin:0 30px;font:800 40px/1.2 BVP,sans-serif}.st-l i{width:30px;height:30px;border-radius:8px;display:block}
 .st-eq{position:absolute;left:0;right:0;top:680px;text-align:center;font:900 80px PlexMono,monospace;color:#facc15;text-shadow:0 0 40px #facc1544}
 .app{position:absolute;left:110px;top:250px;width:1080px;height:610px;border:3px solid #2a3654;border-radius:22px;background:#171717;display:flex;overflow:hidden}

@@ -8,6 +8,8 @@ Text is NFC-normalised and set in bundled Be Vietnam Pro (Vietnamese/German/Fren
 import html, json, os, shutil, sys, unicodedata
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import render_long as RL
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import expert as X
 
 ANIM, SLOT, FPS = RL.ANIM, 2.0, RL.FPS
 COL = ["#22d3ee", "#facc15", "#4ade80", "#fb923c"]
@@ -24,7 +26,7 @@ def hud(S, sc):
     ch = f'<div class="hch">{e(sc["cn"] + 1)}/{e(sc["nch"])}&nbsp; {e(S["chapters"][sc["ch"]]["title"])}</div>' if sc.get("cn") is not None else ""
     return f'<div class="hud"><div class="hs">{e(S["series"])} · {e(S["ep"])}</div>{ch}</div><div class="hl"></div>'
 
-def title_of(sc): return f'<div class="t a-t">{e(sc["title"])}</div>' if sc.get("title") else ""
+def title_of(sc): return f'<div class="t a-t" style="font-size:{X.tfit(sc["title"])}px">{e(sc["title"])}</div>' if sc.get("title") else ""
 
 def body(sc):
     v = sc["v"]; b = ""
@@ -46,14 +48,14 @@ def body(sc):
         b += f'<div class="slab a-tag">{e(sc["label"])}</div>'
         if sc.get("src"): b += f'<div class="ssrc a-tag">{e(sc["src"].replace("https://", "").split("/")[0])}</div>'
     elif v == "flow":
-        b += title_of(sc); n = len(sc["nodes"]); gap = 130; bw = (1920 - 180 - gap * (n - 1)) / n
+        b += title_of(sc); n = len(sc["nodes"]); gap = 120; bw = (1920 - 240 - gap * (n - 1)) / n
         for k, t in enumerate(sc["nodes"]):
             col = COL[k % 4]
-            b += f'<div class="node a-node" style="left:{90 + k * (bw + gap):.0f}px;width:{bw:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}33,#0c1426 70%)"><em style="background:{col}">{k + 1}</em><span style="font-size:{fs(t, [(14, 54), (30, 46), (999, 38)])}px">{e(t)}</span></div>'
-            if k < n - 1: b += f'<div class="arr a-arr" style="left:{90 + k * (bw + gap) + bw + 26:.0f}px;width:{gap - 52}px"></div>'
+            b += f'<div class="node a-node" style="left:{120 + k * (bw + gap):.0f}px;width:{bw:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}33,#0c1426 70%)"><em style="background:{col}">{k + 1}</em><span style="font-size:{fs(t, [(14, 54), (30, 46), (999, 38)])}px">{e(t)}</span></div>'
+            if k < n - 1: b += f'<div class="arr a-arr" style="left:{120 + k * (bw + gap) + bw + 26:.0f}px;width:{gap - 52}px"></div>'
         if sc.get("caption"): b += f'<div class="cap a-tag">{e(sc["caption"])}</div>'
     elif v == "points":
-        b += title_of(sc); n = len(sc["items"]); top = 140 + (60 if sc.get("title") else 0); avail = 880 - top
+        b += title_of(sc); n = len(sc["items"]); top = 150 + (100 if sc.get("title") else 0); avail = 870 - top
         gap = 26; rh = min(170, (avail - gap * (n - 1)) / n); size = 50 if rh > 120 else 44
         for k, it in enumerate(sc["items"]):
             col = COL[k % 4]
@@ -63,7 +65,7 @@ def body(sc):
         for k, side in enumerate(("left", "right")):
             sd = sc[side]; bad = k == 0 and sc.get("bad_left"); col = "#f85050" if bad else (COL[0] if k == 0 else COL[2]); mark = "✕" if bad else "✓"
             its = "".join(f'<li class="a-li"><u style="color:{col}">{mark}</u><span>{e(i)}</span></li>' for i in sd["items"])
-            b += f'<div class="cmp a-card" style="left:{90 + k * 900}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
+            b += f'<div class="cmp a-card" style="left:{120 + k * 860}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
         b += '<div class="vs a-card">VS</div>'
     elif v == "meter":
         col = NAMED.get(sc.get("color", "cyan"), "#22d3ee"); n = 40
@@ -86,7 +88,7 @@ html,body{margin:0;background:#0a0e1a}
 .big{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.05;padding:0 130px}.w{color:#e6edf7}.y{color:#facc15}
 .tag{position:absolute;left:0;right:0;text-align:center;font:800 46px BVP,sans-serif;color:#22d3ee;letter-spacing:2px}
 .rib{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:16px}.rib i{width:70px;height:30px;border:2px solid;border-radius:8px;display:block}
-.t{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:900;font-size:62px;color:#facc15}
+.t{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:800;font-size:62px;line-height:1.15;color:#facc15}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
 .chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:800 46px BVP,sans-serif;letter-spacing:4px}
 .cht{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
@@ -98,16 +100,16 @@ html,body{margin:0;background:#0a0e1a}
 .scard{position:absolute;left:260px;right:260px;top:230px;height:400px;border:4px solid #22d3ee;border-radius:34px;background:linear-gradient(160deg,#22d3ee22,#0c1426 60%);box-shadow:0 0 60px #22d3ee22}
 .live{position:absolute;left:40px;top:30px;font:700 30px PlexMono,monospace;color:#4ade80}
 .sval{position:absolute;left:30px;right:30px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;color:#22d3ee;line-height:1.05;white-space:normal}
-.slab{position:absolute;left:260px;right:260px;top:670px;font:800 48px BVP,sans-serif;color:#facc15;line-height:1.25}
+.slab{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;text-align:center;top:670px;font:700 46px BVP,sans-serif;color:#facc15;line-height:1.25}
 .ssrc{position:absolute;left:0;right:0;top:830px;font:600 30px PlexMono,monospace;color:#5a6987}
-.node{position:absolute;top:290px;height:270px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:700;line-height:1.22}
+.node{position:absolute;top:330px;height:280px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:700;line-height:1.22}
 .node em{position:absolute;left:22px;top:-22px;font:700 30px PlexMono,monospace;font-style:normal;color:#0a0e1a;border-radius:12px;padding:4px 16px}
-.arr{position:absolute;top:422px;height:6px;background:#5a6987;border-radius:3px}
+.arr{position:absolute;top:467px;height:6px;background:#5a6987;border-radius:3px}
 .arr:after{content:"";position:absolute;right:-24px;top:-13px;border-left:26px solid #5a6987;border-top:16px solid transparent;border-bottom:16px solid transparent}
-.cap{position:absolute;left:150px;right:150px;top:640px;font-weight:800;font-size:46px;line-height:1.3;color:#facc15;font-family:BVP,sans-serif;letter-spacing:0}
+.cap{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;top:680px;text-align:center;font-weight:700;font-size:46px;line-height:1.3;color:#facc15;font-family:BVP,sans-serif;letter-spacing:0}
 .row{position:absolute;left:150px;right:150px;display:flex;align-items:center;gap:44px;border:3px solid;border-radius:22px;padding:0 50px;font-weight:700;line-height:1.2;box-sizing:border-box}
 .row b{flex:0 0 76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 40px BVP,sans-serif;color:#0a0e1a}
-.cmp{position:absolute;top:230px;width:840px;height:600px;border:4px solid;border-radius:30px;box-sizing:border-box;padding:36px 50px 30px;display:flex;flex-direction:column}
+.cmp{position:absolute;top:240px;width:820px;height:600px;border:4px solid;border-radius:30px;box-sizing:border-box;padding:36px 50px 30px;display:flex;flex-direction:column}
 .cmp h3{margin:0;font-size:58px;font-weight:900;text-align:center;line-height:1.1}
 .cmp ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.cmp li{display:flex;gap:24px;align-items:center;font-size:54px;font-weight:600;line-height:1.28;margin:0}
 .cmp u{text-decoration:none;font-weight:900;flex:0 0 56px}
