@@ -1507,6 +1507,52 @@
     "download": "Herunterladen",
     "privacy": "Läuft komplett in deinem Browser mit MODNet (Apache-2.0) über transformers.js. Dein Foto verlässt nie dein Gerät."
    }
+  },
+  "image-to-text": {
+   "lang": {
+    "name": "Bild zu Text (OCR in deinem Browser)",
+    "card": "Hol den Text aus Fotos, Screenshots oder Scans in 15 Sprachen, kostenlos und privat. Nichts wird hochgeladen.",
+    "title": "Kostenlose OCR: Bild zu Text (ohne Upload, 15 Sprachen)",
+    "h1": "Bild zu Text (OCR)",
+    "desc": "Kopiere Text aus Fotos, Screenshots und Scans direkt im Browser. Vietnamesisch, Englisch und 13 weitere Sprachen, kostenlos, ohne Anmeldung, ohne Upload.",
+    "intro": "Füge ein Bild hinzu, und Tesseract liest den Text auf deinem Gerät. Wähle die Sprache des Texts (Englisch kann zusätzlich gelesen werden), dann kopiere das Ergebnis oder speichere es als .txt-Datei.",
+    "how": [
+     "Wähle ein Bild oder füge eins aus der Zwischenablage ein.",
+     "Wähle die Sprache des Texts. Lass „Auch Englisch lesen“ bei gemischtem Text an.",
+     "Klicke auf Text erkennen. Beim ersten Mal werden die Engine (~4 MB) und die Sprachdaten (je 1–3 MB) einmalig heruntergeladen.",
+     "Prüfe den Text, dann kopiere ihn oder lade eine .txt-Datei herunter."
+    ],
+    "method": "Tesseract ist eine Open-Source-OCR-Engine (Apache-2.0) mit einem LSTM-Netz, das pro Sprache trainiert ist. tesseract.js führt sie als WebAssembly in einem Hintergrund-Worker aus. Die Sprachdaten stammen aus festen, versionierten Dateien und werden vor der Nutzung mit einem SHA-256-Fingerabdruck geprüft. Klarer, gerader Text mit hohem Kontrast klappt am besten; Handschrift, gebogener Text und sehr kleine Schrift werden schlecht gelesen.",
+    "faq": [
+     [
+      "Wird mein Bild hochgeladen?",
+      "Nein. Nur die Engine und die Sprachdateien werden heruntergeladen (die Sprachdateien von jsDelivr); dein Bild wird auf deinem Gerät gelesen."
+     ],
+     [
+      "Kann es Vietnamesisch mit Akzenten lesen?",
+      "Ja. Wähle Vietnamesisch: Das vietnamesische Modell liest Tonzeichen. Bei unscharfen Fotos sinkt die Genauigkeit, also schneide auf den Text zu und sorg für gutes Licht."
+     ],
+     [
+      "Liest es Handschrift?",
+      "Nicht gut. Es ist für gedruckten Text gemacht, etwa Dokumente, Screenshots, Schilder und Kassenbons."
+     ]
+    ],
+    "kw": "bild zu text texterkennung ocr online text aus bild kopieren foto in text umwandeln screenshot scan image to text ocr"
+   },
+   "ui": {
+    "f_file": "Bild (oder eins einfügen)",
+    "f_lang": "Sprache des Texts",
+    "f_en": "Auch Englisch lesen",
+    "go": "Text erkennen",
+    "before": "Bild",
+    "after": "Text",
+    "copy": "Kopieren",
+    "download": "Herunterladen",
+    "once": "Die OCR-Engine und die Sprachdaten (~{n} MB) werden einmal heruntergeladen und bleiben dann in diesem Browser. Deine Bilder werden nie hochgeladen.",
+    "cached": "Bereits heruntergeladen: läuft offline.",
+    "conf": "Konfidenz: {n} %",
+    "privacy": "Läuft komplett in deinem Browser mit Tesseract (Apache-2.0) über tesseract.js. Dein Bild verlässt nie dein Gerät."
+   }
   }
  }
 }

@@ -1507,6 +1507,52 @@
     "download": "Unduh",
     "privacy": "Berjalan sepenuhnya di browser Anda dengan MODNet (Apache-2.0) melalui transformers.js. Foto Anda tidak pernah keluar dari perangkat."
    }
+  },
+  "image-to-text": {
+   "lang": {
+    "name": "Gambar ke Teks (OCR di browser Anda)",
+    "card": "Ambil teks dari foto, tangkapan layar, atau pindaian dalam 15 bahasa, gratis dan privat. Tidak ada yang diunggah.",
+    "title": "OCR Gratis: Gambar ke Teks (tanpa unggah, 15 bahasa)",
+    "h1": "Gambar ke teks (OCR)",
+    "desc": "Salin teks dari foto, tangkapan layar, dan pindaian langsung di browser. Vietnam, Inggris, dan 13 bahasa lain, gratis, tanpa daftar, tanpa unggah.",
+    "intro": "Tambahkan gambar dan Tesseract membaca teksnya di perangkat Anda. Pilih bahasa teks (bahasa Inggris bisa dibaca sekaligus), lalu salin hasilnya atau simpan sebagai file .txt.",
+    "how": [
+     "Pilih gambar, atau tempel dari papan klip.",
+     "Pilih bahasa teks. Biarkan “Baca juga bahasa Inggris” aktif untuk teks campuran.",
+     "Tekan Ambil teks. Saat pertama kali, mesin (~4 MB) dan data bahasa (masing-masing 1–3 MB) diunduh sekali.",
+     "Periksa teksnya, lalu salin atau unduh file .txt."
+    ],
+    "method": "Tesseract adalah mesin OCR sumber terbuka (Apache-2.0) dengan jaringan saraf LSTM yang dilatih per bahasa. tesseract.js menjalankannya sebagai WebAssembly di worker latar belakang. Data bahasa berasal dari file tetap yang berversi dan dicek dengan sidik jari SHA-256 sebelum dipakai. Teks yang jelas, lurus, dan kontras tinggi paling baik hasilnya; tulisan tangan, teks melengkung, dan huruf sangat kecil sulit dibaca.",
+    "faq": [
+     [
+      "Apakah gambar saya diunggah?",
+      "Tidak. Hanya mesin dan file bahasa yang diunduh (file bahasa dari jsDelivr); gambar Anda dibaca di perangkat Anda."
+     ],
+     [
+      "Apakah bisa membaca bahasa Vietnam beraksen?",
+      "Ya. Pilih bahasa Vietnam: model bahasa Vietnam membaca tanda nada. Akurasi turun pada foto buram, jadi potong ke bagian teks dan gunakan cahaya yang baik."
+     ],
+     [
+      "Apakah bisa membaca tulisan tangan?",
+      "Kurang baik. Alat ini dibuat untuk teks cetak seperti dokumen, tangkapan layar, papan tanda, dan struk."
+     ]
+    ],
+    "kw": "gambar ke teks ocr online ambil teks dari gambar foto jadi teks salin teks dari gambar tangkapan layar image to text ocr"
+   },
+   "ui": {
+    "f_file": "Gambar (atau tempel)",
+    "f_lang": "Bahasa teks",
+    "f_en": "Baca juga bahasa Inggris",
+    "go": "Ambil teks",
+    "before": "Gambar",
+    "after": "Teks",
+    "copy": "Salin",
+    "download": "Unduh",
+    "once": "Mesin OCR dan data bahasa (~{n} MB) diunduh sekali, lalu tetap di browser ini. Gambar Anda tidak pernah diunggah.",
+    "cached": "Sudah diunduh: berjalan offline.",
+    "conf": "Keyakinan: {n}%",
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan Tesseract (Apache-2.0) melalui tesseract.js. Gambar Anda tidak pernah keluar dari perangkat."
+   }
   }
  }
 }

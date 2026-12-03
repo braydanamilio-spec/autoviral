@@ -1507,6 +1507,52 @@
     "download": "Télécharger",
     "privacy": "Fonctionne entièrement dans votre navigateur avec MODNet (Apache-2.0) via transformers.js. Votre photo ne quitte jamais votre appareil."
    }
+  },
+  "image-to-text": {
+   "lang": {
+    "name": "Image en texte (OCR dans votre navigateur)",
+    "card": "Extrayez le texte d'une photo, d'une capture d'écran ou d'un scan en 15 langues, gratuit et privé. Rien n'est envoyé.",
+    "title": "OCR gratuit : image en texte (sans envoi, 15 langues)",
+    "h1": "Image en texte (OCR)",
+    "desc": "Copiez le texte de photos, captures d'écran et scans dans votre navigateur. Vietnamien, anglais et 13 autres langues, gratuit, sans inscription ni envoi.",
+    "intro": "Ajoutez une image et Tesseract lit le texte sur votre appareil. Choisissez la langue du texte (l'anglais peut être lu en plus), puis copiez le résultat ou enregistrez-le en fichier .txt.",
+    "how": [
+     "Choisissez une image, ou collez-en une depuis le presse-papiers.",
+     "Choisissez la langue du texte. Laissez « Lire aussi l'anglais » activé pour un texte mixte.",
+     "Cliquez sur Extraire le texte. Le premier lancement télécharge une seule fois le moteur (~4 Mo) et les données de langue (1–3 Mo chacune).",
+     "Vérifiez le texte, puis copiez-le ou téléchargez un fichier .txt."
+    ],
+    "method": "Tesseract est un moteur d'OCR open source (Apache-2.0) doté d'un réseau de neurones LSTM entraîné pour chaque langue. tesseract.js l'exécute en WebAssembly dans un worker en arrière-plan. Les données de langue proviennent de fichiers fixes et versionnés, vérifiés avec une empreinte SHA-256 avant usage. Un texte net, droit et bien contrasté donne les meilleurs résultats ; l'écriture manuscrite, le texte courbé et les très petits caractères sont mal lus.",
+    "faq": [
+     [
+      "Mon image est-elle envoyée ?",
+      "Non. Seuls le moteur et les fichiers de langue sont téléchargés (les fichiers de langue depuis jsDelivr) ; votre image est lue sur votre appareil."
+     ],
+     [
+      "Peut-il lire le vietnamien avec les accents ?",
+      "Oui. Choisissez le vietnamien : le modèle vietnamien lit les marques de ton. La précision baisse sur les photos floues, alors recadrez sur le texte et utilisez un bon éclairage."
+     ],
+     [
+      "Lit-il l'écriture manuscrite ?",
+      "Pas bien. Il est conçu pour le texte imprimé : documents, captures d'écran, panneaux et tickets de caisse."
+     ]
+    ],
+    "kw": "image en texte ocr en ligne extraire texte d'une image photo en texte copier texte d'une image capture d'écran scan image to text ocr"
+   },
+   "ui": {
+    "f_file": "Image (ou collez-en une)",
+    "f_lang": "Langue du texte",
+    "f_en": "Lire aussi l'anglais",
+    "go": "Extraire le texte",
+    "before": "Image",
+    "after": "Texte",
+    "copy": "Copier",
+    "download": "Télécharger",
+    "once": "Le moteur d'OCR et les données de langue (~{n} Mo) se téléchargent une fois, puis restent dans ce navigateur. Vos images ne sont jamais envoyées.",
+    "cached": "Déjà téléchargé : fonctionne hors ligne.",
+    "conf": "Confiance : {n} %",
+    "privacy": "Fonctionne entièrement dans votre navigateur avec Tesseract (Apache-2.0) via tesseract.js. Votre image ne quitte jamais votre appareil."
+   }
   }
  }
 }

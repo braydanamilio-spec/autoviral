@@ -1507,6 +1507,52 @@
     "download": "Descargar",
     "privacy": "Funciona por completo en tu navegador con MODNet (Apache-2.0) mediante transformers.js. Tu foto nunca sale de tu dispositivo."
    }
+  },
+  "image-to-text": {
+   "lang": {
+    "name": "Imagen a texto (OCR en tu navegador)",
+    "card": "Saca el texto de una foto, captura de pantalla o escaneo en 15 idiomas, gratis y privado. No se sube nada.",
+    "title": "OCR gratis: imagen a texto (sin subir, 15 idiomas)",
+    "h1": "Imagen a texto (OCR)",
+    "desc": "Copia texto de fotos, capturas de pantalla y escaneos en tu navegador. Vietnamita, inglés y 13 idiomas más, gratis, sin registro y sin subir archivos.",
+    "intro": "Añade una imagen y Tesseract lee el texto en tu dispositivo. Elige el idioma del texto (el inglés se puede leer a la vez) y luego copia el resultado o guárdalo como archivo .txt.",
+    "how": [
+     "Elige una imagen o pega una desde el portapapeles.",
+     "Elige el idioma del texto. Deja activado «Leer también inglés» si el texto es mixto.",
+     "Pulsa Extraer texto. La primera vez se descargan una sola vez el motor (~4 MB) y los datos de idioma (1–3 MB cada uno).",
+     "Revisa el texto y cópialo o descarga un archivo .txt."
+    ],
+    "method": "Tesseract es un motor de OCR de código abierto (Apache-2.0) con una red neuronal LSTM entrenada para cada idioma. tesseract.js lo ejecuta como WebAssembly en un worker en segundo plano. Los datos de idioma vienen de archivos fijos y versionados y se comprueban con una huella SHA-256 antes de usarse. El texto nítido, recto y con buen contraste funciona mejor; la letra a mano, el texto curvo y la letra muy pequeña se leen mal.",
+    "faq": [
+     [
+      "¿Se sube mi imagen?",
+      "No. Solo se descargan el motor y los archivos de idioma (estos últimos desde jsDelivr); tu imagen se lee en tu dispositivo."
+     ],
+     [
+      "¿Lee vietnamita con tildes?",
+      "Sí. Elige vietnamita: el modelo vietnamita lee las marcas de tono. La precisión baja con fotos borrosas, así que recorta el texto y usa buena luz."
+     ],
+     [
+      "¿Lee letra a mano?",
+      "No muy bien. Está pensado para texto impreso, como documentos, capturas de pantalla, carteles y tiques."
+     ]
+    ],
+    "kw": "imagen a texto ocr online extraer texto de imagen foto a texto copiar texto de una imagen captura de pantalla image to text ocr"
+   },
+   "ui": {
+    "f_file": "Imagen (o pega una)",
+    "f_lang": "Idioma del texto",
+    "f_en": "Leer también inglés",
+    "go": "Extraer texto",
+    "before": "Imagen",
+    "after": "Texto",
+    "copy": "Copiar",
+    "download": "Descargar",
+    "once": "El motor de OCR y los datos de idioma (~{n} MB) se descargan una vez y se quedan en este navegador. Tus imágenes nunca se suben.",
+    "cached": "Ya descargado: funciona sin conexión.",
+    "conf": "Confianza: {n} %",
+    "privacy": "Funciona por completo en tu navegador con Tesseract (Apache-2.0) mediante tesseract.js. Tu imagen nunca sale de tu dispositivo."
+   }
   }
  }
 }

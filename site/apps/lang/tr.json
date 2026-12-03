@@ -1507,6 +1507,52 @@
     "download": "İndir",
     "privacy": "transformers.js üzerinden MODNet (Apache-2.0) ile tamamen tarayıcınızda çalışır. Fotoğrafınız cihazınızdan hiç çıkmaz."
    }
+  },
+  "image-to-text": {
+   "lang": {
+    "name": "Resimden Metne (tarayıcınızda OCR)",
+    "card": "Fotoğraf, ekran görüntüsü veya taramadaki metni 15 dilde çıkarın; ücretsiz ve gizli. Hiçbir şey yüklenmez.",
+    "title": "Ücretsiz OCR: Resimden Metne (yükleme yok, 15 dil)",
+    "h1": "Resimden metne (OCR)",
+    "desc": "Fotoğraf, ekran görüntüsü ve taramalardaki metni doğrudan tarayıcınızda kopyalayın. Vietnamca, İngilizce ve 13 dil daha; ücretsiz, kayıt yok, yükleme yok.",
+    "intro": "Bir resim ekleyin; Tesseract metni kendi cihazınızda okusun. Metnin dilini seçin (İngilizce de birlikte okunabilir), ardından sonucu kopyalayın veya .txt dosyası olarak kaydedin.",
+    "how": [
+     "Bir resim seçin veya panodan yapıştırın.",
+     "Metnin dilini seçin. Karışık metinler için “İngilizceyi de oku” açık kalsın.",
+     "Metni çıkar'a basın. İlk çalıştırmada motor (~4 MB) ve dil verileri (her biri 1–3 MB) bir kez indirilir.",
+     "Metni kontrol edin, sonra kopyalayın veya .txt dosyası indirin."
+    ],
+    "method": "Tesseract, her dil için eğitilmiş bir LSTM sinir ağı kullanan açık kaynaklı bir OCR motorudur (Apache-2.0). tesseract.js onu arka plandaki bir worker'da WebAssembly olarak çalıştırır. Dil verileri sabit, sürümlü dosyalardan gelir ve kullanılmadan önce bir SHA-256 parmak iziyle doğrulanır. Net, düz ve yüksek kontrastlı metin en iyi sonucu verir; el yazısı, kavisli metin ve çok küçük yazılar kötü okunur.",
+    "faq": [
+     [
+      "Resmim yükleniyor mu?",
+      "Hayır. Yalnızca motor ve dil dosyaları indirilir (dil dosyaları jsDelivr'den); resminiz kendi cihazınızda okunur."
+     ],
+     [
+      "Aksanlı Vietnamcayı okuyabilir mi?",
+      "Evet. Vietnamca'yı seçin: Vietnamca modeli ton işaretlerini okur. Bulanık fotoğraflarda doğruluk düşer; bu yüzden metni kırpın ve iyi ışık kullanın."
+     ],
+     [
+      "El yazısını okur mu?",
+      "Pek iyi değil. Belgeler, ekran görüntüleri, tabelalar ve fişler gibi basılı metinler için yapılmıştır."
+     ]
+    ],
+    "kw": "resimden metne ocr online resimden yazı çıkarma fotoğraftan metin kopyalama ekran görüntüsünden yazı image to text ocr"
+   },
+   "ui": {
+    "f_file": "Resim (veya yapıştırın)",
+    "f_lang": "Metnin dili",
+    "f_en": "İngilizceyi de oku",
+    "go": "Metni çıkar",
+    "before": "Resim",
+    "after": "Metin",
+    "copy": "Kopyala",
+    "download": "İndir",
+    "once": "OCR motoru ve dil verileri (~{n} MB) bir kez indirilir ve bu tarayıcıda kalır. Resimleriniz asla yüklenmez.",
+    "cached": "Zaten indirildi: çevrimdışı çalışır.",
+    "conf": "Güven: %{n}",
+    "privacy": "tesseract.js üzerinden Tesseract (Apache-2.0) ile tamamen tarayıcınızda çalışır. Resminiz cihazınızdan hiç çıkmaz."
+   }
   }
  }
 }
