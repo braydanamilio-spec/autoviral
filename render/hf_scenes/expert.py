@@ -3,6 +3,8 @@
 Templates: chart (bar), code (editor + terminal, typed lines, active-line highlight), tokens (real tokenizer chips + ids,
 context-window strip that fills then pushes the oldest tokens out). Icons: Lucide (ISC, bundled in icons/).
 Rules kept: every number shown must come from the scene JSON (with `src`), text >= 24 px, content 60-80% of the frame.
+Timing: optional `beats` (seconds from scene start) drive each step — chart: one per bar; code: one per line + 1 for the run;
+tokens: [chips, window fill, push-out]. A slow camera push/pan runs through every slot so no frame is static > 3 s.
 Usage (sample): python3 expert.py SCENES.json OUTDIR   -> OUTDIR/index.html (+ assets)"""
 import html, json, os, re, shutil, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,6 +17,11 @@ def icon(name, size=40, color="currentColor"):
     s = re.sub(r"<!--.*?-->", "", open(p).read(), flags=re.S)
     s = re.sub(r'width="24"', f'width="{size}"', s); s = re.sub(r'height="24"', f'height="{size}"', s)
     return s.replace('stroke="currentColor"', f'stroke="{color}"').replace("\n", " ")
+
+def beat(sc, k, default):
+    """Beat k (seconds from scene start) from the scene JSON `beats` list, else the template default."""
+    b = sc.get("beats") or []
+    return float(b[k]) if k < len(b) else default
 
 def fmt(v, unit):
     if v >= 1_000_000: return f"{v / 1_000_000:g}M"
@@ -31,18 +38,18 @@ def chart(sc, sid, t0):
         h += f'<div class="ch-grid" style="left:{x:.0f}px"></div><div class="ch-tick" style="left:{x - 100:.0f}px">{e(fmt(vmax * k / 4, sc.get("unit", "")))}</div>'
     for i, r in enumerate(rows):
         y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
-        h += (f'<div class="ch-lab" style="top:{y:.0f}px;height:{rh:.0f}px"><span class="ch-ico" style="border-color:{col};color:{col}">{icon(r.get("icon", "message-square"), 40, col)}</span>'
+        h += (f'<div class="ch-lab" data-t="{beat(sc, i, .6 + i * 1.2) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px"><span class="ch-ico" style="border-color:{col};color:{col}">{icon(r.get("icon", "message-square"), 40, col)}</span>'
               f'<span><b>{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
-              f'<div class="ch-bar" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
-              f'<div class="ch-val" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;color:{col}">0</div>')
+              f'<div class="ch-bar" data-t="{beat(sc, i, .6 + i * 1.2):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
+              f'<div class="ch-val" data-t="{beat(sc, i, .6 + i * 1.2):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;color:{col}">0</div>')
     h += f'<div class="ch-unit">{e(sc.get("unit", ""))}</div>'
     if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.5,ease:'power3.out'}},{t0}+k*.1));
- q('.ch-lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:-60}},{{autoAlpha:1,x:0,duration:.45}},{t0}+.3+k*.25));
- q('.ch-bar').forEach((el,k)=>tl.fromTo(el,{{width:0}},{{width:+el.dataset.w,duration:1.3,ease:'power3.out'}},{t0}+.6+k*.3));
- q('.ch-val').forEach((el,k)=>{{const o={{v:0,x:{X0}}};tl.to(o,{{v:+el.dataset.v,x:+el.dataset.x,duration:1.3,ease:'power3.out',onUpdate:()=>{{el.textContent=fmt(o.v);el.style.left=(o.x+18)+'px'}}}},{t0}+.6+k*.3)}});
+ q('.ch-lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:-60}},{{autoAlpha:1,x:0,duration:.45,ease:'power2.out'}},{t0}+(+el.dataset.t)));
+ q('.ch-bar').forEach((el,k)=>tl.fromTo(el,{{width:0}},{{width:+el.dataset.w,duration:.9,ease:'power3.out'}},{t0}+(+el.dataset.t)));
+ q('.ch-val').forEach((el,k)=>{{const o={{v:0,x:{X0}}};tl.to(o,{{v:+el.dataset.v,x:+el.dataset.x,duration:.9,ease:'power3.out',onUpdate:()=>{{el.textContent=fmt(o.v);el.style.left=(o.x+18)+'px'}}}},{t0}+(+el.dataset.t))}});
 }})();"""
     return h, js
 
@@ -59,16 +66,16 @@ def hl(line):
 def code(sc, sid, t0):
     lines = sc["code"]; n = len(lines); per = min(.55, 2.6 / n)
     h = f'<div class="cd-title a-in">{e(sc["title"])}</div><div class="win a-in"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
-    for i, ln in enumerate(lines): h += f'<div class="ln" data-i="{i}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
+    for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{beat(sc, i, .5 + i * per):.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
     h += '</pre></div>'
     h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 28, "#5a6987")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
     h += f'<div class="out">{e(sc.get("out", ""))}</div><div class="outl">{e(sc.get("out_label", ""))}</div></div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
  const act=document.querySelector(s+' .act');
- q('.ty').forEach((el,i)=>{{const t={t0}+.5+i*{per};tl.fromTo(el,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:{per}*.9,ease:'steps('+Math.min(40,+el.dataset.len)+')'}},t);
-   tl.set(act,{{y:i*62}},t)}});
- const tend={t0}+.5+{n}*{per};
+ q('.ty').forEach((el,i)=>{{const t={t0}+(+el.parentNode.dataset.t);tl.fromTo(el,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:Math.min(.6,{per}*.9),ease:'steps('+Math.min(40,+el.dataset.len)+')'}},t);
+   tl.to(act,{{y:i*62,duration:.3,ease:'power2.out'}},t)}});
+ const tend={t0}+{beat(sc, n, .5 + n * per):.2f};
  tl.fromTo(s+' .cmd',{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},tend);
  tl.fromTo(s+' .out',{{autoAlpha:0,scale:.6}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'}},tend+.4);
  tl.fromTo(s+' .outl',{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},tend+.7);
@@ -89,12 +96,12 @@ def tokens(sc, sid, t0):
     h += f'</div></div><div class="cw-out">{icon("scissors", 32, "#f85050")}<span>{e(sc.get("drop_label", "phần cũ bị đẩy ra ngoài"))}</span></div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.08));
- const ch=q('.chip'); ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(2)'}},{t0}+.4+k*(1.4/ch.length)));
- q('.tkn').forEach(el=>{{const o={{v:0}};tl.to(o,{{v:+el.dataset.n,duration:1.4,ease:'none',onUpdate:()=>{{el.textContent=Math.round(o.v)}}}},{t0}+.4)}});
- const bl=q('.strip i'); bl.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:k<{cap}?.9:.9,duration:.08}},{t0}+1.9+k*(1.6/bl.length)));
- tl.to(s+' .strip',{{x:-{fill - cap}*62,duration:1.0,ease:'power2.inOut'}},{t0}+3.5);
- bl.slice(0,{fill - cap}).forEach(el=>tl.to(el,{{autoAlpha:.15,duration:.6}},{t0}+3.6));
- tl.fromTo(s+' .cw-out',{{autoAlpha:0,x:-20}},{{autoAlpha:1,x:0,duration:.4}},{t0}+3.7);
+ const ch=q('.chip'); ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(2)'}},{t0}+{beat(sc,0,.4):.2f}+k*(1.4/ch.length)));
+ q('.tkn').forEach(el=>{{const o={{v:0}};tl.to(o,{{v:+el.dataset.n,duration:1.4,ease:'none',onUpdate:()=>{{el.textContent=Math.round(o.v)}}}},{t0}+{beat(sc,0,.4):.2f})}});
+ const bl=q('.strip i'); bl.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:k<{cap}?.9:.9,duration:.2}},{t0}+{beat(sc,1,1.9):.2f}+k*(1.4/bl.length)));
+ tl.to(s+' .strip',{{x:-{fill - cap}*62,duration:.9,ease:'power2.inOut'}},{t0}+{beat(sc,2,3.5):.2f});
+ bl.slice(0,{fill - cap}).forEach(el=>tl.to(el,{{autoAlpha:.15,duration:.5}},{t0}+{beat(sc,2,3.5)+.1:.2f}));
+ tl.fromTo(s+' .cw-out',{{autoAlpha:0,x:-20}},{{autoAlpha:1,x:0,duration:.4}},{t0}+{beat(sc,2,3.5)+.2:.2f});
 }})();"""
     return h, js
 
@@ -105,7 +112,7 @@ html,body{margin:0;background:#0a0e1a}
 #stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#e6edf7;
  background:radial-gradient(ellipse 60% 50% at 50% 35%,#0e283e 0%,transparent 70%),radial-gradient(ellipse 40% 45% at 85% 85%,#221438 0%,transparent 70%),#0a0e1a}
 #stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#121a2e 2px,transparent 2px),linear-gradient(90deg,#121a2e 2px,transparent 2px);background-size:60px 60px}
-.slot{position:absolute;inset:0}
+.slot{position:absolute;inset:0}.cam{position:absolute;inset:0;transform-origin:50% 50%}
 .hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;font:700 26px PlexMono,monospace}.hs{color:#facc15}.hch{color:#22d3ee;font-family:Inter,sans-serif;font-size:28px}
 .hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
 .src{position:absolute;right:110px;top:842px;font:600 24px Inter,sans-serif;color:#7c8aa8}
@@ -152,7 +159,8 @@ def page(S, scenes, slot=5.0):
         sid = f"x{n}"; h, j = T[sc["v"]](sc, sid, n * slot)
         hud = f'<div class="hud"><div class="hs">{e(S.get("series", ""))}</div><div class="hch">{e(sc.get("chapter", ""))}</div></div><div class="hl"></div>'
         sub = f'<div class="sub"><span>{e(sc["sub"])}</span></div>' if sc.get("sub") else ""
-        slots += f'<div class="slot clip" id="{sid}" data-start="{n * slot}" data-duration="{slot}" data-track-index="0">{hud}{h}{sub}</div>'; js += j
+        slots += f'<div class="slot clip" id="{sid}" data-start="{n * slot}" data-duration="{slot}" data-track-index="0">{hud}<div class="cam">{h}</div>{sub}</div>'; js += j
+        js += f"tl.fromTo('#{sid} .cam',{{scale:1,x:0,y:0}},{{scale:1.045,x:{(-1) ** n * 18},y:-8,duration:{slot},ease:'sine.inOut'}},{n * slot});"
     return f"""<!doctype html><html lang="{e(S.get('lang', 'vi'))}"><head><meta charset="utf-8"><style>@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}</style></head><body>
 <div id="stage" data-composition-id="expert" data-start="0" data-duration="{len(scenes) * slot}" data-width="1920" data-height="1080">{slots}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
