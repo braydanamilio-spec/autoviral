@@ -1,0 +1,690 @@
+{
+ "_about": "Overlay of expert visuals for render/long/context-windows.vi.json, keyed by flatten() index; 'expect' guards against index drift. Token data measured with tiktoken o200k_base on 2026-12-03.",
+ "3": {
+  "expect": "quote",
+  "v": "chat",
+  "title": "Mỗi lượt, app gửi lại cả cuộc trò chuyện",
+  "history": [
+   "Hợp đồng thuê nhà",
+   "Ý tưởng bài viết",
+   "Sửa lỗi Python"
+  ],
+  "messages": [
+   {
+    "who": "user",
+    "text": "Tóm tắt hợp đồng này giúp tôi."
+   },
+   {
+    "who": "ai",
+    "text": "Hợp đồng có ba phần chính: thời hạn, tiền cọc và điều khoản phạt."
+   },
+   {
+    "who": "user",
+    "text": "Điều khoản phạt là gì?"
+   },
+   {
+    "who": "ai",
+    "text": "Mục 7: trả nhà sớm thì mất một tháng cọc."
+   },
+   {
+    "who": "user",
+    "text": "Còn thời hạn thuê?"
+   }
+  ],
+  "payload": "Gửi cho mô hình ở lượt này",
+  "payload_unit": "tin nhắn được gửi lại"
+ },
+ "5": {
+  "expect": "stat",
+  "v": "chart",
+  "title": "Mỗi mô hình đọc tối đa bao nhiêu token?",
+  "unit": "token / yêu cầu",
+  "max": 1000000,
+  "bars": [
+   {
+    "label": "GPT-4o",
+    "sub": "OpenAI",
+    "value": 128000
+   },
+   {
+    "label": "Claude Sonnet 4",
+    "sub": "Anthropic · mức chuẩn",
+    "value": 200000
+   },
+   {
+    "label": "Gemini 2.5 Pro",
+    "sub": "Google",
+    "value": 1000000
+   }
+  ],
+  "src": "tài liệu model của OpenAI, Anthropic, Google",
+  "verify": [
+   "https://platform.openai.com/docs/models/gpt-4o",
+   "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "https://ai.google.dev/gemini-api/docs/models"
+  ]
+ },
+ "8": {
+  "expect": "flow",
+  "v": "tokens",
+  "no_window": true,
+  "title": "Từ chữ thành số",
+  "sentence": "“Cửa sổ ngữ cảnh đo bằng token.”",
+  "tokenizer": "o200k_base",
+  "tokens": [
+   [
+    "C",
+    34
+   ],
+   [
+    "ửa",
+    60213
+   ],
+   [
+    " s",
+    265
+   ],
+   [
+    "ổ",
+    4511
+   ],
+   [
+    " ng",
+    1657
+   ],
+   [
+    "ữ",
+    9028
+   ],
+   [
+    " cảnh",
+    115564
+   ],
+   [
+    " đo",
+    63358
+   ],
+   [
+    " bằng",
+    58539
+   ],
+   [
+    " token",
+    6602
+   ],
+   [
+    ".",
+    13
+   ]
+  ]
+ },
+ "10": {
+  "expect": "stat",
+  "v": "stack",
+  "title": "Còn bao nhiêu chỗ cho câu trả lời?",
+  "total": 200000,
+  "total_label": "Cửa sổ",
+  "unit": "token",
+  "parts": [
+   {
+    "label": "Tài liệu dán vào",
+    "value": 50000,
+    "color": "#fb923c"
+   },
+   {
+    "label": "Lịch sử chat",
+    "value": 30000,
+    "color": "#a78bfa"
+   },
+   {
+    "label": "Còn lại cho câu trả lời",
+    "value": 120000,
+    "color": "#4ade80"
+   }
+  ],
+  "equation": "200K − 50K − 30K = 120K",
+  "src": "ví dụ tính; định nghĩa cửa sổ: docs.anthropic.com/en/docs/build-with-claude/context-windows"
+ },
+ "11": {
+  "expect": "points",
+  "v": "tokgroups",
+  "title": "Cái gì tốn nhiều token?",
+  "groups": [
+   [
+    "the",
+    [
+     [
+      "the",
+      3086
+     ]
+    ]
+   ],
+   [
+    "tokenization",
+    [
+     [
+      "token",
+      10346
+     ],
+     [
+      "ization",
+      2860
+     ]
+    ]
+   ],
+   [
+    "Nguyễn",
+    [
+     [
+      "Ng",
+      22602
+     ],
+     [
+      "uyễn",
+      131125
+     ]
+    ]
+   ],
+   [
+    "3.14159265",
+    [
+     [
+      "3",
+      18
+     ],
+     [
+      ".",
+      13
+     ],
+     [
+      "141",
+      16926
+     ],
+     [
+      "592",
+      40146
+     ],
+     [
+      "65",
+      3898
+     ]
+    ]
+   ],
+   [
+    "😀👍",
+    [
+     [
+      "😀",
+      84083
+     ],
+     [
+      "👍",
+      82514
+     ]
+    ]
+   ],
+   [
+    "for i in range(10):",
+    [
+     [
+      "for",
+      1938
+     ],
+     [
+      " i",
+      575
+     ],
+     [
+      " in",
+      306
+     ],
+     [
+      " range",
+      3352
+     ],
+     [
+      "(",
+      7
+     ],
+     [
+      "10",
+      702
+     ],
+     [
+      "):",
+      3127
+     ]
+    ]
+   ]
+  ],
+  "src": "Đo bằng tiktoken, bộ mã o200k_base"
+ },
+ "12": {
+  "expect": "compare",
+  "v": "chart",
+  "title": "Cùng một ý, mỗi ngôn ngữ tốn bao nhiêu token?",
+  "unit": "token (o200k_base)",
+  "max": 24,
+  "bars": [
+   {
+    "label": "Tiếng Anh",
+    "value": 16
+   },
+   {
+    "label": "Tiếng Bồ Đào Nha",
+    "value": 18
+   },
+   {
+    "label": "Tiếng Đức",
+    "value": 19
+   },
+   {
+    "label": "Tiếng Việt",
+    "value": 20
+   },
+   {
+    "label": "Tiếng Pháp",
+    "value": 20
+   }
+  ],
+  "src": "tự đo bằng tiktoken; câu “Mô hình không nhớ cuộc trò chuyện…” ở 5 ngôn ngữ",
+  "sentences": {
+   "en": "The model does not remember your chat. The app resends everything each turn.",
+   "vi": "Mô hình không nhớ cuộc trò chuyện. Ứng dụng gửi lại mọi thứ mỗi lượt.",
+   "de": "Das Modell erinnert sich nicht an deinen Chat. Die App sendet bei jeder Runde alles erneut.",
+   "fr": "Le modèle ne se souvient pas de ta conversation. L’app renvoie tout à chaque tour.",
+   "pt": "O modelo não lembra da sua conversa. O app reenvia tudo a cada turno."
+  }
+ },
+ "13": {
+  "expect": "meter",
+  "v": "donut",
+  "title": "Một ngân sách chung",
+  "total": 200000,
+  "unit": "token",
+  "parts": [
+   {
+    "label": "Chỉ dẫn của app",
+    "value": 5000
+   },
+   {
+    "label": "Tài liệu",
+    "value": 50000
+   },
+   {
+    "label": "Lịch sử chat",
+    "value": 30000
+   },
+   {
+    "label": "Câu trả lời đang viết",
+    "value": 15000
+   },
+   {
+    "label": "Còn trống",
+    "value": 100000,
+    "color": "#2a3654"
+   }
+  ],
+  "caption": "Ví dụ: mọi thứ tính chung vào 200K",
+  "src": "docs.anthropic.com/en/docs/build-with-claude/context-windows"
+ },
+ "17": {
+  "expect": "stat",
+  "v": "line",
+  "title": "Văn bản gấp đôi, phần việc gấp bốn",
+  "x_label": "Độ dài văn bản (nghìn token)",
+  "y_label": "Khối lượng tính (tương đối)",
+  "x_max": 8,
+  "y_max": 64,
+  "series": [
+   {
+    "label": "Tăng tuyến tính",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      16
+     ],
+     [
+      3,
+      24
+     ],
+     [
+      4,
+      32
+     ],
+     [
+      5,
+      40
+     ],
+     [
+      6,
+      48
+     ],
+     [
+      7,
+      56
+     ],
+     [
+      8,
+      64
+     ]
+    ],
+    "color": "#5a6987"
+   },
+   {
+    "label": "Attention cơ bản: n²",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      5,
+      25
+     ],
+     [
+      6,
+      36
+     ],
+     [
+      7,
+      49
+     ],
+     [
+      8,
+      64
+     ]
+    ],
+    "color": "#f472b6"
+   }
+  ],
+  "src": "arxiv.org/abs/1706.03762"
+ },
+ "22": {
+  "expect": "meter",
+  "v": "tokens",
+  "title": "Cuộc chat đầy dần",
+  "sentence": "“Luôn trả lời bằng 3 gạch đầu dòng. Giải thích token. Thêm ví dụ. Sửa lại đoạn 2.”",
+  "tokenizer": "o200k_base",
+  "tokens": [
+   [
+    "Lu",
+    52700
+   ],
+   [
+    "ôn",
+    15835
+   ],
+   [
+    " trả",
+    119617
+   ],
+   [
+    " lời",
+    105999
+   ],
+   [
+    " bằng",
+    58539
+   ],
+   [
+    " ",
+    220
+   ],
+   [
+    "3",
+    18
+   ],
+   [
+    " g",
+    329
+   ],
+   [
+    "ạch",
+    60181
+   ],
+   [
+    " đầu",
+    34692
+   ],
+   [
+    " dòng",
+    132011
+   ],
+   [
+    ".",
+    13
+   ],
+   [
+    " Gi",
+    15507
+   ],
+   [
+    "ải",
+    20048
+   ],
+   [
+    " thích",
+    85293
+   ],
+   [
+    " token",
+    6602
+   ],
+   [
+    ".",
+    13
+   ],
+   [
+    " Th",
+    748
+   ],
+   [
+    "êm",
+    14562
+   ],
+   [
+    " ví",
+    14663
+   ],
+   [
+    " dụ",
+    27193
+   ],
+   [
+    ".",
+    13
+   ],
+   [
+    " S",
+    336
+   ],
+   [
+    "ửa",
+    60213
+   ],
+   [
+    " lại",
+    31640
+   ],
+   [
+    " đoạn",
+    144356
+   ],
+   [
+    " ",
+    220
+   ],
+   [
+    "2",
+    17
+   ],
+   [
+    ".",
+    13
+   ]
+  ],
+  "window": 27,
+  "window_label": "Cửa sổ ngữ cảnh (giới hạn)",
+  "drop_label": "Chạm giới hạn: phần đầu bị đẩy ra, kể cả chỉ dẫn ban đầu"
+ },
+ "25": {
+  "expect": "flow",
+  "v": "line",
+  "title": "40 lượt chat: gửi lại cả hợp đồng hay chỉ bản tóm tắt",
+  "x_label": "Số lượt hỏi",
+  "y_label": "Token đầu vào cộng dồn",
+  "x_max": 40,
+  "y_max": 800000,
+  "series": [
+   {
+    "label": "Gửi lại hợp đồng 20K",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      4,
+      80000
+     ],
+     [
+      8,
+      160000
+     ],
+     [
+      12,
+      240000
+     ],
+     [
+      16,
+      320000
+     ],
+     [
+      20,
+      400000
+     ],
+     [
+      24,
+      480000
+     ],
+     [
+      28,
+      560000
+     ],
+     [
+      32,
+      640000
+     ],
+     [
+      36,
+      720000
+     ],
+     [
+      40,
+      800000
+     ]
+    ],
+    "color": "#f85050"
+   },
+   {
+    "label": "Gửi bản tóm tắt 2K",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      4,
+      8000
+     ],
+     [
+      8,
+      16000
+     ],
+     [
+      12,
+      24000
+     ],
+     [
+      16,
+      32000
+     ],
+     [
+      20,
+      40000
+     ],
+     [
+      24,
+      48000
+     ],
+     [
+      28,
+      56000
+     ],
+     [
+      32,
+      64000
+     ],
+     [
+      36,
+      72000
+     ],
+     [
+      40,
+      80000
+     ]
+    ],
+    "color": "#4ade80"
+   }
+  ],
+  "src": "giả định: hợp đồng 20.000 token, tóm tắt 2.000 token"
+ },
+ "30": {
+  "expect": "flow",
+  "v": "chat",
+  "title": "Tóm tắt rồi bắt đầu lại",
+  "history": [
+   "Hợp đồng thuê nhà (dài)",
+   "Ý tưởng bài viết"
+  ],
+  "messages": [
+   {
+    "who": "user",
+    "text": "Tóm tắt các quyết định và dữ kiện đến giờ, dưới 200 từ."
+   },
+   {
+    "who": "ai",
+    "text": "Tóm tắt: thuê 12 tháng; cọc 2 tháng; trả nhà sớm mất 1 tháng cọc."
+   },
+   {
+    "who": "note",
+    "text": "→ Mở chat mới, chỉ dán bản tóm tắt này."
+   }
+  ]
+ }
+}

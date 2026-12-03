@@ -119,7 +119,7 @@ html,body{margin:0;background:#0a0e1a}
 
 JS = """
 const D=%s; const tl=gsap.timeline({paused:true}); const A=%s/3;
-D.forEach((d,i)=>{const t0=i*%s, s='#s'+i; const $=q=>[...document.querySelectorAll(s+' '+q)];
+D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i; const $=q=>[...document.querySelectorAll(s+' '+q)];
   tl.fromTo(s+' .hud',{autoAlpha:0},{autoAlpha:1,duration:.3},t0);
   $('.a-t').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:-30},{autoAlpha:d.v==='chapter'?.16:1,y:0,duration:A},t0));
   $('.a-card').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:40,scale:.96},{autoAlpha:1,y:0,scale:1,duration:A,ease:'power3.out'},t0+k*.2));
@@ -133,22 +133,39 @@ D.forEach((d,i)=>{const t0=i*%s, s='#s'+i; const $=q=>[...document.querySelector
   const segs=$('.a-seg'); segs.forEach((el,k)=>tl.fromTo(el,{opacity:.12},{opacity:el.dataset.on==='1'?.95:.12,duration:.15},t0+.2+k*(1.1/segs.length)));
   $('.mpct').forEach(el=>{const o={v:0};tl.to(o,{v:+el.dataset.pct,duration:1.2,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'%%'}},t0+.2)});
 });
-window.__timelines=window.__timelines||{}; window.__timelines.hero=tl;
 """
 
 def main():
+    """build.py SCRIPT.json OUTDIR [--durs DURS.json]   DURS = {"durs": [...]} from render_long (HF_DURS_OUT); without it every slot is 2 s (preview)."""
     src, out = sys.argv[1], sys.argv[2]; S = json.load(open(src)); items = RL.flatten(S)
+    durs = json.load(open(sys.argv[sys.argv.index("--durs") + 1]))["durs"] if "--durs" in sys.argv else [SLOT] * len(items)
+    durs = [round(d * FPS) / FPS for d in durs]                     # whole frames, same as render_long's nfr
+    starts = [sum(durs[:i]) for i in range(len(durs))]
+    ov_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "visuals", os.path.basename(src))
+    OV = json.load(open(ov_path)) if os.path.exists(ov_path) else {}
+    import expert as X
     os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
     shutil.copy(os.path.join(os.path.dirname(RL.__file__), "assets", "fonts", "IBMPlexMono-Bold.ttf"), os.path.join(out, "assets", "fonts"))
-    sel = [(i, sc) for i, sc in enumerate(items) if sc["v"] in RL.P]; slots = ""
-    for n, (i, sc) in enumerate(sel):
-        slots += f'<div class="slot clip" id="s{n}" data-start="{n * SLOT}" data-duration="{SLOT}" data-track-index="0">{hud(S, sc)}{body(sc)}</div>'
-    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}</style></head><body>
-<div id="stage" data-composition-id="hero" data-start="0" data-duration="{len(sel) * SLOT}" data-width="1920" data-height="1080">{slots}
+    slots, xjs, kinds, used = "", "", [], []
+    for i, sc in enumerate(items):
+        v = OV.get(str(i)); t0 = starts[i]
+        if v and v.get("expect") not in (None, sc["v"]): print(f"WARN overlay {i}: expected {v['expect']}, script has {sc['v']} -> ignored"); v = None
+        if v:
+            h, j = X.T[v["v"]](dict(v, _dur=durs[i]), f"s{i}", t0); xjs += j; kinds.append({"v": "expert"}); used.append(i)
+        else:
+            h = body(sc); kinds.append({"v": sc["v"]})
+        slots += f'<div class="slot clip" id="s{i}" data-start="{t0:.4f}" data-duration="{durs[i]:.4f}" data-track-index="0">{hud(S, sc)}<div class="cam">{h}</div></div>'
+    page = f"""<!doctype html><html lang="{e(S['lang'])}"><head><meta charset="utf-8"><style>@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}{X.CSS.split('/* chart */', 1)[1]}.cam{{position:absolute;inset:0;transform-origin:50% 50%}}.src{{position:absolute;left:130px;top:254px;font:600 24px Inter,sans-serif;color:#7c8aa8}}</style></head><body>
+<div id="stage" data-composition-id="hero" data-start="0" data-duration="{sum(durs):.4f}" data-width="1920" data-height="1080">{slots}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script>{JS % (json.dumps([{"v": sc["v"]} for _, sc in sel]), ANIM, SLOT)}</script></div></body></html>"""
+<script>const STARTS={json.dumps(starts)},DURS={json.dumps(durs)};const fmt=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?Math.round(v/1e3)+'K':Math.round(v)+'';
+{JS % (json.dumps(kinds), ANIM)}
+{xjs}
+STARTS.forEach((t,i)=>tl.fromTo('#s'+i+' .cam',{{scale:1,x:0,y:0}},{{scale:1.04,x:(i%2?-16:16),y:-6,duration:DURS[i],ease:'sine.inOut'}},t));
+window.__timelines=window.__timelines||{{}}; window.__timelines.hero=tl;
+const m=location.hash.match(/t=([\\d.]+)/);if(m)tl.seek(+m[1]);</script></div></body></html>"""
     open(os.path.join(out, "index.html"), "w").write(page)
-    json.dump({"slot": SLOT, "fps": FPS, "anim": ANIM, "scenes": [i for i, _ in sel]}, open(os.path.join(out, "manifest.json"), "w"))
-    print(f"hf_scenes: {len(sel)} scenes of {len(items)} -> {out}/index.html ({len(sel) * SLOT:.0f}s composition)")
+    json.dump({"fps": FPS, "durs": durs, "expert": used}, open(os.path.join(out, "manifest.json"), "w"))
+    print(f"hf_scenes: {len(items)} scenes ({len(used)} expert visuals: {used}) -> {out}/index.html ({sum(durs):.1f}s)")
 
 if __name__ == "__main__": main()

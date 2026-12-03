@@ -20,7 +20,7 @@ def icon(name, size=40, color="currentColor"):
 
 def beat(sc, k, default):
     """Beat k (seconds from scene start) from the scene JSON `beats` list, else the template default."""
-    b = sc.get("beats") or []
+    b = [x for x in (sc.get("beats") or []) if isinstance(x, (int, float))]   # word-anchor beats (strings) are for render_long, ignored here
     return float(b[k]) if k < len(b) else default
 
 def fmt(v, unit):
@@ -31,6 +31,7 @@ def fmt(v, unit):
 # ---------------- chart (horizontal bars) ----------------
 def chart(sc, sid, t0):
     rows = sc["bars"]; vmax = sc.get("max") or max(r["value"] for r in rows); n = len(rows)
+    D = sc.get("_dur", 5.0); step = min(1.2, D * .55 / max(1, len(rows)))
     X0, X1, Y0 = 640, 1590, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
     h = f'<div class="ch-title a-in">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
     for k in range(5):
@@ -38,11 +39,12 @@ def chart(sc, sid, t0):
         h += f'<div class="ch-grid" style="left:{x:.0f}px"></div><div class="ch-tick" style="left:{x - 100:.0f}px">{e(fmt(vmax * k / 4, sc.get("unit", "")))}</div>'
     for i, r in enumerate(rows):
         y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
-        h += (f'<div class="ch-lab" data-t="{beat(sc, i, .6 + i * 1.2) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px"><span class="ch-ico" style="border-color:{col};color:{col}">{icon(r.get("icon", "message-square"), 40, col)}</span>'
+        mark = (f'<span class="ch-ico" style="border-color:{col};color:{col}">' + icon(r["icon"], 40, col) + '</span>') if r.get("icon") else f'<span class="ch-dot" style="background:{col}"></span>'
+        h += (f'<div class="ch-lab" data-t="{beat(sc, i, .6 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
               f'<span><b>{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
-              f'<div class="ch-bar" data-t="{beat(sc, i, .6 + i * 1.2):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
-              f'<div class="ch-val" data-t="{beat(sc, i, .6 + i * 1.2):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;color:{col}">0</div>')
+              f'<div class="ch-bar" data-t="{beat(sc, i, .6 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
+              f'<div class="ch-val" data-t="{beat(sc, i, .6 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;color:{col}">0</div>')
     h += f'<div class="ch-unit">{e(sc.get("unit", ""))}</div>'
     if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
@@ -64,7 +66,7 @@ def hl(line):
     return out + e(line[pos:])
 
 def code(sc, sid, t0):
-    lines = sc["code"]; n = len(lines); per = min(.55, 2.6 / n)
+    lines = sc["code"]; n = len(lines); per = min(.55, sc.get("_dur", 5.0) * .5 / n)
     h = f'<div class="cd-title a-in">{e(sc["title"])}</div><div class="win a-in"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
     for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{beat(sc, i, .5 + i * per):.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
     h += '</pre></div>'
@@ -90,6 +92,10 @@ def tokens(sc, sid, t0):
         col = PAL[i % len(PAL)]
         h += f'<div class="chip" style="border-color:{col};background:{col}22"><b>{e(t.replace(" ", "·"))}</b><i style="color:{col}">{tid}</i></div>'
     h += f'</div><div class="tk-count a-in"><span class="tkn" data-n="{len(toks)}">0</span> token · {e(sc.get("tokenizer", ""))}</div>'
+    if sc.get("no_window"): return h, f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.08));
+ const ch=q('.chip'),D={sc.get('_dur',5.0)};ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.35,ease:'back.out(2)'}},{t0}+.4+k*(D*.6/ch.length)));
+ q('.tkn').forEach(el=>{{const o={{v:0}};tl.to(o,{{v:+el.dataset.n,duration:D*.6,ease:'none',onUpdate:()=>{{el.textContent=Math.round(o.v)}}}},{t0}+.4)}});}})();"""
     cap = sc.get("window", 27); fill = cap + 8
     h += f'<div class="cw-lab a-in">{icon("layers", 36, "#22d3ee")}<span>{e(sc.get("window_label", "Cửa sổ ngữ cảnh"))}</span></div><div class="cw"><div class="strip">'
     for k in range(fill): h += f'<i style="background:{PAL[k % len(PAL)]}"></i>'
@@ -98,10 +104,10 @@ def tokens(sc, sid, t0):
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.08));
  const ch=q('.chip'); ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(2)'}},{t0}+{beat(sc,0,.4):.2f}+k*(1.4/ch.length)));
  q('.tkn').forEach(el=>{{const o={{v:0}};tl.to(o,{{v:+el.dataset.n,duration:1.4,ease:'none',onUpdate:()=>{{el.textContent=Math.round(o.v)}}}},{t0}+{beat(sc,0,.4):.2f})}});
- const bl=q('.strip i'); bl.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:k<{cap}?.9:.9,duration:.2}},{t0}+{beat(sc,1,1.9):.2f}+k*(1.4/bl.length)));
- tl.to(s+' .strip',{{x:-{fill - cap}*62,duration:.9,ease:'power2.inOut'}},{t0}+{beat(sc,2,3.5):.2f});
- bl.slice(0,{fill - cap}).forEach(el=>tl.to(el,{{autoAlpha:.15,duration:.5}},{t0}+{beat(sc,2,3.5)+.1:.2f}));
- tl.fromTo(s+' .cw-out',{{autoAlpha:0,x:-20}},{{autoAlpha:1,x:0,duration:.4}},{t0}+{beat(sc,2,3.5)+.2:.2f});
+ const bl=q('.strip i'); bl.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:k<{cap}?.9:.9,duration:.2}},{t0}+{beat(sc,1,sc.get('_dur',5.0)*.38):.2f}+k*(1.4/bl.length)));
+ tl.to(s+' .strip',{{x:-{fill - cap}*62,duration:.9,ease:'power2.inOut'}},{t0}+{beat(sc,2,sc.get('_dur',5.0)*.7):.2f});
+ bl.slice(0,{fill - cap}).forEach(el=>tl.to(el,{{autoAlpha:.15,duration:.5}},{t0}+{beat(sc,2,sc.get('_dur',5.0)*.7)+.1:.2f}));
+ tl.fromTo(s+' .cw-out',{{autoAlpha:0,x:-20}},{{autoAlpha:1,x:0,duration:.4}},{t0}+{beat(sc,2,sc.get('_dur',5.0)*.7)+.2:.2f});
 }})();"""
     return h, js
 
@@ -123,7 +129,7 @@ html,body{margin:0;background:#0a0e1a}
 .ch-grid{position:absolute;top:300px;height:520px;width:2px;background:#1a2640}
 .ch-tick{position:absolute;top:826px;width:200px;text-align:center;font:700 26px PlexMono,monospace;color:#7c8aa8}
 .ch-lab{position:absolute;left:130px;width:490px;white-space:nowrap;display:flex;align-items:center;gap:22px}
-.ch-ico{flex:0 0 76px;height:76px;border:3px solid;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#0a0e1a}
+.ch-dot{flex:0 0 22px;height:22px;border-radius:50%}.ch-ico{flex:0 0 76px;height:76px;border:3px solid;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#0a0e1a}
 .ch-lab b{display:block;font-size:40px;font-weight:800;line-height:1.1}.ch-lab i{display:block;font-style:normal;font-size:26px;color:#7c8aa8;margin-top:4px}
 .ch-track{position:absolute;border-radius:14px;background:#141e36}
 .ch-bar{position:absolute;border-radius:14px;box-shadow:0 0 30px #22d3ee33}
@@ -175,3 +181,143 @@ if __name__ == "__main__":
     shutil.copy(os.path.join(HERE, "..", "assets", "fonts", "IBMPlexMono-Bold.ttf"), os.path.join(out, "assets", "fonts"))
     open(os.path.join(out, "index.html"), "w").write(page(S, S["scenes"], S.get("slot", 5.0)))
     print("expert sample ->", out)
+
+# ---------------- token groups (several words, each split into real tokens) ----------------
+def tokgroups(sc, sid, t0):
+    h = f'<div class="tk-title a-in">{e(sc["title"])}</div><div class="tg">'
+    for g, (word, toks) in enumerate(sc["groups"]):
+        col = PAL[g % len(PAL)]
+        h += f'<div class="tgr a-g"><div class="tgw" style="color:{col}">{e(word)}</div><div class="tgc">'
+        h += "".join(f'<span class="chip sm" style="border-color:{col};background:{col}22"><b>{e(t.replace(" ", "·"))}</b><i style="color:{col}">{tid}</i></span>' for t, tid in toks)
+        h += f'</div><div class="tgn" style="color:{col}">{len(toks)}</div></div>'
+    h += f'</div><div class="src">{e(sc.get("src", ""))}</div>'
+    D = sc.get("_dur", 5.0); n = len(sc["groups"])
+    js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
+ q('.a-g').forEach((el,k)=>{{const t={t0}+.4+k*{min(1.2, D * .7 / n):.2f};tl.fromTo(el,{{autoAlpha:0,x:-50}},{{autoAlpha:1,x:0,duration:.4,ease:'power2.out'}},t);
+   [...el.querySelectorAll('.chip')].forEach((c,j)=>tl.fromTo(c,{{autoAlpha:0,scale:.7}},{{autoAlpha:1,scale:1,duration:.3,ease:'back.out(2)'}},t+.2+j*.12))}});}})();"""
+    return h, js
+
+# ---------------- donut (shares of a whole) ----------------
+def donut(sc, sid, t0):
+    parts = sc["parts"]; tot = sc.get("total") or sum(p["value"] for p in parts); R, C = 230, 2 * 3.14159265 * 230
+    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><svg class="dn" viewBox="0 0 600 600"><circle cx="300" cy="300" r="{R}" fill="none" stroke="#141e36" stroke-width="90"/>'
+    acc = 0
+    for i, p in enumerate(parts):
+        L = C * p["value"] / tot; col = p.get("color") or PAL[i % len(PAL)]
+        h += f'<circle class="seg" data-l="{L:.1f}" cx="300" cy="300" r="{R}" fill="none" stroke="{col}" stroke-width="90" stroke-dasharray="0 {C:.1f}" transform="rotate({-90 + 360 * acc / tot:.2f} 300 300)"/>'
+        acc += p["value"]
+    h += f'</svg><div class="dn-c"><b>{e(fmt(tot, ""))}</b><span>{e(sc.get("unit", ""))}</span></div><div class="lg">'
+    for i, p in enumerate(parts):
+        col = p.get("color") or PAL[i % len(PAL)]
+        h += f'<div class="lgi"><i style="background:{col}"></i><span>{e(p["label"])}</span><b style="color:{col}">{e(fmt(p["value"], ""))}</b></div>'
+    h += "</div>" + (f'<div class="dn-cap a-in">{e(sc["caption"])}</div>' if sc.get("caption") else "") + (f'<div class="src">Nguồn: {e(sc["src"])}</div>' if sc.get("src") else "")
+    D = sc.get("_dur", 5.0); n = len(parts); step = min(1.2, D * .6 / n)
+    js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
+ tl.fromTo(s+' .dn',{{autoAlpha:0,scale:.85,rotation:-30}},{{autoAlpha:1,scale:1,rotation:0,duration:.6,ease:'power3.out'}},{t0}+.1);
+ tl.fromTo(s+' .dn-c',{{autoAlpha:0}},{{autoAlpha:1,duration:.4}},{t0}+.3);
+ q('.seg').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dasharray':el.dataset.l+' {C:.1f}'}},duration:.6,ease:'power2.out'}},{t0}+{beat(sc,0,.5):.2f}+k*{step:.2f}));
+ q('.lgi').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:30}},{{autoAlpha:1,x:0,duration:.4}},{t0}+{beat(sc,0,.5):.2f}+k*{step:.2f}));
+}})();"""
+    return h, js
+
+# ---------------- line (trend; axes from 0) ----------------
+def line(sc, sid, t0):
+    X0, X1, Y0, Y1 = 260, 1640, 300, 800; xs = [x for s in sc["series"] for x, _ in s["points"]]; xmax = sc.get("x_max") or max(xs)
+    ymax = sc.get("y_max") or max(y for s in sc["series"] for _, y in s["points"])
+    px = lambda x: X0 + (X1 - X0) * x / xmax; py = lambda y: Y1 - (Y1 - Y0) * y / ymax
+    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><svg class="ln-svg" viewBox="0 0 1920 1080">'
+    for k in range(5):
+        y = Y0 + (Y1 - Y0) * k / 4; h += f'<line x1="{X0}" x2="{X1}" y1="{y}" y2="{y}" stroke="#1a2640" stroke-width="2"/>'
+        h += f'<text x="{X0 - 20}" y="{y + 9}" text-anchor="end" class="ax">{e(fmt(ymax * (4 - k) / 4, ""))}</text>'
+    for k in range(5):
+        x = X0 + (X1 - X0) * k / 4; h += f'<text x="{x}" y="{Y1 + 44}" text-anchor="middle" class="ax">{e(fmt(xmax * k / 4, ""))}</text>'
+    h += f'<line x1="{X0}" x2="{X1}" y1="{Y1}" y2="{Y1}" stroke="#5a6987" stroke-width="3"/><line x1="{X0}" x2="{X0}" y1="{Y0}" y2="{Y1}" stroke="#5a6987" stroke-width="3"/>'
+    for i, sr in enumerate(sc["series"]):
+        col = sr.get("color") or PAL[i % len(PAL)]; pts = " ".join(f"{px(x):.1f},{py(y):.1f}" for x, y in sr["points"])
+        lx, ly = sr["points"][-1]
+        h += f'<polyline class="pl" pathLength="1000" points="{pts}" fill="none" stroke="{col}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/>'
+        h += f'<text class="lab" x="{min(px(lx), X1) - 10}" y="{py(ly) - 22}" text-anchor="end" fill="{col}">{e(sr["label"])}</text>'
+    h += f'</svg><div class="ax-x">{e(sc.get("x_label", ""))}</div><div class="ax-y">{e(sc.get("y_label", ""))}</div>'
+    if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
+    D = sc.get("_dur", 5.0); step = min(1.6, D * .5 / len(sc["series"]))
+    js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
+ q('.pl').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dashoffset':0}},duration:{min(1.8, D * .35):.2f},ease:'power1.inOut'}},{t0}+{beat(sc,0,.5):.2f}+k*{step:.2f}));
+ q('.lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.4}},{t0}+{beat(sc,0,.5):.2f}+k*{step:.2f}+{min(1.8, D * .35):.2f}));
+}})();"""
+    return h, js
+
+# ---------------- stack (budget arithmetic: total split into parts, remainder highlighted) ----------------
+def stack(sc, sid, t0):
+    tot = sc["total"]; X0, X1 = 150, 1770; W = X1 - X0
+    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><div class="st-total a-in">{e(sc.get("total_label", ""))}: <b>{e(fmt(tot, ""))}</b> {e(sc.get("unit", ""))}</div><div class="st-bar">'
+    x = 0
+    for i, p in enumerate(sc["parts"]):
+        col = p.get("color") or PAL[i % len(PAL)]; w = W * p["value"] / tot
+        h += f'<div class="st-p" style="left:{x:.0f}px;width:{w:.0f}px;background:{col}"><span>{e(fmt(p["value"], ""))}</span></div><div class="st-l" style="left:{x:.0f}px;width:{max(w, 240):.0f}px;color:{col}">{e(p["label"])}</div>'
+        x += w
+    h += f'</div><div class="st-eq a-eq">{e(sc.get("equation", ""))}</div>' + (f'<div class="src">Nguồn: {e(sc["src"])}</div>' if sc.get("src") else "")
+    D = sc.get("_dur", 5.0); n = len(sc["parts"]); step = min(1.2, D * .55 / n)
+    js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.15));
+ q('.st-p').forEach((el,k)=>tl.fromTo(el,{{scaleX:0,transformOrigin:'left'}},{{scaleX:1,duration:.55,ease:'power3.out'}},{t0}+{beat(sc,0,.6):.2f}+k*{step:.2f}));
+ q('.st-l').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},{t0}+{beat(sc,0,.6):.2f}+k*{step:.2f}+.2));
+ tl.fromTo(s+' .a-eq',{{autoAlpha:0,scale:.9}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.6)'}},{t0}+{beat(sc,0,.6):.2f}+{n}*{step:.2f}+.2);
+}})();"""
+    return h, js
+
+# ---------------- chat app mock (generic chat layout: sidebar, thread, composer) + "what the app sends" panel ----------------
+def chat(sc, sid, t0):
+    msgs = sc["messages"]
+    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><div class="app a-in"><div class="side"><div class="nb">+ {e(sc.get("new_chat", "Chat mới"))}</div>'
+    h += "".join(f'<div class="hist{" on" if k == 0 else ""}">{e(t)}</div>' for k, t in enumerate(sc.get("history", [])))
+    h += f'</div><div class="main"><div class="top">{e(sc.get("app_label", "Ứng dụng chat (minh hoạ)"))}</div><div class="thread">'
+    for m in msgs: h += f'<div class="msg {m["who"]}"><span>{e(m["text"])}</span></div>'
+    h += f'</div><div class="comp"><span>{e(sc.get("composer", "Nhắn tin…"))}</span><b>↑</b></div></div></div>'
+    if sc.get("payload"):
+        h += f'<div class="pay a-in"><div class="pt">{icon("file-text", 30, "#facc15")}<span>{e(sc["payload"])}</span></div><div class="pl2">'
+        h += "".join(f'<div class="pi {m["who"]}">{e(m["text"][:34] + ("…" if len(m["text"]) > 34 else ""))}</div>' for m in msgs if m["who"] == "user" or m["who"] == "ai")
+        h += f'</div><div class="pn"><span class="pc">0</span> {e(sc.get("payload_unit", "tin nhắn gửi lại"))}</div></div>'
+    D = sc.get("_dur", 5.0); n = len(msgs); step = min(1.1, D * .7 / n)
+    js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
+ const pi=q('.pi'),pc=document.querySelector(s+' .pc');
+ q('.msg').forEach((el,k)=>{{const t={t0}+{beat(sc,0,.6):.2f}+k*{step:.2f};tl.fromTo(el,{{autoAlpha:0,y:30}},{{autoAlpha:1,y:0,duration:.4,ease:'power2.out'}},t);
+   if(pi[k]){{tl.fromTo(pi[k],{{autoAlpha:0,x:-40}},{{autoAlpha:1,x:0,duration:.35}},t+.25);if(pc){{const o={{v:k}};tl.to(o,{{v:k+1,duration:.3,onUpdate:()=>{{pc.textContent=Math.round(o.v)}}}},t+.25)}}}}}});
+}})();"""
+    return h, js
+
+T.update({"tokgroups": tokgroups, "donut": donut, "line": line, "stack": stack, "chat": chat})
+CSS += """
+.tg{position:absolute;left:110px;right:110px;top:300px;display:flex;flex-direction:column;gap:14px}
+.tgr{display:flex;align-items:center;gap:30px;border:2px solid #1f2d4d;border-radius:20px;background:#0c1426cc;padding:10px 26px;height:78px}
+.tgw{flex:0 0 480px;font:800 44px PlexMono,monospace;white-space:nowrap;overflow:hidden}.tgc{flex:1;display:flex;gap:12px;flex-wrap:nowrap}.tgn{font:900 60px Inter,sans-serif;width:90px;text-align:right}
+.chip.sm{padding:4px 14px}.chip.sm b{font-size:36px}.chip.sm i{font-size:24px}
+.dn{position:absolute;left:170px;top:230px;width:600px;height:600px}.dn-c{position:absolute;left:170px;top:230px;width:600px;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dn-c b{font:900 110px Inter,sans-serif}.dn-c span{font:700 30px PlexMono,monospace;color:#7c8aa8}
+.lg{position:absolute;left:880px;right:110px;top:300px;display:flex;flex-direction:column;gap:30px}.lgi{display:flex;align-items:center;gap:24px;font:700 46px Inter,sans-serif}
+.lgi i{width:36px;height:36px;border-radius:10px;display:block;flex:0 0 36px}.lgi span{flex:1}.lgi b{font:900 56px Inter,sans-serif}
+.dn-cap{position:absolute;left:880px;right:110px;top:690px;font:800 40px/1.3 Inter,sans-serif;color:#facc15}
+.ln-svg{position:absolute;inset:0;width:1920px;height:1080px}.ax{font:700 26px PlexMono,monospace;fill:#7c8aa8}.lab{font:800 38px Inter,sans-serif}
+.ax-x{position:absolute;left:260px;right:280px;top:860px;text-align:center;font:700 28px Inter,sans-serif;color:#9aa8c4}.ax-y{position:absolute;left:110px;top:250px;font:700 28px Inter,sans-serif;color:#9aa8c4}
+.st-total{position:absolute;right:150px;top:150px;font:700 36px Inter,sans-serif;color:#9aa8c4}.st-total b{color:#22d3ee;font-size:52px}
+.st-bar{position:absolute;left:150px;width:1620px;top:330px;height:170px;border-radius:24px;background:#141e36}
+.st-p{position:absolute;top:0;height:170px;border-radius:24px;display:flex;align-items:center;justify-content:center;font:900 64px Inter,sans-serif;color:#0a0e1a;box-shadow:inset -4px 0 0 #0a0e1a}
+.st-l{position:absolute;top:200px;font:800 38px/1.2 Inter,sans-serif}
+.st-eq{position:absolute;left:0;right:0;top:640px;text-align:center;font:900 80px PlexMono,monospace;color:#facc15;text-shadow:0 0 40px #facc1544}
+.app{position:absolute;left:90px;top:230px;width:1100px;height:650px;border:3px solid #2a3654;border-radius:22px;background:#171717;display:flex;overflow:hidden}
+.side{width:260px;background:#0f0f0f;padding:20px 16px;display:flex;flex-direction:column;gap:10px}.nb{font:700 26px Inter,sans-serif;color:#e6edf7;border:2px solid #333;border-radius:12px;padding:10px 14px}
+.hist{font:600 24px Inter,sans-serif;color:#9aa0a6;padding:8px 12px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hist.on{background:#262626;color:#e6edf7}
+.main{flex:1;display:flex;flex-direction:column}.top{height:60px;display:flex;align-items:center;padding:0 26px;font:700 26px Inter,sans-serif;color:#9aa0a6;border-bottom:1px solid #262626}
+.thread{flex:1;padding:20px 40px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.msg{display:flex}.msg span{font:500 30px/1.35 Inter,sans-serif;max-width:620px}.msg.user{justify-content:flex-end}.msg.user span{background:#2f2f2f;border-radius:24px;padding:12px 22px}
+.msg.ai span{color:#ececec;padding:4px 0}.msg.note span{color:#facc15;font-weight:700}
+.comp{margin:0 40px 26px;border:2px solid #3a3a3a;border-radius:28px;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 28px;font:500 28px Inter,sans-serif;color:#8e8e8e;background:#212121}
+.comp b{width:46px;height:46px;border-radius:50%;background:#e6edf7;color:#171717;display:flex;align-items:center;justify-content:center;font-size:28px}
+.pay{position:absolute;left:1230px;right:90px;top:230px;height:650px;border:3px dashed #facc15;border-radius:22px;background:#0c1426;padding:24px}
+.pt{display:flex;align-items:center;gap:12px;font:800 32px Inter,sans-serif;color:#facc15}.pl2{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.pi{font:600 26px PlexMono,monospace;border-left:6px solid #22d3ee;background:#22d3ee14;padding:8px 14px;border-radius:6px;white-space:nowrap;overflow:hidden}.pi.ai{border-color:#4ade80;background:#4ade8014}
+.pn{position:absolute;left:24px;right:24px;bottom:22px;font:700 30px Inter,sans-serif;color:#9aa8c4}.pc{font:900 64px Inter,sans-serif;color:#facc15}
+"""

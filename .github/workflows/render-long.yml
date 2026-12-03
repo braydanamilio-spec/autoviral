@@ -97,20 +97,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation && pip install -q pillow numpy
-      - uses: actions/setup-node@v4
-        if: ${{ inputs.hf == 'true' }}
-        with: { node-version: 22 }
-      - name: HyperFrames hero scenes (opt-in, hf=true)
-        if: ${{ inputs.hf == 'true' }}
-        env: { DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1" }
-        run: |
-          t0=$(date +%s)
-          python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj
-          (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
-          python3 render/hf_scenes/extract.py out/hf-proj/hero.mp4 out/hf-proj/manifest.json out/hf-frames
-          n=$(ls out/hf-frames | wc -l); [ "$n" -gt 0 ] || { echo "::error::HF frames missing"; exit 1; }; echo "HF scenes extracted: $n"
-          echo "HF_FRAMES=$GITHUB_WORKSPACE/out/hf-frames" >> "$GITHUB_ENV"
-          echo "- $SLUG.$LANG_ HyperFrames hero build+render+extract: $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Hero script - voice deps (ElevenLabs falls back to the free chain)
         if: ${{ matrix.hero && inputs.draft != 'true' }}
         run: |
@@ -126,6 +112,21 @@ jobs:
       - uses: actions/download-artifact@v4   # mp3 (+ word timestamps) from the TTS jobs
         if: ${{ !matrix.hero && inputs.draft != 'true' }}
         with: { pattern: "audio-${{ matrix.slug }}-${{ matrix.lang }}-*", path: out/audio-long, merge-multiple: true }
+      - uses: actions/setup-node@v4
+        if: ${{ inputs.hf == 'true' && !matrix.hero }}
+        with: { node-version: 22 }
+      - name: HyperFrames visuals (opt-in, hf=true; full timeline from the real scene durations)
+        if: ${{ inputs.hf == 'true' && !matrix.hero }}
+        env: { DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1" }
+        run: |
+          t0=$(date +%s)
+          (cd render && HF_DURS_OUT=../out/hf-durs.json python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only $DRAFT)
+          python3 render/hf_scenes/textcheck.py "render/long/$SLUG.$LANG_.json"
+          python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj --durs out/hf-durs.json
+          (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
+          test -s out/hf-proj/hero.mp4 || { echo "::error::HyperFrames render missing"; exit 1; }
+          echo "HF_VIDEO=$GITHUB_WORKSPACE/out/hf-proj/hero.mp4" >> "$GITHUB_ENV"
+          echo "- $SLUG.$LANG_ HyperFrames durations+textcheck+build+render: $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Layout check + render
         working-directory: render
         env:

@@ -256,6 +256,17 @@ def flatten(S):
         for sc in ch["scenes"]: items.append(dict(sc, ch=ci, cn=cn, nch=n))
     return items
 
+HF_VIDEO = os.environ.get("HF_VIDEO")     # opt-in A/B: full-length HyperFrames mp4 built with the same durations (hf_scenes/build.py --durs)
+_hf = {"p": None, "last": None}
+def hf_base(frac, ticks):
+    if _hf["p"] is None:
+        _hf["p"] = subprocess.Popen(["ffmpeg", "-v", "error", "-i", HF_VIDEO, "-vf", f"fps={FPS},scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    raw = _hf["p"].stdout.read(W * H * 3)
+    if len(raw) == W * H * 3: _hf["last"] = raw
+    elif _hf["last"] is None: raise SystemExit("HF_VIDEO produced no frames")
+    c = Cv(Image.frombytes("RGB", (W, H), _hf["last"])); progress(c, frac, ticks)
+    return c.im
+
 HF_FRAMES = os.environ.get("HF_FRAMES")   # opt-in A/B: dir from hf_scenes/extract.py; unset = unchanged PIL path
 def _hf_base(sc, idx, u):
     d = os.path.join(HF_FRAMES, str(idx)); f = os.path.join(d, "last.png" if u >= 1 else f"{min(int(u * ANIM * FPS), int(ANIM * FPS) - 1):03d}.png")
@@ -349,6 +360,7 @@ def render_full(src, outdir, audio_only=False):
     print(f"{slug}: {len(items)} scenes, {total:.0f}s, voice={'ok' if ok else 'MISSING'}")
     if not ok and "--allow-silent" not in sys.argv: sys.exit("ERROR: voice missing for some scenes (refusing to publish a silent video; use --allow-silent to override)")
     TM["voice (synth/cache)"] = _t.time() - T0
+    if os.environ.get("HF_DURS_OUT"): json.dump({"durs": durs, "fps": FPS}, open(os.environ["HF_DURS_OUT"], "w"))   # opt-in: scene timing for hf_scenes/build.py
     import tts; tts.write_summary()
     def timings():
         f = os.environ.get("GITHUB_STEP_SUMMARY"); line = " | ".join(f"{k}: {v:.0f}s" for k, v in TM.items()); print("[time]", line)
@@ -379,13 +391,14 @@ def render_full(src, outdir, audio_only=False):
             if sc["say"] and not wt: wt = karaoke.even_words(sc["say"], 0.15, max(0.5, dur - PAD))   # silent draft only
             cs = karaoke.cues(wt, kf, W - 2 * MX - 140, dur) if wt else []
             for cu in cs: srt.append((starts[i] + cu["s"], starts[i] + cu["e"], karaoke.srt_text(cu)))
-            tm = HF_FRAMES is None and sc["v"] in P and sc["v"] != "chapter"
+            tm = HF_FRAMES is None and not HF_VIDEO and sc["v"] in P and sc["v"] != "chapter"
             if tm:   # visual beats: reveal on spoken keywords, a move every <= 2.7 s, a hard cut every 5-8 s
                 pl = beats.plan(sc, wt or [], dur, probe); camk = beats.camera(pl, paint(S, sc, 1.0).lay, dur); ccache = {}
                 for t_, k_ in pl["beats"]: beatlog.append((round(starts[i] + t_, 2), k_))
             for fr in range(nfr):
                 t = fr / FPS; T = starts[i] + t
-                if tm:
+                if HF_VIDEO: bim = hf_base(T / total, ticks)   # opt-in: frame from the HyperFrames render, PIL adds progress + karaoke only
+                elif tm:
                     sc["_ue"] = [max(0.0, (t - r) / ANIM) if r is not None else 1.0 for r in pl["rt"]]
                     sc["_mp"] = min(1.0, t / max(1.0, 0.8 * dur))
                     ck = None if t < ANIM or any(0 < x < 0.34 for x in sc["_ue"]) else (tuple(x > 0 for x in sc["_ue"]), int(sc["_mp"] * 40))
