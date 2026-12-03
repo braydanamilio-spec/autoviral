@@ -1,6 +1,20 @@
 /* AI Step Guide design system v2: obsidian surfaces, thin borders, meaningful accents.
    cyan = primary action · amber = featured · green = free/download · category colors via --c */
 :root{--bg:#0a0e1a;--s1:#111a2e;--s2:#16213a;--bd:#243049;--text:#e8edf8;--muted:#93a1bf;--dim:#8e9cb8;--acc:#22d3ee;--feat:#facc15;--free:#4ade80;--purple:#c084fc;--r:14px;--max:1160px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* category accents (one set for guide chips + /apps cards): --tc text/icon (WCAG AA on --s1 and on --tc-1), --tc-1 tint, --tc-2 border */
+[data-cat="basics"]{--tc:#22d3ee;--tc-1:#133449;--tc-2:#196d84}
+[data-cat="prompting"]{--tc:#c084fc;--tc-1:#2a294b;--tc-2:#604a8b}
+[data-cat="agents-tools"]{--tc:#fb923c;--tc-1:#322b30;--tc-2:#7a5034}
+[data-cat="workflows"]{--tc:#60a5fa;--tc-1:#1c2d4b;--tc-2:#35598a}
+[data-cat="tokens"]{--tc:#2dd4bf;--tc-1:#153442;--tc-2:#1e6e6f}
+[data-cat="models"]{--tc:#a5b4fc;--tc-1:#26304b;--tc-2:#545f8b}
+[data-cat="prompt"]{--tc:#c084fc;--tc-1:#2a294b;--tc-2:#604a8b}
+[data-cat="agents"]{--tc:#fb923c;--tc-1:#322b30;--tc-2:#7a5034}
+[data-cat="dev"]{--tc:#a3e635;--tc-1:#25372f;--tc-2:#537631}
+[data-cat="safety"]{--tc:#fb7185;--tc-1:#32263a;--tc-2:#7a4155}
+[data-cat="video"]{--tc:#fbbf24;--tc-1:#32312d;--tc-2:#7a642a}
+[data-cat="create"]{--tc:#f472b6;--tc-1:#312641;--tc-2:#77426b}
+.tag[data-cat]{color:var(--tc);border-color:var(--tc-2);background:var(--tc-1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Hiragino Sans","Yu Gothic","Malgun Gothic","Noto Sans Devanagari","Noto Sans Thai","Noto Sans Arabic",Arial,sans-serif;background-image:radial-gradient(900px 480px at 50% -120px,rgba(34,211,238,.13),transparent 70%),radial-gradient(600px 400px at 100% 30%,rgba(192,132,252,.06),transparent 70%),linear-gradient(rgba(34,211,238,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.025) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px;background-repeat:no-repeat,no-repeat,repeat,repeat}
@@ -354,6 +368,18 @@ main{padding-top:0}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 /* light theme (follows the system setting) */
 /*light*/:root[data-theme=light]{--bgd:#eef2fa;--bg:#f6f8fc;--s1:#ffffff;--s2:#eef2fa;--bd:#d5ddee;--text:#0f172a;--muted:#475569;--dim:#5b6b86;--acc:#0e7490;--feat:#a16207;--free:#15803d;--purple:#7c3aed;--e1:0 1px 2px rgba(15,23,42,.1);--e2:0 10px 28px -12px rgba(15,23,42,.25),0 0 0 1px rgba(15,23,42,.04);--e3:0 30px 70px -24px rgba(15,23,42,.35),0 0 0 1px rgba(15,23,42,.05)}
+:root[data-theme=light] [data-cat="basics"]{--tc:#0e7490;--tc-1:#e9f2f5;--tc-2:#abced8}
+:root[data-theme=light] [data-cat="prompting"]{--tc:#7c3aed;--tc-1:#f3edfd;--tc-2:#d1baf9}
+:root[data-theme=light] [data-cat="agents-tools"]{--tc:#c2410c;--tc-1:#faeee9;--tc-2:#eabcaa}
+:root[data-theme=light] [data-cat="workflows"]{--tc:#1d4ed8;--tc-1:#ebeffb;--tc-2:#b0c1f1}
+:root[data-theme=light] [data-cat="tokens"]{--tc:#0f766e;--tc-1:#e9f3f2;--tc-2:#abcfcc}
+:root[data-theme=light] [data-cat="models"]{--tc:#4338ca;--tc-1:#eeedfa;--tc-2:#bdb9ec}
+:root[data-theme=light] [data-cat="prompt"]{--tc:#7c3aed;--tc-1:#f3edfd;--tc-2:#d1baf9}
+:root[data-theme=light] [data-cat="agents"]{--tc:#c2410c;--tc-1:#faeee9;--tc-2:#eabcaa}
+:root[data-theme=light] [data-cat="dev"]{--tc:#3f6212;--tc-1:#eef1ea;--tc-2:#bcc8ac}
+:root[data-theme=light] [data-cat="safety"]{--tc:#be123c;--tc-1:#f9eaed;--tc-2:#e8acbb}
+:root[data-theme=light] [data-cat="video"]{--tc:#854d0e;--tc-1:#f4efe9;--tc-2:#d4c1ab}
+:root[data-theme=light] [data-cat="create"]{--tc:#be185d;--tc-1:#f9eaf0;--tc-2:#e8aec6}
 :root[data-theme=light] body{background:radial-gradient(1100px 560px at 78% -8%,rgba(14,116,144,.09),transparent 62%),radial-gradient(800px 460px at 2% 4%,rgba(124,58,237,.07),transparent 58%),var(--bg)}
 :root[data-theme=light] header.site{background:rgba(246,248,252,.9)}
 

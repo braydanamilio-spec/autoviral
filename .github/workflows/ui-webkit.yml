@@ -1,0 +1,28 @@
+name: ui-webkit
+# Safari engine (Playwright WebKit) checks: the live "Listen" player (vi/en/ar, desktop + iPhone 13) and the
+# /admin "Upgrade advisor" panel (bundled demo dashboard, WebKit + Chromium, 1280/375, dark/light). Screenshots as artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      base: { description: 'site to test', default: 'https://aistepguide.com' }
+permissions: { contents: read }
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install Playwright (WebKit + Chromium) and media codecs
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps webkit chromium
+          sudo apt-get install -y -qq gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly fonts-noto-core fonts-noto-color-emoji >/dev/null
+      - name: Bundle the admin dashboard (demo data)
+        run: python3 scripts/bundle_dash.py out/dash.html
+      - name: Run checks
+        run: python3 tests/ui_webkit.py --base "${{ inputs.base }}" --dash out/dash.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ui-webkit, path: out/ui-webkit, retention-days: 14 }

@@ -476,7 +476,10 @@ def listen_button(lang, text_html, ag=None):
     extra = ' data-audio="%s" data-timing="%s"' % (esc(ag[0]), esc(ag[1])) if ag else ""
     btn = ('<button class="btn listen" type="button" data-listen-btn hidden data-src="%s"%s data-nov="%s" data-res="%s">%s<span class="ls-lab">%s</span><span class="ls-dur">\u00b7 %s</span></button>'
            % (listen_asset(lang), extra, esc(st["no_voice"]), esc(st["resume"]), LISTEN_ICON, esc(st["listen"]), esc(st["min"].replace("{n}", str(mins)))))
-    return btn, "<script>%s</script>" % LISTEN_LOADER
+    if not LISTEN_JS.get("_loader"):   # one cached file instead of ~1.6 KB inline on every guide/tool page
+        LISTEN_JS["_loader"] = ("assets/listen-loader-%s.js" % hashlib.md5(LISTEN_LOADER.encode()).hexdigest()[:8], LISTEN_LOADER)
+        write(*LISTEN_JS["_loader"])
+    return btn, '<script defer src="/%s"></script>' % LISTEN_JS["_loader"][0]
 
 
 SITE_CSS = CSS_MIN + (ACCT_CSS if ACCT_ON else "")   # one hashed, immutable stylesheet for every page (was inlined: ~45 MB across the site)
@@ -1071,7 +1074,7 @@ def card_article(a, lang, h="h3", feat=False, row=False):
     mins = max(1, round(a["words"] / 200))
     lvl = s["level_" + lvl_key(a)]
     art = ('<img src="/img/fig/%s-%s-1.svg" width="760" height="%d" alt="" loading="lazy" decoding="async">' % (lang, a["slug"], 132)) if feat else icon_svg(a.get("icon") or (a["id"] if a["id"] in ICONS else CAT_ICON[tx["category"]]), 46)
-    tag = ('<span class="tag feat">%s</span> ' % esc(s["featured"]) if feat else "") + '<span class="tag" style="--c:%s">%s</span>' % (c, esc(CATS[tx["category"]][lang]))
+    tag = ('<span class="tag feat">%s</span> ' % esc(s["featured"]) if feat else "") + '<span class="tag" data-cat="%s">%s</span>' % (tx["category"], esc(CATS[tx["category"]][lang]))
     return ('<article class="gcard%s%s" data-cat="%s" style="--c:%s"><div class="gc-art">%s</div><div class="gc-b"><div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>'
             '<p class="gc-m"><span>%d %s</span><span>%s</span><span>%s</span></p></div></article>'
             % (" feat" if feat else "", " row" if row else "", tx["category"], c, art, tag, h, a["url"], esc(a["title"]), h, esc(a["description"]), mins, esc(s["read_short"]), esc(lvl), short_date(a["date"], lang)))
@@ -1179,7 +1182,7 @@ def res_card(r, lang, feat=False, h="h3"):
     art = DATA[lang]["article"].get(r["id"])
     cat = art["_m"]["category"] if art else "basics"
     title = re.sub(r"\s*\((printable|in được)\)\s*$", "", r["title"])
-    tags = ('<span class="tag feat">%s</span> ' % esc(s["featured"]) if feat else "") + '<span class="tag free">%s</span> <span class="tag" style="--c:%s">%s</span>' % (esc(s["free_tag"]), CAT_COLOR[cat], esc(CATS[cat][lang]))
+    tags = ('<span class="tag feat">%s</span> ' % esc(s["featured"]) if feat else "") + '<span class="tag free">%s</span> <span class="tag" data-cat="%s">%s</span>' % (esc(s["free_tag"]), cat, esc(CATS[cat][lang]))
     foot = '<div class="rc-f"><a class="btn free sm" href="%s" download aria-label="%s: %s">%s</a><a class="btn sm" href="%s" style="position:relative;z-index:2" aria-label="%s: %s">%s</a><span class="file">MD</span></div>' % (r["mdurl"], esc(s["res_dl_short"]), esc(title), esc(s["res_dl_short"]), r["url"], esc(s["res_open_short"]), esc(title), esc(s["res_open_short"]))
     inner = '<div class="rbody"><div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>%s</div>' % (tags, h, r["url"], esc(title), h, esc(r["description"]), foot)
     if feat:
@@ -1553,8 +1556,8 @@ def build_article(lang, a):
              '<button type="button" class="btn sm" data-md="%s" data-ok="%s">%s</button></div>'
              % (esc(canon), esc(a["title"]), esc(s["share"]), esc(s["share"]), esc(s["copied"]), esc(s["copy_link"]), q(canon, safe=""), q(a["title"], safe=""), q(canon, safe=""),
                 q(a["title"] + " " + canon, safe=""), q(canon, safe=""), q(a["title"], safe=""), q(canon, safe=""), md_url, esc(s["copied"]), esc(s["copy_md"])))
-    head = ('<div class="art-head">%s<span class="tag" style="--c:%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s%s</div>'
-            % (crumbs_html(crumbs), color, esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), a["date"],
+    head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s%s</div>'
+            % (crumbs_html(crumbs), tx["category"], esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), a["date"],
                esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share, hero_banner(lang, a, color)))
     body = ('%s<div class="art"><article class="post">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
             % (head, take_html, body_html, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
@@ -2111,6 +2114,12 @@ def main():
         write("%s.txt" % CFG["indexnow_key"], CFG["indexnow_key"])   # IndexNow ownership proof (public by design)
     open(os.path.join(ROOT, "new-urls.txt"), "w", encoding="utf-8").write("\n".join(new) + ("\n" if new else ""))   # for IndexNow pings (not deployed)
     n_html = sum(1 for f in ALL_FILES if f.endswith(".html"))
+    tot = html_b = html_n = 0   # /admin/ "Upgrade advisor": hosting storage + CI size budget (owner-only page, behind Cloudflare Access)
+    for r_, _, fs in os.walk(OUT):
+        for f_ in fs:
+            z = os.path.getsize(os.path.join(r_, f_)); tot += z
+            if f_.endswith(".html"): html_b += z; html_n += 1
+    write("admin/build-stats.json", json.dumps({"built_at": NOW, "public_bytes": tot, "files": sum(len(x[2]) for x in os.walk(OUT)), "html_pages": html_n, "avg_page_kb": round(html_b / max(1, html_n) / 1024, 1), "budget_mb": 80}))
     print("built %d html pages -> %s  (base %s)" % (n_html, OUT, BASE))
     for l in FULL:
         print("  %s: %d articles, %d resources, %d pages" % (l, len(DATA[l]["article"]), len(DATA[l]["resource"]), len(DATA[l]["page"])))
