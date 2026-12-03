@@ -24,7 +24,7 @@
    "faq": [
     [
      "Is my image uploaded?",
-     "No. Only the engine and the language files are downloaded (from jsDelivr); your image is read on your device."
+     "No. Only the engine and the language files are downloaded (language files from jsDelivr); your image is read on your device."
     ],
     [
      "Can it read Vietnamese with accents?",
@@ -54,7 +54,7 @@
    "faq": [
     [
      "Ảnh của tôi có bị tải lên không?",
-     "Không. Chỉ bộ máy và file ngôn ngữ được tải về (từ jsDelivr); ảnh của bạn được đọc trên máy bạn."
+     "Không. Chỉ bộ máy và file ngôn ngữ được tải về (file ngôn ngữ từ jsDelivr); ảnh của bạn được đọc trên máy bạn."
     ],
     [
      "Có đọc được tiếng Việt có dấu không?",
@@ -78,7 +78,7 @@
    "after": "Text",
    "copy": "Copy",
    "download": "Download",
-   "once": "The OCR engine and language data (~{n} MB) download once from jsDelivr, then stay in this browser. Your images are never uploaded.",
+   "once": "The OCR engine and language data (~{n} MB) download once, then stay in this browser. Your images are never uploaded.",
    "cached": "Already downloaded: it runs offline.",
    "conf": "Confidence: {n}%",
    "privacy": "Runs entirely in your browser with Tesseract (Apache-2.0) through tesseract.js. Your image never leaves your device."
@@ -92,7 +92,7 @@
    "after": "Chữ",
    "copy": "Chép",
    "download": "Tải",
-   "once": "Bộ máy OCR và dữ liệu ngôn ngữ (~{n} MB) tải một lần từ jsDelivr rồi lưu trong trình duyệt này. Ảnh của bạn không bao giờ bị tải lên.",
+   "once": "Bộ máy OCR và dữ liệu ngôn ngữ (~{n} MB) tải một lần rồi lưu trong trình duyệt này. Ảnh của bạn không bao giờ bị tải lên.",
    "cached": "Đã tải sẵn: chạy được khi không có mạng.",
    "conf": "Độ tin cậy: {n}%",
    "privacy": "Chạy hoàn toàn trong trình duyệt với Tesseract (Apache-2.0) qua tesseract.js. Ảnh của bạn không rời khỏi máy."

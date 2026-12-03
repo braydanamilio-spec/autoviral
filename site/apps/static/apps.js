@@ -356,5 +356,6 @@ K.ml={
   try{var tr=[];if(o.input&&o.input.buffer instanceof ArrayBuffer)tr=[o.input.buffer];worker().postMessage({id:id,task:o.task,model:o.model,opts:o.opts||{},input:o.input==null?null:o.input,args:o.args||{}},tr)}
   catch(e){delete cb[id];if(msg)msg.textContent=K.t('ml_err');rej(e)}})},
  /* paint the "downloads once (~N MB)" note + mobile-data warning into el */
- note:function(el,model,mb){if(!el)return;K.ml.cached(model).then(function(c){el.textContent=c?K.t('ml_cached'):K.t('ml_once',{n:mb});if(!c&&K.ml.metered()){var w=document.createElement('strong');w.className='mlwarn';w.textContent=' '+K.t('ml_cell',{n:mb});el.appendChild(w)}})}};
+ note:function(el,model,mb){if(!el)return;var rt=window.caches?caches.open('ml-runtime').then(function(c){return c.keys()}).then(function(k){return k.length>0},function(){return false}):Promise.resolve(false);
+  Promise.all([K.ml.cached(model),rt]).then(function(v){var c=v[0]&&v[1];if(!v[1])mb+=14;/* + the 14 MB ONNX runtime, once for all tools */el.textContent=c?K.t('ml_cached'):K.t('ml_once',{n:mb});if(!c&&K.ml.metered()){var w=document.createElement('strong');w.className='mlwarn';w.textContent=' '+K.t('ml_cell',{n:mb});el.appendChild(w)}})}};
 })();

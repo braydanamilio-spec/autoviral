@@ -79,7 +79,9 @@ def _ver(f):
 
 # third-party runtime for the in-browser ML tools: fetched from the npm registry at build time, sha256-pinned, never committed
 VENDOR = {"https://registry.npmjs.org/@huggingface/transformers/-/transformers-4.3.2.tgz": {"package/dist/transformers.min.js": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"},
-          "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz": {"package/dist/tesseract.min.js": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e", "package/dist/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"}}  # the ONNX wasm runtime (~14 MB) loads from jsDelivr pinned in ml-worker.js, keeping the site under its 80 MB budget
+          "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.0-dev.20260914-8d85527a0.tgz": {"package/dist/ort-wasm-simd-threaded.mjs": "c57ca56328877353a575e51bbca6f18450027d6c9bf2307a2cb2c41363b4de9f"},
+          "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz": {"package/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"},
+          "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz": {"package/dist/tesseract.min.js": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e", "package/dist/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"}}  # the 14 MB ONNX .wasm is fetched by ml-worker.js from jsDelivr (pinned, SHA-256 checked), keeping the site under its 80 MB budget
 
 
 def vendor():
