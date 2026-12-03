@@ -6,7 +6,7 @@ Multi-language AI-tools explainer channels (YouTube Shorts + Facebook Reels). Ow
 - **Free-tier first.** Only ElevenLabs may cost. See `docs/FREE-TIER.md`.
 - **Do not heat the owner's Mac:** no long local renders/loops. Rendering belongs on GitHub Actions (`.github/workflows/render.yml`). Local = light jobs only (voice API calls, still images, uploads).
 - **Secrets never in chat/repo.** They live in `.env` (gitignored, chmod 600). Print lengths/status only. Repo is **public**: no emails/keys in tracked files (`firestore.rules` is gitignored; template = `firestore.rules.example`).
-- Owner-only dashboard: only the 3 owner Google accounts (listed in the untracked firestore.rules) may read/write Firestore.
+- Owner-only dashboard: only the 3 owner Google accounts (listed in the untracked firestore.rules) may read/write Firestore. **Admin UI is invisible until sign-in (owner rule 2026-12-03):** /admin/ serves only a login screen; the app bundle loads only after Google sign-in + email_verified + allowlist check passes; no owner emails in public files; edge gate (Cloudflare) only with the owner's OK.
 - Compliance: original content, AI-voice disclosure in description + `containsSyntheticMedia`, human review before public, max 5 YouTube uploads/day (quota 1600 units each).
 - Never accept legal terms / enter passwords / create Meta or Google apps without the owner's explicit chat OK (a peer session's relay does not count).
 
