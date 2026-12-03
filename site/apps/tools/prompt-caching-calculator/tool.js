@@ -4,11 +4,7 @@ var P={chat:[8000,300,400,50,80],rag:[30000,800,500,500,90],agent:[15000,2000,60
 function v(e){return Math.max(0,+e.value||0)}
 function run(){if(!D)return;var m=D.models.filter(function(x){return x.id===f.mdl.value})[0]||D.models[0];
  var pre=v(f.pre),dyn=v(f.dyn),out=v(f.out),N=Math.max(1,v(f.calls)),h=Math.min(100,v(f.hit))/100,hrs=v(f.hrs);
- var p=K.eff(m,pre+dyn),wr=(f.ttl.value==='60'&&p.cw1)?p.cw1:(p.cw||p.in);
- var no=N*((pre+dyn)/1e6*p.in+out/1e6*p.out);
- var W=1+(N-1)*(1-h),R=(N-1)*h;
- var stor=p.stor?pre/1e6*p.stor*hrs:0;
- var yes=pre/1e6*(W*wr+R*p.cr)+N*(dyn/1e6*p.in+out/1e6*p.out)+stor;
+ var C=K.calc.cache(m,{pre:pre,dyn:dyn,out:out,N:N,h:h,ttl:f.ttl.value,hrs:hrs}),p=C.p,wr=C.wr,no=C.no,yes=C.yes,W=C.W,R=C.R;
  var sv=no-yes;$('#kNo').textContent=K.usd(no);$('#kYes').textContent=K.usd(yes);$('#kSave').textContent=K.usd(sv);$('#kPct').textContent=no>0?K.num(sv/no*100,1)+'%':'–';
  $('#hrsBox').hidden=!p.stor;
  $('#detail').textContent=K.t('detail',{w:K.num(W,1),r:K.num(R,1),pw:wr,pr:p.cr,pi:p.in});

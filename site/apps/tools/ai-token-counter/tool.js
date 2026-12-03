@@ -15,13 +15,13 @@ function run(){
  var rows=D.models.map(function(x){var q=calc(x,e.n,o,r);return {x:x,c:q.cin+q.cout,p:q.p}}).sort(function(a,b){return a.c-b.c});
  $('#cmp').innerHTML=rows.map(function(a){return '<tr'+(a.x.id===m.id?' style="background:var(--s2)"':'')+'><td>'+a.x.n+'</td><td class="n">$'+a.p.in+'</td><td class="n">$'+a.p.out+'</td><td class="n">'+K.usd(a.c)+'</td></tr>'}).join('');
  var s={m:m.id,o:o,r:r,x:ex.value};if(ta.value.length<1200)s.t=ta.value;K.state.set(s);
- cur={m:m,e:e,o:o,r:r,c:c}}
+ $('#agentHint').hidden=r<5;cur={m:m,e:e,o:o,r:r,c:c}}
 function report(){var q=cur;return [K.t('rep_title'),'model: '+q.m.n+' ('+q.m.id+')','input tokens: '+(q.e.exact?'':'~')+q.e.n+(q.e.exact?' (exact, user supplied)':' (heuristic estimate)'),'output tokens: '+q.o,'requests: '+q.r,'cost: '+K.usd(q.c.cin+q.c.cout)+' (input '+K.usd(q.c.cin)+', output '+K.usd(q.c.cout)+')','prices: $'+q.c.p.in+' in / $'+q.c.p.out+' out per 1M tokens, verified '+D.updated,location.href.split('#')[0]].join('\n')}
 K.models().then(function(d){D=d;K.fillModels(mdl,d.models,d.providers);
  var s=K.state.get();mdl.value=s.m||'claude-sonnet-5-5';if(s.o)outT.value=s.o;if(s.r)req.value=s.r;if(s.x)ex.value=s.x;ta.value=s.t||K.t('pre1_text');
  K.badge($('#upd'),d);var a=$('#srcLink');a.href=d.providers.anthropic.price_src;a.textContent=K.t('sources_all');run()});
 var runD=K.debounce(run,80);[ta,mdl,outT,req,ex].forEach(function(el){el.addEventListener('input',runD)});
-document.addEventListener('click',function(e){var b=e.target.closest('[data-pre]');if(b){ta.value=K.t('pre'+b.getAttribute('data-pre')+'_text');run()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-pre]');if(b){var pn=b.getAttribute('data-pre');ta.value=K.t('pre'+pn+'_text');if(pn==='4'){outT.value=600;req.value=25}run()}
  if(e.target.closest('[data-clear]')){ta.value='';run();ta.focus()}});
 $('#cpy').addEventListener('click',function(){K.copy(report(),this)});
 function cardOpts(){var q=cur;if(!q)return {};return {kicker:K.t('card_kick'),title:K.t('rep_title'),big:K.usd(q.c.cin+q.c.cout),sub:q.m.n+' · '+(q.e.exact?'':'≈ ')+K.num(q.e.n)+' → '+K.num(q.o)+' tokens × '+K.num(q.r),rows:[[K.t('k_tokens'),(q.e.exact?'':'≈ ')+K.num(q.e.n)],[K.t('in_price'),'$'+q.c.p.in+' / 1M'],[K.t('out_price'),'$'+q.c.p.out+' / 1M'],[K.t('updated'),D.updated]],foot:K.t('card_foot')}}

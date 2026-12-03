@@ -15,7 +15,8 @@ LANGS = ["en", "vi"]            # add "pt","de","fr" when i18n/<lang>.json + met
 ALL_LANGS = ["en", "vi", "pt", "de", "fr"]
 PREFIX = {"en": "", "vi": "/vi", "pt": "/pt", "de": "/de", "fr": "/fr"}
 TOOLS = ["ai-token-counter", "context-window-checker", "prompt-caching-calculator", "ai-model-price-compare",
-         "prompt-builder", "claude-md-generator", "llms-txt-robots-generator", "prompt-injection-checklist"]
+         "prompt-builder", "claude-md-generator", "llms-txt-robots-generator", "prompt-injection-checklist",
+         "agent-cost-estimator", "mcp-config-generator", "tokenizer-visualizer"]
 esc = lambda s: html.escape(str(s), quote=True)
 
 

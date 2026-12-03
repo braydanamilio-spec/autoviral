@@ -1,0 +1,35 @@
+<section class="card tool lay-split" aria-labelledby="th">
+ <h2 id="th" class="sr">{{h1}}</h2>
+ <div class="chips" role="group" aria-label="{{presets}}"><span class="small">{{presets}}:</span><button class="chip" type="button" data-p="code">{{p_code}}</button><button class="chip" type="button" data-p="research">{{p_research}}</button><button class="chip" type="button" data-p="support">{{p_support}}</button></div>
+ <div class="grid g2">
+  <div>
+   <label for="mdl">{{model}}</label><select id="mdl"></select>
+   <div class="grid g2" style="gap:0 14px">
+    <div><label for="sys">{{f_sys}}</label><input id="sys" type="number" min="0" step="500" inputmode="numeric" value="6000"></div>
+    <div><label for="task">{{f_task}}</label><input id="task" type="number" min="0" step="100" inputmode="numeric" value="800"></div>
+    <div><label for="steps">{{f_steps}}</label><input id="steps" type="number" min="1" max="500" step="1" inputmode="numeric" value="20"></div>
+    <div><label for="tool">{{f_tool}}</label><input id="tool" type="number" min="0" step="100" inputmode="numeric" value="1500"></div>
+    <div><label for="out">{{f_out}}</label><input id="out" type="number" min="0" step="50" inputmode="numeric" value="400"></div>
+    <div><label for="runs">{{f_runs}}</label><input id="runs" type="number" min="0" step="1" inputmode="numeric" value="50"></div>
+   </div>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="cache" checked> {{f_cache}}</label>
+   <label for="hit">{{f_hit}}</label><input id="hit" type="number" min="0" max="100" step="5" inputmode="numeric" value="90">
+  </div>
+  <div>
+   <div class="kpis" aria-live="polite">
+    <div class="kpi feat"><div class="v" id="kRun">$0</div><div class="k">{{k_run}}</div></div>
+    <div class="kpi"><div class="v" id="kMonth">$0</div><div class="k">{{k_month}}</div></div>
+    <div class="kpi good"><div class="v" id="kSave">–</div><div class="k">{{k_save}}</div></div>
+    <div class="kpi"><div class="v" id="kCtx">0</div><div class="k">{{k_ctx}}</div></div>
+   </div>
+   <p class="small" id="detail"></p>
+   <p class="note" id="warn" hidden></p>
+   <div class="lbl" id="chartL">{{chart}}</div>
+   <div class="steps" id="chart" role="img" aria-labelledby="chartL"></div>
+   <p class="small" id="chartTxt"></p>
+  </div>
+ </div>
+ <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_result}}</button><button class="btn" type="button" id="dl">{{download_csv}}</button><button class="btn" type="button" data-share>{{share}}</button></div>
+ <p class="note">{{assume}}</p>
+ <p class="small"><span class="badge free" id="upd"></span> <a id="src" rel="noopener" href="#"></a></p>
+</section>

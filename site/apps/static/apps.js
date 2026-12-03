@@ -51,6 +51,18 @@ K.estimate=function(s){
   else t+=1}
  return t};
 K.words=function(s){var m=s.trim().match(/\S+/g);return m?m.length:0};
+/* same rules as K.estimate, returned as pieces for the visualizer: [{t:text,n:tokens,k:kind}] (sum of n == estimate) */
+K.pieces=function(s){var out=[],m,re=/([A-Za-z]+)|(\d+)|([぀-ヿ㐀-鿿가-힯])|(\p{L}[\p{L}\p{M}]*)|(\p{Extended_Pictographic})|([^\s])/gu,cut=function(w,n,k){var L=Array.from(w),sz=Math.ceil(L.length/n);for(var i=0;i<n;i++){var part=L.slice(i*sz,(i+1)*sz).join('');if(part)out.push({t:part,n:1,k:k});else out[out.length-1].n++}};
+ while((m=re.exec(s))){
+  if(m[1])cut(m[1],Math.max(1,Math.ceil(m[1].length/4)),'w');
+  else if(m[2])cut(m[2],Math.ceil(m[2].length/3),'d');
+  else if(m[3])out.push({t:m[3],n:1,k:'c'});
+  else if(m[4])cut(m[4],Math.max(1,Math.ceil(Array.from(m[4]).length/2.5)),'l');
+  else if(m[5])out.push({t:m[5],n:2,k:'e'});
+  else out.push({t:m[6],n:1,k:'s'})}
+ return out};
+/* softmax with temperature (T<=0 -> greedy) */
+K.softmax=function(logits,T){if(!(T>0)){var mx=Math.max.apply(null,logits);return logits.map(function(x){return x===mx?1:0})}var e=logits.map(function(x){return Math.exp(x/T)}),s=e.reduce(function(a,b){return a+b},0);return e.map(function(x){return x/s})};
 /* ---- model data + effective price ---- */
 K.models=function(){if(!K._m)K._m=K.data('models');return K._m};
 K.eff=function(m,promptTokens,today){
@@ -65,6 +77,22 @@ K.fillModels=function(sel,models,provs,cur){
  Object.keys(g).forEach(function(p){var og=document.createElement('optgroup');og.label=provs[p].name;g[p].forEach(function(m){var o=document.createElement('option');o.value=m.id;o.textContent=m.n+(m.dep?' ('+K.t('deprecated')+')':'');og.appendChild(o)});sel.appendChild(og)});
  if(cur)sel.value=cur};
 K.badge=function(el,d){el.textContent=K.t('updated')+': '+d.updated};
+/* ---- pure cost math (unit-tested in site/apps/tests/test_calc.cjs) ---- */
+K.calc={
+ /* plain request: tokens in/out, r requests */
+ cost:function(m,inTok,outTok,r,today){var p=K.eff(m,inTok,today);r=r||1;return {p:p,cin:inTok/1e6*p.in*r,cout:outTok/1e6*p.out*r,total:(inTok/1e6*p.in+outTok/1e6*p.out)*r}},
+ /* prompt caching: o={pre,dyn,out,N,h(0..1),ttl:'5'|'60',hrs} -> {no,yes,W,R,wr,p} */
+ cache:function(m,o,today){var p=K.eff(m,o.pre+o.dyn,today),N=Math.max(1,o.N),h=Math.min(1,Math.max(0,o.h)),wr=(o.ttl==='60'&&p.cw1)?p.cw1:(p.cw||p.in);
+  var no=N*((o.pre+o.dyn)/1e6*p.in+o.out/1e6*p.out),W=1+(N-1)*(1-h),R=(N-1)*h,stor=p.stor?o.pre/1e6*p.stor*(o.hrs||0):0;
+  var cr=p.cr!=null?p.cr:p.in,yes=o.pre/1e6*(W*wr+R*cr)+N*(o.dyn/1e6*p.in+o.out/1e6*p.out)+stor;return {p:p,wr:wr,W:W,R:R,no:no,yes:yes,stor:stor}},
+ /* agent loop: o={sys,task,steps,tool,out,cache(bool),h(0..1)}; step i input = sys+task+(i-1)*(out+tool) */
+ agent:function(m,o,today){var S=o.sys+o.task,inc=o.out+o.tool,N=Math.max(1,Math.round(o.steps)),h=Math.min(1,Math.max(0,o.h==null?1:o.h)),steps=[],no=0,yes=0,tin=0,maxIn=0;
+  for(var i=1;i<=N;i++){var inp=S+(i-1)*inc,p=K.eff(m,inp,today),wr=p.cw||p.in,cr=p.cr!=null?p.cr:p.in,oc=o.out/1e6*p.out;
+   var c0=inp/1e6*p.in+oc,c1;
+   if(i===1)c1=S/1e6*wr+oc;else{var prev=S+(i-2)*inc;c1=prev/1e6*(h*cr+(1-h)*wr)+inc/1e6*wr+oc}
+   no+=c0;yes+=c1;tin+=inp;if(inp>maxIn)maxIn=inp;steps.push({i:i,inp:inp,c:o.cache?c1:c0})}
+  return {steps:steps,no:no,yes:yes,total:o.cache?yes:no,tin:tin,tout:N*o.out,maxIn:maxIn,last:maxIn+o.out}}
+};
 /* remember visited tools for the hub's Continue row (local only) */
 try{var rm=location.pathname.match(/\/apps\/([a-z0-9-]+)\/$/);if(rm&&rm[1]!=='assets'){var rr=JSON.parse(localStorage.getItem('apps:recent')||'[]');if(!Array.isArray(rr))rr=[];rr=[rm[1]].concat(rr.filter(function(x){return x!==rm[1]})).slice(0,8);localStorage.setItem('apps:recent',JSON.stringify(rr))}}catch(e){}
 /* wire generic [data-copy] / [data-share] buttons */

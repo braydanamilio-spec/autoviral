@@ -27,12 +27,12 @@ Method: public web searches on 2026-12-02 (Product Hunt, Hacker News, dev.to, ve
 | 6 | CLAUDE.md / AGENTS.md generator | 3 | 5 | 4 | 12 | **built** |
 | 7 | llms.txt + AI-crawler robots.txt generator | 4 | 4 | 3 | 11 | **built** |
 | 8 | Prompt-injection checklist + prompt linter | 3 | 4 | 4 | 11 | **built** |
-| 9 | MCP server config helper | 3 | 3 | 4 | 10 | next (needs verified client config formats per app) |
-| 10 | Agent cost/latency estimator (loops x tokens) | 3 | 4 | 3 | 10 | next (extend token counter with an agent preset) |
+| 9 | MCP server config helper | 3 | 3 | 4 | 10 | **built 2026-12-03** `/apps/mcp-config-generator/` (Claude Code, Claude Desktop, VS Code, Gemini CLI, Codex; formats in `data/mcp-clients.json` with source + verified date; Cursor/Windsurf pending re-check) |
+| 10 | Agent cost/latency estimator (loops x tokens) | 3 | 4 | 3 | 10 | **built 2026-12-03** `/apps/agent-cost-estimator/` (cost only; latency not estimated) + agent preset in #1 |
 | 11 | JSON schema / structured-output checker | 3 | 3 | 3 | 9 | later (many incumbents) |
 | 12 | Free-tier tracker for AI tools | 4 | 2 | 4 | 10 | later: goes stale fast; needs the news pipeline to keep sources fresh (see `docs/FREE-TIER.md`) |
 | 13 | AI usage-limit/quota planner | 3 | 1 | 3 | 7 | skip: consumer plan limits are not published as stable numbers |
-| 14 | "AI explained" interactive demos (tokenizer visual, temperature slider) | 3 | 2 | 5 | 10 | later: best as video/Shorts companion |
+| 14 | "AI explained" interactive demos (tokenizer visual, temperature slider) | 3 | 2 | 5 | 10 | **built 2026-12-03** `/apps/tokenizer-visualizer/` (heuristic split, illustrative logits) |
 
 Build order used: 1, 4, 3, 2 (all share the price data file), then 5, 6, 7, 8. Next: 9, 10 (+ add agent preset to #1), then 14.
 
@@ -65,6 +65,7 @@ Every page has: H1, intro, the tool (one primary action), How to use, "How it wo
 - **State**: URL hash wins; otherwise the last state is restored from `localStorage` (key `apps:<path>`, every access in try/catch, works with storage blocked). Token counter input is debounced.
 - **Theme (2026-12-02):** `apps.css` is token-based (`--bg --s1 --s2 --bd --text --muted --acc` + `--inp --code --hbg --onacc --hov`); light = `:root[data-theme=light]`. The standalone page head carries the same boot script as build.py (right after `theme-color`); with the build hook the site header's `.themebtn` toggles it. Share-card PNGs stay dark by design. Light mode not yet eyeballed (browser preview unavailable).
 - **Hub dashboard (`/apps/`, `/vi/apps/`):** build-time cards (category, one-liner, verified badge) + `hub/hub.js`: search (`/` to focus, accent-insensitive, synonyms from `meta.json -> lang.<l>.kw`), category chips (`meta.json -> cat`), favorites (star, `localStorage apps:fav`), "Continue" row (`apps:recent`, written by each tool page), filter in the URL hash, empty states. Light mode checked on standalone pages (desktop + 375 px, no horizontal scroll). `/tools/` is built by build.py: ask `website` to point it to `/apps/`.
+- **Tests:** `node site/apps/tests/test_calc.cjs` (89 checks: plain cost, long-context and scheduled tiers, caching, agent loop, estimate/pieces, softmax, every model in models.json). Pure math lives in `AppKit.calc` (apps.js) so the tests and the tools share one implementation. CI hook needed: add `- { name: apps-calc, cmd: 'node site/apps/tests/test_calc.cjs', pip: '', apt: '' }` to the lint matrix in `.github/workflows/ci.yml` (owner of ci.yml).
 - **Per-model `verified`** in `models.json` (shown as a column and in the CSV); `check_data.py` warns per model.
 
 ## 3. Files (all under `site/apps/`)

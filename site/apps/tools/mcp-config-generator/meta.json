@@ -1,0 +1,180 @@
+{
+ "cat": "workflow",
+ "data": [
+  "mcp-clients"
+ ],
+ "related": [
+  "mcp",
+  "mcp-server-tutorial",
+  "claude-code"
+ ],
+ "see_also": [
+  "claude-md-generator",
+  "prompt-injection-checklist",
+  "agent-cost-estimator"
+ ],
+ "lang": {
+  "en": {
+   "name": "MCP Server Config Generator",
+   "card": "One form, ready configs for Claude Code, Claude Desktop, VS Code, Gemini CLI, Codex.",
+   "title": "MCP Server Config Generator: Claude, VS Code, Codex",
+   "h1": "MCP server config generator",
+   "desc": "Fill in one MCP server and get the exact config for Claude Code, Claude Desktop, VS Code, Gemini CLI and Codex CLI, with file paths and source links.",
+   "intro": "Every MCP client stores the same server in a slightly different shape: mcpServers or mcp_servers, url or httpUrl, a type field or none. Fill in the server once and copy the block your app expects, checked against each client's official documentation.",
+   "kw": "mcp model context protocol server config json toml claude desktop vscode gemini codex mcpServers",
+   "how": [
+    "Start from the local filesystem or remote server example, or fill in your own.",
+    "Choose local (stdio: a command your computer runs) or remote (HTTP: a URL).",
+    "Add arguments one per line, and environment variables as NAME=value.",
+    "Pick your app in the tabs; the file path and the block change to match it.",
+    "Copy or download the block and merge it into that file (keep servers you already have), then restart the app."
+   ],
+   "method": "The tool builds the block in your browser from a small data file that records, for each client, the top-level key, the field names for local and remote servers, the file locations and the documentation link with the date we checked it. Nothing you type is uploaded. It checks the server name, the command or URL, and warns when a value looks like a real API key. It does not check that the server package exists or is safe: only install MCP servers you trust, because they run with your permissions.",
+   "faq": [
+    [
+     "What is an MCP server?",
+     "A small program or web service that gives an AI app tools or data through the Model Context Protocol, for example reading files or querying a database."
+    ],
+    [
+     "Why does Claude Desktop show no remote option?",
+     "The official page we checked covers local servers in claude_desktop_config.json only, so we do not guess a remote format."
+    ],
+    [
+     "Where do I put my API key?",
+     "Prefer an environment variable reference such as ${API_TOKEN} (Claude Code expands it) or Codex's bearer_token_env_var, and never commit a file with a real key."
+    ],
+    [
+     "Why are Cursor and Windsurf missing?",
+     "Their documentation links redirected elsewhere when we checked, so we could not verify the current format. They will be added after a re-check."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Trình tạo cấu hình MCP server",
+   "card": "Một biểu mẫu, ra sẵn cấu hình cho Claude Code, Claude Desktop, VS Code, Gemini CLI, Codex.",
+   "title": "Trình tạo cấu hình MCP server: Claude, VS Code, Codex",
+   "h1": "Trình tạo cấu hình MCP server",
+   "desc": "Điền một MCP server và nhận đúng cấu hình cho Claude Code, Claude Desktop, VS Code, Gemini CLI và Codex CLI, kèm đường dẫn tệp và link nguồn.",
+   "intro": "Mỗi ứng dụng MCP lưu cùng một server theo hình dạng hơi khác nhau: mcpServers hay mcp_servers, url hay httpUrl, có trường type hay không. Điền server một lần rồi sao chép đúng khối ứng dụng của bạn cần, đã đối chiếu với tài liệu chính thức của từng ứng dụng.",
+   "kw": "mcp model context protocol server cấu hình json toml claude desktop vscode gemini codex mcpServers",
+   "how": [
+    "Bắt đầu từ ví dụ server tệp cục bộ hoặc server từ xa, hoặc tự điền.",
+    "Chọn cục bộ (stdio: lệnh chạy trên máy bạn) hoặc từ xa (HTTP: một URL).",
+    "Nhập mỗi đối số một dòng, biến môi trường theo dạng TÊN=giá_trị.",
+    "Chọn ứng dụng ở các tab; đường dẫn tệp và khối cấu hình đổi theo.",
+    "Sao chép hoặc tải khối cấu hình rồi gộp vào tệp đó (giữ các server đã có), sau đó khởi động lại ứng dụng."
+   ],
+   "method": "Công cụ tạo khối cấu hình ngay trong trình duyệt từ một tệp dữ liệu nhỏ, ghi cho từng ứng dụng: khóa cấp cao nhất, tên trường cho server cục bộ và từ xa, vị trí tệp, link tài liệu và ngày chúng tôi kiểm tra. Không có gì bạn nhập được tải lên. Công cụ kiểm tra tên server, lệnh hoặc URL, và cảnh báo khi một giá trị trông giống khóa API thật. Công cụ không kiểm tra gói server có tồn tại hay an toàn không: chỉ cài MCP server bạn tin tưởng, vì chúng chạy với quyền của bạn.",
+   "faq": [
+    [
+     "MCP server là gì?",
+     "Một chương trình nhỏ hoặc dịch vụ web cung cấp công cụ hay dữ liệu cho ứng dụng AI qua Model Context Protocol, ví dụ đọc tệp hoặc truy vấn cơ sở dữ liệu."
+    ],
+    [
+     "Vì sao Claude Desktop không có lựa chọn từ xa?",
+     "Trang chính thức chúng tôi kiểm tra chỉ nói về server cục bộ trong claude_desktop_config.json, nên chúng tôi không đoán định dạng từ xa."
+    ],
+    [
+     "Nên đặt khóa API ở đâu?",
+     "Nên dùng tham chiếu biến môi trường như ${API_TOKEN} (Claude Code tự thay giá trị) hoặc bearer_token_env_var của Codex, và đừng bao giờ commit tệp chứa khóa thật."
+    ],
+    [
+     "Vì sao chưa có Cursor và Windsurf?",
+     "Link tài liệu của họ chuyển hướng sang nơi khác khi chúng tôi kiểm tra, nên chưa xác minh được định dạng hiện tại. Sẽ bổ sung sau khi kiểm tra lại."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "p_fs": "Local filesystem server",
+   "p_remote": "Remote HTTP server",
+   "f_name": "Server name",
+   "f_name_help": "Letters, digits, - and _ only.",
+   "f_type": "Server type",
+   "t_stdio": "Local (stdio command)",
+   "t_http": "Remote (HTTP URL)",
+   "f_cmd": "Command",
+   "f_args": "Arguments (one per line)",
+   "ph_args": "-y\n@modelcontextprotocol/server-filesystem\n/path/to/folder",
+   "ph_path": "/path/to/folder",
+   "f_url": "Server URL",
+   "f_hdr": "Headers (Name: value, one per line)",
+   "f_env": "Environment variables (NAME=value, one per line)",
+   "clients": "Apps",
+   "where": "Put it in:",
+   "cli": "Or add it with one command",
+   "copy_cfg": "Copy config",
+   "e_name": "Server name: use letters, digits, - or _ (max 60).",
+   "e_cmd": "Enter the command that starts the server, for example npx.",
+   "e_url": "The URL must start with https:// (http:// only for localhost).",
+   "e_secret": "A value looks like a real API key: use a ${VARIABLE} reference instead and keep the key out of shared files.",
+   "fix_first": "Fix the fields above to see the config.",
+   "no_http": "{c}: the official documentation we checked does not describe remote (HTTP) servers. Use a local server, or another app.",
+   "verified_on": "Verified",
+   "docs": "official docs",
+   "load_err": "Could not load the client data. Reload the page.",
+   "secret_note": "Security: an MCP server runs with your permissions and can read what you give it. Install only servers you trust, pin versions where you can, and keep keys in environment variables, not in committed files.",
+   "data_note": "Formats checked against each app's official documentation. Cursor and Windsurf will be added after their docs are re-checked.",
+   "n_claude-code": "An entry with a URL but no type is skipped. ${VAR} and ${VAR:-default} are expanded in commands, arguments, env, URL and headers.",
+   "n_claude-desktop": "Open Settings > Developer > Edit Config, paste, then fully restart the app. The official page covers local (stdio) servers only.",
+   "n_vscode": "Older files at .vscode/mcp.json use the top-level key \"servers\"; VS Code marks that format as deprecated.",
+   "n_gemini-cli": "Streamable HTTP servers use httpUrl, SSE servers use url. Merge the block into your existing settings.json.",
+   "n_codex": "For a bearer token prefer bearer_token_env_var = \"NAME\" so the token stays in your environment.",
+   "sc_project_git": "project, shared via git",
+   "sc_user_local": "user and local scope",
+   "sc_macos": "macOS",
+   "sc_windows": "Windows",
+   "sc_linux": "Linux",
+   "sc_workspace": "workspace root",
+   "sc_user": "user",
+   "sc_project": "project",
+   "sc_project_trusted": "project, trusted projects only"
+  },
+  "vi": {
+   "p_fs": "Server tệp cục bộ",
+   "p_remote": "Server HTTP từ xa",
+   "f_name": "Tên server",
+   "f_name_help": "Chỉ dùng chữ, số, - và _.",
+   "f_type": "Loại server",
+   "t_stdio": "Cục bộ (lệnh stdio)",
+   "t_http": "Từ xa (URL HTTP)",
+   "f_cmd": "Lệnh",
+   "f_args": "Đối số (mỗi dòng một)",
+   "ph_args": "-y\n@modelcontextprotocol/server-filesystem\n/duong/dan/thu-muc",
+   "ph_path": "/duong/dan/thu-muc",
+   "f_url": "URL của server",
+   "f_hdr": "Header (Tên: giá trị, mỗi dòng một)",
+   "f_env": "Biến môi trường (TÊN=giá_trị, mỗi dòng một)",
+   "clients": "Ứng dụng",
+   "where": "Đặt vào:",
+   "cli": "Hoặc thêm bằng một lệnh",
+   "copy_cfg": "Sao chép cấu hình",
+   "e_name": "Tên server: dùng chữ, số, - hoặc _ (tối đa 60).",
+   "e_cmd": "Nhập lệnh khởi chạy server, ví dụ npx.",
+   "e_url": "URL phải bắt đầu bằng https:// (chỉ localhost mới dùng http://).",
+   "e_secret": "Có giá trị trông giống khóa API thật: hãy dùng tham chiếu ${BIEN} và đừng để khóa trong tệp chia sẻ.",
+   "fix_first": "Sửa các ô ở trên để xem cấu hình.",
+   "no_http": "{c}: tài liệu chính thức chúng tôi kiểm tra không mô tả server từ xa (HTTP). Hãy dùng server cục bộ hoặc ứng dụng khác.",
+   "verified_on": "Xác minh",
+   "docs": "tài liệu chính thức",
+   "load_err": "Không tải được dữ liệu ứng dụng. Hãy tải lại trang.",
+   "secret_note": "Bảo mật: MCP server chạy với quyền của bạn và đọc được những gì bạn đưa cho nó. Chỉ cài server bạn tin tưởng, cố định phiên bản khi có thể, và để khóa trong biến môi trường, không để trong tệp được commit.",
+   "data_note": "Định dạng đã đối chiếu với tài liệu chính thức của từng ứng dụng. Cursor và Windsurf sẽ được bổ sung sau khi kiểm tra lại tài liệu.",
+   "n_claude-code": "Mục có URL nhưng thiếu type sẽ bị bỏ qua. ${VAR} và ${VAR:-mặc_định} được thay giá trị trong lệnh, đối số, env, URL và header.",
+   "n_claude-desktop": "Mở Settings > Developer > Edit Config, dán vào rồi khởi động lại hẳn ứng dụng. Trang chính thức chỉ nói về server cục bộ (stdio).",
+   "n_vscode": "Tệp cũ ở .vscode/mcp.json dùng khóa cấp cao nhất \"servers\"; VS Code đánh dấu định dạng này là đã lỗi thời.",
+   "n_gemini-cli": "Server Streamable HTTP dùng httpUrl, server SSE dùng url. Gộp khối này vào settings.json sẵn có của bạn.",
+   "n_codex": "Với bearer token, nên dùng bearer_token_env_var = \"TEN\" để token nằm trong biến môi trường.",
+   "sc_project_git": "dự án, chia sẻ qua git",
+   "sc_user_local": "phạm vi người dùng và cục bộ",
+   "sc_macos": "macOS",
+   "sc_windows": "Windows",
+   "sc_linux": "Linux",
+   "sc_workspace": "gốc workspace",
+   "sc_user": "người dùng",
+   "sc_project": "dự án",
+   "sc_project_trusted": "dự án, chỉ dự án tin cậy"
+  }
+ }
+}

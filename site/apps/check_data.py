@@ -49,6 +49,13 @@ try:
     if age > 90: warn.append("crawlers.json is %d days old" % age)
 except Exception:
     err.append("crawlers.json bad updated date")
+mc = json.load(open(os.path.join(HERE, "data", "mcp-clients.json"), encoding="utf-8"))
+for x in mc["clients"]:
+    if not x.get("src", "").startswith("https://"): err.append("mcp client %s missing https src" % x.get("id"))
+    try:
+        if (today - datetime.date.fromisoformat(x["verified"])).days > 90: warn.append("mcp client %s verified %s: re-check %s" % (x["id"], x["verified"], x["src"]))
+    except Exception:
+        err.append("mcp client %s bad verified" % x.get("id"))
 for w in warn: print("WARN", w)
 for e in err: print("ERROR", e)
 print("models=%d crawlers=%d errors=%d warnings=%d" % (len(m["models"]), len(c["crawlers"]), len(err), len(warn)))

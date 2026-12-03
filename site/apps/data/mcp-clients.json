@@ -1,0 +1,130 @@
+{
+ "updated": "2026-12-03",
+ "note": "Formats read from each client's official documentation on the verified date. Cursor and Windsurf are left out until their docs are re-checked (their documentation URLs redirected elsewhere on 2026-12-03).",
+ "clients": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "verified": "2026-12-03",
+   "src": "https://code.claude.com/docs/en/mcp",
+   "files": [
+    [
+     ".mcp.json",
+     "project_git"
+    ],
+    [
+     "~/.claude.json",
+     "user_local"
+    ]
+   ],
+   "format": "json",
+   "root": "mcpServers",
+   "stdio_type": "stdio",
+   "http_type": "http",
+   "http_url_key": "url",
+   "headers_key": "headers",
+   "cli": true,
+   "notes": "An entry with url but no type is skipped. ${VAR} and ${VAR:-default} are expanded in command, args, env, url and headers."
+  },
+  {
+   "id": "claude-desktop",
+   "name": "Claude Desktop",
+   "verified": "2026-12-03",
+   "src": "https://modelcontextprotocol.io/docs/develop/connect-local-servers",
+   "files": [
+    [
+     "~/Library/Application Support/Claude/claude_desktop_config.json",
+     "macos"
+    ],
+    [
+     "%APPDATA%\\Claude\\claude_desktop_config.json",
+     "windows"
+    ],
+    [
+     "~/.config/Claude/claude_desktop_config.json",
+     "linux"
+    ]
+   ],
+   "format": "json",
+   "root": "mcpServers",
+   "stdio_type": null,
+   "http_type": null,
+   "http_url_key": null,
+   "headers_key": null,
+   "cli": false,
+   "notes": "Open Settings > Developer > Edit Config, paste, then fully restart the app. The official page covers local (stdio) servers only."
+  },
+  {
+   "id": "vscode",
+   "name": "VS Code (Copilot)",
+   "verified": "2026-12-03",
+   "src": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
+   "files": [
+    [
+     ".mcp.json",
+     "workspace"
+    ],
+    [
+     "~/.copilot/mcp-config.json",
+     "user"
+    ]
+   ],
+   "format": "json",
+   "root": "mcpServers",
+   "stdio_type": "stdio",
+   "http_type": "http",
+   "http_url_key": "url",
+   "headers_key": "headers",
+   "cli": false,
+   "notes": "Older editor-managed files (.vscode/mcp.json) use the top-level key \"servers\" instead of \"mcpServers\"; VS Code marks that format as deprecated."
+  },
+  {
+   "id": "gemini-cli",
+   "name": "Gemini CLI",
+   "verified": "2026-12-03",
+   "src": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md",
+   "files": [
+    [
+     ".gemini/settings.json",
+     "project"
+    ],
+    [
+     "~/.gemini/settings.json",
+     "user"
+    ]
+   ],
+   "format": "json",
+   "root": "mcpServers",
+   "stdio_type": null,
+   "http_type": null,
+   "http_url_key": "httpUrl",
+   "headers_key": "headers",
+   "cli": false,
+   "notes": "Streamable HTTP servers use httpUrl; SSE servers use url. Merge the block into your existing settings.json."
+  },
+  {
+   "id": "codex",
+   "name": "OpenAI Codex CLI",
+   "verified": "2026-12-03",
+   "src": "https://developers.openai.com/codex/mcp",
+   "files": [
+    [
+     "~/.codex/config.toml",
+     "user"
+    ],
+    [
+     ".codex/config.toml",
+     "project_trusted"
+    ]
+   ],
+   "format": "toml",
+   "root": "mcp_servers",
+   "stdio_type": null,
+   "http_type": null,
+   "http_url_key": "url",
+   "headers_key": "http_headers",
+   "cli": false,
+   "notes": "For a bearer token prefer bearer_token_env_var = \"NAME\" so the token stays in your environment, not in the file."
+  }
+ ]
+}

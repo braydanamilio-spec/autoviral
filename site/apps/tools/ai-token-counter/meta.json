@@ -5,6 +5,7 @@
   "caching"
  ],
  "see_also": [
+  "agent-cost-estimator",
   "context-window-checker",
   "prompt-caching-calculator",
   "ai-model-price-compare"
@@ -120,7 +121,10 @@
    "cmp_sub": "Cheapest first, using your token numbers and request count.",
    "in_price": "Input $/1M",
    "out_price": "Output $/1M",
-   "cmp_cost": "Total cost"
+   "cmp_cost": "Total cost",
+   "pre4_label": "Agent run (25 steps)",
+   "pre4_text": "You are a coding agent working in a TypeScript repository. Tools: read_file(path), write_file(path, content), run_tests(), search(query). Rules: read before you edit, keep changes small, run the tests after each change, and stop when they pass. Task: the checkout page shows the wrong total when a discount code is applied twice; find the cause and fix it.",
+   "agent_hint": "Agents re-send the whole history at every step, so 25 separate requests understate the cost. For a step-by-step estimate use the agent cost estimator."
   },
   "vi": {
    "in_label": "Văn bản của bạn",
@@ -152,7 +156,10 @@
    "cmp_sub": "Rẻ nhất trước, theo số token và số lượt bạn nhập.",
    "in_price": "Vào $/1M",
    "out_price": "Ra $/1M",
-   "cmp_cost": "Tổng chi phí"
+   "cmp_cost": "Tổng chi phí",
+   "pre4_label": "Một lần chạy agent (25 bước)",
+   "pre4_text": "Bạn là agent lập trình làm việc trong một repo TypeScript. Công cụ: read_file(path), write_file(path, content), run_tests(), search(query). Quy tắc: đọc trước khi sửa, thay đổi nhỏ, chạy test sau mỗi thay đổi và dừng khi test đạt. Nhiệm vụ: trang thanh toán hiển thị sai tổng tiền khi một mã giảm giá được áp hai lần; hãy tìm nguyên nhân và sửa.",
+   "agent_hint": "Agent gửi lại toàn bộ lịch sử ở mỗi bước, nên tính như 25 yêu cầu riêng sẽ thấp hơn thực tế. Muốn ước tính theo từng bước, hãy dùng công cụ ước tính chi phí agent."
   }
  },
  "data": [

@@ -3,7 +3,7 @@
  <label for="txt">{{in_label}}</label>
  <textarea id="txt" spellcheck="false" placeholder="{{in_ph}}"></textarea>
  <div class="chips" role="group" aria-label="{{presets}}"><span class="small">{{presets}}:</span>
-  <button class="chip" type="button" data-pre="1">{{pre1_label}}</button><button class="chip" type="button" data-pre="2">{{pre2_label}}</button><button class="chip" type="button" data-pre="3">{{pre3_label}}</button><button class="chip" type="button" data-clear>{{clear}}</button></div>
+  <button class="chip" type="button" data-pre="1">{{pre1_label}}</button><button class="chip" type="button" data-pre="2">{{pre2_label}}</button><button class="chip" type="button" data-pre="3">{{pre3_label}}</button><button class="chip" type="button" data-pre="4">{{pre4_label}}</button><button class="chip" type="button" data-clear>{{clear}}</button></div>
  <div class="grid g3">
   <div><label for="mdl">{{model}}</label><select id="mdl"></select></div>
   <div><label for="outTok">{{out_tokens}}</label><input id="outTok" type="number" min="0" step="50" value="500" inputmode="numeric"></div>
@@ -17,6 +17,7 @@
   <div class="kpi feat"><div class="v" id="kCost">$0</div><div class="k" id="kCostL">{{k_cost}}</div></div>
  </div>
  <p class="small" id="costDetail"></p>
+ <p class="small" id="agentHint" hidden>{{agent_hint}} <a href="../agent-cost-estimator/">→</a></p>
  <div class="lbl">{{fit}}</div><div class="bar" id="fitBar" role="img" aria-label="{{fit}}"><i></i></div><p class="small" id="fitTxt"></p>
  <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_result}}</button><button class="btn" type="button" data-share>{{share}}</button><button class="btn" type="button" id="dl">{{download}}</button><button class="btn" type="button" id="cardDl">{{card_dl}}</button><button class="btn" type="button" id="cardCp">{{card_copy}}</button></div>
  <p class="note">{{estimate_note}}</p>

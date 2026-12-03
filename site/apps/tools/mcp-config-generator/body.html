@@ -1,0 +1,30 @@
+<section class="card tool" aria-labelledby="th">
+ <h2 id="th" class="sr">{{h1}}</h2>
+ <div class="chips" role="group" aria-label="{{presets}}"><span class="small">{{presets}}:</span><button class="chip" type="button" data-p="fs">{{p_fs}}</button><button class="chip" type="button" data-p="remote">{{p_remote}}</button><button class="chip" type="button" data-p="clear">{{clear}}</button></div>
+ <div class="grid g2">
+  <div>
+   <label for="nm">{{f_name}}</label><input id="nm" maxlength="60" autocomplete="off" spellcheck="false" aria-describedby="nmHelp"><p class="small" id="nmHelp">{{f_name_help}}</p>
+   <fieldset class="seg"><legend class="lbl">{{f_type}}</legend><label><input type="radio" name="ty" value="stdio" checked> {{t_stdio}}</label><label><input type="radio" name="ty" value="http"> {{t_http}}</label></fieldset>
+  </div>
+  <div id="boxStdio">
+   <label for="cmd">{{f_cmd}}</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="npx">
+   <label for="args">{{f_args}}</label><textarea id="args" spellcheck="false" style="min-height:80px" placeholder="{{ph_args}}"></textarea>
+  </div>
+  <div id="boxHttp" hidden>
+   <label for="url">{{f_url}}</label><input id="url" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/mcp">
+   <label for="hdr">{{f_hdr}}</label><textarea id="hdr" spellcheck="false" style="min-height:70px" placeholder="Authorization: Bearer ${API_TOKEN}"></textarea>
+  </div>
+ </div>
+ <label for="env">{{f_env}}</label><textarea id="env" spellcheck="false" style="min-height:60px" placeholder="API_TOKEN=${API_TOKEN}"></textarea>
+ <p class="note" id="err" role="alert" hidden></p>
+ <div class="tabs" role="tablist" aria-label="{{clients}}" id="tabs"></div>
+ <div id="panel" role="tabpanel" tabindex="0">
+  <p class="small" id="where"></p>
+  <pre class="out" id="res"></pre>
+  <div id="cliBox" hidden><div class="lbl">{{cli}}</div><pre class="out" id="cliRes"></pre></div>
+  <p class="small" id="cnote"></p>
+ </div>
+ <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_cfg}}</button><button class="btn" type="button" id="dl">{{download}}</button><button class="btn" type="button" data-share>{{share}}</button></div>
+ <p class="note">{{secret_note}}</p>
+ <p class="small"><span class="badge free" id="upd"></span> <span id="srcs"></span></p>
+</section>
