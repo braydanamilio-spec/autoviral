@@ -47,6 +47,20 @@ def _frames_db(x, sr, hop=0.01, win=0.05):
     return 10 * np.log10((c[idx + w] - c[idx]) / w + 1e-12)
 
 
+def decode_mono(path, sr):
+    """Mono float32 at sr as the AVERAGE of the channels. Plain `-ac 1` downmixes stereo ~ +3 dB hot (L+R scaled by 0.707), which
+    read a -2.9 dBFS mix as a clipping 1.009 sample peak."""
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-af", "aformat=channel_layouts=stereo,pan=mono|c0=0.5*c0+0.5*c1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True)
+    return np.frombuffer(r.stdout, dtype="<f4")
+
+
+def harsh_worst(stems_db, mp4_db):
+    """Gate value for SFX harshness: the mixer's stem measurement (real SFX vs real voice) when present. The mp4 window value is info only:
+    in the full mix the SFX window also holds speech tails and the un-ducked bed, so it measures speech sibilance, not the SFX."""
+    return stems_db if stems_db is not None else (mp4_db if mp4_db is not None else -99.0)
+
+
 def mix_checks(mp4, dur):
     """Returns (checks[(name, fraction, note)], critical[], fixes[], skipped_reason|None, meas). Voice-only videos (no sidecar) return None: nothing to check, nothing added.
     Sidecar = what the mixer claims (stems are not kept); every claim that can be re-derived from the final mp4 alone is re-measured here."""
@@ -56,8 +70,7 @@ def mix_checks(mp4, dur):
     except Exception: return [], [], [], "numpy not installed (needed for the audio-mix checks)", {}
     rep = json.load(open(sc)); chk, crit, fixes, meas = [], [], [], {"sound": {k: rep.get(k) for k in ("lang", "variant", "duck_depth_db", "voice_to_bed_ratio_db", "min_margin_db", "sfx_count", "sfx_dropped", "harshness_db")}}
     SRQ = 22050
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vn", "-ac", "1", "-ar", str(SRQ), "-f", "f32le", "-"], capture_output=True)
-    x = np.frombuffer(r.stdout, dtype="<f4")
+    x = decode_mono(mp4, SRQ)
     if len(x) < SRQ: return [], [], [], "cannot decode audio for the mix checks", meas
     db = _frames_db(x, SRQ); act = db[db > -55]; ref = float(np.percentile(act, 95)) if len(act) else -30.0
     sp = db > ref - 22; quiet = ~sp
@@ -94,8 +107,8 @@ def mix_checks(mp4, dur):
         wins_b = [w for w in wins_b if len(w)]
         hm = max(pw(w) for w in wins_b) - spb if wins_b else None
     meas["harshness_db"] = hs; meas["harshness_mp4_db"] = None if hm is None else round(hm, 1)
-    worst = max([v for v in (hs, hm) if v is not None] or [-99.0])
-    chk.append(("SFX harshness (3-8 kHz vs speech) <= -15 dB", lin(worst, -15, -10), "stems %s dB, mp4 %s dB" % (hs, meas["harshness_mp4_db"])))
+    worst = harsh_worst(hs, hm)
+    chk.append(("SFX harshness (3-8 kHz vs speech, from the stems) <= -15 dB", lin(worst, -15, -10), "stems %s dB (gate), mp4 window %s dB (info: includes speech/bed)" % (hs, meas["harshness_mp4_db"])))
     if worst > -10: crit.append("SFX too harsh: 3-8 kHz energy %.1f dB vs speech (limit -15)" % worst)
     elif worst > -15: fixes.append("[audio_mix] SFX harshness %.1f dB > -15: lower SFX high band (low-pass) or level" % worst)
     # 4 density: not fatiguing

@@ -197,5 +197,17 @@ class SoundMix(unittest.TestCase):
             self.assertTrue(any("not ducked" in c for c in crit)); self.assertTrue(any("overlaps speech" in c for c in crit)); self.assertTrue(any("ratio" in c for c in crit)); self.assertTrue(any("harsh" in c for c in crit))
         finally: json.dump(good, open(sc, "w"))
 
+
+class MixMeasure(unittest.TestCase):
+    def test_stereo_decode_is_not_hot(self):   # -ac 1 read a -2.9 dBFS stereo mix as a 1.009 sample peak
+        try: import numpy  # noqa: F401
+        except ImportError: self.skipTest("numpy not installed")
+        d = tempfile.mkdtemp(); f = os.path.join(d, "s.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=1", "-af", "volume=4,pan=stereo|c0=c0|c1=c0", f], check=True)
+        pk = float(max(abs(v) for v in qc_post.decode_mono(f, 22050)))
+        self.assertAlmostEqual(pk, 0.5, delta=0.03)
+    def test_harshness_gates_on_stems(self):
+        self.assertEqual(qc_post.harsh_worst(-18.7, -4.9), -18.7); self.assertEqual(qc_post.harsh_worst(None, -12.0), -12.0); self.assertEqual(qc_post.harsh_worst(None, None), -99.0)
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
