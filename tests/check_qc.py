@@ -24,6 +24,12 @@ def good_script():
             "sources": [{"url": "https://docs.anthropic.com/x", "verified": "2026-12-01", "claim": "a"}, {"url": "https://platform.openai.com/docs", "verified": "2026-12-01", "claim": "b"}, {"url": "https://arxiv.org/abs/1", "verified": "2026-12-01", "claim": "c"}],
             "chapters": chaps}
 
+class AsrRef(unittest.TestCase):
+    def test_voiced_chapter_titles_in_reference(self):   # render_long voices non-intro chapter titles (vsay): they are part of the spoken text
+        S = {"chapters": [{"title": "Intro", "intro": True, "scenes": [{"say": "a b"}]}, {"title": "Part one", "scenes": [{"say": "c"}, {"say": "d"}]}]}
+        self.assertEqual(qc_post.script_text(S), "a b Part one c d")
+        self.assertEqual(qc_post.script_text({"scenes": [{"say": "x"}, {"say": "y"}]}), "x y")
+
 class Pre(unittest.TestCase):
     def ev(self, S):
         with tempfile.TemporaryDirectory() as td:

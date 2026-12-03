@@ -154,8 +154,15 @@ def parse_srt(p):
 
 
 def script_text(S):
-    sc = [sc for ch in S.get("chapters", []) for sc in ch.get("scenes", [])] or S.get("scenes", [])
-    return " ".join(x.get("say", "") for x in sc)
+    """Everything the narration speaks, in order. Long-form: render_long voices each non-intro chapter title on its chapter card
+    (flatten -> vsay) before that chapter's scenes, so it belongs in the ASR reference too."""
+    if S.get("chapters"):
+        out = []
+        for ch in S["chapters"]:
+            if not ch.get("intro") and ch.get("title"): out.append(ch["title"])
+            out += [x.get("say", "") for x in ch.get("scenes", [])]
+        return " ".join(out)
+    return " ".join(x.get("say", "") for x in S.get("scenes", []))
 
 
 def asr(path, lang, model_name):
