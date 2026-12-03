@@ -557,4 +557,4 @@ html.ls-open article.post p,html.ls-open article.post li,html.ls-open [data-list
 .gcard.v2:has(a.stretch:focus-visible){outline:3px solid var(--acc);outline-offset:3px}
 aside.side .dl a:focus-visible{outline-offset:-3px}
 /* tap targets (WCAG 2.5.8): small stand-alone links and the TOC toggle are at least 24px tall */
-footer.site li a,.dl p a{display:inline-block;min-height:24px}details.toc summary{min-height:24px;line-height:24px}
+footer.site li a,.dl p a,.post td a{display:inline-block;min-height:24px}details.toc summary{min-height:24px;line-height:24px}
