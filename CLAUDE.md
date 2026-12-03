@@ -22,6 +22,8 @@ Multi-language AI-tools explainer channels (YouTube Shorts + Facebook Reels). Ow
 
 - **One design system everywhere (owner rule 2026-12-03)**: site, /apps tools hub, every tool page, /admin, account pages and new tools (Muse, Video Studio) share ONE look and ONE interaction logic: the same colour tokens, fonts, radius, spacing, buttons, chips, cards, drawers, icons (Lucide concept icons), dark/light theme and keyboard shortcuts as the main site stylesheet. Reuse the site CSS tokens and components; never redefine colours or invent one-off styles ("không râu ông nọ cắm cằm bà kia"). New UI is designed in the Stitch project "AI Step Guide – Free AI Tools Hub (dashboard)" with its design system, then mapped to the site tokens. Verify on the LIVE site with screenshots before reporting done.
 
+- **Keep the Mac light (owner rule 2026-12-03, after "out of application memory")**: at most 4 AutoViral sessions live at once; finished sessions get archived. Render, frame extraction, image batches, Lighthouse and builds run on GitHub Actions, never locally in parallel. Every session closes its own Chrome tabs when done and never keeps more than 1–2 tabs open.
+
 ## Model routing (save tokens)
 Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet = code, designs, multi-step; Haiku = mechanical Chrome clicking with a written recipe. Parallel sessions must own **disjoint files**; give each a full brief. Keep each session < ~35% context, then write notes here and restart.
 
