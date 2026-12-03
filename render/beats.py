@@ -168,23 +168,29 @@ def apply(im, s, cx, cy, bg):
 class PaceGuard:
     """Safety net for frames we do not draw ourselves (HF_VIDEO): watches the content zone with the same proxy as qc_post.pacing
     (crop y90-880 x90-1830, 96x44 grey, pixel change > 24, beat when >= 6% changed vs the last beat) and, when nothing has changed
-    for HOLD s, takes a gentle camera step: a centred pull-back to 0.95 and back (eased 0.3 s). Pulling back only moves content
-    inward, so it never crosses the safe-area gutters (a push-in did); HUD and subtitle bands stay put."""
-    HOLD, STEP, EASE, NAT = 2.4, 0.95, 0.3, 0.09   # NAT: a change of the HF picture itself must be >= 9% (QC counts 6%) to reset the timer
-    def __init__(self): self.anchor = None; self.last = 0.0; self.z0 = self.z1 = 1.0; self.zt = -9.0; self.events = []
+    for HOLD s, takes a camera step: an INSTANT centred pull-back (punch-out) to another scale level. Instant, because an eased step
+    is seen by the 8 fps QC proxy as two half-steps that can each stay under 6% (run 47039757948: stills up to 5.9 s). The level is
+    chosen so the predicted change is >= 10%. Pulling back only moves content inward (never into the gutters); HUD/subtitles stay put."""
+    HOLD, NAT, MIN_STEP = 2.4, 0.09, 0.10   # NAT: a change of the HF picture itself must be >= 9% (QC counts 6%) to reset the timer
+    LEVELS = (1.0, 0.95, 0.91)
+    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []
     @staticmethod
     def proxy(im): return im.crop((90, 90, 1830, 880)).convert("L").resize((96, 44), Image.BOX).tobytes()
     def _changed(self, a, b): return sum(1 for x, y in zip(a, b) if abs(x - y) > 24) / float(len(a))
+    def _render(self, im, s): return apply_hf(im, s) if s < 0.999 else im
     def frame(self, im, t, scene_left):
         """im: base frame (no subtitles). Returns the frame to show."""
-        e = min(1.0, (t - self.zt) / self.EASE); e = e * e * (3 - 2 * e); s = self.z0 + (self.z1 - self.z0) * e
-        out = apply_hf(im, s) if s < 0.999 else im
-        px = self.proxy(out)
-        if self.anchor is None or self._changed(self.anchor, px) >= (0.06 if t - self.zt <= self.EASE + 0.05 else self.NAT):
-            if DBG and self.anchor is not None: print('  guard reset t=%.2f s=%.3f' % (t, s))
+        out = self._render(im, self.s); px = self.proxy(out)
+        if self.anchor is None or self._changed(self.anchor, px) >= self.NAT:
+            if DBG and self.anchor is not None: print('  guard reset t=%.2f s=%.3f' % (t, self.s))
             self.anchor = px; self.last = t
-        elif t - self.last >= self.HOLD and scene_left > 0.9 and t - self.zt > self.EASE:   # still too long: camera step
-            self.z0 = s; self.z1 = self.STEP if s > 0.975 else 1.0; self.zt = t; self.last = t; self.events.append(t)
+        elif t - self.last >= self.HOLD and scene_left > 0.9:   # still too long: instant camera step to the level that changes most (>= 10%)
+            best = None
+            for lv in sorted((x for x in self.LEVELS if x != self.s), key=lambda x: abs(x - self.s)):
+                o2 = self._render(im, lv); p2 = self.proxy(o2); ch = self._changed(self.anchor, p2)
+                if best is None or ch > best[0]: best = (ch, lv, o2, p2)
+                if ch >= self.MIN_STEP: break
+            _, self.s, out, px = best; self.anchor = px; self.last = t; self.events.append(t)
         return out
 
 _HMASK = {}
