@@ -52,7 +52,8 @@ def meta(slug, lang, item, S, words, base, publish_at):
     copy = json.load(open(os.path.join(R, "brand", "channels.copy.json"), encoding="utf-8")).get(lang, {})
     tags = [t.strip() for t in copy.get("keywords", "").split(",") if t.strip() and t.strip().lower() != "shorts"]
     while len(",".join(tags)) > 480: tags.pop()
-    return {"slug": slug, "lang": lang, "title": S["title"][:100], "description": "\n".join(d)[:4900], "tags": tags[:15],
+    fb = [hook, "", "▶ YouTube: (link added after upload)"] + (["📖 %s: %s%s" % (h[0], base, item["post"]["url"])] if (item.get("post") or {}).get("url") else []) + ["", DISC.get(lang, DISC["en"])]
+    return {"slug": slug, "lang": lang, "title": S["title"][:100], "description": "\n".join(d)[:4900], "tags": tags[:15], "fb_caption": "\n".join(fb),
             "publish_at": publish_at, "chapters": len(ch), "run_id": item.get("run_id"), "qc_post": ((item.get("qc") or {}).get("post") or {}).get("score")}
 
 
@@ -72,12 +73,13 @@ def main(a=None):
         wf = os.path.join(d, sid + ".words.json"); words = json.load(open(wf)) if os.path.exists(wf) else []
         M = meta(slug, o.lang, it, S, words, base, at); mp = os.path.join(R, "out", "release", sid + ".meta.json")
         json.dump(M, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        rows.append((slug, at, "READY" if ready else "WAITING (stage %s, run %s)" % (it.get("stage"), run), M["chapters"], M["title"]))
+        rows.append((slug, at, "READY" if ready else "WAITING (stage %s, run %s)" % (it.get("stage"), run), M["chapters"], M["title"]))   # YouTube + Facebook share publish_at
         rel = lambda x: os.path.relpath(x, R)
+        print("python3 scripts/fb_video_post.py --meta %s --video %s   # Facebook Page, same time; add --send after owner approval" % (rel(mp), rel(os.path.join(d, sid + ".mp4"))))
         print("python3 scripts/yt_upload.py %s private %s --long --file %s --meta %s --thumb %s --srt %s --publish-at %s   # add --send after owner OK"
               % (slug, o.lang, rel(os.path.join(d, sid + ".mp4")), rel(mp), rel(os.path.join(d, sid + ".thumb.png")), rel(os.path.join(d, sid + ".srt")), at))
-    print("\n| # | slug | publish (%s) | status | chapters | title |\n|---|---|---|---|---|---|" % o.tz)
-    for k, (s, at, st, n, t) in enumerate(rows, 1): print("| %d | %s | %s | %s | %d | %s |" % (k, s, at[:16].replace("T", " "), st, n, t))
+    print("\n| # | slug | YouTube (%s) | Facebook Page | status | chapters | title |\n|---|---|---|---|---|---|---|" % o.tz)
+    for k, (s, at, st, n, t) in enumerate(rows, 1): print("| %d | %s | %s | same time | %s | %d | %s |" % (k, s, at[:16].replace("T", " "), st, n, t))
 
 
 if __name__ == "__main__": main()
