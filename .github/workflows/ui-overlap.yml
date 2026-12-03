@@ -32,6 +32,7 @@ jobs:
     name: audit-${{ matrix.shard }}
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         shard: [en, ar, de, es, fr, hi, id, it, ja, ko, pt, ru, th, tr, vi, diagrams]
     steps:
@@ -60,6 +61,7 @@ jobs:
     needs: [audit]
     if: failure() && github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions: { issues: write }
     steps:
       - env: { GH_TOKEN: "${{ github.token }}", WF: "${{ github.workflow }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }

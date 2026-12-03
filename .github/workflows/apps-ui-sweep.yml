@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: apps-ui-sweep
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   sweep:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
