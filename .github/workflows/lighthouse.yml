@@ -1,7 +1,7 @@
 name: lighthouse
 # ONE site-wide Lighthouse CI (Apache-2.0) on the LIVE site after each green site-deploy (or on demand):
-# home, 1 guide (article), 1 resource (printable guide), /apps hub and 1 tool, in vi, en and ar.
-# Every category must be >= 0.95 (desktop). Reports: temporary public storage + artifact. Replaces apps-lighthouse.yml.
+# home, 1 guide (article), 1 resource (printable guide), /apps hub and 1 tool, in vi, en and ar, plus the Wave D tools
+# (subtitle studio, image compressor, PDF toolkit, QR code, speech-to-text). Desktop AND mobile; every category must be >= 0.95. Reports: temporary public storage + artifact. Replaces apps-lighthouse.yml.
 on:
   workflow_run:
     workflows: [site-deploy]
@@ -13,14 +13,15 @@ jobs:
   lighthouse:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { form: [desktop, mobile] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tests }
       - name: Wait for CDN
         if: github.event_name == 'workflow_run'
         run: sleep 60
-      - name: Lighthouse (desktop)
+      - name: Lighthouse (${{ matrix.form }})
         id: lh
         uses: treosh/lighthouse-ci-action@v12
         with:
@@ -40,17 +41,23 @@ jobs:
             https://aistepguide.com/ar/resources/waraqat-ghish-claude-code/
             https://aistepguide.com/ar/apps/
             https://aistepguide.com/ar/apps/ai-token-counter/
-          configPath: tests/lighthouserc.live.json
+            https://aistepguide.com/vi/apps/subtitle-studio/
+            https://aistepguide.com/apps/image-compressor/
+            https://aistepguide.com/ar/apps/pdf-toolkit/
+            https://aistepguide.com/vi/apps/qr-code/
+            https://aistepguide.com/apps/speech-to-text/
+          configPath: ${{ matrix.form == 'mobile' && 'tests/lighthouserc.live.mobile.json' || 'tests/lighthouserc.live.json' }}
+          artifactName: lighthouse-${{ matrix.form }}
           uploadArtifacts: true
           temporaryPublicStorage: true
       - name: Scores table
         if: always()
-        env: { LINKS: '${{ steps.lh.outputs.links }}', MANIFEST: '${{ steps.lh.outputs.manifest }}' }
+        env: { FORM: '${{ matrix.form }}', LINKS: '${{ steps.lh.outputs.links }}', MANIFEST: '${{ steps.lh.outputs.manifest }}' }
         run: |
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json, os
           m = json.loads(os.environ.get("MANIFEST") or "[]"); links = json.loads(os.environ.get("LINKS") or "{}")
-          print("### Lighthouse (desktop, budget 0.95)\n| URL | Perf | A11y | BP | SEO | report |\n|---|---|---|---|---|---|")
+          print("### Lighthouse (" + os.environ["FORM"] + ", budget 0.95)\n| URL | Perf | A11y | BP | SEO | report |\n|---|---|---|---|---|---|")
           for r in m:
               s = r.get("summary", {}); f = lambda k: ("%d" % round(s.get(k, 0) * 100)) + ("" if s.get(k, 0) >= 0.95 else " ❌")
               print("| %s | %s | %s | %s | %s | [open](%s) |" % (r["url"].replace("https://aistepguide.com", ""), f("performance"), f("accessibility"), f("best-practices"), f("seo"), links.get(r["url"], "")))
