@@ -205,3 +205,5 @@ use `frames.yml` with `-f qc=true` on a render run to get a POST report (silent 
 5. Shorts: `render.py` uses kit kinds `terminal`/`claudecode`/`logos` via templates/kit.py (wired, CI-proven in run 47048947364);
    no HyperFrames path for Shorts yet; `shot` is long-form only.
 6. A voiced (non-draft) render is needed to confirm POST ≥92 for context-windows (voiced 87.9 before the kit/QC fixes).
+
+**auto-draft (2026-12-03 night):** `.github/workflows/auto-draft.yml` + `scripts/auto_draft.py` = steps 1-2 of the TOP ITEM (02:17 VN nightly or dispatch with `max`, `dry_run`; ≤ 4 silent drafts with PRE ≥ 92; successful ones are added to `pipeline/data/review/videos.json` as `draft_silent`). First run: dispatch with `dry_run=true`. Items without `script_sha` are never re-drafted. NOT built: step 3 (approval → voiced final) needs CI to read Firestore `reviews` (service account secret = owner). When building it, match the approval to the item's `run_id`.
