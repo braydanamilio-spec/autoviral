@@ -3,7 +3,7 @@
   python3 scripts/qc_pre.py render/long/<slug>.<lang>.json [more.json ...] [--judge judge.json] [--json out.json] [--threshold 92]
 Exit 0 = pass (score >= threshold and no critical fail), 1 = qc_failed (fix list printed), 2 = usage error.
 Optional script fields (see docs/QC-GATES.md): format, value_types[], sources[{url,verified,claim}], disclosure, scene.src / scene.layer."""
-import json, os, re, sys, glob
+import json, os, re, sys, glob, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -11,7 +11,6 @@ sys.path.insert(0, os.path.join(REPO, "pipeline"))
 try:
     import common as C
 except Exception:                                    # keep the gate runnable even without pipeline/
-    import unicodedata
     class C:                                         # minimal stand-in
         LANGS = ["en", "vi", "pt-BR", "de", "fr"]
         @staticmethod
@@ -46,7 +45,6 @@ SOURCE_HOSTS_PREF = re.compile(r"(?i)(docs?\.|developer\.|github\.com|arxiv\.org
 
 
 # ---- spelling / glyph checks (owner rule: "đúng ngữ pháp chính tả")
-import unicodedata
 VI_ONSET = r"(?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|b|c|d|đ|g|h|k|l|m|n|p|r|s|t|v|x)?"
 VI_RHYME = r"(?:o|u)?(?:iê|yê|ia|ya|uô|ua|ươ|ưa|oo|a|ă|â|e|ê|i|o|ô|ơ|u|ư|y)(?:ch|nh|ng|c|m|n|p|t|i|y|o|u)?"
 VI_SYL = re.compile("^" + VI_ONSET + VI_RHYME + "$")
