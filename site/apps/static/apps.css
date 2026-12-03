@@ -281,3 +281,4 @@ details.ailive[open]{padding-bottom:16px}
 dialog.drw,dialog.keys{max-width:none}
 /* keep the end of the page clear of the site Listen player bar */
 body:has(>.ls-bar:not([hidden])){padding-bottom:200px}
+.b-ai[hidden]{display:none!important}
