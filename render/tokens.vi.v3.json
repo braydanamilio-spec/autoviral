@@ -1,0 +1,555 @@
+{
+ "base": "tokens.en.json",
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 1",
+ "title": "Vì sao AI quên đầu cuộc chat? (Token)",
+ "steps": [
+  "TOKEN LÀ GÌ",
+  "CÁI BÀN CỦA AI",
+  "GIỚI HẠN",
+  "MẸO DỄ LÀM"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung do đội ngũ AutoViral biên soạn và kiểm chứng với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/tokens",
+   "verified": "2026-12-03",
+   "claim": "1 token ≈ 4 ký tự; 100 token ≈ 60–80 từ tiếng Anh"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-03",
+   "claim": "Cửa sổ ngữ cảnh dùng chung cho đầu vào và đầu ra; là bộ nhớ làm việc của mô hình"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "verified": "2026-12-03",
+   "claim": "Bộ tách từ Claude 4.7 tạo khoảng 30% token nhiều hơn; token đầu ra đắt gấp 5 lần đầu vào (vd. Sonnet 4.6: 3 và 15 USD/triệu token)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-03",
+   "claim": "Số token cho cùng nội dung chênh lệch lớn giữa các ngôn ngữ"
+  }
+ ],
+ "scenes": [
+  {
+   "visual": {
+    "lines": [
+     "$ claude",
+     "> Câu hỏi đầu tiên của tôi là gì?",
+     "AI: Ừm... tôi không thấy.",
+     "⚠ nó không còn thấy"
+    ]
+   },
+   "say": "AI quên lời dặn? Token chừng 4 ký tự.",
+   "sub": "AI *quên* lời dặn? Token chừng *4 ký tự*.",
+   "caption": "NÓ QUÊN RỒI?",
+   "headline": [
+    "AI của bạn quên",
+    "điều bạn đã dặn?"
+   ],
+   "src": "https://ai.google.dev/gemini-api/docs/tokens"
+  },
+  {
+   "say": "Khoan. Không phải lỗi bạn. Do token.",
+   "sub": "Khoan. *Không phải lỗi bạn*. Do token.",
+   "visual": {
+    "word": "KHOAN!",
+    "sub": "tất cả nằm ở token"
+   }
+  },
+  {
+   "say": "Bạn dặn. Lát sau, nó lờ đi.",
+   "sub": "Bạn dặn. Lát sau, nó *lờ đi*.",
+   "caption": "QUEN KHÔNG?",
+   "visual": {
+    "msgs": [
+     {
+      "text": "Luôn trả lời bằng gạch đầu dòng."
+     },
+     {
+      "who": "ai",
+      "text": "Được! Gạch đầu dòng, rõ rồi."
+     },
+     {
+      "text": "(rất lâu sau) Giải thích token đi."
+     },
+     {
+      "who": "ai",
+      "text": "Token là một khái niệm khá dài, bắt đầu từ..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "ChatGPT, Claude, Gemini: tất cả đều vậy.",
+   "sub": "*ChatGPT*, *Claude*, *Gemini*: tất cả đều vậy.",
+   "caption": "AI NÀO CŨNG VẬY"
+  },
+  {
+   "say": "AI không đọc chữ. Nó đọc mảnh.",
+   "sub": "AI không đọc chữ. Nó đọc *mảnh*.",
+   "caption": "CHỮ → MẢNH NHỎ",
+   "visual": {
+    "pieces": [
+     "Tôi",
+     "yêu",
+     "trí",
+     "tuệ",
+     "nhân",
+     "tạo"
+    ],
+    "text": "Tôi yêu trí tuệ nhân tạo",
+    "tool": "MINH HỌA"
+   }
+  },
+  {
+   "say": "Câu bị cắt thành mảnh, như LEGO.",
+   "sub": "Câu bị cắt thành *mảnh*, như LEGO.",
+   "caption": "NHƯ GẠCH LEGO",
+   "visual": {
+    "words": [
+     "Trí",
+     "tuệ",
+     "nhân",
+     "tạo"
+    ],
+    "label": "MẢNH GHÉP"
+   }
+  },
+  {
+   "say": "Mỗi mảnh là token, tính tiền theo nó.",
+   "sub": "Mỗi mảnh là *token*, *tính tiền* theo nó.",
+   "caption": "TOKEN = MỘT MẢNH",
+   "visual": {
+    "value": "TOKEN",
+    "label": "một mảnh văn bản"
+   }
+  },
+  {
+   "say": "Token có mã số. Máy chỉ thấy số.",
+   "sub": "Token có *mã số*. Máy chỉ thấy số.",
+   "caption": "MẢNH → CON SỐ",
+   "visual": {
+    "token": "trí",
+    "label": "máy chỉ thấy con số"
+   }
+  },
+  {
+   "say": "Tiếng Anh: 4 ký tự. Tiếng Việt tốn hơn.",
+   "sub": "Tiếng Anh: *4 ký tự*. Tiếng Việt *tốn hơn*.",
+   "caption": "CON SỐ CẦN NHỚ: 4",
+   "visual": {
+    "terms": [
+     {
+      "t": "1 token",
+      "s": "một mảnh"
+     },
+     "≈",
+     {
+      "t": "4 ký tự",
+      "s": "với tiếng Anh"
+     }
+    ]
+   },
+   "src": "https://ai.google.dev/gemini-api/docs/tokens"
+  },
+  {
+   "say": "Tin nhắn 80 ký tự: chừng 20 token.",
+   "sub": "Tin nhắn 80 ký tự: chừng *20 token*.",
+   "caption": "GIẢ ĐỊNH: 4 KÝ TỰ ≈ 1 TOKEN",
+   "visual": {
+    "items": [
+     {
+      "label": "Chào!",
+      "value": 1,
+      "text": "bé xíu"
+     },
+     {
+      "label": "Tin nhắn 80 ký tự",
+      "value": 20,
+      "text": "nhỏ"
+     },
+     {
+      "label": "Email dài",
+      "value": 400,
+      "text": "lớn"
+     },
+     {
+      "label": "Cả cuốn sách",
+      "value": 120000,
+      "text": "khổng lồ"
+     }
+    ]
+   },
+   "src": "https://ai.google.dev/gemini-api/docs/tokens"
+  },
+  {
+   "say": "Bạn gõ. Thành token. Nó trả lời.",
+   "sub": "Bạn gõ. Thành *token*. Nó *trả lời*.",
+   "caption": "BẠN → TOKEN → TRẢ LỜI",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Bạn gõ"
+     },
+     {
+      "icon": "tokens",
+      "label": "Token"
+     },
+     {
+      "icon": "brain",
+      "label": "AI nghĩ"
+     },
+     {
+      "icon": "file",
+      "label": "Trả lời"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Nó đoán token kế tiếp, lặp mãi.",
+   "sub": "Nó *đoán token kế tiếp*, lặp mãi.",
+   "caption": "NÓ ĐOÁN TOKEN KẾ TIẾP",
+   "visual": {
+    "in": "TOKEN VÀO",
+    "out": "TOKEN TIẾP"
+   }
+  },
+  {
+   "say": "Tưởng tượng cái bàn: cửa sổ ngữ cảnh.",
+   "sub": "Tưởng tượng *cái bàn*: *cửa sổ ngữ cảnh*.",
+   "caption": "CÁI BÀN CỦA AI",
+   "visual": {
+    "label": "CÁI BÀN",
+    "segments": [
+     {
+      "label": "Quy tắc của bạn",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Cuộc trò chuyện",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Claude 4.7 trở đi: thêm khoảng 30% token.",
+   "sub": "Claude 4.7 trở đi: thêm khoảng *30%* token.",
+   "caption": "CÙNG CÂU, KHÁC SỐ TOKEN",
+   "visual": {
+    "value": "+30%",
+    "label": "token cho cùng văn bản"
+   },
+   "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "layer": "expert"
+  },
+  {
+   "say": "Anthropic: hỏi và trả lời chung cửa sổ.",
+   "sub": "*Anthropic*: hỏi và trả lời *chung cửa sổ*.",
+   "caption": "TÀI LIỆU THẬT: CỬA SỔ DÙNG CHUNG",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "say": "Tin nhắn, tệp, trả lời: đều trên bàn.",
+   "sub": "Tin nhắn, tệp, trả lời: *đều trên bàn*.",
+   "caption": "THỨ NẰM TRÊN BÀN",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Các tin nhắn"
+     },
+     {
+      "icon": "doc",
+      "label": "Tệp bạn dán"
+     },
+     {
+      "icon": "bolt",
+      "label": "Câu trả lời dài"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Chat dài, bàn chật, gửi lại toàn bộ.",
+   "sub": "Chat dài, bàn chật, *gửi lại toàn bộ*.",
+   "caption": "BÀN ĐẦY DẦN",
+   "visual": {
+    "items": [
+     {
+      "t": "Sáng",
+      "label": "Quy tắc và lời chào"
+     },
+     {
+      "t": "Trưa",
+      "label": "Dán thêm tệp"
+     },
+     {
+      "t": "Tối",
+      "label": "Bàn gần đầy"
+     }
+    ]
+   }
+  },
+  {
+   "say": "10 cộng 42 cộng 10: bàn đã dùng 62%.",
+   "sub": "10 cộng 42 cộng 10: bàn đã dùng *62%*.",
+   "caption": "GIẢ ĐỊNH: ĐÃ DÙNG 62%",
+   "visual": {
+    "label": "BÀN 200K TOKEN (GIẢ ĐỊNH)",
+    "segments": [
+     {
+      "label": "Quy tắc",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Chat cũ",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Phần mới",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   },
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "layer": "expert"
+  },
+  {
+   "say": "Rồi một ngày, bàn đầy, hết chỗ.",
+   "sub": "Rồi một ngày, bàn đầy, *hết chỗ*.",
+   "caption": "BÀN ĐẦY",
+   "visual": {
+    "label": "HẾT CHỖ"
+   }
+  },
+  {
+   "say": "Ứng dụng cắt hoặc tóm tắt phần cũ.",
+   "sub": "Ứng dụng cắt hoặc tóm tắt *phần cũ*.",
+   "caption": "CŨ NHẤT RƠI TRƯỚC",
+   "visual": {
+    "label": "CÁI BÀN",
+    "drop_label": "MẤT",
+    "segments": [
+     {
+      "label": "Cũ nhất",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Mới hơn",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Và AI không còn nhìn thấy nó.",
+   "sub": "Và AI *không còn nhìn thấy* nó.",
+   "caption": "KHÔNG PHỚT LỜ. MẤT RỒI.",
+   "visual": {
+    "lines": [
+     "> Tôi đã dặn gì đầu tiên?",
+     "AI: Xin lỗi, tôi không thấy.",
+     "⚠ tin nhắn cũ đã bị cắt"
+    ]
+   }
+  },
+  {
+   "say": "Không lười đâu. Chỉ là hết chỗ.",
+   "sub": "Không lười đâu. Chỉ là *hết chỗ*.",
+   "caption": "LẦM TƯỞNG VS SỰ THẬT",
+   "visual": {
+    "myth": "AI bị lười",
+    "fact": "Bàn hết chỗ",
+    "myth_label": "LẦM TƯỞNG",
+    "fact_label": "SỰ THẬT"
+   }
+  },
+  {
+   "say": "Sửa thế nào? Có ba mẹo đây.",
+   "sub": "Sửa *thế nào*? Có ba mẹo đây.",
+   "caption": "SỬA THẾ NÀO?",
+   "visual": {
+    "text": "Vậy sửa thế nào?"
+   }
+  },
+  {
+   "say": "Mẹo một: mỗi việc một chat mới.",
+   "sub": "*Mẹo một*: mỗi việc một *chat mới*.",
+   "visual": {
+    "title": "Một chat, một việc",
+    "text": "Chat mới, bàn trống."
+   }
+  },
+  {
+   "say": "Chat mới: bàn sạch, ít token hơn.",
+   "sub": "Chat mới: *bàn sạch*, ít token hơn.",
+   "caption": "CHẬT → SẠCH",
+   "visual": {
+    "before": {
+     "label": "TRƯỚC",
+     "text": "Một chat khổng lồ, bàn chật."
+    },
+    "after": {
+     "label": "SAU",
+     "text": "Chat mới, bàn sạch."
+    }
+   }
+  },
+  {
+   "say": "Mẹo hai: nhờ nó tóm tắt ý chính.",
+   "sub": "*Mẹo hai*: nhờ nó *tóm tắt* ý chính.",
+   "caption": "MẸO HAI: TÓM TẮT",
+   "visual": {
+    "msgs": [
+     {
+      "text": "Tóm tắt cuộc chat này thành vài ý chính."
+     },
+     {
+      "who": "ai",
+      "text": "Mục tiêu, quyết định, tệp, việc dở, bước tiếp."
+     },
+     {
+      "text": "Tốt. Mình mở chat mới."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Dán tóm tắt vào chat mới. Xong.",
+   "sub": "Dán tóm tắt vào *chat mới*. Xong.",
+   "caption": "TÓM TẮT → CHAT MỚI",
+   "visual": {
+    "title": "MẸO TÓM TẮT",
+    "nodes": [
+     "Chat dài",
+     "Nhờ tóm tắt",
+     "Chat mới",
+     "Dán tóm tắt"
+    ]
+   }
+  },
+  {
+   "say": "Mẹo ba: hỏi ngắn, rõ, đỡ token.",
+   "sub": "*Mẹo ba*: hỏi *ngắn, rõ*, đỡ token.",
+   "caption": "MẸO BA: NGẮN & RÕ",
+   "visual": {
+    "lines": [
+     "# dài và mơ hồ",
+     "\"Bạn xem giúp code của tôi và",
+     "cho biết bạn nghĩ gì nói chung nhé?\"",
+     "# ngắn và rõ",
+     "\"Tìm lỗi trong login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Bẫy hay gặp: prompt dài, mơ hồ.",
+   "sub": "*Bẫy hay gặp*: prompt dài, mơ hồ.",
+   "caption": "NGẮN & RÕ THẮNG",
+   "visual": {
+    "a": {
+     "title": "Dài và mơ hồ",
+     "items": [
+      "Tốn token",
+      "Trả lời lan man",
+      "Chậm hơn"
+     ]
+    },
+    "b": {
+     "title": "Ngắn và rõ",
+     "items": [
+      "Ít token",
+      "Trả lời đúng ý",
+      "Nhanh hơn"
+     ]
+    }
+   }
+  },
+  {
+   "say": "Nhớ: đầu ra đắt gấp 5 đầu vào.",
+   "sub": "Nhớ: đầu ra đắt *gấp 5* đầu vào.",
+   "caption": "ĐẦU RA ĐẮT GẤP 5",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Tốn ít hơn"
+     },
+     {
+      "icon": "bolt",
+      "label": "Trả lời nhanh hơn"
+     },
+     {
+      "icon": "shield",
+      "label": "Ít hiểu lầm hơn"
+     }
+    ]
+   },
+   "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "layer": "expert"
+  },
+  {
+   "say": "Tóm lại: token là mảnh, bàn đầy thì quên.",
+   "sub": "*Tóm lại*: token là mảnh, bàn đầy thì quên.",
+   "visual": {
+    "title": "TÓM TẮT",
+    "items": [
+     "AI đọc từng token",
+     "Cửa sổ là cái bàn",
+     "Đầy thì mất phần cũ",
+     "Chat mới, tóm tắt, hỏi gọn"
+    ]
+   }
+  },
+  {
+   "say": "Nguồn: tài liệu Anthropic, Google, ở mô tả.",
+   "sub": "Nguồn: tài liệu *Anthropic*, *Google*, ở mô tả.",
+   "caption": "NGUỒN",
+   "visual": {
+    "title": "TÀI LIỆU GỐC"
+   }
+  },
+  {
+   "say": "Lần sau: trả ít tiền hơn, cùng chat.",
+   "sub": "*Lần sau*: *trả ít tiền hơn*, cùng chat.",
+   "caption": "LẦN SAU: TRẢ ÍT HƠN",
+   "visual": {
+    "text": "Làm sao trả ít hơn cho cùng một cuộc chat?"
+   }
+  },
+  {
+   "say": "Làm ngay: mở chat mới cho việc tiếp.",
+   "sub": "*Làm ngay*: mở *chat mới* cho việc tiếp.",
+   "visual": {
+    "title": "LÀM NGAY",
+    "hint": "Mở chat mới cho việc tiếp theo!",
+    "buttons": [
+     "Thích",
+     "Bình luận",
+     "Theo dõi"
+    ]
+   }
+  }
+ ]
+}

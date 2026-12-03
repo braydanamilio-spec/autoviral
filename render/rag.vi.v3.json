@@ -1,0 +1,194 @@
+{
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 5",
+ "title": "AI đọc 2000 trang tài liệu thế nào? (RAG)",
+ "steps": [
+  "VẤN ĐỀ",
+  "TÌM KIẾM",
+  "TRẢ LỜI",
+  "THỰC HÀNH TỐT"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung do đội ngũ AutoViral biên soạn và kiểm chứng với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-03",
+   "claim": "Bài báo RAG gốc (2020): truy xuất đoạn liên quan rồi mới sinh câu trả lời"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-03",
+   "claim": "Dưới 200.000 token (~500 trang) có thể đưa cả tài liệu vào prompt; đoạn ví dụ 800 token; lấy 20 đoạn; trượt 5,7% → 2,9% (−49%), xếp hạng lại 1,9% (−67%)"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-03",
+   "claim": "Cho phép mô hình nói không biết để giảm bịa"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/embeddings",
+   "verified": "2026-12-03",
+   "claim": "Mô hình nhúng biến văn bản thành véc-tơ, so bằng độ tương đồng cô-sin"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "2000 trang tài liệu?",
+    "AI đọc mấy trang?"
+   ],
+   "say": "Với 2000 trang tài liệu, AI cần đọc mấy trang?",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP!",
+   "sub": "chỉ khoảng 20 đoạn: đó là RAG",
+   "say": "Dừng lại! Chỉ khoảng 20 đoạn đúng chỗ. Đó là RAG.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "KHÔNG BIẾT",
+   "label": "tài liệu nội bộ không có trong dữ liệu huấn luyện",
+   "sub": "Nó chỉ biết thứ đã học, cộng prompt",
+   "say": "Mô hình không biết tài liệu nội bộ của bạn."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "800K TOKEN: VƯỢT NGƯỠNG 200K",
+   "sub": "Giả định 400 token/trang × 2000 trang",
+   "say": "Giả định 400 token mỗi trang: 2000 trang là 800000 token, vượt ngưỡng 200000.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "tìm trước, trả lời sau",
+   "sub": "Tạo sinh có truy xuất (bài báo 2020)",
+   "say": "RAG: tìm đoạn liên quan trước, rồi mới trả lời.",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "TÌM TRÚNG KHI LẤY 20 ĐOẠN",
+   "sub": "Nhúng thông thường: trượt 5,7%",
+   "say": "Nhưng tìm có thể trượt: lấy 20 đoạn vẫn trượt 5,7% số lần.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "SỬA THẾ NÀO?",
+   "sub": "Thêm ngữ cảnh + tìm theo từ khóa",
+   "say": "Sửa thế nào? Thêm câu ngữ cảnh cho mỗi đoạn, tìm thêm theo từ khóa.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "−49%",
+   "label": "tỉ lệ trượt: 5,7% → 2,9%",
+   "sub": "Thêm xếp hạng lại: còn 1,9% (−67%)",
+   "say": "Trượt giảm còn 2,9%. Thêm xếp hạng lại, còn 1,9%.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20 ĐOẠN = 8% CỬA SỔ 200K",
+   "sub": "20 × 800 token = 16K (giả định)",
+   "say": "20 đoạn 800 token là 16000 token, chỉ 8% cửa sổ.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 BẪY",
+   "items": [
+    "Đoạn mất ngữ cảnh",
+    "Không đo tìm trúng",
+    "Cấm nói không biết"
+   ],
+   "sub": "Bẫy 1: đoạn mất ngữ cảnh",
+   "say": "Bẫy một: cắt đoạn mà mất ngữ cảnh.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 BẪY",
+   "items": [
+    "Đoạn mất ngữ cảnh",
+    "Không đo tìm trúng",
+    "Cấm nói không biết"
+   ],
+   "sub": "Bẫy 2: không đo tỉ lệ tìm trúng",
+   "say": "Bẫy hai: không đo tỉ lệ tìm trúng.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> Không có trong tài liệu thì nói: không biết.",
+   "show": 3,
+   "title": "3 BẪY",
+   "items": [
+    "Đoạn mất ngữ cảnh",
+    "Không đo tìm trúng",
+    "Cấm nói không biết"
+   ],
+   "say": "Bẫy ba: cấm nói không biết. Thêm câu này vào prompt.",
+   "src": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Dưới 200K token: đưa hết",
+    "Lớn hơn: cắt, nhúng, tìm",
+    "Thêm ngữ cảnh + từ khóa",
+    "Đo tỉ lệ tìm trúng"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: nhỏ thì đưa hết, lớn thì cắt, nhúng, tìm, đo.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Viết 50 câu hỏi thật, đo tỉ lệ tìm trúng",
+   "sub": "Tập sau: token và hóa đơn AI",
+   "say": "Làm ngay: viết 50 câu hỏi thật, đo tỉ lệ tìm trúng.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ]
+}
