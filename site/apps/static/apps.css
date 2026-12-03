@@ -154,7 +154,7 @@ main.wrap .dq input{width:100%;max-width:none;padding-inline-start:40px;min-heig
 main.wrap .dctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}main.wrap .dctl .chips{margin:0;flex:1}
 main.wrap .sel{display:flex;align-items:center;gap:6px;margin:0;font-size:.85rem;color:var(--muted);font-weight:600}main.wrap .sel select{width:auto;min-height:36px;padding:4px 8px}
 main.wrap .seg{display:inline-flex;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
-main.wrap .seg button{display:grid;place-items:center;width:40px;height:36px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+main.wrap .seg button{font-family:inherit;display:grid;place-items:center;width:40px;height:36px;border:0;background:transparent;color:var(--muted);cursor:pointer}
 main.wrap .seg button[aria-pressed=true]{background:var(--s2);color:var(--acc)}
 main.wrap .drow{margin:6px 0 18px}main.wrap .drow h2{margin:0 0 8px}
 main.wrap .dgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -167,7 +167,7 @@ main.wrap .tc p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.45}
 main.wrap .tc .tm{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.75rem;color:var(--dim)}
 main.wrap .b{font-weight:700;border-radius:999px;padding:1px 8px;font-size:.7rem;border:1px solid}
 main.wrap .b-new{color:var(--free);border-color:currentColor}main.wrap .b-popular{color:var(--feat);border-color:currentColor}main.wrap .b-beta{color:var(--purple);border-color:currentColor}
-main.wrap .pin{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:var(--r);background:transparent;color:var(--dim);cursor:pointer}
+main.wrap .pin{font-family:inherit;position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:var(--r);background:transparent;color:var(--dim);cursor:pointer}
 main.wrap .pin:hover{background:var(--s2);color:var(--text)}main.wrap .pin[aria-pressed=true]{color:var(--feat)}main.wrap .pin[aria-pressed=true] svg{fill:currentColor}
 main.wrap .dgrid[data-view=list]{grid-template-columns:1fr;gap:6px}
 main.wrap .dgrid[data-view=list] .tc{min-height:0;padding-block:10px;align-items:center}

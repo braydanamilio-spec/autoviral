@@ -5,7 +5,6 @@ name: site-qa
 # Fails on layout, i18n, lang/dir/canonical/hreflang, shared-shell/design-token and web-app/console problems.
 # Code: site/qa/ (checks.js runs in the page, site_qa.mjs drives Playwright). Table in the job summary; shots as artifact.
 on:
-  push: { branches: [ui/design-tokens] }   # temporary: remove before merge
   workflow_run:
     workflows: [site-deploy]
     types: [completed]

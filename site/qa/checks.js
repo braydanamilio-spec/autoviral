@@ -118,7 +118,7 @@
     var all = document.body.querySelectorAll('*'), offs = 0;
     for (var i = 0; i < all.length && offs < 5; i++) {
       var e = all[i];
-      if (e.closest(SKIP) || inDialogClosed(e) || inClosedDetails(e)) continue;
+      if (e.matches('a.skip') || e.closest(SKIP) || inDialogClosed(e) || inClosedDetails(e)) continue;   /* skip link is parked off-screen until focused */
       var r = e.getBoundingClientRect();
       if (!r.width || !r.height) continue;
       if ((r.right > W + 1 || r.left < -1) && visible(e) && !scroller(e) && !srOnly(e) && getComputedStyle(e).position !== 'fixed') {
@@ -179,7 +179,7 @@
       if (!visible(e) || e.closest(SKIP)) return;
       var s = getComputedStyle(e);
       [['color', s.color], ['background', s.backgroundColor]].forEach(function (x) {
-        var c = rgb(x[1]); if (!c || /,0\)$/.test(c) || c === 'transparent' || set.has(c) || near(c, set)) return;
+        var c = rgb(x[1]); if (!c || /,0$/.test(c) || c === 'transparent' || set.has(c) || near(c, set)) return;
         var key = x[0] + ' ' + c; if (!bad.has(key)) bad.set(key, path(e));
       });
     });
@@ -193,6 +193,7 @@
   }
   function rgb(c) {   /* normalise to "r,g,b,a" with alpha rounded so tokens with transparency still match */
     var m = (c || '').match(/[\d.]+/g); if (!m || m.length < 3) return '';
+    if (/^color\(srgb/.test(c)) m = m.map(function (v, i) { return i < 3 ? v * 255 : v; });   /* color-mix() computes to color(srgb 0..1) */
     return [Math.round(m[0]), Math.round(m[1]), Math.round(m[2]), m.length > 3 ? Math.round(m[3] * 100) / 100 : 1].join(',');
   }
   function near(c, set) {   /* anti-aliasing / color-mix rounding: within 3 per channel of a token */
