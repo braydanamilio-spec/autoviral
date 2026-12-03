@@ -1553,6 +1553,289 @@
     "conf": "Keyakinan: {n}%",
     "privacy": "Berjalan sepenuhnya di browser Anda dengan Tesseract (Apache-2.0) melalui tesseract.js. Gambar Anda tidak pernah keluar dari perangkat."
    }
+  },
+  "subtitle-studio": {
+   "lang": {
+    "name": "Studio Takarir: konversi, sinkronkan ulang, dan takarir otomatis",
+    "card": "Konversi SRT, VTT, dan ASS, perbaiki waktu, pecah baris panjang, buat ASS karaoke, atau beri takarir otomatis dengan Whisper. Gratis, tanpa unggah.",
+    "title": "Konverter Takarir & Takarir Otomatis Gratis (SRT, VTT, ASS)",
+    "h1": "Studio Takarir",
+    "desc": "Konversi SRT, WebVTT, dan ASS, geser atau sinkronkan waktu, pecah baris ke 42 karakter, ASS karaoke, serta takarir otomatis Whisper. Gratis, di browser.",
+    "intro": "Tempel atau buka file takarir, pilih format keluaran, lalu perbaiki waktunya. Belum punya takarir? Tambahkan file audio atau video dan Whisper menulisnya, dengan waktu per kata, di perangkat Anda.",
+    "how": [
+     "Buka file .srt, .vtt, atau .ass, atau tempel takarir di kotak.",
+     "Pilih keluaran: SRT, WebVTT, atau ASS (centang Karaoke untuk sorotan per kata).",
+     "Perbaiki waktu: geser dalam detik dan, jika frame rate berubah, pilih konversinya.",
+     "Jaga agar mudah dibaca: maksimal 42 karakter dan 2 baris per takarir. Lalu unduh.",
+     "Tidak punya takarir? Tambahkan audio atau video di Takarir otomatis dan tekan Buat takarir."
+    ],
+    "method": "Konverternya adalah parser kecil buatan kami sendiri: membaca cue SRT dan WebVTT (melewati blok NOTE dan STYLE) serta baris Dialogue ASS, mempertahankan waktu karaoke \\k, dan menulis ulang file yang rapi. Takarir panjang dibungkus menjadi baris yang seimbang; jika sebuah cue masih melebihi batas baris, cue itu dipecah menjadi beberapa cue dan waktunya dibagi menurut jumlah karakter (atau waktu kata yang sebenarnya). Takarir otomatis memakai Whisper dengan stempel waktu per kata dari cross-attention, lalu mengelompokkan kata menjadi cue pada jeda, akhir kalimat, dan batas panjang. Batas ala Netflix (42 karakter, 2 baris) adalah pedoman keterbacaan yang umum, bukan aturan semua platform.",
+    "faq": [
+     [
+      "Apakah file saya diunggah?",
+      "Tidak. Konversi terjadi di halaman ini. Untuk takarir otomatis, hanya model Whisper yang diunduh dari Hugging Face; audio Anda tetap di perangkat Anda."
+     ],
+     [
+      "Apa fungsi opsi frame rate?",
+      "Takarir yang diatur untuk video 23,976 fps akan bergeser pada versi 25 fps (dan sebaliknya). Opsi ini meregangkan setiap waktu dengan rasio yang tepat agar pas lagi."
+     ],
+     [
+      "Bisakah takarir ditanam ke video?",
+      "Belum. Unduh .srt atau .vtt lalu tambahkan di editor video Anda atau di YouTube; ASS mempertahankan gaya dan karaoke untuk pemutar seperti VLC atau mpv."
+     ]
+    ],
+    "kw": "konverter subtitle srt ke vtt vtt ke srt sinkronkan subtitle geser waktu takarir subtitle otomatis takarir karaoke subtitle converter srt to vtt resync subtitles auto subtitles whisper"
+   },
+   "ui": {
+    "f_file": "File takarir (.srt, .vtt, .ass)",
+    "demo": "Coba contoh",
+    "f_in": "Takarir masukan",
+    "in_ph": "Tempel SRT, WebVTT, atau ASS di sini",
+    "f_fmt": "Format keluaran",
+    "f_shift": "Geser (detik, + lebih lambat / − lebih cepat)",
+    "f_fps": "Perbaikan frame rate",
+    "fps_none": "Tidak ada",
+    "f_max": "Maks. karakter per baris",
+    "max_off": "Jangan pecah",
+    "f_lines": "Maks. baris",
+    "f_kar": "Karaoke (ASS, per kata)",
+    "f_out": "Takarir keluaran",
+    "download": "Unduh",
+    "copy": "Salin",
+    "auto_h": "Takarir otomatis dari audio atau video",
+    "auto_p": "Whisper mendengarkan di perangkat Anda dan menulis takarir dengan waktu per kata.",
+    "f_av": "File audio atau video",
+    "f_model": "Model",
+    "m_tiny": "Whisper tiny (cepat, ~41 MB)",
+    "m_base": "Whisper base (lebih akurat, ~77 MB)",
+    "f_lang": "Bahasa yang diucapkan",
+    "l_auto": "Deteksi otomatis",
+    "go": "Buat takarir",
+    "none_found": "Tidak ada takarir. Tempel SRT, WebVTT, atau ASS.",
+    "count": "{n} takarir · {from} → {to}",
+    "count_s": "{n} takarir",
+    "demo1": "Halo dan selamat datang, ini contoh singkat.",
+    "demo2": "Ubah format, geser waktu, atau coba gaya karaoke, lalu unduh filenya.",
+    "reading": "Membaca file…",
+    "bad_file": "File ini tidak dapat dibaca. Coba MP3, WAV, M4A, atau MP4.",
+    "privacy": "Berjalan sepenuhnya di browser Anda. Takarir otomatis memakai Whisper (OpenAI, lisensi MIT) melalui transformers.js; file Anda tidak pernah keluar dari perangkat."
+   }
+  },
+  "image-compressor": {
+   "lang": {
+    "name": "Kompresor & Konverter Gambar (WebP, JPEG, PNG)",
+    "card": "Kecilkan dan konversi hingga 20 gambar sekaligus ke WebP, JPEG, atau PNG, ubah ukuran, dan bandingkan sebelum dan sesudah. Gratis, tanpa unggah.",
+    "title": "Kompres Gambar Gratis: WebP, JPEG, PNG (tanpa unggah)",
+    "h1": "Kompres dan konversi gambar",
+    "desc": "Kompres dan konversi hingga 20 gambar ke WebP, JPEG, atau PNG, ubah ukurannya, dan buat thumbnail YouTube di bawah 2 MB. Gratis, di browser Anda.",
+    "intro": "Letakkan gambar, pilih format dan kualitas, dan dapatkan file lebih kecil dalam hitungan detik. Semuanya berjalan di perangkat Anda dengan codec yang sama seperti Squoosh dari Google.",
+    "how": [
+     "Tambahkan hingga 20 gambar: pilih file, letakkan di kotak, atau tempel satu gambar.",
+     "Pilih preset (thumbnail YouTube, web, media sosial) atau atur sendiri format, kualitas, dan ukuran maksimal.",
+     "Tekan Kompres. Setiap file menampilkan ukuran baru dan berapa yang dihemat.",
+     "Klik nama file untuk membandingkan sebelum dan sesudah dengan slider, lalu unduh satu file atau semuanya."
+    ],
+    "method": "Gambar didekode oleh browser Anda, diubah ukurannya dengan filter Lanczos3, lalu dienkode oleh jSquash, versi WebAssembly dari codec Squoosh: MozJPEG, libwebp, dan oxipng. Preset YouTube memotong ke 16:9, membuat gambar tepat 1280 × 720, dan menurunkan kualitas JPEG bertahap hingga file di bawah 2 MB, batas YouTube untuk thumbnail khusus. Metadata seperti lokasi tidak disalin ke file baru.",
+    "faq": [
+     [
+      "Apakah gambar saya diunggah?",
+      "Tidak. Gambar dikompres di tab ini; tidak ada yang dikirim ke server."
+     ],
+     [
+      "Format mana yang sebaiknya saya pilih?",
+      "WebP untuk situs web (kecil, didukung di mana saja), JPEG untuk foto yang harus bisa dibuka di mana saja, PNG untuk tangkapan layar dan logo bertepi tajam atau transparan."
+     ],
+     [
+      "Kenapa file kadang jadi lebih besar?",
+      "Gambar yang sudah terkompres dengan baik, atau foto yang disimpan sebagai PNG, bisa membesar. Coba WebP atau JPEG, atau turunkan kualitasnya."
+     ]
+    ],
+    "kw": "kompres gambar perkecil ukuran foto ubah ke webp jpg ke webp png ke jpg ubah ukuran gambar thumbnail youtube 2mb image compressor compress image convert to webp"
+   },
+   "ui": {
+    "f_file": "Gambar (hingga 20)",
+    "drop_hint": "Pilih file, letakkan di sini, atau tempel gambar.",
+    "f_preset": "Preset",
+    "p_custom": "Kustom",
+    "p_yt": "Thumbnail YouTube (1280×720, ≤ 2 MB)",
+    "p_web": "Web (WebP, maks. 1920 px)",
+    "p_social": "Postingan media sosial (maks. 1080×1350)",
+    "f_fmt": "Format",
+    "f_q": "Kualitas",
+    "f_w": "Lebar maks. (px)",
+    "f_h": "Tinggi maks. (px)",
+    "orig": "Asli",
+    "go": "Kompres",
+    "dl_all": "Unduh semua",
+    "before": "Sebelum",
+    "after": "Sesudah",
+    "slider": "Geser untuk membandingkan sebelum dan sesudah",
+    "max20": "Maksimal 20 gambar sekaligus.",
+    "count": "{n} dari {max} gambar siap",
+    "saved": "{n} selesai · {a} → {b} · hemat {p}%",
+    "busy": "Memproses…",
+    "err": "File ini tidak dapat dikompres",
+    "download": "Unduh",
+    "remove": "Hapus",
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan jSquash (Apache-2.0, codec Squoosh). Gambar Anda tidak pernah keluar dari perangkat."
+   }
+  },
+  "pdf-toolkit": {
+   "lang": {
+    "name": "Alat PDF: gabung, pisah, putar, tanda tangan (di browser Anda)",
+    "card": "Gabungkan PDF, pisahkan atau atur ulang halaman dengan menyeret, putar, hapus, tanda tangani, atau simpan halaman sebagai gambar. Gratis, tanpa unggah.",
+    "title": "Alat PDF Gratis: Gabung, Pisah, Putar, Tanda Tangan",
+    "h1": "Alat PDF",
+    "desc": "Gabungkan PDF, pisahkan, atur ulang halaman dengan menyeret, putar, hapus, tambah tanda tangan tulisan tangan, atau simpan halaman ke PNG/JPEG. Gratis.",
+    "intro": "Tambahkan satu PDF atau lebih dan setiap halaman muncul sebagai ubin. Seret ubin untuk mengatur ulang, putar atau hapus, tanda tangani halaman, lalu simpan PDF baru atau ubah halaman menjadi gambar.",
+    "how": [
+     "Tambahkan PDF: pilih file atau letakkan di kotak. Halamannya muncul berurutan.",
+     "Atur ulang dengan menyeret ubin, atau gunakan tombol ‹ › (ramah keyboard dan layar sentuh). Putar ⟳ atau hapus × halaman mana pun.",
+     "Untuk tanda tangan: centang satu halaman, tekan Tanda tangan, gambar tanda tangan Anda, pilih posisinya, lalu tekan Tempatkan.",
+     "Simpan PDF menulis semuanya menjadi satu file (gabung). Centang halaman dan tekan Pisah untuk menyimpan halaman itu saja, atau Tiap halaman untuk satu PDF per halaman.",
+     "Halaman ke gambar menyimpan halaman yang dicentang (atau semua) sebagai PNG atau JPEG."
+    ],
+    "method": "Pratinjau halaman memakai pdf.js (Mozilla, Apache-2.0) dengan eksekusi skrip dimatikan, dan file baru ditulis dengan pdf-lib (fork @cantoo yang masih dirawat, MIT), yang menyalin isi halaman asli alih-alih merendernya ulang, sehingga teks tetap bisa dipilih dan kualitas tidak turun. Tanda tangan digambar dengan signature_pad (MIT), disimpan sebagai PNG transparan, dan ditempatkan tegak di halaman apa pun rotasinya. Ini tanda tangan visual, bukan tanda tangan digital berbasis sertifikat. File yang sangat besar butuh banyak memori: di iPhone dan iPad, file di atas sekitar 100 MB bisa membuat tab tertutup.",
+    "faq": [
+     [
+      "Apakah PDF saya diunggah?",
+      "Tidak. Semuanya terjadi di tab ini; pustaka PDF diunduh sekali dari situs ini dan tidak ada yang dikirim ke mana pun."
+     ],
+     [
+      "Apakah tanda tangannya sah secara hukum?",
+      "Ini gambar tanda tangan tulisan tangan Anda, seperti menandatangani hasil cetak. Beberapa kontrak memerlukan tanda tangan digital berbasis sertifikat (misalnya dari penyelenggara sertifikasi); alat ini tidak membuatnya."
+     ],
+     [
+      "Bisakah membuka PDF yang dilindungi kata sandi?",
+      "File yang hanya membatasi pengeditan biasanya bisa. File yang butuh kata sandi untuk dibuka tidak dapat dibaca."
+     ]
+    ],
+    "kw": "gabung pdf menggabungkan pdf pisah pdf putar pdf atur ulang halaman pdf tanda tangan pdf pdf ke png pdf ke jpg hapus halaman pdf merge pdf split pdf sign pdf"
+   },
+   "ui": {
+    "f_file": "File PDF",
+    "drop_hint": "Pilih file atau letakkan PDF di sini.",
+    "sel_all": "Pilih semua",
+    "sel_none": "Batalkan pilihan",
+    "rot_sel": "Putar yang dipilih",
+    "del_sel": "Hapus yang dipilih",
+    "sign": "Tanda tangani halaman terpilih",
+    "pages": "Halaman",
+    "save": "Simpan PDF",
+    "split": "Pisah: halaman terpilih",
+    "each": "Tiap halaman jadi PDF",
+    "img_fmt": "Format gambar",
+    "to_img": "Halaman ke gambar",
+    "sign_h": "Gambar tanda tangan Anda",
+    "sign_p": "Tanda tangani dengan jari, pena, atau mouse. Tanda tangan ditempatkan di halaman terpilih.",
+    "sign_pad": "Area menggambar tanda tangan",
+    "pos": "Posisi",
+    "pos_br": "Kanan bawah",
+    "pos_bl": "Kiri bawah",
+    "pos_bc": "Tengah bawah",
+    "pos_tr": "Kanan atas",
+    "size": "Ukuran",
+    "ink": "Warna tinta",
+    "clear": "Hapus",
+    "cancel": "Batal",
+    "place": "Tempatkan tanda tangan",
+    "big": "File ini sangat besar. Di iPhone dan iPad, file di atas sekitar 100 MB bisa kehabisan memori dan menutup tab; komputer lebih aman.",
+    "loading": "Membuka…",
+    "bad_pdf": "Tidak dapat membuka {name}. File mungkin rusak atau memerlukan kata sandi.",
+    "lib_err": "Alat PDF tidak dapat dimuat di browser ini. Coba Chrome, Edge, Firefox, atau Safari versi terbaru.",
+    "empty": "Tidak ada halaman tersisa. Tambahkan PDF.",
+    "page_n": "Halaman {n}",
+    "move_l": "Pindahkan halaman {n} ke depan",
+    "move_r": "Pindahkan halaman {n} ke belakang",
+    "rot_n": "Putar halaman {n}",
+    "del_n": "Hapus halaman {n}",
+    "working": "Memproses…",
+    "done_pdf": "PDF dengan {n} halaman disimpan ({kb} KB).",
+    "done_img": "{n} gambar disimpan.",
+    "err": "Terjadi kesalahan.",
+    "sig_placed": "Tanda tangan ditempatkan di halaman {n}. Simpan PDF untuk menyimpannya.",
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan pdf-lib (MIT), pdf.js (Apache-2.0), dan signature_pad (MIT). File Anda tidak pernah keluar dari perangkat."
+   }
+  },
+  "qr-code": {
+   "lang": {
+    "name": "Pembuat & Pemindai Kode QR (logo, warna, kamera)",
+    "card": "Buat kode QR bergaya dengan logo dan warna Anda (PNG/SVG), atau pindai kode QR dan barcode dengan kamera atau foto. Gratis, privat.",
+    "title": "Pembuat Kode QR & Pemindai Barcode Gratis (logo, SVG)",
+    "h1": "Pembuat dan pemindai kode QR",
+    "desc": "Buat kode QR untuk tautan, Wi-Fi, email, atau telepon dengan logo dan warna Anda, unduh PNG atau SVG, serta pindai QR dan barcode. Gratis, tanpa unggah.",
+    "intro": "Ketik tautan atau pilih Wi-Fi, atur gaya kodenya dan unduh, lalu tekan Uji untuk memastikan kodenya bisa dipindai. Beralih ke Pindai untuk membaca kode QR dan barcode dengan kamera atau dari gambar.",
+    "how": [
+     "Pilih isi kode: tautan atau teks, detail Wi-Fi, alamat email, atau nomor telepon.",
+     "Atur gaya: bentuk titik, warna, latar, dan logo di tengah jika mau.",
+     "Tekan Uji untuk mendekodenya dengan mesin pemindai, lalu unduh PNG (untuk cetak atau chat) atau SVG (tajam di ukuran apa pun).",
+     "Untuk membaca kode, buka Pindai dan nyalakan kamera, atau pilih foto atau tangkapan layar yang berisi kode."
+    ],
+    "method": "Kode digambar oleh qr-code-styling (MIT) di atas encoder qrcode-generator. Dengan logo, koreksi kesalahan naik ke level H (sekitar 30% kode boleh tertutup dan tetap terbaca). Pemindaian memakai BarcodeDetector bawaan browser jika ada, jika tidak memakai polyfill barcode-detector yang menjalankan ZXing C++ yang dikompilasi ke WebAssembly (zxing-wasm, MIT); bisa membaca QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128, dan lainnya. Frame kamera diproses di tab ini dan tidak pernah direkam. Kode gelap di latar terang paling mudah dipindai; warna yang sangat terang bisa gagal di sebagian ponsel.",
+    "faq": [
+     [
+      "Apakah kode QR ini kedaluwarsa?",
+      "Tidak. Datanya tersimpan di dalam kode itu sendiri, tanpa layanan pengalihan di tengah, jadi berfungsi selama tautan atau detail di dalamnya masih berlaku."
+     ],
+     [
+      "Apakah tayangan kamera saya dikirim ke mana pun?",
+      "Tidak. Frame dibaca di tab ini lalu dibuang; tidak ada yang diunggah atau disimpan. Kamera berhenti saat Anda berpindah tab atau menekan Berhenti."
+     ],
+     [
+      "Kenapa kode QR saya tidak bisa dipindai?",
+      "Biasanya karena kontras rendah, logo terlalu besar, atau ruang kosong di sekelilingnya terlalu sedikit. Gunakan warna gelap di atas putih, buat logo kecil, dan tekan Uji sebelum mencetak."
+     ]
+    ],
+    "kw": "buat kode qr gratis kode qr dengan logo qr code wifi scan qr code pemindai barcode scan qr dari gambar qr code svg qr code generator qr scanner barcode scanner"
+   },
+   "ui": {
+    "tab_gen": "Buat",
+    "tab_scan": "Pindai",
+    "f_kind": "Isi",
+    "k_text": "Tautan atau teks",
+    "k_wifi": "Wi-Fi",
+    "k_email": "Email",
+    "k_tel": "Telepon",
+    "f_ssid": "Nama jaringan (SSID)",
+    "f_wpw": "Kata sandi",
+    "f_wenc": "Keamanan",
+    "open_net": "Tidak ada (jaringan terbuka)",
+    "f_text": "Tautan, teks, email, atau telepon",
+    "f_dots": "Gaya titik",
+    "d_square": "Kotak",
+    "d_rounded": "Membulat",
+    "d_dots": "Titik",
+    "d_classy": "Klasik",
+    "d_extra": "Sangat bulat",
+    "f_fg": "Warna",
+    "f_bg": "Latar",
+    "bg_white": "Putih",
+    "bg_none": "Transparan",
+    "f_logo": "Logo (opsional)",
+    "f_size": "Ukuran",
+    "contrast": "Warna ini mungkin terlalu terang untuk dipindai. Gunakan warna gelap di latar terang.",
+    "preview": "Pratinjau kode QR",
+    "download": "Unduh",
+    "test": "Uji pindai",
+    "testing": "Menguji…",
+    "test_ok": "Terpindai dengan benar",
+    "test_bad": "Tidak dapat dibaca kembali. Tingkatkan kontras atau perkecil logo.",
+    "lib_err": "Alat QR tidak dapat dimuat di browser ini.",
+    "cam_on": "Nyalakan kamera",
+    "cam_off": "Matikan kamera",
+    "scan_img": "Pindai gambar",
+    "scan_hint": "Gunakan kamera atau pilih gambar yang berisi kode QR atau barcode.",
+    "pointing": "Arahkan kamera ke kode…",
+    "found": "{n} ditemukan",
+    "none": "Tidak ada kode di gambar ini.",
+    "reading": "Membaca…",
+    "scan_err": "Pemindaian tidak tersedia di browser ini.",
+    "no_cam": "Tidak ada kamera.",
+    "cam_denied": "Akses kamera diblokir. Izinkan di pengaturan browser, atau pindai gambar saja.",
+    "copy": "Salin",
+    "open": "Buka tautan",
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan qr-code-styling (MIT) dan zxing-wasm (MIT). Apa pun yang Anda ketik, pindai, atau rekam tidak pernah keluar dari perangkat."
+   }
   }
  }
 }

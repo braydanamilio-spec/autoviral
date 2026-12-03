@@ -1553,6 +1553,289 @@
     "conf": "Güven: %{n}",
     "privacy": "tesseract.js üzerinden Tesseract (Apache-2.0) ile tamamen tarayıcınızda çalışır. Resminiz cihazınızdan hiç çıkmaz."
    }
+  },
+  "subtitle-studio": {
+   "lang": {
+    "name": "Altyazı Stüdyosu: dönüştür, senkronla, otomatik altyazı",
+    "card": "SRT, VTT ve ASS dönüştürün, zamanlamayı düzeltin, uzun satırları bölün, karaoke ASS yapın veya bir videoya Whisper ile otomatik altyazı ekleyin. Ücretsiz, yükleme yok.",
+    "title": "Ücretsiz Altyazı Dönüştürücü ve Otomatik Altyazı (SRT, ASS)",
+    "h1": "Altyazı Stüdyosu",
+    "desc": "SRT, WebVTT ve ASS dönüştürün, zamanlamayı kaydırın, satırları 42 karaktere bölün, karaoke ASS ve Whisper ile otomatik altyazı. Ücretsiz, tarayıcıda.",
+    "intro": "Bir altyazı dosyası yapıştırın veya açın, çıkış biçimini seçin ve zamanlamayı düzeltin. Henüz altyazınız yok mu? Bir ses veya video dosyası ekleyin; Whisper altyazıları kelime kelime zamanlanmış olarak kendi cihazınızda yazsın.",
+    "how": [
+     "Bir .srt, .vtt veya .ass dosyası açın ya da altyazıları kutuya yapıştırın.",
+     "Çıkışı seçin: SRT, WebVTT veya ASS (kelime kelime vurgulama için Karaoke'yi işaretleyin).",
+     "Zamanlamayı düzeltin: saniye cinsinden kaydırın ve kare hızı değiştiyse dönüşümü seçin.",
+     "Satırları okunaklı tutun: altyazı başına en fazla 42 karakter ve 2 satır. Ardından indirin.",
+     "Altyazı yok mu? Otomatik altyazı bölümüne ses veya video ekleyin ve Altyazı oluştur'a basın."
+    ],
+    "method": "Dönüştürücü kendi küçük ayrıştırıcımızdır: SRT ve WebVTT cue'larını (NOTE ve STYLE bloklarını atlayarak) ve ASS Dialogue satırlarını okur, \\k karaoke zamanlamalarını korur ve temiz dosyalar yazar. Uzun altyazılar dengeli satırlara bölünür; bir cue hâlâ izin verilenden fazla satıra ihtiyaç duyuyorsa birkaç cue'ya ayrılır ve süre karakterlere (veya gerçek kelime zamanlamalarına) göre paylaştırılır. Otomatik altyazılar, cross-attention kelime zaman damgalarıyla Whisper'ı kullanır ve kelimeleri duraklamalarda, cümle sonlarında ve uzunluk sınırlarında cue'lara gruplar. Netflix tarzı sınırlar (42 karakter, 2 satır) yaygın bir okunabilirlik kılavuzudur, her platformun kuralı değildir.",
+    "faq": [
+     [
+      "Dosyam yükleniyor mu?",
+      "Hayır. Dönüştürme bu sayfada yapılır. Otomatik altyazı için yalnızca Whisper modeli Hugging Face'ten indirilir; sesiniz cihazınızda kalır."
+     ],
+     [
+      "Kare hızı seçeneği ne işe yarar?",
+      "23,976 fps bir video için zamanlanmış altyazılar 25 fps sürümde kayar (ya da tersi). Seçenek, tekrar hizalanmaları için her zamanı tam oranla esnetir."
+     ],
+     [
+      "Altyazıları videoya gömebilir mi?",
+      "Henüz değil. .srt veya .vtt dosyasını indirip video düzenleyicinize ya da YouTube'a ekleyin; ASS, VLC veya mpv gibi oynatıcılar için stili ve karaokeyi korur."
+     ]
+    ],
+    "kw": "altyazı dönüştürücü srt to vtt vtt to srt ass altyazı altyazı senkronlama altyazı kaydırma otomatik altyazı subtitle converter auto subtitles captions whisper karaoke"
+   },
+   "ui": {
+    "f_file": "Altyazı dosyası (.srt, .vtt, .ass)",
+    "demo": "Örneği dene",
+    "f_in": "Giriş altyazıları",
+    "in_ph": "SRT, WebVTT veya ASS'yi buraya yapıştırın",
+    "f_fmt": "Çıkış biçimi",
+    "f_shift": "Kaydır (saniye, + sonra / − önce)",
+    "f_fps": "Kare hızı düzeltmesi",
+    "fps_none": "Yok",
+    "f_max": "Satır başına en fazla karakter",
+    "max_off": "Bölme",
+    "f_lines": "En fazla satır",
+    "f_kar": "Karaoke (ASS, kelime kelime)",
+    "f_out": "Çıkış altyazıları",
+    "download": "İndir",
+    "copy": "Kopyala",
+    "auto_h": "Ses veya videodan otomatik altyazı",
+    "auto_p": "Whisper cihazınızda dinler ve her kelimeye göre zamanlanmış altyazılar yazar.",
+    "f_av": "Ses veya video dosyası",
+    "f_model": "Model",
+    "m_tiny": "Whisper tiny (hızlı, ~41 MB)",
+    "m_base": "Whisper base (daha doğru, ~77 MB)",
+    "f_lang": "Konuşulan dil",
+    "l_auto": "Otomatik algıla",
+    "go": "Altyazı oluştur",
+    "none_found": "Altyazı bulunamadı. SRT, WebVTT veya ASS yapıştırın.",
+    "count": "{n} altyazı · {from} → {to}",
+    "count_s": "{n} altyazı",
+    "demo1": "Merhaba, hoş geldiniz; bu kısa bir örnek.",
+    "demo2": "Biçimi değiştirin, zamanlamayı kaydırın veya karaoke stilini deneyin, ardından dosyayı indirin.",
+    "reading": "Dosya okunuyor…",
+    "bad_file": "Bu dosya okunamadı. MP3, WAV, M4A veya MP4 deneyin.",
+    "privacy": "Tamamen tarayıcınızda çalışır. Otomatik altyazılar transformers.js üzerinden Whisper (OpenAI, MIT lisansı) kullanır; dosyalarınız cihazınızdan hiç çıkmaz."
+   }
+  },
+  "image-compressor": {
+   "lang": {
+    "name": "Görsel Sıkıştırıcı ve Dönüştürücü (WebP, JPEG, PNG)",
+    "card": "Aynı anda 20 görsele kadar küçültün ve WebP, JPEG veya PNG'ye dönüştürün, boyutlandırın, öncesi ve sonrasını karşılaştırın. Ücretsiz, hiçbir şey yüklenmez.",
+    "title": "Ücretsiz Görsel Sıkıştırma: WebP, JPEG, PNG (yükleme yok)",
+    "h1": "Görselleri sıkıştırın ve dönüştürün",
+    "desc": "20 görsele kadar WebP, JPEG veya PNG'ye sıkıştırıp dönüştürün, boyutlandırın ve 2 MB altında YouTube küçük resmi yapın. Ücretsiz, tarayıcınızda.",
+    "intro": "Görsellerinizi bırakın, bir biçim ve kalite seçin, saniyeler içinde daha küçük dosyalar alın. Her şey, Google'ın Squoosh'uyla aynı codec'lerle cihazınızda çalışır.",
+    "how": [
+     "20 görsele kadar ekleyin: dosya seçin, kutuya bırakın veya bir tane yapıştırın.",
+     "Bir hazır ayar seçin (YouTube küçük resmi, web, sosyal medya) ya da biçimi, kaliteyi ve en büyük boyutu kendiniz ayarlayın.",
+     "Sıkıştır'a basın. Her dosya yeni boyutunu ve ne kadar tasarruf ettiğinizi gösterir.",
+     "Kaydırıcıyla öncesi ve sonrasını karşılaştırmak için bir dosya adına tıklayın, ardından tek bir dosyayı veya hepsini indirin."
+    ],
+    "method": "Görseller tarayıcınız tarafından çözülür, Lanczos3 filtresiyle yeniden boyutlandırılır ve Squoosh codec'lerinin WebAssembly derlemesi olan jSquash ile kodlanır: MozJPEG, libwebp ve oxipng. YouTube hazır ayarı görseli 16:9'a kırpar, tam olarak 1280 × 720 yapar ve dosya, YouTube'un özel küçük resim sınırı olan 2 MB'ın altına inene kadar JPEG kalitesini adım adım düşürür. Konum gibi meta veriler yeni dosyalara kopyalanmaz.",
+    "faq": [
+     [
+      "Görsellerim yükleniyor mu?",
+      "Hayır. Bu sekmede sıkıştırılırlar; hiçbir şey bir sunucuya gönderilmez."
+     ],
+     [
+      "Hangi biçimi seçmeliyim?",
+      "Web siteleri için WebP (küçük, her yerde çalışır), her yerde açılması gereken fotoğraflar için JPEG, keskin kenarlı veya şeffaf ekran görüntüleri ve logolar için PNG."
+     ],
+     [
+      "Bir dosya neden bazen büyüyor?",
+      "Zaten iyi sıkıştırılmış bir görsel ya da PNG olarak kaydedilmiş bir fotoğraf büyüyebilir. WebP veya JPEG deneyin ya da kaliteyi düşürün."
+     ]
+    ],
+    "kw": "görsel sıkıştırma resim boyutu küçültme webp'ye dönüştürme jpg to webp png to jpg resim boyutlandırma youtube küçük resim 2mb image compressor compress image resize image"
+   },
+   "ui": {
+    "f_file": "Görseller (20'ye kadar)",
+    "drop_hint": "Dosya seçin, buraya bırakın veya bir görsel yapıştırın.",
+    "f_preset": "Hazır ayar",
+    "p_custom": "Özel",
+    "p_yt": "YouTube küçük resmi (1280×720, ≤ 2 MB)",
+    "p_web": "Web (WebP, en fazla 1920 px)",
+    "p_social": "Sosyal medya gönderisi (en fazla 1080×1350)",
+    "f_fmt": "Biçim",
+    "f_q": "Kalite",
+    "f_w": "En fazla genişlik (px)",
+    "f_h": "En fazla yükseklik (px)",
+    "orig": "Orijinal",
+    "go": "Sıkıştır",
+    "dl_all": "Tümünü indir",
+    "before": "Önce",
+    "after": "Sonra",
+    "slider": "Öncesi ve sonrasını karşılaştırmak için sürükleyin",
+    "max20": "Bir seferde en fazla 20 görsel.",
+    "count": "{max} görselden {n} tanesi hazır",
+    "saved": "{n} tamamlandı · {a} → {b} · %{p} tasarruf",
+    "busy": "İşleniyor…",
+    "err": "Bu dosya sıkıştırılamadı",
+    "download": "İndir",
+    "remove": "Kaldır",
+    "privacy": "jSquash (Apache-2.0, Squoosh codec'leri) ile tamamen tarayıcınızda çalışır. Görselleriniz cihazınızdan hiç çıkmaz."
+   }
+  },
+  "pdf-toolkit": {
+   "lang": {
+    "name": "PDF Araç Seti: birleştir, böl, döndür, imzala (tarayıcınızda)",
+    "card": "PDF'leri birleştirin, sayfaları bölün veya sürükleyerek yeniden sıralayın, döndürün, silin, imzalayın ya da sayfaları görsel olarak kaydedin. Ücretsiz, hiçbir şey yüklenmez.",
+    "title": "Ücretsiz PDF Araçları: Birleştir, Böl, Döndür, İmzala",
+    "h1": "PDF Araç Seti",
+    "desc": "PDF birleştirin, bölün, sayfaları sürükleyerek sıralayın, döndürün, silin, el yazısı imza ekleyin veya PNG/JPEG kaydedin. Ücretsiz, gizli, tarayıcıda.",
+    "intro": "Bir veya daha fazla PDF ekleyin; her sayfa bir kutucuk olarak görünür. Kutucukları sürükleyerek sıralayın, döndürün veya kaldırın, bir sayfayı imzalayın, ardından yeni bir PDF kaydedin ya da sayfaları görsele çevirin.",
+    "how": [
+     "PDF ekleyin: dosya seçin veya kutuya bırakın. Sayfaları sırayla görünür.",
+     "Bir kutucuğu sürükleyerek ya da ‹ › düğmeleriyle (klavye ve dokunmatik dostu) yeniden sıralayın. İstediğiniz sayfayı döndürün ⟳ veya kaldırın ×.",
+     "İmzalamak için: bir sayfayı işaretleyin, İmzala'ya basın, imzanızı çizin, yerini seçin ve Yerleştir'e basın.",
+     "PDF'yi kaydet her şeyi tek dosyaya yazar (birleştirme). Yalnızca bazı sayfaları tutmak için onları işaretleyip Böl'e, her sayfa için ayrı PDF almak için Her sayfa'ya basın.",
+     "Sayfaları görsele çevir, işaretli sayfaları (veya tümünü) PNG ya da JPEG olarak kaydeder."
+    ],
+    "method": "Sayfalar, betik çalıştırma kapalıyken pdf.js (Mozilla, Apache-2.0) ile önizlenir ve yeni dosyalar pdf-lib (bakımı süren @cantoo çatalı, MIT) ile yazılır; bu kütüphane sayfayı yeniden çizmek yerine orijinal içeriği kopyalar, böylece metin seçilebilir kalır ve kalite düşmez. İmza signature_pad (MIT) ile çizilir, şeffaf PNG olarak kaydedilir ve sayfa nasıl döndürülmüş olursa olsun dik biçimde sayfaya yerleştirilir. Bu görsel bir imzadır, sertifika tabanlı bir dijital imza değildir. Çok büyük dosyalar çok bellek ister: iPhone ve iPad'de yaklaşık 100 MB üzerindeki dosyalar sekmeyi kapatabilir.",
+    "faq": [
+     [
+      "PDF'lerim yükleniyor mu?",
+      "Hayır. Her şey bu sekmede olur; PDF kütüphaneleri bu siteden bir kez indirilir ve hiçbir şey başka bir yere gönderilmez."
+     ],
+     [
+      "İmza yasal olarak bağlayıcı mı?",
+      "Bu, basılı bir belgeyi imzalamak gibi el yazısı imzanızın bir görselidir. Bazı sözleşmeler sertifika tabanlı bir dijital imza gerektirir (örneğin bir güven hizmeti sağlayıcısından); bu araç bunu oluşturmaz."
+     ],
+     [
+      "Parola korumalı PDF'leri açabilir mi?",
+      "Yalnızca düzenlemeyi kısıtlayan dosyalar genellikle çalışır. Açmak için parola gereken dosyalar okunamaz."
+     ]
+    ],
+    "kw": "pdf birleştirme pdf bölme pdf döndürme pdf sayfa sıralama pdf imzalama pdf to png pdf to jpg pdf sayfa silme pdf merge merge pdf split pdf sign pdf combine pdf"
+   },
+   "ui": {
+    "f_file": "PDF dosyaları",
+    "drop_hint": "Dosya seçin veya PDF'leri buraya bırakın.",
+    "sel_all": "Tümünü seç",
+    "sel_none": "Seçimi kaldır",
+    "rot_sel": "Seçilenleri döndür",
+    "del_sel": "Seçilenleri sil",
+    "sign": "Seçili sayfayı imzala",
+    "pages": "Sayfalar",
+    "save": "PDF'yi kaydet",
+    "split": "Böl: seçili sayfalar",
+    "each": "Her sayfa ayrı PDF",
+    "img_fmt": "Görsel biçimi",
+    "to_img": "Sayfaları görsele çevir",
+    "sign_h": "İmzanızı çizin",
+    "sign_p": "Parmağınız, kalem veya fareyle imzalayın. İmza seçili sayfaya yerleştirilir.",
+    "sign_pad": "İmza çizim alanı",
+    "pos": "Konum",
+    "pos_br": "Sağ alt",
+    "pos_bl": "Sol alt",
+    "pos_bc": "Alt orta",
+    "pos_tr": "Sağ üst",
+    "size": "Boyut",
+    "ink": "Mürekkep rengi",
+    "clear": "Temizle",
+    "cancel": "İptal",
+    "place": "İmzayı yerleştir",
+    "big": "Bu dosya çok büyük. iPhone ve iPad'de yaklaşık 100 MB üzerindeki dosyalarda bellek yetmeyebilir ve sekme kapanabilir; bilgisayar daha güvenlidir.",
+    "loading": "Açılıyor…",
+    "bad_pdf": "{name} açılamadı. Dosya bozuk olabilir veya parola gerektiriyor olabilir.",
+    "lib_err": "PDF araçları bu tarayıcıda yüklenemedi. Güncel bir Chrome, Edge, Firefox veya Safari deneyin.",
+    "empty": "Sayfa kalmadı. Bir PDF ekleyin.",
+    "page_n": "Sayfa {n}",
+    "move_l": "Sayfa {n}'i öne taşı",
+    "move_r": "Sayfa {n}'i geriye taşı",
+    "rot_n": "Sayfa {n}'i döndür",
+    "del_n": "Sayfa {n}'i sil",
+    "working": "İşleniyor…",
+    "done_pdf": "{n} sayfalık PDF kaydedildi ({kb} KB).",
+    "done_img": "{n} görsel kaydedildi.",
+    "err": "Bir şeyler ters gitti.",
+    "sig_placed": "İmza sayfa {n} üzerine yerleştirildi. Korumak için PDF'yi kaydedin.",
+    "privacy": "pdf-lib (MIT), pdf.js (Apache-2.0) ve signature_pad (MIT) ile tamamen tarayıcınızda çalışır. Dosyalarınız cihazınızdan hiç çıkmaz."
+   }
+  },
+  "qr-code": {
+   "lang": {
+    "name": "QR Kod Oluşturucu ve Okuyucu (logo, renkler, kamera)",
+    "card": "Logonuz ve renklerinizle şık QR kodlar yapın (PNG/SVG) ya da QR kodları ve barkodları kamerayla veya bir fotoğraftan okuyun. Ücretsiz, gizli.",
+    "title": "Ücretsiz QR Kod Oluşturucu ve Barkod Okuyucu (logo, SVG)",
+    "h1": "QR kod oluşturucu ve okuyucu",
+    "desc": "Bağlantı, Wi-Fi, e-posta veya telefon için logolu ve renkli QR kod oluşturun, PNG ya da SVG indirin, QR kod ve barkod okuyun. Ücretsiz, yükleme yok.",
+    "intro": "Bir bağlantı yazın veya Wi-Fi'yi seçin, kodu biçimlendirip indirin, ardından okunduğundan emin olmak için Test'e basın. QR kodları ve barkodları kamerayla ya da bir görselden okumak için Tara'ya geçin.",
+    "how": [
+     "Kodun ne içereceğini seçin: bir bağlantı veya metin, Wi-Fi bilgileri, bir e-posta adresi ya da bir telefon numarası.",
+     "Biçimlendirin: nokta şekli, renk, arka plan ve isterseniz ortada bir logo.",
+     "Okuyucu motoruyla çözmek için Test'e basın, ardından PNG (baskı veya sohbet için) ya da SVG (her boyutta keskin) indirin.",
+     "Bir kodu okumak için Tara'yı açıp kamerayı başlatın ya da kodu içeren bir fotoğraf veya ekran görüntüsü seçin."
+    ],
+    "method": "Kodları qrcode-generator kodlayıcısının üzerinde qr-code-styling (MIT) çizer. Logo eklendiğinde hata düzeltme H düzeyine çıkar (kodun yaklaşık %30'u kapansa bile okunabilir). Tarama, varsa tarayıcınızın yerleşik BarcodeDetector'ünü, yoksa WebAssembly'ye derlenmiş ZXing C++ çalıştıran barcode-detector polyfill'ini (zxing-wasm, MIT) kullanır; QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 ve daha fazlasını okur. Kamera kareleri bu sekmede işlenir ve asla kaydedilmez. Açık arka plan üzerindeki koyu kodlar en iyi okunur; çok açık renkler bazı telefonlarda başarısız olabilir.",
+    "faq": [
+     [
+      "Bu QR kodların süresi doluyor mu?",
+      "Hayır. Veriler kodun kendisinde saklanır, arada yönlendirme hizmeti yoktur; içindeki bağlantı veya bilgiler geçerli kaldığı sürece çalışır."
+     ],
+     [
+      "Kamera görüntüm bir yere gönderiliyor mu?",
+      "Hayır. Kareler bu sekmede okunur ve atılır; hiçbir şey yüklenmez veya kaydedilmez. Sekme değiştirdiğinizde ya da Durdur'a bastığınızda kamera durur."
+     ],
+     [
+      "QR kodum neden okunmuyor?",
+      "Genellikle düşük kontrast, çok büyük bir logo veya çevresinde çok az boşluk yüzündendir. Beyaz üzerinde koyu bir renk kullanın, logoyu küçük tutun ve basmadan önce Test'e basın."
+     ]
+    ],
+    "kw": "qr kod oluşturma logolu qr kod wifi qr kod qr kod okuyucu barkod okuyucu resimden qr kod okuma svg qr kod ücretsiz qr kod qr code generator qr scanner barcode scanner"
+   },
+   "ui": {
+    "tab_gen": "Oluştur",
+    "tab_scan": "Tara",
+    "f_kind": "İçerik",
+    "k_text": "Bağlantı veya metin",
+    "k_wifi": "Wi-Fi",
+    "k_email": "E-posta",
+    "k_tel": "Telefon",
+    "f_ssid": "Ağ adı (SSID)",
+    "f_wpw": "Parola",
+    "f_wenc": "Güvenlik",
+    "open_net": "Yok (açık ağ)",
+    "f_text": "Bağlantı, metin, e-posta veya telefon",
+    "f_dots": "Nokta stili",
+    "d_square": "Kare",
+    "d_rounded": "Yuvarlak",
+    "d_dots": "Noktalar",
+    "d_classy": "Zarif",
+    "d_extra": "Çok yuvarlak",
+    "f_fg": "Renk",
+    "f_bg": "Arka plan",
+    "bg_white": "Beyaz",
+    "bg_none": "Şeffaf",
+    "f_logo": "Logo (isteğe bağlı)",
+    "f_size": "Boyut",
+    "contrast": "Bu renk okunmak için fazla açık olabilir. Açık arka plan üzerinde koyu bir renk kullanın.",
+    "preview": "QR kod önizlemesi",
+    "download": "İndir",
+    "test": "Taramayı test et",
+    "testing": "Test ediliyor…",
+    "test_ok": "Doğru okunuyor",
+    "test_bad": "Geri okunamadı. Kontrastı artırın veya logoyu küçültün.",
+    "lib_err": "QR araçları bu tarayıcıda yüklenemedi.",
+    "cam_on": "Kamerayı başlat",
+    "cam_off": "Kamerayı durdur",
+    "scan_img": "Görsel tara",
+    "scan_hint": "Kamerayı kullanın veya QR kod ya da barkod içeren bir görsel seçin.",
+    "pointing": "Kamerayı bir koda doğrultun…",
+    "found": "{n} bulundu",
+    "none": "Bu görselde kod bulunamadı.",
+    "reading": "Okunuyor…",
+    "scan_err": "Bu tarayıcıda tarama kullanılamıyor.",
+    "no_cam": "Kamera yok.",
+    "cam_denied": "Kamera erişimi engellendi. Tarayıcı ayarlarından izin verin veya bunun yerine bir görsel tarayın.",
+    "copy": "Kopyala",
+    "open": "Bağlantıyı aç",
+    "privacy": "qr-code-styling (MIT) ve zxing-wasm (MIT) ile tamamen tarayıcınızda çalışır. Yazdığınız, taradığınız veya çektiğiniz hiçbir şey cihazınızdan çıkmaz."
+   }
   }
  }
 }

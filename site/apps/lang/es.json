@@ -1553,6 +1553,289 @@
     "conf": "Confianza: {n} %",
     "privacy": "Funciona por completo en tu navegador con Tesseract (Apache-2.0) mediante tesseract.js. Tu imagen nunca sale de tu dispositivo."
    }
+  },
+  "subtitle-studio": {
+   "lang": {
+    "name": "Estudio de subtítulos: convertir, resincronizar y subtitular automáticamente",
+    "card": "Convierte SRT, VTT y ASS, corrige los tiempos, divide líneas largas, crea ASS karaoke o subtitula un vídeo automáticamente con Whisper. Gratis, sin subir nada.",
+    "title": "Conversor de subtítulos gratis y subtítulos automáticos SRT",
+    "h1": "Estudio de subtítulos",
+    "desc": "Convierte SRT, WebVTT y ASS, desplaza o resincroniza tiempos, divide líneas a 42 caracteres, ASS karaoke y subtítulos automáticos con Whisper. Gratis.",
+    "intro": "Pega o abre un archivo de subtítulos, elige el formato de salida y corrige los tiempos. ¿Aún no tienes subtítulos? Añade un archivo de audio o vídeo y Whisper los escribe, sincronizados palabra por palabra, en tu dispositivo.",
+    "how": [
+     "Abre un archivo .srt, .vtt o .ass, o pega los subtítulos en el cuadro.",
+     "Elige la salida: SRT, WebVTT o ASS (marca Karaoke para resaltar palabra por palabra).",
+     "Corrige los tiempos: desplaza en segundos y, si cambió la velocidad de fotogramas, elige la conversión.",
+     "Mantén las líneas legibles: hasta 42 caracteres y 2 líneas por subtítulo. Después, descarga.",
+     "¿Sin subtítulos? Añade audio o vídeo en Subtítulos automáticos y pulsa Crear subtítulos."
+    ],
+    "method": "El conversor es un pequeño analizador propio: lee los bloques de SRT y WebVTT (omitiendo los bloques NOTE y STYLE) y las líneas Dialogue de ASS, conserva los tiempos de karaoke \\k y vuelve a escribir archivos limpios. Los subtítulos largos se reparten en líneas equilibradas; si un bloque aún necesita más líneas de las permitidas, se corta en varios bloques y el tiempo se reparte por caracteres (o por los tiempos reales de las palabras). Los subtítulos automáticos usan Whisper con marcas de tiempo por palabra mediante atención cruzada y agrupan las palabras en bloques en las pausas, los finales de frase y los límites de longitud. Los límites al estilo Netflix (42 caracteres, 2 líneas) son una pauta común de legibilidad, no una regla de todas las plataformas.",
+    "faq": [
+     [
+      "¿Se sube mi archivo?",
+      "No. La conversión ocurre en esta página. Para los subtítulos automáticos solo se descarga el modelo Whisper desde Hugging Face; tu audio se queda en tu dispositivo."
+     ],
+     [
+      "¿Qué hace la opción de velocidad de fotogramas?",
+      "Los subtítulos sincronizados para un vídeo a 23,976 fps se desfasan en una versión a 25 fps (y al revés). La opción estira todos los tiempos según la proporción exacta para que vuelvan a coincidir."
+     ],
+     [
+      "¿Puede incrustar los subtítulos en el vídeo?",
+      "Todavía no. Descarga el .srt o el .vtt y añádelo en tu editor de vídeo o en YouTube; ASS conserva el estilo y el karaoke en reproductores como VLC o mpv."
+     ]
+    ],
+    "kw": "conversor de subtítulos srt a vtt vtt a srt subtítulos ass sincronizar subtítulos ajustar tiempos subtítulos automáticos subtítulos karaoke subtitle converter srt to vtt resync subtitles auto subtitles whisper"
+   },
+   "ui": {
+    "f_file": "Archivo de subtítulos (.srt, .vtt, .ass)",
+    "demo": "Probar un ejemplo",
+    "f_in": "Subtítulos de entrada",
+    "in_ph": "Pega aquí SRT, WebVTT o ASS",
+    "f_fmt": "Formato de salida",
+    "f_shift": "Desplazar (segundos, + después / − antes)",
+    "f_fps": "Corrección de fotogramas",
+    "fps_none": "Ninguna",
+    "f_max": "Máximo de caracteres por línea",
+    "max_off": "No dividir",
+    "f_lines": "Máximo de líneas",
+    "f_kar": "Karaoke (ASS, palabra por palabra)",
+    "f_out": "Subtítulos de salida",
+    "download": "Descargar",
+    "copy": "Copiar",
+    "auto_h": "Subtítulos automáticos desde audio o vídeo",
+    "auto_p": "Whisper escucha en tu dispositivo y escribe subtítulos sincronizados con cada palabra.",
+    "f_av": "Archivo de audio o vídeo",
+    "f_model": "Modelo",
+    "m_tiny": "Whisper tiny (rápido, ~41 MB)",
+    "m_base": "Whisper base (más preciso, ~77 MB)",
+    "f_lang": "Idioma hablado",
+    "l_auto": "Detectar automáticamente",
+    "go": "Crear subtítulos",
+    "none_found": "No se encontraron subtítulos. Pega SRT, WebVTT o ASS.",
+    "count": "{n} subtítulos · {from} → {to}",
+    "count_s": "{n} subtítulos",
+    "demo1": "Hola y bienvenido, este es un ejemplo corto.",
+    "demo2": "Cambia el formato, desplaza los tiempos o prueba el estilo karaoke y luego descarga el archivo.",
+    "reading": "Leyendo el archivo…",
+    "bad_file": "No se pudo leer este archivo. Prueba con MP3, WAV, M4A o MP4.",
+    "privacy": "Funciona por completo en tu navegador. Los subtítulos automáticos usan Whisper (OpenAI, licencia MIT) mediante transformers.js; tus archivos nunca salen de tu dispositivo."
+   }
+  },
+  "image-compressor": {
+   "lang": {
+    "name": "Compresor y conversor de imágenes (WebP, JPEG, PNG)",
+    "card": "Reduce y convierte hasta 20 imágenes a la vez a WebP, JPEG o PNG, cambia su tamaño y compara el antes y el después. Gratis, no se sube nada.",
+    "title": "Compresor de imágenes gratis: WebP, JPEG, PNG (sin subir)",
+    "h1": "Comprime y convierte imágenes",
+    "desc": "Comprime y convierte hasta 20 imágenes a WebP, JPEG o PNG, cambia su tamaño y crea una miniatura de YouTube de menos de 2 MB. Gratis, en tu navegador.",
+    "intro": "Suelta tus imágenes, elige formato y calidad, y obtén archivos más ligeros en segundos. Todo funciona en tu dispositivo con los mismos códecs que Squoosh de Google.",
+    "how": [
+     "Añade hasta 20 imágenes: elige archivos, suéltalos en el cuadro o pega una.",
+     "Elige un ajuste predefinido (miniatura de YouTube, web, redes sociales) o define tú el formato, la calidad y el tamaño máximo.",
+     "Pulsa Comprimir. Cada archivo muestra su nuevo tamaño y cuánto has ahorrado.",
+     "Haz clic en el nombre de un archivo para comparar el antes y el después con el control deslizante, y descarga un archivo o todos."
+    ],
+    "method": "Tu navegador decodifica las imágenes, las redimensiona con un filtro Lanczos3 y jSquash, una versión en WebAssembly de los códecs de Squoosh, las codifica: MozJPEG, libwebp y oxipng. El ajuste de YouTube recorta a 16:9, deja la imagen exactamente en 1280 × 720 y baja la calidad JPEG paso a paso hasta que el archivo pesa menos de 2 MB, el límite de YouTube para miniaturas personalizadas. Los metadatos, como la ubicación, no se copian a los nuevos archivos.",
+    "faq": [
+     [
+      "¿Se suben mis imágenes?",
+      "No. Se comprimen en esta pestaña; no se envía nada a ningún servidor."
+     ],
+     [
+      "¿Qué formato elijo?",
+      "WebP para webs (ligero y compatible con todo), JPEG para fotos que deban abrirse en cualquier sitio, PNG para capturas de pantalla y logotipos con bordes nítidos o transparencia."
+     ],
+     [
+      "¿Por qué a veces un archivo pesa más?",
+      "Una imagen que ya estaba bien comprimida, o una foto guardada como PNG, puede crecer. Prueba WebP o JPEG, o baja la calidad."
+     ]
+    ],
+    "kw": "comprimir imagen compresor de imágenes convertir a webp jpg a webp png a jpg redimensionar imagen reducir tamaño de imagen miniatura youtube 2mb image compressor compress image"
+   },
+   "ui": {
+    "f_file": "Imágenes (hasta 20)",
+    "drop_hint": "Elige archivos, suéltalos aquí o pega una imagen.",
+    "f_preset": "Ajuste predefinido",
+    "p_custom": "Personalizado",
+    "p_yt": "Miniatura de YouTube (1280×720, ≤ 2 MB)",
+    "p_web": "Web (WebP, máx. 1920 px)",
+    "p_social": "Publicación en redes (máx. 1080×1350)",
+    "f_fmt": "Formato",
+    "f_q": "Calidad",
+    "f_w": "Ancho máximo (px)",
+    "f_h": "Alto máximo (px)",
+    "orig": "Original",
+    "go": "Comprimir",
+    "dl_all": "Descargar todo",
+    "before": "Antes",
+    "after": "Después",
+    "slider": "Arrastra para comparar el antes y el después",
+    "max20": "Hasta 20 imágenes a la vez.",
+    "count": "{n} de {max} imágenes listas",
+    "saved": "{n} listas · {a} → {b} · ahorro del {p}%",
+    "busy": "Procesando…",
+    "err": "No se pudo comprimir este archivo",
+    "download": "Descargar",
+    "remove": "Quitar",
+    "privacy": "Funciona por completo en tu navegador con jSquash (Apache-2.0, códecs de Squoosh). Tus imágenes nunca salen de tu dispositivo."
+   }
+  },
+  "pdf-toolkit": {
+   "lang": {
+    "name": "Herramientas PDF: unir, dividir, girar, firmar (en tu navegador)",
+    "card": "Une PDF, divide o reordena páginas arrastrando, gira, elimina, firma o guarda páginas como imágenes. Gratis, no se sube nada.",
+    "title": "Herramientas PDF gratis: unir, dividir, girar y firmar",
+    "h1": "Herramientas PDF",
+    "desc": "Une PDF, divide, reordena páginas arrastrando, gira, elimina, añade una firma a mano o guarda páginas como PNG/JPEG. Gratis, privado, en tu navegador.",
+    "intro": "Añade uno o varios PDF y cada página aparece como una miniatura. Arrástralas para reordenar, gíralas o quítalas, firma una página y guarda un PDF nuevo o convierte páginas en imágenes.",
+    "how": [
+     "Añade PDF: elige archivos o suéltalos en el cuadro. Sus páginas aparecen en orden.",
+     "Reordena arrastrando una miniatura o con los botones ‹ › (aptos para teclado y pantallas táctiles). Gira ⟳ o quita × cualquier página.",
+     "Para firmar: marca una página, pulsa Firmar, dibuja tu firma, elige dónde va y pulsa Colocar.",
+     "Guardar PDF lo escribe todo en un solo archivo (unir). Marca páginas y pulsa Dividir para quedarte solo con esas, o Cada página para obtener un PDF por página.",
+     "Páginas a imágenes guarda las páginas marcadas (o todas) como PNG o JPEG."
+    ],
+    "method": "Las páginas se previsualizan con pdf.js (Mozilla, Apache-2.0) con la ejecución de scripts desactivada, y los archivos nuevos se escriben con pdf-lib (el fork mantenido @cantoo, MIT), que copia el contenido original de la página en lugar de volver a renderizarlo, así que el texto sigue siendo seleccionable y la calidad no baja. La firma se dibuja con signature_pad (MIT), se guarda como PNG transparente y se coloca en la página, siempre derecha sea cual sea la rotación de la página. Es una firma visual, no una firma digital basada en certificado. Los archivos muy grandes necesitan mucha memoria: en iPhone y iPad, los de más de unos 100 MB pueden cerrar la pestaña.",
+    "faq": [
+     [
+      "¿Se suben mis PDF?",
+      "No. Todo ocurre en esta pestaña; las bibliotecas de PDF se descargan de este sitio una vez y no se envía nada a ningún sitio."
+     ],
+     [
+      "¿La firma tiene validez legal?",
+      "Es una imagen de tu firma manuscrita, como firmar una hoja impresa. Algunos contratos exigen una firma digital basada en certificado (por ejemplo, de un prestador de servicios de confianza); esta herramienta no las crea."
+     ],
+     [
+      "¿Puede abrir PDF protegidos con contraseña?",
+      "Los archivos que solo restringen la edición suelen funcionar. Los que piden contraseña para abrirse no se pueden leer."
+     ]
+    ],
+    "kw": "unir pdf juntar pdf dividir pdf girar pdf reordenar páginas pdf firmar pdf pdf a png pdf a jpg eliminar páginas pdf merge pdf split pdf sign pdf"
+   },
+   "ui": {
+    "f_file": "Archivos PDF",
+    "drop_hint": "Elige archivos o suelta los PDF aquí.",
+    "sel_all": "Seleccionar todo",
+    "sel_none": "Quitar selección",
+    "rot_sel": "Girar seleccionadas",
+    "del_sel": "Eliminar seleccionadas",
+    "sign": "Firmar la página seleccionada",
+    "pages": "Páginas",
+    "save": "Guardar PDF",
+    "split": "Dividir: páginas seleccionadas",
+    "each": "Cada página como PDF",
+    "img_fmt": "Formato de imagen",
+    "to_img": "Páginas a imágenes",
+    "sign_h": "Dibuja tu firma",
+    "sign_p": "Firma con el dedo, un lápiz o el ratón. Se coloca en la página seleccionada.",
+    "sign_pad": "Zona para dibujar la firma",
+    "pos": "Posición",
+    "pos_br": "Abajo a la derecha",
+    "pos_bl": "Abajo a la izquierda",
+    "pos_bc": "Abajo en el centro",
+    "pos_tr": "Arriba a la derecha",
+    "size": "Tamaño",
+    "ink": "Color de la tinta",
+    "clear": "Borrar",
+    "cancel": "Cancelar",
+    "place": "Colocar firma",
+    "big": "Este archivo es muy grande. En iPhone y iPad, los archivos de más de unos 100 MB pueden agotar la memoria y cerrar la pestaña; es más seguro usar un ordenador.",
+    "loading": "Abriendo…",
+    "bad_pdf": "No se pudo abrir {name}. Puede estar dañado o pedir contraseña.",
+    "lib_err": "Las herramientas PDF no se pudieron cargar en este navegador. Prueba una versión reciente de Chrome, Edge, Firefox o Safari.",
+    "empty": "No quedan páginas. Añade un PDF.",
+    "page_n": "Página {n}",
+    "move_l": "Mover la página {n} antes",
+    "move_r": "Mover la página {n} después",
+    "rot_n": "Girar la página {n}",
+    "del_n": "Eliminar la página {n}",
+    "working": "Procesando…",
+    "done_pdf": "PDF guardado con {n} páginas ({kb} KB).",
+    "done_img": "{n} imágenes guardadas.",
+    "err": "Algo salió mal.",
+    "sig_placed": "Firma colocada en la página {n}. Guarda el PDF para conservarla.",
+    "privacy": "Funciona por completo en tu navegador con pdf-lib (MIT), pdf.js (Apache-2.0) y signature_pad (MIT). Tus archivos nunca salen de tu dispositivo."
+   }
+  },
+  "qr-code": {
+   "lang": {
+    "name": "Generador y lector de códigos QR (logo, colores, cámara)",
+    "card": "Crea códigos QR con estilo, tu logo y tus colores (PNG/SVG), o escanea códigos QR y de barras con la cámara o una foto. Gratis y privado.",
+    "title": "Generador de códigos QR gratis y lector de códigos de barras",
+    "h1": "Generador y lector de códigos QR",
+    "desc": "Crea códigos QR para enlaces, Wi-Fi, correo o teléfono con tu logo y colores, descárgalos en PNG o SVG y escanea códigos QR y de barras. Gratis, sin subir.",
+    "intro": "Escribe un enlace o elige Wi-Fi, dale estilo al código y descárgalo; luego pulsa Probar para asegurarte de que se lee. Cambia a Escanear para leer códigos QR y de barras con la cámara o desde una imagen.",
+    "how": [
+     "Elige qué contiene el código: un enlace o texto, los datos del Wi-Fi, una dirección de correo o un número de teléfono.",
+     "Dale estilo: forma de los puntos, color, fondo y, si quieres, un logo en el centro.",
+     "Pulsa Probar para decodificarlo con el motor del lector y descarga PNG (para imprimir o chatear) o SVG (nítido a cualquier tamaño).",
+     "Para leer un código, abre Escanear y activa la cámara, o elige una foto o captura de pantalla que lo contenga."
+    ],
+    "method": "Los códigos los dibuja qr-code-styling (MIT) sobre el codificador qrcode-generator. Con logo, la corrección de errores sube al nivel H (alrededor del 30% del código puede quedar tapado y aun así leerse). El escaneo usa el BarcodeDetector integrado del navegador si lo tiene; si no, el polyfill barcode-detector, que ejecuta ZXing C++ compilado a WebAssembly (zxing-wasm, MIT); lee QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 y más. Los fotogramas de la cámara se procesan en esta pestaña y nunca se graban. Los códigos oscuros sobre fondo claro se leen mejor; los colores muy claros pueden fallar en algunos móviles.",
+    "faq": [
+     [
+      "¿Caducan estos códigos QR?",
+      "No. Los datos se guardan en el propio código, sin un servicio de redirección de por medio, así que funciona mientras el enlace o los datos que contiene sigan siendo válidos."
+     ],
+     [
+      "¿Se envía la imagen de mi cámara a algún sitio?",
+      "No. Los fotogramas se leen en esta pestaña y se descartan; no se sube ni se guarda nada. La cámara se detiene al cambiar de pestaña o al pulsar Detener."
+     ],
+     [
+      "¿Por qué no se lee mi código QR?",
+      "Normalmente por poco contraste, un logo demasiado grande o poco margen libre alrededor. Usa un color oscuro sobre blanco, mantén el logo pequeño y pulsa Probar antes de imprimir."
+     ]
+    ],
+    "kw": "generador de códigos qr código qr con logo qr wifi lector qr lector de códigos de barras escanear qr desde imagen código qr svg código qr gratis qr code generator qr scanner barcode scanner"
+   },
+   "ui": {
+    "tab_gen": "Crear",
+    "tab_scan": "Escanear",
+    "f_kind": "Contenido",
+    "k_text": "Enlace o texto",
+    "k_wifi": "Wi-Fi",
+    "k_email": "Correo",
+    "k_tel": "Teléfono",
+    "f_ssid": "Nombre de la red (SSID)",
+    "f_wpw": "Contraseña",
+    "f_wenc": "Seguridad",
+    "open_net": "Ninguna (red abierta)",
+    "f_text": "Enlace, texto, correo o teléfono",
+    "f_dots": "Estilo de los puntos",
+    "d_square": "Cuadrado",
+    "d_rounded": "Redondeado",
+    "d_dots": "Puntos",
+    "d_classy": "Elegante",
+    "d_extra": "Muy redondeado",
+    "f_fg": "Color",
+    "f_bg": "Fondo",
+    "bg_white": "Blanco",
+    "bg_none": "Transparente",
+    "f_logo": "Logo (opcional)",
+    "f_size": "Tamaño",
+    "contrast": "Este color puede ser demasiado claro para leerse. Usa un color oscuro sobre un fondo claro.",
+    "preview": "Vista previa del código QR",
+    "download": "Descargar",
+    "test": "Probar lectura",
+    "testing": "Probando…",
+    "test_ok": "Se lee correctamente",
+    "test_bad": "No se pudo volver a leer. Aumenta el contraste o reduce el logo.",
+    "lib_err": "Las herramientas QR no se pudieron cargar en este navegador.",
+    "cam_on": "Activar cámara",
+    "cam_off": "Detener cámara",
+    "scan_img": "Escanear una imagen",
+    "scan_hint": "Usa la cámara o elige una imagen con un código QR o de barras.",
+    "pointing": "Apunta la cámara a un código…",
+    "found": "{n} encontrados",
+    "none": "No se encontró ningún código en esta imagen.",
+    "reading": "Leyendo…",
+    "scan_err": "El escaneo no está disponible en este navegador.",
+    "no_cam": "No hay ninguna cámara disponible.",
+    "cam_denied": "Se bloqueó el acceso a la cámara. Permítelo en los ajustes del navegador o escanea una imagen.",
+    "copy": "Copiar",
+    "open": "Abrir enlace",
+    "privacy": "Funciona por completo en tu navegador con qr-code-styling (MIT) y zxing-wasm (MIT). Nada de lo que escribes, escaneas o grabas sale de tu dispositivo."
+   }
   }
  }
 }

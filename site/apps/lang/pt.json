@@ -1553,6 +1553,289 @@
     "conf": "Confiança: {n}%",
     "privacy": "Roda inteiramente no seu navegador com o Tesseract (Apache-2.0) via tesseract.js. Sua imagem nunca sai do seu dispositivo."
    }
+  },
+  "subtitle-studio": {
+   "lang": {
+    "name": "Estúdio de legendas: converter, ressincronizar e legendar automaticamente",
+    "card": "Converta SRT, VTT e ASS, ajuste o tempo, divida linhas longas, crie ASS karaokê ou legende um vídeo automaticamente com o Whisper. Grátis, sem upload.",
+    "title": "Conversor de legendas grátis e legenda automática (SRT, ASS)",
+    "h1": "Estúdio de legendas",
+    "desc": "Converta SRT, WebVTT e ASS, desloque ou ressincronize o tempo, divida linhas em 42 caracteres, ASS karaokê e legendas automáticas com Whisper. Grátis.",
+    "intro": "Cole ou abra um arquivo de legendas, escolha o formato de saída e ajuste o tempo. Ainda não tem legendas? Adicione um arquivo de áudio ou vídeo e o Whisper as escreve, sincronizadas palavra por palavra, no seu dispositivo.",
+    "how": [
+     "Abra um arquivo .srt, .vtt ou .ass, ou cole as legendas na caixa.",
+     "Escolha a saída: SRT, WebVTT ou ASS (marque Karaokê para destacar palavra por palavra).",
+     "Ajuste o tempo: desloque em segundos e, se a taxa de quadros mudou, escolha a conversão.",
+     "Mantenha as linhas legíveis: até 42 caracteres e 2 linhas por legenda. Depois, baixe.",
+     "Sem legendas? Adicione áudio ou vídeo em Legendas automáticas e clique em Criar legendas."
+    ],
+    "method": "O conversor é um pequeno parser próprio: ele lê os blocos de SRT e WebVTT (ignorando blocos NOTE e STYLE) e as linhas Dialogue do ASS, mantém os tempos de karaokê \\k e grava arquivos limpos. Legendas longas são quebradas em linhas equilibradas; quando um bloco ainda precisa de mais linhas que o permitido, ele é dividido em vários blocos e o tempo é repartido pelos caracteres (ou pelos tempos reais das palavras). As legendas automáticas usam o Whisper com marcações de tempo por palavra via atenção cruzada e agrupam as palavras em blocos nas pausas, nos fins de frase e nos limites de tamanho. Os limites no estilo Netflix (42 caracteres, 2 linhas) são uma diretriz comum de legibilidade, não uma regra de todas as plataformas.",
+    "faq": [
+     [
+      "Meu arquivo é enviado?",
+      "Não. A conversão acontece nesta página. Para legendas automáticas, só o modelo Whisper é baixado do Hugging Face; seu áudio fica no seu dispositivo."
+     ],
+     [
+      "O que faz a opção de taxa de quadros?",
+      "Legendas sincronizadas para um vídeo de 23,976 fps se desalinham numa versão de 25 fps (e vice-versa). A opção ajusta todos os tempos pela proporção exata para que voltem a coincidir."
+     ],
+     [
+      "Dá para gravar as legendas no vídeo?",
+      "Ainda não. Baixe o .srt ou .vtt e adicione no seu editor de vídeo ou no YouTube; o ASS mantém o estilo e o karaokê em players como VLC ou mpv."
+     ]
+    ],
+    "kw": "conversor de legendas srt para vtt vtt para srt legendas ass sincronizar legendas ajustar tempo da legenda legendas automáticas legenda karaokê subtitle converter srt to vtt resync subtitles auto subtitles whisper"
+   },
+   "ui": {
+    "f_file": "Arquivo de legendas (.srt, .vtt, .ass)",
+    "demo": "Testar um exemplo",
+    "f_in": "Legendas de entrada",
+    "in_ph": "Cole aqui SRT, WebVTT ou ASS",
+    "f_fmt": "Formato de saída",
+    "f_shift": "Deslocar (segundos, + depois / − antes)",
+    "f_fps": "Correção da taxa de quadros",
+    "fps_none": "Nenhuma",
+    "f_max": "Máximo de caracteres por linha",
+    "max_off": "Não dividir",
+    "f_lines": "Máximo de linhas",
+    "f_kar": "Karaokê (ASS, palavra por palavra)",
+    "f_out": "Legendas de saída",
+    "download": "Baixar",
+    "copy": "Copiar",
+    "auto_h": "Legendas automáticas a partir de áudio ou vídeo",
+    "auto_p": "O Whisper escuta no seu dispositivo e escreve legendas sincronizadas com cada palavra.",
+    "f_av": "Arquivo de áudio ou vídeo",
+    "f_model": "Modelo",
+    "m_tiny": "Whisper tiny (rápido, ~41 MB)",
+    "m_base": "Whisper base (mais preciso, ~77 MB)",
+    "f_lang": "Idioma falado",
+    "l_auto": "Detectar automaticamente",
+    "go": "Criar legendas",
+    "none_found": "Nenhuma legenda encontrada. Cole SRT, WebVTT ou ASS.",
+    "count": "{n} legendas · {from} → {to}",
+    "count_s": "{n} legendas",
+    "demo1": "Olá e bem-vindo, este é um exemplo curto.",
+    "demo2": "Mude o formato, desloque o tempo ou teste o estilo karaokê e depois baixe o arquivo.",
+    "reading": "Lendo o arquivo…",
+    "bad_file": "Não foi possível ler este arquivo. Tente MP3, WAV, M4A ou MP4.",
+    "privacy": "Roda inteiramente no seu navegador. As legendas automáticas usam o Whisper (OpenAI, licença MIT) via transformers.js; seus arquivos nunca saem do seu dispositivo."
+   }
+  },
+  "image-compressor": {
+   "lang": {
+    "name": "Compressor e conversor de imagens (WebP, JPEG, PNG)",
+    "card": "Reduza e converta até 20 imagens de uma vez para WebP, JPEG ou PNG, redimensione e compare o antes e depois. Grátis, nada é enviado.",
+    "title": "Compressor de imagens grátis: WebP, JPEG, PNG (sem upload)",
+    "h1": "Comprima e converta imagens",
+    "desc": "Comprima e converta até 20 imagens para WebP, JPEG ou PNG, redimensione e crie uma miniatura do YouTube com menos de 2 MB. Grátis, no navegador.",
+    "intro": "Solte suas imagens, escolha o formato e a qualidade e receba arquivos menores em segundos. Tudo roda no seu dispositivo com os mesmos codecs do Squoosh, do Google.",
+    "how": [
+     "Adicione até 20 imagens: escolha arquivos, solte-os na caixa ou cole uma.",
+     "Escolha uma predefinição (miniatura do YouTube, web, redes sociais) ou defina você mesmo o formato, a qualidade e o tamanho máximo.",
+     "Clique em Comprimir. Cada arquivo mostra o novo tamanho e quanto você economizou.",
+     "Clique no nome de um arquivo para comparar o antes e depois com o controle deslizante e baixe um arquivo ou todos."
+    ],
+    "method": "As imagens são decodificadas pelo navegador, redimensionadas com um filtro Lanczos3 e codificadas pelo jSquash, uma versão em WebAssembly dos codecs do Squoosh: MozJPEG, libwebp e oxipng. A predefinição do YouTube corta para 16:9, deixa a imagem com exatamente 1280 × 720 e reduz a qualidade JPEG passo a passo até o arquivo ficar abaixo de 2 MB, o limite do YouTube para miniaturas personalizadas. Metadados como a localização não são copiados para os novos arquivos.",
+    "faq": [
+     [
+      "Minhas imagens são enviadas?",
+      "Não. Elas são comprimidas nesta aba; nada é enviado a um servidor."
+     ],
+     [
+      "Qual formato devo escolher?",
+      "WebP para sites (leve e funciona em todo lugar), JPEG para fotos que precisam abrir em qualquer lugar, PNG para capturas de tela e logos com bordas nítidas ou transparência."
+     ],
+     [
+      "Por que às vezes o arquivo fica maior?",
+      "Uma imagem que já estava bem comprimida, ou uma foto salva como PNG, pode crescer. Tente WebP ou JPEG, ou reduza a qualidade."
+     ]
+    ],
+    "kw": "comprimir imagem compressor de imagens converter para webp jpg para webp png para jpg redimensionar imagem reduzir tamanho da imagem miniatura youtube 2mb image compressor compress image"
+   },
+   "ui": {
+    "f_file": "Imagens (até 20)",
+    "drop_hint": "Escolha arquivos, solte-os aqui ou cole uma imagem.",
+    "f_preset": "Predefinição",
+    "p_custom": "Personalizado",
+    "p_yt": "Miniatura do YouTube (1280×720, ≤ 2 MB)",
+    "p_web": "Web (WebP, máx. 1920 px)",
+    "p_social": "Post para redes sociais (máx. 1080×1350)",
+    "f_fmt": "Formato",
+    "f_q": "Qualidade",
+    "f_w": "Largura máxima (px)",
+    "f_h": "Altura máxima (px)",
+    "orig": "Original",
+    "go": "Comprimir",
+    "dl_all": "Baixar tudo",
+    "before": "Antes",
+    "after": "Depois",
+    "slider": "Arraste para comparar o antes e depois",
+    "max20": "Até 20 imagens por vez.",
+    "count": "{n} de {max} imagens prontas",
+    "saved": "{n} concluídas · {a} → {b} · economia de {p}%",
+    "busy": "Processando…",
+    "err": "Não foi possível comprimir este arquivo",
+    "download": "Baixar",
+    "remove": "Remover",
+    "privacy": "Roda inteiramente no seu navegador com o jSquash (Apache-2.0, codecs do Squoosh). Suas imagens nunca saem do seu dispositivo."
+   }
+  },
+  "pdf-toolkit": {
+   "lang": {
+    "name": "Kit de PDF: juntar, dividir, girar, assinar (no seu navegador)",
+    "card": "Junte PDFs, divida ou reordene páginas arrastando, gire, exclua, assine ou salve páginas como imagens. Grátis, nada é enviado.",
+    "title": "Kit de PDF grátis: juntar, dividir, girar, assinar",
+    "h1": "Kit de PDF",
+    "desc": "Junte PDFs, divida, reordene páginas arrastando, gire, exclua, adicione uma assinatura à mão ou salve páginas em PNG/JPEG. Grátis, privado, no navegador.",
+    "intro": "Adicione um ou mais PDFs e cada página aparece como um bloco. Arraste os blocos para reordenar, gire ou remova, assine uma página e salve um novo PDF ou transforme páginas em imagens.",
+    "how": [
+     "Adicione PDFs: escolha arquivos ou solte-os na caixa. As páginas aparecem em ordem.",
+     "Reordene arrastando um bloco ou use os botões ‹ › (funcionam com teclado e toque). Gire ⟳ ou remova × qualquer página.",
+     "Para assinar: marque uma página, clique em Assinar, desenhe sua assinatura, escolha onde ela fica e clique em Posicionar.",
+     "Salvar PDF grava tudo em um só arquivo (juntar). Marque páginas e clique em Dividir para manter só essas, ou em Cada página para ter um PDF por página.",
+     "Páginas em imagens salva as páginas marcadas (ou todas) em PNG ou JPEG."
+    ],
+    "method": "As páginas são exibidas com o pdf.js (Mozilla, Apache-2.0) com a execução de scripts desativada, e os novos arquivos são gravados com o pdf-lib (o fork mantido @cantoo, MIT), que copia o conteúdo original da página em vez de renderizá-lo de novo, então o texto continua selecionável e a qualidade não cai. A assinatura é desenhada com o signature_pad (MIT), salva como PNG transparente e colocada na página, sempre na vertical, qualquer que seja a rotação da página. É uma assinatura visual, não uma assinatura digital baseada em certificado. Arquivos muito grandes exigem muita memória: no iPhone e no iPad, arquivos acima de cerca de 100 MB podem fechar a aba.",
+    "faq": [
+     [
+      "Meus PDFs são enviados?",
+      "Não. Tudo acontece nesta aba; as bibliotecas de PDF são baixadas deste site uma vez e nada é enviado a lugar nenhum."
+     ],
+     [
+      "A assinatura tem validade jurídica?",
+      "É uma imagem da sua assinatura à mão, como assinar uma folha impressa. Alguns contratos exigem uma assinatura digital baseada em certificado (por exemplo, de um serviço de confiança); esta ferramenta não cria esse tipo."
+     ],
+     [
+      "Ele abre PDFs protegidos por senha?",
+      "Arquivos que só restringem a edição costumam funcionar. Arquivos que pedem senha para abrir não podem ser lidos."
+     ]
+    ],
+    "kw": "juntar pdf unir pdf dividir pdf girar pdf reordenar páginas pdf assinar pdf pdf para png pdf para jpg excluir páginas pdf merge pdf split pdf sign pdf"
+   },
+   "ui": {
+    "f_file": "Arquivos PDF",
+    "drop_hint": "Escolha arquivos ou solte PDFs aqui.",
+    "sel_all": "Selecionar tudo",
+    "sel_none": "Desmarcar tudo",
+    "rot_sel": "Girar selecionadas",
+    "del_sel": "Excluir selecionadas",
+    "sign": "Assinar página selecionada",
+    "pages": "Páginas",
+    "save": "Salvar PDF",
+    "split": "Dividir: páginas selecionadas",
+    "each": "Cada página como PDF",
+    "img_fmt": "Formato da imagem",
+    "to_img": "Páginas em imagens",
+    "sign_h": "Desenhe sua assinatura",
+    "sign_p": "Assine com o dedo, uma caneta ou o mouse. Ela é colocada na página selecionada.",
+    "sign_pad": "Área de desenho da assinatura",
+    "pos": "Posição",
+    "pos_br": "Inferior direito",
+    "pos_bl": "Inferior esquerdo",
+    "pos_bc": "Inferior central",
+    "pos_tr": "Superior direito",
+    "size": "Tamanho",
+    "ink": "Cor da tinta",
+    "clear": "Limpar",
+    "cancel": "Cancelar",
+    "place": "Posicionar assinatura",
+    "big": "Este arquivo é muito grande. No iPhone e no iPad, arquivos acima de cerca de 100 MB podem esgotar a memória e fechar a aba; um computador é mais seguro.",
+    "loading": "Abrindo…",
+    "bad_pdf": "Não foi possível abrir {name}. Ele pode estar danificado ou exigir senha.",
+    "lib_err": "As ferramentas de PDF não carregaram neste navegador. Tente uma versão recente do Chrome, Edge, Firefox ou Safari.",
+    "empty": "Não restam páginas. Adicione um PDF.",
+    "page_n": "Página {n}",
+    "move_l": "Mover a página {n} para antes",
+    "move_r": "Mover a página {n} para depois",
+    "rot_n": "Girar a página {n}",
+    "del_n": "Excluir a página {n}",
+    "working": "Processando…",
+    "done_pdf": "PDF salvo com {n} páginas ({kb} KB).",
+    "done_img": "{n} imagens salvas.",
+    "err": "Algo deu errado.",
+    "sig_placed": "Assinatura colocada na página {n}. Salve o PDF para mantê-la.",
+    "privacy": "Roda inteiramente no seu navegador com pdf-lib (MIT), pdf.js (Apache-2.0) e signature_pad (MIT). Seus arquivos nunca saem do seu dispositivo."
+   }
+  },
+  "qr-code": {
+   "lang": {
+    "name": "Gerador e leitor de QR code (logo, cores, câmera)",
+    "card": "Crie QR codes personalizados com seu logo e suas cores (PNG/SVG) ou leia QR codes e códigos de barras com a câmera ou uma foto. Grátis e privado.",
+    "title": "Gerador de QR code grátis e leitor de código de barras",
+    "h1": "Gerador e leitor de QR code",
+    "desc": "Crie QR codes para links, Wi-Fi, e-mail ou telefone com seu logo e cores, baixe em PNG ou SVG e leia QR codes e códigos de barras. Grátis, sem upload.",
+    "intro": "Digite um link ou escolha Wi-Fi, personalize o código e baixe; depois clique em Testar para ter certeza de que ele é lido. Mude para Ler para ler QR codes e códigos de barras com a câmera ou a partir de uma imagem.",
+    "how": [
+     "Escolha o que o código contém: um link ou texto, dados de Wi-Fi, um endereço de e-mail ou um número de telefone.",
+     "Personalize: formato dos pontos, cor, fundo e, se quiser, um logo no centro.",
+     "Clique em Testar para decodificá-lo com o leitor e baixe em PNG (para impressão ou chat) ou SVG (nítido em qualquer tamanho).",
+     "Para ler um código, abra Ler e ligue a câmera, ou escolha uma foto ou captura de tela que o contenha."
+    ],
+    "method": "Os códigos são desenhados pelo qr-code-styling (MIT) sobre o codificador qrcode-generator. Com logo, a correção de erros sobe para o nível H (cerca de 30% do código pode ficar coberto e ainda ser lido). A leitura usa o BarcodeDetector nativo do navegador quando existe; caso contrário, o polyfill barcode-detector, que roda o ZXing C++ compilado para WebAssembly (zxing-wasm, MIT); ele lê QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 e outros. Os quadros da câmera são processados nesta aba e nunca gravados. Códigos escuros em fundo claro são lidos melhor; cores muito claras podem falhar em alguns celulares.",
+    "faq": [
+     [
+      "Esses QR codes expiram?",
+      "Não. Os dados ficam no próprio código, sem serviço de redirecionamento no meio, então ele funciona enquanto o link ou os dados dentro dele continuarem válidos."
+     ],
+     [
+      "A imagem da minha câmera é enviada para algum lugar?",
+      "Não. Os quadros são lidos nesta aba e descartados; nada é enviado nem salvo. A câmera para quando você troca de aba ou clica em Parar."
+     ],
+     [
+      "Por que meu QR code não é lido?",
+      "Normalmente por pouco contraste, um logo grande demais ou pouca margem livre ao redor. Use uma cor escura sobre branco, mantenha o logo pequeno e clique em Testar antes de imprimir."
+     ]
+    ],
+    "kw": "gerador de qr code qr code com logo qr code wifi leitor de qr code leitor de código de barras ler qr code de imagem qr code svg qr code grátis qr code generator qr scanner barcode scanner"
+   },
+   "ui": {
+    "tab_gen": "Criar",
+    "tab_scan": "Ler",
+    "f_kind": "Conteúdo",
+    "k_text": "Link ou texto",
+    "k_wifi": "Wi-Fi",
+    "k_email": "E-mail",
+    "k_tel": "Telefone",
+    "f_ssid": "Nome da rede (SSID)",
+    "f_wpw": "Senha",
+    "f_wenc": "Segurança",
+    "open_net": "Nenhuma (rede aberta)",
+    "f_text": "Link, texto, e-mail ou telefone",
+    "f_dots": "Estilo dos pontos",
+    "d_square": "Quadrado",
+    "d_rounded": "Arredondado",
+    "d_dots": "Pontos",
+    "d_classy": "Elegante",
+    "d_extra": "Bem arredondado",
+    "f_fg": "Cor",
+    "f_bg": "Fundo",
+    "bg_white": "Branco",
+    "bg_none": "Transparente",
+    "f_logo": "Logo (opcional)",
+    "f_size": "Tamanho",
+    "contrast": "Esta cor pode ser clara demais para leitura. Use uma cor escura sobre um fundo claro.",
+    "preview": "Prévia do QR code",
+    "download": "Baixar",
+    "test": "Testar leitura",
+    "testing": "Testando…",
+    "test_ok": "Lido corretamente",
+    "test_bad": "Não foi possível lê-lo de volta. Aumente o contraste ou diminua o logo.",
+    "lib_err": "As ferramentas de QR não carregaram neste navegador.",
+    "cam_on": "Ligar câmera",
+    "cam_off": "Parar câmera",
+    "scan_img": "Ler uma imagem",
+    "scan_hint": "Use a câmera ou escolha uma imagem com um QR code ou código de barras.",
+    "pointing": "Aponte a câmera para um código…",
+    "found": "{n} encontrado(s)",
+    "none": "Nenhum código encontrado nesta imagem.",
+    "reading": "Lendo…",
+    "scan_err": "A leitura não está disponível neste navegador.",
+    "no_cam": "Nenhuma câmera disponível.",
+    "cam_denied": "O acesso à câmera foi bloqueado. Permita nas configurações do navegador ou leia uma imagem.",
+    "copy": "Copiar",
+    "open": "Abrir link",
+    "privacy": "Roda inteiramente no seu navegador com qr-code-styling (MIT) e zxing-wasm (MIT). Nada do que você digita, lê ou filma sai do seu dispositivo."
+   }
   }
  }
 }
