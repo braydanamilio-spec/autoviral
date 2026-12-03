@@ -214,7 +214,7 @@ el.scenes.addEventListener('click',function(e){var li=e.target.closest('li[data-
 el.tl.addEventListener('click',function(e){if(!P)return;var r=el.tl.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;if(getComputedStyle(el.tl).direction==='rtl')f=1-f;seekTo(f*P.total)});
 /* ---- stepper ---- */
 var step=1,TABS=K.$$('[data-step]');
-function go(n,focus){n=Math.max(1,Math.min(5,n));step=n;TABS.forEach(function(b){var k=+b.getAttribute('data-step'),on=k===n;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;b.classList.toggle('done',k<n);if(on&&focus)b.focus()});
+function go(n,focus){n=Math.max(1,Math.min(5,n));step=n;TABS.forEach(function(b){var k=+b.getAttribute('data-step'),on=k===n;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;b.classList.toggle('done',k<n);if(on&&focus)b.focus();if(on&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.scrollIntoView({block:'nearest',inline:'center'})});
  K.$$('[data-panel]').forEach(function(p){p.hidden=+p.getAttribute('data-panel')!==n});$('#bBack').disabled=n===1;$('#bNext').hidden=n===5}
 TABS.forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-step'))});b.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowLeft:-1,Home:-9,End:9}[e.key];if(d==null)return;e.preventDefault();if(getComputedStyle(b).direction==='rtl'&&Math.abs(d)===1)d=-d;go(step+d,true)})});
 function goScroll(n){go(n);var r=$('#svs').getBoundingClientRect();if(r.top<0)$('#svs').scrollIntoView({block:'start'})}
