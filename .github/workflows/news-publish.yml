@@ -24,7 +24,7 @@ jobs:
           git add -A pipeline/data render site/content
           if git diff --cached --quiet; then echo "nothing to hand off"; else
             git commit -m "news: hand-off approved items"
-            for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*5)); done; fi
+            bash scripts/ci_push.sh; fi
       - name: Dispatch renders (only commands printed by THIS run)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |

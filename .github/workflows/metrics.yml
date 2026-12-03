@@ -60,4 +60,4 @@ jobs:
           git add pipeline/data/metrics
           if git diff --cached --quiet; then echo "no changes"; else
             git commit -m "metrics: $(date -u +%FT%H:%MZ)"
-            for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep $((i*5)); done; fi
+            bash scripts/ci_push.sh; fi
