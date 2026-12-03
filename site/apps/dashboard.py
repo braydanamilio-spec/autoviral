@@ -71,8 +71,8 @@ def render(lang, P, ui, all_entries, cat=None):
     side.append('<h2 class="sh">%s</h2>' % esc(ui["d_cats"]))
     for c in CATS:
         if counts[c]:
-            side.append('<a href="%s/apps/c/%s/" data-c="%s"%s>%s<span>%s</span><b class="n">%d</b></a>'
-                        % (P, c, c, ' aria-current="page"' if c == cat else "", ico(CAT_ICON[c]), esc(ui["d_cat_" + c]), counts[c]))
+            side.append('<a href="%s/apps/c/%s/" data-c="%s" data-cat="%s"%s>%s<span>%s</span><b class="n">%d</b></a>'
+                        % (P, c, c, c, ' aria-current="page"' if c == cat else "", ico(CAT_ICON[c]), esc(ui["d_cat_" + c]), counts[c]))
     title = ui["d_cat_" + cat] if cat else ui["idx_h1"]
     sub = ui["d_cat_desc"].replace("{c}", ui["d_cat_" + cat]) if cat else ui["idx_sub"]
     crumbs = ('<a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s' % (P or "", esc(ui["home"]), P, esc(ui["nav_apps"]), esc(title)) if cat

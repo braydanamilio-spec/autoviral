@@ -203,7 +203,7 @@ K.keys={providers:P,
 var dlg;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function build(){if(dlg)return;dlg=document.createElement('dialog');dlg.className='keys';dlg.setAttribute('aria-labelledby','kT');
- var h='<div class="drh"><h2 id="kT">'+esc(K.t('k_title'))+'</h2><button class="btn sm" type="button" data-kclose aria-label="'+esc(K.t('d_close'))+'">✕</button></div><div class="kb"><p class="small">'+esc(K.t('k_intro'))+'</p>';
+ var h='<div class="drh"><h2 id="kT">'+esc(K.t('k_title'))+'</h2><button class="btn sm" type="button" data-kclose aria-label="'+esc(K.t('d_close'))+'">✕</button></div><div class="kb"><p class="small">'+esc(K.t('k_intro'))+'</p><ol class="ksteps"><li>'+esc(K.t('k_get'))+'</li><li>'+esc(K.t('k_paste'))+'</li><li>'+esc(K.t('k_test'))+'</li></ol>';
  P.forEach(function(p){h+='<section class="card kp" data-kp="'+p.id+'"><div class="kh"><h3><span class="dot" aria-hidden="true"></span>'+esc(p.n)+'</h3><span class="small kst" role="status"></span></div>'
   +(p.bases?'<label>'+esc(K.t('k_base'))+' <select data-kbase>'+p.bases.map(function(b){return '<option>'+esc(b)+'</option>'}).join('')+'</select></label>':'')
   +'<label>'+esc(K.t('k_key'))+' <input type="password" autocomplete="off" spellcheck="false" data-kkey></label>'
@@ -220,13 +220,13 @@ function save(s,id){var k=s.querySelector('[data-kkey]').value.trim(),ok=s.query
  else{if(!ok){s.querySelector('[data-kok]').focus();s.querySelector('.kc').classList.add('need');return}
   var o=all();o[id]={k:k};if(b)o[id].base=b.value;put(o);s.querySelector('[data-kkey]').value=''}
  st.textContent=K.t('k_busy');s.setAttribute('data-st','busy');
- K.keys.test(id).then(function(r){s.setAttribute('data-st',r.ok?'ok':r.status?'bad':'err');st.textContent=r.ok?K.t('k_ok'):r.status?K.t('k_bad')+' ('+r.status+')':K.t('k_err',{host:host(id)})})}
+ K.keys.test(id).then(function(r){s.setAttribute('data-st',r.ok?'ok':r.status?'bad':'err');st.textContent=r.ok?'✓ '+K.t('k_ok'):'! '+(r.status?K.t('k_bad')+' ('+r.status+')':K.t('k_err',{host:host(id)}))})}
 function paintOne(s){var id=s.getAttribute('data-kp'),b=s.querySelector('[data-kbase]'),r=rec(id),hs;
  if(b&&r&&r.base&&!b.dataset.touched){b.value=r.base}if(b)b.dataset.touched=1;
  try{hs=new URL(b?b.value:BY[id].base).host}catch(e){hs=''}
  s.querySelector('.kc span').textContent=K.t('k_consent',{host:hs});
  s.querySelector('[data-kkey]').placeholder=r?'•••• '+r.k.slice(-4):'';
- if(!s.getAttribute('data-st')||s.getAttribute('data-st')==='none'||s.getAttribute('data-st')==='saved'){s.setAttribute('data-st',r?'saved':'none');s.querySelector('.kst').textContent=r?K.t('k_saved'):K.t('k_none')}}
+ if(!s.getAttribute('data-st')||s.getAttribute('data-st')==='none'||s.getAttribute('data-st')==='saved'){s.setAttribute('data-st',r?'saved':'none');s.querySelector('.kst').textContent=r?'✓ '+K.t('k_saved'):K.t('k_none')}}
 function paint(){[].forEach.call(dlg.querySelectorAll('[data-kp]'),function(s){s.removeAttribute('data-st');paintOne(s)})}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-keys]');if(b){e.preventDefault();K.keys.open(b.getAttribute('data-keys')||'')}});
 /* another tab or the drawer iframe changed the keys */
@@ -245,10 +245,16 @@ var PID={anthropic:'anthropic',google:'gemini',openai:'openai'},HOST={anthropic:
 function pid(m){var id=m&&PID[m.p];return id&&K.keys.has(id)?id:null}
 function oid(m){var r=null;try{r=JSON.parse(localStorage.getItem('apps:keys')||'{}').openai}catch(e){}return r&&/openrouter\.ai/.test(r.base||'')?'openai/'+m.id:m.id}
 function J(r){if(!r.ok)return Promise.reject(r.status||-1);return r.json()}
-K.ai={cap:500,pid:pid,ok:function(m){return !!pid(m)},
- any:function(){return ['anthropic','gemini','openai'].some(function(i){return K.keys.has(i)})},
+var LM=window.LanguageModel,LOCAL={id:'on-device',p:'local',in:0,out:0};
+K.ai={cap:500,pid:pid,ok:function(m){return m&&m.p==='local'?!!K.ai.local:!!pid(m)},local:null,
+ any:function(){return !!K.ai.local||['anthropic','gemini','openai'].some(function(i){return K.keys.has(i)})},
+ /* models usable right now: on-device first (free), then every current model whose provider key is saved */
+ models:function(D){var L=D?D.models.filter(function(m){return !m.dep&&pid(m)}):[];if(K.ai.local){LOCAL.n=K.t('ai_local');L.unshift(LOCAL)}return L},
  /* run(m,prompt,{sys,max}) -> {text,i,o,ms,cost,cut} */
  run:function(m,prompt,o){o=o||{};var id=pid(m),mx=o.max||K.ai.cap,t0=performance.now(),req;
+  if(m&&m.p==='local'){if(!LM||!K.ai.local)return Promise.reject(-2);
+   return LM.create(o.sys?{initialPrompts:[{role:'system',content:o.sys}]}:{}).then(function(ss){return ss.prompt(prompt).then(function(t){try{ss.destroy()}catch(e){}
+    return {text:t,i:K.estimate(prompt),o:K.estimate(t),cut:false,ms:Math.round(performance.now()-t0),cost:0}})})}
   if(!id)return Promise.reject(0);
   if(id==='anthropic')req=K.keys.fetch(id,'/v1/messages',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:m.id,max_tokens:mx,system:o.sys||undefined,messages:[{role:'user',content:prompt}]})}).then(J).then(function(j){
     return {text:(j.content||[]).filter(function(c){return c.type==='text'}).map(function(c){return c.text}).join(''),i:j.usage.input_tokens,o:j.usage.output_tokens,cut:j.stop_reason==='max_tokens'}});
@@ -262,11 +268,12 @@ K.ai={cap:500,pid:pid,ok:function(m){return !!pid(m)},
   if(id==='anthropic')return K.keys.fetch(id,'/v1/messages/count_tokens',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:m.id,messages:[{role:'user',content:text}]})}).then(J).then(function(j){return j.input_tokens});
   if(id==='gemini')return K.keys.fetch(id,'/v1beta/models/'+encodeURIComponent(m.id)+':countTokens',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:text}]}]})}).then(J).then(function(j){return j.totalTokens});
   return Promise.reject(0)},
- err:function(e,m){var id=pid(m)||PID[m&&m.p];return typeof e==='number'&&e>0?K.t('k_bad')+' ('+e+')':K.t('k_err',{host:HOST[id]||''})},
+ err:function(e,m){if(m&&m.p==='local')return K.t('ai_local_err');var id=pid(m)||PID[m&&m.p];return typeof e==='number'&&e>0?K.t('k_bad')+' ('+e+')':K.t('k_err',{host:HOST[id]||''})},
  stat:function(r){return K.num(r.ms)+' ms · '+K.num(r.i)+' → '+K.num(r.o)+' tok · '+K.usd(r.cost)},
  /* <details data-ai> panels: show "connect" or the live controls depending on saved keys */
  paint:function(){[].forEach.call(document.querySelectorAll('[data-ai-yes]'),function(e){e.hidden=!K.ai.any()});[].forEach.call(document.querySelectorAll('[data-ai-no]'),function(e){e.hidden=K.ai.any()})}};
-window.addEventListener('apps:keys',K.ai.paint);if(document.readyState!=='loading')K.ai.paint();else document.addEventListener('DOMContentLoaded',K.ai.paint);
+window.addEventListener('apps:keys',K.ai.paint);
+if(LM&&LM.availability){try{LM.availability().then(function(v){if(v&&v!=='unavailable'){K.ai.local=v;K.ai.paint();try{window.dispatchEvent(new Event('apps:keys'))}catch(e){}}},function(){})}catch(e){}}if(document.readyState!=='loading')K.ai.paint();else document.addEventListener('DOMContentLoaded',K.ai.paint);
 })();
 /* search: accent-free (Vietnamese-safe), every word must match, synonyms (any of our 15 languages → the English concept,
    which is in every tool's keywords), prefix and one typo (two for long words); ranked name > slug > description */

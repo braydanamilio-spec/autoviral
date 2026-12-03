@@ -19,7 +19,7 @@ $('#csv').addEventListener('click',function(){var q=function(s){return '"'+Strin
 
 /* AI mode ✦: run one prompt on up to 3 models side by side (latency, tokens, cost at list price) with the user's own keys */
 var aiSel=[],aiP=$('#aiP');
-function aiList(){return D?D.models.filter(function(m){return !m.dep&&K.ai&&K.ai.ok(m)}):[]}
+function aiList(){return K.ai?K.ai.models(D):[]}
 function aiChips(){var L=aiList(),box=$('#aiMs');if(!box)return;aiSel=aiSel.filter(function(id){return L.some(function(m){return m.id===id})});
  if(!aiSel.length){var seen={};L.slice().sort(function(a,b){return (a.in+a.out)-(b.in+b.out)}).forEach(function(m){if(!seen[m.p]&&aiSel.length<3){seen[m.p]=1;aiSel.push(m.id)}})}
  var h='<span class="small">'+K.t('ai_pick')+':</span>';L.forEach(function(m){h+='<button class="chip" type="button" data-am="'+m.id+'" aria-pressed="'+(aiSel.indexOf(m.id)>-1)+'">'+esc(m.n)+'</button>'});box.innerHTML=h}
@@ -28,7 +28,7 @@ if(aiP){aiP.value=K.t('ai_sample');window.addEventListener('apps:keys',aiChips);
  document.addEventListener('click',function(e){var b=e.target.closest('[data-am]');if(!b)return;var id=b.getAttribute('data-am'),i=aiSel.indexOf(id);
   if(i>-1)aiSel.splice(i,1);else{if(aiSel.length>=3)aiSel.shift();aiSel.push(id)}K.$$('[data-am]').forEach(function(x){x.setAttribute('aria-pressed',aiSel.indexOf(x.getAttribute('data-am'))>-1)})});
  $('#aiGo').addEventListener('click',function(){var pr=aiP.value.trim(),go=this,out=$('#aiOut'),st=$('#aiSt');if(!pr||!aiSel.length){aiP.focus();return}
-  var ms=aiSel.map(function(id){return D.models.filter(function(m){return m.id===id})[0]}).filter(Boolean),done=[];go.disabled=true;st.textContent=K.t('k_busy');
+  var ms=aiSel.map(function(id){return aiList().filter(function(m){return m.id===id})[0]}).filter(Boolean),done=[];go.disabled=true;st.textContent=K.t('k_busy');
   out.innerHTML=ms.map(function(m,i){return '<div class="card" data-r="'+i+'"><b>'+esc(m.n)+'</b><span class="small">'+K.t('k_busy')+'</span><pre class="out" hidden></pre></div>'}).join('');
   Promise.all(ms.map(function(m,i){var c=out.querySelector('[data-r="'+i+'"]');
    return K.ai.run(m,pr).then(function(r){done[i]=r;c.querySelector('.small').textContent=K.ai.stat(r)+(r.cut?' · '+K.t('ai_cut'):'');var p=c.querySelector('pre');p.hidden=false;p.textContent=r.text||'–'},

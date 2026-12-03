@@ -29,9 +29,9 @@ K.next(function(){var t=build();return {'ai-token-counter':t&&t.length<1200?{t:t
 
 /* AI mode ✦: improve the built prompt and test-run it with the user's own key */
 var aiM=$('#aiM'),D=null,SYS='You are an expert prompt engineer. Rewrite the prompt the user sends so a large language model follows it better: clear task, needed context, constraints, output format. Keep the same language, intent, facts and section style (Markdown headings or XML tags). Do not answer the prompt. Return only the improved prompt, with no preamble or commentary.';
-function aiFill(){if(!D||!aiM)return;var v=aiM.value,L=D.models.filter(function(m){return !m.dep&&K.ai&&K.ai.ok(m)});
+function aiFill(){if(!D||!aiM)return;var v=aiM.value,L=K.ai.models(D);
  aiM.innerHTML=L.map(function(m){return '<option value="'+m.id+'">'+m.n.replace(/</g,'&lt;')+'</option>'}).join('');if(v&&L.some(function(m){return m.id===v}))aiM.value=v}
-function aiMod(){return D&&D.models.filter(function(m){return m.id===aiM.value})[0]}
+function aiMod(){return K.ai.models(D).filter(function(m){return m.id===aiM.value})[0]}
 function aiGo(btn,prompt,sys,out,st,box){var m=aiMod();if(!m||!prompt.trim())return;btn.disabled=true;$('#aiSt').textContent=K.t('k_busy');
  K.ai.run(m,prompt,{sys:sys,max:sys?1500:K.ai.cap}).then(function(r){box.hidden=false;out.textContent=r.text||'–';st.textContent=m.n+' · '+K.ai.stat(r)+(r.cut?' · '+K.t('ai_cut'):'');$('#aiSt').textContent=K.t('k_ok')},
   function(e){$('#aiSt').textContent=K.ai.err(e,m)}).then(function(){btn.disabled=false})}
