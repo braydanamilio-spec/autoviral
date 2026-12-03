@@ -148,8 +148,16 @@ def speakable(blocks, lang):
     return out
 
 
-def edge_one(text, voice, dest):
-    """One edge-tts request for the whole text -> mp3 + [(word, start_s, end_s)] (offsets are continuous across edge-tts' internal chunks)."""
+EDGE_FALLBACK = {"hi": "hi-IN-SwaraNeural", "ru": "ru-RU-SvetlanaNeural", "vi": "vi-VN-NamMinhNeural", "en": "en-US-AriaNeural",
+                 "pt": "pt-BR-FranciscaNeural", "de": "de-DE-KatjaNeural", "fr": "fr-FR-DeniseNeural", "es": "es-ES-ElviraNeural",
+                 "id": "id-ID-GadisNeural", "ja": "ja-JP-NanamiNeural", "ko": "ko-KR-SunHiNeural", "tr": "tr-TR-EmelNeural",
+                 "it": "it-IT-ElsaNeural", "ar": "ar-SA-ZariyahNeural", "th": "th-TH-PremwadeeNeural"}
+CHUNK_CHARS = 1500     # one edge-tts request per <= 1500 chars (block-aligned): long single requests get dropped (ConnectionClosedBeforeAudio)
+BACKOFF = (2, 5, 10, 20, 30)
+
+
+def edge_one(text, voice, dest, tries=len(BACKOFF) + 1):
+    """One edge-tts request -> mp3 + [(word, start_s, end_s)]; retried with exponential backoff (2 -> 30 s)."""
     import edge_tts
     async def go():
         try: c = edge_tts.Communicate(text, voice, boundary="WordBoundary")
@@ -161,13 +169,27 @@ def edge_one(text, voice, dest):
                 elif ch["type"] == "WordBoundary": ws.append((ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7))
         return ws
     last = None
-    for a in range(4):
+    for a in range(tries):
         try:
             ws = asyncio.run(go())
             if os.path.getsize(dest) > 1000 and ws: return ws
+            last = "empty audio"
         except Exception as e: last = e
-        time.sleep(3 + 3 * a)
-    raise SystemExit("edge-tts failed: %r" % (last,))
+        if a < tries - 1:
+            print("[edge] retry %d (%s): %r" % (a + 1, voice, last)[:200]); time.sleep(BACKOFF[min(a, len(BACKOFF) - 1)])
+    raise SystemExit("edge-tts failed (%s): %r" % (voice, last))
+
+
+def chunks_of(sp, limit=CHUNK_CHARS):
+    """[[(block, sentence), ...], ...]: consecutive sentences up to `limit` chars, cut at block boundaries when possible."""
+    out, cur, n = [], [], 0
+    for i, (bi, x) in enumerate(sp):
+        cur.append((bi, x)); n += len(x) + 1
+        nxt = sp[i + 1][0] if i + 1 < len(sp) else None
+        if n >= limit or (n >= limit * 0.6 and nxt != bi):
+            out.append(cur); cur, n = [], 0
+    if cur: out.append(cur)
+    return out
 
 
 def align(sp, ws, total):
@@ -194,19 +216,53 @@ def align(sp, ws, total):
     return res, [[w, round(a, 2), round(b, 2)] for w, a, b in ws]
 
 
+CHUNK_GAP = 0.3
+
+
+def edge_article(sp, voice, cache, tag):
+    """all chunks with ONE voice -> (wav path, words with absolute times); raises SystemExit if a chunk keeps failing."""
+    parts, ws, t = [], [], 0.0
+    gap = os.path.join(cache, "cgap.wav")
+    if not os.path.exists(gap):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(CHUNK_GAP), gap], check=True)
+    for ci, ch in enumerate(chunks_of(sp)):
+        raw = os.path.join(cache, "%s-c%03d.mp3" % (tag, ci)); wav = raw[:-4] + ".wav"
+        cw = edge_one(" ".join(x for _, x in ch), voice, raw)
+        # 6 ms fade in/out at the chunk edges -> no clicks at the joins
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", "afade=t=in:d=0.006,areverse,afade=t=in:d=0.006,areverse",
+                        "-ar", "24000", "-ac", "1", wav], check=True); os.remove(raw)
+        if ci: parts.append(gap); t += CHUNK_GAP
+        ws += [(w, a + t, b + t) for w, a, b in cw]; parts.append(wav); t += ffdur(wav)
+    lst = os.path.join(cache, tag + ".txt"); out = os.path.join(cache, tag + ".wav")
+    open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(p) for p in parts))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, out], check=True)
+    for p in parts:
+        if p != gap and os.path.exists(p): os.remove(p)
+    return out, ws
+
+
 def voice_page_edge(page, lang, slug, outdir, cache, voice):
+    """block-aligned <= 1500-char requests (retried), joined gapless; if the voice keeps failing, the whole article is redone
+    with the same language's fallback voice (one voice per article)."""
     blocks = blocks_of(open(page, encoding="utf-8").read(), lang)
     if not blocks: return None
-    sp = speakable(blocks, lang); text = " ".join(x for _, x in sp)
+    sp = speakable(blocks, lang)
     os.makedirs(cache, exist_ok=True); os.makedirs(outdir, exist_ok=True)
-    raw = os.path.join(cache, "%s-%s.raw.mp3" % (lang, slug)); ws = edge_one(text, voice, raw)
-    mp3 = os.path.join(outdir, "%s-%s.mp3" % (lang, slug)); norm_mp3(raw, mp3); os.remove(raw)
+    tag = "%s-%s" % (lang, slug); used = voice
+    try:
+        wav, ws = edge_article(sp, voice, cache, tag)
+    except SystemExit as e:
+        fb = EDGE_FALLBACK.get(lang)
+        if not fb or fb == voice: raise
+        print("[edge] %s: primary voice failed (%s) -> fallback %s" % (tag, e, fb))
+        used = fb; wav, ws = edge_article(sp, fb, cache, tag)
+    mp3 = os.path.join(outdir, "%s-%s.mp3" % (lang, slug)); norm_mp3(wav, mp3); os.remove(wav)
     dur = ffdur(mp3); times, words = align(sp, ws, dur)
     meta = []
-    for bi, (tag, txt) in enumerate(blocks):
+    for bi, (tag_, txt) in enumerate(blocks):
         tt = [[round(times[i][0], 2), round(times[i][1], 2)] for i, (b, _) in enumerate(sp) if b == bi]
         if tt: meta.append({"k": key(txt), "s": tt[0][0], "e": tt[-1][1], "t": tt})
-    return mp3, {"v": 1, "lang": lang, "dur": round(dur, 2), "voice": "edge:" + voice, "blocks": meta, "words": words}
+    return mp3, {"v": 1, "lang": lang, "dur": round(dur, 2), "voice": "edge:" + used, "blocks": meta, "words": words}
 
 
 def text_hash(page, lang, voice):
