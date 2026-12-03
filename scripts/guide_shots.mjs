@@ -58,16 +58,20 @@ function annotate(w, h, m) {                  // highlight box + arrow from the 
   if (!m) return null;
   const [x, y, bw, bh] = [m[0] * w, m[1] * h, m[2] * w, m[3] * h];
   const s = Math.max(2, Math.round(w / 300));
-  const cx = x + bw / 2, cy = y + bh / 2;
-  const fromRight = cx < w / 2, fromBelow = cy < h / 2;
-  const tx = fromRight ? x + bw + 6 * s : x - 6 * s, ty = fromBelow ? y + bh + 4 * s : y - 4 * s;
-  const sx = tx + (fromRight ? 42 : -42) * s, sy = ty + (fromBelow ? 26 : -26) * s;
+  const cy = y + bh / 2;
+  const sp = { l: x, r: w - x - bw, t: y, b: h - y - bh };        // free space around the box
+  const fromRight = sp.r >= sp.l;
+  const tx = fromRight ? x + bw + 6 * s : x - 6 * s;
+  const dx = Math.min(42 * s, (fromRight ? sp.r : sp.l) - 12 * s);
+  const vert = Math.max(sp.t, sp.b) >= 34 * s;                     // room for a diagonal arrow, else horizontal
+  const fromBelow = sp.b >= sp.t;
+  const ty = vert ? (fromBelow ? y + bh - 4 * s : y + 4 * s) : cy;
+  const sx = tx + (fromRight ? dx : -dx), sy = vert ? ty + (fromBelow ? 26 : -26) * s : cy;
   const ang = Math.atan2(ty - sy, tx - sx), L = 9 * s;
   const head = [[tx, ty], [tx - L * Math.cos(ang - 0.5), ty - L * Math.sin(ang - 0.5)], [tx - L * Math.cos(ang + 0.5), ty - L * Math.sin(ang + 0.5)]];
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
 <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="${4 * s}" fill="${ACC}" fill-opacity=".10" stroke="${ACC}" stroke-width="${1.5 * s}"/>
-<line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${ACC}" stroke-width="${1.5 * s}" stroke-linecap="round"/>
-<polygon points="${head.map(p => p.join(',')).join(' ')}" fill="${ACC}"/></svg>`);
+${vert ? `<line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${ACC}" stroke-width="${1.5 * s}" stroke-linecap="round"/><polygon points="${head.map(p => p.join(',')).join(' ')}" fill="${ACC}"/>` : ''}</svg>`);
 }
 
 async function encode(buf, base, widths) {
@@ -83,7 +87,7 @@ async function encode(buf, base, widths) {
 }
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, colorScheme: 'dark', locale: 'en-US' });
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 3, colorScheme: 'dark', locale: 'en-US' });
 const out = { lang, slug, captured: today, shots: [], thumb: null };
 const rawShots = [];
 for (const [i, s] of shots.entries()) {
