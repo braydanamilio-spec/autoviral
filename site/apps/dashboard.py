@@ -57,7 +57,7 @@ def card(e, ui):
             % (e["id"], e["cat"], esc(e["name"]), esc(q), e["rank"], e["added"], 1 if e.get("offline") else 0, 0 if e.get("signup") else 1, st or "",
                ico(e["icon"]), e["url"], esc(e["name"]), esc(e["desc"]), badges, meta,
                "" if e.get("href") and not e["href"].startswith("/apps/") else '<button class="btn sm qo" type="button" data-qo>%s%s</button>' % (ico("panel-right"), esc(ui["d_quick"])),
-               esc(ui["d_pin"]), esc(e["name"]), ico("pin")))
+               esc(ui["d_pin"]), esc(e["name"]), ico("star")))
 
 
 def render(lang, P, ui, all_entries, cat=None):
@@ -66,7 +66,7 @@ def render(lang, P, ui, all_entries, cat=None):
     shown = [e for e in all_entries if cat is None or e["cat"] == cat]
     shown.sort(key=lambda e: e["rank"])
     side = ['<a href="%s/apps/" data-c="all"%s>%s<span>%s</span><b class="n">%d</b></a>' % (P, "" if cat else ' aria-current="page"', ico("layout-grid"), esc(ui["d_all"]), len(all_entries)),
-            '<button type="button" data-v="pinned">%s<span>%s</span><b class="n" id="npin">0</b></button>' % (ico("pin"), esc(ui["d_pinned"])),
+            '<button type="button" data-v="pinned">%s<span>%s</span><b class="n" id="npin">0</b></button>' % (ico("star"), esc(ui["hub_fav"])),
             '<button type="button" data-v="recent">%s<span>%s</span><b class="n" id="nrec">0</b></button>' % (ico("clock"), esc(ui["d_recent"]))]
     side.append('<h2 class="sh">%s</h2>' % esc(ui["d_cats"]))
     for c in CATS:

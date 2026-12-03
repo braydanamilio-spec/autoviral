@@ -9,11 +9,12 @@ var fav=rd(FK,[]);if(!Array.isArray(fav))fav=[];
 var rec=rd(RK,[]);if(!Array.isArray(rec))rec=[];
 var pref=rd(DK,{});if(typeof pref!=='object'||!pref)pref={};
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')}
-cards.forEach(function(li){li._q=norm(li.getAttribute('data-q'));li._n=norm(li.getAttribute('data-n'))});
+cards.forEach(function(li){li._q=norm(li.getAttribute('data-q'));li._n=norm(li.getAttribute('data-n'));li._p=K.search.prep(li.getAttribute('data-n'),li.getAttribute('data-id'),li.getAttribute('data-q'))});
 /* score: whole word/substring hits rank above in-order letter matches (typo-tolerant-ish "fuzzy") */
 function sub(w,s){/* letters of w in order, inside a window of at most 2x its length (catches typos like 'tokn', 'promt') */
  for(var st=s.indexOf(w[0]);st>-1;st=s.indexOf(w[0],st+1)){var i=1,j=st+1,lim=st+w.length*2;for(;j<s.length&&j<lim&&i<w.length;j++)if(s[j]===w[i])i++;if(i===w.length)return true}return false}
-function score(li,ws){var t=0;for(var i=0;i<ws.length;i++){var w=ws[i];
+function score(li,ws){return K.search.score(li._p,ws.join(' '))}
+function score0(li,ws){var t=0;for(var i=0;i<ws.length;i++){var w=ws[i];
  if(li._n.indexOf(w)===0)t+=6;else if(li._n.indexOf(w)>-1)t+=4;else if(li._q.indexOf(w)>-1)t+=2;else if(w.length>2&&sub(w,li._n))t+=1;else return 0}return t}
 function ok(li){var id=li.getAttribute('data-id');
  if(view==='pinned'&&fav.indexOf(id)<0)return false;if(view==='recent'&&rec.indexOf(id)<0)return false;

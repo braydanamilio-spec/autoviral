@@ -165,7 +165,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
         names, ver = {}, {}
         for t, m in metas.items():
             if not _dash.allowed(t, lang): continue
-            c = L(lang, m["lang"]); names[t] = (c["name"], c["card"], c.get("kw", ""))
+            c = L(lang, m["lang"]); names[t] = (c["name"], c["card"], (c.get("kw", "") + " " + (L("en", m["lang"])["name"] if lang != "en" else "")).strip())
             if "models" in m.get("data", []) and not m.get("no_ver"): ver[t] = mj0["updated"]
         names["compare"] = (ui0["cmp_card_name"], ui0["cmp_card"], ui0.get("cmp_kw", "")); ver["compare"] = mj0["updated"]
         try:  # video maker lives in site/tools (owned by another session): card only, strings read from site/strings*.json
@@ -178,7 +178,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             pass
         ents = _dash.entries(lang, P, ui0, names, ver)
         # command-palette index for every /apps/ page of this language (names, URLs, categories, languages)
-        IDX[lang] = json.dumps({"t": [[e["name"], e["url"], ui0["d_cat_" + e["cat"]], e["icon"], e["id"]] for e in sorted(ents, key=lambda e: e["rank"])],
+        IDX[lang] = json.dumps({"t": [[e["name"], e["url"], ui0["d_cat_" + e["cat"]], e["icon"], e["id"], (e["desc"] + " " + e["kw"]).strip()] for e in sorted(ents, key=lambda e: e["rank"])],
                                 "c": [[ui0["d_cat_" + c], "%s/apps/c/%s/" % (P, c)] for c in _dash.CATS if any(e["cat"] == c for e in ents)],
                                 "l": [[common[l].get("lang_name", l), PREFIX[l] + "/apps/"] for l in LANGS]}, ensure_ascii=False).replace("</", "<\\/")
         hub_script = ('<script id="i18n" type="application/json">%s</script>%s<script>%s</script>'
@@ -226,9 +226,9 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
                 if rid in art[lang]:
                     sl, ti = art[lang][rid]; rel += '<li><a href="%s/guides/%s/">%s</a></li>' % (PREFIX[lang], sl, esc(ti))
             sib = "".join('<li><a href="%s/apps/%s/">%s</a></li>' % (PREFIX[lang], o, esc(L(lang, metas[o]["lang"])["name"])) for o in m.get("see_also", []) if o in metas and _dash.allowed(o, lang))
-            body = ('<div class="xhead" data-listen><nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s</span> <span class="badge">%s</span> <button type="button" class="badge kbbtn" data-kb aria-keyshortcuts="Shift+Slash"><kbd>?</kbd> %s</button></p>'
+            body = ('<div class="xhead" data-listen><nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s</span> <span class="badge">%s</span> <button type="button" class="badge kbbtn" data-kb aria-keyshortcuts="Shift+Slash"><kbd>?</kbd> %s</button> <button type="button" class="badge favb" data-fav="%s" aria-pressed="false"><span aria-hidden="true">★</span> %s</button></p>'
                     '</div><noscript><p class="note">%s</p></noscript>%s<div class="xtra" data-listen><h2>%s</h2><ol>%s</ol><h2>%s</h2><p>%s</p><h2>%s</h2>%s<h2>%s</h2><ul class="related">%s</ul>%s<p class="note">%s</p></div>'
-                    % (PREFIX[lang] or "/", esc(ui["home"]), PREFIX[lang], esc(ui["nav_apps"]), esc(c["name"]), esc(c["h1"]), esc(c["intro"]), esc(ui["free_badge"]), esc(ui["local_badge"]), esc(ui["kb_btn"]), esc(ui["noscript"]),
+                    % (PREFIX[lang] or "/", esc(ui["home"]), PREFIX[lang], esc(ui["nav_apps"]), esc(c["name"]), esc(c["h1"]), esc(c["intro"]), esc(ui["free_badge"]), esc(ui["local_badge"]), esc(ui["kb_btn"]), t, esc(ui["hub_fav"]), esc(ui["noscript"]),
                        tool_html + nxbar, esc(ui["how_h"]), how, esc(ui["method_h"]), esc(c["method"]), esc(ui["faq_h"]), faq, esc(ui["related_h"]), rel,
                        ('<h2>%s</h2><ul class="related">%s</ul>' % (esc(ui["more_tools"]), sib)) if sib else "", esc(ui["privacy_local"])))
             url = PREFIX[lang] + "/apps/%s/" % t

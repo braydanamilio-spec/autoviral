@@ -282,3 +282,7 @@ dialog.drw,dialog.keys{max-width:none}
 /* keep the end of the page clear of the site Listen player bar */
 body:has(>.ls-bar:not([hidden])){padding-bottom:200px}
 .b-ai[hidden]{display:none!important}
+/* ★ favourites */
+.badge.favb{cursor:pointer;font:inherit}.badge.favb[aria-pressed=true]{color:var(--feat);border-color:var(--feat)}
+.tc .pin[aria-pressed=true] svg{fill:currentColor;color:var(--feat)}
+.tc .tb>p:not(.snip){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
