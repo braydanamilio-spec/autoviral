@@ -22,43 +22,43 @@
       "viewport": {
         "w": 1512,
         "h": 807,
-        "dpr": 1,
+        "dpr": 2.0,
         "note": "desktop Chrome window, logged out"
       },
       "file": "ep1-context-window-docs.png",
       "focus_box": [
-        0.27,
-        0.33,
-        0.44,
-        0.67
+        0.1767,
+        0.2395,
+        0.6103,
+        0.2501
       ],
       "highlights": [
         {
           "type": "box",
           "box": [
-            0.27,
-            0.355,
-            0.44,
-            0.115
+            0.2067,
+            0.2995,
+            0.5503,
+            0.1301
           ],
           "label": "working memory",
           "text": "refers to all the text a language model can reference",
           "selector": "p"
         }
       ],
-      "captured_at": "2026-12-02",
-      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "captured_at": "2026-12-03",
+      "capture_tool": "playwright",
       "attribution": "Source: Claude Docs: Context windows - Anthropic (https://platform.claude.com/docs/en/build-with-claude/context-windows), captured 2026-12-02",
       "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
       "expires_days": 30,
       "check": {
         "status": "ok",
-        "checked_at": "2026-12-02",
-        "notes": "Page shows 'working memory' definition + turn diagram; text legible at 1512px; logged-out ('Log in' visible), no personal data, no cookie banner. Mouse cursor visible mid-page (outside focus_box)."
+        "checked_at": "2026-12-03",
+        "notes": "Playwright 2x re-capture reviewed: logged out, no personal data, no cookie banner, text-anchored highlight on the right paragraph/cell."
       },
       "image_size": {
-        "w": 1512,
-        "h": 807
+        "w": 3024,
+        "h": 1614
       },
       "anchor": {
         "text": "refers to all the text a language model can reference",
@@ -81,7 +81,7 @@
       "viewport": {
         "w": 1512,
         "h": 807,
-        "dpr": 1,
+        "dpr": 2.0,
         "note": "desktop Chrome window, logged out"
       },
       "file": "ep2-caching-pricing-docs.png",
@@ -95,29 +95,29 @@
         {
           "type": "box",
           "box": [
-            0.635,
-            0.2,
-            0.075,
-            0.3
+            0.6627,
+            0.2095,
+            0.0936,
+            0.0372
           ],
           "label": "cache hit",
           "text": "Hits and refreshes",
           "selector": "th,td,div"
         }
       ],
-      "captured_at": "2026-12-02",
-      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "captured_at": "2026-12-03",
+      "capture_tool": "playwright",
       "attribution": "Source: Claude Docs: Prompt caching - Pricing - Anthropic (https://platform.claude.com/docs/en/build-with-claude/prompt-caching), captured 2026-12-02",
       "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
       "expires_days": 14,
       "check": {
         "status": "ok",
-        "checked_at": "2026-12-02",
-        "notes": "Pricing table legible. CLAIM CHECK: 'about 90% less' is right for Haiku 5.5 (0.10->0.01) and conservative for Sonnet 5.5 ($2 -> $0.10 = 95%) / Opus 5.5 ($4 -> $0.20 = 95%); say 'up to 90% or more'. Prices are model-specific and change: expiry 14 d. No personal data, no banner."
+        "checked_at": "2026-12-03",
+        "notes": "Playwright 2x re-capture reviewed: logged out, no personal data, no cookie banner, text-anchored highlight on the right paragraph/cell."
       },
       "image_size": {
-        "w": 1512,
-        "h": 807
+        "w": 3024,
+        "h": 1614
       },
       "article": {
         "article_id": "prompt-caching-explained",
@@ -318,43 +318,43 @@
       "viewport": {
         "w": 1554,
         "h": 784,
-        "dpr": 1,
+        "dpr": 2.0,
         "note": "desktop Chrome window, logged out"
       },
       "file": "ep5-rag-contextual-retrieval.png",
       "focus_box": [
-        0.29,
-        0.5,
-        0.42,
-        0.3
+        0.2459,
+        0.5188,
+        0.4985,
+        0.3162
       ],
       "highlights": [
         {
           "type": "box",
           "box": [
-            0.31,
-            0.585,
-            0.38,
-            0.15
+            0.2759,
+            0.5788,
+            0.4385,
+            0.1962
           ],
           "label": "−49% · −67%",
           "text": "reduce the number of failed retrievals by 49%",
           "selector": "p"
         }
       ],
-      "captured_at": "2026-12-02",
-      "capture_tool": "claude-in-chrome (manual, logged-out public page)",
+      "captured_at": "2026-12-03",
+      "capture_tool": "playwright",
       "attribution": "Source: Anthropic: Introducing Contextual Retrieval - Anthropic (https://www.anthropic.com/news/contextual-retrieval), captured 2026-12-02",
       "license_note": "(c) Anthropic. Short-lived fair-use screenshot for commentary/education; not a bulk copy; credited in description; re-capture on expiry.",
       "expires_days": 30,
       "check": {
         "status": "ok",
-        "checked_at": "2026-12-02",
-        "notes": "RAG definition paragraph legible; matches 'search first, then answer'. No personal data; sticky header only has site nav."
+        "checked_at": "2026-12-03",
+        "notes": "Playwright 2x re-capture reviewed: logged out, no personal data, no cookie banner, text-anchored highlight on the right paragraph/cell."
       },
       "image_size": {
-        "w": 1554,
-        "h": 784
+        "w": 3108,
+        "h": 1568
       },
       "anchor": {
         "text": "Developers typically enhance an AI model",
