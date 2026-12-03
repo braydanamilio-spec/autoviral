@@ -20,5 +20,15 @@
  <h3>{{result}}</h3>
  <pre class="out" id="res" aria-live="polite"></pre>
  <p class="small" id="stat"></p>
+<details class="card ailive" id="aiPB"><summary>{{ai_h2}}</summary>
+ <p class="small">{{ai_note}}</p>
+ <div data-ai-no><p class="small">{{ai_need}}</p><button class="btn sm" type="button" data-keys>{{k_btn}}</button></div>
+ <div data-ai-yes hidden>
+  <label for="aiM">{{ai_model}}</label><select id="aiM"></select>
+  <div class="row"><button class="btn primary" type="button" id="aiImp">{{ai_improve}}</button><button class="btn" type="button" id="aiTry">{{ai_test}}</button><span class="small" id="aiSt" role="status"></span></div>
+  <div id="aiImpBox" hidden><h4>{{ai_improved}}</h4><pre class="out" id="aiImpOut"></pre><p class="small" id="aiImpSt"></p><div class="row"><button class="btn sm" type="button" id="aiImpCp">{{copy_prompt}}</button><button class="btn sm" type="button" id="aiImpTry">{{ai_test}}</button></div></div>
+  <div id="aiAnsBox" hidden><h4>{{ai_answer}}</h4><pre class="out" id="aiAnsOut"></pre><p class="small" id="aiAnsSt"></p></div>
+ </div>
+</details>
  <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_prompt}}</button><button class="btn" type="button" id="dl">{{download}} .txt</button><button class="btn" type="button" data-share>{{share}}</button></div>
 </section>

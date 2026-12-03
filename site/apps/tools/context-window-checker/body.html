@@ -8,6 +8,7 @@
   <div><label for="cust">{{custom}}</label><input id="cust" type="number" min="0" step="1000" inputmode="numeric" placeholder="128000"></div>
  </div>
  <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-n="3000">{{p_email}}</button><button class="chip" type="button" data-n="20000">{{p_paper}}</button><button class="chip" type="button" data-n="150000">{{p_book}}</button><button class="chip" type="button" data-n="600000">{{p_repo}}</button></div>
+ <div class="aimode" id="aiCtx" hidden><span class="small" id="aiCtxMsg" role="status"></span></div>
  <div class="kpis" aria-live="polite"><div class="kpi"><div class="v" id="kNeed">0</div><div class="k">{{k_need}}</div></div><div class="kpi"><div class="v" id="kPages">0</div><div class="k">{{k_pages}}</div></div><div class="kpi good"><div class="v" id="kFit">0</div><div class="k">{{k_fit}}</div></div></div>
  <div id="list"></div>
  <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_result}}</button><button class="btn" type="button" data-share>{{share}}</button></div>

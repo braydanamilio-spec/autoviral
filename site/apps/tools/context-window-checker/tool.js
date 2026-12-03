@@ -17,4 +17,15 @@ $('#cpy').addEventListener('click',function(){K.copy(K.t('rep_title')+'\n'+K.t('
 
 /* hand current values to the "Continue with" links */
 K.next(function(){var n=need();return {'ai-token-counter':ta.value&&ta.value.length<1200?{t:ta.value}:{},'ai-model-price-compare':{c:n}}});
+
+/* AI mode ✦: exact input tokens from Anthropic / Gemini count endpoints with the user's own key; fills the token field */
+var aiBox=$('#aiCtx'),aiMsg=$('#aiCtxMsg');
+function aiPick(p){return D&&D.models.filter(function(m){return m.p===p&&!m.dep&&K.ai&&K.ai.ok(m)})[0]}
+function aiPaint(){if(!aiBox||!K.ai)return;K.$$('[data-ac]',aiBox).forEach(function(b){b.parentNode.removeChild(b)});var n=0;
+ [['anthropic','Anthropic'],['google','Gemini']].forEach(function(x){var m=aiPick(x[0]);if(!m)return;n++;var b=document.createElement('button');b.className='btn sm';b.type='button';b.setAttribute('data-ac',x[0]);b.textContent=K.t('k_exact',{p:x[1]});aiBox.insertBefore(b,aiMsg)});
+ aiBox.hidden=!n}
+if(aiBox){window.addEventListener('apps:keys',aiPaint);K.models().then(function(){setTimeout(aiPaint)});
+ aiBox.addEventListener('click',function(e){var b=e.target.closest('[data-ac]');if(!b)return;var m=aiPick(b.getAttribute('data-ac'));if(!m)return;
+  if(!ta.value.trim()){ta.focus();aiMsg.textContent=K.t('ai_need_text');return}b.disabled=true;aiMsg.textContent=K.t('k_busy');
+  K.ai.count(m,ta.value).then(function(n){if(typeof n!=='number')throw 0;tk.value=n;run();aiMsg.textContent=K.t('k_ok')+' · '+m.n+': '+K.num(n)},function(e){aiMsg.textContent=K.ai.err(e,m)}).then(function(){b.disabled=false})})}
 })();

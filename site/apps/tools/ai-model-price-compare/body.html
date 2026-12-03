@@ -9,6 +9,16 @@
  <div class="chips" role="group" aria-label="{{provider}}"><span class="small">{{provider}}:</span><button class="chip" type="button" data-pv="all" aria-pressed="true">{{all}}</button><button class="chip" type="button" data-pv="anthropic" aria-pressed="false">Anthropic</button><button class="chip" type="button" data-pv="openai" aria-pressed="false">OpenAI</button><button class="chip" type="button" data-pv="google" aria-pressed="false">Google</button><button class="chip" type="button" data-pv="meta" aria-pressed="false">Meta</button><label class="small" style="display:inline-flex;gap:6px;margin:0 0 0 8px"><input type="checkbox" id="hid"> {{hide_dep}}</label></div>
  <div class="scroll"><table><caption class="sr">{{h1}}</caption><thead><tr><th scope="col"><button class="chip" data-s="n">{{c_model}}</button></th><th scope="col" class="n"><button class="chip" data-s="in">{{c_in}}</button></th><th scope="col" class="n"><button class="chip" data-s="out">{{c_out}}</button></th><th scope="col" class="n"><button class="chip" data-s="cr">{{c_cr}}</button></th><th scope="col" class="n"><button class="chip" data-s="ctx">{{c_ctx}}</button></th><th scope="col" class="n"><button class="chip" data-s="month">{{c_month}}</button></th><th scope="col" class="n">{{model_verified}}</th></tr></thead><tbody id="rows"></tbody></table></div>
  <div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="csv">{{dl_csv}}</button><button class="btn" type="button" data-share>{{share}}</button><button class="btn" type="button" id="cardDl">{{card_dl}}</button><button class="btn" type="button" id="cardCp">{{card_copy}}</button></div>
+<details class="card ailive" id="aiRun"><summary>{{ai_h}}</summary>
+ <p class="small">{{ai_note}}</p>
+ <div data-ai-no><p class="small">{{ai_need}}</p><button class="btn sm" type="button" data-keys>{{k_btn}}</button></div>
+ <div data-ai-yes hidden>
+  <label for="aiP">{{ai_prompt}}</label><textarea id="aiP" maxlength="4000"></textarea>
+  <div class="chips" role="group" aria-label="{{ai_pick}}" id="aiMs"><span class="small">{{ai_pick}}:</span></div>
+  <div class="row"><button class="btn primary" type="button" id="aiGo">{{ai_run}}</button><span class="small" id="aiSt" role="status"></span></div>
+  <div class="res" id="aiOut" aria-live="polite"></div>
+ </div>
+</details>
  <p class="small"><a href="{{cmp_href}}">{{cmp_more}}</a></p>
  <p class="note">{{ctx_note}}</p>
  <p class="small"><span class="badge free" id="upd"></span></p><p class="small" id="srcs"></p>

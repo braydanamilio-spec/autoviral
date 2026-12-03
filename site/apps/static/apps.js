@@ -228,3 +228,32 @@ function upd(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-nx]')
  var q=new URLSearchParams();Object.keys(p).forEach(function(k){var v=p[k];if(v!==''&&v!=null&&String(v).length<1500)q.set(k,v)});
  a.setAttribute('href',base+(String(q)?'#'+q:''))}
 ['click','auxclick','pointerdown','focusin','contextmenu'].forEach(function(t){window.addEventListener(t,upd,true)});})();
+/* AI mode ✦ shared runner: a models.json model + the user's own key (AppKit.keys). Never stores prompts or answers. */
+(function(){var K=window.AppKit;if(!K.keys)return;
+var PID={anthropic:'anthropic',google:'gemini',openai:'openai'},HOST={anthropic:'api.anthropic.com',gemini:'generativelanguage.googleapis.com',openai:'api.openai.com'};
+function pid(m){var id=m&&PID[m.p];return id&&K.keys.has(id)?id:null}
+function oid(m){var r=null;try{r=JSON.parse(localStorage.getItem('apps:keys')||'{}').openai}catch(e){}return r&&/openrouter\.ai/.test(r.base||'')?'openai/'+m.id:m.id}
+function J(r){if(!r.ok)return Promise.reject(r.status||-1);return r.json()}
+K.ai={cap:500,pid:pid,ok:function(m){return !!pid(m)},
+ any:function(){return ['anthropic','gemini','openai'].some(function(i){return K.keys.has(i)})},
+ /* run(m,prompt,{sys,max}) -> {text,i,o,ms,cost,cut} */
+ run:function(m,prompt,o){o=o||{};var id=pid(m),mx=o.max||K.ai.cap,t0=performance.now(),req;
+  if(!id)return Promise.reject(0);
+  if(id==='anthropic')req=K.keys.fetch(id,'/v1/messages',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:m.id,max_tokens:mx,system:o.sys||undefined,messages:[{role:'user',content:prompt}]})}).then(J).then(function(j){
+    return {text:(j.content||[]).filter(function(c){return c.type==='text'}).map(function(c){return c.text}).join(''),i:j.usage.input_tokens,o:j.usage.output_tokens,cut:j.stop_reason==='max_tokens'}});
+  else if(id==='gemini')req=K.keys.fetch(id,'/v1beta/models/'+encodeURIComponent(m.id)+':generateContent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],systemInstruction:o.sys?{parts:[{text:o.sys}]}:undefined,generationConfig:{maxOutputTokens:mx}})}).then(J).then(function(j){
+    var c=(j.candidates||[])[0]||{},u=j.usageMetadata||{};return {text:((c.content||{}).parts||[]).filter(function(p){return !p.thought}).map(function(p){return p.text||''}).join(''),i:u.promptTokenCount||0,o:(u.candidatesTokenCount||0)+(u.thoughtsTokenCount||0),cut:c.finishReason==='MAX_TOKENS'}});
+  else req=K.keys.fetch(id,'/chat/completions',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:oid(m),max_completion_tokens:mx,messages:(o.sys?[{role:'system',content:o.sys}]:[]).concat([{role:'user',content:prompt}])})}).then(J).then(function(j){
+    var c=(j.choices||[])[0]||{},u=j.usage||{};return {text:(c.message||{}).content||'',i:u.prompt_tokens||0,o:u.completion_tokens||0,cut:c.finish_reason==='length'}});
+  return req.then(function(r){r.ms=Math.round(performance.now()-t0);var p=K.eff?K.eff(m,r.i):m;r.cost=r.i*p.in/1e6+r.o*p.out/1e6;return r})},
+ /* exact input tokens from the provider's count endpoint (Anthropic, Gemini) */
+ count:function(m,text){var id=pid(m);
+  if(id==='anthropic')return K.keys.fetch(id,'/v1/messages/count_tokens',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:m.id,messages:[{role:'user',content:text}]})}).then(J).then(function(j){return j.input_tokens});
+  if(id==='gemini')return K.keys.fetch(id,'/v1beta/models/'+encodeURIComponent(m.id)+':countTokens',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:text}]}]})}).then(J).then(function(j){return j.totalTokens});
+  return Promise.reject(0)},
+ err:function(e,m){var id=pid(m)||PID[m&&m.p];return typeof e==='number'&&e>0?K.t('k_bad')+' ('+e+')':K.t('k_err',{host:HOST[id]||''})},
+ stat:function(r){return K.num(r.ms)+' ms · '+K.num(r.i)+' → '+K.num(r.o)+' tok · '+K.usd(r.cost)},
+ /* <details data-ai> panels: show "connect" or the live controls depending on saved keys */
+ paint:function(){[].forEach.call(document.querySelectorAll('[data-ai-yes]'),function(e){e.hidden=!K.ai.any()});[].forEach.call(document.querySelectorAll('[data-ai-no]'),function(e){e.hidden=K.ai.any()})}};
+window.addEventListener('apps:keys',K.ai.paint);if(document.readyState!=='loading')K.ai.paint();else document.addEventListener('DOMContentLoaded',K.ai.paint);
+})();

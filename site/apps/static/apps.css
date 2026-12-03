@@ -266,3 +266,13 @@ dialog.keys .btns{gap:8px}
 .nx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
 .nx .small{color:var(--dim);margin-inline-end:4px}
 .nx .chip{min-height:36px;text-decoration:none}
+/* AI mode ✦ live panels (site tokens only) */
+details.ailive{margin:16px 0 0;padding:0 16px}
+details.ailive>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600}
+details.ailive>summary::after{content:"✦";color:var(--purple)}
+details.ailive[open]{padding-bottom:16px}
+.ailive .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.ailive .res .card{padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ailive .res pre.out{max-height:260px;margin:0}
+.ailive .res .card.best{border-color:var(--acc)}
+.ailive textarea{min-height:90px}
