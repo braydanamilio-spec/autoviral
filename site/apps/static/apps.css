@@ -122,3 +122,59 @@ dialog.kb h2{margin:0 0 10px;font-size:1.15rem}dialog.kb td{border:0;padding:6px
 :root[data-theme=light] .err{background:#fff1f2;border-color:#e11d48}
 :root[data-theme=light] dialog.kb::backdrop{background:rgba(15,23,42,.35)}
 [dir=rtl] .note,[dir=rtl] main.wrap .note{border-left:0;border-right:3px solid var(--feat)}
+/* ===== /apps/ dashboard (registry-driven) ===== */
+main.wrap .dash{display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+main.wrap .dside{position:sticky;top:72px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 90px);overflow:auto;padding-bottom:12px}
+main.wrap .dside nav{display:flex;flex-direction:column;gap:2px}
+main.wrap .dside a,main.wrap .dside button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer;text-align:start}
+main.wrap .dside a:hover,main.wrap .dside button:hover{background:var(--s1);color:var(--text)}
+main.wrap .dside a[aria-current],main.wrap .dside button[aria-pressed=true]{background:var(--s2);color:var(--text);box-shadow:inset 3px 0 0 var(--acc)}
+[dir=rtl] main.wrap .dside a[aria-current],[dir=rtl] main.wrap .dside button[aria-pressed=true]{box-shadow:inset -3px 0 0 var(--acc)}
+main.wrap .dside span{flex:1;min-width:0}main.wrap .dside .n{font-size:.75rem;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
+main.wrap .dside .sh{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:14px 10px 4px;font-weight:700}
+main.wrap .dside .priv{margin:14px 10px 0;font-size:.78rem}
+main.wrap .ic{width:20px;height:20px;flex:none}
+main.wrap .dmain h1{margin-top:4px}
+main.wrap .dbar{position:sticky;top:56px;z-index:6;background:var(--bg);padding:10px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--bd);margin-bottom:12px}
+main.wrap .dq{position:relative}main.wrap .dq .qi{position:absolute;top:50%;inset-inline-start:12px;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+main.wrap .dq input{width:100%;max-width:none;padding-inline-start:40px;min-height:46px;font-size:1rem}
+main.wrap .dctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}main.wrap .dctl .chips{margin:0;flex:1}
+main.wrap .sel{display:flex;align-items:center;gap:6px;margin:0;font-size:.85rem;color:var(--muted);font-weight:600}main.wrap .sel select{width:auto;min-height:36px;padding:4px 8px}
+main.wrap .seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+main.wrap .seg button{display:grid;place-items:center;width:40px;height:36px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+main.wrap .seg button[aria-pressed=true]{background:var(--s2);color:var(--acc)}
+main.wrap .drow{margin:6px 0 18px}main.wrap .drow h2{margin:0 0 8px}
+main.wrap .dgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+main.wrap .tc{position:relative;display:flex;gap:12px;align-items:flex-start;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px 44px 14px 14px;cursor:pointer;min-height:118px;transition:border-color .15s,transform .15s}
+[dir=rtl] main.wrap .tc{padding:14px 14px 14px 44px}
+main.wrap .tc:hover,main.wrap .tc:focus-within{border-color:var(--acc)}main.wrap .tc[hidden]{display:none}
+main.wrap .tic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--s2);color:var(--acc);flex:none}
+main.wrap .tb{min-width:0;flex:1}main.wrap .tc h3{margin:0 0 4px;font-size:1rem;line-height:1.3}main.wrap .tc h3 a{color:var(--text);text-decoration:none}
+main.wrap .tc p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.45}
+main.wrap .tc .tm{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.75rem;color:var(--dim)}
+main.wrap .b{font-weight:700;border-radius:99px;padding:1px 8px;font-size:.7rem;border:1px solid}
+main.wrap .b-new{color:var(--free);border-color:currentColor}main.wrap .b-popular{color:var(--feat);border-color:currentColor}main.wrap .b-beta{color:var(--purple);border-color:currentColor}
+main.wrap .pin{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--dim);cursor:pointer}
+main.wrap .pin:hover{background:var(--s2);color:var(--text)}main.wrap .pin[aria-pressed=true]{color:var(--feat)}main.wrap .pin[aria-pressed=true] svg{fill:currentColor}
+main.wrap .dgrid[data-view=list]{grid-template-columns:1fr;gap:6px}
+main.wrap .dgrid[data-view=list] .tc{min-height:0;padding-block:10px;align-items:center}
+main.wrap .dgrid[data-view=list] .tb{display:grid;grid-template-columns:minmax(160px,1fr) 2fr auto;gap:12px;align-items:center}
+main.wrap .dgrid[data-view=list] .tc h3{margin:0}main.wrap .dgrid[data-view=list] .tm{margin:0}
+main.wrap .empty{text-align:center;padding:36px 16px;border:1px dashed var(--bd);border-radius:var(--r);color:var(--muted)}main.wrap .empty[hidden]{display:none}
+main.wrap .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:900px){
+ main.wrap .dash{grid-template-columns:1fr;gap:4px}
+ main.wrap .dside{position:static;max-height:none;overflow:visible;padding:0}
+ main.wrap .dside nav{flex-direction:row;overflow-x:auto;gap:6px;padding:4px 0 8px;scrollbar-width:none}
+ main.wrap .dside a,main.wrap .dside button{width:auto;flex:none;border:1px solid var(--bd);border-radius:99px;min-height:38px;padding:6px 12px;white-space:nowrap}
+ main.wrap .dside span{flex:none}main.wrap .dside .sh,main.wrap .dside .priv{display:none}
+ main.wrap .dside a[aria-current],main.wrap .dside button[aria-pressed=true]{box-shadow:none;border-color:var(--acc)}
+ main.wrap .dgrid[data-view=list] .tb{grid-template-columns:1fr}
+ main.wrap .dbar{top:52px}
+}
+svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main.wrap .tic svg.ic{width:22px;height:22px}
+main.wrap .dash>*{min-width:0}
+@media(max-width:900px){main.wrap .dash{grid-template-columns:minmax(0,1fr)}main.wrap .dside nav{max-width:100%}}
+/* RTL: the off-screen skip link must sit off the right edge, or it widens the page leftwards */
+html[dir=rtl] .skip{left:auto;right:-9999px}html[dir=rtl] .skip:focus{right:8px}

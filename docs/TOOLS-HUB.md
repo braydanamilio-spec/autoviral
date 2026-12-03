@@ -153,3 +153,10 @@ The news pipeline (`docs/NEWS-PIPELINE.md`) already watches provider announcemen
 - RTL: logical properties (`inset-inline-end`, `margin-inline-start`, `text-align:start`); `.note` border flips under `[dir=rtl]`. Arabic numbers use Latin digits (`ar-u-nu-latn`).
 - Checked at 375 px: no horizontal overflow (MCP generator, price compare, tokenizer TH); contrast tokens >= 4.5:1 on all surfaces in dark; light mode uses the site tokens.
 - Prices re-verified 2026-12-03 against the three official pages (all 26 match; the 2 Gemini preview rows keep 2026-12-02 because only a summary of that part of the page could be read).
+
+## Dashboard (/apps/) — registry-driven (2026-12-03)
+- `site/apps/registry.json` is the single list: id, cat, icon (Lucide key in `static/icons.json`, concept icons only, ISC licence in `static/LICENSE-lucide.txt`), tags, status (new/beta/popular), rank, added, est (seconds to result), offline, signup, optional href (cards for pages built elsewhere). It drives the dashboard, category pages, `TOOLS` (pages built), sitemap and OG list. **Add a tool = one registry entry + `tools/<id>/`.**
+- Categories: tokens, models, prompt, agents, dev, safety, create; strings `d_cat_<id>` in every language. Each has a crawlable page `/<l>/apps/c/<cat>/` with CollectionPage + ItemList JSON-LD (the hub has the full ItemList).
+- `dashboard.py` renders the layout server-side (sidebar with counts, command bar, cards); `hub/hub.js` adds fuzzy search (substring + in-order letters within a 2x window), filters (offline / no signup / new), sort (popular / newest / A–Z), grid/list toggle, pins (`apps:fav`), recently used (`apps:recent`), view prefs (`apps:dash`). All keys use the `apps:` prefix.
+- Mobile (≤900 px): sidebar becomes a horizontal chip row. RTL checked (ar) at desktop and 375 px.
+- Next waves: ⌘K palette + quick-open drawer (same-origin iframe `?embed=1`, sandboxed), continue-where-you-left-off snippets; chains between tools; PWA (versioned cache, never /admin/).

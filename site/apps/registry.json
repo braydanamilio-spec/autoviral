@@ -1,0 +1,27 @@
+{
+ "_doc": "Single source for the /apps/ dashboard, category pages, sitemap and OG list. Add a tool = one entry here + tools/<id>/ (meta.json, body.html, tool.js). Names/descriptions per language come from tools/<id>/meta.json (en, vi) and lang/<l>.json (other languages). Entries with 'href' are cards for pages built elsewhere. rank: 1 = most popular. est: seconds to a first result. icon: key in static/icons.json (Lucide, concept icons only).",
+ "categories": [
+  {"id": "tokens", "icon": "coins"},
+  {"id": "models", "icon": "scale"},
+  {"id": "prompt", "icon": "message-square-text"},
+  {"id": "agents", "icon": "bot"},
+  {"id": "dev", "icon": "wrench"},
+  {"id": "safety", "icon": "shield"},
+  {"id": "create", "icon": "clapperboard"}
+ ],
+ "tools": [
+  {"id": "ai-token-counter", "cat": "tokens", "icon": "hash", "tags": ["tokens", "count", "cost"], "status": "popular", "rank": 1, "added": "2026-12-02", "est": 5, "offline": true, "signup": false},
+  {"id": "ai-model-price-compare", "cat": "models", "icon": "scale", "tags": ["price", "api", "compare"], "status": "popular", "rank": 2, "added": "2026-12-02", "est": 10, "offline": true, "signup": false},
+  {"id": "prompt-builder", "cat": "prompt", "icon": "wand-sparkles", "tags": ["prompt", "template"], "status": "popular", "rank": 3, "added": "2026-12-02", "est": 60, "offline": true, "signup": false},
+  {"id": "prompt-caching-calculator", "cat": "tokens", "icon": "database", "tags": ["cache", "cost"], "rank": 4, "added": "2026-12-02", "est": 15, "offline": true, "signup": false},
+  {"id": "context-window-checker", "cat": "tokens", "icon": "layers", "tags": ["context", "fit"], "rank": 5, "added": "2026-12-02", "est": 5, "offline": true, "signup": false},
+  {"id": "agent-cost-estimator", "cat": "agents", "icon": "bot", "tags": ["agent", "cost", "steps"], "status": "new", "rank": 6, "added": "2026-12-03", "est": 20, "offline": true, "signup": false},
+  {"id": "mcp-config-generator", "cat": "agents", "icon": "plug", "tags": ["mcp", "config", "json"], "status": "new", "rank": 7, "added": "2026-12-03", "est": 30, "offline": true, "signup": false},
+  {"id": "claude-md-generator", "cat": "dev", "icon": "file-code", "tags": ["claude.md", "agents.md", "coding"], "rank": 8, "added": "2026-12-02", "est": 60, "offline": true, "signup": false},
+  {"id": "tokenizer-visualizer", "cat": "tokens", "icon": "puzzle", "tags": ["tokens", "temperature", "learn"], "status": "new", "rank": 9, "added": "2026-12-03", "est": 5, "offline": true, "signup": false},
+  {"id": "prompt-injection-checklist", "cat": "safety", "icon": "shield-check", "tags": ["security", "injection"], "rank": 10, "added": "2026-12-02", "est": 30, "offline": true, "signup": false},
+  {"id": "llms-txt-robots-generator", "cat": "dev", "icon": "file-text", "tags": ["llms.txt", "robots.txt", "seo"], "rank": 11, "added": "2026-12-02", "est": 45, "offline": true, "signup": false},
+  {"id": "compare", "cat": "models", "icon": "git-compare", "tags": ["vs", "compare"], "rank": 12, "added": "2026-12-02", "est": 5, "offline": true, "signup": false, "href": "/apps/compare/"},
+  {"id": "video-maker", "cat": "create", "icon": "clapperboard", "tags": ["video", "shorts"], "rank": 13, "added": "2026-11-20", "est": 120, "offline": true, "signup": false, "href": "/tools/video-maker/"}
+ ]
+}
