@@ -33,4 +33,4 @@ Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet
 
 ## Layout
 `render/` scene JSON + `render.py` (PIL → MP4, `--audio-only` flag) · `brand/` kit generator + copy · `scripts/` uploaders/OAuth/setup · `src/` TS pipeline (not runnable in sandbox) · `dashboard/` Firebase Hosting UI · `config/channels.json` · `docs/`.
-Current state and next steps: **`docs/HANDOFF.md`**.
+Current state and next steps: **`docs/HANDOFF.md`** §11. Pipeline (tool-agnostic, also for Antigravity/Gemini/Codex): **`docs/RUNBOOK.md`**, entry file `AGENTS.md`, one CLI `scripts/av.sh`.

@@ -1,0 +1,51 @@
+# RUNBOOK — the automated production pipeline (tool-agnostic)
+
+Any agent (Claude Code, Antigravity/Gemini, Codex, Cursor) or human can continue the work from this file alone.
+Read order: `AGENTS.md` → this file → `docs/HANDOFF.md` §11 (latest state) → the doc of the area you touch.
+
+## 1. What the system produces
+| Output | Where | Cadence |
+|---|---|---|
+| Long video 16:9 (~4–8 min) per channel | YouTube (5 channels) + Facebook Pages (5) | 1/day/channel |
+| Short 9:16 | YouTube Shorts + Facebook Reels | 1/day/channel |
+| Blog article (15 languages) | https://aistepguide.com | daily, gated by `publish_date` |
+| Free tools | https://aistepguide.com/apps/ | on demand |
+| Admin (owner only) | https://aistepguide.com/admin/ | always |
+Channels: pt-BR, en, de, fr, vi. Everything free tier (ElevenLabs only for hero videos, owner told first).
+
+## 2. Pipeline stages (in order) and the gate after each
+```
+topic → script JSON → [QC PRE ≥ 92] → voice (TTS) + word timestamps → render (PIL + HyperFrames visuals, sound)
+      → [QC POST ≥ 92, no critical] → store (Google Drive via Lexkite) → owner review in /admin → schedule → publish
+```
+| # | Stage | How (command / workflow) | Code / data | Gate / state |
+|---|---|---|---|---|
+| 1 | Topic + research | news-crawl/news-draft workflows (every 30 min / on demand) or `docs/BENCHMARK-TOPICS.md` | `pipeline/`, `pipeline/data/` | CONTENT-STANDARD value test |
+| 2 | Script | edit `render/long/<slug>.<lang>.json` (scenes, say, src, beats) | owner of file: `longform` | `zsh scripts/av.sh qc <slug> <lang>` → PRE ≥ 92 |
+| 3 | Silent draft (optional) | `render-long.yml` with `draft=true` (no TTS) | | owner approves visuals (`draft_silent → visual_approved`) |
+| 4 | Voice | inside `render-long.yml` job `tts` (`render/tts.py`, provider per language) | voices FINAL in HANDOFF §11 | silence = hard fail |
+| 5 | Render | `zsh scripts/av.sh render <slug> <lang> true true` (hf, sound) | `render/render_long.py`, `render/beats.py`, `render/hf_scenes/`, `render/sound/` | |
+| 6 | QC POST | job `qc-post` (loudness, ASR CER, subtitle sync, layout, visual, pacing, OCR spelling, audio mix) | `scripts/qc_post.py`, `docs/QC-GATES.md` | ≥ 92 and no critical, else `qc_failed` + fix list |
+| 7 | Store | job `store-drive` → `Lexkite Library/AutoViral/<lang>/<slug>/` | `scripts/drive_upload.py` | only if POST passed |
+| 8 | Fetch for review | `zsh scripts/av.sh fetch <runId>` → `voice-samples/review/<runId>/` (mp4, srt, qc.txt) | | |
+| 9 | Owner review | /admin → Video queue: Approve / Request changes | `dashboard/` | `final_review → approved` |
+| 10 | Schedule + publish | YouTube `scripts/yt_upload.py` (≤ 6 uploads/day, one GCP project only), Facebook `scripts/fb_reel_post.py --send`, GrabCast `publish-grabcast.yml` | `docs/YT-PUBLISH.md`, `docs/GRABCAST.md` | nothing public without owner approval |
+| 11 | Blog + site | push to `site/**` or `dashboard/**` → `site-deploy.yml` (also every 3 h for due posts) | `site/build.py`, `site/seo_audit.py` (FAIL=0) | Lighthouse ≥ 0.95 in `ci.yml` |
+States: `draft_silent → visual_approved → voiced → final_review → approved` (plus `qc_failed`).
+
+## 3. Quality rules (summary; full text CLAUDE.md + docs/CONTENT-STANDARD.md)
+QC ≥ 92 honest (never loosen thresholds) · new verifiable value, sources for every number · visual beat every 2–3 s, no still > 3 s · karaoke from real word timestamps · expert visuals (charts, code, token visualizer, icons), text ≥ 24 px · perfect spelling · brand names text-only (no third-party logos) · soft sound, never over speech · test 1 language (vi) first, scale after owner approval.
+
+## 4. How to work without conflicts
+- One owner per area (map in HANDOFF §11 "File ownership"); change another area only by asking its owner.
+- Commit only your files: `zsh scripts/av.sh push "msg" <files…>` (never `git add -A`).
+- Heavy compute only on GitHub Actions (owner's Mac overheats). Local = light scripts.
+- Poll CI lightly (≥ 60–90 s) — `gh run watch` from several shells hit the GitHub API rate limit (5,000/h) on 2026-12-03.
+- Secrets: `.env` (local, gitignored) and GitHub secrets only; repo is PUBLIC; scan runs in CI (`tests/scan_secrets.sh`). Account map with emails: local-only `docs/PRIVATE-ACCOUNTS.md`.
+- Never: accept terms, enter passwords, buy, publish publicly, or create Google Cloud projects/accounts without the owner's explicit OK.
+
+## 5. Typical day (orchestrator loop)
+1. `zsh scripts/av.sh status` — anything red? read its log, send the fix to the owning area.
+2. For each new topic: script → `av.sh qc` → `av.sh render` → `av.sh fetch` → if POST < 92 apply fix list and re-render; if ≥ 92 send to owner review.
+3. After owner approval: schedule uploads within quota; update HANDOFF §11 state in ≤ 5 lines.
+4. Site: check `site-deploy` and `ci` green; Lighthouse ≥ 0.95.
