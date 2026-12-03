@@ -247,7 +247,7 @@ def donut(sc, sid, t0):
     for i, p in enumerate(parts):
         col = p.get("color") or PAL[i % len(PAL)]
         h += f'<div class="lgi"><i style="background:{col}"></i><span>{e(p["label"])}</span><b style="color:{col}">{e(fmt(p["value"], ""))}</b></div>'
-    h += "</div>" + (f'<div class="dn-cap a-in">{e(sc["caption"])}</div>' if sc.get("caption") else "") + (f'<div class="src">Nguồn: {e(sc["src"])}</div>' if sc.get("src") else "")
+    h += "</div>" + (f'<div class="dn-cap a-in" style="top:{max(690, 300 + len(parts) * 86 + 6)}px">{e(sc["caption"])}</div>' if sc.get("caption") else "") + (f'<div class="src">Nguồn: {e(sc["src"])}</div>' if sc.get("src") else "")
     D = sc.get("_dur", 5.0); n = len(parts); step = min(.25, 1.0 / n)
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
@@ -274,7 +274,9 @@ def line(sc, sid, t0):
         col = sr.get("color") or PAL[i % len(PAL)]; pts = " ".join(f"{px(x):.1f},{py(y):.1f}" for x, y in sr["points"])
         lx, ly = sr["points"][-1]
         h += f'<polyline class="pl" pathLength="1000" points="{pts}" fill="none" stroke="{col}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/>'
-        h += f'<text class="lab" x="{min(px(lx), X1) - 10}" y="{py(ly) - 22}" text-anchor="end" fill="{col}">{e(sr["label"])}</text>'
+        if len(sc["series"]) == 1: h += f'<text class="lab" x="{min(px(lx), X1) - 10}" y="{py(ly) - 22}" text-anchor="end" fill="{col}">{e(sr["label"])}</text>'
+    if len(sc["series"]) > 1:   # several series: one legend row (end labels collided when lines end close together)
+        h += '</svg><div class="lgd a-in">' + "".join(f'<span><i style="background:{sr.get("color") or PAL[i % len(PAL)]}"></i>{e(sr["label"])}</span>' for i, sr in enumerate(sc["series"])) + '</div><svg style="display:none">'
     h += f'</svg><div class="ax-x">{e(sc.get("x_label", ""))}</div><div class="ax-y">{e(sc.get("y_label", ""))}</div>'
     if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
     D = sc.get("_dur", 5.0); step = min(1.6, D * .5 / len(sc["series"]))
@@ -338,6 +340,7 @@ CSS += """
 .lgi i{width:36px;height:36px;border-radius:10px;display:block;flex:0 0 36px}.lgi span{flex:1}.lgi b{font:900 56px BVP,sans-serif}
 .dn-cap{position:absolute;left:880px;right:110px;top:690px;font:800 40px/1.3 BVP,sans-serif;color:#facc15}
 .ln-svg{position:absolute;inset:0;width:1920px;height:1080px}.ax{font:700 36px PlexMono,monospace;fill:#9aa8c4}.lab{font:800 38px BVP,sans-serif}
+.lgd{position:absolute;right:250px;top:236px;display:flex;gap:44px;font:800 36px BVP,sans-serif;color:#e6edf7}.lgd span{display:flex;align-items:center;gap:14px}.lgd i{width:44px;height:10px;border-radius:5px;display:block}
 .ax-x{position:absolute;left:260px;right:280px;top:822px;text-align:center;font:700 34px BVP,sans-serif;color:#9aa8c4}.ax-y{position:absolute;left:-200px;top:520px;width:600px;text-align:center;transform:rotate(-90deg);font:700 34px BVP,sans-serif;color:#9aa8c4}
 .st-leg{position:absolute;left:150px;right:150px;top:560px;text-align:center}.st-total{position:absolute;right:150px;top:160px;font:700 36px BVP,sans-serif;color:#9aa8c4}.st-total b{color:#22d3ee;font-size:52px}
 .st-bar{position:absolute;left:150px;width:1620px;top:330px;height:170px;border-radius:24px;background:#141e36}

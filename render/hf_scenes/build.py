@@ -176,7 +176,7 @@ def unpremul(c, a):
     if hasattr(ImageMath, "lambda_eval"): return ImageMath.lambda_eval(f, c=c, a=a)
     return ImageMath.eval("convert(min(float(c) * 255.0 / max(float(a), 1.0), 255.0), 'L')", c=c, a=a)
 
-KIT = {"terminal": (.75, .12), "claudecode": (.7, .12), "shot": (.35, .5), "logos": (.45, .3)}   # first progress step (never an empty panel on screen), crossfade s
+KIT = {"terminal": (.75, .12), "claudecode": (.7, .12), "shot": (.35, .5), "logos": (1.0, .3)}   # first progress step (never an empty panel on screen), crossfade s
 def kit(sc, i, t0, dur, out):
     """Real-UI scene (templates/uikit.py) on the HTML timeline: the PIL panel is rendered at N progress steps (typing, tool calls,
     Ken-Burns + highlight), background keyed out so the HF grid shows through, then stepped/cross-faded by GSAP. Title + caption are HTML."""
@@ -196,7 +196,7 @@ def kit(sc, i, t0, dur, out):
         imgs += f'<img src="{fn}" alt="">'; tk = t0 + (0 if k == 0 else span * k / n)
         js += f"tl.to(s+' .kitw img:nth-child({k + 1})',{{autoAlpha:1,duration:{xf if k else .01}}},{tk:.3f});"
         if k: js += f"tl.to(s+' .kitw img:nth-child({k})',{{autoAlpha:0,duration:{xf}}},{tk + xf:.3f});"
-    cap = f'<div class="cap a-tag" style="top:812px;font-size:40px">{e(sc["caption"])}</div>' if sc.get("caption") else ""
+    cap = f'<div class="cap a-tag" style="top:auto;bottom:208px;font-size:40px;text-wrap:balance">{e(sc["caption"])}</div>' if sc.get("caption") else ""
     js += f"tl.fromTo(s+' .kitw',{{scale:1}},{{scale:1.03,duration:{dur:.2f},ease:'none'}},{t0:.3f});"   # slow push-in: the page never sits still
     return title_of(sc) + f'<div class="kitw">{imgs}</div>' + cap, js + "})();"
 
