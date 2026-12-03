@@ -30,18 +30,19 @@ for lang in B.LANGS:
         c = tool(t)
         card("tool-" + t, "AI Step Guide · " + ui["nav_apps"], c["h1"], c["card"])
     card("compare", "AI Step Guide", s["hub_h1"], s["hub_sub"])
-    for a, b in compare.PAIRS:
-        A, Bm = M[a], M[b]; vs = " %s " % s["vs"]
-        card("cmp-%s-vs-%s" % (a, b), s["in"], A["n"] + vs + Bm["n"],
-             "%s: $%s%s$%s · %s: %s%s%s" % (s["out"], A["out"], vs, Bm["out"], s["ctx"], num(A["ctx"]), vs, num(Bm["ctx"])),
-             big="$%s%s$%s" % (A["in"], vs, Bm["in"]), foot="aistepguide.com · %s %s" % (s["verified"], max(A["verified"], Bm["verified"])))
+# model-pair cards carry no words (names, prices, ISO date): one image serves all 15 languages
+for a, b in compare.PAIRS:
+    A, Bm = M[a], M[b]
+    cards.append(dict(name="cmp-%s-vs-%s" % (a, b), kicker="AI Step Guide", title="%s  ↔  %s" % (A["n"], Bm["n"]),
+                      sub="$%s · $%s   ↔   $%s · $%s   / 1M" % (A["in"], A["out"], Bm["in"], Bm["out"]),
+                      big="$%s  ↔  $%s" % (A["in"], Bm["in"]), foot="aistepguide.com · %s" % max(A["verified"], Bm["verified"]), badge="", rtl=False))
 spec = os.path.join(tempfile.gettempdir(), "og_spec.json")
 json.dump(cards, open(spec, "w", encoding="utf-8"), ensure_ascii=False)
 env = dict(os.environ, CLANG_MODULE_CACHE_PATH=os.path.join(tempfile.gettempdir(), "swift-mc"))
 subprocess.run(["swift", os.path.join(HERE, "og_render.swift"), spec, OUT], check=True, env=env)
-for c in cards:   # palette PNG: ~3x smaller, no visible loss on this flat design
+for c in cards:   # 16-colour palette PNG: flat design, keeps public/ under the size budget
     p = os.path.join(OUT, c["name"] + ".png")
-    Image.open(p).convert("RGB").quantize(colors=96, method=Image.Quantize.MEDIANCUT).save(p, optimize=True)
+    Image.open(p).convert("RGB").quantize(colors=16, method=Image.Quantize.MEDIANCUT).save(p, optimize=True)
 keep = {c["name"] + ".png" for c in cards}
 for f in os.listdir(OUT):
     if f.endswith(".png") and f not in keep: os.remove(os.path.join(OUT, f))

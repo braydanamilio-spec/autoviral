@@ -146,7 +146,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     if os.path.isdir(os.path.join(HERE, "static", "og")):
         shutil.copytree(os.path.join(HERE, "static", "og"), os.path.join(a_out, "og"))
     def og_for(key, lang):
-        for name in ("%s-%s" % (key, lang), "%s-en" % key):
+        for name in ("%s-%s" % (key, lang), key):   # per-language card, else a language-neutral one; never another language
             if os.path.exists(os.path.join(HERE, "static", "og", name + ".png")):
                 return "/apps/assets/og/%s.png" % name
         return None

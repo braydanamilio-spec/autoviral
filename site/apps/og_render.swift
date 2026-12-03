@@ -36,9 +36,7 @@ for c in cards {
     flipped.cgContext.translateBy(x: 0, y: H); flipped.cgContext.scaleBy(x: 1, y: -1)
     NSGraphicsContext.current = flipped
     hex("#0a0e1a").setFill(); NSRect(x: 0, y: 0, width: W, height: H).fill()
-    hex("#0e1a2c").setFill()
-    for x in stride(from: CGFloat(0), to: W, by: 48) { NSRect(x: x, y: 0, width: 1, height: H).fill() }
-    for y in stride(from: CGFloat(0), to: H, by: 48) { NSRect(x: 0, y: y, width: W, height: 1).fill() }
+    // flat background (no grid): keeps the 16-colour PNGs small
     hex("#22d3ee").setFill(); NSRect(x: c.rtl ? W - 14 : 0, y: 0, width: 14, height: H).fill()
     _ = text(c.kicker, 52, 30, true, "#22d3ee", c.rtl)
     var y: CGFloat = c.big == nil ? 120 : 110
@@ -47,11 +45,11 @@ for c in cards {
     _ = text(c.sub, y + 16, 30, false, "#a3b0cb", c.rtl, lines: c.big == nil ? 3 : 2)
     // footer + badge
     let bt = NSAttributedString(string: c.badge, attributes: attrs(22, false, "#4ade80", false))
-    let bw = ceil(bt.size().width) + 36
+    let bw = c.badge.isEmpty ? 0 : ceil(bt.size().width) + 36
     let bx = c.rtl ? 64 : W - 64 - bw
     let path = NSBezierPath(roundedRect: NSRect(x: bx, y: H - 84, width: bw, height: 44), xRadius: 22, yRadius: 22)
-    hex("#4ade80").setStroke(); path.lineWidth = 2; path.stroke()
-    bt.draw(at: NSPoint(x: bx + 18, y: H - 84 + (44 - bt.size().height) / 2))
+    if !c.badge.isEmpty { hex("#4ade80").setStroke(); path.lineWidth = 2; path.stroke() }
+    if !c.badge.isEmpty { bt.draw(at: NSPoint(x: bx + 18, y: H - 84 + (44 - bt.size().height) / 2)) }
     _ = text(c.foot, H - 72, 24, false, "#7d8bab", c.rtl, x: 64, w: W - 140 - bw - 24)
     NSGraphicsContext.current = nil
     try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: out + "/" + c.name + ".png"))

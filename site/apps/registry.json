@@ -23,6 +23,9 @@
   {"id": "prompt-injection-checklist", "cat": "safety", "icon": "shield-check", "tags": ["security", "injection"], "rank": 10, "added": "2026-12-02", "est": 30, "offline": true, "signup": false},
   {"id": "llms-txt-robots-generator", "cat": "dev", "icon": "file-text", "tags": ["llms.txt", "robots.txt", "seo"], "rank": 11, "added": "2026-12-02", "est": 45, "offline": true, "signup": false},
   {"id": "compare", "cat": "models", "icon": "git-compare", "tags": ["vs", "compare"], "rank": 12, "added": "2026-12-02", "est": 5, "offline": true, "signup": false, "href": "/apps/compare/"},
-  {"id": "video-maker", "cat": "video", "icon": "clapperboard", "tags": ["video", "shorts"], "rank": 13, "added": "2026-11-20", "est": 120, "offline": true, "signup": false, "href": "/tools/video-maker/"}
+  {"id": "video-maker", "cat": "video", "icon": "clapperboard", "tags": ["video", "shorts"], "rank": 13, "added": "2026-11-20", "est": 120, "offline": true, "signup": false, "href": "/tools/video-maker/"},
+  {"id": "script-to-video-studio", "cat": "video", "icon": "clapperboard", "tags": ["video", "script", "captions", "srt"], "status": "new", "rank": 14, "added": "2026-12-03", "est": 90, "offline": false, "signup": false},
+  {"id": "muse-model-compare", "cat": "video", "icon": "scale", "tags": ["muse", "meta", "compare", "open weights"], "status": "new", "rank": 15, "added": "2026-12-03", "est": 10, "offline": true, "signup": false},
+  {"id": "muse-api-request-builder", "cat": "video", "icon": "file-code", "tags": ["muse", "api", "curl", "python"], "status": "new", "rank": 16, "added": "2026-12-03", "est": 30, "offline": true, "signup": false}
  ]
 }
