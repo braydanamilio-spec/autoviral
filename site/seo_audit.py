@@ -167,7 +167,7 @@ def main():
         if not noindex and p.canon: check(p.canon == BASE + url_of(f), "canonical != own URL (%s): %s" % (p.canon, c))
         for k in ("og:title", "og:description", "og:url", "og:image", "twitter:card", "twitter:image"):
             check(k in p.meta, "missing %s: %s" % (k, c))
-        check(p.meta.get("og:image", "").startswith(BASE), "og:image not absolute: %s" % c)
+        check(p.meta.get("og:image", "").startswith((BASE, "https://media.aistepguide.com/")), "og:image not absolute: %s" % c)
         for im in p.imgs:
             check(im.get("alt") is not None and im.get("width") and im.get("height"), "img missing alt/width/height %s: %s" % (im.get("src"), c))
         ldtypes = []

@@ -43,5 +43,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "guides: real images for ${{ inputs.article }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          gh workflow run media-deploy.yml   # images live on media.aistepguide.com (Cloudflare Pages)
+          sleep 90
           gh workflow run site-deploy.yml -f force=true
         env: { GH_TOKEN: '${{ github.token }}' }

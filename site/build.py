@@ -839,7 +839,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
     if len(desc) > 155:
         desc = desc[:154].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "…"
     canon = BASE + url
-    imgu = BASE + (img or "/img/og-default.png")
+    imgu = img if (img or "").startswith("https://") else BASE + (img or "/img/og-default.png")
     hl = ""
     if len(alt) > 1:
         for l in ORDER:
@@ -972,6 +972,7 @@ def fig_html(lang, slug, n, svg, size, alt, cap):
 
 # ---------------------------------------------------------------- guide images v2 (real screenshots; scripts/guide_shots.mjs on CI)
 _GMEDIA = {}
+MEDIA_BASE = os.environ.get("MEDIA_BASE", "https://media.aistepguide.com")   # Cloudflare Pages (media-deploy.yml); "" = copy into public/ (old pilot mode)
 
 
 def guide_media(lang, slug):
@@ -983,12 +984,13 @@ def guide_media(lang, slug):
         _GMEDIA[k] = None
         if os.path.exists(mp):
             m = json.load(open(mp, encoding="utf-8"))
-            os.makedirs(os.path.join(OUT, "img", "g", k), exist_ok=True)
-            for fn in os.listdir(src):
-                if fn.endswith((".avif", ".webp", ".jpg")):
-                    shutil.copy(os.path.join(src, fn), os.path.join(OUT, "img", "g", k, fn))
-                    ALL_FILES.add("/img/g/%s/%s" % (k, fn))
-            m["base"] = "/img/g/%s/" % k
+            if not MEDIA_BASE:
+                os.makedirs(os.path.join(OUT, "img", "g", k), exist_ok=True)
+                for fn in os.listdir(src):
+                    if fn.endswith((".avif", ".webp", ".jpg")):
+                        shutil.copy(os.path.join(src, fn), os.path.join(OUT, "img", "g", k, fn))
+                        ALL_FILES.add("/img/g/%s/%s" % (k, fn))
+            m["base"] = "%s/img/g/%s/" % (MEDIA_BASE, k)
             _GMEDIA[k] = m
     return _GMEDIA[k]
 
@@ -1642,7 +1644,7 @@ def build_article(lang, a):
             % (head, " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
               "datePublished": a["date"], "dateModified": max(a.get("updated", a["date"]), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
-              "image": [BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),
+              "image": [img if (img or "").startswith("https://") else BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),
               "author": {"@type": "Organization", "name": s["team"], "url": BASE + page_url(lang, "about")},
               "publisher": {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"}},
               "wordCount": a["words"], "isAccessibleForFree": True}
