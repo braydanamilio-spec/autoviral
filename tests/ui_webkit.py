@@ -5,7 +5,7 @@
 import argparse, json, os, sys, time
 from playwright.sync_api import sync_playwright
 
-PAGES = [("vi", "/vi/guides/ai-agent-la-gi/"), ("en", "/guides/ai-agents-explained/"), ("ar", "/ar/guides/wukala-al-dhaka-al-istinai/")]
+PAGES = [("vi", "/vi/guides/ai-agent-la-gi/"), ("vi2", "/vi/guides/cach-viet-prompt-chatgpt-gemini-claude/"), ("en2", "/guides/ai-hallucinations-explained/"), ("en", "/guides/ai-agents-explained/"), ("ar", "/ar/guides/wukala-al-dhaka-al-istinai/")]
 STATE = """() => { const a = window.ASG_LISTEN_AUDIO, v = document.querySelector('.ls-voice'), b = document.querySelector('[data-listen-btn]');
   return { button: !!b && !b.hidden, disabled: !!b && b.disabled, bar: !!document.querySelector('.ls-bar:not([hidden])'),
     voice: v && v.value, options: v ? [...v.options].map(o => o.textContent).slice(0, 4) : [],
@@ -17,20 +17,29 @@ STATE = """() => { const a = window.ASG_LISTEN_AUDIO, v = document.querySelector
 
 
 def listen(pw, base, out, res):
-    for dev in ("desktop", "iphone"):
-        br = pw.webkit.launch()
-        ctx = br.new_context(**(pw.devices["iPhone 13"] if dev == "iphone" else {"viewport": {"width": 1280, "height": 800}}))
+    for eng, dev in (("webkit", "desktop"), ("webkit", "iphone"), ("chromium", "android")):
+        br = getattr(pw, eng).launch()
+        ctx = br.new_context(**(pw.devices["iPhone 13"] if dev == "iphone" else pw.devices["Pixel 7"] if dev == "android" else {"viewport": {"width": 1280, "height": 800}}))
         for lang, path in PAGES:
             p = ctx.new_page(); errs = []
             p.on("pageerror", lambda e: errs.append(str(e)[:200]))
             p.on("console", lambda m: m.type == "error" and errs.append(m.text[:200]))
-            r = {"engine": "webkit", "device": dev, "lang": lang, "url": base + path}
+            r = {"engine": eng, "device": dev, "lang": lang, "url": base + path}
             try:
                 p.goto(base + path, wait_until="networkidle", timeout=45000); p.wait_for_timeout(1500)
                 r["before"] = p.evaluate(STATE)
                 btn = p.locator("[data-listen-btn]")
                 if btn.is_visible() and btn.is_enabled():
-                    btn.click(); p.wait_for_timeout(6000); r["t1"] = p.evaluate(STATE)
+                    t0 = time.time(); btn.click()
+                    for _ in range(100):     # first-play latency: click -> audio clock moving (site voice) / speaking (Web Speech)
+                        st = p.evaluate(STATE)
+                        if (st["t"] or 0) > 0 or st["speaking"]: r["first_play_ms"] = round((time.time() - t0) * 1000); break
+                        p.wait_for_timeout(100)
+                    p.wait_for_timeout(5000); r["t1"] = p.evaluate(STATE)
+                    if r["t1"]["voice"] == "ag":   # seek to 60 % (HTTP Range through the release redirect)
+                        tgt = p.evaluate("() => { const a = window.ASG_LISTEN_AUDIO; const x = Math.floor(a.duration * 0.6); a.currentTime = x; return x }")
+                        p.wait_for_timeout(2500); sk = p.evaluate(STATE); r["seek"] = {"target": tgt, "t": sk["t"], "paused": sk["paused"], "ok": (sk["t"] or 0) >= tgt and not sk["paused"]}
+                        p.screenshot(path=os.path.join(out, "listen-%s-%s-seek.png" % (lang, dev)))
                     p.keyboard.press("l"); p.wait_for_timeout(2500); r["t2"] = p.evaluate(STATE)
                     a, b = r["t1"], r["t2"]
                     r["playing"] = bool((a["t"] or 0) > 0.5 and not a["paused"]) if a["voice"] == "ag" else a["speaking"]
