@@ -169,7 +169,7 @@ class PaceGuard:
     """Safety net for frames we do not draw ourselves (HF_VIDEO): watches the content zone with the same proxy as qc_post.pacing
     (crop y90-880 x90-1830, 96x44 grey, pixel change > 24, beat when >= 6% changed vs the last beat) and, when nothing has changed
     for HOLD s, takes a gentle camera step (zoom 1.0 <-> 1.06 on a cycling focal point, eased 0.3 s). HUD and subtitle bands stay put."""
-    HOLD, STEP, EASE = 2.6, 1.06, 0.3
+    HOLD, STEP, EASE, NAT = 2.4, 1.06, 0.3, 0.09   # NAT: a change of the HF picture itself must be >= 9% (QC counts 6%) to reset the timer: margin for codec/scaler differences
     FOC = ((960, 500), (760, 460), (1160, 540), (960, 440), (840, 560), (1080, 470))
     def __init__(self): self.reset(0.0)
     def reset(self, t):
@@ -183,7 +183,7 @@ class PaceGuard:
         s = self.z0 + (self.z1 - self.z0) * e; fx = self.f0[0] + (self.f1[0] - self.f0[0]) * e; fy = self.f0[1] + (self.f1[1] - self.f0[1]) * e
         out = apply_hf(im, s, fx, fy) if s > 1.001 else im
         px = self.proxy(out)
-        if self.anchor is None or self._changed(self.anchor, px) >= 0.06:
+        if self.anchor is None or self._changed(self.anchor, px) >= (0.06 if t - self.zt <= self.EASE + 0.05 else self.NAT):
             if DBG and self.anchor is not None: print('  guard reset t=%.2f chg=%.3f s=%.3f' % (t, self._changed(self.anchor, px), s))
             self.anchor = px; self.last = t
         elif t - self.last >= self.HOLD and scene_left > 0.9 and t - self.zt > self.EASE:   # still too long: camera step
