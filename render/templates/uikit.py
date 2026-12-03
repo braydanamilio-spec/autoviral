@@ -323,7 +323,7 @@ def shot(img, box, entry, im, p, a=1.0, reg=None, host=None):
     # Ken-Burns: whole page -> focus box (ease in-out), then a slow continuing drift so the frame never freezes
     fb = entry.get("focus_box") or [0, 0, 1, 1]; e = lambda v: v * v * (3 - 2 * v); k = e(min(1, p / .6))
     full_w = min(iw, ih * ar); tgt_w = max(full_w / 2.4, min(full_w, max(fb[2] * iw * 1.25, fb[3] * ih * 1.25 * ar)))
-    cw = math.exp(math.log(full_w) * (1 - k) + math.log(tgt_w) * k) * (1 - .04 * max(0, p - .6)); ch = cw / ar
+    cw = math.exp(math.log(full_w) * (1 - k) + math.log(tgt_w) * k) * (1 - (.14 if w > 900 else .04) * max(0, p - .6)); ch = cw / ar   # long-form: a stronger drift after the highlight (each step a visible change)
     fcx, fcy = (fb[0] + fb[2] / 2) * iw, (fb[1] + fb[3] / 2) * ih
     cxi = iw / 2 * (1 - k) + fcx * k; cyi = ch / 2 * (1 - k) + fcy * k
     cxi = min(max(cxi, cw / 2), iw - cw / 2); cyi = min(max(cyi, ch / 2), ih - ch / 2); L, T = cxi - cw / 2, cyi - ch / 2

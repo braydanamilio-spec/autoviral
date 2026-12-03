@@ -168,18 +168,18 @@ def unpremul(c, a):
     if hasattr(ImageMath, "lambda_eval"): return ImageMath.lambda_eval(f, c=c, a=a)
     return ImageMath.eval("convert(min(float(c) * 255.0 / max(float(a), 1.0), 255.0), 'L')", c=c, a=a)
 
-KIT = {"terminal": (.65, .12), "claudecode": (.55, .12), "shot": (.35, .6), "logos": (0, .3)}   # first progress step (never an empty panel on screen), crossfade s
+KIT = {"terminal": (.75, .12), "claudecode": (.7, .12), "shot": (.35, .5), "logos": (0, .3)}   # first progress step (never an empty panel on screen), crossfade s
 def kit(sc, i, t0, dur, out):
     """Real-UI scene (templates/uikit.py) on the HTML timeline: the PIL panel is rendered at N progress steps (typing, tool calls,
     Ken-Burns + highlight), background keyed out so the HF grid shows through, then stepped/cross-faded by GSAP. Title + caption are HTML."""
     from PIL import Image, ImageChops
-    p0, xf = KIT[sc["v"]]; span = max(1.4, .45 * dur if sc["v"] == "shot" else dur - 1.2); os.makedirs(os.path.join(out, "assets", "kit"), exist_ok=True)
-    n = 1 if sc["v"] == "shot" else max(2, min(10, round(span / 2.0)))   # one visible step ~every 2 s = a QC beat, not a flicker
+    p0, xf = KIT[sc["v"]]; span = max(1.4, dur - 1.2); os.makedirs(os.path.join(out, "assets", "kit"), exist_ok=True)
+    n = max(2, min(10, round(span / 2.0)))   # one visible step ~every 2 s = a QC beat (a shot steps through its Ken-Burns zoom), never a still page
     if sc["v"] == "shot" and not sc.get("caption") and sc.get("label"): sc = dict(sc, caption=sc["label"])   # text under the page: QC ignores the white page itself
     def draw(col, p):
         c = RL.Cv(Image.new("RGB", (RL.W, RL.H), col)); RL.P[sc["v"]](c, dict(sc, _html_text=True), p)
         return c.im.crop((0, 110, RL.W, 890))
-    imgs = ""; js = f"(()=>{{const s='#s{i}';tl.fromTo(s+' .kitw',{{autoAlpha:0,y:30}},{{autoAlpha:1,y:0,duration:.4,ease:'power3.out'}},{t0:.3f});"
+    imgs = ""; js = f"(()=>{{const s='#s{i}';tl.fromTo(s+' .kitw',{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},{t0:.3f});"   # short fade: a half-transparent panel reads as empty/thin text
     for k in range(n + 1):
         p = p0 + (1 - p0) * k / n; b, w = draw((0, 0, 0), p), draw((255, 255, 255), p)      # two-background matte: exact alpha for shadows/AA edges
         d = ImageChops.subtract(w, b).split(); al = ImageChops.invert(ImageChops.lighter(ImageChops.lighter(d[0], d[1]), d[2]))
@@ -189,7 +189,7 @@ def kit(sc, i, t0, dur, out):
         js += f"tl.to(s+' .kitw img:nth-child({k + 1})',{{autoAlpha:1,duration:{xf if k else .01}}},{tk:.3f});"
         if k: js += f"tl.to(s+' .kitw img:nth-child({k})',{{autoAlpha:0,duration:{xf}}},{tk + xf:.3f});"
     cap = f'<div class="cap a-tag" style="top:812px;font-size:40px">{e(sc["caption"])}</div>' if sc.get("caption") else ""
-    js += f"tl.fromTo(s+' .kitw',{{scale:1}},{{scale:1.045,duration:{dur:.2f},ease:'none'}},{t0:.3f});"   # slow push-in: the page never sits still
+    js += f"tl.fromTo(s+' .kitw',{{scale:1}},{{scale:1.03,duration:{dur:.2f},ease:'none'}},{t0:.3f});"   # slow push-in: the page never sits still
     return title_of(sc) + f'<div class="kitw">{imgs}</div>' + cap, js + "})();"
 
 def main():
