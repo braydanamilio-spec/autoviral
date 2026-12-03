@@ -4,7 +4,8 @@
 Ground truth = speech onsets after a pause: the voice track's 10 ms RMS envelope, threshold = quietest-decile level + 10 dB,
 pauses >= 150 ms; the first word after each pause should start at the pause end. For every source (current words.json from
 faster-whisper+difflib, and the CTC forced alignment of the same script words), error = |word start - onset| for the word
-whose start is nearest the onset (within 0.6 s; farther = miss). Reports median / p90 / share > 0.08 s, plus the CTC words
+whose start is nearest the onset (within 0.6 s; farther = miss). That lenient match can pick a neighbouring word, so with --ctc
+the decisive `same_word` block compares both sources on the SAME word index per third of the video (exposes cumulative drift). Reports median / p90 / share > 0.08 s, plus the CTC words
 with low acoustic confidence (likely not spoken as written: the real CER suspects).
 
 Usage: python3 scripts/eval_align.py VIDEO_OR_AUDIO WORDS.json [--lang vi] [--ctc] [--json out.json]"""
@@ -58,6 +59,14 @@ def main(argv):
         t0 = time.time(); C = align_ctc.align(a.media, a.lang, " ".join(w[0] for w in W)); rep["ctc_seconds"] = round(time.time() - t0, 1)
         rep["ctc_model"] = align_ctc.model_id(a.lang)
         rep["ctc"] = errors([c[1] for c in C], ons)
+        # same-word metric (decisive): the word at each onset is picked once (nearest start in either source), then BOTH sources'
+        # start for that same word index are compared with the onset, per third of the video (a growing offset = drift)
+        third = max(1e-6, len(pcm(a.media)) / SR / 3); sw = {}
+        for o in ons:
+            i = min(range(len(C)), key=lambda k: min(abs(C[k][1] - o), abs(W[k][1] - o)))
+            sw.setdefault(min(2, int(o // third)), []).append((C[i][1] - o, W[i][1] - o))
+        rep["same_word"] = {("first", "middle", "last")[k]: {"n": len(v), "ctc_signed_med": round(statistics.median(x for x, _y in v), 3), "whisper_signed_med": round(statistics.median(y for _x, y in v), 3),
+                            "ctc_abs_med": round(statistics.median(abs(x) for x, _y in v), 3), "whisper_abs_med": round(statistics.median(abs(y) for _x, y in v), 3)} for k, v in sorted(sw.items())}
         d = [abs(c[1] - w[1]) for c, w in zip(C, W)]
         rep["ctc_vs_whisper_start_diff"] = {"median": round(statistics.median(d), 3), "share_gt_0_08": round(sum(1 for x in d if x > 0.08) / len(d), 3)}
         low = [(c[0], c[1], c[3]) for c in C if c[3] is not None and c[3] < a.low_conf]
