@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "updated": "2026-12-03T04:50:40Z",
+ "items": [
+  {
+   "id": "context-windows.vi",
+   "slug": "context-windows",
+   "lang": "vi",
+   "title": "Cửa sổ ngữ cảnh AI thực sự hoạt động thế nào (và vì sao chat của bạn tệ dần)",
+   "stage": "qc_failed",
+   "run_id": "47012391478",
+   "qc": {
+    "post": {
+     "score": 87.1,
+     "pass": false,
+     "critical": null
+    }
+   },
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/context-windows.vi",
+    "url": "/vi/guides/vi-sao-ai-quen-sau-10-tin-nhan/",
+    "words": 3671,
+    "links_ok": 7,
+    "links_dropped": 0,
+    "example": true,
+    "updated": "2026-12-03T04:50:40Z"
+   },
+   "updated": "2026-12-03T04:50:40Z"
+  }
+ ]
+}

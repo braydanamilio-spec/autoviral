@@ -7,6 +7,11 @@
 #   zsh scripts/av.sh fetch <runId>                  # wait (1 call/90 s), print POST + fixes, save mp4 to voice-samples/review/<runId>/
 #   zsh scripts/av.sh deploy                         # force site + admin deploy
 #   zsh scripts/av.sh push "<message>" <files...>    # commit ONLY the given files, rebase with autostash, push
+#   zsh scripts/av.sh post <runId>                   # Actions: draft blog post(s) from a render-long run (QC POST >= 92 only) -> review queue
+#   zsh scripts/av.sh post local <runId> [--example]  # same from voice-samples/review/<runId>/ (light: 3-6 frame grabs)
+#   zsh scripts/av.sh post status|preview|approve|publish <slug.lang> [...]   # scripts/video_to_post.py (publish needs --yt <id> --send)
+#   zsh scripts/av.sh comment <slug.lang|videoId> [--send]   # comment hook + post link under the video (YT + FB); dry-run unless --send
+#   zsh scripts/av.sh describe <slug.lang|videoId> [--send]  # add the post link to the video descriptions; dry-run unless --send
 set -e
 cd "${0:A:h}/.."
 cmd="${1:-help}"; shift || true
@@ -21,5 +26,12 @@ case "$cmd" in
   deploy)  gh workflow run site-deploy.yml -f force=true && echo "site-deploy dispatched" ;;
   push)    msg="$1"; shift; [ $# -gt 0 ] || { echo "list the files to commit"; exit 1; }
            git add -- "$@" && git commit -qm "$msg" && git pull -q --rebase --autostash && git push -q && git log --oneline -1 ;;
-  *)       sed -n '2,10p' "$0" ;;
+  post)    sub="${1:-status}"
+           if [[ "$sub" == <-> ]]; then gh workflow run video-post.yml -f run_id="$sub" && echo "video-post dispatched for run $sub"
+           elif [ "$sub" = local ]; then run="$2"; shift 2; dir="voice-samples/review/$run"; mp4=$(ls "$dir"/*.mp4 | head -1); b=$(basename "$mp4" .mp4)
+             python3 scripts/video_to_post.py build --script "render/long/$b.json" --words "$dir/$b.words.json" --mp4 "$mp4" --thumb "$dir/$b.thumb.png" \
+               --qc "$dir/qc.txt" --run "$run" "$@"
+           else shift; python3 scripts/video_to_post.py "$sub" "$@"; fi ;;
+  comment|describe) python3 scripts/social_link.py "$cmd" "$@" ;;
+  *)       sed -n '2,15p' "$0" ;;
 esac

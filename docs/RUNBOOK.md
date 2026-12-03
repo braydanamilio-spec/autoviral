@@ -30,6 +30,7 @@ topic → script JSON → [QC PRE ≥ 92] → voice (TTS) + word timestamps → 
 | 8 | Fetch for review | `zsh scripts/av.sh fetch <runId>` → `voice-samples/review/<runId>/` (mp4, srt, qc.txt) | | |
 | 9 | Owner review | /admin → Video queue: Approve / Request changes | `dashboard/` | `final_review → approved` |
 | 10 | Schedule + publish | YouTube `scripts/yt_upload.py` (≤ 6 uploads/day, one GCP project only), Facebook `scripts/fb_reel_post.py --send`, GrabCast `publish-grabcast.yml` | `docs/YT-PUBLISH.md`, `docs/GRABCAST.md` | nothing public without owner approval |
+| 10b | Companion blog post + link comment | after QC POST ≥ 92: `video-post.yml` → draft (`draft_post`, same review item); on video approval `av.sh post approve/publish`; after both live `av.sh describe` / `av.sh comment` (dry-run unless `--send`) | `scripts/video_to_post.py`, `scripts/social_link.py`, `docs/VIDEO-POST.md` | post public only after the owner approved the video; first real comment run needs the owner's OK |
 | 11 | Blog + site | push to `site/**` or `dashboard/**` → `site-deploy.yml` (also every 3 h for due posts) | `site/build.py`, `site/seo_audit.py` (FAIL=0) | Lighthouse ≥ 0.95 in `ci.yml` |
 States: `draft_silent → visual_approved → voiced → final_review → approved` (plus `qc_failed`).
 

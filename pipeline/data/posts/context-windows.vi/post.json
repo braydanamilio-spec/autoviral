@@ -1,0 +1,118 @@
+{
+ "id": "context-windows.vi",
+ "slug": "context-windows",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-03T04:41:56Z",
+ "social": {},
+ "url_slug": "vi-sao-ai-quen-sau-10-tin-nhan",
+ "article_id": "video-context-windows",
+ "post_url": "/vi/guides/vi-sao-ai-quen-sau-10-tin-nhan/",
+ "run_id": 47012391478,
+ "qc": {
+  "post": {
+   "score": 87.1,
+   "pass": false,
+   "critical": null
+  }
+ },
+ "qc_ok": false,
+ "example": true,
+ "words": 3671,
+ "notes": [],
+ "links": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "title": "Context windows - Claude Platform Docs",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2307.03172",
+   "title": "[2307.03172] Lost in the Middle: How Language Models Use Long Contexts",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/1706.03762",
+   "title": "[1706.03762] Attention Is All You Need",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "title": "Prompt caching - Claude Platform Docs",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "title": "Context windows - Claude Platform Docs",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "title": "Prompt caching - Claude Platform Docs",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json",
+   "ok": true,
+   "status": 200,
+   "final": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json",
+   "title": "",
+   "verified": "2026-12-03"
+  }
+ ],
+ "stills": 6,
+ "align_match": 0.994,
+ "history": [
+  {
+   "at": "2026-12-03T04:41:56Z",
+   "state": "draft_post",
+   "note": "built from run 47012391478 (EXAMPLE: QC gate not passed, not publishable)"
+  },
+  {
+   "at": "2026-12-03T04:45:18Z",
+   "state": "draft_post",
+   "note": "built from run 47012391478 (EXAMPLE: QC gate not passed, not publishable)"
+  },
+  {
+   "at": "2026-12-03T04:45:49Z",
+   "state": "draft_post",
+   "note": "built from run 47012391478 (EXAMPLE: QC gate not passed, not publishable)"
+  },
+  {
+   "at": "2026-12-03T04:46:04Z",
+   "state": "draft_post",
+   "note": "built from run 47012391478 (EXAMPLE: QC gate not passed, not publishable)"
+  },
+  {
+   "at": "2026-12-03T04:46:16Z",
+   "state": "draft_post",
+   "note": "built from run 47012391478 (EXAMPLE: QC gate not passed, not publishable)"
+  },
+  {
+   "at": "2026-12-03T04:50:40Z",
+   "state": "draft_post",
+   "note": "built from run 47012391478 (EXAMPLE: QC gate not passed, not publishable)"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-03T04:50:40Z",
+ "overlay_scenes": 12
+}

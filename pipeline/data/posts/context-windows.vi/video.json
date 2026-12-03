@@ -1,0 +1,97 @@
+{
+ "id": "context-windows.vi",
+ "title": "Cửa sổ ngữ cảnh AI thực sự hoạt động thế nào (và vì sao chat của bạn tệ dần)",
+ "duration": 279.08,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Giới thiệu",
+   "end": 15.4
+  },
+  {
+   "t": 15.4,
+   "title": "Cuốn sổ nháp, không phải bộ nhớ",
+   "end": 52.6
+  },
+  {
+   "t": 52.6,
+   "title": "Token: đơn vị đo",
+   "end": 113.6
+  },
+  {
+   "t": 113.6,
+   "title": "Bên trong mô hình",
+   "end": 157.6
+  },
+  {
+   "t": 157.6,
+   "title": "Vì sao chat dài trở nên tệ",
+   "end": 217.4
+  },
+  {
+   "t": 217.4,
+   "title": "Cách làm việc cùng nó",
+   "end": 258.6
+  },
+  {
+   "t": 258.6,
+   "title": "Tóm tắt",
+   "end": 279.1
+  }
+ ],
+ "stills": [
+  {
+   "file": "still-1.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 50.1,
+   "alt": "Khung hình trong video: Bộ nhớ vs ngữ cảnh: Trí nhớ con người / Cửa sổ ngữ cảnh",
+   "caption": "Cuốn sổ nháp, không phải bộ nhớ (phút 0:50 trong video)"
+  },
+  {
+   "file": "still-2.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 95.0,
+   "alt": "Khung hình trong video: Cùng một ý, mỗi ngôn ngữ tốn bao nhiêu token? Tiếng Anh 16; Tiếng Bồ Đào Nha 18; Tiếng Đức 19; Tiếng Việt 20; Tiếng Pháp 20",
+   "caption": "Token: đơn vị đo (phút 1:35 trong video)"
+  },
+  {
+   "file": "still-3.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 121.3,
+   "alt": "Khung hình trong video: Attention: Token → Nhìn mọi token trước → Cân nhắc điều quan trọng → Tạo ra ý nghĩa",
+   "caption": "Bên trong mô hình (phút 2:01 trong video)"
+  },
+  {
+   "file": "still-4.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 183.4,
+   "alt": "Khung hình trong video: Chat ngắn vs dài: Chat ngắn, tập trung / Chat không hồi kết",
+   "caption": "Vì sao chat dài trở nên tệ (phút 3:03 trong video)"
+  },
+  {
+   "file": "still-5.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 248.1,
+   "alt": "Khung hình trong video: Gửi ít hơn nhưng tốt hơn: Dán cả tài liệu 50.000; Truy xuất 3 đoạn 1.500",
+   "caption": "Cách làm việc cùng nó (phút 4:08 trong video)"
+  },
+  {
+   "file": "still-6.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 265.8,
+   "alt": "Khung hình trong video: Tóm tắt trong 4 bước: Sổ nháp gửi lại mỗi lượt → Đo bằng token → Đầu vào + đầu ra chung → Dài thì đắt và lệch",
+   "caption": "Tóm tắt (phút 4:26 trong video)"
+  }
+ ],
+ "poster": "poster.webp",
+ "og": "thumb.jpg",
+ "youtube_id": "",
+ "upload_date": "",
+ "hreflang": "vi"
+}

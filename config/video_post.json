@@ -1,0 +1,21 @@
+{
+  "_doc": "scripts/video_to_post.py + scripts/social_link.py settings. Links in posts must resolve (HTTP 200, after redirects) to one of allow_domains (exact host or a subdomain). docs/RUNBOOK.md 'Video -> blog post'.",
+  "allow_domains": [
+    "anthropic.com", "claude.com", "claude.ai", "openai.com", "chatgpt.com", "ai.google.dev", "deepmind.google", "blog.google", "developers.google.com",
+    "cloud.google.com", "support.google.com", "gemini.google.com", "notebooklm.google", "learn.microsoft.com", "azure.microsoft.com", "github.com",
+    "docs.github.com", "githubusercontent.com", "arxiv.org", "huggingface.co", "modelcontextprotocol.io", "docs.n8n.io", "n8n.io", "python.org",
+    "pytorch.org", "developer.mozilla.org", "w3.org", "schema.org", "mistral.ai", "docs.mistral.ai", "ai.meta.com", "llama.com", "ollama.com",
+    "docs.cursor.com", "cursor.com", "nvidia.com", "aclanthology.org", "openreview.net", "nature.com", "nist.gov", "europa.eu"
+  ],
+  "utm_medium": "comment",
+  "social": {
+    "real_runs_enabled": false,
+    "owner_ok": null,
+    "_doc": "Real comments/description edits stay OFF until the owner says OK in chat for the first real run; then set real_runs_enabled=true and owner_ok='<date> chat'. Dry-run always works.",
+    "yt_comment_units": 50,
+    "yt_update_units": 50,
+    "yt_list_units": 1,
+    "yt_daily_units": 10000,
+    "yt_keep_for_upload": 1600
+  }
+}
