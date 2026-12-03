@@ -31,7 +31,7 @@ def fmt(v, unit):
 # ---------------- chart (horizontal bars) ----------------
 def chart(sc, sid, t0):
     rows = sc["bars"]; vmax = sc.get("max") or max(r["value"] for r in rows); n = len(rows)
-    X0, X1, Y0 = 560, 1700, 300; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
+    X0, X1, Y0 = 640, 1590, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
     h = f'<div class="ch-title a-in">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
     for k in range(5):
         x = X0 + (X1 - X0) * k / 4
@@ -74,7 +74,7 @@ def code(sc, sid, t0):
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
  const act=document.querySelector(s+' .act');
  q('.ty').forEach((el,i)=>{{const t={t0}+(+el.parentNode.dataset.t);tl.fromTo(el,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:Math.min(.6,{per}*.9),ease:'steps('+Math.min(40,+el.dataset.len)+')'}},t);
-   tl.to(act,{{y:i*62,duration:.3,ease:'power2.out'}},t)}});
+   tl.to(act,{{y:i*60,duration:.3,ease:'power2.out'}},t)}});
  const tend={t0}+{beat(sc, n, .5 + n * per):.2f};
  tl.fromTo(s+' .cmd',{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},tend);
  tl.fromTo(s+' .out',{{autoAlpha:0,scale:.6}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'}},tend+.4);
@@ -90,7 +90,7 @@ def tokens(sc, sid, t0):
         col = PAL[i % len(PAL)]
         h += f'<div class="chip" style="border-color:{col};background:{col}22"><b>{e(t.replace(" ", "·"))}</b><i style="color:{col}">{tid}</i></div>'
     h += f'</div><div class="tk-count a-in"><span class="tkn" data-n="{len(toks)}">0</span> token · {e(sc.get("tokenizer", ""))}</div>'
-    cap = sc.get("window", 24); fill = cap + 8
+    cap = sc.get("window", 27); fill = cap + 8
     h += f'<div class="cw-lab a-in">{icon("layers", 36, "#22d3ee")}<span>{e(sc.get("window_label", "Cửa sổ ngữ cảnh"))}</span></div><div class="cw"><div class="strip">'
     for k in range(fill): h += f'<i style="background:{PAL[k % len(PAL)]}"></i>'
     h += f'</div></div><div class="cw-out">{icon("scissors", 32, "#f85050")}<span>{e(sc.get("drop_label", "phần cũ bị đẩy ra ngoài"))}</span></div>'
@@ -115,16 +115,16 @@ html,body{margin:0;background:#0a0e1a}
 .slot{position:absolute;inset:0}.cam{position:absolute;inset:0;transform-origin:50% 50%}
 .hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;font:700 26px PlexMono,monospace}.hs{color:#facc15}.hch{color:#22d3ee;font-family:Inter,sans-serif;font-size:28px}
 .hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
-.src{position:absolute;right:110px;top:842px;font:600 24px Inter,sans-serif;color:#7c8aa8}
+.src{position:absolute;left:130px;top:254px;font:600 24px Inter,sans-serif;color:#7c8aa8}
 .sub{position:absolute;left:0;right:0;top:930px;text-align:center}.sub span{display:inline-block;background:#060912;border:2px solid #16203a;border-radius:14px;padding:8px 26px;font:700 44px Inter,sans-serif}
 /* chart */
 .ch-title,.cd-title,.tk-title{position:absolute;left:110px;top:130px;font-weight:900;font-size:62px;color:#facc15}
 .ch-panel{position:absolute;left:90px;right:90px;top:240px;height:640px;border:3px solid #1f2d4d;border-radius:28px;background:#0c1426cc}
-.ch-grid{position:absolute;top:280px;height:540px;width:2px;background:#1a2640}
+.ch-grid{position:absolute;top:300px;height:520px;width:2px;background:#1a2640}
 .ch-tick{position:absolute;top:826px;width:200px;text-align:center;font:700 26px PlexMono,monospace;color:#7c8aa8}
-.ch-lab{position:absolute;left:130px;width:410px;display:flex;align-items:center;gap:22px}
+.ch-lab{position:absolute;left:130px;width:490px;white-space:nowrap;display:flex;align-items:center;gap:22px}
 .ch-ico{flex:0 0 76px;height:76px;border:3px solid;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#0a0e1a}
-.ch-lab b{display:block;font-size:44px;font-weight:800;line-height:1.1}.ch-lab i{display:block;font-style:normal;font-size:26px;color:#7c8aa8;margin-top:4px}
+.ch-lab b{display:block;font-size:40px;font-weight:800;line-height:1.1}.ch-lab i{display:block;font-style:normal;font-size:26px;color:#7c8aa8;margin-top:4px}
 .ch-track{position:absolute;border-radius:14px;background:#141e36}
 .ch-bar{position:absolute;border-radius:14px;box-shadow:0 0 30px #22d3ee33}
 .ch-val{position:absolute;display:flex;align-items:center;font:900 52px Inter,sans-serif}
@@ -133,9 +133,9 @@ html,body{margin:0;background:#0a0e1a}
 .win{position:absolute;left:90px;top:240px;width:1020px;height:640px;border:3px solid #1f2d4d;border-radius:24px;background:#0b1122;overflow:hidden}
 .bar{height:58px;background:#111a30;display:flex;align-items:center;gap:12px;padding:0 24px;font:700 26px PlexMono,monospace;color:#7c8aa8}
 .bar i{width:18px;height:18px;border-radius:50%;background:#f85050;display:block}.bar i:nth-child(2){background:#facc15}.bar i:nth-child(3){background:#4ade80}.bar span{margin-left:14px;display:flex;align-items:center}
-.win pre{margin:0;padding:26px 0;font:700 32px/62px PlexMono,monospace;position:relative}
+.win pre{margin:0;padding:26px 0;font:700 30px/60px PlexMono,monospace;position:relative}
 .ln{display:flex;white-space:pre}.ln u{text-decoration:none;width:84px;text-align:right;padding-right:28px;color:#3b4a6b;flex:0 0 auto}
-.act{position:absolute;left:0;right:0;top:84px;height:62px;background:#22d3ee18;border-left:6px solid #22d3ee}
+.act{position:absolute;left:0;right:0;top:84px;height:60px;background:#22d3ee18;border-left:6px solid #22d3ee}
 .k{color:#f472b6}.s{color:#4ade80}.c{color:#6b7a99}.n{color:#fb923c}.f{color:#22d3ee}
 .term{position:absolute;left:1150px;right:90px;top:240px;height:640px;border:3px solid #1f2d4d;border-radius:24px;background:#060912;overflow:hidden}
 .cmd{padding:30px 34px 0;font:700 32px PlexMono,monospace;color:#4ade80}
@@ -147,10 +147,10 @@ html,body{margin:0;background:#0a0e1a}
 .chip{border:3px solid;border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;align-items:center;min-width:60px}
 .chip b{font:800 44px Inter,sans-serif;white-space:pre}.chip i{font:700 24px PlexMono,monospace;font-style:normal;margin-top:4px}
 .tk-count{position:absolute;right:110px;top:150px;font:700 34px PlexMono,monospace;color:#7c8aa8}.tkn{font:900 64px Inter,sans-serif;color:#22d3ee}
-.cw-lab{position:absolute;left:110px;top:620px;display:flex;align-items:center;gap:16px;font:800 38px Inter,sans-serif;color:#22d3ee}
-.cw{position:absolute;left:110px;width:1488px;top:690px;height:110px;border:4px solid #22d3ee;border-radius:20px;overflow:hidden;background:#0c1426}
+.cw-lab{position:absolute;left:110px;top:590px;display:flex;align-items:center;gap:16px;font:800 38px Inter,sans-serif;color:#22d3ee}
+.cw{position:absolute;left:110px;width:1700px;top:650px;height:110px;border:4px solid #22d3ee;border-radius:20px;overflow:hidden;background:#0c1426}
 .strip{position:absolute;left:12px;top:15px;display:flex;gap:12px}.strip i{display:block;width:50px;height:72px;border-radius:10px;opacity:0}
-.cw-out{position:absolute;left:1640px;right:60px;top:690px;display:flex;flex-direction:column;gap:8px;font:700 28px/1.25 Inter,sans-serif;color:#f85050}
+.cw-out{position:absolute;left:110px;right:110px;top:782px;display:flex;align-items:center;gap:14px;font:700 32px/1.25 Inter,sans-serif;color:#f85050}
 """
 
 def page(S, scenes, slot=5.0):

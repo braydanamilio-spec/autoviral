@@ -1,9 +1,125 @@
-{"lang":"vi","series":"AI TỪNG BƯỚC · DÀI 1","slot":5.0,"scenes":[
- {"v":"chart","chapter":"1/6  Cửa sổ ngữ cảnh","title":"Mỗi mô hình \"nhìn\" được bao nhiêu?","unit":"token / yêu cầu","max":1000000,
-  "bars":[{"label":"GPT-4o","sub":"OpenAI","value":128000,"icon":"message-square"},{"label":"Claude Sonnet 4","sub":"Anthropic · chuẩn","value":200000,"icon":"brain-circuit"},{"label":"Gemini 2.5 Pro","sub":"Google","value":1000000,"icon":"sparkles"}],
-  "src":"tài liệu model chính thức OpenAI · Anthropic · Google","sub":"Cửa sổ lớn hơn, nhưng không có nghĩa là nhớ tốt hơn."},
- {"v":"code","chapter":"2/6  Token: đơn vị đo","title":"Tự đếm token trong 5 dòng","file":"count_tokens.py",
-  "code":["import tiktoken","","enc = tiktoken.get_encoding(\"o200k_base\")","ids = enc.encode(\"Bạn từng dặn AI một điều, rồi nó quên mất?\")","print(len(ids))   # số token"],
-  "run":"python count_tokens.py","out":"14","out_label":"token cho 1 câu tiếng Việt (câu tiếng Anh tương đương: 10)","sub":"Máy không đọc chữ — nó đọc từng mẩu token."},
- {"v":"tokens","chapter":"2/6  Token: đơn vị đo","title":"Câu của bạn, dưới mắt AI","sentence":"\"Bạn từng dặn AI một điều, rồi nó quên mất?\"","tokenizer":"o200k_base","tokens":[["Bạn", 135386], [" từng", 101690], [" d", 272], ["ặn", 192730], [" AI", 20837], [" một", 17654], [" điều", 47450], [",", 11], [" rồi", 85694], [" nó", 21942], [" qu", 474], ["ên", 3917], [" mất", 126343], ["?", 30]],
-  "window":24,"window_label":"Cửa sổ ngữ cảnh (giới hạn)","drop_label":"phần cũ bị đẩy ra ngoài → AI \"quên\"","sub":"Khi cửa sổ đầy, phần đầu cuộc chat rơi ra ngoài."}]}
+{
+ "lang": "vi",
+ "series": "AI TỪNG BƯỚC · DÀI 1",
+ "slot": 5.0,
+ "scenes": [
+  {
+   "v": "chart",
+   "chapter": "1/6  Cửa sổ ngữ cảnh",
+   "title": "Mỗi mô hình \"nhìn\" được bao nhiêu?",
+   "unit": "token / yêu cầu",
+   "max": 1000000,
+   "bars": [
+    {
+     "label": "GPT-4o",
+     "sub": "OpenAI",
+     "value": 128000,
+     "icon": "message-square"
+    },
+    {
+     "label": "Claude Sonnet 4",
+     "sub": "Anthropic · chuẩn",
+     "value": 200000,
+     "icon": "brain-circuit"
+    },
+    {
+     "label": "Gemini 2.5 Pro",
+     "sub": "Google",
+     "value": 1000000,
+     "icon": "sparkles"
+    }
+   ],
+   "src": "tài liệu model chính thức OpenAI · Anthropic · Google",
+   "sub": "Cửa sổ lớn hơn, nhưng không có nghĩa là nhớ tốt hơn."
+  },
+  {
+   "v": "code",
+   "chapter": "2/6  Token: đơn vị đo",
+   "title": "Tự đếm token bằng tiktoken",
+   "file": "count_tokens.py",
+   "code": [
+    "import tiktoken",
+    "",
+    "enc = tiktoken.get_encoding(\"o200k_base\")",
+    "text = \"Bạn từng dặn AI một điều, rồi nó quên mất?\"",
+    "ids = enc.encode(text)",
+    "print(len(ids))   # 14",
+    "# tiếng Anh: \"You once told the AI something,",
+    "#   then it forgot?\" -> 11 token"
+   ],
+   "run": "python count_tokens.py",
+   "out": "14",
+   "out_label": "token cho câu tiếng Việt — cùng ý tiếng Anh chỉ 11 (o200k_base)",
+   "sub": "Máy không đọc chữ — nó đọc từng mẩu token."
+  },
+  {
+   "v": "tokens",
+   "chapter": "2/6  Token: đơn vị đo",
+   "title": "Câu của bạn, dưới mắt AI",
+   "sentence": "\"Bạn từng dặn AI một điều, rồi nó quên mất?\"",
+   "tokenizer": "o200k_base",
+   "tokens": [
+    [
+     "Bạn",
+     135386
+    ],
+    [
+     " từng",
+     101690
+    ],
+    [
+     " d",
+     272
+    ],
+    [
+     "ặn",
+     192730
+    ],
+    [
+     " AI",
+     20837
+    ],
+    [
+     " một",
+     17654
+    ],
+    [
+     " điều",
+     47450
+    ],
+    [
+     ",",
+     11
+    ],
+    [
+     " rồi",
+     85694
+    ],
+    [
+     " nó",
+     21942
+    ],
+    [
+     " qu",
+     474
+    ],
+    [
+     "ên",
+     3917
+    ],
+    [
+     " mất",
+     126343
+    ],
+    [
+     "?",
+     30
+    ]
+   ],
+   "window": 24,
+   "window_label": "Cửa sổ ngữ cảnh (giới hạn)",
+   "drop_label": "phần cũ bị đẩy ra ngoài → AI \"quên\"",
+   "sub": "Khi cửa sổ đầy, phần đầu cuộc chat rơi ra ngoài."
+  }
+ ]
+}
