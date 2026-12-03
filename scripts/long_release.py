@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Long-form release plan (no network, no upload): per video the final YouTube metadata + publish time, and the upload commands.
+Reads pipeline/data/review/videos.json (run_id, blog url), render/long/<slug>.<lang>.json, voice-samples/review/<run>/ (mp4, words, thumb, srt).
+Writes out/release/<slug>.<lang>.meta.json (title, description with chapters + sources + AI-voice + trademark lines, tags, publishAt).
+  python3 scripts/long_release.py --order context-windows,tokens,caching,rag,agents --start 2026-12-05 --time 19:30 --tz +07:00 --every 2
+Upload stays a separate, owner-approved step: scripts/yt_upload.py <slug> private <lang> --long --file ... --meta ... --publish-at ... [--send]."""
+import argparse, datetime, json, os, re, sys
+R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(R, "render")); sys.path.insert(0, os.path.join(R, "scripts"))
+HEAD = {"vi": ("Bài viết chi tiết", "Chương", "Nguồn"), "en": ("Full write-up", "Chapters", "Sources")}
+
+
+def mmss(t): t = int(t); return "%d:%02d:%02d" % (t // 3600, t // 60 % 60, t % 60) if t >= 3600 else "%02d:%02d" % (t // 60, t % 60)
+
+
+def chapters(S, words):
+    """[(t, title)] from the final words.json: words are concatenated per scene in flatten() order, chapter cards voice their title."""
+    from render_long import flatten
+    items = flatten(S); n = [len((s.get("vsay") or s.get("say") or "").split()) for s in items]
+    if sum(n) != len(words): return []
+    out, k = [(0.0, next((c["title"] for c in S["chapters"] if c.get("intro")), S["chapters"][0]["title"]))], 0
+    for s, c in zip(items, n):
+        if s.get("v") == "chapter" and c: out.append((max(0.0, words[k][1] - 0.3), s["title"]))
+        k += c
+    ok = len(out) >= 3 and all(b[0] - a[0] >= 10 for a, b in zip(out, out[1:]))   # YouTube: >= 3 chapters, first 00:00, each >= 10 s
+    return out if ok else []
+
+
+def disc_lines(path=None):
+    """DISC (AI-voice + trademark lines) from yt_upload.py WITHOUT importing it (its module body is the upload CLI)."""
+    import ast
+    src = open(path or os.path.join(R, "scripts", "yt_upload.py"), encoding="utf-8").read(); ns = {}
+    for node in ast.parse(src).body:
+        names = {t.id for t in getattr(node, "targets", []) if isinstance(t, ast.Name)}
+        call = isinstance(node, ast.Expr) and isinstance(node.value, ast.Call) and getattr(node.value.func, "attr", "") == "setdefault" and getattr(node.value.func.value, "id", "") == "DISC"
+        if names & {"DISC", "TM"} or call: exec(compile(ast.Module([node], []), "yt_upload.py", "exec"), ns)
+    return ns["DISC"]
+
+
+def meta(slug, lang, item, S, words, base, publish_at):
+    DISC = disc_lines()   # AI-voice line + trademark disclaimer (owner rule 2026-12-03), same text as yt_upload.py
+    h = HEAD.get(lang, HEAD["en"]); first = next((s.get("say", "") for c in S["chapters"] for s in c["scenes"] if s.get("say")), "")
+    hook = re.split(r"(?<=[.?!])\s", first.strip())[0]
+    d = [hook, ""]
+    if (item.get("post") or {}).get("url"): d += ["%s: %s%s" % (h[0], base, item["post"]["url"]), ""]
+    ch = chapters(S, words)
+    if ch: d += [h[1] + ":"] + ["%s %s" % (mmss(t), x) for t, x in ch] + [""]
+    src = [s["url"] for s in S.get("sources", []) if isinstance(s, dict) and s.get("url")][:6]
+    if src: d += [h[2] + ":"] + ["- " + u for u in src] + [""]
+    if S.get("disclosure"): d += [S["disclosure"]]
+    d += [DISC.get(lang, DISC["en"])]
+    copy = json.load(open(os.path.join(R, "brand", "channels.copy.json"), encoding="utf-8")).get(lang, {})
+    tags = [t.strip() for t in copy.get("keywords", "").split(",") if t.strip() and t.strip().lower() != "shorts"]
+    while len(",".join(tags)) > 480: tags.pop()
+    return {"slug": slug, "lang": lang, "title": S["title"][:100], "description": "\n".join(d)[:4900], "tags": tags[:15],
+            "publish_at": publish_at, "chapters": len(ch), "run_id": item.get("run_id"), "qc_post": ((item.get("qc") or {}).get("post") or {}).get("score")}
+
+
+def main(a=None):
+    p = argparse.ArgumentParser(); p.add_argument("--order", default="context-windows,tokens,caching,rag,agents"); p.add_argument("--lang", default="vi")
+    p.add_argument("--start", default="2026-12-05"); p.add_argument("--time", default="19:30"); p.add_argument("--tz", default="+07:00"); p.add_argument("--every", type=int, default=2)
+    p.add_argument("--videos", default=os.path.join(R, "pipeline", "data", "review", "videos.json"))
+    o = p.parse_args(a)
+    V = {i["id"]: i for i in json.load(open(o.videos, encoding="utf-8"))["items"]}
+    base = json.load(open(os.path.join(R, "site", "config.json"), encoding="utf-8"))["base_url"].rstrip("/")
+    t0 = datetime.datetime.fromisoformat("%sT%s:00%s" % (o.start, o.time, o.tz)); os.makedirs(os.path.join(R, "out", "release"), exist_ok=True); rows = []
+    for k, slug in enumerate(o.order.split(",")):
+        sid = "%s.%s" % (slug, o.lang); it = V.get(sid, {}); run = it.get("run_id"); d = os.path.join(R, "voice-samples", "review", str(run))
+        at = (t0 + datetime.timedelta(days=k * o.every)).isoformat()
+        ready = it.get("stage") in ("final_review", "approved") and ((it.get("qc") or {}).get("post") or {}).get("pass") and os.path.exists(os.path.join(d, sid + ".mp4"))
+        S = json.load(open(os.path.join(R, "render", "long", sid + ".json"), encoding="utf-8"))
+        wf = os.path.join(d, sid + ".words.json"); words = json.load(open(wf)) if os.path.exists(wf) else []
+        M = meta(slug, o.lang, it, S, words, base, at); mp = os.path.join(R, "out", "release", sid + ".meta.json")
+        json.dump(M, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        rows.append((slug, at, "READY" if ready else "WAITING (stage %s, run %s)" % (it.get("stage"), run), M["chapters"], M["title"]))
+        rel = lambda x: os.path.relpath(x, R)
+        print("python3 scripts/yt_upload.py %s private %s --long --file %s --meta %s --thumb %s --srt %s --publish-at %s   # add --send after owner OK"
+              % (slug, o.lang, rel(os.path.join(d, sid + ".mp4")), rel(mp), rel(os.path.join(d, sid + ".thumb.png")), rel(os.path.join(d, sid + ".srt")), at))
+    print("\n| # | slug | publish (%s) | status | chapters | title |\n|---|---|---|---|---|---|" % o.tz)
+    for k, (s, at, st, n, t) in enumerate(rows, 1): print("| %d | %s | %s | %s | %d | %s |" % (k, s, at[:16].replace("T", " "), st, n, t))
+
+
+if __name__ == "__main__": main()

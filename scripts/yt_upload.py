@@ -35,6 +35,7 @@ _send = _pop("--send", 0) is not None
 _thumb = _pop("--thumb"); _srt = _pop("--srt"); _long = _pop("--long", 0) is not None
 _sth = _pop("--set-thumb", 3); _ssr = _pop("--set-srt", 3); _qs = _pop("--quota", 0) is not None
 _st = _pop("--status", 0); _rs = _pop("--reschedule", 2); _clear = _pop("--clear", 0) is not None
+_meta = _pop("--meta"); _file = _pop("--file")   # long-form release: metadata JSON from scripts/long_release.py + the final mp4 path
 slug = sys.argv[1] if len(sys.argv) > 1 else "tokens"
 privacy = sys.argv[2] if len(sys.argv) > 2 else "private"
 only = sys.argv[3:]
@@ -208,8 +209,11 @@ for ch in cfg["channels"]:
     mp4 = f"{R}/out/{slug}.{lang}.mp4"
     if _long and os.path.exists(f"{R}/out/{slug}.{lang}.long.mp4"): mp4 = f"{R}/out/{slug}.{lang}.long.mp4"
     js = f"{R}/render/{slug}.{lang}.json"
-    if not creds(key)[2] or not os.path.exists(mp4) or not os.path.exists(js):
-        print(ch["id"], "skipped (no token/video/script)"); continue
+    if _file: mp4 = _file[0] if os.path.isabs(_file[0]) else f"{R}/{_file[0]}"
+    if _meta: js = _meta[0] if os.path.isabs(_meta[0]) else f"{R}/{_meta[0]}"
+    if not os.path.exists(mp4) or not os.path.exists(js) or (_send and not creds(key)[2]):
+        print(ch["id"], "skipped (no %s)" % ("video" if not os.path.exists(mp4) else "script/meta" if not os.path.exists(js) else "YT_REFRESH_TOKEN_" + key)); continue
+    if not creds(key)[2]: print(ch["id"], "NOTE: no YT_REFRESH_TOKEN_%s in .env/secrets: --send would skip this channel" % key)
     q = quota()
     if not can_spend(q, key, "upload"): print(ch["id"], f"quota guard: project {creds(key)[3]} at limit today, skipped"); continue
     ep = json.load(open(js)); c = copy.get(ch["id"], {})
@@ -217,6 +221,7 @@ for ch in cfg["channels"]:
     title = ep["title"].replace("#Shorts", "").strip()[:100 - len(sfx)] + sfx
     desc = f"{ep['title']}\n\n{DISC.get(lang, DISC['en'])}\n\n{c.get('bio', '')}" + ("" if _long else "\n\n#Shorts")
     tags = [t.strip() for t in c.get("keywords", "").split(",") if t.strip()][:15]
+    if _meta: desc, tags = ep["description"], ep["tags"][:15]   # chapters, sources, AI-voice + trademark lines already in the meta
     meta = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": lang.split("-")[0], "defaultAudioLanguage": lang.split("-")[0]},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     if publish_at: meta["status"]["publishAt"] = publish_at
