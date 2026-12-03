@@ -166,7 +166,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
         for t, m in metas.items():
             if not _dash.allowed(t, lang): continue
             c = L(lang, m["lang"]); names[t] = (c["name"], c["card"], c.get("kw", ""))
-            if "models" in m.get("data", []): ver[t] = mj0["updated"]
+            if "models" in m.get("data", []) and not m.get("no_ver"): ver[t] = mj0["updated"]
         names["compare"] = (ui0["cmp_card_name"], ui0["cmp_card"], ui0.get("cmp_kw", "")); ver["compare"] = mj0["updated"]
         try:  # video maker lives in site/tools (owned by another session): card only, strings read from site/strings*.json
             sv = jload(os.path.join(SITE, "strings.json")).get(lang) or {}

@@ -21,7 +21,7 @@ $('#csv').addEventListener('click',function(){var q=function(s){return '"'+Strin
 var aiSel=[],aiP=$('#aiP');
 function aiList(){return D?D.models.filter(function(m){return !m.dep&&K.ai&&K.ai.ok(m)}):[]}
 function aiChips(){var L=aiList(),box=$('#aiMs');if(!box)return;aiSel=aiSel.filter(function(id){return L.some(function(m){return m.id===id})});
- if(!aiSel.length){var seen={};L.forEach(function(m){if(!seen[m.p]&&aiSel.length<3){seen[m.p]=1;aiSel.push(m.id)}})}
+ if(!aiSel.length){var seen={};L.slice().sort(function(a,b){return (a.in+a.out)-(b.in+b.out)}).forEach(function(m){if(!seen[m.p]&&aiSel.length<3){seen[m.p]=1;aiSel.push(m.id)}})}
  var h='<span class="small">'+K.t('ai_pick')+':</span>';L.forEach(function(m){h+='<button class="chip" type="button" data-am="'+m.id+'" aria-pressed="'+(aiSel.indexOf(m.id)>-1)+'">'+esc(m.n)+'</button>'});box.innerHTML=h}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 if(aiP){aiP.value=K.t('ai_sample');window.addEventListener('apps:keys',aiChips);

@@ -276,3 +276,4 @@ details.ailive[open]{padding-bottom:16px}
 .ailive .res pre.out{max-height:260px;margin:0}
 .ailive .res .card.best{border-color:var(--acc)}
 .ailive textarea{min-height:90px}
+.ailive [hidden],.aimode[hidden]{display:none!important}
