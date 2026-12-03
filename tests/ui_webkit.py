@@ -100,7 +100,11 @@ def main():
         bad += 0 if ok else 1
         lines.append("| %s | %s | %s | %s %s |" % (r["engine"], r["device"], pg, "✅" if ok else "❌", txt))
     md = "### WebKit UI checks\n" + "\n".join(lines) + "\n"
-    print(md); s = os.environ.get("GITHUB_STEP_SUMMARY")
+    print(md)
+    rows = ["%s/%s/%s playing=%s advanced=%s seek_ok=%s first_play_ms=%s%s" % (r["engine"], r["device"], r["lang"], r.get("playing"), r.get("advanced"),
+            (r.get("seek") or {}).get("ok"), r.get("first_play_ms"), " ERROR" if r.get("error") else (" no-button" if r.get("note") else "")) for r in res if "lang" in r]
+    print("::notice title=listen results (%d failed rows)::%s" % (bad, "%0A".join(rows)))   # readable through the public check-run API
+    s = os.environ.get("GITHUB_STEP_SUMMARY")
     if s: open(s, "a").write(md)
     sys.exit(1 if bad else 0)
 

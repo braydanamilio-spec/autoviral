@@ -113,6 +113,8 @@ def main():
     os.makedirs("out", exist_ok=True); open("out/ext-links.md", "w").write(md)
     if os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(md)
     print(L[2])
+    for u in dead[:10]:   # annotation = readable through the public check-run API
+        print("::error title=dead link::%s %s on %s" % (u, res[u][1] or res[u][0], sorted(where[u])[0]))
     sys.exit(1 if dead else 0)
 
 

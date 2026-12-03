@@ -3,6 +3,9 @@ name: site-checks
 #   internal = offline file check (the same gate site-deploy runs before deploying)
 #   external = tests/ext_links.py (stdlib): HEAD->GET, 10 s, 4 workers; fails on 404/410/DNS only (weekly + on demand; never blocks a deploy)
 on:
+  push:
+    branches: [main]
+    paths: ['tests/ext_links.py', '.github/workflows/site-checks.yml']
   schedule: [{ cron: '30 5 * * 1' }]
   workflow_dispatch:
     inputs:
@@ -32,7 +35,7 @@ jobs:
           jobSummary: true
           output: lychee-internal.md
       - name: External links (weekly; fails only on 404/410/DNS, 403/429/5xx = warning) + rel lint
-        if: ${{ always() && (github.event_name == 'schedule' || inputs.external == 'true') }}
+        if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.external == 'true') }}
         run: python3 tests/ext_links.py --root site/public
       - uses: actions/upload-artifact@v4
         if: always()
