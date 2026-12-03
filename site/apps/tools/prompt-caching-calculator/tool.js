@@ -17,4 +17,7 @@ K.models().then(function(d){D=d;K.fillModels(f.mdl,d.models,d.providers);var s=K
 Object.keys(f).forEach(function(k){f[k].addEventListener('input',run)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;var q=P[b.getAttribute('data-p')];f.pre.value=q[0];f.dyn.value=q[1];f.out.value=q[2];f.calls.value=q[3];f.hit.value=q[4];run()});
 $('#cpy').addEventListener('click',function(){K.copy(rep(),this)});
+
+/* hand current values to the "Continue with" links */
+K.next(function(){return {'agent-cost-estimator':{m:f.mdl.value}}});
 })();

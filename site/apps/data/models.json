@@ -24,6 +24,13 @@
    "limits_src": "https://aistudio.google.com/docs/models",
    "verified": "2026-12-03",
    "cache_note": "Context caching has a read price plus an hourly storage fee for some models."
+  },
+  "meta": {
+   "name": "Meta (Muse)",
+   "price_src": "https://dev.meta.ai/docs/pricing-rate-limits",
+   "limits_src": "https://dev.meta.ai/docs/muse-ember",
+   "verified": "2026-12-03",
+   "cache_note": "Standard mode prices. Contributor mode (cheaper, Meta may use your content for training) is not listed. Muse Ember: a request over 200K input tokens is billed at the long-context rate in full."
   }
  },
  "models": [
@@ -406,6 +413,23 @@
    "ctx": 1048576,
    "max": 65536,
    "verified": "2026-12-02"
+  },
+  {
+   "id": "muse-ember-1.0",
+   "p": "meta",
+   "n": "Muse Ember",
+   "in": 0.1,
+   "out": 0.5,
+   "cr": 0.004,
+   "ctx": 1048576,
+   "max": 524288,
+   "long": {
+    "over": 200000,
+    "in": 0.3,
+    "out": 1.5,
+    "cr": 0.012
+   },
+   "verified": "2026-12-03"
   }
  ]
 }

@@ -23,4 +23,7 @@ if(!ids.some(function(i){return E[i].value}))fill('summary');else run();
 document.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b)fill(b.getAttribute('data-t'))});
 $('#cpy').addEventListener('click',function(){K.copy(build(),this)});
 $('#dl').addEventListener('click',function(){K.download('prompt.txt',build())});
+
+/* hand current values to the "Continue with" links */
+K.next(function(){var t=build();return {'ai-token-counter':t&&t.length<1200?{t:t}:{}}});
 })();

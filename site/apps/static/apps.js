@@ -221,3 +221,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-keys
 /* another tab or the drawer iframe changed the keys */
 window.addEventListener('storage',function(e){if(e.key===SK){try{window.dispatchEvent(new Event('apps:keys'))}catch(x){}if(dlg&&dlg.open)paint()}});
 })();
+/* "Continue with →": a tool registers K.next(fn) returning {toolId: {param: value}}; the chain links carry them in the hash */
+(function(){var K=window.AppKit,fn=null;K.next=function(f){fn=f};if(!window.addEventListener)return;
+function upd(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-nx]');if(!a)return;var base=a.getAttribute('href').split('#')[0],p={};
+ try{p=(fn&&fn()||{})[a.getAttribute('data-nx')]||{}}catch(x){}
+ var q=new URLSearchParams();Object.keys(p).forEach(function(k){var v=p[k];if(v!==''&&v!=null&&String(v).length<1500)q.set(k,v)});
+ a.setAttribute('href',base+(String(q)?'#'+q:''))}
+['click','auxclick','pointerdown','focusin','contextmenu'].forEach(function(t){window.addEventListener(t,upd,true)});})();

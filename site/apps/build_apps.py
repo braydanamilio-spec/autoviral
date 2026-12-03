@@ -207,6 +207,9 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             left = re.findall(r"\{\{(\w+)\}\}", tool_html)
             if left:
                 print("WARN %s/%s missing keys: %s" % (lang, t, sorted(set(left))))
+            nxs = [o for o in (_dash.REG_BY.get(t, {}).get("next") or []) if o in metas and _dash.allowed(o, lang)]
+            nxbar = ('<nav class="nx" aria-label="%s"><span class="small">%s</span>%s</nav>' % (esc(ui["d_next"]), esc(ui["d_next"]),
+                     "".join('<a class="chip" data-nx="%s" href="%s/apps/%s/">%s <span aria-hidden="true">%s</span></a>' % (o, PREFIX[lang], o, esc(L(lang, metas[o]["lang"])["name"]), "←" if lang in RTL else "→") for o in nxs))) if nxs else ""
             how = "".join("<li>%s</li>" % esc(x) for x in c["how"])
             faq = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in c["faq"])
             rel = ""
@@ -217,7 +220,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             body = ('<div class="xhead"><nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s</span> <span class="badge">%s</span> <button type="button" class="badge kbbtn" data-kb aria-keyshortcuts="Shift+Slash"><kbd>?</kbd> %s</button></p>'
                     '</div><noscript><p class="note">%s</p></noscript>%s<div class="xtra"><h2>%s</h2><ol>%s</ol><h2>%s</h2><p>%s</p><h2>%s</h2>%s<h2>%s</h2><ul class="related">%s</ul>%s<p class="note">%s</p></div>'
                     % (PREFIX[lang] or "/", esc(ui["home"]), PREFIX[lang], esc(ui["nav_apps"]), esc(c["name"]), esc(c["h1"]), esc(c["intro"]), esc(ui["free_badge"]), esc(ui["local_badge"]), esc(ui["kb_btn"]), esc(ui["noscript"]),
-                       tool_html, esc(ui["how_h"]), how, esc(ui["method_h"]), esc(c["method"]), esc(ui["faq_h"]), faq, esc(ui["related_h"]), rel,
+                       tool_html + nxbar, esc(ui["how_h"]), how, esc(ui["method_h"]), esc(c["method"]), esc(ui["faq_h"]), faq, esc(ui["related_h"]), rel,
                        ('<h2>%s</h2><ul class="related">%s</ul>' % (esc(ui["more_tools"]), sib)) if sib else "", esc(ui["privacy_local"])))
             url = PREFIX[lang] + "/apps/%s/" % t
             alts = {l: PREFIX[l] + "/apps/%s/" % t for l in LANGS if _dash.allowed(t, l)}

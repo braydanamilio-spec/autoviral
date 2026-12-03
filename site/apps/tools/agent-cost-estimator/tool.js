@@ -24,4 +24,7 @@ var rd=K.debounce(run,60);Object.keys(f).forEach(function(k){f[k].addEventListen
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;var q=P[b.getAttribute('data-p')];f.sys.value=q[0];f.task.value=q[1];f.steps.value=q[2];f.tool.value=q[3];f.out.value=q[4];f.runs.value=q[5];f.hit.value=q[6];f.cache.checked=true;run()});
 $('#cpy').addEventListener('click',function(){K.copy(rep(),this)});
 $('#dl').addEventListener('click',function(){K.download('agent-cost-steps.csv',['step,input_tokens,cost_usd'].concat(cur.a.steps.map(function(s){return s.i+','+s.inp+','+s.c.toFixed(6)})).join('\n'),'text/csv;charset=utf-8')});
+
+/* hand current values to the "Continue with" links */
+K.next(function(){var q=cur;if(!q||!q.o)return {};return {'prompt-caching-calculator':{m:q.m.id,pre:q.o.sys,out:q.o.out,c:Math.round(q.o.steps*Math.max(1,q.runs))}}});
 })();

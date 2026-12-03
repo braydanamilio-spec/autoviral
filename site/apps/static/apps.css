@@ -261,3 +261,8 @@ dialog.keys .btns{gap:8px}
 [data-st=saved] .dot,[data-st=busy] .dot{background:var(--feat)}[data-st=ok] .dot{background:var(--free)}[data-st=bad] .dot,[data-st=err] .dot{background:var(--bad,#fb7185)}
 .tc .b-ai{color:var(--purple);background:color-mix(in srgb,var(--purple) 14%,transparent)}
 .aimode{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+
+/* chain bar under each tool */
+.nx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
+.nx .small{color:var(--dim);margin-inline-end:4px}
+.nx .chip{min-height:36px;text-decoration:none}

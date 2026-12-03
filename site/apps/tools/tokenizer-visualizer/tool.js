@@ -15,4 +15,7 @@ draw();temp();
 ta.addEventListener('input',K.debounce(draw,80));tm.addEventListener('input',temp);
 document.addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(b){ta.value=K.t('ex'+b.getAttribute('data-x')+'_text');draw()}if(e.target.closest('[data-clear]')){ta.value='';draw();ta.focus()}});
 $('#smp').addEventListener('click',sample);
+
+/* hand current values to the "Continue with" links */
+K.next(function(){var t=ta.value,o=t.length<1200?{t:t}:{};return {'ai-token-counter':o,'context-window-checker':t.length<1200?{t:t}:{n:K.estimate(t)}}});
 })();

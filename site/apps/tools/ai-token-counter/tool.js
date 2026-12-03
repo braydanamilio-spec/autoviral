@@ -40,4 +40,7 @@ aiC.addEventListener('click',function(){var a=aiProv();if(!a||!ta.value.trim())r
   :K.keys.fetch('gemini','/v1beta/models/'+encodeURIComponent(a.m.id)+':countTokens',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:ta.value}]}]})}).then(function(r){return aiJson(r,function(j){return j.totalTokens})});
  req.then(function(n){if(typeof n!=='number')throw new Error('?');ex.value=n;var d=ex.closest('details');if(d)d.open=true;aiM.textContent=K.t('k_ok')+' · '+a.m.n;run()},function(e){aiM.textContent=typeof e==='number'?K.t('k_bad')+' ('+e+')':K.t('k_err',{host:a.id==='gemini'?'generativelanguage.googleapis.com':'api.anthropic.com'})}).then(function(){aiC.disabled=false})});
 mdl.addEventListener('change',aiPaint);window.addEventListener('apps:keys',aiPaint);K.models().then(aiPaint);
+
+/* hand current values to the "Continue with" links */
+K.next(function(){var q=cur;if(!q||!q.e)return {};return {'context-window-checker':{n:q.e.n,r:q.o},'ai-model-price-compare':{c:q.e.n+q.o},'prompt-caching-calculator':{m:q.m.id,pre:q.e.n,out:q.o,c:q.r}}});
 })();

@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(str(s), quote=True)
 REG = json.load(open(os.path.join(HERE, "registry.json"), encoding="utf-8"))
 ICONS = json.load(open(os.path.join(HERE, "static", "icons.json"), encoding="utf-8"))
+REG_BY = {t["id"]: t for t in REG["tools"]}
 CATS = [c["id"] for c in REG["categories"]]
 CAT_ICON = {c["id"]: c["icon"] for c in REG["categories"]}
 

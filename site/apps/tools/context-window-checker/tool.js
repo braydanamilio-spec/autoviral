@@ -14,4 +14,7 @@ K.models().then(function(d){D=d;var s=K.state.get();if(s.n)tk.value=s.n;if(s.r)r
 [ta,tk,rsv,cu].forEach(function(e){e.addEventListener('input',run)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b){tk.value=b.getAttribute('data-n');run()}});
 $('#cpy').addEventListener('click',function(){K.copy(K.t('rep_title')+'\n'+K.t('need_is',{n:K.num(need()+(+rsv.value||0))})+'\n'+cur.join('\n')+'\n'+location.href.split('#')[0],this)});
+
+/* hand current values to the "Continue with" links */
+K.next(function(){var n=need();return {'ai-token-counter':ta.value&&ta.value.length<1200?{t:ta.value}:{},'ai-model-price-compare':{c:n}}});
 })();

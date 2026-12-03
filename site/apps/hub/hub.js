@@ -58,9 +58,9 @@ window.addEventListener('apps:refresh',function(){rec=rd(RK,[]);if(!Array.isArra
 (function(){var K=AppKit,$=K.$,$$=K.$$,drw=$('#drw'),frm=$('#drwF'),tmo,cur='',blocked=false;if(!drw||!drw.showModal)return;
 /* if a Content-Security-Policy forbids framing, skip the drawer and open the full page instead */
 document.addEventListener('securitypolicyviolation',function(e){if(/^(frame|child)-src/.test(e.effectiveDirective||e.violatedDirective||'')){blocked=true;if(drw.open&&cur){drw.close();location.href=cur}}});
-function open(li){var href=$('h3 a',li).getAttribute('href');if(blocked){location.href=href;return}cur=href;
+function open(li,hash){var href=$('h3 a',li).getAttribute('href');if(blocked){location.href=href;return}cur=href;
  $('#drwT').textContent=li.getAttribute('data-n');frm.title=li.getAttribute('data-n');$('#drwFull').href=href;$('#drwE2').href=href;
- $('#drwL').hidden=false;$('#drwE').hidden=true;frm.classList.remove('on');frm.src=href+'?embed=1';
+ $('#drwL').hidden=false;$('#drwE').hidden=true;frm.classList.remove('on');frm.src=href+'?embed=1'+(hash||'');
  clearTimeout(tmo);tmo=setTimeout(function(){if(!frm.classList.contains('on')){$('#drwL').hidden=true;$('#drwE').hidden=false}},10000);
  drw.showModal()}
 K.quick=function(id){var li=$('#grid li.tc[data-id="'+id+'"]');if(li&&$('.qo',li)){open(li);return true}return false};
@@ -72,7 +72,7 @@ drw.addEventListener('click',function(e){if(e.target===drw)drw.close()});
 drw.addEventListener('close',function(){frm.src='about:blank';clearTimeout(tmo);try{window.dispatchEvent(new Event('apps:refresh'))}catch(x){}});
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.source!==frm.contentWindow)return;
  if(e.data.type==='apps:ready'){frm.classList.add('on');$('#drwL').hidden=true;clearTimeout(tmo)}
- else if(e.data.type==='apps:nav'){try{var u=new URL(e.data.href,location.href);if(u.origin===location.origin)location.href=u.href}catch(x){}}});
+ else if(e.data.type==='apps:nav'){try{var u=new URL(e.data.href,location.href);if(u.origin!==location.origin)return;var m=u.pathname.match(/\/apps\/([a-z0-9-]+)\/$/),li=m&&$('#grid li.tc[data-id="'+m[1]+'"]');if(li&&$('.qo',li)){open(li,u.hash);return}location.href=u.href}catch(x){}}});
 })();
 
 /* "AI mode ✦" badge on cards whose provider key is saved (AI connections) */
