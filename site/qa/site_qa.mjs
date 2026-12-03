@@ -205,4 +205,8 @@ fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 1
 fs.writeFileSync(path.join(OUT, 'summary.md'), md);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
 console.log(md);
+if (process.env.GITHUB_ACTIONS && groups.size) {   // public annotations: readable via the API without a token (artifact needs auth)
+  const lines = [...groups].sort((a, b) => b[1].length - a[1].length).map(([k, where]) => `${where.length}x ${k.slice(0, 160)} | ${[...new Set(where)].slice(0, 2).join(', ')}`);
+  for (let i = 0; i < 9 && i * 12 < lines.length; i++) console.log(`::error title=site-qa ${i + 1} (${fails.length} fails, ${groups.size} distinct)::` + lines.slice(i * 12, i * 12 + 12).join('\n').replace(/%/g, '%25').replace(/\r?\n/g, '%0A'));
+}
 process.exit(fails.length ? 1 : 0);
