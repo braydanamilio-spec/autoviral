@@ -1,0 +1,133 @@
+<section class="card tool svs" id="svs" aria-labelledby="th">
+ <h2 id="th" class="sr">{{h1}}</h2>
+ <div class="svs-stepper" role="tablist" aria-label="{{steps_l}}">
+  <button type="button" role="tab" id="st1" aria-controls="p1" aria-selected="true" data-step="1"><b>1</b> {{s1}}</button>
+  <button type="button" role="tab" id="st2" aria-controls="p2" aria-selected="false" data-step="2" tabindex="-1"><b>2</b> {{s2}}</button>
+  <button type="button" role="tab" id="st3" aria-controls="p3" aria-selected="false" data-step="3" tabindex="-1"><b>3</b> {{s3}}</button>
+  <button type="button" role="tab" id="st4" aria-controls="p4" aria-selected="false" data-step="4" tabindex="-1"><b>4</b> {{s4}}</button>
+  <button type="button" role="tab" id="st5" aria-controls="p5" aria-selected="false" data-step="5" tabindex="-1"><b>5</b> {{s5}}</button>
+ </div>
+ <div class="svs-grid">
+ <div class="svs-main">
+  <div role="tabpanel" id="p1" aria-labelledby="st1" data-panel="1">
+   <label for="topic">{{f_topic}}</label><input id="topic" maxlength="160" placeholder="{{ph_topic}}">
+   <div class="grid g2" style="gap:0 12px">
+    <div><label for="vlang">{{f_vlang}}</label><select id="vlang"></select></div>
+    <div><label for="len">{{f_len}}</label><select id="len"><option value="30">30 s</option><option value="45" selected>45 s</option><option value="60">60 s</option><option value="90">90 s</option></select></div>
+   </div>
+   <span class="lbl" id="modeL">{{f_mode}}</span>
+   <div class="chips" role="group" aria-labelledby="modeL">
+    <button class="chip" type="button" data-mode="tpl" aria-pressed="true">{{m_tpl}}</button>
+    <button class="chip" type="button" data-mode="copy" aria-pressed="false">{{m_copy}}</button>
+    <button class="chip" type="button" data-mode="key" aria-pressed="false">{{m_key}}</button>
+   </div>
+   <div class="svs-pane" data-pane="tpl">
+    <p class="small">{{tpl_help}}</p>
+    <div class="row"><button class="btn" type="button" id="bTpl">{{b_tpl}}</button><button class="btn" type="button" id="bEx">{{b_ex}}</button></div>
+   </div>
+   <div class="svs-pane" data-pane="copy" hidden>
+    <p class="small">{{copy_help}}</p>
+    <div class="row"><button class="btn" type="button" id="bPrompt">{{b_prompt}}</button></div>
+    <label for="paste">{{f_paste}}</label><textarea id="paste" style="min-height:90px" placeholder="{&quot;scenes&quot;: [...]}"></textarea>
+    <div class="row"><button class="btn" type="button" id="bPaste">{{b_paste}}</button></div>
+   </div>
+   <div class="svs-pane" data-pane="key" hidden>
+    <div class="grid g2" style="gap:0 12px">
+     <div><label for="gmodel">{{f_model}}</label><input id="gmodel" value="gemini-3.8-flash" spellcheck="false" autocomplete="off"></div>
+     <div><label for="gkey">{{f_key}}</label><input id="gkey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"></div>
+    </div>
+    <label class="svs-ck"><input type="checkbox" id="consent"> {{f_consent}}</label>
+    <label class="svs-ck"><input type="checkbox" id="remember"> {{f_remember}}</label>
+    <p class="note">{{key_note}} <a href="https://aistudio.google.com/apikey" rel="noopener">aistudio.google.com/apikey</a> · <a href="https://aistudio.google.com/docs/pricing" rel="noopener">{{key_price}}</a></p>
+    <div class="row"><button class="btn" type="button" id="bGen" disabled>{{b_gen}}</button><button class="btn sm" type="button" id="bForget">{{b_forget}}</button></div>
+   </div>
+   <p class="small" id="genMsg" role="status" aria-live="polite"></p>
+   <label for="script">{{f_script}}</label>
+   <textarea id="script" spellcheck="true" style="min-height:240px"></textarea>
+   <details class="small"><summary>{{syn_h}}</summary><pre class="out svs-syn">{{syn}}</pre></details>
+  </div>
+  <div role="tabpanel" id="p2" aria-labelledby="st2" data-panel="2" hidden>
+   <div class="kpis" aria-live="polite">
+    <div class="kpi feat"><div class="v" id="kDur">0 s</div><div class="k">{{k_dur}}</div></div>
+    <div class="kpi"><div class="v" id="kSc">0</div><div class="k">{{k_sc}}</div></div>
+    <div class="kpi"><div class="v" id="kBeat">0</div><div class="k">{{k_beat}}</div></div>
+    <div class="kpi good"><div class="v" id="kGap">0 s</div><div class="k">{{k_gap}}</div></div>
+   </div>
+   <h3 class="svs-h">{{plan_h}}</h3>
+   <ol class="svs-scenes" id="scenes"></ol>
+   <h3 class="svs-h">{{chk_h}}</h3>
+   <ul class="svs-chk" id="chk"></ul>
+  </div>
+  <div role="tabpanel" id="p3" aria-labelledby="st3" data-panel="3" hidden>
+   <label for="voice">{{f_voice}}</label><select id="voice"><option value="">{{v_none}}</option></select>
+   <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="bCal">{{b_cal}}</button></div>
+   <label for="speed">{{f_speed}} <output id="speedV">1.0×</output></label><input id="speed" type="range" min="0.8" max="1.3" step="0.05" value="1">
+   <label for="audio">{{f_audio}}</label><input id="audio" type="file" accept="audio/*"><p class="small" id="audInfo"></p>
+   <p class="note">{{voice_note}}</p>
+  </div>
+  <div role="tabpanel" id="p4" aria-labelledby="st4" data-panel="4" hidden>
+   <span class="lbl" id="aspL">{{f_aspect}}</span><div class="chips" role="group" aria-labelledby="aspL"><button class="chip" type="button" data-asp="v" aria-pressed="true">9:16</button><button class="chip" type="button" data-asp="h" aria-pressed="false">16:9</button></div>
+   <label for="qual">{{f_qual}}</label><select id="qual"><option value="720">720p</option><option value="1080">1080p</option></select>
+   <label class="svs-ck"><input type="checkbox" id="caps" checked> {{f_caps}}</label>
+   <label class="svs-ck"><input type="checkbox" id="mark" checked> {{f_mark}}</label>
+   <p class="small">{{prev_help}}</p>
+  </div>
+  <div role="tabpanel" id="p5" aria-labelledby="st5" data-panel="5" hidden>
+   <div class="row">
+    <button class="btn primary" type="button" id="bRender">{{b_render}}</button>
+    <button class="btn" type="button" id="bSrt">{{b_srt}}</button>
+    <button class="btn" type="button" id="bJson">{{b_json}}</button>
+    <button class="btn" type="button" data-share>{{share}}</button>
+   </div>
+   <div id="rbox" hidden><progress id="rprog" max="1" value="0" style="width:100%"></progress><p class="small" id="rmsg" role="status" aria-live="polite"></p></div>
+   <p id="dl" class="small"></p>
+   <p class="note">{{honest}}</p>
+  </div>
+  <div class="row svs-nav"><button class="btn sm" type="button" id="bBack">{{b_prev}}</button><button class="btn sm" type="button" id="bNext">{{b_next}}</button></div>
+ </div>
+ <aside class="svs-side" aria-label="{{cv_l}}">
+  <div class="svs-stage"><canvas id="cv" width="720" height="1280" role="img" aria-label="{{cv_l}}"></canvas></div>
+  <div class="row svs-ctl">
+   <button class="btn sm" type="button" id="bPlay" aria-pressed="false">{{b_play}}</button>
+   <input id="seek" type="range" min="0" max="1000" value="0" aria-label="{{seek_l}}">
+   <output id="tNow" class="small">0:00</output>
+  </div>
+  <div class="svs-tl" id="tl" aria-label="{{tl_l}}" title="{{tl_l}}"></div>
+ </aside>
+ </div>
+</section>
+<style>
+main.wrap .svs-stepper{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}
+main.wrap .svs-stepper button{flex:1 0 auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--bd);background:var(--inp);color:var(--muted);font:600 .9rem/1 inherit;cursor:pointer;white-space:nowrap}
+main.wrap .svs-stepper button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--s2);color:var(--text);font-size:.8rem}
+main.wrap .svs-stepper button:hover{color:var(--text)}
+main.wrap .svs-stepper button[aria-selected=true]{color:var(--text);border-color:var(--acc);background:var(--s2)}
+main.wrap .svs-stepper button[aria-selected=true] b{background:var(--acc);color:var(--onacc)}
+main.wrap .svs-stepper button.done b{background:var(--free);color:var(--onacc)}
+main.wrap .svs-grid{display:grid;gap:18px}
+@media(min-width:900px){main.wrap .svs-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}main.wrap .svs-side{position:sticky;top:76px;align-self:start}}
+main.wrap .svs-ck{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400;color:var(--text)}
+main.wrap .svs-h{font-size:1rem;margin:1.2em 0 .4em}
+main.wrap .svs-nav{justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--bd)}
+main.wrap .svs-stage{background:var(--code);border:1px solid var(--bd);border-radius:12px;display:grid;place-items:center;padding:8px}
+main.wrap .svs-stage canvas{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;border-radius:8px}
+main.wrap .svs-ctl{margin-top:8px;flex-wrap:nowrap;align-items:center}main.wrap .svs-ctl input{flex:1;min-width:0}
+main.wrap .svs-ctl output{font-variant-numeric:tabular-nums;min-width:4ch}
+main.wrap .svs-tl{position:relative;height:36px;margin-top:6px;border-radius:8px;background:var(--inp);border:1px solid var(--bd);overflow:hidden;cursor:pointer}
+main.wrap .svs-tl i{position:absolute;top:0;bottom:0;border-inline-end:1px solid var(--bd);background:var(--s1)}main.wrap .svs-tl i:nth-child(even){background:var(--s2)}
+main.wrap .svs-tl i.on{box-shadow:inset 0 -3px 0 var(--acc)}
+main.wrap .svs-tl u{position:absolute;top:6px;width:2px;height:10px;margin-left:-1px;background:var(--feat);text-decoration:none;pointer-events:none}
+main.wrap .svs-tl s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--acc);text-decoration:none;pointer-events:none}
+main.wrap .svs-scenes{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+main.wrap .svs-scenes li{background:var(--inp);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;cursor:pointer}
+main.wrap .svs-scenes li:hover,main.wrap .svs-scenes li.on{border-color:var(--acc)}
+main.wrap .svs-scenes .hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.82rem;color:var(--muted)}main.wrap .svs-scenes .hd b{color:var(--text)}
+main.wrap .svs-scenes .tx{margin:4px 0 6px;font-size:.92rem;color:var(--text)}
+main.wrap .svs-scenes .bt{display:flex;flex-wrap:wrap;gap:4px}
+main.wrap .svs-scenes .bt span,main.wrap .svs-scenes .vt{font-size:.75rem;border:1px solid var(--bd);border-radius:99px;padding:1px 8px;color:var(--muted)}
+main.wrap .svs-scenes .vt{color:var(--acc);border-color:var(--acc)}
+main.wrap .svs-chk{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px;font-size:.88rem}
+main.wrap .svs-chk li{padding-inline-start:26px;position:relative}main.wrap .svs-chk li::before{position:absolute;inset-inline-start:0;font-weight:800}
+main.wrap .svs-chk li.ok::before{content:"✓";color:var(--free)}main.wrap .svs-chk li.warn::before{content:"!";color:var(--feat)}
+main.wrap .svs-syn{white-space:pre-wrap;font-size:.82rem}
+</style>

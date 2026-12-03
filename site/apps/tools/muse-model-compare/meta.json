@@ -1,0 +1,234 @@
+{
+ "cat": "models",
+ "data": [
+  "models"
+ ],
+ "related": [
+  "compare",
+  "tokens",
+  "context"
+ ],
+ "see_also": [
+  "muse-api-request-builder",
+  "ai-model-price-compare",
+  "script-to-video-studio"
+ ],
+ "lang": {
+  "en": {
+   "name": "Muse Model Compare",
+   "card": "Meta's Muse models vs Claude, GPT and Gemini: price, context, open weights, licence. Sourced.",
+   "title": "Muse vs Claude, GPT, Gemini: Price & Licence Compare",
+   "h1": "Muse model compare: Muse vs Claude, GPT and Gemini",
+   "desc": "Compare Meta's Muse Spark, Wonder, Ember, Glimmer and Spark Open with Claude, GPT and Gemini: cost for your workload, context, open weights, licence.",
+   "intro": "Meta's Muse family is confusing: some models are on an API, two are open weights under different licences, one is a coding product and one is an app. This table puts every Muse model next to Claude, GPT and Gemini, prices your own workload, and links each number to Meta's or the provider's official page.",
+   "kw": "muse meta muse spark muse wonder muse ember muse glimmer spark open meta model api llama compare price open weights licence",
+   "how": [
+    "Pick a workload preset or type your tokens per request and requests per day.",
+    "Filter: Muse only, open weights, hosted API, or 1M+ context; tick 'All' to add every Claude, GPT and Gemini model.",
+    "Read the table: it is sorted by monthly cost; the cheapest hosted model is highlighted.",
+    "Check the family cards and notes for what a price cannot show (Contributor mode, licences, previews).",
+    "Copy the table as Markdown, download the CSV or share the link."
+   ],
+   "method": "Monthly cost = (input tokens x input price + output tokens x output price) / 1,000,000 x requests per day x 30, at list prices for text on the standard tier. Long-context prices switch on when one request's input is above the model's threshold (for example Muse Ember above 200K input tokens) and scheduled price changes apply from their date. Muse numbers come from Meta's Model API docs (pricing, model pages) and Meta's announcement posts; Claude, GPT and Gemini numbers come from the same verified file as our price compare. Models that do not fit the context window are marked. Open-weight models have no Meta price. Not modelled: batch discounts, caching beyond cached-read list prices, quality, speed and regional availability.",
+   "faq": [
+    [
+     "Is Muse open source?",
+     "Two members are open weights: Muse Glimmer (30B, Apache 2.0) and Muse Spark Open (816B mixture-of-experts, Muse Model License with conditions). Muse Spark, Wonder and Ember are closed and served through Meta's Model API."
+    ],
+    [
+     "What is Contributor mode?",
+     "A cheaper Muse Spark price on the Model API in exchange for letting Meta use your prompts and outputs to train future models. Standard mode content is not used for training."
+    ],
+    [
+     "Is Muse Code a model?",
+     "No. Muse Code is Meta's terminal coding agent. It runs Muse Spark, Muse Wonder and Muse Ember."
+    ],
+    [
+     "Is Muse Video available?",
+     "No. As of the verified date Meta has only shown Muse Video as a preview; it is not on the Model API."
+    ],
+    [
+     "How often are the numbers checked?",
+     "At least every 14 days and whenever Meta announces a change. The verified date is shown under the table."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "So sánh mô hình Muse",
+   "card": "Các mô hình Muse của Meta so với Claude, GPT, Gemini: giá, ngữ cảnh, trọng số mở, giấy phép. Có nguồn.",
+   "title": "Muse so với Claude, GPT, Gemini: giá và giấy phép",
+   "h1": "So sánh mô hình Muse với Claude, GPT và Gemini",
+   "desc": "So sánh Muse Spark, Wonder, Ember, Glimmer và Spark Open của Meta với Claude, GPT, Gemini: chi phí theo nhu cầu, ngữ cảnh, trọng số mở, giấy phép.",
+   "intro": "Họ Muse của Meta khá rối: vài mô hình có API, hai mô hình mở trọng số với giấy phép khác nhau, một là sản phẩm lập trình và một là ứng dụng. Bảng này đặt mọi mô hình Muse cạnh Claude, GPT và Gemini, tính chi phí theo nhu cầu của bạn, và dẫn mỗi con số về trang chính thức của Meta hoặc nhà cung cấp.",
+   "kw": "muse meta muse spark muse wonder muse ember muse glimmer spark open meta model api so sánh giá trọng số mở giấy phép",
+   "how": [
+    "Chọn kiểu sử dụng có sẵn hoặc nhập số token mỗi yêu cầu và số yêu cầu mỗi ngày.",
+    "Lọc: chỉ Muse, trọng số mở, có API, hoặc ngữ cảnh từ 1 triệu; bật 'Tất cả' để thêm mọi mô hình Claude, GPT và Gemini.",
+    "Đọc bảng: xếp theo chi phí mỗi tháng; mô hình có API rẻ nhất được tô sáng.",
+    "Xem thẻ họ Muse và ghi chú cho những gì giá không thể hiện (Contributor, giấy phép, bản thử nghiệm).",
+    "Sao chép bảng dạng Markdown, tải CSV hoặc chia sẻ đường link."
+   ],
+   "method": "Chi phí mỗi tháng = (token vào x giá vào + token ra x giá ra) / 1.000.000 x số yêu cầu mỗi ngày x 30, theo giá niêm yết cho văn bản ở gói tiêu chuẩn. Giá ngữ cảnh dài được áp dụng khi đầu vào của một yêu cầu vượt ngưỡng của mô hình (ví dụ Muse Ember trên 200K token đầu vào), và thay đổi giá đã lên lịch áp dụng từ ngày hiệu lực. Số liệu Muse lấy từ tài liệu Model API của Meta (trang giá, trang mô hình) và bài công bố của Meta; số liệu Claude, GPT, Gemini lấy từ cùng tệp dữ liệu đã kiểm tra của công cụ so sánh giá. Mô hình không đủ cửa sổ ngữ cảnh được đánh dấu. Mô hình trọng số mở không có giá của Meta. Chưa tính: giảm giá batch, bộ nhớ đệm ngoài giá đọc cache, chất lượng, tốc độ và khu vực hỗ trợ.",
+   "faq": [
+    [
+     "Muse có phải mã nguồn mở không?",
+     "Hai mô hình có trọng số mở: Muse Glimmer (30B, Apache 2.0) và Muse Spark Open (816B mixture-of-experts, giấy phép Muse Model License có điều kiện). Muse Spark, Wonder và Ember là mô hình đóng, dùng qua Model API của Meta."
+    ],
+    [
+     "Chế độ Contributor là gì?",
+     "Mức giá Muse Spark rẻ hơn trên Model API, đổi lại Meta được dùng câu lệnh và kết quả của bạn để huấn luyện mô hình sau. Nội dung ở chế độ Standard không bị dùng để huấn luyện."
+    ],
+    [
+     "Muse Code có phải mô hình không?",
+     "Không. Muse Code là tác tử lập trình chạy trong terminal của Meta, dùng Muse Spark, Muse Wonder và Muse Ember."
+    ],
+    [
+     "Muse Video đã dùng được chưa?",
+     "Chưa. Tính tới ngày kiểm tra, Meta mới giới thiệu Muse Video ở dạng xem trước; chưa có trên Model API."
+    ],
+    [
+     "Số liệu được kiểm tra bao lâu một lần?",
+     "Ít nhất 14 ngày một lần và mỗi khi Meta công bố thay đổi. Ngày kiểm tra hiện dưới bảng."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "presets": "Workload",
+   "p_chat": "Chatbot",
+   "p_rag": "Long documents (RAG)",
+   "p_agent": "Coding agent",
+   "p_bulk": "High volume",
+   "f_in": "Input tokens per request",
+   "f_out": "Output tokens per request",
+   "f_rpd": "Requests per day",
+   "filters": "Show",
+   "f_muse": "Muse only",
+   "f_open": "Open weights",
+   "f_api": "Hosted API",
+   "f_m1": "1M+ context",
+   "f_all": "All Claude, GPT and Gemini models",
+   "k_best": "Cheapest hosted per month",
+   "k_muse": "Cheapest Muse per month",
+   "k_open": "Open-weight options",
+   "t_cap": "Muse, Claude, GPT and Gemini models sorted by monthly cost for your workload",
+   "c_model": "Model",
+   "c_access": "Access",
+   "c_lic": "Weights / licence",
+   "c_ctx": "Context (tokens)",
+   "c_price": "$ in / out per 1M",
+   "c_month": "Per month (30 days)",
+   "c_rel": "Released",
+   "a_api": "API",
+   "a_preview": "API (preview)",
+   "a_open": "Open weights",
+   "a_closed": "Closed",
+   "a_self": "Self-host",
+   "a_train": "prompts used for training",
+   "no_fit": "Does not fit",
+   "empty": "No model matches these filters.",
+   "u_general": "general",
+   "u_agents": "agents, coding",
+   "u_volume": "sub-agents, high volume",
+   "u_device": "on-device agents",
+   "u_selfhost": "self-hosted, 1M context",
+   "copy_md": "Copy as Markdown",
+   "download_csv": "Download CSV",
+   "fam_h": "The Muse family at a glance",
+   "notes_h": "What the table does not show",
+   "st_api": "Meta Model API",
+   "st_open": "Open weights",
+   "st_product": "Product",
+   "st_app": "Consumer app",
+   "st_preview": "Not released",
+   "no_date": "date not stated by Meta",
+   "src": "Official source",
+   "fam_spark": "First Muse model. Public API since version 1.1 (2026-07-09); 1.3 is the current version, also in the Meta AI app.",
+   "fam_image": "Image generation and editing. API price {p} per generated image; also in Meta AI, Instagram and WhatsApp.",
+   "fam_glimmer": "30B open-weight model for on-device agents, Apache 2.0 licence, not hosted by Meta.",
+   "fam_code": "A terminal coding agent (beta, macOS and Linux), not a model. Runs Spark, Wonder and Ember.",
+   "fam_agent": "Personal AI agent app powered by Muse Spark (US first, then more countries). No API.",
+   "fam_wonder": "Hosted Muse model for agentic coding and long-running agents. API in preview.",
+   "fam_sparkopen": "816B mixture-of-experts open-weight model (~42B active) under the Muse Model License, served by third-party hosts.",
+   "fam_ember": "Efficient, low-cost model for sub-agents and high volume. Price rises when a request has more than 200K input tokens.",
+   "fam_transcribe": "Speech to text on the Model API, {p} per audio hour.",
+   "fam_video": "Shown as a preview only. Not available on the API or to the public yet.",
+   "n_contrib": "Contributor mode makes Muse Spark much cheaper, but Meta may use your prompts and outputs to train future models. Standard mode is not used for training.",
+   "n_ember": "Muse Ember costs more for the whole request when input is above 200K tokens; rows marked * use that price.",
+   "n_open": "Open-weight rows have no Meta price: cost depends on your hardware or the host you pick. Muse Spark Open requires a \"Built with Muse Spark Open\" notice, and large hosted services need a separate agreement.",
+   "n_api": "Model API limits per team and model: {rpm} requests and {tpm} tokens per minute for Spark, Wonder and Ember; web search grounding adds {s} per 1,000 queries.",
+   "n_video": "Not compared: batch discounts, caching beyond list cached-read prices, quality and speed. Prices are list prices for text, standard tier.",
+   "verified": "Verified {d}",
+   "rep_title": "Muse vs Claude, GPT and Gemini: monthly cost for {i} input + {o} output tokens x {r} requests/day (aistepguide.com)"
+  },
+  "vi": {
+   "presets": "Kiểu sử dụng",
+   "p_chat": "Chatbot",
+   "p_rag": "Tài liệu dài (RAG)",
+   "p_agent": "Tác tử lập trình",
+   "p_bulk": "Khối lượng lớn",
+   "f_in": "Token đầu vào mỗi yêu cầu",
+   "f_out": "Token đầu ra mỗi yêu cầu",
+   "f_rpd": "Số yêu cầu mỗi ngày",
+   "filters": "Hiển thị",
+   "f_muse": "Chỉ Muse",
+   "f_open": "Trọng số mở",
+   "f_api": "Có API",
+   "f_m1": "Ngữ cảnh từ 1 triệu",
+   "f_all": "Tất cả mô hình Claude, GPT và Gemini",
+   "k_best": "Rẻ nhất (có API) mỗi tháng",
+   "k_muse": "Muse rẻ nhất mỗi tháng",
+   "k_open": "Lựa chọn trọng số mở",
+   "t_cap": "Mô hình Muse, Claude, GPT và Gemini xếp theo chi phí mỗi tháng cho nhu cầu của bạn",
+   "c_model": "Mô hình",
+   "c_access": "Cách dùng",
+   "c_lic": "Trọng số / giấy phép",
+   "c_ctx": "Ngữ cảnh (token)",
+   "c_price": "$ vào / ra mỗi 1 triệu",
+   "c_month": "Mỗi tháng (30 ngày)",
+   "c_rel": "Ra mắt",
+   "a_api": "API",
+   "a_preview": "API (thử nghiệm)",
+   "a_open": "Trọng số mở",
+   "a_closed": "Đóng",
+   "a_self": "Tự triển khai",
+   "a_train": "câu lệnh được dùng để huấn luyện",
+   "no_fit": "Không vừa",
+   "empty": "Không có mô hình nào khớp bộ lọc.",
+   "u_general": "đa dụng",
+   "u_agents": "tác tử, lập trình",
+   "u_volume": "tác tử phụ, khối lượng lớn",
+   "u_device": "tác tử trên thiết bị",
+   "u_selfhost": "tự triển khai, ngữ cảnh 1 triệu",
+   "copy_md": "Sao chép dạng Markdown",
+   "download_csv": "Tải CSV",
+   "fam_h": "Toàn cảnh họ Muse",
+   "notes_h": "Những gì bảng chưa thể hiện",
+   "st_api": "Meta Model API",
+   "st_open": "Trọng số mở",
+   "st_product": "Sản phẩm",
+   "st_app": "Ứng dụng",
+   "st_preview": "Chưa phát hành",
+   "no_date": "Meta chưa công bố ngày",
+   "src": "Nguồn chính thức",
+   "fam_spark": "Mô hình Muse đầu tiên. Có API công khai từ bản 1.1 (2026-07-09); bản hiện tại là 1.3, có cả trong ứng dụng Meta AI.",
+   "fam_image": "Tạo và sửa ảnh. Giá API {p} cho mỗi ảnh tạo ra; có trong Meta AI, Instagram và WhatsApp.",
+   "fam_glimmer": "Mô hình trọng số mở 30B cho tác tử trên thiết bị, giấy phép Apache 2.0, Meta không cung cấp qua API.",
+   "fam_code": "Tác tử lập trình chạy trong terminal (beta, macOS và Linux), không phải mô hình. Chạy Spark, Wonder và Ember.",
+   "fam_agent": "Ứng dụng tác tử AI cá nhân chạy bằng Muse Spark (ra mắt ở Mỹ trước, rồi thêm các nước). Không có API.",
+   "fam_wonder": "Mô hình Muse có API dành cho lập trình kiểu tác tử và tác tử chạy dài. API đang thử nghiệm.",
+   "fam_sparkopen": "Mô hình trọng số mở 816B kiểu mixture-of-experts (~42B tham số hoạt động), giấy phép Muse Model License, chạy qua các nhà cung cấp bên thứ ba.",
+   "fam_ember": "Mô hình tiết kiệm, giá thấp cho tác tử phụ và khối lượng lớn. Giá tăng khi một yêu cầu có hơn 200K token đầu vào.",
+   "fam_transcribe": "Chuyển giọng nói thành chữ trên Model API, {p} mỗi giờ âm thanh.",
+   "fam_video": "Mới chỉ giới thiệu bản xem trước. Chưa có trên API và chưa mở cho công chúng.",
+   "n_contrib": "Chế độ Contributor làm Muse Spark rẻ hơn nhiều, nhưng Meta có thể dùng câu lệnh và kết quả của bạn để huấn luyện mô hình sau. Chế độ Standard không bị dùng để huấn luyện.",
+   "n_ember": "Muse Ember tính giá cao hơn cho cả yêu cầu khi đầu vào vượt 200K token; các dòng có dấu * dùng mức giá đó.",
+   "n_open": "Dòng trọng số mở không có giá của Meta: chi phí tùy phần cứng hoặc nhà cung cấp bạn chọn. Muse Spark Open yêu cầu ghi \"Built with Muse Spark Open\", và dịch vụ lớn cần thỏa thuận riêng với Meta.",
+   "n_api": "Giới hạn Model API theo nhóm và theo mô hình: {rpm} yêu cầu và {tpm} token mỗi phút cho Spark, Wonder và Ember; tìm kiếm web cộng thêm {s} cho mỗi 1.000 truy vấn.",
+   "n_video": "Chưa so sánh: giảm giá batch, bộ nhớ đệm ngoài giá đọc cache niêm yết, chất lượng và tốc độ. Giá là giá niêm yết cho văn bản, gói tiêu chuẩn.",
+   "verified": "Kiểm tra ngày {d}",
+   "rep_title": "Muse so với Claude, GPT và Gemini: chi phí mỗi tháng cho {i} token vào + {o} token ra x {r} yêu cầu/ngày (aistepguide.com)"
+  }
+ }
+}

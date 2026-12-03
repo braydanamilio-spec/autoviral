@@ -1,0 +1,180 @@
+{
+ "cat": "dev",
+ "data": [],
+ "related": [
+  "tokens",
+  "prompts",
+  "agents"
+ ],
+ "see_also": [
+  "muse-model-compare",
+  "agent-cost-estimator",
+  "ai-token-counter"
+ ],
+ "lang": {
+  "en": {
+   "name": "Muse API Request Builder",
+   "card": "Build correct Meta Model API calls for Muse: Responses, Chat Completions or Messages, with cost.",
+   "title": "Muse API Request Builder: curl, Python, Node",
+   "h1": "Muse API request builder",
+   "desc": "Write a correct Meta Model API request for Muse Spark, Wonder or Ember in curl, Python or Node.js, with the right fields per protocol and a cost estimate.",
+   "intro": "Meta's Model API speaks three formats, and each names the same setting differently: max_output_tokens, max_completion_tokens or max_tokens; instructions, a developer message or system. Pick a protocol and model, write your prompt, and get server-side code that uses the right names, plus warnings for values Meta rejects and the cost per call.",
+   "kw": "muse api meta model api muse spark api request curl python node responses chat completions messages openai compatible anthropic compatible reasoning effort",
+   "how": [
+    "Pick a protocol: Responses (Meta's main one), Chat Completions (OpenAI-compatible) or Messages (Anthropic-compatible).",
+    "Pick a Muse model and type the system prompt and user message.",
+    "Set max output tokens, and optionally temperature, reasoning effort and streaming.",
+    "Read the warnings: they flag values Meta rejects or changes, and Contributor-mode data use.",
+    "Copy the curl, Python, Node.js or JSON code and run it on your server with MODEL_API_KEY set."
+   ],
+   "method": "The builder maps each setting to the field name Meta documents for that protocol (dev.meta.ai protocols and API reference pages, verified on the date shown): Responses uses instructions, input, max_output_tokens (16 or more), temperature and reasoning.effort; Chat Completions uses developer and user messages, max_completion_tokens and reasoning_effort; Messages uses system, messages, a required max_tokens, temperature clamped to 0–1, and thinking adaptive with output_config.effort. All three use Authorization: Bearer with your key. Input tokens are a rough estimate from the text (no Muse tokenizer is public); the cost uses Meta's list prices with the full output limit, so it is an upper bound per call. Not covered: tools and function calling, images and files, structured output, web search grounding and batch.",
+   "faq": [
+    [
+     "Can I call the Muse API from a web page?",
+     "Meta advises against it: keys in browser or mobile code are visible to users. Call it from your server and let your page talk to your server."
+    ],
+    [
+     "Which protocol should I use?",
+     "Responses is the format Meta's own examples use. Pick Chat Completions or Messages if you already use the OpenAI or Anthropic SDKs; change only the base URL and key."
+    ],
+    [
+     "Does the Messages endpoint need x-api-key?",
+     "No. Meta's docs show Authorization: Bearer for all three protocols, including Messages."
+    ],
+    [
+     "Why does a small max token limit cut my answer?",
+     "Reasoning tokens count towards the output limit, and Muse Spark reasons at high effort by default. Raise the limit or lower the effort."
+    ],
+    [
+     "Is the cost exact?",
+     "No. It uses an estimated input token count and assumes the whole output limit is used, so real calls usually cost less."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Tạo lệnh gọi Muse API",
+   "card": "Tạo lệnh gọi Meta Model API cho Muse đúng chuẩn: Responses, Chat Completions hoặc Messages, kèm chi phí.",
+   "title": "Tạo lệnh gọi Muse API: curl, Python, Node",
+   "h1": "Tạo lệnh gọi Muse API",
+   "desc": "Viết lệnh gọi Meta Model API đúng chuẩn cho Muse Spark, Wonder, Ember bằng curl, Python, Node.js, đúng tham số từng giao thức, kèm chi phí.",
+   "intro": "Model API của Meta có ba định dạng, và mỗi định dạng gọi cùng một thiết lập bằng tên khác nhau: max_output_tokens, max_completion_tokens hay max_tokens; instructions, tin nhắn developer hay system. Chọn giao thức và mô hình, viết câu lệnh, và nhận mã chạy phía máy chủ dùng đúng tên tham số, cùng cảnh báo cho giá trị Meta từ chối và chi phí mỗi lần gọi.",
+   "kw": "muse api meta model api muse spark api gọi api curl python node responses chat completions messages tương thích openai anthropic mức suy luận",
+   "how": [
+    "Chọn giao thức: Responses (định dạng chính của Meta), Chat Completions (tương thích OpenAI) hoặc Messages (tương thích Anthropic).",
+    "Chọn mô hình Muse, nhập câu lệnh hệ thống và tin nhắn người dùng.",
+    "Đặt số token đầu ra tối đa, và nếu cần thì temperature, mức suy luận, trả lời dạng luồng.",
+    "Đọc cảnh báo: chúng chỉ ra giá trị Meta từ chối hoặc tự điều chỉnh, và việc dùng dữ liệu ở chế độ Contributor.",
+    "Sao chép mã curl, Python, Node.js hoặc JSON và chạy trên máy chủ của bạn với biến MODEL_API_KEY."
+   ],
+   "method": "Công cụ ánh xạ mỗi thiết lập sang đúng tên trường mà Meta ghi trong tài liệu của từng giao thức (trang protocols và API reference trên dev.meta.ai, kiểm tra vào ngày hiển thị): Responses dùng instructions, input, max_output_tokens (từ 16), temperature và reasoning.effort; Chat Completions dùng tin nhắn developer và user, max_completion_tokens và reasoning_effort; Messages dùng system, messages, max_tokens bắt buộc, temperature giới hạn 0–1, và thinking adaptive cùng output_config.effort. Cả ba đều dùng Authorization: Bearer với khóa của bạn. Token đầu vào là ước tính thô từ văn bản (chưa có tokenizer Muse công khai); chi phí dùng giá niêm yết của Meta với toàn bộ giới hạn đầu ra, nên là mức tối đa mỗi lần gọi. Chưa hỗ trợ: công cụ và gọi hàm, ảnh và tệp, đầu ra có cấu trúc, tìm kiếm web và batch.",
+   "faq": [
+    [
+     "Có gọi Muse API trực tiếp từ trang web được không?",
+     "Meta khuyên không nên: khóa trong mã trình duyệt hoặc ứng dụng di động sẽ bị người dùng nhìn thấy. Hãy gọi từ máy chủ, và để trang web nói chuyện với máy chủ của bạn."
+    ],
+    [
+     "Nên dùng giao thức nào?",
+     "Responses là định dạng trong ví dụ chính thức của Meta. Chọn Chat Completions hoặc Messages nếu bạn đang dùng SDK của OpenAI hoặc Anthropic; chỉ cần đổi base URL và khóa."
+    ],
+    [
+     "Endpoint Messages có cần x-api-key không?",
+     "Không. Tài liệu của Meta dùng Authorization: Bearer cho cả ba giao thức, kể cả Messages."
+    ],
+    [
+     "Vì sao giới hạn token nhỏ làm câu trả lời bị cắt?",
+     "Token suy luận được tính vào giới hạn đầu ra, và Muse Spark mặc định suy luận ở mức high. Hãy tăng giới hạn hoặc giảm mức suy luận."
+    ],
+    [
+     "Chi phí có chính xác không?",
+     "Không. Công cụ dùng số token đầu vào ước tính và giả định dùng hết giới hạn đầu ra, nên chi phí thật thường thấp hơn."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "f_proto": "Protocol",
+   "f_model": "Model",
+   "f_sys": "System prompt / instructions",
+   "f_usr": "User message",
+   "f_max": "Max output tokens",
+   "f_temp": "Temperature",
+   "ph_default": "default (1.0)",
+   "f_eff": "Reasoning effort",
+   "eff_default": "Model default",
+   "f_calls": "Calls per day (for the cost)",
+   "f_stream": "Stream the answer (SSE)",
+   "f_out": "Code",
+   "copy_code": "Copy code",
+   "download": "Download",
+   "ex_sys": "You are a concise assistant. Answer in plain English.",
+   "ex_usr": "Explain prompt caching in two sentences.",
+   "k_in": "Input tokens (estimate)",
+   "k_call": "Max cost per call",
+   "k_month": "Per month at {n} calls/day",
+   "pn_responses": "POST /v1/responses: Meta's main format (OpenAI Responses style). System text goes in instructions, the limit is max_output_tokens (16 or more), effort goes in reasoning.effort.",
+   "pn_chat": "POST /v1/chat/completions: OpenAI-compatible. System text is a developer message, the limit is max_completion_tokens, effort is reasoning_effort. stop, n > 1 and logprobs are not supported.",
+   "pn_messages": "POST /v1/messages: Anthropic-compatible, but auth is still Authorization: Bearer (no x-api-key). max_tokens is required, temperature is clamped to 0–1, effort uses thinking adaptive + output_config.effort; stop_sequences and top_k return 400.",
+   "w_min16": "max_output_tokens must be at least 16.",
+   "w_req_max": "Messages needs max_tokens.",
+   "w_temp_range": "Temperature must be between 0 and 2.",
+   "w_temp_clamp": "Messages clamps temperature to 1; the code sends 1.",
+   "w_temp_default": "Meta recommends leaving temperature at its default (1.0).",
+   "w_contrib": "Contributor model: cheaper, but Meta may use your prompts and outputs to train future models.",
+   "w_contrib_max": "The max effort level is not available on Contributor models.",
+   "w_effort": "This effort value is not accepted by this protocol.",
+   "w_stateless": "Messages is stateless: send the whole conversation every turn.",
+   "w_instr": "instructions are not carried over with previous_response_id: send them on every turn.",
+   "w_reason_budget": "Reasoning tokens count against the output limit; with a small limit and high effort the answer may be cut off.",
+   "w_none": "No problems found for this request.",
+   "key_note": "Run this code on your server, never in a web page or mobile app: Meta's docs say keys in client code are visible to users and recommend proxying requests through a server you control. This page sends nothing and never asks for your key.",
+   "auth_l": "Meta: authentication",
+   "s_proto": "Protocols",
+   "s_price": "Pricing and limits",
+   "s_docs": "Model API docs",
+   "verified": "Verified {d}"
+  },
+  "vi": {
+   "f_proto": "Giao thức",
+   "f_model": "Mô hình",
+   "f_sys": "Câu lệnh hệ thống / chỉ dẫn",
+   "f_usr": "Tin nhắn người dùng",
+   "f_max": "Số token đầu ra tối đa",
+   "f_temp": "Temperature",
+   "ph_default": "mặc định (1.0)",
+   "f_eff": "Mức suy luận",
+   "eff_default": "Mặc định của mô hình",
+   "f_calls": "Số lần gọi mỗi ngày (để tính chi phí)",
+   "f_stream": "Trả lời dạng luồng (SSE)",
+   "f_out": "Mã",
+   "copy_code": "Sao chép mã",
+   "download": "Tải về",
+   "ex_sys": "Bạn là trợ lý trả lời ngắn gọn. Trả lời bằng tiếng Việt dễ hiểu.",
+   "ex_usr": "Giải thích prompt caching trong hai câu.",
+   "k_in": "Token đầu vào (ước tính)",
+   "k_call": "Chi phí tối đa mỗi lần gọi",
+   "k_month": "Mỗi tháng với {n} lần gọi/ngày",
+   "pn_responses": "POST /v1/responses: định dạng chính của Meta (kiểu OpenAI Responses). Câu lệnh hệ thống đặt trong instructions, giới hạn là max_output_tokens (từ 16 trở lên), mức suy luận đặt trong reasoning.effort.",
+   "pn_chat": "POST /v1/chat/completions: tương thích OpenAI. Câu lệnh hệ thống là tin nhắn developer, giới hạn là max_completion_tokens, mức suy luận là reasoning_effort. Không hỗ trợ stop, n > 1 và logprobs.",
+   "pn_messages": "POST /v1/messages: tương thích Anthropic, nhưng xác thực vẫn là Authorization: Bearer (không dùng x-api-key). Bắt buộc max_tokens, temperature bị giới hạn 0–1, mức suy luận dùng thinking adaptive + output_config.effort; stop_sequences và top_k trả lỗi 400.",
+   "w_min16": "max_output_tokens phải từ 16 trở lên.",
+   "w_req_max": "Messages bắt buộc có max_tokens.",
+   "w_temp_range": "Temperature phải trong khoảng 0 đến 2.",
+   "w_temp_clamp": "Messages giới hạn temperature ở 1; mã sẽ gửi 1.",
+   "w_temp_default": "Meta khuyên để temperature ở mặc định (1.0).",
+   "w_contrib": "Mô hình Contributor: rẻ hơn, nhưng Meta có thể dùng câu lệnh và kết quả của bạn để huấn luyện mô hình sau.",
+   "w_contrib_max": "Mô hình Contributor không có mức suy luận max.",
+   "w_effort": "Giao thức này không nhận giá trị mức suy luận này.",
+   "w_stateless": "Messages không lưu trạng thái: mỗi lượt phải gửi lại toàn bộ hội thoại.",
+   "w_instr": "instructions không được giữ khi dùng previous_response_id: mỗi lượt phải gửi lại.",
+   "w_reason_budget": "Token suy luận được tính vào giới hạn đầu ra; giới hạn nhỏ với mức suy luận cao có thể làm câu trả lời bị cắt.",
+   "w_none": "Không phát hiện vấn đề nào với yêu cầu này.",
+   "key_note": "Chạy mã này trên máy chủ của bạn, không đặt trong trang web hay ứng dụng di động: tài liệu của Meta nói khóa trong mã phía người dùng sẽ bị nhìn thấy và khuyên chuyển yêu cầu qua máy chủ bạn kiểm soát. Trang này không gửi gì và không bao giờ hỏi khóa của bạn.",
+   "auth_l": "Meta: xác thực",
+   "s_proto": "Giao thức",
+   "s_price": "Giá và giới hạn",
+   "s_docs": "Tài liệu Model API",
+   "verified": "Kiểm tra ngày {d}"
+  }
+ }
+}

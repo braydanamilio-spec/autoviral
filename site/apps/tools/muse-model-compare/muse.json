@@ -1,0 +1,26 @@
+{
+ "_doc": "Meta Muse family facts for /apps/muse-model-compare and /apps/muse-api-request-builder. Source of truth; embedded into both body.html files by tools/muse-model-compare/embed.py (tests check they match). Every number cites an official Meta page; leave a field out when Meta does not state it. Re-verify every 14 days.",
+ "verified": "2026-12-03",
+ "api": {"name": "Meta Model API", "base": "https://api.meta.ai/v1", "docs": "https://dev.meta.ai/docs", "pricing": "https://dev.meta.ai/docs/pricing-rate-limits", "auth": "https://dev.meta.ai/docs/authentication", "protocols": "https://dev.meta.ai/docs/protocols", "launch": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"},
+ "models": [
+  {"id": "muse-spark-1.3", "n": "Muse Spark 1.3", "p": "meta", "rel": "2026-09-02", "in": 1.25, "out": 4.25, "cr": 0.15, "ctx": 1048576, "open": false, "api": true, "use": "general", "effort": "high", "src": "https://dev.meta.ai/docs/muse-spark", "psrc": "https://dev.meta.ai/docs/pricing-rate-limits", "rsrc": "https://research.meta.ai/blog/introducing-muse-spark-1-3"},
+  {"id": "muse-spark-1.3-contributor", "n": "Muse Spark 1.3 (Contributor mode)", "p": "meta", "rel": "2026-09-02", "in": 0.10, "out": 0.20, "cr": 0.002, "ctx": 1048576, "open": false, "api": true, "train": true, "use": "general", "effort": "high", "src": "https://dev.meta.ai/docs/pricing-rate-limits", "psrc": "https://dev.meta.ai/docs/pricing-rate-limits"},
+  {"id": "muse-wonder-1.0", "n": "Muse Wonder", "p": "meta", "rel": "2026-10-12", "in": 4.00, "out": 20.00, "cr": 0.20, "ctx": 1048576, "open": false, "api": true, "preview": true, "use": "agents", "effort": "max", "src": "https://dev.meta.ai/docs/muse-wonder", "psrc": "https://dev.meta.ai/docs/pricing-rate-limits", "rsrc": "https://research.meta.ai/blog/muse-wonder"},
+  {"id": "muse-ember-1.0", "n": "Muse Ember", "p": "meta", "in": 0.10, "out": 0.50, "cr": 0.004, "long": {"over": 200000, "in": 0.30, "out": 1.50, "cr": 0.012}, "ctx": 1048576, "max": 524288, "open": false, "api": true, "use": "volume", "effort": "max", "src": "https://dev.meta.ai/docs/muse-ember", "psrc": "https://dev.meta.ai/docs/pricing-rate-limits"},
+  {"id": "muse-glimmer", "n": "Muse Glimmer", "p": "meta", "rel": "2026-08-10", "ctx": 131072, "ctxl": "128K", "open": true, "api": false, "lic": "Apache-2.0", "lic_url": "https://www.apache.org/licenses/LICENSE-2.0", "size": "30B", "weights": "https://huggingface.co/meta-models/Muse-Glimmer-30B", "use": "device", "src": "https://dev.meta.ai/docs/muse-glimmer", "rsrc": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"},
+  {"id": "muse-spark-open", "n": "Muse Spark Open", "p": "meta", "rel": "2026-10-15", "ctx": 1000000, "ctxl": "~1M", "open": true, "api": false, "lic": "Muse Model License", "lic_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md", "size": "816B MoE (~42B active)", "weights": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B", "use": "selfhost", "src": "https://dev.meta.ai/resources/blog/build-with-muse-spark-open"}
+ ],
+ "family": [
+  {"k": "spark", "n": "Muse Spark", "rel": "2026-04-08", "st": "api", "src": "https://ai.meta.com/blog/introducing-muse-spark-msl/"},
+  {"k": "image", "n": "Muse Image", "rel": "2026-07-07", "st": "api", "price": "$0.01", "src": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"},
+  {"k": "glimmer", "n": "Muse Glimmer", "rel": "2026-08-10", "st": "open", "src": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"},
+  {"k": "code", "n": "Muse Code", "rel": "2026-08-05", "st": "product", "src": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2"},
+  {"k": "agent", "n": "Muse", "rel": "2026-09-08", "st": "app", "src": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"},
+  {"k": "wonder", "n": "Muse Wonder", "rel": "2026-10-12", "st": "api", "src": "https://research.meta.ai/blog/muse-wonder"},
+  {"k": "sparkopen", "n": "Muse Spark Open", "rel": "2026-10-15", "st": "open", "src": "https://dev.meta.ai/resources/blog/build-with-muse-spark-open"},
+  {"k": "ember", "n": "Muse Ember", "st": "api", "src": "https://dev.meta.ai/docs/muse-ember"},
+  {"k": "transcribe", "n": "Muse Voice Transcribe", "st": "api", "price": "$0.18", "src": "https://dev.meta.ai/docs/pricing-rate-limits"},
+  {"k": "video", "n": "Muse Video", "st": "preview", "src": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"}
+ ],
+ "limits": {"rpm": 3000, "tpm": 4000000, "contrib_rpm": 150, "contrib_tpm": 3000000, "search_per_1k": 2.50}
+}
