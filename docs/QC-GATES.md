@@ -56,3 +56,15 @@ Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,ver
 - 2026-12-02 first run on `context-windows.vi` (run 46898573971): see HANDOFF for scores. Local run had no faster-whisper (CER/sync skipped -> incomplete); CI installs it.
 - 2026-12-02 weights rebalanced (visual 28). context-windows.vi A/B: before 98.3/98.1, after the visual criterion both fail with 7-8 of ~26 scenes flagged empty (see HANDOFF). Font floor 20 px, sparse limit 36%/45% chosen from those frames, not from the pass mark.
 - 2026-12-03 sound mixer v2 (run 46999731173: CER 10.6% with sound vs pass without): bed ducks -16 dB (was -10), so audio-mix ranges widened to match the design, not to pass a video: music/voice during speech 16-32 -> 16-36 dB, bed-in-pauses delta 8-26 -> 8-36 dB. CER gate unchanged.
+
+### POST `pacing` (8 pts, added 2026-12-03, owner rule: something visibly changes every 2-3 s)
+Content zone only (x 90-1830, y 90-880 at 1080p: HUD, subtitle band and progress bar ignored), 8 fps proxy at 96x44 grey.
+A beat = >= 6% of pixels differ by > 24 grey levels from the last beat's frame (slow drifts add up, jitter does not). Hard cut = >= 40% changed frame-to-frame.
+| check | pts | full marks | zero |
+|---|---|---|---|
+| longest still stretch | 3 | <= 3.5 s | 5 s (> 5 s is CRITICAL) |
+| count of stretches > 3.5 s | 2 | 0 | 6 |
+| beats per minute | 2 | 20-30 | <= 10 or >= 45 |
+| back-to-back hard cuts < 1 s (jerky) | 1 | 0 | 5 |
+Weights moved to fund it: technical 8->6, layout 6->4, frames 6->4, thumbnail 6->4.
+Calibration (context-windows.vi A/B, local): A 3.0/8 (max still 10.6 s at t=71.4, 22.4 beats/min, 0 jerky), B 3.0/8 (10.4 s at t=70.9, 23.8/min). Max still is ~10.5 s at beat thresholds 1%, 2% and 6%, so the stills are real, not threshold artefacts.

@@ -59,10 +59,10 @@ class Post(unittest.TestCase):
         ff(base + ["-vf", vf, "-af", "volume=0.001", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", os.path.join(d, "quiet.mp4")])
     def ev(self, n, **kw): return qc_post.evaluate(os.path.join(self.td, n), do_asr=False, frames=8, **kw)
     def test_clean_layout_and_tech(self):
-        r = self.ev("ok.mp4"); self.assertEqual(r["criteria"]["layout"]["score"], 6); self.assertEqual(r["criteria"]["technical"]["checks"][0]["fraction"], 1)
+        r = self.ev("ok.mp4"); self.assertEqual(r["criteria"]["layout"]["score"], qc_post.WEIGHTS["layout"]); self.assertEqual(r["criteria"]["technical"]["checks"][0]["fraction"], 1)
         self.assertTrue(r["incomplete"]); self.assertEqual(r["status"], "qc_failed")   # ASR/thumb skipped -> can never pass
     def test_gutter_text_detected(self):
-        r = self.ev("gutter.mp4"); self.assertLess(r["criteria"]["layout"]["score"], 5); self.assertTrue(any("layout" in c for c in r["critical"]))
+        r = self.ev("gutter.mp4"); self.assertLess(r["criteria"]["layout"]["score"], qc_post.WEIGHTS["layout"] - 0.5); self.assertTrue(any("layout" in c for c in r["critical"]))
     def test_quiet_audio_loudness_critical(self):
         r = self.ev("quiet.mp4"); self.assertTrue(any("loudness" in c for c in r["critical"])); self.assertEqual(r["criteria"]["loudness"]["checks"][0]["fraction"], 0)
     def test_silence_gap(self):
@@ -84,6 +84,17 @@ class Post(unittest.TestCase):
             self.assertFalse(qc_post._hud(raw)[:1].isdigit(), raw)
         self.assertEqual(qc_post._hud("3i6 bên trong mô hình"), "bên trong mô hình")
         self.assertEqual(qc_post._hud("lớp 2 bên trong"), "lớp 2 bên trong")
+    def test_pacing_static_is_critical(self):
+        r = self.ev("ok.mp4"); self.assertTrue(any("pacing" in c for c in r["critical"])); self.assertGreater(r["measurements"]["max_static_s"], 5)
+    def test_pacing_beats_and_jerky_cuts(self):
+        d = self.td; p = os.path.join(d, "beats.mp4"); q = os.path.join(d, "jerky.mp4")
+        # a box that jumps to a new spot every 2.5 s -> beats ~24/min, nothing static > 3.5 s
+        ff(["-f", "lavfi", "-i", "color=c=0x0a0e1a:s=1920x1080:r=24:d=10", "-f", "lavfi", "-i", "color=c=white:s=400x300:r=24:d=10", "-filter_complex", "[0][1]overlay=x='300+400*mod(floor(t/2.5),3)':y=300", "-c:v", "libx264", "-pix_fmt", "yuv420p", p])
+        P = qc_post.pacing(p, 1920, 1080); self.assertLessEqual(P["static"][0][1], 3.0); self.assertEqual(len(P["beats"]), 3); self.assertFalse(P["cuts"][1:] and min(b - a for a, b in zip(P["cuts"], P["cuts"][1:])) < 1)
+        # full-frame colour flips every 0.5 s -> back-to-back hard cuts
+        ff(["-f", "lavfi", "-i", "color=c=black:s=1920x1080:r=24:d=4", "-vf", "drawbox=x=0:y=0:w=iw:h=ih:color=white:t=fill:enable='lt(mod(t,1),0.5)'", "-c:v", "libx264", "-pix_fmt", "yuv420p", q])
+        P = qc_post.pacing(q, 1920, 1080); c = qc_post.Crit("pacing"); crit = []; fx = []
+        qc_post.pace_checks(c, P, crit, lambda k, m: fx.append(m), {}); self.assertGreaterEqual(len(P["cuts"]), 6); self.assertTrue(any("jerky" in m for m in fx))
     def test_lin(self): self.assertEqual(qc_post.lin(0.1, 0.1, 0.25), 1); self.assertEqual(qc_post.lin(0.4, 0.1, 0.25), 0)
 
 

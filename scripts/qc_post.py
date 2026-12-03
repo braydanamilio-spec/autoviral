@@ -8,7 +8,7 @@ import json, os, re, subprocess, sys, tempfile, statistics
 
 W_LONG, H_LONG = 1920, 1080
 MX = 90                                              # render_long.py margin; content zone y130-880, subtitle y900-1040, progress bar y>=1072
-WEIGHTS = {"technical": 8, "loudness": 10, "silence": 6, "voice_asr": 16, "sync": 8, "layout": 6, "frames": 6, "brand": 6, "thumbnail": 6, "visual": 28}
+WEIGHTS = {"technical": 6, "loudness": 10, "silence": 6, "voice_asr": 16, "sync": 8, "layout": 4, "frames": 4, "brand": 6, "thumbnail": 4, "visual": 28, "pacing": 8}
 assert sum(WEIGHTS.values()) == 100
 THRESHOLD = 92
 CER_OK = {"vi": 0.10, "pt-BR": 0.07, "en": 0.06, "de": 0.08, "fr": 0.08}   # full marks at/below; 0 at +0.15 (see docs/QC-GATES.md, calibrate with real runs)
@@ -321,6 +321,49 @@ def _hud(t):
     """Drop the 'n / m' chapter counter OCR reads in front of the HUD title (the slash is often read as l, i, I, 1 or |)."""
     return re.sub(r"^\s*\d{1,2}\s*[/\\il|I1!]?\s*\d{1,2}(?=\s|$)", "", t).strip()
 
+# pacing: owner rule "no shot stands still; something visibly changes every 2-3 s"
+PACE_FPS, PACE_W, PACE_H = 8, 96, 44          # analysis proxy of the content zone (HUD + subtitle band + progress bar cropped out)
+PACE_PIX = 24                                  # grey-level change that counts a pixel as changed
+PACE_BEAT = 0.06                               # >= 6% of the content zone changed vs the last beat's frame = a visual beat
+PACE_CUT = 0.40                                # >= 40% changed between two consecutive proxy frames = hard cut
+MAX_STATIC_OK, MAX_STATIC_CRIT, BEATS_MIN, BEATS_MAX = 3.5, 5.0, 20, 30
+
+def pacing(path, w, h):
+    """Visual beats of the content zone (y 90-880 at 1080p, x 90-1830): an anchor frame is held until >= PACE_BEAT of the
+    pixels differ from it, which marks a beat and resets the anchor, so slow drifts add up and tiny jitter does not.
+    Returns dict(beats=[t...], static=[(start, length)...] sorted longest first, cuts=[t...], dur)."""
+    sx, sy = w / 1920.0, h / 1080.0
+    crop = "crop=%d:%d:%d:%d" % (int(1740 * sx) // 2 * 2, int(790 * sy) // 2 * 2, int(90 * sx), int(90 * sy))
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-i", path, "-an", "-vf",
+                        "%s,fps=%d,scale=%d:%d:flags=area,format=gray" % (crop, PACE_FPS, PACE_W, PACE_H), "-f", "rawvideo", "-"], capture_output=True)
+    n = PACE_W * PACE_H; raw = r.stdout; fr = [raw[i:i + n] for i in range(0, len(raw) - n + 1, n)]
+    if len(fr) < 2: return None
+    def changed(a, b): return sum(1 for x, y in zip(a, b) if abs(x - y) > PACE_PIX) / float(n)
+    beats, cuts, anchor, prev = [], [], fr[0], fr[0]
+    for i, f in enumerate(fr[1:], 1):
+        t = i / float(PACE_FPS)
+        if changed(prev, f) >= PACE_CUT: cuts.append(t)
+        if changed(anchor, f) >= PACE_BEAT: beats.append(t); anchor = f
+        prev = f
+    dur = len(fr) / float(PACE_FPS); edges = [0.0] + beats + [dur]
+    static = sorted(((round(a, 1), round(b - a, 1)) for a, b in zip(edges, edges[1:])), key=lambda x: -x[1])
+    return {"beats": beats, "static": static, "cuts": cuts, "dur": dur}
+
+def pace_checks(c, P, critical, fix, meas):
+    mx = P["static"][0][1] if P["static"] else 0.0; long_ = [x for x in P["static"] if x[1] > MAX_STATIC_OK]
+    bpm = len(P["beats"]) * 60.0 / max(1.0, P["dur"])
+    jerky = [b for a, b in zip(P["cuts"], P["cuts"][1:]) if b - a < 1.0]
+    meas.update({"max_static_s": mx, "beats_per_min": round(bpm, 1), "hard_cuts": len(P["cuts"]), "jerky_cuts": len(jerky)})
+    c.add("longest still stretch <= %.1f s (critical > %.0f s)" % (MAX_STATIC_OK, MAX_STATIC_CRIT), 3, lin(mx, MAX_STATIC_OK, MAX_STATIC_CRIT), "max %.1f s" % mx)
+    c.add("few still stretches > %.1f s" % MAX_STATIC_OK, 2, lin(len(long_), 0, 6), "%d stretches" % len(long_))
+    c.add("visual beats %d-%d per minute" % (BEATS_MIN, BEATS_MAX), 2, lin(bpm, BEATS_MIN, BEATS_MIN / 2.0) if bpm < BEATS_MIN else lin(bpm, BEATS_MAX, BEATS_MAX * 1.5), "%.1f/min" % bpm)
+    c.add("no back-to-back hard cuts < 1 s apart (jerky)", 1, lin(len(jerky), 0, 5), "%d" % len(jerky))
+    if mx > MAX_STATIC_CRIT: critical.append("pacing: picture static %.1f s (> %.0f s) at t=%s" % (mx, MAX_STATIC_CRIT, [x[0] for x in P["static"] if x[1] > MAX_STATIC_CRIT][:8]))
+    if long_: fix("pacing", "still > %.1f s at t=%s (start s, length s): add a beat every 2-3 s (reveal, highlight, zoom, counter)" % (MAX_STATIC_OK, sorted(long_)[:12]))
+    if bpm < BEATS_MIN: fix("pacing", "only %.1f visual beats/min (target %d-%d)" % (bpm, BEATS_MIN, BEATS_MAX))
+    if bpm > BEATS_MAX * 1.2: fix("pacing", "%.1f visual beats/min: too busy (target %d-%d)" % (bpm, BEATS_MIN, BEATS_MAX))
+    if jerky: fix("pacing", "hard cuts < 1 s apart at t=%s: jerky, merge or hold" % [round(x, 1) for x in jerky[:10]])
+
 def ocr_glyphs(path, dur, w, h, S, cues, n=10):
     """OCR (tesseract) of the HUD chapter title and the subtitle band vs the script/srt text. None if tesseract is missing."""
     import shutil
@@ -485,6 +528,13 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
             c.add("HUD/subtitle glyphs read back correctly (OCR CER <= 20%)", 2, 1 - len(bad_o) / max(1, len(og)), "%d/%d regions off" % (len(bad_o), len(og)))
             if bad_o: fix("visual", "OCR does not read the on-screen text (stray marks / broken diacritics, e.g. %s): fix font/glyph fallback" % [(x["t"], x["expected"][:30], x["got"][:30]) for x in bad_o][:3])
     except Exception as e: c.skip("visual quality", 28, "frame analysis failed: %r" % e)
+
+    c = crit["pacing"]
+    try:
+        P = pacing(mp4, w, h)
+        if P: pace_checks(c, P, critical, fix, meas)
+        else: c.skip("pacing", 8, "could not decode frames")
+    except Exception as e: c.skip("pacing", 8, "pacing analysis failed: %r" % e)
 
     c = crit["frames"]
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-an", "-vf", "blackdetect=d=0.4:pix_th=0.12,freezedetect=n=-48dB:d=14", "-f", "null", "-"])
