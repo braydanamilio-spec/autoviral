@@ -405,6 +405,76 @@ if os.path.isdir(ACCT_DIR):
     ACCT_CSS = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/", "", open(os.path.join(ACCT_DIR, "account.css"), encoding="utf-8").read(), flags=re.S)).replace(";}", "}").strip()
 ACCT_SRC = "/assets/acct-%s.js" % hashlib.md5(ACCT_JS.encode()).hexdigest()[:10]
 ACCT_TAG = '<script defer src="%s"></script>' % ACCT_SRC
+LISTEN_STR = json.load(open(os.path.join(ROOT, "listen_i18n.json"), encoding="utf-8"))
+LISTEN_SRC = open(os.path.join(ROOT, "static", "listen.js"), encoding="utf-8").read()
+LISTEN_JS = {}   # lang -> (path, js): one small file per language (player + its strings), loaded only on the first click
+
+
+def listen_asset(lang):
+    if lang not in LISTEN_JS:
+        js = "window.ASG_LISTEN_STR=%s;\n%s" % (json.dumps({k: LISTEN_STR[k] for k in {lang, "en"} if k in LISTEN_STR}, ensure_ascii=False), LISTEN_SRC)
+        LISTEN_JS[lang] = ("assets/listen-%s-%s.js" % (lang, hashlib.md5(js.encode()).hexdigest()[:8]), js)
+        write(LISTEN_JS[lang][0], js)
+    return "/" + LISTEN_JS[lang][0]
+
+
+LISTEN_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>'
+LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),S=window.speechSynthesis,A=b&&b.getAttribute('data-audio');if(!b||(!A&&(!S||!window.SpeechSynthesisUtterance)))return;"
+    "var L=(document.documentElement.lang||'en').toLowerCase().split('-')[0],res=false,ld=0;"
+    "function ok(){if(A){b.hidden=false;return}var v=S.getVoices();if(!v.length)return;var has=v.some(function(x){return (x.lang||'').toLowerCase().replace('_','-').split('-')[0]===L});b.hidden=false;"
+    "if(!has){b.disabled=true;b.setAttribute('aria-disabled','true');b.title=b.getAttribute('data-nov')}else{b.disabled=false;b.removeAttribute('aria-disabled');b.removeAttribute('title')}}"
+    "ok();if(S&&'onvoiceschanged' in S)S.addEventListener('voiceschanged',ok);"
+    "try{var p=(localStorage.getItem('listen:pos:'+location.pathname)||'').split('|'),sec=parseInt(p[1],10);if(parseInt(p[0],10)>0&&sec>0){res=true;"
+    "b.querySelector('.ls-dur').textContent='\u00b7 '+b.getAttribute('data-res').replace('{t}',Math.floor(sec/60)+':'+('0'+sec%60).slice(-2))}}catch(e){}"
+    "b.addEventListener('click',function(){if(window.ASGListen){ASGListen.open(res);return}if(ld)return;ld=1;b.setAttribute('aria-busy','true');"
+    "if(A){try{var a=window.ASG_LISTEN_AUDIO=new Audio(A);a.muted=true;var q=a.play();if(q)q.then(function(){a.pause();a.muted=false},function(){a.muted=false})}catch(e){}}"
+    "var s=document.createElement('script');s.src=b.getAttribute('data-src');s.onload=function(){b.removeAttribute('aria-busy');ASGListen.open(res)};document.head.appendChild(s)})})();")
+
+
+def listen_minutes(lang, body_html):
+    m = re.search(r'<article class="post">(.*?)</article>', body_html, re.S)
+    txt = html.unescape(re.sub(r"<pre.*?</pre>|<[^>]+>", " ", m.group(1) if m else body_html, flags=re.S))
+    chars = len(re.sub(r"\s+", " ", txt).strip())   # same rate the player uses for "time left"
+    return max(1, round(chars / ((6.5 if lang in ("ja", "ko", "zh", "th") else 14.5) * 60)))
+
+
+LISTEN_AUDIO_DIR = os.path.join(ROOT, "listen_audio")   # CI timings (site/listen_tts.py); mp3 lives in the GitHub release "listen-audio"
+
+
+def listen_audio(lang, url):
+    """(mp3 url, served timing url, seconds) when the page has a pre-rendered site voice, else None."""
+    m = re.search(r"/guides/([^/]+)/$", url)
+    f = m and os.path.join(LISTEN_AUDIO_DIR, lang, m.group(1) + ".json")
+    if not f or not os.path.exists(f):
+        return None
+    J = json.load(open(f, encoding="utf-8"))
+    pub = json.dumps({"v": J.get("v", 1), "dur": J["dur"], "blocks": J["blocks"]}, ensure_ascii=False, separators=(",", ":"))   # words stay in the repo
+    path = "assets/listen/%s-%s-%s.json" % (lang, m.group(1), hashlib.md5(pub.encode()).hexdigest()[:8])
+    write(path, pub)
+    return J["src"], "/" + path, J["dur"]
+
+
+def listen_inject(lang, url, body):
+    """Add the tiny 'Listen' button under the first .meta line of guide/resource pages; the player JS loads on first click."""
+    if not re.search(r"/(guides|resources)/[^/]+/$", url) or '<article class="post">' not in body:
+        return body, ""
+    btn, js = listen_button(lang, body, listen_audio(lang, url))
+    k = body.find('<p class="meta">')
+    if k < 0:
+        return body, ""
+    e = body.find("</p>", k) + 4
+    return body[:e] + btn + body[e:], js
+
+
+def listen_button(lang, text_html, ag=None):
+    st = LISTEN_STR.get(lang, LISTEN_STR["en"])
+    mins = max(1, round(ag[2] / 60)) if ag else listen_minutes(lang, text_html)
+    extra = ' data-audio="%s" data-timing="%s"' % (esc(ag[0]), esc(ag[1])) if ag else ""
+    btn = ('<button class="btn listen" type="button" data-listen-btn hidden data-src="%s"%s data-nov="%s" data-res="%s">%s<span class="ls-lab">%s</span><span class="ls-dur">\u00b7 %s</span></button>'
+           % (listen_asset(lang), extra, esc(st["no_voice"]), esc(st["resume"]), LISTEN_ICON, esc(st["listen"]), esc(st["min"].replace("{n}", str(mins)))))
+    return btn, "<script>%s</script>" % LISTEN_LOADER
+
+
 SITE_CSS = CSS_MIN + (ACCT_CSS if ACCT_ON else "")   # one hashed, immutable stylesheet for every page (was inlined: ~45 MB across the site)
 CSS_FILE = "assets/site-%s.css" % hashlib.md5(SITE_CSS.encode()).hexdigest()[:8]
 CSS_LINK = '<link rel="stylesheet" href="/%s">' % CSS_FILE
@@ -741,6 +811,8 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
     FOOT_ALT.clear(); FOOT_ALT.update(alt)
     CUR_URL[0] = url
     s = STR[lang]
+    body, _ls = listen_inject(lang, url, body)
+    scripts = scripts + _ls
     ft = meta_title(title, seo_title, full_title)
     if not noindex:
         prev = USED_TITLES.setdefault(ft, url)
@@ -1912,6 +1984,15 @@ def build_apps_hub():
                             return m.group(0)
                         return m.group(1) + esc(d_[:154].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "\u2026") + '"'
                     h1 = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")([^"]*)"', _cut, h1)
+                    if 'data-listen' in h1 and 'data-listen-btn' not in h1:   # Listen button on tool pages (readable parts are marked [data-listen] by site/apps)
+                        lg_ = (re.search(r'<html lang="([a-z]{2})', h1) or [None, "en"])[1]
+                        lg_ = lg_ if lg_ in LISTEN_STR else "en"
+                        txt_ = " ".join(re.findall(r'<div class="(?:xhead|xtra)" data-listen>(.*?)</div>', h1, re.S))
+                        btn_, js_ = listen_button(lg_, txt_)
+                        m_ = re.search(r'(<div class="xhead" data-listen>.*?<p class="sub">.*?</p>)', h1, re.S)
+                        if m_:
+                            h1 = h1[:m_.end()] + btn_ + h1[m_.end():]
+                            h1 = h1.replace("</body>", js_ + "</body>", 1)
                     if h1 != h0:
                         open(fp, "w", encoding="utf-8").write(h1)
     for l_ in APPS_LANGS:
