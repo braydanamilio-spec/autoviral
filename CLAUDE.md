@@ -33,6 +33,7 @@ Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet
 - `say` gives silent audio; `nice` errors are harmless; cannot delete files in ~/Downloads.
 - Firebase CLI crashes writing `~/.config/configstore`: `mkdir -p $TMPDIR/cfg/configstore && cp ~/.config/configstore/firebase-tools.json $TMPDIR/cfg/configstore/ && XDG_CONFIG_HOME=$TMPDIR/cfg firebase deploy ...; rm -rf $TMPDIR/cfg` (allow firebase/googleapis hosts incl. upload-firebasehosting.googleapis.com, firebaserules.googleapis.com).
 - Chrome MCP: redacts OAuth codes in URLs (do not try to bypass); built-in browser can't open Google sign-in popups; each Chrome session must use its own tab; Studio/Google chooser coordinates were stable at 0.6 scale.
+- **GitHub API budget (5000 req/h, shared by ALL sessions on the owner's token)**: never use bare `gh run watch` (polls every 3 s); use `gh run watch <id> --interval 60` or a `sleep 60` loop, at most ONE watcher per session, and stop watchers you no longer need. Hit 2026-12-03 06:39 UTC.
 - Terminal tool (user's shell) is often refused by an auto-mode hook; give the owner the command instead.
 
 ## Layout
