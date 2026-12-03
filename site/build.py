@@ -548,7 +548,7 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/adm'+'in')||u.pathname.startsWith('/account')||u.pathname==='/sw.js')return;
  if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>put(r,x)).catch(()=>caches.match(r).then(m=>m||caches.match('/offline.html'))));return}
  if(/\\.(js|webmanifest|json)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>{const f=fetch(r).then(x=>put(r,x)).catch(()=>m);return m||f}));return}
- if(/^\\/(img|assets)\\//.test(u.pathname)||/\\.(png|svg|ico)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>put(r,x))))}});
+ if(/^\\/(img|assets|apps\\/assets)\\//.test(u.pathname)||/\\.(png|svg|ico|css)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>put(r,x))))}});
 """
 THEME_JS = ("(function(){var d=document.documentElement;function ap(t){d.setAttribute('data-theme',t);d.style.colorScheme=t;d.style.background=t==='light'?'#f6f8fc':'#0a0e1a';"
             "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#f6f8fc':'#0a0e1a');var b=document.querySelector('.themebtn');if(b)b.setAttribute('aria-pressed',t==='light'?'true':'false')}"
@@ -1769,6 +1769,7 @@ def build_pwa():
                              {"name": "Tools", "url": "/tools/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]},
                              {"name": "Search", "url": "/search/", "icons": [{"src": "/android-chrome-192x192.png", "sizes": "192x192"}]}]})
     write("site.webmanifest", json.dumps(mf, ensure_ascii=False, indent=1))
+    BUILD_H.update(SW_JS.encode())   # SW logic changes always bump the cache version
     write("sw.js", SW_JS % BUILD_H.hexdigest()[:10])
     tr = {l: {"h": OFFLINE[l][0], "p": OFFLINE[l][1]} for l in ORDER}
     js = ("(function(){var T=%s,p=location.pathname.split('/')[1],t=T[p]||T.en;document.querySelector('h1').textContent=t.h;document.querySelector('#nf p').textContent=t.p;"
