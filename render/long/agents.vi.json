@@ -1,0 +1,540 @@
+{
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 2",
+ "title": "AI agent thực sự chạy thế nào (và vì sao 10 bước dễ hỏng)",
+ "thumb": {
+  "line1": "AI AGENT",
+  "line2": "MỔ XẺ",
+  "badge": "60%",
+  "tag": "VÒNG LẶP AGENT"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Giả sử AI làm đúng 95% mỗi bước. Vậy chuỗi 10 bước liên tiếp thì đúng bao nhiêu? Câu trả lời chỉ khoảng 60%. Đó là bài toán cốt lõi của AI agent, và hôm nay mình mổ xẻ nó.",
+     "lines": [
+      "AI AGENT",
+      "MỔ XẺ VÒNG LẶP"
+     ],
+     "tag": "95% MỖI BƯỚC → 60% SAU 10 BƯỚC",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Lộ trình hôm nay. Đầu tiên, agent khác chatbot ở đâu. Sau đó, mổ một lượt chạy từng bước. Rồi phần nâng cao: chi phí token và độ tin cậy. Cuối cùng là các bẫy hay gặp, và khi nào nên dùng agent.",
+     "tag": "LỘ TRÌNH",
+     "text": "Khác biệt → Một lượt chạy → Chi phí → Bẫy → Khi nào dùng",
+     "beats": [
+      "Đầu tiên",
+      "Sau đó",
+      "Rồi phần"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chatbot và agent khác gì",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Chatbot trả lời một câu rồi dừng. Bạn hỏi, nó đáp, và bạn tự làm bước tiếp theo. Agent thì nhận một mục tiêu. Nó tự chọn bước kế tiếp, tự gọi công cụ, và tự quyết khi nào xong.",
+     "title": "CHATBOT vs AGENT",
+     "left": {
+      "title": "Chatbot",
+      "items": [
+       "Một câu hỏi, một câu đáp",
+       "Bạn dẫn từng bước",
+       "Không tự hành động"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Nhận một mục tiêu",
+       "Tự chọn bước kế tiếp",
+       "Gọi công cụ, tự dừng"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "bạn",
+      "agent",
+      "chọn",
+      "gọi"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Anthropic chia hệ thống thành hai loại. Quy trình cố định là các bước viết sẵn bằng code, mô hình chỉ điền vào từng ô. Agent là khi chính mô hình quyết định đường đi và công cụ cần dùng. Khác biệt nằm ở chỗ ai cầm lái.",
+     "tag": "ĐỊNH NGHĨA",
+     "text": "Quy trình cố định: code cầm lái. Agent: mô hình cầm lái.",
+     "beats": [
+      "Agent là",
+      "Khác biệt"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Cốt lõi của mọi agent là một vòng lặp. Mô hình nghĩ xem cần làm gì. Nó gọi một công cụ. Nó đọc kết quả. Rồi lặp lại cho đến khi đạt mục tiêu. Ý tưởng xen kẽ suy luận và hành động này được mô tả rõ trong một bài báo năm 2022.",
+     "title": "VÒNG LẶP AGENT",
+     "nodes": [
+      "Mục tiêu",
+      "Nghĩ",
+      "Gọi công cụ",
+      "Quan sát kết quả"
+     ],
+     "caption": "Lặp lại đến khi xong hoặc chạm giới hạn",
+     "beats": [
+      "nghĩ",
+      "gọi",
+      "đọc",
+      "lặp"
+     ],
+     "src": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+     "v": "points",
+     "say": "Một agent cần bốn thành phần. Một mô hình đủ giỏi suy luận. Một bộ công cụ có mô tả rõ ràng. Một lịch sử lưu kết quả các bước trước. Và một điều kiện dừng, để nó không chạy mãi.",
+     "title": "4 THÀNH PHẦN CỦA AGENT",
+     "items": [
+      "Mô hình suy luận tốt",
+      "Công cụ có mô tả rõ",
+      "Lịch sử các bước",
+      "Điều kiện dừng"
+     ],
+     "beats": [
+      "công",
+      "lịch",
+      "dừng"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Mổ một lượt chạy",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Giờ mổ một lượt gọi công cụ thật. Bạn gửi câu hỏi kèm danh sách công cụ. Mô hình không tự chạy gì cả. Nó trả về một yêu cầu gọi công cụ, kèm tham số. App của bạn chạy công cụ, rồi gửi kết quả lại cho mô hình.",
+     "title": "MỘT LƯỢT GỌI CÔNG CỤ",
+     "nodes": [
+      "Câu hỏi + công cụ",
+      "Mô hình xin gọi công cụ",
+      "App chạy công cụ",
+      "Gửi kết quả lại"
+     ],
+     "caption": "Mô hình chỉ đề nghị. Code của bạn mới thực thi.",
+     "beats": [
+      "mô hình không",
+      "trả",
+      "app",
+      "gửi kết"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "quote",
+     "say": "Đây là điểm nhiều người hiểu sai. Agent không có tay chân riêng. Mọi hành động thật đều do code của bạn thực hiện. Nghĩa là bạn luôn có một chỗ để kiểm tra, chặn, hoặc xin xác nhận trước khi chạy.",
+     "tag": "HIỂU SAI PHỔ BIẾN",
+     "text": "Mô hình đề nghị. Code của bạn quyết định chạy hay không.",
+     "beats": [
+      "Agent không",
+      "Mọi hành",
+      "Nghĩa là"
+     ],
+     "src": "https://platform.openai.com/docs/guides/function-calling"
+    },
+    {
+     "v": "points",
+     "say": "Ví dụ: bạn giao việc tìm lỗi trong một dự án. Bước đầu, agent đọc danh sách file. Tiếp theo, nó mở file khả nghi. Rồi chạy kiểm thử. Cuối cùng, sửa code và chạy kiểm thử lại. Mỗi bước là một vòng của vòng lặp.",
+     "title": "VÍ DỤ: TÌM VÀ SỬA LỖI",
+     "items": [
+      "Đọc danh sách file",
+      "Mở file khả nghi",
+      "Chạy kiểm thử",
+      "Sửa rồi kiểm thử lại"
+     ],
+     "beats": [
+      "mở",
+      "chạy",
+      "sửa"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Có một chi tiết quan trọng. Kết quả mỗi bước được gửi lại vào lịch sử. Nên sau vài vòng, cửa sổ ngữ cảnh đầy lên rất nhanh. Agent chạy càng lâu, mỗi lượt gọi càng nặng.",
+     "label": "NGỮ CẢNH SAU NHIỀU VÒNG",
+     "pct": 75,
+     "color": "yellow",
+     "caption": "Minh họa: mọi kết quả công cụ nằm lại trong lịch sử",
+     "beats": [
+      "nặng"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "points",
+     "say": "Vậy agent dừng khi nào? Khi mô hình trả lời mà không xin gọi thêm công cụ. Khi chạm số vòng tối đa bạn đặt. Hoặc khi gặp một lỗi mà bạn quy định là phải dừng ngay.",
+     "title": "KHI NÀO AGENT DỪNG",
+     "items": [
+      "Không xin gọi thêm công cụ",
+      "Chạm số vòng tối đa",
+      "Gặp lỗi phải dừng"
+     ],
+     "beats": [
+      "chạm",
+      "lỗi"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Danh sách công cụ cũng không miễn phí. Tên, mô tả và tham số của từng công cụ được tính là token đầu vào, ở mọi lượt gọi. Gắn 10 công cụ với mô tả dài là thêm một khoản phí cố định cho mỗi vòng.",
+     "value": "CÔNG CỤ = TOKEN",
+     "label": "Định nghĩa công cụ tính vào token đầu vào ở mỗi lượt",
+     "beats": [
+      "tính"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    }
+   ]
+  },
+  {
+   "title": "Bên trong: chi phí và độ tin cậy",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Quay lại câu hỏi đầu video. Giả sử mỗi bước đúng 95%, và các bước độc lập với nhau. Xác suất cả 10 bước đều đúng là 0,95 mũ 10. Kết quả xấp xỉ 60%.",
+     "value": "0,95^10 ≈ 60%",
+     "label": "Giả định: mỗi bước đúng 95%, các bước độc lập",
+     "beats": [
+      "xác"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "meter",
+     "say": "Kéo dài chuỗi ra 20 bước với cùng giả định, xác suất đúng hết chỉ còn khoảng 36%. Đó là lý do agent tốt luôn tự kiểm tra và sửa sai giữa chừng, thay vì chạy thẳng một mạch.",
+     "label": "20 BƯỚC, 95% MỖI BƯỚC",
+     "pct": 36,
+     "color": "red",
+     "caption": "0,95^20 ≈ 36%: cần kiểm tra giữa chừng",
+     "beats": [
+      "kiểm"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Giờ tính chi phí. Giả định lượt đầu gửi 5000 token. Mỗi bước thêm 2000 token kết quả công cụ, và cả lịch sử được gửi lại. Đến lượt thứ 10, một lần gửi đã là 23000 token. Cộng cả 10 lượt là 140000 token đầu vào.",
+     "title": "VÍ DỤ TÍNH: 10 BƯỚC",
+     "nodes": [
+      "Lượt 1: 5K token",
+      "Mỗi lượt +2K",
+      "Lượt 10: 23K",
+      "Tổng: 140K token"
+     ],
+     "caption": "5.000 × 10 + 2.000 × (0+1+…+9) = 140.000",
+     "beats": [
+      "mỗi",
+      "lượt thứ",
+      "cộng"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Giờ là số liệu thật. Anthropic công bố rằng trong dữ liệu của họ, agent thường dùng khoảng 4 lần token so với chat. Hệ nhiều agent dùng khoảng 15 lần. Đó là cái giá của sự tự chủ.",
+     "value": "≈ 15×",
+     "label": "Token của hệ nhiều agent so với chat (agent đơn ≈ 4×)",
+     "beats": [
+      "hệ"
+     ],
+     "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
+    },
+    {
+     "v": "compare",
+     "say": "Vậy khi nào chọn quy trình cố định, khi nào chọn agent? Quy trình cố định rẻ, nhanh, dễ kiểm thử, hợp việc rõ ràng. Agent linh hoạt hơn với việc mở, khó đoán trước số bước. Đổi lại là độ trễ, chi phí và lỗi cộng dồn.",
+     "title": "QUY TRÌNH CỐ ĐỊNH vs AGENT",
+     "left": {
+      "title": "Quy trình cố định",
+      "items": [
+       "Rẻ và nhanh",
+       "Dễ kiểm thử",
+       "Hợp việc rõ ràng"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Linh hoạt với việc mở",
+       "Tốn token, chậm hơn",
+       "Lỗi có thể cộng dồn"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "rẻ",
+      "agent linh",
+      "đổi"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "Kỹ sư làm gì để agent đáng tin hơn? Giới hạn số vòng lặp tối đa. Kiểm tra kết quả sau mỗi bước. Chạy công cụ trong môi trường cách ly. Và ghi nhật ký mọi lượt gọi, để soi lại khi có sự cố.",
+     "title": "LÀM AGENT ĐÁNG TIN HƠN",
+     "items": [
+      "Giới hạn số vòng lặp",
+      "Kiểm tra sau mỗi bước",
+      "Chạy trong môi trường cách ly",
+      "Ghi nhật ký mọi lượt gọi"
+     ],
+     "beats": [
+      "kiểm",
+      "cách",
+      "nhật"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Những cái bẫy thường gặp",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Bẫy nguy hiểm nhất là prompt injection. Agent đọc một trang web hay một email có chứa câu lệnh ẩn. Mô hình có thể làm theo câu lệnh đó như thể nó đến từ bạn. OWASP xếp đây là rủi ro số 1 của ứng dụng mô hình ngôn ngữ.",
+     "tag": "BẪY SỐ 1",
+     "text": "Dữ liệu agent đọc có thể chứa lệnh giả.",
+     "beats": [
+      "Agent đọc",
+      "Mô hình có"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "flow",
+     "say": "Cách giảm rủi ro. Coi mọi nội dung bên ngoài là dữ liệu, không phải lệnh. Tách quyền đọc khỏi quyền hành động. Và bắt buộc có người duyệt cho thao tác nhạy cảm, như gửi tiền hay xóa dữ liệu.",
+     "title": "CHẶN LỆNH GIẢ",
+     "nodes": [
+      "Nội dung ngoài = dữ liệu",
+      "Tách quyền đọc và làm",
+      "Người duyệt việc nhạy cảm"
+     ],
+     "caption": "Không có lớp nào chặn được 100%",
+     "beats": [
+      "tách",
+      "người"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "points",
+     "say": "Thêm bốn lỗi hay gặp. Vòng lặp không có điểm dừng, đốt token mãi. Mô tả công cụ mơ hồ, nên mô hình gọi sai. Cấp quyền quá rộng, như xóa file hay gửi email. Và tin kết quả cuối mà không kiểm tra.",
+     "title": "4 LỖI HAY GẶP",
+     "items": [
+      "Không có điểm dừng",
+      "Mô tả công cụ mơ hồ",
+      "Quyền quá rộng",
+      "Tin kết quả, không kiểm tra"
+     ],
+     "beats": [
+      "mô tả",
+      "quyền",
+      "tin"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "compare",
+     "say": "Nói thêm về mô tả công cụ. Mô tả tồi chỉ ghi hai chữ: tìm kiếm. Mô tả tốt nói rõ công cụ làm gì, nhận tham số nào, trả về gì, và khi nào không nên dùng. Anthropic khuyên dành công sức cho mô tả công cụ ngang với viết prompt.",
+     "title": "MÔ TẢ CÔNG CỤ",
+     "left": {
+      "title": "Mô tả tồi",
+      "items": [
+       "Chỉ ghi: tìm kiếm",
+       "Không nói tham số",
+       "Không nói giới hạn"
+      ]
+     },
+     "right": {
+      "title": "Mô tả tốt",
+      "items": [
+       "Làm gì, trả về gì",
+       "Tham số có ví dụ",
+       "Khi nào không dùng"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "tốt",
+      "tham",
+      "khi nào"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "stat",
+     "say": "Và một quy tắc an toàn đơn giản. Hành động không đảo ngược được, như gửi tiền, xóa dữ liệu hay gửi tin nhắn, phải có người xác nhận. Agent đề xuất, con người bấm nút.",
+     "value": "NGƯỜI DUYỆT",
+     "label": "Hành động không đảo ngược luôn cần người xác nhận",
+     "beats": [
+      "agent đề"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Khi nào nên dùng agent",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Đây là khung quyết định mình dùng. Việc này có viết được thành các bước cố định không? Nếu có, dùng quy trình cố định. Nếu không, hỏi tiếp: sai một bước có đắt không? Nếu đắt, thêm người duyệt rồi mới cho agent tự chạy.",
+     "title": "KHUNG QUYẾT ĐỊNH",
+     "nodes": [
+      "Viết được bước cố định?",
+      "Có: quy trình cố định",
+      "Không: sai có tốn kém?",
+      "Đắt: thêm người duyệt"
+     ],
+     "caption": "Bắt đầu đơn giản, chỉ thêm tự chủ khi cần",
+     "beats": [
+      "nếu có",
+      "nếu không",
+      "nếu đắt"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "Agent hợp với việc mở. Ví dụ sửa lỗi code qua nhiều file, nghiên cứu cần tìm nhiều nguồn, hay hỗ trợ khách hàng có tra cứu dữ liệu. Điểm chung: kết quả kiểm chứng được.",
+     "title": "AGENT HỢP VỚI VIỆC GÌ",
+     "items": [
+      "Sửa lỗi code nhiều file",
+      "Nghiên cứu nhiều nguồn",
+      "Hỗ trợ khách hàng có tra cứu",
+      "Kết quả kiểm chứng được"
+     ],
+     "beats": [
+      "nghiên",
+      "hỗ",
+      "điểm"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Còn khi nào không nên? Khi một lệnh gọi mô hình là đủ. Khi sai một lần là mất tiền thật. Hoặc khi bạn không đo được kết quả đúng hay sai. Lúc đó agent chỉ làm mọi thứ đắt hơn và khó đoán hơn.",
+     "tag": "KHI NÀO KHÔNG NÊN",
+     "text": "1 lệnh gọi là đủ? Đừng dựng agent.",
+     "beats": [
+      "Khi sai",
+      "Hoặc khi"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "Muốn thử trong 10 phút? Viết một công cụ nhỏ, ví dụ tra thời tiết. Gửi nó kèm mô tả cho mô hình qua API. Đặt giới hạn 5 vòng. Rồi in ra từng lượt gọi để thấy vòng lặp chạy thế nào.",
+     "title": "THỬ NGAY TRONG 10 PHÚT",
+     "items": [
+      "Viết 1 công cụ nhỏ",
+      "Gửi kèm mô tả qua API",
+      "Giới hạn 5 vòng",
+      "In ra từng lượt gọi"
+     ],
+     "beats": [
+      "gửi",
+      "giới",
+      "in ra"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Tóm lại. Agent là mô hình chạy trong một vòng lặp: nghĩ, gọi công cụ, quan sát. Code của bạn mới là thứ thực thi. Mỗi vòng thêm token, và thêm rủi ro lỗi cộng dồn.",
+     "title": "TÓM TẮT TRONG 4 Ý",
+     "nodes": [
+      "Vòng lặp nghĩ, làm, xem",
+      "Code của bạn thực thi",
+      "Token tăng mỗi vòng",
+      "Lỗi cộng dồn"
+     ],
+     "caption": "Tự chủ có giá: chi phí và độ tin cậy",
+     "beats": [
+      "code",
+      "token",
+      "rủi"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Hãy nhớ con số đầu video: 95% mỗi bước chỉ còn khoảng 60% sau 10 bước. Bắt đầu đơn giản, đặt giới hạn vòng, kiểm tra từng bước. Việc làm ngay: thử một agent nhỏ với giới hạn 5 vòng. Tập sau, mình nói về prompt caching để agent rẻ hơn.",
+     "value": "95% → 60%",
+     "label": "Đơn giản trước · Giới hạn vòng · Kiểm tra mỗi bước",
+     "beats": [
+      "bắt"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo (VieNeu) và hình ảnh dựng bằng mã; nội dung do đội ngũ AutoViral biên soạn và kiểm chứng với tài liệu gốc.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-03",
+   "claim": "Phân biệt quy trình cố định và agent; agent đổi độ trễ, chi phí lấy hiệu quả; tự chủ kéo theo lỗi cộng dồn; nên thử trong môi trường cách ly; chăm chút mô tả công cụ"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-03",
+   "claim": "Mô hình trả về yêu cầu gọi công cụ, code của bạn chạy và gửi kết quả lại; định nghĩa công cụ tính vào token đầu vào"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/function-calling",
+   "verified": "2026-12-03",
+   "claim": "Function calling của OpenAI: ứng dụng tự thực thi hàm rồi gửi kết quả cho mô hình"
+  },
+  {
+   "url": "https://arxiv.org/abs/2210.03629",
+   "verified": "2026-12-03",
+   "claim": "ReAct (2022): xen kẽ suy luận và hành động trong một vòng lặp"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-03",
+   "claim": "Theo dữ liệu Anthropic: agent dùng khoảng 4 lần token so với chat, hệ nhiều agent khoảng 15 lần"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-03",
+   "claim": "Prompt injection là rủi ro LLM01, đứng đầu danh sách OWASP cho ứng dụng LLM"
+  }
+ ]
+}

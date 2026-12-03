@@ -1,0 +1,515 @@
+{
+ "lang": "vi",
+ "tts": "auto",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "DÀI 3",
+ "title": "Prompt caching: trả ít hơn cho cùng một prompt (Anthropic, OpenAI, Gemini)",
+ "thumb": {
+  "line1": "RẺ HƠN 90%",
+  "line2": "NHỜ CACHE",
+  "badge": "%",
+  "tag": "PROMPT CACHING"
+ },
+ "chapters": [
+  {
+   "title": "Giới thiệu",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Cùng một prompt, vì sao lần gửi sau rẻ tới 90%? Câu trả lời là prompt caching. Nhưng đặt sai một chữ ở đầu prompt, bạn trả đủ giá, thậm chí còn đắt hơn.",
+     "lines": [
+      "PROMPT CACHING",
+      "TRẢ ÍT HƠN CHO AI"
+     ],
+     "tag": "PHẦN ĐỌC LẠI CHỈ 10% GIÁ",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Lộ trình hôm nay. Đầu tiên, vì sao bạn đang trả tiền nhiều lần cho cùng một đoạn văn. Sau đó, cache hoạt động thế nào. Rồi so sánh Anthropic, OpenAI và Gemini. Cuối cùng là phép tính tiền thật và các bẫy làm hỏng cache.",
+     "tag": "LỘ TRÌNH",
+     "text": "Vấn đề → Cách chạy → 3 nhà cung cấp → Tính tiền → Bẫy",
+     "beats": [
+      "Sau đó",
+      "Rồi so",
+      "Cuối cùng"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Vấn đề: trả tiền nhiều lần",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Mô hình không nhớ gì giữa các lượt. Mỗi lần bạn hỏi, app gửi lại toàn bộ: chỉ dẫn hệ thống, tài liệu, lịch sử chat, rồi mới đến câu hỏi mới. Và bạn trả tiền cho tất cả số token đó, ở mọi lượt.",
+     "title": "MỖI LƯỢT GỬI LẠI TẤT CẢ",
+     "nodes": [
+      "Chỉ dẫn hệ thống",
+      "Tài liệu dài",
+      "Lịch sử chat",
+      "Câu hỏi mới"
+     ],
+     "caption": "Chỉ phần cuối thay đổi giữa các lượt",
+     "beats": [
+      "tài",
+      "lịch",
+      "câu hỏi mới"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+    },
+    {
+     "v": "points",
+     "say": "Phần lặp lại này ở khắp nơi. Chỉ dẫn hệ thống dài hàng nghìn token. Định nghĩa công cụ. Tài liệu tham chiếu bạn hỏi đi hỏi lại. Và lịch sử của agent chạy nhiều vòng.",
+     "title": "PHẦN LẶP LẠI Ở ĐÂU",
+     "items": [
+      "Chỉ dẫn hệ thống dài",
+      "Định nghĩa công cụ",
+      "Tài liệu tham chiếu",
+      "Lịch sử chat, agent"
+     ],
+     "beats": [
+      "định",
+      "tài",
+      "lịch"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Không có cache, mô hình phải xử lý lại phần đầu giống hệt đó từ con số không. Bạn trả tiền cho cùng một công việc, lần này qua lần khác. Và câu trả lời cũng đến chậm hơn.",
+     "tag": "VẤN ĐỀ",
+     "text": "Cùng một đoạn văn, trả tiền xử lý nhiều lần.",
+     "beats": [
+      "Bạn trả",
+      "Và câu"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Prompt caching giải quyết đúng chỗ này. Nhà cung cấp lưu lại phần đầu prompt đã xử lý. Lần sau, nếu phần đầu khớp y hệt, họ dùng lại thay vì tính lại, và tính giá rẻ hơn nhiều.",
+     "value": "PHẦN ĐẦU",
+     "label": "Phần đầu prompt giống hệt được lưu và dùng lại",
+     "beats": [
+      "lần sau"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Cache hoạt động thế nào",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Lần gọi đầu tiên, phần đầu prompt được xử lý rồi ghi vào cache. Lần gọi sau, hệ thống so phần đầu với cache. Nếu khớp, phần đó được đọc lại với giá rẻ. Bạn chỉ trả đủ giá cho phần mới phía sau.",
+     "title": "GHI MỘT LẦN, ĐỌC NHIỀU LƯỢT",
+     "nodes": [
+      "Lần 1: ghi cache",
+      "Lần 2: so phần đầu",
+      "Khớp: đọc giá rẻ",
+      "Phần mới: giá đủ"
+     ],
+     "caption": "Cache chỉ có lợi khi được đọc lại",
+     "beats": [
+      "lần gọi sau",
+      "khớp",
+      "phần mới"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Quy tắc quan trọng nhất: cache khớp theo phần đầu, từng token một, tính từ token đầu tiên. Khác một token ở đầu, mọi thứ phía sau phải tính lại từ đầu. Nên thứ tự trong prompt quyết định tất cả.",
+     "tag": "QUY TẮC VÀNG",
+     "text": "Khớp từ token đầu tiên. Khác 1 token, phần sau mất cache.",
+     "beats": [
+      "Khác một",
+      "Nên thứ"
+     ],
+     "src": "https://platform.openai.com/docs/guides/prompt-caching"
+    },
+    {
+     "v": "compare",
+     "say": "Vì vậy hãy sắp xếp lại prompt. Đặt phần cố định lên đầu: công cụ, chỉ dẫn hệ thống, tài liệu. Phần thay đổi, như câu hỏi mới hay ngày giờ, đặt ở cuối. Một dòng ngày giờ ở đầu prompt là đủ phá cache mỗi lượt.",
+     "title": "SẮP XẾP PROMPT",
+     "left": {
+      "title": "Thứ tự sai",
+      "items": [
+       "Ngày giờ ở đầu",
+       "Câu hỏi trước tài liệu",
+       "Đổi công cụ liên tục"
+      ]
+     },
+     "right": {
+      "title": "Thứ tự đúng",
+      "items": [
+       "Công cụ, chỉ dẫn trước",
+       "Tài liệu cố định ở giữa",
+       "Câu hỏi mới ở cuối"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "phần cố",
+      "phần thay",
+      "một dòng"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Cache không sống mãi. Trên Anthropic, thời gian sống mặc định là 5 phút. Mỗi lần cache được dùng, đồng hồ được làm mới miễn phí. Nếu cần lâu hơn, có tùy chọn 1 giờ, nhưng giá ghi cao hơn.",
+     "value": "5 PHÚT",
+     "label": "Thời gian sống mặc định, làm mới mỗi lần dùng (có tùy chọn 1 giờ)",
+     "beats": [
+      "mỗi"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Bật cache trên Anthropic có hai cách. Cách đơn giản là bật tự động bằng một trường trong yêu cầu. Hoặc tự đặt điểm ngắt cache, tối đa 4 điểm. Mẹo là đặt điểm ngắt ở cuối phần cố định, không phải ở phần hay đổi.",
+     "title": "BẬT CACHE TRÊN ANTHROPIC",
+     "items": [
+      "Bật tự động: 1 trường",
+      "Hoặc tự đặt điểm ngắt",
+      "Tối đa 4 điểm ngắt",
+      "Đặt cuối phần cố định"
+     ],
+     "beats": [
+      "hoặc",
+      "tối",
+      "mẹo"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "So sánh 3 nhà cung cấp",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "So sánh hai nhà cung cấp lớn. Với Anthropic, ghi cache 5 phút tốn thêm 25%, tức 1,25 lần giá đầu vào. Đọc cache chỉ 10% giá, vài mô hình mới còn thấp hơn. OpenAI bật cache sẵn, giá đọc tùy mô hình. Các mô hình mới nhất của họ cũng tính phí ghi.",
+     "title": "ANTHROPIC vs OPENAI",
+     "left": {
+      "title": "Anthropic",
+      "items": [
+       "Ghi: 1,25× giá đầu vào",
+       "Đọc: 0,1× giá đầu vào",
+       "Sống 5 phút hoặc 1 giờ"
+      ]
+     },
+     "right": {
+      "title": "OpenAI",
+      "items": [
+       "Bật sẵn mặc định",
+       "Giá đọc tùy mô hình",
+       "Mô hình mới: có phí ghi"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "đọc cache",
+      "openai",
+      "các mô"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "OpenAI có một ngưỡng cần nhớ. Với các mô hình mới, phần đầu prompt phải dài ít nhất 1024 token mới được cache. Theo tài liệu của họ, token đã cache được giảm giá tới 95%, tùy mô hình.",
+     "value": "≥ 1024 token",
+     "label": "Độ dài tối thiểu để OpenAI cache (mô hình mới); giảm tới 95%",
+     "beats": [
+      "theo"
+     ],
+     "src": "https://platform.openai.com/docs/guides/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Khác biệt lớn nhất là ai quyết định chỗ cache. Anthropic cho bạn chọn: tự động hoặc tự đặt điểm ngắt. OpenAI và Gemini mặc định tự tìm phần đầu chung. Tiện hơn, nhưng bạn càng phải giữ phần đầu ổn định.",
+     "tag": "KHÁC BIỆT CHÍNH",
+     "text": "Tự động thì tiện. Nhưng phần đầu vẫn phải ổn định.",
+     "beats": [
+      "Anthropic cho",
+      "OpenAI và"
+     ],
+     "src": "https://platform.openai.com/docs/guides/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Gemini từ bản 2.5 trở lên có cache ngầm định, bật sẵn. Token đã cache rẻ hơn tới 90% trên Gemini 2.5 và 3, và tới 95% trên Gemini 4. Nếu cần chắc chắn, Gemini còn có cache tường minh do bạn tự tạo.",
+     "value": "−90%",
+     "label": "Gemini 2.5 và 3: token đã cache rẻ hơn tới 90%",
+     "beats": [
+      "nếu"
+     ],
+     "src": "https://ai.google.dev/gemini-api/docs/caching"
+    },
+    {
+     "v": "points",
+     "say": "Dù khác nhau, cả ba có bốn điểm chung. Chỉ khớp phần đầu prompt. Có độ dài tối thiểu mới được cache. Cache tự hết hạn. Và phản hồi API luôn cho biết bao nhiêu token được đọc từ cache.",
+     "title": "ĐIỂM CHUNG CỦA CẢ 3",
+     "items": [
+      "Chỉ khớp phần đầu",
+      "Có độ dài tối thiểu",
+      "Cache tự hết hạn",
+      "Phản hồi báo số token cache"
+     ],
+     "beats": [
+      "độ dài",
+      "hết",
+      "phản"
+     ],
+     "src": "https://ai.google.dev/gemini-api/docs/caching"
+    }
+   ]
+  },
+  {
+   "title": "Bên trong: phép tính và bộ nhớ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Giờ tính thật. Giả định: phần đầu cố định 10000 token, bạn hỏi 20 câu trong vòng 5 phút. Không cache, bạn trả 20 nhân 10000, tức 200000 đơn vị giá. Có cache: lần đầu ghi 12500, cộng 19 lần đọc, mỗi lần 1000. Tổng 31500.",
+     "title": "VÍ DỤ TÍNH: 20 CÂU HỎI",
+     "nodes": [
+      "Không cache: 200K",
+      "Ghi 1 lần: 12,5K",
+      "19 lần đọc: 19K",
+      "Có cache: 31,5K"
+     ],
+     "caption": "Giả định: phần đầu 10.000 token, giá Anthropic 1,25× ghi, 0,1× đọc",
+     "beats": [
+      "không cache",
+      "lần đầu",
+      "19",
+      "tổng"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "meter",
+     "say": "31500 so với 200000. Tức là tiết kiệm khoảng 84% cho phần đầu prompt. Phần câu hỏi mới và câu trả lời vẫn tính giá bình thường.",
+     "label": "TIẾT KIỆM ≈ 84%",
+     "pct": 84,
+     "color": "green",
+     "caption": "Chỉ áp dụng cho phần đầu được cache",
+     "beats": [
+      "phần câu"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Khi nào thì hòa vốn? Với 2 lượt gọi, không cache là 2 lần giá đủ. Có cache là 1,25 cộng 0,1, bằng 1,35. Vậy chỉ cần đọc lại một lần trong thời gian sống là đã có lời.",
+     "value": "1,35 < 2",
+     "label": "2 lượt gọi: có cache 1,35 so với 2 lần giá đủ",
+     "beats": [
+      "vậy"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Còn cache 1 giờ? Giá ghi là 2 lần giá đầu vào, đắt hơn bản 5 phút. Nó đáng khi các lượt gọi cách nhau hơn 5 phút nhưng dưới 1 giờ. Nếu gọi dày đặc, bản 5 phút là đủ, vì nó tự làm mới.",
+     "title": "CACHE 1 GIỜ: KHI NÀO ĐÁNG",
+     "items": [
+      "Ghi 1 giờ: 2× giá đầu vào",
+      "Hợp khi gọi thưa hơn 5 phút",
+      "Gọi dày: 5 phút là đủ"
+     ],
+     "beats": [
+      "đáng",
+      "gọi dày"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Vì sao phải khớp từ đầu? Về nguyên lý, thứ được dùng lại là bộ đệm key-value của attention. Mỗi token phụ thuộc mọi token đứng trước nó. Nên chỉ cần một token đầu khác đi, toàn bộ phần sau phải tính lại.",
+     "tag": "BÊN DƯỚI",
+     "text": "Mỗi token phụ thuộc mọi token trước nó.",
+     "beats": [
+      "Mỗi token",
+      "Nên chỉ"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180"
+    }
+   ]
+  },
+  {
+   "title": "Bẫy làm hỏng cache",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Bốn lỗi phổ biến nhất. Chèn ngày giờ hay mã phiên vào đầu prompt. Thay đổi thứ tự công cụ giữa các lượt. Phần đầu ngắn hơn mức tối thiểu, nên không bao giờ được cache. Và gọi thưa hơn thời gian sống, cache chết trước khi kịp dùng.",
+     "title": "4 LỖI PHỔ BIẾN",
+     "items": [
+      "Ngày giờ ở đầu prompt",
+      "Đổi thứ tự công cụ",
+      "Ngắn hơn mức tối thiểu",
+      "Gọi thưa hơn thời gian sống"
+     ],
+     "beats": [
+      "thay",
+      "ngắn",
+      "thưa"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Lỗi đắt nhất là ghi mà không đọc. Trên Anthropic, mỗi lần ghi cache tốn thêm 25%. Nếu phần đầu thay đổi mỗi lượt, bạn liên tục ghi mà chẳng bao giờ đọc lại. Khi đó cache làm bạn tốn hơn.",
+     "tag": "BẪY ĐẮT NHẤT",
+     "text": "Ghi mà không đọc lại = trả thêm 25%.",
+     "beats": [
+      "Nếu phần",
+      "Khi đó"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Đừng đoán, hãy đo. Phản hồi của Anthropic có một trường riêng cho số token đọc từ cache. OpenAI và Gemini cũng trả về số token đã cache. Nếu con số này luôn bằng 0, cache của bạn đang không trúng.",
+     "value": "ĐO, ĐỪNG ĐOÁN",
+     "label": "Xem số token đọc từ cache trong mỗi phản hồi",
+     "beats": [
+      "nếu"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "flow",
+     "say": "Thử ngay trong 10 phút. Gửi cùng một prompt dài 2 lần, cách nhau vài giây. Xem số token đọc từ cache ở lần thứ hai. Nếu bằng 0, so hai prompt để tìm chỗ khác nhau ở phần đầu.",
+     "title": "KIỂM TRA TRONG 10 PHÚT",
+     "nodes": [
+      "Gửi 1 prompt 2 lần",
+      "Xem token đọc từ cache",
+      "Bằng 0? So phần đầu"
+     ],
+     "caption": "Lần thứ hai phải có token đọc từ cache",
+     "beats": [
+      "xem",
+      "nếu"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "compare",
+     "say": "Và cache không phải lúc nào cũng đáng. Nó hợp với chỉ dẫn dài cố định, hỏi nhiều lần về một tài liệu, hay agent chạy nhiều vòng. Nó vô ích với prompt ngắn, prompt mỗi lần mỗi khác, hoặc các lượt gọi cách nhau rất lâu.",
+     "title": "KHI NÀO ĐÁNG DÙNG",
+     "left": {
+      "title": "Đáng dùng",
+      "items": [
+       "Chỉ dẫn dài cố định",
+       "Hỏi nhiều về 1 tài liệu",
+       "Agent chạy nhiều vòng"
+      ]
+     },
+     "right": {
+      "title": "Không đáng",
+      "items": [
+       "Prompt ngắn",
+       "Mỗi lần mỗi khác",
+       "Gọi cách nhau rất lâu"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tài liệu",
+      "vô ích",
+      "cách nhau"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Tóm tắt",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Tóm lại. Mỗi lượt, bạn gửi lại cả prompt. Cache lưu phần đầu giống hệt. Lần sau phần đó được đọc lại với giá rẻ, miễn là khớp từ token đầu tiên và còn trong thời gian sống.",
+     "title": "TÓM TẮT TRONG 4 BƯỚC",
+     "nodes": [
+      "Gửi lại cả prompt",
+      "Cache phần đầu",
+      "Đọc lại giá rẻ",
+      "Khớp từ token đầu"
+     ],
+     "caption": "Phần cố định trước, phần thay đổi sau",
+     "beats": [
+      "cache",
+      "lần sau",
+      "khớp"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Ba việc làm ngay. Dời mọi thứ hay thay đổi xuống cuối prompt. Bật cache, hoặc đặt điểm ngắt ở cuối phần cố định. Rồi đo số token đọc từ cache để chắc nó thật sự trúng.",
+     "title": "3 VIỆC LÀM NGAY",
+     "items": [
+      "Phần thay đổi xuống cuối",
+      "Bật cache, đặt điểm ngắt",
+      "Đo số token đọc từ cache"
+     ],
+     "beats": [
+      "bật",
+      "đo"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Nhớ con số: đọc cache chỉ 10% giá, ghi thêm 25%. Trong ví dụ hôm nay, 20 câu hỏi rẻ hơn khoảng 84%. Hãy thử với prompt của bạn ngay hôm nay. Nếu video hữu ích, đăng ký kênh để xem tập tiếp theo.",
+     "value": "10% · 84%",
+     "label": "Đọc cache = 10% giá · Ví dụ 20 câu hỏi: tiết kiệm 84%",
+     "beats": [
+      "trong ví dụ"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo (VieNeu) và hình ảnh dựng bằng mã; nội dung do đội ngũ AutoViral biên soạn và kiểm chứng với tài liệu gốc.",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "verified": "2026-12-03",
+   "claim": "Anthropic: ghi cache 5 phút = 1,25× giá đầu vào, 1 giờ = 2×, đọc = 0,1× (một số mô hình mới thấp hơn); thời gian sống mặc định 5 phút, làm mới khi dùng; tối đa 4 điểm ngắt; có chế độ tự động"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/prompt-caching",
+   "verified": "2026-12-03",
+   "claim": "OpenAI: cache bật mặc định, khớp phần đầu, tối thiểu 1024 token với mô hình mới, giảm giá token đã cache tới 95% tùy mô hình; mô hình mới tính phí ghi"
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/caching",
+   "verified": "2026-12-03",
+   "claim": "Gemini: cache ngầm định bật sẵn từ 2.5; token cache rẻ hơn tới 90% (2.5, 3) và 95% (Gemini 4); có cache tường minh"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-03",
+   "claim": "Mỗi lượt gửi lại toàn bộ ngữ cảnh cho mô hình"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-03",
+   "claim": "Bộ đệm key-value của attention và chia sẻ phần đầu chung giữa các yêu cầu"
+  }
+ ]
+}
