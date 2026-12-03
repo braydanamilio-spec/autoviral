@@ -11,8 +11,10 @@ tg.addEventListener('click',function(){tab(false)});ts.addEventListener('click',
 function wifiEsc(s){return String(s).replace(/([\;,:"])/g,'\\$1')}
 function data(){var k=kind.value,t=txt.value.trim();if(k==='wifi')return 'WIFI:T:'+$('#wenc').value+';S:'+wifiEsc($('#ssid').value)+';'+($('#wenc').value==='nopass'?'':'P:'+wifiEsc($('#wpw').value)+';')+';';
  if(k==='email')return t?'mailto:'+t:'';if(k==='tel')return t?'tel:'+t.replace(/[^\d+]/g,''):'';return t}
+/* the QR library writes each character as one byte; give it UTF-8 bytes so Vietnamese, Arabic etc. survive */
+function utf8(s){return unescape(encodeURIComponent(s))}
 function lum(h){h=h.replace('#','');var c=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
-function opts(){var n=+size.value;return {width:n,height:n,type:'canvas',data:data()||' ',margin:Math.round(n/32),image:logoUrl||undefined,qrOptions:{errorCorrectionLevel:logoUrl?'H':'M'},
+function opts(){var n=+size.value;return {width:n,height:n,type:'canvas',data:utf8(data())||' ',margin:Math.round(n/32),image:logoUrl||undefined,qrOptions:{errorCorrectionLevel:logoUrl?'H':'M'},
  dotsOptions:{type:dots.value,color:fg.value},cornersSquareOptions:{type:dots.value==='square'?'square':'extra-rounded',color:fg.value},cornersDotOptions:{type:dots.value==='square'?'square':'dot',color:fg.value},
  backgroundOptions:{color:bg.value},imageOptions:{margin:Math.round(n/100),imageSize:0.3,hideBackgroundDots:true}}}
 function lib(){return QR?Promise.resolve(QR):script(V+'qr-code-styling.js').then(function(){QR=window.QRCodeStyling;return QR})}

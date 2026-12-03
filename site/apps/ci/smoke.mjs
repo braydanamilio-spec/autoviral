@@ -93,7 +93,7 @@ const TESTS = {
     return 'merge 6->5 pages, rotate+reorder ok, split 2 pages, page PNG ' + png.length + ' B';
   },
   'qr-code': async (page) => {
-    const want = 'https://aistepguide.com/smoke-test?q=xin+chào';
+    const want = 'https://aistepguide.com/smoke-test?q=xin chào thế giới مرحبا';
     await page.fill('#txt', want);
     await page.waitForTimeout(500);
     await page.waitForSelector('#qr canvas');
