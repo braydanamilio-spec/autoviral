@@ -13,4 +13,8 @@ gh run view "$id" --log 2>/dev/null | grep -E 'POST [0-9]|fix:' | grep -v Deprec
 cat "$TMPDIR/qc-$id.txt"
 mkdir -p "voice-samples/review/$id"
 cp "$TMPDIR/qc-$id.txt" "voice-samples/review/$id/qc.txt"
-gh run download "$id" -n long-context-windows-vi -D "voice-samples/review/$id" && ls "voice-samples/review/$id"
+# every long-<slug>-<lang> (+ qc-post-*) artifact of the run, any topic; gh puts each pattern match in its own folder -> flatten
+d="voice-samples/review/$id"
+gh run download "$id" -p 'long-*' -p 'qc-post-*' -D "$d" || { echo "no long-*/qc-post-* artifacts in run $id"; exit 1; }
+for sub in "$d"/*(/N); do mv -f "$sub"/* "$d"/ 2>/dev/null; rmdir "$sub" 2>/dev/null; done
+ls "$d"
