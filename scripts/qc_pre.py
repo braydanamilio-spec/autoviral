@@ -178,6 +178,13 @@ def ui_text(sc):
     walk(v); return " ".join(out)
 
 
+def tkey(sc):
+    """Scene template id for variety checks: long scenes have v; Shorts scenes carry visual.kind or a key-shaped visual (one painter, many kinds)."""
+    if sc.get("v"): return sc["v"]
+    v = sc.get("visual")
+    return (v.get("kind") or "+".join(sorted(k for k in v if not k.startswith("_")))) if isinstance(v, dict) else None
+
+
 def ui_code(sc):
     """True if the scene shows a terminal / Claude Code / editor panel with a real command, prompt or tool call (runnable_code evidence)."""
     panels = [sc.get("visual")] if sc.get("v") not in ("terminal", "claudecode") else [sc.get("visual"), sc, sc.get("term"), sc.get("cc")]
@@ -217,7 +224,7 @@ def history(lang, slug, base=None):
         rows.append((os.path.getmtime(p), p, S, sc))
     rows.sort(reverse=True)
     return [{"p": p, "title": S.get("title", ""), "format": S.get("format", ""), "first": sent_split((sc[0].get("say") if sc else ""))[:1] and sent_split(sc[0].get("say"))[0] or "",
-             "skeleton": [s.get("v") for s in sc]} for _m, p, S, sc in rows[:HIST_N]]
+             "skeleton": [tkey(s) for s in sc]} for _m, p, S, sc in rows[:HIST_N]]
 
 
 def evaluate(path, hist_base=None, judge=None):
@@ -310,7 +317,7 @@ def evaluate(path, hist_base=None, judge=None):
     cd = [r["format"] for r in recent[:FORMAT_COOLDOWN]]
     c.add("format not used in last %d items" % FORMAT_COOLDOWN, 2, 0 if fmt and fmt in cd else 1, "recent: %s" % cd)
     if fmt and fmt in cd: fix("variety", "format %r was used in the last %d scripts" % (fmt, FORMAT_COOLDOWN))
-    sk = [s.get("v") for s in scenes]
+    sk = [tkey(s) for s in scenes]
     same = [r for r in recent if r["skeleton"] == sk]
     # compare template histogram too (skeletons rarely identical): >0.9 sequence similarity
     import difflib

@@ -104,6 +104,7 @@ class Spelling(unittest.TestCase):
         self.assertIn("Bàn", qc_pre.visible_text({"visual": {"label": "Bàn"}}))
         self.assertTrue(qc_pre.ui_code(sc)); self.assertTrue(qc_pre.ui_code({"v": "claudecode", "cc": {"prompt": "sửa test"}}))
         self.assertFalse(qc_pre.ui_code({"visual": {"kind": "logos", "items": ["claude"]}})); self.assertFalse(qc_pre.ui_code({"visual": {"lines": [{"cmd": "x"}]}}))
+        self.assertEqual([qc_pre.tkey(x) for x in ({"v": "stat"}, {"visual": {"kind": "logos"}}, {"visual": {"value": "1", "label": "x"}}, {})], ["stat", "logos", "label+value", None])
 
 
 class Post(unittest.TestCase):
