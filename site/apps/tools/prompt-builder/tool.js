@@ -2,7 +2,9 @@
 var ids=['role','task','ctx','cons','fmt','tone','ex'],E={};ids.forEach(function(i){E[i]=$('#'+i)});
 var style=$('#style'),ol=$('#ol'),clar=$('#clar'),uns=$('#uns'),res=$('#res');
 var LB={en:{role:'Role',task:'Task',ctx:'Context',cons:'Constraints',fmt:'Output format',tone:'Audience and tone',ex:'Example',clar:'If anything is unclear, ask me questions before answering.',uns:'If you are not sure, say so instead of guessing.'},
- vi:{role:'Vai trò',task:'Nhiệm vụ',ctx:'Bối cảnh',cons:'Ràng buộc',fmt:'Định dạng đầu ra',tone:'Đối tượng và giọng điệu',ex:'Ví dụ',clar:'Nếu có điểm chưa rõ, hãy hỏi tôi trước khi trả lời.',uns:'Nếu không chắc, hãy nói rõ thay vì đoán.'}};
+ page:{}};
+['role','task','ctx','cons','fmt','tone','ex','clar','uns'].forEach(function(k){LB.page[k]=K.t('lb_'+k)});
+if(K.lang==='en'){var po=ol.querySelector('option[value=page]');if(po)po.remove()}
 function build(){var L=LB[ol.value],xml=style.value==='xml',parts=[];
  ['role','task','ctx','cons','fmt','tone','ex'].forEach(function(k){var v=E[k].value.trim();if(!v)return;
   if(k==='cons')v=v.split('\n').map(function(l){l=l.trim();return l?(l.charAt(0)==='-'?l:'- '+l):''}).filter(Boolean).join('\n');
@@ -15,7 +17,7 @@ function run(){var t=build();res.textContent=t||K.t('empty');var n=K.estimate(t)
 var TP={summary:['role','task','ctx','cons','fmt','tone'],email:['role','task','ctx','cons','fmt','tone'],review:['role','task','ctx','cons','fmt','tone'],study:['role','task','ctx','cons','fmt','tone']};
 function fill(k){if(k==='clear'){ids.forEach(function(i){E[i].value=''});run();return}
  TP[k].forEach(function(f){E[f].value=K.t('tp_'+k+'_'+f)});run()}
-var s=K.state.get();ids.forEach(function(i){if(s[i])E[i].value=s[i]});if(s.s)style.value=s.s;ol.value=s.l||(K.lang==='vi'?'vi':'en');clar.checked=s.c==='1';if(s.u!=null)uns.checked=s.u==='1';
+var s=K.state.get();ids.forEach(function(i){if(s[i])E[i].value=s[i]});if(s.s)style.value=s.s;ol.value=(s.l==='en'||K.lang==='en')?'en':'page';clar.checked=s.c==='1';if(s.u!=null)uns.checked=s.u==='1';
 if(!ids.some(function(i){return E[i].value}))fill('summary');else run();
 [].concat(ids.map(function(i){return E[i]}),[style,ol,clar,uns]).forEach(function(e){e.addEventListener('input',run)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b)fill(b.getAttribute('data-t'))});

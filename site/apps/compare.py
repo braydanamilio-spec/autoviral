@@ -46,9 +46,13 @@ def cost(m, reqs, i, o):
     return reqs * (i * m["in"] + o * m["out"]) / 1e6
 
 
+DOT = {"vi", "de", "es", "it", "pt", "id", "tr"}
+SPACE = {"fr", "ru"}
+
+
 def num(n, lang):
     s = "{:,}".format(int(n))
-    return s.replace(",", ".") if lang == "vi" else s
+    return s.replace(",", ".") if lang in DOT else s.replace(",", "\u202f") if lang in SPACE else s
 
 
 def slug(a, b):

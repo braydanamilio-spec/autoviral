@@ -74,7 +74,9 @@ build_apps.py          generator (stdlib). build(out_dir, base, header_fn, foote
 check_data.py          validates data/*.json; warns if a provider was verified > 14 days ago (exit 1 on errors)
 data/models.json       prices/limits (source + verified per provider)
 data/crawlers.json     AI crawler tokens + purpose + source
-i18n/{en,vi}.json      shared UI strings (add pt.json/de.json/fr.json, then add the code to LANGS in build_apps.py)
+i18n/{en,vi}.json      shared UI strings for EN/VI
+lang/<l>.json          one bundle per other language (13): common + compare + tools.<slug>.{lang,ui}; built only if `i18n_tool.py check <l>` passes
+lang/_source.en.json   export of every EN string (`python3 i18n_tool.py export`); translate from this
 static/apps.css|js     shared UI kit (dark neon tokens from site/static/style.css) and helpers (state in hash, copy, download, estimate, price tiers)
 tools/<slug>/          body.html (markup with {{keys}}), tool.js, meta.json (per-language name/title/desc/intro/how/method/FAQ + UI strings + related guide ids)
 dist/                  preview build (gitignored): python3 site/apps/build_apps.py --out site/apps/dist
@@ -137,7 +139,7 @@ The news pipeline (`docs/NEWS-PIPELINE.md`) already watches provider announcemen
 
 ## 7. Known limits / follow-ups
 - **2026-12-02 upgrade, tested:** all 8 tools + the compare pages built for EN+VI; the browser smoke test (click every button/chip, no console errors, no `localStorage` crash under `data:` URLs) passed for token counter (VI), price compare, context checker, caching calculator, prompt builder, CLAUDE.md generator and llms.txt generator. The in-app browser then refused to open files (it also never opened the injection-checklist pages), so the injection checklist logic was tested in node (rules/regex) and the compare pages by a static check (46 pages: no unfilled `{{}}`, valid tag nesting, JSON-LD parses, one H1, internal links resolve, all <150 KB). Visual/mobile check of the compare pages and share-card PNG appearance is still open; do a pass on the deployed site.
-- **Only EN+VI are built.** The 15-language site is not covered: other languages need `i18n/<l>.json` + `meta.json` strings (80 KB of copy per language); without them they should link to EN. Not started.
+- **All 15 languages are built (2026-12-03):** `/<l>/apps/...` for pt de fr es it ru ja ko hi id th tr ar (ar with dir=rtl), 390 pages, all in `sitemap-apps.xml`. Sample texts (prompt-injection examples, English token sample) stay English on purpose. OG images exist for EN/VI only; other languages use the EN image (PIL cannot shape Arabic/Hindi/Thai). site/build.py must list these codes in APPS_LANGS so header/nav point to `/<l>/apps/`.
 - **Per-tool layout variety** (Variety rule) is not done: tools share the card/kpi kit, only content differs.
 - Pages were tested by loading the built pages in the in-app browser (desktop + 375 px mobile, no console errors, no horizontal scroll) and by checking the calculators' arithmetic by hand (for example caching example: 200 calls, 20K prefix, Sonnet 5.5 -> $9.00 without vs $2.40 with 90% hit rate). Share-link (`#hash`) restore could not be exercised in the preview (it renders pages as data: URLs); the code path is guarded with try/catch and should be smoke-tested on the deployed site. VI pages build with no missing strings but were not opened visually.
 - Headless Chrome/local servers are blocked in the sandbox, so no automated screenshot pipeline exists yet.

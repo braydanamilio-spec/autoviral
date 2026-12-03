@@ -12,10 +12,10 @@
  "lang": {
   "en": {
    "name": "AI Prompt Builder (Role, Task, Format)",
-   "card": "Build a clear prompt from role, task, context, constraints and format. English or Vietnamese.",
+   "card": "Build a clear prompt from role, task, context, constraints and format.",
    "title": "Free AI Prompt Builder: Role, Task, Context, Format",
    "h1": "AI prompt builder",
-   "desc": "Free prompt builder for ChatGPT, Claude and Gemini. Fill in role, task, context, constraints and format, then copy a clean prompt. English and Vietnamese.",
+   "desc": "Free prompt builder for ChatGPT, Claude and Gemini. Fill in role, task, context, constraints and format, then copy a clean prompt.",
    "intro": "Good prompts say who the model should be, what to do, what it needs to know, what limits apply and what the answer should look like. Fill in the fields, or start from an example, and copy a well-structured prompt that works in any chat assistant.",
    "how": [
     "Pick an example to start, or fill in the fields yourself.",
@@ -132,7 +132,16 @@
    "tp_study_ctx": "I can study 5 hours per week and I am a complete beginner.",
    "tp_study_cons": "One focus per week\nInclude a small practice task each week\nFree resources only",
    "tp_study_fmt": "A table with week, topic, practice task",
-   "tp_study_tone": "Encouraging, concrete"
+   "tp_study_tone": "Encouraging, concrete",
+   "lb_role": "Role",
+   "lb_task": "Task",
+   "lb_ctx": "Context",
+   "lb_cons": "Constraints",
+   "lb_fmt": "Output format",
+   "lb_tone": "Audience and tone",
+   "lb_ex": "Example",
+   "lb_clar": "If anything is unclear, ask me questions before answering.",
+   "lb_uns": "If you are not sure, say so instead of guessing."
   },
   "vi": {
    "t_summary": "Tóm tắt",
@@ -186,7 +195,16 @@
    "tp_study_ctx": "Tôi học được 5 giờ mỗi tuần và là người mới hoàn toàn.",
    "tp_study_cons": "Mỗi tuần một trọng tâm\nCó bài tập nhỏ mỗi tuần\nChỉ dùng tài nguyên miễn phí",
    "tp_study_fmt": "Bảng gồm tuần, chủ đề, bài tập",
-   "tp_study_tone": "Khích lệ, cụ thể"
+   "tp_study_tone": "Khích lệ, cụ thể",
+   "lb_role": "Vai trò",
+   "lb_task": "Nhiệm vụ",
+   "lb_ctx": "Bối cảnh",
+   "lb_cons": "Ràng buộc",
+   "lb_fmt": "Định dạng đầu ra",
+   "lb_tone": "Đối tượng và giọng điệu",
+   "lb_ex": "Ví dụ",
+   "lb_clar": "Nếu có điểm chưa rõ, hãy hỏi tôi trước khi trả lời.",
+   "lb_uns": "Nếu không chắc, hãy nói rõ thay vì đoán."
   }
  },
  "cat": "prompt"

@@ -11,9 +11,29 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compare as _cmp
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
-LANGS = ["en", "vi"]            # add "pt","de","fr" when i18n/<lang>.json + meta[lang] exist; missing langs fall back to en
-ALL_LANGS = ["en", "vi", "pt", "de", "fr"]
-PREFIX = {"en": "", "vi": "/vi", "pt": "/pt", "de": "/de", "fr": "/fr"}
+ALL_LANGS = ["en", "vi", "pt", "de", "fr", "es", "it", "ru", "ja", "ko", "hi", "id", "th", "tr", "ar"]
+PREFIX = {l: ("" if l == "en" else "/" + l) for l in ALL_LANGS}
+RTL = {"ar"}
+# EN + VI live in meta.json / i18n/*.json; every other language ships as one bundle lang/<l>.json (see i18n_tool.py).
+# A language is built only when its bundle passes i18n_tool.check (no half-translated pages).
+def _bundles():
+    out = {}
+    d = os.path.join(HERE, "lang")
+    for l in ALL_LANGS[2:]:
+        p = os.path.join(d, l + ".json")
+        if os.path.exists(p):
+            try:
+                import i18n_tool
+                errs = i18n_tool.check(l)
+                if errs:
+                    print("WARN lang %s skipped: %d i18n problems (first: %s)" % (l, len(errs), errs[0]))
+                    continue
+                out[l] = json.load(open(p, encoding="utf-8"))
+            except Exception as e:
+                print("WARN lang %s skipped: %s" % (l, e))
+    return out
+BUNDLES = _bundles()
+LANGS = ["en", "vi"] + [l for l in ALL_LANGS[2:] if l in BUNDLES]
 TOOLS = ["ai-token-counter", "context-window-checker", "prompt-caching-calculator", "ai-model-price-compare",
          "prompt-builder", "claude-md-generator", "llms-txt-robots-generator", "prompt-injection-checklist",
          "agent-cost-estimator", "mcp-config-generator", "tokenizer-visualizer"]
@@ -73,19 +93,21 @@ def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, foot
     if "en" in alts:
         hl += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (base, alts["en"])
     ldj = "".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
-    return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    return ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">%s%s'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:url" content="%s%s"><meta property="og:image" content="%s%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s%s">'
             '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark light"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.svg" type="image/svg+xml">%s%s%s</head><body>'
             '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s%s</body></html>'
-            % (lang, esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
+            % (lang, ' dir="rtl"' if lang in RTL else "", esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
                esc(title), esc(desc), base, canonical, base, og, base, og, css_tag(ap), "", ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), script))
 
 
 def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_fn=None, ap="/apps/assets/", head_extra=""):
     out_dir = out_dir or os.path.join(HERE, "dist")
     header_fn = header_fn or default_header; footer_fn = footer_fn or default_footer
-    common = {l: jload(os.path.join(HERE, "i18n", l + ".json")) for l in LANGS}
+    common = {l: (BUNDLES[l]["common"] if l in BUNDLES else jload(os.path.join(HERE, "i18n", l + ".json"))) for l in LANGS}
+    for l in BUNDLES:
+        _cmp.S[l] = BUNDLES[l]["compare"]
     shutil.rmtree(os.path.join(out_dir, "apps"), ignore_errors=True)
     a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
     for f in ("apps.css", "apps.js"):
@@ -93,10 +115,15 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     if os.path.isdir(os.path.join(HERE, "static", "og")):
         shutil.copytree(os.path.join(HERE, "static", "og"), os.path.join(a_out, "og"))
     def og_for(key, lang):
-        name = key if key.startswith("cmp-") else "%s-%s" % (key, lang)
-        return "/apps/assets/og/%s.png" % name if os.path.exists(os.path.join(HERE, "static", "og", name + ".png")) else None
+        for name in ([key] if key.startswith("cmp-") else ["%s-%s" % (key, lang), "%s-en" % key]):
+            if os.path.exists(os.path.join(HERE, "static", "og", name + ".png")):
+                return "/apps/assets/og/%s.png" % name
+        return None
     art = {l: articles(l) for l in LANGS}
     metas = {t: jload(os.path.join(HERE, "tools", t, "meta.json")) for t in TOOLS if os.path.exists(os.path.join(HERE, "tools", t, "meta.json"))}
+    for l, bd in BUNDLES.items():
+        for t, m in metas.items():
+            m["lang"][l] = bd["tools"][t]["lang"]; m["ui"][l] = bd["tools"][t]["ui"]
     built = []
     for lang in LANGS:
         ui0 = common[lang]
@@ -175,7 +202,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     # sitemap fragment for the website session (urls + hreflang)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for u in built:
-        slug = u[3:] if u.startswith("/vi/") else u
+        slug = next((u[len(PREFIX[l]):] for l in LANGS if PREFIX[l] and u.startswith(PREFIX[l] + "/")), u)
         sm.append("<url><loc>%s%s</loc>%s</url>" % (base, u, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, base, PREFIX[l] + slug) for l in LANGS)))
     sm.append("</urlset>")
     open(os.path.join(out_dir, "apps", "sitemap-apps.xml"), "w", encoding="utf-8").write("\n".join(sm))
