@@ -424,7 +424,8 @@ def render_full(src, outdir, audio_only=False):
     mp4 = os.path.join(outdir, slug + ".mp4")   # video-only segments + ONE aac encode of the whole voice track: per-segment aac priming no longer stacks up (~33 ms/chapter drift)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/segs.txt", "-i", f"{work}/full.wav", "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", mp4], check=True)
-    if "--sound" in sys.argv or os.environ.get("SOUND") == "1":   # OPT-IN (default off): original music bed + transition SFX under the voice, docs/SOUND-DESIGN.md
+    if ("--allow-silent" in sys.argv or not any(wavs)) and ("--sound" in sys.argv or os.environ.get("SOUND") == "1"): print("[sound] skipped: silent draft (no voice track to mix under; TP gate stays strict for voiced renders)")
+    elif "--sound" in sys.argv or os.environ.get("SOUND") == "1":   # OPT-IN (default off): original music bed + transition SFX under the voice, docs/SOUND-DESIGN.md
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound")); import mix as _mix, synth as _syn
         rep = _mix.apply_to_video(mp4, _mix.events_from_scenes(items, starts), S["lang"], variant=S.get("sound_variant", "a"), seed=_syn.seed_of(slug) % 1000)
         print(f"[sound] mixed: {rep['final']['lufs']} LUFS, TP {rep['final']['tp']} dBTP, duck {rep['duck_depth_db']} dB, sfx {rep['sfx_count']} (dropped {rep['sfx_dropped']}), min margin {rep['min_margin_db']} dB")
