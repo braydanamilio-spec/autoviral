@@ -8,18 +8,21 @@
  "url_slug": "vi-sao-ai-quen-sau-10-tin-nhan",
  "article_id": "video-context-windows",
  "post_url": "/vi/guides/vi-sao-ai-quen-sau-10-tin-nhan/",
- "run_id": 47012391478,
+ "run_id": 47089424243,
  "qc": {
   "post": {
-   "score": 87.1,
-   "pass": false,
-   "critical": null
+   "score": 96.7,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
   }
  },
- "qc_ok": false,
- "example": true,
- "words": 3671,
- "notes": [],
+ "qc_ok": true,
+ "example": false,
+ "words": 3584,
+ "notes": [
+  "brief link dropped (not verified): https://platform.claude.com/docs/en/build-with-claude/context-windows"
+ ],
  "links": [
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
@@ -55,11 +58,12 @@
   },
   {
    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
-   "ok": true,
-   "status": 200,
-   "final": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
-   "title": "Context windows - Claude Platform Docs",
-   "verified": "2026-12-03"
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-03",
+   "why": "network: TimeoutError"
   },
   {
    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
@@ -79,7 +83,7 @@
   }
  ],
  "stills": 6,
- "align_match": 0.994,
+ "align_match": 1.0,
  "history": [
   {
    "at": "2026-12-03T04:41:56Z",
@@ -110,9 +114,14 @@
    "at": "2026-12-03T04:50:40Z",
    "state": "draft_post",
    "note": "built from run 47012391478 (EXAMPLE: QC gate not passed, not publishable)"
+  },
+  {
+   "at": "2026-12-03T11:29:41Z",
+   "state": "draft_post",
+   "note": "built from run 47089424243"
   }
  ],
  "state": "draft_post",
- "updated": "2026-12-03T04:50:40Z",
+ "updated": "2026-12-03T11:29:41Z",
  "overlay_scenes": 12
 }

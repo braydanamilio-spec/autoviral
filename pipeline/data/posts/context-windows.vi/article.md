@@ -9,9 +9,9 @@ category: basics
 tags: cửa sổ ngữ cảnh|token|chat AI
 tagkeys: context-window|tokens|chat
 flow: Cuốn sổ nháp, không phải bộ nhớ>Token: đơn vị đo>Bên trong mô hình>Vì sao chat dài trở nên tệ>Cách làm việc cùng nó
-glance: Video=4:39, 7 chương|Nguồn=7 tài liệu gốc|Kiểm chứng=2026-12-03
+glance: Video=4:38, 7 chương|Nguồn=6 tài liệu gốc|Kiểm chứng=2026-12-03
 anchors: AI quên sau 10 tin nhắn|vì sao chat AI tệ dần|chat AI càng dài càng kém
-sources: Context windows - Claude Platform Docs|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Liu và cộng sự (2023), Lost in the Middle: How Language Models Use Long Contexts|https://arxiv.org/abs/2307.03172;;Vaswani và cộng sự (2017), Attention Is All You Need|https://arxiv.org/abs/1706.03762;;Prompt caching - Claude Platform Docs|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude Docs: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Claude Docs: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Qwen2.5-7B-Instruct: config.json (Hugging Face)|https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json
+sources: Context windows - Claude Platform Docs|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Liu và cộng sự (2023), Lost in the Middle: How Language Models Use Long Contexts|https://arxiv.org/abs/2307.03172;;Vaswani và cộng sự (2017), Attention Is All You Need|https://arxiv.org/abs/1706.03762;;Prompt caching - Claude Platform Docs|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude Docs: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Qwen2.5-7B-Instruct: config.json (Hugging Face)|https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json
 related: context, tokens, caching, rag, system-prompts, choose-approach
 level: Người mới bắt đầu
 verified: 2026-12-03
@@ -49,8 +49,6 @@ Hãy nghĩ nó như một cuốn sổ nháp. Tin nhắn của bạn, câu trả 
 
 Kích thước cuốn sổ đó chính là cửa sổ ngữ cảnh. Đó là lượng văn bản tối đa mô hình nhìn được trong một yêu cầu. Thứ gì nằm ngoài giới hạn thì với mô hình coi như không tồn tại.
 
-> **GIỚI HẠN**: Văn bản tối đa mỗi yêu cầu, gồm cả đầu vào và đầu ra ([nguồn](https://platform.claude.com/docs/en/build-with-claude/context-windows))
-
 Vậy bộ nhớ và ngữ cảnh là hai thứ khác nhau. Con người nhớ chuyện tuần trước mà không cần đọc lại. Mô hình chỉ biết những gì đang nằm trên sổ. Các tính năng gọi là bộ nhớ chỉ lưu vài ghi chú ngắn rồi dán lại vào.
 
 | Trí nhớ con người | Cửa sổ ngữ cảnh |
@@ -63,22 +61,15 @@ Vậy bộ nhớ và ngữ cảnh là hai thứ khác nhau. Con người nhớ c
 
 ## Phần 2: Token: đơn vị đo
 
-*Trong video: 0:53–1:54*
+*Trong video: 0:53–1:53*
 
 Cửa sổ không được đo bằng từ hay chữ cái. Nó được đo bằng token. Bộ tách token cắt văn bản của bạn thành các mảnh nhỏ. Mỗi mảnh ứng với một con số mà mô hình xử lý được.
 
-1. Văn bản gốc
-2. Bộ tách token
-3. Các mảnh
-4. Mã token
-
-*Mô hình chỉ thấy những con số*
-
-Trong tiếng Anh, một token trung bình khoảng bốn ký tự, tức khoảng ba phần tư một từ. Vậy một nghìn token là chừng 750 từ, khoảng một trang rưỡi.
+Trong tiếng Anh, một token trung bình khoảng 4 ký tự, tức khoảng ba phần tư một từ. Vậy 1000 token là chừng 750 từ, khoảng một trang rưỡi.
 
 > **≈ 750 từ**: tương đương khoảng 1.000 token tiếng Anh ([nguồn](https://platform.claude.com/docs/en/build-with-claude/context-windows))
 
-Hãy tính thử. Giả sử cửa sổ là hai trăm nghìn token. Bạn dán một tài liệu năm mươi nghìn token, và đã chat được 30000 token. Còn lại 120000 token cho câu trả lời và mọi thứ sắp tới. Đây là phép tính bạn nên làm trước khi dán.
+Hãy tính thử. Giả sử cửa sổ là hai trăm nghìn token. Bạn dán một tài liệu 50000 token, và đã chat được 30000 token. Còn lại 120000 token cho câu trả lời và mọi thứ sắp tới. Đây là phép tính bạn nên làm trước khi dán.
 
 > **200K − 50K − 30K = 120K**: Ví dụ tính: còn lại bao nhiêu token cho câu trả lời ([nguồn](https://platform.claude.com/docs/en/build-with-claude/context-windows))
 
@@ -106,7 +97,7 @@ Các mô hình suy nghĩ từng bước trước khi trả lời cũng tốn tok
 
 ## Phần 3: Bên trong mô hình
 
-*Trong video: 1:54–2:38*
+*Trong video: 1:53–2:37*
 
 Bên trong mô hình có một cơ chế gọi là attention. Nó cho phép mỗi token nhìn các token khác để quyết định cái gì quan trọng. Nhờ vậy từ nó được nối đúng với danh từ cách đó nhiều câu.
 
@@ -138,7 +129,7 @@ Bộ đệm cũng có giá. Để khỏi tính lại quá khứ, mô hình lưu 
 
 ## Phần 4: Vì sao chat dài trở nên tệ
 
-*Trong video: 2:38–3:37*
+*Trong video: 2:37–3:37*
 
 Khi cuộc chat dài ra, cuốn sổ đầy dần tin nhắn cũ, ngõ cụt và các lần sửa. Độ chính xác thường giảm khi prompt dài hơn, ngay cả trước khi chạm giới hạn chính thức.
 
@@ -159,7 +150,7 @@ Chi phí cũng quan trọng. Hầu hết dịch vụ tính tiền mọi token đ
 
 {{still:4}}
 
-Một ví dụ cụ thể. Bạn chat 40 lượt về một bản hợp đồng dài 20000 token. Mỗi lượt, toàn bộ hợp đồng được gửi lại. 40 nhân 20000 là 800000 token đầu vào, chỉ cho một tài liệu. Mở chat mới với bản tóm tắt hai nghìn token thì mỗi lượt nhẹ hơn mười lần.
+Một ví dụ cụ thể. Bạn chat 40 lượt về một bản hợp đồng dài 20000 token. Mỗi lượt, toàn bộ hợp đồng được gửi lại. 40 nhân 20000 là 800000 token đầu vào, chỉ cho một tài liệu. Mở chat mới với bản tóm tắt 2000 token thì mỗi lượt nhẹ hơn mười lần.
 
 1. Hợp đồng 20K token
 2. Gửi lại 40 lượt
@@ -180,7 +171,7 @@ Ba lỗi hay gặp nhất. Dán cả tài liệu khi chỉ cần vài đoạn. G
 
 ## Phần 5: Cách làm việc cùng nó
 
-*Trong video: 3:37–4:19*
+*Trong video: 3:37–4:18*
 
 Thứ nhất, hãy mở chat mới cho mỗi việc mới. Một cuốn sổ sạch tốt hơn một cuốn sổ chen chúc, và không gì từ chủ đề cũ can thiệp được.
 
@@ -189,13 +180,6 @@ Thứ nhất, hãy mở chat mới cho mỗi việc mới. Một cuốn sổ s�
 - Đừng dán thứ không cần
 
 Thứ hai, khi buộc phải tiếp tục một chat, hãy nhờ mô hình viết bản tóm tắt ngắn. Gồm các quyết định và dữ kiện đến giờ. Sau đó mở chat mới và chỉ dán bản tóm tắt. Bạn giữ được kiến thức và bỏ được nhiễu.
-
-1. Chat dài
-2. Nhờ tóm tắt
-3. Chat mới
-4. Chỉ dán bản tóm tắt
-
-*Mang theo kiến thức, bỏ lại nhiễu*
 
 Thứ ba, đặt tài liệu quan trọng ở nơi mô hình chú ý. Đặt chỉ dẫn chính ở đầu, đặt câu hỏi ở cuối. Rồi nhắc lại ngắn gọn các quy tắc then chốt trước yêu cầu cuối.
 
@@ -220,7 +204,7 @@ Và hãy nhớ, cửa sổ lớn hơn là cuốn sổ lớn hơn, không phải 
 
 ## Phần 6: Tóm tắt
 
-*Trong video: 4:19–4:39*
+*Trong video: 4:18–4:38*
 
 Hãy tóm tắt lại. Mô hình không có bộ nhớ, chỉ có một cuốn sổ được gửi lại mỗi lượt. Kích thước cuốn sổ là cửa sổ ngữ cảnh, đo bằng token, dùng chung cho đầu vào và đầu ra.
 
@@ -270,7 +254,7 @@ Bảng 1 trong bài báo [Attention Is All You Need](https://arxiv.org/abs/1706.
 
 ### Những điều tài liệu gốc nói rõ (kiểm tra ngày 2026-12-03)
 
-- Cửa sổ ngữ cảnh chứa cả lịch sử hội thoại lẫn phần mô hình đang viết ra, gồm system prompt, tin nhắn và định nghĩa công cụ ([Claude Docs](https://platform.claude.com/docs/en/build-with-claude/context-windows)). Xem thêm bài [mổ xẻ một system prompt](@guide:system-prompts).
+- Cửa sổ ngữ cảnh chứa cả lịch sử hội thoại lẫn phần mô hình đang viết ra, gồm system prompt, tin nhắn và định nghĩa công cụ (Claude Docs). Xem thêm bài [mổ xẻ một system prompt](@guide:system-prompts).
 - Token suy luận (thinking) cũng tính vào giới hạn cửa sổ. Tùy đời mô hình, API giữ lại hoặc tự bỏ các khối suy luận của lượt trước.
 - Khi đầu vào vượt cửa sổ, API trả lỗi "prompt is too long" chứ không âm thầm cắt bớt. Việc tóm tắt hay bỏ tin nhắn cũ là do ứng dụng chat làm, mỗi ứng dụng một kiểu.
 - Nghiên cứu [Lost in the Middle](https://arxiv.org/abs/2307.03172) của Liu và cộng sự thấy kết quả thường tốt nhất khi thông tin cần dùng nằm ở đầu hoặc cuối prompt, và giảm rõ khi nó nằm ở giữa.
