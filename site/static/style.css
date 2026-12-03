@@ -489,7 +489,7 @@ html.ls-open article.post p,html.ls-open article.post li,html.ls-open [data-list
 /* home v4 (site/home_v4.py) */
 .ppan[hidden]{display:none}
 .gn{font:700 .72rem var(--mono);color:var(--muted);background:var(--s2);border-radius:999px;padding:2px 7px;margin-inline-start:2px}
-.trow{padding:4px;margin:-4px}
+.trow{padding:4px;margin:-4px}.tcard:focus-visible{outline-offset:-3px}
 .tm a{display:inline-block;min-height:44px;line-height:44px;padding:0 4px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .h4{padding:var(--sp12) 0 0;max-width:860px;margin:0 auto;text-align:center}
