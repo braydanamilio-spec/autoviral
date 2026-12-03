@@ -31,10 +31,12 @@ def icon(name, size=40, color="currentColor"):
     s = re.sub(r'width="24"', f'width="{size}"', s); s = re.sub(r'height="24"', f'height="{size}"', s)
     return s.replace('stroke="currentColor"', f'stroke="{color}"').replace("\n", " ")
 
-def beat(sc, k, default):
-    """Beat k (seconds from scene start) from the scene JSON `beats` list, else the template default."""
+def beat(sc, k, default, cap=None):
+    """Beat k (seconds from scene start) from the scene JSON `beats` list, else the template default. `cap`: reveals must land by
+    ~1.5 s (QC samples a scene ~3 s in and every 7 s after), so content steps are capped; later beats are for emphasis only."""
     b = [x for x in (sc.get("beats") or []) if isinstance(x, (int, float))]   # word-anchor beats (strings) are for render_long, ignored here
-    return float(b[k]) if k < len(b) else default
+    v = float(b[k]) if k < len(b) else default
+    return min(cap, v) if cap is not None else v
 
 def fmt(v, unit):
     if v >= 1_000_000: return f"{v / 1_000_000:g}M"
@@ -44,7 +46,7 @@ def fmt(v, unit):
 # ---------------- chart (horizontal bars) ----------------
 def chart(sc, sid, t0):
     rows = sc["bars"]; vmax = sc.get("max") or max(r["value"] for r in rows); n = len(rows)
-    D = sc.get("_dur", 5.0); step = min(1.2, D * .55 / max(1, len(rows)))
+    D = sc.get("_dur", 5.0); step = min(.22, 1.0 / max(1, len(rows)))
     X0, X1, Y0 = 660, 1420, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
     h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
     for k in range(5):
@@ -53,11 +55,11 @@ def chart(sc, sid, t0):
     for i, r in enumerate(rows):
         y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
         mark = (f'<span class="ch-ico" style="border-color:{col};color:{col}">' + icon(r["icon"], 40, col) + '</span>') if r.get("icon") else f'<span class="ch-dot" style="background:{col}"></span>'
-        h += (f'<div class="ch-lab" data-t="{beat(sc, i, .6 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
+        h += (f'<div class="ch-lab" data-t="{beat(sc, i, .4 + i * step, .4 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
               f'<span><b style="color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
-              f'<div class="ch-bar" data-t="{beat(sc, i, .6 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
-              f'<div class="ch-val" data-t="{beat(sc, i, .6 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0 + 18}px;color:{col};opacity:0">0</div>')
+              f'<div class="ch-bar" data-t="{beat(sc, i, .4 + i * step, .4 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
+              f'<div class="ch-val" data-t="{beat(sc, i, .4 + i * step, .4 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0 + 18}px;color:{col};opacity:0">0</div>')
     h += f'<div class="ch-unit">{e(sc.get("unit", ""))}</div>'
     if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
@@ -79,9 +81,9 @@ def hl(line):
     return out + e(line[pos:])
 
 def code(sc, sid, t0):
-    lines = sc["code"]; n = len(lines); per = min(.55, sc.get("_dur", 5.0) * .5 / n)
+    lines = sc["code"]; n = len(lines); per = min(.25, 1.0 / n)
     h = f'<div class="cd-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="win a-in"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
-    for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{beat(sc, i, .5 + i * per):.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
+    for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{beat(sc, i, .4 + i * per, .4 + i * per):.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
     h += '</pre></div>'
     h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 28, "#5a6987")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
     h += f'<div class="out">{e(sc.get("out", ""))}</div><div class="outl">{e(sc.get("out_label", ""))}</div></div>'
@@ -90,7 +92,7 @@ def code(sc, sid, t0):
  const act=document.querySelector(s+' .act');
  q('.ty').forEach((el,i)=>{{const t={t0}+(+el.parentNode.dataset.t);tl.fromTo(el,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:Math.min(.6,{per}*.9),ease:'steps('+Math.min(40,+el.dataset.len)+')'}},t);
    tl.to(act,{{y:i*60,duration:.3,ease:'power2.out'}},t)}});
- const tend={t0}+{beat(sc, n, .5 + n * per):.2f};
+ const tend={t0}+{beat(sc, n, .5 + n * per, 1.3):.2f};
  tl.fromTo(s+' .cmd',{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},tend);
  tl.fromTo(s+' .out',{{autoAlpha:0,scale:.6}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'}},tend+.4);
  tl.fromTo(s+' .outl',{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},tend+.7);
@@ -109,17 +111,17 @@ def tokens(sc, sid, t0):
     h += f'</div><div class="tk-count a-in"><span class="tkn" data-n="{len(toks)}">0</span> token · {e(sc.get("tokenizer", ""))}</div>'
     if sc.get("no_window"): return h, f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.08));
- const ch=q('.chip'),D={sc.get('_dur',5.0)};ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.35,ease:'back.out(2)'}},{t0}+.4+k*(Math.min(2.2,D*.6)/ch.length)));
- const tk=document.querySelector(s+' .tkn');ch.forEach((el,k)=>{{const o={{v:k}};tl.to(o,{{v:k+1,duration:.05,onUpdate:()=>{{tk.textContent=Math.round(o.v)}}}},{t0}+.4+k*(Math.min(2.2,D*.6)/ch.length))}});}})();"""
+ const ch=q('.chip'),D={sc.get('_dur',5.0)};ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.35,ease:'back.out(2)'}},{t0}+.4+k*(Math.min(1.0,D*.6)/ch.length)));
+ const tk=document.querySelector(s+' .tkn');ch.forEach((el,k)=>{{const o={{v:k}};tl.to(o,{{v:k+1,duration:.05,onUpdate:()=>{{tk.textContent=Math.round(o.v)}}}},{t0}+.4+k*(Math.min(1.0,D*.6)/ch.length))}});}})();"""
     cap = sc.get("window", 27); fill = cap + 8
     h += f'<div class="cw-lab a-in">{icon("layers", 36, "#22d3ee")}<span>{e(sc.get("window_label", "Cửa sổ ngữ cảnh"))}</span></div><div class="cw"><div class="strip">'
     for k in range(fill): h += f'<i style="background:{PAL[k % len(PAL)]}"></i>'
     h += f'</div></div><div class="cw-out">{icon("scissors", 32, "#f85050")}<span>{e(sc.get("drop_label", "phần cũ bị đẩy ra ngoài"))}</span></div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.08));
- const ch=q('.chip'); ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(2)'}},{t0}+{beat(sc,0,.4):.2f}+k*(1.4/ch.length)));
- const tk=document.querySelector(s+' .tkn');ch.forEach((el,k)=>{{const o={{v:k}};tl.to(o,{{v:k+1,duration:.05,onUpdate:()=>{{tk.textContent=Math.round(o.v)}}}},{t0}+{beat(sc,0,.4):.2f}+k*(1.4/ch.length))}});
- const bl=q('.strip i'); bl.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:k<{cap}?.9:.9,duration:.2}},{t0}+{beat(sc,1,sc.get('_dur',5.0)*.38):.2f}+k*(1.4/bl.length)));
+ const ch=q('.chip'); ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(2)'}},{t0}+.4+k*(1.0/ch.length)));
+ const tk=document.querySelector(s+' .tkn');ch.forEach((el,k)=>{{const o={{v:k}};tl.to(o,{{v:k+1,duration:.05,onUpdate:()=>{{tk.textContent=Math.round(o.v)}}}},{t0}+.4+k*(1.0/ch.length))}});
+ const bl=q('.strip i'); bl.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:k<{cap}?.9:.9,duration:.2}},{t0}+{beat(sc,1,1.0,1.0):.2f}+k*(.5/bl.length)));
  tl.to(s+' .strip',{{x:-{fill - cap}*62,duration:.9,ease:'power2.inOut'}},{t0}+{beat(sc,2,sc.get('_dur',5.0)*.7):.2f});
  bl.slice(0,{fill - cap}).forEach(el=>tl.to(el,{{autoAlpha:.15,duration:.5}},{t0}+{beat(sc,2,sc.get('_dur',5.0)*.7)+.1:.2f}));
  tl.fromTo(s+' .cw-out',{{autoAlpha:0,x:-20}},{{autoAlpha:1,x:0,duration:.4}},{t0}+{beat(sc,2,sc.get('_dur',5.0)*.7)+.2:.2f});
@@ -211,8 +213,8 @@ def tokgroups(sc, sid, t0):
     D = sc.get("_dur", 5.0); n = len(sc["groups"])
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
- q('.a-g').forEach((el,k)=>{{const t={t0}+.4+k*{min(1.2, D * .7 / n):.2f};tl.fromTo(el,{{autoAlpha:0,x:-50}},{{autoAlpha:1,x:0,duration:.4,ease:'power2.out'}},t);
-   [...el.querySelectorAll('.chip')].forEach((c,j)=>tl.fromTo(c,{{autoAlpha:0,scale:.7}},{{autoAlpha:1,scale:1,duration:.3,ease:'back.out(2)'}},t+.2+j*.12))}});}})();"""
+ q('.a-g').forEach((el,k)=>{{const t={t0}+.3+k*{min(.18, 1.0 / n):.2f};tl.fromTo(el,{{autoAlpha:0,x:-50}},{{autoAlpha:1,x:0,duration:.4,ease:'power2.out'}},t);
+   [...el.querySelectorAll('.chip')].forEach((c,j)=>tl.fromTo(c,{{autoAlpha:0,scale:.7}},{{autoAlpha:1,scale:1,duration:.3,ease:'back.out(2)'}},t+.15+j*.05))}});}})();"""
     return h, js
 
 # ---------------- donut (shares of a whole) ----------------
@@ -229,13 +231,13 @@ def donut(sc, sid, t0):
         col = p.get("color") or PAL[i % len(PAL)]
         h += f'<div class="lgi"><i style="background:{col}"></i><span>{e(p["label"])}</span><b style="color:{col}">{e(fmt(p["value"], ""))}</b></div>'
     h += "</div>" + (f'<div class="dn-cap a-in">{e(sc["caption"])}</div>' if sc.get("caption") else "") + (f'<div class="src">Nguồn: {e(sc["src"])}</div>' if sc.get("src") else "")
-    D = sc.get("_dur", 5.0); n = len(parts); step = min(1.2, D * .6 / n)
+    D = sc.get("_dur", 5.0); n = len(parts); step = min(.25, 1.0 / n)
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
  tl.fromTo(s+' .dn',{{autoAlpha:0,scale:.85,rotation:-30}},{{autoAlpha:1,scale:1,rotation:0,duration:.6,ease:'power3.out'}},{t0}+.1);
  tl.fromTo(s+' .dn-c',{{autoAlpha:0}},{{autoAlpha:1,duration:.4}},{t0}+.3);
- q('.seg').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dasharray':el.dataset.l+' {C:.1f}'}},duration:.6,ease:'power2.out'}},{t0}+{beat(sc,0,.5):.2f}+k*{step:.2f}));
- q('.lgi').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:30}},{{autoAlpha:1,x:0,duration:.4}},{t0}+{beat(sc,0,.5):.2f}+k*{step:.2f}));
+ q('.seg').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dasharray':el.dataset.l+' {C:.1f}'}},duration:.6,ease:'power2.out'}},{t0}+{beat(sc,0,.4,.4):.2f}+k*{step:.2f}));
+ q('.lgi').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:30}},{{autoAlpha:1,x:0,duration:.4}},{t0}+{beat(sc,0,.4,.4):.2f}+k*{step:.2f}));
 }})();"""
     return h, js
 
@@ -277,19 +279,19 @@ def stack(sc, sid, t0):
         leg += f'<div class="st-l" style="color:{col}"><i style="background:{col}"></i>{e(p["label"])}</div>'
         x += w
     h += f'</div><div class="st-leg">{leg}</div><div class="st-eq a-eq">{e(sc.get("equation", ""))}</div>' + (f'<div class="src">Nguồn: {e(sc["src"])}</div>' if sc.get("src") else "")
-    D = sc.get("_dur", 5.0); n = len(sc["parts"]); step = min(1.2, D * .55 / n)
+    D = sc.get("_dur", 5.0); n = len(sc["parts"]); step = min(.25, .8 / n)
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.15));
- q('.st-p').forEach((el,k)=>tl.fromTo(el,{{scaleX:0,transformOrigin:'left'}},{{scaleX:1,duration:.55,ease:'power3.out'}},{t0}+{beat(sc,0,.6):.2f}+k*{step:.2f}));
- q('.st-l').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},{t0}+{beat(sc,0,.6):.2f}+k*{step:.2f}+.2));
- tl.fromTo(s+' .a-eq',{{autoAlpha:0,scale:.9}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.6)'}},{t0}+{beat(sc,0,.6):.2f}+{n}*{step:.2f}+.2);
+ q('.st-p').forEach((el,k)=>tl.fromTo(el,{{scaleX:0,transformOrigin:'left'}},{{scaleX:1,duration:.55,ease:'power3.out'}},{t0}+{beat(sc,0,.4,.4):.2f}+k*{step:.2f}));
+ q('.st-l').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},{t0}+{beat(sc,0,.4,.4):.2f}+k*{step:.2f}+.2));
+ tl.fromTo(s+' .a-eq',{{autoAlpha:0,scale:.9}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.6)'}},{t0}+{beat(sc,0,.4,.4):.2f}+{n}*{step:.2f}+.2);
 }})();"""
     return h, js
 
 # ---------------- chat app mock (generic chat layout: sidebar, thread, composer) + "what the app sends" panel ----------------
 def chat(sc, sid, t0):
     msgs = sc["messages"]
-    h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="app a-in"><div class="side"><div class="nb">+ {e(sc.get("new_chat", "Chat mới"))}</div>'
+    h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="app a-in{"" if sc.get("payload") else " solo"}"><div class="side"><div class="nb">+ {e(sc.get("new_chat", "Chat mới"))}</div>'
     h += "".join(f'<div class="hist{" on" if k == 0 else ""}">{e(t)}</div>' for k, t in enumerate(sc.get("history", [])))
     h += f'</div><div class="main"><div class="top">{e(sc.get("app_label", "Ứng dụng chat (minh hoạ)"))}</div><div class="thread">'
     for m in msgs: h += f'<div class="msg {m["who"]}"><span>{e(m["text"])}</span></div>'
@@ -298,11 +300,11 @@ def chat(sc, sid, t0):
         h += f'<div class="pay a-in"><div class="pt">{icon("file-text", 30, "#facc15")}<span>{e(sc["payload"])}</span></div><div class="pl2">'
         h += "".join(f'<div class="pi {m["who"]}">{e(m["text"][:34] + ("…" if len(m["text"]) > 34 else ""))}</div>' for m in msgs if m["who"] == "user" or m["who"] == "ai")
         h += f'</div><div class="pn"><span class="pc">0</span> {e(sc.get("payload_unit", "tin nhắn gửi lại"))}</div></div>'
-    D = sc.get("_dur", 5.0); n = len(msgs); step = min(1.1, D * .7 / n)
+    D = sc.get("_dur", 5.0); n = len(msgs); step = min(.25, 1.0 / n)
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
  const pi=q('.pi'),pc=document.querySelector(s+' .pc');
- q('.msg').forEach((el,k)=>{{const t={t0}+{beat(sc,0,.6):.2f}+k*{step:.2f};tl.fromTo(el,{{autoAlpha:0,y:30}},{{autoAlpha:1,y:0,duration:.4,ease:'power2.out'}},t);
+ q('.msg').forEach((el,k)=>{{const t={t0}+{beat(sc,0,.4,.4):.2f}+k*{step:.2f};tl.fromTo(el,{{autoAlpha:0,y:30}},{{autoAlpha:1,y:0,duration:.4,ease:'power2.out'}},t);
    if(pi[k]){{tl.fromTo(pi[k],{{autoAlpha:0,x:-40}},{{autoAlpha:1,x:0,duration:.35}},t+.25);if(pc){{const o={{v:k}};tl.to(o,{{v:k+1,duration:.3,onUpdate:()=>{{pc.textContent=Math.round(o.v)}}}},t+.25)}}}}}});
 }})();"""
     return h, js
@@ -325,7 +327,7 @@ CSS += """
 .st-p{position:absolute;top:0;height:170px;border-radius:24px;display:flex;align-items:center;justify-content:center;font:900 64px BVP,sans-serif;color:#f4f7fb}
 .st-l{position:relative;display:inline-flex;align-items:center;gap:14px;margin:0 30px;font:800 40px/1.2 BVP,sans-serif}.st-l i{width:30px;height:30px;border-radius:8px;display:block}
 .st-eq{position:absolute;left:0;right:0;top:680px;text-align:center;font:900 80px PlexMono,monospace;color:#facc15;text-shadow:0 0 40px #facc1544}
-.app{position:absolute;left:110px;top:250px;width:1080px;height:610px;border:3px solid #2a3654;border-radius:22px;background:#171717;display:flex;overflow:hidden}
+.app.solo{left:260px!important;width:1400px!important}.app.solo .msg span{max-width:900px}.app{position:absolute;left:110px;top:250px;width:1080px;height:610px;border:3px solid #2a3654;border-radius:22px;background:#171717;display:flex;overflow:hidden}
 .side{width:260px;background:#0f0f0f;padding:20px 16px;display:flex;flex-direction:column;gap:10px}.nb{font:700 28px BVP,sans-serif;color:#e6edf7;border:2px solid #333;border-radius:12px;padding:10px 14px}
 .hist{font:600 30px BVP,sans-serif;color:#9aa0a6;padding:8px 12px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hist.on{background:#262626;color:#e6edf7}
 .main{flex:1;display:flex;flex-direction:column}.top{height:60px;display:flex;align-items:center;padding:0 26px;font:700 28px BVP,sans-serif;color:#9aa0a6;border-bottom:1px solid #262626}
