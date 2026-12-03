@@ -47,7 +47,7 @@ def entries(lang, P, ui, names, verified):
 def card(e, ui):
     st = e.get("status")
     badges = ('<span class="b b-%s">%s</span>' % (st, esc(ui["d_" + st]))) if st else ""
-    if e.get("ai"): badges += '<span class="b b-ai" data-ai="%s" hidden>%s</span>' % (" ".join(e["ai"]), esc(ui["k_ai"]))
+    if e.get("ai"): badges += '<button type="button" class="b b-ai" data-ai="%s" data-tip="%s" hidden>%s</button>' % (" ".join(e["ai"]), esc(ui["k_intro"]), esc(ui["k_ai"]))
     meta = '<span class="t">%s</span>' % esc(ui["d_est"].replace("{n}", str(e["est"])))
     if e["ver"]: meta += '<span class="t ver">%s</span>' % esc(ui["verified_badge"].replace("{d}", e["ver"]))
     q = " ".join([e["name"], e["desc"], e["kw"], " ".join(e.get("tags", [])), ui["d_cat_" + e["cat"]]])

@@ -1,0 +1,33 @@
+name: apps-ui-sweep
+# Screenshots of the LIVE /apps pages at 375 and 1280, light and dark, scored (site/apps/ci/ui-sweep.mjs). CI only.
+on:
+  workflow_run:
+    workflows: [site-deploy]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apps-ui-sweep
+  cancel-in-progress: true
+jobs:
+  sweep:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: site/apps/ci }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Playwright
+        working-directory: site/apps/ci
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Wait for CDN
+        run: sleep 60
+      - name: Sweep
+        working-directory: site/apps/ci
+        run: node ui-sweep.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apps-ui-sweep, path: site/apps/ci/ui-sweep, retention-days: 14 }

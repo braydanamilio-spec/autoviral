@@ -297,3 +297,17 @@ dialog.keys .ksteps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-
 dialog.keys .ksteps li{counter-increment:ks;display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--bd);border-radius:999px;font-size:.8rem;color:var(--muted)}
 dialog.keys .ksteps li::before{content:counter(ks);display:inline-grid;place-items:center;width:18px;height:18px;border-radius:999px;background:var(--s2);color:var(--text);font-size:.7rem}
 dialog.keys .ksteps li+li::after{content:none}
+/* micro-UX */
+.toasts{position:fixed;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:60;pointer-events:none}
+.toast{max-width:min(420px,calc(100vw - 32px));padding:10px 16px;border-radius:var(--r);background:var(--s2);color:var(--text);border:1px solid var(--bd);box-shadow:var(--e2);font-size:.9rem;transition:opacity var(--m2,.25s),transform var(--m2,.25s)}
+.toast.out{opacity:0;transform:translateY(6px)}
+.tipb{position:absolute;z-index:70;padding:10px 12px;border-radius:var(--r);background:var(--s2);color:var(--text);border:1px solid var(--bd);box-shadow:var(--e2);font-size:.85rem;line-height:1.45}
+button.b.b-ai{font:inherit;cursor:help;border:0}
+.fbk{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:var(--s1);color:var(--muted);font-size:.85rem;text-decoration:none;box-shadow:var(--e2);transition:transform var(--m2,.25s) var(--ease,ease),opacity var(--m2,.25s)}
+.fbk:hover{color:var(--text);border-color:var(--acc)}
+.fbk.aside{transform:translateX(calc(100% - 44px));opacity:.6}[dir=rtl] .fbk.aside{transform:translateX(calc(-100% + 44px))}
+.fbk.aside span{visibility:hidden}
+html.embed .fbk,body:has(>.ls-bar:not([hidden])) .fbk{display:none}
+dialog.pal .pale{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media (pointer:coarse){main.wrap .btn.sm,main.wrap .chip,main.wrap .badge.favb,main.wrap .kbtn,dialog .btn.sm{min-height:40px}.tc .pin{min-width:40px;min-height:40px}}
+@media (prefers-reduced-motion:reduce){.toast,.fbk{transition:none}}
