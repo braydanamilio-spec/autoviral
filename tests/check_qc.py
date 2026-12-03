@@ -5,6 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import qc_pre, qc_post
 GOOD = os.path.join(ROOT, "render", "long", "context-windows.vi.json")
+qc_pre.LOGO_SCAN = []          # unit tests must not depend on the repo's asset folders (the real gate scans them)
 
 def good_script():
     say = lambda t: t
@@ -66,9 +67,17 @@ class Spelling(unittest.TestCase):
     def test_chart_rules(self):
         def m(S): S["chapters"][1]["scenes"].append({"v": "chart", "say": "So sánh.", "bars": [{"label": "A", "value": 5}, {"label": "B", "value": 9}], "y_min": 4})
         r = self.write(m); self.assertTrue(any("chart values without a source" in c for c in r["critical"])); self.assertTrue(any("axis does not start at 0" in c for c in r["critical"]))
-    def test_missing_logo_is_fix(self):
-        def m(S): S["chapters"][1]["scenes"][0]["say"] += " ChatGPT cũng vậy."
-        r = self.write(m); self.assertTrue(any("chatgpt" in f for f in r["fixes"]) or os.path.exists(os.path.join(qc_pre.LOGO_DIR, "chatgpt.svg")))
+    def test_brand_names_official_spelling(self):
+        self.assertEqual(qc_pre.brand_name_errors("Chat GPT, gpt-4o, Claude sonnet 4, Github"), [("Chat GPT", "ChatGPT"), ("gpt-4o", "GPT-4o"), ("Claude sonnet 4", "Claude Sonnet 4"), ("Github", "GitHub")])
+        self.assertEqual(qc_pre.brand_name_errors("ChatGPT, GPT-4o mini, CLAUDE SONNET 4, Gemini 2.5 Pro, the notion of a mistral wind"), [])
+    def test_logo_files_are_critical(self):
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "logos")); open(os.path.join(d, "logos", "openai.svg"), "w").write("<svg/>"); open(os.path.join(d, "logos", "arrow.svg"), "w").write("<svg/>")
+        old = qc_pre.LOGO_SCAN; qc_pre.LOGO_SCAN = [d]
+        try:
+            self.assertEqual([os.path.basename(x) for x in qc_pre.logo_files()], ["openai.svg"])
+            r = self.write(lambda S: None); self.assertTrue(any("third-party logo files" in c for c in r["critical"]))
+            qc_pre.LOGO_SCAN = [os.path.join(d, "none")]; r = self.write(lambda S: None); self.assertFalse(any("logo" in c for c in r["critical"]))
+        finally: qc_pre.LOGO_SCAN = old
 
 
 class Post(unittest.TestCase):

@@ -16,7 +16,7 @@ Open the cited sources (official docs first) and verify at least every number an
 | language | 7 | native-quality, natural spoken style in the locale, no calques/machine tone, TTS-friendly punctuation |
 | scene_purpose | 9 | each scene's visual shows something that the words alone cannot; no filler |
 | spelling | 8 | read EVERY on-screen string (title, chapter titles, card titles, items, labels, captions, values) and EVERY narration line as a native proofreader: spelling, diacritics/accents, grammar, agreement, word choice, capitalisation, punctuation. Any real error is CRITICAL (list it as `"spelling: <where>: <wrong> -> <right>"`) |
-| visual_facts | 6 | each product named has its official logo (assets/brand-logos/, SOURCES.md); every chart/stat/meter number is sourced and drawn honestly (axis from 0, correct units and scale, no invented precision). A wrong logo, an unsourced chart number or a truncated axis is CRITICAL |
+| visual_facts | 6 | brands are text-only (no logos or look-alike icons, assets/brand-logos/SOURCES.md) and every product name is in its official spelling (ChatGPT, GPT-4o, Claude Sonnet 4, Gemini 2.5 Pro, ...); every chart/stat/meter number is sourced and drawn honestly (axis from 0, correct units and scale, no invented precision). A logo, a misspelled product name, an unsourced chart number or a truncated axis is CRITICAL |
 | compliance | 6 | AI-voice disclosure, honest limits, no financial/medical claims, no copied text |
 
 ## Output: ONLY this JSON (no prose)
@@ -36,7 +36,7 @@ Open the cited sources (official docs first) and verify at least every number an
     "spelling": {"score": 0, "max": 8, "evidence": "every wrong word, quoted with where it is", "fixes": []},
     "visual_facts": {"score": 0, "max": 6, "evidence": "", "fixes": []}
   },
-  "critical": ["only blocking problems: false claim, invented source, copied text, harmful advice, wrong language, any spelling/grammar error, wrong logo, unsourced or distorted chart"],
+  "critical": ["only blocking problems: false claim, invented source, copied text, harmful advice, wrong language, any spelling/grammar error, any logo or misspelled product name, unsourced or distorted chart"],
   "total": 0
 }
 ```

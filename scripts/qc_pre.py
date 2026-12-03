@@ -52,11 +52,44 @@ VI_RHYME = r"(?:o|u)?(?:iê|yê|ia|ya|uô|ua|ươ|ưa|oo|a|ă|â|e|ê|i|o|ô|ơ|
 VI_SYL = re.compile("^" + VI_ONSET + VI_RHYME + "$")
 TONES = {"\u0300", "\u0301", "\u0303", "\u0309", "\u0323"}               # huyền sắc ngã hỏi nặng
 STRAY = re.compile(r"[^\W\d_]['’`´][^\W\d_]")                            # letter'letter: stray glyph (e.g. sổ'nháp)
-PRODUCTS = {"chatgpt": r"chat\s?gpt", "openai": r"open\s?ai", "claude": r"claude", "anthropic": r"anthropic", "gemini": r"gemini",
-            "google": r"google", "copilot": r"copilot", "microsoft": r"microsoft", "llama": r"llama", "meta": r"\bmeta\s+ai\b", "mistral": r"mistral",
-            "deepseek": r"deep\s?seek", "grok": r"\bgrok\b", "perplexity": r"perplexity", "midjourney": r"midjourney", "notion": r"\bnotion\b",
-            "canva": r"\bcanva\b", "cursor": r"\bcursor\s+(ai|ide|editor)\b", "github": r"github", "youtube": r"youtube", "huggingface": r"hugging\s?face"}
-LOGO_DIR = os.path.join(REPO, "assets", "brand-logos")
+# Third-party brands are TEXT-ONLY (owner decision 2026-12-03, assets/brand-logos/SOURCES.md): no logo files, official name spelling.
+OFFICIAL_NAMES = ["ChatGPT", "GPT-4o mini", "GPT-4o", "GPT-4.1", "GPT-5", "OpenAI", "Claude Opus 4", "Claude Sonnet 4", "Claude Haiku", "Claude", "Anthropic",
+                  "Gemini 2.5 Pro", "Gemini 2.5 Flash", "Gemini", "Google", "DeepSeek", "Llama", "Meta AI", "Mistral", "Grok", "xAI", "Perplexity",
+                  "Midjourney", "Notion", "Canva", "GitHub Copilot", "Microsoft Copilot", "Copilot", "GitHub", "YouTube", "Hugging Face", "Cursor", "Microsoft"]
+AMBIG_NAMES = {"Claude", "Gemini", "Llama", "Mistral", "Notion", "Cursor", "Canva", "Grok", "Perplexity", "Copilot"}   # also ordinary words: lowercase is not flagged
+BRAND_KEYS = ["chatgpt", "openai", "gpt", "claude", "anthropic", "gemini", "google", "deepseek", "llama", "meta", "mistral", "grok", "xai", "perplexity",
+              "midjourney", "notion", "canva", "copilot", "github", "microsoft", "youtube", "huggingface", "hugging-face", "cursor"]
+LOGO_SCAN = [os.path.join(REPO, "assets"), os.path.join(REPO, "render")]
+IMG_EXT = (".svg", ".png", ".webp", ".jpg", ".jpeg", ".gif", ".ico")
+
+
+def name_rx(n):
+    parts = re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+(?:\.\d+)?[a-z]?", n)          # camel-case split: ChatGPT -> Chat|GPT, so "Chat GPT" is caught
+    return re.compile(r"(?i)(?<![\w-])" + r"[\s\-_.]*".join(re.escape(p) for p in parts) + r"(?![\w-]*\w)")
+
+
+def brand_name_errors(text):
+    """Product names not written in their official spelling (ALL CAPS of the official form is fine on title cards)."""
+    out, taken = [], []
+    for n in OFFICIAL_NAMES:                                      # longest/specific names first, as listed
+        for m in name_rx(n).finditer(text):
+            if any(a <= m.start() < b for a, b in taken): continue
+            taken.append((m.start(), m.end())); got = m.group(0)
+            if got in (n, n.upper()) or (n in AMBIG_NAMES and got.islower()): continue
+            out.append((m.start(), got, n))
+    return [(g, n) for _p, g, n in sorted(out)]
+
+
+def logo_files():
+    """Image files under assets/ and render/ whose name contains a third-party brand key."""
+    hits = []
+    for base in LOGO_SCAN:
+        for d, dirs, files in os.walk(base):
+            dirs[:] = [x for x in dirs if x not in ("node_modules", "out", "output", ".cache", "__pycache__", "shots")]
+            for f in files:
+                low = f.lower()
+                if low.endswith(IMG_EXT) and any(k in re.sub(r"[^a-z0-9-]", "", low) for k in BRAND_KEYS): hits.append(os.path.relpath(os.path.join(d, f), REPO))
+    return hits
 
 
 def vi_syllable_ok(tok):
@@ -334,17 +367,14 @@ def evaluate(path, hist_base=None, judge=None):
 
     # ---- visual facts: logos, chart numbers, chart axes (6)
     c = C_("visual_facts")
-    sources_md = ""
-    try: sources_md = open(os.path.join(LOGO_DIR, "SOURCES.md"), encoding="utf-8").read().lower()
-    except OSError: pass
-    mentioned = sorted({k for k, rx in PRODUCTS.items() if re.search("(?i)" + rx, " ".join(visible_text(s_) + " " + s_.get("say", "") for s_ in scenes))})
-    def has_logo(k): return any(os.path.exists(os.path.join(LOGO_DIR, k + e)) for e in (".svg", ".png", ".webp"))
-    nologo = [k for k in mentioned if not has_logo(k)]; nosrc = [k for k in mentioned if has_logo(k) and k not in sources_md]
-    c.add("every named product has a logo in assets/brand-logos/ listed in SOURCES.md", 2, 1 - (len(nologo) + len(nosrc)) / max(1, len(mentioned)), "products %s" % mentioned)
-    if nologo: fix("visual_facts", "no logo file in assets/brand-logos/ for %s (official press-kit SVG, recorded in SOURCES.md)" % nologo)
-    if nosrc: fix("visual_facts", "logos not recorded in assets/brand-logos/SOURCES.md (source URL + licence + date): %s" % nosrc)
-    badlogo = [(i, sc.get("logo")) for i, sc in enumerate(scenes) if sc.get("logo") and not has_logo(str(sc.get("logo")).lower())]
-    if badlogo: critical.append("scene logo not in assets/brand-logos/: %s" % badlogo[:6])
+    lf = logo_files()
+    c.add("no third-party logo files in assets/ or render/ (text-only wordmarks)", 1, 0 if lf else 1, "%d files" % len(lf))
+    if lf: critical.append("third-party logo files present (owner rule: text-only wordmarks): %s" % lf[:6])
+    logo_sc = [(i, sc.get("logo")) for i, sc in enumerate(scenes) if sc.get("logo") or sc.get("icon_brand")]
+    if logo_sc: critical.append("scenes ask for a brand logo (use a drawn wordmark instead): %s" % logo_sc[:6])
+    bn = [(where, g, n) for where, txt in screen + subs for g, n in brand_name_errors(txt)]
+    c.add("product names in official spelling", 1, 0 if bn else 1, "%d" % len(bn))
+    if bn: critical.append("product names not in official spelling: %s" % ["%s: %r -> %r" % x for x in bn[:8]])
     def chart_data(sc):
         for k in ("bars", "data", "series", "points_data"):
             v = sc.get(k)
