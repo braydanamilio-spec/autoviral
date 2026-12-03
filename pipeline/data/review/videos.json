@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03T04:50:40Z",
+ "updated": "2026-12-03T11:13:01Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -27,6 +27,33 @@
     "updated": "2026-12-03T04:50:40Z"
    },
    "updated": "2026-12-03T04:50:40Z"
+  },
+  {
+   "id": "tokens.vi",
+   "slug": "tokens",
+   "lang": "vi",
+   "title": "Token từ chữ đến tiền: vì sao tiếng Việt tốn hơn và cách cắt hóa đơn AI",
+   "stage": "final_review",
+   "run_id": 47089416630,
+   "qc": {
+    "post": {
+     "score": 98.0,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false
+    }
+   },
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/tokens.vi",
+    "url": "/vi/guides/token-tu-chu-den-tien-vi-sao-tieng/",
+    "words": 2535,
+    "links_ok": 5,
+    "links_dropped": 3,
+    "example": false,
+    "updated": "2026-12-03T11:13:01Z"
+   },
+   "updated": "2026-12-03T11:13:01Z"
   }
  ]
 }

@@ -1,0 +1,109 @@
+{
+ "id": "tokens.vi",
+ "slug": "tokens",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-03T11:13:01Z",
+ "social": {},
+ "url_slug": "token-tu-chu-den-tien-vi-sao-tieng",
+ "article_id": "video-tokens",
+ "post_url": "/vi/guides/token-tu-chu-den-tien-vi-sao-tieng/",
+ "run_id": 47089416630,
+ "qc": {
+  "post": {
+   "score": 98.0,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2535,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://arxiv.org/abs/1508.07909",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/1508.07909",
+   "title": "[1508.07909] Neural Machine Translation of Rare Words with Subword Units",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2305.15425",
+   "title": "[2305.15425] Language Model Tokenizers Introduce Unfairness Between Languages",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/tokens",
+   "ok": false,
+   "status": 200,
+   "final": "https://aistudio.google.com/docs/tokens",
+   "title": "Understand and count tokens - Gemini API | Google AI Studio",
+   "verified": "2026-12-03",
+   "why": "final host aistudio.google.com not allowed"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "title": "Pricing - Claude Platform Docs",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+   "title": "Token counting - Claude Platform Docs",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://datatracker.ietf.org/doc/html/rfc3629",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-03",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://unicode.org/reports/tr15/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-03",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://platform.openai.com/tokenizer",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.openai.com/tokenizer",
+   "title": "OpenAI Platform",
+   "verified": "2026-12-03"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 12,
+ "history": [
+  {
+   "at": "2026-12-03T11:13:01Z",
+   "state": "draft_post",
+   "note": "built from run 47089416630"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-03T11:13:01Z"
+}

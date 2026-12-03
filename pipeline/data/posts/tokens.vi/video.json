@@ -1,0 +1,97 @@
+{
+ "id": "tokens.vi",
+ "title": "Token từ chữ đến tiền: vì sao tiếng Việt tốn hơn và cách cắt hóa đơn AI",
+ "duration": 305.23,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Giới thiệu",
+   "end": 19.4
+  },
+  {
+   "t": 19.4,
+   "title": "Token được cắt ra thế nào?",
+   "end": 77.7
+  },
+  {
+   "t": 77.7,
+   "title": "Vì sao tiếng Việt tốn token hơn?",
+   "end": 132.3
+  },
+  {
+   "t": 132.3,
+   "title": "Chuyên sâu: token thành tiền",
+   "end": 185.8
+  },
+  {
+   "t": 185.8,
+   "title": "Đếm token thế nào cho đúng?",
+   "end": 229.5
+  },
+  {
+   "t": 229.5,
+   "title": "Cắt token: mẹo và bẫy",
+   "end": 278.1
+  },
+  {
+   "t": 278.1,
+   "title": "Tóm tắt",
+   "end": 305.2
+  }
+ ],
+ "stills": [
+  {
+   "file": "still-1.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 58.3,
+   "alt": "Khung hình trong video: Từ phổ biến: 1 token · từ hiếm, tên riêng: nhiều mảnh",
+   "caption": "Token được cắt ra thế nào? (phút 0:58 trong video)"
+  },
+  {
+   "file": "still-2.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 105.6,
+   "alt": "Khung hình trong video: Vì sao tiếng việt tốn hơn: Tiếng Anh / Tiếng Việt",
+   "caption": "Vì sao tiếng Việt tốn token hơn? (phút 1:46 trong video)"
+  },
+  {
+   "file": "still-3.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 140.9,
+   "alt": "Khung hình trong video: Claude Sonnet 4.6: đầu ra đắt gấp 5 lần: Đầu vào 3; Đầu ra 15",
+   "caption": "Chuyên sâu: token thành tiền (phút 2:21 trong video)"
+  },
+  {
+   "file": "still-4.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 226.6,
+   "alt": "Khung hình trong video: Ước lượng vs đếm thật: Chia 4 ký tự / Đếm bằng API",
+   "caption": "Đếm token thế nào cho đúng? (phút 3:47 trong video)"
+  },
+  {
+   "file": "still-5.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 253.3,
+   "alt": "Khung hình trong video: Bẫy khi cắt token: Bẫy / Nên làm",
+   "caption": "Cắt token: mẹo và bẫy (phút 4:13 trong video)"
+  },
+  {
+   "file": "still-6.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 286.5,
+   "alt": "Khung hình trong video: Token: từ chữ đến tiền: bpe cắt văn bản → Tiếng Việt: nhiều mảnh hơn → Đầu ra đắt gấp 5 → Đếm, cache, theo lô",
+   "caption": "Tóm tắt (phút 4:47 trong video)"
+  }
+ ],
+ "poster": "poster.webp",
+ "og": "thumb.jpg",
+ "youtube_id": "",
+ "upload_date": "",
+ "hreflang": "vi"
+}
