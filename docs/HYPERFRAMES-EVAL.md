@@ -49,3 +49,6 @@
 ## 4. Quyết định sau khi có số
 - Nếu render ≤ ~2× thời gian PIL và hình rõ đẹp hơn → dùng cho scene mới (title, chart, karaoke) qua đường riêng, không đụng render.py.
 - Nếu > 5× hoặc lỗi font/Chrome trên runner → skip.
+
+## Quy tắc thương hiệu (chủ quyết 2026-12-03)
+Chỉ dùng chữ: tên sản phẩm vẽ bằng font của mình (+ màu nhận diện hãng), không dùng file logo thật, không đồng ý điều khoản nào. Mock UI dùng bố cục chat chung, không tên/logo hãng. Chi tiết: `assets/brand-logos/SOURCES.md`.

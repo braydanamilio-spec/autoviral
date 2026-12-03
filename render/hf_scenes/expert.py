@@ -9,6 +9,8 @@ Usage (sample): python3 expert.py SCENES.json OUTDIR   -> OUTDIR/index.html (+ a
 import html, json, os, re, shutil, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 e = lambda s: html.escape(unicodedata.normalize("NFC", str(s)))
+# Text-only wordmarks (owner decision 2026-12-03, assets/brand-logos/SOURCES.md): our font + identity colour, never a logo file.
+BRAND_COLORS = {"openai": "#e6edf7", "anthropic": "#d97757", "google": "#4285f4"}
 PAL = ["#22d3ee", "#facc15", "#4ade80", "#fb923c", "#a78bfa", "#f472b6"]
 
 def icon(name, size=40, color="currentColor"):
@@ -41,7 +43,7 @@ def chart(sc, sid, t0):
         y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
         mark = (f'<span class="ch-ico" style="border-color:{col};color:{col}">' + icon(r["icon"], 40, col) + '</span>') if r.get("icon") else f'<span class="ch-dot" style="background:{col}"></span>'
         h += (f'<div class="ch-lab" data-t="{beat(sc, i, .6 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
-              f'<span><b>{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
+              f'<span><b style="color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
               f'<div class="ch-bar" data-t="{beat(sc, i, .6 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
               f'<div class="ch-val" data-t="{beat(sc, i, .6 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;color:{col}">0</div>')

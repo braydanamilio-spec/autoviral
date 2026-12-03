@@ -44,17 +44,20 @@
    {
     "label": "GPT-4o",
     "sub": "OpenAI",
-    "value": 128000
+    "value": 128000,
+    "brand": "openai"
    },
    {
     "label": "Claude Sonnet 4",
     "sub": "Anthropic · mức chuẩn",
-    "value": 200000
+    "value": 200000,
+    "brand": "anthropic"
    },
    {
     "label": "Gemini 2.5 Pro",
     "sub": "Google",
-    "value": 1000000
+    "value": 1000000,
+    "brand": "google"
    }
   ],
   "src": "tài liệu model của OpenAI, Anthropic, Google",

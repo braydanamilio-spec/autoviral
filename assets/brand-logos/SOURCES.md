@@ -1,14 +1,16 @@
-# Third-party brand logos — status (checked 2026-12-03)
+# Third-party brands — TEXT-ONLY by owner decision 2026-12-03
 
-**No logo files are stored here yet.** Every official source ties logo use to terms that someone must accept or a
-permission that must be requested; the project rule (CLAUDE.md) says only the owner may accept legal terms.
-Until the owner decides, videos show the product **name as plain text** (nominative use), never a look-alike icon.
+**Rule:** no third-party logo files are used or stored, and no brand terms are accepted.
+A product is shown as a **wordmark we draw ourselves**: the product name in our own font (Inter), optionally in the
+brand's identity colour (see `BRAND_COLORS` in `render/hf_scenes/expert.py`), small, only on the scene that talks about
+that product, never as our own branding, never more prominent than the channel's identity, and no look-alike icons.
+Chat/app mock-ups use a generic chat layout without any product name or logo.
 
-| Brand | Official source | What the terms say (summary) | Needed from owner |
-|---|---|---|---|
-| OpenAI (GPT-4o, ChatGPT) | https://openai.com/brand/ — assets zip `https://cdn.openai.com/brand/openai-logos.zip` | "By using our logos, you agree to our Marks usage terms." Use only when it directly relates to OpenAI services, exactly as provided, not more prominent than your own marks, no modification; permission is revocable; other uses → partnercomms@openai.com | Read + accept the Marks usage terms (or email for permission) |
-| Anthropic (Claude) | https://www.anthropic.com/press-kit — zip on assets.claude.com | Press-kit terms not readable without downloading the kit (not fetched) | Open the press kit, read its usage terms, decide |
-| Google (Gemini) | https://www.google.com/permissions/logos-trademarks/ · Partner Marketing Hub | Product icons/logos: "create a Partner Marketing Hub account … request permission through our approval form"; free use only for news/classroom, "not … for marketing or business purposes" (a monetised channel is business) | Create a Partner Marketing Hub account and submit an approval request (or keep text only) |
+Why (checked 2026-12-03, for the record):
+| Brand | Official source | Terms summary |
+|---|---|---|
+| OpenAI | https://openai.com/brand/ | "By using our logos, you agree to our Marks usage terms"; revocable permission, use exactly as provided |
+| Anthropic | https://www.anthropic.com/press-kit | usage terms inside the press-kit zip (not downloaded) |
+| Google (Gemini) | https://www.google.com/permissions/logos-trademarks/ | product logos need a Partner Marketing Hub account + approval; free use only for news/classroom, not business |
 
-When a logo is approved: put the untouched file here as `<brand>.svg`, add a row with URL, date, terms version and
-approval reference, and use it small (≤ 48 px high), original colours/aspect, only on the scene that talks about that product.
+Changing this rule needs a new explicit owner decision in chat (record date + terms version here).
