@@ -178,3 +178,41 @@ main.wrap .dash>*{min-width:0}
 @media(max-width:900px){main.wrap .dash{grid-template-columns:minmax(0,1fr)}main.wrap .dside nav{max-width:100%}}
 /* RTL: the off-screen skip link must sit off the right edge, or it widens the page leftwards */
 html[dir=rtl] .skip{left:auto;right:-9999px}html[dir=rtl] .skip:focus{right:8px}
+/* embed (drawer) mode: tool only */
+html.embed header.site,html.embed footer.site,html.embed .skip,html.embed main .xhead,html.embed main .xtra,html.embed .err+.err{display:none!important}
+html.embed main.wrap{padding-top:8px;padding-bottom:16px}html.embed body{background:var(--bg)}
+/* quick-open drawer + card snippet */
+main.wrap .tc .snip{margin-top:6px;font-size:.8rem;color:var(--acc)}
+main.wrap .qo{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:34px;padding:4px 12px;border:1px solid var(--bd);border-radius:99px;background:transparent;color:var(--text);font:inherit;font-size:.8rem;cursor:pointer}
+main.wrap .qo:hover{border-color:var(--acc);color:var(--acc)}main.wrap .qo .ic{width:16px;height:16px}
+main.wrap .dgrid[data-view=list] .qo{margin:0}
+dialog.drw{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(760px,96vw);padding:0;border:0;border-inline-start:1px solid var(--bd);background:var(--bg);color:var(--text);box-shadow:-30px 0 70px -20px rgba(0,0,0,.6)}
+[dir=rtl] dialog.drw{inset:0 auto 0 0}
+dialog.drw[open]{display:flex;flex-direction:column}dialog.drw::backdrop{background:rgba(5,8,16,.55)}
+:root[data-theme=light] dialog.drw::backdrop{background:rgba(15,23,42,.3)}
+.drh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd)}.drh h2{flex:1;margin:0;font-size:1.05rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drh .btn{min-height:38px}.drh .btn.icon{width:40px;padding:0;display:grid;place-items:center}.drh .ic{width:20px;height:20px}
+.drb{position:relative;flex:1;min-height:0}.drb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .15s}.drb iframe.on{opacity:1}
+.drl{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--muted)}.drl[hidden]{display:none}
+.drl::before{content:"";width:28px;height:28px;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--acc);animation:spin 1s linear infinite;margin-bottom:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drerr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}.drerr[hidden]{display:none}
+@media(max-width:600px){dialog.drw{width:100vw;border:0}}
+@media(prefers-reduced-motion:reduce){.drl::before{animation:none}}
+
+/* command palette */
+dialog.pal{width:min(640px,94vw);max-height:min(70vh,560px);margin:12vh auto auto;padding:0;border:1px solid var(--bd);border-radius:16px;background:var(--s1);color:var(--text);box-shadow:0 30px 70px -20px rgba(0,0,0,.65);overflow:hidden}
+dialog.pal[open]{display:flex;flex-direction:column}dialog.pal::backdrop{background:rgba(5,8,16,.55)}
+:root[data-theme=light] dialog.pal::backdrop{background:rgba(15,23,42,.3)}
+.palq{padding:10px;border-bottom:1px solid var(--bd)}.palq input{width:100%;min-height:46px;font-size:1.05rem;border:0;background:transparent;color:var(--text);padding:6px 10px;outline:none}
+.palq input:focus-visible{outline:none}
+dialog.pal ul{list-style:none;margin:0;padding:6px;overflow:auto;flex:1}
+dialog.pal li[role=option]{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+dialog.pal li[role=option] span{flex:1;min-width:0}dialog.pal li small{color:var(--dim);font-size:.78rem}
+dialog.pal li[aria-selected=true]{background:var(--s2);box-shadow:inset 3px 0 0 var(--acc)}
+[dir=rtl] dialog.pal li[aria-selected=true]{box-shadow:inset -3px 0 0 var(--acc)}
+dialog.pal .palg{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:700;padding:10px 12px 4px}
+.palh{margin:0;padding:8px 14px;border-top:1px solid var(--bd)}
+main.wrap .kbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}
+main.wrap .kbtn kbd{border:0;background:transparent;padding:0}
+.drl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}

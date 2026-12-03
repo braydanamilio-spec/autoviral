@@ -24,7 +24,9 @@ function paintPins(root){$$('li.tc',root||document).forEach(function(li){var on=
 function row(box,ul,ids){var list=ids.map(function(id){return cards.filter(function(c){return c.getAttribute('data-id')===id})[0]}).filter(Boolean).slice(0,4);
  ul.innerHTML='';list.forEach(function(c){var n=c.cloneNode(true);n.removeAttribute('hidden');ul.appendChild(n)});box.hidden=!list.length;paintPins(ul)}
 function has(id){return cards.some(function(c){return c.getAttribute('data-id')===id})}
-function render(){var ws=norm(q.value).split(/\s+/).filter(Boolean),shown=[];
+function snaps(){var o;try{o=JSON.parse(localStorage.getItem('apps:snap')||'{}')}catch(e){o={}}if(!o||typeof o!=='object')o={};
+ cards.forEach(function(li){var s=o[li.getAttribute('data-id')],p=$('.snip',li);if(!p)return;if(s&&s.t){p.textContent=K.t('d_last',{s:s.t});p.hidden=false}else p.hidden=true})}
+function render(){snaps();var ws=norm(q.value).split(/\s+/).filter(Boolean),shown=[];
  cards.forEach(function(li){var s=ws.length?score(li,ws):1;li._s=s;var vis=s>0&&ok(li);li.hidden=!vis;if(vis)shown.push(li)});
  var order=cards.slice().sort(function(a,b){return ws.length?(b._s-a._s)||cmp(a,b):cmp(a,b)});order.forEach(function(li){grid.appendChild(li)});
  var calm=!ws.length&&view==='all'&&!filt.off&&!filt.sig&&!filt['new'];
@@ -50,4 +52,23 @@ q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';render(
 var s0=K.state.get();if(s0.q)q.value=s0.q;if(s0.v)view=s0.v;if(s0.f)String(s0.f).split(',').forEach(function(k){filt[k]=true;var b=$('[data-f="'+k+'"]');if(b)b.setAttribute('aria-pressed','true')});
 if(pref.sort){sort=pref.sort;$('#dsort').value=sort}setView(pref.view==='list'?'list':'grid');
 paintPins();render();
+window.addEventListener('apps:refresh',function(){rec=rd(RK,[]);if(!Array.isArray(rec))rec=[];render()});
+})();
+/* quick-open drawer: the tool runs in a sandboxed same-origin iframe (?embed=1), state stays in its own localStorage/hash */
+(function(){var K=AppKit,$=K.$,$$=K.$$,drw=$('#drw'),frm=$('#drwF'),tmo,cur='';if(!drw||!drw.showModal)return;
+function open(li){var href=$('h3 a',li).getAttribute('href');cur=href;
+ $('#drwT').textContent=li.getAttribute('data-n');frm.title=li.getAttribute('data-n');$('#drwFull').href=href;$('#drwE2').href=href;
+ $('#drwL').hidden=false;$('#drwE').hidden=true;frm.classList.remove('on');frm.src=href+'?embed=1';
+ clearTimeout(tmo);tmo=setTimeout(function(){if(!frm.classList.contains('on')){$('#drwL').hidden=true;$('#drwE').hidden=false}},10000);
+ drw.showModal()}
+K.quick=function(id){var li=$('#grid li.tc[data-id="'+id+'"]');if(li&&$('.qo',li)){open(li);return true}return false};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-qo]');if(b){e.preventDefault();e.stopPropagation();open(b.closest('li.tc'));return}
+ if(e.target.closest('#drw [data-close]'))drw.close()},true);
+/* "Open full page" keeps what the user typed: copy the iframe's current hash (state) */
+$('#drwFull').addEventListener('click',function(){try{var h=frm.contentWindow.location.hash;if(h)this.href=cur+h}catch(x){}});
+drw.addEventListener('click',function(e){if(e.target===drw)drw.close()});
+drw.addEventListener('close',function(){frm.src='about:blank';clearTimeout(tmo);try{window.dispatchEvent(new Event('apps:refresh'))}catch(x){}});
+window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.source!==frm.contentWindow)return;
+ if(e.data.type==='apps:ready'){frm.classList.add('on');$('#drwL').hidden=true;clearTimeout(tmo)}
+ else if(e.data.type==='apps:nav'){try{var u=new URL(e.data.href,location.href);if(u.origin===location.origin)location.href=u.href}catch(x){}}});
 })();

@@ -95,6 +95,9 @@ def js_tag(ap):
     return '<script src="%sapps.js"></script>' % ap
 
 
+IDX = {}   # lang -> command-palette JSON (filled by build())
+
+
 def clamp(s, n):
     """shorten to n chars on a word boundary (no-space scripts: hard cut), ending with an ellipsis."""
     s = str(s)
@@ -114,10 +117,10 @@ def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, foot
     return ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">%s%s'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:url" content="%s%s"><meta property="og:image" content="%s%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s%s">'
-            '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark light"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.svg" type="image/svg+xml">%s%s%s</head><body>'
-            '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s%s</body></html>'
+            '<script>if(/[?&]embed=1(&|$)/.test(location.search)&&window.top!==window)document.documentElement.classList.add(\'embed\')</script><meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark light"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.svg" type="image/svg+xml">%s%s%s</head><body>'
+            '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s%s%s</body></html>'
             % (lang, ' dir="rtl"' if lang in RTL else "", esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
-               esc(title), esc(desc), base, canonical, base, og, base, og, css_tag(ap), "", ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), script))
+               esc(title), esc(desc), base, canonical, base, og, base, og, css_tag(ap), "", ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), ('<script id="apps-idx" type="application/json">%s</script>' % IDX[lang]) if lang in IDX else "", script))
 
 
 def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_fn=None, ap="/apps/assets/", head_extra=""):
@@ -165,6 +168,10 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
         except Exception:
             pass
         ents = _dash.entries(lang, P, ui0, names, ver)
+        # command-palette index for every /apps/ page of this language (names, URLs, categories, languages)
+        IDX[lang] = json.dumps({"t": [[e["name"], e["url"], ui0["d_cat_" + e["cat"]], e["icon"], e["id"]] for e in sorted(ents, key=lambda e: e["rank"])],
+                                "c": [[ui0["d_cat_" + c], "%s/apps/c/%s/" % (P, c)] for c in _dash.CATS if any(e["cat"] == c for e in ents)],
+                                "l": [[common[l].get("lang_name", l), PREFIX[l] + "/apps/"] for l in LANGS]}, ensure_ascii=False).replace("</", "<\\/")
         hub_script = ('<script id="i18n" type="application/json">%s</script>%s<script>%s</script>'
                       % (json.dumps(ui0, ensure_ascii=False).replace("</", "<\\/"), js_tag(ap), open(os.path.join(HERE, "hub", "hub.js"), encoding="utf-8").read()))
         for cat in [None] + [c for c in _dash.CATS if any(e["cat"] == c for e in ents)]:
@@ -198,8 +205,8 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
                 if rid in art[lang]:
                     sl, ti = art[lang][rid]; rel += '<li><a href="%s/guides/%s/">%s</a></li>' % (PREFIX[lang], sl, esc(ti))
             sib = "".join('<li><a href="%s/apps/%s/">%s</a></li>' % (PREFIX[lang], o, esc(L(lang, metas[o]["lang"])["name"])) for o in m.get("see_also", []) if o in metas and _dash.allowed(o, lang))
-            body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s</span> <span class="badge">%s</span> <button type="button" class="badge kbbtn" data-kb aria-keyshortcuts="Shift+Slash"><kbd>?</kbd> %s</button></p>'
-                    '<noscript><p class="note">%s</p></noscript>%s<h2>%s</h2><ol>%s</ol><h2>%s</h2><p>%s</p><h2>%s</h2>%s<h2>%s</h2><ul class="related">%s</ul>%s<p class="note">%s</p>'
+            body = ('<div class="xhead"><nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s</span> <span class="badge">%s</span> <button type="button" class="badge kbbtn" data-kb aria-keyshortcuts="Shift+Slash"><kbd>?</kbd> %s</button></p>'
+                    '</div><noscript><p class="note">%s</p></noscript>%s<div class="xtra"><h2>%s</h2><ol>%s</ol><h2>%s</h2><p>%s</p><h2>%s</h2>%s<h2>%s</h2><ul class="related">%s</ul>%s<p class="note">%s</p></div>'
                     % (PREFIX[lang] or "/", esc(ui["home"]), PREFIX[lang], esc(ui["nav_apps"]), esc(c["name"]), esc(c["h1"]), esc(c["intro"]), esc(ui["free_badge"]), esc(ui["local_badge"]), esc(ui["kb_btn"]), esc(ui["noscript"]),
                        tool_html, esc(ui["how_h"]), how, esc(ui["method_h"]), esc(c["method"]), esc(ui["faq_h"]), faq, esc(ui["related_h"]), rel,
                        ('<h2>%s</h2><ul class="related">%s</ul>' % (esc(ui["more_tools"]), sib)) if sib else "", esc(ui["privacy_local"])))

@@ -101,7 +101,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-shar
 /* keyboard shortcuts (? help, / focus, Ctrl/Cmd+Enter main action) and a friendly error banner */
 (function(){var K=window.AppKit,dlg,mac=/Mac|iP/.test(navigator.platform||'');
 function help(){if(!dlg){dlg=document.createElement('dialog');dlg.className='kb';dlg.setAttribute('aria-labelledby','kbH');
- var rows=[['?','kb_help'],['/','kb_focus'],[(mac?'⌘':'Ctrl')+' + Enter','kb_run'],['Esc','kb_close']];
+ var rows=[['?','kb_help'],['/','kb_focus'],[(mac?'⌘':'Ctrl')+' + K','kb_palette'],[(mac?'⌘':'Ctrl')+' + Enter','kb_run'],['Esc','kb_close']];
  dlg.innerHTML='<h2 id="kbH">'+K.t('kb_title')+'</h2><table>'+rows.map(function(r){return '<tr><td><kbd>'+r[0]+'</kbd></td><td>'+K.t(r[1])+'</td></tr>'}).join('')+'</table><form method="dialog"><button class="btn">'+K.t('kb_close')+'</button></form>';
  document.body.appendChild(dlg)}
  if(dlg.showModal)dlg.showModal()}
@@ -115,3 +115,52 @@ document.addEventListener('keydown',function(e){var t=e.target,typing=/^(INPUT|T
 var shown=0;if(window.addEventListener)window.addEventListener('error',function(){if(shown++)return;var m=document.querySelector('main .tool')||document.querySelector('main');if(!m)return;
  var d=document.createElement('p');d.className='err';d.setAttribute('role','alert');d.textContent=K.t('err_js');m.parentNode.insertBefore(d,m)});
 })();
+/* embed mode (?embed=1 inside the dashboard drawer) + frame protection: only same-origin parents may frame these pages */
+(function(){if(!window.top||window.top===window||!document.head)return;var same=false;try{same=window.top.location.origin===location.origin}catch(e){}
+ if(!same){document.documentElement.style.display='none';try{window.top.location.href=location.href}catch(e){}return}
+ if(document.documentElement.classList.contains('embed')){/* links leave the drawer: ask the dashboard to navigate (the sandbox blocks top navigation) */
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a||a.target==='_blank'||/^#/.test(a.getAttribute('href'))||a.hasAttribute('download'))return;e.preventDefault();try{window.parent.postMessage({type:'apps:nav',href:a.href},location.origin)}catch(x){}});
+  try{window.parent.postMessage({type:'apps:ready',path:location.pathname},location.origin)}catch(e){}}})();
+/* "continue where you left off": tools call K.snap('≈1,240 tokens · Claude Sonnet 5.5'); the dashboard shows it on the card */
+(function(){var K=window.AppKit;K.snap=K.debounce(function(text){try{var m=location.pathname.match(/\/apps\/([a-z0-9-]+)\/$/);if(!m||!text)return;
+ var o=JSON.parse(localStorage.getItem('apps:snap')||'{}');if(!o||typeof o!=='object')o={};o[m[1]]={t:String(text).slice(0,80),at:Date.now()};localStorage.setItem('apps:snap',JSON.stringify(o))}catch(e){}},400)})();
+/* command palette (Ctrl/Cmd+K): tools, categories, languages; arrow keys + Enter; on the dashboard Enter opens the quick drawer */
+(function(){var K=window.AppKit,dlg,inp,ul,items=[],act=0,IDX;
+try{IDX=JSON.parse(document.getElementById('apps-idx').textContent)}catch(e){return}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function all(){var o=[];IDX.t.forEach(function(t){o.push({g:'d_p_tools',n:t[0],u:t[1],s:t[2],id:t[4]})});
+ IDX.c.forEach(function(c){o.push({g:'d_p_cats',n:c[0],u:c[1]})});IDX.l.forEach(function(l){o.push({g:'d_p_langs',n:l[0],u:l[1]})});return o}
+var ALL=all();
+function build(){dlg=document.createElement('dialog');dlg.className='pal';dlg.setAttribute('aria-label',K.t('d_palette'));
+ dlg.innerHTML='<div class="palq"><input type="text" role="combobox" aria-expanded="true" aria-controls="palL" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="'+esc(K.t('d_palette'))+'" aria-label="'+esc(K.t('d_palette'))+'"></div><ul id="palL" role="listbox" aria-label="'+esc(K.t('d_palette'))+'"></ul><p class="palh small">'+esc(K.t('d_p_hint'))+'</p>';
+ document.body.appendChild(dlg);inp=dlg.querySelector('input');ul=dlg.querySelector('ul');
+ inp.addEventListener('input',draw);
+ inp.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();move(1)}else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}else if(e.key==='Enter'){e.preventDefault();go(items[act])}});
+ ul.addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li)go(items[+li.getAttribute('data-i')])});
+ ul.addEventListener('mousemove',function(e){var li=e.target.closest('li[data-i]');if(li&&+li.getAttribute('data-i')!==act){act=+li.getAttribute('data-i');mark()}});
+ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()})}
+function draw(){var ws=norm(inp.value).split(/\s+/).filter(Boolean);
+ items=ALL.filter(function(x){var h=norm(x.n+' '+(x.s||''));return ws.every(function(w){return h.indexOf(w)>-1})});
+ if(!ws.length)items=items.filter(function(x){return x.g!=='d_p_langs'||IDX.l.length<=4}).concat(ws.length?[]:ALL.filter(function(x){return x.g==='d_p_langs'})).filter(function(x,i,a){return a.indexOf(x)===i});
+ act=0;var g='',h='';items.forEach(function(x,i){if(x.g!==g){g=x.g;h+='<li class="palg" role="presentation">'+esc(K.t(g))+'</li>'}
+  h+='<li role="option" id="palo'+i+'" data-i="'+i+'"><span>'+esc(x.n)+'</span>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</li>'});
+ ul.innerHTML=h||'<li class="palg" role="presentation">'+esc(K.t('d_p_empty'))+'</li>';mark()}
+function mark(){[].forEach.call(ul.querySelectorAll('[role=option]'),function(li){var on=+li.getAttribute('data-i')===act;li.setAttribute('aria-selected',on);if(on)li.scrollIntoView({block:'nearest'})});
+ if(items.length)inp.setAttribute('aria-activedescendant','palo'+act);else inp.removeAttribute('aria-activedescendant')}
+function move(d){if(!items.length)return;act=(act+d+items.length)%items.length;mark()}
+function go(x){if(!x)return;dlg.close();if(x.id&&K.quick&&K.quick(x.id))return;location.href=x.u}
+K.palette=function(){if(!dlg)build();inp.value='';draw();if(dlg.showModal)dlg.showModal();inp.focus()};
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();if(dlg&&dlg.open)dlg.close();else K.palette()}});
+document.addEventListener('click',function(e){if(e.target.closest('[data-pal]'))K.palette()});
+if(/Mac|iP/.test(navigator.platform||''))[].forEach.call(document.querySelectorAll('[data-pal] kbd'),function(k){k.textContent='⌘K'});
+})();
+/* automatic snapshot for the dashboard: once the user has changed something, remember the first KPI (+ chosen model).
+   Tools may also call K.snap(text) themselves for a better summary. */
+(function(){var K=window.AppKit;if(!document.querySelector||!/\/apps\/[a-z0-9-]+\/$/.test(location.pathname))return;
+ var box=document.querySelector('main .tool .kpis'),on=false;if(!box||!window.MutationObserver)return;
+ function take(){if(!on)return;var v=box.querySelector('.kpi .v'),k=box.querySelector('.kpi .k'),t=v&&v.textContent.trim();if(!t||t==='–'||t==='0')return;
+  var s=t+(k?' '+k.textContent.trim().toLowerCase():''),sel=document.querySelector('main .tool select');if(sel&&sel.selectedIndex>-1)s+=' · '+sel.options[sel.selectedIndex].text;K.snap(s)}
+ function arm(e){if(e.target.closest&&e.target.closest('main .tool')){on=true;setTimeout(take,200)}}
+ document.addEventListener('input',arm,true);document.addEventListener('change',arm,true);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('main .tool button'))arm(e)},true);
+ new MutationObserver(take).observe(box,{subtree:true,childList:true,characterData:true});})();
