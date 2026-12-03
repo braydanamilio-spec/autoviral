@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """External link checker for article/resource front matter + body (stdlib only; needs network -> run in CI).
-Usage: python3 site/check_links.py [--lang xx] [--strict]   Exit 1 only if --strict and hard failures (404/410/DNS)."""
+Usage: python3 site/check_links.py [--lang xx] [--strict]   Exit 1 only if --strict and hard failures (404/410/DNS);
+timeouts, TLS chain problems and dropped connections are reported as soft. URLs with placeholders ($X, [..], {..}) are skipped."""
 import os, re, sys, json, urllib.request, urllib.error, concurrent.futures as cf, time
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 UA = "Mozilla/5.0 (compatible; AIStepGuideLinkCheck/1.0; +https://aistepguide.com)"
 SKIP = ("aistepguide.com", "localhost", "example.com", "youtube.com/@", "facebook.com")
+DNS_ERRORS = ("Name or service not known", "nodename nor servname", "No address associated", "Temporary failure in name resolution")
+# example URLs inside prompts / code blocks, not real links
+PLACEHOLDER = re.compile(r"[$\[{<]")
 # 401/403/429/999 = bot-blocked, not broken
 SOFT = {401, 403, 405, 406, 429, 451, 999, 503}
 def urls():
@@ -19,7 +23,7 @@ def urls():
                 p = os.path.join(dp, fn)
                 for u in re.findall(r'https?://[^\s)\]>"|;]+', open(p, encoding="utf-8").read()):
                     u = u.rstrip(".,'")
-                    if not any(s in u for s in SKIP):
+                    if not any(s in u for s in SKIP) and not PLACEHOLDER.search(u):
                         seen.setdefault(u, []).append(os.path.relpath(p, ROOT))
     return seen
 def check(u):
@@ -42,10 +46,12 @@ def main():
     with cf.ThreadPoolExecutor(8) as ex:
         for r in ex.map(check, sorted(seen)):
             res.append(r); time.sleep(0.05)
-    hard = [r for r in res if r[1] in (404, 410) or r[1] == 0]
-    soft = [r for r in res if r[1] in SOFT]
+    hard = [r for r in res if r[1] in (404, 410) or (r[1] == 0 and any(d in r[2] for d in DNS_ERRORS))]
+    soft = [r for r in res if r[1] in SOFT or (r[1] == 0 and r not in hard)]
     for u, c, e in hard:
         print("BROKEN %s %s %s  <- %s" % (c, u, e, ", ".join(seen[u][:3])))
+        if os.environ.get("GITHUB_ACTIONS"):
+            print("::error title=broken link::%s %s <- %s" % (c, u, ", ".join(seen[u][:3])))
     for u, c, _ in soft:
         print("soft   %s %s" % (c, u))
     json.dump({"broken": [[u, c, e, seen[u]] for u, c, e in hard], "soft": [[u, c] for u, c, _ in soft]}, open("link-report.json", "w"), indent=1)
