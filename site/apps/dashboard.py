@@ -103,6 +103,6 @@ def render(lang, P, ui, all_entries, cat=None):
                esc(ui["d_view"]), esc(ui["d_grid"]), ico("layout-grid"), esc(ui["d_grid"]), esc(ui["d_list"]), ico("list"), esc(ui["d_list"]),
                esc(ui["d_pinned"]), esc(ui["d_recent"]),
                "".join(card(e, ui) for e in shown), esc(ui["d_clear"]), esc(ui["privacy_local"]),
-               sprite([e["icon"] for e in all_entries] + [CAT_ICON[c] for c in CATS] + ["pin", "clock", "layout-grid", "list", "search", "panel-right", "x", "plug"]),
+               sprite([e["icon"] for e in all_entries] + [CAT_ICON[c] for c in CATS] + ["pin", "clock", "layout-grid", "list", "search", "panel-right", "x", "plug", "star"]),
                esc(ui["d_full"]), esc(ui["d_close"]), ico("x"), esc(ui["d_loading"]), esc(ui["d_embed_err"]), esc(ui["d_full"])))
     return body, shown

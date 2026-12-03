@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 10px
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 pre.out{background:var(--code);border:1px solid var(--bd);border-radius:var(--r);padding:14px;overflow:auto;font:.85rem/1.55 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:480px;margin:8px 0}
-details{border:1px solid var(--bd);border-radius:var(--r);padding:10px 14px;margin:8px 0;background:var(--s1)}summary{cursor:pointer;font-weight:600}
+details:not(.langsel){border:1px solid var(--bd);border-radius:var(--r);padding:10px 14px;margin:8px 0;background:var(--s1)}summary{cursor:pointer;font-weight:600}
 .small{font-size:.85rem;color:var(--muted)}
 .related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.related a{display:block;border:1px solid var(--bd);border-radius:var(--r);padding:8px 12px;text-decoration:none;background:var(--s1)}
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:0;list-style:none}
@@ -340,7 +340,9 @@ dialog.sigd{max-width:min(680px,calc(100vw - 24px));width:100%}dialog.sigd canva
 .qrres{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.qrres li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--bd);border-radius:var(--r)}.qrres code{word-break:break-all;flex:1 1 200px}
 .tool [hidden]{display:none!important}
 /* long translated labels (de/fr/ru/ja...) must wrap at 375 px instead of pushing the page sideways (site-qa) */
-.nx .chip,main.wrap .nx .chip,main.wrap .chip{max-width:100%;flex-shrink:1;min-width:0;overflow-wrap:anywhere}.nx .chip,main.wrap .nx .chip{border-radius:18px}
+.nx .chip,main.wrap .nx .chip,main.wrap .chip{max-width:100%;flex-shrink:1;overflow-wrap:break-word}
+/* phones: filter/example chips scroll in one row instead of being squeezed to one letter per line */
+@media (max-width:640px){main.wrap .dctl .chips{flex:1 0 100%}main.wrap .chips .chip{flex:0 0 auto}}.nx .chip,main.wrap .nx .chip{border-radius:18px}
 main.wrap .row,main.wrap .qtabs,main.wrap .seg{flex-wrap:wrap}main.wrap .tool .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}main.wrap .grid>*,main.wrap .row>*{min-width:0}main.wrap label{overflow-wrap:anywhere}
 /* focus ring drawn inside the item, so scrolling rows (side nav on mobile, chip rows) cannot clip it (ui-overlap) */
 main.wrap .chips .chip:focus-visible,.chips .chip:focus-visible{outline-offset:-2px}
