@@ -431,7 +431,7 @@ LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),
     "try{var p=(localStorage.getItem('listen:pos:'+location.pathname)||'').split('|'),sec=parseInt(p[1],10);if(parseInt(p[0],10)>0&&sec>0){res=true;"
     "b.querySelector('.ls-dur').textContent='\u00b7 '+b.getAttribute('data-res').replace('{t}',Math.floor(sec/60)+':'+('0'+sec%60).slice(-2))}}catch(e){}"
     "b.addEventListener('click',function(){if(window.ASGListen){ASGListen.open(res);return}if(ld)return;ld=1;b.setAttribute('aria-busy','true');"
-    "if(A){try{var a=window.ASG_LISTEN_AUDIO=new Audio(A);a.muted=true;var q=a.play();if(q)q.then(function(){a.pause();a.muted=false},function(){a.muted=false})}catch(e){}}"
+    "if(A){try{var a=window.ASG_LISTEN_AUDIO=new Audio(A);a.muted=true;var q=a.play();if(q)q.then(function(){if(!a.asgOn)a.pause();a.muted=false},function(){a.muted=false})}catch(e){}}"
     "var s=document.createElement('script');s.src=b.getAttribute('data-src');s.onload=function(){b.removeAttribute('aria-busy');ASGListen.open(res)};document.head.appendChild(s)})})();")
 
 

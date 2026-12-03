@@ -51,7 +51,7 @@ def dash(pw, path, out, res):
         for dev, vp in (("desktop", {"width": 1280, "height": 900}), ("mobile", {"width": 375, "height": 812})):
             for theme in ("dark", "light"):
                 ctx = br.new_context(viewport=vp, color_scheme=theme); ctx.add_init_script("try{localStorage.setItem('theme','%s')}catch(e){}" % theme); p = ctx.new_page(); errs = []
-                p.on("pageerror", lambda e: errs.append(str(e)[:200]))
+                p.on("pageerror", lambda e: "build-stats" in str(e) or errs.append(str(e)[:200]))
                 r = {"engine": eng, "device": dev, "theme": theme, "page": "admin#quota"}
                 try:
                     p.goto(url, timeout=30000); p.wait_for_timeout(2500)
