@@ -180,3 +180,8 @@ Follow-ups: OG images for the 3 tools (`make_og.py` on a Mac); add Meta as a pro
 - Tool API: `AppKit.keys.has(id)`, `.get(id)`, `.fetch(id, path, init)` (adds base URL + auth headers), `.test(id)` (cheapest authenticated GET), `.open(id?)`; event `apps:keys` on `window` when keys change (also across tabs and the drawer iframe via `storage`).
 - "AI mode ✦": registry field `"ai": ["anthropic", "gemini"]` shows a badge on the dashboard card when one of those keys is saved. Tools must keep working without a key; AI mode is an extra button. First user: AI token counter (exact count via Anthropic `POST /v1/messages/count_tokens` or Gemini `models/{id}:countTokens`, result goes into the "exact tokens" field).
 - CSP: `connect-src` must list each provider host (Gemini is covered by `*.googleapis.com`); requested from website for api.anthropic.com, api.openai.com, openrouter.ai, api.elevenlabs.io, api.pexels.com.
+
+## Hook for the site "Listen" player (2026-12-03)
+- Readable text on tool pages is marked `[data-listen]`, in reading order: `.xhead` (title and intro), then `.xtra` (how-to, method, FAQ). The tool UI itself and the chain bar `.nx` are not marked, so the player never reads form controls.
+- Inside the quick-open drawer, pages run with `html.embed`. The player must not render there; the drawer is a modal side sheet in the top layer, so it already sits above a bottom player bar.
+- The keys API is stable: `AppKit.keys.has/get/fetch/test/forget/open(id)`, ids `gemini|anthropic|openai|elevenlabs|pexels`, plus the window event `apps:keys`. `AppKit.ai` (run/count) builds on it.
