@@ -85,7 +85,7 @@ def render(lang, P, ui, all_entries, cat=None):
             '<div class="dmain"><h1>%s</h1><p class="sub">%s</p>'
             '<div class="dbar" role="search"><div class="dq">%s<label class="sr" for="hq">%s</label><input id="hq" type="search" placeholder="%s" autocomplete="off" enterkeyhint="search" aria-controls="grid"></div>'
             '<div class="dctl"><div class="chips" role="group" aria-label="%s">%s</div>'
-            '<label class="sel">%s <select id="dsort">%s</select></label><button class="btn sm kbtn" type="button" data-pal aria-label="%s" aria-keyshortcuts="Control+K Meta+K"><kbd>Ctrl K</kbd></button><button class="btn sm" type="button" data-keys aria-label="%s">%s%s</button>'
+            '<label class="sel">%s <select id="dsort">%s</select></label><button class="btn sm kbtn" type="button" data-pal aria-keyshortcuts="Control+K Meta+K"><kbd>Ctrl K</kbd><span class="sr"> – %s</span></button><button class="btn sm" type="button" data-keys aria-label="%s">%s%s</button>'
             '<div class="seg" role="group" aria-label="%s"><button type="button" data-view="grid" aria-pressed="true" title="%s">%s<span class="sr">%s</span></button><button type="button" data-view="list" aria-pressed="false" title="%s">%s<span class="sr">%s</span></button></div></div></div>'
             '<p class="small" id="hcount" aria-live="polite"></p>'
             '<section id="dpin" class="drow" hidden><h2 class="h2s">%s</h2><ul class="dgrid" id="pgrid"></ul></section>'

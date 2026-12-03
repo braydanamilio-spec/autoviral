@@ -160,7 +160,7 @@ main.wrap .tc{position:relative;display:flex;gap:12px;align-items:flex-start;bac
 [dir=rtl] main.wrap .tc{padding:14px 14px 14px 44px}
 main.wrap .tc:hover,main.wrap .tc:focus-within{border-color:var(--acc)}main.wrap .tc[hidden]{display:none}
 main.wrap .tic{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r);background:var(--s2);color:var(--acc);flex:none}
-main.wrap .tb{min-width:0;flex:1}main.wrap .tc h3{margin:0 0 4px;font-size:1rem;line-height:1.3}main.wrap .tc h3 a{color:var(--text);text-decoration:none}
+main.wrap .tb{min-width:0;flex:1}main.wrap .tc h3{margin:0 0 4px;font-size:1rem;line-height:1.3}main.wrap .tc h3 a{color:var(--text);text-decoration:none;padding:3px 0}/* inline padding: 25px tap target, no layout shift */
 main.wrap .tc p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.45}
 main.wrap .tc .tm{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:.75rem;color:var(--dim)}
 main.wrap .b{font-weight:700;border-radius:999px;padding:1px 8px;font-size:.7rem;border:1px solid}
