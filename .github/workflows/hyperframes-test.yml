@@ -1,6 +1,10 @@
 # Free evaluation of HyperFrames (Apache-2.0) as a renderer. Manual only, no secrets. Does not touch the production render path.
 name: hyperframes-test
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      dir: { description: 'composition folder (experiments/hyperframes = 9:16 sample, experiments/hyperframes-v2 = expert visuals 16:9)', default: 'experiments/hyperframes' }
+      stills: { description: 'seconds to export as PNG stills (space-separated)', default: '4.6 9.6 14.4' }
 permissions: { contents: read }
 jobs:
   render:
@@ -13,7 +17,7 @@ jobs:
         with: { node-version: 22 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation fonts-noto-core
       - name: Render sample 9:16 Short
-        working-directory: experiments/hyperframes
+        working-directory: ${{ inputs.dir }}
         run: |
           start=$(date +%s)
           npx --yes hyperframes@latest --version || true
@@ -23,6 +27,7 @@ jobs:
           echo "RENDER_SECONDS=$((end-start))" | tee -a "$GITHUB_STEP_SUMMARY"
           ls -la; f=$(ls out.mp4 renders/*.mp4 2>/dev/null | head -1); echo "FILE=$f"
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of default=nw=1 "$f" | tee -a "$GITHUB_STEP_SUMMARY"
-          mkdir -p ../../hf-out && cp "$f" ../../hf-out/sample.mp4
+          mkdir -p "$GITHUB_WORKSPACE/hf-out" && cp "$f" "$GITHUB_WORKSPACE/hf-out/sample.mp4"
+          for t in ${{ inputs.stills }}; do ffmpeg -v error -y -ss "$t" -i "$f" -frames:v 1 "$GITHUB_WORKSPACE/hf-out/still_$t.png"; done
       - uses: actions/upload-artifact@v4
-        with: { name: hyperframes-sample, path: hf-out/sample.mp4 }
+        with: { name: hyperframes-sample, path: hf-out/ }

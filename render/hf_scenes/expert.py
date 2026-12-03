@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""'Expert visuals' scene library for HyperFrames (1920x1080). Each template = (html, js) for one timed slot.
+Templates: chart (bar), code (editor + terminal, typed lines, active-line highlight), tokens (real tokenizer chips + ids,
+context-window strip that fills then pushes the oldest tokens out). Icons: Lucide (ISC, bundled in icons/).
+Rules kept: every number shown must come from the scene JSON (with `src`), text >= 24 px, content 60-80% of the frame.
+Usage (sample): python3 expert.py SCENES.json OUTDIR   -> OUTDIR/index.html (+ assets)"""
+import html, json, os, re, shutil, sys, unicodedata
+HERE = os.path.dirname(os.path.abspath(__file__))
+e = lambda s: html.escape(unicodedata.normalize("NFC", str(s)))
+PAL = ["#22d3ee", "#facc15", "#4ade80", "#fb923c", "#a78bfa", "#f472b6"]
+
+def icon(name, size=40, color="currentColor"):
+    p = os.path.join(HERE, "icons", name + ".svg")
+    if not os.path.exists(p): return ""
+    s = re.sub(r"<!--.*?-->", "", open(p).read(), flags=re.S)
+    s = re.sub(r'width="24"', f'width="{size}"', s); s = re.sub(r'height="24"', f'height="{size}"', s)
+    return s.replace('stroke="currentColor"', f'stroke="{color}"').replace("\n", " ")
+
+def fmt(v, unit):
+    if v >= 1_000_000: return f"{v / 1_000_000:g}M"
+    if v >= 1000: return f"{v / 1000:g}K"
+    return f"{v:g}"
+
+# ---------------- chart (horizontal bars) ----------------
+def chart(sc, sid, t0):
+    rows = sc["bars"]; vmax = sc.get("max") or max(r["value"] for r in rows); n = len(rows)
+    X0, X1, Y0 = 560, 1700, 300; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
+    h = f'<div class="ch-title a-in">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
+    for k in range(5):
+        x = X0 + (X1 - X0) * k / 4
+        h += f'<div class="ch-grid" style="left:{x:.0f}px"></div><div class="ch-tick" style="left:{x - 100:.0f}px">{e(fmt(vmax * k / 4, sc.get("unit", "")))}</div>'
+    for i, r in enumerate(rows):
+        y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
+        h += (f'<div class="ch-lab" style="top:{y:.0f}px;height:{rh:.0f}px"><span class="ch-ico" style="border-color:{col};color:{col}">{icon(r.get("icon", "message-square"), 40, col)}</span>'
+              f'<span><b>{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
+              f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
+              f'<div class="ch-bar" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
+              f'<div class="ch-val" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;color:{col}">0</div>')
+    h += f'<div class="ch-unit">{e(sc.get("unit", ""))}</div>'
+    if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
+    js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.5,ease:'power3.out'}},{t0}+k*.1));
+ q('.ch-lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:-60}},{{autoAlpha:1,x:0,duration:.45}},{t0}+.3+k*.25));
+ q('.ch-bar').forEach((el,k)=>tl.fromTo(el,{{width:0}},{{width:+el.dataset.w,duration:1.3,ease:'power3.out'}},{t0}+.6+k*.3));
+ q('.ch-val').forEach((el,k)=>{{const o={{v:0,x:{X0}}};tl.to(o,{{v:+el.dataset.v,x:+el.dataset.x,duration:1.3,ease:'power3.out',onUpdate:()=>{{el.textContent=fmt(o.v);el.style.left=(o.x+18)+'px'}}}},{t0}+.6+k*.3)}});
+}})();"""
+    return h, js
+
+# ---------------- code editor + terminal ----------------
+KW = r"\b(import|from|def|return|print|for|in|if|else|class|as|with|None|True|False)\b"
+def hl(line):
+    out = ""; pos = 0
+    for m in re.finditer(r'(#.*$)|("[^"]*"|\'[^\']*\')|' + KW + r'|(\b\d+\b)|(\b[a-zA-Z_]\w*(?=\())', line):
+        out += e(line[pos:m.start()]); g = m.group(0)
+        cls = "c" if m.group(1) else "s" if m.group(2) else "k" if m.group(3) else "n" if m.group(4) else "f"
+        out += f'<span class="{cls}">{e(g)}</span>'; pos = m.end()
+    return out + e(line[pos:])
+
+def code(sc, sid, t0):
+    lines = sc["code"]; n = len(lines); per = min(.55, 2.6 / n)
+    h = f'<div class="cd-title a-in">{e(sc["title"])}</div><div class="win a-in"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
+    for i, ln in enumerate(lines): h += f'<div class="ln" data-i="{i}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
+    h += '</pre></div>'
+    h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 28, "#5a6987")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
+    h += f'<div class="out">{e(sc.get("out", ""))}</div><div class="outl">{e(sc.get("out_label", ""))}</div></div>'
+    js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
+ const act=document.querySelector(s+' .act');
+ q('.ty').forEach((el,i)=>{{const t={t0}+.5+i*{per};tl.fromTo(el,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:{per}*.9,ease:'steps('+Math.min(40,+el.dataset.len)+')'}},t);
+   tl.set(act,{{y:i*62}},t)}});
+ const tend={t0}+.5+{n}*{per};
+ tl.fromTo(s+' .cmd',{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},tend);
+ tl.fromTo(s+' .out',{{autoAlpha:0,scale:.6}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'}},tend+.4);
+ tl.fromTo(s+' .outl',{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},tend+.7);
+}})();"""
+    return h, js
+
+# ---------------- tokens + context window ----------------
+def tokens(sc, sid, t0):
+    toks = sc["tokens"]  # [[text, id], ...] from a real tokenizer (see sample.json / tok.py)
+    h = f'<div class="tk-title a-in">{e(sc["title"])}</div><div class="tk-src a-in">{e(sc.get("sentence", ""))}</div><div class="chips">'
+    for i, (t, tid) in enumerate(toks):
+        col = PAL[i % len(PAL)]
+        h += f'<div class="chip" style="border-color:{col};background:{col}22"><b>{e(t.replace(" ", "·"))}</b><i style="color:{col}">{tid}</i></div>'
+    h += f'</div><div class="tk-count a-in"><span class="tkn" data-n="{len(toks)}">0</span> token · {e(sc.get("tokenizer", ""))}</div>'
+    cap = sc.get("window", 24); fill = cap + 8
+    h += f'<div class="cw-lab a-in">{icon("layers", 36, "#22d3ee")}<span>{e(sc.get("window_label", "Cửa sổ ngữ cảnh"))}</span></div><div class="cw"><div class="strip">'
+    for k in range(fill): h += f'<i style="background:{PAL[k % len(PAL)]}"></i>'
+    h += f'</div></div><div class="cw-out">{icon("scissors", 32, "#f85050")}<span>{e(sc.get("drop_label", "phần cũ bị đẩy ra ngoài"))}</span></div>'
+    js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
+ q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.08));
+ const ch=q('.chip'); ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(2)'}},{t0}+.4+k*(1.4/ch.length)));
+ q('.tkn').forEach(el=>{{const o={{v:0}};tl.to(o,{{v:+el.dataset.n,duration:1.4,ease:'none',onUpdate:()=>{{el.textContent=Math.round(o.v)}}}},{t0}+.4)}});
+ const bl=q('.strip i'); bl.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:k<{cap}?.9:.9,duration:.08}},{t0}+1.9+k*(1.6/bl.length)));
+ tl.to(s+' .strip',{{x:-{fill - cap}*62,duration:1.0,ease:'power2.inOut'}},{t0}+3.5);
+ bl.slice(0,{fill - cap}).forEach(el=>tl.to(el,{{autoAlpha:.15,duration:.6}},{t0}+3.6));
+ tl.fromTo(s+' .cw-out',{{autoAlpha:0,x:-20}},{{autoAlpha:1,x:0,duration:.4}},{t0}+3.7);
+}})();"""
+    return h, js
+
+T = {"chart": chart, "code": code, "tokens": tokens}
+
+CSS = """
+html,body{margin:0;background:#0a0e1a}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#e6edf7;
+ background:radial-gradient(ellipse 60% 50% at 50% 35%,#0e283e 0%,transparent 70%),radial-gradient(ellipse 40% 45% at 85% 85%,#221438 0%,transparent 70%),#0a0e1a}
+#stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#121a2e 2px,transparent 2px),linear-gradient(90deg,#121a2e 2px,transparent 2px);background-size:60px 60px}
+.slot{position:absolute;inset:0}
+.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;font:700 26px PlexMono,monospace}.hs{color:#facc15}.hch{color:#22d3ee;font-family:Inter,sans-serif;font-size:28px}
+.hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
+.src{position:absolute;right:110px;top:842px;font:600 24px Inter,sans-serif;color:#7c8aa8}
+.sub{position:absolute;left:0;right:0;top:930px;text-align:center}.sub span{display:inline-block;background:#060912;border:2px solid #16203a;border-radius:14px;padding:8px 26px;font:700 44px Inter,sans-serif}
+/* chart */
+.ch-title,.cd-title,.tk-title{position:absolute;left:110px;top:130px;font-weight:900;font-size:62px;color:#facc15}
+.ch-panel{position:absolute;left:90px;right:90px;top:240px;height:640px;border:3px solid #1f2d4d;border-radius:28px;background:#0c1426cc}
+.ch-grid{position:absolute;top:280px;height:540px;width:2px;background:#1a2640}
+.ch-tick{position:absolute;top:826px;width:200px;text-align:center;font:700 26px PlexMono,monospace;color:#7c8aa8}
+.ch-lab{position:absolute;left:130px;width:410px;display:flex;align-items:center;gap:22px}
+.ch-ico{flex:0 0 76px;height:76px;border:3px solid;border-radius:20px;display:flex;align-items:center;justify-content:center;background:#0a0e1a}
+.ch-lab b{display:block;font-size:44px;font-weight:800;line-height:1.1}.ch-lab i{display:block;font-style:normal;font-size:26px;color:#7c8aa8;margin-top:4px}
+.ch-track{position:absolute;border-radius:14px;background:#141e36}
+.ch-bar{position:absolute;border-radius:14px;box-shadow:0 0 30px #22d3ee33}
+.ch-val{position:absolute;display:flex;align-items:center;font:900 52px Inter,sans-serif}
+.ch-unit{position:absolute;right:110px;top:250px;font:700 26px PlexMono,monospace;color:#7c8aa8}
+/* code */
+.win{position:absolute;left:90px;top:240px;width:1020px;height:640px;border:3px solid #1f2d4d;border-radius:24px;background:#0b1122;overflow:hidden}
+.bar{height:58px;background:#111a30;display:flex;align-items:center;gap:12px;padding:0 24px;font:700 26px PlexMono,monospace;color:#7c8aa8}
+.bar i{width:18px;height:18px;border-radius:50%;background:#f85050;display:block}.bar i:nth-child(2){background:#facc15}.bar i:nth-child(3){background:#4ade80}.bar span{margin-left:14px;display:flex;align-items:center}
+.win pre{margin:0;padding:26px 0;font:700 32px/62px PlexMono,monospace;position:relative}
+.ln{display:flex;white-space:pre}.ln u{text-decoration:none;width:84px;text-align:right;padding-right:28px;color:#3b4a6b;flex:0 0 auto}
+.act{position:absolute;left:0;right:0;top:84px;height:62px;background:#22d3ee18;border-left:6px solid #22d3ee}
+.k{color:#f472b6}.s{color:#4ade80}.c{color:#6b7a99}.n{color:#fb923c}.f{color:#22d3ee}
+.term{position:absolute;left:1150px;right:90px;top:240px;height:640px;border:3px solid #1f2d4d;border-radius:24px;background:#060912;overflow:hidden}
+.cmd{padding:30px 34px 0;font:700 32px PlexMono,monospace;color:#4ade80}
+.out{margin-top:40px;text-align:center;font:900 220px/1 Inter,sans-serif;color:#facc15;text-shadow:0 0 60px #facc1555}
+.outl{margin:26px 40px 0;text-align:center;font:700 38px/1.3 Inter,sans-serif;color:#e6edf7}
+/* tokens */
+.tk-src{position:absolute;left:110px;top:225px;font:600 36px Inter,sans-serif;color:#9aa8c4}
+.chips{position:absolute;left:110px;right:110px;top:300px;display:flex;flex-wrap:wrap;gap:16px}
+.chip{border:3px solid;border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;align-items:center;min-width:60px}
+.chip b{font:800 44px Inter,sans-serif;white-space:pre}.chip i{font:700 24px PlexMono,monospace;font-style:normal;margin-top:4px}
+.tk-count{position:absolute;right:110px;top:150px;font:700 34px PlexMono,monospace;color:#7c8aa8}.tkn{font:900 64px Inter,sans-serif;color:#22d3ee}
+.cw-lab{position:absolute;left:110px;top:620px;display:flex;align-items:center;gap:16px;font:800 38px Inter,sans-serif;color:#22d3ee}
+.cw{position:absolute;left:110px;width:1488px;top:690px;height:110px;border:4px solid #22d3ee;border-radius:20px;overflow:hidden;background:#0c1426}
+.strip{position:absolute;left:12px;top:15px;display:flex;gap:12px}.strip i{display:block;width:50px;height:72px;border-radius:10px;opacity:0}
+.cw-out{position:absolute;left:1640px;right:60px;top:690px;display:flex;flex-direction:column;gap:8px;font:700 28px/1.25 Inter,sans-serif;color:#f85050}
+"""
+
+def page(S, scenes, slot=5.0):
+    slots, js = "", ""
+    for n, sc in enumerate(scenes):
+        sid = f"x{n}"; h, j = T[sc["v"]](sc, sid, n * slot)
+        hud = f'<div class="hud"><div class="hs">{e(S.get("series", ""))}</div><div class="hch">{e(sc.get("chapter", ""))}</div></div><div class="hl"></div>'
+        sub = f'<div class="sub"><span>{e(sc["sub"])}</span></div>' if sc.get("sub") else ""
+        slots += f'<div class="slot clip" id="{sid}" data-start="{n * slot}" data-duration="{slot}" data-track-index="0">{hud}{h}{sub}</div>'; js += j
+    return f"""<!doctype html><html lang="{e(S.get('lang', 'vi'))}"><head><meta charset="utf-8"><style>@font-face{{font-family:"PlexMono";src:url("assets/fonts/IBMPlexMono-Bold.ttf");font-weight:700}}{CSS}</style></head><body>
+<div id="stage" data-composition-id="expert" data-start="0" data-duration="{len(scenes) * slot}" data-width="1920" data-height="1080">{slots}
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>const tl=gsap.timeline({{paused:true}});const fmt=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?Math.round(v/1e3)+'K':Math.round(v)+'';
+{js}
+window.__timelines=window.__timelines||{{}};window.__timelines.expert=tl;
+const m=location.hash.match(/t=([\\d.]+)/);if(m)tl.seek(+m[1]);</script></div></body></html>"""
+
+if __name__ == "__main__":
+    S = json.load(open(sys.argv[1])); out = sys.argv[2]
+    os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
+    shutil.copy(os.path.join(HERE, "..", "assets", "fonts", "IBMPlexMono-Bold.ttf"), os.path.join(out, "assets", "fonts"))
+    open(os.path.join(out, "index.html"), "w").write(page(S, S["scenes"], S.get("slot", 5.0)))
+    print("expert sample ->", out)
