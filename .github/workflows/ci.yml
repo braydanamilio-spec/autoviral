@@ -36,7 +36,7 @@ jobs:
   lint:
     # 7 parallel shards (cheap, always run). fail-fast off so one red shard does not hide the others.
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30   # only reached on an apt cache miss with a slow mirror
     name: lint-${{ matrix.name }}
     strategy:
       max-parallel: 6
@@ -58,8 +58,24 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
+      # The apt mirror on hosted runners sometimes crawls (10+ min): keep the .deb files per runner image and install them offline.
       - if: matrix.apt != ''
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ${{ matrix.apt }}
+        id: image
+        run: echo "v=${ImageOS:-os}-${ImageVersion:-0}" >> "$GITHUB_OUTPUT"
+      - if: matrix.apt != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/apt-debs
+          key: apt-${{ matrix.apt }}-${{ steps.image.outputs.v }}
+      - name: Install ${{ matrix.apt }}
+        if: matrix.apt != ''
+        env: { PKGS: "${{ matrix.apt }}" }
+        run: |
+          d="$HOME/apt-debs"; mkdir -p "$d/partial"
+          if ls "$d"/*.deb >/dev/null 2>&1 && sudo dpkg -i "$d"/*.deb >/dev/null; then exit 0; fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq -o Dir::Cache::archives="$d" -o APT::Keep-Downloaded-Packages=true $PKGS
+          sudo rm -rf "$d/partial" "$d/lock"; sudo chown -R "$USER" "$d"
       - if: matrix.pip != ''
         uses: actions/cache@v4
         with:
