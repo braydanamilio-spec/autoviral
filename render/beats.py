@@ -1,17 +1,16 @@
-"""Visual pacing for the 16:9 long-form renderer (owner rule 2026-12-03: no picture static > 3 s; a beat every 2-3 s; a hard cut every 4-8 s).
+"""Visual pacing for the 16:9 long-form renderer (owner rule: no picture static > 3 s, a visual beat every 2-3 s, ~20-30 beats/min).
 
-Per scene the planner produces, from the script-aligned word timestamps:
-  rt    reveal time of each element (list items, flow nodes, title lines, compare rows...), placed on the spoken keyword:
-        scene["beats"] = ["keyword for element 2", "keyword for element 3", ...] (element 1 shows at the scene start);
-        missing / unmatched keywords -> auto keyword from the element's own text, else spread evenly over the narration
-  cams  camera keyframes [(t, scale, cx, cy, jump)]: every gap > GAP s gets a beat on a word start (gentle zoom / pan / focus change),
-        and a beat >= CUT_MIN s after the last cut becomes a hard cut (instant wide <-> close-up on the newest element).
-The camera only moves the content zone (HUD, progress bar and subtitles stay fixed and readable).
+Beats live INSIDE a scene (no extra cuts; scene boundaries are the cuts), placed on the spoken keyword (word timestamps):
+  reveal  the last third of a list (n >= 3) appears when its keyword is spoken (scene opens >= 2/3 full, never an empty card)
+  focus   an accent plate + glow moves to the element being talked about
+  fill    any gap > GAP s gets a focus move to the next element (or a gentle whole-frame zoom step when the scene has one element)
+scene["beats"] = ["keyword for element 2", "keyword for element 3", ...]; missing keywords come from the element's own text.
+HUD, progress bar and subtitles are drawn after the zoom and never move.
 """
 import math, re
 from PIL import Image, ImageDraw, ImageFilter
 
-GAP, CUT_MIN, MIN_SPACING, EASE_T = 2.7, 5.0, 0.8, 0.6
+GAP, MIN_GAP, EASE_T = 3.1, 2.5, 0.25
 STOP = {"và", "là", "của", "có", "một", "các", "những", "được", "cho", "với", "không", "này", "đó", "the", "and", "for", "with", "that", "this",
         "que", "para", "com", "uma", "um", "der", "die", "das", "und", "les", "des", "une", "est", "pour", "avec", "bạn", "nó"}
 
@@ -47,7 +46,8 @@ def quote_lines(sc, probe):
     if k not in _QL:
         if probe is None: return 3
         from render_long import fit_wrap, W
-        _QL[k] = len(fit_wrap(probe, sc["text"], (92, 84, 76, 68, 60, 52), W - 2 * 200 - 120, 4)[1])
+        from render_long import QUOTE_SIZES
+        _QL[k] = len(fit_wrap(probe, sc["text"], QUOTE_SIZES, W - 2 * 200 - 120, 4)[1])
     return _QL[k]
 
 def _match(kw, wt, after):
@@ -69,79 +69,81 @@ def _auto_kw(txt, wt, after):
     return None
 
 def plan(sc, wt, dur, probe=None):
-    """-> {'rt': [reveal times], 'beats': [(t, kind)]} ; kind in reveal|move|cut. wt = [(word, start, end)] (may be [])."""
-    els = elements(sc, probe); n = len(els)
-    end = (wt[-1][2] if wt else dur) - 0.4
-    kws = sc.get("beats") or []; tx = texts(sc)
-    rt = [0.0] * n
-    if n:
-        rt[0] = 0.0
-        for i in range(1, n):
-            after = (rt[i - 1] if rt[i - 1] is not None else 0) + MIN_SPACING
-            t = _match(kws[i - 1], wt, after) if i - 1 < len(kws) and wt else None
-            if t is None and wt and sc["v"] not in ("quote",): t = _auto_kw(tx[i] if i < len(tx) else "", wt, after)
-            rt[i] = t if (t is not None and t < end) else None
-        for i in range(n):   # unmatched: spread evenly between the known neighbours
-            if rt[i] is None:
-                a = max(k for k in range(i) if rt[k] is not None); b = next((k for k in range(i + 1, n) if rt[k] is not None), None)
-                hi = rt[b] if b is not None else max(rt[a] + MIN_SPACING, end * 0.85)
-                gap = [k for k in range(a + 1, (b if b is not None else n))]
-                for j, k in enumerate(gap): rt[k] = rt[a] + (hi - rt[a]) * (j + 1) / (len(gap) + (1 if b is not None else 0))
-        if sc["v"] == "compare":   # panel titles with their first row; rows of the same panel never closer than 0.8 s
-            pass
-    beats = sorted({round(t, 2) for t in rt[1:] if t > 0.3}); kinds = {t: "reveal" for t in beats}
+    """-> {'rt': reveal times, 'ev': [(t, kind, element)], 'els': focus names}. kind: reveal | focus | zoom.
+    Scenes open (nearly) full: only the last third of the elements (n >= 3) whose keyword is spoken >= 3 s in is held back and revealed
+    on that word. Every element mentioned later gets a focus beat (highlight moves to it). Gaps > GAP are filled with a gentle zoom step.
+    Beats are >= MIN_GAP apart, so a minute carries ~20-30 of them; no in-scene hard cuts."""
+    els = elements(sc, probe); n = len(els); end = (wt[-1][2] if wt else dur) - 0.3
+    kws = sc.get("beats") or []; tx = texts(sc); kt = [None] * n
+    after = 0.0
+    for i in range(1, n):
+        t = _match(kws[i - 1], wt, after) if (i - 1 < len(kws) and wt) else None
+        if t is None and wt and sc["v"] != "quote": t = _auto_kw(tx[i] if i < len(tx) else "", wt, after)
+        if t is not None and t < end: kt[i] = t; after = t + 0.3
+    rt = [None] * n; hold = set(range(n - max(0, n // 3), n)) if n >= 3 else set()
+    for i in range(n):
+        rt[i] = kt[i] if (i in hold and kt[i] is not None and kt[i] >= 3.0) else 0.0
+    cand = sorted([(kt[i], i) for i in range(1, n) if kt[i] is not None and kt[i] >= 1.2])
+    ev, last = [], 0.0
+    for t, i in cand:   # beats >= MIN_GAP apart; a held-back reveal is never dropped, it moves to the next free slot
+        if t - last >= MIN_GAP: ev.append((t, "reveal" if rt[i] else "focus", els[i])); last = t
+        elif rt[i]:
+            t2 = last + MIN_GAP
+            if t2 < end: ev.append((t2, "reveal", els[i])); last = t2; rt[i] = t2
+            else: rt[i] = 0.0
     starts = [w[1] for w in wt] if wt else []
-    pts = [0.0] + beats + [dur]; extra = []
-    for a, b in zip(pts, pts[1:]):   # fill every gap > GAP with move beats on word starts
+    pts = [0.0] + [e[0] for e in ev] + [dur]; z = 0
+    for a, b in zip(pts, pts[1:]):   # fill gaps > GAP with zoom steps on word starts
         k = math.ceil((b - a) / GAP) - 1
         for j in range(1, k + 1):
             t = a + (b - a) * j / (k + 1)
             if starts:
-                near = min(starts, key=lambda s: abs(s - t))
-                if abs(near - t) < 0.6 and a + 0.8 < near < b - 0.8: t = near
-            extra.append(round(t, 2))
-    for t in extra: kinds.setdefault(t, "move")
-    out, last_cut = [], 0.0
-    for t in sorted(kinds):
-        k = kinds[t]
-        if t - last_cut >= CUT_MIN and t < dur - 1.0: k = "cut"; last_cut = t
-        out.append((t, k))
-    return {"rt": rt, "beats": out, "els": els}
+                near = min(starts, key=lambda x: abs(x - t))
+                if a + MIN_GAP * 0.8 < near < b - MIN_GAP * 0.8: t = near
+            ev.append((round(t, 2), "fill", None))
+    ev.sort(key=lambda x: x[0])
+    uniq = list(dict.fromkeys(e for e, r in zip(els, rt) if not r))   # elements visible from the start
+    cur = None; out = []
+    for t, k, e in ev:   # fillers: move the highlight to the next visible element (local change = one clean beat); zoom only if nothing to cycle
+        if k == "fill":
+            vis = [x for x in list(dict.fromkeys(e2 for e2, r in zip(els, rt) if not r or r <= t)) if x != cur]
+            if vis: k, e = "focus", vis[0] if cur not in uniq else (uniq + [x for x in vis if x not in uniq])[(uniq.index(cur) + 1) % len(uniq)] if uniq else vis[0]
+            else: k = "zoom"
+            if e == cur: k = "zoom"
+        if k == "focus" and e == cur:   # same element again = no visible change: move on to the next visible element instead
+            vis = list(dict.fromkeys(e2 for e2, r in zip(els, rt) if not r or r <= t))
+            nxt = [x for x in vis[vis.index(cur) + 1:] + vis[:vis.index(cur)] if x != cur] if cur in vis else [x for x in vis if x != cur]
+            if nxt: e = nxt[0]
+            else: k = "zoom"
+        if k in ("focus", "reveal"): cur = e
+        out.append((t, k, e))
+    ev = out
+    return {"rt": rt, "ev": ev, "els": els}
 
-def camera(pl, lay, dur):
-    """Keyframes [(t, s, cx, cy, jump)] from the beat plan and the settled layout (name -> bbox)."""
-    box = {name: b for name, b, _, _ in lay}; RZ = (0, 112, 1920, 888)
-    wide = (1.0, 960.0, 500.0)
-    def close(name):
-        b = box.get(name)
-        if not b: return wide
-        bw, bh = max(1, b[2] - b[0]), max(1, b[3] - b[1])
-        s = max(1.12, min(1.45, 0.86 * 1800 / bw, 0.86 * (RZ[3] - RZ[1]) / bh))
-        return (s, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
-    def newest(t): return max([i for i, r in enumerate(pl["rt"]) if r is not None and r <= t + 0.01] or [0])
-    kf = [(0.0,) + wide + (True,)]; mode = "wide"; flip = 1
-    for t, k in pl["beats"]:
-        foc = pl["els"][newest(t)] if pl["els"] else None
-        if k == "cut":
-            mode = "close" if mode == "wide" else "wide"
-            kf.append((t,) + (close(foc) if mode == "close" else wide) + (True,))
-        elif mode == "close":
-            kf.append((t,) + close(foc) + (False,))
-        else:
-            flip = -flip; kf.append((t, 1.0 + (0.035 if flip > 0 else 0.012), 960.0 + 24 * flip, 500.0 + 10 * flip, False))
-    return kf
+def state(pl, t):
+    """-> (focus element name or None, focus strength 0..1, zoom scale)."""
+    foc, fs, zs, zi = None, 0.0, 1.0, 0
+    for tt, k, e in pl["ev"]:
+        if tt > t: break
+        if k in ("focus", "reveal") and e: foc = e; fs = 1.0
+        if k == "zoom": zi += 1; zt = tt
+    if zi:
+        target = 1.045 if zi % 2 else 1.0; prev = 1.0 if zi % 2 else 1.045
+        e_ = min(1.0, (t - zt) / EASE_T); e_ = e_ * e_ * (3 - 2 * e_); zs = prev + (target - prev) * e_
+    return foc, fs, zs
 
-def cam_at(kf, t):
-    cur = kf[0]
-    for k in kf:
-        if k[0] <= t: cur = k
-    i = kf.index(cur); prev = kf[i - 1] if i else cur
-    if cur[4] or i == 0: s, cx, cy = cur[1:4]
-    else:
-        e = min(1.0, (t - cur[0]) / EASE_T); e = e * e * (3 - 2 * e)
-        s, cx, cy = (prev[j] + (cur[j] - prev[j]) * e for j in (1, 2, 3))
-    s *= 1 + 0.004 * (t - cur[0])   # slow push-in: never a frozen frame
-    return s, cx, cy
+def highlight(c, name, k, col, bg):
+    """Spotlight the focused element: the rest of the content zone dims toward the background (40%), the element keeps full
+    brightness on a faint accent plate with an accent outline. Drawn before the zoom; k = 0..1 fade."""
+    b = next((bb for nm, bb, _, _ in c.lay if nm == name), None)
+    if not b or k <= 0.01: return
+    x0, y0, x1, y1 = max(0, int(b[0]) - 16), max(120, int(b[1]) - 12), min(1920, int(b[2]) + 16), min(890, int(b[3]) + 12)
+    keep = c.im.crop((x0, y0, x1, y1))
+    zone = (60, 120, 1860, 890); dim = Image.blend(c.im.crop(zone), bg.crop(zone), 0.35 * k); c.im.paste(dim, zone[:2])
+    c.im.paste(Image.blend(keep, Image.new("RGB", keep.size, col), 0.24 * k), (x0, y0))
+    d = ImageDraw.Draw(c.im)
+    d.rounded_rectangle((x0 - 3, y0 - 3, x1 + 3, y1 + 3), 18, outline=tuple(int(v * 0.35 * k) for v in col), width=7)
+    d.rounded_rectangle((x0, y0, x1, y1), 16, outline=tuple(int(v * k) for v in col), width=3)
 
 _MASK = {}
 def _zoom(img, s, cx, cy):

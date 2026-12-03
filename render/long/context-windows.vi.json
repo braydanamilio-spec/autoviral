@@ -17,7 +17,7 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Vì sao AI quên bạn vừa nói gì sau mười tin nhắn? Nó không hỏng. Nó đang chạy đúng thiết kế, và đây là cách nó hoạt động.",
+     "say": "Vì sao AI quên điều bạn nói chỉ sau 10 tin nhắn? Nó không hỏng. Nó đang chạy đúng thiết kế, và đây là cách nó hoạt động.",
      "lines": [
       "CỬA SỔ NGỮ CẢNH",
       "CỦA AI"
@@ -73,7 +73,8 @@
      "label": "Văn bản tối đa mỗi yêu cầu, gồm cả đầu vào và đầu ra",
      "beats": [
       "văn"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     },
     {
      "v": "compare",
@@ -353,7 +354,8 @@
      "label": "Phần đầu giống hệt có thể được nhà cung cấp lưu đệm",
      "beats": [
       "phần"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
      "v": "points",
@@ -489,7 +491,8 @@
      "label": "Chat ngắn · Tóm tắt · Hai đầu · Chỉ gửi thứ cần",
      "beats": [
       "chat"
-     ]
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     }
    ]
   }

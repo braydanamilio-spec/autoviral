@@ -190,12 +190,14 @@ def s_meter(c, sc, u):
         f, ls, _ = fit_wrap(c, sc["caption"], (46, 40, 36), W - 2 * MX - 100, 2)
         for j, l in enumerate(ls): c.text(l, W / 2, 740 + 58 * j, f, C["yellow"], A(sc, u, 1, 1), "c", name=f"cap{j}")
 
+QUOTE_SIZES = (116, 104, 92, 84, 76, 68, 60, 52)
 def s_quote(c, sc, u):
     a = A(sc, u, 0, 0)
-    c.box(200, 240, W - 200, 780, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
-    c.text(sc.get("tag", "KEY IDEA"), 250, 285, font(40, True, True), C["green"], a, glow=False, name="tag", parent="card")
-    f, ls, _ = fit_wrap(c, sc["text"], (92, 84, 76, 68, 60, 52), W - 2 * 200 - 120, 4)
-    lh = int(f.size * 1.3); y = 520 - lh * len(ls) / 2 + 30
+    f, ls, _ = fit_wrap(c, sc["text"], QUOTE_SIZES, W - 2 * 200 - 120, 4)
+    lh = int(f.size * 1.3); ch = max(330, 150 + lh * len(ls) + 50); top = int(505 - ch / 2)   # card hugs its text: never a big empty card
+    c.box(200, top, W - 200, top + ch, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
+    c.text(sc.get("tag", "KEY IDEA"), 250, top + 45, font(40, True, True), C["green"], a, glow=False, name="tag", parent="card")
+    y = top + 130 + (ch - 180 - lh * len(ls)) / 2
     for j, l in enumerate(ls): c.text(l, W / 2, y + lh * j, f, C["white"], A(sc, u, 1 + j, .3 + j * .25), "c", name=f"q{j}", parent="card")
 
 def s_chapter(c, sc, u):    # auto-generated chapter card
@@ -280,6 +282,7 @@ def paint(S, sc, u, sub=None, frac=0.0, ticks=(), cam=None, cache=None, key=None
         if cache is not None and key is not None and key in cache: c.im.paste(cache[key]); c.d = ImageDraw.Draw(c.im)
         else:
             P[sc["v"]](c, sc, u)
+            if sc.get("_hl") and sc["_hl"][0]: beats.highlight(c, sc["_hl"][0], sc["_hl"][1], C["yellow"], BGIM)
             if cache is not None and key is not None: cache.clear(); cache[key] = c.im.copy()
         if cam: beats.apply(c.im, *cam, BGIM); c.d = ImageDraw.Draw(c.im)
         chrome(c, S, sc["cn"], sc["nch"], S["chapters"][sc["ch"]]["title"])   # HUD drawn after the camera: never moves (HF frames already contain it)
@@ -393,16 +396,16 @@ def render_full(src, outdir, audio_only=False):
             for cu in cs: srt.append((starts[i] + cu["s"], starts[i] + cu["e"], karaoke.srt_text(cu)))
             tm = HF_FRAMES is None and not HF_VIDEO and sc["v"] in P and sc["v"] != "chapter"
             if tm:   # visual beats: reveal on spoken keywords, a move every <= 2.7 s, a hard cut every 5-8 s
-                pl = beats.plan(sc, wt or [], dur, probe); camk = beats.camera(pl, paint(S, sc, 1.0).lay, dur); ccache = {}
-                for t_, k_ in pl["beats"]: beatlog.append((round(starts[i] + t_, 2), k_))
+                pl = beats.plan(sc, wt or [], dur, probe); ccache = {}
+                for t_, k_, _ in pl["ev"]: beatlog.append((round(starts[i] + t_, 2), k_))
             for fr in range(nfr):
                 t = fr / FPS; T = starts[i] + t
                 if HF_VIDEO: bim = hf_base(T / total, ticks)   # opt-in: frame from the HyperFrames render, PIL adds progress + karaoke only
                 elif tm:
                     sc["_ue"] = [max(0.0, (t - r) / ANIM) if r is not None else 1.0 for r in pl["rt"]]
-                    sc["_mp"] = min(1.0, t / max(1.0, 0.8 * dur))
-                    ck = None if t < ANIM or any(0 < x < 0.34 for x in sc["_ue"]) else (tuple(x > 0 for x in sc["_ue"]), int(sc["_mp"] * 40))
-                    bim = paint(S, sc, min(1.0, t / ANIM), None, T / total, ticks, beats.cam_at(camk, t), ccache, ck).im
+                    sc["_mp"] = min(1.0, t / max(1.0, 0.8 * dur)); foc, fs, zs = beats.state(pl, t); sc["_hl"] = (foc, fs)
+                    ck = None if t < ANIM or fs < 1 or any(0 < x < 0.34 for x in sc["_ue"]) else (tuple(x > 0 for x in sc["_ue"]), int(sc["_mp"] * 40), foc)
+                    bim = paint(S, sc, min(1.0, t / ANIM), None, T / total, ticks, (zs, 960.0, 500.0) if zs > 1.001 else None, ccache, ck).im
                 elif t < ANIM: bim = paint(S, sc, t / ANIM, None, T / total, ticks).im
                 else: bim = paint(S, sc, 1.0, None, T / total, ticks).im
                 cu = next((x for x in cs if x["s"] <= t < x["e"]), None)
@@ -416,7 +419,7 @@ def render_full(src, outdir, audio_only=False):
         rep = _mix.apply_to_video(mp4, _mix.events_from_scenes(items, starts), S["lang"], variant=S.get("sound_variant", "a"), seed=_syn.seed_of(slug) % 1000)
         print(f"[sound] mixed: {rep['final']['lufs']} LUFS, TP {rep['final']['tp']} dBTP, duck {rep['duck_depth_db']} dB, sfx {rep['sfx_count']} (dropped {rep['sfx_dropped']}), min margin {rep['min_margin_db']} dB")
     if beatlog:   # pacing report: longest stretch without a visual beat/cut (scene starts count as cuts)
-        cuts = sorted({round(x, 2) for x in starts} | {t for t, k in beatlog if k == "cut"}); allb = sorted({round(x, 2) for x in starts} | {t for t, _ in beatlog} | {round(total, 2)})
+        cuts = sorted({round(x, 2) for x in starts}); allb = sorted({round(x, 2) for x in starts} | {t for t, _ in beatlog} | {round(total, 2)})
         gaps = [b - a for a, b in zip(allb, allb[1:])]; cg = [b - a for a, b in zip(cuts + [total], (cuts + [total])[1:])]
         json.dump({"beats": beatlog, "max_static_s": round(max(gaps), 2), "max_between_cuts_s": round(max(cg), 2)}, open(os.path.join(outdir, slug + ".beats.json"), "w"))
         print(f"  pacing: max static {max(gaps):.1f}s, max between cuts {max(cg):.1f}s, beats {len(beatlog)}")
