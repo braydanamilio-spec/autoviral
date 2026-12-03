@@ -1,7 +1,7 @@
 name: guide-shots
 # Guide images (docs/HANDOFF.md §11 site #1): captures the official UI/doc images listed in an article's
 # front matter `shots:` (Playwright), annotates + encodes AVIF/WebP 400/800/1200 + framed 16:9 thumb/og.
-# Writes site/static/guides/<lang>-<slug>/; commit=true pushes them (that push triggers site-deploy).
+# Writes site/static/guides/<lang>-<slug>/; commit=true pushes them and dispatches site-deploy (bot pushes don't trigger push workflows).
 # live=<urls> instead takes 375 + 1280 screenshots of live pages (before/after evidence), artifact only.
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
       live: { description: 'comma-separated live URLs to screenshot instead (375 + 1280)', default: '' }
       tag: { description: 'name suffix for live shots (before / after)', default: 'before' }
       commit: { description: 'commit the generated images', default: 'false' }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 concurrency: { group: guide-shots, cancel-in-progress: false }
 jobs:
   shots:
@@ -43,3 +43,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "guides: real images for ${{ inputs.article }}"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          gh workflow run site-deploy.yml -f force=true
+        env: { GH_TOKEN: '${{ github.token }}' }
