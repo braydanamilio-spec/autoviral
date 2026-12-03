@@ -130,7 +130,7 @@ try{IDX=JSON.parse(document.getElementById('apps-idx').textContent)}catch(e){ret
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d')}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function all(){var o=[];IDX.t.forEach(function(t){o.push({g:'d_p_tools',n:t[0],u:t[1],s:t[2],id:t[4]})});
- IDX.c.forEach(function(c){o.push({g:'d_p_cats',n:c[0],u:c[1]})});IDX.l.forEach(function(l){o.push({g:'d_p_langs',n:l[0],u:l[1]})});return o}
+ o.push({g:'d_p_actions',n:K.t('k_title'),act:'keys'});IDX.c.forEach(function(c){o.push({g:'d_p_cats',n:c[0],u:c[1]})});IDX.l.forEach(function(l){o.push({g:'d_p_langs',n:l[0],u:l[1]})});return o}
 var ALL=all();
 function build(){dlg=document.createElement('dialog');dlg.className='pal';dlg.setAttribute('aria-label',K.t('d_palette'));
  dlg.innerHTML='<div class="palq"><input type="text" role="combobox" aria-expanded="true" aria-controls="palL" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="'+esc(K.t('d_palette'))+'" aria-label="'+esc(K.t('d_palette'))+'"></div><ul id="palL" role="listbox" aria-label="'+esc(K.t('d_palette'))+'"></ul><p class="palh small">'+esc(K.t('d_p_hint'))+'</p>';
@@ -149,7 +149,7 @@ function draw(){var ws=norm(inp.value).split(/\s+/).filter(Boolean);
 function mark(){[].forEach.call(ul.querySelectorAll('[role=option]'),function(li){var on=+li.getAttribute('data-i')===act;li.setAttribute('aria-selected',on);if(on)li.scrollIntoView({block:'nearest'})});
  if(items.length)inp.setAttribute('aria-activedescendant','palo'+act);else inp.removeAttribute('aria-activedescendant')}
 function move(d){if(!items.length)return;act=(act+d+items.length)%items.length;mark()}
-function go(x){if(!x)return;dlg.close();if(x.id&&K.quick&&K.quick(x.id))return;location.href=x.u}
+function go(x){if(!x)return;dlg.close();if(x.act==='keys'){if(K.keys)K.keys.open();return}if(x.id&&K.quick&&K.quick(x.id))return;location.href=x.u}
 K.palette=function(){if(!dlg)build();inp.value='';draw();if(dlg.showModal)dlg.showModal();inp.focus()};
 document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();if(dlg&&dlg.open)dlg.close();else K.palette()}});
 document.addEventListener('click',function(e){if(e.target.closest('[data-pal]'))K.palette()});
@@ -164,3 +164,60 @@ if(/Mac|iP/.test(navigator.platform||''))[].forEach.call(document.querySelectorA
  function arm(e){if(e.target.closest&&e.target.closest('main .tool')){on=true;setTimeout(take,200)}}
  document.addEventListener('input',arm,true);document.addEventListener('change',arm,true);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('main .tool button'))arm(e)},true);
  new MutationObserver(take).observe(box,{subtree:true,childList:true,characterData:true});})();
+/* AI connections (optional BYOK). Keys live only in localStorage "apps:keys", are saved only after explicit consent,
+   go straight from the browser to the provider, and are never put in a URL, the share hash, K.state or analytics.
+   Tools: AppKit.keys.has(id) / .fetch(id, path, init) / .open(id); window event "apps:keys" on change. */
+(function(){var K=window.AppKit,SK='apps:keys';if(!document.createElement)return;
+var P=[
+ {id:'gemini',n:'Gemini',base:'https://generativelanguage.googleapis.com',get:'https://aistudio.google.com/apikey',test:'/v1beta/models?pageSize=1',h:function(k){return {'x-goog-api-key':k}}},
+ {id:'anthropic',n:'Anthropic',base:'https://api.anthropic.com',get:'https://platform.claude.com/settings/keys',test:'/v1/models?limit=1',h:function(k){return {'x-api-key':k,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'}}},
+ {id:'openai',n:'OpenAI-compatible',base:'https://api.openai.com/v1',bases:['https://api.openai.com/v1','https://openrouter.ai/api/v1'],get:'https://platform.openai.com/api-keys',test:function(b){return /openrouter\.ai/.test(b)?'/key':'/models'},h:function(k){return {'Authorization':'Bearer '+k}}},
+ {id:'elevenlabs',n:'ElevenLabs',base:'https://api.elevenlabs.io',get:'https://elevenlabs.io/app/developers/api-keys',test:'/v1/models',h:function(k){return {'xi-api-key':k}}},
+ {id:'pexels',n:'Pexels',base:'https://api.pexels.com',get:'https://www.pexels.com/api/',test:'/v1/search?query=nature&per_page=1',h:function(k){return {'Authorization':k}}}];
+var BY={};P.forEach(function(p){BY[p.id]=p});
+function all(){try{var o=JSON.parse(localStorage.getItem(SK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function put(o){try{if(Object.keys(o).length)localStorage.setItem(SK,JSON.stringify(o));else localStorage.removeItem(SK)}catch(e){}try{window.dispatchEvent(new Event('apps:keys'))}catch(e){}}
+function rec(id){var r=all()[id];return r&&typeof r.k==='string'&&r.k?r:null}
+function base(id){var p=BY[id],r=rec(id);return (r&&r.base&&p.bases&&p.bases.indexOf(r.base)>-1)?r.base:p.base}
+function host(id){try{return new URL(base(id)).host}catch(e){return ''}}
+K.keys={providers:P,
+ has:function(id){return !!(BY[id]&&rec(id))},
+ get:function(id){var r=rec(id);return r?r.k:''},
+ fetch:function(id,path,init){var p=BY[id],r=rec(id);if(!p||!r)return Promise.reject(new Error('no key'));init=init||{};
+  var h=p.h(r.k),x=init.headers||{};for(var k in x)h[k]=x[k];return fetch(base(id)+path,{method:init.method||'GET',headers:h,body:init.body,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})},
+ test:function(id){var p=BY[id];if(!p)return Promise.resolve({ok:false,status:0});var t=typeof p.test==='function'?p.test(base(id)):p.test;
+  return K.keys.fetch(id,t).then(function(r){if(r.ok){var o=all();if(o[id]){o[id].t=Date.now();put(o)}}return {ok:r.ok,status:r.status}},function(){return {ok:false,status:0}})},
+ forget:function(id){var o=all();delete o[id];put(o)},
+ open:function(id){build();paint();if(dlg.showModal&&!dlg.open)dlg.showModal();var f=id&&dlg.querySelector('[data-kp="'+id+'"] input[type=password]');(f||dlg.querySelector('input')).focus()}};
+var dlg;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function build(){if(dlg)return;dlg=document.createElement('dialog');dlg.className='keys';dlg.setAttribute('aria-labelledby','kT');
+ var h='<div class="drh"><h2 id="kT">'+esc(K.t('k_title'))+'</h2><button class="btn sm" type="button" data-kclose aria-label="'+esc(K.t('d_close'))+'">✕</button></div><div class="kb"><p class="small">'+esc(K.t('k_intro'))+'</p>';
+ P.forEach(function(p){h+='<section class="card kp" data-kp="'+p.id+'"><div class="kh"><h3><span class="dot" aria-hidden="true"></span>'+esc(p.n)+'</h3><span class="small kst" role="status"></span></div>'
+  +(p.bases?'<label>'+esc(K.t('k_base'))+' <select data-kbase>'+p.bases.map(function(b){return '<option>'+esc(b)+'</option>'}).join('')+'</select></label>':'')
+  +'<label>'+esc(K.t('k_key'))+' <input type="password" autocomplete="off" spellcheck="false" data-kkey></label>'
+  +'<label class="kc"><input type="checkbox" data-kok> <span></span></label>'
+  +'<div class="btns"><button class="btn sm primary" type="button" data-ktest>'+esc(K.t('k_test'))+'</button><button class="btn sm" type="button" data-kforget>'+esc(K.t('k_forget'))+'</button><a class="btn sm" target="_blank" rel="noopener noreferrer" href="'+esc(p.get)+'">'+esc(K.t('k_get'))+' ↗</a></div></section>'});
+ dlg.innerHTML=h+'</div>';document.body.appendChild(dlg);
+ dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-kclose]')){dlg.close();return}
+  var s=e.target.closest('[data-kp]');if(!s)return;var id=s.getAttribute('data-kp');
+  if(e.target.closest('[data-kforget]')){K.keys.forget(id);s.querySelector('[data-kkey]').value='';s.querySelector('[data-kok]').checked=false;paint();return}
+  if(e.target.closest('[data-ktest]'))save(s,id)});
+ dlg.addEventListener('change',function(e){var s=e.target.closest('[data-kp]');if(s&&e.target.matches('[data-kbase]'))paintOne(s)})}
+function save(s,id){var k=s.querySelector('[data-kkey]').value.trim(),ok=s.querySelector('[data-kok]').checked,st=s.querySelector('.kst'),b=s.querySelector('[data-kbase]');
+ if(!k){if(!K.keys.has(id)){s.querySelector('[data-kkey]').focus();return}}
+ else{if(!ok){s.querySelector('[data-kok]').focus();s.querySelector('.kc').classList.add('need');return}
+  var o=all();o[id]={k:k};if(b)o[id].base=b.value;put(o);s.querySelector('[data-kkey]').value=''}
+ st.textContent=K.t('k_busy');s.setAttribute('data-st','busy');
+ K.keys.test(id).then(function(r){s.setAttribute('data-st',r.ok?'ok':r.status?'bad':'err');st.textContent=r.ok?K.t('k_ok'):r.status?K.t('k_bad')+' ('+r.status+')':K.t('k_err',{host:host(id)})})}
+function paintOne(s){var id=s.getAttribute('data-kp'),b=s.querySelector('[data-kbase]'),r=rec(id),hs;
+ if(b&&r&&r.base&&!b.dataset.touched){b.value=r.base}if(b)b.dataset.touched=1;
+ try{hs=new URL(b?b.value:BY[id].base).host}catch(e){hs=''}
+ s.querySelector('.kc span').textContent=K.t('k_consent',{host:hs});
+ s.querySelector('[data-kkey]').placeholder=r?'•••• '+r.k.slice(-4):'';
+ if(!s.getAttribute('data-st')||s.getAttribute('data-st')==='none'||s.getAttribute('data-st')==='saved'){s.setAttribute('data-st',r?'saved':'none');s.querySelector('.kst').textContent=r?K.t('k_saved'):K.t('k_none')}}
+function paint(){[].forEach.call(dlg.querySelectorAll('[data-kp]'),function(s){s.removeAttribute('data-st');paintOne(s)})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-keys]');if(b){e.preventDefault();K.keys.open(b.getAttribute('data-keys')||'')}});
+/* another tab or the drawer iframe changed the keys */
+window.addEventListener('storage',function(e){if(e.key===SK){try{window.dispatchEvent(new Event('apps:keys'))}catch(x){}if(dlg&&dlg.open)paint()}});
+})();

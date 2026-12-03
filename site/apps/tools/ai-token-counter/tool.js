@@ -28,4 +28,16 @@ function cardOpts(){var q=cur;if(!q)return {};return {kicker:K.t('card_kick'),ti
 $('#cardDl').addEventListener('click',function(){K.cardPng(cardOpts(),'token-cost.png')});
 $('#cardCp').addEventListener('click',function(){K.cardCopy(cardOpts(),this)});
 $('#dl').addEventListener('click',function(){K.download('token-estimate.txt',report())});
+
+/* AI mode ✦ (optional): exact count from the provider's own count-tokens endpoint with the user's key (AI connections) */
+var aiB=$('#aiBox'),aiC=$('#aiCount'),aiM=$('#aiMsg');
+function aiProv(){var m=D&&D.models.filter(function(x){return x.id===mdl.value})[0];if(!m||!K.keys)return null;var id=m.p==='anthropic'?'anthropic':m.p==='google'?'gemini':null;return id&&K.keys.has(id)?{id:id,m:m}:null}
+function aiPaint(){var a=aiProv();aiB.hidden=!a;aiM.textContent='';if(a)aiC.textContent=K.t('k_exact',{p:a.id==='gemini'?'Gemini':'Anthropic'})}
+function aiJson(r,f){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);return f(j)})}
+aiC.addEventListener('click',function(){var a=aiProv();if(!a||!ta.value.trim())return;aiM.textContent=K.t('k_busy');aiC.disabled=true;
+ var req=a.id==='anthropic'
+  ?K.keys.fetch('anthropic','/v1/messages/count_tokens',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({model:a.m.id,messages:[{role:'user',content:ta.value}]})}).then(function(r){return aiJson(r,function(j){return j.input_tokens})})
+  :K.keys.fetch('gemini','/v1beta/models/'+encodeURIComponent(a.m.id)+':countTokens',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:ta.value}]}]})}).then(function(r){return aiJson(r,function(j){return j.totalTokens})});
+ req.then(function(n){if(typeof n!=='number')throw new Error('?');ex.value=n;var d=ex.closest('details');if(d)d.open=true;aiM.textContent=K.t('k_ok')+' · '+a.m.n;run()},function(e){aiM.textContent=K.t('k_bad')+': '+String(e&&e.message||e).slice(0,140)}).then(function(){aiC.disabled=false})});
+mdl.addEventListener('change',aiPaint);window.addEventListener('apps:keys',aiPaint);K.models().then(aiPaint);
 })();

@@ -9,7 +9,7 @@ function ok(name, cond, extra) { n++; if (!cond) { fail++; console.log('FAIL ' +
 function near(name, got, want, tol) { ok(name, Math.abs(got - want) <= (tol == null ? 1e-9 : tol), 'got ' + got + ' want ' + want); }
 function load(files) {
   const store = {};
-  const ctx = { console, Intl, URLSearchParams, setTimeout, clearTimeout, JSON, Math, Promise, Array,
+  const ctx = { console, atob, Intl, URLSearchParams, setTimeout, clearTimeout, JSON, Math, Promise, Array,
     location: { pathname: '/apps/test/', search: '', hash: '', href: 'https://example.test/apps/test/' }, history: { replaceState() {} },
     localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } }, navigator: {},
     document: { documentElement: { lang: 'en' }, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {} } };
@@ -155,6 +155,69 @@ ok('warns: min 16, contributor data use, contributor max effort', ['w_min16', 'w
   const js = fs.readFileSync(path.join(ROOT, 'tools', t, 'tool.js'), 'utf8'), tk = [...js.matchAll(/\bT\('([a-z0-9_]+)'[,)]/g)].map(x => x[1]);
   ok(t + ': every T(key) in tool.js has an EN string', tk.every(k => k in m.ui.en || k in common), tk.filter(k => !(k in m.ui.en) && !(k in common)).join(','));
 });
+
+/* ---------- studio wave A: Gemini TTS, audio, cost, QC ---------- */
+{
+  const b = S.ttsBody('Hello there.', 'gemini-3.8-flash-tts', 'Puck', 'warm');
+  ok('tts body: model', b.model === 'gemini-3.8-flash-tts');
+  ok('tts body: user_input text', b.input[0].type === 'user_input' && b.input[0].content[0].type === 'text' && b.input[0].content[0].text === 'Hello there.');
+  ok('tts body: style annotation', b.input[0].content[0].annotations[0].type === 'speech_metadata' && b.input[0].content[0].annotations[0].style === 'warm');
+  ok('tts body: raw pcm 24 kHz', b.response_format.type === 'audio' && b.response_format.mime_type === 'audio/l16' && b.response_format.sample_rate === 24000);
+  ok('tts body: single-speaker array', Array.isArray(b.generation_config.speech_config) && b.generation_config.speech_config[0].voice === 'Puck');
+  ok('tts body: no style -> no annotations', !S.ttsBody('x').input[0].content[0].annotations);
+  ok('tts body: voices 30', S.VOICES.length === 30 && S.VOICES.indexOf('Kore') >= 0);
+  ok('tts reply: last audio block', S.ttsAudio({ steps: [{ type: 'thought', content: [] }, { type: 'model_output', content: [{ type: 'audio', data: 'AAA' }, { type: 'audio', data: 'BBB' }] }] }) === 'BBB');
+  ok('tts reply: none', S.ttsAudio({ steps: [] }) === null);
+  const f0 = S.pcm16(new Uint8Array([0x00, 0x40, 0x00, 0x80, 0xff, 0x7f]));
+  near('pcm16: 0.5', f0[0], 0.5); near('pcm16: -1', f0[1], -1); near('pcm16: max', f0[2], 32767 / 32768);
+  const sr = 24000, sine = new Float32Array(sr).map((_, i) => 0.5 * Math.sin(2 * Math.PI * 220 * i / sr));
+  const back = S.pcm16(new Uint8Array(S.wav(sine)));
+  ok('wav: roundtrip length', back.length === sine.length, back.length);
+  near('wav: roundtrip sample', back[1234], sine[1234], 1e-4);
+  near('pcm16: base64 path', S.pcm16(S.b64bytes(Buffer.from(new Uint8Array([0, 0x40])).toString('base64')))[0], 0.5);
+  const L0 = S.level(sine);
+  near('level: sine rms -9.03 dBFS', L0.rms, -9.03, 0.05); near('level: sine peak -6.02 dBFS', L0.peak, -6.02, 0.05);
+  const nz = S.normalize(sine), L1 = S.level(nz);
+  ok('normalize: rms -16 or peak capped at -1', Math.abs(L1.rms + 16) < 0.1 || L1.peak <= -0.99, JSON.stringify(L1));
+  ok('normalize: peak never above -1 dBFS', L1.peak <= -0.99, L1.peak);
+  const padded = new Float32Array(sr * 2); padded.set(sine.subarray(0, sr / 2), sr / 2);
+  const tr = S.trimSil(padded, sr, 0.012, 0.06);
+  ok('trimSil: silence trimmed to ~0.5 s + pads', Math.abs(tr.length / sr - 0.62) < 0.02, tr.length / sr);
+  ok('trimSil: all silence -> empty', S.trimSil(new Float32Array(1000), sr).length === 0);
+  const clips = [new Float32Array(sr * 2).fill(0.1), new Float32Array(sr * 3).fill(0.1)], mx = S.mixClips(clips, 0.12, sr);
+  near('mix: measured = clip + gap', mx.measured[0], 2.12, 1e-6); near('mix: measured 2', mx.measured[1], 3.12, 1e-6);
+  near('mix: speech end', mx.speech, S.LEAD + 5.24, 1e-6);
+  ok('mix: clip 2 starts after clip 1 + gap', mx.f[Math.round((S.LEAD + 2.12) * sr) + 10] > 0 && mx.f[Math.round((S.LEAD + 2.05) * sr)] === 0);
+  ok('mix: total = speech + TAIL', Math.abs(mx.f.length / sr - (mx.speech + S.TAIL)) < 0.001);
+  /* measured TTS lengths drive the plan exactly (no global rescale) */
+  const script = 'First scene says one thing. It adds a second sentence.\n\nSecond scene with more words in it.\n\nThird and last scene.';
+  const base = S.plan(script, { lang: 'en' }), meas = base.scenes.map((s, i) => 1.5 + i), sum = meas.reduce((a, b) => a + b, 0);
+  const P2 = S.plan(script, { lang: 'en', measured: meas, audioDur: S.LEAD + sum + 0.1 });
+  let acc = S.LEAD, okStarts = true;
+  P2.scenes.forEach((s, i) => { if (Math.abs(s.start - acc) > 1e-6) okStarts = false; acc += meas[i]; });
+  ok('plan: measured TTS scene starts are cumulative', okStarts && P2.scenes.length === meas.length);
+  near('plan: speech ends at the measured sum (+0.1 s tail pad)', P2.speech, S.LEAD + sum + 0.1, 1e-6);
+  /* cost (prices verified 2026-12-03; doubled from 2027-01-01) */
+  near('cost: tts 2026', S.ttsCost(400, 40, 'gemini-3.8-flash-tts', '2026-12-03'), (140 * 0.5 + 1000 * 9) / 1e6, 1e-12);
+  near('cost: tts 2027', S.ttsCost(400, 40, 'gemini-3.8-flash-tts', '2027-01-01'), (140 * 1 + 1000 * 18) / 1e6, 1e-12);
+  near('cost: lite 2026', S.ttsCost(0, 10, 'gemini-3.8-flash-lite-tts', '2026-12-31'), (40 * 0.5 + 250 * 6) / 1e6, 1e-12);
+  near('cost: script gen', S.genCost('gemini-3.8-flash', '2026-12-03'), (1200 * 0.75 + 2500 * 3.75) / 1e6, 1e-12);
+  ok('cost: unknown model -> null', S.ttsCost(1, 1, 'nope') === null);
+  ok('cost: price source recorded', /aistudio\.google\.com\/docs\/pricing/.test(S.PRICE.src) && S.PRICE.verified === '2026-12-03');
+  ok('contrast: white/black 21', Math.abs(S.contrast('#ffffff', '#000000') - 21) < 0.01);
+  ok('contrast: faintest caption >= 4.5', S.capContrast() >= 4.5, S.capContrast());
+  /* QC score */
+  const PX = S.plan(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/script-to-video-studio/meta.json'), 'utf8')).ui.en.ex_script, { lang: 'en' });
+  const q0 = S.qc(PX, { timing: 'estimated', voice: false });
+  ok('qc: no voice -> fix listed', q0.rows.some(r => r.key === 'q_novoice' && r.got === 0));
+  ok('qc: estimated sync -> partial', q0.rows.some(r => r.key === 'q_sync_e' && r.got < r.w));
+  ok('qc: score below 90 without voice', q0.score < 90, q0.score);
+  const q1 = S.qc(PX, { timing: 'measured', voice: true, loud: { rms: -16, peak: -1.5 } });
+  ok('qc: full marks with measured AI voice', q1.score === 100, q1.score + ' ' + JSON.stringify(q1.rows.filter(r => r.got < r.w)));
+  const q2 = S.qc(PX, { timing: 'fit', voice: true, loud: { rms: -30, peak: -10 } });
+  ok('qc: quiet upload flagged', q2.rows.some(r => r.key === 'q_loud_bad' && r.got === 0) && q2.score < q1.score);
+  ok('qc: weights sum without loudness', S.qc(PX, {}).rows.reduce((a, r) => a + r.w, 0) === 90);
+}
 
 console.log((fail ? 'FAILED ' : 'ok ') + (n - fail) + '/' + n + ' checks');
 process.exit(fail ? 1 : 0);

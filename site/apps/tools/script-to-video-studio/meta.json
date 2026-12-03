@@ -25,7 +25,7 @@
     "Get a script: fill the template, copy the prompt into any chatbot and paste back its JSON, or use your own Gemini API key.",
     "Edit the script. Add [chart: …], [stat: …], [code: …] or [icon: …] lines where a visual helps; give every number a source.",
     "Pick 9:16 or 16:9, check the beat plan and the craft checks, and preview with a browser voice.",
-    "Optional: upload your voice-over so it is in the video; timing and captions stretch to fit it.",
+    "Optional: generate the AI voice with your Gemini key (recorded into the video, captions follow it) or upload your own voice-over.",
     "Render the video (it records in real time), then download it plus the SRT captions and the script JSON."
    ],
    "method": "The script is split into blocks and sentences, then into scenes of at most 7 seconds. Each word gets a duration from its length, digits and punctuation pauses at a per-language speaking rate (for example 2.7 words per second in English, 3.3 syllables per second in Vietnamese, characters per second in Japanese and Thai), divided by your speed setting. A browser voice can measure each scene instead, and an uploaded voice-over rescales the whole timeline. Each scene gets a visual beat in every window of at most 2.5 seconds, placed on the strongest spoken keyword (long words, numbers, names) and topped up so no gap exceeds 3 seconds. Captions are cut into cues of at most two lines, breaking at punctuation and at the measured line width. Frames are drawn on a canvas (1080×1920 or 1920×1080 design size) and recorded with the browser's MediaRecorder: MP4 where the browser supports it (Safari, recent Chrome), otherwise WebM. Limits: timing is an estimate, not forced alignment; recording runs in real time and stops if the tab is hidden; built-in browser voices cannot be recorded; very long scripts may be slow on old phones.",
@@ -40,7 +40,7 @@
     ],
     [
      "Why is the browser voice not in the video?",
-     "Browsers do not let web pages record their built-in speech voices. Use the voice for preview and timing, then upload a voice-over, or dub later with the SRT file."
+     "Browsers do not let web pages record their built-in speech voices, so the browser voice is for preview and timing. For a voice in the file, generate the AI voice (Gemini TTS, your own key, one request per scene) or upload a voice-over."
     ],
     [
      "Can I use Muse, ChatGPT or Claude to write the script?",
@@ -48,7 +48,7 @@
     ],
     [
      "How accurate are the karaoke captions?",
-     "They are estimated from word length and speed, typically within a few tenths of a second for a steady narrator. For exact timing, align the SRT with your voice-over in an editor."
+     "With the AI voice each scene is timed from its measured clip, so captions follow the real voice; inside a scene words are spread by length. Without it they are estimated from word length and speed, typically within a few tenths of a second."
     ]
    ]
   },
@@ -65,7 +65,7 @@
     "Lấy kịch bản: điền mẫu, sao chép câu lệnh sang chatbot bất kỳ rồi dán lại JSON, hoặc dùng khóa Gemini API của bạn.",
     "Sửa kịch bản. Thêm dòng [chart: …], [stat: …], [code: …] hoặc [icon: …] ở chỗ cần hình minh họa; con số nào cũng phải có nguồn.",
     "Chọn 9:16 hoặc 16:9, xem kế hoạch nhịp và phần kiểm tra chất lượng, nghe thử bằng giọng của trình duyệt.",
-    "Không bắt buộc: tải lên tệp giọng đọc để có giọng trong video; thời gian và phụ đề tự kéo giãn cho khớp.",
+    "Không bắt buộc: tạo giọng AI bằng khóa Gemini của bạn (được ghi vào video, phụ đề chạy theo giọng) hoặc tải lên tệp giọng đọc của bạn.",
     "Xuất video (ghi theo thời gian thực), rồi tải video cùng phụ đề SRT và JSON kịch bản."
    ],
    "method": "Kịch bản được chia thành khối và câu, rồi thành cảnh dài tối đa 7 giây. Mỗi từ có thời lượng tính theo độ dài, chữ số và chỗ ngắt câu, với tốc độ đọc riêng cho từng ngôn ngữ (ví dụ 2,7 từ/giây tiếng Anh, 3,3 âm tiết/giây tiếng Việt, ký tự/giây với tiếng Nhật và tiếng Thái), chia cho tốc độ bạn chọn. Giọng của trình duyệt có thể đo thật từng cảnh, còn tệp giọng đọc tải lên sẽ co giãn toàn bộ dòng thời gian. Mỗi cảnh có một nhịp hình ảnh trong mỗi khoảng tối đa 2,5 giây, đặt vào từ khóa nổi bật nhất đang được đọc (từ dài, con số, tên riêng) và được bổ sung để không khoảng nào quá 3 giây. Phụ đề được cắt thành từng đoạn tối đa hai dòng, ngắt ở dấu câu và theo bề rộng đo được. Khung hình được vẽ trên canvas (kích thước thiết kế 1080×1920 hoặc 1920×1080) và ghi bằng MediaRecorder của trình duyệt: MP4 nếu trình duyệt hỗ trợ (Safari, Chrome mới), nếu không thì WebM. Giới hạn: thời gian là ước tính, không phải căn chỉnh cưỡng bức; ghi theo thời gian thực và dừng nếu thẻ bị ẩn; không ghi được giọng có sẵn của trình duyệt; kịch bản rất dài có thể chậm trên điện thoại cũ.",
@@ -80,7 +80,7 @@
     ],
     [
      "Vì sao giọng trình duyệt không có trong video?",
-     "Trình duyệt không cho trang web ghi lại giọng đọc có sẵn. Hãy dùng giọng đó để nghe thử và căn thời gian, rồi tải lên tệp giọng đọc, hoặc lồng tiếng sau bằng tệp SRT."
+     "Trình duyệt không cho trang web ghi lại giọng đọc có sẵn, nên giọng trình duyệt chỉ để nghe thử và căn thời gian. Muốn có giọng trong tệp, hãy tạo giọng AI (Gemini TTS, khóa của bạn, mỗi cảnh một yêu cầu) hoặc tải lên tệp giọng đọc."
     ],
     [
      "Có dùng Muse, ChatGPT hay Claude để viết kịch bản được không?",
@@ -88,7 +88,7 @@
     ],
     [
      "Phụ đề karaoke chính xác tới đâu?",
-     "Phụ đề được ước tính theo độ dài từ và tốc độ, thường lệch vài phần mười giây với người đọc đều. Muốn chính xác tuyệt đối, hãy căn tệp SRT với giọng đọc trong phần mềm dựng."
+     "Khi dùng giọng AI, mỗi cảnh được căn theo đoạn giọng đo thực tế nên phụ đề chạy theo giọng thật; bên trong cảnh, các từ được chia theo độ dài. Nếu không, thời gian được ước tính theo độ dài từ và tốc độ, thường lệch vài phần mười giây."
     ]
    ]
   }
@@ -149,7 +149,7 @@
    "b_srt": "Download SRT",
    "b_json": "Download script JSON",
    "b_dl": "Download",
-   "honest": "Timing is estimated from word length and your speaking speed, or fitted to your voice file. Browsers do not let a page record their built-in voices, so the browser voice is for preview and timing; to have a voice in the file, upload a voice-over (record it with any app) or add one later with the SRT.",
+   "honest": "Timing comes from the AI voice (measured per scene), your voice file (fitted) or an estimate from word length and speed. Browsers do not let a page record their built-in voices, so the browser voice is for preview and timing only; for a voice in the file, generate the AI voice in step 3 or upload a voice-over.",
    "ex_script": "# Pick a model by price\n[icon: scale]\nSame question, four AI models, very different bills. Here is what one million input tokens costs today.\n\n[chart: Muse Ember=0.10; Gemini 3.5 Flash-Lite=0.30; Muse Spark 1.3=1.25; Claude Sonnet 5.5=2 | USD per 1M input tokens, list price, 2026-12-03 | dev.meta.ai, aistudio.google.com, platform.claude.com]\nMuse Ember starts at ten cents. Gemini 3.5 Flash-Lite costs thirty cents. Muse Spark is one twenty-five, and Claude Sonnet 5.5 is two dollars.\n\n# Try it yourself\n[code: bash]\ncurl https://api.meta.ai/v1/responses \\\n  -H \"Authorization: Bearer $MODEL_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"muse-ember-1.0\",\"input\":\"Hi\"}'\n[/code]\nA first request is four lines. Keep the key on your server, never in the browser.\n\n[stat: 1,048,576 | tokens of context in Muse Spark | dev.meta.ai/docs/muse-spark]\nAnd the context is huge: about a million tokens in one request.\n\nCheap is not always best. Test two models on your own task, then decide.",
    "tpl": "# {topic}\n[icon: lightbulb]\nMost people get {topic} wrong. Here is the short version.\n\n# Why it matters\nSay the one problem {topic} solves, in a single sentence.\n\n[stat: 0 | replace with one real number | official source URL]\nGive one real number, and say where it comes from.\n\n# How it works\n[icon: settings]\nExplain step one in plain words. Then step two.\n\n# Try it\n[code: text]\nStep 1: ...\nStep 2: ...\n[/code]\nShow the smallest thing a viewer can try today.\n\nRecap: {topic} in one line. Save this for later.",
    "m_tpl_done": "Template filled. Replace the placeholder lines with your own facts.",
@@ -198,7 +198,42 @@
    "tl_l": "Timeline: scenes and beats (click to jump)",
    "sc_n": "Scene {n}",
    "voice_note": "Pick a browser voice to preview and time the scenes to it, or upload your voice-over; the timeline then fits its length.",
-   "prev_help": "The preview updates as you change these. Text is never smaller than 24 px in the full-size frame."
+   "prev_help": "The preview updates as you change these. Text is never smaller than 24 px in the full-size frame.",
+   "b_test": "Test connection",
+   "m_test_ok": "Connected: {m} is available for this key.",
+   "e_test": "Connection failed: {e}",
+   "cost_l": "Estimated cost per run with your key on the paid tier: script about {s}, AI voice about {v} (prices checked {d}). On the free tier it costs $0, but Google may use free-tier prompts to improve its products.",
+   "tts_h": "AI voice (recorded into the video)",
+   "tts_help": "Uses your Gemini key from step 1 (Optional: your own AI key). The studio sends one request per scene, measures each clip and times the scene to it, so the karaoke follows the real voice and the voice is in the exported file.",
+   "f_tmodel": "Voice model",
+   "f_tvoice": "Voice",
+   "f_tstyle": "Speaking style",
+   "tstyle_def": "clear, warm and friendly explainer, natural pace",
+   "b_tts": "Generate AI voice",
+   "b_wav": "Download voice (WAV)",
+   "m_tts_n": "AI voice: scene {i} of {n}…",
+   "m_tts_ok": "AI voice ready ({d} s). It plays in the preview and is recorded into the video.",
+   "m_tts_wait": "Rate limit reached, waiting {s} s…",
+   "e_tts": "AI voice failed: {e}",
+   "e_needkey": "Add your Gemini key and tick the notice in step 1 (Optional: your own AI key) first.",
+   "m_tts_stale": "The script changed after the AI voice was made. Generate it again to keep voice and captions in sync.",
+   "tts_cost": "About {c} for this voice on the paid tier ({n} scenes, about {s} s of audio).",
+   "bv_h": "Browser voice (preview only) or your own recording",
+   "qc_h": "Quality check before export",
+   "qc_k": "QC score",
+   "q_pace": "Visual beat at least every 3 s (longest gap {g} s).",
+   "q_cut": "A cut at least every 8 s (scenes over 8 s: {n}).",
+   "q_sync_m": "Karaoke timed from the measured voice of each scene.",
+   "q_sync_f": "Karaoke fitted to your audio file (estimated inside scenes).",
+   "q_sync_e": "Karaoke timing is estimated: generate the AI voice or time it with the browser voice.",
+   "q_voice": "The voice is recorded into the video file.",
+   "q_novoice": "No voice in the video file: generate the AI voice or upload a voice-over.",
+   "q_text": "All text is at least 24 px in the full-size frame.",
+   "q_contrast": "Caption contrast {r}:1 at its faintest (target 4.5:1 or more).",
+   "q_loud": "Voice level about {l} dBFS RMS, peak {p} dBFS (target −20 to −14, peak at most −1).",
+   "q_loud_bad": "Voice level {l} dBFS RMS, peak {p} dBFS: aim for −20 to −14 dBFS RMS and a peak of at most −1 dBFS.",
+   "q_src": "Every chart and stat names its source.",
+   "q_nosrc": "{n} chart or stat without a source: add one."
   },
   "vi": {
    "steps_l": "Các bước",
@@ -255,7 +290,7 @@
    "b_srt": "Tải SRT",
    "b_json": "Tải JSON kịch bản",
    "b_dl": "Tải",
-   "honest": "Thời gian được ước tính theo độ dài từ và tốc độ đọc, hoặc khớp theo tệp giọng đọc của bạn. Trình duyệt không cho trang web ghi lại giọng đọc có sẵn, nên giọng trình duyệt chỉ để xem trước và căn thời gian; muốn có giọng trong tệp video, hãy tải lên tệp giọng đọc (ghi âm bằng ứng dụng bất kỳ) hoặc lồng tiếng sau bằng tệp SRT.",
+   "honest": "Thời gian lấy từ giọng AI (đo theo từng cảnh), tệp giọng của bạn (khớp theo tệp) hoặc ước tính theo độ dài từ và tốc độ. Trình duyệt không cho trang web ghi lại giọng đọc có sẵn, nên giọng trình duyệt chỉ để nghe thử và căn thời gian; muốn có giọng trong tệp, hãy tạo giọng AI ở bước 3 hoặc tải lên tệp giọng đọc.",
    "ex_script": "# Chọn mô hình theo giá\n[icon: scale]\nCùng một câu hỏi, bốn mô hình AI, hóa đơn khác hẳn nhau. Đây là giá của một triệu token đầu vào hôm nay.\n\n[chart: Muse Ember=0.10; Gemini 3.5 Flash-Lite=0.30; Muse Spark 1.3=1.25; Claude Sonnet 5.5=2 | USD cho 1 triệu token đầu vào, giá niêm yết, 2026-12-03 | dev.meta.ai, aistudio.google.com, platform.claude.com]\nMuse Ember chỉ mười xu. Gemini 3.5 Flash-Lite ba mươi xu. Muse Spark một đô hai mươi lăm, còn Claude Sonnet 5.5 là hai đô.\n\n# Tự thử ngay\n[code: bash]\ncurl https://api.meta.ai/v1/responses \\\n  -H \"Authorization: Bearer $MODEL_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"muse-ember-1.0\",\"input\":\"Hi\"}'\n[/code]\nYêu cầu đầu tiên chỉ bốn dòng. Giữ khóa API trên máy chủ của bạn, đừng đưa vào trình duyệt.\n\n[stat: 1,048,576 | token ngữ cảnh của Muse Spark | dev.meta.ai/docs/muse-spark]\nNgữ cảnh rất lớn: khoảng một triệu token trong một lần gọi.\n\nRẻ nhất chưa chắc tốt nhất. Hãy thử hai mô hình trên đúng việc của bạn rồi mới chọn.",
    "tpl": "# {topic}\n[icon: lightbulb]\nPhần lớn mọi người hiểu sai về {topic}. Đây là bản ngắn gọn.\n\n# Vì sao quan trọng\nNói đúng một vấn đề mà {topic} giải quyết, trong một câu.\n\n[stat: 0 | thay bằng một con số thật | link nguồn chính thức]\nĐưa ra một con số thật và nói rõ nguồn.\n\n# Cách hoạt động\n[icon: settings]\nGiải thích bước một bằng lời dễ hiểu. Rồi đến bước hai.\n\n# Thử ngay\n[code: text]\nBước 1: ...\nBước 2: ...\n[/code]\nCho người xem một việc nhỏ nhất có thể thử ngay hôm nay.\n\nTóm lại: {topic} trong một dòng. Lưu video này để xem lại.",
    "m_tpl_done": "Đã điền mẫu. Hãy thay các dòng gợi ý bằng thông tin thật của bạn.",
@@ -304,7 +339,42 @@
    "tl_l": "Dòng thời gian: cảnh và nhịp (bấm để nhảy tới)",
    "sc_n": "Cảnh {n}",
    "voice_note": "Chọn một giọng trình duyệt để nghe thử và căn thời gian các cảnh theo giọng đó, hoặc tải lên lời đọc của bạn; dòng thời gian sẽ khớp với độ dài của nó.",
-   "prev_help": "Bản xem trước cập nhật ngay khi bạn đổi các mục này. Chữ không bao giờ nhỏ hơn 24 px trong khung kích thước đầy đủ."
+   "prev_help": "Bản xem trước cập nhật ngay khi bạn đổi các mục này. Chữ không bao giờ nhỏ hơn 24 px trong khung kích thước đầy đủ.",
+   "b_test": "Kiểm tra kết nối",
+   "m_test_ok": "Đã kết nối: khóa này dùng được {m}.",
+   "e_test": "Kết nối thất bại: {e}",
+   "cost_l": "Chi phí ước tính mỗi lần chạy với khóa của bạn ở gói trả phí: kịch bản khoảng {s}, giọng AI khoảng {v} (giá kiểm tra ngày {d}). Ở gói miễn phí chi phí là $0, nhưng Google có thể dùng lời nhắc ở gói miễn phí để cải thiện sản phẩm.",
+   "tts_h": "Giọng AI (được ghi vào video)",
+   "tts_help": "Dùng khóa Gemini của bạn ở bước 1 (Tùy chọn: khóa AI của riêng bạn). Xưởng gửi một yêu cầu cho mỗi cảnh, đo độ dài từng đoạn và căn thời gian cảnh theo đó, nên phụ đề karaoke chạy theo giọng thật và giọng có trong tệp video xuất ra.",
+   "f_tmodel": "Mô hình giọng",
+   "f_tvoice": "Giọng",
+   "f_tstyle": "Phong cách đọc",
+   "tstyle_def": "giọng giải thích rõ ràng, ấm áp, thân thiện, tốc độ tự nhiên",
+   "b_tts": "Tạo giọng AI",
+   "b_wav": "Tải giọng (WAV)",
+   "m_tts_n": "Giọng AI: cảnh {i}/{n}…",
+   "m_tts_ok": "Giọng AI đã sẵn sàng ({d} giây). Giọng phát trong bản xem trước và được ghi vào video.",
+   "m_tts_wait": "Đã chạm giới hạn tốc độ, chờ {s} giây…",
+   "e_tts": "Tạo giọng AI thất bại: {e}",
+   "e_needkey": "Hãy nhập khóa Gemini và đánh dấu ô thông báo ở bước 1 (Tùy chọn: khóa AI của riêng bạn) trước.",
+   "m_tts_stale": "Kịch bản đã đổi sau khi tạo giọng AI. Hãy tạo lại để giọng và phụ đề khớp nhau.",
+   "tts_cost": "Khoảng {c} cho giọng này ở gói trả phí ({n} cảnh, khoảng {s} giây âm thanh).",
+   "bv_h": "Giọng trình duyệt (chỉ để nghe thử) hoặc bản ghi của bạn",
+   "qc_h": "Kiểm tra chất lượng trước khi xuất",
+   "qc_k": "Điểm QC",
+   "q_pace": "Có nhịp hình ảnh ít nhất mỗi 3 giây (khoảng trống dài nhất {g} giây).",
+   "q_cut": "Chuyển cảnh ít nhất mỗi 8 giây (số cảnh dài hơn 8 giây: {n}).",
+   "q_sync_m": "Karaoke căn theo giọng đo thực tế của từng cảnh.",
+   "q_sync_f": "Karaoke khớp theo tệp âm thanh của bạn (ước tính bên trong từng cảnh).",
+   "q_sync_e": "Thời gian karaoke đang là ước tính: hãy tạo giọng AI hoặc căn thời gian bằng giọng trình duyệt.",
+   "q_voice": "Giọng đọc được ghi vào tệp video.",
+   "q_novoice": "Tệp video chưa có giọng: hãy tạo giọng AI hoặc tải lên tệp giọng đọc.",
+   "q_text": "Mọi chữ đều ít nhất 24 px trong khung kích thước đầy đủ.",
+   "q_contrast": "Độ tương phản phụ đề {r}:1 ở chỗ mờ nhất (mục tiêu từ 4,5:1 trở lên).",
+   "q_loud": "Mức giọng khoảng {l} dBFS RMS, đỉnh {p} dBFS (mục tiêu −20 đến −14, đỉnh tối đa −1).",
+   "q_loud_bad": "Mức giọng {l} dBFS RMS, đỉnh {p} dBFS: nên ở khoảng −20 đến −14 dBFS RMS và đỉnh tối đa −1 dBFS.",
+   "q_src": "Mọi biểu đồ và số liệu đều ghi nguồn.",
+   "q_nosrc": "{n} biểu đồ hoặc số liệu chưa có nguồn: hãy thêm nguồn."
   }
  }
 }

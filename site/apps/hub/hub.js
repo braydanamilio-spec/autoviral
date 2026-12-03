@@ -74,3 +74,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
  if(e.data.type==='apps:ready'){frm.classList.add('on');$('#drwL').hidden=true;clearTimeout(tmo)}
  else if(e.data.type==='apps:nav'){try{var u=new URL(e.data.href,location.href);if(u.origin===location.origin)location.href=u.href}catch(x){}}});
 })();
+
+/* "AI mode ✦" badge on cards whose provider key is saved (AI connections) */
+(function(){var K=AppKit;function ai(){[].forEach.call(document.querySelectorAll('.b-ai[data-ai]'),function(b){b.hidden=!(K.keys&&b.getAttribute('data-ai').split(' ').some(K.keys.has))})}
+ai();window.addEventListener('apps:keys',ai);window.addEventListener('apps:refresh',ai)})();

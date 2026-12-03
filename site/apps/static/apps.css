@@ -242,3 +242,22 @@ main.wrap .chip[aria-pressed=true]{color:var(--text);border-color:var(--acc);bac
 .tc .tm .t,.tc .tm .b{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;background:var(--s2);border:0}
 .tc .tm .ver{color:var(--feat);background:color-mix(in srgb,var(--feat) 12%,transparent)}
 .dgrid[data-view=list] .tf{padding:0}
+
+/* AI connections panel: same side sheet as the quick-open drawer, site tokens only */
+dialog.keys{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;width:min(480px,100vw);padding:0;border:0;border-inline-start:1px solid var(--bd);background:var(--bg);color:var(--text);box-shadow:var(--e3)}
+[dir=rtl] dialog.keys{inset:0 auto 0 0}
+dialog.keys[open]{display:flex;flex-direction:column}dialog.keys::backdrop{background:rgba(5,8,16,.55)}
+dialog.keys .kb{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+dialog.keys .kp{padding:14px;display:flex;flex-direction:column;gap:10px}
+dialog.keys .kh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+dialog.keys h3{margin:0;font-size:1rem;display:flex;align-items:center;gap:8px}
+dialog.keys label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+dialog.keys input[type=password],dialog.keys select{min-height:44px;width:100%;padding:0 12px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);color:var(--text);font:inherit}
+dialog.keys .kc{flex-direction:row;align-items:flex-start;gap:8px;font-size:.8rem}
+dialog.keys .kc input{margin-top:3px;flex:none}
+dialog.keys .kc.need{color:var(--feat)}
+dialog.keys .btns{gap:8px}
+.dot{width:10px;height:10px;border-radius:999px;background:var(--bd);flex:none}
+[data-st=saved] .dot,[data-st=busy] .dot{background:var(--feat)}[data-st=ok] .dot{background:var(--free)}[data-st=bad] .dot,[data-st=err] .dot{background:var(--bad,#fb7185)}
+.tc .b-ai{color:var(--purple);background:color-mix(in srgb,var(--purple) 14%,transparent)}
+.aimode{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}

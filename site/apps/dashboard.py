@@ -46,6 +46,7 @@ def entries(lang, P, ui, names, verified):
 def card(e, ui):
     st = e.get("status")
     badges = ('<span class="b b-%s">%s</span>' % (st, esc(ui["d_" + st]))) if st else ""
+    if e.get("ai"): badges += '<span class="b b-ai" data-ai="%s" hidden>%s</span>' % (" ".join(e["ai"]), esc(ui["k_ai"]))
     meta = '<span class="t">%s</span>' % esc(ui["d_est"].replace("{n}", str(e["est"])))
     if e["ver"]: meta += '<span class="t ver">%s</span>' % esc(ui["verified_badge"].replace("{d}", e["ver"]))
     q = " ".join([e["name"], e["desc"], e["kw"], " ".join(e.get("tags", [])), ui["d_cat_" + e["cat"]]])
@@ -83,7 +84,7 @@ def render(lang, P, ui, all_entries, cat=None):
             '<div class="dmain"><h1>%s</h1><p class="sub">%s</p>'
             '<div class="dbar" role="search"><div class="dq">%s<label class="sr" for="hq">%s</label><input id="hq" type="search" placeholder="%s" autocomplete="off" enterkeyhint="search" aria-controls="grid"></div>'
             '<div class="dctl"><div class="chips" role="group" aria-label="%s">%s</div>'
-            '<label class="sel">%s <select id="dsort">%s</select></label><button class="btn sm kbtn" type="button" data-pal aria-label="%s" aria-keyshortcuts="Control+K Meta+K"><kbd>Ctrl K</kbd></button>'
+            '<label class="sel">%s <select id="dsort">%s</select></label><button class="btn sm kbtn" type="button" data-pal aria-label="%s" aria-keyshortcuts="Control+K Meta+K"><kbd>Ctrl K</kbd></button><button class="btn sm" type="button" data-keys aria-label="%s">%s%s</button>'
             '<div class="seg" role="group" aria-label="%s"><button type="button" data-view="grid" aria-pressed="true" title="%s">%s<span class="sr">%s</span></button><button type="button" data-view="list" aria-pressed="false" title="%s">%s<span class="sr">%s</span></button></div></div></div>'
             '<p class="small" id="hcount" aria-live="polite"></p>'
             '<section id="dpin" class="drow" hidden><h2 class="h2s">%s</h2><ul class="dgrid" id="pgrid"></ul></section>'
@@ -97,10 +98,10 @@ def render(lang, P, ui, all_entries, cat=None):
             % (crumbs, cat or "all", esc(ui["d_cats"]), "".join(side), esc(ui["d_privacy"]),
                esc(title), esc(sub),
                ico("search", "ic qi"), esc(ui["hub_search"]), esc(ui["hub_search"]),
-               esc(ui["d_filters"]), filt, esc(ui["d_sort"]), sorts, esc(ui["kb_palette"]),
+               esc(ui["d_filters"]), filt, esc(ui["d_sort"]), sorts, esc(ui["kb_palette"]), esc(ui["k_title"]), ico("plug"), esc(ui["k_btn"]),
                esc(ui["d_view"]), esc(ui["d_grid"]), ico("layout-grid"), esc(ui["d_grid"]), esc(ui["d_list"]), ico("list"), esc(ui["d_list"]),
                esc(ui["d_pinned"]), esc(ui["d_recent"]),
                "".join(card(e, ui) for e in shown), esc(ui["d_clear"]), esc(ui["privacy_local"]),
-               sprite([e["icon"] for e in all_entries] + [CAT_ICON[c] for c in CATS] + ["pin", "clock", "layout-grid", "list", "search", "panel-right", "x"]),
+               sprite([e["icon"] for e in all_entries] + [CAT_ICON[c] for c in CATS] + ["pin", "clock", "layout-grid", "list", "search", "panel-right", "x", "plug"]),
                esc(ui["d_full"]), esc(ui["d_close"]), ico("x"), esc(ui["d_loading"]), esc(ui["d_embed_err"]), esc(ui["d_full"])))
     return body, shown

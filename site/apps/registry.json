@@ -11,7 +11,7 @@
   {"id": "create", "icon": "sparkles"}
  ],
  "tools": [
-  {"id": "ai-token-counter", "cat": "tokens", "icon": "hash", "tags": ["tokens", "count", "cost"], "status": "popular", "rank": 1, "added": "2026-12-02", "est": 5, "offline": true, "signup": false},
+  {"id": "ai-token-counter", "cat": "tokens", "icon": "hash", "ai": ["anthropic", "gemini"], "tags": ["tokens", "count", "cost"], "status": "popular", "rank": 1, "added": "2026-12-02", "est": 5, "offline": true, "signup": false},
   {"id": "ai-model-price-compare", "cat": "models", "icon": "scale", "tags": ["price", "api", "compare"], "status": "popular", "rank": 2, "added": "2026-12-02", "est": 10, "offline": true, "signup": false},
   {"id": "prompt-builder", "cat": "prompt", "icon": "wand-sparkles", "tags": ["prompt", "template"], "status": "popular", "rank": 3, "added": "2026-12-02", "est": 60, "offline": true, "signup": false},
   {"id": "prompt-caching-calculator", "cat": "tokens", "icon": "database", "tags": ["cache", "cost"], "rank": 4, "added": "2026-12-02", "est": 15, "offline": true, "signup": false},
