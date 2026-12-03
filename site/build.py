@@ -1132,6 +1132,7 @@ def card_article(a, lang, h="h3", feat=False, row=False):
             img = picture(gm["base"], "thumb", gm["thumb"]["widths"], 800, 450, "", "(max-width:640px) 100vw, (max-width:1000px) 50vw, 360px")
         else:   # designed fallback until the article gets real images: category gradient + concept icon + short label
             lab = tag_label(lang, tx["tagkeys"][0]) if tx.get("tagkeys") else CATS[tx["category"]][lang]
+            lab = lab[:1].upper() + lab[1:]   # sentence case; acronyms (MCP, RAG) unchanged
             img = '<div class="gc-fb">%s<span>%s</span></div>' % (icon_svg(a.get("icon") or (a["id"] if a["id"] in ICONS else CAT_ICON[tx["category"]]), 40), esc(lab))
         return ('<article class="gcard v2" data-cat="%s" style="--c:%s"><div class="gc-img">%s</div><div class="gc-b"><p class="gc-cat"><i></i>%s</p><%s><a class="stretch" href="%s">%s</a></%s>'
                 '<p class="gc-m"><span>%d %s</span><span>%s</span></p></div></article>'
