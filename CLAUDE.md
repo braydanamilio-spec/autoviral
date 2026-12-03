@@ -24,6 +24,8 @@ Multi-language AI-tools explainer channels (YouTube Shorts + Facebook Reels). Ow
 
 - **Keep the Mac light (owner rule 2026-12-03, after "out of application memory")**: at most 4 AutoViral sessions live at once; finished sessions get archived. Render, frame extraction, image batches, Lighthouse and builds run on GitHub Actions, never locally in parallel. Every session closes its own Chrome tabs when done and never keeps more than 1–2 tabs open.
 
+- **Backup everything, automatically, free (owner rule 2026-12-03)**: no single point of failure for content, code, media or data. Three copies, two providers, one off-GitHub: (1) every push to main is mirrored within minutes to an off-GitHub git host (GitLab/Codeberg mirror workflow `backup-mirror.yml`); (2) nightly `backup-media.yml` copies what is NOT in git (Release assets such as listen-audio mp3/timings, final video mp4s + srt/thumbs, guide images on Cloudflare, Firestore admin data export, Supabase if used) to a free private store (Hugging Face private dataset), incremental, checksummed; (3) weekly restore drill on CI: clone from the mirror and build the site, fail loudly if any backup is older than 26 h. Free tier only, no card. Secrets only as GitHub Actions secrets; Firestore exports stay private. Any new data store or asset type must be added to the backup set in the same change. Never delete the only copy of anything.
+
 ## Model routing (save tokens)
 Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet = code, designs, multi-step; Haiku = mechanical Chrome clicking with a written recipe. Parallel sessions must own **disjoint files**; give each a full brief. Keep each session < ~35% context, then write notes here and restart.
 
