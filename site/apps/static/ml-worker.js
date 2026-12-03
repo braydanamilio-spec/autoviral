@@ -4,7 +4,10 @@ import { pipeline, env, RawImage } from './vendor/transformers.min.js';
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
-env.backends.onnx.wasm.wasmPaths = new URL('./vendor/', import.meta.url).href;
+/* ONNX Runtime wasm (~14 MB, MIT): the exact build transformers 4.3.2 pins, from jsDelivr, so the site stays small.
+   The plain (non-asyncify) variant: CPU/wasm path, works in every browser with WebAssembly. */
+const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/';
+env.backends.onnx.wasm.wasmPaths = { mjs: ORT + 'ort-wasm-simd-threaded.mjs', wasm: ORT + 'ort-wasm-simd-threaded.wasm' };
 
 const pipes = {};
 

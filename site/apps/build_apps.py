@@ -7,7 +7,7 @@ build(out_dir=<public>, base=...) so files land in <public>/apps/ and <public>/v
 Hooks: build(..., header_fn=lang->html, footer_fn=lang->html) lets build.py inject the real site header/footer.
 """
 from datetime import datetime, timezone
-import json, os, re, shutil, sys, html
+import hashlib, json, os, re, shutil, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compare as _cmp
 import dashboard as _dash
@@ -78,10 +78,7 @@ def _ver(f):
 
 
 # third-party runtime for the in-browser ML tools: fetched from the npm registry at build time, sha256-pinned, never committed
-VENDOR = {"https://registry.npmjs.org/@huggingface/transformers/-/transformers-4.3.2.tgz": {"package/dist/transformers.min.js": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"},
-          "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.0-dev.20260914-8d85527a0.tgz": {
-              "package/dist/ort-wasm-simd-threaded.jsep.mjs": "c2f80e915e9df63289788a99d434d8c4e00e64e9c1f030f4b80b022458dd2c99",
-              "package/dist/ort-wasm-simd-threaded.jsep.wasm": "62ff86b2f2fa3a79eb87a7e4720e8ea9051942bf975f314181bf7dcef2feac06"}}
+VENDOR = {"https://registry.npmjs.org/@huggingface/transformers/-/transformers-4.3.2.tgz": {"package/dist/transformers.min.js": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"}}  # the ONNX wasm runtime (~14 MB) loads from jsDelivr pinned in ml-worker.js, keeping the site under its 80 MB budget
 
 
 def vendor():
@@ -284,7 +281,13 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             js = tool_js = open(os.path.join(tdir, "tool.js"), encoding="utf-8").read()
             ui_json = json.dumps(ui, ensure_ascii=False).replace("</", "<\\/")
             inl = "".join('<script id="data-%s" type="application/json">%s</script>' % (k, open(os.path.join(HERE, "data", k + ".json"), encoding="utf-8").read().replace("</", "<\\/")) for k in m.get("data", []))
-            script = ('<script id="i18n" type="application/json">%s</script>%s%s<script>%s</script>' % (ui_json, inl, js_tag(ap), tool_js))
+            if ap is not None and len(tool_js) > 24000:   # big tool script: one cached file for all languages (keeps every page under the 150 KB audit cap)
+                fn = "tool-%s.js" % t
+                open(os.path.join(a_out, fn), "w", encoding="utf-8").write(tool_js)
+                tj = '<script src="%s%s?v=%s"></script>' % (ap, fn, hashlib.sha1(tool_js.encode("utf-8")).hexdigest()[:10])
+            else:
+                tj = "<script>%s</script>" % tool_js
+            script = ('<script id="i18n" type="application/json">%s</script>%s%s%s' % (ui_json, inl, js_tag(ap), tj))
             d = os.path.join(out_dir, PREFIX[lang].lstrip("/"), "apps", t); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, c["title"], c["desc"], url, alts, ld, body, ui, header_fn, footer_fn, script, ap=ap, head_extra=head_extra, og=og_for("tool-" + t, lang)))
             built.append(url)
