@@ -12,7 +12,8 @@ on:
       run_id: { description: 'render-long run id', required: true }
       visuals: { description: 'auto = use render/hf_scenes/visuals/<slug>.<lang>.json if present (hf=true render) | none (hf=false render)', default: 'auto' }
 permissions: { contents: write, actions: read }
-concurrency: { group: video-post, cancel-in-progress: false }
+# No shared concurrency group: it drops all but one pending run (lost drafts). The commit step is race-safe instead.
+concurrency: { group: "video-post-${{ inputs.run_id || github.event.workflow_run.id }}", cancel-in-progress: false }
 jobs:
   draft:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
@@ -28,24 +29,31 @@ jobs:
           mkdir -p art
           gh run download "$RUN" -R "$GITHUB_REPOSITORY" -D art -p 'long-*' -p 'qc-post-*' || echo "no matching artifacts"
           find art -maxdepth 2 -type f \( -name '*.mp4' -o -name 'post-*.json' \) | sort
-      - name: Build draft posts (QC POST >= 92 only)
+      - name: Build draft posts (QC POST >= 92 only) and push (own paths only)
         env: { RUN: "${{ inputs.run_id || github.event.workflow_run.id }}", VIS: "${{ inputs.visuals || 'auto' }}" }
         run: |
-          n=0
-          for mp4 in art/long-*/*.mp4; do
-            [ -f "$mp4" ] || continue
-            d=$(dirname "$mp4"); base=$(basename "$mp4" .mp4); slug=${base%%.*}; lang=${base#*.}
-            qc=$(ls art/qc-post-*/post-"$base".json 2>/dev/null | head -1)
-            [ -f "render/long/$base.json" ] || { echo "skip $base: no script"; continue; }
-            [ -n "$qc" ] || { echo "skip $base: no QC POST report"; continue; }
-            if python3 scripts/video_to_post.py build --script "render/long/$base.json" --words "$d/$base.words.json" --mp4 "$mp4" \
-                 --thumb "$d/$base.thumb.png" --qc "$qc" --run "$RUN" --visuals "$VIS"; then n=$((n+1)); else echo "no post for $base (gate or error above)"; fi
-          done
-          echo "drafts built: $n" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Commit drafts (own paths only)
-        run: |
           git config user.name "autoviral-bot"; git config user.email "post-bot@users.noreply.github.com"
-          git add pipeline/data/posts pipeline/data/review/videos.json 2>/dev/null || true
-          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
-          git commit -qm "video-post: draft posts from render-long run ${{ inputs.run_id || github.event.workflow_run.id }}"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep $((i*10)); done; exit 1
+          build() {
+            n=0
+            for mp4 in art/long-*/*.mp4; do
+              [ -f "$mp4" ] || continue
+              d=$(dirname "$mp4"); base=$(basename "$mp4" .mp4); slug=${base%%.*}; lang=${base#*.}
+              qc=$(ls art/qc-post-*/post-"$base".json 2>/dev/null | head -1 || true)
+              [ -f "render/long/$base.json" ] || { echo "skip $base: no script"; continue; }
+              [ -n "$qc" ] || { echo "skip $base: no QC POST report"; continue; }
+              if python3 scripts/video_to_post.py build --script "render/long/$base.json" --words "$d/$base.words.json" --mp4 "$mp4" \
+                   --thumb "$d/$base.thumb.png" --qc "$qc" --run "$RUN" --visuals "$VIS"; then n=$((n+1)); else echo "no post for $base (gate or error above)"; fi
+            done
+            echo "drafts built: $n" | tee -a "$GITHUB_STEP_SUMMARY"
+          }
+          # On a rejected push, rebuild on top of the newest main instead of rebasing (videos.json is shared; a rebase would conflict).
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD && git clean -qfd pipeline/data
+            build
+            git add pipeline/data/posts pipeline/data/review/videos.json 2>/dev/null || true
+            git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+            git commit -qm "video-post: draft posts from render-long run $RUN"
+            git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i*5 + RANDOM % 10))
+          done
+          echo "::error::could not push drafts after 6 attempts"; exit 1
