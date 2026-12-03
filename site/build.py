@@ -2030,7 +2030,8 @@ def build_apps_hub():
                         if m_:
                             h1 = h1[:m_.end()] + btn_ + h1[m_.end():]
                             h1 = h1.replace("</body>", js_ + "</body>", 1)
-                    h1 = h1.replace('<a href="//">', '<a href="/">')   # en breadcrumb "Home" was protocol-relative "//" (found by lychee)
+                    h1 = h1.replace('<a href="//">', '<a href="/">')
+                    h1 = h1.replace('<html lang="pt"', '<html lang="pt-BR"', 1)   # same language code as the pt guides, so Pagefind builds one pt-BR index   # en breadcrumb "Home" was protocol-relative "//" (found by lychee)
                     if "data-pf-pal" not in h1 and "</body>" in h1:   # ⌘K palette: + Articles from Pagefind (AppKit.palette.addSource, owned by site/apps)
                         h1 = h1.replace("</body>", '<script defer data-pf-pal src="/%s"></script></body>' % pf_palette_asset(), 1)
                     if 'class="xhead" data-listen>' in h1 and "data-pagefind-body" not in h1:   # Pagefind: index the tool text only (kind = tool)
