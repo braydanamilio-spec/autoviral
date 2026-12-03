@@ -126,7 +126,8 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     common = {l: (BUNDLES[l]["common"] if l in BUNDLES else jload(os.path.join(HERE, "i18n", l + ".json"))) for l in LANGS}
     for l in BUNDLES:
         _cmp.S[l] = BUNDLES[l]["compare"]
-    shutil.rmtree(os.path.join(out_dir, "apps"), ignore_errors=True)
+    for l in ALL_LANGS:   # clean every language, so tools removed or language-gated leave no stale pages
+        shutil.rmtree(os.path.join(out_dir, PREFIX[l].lstrip("/"), "apps"), ignore_errors=True)
     a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
     for f in ("apps.css", "apps.js"):
         shutil.copy(os.path.join(HERE, "static", f), a_out)
@@ -141,7 +142,8 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     metas = {t: jload(os.path.join(HERE, "tools", t, "meta.json")) for t in TOOLS if os.path.exists(os.path.join(HERE, "tools", t, "meta.json"))}
     for l, bd in BUNDLES.items():
         for t, m in metas.items():
-            m["lang"][l] = bd["tools"][t]["lang"]; m["ui"][l] = bd["tools"][t]["ui"]
+            if _dash.allowed(t, l):
+                m["lang"][l] = bd["tools"][t]["lang"]; m["ui"][l] = bd["tools"][t]["ui"]
     built = []
     for lang in LANGS:
         ui0 = common[lang]
@@ -150,6 +152,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
         mj0 = jload(os.path.join(HERE, "data", "models.json"))
         names, ver = {}, {}
         for t, m in metas.items():
+            if not _dash.allowed(t, lang): continue
             c = L(lang, m["lang"]); names[t] = (c["name"], c["card"], c.get("kw", ""))
             if "models" in m.get("data", []): ver[t] = mj0["updated"]
         names["compare"] = (ui0["cmp_card_name"], ui0["cmp_card"], ui0.get("cmp_kw", "")); ver["compare"] = mj0["updated"]
@@ -179,6 +182,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, title, desc, url, alts, ld, body, ui0, header_fn, footer_fn, hub_script, ap=ap, head_extra=head_extra, og=og_for("hub", lang)))
             built.append(url)
         for t, m in metas.items():
+            if not _dash.allowed(t, lang): continue
             c = L(lang, m["lang"]); ui = dict(ui0); ui.update(L(lang, m["ui"]))
             tdir = os.path.join(HERE, "tools", t)
             raw = open(os.path.join(tdir, "body.html"), encoding="utf-8").read()
@@ -193,14 +197,14 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             for rid in m["related"]:
                 if rid in art[lang]:
                     sl, ti = art[lang][rid]; rel += '<li><a href="%s/guides/%s/">%s</a></li>' % (PREFIX[lang], sl, esc(ti))
-            sib = "".join('<li><a href="%s/apps/%s/">%s</a></li>' % (PREFIX[lang], o, esc(L(lang, metas[o]["lang"])["name"])) for o in m.get("see_also", []) if o in metas)
+            sib = "".join('<li><a href="%s/apps/%s/">%s</a></li>' % (PREFIX[lang], o, esc(L(lang, metas[o]["lang"])["name"])) for o in m.get("see_also", []) if o in metas and _dash.allowed(o, lang))
             body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s</span> <span class="badge">%s</span> <button type="button" class="badge kbbtn" data-kb aria-keyshortcuts="Shift+Slash"><kbd>?</kbd> %s</button></p>'
                     '<noscript><p class="note">%s</p></noscript>%s<h2>%s</h2><ol>%s</ol><h2>%s</h2><p>%s</p><h2>%s</h2>%s<h2>%s</h2><ul class="related">%s</ul>%s<p class="note">%s</p>'
                     % (PREFIX[lang] or "/", esc(ui["home"]), PREFIX[lang], esc(ui["nav_apps"]), esc(c["name"]), esc(c["h1"]), esc(c["intro"]), esc(ui["free_badge"]), esc(ui["local_badge"]), esc(ui["kb_btn"]), esc(ui["noscript"]),
                        tool_html, esc(ui["how_h"]), how, esc(ui["method_h"]), esc(c["method"]), esc(ui["faq_h"]), faq, esc(ui["related_h"]), rel,
                        ('<h2>%s</h2><ul class="related">%s</ul>' % (esc(ui["more_tools"]), sib)) if sib else "", esc(ui["privacy_local"])))
             url = PREFIX[lang] + "/apps/%s/" % t
-            alts = {l: PREFIX[l] + "/apps/%s/" % t for l in LANGS}
+            alts = {l: PREFIX[l] + "/apps/%s/" % t for l in LANGS if _dash.allowed(t, l)}
             ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": c["name"], "description": c["desc"], "url": base + url, "applicationCategory": "DeveloperApplication",
                    "operatingSystem": "Any (web browser)", "inLanguage": lang, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": True},
                   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]},
@@ -219,9 +223,10 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     built += _cmp.build(mj, LANGS, PREFIX, base, out_dir, page, header_fn, footer_fn, ap, head_extra, lambda l: common[l], og_for)
     # sitemap fragment for the website session (urls + hreflang)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    bset = set(built)
     for u in built:
         slug = next((u[len(PREFIX[l]):] for l in LANGS if PREFIX[l] and u.startswith(PREFIX[l] + "/")), u)
-        sm.append("<url><loc>%s%s</loc>%s</url>" % (base, u, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, base, PREFIX[l] + slug) for l in LANGS)))
+        sm.append("<url><loc>%s%s</loc>%s</url>" % (base, u, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, base, PREFIX[l] + slug) for l in LANGS if PREFIX[l] + slug in bset)))
     sm.append("</urlset>")
     open(os.path.join(out_dir, "apps", "sitemap-apps.xml"), "w", encoding="utf-8").write("\n".join(sm))
     return built

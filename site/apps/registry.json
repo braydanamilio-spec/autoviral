@@ -7,7 +7,8 @@
   {"id": "agents", "icon": "bot"},
   {"id": "dev", "icon": "wrench"},
   {"id": "safety", "icon": "shield"},
-  {"id": "create", "icon": "clapperboard"}
+  {"id": "video", "icon": "clapperboard"},
+  {"id": "create", "icon": "sparkles"}
  ],
  "tools": [
   {"id": "ai-token-counter", "cat": "tokens", "icon": "hash", "tags": ["tokens", "count", "cost"], "status": "popular", "rank": 1, "added": "2026-12-02", "est": 5, "offline": true, "signup": false},
@@ -22,6 +23,6 @@
   {"id": "prompt-injection-checklist", "cat": "safety", "icon": "shield-check", "tags": ["security", "injection"], "rank": 10, "added": "2026-12-02", "est": 30, "offline": true, "signup": false},
   {"id": "llms-txt-robots-generator", "cat": "dev", "icon": "file-text", "tags": ["llms.txt", "robots.txt", "seo"], "rank": 11, "added": "2026-12-02", "est": 45, "offline": true, "signup": false},
   {"id": "compare", "cat": "models", "icon": "git-compare", "tags": ["vs", "compare"], "rank": 12, "added": "2026-12-02", "est": 5, "offline": true, "signup": false, "href": "/apps/compare/"},
-  {"id": "video-maker", "cat": "create", "icon": "clapperboard", "tags": ["video", "shorts"], "rank": 13, "added": "2026-11-20", "est": 120, "offline": true, "signup": false, "href": "/tools/video-maker/"}
+  {"id": "video-maker", "cat": "video", "icon": "clapperboard", "tags": ["video", "shorts"], "rank": 13, "added": "2026-11-20", "est": 120, "offline": true, "signup": false, "href": "/tools/video-maker/"}
  ]
 }

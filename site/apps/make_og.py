@@ -26,7 +26,7 @@ for lang in B.LANGS:
         cards.append(dict(name="%s-%s" % (name, lang), kicker=kicker, title=title, sub=sub, big=big, foot=foot, badge=badge, rtl=rtl))
     card("hub", "AI Step Guide", ui["idx_h1"], ui["idx_sub"])
     for t in B.TOOLS:
-        if not os.path.exists(os.path.join(HERE, "tools", t, "meta.json")): continue
+        if not os.path.exists(os.path.join(HERE, "tools", t, "meta.json")) or not B._dash.allowed(t, lang): continue
         c = tool(t)
         card("tool-" + t, "AI Step Guide · " + ui["nav_apps"], c["h1"], c["card"])
     card("compare", "AI Step Guide", s["hub_h1"], s["hub_sub"])

@@ -50,6 +50,9 @@ def check(lang):
         tr = json.load(open(p, encoding="utf-8"))
     except Exception as e:
         return ["%s: %s" % (p, e)]
+    import dashboard
+    src["tools"] = {t: v for t, v in src["tools"].items() if dashboard.allowed(t, lang)}
+    tr = dict(tr, tools={t: v for t, v in tr.get("tools", {}).items() if dashboard.allowed(t, lang)})
     errs = []; walk(src, tr, lang, errs)
     # untranslated: long strings identical to English (except allowed ones)
     same = 0

@@ -10,6 +10,13 @@ CATS = [c["id"] for c in REG["categories"]]
 CAT_ICON = {c["id"]: c["icon"] for c in REG["categories"]}
 
 
+def allowed(tool_id, lang):
+    """registry "langs": ["en","vi"] limits a tool to those languages (new tools can ship EN/VI before the 13 bundles have their strings).
+    Tools without a registry entry are not built at all."""
+    t = next((x for x in REG["tools"] if x["id"] == tool_id), None)
+    return t is not None and (not t.get("langs") or lang in t["langs"])
+
+
 def page_tools():
     """ids of tools built by build_apps.py (entries without an external href)."""
     return [t["id"] for t in REG["tools"] if not t.get("href")]
