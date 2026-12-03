@@ -3,7 +3,7 @@ on:
   schedule: [{ cron: '0 11 * * *' }]   # 08:00 BRT, 1 run/day (saves Actions minutes)
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: pipeline, cancel-in-progress: true }
+concurrency: { group: pipeline, cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
 jobs:
   make:
     runs-on: ubuntu-latest

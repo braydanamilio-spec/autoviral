@@ -10,7 +10,7 @@ on:
     - cron: '41 4 * * 1'      # weekly: price/limit freshness
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
 env:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 jobs:
@@ -39,6 +39,7 @@ jobs:
     timeout-minutes: 10
     name: lint-${{ matrix.name }}
     strategy:
+      max-parallel: 6
       fail-fast: false
       matrix:
         include:
@@ -186,6 +187,7 @@ jobs:
     if: always()
     needs: [changes, lint, render, pipeline, site, content-lint, lighthouse, data-freshness]
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Aggregate
         env: { NEEDS: "${{ toJSON(needs) }}" }
