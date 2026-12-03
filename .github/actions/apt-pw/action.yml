@@ -1,0 +1,39 @@
+name: apt-pw
+description: System packages and Playwright browsers with the .deb files cached per runner image (the hosted apt mirror can take 10-55 min).
+inputs:
+  packages: { description: 'extra apt packages', default: '' }
+  playwright: { description: 'Playwright command already installed ("npx playwright" or "python -m playwright"); empty = apt only', default: '' }
+  browsers: { description: 'browsers to install', default: '' }
+  working-directory: { default: '.' }
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env: { PKGS: "${{ inputs.packages }}", PW: "${{ inputs.playwright }}", BROWSERS: "${{ inputs.browsers }}" }
+      run: |
+        ver=""; [ -z "$PW" ] || ver=$($PW --version)
+        echo "v=${ImageOS:-os}-${ImageVersion:-0}-$(printf '%s|%s|%s' "$PKGS" "$BROWSERS" "$ver" | sha1sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      with: { path: ~/apt-debs, key: "apt-pw-${{ steps.key.outputs.v }}" }
+    - if: inputs.browsers != ''
+      uses: actions/cache@v4
+      with: { path: ~/.cache/ms-playwright, key: "pw-browsers-${{ steps.key.outputs.v }}" }
+    - shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env: { PKGS: "${{ inputs.packages }}", PW: "${{ inputs.playwright }}", BROWSERS: "${{ inputs.browsers }}" }
+      run: |
+        d="$HOME/apt-debs"; mkdir -p "$d/partial"
+        if [ -f "$d/complete" ] && { ! ls "$d"/*.deb >/dev/null 2>&1 || sudo dpkg -i "$d"/*.deb >/dev/null; }; then
+          echo "system packages from cache"
+        else
+          rm -f "$d/complete"
+          printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\nBinary::apt::APT::Keep-Downloaded-Packages "true";\n' "$d" | sudo tee /etc/apt/apt.conf.d/99keep-debs >/dev/null
+          sudo apt-get update -qq
+          [ -z "$PW" ] || $PW install-deps $BROWSERS
+          [ -z "$PKGS" ] || sudo apt-get install -y -qq $PKGS >/dev/null
+          sudo rm -rf "$d/partial" "$d/lock" /etc/apt/apt.conf.d/99keep-debs; sudo chown -R "$USER" "$d"; touch "$d/complete"
+        fi
+        [ -z "$PW" ] || $PW install $BROWSERS >/dev/null
+        fc-cache -f >/dev/null

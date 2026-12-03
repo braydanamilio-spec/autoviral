@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: site/apps }
+        with: { sparse-checkout: "site/apps\n.github/actions" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
@@ -30,11 +30,9 @@ jobs:
         run: python3 -c "import sys; sys.path.insert(0, 'site/apps'); import build_apps; build_apps.build(out_dir='apps-out'); build_apps.stage_vendor('media-out')"
       - name: Install Playwright
         working-directory: site/apps/ci
-        # current Playwright (as in the green ui-webkit workflow): 1.49's WebKit deps no longer install on ubuntu-latest (apt exit 100)
-        run: |
-          sudo apt-get update -qq
-          npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
-          npx playwright install --with-deps chromium webkit
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
+      - uses: ./.github/actions/apt-pw
+        with: { playwright: npx playwright, browsers: chromium webkit, working-directory: site/apps/ci }
       - name: Smoke
         working-directory: site/apps/ci
         env: { MEDIA_ROOT: '${{ github.workspace }}/media-out' }

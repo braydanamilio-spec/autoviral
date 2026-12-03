@@ -4,7 +4,7 @@ name: ui-webkit
 on:
   push:
     branches: [main]
-    paths: ['tests/ui_webkit.py', '.github/workflows/ui-webkit.yml']
+    paths: ['tests/ui_webkit.py', '.github/workflows/ui-webkit.yml', '.github/actions/apt-pw/**']
   workflow_dispatch:
     inputs:
       base: { description: 'site to test', default: 'https://aistepguide.com' }
@@ -18,11 +18,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - name: Install Playwright (WebKit + Chromium) and media codecs
-        run: |
-          pip install -q playwright
-          python -m playwright install --with-deps webkit chromium
-          sudo apt-get install -y -qq gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly fonts-noto-core fonts-noto-color-emoji >/dev/null
+      - name: Install Playwright
+        run: pip install -q playwright
+      - uses: ./.github/actions/apt-pw
+        with: { playwright: python -m playwright, browsers: webkit chromium, packages: 'gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly fonts-noto-core fonts-noto-color-emoji' }
       - name: Bundle the admin dashboard (demo data)
         run: mkdir -p out && python3 scripts/bundle_dash.py out/dash.html
       - name: Run checks

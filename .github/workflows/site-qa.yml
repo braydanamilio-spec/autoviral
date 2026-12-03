@@ -21,16 +21,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: site/qa }
+        with: { sparse-checkout: "site/qa\n.github/actions" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Install Playwright
         working-directory: site/qa
-        run: |
-          sudo apt-get update -qq
-          npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
-          npx playwright install --with-deps chromium webkit
-          sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji >/dev/null
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
+      - uses: ./.github/actions/apt-pw
+        with: { playwright: npx playwright, browsers: chromium webkit, working-directory: site/qa, packages: 'fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji' }
       - name: Wait for CDN
         if: github.event_name == 'workflow_run'
         run: sleep 60

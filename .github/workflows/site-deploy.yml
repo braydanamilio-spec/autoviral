@@ -21,7 +21,9 @@ jobs:
         with: { fetch-depth: 0, filter: 'blob:none' }   # full history: sitemap lastmod comes from git
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q -r site/requirements.txt
+      - uses: ./.github/actions/apt-pw
+        with: { packages: 'fonts-noto-cjk fonts-dejavu-core' }
+      - run: pip install -q -r site/requirements.txt
       - name: Build
         run: python3 site/build.py
       - name: SEO audit (must be FAIL=0)

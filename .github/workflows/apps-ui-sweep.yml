@@ -17,12 +17,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: site/apps/ci }
+        with: { sparse-checkout: "site/apps/ci\n.github/actions" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Install Playwright
         working-directory: site/apps/ci
-        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1
+      - uses: ./.github/actions/apt-pw
+        with: { playwright: npx playwright, browsers: chromium, working-directory: site/apps/ci }
       - name: Wait for CDN
         run: sleep 60
       - name: Sweep
