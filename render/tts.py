@@ -284,7 +284,13 @@ def write_summary():
 # ---------------------------------------------------------------- word timestamps (karaoke for providers without alignment)
 def _norm(s): return re.sub(r"[^\w]", "", unicodedata.normalize("NFC", s).lower())
 def word_times(audio, lang, text, model="small"):
-    """[(word, start, end)] for the script words: faster-whisper word_timestamps matched to the script with difflib; gaps interpolated."""
+    """[(word, start, end)] for the script words: faster-whisper word_timestamps matched to the script with difflib; gaps interpolated.
+    Opt-in ALIGN=ctc: wav2vec2 CTC forced alignment (render/align_ctc.py, Apache-2.0 model; needs transformers + torch), whisper on failure."""
+    if os.environ.get("ALIGN") == "ctc":
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import align_ctc
+            if align_ctc.model_id(lang): return align_ctc.word_times(audio, lang, text)
+        except Exception as e: print("ALIGN=ctc failed (%r), falling back to whisper" % e, file=sys.stderr)
     from faster_whisper import WhisperModel
     asr = WhisperModel(model, device="cpu", compute_type="int8")
     segs, _ = asr.transcribe(audio, language=lang.split("-")[0], word_timestamps=True, beam_size=1)
