@@ -11,7 +11,7 @@ later frames are cached bytes; each chapter is encoded as its own segment then c
 import json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
-import karaoke
+import beats, karaoke
 import render as R                      # read-only reuse: palette, fonts, easing, text measuring
 from render import C, font, ease, mix, tw, wrap, fit_font
 
@@ -38,6 +38,10 @@ class Cv:
     def text(s, t, x, y, f, col, a=1.0, align="l", glow=True, name=None, parent=None, zone="content"):
         b0 = s.d.textbbox((0, 0), t, font=f); w = b0[2] - b0[0]
         px = x - b0[0] - (w / 2 if align == "c" else (w if align == "r" else 0))
+        if a < .03:   # not revealed yet: nothing drawn (mix() fades to black, which shows as dark ghost text on the grid)
+            bb = (px + b0[0], y + b0[1], px + b0[2], y + b0[3])
+            if name: s.reg(name, bb, parent, zone)
+            return bb
         if glow and a > .3:
             for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)): s.d.text((px + dx, y + dy), t, font=f, fill=mix(col, .28 * a))
         s.d.text((px, y), t, font=f, fill=mix(col, a))
@@ -46,6 +50,9 @@ class Cv:
         return bb
     def box(s, x0, y0, x1, y1, col, a=1.0, fill=None, r=22, wd=3, name=None, parent=None, ticks=False):
         d = s.d
+        if a < .03:
+            if name: s.reg(name, (x0, y0, x1, y1), parent)
+            return
         if fill: d.rounded_rectangle((x0, y0, x1, y1), r, fill=mix(fill, a * .30))
         d.rounded_rectangle((x0 - 2, y0 - 2, x1 + 2, y1 + 2), r + 2, outline=mix(col, .25 * a), width=wd + 3)
         d.rounded_rectangle((x0, y0, x1, y1), r, outline=mix(col, a), width=wd)
@@ -72,6 +79,12 @@ def check_layout(tag, lay):
             if p1 == p2 and _ov(b1, b2): errs.append(f"{tag}: '{n1}' overlaps '{n2}' {tuple(int(v) for v in b1)} x {tuple(int(v) for v in b2)}")
     return errs
 
+def A(sc, u, i, d):
+    """Alpha of revealable element i: timed by the beat planner when sc['_ue'] is set (render), else the legacy stagger d (stills/check)."""
+    ue = sc.get("_ue")
+    if ue is None or i >= len(ue): return ease(u * 3 - d)
+    return ease(ue[i] * 3)
+
 def title_of(c, sc, u, y=150):
     if sc.get("title"):
         f = fit_font(c.d, sc["title"], 60, W - 2 * MX - 20, True)
@@ -88,21 +101,21 @@ def s_title(c, sc, u):
     nl = len(sc["lines"]); y = 505 - (150 * nl + (90 if sc.get("tag") else 0)) / 2 + 20
     for i, ln in enumerate(sc["lines"]):
         f = fit_font(c.d, ln, 120 if i == 0 else 104, W - 2 * MX - 40, True)
-        c.text(ln, W / 2, y, f, C["white"] if i == 0 else C["yellow"], ease(u * 3 - i * .4), "c", name=f"t{i}"); y += 150
+        c.text(ln, W / 2, y, f, C["white"] if i == 0 else C["yellow"], A(sc, u, i, i * .4), "c", name=f"t{i}"); y += 150
     if sc.get("tag"):
         f = font(40, True, True)
-        c.text(sc["tag"], W / 2, y + 40, f, C["cyan"], ease(u * 3 - 1.2), "c", glow=False, name="tag")
+        c.text(sc["tag"], W / 2, y + 40, f, C["cyan"], A(sc, u, nl, 1.2), "c", glow=False, name="tag")
 
 def s_stat(c, sc, u):
     title_of(c, sc, u)
-    a = ease(u * 3); x0, x1, y0, y1 = 360, W - 360, 230, 620
+    a = A(sc, u, 0, 0); x0, x1, y0, y1 = 360, W - 360, 230, 620
     c.box(x0, y0, x1, y1, C["cyan"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
     c.text("● LIVE", x0 + 36, y0 + 28, font(34, True, True), C["green"], a, glow=False, name="live", parent="card")
     f = fit_font(c.d, sc["value"], int(120 + 120 * a), x1 - x0 - 80, True, True)
     h = tw(c.d, sc["value"], f)[1]
     c.text(sc["value"], W / 2, y0 + (y1 - y0) / 2 - h / 2 + 6, f, C["cyan"], min(1, a * 1.5), "c", name="value", parent="card")
     f, ls, _ = fit_wrap(c, sc["label"], (48, 42, 36), W - 2 * MX - 300, 2)
-    h = 36 + 58 * len(ls); a2 = ease(u * 3 - 1)
+    h = 36 + 58 * len(ls); a2 = A(sc, u, 1, 1)
     c.box(240, 670, W - 240, 670 + h, C["yellow"], a2, fill=C["yellow"], r=20, name="labelbox")
     for i, l in enumerate(ls): c.text(l, W / 2, 686 + 58 * i, f, C["yellow"], a2, "c", glow=False, name=f"l{i}", parent="labelbox")
 
@@ -110,28 +123,28 @@ def s_flow(c, sc, u):
     title_of(c, sc, u)
     n = len(sc["nodes"]); gap = 120; bw = (W - 2 * MX - gap * (n - 1)) / n; y0, y1 = 300, 540
     for i, t in enumerate(sc["nodes"]):
-        a = ease(u * 3 - i * .35); x0 = MX + i * (bw + gap); col = CH_COL[i % 4]
+        a = A(sc, u, i, i * .35); x0 = MX + i * (bw + gap); col = CH_COL[i % 4]
         c.box(x0, y0, x0 + bw, y1, col, a, fill=col, r=22, name=f"n{i}", ticks=(i == n - 1))
         f, ls, _ = fit_wrap(c, t, (48, 44, 40, 36, 34), bw - 40, 3)
         by = (y0 + y1) / 2 - 28 * len(ls)
         for j, l in enumerate(ls): c.text(l, x0 + bw / 2, by + 56 * j, f, C["white"], a, "c", glow=False, name=f"n{i}.{j}", parent=f"n{i}")
         if i < n - 1:
-            ax = x0 + bw + 22; ay = (y0 + y1) / 2; aa = ease(u * 3 - i * .35 - .3)
-            c.d.line([(ax, ay), (ax + gap - 66, ay)], fill=mix(C["dim"], aa), width=5)
-            c.d.polygon([(ax + gap - 66, ay - 16), (ax + gap - 66, ay + 16), (ax + gap - 40, ay)], fill=mix(C["dim"], aa))
+            ax = x0 + bw + 22; ay = (y0 + y1) / 2; aa = A(sc, u, i + 1, i * .35 + .3)
+            if aa > .03: c.d.line([(ax, ay), (ax + gap - 66, ay)], fill=mix(C["dim"], aa), width=5)
+            if aa > .03: c.d.polygon([(ax + gap - 66, ay - 16), (ax + gap - 66, ay + 16), (ax + gap - 40, ay)], fill=mix(C["dim"], aa))
             c.reg(f"arr{i}", (ax, ay - 16, ax + gap - 40, ay + 16))
     if sc.get("caption"):
         f, ls, _ = fit_wrap(c, sc["caption"], (46, 40, 36), W - 2 * MX - 100, 3)
-        for j, l in enumerate(ls): c.text(l, W / 2, 640 + 60 * j, f, C["yellow"], ease(u * 3 - 1.2), "c", name=f"cap{j}")
+        for j, l in enumerate(ls): c.text(l, W / 2, 640 + 60 * j, f, C["yellow"], A(sc, u, n, 1.2), "c", name=f"cap{j}")
 
 def s_points(c, sc, u):
     title_of(c, sc, u)
     y = 270; f = font(44, True); lw = 1400
     for i, it in enumerate(sc["items"]):
-        a = ease(u * 3.2 - i * .45); col = CH_COL[i % 4]
+        a = A(sc, u, i, i * .45); col = CH_COL[i % 4]
         ls = wrap(c.d, it, f, lw); h = 40 + 54 * len(ls)
         c.box(MX + 60, y, W - MX - 60, y + h, col, a, fill=col, r=18, name=f"row{i}", ticks=(i == len(sc["items"]) - 1))
-        c.d.ellipse((MX + 100, y + h / 2 - 24, MX + 148, y + h / 2 + 24), outline=mix(col, a), width=3)
+        if a > .03: c.d.ellipse((MX + 100, y + h / 2 - 24, MX + 148, y + h / 2 + 24), outline=mix(col, a), width=3)
         c.reg(f"ico{i}", (MX + 100, y + h / 2 - 24, MX + 148, y + h / 2 + 24), f"row{i}")
         c.text(str(i + 1), MX + 124, y + h / 2 - 20, font(36, True, True), col, a, "c", glow=False, name=f"num{i}", parent=f"ico{i}")
         for j, l in enumerate(ls): c.text(l, MX + 190, y + 20 + 54 * j, f, C["white"], a, glow=False, name=f"t{i}.{j}", parent=f"row{i}")
@@ -142,7 +155,7 @@ def s_compare(c, sc, u):
     for k, side in enumerate(("left", "right")):
         S = sc[side]; col = C["red"] if k == 0 and sc.get("bad_left") else (C["cyan"] if k == 0 else C["green"])
         x0 = MX + k * (W - 2 * MX) / 2 + (0 if k == 0 else 30); x1 = x0 + (W - 2 * MX) / 2 - 30
-        a = ease(u * 3 - k * .5)
+        base = 0 if k == 0 else 1 + len(sc["left"]["items"]); a = A(sc, u, base, k * .5)
         c.box(x0, 260, x1, 840, col, a, fill=(12, 20, 38), r=26, name=f"p{k}", ticks=True)
         f = fit_font(c.d, S["title"], 66, x1 - x0 - 60, True)
         c.text(S["title"], (x0 + x1) / 2, 290, f, col, a, "c", name=f"p{k}.title", parent=f"p{k}")
@@ -151,15 +164,15 @@ def s_compare(c, sc, u):
         y = 410 + max(0, (410 - tot) // 2)
         for i, it in enumerate(S["items"]):
             ls = wrap(c.d, it, fi, x1 - x0 - 110)
-            ai = ease(u * 3 - k * .5 - .4 - i * .3)
+            ai = A(sc, u, base + 1 + i, k * .5 + .4 + i * .3)
             dy = fi.size // 2 - 4
-            c.d.ellipse((x0 + 34, y + dy, x0 + 54, y + dy + 20), fill=mix(col, ai))
+            if ai > .03: c.d.ellipse((x0 + 34, y + dy, x0 + 54, y + dy + 20), fill=mix(col, ai))
             c.reg(f"p{k}.dot{i}", (x0 + 34, y + dy, x0 + 54, y + dy + 20), f"p{k}")
             for j, l in enumerate(ls): c.text(l, x0 + 76, y + lh * j, fi, C["white"], ai, glow=False, name=f"p{k}.i{i}.{j}", parent=f"p{k}")
             y += lh * len(ls) + 30
 
 def s_meter(c, sc, u):
-    col = C[sc.get("color", "cyan")]; pct = sc["pct"] * ease(u * 1.2)
+    col = C[sc.get("color", "cyan")]; pct = sc["pct"] * (ease(sc["_mp"]) if "_mp" in sc else ease(u * 1.2))
     f = fit_font(c.d, sc["label"], 70, W - 2 * MX - 20, True, True)
     c.text(sc["label"], W / 2, 210, f, col, ease(u * 4), "c", name="label")
     px0, px1, py0, py1 = 160, W - 160, 340, 700
@@ -175,15 +188,15 @@ def s_meter(c, sc, u):
     c.text(f"{int(pct)}%", W / 2, py0 + 235, font(96, True, True), col, 1, "c", name="pct", parent="panel")
     if sc.get("caption"):
         f, ls, _ = fit_wrap(c, sc["caption"], (46, 40, 36), W - 2 * MX - 100, 2)
-        for j, l in enumerate(ls): c.text(l, W / 2, 740 + 58 * j, f, C["yellow"], ease(u * 3 - 1), "c", name=f"cap{j}")
+        for j, l in enumerate(ls): c.text(l, W / 2, 740 + 58 * j, f, C["yellow"], A(sc, u, 1, 1), "c", name=f"cap{j}")
 
 def s_quote(c, sc, u):
-    a = ease(u * 3)
+    a = A(sc, u, 0, 0)
     c.box(200, 240, W - 200, 780, C["yellow"], a, fill=(12, 20, 38), r=30, name="card", ticks=True)
     c.text(sc.get("tag", "KEY IDEA"), 250, 285, font(40, True, True), C["green"], a, glow=False, name="tag", parent="card")
     f, ls, _ = fit_wrap(c, sc["text"], (92, 84, 76, 68, 60, 52), W - 2 * 200 - 120, 4)
     lh = int(f.size * 1.3); y = 520 - lh * len(ls) / 2 + 30
-    for j, l in enumerate(ls): c.text(l, W / 2, y + lh * j, f, C["white"], ease(u * 3 - .3 - j * .25), "c", name=f"q{j}", parent="card")
+    for j, l in enumerate(ls): c.text(l, W / 2, y + lh * j, f, C["white"], A(sc, u, 1 + j, .3 + j * .25), "c", name=f"q{j}", parent="card")
 
 def s_chapter(c, sc, u):    # auto-generated chapter card
     col = CH_COL[sc["idx"] % 8]; a = ease(u * 3)
@@ -248,12 +261,17 @@ def _hf_base(sc, idx, u):
     d = os.path.join(HF_FRAMES, str(idx)); f = os.path.join(d, "last.png" if u >= 1 else f"{min(int(u * ANIM * FPS), int(ANIM * FPS) - 1):03d}.png")
     return Image.open(f).convert("RGB") if os.path.exists(f) else None
 
-def paint(S, sc, u, sub=None, frac=0.0, ticks=()):
+def paint(S, sc, u, sub=None, frac=0.0, ticks=(), cam=None, cache=None, key=None):
     R.VI_MODE = S.get("lang") != "en"   # non-English: HUD/labels use the sans face (Menlo/DejaVu-mono lack tone-mark glyphs)
     hf = _hf_base(sc, sc.get("_i"), u) if HF_FRAMES and sc.get("_i") is not None and sc["v"] in P else None
     c = Cv(hf if hf is not None else BGIM.copy())
     if hf is None:
-        chrome(c, S, sc["cn"], sc["nch"], S["chapters"][sc["ch"]]["title"]); P[sc["v"]](c, sc, u)   # HF frames already contain the HUD
+        if cache is not None and key is not None and key in cache: c.im.paste(cache[key]); c.d = ImageDraw.Draw(c.im)
+        else:
+            P[sc["v"]](c, sc, u)
+            if cache is not None and key is not None: cache.clear(); cache[key] = c.im.copy()
+        if cam: beats.apply(c.im, *cam, BGIM); c.d = ImageDraw.Draw(c.im)
+        chrome(c, S, sc["cn"], sc["nch"], S["chapters"][sc["ch"]]["title"])   # HUD drawn after the camera: never moves (HF frames already contain it)
     if sub: subtitle(c, sub)
     progress(c, frac, ticks)
     return c
@@ -340,7 +358,7 @@ def render_full(src, outdir, audio_only=False):
     starts = [sum(durs[:i]) for i in range(len(durs))]
     ticks = [starts[i] / total for i, s in enumerate(items) if s["v"] == "chapter"]
     # per-chapter segments
-    segs = []; srt = []; probe = Cv(BGIM.copy())
+    segs = []; srt = []; probe = Cv(BGIM.copy()); beatlog = []
     for ci in range(len(S["chapters"])):
         idxs = [i for i, s in enumerate(items) if s["ch"] == ci]; seg = f"{work}/seg{ci}.mp4"; segs.append(seg)
         lst = open(f"{work}/l{ci}.txt", "w")
@@ -361,14 +379,19 @@ def render_full(src, outdir, audio_only=False):
             if sc["say"] and not wt: wt = karaoke.even_words(sc["say"], 0.15, max(0.5, dur - PAD))   # silent draft only
             cs = karaoke.cues(wt, kf, W - 2 * MX - 140, dur) if wt else []
             for cu in cs: srt.append((starts[i] + cu["s"], starts[i] + cu["e"], karaoke.srt_text(cu)))
-            base = {}
+            tm = HF_FRAMES is None and sc["v"] in P and sc["v"] != "chapter"
+            if tm:   # visual beats: reveal on spoken keywords, a move every <= 2.7 s, a hard cut every 5-8 s
+                pl = beats.plan(sc, wt or [], dur, probe); camk = beats.camera(pl, paint(S, sc, 1.0).lay, dur); ccache = {}
+                for t_, k_ in pl["beats"]: beatlog.append((round(starts[i] + t_, 2), k_))
             for fr in range(nfr):
                 t = fr / FPS; T = starts[i] + t
-                if t < ANIM: bim = paint(S, sc, t / ANIM, None, T / total, ticks).im
-                else:
-                    key = int(T / total * W) // 3
-                    if key not in base: base = {key: paint(S, sc, 1.0, None, T / total, ticks).im}
-                    bim = base[key]
+                if tm:
+                    sc["_ue"] = [max(0.0, (t - r) / ANIM) if r is not None else 1.0 for r in pl["rt"]]
+                    sc["_mp"] = min(1.0, t / max(1.0, 0.8 * dur))
+                    ck = None if t < ANIM or any(0 < x < 0.34 for x in sc["_ue"]) else (tuple(x > 0 for x in sc["_ue"]), int(sc["_mp"] * 40))
+                    bim = paint(S, sc, min(1.0, t / ANIM), None, T / total, ticks, beats.cam_at(camk, t), ccache, ck).im
+                elif t < ANIM: bim = paint(S, sc, t / ANIM, None, T / total, ticks).im
+                else: bim = paint(S, sc, 1.0, None, T / total, ticks).im
                 cu = next((x for x in cs if x["s"] <= t < x["e"]), None)
                 enc.stdin.write((karaoke.draw(bim.copy(), cu, t, kf, kz) if cu else bim).tobytes())
         enc.stdin.close(); enc.wait(); print(f"  chapter {ci + 1} encoded")
@@ -379,6 +402,11 @@ def render_full(src, outdir, audio_only=False):
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound")); import mix as _mix, synth as _syn
         rep = _mix.apply_to_video(mp4, _mix.events_from_scenes(items, starts), S["lang"], variant=S.get("sound_variant", "a"), seed=_syn.seed_of(slug) % 1000)
         print(f"[sound] mixed: {rep['final']['lufs']} LUFS, TP {rep['final']['tp']} dBTP, duck {rep['duck_depth_db']} dB, sfx {rep['sfx_count']} (dropped {rep['sfx_dropped']}), min margin {rep['min_margin_db']} dB")
+    if beatlog:   # pacing report: longest stretch without a visual beat/cut (scene starts count as cuts)
+        cuts = sorted({round(x, 2) for x in starts} | {t for t, k in beatlog if k == "cut"}); allb = sorted({round(x, 2) for x in starts} | {t for t, _ in beatlog} | {round(total, 2)})
+        gaps = [b - a for a, b in zip(allb, allb[1:])]; cg = [b - a for a, b in zip(cuts + [total], (cuts + [total])[1:])]
+        json.dump({"beats": beatlog, "max_static_s": round(max(gaps), 2), "max_between_cuts_s": round(max(cg), 2)}, open(os.path.join(outdir, slug + ".beats.json"), "w"))
+        print(f"  pacing: max static {max(gaps):.1f}s, max between cuts {max(cg):.1f}s, beats {len(beatlog)}")
     with open(os.path.join(outdir, slug + ".srt"), "w") as f:
         for n, (a, b, t) in enumerate(srt, 1): f.write(f"{n}\n{fmt_t(a)} --> {fmt_t(b)}\n{t}\n\n")
     thumbnail(S, os.path.join(outdir, slug + ".thumb.png")); TM["frames + encode"] = _t.time() - T1
