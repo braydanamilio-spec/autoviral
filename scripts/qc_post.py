@@ -257,12 +257,36 @@ def thumb_checks(p):
 
 
 # ---------------------------------------------------------------- visual quality (per-scene frame analysis; Pillow only, no numpy)
+SCENE_CUT, XFADE_SUM, XFADE_WIN = 0.1, 0.2, 0.6   # hard cut: one frame's scene score > 0.1; crossfade: scores summed over 0.6 s >= 0.2 (lower sums are zoom steps and in-scene animation)
+
 def scene_times(path, dur):
-    """Scene cut times via ffmpeg scene detection on a 480 px proxy; returns [(start, end)] segments."""
-    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-an", "-vf", "scale=480:-1,select='gt(scene,0.1)',showinfo", "-f", "null", "-"])
-    cuts = [0.0] + [float(x) for x in re.findall(r"pts_time:([\d.]+)", r.stderr)] + [dur]
-    segs = [(a, b) for a, b in zip(cuts, cuts[1:]) if b - a >= 0.8]
-    return segs
+    """Scene cut times via ffmpeg scene scores on a 480 px proxy; returns [(start, end)] segments. A crossfade spreads one cut over
+    many small per-frame scores (HyperFrames transitions on dark slides: 0.02-0.05 each), so a window sum also counts as a cut."""
+    r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-an", "-vf", "scale=480:-1,select='gte(scene,0)',metadata=print:key=lavfi.scene_score", "-f", "null", "-"])
+    sc, t = [], None
+    for ln in r.stderr.splitlines():
+        m = re.search(r"pts_time:([\d.]+)", ln)
+        if m: t = float(m.group(1)); continue
+        m = re.search(r"scene_score=([\d.]+)", ln)
+        if m and t is not None: sc.append((t, float(m.group(1))))
+    return segs_from_scores(sc, dur)
+
+def segs_from_scores(sc, dur):
+    cuts = [0.0]; win = []
+    for t, v in sc:
+        win = [(a, b) for a, b in win if a > t - XFADE_WIN] + [(t, v)]
+        if (v > SCENE_CUT or sum(b for _, b in win) >= XFADE_SUM) and t - cuts[-1] >= 0.8: cuts.append(t); win = []
+    cuts.append(dur)
+    return [(a, b) for a, b in zip(cuts, cuts[1:]) if b - a >= 0.8]
+
+
+def sample_times(a, b, first=3.2, every=7.0, long_=9.0):
+    """Sample times for one segment: a + min(first, 80%); segments longer than `long_` s also every `every` s after that
+    (a missed crossfade or a long scene must not hide what is on screen later)."""
+    ts = [a + min(first, (b - a) * 0.8)]
+    if b - a > long_:
+        while ts[-1] + every < b - 1.0: ts.append(ts[-1] + every)
+    return ts
 
 
 def _proj(mask, W, H):
@@ -324,13 +348,16 @@ def visual_checks(path, dur, w, h, max_scenes=60):
     if len(segs) < 12: segs = [(dur * i / 40.0, dur * (i + 1) / 40.0) for i in range(40)]
     rows = []
     with tempfile.TemporaryDirectory() as td:
-        for k, (a, b) in enumerate(segs[:max_scenes * 2]):
-            t = a + min(3.2, (b - a) * 0.8); p = grab(path, t, os.path.join(td, "v%03d.png" % k))
-            if not p: continue
-            m = frame_visual(Image.open(p).convert("RGB"), sx); m["t"] = round(t, 1); m["seg"] = (round(a, 1), round(b, 1))
-            # fingerprint = coarse 8x4 ink layout, for the "no 3 identical layouts in a row" rule
-            im = Image.open(p).convert("L").crop((int(90 * sx), int(130 * sx), int(1830 * sx), int(880 * sx))).point(lambda v: 255 if v >= 140 else 0).resize((8, 4), 2)
-            m["fp"] = tuple(1 if v > 8 else 0 for v in _gd(im)); rows.append(m)
+        k = 0
+        for a, b in segs[:max_scenes * 2]:
+            for j, t in enumerate(sample_times(a, b)):
+                k += 1; p = grab(path, t, os.path.join(td, "v%03d.png" % k))
+                if not p: continue
+                # fingerprint = coarse 8x4 ink layout, for the "no 3 identical layouts in a row" rule
+                im = Image.open(p).convert("L").crop((int(90 * sx), int(130 * sx), int(1830 * sx), int(880 * sx))).point(lambda v: 255 if v >= 140 else 0).resize((8, 4), 2)
+                fp = tuple(1 if v > 8 else 0 for v in _gd(im))
+                if j and rows and rows[-1]["fp"] == fp: continue   # sub-sample shows the same layout = same scene, already measured
+                m = frame_visual(Image.open(p).convert("RGB"), sx); m["t"] = round(t, 1); m["seg"] = (round(a, 1), round(b, 1)); m["fp"] = fp; rows.append(m)
     return rows
 
 def _gd(im):
