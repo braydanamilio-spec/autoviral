@@ -7,13 +7,13 @@
 Content: site/content/<lang>/{articles,resources,pages}/<slug>.md with `key: value` front matter.
 Pairs across languages are matched by the `id` front-matter field.
 """
-import base64, hashlib, html, urllib.parse, json, os, re, shutil, sys, unicodedata
+import base64, glob, hashlib, html, urllib.parse, json, os, re, shutil, sys, unicodedata
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
-OUT = os.path.join(ROOT, "public")
+OUT = os.environ.get("SITE_OUT") or os.path.join(ROOT, "public")   # SITE_OUT: private output dir for parallel test builds
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
 STR = json.load(open(os.path.join(ROOT, "strings.json"), encoding="utf-8"))
 BASE = os.environ.get("SITE_BASE_URL", CFG["base_url"]).rstrip("/")
@@ -217,7 +217,13 @@ for c in channels_raw:  # only non-sensitive fields are used (no owner emails)
 CH_LIST = [CHANNELS[CH_ID[l]] for l in CH_LANGS]
 
 
-APPS_LANGS = ("en", "vi")   # languages that have the /apps/ dashboard (the other 13 keep the /tools/ hub)
+try:   # languages with the /apps/ dashboard = what site/apps builds (bundles that pass i18n checks); others keep the /tools/ hub
+    sys.path.insert(0, os.path.join(ROOT, "apps"))
+    import build_apps as _BA
+    APPS_LANGS = tuple(_BA.LANGS)
+except Exception as _e:
+    _BA = None
+    APPS_LANGS = ("en", "vi")
 
 
 def tools_url(lang):
@@ -260,6 +266,7 @@ if len(NOW) == 10:
     NOW += "T23:59"
 TODAY = NOW[:10]
 FUTURE = []
+FUTURE_URLS = set()
 DATA = {l: {"article": {}, "resource": {}, "page": {}} for l in FULL}
 for l in FULL:
     for kind, folder in (("article", "articles"), ("resource", "resources"), ("page", "pages")):
@@ -271,6 +278,7 @@ for l in FULL:
             pd = meta.get("publish_at") or ((meta.get("publish_date") + "T00:00") if meta.get("publish_date") else "")
             if pd and pd > NOW:           # scheduled for the future: not built, not in sitemap/RSS/search/links
                 FUTURE.append((l, kind, meta.get("id"), pd))
+                FUTURE_URLS.add("%s/%s/%s/" % (PREFIX[l], {"article": "guides", "resource": "resources"}.get(kind, "").strip("/"), fn[:-3]) if kind != "page" else "%s/%s/" % (PREFIX[l], fn[:-3]))
                 continue
             if pd:
                 meta["date"] = pd[:10]
@@ -379,6 +387,24 @@ ICON_V = hashlib.md5(open(os.path.join(REPO, "brand", "final4", "favicon", "favi
 BEACON = ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % CFG["cf_beacon_token"]) if CFG.get("cf_beacon_token") else ""   # cookieless Cloudflare Web Analytics (public pages only)
 
 
+ACCT_DIR = os.path.join(ROOT, "account")
+ACCT_ON = os.path.isdir(ACCT_DIR) and (bool(os.environ.get("ACCT_PREVIEW")) or bool(CFG.get("accounts", {}).get("enabled")))   # OFF until Firestore user rules are deployed (docs/ACCOUNTS.md)
+ACCT_I18N = {}
+for _f in sorted(glob.glob(os.path.join(ROOT, "account_i18n", "[a-z][a-z].json"))):
+    ACCT_I18N[os.path.basename(_f)[:2]] = json.load(open(_f, encoding="utf-8"))
+if "en" not in ACCT_I18N and os.path.exists(os.path.join(ROOT, "account_i18n", "_en.json")):
+    ACCT_I18N["en"] = {"ui": json.load(open(os.path.join(ROOT, "account_i18n", "_en.json"), encoding="utf-8"))}
+ACCT_JS = ACCT_CSS = ""
+if os.path.isdir(ACCT_DIR):
+    _key = (re.search(r'apiKey:"([^"]+)"', open(os.path.join(REPO, "dashboard", "config.js"), encoding="utf-8").read()) or [None, ""])[1]
+    _cfg = open(os.path.join(ACCT_DIR, "config.example.js"), encoding="utf-8").read().replace("YOUR_FIREBASE_WEB_API_KEY", _key)
+    _cfg = re.sub(r"enabled:\s*true", "enabled:%s" % ("true" if ACCT_ON else "false"), _cfg, count=1)
+    _extra = "".join("window.AV_STRINGS.%s=%s;" % (l_, json.dumps(v_["ui"], ensure_ascii=False)) for l_, v_ in ACCT_I18N.items() if l_ not in ("en",) and "ui" in v_)
+    ACCT_JS = "\n".join([_cfg, open(os.path.join(ACCT_DIR, "disposable.js"), encoding="utf-8").read(), open(os.path.join(ACCT_DIR, "i18n.js"), encoding="utf-8").read(), _extra,
+                         open(os.path.join(ACCT_DIR, "account.js"), encoding="utf-8").read(), open(os.path.join(ACCT_DIR, "account-ui.js"), encoding="utf-8").read()])
+    ACCT_CSS = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/", "", open(os.path.join(ACCT_DIR, "account.css"), encoding="utf-8").read(), flags=re.S)).replace(";}", "}").strip()
+ACCT_SRC = "/assets/acct-%s.js" % hashlib.md5(ACCT_JS.encode()).hexdigest()[:10]
+ACCT_TAG = '<script defer src="%s"></script>' % ACCT_SRC
 ADS = CFG.get("ads", {})
 ADS_ON = bool(os.environ.get("ADS_PREVIEW")) or bool(ADS.get("enabled") and ADS.get("publisher_id"))   # OFF by default; ADS_PREVIEW=1 renders placeholders for layout/CLS tests
 
@@ -420,7 +446,7 @@ def csp_meta(html_text):
         hs.append("'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group("c").encode("utf-8")).digest()).decode())
     if not hs and "<script" not in html_text:
         return html_text
-    meta = '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' %s https://challenges.cloudflare.com https://static.cloudflareinsights.com">' % " ".join(dict.fromkeys(hs))
+    meta = '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' %s https://challenges.cloudflare.com https://static.cloudflareinsights.com%s">' % (" ".join(dict.fromkeys(hs)), " https://www.gstatic.com https://apis.google.com" if ACCT_ON else "")
     return html_text.replace("<head>", "<head>" + meta, 1) if "<head>" in html_text else html_text
 
 
@@ -591,7 +617,7 @@ def header(lang, alt, active=""):
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
     return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img class="lg-d" src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"><img class="lg-l" src="/img/logo-horizontal-light.svg" width="106" height="30" alt="" aria-hidden="true" loading="lazy"></a>%s%s</div></header>'
-            % (home_url(lang), nav, theme_btn(lang) + lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
+            % (home_url(lang), nav, ('<span class="av-slot" data-av-nav></span>' if ACCT_ON and lang in FULL else "") + theme_btn(lang) + lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
 
 
 FOOT_ALT = {}
@@ -740,8 +766,8 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
            '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
-           % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN, extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
-              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts, PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
+           % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else "") + ((' data-av-privacy="%s" data-av-cookies="%s" data-av-account="%s/account/"' % (page_url(lang, "privacy"), page_url(lang, "cookies"), PREFIX[lang])) if ACCT_ON else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN + (ACCT_CSS if ACCT_ON else ""), extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
+              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts + (ACCT_TAG if ACCT_ON else ""), PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
     doc = re.sub(r'href="(/(?:favicon\.ico|favicon\.svg|favicon-\d+\.png|apple-touch-icon\.png|safari-pinned-tab\.svg|site\.webmanifest))"', lambda m: 'href="%s?v=%s"' % (m.group(1), ICON_V), doc)   # cache-busting for icons
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
@@ -1480,7 +1506,12 @@ def build_resource(lang, r):
 
 def build_page(lang, p):
     s = STR[lang]
-    text = fill_placeholders(p["body"], lang, p["id"])
+    raw = p["body"]
+    if ACCT_ON and p["id"] == "privacy" and ACCT_I18N.get(lang, {}).get("privacy_md"):   # accounts section, inserted before the last H2 (contact/changes)
+        sec = "## %s\n\n%s\n\n" % (ACCT_I18N[lang]["ui"]["nav_account"], ACCT_I18N[lang]["privacy_md"].strip())
+        k = raw.rfind("\n## ")
+        raw = raw[:k + 1] + sec + raw[k + 1:] if k >= 0 else raw + "\n\n" + sec
+    text = fill_placeholders(raw, lang, p["id"])
     body_html, heads = md(text, {"{{channels}}": channel_list_html(lang)})
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (p["title"], p["url"])]
     h2 = [(t, i) for l, t, i in heads if l == 2]
@@ -1595,6 +1626,20 @@ def scope_css(css, prefix=".vm "):
             continue
         out.append("%s{%s}" % (",".join(prefix + x for x in sels), inner))
     return "".join(out)
+
+
+def build_account():
+    """/account/ in every language (noindex, no hreflang, not in sitemap). Bundle served from /assets/ (immutable)."""
+    if not ACCT_JS:
+        return
+    if not ACCT_ON:
+        return
+    write(ACCT_SRC.lstrip("/"), ACCT_JS)
+    for l in FULL:
+        ui = ACCT_I18N.get(l, ACCT_I18N.get("en", {})).get("ui", {})
+        t = ui.get("nav_account", "Account")
+        body = '<div id="av-account-page"><noscript><h1>%s</h1><p>%s</p></noscript></div>' % (esc(ui.get("p_title", t)), esc(STR[l]["search_nojs"]))
+        render(l, PREFIX[l] + "/account/", t, ui.get("m_sub", ""), body, noindex=True, active="account")
 
 
 def build_app_pages():
@@ -1828,7 +1873,10 @@ def apps_meta(lang):
         for t in sorted(os.listdir(base_d)):
             mp = os.path.join(base_d, t, "meta.json")
             if os.path.exists(mp):
-                m = json.load(open(mp, encoding="utf-8"))["lang"].get(lang) or json.load(open(mp, encoding="utf-8"))["lang"]["en"]
+                m = json.load(open(mp, encoding="utf-8"))["lang"].get(lang)
+                if not m and _BA and lang in _BA.BUNDLES:
+                    m = _BA.BUNDLES[lang].get("tools", {}).get(t, {}).get("lang")
+                m = m or json.load(open(mp, encoding="utf-8"))["lang"]["en"]
                 out.append((m["name"], "%s/apps/%s/" % (PREFIX[lang], t), m["card"]))
     except Exception as e:
         warn("apps meta: %s" % e)
@@ -1848,12 +1896,25 @@ def build_apps_hub():
     alt = {l: PREFIX[l] + "/apps/" for l in APPS_LANGS}
     head_extra = '<link rel="stylesheet" href="/assets/%s"><script>%s</script>%s' % (css_name, PWA_JS, BEACON)
     built = ba.build(out_dir=OUT, base=BASE, header_fn=lambda lang, ui: header(lang, alt, active="tools"), footer_fn=lambda lang, ui: footer(lang), head_extra=head_extra)
-    for root, _, fs in os.walk(os.path.join(OUT, "apps")):
-        for fn in fs:
-            ALL_FILES.add(os.path.join(root, fn).replace(OUT, ""))
-    for root, _, fs in os.walk(os.path.join(OUT, "vi", "apps")):
-        for fn in fs:
-            ALL_FILES.add(os.path.join(root, fn).replace(OUT, ""))
+    for base_ in [os.path.join(OUT, (PREFIX[l_] + "/apps").lstrip("/")) for l_ in APPS_LANGS]:   # links from tools to guides that are still scheduled -> plain text until they publish
+        for root, _, fs in os.walk(base_):
+            for fn in fs:
+                if fn.endswith(".html"):
+                    fp = os.path.join(root, fn)
+                    h0 = open(fp, encoding="utf-8").read()
+                    h1 = re.sub(r'<a\b[^>]*\shref="(?:%s)?(/[^"#?]*)"[^>]*>(.*?)</a>' % re.escape(BASE), lambda m: m.group(2) if m.group(1) in FUTURE_URLS else m.group(0), h0, flags=re.S)
+                    def _cut(m):   # same 155-char description cap as render()
+                        d_ = html.unescape(m.group(2))
+                        if len(d_) <= 155:
+                            return m.group(0)
+                        return m.group(1) + esc(d_[:154].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "\u2026") + '"'
+                    h1 = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")([^"]*)"', _cut, h1)
+                    if h1 != h0:
+                        open(fp, "w", encoding="utf-8").write(h1)
+    for l_ in APPS_LANGS:
+        for root, _, fs in os.walk(os.path.join(OUT, (PREFIX[l_] + "/apps").lstrip("/"))):
+            for fn in fs:
+                ALL_FILES.add(os.path.join(root, fn).replace(OUT, ""))
     sm = os.path.join(OUT, "apps", "sitemap-apps.xml")
     if os.path.exists(sm):
         x = open(sm, encoding="utf-8").read()
@@ -1875,7 +1936,7 @@ def build_seo():
     SEARCH_BOTS = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Claude-SearchBot", "Claude-User", "Applebot"]   # search / answer-engine crawlers stay allowed
     rb = "User-agent: *\nAllow: /\nDisallow: /search/\nDisallow: /vi/search/\nDisallow: /account/\nDisallow: /trap/\n\n"
     rb += "".join("User-agent: %s\nAllow: /\nDisallow: /search/\nDisallow: /account/\nDisallow: /trap/\n\n" % bot for bot in SEARCH_BOTS)
-    rb += "".join("User-agent: %s\nDisallow: /\n\n" % bot for bot in AI_BOTS) + "Sitemap: %s/sitemap.xml\n" % BASE
+    rb += "".join("User-agent: %s\nDisallow: /\n\n" % bot for bot in AI_BOTS) + "Sitemap: %s/sitemap_index.xml\nSitemap: %s/sitemap.xml\n" % (BASE, BASE)
     write("robots.txt", rb)
     wk = os.path.join(ROOT, ".well-known")
     if os.path.isdir(wk):   # security.txt, ai.txt (owned by the security session)
@@ -1890,6 +1951,20 @@ def build_seo():
             links += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (BASE, alt.get("en", url))
         rows.append("<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>" % (BASE, url, lm, links))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % "".join(rows))
+    # per-language sitemaps + sitemap index (sitemap.xml stays the full urlset: security/metrics monitors read it)
+    by = {}
+    for r_ in rows:
+        path = re.search(r"<loc>%s([^<]*)</loc>" % re.escape(BASE), r_).group(1)
+        seg = path.strip("/").split("/")[0]
+        lg = seg if seg in PREFIX and PREFIX[seg] == "/" + seg else "en"
+        by.setdefault(lg, []).append(r_)
+    idx = ""
+    for lg in ORDER:
+        if lg in by:
+            write("sitemaps/%s.xml" % lg, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % "".join(by[lg]))
+            lm_ = max(re.search(r"<lastmod>([^<]*)</lastmod>", r_).group(1) for r_ in by[lg])
+            idx += "<sitemap><loc>%s/sitemaps/%s.xml</loc><lastmod>%s</lastmod></sitemap>" % (BASE, lg, lm_)
+    write("sitemap_index.xml", '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</sitemapindex>' % idx)
 
 
 def check_links():
@@ -1926,6 +2001,7 @@ def main():
         build_search(l)
         build_feed(l)
     build_app_pages()
+    build_account()
     for l in STUB:
         build_stub(l)
     build_404()

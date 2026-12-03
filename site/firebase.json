@@ -36,7 +36,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://contact-api.aistepguide.com https://*.workers.dev; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://cloudflareinsights.com https://contact-api.aistepguide.com https://*.workers.dev; frame-src https://challenges.cloudflare.com https://autoviral-studio-qk.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
           },
           {
             "key": "Strict-Transport-Security",
@@ -148,6 +148,19 @@
         ]
       },
       {
+        "source": "/*/account/**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://autoviral-studio-qk.firebaseapp.com https://accounts.google.com; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
+      },
+      {
         "source": "/.well-known/**",
         "headers": [
           {
@@ -191,6 +204,24 @@
             "value": "public, max-age=86400"
           }
         ]
+      },
+      {
+        "source": "/sitemap_index.xml",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/sitemaps/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
       }
     ],
     "redirects": [
@@ -212,6 +243,136 @@
       {
         "source": "/vi/tools/",
         "destination": "/vi/apps/",
+        "type": 301
+      },
+      {
+        "source": "/pt/tools",
+        "destination": "/pt/apps/",
+        "type": 301
+      },
+      {
+        "source": "/pt/tools/",
+        "destination": "/pt/apps/",
+        "type": 301
+      },
+      {
+        "source": "/de/tools",
+        "destination": "/de/apps/",
+        "type": 301
+      },
+      {
+        "source": "/de/tools/",
+        "destination": "/de/apps/",
+        "type": 301
+      },
+      {
+        "source": "/fr/tools",
+        "destination": "/fr/apps/",
+        "type": 301
+      },
+      {
+        "source": "/fr/tools/",
+        "destination": "/fr/apps/",
+        "type": 301
+      },
+      {
+        "source": "/es/tools",
+        "destination": "/es/apps/",
+        "type": 301
+      },
+      {
+        "source": "/es/tools/",
+        "destination": "/es/apps/",
+        "type": 301
+      },
+      {
+        "source": "/it/tools",
+        "destination": "/it/apps/",
+        "type": 301
+      },
+      {
+        "source": "/it/tools/",
+        "destination": "/it/apps/",
+        "type": 301
+      },
+      {
+        "source": "/ru/tools",
+        "destination": "/ru/apps/",
+        "type": 301
+      },
+      {
+        "source": "/ru/tools/",
+        "destination": "/ru/apps/",
+        "type": 301
+      },
+      {
+        "source": "/ja/tools",
+        "destination": "/ja/apps/",
+        "type": 301
+      },
+      {
+        "source": "/ja/tools/",
+        "destination": "/ja/apps/",
+        "type": 301
+      },
+      {
+        "source": "/ko/tools",
+        "destination": "/ko/apps/",
+        "type": 301
+      },
+      {
+        "source": "/ko/tools/",
+        "destination": "/ko/apps/",
+        "type": 301
+      },
+      {
+        "source": "/hi/tools",
+        "destination": "/hi/apps/",
+        "type": 301
+      },
+      {
+        "source": "/hi/tools/",
+        "destination": "/hi/apps/",
+        "type": 301
+      },
+      {
+        "source": "/id/tools",
+        "destination": "/id/apps/",
+        "type": 301
+      },
+      {
+        "source": "/id/tools/",
+        "destination": "/id/apps/",
+        "type": 301
+      },
+      {
+        "source": "/th/tools",
+        "destination": "/th/apps/",
+        "type": 301
+      },
+      {
+        "source": "/th/tools/",
+        "destination": "/th/apps/",
+        "type": 301
+      },
+      {
+        "source": "/tr/tools",
+        "destination": "/tr/apps/",
+        "type": 301
+      },
+      {
+        "source": "/tr/tools/",
+        "destination": "/tr/apps/",
+        "type": 301
+      },
+      {
+        "source": "/ar/tools",
+        "destination": "/ar/apps/",
+        "type": 301
+      },
+      {
+        "source": "/ar/tools/",
+        "destination": "/ar/apps/",
         "type": 301
       }
     ]

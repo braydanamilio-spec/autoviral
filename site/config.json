@@ -61,5 +61,9 @@
       "list": ""
     },
     "note": "Ads are OFF. Set enabled=true and a real publisher_id (ca-pub-...) only after the AdSense account is approved. See docs/ADS-READINESS.md."
+  },
+  "accounts": {
+    "enabled": false,
+    "note": "Turn on only after docs/firestore-user-rules.proposal.txt is deployed and Email-link sign-in is enabled (docs/ACCOUNTS.md). ACCT_PREVIEW=1 builds it on for preview channels."
   }
 }

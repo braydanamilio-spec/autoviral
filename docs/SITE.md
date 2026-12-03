@@ -163,3 +163,23 @@ The public site never links to `/admin/` (no footer link, none in legal pages, s
 - **Default is dark for every first-time visitor** (the OS setting is ignored); only the visitor's saved choice (`localStorage.theme` = `light`/`dark`, try/catch) changes it. A tiny inline script in `<head>` (right after `<meta name="theme-color">`) sets `data-theme`, `color-scheme`, the `<html>` background and the `theme-color` meta before first paint, so there is no white flash on any page (home, guides, articles, resources, tools/apps, 404, offline, video-maker). The CSP `sha256` meta covers the script automatically.
 - Toggle: `.themebtn` next to the language selector in the header (all pages, mobile too), `aria-label` + `aria-pressed`, label string `theme_toggle` (15 languages). Handler in `PWA_JS` (`THEME_JS`).
 - Tokens live in `static/style.css`: dark = `:root`, light = `:root[data-theme=light]` (AA contrast, text on accent fills is white in light). For other generators (site/apps, video-maker shell): reuse the head script verbatim, style with `var(--bg --s1 --s2 --bd --text --muted --acc)`, never hard-code white/black, give `img,canvas,video` a `var(--s1)` placeholder background, and use `currentColor` or the vars in SVG.
+
+## Completion checklist (website session, 2026-12-03)
+Live audit of https://aistepguide.com (2026-12-03) + local build. [x] = done and checked; [ ] = open.
+- [x] robots.txt (search/answer bots allowed, 13 training bots blocked, /account/ + /trap/ disallowed), lists `sitemap_index.xml` + `sitemap.xml`
+- [x] llms.txt, per-article raw `.md` + "Copy as Markdown"
+- [x] Sitemap index: `/sitemap_index.xml` → `/sitemaps/<lang>.xml` (15 files, hreflang + lastmod); `/sitemap.xml` kept as the full urlset (security/metrics monitors read it). Audit gate: per-language files == sitemap.xml
+- [x] hreflang + x-default, canonical, schema Article/BreadcrumbList/FAQPage/Organization, OG/Twitter card on every article (live check)
+- [x] 404 in 15 languages (one /404.html, localized by path prefix in JS); internal related links; seo_audit FAIL=0 (normal + `BUILD_NOW=2027-02-01T00:00`)
+- [x] Blog: 30-day `publish_at` gating + daily deploy (site-deploy.yml) + IndexNow; TOC, reading time, share bar, related posts, client-side search per language (`/<lang>/search-index.json`)
+- [x] Tool pages linking to still-scheduled guides: links become plain text until the guide publishes (build_apps_hub)
+- [x] Mobile 375 px: no horizontal page scroll on sampled en/ar/ja/th/ru home, article, resource pages (in-app browser, scrollWidth = 375; wide tables/code scroll inside their own box)
+- [x] Light + dark themes (toggle, no flash) — visual check of search/404/contact still owed
+- [x] Lighthouse CI URLs: home, article, /apps/, /vi/apps/, ar, ja, vi home, 404 (perf/a11y ≥ 0.95 error, SEO ≥ 0.95 warn, BP ≥ 0.9 warn). Not measured locally (no Chrome in sandbox): see the `lighthouse` job
+- [x] External links: `site/check_links.py` + `.github/workflows/check-links.yml` (weekly Mon 05:00 UTC, manual, PRs touching content; 404/410/DNS = fail, 401/403/429 = soft)
+- [x] /account/ integrated in build (15 languages, noindex, not in sitemap), header nav slot, save/fav wiring via `data-av-*`, UI strings in 15 languages (`site/account_i18n/<lang>.json`), privacy section in 15 languages, CSP for `/account/**` and `/*/account/**`, global CSP allows gstatic/apis.google/googleapis. **OFF by default**: `config.json → accounts.enabled=false`; `ACCT_PREVIEW=1` builds it on for preview channels
+- [ ] Accounts go-live (orchestrator/owner): deploy `docs/firestore-user-rules.proposal.txt`, enable Email-link sign-in, create `publicConfig/accounts`, then set `accounts.enabled=true`
+- [ ] Cookie policy: list the account localStorage keys (av_acct_v1, av_acct_hint, av_email_pending, av_pending_action, sessionStorage av_flags, IndexedDB firebaseLocalStorageDb) in 15 languages
+- [ ] Search empty-state suggestions (`search_try`)
+- [ ] Native-speaker review of the 13-language rewrites; owner/lawyer review of the translated privacy text
+- [ ] Owner: real operator/imprint data; ads account (docs/ADS-READINESS.md)
