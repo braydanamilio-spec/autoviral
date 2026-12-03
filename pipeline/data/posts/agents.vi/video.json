@@ -1,0 +1,97 @@
+{
+ "id": "agents.vi",
+ "title": "AI agent thực sự chạy thế nào (và vì sao 10 bước dễ hỏng)",
+ "duration": 289.92,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Giới thiệu",
+   "end": 19.7
+  },
+  {
+   "t": 19.7,
+   "title": "Chatbot và agent khác gì",
+   "end": 61.2
+  },
+  {
+   "t": 61.2,
+   "title": "Mổ một lượt chạy",
+   "end": 117.4
+  },
+  {
+   "t": 117.4,
+   "title": "Bên trong: chi phí và độ tin cậy",
+   "end": 179.3
+  },
+  {
+   "t": 179.3,
+   "title": "Những cái bẫy thường gặp",
+   "end": 228.9
+  },
+  {
+   "t": 228.9,
+   "title": "Khi nào nên dùng agent",
+   "end": 267.0
+  },
+  {
+   "t": 267.0,
+   "title": "Tóm tắt",
+   "end": 289.9
+  }
+ ],
+ "stills": [
+  {
+   "file": "still-1.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 28.3,
+   "alt": "Khung hình trong video: Chatbot vs agent: Chatbot / Agent",
+   "caption": "Chatbot và agent khác gì (phút 0:28 trong video)"
+  },
+  {
+   "file": "still-2.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 70.6,
+   "alt": "Khung hình trong video: Một lượt gọi công cụ: mô hình chỉ xin gọi",
+   "caption": "Mổ một lượt chạy (phút 1:11 trong video)"
+  },
+  {
+   "file": "still-3.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 167.1,
+   "alt": "Khung hình trong video: Quy trình cố định vs agent: Quy trình cố định / Agent",
+   "caption": "Bên trong: chi phí và độ tin cậy (phút 2:47 trong video)"
+  },
+  {
+   "file": "still-4.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 218.5,
+   "alt": "Khung hình trong video: Mô tả công cụ: tồi vs tốt",
+   "caption": "Những cái bẫy thường gặp (phút 3:39 trong video)"
+  },
+  {
+   "file": "still-5.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 238.1,
+   "alt": "Khung hình trong video: Khung quyết định: Viết được bước cố định? → Có: quy trình cố định → Không: sai có tốn kém? → Đắt: thêm người duyệt",
+   "caption": "Khi nào nên dùng agent (phút 3:58 trong video)"
+  },
+  {
+   "file": "still-6.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 274.1,
+   "alt": "Khung hình trong video: Tóm tắt trong 4 ý: Vòng lặp nghĩ, làm, xem → Code của bạn thực thi → Token tăng mỗi vòng → Lỗi cộng dồn",
+   "caption": "Tóm tắt (phút 4:34 trong video)"
+  }
+ ],
+ "poster": "poster.webp",
+ "og": "thumb.jpg",
+ "youtube_id": "",
+ "upload_date": "",
+ "hreflang": "vi"
+}

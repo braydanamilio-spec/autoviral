@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03T11:29:41Z",
+ "updated": "2026-12-03T11:54:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -82,6 +82,33 @@
     "updated": "2026-12-03T11:15:23Z"
    },
    "updated": "2026-12-03T11:15:23Z"
+  },
+  {
+   "id": "agents.vi",
+   "slug": "agents",
+   "lang": "vi",
+   "title": "AI agent thực sự chạy thế nào (và vì sao 10 bước dễ hỏng)",
+   "stage": "final_review",
+   "run_id": 47096525877,
+   "qc": {
+    "post": {
+     "score": 94.5,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false
+    }
+   },
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/agents.vi",
+    "url": "/vi/guides/ai-agent-thuc-su-chay-the-nao-va/",
+    "words": 2281,
+    "links_ok": 5,
+    "links_dropped": 1,
+    "example": false,
+    "updated": "2026-12-03T11:54:21Z"
+   },
+   "updated": "2026-12-03T11:54:21Z"
   }
  ]
 }

@@ -1,0 +1,91 @@
+{
+ "id": "agents.vi",
+ "slug": "agents",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-03T11:54:21Z",
+ "social": {},
+ "url_slug": "ai-agent-thuc-su-chay-the-nao-va",
+ "article_id": "video-agents",
+ "post_url": "/vi/guides/ai-agent-thuc-su-chay-the-nao-va/",
+ "run_id": 47096525877,
+ "qc": {
+  "post": {
+   "score": 94.5,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2281,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "ok": true,
+   "status": 200,
+   "final": "https://www.anthropic.com/research/building-effective-agents",
+   "title": "Building effective AI agents \\ Anthropic",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "title": "Tool use with Claude - Claude Platform Docs",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/function-calling",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.openai.com/api/docs/guides/function-calling",
+   "title": "Function calling | OpenAI API",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://arxiv.org/abs/2210.03629",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2210.03629",
+   "title": "[2210.03629] ReAct: Synergizing Reasoning and Acting in Language Models",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "ok": true,
+   "status": 200,
+   "final": "https://www.anthropic.com/research/multi-agent-research-system",
+   "title": "How we built our multi-agent research system \\ Anthropic",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-03",
+   "why": "not https / host not in allowlist"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 12,
+ "history": [
+  {
+   "at": "2026-12-03T11:54:21Z",
+   "state": "draft_post",
+   "note": "built from run 47096525877"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-03T11:54:21Z"
+}
