@@ -1985,8 +1985,8 @@ def build_404():
     langs = [l for l in FULL if l != "en"]
     # document.open() drops the English page's listeners; on any failure the English page is shown again
     swap = ("(function(){var p=location.pathname.split('/')[1];if(%s.indexOf(p)<0)return;var d=document,h=d.documentElement;h.style.visibility='hidden';"
-            "var show=function(){h.style.visibility=''};addEventListener('load',function(){fetch('/'+p+'/404.html').then(function(r){if(!r.ok)throw 0;return r.text()})"
-            ".then(function(t){d.open();d.write(t);d.close()}).catch(show)})})();" % json.dumps(langs))
+            "var show=function(){h.style.visibility=''};var q=fetch('/'+p+'/404.html').then(function(r){if(!r.ok)throw 0;return r.text()});q.catch(function(){});"
+            "addEventListener('load',function(){q.then(function(t){d.open();d.write(t);d.close()}).catch(show)})})();" % json.dumps(langs))
     for l in ["en"] + langs:
         s = STR[l]
         home = home_url(l)

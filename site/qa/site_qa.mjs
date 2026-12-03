@@ -60,6 +60,8 @@ async function check(ctx, pg, l, w, theme, opts) {
   const st = res ? res.status() : 0;
   if (pg.optional && st >= 400) { await page.close(); return { issues: [], skipped: true }; }
   if ((pg.status || 200) !== st && !(st >= 200 && st < 300 && !pg.status)) issues.push({ k: 'status', m: 'HTTP ' + st + ' expected ' + (pg.status || 200) });
+  /* the root 404 swaps itself for /<lang>/404.html after load: wait for that (a swap that never happens still fails below) */
+  if (pg.kind === '404') await page.waitForFunction((x) => document.documentElement.lang === x, HL[l] || l, { timeout: 10000 }).catch(() => {});
   await page.waitForTimeout(400);
   await page.evaluate(CHECKS);   /* evaluate is not subject to the page's CSP, unlike an injected <script> */
   const found = await page.evaluate((o) => window.__siteQa(o), {
