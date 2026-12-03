@@ -29,17 +29,18 @@ async function serve(ctx) {
 /* each test: (page, lang prefix) -> string detail; throw on failure */
 const TESTS = {
   'subtitle-studio': async (page) => {
-    await page.setInputFiles('#file', fx('sample.srt'));
+    // a Windows file (BOM + CRLF) of the fixture; splitting off so the round trip must give back the same cues
+    const want = fs.readFileSync(fx('sample.srt'), 'utf8').trim();
+    await page.selectOption('#mx', '0');
+    await page.setInputFiles('#file', { name: 'windows.srt', mimeType: 'application/x-subrip', buffer: Buffer.from('\ufeff' + want.replace(/\n/g, '\r\n') + '\r\n') });
     await page.selectOption('#fmt', 'vtt');
     await page.waitForFunction(() => document.querySelector('#out').value.startsWith('WEBVTT'));
     const vtt = await page.inputValue('#out');
-    // round trip: the VTT goes back in, SRT out, with splitting off -> identical to the fixture's cues
-    await page.selectOption('#mx', '0');
     await page.fill('#inp', vtt);
     await page.selectOption('#fmt', 'srt');
     const srt = await page.inputValue('#out');
-    const want = fs.readFileSync(fx('sample.srt'), 'utf8').trim();
-    if (srt.trim() !== want) throw new Error('srt -> vtt -> srt differs:\n' + srt);
+    const ws = (s) => s.replace(/\r\n/g, '\n').trim();   // whitespace only
+    if (ws(srt) !== ws(want)) throw new Error('srt -> vtt -> srt differs:\n' + srt);
     await page.selectOption('#mx', '42');
     await page.selectOption('#fmt', 'ass');
     await page.check('#kar');

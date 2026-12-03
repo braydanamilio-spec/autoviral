@@ -30,7 +30,7 @@ S.parseASS=function(txt){var fmt=null,out=[],inEv=false;String(txt).replace(/^ï»
   var t=raw.replace(/\{[^}]*\}/g,'').replace(/\\N/g,'\n').replace(/\\n/g,'\n').replace(/\\h/g,' ').trim();
   var c={s:s,e:e,t:t};if(words&&words.length)c.w=words;out.push(c)});
  return out.sort(function(a,b){return a.s-b.s})};
-S.parse=function(txt,kind){kind=kind||S.detect(txt);return kind==='vtt'?S.parseVTT(txt):kind==='ass'?S.parseASS(txt):S.parseSRT(txt)};
+S.parse=function(txt,kind){txt=String(txt||'');if(txt.normalize)txt=txt.normalize('NFC');/* macOS/NFD text: count letters, not combining marks, when splitting */kind=kind||S.detect(txt);return kind==='vtt'?S.parseVTT(txt):kind==='ass'?S.parseASS(txt):S.parseSRT(txt)};
 S.toSRT=function(c){return c.map(function(x,i){return (i+1)+'\n'+S.ts(x.s)+' --> '+S.ts(x.e)+'\n'+x.t}).join('\n\n')+'\n'};
 S.toVTT=function(c){return 'WEBVTT\n\n'+c.map(function(x){return S.ts(x.s,'vtt')+' --> '+S.ts(x.e,'vtt')+'\n'+x.t.replace(/-->/g,'->')}).join('\n\n')+'\n'};
 function assEsc(t){return String(t).replace(/[{}]/g,'').replace(/\n/g,'\\N')}
