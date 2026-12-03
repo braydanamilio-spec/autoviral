@@ -47,10 +47,10 @@ def card(e, ui):
     st = e.get("status")
     badges = ('<span class="b b-%s">%s</span>' % (st, esc(ui["d_" + st]))) if st else ""
     meta = '<span class="t">%s</span>' % esc(ui["d_est"].replace("{n}", str(e["est"])))
-    if e["ver"]: meta += '<span class="t">%s</span>' % esc(ui["verified_badge"].replace("{d}", e["ver"]))
+    if e["ver"]: meta += '<span class="t ver">%s</span>' % esc(ui["verified_badge"].replace("{d}", e["ver"]))
     q = " ".join([e["name"], e["desc"], e["kw"], " ".join(e.get("tags", [])), ui["d_cat_" + e["cat"]]])
     return ('<li class="tc" data-id="%s" data-cat="%s" data-n="%s" data-q="%s" data-rank="%d" data-added="%s" data-off="%d" data-sig="%d" data-st="%s">'
-            '<span class="tic">%s</span><div class="tb"><h3><a href="%s">%s</a></h3><p>%s</p><p class="snip" hidden></p><p class="tm">%s%s</p>%s</div>'
+            '<span class="tic">%s</span><div class="tb"><h3><a href="%s">%s</a></h3><p>%s</p><p class="snip" hidden></p><div class="tf"><p class="tm">%s%s</p>%s</div></div>'
             '<button class="pin" type="button" aria-pressed="false" aria-label="%s: %s">%s</button></li>'
             % (e["id"], e["cat"], esc(e["name"]), esc(q), e["rank"], e["added"], 1 if e.get("offline") else 0, 0 if e.get("signup") else 1, st or "",
                ico(e["icon"]), e["url"], esc(e["name"]), esc(e["desc"]), badges, meta,

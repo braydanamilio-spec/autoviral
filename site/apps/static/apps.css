@@ -231,3 +231,14 @@ main.wrap .kbtn kbd{border:0;background:transparent;padding:0}
 /* one visual system: buttons/chips come from the site stylesheet; only states it lacks live here */
 main.wrap .btn,main.wrap .chip{cursor:pointer;font-family:inherit}main.wrap .btn{min-height:44px}main.wrap .chip{min-height:36px}
 main.wrap .chip[aria-pressed=true]{color:var(--text);border-color:var(--acc);background:var(--s2)}
+
+/* tool card, Stitch "Dashboard v2" layout on site tokens: icon tile + pin on top, text, footer row (meta | quick open) */
+.dgrid:not([data-view=list]) .tc{flex-direction:column;gap:12px;padding:16px}
+.dgrid:not([data-view=list]) .tb{display:flex;flex-direction:column;width:100%}
+.tic{width:44px;height:44px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.tf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.dgrid:not([data-view=list]) .tf{margin-top:12px;border-top:1px solid var(--bd)}
+.tc .tm{margin:0;align-items:center}
+.tc .tm .t,.tc .tm .b{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;background:var(--s2);border:0}
+.tc .tm .ver{color:var(--feat);background:color-mix(in srgb,var(--feat) 12%,transparent)}
+.dgrid[data-view=list] .tf{padding:0}
