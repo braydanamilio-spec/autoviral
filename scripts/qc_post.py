@@ -212,9 +212,9 @@ def brand_checks(path, dur, w, h):
             if not p: out[nm] = None; continue
             im = Image.open(p).convert("RGB"); sx = w / 1920.0
             hud = im.crop((int(MX * sx), int(24 * sx), int(700 * sx), int(80 * sx)))
-            yellow = sum(1 for px in hud.getdata() if px[0] > 190 and px[1] > 150 and px[2] < 130)   # series label colour (yellow) in the HUD
-            lum = sum(im.convert("L").resize((64, 36)).getdata()) / (64 * 36)
-            pb = im.crop((0, h - 6, w, h - 2)).getdata(); cy = sum(1 for px in pb if px[2] > 150 and px[0] < 120) / max(1, len(pb))
+            yellow = sum(1 for px in _gd(hud) if px[0] > 190 and px[1] > 150 and px[2] < 130)   # series label colour (yellow) in the HUD
+            lum = sum(_gd(im.convert("L").resize((64, 36)))) / (64 * 36)
+            pb = _gd(im.crop((0, h - 6, w, h - 2))); cy = sum(1 for px in pb if px[2] > 150 and px[0] < 120) / max(1, len(pb))
             out[nm] = {"hud_brand_px": yellow, "mean_luma": round(lum, 1), "progress_fill": round(cy, 2)}
     return out
 
@@ -245,7 +245,7 @@ def scene_times(path, dur):
 
 
 def _proj(mask, W, H):
-    row = list(mask.resize((1, H), 2).getdata()); col = list(mask.resize((W, 1), 2).getdata())    # BOX filter = ink fraction per row/col (0..255)
+    row = list(_gd(mask.resize((1, H), 2))); col = list(_gd(mask.resize((W, 1), 2)))    # BOX filter = ink fraction per row/col (0..255)
     return [v / 255.0 for v in row], [v / 255.0 for v in col]
 
 
@@ -275,7 +275,7 @@ def frame_visual(im, sx=1.0):
     m = {"dots": False, "has_box": has_box}
     # chapter card = row of coloured progress dots at y740-752 (render_long s_chapter)
     dots = zone.crop((int(W * 0.25), max(0, int(740 * sx) - Y0), int(W * 0.75), min(H, int(752 * sx) - Y0)))
-    sat = sum(1 for px in dots.getdata() if max(px) - min(px) > 90 and max(px) > 150)
+    sat = sum(1 for px in _gd(dots) if max(px) - min(px) > 90 and max(px) > 150)
     m["dots"] = sat > 300 * sx
     if not rr or not cc:
         m.update(tb=1.0, lr=1.0, contrast_l=(0, 0), text_h=0, text_w=0, fill=0.0, bslack=1.0, cx=0.5, cy=0.5, minline=99, maxline=0, sat=0.0, cells=0.0); return m
@@ -285,9 +285,9 @@ def frame_visual(im, sx=1.0):
     lines = _runs(rowt, 0.004, gap=int(6 * sx)); lh = [(b - a + 1) / sx for a, b in lines if (b - a + 1) / sx >= 14]   # runs < 14 px are borders/noise, not text
     mid = (cont_t + cont_b) // 2; top = sum(rowt[cont_t:mid]); bot = sum(rowt[mid:cont_b])
     lmass = sum(colt[:W // 2]); rmass = sum(colt[W // 2:])
-    srt = sorted(L.resize((W // 8, H // 8)).getdata()); contrast_l = (srt[int(len(srt) * .99)] / 255.0, srt[len(srt) // 2] / 255.0)
-    cells = ink.resize((24, 12), 2); cv = [v for v in cells.getdata()]
-    sat_share = sum(1 for px in zone.resize((W // 8, H // 8)).getdata() if max(px) - min(px) > 110 and max(px) > 120) / float((W // 8) * (H // 8))
+    srt = sorted(_gd(L.resize((W // 8, H // 8)))); contrast_l = (srt[int(len(srt) * .99)] / 255.0, srt[len(srt) // 2] / 255.0)
+    cells = ink.resize((24, 12), 2); cv = [v for v in _gd(cells)]
+    sat_share = sum(1 for px in _gd(zone.resize((W // 8, H // 8))) if max(px) - min(px) > 110 and max(px) > 120) / float((W // 8) * (H // 8))
     # "ink" mass inside the container, excluding outline rows: how much of the container is occupied by text lines
     textrows = sum(1 for v in rowt[cont_t:cont_b] if v > 0.004)
     m.update(text_h=(t1 - t0) / sx, text_w=(c1 - c0) / sx, fill=textrows / ch, bslack=max(0.0, (cont_b - t1) / ch), tslack=max(0.0, (t0 - cont_t) / ch),
@@ -309,8 +309,17 @@ def visual_checks(path, dur, w, h, max_scenes=60):
             m = frame_visual(Image.open(p).convert("RGB"), sx); m["t"] = round(t, 1); m["seg"] = (round(a, 1), round(b, 1))
             # fingerprint = coarse 8x4 ink layout, for the "no 3 identical layouts in a row" rule
             im = Image.open(p).convert("L").crop((int(90 * sx), int(130 * sx), int(1830 * sx), int(880 * sx))).point(lambda v: 255 if v >= 140 else 0).resize((8, 4), 2)
-            m["fp"] = tuple(1 if v > 8 else 0 for v in im.getdata()); rows.append(m)
+            m["fp"] = tuple(1 if v > 8 else 0 for v in _gd(im)); rows.append(m)
     return rows
+
+def _gd(im):
+    """Pixel sequence without the deprecated Image.getdata (Pillow >= 12.1 has get_flattened_data)."""
+    f = getattr(im, "get_flattened_data", None)
+    return f() if f else im.getdata()
+
+def _hud(t):
+    """Drop the 'n / m' chapter counter OCR reads in front of the HUD title (the slash is often read as l, I or |)."""
+    return re.sub(r"^[\dlI|/\s]{1,6}(?=\s)", "", t).strip()
 
 def ocr_glyphs(path, dur, w, h, S, cues, n=10):
     """OCR (tesseract) of the HUD chapter title and the subtitle band vs the script/srt text. None if tesseract is missing."""
@@ -325,16 +334,16 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
             t = dur * (k + 0.5) / n; p = grab(path, t, os.path.join(td, "o%d.png" % k))
             if not p: continue
             im = Image.open(p).convert("L")
-            def read(box):
+            def read(box, psm="7"):
                 c = im.crop(tuple(int(v * sx) for v in box)); c = c.resize((c.width * 2, c.height * 2)); q = os.path.join(td, "c.png"); c.save(q)
-                r = run(["tesseract", q, "stdout", "-l", tl, "--psm", "7"]); return norm(r.stdout)
+                r = run(["tesseract", q, "stdout", "-l", tl, "--psm", psm]); return norm(r.stdout)
             cue = next((x for x in (cues or []) if x[0] <= t <= x[1]), None)
             if cue:
-                got = read((90, 900, 1830, 1040)); exp = norm(cue[2]); out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
+                got = read((90, 900, 1830, 1040), "6"); exp = norm(cue[2]); out.append({"t": round(t, 1), "expected": exp, "got": got, "cer": edit_distance(exp, got) / max(1, len(exp))})
             hud = read((900, 20, 1830, 76))
             if titles and hud and "/" in hud or titles and hud:
-                best = min(titles, key=lambda x: edit_distance(x, re.sub(r"^\d+\s*\d+\s*", "", hud)) / max(1, len(x)))
-                got = re.sub(r"^\d+\s*\d+\s*", "", hud); out.append({"t": round(t, 1), "expected": best, "got": got, "cer": edit_distance(best, got) / max(1, len(best))})
+                best = min(titles, key=lambda x: edit_distance(x, _hud(hud)) / max(1, len(x)))
+                got = _hud(hud); out.append({"t": round(t, 1), "expected": best, "got": got, "cer": edit_distance(best, got) / max(1, len(best))})
     return out
 
 # ---------------------------------------------------------------- main evaluation
@@ -549,7 +558,8 @@ def main(argv):
     sm = os.environ.get("GITHUB_STEP_SUMMARY")
     if sm:
         with open(sm, "a", encoding="utf-8") as fh:
-            fh.write("### QC post `%s` — %.1f/100 — **%s**\n%s\n\n" % (os.path.basename(mp4), r["score"], r["status"], "\n".join("- " + x for x in (["CRITICAL: " + c for c in r["critical"]] + r["fixes"])[:30])))
+            fh.write("**QC post `%s` %.1f/100 (min %g) %s%s** — %s\n\n" % (os.path.basename(mp4), r["score"], o["thr"], r["status"].upper(), " [INCOMPLETE]" if r["incomplete"] else "", " · ".join("%s %.1f/%d" % (k, v["score"], v["max"]) for k, v in r["criteria"].items())))
+            fh.write("%s\n\n" % ("\n".join("- " + x for x in (["CRITICAL: " + c for c in r["critical"]] + r["fixes"])[:30])))
     return 0 if r["status"] == "pass" else 1
 
 
