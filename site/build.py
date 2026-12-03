@@ -425,8 +425,8 @@ def listen_asset(lang):
 LISTEN_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>'
 LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),S=window.speechSynthesis,A=b&&b.getAttribute('data-audio');if(!b||document.documentElement.classList.contains('embed')||(!A&&(!S||!window.SpeechSynthesisUtterance)))return;"
     "var L=(document.documentElement.lang||'en').toLowerCase().split('-')[0],res=false,ld=0;"
-    "function ok(){if(A){b.hidden=false;return}var v=S.getVoices();if(!v.length)return;var has=v.some(function(x){return (x.lang||'').toLowerCase().replace('_','-').split('-')[0]===L});b.hidden=false;"
-    "if(!has){b.disabled=true;b.setAttribute('aria-disabled','true');b.title=b.getAttribute('data-nov')}else{b.disabled=false;b.removeAttribute('aria-disabled');b.removeAttribute('title')}}"
+    "function ok(){if(A){b.hidden=false;return}var v=S.getVoices();if(!v.length)return;var has=v.some(function(x){return (x.lang||'').toLowerCase().replace('_','-').split('-')[0]===L&&/natural|neural|online|google/i.test(x.name)});b.hidden=false;"
+    "if(!has){b.disabled=true;b.setAttribute('aria-disabled','true');b.querySelector('.ls-dur').textContent='\u00b7 '+b.getAttribute('data-soon')}else{b.disabled=false;b.removeAttribute('aria-disabled');b.removeAttribute('title')}}"
     "ok();if(S&&'onvoiceschanged' in S)S.addEventListener('voiceschanged',ok);"
     "try{var p=(localStorage.getItem('listen:pos:'+location.pathname)||'').split('|'),sec=parseInt(p[1],10);if(parseInt(p[0],10)>0&&sec>0){res=true;"
     "b.querySelector('.ls-dur').textContent='\u00b7 '+b.getAttribute('data-res').replace('{t}',Math.floor(sec/60)+':'+('0'+sec%60).slice(-2))}}catch(e){}"
@@ -476,8 +476,8 @@ def listen_button(lang, text_html, ag=None):
     st = LISTEN_STR.get(lang, LISTEN_STR["en"])
     mins = max(1, round(ag[2] / 60)) if ag else listen_minutes(lang, text_html)
     extra = ' data-audio="%s" data-timing="%s"' % (esc(ag[0]), esc(ag[1])) if ag else ""
-    btn = ('<button class="btn listen" type="button" data-listen-btn hidden data-src="%s"%s data-nov="%s" data-res="%s">%s<span class="ls-lab">%s</span><span class="ls-dur">\u00b7 %s</span></button>'
-           % (listen_asset(lang), extra, esc(st["no_voice"]), esc(st["resume"]), LISTEN_ICON, esc(st["listen"]), esc(st["min"].replace("{n}", str(mins)))))
+    btn = ('<button class="btn listen" type="button" data-listen-btn hidden data-src="%s"%s data-nov="%s" data-soon="%s" data-res="%s">%s<span class="ls-lab">%s</span><span class="ls-dur">\u00b7 %s</span></button>'
+           % (listen_asset(lang), extra, esc(st["no_voice"]), esc(st["soon"]), esc(st["resume"]), LISTEN_ICON, esc(st["listen"]), esc(st["min"].replace("{n}", str(mins)))))
     if not LISTEN_JS.get("_loader"):   # one cached file instead of ~1.6 KB inline on every guide/tool page
         LISTEN_JS["_loader"] = ("assets/listen-loader-%s.js" % hashlib.md5(LISTEN_LOADER.encode()).hexdigest()[:8], LISTEN_LOADER)
         write(*LISTEN_JS["_loader"])

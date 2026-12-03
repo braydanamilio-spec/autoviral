@@ -12,7 +12,7 @@ JSON: {"v":1,"lang","src","dur","voice","blocks":[{"k":key,"s":start,"e":end,"t"
 
 Usage: python3 site/listen_tts.py --pub site/public --lang vi --ids agents,tokens [--words] [--release-url URL]
 """
-import argparse, html, json, os, re, subprocess, sys
+import argparse, asyncio, hashlib, html, json, os, re, subprocess, sys, time
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +22,10 @@ sys.path.insert(0, os.path.join(REPO, "render"))
 LOCAL_LANG = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}       # approved channel voices (tts.CHAINS)
 EDGE = {"es": "es-ES-AlvaroNeural", "id": "id-ID-ArdiNeural", "hi": "hi-IN-MadhurNeural", "ja": "ja-JP-KeitaNeural", "ko": "ko-KR-InJoonNeural",
         "ru": "ru-RU-DmitryNeural", "tr": "tr-TR-AhmetNeural", "it": "it-IT-DiegoNeural", "ar": "ar-SA-HamedNeural", "th": "th-TH-NiwatNeural"}
+# Microsoft neural voices (edge-tts, free): ONE request per article -> one continuous stream (no sentence joins) + word boundaries
+EDGE_ALL = {"vi": "vi-VN-HoaiMyNeural", "en": "en-US-AndrewNeural", "pt": "pt-BR-AntonioNeural", "de": "de-DE-ConradNeural", "fr": "fr-FR-HenriNeural",
+            "es": "es-ES-AlvaroNeural", "id": "id-ID-ArdiNeural", "hi": "hi-IN-MadhurNeural", "ja": "ja-JP-KeitaNeural", "ko": "ko-KR-InJoonNeural",
+            "ru": "ru-RU-DmitryNeural", "tr": "tr-TR-AhmetNeural", "it": "it-IT-DiegoNeural", "ar": "ar-SA-HamedNeural", "th": "th-TH-NiwatNeural"}
 STR = json.load(open(os.path.join(ROOT, "listen_i18n.json"), encoding="utf-8"))
 CJK = ("ja", "ko", "zh", "th")
 BLOCK = {"h1", "h2", "h3", "h4", "p", "li", "blockquote", "pre", "table", "dt", "dd", "summary"}
@@ -129,6 +133,87 @@ def ffdur(p):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", p], capture_output=True, text=True, check=True).stdout.strip())
 
 
+def norm_mp3(src, dst):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "24000", "-ac", "1", "-b:a", "48k", dst], check=True)
+
+
+def speakable(blocks, lang):
+    """[(block_index, sentence)] in reading order; headings/list items get a full stop so the voice pauses."""
+    out = []
+    for bi, (tag, txt) in enumerate(blocks):
+        sents = split(txt, lang) if tag not in ("pre", "table") else [txt.strip()]
+        for k, x in enumerate(sents):
+            if k == len(sents) - 1 and not re.search(r"[.!?…。！？:;]$", x): x += "。" if lang in ("ja",) else "."
+            out.append((bi, x))
+    return out
+
+
+def edge_one(text, voice, dest):
+    """One edge-tts request for the whole text -> mp3 + [(word, start_s, end_s)] (offsets are continuous across edge-tts' internal chunks)."""
+    import edge_tts
+    async def go():
+        try: c = edge_tts.Communicate(text, voice, boundary="WordBoundary")
+        except TypeError: c = edge_tts.Communicate(text, voice)
+        ws = []
+        with open(dest, "wb") as f:
+            async for ch in c.stream():
+                if ch["type"] == "audio": f.write(ch["data"])
+                elif ch["type"] == "WordBoundary": ws.append((ch["text"], ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7))
+        return ws
+    last = None
+    for a in range(4):
+        try:
+            ws = asyncio.run(go())
+            if os.path.getsize(dest) > 1000 and ws: return ws
+        except Exception as e: last = e
+        time.sleep(3 + 3 * a)
+    raise SystemExit("edge-tts failed: %r" % (last,))
+
+
+def align(sp, ws, total):
+    """sentence (start, end) from word boundaries: walk the joined text, match each spoken word in order."""
+    text, starts, pos = "", [], []
+    for _, x in sp:
+        starts.append(len(text)); text += x + " "
+    p = 0
+    for w, a, b in ws:
+        w2 = w.strip()
+        k = text.find(w2, p) if w2 else -1
+        if k < 0 or k - p > 400: continue
+        pos.append((k, a, b)); p = k + len(w2)
+    res = []
+    for i, st in enumerate(starts):
+        en = starts[i + 1] if i + 1 < len(starts) else len(text) + 1
+        inn = [(a, b) for k, a, b in pos if st <= k < en]
+        res.append([inn[0][0], inn[-1][1]] if inn else None)
+    for i in range(len(res)):   # sentences with no matched word: squeeze between neighbours
+        if res[i] is None:
+            prv = next((res[j][1] for j in range(i - 1, -1, -1) if res[j]), 0.0)
+            nxt = next((res[j][0] for j in range(i + 1, len(res)) if res[j]), total)
+            res[i] = [prv, max(prv, nxt)]
+    return res, [[w, round(a, 2), round(b, 2)] for w, a, b in ws]
+
+
+def voice_page_edge(page, lang, slug, outdir, cache, voice):
+    blocks = blocks_of(open(page, encoding="utf-8").read(), lang)
+    if not blocks: return None
+    sp = speakable(blocks, lang); text = " ".join(x for _, x in sp)
+    os.makedirs(cache, exist_ok=True); os.makedirs(outdir, exist_ok=True)
+    raw = os.path.join(cache, "%s-%s.raw.mp3" % (lang, slug)); ws = edge_one(text, voice, raw)
+    mp3 = os.path.join(outdir, "%s-%s.mp3" % (lang, slug)); norm_mp3(raw, mp3); os.remove(raw)
+    dur = ffdur(mp3); times, words = align(sp, ws, dur)
+    meta = []
+    for bi, (tag, txt) in enumerate(blocks):
+        tt = [[round(times[i][0], 2), round(times[i][1], 2)] for i, (b, _) in enumerate(sp) if b == bi]
+        if tt: meta.append({"k": key(txt), "s": tt[0][0], "e": tt[-1][1], "t": tt})
+    return mp3, {"v": 1, "lang": lang, "dur": round(dur, 2), "voice": "edge:" + voice, "blocks": meta, "words": words}
+
+
+def text_hash(page, lang, voice):
+    blocks = blocks_of(open(page, encoding="utf-8").read(), lang)
+    return hashlib.sha1((voice + "\n" + "\n".join(t for _, t in blocks)).encode()).hexdigest()[:16]
+
+
 def voice_page(page, lang, slug, outdir, cache, words):
     import tts
     os.environ.setdefault("TTS_NO_ELEVENLABS", "1")
@@ -173,6 +258,35 @@ def voice_page(page, lang, slug, outdir, cache, words):
     return mp3, doc
 
 
+def ab_samples(page, lang, slug, voices, secs=30):
+    """same opening (~30 s) of one article in several voices, loudness-normalised, for the owner to pick."""
+    import tts
+    blocks = blocks_of(open(page, encoding="utf-8").read(), lang); sp = speakable(blocks, lang)
+    cps = 6.5 if lang in CJK else 14.5; text = ""
+    for _, x in sp:
+        if len(text) > secs * cps: break
+        text += x + " "
+    od = os.path.join(REPO, "out", "listen-ab"); os.makedirs(od, exist_ok=True); cache = os.path.join(REPO, "out", "listen-cache", "ab")
+    os.makedirs(cache, exist_ok=True); open(os.path.join(od, "%s-text.txt" % lang), "w", encoding="utf-8").write(text)
+    for v in voices:
+        name = re.sub(r"^[a-z]{2}-[A-Z]{2}-|Neural$", "", v).lower(); raw = os.path.join(cache, name + ".raw.mp3")
+        if v == "vieneu" or v in ("kokoro", "qwen3clone"):
+            parts = []
+            for _, x in sp:
+                if sum(len(y) for y in parts) > secs * cps: break
+                parts.append(x)
+            wavs = []
+            for i, x in enumerate(parts):
+                m, _ = tts.synth(x, LOCAL_LANG[lang], v, cache, tier="volume", strict=True)
+                if not m: raise SystemExit("%s failed" % v)
+                w = os.path.join(cache, "%s%03d.wav" % (name, i)); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", m, "-ar", "24000", "-ac", "1", w], check=True); wavs.append(w)
+            lst = os.path.join(cache, name + ".txt"); open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(w) for w in wavs))
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, raw], check=True)
+        else:
+            edge_one(text, v, raw)
+        dst = os.path.join(od, "%s-%s-%s.mp3" % (lang, slug, name)); norm_mp3(raw, dst); print("ab sample:", dst, "%.1fs" % ffdur(dst))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pub", default=os.path.join(ROOT, "public"))
@@ -180,6 +294,9 @@ def main():
     ap.add_argument("--ids", required=True, help="comma list of article ids or slugs")
     ap.add_argument("--out", default=os.path.join(REPO, "out", "listen"))
     ap.add_argument("--words", action="store_true")
+    ap.add_argument("--engine", default="auto", help="auto = channel voices (render/tts.py) | edge = Microsoft neural, one continuous request")
+    ap.add_argument("--voice", default="", help="edge voice override, e.g. vi-VN-NamMinhNeural")
+    ap.add_argument("--ab", default="", help="A/B: write ~30 s samples of the first article for these comma voices (edge names or 'vieneu') to out/listen-ab")
     ap.add_argument("--release-url", default="https://github.com/braydanamilio-spec/autoviral/releases/download/listen-audio")
     a = ap.parse_args()
     lang = a.lang; pre = "" if lang == "en" else "/" + lang
@@ -191,7 +308,19 @@ def main():
         if want != ["all"] and slug not in want and not (m and m.group(1) in want): continue
         page = os.path.join(a.pub, pre.strip("/"), "guides", slug, "index.html")
         if not os.path.exists(page): print("skip (not built / scheduled):", lang, slug); continue
-        r = voice_page(page, lang, slug, a.out, os.path.join(REPO, "out", "listen-cache", lang), a.words)
+        if a.ab:
+            ab_samples(page, lang, slug, a.ab.split(",")); done.append("ab " + slug); break
+        cache = os.path.join(REPO, "out", "listen-cache", lang)
+        jf = os.path.join(ROOT, "listen_audio", lang, slug + ".json")
+        if a.engine == "edge":
+            v = a.voice or EDGE_ALL[lang]; h = text_hash(page, lang, v)
+            try: old = json.load(open(jf, encoding="utf-8"))
+            except Exception: old = {}
+            if old.get("h") == h: print("unchanged (hash):", lang, slug); continue
+            r = voice_page_edge(page, lang, slug, a.out, cache, v)
+            if r: r[1]["h"] = h
+        else:
+            r = voice_page(page, lang, slug, a.out, cache, a.words)
         if not r: continue
         mp3, doc = r
         doc["src"] = "%s/%s" % (a.release_url, os.path.basename(mp3))
