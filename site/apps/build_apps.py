@@ -16,6 +16,7 @@ SITE = os.path.dirname(HERE)
 ALL_LANGS = ["en", "vi", "pt", "de", "fr", "es", "it", "ru", "ja", "ko", "hi", "id", "th", "tr", "ar"]
 PREFIX = {l: ("" if l == "en" else "/" + l) for l in ALL_LANGS}
 RTL = {"ar"}
+HL = {"pt": "pt-BR"}   # BCP 47 codes the site uses in <html lang> and hreflang
 CONTACT = {"en": "/contact/", "vi": "/vi/lien-he/", "pt": "/pt/contato/", "de": "/de/kontakt/", "fr": "/fr/contact/", "es": "/es/contacto/", "it": "/it/contatti/",
            "ru": "/ru/kontakty/", "ja": "/ja/otoiawase/", "ko": "/ko/contact/", "hi": "/hi/contact/", "id": "/id/kontak/", "th": "/th/contact-us/", "tr": "/tr/iletisim/", "ar": "/ar/ittisal/"}
 # EN + VI live in meta.json / i18n/*.json; every other language ships as one bundle lang/<l>.json (see i18n_tool.py).
@@ -131,7 +132,7 @@ def L(lang, d):
 
 def default_header(lang, ui):
     p = PREFIX[lang]
-    sw = "".join('<a href="%s" hreflang="%s"%s>%s</a>' % ((PREFIX[l] + "/apps/" if l != "en" else "/apps/"), l, ' aria-current="true"' if l == lang else "", l.upper()) for l in LANGS)
+    sw = "".join('<a href="%s" hreflang="%s"%s>%s</a>' % ((PREFIX[l] + "/apps/" if l != "en" else "/apps/"), HL.get(l, l), ' aria-current="true"' if l == lang else "", l.upper()) for l in LANGS)
     return ('<header class="site"><div class="wrap"><a class="brand" href="%s/">AI <b>Step</b> Guide</a><nav class="main" aria-label="Main">'
             '<a href="%s/guides/">%s</a><a href="%s/apps/" aria-current="page">%s</a><a href="%s/tools/">%s</a>%s</nav></div></header>'
             % (p or "/", p, esc(ui["nav_guides"]), p, esc(ui["nav_apps"]), p, esc(ui["nav_estimator"]), sw))
@@ -168,7 +169,7 @@ def clamp(s, n):
 def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, footer_fn, script="", noindex=False, ap="/apps/assets/", head_extra="", og=None):
     og = og or "/img/og-default.png"
     title, desc = clamp(title, 60), clamp(desc, 155)   # seo_audit limits; also guards long model names in compare pages
-    hl = "".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (l, base, u) for l, u in alts.items())
+    hl = "".join('<link rel="alternate" hreflang="%s" href="%s%s">' % (HL.get(l, l), base, u) for l, u in alts.items())
     if "en" in alts:
         hl += '<link rel="alternate" hreflang="x-default" href="%s%s">' % (base, alts["en"])
     ldj = "".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
@@ -177,7 +178,7 @@ def page(lang, base, title, desc, canonical, alts, ld, body, ui, header_fn, foot
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:url" content="%s%s"><meta property="og:image" content="%s%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%s%s">'
             '<script>if(/[?&]embed=1(&|$)/.test(location.search)&&window.top!==window)document.documentElement.classList.add(\'embed\')</script><meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark light"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.svg" type="image/svg+xml">%s%s%s</head><body>'
             '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s%s%s%s</body></html>'
-            % (lang, ' dir="rtl"' if lang in RTL else "", esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
+            % (HL.get(lang, lang), ' dir="rtl"' if lang in RTL else "", esc(title), esc(desc), base, canonical, hl, '<meta name="robots" content="noindex">' if noindex else "",
                esc(title), esc(desc), base, canonical, base, og, base, og, css_tag(ap), '<link rel="manifest" href="%s/apps/manifest.webmanifest">' % PREFIX[lang], ldj + head_extra, esc(ui["skip"]), header_fn(lang, ui), body, footer_fn(lang, ui), ('<script id="apps-idx" type="application/json">%s</script>' % IDX[lang]) if lang in IDX else "",
                ('<a class="fbk" href="%s"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><span>%s</span></a>' % (CONTACT.get(lang, "/contact/"), esc(ui.get("fb_btn", "")))) if ui.get("fb_btn") else "",
                script))
@@ -314,7 +315,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     bset = set(built)
     for u in built:
         slug = next((u[len(PREFIX[l]):] for l in LANGS if PREFIX[l] and u.startswith(PREFIX[l] + "/")), u)
-        sm.append("<url><loc>%s%s</loc>%s</url>" % (base, u, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, base, PREFIX[l] + slug) for l in LANGS if PREFIX[l] + slug in bset)))
+        sm.append("<url><loc>%s%s</loc>%s</url>" % (base, u, "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (HL.get(l, l), base, PREFIX[l] + slug) for l in LANGS if PREFIX[l] + slug in bset)))
     sm.append("</urlset>")
     open(os.path.join(out_dir, "apps", "sitemap-apps.xml"), "w", encoding="utf-8").write("\n".join(sm))
     return built

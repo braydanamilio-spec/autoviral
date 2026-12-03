@@ -1,0 +1,33 @@
+{
+ "_doc": "site-qa allowlist. text: exact visible strings allowed in any language (product names, code). console: regexes of console errors that are not ours. colors: extra 'r,g,b,a' values treated as tokens.",
+ "text": [
+  "AI Step Guide",
+  "AI STEP GUIDE",
+  "Claude Code",
+  "ChatGPT",
+  "Gemini",
+  "Claude",
+  "Muse",
+  "WebVTT",
+  "SRT",
+  "ASS",
+  "PNG",
+  "SVG",
+  "JPEG",
+  "WebP",
+  "PDF",
+  "QR",
+  "MCP",
+  "CLAUDE.md",
+  "AGENTS.md",
+  "llms.txt",
+  "robots.txt"
+ ],
+ "console": [
+  "cloudflareinsights",
+  "challenges\\.cloudflare\\.com",
+  "ERR_INTERNET_DISCONNECTED",
+  "net::ERR_ABORTED"
+ ],
+ "colors": []
+}

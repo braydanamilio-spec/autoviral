@@ -1,0 +1,50 @@
+name: site-qa
+# Site-wide QA gate on the LIVE site after each green site-deploy (or on demand): home, 3 guides, /apps/ hub, 5 tools,
+# account (if enabled) and the 404 page in all 15 languages, at 375 and 1280 px, Chromium + WebKit (dark; light on desktop).
+# Fails on layout, i18n, lang/dir/canonical/hreflang, shared-shell/design-token and web-app/console problems.
+# Code: site/qa/ (checks.js runs in the page, site_qa.mjs drives Playwright). Table in the job summary; shots as artifact.
+on:
+  workflow_run:
+    workflows: [site-deploy]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      langs: { description: 'comma-separated languages (empty = all 15)', default: '' }
+permissions: { contents: read }
+concurrency: { group: site-qa, cancel-in-progress: true }
+jobs:
+  qa:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: site/qa }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Playwright
+        working-directory: site/qa
+        run: |
+          sudo apt-get update -qq
+          npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
+          npx playwright install --with-deps ${{ matrix.browser }}
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji >/dev/null
+      - name: Wait for CDN
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+      - name: Site QA
+        working-directory: site/qa
+        env:
+          BROWSERS: ${{ matrix.browser }}
+          LANGS: ${{ inputs.langs }}
+          OUT: ${{ github.workspace }}/qa-out
+        run: |
+          [ -n "$LANGS" ] || unset LANGS
+          node site_qa.mjs https://aistepguide.com
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: site-qa-${{ matrix.browser }}, path: qa-out, retention-days: 14 }
