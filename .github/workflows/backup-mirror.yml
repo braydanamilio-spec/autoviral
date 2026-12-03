@@ -1,0 +1,29 @@
+name: backup-mirror
+# Copy every branch + tag to an off-GitHub git host (docs/BACKUP.md). Skips green until the secrets exist.
+# Hourly run also catches commits made by Actions bots (those do not trigger push workflows).
+on:
+  push:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: backup-mirror, cancel-in-progress: false }
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MIRROR_URL: ${{ secrets.BACKUP_MIRROR_URL }}
+      MIRROR_TOKEN: ${{ secrets.BACKUP_MIRROR_TOKEN }}
+    steps:
+      - name: Check secrets
+        id: s
+        run: |
+          if [ -n "$MIRROR_URL" ] && [ -n "$MIRROR_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::backup-mirror skipped: secrets BACKUP_MIRROR_URL / BACKUP_MIRROR_TOKEN not set (docs/BACKUP.md)"; fi
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.ok == 'true'
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Push to mirror
+        if: steps.s.outputs.ok == 'true'
+        run: python3 scripts/backup_mirror.py

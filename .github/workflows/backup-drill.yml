@@ -1,0 +1,41 @@
+name: backup-drill
+# Weekly restore drill (docs/BACKUP.md): clone the mirror and build the site; verify the media backup is
+# < 26 h old and restores byte-identical. Fails loudly (GitHub emails the owner). Skips green without secrets.
+on:
+  schedule:
+    - cron: "52 5 * * 0"   # Sundays, ~3.5 h after the nightly backup
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: backup-drill, cancel-in-progress: false }
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_MIRROR: ${{ secrets.BACKUP_MIRROR_URL != '' && secrets.BACKUP_MIRROR_TOKEN != '' }}
+      HAS_MEDIA: ${{ secrets.BACKUP_HF_TOKEN != '' && secrets.BACKUP_HF_REPO != '' }}
+    steps:
+      - name: Check secrets
+        run: |
+          [ "$HAS_MIRROR" = true ] || echo "::warning::mirror drill skipped: secrets not set (docs/BACKUP.md)"
+          [ "$HAS_MEDIA" = true ] || echo "::warning::media drill skipped: secrets not set (docs/BACKUP.md)"
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Restore from mirror
+        if: env.HAS_MIRROR == 'true'
+        env:
+          MIRROR_URL: ${{ secrets.BACKUP_MIRROR_URL }}
+          MIRROR_TOKEN: ${{ secrets.BACKUP_MIRROR_TOKEN }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core
+          python3 scripts/backup_drill.py mirror
+      - name: Restore from media store
+        if: ${{ !cancelled() && env.HAS_MEDIA == 'true' }}
+        env:
+          HF_TOKEN: ${{ secrets.BACKUP_HF_TOKEN }}
+          HF_BACKUP_REPO: ${{ secrets.BACKUP_HF_REPO }}
+        run: |
+          pip install -q huggingface_hub==0.34.4
+          python3 scripts/backup_drill.py media
