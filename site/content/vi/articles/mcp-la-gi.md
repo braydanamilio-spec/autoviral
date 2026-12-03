@@ -10,6 +10,11 @@ verified: 2026-12-02
 value: A threat-to-mitigation table for MCP servers (local code execution, over-broad scopes, prompt injection) taken from the spec, plus a copy-paste pre-install checklist.
 format: explainer-deep
 opening: mistake
+shots: https://modelcontextprotocol.io/docs/getting-started/intro|main img|0||Sơ đồ trong tài liệu MCP: MCP là giao thức chuẩn nối ứng dụng AI với nguồn dữ liệu và công cụ|MCP Docs;;https://modelcontextprotocol.io/docs/learn/architecture|main div.mermaid|0||Sơ đồ kiến trúc MCP: một host (ứng dụng AI) chứa nhiều MCP client, mỗi client nối với một MCP server cục bộ hoặc từ xa|MCP Docs
+thumb: 1
+shot_cap: Ảnh chụp tài liệu
+tldr: MCP là chuẩn mở do Anthropic giới thiệu cuối 2024: bọc công cụ một lần thành server, mọi ứng dụng AI nói MCP đều dùng được.|Server cung cấp ba thứ: tools (hành động), resources (dữ liệu) và prompts (mẫu); thông điệp đi bằng JSON-RPC 2.0.|MCP là đường ống, không phải hệ thống an toàn: cấp quyền tối thiểu, chỉ cài server đáng tin và giữ bước phê duyệt.
+tryit: Thử ngay|Mở trang giới thiệu chính thức của MCP và thử kết nối một server cục bộ theo hướng dẫn.|Mở tài liệu MCP|https://modelcontextprotocol.io/docs/develop/connect-local-servers
 ---
 
 Sai lầm đầu tiên hay gặp với MCP diễn ra thế này: bạn tìm được một server quản lý tệp, trỏ nó vào cả thư mục home, tắt hết các hộp thoại xin phép "cho đỡ phải bấm", rồi bảo trợ lý "dọn dẹp giúp tôi". Không có gì trong giao thức ngăn bạn làm vậy, vì MCP là đường ống chứ không phải hệ thống an toàn. Để tránh sai lầm này, bạn cần một bức tranh rõ về MCP là gì và từng mảnh nằm ở đâu. Bài này dựng bức tranh đó, bắt đầu từ một phép ví von và kết thúc ở chi tiết tầng thông điệp.
@@ -21,6 +26,8 @@ Sai lầm đầu tiên hay gặp với MCP diễn ra thế này: bạn tìm đư
 Trước khi có chuẩn chung, mỗi ứng dụng AI cần một tích hợp riêng cho mỗi công cụ. Với năm ứng dụng và mười công cụ, có thể phải xây và duy trì đến năm mươi kết nối. Hãy hình dung một chiếc laptop có mỗi thiết bị một loại ổ cắm riêng. MCP là cổng tiêu chuẩn duy nhất: bọc một công cụ một lần thành **server** MCP, và mọi ứng dụng nói được MCP đều cắm vào được. [Đặc tả](https://modelcontextprotocol.io/specification/latest) cho biết thông điệp dùng JSON-RPC 2.0 và thiết kế lấy cảm hứng từ Language Server Protocol.
 
 Phép ví von này có một giới hạn đáng nhớ: cổng chỉ chuyển dữ liệu, không quyết định thiết bị ở đầu kia có đáng tin hay không.
+
+{{shot1}}
 
 ## Bức tranh bằng chữ
 
@@ -45,6 +52,8 @@ Phép ví von này có một giới hạn đáng nhớ: cổng chỉ chuyển d�
 ```
 
 Luồng chạy có năm bước. Bạn cấu hình một server trong ứng dụng AI. Ứng dụng hỏi server nó cung cấp gì. Khi bạn đưa yêu cầu, mô hình có thể chọn gọi một khả năng. Ứng dụng gửi lệnh gọi tới server và trả kết quả cho mô hình. Mô hình dùng kết quả để trả lời bạn. Nhiều ứng dụng yêu cầu bạn phê duyệt trước khi lệnh gọi chạy: hãy giữ bước này cho đến khi hiểu rõ server.
+
+{{shot2}}
 
 ## Bên trong hộp: ba thứ một server cung cấp
 

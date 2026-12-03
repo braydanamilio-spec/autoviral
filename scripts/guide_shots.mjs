@@ -127,7 +127,9 @@ const fx = sh.mark ? sh.mark[0] + sh.mark[2] / 2 : 0.5, fy = sh.mark ? sh.mark[1
 const left = Math.min(Math.max(0, Math.round(fx * sm.width - cw / 2)), sm.width - cw);
 const top = Math.min(Math.max(0, Math.round(fy * sm.height - ch / 2)), sm.height - ch);
 const W = 1200, H = 675, P = 22, R = 14;
-const inner = await sharp(src).extract({ left, top, width: cw, height: ch }).resize(W - 2 * P, H - 2 * P, { fit: 'cover' })
+const wide = !sh.mark && Math.abs(Math.log((sm.width / sm.height) / (16 / 9))) > 0.25;   // wide/tall diagram without a mark: show it whole, never crop
+const inner = await (wide ? sharp(src).resize(W - 2 * P - 48, H - 2 * P - 48, { fit: 'contain', background: BG }).extend({ top: 24, bottom: 24, left: 24, right: 24, background: BG })
+  : sharp(src).extract({ left, top, width: cw, height: ch }).resize(W - 2 * P, H - 2 * P, { fit: 'cover' }))
   .composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W - 2 * P}" height="${H - 2 * P}"><rect width="100%" height="100%" rx="${R}" fill="#fff"/></svg>`), blend: 'dest-in' }]).png().toBuffer();
 const frame = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="g" cx="12%" cy="0%" r="90%"><stop offset="0" stop-color="${color}" stop-opacity=".45"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient></defs>
 <rect width="${W}" height="${H}" fill="${BG}"/><rect width="${W}" height="${H}" fill="url(#g)"/>
