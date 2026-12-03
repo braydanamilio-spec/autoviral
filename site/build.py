@@ -994,30 +994,36 @@ def svg_flow_v(steps, color, label):
 
 
 def svg_glance(items, color, label):
+    """'At a glance' cards: width-aware wrap (wide scripts never spill), card height follows the longest key/value."""
     W, pad, gap = 760, 24, 16
     n = len(items)
     bw = (W - pad * 2 - gap * (n - 1)) / n
-    H = 150
+    kl = [flow_wrap(k.upper(), max(6, int((bw - 28) / (12 * 0.7)))) for k, _ in items]
+    vl = [flow_wrap(v, max(6, int((bw - 28) / (14 * FLOW_CW)))) for _, v in items]
+    ky = pad + 42
+    vy = ky + (max(len(x) for x in kl) - 1) * 16 + 36
+    bottom = vy + (max(len(x) for x in vl) - 1) * 19 + 22
     parts = []
-    for i, (k, v) in enumerate(items):
+    for i in range(n):
         x = pad + i * (bw + gap)
-        parts.append('<rect x="%.0f" y="%d" width="%.0f" height="%d" rx="12" fill="#101a33" stroke="#1c2a4a" stroke-width="2"/>' % (x, pad, bw, H - pad * 2 + 24))
+        parts.append('<rect x="%.0f" y="%d" width="%.0f" height="%d" rx="12" fill="#101a33" stroke="#1c2a4a" stroke-width="2"/>' % (x, pad, bw, bottom - pad))
         parts.append('<rect x="%.0f" y="%d" width="%.0f" height="5" rx="2" fill="%s"/>' % (x + 14, pad + 14, 36, color))
-        parts.append(tsp(wrap(k.upper(), int(bw / 8.5), 2), int(x + 14), pad + 42, 12, 15, color, "start", "700"))
-        parts.append(tsp(wrap(v, int(bw / 8), 3), int(x + 14), pad + 78, 14, 18, "#e8edf8"))
-    return svg_wrap(W, H + 24, "".join(parts), label)
+        parts.append(tsp(kl[i], int(x + 14), ky, 12, 16, color, "start", "700"))
+        parts.append(tsp(vl[i], int(x + 14), vy, 14, 19, "#e8edf8"))
+    return svg_wrap(W, bottom + pad, "".join(parts), label)
 
 
 def svg_take(title, bullets, color, label):
-    W, pad = 760, 26
-    rows = [wrap(b, 78, 2) for b in bullets[:5]]
-    H = pad * 2 + 34 + sum(len(r) * 20 + 10 for r in rows)
+    """Takeaways: width-aware wrap, 22 px lines (Arabic/Thai marks never touch the line above)."""
+    W, pad, lh = 760, 26, 22
+    rows = [flow_wrap(b, int((W - pad * 2 - 26) / (15 * FLOW_CW))) for b in bullets[:5]]
+    H = pad * 2 + 34 + sum(len(r) * lh + 10 for r in rows)
     parts = [tsp([title], pad, pad + 20, 18, 22, color, "start", "700")]
     y = pad + 56
     for r in rows:
         parts.append('<path d="M%d %d l5 5 l9 -11" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' % (pad, y - 6, color))
-        parts.append(tsp(r, pad + 26, y, 15, 20, "#e8edf8"))
-        y += len(r) * 20 + 10
+        parts.append(tsp(r, pad + 26, y, 15, lh, "#e8edf8"))
+        y += len(r) * lh + 10
     return svg_wrap(W, H, "".join(parts), label)
 
 
