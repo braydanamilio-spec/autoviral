@@ -1,0 +1,143 @@
+{
+ "cat": "video",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "speech-to-text",
+  "script-to-video-studio"
+ ],
+ "lang": {
+  "en": {
+   "name": "Subtitle Studio: convert, resync and auto-caption",
+   "card": "Convert SRT, VTT and ASS, fix timing, split long lines, make karaoke ASS, or auto-caption a video with Whisper. Free, no upload.",
+   "title": "Free Subtitle Converter & Auto Captions (SRT, VTT, ASS)",
+   "h1": "Subtitle Studio",
+   "desc": "Convert SRT, WebVTT and ASS, shift or resync timing, split lines to 42 characters, karaoke ASS and auto subtitles with Whisper. Free, in your browser.",
+   "intro": "Paste or open a subtitle file, choose the output format and fix the timing. No subtitles yet? Add an audio or video file and Whisper writes them, word-timed, on your device.",
+   "how": [
+    "Open an .srt, .vtt or .ass file, or paste subtitles in the box.",
+    "Pick the output: SRT, WebVTT or ASS (tick Karaoke for word-by-word highlighting).",
+    "Fix the timing: shift by seconds and, if the frame rate changed, choose the conversion.",
+    "Keep lines readable: up to 42 characters and 2 lines per subtitle. Then download.",
+    "No subtitles? Add audio or video under Auto subtitles and press Create subtitles."
+   ],
+   "method": "The converter is our own small parser: it reads SRT and WebVTT cues (skipping NOTE and STYLE blocks) and ASS Dialogue lines, keeps \\k karaoke timings, and writes clean files back. Long subtitles are wrapped into balanced lines; when a cue still needs more than the allowed lines it is cut into several cues and the time is shared by characters (or by real word timings). Auto subtitles use Whisper with cross-attention word timestamps, then group words into cues at pauses, sentence ends and the length limits. Netflix-style limits (42 characters, 2 lines) are a common readability guideline, not a rule of every platform.",
+   "faq": [
+    [
+     "Is my file uploaded?",
+     "No. Converting happens in this page. For auto subtitles only the Whisper model is downloaded from Hugging Face; your audio stays on your device."
+    ],
+    [
+     "What does the frame-rate option do?",
+     "Subtitles timed for a 23.976 fps video drift on a 25 fps version (and the other way round). The option stretches every time by the exact ratio so they line up again."
+    ],
+    [
+     "Can it burn the subtitles into the video?",
+     "Not yet. Download the .srt or .vtt and add it in your video editor or on YouTube; ASS keeps styling and karaoke for players such as VLC or mpv."
+    ]
+   ],
+   "kw": "subtitle converter srt to vtt vtt to srt ass subtitles resync subtitles shift timing auto subtitles captions whisper karaoke"
+  },
+  "vi": {
+   "name": "Xưởng phụ đề: chuyển đổi, chỉnh giờ, tự tạo phụ đề",
+   "card": "Chuyển SRT, VTT, ASS, chỉnh lệch giờ, ngắt dòng dài, làm ASS karaoke hoặc tự tạo phụ đề bằng Whisper. Miễn phí, không tải lên.",
+   "title": "Chuyển đổi phụ đề & tự tạo phụ đề miễn phí (SRT, VTT, ASS)",
+   "h1": "Xưởng phụ đề",
+   "desc": "Chuyển SRT, WebVTT, ASS, dời hoặc khớp lại thời gian, ngắt dòng 42 ký tự, ASS karaoke và tự tạo phụ đề bằng Whisper. Miễn phí, ngay trong trình duyệt.",
+   "intro": "Dán hoặc mở file phụ đề, chọn định dạng xuất và chỉnh thời gian. Chưa có phụ đề? Thêm file âm thanh hoặc video, Whisper sẽ viết phụ đề khớp từng từ ngay trên máy bạn.",
+   "how": [
+    "Mở file .srt, .vtt hoặc .ass, hoặc dán phụ đề vào ô.",
+    "Chọn định dạng xuất: SRT, WebVTT hoặc ASS (tích Karaoke để tô sáng từng từ).",
+    "Chỉnh thời gian: dời theo giây và, nếu đổi tốc độ khung hình, chọn kiểu chuyển.",
+    "Giữ phụ đề dễ đọc: tối đa 42 ký tự và 2 dòng mỗi câu. Rồi tải về.",
+    "Chưa có phụ đề? Thêm âm thanh hoặc video ở mục Tự tạo phụ đề rồi bấm Tạo phụ đề."
+   ],
+   "method": "Bộ chuyển đổi là trình phân tích nhỏ do chúng tôi tự viết: đọc các đoạn SRT và WebVTT (bỏ qua khối NOTE, STYLE) và dòng Dialogue của ASS, giữ thời gian karaoke \\k, rồi ghi lại file sạch. Phụ đề dài được ngắt thành các dòng cân đối; nếu vẫn vượt số dòng cho phép, câu được tách thành nhiều câu và thời gian chia theo số ký tự (hoặc theo thời gian thật của từng từ). Tự tạo phụ đề dùng Whisper với mốc thời gian từng từ, rồi gom từ thành câu ở chỗ ngắt hơi, cuối câu và giới hạn độ dài. Giới hạn kiểu Netflix (42 ký tự, 2 dòng) là hướng dẫn dễ đọc phổ biến, không phải quy định của mọi nền tảng.",
+   "faq": [
+    [
+     "File của tôi có bị tải lên không?",
+     "Không. Việc chuyển đổi diễn ra ngay trong trang. Khi tự tạo phụ đề, chỉ mô hình Whisper được tải từ Hugging Face; âm thanh của bạn ở lại trên máy."
+    ],
+    [
+     "Tuỳ chọn tốc độ khung hình để làm gì?",
+     "Phụ đề canh cho video 23,976 khung hình/giây sẽ lệch dần trên bản 25 khung hình/giây (và ngược lại). Tuỳ chọn này kéo giãn mọi mốc thời gian theo đúng tỉ lệ để khớp lại."
+    ],
+    [
+     "Có ghép cứng phụ đề vào video được không?",
+     "Chưa. Hãy tải .srt hoặc .vtt rồi thêm trong phần mềm dựng phim hoặc trên YouTube; ASS giữ kiểu chữ và karaoke cho trình phát như VLC hay mpv."
+    ]
+   ],
+   "kw": "chuyển đổi phụ đề srt sang vtt vtt sang srt phụ đề ass chỉnh lệch phụ đề tự tạo phụ đề whisper karaoke subtitle converter"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_file": "Subtitle file (.srt, .vtt, .ass)",
+   "demo": "Try an example",
+   "f_in": "Subtitles in",
+   "in_ph": "Paste SRT, WebVTT or ASS here",
+   "f_fmt": "Output format",
+   "f_shift": "Shift (seconds, + later / − earlier)",
+   "f_fps": "Frame-rate fix",
+   "fps_none": "None",
+   "f_max": "Max characters per line",
+   "max_off": "Don't split",
+   "f_lines": "Max lines",
+   "f_kar": "Karaoke (ASS, word by word)",
+   "f_out": "Subtitles out",
+   "download": "Download",
+   "copy": "Copy",
+   "auto_h": "Auto subtitles from audio or video",
+   "auto_p": "Whisper listens on your device and writes subtitles timed to each word.",
+   "f_av": "Audio or video file",
+   "f_model": "Model",
+   "m_tiny": "Whisper tiny (fast, ~41 MB)",
+   "m_base": "Whisper base (more accurate, ~77 MB)",
+   "f_lang": "Spoken language",
+   "l_auto": "Detect automatically",
+   "go": "Create subtitles",
+   "none_found": "No subtitles found. Paste SRT, WebVTT or ASS.",
+   "count": "{n} subtitles · {from} → {to}",
+   "count_s": "{n} subtitles",
+   "demo1": "Hello and welcome, this is a short example.",
+   "demo2": "Change the format, shift the timing or try the karaoke style, then download the file.",
+   "reading": "Reading the file…",
+   "bad_file": "This file could not be read. Try MP3, WAV, M4A or MP4.",
+   "privacy": "Runs entirely in your browser. Auto subtitles use Whisper (OpenAI, MIT licence) through transformers.js; your files never leave your device."
+  },
+  "vi": {
+   "f_file": "File phụ đề (.srt, .vtt, .ass)",
+   "demo": "Thử ví dụ",
+   "f_in": "Phụ đề đầu vào",
+   "in_ph": "Dán SRT, WebVTT hoặc ASS vào đây",
+   "f_fmt": "Định dạng xuất",
+   "f_shift": "Dời giờ (giây, + trễ hơn / − sớm hơn)",
+   "f_fps": "Sửa tốc độ khung hình",
+   "fps_none": "Không",
+   "f_max": "Số ký tự tối đa mỗi dòng",
+   "max_off": "Không ngắt",
+   "f_lines": "Số dòng tối đa",
+   "f_kar": "Karaoke (ASS, từng từ)",
+   "f_out": "Phụ đề đầu ra",
+   "download": "Tải",
+   "copy": "Chép",
+   "auto_h": "Tự tạo phụ đề từ âm thanh hoặc video",
+   "auto_p": "Whisper nghe ngay trên máy bạn và viết phụ đề khớp thời gian từng từ.",
+   "f_av": "File âm thanh hoặc video",
+   "f_model": "Mô hình",
+   "m_tiny": "Whisper tiny (nhanh, ~41 MB)",
+   "m_base": "Whisper base (chính xác hơn, ~77 MB)",
+   "f_lang": "Ngôn ngữ nói",
+   "l_auto": "Tự nhận diện",
+   "go": "Tạo phụ đề",
+   "none_found": "Không tìm thấy phụ đề. Hãy dán SRT, WebVTT hoặc ASS.",
+   "count": "{n} câu phụ đề · {from} → {to}",
+   "count_s": "{n} câu phụ đề",
+   "demo1": "Xin chào, đây là một ví dụ ngắn.",
+   "demo2": "Đổi định dạng, dời thời gian hoặc thử kiểu karaoke, rồi tải file về.",
+   "reading": "Đang đọc file…",
+   "bad_file": "Không đọc được file này. Hãy thử MP3, WAV, M4A hoặc MP4.",
+   "privacy": "Chạy hoàn toàn trong trình duyệt. Tự tạo phụ đề dùng Whisper (OpenAI, giấy phép MIT) qua transformers.js; file của bạn không rời khỏi máy."
+  }
+ }
+}
