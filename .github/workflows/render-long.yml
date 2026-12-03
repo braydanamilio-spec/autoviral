@@ -172,7 +172,7 @@ jobs:
         with: { path: "~/.cache/huggingface", key: "qc-whisper-small-v1" }
       - uses: actions/download-artifact@v4
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng && pip install -q pillow faster-whisper numpy
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng && pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
       - name: QC gate POST-render (loudness, silence, ASR CER, subtitle sync, layout, frames, brand, thumbnail)
         run: |
           mkdir -p out/qc

@@ -1,0 +1,58 @@
+name: qc-tools-eval
+# Before/after numbers for the QC tooling (manual): PySceneDetect vs the ffmpeg splitter, qc_post score A/B (QC_SCENEDETECT=0/1),
+# CTC forced alignment (ALIGN=ctc, Apache-2.0 vi model) vs faster-whisper word times, and the VMAF transcode check.
+# Reads a finished render-long run's `long-<slug>-<lang>` artifact; changes nothing in the render path.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'render-long run id with the mp4 artifact', default: '47030255123' }
+      slug:   { description: 'video slug', default: 'context-windows' }
+      lang:   { description: 'language', default: 'vi' }
+permissions: { contents: read, actions: read }
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { SLUG: "${{ inputs.slug }}", LANG_: "${{ inputs.lang }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface", key: "qc-eval-hf-v1" }
+      - uses: actions/download-artifact@v4
+        with: { name: "long-${{ inputs.slug }}-${{ inputs.lang }}", path: out/long, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q pillow numpy scenedetect==0.7.3 opencv-python-headless transformers
+      - name: unit tests
+        run: python3 -W ignore tests/check_qc_scenes.py && python3 tests/check_align_ctc.py
+      - name: scenes, old splitter vs PySceneDetect
+        run: mkdir -p out/eval && python3 scripts/qc_scenes.py "out/long/$SLUG.$LANG_.mp4" --compare --json out/eval/cuts.json | tee out/eval/scenes.json
+      - name: qc_post score A/B (no ASR)
+        run: |
+          for sd in 0 1; do
+            QC_SCENEDETECT=$sd python3 scripts/qc_post.py "out/long/$SLUG.$LANG_.mp4" --no-asr --json "out/eval/qc-sd$sd.json" --cuts-json "out/eval/cuts-sd$sd.json" > "out/eval/qc-sd$sd.txt" || true
+            head -12 "out/eval/qc-sd$sd.txt"
+          done
+      - name: alignment, faster-whisper vs CTC
+        run: python3 scripts/eval_align.py "out/long/$SLUG.$LANG_.mp4" "out/long/$SLUG.$LANG_.words.json" --lang "$LANG_" --ctc --json out/eval/align.json | tail -40
+      - name: VMAF (warning only)
+        run: python3 scripts/qc_vmaf.py "out/long/$SLUG.$LANG_.mp4" --transcode --json out/eval/vmaf.json || true
+      - name: summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          def L(p):
+              try: return json.load(open(p))
+              except Exception: return None
+          print("## qc-tools-eval\n")
+          for p in ("out/eval/qc-sd0.json", "out/eval/qc-sd1.json"):
+              d = L(p); print("- %s: score %s, status %s, scenes %s" % (p, d and d.get("score"), d and d.get("status"), d and json.dumps(d.get("measurements", {}).get("scenes"))))
+          print("\n```\n%s\n%s\n%s\n```" % (json.dumps(L("out/eval/align.json"), ensure_ascii=False)[:3000], json.dumps(L("out/eval/vmaf.json")), open("out/eval/scenes.json").read()[-2500:] if os.path.exists("out/eval/scenes.json") else ""))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "qc-tools-eval-${{ inputs.slug }}-${{ inputs.lang }}", path: out/eval, retention-days: 14 }

@@ -43,7 +43,7 @@ jobs:
       matrix:
         include:
           - { name: workflows, cmd: 'python3 tests/check_workflows.py', pip: 'pyyaml', apt: '' }
-          - { name: qc,        cmd: 'python3 -W ignore tests/check_qc.py', pip: 'pillow numpy', apt: 'ffmpeg' }
+          - { name: qc,        cmd: 'python3 -W ignore tests/check_qc.py && python3 -W ignore tests/check_qc_scenes.py && python3 tests/check_align_ctc.py', pip: 'pillow numpy scenedetect==0.7.3 opencv-python-headless', apt: 'ffmpeg' }
           - { name: json,      cmd: 'python3 tests/check_json.py', pip: '', apt: '' }
           - { name: python,    cmd: 'bash tests/ci_run.sh python-check bash tests/check_python.sh', pip: 'pyflakes', apt: '' }
           - { name: shell,     cmd: 'bash tests/ci_run.sh shell-syntax bash tests/check_shell.sh', pip: 'shellcheck-py', apt: 'zsh' }

@@ -342,9 +342,21 @@ def frame_visual(im, sx=1.0):
     return m
 
 
+SCENES = {}   # last segmentation (qc_scenes): segments + detector info, reused by the pacing/duplicate checks and the cut-list export
+
+def scene_segments(path, dur):
+    """ffmpeg scene-score splitter, augmented with PySceneDetect's AdaptiveDetector when installed (qc_scenes)."""
+    segs = scene_times(path, dur); info = {"detector": "ffmpeg", "n": len(segs)}
+    try:
+        import qc_scenes
+        segs, info = qc_scenes.cuts(path, dur, segs)
+    except Exception as e: info["error"] = repr(e)
+    SCENES.clear(); SCENES.update(path=path, segs=segs, info=info)
+    return segs
+
 def visual_checks(path, dur, w, h, max_scenes=60):
     from PIL import Image
-    sx = w / 1920.0; segs = scene_times(path, dur)
+    sx = w / 1920.0; segs = scene_segments(path, dur)
     if len(segs) < 12: segs = [(dur * i / 40.0, dur * (i + 1) / 40.0) for i in range(40)]
     rows = []
     with tempfile.TemporaryDirectory() as td:
@@ -667,7 +679,18 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
         P = pacing(mp4, w, h)
         if P: pace_checks(c, P, critical, fix, meas)
         else: c.skip("pacing", 8, "could not decode frames")
-    except Exception as e: c.skip("pacing", 8, "pacing analysis failed: %r" % e)
+    except Exception as e: P = None; c.skip("pacing", 8, "pacing analysis failed: %r" % e)
+    try:   # scene list (PySceneDetect + ffmpeg): beat gaps, repeated and frozen scenes, cut list for the Shorts cutter (report only, no score)
+        import qc_scenes
+        segs = SCENES.get("segs") if SCENES.get("path") == mp4 else None
+        if segs is None: segs = scene_segments(mp4, dur)
+        beats = (P or {}).get("beats", []); hs = qc_scenes.hashes(mp4, segs, w)
+        dups = qc_scenes.duplicates(hs); frz = qc_scenes.frozen(segs, beats)
+        meas["scenes"] = dict(SCENES.get("info", {}), beats=qc_scenes.beat_stats(beats, dur), duplicates=dups[:8], frozen=frz[:8])
+        SCENES.update(hashes=hs, beats=beats)
+        if dups: fix("visual", "repeated scene (same picture) at %s s: change the visual or merge" % [(segs[i][0], segs[j][0]) for i, j, _d in dups[:5]])
+        if frz: fix("pacing", "frozen scene (no visual beat) at %s s: add a reveal/highlight every 2-3 s" % [(round(a, 1), round(b - a, 1)) for a, b in frz[:6]])
+    except Exception as e: meas["scenes"] = {"error": repr(e)}
 
     c = crit["frames"]
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-an", "-vf", "blackdetect=d=0.4:pix_th=0.12,freezedetect=n=-48dB:d=14", "-f", "null", "-"])
@@ -715,12 +738,12 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
 
 
 def main(argv):
-    o = {"script": None, "srt": None, "thumb": None, "words": None, "json": None, "model": "small", "thr": THRESHOLD, "asr": True, "short": False, "allow_incomplete": False}
+    o = {"script": None, "srt": None, "thumb": None, "words": None, "json": None, "cuts_json": None, "model": "small", "thr": THRESHOLD, "asr": True, "short": False, "allow_incomplete": False}
     files = []; i = 0
     while i < len(argv):
         a = argv[i]
-        if a in ("--script", "--srt", "--thumb", "--words", "--json", "--asr-model", "--threshold"):
-            k = {"--asr-model": "model", "--threshold": "thr"}.get(a, a[2:]); o[k] = float(argv[i + 1]) if a == "--threshold" else argv[i + 1]; i += 1
+        if a in ("--script", "--srt", "--thumb", "--words", "--json", "--cuts-json", "--asr-model", "--threshold"):
+            k = {"--asr-model": "model", "--threshold": "thr", "--cuts-json": "cuts_json"}.get(a, a[2:]); o[k] = float(argv[i + 1]) if a == "--threshold" else argv[i + 1]; i += 1
         elif a == "--no-asr": o["asr"] = False
         elif a == "--short": o["short"] = True
         elif a == "--allow-incomplete": o["allow_incomplete"] = True
@@ -738,6 +761,11 @@ def main(argv):
     for x in r["critical"]: print("   CRITICAL:", x)
     for x in r["fixes"]: print("   fix:", x)
     if o["json"]: json.dump(r, open(o["json"], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    cj = o.get("cuts_json") or (os.path.join(os.path.dirname(os.path.abspath(o["json"])), "cuts-" + slug_lang + ".json") if o["json"] else None)
+    if cj and SCENES.get("segs"):
+        try:
+            import qc_scenes; qc_scenes.export(cj, mp4, SCENES["segs"], SCENES.get("info", {}), SCENES.get("hashes"), SCENES.get("beats"))
+        except Exception as e: print("   cut list export failed: %r" % e)
     sm = os.environ.get("GITHUB_STEP_SUMMARY")
     if sm:
         with open(sm, "a", encoding="utf-8") as fh:
