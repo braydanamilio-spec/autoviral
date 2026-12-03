@@ -1,0 +1,33 @@
+name: fb-token-check
+# Weekly: debug_token on the 5 Facebook Page tokens. Fails (GitHub emails the owner) if any token is
+# invalid, missing, or expires within 14 days. Prints only is_valid / expires_at==0 per page, never values.
+# Fix: docs/FACEBOOK-TOKENS.md (owner pastes FB_USER_TOKEN, then scripts/fb_tokens_refresh.py).
+on:
+  schedule:
+    - cron: "41 6 * * 1"   # Mondays 06:41 UTC
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FB_APP_ID: ${{ secrets.FB_APP_ID }}
+      FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+      FB_PAGE_ID_PT_BR: ${{ secrets.FB_PAGE_ID_PT_BR }}
+      FB_PAGE_ID_EN: ${{ secrets.FB_PAGE_ID_EN }}
+      FB_PAGE_ID_DE: ${{ secrets.FB_PAGE_ID_DE }}
+      FB_PAGE_ID_FR: ${{ secrets.FB_PAGE_ID_FR }}
+      FB_PAGE_ID_VI: ${{ secrets.FB_PAGE_ID_VI }}
+      FB_PAGE_TOKEN_PT_BR: ${{ secrets.FB_PAGE_TOKEN_PT_BR }}
+      FB_PAGE_TOKEN_EN: ${{ secrets.FB_PAGE_TOKEN_EN }}
+      FB_PAGE_TOKEN_DE: ${{ secrets.FB_PAGE_TOKEN_DE }}
+      FB_PAGE_TOKEN_FR: ${{ secrets.FB_PAGE_TOKEN_FR }}
+      FB_PAGE_TOKEN_VI: ${{ secrets.FB_PAGE_TOKEN_VI }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: debug_token per page
+        run: python3 scripts/fb_tokens_refresh.py --check --warn-days 14
+      - name: summary on failure
+        if: failure()
+        run: echo "### Facebook Page token(s) invalid or expiring — follow docs/FACEBOOK-TOKENS.md" >> "$GITHUB_STEP_SUMMARY"
