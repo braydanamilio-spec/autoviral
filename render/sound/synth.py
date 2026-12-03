@@ -10,7 +10,7 @@ import numpy as np
 SR = 44100
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "assets", "sfx"))
-VERSION = 4   # bump when the synthesis changes (invalidates caches)
+VERSION = 5   # bump when the synthesis changes (invalidates caches)
 
 # ---- per-channel palette: key (root midi), bpm, 4 chords (2 bars each) as (root offset, voicing semitones above root), pluck scale, variants ----
 PALETTE = {
@@ -79,15 +79,15 @@ def music_loop(lang, variant="a", seed=None):
     for ci, (off, voicing) in enumerate(P["chords"]):
         t0 = int(ci * chord_len * SR); nl = int((chord_len + 2.5) * SR)       # tail rings into next chord (wraps)
         t = np.arange(nl) / SR; e = np.minimum(t / 1.6, 1.0) * np.clip((chord_len + 2.5 - t) / 2.0, 0, 1)   # slow swell in, long release
-        for k, semi in enumerate(voicing):
+        for k, semi in enumerate(voicing[:4]):   # v5: max 4 notes, warm
             m = P["root"] + off + semi - (12 if semi < 3 else 0)
             for side, buf in ((0, L), (1, R)):
                 det = 1 + (0.0009 if side else -0.0009) * (1 + 0.3 * k)
                 f = mtof(m) * det; ph = rng.random() * 2 * np.pi
                 # soft saw-ish: harmonics 1..6 with 1/n^1.5 roll-off; slow tremolo for movement
-                sig = sum(np.sin(2 * np.pi * f * h * t + ph * h) / h ** 1.5 for h in range(1, 7))
+                sig = sum(np.sin(2 * np.pi * f * h * t + ph * h) / h ** 2.2 for h in range(1, 6))
                 sig *= 1 + 0.06 * np.sin(2 * np.pi * (0.11 + 0.03 * k) * t + ph)
-                _wrap_add(buf, t0, sig * e * (0.55 / len(voicing)))
+                _wrap_add(buf, t0, sig * e * (0.55 / min(4, len(voicing))))
         # sub bass: root sine two octaves under the chord root
         fs = mtof(P["root"] + off - 24); ts = np.arange(int(chord_len * SR) + int(1.2 * SR)) / SR
         es = np.minimum(ts / 0.8, 1) * np.clip((chord_len + 1.2 - ts) / 1.2, 0, 1)
@@ -109,10 +109,10 @@ def music_loop(lang, variant="a", seed=None):
         for k in range(1, 5):
             a += np.roll(pl_R, d * k) * 0.42 ** k; b += np.roll(pl_L, d * k) * 0.42 ** k
         pl_L, pl_R = a, b
-    pads = [lowpass(L, 1500, 2), lowpass(R, 1500, 2)]
+    pads = [lowpass(L, 1100, 2), lowpass(R, 1100, 2)]
     out = []
     for p, pl in zip(pads, (pl_L, pl_R)):
-        x = p + lowpass(sub, 140, 2) * 0.9 + highpass(pl, 700, 2) * 0.8
+        x = p + lowpass(sub, 140, 2) * 0.9                            # v5: plucks removed (no percussive notes under speech)
         x = highpass(x, 38, 2); x = peak_eq(x, 2200, -6.0, 1.6)      # carve the speech-intelligibility pocket (1-4 kHz)
         x = peak_eq(x, 350, -2.0, 1.0); x = lowpass(x, 9000, 2)
         out.append(x)
@@ -187,6 +187,18 @@ def sfx_swell(seed=6, dur=1.0):
     x *= np.clip((dur - t) / 0.04, 0, 1); x = lowpass(x, 4800, 2)
     return x / (np.max(np.abs(x)) + 1e-9) * 0.7
 
+def sfx_chapter(lang, seed=7, dur=0.42):
+    """v5 chapter transition: soft tonal swell in the channel's key (root, fifth, ninth of chord 1) + a breath of noise,
+    raised-cosine attack 0.16 s (no transient), 0.26 s decay, low-passed 4.5 kHz (3rd order) => blends with the bed, little 3-8 kHz energy."""
+    P = PALETTE[lang]; n = int(dur * SR); t = np.arange(n) / SR; a = 0.16
+    env = np.where(t < a, 0.5 - 0.5 * np.cos(np.pi * t / a), np.exp(-(t - a) * 9.0)) * np.clip((dur - t) / 0.05, 0, 1)
+    x = np.zeros(n)
+    for semi, g in ((0, 1.0), (7, 0.7), (14, 0.45)):
+        f = mtof(P["root"] + 12 + semi); x += g * (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t))
+    air = bandpass(_noise(n, seed), 400, 2500, 2) * 0.25
+    x = lowpass((x / 2.2 + air) * env, 4500, 3); x = highpass(x, 120, 2)
+    return x / (np.max(np.abs(x)) + 1e-9) * 0.7
+
 def sfx_all():
     return {"whoosh": sfx_whoosh(), "whoosh_down": sfx_whoosh(11, 0.45, up=False), "tick": sfx_tick(), "riser": sfx_riser(), "hit": sfx_hit(), "thump": sfx_thump(), "swell": sfx_swell()}
 
@@ -208,7 +220,8 @@ def build(out=OUT, force=False, quiet=False):
             fn = f"music_{lang}_{var}.wav"; x = music_loop(lang, var); x = dither(x, seed_of("dither", lang, var)); p = os.path.join(out, fn); to_wav(p, x)
             files[fn] = dict(kind="music", lang=lang, variant=var, seconds=round(x.shape[1] / SR, 3), bpm=PALETTE[lang]["bpm"], lufs=lufs_of(p), palette=PALETTE[lang]["note"])
             if not quiet: print("music", fn, files[fn]["seconds"], "s", files[fn]["lufs"], "LUFS")
-    for name, x in sfx_all().items():
+    allsfx = dict(sfx_all(), **{f"chapter_{l}": sfx_chapter(l) for l in PALETTE})
+    for name, x in allsfx.items():
         fn = f"sfx_{name}.wav"; p = os.path.join(out, fn); to_wav(p, x)
         files[fn] = dict(kind="sfx", seconds=round(len(x) / SR, 3), peak=round(float(np.max(np.abs(x))), 3))
         if not quiet: print("sfx", fn, files[fn]["seconds"], "s")

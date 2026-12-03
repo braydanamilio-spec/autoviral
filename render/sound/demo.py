@@ -23,18 +23,18 @@ def decode(p):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True)
     return np.frombuffer(r.stdout, dtype="<f4").astype(np.float64)
 
-def build_timeline(lang):
-    """-> voice (mono), items (scene dicts like render_long.flatten), starts. Chapter card (1.6 s, short voiced title stand-in = silence here) between hook and body."""
+def build_timeline(lang, seconds=30.0):
+    """~30-s sample with two chapter changes, like render_long: scene -> chapter card (voiced title, here the first 1.8 s of the next clip) -> scene ..."""
     parts, items, starts, t = [], [], [], 0.0
     def add(x, sc):
         nonlocal t
-        starts.append(t); items.append(sc); parts.append(x); t += len(x) / SR
-    for i, rel in enumerate(CLIPS[lang]):
-        x = decode(os.path.join(REPO, rel)); x = x[:int(min(len(x), 10.5 * SR))]
-        if i == 1: add(np.zeros(int(1.6 * SR)), {"v": "chapter"})
-        sc = {"v": KINDS[i]}
-        if KINDS[i] == "points": sc["items"] = ["a", "b", "c"]
-        add(np.concatenate([x, np.zeros(int(PAD * SR))]), sc)
+        starts.append(t); items.append(sc); parts.append(np.concatenate([x, np.zeros(int(PAD * SR))])); t += len(parts[-1]) / SR
+    clips = [decode(os.path.join(REPO, rel)) for rel in CLIPS[lang][:3]]
+    lens = [9.0, 8.0, 7.0]
+    for i, x in enumerate(clips):
+        if i:
+            card = x[:int(1.8 * SR)].copy(); card[-int(0.15 * SR):] *= np.linspace(1, 0, int(0.15 * SR)); add(card, {"v": "chapter"})
+        add(x[:int(min(len(x), lens[i] * SR))], {"v": KINDS[i]})
     return np.concatenate(parts), items, starts
 
 def main(a):

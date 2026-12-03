@@ -15,13 +15,15 @@ python3 render/sound/demo.py [--langs vi,en,pt-BR]            # A/B demos in out
 ```
 `--sound` runs `mix.apply_to_video()` after the mp4 is built: it decodes the voice from the mp4, mixes, normalises, and remuxes (video stream copied, nothing re-encoded). Writes `<video>.sound.json` (sidecar) which `scripts/qc_post.py` reads. Per-script option: `"sound_variant": "b"` (alternate bed arrangement). Needs `numpy` (render job installs it); without `--sound` nothing changes and numpy is not imported.
 
-## Design rules
-1. **Speech first.** Music bed sits ~13.5 dB under the voice (about -29.5 LUFS when the voice is -16), and is **sidechain-ducked 16 dB** (v2, 2026-12-03, after CI run 46999731173 showed CER 10.6% vs voice-only pass at -10 dB) while anyone speaks (speech mask = 50-ms RMS within 28 dB of the speech level, closed over word gaps < 350 ms to avoid pumping, 60 ms lookahead, 70 ms attack / 450 ms release). So the bed is really heard only in pauses, chapter cards, intro and outro: measured voice-to-bed ratio ~30-31 dB during speech.
-2. **No melody.** Slow pad (detuned soft saws, low-passed 1.5 kHz) + sub root + a few sparse sine plucks in pentatonic colour tones at octave 6 with a ping-pong delay (no more than ~28% of 8th-note steps, never two in a row). The 1-4 kHz speech-intelligibility pocket is cut -6 dB. 8-bar seamless loop (circular rendering + circular FFT filters), tiled, 1.5 s fade-in, 3 s fade-out.
-3. **SFX are seasoning, not events.** Soft whoosh on cuts (at most one per 6 s, preferably in the 0.5 s pad between scenes: the mixer searches +-offsets for the quietest voice window), tick per bullet row (points/flow), soft hit on a `stat` number, low thump + riser into a chapter card, reverse swell at second 0. Target <= 1 SFX per 2.5 s on average.
-4. **Never over speech (v2).** Every SFX except the 1-s intro swell is placed only in a pause (mixer searches -0.6..+0.2 s around the cut); if no pause fits it is dropped and logged, never forced. Whoosh 0.45 s and riser 0.9 s fit the 0.5 s scene pad. QC still requires >= 12 dB margin.
-5. **Loudness.** Final integrated -16 LUFS (two-pass linear loudnorm, TP target -2.0 then verified after AAC encode, retried at lower TP if > -1.5), no clipping.
-6. **Deterministic.** All randomness is `numpy.random.default_rng(sha256(...))`; same lang/variant/slug -> same audio.
+## Design rules (v5, 2026-12-03, after the owner listened: "transitions not harmonious, not easy on the ear")
+1. **Speech first.** Bed ~13.5 dB under the voice (about -29.5 LUFS at -16), **sidechain-ducked 16 dB** while anyone speaks (mask = 50-ms RMS within 28 dB of the speech level, closed over gaps < 350 ms, 60 ms lookahead, 70 ms attack / 450 ms release). Voice-to-bed ratio during speech ~30 dB; the bed is really heard only in pauses, chapter cards, intro, outro.
+2. **Warm pad, few notes, no rhythm.** Max 4 notes per chord, soft harmonics (1/n^2.2), low-passed 1.1 kHz, sub root, faint air. No plucks, no percussion, no melody. 1-4 kHz speech pocket cut -6 dB. Seamless 8-bar loop; **2-s raised-cosine fade in/out**.
+3. **Sound only at chapter changes.** One soft tonal swell per chapter card (6-7 per video), in the **bed's key** (root, fifth, ninth of chord 1), 0.42 s, raised-cosine attack 160 ms (no transient), low-passed 4.5 kHz. Nothing on in-chapter cuts or visual beats (visuals change every 2-3 s; sound must stay calm). Shorts (no chapters) = bed only.
+4. **Never on a syllable.** The swell must fit entirely in the pause before the card's sentence (voice < speech level - 26 dB over the swell and 40 ms after it). No pause => dropped and logged, never forced.
+5. **Level.** Swell momentary loudness = voice LUFS - 10 (=> -26 LUFS, owner range -24..-28).
+6. **Harshness metric.** 3-8 kHz power of the SFX (where active) minus 3-8 kHz power of speech: limit -15 dB (critical above -10). Current swell: -19 to -22 dB.
+7. **Loudness.** Final -16 LUFS (two-pass linear loudnorm, TP target -2.5, limiter, verified after AAC; > -1.5 dBTP after 3 passes = hard error, no file written).
+8. **Deterministic.** All randomness seeded by sha256 of (lang, variant, slug).
 
 ## Per-channel palette (key / tempo / mood; variant `a` default, `b` = different pluck pattern)
 | channel | key + chords | bpm | colour |
@@ -33,22 +35,21 @@ python3 render/sound/demo.py [--langs vi,en,pt-BR]            # A/B demos in out
 | vi | G pentatonic-major: Gmaj9 - Em7 - Cmaj9 - D6/9 | 68 | light, friendly |
 Loops are 24-29 s; repetition is masked by ducking and fades. Tune by editing `PALETTE` in `synth.py`, bump `VERSION`.
 
-## Event map (`mix.events_from_scenes`)
-| scene | SFX |
+## Event map (`mix.events_from_scenes`, v5)
+| scene | sound |
 |---|---|
-| video start | `swell` (1 s reverse swell into the hook) |
-| chapter card | `riser` ending at the card + `thump` |
-| `stat` | `hit` 0.25 s in (the key number) |
-| `points` / `flow` | `tick` per row (max 5, 0.32 s apart) + whoosh if due |
-| other cuts | `whoosh` / `whoosh_down` alternating, >= 6 s apart |
-Short-form uses the same rule set from `S["scenes"]` (cuts only; whooshes rate-limited).
+| chapter card | `chapter` swell (sfx_chapter_<lang>.wav), ending at the card, in the pause |
+| everything else | nothing (the bed carries continuity) |
+Legacy generators (whoosh/tick/riser/hit/thump/swell) remain in `synth.py` but are not used.
 
 ## QC (scripts/qc_post.py, applied only when `<video>.sound.json` exists)
-Audio-mix checks are shown in the **loudness** criterion (weight 0 each) and their mean is a **multiplier <= 1** on that criterion, so a bad mix can only lower the score; 92 is not relaxed and voice-only videos are untouched. Checks: sidecar matches this mp4; music/voice ratio during speech 16-36 dB; bed audible in pauses (> -70 dBFS) and 8-36 dB under speech level (re-measured from the mp4); ducking <= -8 dB; SFX >= 12 dB under local speech and no SFX window creating a new loudest peak (re-measured); density <= 1 per 2.5 s; no clipping; mixed true peak <= -1.5 dBTP (critical). Criticals: not ducked, SFX over speech, ratio outside 10-40 dB, clipping, wrong sidecar. Honest limit: stems are not kept, so ratio/ducking/margin come from the mixer's sidecar; the mp4 re-measurements guard against the obvious lies. ASR CER (existing check) still runs on the mixed audio.
+Audio-mix checks are shown in the **loudness** criterion (weight 0 each) and their mean is a **multiplier <= 1** on that criterion, so a bad mix can only lower the score; 92 is not relaxed and voice-only videos are untouched. Checks: sidecar matches this mp4; music/voice ratio during speech 16-36 dB; bed audible in pauses (> -70 dBFS) and 8-36 dB under speech level (re-measured from the mp4); ducking <= -8 dB; SFX harshness (3-8 kHz vs speech, stems + re-measured from the mp4 in the SFX windows) <= -15 dB (critical > -10); SFX >= 12 dB under local speech and no SFX window creating a new loudest peak (re-measured); density <= 1 per 2.5 s; no clipping; mixed true peak <= -1.5 dBTP (critical). Criticals: not ducked, SFX over speech, ratio outside 10-40 dB, clipping, wrong sidecar. Honest limit: stems are not kept, so ratio/ducking/margin come from the mixer's sidecar; the mp4 re-measurements guard against the obvious lies. ASR CER (existing check) still runs on the mixed audio.
 Tests: `python3 -W ignore tests/check_qc.py` (class `SoundMix`, needs numpy).
 
-## Evidence (demo files, real voice samples vi/en/pt-BR, 2026-12-02)
-v1: final -16.0 LUFS, TP -3.9 to -4.5 dBTP, duck -9.8 dB, voice/bed 23 dB. v2 (2026-12-03): -16.0 LUFS, TP -4.1 to -5.0 dBTP, duck -15.7 dB, voice/bed 30-31 dB, 3-5 SFX kept per 40 s (rest dropped: no pause), min margin 15 dB. Intelligibility: faster-whisper `small` transcript of mixed vs voice-only differs 0% (en), 0.9% (pt-BR), 3.3% (vi, 6 of 180 chars: one word variant) - i.e. not worse than ASR noise; the real CER-vs-script gate stays in qc_post on full renders.
+## Evidence
+- v1 (2026-12-02): 78 SFX on a full video; CI run 46999731173 POST 92.4, CER 10.6% (> 10%) vs voice-only pass.
+- v5 (2026-12-03), 30-s samples vi/en/pt-BR (two chapter changes each): -16.0 LUFS, TP -4.7 to -5.1 dBTP, duck -15.6 dB, voice/bed 29.5-30.9 dB, 2/2 swells placed, harshness -18.7 to -22.4 dB (mp4 re-measure agrees within 0.6 dB).
+- ASR (faster-whisper small, qc_post settings: greedy beam 1): en/pt-BR identical word count mixed vs voice-only. vi demo: greedy decoding stops at 8.9 s on BOTH the mixed file and a pass-through with music at -90 dB and no SFX, i.e. the mixer chain alone (one more AAC generation) flips Whisper's greedy decoder on a demo with a repeated sentence; with beam 5 both files transcribe fully. Conclusion: CER differences of ~1 point are within ASR decoding noise; suggestion for qc-gate: beam_size=5 for the CER check.
 
 ## Open questions for the owner
 Approve default-on per channel? Louder bed (`music_rel` -12 -> -9)? Per-channel opt-in first (suggest: one `vi` video A/B on the channel)?

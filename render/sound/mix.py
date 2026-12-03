@@ -13,7 +13,9 @@ from synth import SR, to_wav, read_wav
 
 DEFAULTS = dict(music_rel=-13.5,       # un-ducked music loudness vs voice integrated LUFS (voice -16 => music ~ -29.5 LUFS); v2: -1.5 dB (+6 dB deeper duck =~ -7.5 dB under speech) after CI run 46999731173 (CER 10.6%)
                 duck_db=-16.0,         # music reduction while someone speaks (v2: -10 -> -16 dB, bed ~ -46 LUFS under speech)
-                sfx_margin=14.0,       # SFX 50-ms RMS stays this many dB under the local voice level
+                sfx_margin=14.0,       # (legacy) SFX margin under speech
+                sfx_rel_lufs=-10.0,    # v5: SFX momentary loudness = voice LUFS - 10 (=> -26 LUFS; owner range -24..-28)
+                harsh_max_db=-15.0,    # v5: SFX 3-8 kHz power vs speech 3-8 kHz power; above = blocked
                 sfx_gap_boost=4.0,     # SFX may be this much louder in pauses
                 min_margin=12.0,       # QC floor (events that overlap speech)
                 target_lufs=-16.0, target_tp=-2.5,   # encode TP target leaves room for AAC overshoot (final must be <= -1.5)
@@ -54,57 +56,46 @@ def lufs_measure(path_or_wav):
 
 # ---------------------------------------------------------------- events
 def events_from_scenes(items, starts, durs=None):
-    """items: scene dicts ('v' = scene template; chapter cards have v='chapter'); starts: scene start seconds. -> [{t, kind, scene}]
-    Rules (docs/SOUND-DESIGN.md): swell at 0; riser+thump on chapter cards; hit on stat; ticks on points/flow rows; one soft whoosh on other cuts, never > 1 per 6 s."""
-    ev = [dict(t=0.0, kind="swell", scene=0)]; last_w = -99.0; flip = 0
+    """v5 (owner feedback 2026-12-03 "not harmonious"): ONLY chapter changes get a sound - one soft tonal swell in the bed's key,
+    ending at the cut, placed in the pause before the sentence. No SFX on in-chapter cuts/beats (visuals change every 2-3 s).
+    Shorts (no chapter cards) => bed only."""
+    ev = []
     for i, (sc, t0) in enumerate(zip(items, starts)):
-        if i == 0: continue
-        v = sc.get("v") or (sc.get("visual") if isinstance(sc.get("visual"), str) else (sc.get("visual") or {}).get("type")) or ""
-        if v == "chapter":
-            ev.append(dict(t=t0 - 0.9, kind="riser", scene=i)); ev.append(dict(t=t0 + 0.03, kind="thump", scene=i)); last_w = t0
-        elif v == "stat": ev.append(dict(t=t0 + 0.25, kind="hit", scene=i))
-        elif v in ("points", "flow"):
-            n = min(len(sc.get("items") or sc.get("nodes") or []), 5)
-            for k in range(n): ev.append(dict(t=t0 + 0.55 + 0.32 * k, kind="tick", scene=i))
-            if t0 - last_w >= 6.0: ev.append(dict(t=t0 - 0.45, kind="whoosh", scene=i)); last_w = t0
-        elif t0 - last_w >= 6.0:
-            ev.append(dict(t=t0 - 0.45, kind="whoosh_down" if flip else "whoosh", scene=i)); flip ^= 1; last_w = t0
-    return sorted(ev, key=lambda e: e["t"])
+        if i and sc.get("v") == "chapter": ev.append(dict(t=t0 - 0.46, kind="chapter", scene=i))
+    return ev
 
 # ---------------------------------------------------------------- mixing
 def _sfx_curve(x):
     return float(np.max(frames_db(x)))
 
-def place_sfx(voice, vdb, ref, events, assets, P, total):
-    """Choose a time offset per event that keeps SFX >= sfx_margin below the local voice level (50-ms RMS); returns (track, report)."""
-    track = np.zeros(len(voice)); rep = []; last_t = -9.0
+def place_sfx(voice, vdb, ref, events, assets, P, total, vl=-16.0):
+    """Every SFX sits entirely in a pause (voice < speech level - 26 dB over the SFX and 40 ms after it, so it never touches the first syllable);
+    otherwise it is dropped and logged. Level: momentary (400 ms) loudness ~ voice LUFS - 10 (=> -26 LUFS at -16)."""
+    track = np.zeros(len(voice)); rep = []
     for ev in sorted(events, key=lambda e: e["t"]):
         name = ev["kind"]; x = assets.get(name)
         if x is None: continue
-        u_db = _sfx_curve(x); dur = len(x) / SR
-        offs = [0.0] if name == "swell" else [o * 0.04 for o in range(-15, 6)]      # search a pause near the cut
-        if name == "riser": offs = [o * 0.1 for o in range(-6, 7)]
-        best = None
-        for o in offs:
+        dur = len(x) / SR; best = None
+        for o in [k * 0.02 for k in range(-30, 6)]:
             t0 = ev["t"] + o
-            if t0 < 0 or t0 + dur > total + 0.2: continue
-            a, b = max(0, int(t0 * 100) - 4), int((t0 + dur) * 100) + 1     # frames (50 ms windows) that overlap the SFX
+            if t0 < 0 or t0 + dur > total: continue
+            a, b = max(0, int(t0 * 100) - 2), int((t0 + dur + 0.04) * 100) - 3     # 50-ms frames fully inside [t0, end + 40 ms]
             vmax = float(np.max(vdb[a:b])) if b > a else -90.0
-            speaking = vmax > ref - 30
-            tgt = ref - P["sfx_margin"] + (0 if speaking else P["sfx_gap_boost"])
-            if speaking: tgt = min(tgt, vmax - P["sfx_margin"]) if name == "swell" else -999.0   # v2: only the 1-s intro swell may sit under speech; every other SFX goes in a pause or is dropped
-            score = tgt - 3.0 * abs(o)
-            if best is None or score > best[0]: best = (score, t0, tgt, vmax, o)
-        if best is None: rep.append(dict(t=round(ev["t"], 3), kind=name, dropped="outside timeline")); continue
-        _, t0, tgt, vmax, o = best
-        if tgt < ref - 27: rep.append(dict(t=round(ev["t"], 3), kind=name, dropped="no pause free of speech near this cut")); continue
-        if name in ("tick", "whoosh", "whoosh_down", "hit") and t0 - last_t < P["min_sfx_gap"] and name != "tick": rep.append(dict(t=round(t0, 3), kind=name, dropped="min spacing")); continue
-        g = 10 ** ((tgt - u_db) / 20.0); s0 = int(round(t0 * SR)); seg = x[:max(0, len(track) - s0)] * g
-        track[s0:s0 + len(seg)] += seg; last_t = t0
-        sdb = frames_db(seg); a, b = max(0, int(t0 * 100) - 4), int((t0 + len(x) / SR) * 100) + 1
-        rep.append(dict(t=round(t0, 3), kind=name, sfx_rms50_db=round(float(np.max(sdb)), 1), voice_win_max_db=round(float(np.max(vdb[a:b])) if b > a else -90.0, 1),
-                        margin_db=round((float(np.max(vdb[a:b])) if vmax > ref - 30 else ref) - float(np.max(sdb)), 1), in_speech=bool(vmax > ref - 30)))
+            if vmax <= ref - 26 and (best is None or abs(o) < abs(best[1] - ev["t"])): best = (vmax, t0)
+        if best is None: rep.append(dict(t=round(ev["t"], 3), kind=name, dropped="no pause before the sentence")); continue
+        vmax, t0 = best
+        w = int(0.4 * SR); mom = max(np.sqrt(np.mean(x[i:i + w] ** 2)) for i in range(0, max(1, len(x) - w + 1), 441)) if len(x) > w else np.sqrt(np.mean(x ** 2))
+        tgt_rms_db = vl + P["sfx_rel_lufs"] - 3.0 + 0.691        # mono in both channels (+3 LU), LUFS ~ RMS - 0.691 for mid-band sound
+        g = 10 ** ((tgt_rms_db - 20 * np.log10(mom + 1e-12)) / 20.0)
+        s0 = int(round(t0 * SR)); seg = x[:max(0, len(track) - s0)] * g; track[s0:s0 + len(seg)] += seg
+        sdb = frames_db(seg); a, b = max(0, int(t0 * 100) - 4), int((t0 + dur) * 100) + 1
+        rep.append(dict(t=round(t0, 3), kind=name, sfx_rms50_db=round(float(np.max(sdb)), 1), voice_win_max_db=round(vmax, 1),
+                        pause_margin_db=round(ref - float(np.max(sdb)), 1), in_speech=False, sfx_lufs_est=round(vl + P["sfx_rel_lufs"], 1)))
     return track, rep
+
+def band(x, lo=3000.0, hi=8000.0):
+    """x band-passed to lo-hi Hz (zero-phase FFT, 4th order)."""
+    return synth.bandpass(x, lo, hi, 4)
 
 def mix_tracks(voice, lang, events, variant="a", seed=0, P=None, voice_lufs=None, assets_dir=None):
     """voice: mono float at 44.1 kHz. -> stereo mix (before final loudnorm) + report dict."""
@@ -119,10 +110,14 @@ def mix_tracks(voice, lang, events, variant="a", seed=0, P=None, voice_lufs=None
     vl = voice_lufs if voice_lufs is not None else -16.0
     mg = 10 ** ((vl + P["music_rel"] - mf) / 20.0)
     gain, amt = smooth_gain(mask, P["duck_db"]); gi = np.interp(np.arange(N) / SR, np.arange(len(gain)) / 100.0 + 0.025, gain)
-    fade = np.minimum(1.0, np.arange(N) / (SR * 1.5)) * np.minimum(1.0, (N - np.arange(N)) / (SR * 3.0)); fade = np.clip(fade, 0, 1) ** 1.5
+    fade = np.minimum(1.0, np.arange(N) / (SR * 2.0)) * np.minimum(1.0, (N - np.arange(N)) / (SR * 2.0)); fade = 0.5 - 0.5 * np.cos(np.pi * np.clip(fade, 0, 1))   # 2-s raised-cosine fades
     music = m * mg * gi * fade
-    assets = {k: read_wav(os.path.join(ad, f"sfx_{k}.wav")) for k in ("whoosh", "whoosh_down", "tick", "riser", "hit", "thump", "swell")}
-    sfx, ev_rep = place_sfx(voice, vdb, ref, events, assets, P, total)
+    assets = {"chapter": read_wav(os.path.join(ad, f"sfx_chapter_{lang}.wav"))}
+    sfx, ev_rep = place_sfx(voice, vdb, ref, events, assets, P, total, vl)
+    harsh = None
+    if np.any(sfx):                                        # harshness: SFX 3-8 kHz power (where active) vs voice 3-8 kHz power during speech
+        sb, vb = band(sfx), band(voice); act = np.abs(sfx) > 1e-4; spm = np.repeat(mask, 441)[:N]; spm = np.pad(spm, (0, N - len(spm)))
+        harsh = round(float(10 * np.log10(np.mean(sb[act] ** 2) + 1e-15) - 10 * np.log10(np.mean(vb[spm] ** 2) + 1e-15)), 1)
     mixed = np.stack([voice + music[0] + sfx, voice + music[1] + sfx])
     # measurements used by QC (sidecar)
     bed_db = frames_db(music.mean(axis=0)); sp = mask[:len(bed_db)]; gp = ~sp
@@ -133,7 +128,7 @@ def mix_tracks(voice, lang, events, variant="a", seed=0, P=None, voice_lufs=None
                music_base_lufs_target=round(vl + P["music_rel"], 1), duck_depth_db=round(duck_depth, 1), speech_share=round(float(mask.mean()), 3),
                voice_to_bed_ratio_db=None if ratio_speech is None else round(ratio_speech, 1), events=ev_rep,
                sfx_count=sum(1 for e in ev_rep if "dropped" not in e), sfx_dropped=sum(1 for e in ev_rep if "dropped" in e),
-               min_margin_db=min([e["margin_db"] for e in ev_rep if "margin_db" in e and e.get("in_speech")] or [99.0]), duration=round(total, 2))
+               harshness_db=harsh, harsh_max_db=P["harsh_max_db"], min_margin_db=min([e["margin_db"] for e in ev_rep if "margin_db" in e] or [99.0]), sfx_in_speech=sum(1 for e in ev_rep if e.get("in_speech")), duration=round(total, 2))
     return mixed, rep
 
 # ---------------------------------------------------------------- loudness + mux
