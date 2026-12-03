@@ -17,6 +17,8 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML,
 SKIP_DIRS = ("admin", "pagefind")
 SKIP_HOST = re.compile(r"(^|\.)(aistepguide\.com|localhost|example\.(com|org))$")
 DEAD = {404, 410}
+# share intents (reddit submit, x/twitter intent, facebook sharer, ...) are not citations and always bot-block
+SHARE = re.compile(r"reddit\.com/submit|(twitter|x)\.com/intent/|facebook\.com/sharer|linkedin\.com/sharing|wa\.me/\?|t\.me/share|telegram\.me/share|pinterest\.com/pin/create|news\.ycombinator\.com/submitlink")
 
 
 class Links(html.parser.HTMLParser):
@@ -45,7 +47,7 @@ def collect(root):
             except Exception: continue
             for u, tgt, rel_, inbody in p.out:
                 host = urllib.request.urlparse(u).hostname or ""
-                if not host or SKIP_HOST.search(host): continue
+                if not host or SKIP_HOST.search(host) or SHARE.search(u): continue
                 where[u].add(page)
                 if inbody and tgt == "_blank" and "noopener" not in rel_: lint.append((page, u, "target=_blank without rel=noopener"))
                 if inbody and "nofollow" in rel_: lint.append((page, u, "rel=nofollow on an editorial citation"))
@@ -88,7 +90,13 @@ def main():
     with cf.ThreadPoolExecutor(4) as ex:
         for u, code, note in ex.map(check, urls): res[u] = (code, note)
     dead = [u for u, (c, _) in res.items() if c in DEAD or c == -1]
-    warn = [u for u, (c, _) in res.items() if u not in dead and (c in (403, 429) or c >= 500 or c == -2)]
+    # a 404 from a host whose HOME page also 404s = the site blocks bots (e.g. ftc.gov), not a dead link -> warning
+    homes = {}
+    for u in [u for u in dead if res[u][0] in DEAD]:
+        p = urllib.request.urlparse(u); h = "%s://%s/" % (p.scheme, p.netloc)
+        if h not in homes: homes[h] = check(h)[1]
+        if homes[h] in DEAD: res[u] = (res[u][0], "%d (host home also %d: bot-blocked, verify by hand)" % (res[u][0], homes[h])); dead.remove(u)
+    warn = [u for u, (c, _) in res.items() if u not in dead and (c in DEAD or c in (403, 429) or c >= 500 or c == -2)]
     L = ["### External links (weekly)", "", "%d unique outbound links on %d pages · **%d dead** · %d warnings (bot-blocked / timeout / 5xx) · %d rel lint" %
          (len(urls), len({p for s in where.values() for p in s}), len(dead), len(warn), len(lint)), ""]
     if dead:
