@@ -36,13 +36,18 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
-            --no-progress --scheme https --scheme http --max-retries 3 --retry-wait-time 5 --timeout 20 --max-concurrency 8
+            --no-progress --root-dir ${{ github.workspace }}/site/public --scheme https --scheme http --max-retries 3 --retry-wait-time 5 --timeout 20 --max-concurrency 8
             --accept 200..=299,403,429 --exclude 'aistepguide\.com' --exclude '^mailto:' --exclude 'linkedin\.com' --exclude 'x\.com|twitter\.com'
             --exclude-path site/public/admin --exclude-path site/public/pagefind
             'site/public/**/*.html'
           fail: false
-          jobSummary: true
+          jobSummary: false
           output: lychee-external.md
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: lychee-reports, path: "lychee-*.md", retention-days: 14 }
+      - name: External summary (top errors)
+        if: always()
+        run: |
+          [ -f lychee-external.md ] || exit 0
+          { echo "### External links (report only)"; sed -n '1,16p' lychee-external.md; echo; echo '```'; grep '^\* \[' lychee-external.md | sed 's/ (at [0-9:]*)//' | sort | uniq -c | sort -rn | head -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

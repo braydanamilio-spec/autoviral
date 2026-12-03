@@ -20,7 +20,7 @@ jobs:
           python -m playwright install --with-deps webkit chromium
           sudo apt-get install -y -qq gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly fonts-noto-core fonts-noto-color-emoji >/dev/null
       - name: Bundle the admin dashboard (demo data)
-        run: python3 scripts/bundle_dash.py out/dash.html
+        run: mkdir -p out && python3 scripts/bundle_dash.py out/dash.html
       - name: Run checks
         run: python3 tests/ui_webkit.py --base "${{ inputs.base }}" --dash out/dash.html
       - uses: actions/upload-artifact@v4
