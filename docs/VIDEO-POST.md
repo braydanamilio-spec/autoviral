@@ -58,7 +58,6 @@ refused when the project would keep < 1600 units (one upload) for the day.
 ## Status 2026-12-03
 - Example: `context-windows.vi` (run 47012391478, POST 87.1 → EXAMPLE draft, not publishable). Preview build: seo_audit FAIL=0 site-wide,
   0 lines for the post; VideoObject (7 clips), FAQPage, Article, Breadcrumb; 6 stills; 7/7 links verified.
-- **Waiting on `website`**: the 6-line `build_article` hook for `site/video_block.py` (exact patch = `BUILD_PATCH` in
-  `scripts/video_to_post.py`; `publish` refuses until it is in `site/build.py`), `https://www.youtube-nocookie.com` in `frame-src` of
-  `site/firebase.json`, optionally moving `video_block.CSS` into `static/style.css`.
+- `website` merged the build hook + youtube-nocookie frame-src (57cfcab1): `publish` is unblocked. Optional later: move `video_block.CSS` into `static/style.css`.
+- Not yet exercised on Actions: `video-post.yml` (next render-long). No vi render has passed QC 92 yet.
 - `admin-ui`: queue items may now carry `post{state,url,words,links_ok,example}`; show it in the video review card.
