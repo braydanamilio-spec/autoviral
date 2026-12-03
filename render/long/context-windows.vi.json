@@ -125,7 +125,7 @@
     },
     {
      "v": "stat",
-     "say": "Trong tiếng Anh, một token trung bình khoảng bốn ký tự, tức khoảng ba phần tư một từ. Vậy một nghìn token là chừng bảy trăm năm mươi từ, khoảng một trang rưỡi.",
+     "say": "Trong tiếng Anh, một token trung bình khoảng bốn ký tự, tức khoảng ba phần tư một từ. Vậy một nghìn token là chừng 750 từ, khoảng một trang rưỡi.",
      "value": "≈ 750 từ",
      "label": "tương đương khoảng 1.000 token tiếng Anh",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
@@ -135,7 +135,7 @@
     },
     {
      "v": "stat",
-     "say": "Hãy tính thử. Giả sử cửa sổ là hai trăm nghìn token. Bạn dán một tài liệu năm mươi nghìn token, và đã chat được ba mươi nghìn token. Còn lại một trăm hai mươi nghìn token cho câu trả lời và mọi thứ sắp tới. Đây là phép tính bạn nên làm trước khi dán.",
+     "say": "Hãy tính thử. Giả sử cửa sổ là hai trăm nghìn token. Bạn dán một tài liệu năm mươi nghìn token, và đã chat được 30000 token. Còn lại 120000 token cho câu trả lời và mọi thứ sắp tới. Đây là phép tính bạn nên làm trước khi dán.",
      "value": "200K − 50K − 30K = 120K",
      "label": "Ví dụ tính: còn lại bao nhiêu token cho câu trả lời",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
@@ -330,7 +330,7 @@
     },
     {
      "v": "flow",
-     "say": "Một ví dụ cụ thể. Bạn chat bốn mươi lượt về một bản hợp đồng dài hai mươi nghìn token. Mỗi lượt, toàn bộ hợp đồng được gửi lại. Bốn mươi nhân hai mươi nghìn là tám trăm nghìn token đầu vào, chỉ cho một tài liệu. Mở chat mới với bản tóm tắt hai nghìn token thì mỗi lượt nhẹ hơn mười lần.",
+     "say": "Một ví dụ cụ thể. Bạn chat 40 lượt về một bản hợp đồng dài 20000 token. Mỗi lượt, toàn bộ hợp đồng được gửi lại. 40 nhân 20000 là 800000 token đầu vào, chỉ cho một tài liệu. Mở chat mới với bản tóm tắt hai nghìn token thì mỗi lượt nhẹ hơn mười lần.",
      "title": "VÍ DỤ: 40 LƯỢT CHAT",
      "nodes": [
       "Hợp đồng 20K token",
@@ -350,8 +350,8 @@
     {
      "v": "stat",
      "say": "Có một mẹo hữu ích từ phía nhà cung cấp gọi là prompt caching. Nếu phần đầu prompt giữ nguyên, hệ thống có thể dùng lại công việc đã làm. Nhờ vậy các yêu cầu lặp lại rẻ hơn và nhanh hơn.",
-     "value": "CÙNG PHẦN ĐẦU",
-     "label": "Phần đầu giống hệt có thể được nhà cung cấp lưu đệm",
+     "value": "−90%",
+     "label": "Phần đầu prompt giữ nguyên được lưu đệm: đọc lại rẻ hơn tới 90%",
      "beats": [
       "phần"
      ],

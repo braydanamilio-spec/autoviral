@@ -377,7 +377,7 @@ def render_full(src, outdir, audio_only=False):
     starts = [sum(durs[:i]) for i in range(len(durs))]
     ticks = [starts[i] / total for i, s in enumerate(items) if s["v"] == "chapter"]
     # per-chapter segments
-    segs = []; srt = []; probe = Cv(BGIM.copy()); beatlog = []
+    segs = []; srt = []; probe = Cv(BGIM.copy()); beatlog = []; guard = beats.PaceGuard()
     for ci in range(len(S["chapters"])):
         idxs = [i for i, s in enumerate(items) if s["ch"] == ci]; seg = f"{work}/seg{ci}.mp4"; segs.append(seg)
         lst = open(f"{work}/l{ci}.txt", "w")
@@ -402,9 +402,10 @@ def render_full(src, outdir, audio_only=False):
             if tm:   # visual beats: reveal on spoken keywords, a move every <= 2.7 s, a hard cut every 5-8 s
                 pl = beats.plan(sc, wt or [], dur, probe); ccache = {}
                 for t_, k_, _ in pl["ev"]: beatlog.append((round(starts[i] + t_, 2), k_))
+            ng = len(guard.events)
             for fr in range(nfr):
                 t = fr / FPS; T = starts[i] + t
-                if HF_VIDEO: bim = hf_base(T / total, ticks)   # opt-in: frame from the HyperFrames render, PIL adds progress + karaoke only
+                if HF_VIDEO: bim = guard.frame(hf_base(T / total, ticks), T, dur - t)   # HyperFrames frame + camera step when it holds still > 2.6 s
                 elif tm:
                     sc["_ue"] = [max(0.0, (t - r) / ANIM) if r is not None else 1.0 for r in pl["rt"]]
                     sc["_mp"] = min(1.0, t / max(1.0, 0.8 * dur)); foc, fs, zs = beats.state(pl, t); sc["_hl"] = (foc, fs)
@@ -414,6 +415,7 @@ def render_full(src, outdir, audio_only=False):
                 else: bim = paint(S, sc, 1.0, None, T / total, ticks).im
                 cu = next((x for x in cs if x["s"] <= t < x["e"]), None)
                 enc.stdin.write((karaoke.draw(bim.copy(), cu, t, kf, kz) if cu else bim).tobytes())
+            if HF_VIDEO: beatlog += [(round(x, 2), "cam") for x in guard.events[ng:]]
         enc.stdin.close(); enc.wait(); print(f"  chapter {ci + 1} encoded")
     open(f"{work}/segs.txt", "w").write("".join(f"file '{s}'\n" for s in segs))
     mp4 = os.path.join(outdir, slug + ".mp4")
