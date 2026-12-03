@@ -405,6 +405,9 @@ if os.path.isdir(ACCT_DIR):
     ACCT_CSS = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/", "", open(os.path.join(ACCT_DIR, "account.css"), encoding="utf-8").read(), flags=re.S)).replace(";}", "}").strip()
 ACCT_SRC = "/assets/acct-%s.js" % hashlib.md5(ACCT_JS.encode()).hexdigest()[:10]
 ACCT_TAG = '<script defer src="%s"></script>' % ACCT_SRC
+SITE_CSS = CSS_MIN + (ACCT_CSS if ACCT_ON else "")   # one hashed, immutable stylesheet for every page (was inlined: ~45 MB across the site)
+CSS_FILE = "assets/site-%s.css" % hashlib.md5(SITE_CSS.encode()).hexdigest()[:8]
+CSS_LINK = '<link rel="stylesheet" href="/%s">' % CSS_FILE
 ADS = CFG.get("ads", {})
 ADS_ON = bool(os.environ.get("ADS_PREVIEW")) or bool(ADS.get("enabled") and ADS.get("publisher_id"))   # OFF by default; ADS_PREVIEW=1 renders placeholders for layout/CLS tests
 
@@ -764,9 +767,9 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
     doc = ('<!doctype html><html lang="%s"%s><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI Step Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
            '<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s">%s%s%s%s'
            '<meta name="theme-color" content="#0a0e1a"><meta name="color-scheme" content="dark"><script>(function(){var t=\'dark\';try{if(localStorage.getItem(\'theme\')===\'light\')t=\'light\'}catch(e){}var d=document.documentElement;d.setAttribute(\'data-theme\',t);d.style.colorScheme=t;d.style.background=t===\'light\'?\'#f6f8fc\':\'#0a0e1a\';var m=document.querySelector(\'meta[name=theme-color]\');if(m)m.setAttribute(\'content\',t===\'light\'?\'#f6f8fc\':\'#0a0e1a\')})();</script><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16">'
-           '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml"><style>%s%s</style>%s%s%s</head>'
+           '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml">%s%s%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
-           % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else "") + ((' data-av-privacy="%s" data-av-cookies="%s" data-av-account="%s/account/"' % (page_url(lang, "privacy"), page_url(lang, "cookies"), PREFIX[lang])) if ACCT_ON else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_MIN + (ACCT_CSS if ACCT_ON else ""), extra_css, feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
+           % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else "") + ((' data-av-privacy="%s" data-av-cookies="%s" data-av-account="%s/account/"' % (page_url(lang, "privacy"), page_url(lang, "cookies"), PREFIX[lang])) if ACCT_ON else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_LINK, ("<style>%s</style>" % extra_css) if extra_css else "", feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
               esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts + (ACCT_TAG if ACCT_ON else ""), PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
     doc = re.sub(r'href="(/(?:favicon\.ico|favicon\.svg|favicon-\d+\.png|apple-touch-icon\.png|safari-pinned-tab\.svg|site\.webmanifest))"', lambda m: 'href="%s?v=%s"' % (m.group(1), ICON_V), doc)   # cache-busting for icons
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
@@ -1891,8 +1894,7 @@ def build_apps_hub():
     sys.path.insert(0, ap_dir)
     import importlib
     ba = importlib.import_module("build_apps")
-    css_name = "site-%s.css" % hashlib.md5(CSS_MIN.encode()).hexdigest()[:8]
-    write("assets/" + css_name, CSS_MIN)
+    css_name = CSS_FILE[len("assets/"):]
     alt = {l: PREFIX[l] + "/apps/" for l in APPS_LANGS}
     head_extra = '<link rel="stylesheet" href="/assets/%s"><script>%s</script>%s' % (css_name, PWA_JS, BEACON)
     built = ba.build(out_dir=OUT, base=BASE, header_fn=lambda lang, ui: header(lang, alt, active="tools"), footer_fn=lambda lang, ui: footer(lang), head_extra=head_extra)
@@ -1987,6 +1989,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     build_assets()
+    write(CSS_FILE, SITE_CSS)
     for l in FULL:
         build_home(l)
         build_indexes(l)

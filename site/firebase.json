@@ -36,7 +36,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://cloudflareinsights.com https://contact-api.aistepguide.com https://*.workers.dev; frame-src https://challenges.cloudflare.com https://autoviral-studio-qk.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://cloudflareinsights.com https://contact-api.aistepguide.com https://*.workers.dev; frame-src 'self' https://challenges.cloudflare.com https://autoviral-studio-qk.firebaseapp.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests"
           },
           {
             "key": "Strict-Transport-Security",
@@ -197,11 +197,20 @@
         ]
       },
       {
-        "source": "/apps/assets/**",
+        "source": "/apps/assets/*.@(css|js)",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=86400"
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/apps/assets/og/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
           }
         ]
       },
