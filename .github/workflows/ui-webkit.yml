@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       base: { description: 'site to test', default: 'https://aistepguide.com' }
+      pages: { description: 'Listen pages override, name:/path/ comma list (empty = default set)', default: '' }
 permissions: { contents: read }
 jobs:
   webkit:
@@ -22,7 +23,8 @@ jobs:
       - name: Bundle the admin dashboard (demo data)
         run: mkdir -p out && python3 scripts/bundle_dash.py out/dash.html
       - name: Run checks
-        run: python3 tests/ui_webkit.py --base "${{ inputs.base }}" --dash out/dash.html
+        env: { PAGES: '${{ inputs.pages }}' }
+        run: python3 tests/ui_webkit.py --base "${{ inputs.base }}" --dash out/dash.html --pages "$PAGES"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ui-webkit, path: out/ui-webkit, retention-days: 14 }

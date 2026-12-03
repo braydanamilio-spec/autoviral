@@ -77,7 +77,9 @@ def dash(pw, path, out, res):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--base", default="https://aistepguide.com"); ap.add_argument("--dash", default=""); ap.add_argument("--out", default="out/ui-webkit")
+    ap = argparse.ArgumentParser(); ap.add_argument("--base", default="https://aistepguide.com"); ap.add_argument("--dash", default=""); ap.add_argument("--out", default="out/ui-webkit"); ap.add_argument("--pages", default="", help="override: name:/path/,name:/path/")
+    a_ = ap.parse_known_args()[0]
+    if a_.pages: PAGES[:] = [tuple(x.split(":", 1)) for x in a_.pages.split(",") if ":" in x]
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); res = []
     with sync_playwright() as pw:
         listen(pw, a.base, a.out, res)
