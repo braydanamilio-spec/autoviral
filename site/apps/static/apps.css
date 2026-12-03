@@ -179,7 +179,7 @@ main.wrap .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0
  main.wrap .dside nav{flex-direction:row;overflow-x:auto;gap:6px;padding:4px 0 8px;scrollbar-width:none}
  main.wrap .dside a,main.wrap .dside button{width:auto;flex:none;border:1px solid var(--bd);border-radius:999px;min-height:38px;padding:6px 12px;white-space:nowrap}
  main.wrap .dside span{flex:none}main.wrap .dside .sh,main.wrap .dside .priv{display:none}
- main.wrap .dside a[aria-current],main.wrap .dside button[aria-pressed=true]{box-shadow:none;border-color:var(--acc)}
+ main.wrap .dside a[aria-current],main.wrap .dside button[aria-pressed=true],[dir=rtl] main.wrap .dside a[aria-current],[dir=rtl] main.wrap .dside button[aria-pressed=true]{box-shadow:none;border-color:var(--acc)}
  main.wrap .dgrid[data-view=list] .tb{grid-template-columns:1fr}
  main.wrap .dbar{top:52px}
 }
