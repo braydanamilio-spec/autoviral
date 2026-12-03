@@ -174,3 +174,53 @@ Reads `pipeline/data/index.json` + `items/<id>/state.json` (public). Approve/Rej
 
 ## v15 (2026-12-03) — Today / Video studio / Calendar from the review JSON
 On live, items of `pipeline/data/review/videos.json` are merged into the video list (`src:'review'`): stage map draft_silent/visual_approved→voice, voiced→render, final_review/approved→review, fix requested→render; each `reviews.sched[channel]` of an approved item becomes a scheduled slot (one per channel). Calendar edits (drag, reschedule, approve & schedule) on these items write `reviews/{id}` instead of `videos`. Facebook lanes now accept long videos. Mobile: stage tiles 3 per row at ≤600 px.
+
+## v16 (2026-12-03) — login-only public page (L1), rules proposal (L2), edge gate design (L3)
+**L1 (live after deploy).** Public, pre-auth files are only: `index.html` (login card, no app markup), `js/theme.js`, `config.js` (public Firebase web config), `js/boot.js` (loads Firebase from gstatic, then `js/login.js`), `js/login.js` (login strings vi/en + gate), `css/app.css`, `img/*`. Everything else lives in `dashboard/src/` (`shell.html`, `i18n.js`, `vault/core/views*/app.js`) and is bundled by `python3 scripts/build_admin.py` into **`js/app/main.js`**, which `login.js` injects **only** after: Google sign-in → `emailVerified` → `getDoc(settings/main)` succeeds (owner-only by rules). Otherwise: `signOut` + "Access denied" + "Use another account"; the bundle is never requested. No email list in any client file (rules decide). Session 12 h (`av2login`, checked before loading), idle logout 30 min, sign-out reloads the page so no app code/state stays in memory. CI (`scripts/test_i18n.py`) now also fails if: the public files contain app markup or an email, `js/app/main.js` is stale vs `src/`, or a data field is concatenated into HTML without `esc()`/`su()`. Edit `src/*`, then run `build_admin.py` (commit both). Preview: `scripts/bundle_dash.py OUT.html`.
+Residual risk until L3: `/admin/js/app/main.js` can still be downloaded by URL (UI code, collection names, public repo path; **no data**, Firestore denies). Static hosting cannot hide it; L3 does.
+
+**L2.** `firestore.rules.proposal` (local, gitignored): owner() = verified + provider google.com + 3 emails; one owner-only catch-all; accounts' per-user blocks may only grant `request.auth.uid == uid`; 7 emulator tests listed. Not deployed.
+
+### Edge gate (L3) — design only, nothing changed on Cloudflare
+Prerequisite for both options (owner approval): `aistepguide.com` proxied through Cloudflare (orange cloud) with SSL **Full (strict)** (SECURITY.md §3.2).
+
+**Option A — Cloudflare Access, recommended (Zero Trust Free, $0, no code).**
+1. Zero Trust → create team (Free plan; owner accepts terms / card prompt).
+2. Settings → Authentication → add **One-time PIN** (no Google OAuth client, no GCP change).
+3. Access → Applications → Add → Self-hosted: domain `aistepguide.com`, path `admin` (covers `/admin*`); session 12 h.
+4. Policy "owners": Action Allow, Include → Emails = the 3 owner emails (typed in the dashboard, never in git).
+5. Test: incognito `/admin/` and `/admin/js/app/main.js` → Cloudflare PIN page; non-owner email gets no PIN; owner → PIN → login card → Google sign-in → app.
+Effect: no admin byte (HTML, JS, CSS) is served without the PIN; Firebase sign-in and rules stay as layers 2–3. Rollback: disable the application.
+
+**Option B — Worker verifying the Firebase ID token (only the app bundle).** `login.js` already sets the cookie `av_admin=<Firebase ID token>` (`Path=/admin/js/app/; Secure; SameSite=Strict; Max-Age=3300`) right before requesting `js/app/main.js`; the Worker on route `aistepguide.com/admin/js/app/*` lets the request through only if the token is valid and the email is in the `OWNERS` secret (`wrangler secret put OWNERS` → "a@x.com,b@y.com,c@z.com"). Needs a security review + tests before use.
+```js
+// worker.js — route: aistepguide.com/admin/js/app/*   (Free: 100k req/day)
+const PROJECT = 'autoviral-studio-qk';
+const JWKS = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+let keys = null, keysAt = 0;
+const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), c => c.charCodeAt(0));
+async function jwk(kid) {
+  if (!keys || Date.now() - keysAt > 3600e3) { keys = (await (await fetch(JWKS)).json()).keys; keysAt = Date.now(); }
+  return keys.find(k => k.kid === kid);
+}
+async function verify(tok, owners) {
+  const [h, p, s] = (tok || '').split('.'); if (!s) return false;
+  const head = JSON.parse(new TextDecoder().decode(b64u(h))), pay = JSON.parse(new TextDecoder().decode(b64u(p)));
+  if (head.alg !== 'RS256') return false;
+  const k = await jwk(head.kid); if (!k) return false;
+  const key = await crypto.subtle.importKey('jwk', k, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(s), new TextEncoder().encode(h + '.' + p))) return false;
+  const now = Date.now() / 1000;
+  return pay.aud === PROJECT && pay.iss === 'https://securetoken.google.com/' + PROJECT && pay.exp > now && pay.iat <= now + 60
+    && pay.email_verified === true && pay.firebase?.sign_in_provider === 'google.com' && owners.includes((pay.email || '').toLowerCase());
+}
+export default {
+  async fetch(req, env) {
+    const c = (req.headers.get('Cookie') || '').match(/(?:^|;\s*)av_admin=([^;]+)/);
+    const owners = (env.OWNERS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+    if (!c || !(await verify(c[1], owners).catch(() => false))) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    const r = await fetch(req); const out = new Response(r.body, r); out.headers.set('Cache-Control', 'no-store'); return out;
+  }
+};
+```
+Option B hides only the app bundle (the login card stays public, which is fine); Option A hides everything and needs no code. Recommendation: A, keep B as fallback if Zero Trust onboarding is not acceptable.

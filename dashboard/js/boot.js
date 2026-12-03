@@ -5,4 +5,4 @@ if(window.FIREBASE_CONFIG){try{
  const app=A.initializeApp(window.FIREBASE_CONFIG);
  window.__fb={A,Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};
 }catch(e){console.warn("Firebase load failed")}}
-for(const f of ["js/i18n.js","js/gate.js"]){await new Promise((ok,no)=>{const s=document.createElement("script");s.src=f;s.onload=ok;s.onerror=no;document.body.appendChild(s)})}
+for(const f of ["js/login.js"]){await new Promise((ok,no)=>{const s=document.createElement("script");s.src=f;s.onload=ok;s.onerror=no;document.body.appendChild(s)})}

@@ -60,7 +60,7 @@ R.channels=function(){var l=cFiltered();return filterBar({nofmt:1})+(l.length?ch
 /* ---------- Pipeline ---------- */
 R.pipeline=function(){var V=vFiltered();
  return filterBar()+'<div class="board" id="board">'+STAGES.map(function(s){var items=V.filter(function(v){return v.stage===s||(s==='scheduled'&&v.stage==='approved')});
- return '<div class="col c-'+s+'" data-stage="'+s+'"><h4><span>'+t('st_'+s)+'</span><span class="mono">'+items.length+'</span></h4>'+items.slice(0,40).map(function(v){return '<div class="tk" draggable="true" tabindex="0" data-id="'+esc(v.id)+'"><div class="tt">'+esc(v.title)+'</div><div class="m">'+plat(v.platform)+'<span class="mono">'+LANGS[v.lang]+' '+v.lang+'</span>'+fmt(v.format)+(v.scheduled_at?'<span class="sub mono">'+fmtDT(v.scheduled_at)+'</span>':'')+'</div></div>'}).join('')+(items.length?'':'<div class="coldrop">'+t('col_empty')+'</div>')+'</div>'}).join('')+'</div>'};
+ return '<div class="col c-'+s+'" data-stage="'+s+'"><h4><span>'+t('st_'+s)+'</span><span class="mono">'+items.length+'</span></h4>'+items.slice(0,40).map(function(v){return '<div class="tk" draggable="true" tabindex="0" data-id="'+esc(v.id)+'"><div class="tt">'+esc(v.title)+'</div><div class="m">'+plat(v.platform)+'<span class="mono">'+(LANGS[v.lang]||'')+' '+esc(v.lang)+'</span>'+fmt(v.format)+(v.scheduled_at?'<span class="sub mono">'+fmtDT(v.scheduled_at)+'</span>':'')+'</div></div>'}).join('')+(items.length?'':'<div class="coldrop">'+t('col_empty')+'</div>')+'</div>'}).join('')+'</div>'};
 /* ---------- Calendar ---------- */
 var cfg=function(){return S.settings||window.DEMO.settings};
 function weekDays(){var d=new Date();d.setHours(0,0,0,0);var dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow+WEEK*7);return [0,1,2,3,4,5,6].map(function(i){var x=new Date(d);x.setDate(d.getDate()+i);return x})}
@@ -71,10 +71,10 @@ R.calendar=function(){
  var h='<div class="ch"><div class="row"><button class="btn sm" data-wk="-1">‹ '+t('cal_prev')+'</button><button class="btn sm" data-wk="0">'+t('cal_today')+'</button><button class="btn sm" data-wk="1">'+t('cal_next')+' ›</button></div><span class="sub" id="calcov"></span></div>'+filterBar({nofmt:1})+'<div class="legend"><span><i style="background:var(--warn)"></i>Long</span><span><i style="background:var(--ac)"></i>Short</span><span>'+t('cal_hint')+'</span></div><div class="tscroll"><div class="cal"><div class="hd"></div>'+days.map(function(d,i){return '<div class="hd '+(dayKey(d)===tk?'today':'')+'">'+wd[i]+' '+fmtD(d)+'</div>'}).join('');
  chs.forEach(function(c){var slots=['long','short'];
   h+='<div class="rn">'+plat(c.platform)+'<span title="'+esc(c.name)+'">'+(LANGS[c.lang]||'')+' '+esc(c.name)+'</span></div>';
-  days.forEach(function(d){var k=dayKey(d);h+='<div class="cell'+(k===tk?' today':'')+'" data-ch="'+c.id+'" data-day="'+k+'">'+['long','short'].map(function(f){
+  days.forEach(function(d){var k=dayKey(d);h+='<div class="cell'+(k===tk?' today':'')+'" data-ch="'+esc(c.id)+'" data-day="'+k+'">'+['long','short'].map(function(f){
    if(slots.indexOf(f)<0)return '';total++;var v=byslot[c.id+'|'+k+'|'+f],tm=times[f]||'';
    if(v){filled++;var pub=v.stage==='published';return '<button class="slot f '+(f==='long'?'l':'s')+(pub?' pub':'')+'" '+(pub?'':'draggable="true"')+' data-id="'+esc(v.id)+'" data-slot="'+f+'" title="'+esc(v.title)+'">'+(f==='long'?'L':'S')+' '+(v.scheduled_at?new Date(v.scheduled_at).toTimeString().slice(0,5):tm)+(pub?' ✓':'')+'</button>'}
-   return '<button class="slot e" data-empty="1" data-ch="'+c.id+'" data-day="'+k+'" data-slot="'+f+'" aria-label="'+t('cal_pick')+'">'+(f==='long'?'L':'S')+' '+tm+' +</button>'}).join('')+'</div>'})});
+   return '<button class="slot e" data-empty="1" data-ch="'+esc(c.id)+'" data-day="'+k+'" data-slot="'+f+'" aria-label="'+t('cal_pick')+'">'+(f==='long'?'L':'S')+' '+tm+' +</button>'}).join('')+'</div>'})});
  return h+'</div></div>'+'<script type="x/cov" data-f="'+filled+'" data-t="'+total+'"></script>'};
 /* ---------- Review ---------- */
 R.review=function(){var q=S.vid.filter(function(v){return v.stage==='review'});if(!SEL||!q.find(function(v){return v.id===SEL}))SEL=q[0]&&q[0].id;
