@@ -1,6 +1,8 @@
 name: frames
 # Still frames + contact sheet from a rendered video artifact, on CI (never extract frames on the owner's Mac).
 # Usage: gh workflow run frames.yml -f run_id=<render run id> -f artifact=<artifact name> [-f times="3 9.5 21"] [-f every=4]
+# -f qc=true also runs scripts/qc_post.py (report only) on each mp4 against render/long/<video>.json: visual/layout/pacing scores for
+# silent drafts, whose render run skips QC POST (audio criteria fail on a silent draft; read the visual + pacing parts).
 # Output artifact "frames-<run_id>": <video>.t<sec>.jpg (1080 px tall max, q85) + <video>.sheet.jpg (every N s, 6 columns).
 on:
   workflow_dispatch:
@@ -9,12 +11,18 @@ on:
       artifact: { description: 'artifact name (e.g. videos-tokens, long-context-windows-vi)', required: true }
       times: { description: 'space-separated timestamps in seconds for single stills (empty = none)', default: '' }
       every: { description: 'contact sheet: one frame every N seconds', default: '4' }
+      qc: { description: 'also run qc_post (report) on each video, json in the artifact', default: 'false' }
 permissions: { contents: read, actions: read }
 jobs:
   frames:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
+        if: ${{ inputs.qc == 'true' }}
+      - uses: actions/setup-python@v5
+        if: ${{ inputs.qc == 'true' }}
+        with: { python-version: '3.11' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
         with: { name: "${{ inputs.artifact }}", run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}", path: in }
@@ -31,5 +39,14 @@ jobs:
             echo "- $b: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$v") s" >> "$GITHUB_STEP_SUMMARY"
           done
           ls -la out
+      - name: QC POST (report only)
+        if: ${{ inputs.qc == 'true' }}
+        run: |
+          sudo apt-get install -y -qq fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng && pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
+          find in -name '*.mp4' | while read -r v; do
+            b=$(basename "$v" .mp4); s="render/long/$b.json"; [ -f "$s" ] || continue
+            python3 scripts/qc_post.py "$v" --script "$s" --json "out/qc-post-$b.json" > "out/qc-post-$b.txt" 2>&1 || true
+            grep -E ' POST |visual|pacing|layout' "out/qc-post-$b.txt" | head -20 >> "$GITHUB_STEP_SUMMARY" || true
+          done
       - uses: actions/upload-artifact@v4
         with: { name: "frames-${{ inputs.run_id }}", path: out, retention-days: 14 }
