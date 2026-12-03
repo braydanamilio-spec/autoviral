@@ -132,3 +132,42 @@ Dashboard reads **one** doc per refresh: `{updated_at, days:[{d,visits,yt_views,
 - Single vi/en table in `dashboard/js/i18n.js`; ~400 hard-coded strings moved out of views*/app/gate into keys `xNNN`/`yNNN` (scripts/i18n_extract.py did the move; dashboard-dev/i18n-vi.json = source list). Static HTML uses `data-i18n`/`data-i18n-ph` (applied on load and on language switch).
 - Default language = browser (vi*, else en); choice saved in localStorage `av2lang`; switching re-renders immediately (no reload). Dates/numbers follow the language. Metrics/CI messages go through t() as well; only user data (video titles, channel names) keeps its own language.
 - Guard: `python3 scripts/test_i18n.py` fails on Vietnamese diacritics outside i18n.js (mark exceptions with `i18n-allow`), vi/en key mismatch, or t(key) not defined. Add it to CI.
+
+## v14 (2026-12-03) — real review queues, accounts, completion checklist
+**New** (`js/views4.js`, loaded after views3): Review page now has tabs **Long video | Blog | Schedule | Shorts (legacy)**; Users page starts with **Website accounts** (ACCOUNTS.md).
+
+### Video review data contract (pipeline → admin)
+Pipeline writes `pipeline/data/review/videos.json` (public repo, read via raw.githubusercontent, cache 10 min). **No secrets, no emails; Drive links must be restricted to owner accounts** (the URL is public, the file is not).
+```json
+{"schema":1,"updated":"ISO","items":[{"id":"<slug>.<lang>","slug":"…","lang":"vi","title":"…","stage":"draft_silent",
+ "run_id":47008244814,"run_url":"optional","qc":{"pre":{"score":95.1,"pass":true,"critical":0},"post":{"score":94.3,"pass":true,"critical":0}},
+ "fixes":["string or {msg}"],"mp4":"https://drive.google.com/… (restricted)","thumb":"https://… (optional)","duration_s":512,"updated":"ISO"}]}
+```
+Stages: `draft_silent → visual_approved → voiced → final_review → approved`. The owner's decisions live in Firestore `reviews/{id}` `{stage, fix:bool, note, by, at, history[≤30], sched{<channelId>: ISO}}` (owner-only via the catch-all rule; no rules change). `final_review → approved` is blocked in the UI unless QC POST ≥ 92 with no critical. The pipeline reads decisions back either with a service account (`reviews` collection) or the owner copies them; see "Open items".
+Schedule tab: 7-day grid of 5 YT + 5 FB lanes (from `channels`, else `yt-<lang>`/`fb-<lang>` for vi/en/pt-BR/de/fr); limits from `settings.limits.{yt_per_day, fb_per_page_day}` else YT 6/day project-wide (or `meters.ytUploads.limit`), FB 10/day/page; over-limit cells turn red and need a confirm.
+
+### Blog review
+Reads `pipeline/data/index.json` + `items/<id>/state.json` (public). Approve/Reject buttons copy `gh workflow run news-approve.yml -f story_id=… -f pattern=… -f action=…` (approval stays behind GitHub login; admin never holds a GitHub token).
+
+### Website accounts (Users)
+`getCountFromServer` for total / new 7 d / newsletter / blocked / active today (5 aggregate reads), 50 users per page ordered by `createdAt desc` with cursor, exact-email search, Block/Unblock (`blocklist/{uid}`), Delete data (`users/{uid}/data/main` + `users/{uid}`; Auth record removed in Console), kill switches `publicConfig/accounts {signIn, sync}`. Personal data is kept in memory only (never localStorage). No `data/main` reads.
+
+### Completion checklist (audit 2026-12-03)
+| Area | Source | Status |
+|---|---|---|
+| Login gate, owner-only, no demo in public build | gate.js + rules | ✅ live (non-owner rejection and rules emulator tests **not run**) |
+| i18n vi/en | i18n.js + test_i18n.py | ✅ 699 keys, CI guard |
+| Review → Long video | `pipeline/data/review/videos.json` | ⚠️ UI done; **file not written by render-long yet** (empty state shown) |
+| Review → Blog | news-pipeline index/state | ✅ real data; approve = copied gh command |
+| Review → Schedule | Firestore `reviews.sched` | ✅ UI; **publishing does not read it yet** |
+| Review → Shorts (legacy) | Firestore `videos` | ⚠️ nothing writes `videos` (no service account in CI) |
+| Today / Video studio / Calendar | Firestore `videos` | ⚠️ empty on live for the same reason; should switch to review JSON |
+| Users → Website accounts | Firestore `users`, `blocklist`, `publicConfig` | ✅ UI; depends on accounts rules deployed |
+| Analytics | metrics/web.json | ⚠️ `CF_ANALYTICS_TOKEN` missing → no data |
+| Channels | metrics/youtube.json, facebook.json | ⚠️ YT API suspended; FB tokens invalid |
+| Quota | metrics/quota.json | ⚠️ partial (ElevenLabs 401) |
+| Alerts / Health | metrics/system.json + GitHub API | ✅ real |
+| Inbox / Reports / Send | Firestore `inbox`,`reports`,`notices`,`subscribers` | ⚠️ nothing writes them yet (needs Worker for site forms); Send only drafts |
+| Keys (vault) | Firestore `vault` | ✅ client-side AES-GCM |
+| Settings | Firestore `settings/main` | ✅ |
+| Speed < 2 s | — | not measured with login yet |

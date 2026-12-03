@@ -1,7 +1,7 @@
 /* Auth gate: nothing but the login card exists until Google sign-in AND a Firestore permission probe succeed.
    The app modules (and any data) are loaded only afterwards. No emails are compared here: Firestore rules are the gate. */
 (function(){
-var f=window.__fb,$=function(i){return document.getElementById(i)},MODS=["js/vault.js","js/core.js","js/views.js","js/views2.js","js/views3.js","js/app.js"],loaded=false,busy=false;
+var f=window.__fb,$=function(i){return document.getElementById(i)},MODS=["js/vault.js","js/core.js","js/views.js","js/views2.js","js/views3.js","js/views4.js","js/app.js"],loaded=false,busy=false;
 function note(kind,txt){var n=$('gnote');if(!n)return;if(!txt){n.classList.add('hide');n.textContent='';return}n.className='gnote '+kind;n.textContent=txt;n.removeAttribute('data-i18n')}
 function notek(kind,k){note(kind,t(k));var n=$('gnote');if(n)n.setAttribute('data-i18n',k)}
 function gate(){$('gate').style.display='grid'}

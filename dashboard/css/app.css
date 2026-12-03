@@ -235,3 +235,17 @@ table tbody tr{height:44px}th{height:36px}table.sticky th{position:sticky;top:56
 
 /* nothing but the gate before auth */
 body:not(.authed) .app,body:not(.authed) .tabbar{display:none!important}
+
+/* v14 review queues + accounts */
+.ktiles.k5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.ktiles.k5{grid-template-columns:repeat(2,1fr)}}
+.vthumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--panel2);display:block}
+.vthumb.ph{display:grid;place-items:center;color:var(--mut);font:600 13px var(--mono)}
+ul.fix,ul.hist{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
+ul.hist{list-style:none;padding:0}ul.hist li{margin:4px 0}
+.note{padding:8px 10px;border-radius:8px;font-size:13px;border:1px solid var(--line)}
+.note.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}.note.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+table.sched td,table.sched th{min-width:92px;vertical-align:top;font-size:12px}
+table.sched td.has{background:rgba(90,167,255,.06)}table.sched td.over{background:rgba(248,113,113,.12);outline:1px solid rgba(248,113,113,.5)}
+table.sched .chip{display:block;margin:2px 0;padding:2px 6px;border-radius:6px;background:var(--panel2);font:500 11px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}.dot.yt{background:#ff4d4d}.dot.fb{background:#4d8bff}
