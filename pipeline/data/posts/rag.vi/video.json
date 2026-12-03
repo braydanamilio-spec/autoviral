@@ -1,0 +1,97 @@
+{
+ "id": "rag.vi",
+ "title": "RAG từ con số 0: cho AI đọc 2000 trang tài liệu của bạn (có tính toán thật)",
+ "duration": 286.98,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Giới thiệu",
+   "end": 17.7
+  },
+  {
+   "t": 17.7,
+   "title": "Vì sao AI không biết tài liệu của bạn",
+   "end": 56.3
+  },
+  {
+   "t": 56.3,
+   "title": "Quy trình RAG từng bước",
+   "end": 106.0
+  },
+  {
+   "t": 106.0,
+   "title": "Làm thử: sổ tay 2000 trang",
+   "end": 153.4
+  },
+  {
+   "t": 153.4,
+   "title": "Chuyên sâu: vì sao tìm kiếm hay trượt",
+   "end": 216.6
+  },
+  {
+   "t": 216.6,
+   "title": "Lỗi hay gặp khi làm RAG",
+   "end": 257.3
+  },
+  {
+   "t": 257.3,
+   "title": "Tóm tắt và làm ngay",
+   "end": 287.0
+  }
+ ],
+ "stills": [
+  {
+   "file": "still-1.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 37.1,
+   "alt": "Khung hình trong video: Hỏi thẳng vs có RAG: Hỏi thẳng / Có RAG",
+   "caption": "Vì sao AI không biết tài liệu của bạn (phút 0:37 trong video)"
+  },
+  {
+   "file": "still-2.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 65.3,
+   "alt": "Khung hình trong video: RAG trong 4 bước: Cắt tài liệu → Nhúng thành véc-tơ → Tìm đoạn gần nhất → Dán vào prompt",
+   "caption": "Quy trình RAG từng bước (phút 1:05 trong video)"
+  },
+  {
+   "file": "still-3.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 143.1,
+   "alt": "Khung hình trong video: Mỗi câu hỏi gửi bao nhiêu token? Đưa cả bộ 800.000; RAG 16.000",
+   "caption": "Làm thử: sổ tay 2000 trang (phút 2:23 trong video)"
+  },
+  {
+   "file": "still-4.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 203.8,
+   "alt": "Khung hình trong video: Xếp hạng lại: lấy rộng 150, giữ 20 tốt nhất",
+   "caption": "Chuyên sâu: vì sao tìm kiếm hay trượt (phút 3:24 trong video)"
+  },
+  {
+   "file": "still-5.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 233.5,
+   "alt": "Khung hình trong video: Tinh chỉnh vs RAG: Tinh chỉnh / RAG",
+   "caption": "Lỗi hay gặp khi làm RAG (phút 3:54 trong video)"
+  },
+  {
+   "file": "still-6.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 265.7,
+   "alt": "Khung hình trong video: RAG trong một hình: Cắt ~800 token → Nhúng + BM25 → Lấy 20, xếp lại → Prompt có nguồn",
+   "caption": "Tóm tắt và làm ngay (phút 4:26 trong video)"
+  }
+ ],
+ "poster": "poster.webp",
+ "og": "thumb.jpg",
+ "youtube_id": "",
+ "upload_date": "",
+ "hreflang": "vi"
+}

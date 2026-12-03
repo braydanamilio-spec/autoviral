@@ -1,0 +1,90 @@
+{
+ "id": "rag.vi",
+ "slug": "rag",
+ "lang": "vi",
+ "site_lang": "vi",
+ "created": "2026-12-03T11:15:23Z",
+ "social": {},
+ "url_slug": "rag-tu-con-so-0-cho-ai-doc",
+ "article_id": "video-rag",
+ "post_url": "/vi/guides/rag-tu-con-so-0-cho-ai-doc/",
+ "run_id": 47089407483,
+ "qc": {
+  "post": {
+   "score": 93.6,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2359,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2005.11401",
+   "title": "[2005.11401] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "ok": true,
+   "status": 200,
+   "final": "https://www.anthropic.com/research/contextual-retrieval",
+   "title": "Contextual retrieval in AI systems \\ Anthropic",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/embeddings",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.openai.com/api/docs/guides/embeddings",
+   "title": "Vector embeddings | OpenAI API",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2307.03172",
+   "title": "[2307.03172] Lost in the Middle: How Language Models Use Long Contexts",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-03"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "title": "Context windows - Claude Platform Docs",
+   "verified": "2026-12-03"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 11,
+ "history": [
+  {
+   "at": "2026-12-03T11:15:23Z",
+   "state": "draft_post",
+   "note": "built from run 47089407483"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-03T11:15:23Z"
+}

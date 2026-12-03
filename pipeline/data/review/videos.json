@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03T11:13:01Z",
+ "updated": "2026-12-03T11:15:23Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -54,6 +54,33 @@
     "updated": "2026-12-03T11:13:01Z"
    },
    "updated": "2026-12-03T11:13:01Z"
+  },
+  {
+   "id": "rag.vi",
+   "slug": "rag",
+   "lang": "vi",
+   "title": "RAG từ con số 0: cho AI đọc 2000 trang tài liệu của bạn (có tính toán thật)",
+   "stage": "final_review",
+   "run_id": 47089407483,
+   "qc": {
+    "post": {
+     "score": 93.6,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false
+    }
+   },
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/rag.vi",
+    "url": "/vi/guides/rag-tu-con-so-0-cho-ai-doc/",
+    "words": 2359,
+    "links_ok": 6,
+    "links_dropped": 0,
+    "example": false,
+    "updated": "2026-12-03T11:15:23Z"
+   },
+   "updated": "2026-12-03T11:15:23Z"
   }
  ]
 }
