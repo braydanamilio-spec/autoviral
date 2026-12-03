@@ -3,6 +3,9 @@ name: check-links
 on:
   schedule: [{ cron: '0 5 * * 1' }]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-links.yml', 'site/check_links.py']
   pull_request:
     paths: ['site/content/**', 'site/check_links.py']
 permissions: { contents: read }
