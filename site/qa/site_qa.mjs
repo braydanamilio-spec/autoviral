@@ -22,7 +22,7 @@ const CONC = +process.env.CONC || 4;
 const HL = { pt: 'pt-BR' }, RTL = new Set(['ar']);
 const TOOLS = ['ai-token-counter', 'prompt-builder', 'qr-code', 'pdf-toolkit', 'subtitle-studio'];
 const SHOTS = new Set(['vi', 'en', 'ar', 'ja', 'de']);
-const WARN = new Set((process.env.WARN || 'hreflang-none,lang-404,dir-404').split(','));   /* 404 language: website TODO (docs/HANDOFF.md) */   // reported, not failing
+const WARN = new Set((process.env.WARN || 'hreflang-none').split(','));   // reported, not failing
 const CHECKS = fs.readFileSync(path.join(HERE, 'checks.js'), 'utf8');
 const ALLOW = JSON.parse(fs.readFileSync(path.join(HERE, 'allow.json'), 'utf8'));
 const UA_NOTE = ' site-qa';

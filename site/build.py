@@ -841,7 +841,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
     canon = BASE + url
     imgu = img if (img or "").startswith("https://") else BASE + (img or "/img/og-default.png")
     hl = ""
-    if len(alt) > 1:
+    if len(alt) > 1 or not noindex:   # single-language pages still get a self link + x-default
         for l in ORDER:
             if l in alt:
                 hl += '<link rel="alternate" hreflang="%s" href="%s%s">' % (HREFLANG[l], BASE, alt[l])
@@ -1979,14 +1979,20 @@ def build_feed(lang):
 
 
 def build_404():
-    s = STR["en"]
-    tr = {l: {"h": STR[l]["not_found"], "p": STR[l]["not_found_text"], "a": STR[l]["breadcrumb_home"], "b": STR[l]["nav_guides"], "c": STR[l]["nav_search"]} for l in FULL}
-    js = ("(function(){var T=%s,p=location.pathname.split('/')[1];if(!T[p]||p==='en')return;var t=T[p],q=document.getElementById('nf');"
-          "q.querySelector('h1').textContent=t.h;q.querySelector('p').textContent=t.p;var a=q.querySelectorAll('a');"
-          "a[0].textContent=t.a;a[0].href='/'+p+'/';a[1].textContent=t.b;a[1].href='/'+p+'/guides/';a[2].textContent=t.c;a[2].href='/'+p+'/search/';document.documentElement.lang=p;if(p==='ar')document.documentElement.dir='rtl'})();" % json.dumps(tr, ensure_ascii=False))
-    body = ('<div id="nf"><h1>%s</h1><p>%s</p><p><a class="btn primary" href="/">%s</a> <a class="btn" href="/guides/">%s</a> <a class="btn" href="/search/">%s</a></p></div>'
-            % (esc(s["not_found"]), esc(s["not_found_text"]), esc(s["breadcrumb_home"]), esc(s["nav_guides"]), esc(s["nav_search"])))
-    render("en", "/404.html", s["not_found"], s["not_found_text"], body, noindex=True, scripts="<script>%s</script>" % js)
+    """Firebase hosting serves only the root /404.html (no per-folder 404), so build one full localised page per language
+    at /<lang>/404.html and let the root page swap itself for the one matching the URL prefix."""
+    langs = [l for l in FULL if l != "en"]
+    # document.open() drops the English page's listeners; on any failure the English page is shown again
+    swap = ("(function(){var p=location.pathname.split('/')[1];if(%s.indexOf(p)<0)return;var d=document,h=d.documentElement;h.style.visibility='hidden';"
+            "var show=function(){h.style.visibility=''};addEventListener('load',function(){fetch('/'+p+'/404.html').then(function(r){if(!r.ok)throw 0;return r.text()})"
+            ".then(function(t){d.open();d.write(t);d.close()}).catch(show)})})();" % json.dumps(langs))
+    for l in ["en"] + langs:
+        s = STR[l]
+        home = home_url(l)
+        body = ('<h1>%s</h1><p>%s</p><p><a class="btn primary" href="%s">%s</a> <a class="btn" href="%s/guides/">%s</a> <a class="btn" href="%s/search/">%s</a></p>'
+                % (esc(s["not_found"]), esc(s["not_found_text"]), home, esc(s["breadcrumb_home"]), PREFIX[l], esc(s["nav_guides"]), PREFIX[l], esc(s["nav_search"])))
+        render(l, PREFIX[l] + "/404.html", s["not_found"], s["not_found_text"], body, noindex=True, feed=l == "en",
+               scripts="<script>%s</script>" % swap if l == "en" else "")
 
 
 def build_pwa():
