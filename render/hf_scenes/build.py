@@ -69,11 +69,12 @@ def body(sc):
         b += '<div class="vs a-card">VS</div>'
     elif v == "meter":
         col = NAMED.get(sc.get("color", "cyan"), "#22d3ee"); n = 40
-        segs = "".join(f'<i class="a-seg" data-on="{1 if (i + 1) * 100 / n <= sc["pct"] + 1.3 else 0}" style="background:{"#15803d" if i < 24 else ("#a16207" if i < 34 else "#b91c1c")}"></i>' for i in range(n))
+        sc_ = lambda i: "#4ade80" if i < 24 else ("#facc15" if i < 34 else "#f85050")
+        segs = "".join(f'<i class="a-seg" data-on="{1 if (i + 1) * 100 / n <= sc["pct"] + 1.3 else 0}" data-c="{sc_(i)}" style="border-color:{X.dark(sc_(i), .8)}"></i>' for i in range(n))
         lab = sc["label"]; lab = lab[0] + lab[1:].lower() if lab.isupper() else lab
         b += f'<div class="mlab a-t" style="color:{col}">{e(lab)}</div><div class="mpan a-card" style="border-color:{col}"><div class="segs">{segs}</div>'
         b += f'<div class="mpct" style="color:{col}" data-pct="{sc["pct"]}">0%</div></div>'
-        if sc.get("caption"): b += f'<div class="cap a-tag" style="top:740px">{e(sc["caption"])}</div>'
+        if sc.get("caption"): b += f'<div class="cap a-tag" style="top:660px">{e(sc["caption"])}</div>'
     return b
 
 CSS = """
@@ -114,10 +115,10 @@ html,body{margin:0;background:#0a0e1a}
 .cmp ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.cmp li{display:flex;gap:24px;align-items:center;font-size:54px;font-weight:600;line-height:1.28;margin:0}
 .cmp u{text-decoration:none;font-weight:900;flex:0 0 56px}
 .vs{position:absolute;left:900px;top:490px;width:120px;height:120px;border-radius:50%;background:#0a0e1a;border:4px solid #5a6987;display:flex;align-items:center;justify-content:center;font:900 44px BVP,sans-serif;color:#e6edf7;z-index:5}
-.mlab{position:absolute;left:0;right:0;top:160px;text-align:center;font:800 76px BVP,sans-serif}
-.mpan{position:absolute;left:160px;right:160px;top:300px;height:400px;border:4px solid;border-radius:32px;background:#0c1426}
-.segs{position:absolute;left:40px;right:40px;top:50px;height:150px;display:flex;gap:8px}.segs i{flex:1;border-radius:6px;display:block;opacity:.12}
-.mpct{position:absolute;left:0;right:0;top:225px;text-align:center;font:900 130px BVP,sans-serif}
+.mlab{position:absolute;left:0;right:0;top:190px;text-align:center;font:800 76px BVP,sans-serif}
+.mpan{position:absolute;left:160px;right:160px;top:360px;height:240px;border:4px solid;border-radius:32px;background:#0c1426}
+.segs{position:absolute;left:40px;right:330px;top:71px;height:90px;display:flex;gap:8px}.segs i{flex:1;border-radius:6px;display:block;border:3px solid;box-sizing:border-box;background:transparent}
+.mpct{position:absolute;right:30px;width:290px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:900 120px BVP,sans-serif}
 """
 
 JS = """
@@ -133,8 +134,8 @@ D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i; const $
   $('.a-li').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.4},t0+.5+k*.28));
   $('.a-rib').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleY:.2},{autoAlpha:d.v==='chapter'?1:1,scaleY:1,duration:.35,ease:'power2.out'},t0+.6+k*.03));
   $('.a-tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.7));
-  const segs=$('.a-seg'); segs.forEach((el,k)=>tl.fromTo(el,{opacity:.12},{opacity:el.dataset.on==='1'?.95:.12,duration:.15},t0+.2+k*(1.1/segs.length)));
-  $('.mpct').forEach(el=>{const o={v:0};tl.to(o,{v:+el.dataset.pct,duration:1.2,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'%%'}},t0+.2)});
+  const segs=$('.a-seg'); segs.forEach((el,k)=>{if(el.dataset.on==='1')tl.fromTo(el,{backgroundColor:'rgba(0,0,0,0)',borderColor:el.style.borderColor},{backgroundColor:el.dataset.c,borderColor:el.dataset.c,duration:.15},t0+.2+k*(1.0/segs.length))});
+  $('.mpct').forEach(el=>{const o={v:0};tl.to(o,{v:+el.dataset.pct,duration:1.0,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'%%'}},t0+.2)});
 });
 """
 

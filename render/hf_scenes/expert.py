@@ -261,8 +261,8 @@ def line(sc, sid, t0):
     D = sc.get("_dur", 5.0); step = min(1.6, D * .5 / len(sc["series"]))
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
- q('.pl').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dashoffset':0}},duration:{min(1.8, D * .35):.2f},ease:'power1.inOut'}},{t0}+{beat(sc,0,.5):.2f}+k*{step:.2f}));
- q('.lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.4}},{t0}+{beat(sc,0,.5):.2f}+k*{step:.2f}+{min(1.8, D * .35):.2f}));
+ q('.pl').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dashoffset':0}},duration:1.0,ease:'power1.inOut'}},{t0}+.3+k*.15));
+ q('.lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.3}},{t0}+1.1+k*.15));
 }})();"""
     return h, js
 
