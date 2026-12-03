@@ -66,6 +66,15 @@ def articles(lang):
     return out
 
 
+_VER = {}
+def _ver(f):
+    """content hash for cache busting: the CDN keeps /apps/assets/* for a day, so a new file needs a new URL"""
+    if f not in _VER:
+        import hashlib
+        _VER[f] = hashlib.sha256(open(os.path.join(HERE, "static", f), "rb").read()).hexdigest()[:10]
+    return _VER[f]
+
+
 def L(lang, d):
     """pick language from a dict with en fallback"""
     return d.get(lang) or d["en"]
@@ -86,13 +95,13 @@ def default_footer(lang, ui):
 def css_tag(ap):
     if ap is None:   # preview mode: inline everything (used for file:// screenshots)
         return "<style>%s</style>" % open(os.path.join(HERE, "static", "apps.css"), encoding="utf-8").read()
-    return '<link rel="stylesheet" href="%sapps.css">' % ap
+    return '<link rel="stylesheet" href="%sapps.css?v=%s">' % (ap, _ver("apps.css"))
 
 
 def js_tag(ap):
     if ap is None:
         return "<script>%s</script>" % open(os.path.join(HERE, "static", "apps.js"), encoding="utf-8").read()
-    return '<script src="%sapps.js"></script>' % ap
+    return '<script src="%sapps.js?v=%s"></script>' % (ap, _ver("apps.js"))
 
 
 IDX = {}   # lang -> command-palette JSON (filled by build())

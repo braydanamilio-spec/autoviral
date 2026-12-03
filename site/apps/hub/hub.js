@@ -55,8 +55,10 @@ paintPins();render();
 window.addEventListener('apps:refresh',function(){rec=rd(RK,[]);if(!Array.isArray(rec))rec=[];render()});
 })();
 /* quick-open drawer: the tool runs in a sandboxed same-origin iframe (?embed=1), state stays in its own localStorage/hash */
-(function(){var K=AppKit,$=K.$,$$=K.$$,drw=$('#drw'),frm=$('#drwF'),tmo,cur='';if(!drw||!drw.showModal)return;
-function open(li){var href=$('h3 a',li).getAttribute('href');cur=href;
+(function(){var K=AppKit,$=K.$,$$=K.$$,drw=$('#drw'),frm=$('#drwF'),tmo,cur='',blocked=false;if(!drw||!drw.showModal)return;
+/* if a Content-Security-Policy forbids framing, skip the drawer and open the full page instead */
+document.addEventListener('securitypolicyviolation',function(e){if(/^(frame|child)-src/.test(e.effectiveDirective||e.violatedDirective||'')){blocked=true;if(drw.open&&cur){drw.close();location.href=cur}}});
+function open(li){var href=$('h3 a',li).getAttribute('href');if(blocked){location.href=href;return}cur=href;
  $('#drwT').textContent=li.getAttribute('data-n');frm.title=li.getAttribute('data-n');$('#drwFull').href=href;$('#drwE2').href=href;
  $('#drwL').hidden=false;$('#drwE').hidden=true;frm.classList.remove('on');frm.src=href+'?embed=1';
  clearTimeout(tmo);tmo=setTimeout(function(){if(!frm.classList.contains('on')){$('#drwL').hidden=true;$('#drwE').hidden=false}},10000);
