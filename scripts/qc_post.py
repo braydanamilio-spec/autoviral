@@ -318,8 +318,8 @@ def _gd(im):
     return f() if f else im.getdata()
 
 def _hud(t):
-    """Drop the 'n / m' chapter counter OCR reads in front of the HUD title (the slash is often read as l, I or |)."""
-    return re.sub(r"^[\dlI|/\s]{1,6}(?=\s)", "", t).strip()
+    """Drop the 'n / m' chapter counter OCR reads in front of the HUD title (the slash is often read as l, i, I, 1 or |)."""
+    return re.sub(r"^\s*\d{1,2}\s*[/\\il|I1!]?\s*\d{1,2}(?=\s|$)", "", t).strip()
 
 def ocr_glyphs(path, dur, w, h, S, cues, n=10):
     """OCR (tesseract) of the HUD chapter title and the subtitle band vs the script/srt text. None if tesseract is missing."""

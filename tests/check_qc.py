@@ -79,6 +79,11 @@ class Post(unittest.TestCase):
             return im
         e = qc_post.frame_visual(card(1)); f = qc_post.frame_visual(card(8))
         self.assertLess(e["fill"], 0.36); self.assertGreaterEqual(f["fill"], 0.36); self.assertLess(e["tb"], 0.35)
+    def test_hud_counter_stripped(self):
+        for raw in ("3i6 bên trong mô hình", "2l6 token đơn vị đo", "3/6 bên trong mô hình", "3 / 6 bên trong mô hình", "3|6 x", "3I6 x", "316 x"):
+            self.assertFalse(qc_post._hud(raw)[:1].isdigit(), raw)
+        self.assertEqual(qc_post._hud("3i6 bên trong mô hình"), "bên trong mô hình")
+        self.assertEqual(qc_post._hud("lớp 2 bên trong"), "lớp 2 bên trong")
     def test_lin(self): self.assertEqual(qc_post.lin(0.1, 0.1, 0.25), 1); self.assertEqual(qc_post.lin(0.4, 0.1, 0.25), 0)
 
 
