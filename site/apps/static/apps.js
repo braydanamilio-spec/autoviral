@@ -123,7 +123,7 @@ var shown=0;if(window.addEventListener)window.addEventListener('error',function(
   try{window.parent.postMessage({type:'apps:ready',path:location.pathname},location.origin)}catch(e){}}})();
 /* "continue where you left off": tools call K.snap('≈1,240 tokens · Claude Sonnet 5.5'); the dashboard shows it on the card */
 (function(){var K=window.AppKit;K.snap=K.debounce(function(text){try{var m=location.pathname.match(/\/apps\/([a-z0-9-]+)\/$/);if(!m||!text)return;
- var o=JSON.parse(localStorage.getItem('apps:snap')||'{}');if(!o||typeof o!=='object')o={};o[m[1]]={t:String(text).slice(0,80),at:Date.now()};localStorage.setItem('apps:snap',JSON.stringify(o))}catch(e){}},400)})();
+ var o=JSON.parse(localStorage.getItem('apps:snap')||'{}');if(!o||typeof o!=='object')o={};o[m[1]]={t:String(text).slice(0,80),at:Date.now(),l:K.lang};localStorage.setItem('apps:snap',JSON.stringify(o))}catch(e){}},400)})();
 /* command palette (Ctrl/Cmd+K): tools, categories, languages; arrow keys + Enter; on the dashboard Enter opens the quick drawer */
 (function(){var K=window.AppKit,dlg,inp,ul,items=[],act=0,IDX;
 try{IDX=JSON.parse(document.getElementById('apps-idx').textContent)}catch(e){return}

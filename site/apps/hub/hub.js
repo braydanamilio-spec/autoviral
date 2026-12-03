@@ -25,7 +25,7 @@ function row(box,ul,ids){var list=ids.map(function(id){return cards.filter(funct
  ul.innerHTML='';list.forEach(function(c){var n=c.cloneNode(true);n.removeAttribute('hidden');ul.appendChild(n)});box.hidden=!list.length;paintPins(ul)}
 function has(id){return cards.some(function(c){return c.getAttribute('data-id')===id})}
 function snaps(){var o;try{o=JSON.parse(localStorage.getItem('apps:snap')||'{}')}catch(e){o={}}if(!o||typeof o!=='object')o={};
- cards.forEach(function(li){var s=o[li.getAttribute('data-id')],p=$('.snip',li);if(!p)return;if(s&&s.t){p.textContent=K.t('d_last',{s:s.t});p.hidden=false}else p.hidden=true})}
+ cards.forEach(function(li){var s=o[li.getAttribute('data-id')],p=$('.snip',li);if(!p)return;if(s&&s.t&&s.l===K.lang){p.textContent=K.t('d_last',{s:s.t});p.hidden=false}else p.hidden=true})}
 function render(){snaps();var ws=norm(q.value).split(/\s+/).filter(Boolean),shown=[];
  cards.forEach(function(li){var s=ws.length?score(li,ws):1;li._s=s;var vis=s>0&&ok(li);li.hidden=!vis;if(vis)shown.push(li)});
  var order=cards.slice().sort(function(a,b){return ws.length?(b._s-a._s)||cmp(a,b):cmp(a,b)});order.forEach(function(li){grid.appendChild(li)});
