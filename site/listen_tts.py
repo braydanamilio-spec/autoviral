@@ -214,47 +214,61 @@ def text_hash(page, lang, voice):
     return hashlib.sha1((voice + "\n" + "\n".join(t for _, t in blocks)).encode()).hexdigest()[:16]
 
 
+SENT_GAP, BLOCK_GAP = 0.22, 0.45     # natural pauses: between sentences of one block / between blocks (headings, paragraphs)
+# per sentence: trim the model's leading/trailing silence, 8 ms fade-in / 12 ms fade-out (no clicks at the joins), 24 kHz mono
+TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,afade=t=in:d=0.008,areverse,"
+        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,afade=t=in:d=0.012,areverse")
+
+
 def voice_page(page, lang, slug, outdir, cache, words):
+    """channel voice (vi VieNeu, en Kokoro, ...) sentence by sentence, joined into ONE continuous file: trimmed silences,
+    short natural pauses, faded edges, one loudnorm pass at the end. Sentence timings are exact (measured while joining)."""
     import tts
     os.environ.setdefault("TTS_NO_ELEVENLABS", "1")
     blocks = blocks_of(open(page, encoding="utf-8").read(), lang)
     if not blocks: return None
-    gap = os.path.join(cache, "gap.wav")
-    if not os.path.exists(gap):
-        os.makedirs(cache, exist_ok=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.35", gap], check=True)
-    parts, meta, t, used = [], [], 0.0, set()
-    for tag, txt in blocks:
+    os.makedirs(cache, exist_ok=True)
+    gaps = {}
+    for g in (SENT_GAP, BLOCK_GAP):
+        gaps[g] = os.path.join(cache, "gap%03d.wav" % round(g * 100))
+        if not os.path.exists(gaps[g]):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(g), gaps[g]], check=True)
+    parts, meta, t, used, tmp = [], [], 0.0, set(), []
+    for bi, (tag, txt) in enumerate(blocks):
         sents = split(txt, lang) if tag not in ("pre", "table") else [txt]
-        b = {"k": key(txt if tag not in ("pre", "table") else txt), "s": round(t, 2), "t": []}
-        for s in sents:
+        if bi: parts.append(gaps[BLOCK_GAP]); t += BLOCK_GAP
+        b = {"k": key(txt), "t": []}
+        for si, s in enumerate(sents):
             if lang in LOCAL_LANG:
-                mp3, u = tts.synth(s, LOCAL_LANG[lang], "auto", cache, tier="volume")
+                mp3, u = tts.synth(s, LOCAL_LANG[lang], "auto", cache, tier="volume", strict=True)   # strict: never a silent switch to another voice
             else:
                 mp3, u = tts.synth(s, lang, "edge", cache, voice=EDGE.get(lang))
             if not mp3: raise SystemExit("TTS failed for %s/%s: %r" % (lang, slug, s[:60]))
             used.add(u)
-            wav = os.path.join(cache, "w%05d.wav" % len(parts))
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "24000", "-ac", "1", wav], check=True)
-            d = ffdur(wav); parts.append(wav)
+            if si: parts.append(gaps[SENT_GAP]); t += SENT_GAP
+            wav = os.path.join(cache, "w%05d.wav" % len(tmp))
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", TRIM, "-ar", "24000", "-ac", "1", wav], check=True)
+            if ffdur(wav) < 0.15:     # trim ate a very short/quiet sentence: keep it untrimmed
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "24000", "-ac", "1", wav], check=True)
+            d = ffdur(wav); parts.append(wav); tmp.append(wav)
             b["t"].append([round(t, 2), round(t + d, 2)]); t += d
-        parts.append(gap); t += 0.35
-        b["e"] = round(t - 0.35, 2); meta.append(b)
+        b["s"], b["e"] = b["t"][0][0], b["t"][-1][1]; meta.append(b)
     os.makedirs(outdir, exist_ok=True)
     lst = os.path.join(cache, "concat.txt")
     open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(p) for p in parts))
     mp3 = os.path.join(outdir, "%s-%s.mp3" % (lang, slug))
+    # all parts are 24 kHz mono PCM -> sample-exact concat; loudnorm in linear mode keeps the measured timings valid
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                     "-ar", "24000", "-ac", "1", "-b:a", "48k", mp3], check=True)
     doc = {"v": 1, "lang": lang, "dur": round(ffdur(mp3), 2), "voice": "+".join(sorted(used)), "blocks": meta}
-    if words:
+    if words:     # optional, repo only (the site highlights by sentence, whose timings above are exact)
         try:
             full = " ".join(txt for _, txt in blocks)
             doc["words"] = [[w, round(s, 2), round(e, 2)] for w, s, e in tts.word_times(mp3, LOCAL_LANG.get(lang, lang), full)]
         except Exception as e:
             print("[listen] word timings skipped:", repr(e)[:200])
-    for p in parts:
-        if p != gap and os.path.exists(p): os.remove(p)
+    for p in tmp:
+        if os.path.exists(p): os.remove(p)
     return mp3, doc
 
 
@@ -294,6 +308,7 @@ def main():
     ap.add_argument("--ids", required=True, help="comma list of article ids or slugs")
     ap.add_argument("--out", default=os.path.join(REPO, "out", "listen"))
     ap.add_argument("--words", action="store_true")
+    ap.add_argument("--shard", default="0/1", help="i/n: this job voices every n-th matching article, starting at i")
     ap.add_argument("--engine", default="auto", help="auto = channel voices (render/tts.py) | edge = Microsoft neural, one continuous request")
     ap.add_argument("--voice", default="", help="edge voice override, e.g. vi-VN-NamMinhNeural")
     ap.add_argument("--ab", default="", help="A/B: write ~30 s samples of the first article for these comma voices (edge names or 'vieneu') to out/listen-ab")
@@ -302,10 +317,13 @@ def main():
     lang = a.lang; pre = "" if lang == "en" else "/" + lang
     adir = os.path.join(ROOT, "content", lang, "articles")
     want = [x.strip() for x in a.ids.split(",") if x.strip()]
-    done = []
+    done, seen = [], 0
+    si, sn = (int(x) for x in a.shard.split("/"))
     for fn in sorted(os.listdir(adir)):
         slug = fn[:-3]; m = re.search(r"^id:\s*(\S+)", open(os.path.join(adir, fn), encoding="utf-8").read(), re.M)
         if want != ["all"] and slug not in want and not (m and m.group(1) in want): continue
+        seen += 1
+        if (seen - 1) % sn != si: continue
         page = os.path.join(a.pub, pre.strip("/"), "guides", slug, "index.html")
         if not os.path.exists(page): print("skip (not built / scheduled):", lang, slug); continue
         if a.ab:
@@ -320,7 +338,12 @@ def main():
             r = voice_page_edge(page, lang, slug, a.out, cache, v)
             if r: r[1]["h"] = h
         else:
+            h = text_hash(page, lang, "auto-v2:" + LOCAL_LANG.get(lang, lang))
+            try: old = json.load(open(jf, encoding="utf-8"))
+            except Exception: old = {}
+            if old.get("h") == h: print("unchanged (hash):", lang, slug); continue
             r = voice_page(page, lang, slug, a.out, cache, a.words)
+            if r: r[1]["h"] = h
         if not r: continue
         mp3, doc = r
         doc["src"] = "%s/%s" % (a.release_url, os.path.basename(mp3))
@@ -328,7 +351,7 @@ def main():
         json.dump(doc, open(os.path.join(jd, slug + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         done.append("%s/%s %.0fs %s" % (lang, slug, doc["dur"], doc["voice"]))
         print("voiced", done[-1])
-    if not done: sys.exit("nothing voiced")
+    if not done and sn == 1: sys.exit("nothing voiced")
     s = os.environ.get("GITHUB_STEP_SUMMARY")
     if s: open(s, "a").write("### Listen audio\n" + "\n".join("- " + d for d in done) + "\n")
 

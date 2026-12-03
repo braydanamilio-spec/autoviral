@@ -452,7 +452,15 @@ def listen_audio(lang, url):
     if not f or not os.path.exists(f):
         return None
     J = json.load(open(f, encoding="utf-8"))
-    pub = json.dumps({"v": J.get("v", 1), "dur": J["dur"], "blocks": J["blocks"]}, ensure_ascii=False, separators=(",", ":"))   # words stay in the repo
+    # compact public timing (v2, ~1/3 the size; public/ has a hard size budget): per block [key[:12], gap0, len0, gap1, len1, ...]
+    # in centiseconds, gap = from the previous sentence's end. Words stay in the repo; mp3 lives on the GitHub release.
+    b, prev = [], 0
+    for x in J["blocks"]:
+        r = [x["k"][:12]]
+        for s, e in x["t"]:
+            s, e = round(s * 100), round(e * 100); r += [s - prev, e - s]; prev = e
+        b.append(r)
+    pub = json.dumps({"v": 2, "d": J["dur"], "b": b}, ensure_ascii=False, separators=(",", ":"))
     path = "assets/listen/%s-%s-%s.json" % (lang, m.group(1), hashlib.md5(pub.encode()).hexdigest()[:8])
     write(path, pub)
     return J["src"], "/" + path, J["dur"]
