@@ -13,7 +13,7 @@ document.documentElement.lang=window.LANG;window.applyStatic();
 var f=window.__fb,$=function(i){return document.getElementById(i)},SESSION=12*3600*1000,loaded=false,busy=false;
 function note(kind,k){var n=$('gnote');if(!n)return;if(!k){n.className='gnote hide';n.textContent='';n.removeAttribute('data-i18n');return}n.className='gnote '+kind;n.setAttribute('data-i18n',k);n.textContent=t(k)}
 function gate(){$('gate').style.display='grid'}
-function loadApp(){if(loaded)return Promise.resolve();loaded=true;return new Promise(function(ok,no){var s=document.createElement('script');s.src='js/app/main.js';s.onload=ok;s.onerror=function(){loaded=false;no(new Error('app'))};document.body.appendChild(s)})}
+function loadApp(){if(loaded)return Promise.resolve();if(location.protocol.indexOf('http')===0&&location.hostname!=='aistepguide.com'&&location.hostname!=='localhost')return Promise.reject(new Error('host'));loaded=true;return new Promise(function(ok,no){var s=document.createElement('script');s.src='js/app/main.js';s.onload=ok;s.onerror=function(){loaded=false;no(new Error('app'))};document.body.appendChild(s)})}
 async function out(k,other){try{localStorage.removeItem('av2login')}catch(e){}try{await f.Au.signOut(f.auth)}catch(e){}note('err',k);var o=$('btn-other');if(o&&other)o.classList.remove('hide');gate()}
 try{var pend=sessionStorage.getItem('av2note');if(pend){sessionStorage.removeItem('av2note');note('err',pend)}}catch(e){}
 if(!f){gate();note('err','x397');return}

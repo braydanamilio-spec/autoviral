@@ -1,3 +1,4 @@
+if(location.protocol.indexOf('http')===0&&!/^(aistepguide\.com|localhost|127\.0\.0\.1)$/.test(location.hostname))throw new Error('host');
 window.__fb=null;
 if(window.FIREBASE_CONFIG){try{
  const B="https://www.gstatic.com/firebasejs/10.12.2/";
