@@ -142,8 +142,8 @@ def detect(text):
 
 
 CARD = (247, 247, 249)          # neutral card: every logo keeps its official colour and all tiles look like one family on any theme
-GLYPH = {"chatgpt": "0D0D0D", "openai": "0D0D0D"}   # ChatGPT / OpenAI marks are shown black on white, as in their own apps
-GRADIENT = {"gemini": ["4796E3", "9177C7", "CA6673"]}   # Gemini sparkle gradient (blue -> violet -> rose)
+GLYPH = {"chatgpt": "000000", "openai": "000000"}   # OpenAI's mark is used in black (one of its official forms), not Simple Icons' legacy teal
+GRADIENT = {}   # logos stay UNMODIFIED: one official colour, original shape and proportions, never recoloured/merged into our branding
 
 
 def glyph_color(bid):

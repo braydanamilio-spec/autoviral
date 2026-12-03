@@ -29,9 +29,16 @@ export async function publishEpisode(slug: string, privacy: 'private' | 'unliste
       'pt-BR': 'Narração gerada por IA, revisada por uma pessoa.', en: 'AI-generated narration, reviewed by a person.',
       de: 'KI-generierte Sprecherstimme, von einem Menschen geprüft.', fr: 'Voix générée par IA, relue par une personne.',
     };
+    const trademark: Record<string, string> = {   // real product logos/screens: trademark disclaimer in every description (owner rule 2026-12-03)
+      'pt-BR': 'Sem afiliação ou endosso de OpenAI, Anthropic, Google ou outras empresas mostradas; as marcas pertencem aos seus donos.',
+      en: 'Not affiliated with or endorsed by OpenAI, Anthropic, Google or other companies shown; trademarks belong to their owners.',
+      de: 'Keine Verbindung zu oder Unterstützung durch OpenAI, Anthropic, Google oder andere gezeigte Unternehmen; Marken gehören ihren Inhabern.',
+      fr: "Sans affiliation ni approbation d'OpenAI, Anthropic, Google ou des autres entreprises montrées ; les marques appartiennent à leurs propriétaires.",
+      vi: 'Không liên kết và không được OpenAI, Anthropic, Google hay các công ty xuất hiện trong video bảo trợ; nhãn hiệu thuộc về chủ sở hữu.',
+    };
     const script = {
       id: slug, lang: ch.lang, topic: slug, sources: [], title: ep.title,
-      description: `${ep.title}\n\n${disclosure[ch.lang] ?? disclosure.en}\n\n${(c.bio ?? '')}`, tags,
+      description: `${ep.title}\n\n${disclosure[ch.lang] ?? disclosure.en}\n${trademark[ch.lang] ?? trademark.en}\n\n${(c.bio ?? '')}`, tags,
     } as unknown as Script;
     const opts: UploadOptions = { privacy, ...(publishAt ? { publishAt } : {}), syntheticMedia: true };
     results[ch.id] = String(await uploadShort(mp4, script, token, opts));

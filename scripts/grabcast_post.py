@@ -18,6 +18,15 @@ DEFAULT_BASE = "https://grabcast-api-342720596878.us-central1.run.app"
 DISC = {"pt-BR": "Narração gerada por IA, revisada por uma pessoa.", "en": "AI-generated narration, reviewed by a person.",
         "de": "KI-generierte Sprecherstimme, von einem Menschen geprüft.", "fr": "Voix générée par IA, relue par une personne.",
         "vi": "Giọng đọc do AI tạo, được một người duyệt."}
+TM = {"en": "Not affiliated with or endorsed by OpenAI, Anthropic, Google or other companies shown; trademarks belong to their owners.",
+      "pt-BR": "Sem afiliação ou endosso de OpenAI, Anthropic, Google ou outras empresas mostradas; as marcas pertencem aos seus donos.",
+      "de": "Keine Verbindung zu oder Unterstützung durch OpenAI, Anthropic, Google oder andere gezeigte Unternehmen; Marken gehören ihren Inhabern.",
+      "fr": "Sans affiliation ni approbation d'OpenAI, Anthropic, Google ou des autres entreprises montrées ; les marques appartiennent à leurs propriétaires.",
+      "es": "Sin afiliación ni respaldo de OpenAI, Anthropic, Google u otras empresas mostradas; las marcas pertenecen a sus dueños.",
+      "vi": "Không liên kết và không được OpenAI, Anthropic, Google hay các công ty xuất hiện trong video bảo trợ; nhãn hiệu thuộc về chủ sở hữu."}
+# Real product logos/screens (owner rule 2026-12-03): every description carries the AI-voice line AND the trademark disclaimer.
+DISC = {k: v + "\n" + TM.get(k, TM["en"]) for k, v in DISC.items()}
+DISC.setdefault("es", "Narración generada por IA, revisada por una persona.\n" + TM["es"])
 DAILY_CAP = {"youtube": 2, "facebook_page": 3}   # our own per-account/day guard (YouTube: 1 long + 1 Short)
 _last = [0.0]
 

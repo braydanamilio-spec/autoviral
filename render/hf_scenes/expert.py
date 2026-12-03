@@ -19,7 +19,7 @@ def brand_logo(bid, size=56):
         b = reg.get(_BRAND_ALIAS.get(bid, bid)) or reg.get(bid)
         if not b or not b.get("file"): return ""
         svg = open(os.path.join(HERE, "..", "assets", "logos", b["file"])).read()
-        col = "#0d0d0d" if _BRAND_ALIAS.get(bid, bid) in ("chatgpt", "openai") else "#" + b["hex"]
+        col = "#000000" if _BRAND_ALIAS.get(bid, bid) in ("chatgpt", "openai") else "#" + b["hex"]
         svg = re.sub(r"<title>.*?</title>", "", svg).replace("<svg ", f'<svg width="{int(size * .6)}" height="{int(size * .6)}" fill="{col}" ', 1)
         return (f'<span style="display:inline-flex;align-items:center;justify-content:center;width:{size}px;height:{size}px;border-radius:{int(size * .24)}px;'
                 f'background:#f7f7f9;border:1px solid #d6d8e0;margin-right:14px;flex:none">{svg}</span>')
