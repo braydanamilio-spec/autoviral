@@ -1,0 +1,3589 @@
+{
+ "articles": [
+  {
+   "fixes": [
+    "description: 157 chars, want 90-155",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "de/was-ist-mcp",
+   "publish_at": "",
+   "score": 87,
+   "title": "Was ist MCP (Model Context Protocol)? Erklärt von innen",
+   "url": "/de/guides/was-ist-mcp/"
+  },
+  {
+   "fixes": [
+    "description: 86 chars, want 90-155",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/ai-email-writer",
+   "publish_at": "2026-12-17T02:00",
+   "score": 87,
+   "title": "AI ช่วยเขียนอีเมลภาษาไทย ให้สุภาพและยังเป็นเสียงของคุณ",
+   "url": "/th/guides/ai-email-writer/"
+  },
+  {
+   "fixes": [
+    "description: 80 chars, want 90-155",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/best-free-ai-tools",
+   "publish_at": "2026-12-07T02:00",
+   "score": 87,
+   "title": "เครื่องมือ AI ฟรีที่ดีที่สุด เลือกยังไงให้ใช้งานได้จริง",
+   "url": "/th/guides/best-free-ai-tools/"
+  },
+  {
+   "fixes": [
+    "readability: 4 very long paragraphs; split them",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/chatgpt-vs-claude-vs-gemini-guide",
+   "publish_at": "",
+   "score": 87,
+   "title": "ChatGPT vs Claude vs Gemini เทียบตามเกณฑ์ เลือกตามงาน",
+   "url": "/th/guides/chatgpt-vs-claude-vs-gemini-guide/"
+  },
+  {
+   "fixes": [
+    "description: 88 chars, want 90-155",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/claude-md-project-setup",
+   "publish_at": "2026-12-27T02:00",
+   "score": 87,
+   "title": "ตั้งค่า Claude Code ด้วยไฟล์ CLAUDE.md ให้ไม่ต้องบอกซ้ำ",
+   "url": "/th/guides/claude-md-project-setup/"
+  },
+  {
+   "fixes": [
+    "readability: 5 very long paragraphs; split them",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/n8n-vs-zapier-make",
+   "publish_at": "2026-12-12T02:00",
+   "score": 87,
+   "title": "n8n vs Zapier vs Make เลือกตัวไหนดี สำหรับมือใหม่",
+   "url": "/th/guides/n8n-vs-zapier-make/"
+  },
+  {
+   "fixes": [
+    "readability: 5 very long paragraphs; split them",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/prompt-caching-khue-arai",
+   "publish_at": "",
+   "score": 87,
+   "title": "มินิโปรเจกต์ Prompt Caching: เห็น cache hit ใน 45 นาที",
+   "url": "/th/guides/prompt-caching-khue-arai/"
+  },
+  {
+   "fixes": [
+    "readability: 5 very long paragraphs; split them",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/prompt-khian-yang-rai",
+   "publish_at": "",
+   "score": 87,
+   "title": "ผ่าพรอมต์: แก้พรอมต์ที่อ่อนทีละบรรทัด",
+   "url": "/th/guides/prompt-khian-yang-rai/"
+  },
+  {
+   "fixes": [
+    "description: 80 chars, want 90-155",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/prompt-templates-for-work",
+   "publish_at": "2027-01-01T02:00",
+   "score": 87,
+   "title": "พรอมต์ ChatGPT สำหรับงานออฟฟิศ แม่แบบใช้ซ้ำได้ทุกสัปดาห์",
+   "url": "/th/guides/prompt-templates-for-work/"
+  },
+  {
+   "fixes": [
+    "readability: 4 very long paragraphs; split them",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/token-ai-khue-arai",
+   "publish_at": "",
+   "score": 87,
+   "title": "Token ใน AI: 6 ความเชื่อผิด ๆ ที่ทำให้เสียเงิน",
+   "url": "/th/guides/token-ai-khue-arai/"
+  },
+  {
+   "fixes": [
+    "readability: 4 very long paragraphs; split them",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/use-ai-safely",
+   "publish_at": "",
+   "score": 87,
+   "title": "ใช้ AI อย่างปลอดภัย: เช็กลิสต์สำหรับผู้ใช้ทั่วไป",
+   "url": "/th/guides/use-ai-safely/"
+  },
+  {
+   "fixes": [
+    "readability: 4 very long paragraphs; split them",
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/what-is-mcp-model-context-protocol",
+   "publish_at": "",
+   "score": 87,
+   "title": "MCP คืออะไร: ช่องเสียบกลางของแอป AI ดูทะลุถึงข้างใน",
+   "url": "/th/guides/what-is-mcp-model-context-protocol/"
+  },
+  {
+   "fixes": [
+    "description: 158 chars, want 90-155"
+   ],
+   "key": "de/ki-sicher-nutzen",
+   "publish_at": "",
+   "score": 90,
+   "title": "KI sicher nutzen: Checkliste für den Alltag",
+   "url": "/de/guides/ki-sicher-nutzen/"
+  },
+  {
+   "fixes": [
+    "description: 160 chars, want 90-155"
+   ],
+   "key": "de/kostenlose-ki-tools-workflow",
+   "publish_at": "",
+   "score": 90,
+   "title": "Kostenlose KI-Tools: Workflow-Checkliste zum Abhaken",
+   "url": "/de/guides/kostenlose-ki-tools-workflow/"
+  },
+  {
+   "fixes": [
+    "description: 157 chars, want 90-155"
+   ],
+   "key": "id/jendela-konteks-ai-dijelaskan",
+   "publish_at": "",
+   "score": 90,
+   "title": "Jendela Konteks AI: Kenapa Chat Panjang Mulai Lupa",
+   "url": "/id/guides/jendela-konteks-ai-dijelaskan/"
+  },
+  {
+   "fixes": [
+    "description: 162 chars, want 90-155"
+   ],
+   "key": "vi/prompt-rag-hay-fine-tuning",
+   "publish_at": "",
+   "score": 90,
+   "title": "Prompt, RAG hay fine-tuning: cây quyết định",
+   "url": "/vi/guides/prompt-rag-hay-fine-tuning/"
+  },
+  {
+   "fixes": [
+    "hreflang: no translation shares id 'vietnamese-token-cost' (hreflang needs a pair)"
+   ],
+   "key": "vi/tieng-viet-ton-bao-nhieu-token",
+   "publish_at": "2099-01-01T00:00",
+   "score": 92,
+   "title": "Tiếng Việt tốn bao nhiêu token? Đo thật và một cái bẫy",
+   "url": "/vi/guides/tieng-viet-ton-bao-nhieu-token/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/adawat-zaka-istinaei-majaniya",
+   "publish_at": "",
+   "score": 97,
+   "title": "أدوات ذكاء اصطناعي مجانية: قائمة مهام لمسار عمل",
+   "url": "/ar/guides/adawat-zaka-istinaei-majaniya/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/ai-resume-builder-ar",
+   "publish_at": "2026-12-17T07:00",
+   "score": 97,
+   "title": "أداة بناء السيرة الذاتية بالذكاء الاصطناعي: دليل صادق",
+   "url": "/ar/guides/ai-resume-builder-ar/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/althaka-alistinai-lisunnaa-youtube",
+   "publish_at": "2027-01-01T07:00",
+   "score": 97,
+   "title": "الذكاء الاصطناعي لصنّاع محتوى يوتيوب: من الفكرة للنشر",
+   "url": "/ar/guides/althaka-alistinai-lisunnaa-youtube/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/amthilat-wukala-althaka-alistinai",
+   "publish_at": "2026-12-27T07:00",
+   "score": 97,
+   "title": "أمثلة على وكلاء الذكاء الاصطناعي: أربع حالات واقعية",
+   "url": "/ar/guides/amthilat-wukala-althaka-alistinai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/chatgpt-vs-claude-vs-gemini",
+   "publish_at": "",
+   "score": 97,
+   "title": "ChatGPT أم Claude أم Gemini: كيف تختار حسب احتياجك",
+   "url": "/ar/guides/chatgpt-vs-claude-vs-gemini/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/claude-code-sharh-lilmubtadiin",
+   "publish_at": "",
+   "score": 97,
+   "title": "مشروع صغير: جلستك الأولى مع Claude Code بأمان",
+   "url": "/ar/guides/claude-code-sharh-lilmubtadiin/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/halwasat-althaka-alistinaei",
+   "publish_at": "",
+   "score": 97,
+   "title": "هلوسة الذكاء الاصطناعي: 7 أخطاء شائعة وعلاجها",
+   "url": "/ar/guides/halwasat-althaka-alistinaei/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/istikhdam-althaka-alistinaei-bi-aman",
+   "publish_at": "",
+   "score": 97,
+   "title": "استخدام الذكاء الاصطناعي بأمان: دليل عملي للمستخدم العادي",
+   "url": "/ar/guides/istikhdam-althaka-alistinaei-bi-aman/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/kitabat-al-prompt",
+   "publish_at": "",
+   "score": 97,
+   "title": "تشريح برومبت ضعيف: إصلاحه سطرًا بسطر",
+   "url": "/ar/guides/kitabat-al-prompt/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/ma-huwa-mcp",
+   "publish_at": "",
+   "score": 97,
+   "title": "ما هو MCP؟ دليل المبتدئين إلى Model Context Protocol",
+   "url": "/ar/guides/ma-huwa-mcp/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/nafidhat-al-siyaq",
+   "publish_at": "",
+   "score": 97,
+   "title": "مشكلات نافذة السياق: لماذا ينسى الذكاء الاصطناعي",
+   "url": "/ar/guides/nafidhat-al-siyaq/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/prompt-caching-sharh",
+   "publish_at": "",
+   "score": 97,
+   "title": "مشروع التخزين المؤقت للبرومبت: شاهد الإصابات في 45 دقيقة",
+   "url": "/ar/guides/prompt-caching-sharh/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/rag-khutwa-bikhutwa",
+   "publish_at": "2026-12-22T07:00",
+   "score": 97,
+   "title": "شرح RAG خطوة بخطوة: علّم المساعد دليل شركتك",
+   "url": "/ar/guides/rag-khutwa-bikhutwa/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/rag-lil-mubtadiin",
+   "publish_at": "",
+   "score": 97,
+   "title": "RAG للمبتدئين: أسئلة المتشكك وإجاباتها",
+   "url": "/ar/guides/rag-lil-mubtadiin/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/sharh-n8n-lilmubtadiin",
+   "publish_at": "2026-12-07T07:00",
+   "score": 97,
+   "title": "شرح n8n للمبتدئين: أول سير عمل أتمتة خطوة بخطوة",
+   "url": "/ar/guides/sharh-n8n-lilmubtadiin/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/sharh-notebooklm",
+   "publish_at": "2026-12-12T07:00",
+   "score": 97,
+   "title": "شرح NotebookLM: حوّل ملفات PDF إلى شريك مذاكرة",
+   "url": "/ar/guides/sharh-notebooklm/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/tokens-fi-al-dhaka-al-istinai",
+   "publish_at": "",
+   "score": 97,
+   "title": "التوكنات في الذكاء الاصطناعي: 6 أوهام تكلّفك مالًا",
+   "url": "/ar/guides/tokens-fi-al-dhaka-al-istinai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ar/wukala-al-dhaka-al-istinai",
+   "publish_at": "",
+   "score": 97,
+   "title": "هل تحتاج وكيل ذكاء اصطناعي؟ شجرة قرار",
+   "url": "/ar/guides/wukala-al-dhaka-al-istinai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "de/bessere-prompts-schreiben",
+   "publish_at": "",
+   "score": 97,
+   "title": "Prompt-Analyse: Ein schwacher Prompt, Zeile für Zeile",
+   "url": "/de/guides/bessere-prompts-schreiben/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "de/ki-agenten-erklaert",
+   "publish_at": "",
+   "score": 97,
+   "title": "Brauchst du einen KI-Agenten? Ein Entscheidungsbaum",
+   "url": "/de/guides/ki-agenten-erklaert/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "de/kontextfenster-erklaert",
+   "publish_at": "",
+   "score": 97,
+   "title": "Kontextfenster-Probleme: Warum deine KI vergisst",
+   "url": "/de/guides/kontextfenster-erklaert/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "de/prompt-caching-erklaert",
+   "publish_at": "",
+   "score": 97,
+   "title": "Prompt Caching: Cache-Treffer in 45 Minuten sehen",
+   "url": "/de/guides/prompt-caching-erklaert/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "de/rag-fuer-einsteiger",
+   "publish_at": "",
+   "score": 97,
+   "title": "RAG für Einsteiger: Die Fragen der Skeptiker",
+   "url": "/de/guides/rag-fuer-einsteiger/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "de/was-sind-tokens-ki",
+   "publish_at": "",
+   "score": 97,
+   "title": "Tokens in KI: 6 Irrtümer, die dich Geld kosten",
+   "url": "/de/guides/was-sind-tokens-ki/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "en/ai-automation-for-beginners",
+   "publish_at": "",
+   "score": 97,
+   "title": "AI Automation for Beginners: Build Your First Workflow",
+   "url": "/guides/ai-automation-for-beginners/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "en/claude-code-claude-md-setup",
+   "publish_at": "2026-12-22T14:00",
+   "score": 97,
+   "title": "Claude Code CLAUDE.md Setup: A Practical Guide",
+   "url": "/guides/claude-code-claude-md-setup/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "en/llm-explained",
+   "publish_at": "2026-12-15T14:00",
+   "score": 97,
+   "title": "What Is an LLM? Large Language Models Explained Simply",
+   "url": "/guides/llm-explained/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "en/what-is-mcp",
+   "publish_at": "",
+   "score": 97,
+   "title": "What Is MCP (Model Context Protocol)? A Beginner's Guide",
+   "url": "/guides/what-is-mcp/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "es/ia-para-hacer-presentaciones-powerpoint",
+   "publish_at": "2026-12-09T11:00",
+   "score": 97,
+   "title": "IA para hacer presentaciones PowerPoint paso a paso",
+   "url": "/es/guides/ia-para-hacer-presentaciones-powerpoint/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "es/que-es-mcp",
+   "publish_at": "",
+   "score": 97,
+   "title": "Qué es MCP (Model Context Protocol): guía para empezar",
+   "url": "/es/guides/que-es-mcp/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "fr/claude-md-configurer-projet",
+   "publish_at": "2026-12-13T10:00",
+   "score": 97,
+   "title": "CLAUDE.md : configurer Claude Code pour votre projet",
+   "url": "/fr/guides/claude-md-configurer-projet/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "fr/quest-ce-que-mcp",
+   "publish_at": "",
+   "score": 97,
+   "title": "C'est quoi MCP (Model Context Protocol) ? Le guide",
+   "url": "/fr/guides/quest-ce-que-mcp/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/ai-agents-kya-hain",
+   "publish_at": "",
+   "score": 97,
+   "title": "AI एजेंट क्या है? क्या आपको सच में चाहिए: फ़ैसले का पेड़",
+   "url": "/hi/guides/ai-agents-kya-hain/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/ai-hallucination-kya-hai",
+   "publish_at": "",
+   "score": 97,
+   "title": "AI हैलुसिनेशन: 7 आम ग़लतियाँ और उनके हल",
+   "url": "/hi/guides/ai-hallucination-kya-hai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/ai-se-pdf-document-summary",
+   "publish_at": "2026-12-29T04:00",
+   "score": 97,
+   "title": "AI से PDF और दस्तावेज़ का सारांश कैसे बनाएँ",
+   "url": "/hi/guides/ai-se-pdf-document-summary/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/ai-surakshit-istemal",
+   "publish_at": "",
+   "score": 97,
+   "title": "AI का सुरक्षित इस्तेमाल: रोज़ के यूज़र की चेकलिस्ट",
+   "url": "/hi/guides/ai-surakshit-istemal/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/behtar-prompt-kaise-likhein",
+   "publish_at": "",
+   "score": 97,
+   "title": "अच्छा प्रॉम्प्ट कैसे लिखें: एक कमज़ोर प्रॉम्प्ट की चीर-फाड़",
+   "url": "/hi/guides/behtar-prompt-kaise-likhein/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/chatgpt-vs-claude-vs-gemini-kaun-sa-chune",
+   "publish_at": "",
+   "score": 97,
+   "title": "ChatGPT vs Claude vs Gemini: अपनी ज़रूरत से चुनें",
+   "url": "/hi/guides/chatgpt-vs-claude-vs-gemini-kaun-sa-chune/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/claude-code-shuruaati-guide",
+   "publish_at": "",
+   "score": 97,
+   "title": "Claude Code मिनी-प्रोजेक्ट: पहला सुरक्षित सेशन",
+   "url": "/hi/guides/claude-code-shuruaati-guide/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/context-window-kya-hai",
+   "publish_at": "",
+   "score": 97,
+   "title": "कॉन्टेक्स्ट विंडो की दिक़्क़तें: AI भूलता क्यों है",
+   "url": "/hi/guides/context-window-kya-hai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/excel-ke-liye-ai",
+   "publish_at": "2026-12-24T04:00",
+   "score": 97,
+   "title": "Excel के लिए AI: फ़ॉर्मूला समझें, ठीक करें और जाँचें",
+   "url": "/hi/guides/excel-ke-liye-ai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/mcp-kya-hai",
+   "publish_at": "",
+   "score": 97,
+   "title": "MCP क्या है? Model Context Protocol की गाइड",
+   "url": "/hi/guides/mcp-kya-hai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/mcp-server-tutorial-hindi",
+   "publish_at": "2026-12-14T04:00",
+   "score": 97,
+   "title": "MCP सर्वर ट्यूटोरियल: शुरुआती के लिए पहला सर्वर",
+   "url": "/hi/guides/mcp-server-tutorial-hindi/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/muft-ai-tools-workflow",
+   "publish_at": "",
+   "score": 97,
+   "title": "मुफ़्त AI टूल्स वर्कफ़्लो: काम की चेकलिस्ट",
+   "url": "/hi/guides/muft-ai-tools-workflow/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/n8n-tutorial-hindi",
+   "publish_at": "2026-12-04T04:00",
+   "score": 97,
+   "title": "n8n ट्यूटोरियल हिंदी में: शुरुआती के लिए पूरी गाइड",
+   "url": "/hi/guides/n8n-tutorial-hindi/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/prompt-caching-kya-hai",
+   "publish_at": "",
+   "score": 97,
+   "title": "Prompt Caching मिनी-प्रोजेक्ट: 45 मिनट में कैश हिट देखें",
+   "url": "/hi/guides/prompt-caching-kya-hai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/rag-kya-hai",
+   "publish_at": "",
+   "score": 97,
+   "title": "RAG क्या है? शंकालु सहकर्मी के 15 सवाल-जवाब",
+   "url": "/hi/guides/rag-kya-hai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/research-papers-ke-liye-ai",
+   "publish_at": "2026-12-19T04:00",
+   "score": 97,
+   "title": "रिसर्च पेपर पढ़ने के लिए AI: परतों में पढ़ने का तरीक़ा",
+   "url": "/hi/guides/research-papers-ke-liye-ai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/students-ke-liye-ai-tools",
+   "publish_at": "2026-12-09T04:00",
+   "score": 97,
+   "title": "स्टूडेंट्स के लिए AI टूल्स: परीक्षा के हफ़्ते की गाइड",
+   "url": "/hi/guides/students-ke-liye-ai-tools/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "hi/tokens-kya-hai-ai",
+   "publish_at": "",
+   "score": 97,
+   "title": "AI में टोकन: 6 भ्रम जो आपका पैसा खाते हैं",
+   "url": "/hi/guides/tokens-kya-hai-ai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "id/apa-itu-mcp",
+   "publish_at": "",
+   "score": 97,
+   "title": "Apa Itu MCP (Model Context Protocol)? Panduan Pemula",
+   "url": "/id/guides/apa-itu-mcp/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "id/llm-adalah-penjelasan-sederhana",
+   "publish_at": "2026-12-29T03:00",
+   "score": 97,
+   "title": "LLM Adalah: Penjelasan Sederhana untuk Pemula",
+   "url": "/id/guides/llm-adalah-penjelasan-sederhana/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "it/cos-e-mcp-model-context-protocol",
+   "publish_at": "",
+   "score": 97,
+   "title": "Cos'è MCP (Model Context Protocol): guida a fondo",
+   "url": "/it/guides/cos-e-mcp-model-context-protocol/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/ai-agent-jirei",
+   "publish_at": "2026-12-20T23:00",
+   "score": 97,
+   "title": "AIエージェントの事例3選｜小さな実例と作ってはいけない例",
+   "url": "/ja/guides/ai-agent-jirei/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/ai-agent-toha",
+   "publish_at": "",
+   "score": 97,
+   "title": "AIエージェントは要る？分岐図で判断する",
+   "url": "/ja/guides/ai-agent-toha/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/ai-anzen-tsukaikata",
+   "publish_at": "",
+   "score": 97,
+   "title": "生成AIの安全な使い方チェックリスト｜貼る前・使う前・行動前",
+   "url": "/ja/guides/ai-anzen-tsukaikata/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/ai-hallucination-taisaku",
+   "publish_at": "",
+   "score": 97,
+   "title": "AIのハルシネーション｜やりがちな7つの失敗と対策",
+   "url": "/ja/guides/ai-hallucination-taisaku/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/ai-rirekisho-shokumukeirekisho",
+   "publish_at": "2026-12-10T23:00",
+   "score": 97,
+   "title": "AI履歴書・職務経歴書の作り方｜正直に書き直すコツ",
+   "url": "/ja/guides/ai-rirekisho-shokumukeirekisho/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/ai-token-toha",
+   "publish_at": "",
+   "score": 97,
+   "title": "AIのトークン、6つの思い込みと本当のところ",
+   "url": "/ja/guides/ai-token-toha/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/ai-yougo-shu",
+   "publish_at": "2026-12-30T23:00",
+   "score": 97,
+   "title": "AI用語集｜初心者向けにやさしく解説する基本の言葉",
+   "url": "/ja/guides/ai-yougo-shu/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/chatgpt-claude-gemini-hikaku",
+   "publish_at": "",
+   "score": 97,
+   "title": "ChatGPT・Claude・Gemini比較｜5つの基準で選ぶ",
+   "url": "/ja/guides/chatgpt-claude-gemini-hikaku/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/claude-code-tsukaikata",
+   "publish_at": "",
+   "score": 97,
+   "title": "Claude Code入門｜45分で1つの変更を安全に終えるミニ実習",
+   "url": "/ja/guides/claude-code-tsukaikata/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/context-window-toha",
+   "publish_at": "",
+   "score": 97,
+   "title": "AIが忘れる？コンテキストウィンドウ症状別ガイド",
+   "url": "/ja/guides/context-window-toha/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/mcp-toha",
+   "publish_at": "",
+   "score": 97,
+   "title": "MCP（Model Context Protocol）とは？仕組みを図解で解説",
+   "url": "/ja/guides/mcp-toha/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/muryo-ai-tool-osusume",
+   "publish_at": "2026-12-05T23:00",
+   "score": 97,
+   "title": "無料AIツールおすすめの選び方｜予算ゼロで1週間回す方法",
+   "url": "/ja/guides/muryo-ai-tool-osusume/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/muryo-ai-tool-workflow",
+   "publish_at": "",
+   "score": 97,
+   "title": "無料AIツール活用チェックリスト｜上限ログと有料化の判断",
+   "url": "/ja/guides/muryo-ai-tool-workflow/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/prompt-cache-toha",
+   "publish_at": "",
+   "score": 97,
+   "title": "プロンプトキャッシュを45分で体験するミニ実践",
+   "url": "/ja/guides/prompt-cache-toha/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/prompt-kakikata",
+   "publish_at": "",
+   "score": 97,
+   "title": "プロンプト添削：弱い1本を1行ずつ直す",
+   "url": "/ja/guides/prompt-kakikata/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/rag-toha",
+   "publish_at": "",
+   "score": 97,
+   "title": "RAG、疑い深い人の質問に答える",
+   "url": "/ja/guides/rag-toha/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/rag-tutorial-hajimete",
+   "publish_at": "2026-12-15T23:00",
+   "score": 97,
+   "title": "RAGの作り方チュートリアル｜自社文書を答えさせる手順",
+   "url": "/ja/guides/rag-tutorial-hajimete/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ja/youtuber-ai-katsuyou",
+   "publish_at": "2026-12-25T23:00",
+   "score": 97,
+   "title": "YouTuber向けAI活用｜企画から台本・公開まで",
+   "url": "/ja/guides/youtuber-ai-katsuyou/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ko/mcp-ran",
+   "publish_at": "",
+   "score": 97,
+   "title": "MCP란? 구조부터 보안까지 파헤치기",
+   "url": "/ko/guides/mcp-ran/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/agentes-de-ia-explicados",
+   "publish_at": "",
+   "score": 97,
+   "title": "Você precisa de um agente de IA? Árvore de decisão",
+   "url": "/pt/guides/agentes-de-ia-explicados/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/alucinacoes-de-ia-o-que-sao",
+   "publish_at": "",
+   "score": 97,
+   "title": "Alucinação de IA: 7 erros que cometemos e como corrigir",
+   "url": "/pt/guides/alucinacoes-de-ia-o-que-sao/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/automatizar-email-com-ia-e-n8n",
+   "publish_at": "2026-12-28T12:00",
+   "score": 97,
+   "title": "Automatizar e-mail com IA e n8n, com aprovação humana",
+   "url": "/pt/guides/automatizar-email-com-ia-e-n8n/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/chatgpt-vs-claude-vs-gemini-qual-escolher",
+   "publish_at": "",
+   "score": 97,
+   "title": "ChatGPT vs Claude vs Gemini: critérios e veredito",
+   "url": "/pt/guides/chatgpt-vs-claude-vs-gemini-qual-escolher/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/claude-code-para-iniciantes",
+   "publish_at": "",
+   "score": 97,
+   "title": "Claude Code na prática: sua primeira sessão segura",
+   "url": "/pt/guides/claude-code-para-iniciantes/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/como-escrever-melhores-prompts",
+   "publish_at": "",
+   "score": 97,
+   "title": "Prompt na mesa de cirurgia: corrigindo um pedido fraco",
+   "url": "/pt/guides/como-escrever-melhores-prompts/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/como-usar-ia-com-seguranca",
+   "publish_at": "",
+   "score": 97,
+   "title": "Como usar IA com segurança: checklist do dia a dia",
+   "url": "/pt/guides/como-usar-ia-com-seguranca/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/ferramentas-de-ia-gratis-fluxo-de-trabalho",
+   "publish_at": "",
+   "score": 97,
+   "title": "Fluxo com IA grátis: checklist para cada projeto",
+   "url": "/pt/guides/ferramentas-de-ia-gratis-fluxo-de-trabalho/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/ia-para-excel-e-planilhas",
+   "publish_at": "2026-12-18T12:00",
+   "score": 97,
+   "title": "IA para Excel: corrija fórmulas e confira o resultado",
+   "url": "/pt/guides/ia-para-excel-e-planilhas/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/ia-para-ler-artigos-cientificos",
+   "publish_at": "2026-12-13T12:00",
+   "score": 97,
+   "title": "IA para ler artigos científicos sem cair em citação falsa",
+   "url": "/pt/guides/ia-para-ler-artigos-cientificos/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/janela-de-contexto-explicada",
+   "publish_at": "",
+   "score": 97,
+   "title": "Janela de contexto: por que a IA esquece o que você disse",
+   "url": "/pt/guides/janela-de-contexto-explicada/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/melhores-ferramentas-de-ia-gratis",
+   "publish_at": "2026-12-03T12:00",
+   "score": 97,
+   "title": "Melhores ferramentas de IA grátis: monte sua semana",
+   "url": "/pt/guides/melhores-ferramentas-de-ia-gratis/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/o-que-e-mcp",
+   "publish_at": "",
+   "score": 97,
+   "title": "O que é MCP (Model Context Protocol)? Guia para iniciantes",
+   "url": "/pt/guides/o-que-e-mcp/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/o-que-sao-tokens-em-ia",
+   "publish_at": "",
+   "score": 97,
+   "title": "Tokens em IA: 6 mitos que custam dinheiro",
+   "url": "/pt/guides/o-que-sao-tokens-em-ia/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/prompt-caching-explicado",
+   "publish_at": "",
+   "score": 97,
+   "title": "Mini-projeto de prompt caching: veja o cache em 45 min",
+   "url": "/pt/guides/prompt-caching-explicado/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/rag-para-iniciantes",
+   "publish_at": "",
+   "score": 97,
+   "title": "RAG para iniciantes: as perguntas de um cético",
+   "url": "/pt/guides/rag-para-iniciantes/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/resumir-pdf-com-ia",
+   "publish_at": "2026-12-23T12:00",
+   "score": 97,
+   "title": "Resumir PDF com IA: de relatório longo a resumo confiável",
+   "url": "/pt/guides/resumir-pdf-com-ia/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "pt/tutorial-servidor-mcp-para-iniciantes",
+   "publish_at": "2026-12-08T12:00",
+   "score": 97,
+   "title": "Tutorial de servidor MCP para iniciantes: crie o seu",
+   "url": "/pt/guides/tutorial-servidor-mcp-para-iniciantes/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/besplatnye-ii-instrumenty-dlya-video",
+   "publish_at": "2026-12-21T05:00",
+   "score": 97,
+   "title": "Бесплатные ИИ-инструменты для видео: честный набор",
+   "url": "/ru/guides/besplatnye-ii-instrumenty-dlya-video/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/besplatnye-ii-instrumenty-rabochiy-protsess",
+   "publish_at": "",
+   "score": 97,
+   "title": "Бесплатные ИИ-инструменты: чек-лист рабочего процесса",
+   "url": "/ru/guides/besplatnye-ii-instrumenty-rabochiy-protsess/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/bezopasnoe-ispolzovanie-ii",
+   "publish_at": "",
+   "score": 97,
+   "title": "Безопасное использование ИИ: практический чек-лист",
+   "url": "/ru/guides/bezopasnoe-ispolzovanie-ii/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/chatgpt-ili-claude-dlya-programmirovaniya",
+   "publish_at": "2026-12-31T05:00",
+   "score": 97,
+   "title": "ChatGPT или Claude для программирования: сравнение",
+   "url": "/ru/guides/chatgpt-ili-claude-dlya-programmirovaniya/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/chatgpt-vs-claude-vs-gemini-chto-vybrat",
+   "publish_at": "",
+   "score": 97,
+   "title": "ChatGPT, Claude или Gemini: сравнение по критериям",
+   "url": "/ru/guides/chatgpt-vs-claude-vs-gemini-chto-vybrat/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/chto-takoe-mcp",
+   "publish_at": "",
+   "score": 97,
+   "title": "Что такое MCP (Model Context Protocol): устройство",
+   "url": "/ru/guides/chto-takoe-mcp/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/claude-code-dlya-nachinayushchikh",
+   "publish_at": "",
+   "score": 97,
+   "title": "Claude Code: мини-проект на 45 минут для новичка",
+   "url": "/ru/guides/claude-code-dlya-nachinayushchikh/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/galliutsinatsii-ii",
+   "publish_at": "",
+   "score": 97,
+   "title": "Галлюцинации ИИ: 7 ошибок, которые мы делаем",
+   "url": "/ru/guides/galliutsinatsii-ii/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/gemini-dlya-nachinayushchikh",
+   "publish_at": "2026-12-11T05:00",
+   "score": 97,
+   "title": "Gemini для начинающих: руководство по бесплатному старту",
+   "url": "/ru/guides/gemini-dlya-nachinayushchikh/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/ii-prezentatsii-powerpoint",
+   "publish_at": "2026-12-16T05:00",
+   "score": 97,
+   "title": "ИИ для презентаций: как сделать PowerPoint за вечер",
+   "url": "/ru/guides/ii-prezentatsii-powerpoint/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/kakuyu-ii-model-vybrat",
+   "publish_at": "2026-12-26T05:00",
+   "score": 97,
+   "title": "Какую ИИ модель выбрать: путь от задачи к модели",
+   "url": "/ru/guides/kakuyu-ii-model-vybrat/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "ru/n8n-dlya-nachinayushchikh",
+   "publish_at": "2026-12-06T05:00",
+   "score": 97,
+   "title": "n8n для начинающих: первый workflow шаг за шагом",
+   "url": "/ru/guides/n8n-dlya-nachinayushchikh/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/ai-agent-khue-arai",
+   "publish_at": "",
+   "score": 97,
+   "title": "คุณต้องใช้ AI เอเจนต์จริงไหม: แผนผังตัดสินใจ",
+   "url": "/th/guides/ai-agent-khue-arai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/ai-for-small-business",
+   "publish_at": "2026-12-22T02:00",
+   "score": 97,
+   "title": "AI สำหรับร้านค้าเล็กและธุรกิจออนไลน์ เริ่มอย่างไรดี",
+   "url": "/th/guides/ai-for-small-business/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/ai-hallucination-explained",
+   "publish_at": "",
+   "score": 97,
+   "title": "AI Hallucination: 7 ข้อพลาดที่เรามักทำ และวิธีแก้",
+   "url": "/th/guides/ai-hallucination-explained/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/claude-code-for-beginners",
+   "publish_at": "",
+   "score": 97,
+   "title": "Claude Code มือใหม่: โปรเจกต์เล็กที่ลองได้ใน 45 นาที",
+   "url": "/th/guides/claude-code-for-beginners/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/context-window-khue-arai",
+   "publish_at": "",
+   "score": 97,
+   "title": "Context window มีปัญหา: ทำไม AI ถึง \"ลืม\" สิ่งที่คุณสั่ง",
+   "url": "/th/guides/context-window-khue-arai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/free-ai-tools-workflow",
+   "publish_at": "",
+   "score": 97,
+   "title": "เครื่องมือ AI ฟรี: เช็กลิสต์ใช้ต่อกันทีละขั้น",
+   "url": "/th/guides/free-ai-tools-workflow/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "th/rag-khue-arai",
+   "publish_at": "",
+   "score": 97,
+   "title": "RAG สำหรับมือใหม่: คำถามที่คนขี้สงสัยถาม",
+   "url": "/th/guides/rag-khue-arai/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "tr/mcp-nedir",
+   "publish_at": "",
+   "score": 97,
+   "title": "MCP Nedir? Model Context Protocol'ü Derinlemesine Anlamak",
+   "url": "/tr/guides/mcp-nedir/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "vi/llm-la-gi",
+   "publish_at": "2026-12-15T01:00",
+   "score": 97,
+   "title": "LLM là gì? Mô hình ngôn ngữ lớn giải thích dễ hiểu",
+   "url": "/vi/guides/llm-la-gi/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "vi/mcp-la-gi",
+   "publish_at": "",
+   "score": 97,
+   "title": "MCP (Model Context Protocol) là gì? Cho người mới",
+   "url": "/vi/guides/mcp-la-gi/"
+  },
+  {
+   "fixes": [
+    "value: add a 'Go deeper' / 'Đi sâu hơn' section"
+   ],
+   "key": "vi/tu-dong-hoa-ai-cho-nguoi-moi",
+   "publish_at": "",
+   "score": 97,
+   "title": "Tự động hóa AI cho người mới: nó chạy thế nào bên trong",
+   "url": "/vi/guides/tu-dong-hoa-ai-cho-nguoi-moi/"
+  },
+  {
+   "fixes": [],
+   "key": "de/chatgpt-claude-gemini-vergleich",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT, Claude, Gemini: Vergleich nach Kriterien",
+   "url": "/de/guides/chatgpt-claude-gemini-vergleich/"
+  },
+  {
+   "fixes": [],
+   "key": "de/claude-code-anleitung-fuer-anfaenger",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code Mini-Projekt: Deine erste sichere Sitzung",
+   "url": "/de/guides/claude-code-anleitung-fuer-anfaenger/"
+  },
+  {
+   "fixes": [],
+   "key": "de/ki-agenten-beispiele",
+   "publish_at": "2026-12-13T09:00",
+   "score": 100,
+   "title": "KI-Agenten Beispiele: 3 Alltagshelfer und 1 Warnfall",
+   "url": "/de/guides/ki-agenten-beispiele/"
+  },
+  {
+   "fixes": [],
+   "key": "de/ki-fuer-youtuber",
+   "publish_at": "2026-12-18T09:00",
+   "score": 100,
+   "title": "KI für YouTuber: Von der Idee bis zur Checkliste",
+   "url": "/de/guides/ki-fuer-youtuber/"
+  },
+  {
+   "fixes": [],
+   "key": "de/ki-glossar-begriffe-erklaert",
+   "publish_at": "2026-12-23T09:00",
+   "score": 100,
+   "title": "KI-Glossar: Die wichtigsten Begriffe einfach erklärt",
+   "url": "/de/guides/ki-glossar-begriffe-erklaert/"
+  },
+  {
+   "fixes": [],
+   "key": "de/ki-halluzinationen-erklaert",
+   "publish_at": "",
+   "score": 100,
+   "title": "KI-Halluzinationen: 7 typische Fehler und ihre Korrektur",
+   "url": "/de/guides/ki-halluzinationen-erklaert/"
+  },
+  {
+   "fixes": [],
+   "key": "de/ki-schreib-workflow-blog",
+   "publish_at": "2026-12-28T09:00",
+   "score": 100,
+   "title": "KI-Schreibworkflow für Blogs: Entwurf mit Verantwortung",
+   "url": "/de/guides/ki-schreib-workflow-blog/"
+  },
+  {
+   "fixes": [],
+   "key": "de/prompt-engineering-anleitung",
+   "publish_at": "2026-12-03T09:00",
+   "score": 100,
+   "title": "Prompt Engineering für Anfänger: Anleitung mit Beispielen",
+   "url": "/de/guides/prompt-engineering-anleitung/"
+  },
+  {
+   "fixes": [],
+   "key": "de/rag-tutorial-schritt-fuer-schritt",
+   "publish_at": "2026-12-08T09:00",
+   "score": 100,
+   "title": "RAG Tutorial Schritt für Schritt: Eigene Dokumente nutzen",
+   "url": "/de/guides/rag-tutorial-schritt-fuer-schritt/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-agents-examples",
+   "publish_at": "2026-12-17T14:00",
+   "score": 100,
+   "title": "AI Agents Examples: 3 Small Real Ones and 1 to Skip",
+   "url": "/guides/ai-agents-examples/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-agents-explained",
+   "publish_at": "",
+   "score": 100,
+   "title": "Do You Need an AI Agent? A Decision Tree",
+   "url": "/guides/ai-agents-explained/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-email-writer",
+   "publish_at": "2026-12-14T14:00",
+   "score": 100,
+   "title": "AI Email Writer: Draft Tricky Emails in Your Own Voice",
+   "url": "/guides/ai-email-writer/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-for-excel",
+   "publish_at": "2026-12-16T14:00",
+   "score": 100,
+   "title": "AI for Excel Spreadsheets: Fix Formulas and Double-Check",
+   "url": "/guides/ai-for-excel/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-for-research-papers",
+   "publish_at": "2026-12-12T14:00",
+   "score": 100,
+   "title": "AI for Research Papers: Read in Layers, Verify Every Source",
+   "url": "/guides/ai-for-research-papers/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-for-youtube-creators",
+   "publish_at": "2026-12-21T14:00",
+   "score": 100,
+   "title": "AI for YouTube Creators: Idea to Script to Publish",
+   "url": "/guides/ai-for-youtube-creators/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-glossary-terms-explained",
+   "publish_at": "2026-12-25T14:00",
+   "score": 100,
+   "title": "AI Glossary: Common AI Terms Explained Simply",
+   "url": "/guides/ai-glossary-terms-explained/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-hallucinations-explained",
+   "publish_at": "",
+   "score": 100,
+   "title": "AI Hallucinations: 7 Mistakes People Make and the Fixes",
+   "url": "/guides/ai-hallucinations-explained/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-learning-roadmap-for-beginners",
+   "publish_at": "2027-01-01T14:00",
+   "score": 100,
+   "title": "AI Learning Roadmap: Build Your 30-Day Plan in 1 Hour",
+   "url": "/guides/ai-learning-roadmap-for-beginners/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-meeting-notes",
+   "publish_at": "2026-12-07T14:00",
+   "score": 100,
+   "title": "AI Meeting Notes: Turn Messy Meetings Into Action",
+   "url": "/guides/ai-meeting-notes/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-presentation-maker-powerpoint",
+   "publish_at": "2026-12-23T14:00",
+   "score": 100,
+   "title": "AI Presentation Maker for PowerPoint: Outline to Deck",
+   "url": "/guides/ai-presentation-maker-powerpoint/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-privacy-settings-checklist",
+   "publish_at": "2026-12-28T14:00",
+   "score": 100,
+   "title": "AI Privacy Settings Checklist: A 10-Minute Tune-Up",
+   "url": "/guides/ai-privacy-settings-checklist/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-resume-builder",
+   "publish_at": "2026-12-09T14:00",
+   "score": 100,
+   "title": "AI Resume Builder: 7 Mistakes That Make a CV Untrue",
+   "url": "/guides/ai-resume-builder/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-summarize-pdf-documents",
+   "publish_at": "2026-12-20T14:00",
+   "score": 100,
+   "title": "AI Summarize PDF Documents You Can Actually Trust",
+   "url": "/guides/ai-summarize-pdf-documents/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-tools-for-small-business",
+   "publish_at": "2026-12-18T14:00",
+   "score": 100,
+   "title": "AI Tools for Small Business: A Practical Starter Plan",
+   "url": "/guides/ai-tools-for-small-business/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-tools-for-students",
+   "publish_at": "2026-12-04T14:00",
+   "score": 100,
+   "title": "AI Tools for Students: 6 Myths vs Facts",
+   "url": "/guides/ai-tools-for-students/"
+  },
+  {
+   "fixes": [],
+   "key": "en/ai-writing-workflow-blog",
+   "publish_at": "2026-12-29T14:00",
+   "score": 100,
+   "title": "AI Writing Workflow for Blog Posts: Common Mistakes",
+   "url": "/guides/ai-writing-workflow-blog/"
+  },
+  {
+   "fixes": [],
+   "key": "en/automate-email-with-ai-n8n",
+   "publish_at": "2026-12-24T14:00",
+   "score": 100,
+   "title": "Automate Email With AI and n8n: A Safe Setup",
+   "url": "/guides/automate-email-with-ai-n8n/"
+  },
+  {
+   "fixes": [],
+   "key": "en/best-free-ai-tools",
+   "publish_at": "2026-12-03T14:00",
+   "score": 100,
+   "title": "Best Free AI Tools: Three Free Stacks Compared",
+   "url": "/guides/best-free-ai-tools/"
+  },
+  {
+   "fixes": [],
+   "key": "en/chatgpt-prompts-for-work",
+   "publish_at": "2026-12-26T14:00",
+   "score": 100,
+   "title": "ChatGPT Prompts for Work: 8 Reusable Templates",
+   "url": "/guides/chatgpt-prompts-for-work/"
+  },
+  {
+   "fixes": [],
+   "key": "en/chatgpt-vs-claude-coding",
+   "publish_at": "2026-12-06T14:00",
+   "score": 100,
+   "title": "ChatGPT vs Claude for Coding: Run the Test Yourself",
+   "url": "/guides/chatgpt-vs-claude-coding/"
+  },
+  {
+   "fixes": [],
+   "key": "en/chatgpt-vs-claude-vs-gemini",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT vs Claude vs Gemini: How to Choose by Your Needs",
+   "url": "/guides/chatgpt-vs-claude-vs-gemini/"
+  },
+  {
+   "fixes": [],
+   "key": "en/claude-code-beginner-guide",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code Mini-Project: Your First Safe Session",
+   "url": "/guides/claude-code-beginner-guide/"
+  },
+  {
+   "fixes": [],
+   "key": "en/context-window-explained",
+   "publish_at": "",
+   "score": 100,
+   "title": "Context Window Problems: Why Your AI Forgets",
+   "url": "/guides/context-window-explained/"
+  },
+  {
+   "fixes": [],
+   "key": "en/free-ai-image-generator-guide",
+   "publish_at": "2026-12-30T14:00",
+   "score": 100,
+   "title": "Free AI Image Generators: 6 Myths, Checked",
+   "url": "/guides/free-ai-image-generator-guide/"
+  },
+  {
+   "fixes": [],
+   "key": "en/free-ai-tools-workflow",
+   "publish_at": "",
+   "score": 100,
+   "title": "Free AI Tools Workflow: A Working Checklist",
+   "url": "/guides/free-ai-tools-workflow/"
+  },
+  {
+   "fixes": [],
+   "key": "en/free-ai-video-tools",
+   "publish_at": "2026-12-27T14:00",
+   "score": 100,
+   "title": "Free AI Video Tools: Make an Explainer on a Budget",
+   "url": "/guides/free-ai-video-tools/"
+  },
+  {
+   "fixes": [],
+   "key": "en/gemini-ai-beginners-guide",
+   "publish_at": "2026-12-19T14:00",
+   "score": 100,
+   "title": "Gemini AI Beginners Guide: Start With a Free Account",
+   "url": "/guides/gemini-ai-beginners-guide/"
+  },
+  {
+   "fixes": [],
+   "key": "en/is-chatgpt-safe",
+   "publish_at": "2026-12-11T14:00",
+   "score": 100,
+   "title": "Is ChatGPT Safe? What Happens After You Press Enter",
+   "url": "/guides/is-chatgpt-safe/"
+  },
+  {
+   "fixes": [],
+   "key": "en/mcp-server-tutorial",
+   "publish_at": "2026-12-08T14:00",
+   "score": 100,
+   "title": "MCP Server Tutorial for Beginners: Your First Tool",
+   "url": "/guides/mcp-server-tutorial/"
+  },
+  {
+   "fixes": [],
+   "key": "en/n8n-tutorial-beginners",
+   "publish_at": "2026-12-03T14:00",
+   "score": 100,
+   "title": "n8n Tutorial for Beginners: Build a Weekly Report",
+   "url": "/guides/n8n-tutorial-beginners/"
+  },
+  {
+   "fixes": [],
+   "key": "en/n8n-vs-zapier-make",
+   "publish_at": "2026-12-10T14:00",
+   "score": 100,
+   "title": "n8n vs Zapier vs Make: Which Should You Pick?",
+   "url": "/guides/n8n-vs-zapier-make/"
+  },
+  {
+   "fixes": [],
+   "key": "en/notebooklm-guide",
+   "publish_at": "2026-12-05T14:00",
+   "score": 100,
+   "title": "NotebookLM Tutorial: Turn PDFs Into a Study Partner",
+   "url": "/guides/notebooklm-guide/"
+  },
+  {
+   "fixes": [],
+   "key": "en/prompt-caching-explained",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt Caching Mini-Project: See Cache Hits in 45 Min",
+   "url": "/guides/prompt-caching-explained/"
+  },
+  {
+   "fixes": [],
+   "key": "en/prompt-engineering-guide",
+   "publish_at": "2026-12-03T14:00",
+   "score": 100,
+   "title": "Prompt Engineering for Beginners: A 5-Prompt Test",
+   "url": "/guides/prompt-engineering-guide/"
+  },
+  {
+   "fixes": [],
+   "key": "en/prompting-vs-rag-vs-fine-tuning",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompting vs RAG vs Fine-Tuning: Which One Should You Use?",
+   "url": "/guides/prompting-vs-rag-vs-fine-tuning/"
+  },
+  {
+   "fixes": [],
+   "key": "en/rag-for-beginners",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG for Beginners: Skeptic's Questions Answered",
+   "url": "/guides/rag-for-beginners/"
+  },
+  {
+   "fixes": [],
+   "key": "en/rag-hands-on-tutorial",
+   "publish_at": "2026-12-13T14:00",
+   "score": 100,
+   "title": "RAG Tutorial Step by Step: Teach AI Your Own Handbook",
+   "url": "/guides/rag-hands-on-tutorial/"
+  },
+  {
+   "fixes": [],
+   "key": "en/system-prompts-explained",
+   "publish_at": "",
+   "score": 100,
+   "title": "System Prompts Explained: What They Are and How to Write One",
+   "url": "/guides/system-prompts-explained/"
+  },
+  {
+   "fixes": [],
+   "key": "en/temperature-and-top-p-explained",
+   "publish_at": "",
+   "score": 100,
+   "title": "Temperature, Top-p and Max Tokens Explained in Plain English",
+   "url": "/guides/temperature-and-top-p-explained/"
+  },
+  {
+   "fixes": [],
+   "key": "en/using-ai-safely",
+   "publish_at": "",
+   "score": 100,
+   "title": "Using AI Safely: A Practical Checklist for Everyday Users",
+   "url": "/guides/using-ai-safely/"
+  },
+  {
+   "fixes": [],
+   "key": "en/what-are-tokens",
+   "publish_at": "",
+   "score": 100,
+   "title": "Tokens in AI: 6 Myths That Cost You Money",
+   "url": "/guides/what-are-tokens/"
+  },
+  {
+   "fixes": [],
+   "key": "en/which-ai-model-to-use",
+   "publish_at": "2026-12-31T14:00",
+   "score": 100,
+   "title": "Which AI Model to Use? A Decision Tree by Task",
+   "url": "/guides/which-ai-model-to-use/"
+  },
+  {
+   "fixes": [],
+   "key": "en/write-better-prompts",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt Teardown: Fixing One Weak Prompt Line by Line",
+   "url": "/guides/write-better-prompts/"
+  },
+  {
+   "fixes": [],
+   "key": "es/agentes-de-ia-que-son",
+   "publish_at": "",
+   "score": 100,
+   "title": "¿Necesitas un agente de IA? Un árbol de decisión",
+   "url": "/es/guides/agentes-de-ia-que-son/"
+  },
+  {
+   "fixes": [],
+   "key": "es/alucinaciones-ia-que-son-y-como-evitarlas",
+   "publish_at": "",
+   "score": 100,
+   "title": "Alucinaciones de IA: 7 errores comunes y cómo evitarlos",
+   "url": "/es/guides/alucinaciones-ia-que-son-y-como-evitarlas/"
+  },
+  {
+   "fixes": [],
+   "key": "es/chatgpt-vs-claude-para-programar",
+   "publish_at": "2026-12-24T11:00",
+   "score": 100,
+   "title": "ChatGPT vs Claude para programar: un mismo bug, dos IA",
+   "url": "/es/guides/chatgpt-vs-claude-para-programar/"
+  },
+  {
+   "fixes": [],
+   "key": "es/chatgpt-vs-claude-vs-gemini-cual-elegir",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT vs Claude vs Gemini: cómo elegir según tu uso",
+   "url": "/es/guides/chatgpt-vs-claude-vs-gemini-cual-elegir/"
+  },
+  {
+   "fixes": [],
+   "key": "es/claude-code-para-principiantes",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code para principiantes: guía de la primera sesión",
+   "url": "/es/guides/claude-code-para-principiantes/"
+  },
+  {
+   "fixes": [],
+   "key": "es/como-escribir-prompts",
+   "publish_at": "",
+   "score": 100,
+   "title": "Cómo escribir prompts: un prompt flojo, línea por línea",
+   "url": "/es/guides/como-escribir-prompts/"
+  },
+  {
+   "fixes": [],
+   "key": "es/herramientas-de-ia-gratis-flujo-de-trabajo",
+   "publish_at": "",
+   "score": 100,
+   "title": "Herramientas de IA gratis: flujo para investigar y crear",
+   "url": "/es/guides/herramientas-de-ia-gratis-flujo-de-trabajo/"
+  },
+  {
+   "fixes": [],
+   "key": "es/herramientas-ia-video-gratis",
+   "publish_at": "2026-12-14T11:00",
+   "score": 100,
+   "title": "Herramientas de IA para video gratis: guía honesta",
+   "url": "/es/guides/herramientas-ia-video-gratis/"
+  },
+  {
+   "fixes": [],
+   "key": "es/mejores-herramientas-de-ia-gratis",
+   "publish_at": "2026-12-04T11:00",
+   "score": 100,
+   "title": "Mejores herramientas de IA gratis: 3 combinaciones",
+   "url": "/es/guides/mejores-herramientas-de-ia-gratis/"
+  },
+  {
+   "fixes": [],
+   "key": "es/n8n-vs-zapier-vs-make",
+   "publish_at": "2026-12-29T11:00",
+   "score": 100,
+   "title": "n8n, Zapier o Make: elige con un árbol de decisión",
+   "url": "/es/guides/n8n-vs-zapier-vs-make/"
+  },
+  {
+   "fixes": [],
+   "key": "es/prompt-caching-que-es",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt caching en 45 minutos: pruébalo con un script",
+   "url": "/es/guides/prompt-caching-que-es/"
+  },
+  {
+   "fixes": [],
+   "key": "es/que-modelo-de-ia-usar",
+   "publish_at": "2026-12-19T11:00",
+   "score": 100,
+   "title": "Qué modelo de IA usar: un camino de decisión práctico",
+   "url": "/es/guides/que-modelo-de-ia-usar/"
+  },
+  {
+   "fixes": [],
+   "key": "es/que-son-los-tokens-en-ia",
+   "publish_at": "",
+   "score": 100,
+   "title": "Tokens en IA: 6 mitos que te cuestan dinero",
+   "url": "/es/guides/que-son-los-tokens-en-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "es/rag-ia-para-principiantes",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG para principiantes: las preguntas del escéptico",
+   "url": "/es/guides/rag-ia-para-principiantes/"
+  },
+  {
+   "fixes": [],
+   "key": "es/usar-ia-de-forma-segura",
+   "publish_at": "",
+   "score": 100,
+   "title": "Usar la IA con seguridad: guía práctica para el día a día",
+   "url": "/es/guides/usar-ia-de-forma-segura/"
+  },
+  {
+   "fixes": [],
+   "key": "es/ventana-de-contexto-ia",
+   "publish_at": "",
+   "score": 100,
+   "title": "Ventana de contexto: por qué tu IA \"olvida\" y qué hacer",
+   "url": "/es/guides/ventana-de-contexto-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/agents-ia-expliques",
+   "publish_at": "",
+   "score": 100,
+   "title": "Faut-il un agent IA ? L'arbre de décision",
+   "url": "/fr/guides/agents-ia-expliques/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/chatgpt-claude-gemini-lequel-choisir",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT vs Claude vs Gemini : lequel choisir ?",
+   "url": "/fr/guides/chatgpt-claude-gemini-lequel-choisir/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/claude-code-guide-debutant",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code : mini-projet pour ta première session",
+   "url": "/fr/guides/claude-code-guide-debutant/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/fenetre-de-contexte-expliquee",
+   "publish_at": "",
+   "score": 100,
+   "title": "Fenêtre de contexte : pourquoi ton IA oublie",
+   "url": "/fr/guides/fenetre-de-contexte-expliquee/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/generateur-image-ia-gratuit",
+   "publish_at": "2026-12-23T10:00",
+   "score": 100,
+   "title": "Générateur d'images IA gratuit : le guide pratique",
+   "url": "/fr/guides/generateur-image-ia-gratuit/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/hallucinations-ia-explications",
+   "publish_at": "",
+   "score": 100,
+   "title": "Hallucination IA : 7 erreurs fréquentes et leurs remèdes",
+   "url": "/fr/guides/hallucinations-ia-explications/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/ia-pour-petite-entreprise",
+   "publish_at": "2026-12-08T10:00",
+   "score": 100,
+   "title": "IA pour petite entreprise : par où commencer",
+   "url": "/fr/guides/ia-pour-petite-entreprise/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/mieux-ecrire-ses-prompts",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt : dissection d'une consigne faible, ligne à ligne",
+   "url": "/fr/guides/mieux-ecrire-ses-prompts/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/outils-ia-gratuits-workflow",
+   "publish_at": "",
+   "score": 100,
+   "title": "Outils IA gratuits : la checklist de l'idée à la publication",
+   "url": "/fr/guides/outils-ia-gratuits-workflow/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/prompt-caching-explique",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt caching : mini-projet, vois les hits en 45 min",
+   "url": "/fr/guides/prompt-caching-explique/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/prompts-chatgpt-pour-le-travail",
+   "publish_at": "2026-12-18T10:00",
+   "score": 100,
+   "title": "Prompts ChatGPT pour le travail : 8 modèles",
+   "url": "/fr/guides/prompts-chatgpt-pour-le-travail/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/quest-ce-quun-token-ia",
+   "publish_at": "",
+   "score": 100,
+   "title": "Tokens en IA : 6 idées reçues qui coûtent cher",
+   "url": "/fr/guides/quest-ce-quun-token-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/rag-pour-debutants",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG pour débutants : les questions d'un sceptique",
+   "url": "/fr/guides/rag-pour-debutants/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/tutoriel-n8n-debutants",
+   "publish_at": "2026-12-03T10:00",
+   "score": 100,
+   "title": "Tutoriel n8n pour débutants : votre 1er workflow",
+   "url": "/fr/guides/tutoriel-n8n-debutants/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/tutoriel-notebooklm",
+   "publish_at": "2026-12-28T10:00",
+   "score": 100,
+   "title": "Tutoriel NotebookLM : étudier avec vos propres PDF",
+   "url": "/fr/guides/tutoriel-notebooklm/"
+  },
+  {
+   "fixes": [],
+   "key": "fr/utiliser-lia-en-securite",
+   "publish_at": "",
+   "score": 100,
+   "title": "Utiliser l'IA en sécurité : la checklist du quotidien",
+   "url": "/fr/guides/utiliser-lia-en-securite/"
+  },
+  {
+   "fixes": [],
+   "key": "id/agen-ai-adalah",
+   "publish_at": "",
+   "score": 100,
+   "title": "Perlu Agen AI? Pohon Keputusan dari Prompt sampai Agen",
+   "url": "/id/guides/agen-ai-adalah/"
+  },
+  {
+   "fixes": [],
+   "key": "id/ai-catat-rapat-notulen",
+   "publish_at": "2026-12-19T03:00",
+   "score": 100,
+   "title": "AI Notulen Rapat: Cara Mencatat Rapat Lebih Rapi",
+   "url": "/id/guides/ai-catat-rapat-notulen/"
+  },
+  {
+   "fixes": [],
+   "key": "id/alur-kerja-tools-ai-gratis",
+   "publish_at": "",
+   "score": 100,
+   "title": "Tools AI Gratis: Daftar Periksa Alur Kerja",
+   "url": "/id/guides/alur-kerja-tools-ai-gratis/"
+  },
+  {
+   "fixes": [],
+   "key": "id/apa-itu-token-ai",
+   "publish_at": "",
+   "score": 100,
+   "title": "Token AI: 6 Mitos yang Bikin Tagihanmu Membengkak",
+   "url": "/id/guides/apa-itu-token-ai/"
+  },
+  {
+   "fixes": [],
+   "key": "id/apakah-chatgpt-aman",
+   "publish_at": "2026-12-24T03:00",
+   "score": 100,
+   "title": "Apakah ChatGPT Aman? Penjelasan Data dan Risikonya",
+   "url": "/id/guides/apakah-chatgpt-aman/"
+  },
+  {
+   "fixes": [],
+   "key": "id/cara-menulis-prompt-ai",
+   "publish_at": "",
+   "score": 100,
+   "title": "Bedah Prompt: Memperbaiki Satu Prompt Lemah per Baris",
+   "url": "/id/guides/cara-menulis-prompt-ai/"
+  },
+  {
+   "fixes": [],
+   "key": "id/chatgpt-vs-claude-vs-gemini-pilih-mana",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT vs Claude vs Gemini: Cara Memilih Sesuai Kebutuhan",
+   "url": "/id/guides/chatgpt-vs-claude-vs-gemini-pilih-mana/"
+  },
+  {
+   "fixes": [],
+   "key": "id/claude-code-untuk-pemula",
+   "publish_at": "",
+   "score": 100,
+   "title": "Mini Proyek Claude Code: Sesi Pertama yang Aman",
+   "url": "/id/guides/claude-code-untuk-pemula/"
+  },
+  {
+   "fixes": [],
+   "key": "id/halusinasi-ai-adalah",
+   "publish_at": "",
+   "score": 100,
+   "title": "Halusinasi AI: 7 Kesalahan yang Sering Terjadi",
+   "url": "/id/guides/halusinasi-ai-adalah/"
+  },
+  {
+   "fixes": [],
+   "key": "id/menggunakan-ai-dengan-aman",
+   "publish_at": "",
+   "score": 100,
+   "title": "Cara Menggunakan AI dengan Aman: Daftar Periksa",
+   "url": "/id/guides/menggunakan-ai-dengan-aman/"
+  },
+  {
+   "fixes": [],
+   "key": "id/pengaturan-privasi-ai-checklist",
+   "publish_at": "2026-12-09T03:00",
+   "score": 100,
+   "title": "Pengaturan Privasi AI: Checklist 10 Menit",
+   "url": "/id/guides/pengaturan-privasi-ai-checklist/"
+  },
+  {
+   "fixes": [],
+   "key": "id/prompt-caching-adalah",
+   "publish_at": "",
+   "score": 100,
+   "title": "Mini-Proyek Prompt Caching: Buktikan Cache Hit",
+   "url": "/id/guides/prompt-caching-adalah/"
+  },
+  {
+   "fixes": [],
+   "key": "id/prompt-engineering-untuk-pemula",
+   "publish_at": "2026-12-04T03:00",
+   "score": 100,
+   "title": "Prompt Engineering untuk Pemula: Panduan Praktis",
+   "url": "/id/guides/prompt-engineering-untuk-pemula/"
+  },
+  {
+   "fixes": [],
+   "key": "id/rag-ai-untuk-pemula",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG untuk Pemula: Jawaban atas Pertanyaan Skeptis",
+   "url": "/id/guides/rag-ai-untuk-pemula/"
+  },
+  {
+   "fixes": [],
+   "key": "id/roadmap-belajar-ai-untuk-pemula",
+   "publish_at": "2026-12-14T03:00",
+   "score": 100,
+   "title": "Roadmap Belajar AI untuk Pemula dalam 30 Hari",
+   "url": "/id/guides/roadmap-belajar-ai-untuk-pemula/"
+  },
+  {
+   "fixes": [],
+   "key": "it/agenti-ia-cosa-sono",
+   "publish_at": "",
+   "score": 100,
+   "title": "Ti serve un agente IA? Un albero decisionale",
+   "url": "/it/guides/agenti-ia-cosa-sono/"
+  },
+  {
+   "fixes": [],
+   "key": "it/allucinazioni-ia-cosa-sono",
+   "publish_at": "",
+   "score": 100,
+   "title": "Allucinazioni dell'IA: 7 errori comuni e come evitarli",
+   "url": "/it/guides/allucinazioni-ia-cosa-sono/"
+  },
+  {
+   "fixes": [],
+   "key": "it/chatgpt-vs-claude-vs-gemini-quale-scegliere",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT, Claude o Gemini: confronto per criteri",
+   "url": "/it/guides/chatgpt-vs-claude-vs-gemini-quale-scegliere/"
+  },
+  {
+   "fixes": [],
+   "key": "it/come-scrivere-prompt-efficaci",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt sezionato: correggere un prompt debole riga per riga",
+   "url": "/it/guides/come-scrivere-prompt-efficaci/"
+  },
+  {
+   "fixes": [],
+   "key": "it/cosa-sono-i-token-ia",
+   "publish_at": "",
+   "score": 100,
+   "title": "Token IA: 6 miti che ti fanno spendere di più",
+   "url": "/it/guides/cosa-sono-i-token-ia/"
+  },
+  {
+   "fixes": [],
+   "key": "it/finestra-di-contesto-ia-spiegata",
+   "publish_at": "",
+   "score": 100,
+   "title": "Finestra di contesto IA: perché l'IA si dimentica",
+   "url": "/it/guides/finestra-di-contesto-ia-spiegata/"
+  },
+  {
+   "fixes": [],
+   "key": "it/flusso-di-scrittura-con-ia-per-blog",
+   "publish_at": "2026-12-11T08:00",
+   "score": 100,
+   "title": "Flusso di scrittura con IA per il blog, passo per passo",
+   "url": "/it/guides/flusso-di-scrittura-con-ia-per-blog/"
+  },
+  {
+   "fixes": [],
+   "key": "it/guida-claude-code-per-principianti",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code: mini-progetto per la prima sessione",
+   "url": "/it/guides/guida-claude-code-per-principianti/"
+  },
+  {
+   "fixes": [],
+   "key": "it/guida-prompt-engineering-principianti",
+   "publish_at": "2026-12-06T08:00",
+   "score": 100,
+   "title": "Prompt engineering per principianti: guida pratica",
+   "url": "/it/guides/guida-prompt-engineering-principianti/"
+  },
+  {
+   "fixes": [],
+   "key": "it/ia-per-articoli-scientifici-leggere-papers",
+   "publish_at": "2026-12-26T08:00",
+   "score": 100,
+   "title": "IA per articoli scientifici: leggere un paper a strati",
+   "url": "/it/guides/ia-per-articoli-scientifici-leggere-papers/"
+  },
+  {
+   "fixes": [],
+   "key": "it/ia-per-excel-formule-e-fogli-di-calcolo",
+   "publish_at": "2026-12-31T08:00",
+   "score": 100,
+   "title": "IA per Excel: formule spiegate, corrette e verificate",
+   "url": "/it/guides/ia-per-excel-formule-e-fogli-di-calcolo/"
+  },
+  {
+   "fixes": [],
+   "key": "it/ia-per-studenti-strumenti-gratuiti",
+   "publish_at": "2026-12-16T08:00",
+   "score": 100,
+   "title": "IA per studenti: strumenti gratuiti e regole d'uso",
+   "url": "/it/guides/ia-per-studenti-strumenti-gratuiti/"
+  },
+  {
+   "fixes": [],
+   "key": "it/prompt-caching-spiegato",
+   "publish_at": "",
+   "score": 100,
+   "title": "Mini-progetto prompt caching: vedi le cache hit in 45 min",
+   "url": "/it/guides/prompt-caching-spiegato/"
+  },
+  {
+   "fixes": [],
+   "key": "it/rag-ia-per-principianti",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG per principianti: le domande di un collega scettico",
+   "url": "/it/guides/rag-ia-per-principianti/"
+  },
+  {
+   "fixes": [],
+   "key": "it/strumenti-ia-gratuiti-flusso-di-lavoro",
+   "publish_at": "",
+   "score": 100,
+   "title": "Strumenti IA gratuiti: checklist di un flusso completo",
+   "url": "/it/guides/strumenti-ia-gratuiti-flusso-di-lavoro/"
+  },
+  {
+   "fixes": [],
+   "key": "it/tutorial-server-mcp-per-principianti",
+   "publish_at": "2026-12-21T08:00",
+   "score": 100,
+   "title": "Tutorial server MCP per principianti: il primo tool",
+   "url": "/it/guides/tutorial-server-mcp-per-principianti/"
+  },
+  {
+   "fixes": [],
+   "key": "it/usare-ia-in-sicurezza",
+   "publish_at": "",
+   "score": 100,
+   "title": "Usare l'IA in sicurezza: la checklist di ogni giorno",
+   "url": "/it/guides/usare-ia-in-sicurezza/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/ai-agent-ran",
+   "publish_at": "",
+   "score": 100,
+   "title": "AI 에이전트가 정말 필요할까? 판단 트리",
+   "url": "/ko/guides/ai-agent-ran/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/ai-anjeonhage-sayonghagi",
+   "publish_at": "",
+   "score": 100,
+   "title": "AI 안전하게 사용하기: 일상 사용자 체크리스트",
+   "url": "/ko/guides/ai-anjeonhage-sayonghagi/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/ai-hwangak-hyeonsang",
+   "publish_at": "",
+   "score": 100,
+   "title": "AI 환각 현상: 흔한 실수 7가지와 대처법",
+   "url": "/ko/guides/ai-hwangak-hyeonsang/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/ai-imeil-jakseong",
+   "publish_at": "2026-12-10T00:00",
+   "score": 100,
+   "title": "AI 이메일 작성법: 내 말투 그대로 업무 메일 쓰기",
+   "url": "/ko/guides/ai-imeil-jakseong/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/ai-token-iran",
+   "publish_at": "",
+   "score": 100,
+   "title": "AI 토큰, 많이들 오해하는 6가지 사실",
+   "url": "/ko/guides/ai-token-iran/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/chatgpt-claude-gemini-bigyo",
+   "publish_at": "",
+   "score": 100,
+   "title": "챗GPT 클로드 제미나이 비교: 기준별 판정표",
+   "url": "/ko/guides/chatgpt-claude-gemini-bigyo/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/claude-code-sayongbeop",
+   "publish_at": "",
+   "score": 100,
+   "title": "클로드 코드 사용법: 45분 첫 세션 미니 프로젝트",
+   "url": "/ko/guides/claude-code-sayongbeop/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/claude-md-seoljeong",
+   "publish_at": "2026-12-20T00:00",
+   "score": 100,
+   "title": "Claude Code CLAUDE.md 설정법: 프로젝트 메모 파일 만들기",
+   "url": "/ko/guides/claude-md-seoljeong/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/context-window-ran",
+   "publish_at": "",
+   "score": 100,
+   "title": "컨텍스트 윈도우 문제, 증상별로 해결하기",
+   "url": "/ko/guides/context-window-ran/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/eopmu-peurompteu-hwaryong",
+   "publish_at": "2026-12-25T00:00",
+   "score": 100,
+   "title": "ChatGPT 업무 프롬프트 템플릿: 매주 쓰는 틀 8가지",
+   "url": "/ko/guides/eopmu-peurompteu-hwaryong/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/muryo-ai-dogu-workflow",
+   "publish_at": "",
+   "score": 100,
+   "title": "무료 AI 도구 활용법: 단계별 체크리스트",
+   "url": "/ko/guides/muryo-ai-dogu-workflow/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/muryo-ai-imiji-saengseong",
+   "publish_at": "2026-12-30T00:00",
+   "score": 100,
+   "title": "무료 AI 이미지 생성 도구 고르는 법과 저작권 체크",
+   "url": "/ko/guides/muryo-ai-imiji-saengseong/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/peurompteu-enjinieoring-ibmun",
+   "publish_at": "2026-12-05T00:00",
+   "score": 100,
+   "title": "프롬프트 엔지니어링 입문: 초보자를 위한 작성 가이드",
+   "url": "/ko/guides/peurompteu-enjinieoring-ibmun/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/prompt-caching-guide",
+   "publish_at": "",
+   "score": 100,
+   "title": "프롬프트 캐싱 미니 프로젝트: 45분 만에 적중 확인",
+   "url": "/ko/guides/prompt-caching-guide/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/prompt-jakseongbeop",
+   "publish_at": "",
+   "score": 100,
+   "title": "프롬프트 해부: 약한 프롬프트 한 편을 줄별로 고치기",
+   "url": "/ko/guides/prompt-jakseongbeop/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/rag-ran",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG 입문: 깐깐한 동료가 묻는 질문에 답하기",
+   "url": "/ko/guides/rag-ran/"
+  },
+  {
+   "fixes": [],
+   "key": "ko/sosangongin-ai-hwaryong",
+   "publish_at": "2026-12-15T00:00",
+   "score": 100,
+   "title": "소상공인 AI 활용법: 1인 가게 고객 응대와 홍보 쉽게",
+   "url": "/ko/guides/sosangongin-ai-hwaryong/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/chto-takoe-tokeny-v-ii",
+   "publish_at": "",
+   "score": 100,
+   "title": "Токены в ИИ: 6 мифов, которые стоят вам денег",
+   "url": "/ru/guides/chto-takoe-tokeny-v-ii/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/ii-agenty",
+   "publish_at": "",
+   "score": 100,
+   "title": "Нужен ли вам ИИ-агент: дерево решений",
+   "url": "/ru/guides/ii-agenty/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/kak-pisat-promty",
+   "publish_at": "",
+   "score": 100,
+   "title": "Разбор промпта: чиним слабый запрос построчно",
+   "url": "/ru/guides/kak-pisat-promty/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/kontekstnoe-okno-ii",
+   "publish_at": "",
+   "score": 100,
+   "title": "Контекстное окно: почему ИИ «забывает» и что делать",
+   "url": "/ru/guides/kontekstnoe-okno-ii/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/prompt-caching-chto-eto",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt caching на практике: проект на 45 минут",
+   "url": "/ru/guides/prompt-caching-chto-eto/"
+  },
+  {
+   "fixes": [],
+   "key": "ru/rag-chto-eto",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG простыми словами: вопросы скептика с ответами",
+   "url": "/ru/guides/rag-chto-eto/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/baglam-penceresi-nedir",
+   "publish_at": "",
+   "score": 100,
+   "title": "Bağlam Penceresi Sorunları: Yapay Zeka Neden Unutuyor?",
+   "url": "/tr/guides/baglam-penceresi-nedir/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/chatgpt-claude-gemini-karsilastirma",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT, Claude ve Gemini Karşılaştırma: Nasıl Seçilir?",
+   "url": "/tr/guides/chatgpt-claude-gemini-karsilastirma/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/chatgpt-guvenli-mi",
+   "publish_at": "2026-12-31T06:00",
+   "score": 100,
+   "title": "ChatGPT Güvenli mi? 30 Günlük Dipnot ve Cevaplar",
+   "url": "/tr/guides/chatgpt-guvenli-mi/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/claude-code-baslangic-rehberi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code Mini Proje: İlk Güvenli Oturumunuz",
+   "url": "/tr/guides/claude-code-baslangic-rehberi/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/en-iyi-ucretsiz-yapay-zeka-araclari",
+   "publish_at": "2026-12-06T06:00",
+   "score": 100,
+   "title": "En İyi Ücretsiz Yapay Zeka Araçları: 3 Set Kıyaslandı",
+   "url": "/tr/guides/en-iyi-ucretsiz-yapay-zeka-araclari/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/n8n-ile-e-posta-otomasyonu",
+   "publish_at": "2026-12-11T06:00",
+   "score": 100,
+   "title": "n8n ile Yapay Zeka E-posta Otomasyonu Sorun Giderme",
+   "url": "/tr/guides/n8n-ile-e-posta-otomasyonu/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/prompt-caching-nedir",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt Caching Mini Proje: 45 Dakikada Önbellek İsabeti",
+   "url": "/tr/guides/prompt-caching-nedir/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/prompt-nasil-yazilir",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt Nasıl Yazılır? Zayıf Bir İstemin Satır Satır Analizi",
+   "url": "/tr/guides/prompt-nasil-yazilir/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/rag-nedir",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG Nedir? Şüpheci Meslektaşın Sorularına Yanıtlar",
+   "url": "/tr/guides/rag-nedir/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/ucretsiz-yapay-zeka-araclari-is-akisi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Ücretsiz Yapay Zeka Araçları: İş Akışı Kontrol Listesi",
+   "url": "/tr/guides/ucretsiz-yapay-zeka-araclari-is-akisi/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/yapay-zeka-ajanlari",
+   "publish_at": "",
+   "score": 100,
+   "title": "Yapay Zeka Ajanı Gerekli mi? Karar Ağacı",
+   "url": "/tr/guides/yapay-zeka-ajanlari/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/yapay-zeka-gizlilik-ayarlari-kontrol-listesi",
+   "publish_at": "2026-12-16T06:00",
+   "score": 100,
+   "title": "Yapay Zeka Gizlilik Ayarları Kontrol Listesi: 10 Dakika",
+   "url": "/tr/guides/yapay-zeka-gizlilik-ayarlari-kontrol-listesi/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/yapay-zeka-guvenli-kullanim",
+   "publish_at": "",
+   "score": 100,
+   "title": "Yapay Zekayı Güvenli Kullanmak: Günlük Kontrol Listesi",
+   "url": "/tr/guides/yapay-zeka-guvenli-kullanim/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/yapay-zeka-halusinasyon-nedir",
+   "publish_at": "",
+   "score": 100,
+   "title": "Yapay Zeka Halüsinasyonu: 7 Sık Hata ve Çözümleri",
+   "url": "/tr/guides/yapay-zeka-halusinasyon-nedir/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/yapay-zeka-ogrenme-yol-haritasi",
+   "publish_at": "2026-12-21T06:00",
+   "score": 100,
+   "title": "Yapay Zeka Öğrenme Yol Haritası: 1 Saatte 30 Günlük Plan",
+   "url": "/tr/guides/yapay-zeka-ogrenme-yol-haritasi/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/yapay-zeka-token-nedir",
+   "publish_at": "",
+   "score": 100,
+   "title": "Yapay Zeka Token Nedir? 6 Yanlış İnanış",
+   "url": "/tr/guides/yapay-zeka-token-nedir/"
+  },
+  {
+   "fixes": [],
+   "key": "tr/yapay-zeka-toplanti-notlari",
+   "publish_at": "2026-12-26T06:00",
+   "score": 100,
+   "title": "Yapay Zeka Toplantı Notları: Tembel İstemin İncelemesi",
+   "url": "/tr/guides/yapay-zeka-toplanti-notlari/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-agent-la-gi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Bạn có cần AI agent không? Cây quyết định",
+   "url": "/vi/guides/ai-agent-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-agent-la-gi-vi-du-thuc-te",
+   "publish_at": "2026-12-17T01:00",
+   "score": 100,
+   "title": "AI agent là gì? 4 ví dụ thực tế dễ hiểu cho người mới",
+   "url": "/vi/guides/ai-agent-la-gi-vi-du-thuc-te/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-bia-thong-tin-la-gi",
+   "publish_at": "",
+   "score": 100,
+   "title": "7 lỗi hay mắc khi AI bịa thông tin và cách sửa",
+   "url": "/vi/guides/ai-bia-thong-tin-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-cho-cua-hang-nho-kinh-doanh-online",
+   "publish_at": "2026-12-18T01:00",
+   "score": 100,
+   "title": "AI cho cửa hàng nhỏ và kinh doanh online: hướng dẫn thực tế",
+   "url": "/vi/guides/ai-cho-cua-hang-nho-kinh-doanh-online/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-cho-nguoi-lam-youtube",
+   "publish_at": "2026-12-21T01:00",
+   "score": 100,
+   "title": "8 lỗi khi dùng AI làm YouTube và cách sửa",
+   "url": "/vi/guides/ai-cho-nguoi-lam-youtube/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-doc-tom-tat-bai-bao-khoa-hoc",
+   "publish_at": "2026-12-12T01:00",
+   "score": 100,
+   "title": "AI đọc bài báo khoa học: lỗi thường gặp và cách sửa",
+   "url": "/vi/guides/ai-doc-tom-tat-bai-bao-khoa-hoc/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-ghi-chep-va-tom-tat-cuoc-hop",
+   "publish_at": "2026-12-07T01:00",
+   "score": 100,
+   "title": "AI ghi chép và tóm tắt cuộc họp: cách làm đúng",
+   "url": "/vi/guides/ai-ghi-chep-va-tom-tat-cuoc-hop/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-lam-powerpoint-va-slide",
+   "publish_at": "2026-12-23T01:00",
+   "score": 100,
+   "title": "Mini-project: AI làm PowerPoint từ dàn ý trong 1 giờ",
+   "url": "/vi/guides/ai-lam-powerpoint-va-slide/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-lam-video-mien-phi",
+   "publish_at": "2026-12-27T01:00",
+   "score": 100,
+   "title": "AI làm video miễn phí: so sánh 3 nguồn hình ảnh",
+   "url": "/vi/guides/ai-lam-video-mien-phi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-lam-viec-voi-excel-google-sheets",
+   "publish_at": "2026-12-16T01:00",
+   "score": 100,
+   "title": "AI làm việc với Excel và Google Sheets: sửa công thức",
+   "url": "/vi/guides/ai-lam-viec-voi-excel-google-sheets/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-tao-anh-mien-phi",
+   "publish_at": "2026-12-30T01:00",
+   "score": 100,
+   "title": "AI tạo ảnh miễn phí: 6 lầm tưởng, đối chiếu nguồn",
+   "url": "/vi/guides/ai-tao-anh-mien-phi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-tom-tat-tai-lieu-pdf",
+   "publish_at": "2026-12-20T01:00",
+   "score": 100,
+   "title": "AI tóm tắt tài liệu PDF: cách làm chính xác, đáng tin",
+   "url": "/vi/guides/ai-tom-tat-tai-lieu-pdf/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-viet-cv-xin-viec",
+   "publish_at": "2026-12-09T01:00",
+   "score": 100,
+   "title": "AI viết CV xin việc: 7 lỗi khiến CV thiếu trung thực",
+   "url": "/vi/guides/ai-viet-cv-xin-viec/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/ai-viet-email-chuyen-nghiep",
+   "publish_at": "2026-12-14T01:00",
+   "score": 100,
+   "title": "AI viết email chuyên nghiệp mà vẫn giữ giọng của bạn",
+   "url": "/vi/guides/ai-viet-email-chuyen-nghiep/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/bao-mat-du-lieu-khi-dung-ai",
+   "publish_at": "2026-12-28T01:00",
+   "score": 100,
+   "title": "Bảo mật dữ liệu khi dùng AI: rà soát tài khoản trong 10 phút",
+   "url": "/vi/guides/bao-mat-du-lieu-khi-dung-ai/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/cach-viet-prompt-chatgpt-gemini-claude",
+   "publish_at": "2026-12-03T01:00",
+   "score": 100,
+   "title": "Cách viết prompt: thí nghiệm năm bước tự chạy",
+   "url": "/vi/guides/cach-viet-prompt-chatgpt-gemini-claude/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/cau-hinh-claude-code-voi-claude-md",
+   "publish_at": "2026-12-22T01:00",
+   "score": 100,
+   "title": "Mổ xẻ một tệp CLAUDE.md: sửa từng dòng",
+   "url": "/vi/guides/cau-hinh-claude-code-voi-claude-md/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/chatgpt-claude-gemini-chon-cai-nao",
+   "publish_at": "",
+   "score": 100,
+   "title": "ChatGPT, Claude hay Gemini: chọn trợ lý AI theo nhu cầu",
+   "url": "/vi/guides/chatgpt-claude-gemini-chon-cai-nao/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/chatgpt-co-an-toan-khong",
+   "publish_at": "2026-12-11T01:00",
+   "score": 100,
+   "title": "ChatGPT có an toàn không? Điều gì xảy ra sau khi bấm Enter",
+   "url": "/vi/guides/chatgpt-co-an-toan-khong/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/chatgpt-hay-claude-de-lap-trinh",
+   "publish_at": "2026-12-06T01:00",
+   "score": 100,
+   "title": "ChatGPT hay Claude để lập trình? Cách chọn cho bạn",
+   "url": "/vi/guides/chatgpt-hay-claude-de-lap-trinh/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/chon-mo-hinh-ai-nao-cho-cong-viec",
+   "publish_at": "2026-12-31T01:00",
+   "score": 100,
+   "title": "Chọn mô hình AI nào? Cây quyết định theo nhiệm vụ",
+   "url": "/vi/guides/chon-mo-hinh-ai-nao-cho-cong-viec/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/claude-code-cho-nguoi-moi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Claude Code: dự án nhỏ cho buổi làm việc đầu tiên",
+   "url": "/vi/guides/claude-code-cho-nguoi-moi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/cong-cu-ai-cho-sinh-vien",
+   "publish_at": "2026-12-04T01:00",
+   "score": 100,
+   "title": "Công cụ AI cho sinh viên: 6 lầm tưởng và sự thật",
+   "url": "/vi/guides/cong-cu-ai-cho-sinh-vien/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/cong-cu-ai-mien-phi-tot-nhat",
+   "publish_at": "2026-12-03T01:00",
+   "score": 100,
+   "title": "Công cụ AI miễn phí: so sánh ba bộ công cụ",
+   "url": "/vi/guides/cong-cu-ai-mien-phi-tot-nhat/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/cua-so-ngu-canh-la-gi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Cửa sổ ngữ cảnh: vì sao AI quên và cách sửa",
+   "url": "/vi/guides/cua-so-ngu-canh-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/dung-ai-an-toan",
+   "publish_at": "",
+   "score": 100,
+   "title": "Dùng AI an toàn: checklist thực tế hằng ngày",
+   "url": "/vi/guides/dung-ai-an-toan/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/gemini-la-gi-cach-dung-cho-nguoi-moi",
+   "publish_at": "2026-12-19T01:00",
+   "score": 100,
+   "title": "Gemini là gì? Cách dùng Gemini cho người mới bắt đầu",
+   "url": "/vi/guides/gemini-la-gi-cach-dung-cho-nguoi-moi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/lo-trinh-hoc-ai-cho-nguoi-moi",
+   "publish_at": "2027-01-01T01:00",
+   "score": 100,
+   "title": "Lộ trình học AI: tự dựng kế hoạch 30 ngày trong 1 giờ",
+   "url": "/vi/guides/lo-trinh-hoc-ai-cho-nguoi-moi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/mcp-server-la-gi-cach-tao-don-gian",
+   "publish_at": "2026-12-08T01:00",
+   "score": 100,
+   "title": "MCP server là gì? Cách tạo MCP server đơn giản",
+   "url": "/vi/guides/mcp-server-la-gi-cach-tao-don-gian/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/n8n-hay-zapier-hay-make",
+   "publish_at": "2026-12-10T01:00",
+   "score": 100,
+   "title": "n8n hay Zapier hay Make? So sánh qua một quy trình",
+   "url": "/vi/guides/n8n-hay-zapier-hay-make/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/n8n-la-gi-cach-dung-cho-nguoi-moi",
+   "publish_at": "2026-12-03T01:00",
+   "score": 100,
+   "title": "n8n là gì? Dựng workflow báo cáo tuần đầu tiên",
+   "url": "/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/notebooklm-la-gi",
+   "publish_at": "2026-12-05T01:00",
+   "score": 100,
+   "title": "NotebookLM là gì? Cách dùng để học từ tài liệu của bạn",
+   "url": "/vi/guides/notebooklm-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/prompt-caching-la-gi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Prompt caching: dự án nhỏ 45 phút để thấy cache hoạt động",
+   "url": "/vi/guides/prompt-caching-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/prompt-mau-cho-cong-viec-van-phong",
+   "publish_at": "2026-12-26T01:00",
+   "score": 100,
+   "title": "Prompt mẫu cho công việc văn phòng: 8 khung dùng lại",
+   "url": "/vi/guides/prompt-mau-cho-cong-viec-van-phong/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/quy-trinh-cong-cu-ai-mien-phi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Quy trình công cụ AI miễn phí: checklist dùng được",
+   "url": "/vi/guides/quy-trinh-cong-cu-ai-mien-phi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/quy-trinh-viet-content-bang-ai",
+   "publish_at": "2026-12-29T01:00",
+   "score": 100,
+   "title": "Quy trình viết content bằng AI: 10 sai lầm và cách sửa",
+   "url": "/vi/guides/quy-trinh-viet-content-bang-ai/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/rag-cho-nguoi-moi",
+   "publish_at": "",
+   "score": 100,
+   "title": "RAG cho người mới: trả lời những câu hỏi khó nhằn",
+   "url": "/vi/guides/rag-cho-nguoi-moi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/rag-la-gi-huong-dan-tung-buoc",
+   "publish_at": "2026-12-13T01:00",
+   "score": 100,
+   "title": "RAG là gì? Hướng dẫn làm từng bước cho người mới",
+   "url": "/vi/guides/rag-la-gi-huong-dan-tung-buoc/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/system-prompt-la-gi",
+   "publish_at": "",
+   "score": 100,
+   "title": "System prompt: mổ xẻ một bản nháp rồi viết lại",
+   "url": "/vi/guides/system-prompt-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/temperature-va-top-p-la-gi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Temperature, top-p, max tokens: tự thử để hiểu",
+   "url": "/vi/guides/temperature-va-top-p-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/thuat-ngu-ai-thong-dung",
+   "publish_at": "2026-12-25T01:00",
+   "score": 100,
+   "title": "Thuật ngữ AI thông dụng giải thích dễ hiểu cho người mới",
+   "url": "/vi/guides/thuat-ngu-ai-thong-dung/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/token-la-gi",
+   "publish_at": "",
+   "score": 100,
+   "title": "Token trong AI: 6 hiểu lầm khiến bạn tốn tiền",
+   "url": "/vi/guides/token-la-gi/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
+   "publish_at": "2026-12-24T01:00",
+   "score": 100,
+   "title": "Email n8n và AI lỗi: tra theo triệu chứng và cách sửa",
+   "url": "/vi/guides/tu-dong-hoa-email-voi-n8n-va-ai/"
+  },
+  {
+   "fixes": [],
+   "key": "vi/viet-prompt-tot-hon",
+   "publish_at": "",
+   "score": 100,
+   "title": "Mổ xẻ một prompt yếu: sửa từng dòng một",
+   "url": "/vi/guides/viet-prompt-tot-hon/"
+  }
+ ],
+ "generated_at": "2026-12-03T15:06:20Z",
+ "keywords": {
+  "en": [
+   {
+    "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 2,
+    "query": "mcp server claude code",
+    "seed": "mcp server",
+    "weight": 17
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.25,
+    "hits": 2,
+    "query": "llm tokens per second",
+    "seed": "llm tokens",
+    "weight": 15
+   },
+   {
+    "action": "new_article",
+    "closest": "en/is-chatgpt-safe",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "chatgpt vscode extension",
+    "seed": "chatgpt vs",
+    "weight": 10
+   },
+   {
+    "action": "new_article",
+    "closest": "en/write-better-prompts",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "llm api costs",
+    "seed": "llm api cost",
+    "weight": 10
+   },
+   {
+    "action": "new_article",
+    "closest": "en/context-window-explained",
+    "coverage": 0.5,
+    "hits": 2,
+    "query": "context window claude code",
+    "seed": "context window",
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.25,
+    "hits": 1,
+    "query": "llm api cost comparison",
+    "seed": "llm api cost",
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/llm-explained",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "llm api pricing",
+    "seed": "llm api cost",
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/prompt-engineering-guide",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt engineering full course",
+    "seed": "prompt engineering",
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "en/free-ai-video-tools",
+    "coverage": 0.57,
+    "hits": 1,
+    "query": "free ai tools to create animated videos",
+    "seed": "free ai tools",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.25,
+    "hits": 1,
+    "query": "llm api cost calculator",
+    "seed": "llm api cost",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server roblox studio",
+    "seed": "mcp server",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "en/n8n-vs-zapier-make",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n pricing",
+    "seed": "n8n",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "en/ai-agents-explained",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agent architecture diagram",
+    "seed": "ai agent",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.25,
+    "hits": 1,
+    "query": "llm api cost compare",
+    "seed": "llm api cost",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "en/mcp-server-tutorial",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp server github copilot",
+    "seed": "mcp server",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "en/n8n-vs-zapier-make",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "n8n github repo",
+    "seed": "n8n",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agents in action",
+    "seed": "ai agent",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/claude-code-claude-md-setup",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "claude code full course",
+    "seed": "claude code",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "llm tokens and embeddings",
+    "seed": "llm tokens",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "llm tokens counter",
+    "seed": "llm tokens",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.25,
+    "hits": 1,
+    "query": "llm.api cost chart",
+    "seed": "llm api cost",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/n8n-vs-zapier-make",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n docker",
+    "seed": "n8n",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "en/rag-hands-on-tutorial",
+    "coverage": 0.4,
+    "hits": 1,
+    "query": "ai agent handbook neo kim",
+    "seed": "ai agent",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/rag-for-beginners",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "claude code for beginners",
+    "seed": "claude code",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "free llm tokens",
+    "seed": "llm tokens",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.25,
+    "hits": 1,
+    "query": "llm api cost optimization",
+    "seed": "llm api cost",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/what-are-tokens",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "llm tokens meaning",
+    "seed": "llm tokens",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/n8n-vs-zapier-make",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n document",
+    "seed": "n8n",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/prompting-vs-rag-vs-fine-tuning",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt engineering for generative ai pdf",
+    "seed": "prompt engineering",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "en/chatgpt-vs-claude-coding",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agents full course",
+    "seed": "ai agent",
+    "weight": 4
+   }
+  ],
+  "vi": [
+   {
+    "action": "new_article",
+    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
+    "coverage": 0.5,
+    "hits": 2,
+    "query": "n8n automation",
+    "seed": "n8n",
+    "weight": 12
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-prompt-tot-hon",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai viết thiệp hồng",
+    "seed": "ai viết",
+    "weight": 10
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/tu-dong-hoa-ai-cho-nguoi-moi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt chatgpt hiệu quả",
+    "seed": "prompt chatgpt",
+    "weight": 10
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/cach-viet-prompt-chatgpt-gemini-claude",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt chatgpt tạo ảnh",
+    "seed": "prompt chatgpt",
+    "weight": 9
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-prompt-tot-hon",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agents",
+    "seed": "ai agent",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/quy-trinh-cong-cu-ai-mien-phi",
+    "coverage": 0.57,
+    "hits": 1,
+    "query": "ai miễn phí mạnh nhất hiện nay",
+    "seed": "ai miễn phí",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-prompt-tot-hon",
+    "coverage": 0.4,
+    "hits": 1,
+    "query": "ai viết thiệp hồng karaoke",
+    "seed": "ai viết",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/lo-trinh-hoc-ai-cho-nguoi-moi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt chatgpt dạy học",
+    "seed": "prompt chatgpt",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/token-la-gi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "rag là gì trong tiếng anh",
+    "seed": "rag là gì",
+    "weight": 8
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-prompt-tot-hon",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai agentic",
+    "seed": "ai agent",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/claude-code-cho-nguoi-moi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "claude code full course",
+    "seed": "claude code",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
+    "coverage": 0.5,
+    "hits": 2,
+    "query": "n8n docker",
+    "seed": "n8n",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n github",
+    "seed": "n8n",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/cach-viet-prompt-chatgpt-gemini-claude",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt chatgpt edit video",
+    "seed": "prompt chatgpt",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/cach-viet-prompt-chatgpt-gemini-claude",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt chatgpt viết bài chuẩn seo",
+    "seed": "prompt chatgpt",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/token-la-gi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "token aia",
+    "seed": "token ai",
+    "weight": 7
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-prompt-tot-hon",
+    "coverage": 0.1,
+    "hits": 1,
+    "query": "ai agents explained how to setup and use ai agents in 2026",
+    "seed": "ai agent",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/quy-trinh-cong-cu-ai-mien-phi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai miễn phí trên điện thoại",
+    "seed": "ai miễn phí",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-prompt-tot-hon",
+    "coverage": 0.38,
+    "hits": 1,
+    "query": "ai viết thiệp hồng sai tên em remix",
+    "seed": "ai viết",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/viet-prompt-tot-hon",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "ai viết truyện theo yêu cầu",
+    "seed": "ai viết",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/cong-cu-ai-cho-sinh-vien",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "chatgpt cho giáo viên",
+    "seed": "chatgpt cho",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/quy-trinh-viet-content-bang-ai",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n đăng bài facebook",
+    "seed": "n8n",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/token-la-gi",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "token airdrop 2026",
+    "seed": "token ai",
+    "weight": 6
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/cua-so-ngu-canh-la-gi",
+    "coverage": 0.25,
+    "hits": 1,
+    "query": "chatgpt chooses my team",
+    "seed": "chatgpt cho",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/cua-so-ngu-canh-la-gi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "chatgpt chrome",
+    "seed": "chatgpt cho",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/token-la-gi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "mcp là gì trong kinh doanh",
+    "seed": "mcp là gì",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
+    "coverage": 0.33,
+    "hits": 1,
+    "query": "n8n download desktop",
+    "seed": "n8n",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/tu-dong-hoa-email-voi-n8n-va-ai",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "n8n zalo",
+    "seed": "n8n",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/quy-trinh-cong-cu-ai-mien-phi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "prompt chatgpt chỉnh ảnh",
+    "seed": "prompt chatgpt",
+    "weight": 5
+   },
+   {
+    "action": "new_article",
+    "closest": "vi/token-la-gi",
+    "coverage": 0.5,
+    "hits": 1,
+    "query": "token aidoge",
+    "seed": "token ai",
+    "weight": 5
+   }
+  ]
+ },
+ "kind": "growth",
+ "last_ok_at": "2026-12-03T15:06:20Z",
+ "pass_mark": 85,
+ "schema": 1,
+ "status": "ok",
+ "summary": {
+  "articles": 331,
+  "avg_score": 98.4,
+  "below_pass": 0,
+  "by_lang": {
+   "ar": {
+    "articles": 18,
+    "avg_score": 97.0,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "de": {
+    "articles": 18,
+    "avg_score": 97.2,
+    "below_pass": 0,
+    "scheduled": 5
+   },
+   "en": {
+    "articles": 48,
+    "avg_score": 99.8,
+    "below_pass": 0,
+    "scheduled": 29
+   },
+   "es": {
+    "articles": 18,
+    "avg_score": 99.7,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "fr": {
+    "articles": 18,
+    "avg_score": 99.7,
+    "below_pass": 0,
+    "scheduled": 5
+   },
+   "hi": {
+    "articles": 18,
+    "avg_score": 97.0,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "id": {
+    "articles": 18,
+    "avg_score": 99.1,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "it": {
+    "articles": 18,
+    "avg_score": 99.8,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "ja": {
+    "articles": 18,
+    "avg_score": 97.0,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "ko": {
+    "articles": 18,
+    "avg_score": 99.8,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "pt": {
+    "articles": 18,
+    "avg_score": 97.0,
+    "below_pass": 0,
+    "scheduled": 5
+   },
+   "ru": {
+    "articles": 18,
+    "avg_score": 98.0,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "th": {
+    "articles": 18,
+    "avg_score": 90.9,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "tr": {
+    "articles": 18,
+    "avg_score": 99.8,
+    "below_pass": 0,
+    "scheduled": 6
+   },
+   "vi": {
+    "articles": 49,
+    "avg_score": 99.4,
+    "below_pass": 0,
+    "scheduled": 30
+   }
+  }
+ },
+ "traffic": {
+  "last_ok_at": null,
+  "reason": "missing CF_ANALYTICS_TOKEN / CF_ACCOUNT_ID (see docs/METRICS.md#web)",
+  "status": "not_connected"
+ },
+ "translation_gaps": [
+  {
+   "have": [
+    "vi"
+   ],
+   "id": "vietnamese-token-cost",
+   "missing": [
+    "en"
+   ]
+  }
+ ]
+}

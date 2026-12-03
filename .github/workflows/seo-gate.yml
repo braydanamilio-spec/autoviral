@@ -1,0 +1,25 @@
+name: seo-gate
+# Scores every article 0-100 (scripts/seo_gate.py, docs/GROWTH.md); fails below 85 with a fix list.
+on:
+  push:
+    branches: [main]
+    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', '.github/workflows/seo-gate.yml']
+  pull_request:
+    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "seo-gate-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: site/requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q -r site/requirements.txt
+      - run: python3 tests/check_seo_gate.py
+      - name: Build (for hreflang and structured data)
+        run: python3 site/build.py
+      - name: SEO article gate
+        run: python3 scripts/seo_gate.py --html site/public
