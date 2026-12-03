@@ -16,7 +16,13 @@ const ORIGIN = 'https://apps.test';
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', wasm: 'application/wasm', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json', txt: 'text/plain' };
 const fx = (f) => path.join(FX, f);
 
+const MEDIA = process.env.MEDIA_ROOT && path.resolve(process.env.MEDIA_ROOT);   // staged media host (build_apps.stage_vendor)
 async function serve(ctx) {
+  if (MEDIA) await ctx.route('https://media.aistepguide.com/**', (route) => {
+    const p = decodeURIComponent(new URL(route.request().url()).pathname), f = path.join(MEDIA, p);
+    if (!f.startsWith(MEDIA) || !fs.existsSync(f)) return route.fulfill({ status: 404, body: 'not found' });
+    route.fulfill({ status: 200, body: fs.readFileSync(f), headers: { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream', 'access-control-allow-origin': '*' } });
+  });
   await ctx.route(ORIGIN + '/**', (route) => {
     let p = decodeURIComponent(new URL(route.request().url()).pathname);
     if (p.endsWith('/')) p += 'index.html';

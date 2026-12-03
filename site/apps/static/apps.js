@@ -1,6 +1,8 @@
 /* AI Step Guide apps kit: no dependencies, no network calls except loading our own JSON files. */
 (function(){
 var K=window.AppKit={};
+/* vendor libraries: same-origin, or our media host (versioned path) when the build sets data-vb */
+K.vb=(function(){var s=document.querySelector('script[data-vb]');return (s&&s.getAttribute('data-vb'))||'/apps/assets/vendor/'})();
 K.T=(function(){try{return JSON.parse(document.getElementById('i18n').textContent)}catch(e){return {}}})();
 K.t=function(k,v){var s=K.T[k]||k;if(v)for(var n in v)s=s.split('{'+n+'}').join(v[n]);return s};
 K.$=function(s,r){return (r||document).querySelector(s)};K.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -341,7 +343,7 @@ var fb=document.querySelector('.fbk');if(fb){var y=window.scrollY;
 /* in-browser ML (transformers.js in a module worker, self-hosted runtime; models cached by the browser).
    K.ml.run({task, model, opts, input, args, bar, msg, mb}) -> Promise(out). bar: <progress>, msg: status element, mb: download size */
 (function(){var K=window.AppKit;if(!window.Worker)return;var W=null,seq=0,cb={};
-function worker(){if(!W){W=new Worker('/apps/assets/ml-worker.js?v='+((document.querySelector('script[data-mlv]')||{}).getAttribute?document.querySelector('script[data-mlv]').getAttribute('data-mlv'):'1'),{type:'module'});
+function worker(){if(!W){W=new Worker('/apps/assets/ml-worker.js?v='+((document.querySelector('script[data-mlv]')||{}).getAttribute?document.querySelector('script[data-mlv]').getAttribute('data-mlv'):'1')+'&vb='+encodeURIComponent(K.vb),{type:'module'});
  W.onmessage=function(e){var d=e.data||{},c=cb[d.id];if(c)c(d)};W.onerror=function(){Object.keys(cb).forEach(function(k){cb[k]({type:'error',msg:'worker'})});W=null}}return W}
 K.ml={
  metered:function(){var c=navigator.connection;return !!(c&&(c.saveData||c.type==='cellular'||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))},

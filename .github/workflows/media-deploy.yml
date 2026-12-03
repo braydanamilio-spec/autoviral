@@ -24,8 +24,17 @@ jobs:
       - name: Stage (images only, long cache)
         run: |
           mkdir -p media/img/g && cp -r site/static/guides/. media/img/g/ && find media -name meta.json -delete
+          mkdir -p media/img/res && cp -r site/static/resources/. media/img/res/
           printf '/img/g/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: https://aistepguide.com\n' > media/_headers
+          printf '/img/res/*\n  Cache-Control: public, max-age=86400\n  Access-Control-Allow-Origin: https://aistepguide.com\n' >> media/_headers
           echo "- files: $(find media -type f | wc -l), size: $(du -sh media | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Stage /apps vendor libraries (sha256-pinned, versioned path apps/vendor/<hash>/)
+        run: |
+          python3 -c "import sys; sys.path.insert(0, 'site/apps'); import build_apps; print(build_apps.stage_vendor('media'))"
+          printf '/apps/vendor/*\n  Cache-Control: public, max-age=31536000, immutable\n  Access-Control-Allow-Origin: *\n  Cross-Origin-Resource-Policy: cross-origin\n' >> media/_headers
+          echo "- apps vendor: $(du -sh media/apps | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
       - name: Deploy (wrangler)
         run: npx -y wrangler@3.99.0 pages deploy media --project-name "${{ inputs.project }}" --branch main --commit-dirty=true
         env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' }

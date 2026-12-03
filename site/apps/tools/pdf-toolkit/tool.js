@@ -1,9 +1,9 @@
 (function(){var K=AppKit,$=K.$;function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 /* pdf-lib (@cantoo fork, MIT) writes, pdf.js (Apache-2.0) renders thumbnails/images, signature_pad (MIT) draws. All self-hosted, loaded on first use. */
-var V='/apps/assets/vendor/',file=$('#file'),drop=$('#drop'),grid=$('#grid'),warn=$('#warn'),msg=$('#msg'),sigd=$('#sigd'),pad=$('#pad'),imf=$('#imf'),
+var V=K.vb,file=$('#file'),drop=$('#drop'),grid=$('#grid'),warn=$('#warn'),msg=$('#msg'),sigd=$('#sigd'),pad=$('#pad'),imf=$('#imf'),
  docs=[],pages=[],pdfjs=null,libs=null,SP=null,dragI=-1;
 function script(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-function lib(){return libs||(libs=Promise.all([script(V+'pdf-lib.min.js'),import(V+'pdfjs/pdf.min.mjs').then(function(m){m.GlobalWorkerOptions.workerSrc=V+'pdfjs/pdf.worker.min.mjs';pdfjs=m})]))}
+function lib(){return libs||(libs=Promise.all([script(V+'pdf-lib.min.js'),import(V+'pdfjs/pdf.min.mjs').then(function(m){var ws=new URL(V+'pdfjs/pdf.worker.min.mjs',location.href).href;if(new URL(ws).origin===location.origin)m.GlobalWorkerOptions.workerSrc=ws;else m.GlobalWorkerOptions.workerPort=new Worker(URL.createObjectURL(new Blob(['import "'+ws+'";'],{type:'text/javascript'})),{type:'module'});/* cross-origin worker: same-origin blob shim */pdfjs=m})]))}
 function busy(t){msg.textContent=t||'';['save','split','each','img','selall','rotsel','delsel','sign'].forEach(function(id){$('#'+id).disabled=!!t||!pages.length})}
 function sel(){return pages.filter(function(p){return p.sel})}
 function upd(){busy('');var s=sel().length;$('#split').disabled=!s;$('#rotsel').disabled=!s;$('#delsel').disabled=!s;$('#sign').disabled=s!==1;

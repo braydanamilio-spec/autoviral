@@ -1,6 +1,6 @@
 /* Image compressor worker for /apps (module worker). Encoders are jSquash (Apache-2.0, Squoosh codecs) self-hosted under
    vendor/jsquash/; decoding uses the browser's own createImageBitmap. Images never leave the device. */
-const V = new URL('./vendor/jsquash/', import.meta.url).href;
+const V = new URL((new URL(import.meta.url).searchParams.get('vb') || './vendor/') + 'jsquash/', import.meta.url).href;   /* ?vb= media host or same-origin */
 /* WebAssembly SIMD test (same bytes as wasm-feature-detect) */
 const SIMD = (() => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch (e) { return false; } })();
 const OPT = {

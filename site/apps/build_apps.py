@@ -95,6 +95,29 @@ VENDOR = {"https://registry.npmjs.org/@huggingface/transformers/-/transformers-4
           "https://registry.npmjs.org/@jsquash/resize/-/resize-2.1.1.tgz": {"package/lib/resize/pkg/squoosh_resize.js": ["e974c442bb6a7f2b57a7c86a879f55a008ffd6fccea5f9ed9fee14900ae56225", "jsquash/squoosh_resize.js"], "package/lib/resize/pkg/squoosh_resize_bg.wasm": ["5b1f702d502c4d0a70b99f78691bd554d566ba95859e4c57af5435955a1d74a5", "jsquash/squoosh_resize_bg.wasm"]}}  # the 14 MB ONNX .wasm is fetched by ml-worker.js from jsDelivr (pinned, SHA-256 checked), keeping the site under its 80 MB budget
 
 
+# Vendor files can be served from our own media host (Cloudflare Pages, deployed by media-deploy.yml) to keep public/ under its
+# 80 MB budget. "" = same-origin /apps/assets/vendor/. Turn on only after media-deploy has published the files AND the /apps CSP
+# (site/firebase.json) allows the host in script-src + connect-src. LOCAL_VENDOR must stay same-origin (new Worker() needs it).
+VENDOR_HOST = os.environ.get("APPS_VENDOR_HOST", "")   # e.g. https://media.aistepguide.com
+LOCAL_VENDOR = ("worker.min.js", "tesseract.min.js")
+
+
+def vendor_ver():
+    return hashlib.sha256(json.dumps(VENDOR, sort_keys=True).encode()).hexdigest()[:10]
+
+
+def vendor_base():
+    return (VENDOR_HOST + "/apps/vendor/" + vendor_ver() + "/") if VENDOR_HOST else "/apps/assets/vendor/"
+
+
+def stage_vendor(dest):
+    """copy the pinned vendor files to <dest>/apps/vendor/<ver>/ (media-deploy.yml, apps-smoke); returns that folder"""
+    vendor()
+    d = os.path.join(dest, "apps", "vendor", vendor_ver())
+    shutil.copytree(os.path.join(HERE, "static", "vendor"), d, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".gitignore", "README.md", "LICENSE-*"))
+    return d
+
+
 def vendor():
     import hashlib, io, tarfile, urllib.request
     vd = os.path.join(HERE, "static", "vendor")
@@ -151,7 +174,7 @@ def css_tag(ap):
 def js_tag(ap):
     if ap is None:
         return "<script>%s</script>" % open(os.path.join(HERE, "static", "apps.js"), encoding="utf-8").read()
-    return '<script src="%sapps.js?v=%s" data-mlv="%s" data-imv="%s"></script>' % (ap, _ver("apps.js"), _ver("ml-worker.js"), _ver("img-worker.js"))
+    return '<script src="%sapps.js?v=%s" data-mlv="%s" data-imv="%s" data-vb="%s"></script>' % (ap, _ver("apps.js"), _ver("ml-worker.js"), _ver("img-worker.js"), vendor_base())
 
 
 IDX = {}   # lang -> command-palette JSON (filled by build())
@@ -196,8 +219,14 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     for f in ("apps.css", "apps.js", "ml-worker.js", "img-worker.js"):
         shutil.copy(os.path.join(HERE, "static", f), a_out)
     vendor()
-    shutil.copytree(os.path.join(HERE, "static", "vendor"), os.path.join(a_out, "vendor"), dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns(".gitignore", "README.md"))
+    if VENDOR_HOST:   # only the files that must be same-origin; the rest is on the media host
+        os.makedirs(os.path.join(a_out, "vendor"), exist_ok=True)
+        for f in LOCAL_VENDOR:
+            if os.path.exists(os.path.join(HERE, "static", "vendor", f)):
+                shutil.copy(os.path.join(HERE, "static", "vendor", f), os.path.join(a_out, "vendor", f))
+    else:
+        shutil.copytree(os.path.join(HERE, "static", "vendor"), os.path.join(a_out, "vendor"), dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns(".gitignore", "README.md"))
     if os.path.isdir(os.path.join(HERE, "static", "og")):
         shutil.copytree(os.path.join(HERE, "static", "og"), os.path.join(a_out, "og"))
     def og_for(key, lang):

@@ -1,7 +1,7 @@
 (function(){var K=AppKit,$=K.$;function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 /* Generator: qr-code-styling (MIT). Scanner: BarcodeDetector, with the barcode-detector polyfill on zxing-wasm (MIT) where the
    browser has none (Safari, Firefox, desktop Windows). Everything is self-hosted and loaded on first use; nothing is uploaded. */
-var V='/apps/assets/vendor/',tg=$('#tg'),ts=$('#ts'),pg=$('#pg'),ps=$('#ps'),kind=$('#kind'),wf=$('#wf'),txt=$('#txt'),txtl=$('#txtl'),dots=$('#dots'),fg=$('#fg'),bg=$('#bg'),logo=$('#logo'),size=$('#size'),cw=$('#cw'),box=$('#qr'),gm=$('#gm'),
+var V=K.vb,tg=$('#tg'),ts=$('#ts'),pg=$('#pg'),ps=$('#ps'),kind=$('#kind'),wf=$('#wf'),txt=$('#txt'),txtl=$('#txtl'),dots=$('#dots'),fg=$('#fg'),bg=$('#bg'),logo=$('#logo'),size=$('#size'),cw=$('#cw'),box=$('#qr'),gm=$('#gm'),
  cam=$('#cam'),img=$('#img'),vid=$('#vid'),sm=$('#sm'),res=$('#res'),QR=null,qr=null,logoUrl='',det=null,stream=null,loop=0,seen={};
 function script(src){return new Promise(function(r,j){var s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)})}
 var st=K.state.get();if(st.k)kind.value=st.k;if(st.t!=null&&st.t!=='')txt.value=st.t;if(st.d)dots.value=st.d;if(st.c)fg.value=st.c;

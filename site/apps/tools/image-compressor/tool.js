@@ -5,7 +5,7 @@ var PRE={yt:{fmt:'jpeg',q:85,w:1280,h:720,cover:1,max:2e6},web:{fmt:'webp',q:75,
 var st=K.state.get();if(st.f)fmt.value=st.f;if(st.q)q.value=st.q;if(st.p&&PRE[st.p])pre.value=st.p;qv.textContent=q.value;
 function mbs(n){return n>=1e6?K.num(n/1e6,2)+' MB':K.num(n/1e3,0)+' KB'}
 function worker(){if(!W){var v=(document.querySelector('script[data-imv]')||{}).getAttribute;v=v?document.querySelector('script[data-imv]').getAttribute('data-imv'):'1';
- W=new Worker('/apps/assets/img-worker.js?v='+v,{type:'module'});W.onmessage=function(e){var d=e.data||{},c=cb[d.id];if(c){delete cb[d.id];c(d)}};W.onerror=function(){Object.keys(cb).forEach(function(k){cb[k]({type:'error',msg:'worker'})});cb={};W=null}}return W}
+ W=new Worker('/apps/assets/img-worker.js?v='+v+'&vb='+encodeURIComponent(K.vb),{type:'module'});W.onmessage=function(e){var d=e.data||{},c=cb[d.id];if(c){delete cb[d.id];c(d)}};W.onerror=function(){Object.keys(cb).forEach(function(k){cb[k]({type:'error',msg:'worker'})});cb={};W=null}}return W}
 function job(o){return new Promise(function(res,rej){var id=++seq;cb[id]=function(d){d.type==='done'?res(d):rej(new Error(d.msg))};worker().postMessage(Object.assign({id:id},o))})}
 function opts(){var p=PRE[pre.value];if(p)return {fmt:p.fmt,q:p.q,w:p.w,h:p.h,cover:!!p.cover,maxBytes:p.max||0};return {fmt:fmt.value,q:+q.value,w:+mw.value||0,h:+mh.value||0,cover:false,maxBytes:0}}
 function sync(){var p=PRE[pre.value];[fmt,q,mw,mh].forEach(function(e){e.disabled=!!p});if(p){fmt.value=p.fmt;q.value=p.q;mw.value=p.w;mh.value=p.h}qv.textContent=q.value;K.state.set({f:fmt.value,q:q.value,p:pre.value})}

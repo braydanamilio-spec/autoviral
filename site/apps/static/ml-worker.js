@@ -1,6 +1,9 @@
 /* In-browser ML worker for /apps (module worker). Runs transformers.js pipelines off the main thread.
    Models come from huggingface.co once and stay in the browser's Cache API; inputs never leave the device. */
-import { pipeline, env, RawImage } from './vendor/transformers.min.js';
+/* vendor base: same-origin ./vendor/ or the media host, passed by apps.js as ?vb= */
+const VB = new URL(new URL(import.meta.url).searchParams.get('vb') || './vendor/', import.meta.url).href;
+const early = []; self.onmessage = (e) => early.push(e);   /* keep messages that arrive while the library loads */
+const { pipeline, env, RawImage } = await import(VB + 'transformers.min.js');
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
@@ -10,7 +13,7 @@ env.useBrowserCache = true;
 const ORT_WASM = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.wasm';
 const ORT_SHA = '06ba057753da3847e4c24f02d91ab133455b0817c69a44993a9a53a2146df9e3';
 env.useWasmCache = false;
-env.backends.onnx.wasm.wasmPaths = { mjs: new URL('./vendor/ort-wasm-simd-threaded.mjs', import.meta.url).href };
+env.backends.onnx.wasm.wasmPaths = { mjs: VB + 'ort-wasm-simd-threaded.mjs' };
 const hex = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
 let runtime = null;
 function wasm(id) {
@@ -54,7 +57,7 @@ function load(id, task, model, opts) {
   return pipes[key];
 }
 
-self.onmessage = async (e) => {
+const handle = async (e) => {
   const { id, task, model, opts, input, args } = e.data || {};
   try {
     await wasm(id);
@@ -75,3 +78,5 @@ self.onmessage = async (e) => {
     self.postMessage({ id, type: 'error', msg: String((err && err.message) || err) });
   }
 };
+self.onmessage = handle;
+early.splice(0).forEach(handle);
