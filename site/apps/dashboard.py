@@ -54,7 +54,7 @@ def card(e, ui):
             '<button class="pin" type="button" aria-pressed="false" aria-label="%s: %s">%s</button></li>'
             % (e["id"], e["cat"], esc(e["name"]), esc(q), e["rank"], e["added"], 1 if e.get("offline") else 0, 0 if e.get("signup") else 1, st or "",
                ico(e["icon"]), e["url"], esc(e["name"]), esc(e["desc"]), badges, meta,
-               "" if e.get("href") and not e["href"].startswith("/apps/") else '<button class="qo" type="button" data-qo>%s%s</button>' % (ico("panel-right"), esc(ui["d_quick"])),
+               "" if e.get("href") and not e["href"].startswith("/apps/") else '<button class="btn sm qo" type="button" data-qo>%s%s</button>' % (ico("panel-right"), esc(ui["d_quick"])),
                esc(ui["d_pin"]), esc(e["name"]), ico("pin")))
 
 
@@ -83,7 +83,7 @@ def render(lang, P, ui, all_entries, cat=None):
             '<div class="dmain"><h1>%s</h1><p class="sub">%s</p>'
             '<div class="dbar" role="search"><div class="dq">%s<label class="sr" for="hq">%s</label><input id="hq" type="search" placeholder="%s" autocomplete="off" enterkeyhint="search" aria-controls="grid"></div>'
             '<div class="dctl"><div class="chips" role="group" aria-label="%s">%s</div>'
-            '<label class="sel">%s <select id="dsort">%s</select></label><button class="kbtn" type="button" data-pal aria-label="%s" aria-keyshortcuts="Control+K Meta+K"><kbd>Ctrl K</kbd></button>'
+            '<label class="sel">%s <select id="dsort">%s</select></label><button class="btn sm kbtn" type="button" data-pal aria-label="%s" aria-keyshortcuts="Control+K Meta+K"><kbd>Ctrl K</kbd></button>'
             '<div class="seg" role="group" aria-label="%s"><button type="button" data-view="grid" aria-pressed="true" title="%s">%s<span class="sr">%s</span></button><button type="button" data-view="list" aria-pressed="false" title="%s">%s<span class="sr">%s</span></button></div></div></div>'
             '<p class="small" id="hcount" aria-live="polite"></p>'
             '<section id="dpin" class="drow" hidden><h2 class="h2s">%s</h2><ul class="dgrid" id="pgrid"></ul></section>'
