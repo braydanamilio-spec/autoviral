@@ -206,6 +206,10 @@ class MixMeasure(unittest.TestCase):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=1", "-af", "volume=4,pan=stereo|c0=c0|c1=c0", f], check=True)
         pk = float(max(abs(v) for v in qc_post.decode_mono(f, 22050)))
         self.assertAlmostEqual(pk, 0.5, delta=0.03)
+    def test_two_frame_transition_is_one_cut(self):
+        c = []
+        for t in (10.0, 35.5, 35.625, 36.25): qc_post.add_cut(c, t, 8)
+        self.assertEqual(c, [10.0, 35.5, 36.25])   # 35.625 = same transition; 36.25 is a separate cut 0.75 s later (still jerky)
     def test_harshness_gates_on_stems(self):
         self.assertEqual(qc_post.harsh_worst(-18.7, -4.9), -18.7); self.assertEqual(qc_post.harsh_worst(None, -12.0), -12.0); self.assertEqual(qc_post.harsh_worst(None, None), -99.0)
 

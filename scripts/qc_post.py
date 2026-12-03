@@ -402,6 +402,12 @@ PACE_MERGE = 0.6                               # change points closer than this 
 PACE_CUT = 0.40                                # >= 40% changed between two consecutive proxy frames = hard cut
 MAX_STATIC_OK, MAX_STATIC_CRIT, BEATS_MIN, BEATS_MAX = 3.5, 5.0, 20, 30
 
+def add_cut(cuts, t, fps=None):
+    """Append a hard cut at t unless the previous proxy frame was already one: a transition spread over 2 consecutive 8-fps
+    frames (e.g. 41% then 42% at 35.5/35.625 s) is ONE cut, not a jerky pair."""
+    if not cuts or t - cuts[-1] > 1.5 / float(fps or PACE_FPS): cuts.append(t)
+
+
 def pacing(path, w, h):
     """Visual beats of the content zone (y 90-880 at 1080p, x 90-1830): an anchor frame is held until >= PACE_BEAT of the
     pixels differ from it, which marks a beat and resets the anchor, so slow drifts add up and tiny jitter does not.
@@ -416,7 +422,7 @@ def pacing(path, w, h):
     beats, cuts, anchor, prev = [], [], fr[0], fr[0]
     for i, f in enumerate(fr[1:], 1):
         t = i / float(PACE_FPS)
-        if changed(prev, f) >= PACE_CUT: cuts.append(t)
+        if changed(prev, f) >= PACE_CUT: add_cut(cuts, t)
         if changed(anchor, f) >= PACE_BEAT: beats.append(t); anchor = f
         prev = f
     dur = len(fr) / float(PACE_FPS); edges = [0.0] + beats + [dur]
