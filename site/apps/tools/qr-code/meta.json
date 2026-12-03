@@ -1,0 +1,169 @@
+{
+ "cat": "create",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "image-compressor",
+  "pdf-toolkit"
+ ],
+ "lang": {
+  "en": {
+   "name": "QR Code Generator & Scanner (logo, colours, camera)",
+   "card": "Make styled QR codes with your logo and colours (PNG/SVG), or scan QR codes and barcodes with your camera or a photo. Free, private.",
+   "title": "Free QR Code Generator & Barcode Scanner (logo, SVG)",
+   "h1": "QR code generator and scanner",
+   "desc": "Create QR codes for links, Wi-Fi, email or phone with your logo and colours, download PNG or SVG, and scan QR codes and barcodes. Free, no upload.",
+   "intro": "Type a link or pick Wi-Fi, style the code and download it, then press Test to be sure it scans. Switch to Scan to read QR codes and barcodes with your camera or from an image.",
+   "how": [
+    "Pick what the code holds: a link or text, Wi-Fi details, an email address or a phone number.",
+    "Style it: dot shape, colour, background, and a logo in the middle if you like.",
+    "Press Test to decode it with the scanner engine, then download PNG (for print or chat) or SVG (sharp at any size).",
+    "To read a code, open Scan and turn on the camera, or choose a photo or screenshot that contains it."
+   ],
+   "method": "Codes are drawn by qr-code-styling (MIT) on top of the qrcode-generator encoder. With a logo, error correction rises to level H (about 30% of the code can be covered and still read). Scanning uses your browser's built-in BarcodeDetector when it has one, otherwise the barcode-detector polyfill running ZXing C++ compiled to WebAssembly (zxing-wasm, MIT); it reads QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and more. Camera frames are processed in this tab and never recorded. Dark codes on a light background scan best; very light colours may fail on some phones.",
+   "faq": [
+    [
+     "Do these QR codes expire?",
+     "No. The data is stored in the code itself, with no redirect service in between, so it works as long as the link or details inside stay valid."
+    ],
+    [
+     "Is my camera feed sent anywhere?",
+     "No. Frames are read in this tab and discarded; nothing is uploaded or saved. The camera stops when you switch tabs or press Stop."
+    ],
+    [
+     "Why does my QR code not scan?",
+     "Usually low contrast, a logo that is too large, or too little quiet space around it. Use a dark colour on white, keep the logo small and press Test before printing."
+    ]
+   ],
+   "kw": "qr code generator qr code with logo wifi qr code qr scanner barcode scanner scan qr from image svg qr code free qr code"
+  },
+  "vi": {
+   "name": "Tạo & quét mã QR (logo, màu, camera)",
+   "card": "Tạo mã QR có logo và màu riêng (PNG/SVG), hoặc quét mã QR, mã vạch bằng camera hay ảnh. Miễn phí, riêng tư.",
+   "title": "Tạo mã QR miễn phí & quét mã vạch (logo, SVG)",
+   "h1": "Tạo và quét mã QR",
+   "desc": "Tạo mã QR cho liên kết, Wi-Fi, email hay số điện thoại kèm logo và màu riêng, tải PNG hoặc SVG, và quét mã QR, mã vạch. Miễn phí, không tải lên.",
+   "intro": "Gõ liên kết hoặc chọn Wi-Fi, chỉnh kiểu mã rồi tải về, bấm Kiểm tra để chắc chắn quét được. Chuyển sang Quét để đọc mã QR và mã vạch bằng camera hoặc từ ảnh.",
+   "how": [
+    "Chọn nội dung của mã: liên kết hoặc chữ, thông tin Wi-Fi, địa chỉ email hoặc số điện thoại.",
+    "Chỉnh kiểu: hình chấm, màu, nền, và logo ở giữa nếu muốn.",
+    "Bấm Kiểm tra để giải mã lại bằng bộ quét, rồi tải PNG (để in hoặc gửi tin nhắn) hoặc SVG (nét ở mọi kích thước).",
+    "Để đọc mã, mở Quét và bật camera, hoặc chọn ảnh, ảnh chụp màn hình có chứa mã."
+   ],
+   "method": "Mã được vẽ bằng qr-code-styling (MIT) dựa trên bộ mã hoá qrcode-generator. Khi có logo, mức sửa lỗi tăng lên H (che khoảng 30% mã vẫn đọc được). Việc quét dùng BarcodeDetector có sẵn của trình duyệt nếu có, nếu không thì dùng bản polyfill barcode-detector chạy ZXing C++ biên dịch sang WebAssembly (zxing-wasm, MIT); đọc được QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 và nhiều loại khác. Khung hình camera được xử lý trong thẻ này và không bị ghi lại. Mã màu tối trên nền sáng quét tốt nhất; màu quá nhạt có thể không quét được trên một số điện thoại.",
+   "faq": [
+    [
+     "Mã QR này có hết hạn không?",
+     "Không. Dữ liệu nằm ngay trong mã, không qua dịch vụ chuyển hướng nào, nên mã dùng được miễn là liên kết hay thông tin bên trong còn đúng."
+    ],
+    [
+     "Hình ảnh camera có bị gửi đi đâu không?",
+     "Không. Khung hình được đọc trong thẻ này rồi bỏ đi; không gì được tải lên hay lưu lại. Camera tắt khi bạn chuyển thẻ hoặc bấm Dừng."
+    ],
+    [
+     "Sao mã QR của tôi không quét được?",
+     "Thường do màu tương phản thấp, logo quá to hoặc viền trống quanh mã quá hẹp. Hãy dùng màu tối trên nền trắng, giữ logo nhỏ và bấm Kiểm tra trước khi in."
+    ]
+   ],
+   "kw": "tạo mã qr mã qr có logo mã qr wifi quét mã qr quét mã vạch quét qr từ ảnh mã qr svg qr code generator"
+  }
+ },
+ "ui": {
+  "en": {
+   "tab_gen": "Create",
+   "tab_scan": "Scan",
+   "f_kind": "Content",
+   "k_text": "Link or text",
+   "k_wifi": "Wi-Fi",
+   "k_email": "Email",
+   "k_tel": "Phone",
+   "f_ssid": "Network name (SSID)",
+   "f_wpw": "Password",
+   "f_wenc": "Security",
+   "open_net": "None (open network)",
+   "f_text": "Link, text, email or phone",
+   "f_dots": "Dot style",
+   "d_square": "Square",
+   "d_rounded": "Rounded",
+   "d_dots": "Dots",
+   "d_classy": "Classy",
+   "d_extra": "Extra rounded",
+   "f_fg": "Colour",
+   "f_bg": "Background",
+   "bg_white": "White",
+   "bg_none": "Transparent",
+   "f_logo": "Logo (optional)",
+   "f_size": "Size",
+   "contrast": "This colour may be too light to scan. Use a dark colour on a light background.",
+   "preview": "QR code preview",
+   "download": "Download",
+   "test": "Test scan",
+   "testing": "Testing…",
+   "test_ok": "Scans correctly",
+   "test_bad": "Could not read it back. Increase contrast or shrink the logo.",
+   "lib_err": "The QR tools could not load in this browser.",
+   "cam_on": "Start camera",
+   "cam_off": "Stop camera",
+   "scan_img": "Scan an image",
+   "scan_hint": "Use the camera or choose an image with a QR code or barcode.",
+   "pointing": "Point the camera at a code…",
+   "found": "{n} found",
+   "none": "No code found in this image.",
+   "reading": "Reading…",
+   "scan_err": "Scanning is not available in this browser.",
+   "no_cam": "No camera available.",
+   "cam_denied": "Camera access was blocked. Allow it in the browser settings, or scan an image instead.",
+   "copy": "Copy",
+   "open": "Open link",
+   "privacy": "Runs entirely in your browser with qr-code-styling (MIT) and zxing-wasm (MIT). Nothing you type, scan or film leaves your device."
+  },
+  "vi": {
+   "tab_gen": "Tạo mã",
+   "tab_scan": "Quét",
+   "f_kind": "Nội dung",
+   "k_text": "Liên kết hoặc chữ",
+   "k_wifi": "Wi-Fi",
+   "k_email": "Email",
+   "k_tel": "Điện thoại",
+   "f_ssid": "Tên mạng (SSID)",
+   "f_wpw": "Mật khẩu",
+   "f_wenc": "Bảo mật",
+   "open_net": "Không (mạng mở)",
+   "f_text": "Liên kết, chữ, email hoặc số điện thoại",
+   "f_dots": "Kiểu chấm",
+   "d_square": "Vuông",
+   "d_rounded": "Bo tròn",
+   "d_dots": "Chấm tròn",
+   "d_classy": "Thanh lịch",
+   "d_extra": "Bo tròn nhiều",
+   "f_fg": "Màu",
+   "f_bg": "Nền",
+   "bg_white": "Trắng",
+   "bg_none": "Trong suốt",
+   "f_logo": "Logo (không bắt buộc)",
+   "f_size": "Kích thước",
+   "contrast": "Màu này có thể quá nhạt để quét. Hãy dùng màu tối trên nền sáng.",
+   "preview": "Xem trước mã QR",
+   "download": "Tải",
+   "test": "Kiểm tra quét",
+   "testing": "Đang kiểm tra…",
+   "test_ok": "Quét được chính xác",
+   "test_bad": "Không đọc lại được. Hãy tăng độ tương phản hoặc thu nhỏ logo.",
+   "lib_err": "Không tải được công cụ QR trong trình duyệt này.",
+   "cam_on": "Bật camera",
+   "cam_off": "Dừng camera",
+   "scan_img": "Quét từ ảnh",
+   "scan_hint": "Dùng camera hoặc chọn ảnh có mã QR hay mã vạch.",
+   "pointing": "Hướng camera vào mã…",
+   "found": "Đã tìm thấy {n}",
+   "none": "Không tìm thấy mã nào trong ảnh này.",
+   "reading": "Đang đọc…",
+   "scan_err": "Trình duyệt này chưa hỗ trợ quét.",
+   "no_cam": "Không có camera.",
+   "cam_denied": "Quyền camera bị chặn. Hãy cho phép trong cài đặt trình duyệt, hoặc quét từ ảnh.",
+   "copy": "Chép",
+   "open": "Mở liên kết",
+   "privacy": "Chạy hoàn toàn trong trình duyệt với qr-code-styling (MIT) và zxing-wasm (MIT). Những gì bạn gõ, quét hay quay không rời khỏi máy."
+  }
+ }
+}

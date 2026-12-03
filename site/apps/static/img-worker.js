@@ -51,7 +51,11 @@ async function encode(img, fmt, q) {
     if (!out) throw new Error('avif encode failed');
     return out;
   }
-  const m = await emsc(fmt === 'webp' ? (SIMD ? 'webp_enc_simd' : 'webp_enc') : 'mozjpeg_enc');
+  if (fmt === 'webp' && !SIMD) {   /* very old browsers without WebAssembly SIMD: the browser's own WebP encoder */
+    const c = new OffscreenCanvas(img.width, img.height); c.getContext('2d').putImageData(img, 0, 0);
+    return new Uint8Array(await (await c.convertToBlob({ type: 'image/webp', quality: q / 100 })).arrayBuffer());
+  }
+  const m = await emsc(fmt === 'webp' ? 'webp_enc_simd' : 'mozjpeg_enc');
   const out = m.encode(img.data, img.width, img.height, Object.assign({}, OPT[fmt], { quality: q }));
   if (!out) throw new Error(fmt + ' encode failed');
   return out;

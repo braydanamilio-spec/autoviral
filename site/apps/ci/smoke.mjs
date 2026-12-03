@@ -92,6 +92,31 @@ const TESTS = {
     if (png.slice(1, 4).toString() !== 'PNG' || png.length < 2000) throw new Error('page image not a PNG');
     return 'merge 6->5 pages, rotate+reorder ok, split 2 pages, page PNG ' + png.length + ' B';
   },
+  'qr-code': async (page) => {
+    const want = 'https://aistepguide.com/smoke-test?q=xin+chào';
+    await page.fill('#txt', want);
+    await page.waitForTimeout(500);
+    await page.waitForSelector('#qr canvas');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#png')]);
+    const png = fs.readFileSync(await dl.path());
+    if (png.slice(1, 4).toString() !== 'PNG') throw new Error('download is not a PNG');
+    await page.click('#chk');
+    await page.waitForFunction(() => /✓|!/.test(document.querySelector('#gm').textContent), null, { timeout: 30000 });
+    const chk = await page.textContent('#gm');
+    if (!chk.startsWith('✓')) throw new Error('self-test failed: ' + chk);
+    await page.click('#ts');
+    const scan = async (file) => {
+      const n = await page.locator('#res li').count();
+      await page.setInputFiles('#img', file);
+      await page.waitForFunction((k) => document.querySelectorAll('#res li').length > k, n, { timeout: 30000 });
+      return page.textContent('#res li:first-child code');
+    };
+    const got = await scan({ name: 'made.png', mimeType: 'image/png', buffer: png });
+    if (got !== want) throw new Error('decoded ' + JSON.stringify(got));
+    const fixture = await scan(fx('qr.png'));
+    if (fixture !== 'https://aistepguide.com/vi/apps/qr-code/') throw new Error('fixture decoded ' + JSON.stringify(fixture));
+    return 'generated PNG ' + png.length + ' B decodes to the same text; fixture QR ok';
+  },
 };
 const PAGES = { en: '', vi: '/vi', ar: '/ar' };
 

@@ -1,0 +1,29 @@
+<section class="card tool">
+ <h2 class="sr">{{h1}}</h2>
+ <div class="qtabs" role="tablist" aria-label="{{h1}}"><button type="button" role="tab" id="tg" aria-selected="true" aria-controls="pg">{{tab_gen}}</button><button type="button" role="tab" id="ts" aria-selected="false" aria-controls="ps">{{tab_scan}}</button></div>
+ <div id="pg" role="tabpanel" aria-labelledby="tg">
+  <div class="grid g2">
+   <div><label for="kind">{{f_kind}}</label><select id="kind"><option value="text">{{k_text}}</option><option value="wifi">{{k_wifi}}</option><option value="email">{{k_email}}</option><option value="tel">{{k_tel}}</option></select></div>
+   <div id="wf" hidden class="grid g2"><div><label for="ssid">{{f_ssid}}</label><input id="ssid" type="text" autocomplete="off"></div><div><label for="wpw">{{f_wpw}}</label><input id="wpw" type="text" autocomplete="off" spellcheck="false"></div>
+    <div><label for="wenc">{{f_wenc}}</label><select id="wenc"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">{{open_net}}</option></select></div></div>
+  </div>
+  <label for="txt" id="txtl">{{f_text}}</label><textarea id="txt" rows="3" spellcheck="false">https://aistepguide.com/</textarea>
+  <div class="grid g3">
+   <div><label for="dots">{{f_dots}}</label><select id="dots"><option value="square">{{d_square}}</option><option value="rounded">{{d_rounded}}</option><option value="dots">{{d_dots}}</option><option value="classy-rounded">{{d_classy}}</option><option value="extra-rounded">{{d_extra}}</option></select></div>
+   <div><label for="fg">{{f_fg}}</label><input id="fg" type="color" value="#0a0e1a"></div>
+   <div><label for="bg">{{f_bg}}</label><select id="bg"><option value="#ffffff">{{bg_white}}</option><option value="transparent">{{bg_none}}</option></select></div>
+   <div><label for="logo">{{f_logo}}</label><input id="logo" type="file" accept="image/*"></div>
+   <div><label for="size">{{f_size}}</label><select id="size"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select></div>
+  </div>
+  <p class="small" id="cw" role="alert" hidden>{{contrast}}</p>
+  <div class="qrbox"><div id="qr" role="img" aria-label="{{preview}}"></div></div>
+  <div class="row"><button class="btn primary" id="png" type="button">{{download}} PNG</button><button class="btn" id="svg" type="button">{{download}} SVG</button><button class="btn" id="chk" type="button">{{test}}</button><span class="small" id="gm" role="status" aria-live="polite"></span></div>
+ </div>
+ <div id="ps" role="tabpanel" aria-labelledby="ts" hidden>
+  <div class="row"><button class="btn primary" id="cam" type="button" aria-pressed="false">{{cam_on}}</button><label class="btn" for="img">{{scan_img}}</label><input id="img" class="sr" type="file" accept="image/*"></div>
+  <video id="vid" playsinline muted hidden></video>
+  <p class="small" id="sm" role="status" aria-live="polite">{{scan_hint}}</p>
+  <ul class="qrres" id="res"></ul>
+ </div>
+ <p class="note">{{privacy}}</p>
+</section>
