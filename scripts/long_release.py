@@ -57,9 +57,28 @@ def meta(slug, lang, item, S, words, base, publish_at):
             "publish_at": publish_at, "chapters": len(ch), "run_id": item.get("run_id"), "qc_post": ((item.get("qc") or {}).get("post") or {}).get("score")}
 
 
+def grabcast_cmd(M, mp4, thumb, account_note="GRABCAST_ACC_YT_VI=41"):
+    """Dry-run grabcast_post.py command for one long video (YouTube only). grabcast appends the AI-voice + trademark lines and the
+    hashtags itself, and caps the caption at 2200 chars: our description goes in without its DISC tail, sources dropped first if long."""
+    import shlex, subprocess
+    disc = disc_lines().get(M["lang"], "")
+    d = M["description"].replace(disc, "").rstrip()
+    tags = [t for t in M["tags"] if " " not in t][:6]                     # hashtags: single words only (no "#trí tuệ nhân tạo")
+    room = 2200 - len(disc) - len(" ".join("#" + t for t in tags)) - 8
+    if len(d) > room: d = re.sub(r"\n(Nguồn|Sources):\n(- [^\n]*\n?)+", "\n", d).rstrip()   # too long: drop the sources list first
+    d = d[:room]
+    try: ms = int(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout) * 1000)
+    except ValueError: ms = 0
+    utc = datetime.datetime.fromisoformat(M["publish_at"]).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    a = ["python3", "scripts/grabcast_post.py", "--story", "long-" + M["slug"], "--lang", M["lang"], "--kind", "long", "--platforms", "yt", "--video", mp4,
+         "--thumb", thumb, "--title", M["title"], "--description", d, "--tags", ",".join(tags), "--duration-ms", str(ms)]
+    return "%s %s   # dry-run (grabcast refuses --schedule-at without --send); real run after the owner OK + approved: add --send --schedule-at %s" % (account_note, " ".join(shlex.quote(x) for x in a), utc)
+
+
 def main(a=None):
     p = argparse.ArgumentParser(); p.add_argument("--order", default="context-windows,tokens,caching,rag,agents"); p.add_argument("--lang", default="vi")
     p.add_argument("--start", default="2026-12-05"); p.add_argument("--time", default="19:30"); p.add_argument("--tz", default="+07:00"); p.add_argument("--every", type=int, default=2)
+    p.add_argument("--grabcast", action="store_true", help="emit grabcast_post.py dry-run commands (YouTube) instead of yt_upload ones")
     p.add_argument("--videos", default=os.path.join(R, "pipeline", "data", "review", "videos.json"))
     o = p.parse_args(a)
     V = {i["id"]: i for i in json.load(open(o.videos, encoding="utf-8"))["items"]}
@@ -75,6 +94,8 @@ def main(a=None):
         json.dump(M, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         rows.append((slug, at, "READY" if ready else "WAITING (stage %s, run %s)" % (it.get("stage"), run), M["chapters"], M["title"]))   # YouTube + Facebook share publish_at
         rel = lambda x: os.path.relpath(x, R)
+        if o.grabcast:
+            print(grabcast_cmd(M, rel(os.path.join(d, sid + ".mp4")), rel(os.path.join(d, sid + ".thumb.png")))); continue
         print("python3 scripts/fb_video_post.py --meta %s --video %s   # Facebook Page, same time; add --send after owner approval" % (rel(mp), rel(os.path.join(d, sid + ".mp4"))))
         print("python3 scripts/yt_upload.py %s private %s --long --file %s --meta %s --thumb %s --srt %s --publish-at %s   # add --send after owner OK"
               % (slug, o.lang, rel(os.path.join(d, sid + ".mp4")), rel(mp), rel(os.path.join(d, sid + ".thumb.png")), rel(os.path.join(d, sid + ".srt")), at))
