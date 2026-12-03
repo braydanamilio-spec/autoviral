@@ -178,6 +178,15 @@ def ui_text(sc):
     walk(v); return " ".join(out)
 
 
+def ui_code(sc):
+    """True if the scene shows a terminal / Claude Code / editor panel with a real command, prompt or tool call (runnable_code evidence)."""
+    panels = [sc.get("visual")] if sc.get("v") not in ("terminal", "claudecode") else [sc.get("visual"), sc, sc.get("term"), sc.get("cc")]
+    for p in panels:
+        if not isinstance(p, dict) or (p is sc.get("visual") and p.get("kind") not in UI_KINDS + ("editor",) and sc.get("v") not in ("terminal", "claudecode")): continue
+        if p.get("prompt") or any(isinstance(l, dict) and l.get("cmd") for l in p.get("lines") or []) or any(isinstance(e, dict) and e.get("tool") for e in p.get("events") or []): return True
+    return False
+
+
 def visible_text(sc):
     out = []
     v = sc.get("visual")
@@ -228,7 +237,7 @@ def evaluate(path, hist_base=None, judge=None):
     if len(set(vt)) < 2: fix("new_value", "add top-level value_types (>=2 of: analysis, own_benchmark, runnable_code, decision_framework, pitfalls, calculation, comparison_table, checklist) and make scenes actually show them")
     tpl = [sc.get("v") for sc in scenes]
     ev = {"comparison_table": "compare" in tpl, "calculation": "meter" in tpl or any(re.search(r"\d", str(sc.get("value", ""))) for sc in scenes if sc.get("v") == "stat"),
-          "decision_framework": "compare" in tpl or "flow" in tpl, "runnable_code": any(re.search(r"(?m)^\s*[$>]|```", visible_text(sc)) for sc in scenes),
+          "decision_framework": "compare" in tpl or "flow" in tpl, "runnable_code": any(ui_code(sc) or re.search(r"(?m)^\s*[$>]|```", visible_text(sc)) for sc in scenes),
           "pitfalls": bool(re.search(r"(?i)(pitfall|mistake|trap|wrong|sai lầm|lỗi|bẫy|armadilha|erro|fehler|falle|erreur|piège)", allsay)), "checklist": "points" in tpl}
     backed = [t for t in vt if ev.get(t, t in ("analysis", "own_benchmark"))]
     c.add("declared types are visible in scenes", 6, (len(backed) / max(1, len(vt))) if vt else 0, "backed: %s" % backed)

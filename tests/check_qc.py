@@ -102,6 +102,8 @@ class Spelling(unittest.TestCase):
         self.assertEqual(qc_pre.visible_text(sc), ""); self.assertIn("jq .usage", qc_pre.ui_text(sc))
         self.assertEqual(qc_pre.visible_text({"visual": {"kind": "logos", "items": ["chatgpt", "claude"]}}), "")
         self.assertIn("Bàn", qc_pre.visible_text({"visual": {"label": "Bàn"}}))
+        self.assertTrue(qc_pre.ui_code(sc)); self.assertTrue(qc_pre.ui_code({"v": "claudecode", "cc": {"prompt": "sửa test"}}))
+        self.assertFalse(qc_pre.ui_code({"visual": {"kind": "logos", "items": ["claude"]}})); self.assertFalse(qc_pre.ui_code({"visual": {"lines": [{"cmd": "x"}]}}))
 
 
 class Post(unittest.TestCase):
