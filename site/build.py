@@ -1450,30 +1450,15 @@ def proof_html(lang):
 
 def build_home(lang):
     s = STR[lang]
-    arts = sorted_articles(lang)[:8]
-    ress = [r for r in DATA[lang]["resource"].values()][:4]
     alt = {l: home_url(l) for l in ORDER}
-    what = "".join('<div class="card"><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(p)) for t, p in s["what_cards"])
-    body = (
-        hero3(lang)
-        + start3(lang)
-        + '<section class="block rv"><div class="shead"><h2>%s</h2><a href="%s/guides/">%s →</a></div>%s<div class="grid" id="fg">%s</div></section>' % (
-            esc(s["latest_title"]), PREFIX[lang], esc(s["all_guides"]), tabs_html(lang), "".join(card_article(a, lang) for a in arts))
-        + ('<section class="block band rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s/apps/script-to-video-studio/">%s</a></div></section>' % (esc(s["vm_home_title"]), esc(s["vm_home_text"]), PREFIX[lang], esc(s["vm_cta"])) if "vm_home_title" in s else "")
-        + '<section class="block rv"><div class="shead"><h2>%s</h2><a href="%s/resources/">%s →</a></div><p class="sub">%s</p><div class="grid">%s</div></section>' % (
-            esc(s["res_title"]), PREFIX[lang], esc(s["all_res"]), esc(s["res_sub"]), "".join(res_card(r, lang) for r in ress))
-        + '<section class="block rv"><h2>%s</h2><div class="grid">%s</div></section>' % (esc(s["what_title"]), what)
-        + potd_html(lang)
-        + (('<section class="block rv" id="channels"><h2>%s</h2>%s</section>' % (esc(s["channels_title"]), channel_cards(lang))) if lang in CH_LANGS else "")
-        + '<section class="block band rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s">%s</a></div></section>' % (
-            esc(s["partner_title"]), esc(s["partner_text"]), page_url(lang, "partnerships"), esc(s["partner_cta"]), page_url(lang, "affiliate"), esc(s["partner_cta2"]))
-        + proof_html(lang))
+    import home_v4   # homepage v4 (2026-12): site/home_v4.py + site/home_i18n.json + /* home v4 */ CSS
+    body, hjs = home_v4.body(lang, globals())
     ld = [{"@context": "https://schema.org", "@graph": [
         org_ld(lang),
         {"@type": "WebSite", "@id": BASE + "/#website-" + lang, "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang], "publisher": {"@id": BASE + "/#org"},
          "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + PREFIX[lang] + "/search/?q={search_term_string}"},
                              "query-input": "required name=search_term_string"}}]}]
-    render(lang, home_url(lang), SITE, s["meta_home_desc"], body, alt=alt, ld=ld, full_title=s["meta_home_title"], scripts="<script>%s</script><script>%s</script>" % (TABS_JS, HOME_JS))
+    render(lang, home_url(lang), SITE, s["meta_home_desc"], body, alt=alt, ld=ld, full_title=s["meta_home_title"], scripts="<script>%s</script><script>%s</script>" % (hjs, HOME_JS))
 
 
 def build_stub(lang):
