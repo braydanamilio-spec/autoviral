@@ -283,6 +283,8 @@ header.site{padding-top:env(safe-area-inset-top)}
 /* mobile header stays ONE row when the PWA install button appears (beforeinstallprompt): it used to wrap 53->95 px and shift <main> (CLS 0.12) */
 @media (max-width:640px){header.site .wrap{flex-wrap:nowrap}header.site .brand{flex-shrink:1;min-width:0}header.site .install{min-height:36px;padding:2px 10px;font-size:.76rem;white-space:nowrap;flex-shrink:0}}
 @media (max-width:360px){header.site .install{display:none}}
+/* long bare URLs / identifiers in articles wrap instead of scrolling the page sideways (site-qa: en ai-automation-for-beginners +31 px at 375) */
+.post a,.post code{overflow-wrap:anywhere}
 @media (min-width:641px) and (max-width:900px){nav.main a{padding:6px 7px;font-size:.84rem}header.site .wrap{gap:4px 10px}.hero{grid-template-columns:1fr}.mock{max-width:520px}.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
 @media (hover:none){.gcard:hover,.rcard:hover,.btn:hover{transform:none}}
 @media print{.bnav,.install{display:none!important}}
