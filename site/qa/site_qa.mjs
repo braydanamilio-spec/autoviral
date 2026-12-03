@@ -137,6 +137,24 @@ async function webapp(browser, bn) {
 
 async function pool(items, n, fn) { const q = items.slice(); await Promise.all(Array.from({ length: n }, async () => { while (q.length) await fn(q.shift()); })); }
 
+/* before/after evidence: key screens at 375 and 1280, dark and light (OUT/shots/ui-*.jpg) */
+async function uiShots(browser, locs) {
+  const guide = pages('en', locs).find((p) => p.kind === 'guide');
+  const screens = [['home', BASE + '/'], ['article', guide && guide.url], ['apps', BASE + '/apps/'], ['tool', BASE + '/apps/qr-code/'], ['admin', BASE + '/admin/']];
+  for (const w of [375, 1280]) for (const theme of ['dark', 'light']) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: w === 375 ? 812 : 900 }, isMobile: w === 375, hasTouch: w === 375 });
+    await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch (e) {} }, theme);
+    const page = await ctx.newPage();
+    for (const [name, url] of screens) {
+      if (!url) continue;
+      await page.goto(url, { waitUntil: 'load', timeout: 45000 }).catch(() => {});
+      await page.waitForTimeout(600);
+      await page.screenshot({ path: path.join(OUT, 'shots', `ui-${name}-${w}-${theme}.jpg`), type: 'jpeg', quality: 70 }).catch(() => {});
+    }
+    await ctx.close();
+  }
+}
+
 const locs = await sitemap();
 const results = [];   // {bn, lang, width, theme, kind, url, issues}
 const t0 = Date.now();
@@ -159,6 +177,7 @@ for (const bn of BROWSERS) {
       await ctx.close();
     }
   });
+  if (FULL && bn === 'chromium') await uiShots(browser, locs);
   if (FULL) results.push({ bn, lang: '*', width: 375, theme: 'dark', kind: 'webapp', url: '/', issues: await webapp(browser, bn) });
   await browser.close();
 }
