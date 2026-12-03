@@ -6,6 +6,8 @@ on:
   pull_request:
     paths: ['site/content/**', 'site/check_links.py']
 permissions: { contents: read }
+# Never cancels a running run; only an identical request waiting in the queue replaces its older twin.
+concurrency: { group: "check-links-${{ github.ref }}", cancel-in-progress: false }
 jobs:
   links:
     runs-on: ubuntu-latest

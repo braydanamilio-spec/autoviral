@@ -2,7 +2,7 @@
 
 Script `scripts/collect_metrics.py` (stdlib) → `pipeline/data/metrics/*.json` (public repo: **aggregates only**, no IPs/users/secrets) → read by `/admin/` from
 `https://raw.githubusercontent.com/braydanamilio-spec/autoviral/main/pipeline/data/metrics/<file>.json` (no credentials in the browser, CORS ok, ≤5 min CDN cache).
-Workflow `.github/workflows/metrics.yml`: hourly `:17` = `web`; daily 05:23 UTC = everything; manual "Run workflow" (`all|web|daily`). Same concurrency group `news-data` + rebase-retry push as news-crawl; commits only if content changed (daily files ignore `generated_at`-only changes).
+Workflow `.github/workflows/metrics.yml`: hourly `:17` = `web`; daily 04:27 UTC = everything; manual "Run workflow" (`all|web|daily`). Same concurrency group `news-data` + rebase-retry push as news-crawl; commits only if content changed (daily files ignore `generated_at`-only changes).
 
 ## Common envelope (every file)
 `{schema:1, kind, generated_at (UTC ISO), last_ok_at, status: "ok"|"not_connected"|"error", reason?}`. On error/not_connected the previous good data is **kept** and only `status/reason/generated_at` change → the admin shows stale data + a red/amber badge using `last_ok_at`. Staleness rule for UI: `now - generated_at > 3h` (web) / `> 36h` (others) = "stale".

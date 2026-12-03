@@ -15,9 +15,12 @@ on:
       sound: { description: 'OPT-IN sound design (docs/SOUND-DESIGN.md): original procedural music bed + transition SFX under the voice, -16 LUFS. default false = voice only (production default until the owner approves)', default: 'false' }
       draft: { description: 'SILENT DRAFT: skip all TTS (no voice, no cost), render layout/subtitles with estimated timing; for visual review only', default: 'false' }
 permissions: { contents: read }
+# Never cancels a running run; only an identical request waiting in the queue replaces its older twin.
+concurrency: { group: "render-long-${{ inputs.draft }}-${{ inputs.slug }}-${{ inputs.langs }}", cancel-in-progress: false }
 jobs:
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       shardmatrix: ${{ steps.m.outputs.shardmatrix }}
@@ -41,7 +44,7 @@ jobs:
                   pairs.append({"slug": s, "lang": l, "hero": S.get("tts") == "elevenlabs" or S.get("tts_tier") == "hero"})
           print("matrix=" + json.dumps({"include": pairs}))
           print("shardmatrix=" + json.dumps({"include": [dict(p, shard=i) for p in pairs if not p["hero"] for i in range(n)]}))
-          print("par=" + ("1" if any(p["hero"] for p in pairs) else "20")); print("month=" + time.strftime("%Y-%m"))
+          print("par=" + ("1" if any(p["hero"] for p in pairs) else "6")); print("month=" + time.strftime("%Y-%m"))
           PY
       - name: QC gate PRE-render (script score >= 92, no critical fail; docs/QC-GATES.md)
         env: { LANGS: "${{ inputs.langs }}", SLUGS: "${{ inputs.slug }}", QC: "${{ inputs.qc }}" }
@@ -59,7 +62,7 @@ jobs:
     if: ${{ inputs.draft != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 20, matrix: "${{ fromJSON(needs.plan.outputs.shardmatrix) }}" }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: "${{ fromJSON(needs.plan.outputs.shardmatrix) }}" }
     env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}", SHARD: "${{ matrix.shard }}", NSH: "${{ inputs.shards }}", TTS_NO_ELEVENLABS: "1", TTS_WORDS: "${{ inputs.words == 'true' && '1' || '' }}", ALIGN: "${{ inputs.align }}" }
     steps:
       - uses: actions/checkout@v4

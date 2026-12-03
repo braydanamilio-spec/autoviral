@@ -8,9 +8,12 @@ on:
       text: { description: 'optional custom text (empty = 3 sentences from render/voice_lab/texts.json)', default: '' }
       fmt: { description: 'tempo format from render/voice.json: 9:16 (x1.22) or 16:9 (x1.15)', default: '9:16' }
 permissions: { contents: read }
+# Never cancels a running run; only an identical request waiting in the queue replaces its older twin.
+concurrency: { group: "tts-sample-${{ inputs.lang }}-${{ inputs.fmt }}-${{ inputs.text }}", cancel-in-progress: false }
 jobs:
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
     steps:
       - id: m
@@ -26,7 +29,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     env: { LANG_: "${{ matrix.lang }}", TXT: "${{ inputs.text }}", FMT: "${{ inputs.fmt }}" }
     steps:
       - uses: actions/checkout@v4
@@ -62,6 +65,7 @@ jobs:
     needs: sample
     if: ${{ always() && needs.sample.result != 'skipped' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/download-artifact@v4
         with: { pattern: "tts-sample-*", path: tts-sample, merge-multiple: true }

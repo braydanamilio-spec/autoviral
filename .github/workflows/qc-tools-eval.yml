@@ -9,6 +9,8 @@ on:
       slug:   { description: 'video slug', default: 'context-windows' }
       lang:   { description: 'language', default: 'vi' }
 permissions: { contents: read, actions: read }
+# Never cancels a running run; only an identical request waiting in the queue replaces its older twin.
+concurrency: { group: "qc-tools-eval-${{ inputs.run_id }}-${{ inputs.slug }}-${{ inputs.lang }}", cancel-in-progress: false }
 jobs:
   eval:
     runs-on: ubuntu-latest

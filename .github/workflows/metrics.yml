@@ -1,10 +1,10 @@
 name: metrics
 # Aggregated, non-sensitive metrics -> pipeline/data/metrics/*.json (read by /admin via raw.githubusercontent.com). See docs/METRICS.md.
-# hourly (:17) = web.json only (cheap); 05:23 UTC daily = everything else.
+# hourly (:17) = web.json only (cheap); 04:27 UTC daily = everything else.
 on:
   schedule:
     - cron: "17 * * * *"
-    - cron: "23 5 * * *"
+    - cron: "27 4 * * *"
   workflow_dispatch:
     inputs:
       what:

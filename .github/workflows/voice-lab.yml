@@ -10,6 +10,7 @@ permissions: { contents: read }
 env:
   LAB_TEMPO: ${{ inputs.tempo }}
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
+concurrency: { group: "voice-lab-${{ inputs.mode }}-${{ inputs.tempo }}", cancel-in-progress: false }
 defaults:
   run: { working-directory: render/voice_lab }
 jobs:

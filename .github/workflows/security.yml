@@ -3,7 +3,7 @@ name: security
 # labelled `security` + `ci-failure`. Never prints secrets. Owner: session `security` (docs/SECURITY.md §8).
 on:
   schedule:
-    - cron: '23 5 * * *'     # daily
+    - cron: '33 5 * * *'     # daily (offset from other crons)
     - cron: '53 * * * *'     # hourly uptime probe only (cheap)
   workflow_dispatch:
 permissions:

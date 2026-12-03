@@ -19,6 +19,7 @@ concurrency: { group: listen-audio, cancel-in-progress: false }
 jobs:
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs: { matrix: '${{ steps.m.outputs.matrix }}' }
     steps:
       - id: m
@@ -37,7 +38,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { include: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { include: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
     env: { LANG_: '${{ matrix.lang }}', IDS: '${{ inputs.ids }}', TTS_NO_ELEVENLABS: '1', SITE_OUT: '${{ github.workspace }}/out/pub', SHARD: '${{ matrix.shard }}', ENGINE: '${{ inputs.engine }}', VOICE: '${{ inputs.voice }}', AB: '${{ inputs.ab }}' }
     steps:
       - uses: actions/checkout@v4
@@ -79,6 +80,7 @@ jobs:
     needs: voice
     if: ${{ inputs.publish == 'true' && inputs.ab == '' && !cancelled() }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions: { contents: write, actions: write }
     steps:
       - uses: actions/checkout@v4

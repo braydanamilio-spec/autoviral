@@ -17,6 +17,7 @@ concurrency: { group: "render-${{ inputs.stage == 'final' && 'el' || github.run_
 jobs:
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs: { slugs: "${{ steps.m.outputs.slugs }}" }
     steps:
       - id: m

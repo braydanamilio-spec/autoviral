@@ -13,6 +13,8 @@ on:
       every: { description: 'contact sheet: one frame every N seconds', default: '4' }
       qc: { description: 'also run qc_post (report) on each video, json in the artifact', default: 'false' }
 permissions: { contents: read, actions: read }
+# Never cancels a running run; only an identical request waiting in the queue replaces its older twin.
+concurrency: { group: "frames-${{ inputs.run_id }}-${{ inputs.artifact }}-${{ inputs.times }}-${{ inputs.every }}-${{ inputs.qc }}", cancel-in-progress: false }
 jobs:
   frames:
     runs-on: ubuntu-latest

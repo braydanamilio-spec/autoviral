@@ -1,0 +1,20 @@
+name: workflow-lint
+# Fast gate for .github/workflows: YAML, injection/pin checks, timeouts, matrix limits, cron collisions (tests/check_workflows.py).
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/**', 'tests/check_workflows.py']
+  pull_request:
+    paths: ['.github/workflows/**', 'tests/check_workflows.py']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "workflow-lint-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q pyyaml && python3 tests/check_workflows.py
