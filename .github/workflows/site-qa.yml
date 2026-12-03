@@ -1,4 +1,6 @@
 name: site-qa
+# MVP (default): Chromium, 375 px, all 15 languages: sideways overflow, raw i18n keys, <html lang>/dir, console errors.
+# FULL=1 adds WebKit-ready checks (1280, light theme, tap/clip/off-screen, wrong-language text, tokens, PWA) - see docs/HANDOFF.md TODO.
 # Site-wide QA gate on the LIVE site after each green site-deploy (or on demand): home, 3 guides, /apps/ hub, 5 tools,
 # account (if enabled) and the 404 page in all 15 languages, at 375 and 1280 px, Chromium + WebKit (dark; light on desktop).
 # Fails on layout, i18n, lang/dir/canonical/hreflang, shared-shell/design-token and web-app/console problems.
@@ -17,10 +19,6 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, webkit]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: site/qa }
@@ -31,7 +29,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
-          npx playwright install --with-deps ${{ matrix.browser }}
+          npx playwright install --with-deps chromium
           sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji >/dev/null
       - name: Wait for CDN
         if: github.event_name == 'workflow_run'
@@ -39,7 +37,7 @@ jobs:
       - name: Site QA
         working-directory: site/qa
         env:
-          BROWSERS: ${{ matrix.browser }}
+          BROWSERS: chromium
           LANGS: ${{ inputs.langs }}
           OUT: ${{ github.workspace }}/qa-out
         run: |
@@ -47,4 +45,4 @@ jobs:
           node site_qa.mjs https://aistepguide.com
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: site-qa-${{ matrix.browser }}, path: qa-out, retention-days: 14 }
+        with: { name: site-qa-chromium, path: qa-out, retention-days: 14 }

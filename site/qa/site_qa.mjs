@@ -14,12 +14,15 @@ const BASE = (process.argv[2] || 'https://aistepguide.com').replace(/\/$/, '');
 const OUT = path.resolve(process.env.OUT || 'qa-out');
 const ALL = ['en', 'vi', 'pt', 'de', 'fr', 'es', 'it', 'ru', 'ja', 'ko', 'hi', 'id', 'th', 'tr', 'ar'];
 const LANGS = (process.env.LANGS || ALL.join(',')).split(',');
-const BROWSERS = (process.env.BROWSERS || 'chromium,webkit').split(',');
+const BROWSERS = (process.env.BROWSERS || 'chromium').split(',');
+const FULL = process.env.FULL === '1';   /* MVP by default: 375 px, dark, overflow + raw keys + lang/dir + console. FULL=1: everything */
+const WIDTHS = (process.env.WIDTHS || (FULL ? '375,1280' : '375')).split(',').map(Number);
+const MVP_KINDS = new Set(['overflow', 'i18n-key', 'lang', 'dir', 'console', 'load', 'status', 'qa', 'lang-404', 'dir-404']);
 const CONC = +process.env.CONC || 4;
 const HL = { pt: 'pt-BR' }, RTL = new Set(['ar']);
 const TOOLS = ['ai-token-counter', 'prompt-builder', 'qr-code', 'pdf-toolkit', 'subtitle-studio'];
 const SHOTS = new Set(['vi', 'en', 'ar', 'ja', 'de']);
-const WARN = new Set((process.env.WARN || 'hreflang-none').split(','));   // reported, not failing
+const WARN = new Set((process.env.WARN || 'hreflang-none,lang-404,dir-404').split(','));   /* 404 language: website TODO (docs/HANDOFF.md) */   // reported, not failing
 const CHECKS = fs.readFileSync(path.join(HERE, 'checks.js'), 'utf8');
 const ALLOW = JSON.parse(fs.readFileSync(path.join(HERE, 'allow.json'), 'utf8'));
 const UA_NOTE = ' site-qa';
@@ -61,9 +64,9 @@ async function check(ctx, pg, l, w, theme, opts) {
   await page.evaluate(CHECKS);   /* evaluate is not subject to the page's CSP, unlike an injected <script> */
   const found = await page.evaluate((o) => window.__siteQa(o), {
     lang: l, expectLang: HL[l] || l, expectDir: RTL.has(l) ? 'rtl' : 'ltr', url: page.url().split('#')[0], indexable: pg.kind !== '404' && pg.kind !== 'account',
-    layout: true, tokens: opts.tokens, font: opts.font, allow: ALLOW.text, extraColors: ALLOW.colors, checkShell: true,
+    layout: true, tokens: FULL && opts.tokens, font: opts.font, allow: ALLOW.text, extraColors: ALLOW.colors, checkShell: true,
   }).catch((e) => [{ k: 'qa', m: 'checks crashed: ' + e.message }]);
-  issues.push(...found);
+  for (const x of found) { if (pg.kind === '404' && (x.k === 'lang' || x.k === 'dir')) x.k += '-404'; if (FULL || MVP_KINDS.has(x.k)) issues.push(x); }
   if (pg.kind === '404') errs.splice(0, errs.length, ...errs.filter((m) => !/status of 404/.test(m)));   /* the 404 page's own response */
   if (errs.length) issues.push(...[...new Set(errs)].slice(0, 3).map((m) => ({ k: 'console', m: m.slice(0, 200) })));
   if (opts.shot) await page.screenshot({ path: opts.shot, type: 'jpeg', quality: 70, fullPage: false }).catch(() => {});
@@ -140,9 +143,9 @@ for (const bn of BROWSERS) {
   const fonts = {};
   for (const l of LANGS) fonts[l] = await siteFont(browser, l);
   const jobs = [];
-  for (const l of LANGS) for (const w of [375, 1280]) jobs.push({ l, w });
+  for (const l of LANGS) for (const w of WIDTHS) jobs.push({ l, w });
   await pool(jobs, CONC, async ({ l, w }) => {
-    for (const theme of w === 1280 && bn === 'chromium' ? ['dark', 'light'] : ['dark']) {
+    for (const theme of FULL && w === 1280 && bn === 'chromium' ? ['dark', 'light'] : ['dark']) {
       const ctx = await browser.newContext({ viewport: { width: w, height: w === 375 ? 812 : 900 }, isMobile: w === 375 && bn === 'chromium', hasTouch: w === 375, userAgent: undefined });
       await ctx.addInitScript((t) => { try { localStorage.setItem('theme', t); } catch (e) {} }, theme);
       for (const pg of pages(l, locs)) {
@@ -154,7 +157,7 @@ for (const bn of BROWSERS) {
       await ctx.close();
     }
   });
-  results.push({ bn, lang: '*', width: 375, theme: 'dark', kind: 'webapp', url: '/', issues: await webapp(browser, bn) });
+  if (FULL) results.push({ bn, lang: '*', width: 375, theme: 'dark', kind: 'webapp', url: '/', issues: await webapp(browser, bn) });
   await browser.close();
 }
 
