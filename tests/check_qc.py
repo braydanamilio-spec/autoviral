@@ -30,6 +30,18 @@ class AsrRef(unittest.TestCase):
         self.assertEqual(qc_post.script_text(S), "a b Part one c d")
         self.assertEqual(qc_post.script_text({"scenes": [{"say": "x"}, {"say": "y"}]}), "x y")
 
+class SceneSplit(unittest.TestCase):
+    def test_crossfade_counts_as_cut(self):   # HF crossfade on dark slides: many small scores, none > 0.1
+        sc = [(i / 24.0, 0.002) for i in range(240)] + [(10 + i / 24.0, 0.03) for i in range(1, 7)] + [(10.3 + i / 24.0, 0.002) for i in range(1, 240)]
+        sc.sort(); segs = qc_post.segs_from_scores(sc, 20.3)
+        self.assertEqual(len(segs), 2); self.assertTrue(9.9 < segs[1][0] < 10.4)
+    def test_hard_cut_and_noise(self):
+        sc = [(i / 24.0, 0.002) for i in range(480)]; sc[200] = (sc[200][0], 0.4)
+        self.assertEqual(len(qc_post.segs_from_scores(sc, 20.0)), 2)
+    def test_long_segment_subsampled(self):
+        self.assertEqual(qc_post.sample_times(10, 15), [13.2])
+        self.assertEqual([round(x, 1) for x in qc_post.sample_times(186.3, 217.0)], [189.5, 196.5, 203.5, 210.5])
+
 class Pre(unittest.TestCase):
     def ev(self, S):
         with tempfile.TemporaryDirectory() as td:

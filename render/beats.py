@@ -168,36 +168,33 @@ def apply(im, s, cx, cy, bg):
 class PaceGuard:
     """Safety net for frames we do not draw ourselves (HF_VIDEO): watches the content zone with the same proxy as qc_post.pacing
     (crop y90-880 x90-1830, 96x44 grey, pixel change > 24, beat when >= 6% changed vs the last beat) and, when nothing has changed
-    for HOLD s, takes a gentle camera step (zoom 1.0 <-> 1.06 on a cycling focal point, eased 0.3 s). HUD and subtitle bands stay put."""
-    HOLD, STEP, EASE, NAT = 2.4, 1.06, 0.3, 0.09   # NAT: a change of the HF picture itself must be >= 9% (QC counts 6%) to reset the timer: margin for codec/scaler differences
-    FOC = ((960, 500), (760, 460), (1160, 540), (960, 440), (840, 560), (1080, 470))
-    def __init__(self): self.reset(0.0)
-    def reset(self, t):
-        self.anchor = None; self.last = t; self.z0 = self.z1 = 1.0; self.f0 = self.f1 = self.FOC[0]; self.zt = -9.0; self.k = 0; self.events = []
+    for HOLD s, takes a gentle camera step: a centred pull-back to 0.95 and back (eased 0.3 s). Pulling back only moves content
+    inward, so it never crosses the safe-area gutters (a push-in did); HUD and subtitle bands stay put."""
+    HOLD, STEP, EASE, NAT = 2.4, 0.95, 0.3, 0.09   # NAT: a change of the HF picture itself must be >= 9% (QC counts 6%) to reset the timer
+    def __init__(self): self.anchor = None; self.last = 0.0; self.z0 = self.z1 = 1.0; self.zt = -9.0; self.events = []
     @staticmethod
     def proxy(im): return im.crop((90, 90, 1830, 880)).convert("L").resize((96, 44), Image.BOX).tobytes()
     def _changed(self, a, b): return sum(1 for x, y in zip(a, b) if abs(x - y) > 24) / float(len(a))
     def frame(self, im, t, scene_left):
         """im: base frame (no subtitles). Returns the frame to show."""
-        e = min(1.0, (t - self.zt) / self.EASE); e = e * e * (3 - 2 * e)
-        s = self.z0 + (self.z1 - self.z0) * e; fx = self.f0[0] + (self.f1[0] - self.f0[0]) * e; fy = self.f0[1] + (self.f1[1] - self.f0[1]) * e
-        out = apply_hf(im, s, fx, fy) if s > 1.001 else im
+        e = min(1.0, (t - self.zt) / self.EASE); e = e * e * (3 - 2 * e); s = self.z0 + (self.z1 - self.z0) * e
+        out = apply_hf(im, s) if s < 0.999 else im
         px = self.proxy(out)
         if self.anchor is None or self._changed(self.anchor, px) >= (0.06 if t - self.zt <= self.EASE + 0.05 else self.NAT):
-            if DBG and self.anchor is not None: print('  guard reset t=%.2f chg=%.3f s=%.3f' % (t, self._changed(self.anchor, px), s))
+            if DBG and self.anchor is not None: print('  guard reset t=%.2f s=%.3f' % (t, s))
             self.anchor = px; self.last = t
         elif t - self.last >= self.HOLD and scene_left > 0.9 and t - self.zt > self.EASE:   # still too long: camera step
-            self.k += 1; self.z0, self.f0 = s, (fx, fy)
-            self.z1 = self.STEP if self.z0 < 1.03 else 1.0; self.f1 = self.FOC[self.k % len(self.FOC)]
-            self.zt = t; self.last = t; self.events.append(t)
+            self.z0 = s; self.z1 = self.STEP if s > 0.975 else 1.0; self.zt = t; self.last = t; self.events.append(t)
         return out
 
 _HMASK = {}
-def apply_hf(im, s, cx, cy):
-    """Zoom a finished frame (HUD/progress baked in): the zoomed picture is used only between the HUD band and the subtitle band
-    (feathered), so the HUD, subtitles and progress bar never move."""
-    z = _zoom(im, s, cx, cy)
+def apply_hf(im, s, cx=960, cy=505):
+    """Pull back a finished frame (HUD/progress baked in) by s < 1 around the content centre. Only the band y 118-892 of the shrunk
+    picture is used (below the HUD rule, above the subtitles); outside it, and in the ring the shrink frees, the original frame
+    (empty background there) shows."""
+    W_, H_ = im.size; w, h = int(W_ * s), int(H_ * s)
+    sm = im.resize((w, h), Image.BILINEAR); x0, y0 = int(cx - cx * s), int(cy - cy * s)
     if "m" not in _HMASK:
-        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rectangle((0, 104, im.size[0], 884), fill=255)
-        _HMASK["m"] = m.filter(ImageFilter.GaussianBlur(6))
-    o = im.copy(); o.paste(z, (0, 0), _HMASK["m"]); return o
+        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rectangle((0, 118, W_, 892), fill=255); _HMASK["m"] = m.filter(ImageFilter.GaussianBlur(3))
+    lay = im.copy(); lay.paste(sm, (x0, y0))
+    o = im.copy(); o.paste(lay, (0, 0), _HMASK["m"]); return o
