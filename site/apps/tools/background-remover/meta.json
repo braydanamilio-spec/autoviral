@@ -1,0 +1,99 @@
+{
+ "cat": "create",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "speech-to-text",
+  "script-to-video-studio"
+ ],
+ "lang": {
+  "en": {
+   "name": "Background Remover for Portraits (in your browser)",
+   "card": "Cut people out of photos and get a transparent PNG, free and private. Nothing is uploaded.",
+   "title": "Free Background Remover for Portraits (no upload, PNG)",
+   "h1": "Remove the background from a portrait",
+   "desc": "Remove the background from portrait photos right in your browser. Transparent PNG or a new colour, free, no sign-up, no upload.",
+   "intro": "Add a photo of a person and the MODNet model separates them from the background on your device. Keep it transparent or put a plain colour behind them, then download a PNG.",
+   "how": [
+    "Choose a photo, or paste an image from the clipboard.",
+    "Press Remove background. The first run downloads a ~7 MB model once.",
+    "Pick a new background: transparent, white, black or any colour.",
+    "Download the PNG."
+   ],
+   "method": "MODNet is a portrait-matting network: it predicts, for every pixel, how much of it belongs to the person (an alpha matte), which keeps hair edges soft. transformers.js runs it with ONNX Runtime Web in a background worker and applies the matte to your original pixels. It is made for people; products, animals or busy scenes may come out rough.",
+   "faq": [
+    [
+     "Is my photo uploaded?",
+     "No. Only the model files come from Hugging Face; your photo is processed on your device."
+    ],
+    [
+     "Does it work for products or pets?",
+     "It is trained for people, so other subjects may be cut out poorly. Use it for portraits, profile pictures and ID-style photos."
+    ],
+    [
+     "What resolution do I get?",
+     "The PNG keeps your photo's original size; the mask is computed at a smaller size and scaled up."
+    ]
+   ],
+   "kw": "remove background background remover transparent png cut out portrait photo erase bg"
+  },
+  "vi": {
+   "name": "Xoá nền ảnh chân dung (ngay trong trình duyệt)",
+   "card": "Tách người khỏi ảnh, xuất PNG nền trong suốt, miễn phí và riêng tư. Không tải gì lên.",
+   "title": "Xoá nền ảnh chân dung miễn phí, không tải lên (PNG)",
+   "h1": "Xoá nền ảnh chân dung",
+   "desc": "Xoá nền ảnh chân dung ngay trong trình duyệt. Xuất PNG trong suốt hoặc đổi màu nền, miễn phí, không đăng ký, không tải ảnh lên.",
+   "intro": "Thêm ảnh có người, mô hình MODNet sẽ tách người khỏi nền ngay trên máy bạn. Để nền trong suốt hoặc đặt một màu trơn phía sau, rồi tải PNG.",
+   "how": [
+    "Chọn ảnh, hoặc dán ảnh từ bộ nhớ tạm.",
+    "Bấm Xoá nền. Lần đầu sẽ tải mô hình khoảng 7 MB một lần.",
+    "Chọn nền mới: trong suốt, trắng, đen hoặc màu bất kỳ.",
+    "Tải ảnh PNG."
+   ],
+   "method": "MODNet là mạng tách chân dung (portrait matting): với từng điểm ảnh, nó dự đoán phần nào thuộc về người (alpha matte), nên giữ được mép tóc mềm. transformers.js chạy nó bằng ONNX Runtime Web trong worker nền rồi áp mặt nạ lên điểm ảnh gốc. Mô hình làm cho ảnh người; sản phẩm, thú cưng hay cảnh rối có thể bị cắt chưa đẹp.",
+   "faq": [
+    [
+     "Ảnh của tôi có bị tải lên không?",
+     "Không. Chỉ file mô hình được tải từ Hugging Face; ảnh của bạn được xử lý trên máy bạn."
+    ],
+    [
+     "Dùng cho ảnh sản phẩm hay thú cưng được không?",
+     "Mô hình được huấn luyện cho người nên chủ thể khác có thể bị cắt chưa tốt. Hãy dùng cho ảnh chân dung, ảnh đại diện, ảnh thẻ."
+    ],
+    [
+     "Ảnh ra có độ phân giải bao nhiêu?",
+     "PNG giữ nguyên kích thước ảnh gốc; mặt nạ được tính ở cỡ nhỏ hơn rồi phóng lên."
+    ]
+   ],
+   "kw": "xoá nền xóa phông tách nền ảnh png trong suốt chân dung ảnh thẻ remove background"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_file": "Photo (or paste an image)",
+   "f_bg": "New background",
+   "bg_none": "Transparent",
+   "bg_white": "White",
+   "bg_black": "Black",
+   "bg_custom": "Custom colour",
+   "go": "Remove background",
+   "before": "Original",
+   "after": "Result",
+   "download": "Download",
+   "privacy": "Runs entirely in your browser with MODNet (Apache-2.0) through transformers.js. Your photo never leaves your device."
+  },
+  "vi": {
+   "f_file": "Ảnh (hoặc dán ảnh)",
+   "f_bg": "Nền mới",
+   "bg_none": "Trong suốt",
+   "bg_white": "Trắng",
+   "bg_black": "Đen",
+   "bg_custom": "Màu tự chọn",
+   "go": "Xoá nền",
+   "before": "Ảnh gốc",
+   "after": "Kết quả",
+   "download": "Tải",
+   "privacy": "Chạy hoàn toàn trong trình duyệt với MODNet (Apache-2.0) qua transformers.js. Ảnh của bạn không rời khỏi máy."
+  }
+ }
+}

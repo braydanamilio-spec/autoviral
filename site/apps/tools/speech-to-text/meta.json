@@ -1,0 +1,125 @@
+{
+ "cat": "create",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "background-remover",
+  "script-to-video-studio"
+ ],
+ "lang": {
+  "en": {
+   "name": "Speech to Text (Whisper, in your browser)",
+   "card": "Turn audio or video into text with Whisper, free and offline-capable. Nothing is uploaded.",
+   "title": "Free Speech to Text in Your Browser (Whisper, no upload)",
+   "h1": "Speech to text, free and private",
+   "desc": "Transcribe audio or video to text with Whisper, right in your browser. 99 languages including Vietnamese, SRT subtitles, no sign-up, no upload.",
+   "intro": "Drop an audio or video file, or record with your microphone, and Whisper turns the speech into text on your own device. Export plain text or SRT subtitles.",
+   "how": [
+    "Pick a model: tiny is fast, base is more accurate.",
+    "Choose the spoken language, or let Whisper detect it.",
+    "Add an audio or video file, or record with your microphone.",
+    "Press Transcribe. The first run downloads the model once; later runs work offline.",
+    "Copy the text or download it as .txt or .srt subtitles."
+   ],
+   "method": "The tool runs OpenAI's Whisper (converted to ONNX by the Hugging Face community) with transformers.js and ONNX Runtime Web in a background worker. Audio is decoded to 16 kHz mono in the browser and transcribed in 30-second windows with overlap, which also gives the timestamps used for SRT. Accuracy depends on the model size, audio quality and language; tiny and base are the smallest Whisper models, so check names and numbers before you publish.",
+   "faq": [
+    [
+     "Is my audio uploaded anywhere?",
+     "No. The model files are downloaded from Hugging Face, but your audio is processed only on your device."
+    ],
+    [
+     "Does it work for Vietnamese?",
+     "Yes, Whisper is multilingual. Choose Tiếng Việt or automatic detection; the base model is noticeably better than tiny for Vietnamese."
+    ],
+    [
+     "Why is the first run slow?",
+     "The model (about 44 or 80 MB) downloads once and is cached by your browser. After that it starts in seconds, even offline."
+    ],
+    [
+     "How long can the recording be?",
+     "Long files work, but processing time grows with length and your device's speed. Try a short clip first."
+    ]
+   ],
+   "kw": "speech to text transcribe transcription whisper audio video subtitles srt voice dictation stt"
+  },
+  "vi": {
+   "name": "Chuyển giọng nói thành chữ (Whisper, ngay trong trình duyệt)",
+   "card": "Đổi âm thanh hoặc video thành văn bản bằng Whisper, miễn phí, chạy được khi không có mạng. Không tải gì lên.",
+   "title": "Chuyển giọng nói thành chữ miễn phí, không tải lên (Whisper)",
+   "h1": "Chuyển giọng nói thành chữ, miễn phí và riêng tư",
+   "desc": "Chuyển âm thanh, video thành văn bản bằng Whisper ngay trong trình duyệt. Hỗ trợ tiếng Việt, xuất phụ đề SRT, không cần đăng ký, không tải file lên.",
+   "intro": "Thả file âm thanh hoặc video, hoặc ghi âm bằng micro, Whisper sẽ chuyển lời nói thành chữ ngay trên máy của bạn. Xuất văn bản thường hoặc phụ đề SRT.",
+   "how": [
+    "Chọn mô hình: tiny nhanh, base chính xác hơn.",
+    "Chọn ngôn ngữ nói, hoặc để Whisper tự nhận diện.",
+    "Thêm file âm thanh, video, hoặc ghi âm bằng micro.",
+    "Bấm Chuyển thành chữ. Lần đầu sẽ tải mô hình một lần; các lần sau chạy được khi không có mạng.",
+    "Chép văn bản hoặc tải về dạng .txt hay phụ đề .srt."
+   ],
+   "method": "Công cụ chạy Whisper của OpenAI (bản ONNX do cộng đồng Hugging Face chuyển đổi) bằng transformers.js và ONNX Runtime Web trong một worker chạy nền. Âm thanh được giải mã thành 16 kHz mono ngay trong trình duyệt và chép lời theo từng đoạn 30 giây có chồng lấn, cũng là nguồn mốc thời gian cho SRT. Độ chính xác phụ thuộc cỡ mô hình, chất lượng âm thanh và ngôn ngữ; tiny và base là hai bản Whisper nhỏ nhất, nên hãy rà lại tên riêng và con số trước khi đăng.",
+   "faq": [
+    [
+     "Âm thanh của tôi có bị tải lên đâu không?",
+     "Không. File mô hình được tải từ Hugging Face, còn âm thanh của bạn chỉ được xử lý trên máy bạn."
+    ],
+    [
+     "Có dùng được cho tiếng Việt không?",
+     "Có, Whisper hỗ trợ nhiều ngôn ngữ. Chọn Tiếng Việt hoặc tự nhận diện; với tiếng Việt, bản base tốt hơn tiny thấy rõ."
+    ],
+    [
+     "Sao lần đầu chạy chậm?",
+     "Mô hình (khoảng 44 hoặc 80 MB) chỉ tải một lần và được trình duyệt lưu lại. Sau đó khởi động trong vài giây, kể cả khi không có mạng."
+    ],
+    [
+     "Ghi âm dài bao nhiêu cũng được à?",
+     "File dài vẫn chạy, nhưng thời gian xử lý tăng theo độ dài và tốc độ máy. Hãy thử một đoạn ngắn trước."
+    ]
+   ],
+   "kw": "chuyển giọng nói thành chữ chép lời gỡ băng phụ đề srt whisper ghi âm speech to text"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_model": "Model",
+   "m_tiny": "Whisper tiny (fast, ~44 MB)",
+   "m_base": "Whisper base (more accurate, ~80 MB)",
+   "f_lang": "Spoken language",
+   "l_auto": "Detect automatically",
+   "f_file": "Audio or video file",
+   "rec": "Record with microphone",
+   "stop": "Stop recording",
+   "go": "Transcribe",
+   "f_out": "Transcript",
+   "out_ph": "The text appears here.",
+   "copy": "Copy text",
+   "download": "Download",
+   "privacy": "Runs entirely in your browser with Whisper (OpenAI, MIT licence) through transformers.js. The audio never leaves your device.",
+   "reading": "Reading the audio…",
+   "bad_file": "This file could not be read. Try MP3, WAV, M4A or MP4.",
+   "no_mic": "Microphone not available in this browser.",
+   "rec_name": "Recording",
+   "recording": "Recording… press again to stop."
+  },
+  "vi": {
+   "f_model": "Mô hình",
+   "m_tiny": "Whisper tiny (nhanh, ~44 MB)",
+   "m_base": "Whisper base (chính xác hơn, ~80 MB)",
+   "f_lang": "Ngôn ngữ nói",
+   "l_auto": "Tự nhận diện",
+   "f_file": "File âm thanh hoặc video",
+   "rec": "Ghi âm bằng micro",
+   "stop": "Dừng ghi",
+   "go": "Chuyển thành chữ",
+   "f_out": "Văn bản",
+   "out_ph": "Văn bản sẽ hiện ở đây.",
+   "copy": "Chép văn bản",
+   "download": "Tải",
+   "privacy": "Chạy hoàn toàn trong trình duyệt với Whisper (OpenAI, giấy phép MIT) qua transformers.js. Âm thanh không rời khỏi máy của bạn.",
+   "reading": "Đang đọc âm thanh…",
+   "bad_file": "Không đọc được file này. Hãy thử MP3, WAV, M4A hoặc MP4.",
+   "no_mic": "Trình duyệt này không dùng được micro.",
+   "rec_name": "Bản ghi âm",
+   "recording": "Đang ghi… bấm lần nữa để dừng."
+  }
+ }
+}

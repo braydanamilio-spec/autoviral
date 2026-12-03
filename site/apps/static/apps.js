@@ -336,3 +336,23 @@ var fb=document.querySelector('.fbk');if(fb){var y=window.scrollY;
  document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('input,textarea,select,[contenteditable]'))fb.classList.add('aside')});
  document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.matches||!a.matches('input,textarea,select,[contenteditable]'))fb.classList.remove('aside')},50)})}
 })();
+/* in-browser ML (transformers.js in a module worker, self-hosted runtime; models cached by the browser).
+   K.ml.run({task, model, opts, input, args, bar, msg, mb}) -> Promise(out). bar: <progress>, msg: status element, mb: download size */
+(function(){var K=window.AppKit;if(!window.Worker)return;var W=null,seq=0,cb={};
+function worker(){if(!W){W=new Worker('/apps/assets/ml-worker.js?v='+((document.querySelector('script[data-mlv]')||{}).getAttribute?document.querySelector('script[data-mlv]').getAttribute('data-mlv'):'1'),{type:'module'});
+ W.onmessage=function(e){var d=e.data||{},c=cb[d.id];if(c)c(d)};W.onerror=function(){Object.keys(cb).forEach(function(k){cb[k]({type:'error',msg:'worker'})});W=null}}return W}
+K.ml={
+ metered:function(){var c=navigator.connection;return !!(c&&(c.saveData||c.type==='cellular'||/(^|-)(2g|3g)$/.test(c.effectiveType||'')))},
+ cached:function(model){if(!window.caches)return Promise.resolve(false);return caches.open('transformers-cache').then(function(c){return c.keys()}).then(function(ks){return ks.some(function(r){return r.url.indexOf('/'+model+'/')>-1})},function(){return false})},
+ run:function(o){return new Promise(function(res,rej){var id=++seq,files={},bar=o.bar,msg=o.msg,t0=Date.now();
+  if(bar){bar.hidden=false;bar.removeAttribute('value')}
+  cb[id]=function(d){if(d.type==='progress'&&d.p&&d.p.status==='progress'&&d.p.total){files[d.p.file]=[d.p.loaded,d.p.total];var a=0,b=0;Object.keys(files).forEach(function(k){a+=files[k][0];b+=files[k][1]});
+    if(bar){bar.max=b;bar.value=a}if(msg)msg.textContent=K.t('ml_dl',{a:K.num(a/1e6,0),b:K.num(Math.max(b,(o.mb||0)*1e6)/1e6,0)})}
+   else if(d.type==='ready'){if(bar)bar.removeAttribute('value');if(msg)msg.textContent=K.t('ml_busy')}
+   else if(d.type==='done'){delete cb[id];if(bar)bar.hidden=true;if(msg)msg.textContent=K.t('ml_ready')+' · '+K.num((Date.now()-t0)/1000,1)+' s';res(d.out)}
+   else if(d.type==='error'){delete cb[id];if(bar)bar.hidden=true;if(msg)msg.textContent=K.t('ml_err');rej(new Error(d.msg))}};
+  try{var tr=[];if(o.input&&o.input.buffer instanceof ArrayBuffer)tr=[o.input.buffer];worker().postMessage({id:id,task:o.task,model:o.model,opts:o.opts||{},input:o.input==null?null:o.input,args:o.args||{}},tr)}
+  catch(e){delete cb[id];if(msg)msg.textContent=K.t('ml_err');rej(e)}})},
+ /* paint the "downloads once (~N MB)" note + mobile-data warning into el */
+ note:function(el,model,mb){if(!el)return;K.ml.cached(model).then(function(c){el.textContent=c?K.t('ml_cached'):K.t('ml_once',{n:mb});if(!c&&K.ml.metered()){var w=document.createElement('strong');w.className='mlwarn';w.textContent=' '+K.t('ml_cell',{n:mb});el.appendChild(w)}})}};
+})();

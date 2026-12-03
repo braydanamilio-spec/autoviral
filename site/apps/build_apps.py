@@ -103,7 +103,7 @@ def css_tag(ap):
 def js_tag(ap):
     if ap is None:
         return "<script>%s</script>" % open(os.path.join(HERE, "static", "apps.js"), encoding="utf-8").read()
-    return '<script src="%sapps.js?v=%s"></script>' % (ap, _ver("apps.js"))
+    return '<script src="%sapps.js?v=%s" data-mlv="%s"></script>' % (ap, _ver("apps.js"), _ver("ml-worker.js"))
 
 
 IDX = {}   # lang -> command-palette JSON (filled by build())
@@ -145,8 +145,9 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     for l in ALL_LANGS:   # clean every language, so tools removed or language-gated leave no stale pages
         shutil.rmtree(os.path.join(out_dir, PREFIX[l].lstrip("/"), "apps"), ignore_errors=True)
     a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
-    for f in ("apps.css", "apps.js"):
+    for f in ("apps.css", "apps.js", "ml-worker.js"):
         shutil.copy(os.path.join(HERE, "static", f), a_out)
+    shutil.copytree(os.path.join(HERE, "static", "vendor"), os.path.join(a_out, "vendor"), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(HERE, "static", "og")):
         shutil.copytree(os.path.join(HERE, "static", "og"), os.path.join(a_out, "og"))
     def og_for(key, lang):
