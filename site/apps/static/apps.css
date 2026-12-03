@@ -340,3 +340,5 @@ dialog.sigd{max-width:min(680px,calc(100vw - 24px));width:100%}dialog.sigd canva
 /* long translated labels (de/fr/ru/ja...) must wrap at 375 px instead of pushing the page sideways (site-qa) */
 .nx .chip,main.wrap .nx .chip,main.wrap .chip{max-width:100%;flex-shrink:1;min-width:0;overflow-wrap:anywhere}.nx .chip,main.wrap .nx .chip{border-radius:18px}
 main.wrap .row,main.wrap .qtabs,main.wrap .seg{flex-wrap:wrap}main.wrap .tool .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}main.wrap .grid>*,main.wrap .row>*{min-width:0}main.wrap label{overflow-wrap:anywhere}
+/* focus ring drawn inside the item, so scrolling rows (side nav on mobile, chip rows) cannot clip it (ui-overlap) */
+main.wrap .dside nav a:focus-visible,main.wrap .dside nav button:focus-visible,main.wrap .chips .chip:focus-visible,.chips .chip:focus-visible{outline-offset:-2px}
