@@ -314,7 +314,7 @@ def chat(sc, sid, t0):
         h += f'<div class="pay a-in"><div class="pt">{icon("file-text", 30, "#facc15")}<span>{e(sc["payload"])}</span></div><div class="pl2">'
         h += "".join(f'<div class="pi {m["who"]}">{e(m["text"][:34] + ("…" if len(m["text"]) > 34 else ""))}</div>' for m in msgs if m["who"] == "user" or m["who"] == "ai")
         h += f'</div><div class="pn"><span class="pc">0</span> {e(sc.get("payload_unit", "tin nhắn gửi lại"))}</div></div>'
-    D = sc.get("_dur", 5.0); n = len(msgs); step = min(.18, .8 / n)
+    D = sc.get("_dur", 5.0); n = len(msgs); step = min(.1, .5 / n)
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
  const pi=q('.pi'),pc=document.querySelector(s+' .pc');

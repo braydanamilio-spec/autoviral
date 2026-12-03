@@ -68,7 +68,7 @@ def body(sc):
             for k, it in enumerate(sc["items"]):
                 col = COL[k % 4]
                 b += (f'<div class="pcol a-row" style="left:{150 + k * (cw + gx):.0f}px;top:{top + 10}px;width:{cw:.0f}px;height:{avail - 30}px;border-color:{col};background:linear-gradient(180deg,{col}30,#0c1426 60%)">'
-                      f'<b style="color:{col}">{k + 1}</b><span style="font-size:{fs(it, [(20, 50), (34, 44), (999, 38)])}px">{e(it)}</span></div>')
+                      f'<b style="color:{col}">{k + 1}</b><span style="font-size:{fs(it, [(24, 52), (40, 46), (999, 44)])}px">{e(it)}</span></div>')
         else:
             gap = 26; rh = min(170, (avail - gap * (n - 1)) / n); size = 50 if rh > 120 else 44
             for k, it in enumerate(sc["items"]):
@@ -124,8 +124,8 @@ html,body{margin:0;background:#0a0e1a}
 .cap{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;top:680px;text-align:center;font-weight:700;font-size:46px;line-height:1.3;color:#facc15;font-family:BVP,sans-serif;letter-spacing:0}
 .row{position:absolute;left:150px;right:150px;display:flex;align-items:center;gap:44px;border:3px solid;border-radius:22px;padding:0 50px;font-weight:700;line-height:1.2;box-sizing:border-box}
 .row span{flex:1;text-align:center;padding-right:120px}
-.gcell{position:absolute;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 56px;font-weight:700;line-height:1.25}
-.gcell b{position:absolute;left:24px;top:-26px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0a0e1a}
+.gcell{position:absolute;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 90px;font-weight:700;line-height:1.25}
+.gcell b{position:absolute;left:22px;top:22px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0a0e1a}
 .pcol{position:absolute;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:30px 28px;font-weight:700;line-height:1.25}
 .pcol b{font:900 150px/1 BVP,sans-serif}
 .flash{position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;pointer-events:none;display:block}
@@ -168,18 +168,20 @@ def unpremul(c, a):
     if hasattr(ImageMath, "lambda_eval"): return ImageMath.lambda_eval(f, c=c, a=a)
     return ImageMath.eval("convert(min(float(c) * 255.0 / max(float(a), 1.0), 255.0), 'L')", c=c, a=a)
 
-KIT = {"terminal": (12, .08), "claudecode": (12, .08), "shot": (4, .45), "logos": (3, .3)}   # steps, crossfade s
+KIT = {"terminal": (.65, .12), "claudecode": (.55, .12), "shot": (.35, .6), "logos": (0, .3)}   # first progress step (never an empty panel on screen), crossfade s
 def kit(sc, i, t0, dur, out):
     """Real-UI scene (templates/uikit.py) on the HTML timeline: the PIL panel is rendered at N progress steps (typing, tool calls,
     Ken-Burns + highlight), background keyed out so the HF grid shows through, then stepped/cross-faded by GSAP. Title + caption are HTML."""
     from PIL import Image, ImageChops
-    n, xf = KIT[sc["v"]]; span = max(1.4, .75 * dur); os.makedirs(os.path.join(out, "assets", "kit"), exist_ok=True)
+    p0, xf = KIT[sc["v"]]; span = max(1.4, .45 * dur if sc["v"] == "shot" else dur - 1.2); os.makedirs(os.path.join(out, "assets", "kit"), exist_ok=True)
+    n = 1 if sc["v"] == "shot" else max(2, min(10, round(span / 2.0)))   # one visible step ~every 2 s = a QC beat, not a flicker
+    if sc["v"] == "shot" and not sc.get("caption") and sc.get("label"): sc = dict(sc, caption=sc["label"])   # text under the page: QC ignores the white page itself
     def draw(col, p):
         c = RL.Cv(Image.new("RGB", (RL.W, RL.H), col)); RL.P[sc["v"]](c, dict(sc, _html_text=True), p)
         return c.im.crop((0, 110, RL.W, 890))
     imgs = ""; js = f"(()=>{{const s='#s{i}';tl.fromTo(s+' .kitw',{{autoAlpha:0,y:30}},{{autoAlpha:1,y:0,duration:.4,ease:'power3.out'}},{t0:.3f});"
     for k in range(n + 1):
-        p = .06 + .94 * k / n; b, w = draw((0, 0, 0), p), draw((255, 255, 255), p)      # two-background matte: exact alpha for shadows/AA edges
+        p = p0 + (1 - p0) * k / n; b, w = draw((0, 0, 0), p), draw((255, 255, 255), p)      # two-background matte: exact alpha for shadows/AA edges
         d = ImageChops.subtract(w, b).split(); al = ImageChops.invert(ImageChops.lighter(ImageChops.lighter(d[0], d[1]), d[2]))
         ch = [unpremul(x, al) for x in b.split()]
         fn = f"assets/kit/s{i}_{k:02d}.png"; Image.merge("RGBA", ch + [al]).save(os.path.join(out, fn), optimize=True)
@@ -187,6 +189,7 @@ def kit(sc, i, t0, dur, out):
         js += f"tl.to(s+' .kitw img:nth-child({k + 1})',{{autoAlpha:1,duration:{xf if k else .01}}},{tk:.3f});"
         if k: js += f"tl.to(s+' .kitw img:nth-child({k})',{{autoAlpha:0,duration:{xf}}},{tk + xf:.3f});"
     cap = f'<div class="cap a-tag" style="top:812px;font-size:40px">{e(sc["caption"])}</div>' if sc.get("caption") else ""
+    js += f"tl.fromTo(s+' .kitw',{{scale:1}},{{scale:1.045,duration:{dur:.2f},ease:'none'}},{t0:.3f});"   # slow push-in: the page never sits still
     return title_of(sc) + f'<div class="kitw">{imgs}</div>' + cap, js + "})();"
 
 def main():
@@ -228,10 +231,13 @@ def main():
 STARTS.forEach((t,i)=>{{tl.fromTo('#s'+i+' .cam',{{scale:1,x:0}},{{scale:1.012,x:(i%2?-6:6),duration:DURS[i],ease:'sine.inOut'}},t);
   // pacing: one gentle accent every ~2.6 s after the intro (pulse the next card/row/chip), so no frame is static > 3 s and beats stay ~23/min
   const C=[...document.querySelectorAll('#s'+i+' .cam :is(.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.card,.chip,.tgr,.lgi,.st-p,.ch-bar,.ch-panel,.app,.pay,.win,.term,.callout,.big,.cht)')];
-  if(!C.length)return; for(let k=0,tt=t+2.4;tt<t+DURS[i]-.6;k++,tt+=2.4){{const el=C[k%C.length];
+  if(!C.length)return; let lit=null;
+  for(let k=0,tt=t+2.6;tt<t+DURS[i]-.6;k++,tt+=2.6){{const el=C[k%C.length];
     if(el.matches('.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.ch-panel,.app,.pay,.win,.term,.tgr')){{let f=el.querySelector(':scope>.flash');if(!f){{f=document.createElement('i');f.className='flash';el.appendChild(f);}}
-      tl.to(f,{{opacity:.13,duration:.15}},tt);tl.to(f,{{opacity:0,duration:.3}},tt+1.0);}}
-    else tl.to(el,{{scale:1.035,duration:.25,ease:'power1.out',yoyo:true,repeat:1}},tt);}}}});
+      if(lit&&lit!==f)tl.to(lit,{{opacity:0,duration:.2}},tt);
+      if(lit===f){{tl.to(f,{{opacity:0,duration:.2}},tt);lit=null;}}else{{tl.to(f,{{opacity:.2,duration:.2}},tt);lit=f;}}}}
+    else{{if(lit){{tl.to(lit,{{opacity:0,duration:.2}},tt);lit=null;}}tl.to(el,{{scale:1.035,duration:.25,ease:'power1.out',yoyo:true,repeat:1}},tt);}}}}
+  if(lit)tl.to(lit,{{opacity:0,duration:.3}},t+DURS[i]-.5);}});
 window.__timelines=window.__timelines||{{}}; window.__timelines.hero=tl;
 const m=location.hash.match(/t=([\\d.]+)/);if(m)tl.seek(+m[1]);</script></div></body></html>"""
     open(os.path.join(out, "index.html"), "w").write(page)

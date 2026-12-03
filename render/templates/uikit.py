@@ -19,10 +19,10 @@ FONTS = os.path.join(HERE, "..", "assets", "fonts")
 _F = {}
 
 # ---------------- palette (GitHub dark + Claude Code accents) ----------------
-TERM = dict(bar=(44, 47, 56), body=(13, 17, 23), border=(58, 63, 75), title=(150, 158, 172), text=(230, 237, 243), dim=(125, 133, 144),
+TERM = dict(bar=(44, 47, 56), body=(13, 17, 23), border=(58, 63, 75), title=(120, 128, 142), text=(230, 237, 243), dim=(125, 133, 144),
             path=(121, 192, 255), prompt=(126, 231, 135), cmd=(126, 231, 135), flag=(121, 192, 255), pkg=(210, 168, 255), str=(165, 214, 255),
             num=(255, 166, 87), ok=(86, 211, 100), err=(255, 123, 114), warn=(227, 179, 65), cursor=(230, 237, 243))
-CC = dict(body=(24, 24, 27), orange=(217, 119, 87), text=(236, 236, 236), dim=(140, 140, 150), faint=(96, 96, 106), rule=(70, 70, 78),
+CC = dict(body=(24, 24, 27), orange=(217, 119, 87), text=(236, 236, 236), dim=(140, 140, 150), faint=(96, 96, 106), faint2=(124, 124, 134), rule=(70, 70, 78),
           ok=(78, 186, 101), userbg=(46, 46, 52), add_bg=(22, 66, 38), add_fg=(170, 240, 185), del_bg=(84, 28, 34), del_fg=(255, 180, 180),
           tool=(236, 236, 236))
 LIGHTS = [(255, 95, 87), (254, 188, 46), (40, 200, 64)]
@@ -84,13 +84,13 @@ def _paste(img, layer, xy):
     else: img.paste(layer, (int(xy[0]), int(xy[1])), layer)
 
 
-def _chrome(d, w, h, s, title, bar, body, border, title_col):
-    """macOS window: rounded body, title bar, traffic lights, centred title. Returns title-bar height."""
+def _chrome(d, w, h, s, title, bar, body, border, title_col, bw=None):
+    """macOS window: rounded body, title bar, traffic lights, centred title. Returns title-bar height. bw: border width override."""
     r = int(14 * s); hb = int(46 * s)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), r, fill=body + (255,), outline=border + (255,), width=max(1, int(1.5 * s)))
+    d.rounded_rectangle((0, 0, w - 1, h - 1), r, fill=body + (255,), outline=border + (255,), width=bw or max(1, int(1.5 * s)))
     d.rounded_rectangle((1, 1, w - 2, hb + r), r, fill=bar + (255,)); d.rectangle((1, hb, w - 2, hb + r), fill=body + (255,))
     d.line([(1, hb), (w - 2, hb)], fill=border + (255,), width=max(1, int(s)))
-    rr = 7 * s
+    rr = max(7 * s, 11.5) if s >= 1.2 else 7 * s   # long-form: lights >= 23 px (QC reads a smaller bright row as < 20 px text)
     for i, c in enumerate(LIGHTS):
         cx = 22 * s + i * 22 * s; cy = hb / 2; d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=c + (255,))
     if title:
@@ -153,7 +153,7 @@ def terminal(img, box, spec, p, a=1.0, reg=None, scale=None):
     f = mono(size); fb = mono(size, "Bold"); lh = int(size * 1.55); hb = int(46 * s)
     H = min(y1 - y0, hb + int(24 * s) + lh * (len(rows) + 1) + int(18 * s)); py0 = y0 + max(0, (y1 - y0 - H) / 2)
     layer, xy = _layer(img, (x0, py0, x1, py0 + H)); d = ImageDraw.Draw(layer); W_, H_ = layer.size
-    _chrome(d, W_, H_, s, spec.get("title", "zsh — " + cwd.split("/")[-1]), TERM["bar"], TERM["body"], TERM["border"], TERM["title"])
+    _chrome(d, W_, H_, s, spec.get("title", "zsh — " + cwd.split("/")[-1]), TERM["bar"], TERM["body"], tuple(spec.get("_border", TERM["border"])), TERM["title"], spec.get("_bw"))
     # timeline: commands are typed (weight = chars), outputs pop in (weight 6 chars each), +8 chars pause after each command
     weights = [len(r["cmd"]) + 8 if "cmd" in r else 6 for r in rows]; tot = max(1, sum(weights)); budget = p * tot
     cx_ = 26 * s; y = hb + 22 * s; cur = None
@@ -229,7 +229,7 @@ def claude_code(img, box, spec, p, a=1.0, reg=None, scale=None):
         size -= 1
     f = mono(size); fb = mono(size, "Bold"); lh = int(size * 1.5)
     layer, xy = _layer(img, (x0, y0, x1, y1)); d = ImageDraw.Draw(layer); W_, H_ = layer.size
-    _chrome(d, W_, H_, s, spec.get("title", "claude — " + spec.get("cwd", "~/my-app").split("/")[-1]), (48, 48, 54), CC["body"], (70, 70, 78), (160, 160, 170))
+    _chrome(d, W_, H_, s, spec.get("title", "claude — " + spec.get("cwd", "~/my-app").split("/")[-1]), (48, 48, 54), CC["body"], tuple(spec.get("_border", (70, 70, 78))), (124, 124, 134), spec.get("_bw"))
     tp = .32 if evs else .9; typed = prompt[:int(len(prompt) * min(1, p / tp))]; sent = p >= tp + .02 and bool(evs)
     ep = 0 if not sent else (p - tp - .02) / max(.01, .98 - tp - .02); nshow = min(len(evs), int(ep * (len(evs) + .6)))
     maxw = W_ - 2 * pad - 40 * s
@@ -299,10 +299,10 @@ def claude_code(img, box, spec, p, a=1.0, reg=None, scale=None):
     cur_txt = "" if sent else typed; d.text((tx, ty), _clip(f, cur_txt, maxw), font=f, fill=CC["text"] + (255,))
     cx = tx + _tw(f, _clip(f, cur_txt, maxw)); d.rectangle((cx, ty + size * .06, cx + f.getlength("M"), ty + size * 1.12), fill=(220, 220, 220, 230))
     if reg: reg("cc:input", (xy[0] + pad * .5, xy[1] + iy, xy[0] + W_ - pad * .5, xy[1] + iy + inp_h), "cc:win")
-    fy = iy + inp_h + 8 * s; ff = mono(max(12, int(size * .8)))
+    fy = iy + inp_h + 8 * s; ff = mono(max(12, int(size * (.92 if s >= 1.2 else .8))))   # long-form: footer lines stay >= 20 px tall
     d.text((bx, fy), "? for shortcuts", font=ff, fill=CC["faint"] + (255,))
     if spec.get("context_left") is not None:
-        msg = f"Context left until auto-compact: {spec['context_left']}%"; col = CC["orange"] if spec["context_left"] <= 20 else CC["dim"]
+        msg = f"Context left until auto-compact: {spec['context_left']}%"; col = CC["orange"] if spec["context_left"] <= 20 else CC["faint2"]
         d.text((W_ - pad - _tw(ff, msg), fy), msg, font=ff, fill=col + (255,))
     _composite(img, layer, xy, a)
     if reg: reg("cc:win", (x0, y0, x1, y1), None)
@@ -336,11 +336,11 @@ def shot(img, box, entry, im, p, a=1.0, reg=None, host=None):
         glow = Image.new("RGBA", layer.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
         gd.rounded_rectangle((bx0 - 8, by0 - 6, bx1 + 8, by1 + 6), 10, outline=(250, 204, 21, int(230 * ha)), width=5); layer.alpha_composite(glow)
         if hl.get("label"):
-            lf = sans(22, "Bold"); lw = _tw(lf, hl["label"]) + 26; ly = by0 - 46 if by0 - 46 > bar + 4 else by1 + 10
-            lx = min(max(6, bx0 - 8), W_ - lw - 6); d.rounded_rectangle((lx, ly, lx + lw, ly + 36), 10, fill=(250, 204, 21, int(255 * ha))); d.text((lx + 13, ly + 18), hl["label"], font=lf, fill=(20, 20, 24, int(255 * ha)), anchor="lm")
+            big = W_ > 900; lf = sans(30 if big else 22, "Bold"); lh_ = 48 if big else 36; lw = _tw(lf, hl["label"]) + 26; ly = by0 - lh_ - 10 if by0 - lh_ - 10 > bar + 4 else by1 + 10
+            lx = min(max(6, bx0 - 8), W_ - lw - 6); d.rounded_rectangle((lx, ly, lx + lw, ly + lh_), 10, fill=(250, 204, 21, int(255 * ha))); d.text((lx + 13, ly + lh_ / 2), hl["label"], font=lf, fill=(20, 20, 24, int(255 * ha)), anchor="lm")
         if reg: reg(f"shot:hl{j}", (xy[0] + max(0, bx0 - 8), xy[1] + max(bar, by0 - 46), xy[0] + min(W_, bx1 + 8), xy[1] + min(H_, by1 + 46)), "shot:win")
-    cred = f"{entry.get('publisher', '')} · {re.sub(r'^https?://', '', entry.get('source_url', '')).split('/')[0]}".strip(" ·"); cf = sans(17, "SemiBold")
-    cw_ = _tw(cf, cred) + 22; d.rounded_rectangle((12, H_ - 44, 12 + cw_, H_ - 12), 8, fill=(14, 18, 30, 235)); d.text((23, H_ - 28), cred, font=cf, fill=(220, 226, 236, 255), anchor="lm")
+    cred = f"{entry.get('publisher', '')} · {re.sub(r'^https?://', '', entry.get('source_url', '')).split('/')[0]}".strip(" ·"); cf = sans(26 if W_ > 900 else 17, "SemiBold"); ch_ = 46 if W_ > 900 else 32   # long-form: credit text >= 20 px lines
+    cw_ = _tw(cf, cred) + 22; d.rounded_rectangle((12, H_ - 12 - ch_, 12 + cw_, H_ - 12), 8, fill=(14, 18, 30, 235)); d.text((23, H_ - 12 - ch_ / 2), cred, font=cf, fill=(220, 226, 236, 255), anchor="lm")
     _composite(img, layer, xy, a)
     bb = (cx0, cy0, cx0 + ww, cy0 + wh + bar)
     if reg: reg("shot:win", bb, None)
@@ -393,12 +393,16 @@ def install_long(RL):
 
     def s_terminal(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)
-        n = len(sc["term"].get("lines", [])) + 2; k = min(1.7, max(1.25, .8 * (y1 - y0) / (88 + 46.5 * n)))   # short sessions get bigger type: the panel fills ~80% of the area
-        terminal(c.im, (cx - w / 2, y0, cx + w / 2, y1), sc["term"], u, a=RL.ease(u * 4), scale=k); c.reg("term", (cx - w / 2, y0, cx + w / 2, y1))
+        T = sc["term"]; rows = T.get("lines", []); n = len(rows) + 2; k = min(1.9, max(1.25, .9 * (y1 - y0) / (88 + 46.5 * n)))   # short sessions get bigger type
+        pr = T.get("cwd", "~/my-app") + " ❯ "; longest = max([len(r.get("prompt", pr)) + len(r["cmd"]) if "cmd" in r else len(r.get("out", "")) for r in rows if isinstance(r, dict)] + [20])
+        k = min(k, max(1.0, (1380 - 70 * k) / (longest * mono(int(30 * k)).getlength("M")) * k))   # shrink before the panel's own fit loop would
+        w = min(w, max(900, longest * mono(int(30 * k)).getlength("M") + 110 * k))                   # panel hugs the longest line: text mass stays centred
+        terminal(c.im, (cx - w / 2, y0, cx + w / 2, y1), dict(T, _border=(34, 211, 238), _bw=4), u, a=RL.ease(u * 4), scale=k); c.reg("term", (cx - w / 2, y0, cx + w / 2, y1))
 
     def s_claudecode(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)
-        claude_code(c.im, (cx - w / 2, y0, cx + w / 2, y1), sc["cc"], u, a=RL.ease(u * 4), scale=1.25); c.reg("cc", (cx - w / 2, y0, cx + w / 2, y1))
+        ev = sc["cc"].get("events", []); nrows = 2 + sum(2 + len(e.get("diff", [])) if "tool" in e else 1 + len(e.get("say", "")) // 55 for e in ev)
+        claude_code(c.im, (cx - w / 2, y0, cx + w / 2, y1), dict(sc["cc"], _border=(240, 140, 100), _bw=4), u, a=RL.ease(u * 4), scale=1.45 if nrows <= 9 else 1.3)   # big type, but long sessions keep every step on screen; c.reg("cc", (cx - w / 2, y0, cx + w / 2, y1))
 
     def s_shot(c, sc, u):
         if not man: man.update({e["id"]: e for e in json.load(open(os.path.join(base, "manifest.json")))["shots"]})
