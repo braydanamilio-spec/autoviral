@@ -544,3 +544,7 @@ html.ls-open article.post p,html.ls-open article.post li,html.ls-open [data-list
 :root[data-theme=light] .h4 h1{background:linear-gradient(100deg,#0f172a 20%,#0e7490 70%,#7c3aed);-webkit-background-clip:text;background-clip:text}
 :root[data-theme=light] .ptabs button[aria-selected=true]{color:#fff}
 :root[data-theme=light] .ot .oi{color:color-mix(in srgb,var(--c) 70%,#000)}
+/* ---- focus rings not clipped (ui-overlap): card ring instead of the stretched link inside a line-clamped title; sidebar links ring inside the scroll box ---- */
+.gcard.v2 a.stretch:focus-visible{outline:none}
+.gcard.v2:has(a.stretch:focus-visible){outline:3px solid var(--acc);outline-offset:3px}
+aside.side .dl a:focus-visible{outline-offset:-3px}
