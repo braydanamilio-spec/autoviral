@@ -109,13 +109,13 @@ html,body{margin:0;background:#0a0e1a}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
 .chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:800 46px BVP,sans-serif;letter-spacing:4px}
 .cht{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
-.dots{position:absolute;left:0;right:0;top:734px;display:flex;justify-content:center;gap:18px}
+.dots{position:absolute;left:0;right:0;top:726px;display:flex;justify-content:center;gap:18px}
 .rmap{position:absolute;left:100px;right:100px;top:128px;display:flex;gap:18px;align-items:stretch}
 .rnode{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 12px 20px;border-radius:20px;border:3px solid #1f2d4d;background:#0b1122}.rnode>*{opacity:.55}
 .rnode b{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0b1122;background:#5a6987}
 .rnode span{font:700 34px/1.15 BVP,sans-serif;color:#9aa8c4;text-align:center;text-wrap:balance}
 .rnode.done>*{opacity:.85}.rnode.done b{background:var(--c)}
-.rnode.now>*{opacity:1}.rnode.now{border-color:var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}.rnode.now b{background:var(--c)}.rnode.now span{color:#e6edf7}.dots i{width:56px;height:24px;border-radius:12px;display:block}
+.rnode.now>*{opacity:1}.rnode.now{border-color:var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}.rnode.now b{background:var(--c)}.rnode.now span{color:#e6edf7}.dots i{width:60px;height:40px;border-radius:14px;display:block}
 .qcard{position:absolute;left:170px;right:170px;top:230px;height:580px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
 .qtag{position:absolute;left:60px;top:40px;font:800 36px BVP,sans-serif;color:#4ade80;letter-spacing:2px}
 .qm{position:absolute;left:56px;top:70px;font:900 260px/1 BVP,serif;color:#facc15;opacity:.25}
@@ -152,18 +152,19 @@ html,body{margin:0;background:#0a0e1a}
 """
 
 JS = """
-const D=%s; const tl=gsap.timeline({paused:true}); const A=%s/3;
+const D=%s; const tl=gsap.timeline({paused:true}); const A=Math.min(.25,%s/3);
 D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i; const $=q=>[...document.querySelectorAll(s+' '+q)];
   tl.fromTo(s+' .hud',{autoAlpha:0},{autoAlpha:1,duration:.3},t0);
   $('.a-t').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:-30},{autoAlpha:d.v==='chapter'?.16:1,y:0,duration:A},t0));
-  $('.a-card').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:40,scale:.96},{autoAlpha:1,y:0,scale:1,duration:A,ease:'power3.out'},t0+k*.2));
-  $('.a-big').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:60,scale:.95},{autoAlpha:1,y:0,scale:1,duration:A,ease:'back.out(1.4)'},t0+.15+k*.2));
-  $('.a-node').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:50,scale:.9},{autoAlpha:1,y:0,scale:1,duration:.35,ease:'back.out(1.4)'},t0+.05+k*.07));
-  $('.a-arr').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleX:0,transformOrigin:'left'},{autoAlpha:1,scaleX:1,duration:.25},t0+.15+k*.07));
-  $('.a-row').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-120},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'},t0+.05+k*.1));
-  $('.a-li').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.4},t0+.3+k*.12));
+  $('.a-card').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:40,scale:.96},{autoAlpha:1,y:0,scale:1,duration:A,ease:'power3.out'},t0+k*.06));
+  $('.a-big').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:60,scale:.95},{autoAlpha:1,y:0,scale:1,duration:A,ease:'back.out(1.4)'},t0+.05+k*.06));
+  $('.a-node').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:50,scale:.9},{autoAlpha:1,y:0,scale:1,duration:.22,ease:'back.out(1.4)'},t0+.03+k*.04));
+  $('.a-arr').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleX:0,transformOrigin:'left'},{autoAlpha:1,scaleX:1,duration:.18},t0+.08+k*.04));
+  $('.a-row').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-120},{autoAlpha:1,x:0,duration:.25,ease:'power3.out'},t0+.03+k*.05));
+  $('.a-li').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.25},t0+.1+k*.05));
   $('.a-rib').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleY:.2},{autoAlpha:d.v==='chapter'?1:1,scaleY:1,duration:.35,ease:'power2.out'},t0+.4+k*.02));
-  $('.a-tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.3));   // every element in by ~0.6 s: QC samples at arbitrary times
+  $('.a-tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.1));   // every element in by ~0.35 s (QC can sample a scene 0.1 s after it starts);
+  if(d.v==='title'){tl.to($('.big'),{scale:1.1,duration:.3},t0+2.0);tl.to($('.big'),{scale:1,duration:.3},t0+4.0);}   // opening beat: no still > 3.5 s; every element in by ~0.6 s: QC samples at arbitrary times
   const segs=$('.a-seg'); segs.forEach((el,k)=>{if(el.dataset.on==='1')tl.fromTo(el,{backgroundColor:'rgba(0,0,0,0)',borderColor:el.style.borderColor},{backgroundColor:el.dataset.c,borderColor:el.dataset.c,duration:.15},t0+.2+k*(1.0/segs.length))});
   $('.mpct').forEach(el=>{const o={v:0};tl.to(o,{v:+el.dataset.pct,duration:1.0,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'%%'}},t0+.2)});
 });
@@ -176,13 +177,14 @@ def unpremul(c, a):
     if hasattr(ImageMath, "lambda_eval"): return ImageMath.lambda_eval(f, c=c, a=a)
     return ImageMath.eval("convert(min(float(c) * 255.0 / max(float(a), 1.0), 255.0), 'L')", c=c, a=a)
 
-KIT = {"terminal": (.9, .12), "claudecode": (.85, .12), "shot": (.35, .5), "logos": (1.0, .3)}   # first progress step (never an empty panel on screen), crossfade s
+KIT = {"terminal": (.55, .12), "claudecode": (.55, .12), "shot": (.35, .5), "logos": (1.0, .3)}   # first progress step (never an empty panel on screen), crossfade s
 def kit(sc, i, t0, dur, out):
     """Real-UI scene (templates/uikit.py) on the HTML timeline: the PIL panel is rendered at N progress steps (typing, tool calls,
     Ken-Burns + highlight), background keyed out so the HF grid shows through, then stepped/cross-faded by GSAP. Title + caption are HTML."""
     from PIL import Image, ImageChops
     p0, xf = KIT[sc["v"]]; span = max(1.4, dur - 1.2); os.makedirs(os.path.join(out, "assets", "kit"), exist_ok=True)
-    n = max(2, min(10, round(span / 2.0)))   # one visible step ~every 2 s = a QC beat (a shot steps through its Ken-Burns zoom), never a still page
+    TYPE = sc["v"] in ("terminal", "claudecode"); W_ = min(span, 2.4) if TYPE else span
+    n = 4 if TYPE else max(2, min(10, round(span / 2.0)))   # one visible step ~every 2 s = a QC beat (a shot steps through its Ken-Burns zoom), never a still page
     if sc["v"] == "shot" and not sc.get("caption") and sc.get("label"): sc = dict(sc, caption=sc["label"])   # text under the page: QC ignores the white page itself
     def draw(col, p):
         c = RL.Cv(Image.new("RGB", (RL.W, RL.H), col)); RL.P[sc["v"]](c, dict(sc, _html_text=True), p)
@@ -193,7 +195,7 @@ def kit(sc, i, t0, dur, out):
         d = ImageChops.subtract(w, b).split(); al = ImageChops.invert(ImageChops.lighter(ImageChops.lighter(d[0], d[1]), d[2]))
         ch = [unpremul(x, al) for x in b.split()]
         fn = f"assets/kit/s{i}_{k:02d}.png"; Image.merge("RGBA", ch + [al]).save(os.path.join(out, fn), optimize=True)
-        imgs += f'<img src="{fn}" alt="">'; tk = t0 + (0 if k == 0 else span * k / n)
+        imgs += f'<img src="{fn}" alt="">'; tk = t0 + (0 if k == 0 else W_ * k / n)
         js += f"tl.to(s+' .kitw img:nth-child({k + 1})',{{autoAlpha:1,duration:{xf if k else .01}}},{tk:.3f});"
         if k: js += f"tl.to(s+' .kitw img:nth-child({k})',{{autoAlpha:0,duration:{xf}}},{tk + xf:.3f});"
     cap = f'<div class="cap a-tag" style="top:auto;bottom:208px;font-size:40px;text-wrap:balance">{e(sc["caption"])}</div>' if sc.get("caption") else ""

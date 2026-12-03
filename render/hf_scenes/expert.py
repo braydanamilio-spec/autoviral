@@ -63,6 +63,7 @@ def chart(sc, sid, t0):
     D = sc.get("_dur", 5.0); step = min(.15, .8 / max(1, len(rows)))
     X0, X1, Y0 = 660, 1600, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
     h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
+    if n <= 3: h += f'<style>#{sid} .ch-lab b{{font-size:50px}} #{sid} .ch-lab em.chs{{font-size:38px}} #{sid} .ch-val{{font-size:72px}}</style>'   # few bars: bigger type so the card is not 'mostly empty'
     for k in range(5):
         x = X0 + (X1 - X0) * k / 4
         h += f'<div class="ch-grid" style="left:{x:.0f}px"></div><div class="ch-tick" style="left:{x - 100:.0f}px">{e(fmt(vmax * k / 4, sc.get("unit", "")))}</div>'
@@ -106,7 +107,7 @@ def code(sc, sid, t0):
     h = f'<div class="cd-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="win a-in" style="--fs:{fs}px;--lh:{LH}px"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act" style="top:{BAR + pad}px"></div><pre style="padding:{pad}px 0">'
     for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{.15 + i * per:.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
     h += '</pre></div>'
-    h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 30, "#9aa8c4")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
+    h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 30, "#5a6987")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
     h += f'<div class="tbody"><div class="out" style="font-size:{ofs}px">{e(o)}</div><div class="outl">{e(sc.get("out_label", ""))}</div></div></div>'
     tend = min(.4 + n * per, max(.8, D / 3 - .6))
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];

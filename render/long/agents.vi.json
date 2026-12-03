@@ -304,7 +304,7 @@
      "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
     },
     {
-     "v": "shot",
+     "v": "compare",
      "say": "Vậy khi nào chọn quy trình cố định, khi nào chọn agent? Quy trình cố định rẻ, nhanh, dễ kiểm thử, hợp việc rõ ràng. Agent linh hoạt hơn với việc mở, khó đoán trước số bước. Đổi lại là độ trễ, chi phí và lỗi cộng dồn.",
      "title": "QUY TRÌNH CỐ ĐỊNH vs AGENT",
      "left": {
@@ -329,9 +329,7 @@
       "agent linh",
       "đổi"
      ],
-     "src": "https://www.anthropic.com/engineering/building-effective-agents",
-     "shot": "ep4-agents-effective-agents",
-     "caption": "Anthropic: bắt đầu bằng cách đơn giản nhất, chỉ dùng agent khi thật cần"
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
     },
     {
      "v": "points",

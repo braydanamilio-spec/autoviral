@@ -192,7 +192,7 @@
    "title": "So sánh 3 nhà cung cấp",
    "scenes": [
     {
-     "v": "shot",
+     "v": "compare",
      "say": "So sánh hai nhà cung cấp lớn. Với Anthropic, ghi cache 5 phút tốn thêm 25%, tức 1,25 lần giá đầu vào. Đọc cache chỉ 10% giá, vài mô hình mới còn thấp hơn. OpenAI bật cache sẵn, giá đọc tùy mô hình. Các mô hình mới nhất của họ cũng tính phí ghi.",
      "title": "ANTHROPIC vs OPENAI",
      "left": {
@@ -217,9 +217,7 @@
       "openai",
       "các mô"
      ],
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
-     "shot": "ep2-caching-pricing-docs",
-     "caption": "Bảng giá Anthropic: ghi cache 5 phút = 1,25× giá đầu vào, đọc = 0,1×"
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
      "v": "stat",
