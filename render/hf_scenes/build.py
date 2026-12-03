@@ -113,7 +113,7 @@ html,body{margin:0;background:#0a0e1a}
 .rmap{position:absolute;left:100px;right:100px;top:128px;display:flex;gap:18px;align-items:stretch}
 .rnode{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 12px 20px;border-radius:20px;border:3px solid #1f2d4d;background:#0b1122}.rnode>*{opacity:.55}
 .rnode b{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0b1122;background:#5a6987}
-.rnode span{font:700 28px/1.2 BVP,sans-serif;color:#9aa8c4;text-align:center;text-wrap:balance}
+.rnode span{font:700 34px/1.15 BVP,sans-serif;color:#9aa8c4;text-align:center;text-wrap:balance}
 .rnode.done>*{opacity:.85}.rnode.done b{background:var(--c)}
 .rnode.now>*{opacity:1}.rnode.now{border-color:var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}.rnode.now b{background:var(--c)}.rnode.now span{color:#e6edf7}.dots i{width:56px;height:24px;border-radius:12px;display:block}
 .qcard{position:absolute;left:170px;right:170px;top:230px;height:580px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
@@ -126,7 +126,7 @@ html,body{margin:0;background:#0a0e1a}
 .slab{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;text-align:center;top:670px;font:700 46px BVP,sans-serif;color:#facc15;line-height:1.25}
 .ssrc{position:absolute;left:0;right:0;top:820px;text-align:center;font:600 32px BVP,sans-serif;color:#9aa8c4}
 .node{position:absolute;top:330px;height:280px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:700;line-height:1.22}
-.node em{position:absolute;left:22px;top:-22px;font:700 30px PlexMono,monospace;font-style:normal;color:#0a0e1a;border-radius:12px;padding:4px 16px}
+.node em{position:absolute;left:22px;top:-24px;font:700 34px PlexMono,monospace;font-style:normal;color:#0a0e1a;border-radius:12px;padding:4px 16px}
 .arr{position:absolute;top:467px;height:6px;background:#5a6987;border-radius:3px}
 .arr:after{content:"";position:absolute;right:-24px;top:-13px;border-left:26px solid #5a6987;border-top:16px solid transparent;border-bottom:16px solid transparent}
 .cap{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;top:680px;text-align:center;font-weight:700;font-size:46px;line-height:1.3;color:#facc15;font-family:BVP,sans-serif;letter-spacing:0}
@@ -176,7 +176,7 @@ def unpremul(c, a):
     if hasattr(ImageMath, "lambda_eval"): return ImageMath.lambda_eval(f, c=c, a=a)
     return ImageMath.eval("convert(min(float(c) * 255.0 / max(float(a), 1.0), 255.0), 'L')", c=c, a=a)
 
-KIT = {"terminal": (.75, .12), "claudecode": (.7, .12), "shot": (.35, .5), "logos": (1.0, .3)}   # first progress step (never an empty panel on screen), crossfade s
+KIT = {"terminal": (.9, .12), "claudecode": (.85, .12), "shot": (.35, .5), "logos": (1.0, .3)}   # first progress step (never an empty panel on screen), crossfade s
 def kit(sc, i, t0, dur, out):
     """Real-UI scene (templates/uikit.py) on the HTML timeline: the PIL panel is rendered at N progress steps (typing, tool calls,
     Ken-Burns + highlight), background keyed out so the HF grid shows through, then stepped/cross-faded by GSAP. Title + caption are HTML."""

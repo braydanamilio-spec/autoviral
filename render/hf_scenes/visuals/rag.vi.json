@@ -153,25 +153,19 @@
  },
  "24": {
   "expect": "compare",
-  "v": "chart",
-  "title": "Xếp hạng lại: lấy 150, giữ 20 tốt nhất",
-  "unit": "% trượt",
-  "max": 6,
-  "bars": [
-   {
-    "label": "Ban đầu",
-    "value": 5.7
-   },
-   {
-    "label": "Ngữ cảnh + BM25",
-    "value": 2.9
-   },
-   {
-    "label": "+ Xếp hạng lại",
-    "sub": "giảm 67%",
-    "value": 1.9
-   }
-  ]
+  "v": "code",
+  "title": "Xếp hạng lại: lấy rộng 150, giữ 20 tốt nhất",
+  "file": "rerank.py",
+  "code": [
+   "candidates = search(q, k=150)      # nhúng + BM25",
+   "scores = rerank_model(q, candidates)",
+   "top20 = [c for _, c in sorted(",
+   "    zip(scores, candidates), reverse=True)][:20]",
+   "prompt = build_prompt(top20, q)"
+  ],
+  "run": "python3 rerank.py",
+  "out": "1,9%",
+  "out_label": "tỉ lệ trượt (Anthropic đo), giảm 67%"
  },
  "25": {
   "expect": "quote",

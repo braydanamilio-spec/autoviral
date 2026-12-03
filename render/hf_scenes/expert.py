@@ -70,7 +70,7 @@ def chart(sc, sid, t0):
         y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
         mark = brand_logo(r["brand"]) if r.get("brand") and brand_logo(r["brand"]) else ((f'<span class="ch-ico" style="border-color:{col};color:{col}">' + icon(r["icon"], 40, col) + '</span>') if r.get("icon") else f'<span class="ch-dot" style="background:{col}"></span>')
         h += (f'<div class="ch-lab" data-t="{beat(sc, i, .3 + i * step, .3 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
-              f'<span><b style="color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
+              f'<span><b style="color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><em class="chs">{e(r.get("sub", ""))}</em></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
               f'<div class="ch-bar" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{dark(col, .45)},{dark(col, .65)});box-shadow:inset 0 0 0 3px {col}"></div>'
               f'<div class="ch-val" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0 + 18}px;color:{col};opacity:0">0</div>')
@@ -95,24 +95,28 @@ def hl(line):
     return out + e(line[pos:])
 
 def code(sc, sid, t0):
-    lines = sc["code"]; n = len(lines); per = min(.25, 1.0 / n)
-    fs = max(26, min(34, int(1500 / max(30, max(len(l) for l in lines)))))   # code type fits the 1020 px window (mono .6 em), never below 26 px
-    LH = min(round(fs * 1.9), int(490 / n)); fs = min(fs, int(LH / 1.3))   # all lines inside the 610 px window
-    o = str(sc.get("out", "")); ofs = 220 if len(o) <= 4 else max(48, min(150, int(1100 / max(1, len(o)) ** .5 * 1.6)) if len(o) <= 12 else 48)
-    h = f'<div class="cd-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="win a-in" style="--fs:{fs}px;--lh:{LH}px"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act"></div><pre>'
-    for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{beat(sc, i, .4 + i * per, .4 + i * per):.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
+    """Code window (left, 1180 px) + terminal pane (right) filling the content zone y 250-870. Owner/QC rules: something meaningful on
+    screen within 0.5 s, every code line typed by ~1.3 s, the output pane filled by 1/3 of the scene, code type >= 32 px (QC reads the
+    ink-run height of a line; lowercase-only runs are ~0.55 em, so smaller mono type scores as '<20 px text')."""
+    lines = sc["code"]; n = len(lines); D = sc.get("_dur", 5.0); per = min(.12, .9 / n)
+    WH, BAR = 620, 58; avail = WH - BAR - 36
+    fs = max(32, min(42, int(1080 / (.6 * max(28, max(len(l) for l in lines))))))   # 1080 px of code width at .6 em per mono char
+    LH = min(round(fs * 1.5), int(avail / n)); fs = min(fs, int(LH / 1.25)); pad = max(18, (avail - n * LH) // 2)
+    o = str(sc.get("out", "")); ofs = 200 if len(o) <= 4 else (min(150, int(900 / len(o))) if len(o) <= 10 else 54)
+    h = f'<div class="cd-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="win a-in" style="--fs:{fs}px;--lh:{LH}px"><div class="bar"><i></i><i></i><i></i><span>{e(sc.get("file", "main.py"))}</span></div><div class="act" style="top:{BAR + pad}px"></div><pre style="padding:{pad}px 0">'
+    for i, ln in enumerate(lines): h += f'<div class="ln" data-t="{.15 + i * per:.2f}"><u>{i + 1}</u><span class="ty" data-len="{max(1, len(ln))}">{hl(ln) or "&nbsp;"}</span></div>'
     h += '</pre></div>'
-    h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 28, "#5a6987")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
-    h += f'<div class="out" style="font-size:{ofs}px;margin:40px 30px 0;text-wrap:balance">{e(o)}</div><div class="outl">{e(sc.get("out_label", ""))}</div></div>'
+    h += f'<div class="term a-in"><div class="bar"><span>{icon("terminal", 30, "#9aa8c4")}&nbsp;terminal</span></div><div class="cmd">$ {e(sc.get("run", "python main.py"))}</div>'
+    h += f'<div class="tbody"><div class="out" style="font-size:{ofs}px">{e(o)}</div><div class="outl">{e(sc.get("out_label", ""))}</div></div></div>'
+    tend = min(.4 + n * per, max(.8, D / 3 - .6))
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
- q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.45,ease:'power3.out'}},{t0}+k*.12));
+ q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:18}},{{autoAlpha:1,y:0,duration:.3,ease:'power3.out'}},{t0}+k*.06));
  const act=document.querySelector(s+' .act');
- q('.ty').forEach((el,i)=>{{const t={t0}+(+el.parentNode.dataset.t);tl.fromTo(el,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:Math.min(.6,{per}*.9),ease:'steps('+Math.min(40,+el.dataset.len)+')'}},t);
-   tl.to(act,{{y:i*{LH},duration:.3,ease:'power2.out'}},t)}});
- const tend={t0}+{beat(sc, n, .5 + n * per, 1.3):.2f};
- tl.fromTo(s+' .cmd',{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},tend);
- tl.fromTo(s+' .out',{{autoAlpha:0,scale:.6}},{{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'}},tend+.4);
- tl.fromTo(s+' .outl',{{autoAlpha:0,y:16}},{{autoAlpha:1,y:0,duration:.4}},tend+.7);
+ q('.ty').forEach((el,i)=>{{const t={t0}+(+el.parentNode.dataset.t);tl.fromTo(el,{{clipPath:'inset(0 100% 0 0)'}},{{clipPath:'inset(0 0% 0 0)',duration:{per:.2f},ease:'none'}},t);
+   tl.to(act,{{y:i*{LH},duration:.15,ease:'power2.out'}},t)}});
+ tl.fromTo(s+' .cmd',{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},{t0}+.2);
+ tl.fromTo(s+' .out',{{autoAlpha:0,scale:.7}},{{autoAlpha:1,scale:1,duration:.4,ease:'back.out(2)'}},{t0}+{tend:.2f});
+ tl.fromTo(s+' .outl',{{autoAlpha:0,y:12}},{{autoAlpha:1,y:0,duration:.3}},{t0}+{tend + .25:.2f});
 }})();"""
     return h, js
 
@@ -170,17 +174,17 @@ html,body{margin:0;background:#0a0e1a}
 .ch-val{position:absolute;display:flex;align-items:center;font:900 52px BVP,sans-serif}
 .ch-unit{position:absolute;right:130px;top:262px;font:700 30px BVP,sans-serif;color:#66748f}
 /* code */
-.win{position:absolute;left:90px;top:250px;width:1020px;height:610px;border:3px solid #1f2d4d;border-radius:24px;background:#0b1122;overflow:hidden}
+.win{position:absolute;left:90px;top:250px;width:1180px;height:620px;border:3px solid #1f2d4d;border-radius:24px;background:#0b1122;overflow:hidden}
 .bar{height:58px;background:#111a30;display:flex;align-items:center;gap:12px;padding:0 24px;font:700 30px PlexMono,monospace;color:#7c8aa8}
 .bar i{width:18px;height:18px;border-radius:50%;background:#f85050;display:block}.bar i:nth-child(2){background:#facc15}.bar i:nth-child(3){background:#4ade80}.bar span{margin-left:14px;display:flex;align-items:center}
 .win pre{margin:0;padding:26px 0;font:700 var(--fs,30px)/var(--lh,60px) PlexMono,monospace;position:relative}
 .ln{display:flex;white-space:pre}.ln u{text-decoration:none;width:84px;text-align:right;padding-right:28px;color:#3b4a6b;flex:0 0 auto}
 .act{position:absolute;left:0;right:0;top:84px;height:var(--lh,60px);background:#22d3ee18;border-left:6px solid #22d3ee}
 .k{color:#f472b6}.s{color:#4ade80}.c{color:#6b7a99}.n{color:#fb923c}.f{color:#22d3ee}
-.term{position:absolute;left:1150px;right:110px;top:250px;height:610px;border:3px solid #1f2d4d;border-radius:24px;background:#060912;overflow:hidden}
-.cmd{padding:30px 34px 0;font:700 32px PlexMono,monospace;color:#4ade80}
-.out{margin-top:40px;text-align:center;font:900 220px/1 BVP,sans-serif;color:#facc15;text-shadow:0 0 60px #facc1555}
-.outl{margin:26px 40px 0;text-align:center;font:700 38px/1.3 BVP,sans-serif;color:#e6edf7}
+.term{position:absolute;left:1300px;right:90px;top:250px;height:620px;display:flex;flex-direction:column;border:3px solid #1f2d4d;border-radius:24px;background:#060912;overflow:hidden}
+.cmd{padding:26px 30px 0;font:700 32px/1.35 PlexMono,monospace;color:#4ade80;overflow-wrap:anywhere}.tbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 26px 30px}
+.out{text-align:center;text-wrap:balance;font:900 200px/1.05 BVP,sans-serif;color:#facc15;text-shadow:0 0 60px #facc1555}
+.outl{margin-top:22px;text-align:center;text-wrap:balance;font:700 40px/1.3 BVP,sans-serif;color:#e6edf7}
 /* tokens */
 .tk-src{position:absolute;left:110px;top:225px;font:600 36px BVP,sans-serif;color:#9aa8c4}
 .chips{position:absolute;left:110px;right:110px;top:290px;display:flex;flex-wrap:wrap;gap:16px}.chips.big{top:310px;bottom:200px;justify-content:center;align-content:center;gap:26px}.chips.big .chip{padding:18px 30px;border-width:4px;border-radius:24px}.chips.big .chip b{font-size:var(--cs)}.chips.big .chip i{font-size:var(--ci)}.cen{left:0!important;right:0;text-align:center}.tk-src.cen{top:235px}
@@ -340,6 +344,7 @@ CSS += """
 .lgi i{width:36px;height:36px;border-radius:10px;display:block;flex:0 0 36px}.lgi span{flex:1}.lgi b{font:900 56px BVP,sans-serif}
 .dn-cap{position:absolute;left:880px;right:110px;top:690px;font:800 40px/1.3 BVP,sans-serif;color:#facc15}
 .ln-svg{position:absolute;inset:0;width:1920px;height:1080px}.ax{font:700 36px PlexMono,monospace;fill:#9aa8c4}.lab{font:800 38px BVP,sans-serif}
+.ch-lab em.chs{display:block;font:600 32px/1.2 BVP,sans-serif;font-style:normal;color:#b8c3d9;margin-top:4px}
 .lgd{position:absolute;right:250px;top:236px;display:flex;gap:44px;font:800 36px BVP,sans-serif;color:#e6edf7}.lgd span{display:flex;align-items:center;gap:14px}.lgd i{width:44px;height:10px;border-radius:5px;display:block}
 .ax-x{position:absolute;left:260px;right:280px;top:822px;text-align:center;font:700 34px BVP,sans-serif;color:#9aa8c4}.ax-y{position:absolute;left:-200px;top:520px;width:600px;text-align:center;transform:rotate(-90deg);font:700 34px BVP,sans-serif;color:#9aa8c4}
 .st-leg{position:absolute;left:150px;right:150px;top:560px;text-align:center}.st-total{position:absolute;right:150px;top:160px;font:700 36px BVP,sans-serif;color:#9aa8c4}.st-total b{color:#22d3ee;font-size:52px}

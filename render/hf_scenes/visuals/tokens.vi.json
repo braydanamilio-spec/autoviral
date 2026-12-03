@@ -287,5 +287,41 @@
     "value": 1.95
    }
   ]
+ },
+ "14": {
+  "expect": "points",
+  "v": "code",
+  "title": "Tiếng Việt: chuẩn hóa về NFC trước khi đếm",
+  "file": "nfc.py",
+  "code": [
+   "import unicodedata",
+   "",
+   "s = \"ệ\"",
+   "nfd = unicodedata.normalize(\"NFD\", s)",
+   "nfc = unicodedata.normalize(\"NFC\", s)",
+   "print(len(nfd), len(nfd.encode()))   # 3 ký tự, 5 byte",
+   "print(len(nfc), len(nfc.encode()))   # 1 ký tự, 3 byte"
+  ],
+  "run": "python3 nfc.py",
+  "out": "NFC",
+  "out_label": "Đo trên văn bản thật, đã chuẩn hóa"
+ },
+ "27": {
+  "expect": "points",
+  "v": "code",
+  "title": "5 mẹo cắt token trong một yêu cầu",
+  "file": "ask.py",
+  "code": [
+   "resp = client.messages.create(",
+   "    model=MODEL,",
+   "    max_tokens=300,          # 1. giới hạn trả lời",
+   "    system=FIXED_RULES,      # 3. phần cố định ở đầu, cache",
+   "    messages=[{\"role\": \"user\",",
+   "        \"content\": top_chunks + q}])  # 2. chỉ đoạn cần",
+   "# 4. bỏ HTML thừa · 5. đòi JSON gọn"
+  ],
+  "run": "python3 ask.py",
+  "out": "5 mẹo",
+  "out_label": "Đầu ra đắt nhất: cắt nó trước"
  }
 }

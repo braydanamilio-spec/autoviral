@@ -191,26 +191,20 @@
  },
  "16": {
   "expect": "meter",
-  "v": "chart",
-  "title": "Mỗi bước đúng 95%, cả chuỗi đúng bao nhiêu?",
+  "v": "donut",
+  "title": "20 bước, mỗi bước đúng 95%: cả chuỗi chỉ đúng 36%",
+  "total": 100,
   "unit": "%",
-  "max": 100,
-  "bars": [
+  "parts": [
    {
-    "label": "1 bước",
-    "value": 95
+    "label": "Cả chuỗi đúng",
+    "value": 36,
+    "color": "#34d399"
    },
    {
-    "label": "5 bước",
-    "value": 77
-   },
-   {
-    "label": "10 bước",
-    "value": 60
-   },
-   {
-    "label": "20 bước",
-    "value": 36
+    "label": "Có ít nhất 1 bước sai",
+    "value": 64,
+    "color": "#ff7b7b"
    }
   ]
  },
