@@ -77,10 +77,16 @@
      "src": "https://arxiv.org/abs/2305.15425"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Video đi qua năm câu hỏi. Token được cắt ra thế nào. Vì sao tiếng Việt tốn hơn. Token biến thành tiền ra sao. Đếm token thế nào cho đúng. Và cách cắt bớt mà không mất chất lượng.",
-     "tag": "LỘ TRÌNH",
-     "text": "Cắt → Tiếng Việt → Tiền → Đếm → Cắt giảm",
+     "title": "LỘ TRÌNH",
+     "nodes": [
+      "Cắt",
+      "Tiếng Việt",
+      "Tiền",
+      "Đếm",
+      "Cắt giảm"
+     ],
      "beats": [
       "Vì sao",
       "biến thành",

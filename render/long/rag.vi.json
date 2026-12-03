@@ -66,10 +66,16 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Lộ trình hôm nay. Trước hết, vì sao AI không biết tài liệu của bạn. Tiếp theo, RAG chạy qua từng bước thế nào. Sau đó, mình làm thử một phép tính thật. Cuối cùng là phần chuyên sâu và các lỗi hay gặp.",
-     "tag": "LỘ TRÌNH",
-     "text": "Vấn đề → Quy trình → Làm thử → Chuyên sâu → Lỗi",
+     "title": "LỘ TRÌNH",
+     "nodes": [
+      "Vấn đề",
+      "Quy trình",
+      "Làm thử",
+      "Chuyên sâu",
+      "Lỗi"
+     ],
      "beats": [
       "Tiếp theo",
       "Sau đó",

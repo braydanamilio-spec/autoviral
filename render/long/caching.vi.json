@@ -26,10 +26,16 @@
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
-     "v": "quote",
+     "v": "flow",
      "say": "Lộ trình hôm nay. Đầu tiên, vì sao bạn đang trả tiền nhiều lần cho cùng một đoạn văn. Sau đó, cache hoạt động thế nào. Rồi so sánh Anthropic, OpenAI và Gemini. Cuối cùng là phép tính tiền thật và các bẫy làm hỏng cache.",
-     "tag": "LỘ TRÌNH",
-     "text": "Vấn đề → Cách chạy → 3 nhà cung cấp → Tính tiền → Bẫy",
+     "title": "LỘ TRÌNH",
+     "nodes": [
+      "Vấn đề",
+      "Cách chạy",
+      "3 nhà cung cấp",
+      "Tính tiền",
+      "Bẫy"
+     ],
      "beats": [
       "Sau đó",
       "Rồi so",
