@@ -317,7 +317,7 @@ def main():
     lang = a.lang; pre = "" if lang == "en" else "/" + lang
     adir = os.path.join(ROOT, "content", lang, "articles")
     want = [x.strip() for x in a.ids.split(",") if x.strip()]
-    done, seen = [], 0
+    done, seen, failed = [], 0, []
     si, sn = (int(x) for x in a.shard.split("/"))
     for fn in sorted(os.listdir(adir)):
         slug = fn[:-3]; m = re.search(r"^id:\s*(\S+)", open(os.path.join(adir, fn), encoding="utf-8").read(), re.M)
@@ -335,7 +335,9 @@ def main():
             try: old = json.load(open(jf, encoding="utf-8"))
             except Exception: old = {}
             if old.get("h") == h: print("unchanged (hash):", lang, slug); continue
-            r = voice_page_edge(page, lang, slug, a.out, cache, v)
+            try: r = voice_page_edge(page, lang, slug, a.out, cache, v)
+            except SystemExit as e:     # one article's TTS outage must not drop the whole language: report it, keep going
+                failed.append("%s/%s: %s" % (lang, slug, str(e)[:160])); print("FAILED", failed[-1]); continue
             if r: r[1]["h"] = h
         else:
             h = text_hash(page, lang, "auto-v2:" + LOCAL_LANG.get(lang, lang))
@@ -351,6 +353,9 @@ def main():
         json.dump(doc, open(os.path.join(jd, slug + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         done.append("%s/%s %.0fs %s" % (lang, slug, doc["dur"], doc["voice"]))
         print("voiced", done[-1])
+    s = os.environ.get("GITHUB_STEP_SUMMARY")
+    if s and failed: open(s, "a").write("### Listen audio FAILED (re-run: hash cache skips the rest)\n" + "\n".join("- " + d for d in failed) + "\n")
+    if failed and not done: sys.exit("all failed")
     if not done and sn == 1: sys.exit("nothing voiced")
     s = os.environ.get("GITHUB_STEP_SUMMARY")
     if s: open(s, "a").write("### Listen audio\n" + "\n".join("- " + d for d in done) + "\n")
