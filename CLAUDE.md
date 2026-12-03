@@ -18,6 +18,8 @@ Multi-language AI-tools explainer channels (YouTube Shorts + Facebook Reels). Ow
 
 - **QC gates (owner rule 2026-12-02)**: before AND after rendering, `scripts/qc_pre.py` (script) and `scripts/qc_post.py` (mp4) must score >= 92/100 with no critical fail, else state `qc_failed` + fix list; nothing is published/stored otherwise. See `docs/QC-GATES.md`.
 
+- **Video craft (owner rules 2026-12-03)**: (1) pacing: no frame static > 3 s, a visual beat every 2–3 s (cut or clear in-scene change on the spoken keyword), hard cuts every 4–8 s, never jerky; (2) karaoke subtitles from real word timestamps (drift < 0.08 s median), line breaks by meaning, max 2 lines, smooth word highlight; (3) expert visuals: real charts with sourced numbers, code/terminal panels, token visualizers, licensed icons, redrawn app UI, a wow visual per chapter, text ≥ 24 px; (4) sound easy on the ear: soft swell only at chapter changes, no SFX on every beat, SFX never over speech. Details in `docs/CONTENT-STANDARD.md`.
+
 ## Model routing (save tokens)
 Opus = strategy/scripts (but a session can't pick a model above its own); Sonnet = code, designs, multi-step; Haiku = mechanical Chrome clicking with a written recipe. Parallel sessions must own **disjoint files**; give each a full brief. Keep each session < ~35% context, then write notes here and restart.
 
