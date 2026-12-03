@@ -77,6 +77,40 @@ def _ver(f):
     return _VER[f]
 
 
+# third-party runtime for the in-browser ML tools: fetched from the npm registry at build time, sha256-pinned, never committed
+VENDOR = {"https://registry.npmjs.org/@huggingface/transformers/-/transformers-4.3.2.tgz": {"package/dist/transformers.min.js": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"},
+          "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.0-dev.20260914-8d85527a0.tgz": {
+              "package/dist/ort-wasm-simd-threaded.jsep.mjs": "c2f80e915e9df63289788a99d434d8c4e00e64e9c1f030f4b80b022458dd2c99",
+              "package/dist/ort-wasm-simd-threaded.jsep.wasm": "62ff86b2f2fa3a79eb87a7e4720e8ea9051942bf975f314181bf7dcef2feac06"}}
+
+
+def vendor():
+    import hashlib, io, tarfile, urllib.request
+    vd = os.path.join(HERE, "static", "vendor")
+    for url, files in VENDOR.items():
+        want = {m: os.path.join(vd, os.path.basename(m)) for m in files}
+        if all(os.path.exists(p) and hashlib.sha256(open(p, "rb").read()).hexdigest() == files[m] for m, p in want.items()):
+            continue
+        try:
+            data = b""
+            for _ in range(3):   # retry: some proxies cut long downloads
+                try:
+                    data = urllib.request.urlopen(url, timeout=180).read(); break
+                except Exception:
+                    import subprocess
+                    r = subprocess.run(["curl", "-sfL", "--retry", "2", url], capture_output=True)
+                    if r.returncode == 0 and r.stdout:
+                        data = r.stdout; break
+            with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
+                for m, p in want.items():
+                    b = tf.extractfile(m).read()
+                    if hashlib.sha256(b).hexdigest() != files[m]:
+                        raise ValueError("sha256 mismatch for " + m)
+                    open(p, "wb").write(b)
+        except Exception as e:   # offline local builds still work; only the in-browser ML tools need these files
+            print("WARN vendor fetch failed (%s): %s" % (url.rsplit("/", 1)[-1], e))
+
+
 def L(lang, d):
     """pick language from a dict with en fallback"""
     return d.get(lang) or d["en"]
@@ -147,7 +181,9 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
     for f in ("apps.css", "apps.js", "ml-worker.js"):
         shutil.copy(os.path.join(HERE, "static", f), a_out)
-    shutil.copytree(os.path.join(HERE, "static", "vendor"), os.path.join(a_out, "vendor"), dirs_exist_ok=True)
+    vendor()
+    shutil.copytree(os.path.join(HERE, "static", "vendor"), os.path.join(a_out, "vendor"), dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns(".gitignore", "README.md"))
     if os.path.isdir(os.path.join(HERE, "static", "og")):
         shutil.copytree(os.path.join(HERE, "static", "og"), os.path.join(a_out, "og"))
     def og_for(key, lang):
