@@ -18,6 +18,11 @@ verified: 2026-12-02
 value: A pre-activation checklist, a copy-paste de-duplication snippet for the n8n Code node and a cloud vs self-host decision table that flags licence limits.
 format: mini-project
 opening: myth
+shots: https://docs.n8n.io/build-your-first-workflow/|main img.zoom-img|0|0.015,0.06,0.2,0.86|Workflow mẫu trong tài liệu n8n: trigger lịch lúc 8 giờ sáng nối với ba node lấy dữ liệu, soạn báo cáo và lưu lại|n8n Docs;;https://docs.n8n.io/build-your-first-workflow/|main img.zoom-img|10|0.015,0.36,0.26,0.1|Bảng cài đặt Schedule Trigger của n8n: chọn giờ chạy ở trường Trigger at Hour|n8n Docs
+thumb: 2
+shot_cap: Ảnh chụp màn hình
+tldr: n8n là công cụ tự động hóa kéo thả: trigger khởi động workflow, mỗi node làm một việc, mỗi lần chạy được ghi thành một execution.|Dự án mẫu: tin nhắn doanh số tự gửi mỗi sáng thứ Hai, dựng trong khoảng 30 đến 60 phút qua sáu cột mốc.|Gửi cho chính bạn trước, nhập khóa qua màn hình credential và đọc giấy phép trước khi dùng cho việc thương mại.
+tryit: Thử ngay|Mở hướng dẫn chính thức của n8n bên cạnh bài này và dựng workflow đầu tiên theo từng cột mốc.|Mở hướng dẫn n8n|https://docs.n8n.io/try-it-out/
 ---
 
 **Lầm tưởng: tự động hóa là chuyện của lập trình viên, người mới đừng đụng vào.** Trang [hướng dẫn thử nhanh của n8n](https://docs.n8n.io/try-it-out/) dựng một workflow chạy được từ các node trên khung vẽ, và một tin nhắn theo lịch cơ bản không cần viết mã. Thứ bạn thật sự cần là một việc nhỏ có quy tắc rõ ràng và đủ kiên nhẫn để thử từng bước một. Đó chính là dự án nhỏ này: một tin nhắn doanh số hằng tuần tự dựng, làm xong trong một buổi.
@@ -33,6 +38,8 @@ Mỗi sáng thứ Hai lúc 8 giờ, một workflow đọc dòng mới nhất c�
 | Trigger | Node đầu tiên, thứ khiến workflow chạy: lịch giờ, biểu mẫu, webhook, tin nhắn | Schedule Trigger, thứ Hai lúc 8 giờ |
 | Node | Mỗi node một việc: lấy, đổi, gửi, lưu. Đầu ra của node này là đầu vào của node sau | Đọc bảng tính, Edit Fields, gửi tin nhắn |
 | Execution | Một lần chạy được ghi lại, node lỗi nhận ra được | Nhật ký bạn đọc khi có chuyện hỏng |
+
+{{shot1}}
 
 Trang tài liệu của n8n mô tả đây là công cụ tự động hóa theo giấy phép "fair-code", tức không phải mã nguồn mở thuần túy. n8n hợp khi bạn lặp lại các bước giữa nhiều ứng dụng, quy tắc rõ ràng và có thể muốn chèn một bước AI ở giữa. Nó không hợp với việc lần nào cũng cần phán đoán hoặc một năm chỉ làm một lần.
 
@@ -54,6 +61,8 @@ Việc cần làm: viết "Mỗi thứ Hai lúc 8 giờ, đọc dòng mới nh�
 ### Cột mốc 2: thêm trigger
 
 Việc cần làm: thêm Schedule Trigger, chọn thứ Hai, 8:00 và kiểm tra múi giờ. Kết quả mong đợi: chạy node bằng tay cho ra một mục có trường ngày giờ, và node hiện dấu tích xanh.
+
+{{shot2}}
 
 ### Cột mốc 3: đọc dữ liệu
 

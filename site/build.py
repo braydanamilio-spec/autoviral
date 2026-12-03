@@ -970,6 +970,48 @@ def fig_html(lang, slug, n, svg, size, alt, cap):
             % (lang, slug, n, size[0], size[1], esc(alt), esc(cap)))
 
 
+# ---------------------------------------------------------------- guide images v2 (real screenshots; scripts/guide_shots.mjs on CI)
+_GMEDIA = {}
+
+
+def guide_media(lang, slug):
+    """meta.json of site/static/guides/<lang>-<slug>/ (copied once to /img/g/...), or None"""
+    k = "%s-%s" % (lang, slug)
+    if k not in _GMEDIA:
+        src = os.path.join(ROOT, "static", "guides", k)
+        mp = os.path.join(src, "meta.json")
+        _GMEDIA[k] = None
+        if os.path.exists(mp):
+            m = json.load(open(mp, encoding="utf-8"))
+            os.makedirs(os.path.join(OUT, "img", "g", k), exist_ok=True)
+            for fn in os.listdir(src):
+                if fn.endswith((".avif", ".webp", ".jpg")):
+                    shutil.copy(os.path.join(src, fn), os.path.join(OUT, "img", "g", k, fn))
+                    ALL_FILES.add("/img/g/%s/%s" % (k, fn))
+            m["base"] = "/img/g/%s/" % k
+            _GMEDIA[k] = m
+    return _GMEDIA[k]
+
+
+def picture(base, stem, widths, w, h, alt, sizes, eager=False):
+    ss = lambda ext: ", ".join("%s%s-%d.%s %dw" % (base, stem, x, ext, x) for x in widths)
+    big = widths[-1]
+    return ('<picture><source type="image/avif" srcset="%s" sizes="%s"><img src="%s%s-%d.webp" srcset="%s" sizes="%s" width="%d" height="%d" alt="%s" %s decoding="async"></picture>'
+            % (ss("avif"), sizes, base, stem, big, ss("webp"), sizes, w, h, esc(alt), 'fetchpriority="high"' if eager else 'loading="lazy"'))
+
+
+def shot_fig(gm, n, cap_word):
+    sh = next((x for x in gm["shots"] if x["n"] == n), None)
+    if not sh:
+        return ""
+    w = sh["widths"][-1]
+    h = round(sh["h"] * w / sh["w"])
+    d = gm["captured"].split("-")
+    cap = '%s &middot; %s: <a href="%s" rel="noopener" target="_blank">%s</a>, %s/%s/%s' % (esc(sh["alt"]), esc(cap_word), esc(sh["url"]), esc(sh["src"]), d[2], d[1], d[0])
+    return '<figure class="fig shot">%s<figcaption>%s</figcaption></figure>' % (
+        picture(gm["base"], "shot-%d" % n, sh["widths"], w, h, sh["alt"], "(max-width:760px) 100vw, 720px"), cap)
+
+
 # ---------------------------------------------------------------- contextual internal links
 def inject_links(text, lang, self_id, cap=9):
     existing = set(re.findall(r"\]\((/[^)\s#]+)\)", text))
@@ -1084,6 +1126,15 @@ def card_article(a, lang, h="h3", feat=False, row=False):
     mins = max(1, round(a["words"] / 200))
     lvl = s["level_" + lvl_key(a)]
     art = ('<img src="/img/fig/%s-%s-1.svg" width="760" height="%d" alt="" loading="lazy" decoding="async">' % (lang, a["slug"], 132)) if feat else icon_svg(a.get("icon") or (a["id"] if a["id"] in ICONS else CAT_ICON[tx["category"]]), 46)
+    if not feat and not row:   # v2 card: image on top, dot + category, title, one meta line
+        gm = guide_media(lang, a["slug"])
+        if gm and gm.get("thumb"):
+            img = picture(gm["base"], "thumb", gm["thumb"]["widths"], 800, 450, "", "(max-width:640px) 100vw, (max-width:1000px) 50vw, 360px")
+        else:
+            img = '<img class="dia" src="/img/fig/%s-%s-1.svg" width="760" height="428" alt="" loading="lazy" decoding="async">' % (lang, a["slug"])
+        return ('<article class="gcard v2" data-cat="%s" style="--c:%s"><div class="gc-img">%s</div><div class="gc-b"><p class="gc-cat"><i></i>%s</p><%s><a class="stretch" href="%s">%s</a></%s>'
+                '<p class="gc-m"><span>%d %s</span><span>%s</span></p></div></article>'
+                % (tx["category"], c, img, esc(CATS[tx["category"]][lang]), h, a["url"], esc(a["title"]), h, mins, esc(s["read_short"]), esc(lvl)))
     tag = ('<span class="tag feat">%s</span> ' % esc(s["featured"]) if feat else "") + '<span class="tag" data-cat="%s">%s</span>' % (tx["category"], esc(CATS[tx["category"]][lang]))
     return ('<article class="gcard%s%s" data-cat="%s" style="--c:%s"><div class="gc-art">%s</div><div class="gc-b"><div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>'
             '<p class="gc-m"><span>%d %s</span><span>%s</span><span>%s</span></p></div></article>'
@@ -1464,6 +1515,8 @@ def build_article(lang, a):
     else:
         main_md, faq_head = main, ""
     main_md = inject_links(main_md, lang, a["id"])
+    gm = guide_media(lang, a["slug"]) if a.get("shots") else None   # v2 layout: real screenshots + TL;DR + numbered H2 + try-it
+    main_md = re.sub(r"^\{\{shot\d+\}\}\s*$", lambda m: m.group(0) if gm else "", main_md, flags=re.M)
     # figure placement
     lines = main_md.split("\n")
     fence, h2 = False, []
@@ -1494,8 +1547,12 @@ def build_article(lang, a):
     marks = []
     if h2:
         marks.append((h2[0], "{{fig1}}"))
-        marks.append((h2[min(2, len(h2) - 1)], "{{fig2}}"))
-    if take_i is not None and bullets:
+        if not gm:
+            marks.append((h2[min(2, len(h2) - 1)], "{{fig2}}"))
+    if gm:
+        for sh in gm["shots"]:
+            figs["{{shot%d}}" % sh["n"]] = shot_fig(gm, sh["n"], a.get("shot_cap") or "Screenshot")
+    if take_i is not None and bullets and not gm:
         f3, sz3 = svg_take(take_title, [plain(b) for b in bullets], color, "take")
         figs["{{fig3}}"] = fig_html(lang, a["slug"], 3, f3.replace('aria-label="take"', 'aria-label="%s"' % esc(a["title"])), sz3,
                                     "%s %s" % (s["fig3_alt"], "; ".join(plain(b) for b in bullets[:5])), s["fig3_cap"])
@@ -1508,6 +1565,12 @@ def build_article(lang, a):
         parts = body_html.split("</p>")
         if len(parts) > 9:
             body_html = "</p>".join(parts[:4]) + "</p>" + ad_slot(lang, "middle") + "</p>".join([""] + parts[4:])[0:0] + "</p>".join(parts[4:])
+    tryit = ""
+    if gm:
+        body_html = body_html.replace("<h2 id=", '<h2 class="n" id=')
+        if a.get("tryit"):
+            tt = (a["tryit"].split("|") + ["", "", "", ""])[:4]
+            tryit = '<aside class="tryit"><h2>%s</h2><p>%s</p><a class="btn primary" href="%s" rel="noopener" target="_blank">%s</a></aside>' % (esc(tt[0]), esc(tt[1]), esc(tt[3]), esc(tt[2]))
     toc_items = [(t, i) for l, t, i in heads if l == 2]
     if faqs:
         toc_items.append((faq_head, "faq"))
@@ -1548,12 +1611,16 @@ def build_article(lang, a):
         for t in tx["tagkeys"]))
     ver = tx.get("verified", a.get("updated", a["date"]))
     img = og_image(lang, a["slug"], a["title"], cat[lang], color)
+    if gm:
+        img = gm["base"] + "og.jpg"
     if vx and vx["og"]: img = vx["og"]
-    take_html = ('<section class="takeaways"><h2>%s</h2><ul>%s</ul></section>' % (esc(take_title), "".join("<li>%s</li>" % inline(x) for x in bullets[:5]))) if bullets else ""
+    if gm and a.get("tldr"):
+        bullets, take_title = [x.strip() for x in a["tldr"].split("|") if x.strip()], "TL;DR"
+    take_html = ('<section class="takeaways%s"><h2>%s</h2><ul>%s</ul></section>' % (" tldr" if gm else "", esc(take_title), "".join("<li>%s</li>" % inline(x) for x in bullets[:5]))) if bullets else ""
     dl = ('<div class="dl"><h2>%s</h2><p>%s</p><a class="btn free" href="%s" download>%s</a><p style="margin:.6em 0 0"><a href="%s">%s</a></p></div>'
           % (esc(s["res_cta"]), esc(res["title"]), res["mdurl"], esc(s["res_dl"]), res["url"], esc(s["res_view"]))) if res else ""
     md_url = a["url"].rstrip("/") + ".md"
-    write(md_url, "# %s\n\n> %s\n\n%s\n\n---\n%s · %s%s\n" % (a["title"], a["description"], re.sub(r"\]\((/[^)]*)\)", lambda m: "](%s%s)" % (BASE, m.group(1)), a["body"]), SITE, BASE, a["url"]))
+    write(md_url, "# %s\n\n> %s\n\n%s\n\n---\n%s · %s%s\n" % (a["title"], a["description"], re.sub(r"\]\((/[^)]*)\)", lambda m: "](%s%s)" % (BASE, m.group(1)), re.sub(r"\n\{\{shot\d+\}\}\n", "\n", a["body"])), SITE, BASE, a["url"]))
     canon = BASE + a["url"]
     q = urllib.parse.quote
     share = ('<div class="share" data-url="%s" data-title="%s" role="group" aria-label="%s"><button type="button" class="btn sm" data-share hidden>%s</button>'
@@ -1568,9 +1635,9 @@ def build_article(lang, a):
                 q(a["title"] + " " + canon, safe=""), q(canon, safe=""), q(a["title"], safe=""), q(canon, safe=""), md_url, esc(s["copied"]), esc(s["copy_md"])))
     head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s%s</div>'
             % (crumbs_html(crumbs), tx["category"], esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), a["date"],
-               esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share, hero_banner(lang, a, color)))
-    body = ('%s<div class="art"><article class="post">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
-            % (head, take_html, body_html, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
+               esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share, "" if gm else hero_banner(lang, a, color)))
+    body = ('%s<div class="art"><article class="post%s">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
+            % (head, " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
               "datePublished": a["date"], "dateModified": max(a.get("updated", a["date"]), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
               "image": [BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),
@@ -1663,9 +1730,8 @@ def build_indexes(lang):
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_guides"], PREFIX[lang] + "/guides/")]
     first = DATA[lang]["article"]["tokens"]
     cards = "".join(card_article(a, lang, h="h2") for a in arts)
-    body = ('%s<h1>%s</h1><p class="sub">%s</p>%s<div class="featrow" style="margin-bottom:22px">%s<div class="side">%s</div></div><div class="grid" id="fg">%s</div>'
-            % (crumbs_html(crumbs), esc(s["guides_h1"]), esc(s["guides_sub"]), tabs_html(lang), card_article(first, lang, h="h2", feat=True),
-               "".join(card_article(DATA[lang]["article"][i], lang, h="h2", row=True) for i in ("context", "prompts")), "".join(card_article(a, lang, h="h2") for a in arts if a["id"] not in ("tokens", "context", "prompts"))))
+    body = ('%s<h1>%s</h1><p class="sub">%s</p>%s<div class="grid g3c" id="fg">%s</div>'
+            % (crumbs_html(crumbs), esc(s["guides_h1"]), esc(s["guides_sub"]), tabs_html(lang), cards))
     desc = (s["guides_sub"] + " " + "; ".join(a["title"] for a in arts))[:152].rsplit(" ", 1)[0] + "…"
     render(lang, PREFIX[lang] + "/guides/", s["guides_h1"], desc, body, alt=alt_prefix("/guides/"), ld=[crumbs_ld(crumbs)], active="guides", scripts="<script>%s</script>" % TABS_JS)
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_resources"], PREFIX[lang] + "/resources/")]

@@ -283,8 +283,6 @@ header.site{padding-top:env(safe-area-inset-top)}
 /* mobile header stays ONE row when the PWA install button appears (beforeinstallprompt): it used to wrap 53->95 px and shift <main> (CLS 0.12) */
 @media (max-width:640px){header.site .wrap{flex-wrap:nowrap}header.site .brand{flex-shrink:1;min-width:0}header.site .install{min-height:36px;padding:2px 10px;font-size:.76rem;white-space:nowrap;flex-shrink:0}}
 @media (max-width:360px){header.site .install{display:none}}
-/* long bare URLs / identifiers in articles wrap instead of scrolling the page sideways (site-qa: en ai-automation-for-beginners +31 px at 375) */
-.post a,.post code{overflow-wrap:anywhere}
 @media (min-width:641px) and (max-width:900px){nav.main a{padding:6px 7px;font-size:.84rem}header.site .wrap{gap:4px 10px}.hero{grid-template-columns:1fr}.mock{max-width:520px}.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
 @media (hover:none){.gcard:hover,.rcard:hover,.btn:hover{transform:none}}
 @media print{.bnav,.install{display:none!important}}
@@ -465,3 +463,23 @@ html.ls-open article.post p,html.ls-open article.post li,html.ls-open [data-list
  html.ls-open main{padding-bottom:170px}
 }
 @media print{.btn.listen,.ls-bar{display:none!important}}
+/* guides v2 (pilot, HANDOFF §11 site #1): image-on-top cards, TL;DR, numbered H2, real screenshots, try-it */
+.grid.g3c{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.grid.g3c{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid.g3c{grid-template-columns:1fr}}
+.gcard.v2 .gc-img{aspect-ratio:16/9;overflow:hidden;background:var(--s2);border-bottom:1px solid var(--bd)}
+.gcard.v2 .gc-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:left center}
+.gcard.v2 .gc-img img.dia{object-fit:contain;padding:6%;background:var(--bg)}
+.gcard.v2 .gc-b{gap:6px;padding:14px 16px 16px}
+.gc-cat{display:flex;align-items:center;gap:7px;font-size:.8rem!important;color:var(--muted)!important}
+.gc-cat i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.gcard.v2 h2,.gcard.v2 h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post.v2 .takeaways.tldr{background:var(--s1);border:1px solid var(--bd);border-inline-start:4px solid var(--acc);border-radius:var(--r)}
+.post.v2{counter-reset:h2n}
+.post.v2 h2.n{counter-increment:h2n;display:flex;gap:12px;align-items:baseline}
+.post.v2 h2.n::before{content:counter(h2n);flex:none;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;font-size:.8em;background:var(--s2);border:1px solid var(--bd);color:var(--acc)}
+.fig.shot img{border:1px solid var(--bd);border-radius:12px;height:auto}
+.fig.shot figcaption{text-align:start}
+.tryit{background:var(--s1);border:1px solid var(--bd);border-inline-start:4px solid var(--free);border-radius:var(--r);padding:18px 20px;margin:2em 0}
+.tryit h2{border:0;margin:0 0 .3em;padding:0;font-size:1.15rem}
+.tryit p{margin:.2em 0 .9em;color:var(--muted)}

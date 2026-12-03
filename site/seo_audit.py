@@ -212,7 +212,7 @@ def main():
             check(any(h[0] == 2 for h in p.h), "no H2: %s" % c)
             check(re.search(r'<details class="toc"', open(f, encoding="utf-8").read()) is not None, "no TOC: %s" % c)
             if not re.match(r"(ar|hi|th)/", c):   # complex scripts use the default OG image (no shaping in PIL)
-                check("/img/og/" in p.meta.get("og:image", ""), "article lacks its own OG image: %s" % c)
+                check(re.search(r"/img/(og|g)/", p.meta.get("og:image", "")) is not None, "article lacks its own OG image: %s" % c)
             check(re.search(r'<div class="art-head">.*?<p class="meta">[^<]*<a href="[^"]+"', open(f, encoding="utf-8").read(), re.S) is not None, "no author/about link: %s" % c)
         if url_of(f) == "/" or url_of(f) == "/vi/":
             check("SearchAction" in " ".join(p.ld) and "Organization" in " ".join(p.ld) and "WebSite" in " ".join(p.ld), "home JSON-LD (Organization/WebSite/SearchAction): %s" % c)
