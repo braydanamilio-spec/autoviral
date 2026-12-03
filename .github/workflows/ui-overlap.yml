@@ -1,0 +1,55 @@
+name: ui-overlap
+# Site-wide layout audit (tests/ui_overlap.py, Playwright Chromium, free runner): text overlapping badges/icons/text, clipped text,
+# horizontal scroll, overlapping small tap targets, clipped focus rings. 15 languages x 375/768/1440 px on a sample of every page
+# type + every generated diagram SVG. Fails only on issues not in tests/ui_overlap_baseline.json. Report + annotated screenshots as artifact.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'brand/**', 'tests/ui_overlap*', '.github/workflows/ui-overlap.yml']
+  pull_request:
+    paths: ['site/**', 'tests/ui_overlap*']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "ui-overlap-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: site/requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q -r site/requirements.txt
+      - run: python3 site/build.py && (test -f site/apps/build_apps.py && python3 site/apps/build_apps.py || true)
+      - uses: actions/upload-artifact@v4
+        with: { name: overlap-site, path: site/public, retention-days: 1 }
+
+  audit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    name: audit-${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [en, ar, de, es, fr, hi, id, it, ja, ko, pt, ru, th, tr, vi, diagrams]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: overlap-site, path: site/public }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-chromium-${{ runner.os }}-v1" }
+      - name: Playwright Chromium + fonts (Noto CJK/Thai/Devanagari/Arabic, same family as real devices)
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji >/dev/null
+      - name: Audit
+        env: { SHARD: "${{ matrix.shard }}" }
+        run: |
+          if [ "$SHARD" = diagrams ]; then python3 tests/ui_overlap.py --dir site/public --svgs; else python3 tests/ui_overlap.py --dir site/public --langs "$SHARD"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "ui-overlap-${{ matrix.shard }}", path: out/ui-overlap, retention-days: 14 }
