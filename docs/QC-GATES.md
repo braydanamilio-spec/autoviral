@@ -55,3 +55,4 @@ Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,ver
 ## Calibration log
 - 2026-12-02 first run on `context-windows.vi` (run 46898573971): see HANDOFF for scores. Local run had no faster-whisper (CER/sync skipped -> incomplete); CI installs it.
 - 2026-12-02 weights rebalanced (visual 28). context-windows.vi A/B: before 98.3/98.1, after the visual criterion both fail with 7-8 of ~26 scenes flagged empty (see HANDOFF). Font floor 20 px, sparse limit 36%/45% chosen from those frames, not from the pass mark.
+- 2026-12-03 sound mixer v2 (run 46999731173: CER 10.6% with sound vs pass without): bed ducks -16 dB (was -10), so audio-mix ranges widened to match the design, not to pass a video: music/voice during speech 16-32 -> 16-36 dB, bed-in-pauses delta 8-26 -> 8-36 dB. CER gate unchanged.

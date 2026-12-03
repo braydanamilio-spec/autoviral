@@ -10,7 +10,7 @@ import numpy as np
 SR = 44100
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "assets", "sfx"))
-VERSION = 3   # bump when the synthesis changes (invalidates caches)
+VERSION = 4   # bump when the synthesis changes (invalidates caches)
 
 # ---- per-channel palette: key (root midi), bpm, 4 chords (2 bars each) as (root offset, voicing semitones above root), pluck scale, variants ----
 PALETTE = {
@@ -126,7 +126,7 @@ def music_loop(lang, variant="a", seed=None):
 # ---------- SFX (mono) ----------
 def _noise(n, seed): return np.random.default_rng(seed).standard_normal(n)
 
-def sfx_whoosh(seed=1, dur=0.75, up=True):
+def sfx_whoosh(seed=1, dur=0.45, up=True):
     """Soft transition whoosh: band-passed noise whose centre sweeps 350->2600 Hz, asymmetrical bell envelope, no harsh top."""
     n = int(dur * SR); x = _noise(n, seed); out = np.zeros(n); seg = 24
     edges = np.linspace(0, n, seg + 1, dtype=int)
@@ -148,7 +148,7 @@ def sfx_tick(seed=2):
     x = bandpass(body + burst, 900, 6500, 2)
     return x / (np.max(np.abs(x)) + 1e-9) * 0.7
 
-def sfx_riser(seed=3, dur=1.8):
+def sfx_riser(seed=3, dur=0.9):
     """Riser into a hook/chapter: noise band sweeping up + soft tone climbing an octave, ends with a short soft cut (the cut lands on the scene start)."""
     n = int(dur * SR); t = np.arange(n) / SR; u = t / dur
     nz = _noise(n, seed); seg = 40; out = np.zeros(n); edges = np.linspace(0, n, seg + 1, dtype=int)
@@ -188,7 +188,7 @@ def sfx_swell(seed=6, dur=1.0):
     return x / (np.max(np.abs(x)) + 1e-9) * 0.7
 
 def sfx_all():
-    return {"whoosh": sfx_whoosh(), "whoosh_down": sfx_whoosh(11, 0.7, up=False), "tick": sfx_tick(), "riser": sfx_riser(), "hit": sfx_hit(), "thump": sfx_thump(), "swell": sfx_swell()}
+    return {"whoosh": sfx_whoosh(), "whoosh_down": sfx_whoosh(11, 0.45, up=False), "tick": sfx_tick(), "riser": sfx_riser(), "hit": sfx_hit(), "thump": sfx_thump(), "swell": sfx_swell()}
 
 # ---------- build + cache ----------
 def lufs_of(path):

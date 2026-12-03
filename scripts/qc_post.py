@@ -66,11 +66,11 @@ def mix_checks(mp4, dur):
     if abs(rep.get("duration", 0) - dur) > 1.0: crit.append("sound.json does not belong to this mp4 (duration mismatch)")
     # 1 music present but ultra-light: bed during speech 16-32 dB under the voice (sidecar, from the stems), re-derived level in pauses from the mp4 itself
     ratio = rep.get("voice_to_bed_ratio_db")
-    chk.append(("music/voice ratio during speech 16-32 dB (ultra-light, not inaudible)", 0.0 if ratio is None else (1.0 if 16 <= ratio <= 32 else lin(min(abs(ratio - 16), abs(ratio - 32)), 0, 8)), "%s dB" % ratio))
+    chk.append(("music/voice ratio during speech 16-36 dB (ultra-light, not inaudible)", 0.0 if ratio is None else (1.0 if 16 <= ratio <= 36 else lin(min(abs(ratio - 16), abs(ratio - 36)), 0, 8)), "%s dB" % ratio))
     if ratio is None or not (10 <= ratio <= 40): crit.append("music/voice ratio %s dB is out of range (bed would mask speech or be absent)" % ratio)
     pause_med = float(np.median(db[quiet])) if quiet.any() else -90.0; meas["pause_level_db"] = round(pause_med, 1); meas["speech_ref_db"] = round(ref, 1)
     gap = ref - pause_med
-    chk.append(("bed audible in pauses (-70 dBFS floor) and 8-26 dB under speech level (mp4-measured)", 1.0 if (pause_med > -70 and 8 <= gap <= 26) else (0.5 if pause_med > -70 and 5 <= gap <= 32 else 0.0), "pauses %.1f dB, speech %.1f dB, delta %.1f" % (pause_med, ref, gap)))
+    chk.append(("bed audible in pauses (-70 dBFS floor) and 8-36 dB under speech level (mp4-measured)", 1.0 if (pause_med > -70 and 8 <= gap <= 36) else (0.5 if pause_med > -70 and 5 <= gap <= 42 else 0.0), "pauses %.1f dB, speech %.1f dB, delta %.1f" % (pause_med, ref, gap)))
     # 2 sidechain ducking present
     dd = rep.get("duck_depth_db", 0)
     chk.append(("sidechain ducking <= -8 dB while speaking", lin(dd, -8, -4), "%s dB" % dd))
@@ -91,7 +91,7 @@ def mix_checks(mp4, dur):
     pk = float(np.max(np.abs(x))); meas["sample_peak"] = round(pk, 3)
     chk.append(("no clipping (sample peak <= 0.97)", 1.0 if pk <= 0.97 else lin(pk, 0.97, 1.0), "%.3f" % pk))
     if pk >= 0.999: crit.append("audio clips (sample peak %.3f)" % pk)
-    if mm < 12 or ratio is None or not (16 <= ratio <= 32): fixes.append("[audio_mix] see out/long/<slug>.sound.json: SFX margin %s dB (>=12), music/voice %s dB (16-32), duck %s dB" % (mm, ratio, dd))
+    if mm < 12 or ratio is None or not (16 <= ratio <= 36): fixes.append("[audio_mix] see out/long/<slug>.sound.json: SFX margin %s dB (>=12), music/voice %s dB (16-36), duck %s dB" % (mm, ratio, dd))
     return chk, crit, fixes, None, meas
 
 # ---------------------------------------------------------------- audio analysis

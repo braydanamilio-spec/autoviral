@@ -11,12 +11,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import synth
 from synth import SR, to_wav, read_wav
 
-DEFAULTS = dict(music_rel=-12.0,       # un-ducked music loudness vs voice integrated LUFS (voice -16 => music ~ -28 LUFS)
-                duck_db=-10.0,         # music reduction while someone speaks
+DEFAULTS = dict(music_rel=-13.5,       # un-ducked music loudness vs voice integrated LUFS (voice -16 => music ~ -29.5 LUFS); v2: -1.5 dB (+6 dB deeper duck =~ -7.5 dB under speech) after CI run 46999731173 (CER 10.6%)
+                duck_db=-16.0,         # music reduction while someone speaks (v2: -10 -> -16 dB, bed ~ -46 LUFS under speech)
                 sfx_margin=14.0,       # SFX 50-ms RMS stays this many dB under the local voice level
                 sfx_gap_boost=4.0,     # SFX may be this much louder in pauses
                 min_margin=12.0,       # QC floor (events that overlap speech)
-                target_lufs=-16.0, target_tp=-2.0,   # encode TP target leaves room for AAC overshoot (final must be <= -1.5)
+                target_lufs=-16.0, target_tp=-2.5,   # encode TP target leaves room for AAC overshoot (final must be <= -1.5)
                 min_sfx_gap=0.9, density_s=3.2)
 
 def run(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -32,7 +32,7 @@ def frames_db(x, hop=0.01, win=0.05):
 def speech_ref(db):
     """Speech reference level = 95th percentile of frames above -55 dB; speech mask = frames within 22 dB of it."""
     act = db[db > -55]; ref = float(np.percentile(act, 95)) if len(act) else -30.0
-    return ref, db > ref - 22.0
+    return ref, db > ref - 28.0      # v2: wider mask (quiet syllables / word ends also duck the bed)
 
 def smooth_gain(mask, duck_db, hop=0.01, hold=0.35, look=0.06, atk=0.07, rel=0.45):
     """Sidechain: morphological closing of the speech mask (bridges word gaps < hold => no pumping), lookahead, one-pole attack/release.
@@ -61,14 +61,14 @@ def events_from_scenes(items, starts, durs=None):
         if i == 0: continue
         v = sc.get("v") or (sc.get("visual") if isinstance(sc.get("visual"), str) else (sc.get("visual") or {}).get("type")) or ""
         if v == "chapter":
-            ev.append(dict(t=t0 - 1.5, kind="riser", scene=i)); ev.append(dict(t=t0 + 0.03, kind="thump", scene=i)); last_w = t0
+            ev.append(dict(t=t0 - 0.9, kind="riser", scene=i)); ev.append(dict(t=t0 + 0.03, kind="thump", scene=i)); last_w = t0
         elif v == "stat": ev.append(dict(t=t0 + 0.25, kind="hit", scene=i))
         elif v in ("points", "flow"):
             n = min(len(sc.get("items") or sc.get("nodes") or []), 5)
             for k in range(n): ev.append(dict(t=t0 + 0.55 + 0.32 * k, kind="tick", scene=i))
-            if t0 - last_w >= 6.0: ev.append(dict(t=t0 - 0.35, kind="whoosh", scene=i)); last_w = t0
+            if t0 - last_w >= 6.0: ev.append(dict(t=t0 - 0.45, kind="whoosh", scene=i)); last_w = t0
         elif t0 - last_w >= 6.0:
-            ev.append(dict(t=t0 - 0.35, kind="whoosh_down" if flip else "whoosh", scene=i)); flip ^= 1; last_w = t0
+            ev.append(dict(t=t0 - 0.45, kind="whoosh_down" if flip else "whoosh", scene=i)); flip ^= 1; last_w = t0
     return sorted(ev, key=lambda e: e["t"])
 
 # ---------------------------------------------------------------- mixing
@@ -82,8 +82,8 @@ def place_sfx(voice, vdb, ref, events, assets, P, total):
         name = ev["kind"]; x = assets.get(name)
         if x is None: continue
         u_db = _sfx_curve(x); dur = len(x) / SR
-        offs = [0.0] if name in ("swell", "thump", "hit") else [o * 0.05 for o in range(-8, 4)] if name.startswith("whoosh") else [o * 0.04 for o in range(-4, 5)]
-        if name == "riser": offs = [0.0, -0.1, 0.1]
+        offs = [0.0] if name == "swell" else [o * 0.04 for o in range(-15, 6)]      # search a pause near the cut
+        if name == "riser": offs = [o * 0.1 for o in range(-6, 7)]
         best = None
         for o in offs:
             t0 = ev["t"] + o
@@ -92,12 +92,12 @@ def place_sfx(voice, vdb, ref, events, assets, P, total):
             vmax = float(np.max(vdb[a:b])) if b > a else -90.0
             speaking = vmax > ref - 30
             tgt = ref - P["sfx_margin"] + (0 if speaking else P["sfx_gap_boost"])
-            if speaking: tgt = min(tgt, vmax - P["sfx_margin"])
+            if speaking: tgt = min(tgt, vmax - P["sfx_margin"]) if name == "swell" else -999.0   # v2: only the 1-s intro swell may sit under speech; every other SFX goes in a pause or is dropped
             score = tgt - 3.0 * abs(o)
             if best is None or score > best[0]: best = (score, t0, tgt, vmax, o)
         if best is None: rep.append(dict(t=round(ev["t"], 3), kind=name, dropped="outside timeline")); continue
         _, t0, tgt, vmax, o = best
-        if tgt < ref - 27: rep.append(dict(t=round(t0, 3), kind=name, dropped="masked (local voice too quiet for a safe margin)")); continue
+        if tgt < ref - 27: rep.append(dict(t=round(ev["t"], 3), kind=name, dropped="no pause free of speech near this cut")); continue
         if name in ("tick", "whoosh", "whoosh_down", "hit") and t0 - last_t < P["min_sfx_gap"] and name != "tick": rep.append(dict(t=round(t0, 3), kind=name, dropped="min spacing")); continue
         g = 10 ** ((tgt - u_db) / 20.0); s0 = int(round(t0 * SR)); seg = x[:max(0, len(track) - s0)] * g
         track[s0:s0 + len(seg)] += seg; last_t = t0
@@ -141,7 +141,7 @@ def loudnorm_two_pass(wav_in, wav_out, I=-16.0, TP=-2.0, LRA=11.0):
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav_in, "-af", f"loudnorm=I={I}:TP={TP}:LRA={LRA}:print_format=json", "-f", "null", "-"])
     d = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
     af = (f"loudnorm=I={I}:TP={TP}:LRA={LRA}:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true:print_format=summary,"
-          f"alimiter=limit={10 ** ((TP + 0.3) / 20):.4f}:level=disabled,aresample={SR}")
+          f"alimiter=limit={10 ** ((TP - 0.5) / 20):.4f}:attack=1:release=50:level=disabled,aresample={SR}")
     run(["ffmpeg", "-v", "error", "-y", "-i", wav_in, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", wav_out])
     return d
 
@@ -165,6 +165,7 @@ def apply_to_video(mp4, events, lang, out=None, variant="a", seed=0, P=None, kee
         L = lufs_measure(tmp)
         if L and L["tp"] <= -1.5 and abs(L["lufs"] + 16) <= 0.7: break
         TP -= 0.7
+    if not L or L["tp"] > -1.5: raise RuntimeError("sound mix: true peak %s dBTP > -1.5 after 3 passes; refusing to write" % (L or {}).get("tp"))
     os.replace(tmp, out)
     rep["final"] = dict(lufs=L["lufs"], tp=L["tp"], lra=L["lra"]); rep["voice_only_lufs"] = vl
     json.dump(rep, open(os.path.splitext(out)[0] + ".sound.json" if out.endswith(".mp4") else out + ".sound.json", "w"), indent=1)
