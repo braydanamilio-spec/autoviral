@@ -29,8 +29,8 @@ def title_of(sc): return f'<div class="t a-t">{e(sc["title"])}</div>' if sc.get(
 def body(sc):
     v = sc["v"]; b = ""
     if v == "title":
-        for k, ln in enumerate(sc["lines"]): b += f'<div class="big a-big {"w" if k == 0 else "y"}" style="top:{250 + k * 160}px;font-size:{136 if k == 0 else 120}px">{e(ln)}</div>'
-        if sc.get("tag"): b += f'<div class="tag a-tag" style="top:{250 + len(sc["lines"]) * 160 + 30}px">{e(sc["tag"])}</div>'
+        for k, ln in enumerate(sc["lines"]): b += f'<div class="big a-big {"w" if k == 0 else "y"}" style="top:{290 + k * 160}px;font-size:{136 if k == 0 else 120}px">{e(ln)}</div>'
+        if sc.get("tag"): b += f'<div class="tag a-tag" style="top:{290 + len(sc["lines"]) * 160 + 30}px">{e(sc["tag"])}</div>'
         b += '<div class="rib">' + "".join(f'<i class="a-rib" style="border-color:{COL[n % 4]};background:{COL[n % 4]}44"></i>' for n in range(20)) + "</div>"
     elif v == "chapter":
         col = COL[sc["idx"] % 4]
@@ -84,7 +84,7 @@ html,body{margin:0;background:#0a0e1a}
 .hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
 .big{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.05;padding:0 130px}.w{color:#e6edf7}.y{color:#facc15}
 .tag{position:absolute;left:0;right:0;text-align:center;font:700 40px PlexMono,monospace;color:#22d3ee;letter-spacing:3px}
-.rib{position:absolute;left:110px;top:770px;display:flex;gap:16px}.rib i{width:70px;height:30px;border:2px solid;border-radius:8px;display:block}
+.rib{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:16px}.rib i{width:70px;height:30px;border:2px solid;border-radius:8px;display:block}
 .t{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:900;font-size:62px;color:#facc15}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
 .chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:700 44px PlexMono,monospace;letter-spacing:6px}
