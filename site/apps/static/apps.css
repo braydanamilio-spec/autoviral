@@ -337,3 +337,6 @@ dialog.sigd{max-width:min(680px,calc(100vw - 24px));width:100%}dialog.sigd canva
 #ps video{width:100%;max-height:60vh;border-radius:var(--r);background:#000;margin:8px 0}
 .qrres{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.qrres li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--bd);border-radius:var(--r)}.qrres code{word-break:break-all;flex:1 1 200px}
 .tool [hidden]{display:none!important}
+/* long translated labels (de/fr/ru/ja...) must wrap at 375 px instead of pushing the page sideways (site-qa) */
+.nx .chip,main.wrap .nx .chip,main.wrap .chip{max-width:100%;flex-shrink:1;min-width:0;overflow-wrap:anywhere}.nx .chip,main.wrap .nx .chip{border-radius:18px}
+main.wrap .row,main.wrap .qtabs,main.wrap .seg{flex-wrap:wrap}main.wrap .tool .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}main.wrap .grid>*,main.wrap .row>*{min-width:0}main.wrap label{overflow-wrap:anywhere}
