@@ -1977,6 +1977,25 @@ def apps_meta(lang):
     return out
 
 
+PF_PAL = []
+
+
+def pf_palette_asset():
+    """Small cached script: registers Pagefind article search as a source of the /apps ⌘K palette (lazy: index loads on the first 2+ char query)."""
+    if not PF_PAL:
+        lab = {l: {"h": STR[l]["nav_guides"], "guide": STR[l]["nav_guides"], "resource": STR[l]["nav_resources"]} for l in FULL}
+        js = ("(function(){var L=%s,lg=(document.documentElement.lang||'en').toLowerCase().split('-')[0],T=L[lg]||L.en,P=null;"
+              "function src(q){q=(q||'').trim();if(q.length<2)return Promise.resolve([]);"
+              "if(!P)P=import('/pagefind/pagefind.js').then(function(m){return m.options({excerptLength:12}).then(function(){return m})}).catch(function(){return null});"
+              "return P.then(function(m){return m?m.search(q):null}).then(function(r){return r?Promise.all(r.results.slice(0,12).map(function(x){return x.data()})):[]})"
+              ".then(function(ds){return ds.filter(function(d){return d.meta&&d.meta.kind!=='tool'}).slice(0,6).map(function(d){return {n:d.meta.title||d.url,u:d.url,s:T[d.meta.kind]||''}})}).catch(function(){return []})}"
+              "function go(){var K=window.AppKit;if(K&&K.palette&&K.palette.addSource){K.palette.addSource(T.h,src,6);return true}return false}"
+              "if(!go())document.addEventListener('DOMContentLoaded',go,{once:true})})();") % json.dumps(lab, ensure_ascii=False)
+        PF_PAL.append("assets/pf-palette-%s.js" % hashlib.md5(js.encode()).hexdigest()[:8])
+        write(PF_PAL[0], js)
+    return PF_PAL[0]
+
+
 def build_apps_hub():
     """Merge the free-tools hub (site/apps) into the site: real header/footer, shared tokens/theme, sitemap entries."""
     ap_dir = os.path.join(ROOT, "apps")
@@ -2011,6 +2030,8 @@ def build_apps_hub():
                         if m_:
                             h1 = h1[:m_.end()] + btn_ + h1[m_.end():]
                             h1 = h1.replace("</body>", js_ + "</body>", 1)
+                    if "data-pf-pal" not in h1 and "</body>" in h1:   # ⌘K palette: + Articles from Pagefind (AppKit.palette.addSource, owned by site/apps)
+                        h1 = h1.replace("</body>", '<script defer data-pf-pal src="/%s"></script></body>' % pf_palette_asset(), 1)
                     if 'class="xhead" data-listen>' in h1 and "data-pagefind-body" not in h1:   # Pagefind: index the tool text only (kind = tool)
                         h1 = h1.replace('class="xhead" data-listen>', 'class="xhead" data-listen data-pagefind-body data-pagefind-meta="kind:tool">', 1).replace('class="xtra" data-listen>', 'class="xtra" data-listen data-pagefind-body>')
                     if h1 != h0:
