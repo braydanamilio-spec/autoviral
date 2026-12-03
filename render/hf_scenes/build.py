@@ -4,7 +4,7 @@ Usage: python3 hf_scenes/build.py long/<slug>.<lang>.json OUTDIR   -> OUTDIR/ind
 ALL scene types (title, stat, flow, points, compare, meter, quote, chapter) + the HUD are drawn here in ONE composition
 (one Chrome start-up, one render); extract.py cuts it per scene. PIL still draws subtitles + progress bar on top.
 Canvas 1920x1080 @24 fps; content lives in y 130..880 (PIL subtitle zone 900..1040 and HUD <110 stay clear).
-Text is NFC-normalised and set in Inter (Vietnamese/German/French/Portuguese diacritics shape correctly in Chrome)."""
+Text is NFC-normalised and set in bundled Be Vietnam Pro (Vietnamese/German/French/Portuguese diacritics shape correctly in Chrome)."""
 import html, json, os, shutil, sys, unicodedata
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import render_long as RL
@@ -29,9 +29,9 @@ def title_of(sc): return f'<div class="t a-t">{e(sc["title"])}</div>' if sc.get(
 def body(sc):
     v = sc["v"]; b = ""
     if v == "title":
-        for k, ln in enumerate(sc["lines"]): b += f'<div class="big a-big {"w" if k == 0 else "y"}" style="top:{290 + k * 160}px;font-size:{136 if k == 0 else 120}px">{e(ln)}</div>'
-        if sc.get("tag"): b += f'<div class="tag a-tag" style="top:{290 + len(sc["lines"]) * 160 + 30}px">{e(sc["tag"])}</div>'
-        b += '<div class="rib">' + "".join(f'<i class="a-rib" style="border-color:{COL[n % 4]};background:{COL[n % 4]}44"></i>' for n in range(20)) + "</div>"
+        for k, ln in enumerate(sc["lines"]): b += f'<div class="big a-big {"w" if k == 0 else "y"}" style="top:{310 + k * 160}px;font-size:{136 if k == 0 else 120}px">{e(ln)}</div>'
+        if sc.get("tag"): b += f'<div class="tag a-tag" style="top:{310 + len(sc["lines"]) * 160 + 35}px">{e(sc["tag"])}</div>'
+        for top in (190, 780): b += f'<div class="rib" style="top:{top}px">' + "".join(f'<i class="a-rib" style="border-color:{COL[n % 4]};background:{COL[n % 4]}44"></i>' for n in range(20)) + "</div>"
     elif v == "chapter":
         col = COL[sc["idx"] % 4]
         b += f'<div class="chn a-t" style="color:{col}">{sc["idx"] + 1:02d}</div><div class="chk a-tag" style="color:{col}">CHAPTER {sc["idx"] + 1} / {sc["n"]}</div>'
@@ -67,8 +67,9 @@ def body(sc):
         b += '<div class="vs a-card">VS</div>'
     elif v == "meter":
         col = NAMED.get(sc.get("color", "cyan"), "#22d3ee"); n = 40
-        segs = "".join(f'<i class="a-seg" data-on="{1 if (i + 1) * 100 / n <= sc["pct"] + 1.3 else 0}" style="background:{"#4ade80" if i < 24 else ("#facc15" if i < 34 else "#f85050")}"></i>' for i in range(n))
-        b += f'<div class="mlab a-t" style="color:{col}">{e(sc["label"])}</div><div class="mpan a-card" style="border-color:{col}"><div class="segs">{segs}</div>'
+        segs = "".join(f'<i class="a-seg" data-on="{1 if (i + 1) * 100 / n <= sc["pct"] + 1.3 else 0}" style="background:{"#15803d" if i < 24 else ("#a16207" if i < 34 else "#b91c1c")}"></i>' for i in range(n))
+        lab = sc["label"]; lab = lab[0] + lab[1:].lower() if lab.isupper() else lab
+        b += f'<div class="mlab a-t" style="color:{col}">{e(lab)}</div><div class="mpan a-card" style="border-color:{col}"><div class="segs">{segs}</div>'
         b += f'<div class="mpct" style="color:{col}" data-pct="{sc["pct"]}">0%</div></div>'
         if sc.get("caption"): b += f'<div class="cap a-tag" style="top:740px">{e(sc["caption"])}</div>'
     return b
@@ -79,27 +80,27 @@ html,body{margin:0;background:#0a0e1a}
  background:radial-gradient(ellipse 60% 50% at 50% 35%,#0e283e 0%,transparent 70%),radial-gradient(ellipse 40% 45% at 85% 85%,#221438 0%,transparent 70%),#0a0e1a}
 #stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#121a2e 2px,transparent 2px),linear-gradient(90deg,#121a2e 2px,transparent 2px);background-size:60px 60px}
 .slot{position:absolute;inset:0}
-.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;align-items:baseline;font:700 30px PlexMono,monospace;letter-spacing:1px}
+.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;align-items:baseline;font:800 30px BVP,sans-serif;letter-spacing:1px}
 .hs{color:#facc15;opacity:.85}.hch{color:#22d3ee;max-width:1100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:BVP,sans-serif;font-weight:700;font-size:28px}
 .hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
 .big{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.05;padding:0 130px}.w{color:#e6edf7}.y{color:#facc15}
-.tag{position:absolute;left:0;right:0;text-align:center;font:700 40px PlexMono,monospace;color:#22d3ee;letter-spacing:3px}
-.rib{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:16px}.rib i{width:70px;height:30px;border:2px solid;border-radius:8px;display:block}
+.tag{position:absolute;left:0;right:0;text-align:center;font:800 46px BVP,sans-serif;color:#22d3ee;letter-spacing:2px}
+.rib{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:16px}.rib i{width:70px;height:30px;border:2px solid;border-radius:8px;display:block}
 .t{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:900;font-size:62px;color:#facc15}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
-.chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:700 44px PlexMono,monospace;letter-spacing:6px}
+.chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:800 46px BVP,sans-serif;letter-spacing:4px}
 .cht{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
 .dots{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:18px}.dots i{width:56px;height:12px;border-radius:6px;display:block}
 .qcard{position:absolute;left:170px;right:170px;top:230px;height:580px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
-.qtag{position:absolute;left:60px;top:40px;font:700 34px PlexMono,monospace;color:#4ade80;letter-spacing:3px}
+.qtag{position:absolute;left:60px;top:40px;font:800 36px BVP,sans-serif;color:#4ade80;letter-spacing:2px}
 .qm{position:absolute;left:56px;top:70px;font:900 260px/1 BVP,serif;color:#facc15;opacity:.25}
-.qt{position:absolute;left:110px;right:110px;top:150px;bottom:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.2}
+.qt{position:absolute;left:110px;right:110px;top:150px;bottom:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;line-height:1.28}
 .scard{position:absolute;left:260px;right:260px;top:230px;height:400px;border:4px solid #22d3ee;border-radius:34px;background:linear-gradient(160deg,#22d3ee22,#0c1426 60%);box-shadow:0 0 60px #22d3ee22}
 .live{position:absolute;left:40px;top:30px;font:700 30px PlexMono,monospace;color:#4ade80}
 .sval{position:absolute;left:30px;right:30px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;color:#22d3ee;line-height:1.05;white-space:normal}
 .slab{position:absolute;left:260px;right:260px;top:670px;font:800 48px BVP,sans-serif;color:#facc15;line-height:1.25}
 .ssrc{position:absolute;left:0;right:0;top:830px;font:600 30px PlexMono,monospace;color:#5a6987}
-.node{position:absolute;top:290px;height:270px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:800;line-height:1.15}
+.node{position:absolute;top:290px;height:270px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:700;line-height:1.22}
 .node em{position:absolute;left:22px;top:-22px;font:700 30px PlexMono,monospace;font-style:normal;color:#0a0e1a;border-radius:12px;padding:4px 16px}
 .arr{position:absolute;top:422px;height:6px;background:#5a6987;border-radius:3px}
 .arr:after{content:"";position:absolute;right:-24px;top:-13px;border-left:26px solid #5a6987;border-top:16px solid transparent;border-bottom:16px solid transparent}
@@ -108,10 +109,10 @@ html,body{margin:0;background:#0a0e1a}
 .row b{flex:0 0 76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 40px BVP,sans-serif;color:#0a0e1a}
 .cmp{position:absolute;top:230px;width:840px;height:600px;border:4px solid;border-radius:30px;box-sizing:border-box;padding:36px 50px 30px;display:flex;flex-direction:column}
 .cmp h3{margin:0;font-size:58px;font-weight:900;text-align:center;line-height:1.1}
-.cmp ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.cmp li{display:flex;gap:24px;align-items:center;font-size:54px;font-weight:700;line-height:1.2;margin:0}
+.cmp ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.cmp li{display:flex;gap:24px;align-items:center;font-size:54px;font-weight:600;line-height:1.28;margin:0}
 .cmp u{text-decoration:none;font-weight:900;flex:0 0 56px}
 .vs{position:absolute;left:900px;top:490px;width:120px;height:120px;border-radius:50%;background:#0a0e1a;border:4px solid #5a6987;display:flex;align-items:center;justify-content:center;font:900 44px BVP,sans-serif;color:#e6edf7;z-index:5}
-.mlab{position:absolute;left:0;right:0;top:170px;text-align:center;font:700 70px PlexMono,monospace}
+.mlab{position:absolute;left:0;right:0;top:160px;text-align:center;font:800 76px BVP,sans-serif}
 .mpan{position:absolute;left:160px;right:160px;top:300px;height:400px;border:4px solid;border-radius:32px;background:#0c1426}
 .segs{position:absolute;left:40px;right:40px;top:50px;height:150px;display:flex;gap:8px}.segs i{flex:1;border-radius:6px;display:block;opacity:.12}
 .mpct{position:absolute;left:0;right:0;top:225px;text-align:center;font:900 130px BVP,sans-serif}

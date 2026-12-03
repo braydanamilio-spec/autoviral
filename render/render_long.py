@@ -258,6 +258,10 @@ def flatten(S):
         for sc in ch["scenes"]: items.append(dict(sc, ch=ci, cn=cn, nch=n))
     return items
 
+def _hf_subfont():   # opt-in HF path only: subtitles in the same bundled Be Vietnam Pro as the HyperFrames layer (Liberation on the runner misreads tone marks)
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "fonts", "BeVietnamPro-Bold.ttf")
+    return ImageFont.truetype(p, 44) if os.path.exists(p) else font(44, True)
+
 HF_VIDEO = os.environ.get("HF_VIDEO")     # opt-in A/B: full-length HyperFrames mp4 built with the same durations (hf_scenes/build.py --durs)
 _hf = {"p": None, "last": None}
 def hf_base(frac, ticks):
@@ -389,7 +393,7 @@ def render_full(src, outdir, audio_only=False):
                                 "-pix_fmt", "yuv420p", "-g", str(FPS * 2), seg], stdin=subprocess.PIPE)
         for i in idxs:
             sc = items[i]; dur = durs[i]; nfr = int(round(dur * FPS))
-            kf = font(44, True); kz = (ZONES["sub"][0], ZONES["sub"][1] - 6, ZONES["sub"][2], ZONES["sub"][3] + 6)
+            kf = _hf_subfont() if HF_VIDEO else font(44, True); kz = (ZONES["sub"][0], ZONES["sub"][1] - 6, ZONES["sub"][2], ZONES["sub"][3] + 6)
             wt = _words_for(i, sc["say"]) if sc["say"] else None
             if sc["say"] and not wt: wt = karaoke.even_words(sc["say"], 0.15, max(0.5, dur - PAD))   # silent draft only
             cs = karaoke.cues(wt, kf, W - 2 * MX - 140, dur) if wt else []

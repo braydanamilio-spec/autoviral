@@ -89,15 +89,17 @@ def code(sc, sid, t0):
 # ---------------- tokens + context window ----------------
 def tokens(sc, sid, t0):
     toks = sc["tokens"]  # [[text, id], ...] from a real tokenizer (see sample.json / tok.py)
-    h = f'<div class="tk-title a-in">{e(sc["title"])}</div><div class="tk-src a-in">{e(sc.get("sentence", ""))}</div><div class="chips' + (' big' if sc.get('no_window') else '') + '">'
+    nw = sc.get("no_window"); n = len(toks); cs = 104 if n <= 5 else 88 if n <= 8 else 72 if n <= 12 else 60   # chips sized so they stay in 2-3 rows inside y 310..880
+    cen = " cen" if nw else ""
+    h = f'<div class="tk-title a-in{cen}">{e(sc["title"])}</div><div class="tk-src a-in{cen}">{e(sc.get("sentence", ""))}</div><div class="chips' + (f' big" style="--cs:{cs}px;--ci:{max(28, cs * 0.36):.0f}px' if nw else '') + '">'
     for i, (t, tid) in enumerate(toks):
         col = PAL[i % len(PAL)]
         h += f'<div class="chip" style="border-color:{col};background:{col}22"><b>{e(t.replace(" ", "·"))}</b><i style="color:{col}">{tid}</i></div>'
     h += f'</div><div class="tk-count a-in"><span class="tkn" data-n="{len(toks)}">0</span> token · {e(sc.get("tokenizer", ""))}</div>'
     if sc.get("no_window"): return h, f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}+k*.08));
- const ch=q('.chip'),D={sc.get('_dur',5.0)};ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.35,ease:'back.out(2)'}},{t0}+.4+k*(D*.6/ch.length)));
- const tk=document.querySelector(s+' .tkn');ch.forEach((el,k)=>{{const o={{v:k}};tl.to(o,{{v:k+1,duration:.05,onUpdate:()=>{{tk.textContent=Math.round(o.v)}}}},{t0}+.4+k*(D*.6/ch.length))}});}})();"""
+ const ch=q('.chip'),D={sc.get('_dur',5.0)};ch.forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:30,scale:.8}},{{autoAlpha:1,y:0,scale:1,duration:.35,ease:'back.out(2)'}},{t0}+.4+k*(Math.min(2.2,D*.6)/ch.length)));
+ const tk=document.querySelector(s+' .tkn');ch.forEach((el,k)=>{{const o={{v:k}};tl.to(o,{{v:k+1,duration:.05,onUpdate:()=>{{tk.textContent=Math.round(o.v)}}}},{t0}+.4+k*(Math.min(2.2,D*.6)/ch.length))}});}})();"""
     cap = sc.get("window", 27); fill = cap + 8
     h += f'<div class="cw-lab a-in">{icon("layers", 36, "#22d3ee")}<span>{e(sc.get("window_label", "Cửa sổ ngữ cảnh"))}</span></div><div class="cw"><div class="strip">'
     for k in range(fill): h += f'<i style="background:{PAL[k % len(PAL)]}"></i>'
@@ -121,7 +123,7 @@ html,body{margin:0;background:#0a0e1a}
  background:radial-gradient(ellipse 60% 50% at 50% 35%,#0e283e 0%,transparent 70%),radial-gradient(ellipse 40% 45% at 85% 85%,#221438 0%,transparent 70%),#0a0e1a}
 #stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#121a2e 2px,transparent 2px),linear-gradient(90deg,#121a2e 2px,transparent 2px);background-size:60px 60px}
 .slot{position:absolute;inset:0}.cam{position:absolute;inset:0;transform-origin:50% 50%}
-.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;font:700 30px PlexMono,monospace}.hs{color:#facc15}.hch{color:#22d3ee;font-family:BVP,sans-serif;font-size:28px}
+.hud{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;font:800 30px BVP,sans-serif}.hs{color:#facc15}.hch{color:#22d3ee;font-family:BVP,sans-serif;font-size:28px}
 .hl{position:absolute;left:90px;right:90px;top:90px;height:2px;background:#1a2640}
 .src{position:absolute;left:130px;top:254px;font:600 30px BVP,sans-serif;color:#7c8aa8}
 .sub{position:absolute;left:0;right:0;top:930px;text-align:center}.sub span{display:inline-block;background:#060912;border:2px solid #16203a;border-radius:14px;padding:8px 26px;font:700 44px BVP,sans-serif}
@@ -136,7 +138,7 @@ html,body{margin:0;background:#0a0e1a}
 .ch-track{position:absolute;border-radius:14px;background:#141e36}
 .ch-bar{position:absolute;border-radius:14px;box-shadow:0 0 30px #22d3ee33}
 .ch-val{position:absolute;display:flex;align-items:center;font:900 52px BVP,sans-serif}
-.ch-unit{position:absolute;right:110px;top:250px;font:700 30px PlexMono,monospace;color:#7c8aa8}
+.ch-unit{position:absolute;right:110px;top:250px;font:700 30px BVP,sans-serif;color:#7c8aa8}
 /* code */
 .win{position:absolute;left:90px;top:250px;width:1020px;height:610px;border:3px solid #1f2d4d;border-radius:24px;background:#0b1122;overflow:hidden}
 .bar{height:58px;background:#111a30;display:flex;align-items:center;gap:12px;padding:0 24px;font:700 30px PlexMono,monospace;color:#7c8aa8}
@@ -151,7 +153,7 @@ html,body{margin:0;background:#0a0e1a}
 .outl{margin:26px 40px 0;text-align:center;font:700 38px/1.3 BVP,sans-serif;color:#e6edf7}
 /* tokens */
 .tk-src{position:absolute;left:110px;top:225px;font:600 36px BVP,sans-serif;color:#9aa8c4}
-.chips{position:absolute;left:110px;right:110px;top:290px;display:flex;flex-wrap:wrap;gap:16px}.chips.big{top:300px;bottom:220px;justify-content:center;align-content:center;gap:26px}.chips.big .chip{padding:18px 30px;border-width:4px;border-radius:24px}.chips.big .chip b{font-size:104px}.chips.big .chip i{font-size:36px}
+.chips{position:absolute;left:110px;right:110px;top:290px;display:flex;flex-wrap:wrap;gap:16px}.chips.big{top:310px;bottom:200px;justify-content:center;align-content:center;gap:26px}.chips.big .chip{padding:18px 30px;border-width:4px;border-radius:24px}.chips.big .chip b{font-size:var(--cs)}.chips.big .chip i{font-size:var(--ci)}.cen{left:0!important;right:0;text-align:center}.tk-src.cen{top:235px}
 .chip{border:3px solid;border-radius:16px;padding:10px 18px;display:flex;flex-direction:column;align-items:center;min-width:60px}
 .chip b{font:800 44px BVP,sans-serif;white-space:pre}.chip i{font:700 28px PlexMono,monospace;font-style:normal;margin-top:4px}
 .tk-count{position:absolute;right:110px;top:160px;font:700 34px PlexMono,monospace;color:#7c8aa8}.tkn{font:900 64px BVP,sans-serif;color:#22d3ee}
@@ -296,12 +298,12 @@ def chat(sc, sid, t0):
 
 T.update({"tokgroups": tokgroups, "donut": donut, "line": line, "stack": stack, "chat": chat})
 CSS += """
-.tg{position:absolute;left:110px;right:110px;top:300px;display:flex;flex-direction:column;gap:10px}
-.tgr{display:flex;align-items:center;gap:30px;border:2px solid #1f2d4d;border-radius:20px;background:#0c1426cc;padding:6px 26px;height:76px;box-sizing:border-box}
-.tgw{flex:0 0 440px;font:800 38px PlexMono,monospace;white-space:nowrap;overflow:hidden}.tgc{flex:1;display:flex;gap:12px;flex-wrap:nowrap}.tgn{font:900 60px BVP,sans-serif;width:90px;text-align:right}
-.chip.sm{padding:2px 12px}.chip.sm b{font-size:32px}.chip.sm i{font-size:28px}
+.tg{position:absolute;left:110px;right:110px;top:300px;display:flex;flex-direction:column;gap:9px}
+.tgr{display:flex;align-items:center;gap:30px;border:2px solid #1f2d4d;border-radius:20px;background:#0c1426cc;padding:4px 26px;height:86px;box-sizing:border-box}
+.tgw{flex:0 0 420px;font:800 40px BVP,sans-serif;white-space:nowrap;overflow:hidden}.tgc{flex:1;display:flex;gap:14px;flex-wrap:nowrap;justify-content:center}.tgn{font:900 60px BVP,sans-serif;width:90px;text-align:right}
+.chip.sm{padding:2px 16px;min-width:70px}.chip.sm b{font-size:36px;line-height:1.1}.chip.sm i{font-size:26px;line-height:1.1;margin-top:0}
 .dn{position:absolute;left:170px;top:230px;width:600px;height:600px}.dn-c{position:absolute;left:170px;top:230px;width:600px;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.dn-c b{font:900 110px BVP,sans-serif}.dn-c span{font:700 30px PlexMono,monospace;color:#7c8aa8}
+.dn-c b{font:900 110px BVP,sans-serif}.dn-c span{font:700 30px BVP,sans-serif;color:#7c8aa8}
 .lg{position:absolute;left:880px;right:110px;top:300px;display:flex;flex-direction:column;gap:30px}.lgi{display:flex;align-items:center;gap:24px;font:700 46px BVP,sans-serif}
 .lgi i{width:36px;height:36px;border-radius:10px;display:block;flex:0 0 36px}.lgi span{flex:1}.lgi b{font:900 56px BVP,sans-serif}
 .dn-cap{position:absolute;left:880px;right:110px;top:690px;font:800 40px/1.3 BVP,sans-serif;color:#facc15}
@@ -323,6 +325,6 @@ CSS += """
 .comp b{width:46px;height:46px;border-radius:50%;background:#e6edf7;color:#171717;display:flex;align-items:center;justify-content:center;font-size:28px}
 .pay{position:absolute;left:1230px;right:110px;top:250px;height:610px;border:3px dashed #facc15;border-radius:22px;background:#0c1426;padding:24px}
 .pt{display:flex;align-items:center;gap:12px;font:800 32px BVP,sans-serif;color:#facc15}.pl2{margin-top:22px;display:flex;flex-direction:column;gap:12px}
-.pi{font:600 30px PlexMono,monospace;border-left:6px solid #22d3ee;background:#22d3ee14;padding:8px 14px;border-radius:6px;white-space:nowrap;overflow:hidden}.pi.ai{border-color:#4ade80;background:#4ade8014}
+.pi{font:600 30px BVP,sans-serif;border-left:6px solid #22d3ee;background:#22d3ee14;padding:8px 14px;border-radius:6px;white-space:nowrap;overflow:hidden}.pi.ai{border-color:#4ade80;background:#4ade8014}
 .pn{position:absolute;left:24px;right:24px;bottom:22px;font:700 30px BVP,sans-serif;color:#9aa8c4}.pc{font:900 64px BVP,sans-serif;color:#facc15}
 """
