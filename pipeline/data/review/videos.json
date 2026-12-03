@@ -1,19 +1,20 @@
 {
  "schema": 1,
- "updated": "2026-12-03T11:15:23Z",
+ "updated": "2026-12-03T11:27:59Z",
  "items": [
   {
    "id": "context-windows.vi",
    "slug": "context-windows",
    "lang": "vi",
    "title": "Cửa sổ ngữ cảnh AI thực sự hoạt động thế nào (và vì sao chat của bạn tệ dần)",
-   "stage": "qc_failed",
-   "run_id": "47012391478",
+   "stage": "final_review",
+   "run_id": 47089424243,
    "qc": {
     "post": {
-     "score": 87.1,
-     "pass": false,
-     "critical": null
+     "score": 96.7,
+     "pass": true,
+     "critical": 0,
+     "incomplete": false
     }
    },
    "post": {
@@ -24,9 +25,10 @@
     "links_ok": 7,
     "links_dropped": 0,
     "example": true,
-    "updated": "2026-12-03T04:50:40Z"
+    "updated": "2026-12-03T04:50:40Z",
+    "note": "example draft from old run 47012391478: regenerate with video-post.yml run_id=47089424243"
    },
-   "updated": "2026-12-03T04:50:40Z"
+   "updated": "2026-12-03T11:27:59Z"
   },
   {
    "id": "tokens.vi",
