@@ -54,7 +54,7 @@ def mix_checks(mp4, dur):
     if not os.path.exists(sc): return None
     try: import numpy as np
     except Exception: return [], [], [], "numpy not installed (needed for the audio-mix checks)", {}
-    rep = json.load(open(sc)); chk, crit, fixes, meas = [], [], [], {"sound": {k: rep.get(k) for k in ("lang", "variant", "duck_depth_db", "voice_to_bed_ratio_db", "min_margin_db", "sfx_count", "sfx_dropped")}}
+    rep = json.load(open(sc)); chk, crit, fixes, meas = [], [], [], {"sound": {k: rep.get(k) for k in ("lang", "variant", "duck_depth_db", "voice_to_bed_ratio_db", "min_margin_db", "sfx_count", "sfx_dropped", "harshness_db")}}
     SRQ = 22050
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vn", "-ac", "1", "-ar", str(SRQ), "-f", "f32le", "-"], capture_output=True)
     x = np.frombuffer(r.stdout, dtype="<f4")
@@ -84,6 +84,20 @@ def mix_checks(mp4, dur):
     over = sum(1 for a, b in wins if b > a and float(db[a:b].max()) > gmax + 0.5)    # an SFX window must never create a new loudest peak
     chk.append(("SFX >= 12 dB under local speech (stems) and no event window above the speech peak (mp4)", lin(mm, 12, 6) * (1.0 if over == 0 else 0.0), "min margin %s dB, %d window(s) louder than the speech peak" % (mm, over)))
     if mm < 6 or over: crit.append("SFX overlaps speech peaks (margin %s dB, %d event windows above speech)" % (mm, over))
+    # 3b harshness (owner 2026-12-03 "transitions not pleasant"): SFX 3-8 kHz power vs speech 3-8 kHz power; sidecar (stems) + mp4 re-measure in the SFX windows (SFX sit in pauses)
+    hs = rep.get("harshness_db"); hm = None
+    if evs:
+        X = np.fft.rfft(x.astype("float64")); fq = np.fft.rfftfreq(len(x), 1.0 / SRQ); X[(fq < 3000) | (fq > 8000)] = 0; xb = np.fft.irfft(X, len(x)); del X
+        bdb = _frames_db(xb, SRQ); pw = lambda v: 10 * np.log10(np.mean(10 ** (v / 10)) + 1e-15)      # mean power, like the mixer's stem metric
+        spb = pw(bdb[:len(sp)][sp[:len(bdb)]]) if sp.any() else -90.0
+        wins_b = [bdb[int(e["t"] * 100):int((e["t"] + 0.37) * 100)] for e in evs]                     # frames fully inside each SFX (they sit in pauses)
+        wins_b = [w for w in wins_b if len(w)]
+        hm = max(pw(w) for w in wins_b) - spb if wins_b else None
+    meas["harshness_db"] = hs; meas["harshness_mp4_db"] = None if hm is None else round(hm, 1)
+    worst = max([v for v in (hs, hm) if v is not None] or [-99.0])
+    chk.append(("SFX harshness (3-8 kHz vs speech) <= -15 dB", lin(worst, -15, -10), "stems %s dB, mp4 %s dB" % (hs, meas["harshness_mp4_db"])))
+    if worst > -10: crit.append("SFX too harsh: 3-8 kHz energy %.1f dB vs speech (limit -15)" % worst)
+    elif worst > -15: fixes.append("[audio_mix] SFX harshness %.1f dB > -15: lower SFX high band (low-pass) or level" % worst)
     # 4 density: not fatiguing
     n = len(evs); per = dur / max(1, n)
     chk.append(("SFX density <= 1 per 2.5 s on average", 1.0 if per >= 2.5 else lin(per, 2.5, 1.2), "%d events, %.1f s apart" % (n, per)))
@@ -389,6 +403,52 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
                 got = _hud(hud); out.append({"t": round(t, 1), "expected": best, "got": got, "cer": edit_distance(best, got) / max(1, len(best))})
     return out
 
+def _fold(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c)).replace("đ", "d")
+
+def script_vocab(S):
+    """Every word the script puts on screen or says (NFC, lower) -> exact set + fold map (diacritics stripped -> exact forms)."""
+    import unicodedata
+    out = []
+    def walk(v, k=""):
+        if isinstance(v, str) and k not in ("v", "src", "color", "beats", "logo", "icon", "url"): out.append(v)
+        elif isinstance(v, list): [walk(x, k) for x in v]
+        elif isinstance(v, dict): [walk(x, kk) for kk, x in v.items()]
+    walk({k: v for k, v in (S or {}).items() if k not in ("sources", "disclosure", "thumb")})
+    ex = {unicodedata.normalize("NFC", w.lower()) for t in out for w in re.findall(r"[^\W\d_]+", t)}
+    fm = {}
+    for w in ex: fm.setdefault(_fold(w), set()).add(w)
+    return ex, fm
+
+def match_ocr(txt, ex, fm, t):
+    """-> (ok count, [(t, ocr word, script word)] diacritic mismatches, [(t, joined)] stray-glyph joins)."""
+    import unicodedata
+    txt = unicodedata.normalize("NFC", txt.lower()); ok, bad, stray = 0, [], []
+    for m in re.finditer(r"([^\W\d_]+)['’`´]([^\W\d_]+)", txt):
+        if m.group(1) in ex and m.group(2) in ex: stray.append((t, m.group(0)))
+    for wd in re.findall(r"[^\W\d_]{3,}", txt):
+        if wd in ex: ok += 1
+        elif _fold(wd) in fm: bad.append((t, wd, sorted(fm[_fold(wd)])[0]))
+    return ok, bad, stray
+
+def ocr_cards(path, dur, w, S, n=24):
+    """OCR the card/content zone on n evenly spaced frames and compare every OCR word with the script's own words:
+    exact match = ok; same letters but different diacritics/accents = glyph error; letter'letter joins of two script
+    words = stray glyph. Words the script never uses are OCR noise and ignored. None if tesseract is missing."""
+    import shutil, unicodedata
+    if not shutil.which("tesseract") or not S: return None
+    from PIL import Image
+    tl = {"vi": "vie", "pt-BR": "por", "de": "deu", "fr": "fra", "en": "eng"}.get(S.get("lang", "en"), "eng"); sx = w / 1920.0
+    ex, fm = script_vocab(S); ok, bad, stray = 0, [], []
+    with tempfile.TemporaryDirectory() as td:
+        for k in range(n):
+            t = dur * (k + 0.5) / n; p = grab(path, t, os.path.join(td, "c%d.png" % k))
+            if not p: continue
+            im = Image.open(p).convert("L").crop(tuple(int(v * sx) for v in (90, 90, 1830, 880))); im = im.resize((im.width * 2, im.height * 2)); q = os.path.join(td, "z.png"); im.save(q)
+            o, b_, s_ = match_ocr(run(["tesseract", q, "stdout", "-l", tl, "--psm", "11"]).stdout, ex, fm, round(t, 1)); ok += o; bad += b_; stray += s_
+    return {"ok": ok, "bad": bad, "stray": stray, "fidelity": ok / float(max(1, ok + len(bad)))}
+
 # ---------------------------------------------------------------- main evaluation
 def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="small", do_asr=True, short=False, threshold=THRESHOLD, frames=40):
     S = json.load(open(script, encoding="utf-8")) if script and os.path.exists(script) else None
@@ -527,6 +587,14 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
             bad_o = [x for x in og if x["cer"] > 0.2]; meas["ocr_checked"] = len(og)
             c.add("HUD/subtitle glyphs read back correctly (OCR CER <= 20%)", 2, 1 - len(bad_o) / max(1, len(og)), "%d/%d regions off" % (len(bad_o), len(og)))
             if bad_o: fix("visual", "OCR does not read the on-screen text (stray marks / broken diacritics, e.g. %s): fix font/glyph fallback" % [(x["t"], x["expected"][:30], x["got"][:30]) for x in bad_o][:3])
+        oc = ocr_cards(mp4, dur, w, S)
+        if oc is None: c.skip("on-screen card text matches the script (OCR)", 3, "tesseract not installed" if S else "no --script")
+        else:
+            meas["card_ocr"] = {"ok": oc["ok"], "bad": len(oc["bad"]), "stray": len(oc["stray"]), "fidelity": round(oc["fidelity"], 3)}
+            c.add("on-screen card text matches the script exactly (OCR, diacritics included)", 3, 0 if oc["stray"] else lin(oc["fidelity"], 0.95, 0.80), "%.0f%% of %d words" % (100 * oc["fidelity"], oc["ok"] + len(oc["bad"])))
+            if oc["stray"] or (oc["ok"] + len(oc["bad"]) >= 15 and oc["fidelity"] < 0.85):
+                critical.append("on-screen text differs from the script (OCR): %s" % (["stray glyph %r at t=%s" % (x[1], x[0]) for x in oc["stray"][:4]] + ["%r for %r at t=%s" % (b_, e_, t_) for t_, b_, e_ in oc["bad"][:4]]))
+            elif oc["bad"]: fix("visual", "OCR read words with different diacritics than the script (check font glyphs): %s" % oc["bad"][:6])
     except Exception as e: c.skip("visual quality", 28, "frame analysis failed: %r" % e)
 
     c = crit["pacing"]

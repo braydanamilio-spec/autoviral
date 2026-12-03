@@ -4,6 +4,7 @@ import json, os, subprocess, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import qc_pre, qc_post
+GOOD = os.path.join(ROOT, "render", "long", "context-windows.vi.json")
 
 def good_script():
     say = lambda t: t
@@ -46,6 +47,29 @@ class Pre(unittest.TestCase):
         self.assertLess(r["score"], base["score"]); self.assertIn("[depth/judge] thin", r["fixes"])
 
 def ff(args): subprocess.run(["ffmpeg", "-v", "error", "-y"] + args, check=True)
+
+class Spelling(unittest.TestCase):
+    def syl(self, w): return qc_pre.vi_syllable_ok(w)
+    def test_vi_syllables(self):
+        for w in ("người", "nghiêng", "khuya", "giữa", "hòa", "hoà", "cát", "ước", "quyển"): self.assertTrue(self.syl(w), w)
+        for w in ("càt", "nghe̛", "sốố", "ngưòói", "tràp", "xyz"): self.assertFalse(self.syl(w), w)
+    def test_stray_and_bad_syllable_are_critical(self):
+        c, s = qc_pre.spelling_issues("Cuốn sổ'nháp trở'nên chật", "vi", set()); self.assertEqual(len([x for x in c if x[0] == "stray glyph"]), 2)
+        c, s = qc_pre.spelling_issues("Mô hìnhh đọc tòan bộ", "vi", set()); self.assertTrue(any(x[1] == "hìnhh" for x in c))
+        c, s = qc_pre.spelling_issues("Gửi token qua API", "vi", {"token"}); self.assertEqual(c, []); self.assertEqual(s, [])
+        c, s = qc_pre.spelling_issues("it's the user's turn, l'IA", "en", None); self.assertEqual(c, [])
+    def write(self, mut):
+        S = json.load(open(GOOD, encoding="utf-8")); mut(S); p = os.path.join(tempfile.mkdtemp(), "t.vi.json"); json.dump(S, open(p, "w", encoding="utf-8"), ensure_ascii=False); return qc_pre.evaluate(p)
+    def test_script_typo_is_critical(self):
+        def m(S): S["chapters"][1]["scenes"][0]["text"] = "Mô hình khôngg có trạng thái."
+        r = self.write(m); self.assertTrue(any(c.startswith("spelling") for c in r["critical"]))
+    def test_chart_rules(self):
+        def m(S): S["chapters"][1]["scenes"].append({"v": "chart", "say": "So sánh.", "bars": [{"label": "A", "value": 5}, {"label": "B", "value": 9}], "y_min": 4})
+        r = self.write(m); self.assertTrue(any("chart values without a source" in c for c in r["critical"])); self.assertTrue(any("axis does not start at 0" in c for c in r["critical"]))
+    def test_missing_logo_is_fix(self):
+        def m(S): S["chapters"][1]["scenes"][0]["say"] += " ChatGPT cũng vậy."
+        r = self.write(m); self.assertTrue(any("chatgpt" in f for f in r["fixes"]) or os.path.exists(os.path.join(qc_pre.LOGO_DIR, "chatgpt.svg")))
+
 
 class Post(unittest.TestCase):
     @classmethod
@@ -95,6 +119,10 @@ class Post(unittest.TestCase):
         ff(["-f", "lavfi", "-i", "color=c=black:s=1920x1080:r=24:d=4", "-vf", "drawbox=x=0:y=0:w=iw:h=ih:color=white:t=fill:enable='lt(mod(t,1),0.5)'", "-c:v", "libx264", "-pix_fmt", "yuv420p", q])
         P = qc_post.pacing(q, 1920, 1080); c = qc_post.Crit("pacing"); crit = []; fx = []
         qc_post.pace_checks(c, P, crit, lambda k, m: fx.append(m), {}); self.assertGreaterEqual(len(P["cuts"]), 6); self.assertTrue(any("jerky" in m for m in fx))
+    def test_card_ocr_matching(self):
+        ex, fm = qc_post.script_vocab({"lang": "vi", "chapters": [{"title": "Cuốn sổ nháp", "scenes": [{"v": "quote", "text": "Mọi thứ trở nên chậm", "say": "x."}]}]})
+        ok, bad, stray = qc_post.match_ocr("Cuốn sổ'nháp\nMọi thu trở nên chậm ~~ zzq", ex, fm, 1.0)
+        self.assertEqual([x[1] for x in stray], ["sổ'nháp"]); self.assertEqual(bad, [(1.0, "thu", "thứ")]); self.assertEqual(ok, 6)   # cuốn nháp mọi trở nên chậm
     def test_lin(self): self.assertEqual(qc_post.lin(0.1, 0.1, 0.25), 1); self.assertEqual(qc_post.lin(0.4, 0.1, 0.25), 0)
 
 
@@ -106,24 +134,25 @@ class SoundMix(unittest.TestCase):
         except Exception: raise unittest.SkipTest("numpy missing")
         sys.path.insert(0, os.path.join(ROOT, "render", "sound")); import mix, synth
         cls.td = tempfile.mkdtemp(); sr = synth.SR; rng = np.random.default_rng(3); t = np.arange(int(24 * sr)) / sr
-        env = (np.sin(2 * np.pi * 3.1 * t) > -0.3) * (np.sin(2 * np.pi * 0.21 * t) > -0.6); v = synth.lowpass(rng.standard_normal(len(t)), 3000) * env * 0.12
+        env = (np.sin(2 * np.pi * 3.1 * t) > -0.3) * ((t % 6.0) < 5.2); v = synth.lowpass(rng.standard_normal(len(t)), 3000) * env * 0.12   # 0.8-s pause before every 6-s "scene"
         wav = os.path.join(cls.td, "v.wav"); synth.to_wav(wav, v); cls.mp4 = os.path.join(cls.td, "t.en.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=320x180:r=2:d=24", "-i", wav, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", cls.mp4], check=True)
-        items = [{"v": "title"}, {"v": "stat"}, {"v": "points", "items": [1, 2, 3]}, {"v": "quote"}]
+        items = [{"v": "title"}, {"v": "chapter"}, {"v": "stat"}, {"v": "chapter"}]
         cls.rep = mix.apply_to_video(cls.mp4, mix.events_from_scenes(items, [0, 6, 12, 18]), "en")
         cls.dur = float(qc_post.probe(cls.mp4)["format"]["duration"])
     def test_mix_passes(self):
         chk, crit, fixes, why, meas = qc_post.mix_checks(self.mp4, self.dur)
         self.assertIsNone(why); self.assertEqual(crit, [], crit); self.assertTrue(all(f >= 0.99 for _n, f, _t in chk), chk)
         self.assertLessEqual(self.rep["final"]["tp"], -1.5); self.assertAlmostEqual(self.rep["final"]["lufs"], -16.0, delta=0.7)
+        self.assertEqual(self.rep["sfx_count"], 2); self.assertLessEqual(self.rep["harshness_db"], -15); self.assertLessEqual(meas["harshness_mp4_db"], -15)
     def test_voice_only_has_no_mix_checks(self):
         self.assertIsNone(qc_post.mix_checks(os.path.join(self.td, "none.mp4"), 10))
     def test_tampered_sidecar_fails(self):
-        sc = os.path.splitext(self.mp4)[0] + ".sound.json"; good = json.load(open(sc)); bad = dict(good, duck_depth_db=-1.0, min_margin_db=3.0, voice_to_bed_ratio_db=6.0)
+        sc = os.path.splitext(self.mp4)[0] + ".sound.json"; good = json.load(open(sc)); bad = dict(good, duck_depth_db=-1.0, min_margin_db=3.0, voice_to_bed_ratio_db=6.0, harshness_db=-4.0)
         json.dump(bad, open(sc, "w"))
         try:
             chk, crit, *_ = qc_post.mix_checks(self.mp4, self.dur)
-            self.assertTrue(any("not ducked" in c for c in crit)); self.assertTrue(any("overlaps speech" in c for c in crit)); self.assertTrue(any("ratio" in c for c in crit))
+            self.assertTrue(any("not ducked" in c for c in crit)); self.assertTrue(any("overlaps speech" in c for c in crit)); self.assertTrue(any("ratio" in c for c in crit)); self.assertTrue(any("harsh" in c for c in crit))
         finally: json.dump(good, open(sc, "w"))
 
 if __name__ == "__main__":

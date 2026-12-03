@@ -12,15 +12,17 @@ Exit code 0 = pass, 1 = `qc_failed`. Both write a JSON (`--json`) and a GitHub s
 ## PRE rubric (100) — mapping of CONTENT-STANDARD /14
 | key | pts | CONTENT-STANDARD item | deterministic checks (code) | LLM judge (`prompts/qc-judge.md`) |
 |---|---|---|---|---|
-| new_value | 15 | 1 New value / 5 Actionable | `value_types` >= 2 declared and visible in scene templates (compare/meter/stat/code/pitfall words); own evidence | is it really new, not a rewrite |
-| depth | 12 | 2 Depth layers | plain intro first; marked expert layer (chapter "Go deeper"/`layer:"expert"`) after the first 35% | does a veteran learn something |
-| sources | 15 | 3 Verifiable | `sources[]` >= 3 with https + `verified` date, >= 2 primary hosts, every number-bearing scene has `src` | claims actually match the sources |
-| hook | 12 | story hook | first sentence <= ~1.5x the words of 3 s, hook device (question/number/contradiction), first scene has real text, no greeting | does it create tension |
-| structure | 10 | formats §2 | duration 5-8 min (long), 28-45 scenes, 4-8 chapters, no scene > 24 s or < 2.5 s, ends with recap + action | pacing, payoff |
-| variety | 10 | Variety rule | `format` in `pipeline/gates.py FORMATS`, not in last 3; scene-template sequence not >85% equal to >= 2 of last 10 scripts; opening not repeated; no template x3 in a row (reuses gates.py constants) | rhythm differs |
-| language | 8 | tone/locale | stopword ratio proves the locale (gates.py), vi diacritics, avg sentence <= 18 / max 32 words, final punctuation, no placeholder, no AI filler | native, natural |
-| scene_purpose | 10 | Top-1 bar for video | no stock keys (`stock`, `bg_video`, `broll`, `pexels`...) = critical; every scene has on-screen content; known templates; visual diversity; stat numbers spoken | each visual adds something |
-| compliance | 8 | 6 Honest, CLAUDE.md | AI disclosure (`disclosure` or spoken/meta), banned/financial phrases (critical), clickbait, series/ep/title/thumb | honest limits |
+| new_value | 13 | 1 New value / 5 Actionable | `value_types` >= 2 declared and visible in scene templates (compare/meter/stat/code/pitfall words); own evidence | is it really new, not a rewrite |
+| depth | 10 | 2 Depth layers | plain intro first; marked expert layer (chapter "Go deeper"/`layer:"expert"`) after the first 35% | does a veteran learn something |
+| sources | 14 | 3 Verifiable | `sources[]` >= 3 with https + `verified` date, >= 2 primary hosts, every number-bearing scene has `src` | claims actually match the sources |
+| hook | 10 | story hook | first sentence <= ~1.5x the words of 3 s, hook device (question/number/contradiction), first scene has real text, no greeting | does it create tension |
+| structure | 9 | formats §2 | duration 5-8 min (long), 28-45 scenes, 4-8 chapters, no scene > 24 s or < 2.5 s, ends with recap + action | pacing, payoff |
+| variety | 8 | Variety rule | `format` in `pipeline/gates.py FORMATS`, not in last 3; scene-template sequence not >85% equal to >= 2 of last 10 scripts; opening not repeated; no template x3 in a row (reuses gates.py constants) | rhythm differs |
+| language | 7 | tone/locale | stopword ratio proves the locale (gates.py), vi diacritics, avg sentence <= 18 / max 32 words, final punctuation, no placeholder, no AI filler | native, natural |
+| scene_purpose | 9 | Top-1 bar for video | no stock keys (`stock`, `bg_video`, `broll`, `pexels`...) = critical; every scene has on-screen content; known templates; visual diversity; stat numbers spoken | each visual adds something |
+| compliance | 6 | 6 Honest, CLAUDE.md | AI disclosure (`disclosure` or spoken/meta), banned/financial phrases (critical), clickbait, series/ep/title/thumb | honest limits |
+| spelling | 8 | owner: correct spelling & grammar | every on-screen string (title, series, chapter titles, all card fields) and every narration line (= subtitles). vi: each syllable must be well-formed (onset + rhyme, one tone, -c/-ch/-p/-t only with sắc/nặng); ASCII words not in `scripts/qc_data/vi_allow.txt` are soft fixes. All langs: letter'letter stray glyphs (except normal en/fr/pt elisions) = **critical**; doubled words, spacing, brackets = soft. Real-word errors (wrong but valid syllable, grammar) are the LLM judge's job: any judge spelling error is critical | |
+| visual_facts | 6 | owner: correct logos & charts | each product named (PRODUCTS map in qc_pre.py) needs `assets/brand-logos/<key>.svg/png` recorded in `SOURCES.md` (fix); a scene `logo` key pointing to a missing file = **critical**; chart scenes (`bars`/`data`/`series` of {label,value}) need scene.src or per-value src (**critical**), axis `y_min`/`axis.min` must be 0 (**critical**), meter pct 0-100 | |
 
 Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,verified,claim}]`, `disclosure`, scene `src`, scene `layer:"expert"`. They are metadata only: `render_long.py` ignores them.
 **Critical fails** (block regardless of score): no verifiable sources, banned/partnership phrases, stock scenes, placeholder text, wrong language, no opening narration, greeting hook, duration < 3 or > 12 min.
@@ -29,16 +31,16 @@ Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,ver
 ## POST rubric (100)
 | key | pts | checks |
 |---|---|---|
-| technical | 8 | 1920x1080 (1080x1920 with `--short`), fps 24-30, h264+aac, yuv420p, duration vs script estimate +-25%, within 270-520 s (long) |
+| technical | 6 | 1920x1080 (1080x1920 with `--short`), fps 24-30, h264+aac, yuv420p, duration vs script estimate +-25%, within 270-520 s (long) |
 | loudness | 10 | integrated -16 LUFS +-1.5 (loudnorm pass 1), true peak <= -1 dBTP, LRA <= 14; > 3 LU off = critical |
 | silence | 6 | no silence (-42 dB) longer than 1.2 s |
 | voice_asr | 16 | voice present >= 70% of runtime (5); faster-whisper CER vs script `say` text (13): full marks <= vi 10% / pt-BR 7% / en 6% / de,fr 8%, 0 at +15 pts; CER > 25% = critical |
 | sync | 8 | SRT cue start vs ASR word time (SequenceMatcher on tokens): median <= 0.25 s, p90 <= 0.6 s, >= 90% cues matched |
-| layout | 6 | 40 sampled frames: no bright text in side gutters (<52 px), in the content/subtitle gap (y884-897) or below subtitles (y1046-1062), or between HUD rule and content; > 25% bad frames = critical |
-| frames | 6 | no black >= 0.4 s (total > 2 s = critical); no frozen picture >= 14 s |
+| layout | 4 | 40 sampled frames: no bright text in side gutters (<52 px), in the content/subtitle gap (y884-897) or below subtitles (y1046-1062), or between HUD rule and content; > 25% bad frames = critical |
+| frames | 4 | no black >= 0.4 s (total > 2 s = critical); no frozen picture >= 14 s |
 | brand | 6 | series label in HUD at t=1 s and last second, not black, progress bar complete at the end |
 | visual | 28 | **per-scene frame analysis** (scene cuts via ffmpeg, one frame per scene at +3 s, 1080p-normalised): (10) no mostly-empty scene: text rows fill < 36% of their card AND < 45% of the 24x12 grid; full marks <= 5% sparse scenes, 0 at 30% (>30% = critical); (4) balance: bottom half of a tall card holds < 35% of the top half's ink, or left/right ink ratio < 0.3; (3) smallest text line >= 20 px; (1) text/background contrast; (3) no 3 consecutive scenes with the same 8x4 ink layout; (4) each chapter has a wow element (type >= 150 px or >= 4.5% saturated diagram/meter colour); (2) OCR (tesseract) of the HUD chapter title and subtitle band vs script/srt, CER <= 20% (catches stray marks / broken diacritics; skipped = incomplete when tesseract is missing) |
-| thumbnail | 6 | thumb.png exists (missing = critical), 1280x720, WCAG-style contrast (95th vs 5th luminance percentile) >= 7, bright-text area 4-40%, < 2 MB |
+| thumbnail | 4 | thumb.png exists (missing = critical), 1280x720, WCAG-style contrast (95th vs 5th luminance percentile) >= 7, bright-text area 4-40%, < 2 MB |
 
 **Incomplete runs never pass**: a check that cannot run (e.g. faster-whisper not installed, no script, no srt) is listed as `skipped`, earns 0 points and marks the result `incomplete`. The `words.json` produced by the TTS job is script-aligned, so it is NOT used as independent ASR (shown as a note only).
 
@@ -68,3 +70,6 @@ A beat = >= 6% of pixels differ by > 24 grey levels from the last beat's frame (
 | back-to-back hard cuts < 1 s (jerky) | 1 | 0 | 5 |
 Weights moved to fund it: technical 8->6, layout 6->4, frames 6->4, thumbnail 6->4.
 Calibration (context-windows.vi A/B, local): A 3.0/8 (max still 10.6 s at t=71.4, 22.4 beats/min, 0 jerky), B 3.0/8 (10.4 s at t=70.9, 23.8/min). Max still is ~10.5 s at beat thresholds 1%, 2% and 6%, so the stills are real, not threshold artefacts.
+
+### POST card-text OCR (in `visual`, 3 pts, added 2026-12-03)
+24 evenly spaced frames, content zone x 90-1830 / y 90-880 at 2x, tesseract `--psm 11` in the video language. Each OCR word of >= 3 letters is compared with the script's own words: exact = ok, same letters with other diacritics = glyph error, letter'letter join of two script words = stray glyph. Words the script never uses are OCR noise and ignored. Stray glyph, or fidelity < 85% over >= 15 words = **critical**. Full marks at >= 95% fidelity. Not calibrated yet: needs tesseract (CI only); check the first CI run's `card_ocr` measurement against what the eye sees.

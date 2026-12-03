@@ -32,7 +32,7 @@ except Exception:
     SKELETON_MAX, FORMAT_COOLDOWN, HIST_N = 2, 3, 10
     CLICKBAIT = {"en": []}; STOP = {}
 
-WEIGHTS = {"new_value": 15, "depth": 12, "sources": 15, "hook": 12, "structure": 10, "variety": 10, "language": 8, "scene_purpose": 10, "compliance": 8}
+WEIGHTS = {"new_value": 13, "depth": 10, "sources": 14, "hook": 10, "structure": 9, "variety": 8, "language": 7, "scene_purpose": 9, "compliance": 6, "spelling": 8, "visual_facts": 6}
 assert sum(WEIGHTS.values()) == 100
 THRESHOLD = 92
 WPM = {"en": 150, "vi": 165, "pt-BR": 160, "de": 140, "fr": 150}   # spoken words/min for duration estimates (tempo 1.15 already in voice chain)
@@ -44,6 +44,63 @@ DISCLOSE_RE = re.compile(r"(?i)(ai[- ]generated|synthetic|ai voice|ai-voice|gi�
 HOOK_PATTERNS = [r"\?", r"\d", r"(?i)\b(never|nobody|stop|wrong|myth|but|actually|không phải|chưa bao giờ|đừng|nhưng|nunca|ninguém|mas|errado|nie|niemand|aber|falsch|jamais|personne|mais|faux)\b"]
 SOURCE_HOSTS_PREF = re.compile(r"(?i)(docs?\.|developer\.|github\.com|arxiv\.org|openai\.com|anthropic\.com|google|microsoft|aws\.amazon|learn\.|\.gov|\.edu|ietf\.org|w3\.org|huggingface\.co)")
 
+
+# ---- spelling / glyph checks (owner rule: "đúng ngữ pháp chính tả")
+import unicodedata
+VI_ONSET = r"(?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|b|c|d|đ|g|h|k|l|m|n|p|r|s|t|v|x)?"
+VI_RHYME = r"(?:o|u)?(?:iê|yê|ia|ya|uô|ua|ươ|ưa|oo|a|ă|â|e|ê|i|o|ô|ơ|u|ư|y)(?:ch|nh|ng|c|m|n|p|t|i|y|o|u)?"
+VI_SYL = re.compile("^" + VI_ONSET + VI_RHYME + "$")
+TONES = {"\u0300", "\u0301", "\u0303", "\u0309", "\u0323"}               # huyền sắc ngã hỏi nặng
+STRAY = re.compile(r"[^\W\d_]['’`´][^\W\d_]")                            # letter'letter: stray glyph (e.g. sổ'nháp)
+PRODUCTS = {"chatgpt": r"chat\s?gpt", "openai": r"open\s?ai", "claude": r"claude", "anthropic": r"anthropic", "gemini": r"gemini",
+            "google": r"google", "copilot": r"copilot", "microsoft": r"microsoft", "llama": r"llama", "meta": r"\bmeta\s+ai\b", "mistral": r"mistral",
+            "deepseek": r"deep\s?seek", "grok": r"\bgrok\b", "perplexity": r"perplexity", "midjourney": r"midjourney", "notion": r"\bnotion\b",
+            "canva": r"\bcanva\b", "cursor": r"\bcursor\s+(ai|ide|editor)\b", "github": r"github", "youtube": r"youtube", "huggingface": r"hugging\s?face"}
+LOGO_DIR = os.path.join(REPO, "assets", "brand-logos")
+
+
+def vi_syllable_ok(tok):
+    """True if tok (one syllable) is a well-formed Vietnamese syllable: valid onset + rhyme, at most one tone mark,
+    and stop endings (-c -ch -p -t) only with sắc or nặng."""
+    d = unicodedata.normalize("NFD", tok.lower())
+    tones = [c for c in d if c in TONES]
+    if len(tones) > 1: return False
+    base = unicodedata.normalize("NFC", "".join(c for c in d if c not in TONES))
+    if not VI_SYL.match(base): return False
+    if tones and re.search(r"(c|ch|p|t)$", base) and tones[0] not in ("\u0301", "\u0323"): return False
+    return True
+
+
+def vi_allow():
+    p = os.path.join(HERE, "qc_data", "vi_allow.txt")
+    try: return {w.lower() for line in open(p, encoding="utf-8") if not line.startswith("#") for w in line.split()}
+    except OSError: return set()
+
+
+def spelling_issues(text, lang, allow=None):
+    """Deterministic spelling/typography problems. Returns (critical[], soft[]) lists of (kind, token)."""
+    crit, soft = [], []
+    for m in STRAY.finditer(text):
+        ctx = text[max(0, m.start() - 6):m.end() + 6]
+        if lang in ("en", "fr", "pt-BR", "de") and re.search(r"(?i)[a-z]['’](s|t|re|ve|ll|d|m|l|d|qu|j|n|c|s)\b|\b(l|d|j|n|qu|s|c|m|t)['’]", ctx): continue
+        crit.append(("stray glyph", ctx.strip()))
+    for m in re.finditer(r"(?i)\b(\w+)\s+\1\b", text):
+        if not m.group(1).isdigit(): soft.append(("doubled word", m.group(0)))
+    for m in re.finditer(r"\S\s+[,.;:!?](?!\d)", text):
+        if lang != "fr": soft.append(("space before punctuation", m.group(0)))
+    if re.search(r"  +", text): soft.append(("double space", re.search(r"\S*  +\S*", text).group(0)))
+    for o, c_ in ("()", "[]", "“”", "«»"):
+        if text.count(o) != text.count(c_): soft.append(("unbalanced", o + c_))
+    if lang == "vi":
+        allow = allow if allow is not None else vi_allow()
+        for tok in re.findall(r"[^\W\d_]+", text):
+            if tok.lower() in allow or (tok.isupper() and len(tok) <= 5 and tok.isascii()): continue
+            if vi_syllable_ok(tok): continue
+            (crit if not tok.isascii() else soft).append(("not a Vietnamese syllable" if not tok.isascii() else "unknown word (add to scripts/qc_data/vi_allow.txt if correct)", tok))
+    return crit, soft
+
+
+def lin_(v, good, bad): return 1.0 if v <= good else 0.0 if v >= bad else 1 - (v - good) / float(bad - good)
 
 def sent_split(t): return [x for x in re.split(r"(?<=[.!?…])\s+", (t or "").strip()) if x]
 def nwords(t): return len(re.findall(r"\w+", t or "", re.U))
@@ -65,7 +122,7 @@ def visible_text(sc):
     def walk(v):
         if isinstance(v, str): out.append(v)
         elif isinstance(v, list): [walk(x) for x in v]
-        elif isinstance(v, dict): [walk(x) for k, x in v.items() if not k.startswith("_") and k not in ("say", "src", "layer")]
+        elif isinstance(v, dict): [walk(x) for k, x in v.items() if not k.startswith("_") and k not in ("say", "src", "layer", "beats", "color", "logo", "icon", "y_min", "axis")]
     walk({k: v for k, v in sc.items() if k not in ("v", "say")}); return " ".join(out)
 
 
@@ -257,6 +314,52 @@ def evaluate(path, hist_base=None, judge=None):
     if cb: fix("compliance", "clickbait phrases: %s" % cb)
     c.add("series, ep, title, thumb present", 1, 1 if all(S.get(k) for k in ("series", "ep", "title")) and (kind == "short" or S.get("thumb")) else 0)
     if re.search(r"(?i)\b(official partner|sponsored by|in partnership with)\b", low): critical.append("implies partnership/sponsorship")
+
+    # ---- spelling on every on-screen text + subtitles (8)
+    c = C_("spelling")
+    allow = vi_allow() if lang == "vi" else None
+    screen = [("title", S.get("title", "")), ("series", S.get("series", ""))] + [("chapter %d" % i, ch.get("title", "")) for i, ch in enumerate(chaps)] + \
+             [("scene %d" % i, visible_text(sc)) for i, sc in enumerate(scenes)]
+    subs = [("say %d" % i, x) for i, x in enumerate(says)]
+    sc_crit, sc_soft, su_crit, su_soft = [], [], [], []
+    for where, txt in screen:
+        cr_, so_ = spelling_issues(txt, lang, allow); sc_crit += [(where,) + x for x in cr_]; sc_soft += [(where,) + x for x in so_]
+    for where, txt in subs:
+        cr_, so_ = spelling_issues(txt, lang, allow); su_crit += [(where,) + x for x in cr_]; su_soft += [(where,) + x for x in so_]
+    c.add("on-screen text: no misspelled syllable / stray glyph", 4, 0 if sc_crit else 1, "%d" % len(sc_crit))
+    c.add("subtitles (narration): no misspelled syllable / stray glyph", 2, 0 if su_crit else 1, "%d" % len(su_crit))
+    c.add("no typography slips (doubled word, spacing, brackets, unknown words)", 2, lin_(len(sc_soft) + len(su_soft), 0, 8), "%d" % (len(sc_soft) + len(su_soft)))
+    if sc_crit or su_crit: critical.append("spelling: %s" % ["%s: %s %r" % x for x in (sc_crit + su_crit)[:8]])
+    if sc_soft or su_soft: fix("spelling", "check: %s" % ["%s: %s %r" % x for x in (sc_soft + su_soft)[:12]])
+
+    # ---- visual facts: logos, chart numbers, chart axes (6)
+    c = C_("visual_facts")
+    sources_md = ""
+    try: sources_md = open(os.path.join(LOGO_DIR, "SOURCES.md"), encoding="utf-8").read().lower()
+    except OSError: pass
+    mentioned = sorted({k for k, rx in PRODUCTS.items() if re.search("(?i)" + rx, " ".join(visible_text(s_) + " " + s_.get("say", "") for s_ in scenes))})
+    def has_logo(k): return any(os.path.exists(os.path.join(LOGO_DIR, k + e)) for e in (".svg", ".png", ".webp"))
+    nologo = [k for k in mentioned if not has_logo(k)]; nosrc = [k for k in mentioned if has_logo(k) and k not in sources_md]
+    c.add("every named product has a logo in assets/brand-logos/ listed in SOURCES.md", 2, 1 - (len(nologo) + len(nosrc)) / max(1, len(mentioned)), "products %s" % mentioned)
+    if nologo: fix("visual_facts", "no logo file in assets/brand-logos/ for %s (official press-kit SVG, recorded in SOURCES.md)" % nologo)
+    if nosrc: fix("visual_facts", "logos not recorded in assets/brand-logos/SOURCES.md (source URL + licence + date): %s" % nosrc)
+    badlogo = [(i, sc.get("logo")) for i, sc in enumerate(scenes) if sc.get("logo") and not has_logo(str(sc.get("logo")).lower())]
+    if badlogo: critical.append("scene logo not in assets/brand-logos/: %s" % badlogo[:6])
+    def chart_data(sc):
+        for k in ("bars", "data", "series", "points_data"):
+            v = sc.get(k)
+            if isinstance(v, list) and v and all(isinstance(x, dict) and "value" in x for x in v): return v
+        return None
+    charts = [(i, sc, chart_data(sc)) for i, sc in enumerate(scenes) if chart_data(sc) or sc.get("v") in ("chart", "bars", "bar", "line")]
+    unsrc = [i for i, sc, d in charts if sc.get("src") is None and not (d and all(x.get("src") is not None for x in d))]
+    axis = [(i, v) for i, sc, d in charts for v in [sc.get("y_min", (sc.get("axis") or {}).get("min", 0) if isinstance(sc.get("axis"), dict) else 0)] if v not in (0, None)]
+    neg = [i for i, sc, d in charts if d and any(isinstance(x.get("value"), (int, float)) and x["value"] < 0 for x in d)]
+    meters = [(i, sc.get("pct")) for i, sc in enumerate(scenes) if sc.get("v") == "meter" and not (isinstance(sc.get("pct"), (int, float)) and 0 <= sc["pct"] <= 100)]
+    c.add("every chart value cites a source", 2, 1 - len(unsrc) / max(1, len(charts)), "%d charts" % len(charts))
+    c.add("chart axes start at 0, meters 0-100", 2, 0 if (axis or neg or meters) else 1)
+    if unsrc: critical.append("chart values without a source (scene.src or per-value src): scenes %s" % unsrc[:8])
+    if axis: critical.append("chart axis does not start at 0: %s" % axis[:6])
+    if neg or meters: fix("visual_facts", "chart values below 0 %s / meter pct outside 0-100 %s" % (neg[:6], meters[:6]))
 
     per = {k: {"score": round(cr.score(), 2), "max": WEIGHTS[k], "checks": [{"name": n, "weight": w, "fraction": round(f, 2), "note": note} for n, w, f, note in cr.checks]} for k, cr in crit.items()}
     total = sum(v["score"] for v in per.values())

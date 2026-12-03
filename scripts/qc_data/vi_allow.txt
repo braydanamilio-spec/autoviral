@@ -1,0 +1,6 @@
+# Non-Vietnamese words allowed in vi on-screen text / narration (tech terms, brands, units). One per line, case-insensitive.
+# scripts/qc_pre.py flags any ASCII word that is not a valid Vietnamese syllable and is not listed here.
+ai api app apps attention benchmark bot bug cache caching card chat chatbot chatgpt claude code cookie copilot cpu css data deepseek
+email emoji file gemini gpt gpu grok google html http https id javascript json key llama llm login mistral model notion online openai
+anthropic microsoft meta perplexity midjourney canva pdf plugin prompt prompts python rag server sql token tokens tokenizer ui url
+value video web website wifi windows youtube kv vs ok pro max mini plus
