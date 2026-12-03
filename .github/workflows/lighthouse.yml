@@ -1,0 +1,57 @@
+name: lighthouse
+# ONE site-wide Lighthouse CI (Apache-2.0) on the LIVE site after each green site-deploy (or on demand):
+# home, 1 guide (article), 1 resource (printable guide), /apps hub and 1 tool, in vi, en and ar.
+# Every category must be >= 0.95 (desktop). Reports: temporary public storage + artifact. Replaces apps-lighthouse.yml.
+on:
+  workflow_run:
+    workflows: [site-deploy]
+    types: [completed]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: lighthouse, cancel-in-progress: true }
+jobs:
+  lighthouse:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests }
+      - name: Wait for CDN
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+      - name: Lighthouse (desktop)
+        id: lh
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://aistepguide.com/
+            https://aistepguide.com/guides/ai-agents-explained/
+            https://aistepguide.com/resources/claude-code-cheat-sheet/
+            https://aistepguide.com/apps/
+            https://aistepguide.com/apps/ai-token-counter/
+            https://aistepguide.com/vi/
+            https://aistepguide.com/vi/guides/ai-agent-la-gi/
+            https://aistepguide.com/vi/resources/cheat-sheet-claude-code/
+            https://aistepguide.com/vi/apps/
+            https://aistepguide.com/vi/apps/ai-token-counter/
+            https://aistepguide.com/ar/
+            https://aistepguide.com/ar/guides/wukala-al-dhaka-al-istinai/
+            https://aistepguide.com/ar/resources/waraqat-ghish-claude-code/
+            https://aistepguide.com/ar/apps/
+            https://aistepguide.com/ar/apps/ai-token-counter/
+          configPath: tests/lighthouserc.live.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+      - name: Scores table
+        if: always()
+        env: { LINKS: '${{ steps.lh.outputs.links }}', MANIFEST: '${{ steps.lh.outputs.manifest }}' }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          m = json.loads(os.environ.get("MANIFEST") or "[]"); links = json.loads(os.environ.get("LINKS") or "{}")
+          print("### Lighthouse (desktop, budget 0.95)\n| URL | Perf | A11y | BP | SEO | report |\n|---|---|---|---|---|---|")
+          for r in m:
+              s = r.get("summary", {}); f = lambda k: ("%d" % round(s.get(k, 0) * 100)) + ("" if s.get(k, 0) >= 0.95 else " ❌")
+              print("| %s | %s | %s | %s | %s | [open](%s) |" % (r["url"].replace("https://aistepguide.com", ""), f("performance"), f("accessibility"), f("best-practices"), f("seo"), links.get(r["url"], "")))
+          PY

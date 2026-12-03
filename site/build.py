@@ -436,7 +436,7 @@ LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),
 
 
 def listen_minutes(lang, body_html):
-    m = re.search(r'<article class="post">(.*?)</article>', body_html, re.S)
+    m = re.search(r'<article class="post"[^>]*>(.*?)</article>', body_html, re.S)
     txt = html.unescape(re.sub(r"<pre.*?</pre>|<[^>]+>", " ", m.group(1) if m else body_html, flags=re.S))
     chars = len(re.sub(r"\s+", " ", txt).strip())   # same rate the player uses for "time left"
     return max(1, round(chars / ((6.5 if lang in ("ja", "ko", "zh", "th") else 14.5) * 60)))
@@ -462,6 +462,8 @@ def listen_inject(lang, url, body):
     """Add the tiny 'Listen' button under the first .meta line of guide/resource pages; the player JS loads on first click."""
     if not re.search(r"/(guides|resources)/[^/]+/$", url) or '<article class="post">' not in body:
         return body, ""
+    kind = "guide" if "/guides/" in url else "resource"   # Pagefind: only marked bodies are indexed (no tag/topic/home pages)
+    body = body.replace('<article class="post">', '<article class="post" data-pagefind-body data-pagefind-meta="kind:%s">' % kind, 1)
     btn, js = listen_button(lang, body, listen_audio(lang, url))
     k = body.find('<p class="meta">')
     if k < 0:
@@ -526,7 +528,7 @@ def csp_meta(html_text):
         hs.append("'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group("c").encode("utf-8")).digest()).decode())
     if not hs and "<script" not in html_text:
         return html_text
-    meta = '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' %s https://challenges.cloudflare.com https://static.cloudflareinsights.com%s">' % (" ".join(dict.fromkeys(hs)), " https://www.gstatic.com https://apis.google.com" if ACCT_ON else "")
+    meta = '<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'wasm-unsafe-eval\' %s https://challenges.cloudflare.com https://static.cloudflareinsights.com%s">' % (" ".join(dict.fromkeys(hs)), " https://www.gstatic.com https://apis.google.com" if ACCT_ON else "")
     return html_text.replace("<head>", "<head>" + meta, 1) if "<head>" in html_text else html_text
 
 
@@ -1805,13 +1807,20 @@ def build_search(lang):
     if lang not in APPS_LANGS:
         idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
     write(PREFIX[lang] + "/search-index.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
-    js = ("(function(){var i=document.getElementById('q'),o=document.getElementById('res'),n=document.getElementById('cnt'),D=[];"
+    kinds = {"guide": s["nav_guides"], "resource": s["nav_resources"], "tool": s["nav_tools"]}
+    # instant title/description match from search-index.json, then full-text Pagefind results (index built on CI, loaded only here)
+    js = ("(function(){var i=document.getElementById('q'),o=document.getElementById('res'),n=document.getElementById('cnt'),D=[],P=null,seq=0,K=" + json.dumps(kinds, ensure_ascii=False) + ";"
           "function g(){return new URLSearchParams(location.search).get('q')||''}"
-          "function run(){var v=i.value.trim().toLowerCase();while(o.firstChild)o.removeChild(o.firstChild);if(!v){n.textContent='';return}"
-          "var ws=v.split(/\\s+/),r=[];D.forEach(function(d){var h=(d.t+' '+d.d+' '+d.g).toLowerCase(),sc=0;for(var k=0;k<ws.length;k++){if(h.indexOf(ws[k])<0)return;if(d.t.toLowerCase().indexOf(ws[k])>=0)sc+=2;sc+=1}r.push([sc,d])});"
-          "r.sort(function(a,b){return b[0]-a[0]});n.textContent=r.length?'':" + json.dumps(s["search_none"], ensure_ascii=False) + ";"
-          "r.forEach(function(x){var d=x[1],l=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=d.u;a.textContent=d.t;p.textContent=d.d;l.appendChild(a);l.appendChild(p);o.appendChild(l)})}"
-          "i.value=g();fetch(" + json.dumps(PREFIX[lang] + "/search-index.json") + ").then(function(r){return r.json()}).then(function(d){D=d;run()});i.addEventListener('input',run);i.focus()})();")
+          "function pf(){if(!P)P=import('/pagefind/pagefind.js').then(function(m){return m.options({excerptLength:22}).then(function(){return m})}).catch(function(){return null});return P}"
+          "function ex(p,h){var d=new DOMParser().parseFromString('<p>'+h+'</p>','text/html').body.firstChild;[].forEach.call(d.childNodes,function(c){if(c.nodeName==='MARK'){var m=document.createElement('mark');m.textContent=c.textContent;p.appendChild(m)}else p.appendChild(document.createTextNode(c.textContent))})}"
+          "function add(u,t,d,k,h){var l=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=u;a.textContent=t;l.appendChild(a);"
+          "if(k){var b=document.createElement('span');b.className='badge';b.textContent=k;l.appendChild(document.createTextNode(' '));l.appendChild(b)}if(h)ex(p,h);else p.textContent=d;l.appendChild(p);o.appendChild(l)}"
+          "function run(){var v=i.value.trim(),lv=v.toLowerCase(),my=++seq;while(o.firstChild)o.removeChild(o.firstChild);if(!v){n.textContent='';return}"
+          "var ws=lv.split(/\\s+/),r=[],seen={};D.forEach(function(d){var h=(d.t+' '+d.d+' '+d.g).toLowerCase(),sc=0;for(var k=0;k<ws.length;k++){if(h.indexOf(ws[k])<0)return;if(d.t.toLowerCase().indexOf(ws[k])>=0)sc+=2;sc+=1}r.push([sc,d])});"
+          "r.sort(function(a,b){return b[0]-a[0]});r.forEach(function(x){seen[x[1].u]=1;add(x[1].u,x[1].t,x[1].d)});n.textContent=r.length?'':" + json.dumps(s["search_none"], ensure_ascii=False) + ";"
+          "if(v.length<2)return;pf().then(function(m){return m&&my===seq?m.search(v):null}).then(function(q){return q&&my===seq?Promise.all(q.results.slice(0,24).map(function(x){return x.data()})):null}).then(function(ds){if(!ds||my!==seq)return;"
+          "ds.forEach(function(d){if(seen[d.url])return;seen[d.url]=1;add(d.url,(d.meta&&d.meta.title)||d.url,'',K[d.meta&&d.meta.kind],d.excerpt)});if(o.firstChild)n.textContent=''}).catch(function(){})}"
+          "i.value=g();fetch(" + json.dumps(PREFIX[lang] + "/search-index.json") + ").then(function(r){return r.json()}).then(function(d){D=d;run()});var tm;i.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,160)});i.addEventListener('focus',pf,{once:true});i.focus()})();")
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_search"], PREFIX[lang] + "/search/")]
     body = ('%s<h1>%s</h1><form role="search" action="%s/search/" method="get" class="sform"><label for="q">%s</label><input id="q" name="q" type="search" placeholder="%s" autocomplete="off"><button class="btn primary" type="submit">%s</button></form>'
             '<p id="cnt" class="sub" aria-live="polite"></p><ul id="res" class="results"></ul><noscript><p>%s</p></noscript>'
@@ -2002,6 +2011,8 @@ def build_apps_hub():
                         if m_:
                             h1 = h1[:m_.end()] + btn_ + h1[m_.end():]
                             h1 = h1.replace("</body>", js_ + "</body>", 1)
+                    if 'class="xhead" data-listen>' in h1 and "data-pagefind-body" not in h1:   # Pagefind: index the tool text only (kind = tool)
+                        h1 = h1.replace('class="xhead" data-listen>', 'class="xhead" data-listen data-pagefind-body data-pagefind-meta="kind:tool">', 1).replace('class="xtra" data-listen>', 'class="xtra" data-listen data-pagefind-body>')
                     if h1 != h0:
                         open(fp, "w", encoding="utf-8").write(h1)
     for l_ in APPS_LANGS:

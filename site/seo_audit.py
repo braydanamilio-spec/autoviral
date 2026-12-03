@@ -135,7 +135,7 @@ SKIP_KEYS = {"label", "locale", "html_lang", "stub_note", "sample_code", "feed_d
 
 def visible_text(h):
     h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S)
-    h = re.sub(r'<article class="post">.*?</article>', " ", h, flags=re.S)
+    h = re.sub(r'<article class="post"[^>]*>.*?</article>', " ", h, flags=re.S)
     h = re.sub(r"<[^>]+>", " ", h)
     return re.sub(r"\s+", " ", h)
 
