@@ -81,7 +81,7 @@
       if (!document.querySelector(q)) out.push({ k: 'shell', m: 'missing shared shell part ' + q });
     });
     var css = [].map.call(document.querySelectorAll('link[rel=stylesheet]'), function (l) { return l.getAttribute('href'); });
-    if (!css.some(function (h) { return /^\/assets\/site-[0-9a-f]+\.css$/.test(h); })) out.push({ k: 'shell', m: 'site stylesheet not linked (have: ' + css.join(', ') + ')' });
+    if (!css.some(function (h) { return /^\/assets\/site-[0-9a-f]+\.css$/.test(h) || /^\/apps\/assets\/apps\.css\?v=/.test(h); })) out.push({ k: 'shell', m: 'site stylesheet not linked (have: ' + css.join(', ') + ')' });
   }
 
   /* ---------- layout (real browser only) ---------- */
