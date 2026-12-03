@@ -1,0 +1,163 @@
+{
+ "cat": "create",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "image-compressor",
+  "image-to-text"
+ ],
+ "lang": {
+  "en": {
+   "name": "PDF Toolkit: merge, split, rotate, sign (in your browser)",
+   "card": "Merge PDFs, split or reorder pages by dragging, rotate, delete, sign, or save pages as images. Free, nothing uploaded.",
+   "title": "Free PDF Toolkit: Merge, Split, Rotate, Sign (no upload)",
+   "h1": "PDF Toolkit",
+   "desc": "Merge PDFs, split, reorder pages by dragging, rotate, delete, add a hand-drawn signature or save pages as PNG/JPEG. Free, private, in your browser.",
+   "intro": "Add one or more PDFs and every page appears as a tile. Drag tiles to reorder, rotate or remove them, sign a page, then save a new PDF or turn pages into images.",
+   "how": [
+    "Add PDFs: choose files or drop them on the box. Their pages appear in order.",
+    "Reorder by dragging a tile, or use the ‹ › buttons (keyboard and touch friendly). Rotate ⟳ or remove × any page.",
+    "To sign: tick one page, press Sign, draw your signature, pick where it goes and press Place.",
+    "Save PDF writes everything as one file (merge). Tick pages and press Split to keep only those, or Each page to get one PDF per page.",
+    "Pages to images saves the ticked pages (or all) as PNG or JPEG."
+   ],
+   "method": "Pages are previewed with pdf.js (Mozilla, Apache-2.0) with script evaluation turned off, and new files are written with pdf-lib (the maintained @cantoo fork, MIT), which copies the original page content instead of re-rendering it, so text stays selectable and quality does not drop. The signature is drawn with signature_pad (MIT), saved as a transparent PNG and placed on the page, upright whatever the page rotation. This is a visual signature, not a certificate-based digital signature. Very large files need a lot of memory: on iPhone and iPad, files over about 100 MB may close the tab.",
+   "faq": [
+    [
+     "Are my PDFs uploaded?",
+     "No. Everything happens in this tab; the PDF libraries are downloaded from this site once and nothing is sent anywhere."
+    ],
+    [
+     "Is the signature legally binding?",
+     "It is an image of your handwritten signature, like signing a printout. Some contracts need a certificate-based digital signature (for example from a trust service); this tool does not create those."
+    ],
+    [
+     "Can it open password-protected PDFs?",
+     "Files that only restrict editing usually work. Files that need a password to open cannot be read."
+    ]
+   ],
+   "kw": "pdf merge merge pdf split pdf rotate pdf reorder pdf pages sign pdf pdf to png pdf to jpg delete pdf pages combine pdf"
+  },
+  "vi": {
+   "name": "Bộ công cụ PDF: gộp, tách, xoay, ký (trong trình duyệt)",
+   "card": "Gộp PDF, tách hoặc sắp xếp trang bằng kéo thả, xoay, xoá, ký tên, hoặc lưu trang thành ảnh. Miễn phí, không tải lên.",
+   "title": "Công cụ PDF miễn phí: gộp, tách, xoay, ký (không tải lên)",
+   "h1": "Bộ công cụ PDF",
+   "desc": "Gộp PDF, tách, kéo thả sắp xếp trang, xoay, xoá, thêm chữ ký tay hoặc lưu trang thành PNG/JPEG. Miễn phí, riêng tư, ngay trong trình duyệt.",
+   "intro": "Thêm một hoặc nhiều file PDF, mỗi trang hiện thành một ô. Kéo ô để đổi thứ tự, xoay hoặc xoá, ký vào trang, rồi lưu PDF mới hoặc chuyển trang thành ảnh.",
+   "how": [
+    "Thêm PDF: chọn file hoặc kéo thả vào ô. Các trang hiện theo thứ tự.",
+    "Đổi thứ tự bằng cách kéo ô, hoặc dùng nút ‹ › (tiện cho bàn phím và màn hình cảm ứng). Xoay ⟳ hoặc xoá × trang bất kỳ.",
+    "Để ký: tích một trang, bấm Ký tên, vẽ chữ ký, chọn vị trí rồi bấm Đặt chữ ký.",
+    "Lưu PDF ghi tất cả thành một file (gộp). Tích trang rồi bấm Tách để giữ riêng các trang đó, hoặc Mỗi trang một file.",
+    "Trang thành ảnh lưu các trang đã tích (hoặc tất cả) thành PNG hoặc JPEG."
+   ],
+   "method": "Trang được xem trước bằng pdf.js (Mozilla, Apache-2.0) với chức năng chạy mã đã tắt, còn file mới được ghi bằng pdf-lib (bản @cantoo đang được duy trì, MIT), sao chép nguyên nội dung trang gốc chứ không vẽ lại, nên chữ vẫn chọn được và chất lượng không giảm. Chữ ký được vẽ bằng signature_pad (MIT), lưu thành PNG nền trong suốt và đặt lên trang, luôn đứng thẳng dù trang bị xoay. Đây là chữ ký hình ảnh, không phải chữ ký số dùng chứng thư. File rất lớn cần nhiều bộ nhớ: trên iPhone và iPad, file trên khoảng 100 MB có thể làm đóng thẻ trình duyệt.",
+   "faq": [
+    [
+     "PDF của tôi có bị tải lên không?",
+     "Không. Mọi thứ diễn ra trong thẻ này; thư viện PDF được tải từ website này một lần và không gì được gửi đi."
+    ],
+    [
+     "Chữ ký này có giá trị pháp lý không?",
+     "Đây là hình ảnh chữ ký tay của bạn, giống ký lên bản in. Một số hợp đồng cần chữ ký số dùng chứng thư (ví dụ từ nhà cung cấp dịch vụ chứng thực); công cụ này không tạo loại đó."
+    ],
+    [
+     "Có mở được PDF có mật khẩu không?",
+     "File chỉ khoá chỉnh sửa thường vẫn dùng được. File cần mật khẩu để mở thì không đọc được."
+    ]
+   ],
+   "kw": "gộp pdf ghép pdf tách pdf xoay pdf sắp xếp trang pdf ký pdf pdf sang ảnh pdf sang jpg xoá trang pdf merge pdf"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_file": "PDF files",
+   "drop_hint": "Choose files or drop PDFs here.",
+   "sel_all": "Select all",
+   "sel_none": "Select none",
+   "rot_sel": "Rotate selected",
+   "del_sel": "Delete selected",
+   "sign": "Sign selected page",
+   "pages": "Pages",
+   "save": "Save PDF",
+   "split": "Split: selected pages",
+   "each": "Each page as a PDF",
+   "img_fmt": "Image format",
+   "to_img": "Pages to images",
+   "sign_h": "Draw your signature",
+   "sign_p": "Sign with a finger, pen or mouse. It is placed on the selected page.",
+   "sign_pad": "Signature drawing area",
+   "pos": "Position",
+   "pos_br": "Bottom right",
+   "pos_bl": "Bottom left",
+   "pos_bc": "Bottom centre",
+   "pos_tr": "Top right",
+   "size": "Size",
+   "ink": "Ink colour",
+   "clear": "Clear",
+   "cancel": "Cancel",
+   "place": "Place signature",
+   "big": "This file is very large. On iPhone and iPad, files over about 100 MB can run out of memory and close the tab; a computer is safer.",
+   "loading": "Opening…",
+   "bad_pdf": "Could not open {name}. It may be damaged or need a password.",
+   "lib_err": "The PDF tools could not load in this browser. Try a recent Chrome, Edge, Firefox or Safari.",
+   "empty": "No pages left. Add a PDF.",
+   "page_n": "Page {n}",
+   "move_l": "Move page {n} earlier",
+   "move_r": "Move page {n} later",
+   "rot_n": "Rotate page {n}",
+   "del_n": "Delete page {n}",
+   "working": "Working…",
+   "done_pdf": "Saved a PDF with {n} pages ({kb} KB).",
+   "done_img": "Saved {n} images.",
+   "err": "Something went wrong.",
+   "sig_placed": "Signature placed on page {n}. Save the PDF to keep it.",
+   "privacy": "Runs entirely in your browser with pdf-lib (MIT), pdf.js (Apache-2.0) and signature_pad (MIT). Your files never leave your device."
+  },
+  "vi": {
+   "f_file": "File PDF",
+   "drop_hint": "Chọn file hoặc kéo thả PDF vào đây.",
+   "sel_all": "Chọn tất cả",
+   "sel_none": "Bỏ chọn",
+   "rot_sel": "Xoay trang đã chọn",
+   "del_sel": "Xoá trang đã chọn",
+   "sign": "Ký trang đã chọn",
+   "pages": "Các trang",
+   "save": "Lưu PDF",
+   "split": "Tách: các trang đã chọn",
+   "each": "Mỗi trang một file PDF",
+   "img_fmt": "Định dạng ảnh",
+   "to_img": "Trang thành ảnh",
+   "sign_h": "Vẽ chữ ký của bạn",
+   "sign_p": "Ký bằng ngón tay, bút hoặc chuột. Chữ ký sẽ được đặt lên trang đã chọn.",
+   "sign_pad": "Vùng vẽ chữ ký",
+   "pos": "Vị trí",
+   "pos_br": "Dưới bên phải",
+   "pos_bl": "Dưới bên trái",
+   "pos_bc": "Dưới chính giữa",
+   "pos_tr": "Trên bên phải",
+   "size": "Kích thước",
+   "ink": "Màu mực",
+   "clear": "Xoá",
+   "cancel": "Huỷ",
+   "place": "Đặt chữ ký",
+   "big": "File này rất lớn. Trên iPhone và iPad, file trên khoảng 100 MB có thể hết bộ nhớ và làm đóng thẻ; dùng máy tính sẽ an toàn hơn.",
+   "loading": "Đang mở…",
+   "bad_pdf": "Không mở được {name}. File có thể bị hỏng hoặc cần mật khẩu.",
+   "lib_err": "Không tải được công cụ PDF trong trình duyệt này. Hãy thử Chrome, Edge, Firefox hoặc Safari mới.",
+   "empty": "Không còn trang nào. Hãy thêm PDF.",
+   "page_n": "Trang {n}",
+   "move_l": "Đưa trang {n} lên trước",
+   "move_r": "Đưa trang {n} ra sau",
+   "rot_n": "Xoay trang {n}",
+   "del_n": "Xoá trang {n}",
+   "working": "Đang xử lý…",
+   "done_pdf": "Đã lưu PDF {n} trang ({kb} KB).",
+   "done_img": "Đã lưu {n} ảnh.",
+   "err": "Có lỗi xảy ra.",
+   "sig_placed": "Đã đặt chữ ký lên trang {n}. Hãy lưu PDF để giữ lại.",
+   "privacy": "Chạy hoàn toàn trong trình duyệt với pdf-lib (MIT), pdf.js (Apache-2.0) và signature_pad (MIT). File của bạn không rời khỏi máy."
+  }
+ }
+}

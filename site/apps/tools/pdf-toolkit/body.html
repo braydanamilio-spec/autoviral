@@ -1,0 +1,16 @@
+<section class="card tool">
+ <h2 class="sr">{{h1}}</h2>
+ <div class="drop" id="drop"><label for="file">{{f_file}}</label><input id="file" type="file" accept="application/pdf,.pdf" multiple><p class="small">{{drop_hint}}</p></div>
+ <p class="small" id="warn" role="alert" hidden></p>
+ <p class="small" id="msg" role="status" aria-live="polite"></p>
+ <div class="row pdfbar"><button class="btn sm" id="selall" type="button" disabled>{{sel_all}}</button><button class="btn sm" id="rotsel" type="button" disabled>{{rot_sel}}</button><button class="btn sm" id="delsel" type="button" disabled>{{del_sel}}</button><button class="btn sm" id="sign" type="button" disabled>{{sign}}</button></div>
+ <ol class="pgrid" id="grid" aria-label="{{pages}}"></ol>
+ <div class="row"><button class="btn primary" id="save" type="button" disabled>{{save}}</button><button class="btn" id="split" type="button" disabled>{{split}}</button><button class="btn" id="each" type="button" disabled>{{each}}</button>
+  <label class="small" for="imf">{{img_fmt}}</label><select id="imf"><option value="png">PNG</option><option value="jpeg">JPEG</option></select><button class="btn" id="img" type="button" disabled>{{to_img}}</button></div>
+ <dialog class="sigd" id="sigd" aria-labelledby="sigh"><form method="dialog"><h3 id="sigh">{{sign_h}}</h3><p class="small">{{sign_p}}</p>
+  <canvas id="pad" width="600" height="220" aria-label="{{sign_pad}}"></canvas>
+  <div class="grid g3"><div><label for="spos">{{pos}}</label><select id="spos"><option value="br">{{pos_br}}</option><option value="bl">{{pos_bl}}</option><option value="bc">{{pos_bc}}</option><option value="tr">{{pos_tr}}</option></select></div>
+   <div><label for="ssz">{{size}}</label><input id="ssz" type="range" min="15" max="60" value="30"></div><div><label for="scol">{{ink}}</label><input id="scol" type="color" value="#1a237e"></div></div>
+  <div class="row"><button class="btn" id="sclr" type="button">{{clear}}</button><button class="btn" value="cancel">{{cancel}}</button><button class="btn primary" id="sok" value="ok">{{place}}</button></div></form></dialog>
+ <p class="note">{{privacy}}</p>
+</section>

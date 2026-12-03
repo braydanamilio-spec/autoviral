@@ -69,6 +69,29 @@ const TESTS = {
     if (yt.type !== 'image/jpeg' || yt.size > 2e6) throw new Error('yt ' + JSON.stringify(yt));
     return 'webp ' + inSize + ' -> ' + out.size + ' B; YouTube 1280x720 jpeg ' + yt.size + ' B';
   },
+  'pdf-toolkit': async (page) => {
+    await page.setInputFiles('#file', [fx('sample.pdf'), fx('sample.pdf')]);
+    await page.waitForFunction(() => document.querySelectorAll('#grid li').length === 6, null, { timeout: 30000 });
+    await page.click('#grid [data-x="5"]');            // delete the last page
+    await page.click('#grid [data-r="0"]');            // rotate page 1
+    await page.click('#grid [data-m="1"][data-k="0"]'); // move it after page 2
+    const count = async (dl) => {
+      const b64 = fs.readFileSync(await dl.path()).toString('base64');
+      return page.evaluate(async (b) => { const u = Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); const d = await PDFLib.PDFDocument.load(u); return { n: d.getPageCount(), rot: d.getPages().map((p) => p.getRotation().angle) }; }, b64);
+    };
+    let [dl] = await Promise.all([page.waitForEvent('download'), page.click('#save')]);
+    const merged = await count(dl);
+    if (merged.n !== 5) throw new Error('merged page count ' + merged.n);
+    if (merged.rot[1] !== 90 || merged.rot[0] !== 0) throw new Error('rotation/order ' + JSON.stringify(merged.rot));
+    await page.check('#grid [data-s="0"]'); await page.check('#grid [data-s="2"]');
+    [dl] = await Promise.all([page.waitForEvent('download'), page.click('#split')]);
+    const split = await count(dl);
+    if (split.n !== 2) throw new Error('split page count ' + split.n);
+    [dl] = await Promise.all([page.waitForEvent('download'), page.click('#img')]);
+    const png = fs.readFileSync(await dl.path());
+    if (png.slice(1, 4).toString() !== 'PNG' || png.length < 2000) throw new Error('page image not a PNG');
+    return 'merge 6->5 pages, rotate+reorder ok, split 2 pages, page PNG ' + png.length + ' B';
+  },
 };
 const PAGES = { en: '', vi: '/vi', ar: '/ar' };
 
