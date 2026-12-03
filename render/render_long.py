@@ -11,6 +11,7 @@ later frames are cached bytes; each chapter is encoded as its own segment then c
 import json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+import karaoke
 import render as R                      # read-only reuse: palette, fonts, easing, text measuring
 from render import C, font, ease, mix, tw, wrap, fit_font
 
@@ -355,30 +356,21 @@ def render_full(src, outdir, audio_only=False):
                                 "-pix_fmt", "yuv420p", "-g", str(FPS * 2), seg], stdin=subprocess.PIPE)
         for i in idxs:
             sc = items[i]; dur = durs[i]; nfr = int(round(dur * FPS))
-            chunks = sub_chunks(probe.d, sc["say"]) if sc["say"] else []
-            cl = [len(x) for x in chunks]; tot = max(1, sum(cl)); bounds = []; acc = 0; first = 0.0
-            wt = _words_for(i, sc["say"]) if chunks else None
-            if wt:   # word timestamps (TTS_WORDS=1): cue k runs from its first word's start to the next cue's first word
-                n0 = [0]
-                for x in chunks: n0.append(n0[-1] + len(x.split()))
-                first = max(0.0, wt[0][1] - 0.05)
-                bounds = [min(dur, wt[n0[k + 1]][1] - 0.05) if k + 1 < len(chunks) else min(dur, wt[-1][2] + 0.3) for k in range(len(chunks))]
-            else:
-                for x in cl: acc += x; bounds.append(acc / tot * (dur - PAD))
-            for k, ctext in enumerate(chunks):
-                s0 = (bounds[k - 1] if k else first)
-                srt.append((starts[i] + s0, starts[i] + bounds[k], ctext))
-            cache_f = {}
+            kf = font(44, True); kz = (ZONES["sub"][0], ZONES["sub"][1] - 6, ZONES["sub"][2], ZONES["sub"][3] + 6)
+            wt = _words_for(i, sc["say"]) if sc["say"] else None
+            if sc["say"] and not wt: wt = karaoke.even_words(sc["say"], 0.15, max(0.5, dur - PAD))   # silent draft only
+            cs = karaoke.cues(wt, kf, W - 2 * MX - 140, dur) if wt else []
+            for cu in cs: srt.append((starts[i] + cu["s"], starts[i] + cu["e"], karaoke.srt_text(cu)))
+            base = {}
             for fr in range(nfr):
                 t = fr / FPS; T = starts[i] + t
-                ck = next((k for k, b in enumerate(bounds) if t < b), len(chunks) - 1) if chunks else -1
-                sub = chunks[ck] if ck >= 0 else None
-                if t < ANIM: im = paint(S, sc, t / ANIM, sub, T / total, ticks).im.tobytes()
+                if t < ANIM: bim = paint(S, sc, t / ANIM, None, T / total, ticks).im
                 else:
-                    key = (ck, int(T / total * W) // 3)
-                    if key not in cache_f: cache_f = {key: paint(S, sc, 1.0, sub, T / total, ticks).im.tobytes()}
-                    im = cache_f[key]
-                enc.stdin.write(im)
+                    key = int(T / total * W) // 3
+                    if key not in base: base = {key: paint(S, sc, 1.0, None, T / total, ticks).im}
+                    bim = base[key]
+                cu = next((x for x in cs if x["s"] <= t < x["e"]), None)
+                enc.stdin.write((karaoke.draw(bim.copy(), cu, t, kf, kz) if cu else bim).tobytes())
         enc.stdin.close(); enc.wait(); print(f"  chapter {ci + 1} encoded")
     open(f"{work}/segs.txt", "w").write("".join(f"file '{s}'\n" for s in segs))
     mp4 = os.path.join(outdir, slug + ".mp4")

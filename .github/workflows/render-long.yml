@@ -8,7 +8,7 @@ on:
       slug: { description: 'script slug(s), space-separated (render/long/<slug>.<lang>.json)', default: 'context-windows' }
       langs: { description: 'space-separated langs: pt-BR en de fr vi', default: 'en' }
       shards: { description: 'TTS shards per video (1-8). Qwen3 (de) needs ~50 min on 1 shard -> use 4', default: '1' }
-      words: { description: 'also produce word timestamps (faster-whisper) for non-ElevenLabs voices', default: 'false' }
+      words: { description: 'word timestamps (faster-whisper) -> karaoke subtitles timed per word; keep true for finals', default: 'true' }
       qc: { description: 'QC gates (docs/QC-GATES.md): enforce = pre/post score >= 92 required | report = print scores, never block (debug only)', default: 'enforce' }
       hf: { description: 'A/B: render hero scenes (title/flow/points) with HyperFrames (Apache-2.0, render/hf_scenes) instead of PIL; default false = production path', default: 'false' }
       sound: { description: 'OPT-IN sound design (docs/SOUND-DESIGN.md): original procedural music bed + transition SFX under the voice, -16 LUFS. default false = voice only (production default until the owner approves)', default: 'false' }
