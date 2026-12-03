@@ -339,6 +339,7 @@ def _hud(t):
 PACE_FPS, PACE_W, PACE_H = 8, 96, 44          # analysis proxy of the content zone (HUD + subtitle band + progress bar cropped out)
 PACE_PIX = 24                                  # grey-level change that counts a pixel as changed
 PACE_BEAT = 0.06                               # >= 6% of the content zone changed vs the last beat's frame = a visual beat
+PACE_MERGE = 0.6                               # change points closer than this belong to one beat (multi-frame reveal / transition)
 PACE_CUT = 0.40                                # >= 40% changed between two consecutive proxy frames = hard cut
 MAX_STATIC_OK, MAX_STATIC_CRIT, BEATS_MIN, BEATS_MAX = 3.5, 5.0, 20, 30
 
@@ -365,7 +366,10 @@ def pacing(path, w, h):
 
 def pace_checks(c, P, critical, fix, meas):
     mx = P["static"][0][1] if P["static"] else 0.0; long_ = [x for x in P["static"] if x[1] > MAX_STATIC_OK]
-    bpm = len(P["beats"]) * 60.0 / max(1.0, P["dur"])
+    ev = []                                     # one animated transition moves pixels over several proxy frames: count it once (0.6 s refractory)
+    for t in P["beats"]:
+        if not ev or t - ev[-1] >= PACE_MERGE: ev.append(t)
+    bpm = len(ev) * 60.0 / max(1.0, P["dur"])
     jerky = [b for a, b in zip(P["cuts"], P["cuts"][1:]) if b - a < 1.0]
     meas.update({"max_static_s": mx, "beats_per_min": round(bpm, 1), "hard_cuts": len(P["cuts"]), "jerky_cuts": len(jerky)})
     c.add("longest still stretch <= %.1f s (critical > %.0f s)" % (MAX_STATIC_OK, MAX_STATIC_CRIT), 3, lin(mx, MAX_STATIC_OK, MAX_STATIC_CRIT), "max %.1f s" % mx)
