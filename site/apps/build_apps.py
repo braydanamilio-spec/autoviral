@@ -171,6 +171,19 @@ def css_tag(ap):
     return '<link rel="stylesheet" href="%sapps.css?v=%s">' % (ap, _ver("apps.css"))
 
 
+def bundle_css(a_out, head_extra):
+    """One render-blocking request on /apps: append the site stylesheet to the emitted apps.css (same cascade order) and drop its <link>."""
+    m = re.search(r'<link rel="stylesheet" href="/assets/(site-[0-9a-f]+\.css)">', head_extra)
+    src = os.path.join(a_out, "..", "..", "assets", m.group(1)) if m else ""
+    if not (m and os.path.exists(src)):
+        return head_extra
+    css = open(os.path.join(HERE, "static", "apps.css"), encoding="utf-8").read() + "\n" + open(src, encoding="utf-8").read()
+    open(os.path.join(a_out, "apps.css"), "w", encoding="utf-8").write(css)
+    import hashlib
+    _VER["apps.css"] = hashlib.sha256(css.encode()).hexdigest()[:10]
+    return head_extra.replace(m.group(0), "")
+
+
 def js_tag(ap):
     if ap is None:
         return "<script>%s</script>" % open(os.path.join(HERE, "static", "apps.js"), encoding="utf-8").read()
@@ -218,6 +231,8 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
     a_out = os.path.join(out_dir, "apps", "assets"); os.makedirs(a_out, exist_ok=True)
     for f in ("apps.css", "apps.js", "ml-worker.js", "img-worker.js"):
         shutil.copy(os.path.join(HERE, "static", f), a_out)
+    _VER.pop("apps.css", None)
+    head_extra = bundle_css(a_out, head_extra)
     vendor()
     if VENDOR_HOST:   # only the files that must be same-origin; the rest is on the media host
         os.makedirs(os.path.join(a_out, "vendor"), exist_ok=True)
