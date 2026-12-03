@@ -7,7 +7,7 @@ import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = json.load(open(os.path.join(ROOT, "design", "tokens.json"), encoding="utf-8"))
 C = T["color"]
-BLOCK = re.compile(r"(/\*tokens:start\*/\n).*?(/\*tokens:end\*/)", re.S)
+BLOCK = re.compile(r"(/\*tokens(?P<part>-light)?:start\*/\n).*?(/\*tokens(?P=part)?:end\*/)", re.S)
 
 
 def decl(names, theme):
@@ -32,7 +32,22 @@ def dashboard():
             + ":root[data-theme=light]{color-scheme:light;%s--sh:0 10px 28px -12px rgba(0,0,0,.2)}\n" % decl(names, 1))
 
 
-TARGETS = {"site/apps/static/apps.css": apps, "dashboard/css/app.css": dashboard}
+SITE_NAMES = "bg s1 s2 bd text muted dim acc acc2 onacc hov feat free bad purple bgd".split()
+
+
+def cats(theme, prefix=""):
+    return "".join('%s[data-cat="%s"]{--tc:%s;--tc-1:%s;--tc-2:%s}\n' % ((prefix, k) + tuple(v[theme])) for k, v in T["category"].items() if k[0] != "_")
+
+
+def site():
+    return ":root{%s--r:%s;--max:1160px;--mono:%s}\n" % (decl(SITE_NAMES, 0), T["radius"], T["mono"]) + cats(0)
+
+
+def site_light():
+    return ":root[data-theme=light]{%s}\n" % decl(SITE_NAMES, 1) + cats(1, ":root[data-theme=light] ")
+
+
+TARGETS = {"site/static/style.css": (site, site_light), "site/apps/static/apps.css": (apps,), "dashboard/css/app.css": (dashboard,)}
 
 
 def main(check):
@@ -40,10 +55,10 @@ def main(check):
     for rel, make in TARGETS.items():
         path = os.path.join(ROOT, rel)
         src = open(path, encoding="utf-8").read()
-        if len(BLOCK.findall(src)) != 1:
-            bad.append("%s: needs exactly one tokens:start/end block" % rel)
+        if len(BLOCK.findall(src)) != len(make):
+            bad.append("%s: needs %d token blocks" % (rel, len(make)))
             continue
-        new = BLOCK.sub(lambda m: m.group(1) + make() + m.group(2), src)
+        new = BLOCK.sub(lambda m: m.group(1) + make[1 if m.group("part") else 0]() + m.group(3), src)
         if new != src:
             if check:
                 bad.append("%s: token block is stale, run design/build_tokens.py" % rel)
