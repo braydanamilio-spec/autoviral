@@ -33,3 +33,9 @@ Owner: "kêu viết chất lượng mà bài nào cũng na ná cùng 1 motif". A
 
 ## Top-1 bar for video (owner rule, 2026-12-02)
 Target is the best explainer in the world on each topic, not "good enough automation". Therefore: no generic stock-footage filler, no auto "keyword -> video" tools (e.g. MoneyPrinterTurbo-style) as the main look; every scene must be purpose-built (real screen captures, original diagrams/animations, verified numbers) and pass the rubric. Stock b-roll or music only as a minor, licensed accent, never as the core.
+
+## Pacing rule (owner rule, 2026-12-03)
+- No frame may stay visually static for more than 3 s. Every 2–3 s there is a visual beat: a cut, or a clear in-scene change (new element, chart step, code line, token split, gentle push/pan, highlight move), timed to the spoken keyword.
+- Hard cuts every 4–8 s; in-scene beats fill the gaps so the pace is quick but never jerky (no run of cuts under 1 s).
+- Sound does not follow every beat: soft swell only at chapter changes, at most a very light tick about every 10 s.
+- Enforced by the `pacing` check in `scripts/qc_post.py` (max static ≤ 3.5 s, critical > 5 s, 20–30 beats/min).
