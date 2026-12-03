@@ -98,7 +98,7 @@ VENDOR = {"https://registry.npmjs.org/@huggingface/transformers/-/transformers-4
 # Vendor files can be served from our own media host (Cloudflare Pages, deployed by media-deploy.yml) to keep public/ under its
 # 80 MB budget. "" = same-origin /apps/assets/vendor/. Turn on only after media-deploy has published the files AND the /apps CSP
 # (site/firebase.json) allows the host in script-src + connect-src. LOCAL_VENDOR must stay same-origin (new Worker() needs it).
-VENDOR_HOST = os.environ.get("APPS_VENDOR_HOST", "")   # e.g. https://media.aistepguide.com
+VENDOR_HOST = os.environ.get("APPS_VENDOR_HOST", "https://media.aistepguide.com")   # "" = same-origin. After changing VENDOR pins, run media-deploy BEFORE site-deploy (new <hash> path)
 LOCAL_VENDOR = ("worker.min.js", "tesseract.min.js")
 
 
