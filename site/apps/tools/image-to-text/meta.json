@@ -1,0 +1,101 @@
+{
+ "cat": "create",
+ "data": [],
+ "related": [],
+ "see_also": [
+  "speech-to-text",
+  "background-remover"
+ ],
+ "lang": {
+  "en": {
+   "name": "Image to Text (OCR in your browser)",
+   "card": "Pull the text out of a photo, screenshot or scan in 15 languages, free and private. Nothing is uploaded.",
+   "title": "Free Image to Text OCR (no upload, 15 languages)",
+   "h1": "Image to text (OCR)",
+   "desc": "Copy text from photos, screenshots and scans right in your browser. Vietnamese, English and 13 more languages, free, no sign-up, no upload.",
+   "intro": "Add an image and Tesseract reads the text on your device. Pick the language of the text (English can be read alongside it), then copy the result or save it as a .txt file.",
+   "how": [
+    "Choose an image, or paste one from the clipboard.",
+    "Pick the language of the text. Keep “Also read English” on for mixed text.",
+    "Press Extract text. The first run downloads the engine (~4 MB) and the language data (1–3 MB each) once.",
+    "Check the text, then copy it or download a .txt file."
+   ],
+   "method": "Tesseract is an open-source OCR engine (Apache-2.0) with an LSTM neural network trained per language. tesseract.js runs it as WebAssembly in a background worker. Language data comes from fixed, versioned files and is checked against a SHA-256 fingerprint before use. Clear, straight, high-contrast text works best; handwriting, curved text and very small print are read poorly.",
+   "faq": [
+    [
+     "Is my image uploaded?",
+     "No. Only the engine and the language files are downloaded (from jsDelivr); your image is read on your device."
+    ],
+    [
+     "Can it read Vietnamese with accents?",
+     "Yes. Choose Tiếng Việt: the Vietnamese model reads tone marks. Accuracy drops on blurry photos, so crop to the text and use good light."
+    ],
+    [
+     "Does it read handwriting?",
+     "Not well. It is built for printed text such as documents, screenshots, signs and receipts."
+    ]
+   ],
+   "kw": "image to text ocr extract text from image photo to text screenshot scan copy text picture"
+  },
+  "vi": {
+   "name": "Chuyển ảnh thành chữ (OCR ngay trong trình duyệt)",
+   "card": "Lấy chữ từ ảnh chụp, ảnh màn hình hay bản scan, 15 ngôn ngữ, miễn phí và riêng tư. Không tải gì lên.",
+   "title": "Chuyển ảnh thành chữ OCR miễn phí, không tải lên",
+   "h1": "Chuyển ảnh thành chữ (OCR)",
+   "desc": "Lấy chữ từ ảnh chụp, ảnh màn hình, bản scan ngay trong trình duyệt. Tiếng Việt, tiếng Anh và 13 ngôn ngữ khác, miễn phí, không đăng ký, không tải lên.",
+   "intro": "Thêm ảnh, Tesseract sẽ đọc chữ ngay trên máy bạn. Chọn ngôn ngữ của chữ (có thể đọc kèm tiếng Anh), rồi chép kết quả hoặc lưu thành file .txt.",
+   "how": [
+    "Chọn ảnh, hoặc dán ảnh từ bộ nhớ tạm.",
+    "Chọn ngôn ngữ của chữ. Giữ “Đọc kèm tiếng Anh” nếu chữ có lẫn tiếng Anh.",
+    "Bấm Lấy chữ. Lần đầu sẽ tải bộ máy (~4 MB) và dữ liệu ngôn ngữ (1–3 MB mỗi thứ tiếng) một lần.",
+    "Kiểm tra chữ, rồi chép hoặc tải file .txt."
+   ],
+   "method": "Tesseract là bộ máy OCR mã nguồn mở (Apache-2.0) dùng mạng nơ-ron LSTM huấn luyện riêng cho từng ngôn ngữ. tesseract.js chạy nó bằng WebAssembly trong worker nền. Dữ liệu ngôn ngữ lấy từ các file cố định theo phiên bản và được đối chiếu dấu vân tay SHA-256 trước khi dùng. Chữ rõ, thẳng, tương phản cao cho kết quả tốt nhất; chữ viết tay, chữ cong hoặc chữ rất nhỏ sẽ đọc kém.",
+   "faq": [
+    [
+     "Ảnh của tôi có bị tải lên không?",
+     "Không. Chỉ bộ máy và file ngôn ngữ được tải về (từ jsDelivr); ảnh của bạn được đọc trên máy bạn."
+    ],
+    [
+     "Có đọc được tiếng Việt có dấu không?",
+     "Có. Chọn Tiếng Việt: mô hình tiếng Việt đọc được dấu thanh. Ảnh mờ sẽ kém chính xác hơn, nên cắt sát vùng chữ và chụp đủ sáng."
+    ],
+    [
+     "Có đọc được chữ viết tay không?",
+     "Không tốt. Công cụ làm cho chữ in như tài liệu, ảnh màn hình, biển hiệu, hoá đơn."
+    ]
+   ],
+   "kw": "chuyển ảnh thành chữ ocr lấy chữ từ ảnh quét chữ ảnh sang văn bản chụp màn hình image to text"
+  }
+ },
+ "ui": {
+  "en": {
+   "f_file": "Image (or paste one)",
+   "f_lang": "Language of the text",
+   "f_en": "Also read English",
+   "go": "Extract text",
+   "before": "Image",
+   "after": "Text",
+   "copy": "Copy",
+   "download": "Download",
+   "once": "The OCR engine and language data (~{n} MB) download once from jsDelivr, then stay in this browser. Your images are never uploaded.",
+   "cached": "Already downloaded: it runs offline.",
+   "conf": "Confidence: {n}%",
+   "privacy": "Runs entirely in your browser with Tesseract (Apache-2.0) through tesseract.js. Your image never leaves your device."
+  },
+  "vi": {
+   "f_file": "Ảnh (hoặc dán ảnh)",
+   "f_lang": "Ngôn ngữ của chữ",
+   "f_en": "Đọc kèm tiếng Anh",
+   "go": "Lấy chữ",
+   "before": "Ảnh",
+   "after": "Chữ",
+   "copy": "Chép",
+   "download": "Tải",
+   "once": "Bộ máy OCR và dữ liệu ngôn ngữ (~{n} MB) tải một lần từ jsDelivr rồi lưu trong trình duyệt này. Ảnh của bạn không bao giờ bị tải lên.",
+   "cached": "Đã tải sẵn: chạy được khi không có mạng.",
+   "conf": "Độ tin cậy: {n}%",
+   "privacy": "Chạy hoàn toàn trong trình duyệt với Tesseract (Apache-2.0) qua tesseract.js. Ảnh của bạn không rời khỏi máy."
+  }
+ }
+}

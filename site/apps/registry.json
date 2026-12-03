@@ -27,6 +27,7 @@
   {"id": "muse-model-compare", "cat": "video", "icon": "scale", "tags": ["muse", "meta", "compare", "open weights"], "status": "new", "rank": 15, "added": "2026-12-03", "est": 10, "offline": true, "signup": false},
   {"id": "muse-api-request-builder", "cat": "video", "icon": "file-code", "tags": ["muse", "api", "curl", "python"], "status": "new", "rank": 16, "added": "2026-12-03", "est": 30, "offline": true, "signup": false},
   {"id": "speech-to-text", "cat": "create", "icon": "mic", "tags": ["speech", "audio", "whisper", "subtitles"], "status": "new", "rank": 17, "added": "2026-12-03", "est": 30, "offline": true, "signup": false, "next": ["background-remover", "script-to-video-studio"]},
-  {"id": "background-remover", "cat": "create", "icon": "eraser", "tags": ["image", "background", "png"], "status": "new", "rank": 18, "added": "2026-12-03", "est": 10, "offline": true, "signup": false, "next": ["speech-to-text", "script-to-video-studio"]}
+  {"id": "background-remover", "cat": "create", "icon": "eraser", "tags": ["image", "background", "png"], "status": "new", "rank": 18, "added": "2026-12-03", "est": 10, "offline": true, "signup": false, "next": ["speech-to-text", "script-to-video-studio"]},
+  {"id": "image-to-text", "cat": "create", "icon": "scan-text", "tags": ["ocr", "image", "text"], "status": "new", "rank": 19, "added": "2026-12-03", "est": 15, "offline": true, "signup": false, "langs": ["en", "vi"], "next": ["speech-to-text", "background-remover"]}
  ]
 }

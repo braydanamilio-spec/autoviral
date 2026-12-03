@@ -1,0 +1,15 @@
+<section class="card tool">
+ <h2 class="sr">{{h1}}</h2>
+ <div class="grid g2">
+  <div><label for="file">{{f_file}}</label><input id="file" type="file" accept="image/*"></div>
+  <div><label for="lng">{{f_lang}}</label><select id="lng"><option value="eng">English</option><option value="vie">Tiếng Việt</option><option value="por">Português</option><option value="deu">Deutsch</option><option value="fra">Français</option><option value="spa">Español</option><option value="ita">Italiano</option><option value="rus">Русский</option><option value="jpn">日本語</option><option value="kor">한국어</option><option value="hin">हिन्दी</option><option value="ind">Bahasa Indonesia</option><option value="tha">ไทย</option><option value="tur">Türkçe</option><option value="ara">العربية</option></select>
+   <label class="chk-l small" id="enw"><input id="en" type="checkbox" checked> {{f_en}}</label></div>
+ </div>
+ <div class="row"><button class="btn primary" id="go" type="button" disabled>{{go}}</button><span class="small" id="src" role="status"></span></div>
+ <p class="small" id="note"></p>
+ <progress id="bar" class="mlbar" hidden></progress><p class="small" id="msg" role="status" aria-live="polite"></p>
+ <div class="grid g2 bgr"><figure><figcaption class="small">{{before}}</figcaption><img id="inp" alt="{{before}}" hidden></figure>
+  <div><label for="out">{{after}}</label><textarea id="out" rows="12" spellcheck="false"></textarea><p class="small" id="conf"></p></div></div>
+ <div class="row"><button class="btn" id="cp" type="button" disabled>{{copy}}</button><button class="btn" id="dl" type="button" disabled>{{download}} .txt</button></div>
+ <p class="note">{{privacy}}</p>
+</section>
