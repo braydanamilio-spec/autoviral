@@ -25,15 +25,12 @@ runs:
       env: { PKGS: "${{ inputs.packages }}", PW: "${{ inputs.playwright }}", BROWSERS: "${{ inputs.browsers }}" }
       run: |
         d="$HOME/apt-debs"; mkdir -p "$d/partial"
-        if [ -f "$d/complete" ] && { ! ls "$d"/*.deb >/dev/null 2>&1 || sudo dpkg -i "$d"/*.deb >/dev/null; }; then
-          echo "system packages from cache"
-        else
-          rm -f "$d/complete"
-          printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\nBinary::apt::APT::Keep-Downloaded-Packages "true";\n' "$d" | sudo tee /etc/apt/apt.conf.d/99keep-debs >/dev/null
-          sudo apt-get update -qq
-          [ -z "$PW" ] || $PW install-deps $BROWSERS
-          [ -z "$PKGS" ] || sudo apt-get install -y -qq $PKGS >/dev/null
-          sudo rm -rf "$d/partial" "$d/lock" /etc/apt/apt.conf.d/99keep-debs; sudo chown -R "$USER" "$d"; touch "$d/complete"
-        fi
+        # apt itself installs from the cached .deb files (no hand-made `dpkg -i *.deb`: it failed on the first warm-cache runs).
+        printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\nBinary::apt::APT::Keep-Downloaded-Packages "true";\n' "$d" | sudo tee /etc/apt/apt.conf.d/99keep-debs >/dev/null
+        echo "cached packages: $(find "$d" -maxdepth 1 -name '*.deb' | wc -l)"
+        sudo apt-get update -qq
+        [ -z "$PW" ] || $PW install-deps $BROWSERS
+        [ -z "$PKGS" ] || sudo apt-get install -y -qq $PKGS >/dev/null
+        sudo rm -rf "$d/partial" "$d/lock" /etc/apt/apt.conf.d/99keep-debs; sudo chown -R "$USER" "$d"
         [ -z "$PW" ] || $PW install $BROWSERS >/dev/null
         fc-cache -f >/dev/null

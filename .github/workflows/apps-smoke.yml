@@ -3,7 +3,7 @@ name: apps-smoke
 # against a fresh apps-only build served by request interception. Unit tests run first.
 on:
   push:
-    paths: ['site/apps/**', '.github/workflows/apps-smoke.yml']
+    paths: ['site/apps/**', '.github/workflows/apps-smoke.yml', '.github/actions/apt-pw/**']
   workflow_dispatch:
 permissions:
   contents: read

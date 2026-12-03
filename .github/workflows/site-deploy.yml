@@ -9,7 +9,7 @@ on:
       force: { description: 'Deploy even if nothing new is due', required: false, default: 'false' }
   push:
     branches: [main]
-    paths: ['site/**', 'dashboard/**', '.github/workflows/site-deploy.yml']
+    paths: ['site/**', 'dashboard/**', '.github/workflows/site-deploy.yml', '.github/actions/apt-pw/**']
 permissions: { contents: read }
 concurrency: { group: site-deploy, cancel-in-progress: false }
 jobs:
