@@ -25,7 +25,7 @@ EDGE = {"es": "es-ES-AlvaroNeural", "id": "id-ID-ArdiNeural", "hi": "hi-IN-Madhu
 # Microsoft neural voices (edge-tts, free): ONE request per article -> one continuous stream (no sentence joins) + word boundaries
 EDGE_ALL = {"vi": "vi-VN-HoaiMyNeural", "en": "en-US-AndrewNeural", "pt": "pt-BR-AntonioNeural", "de": "de-DE-ConradNeural", "fr": "fr-FR-HenriNeural",
             "es": "es-ES-AlvaroNeural", "id": "id-ID-ArdiNeural", "hi": "hi-IN-MadhurNeural", "ja": "ja-JP-KeitaNeural", "ko": "ko-KR-InJoonNeural",
-            "ru": "ru-RU-DmitryNeural", "tr": "tr-TR-AhmetNeural", "it": "it-IT-DiegoNeural", "ar": "ar-SA-HamedNeural", "th": "th-TH-NiwatNeural"}
+            "ru": "ru-RU-SvetlanaNeural", "tr": "tr-TR-AhmetNeural", "it": "it-IT-DiegoNeural", "ar": "ar-SA-HamedNeural", "th": "th-TH-NiwatNeural"}
 STR = json.load(open(os.path.join(ROOT, "listen_i18n.json"), encoding="utf-8"))
 CJK = ("ja", "ko", "zh", "th")
 BLOCK = {"h1", "h2", "h3", "h4", "p", "li", "blockquote", "pre", "table", "dt", "dd", "summary"}
@@ -148,7 +148,8 @@ def speakable(blocks, lang):
     return out
 
 
-EDGE_FALLBACK = {"hi": "hi-IN-SwaraNeural", "ru": "ru-RU-SvetlanaNeural", "vi": "vi-VN-NamMinhNeural", "en": "en-US-AriaNeural",
+# ru: Dmitry is refused by the service from CI (ConnectionClosedBeforeAudio on every request, 2026-12-03) -> Svetlana primary
+EDGE_FALLBACK = {"hi": "hi-IN-SwaraNeural", "ru": "ru-RU-DmitryNeural", "vi": "vi-VN-NamMinhNeural", "en": "en-US-AriaNeural",
                  "pt": "pt-BR-FranciscaNeural", "de": "de-DE-KatjaNeural", "fr": "fr-FR-DeniseNeural", "es": "es-ES-ElviraNeural",
                  "id": "id-ID-GadisNeural", "ja": "ja-JP-NanamiNeural", "ko": "ko-KR-SunHiNeural", "tr": "tr-TR-EmelNeural",
                  "it": "it-IT-ElsaNeural", "ar": "ar-SA-ZariyahNeural", "th": "th-TH-PremwadeeNeural"}

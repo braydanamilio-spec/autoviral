@@ -73,6 +73,7 @@ jobs:
           mkdir -p out/listen && ls out/listen out/listen-ab 2>/dev/null || true
           python3 -c "import sys; sys.path.insert(0,'render'); import tts; tts.write_summary()" || true
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() || always() }}
         with: { name: "listen-${{ matrix.lang }}-${{ strategy.job-index }}", path: "out/listen/*.mp3\nout/listen-ab/*\nsite/listen_audio/${{ matrix.lang }}/*.json", retention-days: 14, if-no-files-found: warn }
   publish:
     needs: voice
