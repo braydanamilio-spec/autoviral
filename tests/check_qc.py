@@ -107,7 +107,8 @@ class Spelling(unittest.TestCase):
         lt = {"v": "terminal", "title": "THỬ NGAY", "term": {"cwd": "~/a", "lines": [{"cmd": "ls src tests"}, {"out": "cart.py  orders.py  1.240 token"}]}}
         lc = {"v": "claudecode", "title": "VÍ DỤ", "cc": {"prompt": "Tìm lỗii", "events": [{"tool": "Bash", "arg": "pytest -q", "result": "1 failed, 23 passed"}]}, "brands": ["claude"]}
         self.assertEqual(qc_pre.visible_text(lt), "THỬ NGAY"); self.assertEqual(qc_pre.visible_text(lc), "VÍ DỤ")
-        self.assertTrue(qc_pre.ui_code(lt) and qc_pre.ui_code(lc)); self.assertIn("pytest", qc_pre.ui_text(lc))
+        self.assertTrue(qc_pre.ui_code(lt) and qc_pre.ui_code(lc)); self.assertNotIn("pytest", qc_pre.ui_text(lc))   # cc.events / term.lines are verbatim output: not spell-checked
+        self.assertNotIn("cart.py", qc_pre.ui_text(lt)); self.assertEqual(qc_pre.spelling_issues(qc_pre.ui_text({"term": {"lines": [{"out": "f'abc' lỗii"}]}}), "vi", set())[0], [])
         self.assertTrue(qc_pre.spelling_issues(qc_pre.ui_text(lc), "vi", qc_pre.vi_allow())[0])   # misspelled Vietnamese inside a panel stays critical
         self.assertEqual(qc_pre.spelling_issues("Bước đầu: ls src tests", "vi", qc_pre.vi_allow())[0], [])
         self.assertEqual([qc_pre.tkey(x) for x in ({"v": "stat"}, {"visual": {"kind": "logos"}}, {"visual": {"value": "1", "label": "x"}}, {})], ["stat", "logos", "label+value", None])

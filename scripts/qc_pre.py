@@ -184,7 +184,9 @@ def ui_text(sc):
         if isinstance(x, str): out.append(x)
         elif isinstance(x, list): [walk(y) for y in x]
         elif isinstance(x, dict): [walk(y) for k, y in x.items() if not k.startswith("_") and k != "kind"]
-    walk(panels(sc)); return " ".join(out)
+    skip = {"term": "lines", "cc": "events"}          # verbatim commands / tool output (same skip as hf_scenes/textcheck.py); titles and cc.prompt are still checked
+    walk([{k: x for k, x in sc[key].items() if k != skip[key]} if key in skip else sc[key] for key in PANEL_KEYS if isinstance(sc.get(key), dict)])
+    walk([p for p in panels(sc) if p is sc.get("visual")]); return " ".join(out)
 
 
 def tkey(sc):
