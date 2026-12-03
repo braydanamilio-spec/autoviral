@@ -3,7 +3,7 @@ name: render-video
 on:
   workflow_dispatch:
     inputs:
-      slug: { description: 'script slug, e.g. tokens', default: 'tokens' }
+      slug: { description: 'script slug(s), space-separated, e.g. "agents caching rag" (one run renders them all: drafts in parallel, finals one by one)', default: 'tokens' }
       langs: { description: 'space-separated script suffixes (lang or lang.v2, e.g. "en" or "vi.v2" -> <slug>.vi.v2.json)', default: 'vi.v2' }
       stage: { description: 'draft = SILENT draft (0 TTS characters, estimated timing, DRAFT chip) | final = voiced render (needs approved_visual=true)', default: 'draft' }
       approved_visual: { description: 'final only: type true to confirm the silent draft was approved', default: 'false' }
@@ -11,19 +11,36 @@ on:
       fallback_free: { description: 'if ElevenLabs budget/quota is exhausted, render with the FREE edge-tts voice (file is named *.tempvoice.mp4); default false = fail the job', default: 'false' }
       voice_id: { description: 'OPTIONAL ElevenLabs voice id to try instead of the EL_VOICE_* secrets (cached separately; Adam cache untouched)', default: '' }
 permissions: { contents: read }
-concurrency: { group: render, cancel-in-progress: false }
+# Finals share ONE group (ElevenLabs budget/concurrency). GitHub keeps only 1 running + 1 pending per group and cancels the rest,
+# so batch several slugs in ONE dispatch (slug list) instead of several dispatches. Silent drafts (0 TTS chars) get their own group: never cancelled.
+concurrency: { group: "render-${{ inputs.stage == 'final' && 'el' || github.run_id }}", cancel-in-progress: false }
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { slugs: "${{ steps.m.outputs.slugs }}" }
+    steps:
+      - id: m
+        env: { SLUGS: "${{ inputs.slug }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          s = os.environ["SLUGS"].split()
+          assert s and len(s) <= 20 and all(re.fullmatch(r"[a-z0-9-]+", x) for x in s), "bad slug list"
+          print("slugs=" + json.dumps(list(dict.fromkeys(s))))
+          PY
   render:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy: { fail-fast: false, max-parallel: "${{ fromJSON(inputs.stage == 'final' && '1' || '6') }}", matrix: { slug: "${{ fromJSON(needs.plan.outputs.slugs) }}" } }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil
       - uses: actions/cache@v4   # RESTORE before rendering (QA P0): keep generated voice mp3s -> no repeated ElevenLabs characters
         with:
           path: out/audio
-          key: audio-${{ inputs.slug }}-${{ github.run_id }}
-          restore-keys: audio-${{ inputs.slug }}-
+          key: audio-${{ matrix.slug }}-${{ github.run_id }}
+          restore-keys: audio-${{ matrix.slug }}-
       - name: "Render (languages one by one - ElevenLabs free plan allows 2 concurrent requests)"
         working-directory: render
         env:
@@ -34,7 +51,7 @@ jobs:
           EL_VOICE_FR: ${{ secrets.EL_VOICE_FR }}
           EL_VOICE_VI: ${{ secrets.EL_VOICE_VI }}
           EL_VOICE_ES_MX: ${{ secrets.EL_VOICE_ES_MX }}
-          SLUG: ${{ inputs.slug }}
+          SLUG: ${{ matrix.slug }}
           LANGS: ${{ inputs.langs }}
           VOICE_ID: ${{ inputs.voice_id }}
           FALLBACK_FREE: ${{ inputs.fallback_free }}
@@ -79,7 +96,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: videos-${{ inputs.slug }}
+          name: videos-${{ matrix.slug }}
           path: |
             out/*.mp4
             out/*.srt
