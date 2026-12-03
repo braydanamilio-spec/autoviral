@@ -46,7 +46,7 @@ def fmt(v, unit):
 # ---------------- chart (horizontal bars) ----------------
 def chart(sc, sid, t0):
     rows = sc["bars"]; vmax = sc.get("max") or max(r["value"] for r in rows); n = len(rows)
-    D = sc.get("_dur", 5.0); step = min(.22, 1.0 / max(1, len(rows)))
+    D = sc.get("_dur", 5.0); step = min(.15, .8 / max(1, len(rows)))
     X0, X1, Y0 = 660, 1420, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
     h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
     for k in range(5):
@@ -55,18 +55,18 @@ def chart(sc, sid, t0):
     for i, r in enumerate(rows):
         y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
         mark = (f'<span class="ch-ico" style="border-color:{col};color:{col}">' + icon(r["icon"], 40, col) + '</span>') if r.get("icon") else f'<span class="ch-dot" style="background:{col}"></span>'
-        h += (f'<div class="ch-lab" data-t="{beat(sc, i, .4 + i * step, .4 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
+        h += (f'<div class="ch-lab" data-t="{beat(sc, i, .3 + i * step, .3 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
               f'<span><b style="color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
-              f'<div class="ch-bar" data-t="{beat(sc, i, .4 + i * step, .4 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
-              f'<div class="ch-val" data-t="{beat(sc, i, .4 + i * step, .4 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0 + 18}px;color:{col};opacity:0">0</div>')
+              f'<div class="ch-bar" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
+              f'<div class="ch-val" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0 + 18}px;color:{col};opacity:0">0</div>')
     h += f'<div class="ch-unit">{e(sc.get("unit", ""))}</div>'
     if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.5,ease:'power3.out'}},{t0}+k*.1));
  q('.ch-lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:-60}},{{autoAlpha:1,x:0,duration:.45,ease:'power2.out'}},{t0}+.3+k*.12));
- q('.ch-bar').forEach((el,k)=>tl.fromTo(el,{{width:0}},{{width:+el.dataset.w,duration:.9,ease:'power3.out'}},{t0}+(+el.dataset.t)));
- q('.ch-val').forEach((el,k)=>{{const o={{v:0,x:{X0}}};tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},{t0}+(+el.dataset.t));tl.to(o,{{v:+el.dataset.v,x:+el.dataset.x,duration:.9,ease:'power3.out',onUpdate:()=>{{el.textContent=fmt(o.v);el.style.left=(o.x+18)+'px'}}}},{t0}+(+el.dataset.t))}});
+ q('.ch-bar').forEach((el,k)=>tl.fromTo(el,{{width:0}},{{width:+el.dataset.w,duration:.6,ease:'power3.out'}},{t0}+(+el.dataset.t)));
+ q('.ch-val').forEach((el,k)=>{{const o={{v:0,x:{X0}}};tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},{t0}+(+el.dataset.t));tl.to(o,{{v:+el.dataset.v,x:+el.dataset.x,duration:.6,ease:'power3.out',onUpdate:()=>{{el.textContent=fmt(o.v);el.style.left=(o.x+18)+'px'}}}},{t0}+(+el.dataset.t))}});
 }})();"""
     return h, js
 
@@ -263,8 +263,8 @@ def line(sc, sid, t0):
     D = sc.get("_dur", 5.0); step = min(1.6, D * .5 / len(sc["series"]))
     js = f"""(()=>{{const s='#{sid}',q=x=>[...document.querySelectorAll(s+' '+x)];
  q('.a-in').forEach(el=>tl.fromTo(el,{{autoAlpha:0,y:20}},{{autoAlpha:1,y:0,duration:.4}},{t0}));
- q('.pl').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dashoffset':0}},duration:1.0,ease:'power1.inOut'}},{t0}+.3+k*.15));
- q('.lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.3}},{t0}+1.1+k*.15));
+ q('.pl').forEach((el,k)=>tl.to(el,{{attr:{{'stroke-dashoffset':0}},duration:.85,ease:'power1.inOut'}},{t0}+.3+k*.12));
+ q('.lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.3}},{t0}+1.0+k*.12));
 }})();"""
     return h, js
 
