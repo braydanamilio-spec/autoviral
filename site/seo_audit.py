@@ -248,7 +248,7 @@ def main():
     for f, p in pages.items():
         for im in p.imgs:
             s = im.get("src", "")
-            if s.startswith("/"): check(os.path.exists(os.path.join(PUB, s.lstrip("/"))), "image file missing %s: %s" % (s, ctx(f)))
+            if s.startswith("/"): check(os.path.exists(os.path.join(PUB, s.split("?")[0].lstrip("/"))), "image file missing %s: %s" % (s, ctx(f)))
     # ---- scheduled articles: no leak of future items; every due article valid
     from datetime import datetime, timezone
     now = os.environ.get("BUILD_NOW") or os.environ.get("BUILD_DATE") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")

@@ -1021,14 +1021,18 @@ def svg_take(title, bullets, color, label):
     return svg_wrap(W, H, "".join(parts), label)
 
 
+def _hv(s):   # content hash for cache busting (/img/fig is cached 7 days)
+    return hashlib.md5(s.encode("utf-8")).hexdigest()[:8]
+
+
 def fig_html(lang, slug, n, svg, size, alt, cap, narrow=None):
     """narrow = (svg, size): stacked variant served at <=600 px via <picture> (flow diagram)."""
     write("img/fig/%s-%s-%d.svg" % (lang, slug, n), svg)
     src = ""
     if narrow:
         write("img/fig/%s-%s-%dv.svg" % (lang, slug, n), narrow[0])
-        src = '<source media="(max-width:600px)" srcset="/img/fig/%s-%s-%dv.svg" width="%d" height="%d">' % (lang, slug, n, narrow[1][0], narrow[1][1])
-    img = ('<img src="/img/fig/%s-%s-%d.svg" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">' % (lang, slug, n, size[0], size[1], esc(alt)))
+        src = '<source media="(max-width:600px)" srcset="/img/fig/%s-%s-%dv.svg?v=%s" width="%d" height="%d">' % (lang, slug, n, _hv(narrow[0]), narrow[1][0], narrow[1][1])
+    img = ('<img src="/img/fig/%s-%s-%d.svg?v=%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">' % (lang, slug, n, _hv(svg), size[0], size[1], esc(alt)))
     return '<figure class="fig">%s<figcaption>%s</figcaption></figure>' % (("<picture>%s%s</picture>" % (src, img)) if src else img, esc(cap))
 
 
