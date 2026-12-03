@@ -336,10 +336,11 @@ def scene_audio(i, sc, S, work, cache):
     if not mp3: return None, 0.0
     w = f"{work}/a{i:03d}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "44100", "-ac", "1", w], check=True)
-    if os.environ.get("TTS_WORDS") == "1" and used != "elevenlabs" and not os.path.exists(mp3 + ".words.json"):   # word timestamps for karaoke (faster-whisper), cached beside the mp3
-        try: json.dump(tts.word_times(mp3, S["lang"], text), open(mp3 + ".words.json", "w"), ensure_ascii=False)
+    wf = mp3 + (".ctc" if os.environ.get("ALIGN") == "ctc" else "") + ".words.json"   # per-aligner cache name: cached whisper times never mask ALIGN=ctc
+    if os.environ.get("TTS_WORDS") == "1" and used != "elevenlabs" and not os.path.exists(wf):   # word timestamps for karaoke (whisper or CTC), cached beside the mp3
+        try: json.dump(tts.word_times(mp3, S["lang"], text), open(wf, "w"), ensure_ascii=False)
         except Exception as e: print("[tts] word timestamps failed:", repr(e)[:160])
-    WORDFILES[i] = mp3 + ".words.json"
+    WORDFILES[i] = wf
     return w, tts.duration(w)
 
 def _words_for(i, say):
@@ -389,10 +390,10 @@ def render_full(src, outdir, audio_only=False):
             lst.write(f"file '{p}'\n")
         lst.close(); subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/l{ci}.txt", "-c", "copy", f"{work}/v{ci}.wav"], check=True)
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                                "-i", f"{work}/v{ci}.wav", "-c:a", "aac", "-b:a", "128k", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                                 "-pix_fmt", "yuv420p", "-g", str(FPS * 2), seg], stdin=subprocess.PIPE)
         for i in idxs:
-            sc = items[i]; dur = durs[i]; nfr = int(round(dur * FPS))
+            sc = items[i]; dur = durs[i]; f0 = int(round(starts[i] * FPS)); nfr = int(round((starts[i] + dur) * FPS)) - f0   # global frame grid: no per-scene rounding drift
             kf = _hf_subfont() if HF_VIDEO else font(44, True); kz = (ZONES["sub"][0], ZONES["sub"][1] - 6, ZONES["sub"][2], ZONES["sub"][3] + 6)
             wt = _words_for(i, sc["say"]) if sc["say"] else None
             if sc["say"] and not wt: wt = karaoke.even_words(sc["say"], 0.15, max(0.5, dur - PAD))   # silent draft only
@@ -404,7 +405,7 @@ def render_full(src, outdir, audio_only=False):
                 for t_, k_, _ in pl["ev"]: beatlog.append((round(starts[i] + t_, 2), k_))
             ng = len(guard.events)
             for fr in range(nfr):
-                t = fr / FPS; T = starts[i] + t
+                T = (f0 + fr) / FPS; t = max(0.0, T - starts[i])
                 if HF_VIDEO: bim = guard.frame(hf_base(T / total, ticks), T, dur - t)   # HyperFrames frame + camera step when it holds still > 2.6 s
                 elif tm:
                     sc["_ue"] = [max(0.0, (t - r) / ANIM) if r is not None else 1.0 for r in pl["rt"]]
@@ -418,8 +419,11 @@ def render_full(src, outdir, audio_only=False):
             if HF_VIDEO: beatlog += [(round(x, 2), "cam") for x in guard.events[ng:]]
         enc.stdin.close(); enc.wait(); print(f"  chapter {ci + 1} encoded")
     open(f"{work}/segs.txt", "w").write("".join(f"file '{s}'\n" for s in segs))
-    mp4 = os.path.join(outdir, slug + ".mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/segs.txt", "-c", "copy", "-movflags", "+faststart", mp4], check=True)
+    open(f"{work}/wavs.txt", "w").write("".join(f"file '{work}/v{ci}.wav'\n" for ci in range(len(segs))))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/wavs.txt", "-c", "copy", f"{work}/full.wav"], check=True)
+    mp4 = os.path.join(outdir, slug + ".mp4")   # video-only segments + ONE aac encode of the whole voice track: per-segment aac priming no longer stacks up (~33 ms/chapter drift)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/segs.txt", "-i", f"{work}/full.wav", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", mp4], check=True)
     if "--sound" in sys.argv or os.environ.get("SOUND") == "1":   # OPT-IN (default off): original music bed + transition SFX under the voice, docs/SOUND-DESIGN.md
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound")); import mix as _mix, synth as _syn
         rep = _mix.apply_to_video(mp4, _mix.events_from_scenes(items, starts), S["lang"], variant=S.get("sound_variant", "a"), seed=_syn.seed_of(slug) % 1000)
