@@ -1130,8 +1130,9 @@ def card_article(a, lang, h="h3", feat=False, row=False):
         gm = guide_media(lang, a["slug"])
         if gm and gm.get("thumb"):
             img = picture(gm["base"], "thumb", gm["thumb"]["widths"], 800, 450, "", "(max-width:640px) 100vw, (max-width:1000px) 50vw, 360px")
-        else:
-            img = '<img class="dia" src="/img/fig/%s-%s-1.svg" width="760" height="428" alt="" loading="lazy" decoding="async">' % (lang, a["slug"])
+        else:   # designed fallback until the article gets real images: category gradient + concept icon + short label
+            lab = tag_label(lang, tx["tagkeys"][0]) if tx.get("tagkeys") else CATS[tx["category"]][lang]
+            img = '<div class="gc-fb">%s<span>%s</span></div>' % (icon_svg(a.get("icon") or (a["id"] if a["id"] in ICONS else CAT_ICON[tx["category"]]), 40), esc(lab))
         return ('<article class="gcard v2" data-cat="%s" style="--c:%s"><div class="gc-img">%s</div><div class="gc-b"><p class="gc-cat"><i></i>%s</p><%s><a class="stretch" href="%s">%s</a></%s>'
                 '<p class="gc-m"><span>%d %s</span><span>%s</span></p></div></article>'
                 % (tx["category"], c, img, esc(CATS[tx["category"]][lang]), h, a["url"], esc(a["title"]), h, mins, esc(s["read_short"]), esc(lvl)))

@@ -199,7 +199,7 @@ def main():
             lang_vi = "/vi/" in f
             _min = 1000 if re.match(r"(ja|ko|th|zh)/", c) else 1200   # word estimate for unsegmented scripts is approximate
             check(p.words >= _min, "article words %d < %d: %s" % (p.words, _min, c))
-            figs = [im for im in p.imgs if "/img/fig/" in im.get("src", "")]
+            figs = [im for im in p.imgs if re.search(r"/img/(fig|g)/", im.get("src", ""))]
             check(len(figs) >= 3, "article has %d figures (<3): %s" % (len(figs), c))
             check(all(im.get("loading") == "lazy" for im in figs), "figures not lazy: %s" % c)
             internal = {a[0].split("#")[0] for a in p.a if a[4] and a[0].startswith("/") and "/guides/" in a[0] and a[0].split("#")[0] != url_of(f)}

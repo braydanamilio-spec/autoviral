@@ -27,7 +27,8 @@ if (args[0] === '--live') {               // before/after page shots of the live
     for (const u of urls) {
       const p = await ctx.newPage();
       await p.goto(u, { waitUntil: 'networkidle', timeout: 60000 });
-      await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } scrollTo(0, 0); });
+      await p.evaluate(async () => { document.documentElement.style.scrollBehavior = 'auto'; for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } scrollTo(0, 0); });
+      await p.waitForFunction(() => scrollY === 0);
       await p.waitForTimeout(600);
       const name = u.replace(/^https?:\/\/[^/]+/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';
       await p.screenshot({ path: `${out}/${name}-${tag}.jpg`, type: 'jpeg', quality: 72, fullPage: true, clip: { x: 0, y: 0, width: w, height: Math.min(await p.evaluate(() => document.documentElement.scrollHeight), w < 500 ? 2400 : 1800) } });
