@@ -8,9 +8,10 @@ on:
     paths: ['site/**', 'brand/**', 'tests/ui_overlap*', '.github/workflows/ui-overlap.yml']
   pull_request:
     paths: ['site/**', 'tests/ui_overlap*']
+  schedule: [{ cron: '11 3 * * *' }]   # nightly full run on latest main
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "ui-overlap-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "ui-overlap-${{ github.ref }}", cancel-in-progress: false }   # every run finishes: 1 running + 1 queued (newer push replaces the queued one)
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -53,3 +54,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "ui-overlap-${{ matrix.shard }}", path: out/ui-overlap, retention-days: 14 }
+
+  alert:
+    # nightly run failed -> open (or comment on) one tracking issue; free, no secrets beyond GITHUB_TOKEN
+    needs: [audit]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions: { issues: write }
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", WF: "${{ github.workflow }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          t="Nightly $WF failed"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "Failed again: $URL"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "Nightly run on latest main failed: $URL"; fi

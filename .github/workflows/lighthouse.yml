@@ -6,12 +6,13 @@ on:
   workflow_run:
     workflows: [site-deploy]
     types: [completed]
+  schedule: [{ cron: '47 2 * * *' }]   # nightly full run on latest main
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: lighthouse, cancel-in-progress: true }
+concurrency: { group: "lighthouse", cancel-in-progress: false }   # every run finishes: 1 running + 1 queued (newer push replaces the queued one)
 jobs:
   lighthouse:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy: { fail-fast: false, matrix: { form: [desktop, mobile] } }
@@ -64,3 +65,16 @@ jobs:
               s = r.get("summary", {}); f = lambda k: ("%d" % round(s.get(k, 0) * 100)) + ("" if s.get(k, 0) >= 0.95 else " ❌")
               print("| %s | %s | %s | %s | %s | [open](%s) |" % (r["url"].replace("https://aistepguide.com", ""), f("performance"), f("accessibility"), f("best-practices"), f("seo"), links.get(r["url"], "")))
           PY
+
+  alert:
+    # nightly run failed -> open (or comment on) one tracking issue; free, no secrets beyond GITHUB_TOKEN
+    needs: [lighthouse]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions: { issues: write }
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", WF: "${{ github.workflow }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          t="Nightly $WF failed"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "Failed again: $URL"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "Nightly run on latest main failed: $URL"; fi
