@@ -93,13 +93,13 @@ html,body{margin:0;background:#0a0e1a}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
 .chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:800 46px BVP,sans-serif;letter-spacing:4px}
 .cht{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
-.dots{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:18px}.dots i{width:56px;height:12px;border-radius:6px;display:block}
+.dots{position:absolute;left:0;right:0;top:734px;display:flex;justify-content:center;gap:18px}.dots i{width:56px;height:24px;border-radius:12px;display:block}
 .qcard{position:absolute;left:170px;right:170px;top:230px;height:580px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
 .qtag{position:absolute;left:60px;top:40px;font:800 36px BVP,sans-serif;color:#4ade80;letter-spacing:2px}
 .qm{position:absolute;left:56px;top:70px;font:900 260px/1 BVP,serif;color:#facc15;opacity:.25}
 .qt{position:absolute;left:110px;right:110px;top:150px;bottom:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;line-height:1.28}
 .scard{position:absolute;left:260px;right:260px;top:230px;height:400px;border:4px solid #22d3ee;border-radius:34px;background:linear-gradient(160deg,#22d3ee22,#0c1426 60%);box-shadow:0 0 60px #22d3ee22}
-.live{position:absolute;left:40px;top:30px;font:700 30px PlexMono,monospace;color:#4ade80}
+.live{position:absolute;left:40px;top:30px;font:700 36px PlexMono,monospace;color:#4ade80}
 .sval{position:absolute;left:30px;right:30px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;color:#22d3ee;line-height:1.05;white-space:normal}
 .slab{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;text-align:center;top:670px;font:700 46px BVP,sans-serif;color:#facc15;line-height:1.25}
 .ssrc{position:absolute;left:0;right:0;top:820px;text-align:center;font:600 32px BVP,sans-serif;color:#9aa8c4}
@@ -128,8 +128,8 @@ D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i; const $
   $('.a-t').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:-30},{autoAlpha:d.v==='chapter'?.16:1,y:0,duration:A},t0));
   $('.a-card').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:40,scale:.96},{autoAlpha:1,y:0,scale:1,duration:A,ease:'power3.out'},t0+k*.2));
   $('.a-big').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:60,scale:.95},{autoAlpha:1,y:0,scale:1,duration:A,ease:'back.out(1.4)'},t0+.15+k*.2));
-  $('.a-node').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:50,scale:.9},{autoAlpha:1,y:0,scale:1,duration:A,ease:'back.out(1.4)'},t0+.15+k*.18));
-  $('.a-arr').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleX:0,transformOrigin:'left'},{autoAlpha:1,scaleX:1,duration:.3},t0+.3+k*.18));
+  $('.a-node').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:50,scale:.9},{autoAlpha:1,y:0,scale:1,duration:.35,ease:'back.out(1.4)'},t0+.05+k*.07));
+  $('.a-arr').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleX:0,transformOrigin:'left'},{autoAlpha:1,scaleX:1,duration:.25},t0+.15+k*.07));
   $('.a-row').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-120},{autoAlpha:1,x:0,duration:.45,ease:'power3.out'},t0+.1+k*.15));
   $('.a-li').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.4},t0+.3+k*.12));
   $('.a-rib').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleY:.2},{autoAlpha:d.v==='chapter'?1:1,scaleY:1,duration:.35,ease:'power2.out'},t0+.4+k*.02));

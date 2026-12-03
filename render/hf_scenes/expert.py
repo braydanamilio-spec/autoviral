@@ -47,7 +47,7 @@ def fmt(v, unit):
 def chart(sc, sid, t0):
     rows = sc["bars"]; vmax = sc.get("max") or max(r["value"] for r in rows); n = len(rows)
     D = sc.get("_dur", 5.0); step = min(.15, .8 / max(1, len(rows)))
-    X0, X1, Y0 = 660, 1420, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
+    X0, X1, Y0 = 660, 1600, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
     h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
     for k in range(5):
         x = X0 + (X1 - X0) * k / 4
@@ -58,7 +58,7 @@ def chart(sc, sid, t0):
         h += (f'<div class="ch-lab" data-t="{beat(sc, i, .3 + i * step, .3 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
               f'<span><b style="color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><i>{e(r.get("sub", ""))}</i></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
-              f'<div class="ch-bar" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{col}cc,{col})"></div>'
+              f'<div class="ch-bar" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{dark(col, .45)},{dark(col, .65)});box-shadow:inset 0 0 0 3px {col}"></div>'
               f'<div class="ch-val" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0 + 18}px;color:{col};opacity:0">0</div>')
     h += f'<div class="ch-unit">{e(sc.get("unit", ""))}</div>'
     if sc.get("src"): h += f'<div class="src">Nguồn: {e(sc["src"])}</div>'
@@ -328,16 +328,16 @@ CSS += """
 .st-l{position:relative;display:inline-flex;align-items:center;gap:14px;margin:0 30px;font:800 40px/1.2 BVP,sans-serif}.st-l i{width:30px;height:30px;border-radius:8px;display:block}
 .st-eq{position:absolute;left:0;right:0;top:680px;text-align:center;font:900 80px PlexMono,monospace;color:#facc15;text-shadow:0 0 40px #facc1544}
 .app.solo{left:260px!important;width:1400px!important}.app.solo .msg span{max-width:900px}.app{position:absolute;left:110px;top:250px;width:1080px;height:610px;border:3px solid #2a3654;border-radius:22px;background:#171717;display:flex;overflow:hidden}
-.side{width:260px;background:#0f0f0f;padding:20px 16px;display:flex;flex-direction:column;gap:10px}.nb{font:700 28px BVP,sans-serif;color:#e6edf7;border:2px solid #333;border-radius:12px;padding:10px 14px}
-.hist{font:600 30px BVP,sans-serif;color:#9aa0a6;padding:8px 12px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hist.on{background:#262626;color:#e6edf7}
-.main{flex:1;display:flex;flex-direction:column}.top{height:60px;display:flex;align-items:center;padding:0 26px;font:700 28px BVP,sans-serif;color:#9aa0a6;border-bottom:1px solid #262626}
-.thread{flex:1;padding:20px 40px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
-.msg{display:flex}.msg span{font:500 30px/1.35 BVP,sans-serif;max-width:620px}.msg.user{justify-content:flex-end}.msg.user span{background:#2f2f2f;border-radius:24px;padding:12px 22px}
+.side{width:260px;background:#0f0f0f;padding:20px 16px;display:flex;flex-direction:column;gap:10px}.nb{font:700 32px BVP,sans-serif;color:#e6edf7;border:2px solid #333;border-radius:12px;padding:10px 14px}
+.hist{font:600 32px BVP,sans-serif;color:#9aa0a6;padding:8px 12px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hist.on{background:#262626;color:#e6edf7}
+.main{flex:1;display:flex;flex-direction:column}.top{height:64px;display:flex;align-items:center;padding:0 26px;font:700 32px BVP,sans-serif;color:#9aa0a6;border-bottom:1px solid #262626}
+.thread{flex:1;padding:20px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:hidden}
+.msg{display:flex}.msg span{font:500 34px/1.35 BVP,sans-serif;max-width:640px;text-wrap:balance}.msg.user{justify-content:flex-end}.msg.user span{background:#2f2f2f;border-radius:24px;padding:12px 22px}
 .msg.ai span{color:#ececec;padding:4px 0}.msg.note span{color:#facc15;font-weight:700}
-.comp{margin:0 40px 26px;border:2px solid #3a3a3a;border-radius:28px;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 28px;font:500 28px BVP,sans-serif;color:#8e8e8e;background:#212121}
+.comp{margin:0 40px 26px;border:2px solid #3a3a3a;border-radius:28px;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 28px;font:500 32px BVP,sans-serif;color:#8e8e8e;background:#212121}
 .comp b{width:46px;height:46px;border-radius:50%;background:#e6edf7;color:#171717;display:flex;align-items:center;justify-content:center;font-size:28px}
 .pay{position:absolute;left:1230px;right:110px;top:250px;height:610px;border:3px dashed #facc15;border-radius:22px;background:#0c1426;padding:24px}
-.pt{display:flex;align-items:center;gap:12px;font:800 32px BVP,sans-serif;color:#facc15}.pl2{margin-top:22px;display:flex;flex-direction:column;gap:12px}
-.pi{font:600 30px BVP,sans-serif;border-left:6px solid #22d3ee;background:#22d3ee14;padding:8px 14px;border-radius:6px;white-space:nowrap;overflow:hidden}.pi.ai{border-color:#4ade80;background:#4ade8014}
-.pn{position:absolute;left:24px;right:24px;bottom:22px;font:700 30px BVP,sans-serif;color:#9aa8c4}.pc{font:900 64px BVP,sans-serif;color:#facc15}
+.pt{display:flex;align-items:center;gap:12px;font:800 36px BVP,sans-serif;color:#facc15}.pl2{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.pi{font:600 34px BVP,sans-serif;border-left:6px solid #22d3ee;background:#22d3ee14;padding:8px 14px;border-radius:6px;white-space:nowrap;overflow:hidden}.pi.ai{border-color:#4ade80;background:#4ade8014}
+.pn{position:absolute;left:24px;right:24px;bottom:22px;font:700 34px BVP,sans-serif;color:#9aa8c4}.pc{font:900 64px BVP,sans-serif;color:#facc15}
 """
