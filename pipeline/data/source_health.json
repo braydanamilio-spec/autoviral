@@ -1,45 +1,34 @@
 {
  "deepmind": {
-  "error": "not well-formed (invalid token): line 1, column 0",
-  "fails": 1,
-  "status": "error"
+  "status": "ok"
  },
  "github-changelog": {
   "fails": 0,
   "status": "ok"
  },
  "lobsters-ai": {
-  "fails": 1,
-  "status": "robots_disallow"
+  "status": "ok"
  },
  "ms-ai": {
-  "error": "HTTP 410",
-  "fails": 1,
-  "status": "error"
+  "status": "ok"
  },
  "reddit-artificial": {
-  "fails": 1,
-  "status": "robots_disallow"
+  "status": "ok"
  },
  "reddit-claudeai": {
-  "fails": 1,
-  "status": "robots_disallow"
+  "status": "ok"
  },
  "reddit-localllama": {
-  "fails": 1,
-  "status": "robots_disallow"
+  "status": "ok"
  },
  "reddit-openai": {
-  "fails": 1,
-  "status": "robots_disallow"
+  "status": "ok"
  },
  "simonw": {
   "fails": 0,
   "status": "ok"
  },
  "vnexpress-sohoa": {
-  "error": "HTTP 404",
-  "fails": 1,
-  "status": "error"
+  "status": "ok"
  }
 }
