@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04T10:28:34Z",
+ "updated": "2026-12-04T16:30:51Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -235,6 +235,90 @@
      "pacing": 5.07,
      "run_id": "47311226978",
      "updated": "2026-12-04T10:28:34Z"
+    }
+   }
+  },
+  {
+   "id": "rag.en",
+   "slug": "rag",
+   "lang": "en",
+   "kind": "long",
+   "title": "RAG from zero: let AI read your 2,000 pages of documents (with real math)",
+   "stage": "draft_silent",
+   "script_sha": "6d3c8237e9e12121",
+   "run_id": "47370126642",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47370126642",
+   "artifact": "long-rag-en",
+   "drafted_at": "2026-12-04T16:30:51Z",
+   "updated": "2026-12-04T16:30:51Z",
+   "qc": {
+    "pre": {
+     "score": 100.0,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 62.9,
+     "visual": 25.5,
+     "pacing": 5.07,
+     "run_id": "47370126642",
+     "updated": "2026-12-04T16:30:51Z"
+    }
+   }
+  },
+  {
+   "id": "context-windows.hi",
+   "slug": "context-windows",
+   "lang": "hi",
+   "kind": "long",
+   "title": "AI की कॉन्टेक्स्ट विंडो असल में कैसे काम करती है (और लंबी चैट क्यों बिगड़ती है)",
+   "stage": "draft_silent",
+   "script_sha": "91b9fe9e25005c16",
+   "run_id": "47370156851",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47370156851",
+   "artifact": "long-context-windows-hi",
+   "drafted_at": "2026-12-04T16:30:51Z",
+   "updated": "2026-12-04T16:30:51Z",
+   "qc": {
+    "pre": {
+     "score": 99.0,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 57.3,
+     "visual": 20.97,
+     "pacing": 4.0,
+     "run_id": "47370156851",
+     "updated": "2026-12-04T16:30:51Z"
+    }
+   }
+  },
+  {
+   "id": "context-windows.id",
+   "slug": "context-windows",
+   "lang": "id",
+   "kind": "long",
+   "title": "Cara kerja jendela konteks AI (dan kenapa chat Anda makin buruk)",
+   "stage": "draft_silent",
+   "script_sha": "22ba4fc18fd72f55",
+   "run_id": "47370183155",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47370183155",
+   "artifact": "long-context-windows-id",
+   "drafted_at": "2026-12-04T16:30:51Z",
+   "updated": "2026-12-04T16:30:51Z",
+   "qc": {
+    "pre": {
+     "score": 99.8,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 59.8,
+     "visual": 22.65,
+     "pacing": 4.87,
+     "run_id": "47370183155",
+     "updated": "2026-12-04T16:30:51Z"
     }
    }
   }
