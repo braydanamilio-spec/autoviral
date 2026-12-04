@@ -393,13 +393,13 @@ def main():
             check(len(re.findall(r"^### ", body.split(h2[-1])[-1] if h2 else "", re.M)) >= 3, "last H2 must be an FAQ with >=3 questions: " + cx)
             check(len(re.findall(r"\]\(@(?:guide|res|page):", body)) >= 5, "need >=5 internal @refs: " + cx)
             check(len(set(re.findall(r"\]\((https?://[^)\s]+)", body)) | {x.rsplit("|", 1)[1] for x in fm.get("sources", "").split(";;") if "|http" in x}) >= 3, "need >=3 distinct external URLs (body + sources): " + cx)
-    # ---- channels: a page may only link to ITS language's channel/Page (none for languages without one); no cross-language channel links
+    # ---- channels: a page may only link to ITS language's channel/Page (English for languages without one); no cross-language channel links
     cfg_ = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
-    chd = json.load(open(os.path.join(ROOT, "..", "config", "channels.json"), encoding="utf-8"))["channels"]
-    handle = {c["id"]: c.get("ytHandle", "") for c in chd}
+    yt_, fb_ = cfg_.get("youtube_channels", {}), cfg_.get("facebook_pages", {})
     own_ = {}
-    for lg_, cid_ in (("en", "en"), ("vi", "vi"), ("pt", "pt-BR"), ("de", "de"), ("fr", "fr"), ("es", "es"), ("id", "id"), ("hi", "hi"), ("ja", "ja")):
-        own_[lg_] = {x for x in ("https://www.youtube.com/" + handle.get(cid_, ""), cfg_.get("facebook_pages", {}).get(cid_, "")) if x and not x.endswith("/")}
+    for lg_ in ("en", "vi", "pt", "de", "fr", "es", "id", "hi", "ja", "ko", "ru", "tr", "it", "ar", "th"):   # no channel -> English
+        cid_ = "pt-BR" if lg_ == "pt" else lg_ if lg_ in yt_ else "en"
+        own_[lg_] = {x for x in ("https://www.youtube.com/" + yt_.get(cid_, ""), fb_.get(cid_, "")) if x and not x.endswith("/")}
     for f, p in pages.items():
         lg_ = re.search(r'<html lang="([^"]+)"', open(f, encoding="utf-8").read()).group(1).split("-")[0]
         txt_ = open(f, encoding="utf-8").read()

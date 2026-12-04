@@ -60,9 +60,10 @@ for _l in ALL:                                  # per-language string overrides:
 PREFIX = {l: ("" if l == "en" else "/" + l) for l in ALL}
 HREFLANG = {l: LANGMETA[l][1] for l in ALL}
 DIR = {l: LANGMETA[l][3] for l in ALL}
-CH_LANGS = BASE5   # only these languages have a YouTube channel / Facebook Page
-CH_ID = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}
-ACCENT = {"pt-BR": "#22d3ee", "en": "#facc15", "de": "#4ade80", "vi": "#c084fc", "fr": "#fb923c"}
+OWN_CH = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr", "es": "es", "id": "id", "hi": "hi", "ja": "ja"}   # page language -> its channel
+CH_ID = {l: OWN_CH.get(l, "en") for l in ALL}   # languages without a channel use the English one (owner rule 2026-12-04)
+CH_LANGS = ALL
+ACCENT = {"pt-BR": "#22d3ee", "en": "#facc15", "de": "#4ade80", "vi": "#c084fc", "fr": "#fb923c", "es": "#f87171", "id": "#34d399", "hi": "#fbbf24", "ja": "#f472b6"}
 
 esc = html.escape
 WARN = []
@@ -210,18 +211,16 @@ def front(path):
 
 
 # ---------------------------------------------------------------- data
-channels_raw = json.load(open(os.path.join(REPO, "config", "channels.json"), encoding="utf-8"))["channels"]
 BRAND_MANIFEST = json.load(open(os.path.join(REPO, "brand", "manifest.json"), encoding="utf-8"))["channels"]
 copy_raw = json.load(open(os.path.join(REPO, "brand", "channels.copy.json"), encoding="utf-8"))
 CHANNELS = {}
-for c in channels_raw:  # only non-sensitive fields are used (no owner emails)
-    if c["id"] in ACCENT:
-        CHANNELS[c["id"]] = {
-            "id": c["id"], "name": c["name"], "handle": c.get("ytHandle", ""),
-            "bio": copy_raw.get(c["id"], {}).get("bio", ""),
-            "fb": CFG.get("facebook_pages", {}).get(c["id"], ""),
-        }
-CH_LIST = [CHANNELS[CH_ID[l]] for l in CH_LANGS]
+for cid in ACCENT:  # public data only: names from brand/manifest.json, handles and Pages from site/config.json
+    CHANNELS[cid] = {
+        "id": cid, "name": BRAND_MANIFEST[cid]["name"], "handle": CFG.get("youtube_channels", {}).get(cid, ""),
+        "bio": copy_raw.get(cid, {}).get("bio", ""),
+        "fb": CFG.get("facebook_pages", {}).get(cid, ""),
+    }
+CH_LIST = [CHANNELS[i] for i in dict.fromkeys(OWN_CH.values())]
 
 
 try:   # languages with the /apps/ dashboard = what site/apps builds (bundles that pass i18n checks); others keep the /tools/ hub
@@ -238,13 +237,13 @@ def tools_url(lang):
 
 
 def own_ch(lang):
-    """(channel for this page language, has_own_channel)"""
-    return (CHANNELS[CH_ID[lang]] if lang in CH_LANGS else None), lang in CH_LANGS
+    """(channel for this page language, True); languages without a channel get the English one"""
+    return CHANNELS[CH_ID[lang]], True
 
 
-def own_fb(lang):
-    """Facebook Page of the page language, also for languages that have a Page but no channel card yet (es, id, hi, ja)."""
-    return CFG.get("facebook_pages", {}).get(CH_ID.get(lang, lang), "")
+def ch_bio(c, lang):
+    """channel bios are in the channel's own language: never show one on a page of another language"""
+    return c["bio"] if OWN_CH.get(lang) == c["id"] else ""
 
 
 def ch_links(c, s, tag="li"):
@@ -569,7 +568,7 @@ def org_ld(lang=None):
     own = CHANNELS[CH_ID[lang]] if lang in CH_LANGS else None   # only the page language's own channel is exposed
     return {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "url": BASE + "/",
             "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"},
-            "sameAs": ([yt_url(own)] if own and own["handle"] else []) + ([own_fb(lang)] if lang and own_fb(lang) else [])}
+            "sameAs": ([yt_url(own)] if own and own["handle"] else []) + ([own["fb"]] if own and own["fb"] else [])}
 
 
 def crumbs_ld(items):
@@ -810,8 +809,6 @@ def footer(lang):
             legal.append((pg["url"], (pg.get("short") or pg["title"]) + ("" if lang in FULL else " (EN)")))
     oc, has = own_ch(lang)
     chs = "".join("<li>%s</li>" % x for x in re.findall(r"<a .*?</a>", ch_links(oc, lg))).replace(esc(oc["name"]) + " · ", "") if has else ""
-    if not has and own_fb(lang):
-        chs = '<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (own_fb(lang), esc(lg.get("fb", "Facebook")))
     ul = lambda it: "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a></li>' % (u, esc(t)) for u, t in it)
     cols = '<div><h2>%s</h2><p>%s</p></div>' % (SITE, esc(lg["footer_about"]))
     cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_explore"]), ul(explore))
@@ -1319,8 +1316,8 @@ def channel_cards(lang):
     if not has:
         return ""
     links = "".join(re.findall(r"<a .*?</a>", ch_links(c, s)))
-    return ('<div class="grid"><div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><h3>%s</h3><p>%s</p><div class="links">%s</div></div></div>'
-            % (ACCENT[c["id"]], c["id"], esc(c["name"]), esc(c["bio"]), links))
+    return ('<div class="grid"><div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><h3 translate="no">%s</h3><p>%s</p><div class="links">%s</div></div></div>'
+            % (ACCENT[c["id"]], c["id"], esc(c["name"]), esc(ch_bio(c, lang)), links))
 
 
 def channel_list_html(lang):
@@ -1499,7 +1496,7 @@ def role_nav(lang):
 def build_channels(lang):
     s = STR[lang]
     cards = []
-    for l in CH_LANGS:
+    for l in OWN_CH:
         c = CHANNELS[CH_ID[l]]
         links = "".join(re.findall(r"<a .*?</a>", ch_links(c, s))).replace(esc(c["name"]) + " · ", "")
         cards.append('<div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><div class="lang">%s</div><h2>%s</h2><div class="links">%s</div></div>'
@@ -1594,7 +1591,7 @@ def build_stub(lang):
     body = ('<section class="hero"><span class="kicker">%s</span><h1>%s</h1><p>%s</p><div class="btns">%s</div></section>'
             '<section class="block"><div class="card ch" style="--c:%s"><img src="/img/avatar-%s.png" width="64" height="64" alt="" loading="lazy"><h2>%s</h2><p>%s</p></div></section>'
             '<section class="block"><h2>%s</h2><div class="grid">%s</div><div class="notice">%s</div></section>'
-            % (esc(s["hero_kicker"]), esc(s["hero_title"]), esc(s["hero_sub"]), links, ACCENT[c["id"]], c["id"], esc(c["name"]), esc(c["bio"]), esc(s["cards_title"]), cards, esc(s["stub_note"])))
+            % (esc(s["hero_kicker"]), esc(s["hero_title"]), esc(s["hero_sub"]), links, ACCENT[c["id"]], c["id"], esc(c["name"]), esc(ch_bio(c, lang)), esc(s["cards_title"]), cards, esc(s["stub_note"])))
     ld = [{"@context": "https://schema.org", "@graph": [org_ld(lang), {"@type": "WebSite", "@id": BASE + "/#website-" + lang, "url": BASE + home_url(lang), "name": SITE, "inLanguage": HREFLANG[lang]}]}]
     title = "%s | %s" % (c["name"], SITE)
     render(lang, home_url(lang), title, s["hero_sub"][:150], body, alt=alt, ld=ld, full_title=title)

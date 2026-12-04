@@ -3,9 +3,9 @@ name: seo-gate
 on:
   push:
     branches: [main]
-    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', 'site/video_block.py', 'scripts/attach_video.py', 'tests/check_video_embed.py', 'scripts/publish_queue.py', 'tests/check_publish_queue.py', '.github/workflows/seo-gate.yml']
+    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', 'site/video_block.py', 'scripts/attach_video.py', 'tests/check_video_embed.py', 'scripts/publish_queue.py', 'tests/check_publish_queue.py', 'tests/check_channels.py', 'site/config.json', 'brand/manifest.json', '.github/workflows/seo-gate.yml']
   pull_request:
-    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', 'site/video_block.py', 'scripts/attach_video.py', 'tests/check_video_embed.py', 'scripts/publish_queue.py', 'tests/check_publish_queue.py']
+    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', 'site/video_block.py', 'scripts/attach_video.py', 'tests/check_video_embed.py', 'scripts/publish_queue.py', 'tests/check_publish_queue.py', 'tests/check_channels.py', 'site/config.json', 'brand/manifest.json']
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: "seo-gate-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
@@ -21,6 +21,7 @@ jobs:
       - run: python3 tests/check_seo_gate.py
       - run: python3 tests/check_video_embed.py
       - run: python3 tests/check_publish_queue.py
+      - run: python3 tests/check_channels.py
       - run: python3 scripts/publish_queue.py hold
       - name: Build (for hreflang and structured data)
         run: python3 site/build.py
