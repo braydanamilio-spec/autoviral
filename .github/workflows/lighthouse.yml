@@ -74,6 +74,25 @@ jobs:
           artifactName: lighthouse-${{ matrix.form }}-${{ matrix.shard }}
           uploadArtifacts: true
           temporaryPublicStorage: true
+      - name: Explain a failed collect (public annotations)
+        if: failure() && steps.lh.outcome == 'failure'
+        timeout-minutes: 6
+        env: { URLS: "${{ steps.u.outputs.urls }}", FORM: "${{ matrix.form }}" }
+        run: |
+          done_urls=$(cat .lighthouseci/lhr-*.json 2>/dev/null | jq -r 'select(.runtimeError == null) | .requestedUrl' | sort -u)
+          cat .lighthouseci/lhr-*.json 2>/dev/null | jq -r 'select(.runtimeError) | "::error::runtimeError \(.requestedUrl) \(.runtimeError.code): \(.runtimeError.message)"' | sort -u
+          preset=""; [ "$FORM" = desktop ] && preset="--preset=desktop"
+          n=0
+          for u in $URLS; do
+            echo "$done_urls" | grep -qxF "$u" && continue
+            n=$((n+1)); [ $n -gt 3 ] && break
+            if timeout 100 npx -y lighthouse@12 "$u" $preset --quiet --chrome-flags="--no-sandbox --headless=new" --output=json --output-path=lh-debug.json > lh-debug.log 2>&1; then
+              msg="retry OK (intermittent): $(jq -r '.runtimeError.message // "no runtimeError"' lh-debug.json)"
+            else
+              msg="exit $?: $(grep -iE 'error|runtime|timeout|fail' lh-debug.log | head -3 | tr '\n' ' ' | cut -c1-600)"
+            fi
+            echo "::error::collect incomplete for $u - $msg"
+          done
       - name: Scores table
         if: always()
         env: { FORM: '${{ matrix.form }}', LINKS: '${{ steps.lh.outputs.links }}', MANIFEST: '${{ steps.lh.outputs.manifest }}' }
