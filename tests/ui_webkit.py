@@ -40,6 +40,16 @@ def listen(pw, base, out, res):
                         tgt = p.evaluate("() => { const a = window.ASG_LISTEN_AUDIO; const x = Math.floor(a.duration * 0.6); a.currentTime = x; return x }")
                         p.wait_for_timeout(2500); sk = p.evaluate(STATE); r["seek"] = {"target": tgt, "t": sk["t"], "paused": sk["paused"], "ok": (sk["t"] or 0) >= tgt and not sk["paused"]}
                         p.screenshot(path=os.path.join(out, "listen-%s-%s-seek.png" % (lang, dev)))
+                    if r["t1"]["voice"] == "ag":   # "listen again from the start": button, R key, and play after the end
+                        again = {}
+                        for how in ("button", "key", "ended"):
+                            if how == "ended":
+                                p.evaluate("() => { const a = window.ASG_LISTEN_AUDIO; a.currentTime = a.duration - 1 }"); p.wait_for_timeout(4000); p.locator('[data-a="pp"]').click()
+                            else:
+                                p.evaluate("() => { window.ASG_LISTEN_AUDIO.currentTime = 60 }"); p.wait_for_timeout(1500)
+                                p.keyboard.press("r") if how == "key" else p.locator('[data-a="restart"]').click()
+                            p.wait_for_timeout(2500); s = p.evaluate(STATE); again[how] = bool(0 < (s["t"] or 0) < 15 and not s["paused"])
+                        r["restart"] = again
                     p.keyboard.press("l"); p.wait_for_timeout(2500); r["t2"] = p.evaluate(STATE)
                     a, b = r["t1"], r["t2"]
                     r["playing"] = bool((a["t"] or 0) > 0.5 and not a["paused"]) if a["voice"] == "ag" else a["speaking"]
@@ -90,8 +100,8 @@ def main():
     for r in res:
         if "lang" in r:
             t1 = r.get("t1") or {}
-            ok = r.get("playing") and r.get("advanced") and not t1.get("overflow") if t1 else ("note" in r and r["lang"] == "ar")
-            txt = ("voice=%s t=%s playing=%s advanced=%s overflow=%s err=%s" % (t1.get("voice"), t1.get("t"), r.get("playing"), r.get("advanced"), t1.get("overflow"), t1.get("err"))) if t1 else r.get("note", r.get("error", ""))
+            ok = r.get("playing") and r.get("advanced") and not t1.get("overflow") and all(r.get("restart", {}).values()) if t1 else ("note" in r and r["lang"] == "ar")
+            txt = ("voice=%s t=%s playing=%s advanced=%s overflow=%s err=%s restart=%s" % (t1.get("voice"), t1.get("t"), r.get("playing"), r.get("advanced"), t1.get("overflow"), t1.get("err"), r.get("restart"))) if t1 else r.get("note", r.get("error", ""))
             pg = "listen " + r["lang"]
         else:
             ok = r.get("cards", 0) >= 7 and not r.get("overflow") and not r.get("errors")
@@ -101,8 +111,8 @@ def main():
         lines.append("| %s | %s | %s | %s %s |" % (r["engine"], r["device"], pg, "✅" if ok else "❌", txt))
     md = "### WebKit UI checks\n" + "\n".join(lines) + "\n"
     print(md)
-    rows = ["%s/%s/%s playing=%s advanced=%s seek_ok=%s first_play_ms=%s%s%s" % (r["engine"], r["device"], r["lang"], r.get("playing"), r.get("advanced"),
-            (r.get("seek") or {}).get("ok"), r.get("first_play_ms"), " ERROR" if r.get("error") else (" no-button" if r.get("note") else ""),
+    rows = ["%s/%s/%s playing=%s advanced=%s seek_ok=%s first_play_ms=%s restart=%s%s%s" % (r["engine"], r["device"], r["lang"], r.get("playing"), r.get("advanced"),
+            (r.get("seek") or {}).get("ok"), r.get("first_play_ms"), r.get("restart"), " ERROR" if r.get("error") else (" no-button" if r.get("note") else ""),
             "" if r.get("playing") or r.get("note") else " t1=%s errors=%s" % (r.get("t1"), r.get("errors"))) for r in res if "lang" in r]
     print("::notice title=listen results (%d failed rows)::%s" % (bad, "%0A".join(rows)))   # readable through the public check-run API
     s = os.environ.get("GITHUB_STEP_SUMMARY")
