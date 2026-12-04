@@ -31,14 +31,14 @@ jobs:
           l = os.environ["LANGS"].split()
           assert l and all(x in ok for x in l), "bad langs"
           assert re.fullmatch(r"[a-z0-9,-]+", os.environ["IDS"]), "bad ids"
-          n = int(os.environ.get("SHARDS") or 1); assert 1 <= n <= 8, "shards 1..8"
+          n = int(os.environ.get("SHARDS") or 1); assert 1 <= n <= 16, "shards 1..16"
           print("matrix=" + json.dumps([{"lang": x, "shard": "%d/%d" % (i, n)} for x in l for i in range(n)]))
           PY
   voice:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 350   # Qwen3 on CPU: some pt/de shards need more than 2 h
-    strategy: { fail-fast: false, max-parallel: 6, matrix: { include: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
+    strategy: { fail-fast: false, max-parallel: 16, matrix: { include: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
     env: { LANG_: '${{ matrix.lang }}', IDS: '${{ inputs.ids }}', TTS_NO_ELEVENLABS: '1', SITE_OUT: '${{ github.workspace }}/out/pub', SHARD: '${{ matrix.shard }}', ENGINE: '${{ inputs.engine }}', VOICE: '${{ inputs.voice }}', AB: '${{ inputs.ab }}' }
     steps:
       - uses: actions/checkout@v4
