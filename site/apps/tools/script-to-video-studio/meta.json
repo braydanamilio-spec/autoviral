@@ -233,7 +233,16 @@
    "f_autoc": "Auto charts from numbers in the script (add [source: URL] to cite them)",
    "m_el_voices": "Connect ElevenLabs in {k} to choose a voice",
    "e_needel": "Connect your ElevenLabs key in {k} first.",
-   "q_sync_w": "Karaoke timed word by word from the voice's own timestamps."
+   "q_sync_w": "Karaoke timed word by word from the voice's own timestamps.",
+   "need": "No key needed for steps 1–5. For sound, record your own voice or upload an audio file in step 3 (free). The AI voice is optional and needs your own Gemini or ElevenLabs API key.",
+   "mic_h": "Your voice (free, no key)",
+   "b_mic": "Record my voice",
+   "b_micstop": "Stop recording",
+   "m_mic": "Recording… read the captions on the preview aloud, then press Stop.",
+   "e_mic": "The browser could not use the microphone. Allow microphone access for this site, or upload an audio file instead.",
+   "ai_need": "AI voice needs your own API key: create one on the provider's page, then paste it in AI connections. The provider sets free limits and prices.",
+   "w_silent": "This video will have no sound.",
+   "b_addvoice": "Add a voice"
   },
   "vi": {
    "steps_l": "Các bước",
@@ -374,7 +383,16 @@
    "f_autoc": "Tự tạo biểu đồ từ số liệu trong kịch bản (thêm [source: URL] để ghi nguồn)",
    "m_el_voices": "Kết nối ElevenLabs trong {k} để chọn giọng",
    "e_needel": "Hãy kết nối khóa ElevenLabs trong {k} trước.",
-   "q_sync_w": "Karaoke căn theo từng từ, dựa trên mốc thời gian của chính giọng đọc."
+   "q_sync_w": "Karaoke căn theo từng từ, dựa trên mốc thời gian của chính giọng đọc.",
+   "need": "Bước 1–5 không cần khóa. Muốn video có tiếng: tự thu giọng hoặc tải tệp âm thanh ở bước 3 (miễn phí). Giọng AI là tùy chọn và cần khóa API Gemini hoặc ElevenLabs của chính bạn.",
+   "mic_h": "Giọng của bạn (miễn phí, không cần khóa)",
+   "b_mic": "Thu giọng của tôi",
+   "b_micstop": "Dừng thu",
+   "m_mic": "Đang thu… đọc to phụ đề trên khung xem trước, xong bấm Dừng.",
+   "e_mic": "Trình duyệt không dùng được micro. Hãy cho phép trang này dùng micro, hoặc tải lên tệp âm thanh.",
+   "ai_need": "Giọng AI cần khóa API của bạn: tạo khóa trên trang của nhà cung cấp rồi dán vào Kết nối AI. Hạn mức miễn phí và giá do nhà cung cấp quy định.",
+   "w_silent": "Video này sẽ không có tiếng.",
+   "b_addvoice": "Thêm giọng đọc"
   }
  }
 }

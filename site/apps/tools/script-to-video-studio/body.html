@@ -7,6 +7,7 @@
   <button type="button" role="tab" id="st4" aria-controls="p4" aria-selected="false" data-step="4" tabindex="-1"><b>4</b> {{s4}}</button>
   <button type="button" role="tab" id="st5" aria-controls="p5" aria-selected="false" data-step="5" tabindex="-1"><b>5</b> {{s5}}</button>
  </div>
+ <p class="note" id="needs">{{need}}</p>
  <div class="svs-grid">
  <div class="svs-main">
   <div role="tabpanel" id="p1" aria-labelledby="st1" data-panel="1">
@@ -58,8 +59,14 @@
    <ul class="svs-chk" id="chk"></ul>
   </div>
   <div role="tabpanel" id="p3" aria-labelledby="st3" data-panel="3" hidden>
-   <h3 class="svs-h" style="margin-top:0">{{tts_h}}</h3>
+   <h3 class="svs-h" style="margin-top:0">{{mic_h}}</h3>
+   <div class="row"><button class="btn primary" type="button" id="bMic">{{b_mic}}</button></div>
+   <p class="small" id="micMsg" role="status" aria-live="polite"></p>
+   <label for="audio">{{f_audio}}</label><input id="audio" type="file" accept="audio/*"><p class="small" id="audInfo"></p>
+   <h3 class="svs-h">{{tts_h}}</h3>
    <p class="small">{{tts_help}}</p>
+   <p class="note">{{ai_need}} <a href="https://aistudio.google.com/apikey" rel="noopener">aistudio.google.com/apikey</a> · <a href="https://elevenlabs.io/app/developers/api-keys" rel="noopener">elevenlabs.io</a></p>
+   <div class="row"><button class="btn sm" type="button" data-keys="gemini">{{b_keys}}</button></div>
    <div class="grid g2" style="gap:0 12px">
     <div><label for="tmodel">{{f_tmodel}}</label><select id="tmodel"><option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS</option><option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash-Lite TTS</option><option value="eleven_flash_v2_5">ElevenLabs Flash v2.5</option><option value="eleven_v3">ElevenLabs v3</option></select></div>
     <div><label for="tvoice">{{f_tvoice}}</label><select id="tvoice"></select></div>
@@ -72,7 +79,6 @@
    <label for="voice">{{f_voice}}</label><select id="voice"><option value="">{{v_none}}</option></select>
    <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="bCal">{{b_cal}}</button></div>
    <label for="speed">{{f_speed}} <output id="speedV">1.0×</output></label><input id="speed" type="range" min="0.8" max="1.3" step="0.05" value="1">
-   <label for="audio">{{f_audio}}</label><input id="audio" type="file" accept="audio/*"><p class="small" id="audInfo"></p>
    <p class="note">{{voice_note}}</p>
   </div>
   <div role="tabpanel" id="p4" aria-labelledby="st4" data-panel="4" hidden>
@@ -87,6 +93,7 @@
    <h3 class="svs-h" style="margin-top:0">{{qc_h}}</h3>
    <div class="kpis"><div class="kpi" id="qcK"><div class="v" id="qcV">–</div><div class="k">{{qc_k}}</div></div></div>
    <ul class="svs-chk" id="qcL"></ul>
+   <p class="note" id="silent" role="status" hidden>{{w_silent}} <button class="btn sm" type="button" id="bAddVoice">{{b_addvoice}}</button></p>
    <div class="row">
     <button class="btn primary" type="button" id="bRender">{{b_render}}</button>
     <button class="btn" type="button" id="bSrt">{{b_srt}}</button>

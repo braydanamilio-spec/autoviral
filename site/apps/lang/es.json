@@ -1216,7 +1216,16 @@
     "f_autoc": "Gráficos automáticos a partir de los números del guion (añade [source: URL] para citar la fuente)",
     "m_el_voices": "Conecta ElevenLabs en {k} para elegir una voz",
     "e_needel": "Conecta primero tu clave de ElevenLabs en {k}.",
-    "q_sync_w": "Karaoke sincronizado palabra por palabra con las marcas de tiempo de la propia voz."
+    "q_sync_w": "Karaoke sincronizado palabra por palabra con las marcas de tiempo de la propia voz.",
+    "need": "Los pasos 1–5 no necesitan clave. Para tener sonido, graba tu voz o sube un archivo de audio en el paso 3 (gratis). La voz con IA es opcional y necesita tu propia clave de API de Gemini o ElevenLabs.",
+    "mic_h": "Tu voz (gratis, sin clave)",
+    "b_mic": "Grabar mi voz",
+    "b_micstop": "Detener grabación",
+    "m_mic": "Grabando… lee en voz alta los subtítulos de la vista previa y luego detén.",
+    "e_mic": "El navegador no pudo usar el micrófono. Permite el micrófono para este sitio o sube un archivo de audio.",
+    "ai_need": "La voz con IA necesita tu propia clave de API: créala en la página del proveedor y pégala en Conexiones de IA. El proveedor fija los límites gratuitos y los precios.",
+    "w_silent": "Este video no tendrá sonido.",
+    "b_addvoice": "Añadir voz"
    }
   },
   "muse-model-compare": {

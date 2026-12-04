@@ -268,10 +268,21 @@ $('#bCal').addEventListener('click',function(){if(!SS||!P)return;if(!voices[el.v
   if(!tx){res.push(s.end-s.start);i++;next();return}
   var u=utter(tx),t0=0;u.onstart=function(){t0=performance.now()};u.onend=u.onerror=function(){res.push(t0?(performance.now()-t0)/1000:s.end-s.start);i++;next()};SS.speak(u)})()});
 /* ---- uploaded audio ---- */
-el.audio.addEventListener('change',function(){var f=el.audio.files&&el.audio.files[0];if(!f)return;if(f.size>60e6){el.audInfo.textContent=T('e_big');return}
+function useAudio(f){if(f.size>60e6){el.audInfo.textContent=T('e_big');return}
  var AC=W0.AudioContext||W0.webkitAudioContext;if(!AC){el.audInfo.textContent=T('e_audio');return}
- f.arrayBuffer().then(function(b){return new AC().decodeAudioData(b)}).then(function(buf){audioBuf=buf;TTS=null;tq.bWav.hidden=true;if(audioURL)URL.revokeObjectURL(audioURL);audioURL=URL.createObjectURL(f);
-  el.audInfo.textContent=T('m_audio',{d:buf.duration.toFixed(1)});rebuild()}).catch(function(){el.audInfo.textContent=T('e_audio')})});
+ f.arrayBuffer().then(function(b){var c=new AC();return c.decodeAudioData(b).then(function(d){if(c.close)c.close();return d})}).then(function(buf){audioBuf=buf;TTS=null;tq.bWav.hidden=true;if(audioURL)URL.revokeObjectURL(audioURL);audioURL=URL.createObjectURL(f);
+  el.audInfo.textContent=T('m_audio',{d:buf.duration.toFixed(1)});rebuild()}).catch(function(){el.audInfo.textContent=T('e_audio')})}
+el.audio.addEventListener('change',function(){var f=el.audio.files&&el.audio.files[0];if(f)useAudio(f)});
+/* ---- record your own voice (no key, nothing leaves the browser): the preview runs as a teleprompter ---- */
+var mic=null,micWait=0,micMsg=document.getElementById('micMsg'),bMic=document.getElementById('bMic');
+function micSay(s,bad){micMsg.textContent=s;micMsg.style.color=bad?'var(--bad)':''}
+bMic.addEventListener('click',function(){if(mic){mic.stop();return}if(micWait)return;
+ var md=navigator.mediaDevices;if(!md||!md.getUserMedia||!W0.MediaRecorder){micSay(T('e_mic'),1);return}
+ micWait=1;md.getUserMedia({audio:true}).then(function(st){micWait=0;var chunks=[],mr=new MediaRecorder(st);
+  stop();audioBuf=null;TTS=null;tq.bWav.hidden=true;el.audio.value='';el.audInfo.textContent='';rebuild();
+  mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});mic=null;stop();cur=0;draw(0);bMic.textContent=T('b_mic');micSay('');useAudio(new Blob(chunks,{type:mr.mimeType}))};
+  mr.start();mic=mr;bMic.textContent=T('b_micstop');micSay(T('m_mic'));cur=0;play()},function(){micWait=0;micSay(T('e_mic'),1)})});
 /* ---- plan + checks ---- */
 function keyOf(){return el.script.value+'|'+el.vlang.value+'|'+el.speed.value}
 function dims(){var q=+el.qual.value||720;return asp==='v'?{w:q,h:Math.round(q*16/9),dw:1080,dh:1920}:{w:Math.round(q*16/9),h:q,dw:1920,dh:1080}}
@@ -391,7 +402,7 @@ function draw(t){if(!P||!G)return;var x=X;x.setTransform(G.sc,0,0,G.sc,0,0);bg(x
 /* ---- preview playback ---- */
 var cur=0,playing=false,raf=0,t0=0,aud=null,lastScene=-1;
 function tick(){if(!playing)return;cur=(performance.now()-t0)/1000;if(cur>=P.total){stop();cur=P.total;draw(cur);return}draw(cur);ui();
- if(!AUD()&&SS&&voices[el.voice.value]){var i=sceneAt(cur);if(i!==lastScene){lastScene=i;SS.cancel();var s=P.scenes[i],sp=NOSP[P.lang]?'':' ',tx=s.words.map(function(w){return w.w}).join(sp);if(tx)SS.speak(utter(tx))}}
+ if(!mic&&!AUD()&&SS&&voices[el.voice.value]){var i=sceneAt(cur);if(i!==lastScene){lastScene=i;SS.cancel();var s=P.scenes[i],sp=NOSP[P.lang]?'':' ',tx=s.words.map(function(w){return w.w}).join(sp);if(tx)SS.speak(utter(tx))}}
  raf=requestAnimationFrame(tick)}
 function ui(){el.seek.value=Math.round(cur/P.total*1000);el.tNow.textContent=fmtT(cur);mark()}
 function play(){if(!P||!P.scenes.length)return;if(cur>=P.total-0.05)cur=0;playing=true;lastScene=-1;t0=performance.now()-cur*1000;el.bPlay.setAttribute('aria-pressed','true');el.bPlay.textContent=T('b_pause');
@@ -424,6 +435,7 @@ $('#bRender').addEventListener('click',function(){if(rec){rec.cancel();return}if
   el.dl.innerHTML='<a class="btn primary" download="'+esc(name)+'" href="'+u+'">'+esc(T('b_dl'))+' '+esc(name)+'</a>'};
  mr.start(500);start=performance.now();if(src)src.start(ac.currentTime+0.02);
  (function frame(){if(!rec||cancelled)return;var t=(performance.now()-start)/1000;draw(Math.min(t,P.total));el.rprog.value=Math.min(1,t/P.total);if(t>=P.total+0.15){end();return}requestAnimationFrame(frame)})()});
+document.getElementById('bAddVoice').addEventListener('click',function(){goScroll(3)});
 $('#bSrt').addEventListener('click',function(){if(!P)return;K.download((topic()||'captions').replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,40)+'.srt',srt(CUES,P.lang),'application/x-subrip;charset=utf-8')});
 $('#bJson').addEventListener('click',function(){if(!P)return;var sp=NOSP[P.lang]?'':' ';
  K.download('script-plan.json',JSON.stringify({tool:'aistepguide.com/apps/script-to-video-studio',version:1,lang:P.lang,aspect:asp==='v'?'9:16':'16:9',duration:+P.total.toFixed(2),timing:{words:'ai-voice word timestamps',measured:TTS&&TTS.key===keyOf()?'ai-voice measured per scene':'browser-voice measured per scene',fit:'fit-to-audio (estimated)',estimated:'estimated'}[timing()],
@@ -497,7 +509,7 @@ tq.bTts.addEventListener('click',function(){
  function done(m,bad){ttsBusy=null;btn.textContent=T('b_tts');tmsg(m,bad);gate()}});
 tq.bWav.addEventListener('click',function(){if(TTS)K.download((topic()||'voice').replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,40)+'.wav',wav(TTS.f),'audio/wav')});
 function fmtP(p){var o={};for(var k in p)o[k]=typeof p[k]==='number'?K.num(p[k],1):p[k];return o}
-function renderQC(){if(!P||!tq)return;var a=AUD(),loud=a?(a.tts?TTS.loud:(audioBuf?(audioBuf.__l||(audioBuf.__l=level(audioBuf.getChannelData(0)))):null)):null,q=qc(P,{timing:timing(),voice:!!a,loud:loud});
+function renderQC(){if(!P||!tq)return;var a=AUD();document.getElementById('silent').hidden=!!a;var loud=a?(a.tts?TTS.loud:(audioBuf?(audioBuf.__l||(audioBuf.__l=level(audioBuf.getChannelData(0)))):null)):null,q=qc(P,{timing:timing(),voice:!!a,loud:loud});
  tq.qcV.textContent=q.score+'/100';tq.qcK.className='kpi '+(q.score>=90?'good':q.score>=75?'feat':'bad');
  var rows=q.rows.slice().sort(function(x,y){return (x.got>=x.w)-(y.got>=y.w)});
  tq.qcL.innerHTML=rows.map(function(r){return '<li class="'+(r.got>=r.w?'ok':'warn')+'">'+esc(T(r.key,fmtP(r.p)))+' <span class="small">('+r.got+'/'+r.w+')</span></li>'}).join('');

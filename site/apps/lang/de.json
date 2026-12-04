@@ -1216,7 +1216,16 @@
     "f_autoc": "Automatische Diagramme aus Zahlen im Skript (mit [source: URL] die Quelle angeben)",
     "m_el_voices": "Verbinden Sie ElevenLabs unter {k}, um eine Stimme zu wählen",
     "e_needel": "Verbinden Sie zuerst Ihren ElevenLabs-Schlüssel unter {k}.",
-    "q_sync_w": "Karaoke Wort für Wort nach den Zeitstempeln der Stimme selbst."
+    "q_sync_w": "Karaoke Wort für Wort nach den Zeitstempeln der Stimme selbst.",
+    "need": "Die Schritte 1–5 brauchen keinen Schlüssel. Für Ton nimmst du in Schritt 3 deine Stimme auf oder lädst eine Audiodatei hoch (kostenlos). Die KI-Stimme ist optional und braucht deinen eigenen API-Schlüssel von Gemini oder ElevenLabs.",
+    "mic_h": "Deine Stimme (kostenlos, ohne Schlüssel)",
+    "b_mic": "Meine Stimme aufnehmen",
+    "b_micstop": "Aufnahme stoppen",
+    "m_mic": "Aufnahme läuft… lies die Untertitel der Vorschau laut vor und drücke dann Stopp.",
+    "e_mic": "Der Browser konnte das Mikrofon nicht verwenden. Erlaube den Mikrofonzugriff für diese Seite oder lade eine Audiodatei hoch.",
+    "ai_need": "Die KI-Stimme braucht deinen eigenen API-Schlüssel: auf der Seite des Anbieters erstellen und unter KI-Verbindungen einfügen. Freikontingente und Preise legt der Anbieter fest.",
+    "w_silent": "Dieses Video hat keinen Ton.",
+    "b_addvoice": "Stimme hinzufügen"
    }
   },
   "muse-model-compare": {

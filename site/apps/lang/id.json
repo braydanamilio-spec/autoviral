@@ -1216,7 +1216,16 @@
     "f_autoc": "Grafik otomatis dari angka dalam naskah (tambahkan [source: URL] untuk mencantumkan sumber)",
     "m_el_voices": "Hubungkan ElevenLabs di {k} untuk memilih suara",
     "e_needel": "Hubungkan dulu kunci ElevenLabs Anda di {k}.",
-    "q_sync_w": "Karaoke diselaraskan per kata dari stempel waktu suara itu sendiri."
+    "q_sync_w": "Karaoke diselaraskan per kata dari stempel waktu suara itu sendiri.",
+    "need": "Langkah 1–5 tidak perlu kunci. Agar ada suara, rekam suara Anda atau unggah berkas audio di langkah 3 (gratis). Suara AI bersifat opsional dan memerlukan kunci API Gemini atau ElevenLabs milik Anda.",
+    "mic_h": "Suara Anda (gratis, tanpa kunci)",
+    "b_mic": "Rekam suara saya",
+    "b_micstop": "Hentikan rekaman",
+    "m_mic": "Merekam… bacakan teks di pratinjau, lalu tekan hentikan.",
+    "e_mic": "Browser tidak bisa memakai mikrofon. Izinkan mikrofon untuk situs ini atau unggah berkas audio.",
+    "ai_need": "Suara AI memerlukan kunci API Anda: buat di halaman penyedia lalu tempel di Koneksi AI. Batas gratis dan harga ditentukan penyedia.",
+    "w_silent": "Video ini tidak akan bersuara.",
+    "b_addvoice": "Tambah suara"
    }
   },
   "muse-model-compare": {

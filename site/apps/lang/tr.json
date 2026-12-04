@@ -1216,7 +1216,16 @@
     "f_autoc": "Senaryodaki sayılardan otomatik grafikler (kaynak için [source: URL] ekleyin)",
     "m_el_voices": "Ses seçmek için {k} bölümünde ElevenLabs'i bağlayın",
     "e_needel": "Önce ElevenLabs anahtarınızı {k} bölümünde bağlayın.",
-    "q_sync_w": "Karaoke, sesin kendi zaman damgalarıyla kelime kelime eşlendi."
+    "q_sync_w": "Karaoke, sesin kendi zaman damgalarıyla kelime kelime eşlendi.",
+    "need": "1–5. adımlar anahtar gerektirmez. Ses için 3. adımda kendi sesinizi kaydedin veya bir ses dosyası yükleyin (ücretsiz). Yapay zekâ sesi isteğe bağlıdır ve kendi Gemini veya ElevenLabs API anahtarınızı gerektirir.",
+    "mic_h": "Sesiniz (ücretsiz, anahtarsız)",
+    "b_mic": "Sesimi kaydet",
+    "b_micstop": "Kaydı durdur",
+    "m_mic": "Kaydediliyor… önizlemedeki altyazıları yüksek sesle okuyun, sonra durdurun.",
+    "e_mic": "Tarayıcı mikrofonu kullanamadı. Bu siteye mikrofon izni verin veya bir ses dosyası yükleyin.",
+    "ai_need": "Yapay zekâ sesi kendi API anahtarınızı gerektirir: sağlayıcının sayfasında oluşturup AI bağlantılarına yapıştırın. Ücretsiz sınırları ve fiyatları sağlayıcı belirler.",
+    "w_silent": "Bu videoda ses olmayacak.",
+    "b_addvoice": "Ses ekle"
    }
   },
   "muse-model-compare": {

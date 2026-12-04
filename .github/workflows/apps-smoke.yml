@@ -13,7 +13,7 @@ concurrency:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "site/apps\n.github/actions" }
@@ -33,9 +33,11 @@ jobs:
         run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
       - uses: ./.github/actions/apt-pw
         with: { playwright: npx playwright, browsers: chromium webkit, working-directory: site/apps/ci }
+      - name: Speech sample for the speech-to-text test
+        run: sudo apt-get install -y -qq espeak-ng && espeak-ng -v en-us -s 140 -w "$RUNNER_TEMP/speech.wav" "Hello. The weather is very nice today."
       - name: Smoke
         working-directory: site/apps/ci
-        env: { MEDIA_ROOT: '${{ github.workspace }}/media-out' }
+        env: { MEDIA_ROOT: '${{ github.workspace }}/media-out', SPEECH_WAV: '${{ runner.temp }}/speech.wav' }
         run: node smoke.mjs "$GITHUB_WORKSPACE/apps-out"
       - uses: actions/upload-artifact@v4
         if: failure()
