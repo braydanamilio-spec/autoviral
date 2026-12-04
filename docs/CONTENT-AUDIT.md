@@ -6,7 +6,7 @@ Coverage: automated checks on all articles; expert review on only 3 (`tiktoken` 
 | Problem | Articles | Proposal |
 |---|---|---|
 | Python blocks 3–4 are indented fragments of a function, not runnable on their own | the RAG hands-on tutorial in ar, de, en, ja, vi (10 blocks) | fix: publish complete, tested script, then `code_test: run` |
-| No `sources:` front matter | 12 oldest guides in vi and 12 in en (list: `python3 scripts/article_qa.py links --only vi/` for their links) | fix in the upgrade order of CONTENT-PLAN |
+| No `sources:` front matter | 12 oldest guides in vi and 12 in en (the table in CONTENT-PLAN section 1) | fix in the upgrade order of CONTENT-PLAN |
 | Code never executed on CI | every article without `code_test: run` (all but 3) | add per upgrade |
 
 ## Left open from the expert review (3 sample articles, scored 11/14 before fixes; not re-scored)
