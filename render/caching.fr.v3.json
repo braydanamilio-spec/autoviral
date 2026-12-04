@@ -1,0 +1,219 @@
+{
+ "outro": {
+  "takeaway": "Même début : la lecture coûte le plus souvent 10 %.",
+  "action": "Mettre ce qui change à la fin du prompt.",
+  "next": "RAG : l'IA lit vos documents"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 2",
+ "title": "Payer moins pour l'IA : le prompt caching",
+ "steps": [
+  "PROBLÈME",
+  "CACHE",
+  "PRIX",
+  "MÉTHODE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Même début de prompt",
+    "Pourquoi 90 % moins cher ?"
+   ],
+   "say": "Même début de prompt : pourquoi 90 % moins cher ? Grâce au prompt caching.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP !",
+   "sub": "ne payez pas 2 fois plein tarif",
+   "say": "Stop ! Ne payez pas 2 fois plein tarif pour le même texte.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100 %",
+   "label": "renvoyé à chaque tour",
+   "sub": "Tout l'historique repart à chaque fois",
+   "say": "À chaque tour, tout le prompt est renvoyé et facturé de nouveau.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 90,
+   "color": "red",
+   "label": "SCHÉMA : RÉPÉTÉ",
+   "sub": "Consignes, documents, historique : inchangés",
+   "say": "Une bonne part ne change pas : consignes, documents, historique déjà envoyé.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CACHE",
+   "label": "garde le début identique",
+   "sub": "Correspondance dès le premier token",
+   "say": "Le cache garde le début. S'il correspond exactement, la lecture coûte peu.",
+   "src": "https://platform.openai.com/docs/guides/prompt-caching"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "UN CARACTÈRE CHANGE ?",
+   "sub": "L'erreur la plus fréquente",
+   "say": "L'erreur fréquente : et si un seul caractère change au début ?"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "layer": "expert",
+   "pct": 5,
+   "color": "red",
+   "label": "SCHÉMA : CACHE PERDU",
+   "sub": "Changement tôt : tout ce qui suit est retraité",
+   "say": "La correspondance est perdue. Tout ce qui suit le changement est retraité.",
+   "src": "https://arxiv.org/abs/2309.06180"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Chez Anthropic, lire coûte le plus souvent 10 %. Écrire coûte 25 % de plus. Durée par défaut : 5 minutes.",
+   "sub": "Lecture souvent 10 %, écriture +25 %",
+   "shot": {
+    "id": "ep2-caching-pricing-docs"
+   },
+   "caption": "LECTURE ×0,1 · ÉCRITURE ×1,25",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "200K → 31,5K",
+   "label": "10 000 tokens × 20 questions",
+   "sub": "≈ 84 % d'économie sur la partie fixe",
+   "say": "Exemple : 10 000 tokens fixes, 20 questions en 5 minutes. Au lieu de 200 000 unités, 31 500, soit environ 84 % de moins.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 ASTUCES",
+   "items": [
+    "Le fixe au début",
+    "Le variable à la fin",
+    "Mesurer les tokens lus"
+   ],
+   "sub": "Astuce 1 : le fixe d'abord",
+   "say": "Astuce une : placez tout le contenu fixe au début.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 ASTUCES",
+   "items": [
+    "Le fixe au début",
+    "Le variable à la fin",
+    "Mesurer les tokens lus"
+   ],
+   "sub": "Astuce 2 : le variable à la fin",
+   "say": "Astuce deux : la date et la nouvelle question vont à la fin.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "Astuce trois : mesurez dans la réponse les tokens lus depuis le cache.",
+   "sub": "Astuce 3 : mesurer les tokens lus",
+   "caption": "EXEMPLE : MESURER cache_read",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/app",
+    "lines": [
+     {
+      "cmd": "jq .usage reponse.json"
+     },
+     {
+      "out": "{"
+     },
+     {
+      "out": "  \"input_tokens\": 50,"
+     },
+     {
+      "out": "  \"cache_read_input_tokens\": 10000,"
+     },
+     {
+      "out": "  \"output_tokens\": 120"
+     },
+     {
+      "out": "}"
+     }
+    ]
+   },
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉSUMÉ",
+   "items": [
+    "Le prompt est renvoyé",
+    "Mettre le début en cache",
+    "Lecture : souvent 10 %",
+    "Identique dès le premier token"
+   ],
+   "sub": "Résumé",
+   "say": "En résumé : cachez le début fixe, la lecture coûte souvent 10 %, si tout correspond.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À FAIRE",
+   "hint": "Déplacer l'heure à la fin du prompt",
+   "sub": "Prochain épisode : le RAG",
+   "say": "Voilà les 90 % moins cher : le même début. À faire : le variable à la fin du prompt. La prochaine fois : le RAG.",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code. Aucun locuteur natif n'a encore relu cette version française. Les sorties d'exemple et les calculs avec hypothèses sont des illustrations.",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Écriture 5 min 1,25×, 1 h 2×, lecture 0,1× sur la plupart des modèles (moins sur certains) ; durée 5 min relancée ; 4 points maximum ; mode automatique"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Actif par défaut ; correspondance du début ; minimum 1024 tokens (GPT-5.6+) ; 95 % de remise au maximum ; écriture facturée depuis GPT-5.6"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Chaque tour renvoie l'historique complet"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "Cache clé-valeur de l'attention et partage entre requêtes"
+  }
+ ],
+ "native_review": false
+}

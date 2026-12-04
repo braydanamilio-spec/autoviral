@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "2,000 pages: AI reads only the right chunks.",
+  "action": "Write 50 real questions, measure hits.",
+  "next": "Tokens and your AI bill"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 5",
+ "title": "How does AI read 2,000 pages? (RAG)",
+ "steps": [
+  "THE PROBLEM",
+  "SEARCH",
+  "ANSWER",
+  "GOOD PRACTICE"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources on 2026-12-04. Assumed figures and example output are illustrations.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "The 2020 RAG paper: retrieve relevant passages, then generate"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Under 200,000 tokens (about 500 pages) include everything; 800-token chunks in the cost example; top 20; failures 5.7% to 2.9%, 1.9% with reranking"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Allowing the model to say it does not know reduces made-up answers"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "Embeddings turn text into vectors, ranked by cosine similarity"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "2,000 pages?",
+    "How many does AI read?"
+   ],
+   "say": "2,000 pages. How many does AI read?",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP!",
+   "sub": "about 20 chunks: that's RAG",
+   "say": "Stop! Maybe just 20 well-chosen chunks. That's RAG.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "UNKNOWN",
+   "label": "internal documents are usually not in training data",
+   "sub": "It has its training plus the prompt",
+   "say": "The model typically doesn't know your internal documents."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "800K TOKENS: OVER 200K",
+   "sub": "Assumed 400 tokens/page × 2,000 pages",
+   "say": "Assume 400 tokens a page: 2,000 pages make 800,000 tokens, over the 200,000 threshold.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "find first, answer after",
+   "sub": "Retrieval-augmented generation (2020 paper)",
+   "say": "RAG finds the relevant chunks first, then answers.",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "FOUND WITH TOP 20 CHUNKS",
+   "sub": "Plain embeddings: 5.7% failures",
+   "say": "But search can miss: in Anthropic's test, top 20 still failed 5.7% of the time.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "HOW TO FIX IT?",
+   "sub": "Chunk context + keyword search",
+   "say": "The fix? Add context to each chunk, and also search by keyword.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Failures drop to 2.9%. With reranking, to 1.9%.",
+   "sub": "With reranking: 1.9% (−67%)",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "FAILURES: 5.7% → 2.9% → 1.9%"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20 CHUNKS = 8% OF 200K",
+   "sub": "20 × 800 tokens = 16K (assumed)",
+   "say": "20 chunks of 800 tokens make 16,000 tokens, just 8% of a 200,000 window.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TRAPS",
+   "items": [
+    "Chunks lose context",
+    "Hit rate never measured",
+    "No 'I don't know'"
+   ],
+   "sub": "Trap 1: chunks lose context",
+   "say": "Trap one: chunks that lose their context.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TRAPS",
+   "items": [
+    "Chunks lose context",
+    "Hit rate never measured",
+    "No 'I don't know'"
+   ],
+   "sub": "Trap 2: hit rate never measured",
+   "say": "Trap two: never measuring the hit rate.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> Not in the documents? Say: I don't know.",
+   "show": 3,
+   "title": "3 TRAPS",
+   "items": [
+    "Chunks lose context",
+    "Hit rate never measured",
+    "No 'I don't know'"
+   ],
+   "say": "Trap three: not letting it say I don't know. Add this line to your prompt.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Under 200K tokens: send all",
+    "Bigger: chunk, embed, search",
+    "Add context + keywords",
+    "Measure the hit rate"
+   ],
+   "sub": "Recap",
+   "say": "In short: small sets go in whole; big ones get chunked, embedded, searched and measured.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Write 50 real questions, measure the hit rate",
+   "sub": "Next: tokens and your AI bill",
+   "say": "So with 2,000 pages, AI only needs to read the right chunks, about 20 here. Try this: write 50 real questions and measure your hit rate.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ],
+ "native_review": false
+}

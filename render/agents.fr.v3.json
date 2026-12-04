@@ -1,0 +1,267 @@
+{
+ "outro": {
+  "takeaway": "95 % par étape → environ 60 % après 10 étapes.",
+  "action": "Tester petit, 5 tours maximum.",
+  "next": "Prompt caching : moins cher"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 4",
+ "title": "C'est quoi un agent IA ? La boucle et les 60 %",
+ "steps": [
+  "CHATBOT",
+  "AGENT",
+  "BOUCLE",
+  "PRUDENCE"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "95 % par étape",
+    "Et après 10 étapes ?"
+   ],
+   "say": "95 % de réussite par étape. Que reste-t-il après 10 étapes ?",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "≈ 60 %",
+   "sub": "si les étapes sont indépendantes",
+   "say": "Environ 60 % seulement, si les étapes sont indépendantes.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 réponse",
+   "label": "vous demandez, il répond",
+   "sub": "Chatbot : vous guidez chaque étape",
+   "say": "Un chatbot donne une réponse. C'est vous qui guidez chaque étape.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Un agent reçoit un but, choisit lui-même les étapes et demande des outils.",
+   "sub": "Reçoit un but, choisit l'étape suivante",
+   "caption": "EXEMPLE : L'AGENT CHOISIT SES ÉTAPES",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/shop",
+    "prompt": "corrige le test des prix",
+    "events": [
+     {
+      "tool": "Read",
+      "arg": "tests/test_price.py",
+      "result": "Read 42 lines"
+     },
+     {
+      "tool": "Bash",
+      "arg": "pytest -q",
+      "result": "1 failed, 17 passed"
+     },
+     {
+      "tool": "Update",
+      "arg": "src/price.py",
+      "result": "Updated src/price.py with 1 addition and 1 removal",
+      "diff": [
+       [
+        12,
+        "-",
+        "return total * 1.1"
+       ],
+       [
+        12,
+        "+",
+        "return round(total * 1.1, 2)"
+       ]
+      ]
+     },
+     {
+      "say": "Corrigé. Les 18 tests passent."
+     }
+    ]
+   },
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "EXÉCUTE-T-IL LES OUTILS ?",
+   "sub": "Idée fausse fréquente",
+   "say": "Mais exécute-t-il lui-même ces outils ? Pas les vôtres."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "BOUCLE",
+   "label": "réfléchir, demander un outil, lire le résultat",
+   "sub": "C'est votre code qui exécute",
+   "say": "Le modèle demande un appel. Votre code l'exécute, puis renvoie le résultat.",
+   "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "0,95^10 ≈ 60 %",
+   "label": "hypothèse : chaque étape juste à 95 %",
+   "sub": "20 étapes : plus que ≈ 36 %",
+   "say": "Le calcul : 0,95 puissance 10, environ 60 %. À 20 étapes, il reste environ 36 %.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Le coût monte aussi. Selon Anthropic, un système multi-agents utilise environ 15 fois plus de tokens qu'un chat.",
+   "sub": "Multi-agents face au chat",
+   "caption": "PLUS DE TOKENS : ≈ 15×",
+   "tone": "orange",
+   "visual": {
+    "kind": "bars",
+    "unit": "×",
+    "items": [
+     {
+      "label": "Chat",
+      "value": 1,
+      "color": "cyan"
+     },
+     {
+      "label": "1 agent",
+      "value": 4,
+      "color": "yellow"
+     },
+     {
+      "label": "Plusieurs agents",
+      "value": 15,
+      "color": "orange"
+     }
+    ]
+   },
+   "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "layer": "expert",
+   "pct": 70,
+   "color": "red",
+   "label": "PIÈGE : FAUX ORDRES",
+   "sub": "Jauge symbolique : ordres cachés dans pages et e-mails",
+   "say": "Le grand piège : des ordres cachés dans une page ou un e-mail, que le modèle suit.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 PROTECTIONS",
+   "items": [
+    "Limiter les tours",
+    "Droits minimaux",
+    "Validation humaine"
+   ],
+   "sub": "Règle 1 : limiter les tours",
+   "say": "Règle une : limitez toujours le nombre de tours.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 PROTECTIONS",
+   "items": [
+    "Limiter les tours",
+    "Droits minimaux",
+    "Validation humaine"
+   ],
+   "sub": "Règle 2 : droits minimaux",
+   "say": "Règle deux : donnez seulement les droits vraiment nécessaires.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 PROTECTIONS",
+   "items": [
+    "Limiter les tours",
+    "Droits minimaux",
+    "Validation humaine"
+   ],
+   "sub": "Règle 3 : validation humaine",
+   "say": "Règle trois : toute action irréversible demande une validation humaine.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉSUMÉ",
+   "items": [
+    "Une boucle",
+    "Votre code exécute",
+    "95 % par étape, 10 étapes : 60 %",
+    "Limiter et vérifier"
+   ],
+   "sub": "Résumé",
+   "say": "En résumé : une boucle, votre code exécute, et les erreurs s'accumulent à chaque étape.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "95 % par étape donnent environ 60 % après 10 étapes. Essayez : 5 tours maximum. La prochaine fois : le prompt caching.",
+   "sub": "Prochain épisode : le prompt caching",
+   "caption": "À FAIRE : LIMITE DE 5 TOURS",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/agent-test",
+    "lines": [
+     {
+      "cmd": "python3 agent.py --max-tours 5 \"Météo demain ?\""
+     },
+     {
+      "out": "terminé en 2/5 tours (exemple de sortie)"
+     }
+    ]
+   },
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code. Aucun locuteur natif n'a encore relu cette version française. Les sorties d'exemple et les calculs avec hypothèses sont des illustrations.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Workflows et agents ; autonomie : coût et erreurs cumulées ; tests en bac à sable ; soigner les descriptions d'outils"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "Le modèle demande l'appel, votre code exécute ; les définitions d'outils comptent en entrée"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Agents ≈ 4× les tokens d'un chat, multi-agents ≈ 15×"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Injection de prompt : LLM01, première entrée de la liste OWASP"
+  }
+ ],
+ "native_review": false
+}

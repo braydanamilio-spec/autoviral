@@ -1,0 +1,219 @@
+{
+ "outro": {
+  "takeaway": "Gleicher Anfang: Lesen kostet meist 10 %.",
+  "action": "Wechselndes ans Ende des Prompts.",
+  "next": "RAG: Die KI liest Dokumente"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 2",
+ "title": "Weniger für KI zahlen: So wirkt Prompt Caching",
+ "steps": [
+  "PROBLEM",
+  "CACHE",
+  "PREIS",
+  "ANWENDUNG"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Derselbe Prompt-Anfang",
+    "Warum 90 % günstiger?"
+   ],
+   "say": "Derselbe Prompt-Anfang, warum 90 Prozent günstiger? Dank Prompt Caching.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOPP!",
+   "sub": "nicht 2-mal voll bezahlen",
+   "say": "Stopp! Zahl nicht 2-mal den vollen Preis für denselben Text.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100 %",
+   "label": "in jeder Runde neu gesendet",
+   "sub": "Der ganze Verlauf geht jedes Mal mit",
+   "say": "In jeder Runde wird der gesamte Prompt neu gesendet und berechnet.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 90,
+   "color": "red",
+   "label": "SKIZZE: WIEDERHOLT",
+   "sub": "Regeln, Dokumente, Verlauf: unverändert",
+   "say": "Vieles davon ändert sich gar nicht: Regeln, Dokumente, bisheriger Verlauf.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CACHE",
+   "label": "speichert den identischen Anfang",
+   "sub": "Passt ab dem ersten Token",
+   "say": "Der Cache merkt sich den Anfang. Passt er exakt, wird günstig gelesen.",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "EIN ZEICHEN ANDERS?",
+   "sub": "Der häufigste Fehler",
+   "say": "Der häufigste Fehler: Was, wenn sich am Anfang ein Zeichen ändert?"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "layer": "expert",
+   "pct": 5,
+   "color": "red",
+   "label": "SKIZZE: CACHE WEG",
+   "sub": "Früh geändert: alles danach neu",
+   "say": "Dann ist der Treffer weg. Alles nach der Änderung wird neu verarbeitet.",
+   "src": "https://arxiv.org/abs/2309.06180"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Bei Anthropic kostet Lesen meist 10 Prozent. Schreiben kostet 25 Prozent extra. Standarddauer: 5 Minuten.",
+   "sub": "Lesen meist 10 %, Schreiben +25 %",
+   "shot": {
+    "id": "ep2-caching-pricing-docs"
+   },
+   "caption": "CACHE LESEN ×0,1 · SCHREIBEN ×1,25",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "200K → 31,5K",
+   "label": "10.000 Tokens × 20 Fragen",
+   "sub": "Ersparnis ≈ 84 % beim festen Teil",
+   "say": "Beispiel: 10.000 feste Tokens, 20 Fragen in 5 Minuten. Statt 200.000 Einheiten nur 31.500, etwa 84 Prozent weniger.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPPS",
+   "items": [
+    "Festes nach vorn",
+    "Wechselndes ans Ende",
+    "Cache-Tokens messen"
+   ],
+   "sub": "Tipp 1: Festes zuerst",
+   "say": "Tipp eins: Setze alles Feste an den Anfang.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPPS",
+   "items": [
+    "Festes nach vorn",
+    "Wechselndes ans Ende",
+    "Cache-Tokens messen"
+   ],
+   "sub": "Tipp 2: Wechselndes zuletzt",
+   "say": "Tipp zwei: Datum und neue Frage gehören ans Ende.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "Tipp drei: Miss in der Antwort die aus dem Cache gelesenen Tokens.",
+   "sub": "Tipp 3: Cache-Tokens messen",
+   "caption": "BEISPIEL: cache_read MESSEN",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/app",
+    "lines": [
+     {
+      "cmd": "jq .usage antwort.json"
+     },
+     {
+      "out": "{"
+     },
+     {
+      "out": "  \"input_tokens\": 50,"
+     },
+     {
+      "out": "  \"cache_read_input_tokens\": 10000,"
+     },
+     {
+      "out": "  \"output_tokens\": 120"
+     },
+     {
+      "out": "}"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Prompt wird neu gesendet",
+    "Anfang cachen",
+    "Lesen: meist 10 %",
+    "Ab dem ersten Token gleich"
+   ],
+   "sub": "Fazit",
+   "say": "Fazit: festen Anfang cachen, Lesen kostet meist nur 10 Prozent, wenn alles passt.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "Uhrzeit ans Prompt-Ende schieben",
+   "sub": "Nächstes Mal: RAG",
+   "say": "Bis zu 90 Prozent günstiger durch denselben Anfang. Probier es jetzt: Wechselndes ans Prompt-Ende. Nächstes Mal: RAG.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert, die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Beispielausgaben und Rechnungen mit Annahmen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Anthropic: Schreiben 5 min 1,25×, 1 h 2×, Lesen 0,1× (manche neue Modelle weniger); Standard 5 min, Nutzung erneuert; max. 4 Haltepunkte; automatischer Modus; exakter Präfix"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "OpenAI: Caching standardmäßig an; ab GPT-5.6 min. 1.024 Tokens, Lesen 0,1× (einige 0,05×), Schreiben 1,25×"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Bisheriger Verlauf wird in jeder Runde als Eingabe mitgesendet"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "Key-Value-Cache der Attention kann innerhalb und zwischen Anfragen geteilt werden"
+  }
+ ],
+ "native_review": false
+}

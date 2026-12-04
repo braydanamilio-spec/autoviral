@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "2.000 páginas: a IA lê só os trechos certos.",
+  "action": "Escreva 50 perguntas e meça o acerto.",
+  "next": "Tokens e a conta da IA"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 5",
+ "title": "Como a IA lê 2.000 páginas? (RAG)",
+ "steps": [
+  "O PROBLEMA",
+  "A BUSCA",
+  "A RESPOSTA",
+  "BOAS PRÁTICAS"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes em 04/12/2026. Valores supostos e saídas de exemplo são ilustrativos. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "Artigo RAG (2020): recupera trechos e depois gera a resposta"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Abaixo de 200.000 tokens (~500 páginas) cabe no prompt; trechos de 800 tokens na conta; top 20; falha 5,7% → 2,9%, 1,9% com reranking"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Permitir 'não sei' reduz alucinação"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "Embeddings viram vetores, comparados por similaridade de cosseno"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "2.000 páginas?",
+    "Quantas a IA lê?"
+   ],
+   "say": "2.000 páginas. Quantas a IA lê?",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PARE!",
+   "sub": "uns 20 trechos: isso é RAG",
+   "say": "Pare! Talvez só 20 trechos bem escolhidos. Isso é RAG.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "NÃO SABE",
+   "label": "documentos internos em geral não estão no treino",
+   "sub": "Ele tem o treino e o prompt",
+   "say": "O modelo em geral não conhece seus documentos internos."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "800 MIL: ACIMA DE 200 MIL",
+   "sub": "Suposição: 400 tokens/página × 2.000",
+   "say": "Supondo 400 tokens por página: 2.000 páginas dão 800 mil tokens, acima do limite de 200 mil.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "buscar antes, responder depois",
+   "sub": "Geração aumentada por recuperação (2020)",
+   "say": "O RAG busca os trechos relevantes primeiro e só depois responde.",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "ACHOU COM 20 TRECHOS",
+   "sub": "Só embeddings: 5,7% de falha",
+   "say": "Mas a busca falha: no teste da Anthropic, com 20 trechos ainda errou 5,7% das vezes.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "COMO CORRIGIR?",
+   "sub": "Contexto no trecho + palavra-chave",
+   "say": "Como corrigir? Dê contexto a cada trecho e busque também por palavra-chave.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "A falha cai para 2,9%. Com reranking, para 1,9%.",
+   "sub": "Com reranking: 1,9% (−67%)",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "FALHAS: 5,7% → 2,9% → 1,9%"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20 TRECHOS = 8% DE 200 MIL",
+   "sub": "20 × 800 = 16 mil tokens (suposição)",
+   "say": "20 trechos de 800 tokens somam 16 mil tokens, só 8% de uma janela de 200 mil.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 ARMADILHAS",
+   "items": [
+    "Trecho sem contexto",
+    "Acerto sem medição",
+    "Proibir o 'não sei'"
+   ],
+   "sub": "Armadilha 1: trecho sem contexto",
+   "say": "Armadilha um: trecho que perde o contexto.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 ARMADILHAS",
+   "items": [
+    "Trecho sem contexto",
+    "Acerto sem medição",
+    "Proibir o 'não sei'"
+   ],
+   "sub": "Armadilha 2: acerto sem medição",
+   "say": "Armadilha dois: nunca medir a taxa de acerto.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> Não está nos documentos? Diga: não sei.",
+   "show": 3,
+   "title": "3 ARMADILHAS",
+   "items": [
+    "Trecho sem contexto",
+    "Acerto sem medição",
+    "Proibir o 'não sei'"
+   ],
+   "say": "Armadilha três: proibir o não sei. Coloque esta frase no prompt.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Até 200 mil tokens: envie tudo",
+    "Maior: corte, vetorize, busque",
+    "Contexto + palavras-chave",
+    "Meça a taxa de acerto"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: material pequeno vai inteiro; o grande é cortado, vetorizado, buscado e medido.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TESTE AGORA",
+   "hint": "Escreva 50 perguntas reais e meça o acerto",
+   "sub": "Próximo: tokens e a conta da IA",
+   "say": "Então, de 2.000 páginas, a IA só precisa ler os trechos certos, uns 20 aqui. Teste: escreva 50 perguntas reais e meça o acerto.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ],
+ "native_review": false
+}

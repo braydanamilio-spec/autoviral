@@ -1,0 +1,269 @@
+{
+ "outro": {
+  "takeaway": "95% per step → about 60% after 10 steps.",
+  "action": "Try a small agent, capped at 5 loops.",
+  "next": "Prompt caching: cheaper agents"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 4",
+ "title": "What is an AI agent? The loop and the 60% trap",
+ "steps": [
+  "CHATBOT",
+  "AGENT",
+  "THE LOOP",
+  "WATCH OUT"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "95% right per step.",
+    "After 10 steps?"
+   ],
+   "say": "95% right per step. And after 10 steps?",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "≈ 60%",
+   "sub": "if the steps are independent",
+   "say": "Only about 60%, if the steps are independent.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 reply",
+   "label": "you ask, it answers",
+   "sub": "Chatbot: you drive every step",
+   "say": "A chatbot gives one reply at a time. You drive every step.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "An agent gets a goal, picks the next step and calls tools.",
+   "sub": "It picks the next step and calls tools",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents",
+   "caption": "ILLUSTRATION: AGENT CALLS TOOLS",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/shop",
+    "prompt": "fix the failing price test",
+    "events": [
+     {
+      "tool": "Read",
+      "arg": "tests/test_price.py",
+      "result": "Read 42 lines"
+     },
+     {
+      "tool": "Bash",
+      "arg": "pytest -q",
+      "result": "1 failed, 17 passed"
+     },
+     {
+      "tool": "Update",
+      "arg": "src/price.py",
+      "result": "Updated src/price.py with 1 addition and 1 removal",
+      "diff": [
+       [
+        12,
+        "-",
+        "return total * 1.1"
+       ],
+       [
+        12,
+        "+",
+        "return round(total * 1.1, 2)"
+       ]
+      ]
+     },
+     {
+      "say": "Fixed. All 18 tests pass."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "DOES THE AGENT RUN THE TOOLS?",
+   "sub": "A common mix-up",
+   "say": "But does it run the tools by itself? With your own tools, no."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "LOOP",
+   "label": "think, request a tool, read the result",
+   "sub": "Your code does the running",
+   "say": "The model only requests a tool call. Your code runs it and sends the result back. Then it loops.",
+   "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "0.95^10 ≈ 60%",
+   "label": "assumes each step is 95% right",
+   "sub": "20 steps: only about 36%",
+   "say": "Quick math: 0.95 to the power of 10 is about 60%. At 20 steps, only about 36%.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Cost grows too. Anthropic reports multi-agent systems use about 15 times the tokens of chat.",
+   "sub": "Anthropic's data: tokens vs chat",
+   "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "caption": "MORE TOKENS: ≈ 15×",
+   "tone": "orange",
+   "visual": {
+    "kind": "bars",
+    "unit": "×",
+    "items": [
+     {
+      "label": "Chat",
+      "value": 1,
+      "color": "cyan"
+     },
+     {
+      "label": "1 agent",
+      "value": 4,
+      "color": "yellow"
+     },
+     {
+      "label": "Multi-agent",
+      "value": 15,
+      "color": "orange"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "color": "red",
+   "label": "TRAP: PROMPT INJECTION",
+   "sub": "Web pages and emails can hide instructions",
+   "say": "The nastiest trap is prompt injection: a web page or email hides instructions, and the model may follow them.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "value": "LLM01"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 SAFETY TIPS",
+   "items": [
+    "Cap the loops",
+    "Least privilege",
+    "Human approves big moves"
+   ],
+   "sub": "Tip 1: cap the loops",
+   "say": "Tip one: always cap the number of loops.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 SAFETY TIPS",
+   "items": [
+    "Cap the loops",
+    "Least privilege",
+    "Human approves big moves"
+   ],
+   "sub": "Tip 2: least privilege",
+   "say": "Tip two: grant only the least privilege it needs.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 SAFETY TIPS",
+   "items": [
+    "Cap the loops",
+    "Least privilege",
+    "Human approves big moves"
+   ],
+   "sub": "Tip 3: a human approves what can't be undone",
+   "say": "Tip three: a human approves anything you can't undo.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "It's a loop",
+    "Your code runs the tools",
+    "95% per step, 10 steps: 60%",
+    "Cap it and check it"
+   ],
+   "sub": "Recap",
+   "say": "In short: it's a loop, your code runs the tools, and errors compound step by step.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "So 95% right per step can be 60% after 10 steps. Try this now: a small agent, capped at 5 loops. Next: prompt caching makes it cheaper.",
+   "sub": "Next episode: prompt caching",
+   "src": "https://code.claude.com/docs/en/cli-reference",
+   "caption": "TRY THIS: CAP AT 5 LOOPS",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/shop",
+    "lines": [
+     {
+      "cmd": "claude -p \"fix the failing test\" --max-turns 5"
+     }
+    ]
+   }
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources on 2026-12-04. Assumed figures and example output are illustrations.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Agents direct their own process and tool use; autonomy brings higher cost and compounding errors; set stopping conditions"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "For client tools the model returns a tool request, your code runs it and returns the result"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Agents typically use about 4x more tokens than chats, multi-agent systems about 15x"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Prompt injection is LLM01; least privilege and human approval"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "verified": "2026-12-04",
+   "claim": "--max-turns limits agentic turns in print mode"
+  }
+ ],
+ "native_review": false
+}

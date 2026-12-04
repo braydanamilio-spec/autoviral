@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "2000 Seiten: Die KI braucht nur die richtigen Abschnitte.",
+  "action": "50 echte Fragen schreiben, Trefferquote messen.",
+  "next": "Tokens und KI-Rechnung"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 5",
+ "title": "Wie liest die KI 2000 Seiten Dokumente? (RAG)",
+ "steps": [
+  "PROBLEM",
+  "SUCHE",
+  "ANTWORT",
+  "PRAXIS"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert, die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Beispielausgaben und Rechnungen mit Annahmen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "RAG-Paper (2020): Retrieval aus einem Index plus Textgenerierung"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Unter 200.000 Tokens (~500 Seiten) alles in den Prompt; Stücke meist höchstens einige hundert Tokens (Kostenbeispiel 800); Top 20; Fehlschläge 5,7 % → 2,9 % (−49 %), mit Reranking 1,9 % (−67 %), 150 holen, 20 behalten"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Unsicherheit zugeben lassen, zitieren, auf Dokumente beschränken verringert Halluzinationen"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "text-embedding-3-small: 1536 Dimensionen; ~62.500 Seiten je USD (~800 Tokens/Seite); Kosinus-Ähnlichkeit"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "2000 Seiten Dokumente?",
+    "Wie viel muss die KI lesen?"
+   ],
+   "say": "2000 Seiten Dokumente: Wie viel muss die KI lesen?",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOPP!",
+   "sub": "nur etwa 20 Abschnitte: das ist RAG",
+   "say": "Stopp! Nur etwa 20 passende Abschnitte. Das ist RAG.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "UNBEKANNT",
+   "label": "interne Dokumente fehlen meist im Training",
+   "sub": "Es kennt Gelerntes plus deinen Prompt",
+   "say": "Deine internen Dokumente kennt das Modell in der Regel nicht."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "800K TOKENS: ÜBER 200K",
+   "sub": "Annahme: 400 Tokens/Seite × 2000 Seiten",
+   "say": "Angenommen 400 Tokens je Seite: 2000 Seiten sind 800.000, weit über 200.000.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "erst suchen, dann antworten",
+   "sub": "Retrieval plus Generierung (Paper 2020)",
+   "say": "RAG heißt: erst passende Stellen suchen, dann antworten.",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "TREFFER MIT 20 ABSCHNITTEN",
+   "sub": "Normale Embeddings: 5,7 % daneben",
+   "say": "Doch die Suche kann scheitern: selbst mit 20 Abschnitten in 5,7 Prozent der Fälle.",
+   "layer": "expert",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "WIE REPARIEREN?",
+   "sub": "Kontext ergänzen + Stichwortsuche",
+   "say": "Wie reparieren? Jedem Abschnitt Kontext voranstellen und zusätzlich nach Stichwörtern suchen.",
+   "layer": "expert",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Die Fehlschläge sinken auf 2,9 Prozent. Mit Reranking auf 1,9 Prozent.",
+   "sub": "Mit Reranking: 1,9 % (−67 %)",
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "FEHLSCHLÄGE: 5,7 % → 2,9 % → 1,9 %",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20 ABSCHNITTE = 8 % VON 200K",
+   "sub": "20 × 800 Tokens = 16K (Annahme)",
+   "say": "20 Abschnitte zu 800 Tokens sind 16.000, nur 8 Prozent des Fensters.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 FALLEN",
+   "items": [
+    "Kontext geht verloren",
+    "Treffer nie gemessen",
+    "Nichtwissen verboten"
+   ],
+   "sub": "Falle 1: Abschnitt ohne Kontext",
+   "say": "Falle eins: Beim Zerschneiden geht der Kontext verloren.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 FALLEN",
+   "items": [
+    "Kontext geht verloren",
+    "Treffer nie gemessen",
+    "Nichtwissen verboten"
+   ],
+   "sub": "Falle 2: Trefferquote nie gemessen",
+   "say": "Falle zwei: Niemand misst, wie oft die Suche trifft.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> Steht es nicht im Dokument, sag: Weiß ich nicht.",
+   "show": 3,
+   "title": "3 FALLEN",
+   "items": [
+    "Kontext geht verloren",
+    "Treffer nie gemessen",
+    "Nichtwissen verboten"
+   ],
+   "say": "Falle drei: Nichtwissen ist verboten. Ergänze diese Regel im Prompt.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Unter 200K Tokens: alles mitgeben",
+    "Größer: teilen, einbetten, suchen",
+    "Kontext + Stichwörter",
+    "Trefferquote messen"
+   ],
+   "sub": "Fazit",
+   "say": "Fazit: Kleines ganz mitgeben, Großes teilen, einbetten, suchen und messen.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "50 echte Fragen, Treffer messen",
+   "sub": "Nächstes Mal: Tokens und Rechnung",
+   "say": "2000 Seiten? Die KI muss nur die richtigen Abschnitte lesen. Probier es jetzt: 50 echte Fragen, Treffer messen.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ],
+ "native_review": false
+}

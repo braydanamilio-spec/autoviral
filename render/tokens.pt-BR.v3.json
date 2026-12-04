@@ -1,0 +1,601 @@
+{
+ "base": "tokens.en.json",
+ "outro": {
+  "takeaway": "A IA esquece quando a janela enche.",
+  "action": "Tarefa nova, chat novo.",
+  "next": "Veja o vídeo longo sobre tokens"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 1",
+ "title": "Por que a IA esquece o começo da conversa? (Tokens)",
+ "steps": [
+  "O QUE É TOKEN",
+  "A MESA DA IA",
+  "O LIMITE",
+  "SOLUÇÕES FÁCEIS"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes em 04/12/2026. Valores supostos e saídas de exemplo são ilustrativos. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 token ≈ 4 caracteres (inglês)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "A janela de contexto cobre entrada, histórico e saída; cada turno reenvia o histórico"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "No Claude Sonnet a saída custa 5× a entrada; o tokenizador do Claude 4.7+ gera ~30% mais tokens"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "A contagem de tokens do mesmo conteúdo varia muito entre idiomas"
+  }
+ ],
+ "scenes": [
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "Por que a IA esquece suas regras? Não é preguiça, mas espaço.",
+   "sub": "Por que a IA *esquece* suas regras? Não é *preguiça*, mas *espaço*.",
+   "caption": "ESQUECEU?",
+   "headline": [
+    "A IA esqueceu",
+    "suas regras?"
+   ],
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/projeto",
+    "prompt": "Qual foi minha primeira pergunta?",
+    "events": [
+     {
+      "say": "Ilustração: não vejo mais. As mensagens antigas saíram do contexto."
+     }
+    ],
+    "context_left": 0,
+    "lines": [
+     "$ claude",
+     "> Qual foi minha primeira pergunta?",
+     "AI: Hmm... não vejo nenhuma.",
+     "! ele não consegue lembrar"
+    ]
+   }
+  },
+  {
+   "say": "A culpa é dos tokens.",
+   "sub": "A culpa é dos tokens.",
+   "visual": {
+    "word": "CALMA!",
+    "sub": "tudo passa pelos tokens"
+   }
+  },
+  {
+   "say": "Depois, ela ignora a regra.",
+   "sub": "Depois, ela ignora a regra.",
+   "caption": "JÁ VIU ISSO?",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Sempre responda em tópicos."
+     },
+     {
+      "who": "ai",
+      "text": "Claro! Em tópicos."
+     },
+     {
+      "who": "user",
+      "text": "(bem depois) Explique tokens."
+     },
+     {
+      "who": "ai",
+      "text": "Tokens são um assunto longo que começa..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "ChatGPT, Claude, Gemini: todos podem.",
+   "sub": "ChatGPT, Claude, Gemini: todos podem.",
+   "caption": "EM QUALQUER CHAT DE IA",
+   "visual": {
+    "kind": "logos",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
+   "say": "A IA não lê palavras. Lê pedaços.",
+   "sub": "A IA não lê palavras. Lê pedaços.",
+   "caption": "PALAVRAS → PEDAÇOS",
+   "visual": {
+    "pieces": [
+     "A",
+     "IA",
+     "lê",
+     "peda",
+     "ços"
+    ],
+    "text": "A IA lê pedaços",
+    "tool": "DIVISÃO ILUSTRATIVA"
+   }
+  },
+  {
+   "say": "Pedaços, como peças de LEGO.",
+   "sub": "Pedaços, como peças de LEGO.",
+   "caption": "COMO PEÇAS DE LEGO",
+   "visual": {
+    "words": [
+     "pe",
+     "da",
+     "ci",
+     "nhos"
+    ],
+    "label": "PEDAÇOS (ILUSTRATIVO)"
+   }
+  },
+  {
+   "say": "Cada pedaço é um token cobrado.",
+   "sub": "Cada pedaço é um token cobrado.",
+   "caption": "TOKEN = UM PEDAÇO",
+   "visual": {
+    "value": "TOKEN",
+    "label": "um pedaço de texto"
+   }
+  },
+  {
+   "say": "Cada token vira número.",
+   "sub": "Cada token vira número.",
+   "caption": "PEDAÇO → NÚMERO",
+   "visual": {
+    "kind": "equation",
+    "label": "o modelo só vê números",
+    "terms": [
+     {
+      "t": "token",
+      "s": "um pedaço"
+     },
+     "→",
+     {
+      "t": "ID",
+      "s": "um número"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "Em inglês, uns 4 caracteres. Meça.",
+   "sub": "Em inglês, uns 4 caracteres. Meça.",
+   "caption": "O NÚMERO: 4",
+   "visual": {
+    "terms": [
+     {
+      "t": "1 token",
+      "s": "um pedaço"
+     },
+     "≈",
+     {
+      "t": "4 caracteres",
+      "s": "em inglês"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "80 caracteres: uns 20 tokens.",
+   "sub": "80 caracteres: uns 20 tokens.",
+   "caption": "SUPOSIÇÃO: 4 CARACTERES ≈ 1 TOKEN",
+   "visual": {
+    "items": [
+     {
+      "label": "Oi!",
+      "value": 1,
+      "text": "mínimo"
+     },
+     {
+      "label": "Mensagem de 80 caracteres",
+      "value": 20,
+      "text": "pequeno"
+     },
+     {
+      "label": "E-mail longo (exemplo)",
+      "value": 400,
+      "text": "grande"
+     },
+     {
+      "label": "Um livro (exemplo)",
+      "value": 120000,
+      "text": "enorme"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Você digita, a IA responde.",
+   "sub": "Você digita, a IA responde.",
+   "caption": "VOCÊ → TOKENS → RESPOSTA",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Você digita"
+     },
+     {
+      "icon": "tokens",
+      "label": "Tokens"
+     },
+     {
+      "icon": "brain",
+      "label": "A IA pensa"
+     },
+     {
+      "icon": "file",
+      "label": "Resposta"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ela prevê o próximo token.",
+   "sub": "Ela prevê o próximo token.",
+   "caption": "PREVÊ O PRÓXIMO TOKEN",
+   "visual": {
+    "in": "TOKENS ENTRAM",
+    "out": "PRÓXIMO TOKEN"
+   }
+  },
+  {
+   "say": "Imagine uma mesa: a janela de contexto.",
+   "sub": "Imagine uma mesa: a janela de contexto.",
+   "caption": "A MESA DA IA",
+   "visual": {
+    "label": "A MESA",
+    "segments": [
+     {
+      "label": "Suas regras",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "A conversa",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "Claude 4.7 em diante: uns 30% mais tokens.",
+   "sub": "Claude 4.7 em diante: uns 30% mais tokens.",
+   "caption": "MESMO TEXTO, MAIS TOKENS",
+   "visual": {
+    "value": "+30%",
+    "label": "tokens no mesmo texto"
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Anthropic: entrada e saída dividem a janela.",
+   "sub": "Anthropic: entrada e saída dividem a janela.",
+   "caption": "DOCUMENTAÇÃO: JANELA COMPARTILHADA"
+  },
+  {
+   "say": "Mensagens, arquivos e respostas ocupam.",
+   "sub": "Mensagens, arquivos e respostas ocupam.",
+   "caption": "O QUE FICA NA MESA",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Suas mensagens"
+     },
+     {
+      "icon": "doc",
+      "label": "Arquivos colados"
+     },
+     {
+      "icon": "bolt",
+      "label": "Respostas longas"
+     }
+    ]
+   }
+  },
+  {
+   "say": "O chat cresce e é reenviado.",
+   "sub": "O chat cresce e é reenviado.",
+   "caption": "A MESA VAI LOTANDO",
+   "visual": {
+    "items": [
+     {
+      "t": "Manhã",
+      "label": "Regras e um oi"
+     },
+     {
+      "t": "Tarde",
+      "label": "Arquivos colados"
+     },
+     {
+      "t": "Noite",
+      "label": "Mesa quase cheia"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Suponha 10 mais 42 mais 10: 62% usado.",
+   "sub": "Suponha 10 mais 42 mais 10: 62% usado.",
+   "caption": "SUPOSIÇÃO: 62% USADO",
+   "visual": {
+    "label": "MESA DE 200 MIL (SUPOSIÇÃO)",
+    "segments": [
+     {
+      "label": "Regras",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Chat antigo",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Novidades",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Um dia, a mesa fica cheia.",
+   "sub": "Um dia, a mesa fica cheia.",
+   "caption": "MESA CHEIA",
+   "visual": {
+    "label": "SEM ESPAÇO"
+   }
+  },
+  {
+   "say": "Apps podem cortar o antigo.",
+   "sub": "Apps podem cortar o antigo.",
+   "caption": "O ANTIGO SAI PRIMEIRO",
+   "visual": {
+    "label": "A MESA",
+    "drop_label": "SAIU",
+    "segments": [
+     {
+      "label": "Mais antigo",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Mais novo",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "A IA não as vê.",
+   "sub": "A IA não as vê.",
+   "caption": "NÃO IGNOROU. SUMIU.",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/projeto",
+    "prompt": "O que pedi primeiro?",
+    "events": [
+     {
+      "say": "Ilustração: desculpe, não vejo mais essa mensagem."
+     }
+    ],
+    "context_left": 0,
+    "lines": [
+     "> O que eu disse primeiro?",
+     "AI: Desculpe, não consigo ver.",
+     "! as mensagens antigas saíram"
+    ]
+   }
+  },
+  {
+   "say": "Não é preguiça. Só faltou espaço.",
+   "sub": "Não é preguiça. Só faltou espaço.",
+   "caption": "MITO VS. FATO",
+   "visual": {
+    "myth": "A IA ficou preguiçosa",
+    "fact": "Faltou espaço na mesa",
+    "myth_label": "MITO",
+    "fact_label": "FATO"
+   }
+  },
+  {
+   "say": "Como resolver? Três dicas.",
+   "sub": "Como resolver? Três dicas.",
+   "caption": "COMO RESOLVER?",
+   "visual": {
+    "text": "Como resolver isso?"
+   }
+  },
+  {
+   "say": "Dica um: um chat novo por tarefa.",
+   "sub": "Dica um: um chat novo por tarefa.",
+   "visual": {
+    "title": "Um chat, uma tarefa",
+    "text": "Chat novo, mesa vazia."
+   }
+  },
+  {
+   "say": "Chat novo: mesa limpa, menos tokens.",
+   "sub": "Chat novo: mesa limpa, menos tokens.",
+   "caption": "LOTADA → LIMPA",
+   "visual": {
+    "before": {
+     "label": "ANTES",
+     "text": "Um chat gigante, mesa lotada."
+    },
+    "after": {
+     "label": "DEPOIS",
+     "text": "Chat novo, mesa limpa."
+    }
+   }
+  },
+  {
+   "say": "Dica dois: peça um resumo.",
+   "sub": "Dica dois: peça um resumo.",
+   "caption": "DICA DOIS: RESUMIR",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Resuma esta conversa em pontos principais."
+     },
+     {
+      "who": "ai",
+      "text": "Objetivos, decisões, arquivos, pendências, próximo passo."
+     },
+     {
+      "who": "user",
+      "text": "Ótimo. Vou abrir um chat novo."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Cole num chat novo.",
+   "sub": "Cole num chat novo.",
+   "caption": "RESUMO → CHAT NOVO",
+   "visual": {
+    "title": "O TRUQUE DO RESUMO",
+    "nodes": [
+     "Chat longo",
+     "Peça o resumo",
+     "Chat novo",
+     "Cole o resumo"
+    ]
+   }
+  },
+  {
+   "say": "Dica três: faça perguntas curtas e claras.",
+   "sub": "Dica três: faça perguntas curtas e claras.",
+   "caption": "DICA TRÊS: CURTO E CLARO",
+   "visual": {
+    "lines": [
+     "# longo e vago",
+     "\"Você poderia olhar meu código e",
+     "dizer o que acha em geral?\"",
+     "# curto e claro",
+     "\"Ache o erro em login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Armadilha comum: prompt longo e vago.",
+   "sub": "Armadilha comum: prompt longo e vago.",
+   "caption": "CURTO E CLARO VENCE",
+   "visual": {
+    "a": {
+     "title": "Longo e vago",
+     "items": [
+      "Gasta tokens",
+      "Resposta enrolada",
+      "Mais lento"
+     ]
+    },
+    "b": {
+     "title": "Curto e claro",
+     "items": [
+      "Menos tokens",
+      "Resposta direta",
+      "Mais rápido"
+     ]
+    }
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "No Claude Sonnet, a saída é 5× a entrada.",
+   "sub": "No Claude Sonnet, a saída é 5× a entrada.",
+   "caption": "SAÍDA CUSTA 5× A ENTRADA",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Saída custa mais"
+     },
+     {
+      "icon": "bolt",
+      "label": "Peça respostas curtas"
+     },
+     {
+      "icon": "shield",
+      "label": "Entrada custa menos"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Resumo: a IA lê tokens; janela cheia perde o antigo.",
+   "sub": "Resumo: a IA lê tokens; janela cheia perde o antigo.",
+   "visual": {
+    "title": "RESUMO",
+    "items": [
+     "A IA lê tokens",
+     "A janela é uma mesa",
+     "Cheia: o antigo sai",
+     "Chat novo, resumo, concisão"
+    ]
+   }
+  },
+  {
+   "say": "Fontes: Anthropic e Google.",
+   "sub": "Fontes: Anthropic e Google.",
+   "caption": "FONTES",
+   "visual": {
+    "title": "DOCUMENTAÇÃO OFICIAL"
+   }
+  },
+  {
+   "say": "Então, por que a IA esquece suas regras? Janela cheia, não preguiça.",
+   "sub": "Então, por que a IA esquece suas regras? Janela cheia, não preguiça.",
+   "caption": "ESQUECEU: JANELA CHEIA",
+   "visual": {
+    "text": "A IA esquece regras com a janela cheia."
+   }
+  },
+  {
+   "say": "Próximo passo: teste um chat novo por tarefa.",
+   "sub": "Próximo passo: teste um chat novo por tarefa.",
+   "visual": {
+    "title": "TESTE AGORA",
+    "hint": "Abra um chat novo para a próxima tarefa!",
+    "buttons": [
+     "Curtir",
+     "Comentar",
+     "Seguir"
+    ]
+   }
+  }
+ ],
+ "native_review": false
+}

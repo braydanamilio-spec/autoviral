@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "2000 pages : l'IA n'a besoin que des bons passages.",
+  "action": "Écrire 50 vraies questions, mesurer la recherche.",
+  "next": "Tokens et facture de l'IA"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 5",
+ "title": "Comment l'IA lit-elle 2000 pages ? (RAG)",
+ "steps": [
+  "PROBLÈME",
+  "RECHERCHE",
+  "RÉPONSE",
+  "PRATIQUE"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code. Aucun locuteur natif n'a encore relu cette version française. Les sorties d'exemple et les calculs avec hypothèses sont des illustrations.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "Article RAG (2020) : combiner une mémoire récupérée dans un index et la génération"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Sous 200 000 tokens (~500 pages), tout dans le prompt ; blocs de quelques centaines de tokens (800 dans le calcul de coût) ; 20 blocs ; échec 5,7 % → 2,9 % (−49 %), 1,9 % avec reclassement (−67 %), 150 puis 20"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Autoriser « je ne sais pas », citer le texte, se limiter aux documents fournis"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "text-embedding-3-small : 1536 dimensions ; ~62 500 pages par dollar à ~800 tokens la page ; similarité cosinus"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "2000 pages de documents ?",
+    "Combien l'IA doit-elle en lire ?"
+   ],
+   "say": "2000 pages de documents : combien l'IA doit-elle en lire ?",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP !",
+   "sub": "environ 20 passages : c'est le RAG",
+   "say": "Stop ! Environ 20 passages bien choisis. C'est le RAG.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "INCONNU",
+   "label": "vos documents internes manquent en général à l'entraînement",
+   "sub": "Il connaît ses acquis, plus le prompt",
+   "say": "En général, le modèle ne connaît pas vos documents internes."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "800K TOKENS : AU-DELÀ DE 200K",
+   "sub": "Hypothèse : 400 tokens/page × 2000 pages",
+   "say": "À 400 tokens la page, hypothèse, 2000 pages font 800 000, bien plus que 200 000.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "chercher d'abord, répondre ensuite",
+   "sub": "Recherche plus génération (article de 2020)",
+   "say": "Le RAG cherche d'abord les passages utiles, puis répond.",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "TROUVÉ AVEC 20 PASSAGES",
+   "sub": "Embeddings simples : 5,7 % d'échecs",
+   "say": "Mais la recherche peut échouer : même avec 20 passages, 5,7 % du temps.",
+   "layer": "expert",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "COMMENT CORRIGER ?",
+   "sub": "Ajouter du contexte + mots-clés",
+   "say": "Comment corriger ? Ajoutez du contexte à chaque passage et cherchez aussi par mots-clés.",
+   "layer": "expert",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Les échecs tombent à 2,9 %. Avec un reclassement, à 1,9 %.",
+   "sub": "Avec reclassement : 1,9 % (−67 %)",
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "ÉCHECS : 5,7 % → 2,9 % → 1,9 %",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20 PASSAGES = 8 % DE 200K",
+   "sub": "20 × 800 tokens = 16K (hypothèse)",
+   "say": "20 passages de 800 tokens font 16 000, seulement 8 % de la fenêtre.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 PIÈGES",
+   "items": [
+    "Passage sans contexte",
+    "Recherche jamais mesurée",
+    "Aveu d'ignorance interdit"
+   ],
+   "sub": "Piège 1 : passage sans contexte",
+   "say": "Piège un : le découpage fait perdre le contexte.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 PIÈGES",
+   "items": [
+    "Passage sans contexte",
+    "Recherche jamais mesurée",
+    "Aveu d'ignorance interdit"
+   ],
+   "sub": "Piège 2 : recherche non mesurée",
+   "say": "Piège deux : personne ne mesure si la recherche trouve.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> Si ce n'est pas dans le document, dis : je ne sais pas.",
+   "show": 3,
+   "title": "3 PIÈGES",
+   "items": [
+    "Passage sans contexte",
+    "Recherche jamais mesurée",
+    "Aveu d'ignorance interdit"
+   ],
+   "say": "Piège trois : interdire de dire « je ne sais pas ». Ajoutez cette règle.",
+   "src": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉSUMÉ",
+   "items": [
+    "Sous 200K tokens : tout donner",
+    "Au-delà : découper, vectoriser, chercher",
+    "Contexte + mots-clés",
+    "Mesurer la recherche"
+   ],
+   "sub": "Résumé",
+   "say": "En résumé : petit, donnez tout. Grand, découpez, vectorisez, cherchez et mesurez.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À FAIRE",
+   "hint": "50 vraies questions à mesurer",
+   "sub": "Prochain épisode : tokens et facture",
+   "say": "2000 pages de documents ? L'IA doit lire seulement les bons passages. Essayez la prochaine fois : 50 vraies questions, et mesurez.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ],
+ "native_review": false
+}

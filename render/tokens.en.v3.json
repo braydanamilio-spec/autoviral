@@ -1,0 +1,592 @@
+{
+ "base": "tokens.en.json",
+ "outro": {
+  "takeaway": "AI forgets when the context window is full.",
+  "action": "New job, new chat.",
+  "next": "Watch the long video on tokens"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 1",
+ "title": "Why does AI forget the start of your chat? (Tokens)",
+ "steps": [
+  "WHAT IS A TOKEN",
+  "THE AI'S DESK",
+  "THE LIMIT",
+  "EASY FIXES"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources on 2026-12-04. Assumed figures and example output are illustrations.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 token is about 4 characters (English)"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "The context window is shared by input, history and output; each turn resends the history"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet output price is 5x input; Claude 4.7+ tokenizer yields about 30% more tokens"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "Token counts for the same content differ widely between languages"
+  }
+ ],
+ "scenes": [
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "Why does AI forget your rules? Not laziness, but space.",
+   "sub": "Why does AI *forget* your rules? Not *laziness*, but *space*.",
+   "caption": "IT FORGOT?",
+   "headline": [
+    "Your AI forgot",
+    "your rules?"
+   ],
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/project",
+    "prompt": "What was my first question?",
+    "events": [
+     {
+      "say": "Illustration: I can't see it. Old messages were cut from context."
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   }
+  },
+  {
+   "say": "Not your fault. It's tokens.",
+   "sub": "Not your fault. It's tokens.",
+   "visual": {
+    "word": "WAIT!",
+    "sub": "it's all about tokens"
+   }
+  },
+  {
+   "say": "Your rule gets ignored later.",
+   "sub": "Your rule gets ignored later.",
+   "caption": "SOUNDS FAMILIAR?",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Always answer in bullets."
+     },
+     {
+      "who": "ai",
+      "text": "Sure! Bullets it is."
+     },
+     {
+      "who": "user",
+      "text": "(much later) Explain tokens."
+     },
+     {
+      "who": "ai",
+      "text": "Tokens are a long idea that starts..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "ChatGPT, Claude, Gemini: all can.",
+   "sub": "ChatGPT, Claude, Gemini: all can.",
+   "caption": "ANY AI CHAT",
+   "visual": {
+    "kind": "logos",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
+   "say": "AI doesn't read words. It reads pieces.",
+   "sub": "AI doesn't read words. It reads pieces.",
+   "caption": "WORDS → PIECES",
+   "visual": {
+    "pieces": [
+     "AI",
+     "reads",
+     "small",
+     "piec",
+     "es"
+    ],
+    "text": "AI reads small pieces",
+    "tool": "ILLUSTRATIVE SPLIT"
+   }
+  },
+  {
+   "say": "Pieces, like LEGO bricks.",
+   "sub": "Pieces, like LEGO bricks.",
+   "caption": "LIKE LEGO BRICKS",
+   "visual": {
+    "words": [
+     "piec",
+     "es",
+     "brick",
+     "s"
+    ],
+    "label": "PIECES (ILLUSTRATIVE)"
+   }
+  },
+  {
+   "say": "Each piece is a billed token.",
+   "sub": "Each piece is a billed token.",
+   "caption": "TOKEN = ONE PIECE",
+   "visual": {
+    "value": "TOKEN",
+    "label": "one piece of text"
+   }
+  },
+  {
+   "say": "Each token is a number.",
+   "sub": "Each token is a number.",
+   "caption": "PIECE → NUMBER",
+   "visual": {
+    "kind": "equation",
+    "label": "the model only sees numbers",
+    "terms": [
+     {
+      "t": "token",
+      "s": "a piece"
+     },
+     "→",
+     {
+      "t": "ID",
+      "s": "a number"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "English: about 4 characters each.",
+   "sub": "English: about 4 characters each.",
+   "caption": "THE NUMBER TO KNOW: 4",
+   "visual": {
+    "terms": [
+     {
+      "t": "1 token",
+      "s": "one piece"
+     },
+     "≈",
+     {
+      "t": "4 characters",
+      "s": "in English"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "80 characters: roughly 20 tokens.",
+   "sub": "80 characters: roughly 20 tokens.",
+   "caption": "ASSUMED: 4 CHARS ≈ 1 TOKEN",
+   "visual": {
+    "items": [
+     {
+      "label": "Hi!",
+      "value": 1,
+      "text": "tiny"
+     },
+     {
+      "label": "80-char message",
+      "value": 20,
+      "text": "small"
+     },
+     {
+      "label": "Long email (example)",
+      "value": 400,
+      "text": "big"
+     },
+     {
+      "label": "A book (example)",
+      "value": 120000,
+      "text": "huge"
+     }
+    ]
+   }
+  },
+  {
+   "say": "You type tokens; AI answers.",
+   "sub": "You type tokens; AI answers.",
+   "caption": "YOU → TOKENS → ANSWER",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "You type"
+     },
+     {
+      "icon": "tokens",
+      "label": "Tokens"
+     },
+     {
+      "icon": "brain",
+      "label": "AI thinks"
+     },
+     {
+      "icon": "file",
+      "label": "Answer"
+     }
+    ]
+   }
+  },
+  {
+   "say": "It predicts the next token.",
+   "sub": "It predicts the next token.",
+   "caption": "IT PREDICTS THE NEXT TOKEN",
+   "visual": {
+    "in": "TOKENS IN",
+    "out": "NEXT TOKEN"
+   }
+  },
+  {
+   "say": "Picture a desk: the context window.",
+   "sub": "Picture a desk: the context window.",
+   "caption": "THE AI'S DESK",
+   "visual": {
+    "label": "THE DESK",
+    "segments": [
+     {
+      "label": "Your rules",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Chat so far",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "Claude 4.7 and later: about 30% more tokens.",
+   "sub": "Claude 4.7 and later: about 30% more tokens.",
+   "caption": "SAME TEXT, MORE TOKENS",
+   "visual": {
+    "value": "+30%",
+    "label": "tokens for the same text"
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Anthropic: input and output share the window.",
+   "sub": "Anthropic: input and output share the window.",
+   "caption": "REAL DOCS: A SHARED WINDOW"
+  },
+  {
+   "say": "Messages, files, answers sit there.",
+   "sub": "Messages, files, answers sit there.",
+   "caption": "WHAT SITS ON THE DESK",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Your messages"
+     },
+     {
+      "icon": "doc",
+      "label": "Files you paste"
+     },
+     {
+      "icon": "bolt",
+      "label": "Long answers"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The chat grows and gets resent.",
+   "sub": "The chat grows and gets resent.",
+   "caption": "THE DESK FILLS UP",
+   "visual": {
+    "items": [
+     {
+      "t": "Morning",
+      "label": "Rules and hello"
+     },
+     {
+      "t": "Noon",
+      "label": "Files pasted in"
+     },
+     {
+      "t": "Night",
+      "label": "Desk almost full"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Say 10 plus 42 plus 10: 62% used.",
+   "sub": "Say 10 plus 42 plus 10: 62% used.",
+   "caption": "ASSUMED: 62% USED",
+   "visual": {
+    "label": "200K DESK (ASSUMED)",
+    "segments": [
+     {
+      "label": "Rules",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Old chat",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "New stuff",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Then one day, the desk is full.",
+   "sub": "Then one day, the desk is full.",
+   "caption": "DESK FULL",
+   "visual": {
+    "label": "NO MORE ROOM"
+   }
+  },
+  {
+   "say": "Apps may cut old messages.",
+   "sub": "Apps may cut old messages.",
+   "caption": "OLD MESSAGES GO FIRST",
+   "visual": {
+    "label": "THE DESK",
+    "drop_label": "GONE",
+    "segments": [
+     {
+      "label": "Oldest",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Newer",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "AI can't see them.",
+   "sub": "AI can't see them.",
+   "caption": "NOT IGNORED. GONE.",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/project",
+    "prompt": "What did I ask first?",
+    "events": [
+     {
+      "say": "Illustration: sorry, I can't see that message anymore."
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   }
+  },
+  {
+   "say": "Not lazy. Just out of room.",
+   "sub": "Not lazy. Just out of room.",
+   "caption": "MYTH VS FACT",
+   "visual": {
+    "myth": "The AI got lazy",
+    "fact": "The desk ran out of room",
+    "myth_label": "MYTH",
+    "fact_label": "FACT"
+   }
+  },
+  {
+   "say": "How to fix it? Three tips.",
+   "sub": "How to fix it? Three tips.",
+   "caption": "HOW TO FIX IT?",
+   "visual": {
+    "text": "So how do we fix it?"
+   }
+  },
+  {
+   "say": "Tip one: a new chat for each job.",
+   "sub": "Tip one: a new chat for each job.",
+   "visual": {
+    "title": "One chat, one job",
+    "text": "New chat, empty desk."
+   }
+  },
+  {
+   "say": "New chat: clean desk, fewer tokens.",
+   "sub": "New chat: clean desk, fewer tokens.",
+   "caption": "CROWDED → CLEAN",
+   "visual": {
+    "before": {
+     "label": "BEFORE",
+     "text": "One giant chat. Crowded desk."
+    },
+    "after": {
+     "label": "AFTER",
+     "text": "New chat. Clean desk."
+    }
+   }
+  },
+  {
+   "say": "Tip two: ask for a summary.",
+   "sub": "Tip two: ask for a summary.",
+   "caption": "TIP TWO: SUMMARIZE",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Summarize this chat into key points."
+     },
+     {
+      "who": "ai",
+      "text": "Goals, decisions, files, open tasks, next step."
+     },
+     {
+      "who": "user",
+      "text": "Great. Starting a new chat."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Paste it into a new chat.",
+   "sub": "Paste it into a new chat.",
+   "caption": "SUMMARY → NEW CHAT",
+   "visual": {
+    "title": "THE SUMMARY TRICK",
+    "nodes": [
+     "Long chat",
+     "Ask for summary",
+     "New chat",
+     "Paste summary"
+    ]
+   }
+  },
+  {
+   "say": "Tip three: ask short, clear questions.",
+   "sub": "Tip three: ask short, clear questions.",
+   "caption": "TIP THREE: SHORT AND CLEAR",
+   "visual": {
+    "lines": [
+     "# long and vague",
+     "\"Could you maybe look at my code and",
+     "tell me what you think in general?\"",
+     "# short and clear",
+     "\"Find the bug in login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Common trap: a long, vague prompt.",
+   "sub": "Common trap: a long, vague prompt.",
+   "caption": "SHORT AND CLEAR WINS",
+   "visual": {
+    "a": {
+     "title": "Long and vague",
+     "items": [
+      "Wastes tokens",
+      "Rambling answers",
+      "Slower"
+     ]
+    },
+    "b": {
+     "title": "Short and clear",
+     "items": [
+      "Fewer tokens",
+      "Focused answers",
+      "Faster"
+     ]
+    }
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "On Claude Sonnet, output costs 5 times input.",
+   "sub": "On Claude Sonnet, output costs 5 times input.",
+   "caption": "OUTPUT COSTS 5× INPUT",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Output costs more"
+     },
+     {
+      "icon": "bolt",
+      "label": "Ask for brief answers"
+     },
+     {
+      "icon": "shield",
+      "label": "Input costs less"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Recap: AI reads tokens; a full window loses old parts.",
+   "sub": "Recap: AI reads tokens; a full window loses old parts.",
+   "visual": {
+    "title": "RECAP",
+    "items": [
+     "AI reads tokens",
+     "The window is a desk",
+     "Full: old parts drop",
+     "New chat, summary, brevity"
+    ]
+   }
+  },
+  {
+   "say": "Sources: Anthropic and Google docs.",
+   "sub": "Sources: Anthropic and Google docs.",
+   "caption": "SOURCES",
+   "visual": {
+    "title": "PRIMARY DOCS"
+   }
+  },
+  {
+   "say": "So why does AI forget your rules? A full window, not laziness.",
+   "sub": "So why does AI forget your rules? A full window, not laziness.",
+   "caption": "FORGOT: THE WINDOW IS FULL",
+   "visual": {
+    "text": "AI forgets rules when the window is full."
+   }
+  },
+  {
+   "say": "Try this now: open a new chat per job.",
+   "sub": "Try this now: open a new chat per job.",
+   "visual": {
+    "title": "TRY THIS NOW",
+    "hint": "Open a new chat for your next job!",
+    "buttons": [
+     "Like",
+     "Comment",
+     "Follow"
+    ]
+   }
+  }
+ ],
+ "native_review": false
+}

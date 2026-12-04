@@ -1,0 +1,670 @@
+{
+ "base": "tokens.en.json",
+ "outro": {
+  "takeaway": "Die KI vergisst, weil das Kontextfenster voll ist.",
+  "action": "Neue Aufgabe, neuer Chat.",
+  "next": "Langes Video über Tokens"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 1",
+ "title": "Warum vergisst die KI den Chat-Anfang? (Tokens)",
+ "steps": [
+  "WAS IST EIN TOKEN",
+  "DER TISCH DER KI",
+  "DAS LIMIT",
+  "EINFACHE TIPPS"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert, die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Beispielausgaben und Rechnungen mit Annahmen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 Token ≈ 4 Zeichen; 100 Tokens ≈ 60–80 englische Wörter; count_tokens"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet 4.6: 3/15 USD je Million Tokens; Cache-Lesen 0,1-fach bei den meisten Modellen; Batch −50 %; Tokenizer ab 4.7 etwa +30 %; Werkzeug-Systemprompt 497 Tokens (auto); 10-kB-Seite ≈ 2.500, 500-kB-PDF ≈ 125.000 Tokens"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "Tokenlängen desselben Textes unterscheiden sich je nach Sprache in manchen Fällen bis zum 15-Fachen"
+  },
+  {
+   "url": "https://datatracker.ietf.org/doc/html/rfc3629",
+   "verified": "2026-12-04",
+   "claim": "UTF-8: U+0000–007F 1 Byte, U+0080–07FF (ü, ß) 2 Bytes"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Eingabe, Verlauf und Ausgabe teilen sich das Kontextfenster"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Warum vergisst die KI deine Regel? Aber faul ist sie nicht.",
+   "sub": "Warum *vergisst* die KI deine Regel? Aber *faul* ist sie nicht.",
+   "caption": "BEISPIEL: DIE KI VERGISST?",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/projekt",
+    "prompt": "Was war meine erste Regel?",
+    "events": [
+     {
+      "say": "Diese Regel sehe ich nicht mehr: Alte Nachrichten wurden aus dem Kontext entfernt."
+     }
+    ],
+    "context_left": 0,
+    "lines": [
+     "$ claude",
+     "> Was war meine erste Frage?",
+     "AI: Hm... ich sehe keine.",
+     "! es erinnert sich nicht"
+    ]
+   },
+   "headline": [
+    "Deine KI vergisst",
+    "deine Regel?"
+   ],
+   "src": "https://aistudio.google.com/docs/tokens"
+  },
+  {
+   "say": "Moment. Du bist nicht schuld. Es liegt an Tokens.",
+   "sub": "Du bist *nicht schuld*. Es liegt an *Tokens*.",
+   "visual": {
+    "word": "MOMENT!",
+    "sub": "alles hängt an Tokens"
+   }
+  },
+  {
+   "say": "Du gibst eine Regel. Später ignoriert sie die.",
+   "sub": "Du gibst eine *Regel*. Später *ignoriert* sie die.",
+   "caption": "KOMMT DIR BEKANNT VOR?",
+   "visual": {
+    "kind": "chat",
+    "msgs": [
+     {
+      "text": "Antworte immer in Stichpunkten."
+     },
+     {
+      "who": "ai",
+      "text": "Klar! Stichpunkte, verstanden."
+     },
+     {
+      "text": "(viel später) Erkläre Tokens."
+     },
+     {
+      "who": "ai",
+      "text": "Tokens sind ein ziemlich weites Thema, das..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "ChatGPT, Claude, Gemini: Überall gibt es Grenzen.",
+   "sub": "*ChatGPT*, *Claude*, *Gemini*: überall Grenzen.",
+   "caption": "JEDE KI HAT GRENZEN",
+   "visual": {
+    "kind": "logos",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
+   "say": "Die KI liest Text nicht wie du.",
+   "sub": "Die KI liest Text *nicht wie du*.",
+   "caption": "TEXT → KLEINE STÜCKE",
+   "visual": {
+    "kind": "tokenize",
+    "pieces": [
+     "Ich",
+     "lie",
+     "be",
+     "künst",
+     "liche",
+     "Intelli",
+     "genz"
+    ],
+    "text": "Ich liebe künstliche Intelligenz",
+    "count": false,
+    "tool": "BEISPIEL"
+   }
+  },
+  {
+   "say": "Sie zerlegt Sätze in Bausteine, wie LEGO.",
+   "sub": "Sie zerlegt Sätze in *Bausteine*, wie LEGO.",
+   "caption": "WIE LEGO-STEINE",
+   "visual": {
+    "kind": "chips",
+    "words": [
+     "Künst",
+     "liche",
+     "Intelli",
+     "genz"
+    ],
+    "label": "BEISPIEL-BAUSTEINE"
+   }
+  },
+  {
+   "say": "Jeder dieser Bausteine heißt ein Token.",
+   "sub": "Jeder Baustein heißt *Token*.",
+   "caption": "TOKEN = EIN BAUSTEIN",
+   "visual": {
+    "kind": "shock",
+    "value": "TOKEN",
+    "label": "ein Stück Text",
+    "color": "cyan"
+   }
+  },
+  {
+   "say": "Gemessen: 22 Zeichen werden hier 23 Bytes.",
+   "sub": "*22 Zeichen* werden hier *23 Bytes*.",
+   "caption": "BYTES SIND NOCH KEINE TOKENS",
+   "visual": {
+    "kind": "terminal",
+    "title": "python3 — UTF-8",
+    "cwd": "~",
+    "label": "UTF-8",
+    "lines": [
+     {
+      "cmd": "python3"
+     },
+     {
+      "cmd": "s = \"Künstliche Intelligenz\"",
+      "prompt": ">>> "
+     },
+     {
+      "cmd": "len(s), len(s.encode(\"utf-8\"))",
+      "prompt": ">>> "
+     },
+     {
+      "out": "(22, 23)"
+     }
+    ],
+    "_note": "byte count measured with Python 2026-12-04; bytes are not tokens"
+   },
+   "src": "https://datatracker.ietf.org/doc/html/rfc3629"
+  },
+  {
+   "say": "Im Englischen: etwa 4 Zeichen je Token.",
+   "sub": "Englisch: etwa *4 Zeichen* je Token.",
+   "caption": "FAUSTREGEL: 4 (ENGLISCH)",
+   "visual": {
+    "kind": "equation",
+    "terms": [
+     {
+      "t": "1 Token",
+      "s": "ein Baustein"
+     },
+     "≈",
+     {
+      "t": "4 Zeichen",
+      "s": "grob, Englisch"
+     }
+    ]
+   },
+   "src": "https://aistudio.google.com/docs/tokens"
+  },
+  {
+   "say": "Eine Webseite mit 10 KB: etwa 2500 Tokens.",
+   "sub": "10-KB-Webseite: etwa *2500 Tokens*.",
+   "caption": "RICHTWERTE, KEINE MESSUNG",
+   "visual": {
+    "kind": "bars",
+    "log": true,
+    "items": [
+     {
+      "label": "Hallo",
+      "value": 1,
+      "text": "Beispiel"
+     },
+     {
+      "label": "80 Zeichen",
+      "value": 20,
+      "text": "Annahme"
+     },
+     {
+      "label": "Webseite 10 KB",
+      "value": 2500,
+      "text": "Schnitt"
+     },
+     {
+      "label": "PDF 500 KB",
+      "value": 125000,
+      "text": "etwa"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "say": "Du tippst, es entstehen Tokens, dann Antwort.",
+   "sub": "Du tippst, es entstehen *Tokens*, dann *Antwort*.",
+   "caption": "DU → TOKENS → ANTWORT",
+   "visual": {
+    "kind": "flowicons",
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Du tippst"
+     },
+     {
+      "icon": "tokens",
+      "label": "Tokens"
+     },
+     {
+      "icon": "brain",
+      "label": "KI rechnet"
+     },
+     {
+      "icon": "file",
+      "label": "Antwort"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Dann sagt sie Token für Token voraus.",
+   "sub": "Dann sagt sie *Token für Token* voraus.",
+   "caption": "SIE RÄT DAS NÄCHSTE TOKEN",
+   "visual": {
+    "kind": "network",
+    "layers": [
+     3,
+     5,
+     5,
+     2
+    ],
+    "in": "TOKENS REIN",
+    "out": "NÄCHSTES TOKEN"
+   }
+  },
+  {
+   "say": "Stell dir einen Tisch vor: das Kontextfenster.",
+   "sub": "Stell dir einen *Tisch* vor: das *Kontextfenster*.",
+   "caption": "DER TISCH DER KI",
+   "visual": {
+    "kind": "ctxgrid",
+    "label": "DER TISCH",
+    "cells": 60,
+    "segments": [
+     {
+      "label": "Deine Regeln",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Der Chat",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ab Claude 4.7: etwa 30 Prozent mehr Tokens.",
+   "sub": "Ab Claude 4.7: etwa *30 %* mehr Tokens.",
+   "caption": "GLEICHER TEXT, MEHR TOKENS",
+   "visual": {
+    "kind": "shock",
+    "value": "+30 %",
+    "label": "Tokens für denselben Text",
+    "color": "cyan"
+   },
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "say": "Anthropic: Frage und Antwort teilen das Fenster.",
+   "sub": "*Anthropic*: Frage und Antwort *teilen das Fenster*.",
+   "caption": "DOKU: FRAGE UND ANTWORT IM FENSTER",
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "say": "Nachrichten, Dateien, Antworten: alles liegt dort.",
+   "sub": "Nachrichten, Dateien, Antworten: *alles liegt dort*.",
+   "caption": "WAS AUF DEM TISCH LIEGT",
+   "visual": {
+    "kind": "iconrow",
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Nachrichten"
+     },
+     {
+      "icon": "doc",
+      "label": "Dateien"
+     },
+     {
+      "icon": "bolt",
+      "label": "Lange Antworten"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Mit jedem Beitrag wird der Chat länger.",
+   "sub": "Mit jedem Beitrag wird der Chat *länger*.",
+   "caption": "DER TISCH WIRD VOLL",
+   "visual": {
+    "kind": "timeline",
+    "items": [
+     {
+      "t": "Früh",
+      "label": "Regeln und Hallo"
+     },
+     {
+      "t": "Mittag",
+      "label": "Dateien dazu"
+     },
+     {
+      "t": "Abend",
+      "label": "Tisch fast voll"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Beispiel: 10 plus 42 plus 10 sind 62 Prozent.",
+   "sub": "10 plus 42 plus 10 sind *62 %*.",
+   "caption": "ANNAHME: 62 % BELEGT",
+   "visual": {
+    "kind": "membar",
+    "label": "200K-FENSTER (ANNAHME)",
+    "total": 100,
+    "unit": "%",
+    "segments": [
+     {
+      "label": "Regeln",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Alter Chat",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Neues",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   },
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "say": "Irgendwann ist der Tisch dann komplett voll.",
+   "sub": "Irgendwann ist der Tisch *voll*.",
+   "caption": "TISCH VOLL",
+   "visual": {
+    "kind": "gauge",
+    "pct": 100,
+    "label": "KEIN PLATZ",
+    "color": "red"
+   }
+  },
+  {
+   "say": "Dann kürzt die App ältere Teile weg.",
+   "sub": "Dann *kürzt* die App *ältere Teile*.",
+   "caption": "ALTES FÄLLT ZUERST",
+   "visual": {
+    "kind": "ctxgrid",
+    "label": "DER TISCH",
+    "cells": 60,
+    "drop": 14,
+    "drop_label": "WEG",
+    "segments": [
+     {
+      "label": "Älteste",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Neuere",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Was weg ist, sieht die KI nicht.",
+   "sub": "Was weg ist, *sieht die KI nicht*.",
+   "caption": "BEISPIEL: NICHT IGNORIERT, WEG",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/projekt",
+    "prompt": "Was habe ich zuerst verlangt?",
+    "events": [
+     {
+      "say": "Entschuldige, diese Nachricht sehe ich nicht mehr."
+     }
+    ],
+    "context_left": 0,
+    "lines": [
+     "> Was habe ich zuerst gesagt?",
+     "AI: Das kann ich nicht sehen.",
+     "! die ältesten Nachrichten sind weg"
+    ]
+   }
+  },
+  {
+   "say": "Also nicht faul. Es fehlt nur Platz.",
+   "sub": "Nicht faul. Es *fehlt nur Platz*.",
+   "caption": "IRRTUM VS FAKT",
+   "visual": {
+    "kind": "mythfact",
+    "myth": "Die KI ist faul",
+    "fact": "Der Tisch ist voll",
+    "myth_label": "IRRTUM",
+    "fact_label": "FAKT"
+   }
+  },
+  {
+   "say": "Und wie löst du das Problem nun?",
+   "sub": "Und *wie löst du* das Problem?",
+   "caption": "WIE LÖSEN?",
+   "visual": {
+    "kind": "hookq",
+    "text": "Und wie löst du das Problem?"
+   }
+  },
+  {
+   "say": "Tipp eins: pro Aufgabe ein neuer Chat.",
+   "sub": "*Tipp eins*: pro Aufgabe ein *neuer Chat*.",
+   "visual": {
+    "kind": "tipcard",
+    "n": 1,
+    "title": "Ein Chat, eine Aufgabe",
+    "text": "Neuer Chat, leerer Tisch.",
+    "color": "yellow"
+   }
+  },
+  {
+   "say": "Neuer Chat heißt: wieder viel freier Platz.",
+   "sub": "Neuer Chat: wieder *freier Platz*.",
+   "caption": "VOLL → FREI",
+   "visual": {
+    "kind": "beforeafter",
+    "before": {
+     "label": "VORHER",
+     "text": "Riesiger Chat, voller Tisch."
+    },
+    "after": {
+     "label": "NACHHER",
+     "text": "Neuer Chat, freier Platz."
+    }
+   }
+  },
+  {
+   "say": "Tipp zwei: Lass dir den Chat zusammenfassen.",
+   "sub": "*Tipp zwei*: Lass den Chat *zusammenfassen*.",
+   "caption": "ZWEITER TIPP: ZUSAMMENFASSEN",
+   "visual": {
+    "kind": "chat",
+    "msgs": [
+     {
+      "text": "Fasse unseren Chat kurz zusammen."
+     },
+     {
+      "who": "ai",
+      "text": "Ziele, Entscheidungen, Dateien, Offenes, nächster Schritt."
+     },
+     {
+      "text": "Gut. Ich starte neu."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Die Zusammenfassung kommt in den neuen Chat.",
+   "sub": "Die Zusammenfassung in den *neuen Chat*.",
+   "caption": "ZUSAMMENFASSUNG → NEUER CHAT",
+   "visual": {
+    "kind": "flow",
+    "title": "SO GEHT ES",
+    "nodes": [
+     "Langer Chat",
+     "Zusammenfassen",
+     "Neuer Chat",
+     "Einfügen"
+    ]
+   }
+  },
+  {
+   "say": "Tipp drei: Frag kurz und ganz konkret.",
+   "sub": "*Tipp drei*: Frag *kurz und konkret*.",
+   "caption": "DRITTER TIPP: KURZ & KONKRET",
+   "visual": {
+    "kind": "editor",
+    "file": "prompt.txt",
+    "hl": 4,
+    "lines": [
+     "# lang und vage",
+     "\"Schau dir mal meinen Code an und",
+     "sag, was du so davon hältst?\"",
+     "# kurz und klar",
+     "\"Finde den Fehler in login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Lange, vage Prompts sind eine häufige Falle.",
+   "sub": "Lange, vage Prompts: eine häufige *Falle*.",
+   "caption": "KURZ SCHLÄGT LANG UND VAGE",
+   "visual": {
+    "kind": "versus",
+    "a": {
+     "title": "Lang und vage",
+     "color": "red",
+     "items": [
+      "Kostet Tokens",
+      "Vage Antworten",
+      "Langsamer"
+     ]
+    },
+    "b": {
+     "title": "Kurz und klar",
+     "color": "green",
+     "items": [
+      "Weniger Tokens",
+      "Treffende Antworten",
+      "Schneller"
+     ]
+    }
+   }
+  },
+  {
+   "say": "Merke: Ausgabe kostet hier 5-mal mehr.",
+   "sub": "Ausgabe kostet hier *5-mal* mehr.",
+   "caption": "SONNET 4.6: AUSGABE KOSTET 5×",
+   "visual": {
+    "kind": "iconrow",
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "3 USD Eingabe"
+     },
+     {
+      "icon": "dollar",
+      "label": "15 USD Ausgabe"
+     },
+     {
+      "icon": "doc",
+      "label": "je Million Tokens"
+     }
+    ]
+   },
+   "layer": "expert",
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "say": "Fazit: Tokens sind Stücke, voll heißt vergessen.",
+   "sub": "*Fazit*: Tokens sind Stücke, voll heißt *vergessen*.",
+   "visual": {
+    "kind": "steps",
+    "title": "FAZIT",
+    "items": [
+     "KI liest Tokens",
+     "Das Fenster ist ein Tisch",
+     "Voll: Altes fällt weg",
+     "Neu starten, kurz fragen"
+    ]
+   }
+  },
+  {
+   "say": "Die Quellen findest du in der Beschreibung.",
+   "sub": "Die *Quellen* stehen in der Beschreibung.",
+   "caption": "QUELLEN",
+   "visual": {
+    "kind": "sources",
+    "title": "ORIGINALDOKUMENTE",
+    "items": [
+     {
+      "shot": "ep1-context-window-docs"
+     }
+    ]
+   },
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "say": "Warum vergisst die KI deine Regel? Kein Platz.",
+   "sub": "Warum vergisst die KI? Kein *Platz*.",
+   "caption": "VERGESSEN: KEIN PLATZ",
+   "visual": {
+    "kind": "hookq",
+    "text": "Die KI vergisst deine Regel: Es fehlt Platz."
+   }
+  },
+  {
+   "say": "Probier es jetzt: neue Aufgabe, neuer Chat.",
+   "sub": "*Probier es jetzt*: neue Aufgabe, *neuer Chat*.",
+   "visual": {
+    "kind": "cta",
+    "title": "JETZT TESTEN",
+    "hint": "Neuer Chat für die nächste Aufgabe!",
+    "buttons": [
+     "Liken",
+     "Kommentieren",
+     "Folgen"
+    ]
+   }
+  }
+ ],
+ "native_review": false
+}

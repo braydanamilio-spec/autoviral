@@ -1,0 +1,213 @@
+{
+ "outro": {
+  "takeaway": "Começo idêntico: leitura a cerca de 10%.",
+  "action": "Leve o que muda para o fim do prompt.",
+  "next": "RAG: a IA lê seus documentos"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 2",
+ "title": "Como pagar menos pela IA? (Prompt caching)",
+ "steps": [
+  "O PROBLEMA",
+  "O CACHE",
+  "O PREÇO",
+  "COMO USAR"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Mesmo prompt,",
+    "90% mais barato?"
+   ],
+   "say": "Mesmo prompt. Por que 90% mais barato?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "PARE!",
+   "sub": "não pague cheio duas vezes",
+   "say": "Pare! Não pague o preço cheio duas vezes pelo mesmo texto.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100%",
+   "label": "reenviado a cada turno",
+   "sub": "O prompt inteiro é cobrado de novo",
+   "say": "A cada turno do chat, o prompt inteiro é reenviado e cobrado.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "color": "red",
+   "label": "a parte que não muda",
+   "sub": "Instruções, documentos, histórico: iguais",
+   "say": "Muita coisa ali não muda: instruções, documentos, histórico.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "value": "REPETIDO"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CACHE",
+   "label": "guarda o começo idêntico",
+   "sub": "Tem que bater desde o primeiro token",
+   "say": "O cache guarda o começo do prompt. Se for idêntico na próxima vez, a leitura sai barata.",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "E SE UMA PALAVRA MUDAR?",
+   "sub": "Um erro comum",
+   "say": "Mas e se uma palavra no começo mudar? É um erro comum."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "layer": "expert",
+   "color": "red",
+   "label": "CACHE PERDIDO",
+   "sub": "Um token muda no começo: o resto é refeito",
+   "say": "Cache perdido. Mude um token no começo, e tudo depois dele é processado de novo.",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "value": "PERDEU"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Na Anthropic, ler do cache custa 10% do preço de entrada na maioria dos modelos. Gravar custa 25% a mais. Dura 5 minutos por padrão.",
+   "sub": "Leitura 10% na maioria, gravação +25%",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "shot": {
+    "id": "ep2-caching-pricing-docs"
+   },
+   "caption": "LEITURA ×0,1 · GRAVAÇÃO ×1,25"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "200 mil → 31,5 mil",
+   "label": "10.000 tokens × 20 perguntas",
+   "sub": "Cerca de 84% menos no prefixo",
+   "say": "Exemplo: começo de 10 mil tokens e 20 perguntas em 5 minutos. Sem cache: 200 mil unidades. Com cache: 31.500, cerca de 84% menos.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 DICAS",
+   "items": [
+    "Parte fixa no início",
+    "Parte variável no fim",
+    "Meça os tokens do cache"
+   ],
+   "sub": "Dica 1: parte fixa no início",
+   "say": "Dica um: coloque a parte fixa no início do prompt.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 DICAS",
+   "items": [
+    "Parte fixa no início",
+    "Parte variável no fim",
+    "Meça os tokens do cache"
+   ],
+   "sub": "Dica 2: data e pergunta no fim",
+   "say": "Dica dois: data e pergunta nova vão no fim.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "Dica três: meça os tokens lidos do cache na resposta.",
+   "sub": "Dica 3: meça os tokens do cache",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "caption": "ILUSTRATIVO: MEÇA cache_read",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/app",
+    "lines": [
+     {
+      "cmd": "jq .usage resposta.json"
+     },
+     {
+      "out": "{"
+     },
+     {
+      "out": "  \"input_tokens\": 50,"
+     },
+     {
+      "out": "  \"cache_read_input_tokens\": 10000,"
+     },
+     {
+      "out": "  \"output_tokens\": 120"
+     },
+     {
+      "out": "}"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "O prompt é reenviado",
+    "Guarde o começo",
+    "Leitura: cerca de 10%",
+    "Igual desde o início"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: guarde o começo fixo, e a leitura custa cerca de 10%, desde que bata desde o primeiro token.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TESTE HOJE",
+   "hint": "Leve a data para o fim do prompt",
+   "sub": "Próximo: RAG lê seus documentos",
+   "say": "Então, por que 90% mais barato? O mesmo começo de prompt é lido do cache. Teste hoje: leve o que muda para o fim. No próximo vídeo, RAG lê seus documentos."
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes em 04/12/2026. Valores supostos e saídas de exemplo são ilustrativos. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Anthropic: gravação 1,25× (5 min), leitura 0,1× na maioria; duração padrão de 5 minutos; a resposta informa os tokens lidos do cache"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "OpenAI: o cache casa com o começo do prompt"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Cada turno reenvia o histórico completo"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,670 @@
+{
+ "base": "tokens.en.json",
+ "outro": {
+  "takeaway": "L'IA oublie quand la fenêtre de contexte est pleine.",
+  "action": "Nouvelle tâche, nouveau chat.",
+  "next": "La vidéo longue sur les tokens"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 1",
+ "title": "Pourquoi l'IA oublie-t-elle le début du chat ? (Tokens)",
+ "steps": [
+  "C'EST QUOI UN TOKEN",
+  "LE BUREAU DE L'IA",
+  "LA LIMITE",
+  "GESTES SIMPLES"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code. Aucun locuteur natif n'a encore relu cette version française. Les sorties d'exemple et les calculs avec hypothèses sont des illustrations.",
+ "sources": [
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini : 1 token ≈ 4 caractères ; 100 tokens ≈ 60 à 80 mots anglais ; count_tokens"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet 4.6 : 3 USD/M en entrée, 15 USD/M en sortie ; lecture cache 0,1× ; lots −50 % ; tokeniseur depuis 4.7 ≈ +30 % ; outils 497 tokens (auto) ; page 10 ko ≈ 2500 tokens ; PDF 500 ko ≈ 125 000"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "Un même texte traduit peut différer d'un facteur 15 au maximum en longueur de tokens"
+  },
+  {
+   "url": "https://datatracker.ietf.org/doc/html/rfc3629",
+   "verified": "2026-12-04",
+   "claim": "UTF-8 : U+0080 à U+07FF (dont é U+00E9) sur 2 octets"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "La fenêtre de contexte est partagée entre entrée, historique et sortie"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Pourquoi l'IA oublie votre consigne ? Mais elle n'est pas paresseuse.",
+   "sub": "Pourquoi l'IA *oublie* votre consigne ? Mais elle n'est pas *paresseuse*.",
+   "caption": "EXEMPLE : L'IA OUBLIE ?",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/projet",
+    "prompt": "Quelle était ma première consigne ?",
+    "events": [
+     {
+      "say": "Je ne vois plus cette consigne : les anciens messages ont été retirés du contexte."
+     }
+    ],
+    "context_left": 0,
+    "lines": [
+     "$ claude",
+     "> Quelle était ma première question ?",
+     "AI : Hmm... je n'en vois pas.",
+     "! il ne s'en souvient pas"
+    ]
+   },
+   "headline": [
+    "Votre IA oublie",
+    "votre consigne ?"
+   ],
+   "src": "https://ai.google.dev/gemini-api/docs/tokens"
+  },
+  {
+   "say": "Attendez. Ce n'est pas vous. Ce sont les tokens.",
+   "sub": "Ce n'est *pas vous*. Ce sont les *tokens*.",
+   "visual": {
+    "word": "ATTENDEZ !",
+    "sub": "tout vient des tokens"
+   }
+  },
+  {
+   "say": "Vous donnez une règle. Plus tard, elle l'ignore.",
+   "sub": "Vous donnez une *règle*. Plus tard, elle *l'ignore*.",
+   "caption": "ÇA VOUS PARLE ?",
+   "visual": {
+    "kind": "chat",
+    "msgs": [
+     {
+      "text": "Réponds toujours avec des puces."
+     },
+     {
+      "who": "ai",
+      "text": "D'accord ! Des puces, compris."
+     },
+     {
+      "text": "(bien plus tard) Explique les tokens."
+     },
+     {
+      "who": "ai",
+      "text": "Les tokens sont une notion assez vaste qui..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "ChatGPT, Claude, Gemini : tous ont une limite.",
+   "sub": "*ChatGPT*, *Claude*, *Gemini* : tous ont une limite.",
+   "caption": "CHAQUE IA A UNE LIMITE",
+   "visual": {
+    "kind": "logos",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
+   "say": "L'IA ne lit pas le texte comme vous.",
+   "sub": "L'IA ne lit *pas comme vous*.",
+   "caption": "TEXTE → PETITS MORCEAUX",
+   "visual": {
+    "kind": "tokenize",
+    "pieces": [
+     "J'",
+     "adore",
+     "l'",
+     "intelli",
+     "gence",
+     "artifi",
+     "cielle"
+    ],
+    "text": "J'adore l'intelligence artificielle",
+    "count": false,
+    "tool": "EXEMPLE"
+   }
+  },
+  {
+   "say": "Elle découpe les phrases en briques, comme des LEGO.",
+   "sub": "Elle découpe les phrases en *briques*, comme des LEGO.",
+   "caption": "COMME DES LEGO",
+   "visual": {
+    "kind": "chips",
+    "words": [
+     "intelli",
+     "gence",
+     "artifi",
+     "cielle"
+    ],
+    "label": "BRIQUES D'EXEMPLE"
+   }
+  },
+  {
+   "say": "Chacune de ces briques s'appelle un token.",
+   "sub": "Chaque brique s'appelle un *token*.",
+   "caption": "TOKEN = UNE BRIQUE",
+   "visual": {
+    "kind": "shock",
+    "value": "TOKEN",
+    "label": "un morceau de texte",
+    "color": "cyan"
+   }
+  },
+  {
+   "say": "Mesuré : ici, 14 caractères font 17 octets.",
+   "sub": "Ici, *14 caractères* font *17 octets*.",
+   "caption": "UN OCTET N'EST PAS UN TOKEN",
+   "visual": {
+    "kind": "terminal",
+    "title": "python3 — UTF-8",
+    "cwd": "~",
+    "label": "UTF-8",
+    "lines": [
+     {
+      "cmd": "python3"
+     },
+     {
+      "cmd": "s = \"Mémoire élevée\"",
+      "prompt": ">>> "
+     },
+     {
+      "cmd": "len(s), len(s.encode(\"utf-8\"))",
+      "prompt": ">>> "
+     },
+     {
+      "out": "(14, 17)"
+     }
+    ],
+    "_note": "byte count measured with Python 2026-12-04; bytes are not tokens"
+   },
+   "src": "https://datatracker.ietf.org/doc/html/rfc3629"
+  },
+  {
+   "say": "En anglais, un token fait environ 4 caractères.",
+   "sub": "En anglais : environ *4 caractères* par token.",
+   "caption": "REPÈRE : 4 CARACTÈRES (ANGLAIS)",
+   "visual": {
+    "kind": "equation",
+    "terms": [
+     {
+      "t": "1 token",
+      "s": "une brique"
+     },
+     "≈",
+     {
+      "t": "4 caractères",
+      "s": "environ, anglais"
+     }
+    ]
+   },
+   "src": "https://ai.google.dev/gemini-api/docs/tokens"
+  },
+  {
+   "say": "Une page web de 10 ko : environ 2500 tokens.",
+   "sub": "Page web de 10 ko : environ *2500 tokens*.",
+   "caption": "REPÈRES, PAS DES MESURES",
+   "visual": {
+    "kind": "bars",
+    "log": true,
+    "items": [
+     {
+      "label": "Salut",
+      "value": 1,
+      "text": "exemple"
+     },
+     {
+      "label": "80 caractères",
+      "value": 20,
+      "text": "hypothèse"
+     },
+     {
+      "label": "Page web 10 ko",
+      "value": 2500,
+      "text": "moyenne"
+     },
+     {
+      "label": "PDF 500 ko",
+      "value": 125000,
+      "text": "environ"
+     }
+    ]
+   },
+   "src": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+  },
+  {
+   "say": "Vous écrivez, des tokens naissent, puis la réponse.",
+   "sub": "Vous écrivez, des *tokens*, puis la *réponse*.",
+   "caption": "VOUS → TOKENS → RÉPONSE",
+   "visual": {
+    "kind": "flowicons",
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Vous écrivez"
+     },
+     {
+      "icon": "tokens",
+      "label": "Tokens"
+     },
+     {
+      "icon": "brain",
+      "label": "L'IA calcule"
+     },
+     {
+      "icon": "file",
+      "label": "Réponse"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ensuite, elle prédit un token après l'autre.",
+   "sub": "Elle prédit *un token après l'autre*.",
+   "caption": "ELLE PRÉDIT UN TOKEN",
+   "visual": {
+    "kind": "network",
+    "layers": [
+     3,
+     5,
+     5,
+     2
+    ],
+    "in": "TOKENS REÇUS",
+    "out": "TOKEN SUIVANT"
+   }
+  },
+  {
+   "say": "Imaginez un bureau : c'est la fenêtre de contexte.",
+   "sub": "Un *bureau* : la *fenêtre de contexte*.",
+   "caption": "LE BUREAU DE L'IA",
+   "visual": {
+    "kind": "ctxgrid",
+    "label": "LE BUREAU",
+    "cells": 60,
+    "segments": [
+     {
+      "label": "Vos règles",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "La discussion",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Depuis Claude 4.7 : environ 30 % de tokens en plus.",
+   "sub": "Depuis Claude 4.7 : environ *30 %* de plus.",
+   "caption": "MÊME TEXTE, PLUS DE TOKENS",
+   "visual": {
+    "kind": "shock",
+    "value": "+30 %",
+    "label": "de tokens pour le même texte",
+    "color": "cyan"
+   },
+   "layer": "expert",
+   "src": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+  },
+  {
+   "say": "Anthropic : question et réponse partagent la fenêtre.",
+   "sub": "*Anthropic* : question et réponse *partagent la fenêtre*.",
+   "caption": "DOC : QUESTION ET RÉPONSE, UNE FENÊTRE",
+   "layer": "expert",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "say": "Messages, fichiers, réponses : tout est posé là.",
+   "sub": "Messages, fichiers, réponses : *tout est là*.",
+   "caption": "CE QUI EST SUR LE BUREAU",
+   "visual": {
+    "kind": "iconrow",
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Les messages"
+     },
+     {
+      "icon": "doc",
+      "label": "Les fichiers"
+     },
+     {
+      "icon": "bolt",
+      "label": "Longues réponses"
+     }
+    ]
+   }
+  },
+  {
+   "say": "À chaque message, la discussion grandit un peu.",
+   "sub": "À chaque message, la discussion *grandit*.",
+   "caption": "LA DISCUSSION GRANDIT",
+   "visual": {
+    "kind": "timeline",
+    "items": [
+     {
+      "t": "Matin",
+      "label": "Règles et bonjour"
+     },
+     {
+      "t": "Midi",
+      "label": "Fichiers collés"
+     },
+     {
+      "t": "Soir",
+      "label": "Presque plein"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Exemple : 10 plus 42 plus 10 font 62 %.",
+   "sub": "10 plus 42 plus 10 font *62 %*.",
+   "caption": "HYPOTHÈSE : 62 % OCCUPÉS",
+   "visual": {
+    "kind": "membar",
+    "label": "FENÊTRE 200K (HYPOTHÈSE)",
+    "total": 100,
+    "unit": "%",
+    "segments": [
+     {
+      "label": "Règles",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Ancien chat",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Nouveau",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   },
+   "layer": "expert",
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "say": "Puis un jour, le bureau est complètement plein.",
+   "sub": "Puis le bureau est *plein*.",
+   "caption": "BUREAU PLEIN",
+   "visual": {
+    "kind": "gauge",
+    "pct": 100,
+    "label": "PLUS DE PLACE",
+    "color": "red"
+   }
+  },
+  {
+   "say": "Alors l'application retire les parties les plus anciennes.",
+   "sub": "L'application retire les parties *anciennes*.",
+   "caption": "LES PARTIES ANCIENNES SORTENT",
+   "visual": {
+    "kind": "ctxgrid",
+    "label": "LE BUREAU",
+    "cells": 60,
+    "drop": 14,
+    "drop_label": "PERDU",
+    "segments": [
+     {
+      "label": "Les plus vieux",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Récents",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ce qui est retiré, l'IA ne voit plus.",
+   "sub": "Ce qui est retiré, l'IA *ne voit plus*.",
+   "caption": "EXEMPLE : PAS IGNORÉ, RETIRÉ",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/projet",
+    "prompt": "Qu'ai-je demandé en premier ?",
+    "events": [
+     {
+      "say": "Désolé, je ne vois plus ce message."
+     }
+    ],
+    "context_left": 0,
+    "lines": [
+     "> Qu'ai-je dit en premier ?",
+     "AI : Désolé, je ne le vois plus.",
+     "! les plus anciens messages ont disparu"
+    ]
+   }
+  },
+  {
+   "say": "Donc pas paresseuse. Il manque simplement de place.",
+   "sub": "Pas paresseuse. Il *manque de place*.",
+   "caption": "IDÉE REÇUE VS FAIT",
+   "visual": {
+    "kind": "mythfact",
+    "myth": "L'IA est paresseuse",
+    "fact": "Le bureau manque de place",
+    "myth_label": "IDÉE REÇUE",
+    "fact_label": "FAIT"
+   }
+  },
+  {
+   "say": "Alors, comment régler ce problème au quotidien ?",
+   "sub": "Alors, *comment* régler ce problème ?",
+   "caption": "COMMENT RÉGLER ÇA ?",
+   "visual": {
+    "kind": "hookq",
+    "text": "Comment régler ce problème ?"
+   }
+  },
+  {
+   "say": "Astuce une : un nouveau chat pour chaque tâche.",
+   "sub": "*Astuce une* : un *nouveau chat* par tâche.",
+   "visual": {
+    "kind": "tipcard",
+    "n": 1,
+    "title": "Un chat, une tâche",
+    "text": "Nouveau chat, bureau vide.",
+    "color": "yellow"
+   }
+  },
+  {
+   "say": "Un nouveau chat, c'est de la place libre.",
+   "sub": "Nouveau chat : de la *place libre*.",
+   "caption": "PLEIN → LIBRE",
+   "visual": {
+    "kind": "beforeafter",
+    "before": {
+     "label": "AVANT",
+     "text": "Chat géant, bureau encombré."
+    },
+    "after": {
+     "label": "APRÈS",
+     "text": "Nouveau chat, place libre."
+    }
+   }
+  },
+  {
+   "say": "Astuce deux : demandez un résumé du chat.",
+   "sub": "*Astuce deux* : demandez un *résumé*.",
+   "caption": "DEUXIÈME ASTUCE : UN RÉSUMÉ",
+   "visual": {
+    "kind": "chat",
+    "msgs": [
+     {
+      "text": "Résume notre discussion en bref."
+     },
+     {
+      "who": "ai",
+      "text": "Objectifs, décisions, fichiers, points ouverts, prochaine étape."
+     },
+     {
+      "text": "Parfait. Je recommence."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Collez ce résumé dans un nouveau chat vide.",
+   "sub": "Collez le résumé dans un *nouveau chat*.",
+   "caption": "RÉSUMÉ → NOUVEAU CHAT",
+   "visual": {
+    "kind": "flow",
+    "title": "LA MÉTHODE",
+    "nodes": [
+     "Long chat",
+     "Résumer",
+     "Nouveau chat",
+     "Coller"
+    ]
+   }
+  },
+  {
+   "say": "Astuce trois : des questions courtes et précises.",
+   "sub": "*Astuce trois* : questions *courtes et précises*.",
+   "caption": "TROISIÈME ASTUCE : COURT ET PRÉCIS",
+   "visual": {
+    "kind": "editor",
+    "file": "prompt.txt",
+    "hl": 4,
+    "lines": [
+     "# long et vague",
+     "\"Peux-tu regarder mon code et",
+     "me dire ce que tu en penses ?\"",
+     "# court et précis",
+     "\"Trouve le bug dans login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Piège fréquent : un prompt long et vague.",
+   "sub": "Piège fréquent : un prompt *long et vague*.",
+   "caption": "COURT BAT LONG ET VAGUE",
+   "visual": {
+    "kind": "versus",
+    "a": {
+     "title": "Long et vague",
+     "color": "red",
+     "items": [
+      "Plus de tokens",
+      "Réponses floues",
+      "Plus lent"
+     ]
+    },
+    "b": {
+     "title": "Court et net",
+     "color": "green",
+     "items": [
+      "Moins de tokens",
+      "Réponses ciblées",
+      "Plus rapide"
+     ]
+    }
+   }
+  },
+  {
+   "say": "À retenir : ici, la sortie coûte 5 fois plus.",
+   "sub": "Ici, la sortie coûte *5 fois* plus.",
+   "caption": "SONNET 4.6 : SORTIE 5 FOIS PLUS CHÈRE",
+   "visual": {
+    "kind": "iconrow",
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "3 USD en entrée"
+     },
+     {
+      "icon": "dollar",
+      "label": "15 USD en sortie"
+     },
+     {
+      "icon": "doc",
+      "label": "par million de tokens"
+     }
+    ]
+   },
+   "layer": "expert",
+   "src": "https://docs.anthropic.com/en/docs/about-claude/pricing"
+  },
+  {
+   "say": "En résumé : des tokens, et plein signifie oubli.",
+   "sub": "*En résumé* : des tokens, et plein signifie *oubli*.",
+   "visual": {
+    "kind": "steps",
+    "title": "RÉSUMÉ",
+    "items": [
+     "L'IA lit des tokens",
+     "La fenêtre est un bureau",
+     "Plein : l'ancien tombe",
+     "Repartir à neuf, faire court"
+    ]
+   }
+  },
+  {
+   "say": "Les sources sont indiquées dans la description.",
+   "sub": "Les *sources* sont dans la description.",
+   "caption": "À CONSULTER",
+   "visual": {
+    "kind": "sources",
+    "title": "DOCUMENTS D'ORIGINE",
+    "items": [
+     {
+      "shot": "ep1-context-window-docs"
+     }
+    ]
+   },
+   "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+  },
+  {
+   "say": "Pourquoi l'IA oublie votre consigne ? La place manque.",
+   "sub": "Pourquoi l'IA oublie ? La *place manque*.",
+   "caption": "OUBLI : LA PLACE MANQUE",
+   "visual": {
+    "kind": "hookq",
+    "text": "L'IA oublie votre consigne : la place manque."
+   }
+  },
+  {
+   "say": "À faire maintenant : nouvelle tâche, nouveau chat.",
+   "sub": "*À faire maintenant* : nouvelle tâche, *nouveau chat*.",
+   "visual": {
+    "kind": "cta",
+    "title": "À FAIRE",
+    "hint": "Nouveau chat pour la prochaine tâche !",
+    "buttons": [
+     "Aimer",
+     "Commenter",
+     "Suivre"
+    ]
+   }
+  }
+ ],
+ "native_review": false
+}
