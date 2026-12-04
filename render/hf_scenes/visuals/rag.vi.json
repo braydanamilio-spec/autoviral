@@ -35,8 +35,8 @@
    "from openai import OpenAI",
    "",
    "resp = OpenAI().embeddings.create(",
-   "    model=\"text-embedding-3-small\",",
-   "    input=\"Khách được đổi trả trong 30 ngày...\")",
+   "  model=\"text-embedding-3-small\",",
+   "  input=\"Đổi trả trong 30 ngày...\")",
    "v = resp.data[0].embedding",
    "print(len(v))"
   ],
@@ -55,9 +55,9 @@
    "Khách được đổi trả trong 30 ngày...",
    "</doc>",
    "</documents>",
-   "Chỉ trả lời dựa trên các đoạn trên.",
+   "Chỉ trả lời dựa trên đoạn trên.",
    "Ghi nguồn cho mỗi ý.",
-   "Không tìm thấy thì nói: \"Tôi không biết.\""
+   "Không thấy thì nói \"Tôi không biết\"."
   ],
   "run": "python3 answer.py",
   "out": "+ nguồn",
@@ -137,22 +137,6 @@
     "value": 2.9
    }
   ]
- },
- "24": {
-  "expect": "compare",
-  "v": "code",
-  "title": "Xếp hạng lại: lấy rộng 150, giữ 20 tốt nhất",
-  "file": "rerank.py",
-  "code": [
-   "candidates = search(q, k=150)      # nhúng + BM25",
-   "scores = rerank_model(q, candidates)",
-   "top20 = [c for _, c in sorted(",
-   "    zip(scores, candidates), reverse=True)][:20]",
-   "prompt = build_prompt(top20, q)"
-  ],
-  "run": "python3 rerank.py",
-  "out": "1,9%",
-  "out_label": "tỉ lệ trượt (Anthropic đo), giảm 67%"
  },
  "25": {
   "expect": "quote",
