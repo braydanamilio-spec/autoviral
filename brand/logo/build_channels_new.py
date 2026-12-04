@@ -4,8 +4,9 @@ Run (macOS): python3 brand/logo/build_channels_new.py -> brand/final5/<lang>/ + 
 hi/ja text is shaped by CoreText (shape_text.swift, compiled into $TMPDIR)."""
 import os, subprocess, tempfile
 from PIL import Image, ImageDraw
-import build_final2 as F, build_final4 as B, build_final5 as A
+import build_final2 as F, build_final5 as A
 import build_final6 as K
+import build_avatars as AV
 
 NEW = ["es", "id", "hi", "ja"]
 F.NAMES.update({"es": "Aprende IA Paso a Paso", "id": "AI Bertahap", "hi": "AI क़दम-दर-क़दम", "ja": "一歩ずつAI"})
@@ -51,11 +52,6 @@ ImageDraw.ImageDraw.text, ImageDraw.ImageDraw.textlength = _text, _len
 def use_font(lang):
     F.fnt = (lambda s, b=True: Shaped(s, FACES[lang][0 if b else 1])) if lang in FACES else SYS_FNT
 
-def watermark(lang, S=300):
-    """glass tile with monogram, transparent corners (YouTube video watermark)"""
-    B.ART = A.art_text(A.MONO[lang])
-    return B.tile_icon(S)
-
 def main():
     global PROC
     subprocess.run(["swiftc", "-O", "-module-cache-path", os.path.join(TMP, "mc"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "shape_text.swift"), "-o", BIN], check=True)
@@ -63,15 +59,11 @@ def main():
     out = os.path.join(K.ROOT)
     for lang in NEW:
         d = os.path.join(out, lang); os.makedirs(d, exist_ok=True)
-        use_font("en")  # avatar badge and watermark are Latin
-        B.ART = A.art_text(A.MONO[lang])
-        for S, nm in ((800, "yt-avatar-800"), (1080, "fb-avatar-1080")):
-            B.avatar(lang, S).convert("RGB").save(os.path.join(d, nm + ".png"), optimize=True)
-        watermark(lang).save(os.path.join(d, "yt-watermark-300.png"), optimize=True)
         use_font(lang)
         K.banner(lang, 2560, 1440, 1546, 423).convert("RGB").save(os.path.join(d, "yt-banner-2560x1440.png"), optimize=True)
         K.banner(lang, 1640, 624, 1000, 400, crop_y=100).convert("RGB").save(os.path.join(d, "fb-cover-1640x624.png"), optimize=True)
     PROC.stdin.close()
+    AV.main()  # full-bleed avatars + watermarks (all languages)
     # review sheet: full banner (red = safe area), FB cover (red = mobile crop), avatar circle, watermark
     sheet = Image.new("RGB", (1900, 4 * 400), (24, 28, 44))
     for i, lang in enumerate(NEW):
