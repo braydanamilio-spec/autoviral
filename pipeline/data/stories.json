@@ -1,141 +1,12 @@
 {
  "stories": [
   {
-   "age_hours": 2.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-04T01:29:34Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-98f0ee3b52",
-   "items": [
-    "65415e277952"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 55,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot server-to-server authentication is now generally available",
-   "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
-  },
-  {
-   "age_hours": 0.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-04T04:04:20Z",
-   "fit_hits": [
-    "agent",
-    "gemini",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-b68f8150c5",
-   "items": [
-    "c2fbff8463cb"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 55,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Bringing Google Antigravity to Your Eclipse IDE!",
-   "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
-  },
-  {
-   "age_hours": 1.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-04T02:09:29Z",
-   "fit_hits": [
-    "release",
-    "new model"
-   ],
-   "hn_points": 0,
-   "id": "s-9dc657458e",
-   "items": [
-    "77cc6ff923f1"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "huggingface"
-   ],
-   "priority": "normal",
-   "score": 51,
-   "sources": [
-    "hf-transformers"
-   ],
-   "title": "Release v5.26.0",
-   "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0"
-  },
-  {
-   "age_hours": 3.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.83,
-    "hn": 0.74,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-04T00:23:05Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 75,
-   "id": "s-00183b0048",
-   "items": [
-    "50d8ddffd278"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 49,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Personal Finance in Claude",
-   "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude"
-  },
-  {
-   "age_hours": 58.5,
+   "age_hours": 68.4,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
     "fit": 0.67,
-    "freshness": 0.08,
+    "freshness": 0.0,
     "hn": 0.0,
     "trust": 0.6
    },
@@ -160,7 +31,7 @@
     "theverge"
    ],
    "priority": "normal",
-   "score": 49,
+   "score": 47,
    "sources": [
     "heise-ki",
     "producthunt-ai",
@@ -171,12 +42,45 @@
    "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
   },
   {
-   "age_hours": 58.4,
+   "age_hours": 12.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.5,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-04T01:29:34Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "copilot"
+   ],
+   "hn_points": 0,
+   "id": "s-98f0ee3b52",
+   "items": [
+    "65415e277952"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 45,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "GitHub Copilot server-to-server authentication is now generally available",
+   "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
+  },
+  {
+   "age_hours": 68.2,
    "breaking": false,
    "components": {
     "corroboration": 0.4,
     "fit": 0.5,
-    "freshness": 0.08,
+    "freshness": 0.0,
     "hn": 1.0,
     "trust": 0.6
    },
@@ -198,7 +102,7 @@
     "techcrunch"
    ],
    "priority": "normal",
-   "score": 47,
+   "score": 44,
    "sources": [
     "hn-top",
     "producthunt-ai",
@@ -208,20 +112,116 @@
    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
   },
   {
-   "age_hours": 7.6,
+   "age_hours": 9.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.92,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-04T04:04:20Z",
+   "fit_hits": [
+    "agent",
+    "gemini",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-b68f8150c5",
+   "items": [
+    "c2fbff8463cb"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Bringing Google Antigravity to Your Eclipse IDE!",
+   "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
+  },
+  {
+   "age_hours": 9.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.17,
+    "freshness": 0.58,
+    "hn": 0.94,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-04T04:14:12Z",
+   "fit_hits": [
+    "api"
+   ],
+   "hn_points": 275,
+   "id": "s-0f95fa92ee",
+   "items": [
+    "a131feb86981"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
+   "url": "https://futurism.com/artificial-intelligence/openai-financial-trouble"
+  },
+  {
+   "age_hours": 11.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.65
+   },
+   "first_published": "2026-12-04T02:09:29Z",
+   "fit_hits": [
+    "release",
+    "new model"
+   ],
+   "hn_points": 0,
+   "id": "s-9dc657458e",
+   "items": [
+    "77cc6ff923f1"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "huggingface"
+   ],
+   "priority": "normal",
+   "score": 43,
+   "sources": [
+    "hf-transformers"
+   ],
+   "title": "Release v5.26.0",
+   "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0"
+  },
+  {
+   "age_hours": 17.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.9,
+    "freshness": 0.42,
+    "hn": 0.95,
     "trust": 0.6
    },
    "first_published": "2026-12-03T20:30:54Z",
    "fit_hits": [
     "deepseek"
    ],
-   "hn_points": 250,
+   "hn_points": 350,
    "id": "s-68bf163bba",
    "items": [
     "7d213894f062"
@@ -231,7 +231,7 @@
     "hackernews"
    ],
    "priority": "normal",
-   "score": 47,
+   "score": 42,
    "sources": [
     "hn-top"
    ],
@@ -239,53 +239,211 @@
    "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
   },
   {
-   "age_hours": 0.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.42,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-04T04:04:20Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "valuation"
-   ],
-   "hn_points": 0,
-   "id": "s-9a7f3d8973",
-   "items": [
-    "c4787d421b3b"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 47,
-   "sources": [
-    "google-dev"
-   ],
-   "title": "Catch token misuse with Agent Anomaly Detection",
-   "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
-  },
-  {
-   "age_hours": 6.8,
+   "age_hours": 13.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
+    "freshness": 0.5,
+    "hn": 0.74,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-04T00:23:05Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 75,
+   "id": "s-00183b0048",
+   "items": [
+    "50d8ddffd278"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 41,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Personal Finance in Claude",
+   "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude"
+  },
+  {
+   "age_hours": 7.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
     "freshness": 0.75,
-    "hn": 0.63,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-04T07:00:00Z",
+   "fit_hits": [
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-3892087bc5",
+   "items": [
+    "c05edc517be2"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "heise"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "heise-ki"
+   ],
+   "title": "heise-Angebot: iX-Workshop: Effizienter programmieren mit Claude Code",
+   "url": "https://www.heise.de/news/iX-Workshop-Claude-Code-in-der-Praxis-effizienter-entwickeln-mit-KI-Agenten-11533414.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "age_hours": 40.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.17,
+    "hn": 0.89,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-02T21:04:24Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 225,
+   "id": "s-f1a5d9770d",
+   "items": [
+    "1df6df8f7d41"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+   "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding"
+  },
+  {
+   "age_hours": 41.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-02T20:28:54Z",
+   "fit_hits": [
+    "release"
+   ],
+   "hn_points": 550,
+   "id": "s-076a2847d4",
+   "items": [
+    "dc1bc22a8a2c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Anthropic and OpenAI should release their secret internal models",
+   "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
+  },
+  {
+   "age_hours": 1.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.55
+   },
+   "first_published": "2026-12-04T13:00:00Z",
+   "fit_hits": [
+    "agent"
+   ],
+   "hn_points": 0,
+   "id": "s-0acf9cc3b8",
+   "items": [
+    "89837ff39e21"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "techcrunch"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "techcrunch-ai"
+   ],
+   "title": "The biggest obstacle to runaway AI is paying for compute",
+   "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/"
+  },
+  {
+   "age_hours": 9.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.67,
+    "hn": 0.0,
+    "trust": 0.35
+   },
+   "first_published": "2026-12-04T05:00:00Z",
+   "fit_hits": [
+    "introduc",
+    "free",
+    "agent",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-10b3381222",
+   "items": [
+    "9efa91f606ed"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "arxiv"
+   ],
+   "priority": "skip",
+   "score": 39,
+   "sources": [
+    "arxiv-cs-ai"
+   ],
+   "title": "TURF: Outcome-Grounded Uncertainty Quantification for Tool-Interacting LLM Agents",
+   "url": "https://arxiv.org/abs/2612.04571"
+  },
+  {
+   "age_hours": 16.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 0.79,
     "trust": 0.6
    },
    "first_published": "2026-12-03T21:20:34Z",
    "fit_hits": [
     "agent"
    ],
-   "hn_points": 50,
+   "hn_points": 125,
    "id": "s-225bb71a6b",
    "items": [
     "2d93313257a5"
@@ -294,8 +452,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 45,
+   "priority": "skip",
+   "score": 39,
    "sources": [
     "hn-top"
    ],
@@ -303,12 +461,12 @@
    "url": "https://github.com/NebuSec/ArtexPot"
   },
   {
-   "age_hours": 10.1,
+   "age_hours": 20.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.58,
+    "freshness": 0.33,
     "hn": 0.0,
     "trust": 0.92
    },
@@ -327,8 +485,8 @@
    "orgs": [
     "google"
    ],
-   "priority": "normal",
-   "score": 45,
+   "priority": "skip",
+   "score": 39,
    "sources": [
     "google-ai-blog"
    ],
@@ -336,323 +494,38 @@
    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
   },
   {
-   "age_hours": 8.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-03T20:05:47Z",
-   "fit_hits": [
-    "mcp",
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-2f4e54ac26",
-   "items": [
-    "7e43f943f65c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Connect Azure DevOps, Trello, Cypress, and more to Copilot",
-   "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/"
-  },
-  {
-   "age_hours": 7.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-03T20:16:11Z",
-   "fit_hits": [
-    "agent",
-    "claude"
-   ],
-   "hn_points": 0,
-   "id": "s-507ce3c342",
-   "items": [
-    "1c50040f110c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "anthropic"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "claude-code"
-   ],
-   "title": "v2.1.336",
-   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
-  },
-  {
-   "age_hours": 0.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-04T03:24:38Z",
-   "fit_hits": [
-    "llama",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-7a59952cc0",
-   "items": [
-    "c95c2fef8f20"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "ollama"
-   ],
-   "priority": "normal",
-   "score": 44,
-   "sources": [
-    "ollama"
-   ],
-   "title": "v0.40.21",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21-rc0"
-  },
-  {
-   "age_hours": 2.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.83,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-04T01:22:17Z",
-   "fit_hits": [
-    "release"
-   ],
-   "hn_points": 0,
-   "id": "s-037298af1f",
-   "items": [
-    "0f8d0e1763bf"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 43,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.73.0-nightly.20261204.gd2d10b90a",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261204.gd2d10b90a"
-  },
-  {
-   "age_hours": 4.3,
+   "age_hours": 2.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.83,
+    "freshness": 0.92,
     "hn": 0.0,
-    "trust": 0.85
+    "trust": 0.55
    },
-   "first_published": "2026-12-03T23:47:58Z",
+   "first_published": "2026-12-04T11:54:00Z",
    "fit_hits": [
-    "copilot"
+    "agent"
    ],
    "hn_points": 0,
-   "id": "s-9c6b575547",
+   "id": "s-e00640b37b",
    "items": [
-    "8bb08feb5de9"
+    "15589c70eaa0"
    ],
    "n_sources": 1,
    "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 43,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Copilot code review: Dependency vulnerability and license compliance scans",
-   "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/"
-  },
-  {
-   "age_hours": 10.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-03T17:11:00Z",
-   "fit_hits": [
-    "introduc",
-    "gemma"
-   ],
-   "hn_points": 0,
-   "id": "s-9d51c1bcf2",
-   "items": [
-    "de6e36ae9c7c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "google-research"
-   ],
-   "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
-   "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
-  },
-  {
-   "age_hours": 14.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.5,
-    "hn": 0.81,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-03T14:02:25Z",
-   "fit_hits": [
-    "mistral"
-   ],
-   "hn_points": 150,
-   "id": "s-e6feb77fd1",
-   "items": [
-    "608f91e428c5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 42,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Mistral Crash Dynamics, aka Crashtral",
-   "url": "https://mistral.ai/news/mistral-crash-dynamics/"
-  },
-  {
-   "age_hours": 31.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.25,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-02T20:28:54Z",
-   "fit_hits": [
-    "release"
-   ],
-   "hn_points": 550,
-   "id": "s-076a2847d4",
-   "items": [
-    "dc1bc22a8a2c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic and OpenAI should release their secret internal models",
-   "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
-  },
-  {
-   "age_hours": 31.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.25,
-    "hn": 0.85,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-02T21:04:24Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 175,
-   "id": "s-f1a5d9770d",
-   "items": [
-    "1df6df8f7d41"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 41,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
-   "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding"
-  },
-  {
-   "age_hours": 59.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.08,
-    "hn": 0.95,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-01T16:27:59Z",
-   "fit_hits": [
-    "claude",
-    "gpt"
-   ],
-   "hn_points": 325,
-   "id": "s-61444d911f",
-   "items": [
-    "e3a0593fd93d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
+    "heise"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 39,
    "sources": [
-    "hn-top"
+    "heise-ki"
    ],
-   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+   "title": "KI bei Apple: FileMaker mit Coding-Agenten, Online-Laden mit Agenten-Shopping",
+   "url": "https://www.heise.de/news/KI-bei-Apple-FileMaker-mit-Coding-Agenten-Online-Laden-mit-Agenten-Shopping-11547053.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
   },
   {
-   "age_hours": 43.4,
+   "age_hours": 53.3,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -684,239 +557,274 @@
    "url": "https://deepmind.google/models/gemma/cellgemma/"
   },
   {
-   "age_hours": 10.4,
+   "age_hours": 17.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.67,
-    "freshness": 0.58,
+    "freshness": 0.42,
     "hn": 0.0,
-    "trust": 0.6
+    "trust": 0.85
    },
-   "first_published": "2026-12-03T17:42:52Z",
+   "first_published": "2026-12-03T20:05:47Z",
    "fit_hits": [
-    "introduc",
-    "agent"
+    "mcp",
+    "copilot"
    ],
    "hn_points": 0,
-   "id": "s-41f654663d",
+   "id": "s-2f4e54ac26",
    "items": [
-    "3cbc54d66843"
+    "7e43f943f65c"
    ],
    "n_sources": 1,
    "orgs": [
-    "theverge"
+    "github"
    ],
    "priority": "skip",
    "score": 37,
    "sources": [
-    "verge-ai"
+    "github-changelog"
    ],
-   "title": "My AI shopping agent failed me on Black Friday",
-   "url": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test"
+   "title": "Connect Azure DevOps, Trello, Cypress, and more to Copilot",
+   "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/"
   },
   {
-   "age_hours": 9.1,
+   "age_hours": 17.7,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.42,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-03T20:16:11Z",
+   "fit_hits": [
+    "agent",
+    "claude"
+   ],
+   "hn_points": 0,
+   "id": "s-507ce3c342",
+   "items": [
+    "1c50040f110c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "anthropic"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "claude-code"
+   ],
+   "title": "v2.1.336",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+  },
+  {
+   "age_hours": 9.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.42,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-04T04:04:20Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "valuation"
+   ],
+   "hn_points": 0,
+   "id": "s-9a7f3d8973",
+   "items": [
+    "c4787d421b3b"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 37,
+   "sources": [
+    "google-dev"
+   ],
+   "title": "Catch token misuse with Agent Anomaly Detection",
+   "url": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/"
+  },
+  {
+   "age_hours": 23.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.75
+    "freshness": 0.33,
+    "hn": 0.81,
+    "trust": 0.6
    },
-   "first_published": "2026-12-03T19:00:02Z",
+   "first_published": "2026-12-03T14:02:25Z",
    "fit_hits": [
-    "open source"
+    "mistral"
    ],
-   "hn_points": 0,
-   "id": "s-4b7e03e0b7",
+   "hn_points": 150,
+   "id": "s-e6feb77fd1",
    "items": [
-    "c12568a141ae"
+    "608f91e428c5"
    ],
    "n_sources": 1,
    "orgs": [
-    "meta"
+    "hackernews"
    ],
    "priority": "skip",
    "score": 37,
    "sources": [
-    "pytorch"
+    "hn-top"
    ],
-   "title": "From Models to Moments: What Developers Built During ExecuTorch Hackathon",
-   "url": "https://pytorch.org/blog/from-models-to-moments-what-developers-built-during-executorch-hackathon/"
+   "title": "Mistral Crash Dynamics, aka Crashtral",
+   "url": "https://mistral.ai/news/mistral-crash-dynamics/"
   },
   {
-   "age_hours": 3.2,
+   "age_hours": 6.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.75,
+    "hn": 0.92,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-04T07:24:44Z",
+   "fit_hits": [],
+   "hn_points": 250,
+   "id": "s-25e8d71784",
+   "items": [
+    "7d6236d6470e"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Intellectual Debt After Generative AI",
+   "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/"
+  },
+  {
+   "age_hours": 69.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.0,
+    "hn": 0.95,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-01T16:27:59Z",
+   "fit_hits": [
+    "claude",
+    "gpt"
+   ],
+   "hn_points": 325,
+   "id": "s-61444d911f",
+   "items": [
+    "e3a0593fd93d"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+  },
+  {
+   "age_hours": 4.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
     "freshness": 0.83,
-    "hn": 0.88,
+    "hn": 0.79,
     "trust": 0.6
    },
-   "first_published": "2026-12-04T00:55:48Z",
+   "first_published": "2026-12-04T09:34:13Z",
    "fit_hits": [],
-   "hn_points": 200,
-   "id": "s-6adc200fb4",
+   "hn_points": 125,
+   "id": "s-6d1c89afe9",
    "items": [
-    "a25d009f10cd"
+    "332aa90980f4"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 37,
+   "score": 36,
    "sources": [
     "hn-top"
    ],
-   "title": "I quit big tech to build with AI",
-   "url": "https://drawsolve.com/blog/building-with-ai"
+   "title": "An OS with no threads: The Actor Model",
+   "url": "https://www.timdbg.com/posts/dbgos-actor-model/"
   },
   {
-   "age_hours": 12.1,
+   "age_hours": 9.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
+    "fit": 0.83,
+    "freshness": 0.67,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.35
    },
-   "first_published": "2026-12-03T16:00:33Z",
+   "first_published": "2026-12-04T05:00:00Z",
    "fit_hits": [
-    "agent"
+    "introduc",
+    "agent",
+    "benchmark"
    ],
    "hn_points": 0,
-   "id": "s-089844061e",
+   "id": "s-7440d24f91",
    "items": [
-    "d7744a230d95"
+    "d6bf75ece90f"
    ],
    "n_sources": 1,
    "orgs": [
-    "nvidia"
+    "arxiv"
    ],
    "priority": "skip",
    "score": 36,
    "sources": [
-    "nvidia-blog"
+    "arxiv-cs-cl"
    ],
-   "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
-   "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/"
+   "title": "MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness",
+   "url": "https://arxiv.org/abs/2612.05041"
   },
   {
-   "age_hours": 36.4,
+   "age_hours": 12.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-02T15:41:51Z",
-   "fit_hits": [
-    "launch"
-   ],
-   "hn_points": 325,
-   "id": "s-2047e283ed",
-   "items": [
-    "1c81fd7ca2da"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Nvidia partners with SpaceX to launch datacenters into space",
-   "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
-  },
-  {
-   "age_hours": 14.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
+    "fit": 0.5,
     "freshness": 0.5,
     "hn": 0.0,
-    "trust": 0.92
+    "trust": 0.75
    },
-   "first_published": "2026-12-03T14:00:00Z",
+   "first_published": "2026-12-04T01:22:17Z",
    "fit_hits": [
-    "gemini"
+    "release"
    ],
    "hn_points": 0,
-   "id": "s-62820b412c",
+   "id": "s-037298af1f",
    "items": [
-    "2c20835ddfd2"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "google-ai-blog"
-   ],
-   "title": "3 Gemini holiday trends — and prompts to try",
-   "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"
-  },
-  {
-   "age_hours": 6.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-03T21:17:56Z",
-   "fit_hits": [
-    "agent"
-   ],
-   "hn_points": 0,
-   "id": "s-ce627ddeb0",
-   "items": [
-    "53bfda0f7063"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "databricks"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "databricks"
-   ],
-   "title": "Beyond the semantic model: composable metrics for AI agents",
-   "url": "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents"
-  },
-  {
-   "age_hours": 11.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.92
-   },
-   "first_published": "2026-12-03T17:00:00Z",
-   "fit_hits": [
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-42823a1970",
-   "items": [
-    "d58136b1e779"
+    "0f8d0e1763bf"
    ],
    "n_sources": 1,
    "orgs": [
@@ -925,46 +833,80 @@
    "priority": "skip",
    "score": 35,
    "sources": [
-    "google-ai-blog"
+    "gemini-cli"
    ],
-   "title": "The latest AI news we announced in November 2026",
-   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+   "title": "Release v0.73.0-nightly.20261204.gd2d10b90a",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261204.gd2d10b90a"
   },
   {
-   "age_hours": 15.9,
+   "age_hours": 38.0,
    "breaking": false,
    "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.42,
-    "hn": 0.0,
-    "trust": 0.5
+    "corroboration": 0.4,
+    "fit": 0.0,
+    "freshness": 0.17,
+    "hn": 1.0,
+    "trust": 0.7
    },
-   "first_published": "2026-12-03T12:10:00Z",
-   "fit_hits": [
-    "agent",
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 0,
-   "id": "s-8deb58d923",
+   "first_published": "2026-12-03T00:00:00Z",
+   "fit_hits": [],
+   "hn_points": 525,
+   "id": "s-386f9e1a00",
    "items": [
-    "a4aa7213b1e7"
+    "5daa0d382f8b",
+    "42271f57af07",
+    "3e6deee29a78"
    ],
-   "n_sources": 1,
+   "n_sources": 3,
    "orgs": [
-    "tecnoblog"
+    "hackernews",
+    "producthunt",
+    "vercel"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "tecnoblog"
+    "hn-top",
+    "producthunt-ai",
+    "vercel"
    ],
-   "title": "Meta peita ChatGPT e libera agente 24×7 de graça no Brasil",
-   "url": "https://tecnoblog.net/noticias/meta-peita-chatgpt-e-libera-agente-24x7-de-graca-no-brasil/"
+   "title": "MiniMax M4 now available on AI Gateway",
+   "url": "https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway"
   },
   {
-   "age_hours": 52.1,
+   "age_hours": 20.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-03T17:11:00Z",
+   "fit_hits": [
+    "introduc",
+    "gemma"
+   ],
+   "hn_points": 0,
+   "id": "s-9d51c1bcf2",
+   "items": [
+    "de6e36ae9c7c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "google"
+   ],
+   "priority": "skip",
+   "score": 35,
+   "sources": [
+    "google-research"
+   ],
+   "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+   "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+  },
+  {
+   "age_hours": 62.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,

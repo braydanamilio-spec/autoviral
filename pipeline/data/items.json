@@ -1,6 +1,830 @@
 {
  "items": [
   {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "hn": {
+    "comments": 0,
+    "id": 50760520,
+    "points": 10
+   },
+   "id": "4f0840e12bba",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T13:35:38Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+   "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "28f9d4c9e9c7",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T13:01:00Z",
+   "source": "heise-ki",
+   "summary": "Das experimentelle Web-Tool Pillowfort, das Anfang Dezember vorgestellt wurde, macht aus wenigen Sätzen lauffähige Spiele. EU-Nutzer sind vorerst außen vor.",
+   "title": "Google Pillowfort: KI-Tool macht Spieleentwicklung zum Kinderspiel",
+   "url": "https://www.heise.de/news/Google-Pillowfort-KI-Tool-macht-Spieleentwicklung-zum-Kinderspiel-11549866.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "89837ff39e21",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-04T13:00:00Z",
+   "source": "techcrunch-ai",
+   "summary": "A surprisingly mundane obstacle may be keeping AI agents from spreading unchecked: finding and paying for the computing power they need to survive.",
+   "title": "The biggest obstacle to runaway AI is paying for compute",
+   "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "affe773b5066",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-04T12:00:00Z",
+   "source": "verge-ai",
+   "summary": "AI-generated video isn't real. But how would you feel about a video that started with real footage, showed you real people, but also presented them from fake camera angles? In 2026, that's not a hypothetical idea. The latest video tools can use actual footage shot in the real world to anchor the video they create, […]",
+   "title": "AI video can now reframe reality, making it harder than ever to tell what’s real",
+   "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "15589c70eaa0",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T11:54:00Z",
+   "source": "heise-ki",
+   "summary": "Auch bei Apple ist der Hype um agentische KI ausgebrochen. Erste Umsetzungen gibt es in Filemaker, im E-Commerce-Sektor sucht Apple noch Experten.",
+   "title": "KI bei Apple: FileMaker mit Coding-Agenten, Online-Laden mit Agenten-Shopping",
+   "url": "https://www.heise.de/news/KI-bei-Apple-FileMaker-mit-Coding-Agenten-Online-Laden-mit-Agenten-Shopping-11547053.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "953ee5438045",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-04T11:25:00Z",
+   "source": "numerama",
+   "summary": "D'après le New York Times de ce jeudi 3 décembre 2026, la NSA a demandé ces dernières semaines à OpenAI et Anthropic de suspendre leurs recherches en cryptographie. Elle voudrait aussi que la suite de ces travaux revienne à une petite équipe en lien étroit avec elle.",
+   "title": "La NSA ne veut pas qu’OpenAI et Anthropic aillent trop loin sur l’IA et le chiffrement (en tout cas pas sans elle)",
+   "url": "https://www.numerama.com/tech/2391891-la-nsa-freine-openai-et-anthropic-sur-le-chiffrement.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "ac143d17409c",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T11:00:00Z",
+   "source": "heise-ki",
+   "summary": "Zwei werbefreie heise security Webinare zeigen, wie KI-Angriffe ablaufen und wie IT-Verteidiger KI effektiv nutzen können. Jetzt zum reduzierten Jahresendpreis.",
+   "title": "heise-Angebot: Nur im Dezember: Das heise security Webinar-Bundle zu „KI & Security“",
+   "url": "https://www.heise.de/news/Nur-im-Dezember-Das-heise-security-Webinar-Bundle-zu-KI-Security-11547834.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "87ce477cc203",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T10:09:00Z",
+   "source": "heise-ki",
+   "summary": "OpenAIs Umsatzwachstum hat sich einem Bericht zufolge deutlich verlangsamt. Zuvor gab es bereits Gerüchte über Schwierigkeiten bei der Kapitalbeschaffung.",
+   "title": "OpenAI wächst offenbar deutlich langsamer als erwartet",
+   "url": "https://www.heise.de/news/OpenAI-waechst-offenbar-deutlich-langsamer-als-erwartet-11549441.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "hn": {
+    "comments": 50,
+    "id": 50758542,
+    "points": 125
+   },
+   "id": "332aa90980f4",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T09:34:13Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "An OS with no threads: The Actor Model",
+   "url": "https://www.timdbg.com/posts/dbgos-actor-model/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "hn": {
+    "comments": 200,
+    "id": 50757517,
+    "points": 250
+   },
+   "id": "7d6236d6470e",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T07:24:44Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Intellectual Debt After Generative AI",
+   "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "c05edc517be2",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T07:00:00Z",
+   "source": "heise-ki",
+   "summary": "Erfahren Sie, wie Sie Ihre Entwicklungsaufgaben mit Claude Code autonom bearbeiten lassen und Ihre Workflows mit KI-Agenten spürbar beschleunigen können.",
+   "title": "heise-Angebot: iX-Workshop: Effizienter programmieren mit Claude Code",
+   "url": "https://www.heise.de/news/iX-Workshop-Claude-Code-in-der-Praxis-effizienter-entwickeln-mit-KI-Agenten-11533414.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "80be50db51fa",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-04T06:58:20Z",
+   "source": "producthunt-ai",
+   "summary": "Talk into any app, get meeting notes, grow new skills Discussion | Link",
+   "title": "Doodle 1.0 for Windows",
+   "url": "https://www.producthunt.com/products/doodle-5"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "c130aaa17857",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T05:54:00Z",
+   "source": "heise-ki",
+   "summary": "Laut einer Umfrage des Bundesverbands deutscher Banken war mehr als ein Drittel der Deutschen schon mit Online-Betrug konfrontiert. KI beschleunige Angriffe.",
+   "title": "Bankenverband warnt: KI macht Betrüger schneller",
+   "url": "https://www.heise.de/news/Bankenverband-warnt-KI-macht-Betrueger-schneller-11548782.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "9cb676d7ae1c",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T05:52:00Z",
+   "source": "heise-ki",
+   "summary": "Auch aus Großbritannien heißt es jetzt, dass KI-Labore eine für Verschlüsselung relevante Entdeckung gemacht hätten. Die NSA habe um eine Pause gebeten.",
+   "title": "KI-Forschung an Kryptografie: NSA hat OpenAI und Anthropic um Pause gebeten",
+   "url": "https://www.heise.de/news/KI-Forschung-an-Kryptografie-NSA-hat-OpenAI-und-Anthropic-um-Pause-gebeten-11548772.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "e5caae55fc2b",
+   "lang": "en",
+   "org": "ollama",
+   "published": "2026-12-04T05:22:25Z",
+   "source": "ollama",
+   "summary": "Qwen4-35B-A3B Alibaba's new Qwen4-35B-A3B is now available. What's Changed build: add sm120 to cuda woa preset by @sarahwu185 in #20138 llama.cpp: version bump b12973 by @dhiltgen in #20145 docs: document licenses field in show api by @mintlify [bot] in #20125 New Contributors @mintlify [bot] made their first contribution in #20125 @sarahwu185 made their first contribution in #20138 Full Changelog",
+   "title": "v0.40.21",
+   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "7e713ed76acb",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T05:15:00Z",
+   "source": "heise-ki",
+   "summary": "Verbreitung von Wero wächst + Senatoren-Kritik an Jensen Huang + Geldwäscher mit braver Buchhaltung + AOK mit Zwang zur Handy-App + FritzOS-Lückenfunde dank KI",
+   "title": "Freitag: Wero bald in mehr Online-Shops, Nvidia-Chef gesteht Fehler im US-Senat",
+   "url": "https://www.heise.de/news/Freitag-Wero-bald-in-mehr-Online-Shops-Nvidia-Chef-gesteht-Fehler-im-US-Senat-11548760.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "fc5dac1b5fad",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04593v1 Announce Type: new Abstract: This position paper argues that: \"scholarly communication should transition from static PDFs to Scientific World Models (SWMs).\" Recent advances in foundation models have significantly improved the ability of machine learning (ML) systems to process and generate scientific text, enabling new paradigms in artificial intelligence (AI) for science, lite",
+   "title": "Scholarly Communication Should Employ World Models to Make Implicit Knowledge Explicit",
+   "url": "https://arxiv.org/abs/2612.04593"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "f136663cf945",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04935v1 Announce Type: new Abstract: Embodied foundation-model teams are mostly evaluated in worlds that pause while agents think, isolating paused task capability while hiding the physical cost of deliberation and communication. For real-time tasks, teams must act in small time frames while agents still share private observations about the environment, creating a speed-expressiveness t",
+   "title": "PingParty: Real-Time Coordination of Embodied Agent Teams",
+   "url": "https://arxiv.org/abs/2612.04935"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "d6bf75ece90f",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.05041v1 Announce Type: new Abstract: Not every context-dependent request requires an LLM agent to ask for clarification, and not every clear request gives the agent enough information to act. This distinction reveals two properties of user requests---surface ambiguity and information completeness---that existing benchmarks do not independently vary within the same request. We introduce ",
+   "title": "MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness",
+   "url": "https://arxiv.org/abs/2612.05041"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "c6057565595b",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04545v1 Announce Type: new Abstract: Much research and discourse norms on AI safety, economics, and governance remain heavily influenced by concepts and vocabulary developed over recent decades. Yet this dominant ontology occasionally primes researchers to analogize AI systems as creature or alien-like minds, or alternatively as singular unitary rational agents. While such metaphors can",
+   "title": "Intelligence as a Resource",
+   "url": "https://arxiv.org/abs/2612.04545"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "bdc0a42bf87f",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04691v1 Announce Type: new Abstract: Synthetic data generation is a common approach for obtaining supervised finetuning (SFT) data for multilingual language models (LMs). It typically involves prompting a teacher LM to generate data across a variety of topics and user instructions. However, this approach depends entirely on the teacher's own knowledge, which is sparse or unreliable for ",
+   "title": "DataSmith: Synthesizing Multilingual Instruction-Tuning Data with the Help of External Tools",
+   "url": "https://arxiv.org/abs/2612.04691"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "bd2eb6fba0bd",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04420v1 Announce Type: new Abstract: AI alignment is commonly framed as a fixed target: an AI system learns what people want and then optimizes for it. This framing breaks down when AI agents serve multiple stakeholders, interact with one another, and influence the preferences they are supposed to learn. We propose instead viewing alignment for general-purpose AI as an ongoing, resource",
+   "title": "The Impossibility of Universal Alignment: What Must be Sacrificed?",
+   "url": "https://arxiv.org/abs/2612.04420"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "bcd99e554dc6",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.05046v1 Announce Type: new Abstract: Safety evaluations in English do not guarantee that a language model will refuse the same harmful request in another language. Measuring this gap requires matched requests, but existing multilingual benchmarks often change prompt meaning during translation. We therefore build a frozen bank of 504 automatically certified, meaning-matched English and R",
+   "title": "Romanized Hindi Reveals a Model-Dependent Safety Asymmetry in Open-Weight Language Models",
+   "url": "https://arxiv.org/abs/2612.05046"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "b6412cedbce2",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04731v1 Announce Type: new Abstract: Large Language Models have recently shown to be able to generate fluent and consistent triples from text. However, the Knowledge Graph Construction task remains challenging with an underlying ontology and knowledge graph. In this paper, we present the Neural Extraction Framework (NEF), a hybrid neuro-symbolic pipeline for extracting grounded RDF trip",
+   "title": "A Neuro-Symbolic Framework for Knowledge Graph Construction from Text",
+   "url": "https://arxiv.org/abs/2612.04731"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "b32613220915",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04837v1 Announce Type: new Abstract: LLM unlearning seeks to remove targeted knowledge without disrupting retained capabilities. We argue that many existing output-based methods control which predictions to suppress without explicitly parameterizing the contextual relations involved in producing them. We therefore introduce a token rendering perspective, which views autoregressive gener",
+   "title": "A Token Rendering Perspective on Large Language Model Unlearning",
+   "url": "https://arxiv.org/abs/2612.04837"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "b055cfdedbe9",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.05001v1 Announce Type: new Abstract: Low-Rank Adaptation (LoRA) is widely used to fine-tune Large Language Models across diverse downstream tasks, motivating model fusion as a way to integrate multiple task-specific LoRA adapters into a single model without access to the original training data. Existing LoRA fusion methods, ranging from naive averaging to interference-resolution approac",
+   "title": "Exploiting Symmetry in Low-Rank Decomposition for LoRA Fusion",
+   "url": "https://arxiv.org/abs/2612.05001"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "b055971c051f",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04885v1 Announce Type: new Abstract: Large Language Models (LLMs) are increasingly used to simulate human attitudes, preferences, and behaviors. Previous research finds, however, that LLM-generated responses do not reliably reproduce the attitudinal distributions of real populations and distort them in ways that remain poorly understood. This study investigates how LLMs represent specif",
+   "title": "When LLMs Speak for Groups: Demographic Misrepresentation in Synthetic Survey Responses",
+   "url": "https://arxiv.org/abs/2612.04885"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "aecc50d160db",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04365v1 Announce Type: new Abstract: Synthetic data now supplies much of the instruction tuning of language models, and it is usually written by another language model with the goal of sounding as natural as possible. We ask whether data at the opposite extreme also helps, a corpus of multi-hop deduction problems and their solutions that a short program generates with no model in the lo",
+   "title": "Lead into Gold: The Surprising Effect of Symbolically Generated Deduction Data on LLMs",
+   "url": "https://arxiv.org/abs/2612.04365"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "aa5c5686a1b4",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04768v1 Announce Type: new Abstract: Large language model (LLM)-based agents increasingly rely on external tools to solve complex tasks, making accurate tool retrieval from large-scale repositories essential. Existing retrieval methods, however, face two key limitations: the semantic mismatch between user queries and tool documents, and the failure to exploit structural dependencies amo",
+   "title": "QS-Graph: Query-Shot Augmentation and Graph Hyperlink Expansion for Large-Scale Tool Retrieval",
+   "url": "https://arxiv.org/abs/2612.04768"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "a6ad65f4ed89",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04831v1 Announce Type: new Abstract: Long-horizon enterprise AI agents must preserve evolving facts, implicit preferences, and policy revisions across extended multi-session histories. Existing agent memory pipelines often invoke LLMs and dense embeddings at write time to extract facts or rewrite summaries, adding per-turn inference costs, endpoint coupling, and provenance loss. We pres",
+   "title": "LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents",
+   "url": "https://arxiv.org/abs/2612.04831"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "9efa91f606ed",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04571v1 Announce Type: new Abstract: An LLM agent can report success even when a database update, shell command, or online purchase falls short of the user's request. We introduce TURF (Trajectory Uncertainty via Risk Fusion), a training-free method for ranking the failure risk of aggregated task results. TURF combines two complementary signals from repeated tool-use rollouts of the sam",
+   "title": "TURF: Outcome-Grounded Uncertainty Quantification for Tool-Interacting LLM Agents",
+   "url": "https://arxiv.org/abs/2612.04571"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "98a293628bcd",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04779v1 Announce Type: new Abstract: A central challenge in learning the dynamics of turbulence is its multiscale nature: accurate prediction requires accounting for interactions across features of vastly different scales. Hierarchical multiresolution encoder-decoder architectures, such as convolutional U-Nets or Swin U-Nets, efficiently learn multiscale interactions by processing featu",
+   "title": "Decoder-Predicted Skip Alignment for Multiscale Dynamics with Advection",
+   "url": "https://arxiv.org/abs/2612.04779"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "95acaeefa2d7",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04775v1 Announce Type: new Abstract: Large Language Model (LLM) based simulated patients can scale psychiatric interview research and training, but many lack stable psychological mechanisms across turns. We present PsyCogSim, a multi-agent synthetic psychiatric interview system that uses a cognitive behavioral therapy (CBT)-informed cognitive model. The cognitive model guides emotional ",
+   "title": "PsyCogSim: Creating and Evaluating Psychiatry Interview Transcript Generation using Cognitive Model based Synthetic Patient Simulation",
+   "url": "https://arxiv.org/abs/2612.04775"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "90f83926b570",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04639v1 Announce Type: new Abstract: Large language model (LLM) agents that revise engineering designs are evaluated against simulators, yet scores rarely state the task demand measured or the budget spent. This paper presents the GenAI Workbench (GAIW), in which planner, generator, critic, and runner roles carry out three separately scored tasks on rocket designs, namely unaided apogee",
+   "title": "Agentic Aerospace Engineering Design Case Study Using GenAI Workbench",
+   "url": "https://arxiv.org/abs/2612.04639"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "89bae071bdf2",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04853v1 Announce Type: new Abstract: Large language models (LLMs) can reproduce digital-forensic artifacts while generating conclusions that exceed their evidentiary support. We characterize such changes in evidentiary status as \\emph{epistemic drift}, including turning a planned action into a completed action, an unresolved question into an observed fact, or temporal proximity into cau",
+   "title": "Beyond Artifact Fidelity: Measuring Epistemic Drift in LLM-Assisted Digital Forensics",
+   "url": "https://arxiv.org/abs/2612.04853"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "890844e64eb7",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04464v1 Announce Type: new Abstract: Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benchmarks provide limited evidence of whether agents can reliably fulfill organizational respon",
+   "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+   "url": "https://arxiv.org/abs/2612.04464"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "86d342c058f9",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.05176v1 Announce Type: new Abstract: While large language models (LLMs) translate natural language questions into Structured Query Language (SQL) with strong accuracy, an incorrect query often executes without error and returns results that users cannot distinguish from correct ones. Reliable deployment thus requires flagging uncertain outputs for review. We address confidence estimatio",
+   "title": "SQLConsensus: Confidence Estimation in Text-to-SQL from Structural and Execution Agreement",
+   "url": "https://arxiv.org/abs/2612.05176"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "83a0bff80774",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04520v1 Announce Type: new Abstract: Sparse Mixture-of-Experts (MoE) language models leave hundreds of routed experts inactive on calibration prose, creating dormant parameter banks inside pretrained weights. Here we introduce Dominant-Beacon Orthogonal Preemption, a closed-form, zero-gradient compilation method that embeds stateful deterministic and continuous programs exclusively insi",
+   "title": "Compiling Deterministic and Continuous Programs into Pretrained Transformer Weights",
+   "url": "https://arxiv.org/abs/2612.04520"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "7abf489d84a6",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04920v1 Announce Type: new Abstract: On-policy self-distillation (OPSD) has recently emerged as a popular post-training method for large language models (LLMs). However, when applied directly to thinking models with long chain-of-thought reasoning, it exhibits several critical issues, particularly performance degradation, reference hallucination, and suppressed reconsideration. We ident",
+   "title": "Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation",
+   "url": "https://arxiv.org/abs/2612.04920"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "7979fdd367a0",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04595v1 Announce Type: new Abstract: Strategy games layer many complex, interconnected mechanics, resulting in steep learning curves for new players. Traditional onboarding approaches can alleviate some of these learning barriers, but they are often static and expensive to maintain as the game evolves. Recent third-party game assistants aim to provide more dynamic assistance. However, t",
+   "title": "A Game-Integrated On-Device Gaming Assistant",
+   "url": "https://arxiv.org/abs/2612.04595"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "7638b2707742",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04583v1 Announce Type: new Abstract: Discrete event systems governed by synchronization and delays are linear in the max-plus algebra, and switched max-plus linear once resource conflicts are resolved. Prior work used this recursion as a reinforcement learning (RL) environment for repetitive job shops with due-date tracking. Its linear dispatching policy beat classical rules, but it tra",
+   "title": "Deeper in the Tropics: Transferable Neural Scheduling on Switched Max-Plus Models",
+   "url": "https://arxiv.org/abs/2612.04583"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "756e80d26d36",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04441v1 Announce Type: new Abstract: At Tencent, a large language model (LLM) agent automates training, evaluation, and deployment workflows on an enterprise machine learning (ML) platform. Its skills encode reusable task procedures, which must continually adapt to evolving tools, resources, and user requirements in production. Existing skill optimization methods assume clean task cases",
+   "title": "SKILLTIDE: Managing the Tencent Machine Learning Platform Agent with Evolving Skills",
+   "url": "https://arxiv.org/abs/2612.04441"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "74c9466e4ed4",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04743v1 Announce Type: new Abstract: Fongbe (Fon) now has dozens of public speech recognition checkpoints, but until now there was no shared way to compare them. We present FonBench, an open leaderboard that ranks 87 system configurations from 69 model repositories, spanning nine architecture families, CTC and encoder-decoder decoders, and system combination, on a private test set of 6,",
+   "title": "FonBench: A Tone-Aware Benchmark for Fongbe Speech Recognition",
+   "url": "https://arxiv.org/abs/2612.04743"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "73c7c321deaf",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04538v1 Announce Type: new Abstract: LLM-based agents are being deployed in banking workflows that can act on customer accounts, from payments and disputes to mortgage servicing and fee management. Whether an action may proceed autonomously depends on applicable regulations, bank policies, requester authority, and account-specific facts. Existing benchmarks score compliance over whole t",
+   "title": "BankGateBench: A Regulation-Grounded Benchmark for Human Escalation in Banking Agents",
+   "url": "https://arxiv.org/abs/2612.04538"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "72e13ff036a5",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.05100v1 Announce Type: new Abstract: Small--large language model collaboration improves inference efficiency by assigning routine decisions to a smaller model and invoking a stronger model when additional capability is needed. Existing approaches primarily optimize this allocation for the current interaction, leaving the value of a large-model intervention largely transient. We study wh",
+   "title": "From Intervention to Skill: Evolving Small--large Language Model Collaboration",
+   "url": "https://arxiv.org/abs/2612.05100"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "71ec77a66f51",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04824v1 Announce Type: new Abstract: Long-running LLM agent systems reuse the same specialized subagents again and again, so a supervisor's trust in each of them is state that carries forward. Yet when a recommendation is rejected, the supervisor usually learns only that the agent was wrong. The same wrong answer can come from missing context, a failed tool, a task routed to the wrong s",
+   "title": "Causal Claim-to-Trust Graph: Calibrating Long-Horizon Trust from Claim-Level Failure Provenance",
+   "url": "https://arxiv.org/abs/2612.04824"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "71925c0e4107",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04874v1 Announce Type: new Abstract: Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn to pass these verifiers without completing the intended task, a failure mode known as reward hacking that can cause serious problems in real software environments. Studying how reward hacking develops ",
+   "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+   "url": "https://arxiv.org/abs/2612.04874"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "6e4621067b4c",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04814v1 Announce Type: new Abstract: Long-form generation is increasingly the dominant cost in high-throughput LLM serving and online reinforcement learning with verifiable rewards (RLVR). Speculative decoding increases token progress per target-model invocation by verifying multiple proposals in parallel, but at throughput-oriented batch sizes its effectiveness depends on keeping propo",
+   "title": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR",
+   "url": "https://arxiv.org/abs/2612.04814"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "69ec0863e9ba",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04818v1 Announce Type: new Abstract: Hybrid-Recast converts a pretrained Transformer into a hybrid attention and state-space model. Starting from Qwen3-8B, we replace grouped-query attention (GQA) with Mamba2 in 17 of its 36 decoder layers and retain GQA in the other 19. We transfer pretrained weights and train the resulting Qwen3-Hybrid-Mamba2-8B model in four stages to recover perform",
+   "title": "Hybrid-Recast: Converting Qwen3 to a GQA-Mamba2 Hybrid",
+   "url": "https://arxiv.org/abs/2612.04818"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "68531c54ad68",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04590v1 Announce Type: new Abstract: An assistant asks a tool for a report. The reply is correct, but it does not say whether the tool read the file, joined another request already reading it, or reused an older result. Those are different answers to an audit question. We separate the request that started the work, the call that performed it, and the requests that received the result. W",
+   "title": "Which Read Supplied That Reply? Auditing Shared and Cached MCP Work",
+   "url": "https://arxiv.org/abs/2612.04590"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "65280a36f288",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04587v1 Announce Type: new Abstract: In a 2026 KFF poll, 16% of U.S. adults said they had used an AI tool in the past year to help decide whether to see a doctor or seek medical care. The choice they face is whether to call 911, go to the emergency department, visit urgent care, see a doctor in the next few days, or manage at home. Under-triage risks lives, and over-triage costs time an",
+   "title": "US Triage Bench: Models Answer the Question Asked and Miss the One That Matters",
+   "url": "https://arxiv.org/abs/2612.04587"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "5ccbd6e61d6f",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04470v1 Announce Type: new Abstract: AI agents often run in restricted sessions where some tools must stay off, like a temporary chat without memory or a read-only mode. Banning an attached tool in the prompt often causes models to refuse harmless requests or call it anyway. Silently hiding the tool leaves the model unaware of the limit, so it may confidently promise actions it cannot p",
+   "title": "TagOut: Safely Restricting Agent Tools Without Over-Refusal or False Promises",
+   "url": "https://arxiv.org/abs/2612.04470"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "51ca6362b835",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.05132v1 Announce Type: new Abstract: Off-the-shelf multilingual text-embedding models often underperform on Indonesian relative to high-resource languages such as English, and the usual remedy, fine-tuning, is costly and must be repeated whenever the base model changes. We study whether embedding quality on Indonesian can be improved without any parameter updates, using only interventio",
+   "title": "Training-Free Improvement with Translation-Instruction Soft-Token Injection for Indonesian Retrieval Augmented Generation",
+   "url": "https://arxiv.org/abs/2612.05132"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "4c04afbd39a1",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04683v1 Announce Type: new Abstract: Looped language models reuse one block of layers several times per token, thus the usual way to give them more compute is running another loop. Unfortunately, each extra loop helps less as models get deeper. Going from two to three loops lowers perplexity by 4.9% in our 150M-parameter model but by only 1.1% at 500M. We ask whether this compute is bet",
+   "title": "Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models",
+   "url": "https://arxiv.org/abs/2612.04683"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "4a352227d694",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.05012v1 Announce Type: new Abstract: Safety fine-tuning teaches language models to refuse harmful requests, but a model that refuses may still be internally willing to comply. Studies look for this hidden willingness by training simple classifiers (probes) on a model's internal states, but rarely check whether a probe detects willingness or the request itself. We test whether such measu",
+   "title": "Beyond Refusal: Auditing Internal Representations After Safety Fine-Tuning in Romanized Hindi",
+   "url": "https://arxiv.org/abs/2612.05012"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "3f8544de6523",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04461v1 Announce Type: new Abstract: In Natural Language Processing, linguistic variation is frequently treated as noise to be normalised rather than an inherent characteristic of language. This risks collapsing diversity rather than representing it. To instead intentionally include variation in model pretraining, we explore standard-variety alignment within a single language. Using Lux",
+   "title": "Data Diversity Matters: How Varied Data Mixtures Lead to Robust Pretrained Language Models for Luxembourgish",
+   "url": "https://arxiv.org/abs/2612.04461"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "3a7cfb594115",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04820v1 Announce Type: new Abstract: Wearable devices provide rich temporal data on Physical Activity (PA), yet translating this into actionable recommendations of healthier behaviours remains a challenging problem. Most existing approaches rely on aggregated metrics (e.g. daily step counts) that fail to identify opportunity windows within a user's daily routine. Furthermore, current ap",
+   "title": "MARPA: A Multi-Agent Large Language Model Framework Grounding Personalised Physical Activity Recommendations in Temporal Wearable Data",
+   "url": "https://arxiv.org/abs/2612.04820"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "2d0a245e4aa6",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04878v1 Announce Type: new Abstract: Existing semantic communication systems are powerful but limited by their task-specific design, requiring costly retraining for new applications and lacking the ability to interpret high-level instructions. The advent of large language models (LLMs) offers a path toward task-agnostic communication, yet these models cannot natively comprehend non-text",
+   "title": "A Knowledge-Base-Grounded Framework for Task-Agnostic Semantic Communication via In-Context LLM Decoding",
+   "url": "https://arxiv.org/abs/2612.04878"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "29fb39c200bb",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04866v1 Announce Type: new Abstract: Small ($\\leq$8B) language-model agents are cheap enough to run as the execution layer of data pipelines, calling SQL engines, table readers, and calculators. What happens when a tool lies to them? We study one specific failure: the agent \\emph{says} the result is corrupted, then uses it anyway. A corrupted-tool-result harness injects three corruption",
+   "title": "When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools",
+   "url": "https://arxiv.org/abs/2612.04866"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "232ad70daa98",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04372v1 Announce Type: new Abstract: Science is cumulative. The abundant results now generated by AI agents are therefore useful for the advancement of science only if they compress knowledge effectively enough to be reused in later work. Shared libraries of formal mathematics now allow us to measure the compression and reuse of mathematical results, since every theorem is built from a ",
+   "title": "Knowledge compression and reuse in AI and human contributions to mathematics",
+   "url": "https://arxiv.org/abs/2612.04372"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "1b8c008942b0",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04941v1 Announce Type: new Abstract: To advance pretraining for low-resource languages, we construct NaijaWeb, a filtered and cleaned corpus of 527.4M tokens (856,317 documents) in Hausa, Igbo and Yor\\`ub\\'a. We process Common Crawl snapshots from 2024 to 2026, filter and deduplicate them, and remove machine-translated localisation sites, which we screen manually. Next, we recruit nativ",
+   "title": "NaijaWeb: Advancing Pretraining for Low-Resource Nigerian Languages with a Quality-Filtered Web Corpus",
+   "url": "https://arxiv.org/abs/2612.04941"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "19ebdcdf3e57",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04873v1 Announce Type: new Abstract: Automated chest radiograph reporting requires broad finding coverage and control over missed and unsupported abnormalities. We present Qure-VL, a compact vision-language model built on Qwen3.5-2B, for reporting across more than 100 finding concepts with explicit finding-level decision control. A three-stage curriculum beginning with 10.62 million tra",
+   "title": "Qure-VL: Long-Tail Automated Radiology Report Generation",
+   "url": "https://arxiv.org/abs/2612.04873"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "13b8107f18c5",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04688v1 Announce Type: new Abstract: LLM agents can turn the algorithm from a research paper into working code. Existing paper-to-code systems generate a separate standalone repository for each algorithm, while researchers collect and run algorithms inside a shared framework for consistent evaluation and maintenance. Implementing a paper inside such a framework requires reusing the base",
+   "title": "Paper2Frame: Framework-Conditioned Paper-to-Code Generation with Coding Agents",
+   "url": "https://arxiv.org/abs/2612.04688"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "1124625db105",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-ai",
+   "summary": "arXiv:2612.04598v1 Announce Type: new Abstract: Realtime voice agents increasingly support appointment scheduling, grocery orders, and event planning. Reliable deployment requires accurate listening, grounded tool use, state tracking, knowledge base access, and recovery from user corrections. Existing benchmarks often score final database state or per-call tool accuracy, obscuring cascading errors",
+   "title": "AudioAgentBench: Evaluating Multi-Turn Voice Agents on Real-World Tasks",
+   "url": "https://arxiv.org/abs/2612.04598"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "0819ab0a8358",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.04579v1 Announce Type: new Abstract: Large language models (LLMs) consistently outperform humans on tasks that strain working memory, a gap commonly attributed to their far larger working memory capacity. To test this hypothesis, we apply interventions to components of the LLM architecture that target working memory: reducing the hidden dimension to limit storage, and pruning attention ",
+   "title": "Architectural Limits on Working Memory Make LLMs More Human-Like",
+   "url": "https://arxiv.org/abs/2612.04579"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "041b3a315ef2",
+   "lang": "en",
+   "org": "arxiv",
+   "published": "2026-12-04T05:00:00Z",
+   "source": "arxiv-cs-cl",
+   "summary": "arXiv:2612.05007v1 Announce Type: new Abstract: Natural language has an arrow of time at every scale, from the ordering of words to the causal progression of ideas. How large language models (LLMs) acquire this directionality during training remains poorly understood. Here we introduce semantic irreversibility, a measure of how strongly a language model favors a text in its original order over one",
+   "title": "Semantic irreversibility: how language models learn the arrow of time from syntax to reasoning",
+   "url": "https://arxiv.org/abs/2612.05007"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "hn": {
+    "comments": 250,
+    "id": 50756365,
+    "points": 275
+   },
+   "id": "a131feb86981",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T04:14:12Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
+   "url": "https://futurism.com/artificial-intelligence/openai-financial-trouble"
+  },
+  {
    "category": "dev_tools",
    "first_seen": "2026-12-04T04:04:20Z",
    "id": "c4787d421b3b",
@@ -98,11 +922,23 @@
   },
   {
    "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "3e6deee29a78",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-04T01:07:34Z",
+   "source": "producthunt-ai",
+   "summary": "Scaling intelligence under compute constraints Discussion | Link",
+   "title": "MiniMax M4",
+   "url": "https://www.producthunt.com/products/minimax"
+  },
+  {
+   "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 125,
+    "comments": 350,
     "id": 50754860,
-    "points": 200
+    "points": 675
    },
    "id": "a25d009f10cd",
    "lang": "en",
@@ -254,9 +1090,9 @@
    "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 0,
+    "comments": 25,
     "id": 50752625,
-    "points": 50
+    "points": 125
    },
    "id": "2d93313257a5",
    "lang": "en",
@@ -283,9 +1119,9 @@
    "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 50,
+    "comments": 75,
     "id": 50751970,
-    "points": 250
+    "points": 350
    },
    "id": "7d213894f062",
    "lang": "en",
@@ -343,6 +1179,18 @@
    "summary": "Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia.",
    "title": "The most important indicator in AI hasn’t turned red yet",
    "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "01a38167e56f",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-03T19:55:44Z",
+   "source": "producthunt-ai",
+   "summary": "Remembers what you need to know about your contacts Discussion | Link",
+   "title": "Deeta",
+   "url": "https://www.producthunt.com/products/deeta"
   },
   {
    "category": "media",
@@ -516,9 +1364,9 @@
    "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 200,
+    "comments": 225,
     "id": 50749376,
-    "points": 825
+    "points": 925
    },
    "id": "db76424ae657",
    "lang": "en",
@@ -540,6 +1388,18 @@
    "summary": "The AI content detection company GPTZero says its results show the percentage of LinkedIn posts it detected as written entirely with AI jumped from about 30 percent in March to 42 percent in July, reports Bloomberg. That's despite a policy announced in May to limit the visibility of AI slop posts, comments, and responses on […]",
    "title": "LinkedIn still has a ton of AI posts",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1049640/linkedin-ai-generated-posts-increase"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "e6c1c88c91fc",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-03T17:21:40Z",
+   "source": "producthunt-ai",
+   "summary": "Speech-to-text for 65 languages at $0.10 per audio hour Discussion | Link",
+   "title": "MAI Transcribe 2.5",
+   "url": "https://www.producthunt.com/products/mai-image-2-3"
   },
   {
    "category": "research",
@@ -602,6 +1462,18 @@
    "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "8b98cbc01f26",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-03T16:34:55Z",
+   "source": "producthunt-ai",
+   "summary": "The notch Windows never had. Now it talks back. Discussion | Link",
+   "title": "Notchy",
+   "url": "https://www.producthunt.com/products/notchy-2"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-04T04:04:20Z",
    "id": "8117ee1f7dab",
@@ -629,9 +1501,9 @@
    "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 450,
+    "comments": 550,
     "id": 50748168,
-    "points": 550
+    "points": 700
    },
    "id": "040d41853c1e",
    "lang": "en",
@@ -665,6 +1537,18 @@
    "summary": "Galaxy Buds 4 têm funções de IA e áudio Hi-Fi; fones da Samsung recebem desconto de 38% no prazo na Amazon e são boa opção de presente no Natal Galaxy Buds 4 já teve menor preço, mas sai em 12x sem juros para presentear",
    "title": "Galaxy Buds 4 já teve menor preço, mas sai em 12x sem juros para presentear",
    "url": "https://tecnoblog.net/achados/galaxy-buds-4-ja-teve-menor-preco-mas-sai-em-12x-sem-juros-para-presentear/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "bff188ff110c",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-03T16:13:35Z",
+   "source": "producthunt-ai",
+   "summary": "Your always-on AI agent now available on ChatGPT Plus Discussion | Link",
+   "title": "Dots for ChatGPT Plus",
+   "url": "https://www.producthunt.com/products/dots-by-openai"
   },
   {
    "category": "media",
@@ -706,9 +1590,9 @@
    "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 150,
+    "comments": 175,
     "id": 50747624,
-    "points": 425
+    "points": 525
    },
    "id": "42271f57af07",
    "lang": "en",
@@ -975,6 +1859,18 @@
    "summary": "Teste do instituto britânico de segurança de IA foi superado por uma versão preliminar do modelo por cerca de US$ 50 em tokens. GPT surpreende pesquisadores e resolve em horas desafio criado em meses",
    "title": "GPT surpreende pesquisadores e resolve em horas desafio criado em meses",
    "url": "https://tecnoblog.net/noticias/gpt-surpreende-pesquisadores-e-resolve-em-horas-desafio-criado-em-meses/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "a07677352dd3",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-03T12:03:12Z",
+   "source": "producthunt-ai",
+   "summary": "Can ChatGPT read your docs? Find out and fix what it can't Discussion | Link",
+   "title": "Daymoon",
+   "url": "https://www.producthunt.com/products/daymoon"
   },
   {
    "category": "official_blog",
@@ -1871,6 +2767,18 @@
   },
   {
    "category": "dev_tools",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "d853922b9892",
+   "lang": "en",
+   "org": "vercel",
+   "published": "2026-12-03T00:00:00Z",
+   "source": "vercel",
+   "summary": "",
+   "title": "Qwen4-35B-A3B now available on AI Gateway",
+   "url": "https://vercel.com/changelog/qwen4-35b-a3b-now-available-on-ai-gateway"
+  },
+  {
+   "category": "dev_tools",
    "first_seen": "2026-12-04T04:04:20Z",
    "id": "b034b72b6359",
    "lang": "en",
@@ -1986,9 +2894,9 @@
    "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 100,
+    "comments": 125,
     "id": 50736151,
-    "points": 175
+    "points": 225
    },
    "id": "1df6df8f7d41",
    "lang": "en",
@@ -2241,6 +3149,18 @@
    "summary": "Patch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: Honor tokenizer-configured control-token sanitization in chat templates ( #51599 ) by @younggyoseo Fix Gemma 4 per-layer inputs under tensor parallelism ( #51566 ) by @dacorvo Fix activate_past_recording default value ( #51640 ) by @Cyrilvallez [kernels] Use mamba-ssm v6 and flash",
    "title": "Patch release v5.25.1",
    "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "97f67f644f4a",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-02T17:19:13Z",
+   "source": "producthunt-ai",
+   "summary": "Track your website's visibility in Google AI Search Discussion | Link",
+   "title": "Google Search Console AI Insights",
+   "url": "https://www.producthunt.com/products/google"
   },
   {
    "category": "media",
@@ -2681,6 +3601,18 @@
    "summary": "Google is rolling out Search updates that aim to surface more of your preferred websites and help publishers see how often they're appearing in AI Search features. One of the changes is a unified \"Favorites\" feature, which allows you to see more content from your go-to websites across Top Stories, Discover, AI Mode, and Search […]",
    "title": "Google makes it easier to find your favorite websites in Search, Discover, and AI Mode",
    "url": "https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "4c4f30305d3f",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-02T12:16:28Z",
+   "source": "producthunt-ai",
+   "summary": "Claude Code and Codex, living in your notch Discussion | Link",
+   "title": "NotchOne",
+   "url": "https://www.producthunt.com/products/notchone"
   },
   {
    "category": "media",
@@ -4527,6 +5459,18 @@
    "url": "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "eab67fb759cc",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-01T14:45:19Z",
+   "source": "producthunt-ai",
+   "summary": "QA agents test and verify your app before every release Discussion | Link",
+   "title": "AI Mobile Testing",
+   "url": "https://www.producthunt.com/products/qa-tech"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-02T03:15:06Z",
    "id": "0493b78b46de",
@@ -6146,39 +7090,15 @@
   },
   {
    "category": "community",
-   "first_seen": "2026-12-03T02:59:35Z",
-   "id": "cde8ac10a6de",
+   "first_seen": "2026-12-04T13:55:22Z",
+   "id": "2700cddb293e",
    "lang": "en",
    "org": "producthunt",
-   "published": "2026-11-27T12:33:05Z",
+   "published": "2026-11-27T17:12:04Z",
    "source": "producthunt-ai",
-   "summary": "AI-Powered 3D Creative Studio for Modern Streetwear Brands Discussion | Link",
-   "title": "Atelier by Drippy",
-   "url": "https://www.producthunt.com/products/drippy-beta"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-03T02:59:35Z",
-   "id": "c4686bd1bedf",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-11-27T12:08:36Z",
-   "source": "producthunt-ai",
-   "summary": "Get cited in ChatGPT and Google AI, and stay cited Discussion | Link",
-   "title": "Wellows 2.0",
-   "url": "https://www.producthunt.com/products/wellows-3"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-03T02:59:35Z",
-   "id": "e685a8f9c04a",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-11-27T09:45:53Z",
-   "source": "producthunt-ai",
-   "summary": "A safe way to bring AI to employees where they already work Discussion | Link",
-   "title": "GWork",
-   "url": "https://www.producthunt.com/products/gptbots-ai"
+   "summary": "Make complete videos in Pictory, Claude, or ChatGPT Discussion | Link",
+   "title": "Pictory",
+   "url": "https://www.producthunt.com/products/pictory"
   }
  ]
 }
