@@ -11,7 +11,7 @@ tagkeys: small-business|customer-service|productivity
 flow: List chores>Pick one tool>Write your voice rules>Test on real cases>Review weekly
 glance: Best for=Solo owners and tiny teams|Start with=Reply drafts and FAQs|Key rule=Human sends, AI drafts
 anchors: AI tools for small business|AI for small business|small business AI|AI for a small shop
-sources: AI and the FTC (US Federal Trade Commission)|https://www.ftc.gov/industry/artificial-intelligence;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
+sources: FTC: Crackdown on deceptive AI claims (Sept 2024)|https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes;;Gemini Apps Help|https://support.google.com/gemini/answer/13275745;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework;;Building effective agents (Anthropic)|https://www.anthropic.com/research/building-effective-agents
 related: automation, safety, best-free-ai-tools, prompts
 level: Beginner
 verified: 2026-12-02
@@ -119,7 +119,7 @@ To keep your voice, add one detail only you would know to every message, keep a 
 
 ## Privacy, honesty and rules
 
-Before pasting anything into a tool, remove names, addresses and payment details unless you have checked its data-handling terms, read its privacy settings (including whether chats may be used to improve the product) and never paste passwords or card numbers. For marketing, the US Federal Trade Commission publishes [guidance and actions on AI](https://www.ftc.gov/industry/artificial-intelligence); the general principle is that claims about what your product or service can do must be truthful, whether or not AI wrote the sentence. The page changes as new cases are added, and rules differ by country and industry. Our guide to [using AI safely](@guide:safety) covers everyday habits, and the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a free reference for a more formal view of risk. For sharper instructions, see the [prompt writing guide](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide).
+Before pasting anything into a tool, remove names, addresses and payment details unless you have checked its data-handling terms, read its privacy settings (including whether chats may be used to improve the product) and never paste passwords or card numbers. For marketing, the US Federal Trade Commission has [brought actions over deceptive AI claims](https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes); the general principle is that claims about what your product or service can do must be truthful, whether or not AI wrote the sentence. Rules differ by country and industry. Our guide to [using AI safely](@guide:safety) covers everyday habits, and the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a free reference for a more formal view of risk. For sharper instructions, see the [prompt writing guide](@guide:prompts) and the [prompt engineering guide](@guide:prompt-engineering-guide).
 
 ## How to know it is working
 
