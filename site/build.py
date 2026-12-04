@@ -906,14 +906,16 @@ def wrap(text, n, maxlines=None):
 
 
 def tsp(lines, x, y, size, lh, fill, anchor="start", weight="400"):
-    return "".join('<text x="%d" y="%d" font-size="%d" fill="%s" text-anchor="%s" font-weight="%s" font-family="%s">%s</text>' % (
-        x, y + i * lh, size, fill, anchor, weight, SVGF, esc(t, quote=False)) for i, t in enumerate(lines))
+    extra = ('' if anchor == "start" else ' text-anchor="%s"' % anchor) + ('' if weight == "400" else ' font-weight="%s"' % weight)
+    return "".join('<text x="%d" y="%d" font-size="%d" fill="%s"%s font-family="%s">%s</text>' % (
+        x, y + i * lh, size, fill, extra, SVGF, esc(t, quote=False)) for i, t in enumerate(lines))
 
 
 def svg_wrap(w, h, inner, label):
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="%s">'
+    inner = inner.replace(' font-family="%s"' % SVGF, "")   # set once on the root: figures are many, bytes count
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="%s" role="img" aria-label="%s">'
             '<rect width="%d" height="%d" rx="16" fill="#0e162a"/><rect x="1" y="1" width="%d" height="%d" rx="15" fill="none" stroke="#1c2a4a" stroke-width="2"/>%s</svg>'
-            % (w, h, w, h, esc(label), w, h, w - 2, h - 2, inner)), (w, h)
+            % (w, h, w, h, SVGF, esc(label), w, h, w - 2, h - 2, inner)), (w, h)
 
 
 def _tw(s):   # text width in "latin char" units (CJK/Hangul/Thai-wide ≈ 1.8)
@@ -946,89 +948,134 @@ def flow_wrap(text, n):
 FLOW_FS, FLOW_LH, FLOW_CW = 14, 18, 0.6    # font px, line height, avg char width / font size (safe for Latin/Cyrillic)
 
 
-def _flow_badge(cx, cy, num, color):
-    return ('<circle cx="%.0f" cy="%d" r="12" fill="%s"/>' % (cx, cy, color)) + tsp([str(num)], int(cx), cy + 5, 13, 14, "#04121a", "middle", "700")
+def _card(x, y, w, h, stroke="#243052", fill="#121a30", r=14, sw=1.5):
+    return '<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f" rx="%d" fill="%s" stroke="%s" stroke-width="%s"/>' % (x, y, w, h, r, fill, stroke, sw)
+
+
+def _tint(x, y, w, h, color, op=".14", r=14):
+    return '<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f" rx="%d" fill="%s" fill-opacity="%s"/>' % (x, y, w, h, r, color, op)
+
+
+def _node(cx, cy, num, color, last=False):
+    """numbered stop on the process rail: halo + solid disc"""
+    return ('<circle cx="%.0f" cy="%.0f" r="23" fill="%s" fill-opacity=".18"/><circle cx="%.0f" cy="%.0f" r="16" fill="%s"/>' % (cx, cy, color, cx, cy, color)
+            + tsp([str(num)], int(cx), int(cy) + 5, 15, 16, "#04121a", "middle", "800"))
 
 
 def svg_flow(steps, color, label):
-    """Horizontal flow (>600 px). Each box: badge row on top (own space), text below; all boxes in a row share the tallest height."""
+    """Process rail (>600 px): numbered stops joined by a line, one card under each stop."""
     W, per = 760, 4 if len(steps) > 5 else 5
     rows = [steps[i:i + per] for i in range(0, len(steps), per)]
-    gap, pad, ip, top = 34, 24, 10, 40               # ip = inner side padding, top = badge band height
+    gap, pad = 12, 20
     cols = min(per, len(steps))
     bw = (W - pad * 2 - gap * (cols - 1)) / cols
-    n = max(6, int((bw - 2 * ip) / (FLOW_FS * FLOW_CW)))
+    n = max(6, int((bw - 20) / (15 * FLOW_CW)))
     wrapped = [[flow_wrap(t, n) for t in row] for row in rows]
-    rh = [top + max(len(l) for l in r) * FLOW_LH + 14 for r in wrapped]
-    H = pad * 2 + sum(rh) + (len(rows) - 1) * 28
+    rh = [max(len(l) for l in r) * 20 + 34 for r in wrapped]
+    H = pad * 2 + sum(58 + h for h in rh) + (len(rows) - 1) * 18
     parts, y = [], pad
     for r, row in enumerate(rows):
-        bh = rh[r]
+        cy = y + 24
+        x0, x1 = pad + bw / 2, pad + (len(row) - 1) * (bw + gap) + bw / 2
+        parts.append('<path d="M%.0f %d H%.0f" stroke="%s" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>' % (x0, cy, x1, color))
         for i, lines in enumerate(wrapped[r]):
             x = pad + i * (bw + gap)
-            parts.append('<rect x="%.0f" y="%d" width="%.0f" height="%d" rx="12" fill="#101a33" stroke="%s" stroke-width="2"/>' % (x, y, bw, bh, color))
-            parts.append(_flow_badge(x + bw / 2, y + 20, r * per + i + 1, color))
-            parts.append(tsp(lines, int(x + bw / 2), y + top + FLOW_FS, FLOW_FS, FLOW_LH, "#e8edf8", "middle"))
-            if i < len(row) - 1:
-                parts.append('<path d="M%.0f %d h%d m-6 -5 l6 5 l-6 5" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' % (x + bw + 6, y + bh // 2, gap - 14, color))
-        y += bh + 28
+            k = r * per + i
+            parts.append('<path d="M%.0f %d v14" stroke="%s" stroke-opacity=".45" stroke-width="3"/>' % (x + bw / 2, cy + 20, color))
+            parts.append(_card(x, y + 58, bw, rh[r], color if k in (0, len(steps) - 1) else "#243052"))
+            parts.append(_tint(x + bw / 2 - 18, y + 66, 36, 4, color, "1", 2))
+            ty = y + 58 + rh[r] // 2 - (len(lines) - 1) * 10 + 9
+            parts.append(tsp(lines, int(x + bw / 2), ty, 15, 20, "#e8edf8", "middle", "600"))
+            parts.append(_node(x + bw / 2, cy, k + 1, color))
+        y += 58 + rh[r] + 18
     return svg_wrap(W, H, "".join(parts), label)
 
 
 def svg_flow_v(steps, color, label):
-    """Vertical flow for narrow screens (<=600 px): badge column on the left, text column on the right, arrows down."""
-    W, pad, gap, bx = 360, 16, 22, 52                # bx = text start inside the box (badge column)
-    bw = W - pad * 2
-    n = max(8, int((bw - bx - 12) / (FLOW_FS * FLOW_CW)))
+    """Timeline for narrow screens (<=600 px): rail on the left, one card per step."""
+    W, pad, gap, bx = 360, 14, 12, 62
+    bw = W - bx - pad
+    n = max(8, int((bw - 28) / (15 * FLOW_CW)))
     wrapped = [flow_wrap(t, n) for t in steps]
-    hs = [max(48, len(l) * FLOW_LH + 24) for l in wrapped]
+    hs = [max(52, len(l) * 20 + 26) for l in wrapped]
     H = pad * 2 + sum(hs) + gap * (len(steps) - 1)
-    parts, y = [], pad
+    mids, y = [], pad
+    for h in hs:
+        mids.append(y + h // 2)
+        y += h + gap
+    parts = ['<path d="M32 %d V%d" stroke="%s" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>' % (mids[0], mids[-1], color)]
+    y = pad
     for i, lines in enumerate(wrapped):
         h = hs[i]
-        parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="12" fill="#101a33" stroke="%s" stroke-width="2"/>' % (pad, y, bw, h, color))
-        parts.append(_flow_badge(pad + 26, y + h // 2, i + 1, color))
-        ty = y + h // 2 - (len(lines) - 1) * FLOW_LH // 2 + 5
-        parts.append(tsp(lines, pad + bx, ty, FLOW_FS, FLOW_LH, "#e8edf8"))
-        if i < len(steps) - 1:
-            ax = pad + 26
-            parts.append('<path d="M%d %d v%d m-5 -6 l5 6 l5 -6" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' % (ax, y + h + 3, gap - 6, color))
+        parts.append(_card(bx, y, bw, h, color if i in (0, len(steps) - 1) else "#243052"))
+        parts.append(tsp(lines, bx + 14, mids[i] - (len(lines) - 1) * 10 + 5, 15, 20, "#e8edf8", "start", "600"))
+        parts.append(_node(32, mids[i], i + 1, color))
         y += h + gap
     return svg_wrap(W, H, "".join(parts), label)
 
 
-def svg_glance(items, color, label):
-    """'At a glance' cards: width-aware wrap (wide scripts never spill), card height follows the longest key/value."""
-    W, pad, gap = 760, 24, 16
-    n = len(items)
-    bw = (W - pad * 2 - gap * (n - 1)) / n
+def svg_glance(items, color, label, W=760):
+    """'At a glance' fact cards: key on a tinted band, value large. W=360 stacks them for phones."""
+    pad, gap, lh = 16, 12, 22
+    cols = 1 if W < 600 else len(items)
+    bw = (W - pad * 2 - gap * (cols - 1)) / cols
     kl = [flow_wrap(k.upper(), max(6, int((bw - 28) / (12 * 0.7)))) for k, _ in items]
-    vl = [flow_wrap(v, max(6, int((bw - 28) / (14 * FLOW_CW)))) for _, v in items]
-    ky = pad + 42
-    vy = ky + (max(len(x) for x in kl) - 1) * 16 + 36
-    bottom = vy + (max(len(x) for x in vl) - 1) * 19 + 22
-    parts = []
-    for i in range(n):
-        x = pad + i * (bw + gap)
-        parts.append('<rect x="%.0f" y="%d" width="%.0f" height="%d" rx="12" fill="#101a33" stroke="#1c2a4a" stroke-width="2"/>' % (x, pad, bw, bottom - pad))
-        parts.append('<rect x="%.0f" y="%d" width="%.0f" height="5" rx="2" fill="%s"/>' % (x + 14, pad + 14, 36, color))
-        parts.append(tsp(kl[i], int(x + 14), ky, 12, 16, color, "start", "700"))
-        parts.append(tsp(vl[i], int(x + 14), vy, 14, 19, "#e8edf8"))
-    return svg_wrap(W, bottom + pad, "".join(parts), label)
-
-
-def svg_take(title, bullets, color, label):
-    """Takeaways: width-aware wrap, 22 px lines (Arabic/Thai marks never touch the line above)."""
-    W, pad, lh = 760, 26, 22
-    rows = [flow_wrap(b, int((W - pad * 2 - 26) / (15 * FLOW_CW))) for b in bullets[:5]]
-    H = pad * 2 + 34 + sum(len(r) * lh + 10 for r in rows)
-    parts = [tsp([title], pad, pad + 20, 18, 22, color, "start", "700")]
-    y = pad + 56
-    for r in rows:
-        parts.append('<path d="M%d %d l5 5 l9 -11" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' % (pad, y - 6, color))
-        parts.append(tsp(r, pad + 26, y, 15, lh, "#e8edf8"))
-        y += len(r) * lh + 10
+    vl = [flow_wrap(v, max(6, int((bw - 28) / (17 * FLOW_CW)))) for _, v in items]
+    band = [len(x) * 16 + 20 for x in kl]
+    if cols > 1:
+        band = [max(band)] * len(items)
+    hs = [band[i] + len(vl[i]) * lh + 24 for i in range(len(items))]
+    if cols > 1:
+        hs = [max(hs)] * len(items)
+    parts, y = [], pad
+    for i in range(len(items)):
+        x = pad + (i % cols) * (bw + gap)
+        parts.append(_card(x, y, bw, hs[i]))
+        parts.append(_tint(x + 1, y + 1, bw - 2, band[i], color, ".16", 13))
+        parts.append(tsp(kl[i], int(x + 14), y + 24, 12, 16, color, "start", "700"))
+        parts.append(tsp(vl[i], int(x + 14), y + band[i] + 28, 17, lh, "#e8edf8", "start", "700"))
+        if cols == 1:
+            y += hs[i] + gap
+    H = y - gap + pad if cols == 1 else pad * 2 + hs[0]
     return svg_wrap(W, H, "".join(parts), label)
+
+
+def svg_take(title, bullets, color, label, W=760):
+    """Takeaways as a checklist: one row card per point with a tick badge."""
+    pad, lh, tx = 16, 22, 60
+    rows = [flow_wrap(b, int((W - pad * 2 - tx - 8) / (15 * FLOW_CW))) for b in bullets[:5]]
+    head = flow_wrap(title, int((W - pad * 2) / (19 * FLOW_CW)))
+    hs = [max(52, len(r) * lh + 24) for r in rows]
+    top = pad + len(head) * 24 + 14
+    H = top + sum(hs) + 10 * (len(rows) - 1) + pad
+    parts = [tsp(head, pad, pad + 20, 19, 24, color, "start", "800")]
+    y = top
+    for r, h in zip(rows, hs):
+        mid = y + h // 2
+        parts.append(_card(pad, y, W - pad * 2, h))
+        parts.append(_tint(pad + 12, mid - 16, 32, 32, color, ".18", 9))
+        parts.append('<path d="M%d %d l5 5 l10 -11" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' % (pad + 20, mid, color))
+        parts.append(tsp(r, pad + tx, mid - (len(r) - 1) * lh // 2 + 5, 15, lh, "#e8edf8"))
+        y += h + 10
+    return svg_wrap(W, H, "".join(parts), label)
+
+
+def svg_rtl(svg):
+    """mirror a figure's layout for right-to-left pages; ticks keep their shape, text runs right-to-left"""
+    W = float(re.search(r'viewBox="0 0 (\d+)', svg).group(1))
+    num = lambda v: "%d" % round(v)
+    svg = re.sub(r'<rect x="(\d+)" y="(\d+)" width="(\d+)"', lambda m: '<rect x="%s" y="%s" width="%s"' % (num(W - int(m[1]) - int(m[3])), m[2], m[3]), svg)
+    svg = re.sub(r'<circle cx="(\d+)"', lambda m: '<circle cx="%s"' % num(W - int(m[1])), svg)
+
+    def path(m):
+        d = m[1]
+        if d.endswith("l5 5 l10 -11"):
+            return 'd="%s"' % re.sub(r"^M(\d+)", lambda k: "M" + num(W - int(k[1]) - 15), d)
+        return 'd="%s"' % re.sub(r"([MH])(\d+)", lambda k: k[1] + num(W - int(k[2])), d)
+
+    svg = re.sub(r'd="([^"]+)"', path, svg)
+    svg = re.sub(r"(<text[^>]*>)([^<]*)", lambda m: m[1] + re.sub(r"(?<![\w/])/(?=[a-z])", "\u200e/", m[2]), svg)   # keep /commands readable
+    return re.sub(r'<text x="(\d+)"', lambda m: '<text direction="rtl" x="%s"' % num(W - int(m[1])), svg)
 
 
 def _hv(s):   # content hash for cache busting (/img/fig is cached 7 days)
@@ -1036,7 +1083,10 @@ def _hv(s):   # content hash for cache busting (/img/fig is cached 7 days)
 
 
 def fig_html(lang, slug, n, svg, size, alt, cap, narrow=None):
-    """narrow = (svg, size): stacked variant served at <=600 px via <picture> (flow diagram)."""
+    """narrow = (svg, size): stacked variant served at <=600 px via <picture>."""
+    if DIR.get(lang) == "rtl":
+        svg = svg_rtl(svg)
+        narrow = narrow and (svg_rtl(narrow[0]), narrow[1])
     write("img/fig/%s-%s-%d.svg" % (lang, slug, n), svg)
     src = ""
     if narrow:
@@ -1550,7 +1600,7 @@ def og_image(lang, slug, title, cat_label, color, article=None):
         if im:
             path = os.path.join(OUT, rel.lstrip("/"))
             os.makedirs(os.path.dirname(path), exist_ok=True)
-            im.quantize(colors=64, method=0).save(path, optimize=True)
+            im.quantize(colors=32, method=0).save(path, optimize=True)
             ALL_FILES.add(rel)
             return rel
     f = lambda n: ImageFont.truetype(FONT_PATH, n) if os.path.exists(FONT_PATH) else ImageFont.load_default()
@@ -1660,11 +1710,13 @@ def build_article(lang, a):
     f1, sz1 = svg_flow(steps, color, "flow")
     f1v, sz1v = svg_flow_v(steps, color, "flow")
     f2, sz2 = svg_glance(gl, color, "glance")
+    f2v, sz2v = svg_glance(gl, color, "glance", 360)
     figs["{{fig1}}"] = fig_html(lang, a["slug"], 1, f1.replace('aria-label="flow"', 'aria-label="%s"' % esc(a["title"])), sz1,
                                 "%s %s: %s" % (s["fig1_alt"], a["title"], " → ".join(steps)), s["fig1_cap"],
                                 (f1v.replace('aria-label="flow"', 'aria-label="%s"' % esc(a["title"])), sz1v))
     figs["{{fig2}}"] = fig_html(lang, a["slug"], 2, f2.replace('aria-label="glance"', 'aria-label="%s"' % esc(a["title"])), sz2,
-                                "%s %s" % (s["fig2_alt"], "; ".join("%s: %s" % kv for kv in gl)), s["fig2_cap"])
+                                "%s %s" % (s["fig2_alt"], "; ".join("%s: %s" % kv for kv in gl)), s["fig2_cap"],
+                                (f2v.replace('aria-label="glance"', 'aria-label="%s"' % esc(a["title"])), sz2v))
     marks = []
     if h2:
         marks.append((h2[0], "{{fig1}}"))
@@ -1675,8 +1727,10 @@ def build_article(lang, a):
             figs["{{shot%d}}" % sh["n"]] = shot_fig(gm, sh["n"], a.get("shot_cap") or "Screenshot")
     if take_i is not None and bullets and not gm:
         f3, sz3 = svg_take(take_title, [plain(b) for b in bullets], color, "take")
+        f3v, sz3v = svg_take(take_title, [plain(b) for b in bullets], color, "take", 360)
         figs["{{fig3}}"] = fig_html(lang, a["slug"], 3, f3.replace('aria-label="take"', 'aria-label="%s"' % esc(a["title"])), sz3,
-                                    "%s %s" % (s["fig3_alt"], "; ".join(plain(b) for b in bullets[:5])), s["fig3_cap"])
+                                    "%s %s" % (s["fig3_alt"], "; ".join(plain(b) for b in bullets[:5])), s["fig3_cap"],
+                                    (f3v.replace('aria-label="take"', 'aria-label="%s"' % esc(a["title"])), sz3v))
         marks.append((take_i, "{{fig3}}"))
     for i, mk in sorted(marks, key=lambda x: -x[0]):
         lines.insert(i, mk + "\n")
@@ -2098,6 +2152,12 @@ def build_assets():
         f5 = os.path.join(REPO, "brand", "final5", fn)
         if os.path.isfile(f5):
             shutil.copy(f5, os.path.join(OUT, "img", fn))
+        try:   # palette PNG: the two social cards are served as-is and weighed 1.1 MB of the 80 MB public budget
+            from PIL import Image
+            pth = os.path.join(OUT, "img", fn)
+            Image.open(pth).convert("RGB").quantize(colors=256, method=0, dither=Image.Dither.NONE).save(pth, optimize=True)
+        except (ImportError, OSError):
+            pass
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
     ALL_FILES.add("/img/logo-horizontal.svg")
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-light.svg"), os.path.join(OUT, "img", "logo-horizontal-light.svg"))
