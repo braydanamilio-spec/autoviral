@@ -2474,7 +2474,7 @@ def share_inline_blocks(min_len=600, min_pages=3):
     key = lambda m: (m.group(2) or m.group(3) or "", m.group(4))
     seen = {}
     for p in pages:
-        for m in _BLOCK.finditer(open(p, encoding="utf-8").read()):
+        for m in _BLOCK.finditer(open(p, encoding="utf-8").read().partition("</head>")[2]):   # <head> stays inline: no extra render-blocking request
             if len(m.group(4)) >= min_len:
                 seen.setdefault(key(m), set()).add(p)
     urls = {}
@@ -2488,7 +2488,8 @@ def share_inline_blocks(min_len=600, min_pages=3):
         urls[(el, body)] = "/" + rel
     for p in pages:
         t = open(p, encoding="utf-8").read()
-        n = _BLOCK.sub(lambda m: '<script src="%s"></script>' % urls[key(m)] if key(m) in urls else m.group(0), t)
+        head, sep, rest = t.partition("</head>")
+        n = head + sep + _BLOCK.sub(lambda m: '<script src="%s"></script>' % urls[key(m)] if key(m) in urls else m.group(0), rest)
         if n != t:
             open(p, "w", encoding="utf-8").write(n)
 
