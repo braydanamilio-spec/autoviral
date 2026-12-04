@@ -12,6 +12,8 @@ flow: جهّز المستندات>قسّمها إلى مقاطع>حوّلها إ
 glance: الفكرة=استرجاع مقاطع ذات صلة ثم الإجابة منها|الأجزاء=تقسيم وتضمين واسترجاع وتوليد|الحذر=الاسترجاع الضعيف يعطي إجابة ضعيفة
 anchors: شرح RAG خطوة بخطوة|تطبيق RAG|بناء RAG|تقسيم المستندات|التضمينات
 sources: ورقة RAG الأصلية (Lewis وآخرون)|https://arxiv.org/abs/2005.11401;;الاسترجاع السياقي من Anthropic|https://www.anthropic.com/news/contextual-retrieval;;التوليد المعزز بالاسترجاع (ويكيبيديا)|https://en.wikipedia.org/wiki/Retrieval-augmented_generation;;مقدمة هندسة البرومبت من Anthropic|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+code_test: run
+code_data: handbook.md
 related: rag, context, hallucination, prompts
 value: A tiny runnable hit@k retrieval test harness (standard-library Python, Arabic-aware) to measure retrieval separately from generation, plus a chunking/retrieval decision table and a failure-mode list.
 level: متوسط
@@ -104,22 +106,21 @@ def recall_at_k(tests, chunks, vectors, k=3):
 أضف في الأسفل ثم شغّل `python3 rag.py`:
 
 ```python
-if __name__ == "__main__":
-    chunks = chunk(open("handbook.md", encoding="utf-8").read())
-    vectors = embed([c["text"] for c in chunks])
-    print(len(chunks), "chunks:", [c["heading"] for c in chunks])
+chunks = chunk(open("handbook.md", encoding="utf-8").read())
+vectors = embed([c["text"] for c in chunks])
+print(len(chunks), "chunks:", [c["heading"] for c in chunks])
 ```
 
 **النتيجة التي رأيناها:** `4 chunks:` متبوعة بأسماء الأقسام الأربعة. كل قسم أقصر من 120 كلمة فصار مقطعًا واحدًا. وفي الأقسام الطويلة سترى عدة مقاطع تحت العنوان الواحد.
 
 ### المحطة 3: ابحث واقرأ أول نتيجة
 
-أضف إلى كتلة `__main__`:
+أضف في آخر الملف:
 
 ```python
-    q = "كم يوما يمكنني العمل من المنزل؟"
-    for i in search(q, chunks, vectors, 2):
-        print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"][:60]))
+q = "كم يوما يمكنني العمل من المنزل؟"
+for i in search(q, chunks, vectors, 2):
+    print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"][:60]))
 ```
 
 **النتيجة التي رأيناها:** السطر الأول يبدأ بـ`[العمل عن بُعد]` ويحوي «حتى 3 أيام». والنتيجة الثانية كانت `[الإجازة السنوية]`، وهذا تذكير بأن المرتبة الثانية كثيرًا ما تكون ضجيجًا.
@@ -129,15 +130,15 @@ if __name__ == "__main__":
 الاسترجاع هو موضع فشل أغلب أنظمة RAG، فقِسه قبل أن تلمس البرومبت. أضف أسئلة معروفة المصدر:
 
 ```python
-    tests = [
-        ("كم يوما من الإجازة السنوية أحصل عليه؟", "الإجازة السنوية"),
-        ("قبل كم يوما يجب أن أطلب الإجازة؟", "الإجازة السنوية"),
-        ("كم يوما يمكنني العمل من المنزل؟", "العمل عن بُعد"),
-        ("ما الحد الأقصى لتكلفة الوجبات في رحلة العمل؟", "المصروفات"),
-        ("من أبلغ إذا ضاع حاسوبي؟", "أمن المعلومات"),
-    ]
-    print("recall@1", recall_at_k(tests, chunks, vectors, 1))
-    print("recall@3", recall_at_k(tests, chunks, vectors, 3))
+tests = [
+    ("كم يوما من الإجازة السنوية أحصل عليه؟", "الإجازة السنوية"),
+    ("قبل كم يوما يجب أن أطلب الإجازة؟", "الإجازة السنوية"),
+    ("كم يوما يمكنني العمل من المنزل؟", "العمل عن بُعد"),
+    ("ما الحد الأقصى لتكلفة الوجبات في رحلة العمل؟", "المصروفات"),
+    ("من أبلغ إذا ضاع حاسوبي؟", "أمن المعلومات"),
+]
+print("recall@1", recall_at_k(tests, chunks, vectors, 1))
+print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
 **النتيجة التي رأيناها:** `recall@1 0.6` و`recall@3 1.0`. أخفق سؤالان في المرتبة الأولى: سؤال الوجبات ذهب إلى «العمل عن بُعد» لأن عبارة «رحلة العمل» تشارك كلمة «العمل» مع ذلك القسم بينما لا ترد «الوجبات» بصيغتها في قسم المصروفات («وجبات السفر»)، وسؤال الحاسوب المفقود ذهب إلى القسم نفسه لأن «ضاع» و«فقدان» و«حاسوبي» و«الحاسوب المحمول» لا تتطابق حرفيًّا. هذا الإخفاق هو الدرس، لا خطأ في نسختك. نموذج تضمين حقيقي يلتقط المعنى ويُتوقع أن يعالج هذا أفضل، لكن قس بدل أن تفترض. استعمل من 15 إلى 30 سؤالًا حقيقيًّا على مستنداتك، وضمّنها أسئلة بلا جواب أصلًا. وافحص الاسترجاع والأمانة للنص والرفض والاستشهاد، وكيف ستحدّث الفهرس حين تتغير سياسة.

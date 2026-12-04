@@ -12,6 +12,8 @@ flow: Gather documents>Split into chunks>Embed and store>Retrieve top matches>An
 glance: Core idea=Retrieve first, then answer|Hardest part=Good chunks and clean documents|Safety check=Cite and verify sources
 anchors: RAG tutorial|RAG tutorial step by step|build a RAG system|how to build RAG|retrieval-augmented generation tutorial
 sources: Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Anthropic: Introducing Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI API docs: vector embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Anthropic: prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+code_test: run
+code_data: handbook.md
 related: rag, context, mcp-server-tutorial, hallucination
 level: Intermediate
 verified: 2026-12-02
@@ -98,22 +100,21 @@ def recall_at_k(tests, chunks, vectors, k=3):
 Add this at the bottom, then run `python3 rag.py`:
 
 ```python
-if __name__ == "__main__":
-    chunks = chunk(open("handbook.md").read())
-    vectors = embed([c["text"] for c in chunks])
-    print(len(chunks), "chunks:", [c["heading"] for c in chunks])
+chunks = chunk(open("handbook.md").read())
+vectors = embed([c["text"] for c in chunks])
+print(len(chunks), "chunks:", [c["heading"] for c in chunks])
 ```
 
 Expected result (what we saw): `4 chunks: ['Annual leave', 'Remote work', 'Expenses', 'Security']`. Each section is shorter than 120 words, so one chunk each. On long sections you would see several chunks per heading.
 
 ### Milestone 3: search and read the top match
 
-Append to the `__main__` block:
+Append at the end of the file:
 
 ```python
-    q = "How many days can I work from home?"
-    for i in search(q, chunks, vectors, 2):
-        print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
+q = "How many days can I work from home?"
+for i in search(q, chunks, vectors, 2):
+    print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
 ```
 
 Expected result (what we saw): the first line starts with `[Remote work]` and contains "up to 3 days per week". The second hit was `[Annual leave]`, which is a reminder that rank 2 is often noise.
@@ -123,15 +124,15 @@ Expected result (what we saw): the first line starts with `[Remote work]` and co
 Retrieval is where most RAG systems fail, so measure it before you touch the prompt. Add questions with a known source section:
 
 ```python
-    tests = [
-        ("How many days of annual leave do I get?", "Annual leave"),
-        ("How far ahead must I request holiday?", "Annual leave"),
-        ("How many days can I work from home?", "Remote work"),
-        ("What is the limit for meals on a business trip?", "Expenses"),
-        ("Who do I tell if I lose my laptop?", "Security"),
-    ]
-    print("recall@1", recall_at_k(tests, chunks, vectors, 1))
-    print("recall@3", recall_at_k(tests, chunks, vectors, 3))
+tests = [
+    ("How many days of annual leave do I get?", "Annual leave"),
+    ("How far ahead must I request holiday?", "Annual leave"),
+    ("How many days can I work from home?", "Remote work"),
+    ("What is the limit for meals on a business trip?", "Expenses"),
+    ("Who do I tell if I lose my laptop?", "Security"),
+]
+print("recall@1", recall_at_k(tests, chunks, vectors, 1))
+print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
 Expected result (what we saw): `recall@1 0.8` and `recall@3 1.0`. One question missed at rank 1: the meals question went to "Security", because the toy embedding matches shared words and "meals", "business" and "trip" do not appear in the Expenses text, which says "travelling". That miss is the lesson, not a bug in your copy. A real embedding model captures meaning and should handle it better; measure to find out rather than assuming. Use 15 to 30 real questions on your own documents, and include some with no answer at all. Check retrieval, faithfulness, refusals, citations and how you will update the index when a policy changes.

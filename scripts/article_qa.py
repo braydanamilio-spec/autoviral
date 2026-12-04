@@ -42,6 +42,10 @@ def check_code(arts, run=True):
             with tempfile.TemporaryDirectory() as t:
                 p = os.path.join(t, "a.py")
                 open(p, "w", encoding="utf-8").write("\n".join(blocks(a["body"], "python")))
+                data = a["meta"].get("code_data")   # file the reader saves from the first ```text block
+                if data:
+                    with open(os.path.join(t, os.path.basename(data)), "w", encoding="utf-8") as f:
+                        f.write((blocks(a["body"], "text") or [""])[0])
                 r = subprocess.run([sys.executable, p], cwd=t, capture_output=True, text=True, timeout=300)
                 ran += 1
                 if r.returncode:

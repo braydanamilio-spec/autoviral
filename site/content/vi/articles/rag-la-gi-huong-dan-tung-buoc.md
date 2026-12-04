@@ -12,6 +12,8 @@ flow: Gom tài liệu>Chia thành đoạn>Tạo embedding>Tìm đoạn liên qua
 glance: Ý tưởng=Tìm trước, trả lời sau|Khối chính=Chia đoạn, embedding, truy xuất|Kiểm thử=Bộ câu hỏi mẫu có đáp án
 anchors: RAG là gì|hướng dẫn làm RAG|làm RAG từng bước|RAG từng bước
 sources: Lewis và cộng sự: Retrieval-Augmented Generation (arXiv)|https://arxiv.org/abs/2005.11401;;OpenAI Docs: Embeddings|https://developers.openai.com/api/docs/guides/embeddings;;Claude Docs: Reduce hallucinations|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+code_test: run
+code_data: so_tay.md
 related: rag, context, mcp-server-tutorial, prompt-engineering-guide
 value: A tested, dependency-free Python mini-RAG (heading-based chunking, retrieval, prompt builder, retrieval hit-rate test) that shows the whole pipeline end to end, plus a debugging order and a rule for when RAG is the wrong tool.
 level: Trung cấp
@@ -98,22 +100,21 @@ def recall_at_k(tests, chunks, vectors, k=3):
 Thêm đoạn này vào cuối tệp rồi chạy `python3 rag.py`:
 
 ```python
-if __name__ == "__main__":
-    chunks = chunk(open("so_tay.md", encoding="utf-8").read())
-    vectors = embed([c["text"] for c in chunks])
-    print(len(chunks), "đoạn:", [c["heading"] for c in chunks])
+chunks = chunk(open("so_tay.md", encoding="utf-8").read())
+vectors = embed([c["text"] for c in chunks])
+print(len(chunks), "đoạn:", [c["heading"] for c in chunks])
 ```
 
 Kết quả mong đợi (chúng tôi đã thấy): `4 đoạn: ['Nghỉ phép năm', 'Làm việc từ xa', 'Công tác phí', 'Bảo mật']`. Mỗi mục ngắn hơn 120 từ nên thành đúng một đoạn. Với mục dài, bạn sẽ thấy nhiều đoạn dưới cùng một tiêu đề.
 
 ### Cột mốc 3: tìm kiếm và đọc kết quả đầu
 
-Thêm vào khối `__main__`:
+Thêm vào cuối tệp:
 
 ```python
-    q = "Tôi được làm việc tại nhà mấy ngày một tuần?"
-    for i in search(q, chunks, vectors, 2):
-        print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"][:60]))
+q = "Tôi được làm việc tại nhà mấy ngày một tuần?"
+for i in search(q, chunks, vectors, 2):
+    print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"][:60]))
 ```
 
 Kết quả mong đợi (chúng tôi đã thấy): dòng đầu bắt đầu bằng `[Làm việc từ xa]`, dòng hai là `[Nghỉ phép năm]`. Hạng hai thường chỉ là nhiễu, nên đừng coi nó là bằng chứng.
@@ -123,15 +124,15 @@ Kết quả mong đợi (chúng tôi đã thấy): dòng đầu bắt đầu b�
 Truy xuất là chỗ phần lớn hệ thống RAG hỏng, nên hãy đo nó trước khi đụng đến prompt. Thêm các câu hỏi có mục nguồn đã biết:
 
 ```python
-    tests = [
-        ("Tôi được nghỉ phép năm bao nhiêu ngày?", "Nghỉ phép năm"),
-        ("Phải xin nghỉ trước bao lâu?", "Nghỉ phép năm"),
-        ("Tôi được làm việc tại nhà mấy ngày một tuần?", "Làm việc từ xa"),
-        ("Tiền ăn khi đi công tác được hoàn tối đa bao nhiêu?", "Công tác phí"),
-        ("Máy tính xách tay bị thất lạc thì làm gì?", "Bảo mật"),
-    ]
-    print("recall@1", recall_at_k(tests, chunks, vectors, 1))
-    print("recall@3", recall_at_k(tests, chunks, vectors, 3))
+tests = [
+    ("Tôi được nghỉ phép năm bao nhiêu ngày?", "Nghỉ phép năm"),
+    ("Phải xin nghỉ trước bao lâu?", "Nghỉ phép năm"),
+    ("Tôi được làm việc tại nhà mấy ngày một tuần?", "Làm việc từ xa"),
+    ("Tiền ăn khi đi công tác được hoàn tối đa bao nhiêu?", "Công tác phí"),
+    ("Máy tính xách tay bị thất lạc thì làm gì?", "Bảo mật"),
+]
+print("recall@1", recall_at_k(tests, chunks, vectors, 1))
+print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
 Kết quả mong đợi (chúng tôi đã thấy): `recall@1 0.8` và `recall@3 0.8`. Một câu trượt hẳn: sổ tay viết "laptop" còn câu hỏi viết "máy tính xách tay", hai cách nói không có từ nào chung, nên bản đếm từ không nối được chúng, kể cả khi lấy ba đoạn đầu. Đó chính là bài học, không phải lỗi trong bản chép của bạn. Mô hình embedding thật nắm được nghĩa nên đáng kỳ vọng xử lý tốt hơn, nhưng hãy đo thay vì giả định. Với tài liệu của mình, hãy dùng 15 đến 30 câu hỏi thật, và thêm vài câu hoàn toàn không có đáp án. Kiểm tra cả việc truy xuất, độ bám nguồn, việc từ chối, việc dẫn nguồn, và cách cập nhật chỉ mục khi quy định đổi.

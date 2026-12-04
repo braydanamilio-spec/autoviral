@@ -12,6 +12,8 @@ flow: 文書を選ぶ>チャンクに分ける>埋め込みを作る>検索し�
 glance: 発想=先に探し、次に答える|最初の一歩=短い文書1つと質問20個|品質=検索結果の確認が最優先
 anchors: RAGの作り方|RAGチュートリアル|RAGを作る|チャンク分割|社内文書をAIに
 sources: Anthropic Contextual Retrieval|https://www.anthropic.com/news/contextual-retrieval;;OpenAI Embeddings ガイド|https://developers.openai.com/api/docs/guides/embeddings;;Claude ドキュメント コンテキストウィンドウ|https://platform.claude.com/docs/en/build-with-claude/context-windows
+code_test: run
+code_data: handbook.md
 related: rag,context,prompts
 level: 中級
 value: A runnable ~20-line Python chunker and recall@k check you can drop onto any search function, plus a paste-vs-RAG-vs-hybrid decision table citing Anthropic's own measured retrieval numbers.
@@ -104,22 +106,21 @@ def recall_at_k(tests, chunks, vectors, k=3):
 末尾に次を足し、`python3 rag.py`を実行します。
 
 ```python
-if __name__ == "__main__":
-    chunks = chunk(open("handbook.md", encoding="utf-8").read())
-    vectors = embed([c["text"] for c in chunks])
-    print(len(chunks), "chunks:", [c["heading"] for c in chunks])
+chunks = chunk(open("handbook.md", encoding="utf-8").read())
+vectors = embed([c["text"] for c in chunks])
+print(len(chunks), "chunks:", [c["heading"] for c in chunks])
 ```
 
 期待する結果（私たちの実行結果）：`4 chunks: ['年次有給休暇', 'リモートワーク', '経費精算', 'セキュリティ']`。どの章も300文字未満なので、1章につき1チャンクです。長い章では、見出しごとに複数のチャンクが出ます。
 
 ### マイルストーン3：検索して、最上位を読む
 
-`__main__`ブロックに追記します。
+ファイルの末尾に追記します。
 
 ```python
-    q = "在宅勤務は週に何日できますか？"
-    for i in search(q, chunks, vectors, 2):
-        print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"][:30]))
+q = "在宅勤務は週に何日できますか？"
+for i in search(q, chunks, vectors, 2):
+    print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"][:30]))
 ```
 
 期待する結果（私たちの実行結果）：1行目が`[リモートワーク]`で始まります。2位は`[経費精算]`でした。2位以下はノイズが混ざりやすい、という実例です。
@@ -129,16 +130,16 @@ if __name__ == "__main__":
 RAGの失敗は検索で起きることが多いので、プロンプトをいじる前に測ります。正解の章が分かっている質問を足します。
 
 ```python
-    tests = [
-        ("有給休暇は年に何日ありますか？", "年次有給休暇"),
-        ("休みはいつまでに申請すればいいですか？", "年次有給休暇"),
-        ("在宅勤務は週に何日できますか？", "リモートワーク"),
-        ("出張の食事代の上限はいくらですか？", "経費精算"),
-        ("パソコンをなくしたら誰に伝えますか？", "セキュリティ"),
-        ("自宅で働ける日数は？", "リモートワーク"),
-    ]
-    print("recall@1", recall_at_k(tests, chunks, vectors, 1))
-    print("recall@3", recall_at_k(tests, chunks, vectors, 3))
+tests = [
+    ("有給休暇は年に何日ありますか？", "年次有給休暇"),
+    ("休みはいつまでに申請すればいいですか？", "年次有給休暇"),
+    ("在宅勤務は週に何日できますか？", "リモートワーク"),
+    ("出張の食事代の上限はいくらですか？", "経費精算"),
+    ("パソコンをなくしたら誰に伝えますか？", "セキュリティ"),
+    ("自宅で働ける日数は？", "リモートワーク"),
+]
+print("recall@1", recall_at_k(tests, chunks, vectors, 1))
+print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
 期待する結果（私たちの実行結果）：`recall@1`は6問中5問で約0.83、`recall@3`は1.0です。外れたのは最後の「自宅で働ける日数は？」で、1位に「年次有給休暇」が来ました。簡易版は文字の並びの一致で比べるため、本文の「在宅勤務」と質問の「自宅で働ける」という言い換えを結びつけられません。これは書き写しのミスではなく、このテストが見つけたかった弱点です。意味をとらえる本物の埋め込みなら改善が期待できますが、思い込まずに測ってください。自分の文書では、本物の質問を15〜30個用意し、答えのない質問も混ぜます。検索、根拠への忠実さ、「分かりません」の返し方、出典、規程が変わったときの索引の更新方法まで確認します。

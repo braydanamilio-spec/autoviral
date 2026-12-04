@@ -12,6 +12,8 @@ flow: Dokumente sammeln>In Chunks teilen>Embeddings speichern>Passende Chunks ab
 glance: Ziel=Antworten aus deinen Dokumenten|Kernschritt=Sinnvolle Chunks und gute Suche|Test=Fragen mit bekannter Antwort stellen
 anchors: RAG Tutorial|RAG Schritt für Schritt|RAG selbst bauen|Chunking|Eigene Dokumente mit KI nutzen
 sources: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv)|https://arxiv.org/abs/2005.11401;;Introducing Contextual Retrieval (Anthropic)|https://www.anthropic.com/news/contextual-retrieval;;Building effective agents (Anthropic)|https://www.anthropic.com/engineering/building-effective-agents;;Prompt engineering (OpenAI)|https://developers.openai.com/api/docs/guides/prompt-engineering
+code_test: run
+code_data: handbuch.md
 related: rag, context, hallucination, prompts
 level: Fortgeschrittene Einsteiger
 verified: 2026-12-02
@@ -98,22 +100,21 @@ def recall_at_k(tests, chunks, vectors, k=3):
 Hänge unten diesen Block an und starte `python3 rag.py`:
 
 ```python
-if __name__ == "__main__":
-    chunks = chunk(open("handbuch.md", encoding="utf-8").read())
-    vectors = embed([c["text"] for c in chunks])
-    print(len(chunks), "Chunks:", [c["heading"] for c in chunks])
+chunks = chunk(open("handbuch.md", encoding="utf-8").read())
+vectors = embed([c["text"] for c in chunks])
+print(len(chunks), "Chunks:", [c["heading"] for c in chunks])
 ```
 
 **Erwartetes Ergebnis (so haben wir es gesehen):** `4 Chunks: ['Urlaub', 'Homeoffice', 'Reisekosten', 'Sicherheit']`. Jeder Abschnitt ist kürzer als 120 Wörter, also gibt es genau einen Chunk pro Überschrift. Bei langen Abschnitten würdest du mehrere Chunks pro Überschrift sehen.
 
 ### Meilenstein 3: Suchen und den besten Treffer lesen
 
-Ergänze den `__main__`-Block:
+Hänge am Ende der Datei an:
 
 ```python
-    q = "Wie viele Tage darf ich im Homeoffice arbeiten?"
-    for i in search(q, chunks, vectors, 2):
-        print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
+q = "Wie viele Tage darf ich im Homeoffice arbeiten?"
+for i in search(q, chunks, vectors, 2):
+    print("[%s] %s" % (chunks[i]["heading"], chunks[i]["text"]))
 ```
 
 **Erwartetes Ergebnis (so haben wir es gesehen):** Die erste Zeile beginnt mit `[Homeoffice]` und enthält „bis zu 3 Tage pro Woche“. Platz 2 war `[Urlaub]`. Das zeigt, dass der zweite Treffer oft Rauschen ist.
@@ -123,15 +124,15 @@ Ergänze den `__main__`-Block:
 Die meisten RAG-Systeme scheitern bei der Suche, nicht beim Modell. Miss deshalb die Suche, bevor du am Prompt feilst. Ergänze Fragen mit bekanntem Quellabschnitt:
 
 ```python
-    tests = [
-        ("Wie viele Tage Jahresurlaub bekomme ich?", "Urlaub"),
-        ("Wie früh muss ich Urlaub beantragen?", "Urlaub"),
-        ("Wie viele Tage darf ich im Homeoffice arbeiten?", "Homeoffice"),
-        ("Was darf ich unterwegs für Essen ausgeben?", "Reisekosten"),
-        ("Wem melde ich einen verlorenen Laptop?", "Sicherheit"),
-    ]
-    print("recall@1", recall_at_k(tests, chunks, vectors, 1))
-    print("recall@3", recall_at_k(tests, chunks, vectors, 3))
+tests = [
+    ("Wie viele Tage Jahresurlaub bekomme ich?", "Urlaub"),
+    ("Wie früh muss ich Urlaub beantragen?", "Urlaub"),
+    ("Wie viele Tage darf ich im Homeoffice arbeiten?", "Homeoffice"),
+    ("Was darf ich unterwegs für Essen ausgeben?", "Reisekosten"),
+    ("Wem melde ich einen verlorenen Laptop?", "Sicherheit"),
+]
+print("recall@1", recall_at_k(tests, chunks, vectors, 1))
+print("recall@3", recall_at_k(tests, chunks, vectors, 3))
 ```
 
 **Erwartetes Ergebnis (so haben wir es gesehen):** `recall@1 0.8` und `recall@3 1.0`. Eine Frage verfehlte Platz 1: Die Essensfrage landete zuerst bei „Urlaub“. Der Wortzähler vergleicht nur gemeinsame Wörter, und „Essen“ und „unterwegs“ stehen nicht im Reisekosten-Text, dort steht „Verpflegung auf Dienstreisen“. Dieser Fehlgriff ist die eigentliche Lektion und kein Fehler in deiner Kopie. Ein echtes Embedding-Modell erfasst Bedeutung und sollte hier besser abschneiden, aber das misst du, statt es zu vermuten. Nimm für eigene Unterlagen 15 bis 30 echte Fragen, darunter einige, auf die es gar keine Antwort gibt. Prüfe außerdem Treue zur Quelle, Ablehnungen, Quellenangaben und wie du den Index aktualisierst, wenn sich eine Regel ändert.
