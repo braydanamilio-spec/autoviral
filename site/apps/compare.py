@@ -72,8 +72,8 @@ def build(models_json, langs, prefix, base, out_dir, page, header_fn, footer_fn,
 
         def bars(m):   # list prices from data/models.json; bar length is the price on one shared scale
             return '<span class="pm"><em>%s</em>%s</span>' % (esc(m["n"]), "".join(
-                '<span class="pbar %s"><i style="width:%.1f%%"></i><small>$%s</small></span>' % (k, max(2, 100.0 * m[k] / top), m[k]) for k in ("in", "out")))
-        legend = '<p class="plegend"><span class="in">%s</span><span class="out">%s</span></p>' % (esc(s["in"]), esc(s["out"]))
+                '<span class="pbar p%s"><i style="width:%.1f%%"></i><small>$%s</small></span>' % (k, max(2, 100.0 * m[k] / top), m[k]) for k in ("in", "out")))
+        legend = '<p class="plegend"><span class="pin">%s</span><span class="pout">%s</span></p>' % (esc(s["in"]), esc(s["out"]))
         items = "".join('<li><a href="%s/apps/compare/%s/"><b>%s %s %s</b>%s%s</a></li>' % (P, slug(a, b), esc(a["n"]), esc(s["vs"]), esc(b["n"]), bars(a), bars(b)) for a, b in pairs)
         body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s: %s</span></p>%s<ul class="tools-grid prices">%s</ul>'
                 % (P or "/", esc(s["home"]), P, esc(s["apps"]), esc(s["hub_h1"]), esc(s["hub_h1"]), esc(s["hub_sub"]), esc(s["verified"]), d["updated"], legend, items))
