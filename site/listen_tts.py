@@ -19,7 +19,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, os.path.join(REPO, "render"))
 
-LOCAL_LANG = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}       # approved channel voices (tts.CHAINS)
+# site lang -> tts.CHAINS key. en vi pt de fr = owner-approved; es id hi ja it ko ru tr ar = proposed, render only after approval; th has no free commercial voice
+LOCAL_LANG = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr", "es": "es", "id": "id", "hi": "hi", "ja": "ja", "it": "it", "ko": "ko", "ru": "ru", "tr": "tr", "ar": "ar"}
 EDGE = {"es": "es-ES-AlvaroNeural", "id": "id-ID-ArdiNeural", "hi": "hi-IN-MadhurNeural", "ja": "ja-JP-KeitaNeural", "ko": "ko-KR-InJoonNeural",
         "ru": "ru-RU-DmitryNeural", "tr": "tr-TR-AhmetNeural", "it": "it-IT-DiegoNeural", "ar": "ar-SA-HamedNeural", "th": "th-TH-NiwatNeural"}
 # Microsoft neural voices (edge-tts, free): ONE request per article -> one continuous stream (no sentence joins) + word boundaries
@@ -329,7 +330,7 @@ def voice_page(page, lang, slug, outdir, cache, words):
     return mp3, doc
 
 
-AB_LOCAL = {"vieneu": ("vi",), "kokoro": ("en", "pt", "fr", "es", "hi", "ja"), "qwen3clone": ("pt", "de", "fr"), "piper": ("vi", "en", "pt", "de", "fr")}
+AB_LOCAL = {"vieneu": ("vi",), "kokoro": ("en", "pt", "fr", "es", "hi", "ja", "it"), "supertonic": ("id", "ko", "ru", "tr", "ar", "es", "hi", "ja", "it"), "qwen3clone": ("pt", "de", "fr"), "piper": ("vi", "en", "pt", "de", "fr")}
 
 
 def ab_expand(lang, voices):

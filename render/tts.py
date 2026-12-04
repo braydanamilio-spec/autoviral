@@ -29,15 +29,16 @@ EDGE_VOICES = {"en": "en-US-AndrewNeural", "pt-BR": "pt-BR-AntonioNeural", "de":
                "fr": "fr-FR-HenriNeural", "vi": "vi-VN-NamMinhNeural",
                "es": "es-MX-JorgeNeural", "id": "id-ID-ArdiNeural", "hi": "hi-IN-MadhurNeural", "ja": "ja-JP-KeitaNeural"}
 KOKORO = {"en": ("a", "am_puck"), "pt-BR": ("p", "pm_alex"), "fr": ("f", "ff_siwis"),     # lang_code, voice
-          "es": ("e", "em_alex"), "hi": ("h", "hm_omega"), "ja": ("j", "jf_alpha")}   # Apache-2.0 weights; these three voices have no CC BY source listed
-SUPERTONIC = {"id": "M1"}   # Supertonic 3 (OpenRAIL-M: commercial use ok, the video MUST say the voice is machine generated)
+          "es": ("e", "em_alex"), "hi": ("h", "hm_omega"), "ja": ("j", "jf_alpha"), "it": ("i", "im_nicola")}   # Apache-2.0 weights; these three voices have no CC BY source listed
+SUPERTONIC = {"id": "M1", "ko": "M1", "ru": "M1", "tr": "M1", "ar": "M1"}   # ko/ru/tr/ar: Listen-audio proposal, owner has not approved yet   # Supertonic 3 (OpenRAIL-M: commercial use ok, the video MUST say the voice is machine generated)
 NO_EDGE = set(langs.NEW)   # edge-tts has no clear commercial licence: never a fallback for the new channels
 PIPER = {"vi": "vi_VN-vais1000-medium", "de": "de_DE-thorsten-high", "fr": "fr_FR-siwis-medium", "en": "en_US-ryan-high", "pt-BR": "pt_BR-faber-medium"}
 QWEN_LANG = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "French"}
 # owner's choice: vi VieNeu | en Kokoro am_puck (backup Qwen3) | pt-BR Kokoro pm_alex | fr Kokoro ff_siwis (backup Piper) | de Qwen3 (backup Piper thorsten)
 # v2 (owner): pt-BR/de/fr = Qwen3 "design once -> ref clip -> clone" (qwen3clone), en = Kokoro am_puck, vi = VieNeu Hải Đăng
 CHAINS = {"vi": ["vieneu", "piper"], "en": ["kokoro", "qwen3", "piper"], "pt-BR": ["qwen3clone", "piper"], "fr": ["qwen3clone", "piper"], "de": ["qwen3clone", "piper"],
-          "es": ["kokoro"], "id": ["supertonic"], "hi": ["kokoro"], "ja": ["kokoro"]}
+          "es": ["kokoro"], "id": ["supertonic"], "hi": ["kokoro"], "ja": ["kokoro"],
+          "it": ["kokoro"], "ko": ["supertonic"], "ru": ["supertonic"], "tr": ["supertonic"], "ar": ["supertonic"]}
 REF_DIR = os.path.join(HERE, "..", "assets", "voice-refs")      # design2_{en,pt,de,fr}_ref.wav : AI-designed voice (VoiceDesign, seed 1234), NOT a real person
 D2_REF = {   # transcript of each ref clip (must match the clip) - copied from render/voice_lab/lab.py D2_REF
     "pt-BR": "Fala, pessoal, bem-vindos de volta! Hoje eu vou mostrar um truque simples que deixa o seu assistente de IA muito mais \u00fatil.",

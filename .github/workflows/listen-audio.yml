@@ -52,11 +52,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all fonts-noto-cjk
           pip install -q -r site/requirements.txt edge-tts
-          if [ "$ENGINE" = edge ] && ! printf '%s' "$AB" | grep -qE 'vieneu|kokoro|qwen3'; then exit 0; fi
+          if [ "$ENGINE" = edge ] && ! printf '%s' "$AB" | grep -qE 'vieneu|kokoro|qwen3|supertonic|piper'; then exit 0; fi
           D="$(python3 - <<'PY'
           import os, sys; sys.path.insert(0, "render"); import tts
-          m = {"en": "en", "vi": "vi", "pt": "pt-BR", "de": "de", "fr": "fr"}; l = os.environ["LANG_"]
-          pip, torch = tts.deps("auto", m[l]) if l in m else (["edge-tts"], False)
+          l = os.environ["LANG_"]; k = "pt-BR" if l == "pt" else l
+          pip, torch = tts.deps("auto", k) if k in tts.CHAINS else (["edge-tts"], False)
+          for v in os.environ.get("AB", "").split(","):
+              if v.partition(":")[0] == "supertonic": pip = sorted(set(pip) | {"supertonic", "numpy", "soundfile"})
           print("PIP=" + " ".join(pip)); print("TORCH=" + ("1" if torch else "0"))
           PY
           )"
