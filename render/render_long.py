@@ -121,7 +121,7 @@ def s_stat(c, sc, u):
 
 def s_flow(c, sc, u):
     title_of(c, sc, u)
-    n = len(sc["nodes"]); gap = 120; bw = (W - 2 * MX - gap * (n - 1)) / n; y0, y1 = 300, 540
+    n = len(sc["nodes"]); gap = 120; bw = (W - 2 * MX - gap * (n - 1)) / n; y0, y1 = (360, 610) if sc.get("caption") else (390, 670)   # centre the row in the content zone, else QC reads it as top-heavy
     for i, t in enumerate(sc["nodes"]):
         a = A(sc, u, i, i * .35); x0 = MX + i * (bw + gap); col = CH_COL[i % 4]
         c.box(x0, y0, x0 + bw, y1, col, a, fill=col, r=22, name=f"n{i}", ticks=(i == n - 1))
@@ -135,7 +135,7 @@ def s_flow(c, sc, u):
             c.reg(f"arr{i}", (ax, ay - 16, ax + gap - 40, ay + 16))
     if sc.get("caption"):
         f, ls, _ = fit_wrap(c, sc["caption"], (46, 40, 36), W - 2 * MX - 100, 3)
-        for j, l in enumerate(ls): c.text(l, W / 2, 640 + 60 * j, f, C["yellow"], A(sc, u, n, 1.2), "c", name=f"cap{j}")
+        for j, l in enumerate(ls): c.text(l, W / 2, 710 + 60 * j, f, C["yellow"], A(sc, u, n, 1.2), "c", name=f"cap{j}")
 
 def s_points(c, sc, u):
     title_of(c, sc, u)
@@ -165,9 +165,9 @@ def s_compare(c, sc, u):
         for i, it in enumerate(S["items"]):
             ls = wrap(c.d, it, fi, x1 - x0 - 110)
             ai = A(sc, u, base + 1 + i, k * .5 + .4 + i * .3)
-            dy = fi.size // 2 - 4
-            if ai > .03: c.d.ellipse((x0 + 34, y + dy, x0 + 54, y + dy + 20), fill=mix(col, ai))
-            c.reg(f"p{k}.dot{i}", (x0 + 34, y + dy, x0 + 54, y + dy + 20), f"p{k}")
+            dy = fi.size // 2 - 6
+            if ai > .03: c.d.ellipse((x0 + 32, y + dy, x0 + 56, y + dy + 24), fill=mix(col, ai))
+            c.reg(f"p{k}.dot{i}", (x0 + 32, y + dy, x0 + 56, y + dy + 24), f"p{k}")
             for j, l in enumerate(ls): c.text(l, x0 + 76, y + lh * j, fi, C["white"], ai, glow=False, name=f"p{k}.i{i}.{j}", parent=f"p{k}")
             y += lh * len(ls) + 30
 

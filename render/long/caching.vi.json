@@ -29,6 +29,7 @@
      "v": "flow",
      "say": "Lộ trình hôm nay. Đầu tiên, vì sao bạn đang trả tiền nhiều lần cho cùng một đoạn văn. Sau đó, cache hoạt động thế nào. Rồi so sánh Anthropic, OpenAI và Gemini. Cuối cùng là phép tính tiền thật và các bẫy làm hỏng cache.",
      "title": "LỘ TRÌNH",
+     "caption": "Từ vấn đề đến cách né bẫy",
      "nodes": [
       "Vấn đề",
       "Cách chạy",
@@ -395,6 +396,7 @@
      ],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
      "title": "ĐO, ĐỪNG ĐOÁN",
+     "caption": "Luôn bằng 0 nghĩa là cache không trúng",
      "term": {
       "title": "zsh — usage",
       "cwd": "~/app",
