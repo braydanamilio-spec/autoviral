@@ -18,4 +18,5 @@ for f in files:
     if f and os.path.isfile(f) and os.path.getsize(f) > 25e6: err.append("tracked file >25MB: " + f)
 print("budget: public=%.1fMB repo=%.0fMB pages>150KB=%d" % (tot / 1e6, repo / 1e6, len(big)))
 for e in err: print("ERR", e)
+if err: print("::error title=size budget::" + "%0A".join(err[:20]).replace("\n", " "))   # readable through the public check-run API
 sys.exit(1 if err else 0)
