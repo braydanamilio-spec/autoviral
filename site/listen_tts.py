@@ -330,7 +330,7 @@ def voice_page(page, lang, slug, outdir, cache, words):
     return mp3, doc
 
 
-AB_LOCAL = {"vieneu": ("vi",), "kokoro": ("en", "pt", "fr", "es", "hi", "ja", "it"), "supertonic": ("id", "ko", "ru", "tr", "ar", "es", "hi", "ja", "it"), "qwen3clone": ("pt", "de", "fr"), "piper": ("vi", "en", "pt", "de", "fr")}
+AB_LOCAL = {"vieneu": ("vi",), "kokoro": ("en", "pt", "fr", "es", "hi", "ja", "it"), "supertonic": ("id", "ko", "ru", "tr", "ar"), "qwen3clone": ("pt", "de", "fr"), "piper": ("vi", "en", "pt", "de", "fr")}
 
 
 def ab_expand(lang, voices):
@@ -341,6 +341,7 @@ def ab_expand(lang, voices):
         eng, _, sub_voice = v.partition(":")
         if eng in AB_LOCAL:
             if lang not in AB_LOCAL[eng]: continue
+            if eng == "kokoro" and sub_voice and sub_voice[0] not in {"en": "ab", "es": "e", "fr": "f", "hi": "h", "it": "i", "ja": "j", "pt": "p"}[lang]: continue   # voice prefix = language
         elif not v.startswith(lang + "-"): continue      # an edge voice name
         if eng == "vieneu" and sub_voice == "all":
             from vieneu import Vieneu
