@@ -7,7 +7,7 @@ on:
       lang: { description: "language", default: "vi" }
   push:
     branches: [main]
-    paths: ['render/thumbs.py', 'render/render_long.py', 'scripts/qc_thumb.py', 'tests/check_thumb.py', '.github/workflows/thumbs.yml']
+    paths: ['render/thumbs.py', 'render/thumb_art.py', 'render/render_long.py', 'scripts/qc_thumb.py', 'tests/check_thumb.py', '.github/workflows/thumbs.yml']
 permissions: { contents: read }
 jobs:
   thumbs:

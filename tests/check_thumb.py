@@ -16,6 +16,20 @@ class Thumbs(unittest.TestCase):
                     for png in thumbs.render(src, d):
                         self.assertEqual(qc_thumb.check(png), [], os.path.basename(png))
 
+    def test_line_breaks_keep_sense(self):
+        self.assertEqual(thumbs.phrase_rows("2000 trang tài liệu?", 2), ["2000 trang", "tài liệu?"])
+        self.assertEqual(thumbs.phrase_rows("tes documents ?", 2)[-1], "documents ?")
+        th = json.load(open(os.path.join(ROOT, "render", "long", "context-windows.vi.json"), encoding="utf-8"))["thumb"]
+        self.assertEqual((th["line1"], th["line2"]), ("VÌ SAO AI", "QUÊN?"))
+
+    def test_qc_requires_focal_art(self):
+        with tempfile.TemporaryDirectory() as d:
+            png = thumbs.render(os.path.join(ROOT, "render", "long", "rag.vi.json"), d)[0]
+            side = png[:-4] + ".layout.json"; m = json.load(open(side, encoding="utf-8"))
+            m["items"] = [i for i in m["items"] if "art" not in i]
+            json.dump(m, open(side, "w", encoding="utf-8"))
+            self.assertIn("focal art too small", " ".join(qc_thumb.check(png)))
+
     def test_renderer_hooks(self):
         import render_long
         with tempfile.TemporaryDirectory() as d:
