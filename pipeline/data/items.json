@@ -1,12 +1,419 @@
 {
  "items": [
   {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "731c1b93fbf2",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-04T21:02:42Z",
+   "source": "techcrunch-ai",
+   "summary": "OpenAI's pilot for hosting independent evaluators in its lab is already running into complaints.",
+   "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+   "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "hn": {
+    "comments": 0,
+    "id": 50766754,
+    "points": 0
+   },
+   "id": "f35320492745",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T20:58:12Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Show HN: AI tools that run in browser via WebGPU with no uploads",
+   "url": "https://offlaneai.com/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "3be7031c99e3",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-04T20:53:47Z",
+   "source": "github-changelog",
+   "summary": "This changelog highlights key updates from VS Code v1.145, v1.146, v1.147, and v1.148, shipped throughout November 2026. The post GitHub Copilot in VS Code, November 2026 releases appeared first on The GitHub Blog .",
+   "title": "GitHub Copilot in VS Code, November 2026 releases",
+   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "65b5f2c67087",
+   "lang": "en",
+   "org": "arstechnica",
+   "published": "2026-12-04T20:37:49Z",
+   "source": "ars-ai",
+   "summary": "Co-founder’s lawsuit accuses Foundation’s CEO of being a “serial fraudster.”",
+   "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+   "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "836f75ebe8a4",
+   "lang": "en",
+   "org": "arstechnica",
+   "published": "2026-12-04T19:48:39Z",
+   "source": "ars-ai",
+   "summary": "Join us for a talk with Alondra Nelson, who helped develop an AI Bill of Rights.",
+   "title": "Ars Live: How to make sure AI benefits society",
+   "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "hn": {
+    "comments": 0,
+    "id": 50765708,
+    "points": 50
+   },
+   "id": "5bae5fef03cb",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T19:33:25Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "C64 3D first person game written in assembly by an LLM",
+   "url": "https://github.com/needlestack/lest-c64"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "hn": {
+    "comments": 25,
+    "id": 50765700,
+    "points": 50
+   },
+   "id": "661cdefb957c",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T19:32:35Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Measuring model capabilities for pacing the frontier",
+   "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "58f16af206f9",
+   "lang": "en",
+   "org": "anthropic",
+   "published": "2026-12-04T19:25:32Z",
+   "source": "claude-code",
+   "summary": "What's changed Added overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key , a spinner for a running Progress , and clickable file paths in a mod's Markdown Added /plugin install <git address> in the terminal: type or paste a git@ , https:// or owner/repo address to install a plugin and use it right away Added picture cards for mods: in the terminal, a Button can hold Box and Image element",
+   "title": "v2.1.337",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "hn": {
+    "comments": 25,
+    "id": 50765531,
+    "points": 20
+   },
+   "id": "cdb13700e122",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T19:20:57Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Who Is Accountable for the Acts of AI Systems?",
+   "url": "https://www.harvardmagazine.com/ai/ai-legal-responsibility"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "f043ee320a2a",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T19:00:00Z",
+   "source": "heise-ki",
+   "summary": "Ein Vogelhaus oder Futterhaus mit Kamera bringt das Gartenleben live aufs Smartphone: mit Livestream, KI-Vogelerkennung oder zum Selberbauen.",
+   "title": "Vögel beobachten vom Sofa: Die besten Futterhäuser & Nistkästen mit Kamera",
+   "url": "https://www.heise.de/bestenlisten/testsieger/voegel-beobachten-vom-sofa-die-besten-futterhaeuser-und-nistkaesten-mit-kamera/1zfv3b1?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "4683c028943c",
+   "lang": "en",
+   "org": "meta",
+   "published": "2026-12-04T18:56:54Z",
+   "source": "meta-eng",
+   "summary": "Meta Long Memory Search Modeling is Meta’s machine learning (ML) technology that leverages longer user engagement history to improve ads recommendations and deliver value to people and our advertisers. This modeling approach adapts retrieval-augmented generation (RAG) techniques from large language models (LLMs) for use in ads recommendations. By treating engagement history as an indexed set [...]",
+   "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+   "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "99b027a24b0c",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-04T18:52:15Z",
+   "source": "techcrunch-ai",
+   "summary": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.",
+   "title": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
+   "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "d3a2afa5e3f3",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-04T18:45:03Z",
+   "source": "verge-ai",
+   "summary": "President Donald Trump is sticking by embattled Nvidia CEO Jensen Huang - for now. Friday morning, after Huang's two-day grilling before the Senate Banking Committee, Trump told reporters that he came away from the hearings thinking there had been \"nothing criminal, certainly.\" Just one day earlier, Trump told The New York Times that \"Republicans should […]",
+   "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+   "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "hn": {
+    "comments": 100,
+    "id": 50764475,
+    "points": 200
+   },
+   "id": "6bd6e9a95d42",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T18:03:19Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Claude still falls for old jailbreak exploits",
+   "url": "https://spectrum.ieee.org/anthropic-ipo-security"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "c89e2b1deb3e",
+   "lang": "en",
+   "org": "databricks",
+   "published": "2026-12-04T18:00:00Z",
+   "source": "databricks",
+   "summary": "Lakebase branching gives partners a safe way to build and debug AI agents on real customer data...",
+   "title": "How partners use Lakebase Postgres branching on Azure Databricks",
+   "url": "https://www.databricks.com/blog/how-partners-use-lakebase-postgres-branching-azure-databricks"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "e0b5b83cf791",
+   "lang": "en",
+   "org": "nvidia",
+   "published": "2026-12-04T17:49:23Z",
+   "source": "nvidia-dev",
+   "summary": "When a new open model is released, inference teams need to get it into production quickly and efficiently. That means selecting a compatible checkpoint,...",
+   "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+   "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "27a87b33b5e5",
+   "lang": "en",
+   "org": "meta",
+   "published": "2026-12-04T16:45:45Z",
+   "source": "pytorch",
+   "summary": "TL;DR Open source artificial intelligence advances most reliably when developers, researchers, and systems architects collaborate openly on shared infrastructure. Over the past year, the PyTorch Foundation has evolved into a... The post Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects appeared first on PyTorch .",
+   "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+   "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/"
+  },
+  {
+   "category": "research",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "375c156bcd29",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-04T16:05:12Z",
+   "source": "google-research",
+   "summary": "General Science",
+   "title": "Commitment tuning: Training reasoning models without annotated rationales",
+   "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "hn": {
+    "comments": 400,
+    "id": 50762585,
+    "points": 600
+   },
+   "id": "2d2a71b36f53",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T16:00:11Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+   "url": "https://an.dywa.ng/ecc.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "a827f3fe6c40",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T16:00:00Z",
+   "source": "heise-ki",
+   "summary": "Immer mehr (lokale) Modelle, immer weniger Überblick: GiraffeBench 1.0 von c’t 3003 hilft bei der schnellen Qualitätseinschätzung.",
+   "title": "Wie findet man das beste lokale KI-Modell? | c't 3003",
+   "url": "https://www.heise.de/news/Wie-findet-man-das-beste-lokale-KI-Modell-c-t-3003-11550142.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "73e6c562149d",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T16:00:00Z",
+   "source": "heise-ki",
+   "summary": "In der Welt der Kryptografie herrscht gerade Chaos, Gerüchte um geknackte Verfahren machen die Runde. Wir geben einen Überblick über die ungewöhnliche Lage.",
+   "title": "heise+ | Kryptografie im KI-Zeitalter: Was hinter der aktuellen Panik steckt",
+   "url": "https://www.heise.de/hintergrund/Kryptografie-im-KI-Zeitalter-Was-hinter-der-aktuellen-Panik-steckt-11547702.html?wt_mc=rss.red.ho.ho.atom.beitrag_plus.beitrag_plus"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "31eb90e147dd",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-04T16:00:00Z",
+   "source": "openai-news",
+   "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+   "title": "Expanding AI access for California’s public servants",
+   "url": "https://openai.com/index/expanding-ai-access-california-government"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "13909f7f26b9",
+   "lang": "en",
+   "org": "nvidia",
+   "published": "2026-12-04T16:00:00Z",
+   "source": "nvidia-dev",
+   "summary": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+   "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+   "url": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/"
+  },
+  {
+   "category": "dev_tools",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "d6cbb287a9ba",
+   "lang": "en",
+   "org": "aws",
+   "published": "2026-12-04T15:47:36Z",
+   "source": "aws-ml",
+   "summary": "AWS Quick provides native usage datasets that record who uses Quick and Kiro, how much, and where agent hours go. This post shows how to set up the four usage datasets, ask questions about them in plain language, control who can read them, and extend them with Kiro and organizational data.",
+   "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
+   "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "952258f40937",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T15:31:00Z",
+   "source": "heise-ki",
+   "summary": "Die irische Ratspräsidentschaft legt einen Kompromiss zum EU Kids Act vor: nächtliche Sperrstunde für soziale Medien und strengere KI-Regeln.",
+   "title": "EU Kids Act: Irischer Kompromiss plant nächtliche Sperre für Jugendliche",
+   "url": "https://www.heise.de/news/EU-Kids-Act-Irischer-Kompromiss-plant-naechtliche-Sperre-fuer-Jugendliche-11550128.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "1d447a0aac62",
+   "lang": "en",
+   "org": "huggingface",
+   "published": "2026-12-04T15:30:06Z",
+   "source": "hf-blog",
+   "summary": "",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "5cc723e862c1",
+   "lang": "fr",
+   "org": "numerama",
+   "published": "2026-12-04T14:25:28Z",
+   "source": "numerama",
+   "summary": "D'après le New York Times de ce jeudi 3 décembre 2026, la NSA a demandé ces dernières semaines à OpenAI et Anthropic de suspendre leurs recherches en cryptographie. Elle voudrait aussi que la suite de ces travaux revienne à une petite équipe en lien étroit avec elle.",
+   "title": "Les progrès IA sur la cryptographie sont graves : la NSA demande à OpenAI et Anthropic de stopper leurs recherches",
+   "url": "https://www.numerama.com/tech/2391891-les-progres-ia-sur-la-cryptographie-sont-graves-la-nsa-demande-a-openai-et-anthropic-de-stopper-leurs-recherches.html"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "7f9663b6f902",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T14:22:00Z",
+   "source": "heise-ki",
+   "summary": "Der Deutsche Blinden- und Sehbehindertenverband will gemeinsam mit Meta den praktischen Nutzen von KI-Brillen untersuchen.",
+   "title": "KI-Brillen: Meta kooperiert mit deutschem Blindverband",
+   "url": "https://www.heise.de/news/KI-Brillen-Meta-kooperiert-mit-deutschem-Blindverband-11549987.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "9b2a8a6130ef",
+   "lang": "de",
+   "org": "heise",
+   "published": "2026-12-04T14:00:00Z",
+   "source": "heise-ki",
+   "summary": "Wer sensible Daten oder eigenen Quellcode nicht an Cloud-Anbieter in den USA oder China schicken will, kann KI-Modelle auch auf eigener Hardware laufen lassen.",
+   "title": "KI-Update Deep-Dive: Lokale KI-Modelle selbst betreiben",
+   "url": "https://www.heise.de/news/KI-Update-Deep-Dive-Lokale-KI-Modelle-selbst-betreiben-11544266.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "11b7e7214621",
+   "lang": "en",
+   "org": "theverge",
+   "published": "2026-12-04T13:57:34Z",
+   "source": "verge-ai",
+   "summary": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash, hackers accessed its systems using \"automated AI tools,\" and users who have had their information exposed have been directly contacted. \"The user data impacted […]",
+   "title": "DoorDash systems were hacked using ‘automated AI tools’",
+   "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "hn": {
+    "comments": 125,
+    "id": 50760716,
+    "points": 225
+   },
+   "id": "a2b65b0448cf",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T13:52:04Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Fears over OpenAI missing revenue targets prompt tech sell-off",
+   "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off"
+  },
+  {
    "category": "community",
    "first_seen": "2026-12-04T13:55:22Z",
    "hn": {
-    "comments": 0,
+    "comments": 300,
     "id": 50760520,
-    "points": 10
+    "points": 525
    },
    "id": "4f0840e12bba",
    "lang": "en",
@@ -16,6 +423,18 @@
    "summary": "",
    "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
    "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "d81bd311cef7",
+   "lang": "pt-BR",
+   "org": "tecnoblog",
+   "published": "2026-12-04T13:10:44Z",
+   "source": "tecnoblog",
+   "summary": "Smart TV LG QNED70 de 75\" traz painel 4K com tecnologia avançada de cores e IA que recomenda conteúdos; televisor sai 40% mais em conta no Pix com cupom Chega pro Natal: TV LG QNED de 75″ baixa 40% com cupom no Magalu",
+   "title": "Chega pro Natal: TV LG QNED de 75″ baixa 40% com cupom no Magalu",
+   "url": "https://tecnoblog.net/achados/chega-pro-natal-tv-lg-qned-de-75-baixa-41-com-cupom-no-magalu/"
   },
   {
    "category": "media",
@@ -105,9 +524,9 @@
    "category": "community",
    "first_seen": "2026-12-04T13:55:22Z",
    "hn": {
-    "comments": 50,
+    "comments": 125,
     "id": 50758542,
-    "points": 125
+    "points": 250
    },
    "id": "332aa90980f4",
    "lang": "en",
@@ -122,9 +541,9 @@
    "category": "community",
    "first_seen": "2026-12-04T13:55:22Z",
    "hn": {
-    "comments": 200,
+    "comments": 300,
     "id": 50757517,
-    "points": 250
+    "points": 400
    },
    "id": "7d6236d6470e",
    "lang": "en",
@@ -1119,9 +1538,9 @@
    "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 75,
+    "comments": 100,
     "id": 50751970,
-    "points": 350
+    "points": 375
    },
    "id": "7d213894f062",
    "lang": "en",
@@ -1438,6 +1857,18 @@
    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
   },
   {
+   "category": "community",
+   "first_seen": "2026-12-04T21:55:46Z",
+   "id": "92bb64123e20",
+   "lang": "en",
+   "org": "producthunt",
+   "published": "2026-12-03T16:59:03Z",
+   "source": "producthunt-ai",
+   "summary": "Sticky notes for your ChatGPT, Claude and Gemini chats Discussion | Link",
+   "title": "Ripply Notes",
+   "url": "https://www.producthunt.com/products/ripply-notes"
+  },
+  {
    "category": "release_notes",
    "first_seen": "2026-12-04T04:04:20Z",
    "id": "2c9855910649",
@@ -1501,9 +1932,9 @@
    "category": "community",
    "first_seen": "2026-12-04T04:04:20Z",
    "hn": {
-    "comments": 550,
+    "comments": 600,
     "id": 50748168,
-    "points": 700
+    "points": 775
    },
    "id": "040d41853c1e",
    "lang": "en",
@@ -7075,30 +7506,6 @@
    "summary": "",
    "title": "Evaluating agents entirely on the Hub",
    "url": "https://huggingface.co/blog/agent-evals-on-the-hub"
-  },
-  {
-   "category": "release_notes",
-   "first_seen": "2026-12-02T03:15:06Z",
-   "id": "61cfc6217944",
-   "lang": "en",
-   "org": "ollama",
-   "published": "2026-11-27T21:47:32Z",
-   "source": "ollama",
-   "summary": "What's Changed inkling2: faster short histories, draft proposals and conv snapshots by @dhiltgen in #19881 mlxrunner: compact Engram history buffers by @pdevine in #19913 bump llama-server by @pdevine in #19917 Full Changelog : v0.40.18...v0.40.19-rc0",
-   "title": "v0.40.19",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19"
-  },
-  {
-   "category": "community",
-   "first_seen": "2026-12-04T13:55:22Z",
-   "id": "2700cddb293e",
-   "lang": "en",
-   "org": "producthunt",
-   "published": "2026-11-27T17:12:04Z",
-   "source": "producthunt-ai",
-   "summary": "Make complete videos in Pictory, Claude, or ChatGPT Discussion | Link",
-   "title": "Pictory",
-   "url": "https://www.producthunt.com/products/pictory"
   }
  ]
 }
