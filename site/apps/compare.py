@@ -68,9 +68,15 @@ def build(models_json, langs, prefix, base, out_dir, page, header_fn, footer_fn,
     for lang in langs:
         s = S[lang]; ui = ui_for(lang); P = prefix[lang]
         # hub
-        items = "".join('<li><a href="%s/apps/compare/%s/"><b>%s %s %s</b><span>%s</span></a></li>' % (P, slug(a, b), esc(a["n"]), esc(s["vs"]), esc(b["n"]), esc("$%s/$%s  ·  $%s/$%s" % (a["in"], a["out"], b["in"], b["out"]))) for a, b in pairs)
-        body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s: %s</span></p><ul class="tools-grid">%s</ul>'
-                % (P or "/", esc(s["home"]), P, esc(s["apps"]), esc(s["hub_h1"]), esc(s["hub_h1"]), esc(s["hub_sub"]), esc(s["verified"]), d["updated"], items))
+        top = max(max(a["out"], b["out"]) for a, b in pairs) or 1
+
+        def bars(m):   # list prices from data/models.json; bar length is the price on one shared scale
+            return '<span class="pm"><em>%s</em>%s</span>' % (esc(m["n"]), "".join(
+                '<span class="pbar %s"><i style="width:%.1f%%"></i><small>$%s</small></span>' % (k, max(2, 100.0 * m[k] / top), m[k]) for k in ("in", "out")))
+        legend = '<p class="plegend"><span class="in">%s</span><span class="out">%s</span></p>' % (esc(s["in"]), esc(s["out"]))
+        items = "".join('<li><a href="%s/apps/compare/%s/"><b>%s %s %s</b>%s%s</a></li>' % (P, slug(a, b), esc(a["n"]), esc(s["vs"]), esc(b["n"]), bars(a), bars(b)) for a, b in pairs)
+        body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s: %s</span></p>%s<ul class="tools-grid prices">%s</ul>'
+                % (P or "/", esc(s["home"]), P, esc(s["apps"]), esc(s["hub_h1"]), esc(s["hub_h1"]), esc(s["hub_sub"]), esc(s["verified"]), d["updated"], legend, items))
         url = P + "/apps/compare/"
         alts = {l: prefix[l] + "/apps/compare/" for l in langs}
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": s["hub_h1"], "description": s["hub_sub"], "url": base + url, "dateModified": d["updated"]}]

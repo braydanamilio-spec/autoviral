@@ -2200,7 +2200,7 @@ def build_apps_hub():
     css_name = CSS_FILE[len("assets/"):]
     alt = {l: PREFIX[l] + "/apps/" for l in APPS_LANGS}
     head_extra = '<link rel="stylesheet" href="/assets/%s"><script>%s</script>%s' % (css_name, PWA_JS, BEACON)
-    built = ba.build(out_dir=OUT, base=BASE, header_fn=lambda lang, ui: header(lang, alt, active="tools"), footer_fn=lambda lang, ui: footer(lang), head_extra=head_extra)
+    built = ba.build(out_dir=OUT, base=BASE, header_fn=lambda lang, ui: header(lang, alt, active="tools"), footer_fn=lambda lang, ui: footer(lang) + bottom_nav(lang, "tools"), head_extra=head_extra)
     for base_ in [os.path.join(OUT, (PREFIX[l_] + "/apps").lstrip("/")) for l_ in APPS_LANGS]:   # links from tools to guides that are still scheduled -> plain text until they publish
         for root, _, fs in os.walk(base_):
             for fn in fs:
