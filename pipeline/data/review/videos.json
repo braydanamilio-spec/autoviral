@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04T04:03:49Z",
+ "updated": "2026-12-04T10:28:34Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -153,6 +153,90 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259679795",
    "artifact": "long-agents-vi",
    "drafted_at": "2026-12-04T04:03:48Z"
+  },
+  {
+   "id": "caching.de",
+   "slug": "caching",
+   "lang": "de",
+   "kind": "long",
+   "title": "Prompt Caching: weniger zahlen für denselben Prompt (Anthropic, OpenAI, Gemini)",
+   "stage": "draft_silent",
+   "script_sha": "06bee2d49c8c30a3",
+   "run_id": "47311157721",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47311157721",
+   "artifact": "long-caching-de",
+   "drafted_at": "2026-12-04T10:28:34Z",
+   "updated": "2026-12-04T10:28:34Z",
+   "qc": {
+    "pre": {
+     "score": 99.9,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 61.5,
+     "visual": 24.11,
+     "pacing": 5.07,
+     "run_id": "47311157721",
+     "updated": "2026-12-04T10:28:34Z"
+    }
+   }
+  },
+  {
+   "id": "context-windows.es",
+   "slug": "context-windows",
+   "lang": "es",
+   "kind": "long",
+   "title": "Cómo funciona de verdad la ventana de contexto de la IA (y por qué tu chat empeora)",
+   "stage": "draft_silent",
+   "script_sha": "75edd84bce81a21c",
+   "run_id": "47311203117",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47311203117",
+   "artifact": "long-context-windows-es",
+   "drafted_at": "2026-12-04T10:28:34Z",
+   "updated": "2026-12-04T10:28:34Z",
+   "qc": {
+    "pre": {
+     "score": 99.8,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 64.1,
+     "visual": 23.93,
+     "pacing": 7.8,
+     "run_id": "47311203117",
+     "updated": "2026-12-04T10:28:34Z"
+    }
+   }
+  },
+  {
+   "id": "agents.fr",
+   "slug": "agents",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Comment fonctionne vraiment un agent IA (et pourquoi 10 étapes, c'est fragile)",
+   "stage": "draft_silent",
+   "script_sha": "ff5706afe9079053",
+   "run_id": "47311226978",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47311226978",
+   "artifact": "long-agents-fr",
+   "drafted_at": "2026-12-04T10:28:34Z",
+   "updated": "2026-12-04T10:28:34Z",
+   "qc": {
+    "pre": {
+     "score": 99.9,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 58.0,
+     "visual": 20.59,
+     "pacing": 5.07,
+     "run_id": "47311226978",
+     "updated": "2026-12-04T10:28:34Z"
+    }
+   }
   }
  ]
 }
