@@ -192,7 +192,7 @@ class Post(unittest.TestCase):
         self.assertEqual([x[1] for x in stray], ["sổ'nháp"]); self.assertEqual(bad, [(1.0, "thu", "thứ")]); self.assertEqual(ok, 6)   # cuốn nháp mọi trở nên chậm
     def test_card_ocr_keeps_script_apostrophes(self):
         ex, fm = qc_post.script_vocab({"lang": "en", "chapters": [{"title": "Why AI doesn't know your doc", "scenes": [{"v": "quote", "text": "A t test", "say": "x."}]}]})
-        self.assertEqual(qc_post.match_ocr("AI doesn\u2019t know doc't", ex, fm, 1.0)[2], [(1.0, "doc't")] if "t" in ex else [])
+        self.assertEqual(qc_post.match_ocr("AI doesn\u2019t know doc't", ex, fm, 1.0)[2], [(1.0, "doc't")])
     def test_lin(self): self.assertEqual(qc_post.lin(0.1, 0.1, 0.25), 1); self.assertEqual(qc_post.lin(0.4, 0.1, 0.25), 0)
 
 
