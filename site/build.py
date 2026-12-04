@@ -1203,8 +1203,7 @@ def cover_img(a, lang, cls="", eager=False):
     k = (lang, a["slug"])
     if k not in _COVERS:
         tx = a["_m"]
-        svg = art.cover(a["body"], a.get("format", ""), (tx.get("flow") or "").split(">"), CAT_COLOR[tx["category"]], a["title"],
-                        ICONS.get(a.get("icon") or a["id"], ICONS[CAT_ICON[tx["category"]]]), DIR.get(lang) == "rtl")
+        svg = art.cover(a["body"], a.get("format", ""), (tx.get("flow") or "").split(">"), CAT_COLOR[tx["category"]], a["title"], DIR.get(lang) == "rtl")
         _COVERS[k] = None
         if svg:
             rel = "img/cover/%s-%s.svg" % k
@@ -1350,8 +1349,7 @@ def res_visual(r, lang, cls="rthumb", eager=False):
     cat = tx.get("category", "basics")
     k = (lang, "res-" + r["slug"])
     if k not in _COVERS:
-        svg = art.cover(r["body"], r.get("format", "checklist"), (tx.get("flow") or "").split(">"), CAT_COLOR[cat], r["title"],
-                        ICONS[CAT_ICON[cat]], DIR.get(lang) == "rtl")
+        svg = art.cover(r["body"], r.get("format", "checklist"), (tx.get("flow") or "").split(">"), CAT_COLOR[cat], r["title"], DIR.get(lang) == "rtl")
         _COVERS[k] = None
         if svg:
             rel = "img/cover/%s-%s.svg" % k

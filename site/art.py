@@ -93,13 +93,11 @@ class Canvas:
         d = "M%d %d l8 8 l15 -17" % (cx - 11, y) if ok else "M%d %d l18 18 M%d %d l-18 18" % (cx - 9, y - 9, cx + 9, y - 9)
         self.p.append('<path d="%s" fill="none" stroke="%s" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' % (d, color))
 
-    def svg(self, color, icon, label):
-        ix = self.x(704, 56)
-        ic = ('<g transform="translate(%d 380) scale(2.2)" fill="none" stroke="%s" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55">%s</g>' % (ix, color, icon)) if icon else ""
+    def svg(self, color, label):
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="%s">'
                 '<defs><radialGradient id="g" cx="%d%%" cy="0%%" r="90%%"><stop offset="0" stop-color="%s" stop-opacity=".22"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient></defs>'
-                '<rect width="%d" height="%d" fill="%s"/><rect width="%d" height="%d" fill="url(#g)"/>%s%s</svg>'
-                % (W, H, W, H, html.escape(label), 90 if self.rtl else 10, color, color, W, H, BG, W, H, ic, "".join(self.p)))
+                '<rect width="%d" height="%d" fill="%s"/><rect width="%d" height="%d" fill="url(#g)"/>%s</svg>'
+                % (W, H, W, H, html.escape(label), 90 if self.rtl else 10, color, color, W, H, BG, W, H, "".join(self.p)))
 
 
 # ---------------------------------------------------------------- data taken from the article
@@ -168,7 +166,7 @@ def lay_tree(c, d, color):
         return False
     rows = t[1:4]
     c.rect(36, 165, 190, 120, PANEL2, 18, color, 3)
-    c.lines(131, 215, fit(t[0][0], 170, 24, 3), 24, TEXT, 700, True, 1.2)
+    c.lines(131, 215 if t[0][0] else 240, fit(t[0][0], 170, 24, 3) if t[0][0] else ["?"], 24 if t[0][0] else 64, TEXT, 700, True, 1.2)
     for i, row in enumerate(rows):
         y = 40 + i * 132
         c.path([(226, 225), (262, 225), (262, y + 53), (298, y + 53)], color)
@@ -274,7 +272,7 @@ BY_FORMAT = {   # first layout the article has data for wins
 }
 
 
-def cover(body, fmt, steps, color, label, icon="", rtl=False):
+def cover(body, fmt, steps, color, label, rtl=False):
     """SVG string, or None when the article has nothing to draw (the caller keeps its old fallback)."""
     t = tables(body)
     cs = codes(body)
@@ -284,5 +282,5 @@ def cover(body, fmt, steps, color, label, icon="", rtl=False):
     for name in order:
         c = Canvas(rtl)
         if LAYOUTS[name](c, d, color):
-            return c.svg(color, icon, label)
+            return c.svg(color, label)
     return None
