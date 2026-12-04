@@ -1,0 +1,35 @@
+name: thumbs
+# Designed long thumbnails (1280x720) + short poster frames (1080x1920), checked by scripts/qc_thumb.py. Artifact only: nothing is uploaded or published.
+on:
+  workflow_dispatch:
+    inputs:
+      slugs: { description: "space-separated slugs", default: "rag caching tokens agents" }
+      lang: { description: "language", default: "vi" }
+  push:
+    branches: [main]
+    paths: ['render/thumbs.py', 'scripts/qc_thumb.py', 'tests/check_thumb.py', '.github/workflows/thumbs.yml']
+permissions: { contents: read }
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { SLUGS: "${{ inputs.slugs || 'rag caching tokens agents' }}", LANG_: "${{ inputs.lang || 'vi' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q pillow
+      - run: python3 -m unittest tests.check_thumb
+      - name: Render + QC
+        run: |
+          srcs=""
+          for s in $SLUGS; do
+            for f in "render/long/$s.$LANG_.json" "render/$s.$LANG_.json"; do [ -f "$f" ] && srcs="$srcs $f"; done
+          done
+          [ -n "$srcs" ] || { echo "::error::no script found"; exit 1; }
+          python3 render/thumbs.py out/thumbs $srcs --sheet
+          python3 scripts/qc_thumb.py out/thumbs/*.png | tee out/thumbs/qc.txt
+          test "${PIPESTATUS[0]}" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: thumbs, path: out/thumbs, if-no-files-found: ignore, retention-days: 14 }
