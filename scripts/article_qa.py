@@ -5,7 +5,7 @@
   article_qa.py html site/public        built article pages: images have alt, JSON-LD parses, gzip page size <= 40 KB
   article_qa.py links [--only vi/x]     external links answer (404/410/unknown host fail; 401/403/429/timeouts are only reported)
 Mobile layout overflow is covered by the ui-overlap and site-qa workflows."""
-import argparse, ast, gzip, json, os, re, subprocess, sys, tempfile, textwrap, urllib.error, urllib.request
+import argparse, ast, gzip, json, os, re, subprocess, sys, tempfile, textwrap, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(R, "scripts"))
 import seo_gate as G
 
 MAX_GZ = 40 * 1024
+BOT_404 = ("ftc.gov",)   # answer 404 to scripts although the page loads in a browser (checked 2026-12-04): report, do not fail
 FENCE = re.compile(r"(?ms)^```([\w-]*)[ \t]*\n(.*?)^```")
 
 
@@ -84,13 +85,18 @@ def urls_of(a):
     return {u.rstrip(".,:") for u in found if "aistepguide.com" not in u and "example." not in u and "localhost" not in u}
 
 
+def blocks_bots(url):
+    host = (urllib.parse.urlsplit(url).hostname or "")
+    return any(host == d or host.endswith("." + d) for d in BOT_404)
+
+
 def probe(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; link-check)", "Accept": "text/html,*/*"})
     try:
         with urllib.request.urlopen(req, timeout=20):
             return url, "ok", ""
     except urllib.error.HTTPError as e:
-        return url, "dead" if e.code in (404, 410) else "unverified", str(e.code)
+        return url, "dead" if e.code in (404, 410) and not blocks_bots(url) else "unverified", str(e.code)
     except Exception as e:
         msg = str(getattr(e, "reason", e))
         gone = "Name or service not known" in msg or "nodename nor servname" in msg

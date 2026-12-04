@@ -10,4 +10,5 @@ assert any("json block 1" in b for b in bad) and any("code failed" in b for b in
 assert Q.urls_of(a) == {"https://a.org/p", "https://b.org/q", "https://c.org/z"}
 assert Q.check_page("p", '<img src="a" alt=""><script type="application/ld+json">{}</script>') == []
 assert len(Q.check_page("p", '<img src="a"><script type="application/ld+json">{</script>')) == 2
+assert Q.blocks_bots("https://www.ftc.gov/x") and not Q.blocks_bots("https://notftc.gov/x")
 print("article qa OK")
