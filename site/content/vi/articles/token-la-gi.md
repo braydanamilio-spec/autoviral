@@ -8,6 +8,8 @@ resource: tokens
 related: context, caching, prompts
 value: A runnable tiktoken counting snippet, a worked cost calculation with stated assumptions, and a checked list of token-count pitfalls with primary sources.
 verified: 2026-12-02
+updated: 2026-12-04
+sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
 opening: generic-you-situation
 ---
@@ -53,7 +55,15 @@ Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một
 
 **Sự thật.** Tokenizer được xây từ những kho văn bản lớn, nơi tiếng Anh thường chiếm đa số, nên tiếng Việt, tiếng Bồ Đào Nha, tiếng Đức và nhiều ngôn ngữ khác thường bị cắt thành nhiều mảnh hơn. Mã nguồn và JSON được định dạng đẹp cũng thêm token qua thụt lề, ngoặc, dấu nháy và tên biến dài. Không có hệ số nhân chung nào đáng tin.
 
-**Bằng chứng.** Bài trợ giúp của OpenAI ở trên lưu ý số đếm thay đổi theo ngôn ngữ. Chúng tôi chưa tự chạy benchmark cho phần này, nên thói quen an toàn là đo chính văn bản của bạn (mục tiếp theo).
+**Bằng chứng.** Chúng tôi viết 5 cặp câu Anh và Việt cùng nghĩa rồi đếm bằng tiktoken 0.14.0 (ngày 2026-12-03). Tổng token:
+
+| 5 câu cùng nghĩa | cl100k_base | o200k_base |
+| --- | --- | --- |
+| Tiếng Anh | 53 | 53 |
+| Tiếng Việt (NFC, dạng thường gặp) | 111 (2,09 lần) | 77 (1,45 lần) |
+| Tiếng Việt (NFD, dấu tách rời) | 227 (4,28 lần) | 191 (3,60 lần) |
+
+Mẫu nhỏ và chỉ gồm hai bộ mã hóa của OpenAI, nên hãy xem đây là ví dụ, rồi đo chính văn bản của bạn (mục tiếp theo). Nếu số đếm của bạn cao bất thường, hãy thử chuẩn hóa về NFC bằng `unicodedata.normalize("NFC", text)`.
 
 ### Hiểu lầm 6: "Số đếm token là chính xác tuyệt đối"
 

@@ -9,7 +9,7 @@ on:
       force: { description: 'Deploy even if nothing new is due', required: false, default: 'false' }
   push:
     branches: [main]
-    paths: ['site/**', 'dashboard/**', '.github/workflows/site-deploy.yml', '.github/actions/apt-pw/**']
+    paths: ['site/**', 'scripts/publish_queue.py', 'scripts/seo_gate.py', 'dashboard/**', '.github/workflows/site-deploy.yml', '.github/actions/apt-pw/**']
 permissions: { contents: read }
 concurrency: { group: site-deploy, cancel-in-progress: false }
 jobs:
@@ -24,8 +24,12 @@ jobs:
       - uses: ./.github/actions/apt-pw
         with: { packages: 'fonts-noto-cjk fonts-dejavu-core' }
       - run: pip install -q -r site/requirements.txt
+      - name: Hold articles the owner has not approved (docs/CONTENT-PLAN.md)
+        run: python3 scripts/publish_queue.py hold --apply
       - name: Build
         run: python3 site/build.py
+      - name: Videos that just turned public count as due
+        run: python3 scripts/publish_queue.py video-due
       - name: SEO audit (must be FAIL=0)
         run: python3 site/seo_audit.py
       - name: Search index (Pagefind, MIT; per-language indexes from <html lang>)

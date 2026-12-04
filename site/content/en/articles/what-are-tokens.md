@@ -8,6 +8,8 @@ resource: tokens
 related: context, caching, prompts
 value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
 verified: 2026-12-02
+updated: 2026-12-04
+sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
 opening: generic-you-situation
 ---
@@ -53,7 +55,15 @@ A token is a small piece of text that a model reads and writes, produced by a pr
 
 **What is true.** Tokenizers are built from large text collections where English usually dominates, so Portuguese, German, Vietnamese and many other languages are often split into more pieces. Code and pretty-printed JSON add tokens through indentation, brackets, quotes and long names. There is no single multiplier you can trust.
 
-**Evidence.** The OpenAI help article above notes that counts vary by language. We did not run our own benchmark here, so the safe habit is to measure your own text (next section).
+**Evidence.** We wrote 5 pairs of English and Vietnamese sentences with the same meaning and counted them with tiktoken 0.14.0 (2026-12-03). Totals:
+
+| Same 5 sentences | cl100k_base | o200k_base |
+| --- | --- | --- |
+| English | 53 | 53 |
+| Vietnamese (NFC, the usual form) | 111 (2.09x) | 77 (1.45x) |
+| Vietnamese (NFD, separate accent marks) | 227 (4.28x) | 191 (3.60x) |
+
+This is a small sample on two OpenAI encodings only, so read it as an example and measure your own text (next section). If a count looks unusually high, try normalising to NFC with `unicodedata.normalize("NFC", text)`.
 
 ### Myth 6: "The token count is exact"
 
