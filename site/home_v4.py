@@ -20,6 +20,9 @@ IC = {"listen": '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="
       "offline": '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/>'}
 
 
+TOOL_ICON = {"tokens": "tokens", "models": "compare", "prompt": "prompts", "agents": "agents", "dev": "settings", "safety": "safety", "video": "video-maker", "create": "video-maker"}
+
+
 def ic(k, n=20):
     return SVG % (n, n, IC[k])
 
@@ -119,17 +122,17 @@ def body(lang, g):
     rows = sorted(arts.values(), key=lambda a: (a.get("updated", a["date"]), a["date"]), reverse=True)[:6]
     new = ('<section class="block rv"><div class="shead"><h2 class="h4t">%s</h2><a href="%s/guides/">%s →</a></div><ul class="nlist">%s</ul></section>'
            % (esc(t(lang, "new_title")), P, esc(s["all_guides"]),
-              "".join('<li data-cat="%s" style="--c:%s"><i></i><a href="%s">%s</a><span class="nm">%s%s</span></li>'
+              "".join('<li data-cat="%s" style="--c:%s"><i></i><a href="%s">%s</a><span class="nm">%s<time datetime="%s">%s</time></span></li>'
                       % (a["_m"]["category"], g["CAT_COLOR"].get(a["_m"]["category"], "#22d3ee"), a["url"], esc(a["title"]),
-                         ('<span class="la" title="%s">%s</span>' % (esc(t(lang, "listen")), ic("listen", 14))) if has_audio(lang, a) else "",
-                         g["short_date"](a.get("updated", a["date"]), lang)) for a in rows)))
+                         ('<span class="la">%s%s</span>' % (ic("listen", 14), esc(t(lang, "listen")))) if has_audio(lang, a) else "",
+                         a.get("updated", a["date"]), g["long_date"](a.get("updated", a["date"]), lang)) for a in rows)))
 
     # 5. free tools row
     tl = ""
     if tools:
         tl = ('<section class="block rv"><div class="shead"><h2 class="h4t">%s</h2><a href="%s">%s →</a></div><div class="trow">%s</div></section>'
               % (esc(t(lang, "tools_title")), turl, esc(s["nav_tools"]),
-                 "".join('<a class="tcard" data-cat="%s" href="%s/apps/%s/"><b>%s</b><p>%s</p><span>%s</span></a>' % (c, P, i, esc(nm), esc(cd), esc(t(lang, "tool_meta"))) for i, nm, c, cd in tools[:8])))
+                 "".join('<a class="tcard" data-cat="%s" href="%s/apps/%s/">%s<b>%s</b><p>%s</p></a>' % (c, P, i, g["icon_svg"](TOOL_ICON.get(c, "tokens"), 22), esc(nm), esc(cd)) for i, nm, c, cd in tools[:8])))
 
     # 6. topic hubs
     cnt = {}
