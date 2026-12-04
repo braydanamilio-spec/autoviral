@@ -1,0 +1,1436 @@
+{
+ "dry_run": true,
+ "generated": "2026-12-04T02:19:57Z",
+ "start": "2026-12-07",
+ "days": 14,
+ "shorts_per_day": 1,
+ "runway": {
+  "vi": {
+   "long_days": 5,
+   "short_days_at_1": 4,
+   "short_days_at_2": 2
+  },
+  "en": {
+   "long_days": 0,
+   "short_days_at_1": 0,
+   "short_days_at_2": 0
+  },
+  "pt-BR": {
+   "long_days": 0,
+   "short_days_at_1": 0,
+   "short_days_at_2": 0
+  },
+  "de": {
+   "long_days": 0,
+   "short_days_at_1": 0,
+   "short_days_at_2": 0
+  },
+  "fr": {
+   "long_days": 0,
+   "short_days_at_1": 0,
+   "short_days_at_2": 0
+  }
+ },
+ "slots": [
+  {
+   "date": "2026-12-07",
+   "channel": "vi",
+   "kind": "long",
+   "id": "agents.vi",
+   "publish_at": "2026-12-07T11:00:00+07:00",
+   "status": "review:final_review",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "vi",
+   "kind": "short",
+   "id": "agents.vi.v3",
+   "long_ref": "agents.vi",
+   "publish_at": "2026-12-07T15:00:00+07:00",
+   "link_back": "add the long's URL to the description once it has a video id",
+   "status": "needs_draft",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-07T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-07T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-07T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-07T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-07T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-07T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-07T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-07",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-07T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "vi",
+   "kind": "long",
+   "id": "caching.vi",
+   "publish_at": "2026-12-08T11:00:00+07:00",
+   "status": "needs_draft",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "vi",
+   "kind": "short",
+   "id": "caching.vi.v3",
+   "long_ref": "caching.vi",
+   "publish_at": "2026-12-08T15:00:00+07:00",
+   "link_back": "add the long's URL to the description once it has a video id",
+   "status": "needs_draft",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-08T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-08T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-08T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-08T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-08T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-08T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-08T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-08",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-08T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "vi",
+   "kind": "long",
+   "id": "rag.vi",
+   "publish_at": "2026-12-09T11:00:00+07:00",
+   "status": "review:final_review",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "vi",
+   "kind": "short",
+   "id": "rag.vi.v3",
+   "long_ref": "rag.vi",
+   "publish_at": "2026-12-09T15:00:00+07:00",
+   "link_back": "add the long's URL to the description once it has a video id",
+   "status": "needs_draft",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-09T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-09T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-09T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-09T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-09T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-09T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-09T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-09",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-09T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "vi",
+   "kind": "long",
+   "id": "tokens.vi",
+   "publish_at": "2026-12-10T11:00:00+07:00",
+   "status": "review:final_review",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "vi",
+   "kind": "short",
+   "id": "tokens.vi.v3",
+   "long_ref": "tokens.vi",
+   "publish_at": "2026-12-10T15:00:00+07:00",
+   "link_back": "add the long's URL to the description once it has a video id",
+   "status": "needs_draft",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-10T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-10T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-10T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-10T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-10T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-10T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-10T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-10",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-10T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "vi",
+   "kind": "long",
+   "id": "context-windows.vi",
+   "publish_at": "2026-12-11T11:00:00+07:00",
+   "status": "review:final_review",
+   "route": "api"
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": "context-windows.vi",
+   "publish_at": "2026-12-11T15:00:00+07:00",
+   "link_back": "add the long's URL to the description once it has a video id",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-11T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-11T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-11T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-11T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-11T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-11T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-11T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-11",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-11T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-12T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-12T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-12T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-12T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-12T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-12T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-12T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-12T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-12T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-12",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-12T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-13T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-13T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-13T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-13T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-13T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-13T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-13T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-13T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-13T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-13",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-13T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-14T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-14T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-14T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-14T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-14T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-14T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-14T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-14T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-14T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-14",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-14T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-15T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-15T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-15T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-15T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-15T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-15T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-15T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-15T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-15T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-15",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-15T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-16T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-16T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-16T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-16T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-16T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-16T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-16T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-16T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-16T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-16",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-16T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-17T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-17T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-17T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-17T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-17T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-17T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-17T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-17T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-17T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-17",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-17T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-18T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-18T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-18T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-18T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-18T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-18T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-18T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-18T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-18T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-18",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-18T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-19T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-19T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-19T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-19T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-19T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-19T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-19T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-19T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-19T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-19",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-19T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "vi",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-20T11:00:00+07:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "vi",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-20T15:00:00+07:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "de",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-20T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "fr",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-20T11:00:00+01:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "pt-BR",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-20T11:00:00-03:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "de",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-20T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "fr",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-20T15:00:00+01:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "en",
+   "kind": "long",
+   "id": null,
+   "publish_at": "2026-12-20T11:00:00-05:00",
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "pt-BR",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-20T15:00:00-03:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  },
+  {
+   "date": "2026-12-20",
+   "channel": "en",
+   "kind": "short",
+   "id": null,
+   "long_ref": null,
+   "publish_at": "2026-12-20T15:00:00-05:00",
+   "link_back": null,
+   "status": "needs_script",
+   "route": null
+  }
+ ]
+}

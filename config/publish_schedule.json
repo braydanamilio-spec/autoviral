@@ -1,0 +1,17 @@
+{
+ "_": "Dry-run calendar rules for scripts/schedule_plan.py. Nothing here uploads or publishes.",
+ "channels": {
+  "vi":    {"utc_offset": "+07:00"},
+  "en":    {"utc_offset": "-05:00"},
+  "pt-BR": {"utc_offset": "-03:00"},
+  "de":    {"utc_offset": "+01:00"},
+  "fr":    {"utc_offset": "+01:00"}
+ },
+ "_offsets": "winter offsets (US/EU standard time); revisit at the March DST change",
+ "long_local": "11:00",
+ "short_local": ["15:00", "20:00"],
+ "shorts_per_day": 1,
+ "api_uploads_per_day": 5,
+ "api_units_per_day": 10000,
+ "units": {"upload": 1600, "thumbnail": 50, "captions": 400}
+}
