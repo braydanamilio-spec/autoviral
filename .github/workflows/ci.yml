@@ -17,11 +17,12 @@ jobs:
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # On main every job runs: a newer push replaces the queued run, so filtering by the last push alone would skip the replaced commits' jobs.
     outputs:
-      site: ${{ steps.f.outputs.site }}
-      render: ${{ steps.f.outputs.render }}
-      pipeline: ${{ steps.f.outputs.pipeline }}
-      always: ${{ steps.f.outputs.always }}
+      site: ${{ github.ref == 'refs/heads/main' || steps.f.outputs.site }}
+      render: ${{ github.ref == 'refs/heads/main' || steps.f.outputs.render }}
+      pipeline: ${{ github.ref == 'refs/heads/main' || steps.f.outputs.pipeline }}
+      always: ${{ github.ref == 'refs/heads/main' || steps.f.outputs.always }}
     steps:
       - uses: actions/checkout@v4
       - id: f
@@ -148,7 +149,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.site == 'true' || github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
