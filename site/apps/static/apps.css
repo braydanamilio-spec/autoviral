@@ -148,7 +148,7 @@ main.wrap .dside .sh{font-size:.72rem;text-transform:uppercase;letter-spacing:.0
 main.wrap .dside .priv{margin:14px 10px 0;font-size:.78rem}
 main.wrap .ic{width:20px;height:20px;flex:none}
 main.wrap .dmain h1{margin-top:4px}
-main.wrap .dbar{position:sticky;top:56px;z-index:6;background:var(--bg);padding:10px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--bd);margin-bottom:12px}
+main.wrap .dbar{position:sticky;top:56px;z-index:6;background:var(--hbg);backdrop-filter:blur(12px);padding:10px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--bd);margin-bottom:12px}
 main.wrap .dq{position:relative}main.wrap .dq .qi{position:absolute;top:50%;inset-inline-start:12px;transform:translateY(-50%);color:var(--dim);pointer-events:none}
 main.wrap .dq input{width:100%;max-width:none;padding-inline-start:40px;min-height:46px;font-size:1rem}
 main.wrap .dctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}main.wrap .dctl .chips{margin:0;flex:1}

@@ -223,7 +223,7 @@ li.task{list-style:none;margin-inline-start:-1.2em}
 .sform label{grid-column:1/-1;margin:0}
 .results{list-style:none;padding:0;max-width:760px}
 .results li{padding:12px 0;border-bottom:1px solid var(--bd)}
-.results p{margin:.2em 0;color:var(--muted);font-size:.95rem}
+.results li.thumb{display:flow-root}.results li.thumb img{float:inline-start;width:128px;height:72px;margin-inline-end:14px;border-radius:8px;border:1px solid var(--bd)}@media(max-width:640px){.results li.thumb img{width:88px;height:50px;margin-inline-end:10px}}.results p{margin:.2em 0;color:var(--muted);font-size:.95rem}
 .results mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--text);border-radius:3px;padding:0 2px}.results .badge{font:700 .66rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--bd);border-radius:999px;padding:3px 8px;vertical-align:2px}
 .mk{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:18px 0 8px}
 .mk div{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:16px}
@@ -295,7 +295,7 @@ header.site{padding-top:env(safe-area-inset-top)}
 .copy a{opacity:1!important;color:#b4c0da}
 footer.site .copy a{text-decoration:underline;text-underline-offset:3px;color:#c4cfe6;opacity:1}
 
-.post .lead{font-size:1.15rem;color:var(--text,#e6ecf8);margin:6px 0 14px}.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}.ctas .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#04222a;font-weight:700;text-decoration:none}.ctas .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}.facts{color:var(--dim);font-size:.95rem;margin:4px 0 14px}
+.post .lead{font-size:1.15rem;color:var(--text,#e6ecf8);margin:6px 0 14px}.ctas{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}.ctas .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#04222a;font-weight:700;text-decoration:none}.ctas .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}.pagebox ul.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:12px 0 20px;padding:0}.pagebox ul.facts li{margin:0;padding:14px;background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow-wrap:break-word}.facts b{display:block;font-size:1.7rem;line-height:1.2;color:var(--acc)}.facts span{color:var(--muted);font-size:.85rem}
 .chgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.chgrid>*{min-width:0}.ch{min-width:0}
 
 /* ===== v3: tokens, motion, hero, start cards ===== */

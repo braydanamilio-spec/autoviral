@@ -1795,11 +1795,18 @@ def build_page(lang, p):
         legal_meta = '<p class="meta">%s: <time datetime="%s">%s</time> · %s: <time datetime="%s">%s</time></p>' % (
             esc(s["effective"]), p["effective"], p["effective"], esc(s["last_updated"]), p.get("updated", p["effective"]), p.get("updated", p["effective"]))
     top = ""
+    facts = ('<ul class="facts">%s</ul>' % "".join('<li><b>%d</b><span>%s</span></li>' % (n, esc(s[k])) for n, k in
+             ((15, "mk_langs"), (len(DATA[lang]["article"]), "mk_guides"), (len(DATA[lang]["resource"]), "mk_res"))))
+    if p["id"] == "about":   # fact tiles (counted at build) under the intro; TOC collapsed after the first section
+        toc = toc.replace('<details class="toc" open>', '<details class="toc">')
+        parts = body_html.split("<h2", 2)
+        if len(parts) == 3:
+            body_html = parts[0] + facts + "<h2" + parts[1] + toc + "<h2" + parts[2]
+            toc = ""
     if p["id"] == "partnerships":   # value sentence + 2 CTAs on top; facts (true numbers only) go into the 2nd section; TOC collapsed below the intro
         ways = [i for l_, t_, i in heads if l_ == 2][3:4] or [""]
         top = ('<p class="lead">%s</p><p class="ctas"><a class="btn" href="#form">%s</a> <a class="btn ghost" href="#%s">%s</a></p>'
                % (esc(s["pt_value"]), esc(s["pt_cta_send"]), ways[0], esc(s["pt_cta_ways"])))
-        facts = ('<p class="facts">15 %s · %d %s · %d %s</p>' % (esc(s["mk_langs"]), len(DATA[lang]["article"]), esc(s["mk_guides"]), len(DATA[lang]["resource"]), esc(s["mk_res"])))
         toc = toc.replace('<details class="toc" open>', '<details class="toc">')
         parts = body_html.split("<h2", 2)
         if len(parts) == 3:
@@ -1981,15 +1988,16 @@ def build_search(lang):
     s = STR[lang]
     idx = []
     for a in DATA[lang]["article"].values():
-        idx.append({"t": a["title"], "u": a["url"], "d": a["description"], "g": " ".join(tag_label(lang, t) for t in a["_m"]["tagkeys"]) + " " + CATS[a["_m"]["category"]][lang]})
+        idx.append({"t": a["title"], "u": a["url"], "d": a["description"], "g": " ".join(tag_label(lang, t) for t in a["_m"]["tagkeys"]) + " " + CATS[a["_m"]["category"]][lang], "k": s["nav_guides"],
+                    "i": (re.findall(r' src="([^"]+)"', cover_img(a, lang)) or [""])[0]})
     for r in DATA[lang]["resource"].values():
-        idx.append({"t": r["title"], "u": r["url"], "d": r["description"], "g": s["nav_resources"]})
+        idx.append({"t": r["title"], "u": r["url"], "d": r["description"], "g": s["nav_resources"], "k": s["nav_resources"]})
     for pg in DATA[lang]["page"].values():
         if pg["id"] in ("about", "partnerships", "contact", "ai", "accessibility", "affiliate", "disclaimer"):
             idx.append({"t": pg["title"], "u": pg["url"], "d": pg.get("description", ""), "g": s["footer_explore"]})
     if lang in APPS_LANGS:
         for t_, u_, d_ in apps_meta(lang):
-            idx.append({"t": t_, "u": u_, "d": d_, "g": s["nav_tools"]})
+            idx.append({"t": t_, "u": u_, "d": d_, "g": s["nav_tools"], "k": s["nav_tools"]})
     if lang not in APPS_LANGS:
         idx.append({"t": s["tools_h1"], "u": PREFIX[lang] + "/tools/", "d": s["tools_sub"], "g": s["nav_tools"]})
     write(PREFIX[lang] + "/search-index.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
@@ -1999,11 +2007,12 @@ def build_search(lang):
           "function g(){return new URLSearchParams(location.search).get('q')||''}"
           "function pf(){if(!P)P=import('/pagefind/pagefind.js').then(function(m){return m.options({excerptLength:22}).then(function(){return m})}).catch(function(){return null});return P}"
           "function ex(p,h){var d=new DOMParser().parseFromString('<p>'+h+'</p>','text/html').body.firstChild;[].forEach.call(d.childNodes,function(c){if(c.nodeName==='MARK'){var m=document.createElement('mark');m.textContent=c.textContent;p.appendChild(m)}else p.appendChild(document.createTextNode(c.textContent))})}"
-          "function add(u,t,d,k,h){var l=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=u;a.textContent=t;l.appendChild(a);"
-          "if(k){var b=document.createElement('span');b.className='badge';b.textContent=k;l.appendChild(document.createTextNode(' '));l.appendChild(b)}if(h)ex(p,h);else p.textContent=d;l.appendChild(p);o.appendChild(l)}"
+          "function add(u,t,d,k,h,c){var l=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=u;a.textContent=t;l.appendChild(a);"
+          "if(k){var b=document.createElement('span');b.className='badge';b.textContent=k;l.appendChild(document.createTextNode(' '));l.appendChild(b)}if(h)ex(p,h);else p.textContent=d;l.appendChild(p);"
+          "if(c){var m=new Image(128,72);m.src=c;m.alt='';m.loading='lazy';l.className='thumb';l.insertBefore(m,a)}o.appendChild(l)}"
           "function run(){var v=i.value.trim(),lv=v.toLowerCase(),my=++seq;while(o.firstChild)o.removeChild(o.firstChild);if(!v){n.textContent='';return}"
           "var ws=lv.split(/\\s+/),r=[],seen={};D.forEach(function(d){var h=(d.t+' '+d.d+' '+d.g).toLowerCase(),sc=0;for(var k=0;k<ws.length;k++){if(h.indexOf(ws[k])<0)return;if(d.t.toLowerCase().indexOf(ws[k])>=0)sc+=2;sc+=1}r.push([sc,d])});"
-          "r.sort(function(a,b){return b[0]-a[0]});r.forEach(function(x){seen[x[1].u]=1;add(x[1].u,x[1].t,x[1].d)});n.textContent=r.length?'':" + json.dumps(s["search_none"], ensure_ascii=False) + ";"
+          "r.sort(function(a,b){return b[0]-a[0]});r.forEach(function(x){seen[x[1].u]=1;add(x[1].u,x[1].t,x[1].d,x[1].k,'',x[1].i)});n.textContent=r.length?'':" + json.dumps(s["search_none"], ensure_ascii=False) + ";"
           "if(v.length<2)return;pf().then(function(m){return m&&my===seq?m.search(v):null}).then(function(q){return q&&my===seq?Promise.all(q.results.slice(0,24).map(function(x){return x.data()})):null}).then(function(ds){if(!ds||my!==seq)return;"
           "ds.forEach(function(d){if(seen[d.url])return;seen[d.url]=1;add(d.url,(d.meta&&d.meta.title)||d.url,'',K[d.meta&&d.meta.kind],d.excerpt)});if(o.firstChild)n.textContent=''}).catch(function(){})}"
           "i.value=g();fetch(" + json.dumps(PREFIX[lang] + "/search-index.json") + ").then(function(r){return r.json()}).then(function(d){D=d;run()});var tm;i.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,160)});i.addEventListener('focus',pf,{once:true});i.focus()})();")
