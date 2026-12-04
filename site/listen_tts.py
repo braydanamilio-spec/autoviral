@@ -97,6 +97,20 @@ def split(s, lang):
     return [r.strip() for r in res]
 
 
+def spoken_units(sents, txt):
+    """[(text to voice, [original sentences])]: split() also cuts inside "2.00" / "v1.5", so glue back pieces that touch in the
+    source text, and pieces with nothing to pronounce. The player's sentence count stays the same."""
+    flat = re.sub(r"\s+", " ", txt)
+    out = []
+    for s in sents:
+        if out and (not re.search(r"[^\W\d_]", s) and len(s) < 6 or re.search(r"\d\.$", out[-1][0]) and s[:1].isdigit() and out[-1][0] + s[:12] in flat):
+            glue = "" if out[-1][0] + s[:12] in flat else " "
+            out[-1] = (out[-1][0] + glue + s, out[-1][1] + [s])
+        else:
+            out.append((s, [s]))
+    return out
+
+
 def key(s):
     return re.sub(r"[\W_]+", "", s.lower())[:40]
 
@@ -296,7 +310,7 @@ def voice_page(page, lang, slug, outdir, cache, words):
         sents = split(txt, lang) if tag not in ("pre", "table") else [txt]
         if bi: parts.append(gaps[BLOCK_GAP]); t += BLOCK_GAP
         b = {"k": key(txt), "t": []}
-        for si, s in enumerate(sents):
+        for si, (s, orig) in enumerate(spoken_units(sents, txt)):
             if lang in LOCAL_LANG:
                 mp3, u = tts.synth(s, LOCAL_LANG[lang], "auto", cache, tier="volume", strict=True)   # strict: never a silent switch to another voice
             else:
@@ -309,7 +323,10 @@ def voice_page(page, lang, slug, outdir, cache, words):
             if ffdur(wav) < 0.15:     # trim ate a very short/quiet sentence: keep it untrimmed
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", "24000", "-ac", "1", wav], check=True)
             d = ffdur(wav); parts.append(wav); tmp.append(wav)
-            b["t"].append([round(t, 2), round(t + d, 2)]); t += d
+            total = sum(len(o) for o in orig) or 1
+            for o in orig:   # one clip may carry several of the player's sentences: share its time by length
+                part = d * len(o) / total
+                b["t"].append([round(t, 2), round(t + part, 2)]); t += part
         b["s"], b["e"] = b["t"][0][0], b["t"][-1][1]; meta.append(b)
     os.makedirs(outdir, exist_ok=True)
     lst = os.path.join(cache, "concat.txt")
