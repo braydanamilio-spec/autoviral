@@ -2,7 +2,7 @@
 """On-screen text gate for HyperFrames visuals (runs before render; exit 1 on any error).
 Usage: python3 hf_scenes/textcheck.py render/long/<slug>.<lang>.json [--dump out.json]
 Collects every string that will be drawn (script fields + hf_scenes/visuals overlay) and checks:
-  NFC form, stray apostrophes inside words (the 'sổ'nháp' class of bug), doubled spaces, space before punctuation
+  NFC form, stray apostrophes inside words (vi only: the 'sổ'nháp' class of bug; other languages use them), doubled spaces, space before punctuation
   (French spacing allowed), and for vi: every word is a well-formed Vietnamese syllable (one tone mark, on a vowel,
   valid onset/coda) or plain ASCII (code, names, units).
 --dump writes all strings for the language review step (prompts/qc-judge.md 'language' criterion: LLM/human judge)."""
@@ -60,7 +60,7 @@ def check(lang, items):
     errs = []
     for where, s in items:
         if unicodedata.normalize("NFC", s) != s: errs.append((where, s, "not NFC"))
-        if re.search(r"\w['’`´]\w", s) and lang != "fr": errs.append((where, s, "apostrophe inside a word"))
+        if lang == "vi" and re.search(r"\w['’`´]\w", s): errs.append((where, s, "apostrophe inside a word"))
         if "  " in s: errs.append((where, s, "double space"))
         if re.search(r"\s[,.]", s) or (lang != "fr" and re.search(r"\w\s[;:!?](\s|$)", s)): errs.append((where, s, "space before punctuation"))
         if lang == "vi":

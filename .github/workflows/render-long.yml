@@ -129,6 +129,7 @@ jobs:
         if: ${{ inputs.hf == 'true' && !matrix.hero && matrix.lang != 'hi' && matrix.lang != 'ja' }}
         with: { node-version: 22 }
       - name: HyperFrames visuals (opt-in, hf=true; full timeline from the real scene durations)
+        timeout-minutes: 45
         if: ${{ inputs.hf == 'true' && !matrix.hero && matrix.lang != 'hi' && matrix.lang != 'ja' }}
         env: { DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1" }
         run: |
@@ -197,10 +198,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "qc-post-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc, if-no-files-found: ignore, retention-days: 14 }
-  qc-draft:          # SILENT DRAFTS: report-only QC + contact sheet in the same run (visual/pacing matter; audio criteria fail by design). Never fails the run.
+  qc-draft:          # SILENT DRAFTS: report-only QC + contact sheet in the same run (visual/pacing matter; audio criteria fail by design). Scores never fail the run; a missing video or QC report does (fail closed).
     needs: [plan, render]
     if: ${{ !cancelled() && inputs.draft == 'true' && needs.plan.result == 'success' }}
-    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
@@ -209,27 +209,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - id: video      # missing when this video's render failed
-        continue-on-error: true
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4   # fails this job when this video's render failed
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
       - uses: ./.github/actions/apt
-        if: steps.video.outcome == 'success'
         with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng tesseract-ocr-spa tesseract-ocr-ind tesseract-ocr-hin tesseract-ocr-jpn fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0" }
       - name: QC (report only) + contact sheet
-        if: steps.video.outcome == 'success'
         run: |
           pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
           mkdir -p out/qc; v="out/long/$SLUG.$LANG_.mp4"
           ffmpeg -v error -i "$v" -vf "fps=1/4,scale=320:-2,tile=6x8:padding=4" -frames:v 1 -q:v 4 "out/qc/$SLUG.$LANG_.sheet.jpg" || true
           python3 scripts/qc_post.py "$v" --script "render/long/$SLUG.$LANG_.json" --json "out/qc/draft-$SLUG.$LANG_.json" > out/qc/report.txt 2>&1 || true
           cat out/qc/report.txt
-          test -s "out/qc/draft-$SLUG.$LANG_.json" || { echo "::warning::draft QC produced no report for $SLUG.$LANG_"; exit 0; }
+          test -s "out/qc/draft-$SLUG.$LANG_.json" || { echo "::error::draft QC produced no report for $SLUG.$LANG_"; cat out/qc/report.txt; exit 1; }
           # annotation: readable on the public run page without signing in (newlines as %0A)
           msg=$(head -c 3500 out/qc/report.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::notice title=Draft QC $SLUG.$LANG_::$msg"
       - uses: actions/upload-artifact@v4
-        if: steps.video.outcome == 'success'
+        if: always()
         with: { name: "qc-draft-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc, if-no-files-found: ignore, retention-days: 14 }
   qc-draft-record:   # scores into the review queue (item.qc.draft); short commit-only job under the shared queue lock
     needs: qc-draft
