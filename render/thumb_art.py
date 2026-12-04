@@ -211,7 +211,7 @@ def tok_spread(cv, b, lang, generic=False):
 
 
 def tok_price(cv, b, lang, generic=False):
-    hbars(cv, b, [(L(lang, "Token vào", "Input"), .2, "$3", CYAN), (L(lang, "Token ra", "Output"), 1.0, "$15", RED)])
+    hbars(cv, b, [(L(lang, "Token vào", "Input"), .2, "$2", CYAN), (L(lang, "Token ra", "Output"), 1.0, "$10", RED)])
 
 
 def tok_chips(cv, b, lang, generic=True):   # number-free: a line of text cut into pieces
