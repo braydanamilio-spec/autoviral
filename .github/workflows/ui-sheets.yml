@@ -4,7 +4,7 @@ name: ui-sheets
 on:
   push:
     branches: [main]
-    paths: ['tests/ui_sheets.py', '.github/workflows/ui-sheets.yml', 'site/static/style.css', 'site/art.py']
+    paths: ['tests/ui_sheets.py', '.github/workflows/ui-sheets.yml', 'site/static/style.css', 'site/art.py', 'site/build.py', 'site/home_v4.py']   # page HTML comes from these too
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: ui-sheets, cancel-in-progress: false }
