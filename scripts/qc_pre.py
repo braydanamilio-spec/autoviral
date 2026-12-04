@@ -174,6 +174,15 @@ def foreign_sentence(s, lang):
     return lang != "vi" and sum(1 for w in words if VI_LETTERS.search(w)) >= 4
 
 
+def match_tokens(t):
+    """Content tokens for "does the picture show what is said": 5-letter stems; character pairs for Japanese (no spaces)."""
+    t = (t or "").lower()
+    if langs.has_cjk(t):
+        runs = re.findall(r"[\u3040-\u30ff\u4e00-\u9fff]+|[a-z0-9]+", t)
+        return {r[i:i + 2] for r in runs if not r.isascii() for i in range(len(r) - 1)} | {r for r in runs if r.isascii() and (len(r) > 2 or r.isdigit())}
+    return {w[:5] for w in re.findall(langs.WORD, t) if (len(w) > 2 or w.isdigit()) and w not in STOPW}
+
+
 def load(path):
     S = json.load(open(path, encoding="utf-8"))
     if "chapters" in S:                              # long-form
@@ -314,6 +323,9 @@ def evaluate(path, hist_base=None, judge=None):
     c.add("first sentence lands within ~3 s (<= %.0f words)" % (w3 * 1.5), 4, 1 if 0 < nwords(first) <= w3 * 1.5 else max(0, 1 - (nwords(first) - w3 * 1.5) / 15), "%d words" % nwords(first))
     c.add("hook device (question / number / contradiction)", 5, min(1, hits / 2.0), "%d device(s)" % hits)
     c.add("first scene is visual-purposeful (title/stat with text)", 3, 1 if scenes and scenes[0].get("v") in ("title", "stat", "quote") and visible_text(scenes[0]).strip() else 0)
+    shown = len(match_tokens(visible_text(scenes[0]) + " " + ui_text(scenes[0])) & match_tokens(says[0])) if scenes else 0
+    c.add("first screen shows what the hook says (>=2 shared content words)", 5, shown / 2.0, "%d shared" % shown)
+    if shown < 2: fix("hook", "the first screen does not show the hook: put its subject / number on screen (%d shared words)" % shown)
     if not first: critical.append("no opening narration")
     elif nwords(first) > w3 * 1.5: fix("hook", "first sentence has %d words (~%.0fs): cut to <= %d words or split" % (nwords(first), nwords(first) / (w3 / 3), w3 * 1.5))
     if hits < 1: critical.append("no hook: the first two sentences have no question, number or contradiction")
@@ -338,7 +350,9 @@ def evaluate(path, hist_base=None, judge=None):
     tail_say = " ".join(says[-3:])
     if not ACTION_RE.search(tail_say): critical.append("no ending: the last scenes give the viewer nothing to do next")
     words_of = lambda t: {w.strip("。、！？") for w in (langs.split(t.lower()) if langs.has_cjk(t) else re.findall(langs.WORD, t.lower())) if (len(w) > 2 or w.isdigit()) and w not in STOPW}
-    if len(words_of(" ".join(says[:1])) & words_of(tail_say)) < 2: fix("structure", "ending does not answer the opening hook: call back its question / number")
+    back = len(words_of(" ".join(says[:1])) & words_of(tail_say))
+    c.add("ending answers the opening hook (>=2 shared words)", 3, back / 2.0, "%d shared" % back)
+    if back < 2: fix("structure", "ending does not answer the opening hook: call back its question / number")
     oc = S.get("outro") or {}
     if not all(str(oc.get(k, "")).strip() for k in ("takeaway", "action", "next")): critical.append("no end card text: add outro {takeaway, action, next}")
     if not (target[0] <= est_min <= target[1]): fix("structure", "estimated %.1f min, target %s" % (est_min, target))
@@ -415,6 +429,14 @@ def evaluate(path, hist_base=None, judge=None):
     c.add("known purpose-built templates", 1, 1 - len(unk) / max(1, nsc))
     diversity = len(set(sk)) / (7.0 if kind == "long" else 4.0)
     c.add("visual-type diversity", 2, min(1, diversity), "%d types" % len(set(sk)))
+    # picture matches narration: share of scenes whose screen shows at least one content word / number being said
+    pairs = [(i, match_tokens(visible_text(sc) + " " + ui_text(sc)), match_tokens(sc.get("say", ""))) for i, sc in enumerate(scenes)]
+    pairs = [p for p in pairs if p[1] and p[2]]
+    off = [i for i, a, b in pairs if not a & b]
+    share = 1 - len(off) / max(1, len(pairs))
+    c.add("on-screen content matches the narration", 6, (share - 0.6) / 0.35, "%.0f%% of scenes" % (share * 100))
+    if share < 0.6: critical.append("picture does not match narration in %d of %d scenes" % (len(off), len(pairs)))
+    elif off: fix("scene_purpose", "screen shares no word with the narration in scenes %s" % off[:10])
     # visual numbers should be spoken: a number shown but never said = disconnected visual
     mism = 0
     for sc in scenes:

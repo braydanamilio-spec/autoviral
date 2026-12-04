@@ -18,7 +18,7 @@ def good_script():
     chaps[-1]["scenes"][-1]["say"] = "Recap: try this checklist today. Next step: test it yourself."
     for ch in chaps[1:]:
         for s in ch["scenes"]:
-            s["say"] = " ".join(["Plain words make this idea clear and short."] * 7) + " Try it now."
+            s["say"] = qc_pre.visible_text(s) + ". " + " ".join(["Plain words make this idea clear and short."] * 4) + " Try it now."
     return {"outro": {"takeaway": "a", "action": "b", "next": "c"}, "lang": "en", "series": "AI STEP BY STEP", "ep": "LONG 9", "title": "Test", "thumb": {"line1": "A", "line2": "B", "badge": "?", "tag": "T"}, "format": "benchmark",
             "value_types": ["own_benchmark", "calculation", "comparison_table"], "disclosure": "AI-generated voice.",
             "sources": [{"url": "https://docs.anthropic.com/x", "verified": "2026-12-01", "claim": "a"}, {"url": "https://platform.openai.com/docs", "verified": "2026-12-01", "claim": "b"}, {"url": "https://arxiv.org/abs/1", "verified": "2026-12-01", "claim": "c"}],
@@ -65,6 +65,11 @@ class Pre(unittest.TestCase):
     def test_no_sources_is_critical(self):
         S = good_script(); S.pop("sources"); r = self.ev(S)
         self.assertTrue(any("sources" in c for c in r["critical"])); self.assertEqual(r["status"], "qc_failed")
+    def test_picture_not_matching_narration_blocks(self):
+        S = good_script()
+        for ch in S["chapters"][1:]:
+            for s in ch["scenes"]: s["say"] = "Zebras wander quietly outside."
+        self.assertTrue(any("picture does not match" in c for c in self.ev(S)["critical"]))
     def test_stock_and_banned(self):
         S = good_script(); S["chapters"][1]["scenes"][0]["stock"] = "pexels:ocean"; S["chapters"][1]["scenes"][1]["say"] += " This is a miracle."
         r = self.ev(S); self.assertTrue(any("stock" in c for c in r["critical"])); self.assertTrue(any("banned" in c for c in r["critical"]))
