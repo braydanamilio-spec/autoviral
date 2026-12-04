@@ -195,6 +195,67 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "qc-post-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc, if-no-files-found: ignore, retention-days: 14 }
+  qc-draft:          # SILENT DRAFTS: report-only QC + contact sheet in the same run (visual/pacing matter; audio criteria fail by design). Never fails the run.
+    needs: [plan, render]
+    if: ${{ !cancelled() && inputs.draft == 'true' && needs.plan.result == 'success' }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    env: { SLUG: "${{ matrix.slug }}", LANG_: "${{ matrix.lang }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - id: video      # missing when this video's render failed
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
+      - uses: ./.github/actions/apt
+        if: steps.video.outcome == 'success'
+        with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng" }
+      - name: QC (report only) + contact sheet
+        if: steps.video.outcome == 'success'
+        run: |
+          pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
+          mkdir -p out/qc; v="out/long/$SLUG.$LANG_.mp4"
+          ffmpeg -v error -i "$v" -vf "fps=1/4,scale=320:-2,tile=6x8:padding=4" -frames:v 1 -q:v 4 "out/qc/$SLUG.$LANG_.sheet.jpg" || true
+          python3 scripts/qc_post.py "$v" --script "render/long/$SLUG.$LANG_.json" --json "out/qc/draft-$SLUG.$LANG_.json" > out/qc/report.txt 2>&1 || true
+          cat out/qc/report.txt
+          test -s "out/qc/draft-$SLUG.$LANG_.json" || { echo "::warning::draft QC produced no report for $SLUG.$LANG_"; exit 0; }
+          # annotation: readable on the public run page without signing in (newlines as %0A)
+          msg=$(head -c 3500 out/qc/report.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=Draft QC $SLUG.$LANG_::$msg"
+      - uses: actions/upload-artifact@v4
+        if: steps.video.outcome == 'success'
+        with: { name: "qc-draft-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc, if-no-files-found: ignore, retention-days: 14 }
+  qc-draft-record:   # scores into the review queue (item.qc.draft); short commit-only job under the shared queue lock
+    needs: qc-draft
+    if: ${{ !cancelled() && inputs.draft == 'true' && github.ref == 'refs/heads/main' }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, actions: read }
+    concurrency: { group: review-data, cancel-in-progress: false, queue: max }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "qc-draft-*", path: "${{ runner.temp }}/qc" }
+      - name: Update the review queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/qc_draft.py --dir "$RUNNER_TEMP/qc" --run "$GITHUB_RUN_ID"
+            git add pipeline/data/review/videos.json
+            git diff --cached --quiet && { echo "nothing to record"; exit 0; }
+            git commit -qm "review: draft QC scores from run $GITHUB_RUN_ID"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i*5 + RANDOM % 10))
+          done
+          echo "::error::could not push videos.json"; exit 1
   store-drive:       # final videos only (never silent drafts): shared Lexkite Drive pool, Lexkite Library/AutoViral/<lang>/<slug>/ ; skips softly without LEXKITE_DRIVE_CLI_KEY
     needs: [plan, render, qc-post]
     if: ${{ always() && inputs.draft != 'true' && needs.render.result == 'success' && needs.qc-post.result == 'success' }}
