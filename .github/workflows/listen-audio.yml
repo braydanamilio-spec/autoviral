@@ -38,7 +38,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 350   # Qwen3 on CPU: some pt/de shards need more than 2 h
-    strategy: { fail-fast: false, max-parallel: 16, matrix: { include: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
+    strategy: { fail-fast: false, max-parallel: 10, matrix: { include: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
     env: { LANG_: '${{ matrix.lang }}', IDS: '${{ inputs.ids }}', TTS_NO_ELEVENLABS: '1', SITE_OUT: '${{ github.workspace }}/out/pub', SHARD: '${{ matrix.shard }}', ENGINE: '${{ inputs.engine }}', VOICE: '${{ inputs.voice }}', AB: '${{ inputs.ab }}' }
     steps:
       - uses: actions/checkout@v4
