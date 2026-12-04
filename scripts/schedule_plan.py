@@ -46,7 +46,7 @@ def approved_stock(items, reviews):
         p = RG.script_path(it)
         if not os.path.exists(p) or it.get("voiced_sha") != AD.sha(p):
             continue
-        if RG.approved_after(rv, "approved", it.get("voiced_at")):
+        if RG.approval(it, rv, it.get("voiced_at")):
             continue
         out.setdefault((it.get("lang"), it.get("kind") or "long"), []).append(it)
     return out

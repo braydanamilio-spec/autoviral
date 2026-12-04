@@ -14,6 +14,7 @@ Reviews come from Firestore (env REVIEW_FIREBASE_SA, read-only role) or --review
 import argparse, datetime, glob, json, os, re, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import auto_draft as AD
+import auto_gate as AUTO
 
 R = AD.ROOT
 PLAN = os.path.join(R, "pipeline/data/schedule/plan.json")
@@ -62,6 +63,14 @@ def approved_after(review, stage, since):
     return ""
 
 
+def approval(it, review, since):
+    """"" = the owner approved this voiced version, or the fail-closed automatic gate does (scripts/auto_gate.py, OFF by default)."""
+    why = approved_after(review, "approved", since)
+    if why and AUTO.allows(it, review):
+        return ""
+    return AUTO.veto(it, review) if it.get("hold") else why
+
+
 def voice_check(it, review):
     """"" = voice it now."""
     if it.get("stage") != "draft_silent":
@@ -78,7 +87,7 @@ def voice_check(it, review):
     if it.get("script_sha") != AD.sha(p):
         return "script changed since the draft: new draft + approval needed"
     why = approved_after(review, "visual_approved", it.get("drafted_at"))
-    if why:
+    if why and AUTO.may_voice(it, review):
         return why
     if it.get("voice_failed_at") and approved_after(review, "visual_approved", it["voice_failed_at"]):
         return "last voiced render failed: approve again to retry"
@@ -98,6 +107,8 @@ def uploads_today(items, now):
 
 
 def upload_check(it, review, plan, now):
+    if AUTO.stopped():
+        return "EMERGENCY STOP (config/auto_publish.json)"
     if it.get("upload"):
         return "already %s (never uploaded twice)" % it["upload"].get("state")
     if it.get("stage") not in ("final_review", "approved"):
@@ -110,7 +121,7 @@ def upload_check(it, review, plan, now):
         return "no record of the voiced script version"
     if it["voiced_sha"] != AD.sha(p):
         return "script changed since the voiced render: draft, approve and voice again"
-    why = approved_after(review, "approved", it.get("voiced_at"))
+    why = approval(it, review, it.get("voiced_at"))
     if why:
         return why
     if not slot_for(plan, it["id"], now):
@@ -146,6 +157,8 @@ def facebook_enabled():
 
 def facebook_check(it, review, now):
     """"" = post this video to the language's Page now. Only after the YouTube upload of the approved version."""
+    if AUTO.stopped():
+        return "EMERGENCY STOP (config/auto_publish.json)"
     if it.get("facebook"):
         return "already %s (never posted twice)" % it["facebook"].get("state")
     up = it.get("upload") or {}
@@ -272,7 +285,8 @@ def cmd_voice(a, reviews):
                 return False                      # redrafted meanwhile: this render is stale
             x["run_id"] = run
             x["run_url"] = "https://github.com/%s/actions/runs/%s" % (AD.REPO, run)
-            x.setdefault("qc", {})["post"] = {"score": q.get("score"), "pass": good, "critical": len(crit), "incomplete": q.get("incomplete", True)}
+            x.setdefault("qc", {})["post"] = {"score": q.get("score"), "pass": good, "critical": len(crit), "incomplete": q.get("incomplete", True),
+                                              "criteria": {k: round(v["score"] / v["max"], 3) for k, v in (q.get("criteria") or {}).items() if v.get("max")}}
             if good:
                 x.update(stage="final_review", voiced_sha=sha, voiced_at=AD.now())
                 x.pop("fixes", None); x.pop("voice_failed_at", None)

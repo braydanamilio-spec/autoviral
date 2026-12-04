@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""scripts/auto_gate.py must stay fail-closed."""
+import datetime, json, os, sys, unittest
+
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.join(R, "scripts"))
+import auto_gate as A
+
+NOW = datetime.datetime(2026, 12, 5, tzinfo=datetime.timezone.utc)
+ON = {"stop": False, "enabled": True, "owner_ok": "x", "private_test_ok": "x", "heard_languages": ["vi"], "source_max_age_days": 90}
+PRE = lambda p: {"score": 99, "pass": True, "critical": 0}
+
+
+def item(**kw):
+    it = {"id": "tokens.vi", "slug": "tokens", "lang": "vi", "kind": "long", "stage": "final_review", "title": "T",
+          "qc": {"post": {"score": 95, "pass": True, "critical": 0, "incomplete": False, "criteria": {k: 1.0 for k in A.MIN_SHARE}}}}
+    it["voiced_sha"] = A.AD.sha(A.script_path(it))
+    it.update(kw)
+    return it
+
+
+def why(it=None, c=ON, review=None, others=()):
+    it = it or item()
+    return A.reasons(it, review, [it] + list(others), c, NOW, PRE)
+
+
+class Gate(unittest.TestCase):
+    def test_all_proven(self):
+        self.assertEqual(why(), [])
+
+    def test_repo_default_is_off(self):
+        c = json.load(open(os.path.join(R, "config/auto_publish.json"), encoding="utf-8"))
+        self.assertFalse(A.enabled(c))
+        self.assertEqual((c["enabled"], c["owner_ok"], c["private_test_ok"], c["heard_languages"]), (False, None, None, []))
+
+    def test_switches(self):
+        for k, v in (("stop", True), ("stop", None), ("enabled", False), ("owner_ok", None), ("private_test_ok", None), ("heard_languages", [])):
+            self.assertTrue(why(c=dict(ON, **{k: v})), k)
+        self.assertTrue(A.stopped(A.config("/nonexistent")))
+
+    def test_blocks(self):
+        good = item()["qc"]["post"]
+        bad = [item(hold="x"), item(kind="short"), item(stage="draft_silent"), item(voiced_sha="old"), item(title=""), item(qc={}),
+               item(qc={"post": dict(good, incomplete=True)}), item(qc={"post": dict(good, score=91)}), item(qc={"post": dict(good, criteria={})}),
+               item(qc={"post": dict(good, criteria=dict(good["criteria"], sync=.5))})]
+        for it in bad:
+            self.assertTrue(why(it), it)
+        self.assertTrue(why(review={"fix": True, "stage": "final_review"}))
+        self.assertTrue(why(review={"stage": "rejected"}))
+        self.assertTrue(why(others=[{"id": "other", "title": "t", "upload": {"state": "uploaded"}}]))
+        self.assertTrue(A.reasons(item(), None, [], ON, NOW + datetime.timedelta(days=200), PRE))
+        self.assertTrue(A.reasons(item(), None, [], ON, NOW, lambda p: None))
+
+    def test_synthetic_flag_is_sent(self):
+        for f, s in (("scripts/yt_upload.py", '"containsSyntheticMedia": True'), ("scripts/gc_release.py", '"contains_synthetic_media": True')):
+            self.assertIn(s, open(os.path.join(R, f), encoding="utf-8").read())
+
+
+if __name__ == "__main__":
+    unittest.main()
