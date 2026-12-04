@@ -10,7 +10,7 @@ Returns the panel bbox actually used.
 Look references: Claude Code README hero image (github.com/anthropics/claude-code, captured in assets/shots/gh-claude-code-readme.png),
 macOS Terminal chrome, GitHub-dark syntax palette. Fonts: JetBrains Mono (OFL) for every terminal glyph, Inter (OFL) for UI labels.
 Glyphs missing from JetBrains Mono (record dot, tool-result elbow, spinner star) are drawn as shapes, never tofu."""
-import math, os, re
+import math, os, re, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from . import logos as LG
 
@@ -28,7 +28,18 @@ CC = dict(body=(24, 24, 27), orange=(217, 119, 87), text=(236, 236, 236), dim=(1
 LIGHTS = [(255, 95, 87), (254, 188, 46), (40, 200, 64)]
 
 
+def _script(size):
+    """hi/ja: JetBrains Mono and Inter have no Devanagari/Japanese glyphs (empty boxes) -> the renderer's script font."""
+    for n in ("render", "__main__"):
+        m = sys.modules.get(n)
+        if getattr(m, "SCRIPT", "latin") != "latin": return m.script_font(size)
+
+
 def mono(size, weight="Regular"):
+    return _script(size) or _jb(size, weight)
+
+
+def _jb(size, weight="Regular"):   # the bundled mono itself: prompt symbols (❯) are missing from the script fonts
     k = ("m", weight, int(size))
     if k not in _F:
         p = os.path.join(FONTS, f"JetBrainsMono-{weight}.ttf")
@@ -37,6 +48,8 @@ def mono(size, weight="Regular"):
 
 
 def sans(size, weight="SemiBold"):
+    f = _script(size)
+    if f: return f
     k = ("s", weight, int(size))
     if k not in _F:
         p = os.path.join(FONTS, "Inter.ttf")
@@ -165,7 +178,7 @@ def terminal(img, box, spec, p, a=1.0, reg=None, scale=None):
             if r.get("prompt"): d.text((x, y), r["prompt"], font=f, fill=TERM["dim"] + (255,)); x += _tw(f, r["prompt"])
             else:
                 d.text((x, y), cwd, font=fb, fill=TERM["path"] + (255,)); x += _tw(fb, cwd)
-                d.text((x, y), " ❯ ", font=fb, fill=TERM["prompt"] + (255,)); x += _tw(fb, " ❯ ")
+                d.text((x, y), " ❯ ", font=_jb(fb.size, "Bold"), fill=TERM["prompt"] + (255,)); x += _tw(fb, " ❯ ")
             left = n
             for tok, col in (_py_spans(r["cmd"]) if r.get("prompt", "").startswith(">>>") else _cmd_spans(r["cmd"])):
                 if left <= 0: break
@@ -181,7 +194,7 @@ def terminal(img, box, spec, p, a=1.0, reg=None, scale=None):
         lp = ([r.get("prompt") for r in rows if "cmd" in r] or [None])[-1]
         if lp: d.text((cx_, y), lp, font=f, fill=TERM["dim"] + (255,)); cur = (cx_ + _tw(f, lp), y)
         else:
-            x = cx_; d.text((x, y), cwd, font=fb, fill=TERM["path"] + (255,)); x += _tw(fb, cwd); d.text((x, y), " ❯ ", font=fb, fill=TERM["prompt"] + (255,)); cur = (x + _tw(fb, " ❯ "), y)
+            x = cx_; d.text((x, y), cwd, font=fb, fill=TERM["path"] + (255,)); x += _tw(fb, cwd); d.text((x, y), " ❯ ", font=_jb(fb.size, "Bold"), fill=TERM["prompt"] + (255,)); cur = (x + _tw(fb, " ❯ "), y)
     if cur:
         cw = f.getlength("M"); d.rectangle((cur[0], cur[1] + size * .08, cur[0] + cw, cur[1] + size * 1.12), fill=TERM["cursor"] + (220,))
     _composite(img, layer, xy, a)

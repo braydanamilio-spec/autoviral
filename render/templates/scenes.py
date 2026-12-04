@@ -1,7 +1,7 @@
 """New scene templates (9:16 and 16:9). install(R) returns {scene_type: painter}; R is the render module (helpers, theme colours,
 zones are read at call time so set_theme()/set_format() take effect). Every painter registers its element boxes with R.reg()
 so render.py --check can assert there are no overlaps / out-of-zone elements. Scene JSON schema: see docs/TEMPLATES.md."""
-import math
+import math, re
 
 
 def install(R):
@@ -14,6 +14,7 @@ def install(R):
 
     def lines_fit(d, text, size, maxw, maxh, k=1.22, minsize=20, mono=False):
         s = size
+        if R.SCRIPT != "latin": k = max(k, 1.36)   # Devanagari / CJK ink is taller than Latin: more leading
         while True:
             f = font(s, True, mono); ls = wrap(d, text, f, maxw); lh = int(s * k)
             if (len(ls) * lh <= maxh and all(tw(d, l, f)[0] <= maxw for l in ls)) or s <= minsize: return f, ls, lh
@@ -407,10 +408,14 @@ def install(R):
     # ---------- 17. counter (slot-machine digits) ----------
     def counter(d, sc, t, dur):
         x0, y0, x1, y1, cw, ch, land = rect(); s = sc["value"]; col = C[sc.get("color", "cyan")]; nd = sum(c.isdigit() for c in s); no = len(s) - nd
-        w = min(100, (cw - 20 - 10 * (len(s) - 1)) / (nd + .55 * no)); h = w * 1.45; total = sum(w if c.isdigit() else w * .55 for c in s) + 10 * (len(s) - 1)
+        w = min(100, (cw - 20 - 10 * (len(s) - 1)) / (nd + .55 * no)); parts = list(s); wid = lambda c: w if c.isdigit() else w * .55
+        if R.SCRIPT != "latin":   # full-width / shaped scripts: a word stays one run and takes its measured width
+            parts = re.findall(r"\d|\D+", s); wid = lambda c: w if c.isdigit() else max(w * .55, tw(d, c, font(int(w * .7), True, True))[0] * 1.08 + 8)
+            while w > 30 and sum(map(wid, parts)) + 10 * (len(parts) - 1) > cw - 20: w -= 2
+        h = w * 1.45; total = sum(map(wid, parts)) + 10 * (len(parts) - 1)
         x = (x0 + x1) / 2 - total / 2; ty = y0 + 20 if not land else y0 + 40
-        for i, c in enumerate(s):
-            cw_ = w if c.isdigit() else w * .55; settled = t > .35 + i * .12
+        for i, c in enumerate(parts):
+            cw_ = wid(c); settled = t > .35 + i * .12
             if c.isdigit():
                 ch_ = c if settled else str((int(c) + int(t * 24) + i) % 10)
                 box(d, x, ty, x + cw_, ty + h, col, 1, fill=R.PANEL, r=12, name=f"ct:b{i}")
@@ -425,7 +430,7 @@ def install(R):
     def chat(d, sc, t, dur):
         x0, y0, x1, y1, cw, ch, land = rect(); msgs = sc["msgs"]; show = sc.get("show", len(msgs)); size = 34; bw = min(cw * .72, 760)
         while True:
-            f = font(size, True); lh = int(size * 1.22); ls_ = [wrap(d, m["text"], f, bw - 40) for m in msgs]; hs = [28 + lh * len(l) for l in ls_]
+            f = font(size, True); lh = int(size * (1.22 if R.SCRIPT == "latin" else 1.36)); ls_ = [wrap(d, m["text"], f, bw - 40) for m in msgs]; hs = [28 + lh * len(l) for l in ls_]
             if sum(hs) + 22 * (len(msgs) - 1) <= ch or size <= 22: break
             size -= 2
         y = y0

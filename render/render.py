@@ -319,6 +319,7 @@ def kara_chunks(sc):
     for u in units:   # a word and the punctuation glued to it are ONE item (drawn/popped together)
         its = u["items"]; u["w"] = "".join(i["w"] for i in its); u["t0"] = its[0]["t0"]; u["t1"] = its[-1]["t1"]
         u["items"] = [dict(w=u["w"], hl=any(i["hl"] for i in its), glue=False, t0=u["t0"], t1=u["t1"])]
+    if SCRIPT == "jpan": units = [p for u in units for p in _cjk_units(u)]
     chunks, cur = [], []
     def n_chars(us): return sum(len(u["w"]) for u in us) + max(0, len(us) - 1)
     for i, u in enumerate(units):
@@ -330,6 +331,22 @@ def kara_chunks(sc):
         else: chunks.append(cur)
     return chunks
 
+CJK_UNIT = 8   # Japanese has no spaces: longest run kept as one caption unit (full-width glyphs, <= 580 px at 68 px)
+def _cjk_units(u):
+    """Split a spaceless Japanese unit into phrase-sized units (langs.split, long runs halved); its time is shared by character count."""
+    if not langs.has_cjk(u["w"]): return [u]
+    parts = []
+    for p in langs.split(u["w"]):
+        n = -(-len(p) // CJK_UNIT); k = -(-len(p) // n); parts += [p[i:i + k] for i in range(0, len(p), k)]
+    t, per, out = u["t0"], (u["t1"] - u["t0"]) / max(1, sum(map(len, parts))), []
+    for p in parts:
+        t1 = t + per * len(p); out.append({"w": p, "t0": t, "t1": t1, "items": [dict(u["items"][0], w=p, t0=t, t1=t1)]}); t = t1
+    return out
+
+def _usp(a, b, sp):
+    """Gap between caption units: none between Japanese neighbours."""
+    return sp if SCRIPT != "jpan" or langs.space(a["w"], b["w"]) else 0.0
+
 def kara_layout(chunk, scale=1.0):
     """Lay a chunk out (<= 2 lines, centred slightly left of the platform buttons). Returns (size, lines=[[(item, x, w)]], y0, line_h, boxes)."""
     maxw = W - 2 * MX - 60; cx = W / 2 - 18
@@ -337,17 +354,21 @@ def kara_layout(chunk, scale=1.0):
         f = kfont(sz); sp = f.getlength(" ") + 12; lines = [[]]; lw = 0.0
         for u in chunk:
             uw = sum(f.getlength(kupper(i["w"])) for i in u["items"])
-            if lines[-1] and lw + sp + uw > maxw: lines.append([]); lw = 0.0
-            lines[-1].append(u); lw += uw + (sp if len(lines[-1]) > 1 else 0)
+            gap = _usp(lines[-1][-1], u, sp) if lines[-1] else 0.0
+            if lines[-1] and lw + gap + uw > maxw: lines.append([]); lw = gap = 0.0
+            lines[-1].append(u); lw += uw + gap
         zh = ZONES["sub"][3] - ZONES["sub"][1]
-        if len(lines) <= 2 and lw <= maxw and len(lines) * sz * 1.08 <= zh - 6: break
-    sz = int(sz * scale); f = kfont(sz); sp = f.getlength(" ") + 12; lh = int(sz * 1.08); zone = ZONES["sub"]; y0 = (zone[1] + zone[3]) / 2 - (lh * len(lines)) / 2; out = []; boxes = []
+        lk = 1.08 if SCRIPT == "latin" else 1.3   # tall scripts: more leading so the two line boxes never touch
+        fits = SCRIPT == "latin" or all(sum(f.getlength(kupper(i["w"])) for i in u["items"]) <= maxw for u in chunk)
+        if len(lines) <= 2 and lw <= maxw and fits and len(lines) * sz * lk <= zh - 6: break
+    sz = int(sz * scale); f = kfont(sz); sp = f.getlength(" ") + 12; lh = int(sz * (1.08 if SCRIPT == "latin" else 1.3)); zone = ZONES["sub"]; y0 = (zone[1] + zone[3]) / 2 - (lh * len(lines)) / 2; out = []; boxes = []
     for li, ln in enumerate(lines):
-        w = sum(sum(f.getlength(kupper(i["w"])) for i in u["items"]) for u in ln) + sp * (len(ln) - 1); x = cx - w / 2; row = []
-        for u in ln:
+        gaps = [_usp(a, b, sp) for a, b in zip(ln, ln[1:])] + [0.0]
+        w = sum(sum(f.getlength(kupper(i["w"])) for i in u["items"]) for u in ln) + sum(gaps); x = cx - w / 2; row = []
+        for u, gap in zip(ln, gaps):
             for it in u["items"]: iw = f.getlength(kupper(it["w"])); row.append((it, x, iw)); x += iw
-            x += sp
-        out.append(row); boxes.append((cx - w / 2 - 8, y0 + li * lh - 4, cx + w / 2 + 8, y0 + li * lh + lh + 4))
+            x += gap
+        out.append(row); pad = 4 if SCRIPT == "latin" else -2; boxes.append((cx - w / 2 - 8, y0 + li * lh - pad, cx + w / 2 + 8, y0 + li * lh + lh + pad))
     return sz, out, y0, lh, boxes
 
 def _outback(x, k=1.70158): x = max(0.0, min(1.0, x)); return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2
@@ -626,7 +647,8 @@ def p_next(d, sc, t, dur):
     text_c(d, sc["title"], 250, sf, C["yellow"], 1, name="next:title")
     ff = font(38, True)
     ls = wrap(d, sc["hint"], ff, W - 70 - 24 - 170)
-    h = 60 + 48 * len(ls); y0 = 380
+    nl = 48 if SCRIPT == "latin" else 56
+    h = 60 + nl * len(ls); y0 = 380
     a = ease(t * 3)
     box(d, 70, y0, W - 70, y0 + h, C["cyan"], a, fill=C["cyan"], r=20, name="next:card", ticks=True)
     # play-arrow icon
@@ -634,7 +656,7 @@ def p_next(d, sc, t, dur):
     d.polygon([(ix - 14, iy - 22), (ix - 14, iy + 22), (ix + 24, iy)], fill=mix(C["cyan"], a))
     reg("next:icon", (ix - 14, iy - 22, ix + 24, iy + 22), "next:card")
     yy = y0 + 30
-    for i, l in enumerate(ls): text_c(d, l, yy, ff, C["white"], a, glow=False, x=170, name=f"next:h{i}", parent="next:card"); yy += 48
+    for i, l in enumerate(ls): text_c(d, l, yy, ff, C["white"], a, glow=False, x=170, name=f"next:h{i}", parent="next:card"); yy += nl
     ty = y0 + h + 70
     for i in range(4):
         aa = ease((t - .5 - i * .2) * 3); x0 = 105 + i * 125
@@ -917,11 +939,13 @@ def cli_check(paths):
     for fmt, faces in (("9:16", ["sans", "serif", "round", "mono"]), ("16:9", ["sans", "mono"])):
         for face in faces:
             apply_style(dict(theme=FACE_THEMES[face], motion="pop", format=fmt, music=None))
-            for p, _ in scripts:
+            for p, raw in scripts:
+                apply_style(dict(theme=FACE_THEMES[face], motion="pop", format=fmt, music=None, lang=raw.get("lang") if langs.script(raw.get("lang")) != "latin" else None))   # hi/ja: measure with the script font the render uses
                 S = load_script(p, dict(hook="hook")); tag = f"{os.path.basename(p)}|{fmt}|{face}"; n += check_scenes(tag, S, S["scenes"], errs)
                 if fmt == "9:16" and SUBCFG["karaoke"]: errs += sub_issues(S, tag)
                 for hk in (("hookq", "shock") if S["scenes"][0]["v"] == "hook" else ()):
                     h = dict(S["scenes"][0], v=hk); n += check_scenes(tag + f"|{hk}", S, [h], errs)
+            apply_style(dict(theme=FACE_THEMES[face], motion="pop", format=fmt, music=None))
             for typ, lst in SAMPLES.items():
                 S = sample_script(lst); n += check_scenes(f"sample:{typ}|{fmt}|{face}", S, lst, errs)
     apply_style(dict(theme="neon", motion="smooth", format="9:16", music=None))
