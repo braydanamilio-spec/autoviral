@@ -1140,14 +1140,13 @@ def picture(base, stem, widths, w, h, alt, sizes, eager=False):
             % (ss("avif"), sizes, base, stem, big, ss("webp"), sizes, w, h, esc(alt), 'fetchpriority="high"' if eager else 'loading="lazy"'))
 
 
-def shot_fig(gm, n, cap_word):
+def shot_fig(gm, n, cap_word, lang):
     sh = next((x for x in gm["shots"] if x["n"] == n), None)
     if not sh:
         return ""
     w = sh["widths"][-1]
     h = round(sh["h"] * w / sh["w"])
-    d = gm["captured"].split("-")
-    cap = '%s &middot; %s: <a href="%s" rel="noopener" target="_blank">%s</a>, %s/%s/%s' % (esc(sh["alt"]), esc(cap_word), esc(sh["url"]), esc(sh["src"]), d[2], d[1], d[0])
+    cap = '%s &middot; %s: <a href="%s" rel="noopener" target="_blank">%s</a>, %s' % (esc(sh["alt"]), esc(cap_word), esc(sh["url"]), esc(sh["src"]), time_tag(gm["captured"][:10], lang))
     return '<figure class="fig shot">%s<figcaption>%s</figcaption></figure>' % (
         picture(gm["base"], "shot-%d" % n, sh["widths"], w, h, sh["alt"], "(max-width:760px) 100vw, 720px"), cap)
 
@@ -1257,6 +1256,29 @@ def short_date(d, lang):
     if lang not in mons:
         return "%d/%d" % (int(dd), int(m))
     return "%d %s" % (int(dd), mons[lang][int(m) - 1]) if lang != "de" else "%d. %s" % (int(dd), mons["de"][int(m) - 1])
+
+
+def long_date(d, lang):
+    """visible date in the page's own convention (machine-readable ISO stays in datetime= and JSON-LD)"""
+    y, m, dd = (int(x) for x in d.split("-"))
+    if lang == "en":
+        return "%s, %d" % (short_date(d, lang), y)
+    if lang in ("ja", "zh"):
+        return "%d年%d月%d日" % (y, m, dd)
+    if lang == "ko":
+        return "%d년 %d월 %d일" % (y, m, dd)
+    if lang == "vi":
+        return "%02d/%02d/%d" % (dd, m, y)
+    full = {"hi": "जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्तूबर नवंबर दिसंबर",
+            "ar": "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر",
+            "th": "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค."}
+    if lang in full:
+        return "%d %s %d" % (dd, full[lang].split()[m - 1], y + 543 if lang == "th" else y)
+    return "%s %d" % (short_date(d, lang), y)
+
+
+def time_tag(d, lang):
+    return '<time datetime="%s">%s</time>' % (d, esc(long_date(d, lang)))
 
 
 _COVERS = {}
@@ -1659,7 +1681,7 @@ ART_JS = ("(function(){var d=document.querySelector('details.toc');if(d&&innerWi
           "(function(){var b=document.querySelector('.share');if(!b)return;var u=b.dataset.url,t=b.dataset.title,sh=b.querySelector('[data-share]');if(navigator.share){sh.hidden=false;sh.onclick=function(){navigator.share({title:t,url:u}).catch(function(){})}}"
           "function ok(x){var o=x.textContent;x.textContent=x.dataset.ok;setTimeout(function(){x.textContent=o},1600)}"
           "function cp(s,x){if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){ok(x)}).catch(function(){})}"
-          "b.querySelector('[data-copy]').onclick=function(){cp(u,this)};var m=b.querySelector('[data-md]');m.onclick=function(){var x=this;fetch(x.dataset.md).then(function(r){return r.text()}).then(function(s){cp(s,x)})}})();")
+          "var d=b.querySelector('details');document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});b.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});b.querySelector('[data-copy]').onclick=function(){cp(u,this)};var m=b.querySelector('[data-md]');m.onclick=function(){var x=this;fetch(x.dataset.md).then(function(r){return r.text()}).then(function(s){cp(s,x)})}})();")
 
 
 def hero_banner(lang, a, color):
@@ -1736,7 +1758,7 @@ def build_article(lang, a):
             marks.append((h2[min(2, len(h2) - 1)], "{{fig2}}"))
     if gm:
         for sh in gm["shots"]:
-            figs["{{shot%d}}" % sh["n"]] = shot_fig(gm, sh["n"], a.get("shot_cap") or "Screenshot")
+            figs["{{shot%d}}" % sh["n"]] = shot_fig(gm, sh["n"], a.get("shot_cap") or "Screenshot", lang)
     if take_i is not None and bullets and not gm:
         f3, sz3 = svg_take(take_title, [plain(b) for b in bullets], color, "take")
         f3v, sz3v = svg_take(take_title, [plain(b) for b in bullets], color, "take", 360)
@@ -1793,9 +1815,9 @@ def build_article(lang, a):
     cat = CATS[tx["category"]]
     cat_url = "%s/topics/%s/" % (PREFIX[lang], tx["category"])
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_guides"], PREFIX[lang] + "/guides/"), (cat[lang], cat_url), (a["title"], a["url"])]
-    tags_html = '<ul class="tagrow"><li><a href="%s">%s</a></li>%s</ul>' % (cat_url, esc(cat[lang]), "".join(
+    tags_html = '<ul class="tagrow">%s</ul>' % "".join(
         '<li><a href="%s">#%s</a></li>' % (tag_url(lang, t), esc(tag_label(lang, t))) if len(tag_ids(lang, t)) >= 2 else "<li><span>#%s</span></li>" % esc(tag_label(lang, t))
-        for t in tx["tagkeys"]))
+        for t in tx["tagkeys"])
     ver = tx.get("verified", a.get("updated", a["date"]))
     img = og_image(lang, a["slug"], a["title"], cat[lang], color, article=a)
     if gm:
@@ -1810,21 +1832,24 @@ def build_article(lang, a):
     write(md_url, "# %s\n\n> %s\n\n%s\n\n---\n%s · %s%s\n" % (a["title"], a["description"], re.sub(r"\]\((/[^)]*)\)", lambda m: "](%s%s)" % (BASE, m.group(1)), re.sub(r"\n\{\{shot\d+\}\}\n", "\n", a["body"])), SITE, BASE, a["url"]))
     canon = BASE + a["url"]
     q = urllib.parse.quote
-    share = ('<div class="share" data-url="%s" data-title="%s" role="group" aria-label="%s"><button type="button" class="btn sm" data-share hidden>%s</button>'
-             '<button type="button" class="btn sm" data-copy data-ok="%s">%s</button>'
-             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://twitter.com/intent/tweet?url=%s&amp;text=%s">X</a>'
-             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=%s">LinkedIn</a>'
-             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://wa.me/?text=%s">WhatsApp</a>'
-             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://www.reddit.com/submit?url=%s&amp;title=%s">Reddit</a>'
-             '<a class="btn sm" rel="noopener nofollow" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=%s">Facebook</a>'
-             '<button type="button" class="btn sm" data-md="%s" data-ok="%s">%s</button></div>'
-             % (esc(canon), esc(a["title"]), esc(s["share"]), esc(s["share"]), esc(s["copied"]), esc(s["copy_link"]), q(canon, safe=""), q(a["title"], safe=""), q(canon, safe=""),
-                q(a["title"] + " " + canon, safe=""), q(canon, safe=""), q(a["title"], safe=""), q(canon, safe=""), md_url, esc(s["copied"]), esc(s["copy_md"])))
-    head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s%s</div>'
-            % (crumbs_html(crumbs), tx["category"], esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), a["date"],
-               esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share, "" if gm else (cover_img(a, lang, "hero-img cover", eager=True) or hero_banner(lang, a, color))))
-    body = ('%s<div class="art"><article class="post%s">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
-            % (head, " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
+    link = '<a class="btn sm" rel="noopener nofollow" target="_blank" href="%s">%s</a>'
+    cu, tt = q(canon, safe=""), q(a["title"], safe="")
+    menu = "".join(link % (h, n) for n, h in (
+        ("X", "https://twitter.com/intent/tweet?url=%s&amp;text=%s" % (cu, tt)),
+        ("LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=%s" % cu),
+        ("WhatsApp", "https://wa.me/?text=%s" % q(a["title"] + " " + canon, safe="")),
+        ("Reddit", "https://www.reddit.com/submit?url=%s&amp;title=%s" % (cu, tt)),
+        ("Facebook", "https://www.facebook.com/sharer/sharer.php?u=%s" % cu)))
+    share = ('<div class="share" data-url="%s" data-title="%s" role="group" aria-label="%s"><details class="smore"><summary class="btn sm">%s</summary>'
+             '<div class="smenu"><button type="button" class="btn sm" data-share hidden>%s …</button>%s<button type="button" class="btn sm" data-md="%s" data-ok="%s">%s</button></div></details>'
+             '<button type="button" class="btn sm" data-copy data-ok="%s">%s</button></div>'
+             % (esc(canon), esc(a["title"]), esc(s["share"]), esc(s["share"]), esc(s["share"]), menu, md_url, esc(s["copied"]), esc(s["copy_md"]), esc(s["copied"]), esc(s["copy_link"])))
+    hero = "" if gm else (cover_img(a, lang, "hero-img cover", eager=True) or hero_banner(lang, a, color))
+    head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s</div>'
+            % (crumbs_html(crumbs), tx["category"], esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), time_tag(a["date"], lang),
+               esc(s["verified"]), time_tag(ver, lang), mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share))
+    body = ('%s<div class="art">%s<article class="post%s">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
+            % (head, '<div class="art-hero">%s</div>' % hero if hero else "", " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],
               "datePublished": a["date"], "dateModified": max(a["date"], a.get("updated", ""), ver), "mainEntityOfPage": {"@type": "WebPage", "@id": BASE + a["url"]},
               "image": [img if (img or "").startswith("https://") else BASE + (img or "/android-chrome-512x512.png")], "articleSection": cat[lang], "keywords": ", ".join(tag_label(lang, t) for t in tx["tagkeys"]),
@@ -1870,8 +1895,8 @@ def build_page(lang, p):
     toc = ('<details class="toc" open><summary>%s</summary><ol>%s</ol></details>' % (esc(s["toc"]), "".join('<li><a href="#%s">%s</a></li>' % (i, esc(t)) for t, i in h2))) if len(h2) >= 3 else ""
     legal_meta = ""
     if p.get("effective"):
-        legal_meta = '<p class="meta">%s: <time datetime="%s">%s</time> · %s: <time datetime="%s">%s</time></p>' % (
-            esc(s["effective"]), p["effective"], p["effective"], esc(s["last_updated"]), p.get("updated", p["effective"]), p.get("updated", p["effective"]))
+        legal_meta = '<p class="meta">%s: %s · %s: %s</p>' % (
+            esc(s["effective"]), time_tag(p["effective"], lang), esc(s["last_updated"]), time_tag(p.get("updated", p["effective"]), lang))
     top = ""
     facts = ('<ul class="facts">%s</ul>' % "".join('<li><b>%d</b><span>%s</span></li>' % (n, esc(s[k])) for n, k in
              ((15, "mk_langs"), (len(DATA[lang]["article"]), "mk_guides"), (len(DATA[lang]["resource"]), "mk_res"))))
