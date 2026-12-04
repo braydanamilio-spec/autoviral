@@ -70,8 +70,10 @@ def chart(sc, sid, t0):
     for i, r in enumerate(rows):
         y = Y0 + i * (rh + gap); col = PAL[i % len(PAL)]
         mark = brand_logo(r["brand"]) if r.get("brand") and brand_logo(r["brand"]) else ((f'<span class="ch-ico" style="border-color:{col};color:{col}">' + icon(r["icon"], 40, col) + '</span>') if r.get("icon") else f'<span class="ch-dot" style="background:{col}"></span>')
+        room = (X0 - 20) - 130 - (98 if r.get("icon") or r.get("brand") else 44)   # label column ends before the bar track
+        lf = tfit(r["label"], 50 if n <= 3 else 40, room)
         h += (f'<div class="ch-lab" data-t="{beat(sc, i, .3 + i * step, .3 + i * step) - .3:.2f}" style="top:{y:.0f}px;height:{rh:.0f}px">{mark}'
-              f'<span><b style="color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><em class="chs">{e(r.get("sub", ""))}</em></span></div>'
+              f'<span><b style="font-size:{lf}px;color:{BRAND_COLORS.get(r.get("brand"), "#e6edf7")}">{e(r["label"])}</b><em class="chs">{e(r.get("sub", ""))}</em></span></div>'
               f'<div class="ch-track" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;width:{X1 - X0}px"></div>'
               f'<div class="ch-bar" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-w="{(X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0}px;background:linear-gradient(90deg,{dark(col, .45)},{dark(col, .65)});box-shadow:inset 0 0 0 3px {col}"></div>'
               f'<div class="ch-val" data-t="{beat(sc, i, .3 + i * step, .3 + i * step):.2f}" data-v="{r["value"]}" data-x="{X0 + (X1 - X0) * r["value"] / vmax:.0f}" style="top:{y + rh * .2:.0f}px;height:{rh * .6:.0f}px;left:{X0 + 18}px;color:{col};opacity:0">0</div>')
@@ -341,7 +343,7 @@ CSS += """
 .chip.sm{padding:2px 16px;min-width:70px}.chip.sm b{font-size:36px;line-height:1.05}.chip.sm i{font-size:32px;line-height:1.05;margin-top:0}
 .dn{position:absolute;left:170px;top:230px;width:600px;height:600px}.dn-c{position:absolute;left:170px;top:230px;width:600px;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .dn-c b{font:900 110px BVP,sans-serif}.dn-c span{font:700 30px BVP,sans-serif;color:#7c8aa8}
-.lg{position:absolute;left:880px;right:110px;top:300px;display:flex;flex-direction:column;gap:30px}.lgi{display:flex;align-items:center;gap:24px;font:700 46px BVP,sans-serif}
+.lg{position:absolute;left:880px;right:110px;top:300px;height:370px;display:flex;flex-direction:column;justify-content:center;gap:30px}.lgi{display:flex;align-items:center;gap:24px;font:700 46px BVP,sans-serif}
 .lgi i{width:36px;height:36px;border-radius:10px;display:block;flex:0 0 36px}.lgi span{flex:1}.lgi b{font:900 56px BVP,sans-serif}
 .dn-cap{position:absolute;left:880px;right:110px;top:690px;font:800 40px/1.3 BVP,sans-serif;color:#facc15}
 .ln-svg{position:absolute;inset:0;width:1920px;height:1080px}.ax{font:700 36px PlexMono,monospace;fill:#9aa8c4}.lab{font:800 38px BVP,sans-serif}

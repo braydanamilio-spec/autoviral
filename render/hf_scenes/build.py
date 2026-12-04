@@ -107,13 +107,13 @@ html,body{margin:0;background:#0a0e1a}
 .rib{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:16px}.rib i{width:70px;height:30px;border:2px solid;border-radius:8px;display:block}
 .t{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:800;font-size:62px;line-height:1.15;color:#facc15}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
-.chk{position:absolute;left:0;right:0;top:330px;text-align:center;font:800 46px BVP,sans-serif;letter-spacing:4px}
-.cht{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
+.chk{position:absolute;left:0;right:0;top:420px;text-align:center;font:800 46px BVP,sans-serif;letter-spacing:4px}
+.cht{position:absolute;left:0;right:0;top:480px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
 .dots{position:absolute;left:0;right:0;top:726px;display:flex;justify-content:center;gap:18px}
 .rmap{position:absolute;left:100px;right:100px;top:128px;display:flex;gap:18px;align-items:stretch}
 .rnode{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 12px 20px;border-radius:20px;border:3px solid #1f2d4d;background:#0b1122}.rnode>*{opacity:.55}
 .rnode b{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0b1122;background:#5a6987}
-.rnode span{font:700 34px/1.15 BVP,sans-serif;color:#9aa8c4;text-align:center;text-wrap:balance}
+.rnode span{font:700 30px/1.15 BVP,sans-serif;color:#9aa8c4;text-align:center;text-wrap:balance}
 .rnode.done>*{opacity:.85}.rnode.done b{background:var(--c)}
 .rnode.now>*{opacity:1}.rnode.now{border-color:var(--c);box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}.rnode.now b{background:var(--c)}.rnode.now span{color:#e6edf7}.dots i{width:60px;height:40px;border-radius:14px;display:block}
 .qcard{position:absolute;left:170px;right:170px;top:230px;height:580px;border:4px solid #facc15;border-radius:34px;background:linear-gradient(160deg,#facc1522,#0c1426 55%);box-shadow:0 0 60px #facc1522}
