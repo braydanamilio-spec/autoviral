@@ -111,13 +111,29 @@ def plain(s):
     return re.sub(r"[*_]", "", s)
 
 
+IMG_LINE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")
+
+
+def img_figure(alt, src):
+    """a block-level markdown image "![alt|caption](src)" -> figure with fixed width/height (no layout shift)"""
+    alt, _, cap = alt.partition("|")
+    size = ""
+    f = os.path.join(ROOT, "static", "resources", os.path.basename(src))
+    if src.startswith("/img/resources/") and os.path.exists(f):
+        m = re.search(r'viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"', open(f, encoding="utf-8").read(2000))
+        if m:
+            size = ' width="%d" height="%d"' % (float(m.group(1)), float(m.group(2)))
+    return '<figure class="fig"><img src="%s"%s alt="%s" loading="lazy" decoding="async">%s</figure>' % (
+        esc(src), size, esc(alt), "<figcaption>%s</figcaption>" % inline(cap) if cap else "")
+
+
 def md(text, raw_hooks=None):
     """Return (html, headings[(level, text, id)])."""
     raw_hooks = raw_hooks or {}
     lines = text.split("\n")
     out, heads, i = [], [], 0
     used = set()
-    blockstart = re.compile(r"^(#{2,4}\s|```|>|\s*[-*]\s+|\s*\d+\.\s+|\||---+\s*$|\{\{)")
+    blockstart = re.compile(r"^(#{2,4}\s|```|>|\s*[-*]\s+|\s*\d+\.\s+|\||!\[|---+\s*$|\{\{)")
     while i < len(lines):
         ln = lines[i]
         if not ln.strip():
@@ -126,6 +142,9 @@ def md(text, raw_hooks=None):
         st = ln.strip()
         if st in raw_hooks:
             out.append(raw_hooks[st]); i += 1; continue
+        im = IMG_LINE.match(st)
+        if im:
+            out.append(img_figure(*im.groups())); i += 1; continue
         if ln.startswith("```"):
             buf, i = [], i + 1
             while i < len(lines) and not lines[i].startswith("```"):
@@ -434,8 +453,8 @@ def listen_asset(lang):
 LISTEN_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>'
 LISTEN_LOADER = ("(function(){var b=document.querySelector('[data-listen-btn]'),S=window.speechSynthesis,A=b&&b.getAttribute('data-audio');if(!b||document.documentElement.classList.contains('embed')||(!A&&(!S||!window.SpeechSynthesisUtterance)))return;"
     "var L=(document.documentElement.lang||'en').toLowerCase().split('-')[0],res=false,ld=0;"
-    "function ok(){if(A){b.hidden=false;return}var v=S.getVoices();if(!v.length)return;var has=v.some(function(x){return (x.lang||'').toLowerCase().replace('_','-').split('-')[0]===L&&/natural|neural|online|google/i.test(x.name)});b.hidden=false;"
-    "if(!has){b.disabled=true;b.setAttribute('aria-disabled','true');b.querySelector('.ls-dur').textContent='\u00b7 '+b.getAttribute('data-soon')}else{b.disabled=false;b.removeAttribute('aria-disabled');b.removeAttribute('title')}}"
+    "function ok(){if(A){b.hidden=false;return}var v=S.getVoices();if(!v.length)return;var has=v.some(function(x){return (x.lang||'').toLowerCase().replace('_','-').split('-')[0]===L&&/natural|neural|online|google/i.test(x.name)});"
+    "b.hidden=!has}"
     "ok();if(S&&'onvoiceschanged' in S)S.addEventListener('voiceschanged',ok);"
     "try{var p=(localStorage.getItem('listen:pos:'+location.pathname)||'').split('|'),sec=parseInt(p[1],10);if(parseInt(p[0],10)>0&&sec>0){res=true;"
     "b.querySelector('.ls-dur').textContent='\u00b7 '+b.getAttribute('data-res').replace('{t}',Math.floor(sec/60)+':'+('0'+sec%60).slice(-2))}}catch(e){}"
@@ -493,8 +512,8 @@ def listen_button(lang, text_html, ag=None):
     st = LISTEN_STR.get(lang, LISTEN_STR["en"])
     mins = max(1, round(ag[2] / 60)) if ag else listen_minutes(lang, text_html)
     extra = ' data-audio="%s" data-timing="%s"' % (esc(ag[0]), esc(ag[1])) if ag else ""
-    btn = ('<button class="btn listen" type="button" data-listen-btn hidden data-src="%s"%s data-nov="%s" data-soon="%s" data-res="%s">%s<span class="ls-lab">%s</span><span class="ls-dur">\u00b7 %s</span></button>'
-           % (listen_asset(lang), extra, esc(st["no_voice"]), esc(st["soon"]), esc(st["resume"]), LISTEN_ICON, esc(st["listen"]), esc(st["min"].replace("{n}", str(mins)))))
+    btn = ('<button class="btn listen" type="button" data-listen-btn hidden data-src="%s"%s data-nov="%s" data-res="%s">%s<span class="ls-lab">%s</span><span class="ls-dur">\u00b7 %s</span></button>'
+           % (listen_asset(lang), extra, esc(st["no_voice"]), esc(st["resume"]), LISTEN_ICON, esc(st["listen"]), esc(st["min"].replace("{n}", str(mins)))))
     if not LISTEN_JS.get("_loader"):   # one cached file instead of ~1.6 KB inline on every guide/tool page
         LISTEN_JS["_loader"] = ("assets/listen-loader-%s.js" % hashlib.md5(LISTEN_LOADER.encode()).hexdigest()[:8], LISTEN_LOADER)
         write(*LISTEN_JS["_loader"])
@@ -1388,7 +1407,7 @@ RES_KIND = {"tokens": "sheet", "context": "meter", "caching": "calc", "prompts":
 
 def paper_html(r, n=4):
     kind = RES_KIND.get(r.get("id"), "checklist")
-    body = r["body"].split("\n")
+    body = [x for x in r["body"].split("\n") if not IMG_LINE.match(x.strip())]
     pool = [plain(re.sub(r"^\s*([-*]|\d+\.)\s+(\[ \]\s+)?", "", x)) for x in body if re.match(r"^\s*([-*]|\d+\.)\s+", x)]
     pool = [x for x in pool if x]
     title = re.sub(r"\s*\((printable|in được)\)\s*$", "", r["title"])
@@ -1866,19 +1885,24 @@ def build_article(lang, a):
 
 def build_resource(lang, r):
     s = STR[lang]
-    body_html, _ = md(r["body"])
-    if "![" not in r["body"]:   # no hand-made diagram in this language: lead with art drawn from the sheet itself
-        fig = res_visual(r, lang, "hero-img cover", eager=True)
-        body_html = fig + body_html
+    body_html, heads = md(r["body"])
     art = DATA[lang]["article"].get(r["id"])
+    cat = art["_m"]["category"] if art else "basics"
+    # hero: art drawn from the sheet itself (any hand-made diagram stays where the text puts it)
+    clean = "\n".join(x for x in r["body"].split("\n") if not IMG_LINE.match(x.strip()))
+    hero = res_visual(dict(r, image="", body=clean), lang, "hero-img cover", eager=True)
+    h2 = [(t_, i_) for l_, t_, i_ in heads if l_ == 2]
+    toc = ('<details class="toc" open><summary>%s</summary><ol>%s</ol></details>' % (esc(s["toc"]), "".join('<li><a href="#%s">%s</a></li>' % (i_, esc(t_)) for t_, i_ in h2))) if len(h2) >= 2 else ""
     back = ('<p class="backlink"><a class="btn" href="%s">%s: %s</a></p>' % (art["url"], esc(s["back_guide"]), esc(art["title"]))) if art else ""
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_resources"], PREFIX[lang] + "/resources/"), (r["title"], r["url"])]
-    body = ('%s<div class="pagebox"><article class="post"><h1>%s</h1><p class="meta">%s</p><div class="printbar"><button class="btn primary" type="button" onclick="window.print()">%s</button>'
-            '<a class="btn" href="%s" download>%s</a></div>%s%s<p class="meta">%s · <a href="%s">%s</a></p></article></div>'
-            % (crumbs_html(crumbs), esc(r["title"]), esc(r["description"]), esc(s["res_print"]), r["mdurl"], esc(s["res_dl"]), body_html, back, SITE, BASE + "/", BASE.replace("https://", "")))
+    head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s</p><div class="printbar"><button class="btn primary" type="button" onclick="window.print()">%s</button>'
+            '<a class="btn" href="%s" download>%s</a></div></div>' % (crumbs_html(crumbs), cat, esc(CATS[cat][lang]), esc(r["title"]), esc(r["description"]), esc(s["res_print"]), r["mdurl"], esc(s["res_dl"])))
+    side = '<aside class="side" aria-label="%s">%s</aside>' % (esc(s["toc"]), toc) if toc else ""
+    body = ('%s<div class="art">%s<article class="post">%s%s<p class="meta">%s · <a href="%s">%s</a></p></article>%s</div>'
+            % (head, '<div class="art-hero">%s</div>' % hero if hero else "", body_html, back, SITE, BASE + "/", BASE.replace("https://", ""), side))
     write(r["mdurl"], "# %s\n\n%s\n\n---\n%s · %s\n" % (r["title"], r["body"], SITE, BASE + "/"))
     render(lang, r["url"], r["title"], r["description"], body, alt=alt_for("resource", r["id"]), ld=[crumbs_ld(crumbs)], active="res",
-           lastmod=r.get("updated", r.get("date")), seo_title=r.get("seo_title"))
+           lastmod=r.get("updated", r.get("date")), seo_title=r.get("seo_title"), scripts="<script>%s</script>" % ART_JS)
 
 
 def build_page(lang, p):
