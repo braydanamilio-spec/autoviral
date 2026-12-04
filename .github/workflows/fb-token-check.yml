@@ -21,11 +21,19 @@ jobs:
       FB_PAGE_ID_DE: ${{ secrets.FB_PAGE_ID_DE }}
       FB_PAGE_ID_FR: ${{ secrets.FB_PAGE_ID_FR }}
       FB_PAGE_ID_VI: ${{ secrets.FB_PAGE_ID_VI }}
+      FB_PAGE_ID_ES: ${{ secrets.FB_PAGE_ID_ES }}
+      FB_PAGE_ID_ID: ${{ secrets.FB_PAGE_ID_ID }}
+      FB_PAGE_ID_HI: ${{ secrets.FB_PAGE_ID_HI }}
+      FB_PAGE_ID_JA: ${{ secrets.FB_PAGE_ID_JA }}
       FB_PAGE_TOKEN_PT_BR: ${{ secrets.FB_PAGE_TOKEN_PT_BR }}
       FB_PAGE_TOKEN_EN: ${{ secrets.FB_PAGE_TOKEN_EN }}
       FB_PAGE_TOKEN_DE: ${{ secrets.FB_PAGE_TOKEN_DE }}
       FB_PAGE_TOKEN_FR: ${{ secrets.FB_PAGE_TOKEN_FR }}
       FB_PAGE_TOKEN_VI: ${{ secrets.FB_PAGE_TOKEN_VI }}
+      FB_PAGE_TOKEN_ES: ${{ secrets.FB_PAGE_TOKEN_ES }}
+      FB_PAGE_TOKEN_ID: ${{ secrets.FB_PAGE_TOKEN_ID }}
+      FB_PAGE_TOKEN_HI: ${{ secrets.FB_PAGE_TOKEN_HI }}
+      FB_PAGE_TOKEN_JA: ${{ secrets.FB_PAGE_TOKEN_JA }}
     steps:
       - uses: actions/checkout@v4
       - name: debug_token per page

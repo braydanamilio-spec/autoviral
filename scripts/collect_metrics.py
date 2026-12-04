@@ -17,7 +17,7 @@ OUT = os.path.join(ROOT, "pipeline", "data", "metrics")
 REPO = os.environ.get("GITHUB_REPOSITORY") or "braydanamilio-spec/autoviral"
 SITE = os.environ.get("SITE_BASE_URL", "https://aistepguide.com").rstrip("/")
 HOST = urllib.parse.urlparse(SITE).hostname
-LANGS = ["en", "vi", "pt-BR", "de", "fr"]
+LANGS = ["en", "vi", "pt-BR", "de", "fr", "es", "id", "hi", "ja"]
 FB_V = os.environ.get("FB_GRAPH_VERSION", "v21.0")
 UA = "autoviral-metrics/1 (+https://aistepguide.com)"
 

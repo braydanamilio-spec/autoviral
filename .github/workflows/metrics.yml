@@ -27,11 +27,19 @@ jobs:
       FB_PAGE_ID_DE: ${{ secrets.FB_PAGE_ID_DE }}
       FB_PAGE_ID_FR: ${{ secrets.FB_PAGE_ID_FR }}
       FB_PAGE_ID_VI: ${{ secrets.FB_PAGE_ID_VI }}
+      FB_PAGE_ID_ES: ${{ secrets.FB_PAGE_ID_ES }}
+      FB_PAGE_ID_ID: ${{ secrets.FB_PAGE_ID_ID }}
+      FB_PAGE_ID_HI: ${{ secrets.FB_PAGE_ID_HI }}
+      FB_PAGE_ID_JA: ${{ secrets.FB_PAGE_ID_JA }}
       FB_PAGE_TOKEN_PT_BR: ${{ secrets.FB_PAGE_TOKEN_PT_BR }}
       FB_PAGE_TOKEN_EN: ${{ secrets.FB_PAGE_TOKEN_EN }}
       FB_PAGE_TOKEN_DE: ${{ secrets.FB_PAGE_TOKEN_DE }}
       FB_PAGE_TOKEN_FR: ${{ secrets.FB_PAGE_TOKEN_FR }}
       FB_PAGE_TOKEN_VI: ${{ secrets.FB_PAGE_TOKEN_VI }}
+      FB_PAGE_TOKEN_ES: ${{ secrets.FB_PAGE_TOKEN_ES }}
+      FB_PAGE_TOKEN_ID: ${{ secrets.FB_PAGE_TOKEN_ID }}
+      FB_PAGE_TOKEN_HI: ${{ secrets.FB_PAGE_TOKEN_HI }}
+      FB_PAGE_TOKEN_JA: ${{ secrets.FB_PAGE_TOKEN_JA }}
       GRABCAST_API_KEY: ${{ secrets.GRABCAST_API_KEY }}
       GRABCAST_API_BASE: ${{ secrets.GRABCAST_API_BASE }}
       GRABCAST_WORKSPACE: ${{ secrets.GRABCAST_WORKSPACE }}
@@ -40,6 +48,10 @@ jobs:
       GRABCAST_ACC_YT_DE: ${{ secrets.GRABCAST_ACC_YT_DE }}
       GRABCAST_ACC_YT_FR: ${{ secrets.GRABCAST_ACC_YT_FR }}
       GRABCAST_ACC_YT_VI: ${{ secrets.GRABCAST_ACC_YT_VI }}
+      GRABCAST_ACC_YT_ES: ${{ secrets.GRABCAST_ACC_YT_ES }}
+      GRABCAST_ACC_YT_ID: ${{ secrets.GRABCAST_ACC_YT_ID }}
+      GRABCAST_ACC_YT_HI: ${{ secrets.GRABCAST_ACC_YT_HI }}
+      GRABCAST_ACC_YT_JA: ${{ secrets.GRABCAST_ACC_YT_JA }}
       YT_API_KEY: ${{ secrets.YT_API_KEY }}
       YT_PUBLIC_API: ${{ vars.YT_PUBLIC_API }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
