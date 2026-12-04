@@ -8,6 +8,7 @@ scene["beats"] = ["keyword for element 2", "keyword for element 3", ...]; missin
 HUD, progress bar and subtitles are drawn after the zoom and never move.
 """
 import math, re
+import langs
 from PIL import Image, ImageDraw, ImageFilter
 
 GAP, MIN_GAP, EASE_T = 3.1, 2.5, 0.25
@@ -15,7 +16,7 @@ import os as _os; DBG = _os.environ.get('GUARD_DEBUG') == '1'
 STOP = {"và", "là", "của", "có", "một", "các", "những", "được", "cho", "với", "không", "này", "đó", "the", "and", "for", "with", "that", "this",
         "que", "para", "com", "uma", "um", "der", "die", "das", "und", "les", "des", "une", "est", "pour", "avec", "bạn", "nó"}
 
-def _n(w): return re.sub(r"[^\w%]", "", str(w).lower())
+def _n(w): return re.sub(r"[^\w%\u0900-\u097f]", "", str(w).lower())
 
 def elements(sc, probe=None):
     """Focus names (layout registry) of the revealable elements, in reveal order."""
@@ -53,7 +54,7 @@ def quote_lines(sc, probe):
 
 def _match(kw, wt, after):
     """Start time of the first occurrence of keyword (phrase) at/after `after`."""
-    ks = [_n(x) for x in str(kw).split() if _n(x)]
+    ks = [_n(x) for x in langs.split(str(kw)) if _n(x)]
     if not ks: return None
     ws = [_n(w[0]) for w in wt]
     for i in range(len(ws) - len(ks) + 1):
@@ -63,7 +64,7 @@ def _match(kw, wt, after):
     return None
 
 def _auto_kw(txt, wt, after):
-    for tok in [_n(x) for x in str(txt).split()]:
+    for tok in [_n(x) for x in langs.split(str(txt))]:
         if len(tok) >= 3 and tok not in STOP and not tok.isdigit():
             t = _match(tok, wt, after)
             if t is not None: return t

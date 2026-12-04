@@ -82,7 +82,7 @@ def voice_check(it, review):
 def slot_for(plan, cid, now):
     for s in plan.get("slots", []):
         at = ts(s.get("publish_at"))
-        if s.get("id") == cid and s.get("kind") == "long" and at and at > now + datetime.timedelta(minutes=30):
+        if s.get("id") == cid and s.get("kind") == "long" and s.get("route") == "api" and at and at > now + datetime.timedelta(minutes=30):
             return s
     return None
 
@@ -108,7 +108,7 @@ def upload_check(it, review, plan, now):
     if why:
         return why
     if not slot_for(plan, it["id"], now):
-        return "no future slot in plan.json (re-run scripts/schedule_plan.py)"
+        return "no future API turn in plan.json (re-run scripts/schedule_plan.py)"
     return ""
 
 
@@ -128,6 +128,38 @@ def yt_secrets_missing(lang, env=os.environ):
         if not (env.get(n + "_" + k) or env.get(n)):
             miss.append(n)
     return miss
+
+
+def facebook_enabled():
+    try:
+        c = json.load(open(CFG, encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return c.get("facebook_enabled") is True and bool(c.get("facebook_owner_ok"))
+
+
+def facebook_check(it, review, now):
+    """"" = post this video to the language's Page now. Only after the YouTube upload of the approved version."""
+    if it.get("facebook"):
+        return "already %s (never posted twice)" % it["facebook"].get("state")
+    up = it.get("upload") or {}
+    if up.get("state") != "uploaded" or not up.get("yt_id"):
+        return "not on YouTube yet"
+    why = approved_after(review, "approved", it.get("voiced_at"))
+    if why:
+        return why
+    p = script_path(it)
+    if not os.path.exists(p) or it.get("voiced_sha") != AD.sha(p):
+        return "script changed since the voiced render"
+    at = ts(up.get("fb_publish_at") or up.get("publish_at"))
+    if not at or not (now + datetime.timedelta(minutes=15) <= at <= now + datetime.timedelta(days=75)):
+        return "publish time is past or outside Facebook's 10 min - 75 days window"
+    return ""
+
+
+def fb_secrets_missing(lang, env=os.environ):
+    k = lang.upper().replace("-", "_")
+    return [n + "_" + k for n in ("FB_PAGE_ID", "FB_PAGE_TOKEN") if not env.get(n + "_" + k)]
 
 
 # ---------------------------------------------------------------- I/O
@@ -296,7 +328,7 @@ def cmd_upload(a, reviews):
         def claim(x, slot=slot, sha=it["voiced_sha"]):   # the lock: pushed BEFORE the upload, never removed automatically
             if x.get("upload") or x.get("voiced_sha") != sha or uploads_today(AD.load()["items"], utcnow()) >= cap:
                 return False
-            x["upload"] = {"state": "uploading", "at": AD.now(), "publish_at": slot["publish_at"]}
+            x["upload"] = {"state": "uploading", "at": AD.now(), "publish_at": slot["publish_at"], "fb_publish_at": slot.get("fb_publish_at")}
             return True
         if not update_item(cid, claim, "upload: claim " + cid, a.push):
             print("skip %s: claimed elsewhere or cap reached" % cid)
@@ -320,9 +352,61 @@ def cmd_upload(a, reviews):
     return failed
 
 
+def cmd_facebook(a, reviews):
+    on = facebook_enabled()
+    send = a.send and on
+    if a.send and not on:
+        print("Facebook posting is OFF (config/upload.json): dry-run only")
+    now, failed = utcnow(), 0
+    for it in [dict(x) for x in AD.load()["items"]]:
+        cid = it["id"]
+        why = facebook_check(it, reviews.get(cid), now)
+        if why:
+            print("skip %s: %s" % (cid, why))
+            continue
+        at = it["upload"].get("fb_publish_at") or it["upload"]["publish_at"]
+        print("%s %s -> Facebook Page %s, scheduled %s" % ("POST" if send else "DRY-RUN", cid, it["lang"], at))
+        if not send:
+            continue
+        miss = fb_secrets_missing(it["lang"])
+        if miss:
+            print("skip %s: secrets not set yet: %s" % (cid, ", ".join(miss)))
+            continue
+        d = tempfile.mkdtemp()
+        if gh("run", "download", str(it["run_id"]), "-n", "long-%s-%s" % (it["slug"], it["lang"]), "-D", d).returncode:
+            print("::warning::%s: render artifact is gone (14 days): post by hand" % cid)
+            continue
+        mp = os.path.join(d, "meta.json")
+        json.dump(release_meta(it, {"publish_at": at}, os.path.join(d, cid + ".words.json")), open(mp, "w", encoding="utf-8"), ensure_ascii=False)
+
+        def claim(x, at=at):
+            if x.get("facebook"):
+                return False
+            x["facebook"] = {"state": "posting", "at": AD.now(), "publish_at": at}
+            return True
+        if not update_item(cid, claim, "facebook: claim " + cid, a.push):
+            continue
+        p = subprocess.run([sys.executable, os.path.join(R, "scripts/fb_video_post.py"), "--meta", mp, "--video", os.path.join(d, cid + ".mp4"),
+                            "--yt", it["upload"]["yt_id"], "--approved", cid, "--send"], cwd=R, text=True, capture_output=True)
+        print(p.stdout[-2000:], p.stderr[-1000:])
+        m = re.search(r"facebook video_id (\d+) scheduled", p.stdout)
+
+        def done(x, m=m):
+            if m:
+                x["facebook"].update(state="scheduled", video_id=m.group(1))
+            else:
+                x["facebook"]["state"] = "check_page"
+            return True
+        update_item(cid, done, "facebook: %s %s" % (cid, "ok" if m else "check the Page"), a.push)
+        if not m:
+            failed = 1
+            print("::error::%s: Facebook post unclear; check the Page before removing item.facebook" % cid)
+    return failed
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("voice", "upload"))
+    ap.add_argument("cmd", choices=("voice", "upload", "facebook"))
     ap.add_argument("--send", action="store_true")
     ap.add_argument("--push", action="store_true", help="commit videos.json to origin/main (CI only: resets the checkout)")
     ap.add_argument("--reviews", help="JSON file {id: {stage, at, fix}} instead of Firestore")
@@ -331,7 +415,7 @@ def main(argv=None):
     if reviews is None:
         print("::notice::REVIEW_FIREBASE_SA is not set: owner decisions cannot be read, nothing to do")
         return 0
-    return {"voice": cmd_voice, "upload": cmd_upload}[a.cmd](a, reviews)
+    return {"voice": cmd_voice, "upload": cmd_upload, "facebook": cmd_facebook}[a.cmd](a, reviews)
 
 
 if __name__ == "__main__":

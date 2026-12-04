@@ -10,10 +10,11 @@ srt_text(cue)            -> the cue's lines joined with newlines.
 No line re-flow during a cue (positions are fixed when the cue is built), so nothing jumps.
 """
 import re
+import langs
 from PIL import Image, ImageFilter, ImageDraw
 
 LINE_CH, MIN_DUR, MAX_DUR, LEAD = 42, 1.0, 3.5, 0.04
-SENT = re.compile(r"[.!?…]['\")\]]*$"); CLAUSE = re.compile(r"[,;:—–]['\")\]]*$")
+SENT = re.compile(r"[.!?…।。！？]['\")\]」』）]*$"); CLAUSE = re.compile(r"[,;:—–、：]['\")\]」』）]*$")
 FUNC = {  # a cue/line may start before these (vi + pt/fr/de/en)
     "và", "nhưng", "thì", "là", "của", "để", "cho", "với", "khi", "nếu", "rồi", "mà", "nên", "vì", "trong", "từ", "đến", "bằng", "như",
     "hay", "hoặc", "nhờ", "sau", "trước", "giúp", "thay", "cũng", "còn", "chỉ", "vẫn", "ở", "tại", "về", "theo", "do", "bởi",
@@ -41,14 +42,15 @@ def _brk(ws, i):
     return 0
 
 def _wpx(font, s): return font.getlength(s)
+def _j(ws): return langs.join([w[0] for w in ws])
 
 def _lines(ws, font, maxw):
     """Split one cue's words into 1-2 lines: best break near the middle, both lines fit."""
-    txt = " ".join(w[0] for w in ws)
+    txt = _j(ws)
     if len(txt) <= LINE_CH and _wpx(font, txt) <= maxw: return [list(range(len(ws)))]
     best = None
     for i in range(len(ws) - 1):
-        l1 = " ".join(w[0] for w in ws[:i + 1]); l2 = " ".join(w[0] for w in ws[i + 1:])
+        l1 = _j(ws[:i + 1]); l2 = _j(ws[i + 1:])
         fit = len(l1) <= LINE_CH + 4 and len(l2) <= LINE_CH + 4 and _wpx(font, l1) <= maxw and _wpx(font, l2) <= maxw
         sc = _brk(ws, i)
         cost = (0 if fit else 1000) + abs(len(l1) - len(l2)) * 1.2 - max(sc, -100) * 0.6 + (40 if len(l1) < len(l2) * 0.45 else 0)
@@ -56,8 +58,8 @@ def _lines(ws, font, maxw):
     i = best[1]; return [list(range(i + 1)), list(range(i + 1, len(ws)))]
 
 def _fits(ws, font, maxw):
-    txt = " ".join(w[0] for w in ws)
-    return len(txt) <= 2 * LINE_CH and all(_wpx(font, " ".join(ws[j][0] for j in l)) <= maxw for l in _lines(ws, font, maxw))
+    txt = _j(ws)
+    return len(txt) <= 2 * LINE_CH and all(_wpx(font, _j([ws[j] for j in l])) <= maxw for l in _lines(ws, font, maxw))
 
 def cues(words, font, maxw, scene_end=None):
     """words: [(word, start, end)] relative to the scene. Returns [{'w': [...], 'lines': [[idx]], 's': start, 'e': end}]."""
@@ -88,11 +90,11 @@ def cues(words, font, maxw, scene_end=None):
         c["lines"] = _lines(c["w"], font, maxw)
     return out
 
-def srt_text(c): return "\n".join(" ".join(c["w"][j][0] for j in l) for l in c["lines"])
+def srt_text(c): return "\n".join(_j([c["w"][j] for j in l]) for l in c["lines"])
 
 def even_words(text, t0, t1):
     """Fallback (silent drafts only): spread words over [t0, t1] by character count."""
-    ws = text.split(); tot = sum(len(w) + 1 for w in ws) or 1; out, acc = [], t0
+    ws = langs.split(text); tot = sum(len(w) + 1 for w in ws) or 1; out, acc = [], t0
     for w in ws:
         d = (t1 - t0) * (len(w) + 1) / tot; out.append((w, acc, acc + d * 0.92)); acc += d
     return out
@@ -102,7 +104,7 @@ def _mix(c, k, base=(0, 0, 0)): return tuple(int(base[i] + (c[i] - base[i]) * k)
 def draw(im, c, t, font, zone, white=(240, 244, 255), accent=(255, 214, 10), dim=(168, 178, 200)):
     """Draw cue c at scene time t onto RGB image im, inside zone=(x0, y0, x1, y1). Returns im."""
     lh = int(font.size * 1.36); lines = c["lines"]; ws = c["w"]
-    texts = [" ".join(ws[j][0] for j in l) for l in lines]; widths = [_wpx(font, s) for s in texts]
+    texts = [_j([ws[j] for j in l]) for l in lines]; widths = [_wpx(font, s) for s in texts]
     cx = (zone[0] + zone[2]) / 2; H = lh * len(lines); y0 = zone[1] + (zone[3] - zone[1] - H) / 2
     px0, py0, px1, py1 = int(cx - max(widths) / 2 - 30), int(y0 - 10), int(cx + max(widths) / 2 + 30), int(y0 + H + 8)
     reg = im.crop((px0, py0, px1, py1)).filter(ImageFilter.GaussianBlur(10))
@@ -128,5 +130,5 @@ def draw(im, c, t, font, zone, white=(240, 244, 255), accent=(255, 214, 10), dim
                 p = min(1.0, max(0.0, (t - s) / max(0.08, e - s)))
                 uy = y + font.size * 1.12
                 d.rounded_rectangle((x, uy, x + max(4, ww * p), uy + 5), 2, fill=_mix(accent, 0.35 + 0.65 * k))
-            x += ww + sp
+            x += ww + (sp if j + 1 < len(ws) and langs.space(w, ws[j + 1][0]) else 0)
     return im

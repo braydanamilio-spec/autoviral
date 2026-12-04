@@ -1,6 +1,7 @@
 name: publish-approved
 # Owner gate 2: videos approved in /admin -> YouTube PRIVATE + publishAt (pipeline/data/schedule/plan.json).
 # DRY-RUN unless config/upload.json enables real uploads (default OFF) and, for manual runs, send=true.
+# Second step: the same approved videos to the language's Facebook Page (scheduled), own switch, default OFF.
 # Skips quietly without REVIEW_FIREBASE_SA / YT_* secrets. docs/RUNBOOK.md.
 on:
   schedule:
@@ -35,6 +36,36 @@ jobs:
       YT_CLIENT_ID_FR: ${{ secrets.YT_CLIENT_ID_FR }}
       YT_CLIENT_SECRET_FR: ${{ secrets.YT_CLIENT_SECRET_FR }}
       YT_REFRESH_TOKEN_FR: ${{ secrets.YT_REFRESH_TOKEN_FR }}
+      YT_CLIENT_ID_ES: ${{ secrets.YT_CLIENT_ID_ES }}
+      YT_CLIENT_SECRET_ES: ${{ secrets.YT_CLIENT_SECRET_ES }}
+      YT_REFRESH_TOKEN_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+      YT_CLIENT_ID_ID: ${{ secrets.YT_CLIENT_ID_ID }}
+      YT_CLIENT_SECRET_ID: ${{ secrets.YT_CLIENT_SECRET_ID }}
+      YT_REFRESH_TOKEN_ID: ${{ secrets.YT_REFRESH_TOKEN_ID }}
+      YT_CLIENT_ID_HI: ${{ secrets.YT_CLIENT_ID_HI }}
+      YT_CLIENT_SECRET_HI: ${{ secrets.YT_CLIENT_SECRET_HI }}
+      YT_REFRESH_TOKEN_HI: ${{ secrets.YT_REFRESH_TOKEN_HI }}
+      YT_CLIENT_ID_JA: ${{ secrets.YT_CLIENT_ID_JA }}
+      YT_CLIENT_SECRET_JA: ${{ secrets.YT_CLIENT_SECRET_JA }}
+      YT_REFRESH_TOKEN_JA: ${{ secrets.YT_REFRESH_TOKEN_JA }}
+      FB_PAGE_ID_VI: ${{ secrets.FB_PAGE_ID_VI }}
+      FB_PAGE_TOKEN_VI: ${{ secrets.FB_PAGE_TOKEN_VI }}
+      FB_PAGE_ID_EN: ${{ secrets.FB_PAGE_ID_EN }}
+      FB_PAGE_TOKEN_EN: ${{ secrets.FB_PAGE_TOKEN_EN }}
+      FB_PAGE_ID_PT_BR: ${{ secrets.FB_PAGE_ID_PT_BR }}
+      FB_PAGE_TOKEN_PT_BR: ${{ secrets.FB_PAGE_TOKEN_PT_BR }}
+      FB_PAGE_ID_DE: ${{ secrets.FB_PAGE_ID_DE }}
+      FB_PAGE_TOKEN_DE: ${{ secrets.FB_PAGE_TOKEN_DE }}
+      FB_PAGE_ID_FR: ${{ secrets.FB_PAGE_ID_FR }}
+      FB_PAGE_TOKEN_FR: ${{ secrets.FB_PAGE_TOKEN_FR }}
+      FB_PAGE_ID_ES: ${{ secrets.FB_PAGE_ID_ES }}
+      FB_PAGE_TOKEN_ES: ${{ secrets.FB_PAGE_TOKEN_ES }}
+      FB_PAGE_ID_ID: ${{ secrets.FB_PAGE_ID_ID }}
+      FB_PAGE_TOKEN_ID: ${{ secrets.FB_PAGE_TOKEN_ID }}
+      FB_PAGE_ID_HI: ${{ secrets.FB_PAGE_ID_HI }}
+      FB_PAGE_TOKEN_HI: ${{ secrets.FB_PAGE_TOKEN_HI }}
+      FB_PAGE_ID_JA: ${{ secrets.FB_PAGE_ID_JA }}
+      FB_PAGE_TOKEN_JA: ${{ secrets.FB_PAGE_TOKEN_JA }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -47,3 +78,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$SEND" = true ]; then python3 scripts/release_gate.py upload --send --push
           else python3 scripts/release_gate.py upload; fi
+      - name: Facebook Page videos for approved uploads (config facebook_enabled, default OFF)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$SEND" = true ]; then python3 scripts/release_gate.py facebook --send --push
+          else python3 scripts/release_gate.py facebook; fi

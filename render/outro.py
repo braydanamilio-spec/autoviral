@@ -14,12 +14,18 @@ SECONDS = 7.0
 LABELS = {   # headings: takeaway, action, next, next-video frame, subscribe
     "vi": ("CHỐT LẠI", "LÀM NGAY", "TẬP SAU", "XEM TIẾP", "ĐĂNG KÝ"), "en": ("TAKEAWAY", "DO THIS NOW", "NEXT", "WATCH NEXT", "SUBSCRIBE"),
     "pt-BR": ("RESUMO", "FAÇA AGORA", "PRÓXIMO", "VEJA DEPOIS", "INSCREVA-SE"), "de": ("FAZIT", "JETZT TUN", "ALS NÄCHSTES", "WEITERSEHEN", "ABONNIEREN"),
-    "fr": ("À RETENIR", "À FAIRE", "ENSUITE", "À SUIVRE", "S'ABONNER")}
+    "fr": ("À RETENIR", "À FAIRE", "ENSUITE", "À SUIVRE", "S'ABONNER"),
+    "es": ("IDEA CLAVE", "HAZLO AHORA", "SIGUIENTE", "VER DESPUÉS", "SUSCRÍBETE"), "id": ("INTINYA", "LAKUKAN SEKARANG", "BERIKUTNYA", "TONTON LAGI", "SUBSCRIBE"),
+    "hi": ("मुख्य बात", "अभी करें", "अगला", "आगे देखें", "सब्सक्राइब करें"), "ja": ("まとめ", "今すぐ実践", "次回", "続けて見る", "チャンネル登録")}
 DEFAULTS = {"vi": ("Hiểu cách nó chạy rồi mới tối ưu.", "Thử ngay với một ví dụ thật của bạn.", "Mỗi tập một ý, học từng bước."),
             "en": ("Understand how it works, then optimise.", "Try it on one real example of yours.", "One idea per episode, step by step."),
             "pt-BR": ("Entenda como funciona antes de otimizar.", "Teste hoje com um exemplo real seu.", "Uma ideia por episódio."),
             "de": ("Erst verstehen, dann optimieren.", "Probiere es heute an einem echten Beispiel.", "Eine Idee pro Folge."),
-            "fr": ("Comprendre d'abord, optimiser ensuite.", "Essayez sur un exemple réel.", "Une idée par épisode.")}
+            "fr": ("Comprendre d'abord, optimiser ensuite.", "Essayez sur un exemple réel.", "Une idée par épisode."),
+            "es": ("Primero entiende cómo funciona.", "Pruébalo hoy con un ejemplo real tuyo.", "Una idea por episodio."),
+            "id": ("Pahami dulu cara kerjanya.", "Coba hari ini dengan contoh nyata Anda.", "Satu ide per episode."),
+            "hi": ("पहले समझें कि यह कैसे काम करता है।", "आज ही अपने एक असली उदाहरण पर आज़माएँ।", "हर एपिसोड में एक विचार।"),
+            "ja": ("まず仕組みを理解しましょう。", "今日、自分の実例で試してください。", "一話につき一つの考え方。")}
 
 def texts(S):
     lang = S.get("lang", "en"); o = S.get("outro") or {}; d = DEFAULTS.get(lang, DEFAULTS["en"])
@@ -37,7 +43,7 @@ def _block(d, box, head, body, col, a, hot, hs, bs):
 
 def card(S, W, H, t, dur=SECONDS):
     """One frame of the end card at t seconds."""
-    R.VI_MODE = S.get("lang") != "en"
+    R.set_lang(S.get("lang"))
     (take, act, nxt), L = texts(S); wide = W > H
     im = Image.new("RGB", (W, H), R.BG); d = ImageDraw.Draw(im)
     for x in range(0, W, 64): d.line([(x, 0), (x, H)], fill=(14, 20, 38))

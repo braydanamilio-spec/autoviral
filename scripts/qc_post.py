@@ -5,14 +5,17 @@
 Exit 0 pass, 1 qc_failed (fix list), 2 usage. Checks that cannot run (e.g. faster-whisper missing) are reported as SKIPPED, the result is then
 marked incomplete and CANNOT pass (publish needs a complete run) unless --allow-incomplete is given (local debugging only)."""
 import json, os, re, subprocess, sys, tempfile, statistics
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "render"))
+import langs
 
 W_LONG, H_LONG = 1920, 1080
 MX = 90                                              # render_long.py margin; content zone y130-880, subtitle y900-1040, progress bar y>=1072
 WEIGHTS = {"technical": 6, "loudness": 10, "silence": 6, "voice_asr": 16, "sync": 8, "layout": 4, "frames": 4, "brand": 6, "thumbnail": 4, "visual": 28, "pacing": 8}
 assert sum(WEIGHTS.values()) == 100
 THRESHOLD = 92
-CER_OK = {"vi": 0.10, "pt-BR": 0.07, "en": 0.06, "de": 0.08, "fr": 0.08}   # full marks at/below; 0 at +0.15 (see docs/QC-GATES.md, calibrate with real runs)
-WHISPER_LANG = {"vi": "vi", "pt-BR": "pt", "en": "en", "de": "de", "fr": "fr"}
+TESS = {"vi": "vie", "pt-BR": "por", "de": "deu", "fr": "fra", "en": "eng", "es": "spa", "id": "ind", "hi": "hin", "ja": "jpn"}
+CER_OK = {"vi": 0.10, "pt-BR": 0.07, "en": 0.06, "de": 0.08, "fr": 0.08, "es": 0.07, "id": 0.10, "hi": 0.15, "ja": 0.20}   # full marks at/below; 0 at +0.15 (see docs/QC-GATES.md, calibrate with real runs)
+WHISPER_LANG = {"vi": "vi", "pt-BR": "pt", "en": "en", "de": "de", "fr": "fr", "es": "es", "id": "id", "hi": "hi", "ja": "ja"}
 
 
 def run(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -143,7 +146,11 @@ def silences(path, dur):
 
 
 # ---------------------------------------------------------------- text helpers
-def norm(t): return " ".join(re.findall(r"[^\W_]+", (t or "").lower(), re.U))
+def norm(t):
+    """Lower-case word tokens; Japanese has no spaces (and whisper segments differently), so each character is a token."""
+    t = (t or "").lower()
+    if langs.has_cjk(t): return " ".join(ch for ch in t if ch.isalnum())
+    return " ".join(re.findall(langs.WORD, t))
 
 
 def edit_distance(a, b):
@@ -454,7 +461,7 @@ def ocr_glyphs(path, dur, w, h, S, cues, n=10):
     import shutil
     if not shutil.which("tesseract"): return None
     from PIL import Image
-    lang = (S or {}).get("lang", "en"); tl = {"vi": "vie", "pt-BR": "por", "de": "deu", "fr": "fra", "en": "eng"}.get(lang, "eng"); sx = w / 1920.0
+    lang = (S or {}).get("lang", "en"); tl = TESS.get(lang, "eng"); sx = w / 1920.0
     titles = [norm(ch.get("title", "")) for ch in (S or {}).get("chapters", []) if not ch.get("intro")]
     out = []
     with tempfile.TemporaryDirectory() as td:
@@ -532,7 +539,7 @@ def ocr_cards(path, dur, w, S, n=24):
     import shutil, unicodedata
     if not shutil.which("tesseract") or not S: return None
     from PIL import Image
-    tl = {"vi": "vie", "pt-BR": "por", "de": "deu", "fr": "fra", "en": "eng"}.get(S.get("lang", "en"), "eng"); sx = w / 1920.0
+    tl = TESS.get(S.get("lang", "en"), "eng"); sx = w / 1920.0
     ex, fm = script_vocab(S); ok, bad, stray = 0, [], []
     with tempfile.TemporaryDirectory() as td:
         for k in range(n):
@@ -566,7 +573,7 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
     c.add("pix_fmt yuv420p (platform compatible)", 1, 1 if v.get("pix_fmt") == "yuv420p" else 0, v.get("pix_fmt", ""))
     est = None
     if S:
-        words = len(script_text(S).split()); est = words / {"vi": 165, "pt-BR": 160, "de": 140}.get(lang, 150) * 60
+        words = len(langs.split(script_text(S))); est = words / {"vi": 165, "pt-BR": 160, "de": 140, "es": 160, "id": 145, "hi": 145, "ja": 145}.get(lang, 150) * 60
         dev = abs(dur - est) / max(1, est); meas["script_est_s"] = round(est)
         c.add("duration vs script estimate (+-25%)", 2, lin(dev, 0.25, 0.6), "%.0f s vs est %.0f s" % (dur, est))
     else: c.skip("duration vs script estimate", 2, "no --script")

@@ -1,0 +1,610 @@
+{
+ "outro": {
+  "takeaway": "Makin panjang chat, makin mudah lupa: jendelanya terbatas.",
+  "action": "Buka chat baru, tempel ringkasan di awal.",
+  "next": "Bagaimana AI agent bekerja?"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 1",
+ "title": "Cara kerja jendela konteks AI (dan kenapa chat Anda makin buruk)",
+ "thumb": {
+  "line1": "KENAPA AI",
+  "line2": "LUPA?",
+  "badge": "?",
+  "tag": "JENDELA KONTEKS"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Kenapa chat panjang membuat AI lupa pesan awal Anda? Bukan karena rusak. Di akhir video, Anda punya 4 aturan untuk mencegahnya.",
+     "lines": [
+      "JENDELA KONTEKS",
+      "AI"
+     ],
+     "tag": "BAGAIMANA SEBENARNYA BEKERJA"
+    },
+    {
+     "v": "quote",
+     "say": "Kita mulai dari jendela konteks, lalu token, lalu tips pemakaian.",
+     "tag": "PETA JALAN",
+     "text": "Jendela → Token → Di dalam model → Tips praktis",
+     "beats": [
+      "token",
+      "tips"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Buku coretan, bukan memori",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Model bahasa tidak mengingat percakapan Anda. Setiap kali Anda menekan kirim, aplikasi mengemas seluruh percakapan dari awal. Lalu semuanya diberikan lagi ke model, mulai dari nol.",
+     "tag": "IDE UTAMA",
+     "text": "Model tanpa status. Aplikasi kirim ulang semua.",
+     "beats": [
+      "Setiap kali",
+      "Lalu semuanya"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Bayangkan sebuah buku coretan. Pesan Anda, jawabannya, dan berkas yang Anda tempel ditulis di buku itu. Instruksi tersembunyi dari aplikasi juga. Model membaca seluruh buku, lalu menulis bagian berikutnya.",
+     "title": "SATU PERMINTAAN",
+     "nodes": [
+      "Pesan Anda",
+      "Instruksi aplikasi + berkas",
+      "Model membaca semua",
+      "Jawaban"
+     ],
+     "caption": "Semua yang ia tahu saat ini ada di buku itu",
+     "beats": [
+      "Instruksi",
+      "Model membaca"
+     ]
+    },
+    {
+     "v": "shot",
+     "say": "Ukuran buku itu adalah jendela konteks. Itulah jumlah teks maksimum yang bisa dilihat model dalam satu permintaan. Apa pun di luar batas dianggap tidak ada oleh model.",
+     "value": "BATAS",
+     "label": "Teks maksimum per permintaan, termasuk masukan dan keluaran",
+     "beats": [
+      "teks"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "shot": "ep1-context-window-docs",
+     "title": "DOKUMEN ASLI: JENDELA KONTEKS"
+    },
+    {
+     "v": "compare",
+     "say": "Jadi memori dan konteks itu berbeda. Manusia ingat kejadian minggu lalu tanpa membacanya ulang. Model hanya tahu apa yang ada di buku saat ini. Fitur yang disebut memori hanya menyimpan catatan pendek lalu menempelkannya lagi.",
+     "title": "MEMORI vs KONTEKS",
+     "left": {
+      "title": "Ingatan manusia",
+      "items": [
+       "Bertahan berhari-hari",
+       "Ingat tanpa baca ulang",
+       "Samar tapi awet"
+      ]
+     },
+     "right": {
+      "title": "Jendela konteks",
+      "items": [
+       "Hanya di permintaan ini",
+       "Dikirim ulang tiap giliran",
+       "Persis tapi sementara"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ulang",
+      "memori"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Token: satuan ukur",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Jendela tidak diukur dengan kata atau huruf. Ukurannya token. Tokenizer memotong teks Anda menjadi potongan kecil. Setiap potongan dipetakan ke angka yang bisa diolah model.",
+     "title": "DARI TEKS KE ANGKA",
+     "nodes": [
+      "Teks asli",
+      "Tokenizer",
+      "Potongan",
+      "ID token"
+     ],
+     "caption": "Model hanya melihat angka",
+     "beats": [
+      "Tokenizer",
+      "potongan"
+     ],
+     "term": {
+      "title": "python3 — tiktoken",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "import tiktoken",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc = tiktoken.get_encoding(\"o200k_base\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "ids = enc.encode(\"Jendela konteks\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "print(ids)",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(ids)",
+        "prompt": ">>> "
+       }
+      ]
+     }
+    },
+    {
+     "v": "stat",
+     "say": "Dalam bahasa Inggris, satu token rata-rata sekitar 4 karakter, atau tiga perempat kata. Jadi 1000 token kira-kira 750 kata, sekitar satu setengah halaman.",
+     "value": "≈ 750 kata",
+     "label": "setara sekitar 1.000 token teks Inggris",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "kira-kira"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Mari berhitung. Misalkan jendelanya dua ratus ribu token. Anda menempel dokumen 50000 token, dan sudah mengobrol 30000 token. Tersisa 120000 token untuk jawaban dan semua yang menyusul. Lakukan hitungan ini sebelum menempel.",
+     "value": "200K − 50K − 30K = 120K",
+     "label": "Contoh hitungan: sisa token untuk jawaban",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "hitungan"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Kata umum sering hanya satu token. Kata langka, nama, dan kode dipecah menjadi beberapa potongan. Angka dan emoji juga bisa boros tanpa diduga.",
+     "title": "APA YANG BOROS TOKEN",
+     "items": [
+      "Kata langka terpecah",
+      "Kode dan simbol menumpuk",
+      "Angka panjang terbelah",
+      "Emoji bisa makan beberapa token"
+     ],
+     "beats": [
+      "kode"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Bahasa juga berpengaruh. Tokenizer umumnya dibangun berpusat pada bahasa Inggris. Jadi banyak bahasa lain butuh lebih banyak token untuk makna yang sama. Pesan yang sama dalam bahasa Indonesia atau Jawa bisa memakan jendela lebih banyak.",
+     "title": "MAKNA SAMA, BIAYA BEDA",
+     "left": {
+      "title": "Bahasa Inggris",
+      "items": [
+       "Token lebih sedikit",
+       "Muat lebih banyak"
+      ]
+     },
+     "right": {
+      "title": "Bahasa lain",
+      "items": [
+       "Lebih banyak token per kalimat",
+       "Jendela lebih cepat penuh"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "token",
+      "banyak",
+      "jendela"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Dan jendela itu dipakai bersama. Pertanyaan, berkas, riwayat, dan jawaban yang sedang ditulis masuk ke total yang sama. Jawaban yang sangat panjang menyisakan sedikit ruang untuk yang lain.",
+     "label": "SATU ANGGARAN BERSAMA",
+     "pct": 70,
+     "color": "cyan",
+     "caption": "Masukan + riwayat + keluaran = jendela",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "masuk"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Model yang berpikir bertahap sebelum menjawab juga memakai token untuk berpikir. Token penalaran memakan ruang seperti teks biasa. Jadi pertanyaan sulit bisa cepat menghabiskan jendela.",
+     "tag": "JANGAN LUPA",
+     "text": "Token penalaran juga masuk anggaran.",
+     "beats": [
+      "Token penalaran"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: isi model",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Di dalam model ada mekanisme bernama attention. Ia membuat setiap token melihat token lain untuk menentukan apa yang penting. Karena itu, sebuah kata ganti bisa terhubung ke kata benda beberapa kalimat sebelumnya.",
+     "title": "ATTENTION",
+     "nodes": [
+      "Token",
+      "Melihat semua token sebelumnya",
+      "Menimbang yang penting",
+      "Membentuk makna"
+     ],
+     "caption": "Setiap token baru bisa menengok seluruh buku",
+     "beats": [
+      "melihat",
+      "penting"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Ini ampuh tetapi mahal. Jika dilakukan polos, membandingkan tiap token dengan semua token lain membuat biaya naik secara kuadrat. Teks dua kali lipat berarti pekerjaan itu hampir empat kali lipat.",
+     "value": "Teks 2× → kerja 4×",
+     "label": "Biaya dasar attention naik secara kuadrat",
+     "src": "https://arxiv.org/abs/1706.03762",
+     "beats": [
+      "biaya"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Para insinyur melawannya dengan banyak trik cerdik. Attention yang dioptimalkan, cache hasil antara, dan metode jarang menekan biaya. Tetapi masukan panjang tetap lebih lambat dan mahal daripada yang pendek.",
+     "title": "AGAR KONTEKS PANJANG MUNGKIN",
+     "items": [
+      "Attention lebih cepat",
+      "Cache key-value untuk hasil lama",
+      "Attention jarang yang lebih pintar",
+      "Tetap: makin panjang makin lambat"
+     ],
+     "beats": [
+      "cache",
+      "jarang",
+      "tetap"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Cache juga ada harganya. Agar tidak menghitung ulang masa lalu, model menyimpan nilai antara untuk setiap token. Memori itu tumbuh seiring panjang percakapan dan harus berada di kartu grafis.",
+     "label": "CACHE KEY-VALUE",
+     "pct": 55,
+     "color": "yellow",
+     "caption": "Lebih banyak token berarti lebih banyak memori per pengguna",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "token"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Ini bagian mengejutkannya. Model bisa menerima jendela raksasa tetapi memakainya tidak merata. Studi tentang prompt panjang menemukan sesuatu. Informasi di awal dan akhir lebih baik dipakai daripada fakta yang terkubur di tengah.",
+     "tag": "HILANG DI TENGAH",
+     "text": "Awal dan akhir diperhatikan. Tengahnya kabur.",
+     "beats": [
+      "Model bisa",
+      "Studi",
+      "Informasi"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kenapa chat panjang memburuk",
+   "scenes": [
+    {
+     "v": "claudecode",
+     "say": "Saat chat memanjang, buku itu terisi pesan lama, jalan buntu, dan koreksi. Akurasi sering turun ketika prompt makin panjang, bahkan sebelum batas resmi tercapai.",
+     "label": "CHAT YANG MAKIN PENUH",
+     "pct": 88,
+     "color": "red",
+     "caption": "Gangguan menumpuk jauh sebelum batas",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "sebelum"
+     ],
+     "title": "CHAT YANG MAKIN PENUH",
+     "cc": {
+      "cwd": "~/kontrak",
+      "prompt": "Apa isi Pasal 7 soal pindah lebih awal?",
+      "context_left": 8,
+      "events": [
+       {
+        "tool": "Read",
+        "arg": "kontrak-sewa-rumah.md",
+        "result": "Read 1240 lines"
+       },
+       {
+        "tool": "Read",
+        "arg": "catatan-40-giliran-chat.md",
+        "result": "Read 860 lines"
+       },
+       {
+        "tool": "Grep",
+        "arg": "\"pindah lebih awal\"",
+        "result": "Found 14 matches"
+       },
+       {
+        "say": "Pasal 7: pindah lebih awal, deposit satu bulan hangus."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "say": "Beberapa hal rusak sekaligus. Instruksi awal menjadi encer. Pesan yang bertentangan membingungkannya. Isi tak relevan berebut perhatian. Dan di batas, bagian terlama dipotong atau diringkas.",
+     "title": "APA YANG RUSAK",
+     "items": [
+      "Instruksi awal jadi encer",
+      "Koreksi lama bentrok dengan baru",
+      "Teks berlebih mengalihkan",
+      "Di batas, bagian lama dibuang"
+     ],
+     "beats": [
+      "bertentangan"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Biaya juga penting. Sebagian besar layanan menagih setiap token masukan di tiap giliran. Percakapan panjang berarti Anda membayar untuk mengirim ulang riwayat yang sama berkali-kali. Jawabannya pun datang lebih lambat.",
+     "title": "CHAT PENDEK vs PANJANG",
+     "left": {
+      "title": "Chat pendek, fokus",
+      "items": [
+       "Murah",
+       "Cepat",
+       "Instruksi jelas"
+      ]
+     },
+     "right": {
+      "title": "Chat tanpa akhir",
+      "items": [
+       "Bayar riwayat tiap giliran",
+       "Jawaban lebih lambat",
+       "Jawaban melenceng"
+      ]
+     },
+     "bad_left": false
+    },
+    {
+     "v": "flow",
+     "say": "Contoh nyata. Anda mengobrol 40 giliran tentang kontrak sepanjang 20000 token. Setiap giliran, seluruh kontrak dikirim ulang. 40 kali 20000 sama dengan 800000 token masukan, hanya untuk satu dokumen. Chat baru dengan ringkasan 2000 token membuat tiap giliran sepuluh kali lebih ringan.",
+     "title": "CONTOH: 40 GILIRAN CHAT",
+     "nodes": [
+      "Kontrak 20K token",
+      "Dikirim ulang 40 kali",
+      "= 800K token masukan",
+      "Ringkasan 2K: 10× lebih ringan"
+     ],
+     "caption": "Asumsi: dokumen 20.000 token, 40 pertanyaan",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "dikirim",
+      "token",
+      "ringkasan",
+      "token"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Ada trik berguna dari sisi penyedia bernama prompt caching. Jika bagian awal prompt tetap sama, sistem bisa memakai ulang pekerjaan yang sudah dilakukan. Permintaan berulang jadi lebih murah dan cepat.",
+     "value": "−90%",
+     "label": "Awal prompt yang sama disimpan di cache: baca ulang hingga 90% lebih murah",
+     "beats": [
+      "bagian"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Tiga kesalahan paling umum. Menempel seluruh dokumen padahal hanya perlu beberapa paragraf. Memakai satu chat untuk semua urusan. Dan lupa bahwa jawaban panjang juga memakan token. Hindari tiga ini, dan cara pakai Anda jauh lebih baik.",
+     "title": "3 KESALAHAN UMUM",
+     "items": [
+      "Tempel semua, padahal perlu sedikit",
+      "Satu chat untuk semua urusan",
+      "Lupa jawaban juga memakan token"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "chat",
+      "lupa"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cara bekerja dengannya",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Pertama, buka chat baru untuk setiap tugas baru. Buku bersih lebih baik daripada buku yang sesak, dan topik lama tidak bisa mengganggu.",
+     "title": "TIPS 1 · TETAP FOKUS",
+     "items": [
+      "Satu chat, satu tugas",
+      "Ganti topik, buka chat baru",
+      "Jangan tempel yang tak perlu"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "topik"
+     ]
+    },
+    {
+     "v": "claudecode",
+     "say": "Kedua, jika chat harus dilanjutkan, minta model menulis ringkasan singkat. Isinya keputusan dan fakta sejauh ini. Lalu buka chat baru dan tempel ringkasannya saja. Pengetahuan tetap ada, gangguan terbuang.",
+     "title": "TIPS 2 · RINGKAS, MULAI LAGI",
+     "nodes": [
+      "Chat panjang",
+      "Minta ringkasan",
+      "Chat baru",
+      "Tempel ringkasan saja"
+     ],
+     "caption": "Bawa pengetahuan, tinggalkan gangguan",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "minta",
+      "chat baru",
+      "tempel",
+      "Pengetahuan"
+     ],
+     "cc": {
+      "cwd": "~/kontrak",
+      "prompt": "/compact simpan keputusan dan fakta",
+      "context_left": 91,
+      "events": [
+       {
+        "say": "Percakapan sudah diringkas. Ringkasan menyimpan:"
+       },
+       {
+        "say": "Keputusan: sewa 12 bulan, deposit 2 bulan."
+       },
+       {
+        "say": "Fakta: Pasal 7, pindah awal, satu bulan deposit hangus."
+       },
+       {
+        "say": "Sisa: periksa klausul perpanjangan."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "say": "Ketiga, taruh materi penting di tempat yang diperhatikan model. Instruksi utama di awal, pertanyaan di akhir. Lalu ulangi singkat aturan kunci sebelum permintaan terakhir.",
+     "title": "TIPS 3 · PAKAI KEDUA UJUNG",
+     "items": [
+      "Instruksi dulu",
+      "Pertanyaan paling akhir",
+      "Ulangi aturan kunci sekali",
+      "Jangan kubur fakta utama di tengah"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "pertanyaan",
+      "ulangi"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Keempat, jangan tempel seisi perpustakaan jika hanya perlu beberapa paragraf. Sistem retrieval mencari dulu di dokumen Anda, lalu hanya mengirim bagian relevan ke jendela.",
+     "title": "TIPS 4 · LEBIH SEDIKIT, LEBIH TEPAT",
+     "left": {
+      "title": "Tempel semuanya",
+      "items": [
+       "Memenuhi jendela",
+       "Menyembunyikan jawaban",
+       "Lebih mahal"
+      ]
+     },
+     "right": {
+      "title": "Ambil yang relevan",
+      "items": [
+       "Masukan kecil, fokus",
+       "Lebih akurat",
+       "Biaya lebih rendah"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "jendela"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Dan ingat, jendela lebih besar berarti buku lebih besar, bukan otak lebih pintar. Anda bisa memasukkan lebih banyak. Namun kualitas tetap bergantung pada apa yang dimasukkan dan di mana diletakkan.",
+     "tag": "INGAT",
+     "text": "Jendela besar ≠ berpikir lebih baik. Pilih masukan dengan cermat.",
+     "beats": [
+      "Anda bisa",
+      "Namun"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Mari kita rangkum. Model tidak punya memori, hanya buku yang dikirim ulang tiap giliran. Ukuran buku itu adalah jendela konteks, diukur dalam token, dipakai bersama oleh masukan dan keluaran.",
+     "title": "RINGKASAN 4 LANGKAH",
+     "nodes": [
+      "Buku dikirim ulang tiap giliran",
+      "Diukur dengan token",
+      "Masukan + keluaran berbagi",
+      "Panjang: mahal dan melenceng"
+     ],
+     "caption": "Tanpa memori, hanya jendela konteks",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "diukur",
+      "masukan"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Jadi kenapa ia lupa? Karena semua harus muat dalam jendela terbatas yang dikirim ulang tiap giliran. Lakukan sekarang: buka chat baru, tempel ringkasan poin utama di awal. Berikutnya, kita bahas cara kerja AI agent, yang jendelanya penuh lebih cepat lagi. Subscribe agar tidak ketinggalan.",
+     "value": "4 ATURAN",
+     "label": "Chat pendek · Ringkas · Dua ujung · Kirim yang perlu",
+     "beats": [
+      "Lakukan sekarang",
+      "Berikutnya"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Narasi video ini memakai suara buatan AI/mesin (mesin suara: Supertonic 3) dan visualnya dibuat dengan kode. Terjemahan bahasa Indonesia ini belum ditinjau oleh penutur asli.",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-02",
+   "claim": "Jendela konteks adalah jumlah teks maksimum yang bisa dilihat model; masukan dan keluaran berbagi ruang"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-02",
+   "claim": "Lost in the Middle: model memakai informasi di awal dan akhir lebih baik daripada di tengah"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-02",
+   "claim": "Attention: biaya naik secara kuadrat terhadap panjang urutan"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "verified": "2026-12-02",
+   "claim": "Prompt caching memakai ulang awal prompt yang identik untuk menekan biaya dan latensi"
+  }
+ ],
+ "native_review": false
+}

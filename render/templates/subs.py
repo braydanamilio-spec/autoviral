@@ -1,9 +1,11 @@
 """Subtitle logic (pure functions): word timing (ElevenLabs alignment or syllable-weighted estimate), mapping spoken words -> displayed words,
 karaoke chunking (2-4 words), SRT/VTT writers. All times are seconds relative to the scene start, AFTER the atempo factor."""
-import re
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import langs
 
 _VOW = re.compile(r"[aeiouyàáâãäåæèéêëìíîïòóôõöøùúûüýÿăơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]+", re.I)
-END_PUNCT = ".!?…;"
+END_PUNCT = ".!?…;।。！？"
 SOFT_PUNCT = ",:;—"
 
 
@@ -74,10 +76,11 @@ def _ts(t, vtt=False):
 
 
 def wrap_caption(text, width=42):
-    words, lines, cur = text.split(), [], ""
+    words, lines, cur = langs.split(text), [], ""
+    if langs.has_cjk(text): width = width * 3 // 5   # full-width characters
     for w in words:
-        if cur and len(cur) + 1 + len(w) > width: lines.append(cur); cur = w
-        else: cur = (cur + " " + w).strip()
+        if cur and len(langs.join([cur, w])) > width: lines.append(cur); cur = w
+        else: cur = langs.join([cur, w])
     if cur: lines.append(cur)
     return lines[:3]
 

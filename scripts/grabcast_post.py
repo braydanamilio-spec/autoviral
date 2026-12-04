@@ -17,12 +17,17 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_BASE = "https://grabcast-api-342720596878.us-central1.run.app"
 DISC = {"pt-BR": "Narração gerada por IA, revisada por uma pessoa.", "en": "AI-generated narration, reviewed by a person.",
         "de": "KI-generierte Sprecherstimme, von einem Menschen geprüft.", "fr": "Voix générée par IA, relue par une personne.",
-        "vi": "Giọng đọc do AI tạo, được một người duyệt."}
+        "vi": "Giọng đọc do AI tạo, được một người duyệt.",
+        "es": "Narración generada por IA, revisada por una persona.", "id": "Narasi dibuat oleh AI (suara mesin), ditinjau oleh manusia.",
+        "hi": "यह आवाज़ AI (मशीन) से बनाई गई है और एक व्यक्ति ने इसकी समीक्षा की है।", "ja": "ナレーションはAI(機械)が生成し、人が確認しています。"}
 TM = {"en": "Not affiliated with or endorsed by OpenAI, Anthropic, Google or other companies shown; trademarks belong to their owners.",
       "pt-BR": "Sem afiliação ou endosso de OpenAI, Anthropic, Google ou outras empresas mostradas; as marcas pertencem aos seus donos.",
       "de": "Keine Verbindung zu oder Unterstützung durch OpenAI, Anthropic, Google oder andere gezeigte Unternehmen; Marken gehören ihren Inhabern.",
       "fr": "Sans affiliation ni approbation d'OpenAI, Anthropic, Google ou des autres entreprises montrées ; les marques appartiennent à leurs propriétaires.",
       "es": "Sin afiliación ni respaldo de OpenAI, Anthropic, Google u otras empresas mostradas; las marcas pertenecen a sus dueños.",
+      "id": "Tidak berafiliasi dengan atau didukung oleh OpenAI, Anthropic, Google, atau perusahaan lain yang ditampilkan; merek dagang milik pemiliknya.",
+      "hi": "OpenAI, Anthropic, Google या दिखाई गई अन्य कंपनियों से कोई संबद्धता या समर्थन नहीं; ट्रेडमार्क उनके स्वामियों के हैं।",
+      "ja": "OpenAI、Anthropic、Googleなど、表示されている企業との提携や推奨はありません。商標は各社に帰属します。",
       "vi": "Không liên kết và không được OpenAI, Anthropic, Google hay các công ty xuất hiện trong video bảo trợ; nhãn hiệu thuộc về chủ sở hữu."}
 # Real product logos/screens (owner rule 2026-12-03): every description carries the AI-voice line AND the trademark disclaimer.
 DISC = {k: v + "\n" + TM.get(k, TM["en"]) for k, v in DISC.items()}

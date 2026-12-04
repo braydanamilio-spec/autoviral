@@ -6,7 +6,9 @@ Usage: python3 render.py tokens.en.json out.mp4 [--eleven]
      (--eleven uses ElevenLabs mp3 in ../out/audio if present)
 """
 import hashlib, json, math, os, re, shutil, subprocess, sys, tempfile, time
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, features
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langs
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from templates import themes as TH
@@ -26,8 +28,25 @@ FACES = {
     "round": [(_SUP + "Arial Rounded Bold.ttf", None), ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None), ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", None)],
     "mono":  [("/System/Library/Fonts/Menlo.ttc", 1), ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", None)],
 }
+SCRIPT = "latin"   # "deva" (hi) / "jpan" (ja) switch every face to a font that has the glyphs (+ Latin)
+_NOTO, _FREE = "/usr/share/fonts/opentype/noto/", "/usr/share/fonts/truetype/freefont/"
+SCRIPT_FONTS = {"deva": [(_FREE + "FreeSansBold.ttf", None), ("/System/Library/Fonts/Kohinoor.ttc", 0)],
+                "jpan": [(_NOTO + "NotoSansCJK-Bold.ttc", 0), ("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc", 0)]}
+def set_lang(lang):
+    global SCRIPT, VI_MODE
+    SCRIPT = langs.script(lang); VI_MODE = lang != "en"
+def script_font(size):
+    """Font of the current non-Latin script. Fails loudly: a missing font would render empty boxes."""
+    k = (int(size), True, SCRIPT)
+    if k not in _fc:
+        for path, idx in SCRIPT_FONTS[SCRIPT]:
+            if os.path.exists(path): _fc[k] = ImageFont.truetype(path, int(size), index=idx or 0); break
+        else: raise SystemExit("no %s font: apt install fonts-freefont-ttf (hi) / fonts-noto-cjk (ja)" % SCRIPT)
+        if SCRIPT == "deva" and not features.check("raqm") and os.environ.get("CI"): raise SystemExit("Hindi needs complex shaping: apt install libraqm0 libfribidi0")
+    return _fc[k]
 VI_MODE = False   # Vietnamese: Menlo/DejaVu-mono lack many tone-mark glyphs -> labels use the sans face, code windows use bundled IBM Plex Mono (OFL, full Vietnamese)
 def font(size, bold=True, mono=False):
+    if SCRIPT != "latin": return script_font(size)
     face = "mono" if (mono and not VI_MODE) else FACE
     k = (int(size), bold, face)
     if k not in _fc:
@@ -41,6 +60,7 @@ def font(size, bold=True, mono=False):
         else: _fc[k] = ImageFont.load_default()
     return _fc[k]
 def code_font(size):
+    if SCRIPT != "latin": return script_font(size)
     if VI_MODE:
         p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "fonts", "IBMPlexMono-Bold.ttf"); k = (int(size), True, "vicode")
         if k not in _fc: _fc[k] = ImageFont.truetype(p, int(size)) if os.path.exists(p) else font(size, True)
@@ -204,8 +224,8 @@ def corner_ticks(d, x0, y0, x1, y1, col, a=1.0, L=22, o=10):
 
 def wrap(d, s, f, maxw):
     out, cur = [], ""
-    for w in s.split():
-        t = (cur + " " + w).strip()
+    for w in langs.split(s):
+        t = langs.join([cur, w])
         if tw(d, t, f)[0] <= maxw: cur = t
         else:
             if cur: out.append(cur)
@@ -281,6 +301,7 @@ def lerpc(a, b, k): return tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3)
 _KFONTS = {}
 def kfont(sz):
     """Caption font: bundled Anton (OFL, heavy condensed, covers Latin + Vietnamese) so Mac previews and Actions look the same; falls back to the bold system face."""
+    if SCRIPT != "latin": return script_font(sz)
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "fonts", "Anton-Regular.ttf"); k = int(sz)
     if k not in _KFONTS: _KFONTS[k] = ImageFont.truetype(p, k) if os.path.exists(p) else font(k, True)
     return _KFONTS[k]
@@ -855,6 +876,8 @@ def apply_style(st):
     global BPM
     global SUBCFG, VI_MODE
     VI_MODE = (st.get("lang") == "vi")
+    if langs.script(st.get("lang")) != "latin": set_lang(st.get("lang"))
+    else: globals()["SCRIPT"] = "latin"
     set_format(st.get("format", "9:16")); set_theme(st["theme"]); set_motion(st["motion"]); BPM = TH.MUSIC.get(st.get("music"), 0)
     SUBCFG = sub_cfg(st.get("lang"), st.get("format", "9:16")); SUBCFG.update(st.get("subtitles") or {})
     if opt("--karaoke"): SUBCFG["karaoke"] = opt("--karaoke") == "on"
@@ -945,9 +968,9 @@ def cli_sheet(kind, out):
 # ---------- visual-director lint ----------
 JARGON = ['context window', 'tokenization', 'tokenizer', 'parameters', 'inference', 'embedding', 'latency', 'throughput', 'quantization', 'architecture', 'transformer', 'attention', 'vector', 'hallucinat', 'api', 'kv cache', 'fine-tun']
 
-SPEECH_WPS = {"en": 2.5, "pt-BR": 2.5, "de": 2.3, "fr": 2.6, "vi": 3.1}   # spoken words/second at tempo 1.0 (draft timing estimate; vi words are mostly one syllable)
+SPEECH_WPS = {"en": 2.5, "pt-BR": 2.5, "de": 2.3, "fr": 2.6, "vi": 3.1, "es": 2.6, "id": 2.4, "hi": 2.4, "ja": 2.4}   # spoken words/second at tempo 1.0 (draft timing estimate; vi words are mostly one syllable)
 def est_dur(sc, lang=None):  # estimate used by the draft stage / lint / captions when there is no audio (includes the voice.json tempo)
-    return max(2.6 / voice_tempo(lang), len(sc["say"].split()) / SPEECH_WPS.get(lang, 2.5) / voice_tempo(lang)) + 0.45
+    return max(2.6 / voice_tempo(lang), len(langs.split(sc["say"])) / SPEECH_WPS.get(lang, 2.5) / voice_tempo(lang)) + 0.45
 
 def scene_brands(sc):
     """(mentioned in say/sub/caption/headline, shown on screen) as registry ids. Non-`vis` scenes can never show logos."""

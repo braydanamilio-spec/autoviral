@@ -8,6 +8,8 @@ import json, os, re, sys, glob, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REPO, "pipeline"))
+sys.path.insert(0, os.path.join(REPO, "render"))
+import langs
 try:
     import common as C
 except Exception:                                    # keep the gate runnable even without pipeline/
@@ -34,15 +36,15 @@ except Exception:
 WEIGHTS = {"new_value": 13, "depth": 10, "sources": 14, "hook": 10, "structure": 9, "variety": 8, "language": 7, "scene_purpose": 9, "compliance": 6, "spelling": 8, "visual_facts": 6}
 assert sum(WEIGHTS.values()) == 100
 THRESHOLD = 92
-WPM = {"en": 150, "vi": 165, "pt-BR": 160, "de": 140, "fr": 150}   # spoken words/min for duration estimates (tempo 1.15 already in voice chain)
+WPM = {"en": 150, "vi": 165, "pt-BR": 160, "de": 140, "fr": 150, "es": 160, "id": 145, "hi": 145, "ja": 145}   # spoken words/min for duration estimates (tempo 1.15 already in voice chain)
 LONG_TEMPLATES = {"title", "stat", "flow", "points", "compare", "meter", "quote"}
 STOCK_KEYS = {"stock", "bg_video", "broll", "b_roll", "pexels", "pixabay", "video_url", "keyword_video"}
-DEEP_RE = re.compile(r"(?i)(go deeper|deep dive|under the hood|expert|inside|internals|bên trong|chuyên sâu|nâng cao|por dentro|aprofund|expert|tiefer|innen|en profondeur|dans les coulisses|coulisses)")
-RECAP_RE = re.compile(r"(?i)(recap|summary|next|do this|try|checklist|tóm lại|tóm tắt|mẹo|làm ngay|hãy thử|resumo|próximo|dica|fazer|fazit|nächste|tipp|jetzt|résumé|prochaine|astuce|conseil)")
-ACTION_RE = re.compile(r"(?i)(do this|try|next step|test it|làm ngay|việc làm|hãy thử|thử ngay|faça|teste|experimente|jetzt|probier|teste das|à faire|essayez|testez)")
+DEEP_RE = re.compile(r"(?i)(go deeper|deep dive|under the hood|expert|inside|internals|bên trong|chuyên sâu|nâng cao|por dentro|aprofund|expert|tiefer|innen|en profondeur|dans les coulisses|coulisses|profundiza|por dentro|lebih dalam|अंदर से|गहराई|深掘り|仕組みの中)")
+RECAP_RE = re.compile(r"(?i)(recap|summary|next|do this|try|checklist|tóm lại|tóm tắt|mẹo|làm ngay|hãy thử|resumo|próximo|dica|fazer|fazit|nächste|tipp|jetzt|résumé|prochaine|astuce|conseil|resumen|siguiente|prueba|consejo|haz|ringkasan|berikutnya|coba|tips|सार|अगला|आज़मा|करें|まとめ|次回|試し|実践)")
+ACTION_RE = re.compile(r"(?i)(do this|try|next step|test it|làm ngay|việc làm|hãy thử|thử ngay|faça|teste|experimente|jetzt|probier|teste das|à faire|essayez|testez|hazlo|pruébalo|prueba|haz esto|coba|lakukan|आज़माएँ|आज़माइए|करके देखें|अभी करें|試して|やってみ|実践)")
 STOPW = set("và của là một cho với khi thì có không the and for with this that you your vậy mình bạn nó".split())
 DISCLOSE_RE = re.compile(r"(?i)(ai[- ]generated|synthetic|ai voice|ai-voice|giọng (đọc )?ai|giọng nói (do )?ai|voz (gerada|sintética)|ia\b.{0,30}voz|ki-stimme|synthetische|voix (de synthèse|générée|ia)|voz de ia)")
-HOOK_PATTERNS = [r"\?", r"\d", r"(?i)\b(never|nobody|stop|wrong|myth|but|actually|không phải|chưa bao giờ|đừng|nhưng|nunca|ninguém|mas|errado|nie|niemand|aber|falsch|jamais|personne|mais|faux)\b"]
+HOOK_PATTERNS = [r"[?？]", r"\d", r"(?i)(nunca|nadie|pero|error|tidak pernah|bukan|tetapi|salah|नहीं|लेकिन|गलत|ではありません|しかし|実は|間違い)", r"(?i)\b(never|nobody|stop|wrong|myth|but|actually|không phải|chưa bao giờ|đừng|nhưng|nunca|ninguém|mas|errado|nie|niemand|aber|falsch|jamais|personne|mais|faux)\b"]
 SOURCE_HOSTS_PREF = re.compile(r"(?i)(docs?\.|developer\.|github\.com|arxiv\.org|openai\.com|anthropic\.com|google|microsoft|aws\.amazon|learn\.|\.gov|\.edu|ietf\.org|w3\.org|huggingface\.co)")
 
 
@@ -135,7 +137,7 @@ def spelling_issues(text, lang, allow=None):
         ctx = text[max(0, m.start() - 6):m.end() + 6]
         if lang in ("en", "fr", "pt-BR", "de") and re.search(r"(?i)[a-z]['’](s|t|re|ve|ll|d|m|l|d|qu|j|n|c|s)\b|\b(l|d|j|n|qu|s|c|m|t)['’]", ctx): continue
         crit.append(("stray glyph", ctx.strip()))
-    for m in re.finditer(r"(?i)\b(\w+)\s+\1\b", text):
+    for m in re.finditer(r"(?i)(?<![\wऀ-ॿ])([\wऀ-ॣॱ-ॿ]+)\s+\1(?![\wऀ-ॿ])", text):
         if not m.group(1).isdigit(): soft.append(("doubled word", m.group(0)))
     for m in re.finditer(r"\S\s+[,.;:!?](?!\d)", text):
         if lang != "fr": soft.append(("space before punctuation", m.group(0)))
@@ -153,8 +155,12 @@ def spelling_issues(text, lang, allow=None):
 
 def lin_(v, good, bad): return 1.0 if v <= good else 0.0 if v >= bad else 1 - (v - good) / float(bad - good)
 
-def sent_split(t): return [x for x in re.split(r"(?<=[.!?…])\s+", (t or "").strip()) if x]
-def nwords(t): return len(re.findall(r"\w+", t or "", re.U))
+def sent_split(t): return [x for x in re.split(langs.SENT_SPLIT, (t or "").strip()) if x]
+def nwords(t): return len(langs.split(t)) if langs.has_cjk(t) else len(re.findall(langs.WORD, t or ""))
+# languages added after pipeline/common.py (that list also drives the news pipeline, so they are kept here)
+EXTRA_STOP = {"es": "de la que el en y a los del se las por un para con no una su al lo como más pero", "id": "yang dan di itu dengan untuk tidak ini dari dalam akan pada juga saya ke bisa ada kita anda atau"}
+SCRIPT_RE = {"hi": r"[\u0900-\u097f]", "ja": r"[\u3040-\u30ff\u4e00-\u9fff]"}
+DISCLOSE_MORE = r"(?i)(suara (buatan )?(ai|mesin)|dibuat (oleh )?ai|आवाज़.{0,30}(ai|मशीन)|(ai|मशीन).{0,30}आवाज़|(ai|機械).{0,15}(音声|ナレーション|生成)|(音声|ナレーション).{0,15}(ai|機械))"
 
 
 def load(path):
@@ -256,7 +262,7 @@ def evaluate(path, hist_base=None, judge=None):
     tpl = [sc.get("v") for sc in scenes]
     ev = {"comparison_table": "compare" in tpl, "calculation": "meter" in tpl or any(re.search(r"\d", str(sc.get("value", ""))) for sc in scenes if sc.get("v") == "stat"),
           "decision_framework": "compare" in tpl or "flow" in tpl, "runnable_code": any(ui_code(sc) or re.search(r"(?m)^\s*[$>]|```", visible_text(sc)) for sc in scenes),
-          "pitfalls": bool(re.search(r"(?i)(pitfall|mistake|trap|wrong|sai lầm|lỗi|bẫy|armadilha|erro|fehler|falle|erreur|piège)", allsay)), "checklist": "points" in tpl}
+          "pitfalls": bool(re.search(r"(?i)(pitfall|mistake|trap|wrong|sai lầm|lỗi|bẫy|armadilha|erro|fehler|falle|erreur|piège|trampa|fallo|kesalahan|jebakan|keliru|गलती|गलत|जाल|間違い|失敗|落とし穴|ミス)", allsay)), "checklist": "points" in tpl}
     backed = [t for t in vt if ev.get(t, t in ("analysis", "own_benchmark"))]
     c.add("declared types are visible in scenes", 6, (len(backed) / max(1, len(vt))) if vt else 0, "backed: %s" % backed)
     c.add("own evidence (benchmark/code/real numbers)", 4, 1 if ({"own_benchmark", "runnable_code", "calculation"} & set(vt) and any(ev.get(t) for t in ("runnable_code", "calculation"))) else 0)
@@ -320,7 +326,7 @@ def evaluate(path, hist_base=None, judge=None):
     # complete ending: do-now near the end, callback to the opening promise, silent end-card text
     tail_say = " ".join(says[-3:])
     if not ACTION_RE.search(tail_say): critical.append("no ending: the last scenes give the viewer nothing to do next")
-    words_of = lambda t: {w for w in re.findall(r"[^\W_]+", t.lower()) if (len(w) > 2 or w.isdigit()) and w not in STOPW}
+    words_of = lambda t: {w.strip("。、！？") for w in (langs.split(t.lower()) if langs.has_cjk(t) else re.findall(langs.WORD, t.lower())) if (len(w) > 2 or w.isdigit()) and w not in STOPW}
     if len(words_of(" ".join(says[:1])) & words_of(tail_say)) < 2: fix("structure", "ending does not answer the opening hook: call back its question / number")
     oc = S.get("outro") or {}
     if not all(str(oc.get(k, "")).strip() for k in ("takeaway", "action", "next")): critical.append("no end card text: add outro {takeaway, action, next}")
@@ -357,8 +363,14 @@ def evaluate(path, hist_base=None, judge=None):
     prose = allsay
     ws = C.words(re.sub(r"https?://\S+", "", prose))
     ratio = {l: sum(1 for w in ws if w in {C.fold(x) for x in STOP.get(l, [])}) / max(1, len(ws)) for l in C.LANGS if STOP.get(l)}
+    for l, words_ in EXTRA_STOP.items():
+        if l == lang: ratio[l] = sum(1 for w in ws if w in {C.fold(x) for x in words_.split()}) / max(1, len(ws))
     best = max(ratio, key=ratio.get) if ratio else lang
     right = (not ratio) or (ratio.get(lang, 0) >= 0.05 and not (best != lang and ratio[best] > ratio[lang] * 1.5))
+    if lang in SCRIPT_RE:   # own script: judged by the share of letters in it (product names stay Latin)
+        letters = [ch for ch in prose if ch.isalpha()]
+        share = sum(1 for ch in letters if re.match(SCRIPT_RE[lang], ch)) / max(1, len(letters))
+        right = share >= 0.6; ratio = {lang + " script": share}
     c.add("text is really %s (stopword ratio)" % lang, 3, 1 if right else 0, str({k: round(v, 3) for k, v in ratio.items()}))
     if not right: critical.append("narration does not look like %s" % lang)
     if lang == "vi":
@@ -369,10 +381,10 @@ def evaluate(path, hist_base=None, judge=None):
     avg = sum(sl) / len(sl)
     c.add("short sentences (avg <= 18, max <= 32 words)", 2, (1 if avg <= 18 else max(0, 1 - (avg - 18) / 10)) * (1 if max(sl) <= 32 else 0.6), "avg %.1f max %d" % (avg, max(sl)))
     if avg > 18 or max(sl) > 32: fix("language", "sentences too long (avg %.1f, max %d): split them" % (avg, max(sl)))
-    bad = [sc for sc in says if sc and not re.search(r"[.!?…。]$", sc.strip())]
+    bad = [sc for sc in says if sc and not re.search(r"[.!?…。।！？]$", sc.strip())]
     c.add("each narration ends with punctuation (TTS pacing)", 1, 1 - len(bad) / max(1, len(says)))
     if bad: fix("language", "%d narration lines lack final punctuation (TTS pauses)" % len(bad))
-    ph = re.search(r"(?i)(\{\{|\bTODO\b|lorem ipsum|as an ai language model|\[fixture\]|\bTBD\b|xxx)", json.dumps(S, ensure_ascii=False))
+    ph = re.search(r"(?i:\{\{|lorem ipsum|as an ai language model|\[fixture\]|\bTBD\b|xxx)|\bTODO\b", json.dumps(S, ensure_ascii=False))
     c.add("no placeholders / leftovers", 1, 0 if ph else 1)
     if ph: critical.append("placeholder text: %r" % ph.group(0))
     low = C.fold(allsay + " " + " ".join(visible_text(s) for s in scenes))
@@ -402,7 +414,7 @@ def evaluate(path, hist_base=None, judge=None):
 
     # ---- compliance (8)
     c = C_("compliance")
-    dis = bool(S.get("disclosure")) or bool(DISCLOSE_RE.search(allsay + " " + json.dumps(S.get("meta", {}), ensure_ascii=False)))
+    dis = bool(S.get("disclosure")) or bool(re.search(DISCLOSE_MORE, allsay)) or bool(DISCLOSE_RE.search(allsay + " " + json.dumps(S.get("meta", {}), ensure_ascii=False)))
     c.add("AI-voice disclosure (script.disclosure or spoken/meta)", 3, 1 if dis else 0)
     if not dis: fix("compliance", "add top-level disclosure (text used in description + containsSyntheticMedia=true) or a spoken line")
     b = [w for w in BANNED.get(lang, []) + BANNED.get("en", []) if C.fold(w) in low]

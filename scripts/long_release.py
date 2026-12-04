@@ -7,7 +7,9 @@ Upload stays a separate, owner-approved step: scripts/yt_upload.py <slug> privat
 import argparse, datetime, json, os, re, sys
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(R, "render")); sys.path.insert(0, os.path.join(R, "scripts"))
-HEAD = {"vi": ("Bài viết chi tiết", "Chương", "Nguồn"), "en": ("Full write-up", "Chapters", "Sources")}
+HEAD = {"vi": ("Bài viết chi tiết", "Chương", "Nguồn"), "en": ("Full write-up", "Chapters", "Sources"),
+        "es": ("Artículo completo", "Capítulos", "Fuentes"), "id": ("Artikel lengkap", "Bab", "Sumber"),
+        "hi": ("पूरा लेख", "अध्याय", "स्रोत"), "ja": ("詳しい記事", "チャプター", "出典")}
 
 
 def mmss(t): t = int(t); return "%d:%02d:%02d" % (t // 3600, t // 60 % 60, t % 60) if t >= 3600 else "%02d:%02d" % (t // 60, t % 60)
@@ -16,7 +18,8 @@ def mmss(t): t = int(t); return "%d:%02d:%02d" % (t // 3600, t // 60 % 60, t % 6
 def chapters(S, words):
     """[(t, title)] from the final words.json: words are concatenated per scene in flatten() order, chapter cards voice their title."""
     from render_long import flatten
-    items = flatten(S); n = [len((s.get("vsay") or s.get("say") or "").split()) for s in items]
+    import langs
+    items = flatten(S); n = [len(langs.split(s.get("vsay") or s.get("say") or "")) for s in items]
     if sum(n) != len(words): return []
     out, k = [(0.0, next((c["title"] for c in S["chapters"] if c.get("intro")), S["chapters"][0]["title"]))], 0
     for s, c in zip(items, n):
@@ -40,7 +43,7 @@ def disc_lines(path=None):
 def meta(slug, lang, item, S, words, base, publish_at):
     DISC = disc_lines()   # AI-voice line + trademark disclaimer (owner rule 2026-12-03), same text as yt_upload.py
     h = HEAD.get(lang, HEAD["en"]); first = next((s.get("say", "") for c in S["chapters"] for s in c["scenes"] if s.get("say")), "")
-    hook = re.split(r"(?<=[.?!])\s", first.strip())[0]
+    hook = re.split(r"(?<=[.?!।])\s|(?<=[。？！])", first.strip())[0]
     d = [hook, ""]
     if (item.get("post") or {}).get("url"): d += ["%s: %s%s" % (h[0], base, item["post"]["url"]), ""]
     ch = chapters(S, words)

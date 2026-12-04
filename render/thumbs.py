@@ -17,6 +17,8 @@ NFC = lambda s: unicodedata.normalize("NFC", str(s))
 
 
 def font(px, weight="Black"):
+    import render as R
+    if R.SCRIPT != "latin": return R.script_font(px)
     return ImageFont.truetype(os.path.join(HERE, "assets", "fonts", f"BeVietnamPro-{weight}.ttf"), px)
 
 
@@ -164,6 +166,7 @@ def lang_of(S, path):
 
 
 def long_thumb(S, path, variant="a"):
+    import render as R; R.set_lang(S.get("lang"))
     th = S["thumb"]; W, H = 1280, 720; accent = {"a": C["cyan"], "b": C["yellow"], "c": C["green"]}[variant]
     cv = Canvas(W, H, accent, (40, 40, W - 40, H - 40)); ids = brands(S, 2); lang = lang_of(S, path)
     art = ART.LONG[slug_of(S, path, ART.LONG)]["abc".index(variant)]

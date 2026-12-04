@@ -1,10 +1,11 @@
 name: tts-sample
 # One short sample per language with the OWNER-APPROVED free voice (render/tts.py chain, strict = primary provider only, never ElevenLabs).
-# vi VieNeu v3 Turbo | en Kokoro am_puck | pt-BR Kokoro pm_alex | fr Kokoro ff_siwis | de Qwen3-TTS 0.6B.  Artifact: tts-sample.
+# vi VieNeu v3 Turbo | en Kokoro am_puck | pt-BR Kokoro pm_alex | fr Kokoro ff_siwis | de Qwen3-TTS 0.6B
+# New (owner has NOT approved yet): es Kokoro em_alex | hi Kokoro hm_omega | ja Kokoro jf_alpha | id Supertonic 3 M1.  Artifact: tts-sample.
 on:
   workflow_dispatch:
     inputs:
-      lang: { description: 'all | vi | en | pt-BR | fr | de', default: 'all' }
+      lang: { description: 'all | vi | en | pt-BR | fr | de | es | id | hi | ja', default: 'all' }
       text: { description: 'optional custom text (empty = 3 sentences from render/voice_lab/texts.json)', default: '' }
       fmt: { description: 'tempo format from render/voice.json: 9:16 (x1.22) or 16:9 (x1.15)', default: '9:16' }
 permissions: { contents: read }
@@ -21,7 +22,7 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
-          L = ["vi", "en", "pt-BR", "fr", "de"]; x = os.environ["LANG_IN"]
+          L = ["vi", "en", "pt-BR", "fr", "de", "es", "id", "hi", "ja"]; x = os.environ["LANG_IN"]
           assert x == "all" or x in L, "bad lang"; assert os.environ["FMT"] in ("9:16", "16:9"), "bad fmt"
           print("matrix=" + json.dumps({"lang": L if x == "all" else [x]}))
           PY
@@ -43,6 +44,8 @@ jobs:
           pip install -q soundfile numpy
           case "$LANG_" in
             vi) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q vieneu ;;
+            id) pip install -q supertonic ;;
+            ja) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2' 'misaki[ja]' && python3 -m unidic download ;;
             de|pt-BR|fr) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts piper-tts ;;
             *)  pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q 'kokoro>=0.9.2' ;;
           esac
@@ -55,7 +58,7 @@ jobs:
           else bash tests/ci_run.sh "tts-sample $LANG_" python3 render/tts.py --sample "$LANG_" --out out/tts-sample/work --fmt "$FMT"; fi
           cp "out/tts-sample/work/$LANG_.mp3" out/tts-sample/
       - name: Fallback voice (only if the approved primary failed; file is named *.fallback-<provider>.mp3)
-        if: ${{ steps.primary.outcome == 'failure' }}
+        if: ${{ steps.primary.outcome == 'failure' && !contains(fromJSON('["es","id","hi","ja"]'), matrix.lang) }}
         run: |
           python3 render/tts.py --sample "$LANG_" --out out/tts-sample/fb --fmt "$FMT" --fallback
           cp out/tts-sample/fb/*.fallback-*.mp3 out/tts-sample/

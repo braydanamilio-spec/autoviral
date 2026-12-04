@@ -1,0 +1,608 @@
+{
+ "outro": {
+  "takeaway": "Cuanto más largo el chat, más fácil que olvide: la ventana es limitada.",
+  "action": "Abre un chat nuevo y pega el resumen al inicio.",
+  "next": "¿Cómo funciona un agente de IA?"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "APRENDE IA PASO A PASO",
+ "ep": "LARGO 1",
+ "title": "Cómo funciona de verdad la ventana de contexto de la IA (y por qué tu chat empeora)",
+ "thumb": {
+  "line1": "¿POR QUÉ LA IA",
+  "line2": "OLVIDA?",
+  "badge": "?",
+  "tag": "VENTANA DE CONTEXTO"
+ },
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "¿Por qué tu chat de IA olvida lo que pediste al principio? No está roto, pero tiene un límite. Al final del video tendrás 4 reglas para evitarlo.",
+     "lines": [
+      "VENTANA DE CONTEXTO",
+      "DE LA IA"
+     ],
+     "tag": "CÓMO FUNCIONA DE VERDAD"
+    },
+    {
+     "v": "quote",
+     "say": "Vamos de la ventana de contexto a los tokens, y luego a los trucos.",
+     "tag": "LA RUTA",
+     "text": "Ventana → Tokens → Por dentro → Trucos prácticos",
+     "beats": [
+      "tokens",
+      "trucos"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Un bloc de notas, no una memoria",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Un modelo de lenguaje no recuerda tu conversación. Cada vez que pulsas enviar, la aplicación empaqueta toda la conversación desde el inicio. Luego se la entrega otra vez al modelo, que empieza desde cero.",
+     "tag": "LA IDEA CLAVE",
+     "text": "El modelo no guarda estado. La app reenvía todo en cada turno.",
+     "beats": [
+      "Cada vez",
+      "Luego"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Piénsalo como un bloc de notas. Tus mensajes, las respuestas y los archivos que pegas se escriben en ese bloc. Las instrucciones ocultas de la aplicación también. El modelo lee el bloc completo y después escribe lo que sigue.",
+     "title": "UNA SOLICITUD",
+     "nodes": [
+      "Tus mensajes",
+      "Instrucciones + archivos",
+      "El modelo lee todo",
+      "La respuesta"
+     ],
+     "caption": "Todo lo que sabe ahora está en el bloc",
+     "beats": [
+      "instrucciones",
+      "modelo"
+     ]
+    },
+    {
+     "v": "shot",
+     "say": "El tamaño de ese bloc es la ventana de contexto. Es la cantidad máxima de texto que el modelo puede ver en una solicitud. Lo que queda fuera del límite, para el modelo no existe.",
+     "value": "EL LÍMITE",
+     "label": "Máximo de texto por solicitud, entrada y salida juntas",
+     "beats": [
+      "texto"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "shot": "ep1-context-window-docs",
+     "title": "DOCUMENTO ORIGINAL: VENTANA DE CONTEXTO"
+    },
+    {
+     "v": "compare",
+     "say": "Así que memoria y contexto son cosas distintas. Una persona recuerda la semana pasada sin volver a leerla. El modelo solo sabe lo que está en el bloc. Las funciones llamadas memoria solo guardan notas cortas y las vuelven a pegar.",
+     "title": "MEMORIA vs CONTEXTO",
+     "left": {
+      "title": "Memoria humana",
+      "items": [
+       "Dura varios días",
+       "Recuerda sin releer",
+       "Borrosa pero duradera"
+      ]
+     },
+     "right": {
+      "title": "Ventana de contexto",
+      "items": [
+       "Solo en esta solicitud",
+       "Se reenvía cada turno",
+       "Exacta pero temporal"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "volver",
+      "memoria"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tokens: la unidad de medida",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "La ventana no se mide en palabras ni en letras. Se mide en tokens. Un tokenizador corta tu texto en trozos pequeños. Cada trozo corresponde a un número que el modelo puede procesar.",
+     "title": "DEL TEXTO A LOS NÚMEROS",
+     "nodes": [
+      "Texto original",
+      "Tokenizador",
+      "Trozos",
+      "ID de token"
+     ],
+     "caption": "El modelo solo ve números",
+     "beats": [
+      "tokenizador",
+      "trozo"
+     ],
+     "term": {
+      "title": "python3 — tiktoken",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "import tiktoken",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc = tiktoken.get_encoding(\"o200k_base\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc.encode(\"Ventana de contexto\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(_)",
+        "prompt": ">>> "
+       }
+      ]
+     }
+    },
+    {
+     "v": "stat",
+     "say": "En inglés, un token equivale en promedio a unos 4 caracteres, cerca de tres cuartos de una palabra. Entonces 1000 tokens son unas 750 palabras, más o menos una página y media.",
+     "value": "≈ 750 palabras",
+     "label": "equivalen a unos 1000 tokens en inglés",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "unas"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Hagamos la cuenta. Supón una ventana de doscientos mil tokens. Pegas un documento de 50000 tokens y ya llevas 30000 tokens de chat. Quedan 120000 tokens para la respuesta y todo lo que venga. Haz este cálculo antes de pegar.",
+     "value": "200K − 50K − 30K = 120K",
+     "label": "Ejemplo: tokens que quedan para la respuesta",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "cálculo"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Las palabras comunes suelen ser un solo token. Las palabras raras, los nombres propios y el código se parten en varios trozos. Los números y los emojis también pueden costar más de lo esperado.",
+     "title": "QUÉ GASTA MUCHOS TOKENS",
+     "items": [
+      "Palabras raras partidas",
+      "Código y símbolos suman",
+      "Los números largos se parten",
+      "Un emoji puede costar varios"
+     ],
+     "beats": [
+      "código"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "El idioma también importa. Los tokenizadores se construyeron sobre todo alrededor del inglés. Por eso muchos otros idiomas necesitan más tokens para la misma idea. El mismo mensaje en español o en portugués puede ocupar más ventana.",
+     "title": "MISMA IDEA, DISTINTO COSTO",
+     "left": {
+      "title": "Inglés",
+      "items": [
+       "Menos tokens",
+       "Cabe más"
+      ]
+     },
+     "right": {
+      "title": "Muchos otros idiomas",
+      "items": [
+       "Más tokens por frase",
+       "La ventana se llena antes"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tokens",
+      "muchos",
+      "otros",
+      "más",
+      "ventana"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Además, la ventana es compartida. Tu pregunta, los archivos, el historial y la respuesta en curso cuentan en el mismo total. Una respuesta muy larga deja menos espacio para todo lo demás.",
+     "label": "UN SOLO PRESUPUESTO",
+     "pct": 70,
+     "color": "cyan",
+     "caption": "Entrada + historial + salida = ventana",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "cuentan"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Los modelos que razonan paso a paso antes de responder también gastan tokens en ese razonamiento. Los tokens de razonamiento ocupan espacio como cualquier texto, así que una pregunta difícil puede llenar la ventana muy rápido.",
+     "tag": "NO LO OLVIDES",
+     "text": "Los tokens de razonamiento también cuentan.",
+     "beats": [
+      "Los tokens"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Por dentro del modelo",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Dentro del modelo hay un mecanismo llamado atención. Permite que cada token mire a los anteriores para decidir qué es importante. Así, un pronombre se conecta con el sustantivo correcto de varias frases atrás.",
+     "title": "ATENCIÓN",
+     "nodes": [
+      "Token",
+      "Mira los tokens previos",
+      "Pondera lo importante",
+      "Construye significado"
+     ],
+     "caption": "Cada token nuevo puede mirar todo el bloc",
+     "beats": [
+      "mire",
+      "importante"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Esto es potente pero caro. En su versión básica, comparar cada token con todos los demás hace que el costo crezca con el cuadrado de la longitud. Con el doble de texto, ese trabajo casi se cuadruplica.",
+     "value": "2× texto → 4× trabajo",
+     "label": "La atención básica crece al cuadrado",
+     "src": "https://arxiv.org/abs/1706.03762",
+     "beats": [
+      "costo"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Los ingenieros lo combaten con trucos ingeniosos. La atención optimizada, el caché de resultados intermedios y los métodos dispersos reducen el costo. Aun así, una entrada larga sigue siendo más lenta y cara que una corta.",
+     "title": "CÓMO SE HACE VIABLE EL CONTEXTO LARGO",
+     "items": [
+      "Atención más rápida",
+      "Caché clave-valor de lo ya hecho",
+      "Atención dispersa más lista",
+      "Aun así: más largo, más lento"
+     ],
+     "beats": [
+      "caché",
+      "dispersos",
+      "Aun"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "El caché también tiene un precio. Para no recalcular el pasado, el modelo guarda valores intermedios de cada token. Esa memoria crece con la conversación y debe vivir en la tarjeta gráfica.",
+     "label": "CACHÉ CLAVE-VALOR",
+     "pct": 55,
+     "color": "yellow",
+     "caption": "Más tokens, más memoria por usuario",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "token"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Ahora viene lo sorprendente. Un modelo puede aceptar una ventana enorme y aun así usarla de forma desigual. Los estudios con prompts largos muestran algo. El modelo aprovecha mejor el inicio y el final que los datos enterrados en medio.",
+     "tag": "PERDIDO EN EL MEDIO",
+     "text": "Inicio y final reciben atención. El medio se difumina.",
+     "beats": [
+      "Un modelo",
+      "Los estudios",
+      "El modelo"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Por qué los chats largos empeoran",
+   "scenes": [
+    {
+     "v": "claudecode",
+     "say": "Cuando un chat se alarga, el bloc se llena de mensajes viejos, callejones sin salida y correcciones. La precisión suele bajar a medida que crece el prompt, incluso antes de llegar al límite oficial.",
+     "label": "UN CHAT QUE SE LLENA",
+     "pct": 88,
+     "color": "red",
+     "caption": "El ruido se acumula mucho antes del límite",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "antes"
+     ],
+     "title": "UN CHAT QUE SE LLENA",
+     "cc": {
+      "cwd": "~/contrato",
+      "prompt": "¿Qué dice la cláusula 7 sobre irse antes?",
+      "context_left": 8,
+      "events": [
+       {
+        "tool": "Read",
+        "arg": "contrato-de-renta.md",
+        "result": "Read 1240 lines"
+       },
+       {
+        "tool": "Read",
+        "arg": "notas-de-40-turnos.md",
+        "result": "Read 860 lines"
+       },
+       {
+        "tool": "Grep",
+        "arg": "\"salida anticipada\"",
+        "result": "Found 14 matches"
+       },
+       {
+        "say": "Cláusula 7: si sales antes, pierdes un mes de depósito."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "say": "Varias cosas fallan a la vez. Las primeras instrucciones se diluyen. Los mensajes contradictorios lo confunden. El contenido irrelevante compite por la atención. Y en el límite, lo más antiguo se recorta o se resume.",
+     "title": "QUÉ FALLA",
+     "items": [
+      "Las primeras órdenes se diluyen",
+      "Lo viejo contradice lo nuevo",
+      "El texto sobrante distrae",
+      "En el límite se pierde lo antiguo"
+     ],
+     "beats": [
+      "contradictorios"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "El costo también cuenta. La mayoría de los servicios cobra todos los tokens de entrada en cada turno. En una conversación larga pagas por reenviar el mismo historial una y otra vez. Y las respuestas tardan más.",
+     "title": "CHAT CORTO vs LARGO",
+     "left": {
+      "title": "Chat corto y enfocado",
+      "items": [
+       "Barato",
+       "Rápido",
+       "Instrucciones claras"
+      ]
+     },
+     "right": {
+      "title": "Chat sin fin",
+      "items": [
+       "Pagas el historial cada turno",
+       "Respuestas más lentas",
+       "Respuestas a la deriva"
+      ]
+     },
+     "bad_left": false
+    },
+    {
+     "v": "flow",
+     "say": "Un ejemplo concreto. Haces 40 turnos sobre un contrato de 20000 tokens. En cada turno se reenvía el contrato entero. 40 por 20000 son 800000 tokens de entrada, solo por un documento. En un chat nuevo con un resumen de 2000 tokens, cada turno pesa diez veces menos.",
+     "title": "EJEMPLO: 40 TURNOS",
+     "nodes": [
+      "Contrato de 20K tokens",
+      "Reenviado 40 turnos",
+      "= 800K tokens de entrada",
+      "Resumen 2K: 10 veces menos"
+     ],
+     "caption": "Supuesto: documento de 20 000 tokens, 40 preguntas",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "reenvía",
+      "tokens",
+      "resumen",
+      "tokens"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Hay un truco útil del lado del proveedor llamado prompt caching. Si el inicio del prompt no cambia, el sistema puede reutilizar el trabajo ya hecho. Así las solicitudes repetidas salen más baratas y rápidas.",
+     "value": "−90%",
+     "label": "Inicio idéntico en caché: releerlo cuesta hasta 90% menos",
+     "beats": [
+      "inicio"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Los tres errores más comunes. Pegar un documento entero cuando bastan unos párrafos. Usar un solo chat para todo. Y olvidar que las respuestas largas también gastan tokens. Evítalos y tus chats rendirán mejor.",
+     "title": "3 ERRORES COMUNES",
+     "items": [
+      "Pegar todo cuando basta una parte",
+      "Un solo chat para todo",
+      "Olvidar que la respuesta gasta tokens"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "chat",
+      "olvidar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cómo trabajar con ella",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Primero, abre un chat nuevo para cada tarea nueva. Un bloc limpio es mejor que uno saturado, y nada del tema anterior puede interferir.",
+     "title": "TRUCO 1 · MANTÉN EL FOCO",
+     "items": [
+      "Una tarea por chat",
+      "Tema nuevo, chat nuevo",
+      "No pegues lo que no necesitas"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "tema"
+     ]
+    },
+    {
+     "v": "claudecode",
+     "say": "Segundo, si debes seguir en el mismo tema, pide al modelo un resumen corto. Que incluya las decisiones y los datos hasta ahora. Después abre un chat nuevo y pega solo el resumen. Conservas el conocimiento y dejas el ruido.",
+     "title": "TRUCO 2 · RESUME Y REINICIA",
+     "nodes": [
+      "Chat largo",
+      "Pide un resumen",
+      "Chat nuevo",
+      "Pega solo el resumen"
+     ],
+     "caption": "Llévate el conocimiento, deja el ruido",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "pide",
+      "chat",
+      "solo",
+      "conocimiento"
+     ],
+     "cc": {
+      "cwd": "~/contrato",
+      "prompt": "/compact conserva las decisiones y los datos",
+      "context_left": 91,
+      "events": [
+       {
+        "say": "Conversación resumida. El resumen conserva:"
+       },
+       {
+        "say": "Decisión: renta por 12 meses, depósito de 2 meses."
+       },
+       {
+        "say": "Dato: cláusula 7, salir antes cuesta un mes de depósito."
+       },
+       {
+        "say": "Pendiente: revisar la cláusula de renovación."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "say": "Tercero, pon lo importante donde el modelo presta atención. Las instrucciones principales al inicio y la pregunta al final. Y repite brevemente las reglas clave antes de la última petición.",
+     "title": "TRUCO 3 · USA LOS EXTREMOS",
+     "items": [
+      "Primero las instrucciones",
+      "La pregunta al final",
+      "Repite una vez las reglas clave",
+      "No entierres datos en el medio"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "pregunta",
+      "repite"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Cuarto, no pegues una biblioteca entera si solo necesitas unos párrafos. Un sistema de recuperación busca primero en tus documentos y envía a la ventana solo los pasajes relevantes.",
+     "title": "TRUCO 4 · ENVÍA MENOS Y MEJOR",
+     "left": {
+      "title": "Pegar todo",
+      "items": [
+       "Llena la ventana",
+       "Esconde la respuesta",
+       "Cuesta más"
+      ]
+     },
+     "right": {
+      "title": "Recuperar lo relevante",
+      "items": [
+       "Entrada pequeña y enfocada",
+       "Más precisión",
+       "Menor costo"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "ventana"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Y recuerda, una ventana más grande es un bloc más grande, no un cerebro mejor. Te permite incluir más. Pero la calidad sigue dependiendo de lo que pones y de dónde lo pones.",
+     "tag": "RECUERDA",
+     "text": "Ventana grande ≠ pensar mejor. Elige bien lo que entra.",
+     "beats": [
+      "Te permite",
+      "Pero"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "En resumen. El modelo no tiene memoria, solo un bloc que se reenvía en cada turno. El tamaño del bloc es la ventana de contexto, medida en tokens y compartida por entrada y salida.",
+     "title": "RESUMEN EN 4 PASOS",
+     "nodes": [
+      "Bloc reenviado cada turno",
+      "Se mide en tokens",
+      "Entrada y salida compartidas",
+      "Largo: caro y desigual"
+     ],
+     "caption": "Sin memoria, solo ventana de contexto",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "medida",
+      "entrada"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "¿Y por qué tu chat olvida lo que pediste al principio? Porque todo debe caber en una ventana limitada que se reenvía cada turno. Haz esto ahora: abre un chat nuevo y pega al inicio un resumen de lo clave. En el próximo video veremos cómo funciona un agente de IA, donde la ventana se llena aún más rápido. Suscríbete para no perdértelo.",
+     "value": "4 REGLAS",
+     "label": "Chats cortos · Resume · Extremos · Solo lo necesario",
+     "beats": [
+      "Haz esto",
+      "En el próximo"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA (voz de máquina, motor Kokoro) y las imágenes se crean con código. Ningún hablante nativo ha revisado todavía esta traducción al español.",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-02",
+   "claim": "La ventana de contexto es el máximo de texto que el modelo ve; entrada y salida la comparten"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-02",
+   "claim": "Lost in the Middle: los modelos usan mejor la información del inicio y el final que la del medio"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-02",
+   "claim": "Atención: el costo crece con el cuadrado de la longitud de la secuencia"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "verified": "2026-12-02",
+   "claim": "El prompt caching reutiliza el inicio idéntico del prompt para reducir costo y latencia"
+  }
+ ],
+ "native_review": false
+}

@@ -71,3 +71,16 @@ Luồng: `auto-draft` (nháp câm) -> **chủ duyệt visual trong /admin** -> `
 | `YT_REFRESH_TOKEN_VI` (+ `_EN`, `_PT_BR`, `_DE`, `_FR`) | refresh token từng kênh (`zsh scripts/yt_tokens.sh <KEY>`, docs/YOUTUBE-SETUP.md) |
 
 Thiếu secret: workflow tự bỏ qua, không báo đỏ. Cập nhật `docs/PRIVATE-ACCOUNTS.md` khi thêm key.
+
+## 9 kênh (thêm es, id, hi, ja)
+- Nguồn kênh: `brand/manifest.json`; env từng kênh: `config/channels.json`; múi giờ: `config/publish_schedule.json`.
+- Giọng free (chủ CHƯA nghe duyệt): es Kokoro `em_alex`, hi Kokoro `hm_omega`, ja Kokoro `jf_alpha` (Apache-2.0; nguồn dữ liệu của `jf_alpha` không được ghi rõ), id Supertonic 3 `M1` (OpenRAIL-M: dùng thương mại được, BẮT BUỘC ghi giọng do máy/AI tạo; đã có trong disclosure + DISC). Không dùng edge-tts, MMS (phi thương mại), Piper id (giấy phép dữ liệu không rõ). Không chọn giọng `jf_gongitsune/nezumi/tebukuro`, `jm_kumo` (phải ghi công Koniwa).
+- Nghe mẫu: Actions -> `tts-sample` -> lang = es/id/hi/ja (artifact `tts-sample`). Chủ nghe và đồng ý rồi mới duyệt bản giọng.
+- Chữ: `render/langs.py` (ja không có dấu cách, dấu nguyên âm Devanagari); font CI: FreeSans (hi, cần raqm), Noto Sans CJK (ja). HyperFrames tắt cho hi/ja.
+- Kịch bản mẫu `render/long/context-windows.{es,id,hi,ja}.json`: bản địa hoá bằng AI, CHƯA có người bản xứ kiểm (`native_review: false`). Cổng PRE >= 92; từ khoá/ngưỡng CER cho ngôn ngữ mới chưa hiệu chỉnh bằng lần chạy thật.
+- Hạn mức: tối đa 5 upload YouTube/ngày, chia đều 9 kênh theo lượt (`route=api` trong plan.json); kênh không có bài đạt thì bỏ lượt. Chi tiết: docs/PUBLISH-PLAN.md.
+- Facebook Page: bước 2 của `publish-approved` (video dài, hẹn giờ trùng YouTube), chỉ sau upload YouTube của bản đã duyệt; công tắc `facebook_enabled` + `facebook_owner_ok` trong `config/upload.json` (mặc định OFF); mỗi video đăng tối đa 1 lần (`item.facebook`). Reels/Shorts chưa nối tự động (chưa có đường giọng free cho Short); đăng tay bằng `scripts/fb_reel_post.py`.
+
+### Secret chủ cần thêm (GitHub repo -> Settings -> Secrets and variables -> Actions)
+Chung: `REVIEW_FIREBASE_SA`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`.
+Mỗi kênh, với `<K>` = VI, EN, PT_BR, DE, FR, ES, ID, HI, JA: `YT_REFRESH_TOKEN_<K>`, `FB_PAGE_ID_<K>`, `FB_PAGE_TOKEN_<K>` (Page access token có quyền `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`). Dùng OAuth client riêng cho kênh thì thêm `YT_CLIENT_ID_<K>`, `YT_CLIENT_SECRET_<K>`.

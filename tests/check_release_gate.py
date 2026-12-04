@@ -7,7 +7,7 @@ import auto_draft as AD
 import release_gate as G
 
 NOW = datetime.datetime(2026, 12, 4, 12, tzinfo=datetime.timezone.utc)
-PLAN = {"slots": [{"id": "tokens.vi", "kind": "long", "publish_at": "2026-12-08T11:00:00+07:00"}]}
+PLAN = {"slots": [{"id": "tokens.vi", "kind": "long", "route": "api", "publish_at": "2026-12-08T11:00:00+07:00"}]}
 SHA = AD.sha(os.path.join(ROOT, "render/long/tokens.vi.json"))
 
 
@@ -44,7 +44,7 @@ class Upload(unittest.TestCase):
                        (final(voiced_sha=None), ok("approved")), (final(upload={"state": "uploading"}), ok("approved")),
                        (final(qc={"post": {"score": 91, "pass": False, "critical": 0}}), ok("approved"))):
             self.assertNotEqual(G.upload_check(it, rv, PLAN, NOW), "", (it, rv))
-        self.assertIn("slot", G.upload_check(final(), ok("approved"), {"slots": []}, NOW))
+        self.assertIn("API turn", G.upload_check(final(), ok("approved"), {"slots": []}, NOW))
 
     def test_daily_count_and_secrets(self):
         items = [{"upload": {"at": "2026-12-04T09:00:00Z"}}, {"upload": {"at": "2026-12-02T09:00:00Z"}}, {}]

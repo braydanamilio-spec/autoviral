@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       slug: { description: 'script slug(s), space-separated (render/long/<slug>.<lang>.json)', default: 'context-windows' }
-      langs: { description: 'space-separated langs: pt-BR en de fr vi', default: 'en' }
+      langs: { description: 'space-separated langs: pt-BR en de fr vi es id hi ja', default: 'en' }
       shards: { description: 'TTS shards per video (1-8). Qwen3 (de) needs ~50 min on 1 shard -> use 4', default: '1' }
       words: { description: 'word timestamps (faster-whisper) -> karaoke subtitles timed per word; keep true for finals', default: 'true' }
       align: { description: 'word aligner: ctc = wav2vec2 forced alignment of the script (vi only, ~0.02 s median error; other langs and failures fall back to whisper) | whisper', default: 'ctc' }
@@ -35,7 +35,7 @@ jobs:
           import json, os, re, time
           slugs = os.environ["SLUGS"].split(); langs = os.environ["LANGS"].split(); n = int(os.environ["SHARDS"])
           assert slugs and all(re.fullmatch(r"[a-z0-9-]+", s) for s in slugs), "bad slug"
-          assert langs and all(l in ("pt-BR", "en", "de", "fr", "vi") for l in langs), "bad lang"
+          assert langs and all(l in ("pt-BR", "en", "de", "fr", "vi", "es", "id", "hi", "ja") for l in langs), "bad lang"
           assert 1 <= n <= 8 and len(slugs) * len(langs) <= 40, "bad shards / too many videos"
           pairs = []
           for s in slugs:
@@ -85,6 +85,7 @@ jobs:
             [ "$TORCH" = 1 ] || pip install -q torch --index-url https://download.pytorch.org/whl/cpu
             PIP="$PIP transformers"; fi
           pip install -q $PIP
+          if [ "$LANG_" = ja ]; then python3 -m unidic download; fi   # Japanese phonemizer dictionary
           echo "- $SLUG.$LANG_ shard $SHARD: install deps $(( $(date +%s)-t0 ))s" >> "$GITHUB_STEP_SUMMARY"
       - name: Voice (fails loudly on silence / missing audio)
         run: cd render && python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --shard "$SHARD/$NSH"
@@ -105,7 +106,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - uses: ./.github/actions/apt
-        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation" }
+        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0" }
       - run: pip install -q pillow numpy
       - uses: ./.github/actions/apt
         if: ${{ matrix.hero && inputs.draft != 'true' }}
@@ -125,10 +126,10 @@ jobs:
         if: ${{ !matrix.hero && inputs.draft != 'true' }}
         with: { pattern: "audio-${{ matrix.slug }}-${{ matrix.lang }}-*", path: out/audio-long, merge-multiple: true }
       - uses: actions/setup-node@v4
-        if: ${{ inputs.hf == 'true' && !matrix.hero }}
+        if: ${{ inputs.hf == 'true' && !matrix.hero && matrix.lang != 'hi' && matrix.lang != 'ja' }}
         with: { node-version: 22 }
       - name: HyperFrames visuals (opt-in, hf=true; full timeline from the real scene durations)
-        if: ${{ inputs.hf == 'true' && !matrix.hero }}
+        if: ${{ inputs.hf == 'true' && !matrix.hero && matrix.lang != 'hi' && matrix.lang != 'ja' }}
         env: { DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1" }
         run: |
           t0=$(date +%s)
@@ -186,7 +187,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
       - uses: ./.github/actions/apt
-        with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng" }
+        with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng tesseract-ocr-spa tesseract-ocr-ind tesseract-ocr-hin tesseract-ocr-jpn fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0" }
       - run: pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
       - name: QC gate POST-render (loudness, silence, ASR CER, subtitle sync, layout, frames, brand, thumbnail)
         run: |
@@ -214,7 +215,7 @@ jobs:
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
       - uses: ./.github/actions/apt
         if: steps.video.outcome == 'success'
-        with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng" }
+        with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng tesseract-ocr-spa tesseract-ocr-ind tesseract-ocr-hin tesseract-ocr-jpn fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0" }
       - name: QC (report only) + contact sheet
         if: steps.video.outcome == 'success'
         run: |

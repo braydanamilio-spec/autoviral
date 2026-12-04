@@ -13,13 +13,6 @@
       "ytOwner": "owner-google-account"
     },
     {
-      "id": "es-MX",
-      "lang": "es-MX",
-      "name": "IA al Grano",
-      "voiceEnv": "EL_VOICE_ES_MX",
-      "ytTokenEnv": "YT_REFRESH_TOKEN_ES_MX"
-    },
-    {
       "id": "pt-PT",
       "lang": "pt-PT",
       "name": "IA Passo a Passo",
@@ -31,7 +24,10 @@
       "name": "AI Step by Step",
       "voiceEnv": "EL_VOICE_EN",
       "ytHandle": "@aistep-tech",
-      "ytOwner": "owner-google-account"
+      "ytOwner": "owner-google-account",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_EN",
+      "fbPageEnv": "FB_PAGE_ID_EN",
+      "fbTokenEnv": "FB_PAGE_TOKEN_EN"
     },
     {
       "id": "de",
@@ -39,7 +35,10 @@
       "name": "KI Schritt für Schritt",
       "voiceEnv": "EL_VOICE_DE",
       "ytHandle": "@ki-schritt-tech",
-      "ytOwner": "owner-google-account"
+      "ytOwner": "owner-google-account",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_DE",
+      "fbPageEnv": "FB_PAGE_ID_DE",
+      "fbTokenEnv": "FB_PAGE_TOKEN_DE"
     },
     {
       "id": "fr",
@@ -47,7 +46,10 @@
       "name": "L'IA pas à pas",
       "voiceEnv": "EL_VOICE_FR",
       "ytHandle": "@ia-pasapas-tech",
-      "ytOwner": "owner-google-account"
+      "ytOwner": "owner-google-account",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_FR",
+      "fbPageEnv": "FB_PAGE_ID_FR",
+      "fbTokenEnv": "FB_PAGE_TOKEN_FR"
     },
     {
       "id": "vi",
@@ -55,7 +57,50 @@
       "name": "AI Từng Bước",
       "voiceEnv": "EL_VOICE_VI",
       "ytHandle": "@aitungbuoc-tech",
-      "ytOwner": "owner-google-account"
+      "ytOwner": "owner-google-account",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_VI",
+      "fbPageEnv": "FB_PAGE_ID_VI",
+      "fbTokenEnv": "FB_PAGE_TOKEN_VI"
+    },
+    {
+      "id": "es",
+      "lang": "es",
+      "name": "Aprende IA Paso a Paso",
+      "voiceEnv": "EL_VOICE_ES",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_ES",
+      "fbPageEnv": "FB_PAGE_ID_ES",
+      "fbTokenEnv": "FB_PAGE_TOKEN_ES",
+      "ytHandle": "@iapasoapaso-tech"
+    },
+    {
+      "id": "id",
+      "lang": "id",
+      "name": "AI Bertahap",
+      "voiceEnv": "EL_VOICE_ID",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_ID",
+      "fbPageEnv": "FB_PAGE_ID_ID",
+      "fbTokenEnv": "FB_PAGE_TOKEN_ID",
+      "ytHandle": "@aibertahap-tech"
+    },
+    {
+      "id": "hi",
+      "lang": "hi",
+      "name": "AI क़दम-दर-क़दम",
+      "voiceEnv": "EL_VOICE_HI",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_HI",
+      "fbPageEnv": "FB_PAGE_ID_HI",
+      "fbTokenEnv": "FB_PAGE_TOKEN_HI",
+      "ytHandle": "@aikadam-tech"
+    },
+    {
+      "id": "ja",
+      "lang": "ja",
+      "name": "一歩ずつAI",
+      "voiceEnv": "EL_VOICE_JA",
+      "ytTokenEnv": "YT_REFRESH_TOKEN_JA",
+      "fbPageEnv": "FB_PAGE_ID_JA",
+      "fbTokenEnv": "FB_PAGE_TOKEN_JA",
+      "ytHandle": "@aiippo-tech"
     }
   ],
   "schedule": {

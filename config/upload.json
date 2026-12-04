@@ -1,6 +1,8 @@
 {
-  "_doc": "scripts/release_gate.py upload. Real YouTube uploads stay OFF until the owner decides: set real_uploads_enabled=true AND owner_ok='<date> <note>'. Uploads are always private + publishAt. max_per_day can only lower the hard cap of 5.",
+  "_doc": "scripts/release_gate.py upload. Real YouTube uploads stay OFF until the owner decides: set real_uploads_enabled=true AND owner_ok='<date> <note>'. Uploads are always private + publishAt. max_per_day can only lower the hard cap of 5. Facebook Page videos have their own switch: facebook_enabled=true AND facebook_owner_ok.",
   "real_uploads_enabled": false,
   "owner_ok": null,
-  "max_per_day": 5
+  "max_per_day": 5,
+  "facebook_enabled": false,
+  "facebook_owner_ok": null
 }

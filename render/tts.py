@@ -21,16 +21,23 @@ Env:  TTS_CACHE_ONLY=1 (never synthesise; fail loud if audio missing), EL_MONTHL
       EL_BUDGET_FILE.
 """
 import asyncio, difflib, hashlib, json, os, re, subprocess, sys, time, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import langs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EDGE_VOICES = {"en": "en-US-AndrewNeural", "pt-BR": "pt-BR-AntonioNeural", "de": "de-DE-ConradNeural",
-               "fr": "fr-FR-HenriNeural", "vi": "vi-VN-NamMinhNeural"}
-KOKORO = {"en": ("a", "am_puck"), "pt-BR": ("p", "pm_alex"), "fr": ("f", "ff_siwis")}     # lang_code, voice
+               "fr": "fr-FR-HenriNeural", "vi": "vi-VN-NamMinhNeural",
+               "es": "es-MX-JorgeNeural", "id": "id-ID-ArdiNeural", "hi": "hi-IN-MadhurNeural", "ja": "ja-JP-KeitaNeural"}
+KOKORO = {"en": ("a", "am_puck"), "pt-BR": ("p", "pm_alex"), "fr": ("f", "ff_siwis"),     # lang_code, voice
+          "es": ("e", "em_alex"), "hi": ("h", "hm_omega"), "ja": ("j", "jf_alpha")}   # Apache-2.0 weights; these three voices have no CC BY source listed
+SUPERTONIC = {"id": "M1"}   # Supertonic 3 (OpenRAIL-M: commercial use ok, the video MUST say the voice is machine generated)
+NO_EDGE = set(langs.NEW)   # edge-tts has no clear commercial licence: never a fallback for the new channels
 PIPER = {"vi": "vi_VN-vais1000-medium", "de": "de_DE-thorsten-high", "fr": "fr_FR-siwis-medium", "en": "en_US-ryan-high", "pt-BR": "pt_BR-faber-medium"}
 QWEN_LANG = {"en": "English", "pt-BR": "Portuguese", "de": "German", "fr": "French"}
 # owner's choice: vi VieNeu | en Kokoro am_puck (backup Qwen3) | pt-BR Kokoro pm_alex | fr Kokoro ff_siwis (backup Piper) | de Qwen3 (backup Piper thorsten)
 # v2 (owner): pt-BR/de/fr = Qwen3 "design once -> ref clip -> clone" (qwen3clone), en = Kokoro am_puck, vi = VieNeu Hải Đăng
-CHAINS = {"vi": ["vieneu", "piper"], "en": ["kokoro", "qwen3", "piper"], "pt-BR": ["qwen3clone", "piper"], "fr": ["qwen3clone", "piper"], "de": ["qwen3clone", "piper"]}
+CHAINS = {"vi": ["vieneu", "piper"], "en": ["kokoro", "qwen3", "piper"], "pt-BR": ["qwen3clone", "piper"], "fr": ["qwen3clone", "piper"], "de": ["qwen3clone", "piper"],
+          "es": ["kokoro"], "id": ["supertonic"], "hi": ["kokoro"], "ja": ["kokoro"]}
 REF_DIR = os.path.join(HERE, "..", "assets", "voice-refs")      # design2_{en,pt,de,fr}_ref.wav : AI-designed voice (VoiceDesign, seed 1234), NOT a real person
 D2_REF = {   # transcript of each ref clip (must match the clip) - copied from render/voice_lab/lab.py D2_REF
     "pt-BR": "Fala, pessoal, bem-vindos de volta! Hoje eu vou mostrar um truque simples que deixa o seu assistente de IA muito mais \u00fatil.",
@@ -79,7 +86,7 @@ def _concat(wavs, dst):
     sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", dst); os.remove(lst)
 def _chunks(text, n=240):
     out, cur = [], ""
-    for s in re.split(r"(?<=[.!?…])\s+", text.strip()):
+    for s in re.split(langs.SENT_SPLIT, text.strip()):
         if cur and len(cur) + len(s) + 1 > n: out.append(cur); cur = s
         else: cur = (cur + " " + s).strip()
     return out + ([cur] if cur else [])
@@ -139,7 +146,7 @@ def _sentences(text):
     out = []
     paras = [p for p in re.split(r"\n+", text.strip()) if p.strip()]
     for pi, para in enumerate(paras):
-        ss = [x for x in re.split(r"(?<=[.!?…])\s+", para.strip()) if x]
+        ss = [x for x in re.split(langs.SENT_SPLIT, para.strip()) if x]
         for si, sn in enumerate(ss):
             last = si == len(ss) - 1
             gap = 0.6 if (last and pi < len(paras) - 1) else (0.45 if re.search(r"(\?|:|\.\.\.|…)[\"')\]]*$", sn) else 0.25)
@@ -228,8 +235,20 @@ def _vieneu(text, lang, dest, voice=None):
     if not parts: return False
     _join(parts, dest); return True
 
-PROV = {"elevenlabs": _eleven, "edge": _edge, "kokoro": _kokoro, "piper": _piper, "qwen3": _qwen3, "qwen3clone": _qwen3clone, "vieneu": _vieneu}
-LOCAL = ("kokoro", "piper", "qwen3", "qwen3clone", "vieneu")
+_ST = {}
+def _supertonic(text, lang, dest, voice=None):
+    if lang not in SUPERTONIC: return False
+    from supertonic import TTS
+    t = _ST.get("m") or TTS(auto_download=True); _ST["m"] = t; parts = []
+    style = t.get_voice_style(voice_name=voice or SUPERTONIC[lang])
+    for i, (sn, gap) in enumerate(_sentences(text)):
+        wav, _ = t.synthesize(sn, voice_style=style, lang=lang)
+        raw = f"{dest}.{i}.raw.wav"; t.save_audio(wav, raw); w = f"{dest}.{i}.wav"; _wav24(raw, w, trim=True); os.remove(raw); parts.append((w, gap))
+    if not parts: return False
+    _join(parts, dest); return True
+
+PROV = {"supertonic": _supertonic, "elevenlabs": _eleven, "edge": _edge, "kokoro": _kokoro, "piper": _piper, "qwen3": _qwen3, "qwen3clone": _qwen3clone, "vieneu": _vieneu}
+LOCAL = ("supertonic", "kokoro", "piper", "qwen3", "qwen3clone", "vieneu")
 
 def _plan(provider, lang, tier, strict):
     """Ordered provider list for one sentence."""
@@ -242,6 +261,7 @@ def _plan(provider, lang, tier, strict):
     for g in order:
         out += local if g == "local" else [g]
     out = [p for i, p in enumerate(out) if p in PROV and p not in out[:i]]
+    if lang in NO_EDGE: out = [p for p in out if p != "edge"]
     return out[:1] if strict else out
 
 def synth(text, lang, provider="edge", cache_dir="out/audio-long", voice=None, fmt=None, tier="volume", strict=False):
@@ -282,7 +302,7 @@ def write_summary():
     if f: open(f, "a").write("### TTS\n```\n" + s + "\n```\n")
 
 # ---------------------------------------------------------------- word timestamps (karaoke for providers without alignment)
-def _norm(s): return re.sub(r"[^\w]", "", unicodedata.normalize("NFC", s).lower())
+def _norm(s): return re.sub(r"[^\w\u0900-\u0963\u0971-\u097f]", "", unicodedata.normalize("NFC", s).lower())
 def word_times(audio, lang, text, model="small"):
     """[(word, start, end)] for the script words: faster-whisper word_timestamps matched to the script with difflib; gaps interpolated.
     Opt-in ALIGN=ctc: wav2vec2 CTC forced alignment (render/align_ctc.py, Apache-2.0 model; needs transformers + torch), whisper on failure."""
@@ -295,8 +315,14 @@ def word_times(audio, lang, text, model="small"):
     asr = WhisperModel(model, device="cpu", compute_type="int8")
     segs, _ = asr.transcribe(audio, language=lang.split("-")[0], word_timestamps=True, beam_size=1)
     hw = [(_norm(w.word), w.start, w.end) for s in segs for w in s.words]
-    words = text.split(); a = [_norm(x) for x in words]; b = [h[0] for h in hw]; ts = [None] * len(words)
-    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+    words = langs.split(text); a = [_norm(x) for x in words]; b = [h[0] for h in hw]; ts = [None] * len(words)
+    if langs.has_cjk(text):   # tokens differ from whisper's: match character by character
+        hc = [(ch, s, e) for w, s, e in hw for ch in w]; own = [i for i, w in enumerate(a) for _ in w]
+        for m in difflib.SequenceMatcher(None, "".join(a), "".join(h[0] for h in hc), autojunk=False).get_matching_blocks():
+            for k in range(m.size):
+                i, (_, s, e) = own[m.a + k], hc[m.b + k]; ts[i] = (min(ts[i][0], s), max(ts[i][1], e)) if ts[i] else (s, e)
+        b = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if b else ():
         if tag == "equal":
             for k in range(i2 - i1): ts[i1 + k] = (hw[j1 + k][1], hw[j1 + k][2])
     total = duration(audio)
@@ -311,11 +337,13 @@ def word_times(audio, lang, text, model="small"):
 # ---------------------------------------------------------------- CLI
 def deps(provider, lang, tier="volume"):
     """pip packages (+ whether CPU torch is needed) for a script's provider choice, used by workflows. Primary local provider + piper (light backup) + edge-tts."""
-    ps = _plan(provider, lang, tier, False); pip = {"edge-tts"}; torch = False
+    ps = _plan(provider, lang, tier, False); pip = set() if lang in NO_EDGE else {"edge-tts"}; torch = False
     local = [p for p in ps if p in LOCAL]
     for p in local[:1] + [x for x in local if x == "piper"]:
         if p == "kokoro": pip |= {"kokoro>=0.9.2", "soundfile", "numpy"}; torch = True
         if p == "piper": pip.add("piper-tts")
+        if p == "supertonic": pip |= {"supertonic", "numpy", "soundfile"}
+        if p == "kokoro" and lang == "ja": pip.add("misaki[ja]")
         if p in ("qwen3", "qwen3clone"): pip |= {"qwen-tts", "soundfile", "numpy", "torchaudio"}; torch = True
         if p == "vieneu": pip |= {"vieneu", "soundfile", "numpy"}; torch = True
     return sorted(pip), torch

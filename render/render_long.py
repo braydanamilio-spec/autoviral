@@ -11,7 +11,7 @@ later frames are cached bytes; each chapter is encoded as its own segment then c
 import json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
-import beats, karaoke
+import beats, karaoke, langs
 import render as R                      # read-only reuse: palette, fonts, easing, text measuring
 from render import C, font, ease, mix, tw, wrap, fit_font
 
@@ -230,13 +230,13 @@ def progress(c, frac, ticks):
 
 def sub_chunks(d, text, f=None, maxw=W - 2 * MX - 80, maxlines=2):
     f = f or font(44, True)
-    sents = re.split(r"(?<=[.!?…])\s+", text.strip()); out = []
+    sents = re.split(langs.SENT_SPLIT, text.strip()); out = []
     for s in sents:
         cur = []
-        for w in s.split():
-            if len(wrap(d, " ".join(cur + [w]), f, maxw)) > maxlines and cur: out.append(" ".join(cur)); cur = [w]
+        for w in langs.split(s):
+            if len(wrap(d, langs.join(cur + [w]), f, maxw)) > maxlines and cur: out.append(langs.join(cur)); cur = [w]
             else: cur.append(w)
-        if cur: out.append(" ".join(cur))
+        if cur: out.append(langs.join(cur))
     return out
 
 def subtitle(c, s):
@@ -281,7 +281,7 @@ def _hf_base(sc, idx, u):
     return Image.open(f).convert("RGB") if os.path.exists(f) else None
 
 def paint(S, sc, u, sub=None, frac=0.0, ticks=(), cam=None, cache=None, key=None):
-    R.VI_MODE = S.get("lang") != "en"   # non-English: HUD/labels use the sans face (Menlo/DejaVu-mono lack tone-mark glyphs)
+    R.set_lang(S.get("lang"))   # non-English: HUD/labels use the sans face (Menlo/DejaVu-mono lack tone-mark glyphs)
     hf = _hf_base(sc, sc.get("_i"), u) if HF_FRAMES and sc.get("_i") is not None and sc["v"] in P else None
     c = Cv(hf if hf is not None else BGIM.copy())
     if hf is None:
@@ -298,6 +298,7 @@ def paint(S, sc, u, sub=None, frac=0.0, ticks=(), cam=None, cache=None, key=None
 
 def check_script(path):
     S = json.load(open(path)); errs = []; k = 0
+    R.set_lang(S.get("lang"))
     for i, sc in enumerate(flatten(S)):
         for u in (.35, 1.0):
             c = paint(S, sc, u, sub=("Test subtitle line one that is fairly long to wrap " * 2)[:150] if sc["v"] != "chapter" else None)
@@ -334,7 +335,7 @@ def _words_for(i, say):
     f = WORDFILES.get(i)
     try: w = json.load(open(f)) if f and os.path.exists(f) else None
     except (OSError, ValueError): return None
-    return w if w and len(w) == len(say.split()) else None
+    return w if w and len(w) == len(langs.split(say)) else None
 
 def fmt_t(s): return f"{int(s // 3600):02d}:{int(s // 60 % 60):02d}:{int(s % 60):02d},{int(s % 1 * 1000):03d}"
 
@@ -342,6 +343,7 @@ def render_full(src, outdir, audio_only=False):
     S = json.load(open(src)); slug = os.path.basename(src).split(".")[0] + "." + S["lang"]
     os.makedirs(outdir, exist_ok=True); work = tempfile.mkdtemp(prefix="long_")
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out", "audio-long")
+    R.set_lang(S.get("lang"))
     import time as _t; T0 = _t.time(); TM = {}
     items = flatten(S); durs, wavs = [], []
     for _i, _s in enumerate(items): _s["_i"] = _i
@@ -349,7 +351,7 @@ def render_full(src, outdir, audio_only=False):
     for i, sc in enumerate(items):
         if shard and i % int(shard.split("/")[1]) != int(shard.split("/")[0]): wavs.append(None); durs.append(0); continue
         w, d = scene_audio(i, sc, S, work, cache); wavs.append(w)
-        durs.append(2.4 if (sc["v"] == "chapter" and not w) else (d + PAD if w else max(3.0, len(sc["say"].split()) / 2.6) + PAD))
+        durs.append(2.4 if (sc["v"] == "chapter" and not w) else (d + PAD if w else max(3.0, len(langs.split(sc["say"])) / 2.6) + PAD))
     total = sum(durs); ok = all(w for w, s in zip(wavs, items) if s.get("vsay") or s.get("say")) or bool(shard)
     print(f"{slug}: {len(items)} scenes, {total:.0f}s, voice={'ok' if ok else 'MISSING'}")
     if not ok and "--allow-silent" not in sys.argv: sys.exit("ERROR: voice missing for some scenes (refusing to publish a silent video; use --allow-silent to override)")
