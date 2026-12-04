@@ -188,15 +188,15 @@ def questions(body):
 
 # ---------------------------------------------------------------- layouts (each returns True when it had the data)
 def lay_table(c, d, color):
+    """Excerpt of the first rows of the table, but EVERY column: a comparison that loses an option is wrong."""
     t = d["table"]
-    if not t or len(t[0]) < 2:
+    if not t or not 2 <= len(t[0]) <= 4:   # 5+ columns can't be read at this size: another layout is used
         return False
-    rows = t[:5]
-    cells = [x for r in rows for x in r[:3]]
-    cols = 3 if len(t[0]) >= 3 and sum(map(_units, cells)) / len(cells) <= 15 else 2
-    widths = [220, 240, 240] if cols == 3 else [270, 430]
-    rows = rows if cols == 3 else rows[:4 if len(rows) > 3 else 5]
-    rh = min(88, 370 // len(rows))
+    cols = len(t[0])
+    widths = {2: [270, 430], 3: [210, 245, 245], 4: [175, 175, 175, 175]}[cols]
+    size = 19 if cols == 4 else 21 if cols == 3 else 24
+    rows = t[:4 if len(t) > 3 else 3]
+    rh = min(96, 370 // len(rows))
     y = (H - rh * len(rows)) // 2
     c.rect(36, y - 8, 728, rh * len(rows) + 16, PANEL, 18, LINE)
     for r, row in enumerate(rows):
@@ -207,15 +207,15 @@ def lay_table(c, d, color):
             c.path([(52, y + r * rh - 3), (748, y + r * rh - 3)], LINE, 1)
         for k in range(cols):
             cell = row[k] if k < len(row) else ""
-            ls = fit(cell, widths[k] - 24, 24, 2)
-            c.lines(x + 8, y + r * rh + rh / 2 + 5 - (len(ls) - 1) * 14, ls, 24, color if r == 0 else (TEXT if k == 0 else MUTED), 700 if r == 0 or k == 0 else 500, lh=1.18)
+            ls = fit(cell, widths[k] - 18, size, 3)
+            c.lines(x + 8, y + r * rh + rh / 2 + 4 - (len(ls) - 1) * size * 0.59, ls, size, color if r == 0 else (TEXT if k == 0 else MUTED), 700 if r == 0 or k == 0 else 500, lh=1.18)
             x += widths[k]
     return True
 
 
 def lay_tree(c, d, color):
     t = d["table"]
-    if not t or len(t) < 3:
+    if not t or len(t[0]) > 3 or len(t) < 3:
         return False
     rows = t[1:4]
     c.rect(36, 165, 190, 120, PANEL2, 18, color, 3)
@@ -302,7 +302,7 @@ def lay_chat(c, d, color):
 
 def lay_cards(c, d, color):
     t = d["table"]
-    if not t or len(t) < 5 or len(t[0]) < 2:
+    if not t or len(t[0]) > 3 or len(t) < 5 or len(t[0]) < 2:
         return False
     for i, row in enumerate(t[1:5]):
         x, y = 36 + (i % 2) * 372, 36 + (i // 2) * 196
