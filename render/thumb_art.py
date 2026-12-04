@@ -4,8 +4,37 @@ CYAN, YELLOW, GREEN, WHITE, INK = (34, 211, 238), (250, 204, 21), (74, 222, 128)
 RED, DIM, PANEL = (248, 113, 113), (88, 102, 140), (22, 32, 58)
 
 
+# art labels in the channel's language (English art text on a German thumbnail is a mixed-language fail). Order: de fr pt-BR es id hi ja
+_LANGS = ("de", "fr", "pt-BR", "es", "id", "hi", "ja")
+_TR = {
+    "2000 pages": ("2000 Seiten", "2000 pages", "2000 páginas", "2000 páginas", "2000 halaman", "2000 पेज", "2000ページ"),
+    "20 chunks": ("20 Abschnitte", "20 extraits", "20 trechos", "20 fragmentos", "20 potongan", "20 टुकड़े", "20の断片"),
+    "Send it all": ("Alles senden", "Tout envoyer", "Enviar tudo", "Enviar todo", "Kirim semua", "सब भेजें", "全部送る"),
+    "full price": ("voller Preis", "plein tarif", "preço cheio", "precio completo", "harga penuh", "पूरी कीमत", "通常料金"),
+    "cache read": ("aus Cache", "lu en cache", "lido do cache", "desde caché", "baca cache", "कैश से", "キャッシュ"),
+    "new question: full price": ("neue Frage: voller Preis", "nouvelle question : plein tarif", "pergunta nova: preço cheio", "pregunta nueva: precio completo", "pertanyaan baru: harga penuh", "नया सवाल: पूरी कीमत", "新しい質問：通常料金"),
+    "No cache": ("Ohne Cache", "Sans cache", "Sem cache", "Sin caché", "Tanpa cache", "बिना कैश", "キャッシュなし"),
+    "Cached": ("Mit Cache", "Avec cache", "Com cache", "Con caché", "Pakai cache", "कैश के साथ", "キャッシュあり"),
+    "Input": ("Eingabe", "Entrée", "Entrada", "Entrada", "Input", "इनपुट", "入力"),
+    "Output": ("Ausgabe", "Sortie", "Saída", "Salida", "Output", "आउटपुट", "出力"),
+    "gap up to": ("Abstand bis", "écart jusqu'à", "diferença até", "brecha hasta", "selisih hingga", "अंतर", "最大の差"),
+    "between languages": ("zwischen Sprachen", "entre les langues", "entre idiomas", "entre idiomas", "antarbahasa", "भाषाओं के बीच", "言語間"),
+    "up to 15×": ("bis 15×", "jusqu'à 15×", "até 15×", "hasta 15×", "hingga 15×", "15× तक", "最大15倍"),
+    "gap between languages": ("Abstand zwischen Sprachen", "écart entre les langues", "diferença entre idiomas", "brecha entre idiomas", "selisih antarbahasa", "भाषाओं के बीच अंतर", "言語間の差"),
+    "over 10 steps": ("über 10 Schritte", "en 10 étapes", "em 10 passos", "en 10 pasos", "dalam 10 langkah", "10 कदमों में", "10ステップで"),
+    "Multi-agent": ("Multi-Agent", "Multi-agents", "Multiagente", "Multiagente", "Multi-agen", "कई एजेंट", "複数AI"),
+    "Document": ("Dokument", "Document", "Documento", "Documento", "Dokumen", "दस्तावेज़", "文書"),
+    "Chat so far": ("Bisheriger Chat", "Chat déjà fait", "Conversa", "Chat previo", "Obrolan", "अब तक चैट", "会話履歴"),
+    "Left": ("Frei", "Reste", "Livre", "Libre", "Sisa", "बाकी", "残り"),
+    "start": ("Anfang", "début", "início", "inicio", "awal", "शुरू", "最初"),
+    "middle": ("Mitte", "milieu", "meio", "medio", "tengah", "बीच", "中央"),
+    "end": ("Ende", "fin", "fim", "final", "akhir", "अंत", "最後"),
+}
+
+
 def L(lang, vi, en):
-    return vi if lang == "vi" else en
+    if lang == "vi": return vi
+    return _TR[en][_LANGS.index(lang)] if lang in _LANGS and en in _TR else en
 
 
 def panel(cv, b, outline=DIM, fill=PANEL, width=5, r=22):

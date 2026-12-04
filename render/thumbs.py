@@ -4,6 +4,7 @@
 render/long/<slug>.<lang>.json -> <slug>.<lang>.thumb.png (variant a; pass to yt_upload.py --thumb) + .thumb-b.png/.thumb-c.png
 render/<slug>.<lang>.json      -> <slug>.<lang>.poster.png (+ -b)
 Each image gets <name>.layout.json for scripts/qc_thumb.py. All words come from the script; logos only for brands the script names."""
+import re
 import collections, itertools, json, os, sys, unicodedata
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
@@ -153,7 +154,7 @@ def slug_of(S, path, table):
         if s.startswith(k) or os.path.basename(path).startswith(k): return k
     head = (S.get("title", "") + " " + json.dumps(S.get("thumb") or {}, ensure_ascii=False)).lower()
     for k, word in (("context-windows", "context"), ("context-windows", "ngữ cảnh"), ("caching", "cach"), ("rag", "rag"), ("tokens", "token"), ("agents", "agent")):
-        if k in table and word in head: return k
+        if k in table and re.search(r"\brag\b" if word == "rag" else re.escape(word), head): return k   # "rag" is also inside ordinary words (French "ouvrage")
     return next(iter(table))
 
 
