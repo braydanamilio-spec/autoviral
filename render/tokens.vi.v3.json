@@ -1,5 +1,6 @@
 {
  "base": "tokens.en.json",
+ "outro": {"takeaway": "AI quên vì cửa sổ ngữ cảnh đã đầy.", "action": "Mỗi việc mới, mở một chat mới.", "next": "Xem video dài về token"},
  "lang": "vi",
  "voice": "Linh",
  "series": "AI TỪNG BƯỚC",
@@ -52,8 +53,8 @@
     ],
     "context_left": 0
    },
-   "say": "AI quên lời dặn? Token chừng 4 ký tự.",
-   "sub": "AI *quên* lời dặn? Token chừng *4 ký tự*.",
+   "say": "Vì sao AI quên lời dặn? Không phải nó lười.",
+   "sub": "Vì sao AI *quên* lời dặn? Không phải nó *lười*.",
    "caption": "NÓ QUÊN RỒI?",
    "headline": [
     "AI của bạn quên",
@@ -568,16 +569,14 @@
    }
   },
   {
-   "say": "Lần sau: trả ít tiền hơn, cùng chat.",
-   "sub": "*Lần sau*: *trả ít tiền hơn*, cùng chat.",
-   "caption": "LẦN SAU: TRẢ ÍT HƠN",
-   "visual": {
-    "text": "Làm sao trả ít hơn cho cùng một cuộc chat?"
-   }
+   "say": "Vậy AI quên vì bàn đầy, không phải lười.",
+   "sub": "Vậy AI quên vì *bàn đầy*, không phải *lười*.",
+   "caption": "QUÊN VÌ BÀN ĐẦY",
+   "visual": {"text": "AI quên vì cửa sổ ngữ cảnh đã đầy."}
   },
   {
-   "say": "Làm ngay: mở chat mới cho việc tiếp.",
-   "sub": "*Làm ngay*: mở *chat mới* cho việc tiếp.",
+   "say": "Làm ngay: mỗi việc mới, mở chat mới.",
+   "sub": "*Làm ngay*: mỗi việc mới, mở *chat mới*.",
    "visual": {
     "title": "LÀM NGAY",
     "hint": "Mở chat mới cho việc tiếp theo!",

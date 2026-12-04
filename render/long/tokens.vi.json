@@ -1,4 +1,5 @@
 {
+ "outro": {"takeaway": "Token là tiền. Đo trước, rồi mới cắt.", "action": "Đếm 10 prompt thật bằng API.", "next": "Cửa sổ ngữ cảnh: vì sao AI quên?"},
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -68,7 +69,7 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Vì sao một câu có thể tốn token gấp 15 lần? Một nghiên cứu năm 2023 thấy chênh lệch giữa các ngôn ngữ có khi lên tới mức đó. Hôm nay mình mổ xẻ vì sao, và nó chạm vào hóa đơn của bạn thế nào.",
+     "say": "Vì sao cùng một ý, có ngôn ngữ tốn token gấp tới 15 lần? Một nghiên cứu năm 2023 đã đo được mức đó. Cuối video, bạn biết cách đo tiếng Việt của mình tốn bao nhiêu.",
      "lines": [
       "TOKEN",
       "VÀ HÓA ĐƠN AI"
@@ -78,7 +79,7 @@
     },
     {
      "v": "flow",
-     "say": "Video đi qua năm câu hỏi. Token được cắt ra thế nào. Vì sao tiếng Việt tốn hơn. Token biến thành tiền ra sao. Đếm token thế nào cho đúng. Và cách cắt bớt mà không mất chất lượng.",
+     "say": "Mình xem cách cắt token, tính tiền, rồi cắt giảm.",
      "title": "LỘ TRÌNH",
      "nodes": [
       "Cắt",
@@ -87,12 +88,7 @@
       "Đếm",
       "Cắt giảm"
      ],
-     "beats": [
-      "Vì sao",
-      "biến thành",
-      "Đếm token",
-      "cắt bớt"
-     ]
+     "beats": ["tính tiền", "cắt giảm"]
     }
    ]
   },
@@ -609,13 +605,11 @@
     },
     {
      "v": "stat",
-     "say": "Việc làm ngay hôm nay: lấy 10 prompt tiếng Việt thật của bạn, đếm bằng API của mô hình bạn dùng, rồi so với cách chia 4. Bạn sẽ biết ngân sách thật của mình. Nếu video hữu ích, đăng ký kênh để xem tập tiếp theo.",
+     "say": "Vậy tiếng Việt của bạn tốn bao nhiêu? Đừng đoán, hãy đo. Việc làm ngay: lấy 10 prompt thật, đếm bằng API của mô hình bạn dùng, rồi so với cách chia 4. Vì sao chat dài lại tốn và hay quên? Xem tập cửa sổ ngữ cảnh ngay sau đây. Đăng ký kênh để không lỡ.",
      "value": "10 prompt thật",
      "label": "Làm ngay: đếm bằng API, so với cách chia 4 ký tự",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
-     "beats": [
-      "Bạn sẽ"
-     ]
+     "beats": ["Việc làm ngay", "Vì sao chat"]
     }
    ]
   }

@@ -431,6 +431,8 @@ def render_full(src, outdir, audio_only=False):
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound")); import mix as _mix, synth as _syn
         rep = _mix.apply_to_video(mp4, _mix.events_from_scenes(items, starts), S["lang"], variant=S.get("sound_variant", "a"), seed=_syn.seed_of(slug) % 1000)
         print(f"[sound] mixed: {rep['final']['lufs']} LUFS, TP {rep['final']['tp']} dBTP, duck {rep['duck_depth_db']} dB, sfx {rep['sfx_count']} (dropped {rep['sfx_dropped']}), min margin {rep['min_margin_db']} dB")
+    import outro
+    if outro.enabled(): outro.append(mp4, S)   # end card after the last word (picture + soft tail, no TTS)
     if beatlog:   # pacing report: longest stretch without a visual beat/cut (scene starts count as cuts)
         cuts = sorted({round(x, 2) for x in starts}); allb = sorted({round(x, 2) for x in starts} | {t for t, _ in beatlog} | {round(total, 2)})
         gaps = [b - a for a, b in zip(allb, allb[1:])]; cg = [b - a for a, b in zip(cuts + [total], (cuts + [total])[1:])]

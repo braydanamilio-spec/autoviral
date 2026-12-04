@@ -1,4 +1,5 @@
 {
+ "outro": {"takeaway": "Phần đầu giống hệt: đọc lại chỉ 10% giá.", "action": "Dời phần hay đổi xuống cuối, rồi đo.", "next": "RAG: cho AI đọc tài liệu của bạn"},
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -17,7 +18,7 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Cùng một prompt, vì sao lần gửi sau rẻ tới 90%? Câu trả lời là prompt caching. Nhưng đặt sai một chữ ở đầu prompt, bạn trả đủ giá, thậm chí còn đắt hơn.",
+     "say": "Cùng một prompt, vì sao lần gửi sau rẻ tới 90%? Nhờ prompt caching. Nhưng đặt sai một chữ ở đầu, bạn trả đủ giá. Cuối video là cách đặt cho đúng.",
      "lines": [
       "PROMPT CACHING",
       "TRẢ ÍT HƠN CHO AI"
@@ -27,7 +28,7 @@
     },
     {
      "v": "flow",
-     "say": "Lộ trình hôm nay. Đầu tiên, vì sao bạn đang trả tiền nhiều lần cho cùng một đoạn văn. Sau đó, cache hoạt động thế nào. Rồi so sánh Anthropic, OpenAI và Gemini. Cuối cùng là phép tính tiền thật và các bẫy làm hỏng cache.",
+     "say": "Mình xem cách nó chạy, tính tiền, rồi né bẫy.",
      "title": "LỘ TRÌNH",
      "caption": "Từ vấn đề đến cách né bẫy",
      "nodes": [
@@ -37,11 +38,7 @@
       "Tính tiền",
       "Bẫy"
      ],
-     "beats": [
-      "Sau đó",
-      "Rồi so",
-      "Cuối cùng"
-     ],
+     "beats": ["tính tiền", "né bẫy"],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     }
    ]
@@ -530,12 +527,10 @@
     },
     {
      "v": "stat",
-     "say": "Nhớ con số: đọc cache chỉ 10% giá, ghi thêm 25%. Trong ví dụ hôm nay, 20 câu hỏi rẻ hơn khoảng 84%. Hãy thử với prompt của bạn ngay hôm nay. Nếu video hữu ích, đăng ký kênh để xem tập tiếp theo.",
+     "say": "Vậy vì sao rẻ tới 90%? Vì phần đầu giống hệt được đọc lại với 10% giá, còn ghi cache tốn thêm 25%. Trong ví dụ 20 câu hỏi, bạn tiết kiệm khoảng 84%. Đặt phần cố định lên trước, rồi đo. Tập sau, mình cho AI đọc tài liệu của bạn bằng RAG. Đăng ký kênh để không lỡ.",
      "value": "10% · 84%",
      "label": "Đọc cache = 10% giá · Ví dụ 20 câu hỏi: tiết kiệm 84%",
-     "beats": [
-      "trong ví dụ"
-     ],
+     "beats": ["Trong ví dụ", "Đặt phần"],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     }
    ]

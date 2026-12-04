@@ -39,6 +39,8 @@ LONG_TEMPLATES = {"title", "stat", "flow", "points", "compare", "meter", "quote"
 STOCK_KEYS = {"stock", "bg_video", "broll", "b_roll", "pexels", "pixabay", "video_url", "keyword_video"}
 DEEP_RE = re.compile(r"(?i)(go deeper|deep dive|under the hood|expert|inside|internals|bên trong|chuyên sâu|nâng cao|por dentro|aprofund|expert|tiefer|innen|en profondeur|dans les coulisses|coulisses)")
 RECAP_RE = re.compile(r"(?i)(recap|summary|next|do this|try|checklist|tóm lại|tóm tắt|mẹo|làm ngay|hãy thử|resumo|próximo|dica|fazer|fazit|nächste|tipp|jetzt|résumé|prochaine|astuce|conseil)")
+ACTION_RE = re.compile(r"(?i)(do this|try|next step|test it|làm ngay|việc làm|hãy thử|thử ngay|faça|teste|experimente|jetzt|probier|teste das|à faire|essayez|testez)")
+STOPW = set("và của là một cho với khi thì có không the and for with this that you your vậy mình bạn nó".split())
 DISCLOSE_RE = re.compile(r"(?i)(ai[- ]generated|synthetic|ai voice|ai-voice|giọng (đọc )?ai|giọng nói (do )?ai|voz (gerada|sintética)|ia\b.{0,30}voz|ki-stimme|synthetische|voix (de synthèse|générée|ia)|voz de ia)")
 HOOK_PATTERNS = [r"\?", r"\d", r"(?i)\b(never|nobody|stop|wrong|myth|but|actually|không phải|chưa bao giờ|đừng|nhưng|nunca|ninguém|mas|errado|nie|niemand|aber|falsch|jamais|personne|mais|faux)\b"]
 SOURCE_HOSTS_PREF = re.compile(r"(?i)(docs?\.|developer\.|github\.com|arxiv\.org|openai\.com|anthropic\.com|google|microsoft|aws\.amazon|learn\.|\.gov|\.edu|ietf\.org|w3\.org|huggingface\.co)")
@@ -297,6 +299,8 @@ def evaluate(path, hist_base=None, judge=None):
     c.add("first scene is visual-purposeful (title/stat with text)", 3, 1 if scenes and scenes[0].get("v") in ("title", "stat", "quote") and visible_text(scenes[0]).strip() else 0)
     if not first: critical.append("no opening narration")
     elif nwords(first) > w3 * 1.5: fix("hook", "first sentence has %d words (~%.0fs): cut to <= %d words or split" % (nwords(first), nwords(first) / (w3 / 3), w3 * 1.5))
+    if hits < 1: critical.append("no hook: the first two sentences have no question, number or contradiction")
+    if kind == "long" and len(says) > 1 and nwords(says[1]) > 18 and re.search(r"(?i)(lộ trình|roadmap|đi qua .* câu hỏi|today we|agenda)", says[1]): fix("hook", "roadmap right after the hook is %d words: cut to one short sentence" % nwords(says[1]))
     if hits < 2: fix("hook", "open with a question + a concrete number or a contradiction/mistake in the first 2 sentences")
     if re.match(r"(?i)\s*(hi|hello|hey|welcome|xin chào|chào các bạn|olá|oi|hallo|willkommen|bonjour|salut)\b", first): critical.append("hook starts with a greeting")
 
@@ -313,6 +317,13 @@ def evaluate(path, hist_base=None, judge=None):
     c.add("chapters 4-8" if kind == "long" else "steps", 1, 1 if (4 <= nch <= 8 or kind == "short") else 0.3)
     last_ok = bool(scenes) and bool(RECAP_RE.search(says[-1] + " " + scenes[-1]["_chtitle"] + " " + visible_text(scenes[-1])))
     c.add("ends with recap / next action", 2, 1 if last_ok else 0)
+    # complete ending: do-now near the end, callback to the opening promise, silent end-card text
+    tail_say = " ".join(says[-3:])
+    if not ACTION_RE.search(tail_say): critical.append("no ending: the last scenes give the viewer nothing to do next")
+    words_of = lambda t: {w for w in re.findall(r"[^\W_]+", t.lower()) if (len(w) > 2 or w.isdigit()) and w not in STOPW}
+    if len(words_of(" ".join(says[:1])) & words_of(tail_say)) < 2: fix("structure", "ending does not answer the opening hook: call back its question / number")
+    oc = S.get("outro") or {}
+    if not all(str(oc.get(k, "")).strip() for k in ("takeaway", "action", "next")): critical.append("no end card text: add outro {takeaway, action, next}")
     if not (target[0] <= est_min <= target[1]): fix("structure", "estimated %.1f min, target %s" % (est_min, target))
     if not last_ok: fix("structure", "final scene must recap and give the viewer one thing to do next")
     if est_min < 3 and kind == "long" or est_min > 12 and kind == "long": critical.append("duration %.1f min far outside 5-8 min long-form target" % est_min)

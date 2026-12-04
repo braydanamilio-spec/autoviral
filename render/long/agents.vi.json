@@ -1,4 +1,5 @@
 {
+ "outro": {"takeaway": "95% mỗi bước → khoảng 60% sau 10 bước.", "action": "Thử agent nhỏ, giới hạn 5 vòng.", "next": "Prompt caching: agent rẻ hơn"},
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -17,7 +18,7 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Giả sử AI làm đúng 95% mỗi bước. Vậy chuỗi 10 bước liên tiếp thì đúng bao nhiêu? Câu trả lời chỉ khoảng 60%. Đó là bài toán cốt lõi của AI agent, và hôm nay mình mổ xẻ nó.",
+     "say": "AI làm đúng 95% mỗi bước. Vậy 10 bước liên tiếp thì đúng bao nhiêu? Chỉ khoảng 60%, nếu các bước độc lập. Cuối video, bạn biết cách chặn lỗi cộng dồn đó.",
      "lines": [
       "AI AGENT",
       "MỔ XẺ VÒNG LẶP"
@@ -27,14 +28,10 @@
     },
     {
      "v": "quote",
-     "say": "Lộ trình hôm nay. Đầu tiên, agent khác chatbot ở đâu. Sau đó, mổ một lượt chạy từng bước. Rồi phần nâng cao: chi phí token và độ tin cậy. Cuối cùng là các bẫy hay gặp, và khi nào nên dùng agent.",
+     "say": "Mình xem một lượt chạy, chi phí, rồi các bẫy.",
      "tag": "LỘ TRÌNH",
      "text": "Khác biệt → Một lượt chạy → Chi phí → Bẫy → Khi nào dùng",
-     "beats": [
-      "Đầu tiên",
-      "Sau đó",
-      "Rồi phần"
-     ]
+     "beats": ["chi phí", "bẫy"]
     }
    ]
   },
@@ -569,12 +566,10 @@
     },
     {
      "v": "stat",
-     "say": "Hãy nhớ con số đầu video: 95% mỗi bước chỉ còn khoảng 60% sau 10 bước. Bắt đầu đơn giản, đặt giới hạn vòng, kiểm tra từng bước. Việc làm ngay: thử một agent nhỏ với giới hạn 5 vòng. Tập sau, mình nói về prompt caching để agent rẻ hơn.",
+     "say": "Quay lại con số đầu video: 95% mỗi bước chỉ còn khoảng 60% sau 10 bước. Cách chặn: làm đơn giản, giới hạn số vòng, kiểm tra từng bước. Việc làm ngay: thử một agent nhỏ với giới hạn 5 vòng. Tập sau, prompt caching giúp agent rẻ hơn. Đăng ký kênh để không lỡ.",
      "value": "95% → 60%",
      "label": "Đơn giản trước · Giới hạn vòng · Kiểm tra mỗi bước",
-     "beats": [
-      "bắt"
-     ],
+     "beats": ["Cách chặn", "Việc làm ngay"],
      "src": "https://www.anthropic.com/engineering/building-effective-agents"
     }
    ]

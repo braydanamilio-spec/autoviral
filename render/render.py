@@ -1195,6 +1195,8 @@ def render_draft(S, st, out):
     cues = write_captions(S, durs, starts, root + ".draft")
     if "--no-video" not in sys.argv:
         encode_video(S, st, durs, None, dout, tempfile.mkdtemp(prefix="vid_"), draft=True)
+        import outro
+        if outro.enabled(): outro.append(dout, S)
         n = audio_streams(dout)
         if n > 0 and "--draft-music" not in sys.argv: print(f"ERROR: draft must not contain audio ({n} stream(s))"); sys.exit(1)
     update_state(S["_name"], "draft_silent", draft=dict(mp4=None if "--no-video" in sys.argv else dout, timing=root + ".draft.timing.json", sheet=root + ".draft.sheet.png", seconds=round(total, 1), chars_spent=0, at=time.strftime("%Y-%m-%dT%H:%M:%S")))
@@ -1286,6 +1288,8 @@ def main():
         rep = _mix.apply_to_video(out, _mix.events_from_scenes(S["scenes"], scene_timeline(durs)[0]), S.get("lang", "en"), variant=S.get("sound_variant", "a"), seed=_syn.seed_of(S["_name"]) % 1000)
         print(f"[sound] mixed: {rep['final']['lufs']} LUFS, TP {rep['final']['tp']} dBTP, duck {rep['duck_depth_db']} dB, sfx {rep['sfx_count']} (dropped {rep['sfx_dropped']}), min margin {rep['min_margin_db']} dB")
     if S["_mode"] != "estimate": final_checks(out, silent_ok)
+    import outro
+    if outro.enabled(): outro.append(out, S)   # end card after the last word (picture + soft tail, no TTS)
     update_state(S["_name"], "voiced", final=dict(mp4=out, mode=S["_mode"], chars_generated=GEN_CHARS, at=time.strftime("%Y-%m-%dT%H:%M:%S")))
 
 

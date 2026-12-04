@@ -19,7 +19,7 @@ def good_script():
     for ch in chaps[1:]:
         for s in ch["scenes"]:
             s["say"] = " ".join(["Plain words make this idea clear and short."] * 7) + " Try it now."
-    return {"lang": "en", "series": "AI STEP BY STEP", "ep": "LONG 9", "title": "Test", "thumb": {"line1": "A", "line2": "B", "badge": "?", "tag": "T"}, "format": "benchmark",
+    return {"outro": {"takeaway": "a", "action": "b", "next": "c"}, "lang": "en", "series": "AI STEP BY STEP", "ep": "LONG 9", "title": "Test", "thumb": {"line1": "A", "line2": "B", "badge": "?", "tag": "T"}, "format": "benchmark",
             "value_types": ["own_benchmark", "calculation", "comparison_table"], "disclosure": "AI-generated voice.",
             "sources": [{"url": "https://docs.anthropic.com/x", "verified": "2026-12-01", "claim": "a"}, {"url": "https://platform.openai.com/docs", "verified": "2026-12-01", "claim": "b"}, {"url": "https://arxiv.org/abs/1", "verified": "2026-12-01", "claim": "c"}],
             "chapters": chaps}
@@ -41,6 +41,20 @@ class SceneSplit(unittest.TestCase):
     def test_long_segment_subsampled(self):
         self.assertEqual(qc_post.sample_times(10, 15), [13.2])
         self.assertEqual([round(x, 1) for x in qc_post.sample_times(186.3, 217.0)], [189.5, 196.5, 203.5, 210.5])
+
+class Ending(unittest.TestCase):
+    def crit(self, S):
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "t9.en.json"); json.dump(S, open(p, "w")); return " | ".join(qc_pre.evaluate(p, hist_base=td)["critical"])
+    def test_missing_end_card_blocks(self):
+        S = good_script(); del S["outro"]; self.assertIn("no end card", self.crit(S))
+    def test_missing_next_action_blocks(self):
+        S = good_script()
+        for s in S["chapters"][-1]["scenes"][-3:]: s["say"] = "That is all."
+        self.assertIn("no ending", self.crit(S))
+    def test_flat_hook_blocks(self):
+        S = good_script(); S["chapters"][0]["scenes"][0]["say"] = "This video is about context."
+        self.assertIn("no hook", self.crit(S))
 
 class Pre(unittest.TestCase):
     def ev(self, S):
@@ -132,6 +146,11 @@ class Post(unittest.TestCase):
         r = self.ev("gutter.mp4"); self.assertLess(r["criteria"]["layout"]["score"], qc_post.WEIGHTS["layout"] - 0.5); self.assertTrue(any("layout" in c for c in r["critical"]))
     def test_quiet_audio_loudness_critical(self):
         r = self.ev("quiet.mp4"); self.assertTrue(any("loudness" in c for c in r["critical"])); self.assertEqual(r["criteria"]["loudness"]["checks"][0]["fraction"], 0)
+    def test_abrupt_ending_is_critical(self):
+        p = os.path.join(self.td, "e.srt")
+        for end, bad in (("00:00:07,500", True), ("00:00:02,000", False)):
+            open(p, "w").write("1\n00:00:00,000 --> %s\nlast words\n" % end)
+            self.assertEqual(any("abrupt ending" in c for c in self.ev("ok.mp4", srt=p)["critical"]), bad)
     def test_silence_gap(self):
         self.assertEqual(len(qc_post.silences(os.path.join(self.td, "quiet.mp4"), 8)), 1)
     def test_cer_math(self):

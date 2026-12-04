@@ -1,4 +1,5 @@
 {
+ "outro": {"takeaway": "Chat càng dài càng dễ quên: cửa sổ có hạn.", "action": "Mở chat mới, dán tóm tắt vào đầu.", "next": "AI agent chạy thế nào?"},
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -17,7 +18,7 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Vì sao AI quên điều bạn nói chỉ sau 10 tin nhắn? Nó không hỏng. Nó đang chạy đúng thiết kế, và đây là cách nó hoạt động.",
+     "say": "Vì sao chat càng dài, AI càng dễ quên điều bạn dặn lúc đầu? Không phải nó hỏng. Cuối video, bạn có 4 quy tắc để chặn chuyện đó.",
      "lines": [
       "CỬA SỔ NGỮ CẢNH",
       "CỦA AI"
@@ -26,14 +27,10 @@
     },
     {
      "v": "quote",
-     "say": "Đây là lộ trình. Đầu tiên, cửa sổ ngữ cảnh thực chất là gì. Sau đó là token, đơn vị dùng để đo nó. Rồi chuyện gì xảy ra bên trong mô hình. Và cuối cùng, cách làm việc cùng nó thay vì chống lại nó.",
+     "say": "Mình đi từ cửa sổ ngữ cảnh, đến token, rồi mẹo dùng.",
      "tag": "LỘ TRÌNH",
      "text": "Cửa sổ → Token → Bên trong mô hình → Mẹo thực tế",
-     "beats": [
-      "Đầu tiên,",
-      "Sau đó",
-      "Rồi chuyện"
-     ]
+     "beats": ["token", "mẹo"]
     }
    ]
   },
@@ -564,12 +561,10 @@
     },
     {
      "v": "stat",
-     "say": "Vậy hãy giữ chat ngắn và tập trung. Khi nó trôi dạt, tóm tắt rồi bắt đầu lại. Đặt phần quan trọng ở đầu và cuối, và chỉ gửi thứ công việc cần. Nếu video này hữu ích, hãy đăng ký để xem hướng dẫn từng bước tiếp theo.",
+     "say": "Vậy vì sao nó quên? Vì mọi thứ phải chen trong một cửa sổ có hạn, gửi lại mỗi lượt. Việc làm ngay: mở chat mới, dán tóm tắt ý chính vào đầu. Tập sau, mình xem AI agent chạy thế nào, nơi cửa sổ đầy lên còn nhanh hơn. Đăng ký kênh để không lỡ.",
      "value": "4 QUY TẮC",
      "label": "Chat ngắn · Tóm tắt · Hai đầu · Chỉ gửi thứ cần",
-     "beats": [
-      "chat"
-     ],
+     "beats": ["Việc làm ngay", "Tập sau"],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
     }
    ]

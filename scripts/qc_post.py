@@ -129,6 +129,8 @@ def loudness(path):
     d = json.loads(m.group(0)); return {"lufs": float(d["input_i"]), "tp": float(d["input_tp"]), "lra": float(d["input_lra"])}
 
 
+TAIL_MIN = 5.0   # s of end card required after the last spoken word
+
 def silences(path, dur):
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "silencedetect=noise=-42dB:d=0.4", "-f", "null", "-"])
     st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
@@ -631,6 +633,13 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
             if med > 0.25 or p90 > 0.6: fix("sync", "subtitle drift median %.2f s / p90 %.2f s: retime from word timestamps (TTS_WORDS=1) instead of per-character estimate" % (med, p90))
         else: c.skip("subtitle sync", 10, "no cue could be matched to speech")
     else: c.skip("subtitle sync", 10, "need .srt and ASR/words" if not cues else "no ASR words (install faster-whisper or pass --words)")
+
+    # ending: the picture must go on >= TAIL_MIN s after the last spoken word (end card), never cut off
+    ends = [x[1] for x in (cues or [])] + [x[2] for x in (aw or [])]
+    if ends:
+        tail = dur - max(ends); meas["tail_after_last_word_s"] = round(tail, 2)
+        if tail < TAIL_MIN: critical.append("abrupt ending: only %.1f s after the last word (need >= %.0f s end card)" % (tail, TAIL_MIN)); fix("technical", "append the end card (render/outro.py) after the last word")
+    else: critical.append("ending not verifiable: no subtitle/word timings to measure the tail")
 
     # frames: layout, black/frozen, brand
     c = crit["layout"]
