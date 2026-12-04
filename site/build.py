@@ -1693,7 +1693,9 @@ def og_image(lang, slug, title, cat_label, color, article=None):
     return rel
 
 
-ART_JS = ("(function(){var d=document.querySelector('details.toc');if(d&&innerWidth<1060)d.open=false;"
+# runs while the page is parsed (inline, right after the list): closing it later moved the whole article (CLS 0.17 on phones)
+TOC_FOLD = "<script>if(innerWidth<1060)document.currentScript.previousElementSibling.open=false</script>"
+ART_JS = ("(function(){"
           "var L=[].slice.call(document.querySelectorAll('details.toc a')),S=L.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});"
           "if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});"
           "S.forEach(function(s){s&&o.observe(s)})})();"
@@ -1806,7 +1808,7 @@ def build_article(lang, a):
     faq_html = ""
     if faqs:
         faq_html = '<h2 id="faq">%s</h2>' % esc(faq_head) + "".join("<h3>%s</h3>%s" % (inline(q), md(ans)[0]) for q, ans in faqs)
-    toc = '<details class="toc" open><summary>%s</summary><ol>%s</ol></details>' % (esc(s["toc"]), "".join('<li><a href="#%s">%s</a></li>' % (i, esc(t)) for t, i in toc_items))
+    toc = '<details class="toc" open><summary>%s</summary><ol>%s</ol></details>' % (esc(s["toc"]), "".join('<li><a href="#%s">%s</a></li>' % (i, esc(t)) for t, i in toc_items)) + TOC_FOLD
     res = DATA[lang]["resource"].get(a.get("resource", ""))
     cta = ""
     if res:
@@ -1892,7 +1894,7 @@ def build_resource(lang, r):
     clean = "\n".join(x for x in r["body"].split("\n") if not IMG_LINE.match(x.strip()))
     hero = res_visual(dict(r, image="", body=clean), lang, "hero-img cover", eager=True)
     h2 = [(t_, i_) for l_, t_, i_ in heads if l_ == 2]
-    toc = ('<details class="toc" open><summary>%s</summary><ol>%s</ol></details>' % (esc(s["toc"]), "".join('<li><a href="#%s">%s</a></li>' % (i_, esc(t_)) for t_, i_ in h2))) if len(h2) >= 2 else ""
+    toc = ('<details class="toc" open><summary>%s</summary><ol>%s</ol></details>' % (esc(s["toc"]), "".join('<li><a href="#%s">%s</a></li>' % (i_, esc(t_)) for t_, i_ in h2)) + TOC_FOLD) if len(h2) >= 2 else ""
     back = ('<p class="backlink"><a class="btn" href="%s">%s: %s</a></p>' % (art["url"], esc(s["back_guide"]), esc(art["title"]))) if art else ""
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_resources"], PREFIX[lang] + "/resources/"), (r["title"], r["url"])]
     head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s</p><div class="printbar"><button class="btn primary" type="button" onclick="window.print()">%s</button>'
