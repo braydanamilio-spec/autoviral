@@ -2352,15 +2352,6 @@ def build_apps_hub():
                             return m.group(0)
                         return m.group(1) + esc(d_[:154].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "\u2026") + '"'
                     h1 = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")([^"]*)"', _cut, h1)
-                    if 'data-listen' in h1 and 'data-listen-btn' not in h1:   # Listen button on tool pages (readable parts are marked [data-listen] by site/apps)
-                        lg_ = (re.search(r'<html lang="([a-z]{2})', h1) or [None, "en"])[1]
-                        lg_ = lg_ if lg_ in LISTEN_STR else "en"
-                        txt_ = " ".join(re.findall(r'<div class="(?:xhead|xtra)" data-listen>(.*?)</div>', h1, re.S))
-                        btn_, js_ = listen_button(lg_, txt_)
-                        m_ = re.search(r'(<div class="xhead" data-listen>.*?<p class="sub">.*?</p>)', h1, re.S)
-                        if m_:
-                            h1 = h1[:m_.end()] + btn_ + h1[m_.end():]
-                            h1 = h1.replace("</body>", js_ + "</body>", 1)
                     h1 = h1.replace('<a href="//">', '<a href="/">')
                     h1 = h1.replace('<html lang="pt"', '<html lang="pt-BR"', 1)   # same language code as the pt guides, so Pagefind builds one pt-BR index   # en breadcrumb "Home" was protocol-relative "//" (found by lychee)
                     if "data-pf-pal" not in h1 and "</body>" in h1:   # ⌘K palette: + Articles from Pagefind (AppKit.palette.addSource, owned by site/apps)
