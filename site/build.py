@@ -799,7 +799,7 @@ def contact_form(lang, page_id):
             '<label>%s<select name="topic">%s</select></label>'
             '<label>%s<input name="subject" maxlength="150"></label>'
             '<label class="wide">%s<textarea name="message" required minlength="10" maxlength="5000" rows="6"></textarea></label>'
-            '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">'
+            '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="vh">'
             '<div class="cf-turnstile" data-sitekey="%s" data-theme="dark"></div>'
             '<button class="btn primary" type="submit">%s</button><p id="contact-status" role="status" aria-live="polite"></p></form>'
             '<p class="meta">%s</p><p>%s <strong>%s</strong></p></section>'
