@@ -50,9 +50,10 @@ def listen(pw, base, out, res):
                                 p.keyboard.press("r") if how == "key" else p.locator('[data-a="restart"]').click()
                             p.wait_for_timeout(2500); s = p.evaluate(STATE); again[how] = bool(0 < (s["t"] or 0) < 15 and not s["paused"])
                         r["restart"] = again
-                    p.keyboard.press("l"); p.wait_for_timeout(2500); r["t2"] = p.evaluate(STATE)
+                    r["pre"] = p.evaluate(STATE); p.keyboard.press("l"); p.wait_for_timeout(2500); r["t2"] = p.evaluate(STATE)
                     a, b = r["t1"], r["t2"]
                     r["playing"] = bool((a["t"] or 0) > 0.5 and not a["paused"]) if a["voice"] == "ag" else a["speaking"]
+                    a = r["pre"]   # "advanced" is measured from just before L: the restart checks rewind below t1
                     r["advanced"] = (b["t"] or 0) > (a["t"] or 0) if a["voice"] == "ag" else b["cur"] != a["cur"]
                 else:
                     r["note"] = "button hidden/disabled (no Web Speech voice for this language in this WebKit build)"
