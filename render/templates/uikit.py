@@ -322,7 +322,11 @@ def shot(img, box, entry, im, p, a=1.0, reg=None, host=None):
     d.rounded_rectangle((100, 7, W_ - 100, bar - 7), 9, fill=(255, 255, 255, 255)); d.text((W_ / 2, bar / 2), _clip(uf, url, W_ - 240), font=uf, fill=(80, 86, 98, 255), anchor="mm")
     # Ken-Burns: whole page -> focus box (ease in-out), then a slow continuing drift so the frame never freezes
     fb = entry.get("focus_box") or [0, 0, 1, 1]; e = lambda v: v * v * (3 - 2 * v); k = e(min(1, p / .6))
-    full_w = min(iw, ih * ar); tgt_w = max(full_w / 2.4, min(full_w, max(fb[2] * iw * 1.25, fb[3] * ih * 1.25 * ar)))
+    hls = [h["box"] for h in entry.get("highlights", [])]
+    if hls:   # zoom to the highlighted passage, not the wider focus box: page text must be readable on a phone
+        hx, hy = min(b[0] for b in hls), min(b[1] for b in hls)
+        fb = [hx, hy, max(b[0] + b[2] for b in hls) - hx, max(b[1] + b[3] for b in hls) - hy]
+    full_w = min(iw, ih * ar); tgt_w = max(full_w / 2.0, min(full_w, max(fb[2] * iw * 1.1, fb[3] * ih * 1.5 * ar)))
     cw = math.exp(math.log(full_w) * (1 - k) + math.log(tgt_w) * k) * (1 - (.14 if w > 900 else .04) * max(0, p - .6)); ch = cw / ar   # long-form: a stronger drift after the highlight (each step a visible change)
     fcx, fcy = (fb[0] + fb[2] / 2) * iw, (fb[1] + fb[3] / 2) * ih
     cxi = iw / 2 * (1 - k) + fcx * k; cyi = ch / 2 * (1 - k) + fcy * k
