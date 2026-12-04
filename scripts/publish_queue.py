@@ -5,6 +5,7 @@ An article goes live only if it is in site/content/approved-legacy.txt (schedule
 `approved: <date + owner note>` (or is a video companion with `status: published`, already owner-approved by video_to_post)
 AND scores >= the SEO gate. site-deploy runs `hold` before the build, so anything else is simply not built. No backfill.
 
+  publish_queue.py apply-draft vi/<slug> --owner "..." [--send]   replace an article with its approved upgrade (site/drafts)
   publish_queue.py status                              queue and runway per language
   publish_queue.py approve vi/<slug> --owner "chat 2026-12-05: ok" [--at 2026-12-09T01:00] [--send]
   publish_queue.py hold [--apply]                      list (or, in CI only, push out) unapproved/failing articles
@@ -79,7 +80,7 @@ def next_slot(lang, arts, per_day):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["status", "approve", "hold", "video-due"])
+    p.add_argument("cmd", choices=["status", "approve", "hold", "video-due", "apply-draft"])
     p.add_argument("key", nargs="?")
     p.add_argument("--owner", default="")
     p.add_argument("--at", default="")
@@ -112,6 +113,27 @@ def main():
             t = set_meta(open(f, encoding="utf-8").read(), "publish_at", at)
             t = set_meta(t, "approved", "%s %s" % (now()[:10], o.owner.strip().replace("\n", " ")))
             open(f, "w", encoding="utf-8").write(t)
+    elif o.cmd == "apply-draft":
+        d = next((a for a in G.load_drafts() if a["key"] == o.key), None)
+        old = next((a for a in arts if a["key"] == o.key), None)
+        if not d or not old or not o.owner.strip():
+            sys.exit("need a draft site/drafts/<lang>/<slug>.md of an existing article and --owner \"<the owner's approval>\"")
+        pairs = {}
+        for x in arts:
+            pairs.setdefault(x["id"], set()).add(x["lang"])
+        r = G.score(d, pairs)
+        if r["score"] < 85:
+            sys.exit("SEO gate %d < 85: %s" % (r["score"], " | ".join(r["fixes"])))
+        print("%s %s (publish_at stays %s)" % ("APPLY" if o.send else "DRY-RUN apply", o.key, when(old["meta"])))
+        if o.send:
+            t = open(d["path"], encoding="utf-8").read()
+            for k in ("date", "publish_at"):
+                if old["meta"].get(k):
+                    t = set_meta(t, k, old["meta"][k])
+            t = set_meta(t, "updated", now()[:10])
+            t = set_meta(t, "approved", "%s %s" % (now()[:10], o.owner.strip().replace("\n", " ")))
+            open(path(o.key), "w", encoding="utf-8").write(t)
+            os.remove(d["path"])
     elif o.cmd == "hold":
         bad = problems(arts)
         for k, why in sorted(bad.items()):

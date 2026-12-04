@@ -28,6 +28,19 @@ def front(path):
     return meta, m.group(2).strip()
 
 
+DRAFTS = os.path.join(REPO, "site", "drafts")   # upgrades waiting for the owner: <lang>/<slug>.md, never built
+
+
+def load_drafts():
+    out = []
+    for p in sorted(glob.glob(os.path.join(DRAFTS, "*", "*.md"))):
+        meta, body = front(p)
+        lang, slug = p.split(os.sep)[-2], os.path.basename(p)[:-3]
+        out.append({"lang": lang, "slug": slug, "key": "%s/%s" % (lang, slug), "id": meta.get("id", slug), "meta": meta, "body": body,
+                    "tax": {}, "path": p, "url": "/drafts/%s/%s/" % (lang, slug)})
+    return out
+
+
 def load():
     tax = json.load(open(os.path.join(REPO, "site", "taxonomy.json"), encoding="utf-8")).get("articles", {})
     arts = []
@@ -141,8 +154,18 @@ def score_all(html_root=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--html"); ap.add_argument("--only"); ap.add_argument("--json")
+    ap.add_argument("--drafts", action="store_true", help="score site/drafts instead of the published tree")
     o = ap.parse_args()
-    res = score_all(o.html)
+    if o.drafts:
+        pairs = {}
+        for a in load():
+            pairs.setdefault(a["id"], set()).add(a["lang"])
+        res = []
+        for d in load_drafts():
+            r = score(d, pairs)
+            res.append(dict(r, key=d["key"]))
+    else:
+        res = score_all(o.html)
     if o.only:
         res = [r for r in res if o.only in r["key"]]
     bad = [r for r in res if r["score"] < PASS]

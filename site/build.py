@@ -1638,6 +1638,16 @@ def build_stub(lang):
     render(lang, home_url(lang), title, s["hero_sub"][:150], body, alt=alt, ld=ld, full_title=title)
 
 
+def shrink_png(path):
+    """256-colour palette for the flat social cards (the master files in brand/ stay untouched)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    if os.path.isfile(path):
+        Image.open(path).convert("RGB").quantize(colors=256, method=Image.MEDIANCUT, dither=Image.NONE).save(path, optimize=True)
+
+
 def og_image(lang, slug, title, cat_label, color, article=None):
     if lang in ("ar", "hi", "th"):   # complex-script shaping is not available in PIL: use the default OG image
         return None
@@ -2215,6 +2225,7 @@ def build_assets():
         f5 = os.path.join(REPO, "brand", "final5", fn)
         if os.path.isfile(f5):
             shutil.copy(f5, os.path.join(OUT, "img", fn))
+        shrink_png(os.path.join(OUT, "img", fn))
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
     ALL_FILES.add("/img/logo-horizontal.svg")
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-light.svg"), os.path.join(OUT, "img", "logo-horizontal-light.svg"))
@@ -2482,8 +2493,9 @@ def build_seo():
         if links:
             links += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (BASE, alt.get("en", url))
         rows.append("<url><loc>%s%s</loc>%s%s</url>" % (BASE, url, "<lastmod>%s</lastmod>" % lm if lm else "", links))
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % "".join(rows))
-    # per-language sitemaps + sitemap index (sitemap.xml stays the full urlset: security/metrics monitors read it)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % re.sub(r"<xhtml:link [^>]*/>", "", "".join(rows)))
+    # per-language sitemaps + sitemap index. hreflang lives only there: sitemap.xml stays the full URL list (security/metrics
+    # monitors read it) without repeating ~2 MB of alternates (80 MB public/ budget)
     by = {}
     for r_ in rows:
         path = re.search(r"<loc>%s([^<]*)</loc>" % re.escape(BASE), r_).group(1)

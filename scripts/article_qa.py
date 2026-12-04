@@ -128,7 +128,8 @@ def main():
     p.add_argument("--only", default="")
     p.add_argument("--no-run", action="store_true")
     o = p.parse_args()
-    arts = [a for a in G.load() if o.only in a["key"]]
+    drafts = [dict(a, key="draft:" + a["key"]) for a in G.load_drafts()] if o.cmd != "html" else []
+    arts = [a for a in G.load() + drafts if o.only in a["key"]]
     bad = check_code(arts, not o.no_run) if o.cmd == "code" else check_html(arts, o.root) if o.cmd == "html" else check_links(arts)
     for b in bad:
         print("::error title=article-qa::" + b)

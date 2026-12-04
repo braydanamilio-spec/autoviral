@@ -161,9 +161,14 @@ class Links(HTMLParser):
         if self.skip and self.skip[-1] == tag: self.skip.pop()
 
 
+def lang_sitemaps():
+    d = os.path.join(PUB, "sitemaps")
+    return "".join(open(os.path.join(d, f), encoding="utf-8").read() for f in sorted(os.listdir(d))) if os.path.isdir(d) else ""
+
+
 def seo_extra(pages, check):
     inbound, indexable = set(), []
-    sm = open(os.path.join(PUB, "sitemap.xml"), encoding="utf-8").read()
+    sm = lang_sitemaps()
     rows = {u: b for u, b in re.findall(r"<url><loc>([^<]+)</loc>(.*?)</url>", sm)}
     for f, p in pages.items():
         u = url_of(f); c = ctx(f)
@@ -446,7 +451,7 @@ def main():
     sm = open(os.path.join(PUB, "sitemap.xml"), encoding="utf-8").read()
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
     check(len(locs) == len(set(locs)), "duplicate sitemap URLs")
-    check("lastmod" in sm and "xhtml:link" in sm, "sitemap lacks lastmod/hreflang")
+    check("lastmod" in sm and "xhtml:link" in lang_sitemaps(), "sitemap lacks lastmod/hreflang")
     si = os.path.join(PUB, "sitemap_index.xml")
     check(os.path.exists(si), "sitemap_index.xml missing")
     if os.path.exists(si):
