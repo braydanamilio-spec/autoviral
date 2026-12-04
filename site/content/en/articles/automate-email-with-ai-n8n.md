@@ -2,8 +2,8 @@
 id: automate-email-with-n8n
 title: Automate Email With AI and n8n: A Safe Setup
 description: Learn how to automate email with AI and n8n: sort a shared inbox, draft replies and keep a human approval step before anything is sent.
-date: 2026-12-24
-publish_at: 2026-12-24T14:00
+date: 2027-01-11
+publish_at: 2027-01-11T14:00
 order: 122
 category: workflows
 tags: n8n|Email|Automation

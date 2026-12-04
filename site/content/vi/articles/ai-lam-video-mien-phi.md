@@ -2,8 +2,8 @@
 id: free-ai-video-tools
 title: AI làm video miễn phí: so sánh 3 nguồn hình ảnh
 description: AI làm video miễn phí cho video giải thích 60 giây: so sánh clip AI, quay màn hình và cảnh tự quay theo từng tiêu chí, kèm giới hạn và điều cần công khai.
-date: 2026-12-27
-publish_at: 2026-12-27T01:00
+date: 2027-01-14
+publish_at: 2027-01-14T01:00
 order: 125
 category: workflows
 tags: video AI|công cụ miễn phí|người sáng tạo nội dung

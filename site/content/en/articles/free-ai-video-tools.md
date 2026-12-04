@@ -2,8 +2,8 @@
 id: free-ai-video-tools
 title: Free AI Video Tools: Make an Explainer on a Budget
 description: Free AI video tools can take a short explainer from idea to export. Learn a step-by-step toolchain, honest limits and disclosure basics.
-date: 2026-12-27
-publish_at: 2026-12-27T14:00
+date: 2027-01-15
+publish_at: 2027-01-15T14:00
 order: 125
 category: workflows
 tags: video|free tools|creators

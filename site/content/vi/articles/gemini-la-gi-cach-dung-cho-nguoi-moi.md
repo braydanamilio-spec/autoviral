@@ -2,8 +2,8 @@
 id: gemini-beginner-guide
 title: Gemini là gì? Cách dùng Gemini cho người mới bắt đầu
 description: Gemini là gì và dùng thế nào cho người mới? Thử bằng tài khoản miễn phí qua các việc hằng ngày: hỏi đáp, tóm tắt, viết, học, kèm lưu ý về giới hạn.
-date: 2026-12-19
-publish_at: 2026-12-19T01:00
+date: 2026-12-31
+publish_at: 2026-12-31T01:00
 order: 117
 category: basics
 tags: Gemini|người mới|tài khoản miễn phí

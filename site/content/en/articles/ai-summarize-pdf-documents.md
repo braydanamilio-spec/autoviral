@@ -2,8 +2,8 @@
 id: ai-summarize-documents
 title: AI Summarize PDF Documents You Can Actually Trust
 description: Learn how to use AI to summarize PDF documents into a one-page brief, with prompts, checks and habits that catch errors before you rely on it.
-date: 2026-12-20
-publish_at: 2026-12-20T14:00
+date: 2027-01-04
+publish_at: 2027-01-04T14:00
 order: 118
 category: prompting
 tags: Summarizing|PDF|Fact-checking

@@ -2,8 +2,8 @@
 id: ai-for-small-business
 title: AI cho cửa hàng nhỏ và kinh doanh online: hướng dẫn thực tế
 description: AI cho cửa hàng nhỏ và kinh doanh online: cách trả lời khách nhanh hơn, soạn mô tả sản phẩm, giữ giọng thương hiệu và tránh các rủi ro hay gặp.
-date: 2026-12-18
-publish_at: 2026-12-18T01:00
+date: 2026-12-29
+publish_at: 2026-12-29T01:00
 order: 116
 category: workflows
 tags: kinh doanh nhỏ|chăm sóc khách hàng|quy trình AI

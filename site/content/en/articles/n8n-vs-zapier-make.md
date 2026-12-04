@@ -2,8 +2,8 @@
 id: n8n-vs-zapier-make
 title: n8n vs Zapier vs Make: Which Should You Pick?
 description: n8n vs Zapier vs Make compared by building the same three-step automation on each, with honest pros, limits and a simple way to choose.
-date: 2026-12-10
-publish_at: 2026-12-10T14:00
+date: 2026-12-17
+publish_at: 2026-12-17T14:00
 order: 108
 category: workflows
 tags: n8n vs Zapier vs Make|automation|no-code tools

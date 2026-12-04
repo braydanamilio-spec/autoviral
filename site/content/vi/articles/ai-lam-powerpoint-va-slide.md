@@ -2,8 +2,8 @@
 id: ai-presentations
 title: Mini-project: AI làm PowerPoint từ dàn ý trong 1 giờ
 description: AI làm PowerPoint và slide: quy trình biến dàn ý bài nói thành bộ slide sạch đẹp, cách dùng Gemini, Copilot và trợ lý chat mà không sa vào chọn mẫu.
-date: 2026-12-23
-publish_at: 2026-12-23T01:00
+date: 2027-01-07
+publish_at: 2027-01-07T01:00
 order: 121
 category: workflows
 tags: PowerPoint|slide thuyết trình|công cụ AI

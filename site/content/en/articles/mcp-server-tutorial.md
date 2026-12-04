@@ -2,8 +2,8 @@
 id: mcp-server-tutorial
 title: MCP Server Tutorial for Beginners: Your First Tool
 description: An MCP server tutorial for beginners: build one small, safe tool, connect it to an AI app, watch it get called and learn the security basics.
-date: 2026-12-08
-publish_at: 2026-12-08T14:00
+date: 2026-12-14
+publish_at: 2026-12-14T14:00
 order: 106
 category: agents-tools
 tags: MCP|Agents|Beginners

@@ -2,8 +2,8 @@
 id: rag-hands-on-tutorial
 title: RAG Tutorial Step by Step: Teach AI Your Own Handbook
 description: A RAG tutorial step by step: split your handbook into chunks, embed and retrieve them, then let an AI answer from your own documents with sources.
-date: 2026-12-13
-publish_at: 2026-12-13T14:00
+date: 2026-12-22
+publish_at: 2026-12-22T14:00
 order: 111
 category: agents-tools
 tags: RAG tutorial|embeddings|knowledge base

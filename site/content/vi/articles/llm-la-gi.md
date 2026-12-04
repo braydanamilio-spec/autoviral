@@ -2,8 +2,8 @@
 id: llm-explained
 title: LLM là gì? Mô hình ngôn ngữ lớn giải thích dễ hiểu
 description: LLM là gì? Hiểu mô hình ngôn ngữ lớn hoạt động ra sao khi chỉ đoán từ tiếp theo, vì sao vẫn viết được cả bài văn và vì sao đôi khi nó nói sai.
-date: 2026-12-15
-publish_at: 2026-12-15T01:00
+date: 2026-12-24
+publish_at: 2026-12-24T01:00
 order: 113
 category: basics
 tags: LLM|mô hình ngôn ngữ|kiến thức nền tảng

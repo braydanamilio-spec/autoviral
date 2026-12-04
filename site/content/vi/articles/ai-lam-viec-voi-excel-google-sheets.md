@@ -2,8 +2,8 @@
 id: ai-for-excel
 title: AI làm việc với Excel và Google Sheets: sửa công thức
 description: Cách dùng AI làm việc với Excel và Google Sheets: giải thích, sửa lỗi công thức, viết hàm mới và kiểm tra lại kết quả để không tin nhầm câu trả lời sai.
-date: 2026-12-16
-publish_at: 2026-12-16T01:00
+date: 2026-12-25
+publish_at: 2026-12-25T01:00
 order: 114
 category: workflows
 tags: Excel|Google Sheets|công thức

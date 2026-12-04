@@ -2,8 +2,8 @@
 id: ai-email-writer
 title: AI Email Writer: Draft Tricky Emails in Your Own Voice
 description: Use an AI email writer to draft a tricky client email, tune the tone and keep it sounding like you, without leaking private details or sending errors.
-date: 2026-12-14
-publish_at: 2026-12-14T14:00
+date: 2026-12-24
+publish_at: 2026-12-24T14:00
 order: 112
 category: prompting
 tags: AI email writer|email prompts|professional writing

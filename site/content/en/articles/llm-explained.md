@@ -2,8 +2,8 @@
 id: llm-explained
 title: What Is an LLM? Large Language Models Explained Simply
 description: What is an LLM? Learn in plain English how a large language model predicts the next word, learns from text, and still writes essays and code.
-date: 2026-12-15
-publish_at: 2026-12-15T14:00
+date: 2026-12-25
+publish_at: 2026-12-25T14:00
 order: 113
 category: basics
 tags: what is an LLM|large language models|how AI works

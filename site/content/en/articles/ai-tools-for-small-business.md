@@ -2,8 +2,8 @@
 id: ai-for-small-business
 title: AI Tools for Small Business: A Practical Starter Plan
 description: A practical plan for choosing AI tools for small business: faster customer replies, less admin, clear limits and a safe way to keep your own voice.
-date: 2026-12-18
-publish_at: 2026-12-18T14:00
+date: 2026-12-31
+publish_at: 2026-12-31T14:00
 order: 116
 category: workflows
 tags: Small business|Customer service|Productivity

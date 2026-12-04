@@ -2,8 +2,8 @@
 id: ai-summarize-documents
 title: AI tóm tắt tài liệu PDF: cách làm chính xác, đáng tin
 description: Hướng dẫn dùng AI tóm tắt tài liệu PDF dài thành bản một trang đáng tin: chuẩn bị tệp, prompt mẫu, kiểm tra trích dẫn và tránh AI bịa chi tiết.
-date: 2026-12-20
-publish_at: 2026-12-20T01:00
+date: 2027-01-01
+publish_at: 2027-01-01T01:00
 order: 118
 category: prompting
 tags: tóm tắt PDF|tài liệu|kiểm chứng

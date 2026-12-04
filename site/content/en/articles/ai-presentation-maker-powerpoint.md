@@ -2,8 +2,8 @@
 id: ai-presentations
 title: AI Presentation Maker for PowerPoint: Outline to Deck
 description: Use an AI presentation maker for PowerPoint to go from talk outline to clean deck fast, with prompts, design checks and honest tool limits.
-date: 2026-12-23
-publish_at: 2026-12-23T14:00
+date: 2027-01-08
+publish_at: 2027-01-08T14:00
 order: 121
 category: workflows
 tags: Presentations|PowerPoint|Productivity

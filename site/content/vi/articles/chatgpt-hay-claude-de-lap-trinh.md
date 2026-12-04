@@ -2,8 +2,8 @@
 id: chatgpt-vs-claude-coding
 title: ChatGPT hay Claude để lập trình? Cách chọn cho bạn
 description: ChatGPT hay Claude để lập trình? So sánh theo cách làm việc thay vì tin bảng xếp hạng: thử cùng một lỗi, xem công cụ, quyền hạn và cách kiểm tra mã.
-date: 2026-12-06
-publish_at: 2026-12-06T01:00
+date: 2026-12-08
+publish_at: 2026-12-08T01:00
 order: 104
 category: agents-tools
 tags: ChatGPT|Claude|Lập trình

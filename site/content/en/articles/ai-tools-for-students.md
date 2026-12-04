@@ -2,8 +2,8 @@
 id: ai-tools-for-students
 title: AI Tools for Students: 6 Myths vs Facts
 description: AI tools for students, free and practical: how to plan, summarise and quiz yourself in exam week, and where AI must never do your thinking.
-date: 2026-12-04
-publish_at: 2026-12-04T14:00
+date: 2026-12-07
+publish_at: 2026-12-07T14:00
 order: 102
 category: workflows
 tags: Students|Study|Free tools

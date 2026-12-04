@@ -2,8 +2,8 @@
 id: prompt-templates-for-work
 title: Prompt mẫu cho công việc văn phòng: 8 khung dùng lại
 description: Prompt mẫu cho công việc văn phòng: 8 khung điền chỗ trống cho email, biên bản họp, báo cáo và so sánh, dùng lại mỗi tuần để tiết kiệm thời gian.
-date: 2026-12-26
-publish_at: 2026-12-26T01:00
+date: 2027-01-12
+publish_at: 2027-01-12T01:00
 order: 124
 category: prompting
 tags: prompt mẫu|công việc văn phòng|năng suất

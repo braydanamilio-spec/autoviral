@@ -2,8 +2,8 @@
 id: ai-agents-examples
 title: AI Agents Examples: 3 Small Real Ones and 1 to Skip
 description: See practical AI agents examples for everyday chores, how each one works step by step, and why one popular idea should never be built.
-date: 2026-12-17
-publish_at: 2026-12-17T14:00
+date: 2026-12-29
+publish_at: 2026-12-29T14:00
 order: 115
 category: agents-tools
 tags: AI agents|Examples|Automation

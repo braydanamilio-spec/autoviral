@@ -2,8 +2,8 @@
 id: prompt-templates-for-work
 title: ChatGPT Prompts for Work: 8 Reusable Templates
 description: Reusable ChatGPT prompts for work: eight fill-in-the-blank templates for emails, meetings, reports and research that save time every week.
-date: 2026-12-26
-publish_at: 2026-12-26T14:00
+date: 2027-01-14
+publish_at: 2027-01-14T14:00
 order: 124
 category: prompting
 tags: prompt templates|work|productivity

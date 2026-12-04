@@ -2,8 +2,8 @@
 id: ai-agents-examples
 title: AI agent là gì? 4 ví dụ thực tế dễ hiểu cho người mới
 description: AI agent là gì và trông ra sao khi làm việc thật? Xem 3 ví dụ agent nhỏ hữu ích, 1 agent không nên tồn tại và cách tự đánh giá trước khi thử.
-date: 2026-12-17
-publish_at: 2026-12-17T01:00
+date: 2026-12-28
+publish_at: 2026-12-28T01:00
 order: 115
 category: agents-tools
 tags: AI agent|ví dụ thực tế|người mới

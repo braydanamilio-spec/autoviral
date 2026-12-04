@@ -2,8 +2,8 @@
 id: free-ai-image-generators
 title: Free AI Image Generators: 6 Myths, Checked
 description: Six myths about free AI image generators, from "free means no strings" to "prompts make me the owner", checked against official sources.
-date: 2026-12-30
-publish_at: 2026-12-30T14:00
+date: 2027-01-21
+publish_at: 2027-01-21T14:00
 order: 128
 category: workflows
 tags: images|free tools|licensing

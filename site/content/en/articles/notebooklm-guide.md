@@ -2,8 +2,8 @@
 id: notebooklm-guide
 title: NotebookLM Tutorial: Turn PDFs Into a Study Partner
 description: A NotebookLM tutorial for beginners: add PDFs and notes as sources, ask cited questions, make study guides and check the answers yourself.
-date: 2026-12-05
-publish_at: 2026-12-05T14:00
+date: 2026-12-08
+publish_at: 2026-12-08T14:00
 order: 103
 category: workflows
 tags: NotebookLM|Research|Free tools

@@ -2,8 +2,8 @@
 id: ai-meeting-notes
 title: AI Meeting Notes: Turn Messy Meetings Into Action
 description: Learn how AI meeting notes turn a rambling hour into decisions and owners, with a repeatable template, consent tips and accuracy checks.
-date: 2026-12-07
-publish_at: 2026-12-07T14:00
+date: 2026-12-11
+publish_at: 2026-12-11T14:00
 order: 105
 category: workflows
 tags: Meetings|Productivity|Free tools

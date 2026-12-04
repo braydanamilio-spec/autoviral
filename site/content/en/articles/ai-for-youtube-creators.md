@@ -2,8 +2,8 @@
 id: ai-for-youtube-creators
 title: AI for YouTube Creators: Idea to Script to Publish
 description: How AI for YouTube creators can speed up ideas, scripts, titles and a publishing checklist, while keeping your voice and following disclosure rules.
-date: 2026-12-21
-publish_at: 2026-12-21T14:00
+date: 2027-01-05
+publish_at: 2027-01-05T14:00
 order: 119
 category: workflows
 tags: YouTube|Content creation|Workflow

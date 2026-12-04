@@ -2,8 +2,8 @@
 id: free-ai-image-generators
 title: AI tạo ảnh miễn phí: 6 lầm tưởng, đối chiếu nguồn
 description: AI tạo ảnh miễn phí có thật sự "không ràng buộc"? Sáu lầm tưởng về giới hạn gói free, bản quyền, chữ trong ảnh và khai báo, đối chiếu với nguồn chính thức.
-date: 2026-12-30
-publish_at: 2026-12-30T01:00
+date: 2027-01-19
+publish_at: 2027-01-19T01:00
 order: 128
 category: workflows
 tags: tạo ảnh AI|công cụ miễn phí|bản quyền

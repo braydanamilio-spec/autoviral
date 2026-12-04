@@ -2,8 +2,8 @@
 id: claude-md-project-setup
 title: Mổ xẻ một tệp CLAUDE.md: sửa từng dòng
 description: Cấu hình Claude Code cho dự án với CLAUDE.md: tạo bằng /init, nên viết gì, giữ gọn dưới 200 dòng, import tệp và tách quy tắc để khỏi lặp lại mỗi phiên.
-date: 2026-12-22
-publish_at: 2026-12-22T01:00
+date: 2027-01-05
+publish_at: 2027-01-05T01:00
 order: 120
 category: agents-tools
 tags: Claude Code|CLAUDE.md|cấu hình dự án

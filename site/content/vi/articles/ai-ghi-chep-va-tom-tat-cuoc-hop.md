@@ -2,8 +2,8 @@
 id: ai-meeting-notes
 title: AI ghi chép và tóm tắt cuộc họp: cách làm đúng
 description: AI ghi chép và tóm tắt cuộc họp thành quyết định và người phụ trách: chọn công cụ, xin phép ghi âm, kiểm tra bản tóm tắt và lưu ý về ngôn ngữ, bảo mật.
-date: 2026-12-07
-publish_at: 2026-12-07T01:00
+date: 2026-12-10
+publish_at: 2026-12-10T01:00
 order: 105
 category: workflows
 tags: Cuộc họp|Ghi chép|Năng suất

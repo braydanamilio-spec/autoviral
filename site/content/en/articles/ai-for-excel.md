@@ -2,8 +2,8 @@
 id: ai-for-excel
 title: AI for Excel Spreadsheets: Fix Formulas and Double-Check
 description: Use AI for Excel spreadsheets to explain, fix and write formulas, then verify the result so a confident wrong answer never reaches your report.
-date: 2026-12-16
-publish_at: 2026-12-16T14:00
+date: 2026-12-28
+publish_at: 2026-12-28T14:00
 order: 114
 category: workflows
 tags: AI for Excel|spreadsheet formulas|data checking

@@ -2,8 +2,8 @@
 id: rag-hands-on-tutorial
 title: RAG là gì? Hướng dẫn làm từng bước cho người mới
 description: RAG là gì và làm thế nào? Hướng dẫn từng bước dạy trợ lý AI đọc tài liệu riêng của bạn: chia đoạn, embedding, tìm kiếm, trả lời có nguồn và kiểm thử.
-date: 2026-12-13
-publish_at: 2026-12-13T01:00
+date: 2026-12-21
+publish_at: 2026-12-21T01:00
 order: 111
 category: agents-tools
 tags: RAG|tài liệu riêng|chatbot nội bộ

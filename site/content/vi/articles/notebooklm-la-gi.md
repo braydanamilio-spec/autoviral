@@ -2,8 +2,8 @@
 id: notebooklm-guide
 title: NotebookLM là gì? Cách dùng để học từ tài liệu của bạn
 description: NotebookLM (nay là Gemini Notebook) là gì và dùng thế nào: tải PDF làm nguồn, hỏi đáp có trích dẫn, kiểm tra câu trả lời và những giới hạn cần biết.
-date: 2026-12-05
-publish_at: 2026-12-05T01:00
+date: 2026-12-07
+publish_at: 2026-12-07T01:00
 order: 103
 category: workflows
 tags: NotebookLM|Gemini Notebook|Đọc tài liệu

@@ -2,8 +2,8 @@
 id: gemini-beginner-guide
 title: Gemini AI Beginners Guide: Start With a Free Account
 description: A Gemini AI beginners guide to everyday tasks on a free account: writing, files, Gems and limits, plus honest tips on checking answers.
-date: 2026-12-19
-publish_at: 2026-12-19T14:00
+date: 2027-01-01
+publish_at: 2027-01-01T14:00
 order: 117
 category: basics
 tags: Gemini|Beginners|Free tools

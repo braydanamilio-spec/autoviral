@@ -2,8 +2,8 @@
 id: claude-md-project-setup
 title: Claude Code CLAUDE.md Setup: A Practical Guide
 description: Set up CLAUDE.md in Claude Code so it remembers your project rules every session. Learn where the file goes, what to write and what to avoid.
-date: 2026-12-22
-publish_at: 2026-12-22T14:00
+date: 2027-01-07
+publish_at: 2027-01-07T14:00
 order: 120
 category: agents-tools
 tags: Claude Code|CLAUDE.md|Project setup

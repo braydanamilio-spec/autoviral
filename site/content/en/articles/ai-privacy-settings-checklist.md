@@ -2,8 +2,8 @@
 id: ai-privacy-checklist
 title: AI Privacy Settings Checklist: A 10-Minute Tune-Up
 description: An AI privacy settings checklist for ChatGPT, Claude and Gemini. Review training, memory, history and sharing in about ten minutes.
-date: 2026-12-28
-publish_at: 2026-12-28T14:00
+date: 2027-01-18
+publish_at: 2027-01-18T14:00
 order: 126
 category: basics
 tags: privacy|settings|safety

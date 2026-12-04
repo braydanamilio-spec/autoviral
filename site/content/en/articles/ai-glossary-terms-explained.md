@@ -2,8 +2,8 @@
 id: ai-glossary
 title: AI Glossary: Common AI Terms Explained Simply
 description: An AI glossary of common terms explained in plain English, grouped by what you are doing, so overheard jargon stops being a barrier.
-date: 2026-12-25
-publish_at: 2026-12-25T14:00
+date: 2027-01-12
+publish_at: 2027-01-12T14:00
 order: 123
 category: basics
 tags: glossary|jargon|beginners

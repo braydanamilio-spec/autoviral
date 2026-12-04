@@ -2,8 +2,8 @@
 id: ai-privacy-checklist
 title: Bảo mật dữ liệu khi dùng AI: rà soát tài khoản trong 10 phút
 description: Bảo mật dữ liệu khi dùng AI: danh sách rà soát 10 phút cho ChatGPT, Claude, Gemini về lịch sử trò chuyện, huấn luyện mô hình, quyền truy cập và thói quen.
-date: 2026-12-28
-publish_at: 2026-12-28T01:00
+date: 2027-01-15
+publish_at: 2027-01-15T01:00
 order: 126
 category: basics
 tags: bảo mật dữ liệu|quyền riêng tư|dùng AI an toàn

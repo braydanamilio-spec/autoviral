@@ -2,8 +2,8 @@
 id: is-chatgpt-safe
 title: Is ChatGPT Safe? What Happens After You Press Enter
 description: Is ChatGPT safe to use? Follow a message after you press Enter, see how data controls work, and learn simple habits that protect your privacy.
-date: 2026-12-11
-publish_at: 2026-12-11T14:00
+date: 2026-12-18
+publish_at: 2026-12-18T14:00
 order: 109
 category: basics
 tags: ChatGPT safety|privacy|data controls

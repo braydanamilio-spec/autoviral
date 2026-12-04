@@ -2,8 +2,8 @@
 id: ai-for-research-papers
 title: AI đọc bài báo khoa học: lỗi thường gặp và cách sửa
 description: Cách dùng AI đọc và tóm tắt bài báo khoa học theo từng lớp, hiểu nhanh phương pháp và kết quả, đồng thời kiểm tra trích dẫn để không bị AI bịa.
-date: 2026-12-12
-publish_at: 2026-12-12T01:00
+date: 2026-12-18
+publish_at: 2026-12-18T01:00
 order: 110
 category: workflows
 tags: bài báo khoa học|nghiên cứu|tóm tắt

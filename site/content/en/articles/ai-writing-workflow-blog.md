@@ -2,8 +2,8 @@
 id: ai-content-writing-workflow
 title: AI Writing Workflow for Blog Posts: Common Mistakes
 description: An AI writing workflow for blog posts, told through the mistakes people make: skipped briefs, unchecked claims and lost voice, each with a fix.
-date: 2026-12-29
-publish_at: 2026-12-29T14:00
+date: 2027-01-19
+publish_at: 2027-01-19T14:00
 order: 127
 category: workflows
 tags: writing|blogging|workflow

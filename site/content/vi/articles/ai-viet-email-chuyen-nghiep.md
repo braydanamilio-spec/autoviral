@@ -2,8 +2,8 @@
 id: ai-email-writer
 title: AI viết email chuyên nghiệp mà vẫn giữ giọng của bạn
 description: Cách dùng AI viết email chuyên nghiệp: soạn nháp, chỉnh giọng điệu, giữ phong cách riêng, kiểm tra trước khi gửi và bảo vệ thông tin khách hàng.
-date: 2026-12-14
-publish_at: 2026-12-14T01:00
+date: 2026-12-22
+publish_at: 2026-12-22T01:00
 order: 112
 category: prompting
 tags: viết email|công việc|viết prompt

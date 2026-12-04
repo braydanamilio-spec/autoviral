@@ -24,12 +24,16 @@ All 15 languages pass the gate (average 98); the gate checks form, not usefulnes
 
 ## 3. Cadence and Google's "scaled content abuse" policy
 Google treats many pages produced mainly to rank, with little value for readers, as spam, whether written by AI or people: https://developers.google.com/search/docs/essentials/spam-policies#scaled-content (page not re-read for this plan). Risk here is real: a young domain, ~2 new pages a day across 15 languages, many of them versions of the same topics.
-Recommended: **3–5 new or substantially upgraded pieces per week for vi, the same for en**; each with something we ran or measured; translations only after a native-quality check; no day is filled just to keep the streak. Review indexing ("Crawled – currently not indexed") monthly and slow down if it grows.
+**Owner decision 2026-12-04: 3–5 articles per week per language.** At most 1 a day, weekdays, never more than 5 a week; new pieces need something we ran or measured; translations only after a native-quality check. If nothing is approved, the slot stays empty — no filler, no lower bar. Review indexing ("Crawled – currently not indexed") monthly and slow down if it grows.
+- `approve` picks the next free weekday (`--per-week 3|4|5`, default 5).
+- The vi/en queue (about 7 a week) was re-spread with `publish_queue.py repace --apply` to 4 a week (Mon, Tue, Thu, Fri; order kept, now runs to late January 2027), leaving one slot for newly approved pieces. `docs/CONTENT-CALENDAR.md` shows the original dates; the front matter `publish_at` is authoritative.
+- Not capped: video companion posts (their time is the video's) and news.
 
 ## 4. Automatic publishing (cloud, Mac can be off)
 - `site-deploy` (GitHub Actions, every 3 h, already existed) builds, audits, deploys, regenerates sitemap/lastmod and pings IndexNow. Articles with a future `publish_at` stay hidden. GitHub cron can run late.
 - New: before the build, `publish_queue.py hold` withholds any article that is not in `site/content/approved-legacy.txt` and lacks owner approval, or fails the gate. Empty queue = nothing published; no backfill.
-- Write a draft with `publish_at: 2099-01-01T00:00` → owner reads it → `python3 scripts/publish_queue.py approve vi/<slug> --owner "<owner's words>" --send` → commit. It gets the next free future day (max 2 per language per day, `--per-day`).
+- Write a draft with `publish_at: 2099-01-01T00:00` → owner reads it → `python3 scripts/publish_queue.py approve vi/<slug> --owner "<owner's words>" --send` → commit. It gets the next free weekday (section 3).
+- Upgrades of existing articles wait in `site/drafts/<lang>/<slug>.md` (never built); `apply-draft <lang>/<slug> --owner "…" --send` applies one.
 - `python3 scripts/publish_queue.py status` shows runway and drafts waiting.
 - The 57 vi/en (and other-language) articles already queued are **not** covered by the new rule (owner decision below). To cover them, delete their lines from `approved-legacy.txt`.
 
@@ -59,4 +63,4 @@ Do option 3 or 4 before 75 MB (not implemented).
 ## 7. Owner decisions
 1. Approve the two upgraded samples and the new draft.
 2. Should the already-queued articles also require approval?
-3. Cadence: 3–5 per week per language (recommended) or keep daily?
+3. Cadence: decided 2026-12-04, 3–5 per week per language (section 3).

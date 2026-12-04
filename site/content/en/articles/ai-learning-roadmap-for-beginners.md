@@ -2,8 +2,8 @@
 id: ai-learning-roadmap
 title: AI Learning Roadmap: Build Your 30-Day Plan in 1 Hour
 description: An AI learning roadmap you build yourself in under an hour: six milestones produce a 30-day plan, a learning log and a first working step.
-date: 2027-01-01
-publish_at: 2027-01-01T14:00
+date: 2027-01-25
+publish_at: 2027-01-25T14:00
 order: 130
 category: basics
 tags: roadmap|learning|beginners

@@ -2,8 +2,8 @@
 id: is-chatgpt-safe
 title: ChatGPT có an toàn không? Điều gì xảy ra sau khi bấm Enter
 description: ChatGPT có an toàn không? Hiểu hành trình tin nhắn của bạn, cách tắt dùng dữ liệu huấn luyện, chat tạm thời và những thông tin tuyệt đối không nên gõ vào.
-date: 2026-12-11
-publish_at: 2026-12-11T01:00
+date: 2026-12-17
+publish_at: 2026-12-17T01:00
 order: 109
 category: basics
 tags: an toàn AI|quyền riêng tư|ChatGPT

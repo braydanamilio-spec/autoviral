@@ -2,8 +2,8 @@
 id: ai-glossary
 title: Thuật ngữ AI thông dụng giải thích dễ hiểu cho người mới
 description: Thuật ngữ AI thông dụng giải thích dễ hiểu: mỗi từ có nghĩa đời thường, ví dụ và từ dễ nhầm. Tra một lần là theo kịp cuộc họp về AI.
-date: 2026-12-25
-publish_at: 2026-12-25T01:00
+date: 2027-01-11
+publish_at: 2027-01-11T01:00
 order: 123
 category: basics
 tags: thuật ngữ AI|người mới|giải thích dễ hiểu

@@ -2,8 +2,8 @@
 id: ai-resume-builder
 title: AI Resume Builder: 7 Mistakes That Make a CV Untrue
 description: Use an AI resume builder the honest way: rewrite your CV so recruiters and screening software both understand it, without invented skills or facts.
-date: 2026-12-09
-publish_at: 2026-12-09T14:00
+date: 2026-12-15
+publish_at: 2026-12-15T14:00
 order: 107
 category: workflows
 tags: AI resume builder|job search|CV writing

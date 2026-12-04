@@ -2,8 +2,8 @@
 id: ai-learning-roadmap
 title: Lộ trình học AI: tự dựng kế hoạch 30 ngày trong 1 giờ
 description: Lộ trình học AI cho người mới bạn tự dựng trong chưa đầy một giờ: sáu cột mốc cho ra kế hoạch 30 ngày, sổ học tập và ngày đầu tiên đã làm xong.
-date: 2027-01-01
-publish_at: 2027-01-01T01:00
+date: 2027-01-22
+publish_at: 2027-01-22T01:00
 order: 130
 category: basics
 tags: lộ trình học AI|người mới|kế hoạch 30 ngày

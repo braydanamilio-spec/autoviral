@@ -2,8 +2,8 @@
 id: ai-resume-builder
 title: AI viết CV xin việc: 7 lỗi khiến CV thiếu trung thực
 description: Hướng dẫn dùng AI viết CV xin việc: viết lại thành tích rõ ràng, khớp mô tả công việc, tránh bịa thông tin và bảo vệ dữ liệu cá nhân của bạn.
-date: 2026-12-09
-publish_at: 2026-12-09T01:00
+date: 2026-12-14
+publish_at: 2026-12-14T01:00
 order: 107
 category: workflows
 tags: CV xin việc|tìm việc|viết prompt

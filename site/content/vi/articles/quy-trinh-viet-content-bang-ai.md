@@ -2,8 +2,8 @@
 id: ai-content-writing-workflow
 title: Quy trình viết content bằng AI: 10 sai lầm và cách sửa
 description: Quy trình viết content bằng AI kể qua 10 sai lầm hay gặp: bỏ brief, đăng số liệu AI bịa, mất giọng riêng. Mỗi lỗi kèm nguyên nhân và cách sửa cụ thể.
-date: 2026-12-29
-publish_at: 2026-12-29T01:00
+date: 2027-01-18
+publish_at: 2027-01-18T01:00
 order: 127
 category: workflows
 tags: viết content|quy trình AI|kiểm chứng

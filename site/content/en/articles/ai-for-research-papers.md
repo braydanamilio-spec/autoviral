@@ -2,8 +2,8 @@
 id: ai-for-research-papers
 title: AI for Research Papers: Read in Layers, Verify Every Source
 description: How to use AI for research papers: read a dense paper in layers, summarise with your own sources and catch made-up citations before they spread.
-date: 2026-12-12
-publish_at: 2026-12-12T14:00
+date: 2026-12-21
+publish_at: 2026-12-21T14:00
 order: 110
 category: workflows
 tags: AI for research papers|academic reading|citations

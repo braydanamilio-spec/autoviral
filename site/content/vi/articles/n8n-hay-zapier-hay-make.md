@@ -2,8 +2,8 @@
 id: n8n-vs-zapier-make
 title: n8n hay Zapier hay Make? So sánh qua một quy trình
 description: n8n hay Zapier hay Make? So sánh ba nền tảng tự động hóa bằng cùng một quy trình ba bước, từ độ dễ dùng, cách tính phí đến quyền riêng tư.
-date: 2026-12-10
-publish_at: 2026-12-10T01:00
+date: 2026-12-15
+publish_at: 2026-12-15T01:00
 order: 108
 category: workflows
 tags: so sánh công cụ|tự động hóa|n8n

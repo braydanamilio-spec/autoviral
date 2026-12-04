@@ -2,8 +2,8 @@
 id: automate-email-with-n8n
 title: Email n8n và AI lỗi: tra theo triệu chứng và cách sửa
 description: Tự động hóa email với n8n và AI: dựng workflow Gmail tự phân loại, gắn nhãn, soạn nháp trả lời và để người thật duyệt trước khi gửi mọi thư.
-date: 2026-12-24
-publish_at: 2026-12-24T01:00
+date: 2027-01-08
+publish_at: 2027-01-08T01:00
 order: 122
 category: workflows
 tags: n8n|email|tự động hóa

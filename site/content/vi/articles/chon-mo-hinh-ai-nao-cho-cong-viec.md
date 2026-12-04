@@ -2,8 +2,8 @@
 id: choosing-an-ai-model
 title: Chọn mô hình AI nào? Cây quyết định theo nhiệm vụ
 description: Chọn mô hình AI nào cho công việc? Trả lời vài câu có/không về dữ liệu, rủi ro, độ dài và khối lượng để ra đúng nhóm mô hình, khỏi chạy theo bản mới.
-date: 2026-12-31
-publish_at: 2026-12-31T01:00
+date: 2027-01-21
+publish_at: 2027-01-21T01:00
 order: 129
 category: basics
 tags: chọn mô hình AI|so sánh|chi phí

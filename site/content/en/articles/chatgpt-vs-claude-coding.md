@@ -2,8 +2,8 @@
 id: chatgpt-vs-claude-coding
 title: ChatGPT vs Claude for Coding: Run the Test Yourself
 description: ChatGPT vs Claude for coding compared on one real bug: debugging, explaining, refactoring and coding agents, plus how to test them yourself.
-date: 2026-12-06
-publish_at: 2026-12-06T14:00
+date: 2026-12-10
+publish_at: 2026-12-10T14:00
 order: 104
 category: agents-tools
 tags: Coding|ChatGPT|Claude

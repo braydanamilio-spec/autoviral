@@ -2,8 +2,8 @@
 id: ai-for-youtube-creators
 title: 8 lỗi khi dùng AI làm YouTube và cách sửa
 description: AI cho người làm YouTube: quy trình biến ý tưởng thô thành kịch bản, tiêu đề, mô tả và checklist đăng video, kèm lưu ý minh bạch nội dung AI.
-date: 2026-12-21
-publish_at: 2026-12-21T01:00
+date: 2027-01-04
+publish_at: 2027-01-04T01:00
 order: 119
 category: workflows
 tags: YouTube|sáng tạo nội dung|kịch bản video

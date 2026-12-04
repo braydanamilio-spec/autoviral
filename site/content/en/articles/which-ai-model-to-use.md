@@ -2,8 +2,8 @@
 id: choosing-an-ai-model
 title: Which AI Model to Use? A Decision Tree by Task
 description: Not sure which AI model to use? Answer a few yes/no questions about your task and constraints to land on the right tier, without chasing releases.
-date: 2026-12-31
-publish_at: 2026-12-31T14:00
+date: 2027-01-22
+publish_at: 2027-01-22T14:00
 order: 129
 category: basics
 tags: models|comparison|decision guide
