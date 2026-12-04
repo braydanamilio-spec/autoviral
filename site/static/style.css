@@ -463,9 +463,10 @@ html.ls-open article.post p,html.ls-open article.post li,html.ls-open [data-list
  .ls-bar{inset-inline:6px;bottom:calc(72px + env(safe-area-inset-bottom))}
  .ls-in{flex-wrap:wrap;gap:6px;padding:8px}
  .ls-mid{order:5;flex-basis:100%}
- .ls-in .btn{min-width:38px;min-height:38px;padding:6px}
- .ls-sel select{max-width:64px;padding:6px 4px}
- .ls-vsel select{max-width:92px}
+ .ls-in{gap:4px}
+ .ls-in .btn{min-width:36px;min-height:38px;padding:5px}
+ .ls-sel select{max-width:58px;padding:6px 2px}
+ .ls-vsel select{max-width:64px}
  html.ls-open main{padding-bottom:170px}
 }
 @media print{.btn.listen,.ls-bar{display:none!important}}
