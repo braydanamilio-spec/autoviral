@@ -573,9 +573,9 @@ footer.site li a,.dl p a,.post td a{display:inline-block;min-height:24px}details
 .ticks li{display:inline-flex;align-items:center;gap:6px;margin:0}.ticks svg{color:var(--free);flex:none}.dmain .ticks{justify-content:flex-start;margin-bottom:var(--sp4)}.dmain .ticks li::before{content:"✓";color:var(--free);font-weight:800}
 @media(max-width:640px){.hcta{flex-direction:column}.hcta .btn{width:100%}}
 .h4~.band{position:relative;padding-block:var(--sp12);background:var(--s2);box-shadow:0 0 0 100vmax var(--s2);clip-path:inset(0 -100vmax)}
-.see4{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,calc((100% - 3 * var(--sp4)) / 4));gap:var(--sp4);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 4px var(--sp3)}
+.see4{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--sp4)) / 4);gap:var(--sp4);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 4px var(--sp3)}
 .sc4{scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--sp2);min-width:0}.sc4>.gcard,.sc4>.tcard{flex:1}.sc4>.btn{align-self:stretch;justify-content:center;text-align:center;min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:900px){.see4{grid-auto-columns:minmax(0,44%)}}@media(max-width:600px){.see4{grid-auto-columns:minmax(0,80%)}}
+@media(max-width:900px){.see4{grid-auto-columns:44%}}@media(max-width:600px){.see4{grid-auto-columns:80%}}
 .how4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp4)}
 .how4 li{margin:0;padding:var(--sp6);border:1px solid var(--bd);border-radius:16px;background:var(--s1)}
 .how4 span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--onacc);font-weight:800;margin-bottom:var(--sp3)}
