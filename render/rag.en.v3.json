@@ -97,7 +97,7 @@
    "color": "yellow",
    "label": "FOUND WITH TOP 20 CHUNKS",
    "sub": "Plain embeddings: 5.7% failures",
-   "say": "But search can miss: in Anthropic's test, top 20 still failed 5.7% of the time.",
+   "say": "But search can miss: in a published test, top 20 still failed 5.7% of the time.",
    "src": "https://www.anthropic.com/news/contextual-retrieval",
    "layer": "expert"
   },
