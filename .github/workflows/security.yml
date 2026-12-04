@@ -138,7 +138,7 @@ jobs:
         with: { python-version: '3.11' }
       - name: Secret scan (tracked files + history of last 200 commits)
         run: |
-          git fetch --depth=200 origin >/dev/null 2>&1 || true
+          git fetch --depth=220 origin >/dev/null 2>&1 || true
           pat='(AIza[0-9A-Za-z_-]{35}|ghp_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{40,}|gho_[0-9A-Za-z]{36}|xox[baprs]-[0-9A-Za-z-]{10,}|sk_(live|test)_[0-9A-Za-z]{20,}|EAA[0-9A-Za-z]{80,}|-----BEGIN (RSA |EC |OPENSSH |)PRIVATE KEY-----|[0-9]{8,10}:AA[0-9A-Za-z_-]{33}|AKIA[0-9A-Z]{16}|[a-zA-Z0-9._%+-]+@gmail\.com)'
           hits=$(git grep -InE "$pat" -- . ':!docs/SECURITY*.md' ':!SECURITY.md' ':!.github/workflows/security.yml' ':!tests' | sed -E 's/(.{0,60}).*/\1 [redacted]/' | head -20 || true)
           hist=$(git log -n 200 -p --no-color -G"$pat" --format='commit %h' -- . ':!docs/SECURITY*.md' ':!SECURITY.md' ':!.github/workflows/security.yml' | grep -E '^commit ' | head -5 || true)
@@ -147,7 +147,7 @@ jobs:
           git ls-files | grep -E '(^|/)(\.env($|\.)|firestore\.rules$|.*service-account.*\.json$)' | grep -v '\.example$' | sed 's/^/TRACKED SENSITIVE FILE: /' >> "$RUNNER_TEMP/fail.txt" || true
       - name: Workflow lint (least privilege, dangerous triggers)
         run: |
-          grep -rlE 'pull_request_target' .github/workflows && echo "pull_request_target present (review!)" >> "$RUNNER_TEMP/fail.txt" || true
+          grep -rlE '^[[:space:]]*(- )?pull_request_target[[:space:]]*(:|$)|^on:.*pull_request_target' .github/workflows && echo "pull_request_target present (review!)" >> "$RUNNER_TEMP/fail.txt" || true
           for f in .github/workflows/*.yml; do grep -qE '^permissions:' "$f" || echo "NO top-level permissions: in $f" >> "$RUNNER_TEMP/fail.txt"; done
           grep -nE 'run:.*\$\{\{ *github\.(event\.(issue|pull_request|comment|head_commit)|head_ref)' .github/workflows/*.yml | sed 's/^/UNTRUSTED INPUT IN run: /' >> "$RUNNER_TEMP/fail.txt" || true
           python3 - <<'PY'
