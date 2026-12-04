@@ -5,8 +5,8 @@ Quality rules: `docs/CONTENT-STANDARD.md` + SEO gate ≥ 85 (`scripts/seo_gate.p
 ## 1. Inventory (vi, en first)
 | | vi | en |
 |---|---|---|
-| Files / live | 49 / 20 | 49 / 20 |
-| Queued (publishes by itself) | 28, until 2027-01-01 (+1 draft) | 29, until 2027-01-01 |
+| Files / live (end of 2026-12-04) | 49 / 20 | 48 / 20 |
+| Queued (publishes by itself) | 28, until 2027-01-01 (+1 draft) | 28, until 2027-01-01 |
 | Live without `sources:` front matter | 12 | 12 |
 | Live without a `flow:` line | 16 | 16 |
 | Live under 1200 words | 0 | 0 |
