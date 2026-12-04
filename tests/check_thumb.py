@@ -16,6 +16,17 @@ class Thumbs(unittest.TestCase):
                     for png in thumbs.render(src, d):
                         self.assertEqual(qc_thumb.check(png), [], os.path.basename(png))
 
+    def test_renderer_hooks(self):
+        import render_long
+        with tempfile.TemporaryDirectory() as d:
+            S = json.load(open(os.path.join(ROOT, "render", "long", "rag.vi.json"), encoding="utf-8"))
+            self.assertEqual(qc_thumb.check(render_long.thumbnail(S, os.path.join(d, "x.thumb.png"))), [])
+            self.assertTrue(os.path.exists(os.path.join(d, "x.thumb-b.png")))
+            short = json.load(open(os.path.join(ROOT, "render", "rag.vi.json"), encoding="utf-8"))
+            made = thumbs.posters(short, os.path.join(d, "rag.vi.mp4"))
+            self.assertEqual([os.path.basename(p) for p in made], ["rag.vi.poster.png", "rag.vi.poster-b.png"])
+            self.assertEqual(thumbs.posters({}, os.path.join(d, "bad.mp4")), [])
+
     def test_qc_catches_bad_output(self):
         with tempfile.TemporaryDirectory() as d:
             png = thumbs.render(os.path.join(ROOT, "render", "long", "rag.vi.json"), d)[0]

@@ -167,6 +167,7 @@ jobs:
             out/long/*.sound.json
             out/long/*.srt
             out/long/*.thumb.png
+            out/long/*.thumb-*.png
             out/long/*.words.json
           retention-days: 14
   qc-post:           # POST-render gate on the final mp4: score >= 92 and no critical fail, else qc_failed (nothing is stored/published). Skipped for silent drafts.

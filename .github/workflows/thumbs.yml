@@ -7,7 +7,7 @@ on:
       lang: { description: "language", default: "vi" }
   push:
     branches: [main]
-    paths: ['render/thumbs.py', 'scripts/qc_thumb.py', 'tests/check_thumb.py', '.github/workflows/thumbs.yml']
+    paths: ['render/thumbs.py', 'render/render_long.py', 'scripts/qc_thumb.py', 'tests/check_thumb.py', '.github/workflows/thumbs.yml']
 permissions: { contents: read }
 jobs:
   thumbs:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install -q pillow
+      - run: pip install -q pillow numpy
       - run: python3 -m unittest tests.check_thumb
       - name: Render + QC
         run: |

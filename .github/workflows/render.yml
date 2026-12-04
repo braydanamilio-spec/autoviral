@@ -111,6 +111,7 @@ jobs:
           name: videos-${{ matrix.slug }}
           path: |
             out/*.mp4
+            out/*.poster*.png
             out/*.srt
             out/*.vtt
             out/*.audio-stats.json

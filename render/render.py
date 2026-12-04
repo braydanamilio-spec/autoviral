@@ -1197,6 +1197,7 @@ def render_draft(S, st, out):
         encode_video(S, st, durs, None, dout, tempfile.mkdtemp(prefix="vid_"), draft=True)
         import outro
         if outro.enabled(): outro.append(dout, S)
+        import thumbs; thumbs.posters(S, out)
         n = audio_streams(dout)
         if n > 0 and "--draft-music" not in sys.argv: print(f"ERROR: draft must not contain audio ({n} stream(s))"); sys.exit(1)
     update_state(S["_name"], "draft_silent", draft=dict(mp4=None if "--no-video" in sys.argv else dout, timing=root + ".draft.timing.json", sheet=root + ".draft.sheet.png", seconds=round(total, 1), chars_spent=0, at=time.strftime("%Y-%m-%dT%H:%M:%S")))
@@ -1290,6 +1291,7 @@ def main():
     if S["_mode"] != "estimate": final_checks(out, silent_ok)
     import outro
     if outro.enabled(): outro.append(out, S)   # end card after the last word (picture + soft tail, no TTS)
+    import thumbs; thumbs.posters(S, out)
     update_state(S["_name"], "voiced", final=dict(mp4=out, mode=S["_mode"], chars_generated=GEN_CHARS, at=time.strftime("%Y-%m-%dT%H:%M:%S")))
 
 

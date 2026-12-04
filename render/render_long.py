@@ -307,26 +307,10 @@ def check_script(path):
 
 # ---------- thumbnail 1280x720 ----------
 def thumbnail(S, out):
-    R.VI_MODE = S.get("lang") != "en"
-    TW, TH = 1280, 720; th = S["thumb"]
-    im = Image.new("RGB", (TW, TH), R.BG); g = Image.new("RGB", (TW, TH), (0, 0, 0)); gd = ImageDraw.Draw(g)
-    gd.ellipse((-100, -100, 900, 700), fill=(16, 52, 78)); gd.ellipse((700, 250, 1500, 900), fill=(52, 24, 84))
-    im = ImageChops.add(im, g.filter(ImageFilter.GaussianBlur(120))); d = ImageDraw.Draw(im)
-    for x in range(0, TW, 40): d.line([(x, 0), (x, TH)], fill=(18, 26, 46))
-    for y in range(0, TH, 40): d.line([(0, y), (TW, y)], fill=(18, 26, 46))
-    for k in range(3): d.rounded_rectangle((16 - k * 2, 16 - k * 2, TW - 16 + k * 2, TH - 16 + k * 2), 20, outline=mix(C["cyan"], .25 if k else 1), width=2 if k else 4)
-    d.text((54, 44), S["series"], font=font(34, True, True), fill=mix(C["yellow"], .9))
-    y = 150
-    for i, ln in enumerate((th["line1"], th["line2"])):
-        f = fit_font(d, ln, 150 if i == 0 else 130, 700, True); col = C["white"] if i == 0 else C["yellow"]
-        for dx, dy in ((-3, 0), (3, 0), (0, -3), (0, 3)): d.text((54 + dx, y + dy), ln, font=f, fill=mix(col, .3))
-        d.text((54, y), ln, font=f, fill=col); y += 180
-    bf = font(430, True); b = d.textbbox((0, 0), th.get("badge", "?"), font=bf); cx, cy = 1010, 380
-    d.ellipse((cx - 230, cy - 230, cx + 230, cy + 230), outline=mix(C["cyan"], .5), width=5)
-    d.ellipse((cx - 255, cy - 255, cx + 255, cy + 255), outline=mix(C["cyan"], .2), width=3)
-    d.text((cx - (b[0] + b[2]) / 2, cy - (b[1] + b[3]) / 2), th.get("badge", "?"), font=bf, fill=C["cyan"])
-    d.text((54, 640), th.get("tag", S.get("lang", "").upper()), font=font(38, True, True), fill=mix(C["green"], .95))
-    im.save(out); return out
+    """Designed thumbnail (render/thumbs.py): variant a -> `out`, b and c beside it as <name>-b.png / <name>-c.png."""
+    import thumbs
+    for v in "abc": thumbs.long_thumb(S, out if v == "a" else f"{out[:-4]}-{v}.png", v)
+    return out
 
 # ---------- audio ----------
 WORDFILES = {}

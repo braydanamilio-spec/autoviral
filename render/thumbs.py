@@ -71,7 +71,7 @@ def brands(S, n=3):
     if head: return head[:n]
     cnt = collections.Counter()
     def walk(o):
-        if isinstance(o, dict): [walk(v) for k, v in o.items() if k not in ("sources", "src", "disclosure")]
+        if isinstance(o, dict): [walk(v) for k, v in o.items() if k not in ("sources", "src", "disclosure") and not k.startswith("_")]
         elif isinstance(o, list): [walk(v) for v in o]
         elif isinstance(o, str): cnt.update(ok(LG.detect(o)))
     walk(S)
@@ -134,6 +134,15 @@ def short_poster(S, path, variant="a"):
         y = cv.text(row, cx, y, maxw, px, C["ink"] if hot else C["white"], slab=accent if hot else None, center=True) + int(px * .38)
     if ids: cv.logos(ids, cx, min(1340, y + 50 + tile / 2), tile)
     return cv.save(path, {"kind": "poster", "variant": variant, "words": lines})
+
+
+def posters(S, mp4):
+    """Short renders: <mp4 base>.poster.png (+ -b) beside the video, for the Shorts custom thumbnail. Never fails a render."""
+    try:
+        base = os.path.splitext(mp4)[0]
+        return [short_poster(S, base + (".poster.png" if v == "a" else f".poster-{v}.png"), v) for v in "ab"]
+    except Exception as e:
+        print(f"[poster] skipped: {e!r}"[:200]); return []
 
 
 def render(src, outdir):
