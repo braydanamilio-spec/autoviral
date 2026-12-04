@@ -61,7 +61,7 @@ def fmt(v, unit):
 def chart(sc, sid, t0):
     rows = sc["bars"]; vmax = sc.get("max") or max(r["value"] for r in rows); n = len(rows)
     D = sc.get("_dur", 5.0); step = min(.15, .8 / max(1, len(rows)))
-    X0, X1, Y0 = 660, 1600, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
+    X0, X1, Y0 = 660, 1560, 320; rh = min(130, 480 / n); gap = (520 - rh * n) / max(1, n - 1) if n > 1 else 0
     h = f'<div class="ch-title a-in" style="font-size:{tfit(sc["title"])}px">{e(sc["title"])}</div><div class="ch-panel a-in"></div>'
     if n <= 3: h += f'<style>#{sid} .ch-lab b{{font-size:50px}} #{sid} .ch-lab em.chs{{font-size:38px}} #{sid} .ch-val{{font-size:72px}}</style>'   # few bars: bigger type so the card is not 'mostly empty'
     for k in range(5):
@@ -83,7 +83,7 @@ def chart(sc, sid, t0):
  q('.a-in').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,y:24}},{{autoAlpha:1,y:0,duration:.5,ease:'power3.out'}},{t0}+k*.1));
  q('.ch-lab').forEach((el,k)=>tl.fromTo(el,{{autoAlpha:0,x:-60}},{{autoAlpha:1,x:0,duration:.45,ease:'power2.out'}},{t0}+.3+k*.12));
  q('.ch-bar').forEach((el,k)=>tl.fromTo(el,{{width:0}},{{width:+el.dataset.w,duration:.6,ease:'power3.out'}},{t0}+(+el.dataset.t)));
- q('.ch-val').forEach((el,k)=>{{const o={{v:0,x:{X0}}};tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},{t0}+(+el.dataset.t));tl.to(o,{{v:+el.dataset.v,x:+el.dataset.x,duration:.6,ease:'power3.out',onUpdate:()=>{{el.textContent=fmt(o.v);el.style.left=(o.x+18)+'px'}}}},{t0}+(+el.dataset.t))}});
+ q('.ch-val').forEach((el,k)=>{{const o={{v:0,x:{X0}}};tl.fromTo(el,{{autoAlpha:0}},{{autoAlpha:1,duration:.2}},{t0}+(+el.dataset.t));tl.to(o,{{v:+el.dataset.v,x:+el.dataset.x,duration:.6,ease:'power3.out',onUpdate:()=>{{el.textContent=(+el.dataset.v)%1?o.v.toFixed(1):fmt(o.v);el.style.left=(o.x+18)+'px'}}}},{t0}+(+el.dataset.t))}});
 }})();"""
     return h, js
 

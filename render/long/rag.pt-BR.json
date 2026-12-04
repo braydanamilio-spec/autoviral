@@ -67,13 +67,19 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Você tem 2.000 páginas. Quanto a IA precisa ler? Com RAG, uns 20 trechos curtos bem escolhidos podem bastar. No fim, você sabe medir se a escolha acertou.",
+     "say": "A IA precisa ler 2.000 páginas para responder uma pergunta? Não. Com RAG, uns 20 trechos curtos bem escolhidos podem bastar. No fim, você sabe medir se a escolha acertou.",
      "lines": [
       "RAG: A IA LENDO",
       "SEUS DOCUMENTOS"
      ],
      "tag": "BUSCAR PRIMEIRO, RESPONDER DEPOIS",
-     "src": "https://www.anthropic.com/news/contextual-retrieval"
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "hook": {
+      "from": 2000,
+      "from_label": "PÁGINAS DE DOCUMENTOS",
+      "to": 20,
+      "to_label": "TRECHOS QUE ELA LÊ"
+     }
     },
     {
      "v": "flow",
@@ -207,7 +213,12 @@
      "src": "https://developers.openai.com/api/docs/guides/embeddings",
      "beats": [
       "modelo pequeno"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 96,
+      "label": "Um trecho → um vetor"
+     }
     },
     {
      "v": "flow",
@@ -251,7 +262,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "O total"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Limite do RAG",
+        "value": 200,
+        "text": "200K"
+       },
+       {
+        "label": "Este manual",
+        "value": 800,
+        "text": "800K"
+       }
+      ]
+     }
     },
     {
      "v": "flow",
@@ -380,7 +406,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "adicionar"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Só embeddings",
+        "value": 5.7,
+        "text": "5,7%"
+       },
+       {
+        "label": "+ Contexto + BM25",
+        "value": 2.9,
+        "text": "2,9%"
+       }
+      ]
+     }
     },
     {
      "v": "compare",
@@ -518,6 +559,11 @@
      "beats": [
       "Separe",
       "deixe"
+     ],
+     "chips": [
+      "Marque os trechos",
+      "Dados, não ordens",
+      "Só o que é permitido"
      ]
     }
    ]
@@ -562,7 +608,12 @@
      "beats": [
       "Faça nesta",
       "No próximo"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 50,
+      "label": "Um quadrado = uma pergunta real"
+     }
     }
    ]
   }

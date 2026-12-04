@@ -62,13 +62,19 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Combien de pages l'IA lit-elle sur vos 2000 ? Avec le RAG, une vingtaine de courts extraits bien choisis. À la fin, vous saurez vérifier qu'elle choisit les bons.",
+     "say": "L'IA doit-elle lire vos 2000 pages pour répondre à une question ? Non. Avec le RAG, une vingtaine de courts extraits bien choisis. À la fin, vous saurez vérifier qu'elle choisit les bons.",
      "lines": [
       "RAG : FAIRE LIRE",
       "VOS DOCUMENTS"
      ],
      "tag": "CHERCHER PUIS RÉPONDRE",
-     "src": "https://www.anthropic.com/news/contextual-retrieval"
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "hook": {
+      "from": 2000,
+      "from_label": "PAGES DE DOCUMENTS",
+      "to": 20,
+      "to_label": "EXTRAITS VRAIMENT LUS"
+     }
     },
     {
      "v": "flow",
@@ -202,7 +208,12 @@
      "src": "https://platform.openai.com/docs/guides/embeddings",
      "beats": [
       "Le petit modèle"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 96,
+      "label": "Un bloc → un vecteur"
+     }
     },
     {
      "v": "flow",
@@ -246,7 +257,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "L'ensemble"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Seuil du RAG",
+        "value": 200,
+        "text": "200K"
+       },
+       {
+        "label": "Ce manuel",
+        "value": 800,
+        "text": "800K"
+       }
+      ]
+     }
     },
     {
      "v": "flow",
@@ -377,7 +403,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Il suffit"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Embeddings seuls",
+        "value": 5.7,
+        "text": "5,7 %"
+       },
+       {
+        "label": "+ Contexte + BM25",
+        "value": 2.9,
+        "text": "2,9 %"
+       }
+      ]
+     }
     },
     {
      "v": "compare",
@@ -515,6 +556,11 @@
      "beats": [
       "Encadrez",
       "Et chacun"
+     ],
+     "chips": [
+      "Encadrer les extraits",
+      "Données, pas ordres",
+      "Accès autorisé seulement"
      ]
     }
    ]
@@ -559,7 +605,12 @@
      "beats": [
       "En résumé",
       "À faire"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 50,
+      "label": "Une case = une vraie question"
+     }
     }
    ]
   }

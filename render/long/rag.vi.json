@@ -1,5 +1,9 @@
 {
- "outro": {"takeaway": "2000 trang, AI chỉ đọc khoảng 20 đoạn đúng.", "action": "Viết 50 câu hỏi thật, đo tỉ lệ trúng.", "next": "Token và hóa đơn AI"},
+ "outro": {
+  "takeaway": "2000 trang, AI chỉ đọc khoảng 20 đoạn đúng.",
+  "action": "Viết 50 câu hỏi thật, đo tỉ lệ trúng.",
+  "next": "Token và hóa đơn AI"
+ },
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -69,7 +73,13 @@
       "TÀI LIỆU CỦA BẠN"
      ],
      "tag": "TÌM TRƯỚC, TRẢ LỜI SAU",
-     "src": "https://www.anthropic.com/news/contextual-retrieval"
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "hook": {
+      "from": 2000,
+      "from_label": "TRANG TÀI LIỆU",
+      "to": 20,
+      "to_label": "ĐOẠN NGẮN AI THỰC ĐỌC"
+     }
     },
     {
      "v": "flow",
@@ -82,7 +92,10 @@
       "Chuyên sâu",
       "Lỗi"
      ],
-     "beats": ["quy trình", "các lỗi"]
+     "beats": [
+      "quy trình",
+      "các lỗi"
+     ]
     }
    ]
   },
@@ -200,7 +213,12 @@
      "src": "https://platform.openai.com/docs/guides/embeddings",
      "beats": [
       "Mô hình nhúng nhỏ"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 96,
+      "label": "Một đoạn → một véc-tơ"
+     }
     },
     {
      "v": "flow",
@@ -244,7 +262,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Vậy cả bộ"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Ngưỡng cần RAG",
+        "value": 200,
+        "text": "200K"
+       },
+       {
+        "label": "Bộ sổ tay này",
+        "value": 800,
+        "text": "800K"
+       }
+      ]
+     }
     },
     {
      "v": "flow",
@@ -270,7 +303,9 @@
      "value": "≈ 0,016 USD",
      "label": "800K token ÷ (62.500 trang × 800 token) mỗi đô la",
      "src": "https://platform.openai.com/docs/guides/embeddings",
-     "beats": ["800000 token"]
+     "beats": [
+      "800000 token"
+     ]
     },
     {
      "v": "compare",
@@ -373,7 +408,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Chỉ bằng"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Nhúng thông thường",
+        "value": 5.7,
+        "text": "5,7%"
+       },
+       {
+        "label": "+ Ngữ cảnh + BM25",
+        "value": 2.9,
+        "text": "2,9%"
+       }
+      ]
+     }
     },
     {
      "v": "compare",
@@ -511,6 +561,11 @@
      "beats": [
       "Hãy bọc",
       "Và chỉ"
+     ],
+     "chips": [
+      "Bọc đoạn trong thẻ riêng",
+      "Là dữ liệu, không là lệnh",
+      "Chỉ tìm tài liệu được phép"
      ]
     }
    ]
@@ -552,7 +607,15 @@
      "value": "50 câu hỏi",
      "label": "Làm ngay: đo tỉ lệ tìm trúng trước khi viết thêm code",
      "src": "https://www.anthropic.com/news/contextual-retrieval",
-     "beats": ["Tóm lại", "Việc làm ngay"]
+     "beats": [
+      "Tóm lại",
+      "Việc làm ngay"
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 50,
+      "label": "Mỗi ô là một câu hỏi thật"
+     }
     }
    ]
   }

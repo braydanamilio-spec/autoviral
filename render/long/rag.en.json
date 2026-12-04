@@ -67,13 +67,19 @@
    "scenes": [
     {
      "v": "title",
-     "say": "You have 2000 pages. How many must AI read? With RAG, only about 20 short chunks, picked from the right places. By the end, you'll know how to check it picks correctly.",
+     "say": "Must AI read all 2000 pages to answer one question? No. With RAG, it reads only about 20 short chunks, picked from the right places. By the end, you'll know how to check it picks correctly.",
      "lines": [
       "RAG: LET AI READ",
       "YOUR DOCUMENTS"
      ],
      "tag": "SEARCH FIRST, ANSWER SECOND",
-     "src": "https://www.anthropic.com/news/contextual-retrieval"
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "hook": {
+      "from": 2000,
+      "from_label": "PAGES OF DOCUMENTS",
+      "to": 20,
+      "to_label": "CHUNKS IT ACTUALLY READS"
+     }
     },
     {
      "v": "flow",
@@ -207,7 +213,12 @@
      "src": "https://developers.openai.com/api/docs/guides/embeddings",
      "beats": [
       "small embedding"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 96,
+      "label": "One chunk → one vector"
+     }
     },
     {
      "v": "flow",
@@ -251,7 +262,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "full set"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "RAG threshold",
+        "value": 200,
+        "text": "200K"
+       },
+       {
+        "label": "This handbook",
+        "value": 800,
+        "text": "800K"
+       }
+      ]
+     }
     },
     {
      "v": "flow",
@@ -382,7 +408,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "All from"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Plain embeddings",
+        "value": 5.7,
+        "text": "5.7%"
+       },
+       {
+        "label": "+ Context + BM25",
+        "value": 2.9,
+        "text": "2.9%"
+       }
+      ]
+     }
     },
     {
      "v": "compare",
@@ -520,6 +561,11 @@
      "beats": [
       "Wrap",
       "let people"
+     ],
+     "chips": [
+      "Wrap passages in tags",
+      "Data, not commands",
+      "Search only allowed docs"
      ]
     }
    ]
@@ -564,7 +610,12 @@
      "beats": [
       "In short",
       "Try this"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 50,
+      "label": "One square = one real question"
+     }
     }
    ]
   }

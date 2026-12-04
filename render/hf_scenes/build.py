@@ -5,9 +5,10 @@ ALL scene types (title, stat, flow, points, compare, meter, quote, chapter) + th
 (one Chrome start-up, one render); extract.py cuts it per scene. PIL still draws subtitles + progress bar on top.
 Canvas 1920x1080 @24 fps; content lives in y 130..880 (PIL subtitle zone 900..1040 and HUD <110 stay clear).
 Text is NFC-normalised and set in bundled Be Vietnam Pro (Vietnamese/German/French/Portuguese diacritics shape correctly in Chrome)."""
-import html, json, os, shutil, sys, unicodedata
+import html, json, os, re, shutil, sys, unicodedata
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import render_long as RL
+import langs
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import expert as X
 
@@ -28,12 +29,149 @@ def hud(S, sc):
 
 def title_of(sc): return f'<div class="t a-t" style="font-size:{X.tfit(sc["title"])}px">{e(sc["title"])}</div>' if sc.get("title") else ""
 
+def fit1(text, base, maxw, weight="Black"):
+    """Font px so `text` stays on ONE line within maxw (measured with the bundled face Chrome uses, so Linux == Mac)."""
+    return X.tfit(text, base, maxw, weight)
+
+def stat_lines(val, maxw):
+    """Big value -> [(text, px)]: never a browser wrap. Equations break before their last operator, 'number unit' puts the unit under the number."""
+    val = str(val).strip()
+    if len(val) <= 22 and fit1(val, 230, maxw) >= 150 and not re.match(r"^[\d.,]+\s+[^\W\d_]", val): return [(val, fit1(val, 230, maxw))]
+    m = re.match(r"^(.*\S)\s+([=≈→]\s*.+)$", val)
+    if m: return [(x, fit1(x, 170, maxw)) for x in m.groups()]
+    m = re.match(r"^([\d.,]+[KM%]?)\s+([^\W\d_].*)$", val)
+    if m: return [(m.group(1), fit1(m.group(1), 250, maxw)), (m.group(2), fit1(m.group(2), 96, maxw))]
+    return [(val, fit1(val, 200, maxw))]
+
+def at(t): return f' data-at="{t:.2f}"'
+
+def opening(sc):
+    """Title scene = two acts. Act 1: the concrete question moving (counter + page grid when the script gives `hook` numbers, else the
+    thumbnail's question typed in big). Act 2: the title. Never a static title card for the first seconds."""
+    D = sc.get("_dur", 6.0); sw = max(2.8, min(5.5, D * .5)); h = sc.get("hook"); th = sc.get("_thumb") or {}; a = ""
+    if h:
+        a += (f'<div class="hk-n"><b class="count" data-from="0" data-to="{h["from"]}" data-t="0" data-d="1.1" data-from2="{h["to"]}" data-t2="{sw * .55:.2f}">0</b></div>'
+              f'<div class="hk-l"><span class="hk-a" data-out="{sw * .55:.2f}">{e(h["from_label"])}</span><span class="hk-b"{at(sw * .55)}>{e(h["to_label"])}</span></div><div class="hk-g">')
+        pick = {7, 22, 41, 58, 63}
+        a += "".join(f'<i class="pg{" pick" if k in pick else ""}" data-k="{k}"></i>' for k in range(72)) + f'</div><div class="scan" data-t="{sw * .4:.2f}"></div>'
+    else:
+        l1, l2 = th.get("line1") or sc["lines"][0], th.get("line2") or ""
+        if sc.get("tag"): a += f'<div class="tag" style="top:140px">{e(sc["tag"])}</div>'
+        a += f'<div class="op-1" style="font-size:{fit1(l1, 170, 1100)}px"{at(0)}>{e(l1)}</div>'
+        if l2: a += f'<div class="op-2" style="font-size:{fit1(l2, 170, 1100)}px"{at(.55)}>{e(l2)}</div>'
+        a += '<div class="op-bar">' + "".join(f'<i{at(.9 + k * .09)} style="background:{COL[k % 4]}88"></i>' for k in range(16)) + "</div>"
+    b = '<div class="act2">'
+    for k, ln in enumerate(sc["lines"]): b += f'<div class="big w2 {"w" if k == 0 else "y"}"{at(sw + .1 + k * .35)} style="top:{310 + k * 160}px;font-size:{fit1(ln, 124, 1100)}px">{e(ln)}</div>'
+    if sc.get("tag"): b += f'<div class="tag"{at(sw + .9)} style="top:{310 + len(sc["lines"]) * 160 + 35}px">{e(sc["tag"])}</div>'
+    for top in (190, 780): b += f'<div class="rib" style="top:{top}px">' + "".join(f'<i{at(sw + .2 + n * .05)} style="border-color:{COL[n % 4]};background:{COL[n % 4]}44"></i>' for n in range(20)) + "</div>"
+    return f'<div class="act1" data-out="{sw:.2f}">{a}</div>{b}</div>'
+
+def node_icon(k, col): return X.icon(("file-text", "layers", "database", "sparkles", "zap")[k % 5], 72, col)
+
+def flow(sc):
+    """Process diagram that builds step by step. Variants: 0 pipeline with a travelling packet, 1 staircase, 2 vertical timeline."""
+    n = len(sc["nodes"]); step = min(.55, 2.0 / n); var = sc.get("_var", 0) % 3; b = title_of(sc); cap = sc.get("caption")
+    if var == 0:
+        gap = 90; bw = (1920 - 240 - gap * (n - 1)) / n
+        for k, t in enumerate(sc["nodes"]):
+            col = COL[k % 4]; x = 120 + k * (bw + gap)
+            b += (f'<div class="node lit"{at(.1 + k * step)} data-seq="{k}" style="left:{x:.0f}px;width:{bw:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}33,#0c1426 70%)">'
+                  f'<em style="background:{col}">{k + 1}</em>{node_icon(k, col)}<span style="font-size:{fs(t, [(14, 52), (30, 44), (999, 38)])}px">{e(t)}</span></div>')
+            if k < n - 1: b += f'<div class="arr"{at(.35 + k * step)} style="left:{x + bw + 18:.0f}px;width:{gap - 40}px"></div>'
+        b += f'<div class="track"{at(.2)}></div><div class="packet" data-x0="{120 + bw / 2:.0f}" data-x1="{1800 - bw / 2:.0f}"></div>'
+        if cap: b += f'<div class="cap" style="top:730px"{at(.2 + n * step)}>{e(cap)}</div>'
+    elif var == 1:
+        gap = 24; bw = (1920 - 240 - gap * (n - 1)) / n; base = 750 if cap else 850; h0 = 230; dh = min(110, (base - 270 - h0) / max(1, n - 1))
+        for k, t in enumerate(sc["nodes"]):
+            col = COL[k % 4]; hh = h0 + k * dh
+            b += (f'<div class="stair lit"{at(.1 + k * step)} data-seq="{k}" style="left:{120 + k * (bw + gap):.0f}px;top:{base - hh:.0f}px;width:{bw:.0f}px;height:{hh:.0f}px;border-color:{col};background:linear-gradient(180deg,{col}40,#0c1426 85%)">'
+                  f'<b style="color:{col}">{k + 1}</b><span style="font-size:{fs(t, [(14, 50), (30, 42), (999, 38)])}px">{e(t)}</span></div>')
+        if cap: b += f'<div class="cap" style="top:780px"{at(.2 + n * step)}>{e(cap)}</div>'
+    else:
+        top = 260; avail = (760 if cap else 870) - top; rh = avail / n
+        b += f'<div class="vline" data-d="{n * step:.2f}" style="top:{top + rh / 2:.0f}px;height:{avail - rh:.0f}px"></div>'
+        for k, t in enumerate(sc["nodes"]):
+            col = COL[k % 4]; y = top + k * rh; x = 330 + (k % 2) * 70
+            b += (f'<div class="dotn"{at(.1 + k * step)} style="top:{y + rh / 2 - 36:.0f}px;background:{col}">{k + 1}</div>'
+                  f'<div class="vstep lit"{at(.15 + k * step)} data-seq="{k}" style="left:{x}px;top:{y + 8:.0f}px;height:{rh - 16:.0f}px;border-color:{col};background:linear-gradient(90deg,{col}33,#0c1426 70%)"><span style="font-size:{fit1(t, 50, 1080, "Bold")}px">{e(t)}</span></div>')
+        if cap: b += f'<div class="cap" style="top:790px"{at(.2 + n * step)}>{e(cap)}</div>'
+    return b
+
+def viz(v):
+    """Optional diagram beside a stat: {"kind":"bars","items":[{label,value,text}]} or {"kind":"cells","count":N,"label":..}."""
+    if v["kind"] == "bars":
+        mx = max(i["value"] for i in v["items"]); h = ""
+        for k, it in enumerate(v["items"]):
+            col = COL[(0, 2, 1)[k % 3]]
+            h += (f'<div class="vb"{at(.4 + k * .7)}><span>{e(it["label"])}</span><div class="vb-r"><i class="grow" data-t="{.55 + k * .7:.2f}" style="width:{max(6, 540 * it["value"] / mx):.0f}px;background:{X.dark(col, .65)};box-shadow:inset 0 0 0 3px {col}"></i>'
+                  f'<b style="color:{col}">{e(it["text"])}</b></div></div>')
+        return h
+    n = v["count"]; cols = 10 if n <= 60 else 16; rows = -(-n // cols) if n <= 60 else 8; shown = min(n, cols * rows)
+    sz = min(52, (640 - 8 * cols) // cols)
+    h = f'<div class="cells" style="grid-template-columns:repeat({cols},{sz}px)">' + "".join(
+        f'<i{at(.35 + k * 1.8 / shown)} style="height:{sz}px;background:{X.dark(COL[(k * 7 // 3) % 4], .75)}"></i>' for k in range(shown)) + "</div>"
+    return h + (f'<div class="cells-l"{at(1.2)}>{e(v["label"])}</div>' if v.get("label") else "")
+
+def stat(sc):
+    """Big number that never wraps. With `viz`: number left + diagram right; else alternates a card and an open 'banner' layout."""
+    b = title_of(sc); v = sc.get("viz"); var = sc.get("_var", 0) % 2; src = sc["src"].replace("https://", "").split("/")[0] if sc.get("src") else ""
+    top = 250 if sc.get("title") else 170
+    if v:
+        lines = stat_lines(sc["value"], 780)
+        b += f'<div class="scard split a-card" style="top:{top}px;height:{650 - top}px">' + "".join(f'<div class="sv"{at(.15 + k * .5)} style="font-size:{px}px">{e(t)}</div>' for k, (t, px) in enumerate(lines)) + "</div>"
+        b += f'<div class="vpan a-card" style="top:{top}px;height:{650 - top}px">{viz(v)}</div>'
+    else:
+        lines = stat_lines(sc["value"], 900)
+        cls = "scard" if var == 0 else "scard alt"
+        ch = 650 - top if len(lines) > 1 else int(lines[0][1] * 1.15) + 100   # one line: the card hugs it (never a near-empty card)
+        top += (650 - top - ch) // 2
+        b += f'<div class="{cls} a-card" style="top:{top}px;height:{ch}px">' + "".join(f'<div class="sv"{at(.15 + k * .5)} style="font-size:{px}px">{e(t)}</div>' for k, (t, px) in enumerate(lines))
+        if var: b += f'<i class="sweep" data-t="{.4:.2f}"></i>'
+        b += "</div>"
+    b += f'<div class="slab"{at(1.2)}>{e(sc["label"])}</div>'
+    if src: b += f'<div class="ssrc a-tag">{e(src)}</div>'
+    return b
+
+def quote(sc):
+    """Key idea. Variants: 0 card, 1 left bar + icon; words build one by one; optional `chips` (supporting actions) fill the lower half."""
+    txt = sc["text"]; var = sc.get("_var", 0) % 2; chips = sc.get("chips") or []; words = langs.split(txt); per = min(.18, 1.6 / max(1, len(words)))
+    size = fs(txt, [(34, 120), (60, 104), (100, 88), (150, 74), (999, 62)])
+    if chips: size = min(size, 84)
+    spans = langs.join([f'<span class="qw"{at(.2 + k * per)}>{e(w)}</span>' for k, w in enumerate(words)])
+    height = 360 if chips else 600
+    tag = f'<div class="qtag a-tag">{e(sc.get("tag", "KEY IDEA"))}</div>'
+    if var == 0:
+        b = f'<div class="qcard a-card" style="top:{180 if chips else 220}px;height:{height}px">{tag}<div class="qm">“</div><div class="qt" style="font-size:{size}px"><p>{spans}</p></div></div>'
+    else:
+        b = (f'<div class="qside a-card" style="top:{180 if chips else 220}px;height:{height}px"><div class="qtag">{e(sc.get("tag", "KEY IDEA"))}</div><div class="qt" style="font-size:{size}px"><p>{spans}</p></div></div>'
+             f'<div class="qico a-big" style="top:{(180 if chips else 220) + height // 2 - 130}px">{X.icon("brain-circuit" if sc.get("_var", 0) % 4 == 1 else "sparkles", 170, "#facc15")}</div>')
+    if chips:
+        w = (1580 - 30 * (len(chips) - 1)) / len(chips)
+        b += "".join(f'<div class="qchip lit"{at(1.6 + k * .7)} data-seq="{k}" style="left:{170 + k * (w + 30):.0f}px;width:{w:.0f}px;border-color:{COL[(k + 2) % 4]}"><b style="color:{COL[(k + 2) % 4]}">{k + 1}</b><span>{e(c)}</span></div>' for k, c in enumerate(chips))
+    return b
+
+def compare(sc):
+    """Two sides, items arriving one at a time (left, then right). Variants: 0 columns, 1 two horizontal lanes (<= 3 items a side)."""
+    b = title_of(sc); var = sc.get("_var", 0) % 2 if max(len(sc[s_]["items"]) for s_ in ("left", "right")) <= 3 else 0
+    t = .15
+    for k, side in enumerate(("left", "right")):
+        sd = sc[side]; bad = k == 0 and sc.get("bad_left"); col = "#f85050" if bad else (COL[0] if k == 0 else COL[2]); mark = "✕" if bad else "✓"
+        times = [t + .25 + j * .35 for j in range(len(sd["items"]))]
+        if var == 0:
+            its = "".join(f'<li{at(tm)}><u style="color:{col}">{mark}</u><span>{e(i)}</span></li>' for i, tm in zip(sd["items"], times))
+            b += f'<div class="cmp"{at(t)} style="left:{120 + k * 860}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
+        else:
+            y = 260 + k * 310; n = len(sd["items"]); w = (1680 - 28 * (n - 1)) / n
+            b += f'<div class="lane-h"{at(t)} style="top:{y}px;color:{col}">{mark}&nbsp; {e(sd["title"])}</div>'
+            b += "".join(f'<div class="tile lit"{at(tm)} data-seq="{k * 3 + j}" style="left:{120 + j * (w + 28):.0f}px;top:{y + 80}px;width:{w:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}2e,#0c1426 70%)">{e(i)}</div>' for j, (i, tm) in enumerate(zip(sd["items"], times)))
+        t = times[-1] + .2
+    if var == 0: b += '<div class="vs a-card">VS</div>'
+    return b
+
 def body(sc):
     v = sc["v"]; b = ""
     if v == "title":
-        for k, ln in enumerate(sc["lines"]): b += f'<div class="big a-big {"w" if k == 0 else "y"}" style="top:{310 + k * 160}px;font-size:{136 if k == 0 else 120}px">{e(ln)}</div>'
-        if sc.get("tag"): b += f'<div class="tag a-tag" style="top:{310 + len(sc["lines"]) * 160 + 35}px">{e(sc["tag"])}</div>'
-        for top in (190, 780): b += f'<div class="rib" style="top:{top}px">' + "".join(f'<i class="a-rib" style="border-color:{COL[n % 4]};background:{COL[n % 4]}44"></i>' for n in range(20)) + "</div>"
+        b += opening(sc)
     elif v == "chapter":
         col = COL[sc["idx"] % 4]
         tl_ = sc.get("_titles") or []   # roadmap diagram: every chapter as a node, done / now / next
@@ -41,48 +179,30 @@ def body(sc):
         b += f'<div class="chk a-tag" style="color:{col}">{e(sc.get("kicker", "CHAPTER"))} {sc["idx"] + 1} / {sc["n"]}</div>'
         b += f'<div class="cht a-big" style="font-size:{fs(sc["title"], [(22, 120), (38, 100), (60, 84), (999, 70)])}px">{e(sc["title"])}</div><div class="dots">'
         b += "".join(f'<i class="a-rib" style="background:{COL[i % 4]};opacity:{1 if i <= sc["idx"] else .18}"></i>' for i in range(sc["n"])) + "</div>"
-    elif v == "quote":
-        txt = sc["text"]; size = fs(txt, [(34, 112), (60, 98), (100, 84), (150, 72), (999, 60)])
-        b += f'<div class="qcard a-card"><div class="qtag a-tag">{e(sc.get("tag", "KEY IDEA"))}</div><div class="qm">“</div><div class="qt a-big" style="font-size:{size}px">{e(txt)}</div></div>'
-    elif v == "stat":
-        val = sc["value"]; size = fs(val, [(8, 260), (14, 200), (22, 150), (34, 112), (999, 88)])
-        b += title_of(sc) + f'<div class="scard a-card"><div class="live">● LIVE</div><div class="sval a-big" style="font-size:{size}px">{e(val)}</div></div>'
-        b += f'<div class="slab a-tag">{e(sc["label"])}</div>'
-        if sc.get("src"): b += f'<div class="ssrc a-tag">{e(sc["src"].replace("https://", "").split("/")[0])}</div>'
-    elif v == "flow":
-        b += title_of(sc); n = len(sc["nodes"]); gap = 120; bw = (1920 - 240 - gap * (n - 1)) / n
-        for k, t in enumerate(sc["nodes"]):
-            col = COL[k % 4]
-            b += f'<div class="node a-node" style="left:{120 + k * (bw + gap):.0f}px;width:{bw:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}33,#0c1426 70%)"><em style="background:{col}">{k + 1}</em><span style="font-size:{fs(t, [(14, 54), (30, 46), (999, 38)])}px">{e(t)}</span></div>'
-            if k < n - 1: b += f'<div class="arr a-arr" style="left:{120 + k * (bw + gap) + bw + 26:.0f}px;width:{gap - 52}px"></div>'
-        if sc.get("caption"): b += f'<div class="cap a-tag">{e(sc["caption"])}</div>'
+    elif v == "quote": b += quote(sc)
+    elif v == "stat": b += stat(sc)
+    elif v == "flow": b += flow(sc)
     elif v == "points":
         b += title_of(sc); n = len(sc["items"]); top = 150 + (100 if sc.get("title") else 0); avail = 870 - top
         pv = sc.get("_pv", 0) if 2 <= n <= 4 else 0   # layout variant (rows / grid / columns) so consecutive list scenes never look the same
         if pv == 1:      # 2 x 2 grid (3 items: 2 + 1 centred)
-            cw, chh, gx, gy = 790, (avail - 40) / 2, 40, 40
+            cw, chh, gx, gy = 790, (avail - 70) / 2, 40, 40
             for k, it in enumerate(sc["items"]):
                 col = COL[k % 4]; r_, c_ = divmod(k, 2); x = 150 + c_ * (cw + gx) if not (n == 3 and k == 2) else (1920 - cw) / 2
-                b += (f'<div class="gcell a-row" style="left:{x:.0f}px;top:{top + r_ * (chh + gy):.0f}px;width:{cw}px;height:{chh:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}2e,#0c1426 65%)">'
+                b += (f'<div class="gcell"{at(.1 + k * .5)} style="left:{x:.0f}px;top:{top + r_ * (chh + gy):.0f}px;width:{cw}px;height:{chh:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}2e,#0c1426 65%)">'
                       f'<b style="background:{col}">{k + 1}</b><span style="font-size:{fs(it, [(26, 54), (44, 48), (999, 42)])}px">{e(it)}</span></div>')
         elif pv == 2:    # side-by-side columns, big numeral on top
             gx = 36; cw = (1620 - gx * (n - 1)) / n
             for k, it in enumerate(sc["items"]):
                 col = COL[k % 4]
-                b += (f'<div class="pcol a-row" style="left:{150 + k * (cw + gx):.0f}px;top:{top + 10}px;width:{cw:.0f}px;height:{avail - 30}px;border-color:{col};background:linear-gradient(180deg,{col}30,#0c1426 60%)">'
+                b += (f'<div class="pcol"{at(.1 + k * .5)} style="left:{150 + k * (cw + gx):.0f}px;top:{top + 10}px;width:{cw:.0f}px;height:{avail - 30}px;border-color:{col};background:linear-gradient(180deg,{col}30,#0c1426 60%)">'
                       f'<b style="color:{col}">{k + 1}</b><span style="font-size:{fs(it, [(24, 52), (40, 46), (999, 44)])}px">{e(it)}</span></div>')
         else:
             gap = 26; rh = min(170, (avail - gap * (n - 1)) / n); size = 50 if rh > 120 else 44
             for k, it in enumerate(sc["items"]):
                 col = COL[k % 4]
-                b += f'<div class="row a-row" style="top:{top + k * (rh + gap):.0f}px;height:{rh:.0f}px;border-color:{col};background:linear-gradient(90deg,{col}2a,#0c1426 60%)"><b style="background:{col}">{k + 1}</b><span style="font-size:{size}px">{e(it)}</span></div>'
-    elif v == "compare":
-        b += title_of(sc)
-        for k, side in enumerate(("left", "right")):
-            sd = sc[side]; bad = k == 0 and sc.get("bad_left"); col = "#f85050" if bad else (COL[0] if k == 0 else COL[2]); mark = "✕" if bad else "✓"
-            its = "".join(f'<li class="a-li"><u style="color:{col}">{mark}</u><span>{e(i)}</span></li>' for i in sd["items"])
-            b += f'<div class="cmp a-card" style="left:{120 + k * 860}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
-        b += '<div class="vs a-card">VS</div>'
+                b += f'<div class="row"{at(.1 + k * min(.5, 2.0 / n))} style="top:{top + k * (rh + gap):.0f}px;height:{rh:.0f}px;border-color:{col};background:linear-gradient(90deg,{col}2a,#0c1426 60%)"><b style="background:{col}">{k + 1}</b><span style="font-size:{size}px">{e(it)}</span></div>'
+    elif v == "compare": b += compare(sc)
     elif v == "meter":
         col = NAMED.get(sc.get("color", "cyan"), "#22d3ee"); n = 40
         sc_ = lambda i: "#4ade80" if i < 24 else ("#facc15" if i < 34 else "#f85050")
@@ -90,7 +210,7 @@ def body(sc):
         lab = sc["label"]; lab = lab[0] + lab[1:].lower() if lab.isupper() else lab
         b += f'<div class="mlab a-t" style="color:{col}">{e(lab)}</div><div class="mpan a-card" style="border-color:{col}"><div class="segs">{segs}</div>'
         b += f'<div class="mpct" style="color:{col}" data-pct="{sc["pct"]}">0%</div></div>'
-        if sc.get("caption"): b += f'<div class="cap a-tag" style="top:660px">{e(sc["caption"])}</div>'
+        if sc.get("caption"): b += f'<div class="cap a-tag" style="top:740px">{e(sc["caption"])}</div>'
     return b
 
 CSS = """
@@ -123,16 +243,16 @@ html,body{margin:0;background:#0a0e1a}
 .scard{position:absolute;left:260px;right:260px;top:230px;height:400px;border:4px solid #22d3ee;border-radius:34px;background:linear-gradient(160deg,#22d3ee22,#0c1426 60%);box-shadow:0 0 60px #22d3ee22}
 .live{position:absolute;left:40px;top:30px;font:700 36px PlexMono,monospace;color:#4ade80}
 .sval{position:absolute;left:30px;right:30px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;color:#22d3ee;line-height:1.05;white-space:normal}
-.slab{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;text-align:center;top:670px;font:700 46px BVP,sans-serif;color:#facc15;line-height:1.25}
+.slab{text-wrap:balance;position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;text-align:center;top:670px;font:700 46px BVP,sans-serif;color:#facc15;line-height:1.25}
 .ssrc{position:absolute;left:0;right:0;top:820px;text-align:center;font:600 32px BVP,sans-serif;color:#9aa8c4}
-.node{position:absolute;top:330px;height:280px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:700;line-height:1.22}
+.node{position:absolute;top:300px;height:320px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:700;line-height:1.22}
 .node em{position:absolute;left:22px;top:-24px;font:700 34px PlexMono,monospace;font-style:normal;color:#0a0e1a;border-radius:12px;padding:4px 16px}
-.arr{position:absolute;top:467px;height:6px;background:#5a6987;border-radius:3px}
+.arr{position:absolute;top:457px;height:6px;background:#5a6987;border-radius:3px}
 .arr:after{content:"";position:absolute;right:-24px;top:-13px;border-left:26px solid #5a6987;border-top:16px solid transparent;border-bottom:16px solid transparent}
 .cap{position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;top:680px;text-align:center;font-weight:700;font-size:46px;line-height:1.3;color:#facc15;font-family:BVP,sans-serif;letter-spacing:0}
 .row{position:absolute;left:150px;right:150px;display:flex;align-items:center;gap:44px;border:3px solid;border-radius:22px;padding:0 50px;font-weight:700;line-height:1.2;box-sizing:border-box}
 .row span{flex:1;text-align:center;padding-right:120px}
-.gcell{position:absolute;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 90px;font-weight:700;line-height:1.25}
+.gcell{position:absolute;border:3px solid;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 90px;font-weight:700;line-height:1.25}
 .gcell b{position:absolute;left:22px;top:22px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 36px BVP,sans-serif;color:#0a0e1a}
 .pcol{position:absolute;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:30px 28px;font-weight:700;line-height:1.25}
 .pcol b{font:900 150px/1 BVP,sans-serif}
@@ -145,15 +265,42 @@ html,body{margin:0;background:#0a0e1a}
 .cmp ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.cmp li{display:flex;gap:24px;align-items:center;font-size:54px;font-weight:600;line-height:1.28;margin:0}
 .cmp u{text-decoration:none;font-weight:900;flex:0 0 56px}
 .vs{position:absolute;left:900px;top:490px;width:120px;height:120px;border-radius:50%;background:#0a0e1a;border:4px solid #5a6987;display:flex;align-items:center;justify-content:center;font:900 44px BVP,sans-serif;color:#e6edf7;z-index:5}
-.mlab{position:absolute;left:0;right:0;top:190px;text-align:center;font:800 76px BVP,sans-serif}
-.mpan{position:absolute;left:160px;right:160px;top:360px;height:240px;border:4px solid;border-radius:32px;background:#0c1426}
-.segs{position:absolute;left:40px;right:330px;top:71px;height:90px;display:flex;gap:8px}.segs i{flex:1;border-radius:6px;display:block;border:3px solid;box-sizing:border-box;background:transparent}
+.mlab{position:absolute;left:0;right:0;top:220px;text-align:center;font:800 76px BVP,sans-serif}
+.mpan{position:absolute;left:160px;right:160px;top:390px;height:280px;border:4px solid;border-radius:32px;background:#0c1426}
+.segs{position:absolute;left:40px;right:330px;top:91px;height:90px;display:flex;gap:8px}.segs i{flex:1;border-radius:6px;display:block;border:3px solid;box-sizing:border-box;background:transparent}
 .mpct{position:absolute;right:30px;width:290px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:900 120px BVP,sans-serif}
+.act1,.act2{position:absolute;inset:0}
+.hk-n{position:absolute;left:0;right:0;top:130px;text-align:center;font:900 250px/1.05 BVP,sans-serif;color:#facc15;font-variant-numeric:tabular-nums}
+.hk-l{position:absolute;left:0;right:0;top:400px;height:90px;font:800 66px/1.2 BVP,sans-serif;color:#e6edf7;letter-spacing:3px}.hk-l span{position:absolute;left:0;right:0;text-align:center}.hk-b{color:#4ade80!important}
+.hk-g{position:absolute;left:240px;width:1440px;top:520px;display:grid;grid-template-columns:repeat(18,62px);gap:19px 19px}
+.pg{display:block;height:68px;border-radius:8px;border:3px solid #3a4a70;background:#141e36;box-sizing:border-box}
+.scan{position:absolute;left:230px;top:505px;width:8px;height:360px;border-radius:4px;background:#22d3ee;box-shadow:0 0 40px #22d3ee;opacity:0}
+.op-1,.op-2{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.1;white-space:nowrap}.op-1{top:230px;color:#e6edf7}.op-2{top:480px;color:#facc15}
+.op-bar{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:18px}.op-bar i{display:block;width:76px;height:60px;border-radius:12px}
+.node svg{display:block}.node{flex-direction:column;gap:26px}
+.track{position:absolute;left:120px;right:120px;top:668px;height:6px;border-radius:3px;background:#1f2d4d}
+.packet{position:absolute;left:0;top:653px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#facc15;box-shadow:0 0 36px #facc15;opacity:0}
+.stair{position:absolute;border:3px solid;border-radius:22px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px;font-weight:700;line-height:1.22}.stair b{font:900 84px/1 BVP,sans-serif}
+.vline{position:absolute;left:226px;width:8px;border-radius:4px;background:#5a6987;transform-origin:top}
+.dotn{position:absolute;left:194px;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 38px BVP,sans-serif;color:#0a0e1a}
+.vstep{position:absolute;width:1200px;border:3px solid;border-radius:20px;box-sizing:border-box;display:flex;align-items:center;padding:0 48px;font-weight:700;white-space:nowrap}
+.scard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.scard.alt{border-color:#facc15;background:linear-gradient(200deg,#facc1518,#0c1426 60%)}
+.scard.split{left:120px;right:auto;width:880px}.sv{font-weight:900;color:#22d3ee;line-height:1.1;white-space:nowrap}.sv+.sv{color:#e6edf7}
+.sweep{position:absolute;left:30%;right:30%;bottom:20px;height:10px;border-radius:5px;background:#22d3ee;transform-origin:left}
+.vpan{position:absolute;left:1040px;right:120px;border:3px solid #2a3654;border-radius:30px;background:#0c1426;box-sizing:border-box;padding:24px 40px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.vb span{display:block;font:700 38px/1.25 BVP,sans-serif;color:#e6edf7;margin-bottom:10px}.vb-r{display:flex;align-items:center;gap:20px}.vb-r i{display:block;height:58px;border-radius:12px;transform-origin:left}.vb-r b{font:900 52px BVP,sans-serif;white-space:nowrap}
+.cells{display:grid;gap:8px;justify-content:center}.cells i{display:block;border-radius:6px}.cells-l{text-align:center;font:700 36px/1.25 BVP,sans-serif;color:#e6edf7}
+.qt p{margin:0;text-wrap:balance}.qw{display:inline-block}
+.qside{position:absolute;left:150px;width:1300px;border-left:16px solid #facc15;background:linear-gradient(90deg,#facc151c,transparent 80%)}.qside .qt{left:70px;right:40px;text-align:center;top:100px;bottom:20px}
+.qico{position:absolute;right:170px;width:260px;height:260px;border-radius:50%;border:5px solid #facc15;background:#0c1426;display:flex;align-items:center;justify-content:center}
+.qchip{position:absolute;top:600px;height:250px;border:3px solid;border-radius:12px;background:#0c1426;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 24px;text-align:center;font:700 40px/1.25 BVP,sans-serif}.qchip b{font:900 64px/1 BVP,sans-serif}
+.lane-h{position:absolute;left:120px;font:900 50px/1.2 BVP,sans-serif}
+.tile{position:absolute;height:200px;border:3px solid;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 24px;font:700 44px/1.25 BVP,sans-serif}
 """
 
 JS = """
 const D=%s; const tl=gsap.timeline({paused:true}); const A=Math.min(.25,%s/3);
-D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i; const $=q=>[...document.querySelectorAll(s+' '+q)];
+D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i;  const $=q=>[...document.querySelectorAll(s+' '+q)];
   tl.fromTo(s+' .hud',{autoAlpha:0},{autoAlpha:1,duration:.3},t0);
   $('.a-t').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:-30},{autoAlpha:d.v==='chapter'?.16:1,y:0,duration:A},t0));
   $('.a-card').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,y:40,scale:.96},{autoAlpha:1,y:0,scale:1,duration:A,ease:'power3.out'},t0+k*.06));
@@ -164,7 +311,20 @@ D.forEach((d,i)=>{if(d.v==='expert')return;const t0=STARTS[i], s='#s'+i; const $
   $('.a-li').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.25},t0+.1+k*.05));
   $('.a-rib').forEach((el,k)=>tl.fromTo(el,{autoAlpha:0,scaleY:.2},{autoAlpha:d.v==='chapter'?1:1,scaleY:1,duration:.35,ease:'power2.out'},t0+.4+k*.02));
   $('.a-tag').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:A},t0+.1));   // every element in by ~0.35 s (QC can sample a scene 0.1 s after it starts);
-  if(d.v==='title'){tl.to($('.big'),{scale:1.1,duration:.3},t0+2.0);tl.to($('.big'),{scale:1,duration:.3},t0+4.0);}   // opening beat: no still > 3.5 s; every element in by ~0.6 s: QC samples at arbitrary times
+  // timed builds: [data-at] enters at that second of the scene, [data-out] leaves
+  $('[data-at]').forEach(el=>tl.fromTo(el,{autoAlpha:0,y:34,scale:.92},{autoAlpha:1,y:0,scale:1,duration:.3,ease:'back.out(1.5)'},t0+ +el.dataset.at));
+  $('[data-out]').forEach(el=>tl.to(el,{autoAlpha:0,duration:.25},t0+ +el.dataset.out));
+  $('.count').forEach(el=>{const o={v:+el.dataset.from},up=()=>{el.textContent=Math.round(o.v).toLocaleString(document.documentElement.lang)};
+    tl.to(o,{v:+el.dataset.to,duration:+el.dataset.d,ease:'power2.out',onUpdate:up},t0);tl.to(o,{v:+el.dataset.from2,duration:.7,ease:'power3.inOut',onUpdate:up},t0+ +el.dataset.t2)});
+  $('.pg').forEach(el=>{const k=+el.dataset.k;tl.fromTo(el,{autoAlpha:0},{autoAlpha:1,duration:.12},t0+(k%%18)*.05+Math.floor(k/18)*.06)});
+  $('.scan').forEach(el=>{const t=t0+ +el.dataset.t;tl.set(el,{opacity:1},t);tl.fromTo(el,{x:0},{x:1450,duration:1.0,ease:'none'},t);tl.set(el,{opacity:0},t+1.0);
+    $('.pg').forEach(p=>{const x=(+p.dataset.k%%18)/18;tl.to(p,p.classList.contains('pick')?{backgroundColor:'#facc15',borderColor:'#facc15',scale:1.2,duration:.2}:{opacity:.35,duration:.2},t+x)})});
+  $('.grow').forEach(el=>tl.fromTo(el,{scaleX:0},{scaleX:1,duration:.6,ease:'power3.out'},t0+ +el.dataset.t));
+  $('.sweep').forEach(el=>tl.fromTo(el,{scaleX:0},{scaleX:1,duration:1.6,ease:'power2.inOut'},t0+ +el.dataset.t));
+  $('.vline').forEach(el=>tl.fromTo(el,{scaleY:0},{scaleY:1,duration:+el.dataset.d,ease:'none'},t0+.2));
+  $('.packet').forEach(el=>{tl.set(el,{opacity:1},t0+2.4);for(let tt=2.4;tt<DURS[i]-1.2;tt+=2.4)tl.fromTo(el,{x:+el.dataset.x0},{x:+el.dataset.x1,duration:2.2,ease:'power1.inOut',immediateRender:false},t0+tt)});
+  // after the build, walk the diagram: the step being explained lifts, the others step back (moves pixels, keeps text readable)
+  const L=$('.lit');if(L.length>1)for(let k=0,tt=3.2;tt<DURS[i]-.8;k++,tt+=2.4){const cur=k%%L.length;L.forEach((el,j)=>tl.to(el,{opacity:j===cur?1:.72,y:j===cur?-8:0,duration:.35},t0+tt))}
   const segs=$('.a-seg'); segs.forEach((el,k)=>{if(el.dataset.on==='1')tl.fromTo(el,{backgroundColor:'rgba(0,0,0,0)',borderColor:el.style.borderColor},{backgroundColor:el.dataset.c,borderColor:el.dataset.c,duration:.15},t0+.2+k*(1.0/segs.length))});
   $('.mpct').forEach(el=>{const o={v:0};tl.to(o,{v:+el.dataset.pct,duration:1.0,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'%%'}},t0+.2)});
 });
@@ -198,7 +358,7 @@ def kit(sc, i, t0, dur, out):
         imgs += f'<img src="{fn}" alt="">'; tk = t0 + (0 if k == 0 else W_ * k / n)
         js += f"tl.to(s+' .kitw img:nth-child({k + 1})',{{autoAlpha:1,duration:{xf if k else .01}}},{tk:.3f});"
         if k: js += f"tl.to(s+' .kitw img:nth-child({k})',{{autoAlpha:0,duration:{xf}}},{tk + xf:.3f});"
-    cap = f'<div class="cap a-tag" style="top:auto;bottom:208px;font-size:40px;text-wrap:balance">{e(sc["caption"])}</div>' if sc.get("caption") else ""
+    cap = f'<div class="cap a-tag" style="{"top:818px;max-width:1700px" if sc["v"] == "shot" else "top:auto;bottom:208px"};font-size:40px;text-wrap:balance">{e(sc["caption"])}</div>' if sc.get("caption") else ""
     js += f"tl.fromTo(s+' .kitw',{{scale:1}},{{scale:1.03,duration:{dur:.2f},ease:'none'}},{t0:.3f});"   # slow push-in: the page never sits still
     return title_of(sc) + f'<div class="kitw">{imgs}</div>' + cap, js + "})();"
 
@@ -216,9 +376,12 @@ def main():
         shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", _f), os.path.join(out, "assets", "fonts"))
     shutil.copy(os.path.join(os.path.dirname(RL.__file__), "assets", "fonts", "IBMPlexMono-Bold.ttf"), os.path.join(out, "assets", "fonts"))
     RL.R.VI_MODE = S.get("lang") != "en"   # same face rules as render_long.paint (kit panels/titles in PIL)
-    slots, xjs, kinds, used = "", "", [], []; npv = 0
+    slots, xjs, kinds, used = "", "", [], []; npv = 0; nvar = {}
     for i, sc in enumerate(items):
         v = OV.get(str(i)); t0 = starts[i]
+        if sc["v"] in ("flow", "stat", "quote", "compare") and not v:   # rotate layouts per type: neighbouring scenes never share one
+            sc = dict(sc, _var=nvar.get(sc["v"], 0)); nvar[sc["v"]] = sc["_var"] + 1
+        sc = dict(sc, _dur=durs[i], **({"_thumb": S.get("thumb")} if sc["v"] == "title" else {}))
         if sc["v"] == "points" and not v: sc = dict(sc, _pv=npv % 3); npv += 1
         if v and v.get("expect") not in (None, sc["v"]): print(f"WARN overlay {i}: expected {v['expect']}, script has {sc['v']} -> ignored"); v = None
         if v:
@@ -240,12 +403,12 @@ def main():
 {xjs}
 STARTS.forEach((t,i)=>{{tl.fromTo('#s'+i+' .cam',{{scale:1,x:0}},{{scale:1.012,x:(i%2?-6:6),duration:DURS[i],ease:'sine.inOut'}},t);
   // pacing: one gentle accent every ~2.6 s after the intro (pulse the next card/row/chip), so no frame is static > 3 s and beats stay ~23/min
-  const C=[...document.querySelectorAll('#s'+i+' .cam :is(.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.card,.chip,.tgr,.lgi,.st-p,.ch-bar,.ch-panel,.app,.pay,.win,.term,.callout,.big,.cht)')];
-  if(!C.length)return; let lit=null;
+  const C=[...document.querySelectorAll('#s'+i+' .cam :is(.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.card,.chip,.tgr,.lgi,.st-p,.ch-bar,.ch-panel,.app,.pay,.win,.term,.callout,.big.w2,.cht,.vpan,.qside,.qico,.slab)')];
+  if(!C.length||document.querySelector('#s'+i+' .cam .lit'))return; let lit=null;
   for(let k=0,tt=t+2.6;tt<t+DURS[i]-.6;k++,tt+=2.6){{const el=C[k%C.length];
-    if(el.matches('.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.ch-panel,.app,.pay,.win,.term,.tgr')){{let f=el.querySelector(':scope>.flash');if(!f){{f=document.createElement('i');f.className='flash';el.appendChild(f);}}
+    if(el.matches('.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.ch-panel,.app,.pay,.win,.term,.tgr,.vpan,.qside')){{let f=el.querySelector(':scope>.flash');if(!f){{f=document.createElement('i');f.className='flash';el.appendChild(f);}}
       if(lit&&lit!==f)tl.to(lit,{{opacity:0,duration:.2}},tt);
-      if(lit===f){{tl.to(f,{{opacity:0,duration:.2}},tt);lit=null;}}else{{tl.to(f,{{opacity:.2,duration:.2}},tt);lit=f;}}}}
+      if(lit===f){{tl.to(f,{{opacity:0,duration:.2}},tt);lit=null;}}else{{tl.to(f,{{opacity:.13,duration:.2}},tt);lit=f;}}}}
     else{{if(lit){{tl.to(lit,{{opacity:0,duration:.2}},tt);lit=null;}}tl.to(el,{{scale:1.035,duration:.25,ease:'power1.out',yoyo:true,repeat:1}},tt);}}}}
   if(lit)tl.to(lit,{{opacity:0,duration:.3}},t+DURS[i]-.5);}});
 window.__timelines=window.__timelines||{{}}; window.__timelines.hero=tl;

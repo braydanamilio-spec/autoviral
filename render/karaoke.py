@@ -5,7 +5,7 @@ cues(words, font, maxw)  -> list of cues built from script-aligned word timestam
     * <= 2 lines, <= LINE_CH characters and <= maxw px per line, each cue 1.0-3.5 s on screen
 draw(im, cue, t, font)   -> draws the cue on a PIL RGB image at cue-relative time t:
     translucent blurred plate in the bottom safe zone, spoken words white, upcoming words dimmed,
-    current word in the accent colour with a fade-in, a 4% scale-up and an underline that grows with the word.
+    current word in the accent colour (same font, size and place) with a full-width underline below the descenders.
 srt_text(cue)            -> the cue's lines joined with newlines.
 No line re-flow during a cue (positions are fixed when the cue is built), so nothing jumps.
 """
@@ -119,16 +119,10 @@ def draw(im, c, t, font, zone, white=(240, 244, 255), accent=(255, 214, 10), dim
             w, s, e = ws[j]; ww = _wpx(font, w)
             if j < cur: d.text((x, y), w, font=font, fill=white)
             elif j > cur: d.text((x, y), w, font=font, fill=dim)
-            else:
+            else:   # same face, size and position as every other word (only the colour changes): no font swap, no re-spacing
                 k = min(1.0, max(0.0, (t - s) / 0.10)); col = tuple(int(white[i] + (accent[i] - white[i]) * k) for i in range(3))
-                sc = 1 + 0.04 * k
-                if sc > 1.005:   # subtle scale-up around the word's centre (no re-flow)
-                    from render import font as _f
-                    f2 = _f(int(round(font.size * sc)), True); w2 = _wpx(f2, w)
-                    d.text((x + ww / 2 - w2 / 2, y - (f2.size - font.size) * 0.6), w, font=f2, fill=col)
-                else: d.text((x, y), w, font=font, fill=col)
-                p = min(1.0, max(0.0, (t - s) / max(0.08, e - s)))
-                uy = y + font.size * 1.12
-                d.rounded_rectangle((x, uy, x + max(4, ww * p), uy + 5), 2, fill=_mix(accent, 0.35 + 0.65 * k))
+                d.text((x, y), w, font=font, fill=col)
+                uy = y + sum(font.getmetrics()) - 2   # below the descenders, the word's full width
+                d.rounded_rectangle((x, uy, x + ww, uy + 5), 2, fill=_mix(accent, 0.35 + 0.65 * k))
             x += ww + (sp if j + 1 < len(ws) and langs.space(w, ws[j + 1][0]) else 0)
     return im

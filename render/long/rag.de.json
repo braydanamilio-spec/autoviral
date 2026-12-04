@@ -73,7 +73,13 @@
       "DEINE DOKUMENTE"
      ],
      "tag": "ERST SUCHEN, DANN ANTWORTEN",
-     "src": "https://www.anthropic.com/news/contextual-retrieval"
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "hook": {
+      "from": 2000,
+      "from_label": "SEITEN DOKUMENTE",
+      "to": 20,
+      "to_label": "ABSCHNITTE LIEST SIE"
+     }
     },
     {
      "v": "flow",
@@ -207,7 +213,12 @@
      "src": "https://developers.openai.com/api/docs/guides/embeddings",
      "beats": [
       "kleine Modell"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 96,
+      "label": "Ein Stück → ein Vektor"
+     }
     },
     {
      "v": "flow",
@@ -251,7 +262,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Zusammen"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "RAG-Schwelle",
+        "value": 200,
+        "text": "200K"
+       },
+       {
+        "label": "Dieses Handbuch",
+        "value": 800,
+        "text": "800K"
+       }
+      ]
+     }
     },
     {
      "v": "flow",
@@ -381,7 +407,22 @@
      "src": "https://www.anthropic.com/news/contextual-retrieval",
      "beats": [
       "Allein"
-     ]
+     ],
+     "viz": {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "Nur Embeddings",
+        "value": 5.7,
+        "text": "5,7 %"
+       },
+       {
+        "label": "+ Kontext + BM25",
+        "value": 2.9,
+        "text": "2,9 %"
+       }
+      ]
+     }
     },
     {
      "v": "compare",
@@ -519,6 +560,11 @@
      "beats": [
       "Markiere",
       "Und jede"
+     ],
+     "chips": [
+      "Texte klar markieren",
+      "Daten, keine Befehle",
+      "Nur erlaubte Dokumente"
      ]
     }
    ]
@@ -563,7 +609,12 @@
      "beats": [
       "Probier",
       "Nächstes"
-     ]
+     ],
+     "viz": {
+      "kind": "cells",
+      "count": 50,
+      "label": "Ein Feld = eine echte Frage"
+     }
     }
    ]
   }
