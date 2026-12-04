@@ -1,27 +1,26 @@
 {
  "schema": 1,
- "updated": "2026-12-04T04:03:15Z",
+ "updated": "2026-12-04T04:03:49Z",
  "items": [
   {
    "id": "context-windows.vi",
    "slug": "context-windows",
    "lang": "vi",
    "title": "Cửa sổ ngữ cảnh AI thực sự hoạt động thế nào (và vì sao chat của bạn tệ dần)",
-   "stage": "final_review",
-   "run_id": 47089424243,
+   "stage": "draft_silent",
+   "run_id": "47259738035",
    "qc": {
-    "post": {
-     "score": 96.7,
-     "pass": true,
-     "critical": 0,
-     "incomplete": false
-    },
     "draft": {
      "total": 62.5,
      "visual": 23.13,
      "pacing": 7.07,
      "run_id": "47259738035",
-     "updated": "2026-12-04T04:00:59Z"
+     "updated": "2026-12-04T04:03:49Z"
+    },
+    "pre": {
+     "score": 99.4,
+     "pass": true,
+     "critical": 0
     }
    },
    "post": {
@@ -34,28 +33,32 @@
     "example": false,
     "updated": "2026-12-03T11:29:41Z"
    },
-   "updated": "2026-12-03T11:29:41Z"
+   "updated": "2026-12-04T04:03:48Z",
+   "kind": "long",
+   "script_sha": "9d35cc38f25c1483",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259738035",
+   "artifact": "long-context-windows-vi",
+   "drafted_at": "2026-12-04T04:03:48Z"
   },
   {
    "id": "tokens.vi",
    "slug": "tokens",
    "lang": "vi",
    "title": "Token từ chữ đến tiền: vì sao tiếng Việt tốn hơn và cách cắt hóa đơn AI",
-   "stage": "final_review",
-   "run_id": 47089416630,
+   "stage": "draft_silent",
+   "run_id": "47259719033",
    "qc": {
-    "post": {
-     "score": 98.0,
-     "pass": true,
-     "critical": 0,
-     "incomplete": false
-    },
     "draft": {
      "total": 64.9,
      "visual": 24.8,
      "pacing": 7.8,
      "run_id": "47259719033",
-     "updated": "2026-12-04T04:03:15Z"
+     "updated": "2026-12-04T04:03:49Z"
+    },
+    "pre": {
+     "score": 99.5,
+     "pass": true,
+     "critical": 0
     }
    },
    "post": {
@@ -68,28 +71,32 @@
     "example": false,
     "updated": "2026-12-03T11:13:01Z"
    },
-   "updated": "2026-12-03T11:13:01Z"
+   "updated": "2026-12-04T04:03:48Z",
+   "kind": "long",
+   "script_sha": "bf7df051fa399849",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259719033",
+   "artifact": "long-tokens-vi",
+   "drafted_at": "2026-12-04T04:03:48Z"
   },
   {
    "id": "rag.vi",
    "slug": "rag",
    "lang": "vi",
    "title": "RAG từ con số 0: cho AI đọc 2000 trang tài liệu của bạn (có tính toán thật)",
-   "stage": "final_review",
-   "run_id": 47089407483,
+   "stage": "draft_silent",
+   "run_id": "47259700401",
    "qc": {
-    "post": {
-     "score": 93.6,
-     "pass": true,
-     "critical": 0,
-     "incomplete": false
-    },
     "draft": {
      "total": 58.8,
      "visual": 21.72,
      "pacing": 4.73,
      "run_id": "47259700401",
-     "updated": "2026-12-04T04:02:58Z"
+     "updated": "2026-12-04T04:03:49Z"
+    },
+    "pre": {
+     "score": 99.9,
+     "pass": true,
+     "critical": 0
     }
    },
    "post": {
@@ -102,28 +109,32 @@
     "example": false,
     "updated": "2026-12-03T11:15:23Z"
    },
-   "updated": "2026-12-03T11:15:23Z"
+   "updated": "2026-12-04T04:03:48Z",
+   "kind": "long",
+   "script_sha": "c2301d98a298a018",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259700401",
+   "artifact": "long-rag-vi",
+   "drafted_at": "2026-12-04T04:03:48Z"
   },
   {
    "id": "agents.vi",
    "slug": "agents",
    "lang": "vi",
    "title": "AI agent thực sự chạy thế nào (và vì sao 10 bước dễ hỏng)",
-   "stage": "final_review",
-   "run_id": 47096525877,
+   "stage": "draft_silent",
+   "run_id": "47259679795",
    "qc": {
-    "post": {
-     "score": 94.5,
-     "pass": true,
-     "critical": 0,
-     "incomplete": false
-    },
     "draft": {
      "total": 57.9,
      "visual": 20.92,
      "pacing": 4.67,
      "run_id": "47259679795",
-     "updated": "2026-12-04T03:56:22Z"
+     "updated": "2026-12-04T04:03:49Z"
+    },
+    "pre": {
+     "score": 99.9,
+     "pass": true,
+     "critical": 0
     }
    },
    "post": {
@@ -136,7 +147,12 @@
     "example": false,
     "updated": "2026-12-03T11:54:21Z"
    },
-   "updated": "2026-12-03T11:54:21Z"
+   "updated": "2026-12-04T04:03:48Z",
+   "kind": "long",
+   "script_sha": "04e08a43dffd06d8",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47259679795",
+   "artifact": "long-agents-vi",
+   "drafted_at": "2026-12-04T04:03:48Z"
   }
  ]
 }
