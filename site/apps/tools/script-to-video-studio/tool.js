@@ -230,7 +230,11 @@ var LANGS=Object.keys(RATE);var DN=null;try{DN=new Intl.DisplayNames([L],{type:'
 el.vlang.innerHTML=LANGS.map(function(l){return '<option value="'+l+'">'+(DN?DN.of(l):l)+' ('+l+')</option>'}).join('');
 var st=K.state.get(),asp=st.a==='h'?'h':'v',mode='tpl',P=null,CUES=[],audioBuf=null,audioURL=null,measured=null,mKey='';
 el.vlang.value=RATE[st.l]?st.l:(RATE[L]?L:'en');if(st.n)el.len.value=st.n;if(st.q)el.qual.value=st.q;else if(innerWidth<700)el.qual.value='720';if(st.s)el.speed.value=st.s;if(st.c==='0')el.caps.checked=false;if(st.v==='0')el.autoc.checked=false;if(st.w==='0')el.mark.checked=false;if(st.t)el.topic.value=st.t;
-el.script.value=LS('script')||T('ex_script');
+/* one draft per page language: a draft typed on /vi/ must never show up on the English page */
+var DK='script:'+L;(function(){var o=LS('script');if(!o||LS(DK))return;/* older single draft: adopt it only on a page whose writing system it matches */
+ var vi=/[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹơư]/i.test(o),own={ru:/[\u0400-\u04ff]/,ar:/[\u0600-\u06ff]/,hi:/[\u0900-\u097f]/,th:/[\u0e00-\u0e7f]/,ja:/[\u3040-\u30ff]/,ko:/[\uac00-\ud7af]/}[L];
+ if(L==='vi'?vi:own?own.test(o):L==='en'&&!vi&&!/[^\u0000-\u024f\u2000-\u2bff]/.test(o)){LS(DK,o);LS('script',null)}})();
+el.script.value=LS(DK)||T('ex_script');
 LS('key',null);LS('ok',null);/* keys now live only in the shared AI connections store */
 var bGen=$('#bGen');function gate(){bGen.disabled=!keyOk()}gate();var gm=LS('model');if(gm)el.gmodel.value=gm;
 /* ---- modes ---- */
@@ -277,7 +281,7 @@ function rebuild(){var o=aopts();
  el.kDur.textContent=K.num(P.total,1)+' s';el.kSc.textContent=K.num(P.scenes.length);el.kBeat.textContent=K.num(P.beats);el.kGap.textContent=K.num(P.maxGap,1)+' s';
  el.chk.innerHTML=checks(P,{target:+el.len.value}).map(function(c){return '<li class="'+c[0]+'">'+esc(T(c[1],c[2]))+'</li>'}).join('');
  renderScenes();
- K.state.set({l:el.vlang.value,n:el.len.value,q:el.qual.value,s:el.speed.value,a:asp,c:el.caps.checked?1:0,v:el.autoc.checked?1:0,w:el.mark.checked?1:0,t:topic()});LS('script',el.script.value.length<60000?el.script.value:null);
+ K.state.set({l:el.vlang.value,n:el.len.value,q:el.qual.value,s:el.speed.value,a:asp,c:el.caps.checked?1:0,v:el.autoc.checked?1:0,w:el.mark.checked?1:0,t:topic()});LS(DK,el.script.value.length<60000&&el.script.value!==T('ex_script')?el.script.value:null);
  renderQC();
  if(!playing)draw(cur)}
 function renderScenes(){var sp=NOSP[P.lang]?'':' ',tot=P.total||1;

@@ -1,0 +1,33 @@
+name: lang-mix
+# Language-mixing gate on the BUILT site (all pages, all 15 languages, after JS): site/qa/lang_mix.mjs.
+# Complements site-qa (layout/shell on a sample of the LIVE site).
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'design/**', '.github/workflows/lang-mix.yml', '!site/public/**']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "lang-mix-${{ github.ref }}", cancel-in-progress: false }
+jobs:
+  lang-mix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Playwright
+        working-directory: site/qa
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
+      - uses: ./.github/actions/apt-pw
+        with: { playwright: npx playwright, browsers: chromium, working-directory: site/qa, packages: 'fonts-noto-core fonts-noto-cjk' }
+      - run: pip install -q -r site/requirements.txt
+      - name: Build
+        run: python3 site/build.py
+      - name: Check languages
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 -d site/public >/dev/null 2>&1 &
+          sleep 2
+          node site/qa/lang_mix.mjs http://127.0.0.1:8080
