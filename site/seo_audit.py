@@ -398,7 +398,7 @@ def main():
     chd = json.load(open(os.path.join(ROOT, "..", "config", "channels.json"), encoding="utf-8"))["channels"]
     handle = {c["id"]: c.get("ytHandle", "") for c in chd}
     own_ = {}
-    for lg_, cid_ in (("en", "en"), ("vi", "vi"), ("pt", "pt-BR"), ("de", "de"), ("fr", "fr")):
+    for lg_, cid_ in (("en", "en"), ("vi", "vi"), ("pt", "pt-BR"), ("de", "de"), ("fr", "fr"), ("es", "es"), ("id", "id"), ("hi", "hi"), ("ja", "ja")):
         own_[lg_] = {x for x in ("https://www.youtube.com/" + handle.get(cid_, ""), cfg_.get("facebook_pages", {}).get(cid_, "")) if x and not x.endswith("/")}
     for f, p in pages.items():
         lg_ = re.search(r'<html lang="([^"]+)"', open(f, encoding="utf-8").read()).group(1).split("-")[0]

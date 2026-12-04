@@ -6,7 +6,11 @@
     "en": "https://www.facebook.com/profile.php?id=102751802131709",
     "de": "https://www.facebook.com/profile.php?id=102052435536679",
     "fr": "https://www.facebook.com/profile.php?id=104722031932188",
-    "vi": "https://www.facebook.com/profile.php?id=108191081579328"
+    "vi": "https://www.facebook.com/profile.php?id=108191081579328",
+    "es": "https://www.facebook.com/profile.php?id=100079593347137",
+    "id": "https://www.facebook.com/profile.php?id=100072239191942",
+    "hi": "https://www.facebook.com/profile.php?id=100079453562632",
+    "ja": "https://www.facebook.com/profile.php?id=100060822393936"
   },
   "note": "Set SITE_BASE_URL env var to override base_url. facebook_pages: Page URLs. operator/country/governing_law (string or per-language dict) fill the legal placeholders; country+governing_law=Vietnam is an ASSUMPTION the owner must confirm (see docs/SITE.md). contact_email is the public role address (aliases partners@/press@/legal@ are derived per page). contact_endpoint: Cloudflare Worker (switch to https://contact-api.aistepguide.com/ when its certificate is active). turnstile_sitekey is public.",
   "operator": "AI Step Guide",

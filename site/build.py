@@ -242,6 +242,11 @@ def own_ch(lang):
     return (CHANNELS[CH_ID[lang]] if lang in CH_LANGS else None), lang in CH_LANGS
 
 
+def own_fb(lang):
+    """Facebook Page of the page language, also for languages that have a Page but no channel card yet (es, id, hi, ja)."""
+    return CFG.get("facebook_pages", {}).get(CH_ID.get(lang, lang), "")
+
+
 def ch_links(c, s, tag="li"):
     out = []
     if c["handle"]:
@@ -564,7 +569,7 @@ def org_ld(lang=None):
     own = CHANNELS[CH_ID[lang]] if lang in CH_LANGS else None   # only the page language's own channel is exposed
     return {"@type": "Organization", "@id": BASE + "/#org", "name": SITE, "url": BASE + "/",
             "logo": {"@type": "ImageObject", "url": BASE + "/android-chrome-512x512.png"},
-            "sameAs": ([yt_url(own)] if own and own["handle"] else []) + ([own["fb"]] if own and own["fb"] else [])}
+            "sameAs": ([yt_url(own)] if own and own["handle"] else []) + ([own_fb(lang)] if lang and own_fb(lang) else [])}
 
 
 def crumbs_ld(items):
@@ -805,6 +810,8 @@ def footer(lang):
             legal.append((pg["url"], (pg.get("short") or pg["title"]) + ("" if lang in FULL else " (EN)")))
     oc, has = own_ch(lang)
     chs = "".join("<li>%s</li>" % x for x in re.findall(r"<a .*?</a>", ch_links(oc, lg))).replace(esc(oc["name"]) + " · ", "") if has else ""
+    if not has and own_fb(lang):
+        chs = '<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (own_fb(lang), esc(lg.get("fb", "Facebook")))
     ul = lambda it: "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a></li>' % (u, esc(t)) for u, t in it)
     cols = '<div><h2>%s</h2><p>%s</p></div>' % (SITE, esc(lg["footer_about"]))
     cols += "<div><h2>%s</h2>%s</div>" % (esc(lg["footer_explore"]), ul(explore))
