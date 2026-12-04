@@ -1,8 +1,9 @@
-"""Homepage v4 (2026-12): search-first hero + goal chips, "only here" differentiators, learning paths,
+"""Homepage v4 (2026-12): headline + CTA hero, "see it first" carousel, 3 steps, weekly AI headlines (content radar), "only here" differentiators, learning paths,
 new/updated list, free tools row, topic hubs, trust band, offline/app card.
 Strings: site/home_i18n.json (15 languages, en fallback). CSS: the /* home v4 */ block in static/style.css.
 Called from build.py build_home(): body(lang, globals()) -> (html, js)."""
-import json, os
+import json, os, re
+from datetime import datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 H = json.load(open(os.path.join(HERE, "home_i18n.json"), encoding="utf-8"))
@@ -51,6 +52,65 @@ def tools_for(lang, g):
     return out
 
 
+RADAR = os.path.join(HERE, "..", "pipeline", "data", "radar.json")   # written by the news crawler (pipeline/radar.py)
+HOT_DAYS, HOT_MAX = 7, 8
+HOT_LINK = {"agents": "agents", "coding": "claude-code", "rag": "rag", "research": "hallucination", "learn": "prompts", "models": "tokens", "local": "context"}
+CHAN = {"pt": "pt-BR"}
+
+
+def when(s):
+    try:
+        return datetime.strptime(s[:16], "%Y-%m-%dT%H:%M")
+    except (TypeError, ValueError):
+        return None
+
+
+def radar(lang, now):
+    """(items, updated) of this week's headlines for the language; ([], None) when there is no fresh data (section hidden)."""
+    try:
+        d = json.load(open(RADAR, encoding="utf-8"))
+        chan, known = CHAN.get(lang, lang), d.get("channels", [])
+        chan = chan if chan in known else "en"
+        now = when(now)
+        rows = [x for x in d["items"] if x.get("type") != "repo" and chan in x.get("channels", []) and str(x.get("url", "")).startswith("https://")
+                and x.get("title") and (when(x.get("published")) or datetime.min) >= now - timedelta(days=HOT_DAYS)]
+        stamps = [t for t in [when(d.get("repos_at"))] + [when(x.get("published")) for x in rows] if t]
+        if not rows or not stamps or max(stamps) < now - timedelta(days=3):
+            return [], None
+        return sorted(rows, key=lambda x: (-x.get("score", 0), x.get("id", "")))[:HOT_MAX], max(stamps)
+    except (OSError, ValueError, KeyError, TypeError):
+        return [], None
+
+
+def hot_section(lang, g, arts, turl):
+    esc, s = g["esc"], g["STR"][lang]
+    rows, upd = radar(lang, g["NOW"])
+    if not rows:
+        return "", ""
+    lis, topics = [], []
+    for x in rows:
+        tp = [k for k in x.get("topics", []) if re.fullmatch(r"[a-z]+", k)]
+        topics += [k for k in tp if k not in topics]
+        host = re.sub(r"^www\.", "", x["url"].split("/")[2])
+        art_id = next((HOT_LINK[k] for k in tp if HOT_LINK.get(k) in arts), None)
+        ours = ('<a class="hmore" href="%s">%s: %s →</a>' % (arts[art_id]["url"], esc(t(lang, "hot_more")), esc(arts[art_id]["title"]))) if art_id \
+            else '<a class="hmore" href="%s">%s →</a>' % (turl, esc(t(lang, "g_tools")))
+        lis.append('<li data-t="%s"><a class="hsrc" href="%s" rel="noopener nofollow" target="_blank" lang="en" dir="ltr">%s</a><span class="hhost">%s</span>%s</li>'
+                   % (" ".join(tp), esc(x["url"]), esc(x["title"]), esc(host), ours))
+    chips = ""
+    if len(topics) > 1:
+        chips = '<div class="hfil" role="group" aria-label="%s">%s</div>' % (esc(t(lang, "hot_title")), "".join(
+            '<button type="button" data-t="%s" aria-pressed="%s">%s</button>' % (k, "true" if not k else "false", esc(s["tab_all"]) if not k else k.upper() if k == "rag" else k)
+            for k in [""] + topics[:6]))
+    stamp = upd.strftime("%Y-%m-%dT%H:%M")
+    html = ('<section class="block rv band hot"><div class="shead"><h2 class="h4t">%s</h2></div><p class="sub">%s</p><p class="hupd"><time datetime="%sZ">%s</time></p>%s<ul class="hlist">%s</ul></section>'
+            % (esc(t(lang, "hot_title")), esc(t(lang, "hot_sub")), stamp,
+               esc(t(lang, "hot_upd").replace("{t}", "%s %s" % (g["long_date"](stamp[:10], lang), stamp[11:]))), chips, "".join(lis)))
+    js = ("(function(){var b=[].slice.call(document.querySelectorAll('.hfil button'));b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-t');"
+          "b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});document.querySelectorAll('.hlist li').forEach(function(l){l.hidden=!!f&&l.getAttribute('data-t').split(' ').indexOf(f)<0})})})})();")
+    return html, js
+
+
 def has_audio(lang, a):
     return os.path.exists(os.path.join(HERE, "listen_audio", lang, a["slug"] + ".json"))
 
@@ -78,13 +138,22 @@ def body(lang, g):
         return ccount.get(c, 0) if d.startswith("c:") else (len(tools) if d == "tools" else 0)
     chips = "".join('<a class="goal" data-cat="%s" href="%s"><i></i>%s%s</a>' % (c, goal_href(d), esc(t(lang, k)), ('<b class="gn">%d</b>' % goal_n(c, d)) if goal_n(c, d) else "")
                     for c, d, k in GOALS if not (d.startswith("a:") and d[2:] not in arts))
-    hero = ('<section class="h4"><span class="kicker">%s</span><h1>%s</h1><p class="sub4">%s</p>'
+    newest_a = max(arts.values(), key=lambda a: (a.get("date", ""), a.get("updated", ""))) if arts else None
+    pill = ('<a class="npill" href="%s"><b>%s</b><span>%s</span><i aria-hidden="true">→</i></a>'
+            % (newest_a["url"], esc(t(lang, "pill_new")), esc(newest_a["title"]))) if newest_a else ""
+    h1, hl = t(lang, "h1"), t(lang, "h1_hl")
+    h1_html = esc(h1).replace(esc(hl), "<mark>%s</mark>" % esc(hl), 1)
+    start = next((arts[i]["url"] for i in PATHS[0][1] if i in arts), P + "/guides/")
+    ticks = "".join("<li>%s%s</li>" % (ic("check", 16), esc(x.strip())) for x in t(lang, "kicker").split("·"))
+    hero = ('<section class="h4">%s<h1>%s</h1><p class="sub4">%s</p>'
+            '<div class="hcta"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s">%s</a></div><ul class="ticks">%s</ul>'
             '<form class="hsearch" role="search" action="%s/search/" method="get">%s<label class="vh" for="q">%s</label>'
             '<input id="q" name="q" type="search" placeholder="%s" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd>'
-            '<button class="btn primary" type="submit">%s</button></form>'
+            '<button class="btn" type="submit">%s</button></form>'
             '<p class="glab">%s</p><nav class="goals" aria-label="%s">%s</nav></section>'
-            % (esc(t(lang, "kicker")), esc(t(lang, "h1")), esc(t(lang, "sub")), P, ic("search"), esc(t(lang, "search_ph")),
-               esc(t(lang, "search_ph")), esc(t(lang, "search_btn")), esc(t(lang, "goal_label")), esc(t(lang, "goal_label")), chips))
+            % (pill, h1_html, esc(t(lang, "sub")), start, esc(t(lang, "cta_start")), turl, esc(t(lang, "g_tools")), ticks,
+               P, ic("search"), esc(t(lang, "search_ph")), esc(t(lang, "search_ph")), esc(t(lang, "search_btn")),
+               esc(t(lang, "goal_label")), esc(t(lang, "goal_label")), chips))
 
     # 2. only here: 4 differentiators with live counts
     listen_target = next((arts[i]["url"] for i in ("tokens", "prompts") if i in arts and has_audio(lang, arts[i])), None) \
@@ -120,19 +189,27 @@ def body(lang, g):
 
     # 4. new & updated (compact rows, no images)
     rows = sorted(arts.values(), key=lambda a: (a.get("updated", a["date"]), a["date"]), reverse=True)[:6]
-    new = ('<section class="block rv"><div class="shead"><h2 class="h4t">%s</h2><a href="%s/guides/">%s →</a></div><ul class="nlist">%s</ul></section>'
+    new = ('<section class="block rv band"><div class="shead"><h2 class="h4t">%s</h2><a href="%s/guides/">%s →</a></div><ul class="nlist">%s</ul></section>'
            % (esc(t(lang, "new_title")), P, esc(s["all_guides"]),
               "".join('<li data-cat="%s" style="--c:%s"><i></i><a href="%s">%s</a><span class="nm">%s<time datetime="%s">%s</time></span></li>'
                       % (a["_m"]["category"], g["CAT_COLOR"].get(a["_m"]["category"], "#22d3ee"), a["url"], esc(a["title"]),
                          ('<span class="la">%s%s</span>' % (ic("listen", 14), esc(t(lang, "listen")))) if has_audio(lang, a) else "",
                          a.get("updated", a["date"]), g["long_date"](a.get("updated", a["date"]), lang)) for a in rows)))
 
-    # 5. free tools row
-    tl = ""
-    if tools:
-        tl = ('<section class="block rv"><div class="shead"><h2 class="h4t">%s</h2><a href="%s">%s →</a></div><div class="trow">%s</div></section>'
-              % (esc(t(lang, "tools_title")), turl, esc(s["nav_tools"]),
-                 "".join('<a class="tcard" data-cat="%s" href="%s/apps/%s/">%s<b>%s</b><p>%s</p></a>' % (c, P, i, g["icon_svg"](TOOL_ICON.get(c, "tokens"), 22), esc(nm), esc(cd)) for i, nm, c, cd in tools[:8])))
+    # 5. see it first: real guides (video ones first, only when public) and real tools, one action per card
+    picks = sorted(g["sorted_articles"](lang), key=lambda a: not a.get("video"))[:4]
+    cards = []
+    for a in picks:
+        cards.append('<div class="sc4">%s<a class="btn sm" href="%s" tabindex="-1" aria-hidden="true">%s</a></div>'
+                     % (g["card_article"](a, lang), a["url"], esc(t(lang, "see_guide"))))
+    tcards = ['<div class="sc4"><a class="tcard" data-cat="%s" href="%s/apps/%s/">%s<b>%s</b><p>%s</p></a><a class="btn sm" href="%s/apps/%s/" tabindex="-1" aria-hidden="true">%s</a></div>'
+              % (c, P, i, g["icon_svg"](TOOL_ICON.get(c, "tokens"), 40), esc(nm), esc(cd), P, i, esc(t(lang, "see_tool"))) for i, nm, c, cd in tools[:4]]
+    mixed = [x for pair in zip(cards, tcards) for x in pair] + cards[len(tcards):] + tcards[len(cards):]
+    see = ('<section class="block rv band"><div class="shead"><h2 class="h4t">%s</h2><a href="%s">%s →</a></div><p class="sub">%s</p><div class="see4" tabindex="0" role="group" aria-label="%s">%s</div></section>'
+           % (esc(t(lang, "see_title")), turl, esc(s["nav_tools"]), esc(t(lang, "see_sub")), esc(t(lang, "see_title")), "".join(mixed))) if mixed else ""
+    how = ('<section class="block rv"><h2 class="h4t">%s</h2><ol class="how4">%s</ol></section>'
+           % (esc(t(lang, "how_title")), "".join('<li><span aria-hidden="true">%d</span><b>%s</b><p>%s</p></li>' % (n, esc(t(lang, "how%d" % n)), esc(t(lang, "how%dd" % n))) for n in (1, 2, 3))))
+    hot, hot_js = hot_section(lang, g, arts, turl)
 
     # 6. topic hubs
     cnt = {}
@@ -158,5 +235,5 @@ def body(lang, g):
     js = ("(function(){var b=[].slice.call(document.querySelectorAll('.ptabs [role=tab]'));if(b.length>1){var sel=function(x){b.forEach(function(y){var on=y===x;y.setAttribute('aria-selected',on);"
           "document.getElementById(y.getAttribute('aria-controls')).hidden=!on})};b.forEach(function(x){x.addEventListener('click',function(){sel(x)})});sel(b[0])}"
           "var ib=document.querySelector('.inst4');if(ib){addEventListener('beforeinstallprompt',function(){ib.hidden=false});"
-          "ib.addEventListener('click',function(){var h=document.querySelector('header .install');if(h)h.click();ib.hidden=true})}})();")
-    return hero + only + path + new + tl + hubs + trust + app, js
+          "ib.addEventListener('click',function(){var h=document.querySelector('header .install');if(h)h.click();ib.hidden=true})}})();") + hot_js
+    return hero + see + how + only + path + hot + new + hubs + trust + app, js

@@ -60,6 +60,13 @@ def card(e, ui):
                esc(ui["d_pin"]), esc(e["name"]), ico("star")))
 
 
+def _ticks(lang):
+    """the home page's three short promises (site/home_i18n.json "kicker"), so both pages say the same thing"""
+    import json, os
+    h = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "home_i18n.json"), encoding="utf-8"))
+    return h.get(lang, h["en"])["kicker"].split("·")
+
+
 def render(lang, P, ui, all_entries, cat=None):
     """returns (body_html, item_list_entries)."""
     counts = {c: sum(1 for e in all_entries if e["cat"] == c) for c in CATS}
@@ -82,7 +89,7 @@ def render(lang, P, ui, all_entries, cat=None):
     body = ('<nav class="crumbs" aria-label="Breadcrumb">%s</nav>'
             '<div class="dash" data-cat="%s">'
             '<aside class="dside"><nav aria-label="%s">%s</nav><p class="small priv">%s</p></aside>'
-            '<div class="dmain"><h1>%s</h1><p class="sub">%s</p>'
+            '<div class="dmain"><h1>%s</h1><p class="sub">%s</p>%s'
             '<div class="dbar" role="search"><div class="dq">%s<label class="sr" for="hq">%s</label><input id="hq" type="search" placeholder="%s" autocomplete="off" enterkeyhint="search" aria-controls="grid"></div>'
             '<div class="dctl"><div class="chips" role="group" aria-label="%s">%s</div>'
             '<label class="sel">%s <select id="dsort">%s</select></label><button class="btn sm kbtn" type="button" data-pal aria-keyshortcuts="Control+K Meta+K"><kbd>Ctrl K</kbd><span class="sr"> – %s</span></button><button class="btn sm" type="button" data-keys aria-label="%s">%s%s</button>'
@@ -98,6 +105,7 @@ def render(lang, P, ui, all_entries, cat=None):
             '<iframe id="drwF" title="" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads" allow="clipboard-write"></iframe></div></dialog>'
             % (crumbs, cat or "all", esc(ui["d_cats"]), "".join(side), esc(ui["d_privacy"]),
                esc(title), esc(sub),
+               "" if cat else '<ul class="ticks">%s</ul>' % "".join("<li>%s</li>" % esc(x.strip()) for x in _ticks(lang)),
                ico("search", "ic qi"), esc(ui["hub_search"]), esc(ui["hub_search"]),
                esc(ui["d_filters"]), filt, esc(ui["d_sort"]), sorts, esc(ui["kb_palette"]), esc(ui["k_title"]), ico("plug"), esc(ui["k_btn"]),
                esc(ui["d_view"]), esc(ui["d_grid"]), ico("layout-grid"), esc(ui["d_grid"]), esc(ui["d_list"]), ico("list"), esc(ui["d_list"]),
