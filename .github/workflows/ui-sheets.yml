@@ -1,0 +1,67 @@
+name: ui-sheets
+# Contact sheets of every page type (desktop + mobile, dark + light, main languages) + broken image / raw markdown / overflow checks
+# (tests/ui_sheets.py). Sheets: artifact "ui-sheets-<lang>" and the single-commit branch ui-sheets (force-pushed, public screenshots only).
+on:
+  push:
+    branches: [main]
+    paths: ['tests/ui_sheets.py', '.github/workflows/ui-sheets.yml', 'site/static/style.css']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: ui-sheets, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: site/requirements.txt }
+      - uses: ./.github/actions/apt-pw
+        with: { packages: 'fonts-noto-cjk fonts-dejavu-core' }
+      - run: pip install -q -r site/requirements.txt
+      - run: python3 site/build.py && (test -f site/apps/build_apps.py && python3 site/apps/build_apps.py || true)
+      - uses: actions/upload-artifact@v4
+        with: { name: sheets-site, path: site/public, retention-days: 1 }
+
+  shoot:
+    needs: build
+    name: shoot-${{ matrix.lang }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        lang: [en, vi, ar, ja, de, th]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sheets-site, path: site/public }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q playwright pillow
+      - uses: ./.github/actions/apt-pw
+        with: { packages: 'fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-tlwg-loma-otf', playwright: python -m playwright, browsers: chromium }
+      - run: python3 tests/ui_sheets.py --dir site/public --lang ${{ matrix.lang }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "ui-sheets-${{ matrix.lang }}", path: out/ui-sheets, retention-days: 14 }
+
+  publish:
+    needs: shoot
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests }
+      - uses: actions/download-artifact@v4
+        with: { pattern: ui-sheets-*, path: sheets, merge-multiple: true }
+      - name: Push sheets to the ui-sheets branch (one commit, replaced every run)
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          cd sheets && git init -q && git checkout -q -b ui-sheets
+          git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "ui sheets, run ${GITHUB_RUN_ID}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ui-sheets
+          echo "::notice title=ui-sheets commit::$(git rev-parse HEAD)"
