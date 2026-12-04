@@ -497,6 +497,7 @@ def script_vocab(S):
     ex = {unicodedata.normalize("NFC", w.lower()) for t in out for w in re.findall(r"[^\W\d_]+", t)}
     fm = {}
     for w in ex: fm.setdefault(_fold(w), set()).add(w)
+    ex |= {re.sub(r"['’`´]", "'", unicodedata.normalize("NFC", m.lower())) for t in out for m in re.findall(r"[^\W\d_]+(?:['’`´][^\W\d_]+)+", t)}   # "doesn't" written by the script is not a stray glyph
     return ex, fm
 
 def match_ocr(txt, ex, fm, t):
@@ -504,7 +505,7 @@ def match_ocr(txt, ex, fm, t):
     import unicodedata
     txt = unicodedata.normalize("NFC", txt.lower()); ok, bad, stray = 0, [], []
     for m in re.finditer(r"([^\W\d_]+)['’`´]([^\W\d_]+)", txt):
-        if m.group(1) in ex and m.group(2) in ex: stray.append((t, m.group(0)))
+        if m.group(1) in ex and m.group(2) in ex and re.sub(r"['’`´]", "'", m.group(0)) not in ex: stray.append((t, m.group(0)))
     for wd in re.findall(r"[^\W\d_]{3,}", txt):
         if wd in ex: ok += 1
         elif _fold(wd) in fm: bad.append((t, wd, sorted(fm[_fold(wd)])[0]))
