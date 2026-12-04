@@ -40,6 +40,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 scripts/schedule_plan.py
+          if git diff --quiet -I '"generated"' -- pipeline/data/schedule/plan.json; then git checkout -q -- pipeline/data/schedule/plan.json; fi   # no commit for a new timestamp only
           git add pipeline/data/schedule/plan.json
           if ! git diff --cached --quiet; then git commit -qm "plan: refresh calendar" && git pull -q --rebase && git push -q; fi
           if [ "$SEND" = true ]; then flags="--send --push"; else flags=""; fi
