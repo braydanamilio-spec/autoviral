@@ -78,7 +78,7 @@ Thiếu secret: workflow tự bỏ qua, không báo đỏ. Cập nhật `docs/PR
 - Nghe mẫu: Actions -> `tts-sample` -> lang = es/id/hi/ja (artifact `tts-sample`). Chủ nghe và đồng ý rồi mới duyệt bản giọng.
 - Chữ: `render/langs.py` (ja không có dấu cách, dấu nguyên âm Devanagari); font CI: FreeSans (hi, cần raqm), Noto Sans CJK (ja). HyperFrames tắt cho hi/ja.
 - Kịch bản mẫu `render/long/context-windows.{es,id,hi,ja}.json`: bản địa hoá bằng AI, CHƯA có người bản xứ kiểm (`native_review: false`). Cổng PRE >= 92; từ khoá/ngưỡng CER cho ngôn ngữ mới chưa hiệu chỉnh bằng lần chạy thật.
-- Hạn mức: tối đa 5 upload YouTube/ngày, chia đều 9 kênh theo lượt (`route=api` trong plan.json); kênh không có bài đạt thì bỏ lượt. Chi tiết: docs/PUBLISH-PLAN.md.
+- Hạn mức và lịch: GrabCast trần 36/ngày (TẮT), project riêng trần 5/ngày (TẮT); chỉ xếp video đã duyệt. Chi tiết: docs/PUBLISH-PLAN.md, docs/GRABCAST.md.
 - Facebook Page: bước 2 của `publish-approved` (video dài, hẹn giờ trùng YouTube), chỉ sau upload YouTube của bản đã duyệt; công tắc `facebook_enabled` + `facebook_owner_ok` trong `config/upload.json` (mặc định OFF); mỗi video đăng tối đa 1 lần (`item.facebook`). Reels/Shorts chưa nối tự động (chưa có đường giọng free cho Short); đăng tay bằng `scripts/fb_reel_post.py`.
 
 ### Secret chủ cần thêm (GitHub repo -> Settings -> Secrets and variables -> Actions)

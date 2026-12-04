@@ -32,7 +32,11 @@ TM = {"en": "Not affiliated with or endorsed by OpenAI, Anthropic, Google or oth
 # Real product logos/screens (owner rule 2026-12-03): every description carries the AI-voice line AND the trademark disclaimer.
 DISC = {k: v + "\n" + TM.get(k, TM["en"]) for k, v in DISC.items()}
 DISC.setdefault("es", "Narración generada por IA, revisada por una persona.\n" + TM["es"])
-DAILY_CAP = {"youtube": 2, "facebook_page": 3}   # our own per-account/day guard (YouTube: 1 long + 1 Short)
+def _caps():   # our own per-account/day guard, from config/publish_schedule.json
+    try: c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "publish_schedule.json"), encoding="utf-8"))["grabcast"]
+    except (OSError, ValueError, KeyError): return {"youtube": 2, "facebook_page": 3}
+    return {"youtube": min(10, int(c["per_account_youtube"])), "facebook_page": int(c["per_page"])}
+DAILY_CAP = _caps()
 _last = [0.0]
 
 def load_env():

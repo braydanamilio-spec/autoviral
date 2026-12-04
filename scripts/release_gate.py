@@ -82,7 +82,7 @@ def voice_check(it, review):
 def slot_for(plan, cid, now):
     for s in plan.get("slots", []):
         at = ts(s.get("publish_at"))
-        if s.get("id") == cid and s.get("kind") == "long" and s.get("route") == "api" and at and at > now + datetime.timedelta(minutes=30):
+        if s.get("id") == cid and s.get("kind") == "long" and s.get("own_api_turn") and at and at > now + datetime.timedelta(minutes=30):
             return s
     return None
 
@@ -151,10 +151,15 @@ def facebook_check(it, review, now):
     p = script_path(it)
     if not os.path.exists(p) or it.get("voiced_sha") != AD.sha(p):
         return "script changed since the voiced render"
-    at = ts(up.get("fb_publish_at") or up.get("publish_at"))
-    if not at or not (now + datetime.timedelta(minutes=15) <= at <= now + datetime.timedelta(days=75)):
-        return "publish time is past or outside Facebook's 10 min - 75 days window"
+    if fb_time(up, now) > now + datetime.timedelta(days=29):
+        return "publish time is more than 29 days ahead"
     return ""
+
+
+def fb_time(up, now):
+    """The planned Page time, or 20 minutes from now when YouTube was only confirmed after it."""
+    at = ts(up.get("fb_publish_at") or up.get("publish_at"))
+    return max(at or now, now + datetime.timedelta(minutes=20))
 
 
 def fb_secrets_missing(lang, env=os.environ):
@@ -364,7 +369,7 @@ def cmd_facebook(a, reviews):
         if why:
             print("skip %s: %s" % (cid, why))
             continue
-        at = it["upload"].get("fb_publish_at") or it["upload"]["publish_at"]
+        at = fb_time(it["upload"], now).strftime("%Y-%m-%dT%H:%M:%SZ")
         print("%s %s -> Facebook Page %s, scheduled %s" % ("POST" if send else "DRY-RUN", cid, it["lang"], at))
         if not send:
             continue

@@ -30,13 +30,12 @@
     }
   },
   "_offsets": "winter offsets (US/EU standard time); revisit at the March DST change",
-  "long_local": "11:00",
+  "long_local": "11:30",
   "short_local": [
-    "15:00",
-    "20:00",
-    "07:30"
+    "07:00",
+    "16:00",
+    "20:30"
   ],
-  "shorts_per_day": 2,
   "api_uploads_per_day": 5,
   "api_units_per_day": 10000,
   "units": {
@@ -45,5 +44,19 @@
     "captions": 400
   },
   "fb_offset_minutes": 90,
-  "min_gap_minutes": 10
+  "min_gap_minutes": 10,
+  "buffer_days_min": 3,
+  "buffer_days_max": 7,
+  "grabcast": {
+    "_doc": "scripts/gc_release.py. OFF until the owner decides: enabled=true AND owner_ok='<date> <note>'. total 36/day chosen by the owner 2026-12-04; GrabCast's 100/day is the owner's statement, not verified, and shared with Lexkite.",
+    "enabled": false,
+    "owner_ok": null,
+    "total_per_day": 36,
+    "per_account_youtube": 4,
+    "per_page": 4,
+    "max_longs": 1,
+    "max_shorts": 3,
+    "min_hours_same_channel": 4,
+    "schedule_ahead_hours": 48
+  }
 }

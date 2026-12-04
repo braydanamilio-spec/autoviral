@@ -63,3 +63,15 @@ GrabCast không nối được 5 Page AutoViral (cần popup consent), nên Face
 
 ## Quy tắc
 Không đăng public nếu chưa `approved` trong admin; nháp → duyệt → lịch. Không in khóa; repo công khai nên không ghi email/khóa vào file tracked.
+
+## Lịch tự động 9 kênh (2026-12-04, TẮT mặc định)
+`scripts/gc_release.py schedule|reconcile`, workflow `publish-grabcast-plan.yml`. Bật: `config/publish_schedule.json` `grabcast.enabled=true` + `owner_ok`.
+- Trần: 36/24h tổng, 4/24h mỗi kênh, >= 4h giữa hai bài cùng kênh; `grabcast_post.py` đọc trần mỗi tài khoản từ cùng file. 36 do chủ chọn; "100/ngày cho dự án" là lời chủ, **chưa kiểm chứng**, dùng chung với Lexkite.
+- 422 `rate_cap` -> hoãn 24h; 503 `db_budget_guard` -> dừng cả lượt; lỗi không rõ -> `check_grabcast`, không tự thử lại.
+- `scheduled` không được coi là đã đăng: chỉ `uploaded` khi có trạng thái published + post id; quá 2 giờ -> `overdue`.
+- Video dài, chỉ YouTube. Facebook đi trực tiếp Graph API (`release_gate.py facebook`, công tắc riêng). Thumbnail/phụ đề chưa gửi qua GrabCast: đặt trong Studio.
+
+### Chủ cần làm
+1. Nối OAuth 4 kênh mới trong GrabCast (Connect accounts): `@iapasoapaso-tech` (es), `@aibertahap-tech` (id), `@aikadam-tech` (hi), `@aiippo-tech` (ja); `grabcast_post.py --list` để lấy id.
+2. GitHub Secrets: `GRABCAST_API_KEY`, `GRABCAST_WORKSPACE`, `GRABCAST_API_BASE` (tuỳ chọn), `GRABCAST_ACC_YT_<K>` với K = VI, EN, PT_BR, DE, FR, ES, ID, HI, JA; `REVIEW_FIREBASE_SA`. Facebook: `FB_PAGE_ID_<K>`, `FB_PAGE_TOKEN_<K>`.
+3. Hỏi GrabCast xác nhận trần ngày và thử một bài private để kiểm dạng trả lời.

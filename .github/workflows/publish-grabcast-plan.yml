@@ -1,0 +1,47 @@
+name: publish-grabcast-plan
+# Daily: rebuild the calendar from APPROVED videos, schedule them on GrabCast, then confirm what was really published.
+# Everything is a DRY-RUN while config/publish_schedule.json grabcast.enabled is false (default). docs/GRABCAST.md
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      send: { description: 'true = real calls (still needs the config switch ON)', default: 'false' }
+permissions: { contents: write, actions: read }
+concurrency: { group: youtube-upload, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SEND: ${{ github.event_name == 'schedule' || inputs.send == 'true' }}
+      REVIEW_FIREBASE_SA: ${{ secrets.REVIEW_FIREBASE_SA }}
+      GRABCAST_API_BASE: ${{ secrets.GRABCAST_API_BASE }}
+      GRABCAST_API_KEY: ${{ secrets.GRABCAST_API_KEY }}
+      GRABCAST_WORKSPACE: ${{ secrets.GRABCAST_WORKSPACE }}
+      GRABCAST_ACC_YT_VI: ${{ secrets.GRABCAST_ACC_YT_VI }}
+      GRABCAST_ACC_YT_EN: ${{ secrets.GRABCAST_ACC_YT_EN }}
+      GRABCAST_ACC_YT_PT_BR: ${{ secrets.GRABCAST_ACC_YT_PT_BR }}
+      GRABCAST_ACC_YT_DE: ${{ secrets.GRABCAST_ACC_YT_DE }}
+      GRABCAST_ACC_YT_FR: ${{ secrets.GRABCAST_ACC_YT_FR }}
+      GRABCAST_ACC_YT_ES: ${{ secrets.GRABCAST_ACC_YT_ES }}
+      GRABCAST_ACC_YT_ID: ${{ secrets.GRABCAST_ACC_YT_ID }}
+      GRABCAST_ACC_YT_HI: ${{ secrets.GRABCAST_ACC_YT_HI }}
+      GRABCAST_ACC_YT_JA: ${{ secrets.GRABCAST_ACC_YT_JA }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q google-auth requests pillow numpy
+      - name: Calendar, schedule, reconcile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/schedule_plan.py
+          git add pipeline/data/schedule/plan.json
+          if ! git diff --cached --quiet; then git commit -qm "plan: refresh calendar" && git pull -q --rebase && git push -q; fi
+          if [ "$SEND" = true ]; then flags="--send --push"; else flags=""; fi
+          python3 scripts/gc_release.py schedule $flags
+          python3 scripts/gc_release.py reconcile $flags

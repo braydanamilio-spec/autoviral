@@ -5,6 +5,7 @@ name: auto-draft
 on:
   schedule:
     - cron: '17 19 * * *'   # 02:17 Asia/Ho_Chi_Minh
+    - cron: '17 7 * * *'    # 14:17: second batch, so work is spread over the day
   workflow_dispatch:
     inputs:
       max: { description: 'max drafts this run (1-4)', default: '4' }

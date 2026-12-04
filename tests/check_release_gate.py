@@ -7,7 +7,7 @@ import auto_draft as AD
 import release_gate as G
 
 NOW = datetime.datetime(2026, 12, 4, 12, tzinfo=datetime.timezone.utc)
-PLAN = {"slots": [{"id": "tokens.vi", "kind": "long", "route": "api", "publish_at": "2026-12-08T11:00:00+07:00"}]}
+PLAN = {"slots": [{"id": "tokens.vi", "kind": "long", "own_api_turn": True, "publish_at": "2026-12-08T11:00:00+07:00"}]}
 SHA = AD.sha(os.path.join(ROOT, "render/long/tokens.vi.json"))
 
 

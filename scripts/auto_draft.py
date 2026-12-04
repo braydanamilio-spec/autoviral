@@ -82,6 +82,29 @@ def title_of(path):
     return S.get("title") or meta.get("title") or S.get("topic") or ""
 
 
+def rolling(cands, items, buffer_days=7):
+    """Least-stocked channel first, one per channel per round; long before Short; a channel with a full buffer waits."""
+    stock = {}
+    for it in items:
+        if not it.get("upload") and it.get("stage") and (it.get("kind") or "long") == "long":
+            stock[it.get("lang")] = stock.get(it.get("lang"), 0) + 1
+    queues = {}
+    for x in sorted(cands, key=lambda x: (x["kind"] != "long", -(x["pre"]["score"] or 0), x["id"])):
+        queues.setdefault(x["lang"].split(".")[0], []).append(x)
+    out = []
+    while queues:
+        lang = min(queues, key=lambda l: (stock.get(l, 0), l))
+        x = queues[lang].pop(0)
+        if not queues[lang]:
+            del queues[lang]
+        if x["kind"] == "long":
+            if stock.get(lang, 0) >= buffer_days:
+                continue
+        stock[lang] = stock.get(lang, 0) + 1
+        out.append(x)
+    return out
+
+
 def cmd_pick(a):
     d = load(); by = {x.get("id"): x for x in d["items"]}
     picked = []; redo = set((a.redo or "").split())
@@ -99,8 +122,7 @@ def cmd_pick(a):
             print(f"skip {cid}: PRE {q and q['score']} (needs >= {THRESHOLD:g}, no critical)", file=sys.stderr)
             continue
         picked.append({"id": cid, "kind": kind, "slug": slug, "lang": lang, "sha": h, "pre": q, "title": title_of(path), "redo": cid in redo})
-    # long first (owner priority), then Shorts; best PRE first inside each kind; cap per night
-    picked.sort(key=lambda x: (x["kind"] != "long", -(x["pre"]["score"] or 0), x["id"]))
+    picked = picked if redo else rolling(picked, d["items"])
     picked = picked[: a.max]
     json.dump({"items": picked}, sys.stdout, ensure_ascii=False)
     print()
