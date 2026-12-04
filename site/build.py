@@ -8,6 +8,7 @@ Content: site/content/<lang>/{articles,resources,pages}/<slug>.md with `key: val
 Pairs across languages are matched by the `id` front-matter field.
 """
 import subprocess
+import art
 import base64, glob, hashlib, html, urllib.parse, json, os, re, shutil, sys, unicodedata
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -1194,18 +1195,42 @@ def short_date(d, lang):
     return "%d %s" % (int(dd), mons[lang][int(m) - 1]) if lang != "de" else "%d. %s" % (int(dd), mons["de"][int(m) - 1])
 
 
+_COVERS = {}
+
+
+def cover_img(a, lang, cls="", eager=False):
+    """<img> of the article's own cover art (site/art.py), or "" when it has no table/code/steps to draw."""
+    k = (lang, a["slug"])
+    if k not in _COVERS:
+        tx = a["_m"]
+        svg = art.cover(a["body"], a.get("format", ""), (tx.get("flow") or "").split(">"), CAT_COLOR[tx["category"]], a["title"],
+                        ICONS.get(a.get("icon") or a["id"], ICONS[CAT_ICON[tx["category"]]]), DIR.get(lang) == "rtl")
+        _COVERS[k] = None
+        if svg:
+            rel = "img/cover/%s-%s.svg" % k
+            write(rel, svg)
+            _COVERS[k] = "/%s?v=%s" % (rel, _hv(svg))
+    src = _COVERS[k]
+    if not src:
+        return ""
+    return '<img%s src="%s" width="800" height="450" alt="%s" %s decoding="async">' % (
+        ' class="%s"' % cls if cls else "", src, esc(a["title"]), 'fetchpriority="high"' if eager else 'loading="lazy"')
+
+
 def card_article(a, lang, h="h3", feat=False, row=False):
     s = STR[lang]
     tx = a["_m"]
     c = CAT_COLOR[tx["category"]]
     mins = max(1, round(a["words"] / 200))
     lvl = s["level_" + lvl_key(a)]
-    art = ('<img src="/img/fig/%s-%s-1.svg" width="760" height="%d" alt="" loading="lazy" decoding="async">' % (lang, a["slug"], 132)) if feat else icon_svg(a.get("icon") or (a["id"] if a["id"] in ICONS else CAT_ICON[tx["category"]]), 46)
+    thumb_art = (cover_img(a, lang) if feat else "") or icon_svg(a.get("icon") or (a["id"] if a["id"] in ICONS else CAT_ICON[tx["category"]]), 46)
     if not feat and not row:   # v2 card: image on top, dot + category, title, one meta line
         gm = guide_media(lang, a["slug"])
         if gm and gm.get("thumb"):
             img = picture(gm["base"], "thumb", gm["thumb"]["widths"], 800, 450, "", "(max-width:640px) 100vw, (max-width:1000px) 50vw, 360px")
-        else:   # designed fallback until the article gets real images: category gradient + concept icon + short label
+        elif cover_img(a, lang):
+            img = cover_img(a, lang)
+        else:   # fallback when the article has nothing to draw: category gradient + concept icon + short label
             lab = tag_label(lang, tx["tagkeys"][0]) if tx.get("tagkeys") else CATS[tx["category"]][lang]
             lab = lab[:1].upper() + lab[1:]   # sentence case; acronyms (MCP, RAG) unchanged
             img = '<div class="gc-fb">%s<span>%s</span></div>' % (icon_svg(a.get("icon") or (a["id"] if a["id"] in ICONS else CAT_ICON[tx["category"]]), 40), esc(lab))
@@ -1215,7 +1240,7 @@ def card_article(a, lang, h="h3", feat=False, row=False):
     tag = ('<span class="tag feat">%s</span> ' % esc(s["featured"]) if feat else "") + '<span class="tag" data-cat="%s">%s</span>' % (tx["category"], esc(CATS[tx["category"]][lang]))
     return ('<article class="gcard%s%s" data-cat="%s" style="--c:%s"><div class="gc-art">%s</div><div class="gc-b"><div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>'
             '<p class="gc-m"><span>%d %s</span><span>%s</span><span>%s</span></p></div></article>'
-            % (" feat" if feat else "", " row" if row else "", tx["category"], c, art, tag, h, a["url"], esc(a["title"]), h, esc(a["description"]), mins, esc(s["read_short"]), esc(lvl), short_date(a["date"], lang)))
+            % (" feat" if feat else "", " row" if row else "", tx["category"], c, thumb_art, tag, h, a["url"], esc(a["title"]), h, esc(a["description"]), mins, esc(s["read_short"]), esc(lvl), short_date(a["date"], lang)))
 
 
 def sorted_articles(lang):
@@ -1699,7 +1724,7 @@ def build_article(lang, a):
                 q(a["title"] + " " + canon, safe=""), q(canon, safe=""), q(a["title"], safe=""), q(canon, safe=""), md_url, esc(s["copied"]), esc(s["copy_md"])))
     head = ('<div class="art-head">%s<span class="tag" data-cat="%s">%s</span><h1>%s</h1><p class="meta">%s <a href="%s">%s</a> · %s %s · %s %s · %d %s · %s</p>%s%s</div>'
             % (crumbs_html(crumbs), tx["category"], esc(cat[lang]), esc(a["title"]), esc(s["by"]), page_url(lang, "about"), esc(s["team"]), esc(s["published"]), a["date"],
-               esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share, "" if gm else hero_banner(lang, a, color)))
+               esc(s["verified"]), ver, mins, esc(s["read_min"]), esc(s["level_" + lvl_key(a)]), tags_html + share, "" if gm else (cover_img(a, lang, "hero-img cover", eager=True) or hero_banner(lang, a, color))))
     body = ('%s<div class="art"><article class="post%s">%s%s%s%s%s%s%s%s</article><aside class="side" aria-label="%s">%s%s</aside></div>%s'
             % (head, " v2" if gm else "", take_html, body_html + tryit, cta, faq_html, keep, method, sources, ad_slot(lang, "end"), esc(s["toc"]), toc + ad_slot(lang, "side", 600), dl, rel_html))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"], "inLanguage": HREFLANG[lang],

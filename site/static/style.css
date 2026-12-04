@@ -175,6 +175,7 @@ article.post{min-width:0}
 .post tr:last-child td{border-bottom:0}
 .post th{background:var(--s1);color:var(--acc);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
 .hero-img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--bd);margin:6px 0 18px}
+.hero-img.cover{max-width:680px}
 .takeaways{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,transparent),color-mix(in srgb,var(--acc) 2%,transparent));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:14px;padding:6px 20px 12px;margin:18px 0 8px}
 .takeaways h2{border:0;margin:.7em 0 .3em;padding:0;font:700 .76rem var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acc)}
 .takeaways ul{list-style:none;margin:0;padding:0}
