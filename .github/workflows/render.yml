@@ -9,11 +9,12 @@ on:
       approved_visual: { description: 'final only: type true to confirm the silent draft was approved', default: 'false' }
       estimate_only: { description: 'true = only print characters needed / budget left / cache hits (no TTS, no render)', default: 'false' }
       fallback_free: { description: 'if ElevenLabs budget/quota is exhausted, render with the FREE edge-tts voice (file is named *.tempvoice.mp4); default false = fail the job', default: 'false' }
+      voice: { description: 'final only: free = local commercially usable voice (vi: VieNeu), 0 ElevenLabs characters, QC POST >= 92 enforced | elevenlabs', default: 'elevenlabs' }
       voice_id: { description: 'OPTIONAL ElevenLabs voice id to try instead of the EL_VOICE_* secrets (cached separately; Adam cache untouched)', default: '' }
 permissions: { contents: read }
 # Finals share ONE group (ElevenLabs budget/concurrency). GitHub keeps only 1 running + 1 pending per group and cancels the rest,
 # so batch several slugs in ONE dispatch (slug list) instead of several dispatches. Silent drafts (0 TTS chars) get their own group: never cancelled.
-concurrency: { group: "render-${{ inputs.stage == 'final' && 'el' || github.run_id }}", cancel-in-progress: false }
+concurrency: { group: "render-${{ inputs.stage == 'final' && inputs.voice != 'free' && 'el' || github.run_id }}", cancel-in-progress: false }
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -53,6 +54,12 @@ jobs:
           python3 scripts/capture_shots.py --for-scripts $F --dry-run | head -1 | grep -q -- '-> (none)' && exit 0
           python3 -m venv /tmp/cap && /tmp/cap/bin/pip install -q playwright pillow && /tmp/cap/bin/python -m playwright install --with-deps chromium >/dev/null
           /tmp/cap/bin/python scripts/capture_shots.py --for-scripts $F --dpr 2
+      - name: Free voice dependencies (VieNeu + word alignment)
+        if: ${{ inputs.stage == 'final' && inputs.voice == 'free' }}
+        run: |
+          python3 -m venv --system-site-packages /tmp/voice && echo /tmp/voice/bin >> "$GITHUB_PATH"
+          /tmp/voice/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          /tmp/voice/bin/pip install -q vieneu soundfile numpy faster-whisper pillow
       - name: "Render (languages one by one - ElevenLabs free plan allows 2 concurrent requests)"
         working-directory: render
         env:
@@ -69,6 +76,7 @@ jobs:
           FALLBACK_FREE: ${{ inputs.fallback_free }}
           ESTIMATE_ONLY: ${{ inputs.estimate_only }}
           STAGE: ${{ inputs.stage }}
+          VOICE: ${{ inputs.voice }}
           APPROVED: ${{ inputs.approved_visual }}
         run: |
           set -e
@@ -86,6 +94,7 @@ jobs:
           if [ "$STAGE" = "final" ] && [ "$APPROVED" != "true" ]; then echo "final needs approved_visual=true (approve the silent draft first)"; exit 1; fi
           FLAGS="--stage $STAGE"
           if [ "$FALLBACK_FREE" = "true" ]; then pip install --quiet edge-tts && FLAGS="$FLAGS --fallback-free"; fi
+          if [ "$VOICE" = "free" ]; then FLAGS="--stage $STAGE --free-voice"; fi
           # never publish a silent video: render.py exits non-zero on missing audio / ElevenLabs quota / empty budget (add --silent-ok only by hand)
           for l in $LANGS; do
             if [ "$STAGE" = "final" ]; then
@@ -106,6 +115,20 @@ jobs:
               s = json.load(open(f)); note = ("TEMPORARY free voice" if s.get("mode") == "edge" else "") + (" API error: " + str(s["api_error"])[:120] if s.get("api_error") else "")
               print(f"| {s['script']} | {s.get('voice_tag') or 'default'} | x{s['tempo']} | {s['cache_hits']}/{s['scenes']} ({int(s['cache_hit_rate']*100)}%) | {s['chars_needed']} | {s.get('chars_generated', 0)} | {s.get('el_used')} / {s.get('el_limit')} ({s.get('el_left')}) | {note} |")
           PY
+      - name: QC gate POST-render (free voice; score >= 92, no critical fail)
+        if: ${{ inputs.stage == 'final' && inputs.voice == 'free' && inputs.estimate_only != 'true' }}
+        env: { SLUG: "${{ matrix.slug }}", LANGS: "${{ inputs.langs }}" }
+        run: |
+          sudo apt-get install -y -q tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng >/dev/null
+          pip install -q scenedetect==0.7.3 opencv-python-headless
+          mkdir -p out/qc; rc=0
+          for l in $LANGS; do
+            python3 scripts/qc_post.py "out/$SLUG.$l.mp4" --short --script "render/$SLUG.$l.json" --thumb "out/$SLUG.$l.poster.png" --json "out/qc/post-$SLUG.$l.json" || rc=1
+          done
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && inputs.stage == 'final' && inputs.voice == 'free' }}
+        with: { name: "qc-post-${{ matrix.slug }}-${{ inputs.langs }}", path: out/qc, if-no-files-found: ignore, retention-days: 14 }
       - uses: actions/upload-artifact@v4
         with:
           name: videos-${{ matrix.slug }}

@@ -38,7 +38,7 @@ def body(sc):
         col = COL[sc["idx"] % 4]
         tl_ = sc.get("_titles") or []   # roadmap diagram: every chapter as a node, done / now / next
         b += '<div class="rmap">' + "".join(f'<div class="rnode a-row{" now" if k == sc["idx"] else (" done" if k < sc["idx"] else "")}" style="--c:{COL[k % 4]}"><b>{k + 1}</b><span>{e(t_)}</span></div>' for k, t_ in enumerate(tl_)) + '</div>'
-        b += f'<div class="chk a-tag" style="color:{col}">CHAPTER {sc["idx"] + 1} / {sc["n"]}</div>'
+        b += f'<div class="chk a-tag" style="color:{col}">{e(sc.get("kicker", "CHAPTER"))} {sc["idx"] + 1} / {sc["n"]}</div>'
         b += f'<div class="cht a-big" style="font-size:{fs(sc["title"], [(22, 120), (38, 100), (60, 84), (999, 70)])}px">{e(sc["title"])}</div><div class="dots">'
         b += "".join(f'<i class="a-rib" style="background:{COL[i % 4]};opacity:{1 if i <= sc["idx"] else .18}"></i>' for i in range(sc["n"])) + "</div>"
     elif v == "quote":
@@ -108,7 +108,7 @@ html,body{margin:0;background:#0a0e1a}
 .t{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:800;font-size:62px;line-height:1.15;color:#facc15}
 .chn{position:absolute;left:0;right:0;top:130px;text-align:center;font-weight:900;font-size:300px;line-height:1;opacity:.16}
 .chk{position:absolute;left:0;right:0;top:420px;text-align:center;font:800 46px BVP,sans-serif;letter-spacing:4px}
-.cht{position:absolute;left:0;right:0;top:480px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
+.cht{text-wrap:balance;position:absolute;left:0;right:0;top:480px;text-align:center;font-weight:900;line-height:1.1;padding:0 160px;color:#e6edf7;text-shadow:0 0 40px #22d3ee44}
 .dots{position:absolute;left:0;right:0;top:726px;display:flex;justify-content:center;gap:18px}
 .rmap{position:absolute;left:100px;right:100px;top:128px;display:flex;gap:18px;align-items:stretch}
 .rnode{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 12px 20px;border-radius:20px;border:3px solid #1f2d4d;background:#0b1122}.rnode>*{opacity:.55}

@@ -278,6 +278,8 @@ def attach_timing(S, durs, aligns=None):
     for i, sc in enumerate(S["scenes"]):
         sw = sub_words(sc.get("sub") or sc["say"]); say = sc["say"]; D = max(0.8, durs[i] - 0.45)
         st = SUBS.align_times(say, (aligns or {}).get(i), tempo) if (aligns or {}).get(i) else None
+        wt = (S.get("_words") or {}).get(i)   # free voice: aligned on the final audio
+        if st is None and wt and len(wt) == len(say.split()): st = wt
         if st is None: st = SUBS.est_times(say.split(), D)
         mapped = SUBS.map_to_sub(say, st, [w for w, _, _ in sw])
         sc["_kt"] = [dict(w=w, hl=hl, glue=g, t0=a, t1=b) for (w, hl, g), (a, b) in zip(sw, mapped)]
@@ -815,6 +817,16 @@ def get_audio(i, sc, S, work):
             try: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-af", f"atempo={voice_tempo(S.get('lang')):.3f}", "-ar", "44100", "-ac", "1", w], check=True, capture_output=True)
             except (subprocess.CalledProcessError, OSError): return None
         return w if dur_of(w) > 0.2 else None
+    if S.get("_mode") == "free":   # --free-voice: the same commercially usable local chain as longform (render/tts.py), first provider only, never ElevenLabs/edge
+        import tts
+        os.environ["TTS_ORDER"] = "local"
+        p, used = tts.synth(sc["say"], S["lang"], "auto", cache_dir=os.path.join(os.path.dirname(__file__), "..", "out", "audio-free"), fmt="9:16", strict=True)
+        if not p: return None
+        try: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-ar", "44100", "-ac", "1", w], check=True, capture_output=True)   # tempo + loudness already applied
+        except (subprocess.CalledProcessError, OSError): return None
+        try: S.setdefault("_words", {})[i] = [(a, b) for _, a, b in tts.word_times(w, S["lang"], sc["say"])]   # word-timed karaoke
+        except Exception as e: print(f"[audio] scene {i}: word timing estimated ({e!r})"[:200])
+        return w if dur_of(w) > 0.2 else None
     el = adopt_legacy(i, sc, S)   # content-addressed store out/audio/_by_text/<hash(text|voice|model)>.mp3
     def budget_ok():   # Shorts share the monthly ElevenLabs character counter with longform (render/tts.py)
         try:
@@ -1271,6 +1283,7 @@ def main():
     def die(msg, code=2):
         print("ERROR: " + msg); sys.exit(code)
     need, hits = audio_plan(S); left, limit, used = budget_left(); S["_mode"] = "elevenlabs"
+    if "--free-voice" in sys.argv: S["_mode"] = "free"; need = 0   # no ElevenLabs characters are spent
     if need and left is not None and need > left:   # stop BEFORE burning leftover credits on a partial set
         msg = f"ELEVENLABS BUDGET: {need} characters needed for {len(S['scenes']) - hits} uncached scenes, only {left} left this month (used {used} of {limit})"
         if fallback_free: print(f"[audio] {msg} -> free edge-tts voice for the whole video (temporary voice)"); S["_mode"] = "edge"

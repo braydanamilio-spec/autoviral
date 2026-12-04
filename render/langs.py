@@ -39,5 +39,13 @@ def join(tokens):
     return out
 
 
+# on-screen kickers of the long videos: (chapter card, default quote tag)
+UI = {"vi": ("PHẦN", "Ý CHÍNH"), "en": ("CHAPTER", "KEY IDEA"), "pt-BR": ("CAPÍTULO", "IDEIA CENTRAL"), "de": ("KAPITEL", "KERNIDEE"),
+      "fr": ("CHAPITRE", "IDÉE CLÉ"), "es": ("CAPÍTULO", "IDEA CLAVE"), "id": ("BAGIAN", "IDE UTAMA"), "hi": ("अध्याय", "मुख्य विचार"), "ja": ("チャプター", "ポイント")}
+
+
+def ui(lang): return UI.get(lang, UI["en"])
+
+
 def script(lang):
     return {"hi": "deva", "ja": "jpan"}.get(lang, "latin")

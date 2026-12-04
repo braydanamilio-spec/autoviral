@@ -96,6 +96,12 @@ def fit_wrap(c, s, sizes, maxw, maxlines, bold=True, mono=False):
         if len(ls) <= maxlines: return f, ls, sz
     return f, ls, sz
 
+def balance(c, s, f, ls):
+    """Two-line titles: break where the longer line is shortest (no orphan word under a full line)."""
+    toks = langs.split(s)
+    if len(ls) != 2 or len(toks) < 3: return ls
+    return min(([langs.join(toks[:i]), langs.join(toks[i:])] for i in range(1, len(toks))), key=lambda p: max(tw(c.d, x, f)[0] for x in p))
+
 # ---------- scene templates (u = 0..1 animation progress; 1 = settled) ----------
 def s_title(c, sc, u):
     nl = len(sc["lines"]); y = 505 - (150 * nl + (90 if sc.get("tag") else 0)) / 2 + 20
@@ -202,8 +208,9 @@ def s_quote(c, sc, u):
 
 def s_chapter(c, sc, u):    # auto-generated chapter card
     col = CH_COL[sc["idx"] % 8]; a = ease(u * 3)
-    c.text(f"CHAPTER {sc['idx'] + 1} / {sc['n']}", W / 2, 300, font(44, True, True), col, a, "c", glow=False, name="kicker")
+    c.text(f"{sc.get('kicker', 'CHAPTER')} {sc['idx'] + 1} / {sc['n']}", W / 2, 300, font(44, True, True), col, a, "c", glow=False, name="kicker")
     f, ls, _ = fit_wrap(c, sc["title"], (110, 96, 84, 72), W - 2 * MX - 80, 2)
+    ls = balance(c, sc["title"], f, ls)
     for j, l in enumerate(ls): c.text(l, W / 2, 400 + 130 * j, f, C["white"], ease(u * 3 - .3), "c", name=f"ct{j}")
     for i in range(sc["n"]):
         x = W / 2 - (sc["n"] * 70) / 2 + i * 70
@@ -252,12 +259,13 @@ def subtitle(c, s):
 def flatten(S):
     """-> list of scene dicts with chapter index; chapter cards are inserted as {'v':'chapter'} items."""
     items = []; n = sum(1 for ch in S["chapters"] if not ch.get("intro")); k = 0
+    kicker, key = langs.ui(S.get("lang", "en"))
     for ci, ch in enumerate(S["chapters"]):
         cn = None
         if not ch.get("intro"):
             cn = k; k += 1
-            items.append({"v": "chapter", "idx": cn, "n": n, "title": ch["title"], "ch": ci, "cn": cn, "nch": n, "say": "", "vsay": ch["title"]})
-        for sc in ch["scenes"]: items.append(dict(sc, ch=ci, cn=cn, nch=n))
+            items.append({"v": "chapter", "idx": cn, "n": n, "title": ch["title"], "ch": ci, "cn": cn, "nch": n, "say": "", "vsay": ch["title"], "kicker": kicker})
+        for sc in ch["scenes"]: items.append(dict(sc, ch=ci, cn=cn, nch=n, **({"tag": sc.get("tag") or key} if sc.get("v") == "quote" else {})))
     return items
 
 def _hf_subfont():   # opt-in HF path only: subtitles in the same bundled Be Vietnam Pro as the HyperFrames layer (Liberation on the runner misreads tone marks)

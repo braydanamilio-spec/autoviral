@@ -61,13 +61,14 @@ def voice_check(it, review):
     """"" = voice it now."""
     if it.get("stage") != "draft_silent":
         return "stage %s" % it.get("stage")
-    if (it.get("kind") or "long") != "long":
-        return "Shorts have no free voiced path yet (render.py uses ElevenLabs)"
+    short = (it.get("kind") or "long") != "long"
+    if short and it.get("lang") != "vi.v3":
+        return "free Short voice exists for vi only"
     p = script_path(it)
     if not os.path.exists(p):
         return "script missing"
     S = json.load(open(p, encoding="utf-8"))
-    if S.get("tts") != "auto" or S.get("tts_tier") == "hero":
+    if not short and (S.get("tts") != "auto" or S.get("tts_tier") == "hero"):
         return "script does not use the free voice chain (tts must be auto, not hero)"
     if it.get("script_sha") != AD.sha(p):
         return "script changed since the draft: new draft + approval needed"
@@ -247,7 +248,9 @@ def cmd_voice(a, reviews):
     print("to voice:", " ".join(i["id"] for i in todo) or "nothing")
     if not a.send:
         return 0
-    runs = [(it, dispatch("render-long.yml", "slug=" + it["slug"], "langs=" + it["lang"], "draft=false", "qc=enforce", "align=ctc", "hf=true")) for it in todo]
+    runs = [(it, dispatch("render.yml", "slug=" + it["slug"], "langs=" + it["lang"], "stage=final", "approved_visual=true", "voice=free")
+             if it.get("kind") == "short" else
+             dispatch("render-long.yml", "slug=" + it["slug"], "langs=" + it["lang"], "draft=false", "qc=enforce", "align=ctc", "hf=true")) for it in todo]
     failed = 0
     for it, run in runs:
         cid = it["id"]
@@ -273,9 +276,9 @@ def cmd_voice(a, reviews):
                 x["fixes"] = (["CRITICAL: " + c for c in crit] + q.get("fixes", []))[:12] or ["voiced render failed: see the run log"]
             return True
         update_item(cid, record, "review: voiced %s %s (run %s)" % (cid, "passed" if good else "FAILED", run), a.push)
-        if good:
+        if good and it.get("kind") != "short":   # video-post packages long videos only
             gh("workflow", "run", "video-post.yml", "--ref", "main", "-f", "run_id=%s" % run)
-        else:
+        if not good:
             failed = 1
             print("::error::voiced render of %s did not pass (run %s)" % (cid, run))
     return failed
