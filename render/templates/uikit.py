@@ -393,7 +393,7 @@ def install_long(RL):
 
     def s_terminal(c, sc, u):
         A = area(c, sc, u); x0, y0, x1, y1 = A; cx = (x0 + x1) / 2; w = min(x1 - x0, 1380)
-        T = sc["term"]; rows = T.get("lines", []); n = len(rows) + 2; k = min(2.0, max(1.5, .9 * (y1 - y0) / (88 + 46.5 * n)))   # mobile: >= 45 px type at 1080p   # short sessions get bigger type
+        T = sc["term"]; rows = T.get("lines", []); n = len(rows) + 2; k = min(2.0, max(1.5, .9 * (y1 - y0) / (88 + 46.5 * n)), (y1 - y0) / (88 + 46.5 * n))   # mobile: >= 45 px type at 1080p   # short sessions get bigger type
         pr = T.get("cwd", "~/my-app") + " ❯ "; longest = max([len(r.get("prompt", pr)) + len(r["cmd"]) if "cmd" in r else len(r.get("out", "")) for r in rows if isinstance(r, dict)] + [20])
         k = min(k, max(1.3, (1680 - 70 * k) / (longest * mono(int(30 * k)).getlength("M")) * k))   # shrink before the panel's own fit loop would
         w = min(w, max(900, longest * mono(int(30 * k)).getlength("M") + 110 * k))                   # panel hugs the longest line: text mass stays centred

@@ -12,6 +12,10 @@ Code: `scripts/auto_gate.py`. Config: `config/auto_publish.json` (only the owner
 
 Limits, spacing and published-post reconciliation are unchanged. `config/upload.json` / `publish_schedule.json` switches are still required to really send.
 
+Owner bar 2026-12-04: PRE and POST above 90/100; the gate keeps the stricter 92. Hard fails regardless of score include unsourced figures, mixed languages, missing audio and stray glyphs.
+
+**The score is not a quality verdict:** QC PRE counts structure (scripts score 97-99.9 even with weak points) and cannot judge whether the hook grips, the ending feels complete or a picture matches the content; a clipped terminal panel passed both the score and the layout check.
+
 **What the checks cannot prove:** that a claim is true (only that a recent source is recorded), pronunciation or how pleasant the voice is, or whether the picture is good to a human.
 
 ## Not covered

@@ -265,7 +265,9 @@ def flatten(S):
         if not ch.get("intro"):
             cn = k; k += 1
             items.append({"v": "chapter", "idx": cn, "n": n, "title": ch["title"], "ch": ci, "cn": cn, "nch": n, "say": "", "vsay": ch["title"], "kicker": kicker})
-        for sc in ch["scenes"]: items.append(dict(sc, ch=ci, cn=cn, nch=n, **({"tag": sc.get("tag") or key} if sc.get("v") == "quote" else {})))
+        for sc in ch["scenes"]:
+            items.append(dict(sc, ch=ci, cn=cn, nch=n, **({"tag": sc.get("tag") or key} if sc.get("v") == "quote" else {})))
+            if sc.get("v") in ("terminal", "claudecode"): items[-1]["title"] = langs.example_title(sc.get("title"), S.get("lang", "en"))
     return items
 
 def _hf_subfont():   # opt-in HF path only: subtitles in the same bundled Be Vietnam Pro as the HyperFrames layer (Liberation on the runner misreads tone marks)

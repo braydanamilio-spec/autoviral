@@ -163,6 +163,17 @@ SCRIPT_RE = {"hi": r"[\u0900-\u097f]", "ja": r"[\u3040-\u30ff\u4e00-\u9fff]"}
 DISCLOSE_MORE = r"(?i)(suara (buatan )?(ai|mesin)|dibuat (oleh )?ai|आवाज़.{0,30}(ai|मशीन)|(ai|मशीन).{0,30}आवाज़|(ai|機械).{0,15}(音声|ナレーション|生成)|(音声|ナレーション).{0,15}(ai|機械))"
 
 
+EN_ONLY = {"the", "you", "your", "with", "this", "that", "what", "how", "and", "are"}
+VI_LETTERS = re.compile("[\u0103\u01a1\u01b0\u0111\u1ea1-\u1ef9]", re.I)
+
+
+def foreign_sentence(s, lang):
+    """A whole English phrase in a non-English script, or a Vietnamese one in a non-Vietnamese script (single quoted terms pass)."""
+    words = re.findall(r"[^\W\d_]+", s.lower())
+    if lang != "en" and len(EN_ONLY.intersection(words)) >= 3: return True
+    return lang != "vi" and sum(1 for w in words if VI_LETTERS.search(w)) >= 4
+
+
 def load(path):
     S = json.load(open(path, encoding="utf-8"))
     if "chapters" in S:                              # long-form
@@ -469,6 +480,16 @@ def evaluate(path, hist_base=None, judge=None):
     if unsrc: critical.append("chart values without a source (scene.src or per-value src): scenes %s" % unsrc[:8])
     if axis: critical.append("chart axis does not start at 0: %s" % axis[:6])
     if neg or meters: fix("visual_facts", "chart values below 0 %s / meter pct outside 0-100 %s" % (neg[:6], meters[:6]))
+
+    # ---- hard fails (owner 2026-12-04): whatever the score, an unsourced figure or another language on screen / in the voice blocks
+    bare = [i for i, sc in enumerate(scenes) if sc.get("v") in ("stat", "meter", "big") and re.search(r"\d", str(sc.get("value", sc.get("pct", "")))) and sc.get("src") is None and sc.get("claim_id") is None]
+    if bare: critical.append("figures without a source (scene.src): scenes %s" % bare[:8])
+    mixed = []
+    for i, sc in enumerate(scenes):
+        text = str(sc.get("say", "")) + " . " + visible_text({k: v for k, v in sc.items() if k not in PANEL_KEYS and k != "visual"})
+        for part in sent_split(text):
+            if foreign_sentence(part, lang): mixed.append((i, part.strip()[:60])); break
+    if mixed: critical.append("mixed languages: %s" % ["scene %d %r" % x for x in mixed[:4]])
 
     per = {k: {"score": round(cr.score(), 2), "max": WEIGHTS[k], "checks": [{"name": n, "weight": w, "fraction": round(f, 2), "note": note} for n, w, f, note in cr.checks]} for k, cr in crit.items()}
     total = sum(v["score"] for v in per.values())

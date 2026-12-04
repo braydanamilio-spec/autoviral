@@ -47,5 +47,18 @@ UI = {"vi": ("PHẦN", "Ý CHÍNH"), "en": ("CHAPTER", "KEY IDEA"), "pt-BR": ("C
 def ui(lang): return UI.get(lang, UI["en"])
 
 
+# terminal / Claude Code panels are written examples, not recordings: the picture must say so
+EXAMPLE = {"vi": "minh hoạ", "en": "illustration", "pt-BR": "ilustração", "de": "Beispiel", "fr": "illustration", "es": "ilustrativo",
+           "id": "ilustrasi", "hi": "उदाहरण", "ja": "例"}
+_MARKED = re.compile(r"(?i)ví dụ|minh ho|illustrat|ilustr|example|exemple|exemplo|beispiel|ejemplo|contoh|उदाहरण|例")
+
+
+def example_title(title, lang):
+    title = title or ""
+    if _MARKED.search(title): return title
+    mark = EXAMPLE.get(lang, EXAMPLE["en"])
+    return "%s (%s)" % (title, mark) if title else mark
+
+
 def script(lang):
     return {"hi": "deva", "ja": "jpan"}.get(lang, "latin")
