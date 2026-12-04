@@ -2,7 +2,7 @@
 """Contact sheets of every page type (desktop + mobile, dark + light) plus automatic checks: broken images, raw markdown,
 horizontal overflow, script errors. Text/overlap collisions are tests/ui_overlap.py's job (not repeated here).
   python3 tests/ui_sheets.py --dir site/public --lang vi --out out/ui-sheets"""
-import argparse, functools, http.server, io, json, os, sys, threading
+import argparse, functools, glob, http.server, io, json, os, re, sys, threading
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 
@@ -19,9 +19,16 @@ def pages(root, lang):
         d = os.path.join(root, rel.strip("/"))
         k = sorted(x for x in os.listdir(d) if os.path.isfile(os.path.join(d, x, "index.html"))) if os.path.isdir(d) else []
         return ["%s/%s/" % (rel.rstrip("/"), x) for x in k[:n]]
+    def slug(pid, fallback):   # page slugs are localized (vi: /gioi-thieu/): read them from the content front matter
+        for f in glob.glob("site/content/%s/pages/*.md" % lang):
+            m = re.search(r"\A---\n(.*?)\n---", open(f, encoding="utf-8").read(), re.S)
+            if m and re.search(r"^id: %s$" % pid, m.group(1), re.M):
+                s = re.search(r"^slug: (\S+)$", m.group(1), re.M)
+                return s.group(1) if s else os.path.basename(f)[:-3]
+        return fallback
     p = [("home", pre + "/"), ("guides", pre + "/guides/")] + [("guide", u) for u in kids(pre + "/guides/")]
     p += [("resources", pre + "/resources/")] + [("resource", u) for u in kids(pre + "/resources/", 2)] + [("topic", u) for u in kids(pre + "/topics/")]
-    p += [("apps", pre + "/apps/"), ("tool", pre + "/apps/ai-token-counter/"), ("about", pre + "/about/"), ("partner", pre + "/partnerships/"), ("search", pre + "/search/"), ("404", pre + "/404.html")]
+    p += [("apps", pre + "/apps/"), ("tool", pre + "/apps/ai-token-counter/"), ("about", pre + "/%s/" % slug("about", "about")), ("partner", pre + "/%s/" % slug("partnerships", "partnerships")), ("search", pre + "/search/"), ("404", pre + "/404.html")]
     return [(k, u) for k, u in p if os.path.exists(os.path.join(root, u.strip("/")))]
 
 
