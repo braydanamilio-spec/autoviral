@@ -326,25 +326,33 @@ def shot(img, box, entry, im, p, a=1.0, reg=None, host=None):
     if hls:   # zoom to the highlighted passage, not the wider focus box: page text must be readable on a phone
         hx, hy = min(b[0] for b in hls), min(b[1] for b in hls)
         fb = [hx, hy, max(b[0] + b[2] for b in hls) - hx, max(b[1] + b[3] for b in hls) - hy]
+    # footer strip for the credit and label chips: chips never sit on top of page text
+    cf = sans(26 if W_ > 900 else 17, "SemiBold"); ch_ = 46 if W_ > 900 else 32; strip = ch_ + 20   # long-form: credit text >= 20 px lines
+    vh = int(wh) - strip; ar = int(ww) / vh
     full_w = min(iw, ih * ar); tgt_w = max(full_w / 2.0, min(full_w, max(fb[2] * iw * 1.1, fb[3] * ih * 1.5 * ar)))
     cw = math.exp(math.log(full_w) * (1 - k) + math.log(tgt_w) * k) * (1 - (.14 if w > 900 else .04) * max(0, p - .6)); ch = cw / ar   # long-form: a stronger drift after the highlight (each step a visible change)
     fcx, fcy = (fb[0] + fb[2] / 2) * iw, (fb[1] + fb[3] / 2) * ih
     cxi = iw / 2 * (1 - k) + fcx * k; cyi = ch / 2 * (1 - k) + fcy * k
     cxi = min(max(cxi, cw / 2), iw - cw / 2); cyi = min(max(cyi, ch / 2), ih - ch / 2); L, T = cxi - cw / 2, cyi - ch / 2
-    view = im.convert("RGB").transform((int(ww), int(wh)), Image.EXTENT, (L, T, L + cw, T + ch), Image.BICUBIC)
+    view = im.convert("RGB").transform((int(ww), vh), Image.EXTENT, (L, T, L + cw, T + ch), Image.BICUBIC)
     m = Image.new("L", view.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, view.width - 1, view.height + 20), 12, fill=255); layer.paste(view, (0, bar), m)
     sc = ww / cw; ha = e(max(0, min(1, (p - .55) / .2)))
+    cred = f"{entry.get('publisher', '')} · {re.sub(r'^https?://', '', entry.get('source_url', '')).split('/')[0]}".strip(" ·")
+    fy = H_ - 10 - ch_; cw_ = _tw(cf, cred) + 22; right = W_ - 12; chips = []
     for j, hl in enumerate(entry.get("highlights", [])):
         bx0 = (hl["box"][0] * iw - L) * sc; by0 = (hl["box"][1] * ih - T) * sc + bar; bx1 = bx0 + hl["box"][2] * iw * sc; by1 = by0 + hl["box"][3] * ih * sc
-        if ha <= 0 or bx1 < 0 or bx0 > W_: continue
+        if ha <= 0 or bx1 < 0 or bx0 > W_ or by0 >= bar + vh: continue
         glow = Image.new("RGBA", layer.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
-        gd.rounded_rectangle((bx0 - 8, by0 - 6, bx1 + 8, by1 + 6), 10, outline=(250, 204, 21, int(230 * ha)), width=5); layer.alpha_composite(glow)
-        if hl.get("label"):
-            big = W_ > 900; lf = sans(30 if big else 22, "Bold"); lh_ = 48 if big else 36; lw = _tw(lf, hl["label"]) + 26; ly = by0 - lh_ - 10 if by0 - lh_ - 10 > bar + 4 else by1 + 10
-            lx = min(max(6, bx0 - 8), W_ - lw - 6); d.rounded_rectangle((lx, ly, lx + lw, ly + lh_), 10, fill=(250, 204, 21, int(255 * ha))); d.text((lx + 13, ly + lh_ / 2), hl["label"], font=lf, fill=(20, 20, 24, int(255 * ha)), anchor="lm")
-        if reg: reg(f"shot:hl{j}", (xy[0] + max(0, bx0 - 8), xy[1] + max(bar, by0 - 46), xy[0] + min(W_, bx1 + 8), xy[1] + min(H_, by1 + 46)), "shot:win")
-    cred = f"{entry.get('publisher', '')} · {re.sub(r'^https?://', '', entry.get('source_url', '')).split('/')[0]}".strip(" ·"); cf = sans(26 if W_ > 900 else 17, "SemiBold"); ch_ = 46 if W_ > 900 else 32   # long-form: credit text >= 20 px lines
-    cw_ = _tw(cf, cred) + 22; d.rounded_rectangle((12, H_ - 12 - ch_, 12 + cw_, H_ - 12), 8, fill=(14, 18, 30, 235)); d.text((23, H_ - 12 - ch_ / 2), cred, font=cf, fill=(220, 226, 236, 255), anchor="lm")
+        gd.rounded_rectangle((bx0 - 8, by0 - 6, bx1 + 8, min(bar + vh, by1 + 6)), 10, outline=(250, 204, 21, int(230 * ha)), width=5); layer.alpha_composite(glow)
+        if hl.get("label"): chips.append(hl["label"])
+        if reg: reg(f"shot:hl{j}", (xy[0] + max(0, bx0 - 8), xy[1] + max(bar, by0 - 6), xy[0] + min(W_, bx1 + 8), xy[1] + min(bar + vh, by1 + 6)), "shot:win")
+    lf = sans(26 if W_ > 900 else 17, "Bold"); room = right - (12 + cw_ + 12)
+    for t in reversed(chips):
+        t = _clip(lf, t, max(40, room - 26)); lw = _tw(lf, t) + 26
+        if lw > room: break
+        d.rounded_rectangle((right - lw, fy, right, fy + ch_), 8, fill=(250, 204, 21, int(255 * ha))); d.text((right - lw + 13, fy + ch_ / 2), t, font=lf, fill=(20, 20, 24, int(255 * ha)), anchor="lm")
+        right -= lw + 8; room -= lw + 8
+    d.rounded_rectangle((12, fy, 12 + cw_, fy + ch_), 8, fill=(14, 18, 30, 235)); d.text((23, fy + ch_ / 2), cred, font=cf, fill=(220, 226, 236, 255), anchor="lm")
     _composite(img, layer, xy, a)
     bb = (cx0, cy0, cx0 + ww, cy0 + wh + bar)
     if reg: reg("shot:win", bb, None)

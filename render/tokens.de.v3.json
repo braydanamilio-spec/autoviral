@@ -31,7 +31,7 @@
   {
    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
    "verified": "2026-12-04",
-   "claim": "Claude Sonnet 4.6: 3/15 USD je Million Tokens; Cache-Lesen 0,1-fach bei den meisten Modellen; Batch −50 %; Tokenizer ab 4.7 etwa +30 %; Werkzeug-Systemprompt 497 Tokens (auto); 10-kB-Seite ≈ 2.500, 500-kB-PDF ≈ 125.000 Tokens"
+   "claim": "Claude Sonnet 5.5: 2/10 USD je Million Tokens; Cache-Lesen 0,05-fach (Opus 5.5 ebenso, andere Modelle 0,1-fach); Batch −50 %; Tokenizer ab 4.7 etwa +30 %; Werkzeug-Systemprompt 286 Tokens (auto); 10-kB-Seite ≈ 2.500, 500-kB-PDF ≈ 125.000 Tokens"
   },
   {
    "url": "https://arxiv.org/abs/2305.15425",
@@ -592,17 +592,17 @@
   {
    "say": "Merke: Ausgabe kostet hier 5-mal mehr.",
    "sub": "Ausgabe kostet hier *5-mal* mehr.",
-   "caption": "SONNET 4.6: AUSGABE KOSTET 5×",
+   "caption": "SONNET 5.5: AUSGABE KOSTET 5×",
    "visual": {
     "kind": "iconrow",
     "items": [
      {
       "icon": "dollar",
-      "label": "3 USD Eingabe"
+      "label": "2 USD Eingabe"
      },
      {
       "icon": "dollar",
-      "label": "15 USD Ausgabe"
+      "label": "10 USD Ausgabe"
      },
      {
       "icon": "doc",

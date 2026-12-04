@@ -183,8 +183,18 @@ def match_tokens(t):
     return {w[:5] for w in re.findall(langs.WORD, t) if (len(w) > 2 or w.isdigit()) and w not in STOPW}
 
 
+def _merge(a, b):
+    if isinstance(a, dict) and isinstance(b, dict):
+        return dict(a, **{k: _merge(a[k], v) if k in a else v for k, v in b.items()})
+    return b
+
+
 def load(path):
     S = json.load(open(path, encoding="utf-8"))
+    if S.get("base"):                                # translation file: check what is rendered, incl. text inherited from the base (same merge as render.load_script)
+        B = json.load(open(os.path.join(os.path.dirname(path), S["base"]), encoding="utf-8"))
+        scenes = [_merge(bs, S["scenes"][i] if i < len(S.get("scenes", [])) else {}) for i, bs in enumerate(B["scenes"])]
+        S = dict(B, **{k: v for k, v in S.items() if k not in ("scenes", "base")}); S["scenes"] = scenes
     if "chapters" in S:                              # long-form
         kind, chaps = "long", S["chapters"]
         scenes = [dict(sc, _ch=i, _chtitle=ch.get("title", ""), _intro=bool(ch.get("intro"))) for i, ch in enumerate(chaps) for sc in ch.get("scenes", [])]

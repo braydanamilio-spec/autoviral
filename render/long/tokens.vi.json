@@ -19,7 +19,7 @@
   "pitfalls",
   "checklist"
  ],
- "disclosure": "Video có giọng đọc do AI tạo (VieNeu) và hình ảnh dựng bằng mã; nội dung do đội ngũ AutoViral biên soạn và kiểm chứng với tài liệu gốc. Giá lấy từ bảng giá chính thức ngày 2026-12-03; các con số có ghi giả định là ví dụ minh họa.",
+ "disclosure": "Video có giọng đọc do AI tạo (VieNeu) và hình ảnh dựng bằng mã; nội dung do đội ngũ AutoViral biên soạn và kiểm chứng với tài liệu gốc. Giá lấy từ bảng giá chính thức ngày 2026-12-04; các con số có ghi giả định là ví dụ minh họa.",
  "sources": [
   {
    "url": "https://arxiv.org/abs/1508.07909",
@@ -39,7 +39,7 @@
   {
    "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
    "verified": "2026-12-04",
-   "claim": "Claude Sonnet 4.6: 3 USD/triệu token vào, 15 USD/triệu token ra; đọc cache 0,1 lần giá vào trên đa số mô hình (một số thấp hơn); Batch giảm 50%; bộ tách từ Claude 4.7 tạo khoảng 30% token nhiều hơn; công cụ thêm 497 token chỉ dẫn hệ thống (Sonnet 4.6); trang web 10 KB ≈ 2.500 token"
+   "claim": "Claude Sonnet 5.5: 2 USD/triệu token vào, 10 USD/triệu token ra; đọc cache 0,05 lần giá vào (Opus 5.5 cũng vậy, mô hình khác 0,1 lần); Batch giảm 50%; bộ tách từ Claude 4.7 tạo khoảng 30% token nhiều hơn; công cụ thêm 286 token chỉ dẫn hệ thống (auto); trang web 10 KB ≈ 2.500 token; PDF 500 KB ≈ 125.000"
   },
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
@@ -319,19 +319,19 @@
    "scenes": [
     {
      "v": "compare",
-     "say": "Vào phần chuyên sâu: token biến thành tiền thế nào. Giá luôn tách hai phần. Với Claude Sonnet 4.6, đầu vào là 3 đô mỗi triệu token, đầu ra là 15 đô. Đầu ra đắt gấp 5 lần.",
+     "say": "Vào phần chuyên sâu: token biến thành tiền thế nào. Giá luôn tách hai phần. Với Claude Sonnet 5.5, đầu vào là 2 đô mỗi triệu token, đầu ra là 10 đô. Đầu ra đắt gấp 5 lần.",
      "title": "ĐẦU VÀO vs ĐẦU RA",
      "left": {
       "title": "Token đầu vào",
       "items": [
-       "3 USD / triệu token",
+       "2 USD / triệu token",
        "Prompt, tệp, lịch sử"
       ]
      },
      "right": {
       "title": "Token đầu ra",
       "items": [
-       "15 USD / triệu token",
+       "10 USD / triệu token",
        "Câu trả lời, suy luận"
       ]
      },
@@ -345,8 +345,8 @@
     },
     {
      "v": "stat",
-     "say": "Tính thử một chatbot nhỏ. Giả định mỗi ngày 1000 lượt hỏi, mỗi lượt 2000 token đầu vào và 500 token đầu ra. Đầu vào là 2 triệu token, tốn 6 đô. Đầu ra chỉ 500000 token, nhưng tốn 7,5 đô. Tổng 13,5 đô mỗi ngày.",
-     "value": "6 + 7,5 = 13,5 USD",
+     "say": "Tính thử một chatbot nhỏ. Giả định mỗi ngày 1000 lượt hỏi, mỗi lượt 2000 token đầu vào và 500 token đầu ra. Đầu vào là 2 triệu token, tốn 4 đô. Đầu ra chỉ 500000 token, nhưng tốn 5 đô. Tổng 9 đô mỗi ngày.",
+     "value": "4 + 5 = 9 USD",
      "label": "Giả định: 1000 lượt/ngày, mỗi lượt 2000 token vào + 500 token ra",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
@@ -367,11 +367,11 @@
     },
     {
      "v": "flow",
-     "say": "Có hai nút giảm giá chính thức. Phần đầu prompt lặp lại có thể lưu cache, đọc lại chỉ bằng 0,1 lần giá đầu vào trên hầu hết mô hình. Việc không gấp thì gửi theo lô, giảm 50% cả đầu vào lẫn đầu ra.",
+     "say": "Có hai nút giảm giá chính thức. Phần đầu prompt lặp lại có thể lưu cache, đọc lại chỉ bằng một phần mười giá đầu vào trên hầu hết mô hình Claude, vài mô hình còn thấp hơn. Việc không gấp thì gửi theo lô, giảm 50% cả đầu vào lẫn đầu ra.",
      "title": "HAI NÚT GIẢM GIÁ",
      "nodes": [
       "Phần đầu lặp lại",
-      "Đọc cache: 0,1 lần giá",
+      "Đọc cache: ≤ 0,1 lần giá",
       "Việc không gấp",
       "Theo lô: giảm 50%"
      ],
@@ -384,7 +384,7 @@
     },
     {
      "v": "quote",
-     "say": "Và có những token bạn không nhìn thấy. Khi bật công cụ, hệ thống tự thêm một chỉ dẫn ẩn. Với Claude Sonnet 4.6, phần đó là 497 token mỗi yêu cầu, chưa tính mô tả công cụ của bạn. Token suy luận cũng tính tiền như đầu ra.",
+     "say": "Và có những token bạn không nhìn thấy. Khi bật công cụ, hệ thống tự thêm một chỉ dẫn ẩn. Với Claude Sonnet 5.5, phần đó là 286 token mỗi yêu cầu, chưa tính mô tả công cụ của bạn. Token suy luận cũng tính tiền như đầu ra.",
      "tag": "TOKEN VÔ HÌNH",
      "text": "Định nghĩa công cụ và token suy luận cũng nằm trên hóa đơn.",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
@@ -562,9 +562,9 @@
     },
     {
      "v": "stat",
-     "say": "Áp vào ví dụ chatbot. Giả định 1500 trong 2000 token đầu vào là chỉ dẫn cố định, đọc từ cache. Phần đầu vào giảm từ 6 đô còn khoảng 2 đô mỗi ngày, chưa tính phí ghi cache. Không đổi một chữ nào trong câu trả lời.",
-     "value": "6 → ≈ 2 USD/ngày",
-     "label": "Giả định: 1500/2000 token đầu vào đọc từ cache, giá 0,1 lần",
+     "say": "Áp vào ví dụ chatbot. Giả định 1500 trong 2000 token đầu vào là chỉ dẫn cố định, đọc từ cache với giá bằng một phần hai mươi. Phần đầu vào giảm từ 4 đô còn khoảng 1,15 đô mỗi ngày, chưa tính phí ghi cache. Không đổi một chữ nào trong câu trả lời.",
+     "value": "4 → ≈ 1,15 USD/ngày",
+     "label": "Giả định: 1500/2000 token đầu vào đọc từ cache, giá 0,05 lần",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "Phần đầu vào"

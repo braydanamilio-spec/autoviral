@@ -43,7 +43,7 @@
   {
    "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
    "verified": "2026-12-04",
-   "claim": "Claude Sonnet 4.6 : 3 USD/M en entrée, 15 USD/M en sortie ; lecture cache 0,1× ; lots −50 % ; tokeniseur depuis 4.7 ≈ +30 % ; outils 497 tokens (auto) ; page 10 ko ≈ 2500 tokens ; PDF 500 ko ≈ 125 000"
+   "claim": "Claude Sonnet 5.5 : 2 USD/M en entrée, 10 USD/M en sortie ; lecture cache 0,05× (Opus 5.5 aussi, autres modèles 0,1×) ; lots −50 % ; tokeniseur depuis 4.7 ≈ +30 % ; outils 286 tokens (auto) ; page 10 ko ≈ 2500 tokens ; PDF 500 ko ≈ 125 000"
   },
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
@@ -326,19 +326,19 @@
    "scenes": [
     {
      "v": "compare",
-     "say": "Passons au concret : les tokens deviennent de l'argent. Le prix a toujours deux parties. Avec Claude Sonnet 4.6, l'entrée coûte 3 dollars par million de tokens, la sortie 15. La sortie est 5 fois plus chère.",
+     "say": "Passons au concret : les tokens deviennent de l'argent. Le prix a toujours deux parties. Avec Claude Sonnet 5.5, l'entrée coûte 2 dollars par million de tokens, la sortie 10. La sortie est 5 fois plus chère.",
      "title": "ENTRÉE vs SORTIE",
      "left": {
       "title": "Tokens d'entrée",
       "items": [
-       "3 USD / million",
+       "2 USD / million",
        "Prompt, fichiers, historique"
       ]
      },
      "right": {
       "title": "Tokens de sortie",
       "items": [
-       "15 USD / million",
+       "10 USD / million",
        "Réponse, raisonnement"
       ]
      },
@@ -352,8 +352,8 @@
     },
     {
      "v": "stat",
-     "say": "Prenons un petit chatbot. Hypothèse : 1000 questions par jour, avec 2000 tokens d'entrée et 500 de sortie. L'entrée fait 2 millions de tokens, soit 6 dollars. La sortie, seulement 500 000 tokens, coûte 7,50. Total : 13,50 dollars par jour.",
-     "value": "6 + 7,5 = 13,5 USD",
+     "say": "Prenons un petit chatbot. Hypothèse : 1000 questions par jour, avec 2000 tokens d'entrée et 500 de sortie. L'entrée fait 2 millions de tokens, soit 4 dollars. La sortie, seulement 500 000 tokens, coûte 5 dollars. Total : 9 dollars par jour.",
+     "value": "4 + 5 = 9 USD",
      "label": "Hypothèse : 1000 requêtes/jour, 2000 tokens en entrée + 500 en sortie",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
@@ -374,11 +374,11 @@
     },
     {
      "v": "flow",
-     "say": "Deux leviers officiels existent. Un début de prompt répété peut être mis en cache, puis relu à 0,1 fois le prix d'entrée sur la plupart des modèles. Et le travail différé envoyé par lots coûte 50 % de moins.",
+     "say": "Deux leviers officiels existent. Un début de prompt répété peut être mis en cache, puis relu au dixième du prix d'entrée sur la plupart des modèles Claude, moins sur certains. Et le travail différé envoyé par lots coûte 50 % de moins.",
      "title": "DEUX LEVIERS DE REMISE",
      "nodes": [
       "Début répété",
-      "Lecture cache : 0,1×",
+      "Lecture cache : 0,1× ou moins",
       "Travail différé",
       "Par lots : −50 %"
      ],
@@ -391,7 +391,7 @@
     },
     {
      "v": "quote",
-     "say": "Certains tokens sont invisibles. Dès que vous activez des outils, un prompt système caché s'ajoute. Pour Claude Sonnet 4.6 en mode auto, il pèse 497 tokens, sans compter vos descriptions. Le raisonnement est aussi facturé en sortie.",
+     "say": "Certains tokens sont invisibles. Dès que vous activez des outils, un prompt système caché s'ajoute. Pour Claude Sonnet 5.5 en mode auto, il pèse 286 tokens, sans compter vos descriptions. Le raisonnement est aussi facturé en sortie.",
      "tag": "TOKENS INVISIBLES",
      "text": "Outils et raisonnement apparaissent aussi sur la facture.",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
@@ -566,9 +566,9 @@
     },
     {
      "v": "stat",
-     "say": "Revenons au chatbot. Supposons que 1500 des 2000 tokens d'entrée soient des consignes fixes lues en cache. Le coût d'entrée passe de 6 dollars à environ 2 par jour, hors frais d'écriture. La réponse ne change pas d'un mot.",
-     "value": "6 → ≈ 2 USD/jour",
-     "label": "Hypothèse : 1500/2000 tokens lus en cache à 0,1× le prix",
+     "say": "Revenons au chatbot. Supposons que 1500 des 2000 tokens d'entrée soient des consignes fixes lues en cache au vingtième du prix. Le coût d'entrée passe de 4 dollars à environ 1 dollar 15 par jour, hors frais d'écriture. La réponse ne change pas d'un mot.",
+     "value": "4 → ≈ 1,15 USD/jour",
+     "label": "Hypothèse : 1500/2000 tokens lus en cache à 0,05× le prix",
      "src": "https://docs.anthropic.com/en/docs/about-claude/pricing",
      "beats": [
       "coût d'entrée"
@@ -581,7 +581,7 @@
    "scenes": [
     {
      "v": "flow",
-     "say": "En résumé. Le BPE découpe selon des statistiques. Le français peut se fragmenter davantage. Chez Claude Sonnet 4.6, la sortie coûte 5 fois l'entrée. Compter, mettre en cache et grouper par lots aident à tenir la facture.",
+     "say": "En résumé. Le BPE découpe selon des statistiques. Le français peut se fragmenter davantage. Chez Claude Sonnet 5.5, la sortie coûte 5 fois l'entrée. Compter, mettre en cache et grouper par lots aident à tenir la facture.",
      "title": "DU TEXTE À L'ARGENT",
      "nodes": [
       "Le BPE découpe",

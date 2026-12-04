@@ -31,8 +31,8 @@
   },
   {
    "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-   "verified": "2026-12-03",
-   "claim": "Bộ tách từ Claude 4.7 tạo khoảng 30% token nhiều hơn; token đầu ra đắt gấp 5 lần đầu vào (vd. Sonnet 4.6: 3 và 15 USD/triệu token)"
+   "verified": "2026-12-04",
+   "claim": "Bộ tách từ Claude 4.7 tạo khoảng 30% token nhiều hơn; token đầu ra đắt gấp 5 lần đầu vào (vd. Sonnet 5.5: 2 và 10 USD/triệu token)"
   },
   {
    "url": "https://arxiv.org/abs/2305.15425",
@@ -51,7 +51,7 @@
       "say": "Tôi không còn thấy câu hỏi đó: tin nhắn cũ đã bị cắt khỏi ngữ cảnh."
      }
     ],
-    "context_left": 0
+    "context_left": 0, "lines": []
    },
    "say": "Vì sao AI quên lời dặn? Không phải nó lười.",
    "sub": "Vì sao AI *quên* lời dặn? Không phải nó *lười*.",
@@ -409,7 +409,7 @@
       "say": "Xin lỗi, tôi không thấy tin nhắn đó nữa."
      }
     ],
-    "context_left": 0
+    "context_left": 0, "lines": []
    }
   },
   {

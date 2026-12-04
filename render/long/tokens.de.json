@@ -43,7 +43,7 @@
   {
    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
    "verified": "2026-12-04",
-   "claim": "Claude Sonnet 4.6: 3/15 USD je Million Tokens; Cache-Lesen 0,1-fach bei den meisten Modellen; Batch −50 %; Tokenizer ab 4.7 etwa +30 %; Werkzeug-Systemprompt 497 Tokens (auto); 10-kB-Seite ≈ 2.500, 500-kB-PDF ≈ 125.000 Tokens"
+   "claim": "Claude Sonnet 5.5: 2/10 USD je Million Tokens; Cache-Lesen 0,05-fach (Opus 5.5 ebenso, andere Modelle 0,1-fach); Batch −50 %; Tokenizer ab 4.7 etwa +30 %; Werkzeug-Systemprompt 286 Tokens (auto); 10-kB-Seite ≈ 2.500, 500-kB-PDF ≈ 125.000 Tokens"
   },
   {
    "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
@@ -326,34 +326,34 @@
    "scenes": [
     {
      "v": "compare",
-     "say": "Jetzt wird es tiefer: Aus Tokens wird Geld. Eingabe und Ausgabe haben getrennte Preise. Bei Claude Sonnet 4.6 kostet die Eingabe 3 Dollar je Million Tokens, die Ausgabe 15 Dollar. Das ist das Fünffache.",
+     "say": "Jetzt wird es tiefer: Aus Tokens wird Geld. Eingabe und Ausgabe haben getrennte Preise. Bei Claude Sonnet 5.5 kostet die Eingabe 2 Dollar je Million Tokens, die Ausgabe 10 Dollar. Das ist das Fünffache.",
      "title": "EINGABE vs AUSGABE",
      "left": {
       "title": "Eingabe-Tokens",
       "items": [
-       "3 USD je Million",
+       "2 USD je Million",
        "Prompt, Dateien, Verlauf"
       ]
      },
      "right": {
       "title": "Ausgabe-Tokens",
       "items": [
-       "15 USD je Million",
+       "10 USD je Million",
        "Antwort, Denken"
       ]
      },
      "bad_left": false,
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
-      "Eingabe 3",
-      "Ausgabe 15",
+      "Eingabe 2",
+      "Ausgabe 10",
       "Fünffache"
      ]
     },
     {
      "v": "stat",
-     "say": "Ein kleiner Chatbot, angenommen: 1000 Anfragen am Tag, je 2000 Eingabe- und 500 Ausgabe-Tokens. Die Eingabe sind 2 Millionen Tokens für 6 Dollar. Die Ausgabe, nur 500.000 Tokens, kostet 7,50 Dollar. Zusammen 13,50 Dollar pro Tag.",
-     "value": "6 + 7,5 = 13,5 USD",
+     "say": "Ein kleiner Chatbot, angenommen: 1000 Anfragen am Tag, je 2000 Eingabe- und 500 Ausgabe-Tokens. Die Eingabe sind 2 Millionen Tokens für 4 Dollar. Die Ausgabe, nur 500.000 Tokens, kostet 5 Dollar. Zusammen 9 Dollar pro Tag.",
+     "value": "4 + 5 = 9 USD",
      "label": "Annahme: 1000 Anfragen/Tag, je 2000 + 500 Tokens",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
@@ -374,11 +374,11 @@
     },
     {
      "v": "flow",
-     "say": "Zwei offizielle Rabatte helfen. Aus dem Cache gelesene Prompt-Anfänge kosten bei den meisten Modellen nur das 0,1-Fache. Nicht eilige Aufgaben gehen per Batch, mit 50 Prozent Rabatt auf Eingabe und Ausgabe.",
+     "say": "Zwei offizielle Rabatte helfen. Aus dem Cache gelesene Prompt-Anfänge kosten bei den meisten Claude-Modellen ein Zehntel, bei einigen weniger. Nicht eilige Aufgaben gehen per Batch, mit 50 Prozent Rabatt auf Eingabe und Ausgabe.",
      "title": "ZWEI SPARHEBEL",
      "nodes": [
       "Gleicher Anfang",
-      "Cache: 0,1-facher Preis",
+      "Cache: 0,1-fach oder weniger",
       "Nicht eilig",
       "Batch: 50 % Rabatt"
      ],
@@ -391,7 +391,7 @@
     },
     {
      "v": "quote",
-     "say": "Und es gibt Tokens, die du nicht siehst. Mit Werkzeugen fügt die API eine eigene Systemanweisung hinzu. Bei Claude Sonnet 4.6 sind das 497 Tokens im Auto-Modus, ohne deine Werkzeugbeschreibungen. Denk-Tokens werden als Ausgabe berechnet.",
+     "say": "Und es gibt Tokens, die du nicht siehst. Mit Werkzeugen fügt die API eine eigene Systemanweisung hinzu. Bei Claude Sonnet 5.5 sind das 286 Tokens im Auto-Modus, ohne deine Werkzeugbeschreibungen. Denk-Tokens werden als Ausgabe berechnet.",
      "tag": "UNSICHTBARE TOKENS",
      "text": "Werkzeuge und Denk-Tokens stehen auch auf der Rechnung.",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -569,9 +569,9 @@
     },
     {
      "v": "stat",
-     "say": "Zurück zum Chatbot. Angenommen, 1500 der 2000 Eingabe-Tokens sind feste Anweisungen aus dem Cache. Dann sinkt die Eingabe von 6 auf etwa 2 Dollar pro Tag, Schreibkosten nicht mitgerechnet.",
-     "value": "6 → ≈ 2 USD/Tag",
-     "label": "Annahme: 1500 von 2000 aus Cache, Faktor 0,1",
+     "say": "Zurück zum Chatbot. Angenommen, 1500 der 2000 Eingabe-Tokens sind feste Anweisungen aus dem Cache, zu einem Zwanzigstel des Preises. Dann sinkt die Eingabe von 4 auf etwa 1 Dollar 15 pro Tag, Schreibkosten nicht mitgerechnet.",
+     "value": "4 → ≈ 1,15 USD/Tag",
+     "label": "Annahme: 1500 von 2000 aus Cache, Faktor 0,05",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "Dann sinkt"

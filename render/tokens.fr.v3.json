@@ -31,7 +31,7 @@
   {
    "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
    "verified": "2026-12-04",
-   "claim": "Claude Sonnet 4.6 : 3 USD/M en entrée, 15 USD/M en sortie ; lecture cache 0,1× ; lots −50 % ; tokeniseur depuis 4.7 ≈ +30 % ; outils 497 tokens (auto) ; page 10 ko ≈ 2500 tokens ; PDF 500 ko ≈ 125 000"
+   "claim": "Claude Sonnet 5.5 : 2 USD/M en entrée, 10 USD/M en sortie ; lecture cache 0,05× (Opus 5.5 aussi, autres modèles 0,1×) ; lots −50 % ; tokeniseur depuis 4.7 ≈ +30 % ; outils 286 tokens (auto) ; page 10 ko ≈ 2500 tokens ; PDF 500 ko ≈ 125 000"
   },
   {
    "url": "https://arxiv.org/abs/2305.15425",
@@ -592,17 +592,17 @@
   {
    "say": "À retenir : ici, la sortie coûte 5 fois plus.",
    "sub": "Ici, la sortie coûte *5 fois* plus.",
-   "caption": "SONNET 4.6 : SORTIE 5 FOIS PLUS CHÈRE",
+   "caption": "SONNET 5.5 : SORTIE 5 FOIS PLUS CHÈRE",
    "visual": {
     "kind": "iconrow",
     "items": [
      {
       "icon": "dollar",
-      "label": "3 USD en entrée"
+      "label": "2 USD en entrée"
      },
      {
       "icon": "dollar",
-      "label": "15 USD en sortie"
+      "label": "10 USD en sortie"
      },
      {
       "icon": "doc",

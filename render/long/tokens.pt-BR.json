@@ -43,7 +43,7 @@
   {
    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
    "verified": "2026-12-04",
-   "claim": "Claude Sonnet 4.6: US$ 3 entrada, US$ 15 saída por milhão; leitura de cache 0,1×; lote 50%; tokenizador 4.7+ ~30% mais tokens; 497 tokens de system prompt de ferramentas; página de 10 kB ≈ 2.500 tokens; PDF de 500 kB ≈ 125.000"
+   "claim": "Claude Sonnet 5.5: US$ 2 entrada, US$ 10 saída por milhão; leitura de cache 0,05× (Opus 5.5 também; demais 0,1×); lote 50%; tokenizador 4.7+ ~30% mais tokens; 286 tokens de system prompt de ferramentas (auto); página de 10 kB ≈ 2.500 tokens; PDF de 500 kB ≈ 125.000"
   },
   {
    "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
@@ -321,19 +321,19 @@
    "scenes": [
     {
      "v": "compare",
-     "say": "Agora a parte avançada: como token vira dinheiro. O preço tem duas partes. No Claude Sonnet 4.6, a entrada custa 3 dólares por milhão de tokens e a saída, 15 dólares. A saída é 5 vezes mais cara.",
+     "say": "Agora a parte avançada: como token vira dinheiro. O preço tem duas partes. No Claude Sonnet 5.5, a entrada custa 2 dólares por milhão de tokens e a saída, 10 dólares. A saída é 5 vezes mais cara.",
      "title": "ENTRADA vs SAÍDA",
      "left": {
       "title": "Tokens de entrada",
       "items": [
-       "US$ 3 por milhão",
+       "US$ 2 por milhão",
        "Prompt, arquivos, histórico"
       ]
      },
      "right": {
       "title": "Tokens de saída",
       "items": [
-       "US$ 15 por milhão",
+       "US$ 10 por milhão",
        "Resposta e raciocínio"
       ]
      },
@@ -347,8 +347,8 @@
     },
     {
      "v": "stat",
-     "say": "Vamos calcular um chatbot pequeno. Suponha 1.000 perguntas por dia, cada uma com 2.000 tokens de entrada e 500 de saída. A entrada soma 2 milhões e custa 6 dólares. A saída soma 500 mil e custa 7,50 dólares. Total: 13,50 por dia.",
-     "value": "6 + 7,50 = US$ 13,50",
+     "say": "Vamos calcular um chatbot pequeno. Suponha 1.000 perguntas por dia, cada uma com 2.000 tokens de entrada e 500 de saída. A entrada soma 2 milhões e custa 4 dólares. A saída soma 500 mil e custa 5 dólares. Total: 9 dólares por dia.",
+     "value": "4 + 5 = US$ 9",
      "label": "Suposição: 1.000 por dia, 2.000 de entrada + 500 de saída",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
@@ -369,11 +369,11 @@
     },
     {
      "v": "flow",
-     "say": "Há dois descontos oficiais. O começo repetido do prompt pode ficar em cache, e no Sonnet 4.6 reler custa 0,1 vez o preço de entrada. O que pode esperar vai em lote, com 50% de desconto na entrada e na saída.",
+     "say": "Há dois descontos oficiais. O começo repetido do prompt pode ficar em cache, e na maioria dos modelos Claude reler custa um décimo do preço de entrada, em alguns menos. O que pode esperar vai em lote, com 50% de desconto na entrada e na saída.",
      "title": "DOIS BOTÕES DE DESCONTO",
      "nodes": [
       "Começo repetido",
-      "Cache: 0,1× o preço",
+      "Cache: 0,1× ou menos",
       "Pode esperar",
       "Lote: 50% menos"
      ],
@@ -386,7 +386,7 @@
     },
     {
      "v": "quote",
-     "say": "E existem tokens que você não vê. Ao usar ferramentas, o sistema adiciona uma instrução escondida. No Claude Sonnet 4.6, são 497 tokens por pedido, fora a descrição das suas ferramentas. Tokens de raciocínio também são cobrados como saída.",
+     "say": "E existem tokens que você não vê. Ao usar ferramentas, o sistema adiciona uma instrução escondida. No Claude Sonnet 5.5, são 286 tokens por pedido, fora a descrição das suas ferramentas. Tokens de raciocínio também são cobrados como saída.",
      "tag": "TOKENS INVISÍVEIS",
      "text": "Ferramentas e raciocínio também aparecem na conta.",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
@@ -560,9 +560,9 @@
     },
     {
      "v": "stat",
-     "say": "Voltando ao chatbot. Suponha que 1.500 dos 2.000 tokens de entrada sejam instruções fixas lidas do cache. A entrada cai de 6 dólares para cerca de 2 por dia, sem contar a gravação do cache. A resposta não muda em nada.",
-     "value": "US$ 6 → ≈ US$ 2 por dia",
-     "label": "Suposição: 1.500 de 2.000 lidos do cache a 0,1×, sem gravação",
+     "say": "Voltando ao chatbot. Suponha que 1.500 dos 2.000 tokens de entrada sejam instruções fixas lidas do cache a um vigésimo do preço. A entrada cai de 4 dólares para cerca de 1 dólar e 15 por dia, sem contar a gravação do cache. A resposta não muda em nada.",
+     "value": "US$ 4 → ≈ US$ 1,15 por dia",
+     "label": "Suposição: 1.500 de 2.000 lidos do cache a 0,05×, sem gravação",
      "src": "https://platform.claude.com/docs/en/about-claude/pricing",
      "beats": [
       "A entrada"
