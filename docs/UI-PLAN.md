@@ -14,4 +14,6 @@ Order follows the owner's request. Language mixing is handled by the SEO session
 | 8 | /search/ | plain link list, no type or thumbnail | type label on every hit + guide cover thumbnail (instant matches; full-text hits keep text only) | done |
 | 9 | guide pages | og:image is still a title card (default image for ar/hi/th); in-body figures are plain boxes | og:image = the cover rasterised to 1200x630 (Pillow); ar/hi/th keep the default image (no text shaping). In-body figure restyle not done | partly |
 
-Not verified yet: light theme, 1280 px full scroll, non-English layouts of the new covers on the live site, Lighthouse after the covers.
+Checked on the live site (English, dark): resources, compare, apps tab bar, about, partnerships, search, one en og:image.
+
+Not verified yet: light theme, 1280 px full scroll, non-English layouts (covers, og images, fact tiles), Lighthouse and CI after the last commits.
