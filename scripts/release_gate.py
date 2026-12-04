@@ -40,7 +40,12 @@ def quota_day(d):
 
 
 def script_path(it):
-    return os.path.join(R, "render/long", "%s.json" % it["id"])
+    return os.path.join(R, "render" if it.get("kind") == "short" else "render/long", "%s.json" % it["id"])
+
+
+def suffix(it):
+    """render workflow `langs` value: long = language, Short = id minus slug (<lang>.v3; items store only the language)."""
+    return it["id"][len(it["slug"]) + 1:] if it.get("kind") == "short" else it["lang"]
 
 
 def approved_after(review, stage, since):
@@ -62,8 +67,8 @@ def voice_check(it, review):
     if it.get("stage") != "draft_silent":
         return "stage %s" % it.get("stage")
     short = (it.get("kind") or "long") != "long"
-    if short and it.get("lang") != "vi.v3":
-        return "free Short voice exists for vi only"
+    if short and not str(it.get("id")).endswith(".v3"):
+        return "only v3 Short scripts use the free voice"
     p = script_path(it)
     if not os.path.exists(p):
         return "script missing"
@@ -248,7 +253,7 @@ def cmd_voice(a, reviews):
     print("to voice:", " ".join(i["id"] for i in todo) or "nothing")
     if not a.send:
         return 0
-    runs = [(it, dispatch("render.yml", "slug=" + it["slug"], "langs=" + it["lang"], "stage=final", "approved_visual=true", "voice=free")
+    runs = [(it, dispatch("render.yml", "slug=" + it["slug"], "langs=" + suffix(it), "stage=final", "approved_visual=true", "voice=free")
              if it.get("kind") == "short" else
              dispatch("render-long.yml", "slug=" + it["slug"], "langs=" + it["lang"], "draft=false", "qc=enforce", "align=ctc", "hf=true")) for it in todo]
     failed = 0
@@ -256,7 +261,7 @@ def cmd_voice(a, reviews):
         cid = it["id"]
         ok = gh("run", "watch", str(run), "--interval", "60", "--exit-status").returncode == 0
         d = tempfile.mkdtemp()
-        gh("run", "download", str(run), "-n", "qc-post-%s-%s" % (it["slug"], it["lang"]), "-D", d)
+        gh("run", "download", str(run), "-n", "qc-post-%s-%s" % (it["slug"], suffix(it)), "-D", d)
         rep = next(iter(glob.glob(os.path.join(d, "**", "post-%s.json" % cid), recursive=True)), None)
         q = json.load(open(rep, encoding="utf-8")) if rep else {}
         crit = q.get("critical", [])

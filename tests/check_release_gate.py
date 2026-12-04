@@ -27,6 +27,12 @@ class Voice(unittest.TestCase):
     def test_approved_current_version(self):
         self.assertEqual(G.voice_check(draft(), ok("visual_approved")), "")
 
+    def test_short_item(self):   # items store lang "vi"; the script and workflow suffix come from the id
+        it = {"id": "agents.vi.v3", "slug": "agents", "lang": "vi", "kind": "short", "stage": "draft_silent", "drafted_at": "2026-12-04T01:00:00Z"}
+        it["script_sha"] = G.AD.sha(G.script_path(it))
+        self.assertEqual(G.suffix(it), "vi.v3")
+        self.assertEqual(G.voice_check(it, ok("visual_approved")), "")
+
     def test_blocks(self):
         for it, rv in ((draft(), None), (draft(), ok("draft_silent")), (draft(), ok("visual_approved", fix=True)),
                        (draft(), ok("visual_approved", "2026-12-03T00:00:00Z")), (draft(script_sha="old"), ok("visual_approved")),

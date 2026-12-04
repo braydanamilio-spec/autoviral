@@ -42,16 +42,16 @@ def save(d):
 
 
 def candidates():
-    """(id, kind, slug, lang-suffix, path). Long: render/long/<slug>.<lang>.json; Shorts: render/<slug>.vi.v3.json."""
+    """(id, kind, slug, lang-suffix, path). Long: render/long/<slug>.<lang>.json; Shorts: render/<slug>.<lang>.v3.json."""
     out = []
     for p in sorted(glob.glob(os.path.join(ROOT, "render/long/*.json"))):
         m = re.fullmatch(r"([a-z0-9-]+)\.(pt-BR|en|de|fr|vi|es|id|hi|ja)\.json", os.path.basename(p))
         if m:
             out.append((f"{m[1]}.{m[2]}", "long", m[1], m[2], p))
-    for p in sorted(glob.glob(os.path.join(ROOT, "render/*.vi.v3.json"))):
-        m = re.fullmatch(r"([a-z0-9-]+)\.vi\.v3\.json", os.path.basename(p))
+    for p in sorted(glob.glob(os.path.join(ROOT, "render/*.v3.json"))):
+        m = re.fullmatch(r"([a-z0-9-]+)\.(pt-BR|en|de|fr|vi|es|id|hi|ja)\.v3\.json", os.path.basename(p))
         if m:
-            out.append((f"{m[1]}.vi.v3", "short", m[1], "vi.v3", p))
+            out.append((f"{m[1]}.{m[2]}.v3", "short", m[1], f"{m[2]}.v3", p))
     return out
 
 

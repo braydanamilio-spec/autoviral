@@ -33,12 +33,12 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy: { fail-fast: false, max-parallel: "${{ fromJSON(inputs.stage == 'final' && '1' || '6') }}", matrix: { slug: "${{ fromJSON(needs.plan.outputs.slugs) }}" } }
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: "${{ fromJSON(inputs.stage == 'final' && inputs.voice != 'free' && '1' || '6') }}", matrix: { slug: "${{ fromJSON(needs.plan.outputs.slugs) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/apt
-        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation python3-pil" }
+        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation python3-pil fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0 espeak-ng sox libsox-fmt-all" }
       - uses: actions/cache@v4   # RESTORE before rendering (QA P0): keep generated voice mp3s -> no repeated ElevenLabs characters
         with:
           path: out/audio
@@ -54,12 +54,26 @@ jobs:
           python3 scripts/capture_shots.py --for-scripts $F --dry-run | head -1 | grep -q -- '-> (none)' && exit 0
           python3 -m venv /tmp/cap && /tmp/cap/bin/pip install -q playwright pillow && /tmp/cap/bin/python -m playwright install --with-deps chromium >/dev/null
           /tmp/cap/bin/python scripts/capture_shots.py --for-scripts $F --dpr 2
-      - name: Free voice dependencies (VieNeu + word alignment)
+      - name: Free voice dependencies (the script language's engine + word alignment)
         if: ${{ inputs.stage == 'final' && inputs.voice == 'free' }}
+        timeout-minutes: 12
+        env: { SLUG: "${{ matrix.slug }}", LANGS: "${{ inputs.langs }}" }
         run: |
+          printf '%s' "$LANGS" | grep -Eq '^[A-Za-z0-9.-]+( [A-Za-z0-9.-]+)*$' || exit 1
+          D="$(python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "render"); import tts
+          pip, torch = set(), False
+          for l in os.environ["LANGS"].split():
+              p, t = tts.deps("auto", json.load(open(f"render/{os.environ['SLUG']}.{l}.json", encoding="utf-8"))["lang"]); pip |= set(p); torch |= t
+          print(int(torch), *sorted(pip))
+          PY
+          )"
+          read -r TORCH PIP <<< "$D"
           python3 -m venv --system-site-packages /tmp/voice && echo /tmp/voice/bin >> "$GITHUB_PATH"
-          /tmp/voice/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          /tmp/voice/bin/pip install -q vieneu soundfile numpy faster-whisper pillow
+          if [ "$TORCH" = 1 ]; then /tmp/voice/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
+          /tmp/voice/bin/pip install -q $PIP faster-whisper pillow numpy
+          case " $LANGS" in *" ja."*) /tmp/voice/bin/python -m unidic download ;; esac
       - name: "Render (languages one by one - ElevenLabs free plan allows 2 concurrent requests)"
         working-directory: render
         env:
@@ -119,7 +133,7 @@ jobs:
         if: ${{ inputs.stage == 'final' && inputs.voice == 'free' && inputs.estimate_only != 'true' }}
         env: { SLUG: "${{ matrix.slug }}", LANGS: "${{ inputs.langs }}" }
         run: |
-          sudo apt-get install -y -q tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng >/dev/null
+          sudo apt-get install -y -q tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-spa tesseract-ocr-ind tesseract-ocr-hin tesseract-ocr-jpn >/dev/null
           pip install -q scenedetect==0.7.3 opencv-python-headless
           mkdir -p out/qc; rc=0
           for l in $LANGS; do
