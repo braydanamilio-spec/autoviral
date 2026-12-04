@@ -280,3 +280,7 @@ dialog{border-radius:var(--r)}
 [data-sec=traffic]{--sec:var(--info)}[data-sec=content]{--sec:var(--purple)}[data-sec=video]{--sec:var(--warm)}[data-sec=dist]{--sec:var(--ok)}[data-sec=sys]{--sec:var(--bad)}[data-sec=money]{--sec:var(--warn)}
 .icn svg,.nav svg{stroke-width:2}
 .kbdhelp{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}.kbdhelp kbd{font:600 11px var(--mono);border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--panel2);justify-self:start}
+/* v18 mobile: header actions wrap instead of pushing the page wide */
+.ch{flex-wrap:wrap;gap:8px}.ch .row{flex-wrap:wrap;max-width:100%}
+#view .tk .m{flex-wrap:wrap}#view .tk>.sub{margin-top:4px}
+@media(min-width:901px){.board{display:flex}.board .col{flex:1 1 220px;min-width:180px}.board .col:has(>.coldrop){flex:1 1 96px;min-width:96px}}

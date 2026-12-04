@@ -6,7 +6,7 @@ only after Google sign-in + email_verified + an owner-only Firestore read succee
   python3 scripts/build_admin.py --check  # exit 1 if the committed bundle is stale (CI)"""
 import os, re, sys, json
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dashboard')
-MODS = ['i18n', 'vault', 'core', 'views', 'views2', 'views3', 'views4', 'views5', 'icons', 'app']
+MODS = ['i18n', 'vault', 'core', 'views', 'views2', 'views3', 'views4', 'views5','views6', 'icons', 'app']
 OUT = os.path.join(D, 'js', 'app', 'main.js')
 
 def strip(js):

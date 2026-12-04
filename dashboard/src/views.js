@@ -28,7 +28,7 @@ function alerts(){var m=S.meters||{},out=[],defs=[['elevenlabs',t('q_el')],['ytQ
  return out.sort(function(a,b){return (a.lvl==='bad'?0:1)-(b.lvl==='bad'?0:1)})}
 function reviewRow(v){var d=v.disclosure||{},ok=d.voice&&d.synthetic&&d.source&&d.original;
  return '<div class="trow"><div class="thumb'+(v.format==='long'?' wide':'')+'" aria-hidden="true">▶</div><div class="tinfo"><div class="tt">'+esc(v.title)+'</div><div class="sub">'+(LANGS[v.lang]||'')+' '+esc(chName(v.channel))+' · '+plat(v.platform)+' '+fmt(v.format)+'</div></div>'+
- '<div class="tact">'+(ok?'<button class="btn pri" data-quick="'+esc(v.id)+'" title="'+fmtDT(defaultPub(v))+'">'+t('rv_approve')+'</button>':'<button class="btn pri" data-gorev="'+esc(v.id)+'">'+t('rv_check')+'</button>')+'</div></div>'}
+ '<div class="tact">'+(v.src==='review'?'<button class="btn pri" data-openrev="'+esc(v.rid)+'">'+t('z_open_review')+'</button>':ok?'<button class="btn pri" data-quick="'+esc(v.id)+'" title="'+fmtDT(defaultPub(v))+'">'+t('rv_approve')+'</button>':'<button class="btn pri" data-gorev="'+esc(v.id)+'">'+t('rv_check')+'</button>')+'</div></div>'}
 R.overview=function(){
  var V=S.vid,rev=V.filter(function(v){return v.stage==='review'}),slots=todaySlots(),al=alerts(),missed=slots.filter(function(x){return x.st==='missed'}).length,
  todo=rev.length+missed+al.filter(function(a){return a.lvl==='bad'}).length,
@@ -60,7 +60,7 @@ R.channels=function(){var l=cFiltered();return filterBar({nofmt:1})+(l.length?ch
 /* ---------- Pipeline ---------- */
 R.pipeline=function(){var V=vFiltered();
  return filterBar()+'<div class="board" id="board">'+STAGES.map(function(s){var items=V.filter(function(v){return v.stage===s||(s==='scheduled'&&v.stage==='approved')});
- return '<div class="col c-'+s+'" data-stage="'+s+'"><h4><span>'+t('st_'+s)+'</span><span class="mono">'+items.length+'</span></h4>'+items.slice(0,40).map(function(v){return '<div class="tk" draggable="true" tabindex="0" data-id="'+esc(v.id)+'"><div class="tt">'+esc(v.title)+'</div><div class="m">'+plat(v.platform)+'<span class="mono">'+(LANGS[v.lang]||'')+' '+esc(v.lang)+'</span>'+fmt(v.format)+(v.scheduled_at?'<span class="sub mono">'+fmtDT(v.scheduled_at)+'</span>':'')+'</div></div>'}).join('')+(items.length?'':'<div class="coldrop">'+t('col_empty')+'</div>')+'</div>'}).join('')+'</div>'};
+ return '<div class="col c-'+s+'" data-stage="'+s+'"><h4><span>'+t('st_'+s)+'</span><span class="mono">'+items.length+'</span></h4>'+items.slice(0,40).map(function(v){return '<div class="tk" draggable="'+(v.src==='review'?'false':'true')+'" tabindex="0" data-id="'+esc(v.id)+'"><div class="tt">'+esc(v.title)+'</div><div class="m">'+plat(v.platform)+'<span class="mono">'+(LANGS[v.lang]||'')+' '+esc(v.lang)+'</span>'+fmt(v.format)+(v.scheduled_at?'<span class="sub mono">'+fmtDT(v.scheduled_at)+'</span>':'')+'</div>'+(window.cardExtra?window.cardExtra(v):'')+'</div>'}).join('')+(items.length?'':'<div class="coldrop">'+t('col_empty')+'</div>')+'</div>'}).join('')+'</div>'};
 /* ---------- Calendar ---------- */
 var cfg=function(){return S.settings||window.DEMO.settings};
 function weekDays(){var d=new Date();d.setHours(0,0,0,0);var dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow+WEEK*7);return [0,1,2,3,4,5,6].map(function(i){var x=new Date(d);x.setDate(d.getDate()+i);return x})}
@@ -77,7 +77,7 @@ R.calendar=function(){
    return '<button class="slot e" data-empty="1" data-ch="'+esc(c.id)+'" data-day="'+k+'" data-slot="'+f+'" aria-label="'+t('cal_pick')+'">'+(f==='long'?'L':'S')+' '+tm+' +</button>'}).join('')+'</div>'})});
  return h+'</div></div>'+'<script type="x/cov" data-f="'+filled+'" data-t="'+total+'"></script>'};
 /* ---------- Review ---------- */
-R.review=function(){var q=S.vid.filter(function(v){return v.stage==='review'});if(!SEL||!q.find(function(v){return v.id===SEL}))SEL=q[0]&&q[0].id;
+R.review=function(){var q=S.vid.filter(function(v){return v.stage==='review'&&v.src!=='review'});if(!SEL||!q.find(function(v){return v.id===SEL}))SEL=q[0]&&q[0].id;
  var v=q.find(function(x){return x.id===SEL}),yu=(S.meters&&S.meters.ytUploads)||{used:0,limit:5};
  var list='<div class="rlist"><div class="sub">'+t('rv_title')+' · '+q.length+'</div>'+(q.length?q.map(function(x){return '<button class="ri '+(x.id===SEL?'on':'')+'" data-sel="'+esc(x.id)+'"><div class="tt">'+esc(x.title)+'</div><div class="row">'+plat(x.platform)+'<span class="mono sub">'+LANGS[x.lang]+' '+esc(chName(x.channel))+'</span>'+fmt(x.format)+'</div></button>'}).join(''):'<div class="empty">'+t('rv_empty')+'</div>')+'</div>';
  var det='';if(v){var d=v.disclosure||{},items=[['voice','rv_d_voice'],['synthetic','rv_d_synth'],['source','rv_d_source'],['original','rv_d_orig']],pa=v.scheduled_at||defaultPub(v);
@@ -93,7 +93,7 @@ R.review=function(){var q=S.vid.filter(function(v){return v.stage==='review'});i
 function defaultPub(v){var times=(cfg().times||{}),tm=(times[v.format]||'19:00').split(':'),d=new Date();d.setDate(d.getDate()+1);d.setHours(+tm[0],+tm[1],0,0);return d.toISOString()}
 /* ---------- Quota ---------- */
 R.quota=function(){var m=S.meters||{},al=alerts().filter(function(x){return !x.err}),bad=al.filter(function(x){return x.lvl==='bad'}).length;
- var ban=al.length?'<div class="alert '+(bad?'bad':'warn')+'" style="margin-bottom:12px"><b>'+al.length+'</b><span>'+t(bad?'q_bad':'q_warn')+': '+al.map(function(x){return esc(x.label)}).join(', ')+'</span></div>':'<div class="alert ok" style="margin-bottom:12px"><b>✓</b><span>'+t('q_allok')+'</span></div>';
+ var ban=al.length?'<div class="alert '+(bad?'bad':'warn')+'" style="margin-bottom:12px"><b>'+al.length+'</b><span>'+t(bad?'q_bad':'q_warn')+': '+al.map(function(x){return esc(x.label)}).join(', ')+'</span></div>':!S.meters?'<div class="alert warn" style="margin-bottom:12px"><b>?</b><span>'+t('z_quota_none')+'</span></div>':'<div class="alert ok" style="margin-bottom:12px"><b>✓</b><span>'+t('q_allok')+'</span></div>';
  return ban+'<div class="grid g2"><div class="card"><h3>'+t('q_title')+'<span class="sub mono">'+t('q_upd')+' '+fmtDT(m.updated_at)+'</span></h3>'+meterSet(false)+'<p class="sub">'+t('q_note')+'</p></div>'+
  '<div class="card"><h3>'+t('q_self')+'</h3>'+meter(t('q_dash_r'),{used:counter('r'),limit:50000})+meter(t('q_dash_w'),{used:counter('w'),limit:20000})+'<p class="sub">'+t('cache_age')+': '+(S.fetchedAt?Math.round((Date.now()-S.fetchedAt)/60000)+' min':'—')+(S.fromCache?' (cache)':'')+'</p>'+
  '<h3 style="margin-top:14px">'+t('se_links')+'</h3><div class="row"><a class="btn sm" target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas">YouTube quota</a><a class="btn sm" target="_blank" rel="noopener" href="https://elevenlabs.io/app/usage">ElevenLabs</a><a class="btn sm" target="_blank" rel="noopener" href="https://github.com/settings/billing">GitHub</a><a class="btn sm" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/autoviral-studio-qk/usage">Firebase</a></div></div></div>'};

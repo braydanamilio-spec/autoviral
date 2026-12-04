@@ -1,0 +1,37 @@
+/* Admin smoke + safety test (no browser, no network): every page renders with an empty live project and with review items; QC gate and rules guard hold. */
+const fs=require('fs'),path=require('path'),assert=require('assert'),D=path.join(__dirname,'..','dashboard');
+const el=()=>new Proxy({classList:{add(){},remove(){},toggle(){},contains(){return false}},dataset:{},style:{},addEventListener(){},querySelector(){return null},querySelectorAll(){return []},setAttribute(){},appendChild(){},remove(){},insertAdjacentHTML(){},value:'',innerHTML:'',textContent:''},{});
+global.window=global;
+global.document={documentElement:el(),body:el(),head:el(),readyState:'complete',addEventListener(){},querySelector(){return null},querySelectorAll(){return []},getElementById:()=>el(),createElement:()=>el()};
+const store={};global.localStorage=global.sessionStorage={getItem:k=>k in store?store[k]:null,setItem(k,v){store[k]=String(v)},removeItem(k){delete store[k]}};
+Object.defineProperty(global,'navigator',{value:{language:'vi'},configurable:true});
+global.location={search:'',hash:'',hostname:'aistepguide.com'};global.history={replaceState(){}};global.addEventListener=()=>{};global.scrollTo=()=>{};
+global.setTimeout=()=>0;global.setInterval=()=>0;
+const review=JSON.parse(fs.readFileSync(path.join(D,'..','pipeline','data','review','videos.json'),'utf8'));
+global.fetch=()=>new Promise(()=>{});
+const never=()=>new Promise(()=>{});window.__fb={db:{},F:new Proxy({Timestamp:{fromDate:d=>d}},{get:(o,k)=>k in o?o[k]:never})};
+for(const m of ['i18n','vault','core','views','views2','views3','views4','views5','icons','views6'])(0,eval)(fs.readFileSync(path.join(D,'src',m+'.js'),'utf8'));
+window.rerender=()=>{};window.CURPAGE=()=>'overview';window.go=()=>{};
+const PAGES=['overview','analytics','users','inbox','reports','send','pipeline','calendar','review','content','channels','alerts','health','keys','quota','settings'];
+S.live=true;S.user='owner@example.com';window.applyRaw({});
+function renderAll(){for(const lang of ['vi','en']){window.LANG=lang;for(const p of PAGES){const h=window.VIEWS[p]();assert(h&&h.length>20,p+' empty');assert(!/>undefined<|\[object Object\]|NaN%/.test(h),p+' ('+lang+') shows junk')}}}
+renderAll();
+/* rules guard: no admin record -> no list */
+assert.strictEqual(window.rulesList(),null);assert(!window.rulesCard().includes('<textarea'));
+S.bootstrap=false;S.admins=[{id:'other@example.com',role:'owner'}];assert.strictEqual(window.rulesList(),null,'list without me must be blocked');
+S.admins.push({id:'owner@example.com',role:'owner'});assert.deepStrictEqual(window.rulesList(),['other@example.com','owner@example.com']);
+assert(!window.lastOwner('owner@example.com'));S.admins.shift();assert(window.lastOwner('owner@example.com'));
+/* QC gate */
+assert(window.qcPass({score:92}));assert(!window.qcPass({score:91.9}));assert(!window.qcPass({score:99,critical:1}));assert(!window.qcPass(null));
+const items=review.items.slice(0,2).map((x,i)=>Object.assign({},x,{stage:'final_review',qc:{post:{score:i?50:95,pass:!i,critical:0}}}));
+window.REVIEW4.vid=items;window.REVIEW4.rev={};window.REVIEW4.at.vid=Date.now();
+S.vid=items.map(x=>({id:x.id,rid:x.id,src:'review',title:x.title,lang:x.lang,platform:'youtube',channel:'yt-vi',format:'long',stage:'review'}));
+const card=window.cardExtra(S.vid[1]);assert(card.includes('QC 50.0'));
+assert(window.VIEWS.pipeline().includes('draggable="false"'));
+renderAll();
+(async()=>{
+ await assert.rejects(window.patchVideo(S.vid[1],{stage:'scheduled',scheduled_at:'2027-01-01T00:00:00Z'}),'failed QC must not schedule');
+ await assert.rejects(window.patchVideo(S.vid[0],{stage:'published'}));
+ await assert.rejects(window.patchVideo(S.vid[0],{stage:'idea'}));
+ console.log('admin OK: '+PAGES.length+' pages x vi/en, rules guard, QC gate');
+})().catch(e=>{console.error(e);process.exit(1)});
