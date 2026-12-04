@@ -1,0 +1,580 @@
+{
+ "base": "tokens.en.json",
+ "outro": {
+  "takeaway": "La IA olvida cuando la ventana de contexto se llena.",
+  "action": "Tarea nueva, chat nuevo.",
+  "next": "Prompt caching: agentes más baratos"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 1",
+ "title": "¿Por qué la IA olvida el inicio del chat? (Tokens)",
+ "steps": [
+  "QUÉ ES UN TOKEN",
+  "EL ESCRITORIO DE LA IA",
+  "EL LÍMITE",
+  "SOLUCIONES FÁCILES"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "Este video usa una voz sintética generada por IA e imágenes creadas con código; los datos se comprobaron en las fuentes enlazadas el 2026-12-04. Las cifras supuestas y las salidas de ejemplo son ilustrativas.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet 5.5: $2 per million input tokens, $10 per million output tokens"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "The context window is shared by input, history and output; each turn resends the history"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Models process text as tokens"
+  }
+ ],
+ "scenes": [
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "¿Por qué la IA olvida tus reglas? No por pereza, pero sí por espacio.",
+   "sub": "¿Por qué la IA olvida tus reglas? No por pereza, pero sí por espacio.",
+   "caption": "¿SE OLVIDÓ?",
+   "headline": [
+    "¿Tu IA olvidó",
+    "tus reglas?"
+   ],
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/project",
+    "prompt": "¿Cuál fue mi primera pregunta?",
+    "events": [
+     {
+      "say": "Ejemplo: no la veo. Los mensajes viejos salieron del contexto."
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   }
+  },
+  {
+   "say": "No es culpa tuya. Son los tokens.",
+   "sub": "No es culpa tuya. Son los tokens.",
+   "visual": {
+    "word": "¡ESPERA!",
+    "sub": "todo va de tokens"
+   }
+  },
+  {
+   "say": "Luego ignora tu regla.",
+   "sub": "Luego ignora tu regla.",
+   "caption": "¿TE SUENA?",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Responde siempre con viñetas."
+     },
+     {
+      "who": "ai",
+      "text": "¡Claro! Viñetas entonces."
+     },
+     {
+      "who": "user",
+      "text": "(mucho después) Explica los tokens."
+     },
+     {
+      "who": "ai",
+      "text": "Los tokens son una idea larga que empieza..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "ChatGPT, Claude, Gemini: a todos les pasa.",
+   "sub": "ChatGPT, Claude, Gemini: a todos les pasa.",
+   "caption": "CUALQUIER CHAT DE IA",
+   "visual": {
+    "kind": "logos",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
+   "say": "La IA no lee palabras. Lee trozos.",
+   "sub": "La IA no lee palabras. Lee trozos.",
+   "caption": "PALABRAS → TROZOS",
+   "visual": {
+    "pieces": [
+     "La",
+     "IA",
+     "lee",
+     "tro",
+     "zos"
+    ],
+    "text": "La IA lee trozos",
+    "tool": "ILLUSTRATIVE SPLIT"
+   }
+  },
+  {
+   "say": "Trozos, como piezas de LEGO.",
+   "sub": "Trozos, como piezas de LEGO.",
+   "caption": "COMO PIEZAS DE LEGO",
+   "visual": {
+    "words": [
+     "tro",
+     "zos",
+     "pie",
+     "za"
+    ],
+    "label": "TROZOS (EJEMPLO)"
+   }
+  },
+  {
+   "say": "Cada trozo es un token que se cobra.",
+   "sub": "Cada trozo es un token que se cobra.",
+   "caption": "TOKEN = UN TROZO",
+   "visual": {
+    "value": "TOKEN",
+    "label": "un trozo de texto"
+   }
+  },
+  {
+   "say": "Cada token es un número.",
+   "sub": "Cada token es un número.",
+   "caption": "TROZO → NÚMERO",
+   "visual": {
+    "kind": "equation",
+    "label": "el modelo solo ve números",
+    "terms": [
+     {
+      "t": "token",
+      "s": "un trozo"
+     },
+     "→",
+     {
+      "t": "ID",
+      "s": "un número"
+     }
+    ]
+   },
+   "src": "https://aistudio.google.com/docs/tokens"
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "say": "Claude Sonnet 5.5: 2 dólares por millón de tokens de entrada.",
+   "caption": "PRECIO DE ENTRADA",
+   "visual": {
+    "terms": [
+     {
+      "t": "1M tokens",
+      "s": "entrada"
+     },
+     "=",
+     {
+      "t": "$2",
+      "s": "costo"
+     }
+    ]
+   },
+   "sub": "Claude Sonnet 5.5: 2 dólares por millón de tokens de entrada."
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "say": "Salida: 10 dólares por millón de tokens.",
+   "caption": "PRECIO POR MILLÓN",
+   "visual": {
+    "log": false,
+    "items": [
+     {
+      "label": "Entrada",
+      "value": 2,
+      "text": "$2"
+     },
+     {
+      "label": "Salida",
+      "value": 10,
+      "text": "$10"
+     }
+    ]
+   },
+   "sub": "Salida: 10 dólares por millón de tokens."
+  },
+  {
+   "say": "Escribes tokens; la IA responde.",
+   "sub": "Escribes tokens; la IA responde.",
+   "caption": "TÚ → TOKENS → RESPUESTA",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Escribes"
+     },
+     {
+      "icon": "tokens",
+      "label": "Tokens"
+     },
+     {
+      "icon": "brain",
+      "label": "La IA piensa"
+     },
+     {
+      "icon": "file",
+      "label": "Respuesta"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Predice el siguiente token.",
+   "sub": "Predice el siguiente token.",
+   "caption": "PREDICE EL SIGUIENTE TOKEN",
+   "visual": {
+    "in": "TOKENS DE ENTRADA",
+    "out": "SIGUIENTE TOKEN"
+   }
+  },
+  {
+   "say": "Imagina un escritorio: la ventana de contexto.",
+   "sub": "Imagina un escritorio: la ventana de contexto.",
+   "caption": "EL ESCRITORIO DE LA IA",
+   "visual": {
+    "label": "EL ESCRITORIO",
+    "segments": [
+     {
+      "label": "Tus reglas",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Chat hasta ahora",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "Supón 1,000 tokens de salida: solo 1 centavo.",
+   "caption": "SUPUESTO: 1,000 TOKENS",
+   "visual": {
+    "value": "$0.01",
+    "label": "por 1,000 tokens de salida"
+   },
+   "sub": "Supón 1,000 tokens de salida: solo 1 centavo."
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Anthropic: entrada y salida comparten la ventana.",
+   "sub": "Anthropic: entrada y salida comparten la ventana.",
+   "caption": "DOCUMENTACIÓN: VENTANA COMPARTIDA"
+  },
+  {
+   "say": "Mensajes, archivos y respuestas van ahí.",
+   "sub": "Mensajes, archivos y respuestas van ahí.",
+   "caption": "QUÉ HAY EN EL ESCRITORIO",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Tus mensajes"
+     },
+     {
+      "icon": "doc",
+      "label": "Archivos pegados"
+     },
+     {
+      "icon": "bolt",
+      "label": "Respuestas largas"
+     }
+    ]
+   }
+  },
+  {
+   "say": "El chat crece y se reenvía.",
+   "sub": "El chat crece y se reenvía.",
+   "caption": "EL ESCRITORIO SE LLENA",
+   "visual": {
+    "items": [
+     {
+      "t": "Mañana",
+      "label": "Reglas y saludo"
+     },
+     {
+      "t": "Mediodía",
+      "label": "Archivos pegados"
+     },
+     {
+      "t": "Noche",
+      "label": "Escritorio casi lleno"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Pon 10 más 42 más 10: 62% usado.",
+   "sub": "Pon 10 más 42 más 10: 62% usado.",
+   "caption": "SUPUESTO: 62% USADO",
+   "visual": {
+    "label": "ESCRITORIO (SUPUESTO)",
+    "segments": [
+     {
+      "label": "Reglas",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Chat viejo",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Lo nuevo",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Y un día, el escritorio se llena.",
+   "sub": "Y un día, el escritorio se llena.",
+   "caption": "ESCRITORIO LLENO",
+   "visual": {
+    "label": "YA NO CABE MÁS"
+   }
+  },
+  {
+   "say": "La app puede cortar mensajes viejos.",
+   "sub": "La app puede cortar mensajes viejos.",
+   "caption": "LO VIEJO SALE PRIMERO",
+   "visual": {
+    "label": "EL ESCRITORIO",
+    "drop_label": "FUERA",
+    "segments": [
+     {
+      "label": "Más viejos",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Recientes",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "La IA ya no los ve.",
+   "sub": "La IA ya no los ve.",
+   "caption": "NO IGNORADOS. BORRADOS.",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/project",
+    "prompt": "¿Qué pedí primero?",
+    "events": [
+     {
+      "say": "Ejemplo: lo siento, ya no veo ese mensaje."
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   }
+  },
+  {
+   "say": "No es pereza. Es falta de espacio.",
+   "sub": "No es pereza. Es falta de espacio.",
+   "caption": "MITO O REALIDAD",
+   "visual": {
+    "myth": "La IA se volvió perezosa",
+    "fact": "El escritorio no tiene sitio",
+    "myth_label": "MITO",
+    "fact_label": "REALIDAD"
+   }
+  },
+  {
+   "say": "¿Cómo arreglarlo? Tres consejos.",
+   "sub": "¿Cómo arreglarlo? Tres consejos.",
+   "caption": "¿CÓMO ARREGLARLO?",
+   "visual": {
+    "text": "¿Cómo lo arreglamos?"
+   }
+  },
+  {
+   "say": "Consejo uno: un chat nuevo por tarea.",
+   "sub": "Consejo uno: un chat nuevo por tarea.",
+   "visual": {
+    "title": "Un chat, una tarea",
+    "text": "Chat nuevo, escritorio vacío."
+   }
+  },
+  {
+   "say": "Chat nuevo: mesa limpia, menos tokens.",
+   "sub": "Chat nuevo: mesa limpia, menos tokens.",
+   "caption": "LLENO → LIMPIO",
+   "visual": {
+    "before": {
+     "label": "ANTES",
+     "text": "Un chat gigante. Mesa llena."
+    },
+    "after": {
+     "label": "DESPUÉS",
+     "text": "Chat nuevo. Mesa limpia."
+    }
+   }
+  },
+  {
+   "say": "Consejo dos: pide un resumen.",
+   "sub": "Consejo dos: pide un resumen.",
+   "caption": "CONSEJO DOS: RESUME",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Resume este chat en puntos clave."
+     },
+     {
+      "who": "ai",
+      "text": "Objetivos, decisiones, archivos, pendientes, siguiente paso."
+     },
+     {
+      "who": "user",
+      "text": "Genial. Abro un chat nuevo."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Pégalo en un chat nuevo.",
+   "sub": "Pégalo en un chat nuevo.",
+   "caption": "AL CHAT NUEVO",
+   "visual": {
+    "title": "LA TÉCNICA",
+    "nodes": [
+     "Chat largo",
+     "Pide resumen",
+     "Chat nuevo",
+     "Pega el resumen"
+    ]
+   }
+  },
+  {
+   "say": "Consejo tres: preguntas cortas y claras.",
+   "sub": "Consejo tres: preguntas cortas y claras.",
+   "caption": "CONSEJO TRES: CORTO Y CLARO",
+   "visual": {
+    "lines": [
+     "# largo y vago",
+     "\"¿Podrías quizá mirar mi código y",
+     "decirme qué opinas en general?\"",
+     "# corto y claro",
+     "\"Encuentra el bug en login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Trampa común: un prompt largo y vago.",
+   "sub": "Trampa común: un prompt largo y vago.",
+   "caption": "GANA LO CORTO Y CLARO",
+   "visual": {
+    "a": {
+     "title": "Largo y vago",
+     "items": [
+      "Gasta tokens",
+      "Respuestas dispersas",
+      "Más lento"
+     ]
+    },
+    "b": {
+     "title": "Corto y claro",
+     "items": [
+      "Menos tokens",
+      "Respuestas precisas",
+      "Más rápido"
+     ]
+    }
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "En Claude Sonnet 5.5, la salida cuesta 5 veces la entrada.",
+   "sub": "En Claude Sonnet 5.5, la salida cuesta 5 veces la entrada.",
+   "caption": "LA SALIDA CUESTA 5×",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Salida: $10"
+     },
+     {
+      "icon": "dollar",
+      "label": "Entrada: $2"
+     },
+     {
+      "icon": "doc",
+      "label": "por 1M de tokens"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Resumen: la IA lee tokens; si la ventana se llena, pierde lo viejo.",
+   "sub": "Resumen: la IA lee tokens; si la ventana se llena, pierde lo viejo.",
+   "visual": {
+    "title": "RESUMEN",
+    "items": [
+     "La IA lee tokens",
+     "La ventana es un escritorio",
+     "Llena: lo viejo cae",
+     "Chat nuevo, resumen, brevedad"
+    ]
+   }
+  },
+  {
+   "say": "Fuentes: documentación de Anthropic y Google.",
+   "sub": "Fuentes: documentación de Anthropic y Google.",
+   "caption": "FUENTES",
+   "visual": {
+    "title": "DOCUMENTOS ORIGINALES"
+   },
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "say": "¿Por qué la IA olvida tus reglas? Ventana llena, no pereza.",
+   "sub": "¿Por qué la IA olvida tus reglas? Ventana llena, no pereza.",
+   "caption": "OLVIDÓ: VENTANA LLENA",
+   "visual": {
+    "text": "La IA olvida reglas con la ventana llena."
+   }
+  },
+  {
+   "say": "Prueba ya: abre un chat nuevo por tarea.",
+   "sub": "Prueba ya: abre un chat nuevo por tarea.",
+   "visual": {
+    "title": "PRUEBA AHORA",
+    "hint": "¡Abre un chat nuevo para tu próxima tarea!",
+    "buttons": [
+     "Me gusta",
+     "Comentar",
+     "Seguir"
+    ]
+   }
+  }
+ ],
+ "native_review": false
+}

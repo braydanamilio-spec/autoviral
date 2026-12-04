@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "2,000 halaman: AI hanya membaca potongan yang tepat.",
+  "action": "Tulis 50 pertanyaan nyata, ukur yang kena.",
+  "next": "Token dan tagihan AI Anda"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 5",
+ "title": "Bagaimana AI membaca 2,000 halaman? (RAG)",
+ "steps": [
+  "MASALAHNYA",
+  "PENCARIAN",
+  "JAWABAN",
+  "PRAKTIK BAIK"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut pada 2026-12-04. Angka asumsi dan contoh keluaran hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "The 2020 RAG paper: retrieve relevant passages, then generate"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Under 200,000 tokens (about 500 pages) include everything; 800-token chunks in the cost example; top 20; failures 5.7% to 2.9%, 1.9% with reranking"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Allowing the model to say it does not know reduces made-up answers"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "Embeddings turn text into vectors, ranked by cosine similarity"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "2,000 halaman?",
+    "Berapa yang dibaca AI?"
+   ],
+   "say": "2,000 halaman. Berapa yang dibaca AI?",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP!",
+   "sub": "sekitar 20 potongan: itulah RAG",
+   "say": "Stop! Mungkin cukup 20 potongan pilihan. Itulah RAG.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "TIDAK TAHU",
+   "label": "dokumen internal biasanya tak ada di data latih",
+   "sub": "Ia punya data latih plus prompt",
+   "say": "Model umumnya tidak tahu dokumen internal Anda."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "800K TOKEN: DI ATAS 200K",
+   "sub": "Asumsi 400 token/halaman × 2,000 halaman",
+   "say": "Anggap 400 token per halaman: 2,000 halaman jadi 800,000 token, di atas ambang 200,000.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "cari dulu, baru jawab",
+   "sub": "Retrieval-augmented generation (makalah 2020)",
+   "say": "RAG mencari potongan relevan dulu, lalu menjawab.",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "KETEMU DENGAN 20 TERATAS",
+   "sub": "Embedding biasa: 5.7% gagal",
+   "say": "Tapi pencarian bisa meleset: dalam uji terbit, 20 teratas masih gagal 5.7%.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "CARA MEMPERBAIKINYA?",
+   "sub": "Konteks potongan + kata kunci",
+   "say": "Solusinya? Tambahkan konteks ke tiap potongan dan cari juga dengan kata kunci.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Kegagalan turun ke 2.9%. Dengan reranking, jadi 1.9%.",
+   "sub": "Dengan reranking: 1.9% (−67%)",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "GAGAL: 5.7% → 2.9% → 1.9%"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20 POTONGAN = 8% DARI 200K",
+   "sub": "20 × 800 token = 16K (asumsi)",
+   "say": "20 potongan berisi 800 token jadi 16,000 token, hanya 8% dari jendela 200,000.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 JEBAKAN",
+   "items": [
+    "Potongan kehilangan konteks",
+    "Hit rate tak diukur",
+    "Tanpa 'saya tidak tahu'"
+   ],
+   "sub": "Jebakan 1: potongan tanpa konteks",
+   "say": "Jebakan satu: potongan yang kehilangan konteksnya.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 JEBAKAN",
+   "items": [
+    "Potongan kehilangan konteks",
+    "Hit rate tak diukur",
+    "Tanpa 'saya tidak tahu'"
+   ],
+   "sub": "Jebakan 2: hit rate tak diukur",
+   "say": "Jebakan dua: tidak pernah mengukur hit rate.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> Tak ada di dokumen? Katakan: tidak tahu.",
+   "show": 3,
+   "title": "3 JEBAKAN",
+   "items": [
+    "Potongan kehilangan konteks",
+    "Hit rate tak diukur",
+    "Tanpa 'saya tidak tahu'"
+   ],
+   "say": "Jebakan tiga: tidak mengizinkannya bilang tidak tahu. Tambahkan baris ini ke prompt Anda.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Di bawah 200K token: kirim semua",
+    "Lebih besar: potong, embed, cari",
+    "Tambah konteks + kata kunci",
+    "Ukur hit rate"
+   ],
+   "sub": "Ringkasan",
+   "say": "Ringkasnya: kumpulan kecil dikirim utuh; yang besar dipotong, di-embed, dicari, dan diukur.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Tulis 50 pertanyaan nyata, ukur hit rate",
+   "sub": "Berikutnya: token dan tagihan AI",
+   "say": "Jadi dari 2,000 halaman, AI cukup membaca potongan yang tepat, di sini sekitar 20. Coba: tulis 50 pertanyaan nyata dan ukur hit rate.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ],
+ "native_review": false
+}

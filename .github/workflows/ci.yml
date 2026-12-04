@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-core && pip install pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu fonts-liberation fonts-noto-core fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0 && pip install pillow
       - name: Pick this shard's scripts
         id: pick
         working-directory: render

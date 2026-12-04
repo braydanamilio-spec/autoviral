@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "2,000 páginas: la IA lee solo los fragmentos correctos.",
+  "action": "Escribe 50 preguntas reales y mide aciertos.",
+  "next": "Tokens y tu factura de IA"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 5",
+ "title": "¿Cómo lee la IA 2,000 páginas? (RAG)",
+ "steps": [
+  "EL PROBLEMA",
+  "BÚSQUEDA",
+  "RESPUESTA",
+  "BUENAS PRÁCTICAS"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "Este video usa una voz sintética generada por IA e imágenes creadas con código; los datos se comprobaron en las fuentes enlazadas el 2026-12-04. Las cifras supuestas y las salidas de ejemplo son ilustrativas.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "The 2020 RAG paper: retrieve relevant passages, then generate"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Under 200,000 tokens (about 500 pages) include everything; 800-token chunks in the cost example; top 20; failures 5.7% to 2.9%, 1.9% with reranking"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Allowing the model to say it does not know reduces made-up answers"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "Embeddings turn text into vectors, ranked by cosine similarity"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "¿2,000 páginas?",
+    "¿Cuántas lee la IA?"
+   ],
+   "say": "2,000 páginas. ¿Cuántas lee la IA?",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "¡ALTO!",
+   "sub": "unos 20 fragmentos: eso es RAG",
+   "say": "¡Alto! Quizá solo 20 fragmentos bien elegidos. Eso es RAG.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "DESCONOCIDO",
+   "label": "los documentos internos no suelen estar en el entrenamiento",
+   "sub": "Tiene su entrenamiento y el prompt",
+   "say": "El modelo normalmente no conoce tus documentos internos."
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "800K TOKENS: MÁS DE 200K",
+   "sub": "Supuesto: 400 tokens/página × 2,000 páginas",
+   "say": "Supón 400 tokens por página: 2,000 páginas son 800,000 tokens, más del umbral de 200,000.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "primero busca, luego responde",
+   "sub": "Generación aumentada con recuperación (artículo de 2020)",
+   "say": "RAG busca primero los fragmentos relevantes y luego responde.",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "HALLADO CON LOS 20 MEJORES",
+   "sub": "Embeddings simples: 5.7% de fallos",
+   "say": "Pero la búsqueda puede fallar: en una prueba publicada, los 20 mejores fallaron 5.7% de las veces.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "¿CÓMO ARREGLARLO?",
+   "sub": "Contexto por fragmento + palabras clave",
+   "say": "¿La solución? Añade contexto a cada fragmento y busca también por palabras clave.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Los fallos bajan a 2.9%. Con reordenamiento, a 1.9%.",
+   "sub": "Con reordenamiento: 1.9% (−67%)",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "FALLOS: 5.7% → 2.9% → 1.9%"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20 FRAGMENTOS = 8% DE 200K",
+   "sub": "20 × 800 tokens = 16K (supuesto)",
+   "say": "20 fragmentos de 800 tokens son 16,000 tokens, apenas 8% de una ventana de 200,000.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TRAMPAS",
+   "items": [
+    "Fragmentos sin contexto",
+    "Aciertos sin medir",
+    "Sin 'no lo sé'"
+   ],
+   "sub": "Trampa 1: fragmentos sin contexto",
+   "say": "Trampa uno: fragmentos que pierden su contexto.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TRAMPAS",
+   "items": [
+    "Fragmentos sin contexto",
+    "Aciertos sin medir",
+    "Sin 'no lo sé'"
+   ],
+   "sub": "Trampa 2: aciertos sin medir",
+   "say": "Trampa dos: no medir nunca la tasa de aciertos.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> ¿No está en los documentos? Di: no lo sé.",
+   "show": 3,
+   "title": "3 TRAMPAS",
+   "items": [
+    "Fragmentos sin contexto",
+    "Aciertos sin medir",
+    "Sin 'no lo sé'"
+   ],
+   "say": "Trampa tres: no dejarle decir que no lo sabe. Añade esta línea a tu prompt.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Menos de 200K tokens: envía todo",
+    "Más grande: trocea, vectoriza, busca",
+    "Añade contexto y palabras clave",
+    "Mide la tasa de aciertos"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: lo pequeño va entero; lo grande se trocea, se vectoriza, se busca y se mide.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUEBA ESTO",
+   "hint": "Escribe 50 preguntas reales y mide aciertos",
+   "sub": "Siguiente: tokens y tu factura",
+   "say": "Con 2,000 páginas, la IA solo necesita leer los fragmentos correctos, unos 20 aquí. Prueba: escribe 50 preguntas reales y mide tus aciertos.",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ],
+ "native_review": false
+}

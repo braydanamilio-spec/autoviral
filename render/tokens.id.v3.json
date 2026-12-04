@@ -1,0 +1,580 @@
+{
+ "base": "tokens.en.json",
+ "outro": {
+  "takeaway": "AI lupa saat jendela konteks penuh.",
+  "action": "Tugas baru, obrolan baru.",
+  "next": "Prompt caching: agen lebih murah"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 1",
+ "title": "Kenapa AI lupa awal obrolan? (Token)",
+ "steps": [
+  "APA ITU TOKEN",
+  "MEJA KERJA AI",
+  "BATASNYA",
+  "SOLUSI MUDAH"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut pada 2026-12-04. Angka asumsi dan contoh keluaran hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet 5.5: $2 per million input tokens, $10 per million output tokens"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "The context window is shared by input, history and output; each turn resends the history"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Models process text as tokens"
+  }
+ ],
+ "scenes": [
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "Kenapa AI lupa aturan Anda? Bukan malas, tapi ruang.",
+   "sub": "Kenapa AI lupa aturan Anda? Bukan malas, tapi ruang.",
+   "caption": "DIA LUPA?",
+   "headline": [
+    "AI Anda lupa",
+    "aturan Anda?"
+   ],
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/project",
+    "prompt": "Apa pertanyaan pertama saya?",
+    "events": [
+     {
+      "say": "Ilustrasi: tidak terlihat. Pesan lama sudah dipotong dari konteks."
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   }
+  },
+  {
+   "say": "Bukan salah Anda. Ini soal token.",
+   "sub": "Bukan salah Anda. Ini soal token.",
+   "visual": {
+    "word": "TUNGGU!",
+    "sub": "semuanya soal token"
+   }
+  },
+  {
+   "say": "Aturan Anda lalu diabaikan.",
+   "sub": "Aturan Anda lalu diabaikan.",
+   "caption": "PERNAH ALAMI?",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Selalu jawab dengan poin."
+     },
+     {
+      "who": "ai",
+      "text": "Siap! Pakai poin."
+     },
+     {
+      "who": "user",
+      "text": "(jauh kemudian) Jelaskan token."
+     },
+     {
+      "who": "ai",
+      "text": "Token adalah konsep panjang yang bermula..."
+     }
+    ]
+   }
+  },
+  {
+   "say": "ChatGPT, Claude, Gemini: semua bisa.",
+   "sub": "ChatGPT, Claude, Gemini: semua bisa.",
+   "caption": "SEMUA OBROLAN AI",
+   "visual": {
+    "kind": "logos",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
+   "say": "AI tidak membaca kata. Ia membaca potongan.",
+   "sub": "AI tidak membaca kata. Ia membaca potongan.",
+   "caption": "KATA → POTONGAN",
+   "visual": {
+    "pieces": [
+     "AI",
+     "mem",
+     "baca",
+     "potong",
+     "an"
+    ],
+    "text": "AI membaca potongan",
+    "tool": "ILLUSTRATIVE SPLIT"
+   }
+  },
+  {
+   "say": "Potongan, seperti balok LEGO.",
+   "sub": "Potongan, seperti balok LEGO.",
+   "caption": "SEPERTI BALOK LEGO",
+   "visual": {
+    "words": [
+     "potong",
+     "an",
+     "balok",
+     "-balok"
+    ],
+    "label": "POTONGAN (CONTOH)"
+   }
+  },
+  {
+   "say": "Tiap potongan adalah token yang ditagih.",
+   "sub": "Tiap potongan adalah token yang ditagih.",
+   "caption": "TOKEN = SATU POTONGAN",
+   "visual": {
+    "value": "TOKEN",
+    "label": "satu potongan teks"
+   }
+  },
+  {
+   "say": "Tiap token adalah angka.",
+   "sub": "Tiap token adalah angka.",
+   "caption": "POTONGAN → ANGKA",
+   "visual": {
+    "kind": "equation",
+    "label": "model hanya melihat angka",
+    "terms": [
+     {
+      "t": "token",
+      "s": "potongan"
+     },
+     "→",
+     {
+      "t": "ID",
+      "s": "angka"
+     }
+    ]
+   },
+   "src": "https://aistudio.google.com/docs/tokens"
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "say": "Claude Sonnet 5.5: 2 dolar per juta token input.",
+   "caption": "HARGA INPUT",
+   "visual": {
+    "terms": [
+     {
+      "t": "1 juta token",
+      "s": "input"
+     },
+     "=",
+     {
+      "t": "$2",
+      "s": "biaya"
+     }
+    ]
+   },
+   "sub": "Claude Sonnet 5.5: 2 dolar per juta token input."
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "say": "Output: 10 dolar per juta token.",
+   "caption": "HARGA PER JUTA",
+   "visual": {
+    "log": false,
+    "items": [
+     {
+      "label": "Input",
+      "value": 2,
+      "text": "$2"
+     },
+     {
+      "label": "Output",
+      "value": 10,
+      "text": "$10"
+     }
+    ]
+   },
+   "sub": "Output: 10 dolar per juta token."
+  },
+  {
+   "say": "Anda mengetik token; AI menjawab.",
+   "sub": "Anda mengetik token; AI menjawab.",
+   "caption": "ANDA → TOKEN → JAWABAN",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "Anda ketik"
+     },
+     {
+      "icon": "tokens",
+      "label": "Token"
+     },
+     {
+      "icon": "brain",
+      "label": "AI berpikir"
+     },
+     {
+      "icon": "file",
+      "label": "Jawaban"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ia menebak token berikutnya.",
+   "sub": "Ia menebak token berikutnya.",
+   "caption": "MENEBAK TOKEN BERIKUTNYA",
+   "visual": {
+    "in": "TOKEN MASUK",
+    "out": "TOKEN BERIKUT"
+   }
+  },
+  {
+   "say": "Bayangkan meja: jendela konteks.",
+   "sub": "Bayangkan meja: jendela konteks.",
+   "caption": "MEJA KERJA AI",
+   "visual": {
+    "label": "MEJA",
+    "segments": [
+     {
+      "label": "Aturan Anda",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "Obrolan sejauh ini",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "Anggap 1,000 token output: hanya 1 sen.",
+   "caption": "ASUMSI: 1,000 TOKEN",
+   "visual": {
+    "value": "$0.01",
+    "label": "untuk 1,000 token output"
+   },
+   "sub": "Anggap 1,000 token output: hanya 1 sen."
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Anthropic: input dan output berbagi jendela.",
+   "sub": "Anthropic: input dan output berbagi jendela.",
+   "caption": "DOKUMEN ASLI: SATU JENDELA"
+  },
+  {
+   "say": "Pesan, file, dan jawaban ada di sana.",
+   "sub": "Pesan, file, dan jawaban ada di sana.",
+   "caption": "ISI DI ATAS MEJA",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "Pesan Anda"
+     },
+     {
+      "icon": "doc",
+      "label": "File tempelan"
+     },
+     {
+      "icon": "bolt",
+      "label": "Jawaban panjang"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Obrolan membesar dan dikirim ulang.",
+   "sub": "Obrolan membesar dan dikirim ulang.",
+   "caption": "MEJA MAKIN PENUH",
+   "visual": {
+    "items": [
+     {
+      "t": "Pagi",
+      "label": "Aturan dan salam"
+     },
+     {
+      "t": "Siang",
+      "label": "File ditempel"
+     },
+     {
+      "t": "Malam",
+      "label": "Meja hampir penuh"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Misal 10 tambah 42 tambah 10: 62% terpakai.",
+   "sub": "Misal 10 tambah 42 tambah 10: 62% terpakai.",
+   "caption": "ASUMSI: 62% TERPAKAI",
+   "visual": {
+    "label": "MEJA (ASUMSI)",
+    "segments": [
+     {
+      "label": "Aturan",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "Obrolan lama",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "Hal baru",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Lalu suatu hari, meja penuh.",
+   "sub": "Lalu suatu hari, meja penuh.",
+   "caption": "MEJA PENUH",
+   "visual": {
+    "label": "TAK ADA RUANG"
+   }
+  },
+  {
+   "say": "Aplikasi bisa memotong pesan lama.",
+   "sub": "Aplikasi bisa memotong pesan lama.",
+   "caption": "PESAN LAMA KELUAR DULU",
+   "visual": {
+    "label": "MEJA",
+    "drop_label": "HILANG",
+    "segments": [
+     {
+      "label": "Terlama",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "Lebih baru",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "AI tidak bisa melihatnya lagi.",
+   "sub": "AI tidak bisa melihatnya lagi.",
+   "caption": "BUKAN DIABAIKAN. HILANG.",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/project",
+    "prompt": "Apa yang pertama saya minta?",
+    "events": [
+     {
+      "say": "Ilustrasi: maaf, pesan itu tak terlihat lagi."
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   }
+  },
+  {
+   "say": "Bukan malas. Hanya kehabisan ruang.",
+   "sub": "Bukan malas. Hanya kehabisan ruang.",
+   "caption": "MITOS VS FAKTA",
+   "visual": {
+    "myth": "AI jadi malas",
+    "fact": "Meja kehabisan ruang",
+    "myth_label": "MITOS",
+    "fact_label": "FAKTA"
+   }
+  },
+  {
+   "say": "Cara mengatasinya? Tiga tips.",
+   "sub": "Cara mengatasinya? Tiga tips.",
+   "caption": "CARA MENGATASI?",
+   "visual": {
+    "text": "Lalu cara mengatasinya?"
+   }
+  },
+  {
+   "say": "Tip satu: obrolan baru tiap tugas.",
+   "sub": "Tip satu: obrolan baru tiap tugas.",
+   "visual": {
+    "title": "Satu obrolan, satu tugas",
+    "text": "Obrolan baru, meja kosong."
+   }
+  },
+  {
+   "say": "Obrolan baru: meja bersih, token sedikit.",
+   "sub": "Obrolan baru: meja bersih, token sedikit.",
+   "caption": "PENUH → BERSIH",
+   "visual": {
+    "before": {
+     "label": "SEBELUM",
+     "text": "Satu obrolan raksasa. Meja sesak."
+    },
+    "after": {
+     "label": "SESUDAH",
+     "text": "Obrolan baru. Meja bersih."
+    }
+   }
+  },
+  {
+   "say": "Tip dua: minta ringkasan.",
+   "sub": "Tip dua: minta ringkasan.",
+   "caption": "TIP DUA: RINGKAS",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "Ringkas obrolan ini jadi poin utama."
+     },
+     {
+      "who": "ai",
+      "text": "Tujuan, keputusan, file, tugas tersisa, langkah lanjut."
+     },
+     {
+      "who": "user",
+      "text": "Bagus. Saya buka obrolan baru."
+     }
+    ]
+   }
+  },
+  {
+   "say": "Tempel ke obrolan baru.",
+   "sub": "Tempel ke obrolan baru.",
+   "caption": "PINDAH KE CHAT BARU",
+   "visual": {
+    "title": "TRIKNYA",
+    "nodes": [
+     "Obrolan panjang",
+     "Minta ringkasan",
+     "Obrolan baru",
+     "Tempel ringkasan"
+    ]
+   }
+  },
+  {
+   "say": "Tip tiga: tanya singkat dan jelas.",
+   "sub": "Tip tiga: tanya singkat dan jelas.",
+   "caption": "TIP TIGA: SINGKAT DAN JELAS",
+   "visual": {
+    "lines": [
+     "# panjang dan kabur",
+     "\"Bisakah mungkin lihat kode saya dan",
+     "beri tahu pendapat umum Anda?\"",
+     "# singkat dan jelas",
+     "\"Cari bug di login.py.\""
+    ]
+   }
+  },
+  {
+   "say": "Jebakan umum: prompt panjang dan kabur.",
+   "sub": "Jebakan umum: prompt panjang dan kabur.",
+   "caption": "SINGKAT DAN JELAS MENANG",
+   "visual": {
+    "a": {
+     "title": "Panjang dan kabur",
+     "items": [
+      "Boros token",
+      "Jawaban melantur",
+      "Lebih lambat"
+     ]
+    },
+    "b": {
+     "title": "Singkat dan jelas",
+     "items": [
+      "Token lebih sedikit",
+      "Jawaban fokus",
+      "Lebih cepat"
+     ]
+    }
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "Di Claude Sonnet 5.5, output 5 kali harga input.",
+   "sub": "Di Claude Sonnet 5.5, output 5 kali harga input.",
+   "caption": "OUTPUT 5× HARGA INPUT",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "Output: $10"
+     },
+     {
+      "icon": "dollar",
+      "label": "Input: $2"
+     },
+     {
+      "icon": "doc",
+      "label": "per 1 juta token"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ringkasan: AI membaca token; jendela penuh membuang bagian lama.",
+   "sub": "Ringkasan: AI membaca token; jendela penuh membuang bagian lama.",
+   "visual": {
+    "title": "RINGKASAN",
+    "items": [
+     "AI membaca token",
+     "Jendela ibarat meja",
+     "Penuh: yang lama jatuh",
+     "Obrolan baru, ringkasan, singkat"
+    ]
+   }
+  },
+  {
+   "say": "Sumber: dokumentasi Anthropic dan Google.",
+   "sub": "Sumber: dokumentasi Anthropic dan Google.",
+   "caption": "SUMBER",
+   "visual": {
+    "title": "DOKUMEN UTAMA"
+   },
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "say": "Jadi kenapa AI lupa aturan Anda? Jendela penuh, bukan malas.",
+   "sub": "Jadi kenapa AI lupa aturan Anda? Jendela penuh, bukan malas.",
+   "caption": "LUPA: JENDELA PENUH",
+   "visual": {
+    "text": "AI lupa aturan saat jendela penuh."
+   }
+  },
+  {
+   "say": "Coba sekarang: buka obrolan baru tiap tugas.",
+   "sub": "Coba sekarang: buka obrolan baru tiap tugas.",
+   "visual": {
+    "title": "COBA SEKARANG",
+    "hint": "Buka obrolan baru untuk tugas berikutnya!",
+    "buttons": [
+     "Suka",
+     "Komentar",
+     "Ikuti"
+    ]
+   }
+  }
+ ],
+ "native_review": false
+}

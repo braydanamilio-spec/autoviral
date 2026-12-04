@@ -1,0 +1,213 @@
+{
+ "outro": {
+  "takeaway": "同じ冒頭は約10%で再利用。",
+  "action": "変わる部分は最後に置く。",
+  "next": "RAG: AIに文書を読ませる"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第2回",
+ "title": "AIの料金を下げるには？（プロンプトキャッシュ）",
+ "steps": [
+  "問題",
+  "キャッシュ",
+  "料金",
+  "使い方"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "同じプロンプトが",
+    "なぜ90%安い？"
+   ],
+   "say": "同じプロンプト。なぜ90%安い？",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "待って！",
+   "sub": "定価を二度払わない",
+   "say": "待って！同じ文章に定価を二度払わないで。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100%",
+   "label": "毎回まるごと再送",
+   "sub": "全体がまた課金される",
+   "say": "会話のたびに、プロンプト全体が再送され課金されます。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "color": "red",
+   "label": "まったく変わらない部分",
+   "sub": "指示・文書・履歴は同じ",
+   "say": "その多くは変わりません。指示、文書、履歴です。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "value": "繰り返し"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "キャッシュ",
+   "label": "同じ冒頭を保存",
+   "sub": "最初のトークンから一致が必要",
+   "say": "キャッシュは冒頭を保存します。次回ぴったり一致すれば、安く読み出せます。",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "一語変わったら？",
+   "sub": "よくある間違い",
+   "say": "でも冒頭の一語が変わったら？よくある間違いです。"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "layer": "expert",
+   "color": "red",
+   "label": "キャッシュミス",
+   "sub": "冒頭が変わると後ろは再処理",
+   "say": "キャッシュミスです。冒頭のトークンが変わると、それ以降はすべて再処理されます。",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "value": "MISS"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Anthropic では、多くのモデルで読み出しは入力料金の10%。書き込みは25%増し。保持は標準で5分です。",
+   "sub": "多くは読み10%、書き+25%",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "shot": {
+    "id": "ep2-caching-pricing-docs"
+   },
+   "caption": "読み ×0.1 · 書き ×1.25"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "200K → 31.5K",
+   "label": "1万トークン × 20問",
+   "sub": "冒頭部分は約84%減",
+   "say": "例えば冒頭1万トークンで、5分間に20問。キャッシュなしは20万単位。ありは31500で、約84%減です。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "コツ3つ",
+   "items": [
+    "固定部分は先頭",
+    "変わる部分は最後",
+    "キャッシュ量を測る"
+   ],
+   "sub": "コツ1: 固定部分は先頭",
+   "say": "コツ1。固定部分はプロンプトの先頭に置きます。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "コツ3つ",
+   "items": [
+    "固定部分は先頭",
+    "変わる部分は最後",
+    "キャッシュ量を測る"
+   ],
+   "sub": "コツ2: 日付と質問は最後",
+   "say": "コツ2。日付と新しい質問は最後に置きます。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "コツ3。応答に出るキャッシュ済みトークンを測ります。",
+   "sub": "コツ3: キャッシュ量を測る",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "caption": "例: cache_read を測る",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/app",
+    "lines": [
+     {
+      "cmd": "jq .usage response.json"
+     },
+     {
+      "out": "{"
+     },
+     {
+      "out": "  \"input_tokens\": 50,"
+     },
+     {
+      "out": "  \"cache_read_input_tokens\": 10000,"
+     },
+     {
+      "out": "  \"output_tokens\": 120"
+     },
+     {
+      "out": "}"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "毎回再送される",
+    "冒頭をキャッシュ",
+    "読みは約10%",
+    "先頭から一致"
+   ],
+   "sub": "まとめ",
+   "say": "まとめると、固定の冒頭をキャッシュすれば読みは約10%。先頭からの一致が条件です。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "日付をプロンプトの最後へ",
+   "sub": "次回: RAGで文書を読む",
+   "say": "なぜ90%安い？ 同じプロンプト。冒頭がキャッシュから読まれるからです。変わる部分を最後に移して試してください。次回はRAGです。"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容は2026-12-04にリンク先の情報源で確認しました。仮定の数値と出力例はイメージです。",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Anthropic: 5-minute write 1.25x, read 0.1x on most models (lower on some); 5-minute default lifetime; usage reports cache-read tokens"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "OpenAI: caching matches the start of the prompt"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Each turn sends the full previous history as input"
+  }
+ ],
+ "native_review": false
+}

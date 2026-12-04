@@ -1,0 +1,269 @@
+{
+ "outro": {
+  "takeaway": "各ステップ95% → 10ステップ後は約60%。",
+  "action": "小さなエージェントを上限5回で試す。",
+  "next": "プロンプトキャッシュで安く"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第4回",
+ "title": "AIエージェントとは？ループと60%の落とし穴",
+ "steps": [
+  "チャットボット",
+  "エージェント",
+  "ループ",
+  "注意点"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1ステップの正解率95%。",
+    "10ステップ後は？"
+   ],
+   "say": "1ステップの正解率95%。 10ステップ後は？",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "≈ 60%",
+   "sub": "各ステップが独立なら",
+   "say": "各ステップが独立なら、約60%だけです。",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "返事1回",
+   "label": "聞くと答える",
+   "sub": "人が毎回指示する",
+   "say": "チャットボットは一度に返事を一つ。毎回、人が指示します。",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "エージェントは目標を受け、次の手を選び、ツールを呼びます。",
+   "sub": "次の手を選びツールを呼ぶ",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents",
+   "caption": "例: ツールを呼ぶ",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/shop",
+    "prompt": "失敗する価格テストを直して",
+    "events": [
+     {
+      "tool": "Read",
+      "arg": "tests/test_price.py",
+      "result": "42行を読み込み"
+     },
+     {
+      "tool": "Bash",
+      "arg": "pytest -q",
+      "result": "失敗1件、成功17件"
+     },
+     {
+      "tool": "Update",
+      "arg": "src/price.py",
+      "result": "src/price.py: 追加1、削除1",
+      "diff": [
+       [
+        12,
+        "-",
+        "return total * 1.1"
+       ],
+       [
+        12,
+        "+",
+        "return round(total * 1.1, 2)"
+       ]
+      ]
+     },
+     {
+      "say": "修正完了。18件すべて成功。"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "ツールを実行するのは誰？",
+   "sub": "よくある勘違い",
+   "say": "では、ツールを自分で実行する？自作ツールなら、いいえ。"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "ループ",
+   "label": "考える、依頼、結果を読む",
+   "sub": "実行するのはあなたのコード",
+   "say": "モデルはツール呼び出しを依頼するだけ。コードが実行して結果を返し、繰り返します。",
+   "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "0.95^10 ≈ 60%",
+   "label": "各ステップ95%と仮定",
+   "sub": "20ステップ: 約36%",
+   "say": "計算すると、0.95の10乗は約60%。20ステップでは約36%です。",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "コストも増えます。 Anthropic によると、複数エージェントのトークンはチャットの約15倍です。",
+   "sub": "Anthropic のデータ: トークン比",
+   "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "caption": "トークン: 約15倍",
+   "tone": "orange",
+   "visual": {
+    "kind": "bars",
+    "unit": "×",
+    "items": [
+     {
+      "label": "チャット",
+      "value": 1,
+      "color": "cyan"
+     },
+     {
+      "label": "1エージェント",
+      "value": 4,
+      "color": "yellow"
+     },
+     {
+      "label": "複数エージェント",
+      "value": 15,
+      "color": "orange"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "color": "red",
+   "label": "落とし穴: 指示の注入",
+   "sub": "Webやメールに指示が潜む",
+   "say": "最も怖い落とし穴は指示の注入です。Webやメールに隠れた指示に、モデルが従うことがあります。",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "value": "LLM01"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "安全のコツ3つ",
+   "items": [
+    "ループに上限",
+    "権限は最小限",
+    "重大操作は人が承認"
+   ],
+   "sub": "コツ1: ループに上限",
+   "say": "コツ1。ループの回数には必ず上限を。",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "安全のコツ3つ",
+   "items": [
+    "ループに上限",
+    "権限は最小限",
+    "重大操作は人が承認"
+   ],
+   "sub": "コツ2: 権限は最小限",
+   "say": "コツ2。与える権限は必要最小限に。",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "安全のコツ3つ",
+   "items": [
+    "ループに上限",
+    "権限は最小限",
+    "重大操作は人が承認"
+   ],
+   "sub": "コツ3: 戻せない操作は人が承認",
+   "say": "コツ3。元に戻せない操作は人が承認します。",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "仕組みはループ",
+    "実行は自分のコード",
+    "95%を10回で60%",
+    "上限と確認"
+   ],
+   "sub": "まとめ",
+   "say": "まとめると、仕組みはループ。実行は自分のコードで、ミスはステップごとに積み重なります。",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "つまり1ステップ95%の正解率は、10ステップ後に60%になり得ます。上限5回の小さなエージェントを試してください。次回はプロンプトキャッシュで節約。",
+   "sub": "次回: プロンプトキャッシュ",
+   "src": "https://code.claude.com/docs/en/cli-reference",
+   "caption": "試してみる: 上限5回",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/shop",
+    "lines": [
+     {
+      "cmd": "claude -p \"失敗するテストを直して\" --max-turns 5"
+     }
+    ]
+   }
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容は2026-12-04にリンク先の情報源で確認しました。仮定の数値と出力例はイメージです。",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Agents direct their own process and tool use; autonomy brings higher cost and compounding errors; set stopping conditions"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "For client tools the model returns a tool request, your code runs it and returns the result"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Agents typically use about 4x more tokens than chats, multi-agent systems about 15x"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Prompt injection is LLM01; least privilege and human approval"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "verified": "2026-12-04",
+   "claim": "--max-turns limits agentic turns in print mode"
+  }
+ ],
+ "native_review": false
+}

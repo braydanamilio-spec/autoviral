@@ -1,0 +1,269 @@
+{
+ "outro": {
+  "takeaway": "95% per langkah → sekitar 60% setelah 10 langkah.",
+  "action": "Coba agen kecil, maksimal 5 putaran.",
+  "next": "Prompt caching: agen lebih murah"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 4",
+ "title": "Apa itu agen AI? Putaran dan jebakan 60%",
+ "steps": [
+  "CHATBOT",
+  "AGEN",
+  "PUTARAN",
+  "WASPADA"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "95% benar per langkah.",
+    "Setelah 10 langkah?"
+   ],
+   "say": "95% benar per langkah. Setelah 10 langkah?",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "≈ 60%",
+   "sub": "jika tiap langkah independen",
+   "say": "Hanya sekitar 60%, jika tiap langkah independen.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 balasan",
+   "label": "Anda bertanya, ia menjawab",
+   "sub": "Chatbot: Anda memandu tiap langkah",
+   "say": "Chatbot memberi satu balasan setiap kali. Anda memandu tiap langkah.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Agen menerima tujuan, memilih langkah, lalu memanggil alat.",
+   "sub": "Memilih langkah dan memanggil alat",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents",
+   "caption": "ILUSTRASI: AGEN MEMANGGIL ALAT",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/shop",
+    "prompt": "perbaiki tes harga yang gagal",
+    "events": [
+     {
+      "tool": "Read",
+      "arg": "tests/test_price.py",
+      "result": "42 baris dibaca"
+     },
+     {
+      "tool": "Bash",
+      "arg": "pytest -q",
+      "result": "1 gagal, 17 lulus"
+     },
+     {
+      "tool": "Update",
+      "arg": "src/price.py",
+      "result": "src/price.py: 1 baris ditambah, 1 dihapus",
+      "diff": [
+       [
+        12,
+        "-",
+        "return total * 1.1"
+       ],
+       [
+        12,
+        "+",
+        "return round(total * 1.1, 2)"
+       ]
+      ]
+     },
+     {
+      "say": "Beres. Ke-18 tes lulus."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "APAKAH AGEN MENJALANKAN ALAT?",
+   "sub": "Salah paham yang umum",
+   "say": "Tapi apakah ia menjalankan alat sendiri? Untuk alat Anda, tidak."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "LOOP",
+   "label": "berpikir, minta alat, baca hasil",
+   "sub": "Kode Anda yang menjalankan",
+   "say": "Model hanya meminta pemanggilan alat. Kode Anda menjalankannya dan mengirim hasil. Lalu berulang.",
+   "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "0.95^10 ≈ 60%",
+   "label": "asumsi tiap langkah 95% benar",
+   "sub": "20 langkah: hanya sekitar 36%",
+   "say": "Hitung cepat: 0.95 pangkat 10 sekitar 60%. Pada 20 langkah, hanya 36%.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Biaya ikut naik. Menurut Anthropic, sistem multi-agen memakai sekitar 15 kali token obrolan.",
+   "sub": "Data Anthropic: token vs obrolan",
+   "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "caption": "TOKEN LEBIH BANYAK: ≈ 15×",
+   "tone": "orange",
+   "visual": {
+    "kind": "bars",
+    "unit": "×",
+    "items": [
+     {
+      "label": "Obrolan",
+      "value": 1,
+      "color": "cyan"
+     },
+     {
+      "label": "1 agen",
+      "value": 4,
+      "color": "yellow"
+     },
+     {
+      "label": "Multi-agen",
+      "value": 15,
+      "color": "orange"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "color": "red",
+   "label": "JEBAKAN: PROMPT INJECTION",
+   "sub": "Halaman web dan email bisa menyembunyikan instruksi",
+   "say": "Jebakan terburuk adalah prompt injection: web atau email menyembunyikan instruksi. Model bisa menurutinya.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "value": "LLM01"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPS AMAN",
+   "items": [
+    "Batasi putaran",
+    "Hak akses minimum",
+    "Manusia menyetujui aksi besar"
+   ],
+   "sub": "Tip 1: batasi putaran",
+   "say": "Tip satu: selalu batasi jumlah putaran.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPS AMAN",
+   "items": [
+    "Batasi putaran",
+    "Hak akses minimum",
+    "Manusia menyetujui aksi besar"
+   ],
+   "sub": "Tip 2: hak akses minimum",
+   "say": "Tip dua: beri hanya hak akses minimum yang perlu.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 TIPS AMAN",
+   "items": [
+    "Batasi putaran",
+    "Hak akses minimum",
+    "Manusia menyetujui aksi besar"
+   ],
+   "sub": "Tip 3: manusia menyetujui yang permanen",
+   "say": "Tip tiga: manusia menyetujui apa pun yang tidak bisa dibatalkan.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Ini sebuah putaran",
+    "Kode Anda menjalankan alat",
+    "95% per langkah, 10 langkah: 60%",
+    "Batasi dan periksa"
+   ],
+   "sub": "Ringkasan",
+   "say": "Ringkasnya: ini putaran, kode Anda menjalankan alat, dan kesalahan menumpuk tiap langkah.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "Jadi 95% benar per langkah bisa jadi 60% setelah 10 langkah. Coba sekarang agen kecil dengan maksimal 5 putaran. Berikutnya: prompt caching, lebih murah.",
+   "sub": "Berikutnya: prompt caching",
+   "src": "https://code.claude.com/docs/en/cli-reference",
+   "caption": "COBA: MAKSIMAL 5 PUTARAN",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/shop",
+    "lines": [
+     {
+      "cmd": "claude -p \"perbaiki tes yang gagal\" --max-turns 5"
+     }
+    ]
+   }
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut pada 2026-12-04. Angka asumsi dan contoh keluaran hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Agents direct their own process and tool use; autonomy brings higher cost and compounding errors; set stopping conditions"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "For client tools the model returns a tool request, your code runs it and returns the result"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Agents typically use about 4x more tokens than chats, multi-agent systems about 15x"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Prompt injection is LLM01; least privilege and human approval"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "verified": "2026-12-04",
+   "claim": "--max-turns limits agentic turns in print mode"
+  }
+ ],
+ "native_review": false
+}

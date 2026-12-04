@@ -1,0 +1,213 @@
+{
+ "outro": {
+  "takeaway": "एक जैसी शुरुआत: लगभग 10% पर पढ़ी जाती है।",
+  "action": "बदलने वाले हिस्से आखिर में रखें।",
+  "next": "RAG: AI आपके दस्तावेज़ पढ़े"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 2",
+ "title": "AI पर कम खर्च कैसे करें? (प्रॉम्प्ट कैशिंग)",
+ "steps": [
+  "समस्या",
+  "कैश",
+  "कीमत",
+  "कैसे इस्तेमाल करें"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "वही प्रॉम्प्ट,",
+    "90% सस्ता क्यों?"
+   ],
+   "say": "वही प्रॉम्प्ट। फिर 90% सस्ता क्यों?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "रुकिए!",
+   "sub": "पूरी कीमत दो बार न दें",
+   "say": "रुकिए! एक ही टेक्स्ट की पूरी कीमत दो बार न दें।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100%",
+   "label": "हर बार दोबारा भेजा जाता है",
+   "sub": "पूरे प्रॉम्प्ट का फिर बिल बनता है",
+   "say": "हर बार पूरा प्रॉम्प्ट दोबारा भेजा जाता है और उसका बिल बनता है।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "color": "red",
+   "label": "जो हिस्सा कभी नहीं बदलता",
+   "sub": "निर्देश, दस्तावेज़, इतिहास: जस के तस",
+   "say": "इसका बड़ा हिस्सा कभी नहीं बदलता: निर्देश, दस्तावेज़, इतिहास।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "value": "दोहराव"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "कैश",
+   "label": "एक जैसी शुरुआत रखता है",
+   "sub": "पहले टोकन से मेल ज़रूरी",
+   "say": "कैश प्रॉम्प्ट की शुरुआत रखता है। अगली बार हूबहू मिले, तो सस्ते में पढ़ी जाती है।",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "अगर एक शब्द बदल जाए?",
+   "sub": "एक आम गलती",
+   "say": "लेकिन शुरुआत का एक शब्द बदल जाए तो? यह आम गलती है।"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "layer": "expert",
+   "color": "red",
+   "label": "कैश मिस",
+   "sub": "शुरू का एक टोकन बदला: आगे सब दोबारा",
+   "say": "कैश मिस। शुरुआत का एक टोकन बदलें, तो उसके बाद सब दोबारा प्रोसेस होता है।",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "value": "MISS"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Anthropic पर ज़्यादातर मॉडल में कैश पढ़ना इनपुट कीमत का 10% है। लिखना 25% महँगा है। यह सामान्यतः 5 मिनट टिकता है।",
+   "sub": "पढ़ना 10% (ज़्यादातर मॉडल), लिखना +25%",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "shot": {
+    "id": "ep2-caching-pricing-docs"
+   },
+   "caption": "कैश पढ़ना ×0.1 · लिखना ×1.25"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "200K → 31.5K",
+   "label": "10,000 टोकन × 20 सवाल",
+   "sub": "शुरुआती हिस्से पर लगभग 84% कम",
+   "say": "उदाहरण: 10,000 टोकन की शुरुआत और 5 मिनट में 20 सवाल। बिना कैश: 200,000 इकाई। कैश के साथ: 31,500, यानी 84% कम।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 टिप्स",
+   "items": [
+    "स्थिर हिस्से पहले",
+    "बदलते हिस्से आखिर में",
+    "कैश टोकन मापें"
+   ],
+   "sub": "टिप 1: स्थिर हिस्से पहले",
+   "say": "टिप एक: स्थिर हिस्से प्रॉम्प्ट की शुरुआत में रखें।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 टिप्स",
+   "items": [
+    "स्थिर हिस्से पहले",
+    "बदलते हिस्से आखिर में",
+    "कैश टोकन मापें"
+   ],
+   "sub": "टिप 2: तारीख और नया सवाल आखिर में",
+   "say": "टिप दो: तारीख और नया सवाल आखिर में रखें।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "टिप तीन: जवाब में बताए गए कैश टोकन मापें।",
+   "sub": "टिप 3: कैश टोकन मापें",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "caption": "उदाहरण: cache_read मापें",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/app",
+    "lines": [
+     {
+      "cmd": "jq .usage response.json"
+     },
+     {
+      "out": "{"
+     },
+     {
+      "out": "  \"input_tokens\": 50,"
+     },
+     {
+      "out": "  \"cache_read_input_tokens\": 10000,"
+     },
+     {
+      "out": "  \"output_tokens\": 120"
+     },
+     {
+      "out": "}"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "प्रॉम्प्ट दोबारा जाता है",
+    "शुरुआत कैश करें",
+    "पढ़ना: लगभग 10%",
+    "पहले टोकन से मेल"
+   ],
+   "sub": "सार",
+   "say": "सार: स्थिर शुरुआत कैश करें, पढ़ना लगभग 10% पड़ेगा, बशर्ते पहले टोकन से मेल हो।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "तारीख प्रॉम्प्ट के आखिर में ले जाएँ",
+   "sub": "अगला: RAG आपके दस्तावेज़ पढ़े",
+   "say": "तो 90% सस्ता क्यों? वही प्रॉम्प्ट की शुरुआत कैश से पढ़ी जाती है। अभी करें: बदलते हिस्से आखिर में रखें। अगला: RAG आपके दस्तावेज़ पढ़े।"
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य 2026-12-04 को दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े और नमूना आउटपुट केवल उदाहरण हैं।",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Anthropic: 5-minute write 1.25x, read 0.1x on most models (lower on some); 5-minute default lifetime; usage reports cache-read tokens"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "OpenAI: caching matches the start of the prompt"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Each turn sends the full previous history as input"
+  }
+ ],
+ "native_review": false
+}

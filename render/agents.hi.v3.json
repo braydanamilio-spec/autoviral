@@ -1,0 +1,269 @@
+{
+ "outro": {
+  "takeaway": "हर कदम 95% → 10 कदम बाद लगभग 60%।",
+  "action": "छोटा एजेंट आज़माएँ, सीमा 5 लूप।",
+  "next": "प्रॉम्प्ट कैशिंग: सस्ते एजेंट"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 4",
+ "title": "AI एजेंट क्या है? लूप और 60% का जाल",
+ "steps": [
+  "चैटबॉट",
+  "एजेंट",
+  "लूप",
+  "सावधान"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "हर कदम 95% सही।",
+    "10 कदम बाद?"
+   ],
+   "say": "हर कदम 95% सही। 10 कदम बाद क्या?",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "≈ 60%",
+   "sub": "अगर कदम स्वतंत्र हों",
+   "say": "सिर्फ़ लगभग 60%, अगर सभी कदम स्वतंत्र हों।",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 जवाब",
+   "label": "आप पूछें, वह जवाब दे",
+   "sub": "चैटबॉट: हर कदम आप चलाते हैं",
+   "say": "चैटबॉट एक बार में एक जवाब देता है। हर कदम आप चलाते हैं।",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "एजेंट को लक्ष्य मिलता है, वह अगला कदम चुनता है और टूल बुलाता है।",
+   "sub": "अगला कदम चुनता, टूल बुलाता है",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents",
+   "caption": "उदाहरण: एजेंट टूल बुलाता है",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/shop",
+    "prompt": "फ़ेल हो रहा प्राइस टेस्ट ठीक करो",
+    "events": [
+     {
+      "tool": "Read",
+      "arg": "tests/test_price.py",
+      "result": "42 पंक्तियाँ पढ़ीं"
+     },
+     {
+      "tool": "Bash",
+      "arg": "pytest -q",
+      "result": "1 फ़ेल, 17 पास"
+     },
+     {
+      "tool": "Update",
+      "arg": "src/price.py",
+      "result": "src/price.py: 1 पंक्ति जुड़ी, 1 हटी",
+      "diff": [
+       [
+        12,
+        "-",
+        "return total * 1.1"
+       ],
+       [
+        12,
+        "+",
+        "return round(total * 1.1, 2)"
+       ]
+      ]
+     },
+     {
+      "say": "ठीक हुआ। सभी 18 टेस्ट पास।"
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "क्या एजेंट खुद टूल चलाता है?",
+   "sub": "एक आम गलतफ़हमी",
+   "say": "लेकिन क्या वह टूल खुद चलाता है? आपके टूल के साथ, नहीं।"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "लूप",
+   "label": "सोचो, टूल माँगो, नतीजा पढ़ो",
+   "sub": "चलाने का काम आपका कोड करता है",
+   "say": "मॉडल सिर्फ़ टूल माँगता है। आपका कोड उसे चलाकर नतीजा लौटाता है। फिर लूप चलता है।",
+   "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "0.95^10 ≈ 60%",
+   "label": "मान लें हर कदम 95% सही",
+   "sub": "20 कदम: सिर्फ़ लगभग 36%",
+   "say": "झटपट हिसाब: 0.95 की घात 10 लगभग 60% है। 20 कदम पर सिर्फ़ 36%।",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "लागत भी बढ़ती है। Anthropic के अनुसार मल्टी-एजेंट सिस्टम चैट से लगभग 15 गुना टोकन लेते हैं।",
+   "sub": "Anthropic का डेटा: टोकन बनाम चैट",
+   "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "caption": "ज़्यादा टोकन: ≈ 15×",
+   "tone": "orange",
+   "visual": {
+    "kind": "bars",
+    "unit": "×",
+    "items": [
+     {
+      "label": "चैट",
+      "value": 1,
+      "color": "cyan"
+     },
+     {
+      "label": "1 एजेंट",
+      "value": 4,
+      "color": "yellow"
+     },
+     {
+      "label": "मल्टी-एजेंट",
+      "value": 15,
+      "color": "orange"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "color": "red",
+   "label": "जाल: प्रॉम्प्ट इंजेक्शन",
+   "sub": "वेब पेज और ईमेल में निर्देश छिपे हो सकते हैं",
+   "say": "सबसे खतरनाक जाल प्रॉम्प्ट इंजेक्शन है। वेब पेज या ईमेल में निर्देश छिपे होते हैं, मॉडल उन्हें मान सकता है।",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "value": "LLM01"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 सुरक्षा टिप्स",
+   "items": [
+    "लूप की सीमा रखें",
+    "कम से कम अधिकार",
+    "बड़े काम पर इंसान की मंज़ूरी"
+   ],
+   "sub": "टिप 1: लूप की सीमा",
+   "say": "टिप एक: लूप की सीमा हमेशा रखें।",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 सुरक्षा टिप्स",
+   "items": [
+    "लूप की सीमा रखें",
+    "कम से कम अधिकार",
+    "बड़े काम पर इंसान की मंज़ूरी"
+   ],
+   "sub": "टिप 2: कम से कम अधिकार",
+   "say": "टिप दो: ज़रूरत भर के कम से कम अधिकार दें।",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 सुरक्षा टिप्स",
+   "items": [
+    "लूप की सीमा रखें",
+    "कम से कम अधिकार",
+    "बड़े काम पर इंसान की मंज़ूरी"
+   ],
+   "sub": "टिप 3: पलट न सकने वाले काम पर इंसान की मंज़ूरी",
+   "say": "टिप तीन: जो पलटा न जा सके, उसे इंसान मंज़ूर करे।",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "यह एक लूप है",
+    "टूल आपका कोड चलाता है",
+    "हर कदम 95%, 10 कदम: 60%",
+    "सीमा रखें और जाँचें"
+   ],
+   "sub": "सार",
+   "say": "सार: यह एक लूप है, टूल आपका कोड चलाता है, और गलतियाँ कदम-दर-कदम बढ़ती हैं।",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "तो हर कदम 95% सही, 10 कदम बाद 60% रह सकता है। अभी करें: 5 लूप सीमा वाला छोटा एजेंट। अगला: प्रॉम्प्ट कैशिंग से बचत।",
+   "sub": "अगला: प्रॉम्प्ट कैशिंग",
+   "src": "https://code.claude.com/docs/en/cli-reference",
+   "caption": "आज़माएँ: सीमा 5 लूप",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/shop",
+    "lines": [
+     {
+      "cmd": "claude -p \"फ़ेल टेस्ट ठीक करो\" --max-turns 5"
+     }
+    ]
+   }
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य 2026-12-04 को दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े और नमूना आउटपुट केवल उदाहरण हैं।",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Agents direct their own process and tool use; autonomy brings higher cost and compounding errors; set stopping conditions"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "For client tools the model returns a tool request, your code runs it and returns the result"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Agents typically use about 4x more tokens than chats, multi-agent systems about 15x"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Prompt injection is LLM01; least privilege and human approval"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "verified": "2026-12-04",
+   "claim": "--max-turns limits agentic turns in print mode"
+  }
+ ],
+ "native_review": false
+}

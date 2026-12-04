@@ -1,0 +1,269 @@
+{
+ "outro": {
+  "takeaway": "95% por paso → cerca de 60% tras 10 pasos.",
+  "action": "Prueba un agente pequeño: máximo 5 vueltas.",
+  "next": "Prompt caching: agentes más baratos"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 4",
+ "title": "¿Qué es un agente de IA? El bucle y la trampa del 60%",
+ "steps": [
+  "CHATBOT",
+  "AGENTE",
+  "EL BUCLE",
+  "CUIDADO"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "95% de acierto por paso.",
+    "¿Y tras 10 pasos?"
+   ],
+   "say": "95% de acierto por paso. ¿Y tras 10 pasos?",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "≈ 60%",
+   "sub": "si los pasos son independientes",
+   "say": "Apenas un 60%, si los pasos son independientes.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "1 respuesta",
+   "label": "tú preguntas, él responde",
+   "sub": "Chatbot: tú guías cada paso",
+   "say": "Un chatbot da una respuesta cada vez. Tú guías cada paso.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Un agente recibe un objetivo, elige el siguiente paso y llama herramientas.",
+   "sub": "Elige el siguiente paso y llama herramientas",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents",
+   "caption": "EJEMPLO: EL AGENTE LLAMA HERRAMIENTAS",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/shop",
+    "prompt": "arregla la prueba de precio que falla",
+    "events": [
+     {
+      "tool": "Read",
+      "arg": "tests/test_price.py",
+      "result": "42 líneas leídas"
+     },
+     {
+      "tool": "Bash",
+      "arg": "pytest -q",
+      "result": "1 fallida, 17 correctas"
+     },
+     {
+      "tool": "Update",
+      "arg": "src/price.py",
+      "result": "src/price.py: 1 línea añadida, 1 quitada",
+      "diff": [
+       [
+        12,
+        "-",
+        "return total * 1.1"
+       ],
+       [
+        12,
+        "+",
+        "return round(total * 1.1, 2)"
+       ]
+      ]
+     },
+     {
+      "say": "Listo. Las 18 pruebas pasan."
+     }
+    ]
+   }
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "¿EL AGENTE EJECUTA LAS HERRAMIENTAS?",
+   "sub": "Una confusión común",
+   "say": "Pero ¿ejecuta él las herramientas? Con las tuyas, no."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "BUCLE",
+   "label": "piensa, pide herramienta, lee el resultado",
+   "sub": "Tu código es el que ejecuta",
+   "say": "El modelo solo pide la herramienta. Tu código la ejecuta y devuelve el resultado. Y se repite.",
+   "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "0.95^10 ≈ 60%",
+   "label": "supone 95% de acierto por paso",
+   "sub": "20 pasos: solo cerca de 36%",
+   "say": "Cálculo rápido: 0.95 elevado a 10 es cerca de 60%. Con 20 pasos, solo 36%.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "El costo también sube. Según Anthropic, los sistemas multiagente usan unas 15 veces más tokens que el chat.",
+   "sub": "Datos de Anthropic: tokens vs chat",
+   "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "caption": "MÁS TOKENS: ≈ 15×",
+   "tone": "orange",
+   "visual": {
+    "kind": "bars",
+    "unit": "×",
+    "items": [
+     {
+      "label": "Chat",
+      "value": 1,
+      "color": "cyan"
+     },
+     {
+      "label": "1 agente",
+      "value": 4,
+      "color": "yellow"
+     },
+     {
+      "label": "Multiagente",
+      "value": 15,
+      "color": "orange"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "color": "red",
+   "label": "TRAMPA: PROMPT INJECTION",
+   "sub": "Webs y correos pueden ocultar órdenes",
+   "say": "La peor trampa es la inyección de prompts: una web o un correo oculta órdenes. El modelo puede obedecerlas.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "value": "LLM01"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 CONSEJOS DE SEGURIDAD",
+   "items": [
+    "Limita las vueltas",
+    "Mínimo privilegio",
+    "Un humano aprueba lo grave"
+   ],
+   "sub": "Consejo 1: limita las vueltas",
+   "say": "Consejo uno: limita siempre las vueltas.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 CONSEJOS DE SEGURIDAD",
+   "items": [
+    "Limita las vueltas",
+    "Mínimo privilegio",
+    "Un humano aprueba lo grave"
+   ],
+   "sub": "Consejo 2: mínimo privilegio",
+   "say": "Consejo dos: da solo el mínimo privilegio necesario.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 3,
+   "title": "3 CONSEJOS DE SEGURIDAD",
+   "items": [
+    "Limita las vueltas",
+    "Mínimo privilegio",
+    "Un humano aprueba lo grave"
+   ],
+   "sub": "Consejo 3: lo irreversible lo aprueba un humano",
+   "say": "Consejo tres: un humano aprueba lo que no se puede deshacer.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Es un bucle",
+    "Tu código ejecuta las herramientas",
+    "95% por paso, 10 pasos: 60%",
+    "Limítalo y revísalo"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: es un bucle, tu código ejecuta las herramientas y los errores se acumulan.",
+   "src": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "Así, 95% de acierto por paso puede ser 60% tras 10 pasos. Prueba ya un agente pequeño con 5 vueltas máximo. Siguiente: prompt caching, más barato.",
+   "sub": "Siguiente: prompt caching",
+   "src": "https://code.claude.com/docs/en/cli-reference",
+   "caption": "PRUEBA: MÁXIMO 5 VUELTAS",
+   "tone": "yellow",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/shop",
+    "lines": [
+     {
+      "cmd": "claude -p \"arregla la prueba que falla\" --max-turns 5"
+     }
+    ]
+   }
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este video usa una voz sintética generada por IA e imágenes creadas con código; los datos se comprobaron en las fuentes enlazadas el 2026-12-04. Las cifras supuestas y las salidas de ejemplo son ilustrativas.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Agents direct their own process and tool use; autonomy brings higher cost and compounding errors; set stopping conditions"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "For client tools the model returns a tool request, your code runs it and returns the result"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Agents typically use about 4x more tokens than chats, multi-agent systems about 15x"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Prompt injection is LLM01; least privilege and human approval"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "verified": "2026-12-04",
+   "claim": "--max-turns limits agentic turns in print mode"
+  }
+ ],
+ "native_review": false
+}

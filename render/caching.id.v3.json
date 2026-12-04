@@ -1,0 +1,213 @@
+{
+ "outro": {
+  "takeaway": "Awal identik: dibaca ulang sekitar 10%.",
+  "action": "Pindahkan bagian yang berubah ke akhir.",
+  "next": "RAG: AI membaca dokumen Anda"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 2",
+ "title": "Cara bayar AI lebih murah? (Prompt caching)",
+ "steps": [
+  "MASALAHNYA",
+  "CACHE",
+  "HARGA",
+  "CARA PAKAI"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Prompt yang sama,",
+    "kenapa 90% lebih murah?"
+   ],
+   "say": "Prompt yang sama. Kenapa 90% lebih murah?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "STOP!",
+   "sub": "jangan bayar penuh dua kali",
+   "say": "Stop! Jangan bayar penuh dua kali untuk teks yang sama.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "100%",
+   "label": "dikirim ulang tiap giliran",
+   "sub": "Seluruh prompt ditagih lagi",
+   "say": "Di tiap giliran obrolan, seluruh prompt dikirim ulang dan ditagih.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "color": "red",
+   "label": "bagian yang tidak pernah berubah",
+   "sub": "Instruksi, dokumen, riwayat: tetap",
+   "say": "Banyak bagian tidak pernah berubah: instruksi, dokumen, riwayat.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "value": "BERULANG"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CACHE",
+   "label": "menyimpan awal yang identik",
+   "sub": "Harus cocok sejak token pertama",
+   "say": "Cache menyimpan awal prompt. Jika lain kali cocok persis, dibaca ulang dengan murah.",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "BAGAIMANA JIKA SATU KATA BERUBAH?",
+   "sub": "Kesalahan umum",
+   "say": "Tapi bagaimana jika satu kata di awal berubah? Itu kesalahan umum."
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "layer": "expert",
+   "color": "red",
+   "label": "CACHE MISS",
+   "sub": "Satu token awal berubah: sisanya diulang",
+   "say": "Cache miss. Ubah satu token di awal, semua sesudahnya diproses ulang.",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "value": "MISS"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "Di Anthropic, membaca cache berharga 10% harga input pada kebanyakan model. Menulis lebih mahal 25%. Bawaannya bertahan 5 menit.",
+   "sub": "Baca 10% di banyak model, tulis +25%",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "shot": {
+    "id": "ep2-caching-pricing-docs"
+   },
+   "caption": "BACA CACHE ×0.1 · TULIS ×1.25"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "layer": "expert",
+   "value": "200K → 31.5K",
+   "label": "10,000 token × 20 pertanyaan",
+   "sub": "Sekitar 84% lebih hemat di awalan",
+   "say": "Contoh: awalan 10,000 token dan 20 pertanyaan dalam 5 menit. Tanpa cache: 200,000 unit. Dengan cache: 31,500, hemat 84%.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 TIPS",
+   "items": [
+    "Bagian tetap di awal",
+    "Bagian berubah di akhir",
+    "Ukur token dari cache"
+   ],
+   "sub": "Tip 1: bagian tetap di awal",
+   "say": "Tip satu: taruh bagian tetap di awal prompt.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 TIPS",
+   "items": [
+    "Bagian tetap di awal",
+    "Bagian berubah di akhir",
+    "Ukur token dari cache"
+   ],
+   "sub": "Tip 2: tanggal dan pertanyaan di akhir",
+   "say": "Tip dua: taruh tanggal dan pertanyaan baru di akhir.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "vis",
+   "step": 4,
+   "say": "Tip tiga: ukur token dari cache yang dilaporkan di respons.",
+   "sub": "Tip 3: ukur token dari cache",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "caption": "ILUSTRASI: UKUR cache_read",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~/app",
+    "lines": [
+     {
+      "cmd": "jq .usage response.json"
+     },
+     {
+      "out": "{"
+     },
+     {
+      "out": "  \"input_tokens\": 50,"
+     },
+     {
+      "out": "  \"cache_read_input_tokens\": 10000,"
+     },
+     {
+      "out": "  \"output_tokens\": 120"
+     },
+     {
+      "out": "}"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Prompt dikirim ulang",
+    "Cache bagian awal",
+    "Baca: sekitar 10%",
+    "Cocok sejak token pertama"
+   ],
+   "sub": "Ringkasan",
+   "say": "Ringkasnya: cache awalan tetap, biaya bacanya sekitar 10%, asalkan cocok sejak token pertama.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Pindahkan tanggal ke akhir prompt",
+   "sub": "Berikutnya: RAG membaca dokumen",
+   "say": "Jadi kenapa 90% lebih murah? Awal prompt yang sama dibaca dari cache. Coba hari ini: pindahkan bagian yang berubah ke akhir. Berikutnya: RAG membaca dokumen Anda."
+  }
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut pada 2026-12-04. Angka asumsi dan contoh keluaran hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Anthropic: 5-minute write 1.25x, read 0.1x on most models (lower on some); 5-minute default lifetime; usage reports cache-read tokens"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "OpenAI: caching matches the start of the prompt"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Each turn sends the full previous history as input"
+  }
+ ],
+ "native_review": false
+}

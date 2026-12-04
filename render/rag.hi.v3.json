@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "2,000 पन्ने: AI सिर्फ़ सही टुकड़े पढ़ता है।",
+  "action": "50 असली सवाल लिखें, हिट मापें।",
+  "next": "टोकन और आपका AI बिल"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 5",
+ "title": "AI 2,000 पन्ने कैसे पढ़ता है? (RAG)",
+ "steps": [
+  "समस्या",
+  "खोज",
+  "जवाब",
+  "सही तरीका"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य 2026-12-04 को दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े और नमूना आउटपुट केवल उदाहरण हैं।",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "The 2020 RAG paper: retrieve relevant passages, then generate"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Under 200,000 tokens (about 500 pages) include everything; 800-token chunks in the cost example; top 20; failures 5.7% to 2.9%, 1.9% with reranking"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Allowing the model to say it does not know reduces made-up answers"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "Embeddings turn text into vectors, ranked by cosine similarity"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "2,000 पन्ने?",
+    "AI कितने पढ़ता है?"
+   ],
+   "say": "2,000 पन्ने। AI कितने पढ़ता है?",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "रुकिए!",
+   "sub": "लगभग 20 टुकड़े: यही RAG है",
+   "say": "रुकिए! शायद सिर्फ़ 20 चुने हुए टुकड़े। यही RAG है।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "अनजान",
+   "label": "अंदरूनी दस्तावेज़ आम तौर पर ट्रेनिंग डेटा में नहीं होते",
+   "sub": "उसके पास ट्रेनिंग और प्रॉम्प्ट है",
+   "say": "मॉडल आम तौर पर आपके अंदरूनी दस्तावेज़ नहीं जानता।"
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "800K टोकन: 200K से ज़्यादा",
+   "sub": "माना: 400 टोकन/पन्ना × 2,000 पन्ने",
+   "say": "मानें हर पन्ने पर 400 टोकन: 2,000 पन्ने यानी 800,000 टोकन, 200,000 की सीमा से ऊपर।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "पहले खोजो, फिर जवाब",
+   "sub": "रिट्रीवल-ऑगमेंटेड जनरेशन (2020 का पेपर)",
+   "say": "RAG पहले ज़रूरी टुकड़े खोजता है, फिर जवाब देता है।",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "टॉप 20 टुकड़ों में मिला",
+   "sub": "सादे एम्बेडिंग: 5.7% विफल",
+   "say": "लेकिन खोज चूक सकती है: एक प्रकाशित टेस्ट में टॉप 20 भी 5.7% बार विफल रहे।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "इसे कैसे सुधारें?",
+   "sub": "टुकड़े का संदर्भ + कीवर्ड खोज",
+   "say": "सुधार? हर टुकड़े में संदर्भ जोड़ें और कीवर्ड से भी खोजें।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "विफलता घटकर 2.9% होती है। रीरैंकिंग से 1.9%।",
+   "sub": "रीरैंकिंग के साथ: 1.9% (−67%)",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "विफलता: 5.7% → 2.9% → 1.9%"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20 टुकड़े = 200K का 8%",
+   "sub": "20 × 800 टोकन = 16K (अनुमान)",
+   "say": "800 टोकन के 20 टुकड़े 16,000 टोकन बनते हैं, 200,000 की विंडो का बस 8%।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "3 जाल",
+   "items": [
+    "टुकड़ों का संदर्भ खोना",
+    "हिट रेट न मापना",
+    "'मुझे नहीं पता' नहीं"
+   ],
+   "sub": "जाल 1: संदर्भ खोते टुकड़े",
+   "say": "जाल एक: ऐसे टुकड़े जो अपना संदर्भ खो दें।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "3 जाल",
+   "items": [
+    "टुकड़ों का संदर्भ खोना",
+    "हिट रेट न मापना",
+    "'मुझे नहीं पता' नहीं"
+   ],
+   "sub": "जाल 2: हिट रेट न मापना",
+   "say": "जाल दो: हिट रेट कभी न मापना।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> दस्तावेज़ में नहीं? कहें: मुझे नहीं पता।",
+   "show": 3,
+   "title": "3 जाल",
+   "items": [
+    "टुकड़ों का संदर्भ खोना",
+    "हिट रेट न मापना",
+    "'मुझे नहीं पता' नहीं"
+   ],
+   "say": "जाल तीन: उसे \"मुझे नहीं पता\" न कहने देना। प्रॉम्प्ट में यह पंक्ति जोड़ें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "200K टोकन से कम: सब भेजें",
+    "बड़ा हो: टुकड़े, एम्बेड, खोज",
+    "संदर्भ + कीवर्ड जोड़ें",
+    "हिट रेट मापें"
+   ],
+   "sub": "सार",
+   "say": "सार: छोटा संग्रह पूरा भेजें; बड़े को टुकड़ों में बाँटें, एम्बेड करें, खोजें और मापें।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "50 असली सवाल लिखें, हिट रेट मापें",
+   "sub": "अगला: टोकन और AI बिल",
+   "say": "तो 2,000 पन्ने हों, तब भी AI को सिर्फ़ सही टुकड़े पढ़ने हैं, यहाँ लगभग 20। अभी करें: 50 असली सवाल लिखें और हिट रेट मापें।",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ],
+ "native_review": false
+}

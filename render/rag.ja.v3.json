@@ -1,0 +1,202 @@
+{
+ "outro": {
+  "takeaway": "2000ページでも必要な断片だけ読む。",
+  "action": "実際の質問50件で的中を測る。",
+  "next": "トークンとAIの請求額"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第5回",
+ "title": "AIは2000ページをどう読む？（RAG）",
+ "steps": [
+  "問題",
+  "検索",
+  "回答",
+  "実践のコツ"
+ ],
+ "format": "troubleshooting",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容は2026-12-04にリンク先の情報源で確認しました。仮定の数値と出力例はイメージです。",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "The 2020 RAG paper: retrieve relevant passages, then generate"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Under 200,000 tokens (about 500 pages) include everything; 800-token chunks in the cost example; top 20; failures 5.7% to 2.9%, 1.9% with reranking"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Allowing the model to say it does not know reduces made-up answers"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "Embeddings turn text into vectors, ranked by cosine similarity"
+  }
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "2000ページ？",
+    "AIは何ページ読む？"
+   ],
+   "say": "2000ページ。AIは何ページ読む？",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "待って！",
+   "sub": "約20個の断片、それがRAG",
+   "say": "待って！厳選した断片20個で足りるかも。それがRAGです。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "未知",
+   "label": "社内文書は通常、学習データにない",
+   "sub": "知るのは学習内容とプロンプト",
+   "say": "モデルは通常、あなたの社内文書を知りません。"
+  },
+  {
+   "v": "bar",
+   "step": 1,
+   "pct": 100,
+   "color": "red",
+   "label": "80万トークン: 20万超",
+   "sub": "仮定: 400トークン × 2000ページ",
+   "say": "1ページ400トークンと仮定すると、2000ページで80万トークン。目安の20万を超えます。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "RAG",
+   "label": "先に検索、後で回答",
+   "sub": "検索拡張生成（2020年の論文）",
+   "say": "RAGはまず関連する断片を探し、それから答えます。",
+   "src": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 94,
+   "color": "yellow",
+   "label": "上位20件で発見",
+   "sub": "埋め込みのみ: 失敗5.7%",
+   "say": "ただし検索は外れます。公開テストでは、上位20件でも5.7%失敗しました。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 3,
+   "text": "どう直す？",
+   "sub": "断片の文脈＋キーワード検索",
+   "say": "対策は？各断片に文脈を加え、キーワードでも検索します。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "layer": "expert",
+   "say": "失敗は2.9%に減少。再順位付けで1.9%です。",
+   "sub": "再順位付けで1.9%（−67%）",
+   "src": "https://www.anthropic.com/news/contextual-retrieval",
+   "shot": {
+    "id": "ep5-rag-contextual-retrieval"
+   },
+   "caption": "失敗: 5.7% → 2.9% → 1.9%"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "green",
+   "label": "20個 = 20万の8%",
+   "sub": "20 × 800 = 16K（仮定）",
+   "say": "800トークンの断片20個で16000。20万の枠のわずか8%です。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 1,
+   "title": "落とし穴3つ",
+   "items": [
+    "断片が文脈を失う",
+    "的中率を測らない",
+    "「わからない」がない"
+   ],
+   "sub": "落とし穴1: 文脈を失う",
+   "say": "落とし穴1。断片が文脈を失うことです。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "show": 2,
+   "title": "落とし穴3つ",
+   "items": [
+    "断片が文脈を失う",
+    "的中率を測らない",
+    "「わからない」がない"
+   ],
+   "sub": "落とし穴2: 的中率を測らない",
+   "say": "落とし穴2。的中率を一度も測らないことです。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "checklist",
+   "step": 4,
+   "sub": "> 文書になければ 「わからない」と答えて。",
+   "show": 3,
+   "title": "落とし穴3つ",
+   "items": [
+    "断片が文脈を失う",
+    "的中率を測らない",
+    "「わからない」がない"
+   ],
+   "say": "落とし穴3。「わからない」を許さないこと。この一行をプロンプトに加えます。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "20万未満は全部送る",
+    "超えたら分割・埋め込み・検索",
+    "文脈とキーワードを追加",
+    "的中率を測る"
+   ],
+   "sub": "まとめ",
+   "say": "まとめると、小さければ丸ごと。大きければ分割し、埋め込み、検索して、測ります。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "実際の質問50件で的中率を測る",
+   "sub": "次回: トークンと請求額",
+   "say": "2000ページ。AIは何ページ読む？ 必要な断片だけで、ここでは約20個です。実際の質問50件で的中率を試してください。",
+   "src": "https://www.anthropic.com/news/contextual-retrieval"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,580 @@
+{
+ "base": "tokens.en.json",
+ "outro": {
+  "takeaway": "コンテキストが満杯だとAIは忘れる。",
+  "action": "新しい作業は新しいチャット。",
+  "next": "プロンプトキャッシュで安く"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第1回",
+ "title": "AIはなぜ会話の冒頭を忘れる？（トークン）",
+ "steps": [
+  "トークンとは",
+  "AIの作業机",
+  "限界",
+  "簡単な対策"
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "runnable_code",
+  "pitfalls"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容は2026-12-04にリンク先の情報源で確認しました。仮定の数値と出力例はイメージです。",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet 5.5: $2 per million input tokens, $10 per million output tokens"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "The context window is shared by input, history and output; each turn resends the history"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Models process text as tokens"
+  }
+ ],
+ "scenes": [
+  {
+   "src": "https://aistudio.google.com/docs/tokens",
+   "say": "AIはなぜ ルールを忘れる？ 実は容量の問題です。",
+   "sub": "AIはなぜ ルールを忘れる？ 実は容量の問題です。",
+   "caption": "忘れた？",
+   "headline": [
+    "AIがルールを",
+    "忘れた？"
+   ],
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/project",
+    "prompt": "最初の質問は何だった？",
+    "events": [
+     {
+      "say": "例: 見えません。古いメッセージは除かれました。"
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   }
+  },
+  {
+   "say": "あなたのせいではなく、トークンです。",
+   "sub": "あなたのせいではなく、トークンです。",
+   "visual": {
+    "word": "待って！",
+    "sub": "鍵はトークン"
+   }
+  },
+  {
+   "say": "後でルールが無視されます。",
+   "sub": "後でルールが無視されます。",
+   "caption": "心当たりは？",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "いつも箇条書きで答えて。"
+     },
+     {
+      "who": "ai",
+      "text": "はい、箇条書きにします。"
+     },
+     {
+      "who": "user",
+      "text": "（ずっと後）トークンを説明して。"
+     },
+     {
+      "who": "ai",
+      "text": "トークンとは長い話になりますが…"
+     }
+    ]
+   }
+  },
+  {
+   "say": "ChatGPT 、 Claude 、 Gemini でも起こります。",
+   "sub": "ChatGPT 、 Claude 、 Gemini でも起こります。",
+   "caption": "どのAIチャットでも",
+   "visual": {
+    "kind": "logos",
+    "items": [
+     "chatgpt",
+     "claude",
+     "gemini"
+    ]
+   }
+  },
+  {
+   "say": "AIは単語ではなく、断片を読みます。",
+   "sub": "AIは単語ではなく、断片を読みます。",
+   "caption": "単語 → 断片",
+   "visual": {
+    "pieces": [
+     "AI",
+     "は",
+     "小さな",
+     "断",
+     "片"
+    ],
+    "text": "AIは小さな断片",
+    "tool": "ILLUSTRATIVE SPLIT"
+   }
+  },
+  {
+   "say": "断片は LEGO ブロックのようです。",
+   "sub": "断片は LEGO ブロックのようです。",
+   "caption": "LEGO のように",
+   "visual": {
+    "words": [
+     "断",
+     "片",
+     "ブロ",
+     "ック"
+    ],
+    "label": "断片（例）"
+   }
+  },
+  {
+   "say": "各断片が課金されるトークンです。",
+   "sub": "各断片が課金されるトークンです。",
+   "caption": "トークン＝断片ひとつ",
+   "visual": {
+    "value": "TOKEN",
+    "label": "文章の断片ひとつ"
+   }
+  },
+  {
+   "say": "各トークンは数値です。",
+   "sub": "各トークンは数値です。",
+   "caption": "断片 → 数値",
+   "visual": {
+    "kind": "equation",
+    "label": "モデルは数値だけを見る",
+    "terms": [
+     {
+      "t": "トークン",
+      "s": "断片"
+     },
+     "→",
+     {
+      "t": "ID",
+      "s": "数値"
+     }
+    ]
+   },
+   "src": "https://aistudio.google.com/docs/tokens"
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "say": "Claude Sonnet 5.5 の入力は100万トークンで2ドル。",
+   "caption": "入力の料金",
+   "visual": {
+    "terms": [
+     {
+      "t": "100万",
+      "s": "入力"
+     },
+     "=",
+     {
+      "t": "$2",
+      "s": "料金"
+     }
+    ]
+   },
+   "sub": "Claude Sonnet 5.5 の入力は100万トークンで2ドル。"
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "say": "出力は100万トークンで10ドルです。",
+   "caption": "100万あたりの料金",
+   "visual": {
+    "log": false,
+    "items": [
+     {
+      "label": "入力",
+      "value": 2,
+      "text": "$2"
+     },
+     {
+      "label": "出力",
+      "value": 10,
+      "text": "$10"
+     }
+    ]
+   },
+   "sub": "出力は100万トークンで10ドルです。"
+  },
+  {
+   "say": "入力はトークンになり、AIが答えます。",
+   "sub": "入力はトークンになり、AIが答えます。",
+   "caption": "入力 → トークン → 回答",
+   "visual": {
+    "nodes": [
+     {
+      "icon": "user",
+      "label": "入力"
+     },
+     {
+      "icon": "tokens",
+      "label": "トークン"
+     },
+     {
+      "icon": "brain",
+      "label": "AIが考える"
+     },
+     {
+      "icon": "file",
+      "label": "回答"
+     }
+    ]
+   }
+  },
+  {
+   "say": "次のトークンを予測します。",
+   "sub": "次のトークンを予測します。",
+   "caption": "次のトークンを予測",
+   "visual": {
+    "in": "入るトークン",
+    "out": "次のトークン"
+   }
+  },
+  {
+   "say": "机を想像して。それがコンテキストです。",
+   "sub": "机を想像して。それがコンテキストです。",
+   "caption": "AIの作業机",
+   "visual": {
+    "label": "作業机",
+    "segments": [
+     {
+      "label": "あなたのルール",
+      "count": 5,
+      "color": "cyan"
+     },
+     {
+      "label": "これまでの会話",
+      "count": 14,
+      "color": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "出力1000トークンなら、わずか1セント。",
+   "caption": "仮定: 1000トークン",
+   "visual": {
+    "value": "$0.01",
+    "label": "出力1000トークン分"
+   },
+   "sub": "出力1000トークンなら、わずか1セント。"
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "Anthropic では入力と出力が枠を共有します。",
+   "sub": "Anthropic では入力と出力が枠を共有します。",
+   "caption": "公式資料: 共有の枠"
+  },
+  {
+   "say": "会話もファイルも回答も、そこに載ります。",
+   "sub": "会話もファイルも回答も、そこに載ります。",
+   "caption": "机の上にあるもの",
+   "visual": {
+    "items": [
+     {
+      "icon": "chat",
+      "label": "メッセージ"
+     },
+     {
+      "icon": "doc",
+      "label": "貼ったファイル"
+     },
+     {
+      "icon": "bolt",
+      "label": "長い回答"
+     }
+    ]
+   }
+  },
+  {
+   "say": "会話は増え、毎回再送されます。",
+   "sub": "会話は増え、毎回再送されます。",
+   "caption": "机が埋まっていく",
+   "visual": {
+    "items": [
+     {
+      "t": "朝",
+      "label": "ルールと挨拶"
+     },
+     {
+      "t": "昼",
+      "label": "ファイル貼付"
+     },
+     {
+      "t": "夜",
+      "label": "机はほぼ満杯"
+     }
+    ]
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "layer": "expert",
+   "say": "仮に10と42と10なら、62%使用です。",
+   "sub": "仮に10と42と10なら、62%使用です。",
+   "caption": "仮定: 62%使用",
+   "visual": {
+    "label": "作業机（仮定）",
+    "segments": [
+     {
+      "label": "ルール",
+      "value": 10,
+      "color": "cyan"
+     },
+     {
+      "label": "古い会話",
+      "value": 42,
+      "color": "yellow"
+     },
+     {
+      "label": "新しい内容",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "そしてある日、机が満杯になります。",
+   "sub": "そしてある日、机が満杯になります。",
+   "caption": "机が満杯",
+   "visual": {
+    "label": "空きがない"
+   }
+  },
+  {
+   "say": "アプリが古い会話を削ることがあります。",
+   "sub": "アプリが古い会話を削ることがあります。",
+   "caption": "古いものから消える",
+   "visual": {
+    "label": "作業机",
+    "drop_label": "消えた",
+    "segments": [
+     {
+      "label": "最も古い",
+      "count": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "新しい",
+      "count": 40,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "say": "AIにはもう見えません。",
+   "sub": "AIにはもう見えません。",
+   "caption": "無視ではなく、消えた",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~/project",
+    "prompt": "最初に何を聞いた？",
+    "events": [
+     {
+      "say": "例: すみません、そのメッセージは見えません。"
+     }
+    ],
+    "context_left": 0,
+    "lines": []
+   }
+  },
+  {
+   "say": "怠けではなく、空きがないのです。",
+   "sub": "怠けではなく、空きがないのです。",
+   "caption": "誤解と事実",
+   "visual": {
+    "myth": "AIが怠けた",
+    "fact": "机の空きが尽きた",
+    "myth_label": "誤解",
+    "fact_label": "事実"
+   }
+  },
+  {
+   "say": "どう直す？コツは三つです。",
+   "sub": "どう直す？コツは三つです。",
+   "caption": "どう直す？",
+   "visual": {
+    "text": "では、どう直す？"
+   }
+  },
+  {
+   "say": "一つ目。作業ごとに新しいチャット。",
+   "sub": "一つ目。作業ごとに新しいチャット。",
+   "visual": {
+    "title": "ひとつの会話に作業ひとつ",
+    "text": "新しいチャットは空の机。"
+   }
+  },
+  {
+   "say": "新規チャットは机が空き、トークン節約。",
+   "sub": "新規チャットは机が空き、トークン節約。",
+   "caption": "混雑 → すっきり",
+   "visual": {
+    "before": {
+     "label": "前",
+     "text": "巨大な会話で机が満杯。"
+    },
+    "after": {
+     "label": "後",
+     "text": "新規チャットで机は空。"
+    }
+   }
+  },
+  {
+   "say": "二つ目。要約を頼みます。",
+   "sub": "二つ目。要約を頼みます。",
+   "caption": "二つ目: 要約",
+   "visual": {
+    "msgs": [
+     {
+      "who": "user",
+      "text": "この会話を要点にまとめて。"
+     },
+     {
+      "who": "ai",
+      "text": "目標、決定、ファイル、残作業、次の一歩。"
+     },
+     {
+      "who": "user",
+      "text": "了解。新しいチャットを始めます。"
+     }
+    ]
+   }
+  },
+  {
+   "say": "それを新しいチャットに貼ります。",
+   "sub": "それを新しいチャットに貼ります。",
+   "caption": "要約 → 新規チャット",
+   "visual": {
+    "title": "テクニック",
+    "nodes": [
+     "長い会話",
+     "要約を依頼",
+     "新規チャット",
+     "要約を貼る"
+    ]
+   }
+  },
+  {
+   "say": "三つ目。質問は短く明確に。",
+   "sub": "三つ目。質問は短く明確に。",
+   "caption": "三つ目: 短く明確に",
+   "visual": {
+    "lines": [
+     "# 長くて曖昧",
+     "「よかったらコードを見て、",
+     "全体的な感想を教えて？」",
+     "# 短くて明確",
+     "「login.py のバグを探して」"
+    ]
+   }
+  },
+  {
+   "say": "よくある落とし穴は長く曖昧な指示。",
+   "sub": "よくある落とし穴は長く曖昧な指示。",
+   "caption": "短く明確が勝ち",
+   "visual": {
+    "a": {
+     "title": "長くて曖昧",
+     "items": [
+      "トークンの無駄",
+      "回答が散漫",
+      "遅い"
+     ]
+    },
+    "b": {
+     "title": "短くて明確",
+     "items": [
+      "トークン節約",
+      "的を射た回答",
+      "速い"
+     ]
+    }
+   }
+  },
+  {
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "layer": "expert",
+   "say": "Claude Sonnet 5.5 の出力料金は入力の5倍。",
+   "sub": "Claude Sonnet 5.5 の出力料金は入力の5倍。",
+   "caption": "出力は入力の5倍",
+   "visual": {
+    "items": [
+     {
+      "icon": "dollar",
+      "label": "出力: $10"
+     },
+     {
+      "icon": "dollar",
+      "label": "入力: $2"
+     },
+     {
+      "icon": "doc",
+      "label": "100万あたり"
+     }
+    ]
+   }
+  },
+  {
+   "say": "まとめ。 AIはトークンを読み、 満杯なら古い部分が 消えます。",
+   "sub": "まとめ。 AIはトークンを読み、 満杯なら古い部分が 消えます。",
+   "visual": {
+    "title": "まとめ",
+    "items": [
+     "AIはトークンを読む",
+     "枠は作業机",
+     "満杯で古い部分が消える",
+     "新規・要約・簡潔"
+    ]
+   }
+  },
+  {
+   "say": "出典は Anthropic と Google の資料です。",
+   "sub": "出典は Anthropic と Google の資料です。",
+   "caption": "出典",
+   "visual": {
+    "title": "一次資料"
+   },
+   "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+  },
+  {
+   "say": "AIはなぜルールを忘れる？ 怠けではなく、枠が満杯だからです。",
+   "sub": "AIはなぜルールを忘れる？ 怠けではなく、枠が満杯だからです。",
+   "caption": "忘れる理由: 満杯",
+   "visual": {
+    "text": "枠が満杯だとAIはルールを忘れる。"
+   }
+  },
+  {
+   "say": "今すぐ試して。作業ごとに新規チャットを。",
+   "sub": "今すぐ試して。作業ごとに新規チャットを。",
+   "visual": {
+    "title": "今すぐ試す",
+    "hint": "次の作業は新しいチャットで！",
+    "buttons": [
+     "いいね",
+     "コメント",
+     "フォロー"
+    ]
+   }
+  }
+ ],
+ "native_review": false
+}
