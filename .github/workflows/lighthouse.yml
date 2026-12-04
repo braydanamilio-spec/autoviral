@@ -17,8 +17,32 @@ jobs:
   lighthouse:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 55
-    strategy: { fail-fast: false, matrix: { form: [desktop, mobile] } }
+    timeout-minutes: 25   # ~8 URLs x 3 runs per job
+    strategy: { fail-fast: false, matrix: { form: [desktop, mobile], shard: [0, 1, 2] } }
+    env:
+      LH_URLS: |
+        https://aistepguide.com/
+        https://aistepguide.com/guides/ai-agents-explained/
+        https://aistepguide.com/resources/claude-code-cheat-sheet/
+        https://aistepguide.com/apps/
+        https://aistepguide.com/apps/ai-token-counter/
+        https://aistepguide.com/vi/
+        https://aistepguide.com/vi/guides/ai-agent-la-gi/
+        https://aistepguide.com/vi/guides/
+        https://aistepguide.com/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/
+        https://aistepguide.com/vi/resources/cheat-sheet-claude-code/
+        https://aistepguide.com/vi/apps/
+        https://aistepguide.com/vi/apps/ai-token-counter/
+        https://aistepguide.com/ar/
+        https://aistepguide.com/ar/guides/wukala-al-dhaka-al-istinai/
+        https://aistepguide.com/ar/resources/waraqat-ghish-claude-code/
+        https://aistepguide.com/ar/apps/
+        https://aistepguide.com/ar/apps/ai-token-counter/
+        https://aistepguide.com/vi/apps/subtitle-studio/
+        https://aistepguide.com/apps/image-compressor/
+        https://aistepguide.com/ar/apps/pdf-toolkit/
+        https://aistepguide.com/vi/apps/qr-code/
+        https://aistepguide.com/apps/speech-to-text/
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,9 +52,15 @@ jobs:
       - name: Wait for CDN
         if: github.event_name == 'workflow_run'
         run: sleep 60
-      - name: Warm the CDN (a deploy purges it; a cold first hit measures the origin, not the page)
+      - name: URLs of this shard
+        id: u
+        env: { SHARD: "${{ matrix.shard }}" }
         run: |
-          grep -oE '^ +https://aistepguide\.com[^ ]*$' .github/workflows/lighthouse.yml | while read -r u; do
+          { echo 'urls<<EOF'; echo "$LH_URLS" | awk -v s="$SHARD" 'NF && (n++ % 3) == s'; echo EOF; } >> "$GITHUB_OUTPUT"
+      - name: Warm the CDN (a deploy purges it; a cold first hit measures the origin, not the page)
+        env: { URLS: "${{ steps.u.outputs.urls }}" }
+        run: |
+          echo "$URLS" | while read -r u; do
             for a in "$u" $(curl -s --compressed "$u" | grep -oE '(href|src)="/[^"]+\.(css|js)(\?[^"]*)?"' | cut -d'"' -f2 | sed 's#^#https://aistepguide.com#'); do
               curl -s --compressed -o /dev/null "$a" || true
             done
@@ -39,31 +69,9 @@ jobs:
         id: lh
         uses: treosh/lighthouse-ci-action@v12
         with:
-          urls: |
-            https://aistepguide.com/
-            https://aistepguide.com/guides/ai-agents-explained/
-            https://aistepguide.com/resources/claude-code-cheat-sheet/
-            https://aistepguide.com/apps/
-            https://aistepguide.com/apps/ai-token-counter/
-            https://aistepguide.com/vi/
-            https://aistepguide.com/vi/guides/ai-agent-la-gi/
-            https://aistepguide.com/vi/guides/
-            https://aistepguide.com/vi/guides/n8n-la-gi-cach-dung-cho-nguoi-moi/
-            https://aistepguide.com/vi/resources/cheat-sheet-claude-code/
-            https://aistepguide.com/vi/apps/
-            https://aistepguide.com/vi/apps/ai-token-counter/
-            https://aistepguide.com/ar/
-            https://aistepguide.com/ar/guides/wukala-al-dhaka-al-istinai/
-            https://aistepguide.com/ar/resources/waraqat-ghish-claude-code/
-            https://aistepguide.com/ar/apps/
-            https://aistepguide.com/ar/apps/ai-token-counter/
-            https://aistepguide.com/vi/apps/subtitle-studio/
-            https://aistepguide.com/apps/image-compressor/
-            https://aistepguide.com/ar/apps/pdf-toolkit/
-            https://aistepguide.com/vi/apps/qr-code/
-            https://aistepguide.com/apps/speech-to-text/
+          urls: ${{ steps.u.outputs.urls }}
           configPath: ${{ matrix.form == 'mobile' && 'tests/lighthouserc.live.mobile.json' || 'tests/lighthouserc.live.json' }}
-          artifactName: lighthouse-${{ matrix.form }}
+          artifactName: lighthouse-${{ matrix.form }}-${{ matrix.shard }}
           uploadArtifacts: true
           temporaryPublicStorage: true
       - name: Scores table
