@@ -385,6 +385,8 @@ ALL_FILES = set()
 FONT_PATH = next((p for p in ("/System/Library/Fonts/Supplemental/Arial Unicode.ttf", "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
                               "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") if os.path.exists(p)), "")
 
+MONO_PATH = next((p for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "/System/Library/Fonts/Supplemental/Courier New.ttf") if os.path.exists(p)), "")
+
 
 BUILD_H = hashlib.md5()
 ICON_V = hashlib.md5(open(os.path.join(REPO, "brand", "final4", "favicon", "favicon.svg"), "rb").read()).hexdigest()[:8]
@@ -1533,7 +1535,7 @@ def build_stub(lang):
     render(lang, home_url(lang), title, s["hero_sub"][:150], body, alt=alt, ld=ld, full_title=title)
 
 
-def og_image(lang, slug, title, cat_label, color):
+def og_image(lang, slug, title, cat_label, color, article=None):
     if lang in ("ar", "hi", "th"):   # complex-script shaping is not available in PIL: use the default OG image
         return None
     try:
@@ -1541,6 +1543,16 @@ def og_image(lang, slug, title, cat_label, color):
     except ImportError:
         return None
     rel = "/img/og/%s-%s.png" % (lang, slug)
+    if article and os.path.exists(FONT_PATH):   # the guide's own cover art, rasterised
+        art.Raster.fonts = (FONT_PATH, MONO_PATH or FONT_PATH)
+        flow = (article["_m"].get("flow") or "").split(">")
+        im = art.cover(article["body"], article.get("format", ""), flow, color, title, canvas=art.Raster)
+        if im:
+            path = os.path.join(OUT, rel.lstrip("/"))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            im.quantize(colors=64, method=0).save(path, optimize=True)
+            ALL_FILES.add(rel)
+            return rel
     f = lambda n: ImageFont.truetype(FONT_PATH, n) if os.path.exists(FONT_PATH) else ImageFont.load_default()
     im = Image.new("RGB", (1200, 630), (10, 14, 26))
     d = ImageDraw.Draw(im)
@@ -1719,7 +1731,7 @@ def build_article(lang, a):
         '<li><a href="%s">#%s</a></li>' % (tag_url(lang, t), esc(tag_label(lang, t))) if len(tag_ids(lang, t)) >= 2 else "<li><span>#%s</span></li>" % esc(tag_label(lang, t))
         for t in tx["tagkeys"]))
     ver = tx.get("verified", a.get("updated", a["date"]))
-    img = og_image(lang, a["slug"], a["title"], cat[lang], color)
+    img = og_image(lang, a["slug"], a["title"], cat[lang], color, article=a)
     if gm:
         img = gm["base"] + "og.jpg"
     if vx and vx["og"]: img = vx["og"]

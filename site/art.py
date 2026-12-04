@@ -100,6 +100,59 @@ class Canvas:
                 % (W, H, W, H, html.escape(label), 90 if self.rtl else 10, color, color, W, H, BG, W, H, "".join(self.p)))
 
 
+class Raster(Canvas):
+    """same drawing calls painted with Pillow: the 1200x630 social image. svg() returns the PIL image."""
+    S, DX = 1.4, 40
+    fonts = ("", "")   # (text font file, mono font file), set by the caller
+
+    def __init__(self, rtl):
+        from PIL import Image, ImageDraw
+        super().__init__(rtl)
+        self.im = Image.new("RGB", (1200, 630), BG)
+        self.d = ImageDraw.Draw(self.im, "RGBA")
+
+    def _p(self, x, y):
+        return (self.DX + x * self.S, y * self.S)
+
+    def rect(self, x, y, w, h, fill, r=14, stroke=None, sw=2, op=1):
+        x = self.x(x, w)
+        rgb = tuple(int(fill[i:i + 2], 16) for i in (1, 3, 5))
+        self.d.rounded_rectangle([self._p(x, y), self._p(x + w, y + h)], r * self.S, fill=rgb + (int(255 * op),), outline=stroke, width=round(sw * self.S) if stroke else 0)
+
+    def circle(self, x, y, r, fill):
+        x = self.x(x)
+        self.d.ellipse([self._p(x - r, y - r), self._p(x + r, y + r)], fill=fill)
+
+    def _line(self, pts, color, sw):
+        self.d.line([self._p(a, b) for a, b in pts], fill=color, width=max(1, round(sw * self.S)), joint="curve")
+
+    def path(self, pts, color, sw=3):
+        self._line([(self.x(a), b) for a, b in pts], color, sw)
+
+    def text(self, x, y, s, size=26, fill=TEXT, weight=500, mid=False, mono=False):
+        from PIL import ImageFont
+        file = self.fonts[1 if mono and not any(_wide(c) for c in s) else 0]
+        px = size * self.S
+        f = ImageFont.truetype(file, round(px))
+        room = _units(s) * px * 0.57   # the width fit() planned for; a wider font is scaled down into it
+        w = self.d.textlength(s, font=f)
+        if w > room > 0:
+            f = ImageFont.truetype(file, int(px * room / w))
+        anchor = "ms" if mid else "rs" if self.rtl else "ls"
+        self.d.text(self._p(self.x(x), y), s, font=f, fill=fill, anchor=anchor, stroke_width=1 if weight >= 700 else 0, stroke_fill=fill)
+
+    def mark(self, x, y, ok, color):
+        cx = self.x(x)
+        if ok:
+            self._line([(cx - 11, y), (cx - 3, y + 8), (cx + 12, y - 9)], color, 4)
+        else:
+            self._line([(cx - 9, y - 9), (cx + 9, y + 9)], color, 4)
+            self._line([(cx + 9, y - 9), (cx - 9, y + 9)], color, 4)
+
+    def svg(self, color, label):
+        return self.im
+
+
 # ---------------------------------------------------------------- data taken from the article
 def tables(body):
     out, cur, fence = [], [], False
@@ -272,7 +325,7 @@ BY_FORMAT = {   # first layout the article has data for wins
 }
 
 
-def cover(body, fmt, steps, color, label, rtl=False):
+def cover(body, fmt, steps, color, label, rtl=False, canvas=Canvas):
     """SVG string, or None when the article has nothing to draw (the caller keeps its old fallback)."""
     t = tables(body)
     cs = codes(body)
@@ -280,7 +333,7 @@ def cover(body, fmt, steps, color, label, rtl=False):
          "steps": [plain(s) for s in steps], "bullets": bullets(body), "questions": questions(body)}
     order = BY_FORMAT.get(fmt, ("flow", "table", "code", "checks")) + ("flow", "table", "checks")
     for name in order:
-        c = Canvas(rtl)
+        c = canvas(rtl)
         if LAYOUTS[name](c, d, color):
             return c.svg(color, label)
     return None
