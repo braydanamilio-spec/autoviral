@@ -30,7 +30,7 @@
    "lang": "vi"
   }
  },
- "generated_at": "2026-12-02T05:24:15Z",
+ "generated_at": "2026-12-04T13:57:52Z",
  "grabcast": {
   "autoviral_accounts": 5,
   "reachable": true
@@ -38,6 +38,7 @@
  "kind": "youtube",
  "last_ok_at": "2026-12-02T05:24:15Z",
  "mode": "grabcast",
+ "reason": "GRABCAST_* secrets missing",
  "schema": 1,
- "status": "ok"
+ "status": "not_connected"
 }

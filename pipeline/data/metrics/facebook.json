@@ -1,31 +1,51 @@
 {
- "generated_at": "2026-12-02T05:24:13Z",
+ "generated_at": "2026-12-04T13:57:52Z",
  "kind": "facebook",
  "pages": {
   "de": {
    "connected": false,
    "lang": "de",
-   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Tuesday, 01-D"
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
   },
   "en": {
    "connected": false,
    "lang": "en",
-   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Tuesday, 01-D"
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+  },
+  "es": {
+   "connected": false,
+   "lang": "es",
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
   },
   "fr": {
    "connected": false,
    "lang": "fr",
-   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Tuesday, 01-D"
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+  },
+  "hi": {
+   "connected": false,
+   "lang": "hi",
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+  },
+  "id": {
+   "connected": false,
+   "lang": "id",
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+  },
+  "ja": {
+   "connected": false,
+   "lang": "ja",
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
   },
   "pt-BR": {
    "connected": false,
    "lang": "pt-BR",
-   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Tuesday, 01-D"
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
   },
   "vi": {
    "connected": false,
    "lang": "vi",
-   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Tuesday, 01-D"
+   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
   }
  },
  "reason": "no Page token valid (set FB_PAGE_ID_*/FB_PAGE_TOKEN_* secrets via scripts/set-secrets.sh)",
