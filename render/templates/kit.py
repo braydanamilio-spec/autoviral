@@ -606,6 +606,7 @@ def install(R):
             hs = 56 if not land else 46; hf = font(hs, True); ls = []
             for h_ in head: ls += wrap(d, h_, hf, w - 20)
             lh = int(hs * 1.2); bot = top
+            if ls: top += max(0, -int(d.textbbox((0, 0), ls[0], font=hf)[1]))   # Linux Devanagari ink rises above the line origin: keep it inside the zone
             for i, l in enumerate(ls): bot = max(bot, text_c(d, l, top + i * lh, hf, C["white"] if i == 0 else C["yellow"], ease((t - i * .25) * 3), x=None, cx=(x0 + x1) / 2, name=f"head:l{i}")[3])
             top = bot + 26
         if cap:
