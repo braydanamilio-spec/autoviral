@@ -3,9 +3,9 @@ name: seo-gate
 on:
   push:
     branches: [main]
-    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', '.github/workflows/seo-gate.yml']
+    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', 'site/video_block.py', 'scripts/attach_video.py', 'tests/check_video_embed.py', '.github/workflows/seo-gate.yml']
   pull_request:
-    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py']
+    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', 'site/video_block.py', 'scripts/attach_video.py', 'tests/check_video_embed.py']
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: "seo-gate-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
@@ -19,6 +19,7 @@ jobs:
         with: { python-version: '3.11', cache: pip, cache-dependency-path: site/requirements.txt }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q -r site/requirements.txt
       - run: python3 tests/check_seo_gate.py
+      - run: python3 tests/check_video_embed.py
       - name: Build (for hreflang and structured data)
         run: python3 site/build.py
       - name: SEO article gate

@@ -55,6 +55,13 @@ refused when the project would keep < 1600 units (one upload) for the day.
 **Owner actions**: (1) first real comment run only after the owner's OK in chat → set `social.real_runs_enabled=true`, `owner_ok`;
 (2) pin the YouTube comment in Studio (no API; listed in `post.json owner_todo`).
 
+## Embed rules (2026-12-04)
+- Player, chapters, VideoObject, OG thumbnail and `/sitemap-video.xml` appear only when `video.json` has an 11-char `youtube_id` AND `upload_date` (UTC public time) <= build time; otherwise nothing is shown. A video that turns public after its article appears at the next `site-deploy`.
+- Poster is self-hosted; YouTube (nocookie) loads only on click.
+- Video uploaded for an EXISTING article: `python3 scripts/attach_video.py <lang>/<slug> --yt <id> --public-at 2026-12-10T21:00 --duration <sec> --poster <16:9 .webp/.jpg> --send`, then commit the printed files.
+- Not built: a video list page (add once several videos are public).
+- Test: `python3 tests/check_video_embed.py` (workflow `seo-gate`).
+
 ## Status 2026-12-03
 - Example: `context-windows.vi` (run 47012391478, POST 87.1 → EXAMPLE draft, not publishable). Preview build: seo_audit FAIL=0 site-wide,
   0 lines for the post; VideoObject (7 clips), FAQPage, Article, Breadcrumb; 6 stills; 7/7 links verified.

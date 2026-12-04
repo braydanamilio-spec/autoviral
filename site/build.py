@@ -2449,6 +2449,8 @@ def build_seo():
             write("sitemaps/%s.xml" % lg, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % "".join(by[lg]))
             lm_ = max(re.findall(r"<lastmod>([^<]*)</lastmod>", "".join(by[lg])), default="")
             idx += "<sitemap><loc>%s/sitemaps/%s.xml</loc>%s</sitemap>" % (BASE, lg, "<lastmod>%s</lastmod>" % lm_ if lm_ else "")
+    if _VB and _VB.write_sitemap(write, BASE):   # public videos only (outside /sitemaps/: those must equal sitemap.xml)
+        idx += "<sitemap><loc>%s/sitemap-video.xml</loc></sitemap>" % BASE
     write("sitemap_index.xml", '<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</sitemapindex>' % idx)
 
 

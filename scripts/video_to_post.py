@@ -636,7 +636,7 @@ def cmd_publish(a):
     art = re.sub(r"^status: .*$", "status: published", art, count=1, flags=re.M)
     art = re.sub(r"^date: .*$", "date: %s\npublish_at: %s" % (pa[:10], pa[:16]), art, count=1, flags=re.M)
     v = jload(os.path.join(pdir, "video.json"))
-    v["youtube_id"], v["upload_date"] = a.yt, a.upload_date or pa[:10]
+    v["youtube_id"], v["upload_date"] = a.yt, a.upload_date or pa[:16]
     dst_md = os.path.join(R, "site", "content", lang, "articles", p["url_slug"] + ".md")
     dst_dir = os.path.join(R, "site", "static", "video", p["url_slug"])
     print("%s %s -> %s (publish_at %s, youtube %s)" % ("PUBLISH" if a.send else "DRY-RUN publish", a.id, os.path.relpath(dst_md, R), pa, a.yt))
