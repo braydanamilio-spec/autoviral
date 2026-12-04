@@ -1,0 +1,31 @@
+name: article-qa
+# Article defect gate (scripts/article_qa.py): code blocks parse/run, images have alt, JSON-LD, page weight, dead links.
+on:
+  push:
+    branches: [main]
+    paths: ['site/content/**', 'site/build.py', 'site/video_block.py', 'scripts/article_qa.py', 'tests/check_article_qa.py', '.github/workflows/article-qa.yml']
+  pull_request:
+    paths: ['site/content/**', 'scripts/article_qa.py', 'tests/check_article_qa.py']
+  schedule: [{ cron: '23 4 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "article-qa-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: site/requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core && pip install -q -r site/requirements.txt tiktoken==0.14.0
+      - run: python3 tests/check_article_qa.py
+      - name: Code blocks parse; tested articles run
+        run: python3 scripts/article_qa.py code
+      - run: python3 site/build.py
+      - name: Alt text, JSON-LD, page weight
+        if: success() || failure()
+        run: python3 scripts/article_qa.py html site/public
+      - name: External links
+        if: success() || failure()
+        run: python3 scripts/article_qa.py links

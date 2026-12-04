@@ -1,7 +1,7 @@
 ---
 id: vietnamese-token-cost
 title: Tiếng Việt tốn bao nhiêu token? Đo thật và một cái bẫy
-description: Chúng tôi đo 5 cặp câu Anh-Việt bằng tiktoken: tiếng Việt tốn 1,45 đến 2,09 lần token, còn chữ tổ hợp (NFD) đội lên 3,6 đến 4,3 lần.
+description: Chúng tôi đo 5 cặp câu Anh-Việt bằng tiktoken: tiếng Việt tốn 1,45 đến 2,09 lần token, còn chữ tổ hợp (NFD) đội lên 3,6 đến 4,3 lần so với tiếng Anh.
 date: 2026-12-03
 publish_at: 2099-01-01T00:00
 order: 200
@@ -16,6 +16,7 @@ related: tokens, context, caching, prompts
 value: Our own measurement of Vietnamese vs English token counts on two tokenizers, including the NFD form that more than doubles the count, with a runnable script and a one-line fix.
 level: Người mới
 verified: 2026-12-03
+code_test: run
 format: experiment
 opening: surprising-number
 ---
@@ -28,10 +29,10 @@ Chúng tôi tự đo điều này. Bài này cho bạn con số, đoạn mã đ�
 
 Chúng tôi viết 5 cặp câu Anh và Việt cùng nghĩa, kiểu câu hay gặp khi làm việc: tóm tắt báo cáo, báo đơn hàng, xin gửi lại tệp, dời lịch họp, mô tả lỗi code. Sau đó đếm token bằng thư viện tiktoken bản 0.14.0 với hai bộ mã hóa:
 
-- `cl100k_base`: dùng cho dòng GPT-4 và GPT-3.5 Turbo.
-- `o200k_base`: dùng cho dòng GPT-4o.
+- `cl100k_base`: bộ cũ hơn, của GPT-4 và GPT-3.5 Turbo.
+- `o200k_base`: của GPT-4o và các dòng mới hơn như GPT-4.1, o3, GPT-5.
 
-Bảng ánh xạ mô hình sang bộ mã hóa nằm trong [mã nguồn tiktoken](https://github.com/openai/tiktoken).
+Bảng ánh xạ nằm trong [tiktoken/model.py](https://github.com/openai/tiktoken/blob/main/tiktoken/model.py). Đủ 5 cặp câu và đoạn mã in ra mọi con số ở bảng dưới nằm ở mục Phụ lục, để bạn chạy lại.
 
 ## Kết quả: tổng token của 5 câu
 
@@ -46,9 +47,9 @@ Ba điều rút ra:
 
 1. Cùng một ý, tiếng Việt tốn nhiều token hơn tiếng Anh. Số ký tự lại ít hơn: 235 so với 264. Đếm ký tự để ước lượng chi phí sẽ sai.
 2. Bộ mã hóa mới hơn thu hẹp khoảng cách đáng kể: từ 2,09 lần xuống 1,45 lần.
-3. Dạng NFD là thứ đắt nhất: gấp khoảng 2 đến 2,5 lần dạng NFC của chính câu đó.
+3. Dạng NFD là thứ đắt nhất: tính trên tổng 5 câu, gấp khoảng 2 đến 2,5 lần dạng NFC.
 
-Đừng vội bỏ dấu để tiết kiệm. Bỏ dấu chỉ giảm thêm 8 token trên `o200k_base`, đổi lại câu có thể đọc ra nghĩa khác ("ban" có thể là bạn, bán, bàn hay bản).
+Đừng vội bỏ dấu để tiết kiệm. So với NFC, bỏ dấu chỉ bớt 8 token trên `o200k_base` (từ 77 còn 69), đổi lại câu có thể đọc ra nghĩa khác ("ban" có thể là bạn, bán, bàn hay bản).
 
 ## Bẫy NFD là gì?
 
@@ -96,9 +97,40 @@ Bạn đã làm đúng khi dòng NFD có số token lớn hơn hẳn dòng NFC. 
 
 **Giới hạn của phép đo.** Mẫu chỉ có 5 cặp câu ngắn do chúng tôi tự viết, nên tỷ lệ của bạn có thể khác. Chúng tôi chỉ đo hai bộ mã hóa của OpenAI. Claude và Gemini dùng cách tách token khác, hãy dùng công cụ đếm token chính thức của từng hãng. [Hướng dẫn đếm token của OpenAI](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken) giải thích thêm vì sao tin nhắn chat tốn thêm vài token so với văn bản thô.
 
+## Phụ lục: chạy lại phép đo
+
+Cài `pip install tiktoken==0.14.0` rồi chạy:
+
+```python
+import unicodedata, tiktoken
+
+PAIRS = [
+    ("Please summarize this report in five bullet points.", "Hãy tóm tắt báo cáo này trong năm gạch đầu dòng."),
+    ("Your order has been shipped and will arrive on Friday.", "Đơn hàng của bạn đã được gửi và sẽ đến vào thứ Sáu."),
+    ("I cannot find the attachment, could you send it again?", "Tôi không thấy tệp đính kèm, bạn gửi lại giúp được không?"),
+    ("The meeting moved to nine o'clock tomorrow morning.", "Cuộc họp được dời sang chín giờ sáng mai."),
+    ("This function returns an error when the list is empty.", "Hàm này trả về lỗi khi danh sách rỗng."),
+]
+
+def bo_dau(s):
+    s = "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))
+    return s.replace("đ", "d").replace("Đ", "D")
+
+rows = {
+    "EN": [en for en, vi in PAIRS],
+    "VI NFC": [unicodedata.normalize("NFC", vi) for en, vi in PAIRS],
+    "VI NFD": [unicodedata.normalize("NFD", vi) for en, vi in PAIRS],
+    "VI bo dau": [bo_dau(vi) for en, vi in PAIRS],
+}
+for name in ("cl100k_base", "o200k_base"):
+    enc = tiktoken.get_encoding(name)
+    for label, texts in rows.items():
+        print(name, label, sum(len(enc.encode(t)) for t in texts), "token,", sum(map(len, texts)), "ky tu")
+```
+
 ## Việc nên làm hôm nay
 
-Lấy một tệp tiếng Việt thật trong dự án, chạy `sua_nfd` trên nội dung của nó. Nếu có thông báo hiện ra, bạn đang trả tiền cho token thừa. Muốn viết prompt gọn hơn nữa, xem [cách viết prompt](@guide:prompts).
+Lấy một tệp tiếng Việt thật trong dự án, chạy `sua_nfd(open("tep.txt", encoding="utf-8").read())` (thay `tep.txt` bằng tên tệp). Nếu có thông báo hiện ra, bạn có thể đang tốn token thừa: đếm trước và sau khi sửa để biết. Muốn viết prompt gọn hơn nữa, xem [cách viết prompt](@guide:prompts).
 
 ## Câu hỏi thường gặp
 
@@ -106,7 +138,7 @@ Lấy một tệp tiếng Việt thật trong dự án, chạy `sua_nfd` trên n
 
 Có thể tiết kiệm token đầu vào, nhưng chúng tôi không đo chất lượng câu trả lời. Hãy thử cả hai trên việc của bạn rồi so.
 
-### Làm sao biết văn bản của tôi là NFD?
+### Làm sao biết văn bản của tôi chưa ở dạng NFC?
 
 So sánh `unicodedata.normalize("NFC", text) != text`. Nếu đúng thì văn bản chưa ở dạng NFC.
 

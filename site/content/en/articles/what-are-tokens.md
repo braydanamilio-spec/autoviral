@@ -7,7 +7,8 @@ order: 1
 resource: tokens
 related: context, caching, prompts
 value: Adds a verified token-counting snippet, a worked cost calculation for growing chats, and a failure-mode list with primary-source links.
-verified: 2026-12-02
+verified: 2026-12-04
+code_test: run
 updated: 2026-12-04
 sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
@@ -16,7 +17,7 @@ opening: generic-you-situation
 
 You paste a long report into a chat app, ask for a summary, get a short answer, and assume the job was cheap. Then you see a usage warning, a bigger API bill than you expected, or an error that says the maximum context length was exceeded. Nothing broke. You simply counted in words, while the model counts in **tokens**.
 
-A token is a small piece of text that a model reads and writes, produced by a program called a tokenizer (see our [plain-English LLM guide](@guide:llm-explained) for where that fits). Below are six beliefs we hear most often. Each one is followed by what is true and where you can check it.
+A token is a small piece of text that a model reads and writes, produced by a program called a tokenizer (see our [plain-English LLM guide](@guide:llm-explained) for where that fits). Below are six common assumptions worth checking. Each one is followed by what is true and where you can check it.
 
 ## Six myths about tokens
 
@@ -24,11 +25,10 @@ A token is a small piece of text that a model reads and writes, produced by a pr
 
 **What is true.** Short common words are often one token, but long words, rare names, numbers and punctuation can take several. OpenAI's rule of thumb for ordinary English is about four characters, or about three quarters of a word, per token.
 
-**Evidence.** [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) states the rule of thumb and says counts vary. Use it for ballpark figures only:
+**Evidence.** [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) states the rule of thumb and says counts vary. The sizes below are our arithmetic from that rule, not measurements; use them for ballpark figures only:
 
-| Text | Rough size in tokens |
+| English text | Rough size in tokens |
 | --- | --- |
-| One short sentence | 15 to 25 |
 | A paragraph of about 100 words | 130 to 140 |
 | One page of about 500 words | 650 to 700 |
 | A 5,000-word article | 6,500 to 7,000 |
@@ -53,7 +53,7 @@ A token is a small piece of text that a model reads and writes, produced by a pr
 
 ### Myth 5: "Other languages and code cost the same as English"
 
-**What is true.** Tokenizers are built from large text collections where English usually dominates, so Portuguese, German, Vietnamese and many other languages are often split into more pieces. Code and pretty-printed JSON add tokens through indentation, brackets, quotes and long names. There is no single multiplier you can trust.
+**What is true.** Tokenizers are built from large text collections where English usually dominates, so Vietnamese and many other languages are often split into more pieces. Code and pretty-printed JSON add tokens through indentation, brackets, quotes and long names. There is no single multiplier you can trust.
 
 **Evidence.** We wrote 5 pairs of English and Vietnamese sentences with the same meaning and counted them with tiktoken 0.14.0 (2026-12-03). Totals:
 
@@ -63,7 +63,7 @@ A token is a small piece of text that a model reads and writes, produced by a pr
 | Vietnamese (NFC, the usual form) | 111 (2.09x) | 77 (1.45x) |
 | Vietnamese (NFD, separate accent marks) | 227 (4.28x) | 191 (3.60x) |
 
-This is a small sample on two OpenAI encodings only, so read it as an example and measure your own text (next section). If a count looks unusually high, try normalising to NFC with `unicodedata.normalize("NFC", text)`.
+The sentences and the script are in the [site's source](https://github.com/braydanamilio-spec/autoviral/blob/main/scripts/measure_vi_tokens.py). This is a small sample on two OpenAI encodings only, so read it as an example and measure your own text (next section). If a count looks unusually high, try normalising to NFC with `unicodedata.normalize("NFC", text)`.
 
 ### Myth 6: "The token count is exact"
 
@@ -78,7 +78,7 @@ Install with `pip install tiktoken`, then run this on your own text. It counts O
 ```python
 import tiktoken
 
-enc = tiktoken.get_encoding("o200k_base")  # check the tiktoken README for the encoding your model uses
+enc = tiktoken.get_encoding("o200k_base")  # or tiktoken.encoding_for_model("gpt-4o")
 samples = {
     "en": "Where is the nearest train station?",
     "pt": "Onde fica a estação de trem mais próxima?",   # replace with your own text
@@ -100,7 +100,7 @@ Ask a follow-up in the same chat and many apps resend the whole earlier exchange
 
 **How counting really works.** Most tokenizers use a form of byte pair encoding: frequent character sequences become single vocabulary entries and rare ones are split. That is why `water` may be one token and an unusual name several.
 
-**Cost of a long chat (assumptions stated).** Suppose a chat starts with a 1,000-token system prompt and every turn adds 500 tokens (your message plus the reply), with no caching. Turn *n* sends about 1,000 + 500 x (n - 1) input tokens. Over 10 turns you are billed for about 32,500 input tokens, although the chat itself ends at roughly 6,000 tokens. Cost is `(input x price_in + output x price_out) / 1,000,000`, using the per-million prices on your provider's pricing page.
+**Cost of a long chat (assumptions stated).** Suppose a chat starts with a 1,000-token system prompt and every turn adds 500 tokens (your message plus the reply), with no caching. Turn *n* sends about 1,000 + 500 x (n - 1) input tokens. (This simplification ignores your new message in the turn being sent.) Over 10 turns you are billed for about 32,500 input tokens, although the chat itself ends at roughly 6,000 tokens. Cost is `(input x price_in + output x price_out) / 1,000,000`, using the per-million prices on your provider's pricing page.
 
 **Failure modes to watch:**
 
@@ -120,7 +120,9 @@ Ask a follow-up in the same chat and many apps resend the whole earlier exchange
 
 Want a one-page reminder? Download the free [token cheat-sheet](@res:tokens) below and keep it next to your keyboard.
 
-**Sources (checked 2026-12-02)**
+*Updated 2026-12-04: added our Vietnamese measurement, removed an unsourced estimate.*
+
+**Sources (checked 2026-12-04)**
 
 - [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 - [OpenAI tiktoken on GitHub](https://github.com/openai/tiktoken)

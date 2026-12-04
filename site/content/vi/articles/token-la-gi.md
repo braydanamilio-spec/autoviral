@@ -7,7 +7,8 @@ order: 1
 resource: tokens
 related: context, caching, prompts
 value: A runnable tiktoken counting snippet, a worked cost calculation with stated assumptions, and a checked list of token-count pitfalls with primary sources.
-verified: 2026-12-02
+verified: 2026-12-04
+code_test: run
 updated: 2026-12-04
 sources: OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them;;OpenAI tiktoken|https://github.com/openai/tiktoken;;Anthropic: Token counting|https://platform.claude.com/docs/en/build-with-claude/token-counting;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Google Gemini API: Tokens|https://aistudio.google.com/docs/tokens
 format: myth-fact
@@ -16,7 +17,7 @@ opening: generic-you-situation
 
 Bạn dán một báo cáo dài vào ứng dụng chat, nhờ tóm tắt, nhận về vài dòng ngắn gọn và nghĩ rằng việc này chắc rẻ thôi. Rồi bạn gặp một cảnh báo giới hạn sử dụng, một hóa đơn API cao hơn dự tính, hoặc dòng lỗi "maximum context length exceeded". Không có gì hỏng cả. Bạn đếm bằng từ, còn mô hình đếm bằng **token**.
 
-Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một chương trình gọi là tokenizer cắt ra (xem thêm [bài giải thích LLM bằng tiếng thường](@guide:llm-explained) để biết nó nằm ở đâu trong bức tranh chung). Dưới đây là sáu niềm tin chúng tôi gặp nhiều nhất. Mỗi mục có phần "sự thật" và nơi bạn tự kiểm chứng được.
+Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một chương trình gọi là tokenizer cắt ra (xem thêm [bài giải thích LLM bằng tiếng thường](@guide:llm-explained) để biết nó nằm ở đâu trong bức tranh chung). Dưới đây là sáu niềm tin phổ biến đáng kiểm tra. Mỗi mục có phần "sự thật" và nơi bạn tự kiểm chứng được.
 
 ## Sáu hiểu lầm về token
 
@@ -24,11 +25,10 @@ Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một
 
 **Sự thật.** Từ ngắn, thông dụng thường là một token, nhưng từ dài, tên riêng, con số và dấu câu có thể chiếm vài token. Quy tắc kinh nghiệm của OpenAI cho tiếng Anh thông thường: khoảng bốn ký tự, hay ba phần tư một từ, cho mỗi token.
 
-**Bằng chứng.** Bài [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) nêu quy tắc này và nói rõ số đếm có thể khác. Chỉ nên dùng làm con số tham khảo:
+**Bằng chứng.** Bài [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) nêu quy tắc này và nói rõ số đếm có thể khác. Các con số dưới đây chúng tôi suy ra từ quy tắc đó, không phải số đo; chỉ dùng để tham khảo:
 
 | Văn bản (tiếng Anh) | Số token ước lượng |
 | --- | --- |
-| Một câu ngắn | 15 đến 25 |
 | Một đoạn khoảng 100 từ | 130 đến 140 |
 | Một trang khoảng 500 từ | 650 đến 700 |
 | Một bài 5.000 từ | 6.500 đến 7.000 |
@@ -41,7 +41,7 @@ Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một
 
 ### Hiểu lầm 3: "Câu trả lời ngắn thì hóa đơn nhỏ"
 
-**Sự thật.** Một số mô hình tiêu thêm token cho phần suy luận nội bộ trước khi trả lời, và các token suy luận (thinking) này có thể được tính vào đầu ra cũng như vào cửa sổ. Một câu trả lời hai dòng có thể đứng trên rất nhiều việc ngầm.
+**Sự thật.** Một số mô hình tiêu thêm token cho phần suy luận nội bộ trước khi trả lời, và các token suy luận (thinking) này có thể được tính vào đầu ra cũng như vào cửa sổ. Đằng sau một câu trả lời hai dòng có thể là rất nhiều token suy luận.
 
 **Bằng chứng.** Trang context windows của Anthropic ở trên mô tả cách token suy luận được tính vào cửa sổ. Quy tắc tính phí khác nhau theo nhà cung cấp và mô hình, nên hãy đọc ghi chú giá của đúng mô hình bạn dùng thay vì đoán.
 
@@ -53,7 +53,7 @@ Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một
 
 ### Hiểu lầm 5: "Tiếng Việt và mã nguồn tốn token ngang tiếng Anh"
 
-**Sự thật.** Tokenizer được xây từ những kho văn bản lớn, nơi tiếng Anh thường chiếm đa số, nên tiếng Việt, tiếng Bồ Đào Nha, tiếng Đức và nhiều ngôn ngữ khác thường bị cắt thành nhiều mảnh hơn. Mã nguồn và JSON được định dạng đẹp cũng thêm token qua thụt lề, ngoặc, dấu nháy và tên biến dài. Không có hệ số nhân chung nào đáng tin.
+**Sự thật.** Tokenizer được xây từ những kho văn bản lớn, nơi tiếng Anh thường chiếm đa số, nên tiếng Việt và nhiều ngôn ngữ khác thường bị cắt thành nhiều mảnh hơn. Mã nguồn và JSON được định dạng đẹp cũng thêm token qua thụt lề, ngoặc, dấu nháy và tên biến dài. Không có hệ số nhân chung nào đáng tin.
 
 **Bằng chứng.** Chúng tôi viết 5 cặp câu Anh và Việt cùng nghĩa rồi đếm bằng tiktoken 0.14.0 (ngày 2026-12-03). Tổng token:
 
@@ -63,11 +63,11 @@ Token là một mẩu văn bản nhỏ mà mô hình đọc và viết, do một
 | Tiếng Việt (NFC, dạng thường gặp) | 111 (2,09 lần) | 77 (1,45 lần) |
 | Tiếng Việt (NFD, dấu tách rời) | 227 (4,28 lần) | 191 (3,60 lần) |
 
-Mẫu nhỏ và chỉ gồm hai bộ mã hóa của OpenAI, nên hãy xem đây là ví dụ, rồi đo chính văn bản của bạn (mục tiếp theo). Nếu số đếm của bạn cao bất thường, hãy thử chuẩn hóa về NFC bằng `unicodedata.normalize("NFC", text)`.
+5 cặp câu và đoạn mã chạy lại nằm trong [mã nguồn của site](https://github.com/braydanamilio-spec/autoviral/blob/main/scripts/measure_vi_tokens.py). Mẫu nhỏ và chỉ gồm hai bộ mã hóa của OpenAI, nên hãy xem đây là ví dụ, rồi đo chính văn bản của bạn (mục tiếp theo). Nếu số đếm của bạn cao bất thường, hãy thử chuẩn hóa về NFC bằng `unicodedata.normalize("NFC", text)`.
 
 ### Hiểu lầm 6: "Số đếm token là chính xác tuyệt đối"
 
-**Sự thật.** Bộ đếm rất hữu ích nhưng không hoàn hảo để dự báo hóa đơn. Anthropic mô tả số đếm của mình là ước lượng, con số thật có thể lệch nhẹ.
+**Sự thật.** Bộ đếm rất hữu ích nhưng không dự báo chính xác được hóa đơn. Anthropic mô tả số đếm của mình là ước lượng, con số thật có thể lệch nhẹ.
 
 **Bằng chứng.** Chính [trang token counting của Anthropic](https://platform.claude.com/docs/en/build-with-claude/token-counting) nói vậy. Dùng bộ đếm để lập kế hoạch, và dùng trường usage trả về cùng mỗi phản hồi làm số thật.
 
@@ -78,7 +78,7 @@ Cài bằng `pip install tiktoken`, rồi chạy đoạn sau trên văn bản c�
 ```python
 import tiktoken
 
-enc = tiktoken.get_encoding("o200k_base")  # xem README của tiktoken để chọn bộ mã hóa đúng với mô hình
+enc = tiktoken.get_encoding("o200k_base")  # hoặc tiktoken.encoding_for_model("gpt-4o")
 samples = {
     "en": "Where is the nearest train station?",
     "vi": "Ga tàu gần nhất ở đâu vậy bạn?",   # thay bằng văn bản của bạn
@@ -88,7 +88,7 @@ for name, text in samples.items():
     print(name, len(text), "ký tự ->", len(enc.encode(text)), "token")
 ```
 
-Cách đọc kết quả: so sánh số ký tự trên mỗi token giữa các mẫu. Nếu dòng tiếng Việt hoặc mã nguồn cho ít ký tự trên mỗi token hơn dòng tiếng Anh, dữ liệu của bạn đã xác nhận hiểu lầm 5 với bộ mã hóa đó. Với Claude hoặc Gemini, hãy dùng các điểm cuối của nhà cung cấp ở trên. Hãy chạy trên prompt thật của bạn, đừng chỉ tin mẫu của chúng tôi.
+Cách đọc kết quả: so sánh số ký tự trên mỗi token giữa các mẫu. Nếu dòng tiếng Việt hoặc mã nguồn cho ít ký tự trên mỗi token hơn dòng tiếng Anh, dữ liệu của bạn đã xác nhận hiểu lầm 5 với bộ mã hóa đó. Với Claude hoặc Gemini, hãy dùng API đếm token (endpoint) của nhà cung cấp ở trên. Hãy chạy trên prompt thật của bạn, đừng chỉ tin mẫu của chúng tôi.
 
 ## Một cuộc chat dài thật sự tốn bao nhiêu
 
@@ -120,7 +120,9 @@ Hỏi thêm một câu trong cùng cuộc trò chuyện, nhiều ứng dụng s�
 
 Bạn muốn một bản nhắc nhở một trang? Hãy tải [cheat-sheet về token](@res:tokens) miễn phí bên dưới và để cạnh bàn phím.
 
-**Nguồn (đã kiểm tra 2026-12-02)**
+*Cập nhật 2026-12-04: thêm số đo tiếng Việt, bỏ một con số ước lượng không có nguồn.*
+
+**Nguồn (đã kiểm tra 2026-12-04)**
 
 - [OpenAI: What are tokens and how to count them](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)
 - [OpenAI tiktoken trên GitHub](https://github.com/openai/tiktoken)

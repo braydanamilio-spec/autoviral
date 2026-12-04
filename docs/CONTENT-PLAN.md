@@ -41,6 +41,12 @@ One article ≈ 80–100 KB of HTML plus social image, per language (estimate, n
 4. Stop generating thin tag pages (noindex or drop tags with < 3 articles).
 Do option 3 or 4 before 75 MB (not implemented).
 
+## 5b. Quality gates and review (2026-12-04)
+- `seo-gate` (form score ≥ 85) + `article-qa`: python/json blocks parse; articles with `code_test: run` are executed on CI; images have alt; JSON-LD parses; page ≤ 40 KB gzip; external links not dead (weekly too). Mobile overflow: `ui-overlap`, `site-qa`.
+- Before `approve`: one adversarial expert review (a fresh reviewer, rubric of CONTENT-STANDARD, every number re-measured or sourced); fix, then ask the owner. This step is manual.
+- Not automated: whether a source supports a claim, originality, usefulness.
+- Existing articles that fall short: `docs/CONTENT-AUDIT.md`.
+
 ## 6. Search Console (browser steps)
 1. https://search.google.com/search-console → Add property → **Domain** → `aistepguide.com` (skip if already listed).
 2. Copy the `google-site-verification=…` TXT → DNS provider → TXT record, host `@`, keep existing records → Verify.
