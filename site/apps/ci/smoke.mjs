@@ -225,6 +225,7 @@ const browsers = (process.env.BROWSERS || 'chromium,webkit').split(',');
 const widths = (process.env.WIDTHS || '375,1280').split(',').map(Number);
 const tools = Object.keys(TESTS).filter((t) => !ONLY.length || ONLY.includes(t));
 let fail = 0;
+const done = [];   // one line per run, also published as a CI annotation (readable without opening the log)
 for (const bn of browsers) {
   const browser = await ({ chromium, webkit })[bn].launch(bn === 'chromium' ? { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'] } : {});
   for (const w of widths) {
@@ -247,9 +248,11 @@ for (const bn of browsers) {
         const bad = errs.filter((e) => !/Parameter not found/.test(e) && !(ONCE.includes(t) && /onnx|W:|wasm/i.test(e)));
         if (bad.length) throw new Error('console errors: ' + bad.slice(0, 3).join(' | '));
         console.log('ok   %s %s %d %s  %s (%d ms)', bn, lang, w, t, res, Date.now() - t0);
+        if (bn === 'chromium' && w !== 375) done.push(`ok ${t}: ${res}`);
       } catch (e) {
         fail++;
         console.log('FAIL %s %s %d %s  %s', bn, lang, w, t, String(e.message || e).split('\n').slice(0, 4).join(' / '));
+        done.push(`FAIL ${bn} ${w} ${t}: ${String(e.message || e).split('\n')[0]}`);
         fs.mkdirSync(path.join(HERE, 'smoke'), { recursive: true });
         await page.screenshot({ path: path.join(HERE, 'smoke', `${t}-${bn}-${w}.png`), fullPage: true }).catch(() => {});
       }
@@ -259,4 +262,5 @@ for (const bn of browsers) {
   await browser.close();
 }
 console.log(fail ? `FAIL ${fail} smoke test(s)` : 'ok all smoke tests');
+if (process.env.GITHUB_ACTIONS) console.log(`::notice title=apps smoke (${fail} failed)::${done.join('%0A').slice(0, 3500)}`);
 process.exit(fail ? 1 : 0);
