@@ -21,6 +21,10 @@ def _wide(c):
     return "⺀" <= c <= "鿿" or "가" <= c <= "힯" or "＀" <= c <= "｠"
 
 
+# break units for scripts written without spaces: a Latin word / number stays whole, a Thai syllable keeps its vowels and tone marks
+CLUSTER = r"[A-Za-z0-9]+(?:[._'-][A-Za-z0-9]+)*|[\u0e40-\u0e44]?[\s\S][\u0e30-\u0e3a\u0e45\u0e47-\u0e4e]*"
+
+
 def _units(s):
     return sum(1.75 if _wide(c) else 1.0 for c in s)
 
@@ -30,7 +34,7 @@ def fit(s, px, size, lines=1):
     limit = max(3, px / (size * 0.57))
     words = s.split()
     if any(_wide(c) for c in s) or any("฀" <= c <= "๿" for c in s):
-        words, sep = list(s), ""
+        words, sep = re.findall(CLUSTER, s), ""
     else:
         sep = " "
     out, cur, cut = [], "", False

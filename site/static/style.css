@@ -422,6 +422,7 @@ html:not([data-theme=light]) .paper{background:#dfe5f2}
 :root[data-theme=light] .btn:not(.primary):hover{color:var(--text)}
 :root[data-theme=light] .ctas .btn.ghost{color:#0e7490;background:transparent}
 :root[data-theme=light] .tag,:root[data-theme=light] .chip,:root[data-theme=light] .tabs a,:root[data-theme=light] .tagrow a,:root[data-theme=light] .tagrow span{background:#fff}
+:root[data-theme=light] .tabs a.on{background:var(--acc)}   /* the white pill rule above must not hide the selected filter */
 :root[data-theme=light] .takeaways{background:linear-gradient(135deg,rgba(14,116,144,.08),rgba(14,116,144,.02));border-color:rgba(14,116,144,.35)}
 :root[data-theme=light] .cta,:root[data-theme=light] .dl{background:rgba(21,128,61,.07);border-color:rgba(21,128,61,.4)}
 :root[data-theme=light] pre,:root[data-theme=light] code{background:#eef2fa;color:#0f172a}
