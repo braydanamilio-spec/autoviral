@@ -922,6 +922,11 @@ def _tw(s):   # text width in "latin char" units (CJK/Hangul/Thai-wide ≈ 1.8)
     return sum(1.8 if _cjk(c) else 1.0 for c in s)
 
 
+def _lh(lh, size, lines):   # Devanagari/Thai/Arabic glyph boxes are taller than Latin: wider line spacing, else lines collide
+    tall = any("\u0600" <= c <= "\u097f" or "\u0e00" <= c <= "\u0e7f" for l in lines for c in l)
+    return max(lh, int(size * 1.6 + .5)) if tall else lh
+
+
 def flow_wrap(text, n):
     """Wrap to lines of <= n units; never lets a token overflow (long German/Russian words, Thai/CJK runs are split by character)."""
     out, cur = [], ""
@@ -1016,7 +1021,8 @@ def svg_flow_v(steps, color, label):
 
 def svg_glance(items, color, label, W=760):
     """'At a glance' fact cards: key on a tinted band, value large. W=360 stacks them for phones."""
-    pad, gap, lh = 16, 12, 22
+    pad, gap = 16, 12
+    lh = _lh(22, 17, [v for _, v in items])
     cols = 1 if W < 600 else len(items)
     bw = (W - pad * 2 - gap * (cols - 1)) / cols
     kl = [flow_wrap(k.upper(), max(6, int((bw - 28) / (12 * 0.7)))) for k, _ in items]
@@ -1046,9 +1052,10 @@ def svg_take(title, bullets, color, label, W=760):
     rows = [flow_wrap(b, int((W - pad * 2 - tx - 8) / (15 * FLOW_CW))) for b in bullets[:5]]
     head = flow_wrap(title, int((W - pad * 2) / (19 * FLOW_CW)))
     hs = [max(52, len(r) * lh + 24) for r in rows]
-    top = pad + len(head) * 24 + 14
+    hlh = _lh(24, 19, head)
+    top = pad + len(head) * hlh + 14
     H = top + sum(hs) + 10 * (len(rows) - 1) + pad
-    parts = [tsp(head, pad, pad + 20, 19, 24, color, "start", "800")]
+    parts = [tsp(head, pad, pad + 20, 19, hlh, color, "start", "800")]
     y = top
     for r, h in zip(rows, hs):
         mid = y + h // 2
