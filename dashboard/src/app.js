@@ -1,5 +1,5 @@
 (function(){
-var $=function(i){return document.getElementById(i)},PAGES=['overview','analytics','users','inbox','reports','send','pipeline','calendar','review','content','channels','alerts','health','keys','quota','settings'],CUR='overview',P=new URLSearchParams(location.search);
+var $=function(i){return document.getElementById(i)},PAGES=['overview','analytics','users','inbox','reports','send','pipeline','calendar','review','radar','content','channels','alerts','health','keys','quota','settings'],CUR='overview',P=new URLSearchParams(location.search);
 function toast(m,undo){if(undo){var u=document.createElement('div');u.className='toast';u.setAttribute('role','status');u.innerHTML='<span></span> <button class="btn sm" style="margin-left:10px">'+t('x001')+'</button>';u.firstChild.textContent=m;u.querySelector('button').onclick=function(){u.remove();undo()};document.body.appendChild(u);setTimeout(function(){u.remove()},6000);return}
  var e0=0;function _t(){}var e=document.createElement('div');e.className='toast';e.textContent=m;e.setAttribute('role','status');document.body.appendChild(e);setTimeout(function(){e.remove()},2600)}
 function buildNav(){var rv=S.vid.filter(function(v){return v.stage==='review'}).length;

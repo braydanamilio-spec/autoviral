@@ -10,9 +10,9 @@ global.setTimeout=()=>0;global.setInterval=()=>0;
 const review=JSON.parse(fs.readFileSync(path.join(D,'..','pipeline','data','review','videos.json'),'utf8'));
 global.fetch=()=>new Promise(()=>{});
 const never=()=>new Promise(()=>{});window.__fb={db:{},F:new Proxy({Timestamp:{fromDate:d=>d}},{get:(o,k)=>k in o?o[k]:never})};
-for(const m of ['i18n','vault','core','views','views2','views3','views4','views5','icons','views6'])(0,eval)(fs.readFileSync(path.join(D,'src',m+'.js'),'utf8'));
+for(const m of ['i18n','vault','core','views','views2','views3','views4','views5','icons','views6','views7'])(0,eval)(fs.readFileSync(path.join(D,'src',m+'.js'),'utf8'));
 window.rerender=()=>{};window.CURPAGE=()=>'overview';window.go=()=>{};
-const PAGES=['overview','analytics','users','inbox','reports','send','pipeline','calendar','review','content','channels','alerts','health','keys','quota','settings'];
+const PAGES=['overview','analytics','users','inbox','reports','send','pipeline','calendar','review','radar','content','channels','alerts','health','keys','quota','settings'];
 S.live=true;S.user='owner@example.com';window.applyRaw({});
 function renderAll(){for(const lang of ['vi','en']){window.LANG=lang;for(const p of PAGES){const h=window.VIEWS[p]();assert(h&&h.length>20,p+' empty');assert(!/>undefined<|\[object Object\]|NaN%/.test(h),p+' ('+lang+') shows junk')}}}
 renderAll();
@@ -29,6 +29,12 @@ S.vid=items.map(x=>({id:x.id,rid:x.id,src:'review',title:x.title,lang:x.lang,pla
 const card=window.cardExtra(S.vid[1]);assert(card.includes('QC 50.0'));
 assert(window.VIEWS.pipeline().includes('draggable="false"'));
 renderAll();
+/* radar: real data renders, filters work, single-source stories cannot be drafted, hostile text is escaped */
+const rad=JSON.parse(fs.readFileSync(path.join(D,'..','pipeline','data','radar.json'),'utf8'));
+rad.items.unshift({id:'s-x',type:'news',title:'<img src=x onerror=1>',url:'javascript:alert(1)',sources:['javascript:alert(1)'],orgs:['o'],topics:['agents'],channels:['en'],parts:{},score:99,draftable:false});
+window.RADAR.d=rad;window.RADAR.sel='s-x';
+for(const lang of ['vi','en']){window.LANG=lang;const h=window.VIEWS.radar();assert(!h.includes('<img src=x')&&!h.includes('href="javascript'),'unescaped');assert(!h.includes('data-rdmake'),'single source must not draft');assert(!/>undefined<|NaN%/.test(h))}
+const repo=rad.items.find(x=>x.type==='repo');if(repo){window.RADAR.sel=repo.id;assert(window.VIEWS.radar().includes('data-rdmake="article"'));assert(window.draftCmd(repo,'article').includes('story_id='+repo.id+' -f kinds=article'));window.RADAR.type='repo';assert(window.radarRows().every(x=>x.type==='repo'))}
 (async()=>{
  await assert.rejects(window.patchVideo(S.vid[1],{stage:'scheduled',scheduled_at:'2027-01-01T00:00:00Z'}),'failed QC must not schedule');
  await assert.rejects(window.patchVideo(S.vid[0],{stage:'published'}));

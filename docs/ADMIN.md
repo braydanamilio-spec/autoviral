@@ -233,3 +233,6 @@ Admin tokens now map onto `site/static/style.css` v2: system-ui / ui-monospace (
 
 ## v18 (2026-12-04) honest states and guards
 `src/views6.js` (loaded after views5): QC/next-step on video cards, QC gate in `patchVideo` for review-backed items, safe rules list, "why empty" notes, Cloudflare setup steps. Audit and plan: `docs/ADMIN-PLAN.md`. Test: `node tests/check_admin.cjs` (CI `lint-admin-i18n`).
+
+## v19: Content radar
+Page "Radar" (`dashboard/src/views7.js`): filter by type/topic/channel, search, sort, detail with score parts and sources, "Make SEO article" / "Make video script" buttons. The buttons copy a `gh workflow run news-draft.yml` command (the admin holds no GitHub token); the draft then appears in Review queue > Blog. Data: `pipeline/data/radar.json`, see NEWS-PIPELINE section 14.

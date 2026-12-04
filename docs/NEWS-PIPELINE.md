@@ -128,3 +128,12 @@ Owner complaint: every piece looked the same. Rule from `docs/CONTENT-STANDARD.m
 - The H2 headings stay fixed (needed by the site, FAQ JSON-LD and gates); variety comes from format, openings, `###` titles, artifacts and the "this week" form. The "this week" section no longer has to be a checklist.
 - Blocked pieces show the reason (`variety: ...`) in the admin queue; re-run drafting after other pieces are published to get a fresh rotation.
 - Hand-off to render owners: visual variety (card layout, screenshots, diagrams, before/after) belongs to `render.py`/templates; the pipeline only supplies `value.format` and varied scene mixes. Request: `render.py` may read `value.format` from `pipeline/data/items/<id>/draft.<lang>.json` to pick a visual template.
+
+## 14. Content radar (`pipeline/radar.py` -> `data/radar.json` -> admin page "Radar")
+- Runs inside `news-crawl` (no extra runner). News/research/community rows come from `stories.json`; repos from the official GitHub search API (read-only job token), refreshed every 6 h.
+- Stored per row: title, link(s), organisation, topic tags, score parts, channel ids; repos also stars/language/license. Feed summaries and repo descriptions are never stored; the one-line note in the admin is built from these facts.
+- Score = 25 % freshness + 30 % heat (HN/corroboration, or stars per day) + 20 % trust (source, or total stars) + 15 % topic fit + 10 % channel reach. These are ranking heuristics, not a quality judgement; star counts can be gamed. "average" stars/day = stars / repo age; "measured" once two snapshots at least a day apart exist.
+- Dedupe: news by the crawler's clusters, repos by full name.
+- Draft on demand: `news-draft` inputs `story_id`, `kinds` (`article` or `short,long`), `langs`. Same budget, corroboration rule (>= 2 URLs) and gates; kinds not requested are marked `expired`. One LLM call still writes the whole package. A repo draft is grounded only on repo facts (name, stars, language, license) and its links, so expect the gates to block thin drafts.
+- Limit: draft languages are the 5 in `common.LANGS`, not every channel.
+- Test: `python3 pipeline/radar.py --selftest` (part of `selftest.py`); UI: `node tests/check_admin.cjs`.

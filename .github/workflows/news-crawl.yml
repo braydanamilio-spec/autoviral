@@ -22,7 +22,8 @@ jobs:
       - name: Offline self-tests (manual runs only)
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: python3 pipeline/selftest.py
-      - name: Crawl + dedupe + score
+      - name: Crawl + dedupe + score + radar
+        env: { GITHUB_TOKEN: "${{ github.token }}" }      # read-only GitHub search for the radar
         run: python3 pipeline/run.py crawl ${{ inputs.force && '--force' || '' }}
       - name: Commit only if JSON changed
         run: |

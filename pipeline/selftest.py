@@ -3,7 +3,7 @@
 import subprocess, sys, os
 here = os.path.dirname(os.path.abspath(__file__))
 bad = 0
-for m in ["crawl", "dedupe", "score", "keywords", "gates", "state", "budget", "draft", "handoff", "sources"]:
+for m in ["crawl", "dedupe", "score", "keywords", "gates", "state", "budget", "draft", "handoff", "radar", "sources"]:
     if m == "sources":
         import json, re
         S = json.load(open(os.path.join(here, "sources.json")))["sources"]

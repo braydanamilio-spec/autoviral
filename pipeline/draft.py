@@ -304,7 +304,15 @@ def pick_provider(name=None):
     return {"fixture": FixtureProvider, "gemini": GeminiProvider, "openai_compat": OpenAICompatProvider, "inbox": InboxProvider}[name]()
 
 
-def run_auto(provider_name=None, max_stories=None, langs=None, log=print):
+def keep_kinds(sid, kinds, base=None):
+    """A request for one content type: expire the other drafts so they never reach review or publishing."""
+    st = ST.load_story(sid, base)
+    for k, a in st["artifacts"].items():
+        if k.split(".")[1] not in kinds and "expired" in ST.NEXT.get(a["state"], set()):
+            ST.set_state(sid, k, "expired", note="not requested", base=base)
+
+
+def run_auto(provider_name=None, max_stories=None, langs=None, log=print, only=None, kinds=None):
     import budget
     cfg = C.load(os.path.join(C.ROOT, "config.json"))
     if cfg["paused"] or os.environ.get("NEWS_PAUSED") == "true":
@@ -319,6 +327,15 @@ def run_auto(provider_name=None, max_stories=None, langs=None, log=print):
     todo = [s for s in stories if s["priority"] != "skip" and needs(s)]
     if os.environ.get("NEWS_BREAKING_ONLY") == "true": todo = [s for s in todo if s["priority"] == "breaking"]
     todo.sort(key=lambda s: (s["priority"] != "breaking", -s["score"]))
+    if only:                            # owner picked one radar row in the admin: same corroboration, budget and gates apply
+        import radar
+        hit = next((s for s in stories if s["id"] == only), None)
+        if not hit:
+            got = radar.story_for(only)
+            if got:
+                hit = got[0]; hit["items"] = [i["id"] for i in got[1]]; items.update({i["id"]: i for i in got[1]})
+        todo = [hit] if hit and needs(hit) else []
+        if not todo: log("nothing to do for %s (unknown, or already drafted)" % only)
     n = 0
     for s in todo[: (max_stories or cfg["budget"]["max_stories_drafted_per_day"])]:
         calls = 1 + len(langs) * (2 if cfg.get("value", {}).get("llm_critic", True) else 1)
@@ -334,6 +351,8 @@ def run_auto(provider_name=None, max_stories=None, langs=None, log=print):
         ss = ST.load_story(s["id"]); ss["attempts"] = ss.get("attempts", 0) + 1; C.save_if_changed(ST.path_for(s["id"]), ss)
         try:
             draft_story(s, its, prov, langs, ft, sig=K.Signals(), log=log)
+            if only and kinds:
+                keep_kinds(s["id"], kinds); ST.rebuild_index()
         except QuotaExhausted as e:
             log("QUOTA EXHAUSTED, aborting run: %s" % e); break
         except (DraftError, Pending) as e:
@@ -396,6 +415,9 @@ def selftest():
         rv = draft_story({**story, "id": "s-var%05d" % n, "created": "2026-12-0%d" % n}, items, Echo(), ["en"], base=base_v, cfg=cfg, sig=sig, log=lambda *a: None)
     sv = ST.load_story("s-var00003", base_v)["artifacts"]["en.article"]
     assert rv["en"] == "blocked" and sv["state"] == "blocked" and "variety" in sv["history"][-1]["note"], (rv, sv)
+    keep_kinds("s-echo0001", ["article"], base0)
+    s2 = ST.load_story("s-echo0001", base0)["artifacts"]
+    assert s2["en.article"]["state"] == "needs_review" and s2["en.short"]["state"] == "expired" and s2["vi.long"]["state"] == "expired"
     for p in (base0, base, base_a, base_v): shutil.rmtree(p)
     print("draft selftest OK")
 

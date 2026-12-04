@@ -20,8 +20,14 @@ if __name__ == "__main__":
         log, _ = crawl.run(force="--force" in sys.argv, max_sources=None)
         print("\n".join(log))
         dedupe.run(); score.run(); state.rebuild_index(); print(status())
+        try:
+            import radar; print("radar rows:", len(radar.run()["items"]))
+        except Exception as e:      # the radar is an extra: it must never break the crawl
+            print("radar failed:", e)
     elif cmd == "draft":
-        import draft; draft.run_auto(max_stories=int(os.environ.get("NEWS_MAX_STORIES", "1")))
+        import draft; draft.run_auto(max_stories=int(os.environ.get("NEWS_MAX_STORIES") or "1"), only=os.environ.get("NEWS_STORY_ID") or None,
+                                   kinds=[k for k in (os.environ.get("NEWS_KINDS") or "").split(",") if k] or None,
+                                   langs=[l for l in (os.environ.get("NEWS_LANGS") or "").split(",") if l in C.LANGS] or None)
         import state; state.rebuild_index()
     elif cmd == "handoff":
         import handoff; w, c = handoff.run(); print("\n".join(w)); print("\n".join(c))

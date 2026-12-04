@@ -9,6 +9,9 @@ on:
       breaking_only: { description: "only breaking stories", type: boolean, default: false }
       max_stories:   { description: "max stories this run", default: "1" }
       provider:      { description: "gemini | openai_compat | inbox | fixture (test only)", default: "" }
+      story_id:      { description: "draft this radar/story id only (copied from the admin Radar page)", default: "" }
+      kinds:         { description: "keep only: article | short,long (empty = all)", default: "" }
+      langs:         { description: "languages, e.g. en,vi (empty = all)", default: "" }
 permissions: { contents: write }
 concurrency: { group: news-data, cancel-in-progress: false }
 jobs:
@@ -32,6 +35,9 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           NEWS_LLM_PROVIDER: ${{ inputs.provider || vars.NEWS_LLM_PROVIDER }}
           NEWS_MAX_STORIES: ${{ inputs.max_stories || '1' }}
+          NEWS_STORY_ID: ${{ inputs.story_id }}
+          NEWS_KINDS: ${{ inputs.kinds }}
+          NEWS_LANGS: ${{ inputs.langs }}
           NEWS_BREAKING_ONLY: ${{ inputs.breaking_only && 'true' || 'false' }}
         run: python3 pipeline/run.py draft
       - name: Commit drafts (JSON only)
