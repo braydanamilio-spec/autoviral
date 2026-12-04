@@ -103,7 +103,7 @@ def hot_section(lang, g, arts, turl):
             '<button type="button" data-t="%s" aria-pressed="%s">%s</button>' % (k, "true" if not k else "false", esc(s["tab_all"]) if not k else k.upper() if k == "rag" else k)
             for k in [""] + topics[:6]))
     stamp = upd.strftime("%Y-%m-%dT%H:%M")
-    html = ('<section class="block rv band hot"><div class="shead"><h2 class="h4t">%s</h2></div><p class="sub">%s</p><p class="hupd"><time datetime="%sZ">%s</time></p>%s<ul class="hlist">%s</ul></section>'
+    html = ('<section class="block rv alt4 hot"><div class="shead"><h2 class="h4t">%s</h2></div><p class="sub">%s</p><p class="hupd"><time datetime="%sZ">%s</time></p>%s<ul class="hlist">%s</ul></section>'
             % (esc(t(lang, "hot_title")), esc(t(lang, "hot_sub")), stamp,
                esc(t(lang, "hot_upd").replace("{t}", "%s %s" % (g["long_date"](stamp[:10], lang), stamp[11:]))), chips, "".join(lis)))
     js = ("(function(){var b=[].slice.call(document.querySelectorAll('.hfil button'));b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-t');"
@@ -189,7 +189,7 @@ def body(lang, g):
 
     # 4. new & updated (compact rows, no images)
     rows = sorted(arts.values(), key=lambda a: (a.get("updated", a["date"]), a["date"]), reverse=True)[:6]
-    new = ('<section class="block rv band"><div class="shead"><h2 class="h4t">%s</h2><a href="%s/guides/">%s →</a></div><ul class="nlist">%s</ul></section>'
+    new = ('<section class="block rv alt4"><div class="shead"><h2 class="h4t">%s</h2><a href="%s/guides/">%s →</a></div><ul class="nlist">%s</ul></section>'
            % (esc(t(lang, "new_title")), P, esc(s["all_guides"]),
               "".join('<li data-cat="%s" style="--c:%s"><i></i><a href="%s">%s</a><span class="nm">%s<time datetime="%s">%s</time></span></li>'
                       % (a["_m"]["category"], g["CAT_COLOR"].get(a["_m"]["category"], "#22d3ee"), a["url"], esc(a["title"]),
@@ -205,7 +205,7 @@ def body(lang, g):
     tcards = ['<div class="sc4"><a class="tcard" data-cat="%s" href="%s/apps/%s/">%s<b>%s</b><p>%s</p></a><a class="btn sm" href="%s/apps/%s/" tabindex="-1" aria-hidden="true">%s</a></div>'
               % (c, P, i, g["icon_svg"](TOOL_ICON.get(c, "tokens"), 40), esc(nm), esc(cd), P, i, esc(t(lang, "see_tool"))) for i, nm, c, cd in tools[:4]]
     mixed = [x for pair in zip(cards, tcards) for x in pair] + cards[len(tcards):] + tcards[len(cards):]
-    see = ('<section class="block rv band"><div class="shead"><h2 class="h4t">%s</h2><a href="%s">%s →</a></div><p class="sub">%s</p><div class="see4" tabindex="0" role="group" aria-label="%s">%s</div></section>'
+    see = ('<section class="block rv alt4"><div class="shead"><h2 class="h4t">%s</h2><a href="%s">%s →</a></div><p class="sub">%s</p><div class="see4" tabindex="0" role="group" aria-label="%s">%s</div></section>'
            % (esc(t(lang, "see_title")), turl, esc(s["nav_tools"]), esc(t(lang, "see_sub")), esc(t(lang, "see_title")), "".join(mixed))) if mixed else ""
     how = ('<section class="block rv"><h2 class="h4t">%s</h2><ol class="how4">%s</ol></section>'
            % (esc(t(lang, "how_title")), "".join('<li><span aria-hidden="true">%d</span><b>%s</b><p>%s</p></li>' % (n, esc(t(lang, "how%d" % n)), esc(t(lang, "how%dd" % n))) for n in (1, 2, 3))))

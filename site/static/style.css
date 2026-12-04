@@ -572,7 +572,7 @@ footer.site li a,.dl p a,.post td a{display:inline-block;min-height:24px}details
 .ticks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:0 0 var(--sp8);padding:0;color:var(--muted);font-size:.9rem}
 .ticks li{display:inline-flex;align-items:center;gap:6px;margin:0}.ticks svg{color:var(--free);flex:none}.dmain .ticks{justify-content:flex-start;margin-bottom:var(--sp4)}.dmain .ticks li::before{content:"✓";color:var(--free);font-weight:800}
 @media(max-width:640px){.hcta{flex-direction:column}.hcta .btn{width:100%}}
-.h4~.band{position:relative;padding-block:var(--sp12);background:var(--s2);box-shadow:0 0 0 100vmax var(--s2);clip-path:inset(0 -100vmax)}
+.h4~.alt4{position:relative;padding-block:var(--sp12);background:var(--s2);box-shadow:0 0 0 100vmax var(--s2);clip-path:inset(0 -100vmax)}
 .see4{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--sp4)) / 4);gap:var(--sp4);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 4px var(--sp3)}
 .sc4{scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--sp2);min-width:0}.sc4>.gcard,.sc4>.tcard{flex:1}.sc4>.btn{align-self:stretch;justify-content:center;text-align:center;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:900px){.see4{grid-auto-columns:44%}}@media(max-width:600px){.see4{grid-auto-columns:80%}}
