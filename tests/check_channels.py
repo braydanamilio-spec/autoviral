@@ -14,12 +14,19 @@ assert len(set(yt.values())) == len(yt) and len(set(fb.values())) == len(fb), "t
 if "--live" in sys.argv:
     for cid, h in yt.items():
         req = urllib.request.Request("https://www.youtube.com/" + h, headers={"User-Agent": "Mozilla/5.0", "Cookie": "SOCS=CAI"})
-        with urllib.request.urlopen(req, timeout=20) as r:
+        m = None
+        for _ in range(5):   # YouTube sometimes cuts the stream before the title
             try:
-                body = r.read()
-            except http.client.IncompleteRead as e:   # YouTube often cuts the chunked stream; the head is enough
-                body = e.partial
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    try:
+                        body = r.read()
+                    except http.client.IncompleteRead as e:
+                        body = e.partial
+            except OSError:
+                continue
             m = re.search(r'<meta property="og:title" content="([^"]*)"', body.decode("utf-8", "replace"))
+            if m:
+                break
         assert m and html.unescape(m.group(1)) == man[cid]["name"], "%s: %s shows %r" % (cid, h, m and m.group(1))
         print("ok", cid, h)
 print("channels OK (%d)" % len(man))
