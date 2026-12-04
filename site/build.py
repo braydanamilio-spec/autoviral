@@ -2152,12 +2152,6 @@ def build_assets():
         f5 = os.path.join(REPO, "brand", "final5", fn)
         if os.path.isfile(f5):
             shutil.copy(f5, os.path.join(OUT, "img", fn))
-        try:   # palette PNG: the two social cards are served as-is and weighed 1.1 MB of the 80 MB public budget
-            from PIL import Image
-            pth = os.path.join(OUT, "img", fn)
-            Image.open(pth).convert("RGB").quantize(colors=256, method=0, dither=Image.Dither.NONE).save(pth, optimize=True)
-        except (ImportError, OSError):
-            pass
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-dark.svg"), os.path.join(OUT, "img", "logo-horizontal.svg"))
     ALL_FILES.add("/img/logo-horizontal.svg")
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-light.svg"), os.path.join(OUT, "img", "logo-horizontal-light.svg"))
@@ -2466,6 +2460,39 @@ def check_links():
     return bad
 
 
+_BLOCK = re.compile(r'<script( id="([\w-]+)" type="application/json"| type="application/json" id="([\w-]+)")?>(.*?)</script>', re.S)
+
+
+def share_inline_blocks(min_len=600, min_pages=3):
+    """Inline scripts and JSON blobs repeated on several pages become one hashed, cacheable file each.
+    A JSON blob's file re-creates the same <script type=application/json id=..> element in place, so readers are unchanged."""
+    pages = []
+    for r_, _, fs in os.walk(OUT):
+        if os.path.relpath(r_, OUT).split(os.sep)[0] == "admin":
+            continue
+        pages += [os.path.join(r_, f_) for f_ in fs if f_.endswith(".html")]
+    key = lambda m: (m.group(2) or m.group(3) or "", m.group(4))
+    seen = {}
+    for p in pages:
+        for m in _BLOCK.finditer(open(p, encoding="utf-8").read()):
+            if len(m.group(4)) >= min_len:
+                seen.setdefault(key(m), set()).add(p)
+    urls = {}
+    for (el, body), ps in seen.items():
+        if len(ps) < min_pages:
+            continue
+        js = body if not el else ("(function(){var s=document.createElement('script');s.type='application/json';s.id=%s;s.textContent=%s;document.currentScript.after(s)})();"
+                                  % (json.dumps(el), json.dumps(body, ensure_ascii=False)))
+        rel = "assets/js/%s.js" % hashlib.md5(js.encode("utf-8")).hexdigest()[:12]
+        write(rel, js)
+        urls[(el, body)] = "/" + rel
+    for p in pages:
+        t = open(p, encoding="utf-8").read()
+        n = _BLOCK.sub(lambda m: '<script src="%s"></script>' % urls[key(m)] if key(m) in urls else m.group(0), t)
+        if n != t:
+            open(p, "w", encoding="utf-8").write(n)
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -2493,6 +2520,7 @@ def main():
     build_pwa()
     build_admin()
     build_apps_hub()
+    share_inline_blocks()
     build_seo()
     build_llms()
     md_headers()
