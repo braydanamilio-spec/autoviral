@@ -1,0 +1,36 @@
+name: apt packages (cached)
+description: >-
+  Install apt packages from a per-runner-image .deb cache. The hosted apt mirror sometimes crawls for 10-60 minutes,
+  so a download attempt is capped and retried on the other Ubuntu mirror. Needs actions/checkout first.
+inputs:
+  pkgs: { description: space separated package names, required: true }
+runs:
+  using: composite
+  steps:
+    - id: k
+      shell: bash
+      env: { PKGS: "${{ inputs.pkgs }}" }
+      run: |
+        echo "v=${ImageOS:-os}-${ImageVersion:-0}-$(echo "$PKGS" | sha1sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+        d="$HOME/apt-debs/$(echo "$PKGS" | sha1sum | cut -c1-12)"; echo "dir=$d" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      with:
+        path: ${{ steps.k.outputs.dir }}
+        key: apt-${{ steps.k.outputs.v }}
+    - shell: bash
+      env: { PKGS: "${{ inputs.pkgs }}", D: "${{ steps.k.outputs.dir }}" }
+      run: |
+        mkdir -p "$D/partial"
+        if ls "$D"/*.deb >/dev/null 2>&1 && sudo dpkg -i "$D"/*.deb >/dev/null; then exit 0; fi
+        o="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=60"
+        fetch() {   # only the download is time-capped: killing dpkg mid-install would break the system
+          sudo timeout 120 apt-get $o update -qq && \
+          sudo timeout 300 apt-get $o -o Dir::Cache::archives="$D" install -y -qq --download-only $PKGS
+        }
+        if ! fetch; then
+          echo "::warning::apt mirror slow - switching to archive.ubuntu.com"
+          sudo find /etc/apt -type f \( -name '*.list' -o -name '*.sources' -o -name 'apt-mirrors.txt' \) -exec sed -i 's#azure\.archive\.ubuntu\.com#archive.ubuntu.com#g' {} +
+          fetch
+        fi
+        sudo apt-get $o -o Dir::Cache::archives="$D" -o APT::Keep-Downloaded-Packages=true install -y -qq $PKGS
+        sudo rm -rf "$D/partial" "$D/lock"; sudo chown -R "$USER" "$D"

@@ -72,10 +72,11 @@ jobs:
         with: { path: "~/.cache/huggingface\npiper_models", key: "tts-models-${{ matrix.lang }}-v1${{ inputs.align == 'ctc' && matrix.lang == 'vi' && '-ctc' || '' }}" }
       - uses: actions/cache/restore@v4  # sentence-level audio cache (hash of text+voice+params) -> changing visuals/subtitles never re-voices
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-${{ github.run_id }}", restore-keys: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-${{ matrix.shard }}-" }
+      - uses: ./.github/actions/apt
+        with: { pkgs: "ffmpeg espeak-ng sox libsox-fmt-all" }
       - name: Install voice deps
         run: |
           t0=$(date +%s)
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
           D="$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json")"
           PIP="$(printf '%s\n' "$D" | sed -n "s/^PIP=//p" | tr -d "'")"; TORCH="$(printf '%s\n' "$D" | sed -n 's/^TORCH=//p')"
           if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
@@ -103,11 +104,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation && pip install -q pillow numpy
+      - uses: ./.github/actions/apt
+        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation" }
+      - run: pip install -q pillow numpy
+      - uses: ./.github/actions/apt
+        if: ${{ matrix.hero && inputs.draft != 'true' }}
+        with: { pkgs: "espeak-ng sox libsox-fmt-all" }
       - name: Hero script - voice deps (ElevenLabs falls back to the free chain)
         if: ${{ matrix.hero && inputs.draft != 'true' }}
         run: |
-          sudo apt-get install -y -qq espeak-ng sox libsox-fmt-all
           D="$(python3 render/tts.py --deps "render/long/$SLUG.$LANG_.json")"
           PIP="$(printf '%s\n' "$D" | sed -n "s/^PIP=//p" | tr -d "'")"; TORCH="$(printf '%s\n' "$D" | sed -n 's/^TORCH=//p')"
           if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
@@ -179,7 +184,9 @@ jobs:
         with: { path: "~/.cache/huggingface", key: "qc-whisper-small-v1" }
       - uses: actions/download-artifact@v4
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng && pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
+      - uses: ./.github/actions/apt
+        with: { pkgs: "ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-por tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-eng" }
+      - run: pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
       - name: QC gate POST-render (loudness, silence, ASR CER, subtitle sync, layout, frames, brand, thumbnail)
         run: |
           mkdir -p out/qc

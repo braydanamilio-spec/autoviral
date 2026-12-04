@@ -36,7 +36,8 @@ jobs:
     strategy: { fail-fast: false, max-parallel: "${{ fromJSON(inputs.stage == 'final' && '1' || '6') }}", matrix: { slug: "${{ fromJSON(needs.plan.outputs.slugs) }}" } }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-liberation python3-pil
+      - uses: ./.github/actions/apt
+        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation python3-pil" }
       - uses: actions/cache@v4   # RESTORE before rendering (QA P0): keep generated voice mp3s -> no repeated ElevenLabs characters
         with:
           path: out/audio

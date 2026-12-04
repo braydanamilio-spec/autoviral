@@ -21,11 +21,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        if: ${{ inputs.qc == 'true' }}
       - uses: actions/setup-python@v5
         if: ${{ inputs.qc == 'true' }}
         with: { python-version: '3.11' }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: ./.github/actions/apt
+        with: { pkgs: "${{ inputs.qc == 'true' && 'ffmpeg fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng' || 'ffmpeg' }}" }
       - uses: actions/download-artifact@v4
         with: { name: "${{ inputs.artifact }}", run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}", path: in }
       - name: Extract
@@ -46,7 +46,7 @@ jobs:
       - name: QC POST (report only)
         if: ${{ inputs.qc == 'true' }}
         run: |
-          sudo apt-get install -y -qq fonts-dejavu tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng && pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
+          pip install -q pillow faster-whisper numpy scenedetect==0.7.3 opencv-python-headless
           find in -name '*.mp4' | while read -r v; do
             b=$(basename "$v" .mp4); s="render/long/$b.json"; [ -f "$s" ] || continue
             python3 scripts/qc_post.py "$v" --script "$s" --json "out/qc-post-$b.json" > "out/qc-post-$b.txt" 2>&1 || true
