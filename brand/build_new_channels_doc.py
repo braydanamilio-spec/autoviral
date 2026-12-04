@@ -8,12 +8,12 @@ R = os.path.dirname(os.path.abspath(__file__))
 S = "https://aistepguide.com"
 TOOLS = "Claude, ChatGPT, Gemini, NotebookLM, n8n"
 C = {
- "es": dict(title="Tiếng Tây Ban Nha (es)", name="IA Paso a Paso", alt=["IA al Grano", "Aprende IA Paso a Paso"],
+ "es": dict(title="Tiếng Tây Ban Nha (es)", name="Aprende IA Paso a Paso", alt=["IA al Grano", "IA Paso a Paso (YouTube từ chối)"],
   handle=["@iapasoapaso-tech", "@iapasoapaso-guia", "@ia-algrano-tech"], fb=["iapasoapaso.tech", "iapasoapaso.guia", "iaalgrano.tech"],
   bio="La IA explicada en 60 segundos. Herramientas y consejos, paso a paso.",
-  desc=f"La IA explicada en 60 segundos, sin rodeos.\n\nAquí aprendes a usar herramientas de inteligencia artificial paso a paso: {TOOLS} y más. Cada vídeo trae 1 concepto, 1 ejemplo y 1 consejo que puedes usar hoy.\n\nTemas de la serie: tokens y ventana de contexto, prompt caching, agentes de IA, RAG.\n\nCuéntame en los comentarios qué herramienta quieres ver en el próximo episodio.\n\nGuías gratis: {S}/es/\n\nTransparencia: la narración está generada con IA y una persona revisa cada vídeo antes de publicarlo.",
+  desc=f"Aprende IA Paso a Paso: la IA explicada en 60 segundos, sin rodeos.\n\nAquí aprendes a usar herramientas de inteligencia artificial paso a paso: {TOOLS} y más. Cada vídeo trae 1 concepto, 1 ejemplo y 1 consejo que puedes usar hoy.\n\nTemas de la serie: tokens y ventana de contexto, prompt caching, agentes de IA, RAG.\n\nCuéntame en los comentarios qué herramienta quieres ver en el próximo episodio.\n\nGuías gratis: {S}/es/\n\nTransparencia: la narración está generada con IA y una persona revisa cada vídeo antes de publicarlo.",
   kw="inteligencia artificial, IA, herramientas de IA, cómo usar la IA, ChatGPT, Claude, Gemini, prompts, tokens, ventana de contexto, agentes de IA, RAG, automatización, tutorial de IA, IA para principiantes, noticias de IA, shorts",
-  checks=["Chọn từ vựng chung Mỹ Latinh hay Tây Ban Nha: bản này dùng “vídeo” (Tây Ban Nha); Mỹ Latinh viết “video”.", "`config/channels.json` đang có sẵn tên “IA al Grano” (es-MX). “IA Paso a Paso” theo đúng mẫu các kênh hiện tại nhưng rất giống “IA Passo a Passo” (pt-PT) trong cùng file. Chủ chọn."]),
+  checks=["Chọn từ vựng chung Mỹ Latinh hay Tây Ban Nha: bản này dùng “vídeo” (Tây Ban Nha); Mỹ Latinh viết “video”.", "`config/channels.json` đang có sẵn tên “IA al Grano” (es-MX). kênh đã tạo dùng tên “Aprende IA Paso a Paso” vì YouTube từ chối “IA Paso a Paso”."]),
  "id": dict(title="Tiếng Indonesia (id)", name="AI Bertahap", alt=["AI Langkah demi Langkah", "Belajar AI Bertahap"],
   handle=["@aibertahap-tech", "@aibertahap-guia", "@belajaraibertahap"], fb=["aibertahap.tech", "aibertahap.id", "belajaraibertahap"],
   bio="AI dijelaskan dalam 60 detik. Alat dan tips, selangkah demi selangkah.",
@@ -46,14 +46,14 @@ json.dump({k: {"name": c["name"], "handle": c["handle"][0], "description": c["de
           open(os.path.join(R, "channels.new.copy.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 md = ["# 4 kênh ngôn ngữ mới: es, id, hi, ja", "",
- "Bộ nhận diện đã chuẩn bị. **Chưa tạo kênh, trang hay tài khoản nào, chưa tải gì lên.**", "",
+ "**4 kênh YouTube đã tạo ngày 2026-12-04:** `@iapasoapaso-tech`, `@aibertahap-tech`, `@aikadam-tech`, `@aiippo-tech`. Trang Facebook làm tay theo hướng dẫn dưới.", "",
  "## Chọn ngôn ngữ",
  "Giữ đúng es, id, hi, ja: cả 4 đều đã có bản site đầy đủ (18 bài mỗi ngôn ngữ). Site còn có ko, ru, tr, ar, th, it, nhưng trong repo không có số liệu khán giả nên không có cơ sở để nói ngôn ngữ nào tốt hơn.", "",
- "## Trước khi tạo",
- "- Handle và username dưới đây **chưa kiểm tra còn trống hay không**. Nếu bị trùng, dùng phương án 2, 3.",
+ "## Lưu ý",
+ "- Username Facebook dưới đây **chưa kiểm tra còn trống hay không**. Nếu bị trùng, dùng phương án 2, 3.",
  "- Username Facebook chỉ gồm chữ, số, dấu chấm. Trang mới có thể chưa đặt được username ngay.",
  "- Hạng mục (Category) Facebook cho cả 4 trang: **Education website** (Trang web giáo dục), giống bản mock của các trang hiện tại.",
- "- Mô tả nói “Chủ đề của series” chứ không nói “đang phát”, vì kênh chưa có video. Chỉ đăng mô tả khi giọng đọc AI và người duyệt đúng như câu minh bạch.",
+ "- Mô tả nói “Chủ đề của series” chứ không nói “đang phát”, vì lúc soạn kênh chưa có video. Chỉ đăng mô tả khi giọng đọc AI và người duyệt đúng như câu minh bạch.",
  "- Toàn bộ chữ es/id/hi/ja do AI viết, **chưa được người bản xứ kiểm tra**.", "",
  "Ảnh xem nhanh: `brand/final5/preview-new.png` (khung đỏ = vùng an toàn).", "",
  "## Cách dựng trang Facebook (làm tay)",
@@ -67,7 +67,7 @@ for k, c in C.items():
      "### Facebook", "Tên trang:", "```", c["name"], "```",
      f"Username: `{c['fb'][0]}` (dự phòng `{c['fb'][1]}`, `{c['fb'][2]}`)", "", "Hạng mục: `Education website`", "", "Giới thiệu ngắn:", "```", c["bio"], "```",
      "Website:", "```", f"{S}/{k}/", "```", f"Ảnh trong `{d}`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`", "",
-     "### YouTube", f"Handle: `{c['handle'][0]}` (dự phòng `{c['handle'][1]}`, `{c['handle'][2]}`)", "", "Mô tả:", "```", c["desc"], "```", "Từ khóa kênh:", "```", c["kw"], "```",
+     "### YouTube", f"Handle: `{c['handle'][0]}` (kênh đã tạo 2026-12-04)", "", "Mô tả:", "```", c["desc"], "```", "Từ khóa kênh:", "```", c["kw"], "```",
      f"Link kênh: `{S}/{k}/`", "", f"Ảnh trong `{d}`: avatar `yt-avatar-800.png`, banner `yt-banner-2560x1440.png`, watermark `yt-watermark-300.png`", "",
      "**Cần kiểm tra:**"] + [f"- {x}" for x in c["checks"]] + [""]
 open(os.path.join(R, "NEW-CHANNELS.md"), "w", encoding="utf-8").write("\n".join(md))

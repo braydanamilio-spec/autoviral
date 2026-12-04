@@ -196,13 +196,14 @@ def pill(d, x, y, text, f, fg, border=None, fill=None, padx=None, pady=None):
     d.text((x + padx - tb[0], y + pady - f.getbbox("A")[1] + f.size*0.0), text, font=f, fill=fg)
     return w, h
 
+SUB = {}  # per-language boost of badge/tagline/chips, for long channel names
 def lockup2(im, W, H, sw, sh, lang, accent, tile=None, texts=None):
     name, tag = (texts[0], texts[1]) if texts else (NAMES[lang], TAGS[lang]); LN = texts[2] if texts else LANGNAME[lang]; wide = sw/sh > 3
     mh = sh*(0.74 if wide else 0.56); gap = sh*0.14
     avail = sw*0.93 - mh*1.1 - gap*1.2; nsz = sh*(0.40 if wide else 0.30)
     d = ImageDraw.Draw(im)
     while True:
-        fn = fnt(nsz); fp = fnt(nsz*0.22); fg = fnt(nsz*0.34, False); fc = fnt(nsz*0.22)
+        k = SUB.get(lang, 1); fn = fnt(nsz); fp = fnt(nsz*0.22*k); fg = fnt(nsz*0.34*k, False); fc = fnt(nsz*0.22*k)
         chips = texts[3] if texts else TOPICS[lang]; cw = sum(fc.getbbox(c)[2] + fc.size*1.1 + fc.size*0.5 for c in chips)
         tw = max(d.textlength(name, font=fn), d.textlength(tag, font=fg), cw, d.textlength(LN, font=fp) + fp.size*1.1)
         g = nsz*0.17; hp = fp.size*1.56; hc = fc.size*1.56

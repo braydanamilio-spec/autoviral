@@ -1,15 +1,15 @@
 # 4 kênh ngôn ngữ mới: es, id, hi, ja
 
-Bộ nhận diện đã chuẩn bị. **Chưa tạo kênh, trang hay tài khoản nào, chưa tải gì lên.**
+**4 kênh YouTube đã tạo ngày 2026-12-04:** `@iapasoapaso-tech`, `@aibertahap-tech`, `@aikadam-tech`, `@aiippo-tech`. Trang Facebook làm tay theo hướng dẫn dưới.
 
 ## Chọn ngôn ngữ
 Giữ đúng es, id, hi, ja: cả 4 đều đã có bản site đầy đủ (18 bài mỗi ngôn ngữ). Site còn có ko, ru, tr, ar, th, it, nhưng trong repo không có số liệu khán giả nên không có cơ sở để nói ngôn ngữ nào tốt hơn.
 
-## Trước khi tạo
-- Handle và username dưới đây **chưa kiểm tra còn trống hay không**. Nếu bị trùng, dùng phương án 2, 3.
+## Lưu ý
+- Username Facebook dưới đây **chưa kiểm tra còn trống hay không**. Nếu bị trùng, dùng phương án 2, 3.
 - Username Facebook chỉ gồm chữ, số, dấu chấm. Trang mới có thể chưa đặt được username ngay.
 - Hạng mục (Category) Facebook cho cả 4 trang: **Education website** (Trang web giáo dục), giống bản mock của các trang hiện tại.
-- Mô tả nói “Chủ đề của series” chứ không nói “đang phát”, vì kênh chưa có video. Chỉ đăng mô tả khi giọng đọc AI và người duyệt đúng như câu minh bạch.
+- Mô tả nói “Chủ đề của series” chứ không nói “đang phát”, vì lúc soạn kênh chưa có video. Chỉ đăng mô tả khi giọng đọc AI và người duyệt đúng như câu minh bạch.
 - Toàn bộ chữ es/id/hi/ja do AI viết, **chưa được người bản xứ kiểm tra**.
 
 Ảnh xem nhanh: `brand/final5/preview-new.png` (khung đỏ = vùng an toàn).
@@ -22,12 +22,12 @@ Giữ đúng es, id, hi, ja: cả 4 đều đã có bản site đầy đủ (18 
 
 ## Tiếng Tây Ban Nha (es)
 
-**Tên:** `IA Paso a Paso`  ·  dự phòng: `IA al Grano`, `Aprende IA Paso a Paso`
+**Tên:** `Aprende IA Paso a Paso`  ·  dự phòng: `IA al Grano`, `IA Paso a Paso (YouTube từ chối)`
 
 ### Facebook
 Tên trang:
 ```
-IA Paso a Paso
+Aprende IA Paso a Paso
 ```
 Username: `iapasoapaso.tech` (dự phòng `iapasoapaso.guia`, `iaalgrano.tech`)
 
@@ -44,11 +44,11 @@ https://aistepguide.com/es/
 Ảnh trong `brand/final5/es/`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`
 
 ### YouTube
-Handle: `@iapasoapaso-tech` (dự phòng `@iapasoapaso-guia`, `@ia-algrano-tech`)
+Handle: `@iapasoapaso-tech` (kênh đã tạo 2026-12-04)
 
 Mô tả:
 ```
-La IA explicada en 60 segundos, sin rodeos.
+Aprende IA Paso a Paso: la IA explicada en 60 segundos, sin rodeos.
 
 Aquí aprendes a usar herramientas de inteligencia artificial paso a paso: Claude, ChatGPT, Gemini, NotebookLM, n8n y más. Cada vídeo trae 1 concepto, 1 ejemplo y 1 consejo que puedes usar hoy.
 
@@ -70,7 +70,7 @@ Link kênh: `https://aistepguide.com/es/`
 
 **Cần kiểm tra:**
 - Chọn từ vựng chung Mỹ Latinh hay Tây Ban Nha: bản này dùng “vídeo” (Tây Ban Nha); Mỹ Latinh viết “video”.
-- `config/channels.json` đang có sẵn tên “IA al Grano” (es-MX). “IA Paso a Paso” theo đúng mẫu các kênh hiện tại nhưng rất giống “IA Passo a Passo” (pt-PT) trong cùng file. Chủ chọn.
+- `config/channels.json` đang có sẵn tên “IA al Grano” (es-MX). kênh đã tạo dùng tên “Aprende IA Paso a Paso” vì YouTube từ chối “IA Paso a Paso”.
 
 ## Tiếng Indonesia (id)
 
@@ -96,7 +96,7 @@ https://aistepguide.com/id/
 Ảnh trong `brand/final5/id/`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`
 
 ### YouTube
-Handle: `@aibertahap-tech` (dự phòng `@aibertahap-guia`, `@belajaraibertahap`)
+Handle: `@aibertahap-tech` (kênh đã tạo 2026-12-04)
 
 Mô tả:
 ```
@@ -147,7 +147,7 @@ https://aistepguide.com/hi/
 Ảnh trong `brand/final5/hi/`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`
 
 ### YouTube
-Handle: `@aikadam-tech` (dự phòng `@aikadamdarkadam`, `@aasaanai-guide`)
+Handle: `@aikadam-tech` (kênh đã tạo 2026-12-04)
 
 Mô tả:
 ```
@@ -199,7 +199,7 @@ https://aistepguide.com/ja/
 Ảnh trong `brand/final5/ja/`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`
 
 ### YouTube
-Handle: `@aiippo-tech` (dự phòng `@ippozutsu-ai`, `@zerokara-ai-tech`)
+Handle: `@aiippo-tech` (kênh đã tạo 2026-12-04)
 
 Mô tả:
 ```

@@ -8,13 +8,14 @@ import build_final2 as F, build_final4 as B, build_final5 as A
 import build_final6 as K
 
 NEW = ["es", "id", "hi", "ja"]
-F.NAMES.update({"es": "IA Paso a Paso", "id": "AI Bertahap", "hi": "AI क़दम-दर-क़दम", "ja": "一歩ずつAI"})
+F.NAMES.update({"es": "Aprende IA Paso a Paso", "id": "AI Bertahap", "hi": "AI क़दम-दर-क़दम", "ja": "一歩ずつAI"})
 F.TAGS.update({"es": "La IA explicada en 60 segundos", "id": "AI dijelaskan dalam 60 detik", "hi": "60 सेकंड में AI को समझें", "ja": "60秒でわかるAI解説"})
 F.LANGNAME.update({"es": "ESPAÑOL", "id": "BAHASA INDONESIA", "hi": "हिन्दी", "ja": "日本語"})
 F.TOPICS.update({"es": ["Tokens", "Agentes", "RAG", "Prompts"], "id": ["Token", "Agen", "RAG", "Prompt"],
                  "hi": ["टोकन", "एजेंट", "RAG", "प्रॉम्प्ट"], "ja": ["トークン", "エージェント", "RAG", "プロンプト"]})
 F.CODES.update({"es": "ES", "id": "ID", "hi": "HI", "ja": "JA"})
 F.ACC.update({"es": "#f87171", "id": "#2dd4bf", "hi": "#f472b6", "ja": "#a3e635"})
+F.SUB["es"] = 1.4
 A.MONO.update({"es": "IA", "id": "AI", "hi": "AI", "ja": "AI"})
 
 # ---------- shaped fonts for non-Latin scripts ----------
