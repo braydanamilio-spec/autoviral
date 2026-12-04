@@ -66,6 +66,7 @@ jobs:
           if [ "$TORCH" = 1 ]; then pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; fi
           if [ "${{ inputs.words }}" = true ]; then PIP="$PIP faster-whisper"; fi
           pip install -q $PIP
+          case "$PIP" in *"misaki[ja]"*) python -m unidic download ;; esac   # Japanese G2P needs the MeCab dictionary
       - name: Build site (to read the exact page text)
         run: python3 site/build.py
       - name: Voice

@@ -243,7 +243,7 @@ def _supertonic(text, lang, dest, voice=None):
     t = _ST.get("m") or TTS(auto_download=True); _ST["m"] = t; parts = []
     style = t.get_voice_style(voice_name=voice or SUPERTONIC[lang])
     for i, (sn, gap) in enumerate(_sentences(text)):
-        wav, _ = t.synthesize(sn, voice_style=style, lang=lang)
+        wav, _ = t.synthesize(sn.replace("\u061b", ","), voice_style=style, lang=lang)   # Arabic semicolon is not in the model's character set
         raw = f"{dest}.{i}.raw.wav"; t.save_audio(wav, raw); w = f"{dest}.{i}.wav"; _wav24(raw, w, trim=True); os.remove(raw); parts.append((w, gap))
     if not parts: return False
     _join(parts, dest); return True
