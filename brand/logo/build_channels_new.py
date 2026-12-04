@@ -6,7 +6,6 @@ import os, subprocess, tempfile
 from PIL import Image, ImageDraw
 import build_final2 as F, build_final5 as A
 import build_final6 as K
-import build_avatars as AV
 
 NEW = ["es", "id", "hi", "ja"]
 F.NAMES.update({"es": "Aprende IA Paso a Paso", "id": "AI Bertahap", "hi": "AI क़दम-दर-क़दम", "ja": "一歩ずつAI"})
@@ -63,8 +62,7 @@ def main():
         K.banner(lang, 2560, 1440, 1546, 423).convert("RGB").save(os.path.join(d, "yt-banner-2560x1440.png"), optimize=True)
         K.banner(lang, 1640, 624, 1000, 400, crop_y=100).convert("RGB").save(os.path.join(d, "fb-cover-1640x624.png"), optimize=True)
     PROC.stdin.close()
-    AV.main()  # full-bleed avatars + watermarks (all languages)
-    # review sheet: full banner (red = safe area), FB cover (red = mobile crop), avatar circle, watermark
+    # review sheet: full banner (red = safe area), FB cover (red = mobile crop); avatars: build_final7.py
     sheet = Image.new("RGB", (1900, 4 * 400), (24, 28, 44))
     for i, lang in enumerate(NEW):
         d = os.path.join(out, lang); y = i * 400 + 20
@@ -72,9 +70,6 @@ def main():
         ImageDraw.Draw(b).rectangle([507 / 4, 508 / 4, 2053 / 4, 931 / 4], outline=(255, 60, 60)); sheet.paste(b, (20, y))
         c = Image.open(os.path.join(d, "fb-cover-1640x624.png")).resize((820, 312), Image.LANCZOS)
         ImageDraw.Draw(c).rectangle([265 / 2, 0, 1374 / 2, 311], outline=(255, 60, 60)); sheet.paste(c, (680, y))
-        av = Image.open(os.path.join(d, "yt-avatar-800.png")).resize((220, 220), Image.LANCZOS)
-        m = Image.new("L", (220, 220), 0); ImageDraw.Draw(m).ellipse([0, 0, 219, 219], fill=255); sheet.paste(av, (1520, y), m)
-        w = Image.open(os.path.join(d, "yt-watermark-300.png")).resize((100, 100), Image.LANCZOS); sheet.paste(w, (1770, y + 60), w)
     sheet.save(os.path.join(out, "preview-new.png"), optimize=True); print("ok")
 
 if __name__ == "__main__": main()

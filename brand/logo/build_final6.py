@@ -51,7 +51,7 @@ def main():
         d = os.path.join(ROOT, lang); os.makedirs(d, exist_ok=True)
         banner(lang, 2560, 1440, 1546, 423).convert("RGB").save(os.path.join(d, "yt-banner-2560x1440.png"), optimize=True)
         banner(lang, 1640, 624, 1000, 400, crop_y=100).convert("RGB").save(os.path.join(d, "fb-cover-1640x624.png"), optimize=True)
-    import build_avatars; build_avatars.main()   # avatars are full-bleed now, not the final4 tile
+        for nm in ("yt-avatar-800.png", "fb-avatar-1080.png"): Image.open(os.path.join(ROOT, "..", "final4", lang, nm)).save(os.path.join(d, nm))
     # og image for the web hub (replaces the flat-logo version)
     og = banner("en", 1200, 630, 1100, 420, crop_y=60, texts=("AI Step Guide", "Learn AI tools, one step at a time", "AISTEPGUIDE.COM", ["Tokens", "Agents", "RAG", "Prompts"]))
     og.convert("RGB").save(os.path.join(ROOT, "og-default.png"), optimize=True); og.crop((0, 15, 1200, 615)).convert("RGB").resize((1200, 600)).save(os.path.join(ROOT, "twitter-card.png"), optimize=True)

@@ -124,5 +124,5 @@ Nếu muốn thêm nền AI: (1) avatar — "square 1:1 dark navy background, so
 - Kiểm tra: `mock-youtube-{vi,en}.png` (banner + avatar 150px + avatar 48px ở feed), `mock-facebook-{vi,en}.png` (cover, avatar chồng góc, crop mobile), `compare-before-after.png` (final2 phẳng vs final5).
 - Web: `brand/final5/og-default.png` (1200×630) và `twitter-card.png` (1200×600) dùng cùng khối kính + nền bậc thang ("AI Step Guide — Learn AI tools, one step at a time"); thay `og-default.png`/`twitter-card.png` cũ (logo phẳng) trong `site/` (do session website). Favicon vẫn lấy từ `brand/final4/favicon/`.
 
-## Avatar tràn viền (thay avatar final4/final5 kiểu ô kính)
-Luật chủ kênh: **không** đặt ô vuông bo góc giữa nền đen/navy, không khung, không viền tối, không hào quang. `python3 brand/logo/build_avatars.py` → `brand/final5/<lang>/{yt-avatar-800,fb-avatar-1080,yt-watermark-300}.png` (9 ngôn ngữ), duyệt ở `brand/final5/avatars-circle-preview.png`. Script tự QC viền sáng và nội dung nằm trong hình tròn.
+## Nguồn sự thật: `brand/manifest.json` (avatar = `brand/final6/`)
+Mỗi ngôn ngữ: tên, handle, avatar YT/FB, banner, cover, watermark. Script và tài liệu đọc đường dẫn từ đây; đổi ảnh/tên thì sửa manifest. Avatar: bản tràn viền final6 (chủ đã duyệt), thay avatar ô kính final4/final5. Tạo lại: `python3 brand/logo/build_final7.py`. CI `brand-check.yml` chạy `tests/test_brand.py`.

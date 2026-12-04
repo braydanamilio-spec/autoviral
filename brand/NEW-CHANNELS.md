@@ -16,7 +16,7 @@ Giữ đúng es, id, hi, ja: cả 4 đều đã có bản site đầy đủ (18 
 
 ## Cách dựng trang Facebook (làm tay)
 1. Tạo Trang, dán **Tên**, chọn hạng mục, dán **Giới thiệu ngắn**.
-2. Ảnh đại diện: `fb-avatar-1080.png`. Ảnh bìa: `fb-cover-1640x624.png`.
+2. Ảnh đại diện và ảnh bìa: đúng đường dẫn ghi ở từng ngôn ngữ (nguồn: `brand/manifest.json`; avatar duyệt ở `brand/final6/preview-circle.png`).
 3. Website: dán link site của ngôn ngữ đó. Đặt username.
 4. Gửi lại link Trang để thêm vào `site/config.json` (`facebook_pages`).
 
@@ -41,7 +41,7 @@ Website:
 ```
 https://aistepguide.com/es/
 ```
-Ảnh trong `brand/final5/es/`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`
+Ảnh: `brand/final6/es/fb-avatar-1080.png`, `brand/final5/es/fb-cover-1640x624.png`
 
 ### YouTube
 Handle: `@iapasoapaso-tech` (kênh đã tạo 2026-12-04)
@@ -66,7 +66,7 @@ inteligencia artificial, IA, herramientas de IA, cómo usar la IA, ChatGPT, Clau
 ```
 Link kênh: `https://aistepguide.com/es/`
 
-Ảnh trong `brand/final5/es/`: avatar `yt-avatar-800.png`, banner `yt-banner-2560x1440.png`, watermark `yt-watermark-300.png`
+Ảnh: avatar `brand/final6/es/yt-avatar-800.png`, banner `brand/final5/es/yt-banner-2560x1440.png`, watermark `brand/final6/es/yt-watermark-300.png`
 
 **Cần kiểm tra:**
 - Chọn từ vựng chung Mỹ Latinh hay Tây Ban Nha: bản này dùng “vídeo” (Tây Ban Nha); Mỹ Latinh viết “video”.
@@ -93,7 +93,7 @@ Website:
 ```
 https://aistepguide.com/id/
 ```
-Ảnh trong `brand/final5/id/`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`
+Ảnh: `brand/final6/id/fb-avatar-1080.png`, `brand/final5/id/fb-cover-1640x624.png`
 
 ### YouTube
 Handle: `@aibertahap-tech` (kênh đã tạo 2026-12-04)
@@ -118,7 +118,7 @@ kecerdasan buatan, AI, alat AI, cara pakai AI, ChatGPT, Claude, Gemini, prompt, 
 ```
 Link kênh: `https://aistepguide.com/id/`
 
-Ảnh trong `brand/final5/id/`: avatar `yt-avatar-800.png`, banner `yt-banner-2560x1440.png`, watermark `yt-watermark-300.png`
+Ảnh: avatar `brand/final6/id/yt-avatar-800.png`, banner `brand/final5/id/yt-banner-2560x1440.png`, watermark `brand/final6/id/yt-watermark-300.png`
 
 **Cần kiểm tra:**
 - Tên chính “AI Bertahap”: người bản xứ xác nhận nghe tự nhiên (không bị hiểu là “AI theo giai đoạn”).
@@ -144,7 +144,7 @@ Website:
 ```
 https://aistepguide.com/hi/
 ```
-Ảnh trong `brand/final5/hi/`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`
+Ảnh: `brand/final6/hi/fb-avatar-1080.png`, `brand/final5/hi/fb-cover-1640x624.png`
 
 ### YouTube
 Handle: `@aikadam-tech` (kênh đã tạo 2026-12-04)
@@ -169,7 +169,7 @@ Từ khóa kênh:
 ```
 Link kênh: `https://aistepguide.com/hi/`
 
-Ảnh trong `brand/final5/hi/`: avatar `yt-avatar-800.png`, banner `yt-banner-2560x1440.png`, watermark `yt-watermark-300.png`
+Ảnh: avatar `brand/final6/hi/yt-avatar-800.png`, banner `brand/final5/hi/yt-banner-2560x1440.png`, watermark `brand/final6/hi/yt-watermark-300.png`
 
 **Cần kiểm tra:**
 - Tên, tagline “60 सेकंड में AI को समझें” và mô tả: cần người bản xứ đọc lại.
@@ -196,7 +196,7 @@ Website:
 ```
 https://aistepguide.com/ja/
 ```
-Ảnh trong `brand/final5/ja/`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`
+Ảnh: `brand/final6/ja/fb-avatar-1080.png`, `brand/final5/ja/fb-cover-1640x624.png`
 
 ### YouTube
 Handle: `@aiippo-tech` (kênh đã tạo 2026-12-04)
@@ -221,7 +221,7 @@ AI, 人工知能, 生成AI, AIツール, AI 使い方, ChatGPT, Claude, Gemini, 
 ```
 Link kênh: `https://aistepguide.com/ja/`
 
-Ảnh trong `brand/final5/ja/`: avatar `yt-avatar-800.png`, banner `yt-banner-2560x1440.png`, watermark `yt-watermark-300.png`
+Ảnh: avatar `brand/final6/ja/yt-avatar-800.png`, banner `brand/final5/ja/yt-banner-2560x1440.png`, watermark `brand/final6/ja/yt-watermark-300.png`
 
 **Cần kiểm tra:**
 - Tên “一歩ずつAI” và câu trong mô tả: cần người bản xứ đọc lại (độ tự nhiên, mức lịch sự です・ます).

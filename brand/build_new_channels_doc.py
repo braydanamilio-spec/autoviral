@@ -3,6 +3,7 @@
 Kept apart from channels.copy.json on purpose: site/build.py reads that file, and these channels do not exist yet.
 Move an entry over once its channel is created. Run: python3 brand/build_new_channels_doc.py"""
 import json, os, re
+import manifest as MF
 
 R = os.path.dirname(os.path.abspath(__file__))
 S = "https://aistepguide.com"
@@ -34,6 +35,9 @@ C = {
   checks=["Tên “一歩ずつAI” và câu trong mô tả: cần người bản xứ đọc lại (độ tự nhiên, mức lịch sự です・ます)."]),
 }
 
+for k, c in C.items():   # name, main handle: manifest is the source of truth
+    c["name"] = MF.CHANNELS[k]["name"]; c["handle"][0] = MF.CHANNELS[k]["handle"]
+
 # platform limits
 for k, c in C.items():
     assert len(c["desc"]) <= 1000, (k, "desc", len(c["desc"]))
@@ -58,17 +62,16 @@ md = ["# 4 kênh ngôn ngữ mới: es, id, hi, ja", "",
  "Ảnh xem nhanh: `brand/final5/preview-new.png` (khung đỏ = vùng an toàn).", "",
  "## Cách dựng trang Facebook (làm tay)",
  "1. Tạo Trang, dán **Tên**, chọn hạng mục, dán **Giới thiệu ngắn**.",
- "2. Ảnh đại diện: `fb-avatar-1080.png`. Ảnh bìa: `fb-cover-1640x624.png`.",
+ "2. Ảnh đại diện và ảnh bìa: đúng đường dẫn ghi ở từng ngôn ngữ (nguồn: `brand/manifest.json`; avatar duyệt ở `brand/final6/preview-circle.png`).",
  "3. Website: dán link site của ngôn ngữ đó. Đặt username.",
  "4. Gửi lại link Trang để thêm vào `site/config.json` (`facebook_pages`).", ""]
 for k, c in C.items():
-    d = f"brand/final5/{k}/"
     md += [f"## {c['title']}", "", f"**Tên:** `{c['name']}`  ·  dự phòng: `{c['alt'][0]}`, `{c['alt'][1]}`", "",
      "### Facebook", "Tên trang:", "```", c["name"], "```",
      f"Username: `{c['fb'][0]}` (dự phòng `{c['fb'][1]}`, `{c['fb'][2]}`)", "", "Hạng mục: `Education website`", "", "Giới thiệu ngắn:", "```", c["bio"], "```",
-     "Website:", "```", f"{S}/{k}/", "```", f"Ảnh trong `{d}`: `fb-avatar-1080.png`, `fb-cover-1640x624.png`", "",
+     "Website:", "```", f"{S}/{k}/", "```", f"Ảnh: `{MF.CHANNELS[k]['fb_avatar']}`, `{MF.CHANNELS[k]['cover']}`", "",
      "### YouTube", f"Handle: `{c['handle'][0]}` (kênh đã tạo 2026-12-04)", "", "Mô tả:", "```", c["desc"], "```", "Từ khóa kênh:", "```", c["kw"], "```",
-     f"Link kênh: `{S}/{k}/`", "", f"Ảnh trong `{d}`: avatar `yt-avatar-800.png`, banner `yt-banner-2560x1440.png`, watermark `yt-watermark-300.png`", "",
+     f"Link kênh: `{S}/{k}/`", "", f"Ảnh: avatar `{MF.CHANNELS[k]['yt_avatar']}`, banner `{MF.CHANNELS[k]['banner']}`, watermark `{MF.CHANNELS[k]['watermark']}`", "",
      "**Cần kiểm tra:**"] + [f"- {x}" for x in c["checks"]] + [""]
 open(os.path.join(R, "NEW-CHANNELS.md"), "w", encoding="utf-8").write("\n".join(md))
 print("ok", {k: (len(c["desc"]), len(c["kw"])) for k, c in C.items()})

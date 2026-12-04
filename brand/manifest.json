@@ -1,0 +1,86 @@
+{
+  "_note": "Single source of truth for channel brand assets, names, handles. Checked by tests/test_brand.py.",
+  "channels": {
+    "vi": {
+      "name": "AI Từng Bước",
+      "handle": "@aitungbuoc-tech",
+      "yt_avatar": "brand/final6/vi/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/vi/fb-avatar-1080.png",
+      "banner": "brand/final5/vi/yt-banner-2560x1440.png",
+      "cover": "brand/final5/vi/fb-cover-1640x624.png",
+      "watermark": "brand/final6/vi/yt-watermark-300.png"
+    },
+    "en": {
+      "name": "AI Step by Step",
+      "handle": "@aistep-tech",
+      "yt_avatar": "brand/final6/en/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/en/fb-avatar-1080.png",
+      "banner": "brand/final5/en/yt-banner-2560x1440.png",
+      "cover": "brand/final5/en/fb-cover-1640x624.png",
+      "watermark": "brand/final6/en/yt-watermark-300.png"
+    },
+    "pt-BR": {
+      "name": "IA na Prática",
+      "handle": "@iapratica-tech",
+      "yt_avatar": "brand/final6/pt-BR/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/pt-BR/fb-avatar-1080.png",
+      "banner": "brand/final5/pt-BR/yt-banner-2560x1440.png",
+      "cover": "brand/final5/pt-BR/fb-cover-1640x624.png",
+      "watermark": "brand/final6/pt-BR/yt-watermark-300.png"
+    },
+    "de": {
+      "name": "KI Schritt für Schritt",
+      "handle": "@ki-schritt-tech",
+      "yt_avatar": "brand/final6/de/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/de/fb-avatar-1080.png",
+      "banner": "brand/final5/de/yt-banner-2560x1440.png",
+      "cover": "brand/final5/de/fb-cover-1640x624.png",
+      "watermark": "brand/final6/de/yt-watermark-300.png"
+    },
+    "fr": {
+      "name": "L'IA pas à pas",
+      "handle": "@ia-pasapas-tech",
+      "yt_avatar": "brand/final6/fr/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/fr/fb-avatar-1080.png",
+      "banner": "brand/final5/fr/yt-banner-2560x1440.png",
+      "cover": "brand/final5/fr/fb-cover-1640x624.png",
+      "watermark": "brand/final6/fr/yt-watermark-300.png"
+    },
+    "es": {
+      "name": "Aprende IA Paso a Paso",
+      "handle": "@iapasoapaso-tech",
+      "yt_avatar": "brand/final6/es/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/es/fb-avatar-1080.png",
+      "banner": "brand/final5/es/yt-banner-2560x1440.png",
+      "cover": "brand/final5/es/fb-cover-1640x624.png",
+      "watermark": "brand/final6/es/yt-watermark-300.png"
+    },
+    "id": {
+      "name": "AI Bertahap",
+      "handle": "@aibertahap-tech",
+      "yt_avatar": "brand/final6/id/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/id/fb-avatar-1080.png",
+      "banner": "brand/final5/id/yt-banner-2560x1440.png",
+      "cover": "brand/final5/id/fb-cover-1640x624.png",
+      "watermark": "brand/final6/id/yt-watermark-300.png"
+    },
+    "hi": {
+      "name": "AI क़दम-दर-क़दम",
+      "handle": "@aikadam-tech",
+      "yt_avatar": "brand/final6/hi/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/hi/fb-avatar-1080.png",
+      "banner": "brand/final5/hi/yt-banner-2560x1440.png",
+      "cover": "brand/final5/hi/fb-cover-1640x624.png",
+      "watermark": "brand/final6/hi/yt-watermark-300.png"
+    },
+    "ja": {
+      "name": "一歩ずつAI",
+      "handle": "@aiippo-tech",
+      "yt_avatar": "brand/final6/ja/yt-avatar-800.png",
+      "fb_avatar": "brand/final6/ja/fb-avatar-1080.png",
+      "banner": "brand/final5/ja/yt-banner-2560x1440.png",
+      "cover": "brand/final5/ja/fb-cover-1640x624.png",
+      "watermark": "brand/final6/ja/yt-watermark-300.png"
+    }
+  }
+}

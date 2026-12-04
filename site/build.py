@@ -211,6 +211,7 @@ def front(path):
 
 # ---------------------------------------------------------------- data
 channels_raw = json.load(open(os.path.join(REPO, "config", "channels.json"), encoding="utf-8"))["channels"]
+BRAND_MANIFEST = json.load(open(os.path.join(REPO, "brand", "manifest.json"), encoding="utf-8"))["channels"]
 copy_raw = json.load(open(os.path.join(REPO, "brand", "channels.copy.json"), encoding="utf-8"))
 CHANNELS = {}
 for c in channels_raw:  # only non-sensitive fields are used (no owner emails)
@@ -2177,7 +2178,7 @@ def build_assets():
         warn("Pillow missing: channel avatars skipped")
         return
     for cid in ACCENT:
-        for src in (os.path.join(fin, cid, "yt-avatar-800.png"), os.path.join(logo, "channels", "avatar.%s.png" % cid), os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)):
+        for src in (os.path.join(REPO, BRAND_MANIFEST.get(cid, {}).get("yt_avatar", "missing")), os.path.join(logo, "channels", "avatar.%s.png" % cid), os.path.join(REPO, "brand", "out", "avatar.%s.png" % cid)):
             if os.path.exists(src):
                 Image.open(src).convert("RGBA").resize((128, 128), Image.LANCZOS).save(os.path.join(OUT, "img", "avatar-%s.png" % cid), optimize=True)
                 break
