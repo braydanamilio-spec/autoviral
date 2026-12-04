@@ -1,0 +1,31 @@
+name: voice-approved
+# Owner gate 1: silent drafts approved in /admin -> voiced render (free voices, qc=enforce) -> QC POST >= 92 -> video-post
+# -> stage final_review. Skips quietly without the secret REVIEW_FIREBASE_SA. docs/RUNBOOK.md.
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'true = only list what would be voiced', default: 'true' }
+permissions: { contents: write, actions: write }
+concurrency: { group: voice-approved, cancel-in-progress: false }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY: ${{ inputs.dry_run }}
+      REVIEW_FIREBASE_SA: ${{ secrets.REVIEW_FIREBASE_SA }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q google-auth requests
+      - name: Voice the approved drafts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$DRY" = true ]; then python3 scripts/release_gate.py voice
+          else python3 scripts/release_gate.py voice --send --push; fi

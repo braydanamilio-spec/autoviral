@@ -84,17 +84,21 @@ def title_of(path):
 
 def cmd_pick(a):
     d = load(); by = {x.get("id"): x for x in d["items"]}
-    picked = []
+    picked = []; redo = set((a.redo or "").split())
     for cid, kind, slug, lang, path in candidates():
         it = by.get(cid); h = sha(path)
-        if it is not None:
+        if redo and cid not in redo:
+            continue
+        if redo and (it or {}).get("upload"):
+            print(f"skip {cid}: already uploaded, not redrafting", file=sys.stderr); continue
+        if it is not None and not redo:
             if it.get("stage") not in REDRAFT_STAGES or it.get("script_sha") in (None, h):
                 continue            # past draft stage, legacy item, or draft already matches the script
         q = pre(path)
         if not q or not q["pass"]:
             print(f"skip {cid}: PRE {q and q['score']} (needs >= {THRESHOLD:g}, no critical)", file=sys.stderr)
             continue
-        picked.append({"id": cid, "kind": kind, "slug": slug, "lang": lang, "sha": h, "pre": q, "title": title_of(path)})
+        picked.append({"id": cid, "kind": kind, "slug": slug, "lang": lang, "sha": h, "pre": q, "title": title_of(path), "redo": cid in redo})
     # long first (owner priority), then Shorts; best PRE first inside each kind; cap per night
     picked.sort(key=lambda x: (x["kind"] != "long", -(x["pre"]["score"] or 0), x["id"]))
     picked = picked[: a.max]
@@ -107,7 +111,7 @@ def cmd_record(a):
     d = load(); by = {x.get("id"): x for x in d["items"]}
     p = {x["id"]: x for x in json.load(open(a.pick, encoding="utf-8"))["items"]}[a.id]
     it = by.get(a.id)
-    if it is not None and it.get("stage") not in REDRAFT_STAGES:
+    if it is not None and it.get("stage") not in REDRAFT_STAGES and not (p.get("redo") and not it.get("upload")):
         print(f"skip {a.id}: item moved to stage {it.get('stage')} meanwhile", file=sys.stderr)
         return
     if it is None:
@@ -117,7 +121,9 @@ def cmd_record(a):
                "script_sha": p["sha"], "run_id": str(a.run),
                "run_url": f"https://github.com/{REPO}/actions/runs/{a.run}",
                "artifact": f"long-{p['slug']}-{p['lang']}" if p["kind"] == "long" else f"videos-{p['slug']}",
-               "updated": now()})
+               "drafted_at": now(), "updated": now()})
+    for k in ("voiced_sha", "voiced_at", "voice_failed_at"):
+        it.pop(k, None)
     it.setdefault("qc", {})["pre"] = p["pre"]
     it["qc"].pop("post", None)
     it.pop("fixes", None)
@@ -126,7 +132,7 @@ def cmd_record(a):
 
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
-    p = sp.add_parser("pick"); p.add_argument("--max", type=int, default=4)
+    p = sp.add_parser("pick"); p.add_argument("--max", type=int, default=4); p.add_argument("--redo", default="", help="space-separated ids to draft again (silent) even if past the draft stage, e.g. after a script rewrite")
     p = sp.add_parser("record"); p.add_argument("--pick", required=True); p.add_argument("--id", required=True); p.add_argument("--run", required=True)
     a = ap.parse_args()
     {"pick": cmd_pick, "record": cmd_record}[a.cmd](a)

@@ -1,0 +1,49 @@
+name: publish-approved
+# Owner gate 2: videos approved in /admin -> YouTube PRIVATE + publishAt (pipeline/data/schedule/plan.json).
+# DRY-RUN unless config/upload.json enables real uploads (default OFF) and, for manual runs, send=true.
+# Skips quietly without REVIEW_FIREBASE_SA / YT_* secrets. docs/RUNBOOK.md.
+on:
+  schedule:
+    - cron: '23 5,11 * * *'
+  workflow_dispatch:
+    inputs:
+      send: { description: 'true = upload for real (still needs config/upload.json ON)', default: 'false' }
+permissions: { contents: write, actions: read }
+concurrency: { group: youtube-upload, cancel-in-progress: false }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SEND: ${{ github.event_name == 'schedule' || inputs.send == 'true' }}
+      REVIEW_FIREBASE_SA: ${{ secrets.REVIEW_FIREBASE_SA }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_CLIENT_ID_VI: ${{ secrets.YT_CLIENT_ID_VI }}
+      YT_CLIENT_SECRET_VI: ${{ secrets.YT_CLIENT_SECRET_VI }}
+      YT_REFRESH_TOKEN_VI: ${{ secrets.YT_REFRESH_TOKEN_VI }}
+      YT_CLIENT_ID_EN: ${{ secrets.YT_CLIENT_ID_EN }}
+      YT_CLIENT_SECRET_EN: ${{ secrets.YT_CLIENT_SECRET_EN }}
+      YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+      YT_CLIENT_ID_PT_BR: ${{ secrets.YT_CLIENT_ID_PT_BR }}
+      YT_CLIENT_SECRET_PT_BR: ${{ secrets.YT_CLIENT_SECRET_PT_BR }}
+      YT_REFRESH_TOKEN_PT_BR: ${{ secrets.YT_REFRESH_TOKEN_PT_BR }}
+      YT_CLIENT_ID_DE: ${{ secrets.YT_CLIENT_ID_DE }}
+      YT_CLIENT_SECRET_DE: ${{ secrets.YT_CLIENT_SECRET_DE }}
+      YT_REFRESH_TOKEN_DE: ${{ secrets.YT_REFRESH_TOKEN_DE }}
+      YT_CLIENT_ID_FR: ${{ secrets.YT_CLIENT_ID_FR }}
+      YT_CLIENT_SECRET_FR: ${{ secrets.YT_CLIENT_SECRET_FR }}
+      YT_REFRESH_TOKEN_FR: ${{ secrets.YT_REFRESH_TOKEN_FR }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q google-auth requests pillow numpy
+      - name: Upload approved videos (private + publishAt)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$SEND" = true ]; then python3 scripts/release_gate.py upload --send --push
+          else python3 scripts/release_gate.py upload; fi

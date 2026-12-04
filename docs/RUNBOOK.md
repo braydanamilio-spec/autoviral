@@ -50,3 +50,24 @@ QC ≥ 92 honest (never loosen thresholds) · new verifiable value, sources for 
 2. For each new topic: script → `av.sh qc` → `av.sh render` → `av.sh fetch` → if POST < 92 apply fix list and re-render; if ≥ 92 send to owner review.
 3. After owner approval: schedule uploads within quota; update HANDOFF §11 state in ≤ 5 lines.
 4. Site: check `site-deploy` and `ci` green; Lighthouse ≥ 0.95.
+
+## Duyệt -> giọng -> tải lên (2 cổng của chủ)
+
+Luồng: `auto-draft` (nháp câm) -> **chủ duyệt visual trong /admin** -> `voice-approved` (giọng free, `qc=enforce`, QC POST >= 92, `video-post`) -> `final_review` -> **chủ duyệt final** -> `publish-approved` (YouTube private + publishAt). Logic: `scripts/release_gate.py`, test `tests/check_release_gate.py`.
+
+- Duyệt chỉ có hiệu lực cho đúng bản đã xem: kịch bản không đổi (sha) **và** bấm duyệt sau lúc nháp/bản giọng được tạo. Đổi kịch bản: chạy `auto-draft` với `redo` rồi duyệt lại.
+- `voice-approved` chạy mỗi 3 giờ (tay: mặc định `dry_run=true`). Chỉ video dài có `tts: auto`; không bao giờ ElevenLabs. Short chưa có đường giọng free nên bị bỏ qua. Render lỗi/QC trượt: ghi `fixes`, chờ duyệt lại mới thử lại.
+- `publish-approved`: mặc định **dry-run**. Bật thật cần `config/upload.json` `real_uploads_enabled=true` + `owner_ok` (tay thêm `send=true`; lịch tự chạy sẽ upload khi công tắc ON). Giờ đăng lấy từ `pipeline/data/schedule/plan.json` (chạy lại `scripts/schedule_plan.py` khi hết slot). Tối đa 5/ngày (giờ Thái Bình Dương). Video private + publishAt **tự công khai đúng giờ đó**.
+- Chống trùng: `item.upload` được push vào `videos.json` trước khi tải. `uploading` / `check_studio`: kiểm tra YouTube Studio, chỉ xoá `upload` khi chắc video chưa tồn tại.
+- Artifact render giữ 14 ngày; quá hạn phải render giọng lại.
+- /admin: sau khi pipeline render giọng, trạng thái hiển thị vẫn theo quyết định cũ trong Firestore; bấm tiến tới `approved` (voiced -> final_review -> approved) sau khi đã xem bản giọng.
+
+### Secrets (GitHub repo -> Settings -> Secrets and variables -> Actions -> New repository secret)
+
+| Tên | Dùng cho |
+|---|---|
+| `REVIEW_FIREBASE_SA` | JSON của service account chỉ có vai trò *Cloud Datastore Viewer* (đọc `reviews`) |
+| `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | OAuth client (hoặc riêng từng kênh: thêm hậu tố `_VI`, `_EN`, `_PT_BR`, `_DE`, `_FR`) |
+| `YT_REFRESH_TOKEN_VI` (+ `_EN`, `_PT_BR`, `_DE`, `_FR`) | refresh token từng kênh (`zsh scripts/yt_tokens.sh <KEY>`, docs/YOUTUBE-SETUP.md) |
+
+Thiếu secret: workflow tự bỏ qua, không báo đỏ. Cập nhật `docs/PRIVATE-ACCOUNTS.md` khi thêm key.
