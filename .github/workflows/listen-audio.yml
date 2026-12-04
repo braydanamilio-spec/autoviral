@@ -12,7 +12,7 @@ on:
       shards: { description: 'split each language over N parallel jobs (slow local voices, e.g. vi VieNeu: 4)', default: '1' }
       engine: { description: 'edge = Microsoft neural voice, ONE continuous request per article (gapless) + word boundaries | auto = channel voices (VieNeu/Kokoro/Qwen3)', default: 'edge' }
       voice: { description: 'edge voice override (one lang), e.g. vi-VN-NamMinhNeural; empty = per-language default', default: '' }
-      ab: { description: 'A/B samples only (no publish): comma voices, e.g. vi-VN-HoaiMyNeural,vi-VN-NamMinhNeural,vieneu', default: '' }
+      ab: { description: 'A/B samples only (no publish): e.g. vieneu:all,piper,kokoro:af_heart,kokoro:am_puck (other-language voices are skipped)', default: '' }
       publish: { description: 'upload mp3 to the release + commit timing JSON + deploy (false = artifact samples only)', default: 'true' }
 permissions: { contents: read }
 concurrency: { group: listen-audio, cancel-in-progress: false }

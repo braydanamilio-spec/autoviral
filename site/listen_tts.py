@@ -329,6 +329,26 @@ def voice_page(page, lang, slug, outdir, cache, words):
     return mp3, doc
 
 
+AB_LOCAL = {"vieneu": ("vi",), "kokoro": ("en", "pt", "fr", "es", "hi", "ja"), "qwen3clone": ("pt", "de", "fr"), "piper": ("vi", "en", "pt", "de", "fr")}
+
+
+def ab_expand(lang, voices):
+    """drop voices of other languages (one --ab list serves every matrix job); "vieneu:all" = every preset voice."""
+    import tts
+    out = []
+    for v in voices:
+        eng, _, sub_voice = v.partition(":")
+        if eng in AB_LOCAL:
+            if lang not in AB_LOCAL[eng]: continue
+        elif not v.startswith(lang + "-"): continue      # an edge voice name
+        if eng == "vieneu" and sub_voice == "all":
+            from vieneu import Vieneu
+            names = [x[0] if isinstance(x, (list, tuple)) else str(x) for x in Vieneu().list_preset_voices()]
+            out += ["vieneu:" + n for n in names if tts._ascii(n.split("(")[0]) not in {tts._ascii(b) for b in tts.BANNED_VOICES} and not any(tts._ascii(b) in tts._ascii(n) for b in tts.BANNED_VOICES)]
+        else: out.append(v)
+    return out
+
+
 def ab_samples(page, lang, slug, voices, secs=30):
     """same opening (~30 s) of one article in several voices, loudness-normalised, for the owner to pick."""
     import tts
@@ -339,16 +359,17 @@ def ab_samples(page, lang, slug, voices, secs=30):
         text += x + " "
     od = os.path.join(REPO, "out", "listen-ab"); os.makedirs(od, exist_ok=True); cache = os.path.join(REPO, "out", "listen-cache", "ab")
     os.makedirs(cache, exist_ok=True); open(os.path.join(od, "%s-text.txt" % lang), "w", encoding="utf-8").write(text)
-    for v in voices:
-        name = re.sub(r"^[a-z]{2}-[A-Z]{2}-|Neural$", "", v).lower(); raw = os.path.join(cache, name + ".raw.mp3")
-        if v == "vieneu" or v in ("kokoro", "qwen3clone"):
+    for v in ab_expand(lang, voices):
+        eng, _, sub_voice = v.partition(":")
+        name = re.sub(r"[\W_]+", "-", re.sub(r"^[a-z]{2}-[A-Z]{2}-|Neural$", "", v)).strip("-").lower(); raw = os.path.join(cache, name + ".raw.mp3")
+        if eng in AB_LOCAL:
             parts = []
             for _, x in sp:
                 if sum(len(y) for y in parts) > secs * cps: break
                 parts.append(x)
             wavs = []
             for i, x in enumerate(parts):
-                m, _ = tts.synth(x, LOCAL_LANG[lang], v, cache, tier="volume", strict=True)
+                m, _ = tts.synth(x, LOCAL_LANG[lang], eng, cache, tier="volume", strict=True, voice=sub_voice or None)
                 if not m: raise SystemExit("%s failed" % v)
                 w = os.path.join(cache, "%s%03d.wav" % (name, i)); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", m, "-ar", "24000", "-ac", "1", w], check=True); wavs.append(w)
             lst = os.path.join(cache, name + ".txt"); open(lst, "w").write("".join("file '%s'\n" % os.path.abspath(w) for w in wavs))
