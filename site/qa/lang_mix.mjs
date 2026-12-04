@@ -90,6 +90,7 @@ await browser.close();
 const head = `lang-mix: ${all.length} pages, ${bad.length} problems`;
 const rows = bad.slice(0, 200).map((b) => `| ${b.why} | ${b.p} | ${b.state} ${b.k} | ${b.s.replace(/[|\n]+/g, ' ')} |`);
 console.log(head); console.log(rows.join('\n'));
+console.log(`::notice title=lang-mix::${head}`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${head}\n\n| why | page | where | text |\n|---|---|---|---|\n${rows.join('\n')}\n`);
 for (const b of bad.slice(0, 9)) console.log(`::error title=lang-mix ${b.why}::${b.p} ${b.s.replace(/[\r\n]+/g, ' ')}`);
 process.exit(bad.length ? 1 : 0);
