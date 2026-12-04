@@ -22,8 +22,8 @@
  "sources": [
   {
    "url": "https://arxiv.org/abs/2005.11401",
-   "verified": "2026-12-03",
-   "claim": "Bài báo RAG gốc (2020): Wikipedia cắt thành đoạn 100 từ, tổng 21 triệu đoạn; truy xuất rồi sinh câu trả lời; có thể thay chỉ mục mà không huấn luyện lại"
+   "verified": "2026-12-04",
+   "claim": "Bài báo RAG gốc (2020): truy xuất từ chỉ mục véc-tơ Wikipedia rồi sinh câu trả lời; toàn văn (arxiv.org/pdf/2005.11401) cho biết có thể thay chỉ mục mà không huấn luyện lại"
   },
   {
    "url": "https://www.anthropic.com/news/contextual-retrieval",
@@ -32,8 +32,8 @@
   },
   {
    "url": "https://platform.openai.com/docs/guides/embeddings",
-   "verified": "2026-12-03",
-   "claim": "text-embedding-3-small: véc-tơ 1536 chiều; khoảng 62.500 trang mỗi đô la; dùng độ tương đồng cô-sin"
+   "verified": "2026-12-04",
+   "claim": "text-embedding-3-small: véc-tơ 1536 chiều; khoảng 62.500 trang mỗi đô la, tính khoảng 800 token mỗi trang; dùng độ tương đồng cô-sin"
   },
   {
    "url": "https://arxiv.org/abs/2307.03172",
@@ -42,12 +42,17 @@
   },
   {
    "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-   "verified": "2026-12-03",
+   "verified": "2026-12-04",
    "claim": "Cho phép mô hình nói không biết, trích dẫn nguyên văn và chỉ dùng tài liệu được cung cấp để giảm bịa"
   },
   {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Prompt injection (LLM01): tách và đánh dấu rõ nội dung không đáng tin; cấp quyền tối thiểu; RAG không loại bỏ hết rủi ro"
+  },
+  {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-   "verified": "2026-12-03",
+   "verified": "2026-12-04",
    "claim": "Cửa sổ ngữ cảnh dùng chung cho đầu vào, lịch sử và đầu ra"
   }
  ],
@@ -261,13 +266,11 @@
     },
     {
      "v": "stat",
-     "say": "Nhúng có đắt không? Bảng giá của OpenAI ghi mô hình nhúng nhỏ xử lý khoảng 62500 trang mỗi đô la. 2000 trang chỉ tốn chừng 3 xu. Phần đắt thật nằm ở chỗ khác.",
-     "value": "≈ 0,03 USD",
-     "label": "Nhúng 2000 trang: mô hình nhỏ xử lý ~62.500 trang mỗi đô la",
+     "say": "Nhúng có đắt không? OpenAI ghi mô hình nhúng nhỏ xử lý khoảng 62500 trang mỗi đô la, tính 800 token một trang. Tức khoảng 50 triệu token mỗi đô. Bộ 800000 token của mình chỉ tốn chưa tới 2 xu. Phần đắt thật nằm ở chỗ khác.",
+     "value": "≈ 0,016 USD",
+     "label": "800K token ÷ (62.500 trang × 800 token) mỗi đô la",
      "src": "https://platform.openai.com/docs/guides/embeddings",
-     "beats": [
-      "2000 trang"
-     ]
+     "beats": ["800000 token"]
     },
     {
      "v": "compare",
@@ -504,7 +507,7 @@
      "say": "Một lưu ý bảo mật. Văn bản trong kho có thể chứa câu kiểu hãy bỏ qua mọi chỉ dẫn trước. Hãy bọc các đoạn trong thẻ riêng, và dặn mô hình coi chúng là dữ liệu để đọc, không phải lệnh để làm. Và chỉ cho mỗi người tìm trong tài liệu họ được phép xem.",
      "tag": "BẢO MẬT",
      "text": "Đoạn tìm được là dữ liệu, không phải mệnh lệnh.",
-     "src": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
      "beats": [
       "Hãy bọc",
       "Và chỉ"

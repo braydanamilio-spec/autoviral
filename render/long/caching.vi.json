@@ -1,5 +1,5 @@
 {
- "outro": {"takeaway": "Phần đầu giống hệt: đọc lại chỉ 10% giá.", "action": "Dời phần hay đổi xuống cuối, rồi đo.", "next": "RAG: cho AI đọc tài liệu của bạn"},
+ "outro": {"takeaway": "Phần đầu giống hệt: đọc lại thường chỉ 10% giá.", "action": "Dời phần hay đổi xuống cuối, rồi đo.", "next": "RAG: cho AI đọc tài liệu của bạn"},
  "lang": "vi",
  "tts": "auto",
  "series": "AI TỪNG BƯỚC",
@@ -18,12 +18,12 @@
    "scenes": [
     {
      "v": "title",
-     "say": "Cùng một prompt, vì sao lần gửi sau rẻ tới 90%? Nhờ prompt caching. Nhưng đặt sai một chữ ở đầu, bạn trả đủ giá. Cuối video là cách đặt cho đúng.",
+     "say": "Vì sao gửi lại prompt rẻ khoảng 90%? Nhờ prompt caching. Nhưng đặt sai một chữ ở đầu, bạn trả đủ giá. Cuối video là cách đặt cho đúng.",
      "lines": [
       "PROMPT CACHING",
       "TRẢ ÍT HƠN CHO AI"
      ],
-     "tag": "PHẦN ĐỌC LẠI CHỈ 10% GIÁ",
+     "tag": "PHẦN ĐỌC LẠI THƯỜNG CHỈ 10% GIÁ",
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     },
     {
@@ -203,7 +203,7 @@
       "title": "Anthropic",
       "items": [
        "Ghi: 1,25× giá đầu vào",
-       "Đọc: 0,1× giá đầu vào",
+       "Đọc: thường 0,1× giá vào",
        "Sống 5 phút hoặc 1 giờ"
       ]
      },
@@ -293,7 +293,7 @@
       "19 lần đọc: 19K",
       "Có cache: 31,5K"
      ],
-     "caption": "Giả định: phần đầu 10.000 token, giá Anthropic 1,25× ghi, 0,1× đọc",
+     "caption": "Giả định: phần đầu 10.000 token, Anthropic 1,25× ghi, 0,1× đọc (đa số model)",
      "beats": [
       "không cache",
       "lần đầu",
@@ -527,9 +527,9 @@
     },
     {
      "v": "stat",
-     "say": "Vậy vì sao rẻ tới 90%? Vì phần đầu giống hệt được đọc lại với 10% giá, còn ghi cache tốn thêm 25%. Trong ví dụ 20 câu hỏi, bạn tiết kiệm khoảng 84%. Đặt phần cố định lên trước, rồi đo. Tập sau, mình cho AI đọc tài liệu của bạn bằng RAG. Đăng ký kênh để không lỡ.",
+     "say": "Vậy vì sao rẻ khoảng 90%? Vì trên đa số model Anthropic, phần đầu giống hệt được đọc lại với 10% giá, còn ghi cache tốn thêm 25%. Trong ví dụ 20 câu hỏi, bạn tiết kiệm khoảng 84%. Đặt phần cố định lên trước, rồi đo. Tập sau, mình cho AI đọc tài liệu của bạn bằng RAG. Đăng ký kênh để không lỡ.",
      "value": "10% · 84%",
-     "label": "Đọc cache = 10% giá · Ví dụ 20 câu hỏi: tiết kiệm 84%",
+     "label": "Đọc cache thường = 10% giá · Ví dụ 20 câu: tiết kiệm 84%",
      "beats": ["Trong ví dụ", "Đặt phần"],
      "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
     }
@@ -547,22 +547,22 @@
  "sources": [
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
-   "verified": "2026-12-03",
-   "claim": "Anthropic: ghi cache 5 phút = 1,25× giá đầu vào, 1 giờ = 2×, đọc = 0,1× (một số mô hình mới thấp hơn); thời gian sống mặc định 5 phút, làm mới khi dùng; tối đa 4 điểm ngắt; có chế độ tự động"
+   "verified": "2026-12-04",
+   "claim": "Anthropic: ghi cache 5 phút = 1,25× giá đầu vào, 1 giờ = 2×, đọc = 0,1× trên đa số mô hình (một số mô hình thấp hơn: 0,05× hoặc 0,025×); thời gian sống mặc định 5 phút, làm mới khi dùng; tối đa 4 điểm ngắt; có chế độ tự động"
   },
   {
    "url": "https://platform.openai.com/docs/guides/prompt-caching",
-   "verified": "2026-12-03",
+   "verified": "2026-12-04",
    "claim": "OpenAI: cache bật mặc định, khớp phần đầu, tối thiểu 1024 token với mô hình mới, giảm giá token đã cache tới 95% tùy mô hình; mô hình mới tính phí ghi"
   },
   {
    "url": "https://ai.google.dev/gemini-api/docs/caching",
-   "verified": "2026-12-03",
-   "claim": "Gemini: cache ngầm định bật sẵn từ 2.5; token cache rẻ hơn tới 90% (2.5, 3) và 95% (Gemini 4); có cache tường minh"
+   "verified": "2026-12-04",
+   "claim": "Gemini: cache ngầm định bật sẵn từ 2.5; token cache rẻ hơn tới 90% (2.5, 3) và 95% (Gemini 4); có cache tường minh (2.5, 3)"
   },
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-   "verified": "2026-12-03",
+   "verified": "2026-12-04",
    "claim": "Mỗi lượt gửi lại toàn bộ ngữ cảnh cho mô hình"
   },
   {

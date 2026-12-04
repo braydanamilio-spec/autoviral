@@ -1,0 +1,628 @@
+{
+ "outro": {
+  "takeaway": "Das Fenster ist begrenzt: lange Chats verlieren leicht den Faden.",
+  "action": "Neuer Chat, Kurzfassung an den Anfang.",
+  "next": "Wie arbeitet ein KI-Agent?"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 1",
+ "title": "So funktioniert das Kontextfenster der KI wirklich (und warum lange Chats schlechter werden)",
+ "thumb": {
+  "line1": "WARUM DIE KI",
+  "line2": "VERGISST",
+  "badge": "?",
+  "tag": "KONTEXTFENSTER"
+ },
+ "chapters": [
+  {
+   "title": "Einführung",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Warum vergisst die KI im langen Chat deine Vorgaben? Sie ist nicht kaputt, aber ihr Platz ist begrenzt. Am Ende kennst du vier Regeln dagegen.",
+     "lines": [
+      "DAS KONTEXTFENSTER",
+      "DER KI"
+     ],
+     "tag": "SO FUNKTIONIERT ES WIRKLICH"
+    },
+    {
+     "v": "quote",
+     "say": "Wir gehen vom Kontextfenster zu den Tokens und dann zu praktischen Tipps.",
+     "tag": "DER FAHRPLAN",
+     "text": "Fenster → Tokens → Im Modell → Praxistipps",
+     "beats": [
+      "Tokens",
+      "Tipps"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Notizblock statt Gedächtnis",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Ein Sprachmodell merkt sich dein Gespräch nicht von selbst. Bei jeder Nachricht packt die App den bisherigen Verlauf zusammen. Dann bekommt das Modell alles erneut und liest es von vorn.",
+     "tag": "DIE KERNIDEE",
+     "text": "Kein Gedächtnis: Die App sendet alles mit.",
+     "beats": [
+      "Bei jeder",
+      "Dann"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Stell dir einen Notizblock vor. Deine Nachrichten, die Antworten und angehängte Dateien stehen darauf. Auch die versteckten Anweisungen der App. Das Modell liest den ganzen Block und schreibt dann weiter.",
+     "title": "EINE ANFRAGE",
+     "nodes": [
+      "Deine Nachrichten",
+      "Anweisungen + Dateien",
+      "Modell liest alles",
+      "Die Antwort"
+     ],
+     "caption": "Was es gerade weiß, steht auf dem Block",
+     "beats": [
+      "Anweisungen",
+      "Modell"
+     ]
+    },
+    {
+     "v": "shot",
+     "say": "Die Größe dieses Blocks heißt Kontextfenster. Es umfasst allen Text, auf den das Modell beim Antworten zugreifen kann, die Antwort eingeschlossen. Was außerhalb liegt, sieht das Modell in dieser Anfrage nicht.",
+     "value": "DIE GRENZE",
+     "label": "Aller Text pro Anfrage, inklusive Antwort",
+     "beats": [
+      "Text"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "shot": "ep1-context-window-docs",
+     "title": "ORIGINALDOKU: KONTEXTFENSTER"
+    },
+    {
+     "v": "compare",
+     "say": "Gedächtnis und Kontext sind also zweierlei. Du erinnerst dich an letzte Woche, ohne alles neu zu lesen. Das Modell nutzt vor allem, was auf dem Block steht. Sogenannte Memory-Funktionen speichern Notizen und fügen sie wieder ein.",
+     "title": "GEDÄCHTNIS vs KONTEXT",
+     "left": {
+      "title": "Menschliches Gedächtnis",
+      "items": [
+       "Hält über Tage",
+       "Ohne neu zu lesen",
+       "Unscharf, aber dauerhaft"
+      ]
+     },
+     "right": {
+      "title": "Kontextfenster",
+      "items": [
+       "Nur diese Anfrage",
+       "Jedes Mal neu gesendet",
+       "Genau, aber flüchtig"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "lesen",
+      "Memory"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tokens: die Maßeinheit",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Das Fenster wird weder in Wörtern noch in Buchstaben gemessen, sondern in Tokens. Ein Tokenizer zerlegt deinen Text in kleine Stücke. Jedes Stück entspricht einer Zahl, die das Modell verarbeiten kann.",
+     "title": "VOM TEXT ZUR ZAHL",
+     "nodes": [
+      "Rohtext",
+      "Tokenizer",
+      "Stücke",
+      "Token-IDs"
+     ],
+     "caption": "Das Modell sieht nur Zahlen",
+     "beats": [
+      "Tokenizer",
+      "Stück"
+     ],
+     "term": {
+      "title": "python3 — tiktoken",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "import tiktoken",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc = tiktoken.get_encoding(\"o200k_base\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc.encode(\"Kontextfenster\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(_)",
+        "prompt": ">>> "
+       }
+      ]
+     }
+    },
+    {
+     "v": "stat",
+     "say": "Google gibt für Gemini an: 100 Tokens sind etwa 60 bis 80 englische Wörter. Ein Token entspricht rund 4 Zeichen. Für deutschen Text solltest du selbst nachzählen.",
+     "value": "100 ≈ 60–80",
+     "label": "100 Tokens ≈ 60–80 englische Wörter (Gemini)",
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "rund"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Rechnen wir kurz. Angenommen, das Fenster fasst 200.000 Tokens. Du fügst ein Dokument mit 50.000 Tokens ein und der Chat hat schon 30.000 verbraucht. Es bleiben 120.000 für die Antwort und alles Weitere. Mach diese Rechnung vor dem Einfügen.",
+     "value": "200K − 50K − 30K = 120K",
+     "label": "Rechenbeispiel: so viele Tokens bleiben übrig",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Rechnung"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Häufige Wörter sind oft ein einziges Token. Seltene Wörter, Namen und Code werden in mehrere Stücke geteilt. Auch lange Zahlen und Emojis können überraschend viel kosten.",
+     "title": "WAS VIELE TOKENS FRISST",
+     "items": [
+      "Seltene Wörter zerfallen",
+      "Code und Zeichen summieren sich",
+      "Lange Zahlen zerfallen",
+      "Emojis können mehrere kosten"
+     ],
+     "beats": [
+      "Code"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Auch die Sprache zählt. Derselbe Inhalt braucht je nach Sprache unterschiedlich viele Tokens. Eine Studie von 2023 fand in manchen Fällen bis zum 15-Fachen. Für Deutsch gilt: nicht schätzen, sondern messen, sonst füllt sich das Fenster unbemerkt.",
+     "title": "GLEICHER INHALT, ANDERE KOSTEN",
+     "left": {
+      "title": "Sprache A",
+      "items": [
+       "Weniger Tokens",
+       "Mehr passt hinein"
+      ]
+     },
+     "right": {
+      "title": "Sprache B",
+      "items": [
+       "Mehr Tokens je Satz",
+       "Fenster früher voll"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Tokens",
+      "Studie",
+      "15",
+      "messen",
+      "Fenster"
+     ],
+     "src": "https://arxiv.org/abs/2305.15425"
+    },
+    {
+     "v": "meter",
+     "say": "Außerdem teilen sich alle Teile das Fenster. Frage, Dateien, Verlauf und die entstehende Antwort zählen in dieselbe Summe. Eine sehr lange Antwort lässt weniger Platz für den Rest.",
+     "label": "EIN GEMEINSAMES BUDGET",
+     "pct": 70,
+     "color": "cyan",
+     "caption": "Eingabe + Verlauf + Ausgabe = Fenster (Skizze)",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "zählen"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Modelle, die vor der Antwort nachdenken, verbrauchen auch dafür Tokens. Diese Denk-Tokens zählen ins Fenster wie anderer Text. Eine schwere Frage kann es deshalb schnell füllen.",
+     "tag": "NICHT VERGESSEN",
+     "text": "Auch Denk-Tokens zählen zum Budget.",
+     "beats": [
+      "Diese Denk"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer: im Modell",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Im Modell arbeitet ein Mechanismus namens Attention. Jedes Token kann auf frühere Tokens schauen und gewichten, was wichtig ist. So findet ein Pronomen das richtige Nomen, auch einige Sätze zurück.",
+     "title": "ATTENTION",
+     "nodes": [
+      "Token",
+      "Blick auf frühere",
+      "Gewichtet Wichtiges",
+      "Baut Bedeutung"
+     ],
+     "caption": "Jedes neue Token kann zurückschauen",
+     "beats": [
+      "schauen",
+      "wichtig"
+     ],
+     "src": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+     "v": "stat",
+     "say": "Das ist stark, aber teuer. In der einfachen Form wächst der Aufwand mit dem Quadrat der Länge. Doppelt so viel Text bedeutet dort rund viermal so viel Rechenarbeit.",
+     "value": "2× Text → 4× Arbeit",
+     "label": "Einfache Attention wächst quadratisch",
+     "src": "https://arxiv.org/abs/1706.03762",
+     "beats": [
+      "Aufwand"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Entwickler halten mit Tricks dagegen. Optimierte Attention, zwischengespeicherte Ergebnisse und sparsame Verfahren senken die Kosten. Trotzdem bleibt eine lange Eingabe meist langsamer und teurer als eine kurze.",
+     "title": "SO WIRD LANGER KONTEXT MÖGLICH",
+     "items": [
+      "Schnellere Attention",
+      "Key-Value-Cache für Berechnetes",
+      "Sparsame Attention",
+      "Trotzdem: länger ist langsamer"
+     ],
+     "beats": [
+      "zwischengespeicherte",
+      "sparsame",
+      "Trotzdem"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180"
+    },
+    {
+     "v": "meter",
+     "say": "Dieser Cache hat seinen Preis. Um Vergangenes nicht neu zu rechnen, speichert das System Zwischenwerte für jedes Token. Der Speicherbedarf wächst mit dem Gespräch und belegt Platz auf der Grafikkarte.",
+     "label": "KEY-VALUE-CACHE",
+     "pct": 55,
+     "color": "yellow",
+     "caption": "Mehr Tokens, mehr Speicher pro Anfrage (Skizze)",
+     "src": "https://arxiv.org/abs/2309.06180",
+     "beats": [
+      "Token"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Jetzt die Überraschung. Ein großes Fenster wird nicht gleichmäßig genutzt. Eine Studie mit langen Prompts zeigt das deutlich. Infos am Anfang und Ende nutzt das Modell besser als Fakten tief in der Mitte.",
+     "tag": "VERLOREN IN DER MITTE",
+     "text": "Anfang und Ende zählen. Die Mitte verschwimmt.",
+     "beats": [
+      "Ein großes",
+      "Studie",
+      "Infos"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172"
+    }
+   ]
+  },
+  {
+   "title": "Warum lange Chats nachlassen",
+   "scenes": [
+    {
+     "v": "claudecode",
+     "say": "Wird ein Chat lang, füllt sich der Block mit altem Text, Sackgassen und Korrekturen. Laut Anthropic sinkt die Genauigkeit mit wachsender Tokenzahl, auch vor der offiziellen Grenze.",
+     "label": "EIN CHAT LÄUFT VOLL",
+     "pct": 88,
+     "color": "red",
+     "caption": "Rauschen häuft sich schon vor der Grenze",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "vor"
+     ],
+     "title": "EIN CHAT LÄUFT VOLL",
+     "cc": {
+      "cwd": "~/mietvertrag",
+      "prompt": "Was steht in Paragraf 7 zum Auszug?",
+      "context_left": 8,
+      "events": [
+       {
+        "tool": "Read",
+        "arg": "mietvertrag.md",
+        "result": "Read 1240 lines"
+       },
+       {
+        "tool": "Read",
+        "arg": "notizen-aus-40-runden.md",
+        "result": "Read 860 lines"
+       },
+       {
+        "tool": "Grep",
+        "arg": "\"Kündigung\"",
+        "result": "Found 14 matches"
+       },
+       {
+        "say": "Paragraf 7: Beispielantwort zur Kündigungsfrist."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "say": "Mehreres geht gleichzeitig schief. Frühe Anweisungen gehen unter. Widersprüchliche Nachrichten verwirren. Unwichtiges lenkt ab. Und an der Grenze muss Altes gekürzt oder zusammengefasst werden.",
+     "title": "WAS SCHIEFGEHT",
+     "items": [
+      "Frühe Vorgaben gehen unter",
+      "Altes widerspricht Neuem",
+      "Ballast lenkt ab",
+      "An der Grenze fliegt Altes raus"
+     ],
+     "beats": [
+      "Widersprüchliche"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Auch die Kosten zählen. Bei Abrechnung nach Tokens zahlst du den Verlauf in jeder Runde erneut. Ein endloser Chat schickt dieselbe Geschichte immer wieder mit. Und die Antworten brauchen länger.",
+     "title": "KURZER vs LANGER CHAT",
+     "left": {
+      "title": "Kurz und fokussiert",
+      "items": [
+       "Günstig",
+       "Schnell",
+       "Klare Vorgaben"
+      ]
+     },
+     "right": {
+      "title": "Endloser Chat",
+      "items": [
+       "Verlauf jede Runde bezahlt",
+       "Langsamere Antworten",
+       "Ergebnisse driften ab"
+      ]
+     },
+     "bad_left": false
+    },
+    {
+     "v": "flow",
+     "say": "Ein Beispiel: 40 Fragen zu einem Vertrag mit 20.000 Tokens. Ohne Cache geht der Vertrag jedes Mal komplett mit. 40 mal 20.000 sind 800.000 Eingabe-Tokens. Mit einer Zusammenfassung von 2.000 Tokens wäre dieser Anteil zehnmal kleiner.",
+     "title": "BEISPIEL: 40 RUNDEN",
+     "nodes": [
+      "Vertrag: 20K Tokens",
+      "40-mal gesendet",
+      "= 800K Tokens",
+      "2K Kurzfassung: 10-mal weniger"
+     ],
+     "caption": "Annahme: 20.000 Tokens, 40 Fragen, kein Cache",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "geht",
+      "Tokens",
+      "Zusammenfassung",
+      "Tokens"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Anbieter haben dafür einen Trick namens Prompt Caching. Bleibt der Anfang des Prompts gleich, wird die Vorarbeit wiederverwendet. Bei den meisten Claude-Modellen kostet das Lesen aus dem Cache 90 Prozent weniger.",
+     "value": "−90 %",
+     "label": "Cache lesen bei den meisten Claude-Modellen",
+     "beats": [
+      "Anfang"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Die drei häufigsten Fehler: ein ganzes Dokument einfügen, obwohl ein paar Absätze reichen. Einen Chat für alles nutzen. Und vergessen, dass auch lange Antworten Tokens kosten.",
+     "title": "3 HÄUFIGE FEHLER",
+     "items": [
+      "Alles einfügen statt Auszug",
+      "Ein Chat für alles",
+      "Antworten kosten auch Tokens"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Chat",
+      "vergessen"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "So arbeitest du damit",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Erstens: Starte für jede neue Aufgabe einen neuen Chat. Ein leerer Block ist besser als ein voller, und das alte Thema stört nicht mehr.",
+     "title": "TIPP 1 · FOKUS HALTEN",
+     "items": [
+      "Ein Chat, eine Aufgabe",
+      "Neues Thema, neuer Chat",
+      "Nichts Unnötiges einfügen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Thema"
+     ]
+    },
+    {
+     "v": "claudecode",
+     "say": "Zweitens: Musst du weitermachen, bitte um eine kurze Zusammenfassung. Sie enthält Entscheidungen und Fakten. Dann öffne einen neuen Chat und füge nur sie ein. Das Wissen bleibt, der Ballast nicht.",
+     "title": "TIPP 2 · ZUSAMMENFASSEN, NEU STARTEN",
+     "nodes": [
+      "Langer Chat",
+      "Kurzfassung erbitten",
+      "Neuer Chat",
+      "Nur sie einfügen"
+     ],
+     "caption": "Wissen mitnehmen, Ballast zurücklassen",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Zusammenfassung",
+      "Chat",
+      "nur",
+      "Wissen"
+     ],
+     "cc": {
+      "cwd": "~/mietvertrag",
+      "prompt": "/compact Entscheidungen und Fakten behalten",
+      "context_left": 91,
+      "events": [
+       {
+        "say": "Gespräch zusammengefasst. Behalten wird:"
+       },
+       {
+        "say": "Entscheidung: Vertrag über 12 Monate prüfen."
+       },
+       {
+        "say": "Fakt: Paragraf 7 regelt den Auszug."
+       },
+       {
+        "say": "Offen: Klausel zur Verlängerung prüfen."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "say": "Drittens: Nutze die Ränder. Setze die wichtigsten Anweisungen an den Anfang und die Frage ans Ende. Wiederhole zentrale Regeln kurz vor der letzten Bitte.",
+     "title": "TIPP 3 · DIE RÄNDER NUTZEN",
+     "items": [
+      "Anweisungen zuerst",
+      "Frage zum Schluss",
+      "Kernregeln einmal wiederholen",
+      "Wichtiges nicht vergraben"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "Frage",
+      "Wiederhole"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Viertens: Füge nicht die ganze Bibliothek ein, wenn ein paar Absätze reichen. Eine Suche holt zuerst die passenden Stellen aus deinen Dokumenten. Nur diese kommen ins Fenster.",
+     "title": "TIPP 4 · WENIGER, ABER BESSER",
+     "left": {
+      "title": "Alles einfügen",
+      "items": [
+       "Füllt das Fenster",
+       "Versteckt die Antwort",
+       "Kostet mehr"
+      ]
+     },
+     "right": {
+      "title": "Passendes abrufen",
+      "items": [
+       "Kleine, klare Eingabe",
+       "Meist genauer",
+       "Weniger Kosten"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Fenster"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Und merk dir: Ein größeres Fenster ist ein größerer Block, kein klügerer Kopf. Es fasst mehr. Doch die Qualität hängt davon ab, was du hineinlegst und wohin.",
+     "tag": "MERKE",
+     "text": "Großes Fenster ≠ besseres Denken. Wähle die Eingabe gezielt.",
+     "beats": [
+      "Es fasst",
+      "Doch"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Fazit: Das Modell bekommt einen Block, der jede Runde neu gesendet wird. Seine Größe ist das Kontextfenster, gemessen in Tokens und geteilt von Eingabe und Antwort.",
+     "title": "FAZIT IN 4 SCHRITTEN",
+     "nodes": [
+      "Block jede Runde neu",
+      "In Tokens gemessen",
+      "Ein Budget für alles",
+      "Lang: teuer und ungleich"
+     ],
+     "caption": "Kein Gedächtnis, nur das Kontextfenster",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "gemessen",
+      "Eingabe"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Warum vergisst die KI also Vorgaben im langen Chat? Weil alles in ein begrenztes Fenster passen muss. Probier es jetzt: neuer Chat, Kurzfassung an den Anfang. Nächstes Mal: Wie arbeitet ein KI-Agent? Abonniere, damit du es nicht verpasst.",
+     "value": "4 REGELN",
+     "label": "Kurze Chats · Zusammenfassen · Ränder · Nur Nötiges",
+     "beats": [
+      "Probier",
+      "Nächstes"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Kontextfenster: aller Text inklusive Antwort; Eingabe, Ausgabe und Denk-Tokens zählen; Genauigkeit sinkt mit wachsender Tokenzahl"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 Token ≈ 4 Zeichen, 100 Tokens ≈ 60–80 englische Wörter"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "Tokenlängen desselben Textes unterscheiden sich je nach Sprache in manchen Fällen bis zum 15-Fachen"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: Informationen am Anfang und Ende werden besser genutzt als in der Mitte"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-04",
+   "claim": "Tabelle 1: Self-Attention pro Schicht O(n²·d)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "Der Key-Value-Cache ist groß, wächst mit der Anfrage und belegt Speicher"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Cache-Lesen kostet bei den meisten Modellen das 0,1-Fache des Eingabepreises"
+  }
+ ],
+ "native_review": false
+}

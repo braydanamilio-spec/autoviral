@@ -1,0 +1,629 @@
+{
+ "outro": {
+  "takeaway": "95 % je Schritt werden nach 10 Schritten etwa 60 %.",
+  "action": "Kleinen Agenten testen, Limit 5 Runden.",
+  "next": "Prompt Caching: günstigere Agenten"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 2",
+ "title": "Wie KI-Agenten wirklich arbeiten (und warum 10 Schritte leicht scheitern)",
+ "thumb": {
+  "line1": "KI-AGENT",
+  "line2": "ZERLEGT",
+  "badge": "60%",
+  "tag": "DIE AGENTEN-SCHLEIFE"
+ },
+ "chapters": [
+  {
+   "title": "Einführung",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Jeder Schritt klappt zu 95 Prozent, aber wie oft klappen 10? Nur etwa 60 Prozent, wenn die Schritte unabhängig sind. Am Ende weißt du, wie du Fehlerketten bremst.",
+     "lines": [
+      "KI-AGENTEN",
+      "DIE SCHLEIFE ZERLEGT"
+     ],
+     "tag": "95 % JE SCHRITT → 60 % NACH 10",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Wir sehen einen Lauf, die Kosten und die Fallen.",
+     "tag": "DER FAHRPLAN",
+     "text": "Unterschied → Ein Lauf → Kosten → Fallen → Einsatz",
+     "beats": [
+      "Kosten",
+      "Fallen"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chatbot oder Agent",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Ein Chatbot antwortet und wartet dann. Du fragst, er liefert, und den nächsten Schritt machst du. Ein Agent bekommt ein Ziel. Er wählt Schritte selbst, fordert Werkzeuge an und entscheidet, wann er fertig ist.",
+     "title": "CHATBOT vs AGENT",
+     "left": {
+      "title": "Chatbot",
+      "items": [
+       "Frage und Antwort",
+       "Du führst",
+       "Handelt nicht selbst"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Bekommt ein Ziel",
+       "Wählt Schritte",
+       "Nutzt Werkzeuge"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Du",
+      "Agent",
+      "wählt",
+      "Werkzeuge"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Anthropic unterscheidet zwei Arten. Ein Workflow folgt Wegen, die im Code festgelegt sind. Bei einem Agenten steuert das Modell selbst den Ablauf und die Werkzeugwahl. Entscheidend ist, wer am Lenkrad sitzt.",
+     "tag": "DEFINITION",
+     "text": "Workflow: Der Code lenkt. Agent: Das Modell lenkt.",
+     "beats": [
+      "Bei einem",
+      "Entscheidend"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Im Kern steht eine Schleife. Das Modell überlegt, was zu tun ist. Es ruft ein Werkzeug auf. Es liest das Ergebnis. Und wiederholt das bis zum Ziel. Ein Paper von 2022 beschreibt dieses Wechselspiel als ReAct.",
+     "title": "DIE AGENTEN-SCHLEIFE",
+     "nodes": [
+      "Ziel",
+      "Denken",
+      "Werkzeug nutzen",
+      "Ergebnis lesen"
+     ],
+     "caption": "Wiederholen bis fertig oder Limit",
+     "beats": [
+      "überlegt",
+      "ruft",
+      "liest",
+      "wiederholt"
+     ],
+     "src": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+     "v": "points",
+     "say": "Ein Agent braucht vier Bausteine. Ein Modell, das gut plant. Werkzeuge mit klarer Beschreibung. Einen Verlauf der bisherigen Ergebnisse. Und eine Abbruchbedingung, damit er nicht endlos läuft.",
+     "title": "4 BAUSTEINE",
+     "items": [
+      "Gut planendes Modell",
+      "Klar beschriebene Tools",
+      "Verlauf der Schritte",
+      "Abbruchbedingung"
+     ],
+     "beats": [
+      "Werkzeuge",
+      "Verlauf",
+      "Abbruch"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Ein Lauf im Detail",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ein Werkzeugaufruf im Detail. Du sendest die Frage samt Werkzeugliste. Bei eigenen Werkzeugen führt das Modell selbst nichts aus. Es bittet um einen Aufruf mit Parametern. Deine App führt ihn aus und sendet das Ergebnis zurück.",
+     "title": "EIN WERKZEUGAUFRUF",
+     "nodes": [
+      "Frage + Tools",
+      "Modell bittet",
+      "App führt aus",
+      "Ergebnis zurück"
+     ],
+     "caption": "Das Modell schlägt vor, dein Code handelt",
+     "beats": [
+      "Modell",
+      "bittet",
+      "App",
+      "sendet"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "quote",
+     "say": "Das verstehen viele falsch. Der Agent hat bei deinen Werkzeugen keine eigenen Hände. Jede echte Aktion führt dein Code aus. Dort kannst du prüfen, blockieren oder eine Bestätigung verlangen.",
+     "tag": "HÄUFIGER IRRTUM",
+     "text": "Das Modell schlägt vor. Dein Code entscheidet.",
+     "beats": [
+      "Der Agent",
+      "Jede",
+      "Dort"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/function-calling"
+    },
+    {
+     "v": "claudecode",
+     "say": "Beispiel: Der Agent soll einen Fehler im Projekt finden. Er listet die Dateien auf. Dann öffnet er eine verdächtige Datei. Er startet die Tests, ändert den Code und testet erneut. Jeder Schritt ist eine Runde.",
+     "title": "BEISPIEL: BUG FINDEN",
+     "items": [
+      "Dateien auflisten",
+      "Datei öffnen",
+      "Tests starten",
+      "Ändern, neu testen"
+     ],
+     "beats": [
+      "öffnet",
+      "startet",
+      "ändert"
+     ],
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Fehlschlagenden Test finden und beheben",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "ls src tests",
+        "result": "cart.py  orders.py  test_cart.py"
+       },
+       {
+        "tool": "Read",
+        "arg": "src/cart.py",
+        "result": "Read 88 lines"
+       },
+       {
+        "tool": "Bash",
+        "arg": "pytest -q",
+        "result": "1 failed, 23 passed"
+       },
+       {
+        "tool": "Update",
+        "arg": "src/cart.py",
+        "diff": [
+         [
+          42,
+          "-",
+          "    return total * 0.9"
+         ],
+         [
+          42,
+          "+",
+          "    return round(total * 0.9, 2)"
+         ]
+        ]
+       },
+       {
+        "tool": "Bash",
+        "arg": "pytest -q",
+        "result": "24 passed"
+       }
+      ]
+     }
+    },
+    {
+     "v": "meter",
+     "say": "Ein wichtiges Detail: Jedes Ergebnis landet im Verlauf und wird wieder mitgeschickt. Nach einigen Runden ist das Kontextfenster deutlich voller. Je länger der Agent läuft, desto schwerer wird jeder Aufruf.",
+     "label": "KONTEXT NACH VIELEN RUNDEN",
+     "pct": 75,
+     "color": "yellow",
+     "caption": "Skizze: Ergebnisse bleiben im Verlauf",
+     "beats": [
+      "schwerer"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "points",
+     "say": "Wann stoppt er? Wenn das Modell antwortet, ohne ein weiteres Werkzeug anzufordern. Wenn dein Rundenlimit erreicht ist. Oder bei einem Fehler, den du als Abbruchgrund festgelegt hast.",
+     "title": "WANN STOPPT ER?",
+     "items": [
+      "Kein weiterer Aufruf",
+      "Rundenlimit erreicht",
+      "Kritischer Fehler"
+     ],
+     "beats": [
+      "Rundenlimit",
+      "Fehler"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Werkzeuge sind auch nicht gratis. Namen, Beschreibungen und Parameter zählen als Eingabe-Tokens, bei jeder Anfrage. 10 Werkzeuge mit langen Texten verursachen in jeder Runde zusätzliche Kosten.",
+     "value": "TOOLS = TOKENS",
+     "label": "Tool-Definitionen zählen als Eingabe-Tokens",
+     "beats": [
+      "zählen"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer: Kosten und Verlässlichkeit",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Zurück zur Eingangsfrage. Angenommen, jeder Schritt klappt zu 95 Prozent und die Schritte sind unabhängig. Dann gilt für 10 Schritte 0,95 hoch 10. Das sind etwa 60 Prozent.",
+     "value": "0,95^10 ≈ 60 %",
+     "label": "Annahme: 95 % je Schritt, unabhängig",
+     "beats": [
+      "Dann"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "meter",
+     "say": "Bei 20 Schritten und derselben Annahme bleiben nur etwa 36 Prozent. Deshalb prüfen gute Agenten unterwegs ihre Ergebnisse und korrigieren Fehler, statt blind durchzulaufen.",
+     "label": "20 SCHRITTE, JE 95 %",
+     "pct": 36,
+     "color": "red",
+     "caption": "0,95^20 ≈ 36 %: unterwegs prüfen",
+     "beats": [
+      "prüfen"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Nun die Kosten. Angenommen, die erste Runde sendet 5.000 Tokens. Jede weitere bringt 2.000 hinzu, alles wird erneut gesendet. Die zehnte Runde ist 23.000 Tokens groß. Alle 10 zusammen: 140.000 Eingabe-Tokens.",
+     "title": "RECHNUNG: 10 SCHRITTE",
+     "nodes": [
+      "Runde 1: 5K",
+      "Je Runde +2K",
+      "Runde 10: 23K",
+      "Summe: 140K"
+     ],
+     "caption": "5.000 × 10 + 2.000 × (0+1+…+9) = 140.000",
+     "beats": [
+      "Jede",
+      "zehnte",
+      "Alle"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Jetzt ein gemeldeter Wert. Anthropic schreibt, nach eigenen Daten brauchen Agenten etwa 4-mal so viele Tokens wie ein Chat. Systeme mit mehreren Agenten etwa 15-mal.",
+     "value": "≈ 15×",
+     "label": "Multi-Agent vs Chat (ein Agent ≈ 4×), Anthropic-Daten",
+     "beats": [
+      "Systeme"
+     ],
+     "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
+    },
+    {
+     "v": "compare",
+     "say": "Workflow oder Agent? Ein Workflow ist meist günstiger, schneller und leichter zu testen, gut für klare Aufgaben. Ein Agent ist flexibler bei offenen Aufgaben. Der Preis sind Wartezeit, Kosten und sich häufende Fehler.",
+     "title": "WORKFLOW vs AGENT",
+     "left": {
+      "title": "Workflow",
+      "items": [
+       "Günstig, schnell",
+       "Gut testbar",
+       "Klare Aufgaben"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Flexibel",
+       "Mehr Tokens",
+       "Fehler häufen sich"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "günstiger",
+      "flexibler",
+      "Preis"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "So wird ein Agent verlässlicher: Begrenze die Runden. Prüfe das Ergebnis nach jedem Schritt. Führe Werkzeuge in einer abgeschotteten Umgebung aus. Und protokolliere alle Aufrufe für die Fehlersuche.",
+     "title": "VERLÄSSLICHER MACHEN",
+     "items": [
+      "Runden begrenzen",
+      "Schritte prüfen",
+      "Sandbox nutzen",
+      "Alles protokollieren"
+     ],
+     "beats": [
+      "Prüfe",
+      "abgeschotteten",
+      "protokolliere"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Typische Fallen",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Eine besonders gefährliche Falle ist Prompt Injection. Der Agent liest eine Webseite oder Mail mit versteckten Befehlen. Das Modell kann ihnen folgen. OWASP führt das als Risiko Nummer 1 für LLM-Anwendungen.",
+     "tag": "FALLE NR. 1",
+     "text": "Gelesene Inhalte können falsche Befehle enthalten.",
+     "beats": [
+      "Der Agent",
+      "Das Modell"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "flow",
+     "say": "Das senkt das Risiko: Behandle Fremdinhalte als Daten, nicht als Befehle. Gib nur die nötigsten Rechte. Und verlange eine menschliche Freigabe für heikle Aktionen wie Zahlungen oder Löschen.",
+     "title": "BEFEHLE ABWEHREN",
+     "nodes": [
+      "Fremdes = Daten",
+      "Wenig Rechte",
+      "Mensch gibt frei"
+     ],
+     "caption": "Keine Maßnahme schützt vollständig",
+     "beats": [
+      "Rechte",
+      "menschliche"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "points",
+     "say": "Vier weitere Fehler: Eine Schleife ohne Ende, die Tokens verbrennt. Vage Werkzeugbeschreibungen, die zu falschen Aufrufen führen. Zu weite Rechte, etwa Löschen oder Mailen. Und blindes Vertrauen ins Endergebnis.",
+     "title": "4 HÄUFIGE FEHLER",
+     "items": [
+      "Kein Abbruch",
+      "Vage Beschreibung",
+      "Zu viele Rechte",
+      "Nichts geprüft"
+     ],
+     "beats": [
+      "Vage",
+      "Rechte",
+      "Vertrauen"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "compare",
+     "say": "Zu den Beschreibungen: Schlecht ist ein bloßes Wort wie Suche. Gut erklärt sie Zweck, Parameter, Rückgabe und Grenzen zu anderen Werkzeugen. Anthropic rät, hier so viel Sorgfalt zu investieren wie in Oberflächen für Menschen.",
+     "title": "TOOL-BESCHREIBUNG",
+     "left": {
+      "title": "Schlecht",
+      "items": [
+       "Nur: Suche",
+       "Keine Parameter",
+       "Keine Grenzen"
+      ]
+     },
+     "right": {
+      "title": "Gut",
+      "items": [
+       "Zweck und Rückgabe",
+       "Beispiele",
+       "Klare Grenzen"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Gut",
+      "Parameter",
+      "Sorgfalt"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "claudecode",
+     "say": "Eine einfache Sicherheitsregel: Unumkehrbares wie Geld senden, Daten löschen oder Nachrichten verschicken braucht eine Bestätigung. Der Agent schlägt vor, der Mensch drückt den Knopf.",
+     "value": "MENSCH PRÜFT",
+     "label": "Unumkehrbares braucht Bestätigung",
+     "beats": [
+      "Der Agent"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "title": "FREIGABE FÜR UNUMKEHRBARES",
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Alte Testdaten in der Datenbank aufräumen",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"SELECT count(*) FROM orders_test\"",
+        "result": "12408"
+       },
+       {
+        "say": "Der nächste Befehl löscht Daten unwiderruflich. Bitte erst bestätigen."
+       },
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"DROP TABLE orders_test\"",
+        "result": "Warte auf Freigabe: Yes / No"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Wann ein Agent lohnt",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Meine Entscheidungshilfe: Lässt sich die Aufgabe in feste Schritte fassen? Wenn ja, nimm einen Workflow. Wenn nein, frag: Ist ein Fehler teuer? Dann gehört vor die Aktion eine Freigabe.",
+     "title": "ENTSCHEIDUNGSHILFE",
+     "nodes": [
+      "Feste Schritte möglich?",
+      "Ja: Workflow",
+      "Nein: Fehler teuer?",
+      "Teuer: Freigabe"
+     ],
+     "caption": "Einfach beginnen, Autonomie nur bei Bedarf",
+     "beats": [
+      "Wenn ja",
+      "Wenn nein",
+      "Dann"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "Agenten passen zu offenen Aufgaben. Etwa Fehler über mehrere Dateien beheben, in vielen Quellen recherchieren oder Support mit Datenabfragen. Gemeinsam ist: Das Ergebnis lässt sich überprüfen.",
+     "title": "PASSENDE AUFGABEN",
+     "items": [
+      "Bugs in vielen Dateien",
+      "Recherche",
+      "Support mit Abfragen",
+      "Prüfbares Ergebnis"
+     ],
+     "beats": [
+      "recherchieren",
+      "Support",
+      "Gemeinsam"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Wann lieber nicht? Wenn ein einziger Modellaufruf reicht. Wenn ein Fehler sofort echtes Geld kostet. Oder wenn du richtig und falsch nicht messen kannst. Dann macht ein Agent alles nur teurer und unberechenbarer.",
+     "tag": "WANN NICHT",
+     "text": "Reicht ein Aufruf? Dann kein Agent.",
+     "beats": [
+      "Wenn ein Fehler",
+      "Oder wenn"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "terminal",
+     "say": "In 10 Minuten testen? Schreib ein kleines Werkzeug, etwa eine Wetterabfrage. Sende seine Beschreibung per API ans Modell. Setze ein Limit von 5 Runden. Und gib jeden Aufruf aus, um die Schleife zu sehen.",
+     "title": "IN 10 MINUTEN TESTEN",
+     "items": [
+      "Ein kleines Tool",
+      "Per API beschreiben",
+      "Limit: 5 Runden",
+      "Aufrufe ausgeben"
+     ],
+     "beats": [
+      "Sende",
+      "Limit",
+      "gib"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+     "term": {
+      "title": "zsh — Agent mit 5 Runden",
+      "cwd": "~/agent-test",
+      "lines": [
+       {
+        "cmd": "python3 agent.py \"Wie wird das Wetter morgen in Berlin?\""
+       },
+       {
+        "out": "Runde 1  tool_use  get_weather(city=\"Berlin\")"
+       },
+       {
+        "out": "Runde 1  Ergebnis  {\"temp_c\": 4, \"rain\": 0.6}"
+       },
+       {
+        "out": "Runde 2  end_turn  \"Morgen 4°C, Regenrisiko 60%.\""
+       },
+       {
+        "out": "fertig nach 2/5 Runden (Beispielausgabe)"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Fazit: Ein Agent ist ein Modell in einer Schleife aus Denken, Handeln und Beobachten. Dein Code führt deine Werkzeuge aus. Jede Runde bringt mehr Tokens und das Risiko weiterer Fehler.",
+     "title": "FAZIT IN 4 PUNKTEN",
+     "nodes": [
+      "Denken, handeln, sehen",
+      "Dein Code führt aus",
+      "Tokens wachsen",
+      "Fehler häufen sich"
+     ],
+     "caption": "Autonomie hat ihren Preis",
+     "beats": [
+      "Code",
+      "Tokens",
+      "Risiko"
+     ],
+     "src": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Zurück zum Anfang: 95 Prozent je Schritt werden nach 10 Schritten zu etwa 60 Prozent. Probier es jetzt: ein kleiner Agent mit Limit von 5 Runden. Nächstes Mal: Prompt Caching. Abonniere, um es nicht zu verpassen.",
+     "value": "95 % → 60 %",
+     "label": "Einfach starten · Limit · Jeden Schritt prüfen",
+     "beats": [
+      "Probier",
+      "Nächstes"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Beispiele mit Annahmen sind Rechenbeispiele.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Workflows folgen festen Codepfaden, Agenten steuern sich selbst; höhere Kosten und sich häufende Fehler; Sandbox-Tests, Abbruchbedingungen, sorgfältige Tool-Definitionen"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "Eigene Werkzeuge führt die Anwendung aus und sendet das Ergebnis zurück; Tool-Definitionen zählen als Eingabe-Tokens"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/function-calling",
+   "verified": "2026-12-04",
+   "claim": "Function Calling: Die Anwendung führt die Funktion aus und gibt das Ergebnis ans Modell"
+  },
+  {
+   "url": "https://arxiv.org/abs/2210.03629",
+   "verified": "2026-12-04",
+   "claim": "ReAct: abwechselnd Überlegen und Handeln"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Nach Anthropic-Daten: Agenten etwa 4-fache, Multi-Agent-Systeme etwa 15-fache Token-Menge gegenüber Chat"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "LLM01 Prompt Injection steht an erster Stelle; geringste Rechte und menschliche Freigabe"
+  }
+ ],
+ "native_review": false
+}

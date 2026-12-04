@@ -1,6 +1,11 @@
 {
+ "outro": {
+  "takeaway": "Longer chats forget more: the window is limited.",
+  "action": "Start a new chat and paste a summary first.",
+  "next": "How does an AI agent work?"
+ },
  "lang": "en",
- "tts": "edge",
+ "tts": "auto",
  "series": "AI STEP BY STEP",
  "ep": "LONG 1",
  "title": "How AI context windows really work (and why your chat gets worse)",
@@ -17,7 +22,7 @@
    "scenes": [
     {
      "v": "title",
-     "say": "You paste a long document into an AI chat, and ten messages later it forgets what you said. Is the AI broken? No. It is working exactly as designed, and in the next few minutes you will see how.",
+     "say": "Why does your AI chat forget what you asked first? It isn't broken, but it has a limit. By the end, you'll have 4 rules to stop that.",
      "lines": [
       "AI CONTEXT",
       "WINDOWS"
@@ -26,60 +31,82 @@
     },
     {
      "v": "quote",
-     "say": "Here is the plan. First, what a context window actually is. Then tokens, the unit it is measured in. Then what happens inside the model, and finally how to work with it instead of against it.",
-     "tag": "THE PLAN",
-     "text": "Window → Tokens → Inside the model → Practical tricks"
+     "say": "We go from the context window, to tokens, then to practical tricks.",
+     "tag": "THE ROUTE",
+     "text": "Window → Tokens → Inside the model → Practical tricks",
+     "beats": [
+      "tokens",
+      "tricks"
+     ]
     }
    ]
   },
   {
-   "title": "The notepad, not a memory",
+   "title": "A notepad, not a memory",
    "scenes": [
     {
      "v": "quote",
-     "say": "A language model does not remember your conversation. Every time you press send, the app packs up the whole conversation so far and hands it to the model again, from scratch.",
-     "tag": "THE CORE IDEA",
-     "text": "The model is stateless. The chat app re-sends everything, every turn."
+     "say": "A language model doesn't remember your conversation. Every time you hit send, the app packs up the whole chat from the start. Then it hands all of it to the model again, which begins from zero.",
+     "tag": "THE KEY IDEA",
+     "text": "The model is stateless. The app re-sends everything, every turn.",
+     "beats": [
+      "Every time",
+      "Then"
+     ]
     },
     {
      "v": "flow",
-     "say": "Think of it as a notepad. Your messages, the replies, any files you pasted, and the hidden instructions from the app all get written onto that notepad. The model reads the entire notepad, then writes the next piece.",
+     "say": "Think of it as a notepad. Your messages, the replies and the files you paste all get written on it. So do the app's hidden instructions. The model reads the whole notepad, then writes what comes next.",
      "title": "ONE REQUEST",
      "nodes": [
       "Your messages",
-      "App instructions + files",
+      "App rules + files",
       "Model reads it all",
-      "Next reply"
+      "The reply"
      ],
-     "caption": "Everything it knows right now is on the notepad"
+     "caption": "Everything it knows right now is on the notepad",
+     "beats": [
+      "instructions",
+      "model"
+     ]
     },
     {
-     "v": "stat",
-     "say": "The size of that notepad is the context window. It is the maximum amount of text the model can look at in a single request. Anything beyond it simply does not exist for the model.",
+     "v": "shot",
+     "say": "The size of that notepad is the context window. It covers all the text the model can work with in one request, its own answer included. Anything outside that limit simply doesn't exist for the model.",
      "value": "THE LIMIT",
-     "label": "Max text per request, input and output together"
+     "label": "Max text per request, input and output together",
+     "beats": [
+      "text"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "shot": "ep1-context-window-docs",
+     "title": "THE SOURCE DOC: CONTEXT WINDOWS"
     },
     {
      "v": "compare",
-     "say": "So memory and context are different things. A person remembers last week without re-reading it. A model only knows what is on the notepad right now. Features called memory just save short notes and paste them back in.",
+     "say": "So memory and context are different things. You can remember last week without rereading it. The model only knows what is on the notepad. Features called memory typically save short notes and paste them back in.",
      "title": "MEMORY vs CONTEXT",
      "left": {
       "title": "Human memory",
       "items": [
-       "Persists between days",
-       "Recalls without re-reading",
-       "Fuzzy but lasting"
+       "Lasts for days",
+       "Recall without rereading",
+       "Fuzzy but durable"
       ]
      },
      "right": {
       "title": "Context window",
       "items": [
        "Only this request",
-       "Must be re-sent each turn",
-       "Exact, but temporary"
+       "Re-sent every turn",
+       "Exact but temporary"
       ]
      },
-     "bad_left": false
+     "bad_left": false,
+     "beats": [
+      "rereading",
+      "memory"
+     ]
     }
    ]
   },
@@ -87,8 +114,8 @@
    "title": "Tokens: the unit of measure",
    "scenes": [
     {
-     "v": "flow",
-     "say": "The window is not measured in words or letters. It is measured in tokens. A tokenizer first cuts your text into small pieces, and each piece maps to a number the model can work with.",
+     "v": "terminal",
+     "say": "The window isn't measured in words or letters. It is measured in tokens. A tokenizer cuts your text into small pieces. Each piece maps to a number the model can process.",
      "title": "FROM TEXT TO NUMBERS",
      "nodes": [
       "Raw text",
@@ -96,106 +123,186 @@
       "Pieces",
       "Token IDs"
      ],
-     "caption": "The model only ever sees the numbers"
+     "caption": "The model only sees numbers",
+     "beats": [
+      "tokenizer",
+      "piece"
+     ],
+     "term": {
+      "title": "python3 — tiktoken",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "import tiktoken",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc = tiktoken.get_encoding(\"o200k_base\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc.encode(\"Context window\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(_)",
+        "prompt": ">>> "
+       }
+      ]
+     }
     },
     {
      "v": "stat",
-     "say": "In English, one token averages about four characters, or roughly three quarters of a word. So a thousand tokens is around seven hundred and fifty words, about a page and a half.",
-     "value": "≈ 750 words",
-     "label": "is about 1,000 tokens in English"
+     "say": "Google's Gemini docs give a rule of thumb. One token is about 4 characters. And 100 tokens is roughly 60 to 80 English words. So 1000 tokens is somewhere around 600 to 800 words.",
+     "value": "≈ 600–800 words",
+     "label": "in about 1,000 tokens of English (Gemini rule of thumb)",
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "So 1000"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Let's do the math. Suppose your window is 200 thousand tokens. You paste a 50000 token document, and your chat already used 30000. That leaves 120000 tokens for the answer and everything after it. Run this sum before you paste.",
+     "value": "200K − 50K − 30K = 120K",
+     "label": "Example: tokens left for the rest of the chat (assumed 200K window)",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "sum"
+     ]
     },
     {
      "v": "points",
-     "say": "Common words are often a single token. Rare words, names and code get chopped into several pieces. Numbers and emoji can be surprisingly expensive too.",
-     "title": "WHAT COSTS MORE TOKENS",
+     "say": "Common words are often a single token. Rare words, names and code get chopped into several pieces. Long numbers and emoji can cost more than you expect.",
+     "title": "WHAT EATS TOKENS",
      "items": [
-      "Rare words split into pieces",
+      "Rare words get split",
       "Code and symbols add up",
       "Long numbers break apart",
-      "Emoji can take several tokens"
+      "An emoji can cost several"
+     ],
+     "beats": [
+      "code"
      ]
     },
     {
      "v": "compare",
-     "say": "Language matters as well. Tokenizers were mostly built around English, so many other languages need more tokens for the same meaning. The same message in Vietnamese or Portuguese can fill more of the window.",
-     "title": "SAME MEANING, DIFFERENT COST",
+     "say": "Language matters too. A 2023 study found that the same text, translated, can differ in token length by up to 15 times in some cases. So the same message in another language may take far more of the window than in English.",
+     "title": "SAME IDEA, DIFFERENT COST",
      "left": {
       "title": "English",
       "items": [
-       "Fewer tokens",
-       "More fits in the window"
+       "Often fewer tokens",
+       "More fits in"
       ]
      },
      "right": {
       "title": "Many other languages",
       "items": [
-       "More tokens per sentence",
-       "Window fills up sooner"
+       "Often more tokens",
+       "Window fills sooner"
       ]
      },
-     "bad_left": false
+     "bad_left": false,
+     "beats": [
+      "token",
+      "window"
+     ],
+     "src": "https://arxiv.org/abs/2305.15425"
     },
     {
      "v": "meter",
-     "say": "And the window is shared. Your question, the files, the history, and the answer being written all count toward the same total. A very long reply leaves less room for everything else.",
+     "say": "The window is also shared. Your question, files, history and the answer being written all count toward one total. A very long answer leaves less room for everything else.",
      "label": "ONE SHARED BUDGET",
      "pct": 70,
      "color": "cyan",
-     "caption": "Input + history + output = the window"
+     "caption": "Input + history + output = window",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "count"
+     ]
     },
     {
      "v": "quote",
-     "say": "Models that think step by step before answering use tokens for that thinking too. Those reasoning tokens occupy space just like normal text, so hard questions can consume the window quickly.",
+     "say": "Models that think step by step before answering spend tokens on that thinking too. Those thinking tokens count toward the window, so a hard question can fill it quickly.",
      "tag": "DON'T FORGET",
-     "text": "Reasoning tokens count toward the budget too."
+     "text": "Thinking tokens count toward the budget.",
+     "beats": [
+      "thinking tokens"
+     ]
     }
    ]
   },
   {
-   "title": "What happens inside",
+   "title": "Inside the model",
    "scenes": [
     {
      "v": "flow",
-     "say": "Inside the model, a mechanism called attention lets every token look at the other tokens to decide what matters. That is how the word it gets linked to the right noun many sentences earlier.",
+     "say": "Inside the model there is a mechanism called attention. It lets each token look at the others to decide what matters. That is how a word like it gets linked to the right noun several sentences back.",
      "title": "ATTENTION",
      "nodes": [
       "Token",
-      "Looks at all earlier tokens",
-      "Weights what matters",
+      "Looks at earlier tokens",
+      "Weighs what matters",
       "Builds meaning"
      ],
-     "caption": "Every new token can look back at the whole notepad"
+     "caption": "Each new token can look back over the notepad",
+     "beats": [
+      "look",
+      "matters"
+     ]
     },
     {
      "v": "stat",
-     "say": "This is powerful but expensive. Naively, comparing every token with every other token grows with the square of the length. Double the text, and that part of the work roughly quadruples.",
+     "say": "This is powerful but costly. In the basic version, every token is compared with every other one, so the work grows with the square of the length. Double the text, and that part of the work roughly quadruples.",
      "value": "2× text → 4× work",
-     "label": "Basic attention cost grows quadratically"
+     "label": "Basic self-attention grows with length squared",
+     "src": "https://arxiv.org/abs/1706.03762",
+     "beats": [
+      "work"
+     ]
     },
     {
      "v": "points",
-     "say": "Engineers fight this with clever tricks. Optimized attention kernels, caching of intermediate results, and sparse methods all reduce the cost. But longer input is still slower and costlier than short input.",
-     "title": "HOW LONG CONTEXT IS MADE FEASIBLE",
+     "say": "Engineers fight this with clever tricks. Faster attention, caching of intermediate results and sparse methods all cut the cost. Still, a long input is slower and pricier than a short one.",
+     "title": "HOW LONG CONTEXT IS MADE WORKABLE",
      "items": [
-      "Faster attention kernels",
-      "A key-value cache of past work",
-      "Smarter, partly sparse attention",
+      "Faster attention",
+      "Key-value cache for past work",
+      "Smarter sparse attention",
       "Still: longer means slower"
+     ],
+     "beats": [
+      "caching",
+      "sparse",
+      "Still"
      ]
     },
     {
      "v": "meter",
-     "say": "The cache has a price too. To avoid recomputing the past, the model stores intermediate values for every token. That memory grows with the length of the conversation and has to sit on the graphics card.",
-     "label": "THE KEY-VALUE CACHE",
+     "say": "The cache has a price too. To avoid recomputing the past, the model stores values for every token. That memory grows with the conversation, and it has to live on the graphics card.",
+     "label": "KEY-VALUE CACHE",
      "pct": 55,
      "color": "yellow",
-     "caption": "More tokens means more memory per user"
+     "caption": "More tokens, more memory per user",
+     "src": "https://arxiv.org/abs/2309.06180",
+     "beats": [
+      "token"
+     ]
     },
     {
      "v": "quote",
-     "say": "Here is the surprising part. A model can accept a huge window and still use it unevenly. Studies of long prompts found that models tend to use information at the beginning and the end better than facts buried in the middle.",
+     "say": "Here is the surprising part. A model can accept a huge window and still use it unevenly. Studies on long prompts show a pattern. The model uses facts at the start and end better than facts buried in the middle.",
      "tag": "LOST IN THE MIDDLE",
-     "text": "Start and end get attention. The middle gets blurry."
+     "text": "Start and end get used well. The middle fades.",
+     "beats": [
+      "A model",
+      "Studies",
+      "The model"
+     ]
     }
    ]
   },
@@ -203,28 +310,61 @@
    "title": "Why long chats get worse",
    "scenes": [
     {
-     "v": "meter",
-     "say": "As a chat grows, the notepad fills with old messages, dead ends and corrections. Accuracy often drops as the prompt gets longer, even before you reach the official limit.",
+     "v": "claudecode",
+     "say": "As a chat grows, the notepad fills with old messages, dead ends and corrections. Anthropic calls it context rot: as tokens pile up, accuracy and recall degrade, even before you hit the official limit.",
      "label": "A CHAT FILLING UP",
      "pct": 88,
      "color": "red",
-     "caption": "Noise piles up long before the limit"
+     "caption": "Noise piles up long before the limit",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "before"
+     ],
+     "title": "A CHAT FILLING UP",
+     "cc": {
+      "cwd": "~/lease",
+      "prompt": "What does clause 7 say about leaving early?",
+      "context_left": 8,
+      "events": [
+       {
+        "tool": "Read",
+        "arg": "lease-agreement.md",
+        "result": "Read 1240 lines"
+       },
+       {
+        "tool": "Read",
+        "arg": "notes-from-40-turns.md",
+        "result": "Read 860 lines"
+       },
+       {
+        "tool": "Grep",
+        "arg": "\"early termination\"",
+        "result": "Found 14 matches"
+       },
+       {
+        "say": "Clause 7: leave early and you lose one month of deposit."
+       }
+      ]
+     }
     },
     {
      "v": "points",
-     "say": "Several things go wrong together. Early instructions get diluted. Contradictory messages confuse it. Irrelevant material competes for attention. And at the limit, the oldest parts are cut off or summarized.",
+     "say": "Several things go wrong at once. Early instructions get diluted. Contradicting messages confuse it. Irrelevant text competes for attention. And near the limit, the oldest parts may be cut or summarized.",
      "title": "WHAT GOES WRONG",
      "items": [
-      "Early instructions get diluted",
-      "Old corrections contradict new ones",
-      "Irrelevant text distracts",
-      "At the limit, old parts are dropped"
+      "Early instructions fade",
+      "Old fixes clash with new",
+      "Extra text distracts",
+      "Near the limit, old parts drop"
+     ],
+     "beats": [
+      "Contradicting"
      ]
     },
     {
      "v": "compare",
-     "say": "Cost matters too. Most services charge for every input token on every turn. A long conversation means you pay to re-send the same history again and again, and replies arrive more slowly.",
-     "title": "SHORT vs LONG CHAT",
+     "say": "Cost matters too. APIs bill the input tokens you send on every turn. In a long conversation you keep paying to resend the same history, sometimes at a cached discount. And answers take longer to arrive.",
+     "title": "SHORT CHAT vs LONG CHAT",
      "left": {
       "title": "Short, focused chat",
       "items": [
@@ -234,20 +374,62 @@
       ]
      },
      "right": {
-      "title": "Endless chat",
+      "title": "Never-ending chat",
       "items": [
        "Pay for history every turn",
        "Slower replies",
-       "Drifting answers"
+       "Answers drift"
       ]
      },
-     "bad_left": false
+     "bad_left": false,
+     "beats": [
+      "resend",
+      "longer"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "A concrete example. You spend 40 turns on a 20000 token contract. Every turn, the whole contract is sent again. 40 times 20000 is 800000 input tokens, for one document. Start fresh with a 2000 token summary, and that part gets ten times lighter.",
+     "title": "EXAMPLE: 40 TURNS",
+     "nodes": [
+      "20K token contract",
+      "Re-sent for 40 turns",
+      "= 800K input tokens",
+      "2K summary: 10× lighter"
+     ],
+     "caption": "Assumed: 20,000 token document, 40 questions, no caching",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "sent again",
+      "800000",
+      "summary",
+      "lighter"
+     ]
     },
     {
      "v": "stat",
-     "say": "There is a helpful trick on the provider side called prompt caching. If the beginning of your prompt stays identical, the system can reuse the work it already did, which makes repeated requests cheaper and faster.",
-     "value": "SAME START",
-     "label": "Identical prefixes can be cached by providers"
+     "say": "Providers offer a helpful trick called prompt caching. If the start of your prompt stays identical, the system reuses work already done. On most Claude models, reading that cached part costs 90 percent less.",
+     "value": "−90%",
+     "label": "Cached reads on most Claude models (writing the cache costs extra)",
+     "beats": [
+      "start"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Three common mistakes. Pasting a whole document when a few paragraphs would do. Using one chat for everything. And forgetting that long answers eat tokens too. Avoid these and your chats will go better.",
+     "title": "3 COMMON MISTAKES",
+     "items": [
+      "Pasting all when part will do",
+      "One chat for everything",
+      "Forgetting answers cost tokens"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "one chat",
+      "forgetting"
+     ]
     }
    ]
   },
@@ -256,41 +438,76 @@
    "scenes": [
     {
      "v": "points",
-     "say": "First, start a fresh chat for each new task. A clean notepad beats a crowded one, and nothing from the old topic can interfere.",
-     "title": "TIP 1 · KEEP IT FOCUSED",
+     "say": "First, open a new chat for each new task. A clean notepad beats a crowded one, and nothing from the old topic can interfere.",
+     "title": "TRICK 1 · STAY FOCUSED",
      "items": [
       "One task per chat",
-      "Open a new chat when the topic changes",
+      "New topic, new chat",
       "Don't paste what you don't need"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "old topic"
      ]
     },
     {
-     "v": "flow",
-     "say": "Second, when a chat must continue, ask the model to write a short summary of decisions and facts so far. Then start a new chat and paste only that summary. You keep the knowledge and drop the noise.",
-     "title": "TIP 2 · SUMMARIZE AND RESTART",
+     "v": "claudecode",
+     "say": "Second, if you must keep going, ask the model for a short summary. Include the decisions and facts so far. Then open a new chat and paste only that summary. You keep the knowledge and drop the noise.",
+     "title": "TRICK 2 · SUMMARIZE, THEN RESTART",
      "nodes": [
       "Long chat",
       "Ask for a summary",
       "New chat",
-      "Paste summary only"
+      "Paste only the summary"
      ],
-     "caption": "Carry the knowledge, leave the noise"
+     "caption": "Carry the knowledge, leave the noise",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "ask",
+      "new chat",
+      "only",
+      "knowledge"
+     ],
+     "cc": {
+      "cwd": "~/lease",
+      "prompt": "/compact keep the decisions and the facts",
+      "context_left": 91,
+      "events": [
+       {
+        "say": "Conversation summarized. The summary keeps:"
+       },
+       {
+        "say": "Decision: 12-month lease, 2-month deposit."
+       },
+       {
+        "say": "Fact: clause 7, leaving early costs one month of deposit."
+       },
+       {
+        "say": "Open: check the renewal clause."
+       }
+      ]
+     }
     },
     {
      "v": "points",
-     "say": "Third, place important material where the model pays attention. Put key instructions at the top, put the question at the end, and repeat critical rules briefly before the final request.",
-     "title": "TIP 3 · USE THE EDGES",
+     "say": "Third, put key material where the model uses it best. Main instructions near the start, your question at the end. Then briefly repeat the critical rules just before the final request.",
+     "title": "TRICK 3 · USE THE EDGES",
      "items": [
       "Instructions first",
       "Question last",
-      "Repeat critical rules once",
-      "Never bury key facts in the middle"
+      "Repeat key rules once",
+      "Don't bury facts in the middle"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "question",
+      "repeat"
      ]
     },
     {
      "v": "compare",
-     "say": "Fourth, don't paste a whole library when you only need a few paragraphs. Retrieval systems search your documents first, and send only the relevant passages into the window.",
-     "title": "TIP 4 · SEND LESS, BUT BETTER",
+     "say": "Fourth, don't paste a whole library when you need a few paragraphs. A retrieval system searches your documents first, then sends only the relevant passages into the window.",
+     "title": "TRICK 4 · SEND LESS, BUT BETTER",
      "left": {
       "title": "Paste everything",
       "items": [
@@ -300,20 +517,29 @@
       ]
      },
      "right": {
-      "title": "Retrieve the relevant parts",
+      "title": "Retrieve what matters",
       "items": [
        "Small, focused input",
-       "Better accuracy",
+       "Often more accurate",
        "Lower cost"
       ]
      },
-     "bad_left": true
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "window"
+     ]
     },
     {
      "v": "quote",
-     "say": "And remember, a bigger window is a bigger notepad, not a better brain. It lets you include more, but quality still depends on what you put in and where you put it.",
+     "say": "And remember, a bigger window is a bigger notepad, not a better brain. Some current Claude models take up to a million tokens. It lets you fit more in. But quality still depends on what you put there, and where.",
      "tag": "REMEMBER",
-     "text": "Bigger window ≠ better thinking. Curate what goes in."
+     "text": "Bigger window ≠ better thinking. Choose your input carefully.",
+     "beats": [
+      "It lets",
+      "But quality"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
     }
    ]
   },
@@ -321,23 +547,80 @@
    "title": "Recap",
    "scenes": [
     {
-     "v": "points",
-     "say": "Let's recap. The model has no memory, only a notepad that is re-sent each turn. The notepad's size is the context window, measured in tokens, shared by input and output.",
-     "title": "RECAP",
-     "items": [
-      "No memory, just a re-sent notepad",
-      "The window is measured in tokens",
-      "Input and output share the budget",
-      "Long prompts are costly and uneven"
+     "v": "flow",
+     "say": "Let's recap. The model has no memory, only a notepad that gets re-sent every turn. The size of that notepad is the context window, measured in tokens and shared by input and output.",
+     "title": "RECAP IN 4 STEPS",
+     "nodes": [
+      "Notepad re-sent each turn",
+      "Measured in tokens",
+      "Input and output share it",
+      "Long: costly and uneven"
+     ],
+     "caption": "No memory, only a context window",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "measured",
+      "input"
      ]
     },
     {
-     "v": "quote",
-     "say": "So keep chats short and focused, summarize and restart when they drift, put the important parts at the start and end, and send only what the task needs. If this helped, subscribe for the next step by step guide.",
-     "tag": "NEXT STEP",
-     "text": "Short chats. Summaries. Edges. Only what's needed."
+     "v": "stat",
+     "say": "So why does your chat forget what you asked first? Everything has to fit in one limited window, re-sent every turn. Try this now: open a new chat and paste a summary of the key points at the top. Next, we look at how an AI agent works, where the window fills even faster. Subscribe so you don't miss it.",
+     "value": "4 RULES",
+     "label": "Short chats · Summarize · Use the edges · Send only what's needed",
+     "beats": [
+      "Try this",
+      "Next"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
     }
    ]
   }
- ]
+ ],
+ "format": "explainer",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "The narration is an AI-generated (synthetic) voice and the visuals are built with code. Facts were checked against the linked sources on 2026-12-04.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "The context window is all the text the model can reference, including its response and thinking; accuracy and recall degrade as tokens grow; some models have 1M tokens"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: a token is about 4 characters; 100 tokens is about 60-80 English words"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "Same text in different languages can differ in token length up to 15 times in some cases"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-04",
+   "claim": "Self-attention cost per layer grows with the square of sequence length"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "Each request's key-value cache is large and grows during generation"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: models use information at the start and end better than in the middle"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Prompt caching reuses an identical prefix; cache reads cost 0.1x the input price on most models, writes cost extra"
+  }
+ ],
+ "native_review": false
 }

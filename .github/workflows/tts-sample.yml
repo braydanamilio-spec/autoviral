@@ -29,7 +29,7 @@ jobs:
   sample:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
     strategy: { fail-fast: false, max-parallel: 6, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     env: { LANG_: "${{ matrix.lang }}", TXT: "${{ inputs.text }}", FMT: "${{ inputs.fmt }}" }
     steps:
@@ -40,6 +40,7 @@ jobs:
         with: { path: "~/.cache/huggingface", key: "tts-models-${{ matrix.lang }}-v1" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng sox libsox-fmt-all
       - name: Install the language's voice engine
+        timeout-minutes: 10
         run: |
           pip install -q soundfile numpy
           case "$LANG_" in
@@ -51,7 +52,9 @@ jobs:
           esac
       - name: Synthesise (no ElevenLabs)
         id: primary
-        continue-on-error: true
+        timeout-minutes: 10
+        # approved languages have a fallback below; es/id/hi/ja do not, so their failure must turn the run red
+        continue-on-error: ${{ !contains(fromJSON('["es","id","hi","ja"]'), matrix.lang) }}
         run: |
           mkdir -p out/tts-sample
           if [ -n "$TXT" ]; then bash tests/ci_run.sh "tts-sample $LANG_" python3 render/tts.py --sample "$LANG_" --text "$TXT" --out out/tts-sample/work --fmt "$FMT"

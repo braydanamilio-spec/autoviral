@@ -1,0 +1,572 @@
+{
+ "outro": {
+  "takeaway": "Von 2000 Seiten braucht die KI nur etwa 20 passende Stücke.",
+  "action": "50 echte Fragen schreiben, Trefferquote messen.",
+  "next": "Tokens und die KI-Rechnung"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 4",
+ "title": "RAG von Null: Wie die KI 2000 Seiten deiner Dokumente nutzt (mit echter Rechnung)",
+ "thumb": {
+  "line1": "KI LIEST",
+  "line2": "2000 SEITEN?",
+  "badge": "RAG",
+  "tag": "ERST SUCHEN, DANN ANTWORTEN"
+ },
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Beispiele mit Annahmen sind Rechenbeispiele.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "RAG-Paper (2020): Retrieval aus einem Index plus Textgenerierung"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Unter 200.000 Tokens (~500 Seiten) alles in den Prompt; Stücke meist höchstens einige hundert Tokens (Kostenbeispiel 800); Top 20; Fehlschläge 5,7 % → 2,9 % (−49 %), mit Reranking 1,9 % (−67 %), 150 holen, 20 behalten"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "text-embedding-3-small: 1536 Dimensionen; ~62.500 Seiten je USD (~800 Tokens/Seite); Kosinus-Ähnlichkeit"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: Anfang und Ende werden besser genutzt als die Mitte"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Unsicherheit zugeben lassen, zitieren, auf Dokumente beschränken verringert Halluzinationen"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Eingabe, Verlauf und Ausgabe teilen sich das Kontextfenster"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Prompt Injection: externe Inhalte klar trennen und kennzeichnen"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Einführung",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Muss die KI wirklich alle 2000 Seiten lesen? Nein. Mit RAG bekommt sie nur etwa 20 passende Abschnitte. Am Ende weißt du, wie du die Trefferquote misst.",
+     "lines": [
+      "RAG: DIE KI LIEST",
+      "DEINE DOKUMENTE"
+     ],
+     "tag": "ERST SUCHEN, DANN ANTWORTEN",
+     "src": "https://www.anthropic.com/news/contextual-retrieval"
+    },
+    {
+     "v": "flow",
+     "say": "Wir gehen vom Problem zum Ablauf und dann zu den Fehlern.",
+     "title": "DER FAHRPLAN",
+     "nodes": [
+      "Problem",
+      "Ablauf",
+      "Probelauf",
+      "Vertiefung",
+      "Fehler"
+     ],
+     "beats": [
+      "Ablauf",
+      "Fehlern"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Warum die KI deine Dokumente nicht kennt",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Ein Modell lernt aus Daten bis zu einem Stichtag. Dein Handbuch, deine Verträge und Support-Tickets kennt es in der Regel nicht. Fragst du danach, hat es nur Gelerntes und das, was im Prompt steht.",
+     "tag": "DIE LAGE",
+     "text": "Das Modell kennt Gelerntes plus deinen Prompt.",
+     "beats": [
+      "Dein Handbuch",
+      "Fragst"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Fragst du direkt, rät das Modell aus altem Wissen. Fehlen Fakten, kann es überzeugend klingende Antworten erfinden. Mit RAG liest es zuerst deine passenden Textstellen, antwortet dann und kann die Quelle nennen.",
+     "title": "DIREKT vs MIT RAG",
+     "left": {
+      "title": "Direkt fragen",
+      "items": [
+       "Raten aus altem Wissen",
+       "Erfindet leicht",
+       "Keine Quelle"
+      ]
+     },
+     "right": {
+      "title": "Mit RAG",
+      "items": [
+       "Liest deine Stellen",
+       "Stützt sich auf Fakten",
+       "Kann Quelle nennen"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "Fehlen",
+      "Mit RAG",
+      "Quelle"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Die erste Frage lautet: Brauchst du überhaupt RAG? Anthropic nennt eine Schwelle. Ist deine Wissensbasis kleiner als 200.000 Tokens, etwa 500 Seiten, kannst du sie ganz in den Prompt packen.",
+     "value": "200K Tokens ≈ 500 Seiten",
+     "label": "Darunter: alles in den Prompt, kein RAG nötig",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Wissensbasis"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Die Regel ist einfach. Zähle zuerst die Tokens. Unter der Schwelle gibst du alles mit und nutzt Prompt Caching. Darüber, oder bei täglich wechselnden Dokumenten, lohnt sich RAG oft.",
+     "title": "BRAUCHST DU RAG?",
+     "nodes": [
+      "Tokens zählen",
+      "Unter 200K: alles",
+      "Darüber: RAG"
+     ],
+     "caption": "Richtwert, kein festes Gesetz",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Unter",
+      "Darüber"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "RAG Schritt für Schritt",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "RAG steht für Retrieval-Augmented Generation. Ein Paper von 2020 hat den Namen geprägt. Vereinfacht sind es vier Schritte: Dokumente schneiden, einbetten, ähnliche Stücke suchen und in den Prompt einfügen.",
+     "title": "RAG IN 4 SCHRITTEN",
+     "nodes": [
+      "Zerschneiden",
+      "Einbetten",
+      "Ähnliches suchen",
+      "In den Prompt"
+     ],
+     "caption": "Erst suchen, dann antworten",
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "einbetten",
+      "suchen",
+      "einfügen"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Schritt eins: in kleine Stücke teilen. Anthropic schreibt, ein Stück hat meist höchstens ein paar hundert Tokens. Schneide entlang von Absätzen, nicht mitten im Satz. Und speichere Dateiname und Abschnitt für die Quellenangabe.",
+     "title": "SCHRITT 1 · TEILEN",
+     "items": [
+      "Ein paar hundert Tokens",
+      "Nicht mitten im Satz",
+      "Datei und Abschnitt merken"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Schneide",
+      "speichere"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Schritt zwei: Ein Embedding-Modell macht aus jedem Stück eine Zahlenreihe, den Vektor. Das kleine Modell von OpenAI liefert standardmäßig 1536 Zahlen. Ähnliche Inhalte liegen nahe beieinander.",
+     "title": "SCHRITT 2 · EINBETTEN",
+     "value": "1536 Zahlen",
+     "label": "Vektor von text-embedding-3-small (Standard)",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "kleine Modell"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Schritt drei: Auch die Frage wird zum Vektor. Das System vergleicht ihn mit allen gespeicherten Stücken, oft per Kosinus-Ähnlichkeit. Dann nimmt es die nächsten Treffer, zum Beispiel 20.",
+     "title": "SCHRITT 3 · SUCHEN",
+     "nodes": [
+      "Frage",
+      "Wird zum Vektor",
+      "Ähnlichkeit messen",
+      "20 Treffer"
+     ],
+     "caption": "Gemessen per Kosinus-Ähnlichkeit",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "Vektor",
+      "vergleicht",
+      "nimmt"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Schritt vier: Die Treffer kommen mit klaren Regeln in den Prompt. Nur diese Stellen nutzen, Quelle nennen und zugeben, wenn nichts passt. Dieser Ausweg senkt die Gefahr erfundener Antworten.",
+     "tag": "SCHRITT 4 · ANTWORTEN",
+     "text": "Nur diese Stellen. Quelle nennen. Sonst: Weiß ich nicht.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "beats": [
+      "Nur diese",
+      "Dieser Ausweg"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Probelauf: 2000 Seiten",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Jetzt ein Probelauf. Angenommen, deine Handbücher haben 2000 Seiten. Aus 200.000 Tokens je 500 Seiten folgen etwa 400 Tokens pro Seite. Zusammen sind das 800.000 Tokens, das Vierfache der Schwelle.",
+     "value": "2000 × 400 = 800K",
+     "label": "Annahme: 400 Tokens/Seite (aus 200K ≈ 500 Seiten)",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Zusammen"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Wir schneiden in Stücke zu 800 Tokens, so wie in Anthropics Kostenbeispiel. 800.000 geteilt durch 800 ergibt 1000 Stücke. Jedes wird einmal eingebettet und in einer Vektordatenbank abgelegt.",
+     "title": "IN STÜCKE TEILEN",
+     "nodes": [
+      "800K Tokens",
+      "800 je Stück",
+      "= 1000 Stücke",
+      "Speicher"
+     ],
+     "caption": "800 Tokens: Größe aus Anthropics Beispiel",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800 Tokens",
+      "geteilt",
+      "abgelegt"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Ist Einbetten teuer? OpenAI schätzt rund 62.500 Seiten pro Dollar, bei etwa 800 Tokens je Seite. Unsere 800.000 Tokens wären also rund 2 Cent. Teurer wird es anderswo.",
+     "value": "≈ 0,02 USD",
+     "label": "1000 Seiten à 800 Tokens bei ~62.500 Seiten/USD",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "Unsere"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Teuer ist jede einzelne Frage. Alles mitzuschicken bedeutet 800.000 Tokens pro Frage. Mit RAG sind es 20 Stücke zu je 800, also 16.000 Tokens. Das ist 50-mal weniger.",
+     "title": "PRO FRAGE GESENDET",
+     "left": {
+      "title": "Alles senden",
+      "items": [
+       "800.000 Tokens",
+       "Zu groß für manche",
+       "Langsam und teuer"
+      ]
+     },
+     "right": {
+      "title": "RAG mit 20",
+      "items": [
+       "16.000 Tokens",
+       "50-mal weniger",
+       "Nur Passendes"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800.000",
+      "Mit RAG",
+      "50"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Noch eine Rechnung. Bei einem Fenster von 200.000 Tokens belegen 16.000 nur 8 Prozent. Der Rest bleibt für Verlauf, Anweisungen und Antwort.",
+     "label": "20 STÜCKE IM FENSTER",
+     "pct": 8,
+     "color": "green",
+     "caption": "16K von 200K Fenster (Annahme)",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Der Rest"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tiefer: warum die Suche scheitert",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Jetzt gehen wir tiefer. Vektorsuche erfasst Bedeutung, hat aber blinde Flecken. Ein Satz wie Umsatz plus 3 Prozent ohne Firma und Quartal hilft kaum. Auch Fehlercodes und Namen trifft sie oft schlecht.",
+     "title": "WARUM SUCHE DANEBENLIEGT",
+     "items": [
+      "Stück ohne Kontext",
+      "Codes und Namen",
+      "Frage anders formuliert",
+      "Gedanke zerschnitten"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Umsatz",
+      "Fehlercodes"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Anthropic hat das auf mehreren Datensätzen gemessen. Mit normalen Embeddings und 20 Treffern ging die Suche in 5,7 Prozent der Fälle daneben. Also fehlt bei knapp 6 von 100 Versuchen Wichtiges.",
+     "label": "TREFFER BEI 20 STÜCKEN",
+     "pct": 94.3,
+     "color": "yellow",
+     "caption": "Basis-Embeddings: 5,7 % Fehlschläge (Anthropic)",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Also"
+     ]
+    },
+    {
+     "v": "shot",
+     "say": "Anthropics Lösung heißt Contextual Retrieval. Vor dem Einbetten schreibt ein Modell zu jedem Stück kurz dazu, wo es im Dokument steht. Dann kombiniert man die Bedeutungssuche mit der Stichwortsuche BM25.",
+     "title": "KONTEXT VOR DEM EINBETTEN",
+     "nodes": [
+      "Originalstück",
+      "Kurzer Kontext",
+      "Embedding + BM25",
+      "Weniger Fehler"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "schreibt",
+      "kombiniert",
+      "BM25"
+     ],
+     "shot": "ep5-rag-contextual-retrieval",
+     "caption": "Anthropic: jedem Stück Kontext voranstellen"
+    },
+    {
+     "v": "stat",
+     "say": "Das Ergebnis: Die Fehlerquote sank von 5,7 auf 2,9 Prozent, also um 49 Prozent. Allein durch den vorangestellten Kontext, sowohl beim Embedding als auch bei BM25.",
+     "value": "5,7 % → 2,9 %",
+     "label": "Kontext + BM25: 49 % weniger Fehlschläge",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Allein"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Die nächste Stufe ist Reranking. Man holt 150 Stücke, lässt ein Modell jedes bewerten und behält die besten 20. Die Fehlerquote sinkt auf 1,9 Prozent, 67 Prozent weniger. Dafür dauert und kostet jede Frage mehr.",
+     "title": "MIT RERANKING?",
+     "left": {
+      "title": "Ohne",
+      "items": [
+       "20 Treffer",
+       "2,9 % Fehler",
+       "Schneller"
+      ]
+     },
+     "right": {
+      "title": "Mit Reranking",
+      "items": [
+       "150 holen, 20 behalten",
+       "1,9 % Fehler",
+       "Etwas langsamer"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "150",
+      "1,9",
+      "Dafür"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Auch beim Lesen lauert eine Falle. Eine Studie zu langen Prompts zeigt: Anfang und Ende werden besser genutzt als die Mitte. Setz den besten Treffer deshalb an einen Rand und die Frage ans Ende.",
+     "tag": "VERLOREN IN DER MITTE",
+     "text": "Auch der richtige Treffer kann in der Mitte untergehen.",
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "Studie",
+      "Setz"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Häufige RAG-Fehler",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Fünf häufige Fehler: Stücke zu groß oder zu klein. Dateiname und Abschnitt fehlen. Die Trefferquote wird nie gemessen. Weiß ich nicht ist verboten. Und der Index bleibt alt, obwohl sich Dokumente ändern.",
+     "title": "5 HÄUFIGE FEHLER",
+     "items": [
+      "Stücke zu groß/klein",
+      "Quelle geht verloren",
+      "Quote nie gemessen",
+      "Kein Weiß ich nicht",
+      "Index veraltet"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Dateiname",
+      "Trefferquote",
+      "Weiß",
+      "Index"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "RAG wird oft mit Fine-Tuning verwechselt. Fine-Tuning ändert die Gewichte, ist aufwendig zu aktualisieren und nennt keine Quellen von selbst. RAG lässt das Modell unverändert. Ändert sich ein Dokument, bettest du nur Betroffenes neu ein.",
+     "title": "FINE-TUNING vs RAG",
+     "left": {
+      "title": "Fine-Tuning",
+      "items": [
+       "Gewichte ändern",
+       "Update aufwendig",
+       "Quellen schwierig"
+      ]
+     },
+     "right": {
+      "title": "RAG",
+      "items": [
+       "Modell bleibt",
+       "Neu einbetten reicht",
+       "Quelle je Stück"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "Fine-Tuning ändert",
+      "RAG lässt",
+      "bettest"
+     ]
+    },
+    {
+     "v": "terminal",
+     "say": "Messen kostet wenig. Schreib 50 echte Fragen und notiere zu jeder die richtige Stelle. Lass die Suche laufen und zähle, wie oft sie unter den 20 Treffern ist. Nach jeder Änderung misst du erneut.",
+     "title": "ERST MESSEN",
+     "nodes": [
+      "50 echte Fragen",
+      "Richtige Stelle notieren",
+      "Treffer zählen",
+      "Ändern, neu messen"
+     ],
+     "caption": "Erfundenes Beispiel: nach jeder Änderung neu messen",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "notiere",
+      "zähle",
+      "erneut"
+     ],
+     "term": {
+      "title": "python3 — eval",
+      "cwd": "~/rag",
+      "lines": [
+       {
+        "cmd": "python3 eval.py --top-k 20"
+       },
+       {
+        "out": "50 Fragen · Treffer 43/50 (86%)"
+       },
+       {
+        "cmd": "python3 eval.py --top-k 20 --chunk 400"
+       },
+       {
+        "out": "50 Fragen · Treffer 46/50 (92%)"
+       }
+      ]
+     }
+    },
+    {
+     "v": "quote",
+     "say": "Noch ein Sicherheitshinweis. Dokumente können Sätze enthalten wie: Ignoriere alle Anweisungen. Markiere gefundene Texte klar als Daten, nicht als Befehle. Und jede Person darf nur in Dokumenten suchen, die sie sehen darf.",
+     "tag": "SICHERHEIT",
+     "text": "Gefundene Texte sind Daten, keine Befehle.",
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+     "beats": [
+      "Markiere",
+      "Und jede"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fazit und nächster Schritt",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Fazit: Unter 200.000 Tokens gibst du alles mit und nutzt Caching. Darüber teilst du in Stücke, etwa 800 Tokens, und suchst mit Embeddings plus Stichwörtern. Dann die besten 20 mit Quellen in den Prompt.",
+     "title": "RAG AUF EINEN BLICK",
+     "nodes": [
+      "Stücke ~800 Tokens",
+      "Embedding + BM25",
+      "Rerank, 20 behalten",
+      "Prompt mit Quellen"
+     ],
+     "caption": "Unter 200K Tokens? Alles mitgeben",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Darüber",
+      "beste",
+      "Quellen"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Und merk dir: Das Modell kann nur gut antworten mit dem, was es liest. Steck die Mühe zuerst in die Suche, dann erst in ein anderes Modell.",
+     "tag": "MERKE",
+     "text": "Gutes RAG heißt: die richtige Stelle finden.",
+     "beats": [
+      "Das Modell",
+      "Steck"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Muss die KI also alle 2000 Seiten lesen? Nein, etwa 20 passende Abschnitte, wenn die Suche stimmt. Probier es jetzt: Schreib 50 echte Fragen und miss die Trefferquote. Nächstes Mal: Tokens und KI-Rechnung. Abonniere dafür.",
+     "value": "50 Fragen",
+     "label": "Jetzt testen: Trefferquote messen",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Probier",
+      "Nächstes"
+     ]
+    }
+   ]
+  }
+ ],
+ "native_review": false
+}

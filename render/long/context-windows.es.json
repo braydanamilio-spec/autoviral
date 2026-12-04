@@ -156,13 +156,11 @@
     },
     {
      "v": "stat",
-     "say": "En inglés, un token equivale en promedio a unos 4 caracteres, cerca de tres cuartos de una palabra. Entonces 1000 tokens son unas 750 palabras, más o menos una página y media.",
-     "value": "≈ 750 palabras",
-     "label": "equivalen a unos 1000 tokens en inglés",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-     "beats": [
-      "unas"
-     ]
+     "say": "Según la documentación de Gemini, de Google, un token son unos 4 caracteres y 100 tokens son entre 60 y 80 palabras en inglés. Entonces 1000 tokens son entre 600 y 800 palabras.",
+     "value": "≈ 600–800 palabras",
+     "label": "equivalen a unos 1000 tokens en inglés (según Gemini)",
+     "src": "https://ai.google.dev/gemini-api/docs/tokens",
+     "beats": ["Entonces"]
     },
     {
      "v": "stat",
@@ -408,7 +406,7 @@
      "v": "stat",
      "say": "Hay un truco útil del lado del proveedor llamado prompt caching. Si el inicio del prompt no cambia, el sistema puede reutilizar el trabajo ya hecho. Así las solicitudes repetidas salen más baratas y rápidas.",
      "value": "−90%",
-     "label": "Inicio idéntico en caché: releerlo cuesta hasta 90% menos",
+     "label": "En la mayoría de modelos de Anthropic, releer el inicio en caché cuesta un 90% menos",
      "beats": [
       "inicio"
      ],
@@ -585,8 +583,13 @@
  "sources": [
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-   "verified": "2026-12-02",
+   "verified": "2026-12-04",
    "claim": "La ventana de contexto es el máximo de texto que el modelo ve; entrada y salida la comparten"
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 token ≈ 4 caracteres; 100 tokens ≈ 60–80 palabras en inglés"
   },
   {
    "url": "https://arxiv.org/abs/2307.03172",
@@ -600,8 +603,8 @@
   },
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
-   "verified": "2026-12-02",
-   "claim": "El prompt caching reutiliza el inicio idéntico del prompt para reducir costo y latencia"
+   "verified": "2026-12-04",
+   "claim": "El prompt caching reutiliza el inicio idéntico del prompt; la lectura cuesta 0,1× la entrada en la mayoría de modelos y menos en algunos"
   }
  ],
  "native_review": false

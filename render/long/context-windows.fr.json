@@ -1,0 +1,617 @@
+{
+ "outro": {
+  "takeaway": "Plus le chat est long, plus l'IA peut oublier.",
+  "action": "Ouvrez un nouveau chat, collez le résumé en tête.",
+  "next": "Comment marche un agent IA ?"
+ },
+ "lang": "fr",
+ "tts": "auto",
+ "series": "L'IA PAS À PAS",
+ "ep": "LONG 1",
+ "title": "Comment fonctionne vraiment la fenêtre de contexte de l'IA (et pourquoi vos chats se dégradent)",
+ "thumb": {
+  "line1": "POURQUOI L'IA",
+  "line2": "OUBLIE ?",
+  "badge": "?",
+  "tag": "FENÊTRE DE CONTEXTE"
+ },
+ "chapters": [
+  {
+   "title": "Introduction",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Pourquoi votre IA oublie-t-elle le début du chat ? Elle n'est pas cassée, mais elle a une limite. À la fin, vous aurez 4 règles pour l'éviter.",
+     "lines": [
+      "FENÊTRE DE CONTEXTE",
+      "DE L'IA"
+     ],
+     "tag": "COMMENT ÇA MARCHE VRAIMENT"
+    },
+    {
+     "v": "quote",
+     "say": "Au programme : la fenêtre, les tokens, puis les astuces.",
+     "tag": "LE PARCOURS",
+     "text": "Fenêtre → Tokens → Coulisses → Astuces concrètes",
+     "beats": [
+      "tokens",
+      "astuces"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Un bloc-notes, pas une mémoire",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Un modèle de langage ne se souvient pas de votre conversation. À chaque envoi, l'application rassemble tout l'échange depuis le début. Puis elle le redonne au modèle, qui repart de zéro.",
+     "tag": "L'IDÉE CLÉ",
+     "text": "Le modèle n'a pas d'état. L'appli renvoie tout, à chaque tour.",
+     "beats": [
+      "À chaque",
+      "Puis"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Voyez cela comme un bloc-notes. Vos messages, les réponses et les fichiers collés sont inscrits dessus. Les instructions cachées de l'application aussi. Le modèle lit tout le bloc, puis écrit la suite.",
+     "title": "UNE REQUÊTE",
+     "nodes": [
+      "Vos messages",
+      "Consignes + fichiers",
+      "Le modèle lit tout",
+      "La réponse"
+     ],
+     "caption": "Tout ce qu'il sait est sur le bloc",
+     "beats": [
+      "instructions",
+      "modèle"
+     ]
+    },
+    {
+     "v": "shot",
+     "say": "La taille de ce bloc, c'est la fenêtre de contexte. C'est la quantité de texte que le modèle peut consulter pour répondre. Ce qui reste hors de cette limite n'existe pas pour lui.",
+     "value": "LA LIMITE",
+     "label": "Texte maximal par requête, entrée et sortie comprises",
+     "beats": [
+      "texte"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "shot": "ep1-context-window-docs",
+     "title": "DOCUMENT D'ORIGINE : FENÊTRE DE CONTEXTE"
+    },
+    {
+     "v": "compare",
+     "say": "Mémoire et contexte sont donc deux choses différentes. Un humain se souvient de la semaine dernière sans la relire. Le modèle ne sait que ce qui est sur le bloc. Les fonctions dites de mémoire gardent de courtes notes et les recollent.",
+     "title": "MÉMOIRE vs CONTEXTE",
+     "left": {
+      "title": "Mémoire humaine",
+      "items": [
+       "Dure des jours",
+       "Rappel sans relire",
+       "Floue mais durable"
+      ]
+     },
+     "right": {
+      "title": "Fenêtre de contexte",
+      "items": [
+       "Cette requête seulement",
+       "Renvoyée à chaque tour",
+       "Exacte mais temporaire"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "relire",
+      "mémoire"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Les tokens : l'unité de mesure",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "La fenêtre ne se mesure ni en mots ni en lettres, mais en tokens. Un tokeniseur découpe votre texte en petits morceaux. Chaque morceau correspond à un numéro que le modèle sait traiter.",
+     "title": "DU TEXTE AUX NOMBRES",
+     "nodes": [
+      "Texte brut",
+      "Tokeniseur",
+      "Morceaux",
+      "ID de tokens"
+     ],
+     "caption": "Le modèle ne voit que des nombres",
+     "beats": [
+      "tokeniseur",
+      "morceau"
+     ],
+     "term": {
+      "title": "python3 — tiktoken",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "import tiktoken",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc = tiktoken.get_encoding(\"o200k_base\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc.encode(\"Fenêtre de contexte\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(_)",
+        "prompt": ">>> "
+       }
+      ]
+     }
+    },
+    {
+     "v": "stat",
+     "say": "Selon Google, pour ses modèles Gemini, un token vaut environ 4 caractères. Et 100 tokens font à peu près 60 à 80 mots anglais. Donc 1000 tokens représentent environ 600 à 800 mots.",
+     "value": "600 à 800 mots",
+     "label": "pour environ 1 000 tokens, en anglais (Gemini)",
+     "src": "https://ai.google.dev/gemini-api/docs/tokens",
+     "beats": [
+      "Donc"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Faisons le calcul. Supposons une fenêtre de 200 000 tokens. Vous collez un document de 50 000 tokens, après 30 000 tokens de discussion. Il reste 120 000 tokens pour la réponse et la suite. Faites ce calcul avant de coller.",
+     "value": "200K − 50K − 30K = 120K",
+     "label": "Exemple : tokens restants pour la réponse",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "calcul"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Les mots courants tiennent souvent en un seul token. Les mots rares, les noms propres et le code sont découpés en plusieurs morceaux. Les nombres et les émojis peuvent aussi coûter plus que prévu.",
+     "title": "CE QUI COÛTE DES TOKENS",
+     "items": [
+      "Mots rares découpés",
+      "Code et symboles s'additionnent",
+      "Les longs nombres se coupent",
+      "Un émoji peut en coûter plusieurs"
+     ],
+     "beats": [
+      "code"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "La langue compte aussi. Les tokeniseurs ont surtout été construits autour de l'anglais. Beaucoup d'autres langues demandent plus de tokens pour la même idée. Un message en français peut donc occuper davantage la fenêtre.",
+     "title": "MÊME IDÉE, COÛT DIFFÉRENT",
+     "left": {
+      "title": "Anglais",
+      "items": [
+       "Moins de tokens",
+       "Plus de place"
+      ]
+     },
+     "right": {
+      "title": "Beaucoup d'autres langues",
+      "items": [
+       "Plus de tokens par phrase",
+       "Fenêtre pleine plus tôt"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "tokens",
+      "autres",
+      "davantage",
+      "fenêtre"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Et la fenêtre est partagée. Question, fichiers, historique et réponse en cours comptent dans le même total. Une réponse très longue laisse moins de place au reste.",
+     "label": "UN SEUL BUDGET",
+     "pct": 70,
+     "color": "cyan",
+     "caption": "Entrée + historique + sortie = fenêtre",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "comptent"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Les modèles qui raisonnent avant de répondre dépensent aussi des tokens pour cela. Ces tokens de raisonnement occupent de la place comme du texte. Une question difficile peut donc remplir vite la fenêtre.",
+     "tag": "À NE PAS OUBLIER",
+     "text": "Les tokens de raisonnement comptent aussi.",
+     "beats": [
+      "Ces tokens"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dans les coulisses du modèle",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Dans le modèle, un mécanisme appelé attention permet à chaque token de regarder les précédents. Il décide ainsi ce qui compte. Un pronom peut alors être relié au bon nom, plusieurs phrases plus tôt.",
+     "title": "L'ATTENTION",
+     "nodes": [
+      "Un token",
+      "Regarde les précédents",
+      "Pèse ce qui compte",
+      "Construit le sens"
+     ],
+     "caption": "Chaque nouveau token peut relire tout le bloc",
+     "beats": [
+      "regarder",
+      "compte"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "C'est puissant, mais coûteux. En version de base, chaque token est comparé à tous les autres. Le coût croît avec le carré de la longueur : texte doublé, travail à peu près quadruplé.",
+     "value": "2× texte → 4× travail",
+     "label": "L'attention de base croît au carré",
+     "src": "https://arxiv.org/abs/1706.03762",
+     "beats": [
+      "coût"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Les ingénieurs réduisent ce coût avec plusieurs astuces. Attention optimisée, mise en cache de résultats intermédiaires et méthodes clairsemées aident beaucoup. Mais une longue entrée reste plus lente et plus chère qu'une courte.",
+     "title": "RENDRE LE LONG CONTEXTE VIABLE",
+     "items": [
+      "Une attention plus rapide",
+      "Cache clé-valeur du déjà calculé",
+      "Attention clairsemée",
+      "Mais : plus long, plus lent"
+     ],
+     "beats": [
+      "cache",
+      "clairsemées",
+      "Mais"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Ce cache a un prix. Pour ne pas recalculer le passé, le modèle garde des valeurs intermédiaires pour chaque token. Cette mémoire grossit avec la conversation, souvent sur la carte graphique.",
+     "label": "CACHE CLÉ-VALEUR",
+     "pct": 55,
+     "color": "yellow",
+     "caption": "Plus de tokens, plus de mémoire par utilisateur",
+     "src": "https://arxiv.org/abs/2309.06180",
+     "beats": [
+      "token"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Voici le plus surprenant. Un modèle peut accepter une fenêtre immense et l'exploiter de façon inégale. Des études sur les longs prompts l'ont montré. Il utilise mieux le début et la fin que les faits enfouis au milieu.",
+     "tag": "PERDU AU MILIEU",
+     "text": "Début et fin sont mieux suivis. Le milieu s'estompe.",
+     "beats": [
+      "Un modèle",
+      "Des études",
+      "Il utilise"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pourquoi les longs chats se dégradent",
+   "scenes": [
+    {
+     "v": "claudecode",
+     "say": "Quand un chat s'allonge, le bloc se remplit de vieux messages, d'impasses et de corrections. La précision tend à baisser quand le contexte grossit, bien avant la limite officielle.",
+     "label": "UN CHAT QUI SE REMPLIT",
+     "pct": 88,
+     "color": "red",
+     "caption": "Le bruit s'accumule bien avant la limite",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "avant"
+     ],
+     "title": "UN CHAT QUI SE REMPLIT",
+     "cc": {
+      "cwd": "~/contrat",
+      "prompt": "Que dit l'article 7 sur un départ anticipé ?",
+      "context_left": 8,
+      "events": [
+       {
+        "tool": "Read",
+        "arg": "bail-location.md",
+        "result": "Read 1240 lines"
+       },
+       {
+        "tool": "Read",
+        "arg": "notes-40-tours.md",
+        "result": "Read 860 lines"
+       },
+       {
+        "tool": "Grep",
+        "arg": "\"départ anticipé\"",
+        "result": "Found 14 matches"
+       },
+       {
+        "say": "Article 7 : un départ anticipé coûte un mois de dépôt."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "say": "Plusieurs choses se dégradent à la fois. Les premières consignes se diluent. Les messages contradictoires brouillent le modèle. Le texte inutile détourne son attention. Et à la limite, selon l'appli, l'ancien est coupé ou résumé.",
+     "title": "CE QUI CASSE",
+     "items": [
+      "Les consignes se diluent",
+      "L'ancien contredit le nouveau",
+      "Le texte en trop distrait",
+      "À la limite, l'ancien disparaît"
+     ],
+     "beats": [
+      "contradictoires"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Le coût compte aussi. Avec une API, les tokens d'entrée sont facturés à chaque tour. Dans une longue conversation, vous payez pour renvoyer le même historique, encore et encore. Et les réponses arrivent plus lentement.",
+     "title": "CHAT COURT vs LONG",
+     "left": {
+      "title": "Chat court et ciblé",
+      "items": [
+       "Bon marché",
+       "Rapide",
+       "Consignes claires"
+      ]
+     },
+     "right": {
+      "title": "Chat sans fin",
+      "items": [
+       "Historique payé à chaque tour",
+       "Réponses plus lentes",
+       "Réponses qui dérivent"
+      ]
+     },
+     "bad_left": false
+    },
+    {
+     "v": "flow",
+     "say": "Un exemple concret. Vous posez 40 questions sur un contrat de 20 000 tokens. À chaque tour, tout le contrat repart. 40 fois 20 000 font 800 000 tokens d'entrée. Avec un résumé de 2 000 tokens, chaque tour pèse dix fois moins.",
+     "title": "EXEMPLE : 40 TOURS",
+     "nodes": [
+      "Contrat de 20K tokens",
+      "Renvoyé 40 fois",
+      "= 800K tokens d'entrée",
+      "Résumé 2K : 10 fois moins"
+     ],
+     "caption": "Hypothèse : document de 20 000 tokens, 40 questions",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "repart",
+      "tokens",
+      "résumé",
+      "moins"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Les fournisseurs proposent le prompt caching, ou mise en cache du prompt. Si le début ne change pas, le système réutilise le travail déjà fait. Relire ce début coûte environ 90 % de moins sur la plupart des modèles Claude.",
+     "value": "−90 %",
+     "label": "Lecture du début en cache : environ 90 % moins chère (plupart des modèles Claude)",
+     "beats": [
+      "début"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Trois erreurs fréquentes. Coller un document entier quand quelques paragraphes suffisent. Garder un seul chat pour tout. Et oublier que les longues réponses consomment aussi des tokens. Évitez-les et vos échanges seront meilleurs.",
+     "title": "3 ERREURS FRÉQUENTES",
+     "items": [
+      "Tout coller pour un extrait",
+      "Un seul chat pour tout",
+      "Oublier le coût de la réponse"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "chat",
+      "oublier"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Comment bien travailler avec",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Premièrement, ouvrez un nouveau chat pour chaque nouvelle tâche. Un bloc propre vaut mieux qu'un bloc encombré, et l'ancien sujet ne peut plus interférer.",
+     "title": "ASTUCE 1 · RESTER CIBLÉ",
+     "items": [
+      "Une tâche par chat",
+      "Nouveau sujet, nouveau chat",
+      "Ne collez pas l'inutile"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "sujet"
+     ]
+    },
+    {
+     "v": "claudecode",
+     "say": "Deuxièmement, si vous devez continuer, demandez au modèle un court résumé. Il doit contenir les décisions et les faits établis. Ouvrez ensuite un nouveau chat et collez seulement ce résumé. Vous gardez le savoir et laissez le bruit.",
+     "title": "ASTUCE 2 · RÉSUMER ET REPARTIR",
+     "nodes": [
+      "Long chat",
+      "Demander un résumé",
+      "Nouveau chat",
+      "Coller le résumé seul"
+     ],
+     "caption": "Gardez le savoir, laissez le bruit",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "demandez",
+      "chat",
+      "seulement",
+      "savoir"
+     ],
+     "cc": {
+      "cwd": "~/contrat",
+      "prompt": "/compact garde les décisions et les faits",
+      "context_left": 91,
+      "events": [
+       {
+        "say": "Conversation résumée. Le résumé conserve :"
+       },
+       {
+        "say": "Décision : bail de 12 mois, dépôt de 2 mois."
+       },
+       {
+        "say": "Fait : article 7, partir tôt coûte un mois de dépôt."
+       },
+       {
+        "say": "À faire : vérifier la clause de renouvellement."
+       }
+      ]
+     }
+    },
+    {
+     "v": "points",
+     "say": "Troisièmement, placez l'important là où le modèle regarde le mieux. Les consignes principales au début, la question à la fin. Puis répétez brièvement les règles clés avant la dernière demande.",
+     "title": "ASTUCE 3 · UTILISER LES BORDS",
+     "items": [
+      "Les consignes d'abord",
+      "La question à la fin",
+      "Répéter les règles clés une fois",
+      "Rien d'essentiel au milieu"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "question",
+      "répétez"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Quatrièmement, ne collez pas une bibliothèque entière pour quelques paragraphes. Un système de recherche fouille d'abord vos documents, puis n'envoie dans la fenêtre que les passages pertinents.",
+     "title": "ASTUCE 4 · MOINS ET MIEUX",
+     "left": {
+      "title": "Tout coller",
+      "items": [
+       "Remplit la fenêtre",
+       "Noie la réponse",
+       "Coûte plus"
+      ]
+     },
+     "right": {
+      "title": "Chercher l'utile",
+      "items": [
+       "Entrée courte et ciblée",
+       "Plus précis",
+       "Moins cher"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "fenêtre"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Retenez ceci : une fenêtre plus grande est un bloc plus grand, pas un cerveau meilleur. Elle permet d'en mettre davantage. Mais la qualité dépend toujours de ce que vous y mettez, et de l'endroit.",
+     "tag": "À RETENIR",
+     "text": "Grande fenêtre ≠ meilleure réflexion. Triez l'entrée.",
+     "beats": [
+      "Elle permet",
+      "Mais"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Résumé",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "En résumé. Le modèle n'a pas de mémoire, seulement un bloc renvoyé à chaque tour. La taille du bloc, c'est la fenêtre de contexte, mesurée en tokens et partagée entre entrée et sortie.",
+     "title": "RÉSUMÉ EN 4 POINTS",
+     "nodes": [
+      "Bloc renvoyé à chaque tour",
+      "Mesuré en tokens",
+      "Entrée et sortie partagées",
+      "Long : cher et inégal"
+     ],
+     "caption": "Pas de mémoire, juste une fenêtre",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+     "beats": [
+      "mesurée",
+      "entrée"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Alors, pourquoi votre IA oublie-t-elle le début ? Parce que tout doit tenir dans une fenêtre limitée. À faire maintenant : ouvrez un nouveau chat et collez le résumé en tête. Dans la prochaine vidéo, nous verrons comment marche un agent IA. Abonnez-vous.",
+     "value": "4 RÈGLES",
+     "label": "Chats courts · Résumé · Les bords · Le strict utile",
+     "beats": [
+      "À faire",
+      "Dans la prochaine"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "La narration de cette vidéo est une voix générée par IA (voix de synthèse) et les images sont produites par du code. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "La fenêtre de contexte couvre entrée et sortie ; la précision se dégrade quand le contexte grossit ; les tokens de réflexion comptent"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle : les modèles exploitent mieux le début et la fin que le milieu"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-04",
+   "claim": "Table 1 : complexité de l'auto-attention en O(n²·d)"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Lecture en cache à 0,1× le prix d'entrée sur la plupart des modèles"
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini : 1 token ≈ 4 caractères ; 100 tokens ≈ 60 à 80 mots anglais"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "Cache clé-valeur de l'attention, volumineux et croissant pendant la génération"
+  }
+ ],
+ "native_review": false
+}

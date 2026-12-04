@@ -1,0 +1,573 @@
+{
+ "outro": {
+  "takeaway": "2,000 pages, but AI reads about 20 chunks.",
+  "action": "Write 50 real questions, measure hits.",
+  "next": "Tokens and your AI bill"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 4",
+ "title": "RAG from zero: let AI read your 2,000 pages of documents (with real math)",
+ "thumb": {
+  "line1": "AI READS",
+  "line2": "2,000 PAGES?",
+  "badge": "RAG",
+  "tag": "SEARCH, THEN ANSWER"
+ },
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "The narration is an AI-generated (synthetic) voice and the visuals are built with code. Facts were checked against the linked sources on 2026-12-04. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "The 2020 paper introducing retrieval-augmented generation: a retriever over an external index feeds a generator"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Under 200,000 tokens (about 500 pages) include everything; chunks usually a few hundred tokens, 800 in the cost example; top 20; failures 5.7% to 2.9% (-49%), with reranking 1.9% (-67%), 150 down to 20"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "text-embedding-3-small: 1536 dimensions by default; about 62,500 pages per dollar at about 800 tokens per page; cosine similarity ranking"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: models use information at the start and end of the context better than in the middle"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Allow the model to say it does not know, use quotes and citations, restrict it to provided documents"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "LLM01:2025 prompt injection: separate and label untrusted content, least privilege"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "The context window is shared by input, history and output"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "You have 2000 pages. How many must AI read? With RAG, only about 20 short chunks, picked from the right places. By the end, you'll know how to check it picks correctly.",
+     "lines": [
+      "RAG: LET AI READ",
+      "YOUR DOCUMENTS"
+     ],
+     "tag": "SEARCH FIRST, ANSWER SECOND",
+     "src": "https://www.anthropic.com/news/contextual-retrieval"
+    },
+    {
+     "v": "flow",
+     "say": "We go from the problem, to the pipeline, to mistakes.",
+     "title": "THE ROUTE",
+     "nodes": [
+      "Problem",
+      "Pipeline",
+      "Worked case",
+      "Deep dive",
+      "Mistakes"
+     ],
+     "beats": [
+      "pipeline",
+      "mistakes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why AI doesn't know your documents",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "A model learns from training data up to a cutoff date. Your company handbook, contracts and support tickets are typically not in it. So when you ask, it has two sources: what it learned, and what sits in the prompt.",
+     "tag": "FACT",
+     "text": "A model knows what it learned, plus what you put in the prompt.",
+     "beats": [
+      "handbook",
+      "So when"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Ask it directly, and the model guesses from old memory. Missing facts, it may invent an answer that sounds quite reasonable. With RAG, it reads your relevant passage first, then answers and can point to the source.",
+     "title": "ASK DIRECTLY vs USE RAG",
+     "left": {
+      "title": "Ask directly",
+      "items": [
+       "Guesses from memory",
+       "May invent when unsure",
+       "No source to show"
+      ]
+     },
+     "right": {
+      "title": "With RAG",
+      "items": [
+       "Reads your passages",
+       "Answers from facts",
+       "Can cite the source"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "Missing",
+      "With RAG",
+      "source"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "The first question is always: do you even need RAG? Anthropic gives a threshold. If your whole knowledge base is under 200000 tokens, about 500 pages, just put all of it in the prompt.",
+     "value": "200K tokens ≈ 500 pages",
+     "label": "Below this: put the whole thing in the prompt, no RAG yet",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "whole knowledge"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "So the rule is simple. Count your document tokens first. Under that threshold, include everything and use prompt caching to keep it cheap. Above it, RAG starts to earn its keep.",
+     "title": "DO YOU NEED RAG?",
+     "nodes": [
+      "Count document tokens",
+      "Under 200K: include all",
+      "Over 200K: use RAG"
+     ],
+     "caption": "A guideline, not a hard law",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Under",
+      "Above"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The RAG pipeline step by step",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "RAG stands for retrieval-augmented generation. A 2020 paper gave the idea its name. A typical pipeline has four steps: split the documents, embed them as vectors, find the closest chunks, and paste them into the prompt.",
+     "title": "RAG IN 4 STEPS",
+     "nodes": [
+      "Split documents",
+      "Embed as vectors",
+      "Find closest chunks",
+      "Paste into the prompt"
+     ],
+     "caption": "Search first, answer second",
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "embed",
+      "find",
+      "paste"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Step one, split documents into small chunks. Anthropic notes that chunks are usually no more than a few hundred tokens. Split by paragraph or heading, not mid-sentence. And attach the file and section name, so you can cite later.",
+     "title": "STEP 1 · CHUNK",
+     "items": [
+      "A few hundred tokens each",
+      "Split on ideas, not mid-sentence",
+      "Keep file and section names"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Split by",
+      "attach"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Step two, an embedding model turns each chunk into a list of numbers called a vector. OpenAI's small embedding model outputs 1536 numbers by default. Chunks with similar meaning get vectors that sit close together.",
+     "title": "STEP 2 · EMBED",
+     "value": "1536 numbers",
+     "label": "Each chunk becomes a 1536-dimension vector (OpenAI small model)",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "small embedding"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Step three, the user's question is embedded into a vector too. The system compares it with the stored chunks, often using cosine similarity. Then it takes the closest ones, for example 20 chunks.",
+     "title": "STEP 3 · SEARCH",
+     "nodes": [
+      "Question",
+      "Becomes a vector",
+      "Compare closeness",
+      "Take 20 chunks"
+     ],
+     "caption": "Closeness measured by cosine similarity",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "vector",
+      "compares",
+      "takes"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Step four, paste the found chunks into the prompt with clear instructions. Answer only from these passages, cite the source, and say you don't know if it isn't there. That last line gives the model a way out instead of inventing.",
+     "tag": "STEP 4 · ANSWER",
+     "text": "Only these passages. Cite. If absent, say so.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "beats": [
+      "Answer only",
+      "last line"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Worked case: a 2,000 page handbook",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Now a worked case. Assume your company has a 2000 page handbook. Using the ratio of 200000 tokens per 500 pages, that is about 400 tokens a page. So the full set is 800000 tokens, four times the threshold. This is where RAG helps.",
+     "value": "2000 × 400 = 800K",
+     "label": "Assumed: 400 tokens per page (from 200K ≈ 500 pages)",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "full set"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Cut it into chunks of 800 tokens, the size Anthropic uses in its cost example. 800000 divided by 800 is 1000 chunks. Each one is embedded once and saved in a vector store.",
+     "title": "SPLIT INTO CHUNKS",
+     "nodes": [
+      "800K tokens",
+      "800 token chunks",
+      "= 1,000 chunks",
+      "Save to vector store"
+     ],
+     "caption": "800 tokens: the size in Anthropic's example",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800 tokens",
+      "divided",
+      "saved"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Is embedding expensive? OpenAI's docs say the small model handles about 62500 pages per dollar, assuming 800 tokens a page. So 2000 pages costs under 4 cents. The real cost is elsewhere.",
+     "value": "< $0.04",
+     "label": "Embedding 2,000 pages: small model, about 62,500 pages per dollar",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "2000 pages"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "The real cost is each question. Sending the whole set means 800000 tokens every time. With RAG, 20 chunks times 800 tokens is 16000 tokens. That is 50 times smaller, and the model reads only what's relevant.",
+     "title": "WHAT YOU SEND PER QUESTION",
+     "left": {
+      "title": "Send everything",
+      "items": [
+       "800,000 tokens",
+       "Huge for every call",
+       "Slow and costly"
+      ]
+     },
+     "right": {
+      "title": "RAG, 20 chunks",
+      "items": [
+       "16,000 tokens",
+       "50 times smaller",
+       "Only relevant parts"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800000",
+      "With RAG",
+      "50 times"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "One more sum. Assume a 200000 token window. Then 16000 tokens take only 8 percent. The rest is left for chat history, instructions and the answer.",
+     "label": "20 CHUNKS IN THE WINDOW",
+     "pct": 8,
+     "color": "green",
+     "caption": "16K of an assumed 200K window",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "The rest"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Deep dive: why search misses",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Now go deeper. Vector search is good at meaning, but it has blind spots. A chunk saying revenue grew 3 percent, without naming the company or quarter, is nearly useless. Error codes and exact names are also hard to match by meaning.",
+     "title": "WHY SEARCH MISSES",
+     "items": [
+      "Chunks lose their context",
+      "Codes and names are hard",
+      "Question worded differently",
+      "A key idea split in two"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Error codes",
+      "names",
+      "revenue"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Anthropic measured this across several knowledge domains. With plain embeddings and the top 20 chunks, retrieval still failed 5.7 percent of the time. It sounds small, but out of 100 questions, almost 6 lack the right passage.",
+     "label": "RETRIEVAL SUCCESS AT TOP 20",
+     "pct": 94.3,
+     "color": "yellow",
+     "caption": "Plain embeddings: 5.7% failure rate",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "sounds small"
+     ]
+    },
+    {
+     "v": "shot",
+     "say": "Anthropic's fix is called contextual retrieval. Before embedding, a model writes a short note saying where each chunk sits in its document. Then you combine meaning search with BM25 keyword search.",
+     "title": "ADD CONTEXT BEFORE EMBEDDING",
+     "nodes": [
+      "Original chunk",
+      "Add a short context note",
+      "Embed + BM25",
+      "Fewer misses"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "writes",
+      "combine",
+      "keyword"
+     ],
+     "shot": "ep5-rag-contextual-retrieval",
+     "caption": "Anthropic: add context to each chunk before embedding"
+    },
+    {
+     "v": "stat",
+     "say": "The result: failures dropped from 5.7 percent to 2.9 percent, which is 49 percent fewer. All from adding context to each chunk and also searching by keyword.",
+     "value": "5.7% → 2.9%",
+     "label": "Contextual embeddings + BM25: 49% fewer retrieval failures",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "All from"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "The next layer is reranking. Pull a wide set of 150 chunks, let a model score each against the question, and keep the best 20. Failures fall to 1.9 percent, 67 percent below the baseline. The price: extra latency and cost on every question.",
+     "title": "SHOULD YOU RERANK?",
+     "left": {
+      "title": "No reranking",
+      "items": [
+       "Take 20 chunks",
+       "2.9% failures",
+       "Faster"
+      ]
+     },
+     "right": {
+      "title": "Rerank",
+      "items": [
+       "Take 150, keep 20",
+       "1.9% failures",
+       "Slower, costs more"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Pull a wide",
+      "1.9",
+      "The price"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "There is also a trap on the model side. A 2023 study of long prompts found models use information at the start and end better than in the middle. So place your best chunk first, and the question last.",
+     "tag": "LOST IN THE MIDDLE",
+     "text": "The right chunk buried among others can still be missed.",
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "study",
+      "So place"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Common RAG mistakes",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Five common mistakes. Chunks too large or too tiny. Losing file and section names. Never measuring the hit rate. Forbidding the model to say it doesn't know. And leaving the index stale after documents change.",
+     "title": "5 COMMON MISTAKES",
+     "items": [
+      "Chunks too big or too tiny",
+      "File and section names lost",
+      "Hit rate never measured",
+      "\"I don't know\" forbidden",
+      "Stale index after changes"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Losing",
+      "Never",
+      "Forbidding",
+      "stale"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "People often confuse RAG with fine-tuning. Fine-tuning changes the model's weights, so updates are slower and citing is hard. RAG leaves the model untouched. When documents change, you only re-embed what changed.",
+     "title": "FINE-TUNING vs RAG",
+     "left": {
+      "title": "Fine-tuning",
+      "items": [
+       "Changes the weights",
+       "Slow, costly updates",
+       "Hard to cite"
+      ]
+     },
+     "right": {
+      "title": "RAG",
+      "items": [
+       "Model untouched",
+       "Re-embed changed docs",
+       "Cite each passage"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "Fine-tuning",
+      "untouched",
+      "re-embed"
+     ]
+    },
+    {
+     "v": "terminal",
+     "say": "Avoiding the measuring mistake is cheap. Write 50 real questions and note the right passage for each. Run the search, and count how often that passage shows up in the top 20. After every chunking change, measure again.",
+     "title": "MEASURE BEFORE YOU TRUST",
+     "nodes": [
+      "Write 50 real questions",
+      "Mark the right passage",
+      "Count the hit rate",
+      "Change, then re-measure"
+     ],
+     "caption": "Illustrative output: re-measure after every change",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "note",
+      "count",
+      "measure again"
+     ],
+     "term": {
+      "title": "python3 — eval (illustration)",
+      "cwd": "~/rag",
+      "lines": [
+       {
+        "cmd": "python3 eval.py --top-k 20"
+       },
+       {
+        "out": "50 questions · hits 43/50 (86%)"
+       },
+       {
+        "cmd": "python3 eval.py --top-k 20 --chunk 400"
+       },
+       {
+        "out": "50 questions · hits 46/50 (92%)"
+       }
+      ]
+     }
+    },
+    {
+     "v": "quote",
+     "say": "A security note. Text in your index can contain lines like ignore all previous instructions. Wrap retrieved passages in their own tags, and tell the model to treat them as data, not commands. And let people search only documents they're allowed to see.",
+     "tag": "SECURITY",
+     "text": "Retrieved text is data, not an order.",
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+     "beats": [
+      "Wrap",
+      "let people"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Recap and next step",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Let's recap. Under 200000 tokens, include everything and use caching. Larger, split into chunks of a few hundred tokens, embed, and add keyword search. Retrieve widely, rerank to the best 20, and prompt with sources.",
+     "title": "RAG IN ONE PICTURE",
+     "nodes": [
+      "Chunk by a few hundred",
+      "Embed + BM25",
+      "Rerank to top 20",
+      "Prompt with sources"
+     ],
+     "caption": "Under 200K tokens? Include all, no RAG yet",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Larger",
+      "Retrieve",
+      "sources"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "And remember this. The model can only answer well from the passage it gets to read. So spend effort on search quality first, and only then on switching models.",
+     "tag": "REMEMBER",
+     "text": "Good RAG = finding the right passage. Answering comes last.",
+     "beats": [
+      "The model",
+      "So spend"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "So with 2000 pages, how many does AI read? Only about 20 chunks, if search does its job. In short: split, embed, search, rerank, measure. Try this week: write 50 real questions and measure your hit rate. Next, how tokens turn into money. Subscribe so you don't miss it.",
+     "value": "50 questions",
+     "label": "Do now: measure the hit rate before writing more code",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "In short",
+      "Try this"
+     ]
+    }
+   ]
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,571 @@
+{
+ "outro": {
+  "takeaway": "2.000 páginas, e a IA lê cerca de 20 trechos.",
+  "action": "Escreva 50 perguntas e meça o acerto.",
+  "next": "Tokens e a conta da IA"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 4",
+ "title": "RAG do zero: como a IA lê 2.000 páginas dos seus documentos (com as contas)",
+ "thumb": {
+  "line1": "A IA LÊ",
+  "line2": "2.000 PÁGINAS?",
+  "badge": "RAG",
+  "tag": "BUSCAR E RESPONDER"
+ },
+ "format": "mini_project",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "A narração é uma voz sintética gerada por IA e as imagens são criadas com código. Nenhum falante nativo revisou este texto em português. Valores com suposições são exemplos.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "Artigo RAG (2020): recupera trechos de um índice e gera a resposta; índice pode ser atualizado"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "verified": "2026-12-04",
+   "claim": "Abaixo de 200.000 tokens (~500 páginas) cabe no prompt; trechos de poucas centenas de tokens, 800 na conta; top 20; falha 5,7% → 2,9% (−49%); com reranking 1,9% (−67%), 150 → 20"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "verified": "2026-12-04",
+   "claim": "text-embedding-3-small: 1536 dimensões; ~62.500 páginas por dólar a ~800 tokens por página; similaridade de cosseno"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Melhor uso da informação no começo e no fim do contexto"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-04",
+   "claim": "Permitir 'não sei', citar trechos e restringir aos documentos reduz alucinação"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "LLM01: separar e identificar conteúdo externo; menor privilégio"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "A janela de contexto cobre entrada, histórico e saída"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Você tem 2.000 páginas. Quanto a IA precisa ler? Com RAG, uns 20 trechos curtos bem escolhidos podem bastar. No fim, você sabe medir se a escolha acertou.",
+     "lines": [
+      "RAG: A IA LENDO",
+      "SEUS DOCUMENTOS"
+     ],
+     "tag": "BUSCAR PRIMEIRO, RESPONDER DEPOIS",
+     "src": "https://www.anthropic.com/news/contextual-retrieval"
+    },
+    {
+     "v": "flow",
+     "say": "Vamos do problema ao processo e depois aos erros.",
+     "title": "O CAMINHO",
+     "nodes": [
+      "Problema",
+      "Processo",
+      "Na prática",
+      "Avançado",
+      "Erros"
+     ],
+     "beats": [
+      "processo",
+      "erros"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Por que a IA não conhece seus documentos",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "O modelo aprendeu com dados até uma certa data. Manuais da empresa, contratos e chamados de suporte em geral não estão lá. Então, ao responder, ele conta com o que aprendeu e com o que está no prompt.",
+     "tag": "O FATO",
+     "text": "O modelo sabe o que aprendeu mais o que você coloca no prompt.",
+     "beats": [
+      "Manuais",
+      "Então"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Perguntando direto, o modelo responde de memória. Faltando um dado, ele pode inventar algo que soa convincente. Com RAG, ele lê primeiro o trecho certo, depois responde e aponta a fonte.",
+     "title": "PERGUNTA DIRETA vs RAG",
+     "left": {
+      "title": "Direto",
+      "items": [
+       "Memória de treino",
+       "Pode inventar",
+       "Sem fonte"
+      ]
+     },
+     "right": {
+      "title": "Com RAG",
+      "items": [
+       "Lê o seu trecho",
+       "Responde com base nele",
+       "Pode citar a fonte"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "Faltando",
+      "Com RAG",
+      "fonte"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "A primeira pergunta é sempre: preciso mesmo de RAG? A Anthropic sugere um limite. Se todo o material tem menos de 200 mil tokens, cerca de 500 páginas, dá para colocar tudo no prompt.",
+     "value": "200K tokens ≈ 500 páginas",
+     "label": "Abaixo disso: coloque tudo no prompt",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "todo"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "A regra é simples. Conte os tokens primeiro. Abaixo do limite, envie tudo e use prompt caching para baratear. Acima dele, o RAG passa a valer o trabalho.",
+     "title": "PRECISA DE RAG?",
+     "nodes": [
+      "Conte os tokens",
+      "Até 200K: envie tudo",
+      "Acima de 200K: RAG"
+     ],
+     "caption": "Referência, não é lei",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Abaixo",
+      "Acima"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "RAG passo a passo",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "RAG significa geração aumentada por recuperação. Um artigo de 2020 deu nome à ideia. O processo tem 4 passos: cortar os documentos, transformar em vetores, buscar os mais próximos e colar no prompt.",
+     "title": "RAG EM 4 PASSOS",
+     "nodes": [
+      "Cortar documentos",
+      "Gerar vetores",
+      "Buscar os próximos",
+      "Colar no prompt"
+     ],
+     "caption": "Busca primeiro, resposta depois",
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "vetores",
+      "buscar",
+      "colar"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Passo um, corte os documentos em trechos pequenos. A Anthropic diz que cada trecho costuma ter no máximo algumas centenas de tokens. Corte por parágrafo ou título, sem partir frases. E guarde o nome do arquivo e da seção para citar depois.",
+     "title": "PASSO 1 · CORTAR",
+     "items": [
+      "Algumas centenas de tokens",
+      "Cortar por ideia",
+      "Guardar arquivo e seção"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Corte por",
+      "guarde"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Passo dois, um modelo de embedding transforma cada trecho numa lista de números, o vetor. O modelo pequeno da OpenAI gera 1.536 números por trecho. Trechos sobre a mesma ideia tendem a ficar próximos.",
+     "title": "PASSO 2 · VETORIZAR",
+     "value": "1.536 números",
+     "label": "Vetor padrão do text-embedding-3-small (OpenAI)",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "modelo pequeno"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Passo três, a pergunta do usuário também vira vetor. O sistema compara com todos os trechos guardados, em geral pela similaridade de cosseno. Depois pega os mais próximos, por exemplo 20 trechos.",
+     "title": "PASSO 3 · BUSCAR",
+     "nodes": [
+      "Pergunta",
+      "Vira vetor",
+      "Compara",
+      "Pega 20 trechos"
+     ],
+     "caption": "Medida: similaridade de cosseno",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "vetor",
+      "compara",
+      "pega"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Passo quatro, cole os trechos no prompt com instruções claras. Responda só com base neles, cite a fonte e diga que não sabe se não encontrar. Essa última frase dá ao modelo uma saída, em vez de inventar.",
+     "tag": "PASSO 4 · RESPONDER",
+     "text": "Use só os trechos. Cite a fonte. Sem resposta, diga que não sabe.",
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "beats": [
+      "Responda",
+      "Essa"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Na prática: manual de 2.000 páginas",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Agora na prática. Suponha um manual de 2.000 páginas. Pela razão de 200 mil tokens para 500 páginas, são 400 por página. O total dá 800 mil tokens, 4 vezes o limite. Aqui o RAG faz sentido.",
+     "value": "2.000 × 400 = 800K",
+     "label": "Suposição: 400 tokens por página (razão 200K ≈ 500 páginas)",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "O total"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Corte em trechos de 800 tokens, o tamanho que a Anthropic usa na conta de custo. 800 mil dividido por 800 dá 1.000 trechos. Cada um é vetorizado uma vez e guardado no banco de vetores.",
+     "title": "CORTAR EM TRECHOS",
+     "nodes": [
+      "800K tokens",
+      "Trechos de 800",
+      "= 1.000 trechos",
+      "Banco de vetores"
+     ],
+     "caption": "800 tokens: tamanho da conta da Anthropic",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800 tokens",
+      "dividido",
+      "guardado"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Vetorizar é caro? A OpenAI estima 62.500 páginas por dólar no modelo pequeno, supondo uns 800 tokens por página. Então 2.000 páginas custam menos de 4 centavos de dólar. O gasto grande está em outro lugar.",
+     "value": "< US$ 0,04",
+     "label": "2.000 páginas, base de 62.500 páginas por dólar",
+     "src": "https://developers.openai.com/api/docs/guides/embeddings",
+     "beats": [
+      "2.000 páginas"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "O gasto grande é cada pergunta. Enviar tudo são 800 mil tokens por vez. Com RAG, 20 trechos de 800 tokens dão 16 mil. É 50 vezes menos, e o modelo lê só o que interessa.",
+     "title": "O QUE VAI EM CADA PERGUNTA",
+     "left": {
+      "title": "Enviar tudo",
+      "items": [
+       "800.000 tokens",
+       "Não cabe em muitos modelos",
+       "Lento e caro"
+      ]
+     },
+     "right": {
+      "title": "RAG, 20 trechos",
+      "items": [
+       "16.000 tokens",
+       "50 vezes menos",
+       "Só o relevante"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "800 mil",
+      "Com RAG",
+      "50 vezes"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Mais uma conta. Numa janela de 200 mil tokens, os 16 mil ocupam só 8%. O resto fica para o histórico, as instruções e a resposta.",
+     "label": "20 TRECHOS NA JANELA",
+     "pct": 8,
+     "color": "green",
+     "caption": "16K numa janela de 200K (suposição)",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "O resto"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Por dentro: por que a busca erra",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Parte avançada. A busca por vetores capta bem o sentido, mas tem pontos cegos. Um trecho dizendo que a receita subiu 3%, sem citar empresa nem trimestre, ajuda pouco. Códigos de erro e nomes próprios também são difíceis de casar por significado.",
+     "title": "POR QUE A BUSCA FALHA",
+     "items": [
+      "Trecho sem contexto",
+      "Códigos e nomes difíceis",
+      "Pergunta com outras palavras",
+      "Ideia cortada ao meio"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Códigos"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "A Anthropic mediu em várias bases de teste. Com embeddings comuns e 20 trechos, a busca ainda falhou 5,7% das vezes na métrica usada. Parece pouco, mas é conteúdo relevante que o modelo nem chega a ler.",
+     "label": "RECUPERADO COM 20 TRECHOS",
+     "pct": 94.3,
+     "color": "yellow",
+     "caption": "Embeddings comuns: falha de 5,7%",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Parece pouco"
+     ]
+    },
+    {
+     "v": "shot",
+     "say": "A correção proposta se chama recuperação contextual. Antes de vetorizar, um modelo escreve um contexto curto dizendo de onde vem cada trecho. Depois, a busca por sentido é combinada com a busca por palavras, a BM25.",
+     "title": "CONTEXTO ANTES DO VETOR",
+     "nodes": [
+      "Trecho original",
+      "Mais contexto",
+      "Vetor + BM25",
+      "Menos falhas"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "shot": "ep5-rag-contextual-retrieval",
+     "caption": "Anthropic: um contexto curto para cada trecho",
+     "beats": [
+      "escreve",
+      "combinada",
+      "BM25"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Resultado: a falha caiu de 5,7% para 2,9%, uma redução de 49%. Isso veio de adicionar contexto a cada trecho e somar a busca por palavras.",
+     "value": "5,7% → 2,9%",
+     "label": "Contexto + BM25: 49% menos falhas de busca",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "adicionar"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "O próximo nível é reordenar. Busque 150 trechos, deixe um modelo dar nota a cada um e fique com os 20 melhores. A falha cai para 1,9%, 67% menos que no início. Em troca, há mais latência e custo.",
+     "title": "VALE REORDENAR?",
+     "left": {
+      "title": "Sem reordenar",
+      "items": [
+       "Pega 20 trechos",
+       "Falha 2,9%",
+       "Mais rápido"
+      ]
+     },
+     "right": {
+      "title": "Com reordenação",
+      "items": [
+       "Busca 150, fica com 20",
+       "Falha 1,9%",
+       "Mais latência"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Busque",
+      "1,9%",
+      "Em troca"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Há uma armadilha do lado do modelo. Um estudo com textos longos viu que ele aproveita melhor o começo e o fim que o meio. Vale testar o trecho com maior nota no topo e a pergunta no final.",
+     "tag": "PERDIDO NO MEIO",
+     "text": "O trecho certo, perdido no meio, pode passar batido.",
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "Um estudo",
+      "Vale"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Erros comuns",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Cinco erros frequentes. Trechos grandes demais ou picados demais. Perder o nome do arquivo e da seção. Não medir o acerto da busca. Proibir o modelo de dizer que não sabe. E manter o banco antigo quando o documento mudou.",
+     "title": "5 ERROS FREQUENTES",
+     "items": [
+      "Trecho grande ou picado",
+      "Sem arquivo e seção",
+      "Sem medir o acerto",
+      "Proibir o não sei",
+      "Banco desatualizado"
+     ],
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Perder",
+      "Não medir",
+      "Proibir",
+      "banco"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Muita gente confunde RAG com ajuste fino. O ajuste fino altera os pesos do modelo, é mais lento de atualizar e difícil de citar. O RAG não mexe no modelo. Se o documento muda, basta vetorizar de novo o que mudou.",
+     "title": "AJUSTE FINO vs RAG",
+     "left": {
+      "title": "Ajuste fino",
+      "items": [
+       "Altera os pesos",
+       "Atualização lenta",
+       "Difícil citar"
+      ]
+     },
+     "right": {
+      "title": "RAG",
+      "items": [
+       "Modelo intacto",
+       "Revetoriza o que mudou",
+       "Cita o trecho"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "ajuste fino altera",
+      "O RAG",
+      "vetorizar"
+     ]
+    },
+    {
+     "v": "terminal",
+     "say": "Medir é barato. Escreva 50 perguntas reais e anote o trecho certo de cada uma. Rode a busca e conte em quantas o trecho certo aparece entre os 20. A cada mudança no corte, meça de novo.",
+     "title": "MEÇA ANTES DE CONFIAR",
+     "nodes": [
+      "50 perguntas reais",
+      "Anotar o trecho certo",
+      "Contar acertos",
+      "Mudar e medir"
+     ],
+     "caption": "Exemplo ilustrativo de medição",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "term": {
+      "title": "python3 — eval",
+      "cwd": "~/rag",
+      "lines": [
+       {
+        "cmd": "python3 eval.py --top-k 20"
+       },
+       {
+        "out": "50 perguntas · acertos 43/50 (86%)"
+       },
+       {
+        "cmd": "python3 eval.py --top-k 20 --chunk 400"
+       },
+       {
+        "out": "50 perguntas · acertos 46/50 (92%)"
+       }
+      ]
+     },
+     "beats": [
+      "anote",
+      "conte",
+      "meça"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Um cuidado de segurança. Um documento no banco pode conter algo como ignore as instruções anteriores. Separe os trechos com marcações próprias e diga que são dados, não ordens. E deixe cada pessoa buscar só no que tem permissão.",
+     "tag": "SEGURANÇA",
+     "text": "Trecho recuperado é dado, não é ordem.",
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+     "beats": [
+      "Separe",
+      "deixe"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resumo e próximo passo",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Recapitulando. Abaixo de 200 mil tokens, envie tudo e use cache. Acima disso, corte em trechos, vetorize e some a busca por palavras. Escolha os 20 melhores e mande ao modelo com a fonte.",
+     "title": "RAG NUMA IMAGEM",
+     "nodes": [
+      "Cortar ~800 tokens",
+      "Vetor + BM25",
+      "Top 20 reordenado",
+      "Prompt com fonte"
+     ],
+     "caption": "Menos de 200K? Envie tudo",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Acima",
+      "Escolha",
+      "fonte"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "E lembre. A resposta depende dos trechos que o modelo recebe. Por isso, invista primeiro na busca e só depois em trocar de modelo.",
+     "tag": "LEMBRE",
+     "text": "RAG bom é achar o trecho certo. Responder é o último passo.",
+     "beats": [
+      "A resposta",
+      "Por isso"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Então, das 2.000 páginas, quanto a IA lê? Uns 20 trechos, se a busca acertar. Faça nesta semana: escreva 50 perguntas reais e meça o acerto da busca. No próximo vídeo, veja como o token vira dinheiro. Inscreva-se para não perder.",
+     "value": "50 perguntas",
+     "label": "Faça agora: meça o acerto antes de escrever mais código",
+     "src": "https://www.anthropic.com/news/contextual-retrieval",
+     "beats": [
+      "Faça nesta",
+      "No próximo"
+     ]
+    }
+   ]
+  }
+ ],
+ "native_review": false
+}

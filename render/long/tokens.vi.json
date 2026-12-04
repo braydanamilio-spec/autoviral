@@ -33,13 +33,13 @@
   },
   {
    "url": "https://ai.google.dev/gemini-api/docs/tokens",
-   "verified": "2026-12-03",
+   "verified": "2026-12-04",
    "claim": "Gemini: 1 token ≈ 4 ký tự; 100 token ≈ 60–80 từ tiếng Anh; hàm count_tokens"
   },
   {
    "url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
-   "verified": "2026-12-03",
-   "claim": "Claude Sonnet 4.6: 3 USD/triệu token vào, 15 USD/triệu token ra; đọc cache 0,1 lần giá vào; Batch giảm 50%; bộ tách từ Claude 4.7 tạo khoảng 30% token nhiều hơn; công cụ thêm 497 token chỉ dẫn hệ thống (Sonnet 4.6); trang web 10 KB ≈ 2.500 token"
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet 4.6: 3 USD/triệu token vào, 15 USD/triệu token ra; đọc cache 0,1 lần giá vào trên đa số mô hình (một số thấp hơn); Batch giảm 50%; bộ tách từ Claude 4.7 tạo khoảng 30% token nhiều hơn; công cụ thêm 497 token chỉ dẫn hệ thống (Sonnet 4.6); trang web 10 KB ≈ 2.500 token"
   },
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",

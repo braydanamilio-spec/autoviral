@@ -1,0 +1,586 @@
+{
+ "outro": {
+  "takeaway": "Début identique : relu pour environ 10 % du prix.",
+  "action": "Mettez le variable à la fin, puis mesurez.",
+  "next": "RAG : faire lire vos documents"
+ },
+ "lang": "fr",
+ "tts": "auto",
+ "series": "L'IA PAS À PAS",
+ "ep": "LONG 3",
+ "title": "Prompt caching : payer moins pour le même prompt (Anthropic, OpenAI, Gemini)",
+ "thumb": {
+  "line1": "90 % MOINS CHER",
+  "line2": "AVEC LE CACHE",
+  "badge": "%",
+  "note": "SUR LA PARTIE RELUE",
+  "tag": "PROMPT CACHING"
+ },
+ "chapters": [
+  {
+   "title": "Introduction",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Pourquoi relire un prompt coûte-t-il 90 % moins cher ? Grâce au prompt caching. Mais un seul changement au début, et vous repayez plein tarif. Voyons comment bien l'organiser.",
+     "lines": [
+      "PROMPT CACHING",
+      "PAYER MOINS L'IA"
+     ],
+     "tag": "LA PARTIE RELUE : ~10 % DU PRIX",
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "flow",
+     "say": "Au programme : le principe, les calculs, les pièges.",
+     "title": "LE PARCOURS",
+     "caption": "Du problème aux pièges à éviter",
+     "nodes": [
+      "Problème",
+      "Principe",
+      "3 offres",
+      "Calculs",
+      "Pièges"
+     ],
+     "beats": [
+      "calculs",
+      "pièges"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Le problème : payer plusieurs fois",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Le modèle ne garde rien entre les tours. À chaque question, l'appli renvoie tout : consignes système, document, historique, puis la nouvelle question. Et ces tokens sont facturés à chaque fois.",
+     "title": "TOUT REPART À CHAQUE TOUR",
+     "nodes": [
+      "Consignes système",
+      "Long document",
+      "Historique",
+      "Nouvelle question"
+     ],
+     "caption": "Seule la fin change d'un tour à l'autre",
+     "beats": [
+      "document",
+      "historique",
+      "nouvelle question"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+    },
+    {
+     "v": "points",
+     "say": "Cette partie répétée est partout. Des consignes de milliers de tokens. Des définitions d'outils. Un document de référence interrogé sans cesse. Et l'historique d'un agent qui tourne.",
+     "title": "OÙ EST LA RÉPÉTITION",
+     "items": [
+      "Longues consignes système",
+      "Définitions d'outils",
+      "Documents de référence",
+      "Historique de chat ou d'agent"
+     ],
+     "beats": [
+      "définitions",
+      "document",
+      "historique"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Sans cache, le modèle retraite ce début identique de zéro. Vous payez le même travail encore et encore. Et la réponse arrive plus lentement.",
+     "tag": "LE PROBLÈME",
+     "text": "Le même texte, payé et retraité plusieurs fois.",
+     "beats": [
+      "Vous payez",
+      "Et la réponse"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Le prompt caching vise exactement cela. Le fournisseur conserve le début déjà traité. La fois suivante, si ce début est identique, il le réutilise et le facture bien moins cher.",
+     "value": "LE DÉBUT",
+     "label": "Un début identique est stocké puis réutilisé",
+     "beats": [
+      "La fois suivante"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Comment marche le cache",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Au premier appel, le début est traité puis écrit en cache. Au suivant, le système compare. S'il correspond, ce début est relu à bas prix. Seule la suite nouvelle est au plein tarif.",
+     "title": "ÉCRIRE UNE FOIS, RELIRE",
+     "nodes": [
+      "Appel 1 : écriture",
+      "Appel 2 : comparaison",
+      "Identique : lecture",
+      "Nouveau : plein tarif"
+     ],
+     "caption": "Le cache ne paie que s'il est relu",
+     "beats": [
+      "Au suivant",
+      "correspond",
+      "suite nouvelle"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Règle d'or : la correspondance part du tout premier token. Un seul changement tôt dans le prompt, et tout ce qui suit doit être recalculé. L'ordre du prompt décide de tout.",
+     "tag": "RÈGLE D'OR",
+     "text": "Correspondance depuis le début. Un changement casse la suite.",
+     "beats": [
+      "Un seul",
+      "L'ordre"
+     ],
+     "src": "https://platform.openai.com/docs/guides/prompt-caching"
+    },
+    {
+     "v": "compare",
+     "say": "Réorganisez donc le prompt. Le fixe d'abord : outils, consignes, documents. Le variable à la fin, comme la question ou la date. Une simple date en tête suffit à casser le cache à chaque tour.",
+     "title": "ORDONNER LE PROMPT",
+     "left": {
+      "title": "Mauvais ordre",
+      "items": [
+       "Date en tête",
+       "Question avant le document",
+       "Outils qui changent"
+      ]
+     },
+     "right": {
+      "title": "Bon ordre",
+      "items": [
+       "Outils et consignes d'abord",
+       "Document fixe ensuite",
+       "Question à la fin"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "fixe",
+      "variable",
+      "simple date"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Le cache expire. Chez Anthropic, la durée par défaut est de 5 minutes. Chaque lecture la relance sans frais. Une option d'une heure existe, avec une écriture plus chère.",
+     "value": "5 MINUTES",
+     "label": "Durée par défaut, relancée à chaque lecture (option 1 h)",
+     "beats": [
+      "Chaque"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Chez Anthropic, deux façons de l'activer. La simple : le mode automatique, avec un champ dans la requête. Ou placer vous-même des points de cache, 4 au maximum. Posez-les à la fin de la partie fixe.",
+     "title": "ACTIVER CHEZ ANTHROPIC",
+     "items": [
+      "Automatique : un champ",
+      "Ou points de cache manuels",
+      "4 points au maximum",
+      "En fin de partie fixe"
+     ],
+     "beats": [
+      "Ou placer",
+      "maximum",
+      "Posez"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Comparer 3 fournisseurs",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Comparons deux fournisseurs. Chez Anthropic, écrire 5 minutes coûte 1,25 fois le prix d'entrée. Relire coûte 0,1 fois sur la plupart des modèles. Chez OpenAI, le cache est actif par défaut. Ses modèles depuis GPT-5.6 facturent aussi l'écriture.",
+     "title": "ANTHROPIC vs OPENAI",
+     "left": {
+      "title": "Anthropic",
+      "items": [
+       "Écriture : 1,25× l'entrée",
+       "Lecture : 0,1× en général",
+       "Durée 5 min ou 1 h"
+      ]
+     },
+     "right": {
+      "title": "OpenAI",
+      "items": [
+       "Actif par défaut",
+       "Prix selon le modèle",
+       "GPT-5.6+ : écriture payante"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Relire",
+      "OpenAI",
+      "depuis"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Chez OpenAI, retenez un seuil. Depuis GPT-5.6, le début doit faire au moins 1024 tokens pour être mis en cache. Selon sa documentation, la remise sur les tokens relus peut atteindre 95 %, suivant le modèle.",
+     "value": "≥ 1024 tokens",
+     "label": "Minimum pour OpenAI (GPT-5.6+) ; 95 % de remise au maximum",
+     "beats": [
+      "Selon"
+     ],
+     "src": "https://platform.openai.com/docs/guides/prompt-caching"
+    },
+    {
+     "v": "logos",
+     "say": "Qui choisit quoi mettre en cache ? Anthropic vous laisse décider : automatique ou points manuels. OpenAI et Gemini repèrent par défaut le début commun. C'est pratique, mais ce début doit rester stable.",
+     "tag": "LA DIFFÉRENCE",
+     "text": "L'automatique aide. Le début doit quand même rester stable.",
+     "beats": [
+      "Anthropic vous",
+      "OpenAI et"
+     ],
+     "src": "https://platform.openai.com/docs/guides/prompt-caching",
+     "title": "QUI CHOISIT LE CACHE ?",
+     "brands": [
+      "anthropic",
+      "openai",
+      "gemini"
+     ],
+     "caption": "Anthropic : au choix · OpenAI, Gemini : détection par défaut"
+    },
+    {
+     "v": "stat",
+     "say": "Gemini, depuis la version 2.5, a un cache implicite actif par défaut. Les tokens relus coûtent au maximum 90 % de moins sur Gemini 2.5 et 3, et 95 % sur Gemini 4. Un cache explicite existe aussi sur 2.5 et 3.",
+     "value": "−90 %",
+     "label": "Gemini 2.5 et 3 : 90 % moins cher au maximum",
+     "beats": [
+      "Un cache explicite"
+     ],
+     "src": "https://ai.google.dev/gemini-api/docs/caching"
+    },
+    {
+     "v": "points",
+     "say": "Malgré les différences, quatre points communs. Le début du prompt doit correspondre. Une longueur minimale est requise. Le cache expire. Et la réponse d'API indique les tokens relus.",
+     "title": "CE QU'ILS PARTAGENT",
+     "items": [
+      "Correspondance du début",
+      "Longueur minimale",
+      "Expiration du cache",
+      "Tokens relus signalés"
+     ],
+     "beats": [
+      "longueur",
+      "expire",
+      "indique"
+     ],
+     "src": "https://ai.google.dev/gemini-api/docs/caching"
+    }
+   ]
+  },
+  {
+   "title": "En profondeur : calculs et mémoire",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Calculons. Hypothèse : début fixe de 10 000 tokens, 20 questions en moins de 5 minutes. Sans cache : 20 fois 10 000, soit 200 000 unités. Avec cache : une écriture à 12 500, puis 19 lectures à 1 000. Total : 31 500.",
+     "title": "EXEMPLE : 20 QUESTIONS",
+     "nodes": [
+      "Sans cache : 200K",
+      "1 écriture : 12,5K",
+      "19 lectures : 19K",
+      "Avec cache : 31,5K"
+     ],
+     "caption": "Hypothèse : 10 000 tokens fixes, écriture 1,25×, lecture 0,1×",
+     "beats": [
+      "Sans cache",
+      "écriture",
+      "19",
+      "Total"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "meter",
+     "say": "31 500 contre 200 000, soit environ 84 % d'économie sur ce début. La nouvelle question et la réponse restent au tarif normal.",
+     "label": "ÉCONOMIE ≈ 84 %",
+     "pct": 84,
+     "color": "green",
+     "caption": "Seulement sur le début mis en cache",
+     "beats": [
+      "La nouvelle"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Et le seuil de rentabilité ? Avec 2 appels, sans cache vous payez 2 fois le plein tarif. Avec cache : 1,25 plus 0,1, soit 1,35. Une seule relecture à temps suffit.",
+     "value": "1,35 < 2",
+     "label": "2 appels : 1,35 avec cache contre 2 sans",
+     "beats": [
+      "Une seule"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Et le cache d'une heure ? L'écriture coûte 2 fois le prix d'entrée. Il sert quand les appels sont espacés de plus de 5 minutes, mais moins d'une heure. Pour des appels rapprochés, 5 minutes suffisent.",
+     "title": "CACHE 1 H : QUAND ?",
+     "items": [
+      "Écriture : 2× l'entrée",
+      "Appels espacés de plus de 5 min",
+      "Rapprochés : 5 min suffisent"
+     ],
+     "beats": [
+      "Il sert",
+      "rapprochés"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Pourquoi depuis le début ? En principe, on réutilise le cache clé-valeur de l'attention. Chaque token dépend de tous ceux qui le précèdent. Si un token ancien change, la suite doit être recalculée.",
+     "tag": "SOUS LE CAPOT",
+     "text": "Chaque token dépend de tous les précédents.",
+     "beats": [
+      "Chaque token",
+      "Si un token"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180"
+    }
+   ]
+  },
+  {
+   "title": "Les pièges qui cassent le cache",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Quatre erreurs classiques. Une date ou un identifiant de session en tête. Des outils dont l'ordre change. Un début plus court que le minimum, jamais mis en cache. Et des appels trop espacés, après expiration.",
+     "title": "4 ERREURS CLASSIQUES",
+     "items": [
+      "Date en tête de prompt",
+      "Ordre des outils changé",
+      "Début sous le minimum",
+      "Appels trop espacés"
+     ],
+     "beats": [
+      "outils",
+      "court",
+      "espacés"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "L'erreur la plus coûteuse : écrire sans jamais relire. Chez Anthropic, une écriture 5 minutes ajoute 25 %. Si le début change à chaque tour, vous écrivez sans cesse. Le cache vous coûte alors plus cher.",
+     "tag": "LE PIÈGE COÛTEUX",
+     "text": "Écrire sans relire = 25 % de plus.",
+     "beats": [
+      "Si le début",
+      "Le cache"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "terminal",
+     "say": "Ne devinez pas, mesurez. La réponse d'Anthropic a un champ pour les tokens lus en cache. OpenAI et Gemini les signalent aussi. S'il reste toujours à zéro, votre cache ne fonctionne pas.",
+     "value": "MESUREZ",
+     "label": "Tokens lus en cache, dans chaque réponse",
+     "beats": [
+      "toujours"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+     "title": "MESUREZ, SANS DEVINER",
+     "caption": "Toujours zéro : le cache ne prend pas",
+     "term": {
+      "title": "zsh — usage (exemple fictif)",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Question 2\" | jq .usage"
+       },
+       {
+        "out": "{"
+       },
+       {
+        "out": "  \"input_tokens\": 52,"
+       },
+       {
+        "out": "  \"cache_creation_input_tokens\": 0,"
+       },
+       {
+        "out": "  \"cache_read_input_tokens\": 10000,"
+       },
+       {
+        "out": "  \"output_tokens\": 310"
+       },
+       {
+        "out": "}"
+       }
+      ]
+     }
+    },
+    {
+     "v": "terminal",
+     "say": "Testez en quelques minutes. Envoyez deux fois le même long prompt, à quelques secondes d'écart. Regardez les tokens lus au second appel. Si c'est zéro, comparez le début des deux prompts.",
+     "title": "VÉRIFICATION EXPRESS",
+     "nodes": [
+      "Envoyer 2 fois",
+      "Lire les tokens en cache",
+      "Zéro ? Comparer le début"
+     ],
+     "caption": "Au 2e appel, des tokens doivent être lus",
+     "beats": [
+      "Regardez",
+      "Si c'est"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+     "term": {
+      "title": "zsh — test (exemple fictif)",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Q1\" | jq .usage.cache_creation_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "cmd": "./ask.sh \"Q2\" | jq .usage.cache_read_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "out": "# zéro au 2e appel ? comparer les débuts"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "Le cache n'est pas toujours utile. Il convient aux longues consignes fixes, aux questions répétées sur un document, aux agents à plusieurs tours. Il est inutile pour des prompts courts, toujours différents, ou très espacés.",
+     "title": "QUAND L'UTILISER",
+     "left": {
+      "title": "Utile",
+      "items": [
+       "Longues consignes fixes",
+       "Un document, plusieurs questions",
+       "Agents à plusieurs tours"
+      ]
+     },
+     "right": {
+      "title": "Peu utile",
+      "items": [
+       "Prompts courts",
+       "Toujours différents",
+       "Appels très espacés"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "document",
+      "inutile",
+      "espacés"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Résumé",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "En résumé. Vous renvoyez tout le prompt. Le cache garde le début identique. Il est ensuite relu à bas prix, s'il correspond depuis le premier token et n'a pas expiré.",
+     "title": "RÉSUMÉ EN 4 ÉTAPES",
+     "nodes": [
+      "Renvoyer le prompt",
+      "Cacher le début",
+      "Relire à bas prix",
+      "Depuis le 1er token"
+     ],
+     "caption": "Le fixe d'abord, le variable ensuite",
+     "beats": [
+      "cache",
+      "ensuite",
+      "correspond"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Trois actions. Placez le variable à la fin du prompt. Activez le cache ou posez un point en fin de partie fixe. Puis mesurez les tokens relus.",
+     "title": "3 ACTIONS",
+     "items": [
+      "Le variable à la fin",
+      "Activer le cache",
+      "Mesurer les tokens relus"
+     ],
+     "beats": [
+      "Activez",
+      "mesurez"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Alors, pourquoi payer 90 % moins ? Parce que le début identique est relu à environ 10 % du prix, malgré une écriture à 125 %. Dans l'exemple à 20 questions, l'économie atteint 84 %. À faire : mettez le fixe au début, puis mesurez. Ensuite, le RAG. Abonnez-vous.",
+     "value": "10 % · 84 %",
+     "label": "Lecture ≈ 10 % du prix · Exemple : 84 % d'économie",
+     "beats": [
+      "Dans l'exemple",
+      "À faire"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "La narration de cette vidéo est une voix générée par IA (voix de synthèse) et les images sont produites par du code. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Écriture 5 min 1,25×, 1 h 2×, lecture 0,1× sur la plupart des modèles (moins sur certains) ; durée 5 min relancée ; 4 points maximum ; mode automatique"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Actif par défaut ; correspondance du début ; minimum 1024 tokens (GPT-5.6+) ; 95 % de remise au maximum ; écriture facturée depuis GPT-5.6"
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/caching",
+   "verified": "2026-12-04",
+   "claim": "Cache implicite depuis 2.5 ; au maximum 90 % (2.5, 3), 95 % (Gemini 4) ; cache explicite sur 2.5 et 3 ; minimum de tokens"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Chaque tour renvoie l'historique complet"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "Cache clé-valeur de l'attention et partage entre requêtes"
+  }
+ ],
+ "native_review": false
+}

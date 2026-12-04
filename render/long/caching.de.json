@@ -1,0 +1,586 @@
+{
+ "outro": {
+  "takeaway": "Gleicher Anfang: Lesen kostet meist nur 10 % des Preises.",
+  "action": "Wechselndes ans Ende, dann messen.",
+  "next": "RAG: Die KI liest deine Dokumente"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 3",
+ "title": "Prompt Caching: weniger zahlen für denselben Prompt (Anthropic, OpenAI, Gemini)",
+ "thumb": {
+  "line1": "BIS 90 % GÜNSTIGER",
+  "line2": "MIT CACHE",
+  "badge": "%",
+  "note": "FÜR GELESENE CACHE-TOKENS",
+  "tag": "PROMPT CACHING"
+ },
+ "chapters": [
+  {
+   "title": "Einführung",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Warum kann derselbe Prompt-Anfang 90 Prozent günstiger sein? Dank Prompt Caching. Aber ein falsches Zeichen am Anfang kostet wieder den vollen Preis. Am Ende weißt du, wie es richtig geht.",
+     "lines": [
+      "PROMPT CACHING",
+      "WENIGER ZAHLEN"
+     ],
+     "tag": "GELESENES OFT NUR 10 % DES PREISES",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "flow",
+     "say": "Wir sehen das Prinzip, rechnen nach und meiden Fallen.",
+     "title": "DER FAHRPLAN",
+     "caption": "Vom Problem zu den Fallen",
+     "nodes": [
+      "Problem",
+      "Prinzip",
+      "3 Anbieter",
+      "Rechnung",
+      "Fallen"
+     ],
+     "beats": [
+      "rechnen",
+      "Fallen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Das Problem: mehrfach bezahlen",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Das Modell merkt sich zwischen den Aufrufen nichts. Jedes Mal sendet die App alles erneut: Systemanweisung, Dokumente, Verlauf und dann die neue Frage. Und all diese Tokens werden jedes Mal berechnet.",
+     "title": "JEDES MAL ALLES",
+     "nodes": [
+      "Regeln",
+      "Langes Dokument",
+      "Verlauf",
+      "Neue Frage"
+     ],
+     "caption": "Meist ändert sich nur das Ende",
+     "beats": [
+      "Dokumente",
+      "Verlauf",
+      "neue Frage"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "points",
+     "say": "Solche Wiederholungen gibt es überall. Lange Systemanweisungen. Definitionen von Werkzeugen. Referenzdokumente, zu denen du oft fragst. Und der Verlauf eines Agenten über viele Runden.",
+     "title": "WAS SICH WIEDERHOLT",
+     "items": [
+      "Systemanweisungen",
+      "Tool-Definitionen",
+      "Referenzdokumente",
+      "Chat- und Agentenverlauf"
+     ],
+     "beats": [
+      "Definitionen",
+      "Referenz",
+      "Verlauf"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Ohne Cache wird der identische Anfang jedes Mal neu verarbeitet. Du bezahlst dieselbe Arbeit immer wieder. Und die Antwort lässt länger auf sich warten.",
+     "tag": "DAS PROBLEM",
+     "text": "Derselbe Text, immer neu bezahlt.",
+     "beats": [
+      "Du bezahlst",
+      "Und die"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Prompt Caching setzt genau hier an. Der Anbieter speichert den verarbeiteten Anfang. Stimmt er beim nächsten Mal exakt überein, wird er wiederverwendet und deutlich günstiger berechnet.",
+     "value": "DER ANFANG",
+     "label": "Identischer Prompt-Anfang wird wiederverwendet",
+     "beats": [
+      "nächsten"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "So funktioniert der Cache",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Beim ersten Aufruf wird der Anfang verarbeitet und in den Cache geschrieben. Beim nächsten Aufruf vergleicht das System. Bei Übereinstimmung wird günstig gelesen. Voll zahlst du nur den neuen Teil dahinter.",
+     "title": "EINMAL SCHREIBEN, OFT LESEN",
+     "nodes": [
+      "Aufruf 1: schreiben",
+      "Aufruf 2: vergleichen",
+      "Treffer: günstig",
+      "Neues: voller Preis"
+     ],
+     "caption": "Nützt nur, wenn gelesen wird",
+     "beats": [
+      "nächsten",
+      "Übereinstimmung",
+      "neuen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Die wichtigste Regel: Gematcht wird der Anfang, und zwar exakt. Ändert sich etwas früh im Prompt, muss alles dahinter neu verarbeitet werden. Deshalb entscheidet die Reihenfolge.",
+     "tag": "GOLDENE REGEL",
+     "text": "Exakter Anfang. Änderung früh: alles danach neu.",
+     "beats": [
+      "Ändert",
+      "Deshalb"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "compare",
+     "say": "Ordne also neu. Festes nach vorn: Werkzeuge, Systemanweisung, Dokumente. Wechselndes wie Frage oder Uhrzeit ans Ende. Schon eine Uhrzeit ganz oben kann den Cache bei jedem Aufruf zerstören.",
+     "title": "PROMPT ORDNEN",
+     "left": {
+      "title": "Falsch",
+      "items": [
+       "Uhrzeit ganz oben",
+       "Frage vor Dokument",
+       "Tools ständig anders"
+      ]
+     },
+     "right": {
+      "title": "Richtig",
+      "items": [
+       "Tools, Anweisung zuerst",
+       "Festes Dokument danach",
+       "Frage zum Schluss"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "Festes",
+      "Wechselndes",
+      "Schon"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Der Cache lebt nicht ewig. Bei Anthropic gelten standardmäßig 5 Minuten. Jede Nutzung erneuert die Frist ohne Zusatzkosten. Wer länger braucht, kann 1 Stunde wählen, mit höherem Schreibpreis.",
+     "value": "5 MINUTEN",
+     "label": "Standard-Lebensdauer, jede Nutzung erneuert (1 h optional)",
+     "beats": [
+      "Jede"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Bei Anthropic gibt es zwei Wege. Automatisches Caching mit einem Feld in der Anfrage. Oder eigene Haltepunkte, höchstens 4. Setze sie ans Ende des festen Teils, nicht auf Wechselndes.",
+     "title": "CACHE BEI ANTHROPIC",
+     "items": [
+      "Automatisch: 1 Feld",
+      "Eigene Haltepunkte",
+      "Höchstens 4",
+      "Ans Ende des Festen"
+     ],
+     "beats": [
+      "eigene",
+      "höchstens",
+      "Setze"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Drei Anbieter im Vergleich",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Anthropic: Das Schreiben für 5 Minuten kostet das 1,25-Fache, Lesen meist nur 10 Prozent, bei manchen neuen Modellen weniger. OpenAI cacht standardmäßig. Ab GPT-5.6 wird auch dort das Schreiben berechnet.",
+     "title": "ANTHROPIC vs OPENAI",
+     "left": {
+      "title": "Anthropic",
+      "items": [
+       "Schreiben: 1,25×",
+       "Lesen: meist 0,1×",
+       "5 Min. oder 1 Std."
+      ]
+     },
+     "right": {
+      "title": "OpenAI",
+      "items": [
+       "Standardmäßig an",
+       "Lesepreis je Modell",
+       "Ab GPT-5.6: Schreibpreis"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Lesen",
+      "OpenAI",
+      "Ab"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Bei OpenAI gilt ab GPT-5.6: Mindestens 1024 sichtbare Eingabe-Tokens sind nötig. Gelesene Tokens kosten laut Doku 90 Prozent weniger, bei einigen Modellen 95 Prozent.",
+     "value": "≥ 1024 Tokens",
+     "label": "OpenAI ab GPT-5.6: Lesen −90 %, teils −95 %",
+     "beats": [
+      "Gelesene"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "logos",
+     "say": "Ein großer Unterschied ist, wer die Cache-Stelle wählt. Anthropic bietet Automatik oder eigene Haltepunkte. OpenAI und Gemini suchen standardmäßig selbst. Bequem, doch der Anfang muss trotzdem stabil bleiben.",
+     "tag": "DER UNTERSCHIED",
+     "text": "Automatik ist bequem. Der Anfang muss stabil sein.",
+     "beats": [
+      "Anthropic bietet",
+      "OpenAI und"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+     "title": "WER WÄHLT DIE STELLE?",
+     "brands": [
+      "anthropic",
+      "openai",
+      "gemini"
+     ],
+     "caption": "Anthropic: du kannst wählen · OpenAI, Gemini: automatisch"
+    },
+    {
+     "v": "stat",
+     "say": "Gemini ab Version 2.5 cacht implizit, also ohne dein Zutun. Beim Gemini 4 gibt die Doku 95 Prozent Rabatt auf gecachte Tokens an, bei Gemini 3.8 Flash 90 Prozent. Für Gemini 3 und 2.5 gibt es auch expliziten Cache.",
+     "value": "−90 bis −95 %",
+     "label": "Gemini 3.8 Flash: 90 % · Gemini 4: 95 %",
+     "beats": [
+      "expliziten"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    },
+    {
+     "v": "points",
+     "say": "Trotz Unterschieden gilt für alle drei: Es zählt der identische Anfang. Es gibt eine Mindestlänge. Der Cache läuft ab. Und die API-Antwort verrät, wie viele Tokens aus dem Cache kamen.",
+     "title": "GEMEINSAMKEITEN",
+     "items": [
+      "Nur gleicher Anfang",
+      "Mindestlänge",
+      "Cache läuft ab",
+      "Antwort zeigt Treffer"
+     ],
+     "beats": [
+      "Mindestlänge",
+      "läuft",
+      "verrät"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    }
+   ]
+  },
+  {
+   "title": "Tiefer: Rechnung und Speicher",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Jetzt tiefer rechnen. Angenommen: 10.000 feste Tokens und 20 Fragen innerhalb der Frist. Ohne Cache: 200.000 Preiseinheiten. Mit Cache: einmal schreiben für 12.500, dann 19-mal lesen zu je 1000. Zusammen 31.500.",
+     "title": "RECHNUNG: 20 FRAGEN",
+     "nodes": [
+      "Ohne Cache: 200K",
+      "1× schreiben: 12,5K",
+      "19× lesen: 19K",
+      "Mit Cache: 31,5K"
+     ],
+     "caption": "Annahme: 10.000 Tokens, Faktor 1,25 schreiben, 0,1 lesen",
+     "beats": [
+      "Ohne",
+      "einmal",
+      "19",
+      "Zusammen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "meter",
+     "say": "31.500 statt 200.000, das spart rund 84 Prozent beim festen Anfang. Neue Frage und Antwort werden normal berechnet.",
+     "label": "ERSPARNIS ≈ 84 %",
+     "pct": 84,
+     "color": "green",
+     "caption": "Gilt nur für den gecachten Anfang",
+     "beats": [
+      "Neue"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Wann lohnt es sich? Bei 2 Aufrufen kostet es ohne Cache das 2-Fache. Mit Cache sind es 1,25 plus 0,1, also 1,35. Schon ein Lesen innerhalb der Frist lohnt sich.",
+     "value": "1,35 < 2",
+     "label": "2 Aufrufe: mit Cache 1,35 statt 2",
+     "beats": [
+      "Schon"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Und 1 Stunde? Das Schreiben kostet das 2-Fache. Das lohnt sich, wenn Aufrufe mehr als 5 Minuten, aber weniger als 1 Stunde auseinanderliegen. Bei dichter Folge reichen 5 Minuten, da sie sich erneuern.",
+     "title": "1-STUNDEN-CACHE",
+     "items": [
+      "Schreiben: 2×",
+      "Bei Pausen über 5 Min.",
+      "Dicht: 5 Min. reichen"
+     ],
+     "beats": [
+      "lohnt",
+      "dichter"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Warum muss der Anfang passen? Wiederverwendet wird im Kern der Key-Value-Cache der Attention. Jedes Token hängt von allen davor ab. Ändert sich ein frühes, gilt alles Folgende nicht mehr.",
+     "tag": "UNTER DER HAUBE",
+     "text": "Jedes Token hängt von allen davor ab.",
+     "beats": [
+      "Jedes",
+      "Ändert"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180"
+    }
+   ]
+  },
+  {
+   "title": "Fallen, die den Cache brechen",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Vier typische Fehler: Uhrzeit oder Sitzungs-ID am Anfang. Werkzeuge in wechselnder Reihenfolge. Ein Anfang unter der Mindestlänge. Und Pausen, die länger sind als die Lebensdauer.",
+     "title": "4 TYPISCHE FEHLER",
+     "items": [
+      "Uhrzeit am Anfang",
+      "Tools umsortiert",
+      "Zu kurz",
+      "Pausen zu lang"
+     ],
+     "beats": [
+      "Werkzeuge",
+      "Mindestlänge",
+      "Pausen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Besonders teuer: schreiben, ohne je zu lesen. Bei Anthropic kostet das 5-Minuten-Schreiben 25 Prozent extra. Ändert sich der Anfang jedes Mal, schreibst du ständig und liest nie. Dann zahlst du drauf.",
+     "tag": "TEUERSTE FALLE",
+     "text": "Schreiben ohne Lesen: 25 % Aufschlag.",
+     "beats": [
+      "Ändert",
+      "Dann"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "terminal",
+     "say": "Nicht raten, messen. Anthropics Antwort hat ein eigenes Feld für gelesene Cache-Tokens. Auch OpenAI und Gemini melden gecachte Tokens. Steht dort immer 0, greift dein Cache nicht.",
+     "value": "MESSEN",
+     "label": "Cache-Tokens in jeder Antwort prüfen",
+     "beats": [
+      "Steht"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "title": "MESSEN, NICHT RATEN",
+     "caption": "Immer 0 heißt: kein Treffer",
+     "term": {
+      "title": "zsh — usage",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Frage 2\" | jq .usage"
+       },
+       {
+        "out": "{"
+       },
+       {
+        "out": "  \"input_tokens\": 52,"
+       },
+       {
+        "out": "  \"cache_creation_input_tokens\": 0,"
+       },
+       {
+        "out": "  \"cache_read_input_tokens\": 10000,"
+       },
+       {
+        "out": "  \"output_tokens\": 310"
+       },
+       {
+        "out": "}"
+       }
+      ]
+     }
+    },
+    {
+     "v": "terminal",
+     "say": "Der Test in 10 Minuten: Sende denselben langen Prompt 2-mal kurz nacheinander. Prüfe beim zweiten Mal die gelesenen Cache-Tokens. Steht dort 0, vergleiche die Anfänge auf Unterschiede.",
+     "title": "TEST IN 10 MINUTEN",
+     "nodes": [
+      "Prompt 2× senden",
+      "Cache-Tokens lesen",
+      "0? Anfänge vergleichen"
+     ],
+     "caption": "Beim 2. Mal sollten Treffer erscheinen",
+     "beats": [
+      "Prüfe",
+      "vergleiche"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "term": {
+      "title": "zsh — Cache-Test",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Frage 1\" | jq .usage.cache_creation_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "cmd": "./ask.sh \"Frage 2\" | jq .usage.cache_read_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "out": "# 0 beim 2. Mal? Anfänge vergleichen"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "Caching lohnt nicht immer. Gut passt es zu langen festen Anweisungen, vielen Fragen zu einem Dokument und Agenten mit vielen Runden. Nutzlos ist es bei kurzen oder stets neuen Prompts und seltenen Aufrufen.",
+     "title": "WANN LOHNT ES?",
+     "left": {
+      "title": "Lohnt sich",
+      "items": [
+       "Lange feste Anweisung",
+       "Viele Fragen, 1 Dokument",
+       "Agenten"
+      ]
+     },
+     "right": {
+      "title": "Lohnt nicht",
+      "items": [
+       "Kurze Prompts",
+       "Immer neu",
+       "Seltene Aufrufe"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "Dokument",
+      "Nutzlos",
+      "seltenen"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Fazit: Jedes Mal sendest du den ganzen Prompt. Der Cache bewahrt den identischen Anfang. Beim nächsten Mal wird er günstig gelesen, wenn er exakt passt und noch lebt.",
+     "title": "FAZIT IN 4 SCHRITTEN",
+     "nodes": [
+      "Alles neu gesendet",
+      "Anfang im Cache",
+      "Günstig gelesen",
+      "Exakt gleich"
+     ],
+     "caption": "Festes zuerst, Wechselndes zuletzt",
+     "beats": [
+      "Cache",
+      "nächsten",
+      "exakt"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Drei Dinge sofort: Verschiebe Wechselndes ans Ende. Aktiviere den Cache oder setze Haltepunkte nach dem festen Teil. Und miss die gelesenen Cache-Tokens, damit er wirklich greift.",
+     "title": "3 SOFORT-SCHRITTE",
+     "items": [
+      "Wechselndes ans Ende",
+      "Cache aktivieren",
+      "Treffer messen"
+     ],
+     "beats": [
+      "Aktiviere",
+      "miss"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "Warum also bis zu 90 Prozent günstiger? Der identische Anfang kostet beim Lesen meist 10 Prozent, Schreiben 25 Prozent extra. Im Beispiel sparst du etwa 84 Prozent. Probier es jetzt. Nächstes Mal: RAG. Abonniere dafür.",
+     "value": "10 % · 84 %",
+     "label": "Lesen meist 10 % · Beispiel: 84 % gespart",
+     "beats": [
+      "Im Beispiel",
+      "Probier"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Anthropic: Schreiben 5 min 1,25×, 1 h 2×, Lesen 0,1× (manche neue Modelle weniger); Standard 5 min, Nutzung erneuert; max. 4 Haltepunkte; automatischer Modus; exakter Präfix"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "OpenAI: Caching standardmäßig an; ab GPT-5.6 min. 1.024 Tokens, Lesen 0,1× (einige 0,05×), Schreiben 1,25×"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/caching",
+   "verified": "2026-12-04",
+   "claim": "Gemini: implizites Caching ab 2.5; Rabatt Gemini 4 95 %, Gemini 3.8 Flash 90 %; explizites Caching für Gemini 3 und 2.5"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Bisheriger Verlauf wird in jeder Runde als Eingabe mitgesendet"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "Key-Value-Cache der Attention kann innerhalb und zwischen Anfragen geteilt werden"
+  }
+ ],
+ "native_review": false
+}

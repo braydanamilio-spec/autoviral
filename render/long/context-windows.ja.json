@@ -160,13 +160,11 @@
     },
     {
      "v": "stat",
-     "say": "英語では、1トークンは平均で約4文字、単語の約4分の3です。つまり1000トークンは約750語で、およそ1ページ半です。ただし、これは英語の目安であることに注意してください。",
-     "value": "≈750語",
-     "label": "英語の約1,000トークンに相当",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-     "beats": [
-      "約"
-     ]
+     "say": "GoogleのGeminiの資料では、1トークンは約4文字で、100トークンは英単語でおよそ60から80語です。つまり1000トークンは約600から800語です。ただし、これは英語の目安であることに注意してください。",
+     "value": "≈600〜800語",
+     "label": "英語の約1,000トークンに相当（Geminiの目安）",
+     "src": "https://ai.google.dev/gemini-api/docs/tokens",
+     "beats": ["つまり"]
     },
     {
      "v": "stat",
@@ -412,7 +410,7 @@
      "v": "stat",
      "say": "提供側の便利な仕組みに、プロンプトキャッシュがあります。冒頭が同じままなら、システムは済んだ作業を再利用できます。そのため繰り返しのリクエストは、安く速くなります。",
      "value": "−90%",
-     "label": "同じ冒頭部分はキャッシュされ、読み取りは最大90%安い",
+     "label": "Anthropicの多くのモデルでは、キャッシュした冒頭の読み取りは約90%安い",
      "beats": [
       "冒頭が"
      ],
@@ -589,8 +587,13 @@
  "sources": [
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-   "verified": "2026-12-02",
+   "verified": "2026-12-04",
    "claim": "コンテキストウィンドウはモデルが参照できるテキストの上限で、入力と出力が共有する"
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini：1トークン≈4文字、100トークン≈英単語60〜80語"
   },
   {
    "url": "https://arxiv.org/abs/2307.03172",
@@ -604,8 +607,8 @@
   },
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
-   "verified": "2026-12-02",
-   "claim": "プロンプトキャッシュは同一の冒頭部分を再利用し、コストと待ち時間を減らす"
+   "verified": "2026-12-04",
+   "claim": "プロンプトキャッシュは同一の冒頭部分を再利用する。読み取りは多くのモデルで入力価格の0.1倍、一部はさらに安い"
   }
  ],
  "native_review": false

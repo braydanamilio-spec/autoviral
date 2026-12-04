@@ -1,0 +1,586 @@
+{
+ "outro": {
+  "takeaway": "Identical start: reread at about 10% of price.",
+  "action": "Move changing parts to the end, measure.",
+  "next": "RAG: let AI read your documents"
+ },
+ "lang": "en",
+ "tts": "auto",
+ "series": "AI STEP BY STEP",
+ "ep": "LONG 3",
+ "title": "Prompt caching: pay less for the same prompt (Anthropic, OpenAI, Gemini)",
+ "thumb": {
+  "line1": "90% CHEAPER",
+  "line2": "WITH CACHE",
+  "badge": "%",
+  "note": "ON CACHED READS",
+  "tag": "PROMPT CACHING"
+ },
+ "chapters": [
+  {
+   "title": "Intro",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Why can a repeated prompt cost 90% less? That's prompt caching. But change one thing near the start, and you pay full price. By the end, you'll know how to set it up.",
+     "lines": [
+      "PROMPT CACHING",
+      "PAY LESS FOR AI"
+     ],
+     "tag": "CACHED READS: ABOUT 10% OF PRICE",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "flow",
+     "say": "We'll see how it works, what it costs, and traps.",
+     "title": "THE ROUTE",
+     "caption": "From the problem to avoiding traps",
+     "nodes": [
+      "Problem",
+      "How it works",
+      "3 providers",
+      "The math",
+      "Traps"
+     ],
+     "beats": [
+      "costs",
+      "traps"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "The problem: paying again and again",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "The model remembers nothing between turns. Each time you ask, the app sends everything again: system instructions, documents, chat history, and only then the new question. And you pay for all those tokens, every turn.",
+     "title": "EVERY TURN RE-SENDS IT ALL",
+     "nodes": [
+      "System instructions",
+      "Long documents",
+      "Chat history",
+      "New question"
+     ],
+     "caption": "Only the tail changes between turns",
+     "beats": [
+      "documents",
+      "history",
+      "new question"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+     "v": "points",
+     "say": "That repeated part is everywhere. System instructions thousands of tokens long. Tool definitions. Reference documents you query again and again. And the history of an agent running many loops.",
+     "title": "WHERE REPETITION HIDES",
+     "items": [
+      "Long system instructions",
+      "Tool definitions",
+      "Reference documents",
+      "Chat and agent history"
+     ],
+     "beats": [
+      "Tool",
+      "documents",
+      "history"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Without caching, the model processes that identical start from scratch. You pay for the same work, over and over. And the answer arrives more slowly too.",
+     "tag": "THE PROBLEM",
+     "text": "The same text, paid for again and again.",
+     "beats": [
+      "You pay",
+      "slowly"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Prompt caching targets exactly this. The provider keeps the processed start of your prompt. Next time, if that start matches exactly, it is reused instead of recomputed, and billed much cheaper.",
+     "value": "THE PREFIX",
+     "label": "An identical prompt start is stored and reused",
+     "beats": [
+      "Next time"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "How caching works",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "On the first call, the prompt start is processed and written to the cache. On the next call, the system checks the start against the cache. If it matches, that part is read back cheaply. You pay full price only for what's new after it.",
+     "title": "WRITE ONCE, READ MANY TIMES",
+     "nodes": [
+      "Call 1: write cache",
+      "Call 2: check the start",
+      "Match: cheap read",
+      "New part: full price"
+     ],
+     "caption": "Caching pays off only when read again",
+     "beats": [
+      "next call",
+      "matches",
+      "new after"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "The most important rule: caching matches the prefix, from the very first token. Change something early, and everything after it must be processed again. So the order of your prompt decides everything.",
+     "tag": "GOLDEN RULE",
+     "text": "Matching starts at token one. Change early, lose the rest.",
+     "beats": [
+      "Change",
+      "So the order"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "compare",
+     "say": "So rearrange your prompt. Put the stable parts first: tools, system instructions, documents. Changing parts, like the new question or the current time, go last. One timestamp at the top is enough to break the cache every turn.",
+     "title": "PROMPT ORDER",
+     "left": {
+      "title": "Wrong order",
+      "items": [
+       "Timestamp at the top",
+       "Question before documents",
+       "Tools keep changing"
+      ]
+     },
+     "right": {
+      "title": "Right order",
+      "items": [
+       "Tools and rules first",
+       "Fixed documents next",
+       "New question last"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "stable",
+      "Changing",
+      "timestamp"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "A cache doesn't live forever. On Anthropic, the default lifetime is 5 minutes. Each use refreshes the clock at no extra cost. If you need longer, there is a 1 hour option, with a higher write price.",
+     "value": "5 MINUTES",
+     "label": "Anthropic default lifetime, refreshed on use (1 hour option)",
+     "beats": [
+      "Each use"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "On Anthropic you can turn it on in two ways. The simple one is automatic caching, with one field in the request. Or set cache breakpoints yourself, up to 4 of them. The trick is to place a breakpoint at the end of the stable part, not on content that changes.",
+     "title": "TURNING IT ON (ANTHROPIC)",
+     "items": [
+      "Automatic: one field",
+      "Or set breakpoints",
+      "Up to 4 breakpoints",
+      "End of the stable part"
+     ],
+     "beats": [
+      "Or set",
+      "up to 4",
+      "trick"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "3 providers compared",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Compare two big providers. On Anthropic, a 5 minute cache write costs 1.25 times the input price. A read costs 10 percent on most models, even less on a few. OpenAI caches by default. On GPT-5.6 and later, reads also cost 10 percent or less, and writes cost 1.25 times.",
+     "title": "ANTHROPIC vs OPENAI",
+     "left": {
+      "title": "Anthropic",
+      "items": [
+       "Write: 1.25× input (5 min)",
+       "Read: 0.1× or less",
+       "Lives 5 min or 1 hour"
+      ]
+     },
+     "right": {
+      "title": "OpenAI (GPT-5.6+)",
+      "items": [
+       "On by default",
+       "Read: 0.1× or 0.05×",
+       "Write 1.25×, 30 min default"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "A read",
+      "OpenAI",
+      "writes cost"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "OpenAI has a threshold to remember. On GPT-5.6 and later, a prompt needs at least 1024 visible input tokens to be cached. On some of those models, cached tokens are discounted by as much as 95 percent.",
+     "value": "≥ 1,024 tokens",
+     "label": "OpenAI minimum (GPT-5.6+); discount up to 95% on some models",
+     "beats": [
+      "some"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "v": "logos",
+     "say": "The practical difference is who picks the cache point. On Anthropic, you opt in: automatic, or your own breakpoints. OpenAI and Gemini find the shared prefix automatically by default. Convenient, but then your prefix must stay stable.",
+     "tag": "KEY DIFFERENCE",
+     "text": "Automatic is handy. The prefix still has to stay stable.",
+     "beats": [
+      "On Anthropic",
+      "OpenAI and"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-caching",
+     "title": "WHO CHOOSES THE CACHE POINT?",
+     "brands": [
+      "anthropic",
+      "openai",
+      "gemini"
+     ],
+     "caption": "Anthropic: you opt in · OpenAI, Gemini: automatic by default"
+    },
+    {
+     "v": "stat",
+     "say": "Gemini 2.5 and newer have implicit caching on by default. Google lists a 90 percent discount for cached tokens on its Gemini 3 models, and 95 percent on Gemini 4. For explicit caches you control, you need Gemini 2.5 or 3 with the older generate content API.",
+     "value": "−90%",
+     "label": "Listed Gemini 3 models: cached input discount (Gemini 4: 95%)",
+     "beats": [
+      "For explicit"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    },
+    {
+     "v": "points",
+     "say": "Despite the differences, all three share four things. Only the start of the prompt can match. There is a minimum length before anything is cached. Caches expire. And the API response tells you how many tokens came from cache.",
+     "title": "WHAT ALL 3 SHARE",
+     "items": [
+      "Only the prefix matches",
+      "A minimum length applies",
+      "Caches expire",
+      "Responses report cached tokens"
+     ],
+     "beats": [
+      "minimum",
+      "expire",
+      "response"
+     ],
+     "src": "https://aistudio.google.com/docs/caching"
+    }
+   ]
+  },
+  {
+   "title": "Under the hood: math and memory",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Time to go deeper with real math. Assume a fixed prefix of 10000 tokens, 20 questions within 5 minutes, and reads at 10 percent. Without caching, you pay 20 times 10000, so 200000 cost units. With caching: one write of 12500, plus 19 reads of 1000 each. Total 31500.",
+     "title": "WORKED EXAMPLE: 20 QUESTIONS",
+     "nodes": [
+      "No cache: 200K",
+      "1 write: 12.5K",
+      "19 reads: 19K",
+      "With cache: 31.5K"
+     ],
+     "caption": "Assumed: 10,000 token prefix, 1.25× write, 0.1× read",
+     "beats": [
+      "Without",
+      "one write",
+      "19 reads",
+      "Total"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "meter",
+     "say": "31500 against 200000. That saves about 84 percent on the prefix. The new questions and the answers are still billed at normal rates.",
+     "label": "SAVING ≈ 84%",
+     "pct": 84,
+     "color": "green",
+     "caption": "Applies only to the cached prefix",
+     "beats": [
+      "new questions"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "When do you break even? With 2 calls and no cache, you pay 2 full units. With caching, 1.25 plus 0.1 is 1.35. So a single reread within the lifetime already pays off.",
+     "value": "1.35 < 2",
+     "label": "2 calls: 1.35 with cache vs 2 without (5-minute write)",
+     "beats": [
+      "So a single"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "What about the 1 hour cache? The write costs 2 times the input price, so it needs about two reads to pay off. It's worth it when calls come more than 5 minutes apart but within the hour. With frequent calls, 5 minutes is enough, since it refreshes itself.",
+     "title": "1-HOUR CACHE: WORTH IT?",
+     "items": [
+      "1-hour write: 2× input",
+      "For gaps over 5 minutes",
+      "Frequent calls: 5 min is enough"
+     ],
+     "beats": [
+      "worth it",
+      "frequent"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "Why must it match from the start? Under the hood, the work worth reusing is the attention key-value cache. Each token's values depend on every token before it. So one early change means everything after it is recomputed.",
+     "tag": "UNDER THE HOOD",
+     "text": "Each token depends on every token before it.",
+     "beats": [
+      "Each token",
+      "So one"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180"
+    }
+   ]
+  },
+  {
+   "title": "Traps that break caching",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Four common mistakes. Putting the date or a session ID at the top. Reordering tools between turns. A prefix shorter than the minimum, which on Claude ranges from 512 to 4096 tokens by model. And calling less often than the lifetime, so the cache dies unused.",
+     "title": "4 COMMON MISTAKES",
+     "items": [
+      "Date at the top",
+      "Tool order changes",
+      "Prefix below the minimum",
+      "Calls slower than lifetime"
+     ],
+     "beats": [
+      "Reordering",
+      "shorter",
+      "less often"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "quote",
+     "say": "The costly mistake is writing and never reading. On Anthropic, a 5 minute write costs 25 percent extra. If your prefix changes every turn, you keep writing and never read back. Then caching makes you pay more.",
+     "tag": "EXPENSIVE TRAP",
+     "text": "Write without reading back = 25% extra.",
+     "beats": [
+      "If your",
+      "Then"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "terminal",
+     "say": "Don't guess, measure. Anthropic responses have a separate field for tokens read from cache. OpenAI and Gemini report cached tokens too. If that number is always zero, your cache isn't hitting.",
+     "value": "MEASURE IT",
+     "label": "Check cached tokens in every response",
+     "beats": [
+      "If that"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "title": "MEASURE, DON'T GUESS",
+     "caption": "Always zero means no cache hit",
+     "term": {
+      "title": "zsh — usage (illustration)",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Question 2\" | jq .usage"
+       },
+       {
+        "out": "{"
+       },
+       {
+        "out": "  \"input_tokens\": 52,"
+       },
+       {
+        "out": "  \"cache_creation_input_tokens\": 0,"
+       },
+       {
+        "out": "  \"cache_read_input_tokens\": 10000,"
+       },
+       {
+        "out": "  \"output_tokens\": 310"
+       },
+       {
+        "out": "}"
+       }
+      ]
+     }
+    },
+    {
+     "v": "terminal",
+     "say": "Try it in 10 minutes. Send the same long prompt twice, a few seconds apart. Look at the cached tokens on the second call. If it's zero, compare the two prompts to find what differs near the start.",
+     "title": "10-MINUTE CHECK",
+     "nodes": [
+      "Send 1 prompt twice",
+      "Read cached tokens",
+      "Zero? Compare the start"
+     ],
+     "caption": "The second call should show a cache read",
+     "beats": [
+      "Look",
+      "zero"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "term": {
+      "title": "zsh — cache check (illustration)",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "./ask.sh \"Q1\" | jq .usage.cache_creation_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "cmd": "./ask.sh \"Q2\" | jq .usage.cache_read_input_tokens"
+       },
+       {
+        "out": "10000"
+       },
+       {
+        "out": "# second call zero? compare the prefixes"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "Caching isn't always worth it. It suits long stable instructions, many questions about one document, or agents running many loops. It's useless for short prompts, prompts that differ every time, or calls spaced very far apart.",
+     "title": "WHEN IS IT WORTH IT?",
+     "left": {
+      "title": "Worth it",
+      "items": [
+       "Long stable instructions",
+       "Many questions, 1 doc",
+       "Agents with many loops"
+      ]
+     },
+     "right": {
+      "title": "Not worth it",
+      "items": [
+       "Short prompts",
+       "Different every time",
+       "Calls far apart"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "document",
+      "useless",
+      "far apart"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  },
+  {
+   "title": "Recap",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Let's recap. Every turn, you send the whole prompt again. Caching stores the identical start. Next time it's read back cheaply, as long as it matches from the first token and hasn't expired.",
+     "title": "RECAP IN 4 STEPS",
+     "nodes": [
+      "Whole prompt re-sent",
+      "Prefix gets cached",
+      "Cheap read next time",
+      "Match from token one"
+     ],
+     "caption": "Stable parts first, changing parts last",
+     "beats": [
+      "Caching",
+      "Next time",
+      "matches"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "points",
+     "say": "Three things to do now. Move everything that changes to the end of the prompt. Turn caching on, or set a breakpoint at the end of the stable part. Then check cached tokens to make sure it really hits.",
+     "title": "3 THINGS TO DO NOW",
+     "items": [
+      "Changing parts last",
+      "Enable it, set breakpoint",
+      "Check cached token count"
+     ],
+     "beats": [
+      "Turn",
+      "check"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "v": "stat",
+     "say": "So why can a prompt cost 90 percent less? Because an identical start is read back at about 10 percent of the price, while the write costs 25 percent extra. In our 20 question example, you saved about 84 percent. Try this today: put stable parts first, then measure. Next, we let AI read your documents with RAG. Subscribe so you don't miss it.",
+     "value": "10% · 84%",
+     "label": "Cached read ≈ 10% of price · 20-question example: 84% saved",
+     "beats": [
+      "In our",
+      "Try this"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    }
+   ]
+  }
+ ],
+ "format": "comparison",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "The narration is an AI-generated (synthetic) voice and the visuals are built with code. Facts were checked against the linked sources on 2026-12-04.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "5-minute write 1.25x, 1-hour 2x, read 0.1x on most models (lower on some); 5-minute default refreshed on use; up to 4 breakpoints; automatic caching field; minimum 512-4096 tokens by model; break-even after one read (5 min), two (1 h)"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "OpenAI caching on by default; GPT-5.6+ minimum 1,024 visible input tokens, reads 0.1x (0.05x on some), 30-minute default writes 1.25x"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/caching",
+   "verified": "2026-12-04",
+   "claim": "Gemini implicit caching on for 2.5 and newer; listed Gemini 3 models 90% discount, Gemini 4 95%; explicit caches on Gemini 2.5/3 via GenerateContent"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "Each turn sends the full previous history as input"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "vLLM: key-value cache of attention and sharing it within and across requests"
+  }
+ ],
+ "native_review": false
+}

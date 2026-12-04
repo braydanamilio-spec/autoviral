@@ -1,0 +1,651 @@
+{
+ "outro": {
+  "takeaway": "Quanto maior o chat, mais fácil esquecer.",
+  "action": "Abra um chat novo e cole o resumo no início.",
+  "next": "Como funciona um agente de IA?"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 1",
+ "title": "Como a janela de contexto da IA funciona de verdade (e por que seu chat piora)",
+ "thumb": {
+  "line1": "POR QUE A IA",
+  "line2": "ESQUECE?",
+  "badge": "?",
+  "tag": "JANELA DE CONTEXTO"
+ },
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Por que seu chat de IA esquece o que você pediu? Não é defeito, mas há um limite. No fim do vídeo, você terá 4 regras para evitar isso.",
+     "lines": [
+      "JANELA DE CONTEXTO",
+      "DA IA"
+     ],
+     "tag": "COMO FUNCIONA DE VERDADE"
+    },
+    {
+     "v": "quote",
+     "say": "Vamos da janela de contexto aos tokens e depois às dicas.",
+     "tag": "O CAMINHO",
+     "text": "Janela → Tokens → Por dentro → Dicas práticas",
+     "beats": [
+      "tokens",
+      "dicas"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Um rascunho, não uma memória",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "O modelo de linguagem não lembra da sua conversa. A cada envio, o aplicativo empacota a conversa inteira desde o começo. Depois entrega tudo de novo ao modelo, que parte do zero.",
+     "tag": "A IDEIA CENTRAL",
+     "text": "O modelo não guarda estado. O app reenvia tudo a cada turno.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "A cada",
+      "Depois"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Pense num bloco de rascunho. Suas mensagens, as respostas e os arquivos colados vão para esse bloco. As instruções escondidas do aplicativo também. O modelo lê o bloco inteiro e só então escreve o que vem depois.",
+     "title": "UM PEDIDO",
+     "nodes": [
+      "Suas mensagens",
+      "Instruções + arquivos",
+      "O modelo lê tudo",
+      "A resposta"
+     ],
+     "caption": "Tudo o que ele sabe agora está no bloco",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "instruções",
+      "modelo"
+     ]
+    },
+    {
+     "v": "shot",
+     "say": "O tamanho desse bloco é a janela de contexto. É tudo o que o modelo pode consultar ao responder, incluindo a própria resposta. O que fica de fora, para ele, não existe.",
+     "value": "O LIMITE",
+     "label": "Tudo que o modelo consulta, incluindo a resposta",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "shot": "ep1-context-window-docs",
+     "title": "DOCUMENTO ORIGINAL: JANELA DE CONTEXTO",
+     "beats": [
+      "incluindo"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Por isso, memória e contexto são coisas diferentes. Você lembra da semana passada sem reler nada. O modelo só sabe o que está no bloco. Se um app promete memória, essa informação precisa voltar para o contexto.",
+     "title": "MEMÓRIA vs CONTEXTO",
+     "left": {
+      "title": "Memória humana",
+      "items": [
+       "Dura vários dias",
+       "Lembra sem reler",
+       "Falha, mas persiste"
+      ]
+     },
+     "right": {
+      "title": "Janela de contexto",
+      "items": [
+       "Vale neste pedido",
+       "Reenviada a cada turno",
+       "Exata, mas temporária"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "reler",
+      "memória"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tokens: a unidade de medida",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "A janela não é medida em palavras nem em letras. Ela é medida em tokens. Um tokenizador corta o texto em pedaços pequenos. Cada pedaço vira um número que o modelo consegue processar.",
+     "title": "DO TEXTO AOS NÚMEROS",
+     "nodes": [
+      "Texto original",
+      "Tokenizador",
+      "Pedaços",
+      "ID do token"
+     ],
+     "caption": "O modelo só enxerga números",
+     "term": {
+      "title": "python3 — tiktoken",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "import tiktoken",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc = tiktoken.get_encoding(\"o200k_base\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "enc.encode(\"Janela de contexto\")",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(_)",
+        "prompt": ">>> "
+       }
+      ]
+     },
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "tokenizador",
+      "pedaço"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Segundo o Google, nos modelos Gemini um token tem cerca de 4 caracteres. E 100 tokens dão de 60 a 80 palavras em inglês. Isso vale para o inglês. Em português, meça no seu próprio texto.",
+     "value": "100 tokens ≈ 60–80 palavras",
+     "label": "Referência do Gemini, para texto em inglês",
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "Isso vale"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Vamos fazer a conta. Imagine uma janela de 200 mil tokens. Você cola um documento de 50 mil e já tem 30 mil de conversa. Sobram 120 mil para a resposta e o que vier depois. Faça essa conta antes de colar.",
+     "value": "200K − 50K − 30K = 120K",
+     "label": "Exemplo hipotético: tokens que sobram",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Faça"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Palavras comuns costumam virar um único token. Palavras raras, nomes próprios e código se quebram em vários pedaços. Por isso, a conta nem sempre segue o número de palavras.",
+     "title": "O QUE PESA EM TOKENS",
+     "items": [
+      "Palavras raras se quebram",
+      "Nomes próprios também",
+      "Código e símbolos somam",
+      "Conte, não adivinhe"
+     ],
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "código"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "O idioma também importa. Um estudo de 2023 mostrou que a mesma mensagem pode gerar quantidades de tokens muito diferentes entre idiomas. Então o seu texto em português pode ocupar mais janela que a versão em inglês. Meça para saber.",
+     "title": "MESMA IDEIA, CUSTO DIFERENTE",
+     "left": {
+      "title": "Uma língua",
+      "items": [
+       "Menos tokens",
+       "Cabe mais texto"
+      ]
+     },
+     "right": {
+      "title": "Outra língua",
+      "items": [
+       "Mais tokens por frase",
+       "A janela enche antes"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "tokens",
+      "janela",
+      "Meça"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Além disso, a janela é compartilhada. Sua pergunta, os arquivos, o histórico e a resposta em andamento contam no mesmo total. Uma resposta muito longa deixa menos espaço para o resto.",
+     "label": "UM SÓ ORÇAMENTO",
+     "pct": 70,
+     "color": "cyan",
+     "caption": "Entrada + histórico + saída = janela",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "contam"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Modelos que raciocinam antes de responder também gastam tokens nesse raciocínio. Esses tokens entram na janela e são cobrados como saída. Uma pergunta difícil pode consumir bastante espaço.",
+     "tag": "NÃO ESQUEÇA",
+     "text": "Os tokens de raciocínio também contam.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Esses tokens"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Por dentro do modelo",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Dentro do modelo existe um mecanismo chamado atenção. Ele permite que cada token olhe para os anteriores e decida o que importa. Assim, um pronome se liga ao substantivo certo, mesmo várias frases antes.",
+     "title": "ATENÇÃO",
+     "nodes": [
+      "Token",
+      "Olha os anteriores",
+      "Pesa o que importa",
+      "Constrói sentido"
+     ],
+     "caption": "Cada token novo pode olhar o bloco todo",
+     "src": "https://arxiv.org/abs/1706.03762",
+     "beats": [
+      "olhe",
+      "importa"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Isso é poderoso, mas caro. Na versão básica, comparar cada token com todos os outros faz o custo crescer com o quadrado do tamanho. Com o dobro de texto, esse trabalho fica cerca de 4 vezes maior.",
+     "value": "2× texto → 4× trabalho",
+     "label": "A atenção básica cresce ao quadrado",
+     "src": "https://arxiv.org/abs/1706.03762",
+     "beats": [
+      "custo"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Engenheiros combatem isso com vários truques. Atenção otimizada, cache de resultados intermediários e métodos esparsos reduzem o custo. Mesmo assim, uma entrada longa continua mais lenta e cara que uma curta.",
+     "title": "COMO O CONTEXTO LONGO VIRA REAL",
+     "items": [
+      "Atenção mais rápida",
+      "Cache chave-valor",
+      "Atenção esparsa",
+      "Ainda: mais longo, mais lento"
+     ],
+     "src": "https://arxiv.org/abs/2309.06180",
+     "beats": [
+      "cache",
+      "esparsos",
+      "Mesmo assim"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "O cache também tem um preço. Para não recalcular o passado, o sistema guarda valores intermediários de cada token. Essa memória cresce com a conversa e ocupa espaço no hardware que roda o modelo.",
+     "label": "CACHE CHAVE-VALOR",
+     "pct": 55,
+     "color": "yellow",
+     "caption": "Mais tokens, mais memória por usuário",
+     "src": "https://arxiv.org/abs/2309.06180",
+     "beats": [
+      "token"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Agora vem o surpreendente. Um modelo pode aceitar uma janela enorme e ainda usá-la de forma desigual. Um estudo com textos longos mostrou isso. O desempenho costuma ser melhor quando a informação está no começo ou no fim, não no meio.",
+     "tag": "PERDIDO NO MEIO",
+     "text": "Começo e fim rendem mais. O meio se apaga.",
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "Um modelo",
+      "Um estudo",
+      "O desempenho"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Por que chats longos pioram",
+   "scenes": [
+    {
+     "v": "claudecode",
+     "say": "Quando o chat cresce, o bloco se enche de mensagens velhas, becos sem saída e correções. A Anthropic chama a queda de precisão de apodrecimento do contexto. Ela pode aparecer antes do limite oficial.",
+     "label": "UM CHAT ENCHENDO",
+     "pct": 88,
+     "color": "red",
+     "caption": "O ruído se acumula antes do limite",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "title": "UM CHAT ENCHENDO",
+     "cc": {
+      "cwd": "~/contrato",
+      "prompt": "O que diz a cláusula 7 sobre sair antes?",
+      "context_left": 8,
+      "events": [
+       {
+        "tool": "Read",
+        "arg": "contrato-de-aluguel.md",
+        "result": "Read 1240 lines"
+       },
+       {
+        "tool": "Read",
+        "arg": "notas-de-40-turnos.md",
+        "result": "Read 860 lines"
+       },
+       {
+        "tool": "Grep",
+        "arg": "\"rescisão antecipada\"",
+        "result": "Found 14 matches"
+       },
+       {
+        "say": "Cláusula 7: saindo antes, você perde um mês de caução."
+       }
+      ]
+     },
+     "beats": [
+      "antes"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Várias coisas podem falhar ao mesmo tempo. As primeiras instruções se diluem. Mensagens contraditórias confundem. Conteúdo irrelevante disputa atenção. E perto do limite, o que é antigo pode ser cortado ou resumido.",
+     "title": "O QUE FALHA",
+     "items": [
+      "Instruções iniciais se diluem",
+      "O velho contradiz o novo",
+      "Texto sobrando distrai",
+      "No limite, o antigo some"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "contraditórias"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "O custo também pesa. Na cobrança por token, o histórico entra como entrada em cada turno. Numa conversa longa, você paga para reenviar o mesmo histórico várias vezes. E as respostas demoram mais.",
+     "title": "CHAT CURTO vs LONGO",
+     "left": {
+      "title": "Chat curto e focado",
+      "items": [
+       "Barato",
+       "Rápido",
+       "Instruções claras"
+      ]
+     },
+     "right": {
+      "title": "Chat sem fim",
+      "items": [
+       "Histórico pago a cada turno",
+       "Respostas mais lentas",
+       "Respostas à deriva"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "histórico"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Um exemplo. Você faz 40 perguntas sobre um contrato de 20 mil tokens. A cada turno, o contrato inteiro vai de novo. 40 vezes 20 mil são 800 mil tokens de entrada, sem usar cache. Com um resumo de 2 mil tokens, cada envio do documento fica 10 vezes menor.",
+     "title": "EXEMPLO: 40 TURNOS",
+     "nodes": [
+      "Contrato de 20K tokens",
+      "Reenviado 40 vezes",
+      "= 800K de entrada",
+      "Resumo 2K: 10× menor"
+     ],
+     "caption": "Suposição: 20 mil tokens, 40 perguntas, sem cache",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "contrato",
+      "tokens",
+      "resumo"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Existe um recurso do provedor chamado prompt caching. Se o começo do prompt não muda, o sistema reaproveita o trabalho já feito. Na maioria dos modelos Claude, reler do cache custa 10% do preço de entrada. Gravar no cache custa um pouco mais.",
+     "value": "10% do preço",
+     "label": "Leitura de cache na maioria dos modelos Claude",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+     "beats": [
+      "começo"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Três erros comuns. Colar o documento inteiro quando bastam alguns parágrafos. Usar um único chat para tudo. E esquecer que respostas longas também gastam tokens. Evite os três e seus chats vão render mais.",
+     "title": "3 ERROS COMUNS",
+     "items": [
+      "Colar tudo à toa",
+      "Um só chat para tudo",
+      "Esquecer que a resposta pesa"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "chat",
+      "esquecer"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Como trabalhar com ela",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Primeiro, abra um chat novo para cada tarefa nova. Um bloco limpo é melhor que um lotado, e o assunto anterior não atrapalha.",
+     "title": "DICA 1 · MANTENHA O FOCO",
+     "items": [
+      "Uma tarefa por chat",
+      "Assunto novo, chat novo",
+      "Não cole o que não precisa"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "assunto"
+     ]
+    },
+    {
+     "v": "claudecode",
+     "say": "Segundo, se precisar continuar no mesmo assunto, peça um resumo curto ao modelo. Inclua as decisões e os dados até aqui. Depois abra um chat novo e cole só o resumo. Você leva o conhecimento e deixa o ruído.",
+     "title": "DICA 2 · RESUMA E RECOMECE",
+     "nodes": [
+      "Chat longo",
+      "Peça um resumo",
+      "Chat novo",
+      "Cole só o resumo"
+     ],
+     "caption": "Leve o conhecimento, deixe o ruído",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "cc": {
+      "cwd": "~/contrato",
+      "prompt": "/compact mantenha as decisões e os dados",
+      "context_left": 91,
+      "events": [
+       {
+        "say": "Conversa resumida. O resumo mantém:"
+       },
+       {
+        "say": "Decisão: aluguel de 12 meses, caução de 2 meses."
+       },
+       {
+        "say": "Dado: cláusula 7, sair antes custa um mês de caução."
+       },
+       {
+        "say": "Pendente: revisar a cláusula de renovação."
+       }
+      ]
+     },
+     "beats": [
+      "peça",
+      "chat",
+      "só",
+      "conhecimento"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Terceiro, coloque o importante onde o modelo presta mais atenção. Instruções principais no começo e pergunta no fim. E repita rapidamente as regras-chave antes do último pedido.",
+     "title": "DICA 3 · USE AS PONTAS",
+     "items": [
+      "Instruções primeiro",
+      "Pergunta no fim",
+      "Repita as regras-chave",
+      "Não esconda dados no meio"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "beats": [
+      "pergunta",
+      "repita"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Quarto, não cole uma biblioteca inteira se você só precisa de alguns parágrafos. Um sistema de busca olha primeiro os seus documentos e manda para a janela só os trechos relevantes.",
+     "title": "DICA 4 · MANDE MENOS E MELHOR",
+     "left": {
+      "title": "Colar tudo",
+      "items": [
+       "Enche a janela",
+       "Esconde a resposta",
+       "Custa mais"
+      ]
+     },
+     "right": {
+      "title": "Buscar o relevante",
+      "items": [
+       "Entrada enxuta",
+       "Mais foco",
+       "Menor custo"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://arxiv.org/abs/2005.11401",
+     "beats": [
+      "janela"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "E lembre: uma janela maior é um bloco maior, não um cérebro melhor. Ela deixa você incluir mais. Mas a qualidade ainda depende do que você coloca e de onde coloca.",
+     "tag": "LEMBRE",
+     "text": "Janela grande ≠ pensar melhor. Escolha bem o que entra.",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "incluir",
+      "Mas"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Resumo",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Em resumo. O modelo não tem memória própria da conversa, só um bloco reenviado a cada turno. O tamanho desse bloco é a janela de contexto, medida em tokens e dividida entre entrada e saída.",
+     "title": "RESUMO EM 4 PASSOS",
+     "nodes": [
+      "Bloco reenviado",
+      "Medido em tokens",
+      "Entrada e saída juntas",
+      "Longo: caro e desigual"
+     ],
+     "caption": "O que vale é a janela de contexto",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "medida",
+      "entrada"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Então por que o chat esquece o que você pediu? Porque tudo precisa caber numa janela limitada, reenviada a cada turno. Faça agora: abra um chat novo e cole no começo um resumo do essencial. No próximo vídeo: como funciona um agente de IA. Inscreva-se para não perder.",
+     "value": "4 REGRAS",
+     "label": "Chats curtos · Resuma · Pontas · Só o necessário",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "beats": [
+      "Faça agora",
+      "No próximo"
+     ]
+    }
+   ]
+  }
+ ],
+ "format": "explainer",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "A narração é uma voz sintética gerada por IA e as imagens são criadas com código. Nenhum falante nativo revisou este texto em português.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "verified": "2026-12-04",
+   "claim": "A janela é o texto que o modelo consulta, incluindo a resposta; precisão cai com mais tokens (context rot); thinking conta e é cobrado como saída"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 token ≈ 4 caracteres; 100 tokens ≈ 60–80 palavras em inglês"
+  },
+  {
+   "url": "https://arxiv.org/abs/1508.07909",
+   "verified": "2026-12-04",
+   "claim": "BPE divide palavras raras em subunidades"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "Tamanho em tokens do mesmo texto varia muito entre idiomas"
+  },
+  {
+   "url": "https://arxiv.org/abs/1706.03762",
+   "verified": "2026-12-04",
+   "claim": "Self-attention tem complexidade O(n²·d) por camada (Tabela 1)"
+  },
+  {
+   "url": "https://arxiv.org/abs/2309.06180",
+   "verified": "2026-12-04",
+   "claim": "Cache chave-valor cresce durante a geração e pressiona a memória"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-04",
+   "claim": "Lost in the Middle: melhor desempenho quando a informação está no começo ou no fim"
+  },
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "verified": "2026-12-04",
+   "claim": "RAG recupera trechos relevantes antes de gerar"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Cobrança por tokens de entrada e saída"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "verified": "2026-12-04",
+   "claim": "Leitura de cache a 0,1× do preço de entrada na maioria dos modelos; gravação custa 1,25× ou 2×"
+  }
+ ],
+ "native_review": false
+}

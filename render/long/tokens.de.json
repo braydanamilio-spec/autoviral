@@ -1,0 +1,628 @@
+{
+ "outro": {
+  "takeaway": "Tokens sind Geld: erst messen, dann kürzen.",
+  "action": "10 echte Prompts per API zählen.",
+  "next": "Kontextfenster: Warum vergisst die KI?"
+ },
+ "lang": "de",
+ "tts": "auto",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "LANG 5",
+ "title": "Tokens, vom Text zur Rechnung: Was kosten deutsche Prompts, und wie sparst du bei der KI?",
+ "thumb": {
+  "line1": "KOSTET DEUTSCH",
+  "line2": "MEHR TOKENS?",
+  "badge": "$",
+  "tag": "TOKENS & KOSTEN"
+ },
+ "format": "qa",
+ "value_types": [
+  "calculation",
+  "own_benchmark",
+  "comparison_table",
+  "pitfalls",
+  "checklist"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Preise laut offizieller Preisliste vom 04.12.2026; Beispiele mit Annahmen sind Rechenbeispiele.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/1508.07909",
+   "verified": "2026-12-04",
+   "claim": "BPE (2015): seltene Wörter werden in Teilwortstücke zerlegt"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.15425",
+   "verified": "2026-12-04",
+   "claim": "Tokenlängen desselben Textes unterscheiden sich je nach Sprache in manchen Fällen bis zum 15-Fachen"
+  },
+  {
+   "url": "https://aistudio.google.com/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 Token ≈ 4 Zeichen; 100 Tokens ≈ 60–80 englische Wörter; count_tokens"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "verified": "2026-12-04",
+   "claim": "Claude Sonnet 4.6: 3/15 USD je Million Tokens; Cache-Lesen 0,1-fach bei den meisten Modellen; Batch −50 %; Tokenizer ab 4.7 etwa +30 %; Werkzeug-Systemprompt 497 Tokens (auto); 10-kB-Seite ≈ 2.500, 500-kB-PDF ≈ 125.000 Tokens"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+   "verified": "2026-12-04",
+   "claim": "Token-Zähl-API: kostenlos mit Minutenlimit, Schätzung, bei Modellwechsel neu zählen"
+  },
+  {
+   "url": "https://datatracker.ietf.org/doc/html/rfc3629",
+   "verified": "2026-12-04",
+   "claim": "UTF-8: U+0000–007F 1 Byte, U+0080–07FF (ü, ß) 2 Bytes"
+  },
+  {
+   "url": "https://unicode.org/reports/tr15/",
+   "verified": "2026-12-04",
+   "claim": "Unicode-Normalisierung NFC (zusammengesetzt) und NFD (zerlegt)"
+  },
+  {
+   "url": "https://github.com/openai/tiktoken",
+   "verified": "2026-12-04",
+   "claim": "tiktoken: BPE-Tokenizer für OpenAI-Modelle"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Einführung",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Gleicher Inhalt, bis zu 15-mal so viele Tokens? Das hat eine Studie 2023 je nach Sprache gemessen. Am Ende weißt du, wie du deine deutschen Prompts misst.",
+     "lines": [
+      "TOKENS",
+      "UND DIE KI-RECHNUNG"
+     ],
+     "tag": "WAS KOSTET DEUTSCH?",
+     "src": "https://arxiv.org/abs/2305.15425"
+    },
+    {
+     "v": "flow",
+     "say": "Wir schauen auf das Zerlegen, auf den Preis und aufs Sparen.",
+     "title": "DER FAHRPLAN",
+     "nodes": [
+      "Zerlegen",
+      "Deutsch",
+      "Preis",
+      "Zählen",
+      "Sparen"
+     ],
+     "beats": [
+      "Preis",
+      "Sparen"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wie werden Tokens geschnitten?",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Kurz zur Erinnerung: Das Modell verarbeitet Tokens, also kleine Textstücke. Das Kontextfenster wird in Tokens gemessen und die Rechnung auch. Heute sehen wir uns die Schere an, die sie schneidet.",
+     "tag": "KURZ ERINNERT",
+     "text": "Tokens sind Textstücke. Fenster und Rechnung zählen sie.",
+     "beats": [
+      "Kontextfenster",
+      "Heute"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Google schreibt zu Gemini: Ein Token sind etwa 4 Zeichen, 100 Tokens etwa 60 bis 80 englische Wörter. Das gilt für Englisch. Für Deutsch solltest du diese Faustregel nicht blind übernehmen.",
+     "value": "1 Token ≈ 4 Zeichen",
+     "label": "Gemini: 100 Tokens ≈ 60–80 englische Wörter",
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "100 Tokens"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Viele Tokenizer beruhen auf BPE, dem Byte Pair Encoding. Ein Paper von 2015 nutzte es beim Übersetzen seltener Wörter. Die Idee: Man startet mit Zeichen, zählt häufige Paare, verschmilzt sie und wiederholt das.",
+     "title": "BPE: HÄUFIGE PAARE VEREINEN",
+     "nodes": [
+      "Start mit Zeichen",
+      "Häufige Paare zählen",
+      "Neues Stück bilden",
+      "Wiederholen"
+     ],
+     "caption": "Häufiges bleibt kompakt, Seltenes zerfällt",
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "zählt",
+      "verschmilzt",
+      "wiederholt"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "So bleiben häufige Wörter oft ein einziges Token. Seltene Wörter, Namen und lange Komposita können in mehrere Stücke zerfallen. Der Tokenizer versteht keine Bedeutung, er folgt der Statistik seiner Trainingsdaten.",
+     "title": "HÄUFIG vs SELTEN",
+     "left": {
+      "title": "Häufige Wörter",
+      "items": [
+       "Oft gesehen",
+       "Oft ein Token"
+      ]
+     },
+     "right": {
+      "title": "Seltene Wörter",
+      "items": [
+       "Selten gesehen",
+       "Mehrere Stücke"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "Seltene",
+      "zerfallen",
+      "Statistik"
+     ]
+    },
+    {
+     "v": "logos",
+     "say": "Wichtig: Anbieter nutzen eigene Tokenizer. Derselbe Satz kann bei Claude, GPT und Gemini unterschiedliche Token-Zahlen ergeben. Übertrage also keine Zählung von einem Anbieter auf den anderen.",
+     "title": "JEDER ZÄHLT ANDERS",
+     "items": [
+      "Claude: eigener Tokenizer",
+      "GPT: eigener Tokenizer",
+      "Gemini: eigener Tokenizer",
+      "Gleicher Satz, andere Zahl"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "GPT",
+      "Gemini",
+      "Übertrage"
+     ],
+     "brands": [
+      "claude",
+      "chatgpt",
+      "gemini"
+     ],
+     "caption": "Gleicher Satz, womöglich drei verschiedene Zahlen"
+    },
+    {
+     "v": "stat",
+     "say": "Selbst bei einem Anbieter ändert sich das. Laut Anthropic nutzen Modelle ab Claude 4.7 einen neuen Tokenizer. Derselbe Text ergibt damit ungefähr 30 Prozent mehr Tokens.",
+     "value": "+30 % Tokens",
+     "label": "Tokenizer ab Claude 4.7: etwa, je nach Inhalt",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Derselbe"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Was ist bei Deutsch anders?",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ein Grund liegt in den Bytes. Viele Tokenizer arbeiten auf UTF-8. Ein a belegt dort 1 Byte, ein ü dagegen 2 Bytes. Auch das scharfe S braucht 2 Bytes.",
+     "title": "UMLAUTE ALS BYTES",
+     "nodes": [
+      "Buchstabe ü",
+      "1 Zeichen",
+      "2 Bytes in UTF-8",
+      "Mehr Rohmaterial"
+     ],
+     "caption": "Ein a ohne Umlaut: nur 1 Byte",
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "Ein a",
+      "ein ü",
+      "2 Bytes"
+     ]
+    },
+    {
+     "v": "terminal",
+     "say": "Gemessen mit Python: Künstliche Intelligenz hat 22 Zeichen und 23 Bytes. Artificial intelligence hat 23 Zeichen und 23 Bytes. Bytes sind noch keine Tokens, aber das Material, mit dem der Tokenizer arbeitet.",
+     "value": "22 Zeichen → 23 Bytes",
+     "label": "\"Künstliche Intelligenz\" in UTF-8 (eigene Messung)",
+     "src": "https://datatracker.ietf.org/doc/html/rfc3629",
+     "beats": [
+      "Artificial"
+     ],
+     "title": "22 ZEICHEN, 23 BYTES",
+     "term": {
+      "title": "python3",
+      "cwd": "~",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "s = \"Künstliche Intelligenz\"",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(s), len(s.encode(\"utf-8\"))",
+        "prompt": ">>> "
+       },
+       {
+        "out": "(22, 23)"
+       },
+       {
+        "cmd": "e = \"artificial intelligence\"",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "len(e), len(e.encode(\"utf-8\"))",
+        "prompt": ">>> "
+       },
+       {
+        "out": "(23, 23)"
+       }
+      ]
+     }
+    },
+    {
+     "v": "compare",
+     "say": "Ein zweiter Faktor sind die Daten. BPE lernt seine Verschmelzungen aus Beispieltexten. Kommt ein Zeichenpaar dort selten vor, wird es seltener verschmolzen. Dann zerfällt ein Wort eher in mehrere Teile.",
+     "title": "WARUM SPRACHEN ABWEICHEN",
+     "left": {
+      "title": "Oft in den Daten",
+      "items": [
+       "Häufige Paare",
+       "Oft verschmolzen",
+       "Weniger Stücke"
+      ]
+     },
+     "right": {
+      "title": "Selten in den Daten",
+      "items": [
+       "Seltene Paare",
+       "Kaum verschmolzen",
+       "Mehr Stücke"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://arxiv.org/abs/1508.07909",
+     "beats": [
+      "Beispieltexten",
+      "Zeichenpaar",
+      "zerfällt"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Die Studie von 2023 verglich denselben Text in vielen Sprachen. In manchen Fällen war er bis zu 15-mal so lang in Tokens. Dann zahlt man mehr und passt weniger ins Fenster. Der Wert gilt nicht speziell für Deutsch.",
+     "value": "Bis 15-fach",
+     "label": "Spitzenwert zwischen Sprachen, nicht speziell Deutsch",
+     "src": "https://arxiv.org/abs/2305.15425",
+     "beats": [
+      "Dann zahlt"
+     ]
+    },
+    {
+     "v": "points",
+     "say": "Übernimm deshalb nicht einfach englische Faustregeln. Miss an deinen eigenen Texten. Normalisiere Unicode auf NFC, denn zerlegt wird ein ü zu 2 Codepunkten und 3 Bytes. Und teste englische Systemanweisungen, dann prüfe die Qualität.",
+     "title": "FÜR DEUTSCH GILT",
+     "items": [
+      "Echte Texte messen",
+      "Auf NFC normalisieren",
+      "Keine Englisch-Quote",
+      "Englisch testen, Qualität prüfen"
+     ],
+     "src": "https://unicode.org/reports/tr15/",
+     "beats": [
+      "Normalisiere",
+      "zerlegt",
+      "teste"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tiefer: vom Token zum Preis",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Jetzt wird es tiefer: Aus Tokens wird Geld. Eingabe und Ausgabe haben getrennte Preise. Bei Claude Sonnet 4.6 kostet die Eingabe 3 Dollar je Million Tokens, die Ausgabe 15 Dollar. Das ist das Fünffache.",
+     "title": "EINGABE vs AUSGABE",
+     "left": {
+      "title": "Eingabe-Tokens",
+      "items": [
+       "3 USD je Million",
+       "Prompt, Dateien, Verlauf"
+      ]
+     },
+     "right": {
+      "title": "Ausgabe-Tokens",
+      "items": [
+       "15 USD je Million",
+       "Antwort, Denken"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Eingabe 3",
+      "Ausgabe 15",
+      "Fünffache"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Ein kleiner Chatbot, angenommen: 1000 Anfragen am Tag, je 2000 Eingabe- und 500 Ausgabe-Tokens. Die Eingabe sind 2 Millionen Tokens für 6 Dollar. Die Ausgabe, nur 500.000 Tokens, kostet 7,50 Dollar. Zusammen 13,50 Dollar pro Tag.",
+     "value": "6 + 7,5 = 13,5 USD",
+     "label": "Annahme: 1000 Anfragen/Tag, je 2000 + 500 Tokens",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Die Eingabe"
+     ]
+    },
+    {
+     "v": "meter",
+     "say": "Schau genau hin: Die Ausgabe hat nur ein Viertel der Tokens, macht aber 56 Prozent der Rechnung aus. Wer sparen will, kürzt zuerst ausschweifende Antworten.",
+     "label": "ANTEIL DER AUSGABE",
+     "pct": 56,
+     "color": "red",
+     "caption": "Ein Viertel der Tokens, 56 % der Kosten",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Wer sparen"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Zwei offizielle Rabatte helfen. Aus dem Cache gelesene Prompt-Anfänge kosten bei den meisten Modellen nur das 0,1-Fache. Nicht eilige Aufgaben gehen per Batch, mit 50 Prozent Rabatt auf Eingabe und Ausgabe.",
+     "title": "ZWEI SPARHEBEL",
+     "nodes": [
+      "Gleicher Anfang",
+      "Cache: 0,1-facher Preis",
+      "Nicht eilig",
+      "Batch: 50 % Rabatt"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Cache",
+      "Nicht eilige",
+      "50 Prozent"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Und es gibt Tokens, die du nicht siehst. Mit Werkzeugen fügt die API eine eigene Systemanweisung hinzu. Bei Claude Sonnet 4.6 sind das 497 Tokens im Auto-Modus, ohne deine Werkzeugbeschreibungen. Denk-Tokens werden als Ausgabe berechnet.",
+     "tag": "UNSICHTBARE TOKENS",
+     "text": "Werkzeuge und Denk-Tokens stehen auch auf der Rechnung.",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Mit Werkzeugen",
+      "Denk-Tokens"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Richtig zählen",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Am sichersten lässt du den Anbieter zählen. Anthropic hat eine Token-Zähl-API, die dieselben Eingaben wie eine Nachricht annimmt. Sie ist kostenlos, hat aber ein Limit pro Minute. Das Ergebnis ist eine Schätzung.",
+     "title": "ERST ZÄHLEN, DANN SENDEN",
+     "nodes": [
+      "Prompt schreiben",
+      "Zähl-API aufrufen",
+      "Zahl prüfen",
+      "Anpassen, senden"
+     ],
+     "caption": "Beispielausgabe: Zählung ist eine Schätzung",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Token-Zähl-API",
+      "kostenlos",
+      "Schätzung"
+     ],
+     "term": {
+      "title": "python3 — SDK",
+      "cwd": "~/app",
+      "lines": [
+       {
+        "cmd": "python3"
+       },
+       {
+        "cmd": "client = Anthropic()",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "req = dict(model=MODEL, messages=msgs)",
+        "prompt": ">>> "
+       },
+       {
+        "cmd": "client.messages.count_tokens(**req)",
+        "prompt": ">>> "
+       },
+       {
+        "out": "MessageTokensCount(input_tokens=2095)"
+       }
+      ]
+     }
+    },
+    {
+     "v": "logos",
+     "say": "Jeder hat eigene Werkzeuge. Claude hat die Zähl-API. Gemini bietet eine Funktion zum Zählen. Für OpenAI-Modelle gibt es die Bibliothek tiktoken. Und die Antworten der API melden den Verbrauch, also protokolliere ihn.",
+     "title": "4 WEGE ZU ZÄHLEN",
+     "items": [
+      "Zähl-API von Claude",
+      "count_tokens bei Gemini",
+      "tiktoken für OpenAI",
+      "Verbrauch in der Antwort"
+     ],
+     "src": "https://aistudio.google.com/docs/tokens",
+     "beats": [
+      "Gemini",
+      "OpenAI",
+      "Antworten"
+     ],
+     "brands": [
+      "claude",
+      "gemini",
+      "openai"
+     ],
+     "caption": "Claude: Zähl-API · Gemini: count_tokens · OpenAI: tiktoken"
+    },
+    {
+     "v": "stat",
+     "say": "Ein Richtwert zum Schätzen: Laut Anthropic hat eine durchschnittliche Webseite mit 10 KB etwa 2500 Tokens. Ein Forschungs-PDF mit 500 KB kann rund 125.000 Tokens haben.",
+     "value": "10 KB ≈ 2500 Tokens",
+     "label": "Durchschnittliche Webseite laut Anthropic",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Forschungs-PDF"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Wann schätzen, wann zählen? Zeichen durch 4 reicht für ein grobes Gefühl bei Englisch. Bei Deutsch oder nach einem Modellwechsel zähle mit dem richtigen Modell. Anthropic rät: Alte Zählungen nicht wiederverwenden.",
+     "title": "SCHÄTZEN vs ZÄHLEN",
+     "left": {
+      "title": "Zeichen durch 4",
+      "items": [
+       "Schnell, offline",
+       "Ungenau bei Deutsch"
+      ]
+     },
+     "right": {
+      "title": "Per API zählen",
+      "items": [
+       "Passender Tokenizer",
+       "Neu bei Modellwechsel"
+      ]
+     },
+     "bad_left": false,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Zeichen",
+      "Bei Deutsch",
+      "Alte"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sparen und Fallen",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Fünf Spartipps. Eins: Antwortlänge begrenzen, denn Ausgabe ist teuer. Zwei: nur nötige Abschnitte senden, hier hilft RAG. Drei: Festes an den Anfang und cachen. Vier: HTML und Leerraum entfernen. Fünf: lange Verläufe zusammenfassen.",
+     "title": "5 SPARTIPPS",
+     "items": [
+      "Antwortlänge begrenzen",
+      "Nur Nötiges senden",
+      "Festes zuerst, cachen",
+      "HTML und Leerraum weg",
+      "Verlauf zusammenfassen"
+     ],
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Zwei",
+      "Drei",
+      "Vier",
+      "Fünf"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "Aber Vorsicht vor drei Fallen. Zu knappe Limits schneiden Antworten mitten im Satz ab. Englische Faustregeln verfälschen dein deutsches Budget. Und zu starkes Kürzen kann wichtige Anweisungen löschen.",
+     "title": "FALLEN BEIM SPAREN",
+     "left": {
+      "title": "Falle",
+      "items": [
+       "Limit viel zu knapp",
+       "Englisch-Faustregel",
+       "Vorgaben weggekürzt"
+      ]
+     },
+     "right": {
+      "title": "Besser",
+      "items": [
+       "Limit mit Reserve",
+       "Per API zählen",
+       "Qualität danach prüfen"
+      ]
+     },
+     "bad_left": true,
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Englische",
+      "starkes"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Ein Tipp für Entwickler: Brauchst du nur Daten, verlange kompaktes JSON mit genau den nötigen Feldern. Keine Begrüßung, keine wiederholte Frage. Pro Aufruf spart das wenig, bei tausenden Aufrufen merklich.",
+     "tag": "TIPP FÜR DEVS",
+     "text": "Nur Daten nötig? Kompaktes JSON ohne Begrüßung.",
+     "beats": [
+      "Keine",
+      "tausenden"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Zurück zum Chatbot. Angenommen, 1500 der 2000 Eingabe-Tokens sind feste Anweisungen aus dem Cache. Dann sinkt die Eingabe von 6 auf etwa 2 Dollar pro Tag, Schreibkosten nicht mitgerechnet.",
+     "value": "6 → ≈ 2 USD/Tag",
+     "label": "Annahme: 1500 von 2000 aus Cache, Faktor 0,1",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Dann sinkt"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fazit",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Fazit: BPE zerlegt Text nach Statistik. Wie viele Tokens Deutsch braucht, zeigt nur die Messung. Ausgabe kostet hier das Fünffache. Und zählen, cachen und Batch halten die Rechnung klein.",
+     "title": "VOM TEXT ZUR RECHNUNG",
+     "nodes": [
+      "BPE zerlegt Text",
+      "Deutsch: messen",
+      "Ausgabe: 5-facher Preis",
+      "Zählen, Cache, Batch"
+     ],
+     "caption": "Immer an echten Texten messen",
+     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "beats": [
+      "Deutsch",
+      "Ausgabe",
+      "zählen"
+     ]
+    },
+    {
+     "v": "quote",
+     "say": "Wenn du dir nur eines merkst: Tokens sind die Währung der KI. Was du nicht misst, kannst du nicht steuern.",
+     "tag": "MERKE",
+     "text": "Tokens kosten Geld. Erst messen, dann kürzen.",
+     "beats": [
+      "Tokens",
+      "Was du"
+     ]
+    },
+    {
+     "v": "stat",
+     "say": "Wie viele Tokens kosten also deine deutschen Prompts? Probier es jetzt: Nimm 10 echte Prompts, zähle sie per API und vergleiche mit Zeichen durch 4. Als Nächstes: das Kontextfenster. Abonniere, um nichts zu verpassen.",
+     "value": "10 echte Prompts",
+     "label": "Jetzt testen: API-Zählung gegen Zeichen/4",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+     "beats": [
+      "Probier",
+      "Nächstes"
+     ]
+    }
+   ]
+  }
+ ],
+ "native_review": false
+}

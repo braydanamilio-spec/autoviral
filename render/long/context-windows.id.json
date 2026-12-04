@@ -160,13 +160,11 @@
     },
     {
      "v": "stat",
-     "say": "Dalam bahasa Inggris, satu token rata-rata sekitar 4 karakter, atau tiga perempat kata. Jadi 1000 token kira-kira 750 kata, sekitar satu setengah halaman.",
-     "value": "≈ 750 kata",
-     "label": "setara sekitar 1.000 token teks Inggris",
-     "src": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-     "beats": [
-      "kira-kira"
-     ]
+     "say": "Menurut dokumentasi Gemini dari Google, satu token sekitar 4 karakter, dan 100 token kira-kira 60 sampai 80 kata bahasa Inggris. Jadi 1000 token sekitar 600 sampai 800 kata.",
+     "value": "≈ 600–800 kata",
+     "label": "setara sekitar 1.000 token teks Inggris (menurut Gemini)",
+     "src": "https://ai.google.dev/gemini-api/docs/tokens",
+     "beats": ["Jadi"]
     },
     {
      "v": "stat",
@@ -410,7 +408,7 @@
      "v": "stat",
      "say": "Ada trik berguna dari sisi penyedia bernama prompt caching. Jika bagian awal prompt tetap sama, sistem bisa memakai ulang pekerjaan yang sudah dilakukan. Permintaan berulang jadi lebih murah dan cepat.",
      "value": "−90%",
-     "label": "Awal prompt yang sama disimpan di cache: baca ulang hingga 90% lebih murah",
+     "label": "Di sebagian besar model Anthropic, baca ulang awal prompt dari cache 90% lebih murah",
      "beats": [
       "bagian"
      ],
@@ -587,8 +585,13 @@
  "sources": [
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
-   "verified": "2026-12-02",
+   "verified": "2026-12-04",
    "claim": "Jendela konteks adalah jumlah teks maksimum yang bisa dilihat model; masukan dan keluaran berbagi ruang"
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/tokens",
+   "verified": "2026-12-04",
+   "claim": "Gemini: 1 token ≈ 4 karakter; 100 token ≈ 60–80 kata bahasa Inggris"
   },
   {
    "url": "https://arxiv.org/abs/2307.03172",
@@ -602,8 +605,8 @@
   },
   {
    "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
-   "verified": "2026-12-02",
-   "claim": "Prompt caching memakai ulang awal prompt yang identik untuk menekan biaya dan latensi"
+   "verified": "2026-12-04",
+   "claim": "Prompt caching memakai ulang awal prompt yang identik; baca cache 0,1× harga masukan di sebagian besar model, lebih rendah di beberapa model"
   }
  ],
  "native_review": false

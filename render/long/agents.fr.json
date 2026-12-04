@@ -1,0 +1,629 @@
+{
+ "outro": {
+  "takeaway": "95 % par étape → environ 60 % après 10 étapes.",
+  "action": "Testez un petit agent, 5 tours maximum.",
+  "next": "Prompt caching : agents moins chers"
+ },
+ "lang": "fr",
+ "tts": "auto",
+ "series": "L'IA PAS À PAS",
+ "ep": "LONG 2",
+ "title": "Comment fonctionne vraiment un agent IA (et pourquoi 10 étapes, c'est fragile)",
+ "thumb": {
+  "line1": "AGENT IA",
+  "line2": "DISSÉQUÉ",
+  "badge": "60%",
+  "tag": "LA BOUCLE D'AGENT"
+ },
+ "chapters": [
+  {
+   "title": "Introduction",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "95 % de réussite par étape, c'est bon ? Sur 10 étapes indépendantes, il reste environ 60 %. À la fin, vous saurez limiter ces erreurs qui s'accumulent.",
+     "lines": [
+      "AGENT IA",
+      "LA BOUCLE DISSÉQUÉE"
+     ],
+     "tag": "95 % PAR ÉTAPE → 60 % APRÈS 10",
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Au programme : une exécution, le coût, les pièges.",
+     "tag": "LE PARCOURS",
+     "text": "Différence → Exécution → Coût → Pièges → Quand l'utiliser",
+     "beats": [
+      "coût",
+      "pièges"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chatbot et agent : la différence",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "Un chatbot répond une fois puis s'arrête. Vous posez une question, il répond, et vous décidez de la suite. Un agent reçoit un objectif. Il choisit l'étape suivante, appelle des outils et juge quand il a fini.",
+     "title": "CHATBOT vs AGENT",
+     "left": {
+      "title": "Chatbot",
+      "items": [
+       "Une question, une réponse",
+       "Vous guidez",
+       "N'agit pas seul"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Reçoit un objectif",
+       "Choisit la suite",
+       "Appelle des outils"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "vous",
+      "agent",
+      "choisit",
+      "appelle"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Anthropic distingue deux familles. Dans un workflow, le code fixe le chemin et le modèle remplit des cases. Dans un agent, le modèle décide lui-même des étapes et des outils. La différence : qui tient le volant.",
+     "tag": "DÉFINITION",
+     "text": "Workflow : le code pilote. Agent : le modèle pilote.",
+     "beats": [
+      "Dans un agent",
+      "La différence"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Au cœur d'un agent, une boucle. Le modèle réfléchit à la suite. Il demande un outil. Il lit le résultat. Puis il recommence jusqu'à l'objectif. Un article de 2022 décrit cette alternance entre raisonnement et action.",
+     "title": "LA BOUCLE D'AGENT",
+     "nodes": [
+      "Objectif",
+      "Réfléchir",
+      "Appeler un outil",
+      "Observer"
+     ],
+     "caption": "Arrêt : objectif atteint ou limite",
+     "beats": [
+      "réfléchit",
+      "demande",
+      "lit",
+      "recommence"
+     ],
+     "src": "https://arxiv.org/abs/2210.03629"
+    },
+    {
+     "v": "points",
+     "say": "Un agent a besoin de quatre ingrédients. Un modèle qui raisonne bien. Des outils clairement décrits. Un historique des résultats. Et une condition d'arrêt, pour ne pas tourner sans fin.",
+     "title": "4 INGRÉDIENTS",
+     "items": [
+      "Un modèle qui raisonne",
+      "Des outils bien décrits",
+      "L'historique des étapes",
+      "Une condition d'arrêt"
+     ],
+     "beats": [
+      "outils",
+      "historique",
+      "arrêt"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Une exécution disséquée",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Regardons un vrai appel d'outil. Vous envoyez la question avec la liste des outils. Le modèle n'exécute rien lui-même. Il renvoie une demande d'appel avec des paramètres. Votre application l'exécute et renvoie le résultat.",
+     "title": "UN APPEL D'OUTIL",
+     "nodes": [
+      "Question + outils",
+      "Demande d'appel",
+      "L'appli exécute",
+      "Résultat renvoyé"
+     ],
+     "caption": "Le modèle propose. Votre code exécute.",
+     "beats": [
+      "n'exécute",
+      "renvoie",
+      "application",
+      "résultat"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "quote",
+     "say": "Voilà un point souvent mal compris. Avec vos propres outils, l'agent n'a pas de mains. C'est votre code qui agit. Vous gardez donc un endroit pour vérifier, bloquer ou demander une confirmation.",
+     "tag": "IDÉE REÇUE",
+     "text": "Le modèle propose. Votre code décide d'exécuter.",
+     "beats": [
+      "l'agent",
+      "code",
+      "Vous gardez"
+     ],
+     "src": "https://platform.openai.com/docs/guides/function-calling"
+    },
+    {
+     "v": "claudecode",
+     "say": "Exemple : vous lui confiez un bug. D'abord, il liste les fichiers. Ensuite, il ouvre le fichier suspect. Puis il lance les tests. Enfin, il corrige et relance les tests. Chaque étape est un tour de boucle.",
+     "title": "EXEMPLE : CORRIGER UN BUG",
+     "items": [
+      "Lister les fichiers",
+      "Ouvrir le suspect",
+      "Lancer les tests",
+      "Corriger et relancer"
+     ],
+     "beats": [
+      "ouvre",
+      "lance",
+      "corrige"
+     ],
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Trouve et corrige le test en échec",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "ls src tests",
+        "result": "cart.py  orders.py  test_cart.py"
+       },
+       {
+        "tool": "Read",
+        "arg": "src/cart.py",
+        "result": "Read 88 lines"
+       },
+       {
+        "tool": "Bash",
+        "arg": "pytest -q",
+        "result": "1 failed, 23 passed"
+       },
+       {
+        "tool": "Update",
+        "arg": "src/cart.py",
+        "diff": [
+         [
+          42,
+          "-",
+          "    return total * 0.9"
+         ],
+         [
+          42,
+          "+",
+          "    return round(total * 0.9, 2)"
+         ]
+        ]
+       },
+       {
+        "tool": "Bash",
+        "arg": "pytest -q",
+        "result": "24 passed"
+       }
+      ]
+     }
+    },
+    {
+     "v": "meter",
+     "say": "Détail important. Le résultat de chaque étape rejoint l'historique. Après quelques tours, la fenêtre de contexte se remplit vite. Plus l'agent tourne, plus chaque appel est lourd.",
+     "label": "CONTEXTE APRÈS PLUSIEURS TOURS",
+     "pct": 75,
+     "color": "yellow",
+     "caption": "Illustration : les résultats d'outils restent dans l'historique",
+     "beats": [
+      "lourd"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "points",
+     "say": "Alors, quand s'arrête-t-il ? Quand le modèle répond sans demander d'outil. Quand le nombre maximal de tours est atteint. Ou sur une erreur que vous avez jugée bloquante.",
+     "title": "QUAND L'AGENT S'ARRÊTE",
+     "items": [
+      "Plus d'outil demandé",
+      "Tours maximum atteints",
+      "Erreur bloquante"
+     ],
+     "beats": [
+      "nombre",
+      "erreur"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "La liste d'outils n'est pas gratuite. Noms, descriptions et paramètres comptent comme tokens d'entrée à chaque appel. Dix outils bien bavards ajoutent un coût fixe à chaque tour.",
+     "value": "OUTILS = TOKENS",
+     "label": "Les définitions d'outils comptent en entrée à chaque appel",
+     "beats": [
+      "comptent"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    }
+   ]
+  },
+  {
+   "title": "En profondeur : coût et fiabilité",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Retour au début. Supposons 95 % de réussite par étape, étapes indépendantes. La chance que les 10 soient bonnes vaut 0,95 puissance 10. Soit environ 60 %.",
+     "value": "0,95^10 ≈ 60 %",
+     "label": "Hypothèse : 95 % par étape, étapes indépendantes",
+     "beats": [
+      "chance"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "meter",
+     "say": "Allongez à 20 étapes, même hypothèse : il ne reste qu'environ 36 % de sans-faute. C'est pourquoi un bon agent vérifie et corrige en route, au lieu de foncer.",
+     "label": "20 ÉTAPES À 95 %",
+     "pct": 36,
+     "color": "red",
+     "caption": "0,95^20 ≈ 36 % : vérifier en route",
+     "beats": [
+      "vérifie"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "flow",
+     "say": "Calculons le coût. Supposons un premier envoi de 5 000 tokens. Chaque étape ajoute 2 000 tokens, et tout l'historique repart. Au dixième passage, un envoi pèse 23 000 tokens. Les 10 tours totalisent 140 000 tokens d'entrée.",
+     "title": "EXEMPLE : 10 ÉTAPES",
+     "nodes": [
+      "Tour 1 : 5K tokens",
+      "+2K à chaque fois",
+      "Tour 10 : 23K",
+      "Total : 140K tokens"
+     ],
+     "caption": "5 000 × 10 + 2 000 × (0+1+…+9) = 140 000",
+     "beats": [
+      "Chaque",
+      "dixième",
+      "totalisent"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Un chiffre publié, maintenant. D'après les données d'Anthropic, un agent consomme environ 4 fois plus de tokens qu'un chat. Un système multi-agents, environ 15 fois. C'est le prix de l'autonomie.",
+     "value": "≈ 15×",
+     "label": "Tokens d'un système multi-agents vs chat (agent seul ≈ 4×)",
+     "beats": [
+      "multi-agents"
+     ],
+     "src": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
+    },
+    {
+     "v": "compare",
+     "say": "Alors, workflow ou agent ? Le workflow est moins cher, rapide et facile à tester pour les tâches claires. L'agent s'adapte aux tâches ouvertes, au nombre d'étapes imprévisible. En échange : délai, coût et erreurs en cascade.",
+     "title": "WORKFLOW vs AGENT",
+     "left": {
+      "title": "Workflow",
+      "items": [
+       "Moins cher et rapide",
+       "Facile à tester",
+       "Tâches bien définies"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Tâches ouvertes",
+       "Plus de tokens, plus lent",
+       "Erreurs en cascade"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "moins cher",
+      "L'agent",
+      "En échange"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "Comment le fiabiliser ? Limitez le nombre de tours. Vérifiez le résultat après chaque étape. Exécutez les outils dans un environnement isolé. Et journalisez chaque appel pour enquêter après un incident.",
+     "title": "RENDRE L'AGENT FIABLE",
+     "items": [
+      "Limiter les tours",
+      "Vérifier chaque étape",
+      "Environnement isolé",
+      "Journaliser les appels"
+     ],
+     "beats": [
+      "Vérifiez",
+      "isolé",
+      "journalisez"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  },
+  {
+   "title": "Les pièges courants",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Le piège le plus redouté : l'injection de prompt. L'agent lit une page ou un e-mail contenant un ordre caché. Le modèle peut l'exécuter comme s'il venait de vous. L'OWASP le place en tête de sa liste des risques pour ces applications.",
+     "tag": "PIÈGE N° 1",
+     "text": "Les données lues peuvent contenir de faux ordres.",
+     "beats": [
+      "L'agent",
+      "Le modèle"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "flow",
+     "say": "Pour réduire le risque, traitez tout contenu externe comme des données. Séparez les droits de lecture et d'action. Et exigez une validation humaine pour les opérations sensibles, comme payer ou supprimer.",
+     "title": "CONTRER LES FAUX ORDRES",
+     "nodes": [
+      "Externe = données",
+      "Lire et agir séparés",
+      "Humain pour le sensible"
+     ],
+     "caption": "Aucune protection n'est sûre à 100 %",
+     "beats": [
+      "Séparez",
+      "validation"
+     ],
+     "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+     "v": "points",
+     "say": "Quatre autres erreurs. Une boucle sans fin, qui brûle des tokens. Des descriptions d'outils floues, donc de mauvais appels. Des droits trop larges, comme supprimer ou envoyer. Et un résultat final accepté sans contrôle.",
+     "title": "4 ERREURS FRÉQUENTES",
+     "items": [
+      "Pas de point d'arrêt",
+      "Outils mal décrits",
+      "Droits trop larges",
+      "Résultat jamais vérifié"
+     ],
+     "beats": [
+      "descriptions",
+      "droits",
+      "résultat"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "compare",
+     "say": "Parlons descriptions. Une mauvaise dit juste : recherche. Une bonne précise le rôle, les paramètres, le retour et les cas où ne pas l'utiliser. Anthropic conseille de soigner ces descriptions et de les tester.",
+     "title": "DÉCRIRE UN OUTIL",
+     "left": {
+      "title": "Mauvaise",
+      "items": [
+       "Dit : recherche",
+       "Aucun paramètre",
+       "Aucune limite"
+      ]
+     },
+     "right": {
+      "title": "Bonne",
+      "items": [
+       "Rôle et retour",
+       "Paramètres avec exemples",
+       "Quand ne pas l'utiliser"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "bonne",
+      "paramètres",
+      "ne pas"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "claudecode",
+     "say": "Règle de sécurité simple. Une action irréversible, comme un paiement, une suppression ou un envoi, doit être confirmée par une personne. L'agent propose, l'humain clique.",
+     "value": "VALIDATION HUMAINE",
+     "label": "Toute action irréversible exige une confirmation",
+     "beats": [
+      "L'agent propose"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents",
+     "title": "L'IRRÉVERSIBLE SE VALIDE",
+     "cc": {
+      "cwd": "~/shop-api",
+      "prompt": "Nettoie les anciennes données de test",
+      "events": [
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"SELECT count(*) FROM orders_test\"",
+        "result": "12408"
+       },
+       {
+        "say": "La suite supprime des données, sans retour possible. Confirmez avant exécution."
+       },
+       {
+        "tool": "Bash",
+        "arg": "psql -c \"DROP TABLE orders_test\"",
+        "result": "En attente : Yes / No"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Quand utiliser un agent",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Voici une grille de décision. La tâche se découpe-t-elle en étapes fixes ? Si oui, prenez un workflow. Si non, une erreur coûte-t-elle cher ? Si oui, ajoutez une validation humaine avant d'autoriser l'agent.",
+     "title": "LA GRILLE DE DÉCISION",
+     "nodes": [
+      "Étapes fixes ?",
+      "Oui : workflow",
+      "Non : erreur coûteuse ?",
+      "Oui : validation humaine"
+     ],
+     "caption": "Commencer simple, ajouter l'autonomie au besoin",
+     "beats": [
+      "Si oui",
+      "Si non",
+      "validation"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "points",
+     "say": "L'agent convient aux tâches ouvertes. Corriger un bug sur plusieurs fichiers, mener une recherche multi-sources, ou aider un client en consultant des données. Point commun : le résultat se vérifie.",
+     "title": "POUR QUELLES TÂCHES",
+     "items": [
+      "Bugs sur plusieurs fichiers",
+      "Recherche multi-sources",
+      "Support avec consultation",
+      "Résultat vérifiable"
+     ],
+     "beats": [
+      "recherche",
+      "client",
+      "Point commun"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "quote",
+     "say": "Quand l'éviter ? Quand un seul appel au modèle suffit. Quand une erreur coûte de l'argent réel. Ou quand vous ne pouvez pas dire si le résultat est juste. Il rend alors tout plus cher et moins prévisible.",
+     "tag": "QUAND L'ÉVITER",
+     "text": "Un seul appel suffit ? Pas d'agent.",
+     "beats": [
+      "erreur",
+      "vous ne pouvez"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "v": "terminal",
+     "say": "Envie d'essayer ? Écrivez un petit outil, par exemple la météo. Envoyez-le avec sa description via l'API. Fixez 5 tours maximum. Puis affichez chaque appel pour voir la boucle tourner.",
+     "title": "À TESTER TOUT DE SUITE",
+     "items": [
+      "Écrire un petit outil",
+      "L'envoyer via l'API",
+      "5 tours maximum",
+      "Afficher chaque appel"
+     ],
+     "beats": [
+      "Envoyez",
+      "Fixez",
+      "affichez"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+     "term": {
+      "title": "zsh — agent 5 tours (exemple fictif)",
+      "cwd": "~/essai-agent",
+      "lines": [
+       {
+        "cmd": "python3 agent.py \"Météo à Lyon demain ?\""
+       },
+       {
+        "out": "tour 1  tool_use  get_weather(city=\"Lyon\")"
+       },
+       {
+        "out": "tour 1  résultat  {\"temp_c\": 21, \"rain\": 0.6}"
+       },
+       {
+        "out": "tour 2  end_turn  \"Demain 21 °C, pluie : 60 %.\""
+       },
+       {
+        "out": "fini après 2/5 tours"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Résumé",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "En résumé. Un agent est un modèle dans une boucle : réfléchir, appeler, observer. C'est votre code qui exécute. Chaque tour ajoute des tokens et un risque d'erreur en cascade.",
+     "title": "RÉSUMÉ EN 4 IDÉES",
+     "nodes": [
+      "Boucle : penser, agir, voir",
+      "Votre code exécute",
+      "Tokens à chaque tour",
+      "Erreurs en cascade"
+     ],
+     "caption": "L'autonomie se paie en coût et fiabilité",
+     "beats": [
+      "code",
+      "tokens",
+      "risque"
+     ],
+     "src": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"
+    },
+    {
+     "v": "stat",
+     "say": "Retour aux 95 % par étape : environ 60 % après 10 étapes. La parade : rester simple, limiter les tours, vérifier chaque étape. À faire : testez un petit agent avec 5 tours maximum. Ensuite, le prompt caching pour réduire la facture. Abonnez-vous.",
+     "value": "95 % → 60 %",
+     "label": "Simple d'abord · Tours limités · Tout vérifier",
+     "beats": [
+      "La parade",
+      "À faire"
+     ],
+     "src": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+   ]
+  }
+ ],
+ "format": "teardown",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "La narration de cette vidéo est une voix générée par IA (voix de synthèse) et les images sont produites par du code. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "verified": "2026-12-04",
+   "claim": "Workflows et agents ; autonomie : coût et erreurs cumulées ; tests en bac à sable ; soigner les descriptions d'outils"
+  },
+  {
+   "url": "https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview",
+   "verified": "2026-12-04",
+   "claim": "Le modèle demande l'appel, votre code exécute ; les définitions d'outils comptent en entrée"
+  },
+  {
+   "url": "https://platform.openai.com/docs/guides/function-calling",
+   "verified": "2026-12-04",
+   "claim": "L'application exécute la fonction puis renvoie le résultat"
+  },
+  {
+   "url": "https://arxiv.org/abs/2210.03629",
+   "verified": "2026-12-04",
+   "claim": "ReAct (2022) : alterner raisonnement et action"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+   "verified": "2026-12-04",
+   "claim": "Agents ≈ 4× les tokens d'un chat, multi-agents ≈ 15×"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-04",
+   "claim": "Injection de prompt : LLM01, première entrée de la liste OWASP"
+  }
+ ],
+ "native_review": false
+}
