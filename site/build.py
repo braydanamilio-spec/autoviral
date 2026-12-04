@@ -1340,6 +1340,28 @@ def paper_html(r, n=4):
     return '<div class="paper k-%s" aria-hidden="true">%s%s</div>' % (kind, t, inner)
 
 
+def res_visual(r, lang, cls="rthumb", eager=False):
+    """the resource's own diagram (front-matter image), else cover art drawn from its text; "" if neither"""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    if r.get("image"):
+        return '<img class="%s" src="%s" width="760" height="430" alt="%s" %s decoding="async">' % (cls, r["image"], esc(r.get("image_alt") or r["title"]), load)
+    art_ = DATA[lang]["article"].get(r["id"])
+    tx = art_["_m"] if art_ else {}
+    cat = tx.get("category", "basics")
+    k = (lang, "res-" + r["slug"])
+    if k not in _COVERS:
+        svg = art.cover(r["body"], r.get("format", "checklist"), (tx.get("flow") or "").split(">"), CAT_COLOR[cat], r["title"],
+                        ICONS[CAT_ICON[cat]], DIR.get(lang) == "rtl")
+        _COVERS[k] = None
+        if svg:
+            rel = "img/cover/%s-%s.svg" % k
+            write(rel, svg)
+            _COVERS[k] = "/%s?v=%s" % (rel, _hv(svg))
+    if not _COVERS[k]:
+        return ""
+    return '<img class="%s" src="%s" width="800" height="450" alt="%s" %s decoding="async">' % (cls, _COVERS[k], esc(r["title"]), load)
+
+
 def res_card(r, lang, feat=False, h="h3"):
     s = STR[lang]
     art = DATA[lang]["article"].get(r["id"])
@@ -1349,9 +1371,9 @@ def res_card(r, lang, feat=False, h="h3"):
     foot = '<div class="rc-f"><a class="btn free sm" href="%s" download aria-label="%s: %s">%s</a><a class="btn sm" href="%s" style="position:relative;z-index:2" aria-label="%s: %s">%s</a><span class="file">MD</span></div>' % (r["mdurl"], esc(s["res_dl_short"]), esc(title), esc(s["res_dl_short"]), r["url"], esc(s["res_open_short"]), esc(title), esc(s["res_open_short"]))
     inner = '<div class="rbody"><div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>%s</div>' % (tags, h, r["url"], esc(title), h, esc(r["description"]), foot)
     if feat:
-        return '<article class="rcard feat" data-cat="%s">%s%s</article>' % (cat, paper_html(r, 6), inner)
+        return '<article class="rcard feat" data-cat="%s">%s%s</article>' % (cat, res_visual(r, lang) or paper_html(r, 6), inner)
     return '<article class="rcard" data-cat="%s">%s<div>%s</div><%s><a class="stretch" href="%s">%s</a></%s><p>%s</p>%s</article>' % (
-        cat, paper_html(r), tags, h, r["url"], esc(title), h, esc(r["description"]), foot)
+        cat, res_visual(r, lang) or paper_html(r), tags, h, r["url"], esc(title), h, esc(r["description"]), foot)
 
 
 def hero_chips(lang):
@@ -1744,6 +1766,9 @@ def build_article(lang, a):
 def build_resource(lang, r):
     s = STR[lang]
     body_html, _ = md(r["body"])
+    if "![" not in r["body"]:   # no hand-made diagram in this language: lead with art drawn from the sheet itself
+        fig = res_visual(r, lang, "hero-img cover", eager=True)
+        body_html = fig + body_html
     art = DATA[lang]["article"].get(r["id"])
     back = ('<p class="backlink"><a class="btn" href="%s">%s: %s</a></p>' % (art["url"], esc(s["back_guide"]), esc(art["title"]))) if art else ""
     crumbs = [(s["breadcrumb_home"], home_url(lang)), (s["nav_resources"], PREFIX[lang] + "/resources/"), (r["title"], r["url"])]

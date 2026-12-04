@@ -129,6 +129,7 @@ section.block>h2{margin-top:0}
 .paper i{display:flex;align-items:center;gap:6px;font-style:normal;font-weight:500;color:#44506f;margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .paper i::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid #0e7490;border-radius:2px}
 .rcard{--c:var(--free);position:relative;display:flex;flex-direction:column;gap:10px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:14px;transition:border-color .15s,transform .15s}
+.rcard .rthumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--bgd);border:1px solid var(--bd);border-radius:8px}.rcard.feat .rthumb{width:52%;align-self:center;flex:none}@media (max-width:760px){.rcard.feat .rthumb{width:100%}}
 .rcard:hover{border-color:color-mix(in srgb,var(--free) 50%,transparent);transform:translateY(-2px)}
 .rcard .paper{height:132px;overflow:hidden}
 .rcard h2,.rcard h3{font-size:.98rem;font-weight:650;margin:2px 0 0;letter-spacing:-.01em;line-height:1.3}
