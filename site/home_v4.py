@@ -200,10 +200,10 @@ def body(lang, g):
     picks = sorted(g["sorted_articles"](lang), key=lambda a: not a.get("video"))[:4]
     cards = []
     for a in picks:
-        cards.append('<div class="sc4">%s<a class="btn sm" href="%s" tabindex="-1" aria-hidden="true">%s</a></div>'
-                     % (g["card_article"](a, lang), a["url"], esc(t(lang, "see_guide"))))
-    tcards = ['<div class="sc4"><a class="tcard" data-cat="%s" href="%s/apps/%s/">%s<b>%s</b><p>%s</p></a><a class="btn sm" href="%s/apps/%s/" tabindex="-1" aria-hidden="true">%s</a></div>'
-              % (c, P, i, g["icon_svg"](TOOL_ICON.get(c, "tokens"), 40), esc(nm), esc(cd), P, i, esc(t(lang, "see_tool"))) for i, nm, c, cd in tools[:4]]
+        cards.append('<div class="sc4">%s<span class="btn sm" aria-hidden="true">%s</span></div>'
+                     % (g["card_article"](a, lang), esc(t(lang, "see_guide"))))
+    tcards = ['<div class="sc4"><a class="tcard" data-cat="%s" href="%s/apps/%s/">%s<b>%s</b><p>%s</p></a><span class="btn sm" aria-hidden="true">%s</span></div>'
+              % (c, P, i, g["icon_svg"](TOOL_ICON.get(c, "tokens"), 40), esc(nm), esc(cd), esc(t(lang, "see_tool"))) for i, nm, c, cd in tools[:4]]
     mixed = [x for pair in zip(cards, tcards) for x in pair] + cards[len(tcards):] + tcards[len(cards):]
     see = ('<section class="block rv alt4"><div class="shead"><h2 class="h4t">%s</h2><a href="%s">%s →</a></div><p class="sub">%s</p><div class="see4" tabindex="0" role="group" aria-label="%s">%s</div></section>'
            % (esc(t(lang, "see_title")), turl, esc(s["nav_tools"]), esc(t(lang, "see_sub")), esc(t(lang, "see_title")), "".join(mixed))) if mixed else ""
