@@ -2237,6 +2237,13 @@ def build_assets():
             if fn.endswith((".svg", ".png", ".webp")):
                 shutil.copy(os.path.join(rs, fn), os.path.join(OUT, "img", "resources", fn))
                 ALL_FILES.add("/img/resources/" + fn)
+    shots = os.path.join(ROOT, "static", "shots")   # real tool screenshots (tests/tool_shots.py) -> /img/shots/<lang>/
+    for r, _, fs in os.walk(shots):
+        for fn in fs:
+            rel = os.path.relpath(os.path.join(r, fn), shots).replace(os.sep, "/")
+            os.makedirs(os.path.dirname(os.path.join(OUT, "img", "shots", rel)), exist_ok=True)
+            shutil.copy(os.path.join(r, fn), os.path.join(OUT, "img", "shots", rel))
+            ALL_FILES.add("/img/shots/" + rel)
     logo = os.path.join(REPO, "brand", "logo")
     try:
         from PIL import Image

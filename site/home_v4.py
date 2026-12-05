@@ -111,6 +111,77 @@ def hot_section(lang, g, arts, turl):
     return html, js
 
 
+SHOTS = os.path.join(HERE, "static", "shots")   # real tool screenshots (tests/tool_shots.py, CI), per language; copied to /img/shots/
+
+
+def shot(lang, tool, alt, eager=False):
+    if not os.path.exists(os.path.join(SHOTS, lang, tool + ".webp")):
+        return ""
+    return '<img class="shot" src="/img/shots/%s/%s.webp" width="720" height="450" alt="%s" %s decoding="async">' % (lang, tool, alt, 'fetchpriority="low"' if eager else 'loading="lazy"')
+
+
+def cat_names(lang, g):
+    BA = g.get("_BA")
+    if BA and lang in BA.BUNDLES:
+        return BA.BUNDLES[lang]["common"]
+    with open(os.path.join(HERE, "apps", "i18n", lang + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def showcase(lang, g, tools):
+    """product frame + chip row + pausable marquee of tool names; and the filterable tool grid."""
+    if not tools:
+        return "", "", ""
+    esc, P, s = g["esc"], g["PREFIX"][lang], g["STR"][lang]
+    meta = {x["id"]: x for x in REG["tools"]}
+    url = lambda i: "%s/apps/%s/" % (P, i)
+    ico = lambda c: g["icon_svg"](TOOL_ICON.get(c, "tokens"), 20)
+    lead = next((x for x in tools if shot(lang, x[0], "")), None)
+    frame = ('<figure class="frame"><a href="%s"><span class="fbar" aria-hidden="true"><i></i><i></i><i></i></span>%s</a><figcaption>%s</figcaption></figure>'
+             % (url(lead[0]), shot(lang, lead[0], esc(lead[1]), True), esc(lead[1]))) if lead else ""
+    chips = '<nav class="tchips" aria-label="%s">%s</nav>' % (esc(t(lang, "g_tools")), "".join(
+        '<a data-cat="%s" href="%s">%s%s</a>' % (c, url(i), ico(c), esc(n)) for i, n, c, _ in tools[:8]))
+    items = "".join("<li>%s</li>" % esc(n) for _, n, _, _ in tools[8:] or tools)
+    mq = ('<div class="mq"><div class="mqv"><ul>%s</ul><ul aria-hidden="true">%s</ul></div><button type="button" class="mqb" aria-pressed="false" aria-label="%s" title="%s">%s</button></div>'
+          % (items, items, esc(t(lang, "mq_pause")), esc(t(lang, "mq_pause")), SVG % (16, 16, '<path d="M9 5v14M15 5v14"/>')))
+    ui = cat_names(lang, g)
+    cats = []
+    for x in tools:
+        if x[2] not in cats:
+            cats.append(x[2])
+    tabs = "".join('<button type="button" data-c="%s" aria-pressed="%s">%s <b>%d</b></button>'
+                   % (c, "false" if c else "true", esc(ui["d_cat_" + c] if c else s["tab_all"]), sum(1 for x in tools if not c or x[2] == c)) for c in [""] + cats)
+    cards = []
+    for n, (i, nm, c, cd) in enumerate(tools):
+        img = shot(lang, i, "")
+        new = '<span class="tnew">%s</span>' % esc(t(lang, "pill_new")) if meta[i].get("status") == "new" else ""
+        cards.append('<li data-c="%s" data-cat="%s" class="%s">%s%s<span class="tgi">%s</span><a href="%s">%s</a><p>%s</p></li>'
+                     % (c, c, "ws" if img else "", img, new, ico(c), url(i), esc(nm), esc(cd)))
+    title = esc(t(lang, "tk_title")).replace(esc(t(lang, "tk_hl")), "<em>%s</em>" % esc(t(lang, "tk_hl")), 1)
+    grid = ('<section class="block rv tk"><p class="eyebrow">%s</p><div class="shead"><h2 class="h4t">%s</h2><a href="%s">%s →</a></div>'
+            '<div class="tktabs" role="group" aria-label="%s">%s</div>'
+            '<div class="tkq">%s<label class="vh" for="tkq">%s</label><input id="tkq" type="search" placeholder="%s" autocomplete="off"></div>'
+            '<ul class="tkgrid">%s</ul><p class="tkno" role="status" hidden>%s</p></section>'
+            % (esc(t(lang, "tools_title")), title, g["tools_url"](lang), esc(s["nav_tools"]), esc(t(lang, "tools_title")), tabs,
+               ic("search"), esc(t(lang, "tk_filter")), esc(t(lang, "tk_filter")), "".join(cards), esc(t(lang, "tk_none"))))
+    return frame + chips + mq, grid, SHOW_JS
+
+
+SHOW_JS = ("(function(){var m=document.querySelector('.mqb');if(m)m.addEventListener('click',function(){var p=m.getAttribute('aria-pressed')!=='true';m.setAttribute('aria-pressed',p);m.parentNode.classList.toggle('stop',p)});"
+           "var q=document.getElementById('tkq');if(!q)return;var b=[].slice.call(document.querySelectorAll('.tktabs button')),l=[].slice.call(document.querySelectorAll('.tkgrid li')),n=document.querySelector('.tkno'),c='';"
+           "function f(){var v=q.value.trim().toLowerCase(),k=0;l.forEach(function(x){var on=(!c||x.getAttribute('data-c')===c)&&(!v||x.textContent.toLowerCase().indexOf(v)>-1);x.hidden=!on;if(on)k++});n.hidden=k>0}"
+           "q.addEventListener('input',f);b.forEach(function(x){x.addEventListener('click',function(){c=x.getAttribute('data-c');b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});f()})})})();"
+           "(function(){var e=[].slice.call(document.querySelectorAll('.only b'));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;"
+           "var o=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target;o.unobserve(el);var s=el.textContent,m=s.match(/\\d+/);if(!m)return;var to=+m[0],t0=null;"
+           "requestAnimationFrame(function step(ts){t0=t0||ts;var p=Math.min(1,(ts-t0)/900);el.textContent=s.replace(m[0],Math.round(to*p));if(p<1)requestAnimationFrame(step)})})},{threshold:.6});e.forEach(function(x){o.observe(x)})})();")
+
+
+def faq(lang, g):
+    esc = g["esc"]
+    return ('<section class="block rv faq4"><h2 class="h4t">%s</h2>%s</section>'
+            % (esc(t(lang, "faq_title")), "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(t(lang, "q%d" % n)), esc(t(lang, "a%d" % n))) for n in (1, 2, 3, 4))))
+
+
 def has_audio(lang, a):
     return os.path.exists(os.path.join(HERE, "listen_audio", lang, a["slug"] + ".json"))
 
@@ -202,11 +273,9 @@ def body(lang, g):
     for a in picks:
         cards.append('<div class="sc4">%s<span class="btn sm" aria-hidden="true">%s</span></div>'
                      % (g["card_article"](a, lang), esc(t(lang, "see_guide"))))
-    tcards = ['<div class="sc4"><a class="tcard" data-cat="%s" href="%s/apps/%s/">%s<b>%s</b><p>%s</p></a><span class="btn sm" aria-hidden="true">%s</span></div>'
-              % (c, P, i, g["icon_svg"](TOOL_ICON.get(c, "tokens"), 40), esc(nm), esc(cd), esc(t(lang, "see_tool"))) for i, nm, c, cd in tools[:4]]
-    mixed = [x for pair in zip(cards, tcards) for x in pair] + cards[len(tcards):] + tcards[len(cards):]
+    mixed = cards
     see = ('<section class="block rv alt4"><div class="shead"><h2 class="h4t">%s</h2><a href="%s">%s →</a></div><p class="sub">%s</p><div class="see4" tabindex="0" role="group" aria-label="%s">%s</div></section>'
-           % (esc(t(lang, "see_title")), turl, esc(s["nav_tools"]), esc(t(lang, "see_sub")), esc(t(lang, "see_title")), "".join(mixed))) if mixed else ""
+           % (esc(t(lang, "see_title")), P + "/guides/", esc(s["all_guides"]), esc(t(lang, "see_sub")), esc(t(lang, "see_title")), "".join(mixed))) if mixed else ""
     how = ('<section class="block rv"><h2 class="h4t">%s</h2><ol class="how4">%s</ol></section>'
            % (esc(t(lang, "how_title")), "".join('<li><span aria-hidden="true">%d</span><b>%s</b><p>%s</p></li>' % (n, esc(t(lang, "how%d" % n)), esc(t(lang, "how%dd" % n))) for n in (1, 2, 3))))
     hot, hot_js = hot_section(lang, g, arts, turl)
@@ -236,4 +305,5 @@ def body(lang, g):
           "document.getElementById(y.getAttribute('aria-controls')).hidden=!on})};b.forEach(function(x){x.addEventListener('click',function(){sel(x)})});sel(b[0])}"
           "var ib=document.querySelector('.inst4');if(ib){addEventListener('beforeinstallprompt',function(){ib.hidden=false});"
           "ib.addEventListener('click',function(){var h=document.querySelector('header .install');if(h)h.click();ib.hidden=true})}})();") + hot_js
-    return hero + see + how + only + path + hot + new + hubs + trust + app, js
+    show, grid, show_js = showcase(lang, g, tools)
+    return hero + show + only + grid + see + how + path + hot + new + hubs + trust + faq(lang, g) + app, js + show_js
