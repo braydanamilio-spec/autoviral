@@ -1,0 +1,262 @@
+{
+ "outro": {
+  "takeaway": "Suara bukan bukti.",
+  "action": "Buat kata sandi keluarga.",
+  "next": "Email yang memerintah AI"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 11",
+ "title": "Suara minta uang itu: asli?",
+ "steps": [
+  "TELEPON",
+  "CARA",
+  "TANDA",
+  "STOP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 telepon:",
+    "anak butuh uang?"
+   ],
+   "say": "1 telepon: anak Anda butuh uang. Asli?",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TUNGGU",
+   "sub": "suara bukan bukti",
+   "say": "Tunggu. Suara akrab bukanlah bukti.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Cukup klip pendek dan perangkat peniru suara.",
+   "sub": "Menurut peringatan FTC",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "CARA KERJANYA",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "klip suara diunggah daring"
+     },
+     {
+      "out": "→ perangkat → telepon palsu"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3 DETIK",
+   "label": "sampel suara di studi 2023",
+   "sub": "Hasil lab",
+   "say": "Satu studi hanya perlu sampel 3 detik.",
+   "src": "https://arxiv.org/abs/2301.02111"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "BISA TERDENGAR BEDANYA?",
+   "sub": "Jangan andalkan telinga",
+   "say": "Bisakah Anda membedakannya lewat telinga?",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "IDENTIK",
+   "label": "suara tiruan bisa terdengar mirip",
+   "sub": "Peringatan FBI, 2026",
+   "say": "Menurut FBI, suaranya bisa hampir identik.",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tandanya: desakan, rahasia, pembayaran yang sulit ditarik.",
+   "sub": "Berhenti jika terlihat",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "TANDA: DESAKAN",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "\"Kirim sekarang!\""
+     },
+     {
+      "out": "\"Jangan bilang siapa pun.\""
+     },
+     {
+      "out": "kripto, kartu hadiah"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LANGKAH",
+   "items": [
+    "Tutup telepon",
+    "Hubungi nomor tersimpan",
+    "Tanyakan sandi"
+   ],
+   "sub": "Langkah 1",
+   "say": "Langkah satu: tutup teleponnya.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Jebakannya: menghubungi nomor pemberian si penelepon.",
+   "sub": "Pakai kontak Anda sendiri",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "NOMOR YANG MANA?",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "nomor dari mereka: jangan"
+     },
+     {
+      "out": "nomor tersimpan: ya"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LANGKAH",
+   "items": [
+    "Tutup telepon",
+    "Hubungi nomor tersimpan",
+    "Tanyakan sandi"
+   ],
+   "sub": "Langkah 2",
+   "say": "Langkah dua: telepon nomor yang tersimpan.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LANGKAH",
+   "items": [
+    "Tutup telepon",
+    "Hubungi nomor tersimpan",
+    "Tanyakan sandi"
+   ],
+   "sub": "Langkah 3",
+   "say": "Langkah tiga: tanyakan kata sandi keluarga.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Tak diangkat? Coba kerabat lain. Jangan bayar.",
+   "sub": "Mengikuti saran FTC",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "TAK DIANGKAT",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "telepon kerabat lain"
+     },
+     {
+      "out": "atau salah satu temannya"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Suara bukan bukti",
+    "Hubungi nomor tersimpan",
+    "Pakai kata sandi"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: tutup, telepon balik, lalu tanyakan.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Buat kata sandi keluarga",
+   "sub": "Berikutnya: email ke AI",
+   "say": "Jadi 1 telepon minta uang belum tentu anak Anda. Coba ini: buat kata sandi rahasia.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "analysis",
+  "pitfalls"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "verified": "2026-12-05",
+   "claim": "Klip pendek plus program peniru; telepon nomor yang dikenal; kawat, kripto, kartu hadiah adalah tanda bahaya"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+   "verified": "2026-12-05",
+   "claim": "PSA Des 2024: suara kerabat ditiru, akses rekening; kata sandi; batasi suara daring"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+   "verified": "2026-12-05",
+   "claim": "PSA Mei 2025: verifikasi nomor sendiri, jangan bagikan kode 2FA"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "verified": "2026-12-05",
+   "claim": "PSA Jul 2026: suara tiruan hampir identik; penipu berkedok pemulihan dana"
+  },
+  {
+   "url": "https://arxiv.org/abs/2301.02111",
+   "verified": "2026-12-05",
+   "claim": "Makalah 2023: sintesis dari sampel 3 detik"
+  },
+  {
+   "url": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html",
+   "verified": "2026-12-05",
+   "claim": "Tanda panggilan video palsu"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

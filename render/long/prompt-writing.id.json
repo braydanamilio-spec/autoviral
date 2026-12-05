@@ -1,0 +1,769 @@
+{
+ "outro": {
+  "takeaway": "Sebutkan tugas, alasan, dan format.",
+  "action": "Uji prompt Anda pada 5 masukan.",
+  "next": "Telepon penipu bersuara tiruan"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 9",
+ "title": "Menulis prompt yang berhasil: satu kerangka dan satu tes",
+ "thumb": {
+  "line1": "PROMPT:",
+  "line2": "KENAPA GAGAL?",
+  "badge": "?",
+  "tag": "TULIS DAN UJI"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "1 prompt kabur, 3 kali ditulis ulang, masih salah? Di akhir video, Anda punya kerangka prompt dan cara mengujinya.",
+     "lines": [
+      "1 PROMPT KABUR",
+      "3 KALI DIUBAH, MASIH SALAH?"
+     ],
+     "tag": "PROMPT YANG BISA DIUJI",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Ini ilustrasi. Prompt yang kabur hanya meminta tulisan tentang obral kita. Prompt yang jelas menyebut pembaca, panjang, nada, dan tindakan.",
+     "title": "KABUR ATAU JELAS",
+     "left": {
+      "title": "Kabur",
+      "items": [
+       "Tulis tentang obral kita",
+       "Model harus menebak"
+      ]
+     },
+     "right": {
+      "title": "Jelas",
+      "items": [
+       "Pembaca: pembeli lama",
+       "3 kalimat, ramah",
+       "Ajak mereka mengeklik"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "kabur",
+      "jelas"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "Katakan keinginan Anda",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Panduan dari salah satu pembuat model menyarankan: perlakukan model seperti karyawan baru yang cemerlang tetapi belum tahu norma Anda.",
+     "tag": "DARI PANDUAN RESMI",
+     "text": "Cemerlang tapi baru: belum tahu norma Anda.",
+     "beats": [
+      "karyawan",
+      "norma"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "stat",
+     "say": "Tes mereka sederhana. Tunjukkan prompt itu kepada 1 rekan yang minim konteks. Jika ia bingung, model juga akan bingung.",
+     "value": "1 REKAN",
+     "label": "bisa ia ikuti? baru kirimkan",
+     "beats": [
+      "1",
+      "bingung"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "Apa artinya spesifik? Sebutkan format keluaran, sebutkan batasannya, dan beri nomor pada langkah jika urutan atau kelengkapan penting.",
+     "title": "SPESIFIK ARTINYA",
+     "items": [
+      "Format keluaran",
+      "Batasannya",
+      "Langkah bernomor",
+      "Saat urutan penting"
+     ],
+     "beats": [
+      "format",
+      "batasannya",
+      "nomor"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Kalau ingin lebih, mintalah. Panduan itu membandingkan permintaan dasbor biasa dengan permintaan fitur dan interaksi relevan sebanyak mungkin.",
+     "title": "MINTA LEBIH",
+     "left": {
+      "title": "Singkat",
+      "items": [
+       "Buat dasbor analitik"
+      ]
+     },
+     "right": {
+      "title": "Lebih lengkap",
+      "items": [
+       "Buat dasbornya",
+       "Banyak fitur relevan",
+       "Lampaui hal dasar"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "dasbor",
+      "fitur"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Tambahkan alasannya, bukan hanya aturan. Daripada melarang elipsis, katakan bahwa jawabannya akan dibacakan oleh mesin suara.",
+     "title": "BERI ALASANNYA",
+     "left": {
+      "title": "Hanya aturan",
+      "items": [
+       "JANGAN pakai elipsis"
+      ]
+     },
+     "right": {
+      "title": "Dengan alasan",
+      "items": [
+       "Akan dibacakan",
+       "Elipsis tak bisa dibunyikan"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "aturan",
+      "mesin suara"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "Katakan apa yang harus dilakukan, bukan yang dilarang. Daripada melarang markdown, mintalah paragraf prosa yang mengalir lancar.",
+     "tag": "KATAKAN YANG HARUS DILAKUKAN",
+     "text": "Tulis dalam paragraf prosa yang mengalir lancar.",
+     "beats": [
+      "Daripada",
+      "prosa"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Ilustrasi untuk 1 email permintaan maaf. Sebutkan siapa penerimanya, apa yang terjadi, apa tawaran Anda, dan panjangnya paling banyak 5 kalimat.",
+     "title": "VERSI TULIS ULANG",
+     "nodes": [
+      "Pembaca",
+      "Kejadian",
+      "Tawaran",
+      "Panjang"
+     ],
+     "caption": "Detail karangan untuk ilustrasi",
+     "beats": [
+      "siapa",
+      "terjadi",
+      "tawaran",
+      "5"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Pembaca: pelanggan, pesanan telat"
+       },
+       {
+        "out": "Kejadian: telat 3 hari"
+       },
+       {
+        "out": "Tawaran: ongkir gratis berikutnya"
+       },
+       {
+        "out": "Maksimal 5 kalimat, tulus"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "Contoh dan struktur",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Contoh adalah salah satu cara paling andal untuk mengarahkan keluaran. Panduan itu menyarankan menyertakan 3 sampai 5 contoh.",
+     "value": "3 SAMPAI 5",
+     "label": "jumlah contoh yang disarankan panduan",
+     "beats": [
+      "Contoh",
+      "3"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "Contoh yang baik harus relevan dengan tugas nyata, beragam agar mencakup kasus tepi, dan dibungkus agar tidak tercampur dengan instruksi.",
+     "title": "CONTOH YANG BAIK",
+     "items": [
+      "Relevan",
+      "Beragam, ada kasus tepi",
+      "Dibungkus dengan tag"
+     ],
+     "beats": [
+      "relevan",
+      "beragam",
+      "dibungkus"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Jebakan umum: semua contoh mirip. Model bisa menangkap pola yang tidak pernah Anda maksud, misalnya panjang tulisan atau kalimat pembuka.",
+     "title": "JEBAKAN CONTOH",
+     "left": {
+      "title": "3 contoh serupa",
+      "items": [
+       "Panjang sama",
+       "Pembuka sama"
+      ]
+     },
+     "right": {
+      "title": "3 contoh beragam",
+      "items": [
+       "Kasus normal",
+       "Kasus sulit",
+       "Data hilang"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "mirip",
+      "pembuka"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Pakai tag untuk memisahkan bagian. Instruksi di satu tag, konteks di tag lain, masukan di tag ketiga. Beri nama yang jelas dan konsisten.",
+     "title": "KERANGKA PROMPT",
+     "nodes": [
+      "Instruksi",
+      "Konteks",
+      "Masukan"
+     ],
+     "caption": "Salin kerangkanya, lalu isi",
+     "beats": [
+      "tag",
+      "konteks",
+      "masukan"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "<instructions> … </instructions>"
+       },
+       {
+        "out": "<context> … </context>"
+       },
+       {
+        "out": "<examples> … </examples>"
+       },
+       {
+        "out": "<input> data Anda </input>"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "Bahkan 1 kalimat tentang peran sudah membawa perbedaan. Contoh dari panduan: Anda asisten pemrograman yang ahli di Python.",
+     "tag": "BERI PERAN",
+     "text": "Anda asisten pemrograman yang ahli di Python.",
+     "beats": [
+      "peran",
+      "Python"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "flow",
+     "say": "Saat hasilnya salah, jangan sekadar menambah kata. Cari yang kurang: tugasnya, konteksnya, atau contohnya. Perbaiki bagian itu.",
+     "title": "CARI CELAHNYA",
+     "nodes": [
+      "Tugas tak jelas?",
+      "Konteks kurang?",
+      "Contoh belum ada?"
+     ],
+     "caption": "Daftar periksa buatan kami",
+     "beats": [
+      "tugasnya",
+      "konteksnya",
+      "contohnya"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Ubah 1 hal setiap kali. Jika peran, contoh, dan format diubah sekaligus, Anda tidak tahu perubahan mana yang membantu.",
+     "title": "SATU PERUBAHAN SEKALI",
+     "left": {
+      "title": "Sekaligus",
+      "items": [
+       "Peran",
+       "Contoh",
+       "Format",
+       "Sebab tak diketahui"
+      ]
+     },
+     "right": {
+      "title": "Satu perubahan",
+      "items": [
+       "Uji masukan yang sama",
+       "Bandingkan versi lama"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "sekaligus",
+      "membantu"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: dokumen panjang",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Untuk masukan panjang, sekitar 20 ribu token ke atas, taruh dokumen di bagian atas, lalu pertanyaan dan instruksi Anda sesudahnya.",
+     "title": "URUTAN MASUKAN PANJANG",
+     "nodes": [
+      "Dokumen panjang",
+      "Instruksi, contoh",
+      "Pertanyaan terakhir"
+     ],
+     "caption": "Sekitar 20.000 token ke atas",
+     "beats": [
+      "atas",
+      "pertanyaan",
+      "sesudahnya"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Vendor itu menyatakan pertanyaan di bagian akhir bisa menaikkan kualitas hingga 30 persen dalam tes mereka. Itu angka mereka sendiri.",
+     "value": "HINGGA 30%",
+     "label": "angka vendor sendiri, bukan independen",
+     "beats": [
+      "30",
+      "sendiri"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Sebuah studi terpisah tahun 2023 menemukan model sering bekerja paling baik jika informasinya ada di awal atau akhir konteks.",
+     "tag": "STUDI TAHUN 2023",
+     "text": "Awal dan akhir lebih terpakai daripada tengah.",
+     "beats": [
+      "awal",
+      "akhir"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Studi itu mengukur model pada masanya. Jangan anggap sebagai hukum bagi semua model sekarang. Ujilah pada tugas Anda sendiri.",
+     "title": "BATAS DATANYA",
+     "left": {
+      "title": "Jangan anggap",
+      "items": [
+       "Semua model begitu",
+       "Berlaku selamanya"
+      ]
+     },
+     "right": {
+      "title": "Lakukan ini",
+      "items": [
+       "Coba kedua urutan",
+       "Bandingkan di tugas nyata"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "model",
+      "Ujilah"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Saran lain: minta model mengutip dulu bagian yang relevan, baru menjawab. Ini membantunya fokus dan mengabaikan sisa dokumen.",
+     "title": "KUTIP DULU",
+     "nodes": [
+      "Kutip",
+      "Pakai kutipan",
+      "Jawab"
+     ],
+     "caption": "Cocokkan kutipan dengan aslinya",
+     "beats": [
+      "mengutip",
+      "menjawab"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. Kutip bagian relevan"
+       },
+       {
+        "out": "   <quotes> … </quotes>"
+       },
+       {
+        "out": "2. Jawab dari kutipan itu"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Uji sebelum percaya",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Vendor kedua menyarankan membuat tes yang mengukur perilaku prompt, dan menjalankan pemeriksaan sebelum mengubah prompt di produksi.",
+     "title": "PERLAKUKAN SEPERTI KODE",
+     "items": [
+      "Simpan contoh masukan",
+      "Ukur hasilnya",
+      "Periksa sebelum mengubah",
+      "Simpan versi lama"
+     ],
+     "beats": [
+      "tes",
+      "mengukur",
+      "mengubah"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "v": "stat",
+     "say": "Contoh asumsi: 5 masukan dikali 2 versi prompt sama dengan 10 kali jalan. Cukup kecil untuk dikerjakan hari ini, cukup untuk melihat beda kasar.",
+     "value": "5 × 2 = 10",
+     "label": "asumsi: jalan untuk satu perbandingan",
+     "beats": [
+      "5",
+      "2",
+      "10"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "v": "points",
+     "say": "Nilai tiap hasil dengan 4 pertanyaan, sebagai contoh: tugasnya benar, formatnya benar, tak ada yang dikarang, dan panjangnya sesuai permintaan.",
+     "title": "KARTU NILAI 4 TANYA",
+     "items": [
+      "Tugasnya benar?",
+      "Formatnya benar?",
+      "Ada yang dikarang?",
+      "Panjangnya pas?"
+     ],
+     "beats": [
+      "tugasnya",
+      "formatnya",
+      "dikarang",
+      "panjangnya"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Ilustrasi lembar nilai. Versi A lulus 12 dari 20 pemeriksaan, versi B lulus 17 dari 20. Pilih B, tetapi baca 3 yang gagal.",
+     "title": "BANDINGKAN VERSI",
+     "nodes": [
+      "5 masukan",
+      "4 pemeriksaan",
+      "20 hasil"
+     ],
+     "caption": "Angka karangan, bukan pengukuran",
+     "beats": [
+      "12",
+      "17",
+      "3"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A: 12/20 lulus"
+       },
+       {
+        "out": "B: 17/20 lulus"
+       },
+       {
+        "out": "Tinjau 3 kegagalan B"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Vendor yang sama menyarankan pinning, yaitu mengunci snapshot model tertentu di produksi. Ketika model berubah, uji lagi prompt lama.",
+     "tag": "KUNCI VERSINYA",
+     "text": "Model baru? Uji ulang prompt Anda.",
+     "beats": [
+      "pinning",
+      "berubah"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Pilih 5 masukan dengan cermat: 2 kasus normal, 1 yang sangat panjang, 1 dengan informasi hilang, dan 1 yang sengaja di luar topik.",
+     "title": "5 MASUKAN UNTUK DISIMPAN",
+     "nodes": [
+      "2 normal",
+      "1 panjang",
+      "1 hilang",
+      "1 luar topik"
+     ],
+     "caption": "Sekadar saran, silakan sesuaikan",
+     "beats": [
+      "normal",
+      "panjang",
+      "hilang",
+      "luar"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1–2: kasus normal"
+       },
+       {
+        "out": "3: sangat panjang"
+       },
+       {
+        "out": "4: fakta hilang"
+       },
+       {
+        "out": "5: di luar topik"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Panduan pertama juga menyebut cek mandiri menangkap galat di matematika dan kode. Namun sebagian model baru sudah memverifikasi, jadi memintanya lagi hanya menambah biaya.",
+     "title": "CEK MANDIRI: KAPAN",
+     "left": {
+      "title": "Layak dicoba",
+      "items": [
+       "Matematika",
+       "Kode",
+       "Verifikasi sesuai kriteria"
+      ]
+     },
+     "right": {
+      "title": "Waspadai",
+      "items": [
+       "Model sudah memeriksa",
+       "Jeda tambahan",
+       "Ukur sebelum dipakai"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "matematika",
+      "memverifikasi"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Saat perlu cara lain",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Untuk koreksi mandiri, rantai yang umum adalah: tulis draf, minta model meninjaunya sesuai kriteria, lalu sempurnakan dari tinjauan itu.",
+     "title": "DRAF → TINJAU → PERBAIKI",
+     "nodes": [
+      "Tulis draf",
+      "Tinjau sesuai kriteria",
+      "Sempurnakan"
+     ],
+     "caption": "Langkah terpisah bisa diperiksa satu-satu",
+     "beats": [
+      "draf",
+      "meninjaunya",
+      "sempurnakan"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Jangan berteriak dengan huruf kapital. Panduan itu mencatat sebagian model baru bisa bereaksi berlebihan terhadap kata yang agresif. Tulislah dengan wajar.",
+     "title": "TURUNKAN NADANYA",
+     "left": {
+      "title": "Terlalu keras",
+      "items": [
+       "KRITIS: WAJIB",
+       "Bisa kebablasan"
+      ]
+     },
+     "right": {
+      "title": "Wajar",
+      "items": [
+       "Pakai alat ini saat…",
+       "Syarat yang jelas"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "kapital",
+      "wajar"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "Susunan kata tidak bisa memperbaiki semuanya. Data kurang? Berikan dokumennya. Butuh hitungan pasti? Pakai alat. Berisiko tinggi? Biar manusia memeriksa.",
+     "title": "SAAT KATA TAK CUKUP",
+     "items": [
+      "Tanpa data: beri dokumen",
+      "Hitungan pasti: pakai alat",
+      "Risiko tinggi: cek manusia"
+     ],
+     "beats": [
+      "Data",
+      "alat",
+      "manusia"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Buat catatan kecil untuk prompt Anda. Tiap baris berisi tanggal, perubahan, skor, dan apa yang masih gagal. Lain kali, Anda tak perlu menebak.",
+     "title": "CATATAN PROMPT",
+     "items": [
+      "Tanggal",
+      "Perubahan",
+      "Skor",
+      "Masih gagal"
+     ],
+     "beats": [
+      "tanggal",
+      "perubahan",
+      "skor",
+      "gagal"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ringkasnya. Sebutkan tugas dan alasannya. Beri contoh yang beragam dan pisahkan bagian dengan tag. Lalu uji pada masukan yang sama.",
+     "title": "RINGKASAN",
+     "nodes": [
+      "Tugas + alasan",
+      "Contoh + tag",
+      "Uji dan nilai"
+     ],
+     "caption": "Jelas dulu, cerdik belakangan",
+     "beats": [
+      "tugas",
+      "contoh",
+      "uji"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "Jadi, apakah 1 prompt kabur tadi sudah beres? Coba sekarang: tulis ulang dengan pembaca, format, dan alasan, lalu jalankan pada 5 masukan.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Sebut pembacanya",
+      "Nyatakan formatnya",
+      "Beri alasannya",
+      "Uji 5 masukan"
+     ],
+     "beats": [
+      "pembaca",
+      "format",
+      "alasan",
+      "5"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Kejelasan; tes rekan kerja; alasan; 3-5 contoh; tag XML; peran; data panjang di awal, hingga 30%; kutipan sebagai dasar; rantai koreksi mandiri; kata yang lebih lunak"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Buat evaluasi prompt; periksa sebelum mengubah; kunci snapshot model"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "Kinerja sering tertinggi jika informasi ada di awal atau akhir konteks (2023)"
+  }
+ ],
+ "native_review": false
+}

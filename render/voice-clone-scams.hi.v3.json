@@ -1,0 +1,262 @@
+{
+ "outro": {
+  "takeaway": "आवाज़ सबूत नहीं।",
+  "action": "परिवार का गुप्त शब्द तय करें।",
+  "next": "AI को हुक्म देते ईमेल"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 11",
+ "title": "पैसे माँगती वह आवाज़: असली?",
+ "steps": [
+  "कॉल",
+  "तरीक़ा",
+  "निशानी",
+  "रोकें"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 कॉल:",
+    "बच्चे को पैसे चाहिए?"
+   ],
+   "say": "1 कॉल: बच्चे को पैसे चाहिए। असली?",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "रुकिए",
+   "sub": "आवाज़ सबूत नहीं",
+   "say": "रुकिए। पहचानी आवाज़ सबूत नहीं है।",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "बस एक छोटी क्लिप और नकल वाला सॉफ़्टवेयर।",
+   "sub": "FTC की चेतावनी के अनुसार",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "यह कैसे होता है",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "ऑनलाइन डली आवाज़ क्लिप"
+     },
+     {
+      "out": "-> सॉफ़्टवेयर -> नकली कॉल"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3 सेकंड",
+   "label": "2023 के अध्ययन का नमूना",
+   "sub": "प्रयोगशाला का नतीजा",
+   "say": "एक अध्ययन को 3 सेकंड का नमूना काफ़ी था।",
+   "src": "https://arxiv.org/abs/2301.02111"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "सुनकर पहचान लेंगे?",
+   "sub": "कानों के भरोसे न रहें",
+   "say": "क्या सुनकर पहचान पाएँगे?",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "एक जैसी",
+   "label": "नकली आवाज़ लगभग असली लग सकती है",
+   "sub": "FBI की चेतावनी, 2026",
+   "say": "FBI के अनुसार वे लगभग एक जैसी लग सकती हैं।",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "निशानियाँ: जल्दबाज़ी, गोपनीयता, वापस न होने वाला भुगतान।",
+   "sub": "दिखे तो रुकें",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "निशानी: जल्दबाज़ी",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "\"अभी भेजो!\""
+     },
+     {
+      "out": "\"किसी को मत बताना।\""
+     },
+     {
+      "out": "क्रिप्टो, गिफ़्ट कार्ड"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 कदम",
+   "items": [
+    "फ़ोन काटें",
+    "सेव नंबर पर कॉल",
+    "गुप्त शब्द पूछें"
+   ],
+   "sub": "कदम 1",
+   "say": "पहला कदम: फ़ोन काट दें।",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "जाल: कॉलर का दिया नंबर मिलाना।",
+   "sub": "अपने सेव संपर्क इस्तेमाल करें",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "कौन-सा नंबर?",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "उनका दिया नंबर: नहीं"
+     },
+     {
+      "out": "आपका सेव नंबर: हाँ"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 कदम",
+   "items": [
+    "फ़ोन काटें",
+    "सेव नंबर पर कॉल",
+    "गुप्त शब्द पूछें"
+   ],
+   "sub": "कदम 2",
+   "say": "दूसरा कदम: सेव नंबर पर कॉल करें।",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 कदम",
+   "items": [
+    "फ़ोन काटें",
+    "सेव नंबर पर कॉल",
+    "गुप्त शब्द पूछें"
+   ],
+   "sub": "कदम 3",
+   "say": "तीसरा कदम: परिवार का गुप्त शब्द पूछें।",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "जवाब नहीं? दूसरे रिश्तेदार से पूछें। पैसे न दें।",
+   "sub": "FTC की सलाह पर",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "जवाब न मिले",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "दूसरे रिश्तेदार को कॉल"
+     },
+     {
+      "out": "या उनके किसी दोस्त को"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "आवाज़ सबूत नहीं",
+    "सेव नंबर पर कॉल",
+    "गुप्त शब्द रखें"
+   ],
+   "sub": "सार",
+   "say": "संक्षेप में: फ़ोन काटें, वापस कॉल करें, फिर पूछें।",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "परिवार का गुप्त शब्द तय करें",
+   "sub": "अगला: AI को हुक्म देते ईमेल",
+   "say": "तो पैसे माँगता 1 कॉल शायद आपका बच्चा न हो। अभी करें: एक गुप्त शब्द तय करें।",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "analysis",
+  "pitfalls"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "verified": "2026-12-05",
+   "claim": "छोटी क्लिप और नकल वाला प्रोग्राम; पता नंबर पर कॉल; वायर, क्रिप्टो, गिफ़्ट कार्ड ख़तरे की निशानी"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+   "verified": "2026-12-05",
+   "claim": "दिसंबर 2024 PSA: रिश्तेदारों की नकली आवाज़, खाते तक पहुँच; गुप्त शब्द; ऑनलाइन आवाज़ सीमित करें"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+   "verified": "2026-12-05",
+   "claim": "मई 2025 PSA: नंबर खुद जाँचें, 2FA कोड कभी साझा न करें"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "verified": "2026-12-05",
+   "claim": "जुलाई 2026 PSA: नकली आवाज़ें लगभग एक जैसी; पैसा वापसी के बहरूपिए"
+  },
+  {
+   "url": "https://arxiv.org/abs/2301.02111",
+   "verified": "2026-12-05",
+   "claim": "2023 का शोधपत्र: 3 सेकंड के नमूने से आवाज़"
+  },
+  {
+   "url": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html",
+   "verified": "2026-12-05",
+   "claim": "नकली वीडियो कॉल की निशानियाँ"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

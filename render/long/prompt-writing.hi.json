@@ -1,0 +1,769 @@
+{
+ "outro": {
+  "takeaway": "काम, वजह और फ़ॉर्मेट बताएँ।",
+  "action": "अपना प्रॉम्प्ट 5 इनपुट पर परखें।",
+  "next": "नकली आवाज़ वाले ठगी कॉल"
+ },
+ "lang": "hi",
+ "tts": "auto",
+ "series": "AI क़दम-दर-क़दम",
+ "ep": "लंबा वीडियो 9",
+ "title": "कारगर प्रॉम्प्ट लिखना: एक ढाँचा और एक परीक्षण",
+ "thumb": {
+  "line1": "प्रॉम्प्ट:",
+  "line2": "फ़ेल क्यों?",
+  "badge": "?",
+  "tag": "लिखें और परखें"
+ },
+ "chapters": [
+  {
+   "title": "परिचय",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "1 अस्पष्ट प्रॉम्प्ट, 3 बार बदला, फिर भी गलत? वीडियो के अंत तक आपके पास प्रॉम्प्ट का एक ढाँचा और उसे परखने का तरीका होगा।",
+     "lines": [
+      "1 अस्पष्ट प्रॉम्प्ट",
+      "3 बार बदला, फिर भी गलत?"
+     ],
+     "tag": "जाँचे जा सकने वाले प्रॉम्प्ट",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "यह एक उदाहरण है। अस्पष्ट प्रॉम्प्ट बस हमारी सेल पर लिखने को कहता है। साफ़ प्रॉम्प्ट पाठक, लंबाई, लहजा और अपेक्षित कदम बताता है।",
+     "title": "अस्पष्ट या साफ़",
+     "left": {
+      "title": "अस्पष्ट",
+      "items": [
+       "हमारी सेल पर लिखो",
+       "मॉडल को अंदाज़ा लगाना पड़े"
+      ]
+     },
+     "right": {
+      "title": "साफ़",
+      "items": [
+       "पाठक: पुराने ग्राहक",
+       "3 वाक्य, दोस्ताना",
+       "क्लिक करने को कहें"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "अस्पष्ट",
+      "साफ़"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "जो चाहिए, वह कहें",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "एक मॉडल निर्माता की गाइड कहती है: मॉडल को ऐसे होनहार नए कर्मचारी जैसा मानें जिसे अभी आपके तौर-तरीके नहीं पता।",
+     "tag": "आधिकारिक गाइड से",
+     "text": "होनहार, पर नया: आपके तौर-तरीके नहीं जानता।",
+     "beats": [
+      "कर्मचारी",
+      "तौर-तरीके"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "stat",
+     "say": "उनकी जाँच आसान है। प्रॉम्प्ट 1 ऐसे सहकर्मी को दिखाएँ जिसे संदर्भ कम पता हो। अगर वह उलझे, तो मॉडल भी उलझेगा।",
+     "value": "1 सहकर्मी",
+     "label": "वह समझ पाए, तभी भेजें",
+     "beats": [
+      "1",
+      "उलझे"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "साफ़-साफ़ का मतलब क्या? आउटपुट का फ़ॉर्मेट बताएँ, सीमाएँ बताएँ, और क्रम या पूर्णता मायने रखे तो चरणों पर नंबर लगाएँ।",
+     "title": "साफ़-साफ़ का मतलब",
+     "items": [
+      "आउटपुट का फ़ॉर्मेट",
+      "सीमाएँ",
+      "नंबर वाले चरण",
+      "जब क्रम मायने रखे"
+     ],
+     "beats": [
+      "फ़ॉर्मेट",
+      "सीमाएँ",
+      "नंबर"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "ज़्यादा चाहिए तो माँगें। गाइड सिर्फ़ डैशबोर्ड माँगने की तुलना जितने हो सकें उतने प्रासंगिक फ़ीचर और इंटरैक्शन माँगने से करती है।",
+     "title": "ज़्यादा माँगें",
+     "left": {
+      "title": "छोटा",
+      "items": [
+       "एनालिटिक्स डैशबोर्ड बनाओ"
+      ]
+     },
+     "right": {
+      "title": "विस्तृत",
+      "items": [
+       "डैशबोर्ड बनाओ",
+       "कई प्रासंगिक फ़ीचर",
+       "बुनियादी से आगे जाओ"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "डैशबोर्ड",
+      "फ़ीचर"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "सिर्फ़ नियम नहीं, वजह भी बताएँ। एलिप्सिस पर रोक लगाने के बजाय कहें कि जवाब को आवाज़ वाला इंजन पढ़कर सुनाएगा।",
+     "title": "वजह बताएँ",
+     "left": {
+      "title": "सिर्फ़ नियम",
+      "items": [
+       "एलिप्सिस कभी नहीं"
+      ]
+     },
+     "right": {
+      "title": "वजह के साथ",
+      "items": [
+       "इसे पढ़कर सुनाया जाएगा",
+       "एलिप्सिस बोला नहीं जाता"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "नियम",
+      "इंजन"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "क्या नहीं करना है, उसके बजाय क्या करना है, यह कहें। markdown पर रोक के बजाय सहज बहते गद्य वाले अनुच्छेद माँगें।",
+     "tag": "क्या करना है, बताएँ",
+     "text": "सहज बहते गद्य अनुच्छेदों में लिखो।",
+     "beats": [
+      "बजाय",
+      "गद्य"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "1 माफ़ी वाले ईमेल का उदाहरण। बताएँ कि किसे जाएगा, क्या हुआ, आप क्या पेश कर रहे हैं, और वह अधिकतम 5 वाक्य का हो।",
+     "title": "दोबारा लिखा रूप",
+     "nodes": [
+      "पाठक",
+      "घटना",
+      "पेशकश",
+      "लंबाई"
+     ],
+     "caption": "समझाने के लिए गढ़े गए विवरण",
+     "beats": [
+      "किसे",
+      "क्या हुआ",
+      "पेश",
+      "5"
+     ],
+     "term": {
+      "title": "एक उदाहरण",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "पाठक: ग्राहक, ऑर्डर लेट"
+       },
+       {
+        "out": "घटना: 3 दिन की देरी"
+       },
+       {
+        "out": "पेशकश: अगली बार मुफ़्त शिपिंग"
+       },
+       {
+        "out": "अधिकतम 5 वाक्य, सच्चा लहजा"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "उदाहरण और ढाँचा",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "उदाहरण देना आउटपुट को दिशा देने के सबसे भरोसेमंद तरीकों में है। गाइड 3 से 5 उदाहरण शामिल करने का सुझाव देती है।",
+     "value": "3 से 5",
+     "label": "गाइड के सुझाए उदाहरणों की संख्या",
+     "beats": [
+      "उदाहरण",
+      "3"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "अच्छे उदाहरण असली काम से प्रासंगिक होते हैं, किनारे के मामले ढकने जितने विविध, और अलग लपेटे हुए ताकि निर्देशों में न घुलें।",
+     "title": "अच्छे उदाहरण",
+     "items": [
+      "प्रासंगिक",
+      "विविध, कठिन मामलों सहित",
+      "टैग में लपेटे"
+     ],
+     "beats": [
+      "प्रासंगिक",
+      "विविध",
+      "लपेटे"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "एक आम जाल: सारे उदाहरण एक जैसे। मॉडल ऐसे पैटर्न पकड़ सकता है जो आप चाहते ही नहीं थे, जैसे लंबाई या शुरुआती पंक्ति।",
+     "title": "उदाहरणों का जाल",
+     "left": {
+      "title": "3 मिलते-जुलते",
+      "items": [
+       "एक जैसी लंबाई",
+       "एक जैसी शुरुआत"
+      ]
+     },
+     "right": {
+      "title": "3 अलग-अलग",
+      "items": [
+       "सामान्य मामला",
+       "कठिन मामला",
+       "अधूरा डेटा"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "एक जैसे",
+      "शुरुआती"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "हिस्से अलग करने के लिए टैग लगाएँ। निर्देश एक टैग में, संदर्भ दूसरे में, इनपुट तीसरे में। नाम साफ़ और एक जैसे रखें।",
+     "title": "प्रॉम्प्ट का ढाँचा",
+     "nodes": [
+      "निर्देश",
+      "संदर्भ",
+      "इनपुट"
+     ],
+     "caption": "ढाँचा कॉपी करें और भरें",
+     "beats": [
+      "टैग",
+      "संदर्भ",
+      "इनपुट"
+     ],
+     "term": {
+      "title": "एक उदाहरण",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "<instructions> … </instructions>"
+       },
+       {
+        "out": "<context> … </context>"
+       },
+       {
+        "out": "<examples> … </examples>"
+       },
+       {
+        "out": "<input> आपका डेटा </input>"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "भूमिका का 1 वाक्य भी फ़र्क डालता है। गाइड का उदाहरण: आप Python में विशेषज्ञ एक मददगार कोडिंग सहायक हैं।",
+     "tag": "भूमिका दें",
+     "text": "आप Python में विशेषज्ञ कोडिंग सहायक हैं।",
+     "beats": [
+      "भूमिका",
+      "Python"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "flow",
+     "say": "आउटपुट गलत हो तो बस शब्द न बढ़ाएँ। देखें क्या छूटा है: काम, संदर्भ या उदाहरण। वही हिस्सा ठीक करें।",
+     "title": "कमी ढूँढें",
+     "nodes": [
+      "काम अस्पष्ट?",
+      "संदर्भ गायब?",
+      "उदाहरण नहीं?"
+     ],
+     "caption": "हमारी अपनी चेकलिस्ट",
+     "beats": [
+      "काम",
+      "संदर्भ",
+      "उदाहरण"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "एक बार में 1 ही चीज़ बदलें। भूमिका, उदाहरण और फ़ॉर्मेट साथ बदल दिए तो पता नहीं चलेगा कि किस बदलाव से मदद मिली।",
+     "title": "एक बार में एक बदलाव",
+     "left": {
+      "title": "सब एक साथ",
+      "items": [
+       "भूमिका",
+       "उदाहरण",
+       "फ़ॉर्मेट",
+       "कारण अज्ञात"
+      ]
+     },
+     "right": {
+      "title": "एक बदलाव",
+      "items": [
+       "वही इनपुट फिर चलाएँ",
+       "पुराने से तुलना करें"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "साथ",
+      "मदद"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    }
+   ]
+  },
+  {
+   "title": "गहराई से: लंबे दस्तावेज़",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "लंबे इनपुट के लिए, करीब 20 हज़ार टोकन और उससे ऊपर, दस्तावेज़ सबसे ऊपर रखें और अपना सवाल व निर्देश उनके बाद।",
+     "title": "लंबे इनपुट का क्रम",
+     "nodes": [
+      "लंबे दस्तावेज़",
+      "निर्देश, उदाहरण",
+      "सवाल आख़िर में"
+     ],
+     "caption": "करीब 20,000 टोकन से ऊपर",
+     "beats": [
+      "ऊपर",
+      "सवाल",
+      "बाद"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "कंपनी कहती है कि उसके परीक्षणों में सवाल आख़िर में रखने से गुणवत्ता 30 प्रतिशत तक बेहतर हो सकती है। यह उनका अपना आँकड़ा है।",
+     "value": "30% तक",
+     "label": "कंपनी का अपना आँकड़ा, स्वतंत्र नहीं",
+     "beats": [
+      "30",
+      "अपना"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "2023 के एक अलग अध्ययन में पाया गया कि ज़रूरी जानकारी संदर्भ के शुरू या अंत में हो तो मॉडल अक्सर सबसे अच्छा करते हैं।",
+     "tag": "2023 का अध्ययन",
+     "text": "शुरू और अंत, बीच से बेहतर इस्तेमाल होते हैं।",
+     "beats": [
+      "शुरू",
+      "अंत"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "उस अध्ययन ने अपने समय के मॉडल मापे थे। इसे आज के हर मॉडल का नियम न मानें। अपने काम पर आज़माकर देखें।",
+     "title": "आँकड़ों की सीमाएँ",
+     "left": {
+      "title": "यह न मानें",
+      "items": [
+       "हर मॉडल ऐसा ही है",
+       "यह हमेशा सच रहेगा"
+      ]
+     },
+     "right": {
+      "title": "यह करें",
+      "items": [
+       "दोनों क्रम आज़माएँ",
+       "असली कामों पर तुलना"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "मॉडल",
+      "आज़माकर"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "एक और तरीका: मॉडल से पहले प्रासंगिक अंश उद्धृत करवाएँ, फिर जवाब लें। इससे वह ध्यान टिकाता है और बाकी दस्तावेज़ छोड़ पाता है।",
+     "title": "पहले उद्धरण",
+     "nodes": [
+      "अंश चुनें",
+      "उसी पर टिकें",
+      "जवाब"
+     ],
+     "caption": "मूल पाठ से मिलान करें",
+     "beats": [
+      "उद्धृत",
+      "जवाब"
+     ],
+     "term": {
+      "title": "एक उदाहरण",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. प्रासंगिक अंश उद्धृत करो"
+       },
+       {
+        "out": "   <quotes> … </quotes>"
+       },
+       {
+        "out": "2. उन्हीं उद्धरणों से जवाब दो"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "भरोसे से पहले परखें",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "एक दूसरी कंपनी सलाह देती है कि प्रॉम्प्ट का व्यवहार मापने वाले परीक्षण बनाएँ, और प्रोडक्शन में बदलाव से पहले जाँच चलाएँ।",
+     "title": "प्रॉम्प्ट को कोड मानें",
+     "items": [
+      "नमूना इनपुट सहेजें",
+      "नतीजे मापें",
+      "बदलने से पहले जाँचें",
+      "पुराना रूप रखें"
+     ],
+     "beats": [
+      "परीक्षण",
+      "मापने",
+      "बदलाव"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "v": "stat",
+     "say": "एक माना हुआ उदाहरण: 5 इनपुट गुणा 2 प्रॉम्प्ट रूप यानी 10 रन। आज ही करने लायक छोटा, और मोटा फ़र्क पकड़ने को काफ़ी।",
+     "value": "5 × 2 = 10",
+     "label": "माना हुआ: एक तुलना के रन",
+     "beats": [
+      "5",
+      "2",
+      "10"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "v": "points",
+     "say": "उदाहरण के तौर पर हर रन को 4 सवालों पर परखें: काम सही हुआ, फ़ॉर्मेट सही है, कुछ गढ़ा नहीं गया, और लंबाई माँगी हुई है।",
+     "title": "4 सवालों का स्कोरकार्ड",
+     "items": [
+      "सही काम?",
+      "सही फ़ॉर्मेट?",
+      "कुछ गढ़ा हुआ?",
+      "सही लंबाई?"
+     ],
+     "beats": [
+      "काम",
+      "फ़ॉर्मेट",
+      "गढ़ा",
+      "लंबाई"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "एक काल्पनिक स्कोरशीट। रूप A 20 में से 12 जाँचें पास करता है, रूप B 20 में से 17। B चुनें, पर उसकी 3 विफलताएँ पढ़ें।",
+     "title": "रूपों की तुलना",
+     "nodes": [
+      "5 इनपुट",
+      "4 जाँच",
+      "20 नतीजे"
+     ],
+     "caption": "गढ़े हुए अंक, असली माप नहीं",
+     "beats": [
+      "12",
+      "17",
+      "3"
+     ],
+     "term": {
+      "title": "एक उदाहरण",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A: 12/20 पास"
+       },
+       {
+        "out": "B: 17/20 पास"
+       },
+       {
+        "out": "B की 3 चूक देखें"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "वही कंपनी प्रोडक्शन में मॉडल का एक तय स्नैपशॉट पिन करने की सलाह देती है। मॉडल बदलने पर पुराना प्रॉम्प्ट दोबारा परखें।",
+     "tag": "संस्करण पिन करें",
+     "text": "नया मॉडल? प्रॉम्प्ट फिर परखें।",
+     "beats": [
+      "पिन",
+      "बदलने"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "5 इनपुट ध्यान से चुनें: 2 सामान्य मामले, 1 बहुत लंबा, 1 जिसमें जानकारी गायब हो, और 1 जानबूझकर विषय से बाहर।",
+     "title": "रखने लायक 5 इनपुट",
+     "nodes": [
+      "2 सामान्य",
+      "1 लंबा",
+      "1 अधूरा",
+      "1 विषय से बाहर"
+     ],
+     "caption": "एक सुझाव, अपने हिसाब से बदलें",
+     "beats": [
+      "सामान्य",
+      "लंबा",
+      "गायब",
+      "बाहर"
+     ],
+     "term": {
+      "title": "एक उदाहरण",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1–2: सामान्य मामले"
+       },
+       {
+        "out": "3: बहुत लंबा"
+       },
+       {
+        "out": "4: तथ्य गायब"
+       },
+       {
+        "out": "5: विषय से बाहर"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "पहली गाइड यह भी कहती है कि खुद की जाँच गणित और कोड में गलतियाँ पकड़ती है। पर कुछ नए मॉडल पहले ही सत्यापन करते हैं, तो दोबारा कहने से बस लागत बढ़ती है।",
+     "title": "खुद की जाँच: कब",
+     "left": {
+      "title": "आज़माने लायक",
+      "items": [
+       "गणित",
+       "कोड",
+       "मानदंडों से मिलान"
+      ]
+     },
+     "right": {
+      "title": "सावधान रहें",
+      "items": [
+       "मॉडल पहले ही जाँचता है",
+       "अतिरिक्त देरी",
+       "रखने से पहले मापें"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "गणित",
+      "सत्यापन"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "जब तरीका बदलना पड़े",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "खुद सुधार के लिए एक आम शृंखला है: मसौदा लिखें, मॉडल से मानदंडों पर उसकी समीक्षा करवाएँ, फिर उस समीक्षा से निखारें।",
+     "title": "मसौदा, समीक्षा, सुधार",
+     "nodes": [
+      "मसौदा लिखें",
+      "मानदंडों पर समीक्षा",
+      "निखारें"
+     ],
+     "caption": "अलग चरणों को एक-एक कर जाँच सकते हैं",
+     "beats": [
+      "मसौदा",
+      "समीक्षा",
+      "निखारें"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "बड़े अक्षरों में चिल्लाएँ नहीं। गाइड बताती है कि कुछ नए मॉडल आक्रामक शब्दों पर ज़रूरत से ज़्यादा प्रतिक्रिया दे सकते हैं। सामान्य ढंग से लिखें।",
+     "title": "लहजा नरम करें",
+     "left": {
+      "title": "बहुत सख़्त",
+      "items": [
+       "CRITICAL: MUST",
+       "ज़रूरत से ज़्यादा असर"
+      ]
+     },
+     "right": {
+      "title": "सामान्य",
+      "items": [
+       "इस टूल को तब चलाओ जब…",
+       "एक साफ़ शर्त"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "बड़े अक्षरों",
+      "सामान्य"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "हर कमी शब्दों से दूर नहीं होती। डेटा नहीं है? दस्तावेज़ दें। सटीक गणना चाहिए? टूल लगाएँ। जोखिम बड़ा है? कोई इंसान जाँचे।",
+     "title": "जब शब्द काफ़ी नहीं",
+     "items": [
+      "डेटा नहीं: दस्तावेज़ जोड़ें",
+      "सटीक गणना: टूल लगाएँ",
+      "बड़ा जोखिम: इंसानी जाँच"
+     ],
+     "beats": [
+      "डेटा",
+      "टूल",
+      "इंसान"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "अपने प्रॉम्प्ट का एक छोटा लॉग रखें। हर पंक्ति में तारीख, बदलाव, स्कोर और अब भी क्या विफल है। अगली बार अंदाज़ा नहीं लगाना पड़ेगा।",
+     "title": "प्रॉम्प्ट लॉग",
+     "items": [
+      "तारीख",
+      "बदलाव",
+      "स्कोर",
+      "अब भी विफल"
+     ],
+     "beats": [
+      "तारीख",
+      "बदलाव",
+      "स्कोर",
+      "विफल"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    }
+   ]
+  },
+  {
+   "title": "सार",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "दोहरा लें। काम और वजह बताएँ। विविध उदाहरण दें और हिस्से टैग से अलग करें। फिर उन्हीं इनपुट पर परखें।",
+     "title": "सार",
+     "nodes": [
+      "काम + वजह",
+      "उदाहरण + टैग",
+      "परखें और अंक दें"
+     ],
+     "caption": "पहले साफ़, चतुराई बाद में",
+     "beats": [
+      "काम",
+      "उदाहरण",
+      "परखें"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "तो क्या वह 1 अस्पष्ट प्रॉम्प्ट ठीक हुआ? अभी करें: उसे पाठक, फ़ॉर्मेट और वजह के साथ दोबारा लिखें, फिर 5 इनपुट पर चलाएँ।",
+     "title": "अभी आज़माएँ",
+     "items": [
+      "पाठक का नाम लें",
+      "फ़ॉर्मेट बताएँ",
+      "वजह दें",
+      "5 इनपुट परखें"
+     ],
+     "beats": [
+      "पाठक",
+      "फ़ॉर्मेट",
+      "वजह",
+      "5"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "स्पष्टता; सहकर्मी वाली जाँच; वजहें; 3-5 उदाहरण; XML टैग; भूमिका; लंबा डेटा पहले, 30% तक; उद्धरण पर आधार; खुद सुधार की शृंखला; नरम शब्द"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "प्रॉम्प्ट के परीक्षण बनाएँ; बदलने से पहले जाँचें; मॉडल स्नैपशॉट पिन करें"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "जानकारी संदर्भ के शुरू या अंत में हो तो प्रदर्शन अक्सर सबसे अच्छा (2023)"
+  }
+ ],
+ "native_review": false
+}

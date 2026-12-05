@@ -1,0 +1,255 @@
+{
+ "outro": {
+  "takeaway": "अस्पष्ट यानी अंदाज़ा।",
+  "action": "पाठक, फ़ॉर्मेट, वजह जोड़ें।",
+  "next": "नकली आवाज़ की ठगी"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 10",
+ "title": "अस्पष्ट प्रॉम्प्ट? 3 पंक्तियाँ जोड़ें",
+ "steps": [
+  "दिक़्क़त",
+  "सोच",
+  "आकार",
+  "हल"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 अस्पष्ट प्रॉम्प्ट:",
+    "सिर्फ़ अंदाज़ा?"
+   ],
+   "say": "1 अस्पष्ट प्रॉम्प्ट, यानी सिर्फ़ अंदाज़ा?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "अंदाज़ा",
+   "sub": "जब आप नहीं बताते",
+   "say": "आप नहीं बताएँगे, तो मॉडल अंदाज़ा लगाएगा।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "बस इतना: हमारी सेल का प्रचार करो। किसके लिए? कितना लंबा?",
+   "sub": "एक उदाहरण",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "गायब विवरण",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "हमारी सेल का प्रचार करो"
+     },
+     {
+      "out": "किसके लिए? कितना लंबा?"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "नया",
+   "label": "होनहार नए कर्मचारी जैसा मानें",
+   "sub": "आधिकारिक गाइड से",
+   "say": "उसे होनहार नया कर्मचारी मानें।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "क्या सहकर्मी समझेगा?",
+   "sub": "एक पंक्ति की जाँच",
+   "say": "क्या कोई सहकर्मी इसे समझेगा?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "3–5",
+   "label": "सुझाए गए उदाहरण",
+   "sub": "प्रासंगिक और अलग-अलग",
+   "say": "3 से 5 विविध उदाहरण जोड़ें।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "टैग निर्देश को डेटा से अलग रखते हैं, तो घालमेल घटता है।",
+   "sub": "यह आकार अपनाएँ",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "टैग से अलग करें",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "<instructions> … </instructions>"
+     },
+     {
+      "out": "<input> … </input>"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "30%",
+   "label": "अधिकतम सुधार, सवाल आख़िर में",
+   "sub": "कंपनी का आँकड़ा, लंबे दस्तावेज़",
+   "say": "लंबे दस्तावेज़: सवाल आख़िर में। उनका आँकड़ा: 30 प्रतिशत तक बेहतर।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 पंक्तियाँ जोड़ें",
+   "items": [
+    "कौन पढ़ेगा?",
+    "कौन-सा फ़ॉर्मेट?",
+    "किस लिए?"
+   ],
+   "sub": "पंक्ति 1",
+   "say": "पहली: नतीजा कौन पढ़ेगा?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "जाल: \"अच्छा बनाओ\" को मापा नहीं जा सकता।",
+   "sub": "एक उदाहरण",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "अस्पष्ट या मापने योग्य",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "अच्छा बनाओ"
+     },
+     {
+      "cmd": "3 वाक्य, दोस्ताना"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 पंक्तियाँ जोड़ें",
+   "items": [
+    "कौन पढ़ेगा?",
+    "कौन-सा फ़ॉर्मेट?",
+    "किस लिए?"
+   ],
+   "sub": "पंक्ति 2",
+   "say": "दूसरी: आपको कौन-सा फ़ॉर्मेट चाहिए?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 पंक्तियाँ जोड़ें",
+   "items": [
+    "कौन पढ़ेगा?",
+    "कौन-सा फ़ॉर्मेट?",
+    "किस लिए?"
+   ],
+   "sub": "पंक्ति 3",
+   "say": "तीसरी: आपको यह किस लिए चाहिए?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "फिर 5 इनपुट पर परखें। एक किस्मत वाले जवाब पर भरोसा न करें।",
+   "sub": "एक माना हुआ परीक्षण",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "caption": "5 इनपुट परखें",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "5 इनपुट × 2 रूप = 10 रन"
+     },
+     {
+      "out": "हर रन को अंक दें"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "कहें, अंदाज़े पर न छोड़ें",
+    "विविध उदाहरण जोड़ें",
+    "भरोसे से पहले परखें"
+   ],
+   "sub": "सार",
+   "say": "संक्षेप में: साफ़ कहें, उदाहरण दें, फिर परखें।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "पाठक, फ़ॉर्मेट, वजह जोड़ें",
+   "sub": "अगला: नकली आवाज़ की ठगी",
+   "say": "तो अस्पष्ट प्रॉम्प्ट यानी अंदाज़ा। अभी करें: वे 3 पंक्तियाँ जोड़ें।",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "स्पष्टता; सहकर्मी वाली जाँच; वजहें; 3-5 उदाहरण; XML टैग; भूमिका; लंबा डेटा पहले, 30% तक; उद्धरण पर आधार; खुद सुधार की शृंखला; नरम शब्द"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "प्रॉम्प्ट के परीक्षण बनाएँ; बदलने से पहले जाँचें; मॉडल स्नैपशॉट पिन करें"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "जानकारी संदर्भ के शुरू या अंत में हो तो प्रदर्शन अक्सर सबसे अच्छा (2023)"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

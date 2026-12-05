@@ -1,0 +1,255 @@
+{
+ "outro": {
+  "takeaway": "Kabur berarti menebak.",
+  "action": "Tambah pembaca, format, alasan.",
+  "next": "Penipuan suara tiruan"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 10",
+ "title": "Prompt kabur? Tambah 3 baris",
+ "steps": [
+  "MASALAH",
+  "SIKAP",
+  "BENTUK",
+  "SOLUSI"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 prompt kabur:",
+    "cuma menebak?"
+   ],
+   "say": "1 prompt kabur, cuma tebak-tebakan?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "TEBAK",
+   "sub": "kalau tidak Anda sebut",
+   "say": "Kalau tidak Anda sebutkan, model menebak.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Cuma: promosikan obral kita. Untuk siapa? Sepanjang apa?",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "DETAIL YANG HILANG",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "promosikan obral kita"
+     },
+     {
+      "out": "untuk siapa? sepanjang apa?"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "BARU",
+   "label": "anggap karyawan baru yang cemerlang",
+   "sub": "Dari panduan resmi",
+   "say": "Anggap ia karyawan baru yang cemerlang.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "REKAN ANDA BISA PAHAM?",
+   "sub": "Tes satu kalimat",
+   "say": "Apakah rekan kerja akan paham?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "3–5",
+   "label": "jumlah contoh disarankan",
+   "sub": "Relevan dan bervariasi",
+   "say": "Tambahkan 3 sampai 5 contoh beragam.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tag memisahkan instruksi dari data, jadi tak mudah tercampur.",
+   "sub": "Tiru bentuk ini",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "PISAHKAN DENGAN TAG",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "<instructions> … </instructions>"
+     },
+     {
+      "out": "<input> … </input>"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "30%",
+   "label": "maks. naik mutu, tanya di akhir",
+   "sub": "Angka vendor, dokumen panjang",
+   "say": "Dokumen panjang: tanya di akhir. Angka mereka: hingga 30 persen lebih baik.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "TAMBAH 3 BARIS",
+   "items": [
+    "Siapa pembacanya?",
+    "Format apa?",
+    "Untuk apa?"
+   ],
+   "sub": "Baris 1",
+   "say": "Satu: siapa yang akan membaca hasilnya?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Jebakannya: \"buat yang bagus\" tak bisa diukur.",
+   "sub": "Sebuah ilustrasi",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "KABUR ATAU TERUKUR",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "buat yang bagus"
+     },
+     {
+      "cmd": "3 kalimat, ramah"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "TAMBAH 3 BARIS",
+   "items": [
+    "Siapa pembacanya?",
+    "Format apa?",
+    "Untuk apa?"
+   ],
+   "sub": "Baris 2",
+   "say": "Dua: format apa yang Anda perlukan?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "TAMBAH 3 BARIS",
+   "items": [
+    "Siapa pembacanya?",
+    "Format apa?",
+    "Untuk apa?"
+   ],
+   "sub": "Baris 3",
+   "say": "Tiga: untuk apa Anda memerlukannya?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Lalu uji 5 masukan. Jangan percaya satu jawaban yang kebetulan bagus.",
+   "sub": "Tes asumsi",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "caption": "UJI 5 MASUKAN",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "5 masukan × 2 versi = 10 kali"
+     },
+     {
+      "out": "nilai setiap hasil"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Sebutkan, jangan ditebak",
+    "Beri contoh beragam",
+    "Uji sebelum percaya"
+   ],
+   "sub": "Ringkasan",
+   "say": "Singkatnya: sebutkan, beri contoh, lalu uji.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Tambah pembaca, format, alasan",
+   "sub": "Berikutnya: suara tiruan",
+   "say": "Jadi prompt kabur berarti menebak. Coba ini: tambahkan 3 baris tadi.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Kejelasan; tes rekan kerja; alasan; 3-5 contoh; tag XML; peran; data panjang di awal, hingga 30%; kutipan sebagai dasar; rantai koreksi mandiri; kata yang lebih lunak"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Buat evaluasi prompt; periksa sebelum mengubah; kunci snapshot model"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "Kinerja sering tertinggi jika informasi ada di awal atau akhir konteks (2023)"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
