@@ -53,7 +53,8 @@ jobs:
           cd "$RUNNER_TEMP/cf"
           w() { npx -y wrangler@3.99.0 "$@"; }
           if ! w pages project list > list.log 2>&1; then echo "::error title=token::cannot list Pages projects: $(grep -iE 'error|code' list.log | head -3 | tr '\n' ' ')"; exit 1; fi
-          grep -qE "(^|[^a-z0-9-])$PROJECT([^a-z0-9-]|$)" list.log || w pages project create "$PROJECT" --production-branch main
+          # match the name column only: the domains column of another project contains "aistepguide.com"
+          grep -qE "^│ +$PROJECT +│" list.log || w pages project create "$PROJECT" --production-branch main
           if ! w pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true > deploy.log 2>&1; then
             cat deploy.log; echo "::error title=deploy::$(grep -iE 'error|code' deploy.log | head -3 | tr '\n' ' ')"; exit 1
           fi
