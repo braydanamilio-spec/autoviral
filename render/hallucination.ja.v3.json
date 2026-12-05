@@ -1,0 +1,236 @@
+{
+ "outro": {
+  "takeaway": "流ちょう≠正しい。",
+  "action": "「わからない」を許可する。",
+  "next": "MCPとは？"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第6回",
+ "title": "AIはなぜ作り話をする？",
+ "steps": [
+  "問題",
+  "原因",
+  "データ",
+  "対策"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "質問は1つ。",
+    "誤答が3つ？"
+   ],
+   "say": "質問1つ、答え3つ、全部間違い？",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "作り話",
+   "sub": "しかも自信満々",
+   "say": "3つとも作り話で、自信満々でした。",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PhD",
+   "label": "ある著者の論文の題名",
+   "sub": "3つのチャットボット、2025年5月",
+   "say": "聞いたのは、ある著者の博士論文の題名です。",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "なぜ「わからない」と言わない？",
+   "sub": "鍵は採点方法",
+   "say": "なぜ「わからない」と言わないの？",
+   "src": "https://openai.com/index/why-language-models-hallucinate/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "減点がなければ、推測は得点の可能性。白紙は0点です。",
+   "sub": "加点狙い",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "推測1/365 ＞ 白紙0",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "誕生日を推測：1/365"
+     },
+     {
+      "out": "わからない：0点"
+     }
+    ]
+   }
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 75,
+   "color": "red",
+   "label": "o4-mini：誤答率",
+   "sub": "控えたのは1%だけ",
+   "say": "公開テストでは、ほぼ毎回答えるモデルの誤答が75%。",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 26,
+   "color": "green",
+   "label": "52%控える：誤答率",
+   "sub": "同じ会社の新しいモデル",
+   "say": "52%で回答を控えたモデルは、誤答26%。",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "正答率は24%と22%で、僅差でした。",
+   "sub": "正答率だけでは誤解する",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "正答率：24% 対 22%",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "o4-mini",
+      "value": 24,
+      "color": "yellow"
+     },
+     {
+      "label": "thinking-mini",
+      "value": 22,
+      "color": "cyan"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "対策3つ",
+   "items": [
+    "「わからない」を許可",
+    "引用を求める",
+    "まれな事実を確認"
+   ],
+   "sub": "対策1",
+   "say": "対策1。「わからない」を許可する。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "プロンプトに、この一文を追加します。",
+   "sub": "入力の例",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "この一文を追加",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "不確かなら「わからない」と答えて",
+    "events": [
+     {
+      "say": "例：わかりません。"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "対策3つ",
+   "items": [
+    "「わからない」を許可",
+    "引用を求める",
+    "まれな事実を確認"
+   ],
+   "sub": "対策2",
+   "say": "対策2。長い文書は原文の引用を求める。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "対策3つ",
+   "items": [
+    "「わからない」を許可",
+    "引用を求める",
+    "まれな事実を確認"
+   ],
+   "sub": "対策3",
+   "say": "対策3。まれな名前、数字、日付を確認する。",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "推測が評価される",
+    "流ちょう≠正しい",
+    "「わからない」を許可"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。流ちょうでも、正しいとは限りません。",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "「不確かならわからないと答えて」",
+   "sub": "次回: MCP",
+   "say": "質問1つ、答え3つが全部間違いのことも。「わからない」の許可を試してください。",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Training and evaluation reward guessing; thesis-title test"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA: o4-mini 1/24/75, gpt-5-thinking-mini 52/22/26; 1-in-365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Allow I don't know; direct quotes"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

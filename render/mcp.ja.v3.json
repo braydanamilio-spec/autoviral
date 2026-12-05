@@ -1,0 +1,243 @@
+{
+ "outro": {
+  "takeaway": "MCPは便利。でもサーバーは本物のコードを実行。",
+  "action": "先にコマンドとフォルダを読む。",
+  "next": "AIに命令するメール"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第7回",
+ "title": "MCP：入れる前に読もう",
+ "steps": [
+  "MCP",
+  "仕組み",
+  "リスク",
+  "確認"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "MCP1つ導入で",
+    "コマンド実行？"
+   ],
+   "say": "1つのMCPで、コマンドが動く？",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MCP",
+   "sub": "2024年11月発表の公開規格",
+   "say": "MCPは、AIと道具をつなぐ公開規格です。",
+   "src": "https://www.anthropic.com/news/model-context-protocol"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "USB-C",
+   "label": "公式のたとえ",
+   "sub": "1つの口で多くの機器",
+   "say": "公式サイトは、AI用のUSB-Cポートと呼びます。",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "アプリ5と道具5で、接続は25か10。",
+   "sub": "仮定の例",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "caption": "25の接続か、10の作業か",
+   "tone": "green",
+   "visual": {
+    "kind": "bars",
+    "unit": "件",
+    "items": [
+     {
+      "label": "個別接続",
+      "value": 25,
+      "color": "red"
+     },
+     {
+      "label": "共通規格",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "tools/call",
+   "label": "AIが依頼、アプリが実行",
+   "sub": "JSON-RPCのメッセージ",
+   "say": "AIがツール呼び出しを依頼し、アプリが実行します。",
+   "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "では危険はどこに？",
+   "sub": "手元で動くサーバー",
+   "say": "では、この仕組みの危険は、いったいどこにあるのでしょう？",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "悪意あるローカルサーバーは、アプリの権限でどんなコマンドも実行できます。",
+   "sub": "安全資料より",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "どんなコマンドも",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "不明なサーバー → アプリの権限"
+     },
+     {
+      "out": "→ ファイルの閲覧・変更・削除"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "同意",
+   "label": "ツール実行前に確認が必要",
+   "sub": "仕様の要件",
+   "say": "仕様では、ツール実行の前に許可を求めます。",
+   "src": "https://modelcontextprotocol.io/specification/latest",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "質問3つ",
+   "items": [
+    "誰が作った？",
+    "どんなコマンド？",
+    "どのフォルダ？"
+   ],
+   "sub": "質問1",
+   "say": "1つ目の質問。このサーバーは、いったい誰が作ったのでしょう？",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "よくある落とし穴は、ホームフォルダ全体を開くコマンドです。",
+   "sub": "コマンドの例",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "落とし穴：ホーム全体",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "npx some-mcp-server --root ~/"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "質問3つ",
+   "items": [
+    "誰が作った？",
+    "どんなコマンド？",
+    "どのフォルダ？"
+   ],
+   "sub": "質問2",
+   "say": "2つ目の質問。実際にあなたの手元で動くコマンドは何でしょう？",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "質問3つ",
+   "items": [
+    "誰が作った？",
+    "どんなコマンド？",
+    "どのフォルダ？"
+   ],
+   "sub": "質問3",
+   "say": "3つ目の質問。このサーバーは、どのフォルダを読めるのでしょう？",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "AIと道具をつなぐ",
+    "ローカルはコードを実行",
+    "導入前に読む"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。便利ですが、導入前にコマンドを読みましょう。",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "導入コマンドを全部読む",
+   "sub": "次回: 命令が混入する攻撃",
+   "say": "1つのMCPで、コマンドが動きます。まず全文を読むことを試してください。",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "Open-source standard; USB-C analogy"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "tools/call over JSON-RPC 2.0"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "Explicit consent before invoking tools"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Local servers: arbitrary code execution; show exact command"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP announced as an open standard, 25 Nov 2024"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

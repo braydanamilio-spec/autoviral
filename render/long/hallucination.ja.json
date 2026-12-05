@@ -1,0 +1,554 @@
+{
+ "outro": {
+  "takeaway": "推測が損にならず、AIは断言する。",
+  "action": "「不確かならわからないと答えて」と追加。",
+  "next": "MCP：AIと道具をつなぐ規格"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編6",
+ "title": "AIはなぜ自信満々にうそを作る？（4つの対策）",
+ "thumb": {
+  "line1": "AIはなぜ",
+  "line2": "作り話？",
+  "badge": "？",
+  "tag": "ハルシネーション"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AIはなぜ自信満々にうそを作る？1つの質問に答えは3つ、全部間違いでした。最後に、止める4つの方法を紹介します。",
+     "lines": [
+      "AIが作り話",
+      "しかも自信満々"
+     ],
+     "tag": "質問は1つ · 間違った答えが3つ",
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "points",
+     "say": "研究者が3つのチャットボットに、ある著者の博士論文の題名を聞きました。返ってきたのは3つの違う題名です。どれも題名は不正解で、年も違いました。",
+     "title": "ある実験（2025年5月）",
+     "items": [
+      "ChatGPT：ある題名、2002年",
+      "DeepSeek：別の題名、2005年",
+      "Llama：第3の題名、2007年",
+      "3つとも不正解"
+     ],
+     "beats": [
+      "違う題名",
+      "どれも"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    }
+   ]
+  },
+  {
+   "title": "ハルシネーションとは",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "これはハルシネーションと呼ばれます。OpenAIの定義では、言語モデルが出す、もっともらしいが誤った発言のことです。",
+     "tag": "定義",
+     "text": "ハルシネーション：もっともらしいが誤った発言。",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "危ないのは口調です。正しい文も作り話の文も、同じようになめらかに読めます。文体だけでは、どちらが本物かわかりません。",
+     "title": "見た目は同じ",
+     "left": {
+      "title": "正しい答え",
+      "items": [
+       "流ちょう",
+       "細部が具体的",
+       "自信のある口調"
+      ]
+     },
+     "right": {
+      "title": "作り話の答え",
+      "items": [
+       "流ちょう",
+       "細部が具体的",
+       "自信のある口調"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "なめらかに",
+      "文体だけでは"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "モデルは、次に来る文章を予測しながら書きます。ありそうな断片を選び、また次を選びます。この手順には、事実を調べさせる仕組みがありません。",
+     "title": "書き方の仕組み",
+     "nodes": [
+      "あなたの質問",
+      "次の断片を予測",
+      "くり返す",
+      "流ちょうな答え"
+     ],
+     "caption": "ありそうな文は、確認済みの事実ではない",
+     "beats": [
+      "予測しながら",
+      "ありそうな",
+      "事実を"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "stat",
+     "say": "あまり知られていない人の誕生日を聞くとします。当てずっぽうでも365分の1で当たります。「わからない」と答えると、確実に0点です。",
+     "value": "1 / 365",
+     "label": "当て推量は当たることも。「わからない」は0点",
+     "beats": [
+      "当てずっぽう",
+      "わからない"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "採点が推測を後押し",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "2025年の論文の中心的な主張はこうです。訓練と評価が、不確かだと認めるより推測を高く評価するため、モデルは作り話をします。",
+     "tag": "2025年の論文 · KALAIら",
+     "text": "今のテストは推測を後押しする。",
+     "beats": [],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "減点のない選択式の試験を考えてください。白紙は0点です。勘で答えれば点が入るかもしれません。だから賢い学生は全問を埋めます。",
+     "title": "減点のない試験",
+     "left": {
+      "title": "白紙で出す",
+      "items": [
+       "確実に0点",
+       "正直"
+      ]
+     },
+     "right": {
+      "title": "勘で答える",
+      "items": [
+       "点が入るかも",
+       "平均点は上がる"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "白紙は",
+      "勘で"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "stat",
+     "say": "計算してみましょう。難問が100問あり、推測が当たる確率は25%と仮定します。全部推測すれば25点です。「わからない」は0点です。",
+     "value": "25 > 0",
+     "label": "仮定：100問、推測の正答率25%",
+     "beats": [
+      "全部推測すれば",
+      "わからない"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "stat",
+     "say": "ルールを変えて、誤答は3点の減点にします。100問を推測すると、25点を得て225点を失います。合計はマイナス200点。今度は黙るほうが得です。",
+     "value": "25 − 225 = −200",
+     "label": "仮定：正解+1、誤答−3、わからない0",
+     "beats": [
+      "減点にします",
+      "マイナス",
+      "黙るほうが"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "論文は、必要な自信の度合いを質問文に書くことを提案しています。例えば「75%以上確かな時だけ答える。誤答は3点減点」と伝えます。",
+     "title": "ルールを明記する",
+     "nodes": [
+      "自信の基準75%",
+      "誤答：−3点",
+      "基準未満：答えない"
+     ],
+     "caption": "75%の基準は、3点の減点に対応",
+     "beats": [
+      "75%",
+      "点減点"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "実際の測定値",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "OpenAIは、SimpleQAという問題集での比較を公開しました。測るのは3つです。回答を控えた率、正答率、そして誤答率です。",
+     "title": "SimpleQAが測る3項目",
+     "items": [
+      "回答を控えた率",
+      "正答率",
+      "誤答率"
+     ],
+     "beats": [
+      "控えた",
+      "正答率",
+      "誤答率です"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "古いモデルのo4-miniは、ほぼ毎回答えました。回答を控えたのは1%だけです。その代償として、誤答率は75%に達しました。",
+     "label": "o4-mini：誤答率",
+     "pct": 75,
+     "color": "red",
+     "caption": "控えた1% · 正答24% · 誤答75%",
+     "beats": [
+      "誤答率は"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "gpt-5-thinking-miniは、52%の質問で回答を控えました。正答率は22%で、ほぼ同じです。しかし誤答率は26%まで下がりました。",
+     "label": "gpt-5-thinking-mini：誤答率",
+     "pct": 26,
+     "color": "green",
+     "caption": "控えた52% · 正答22% · 誤答26%",
+     "beats": [
+      "誤答率は"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "正答率だけなら、古いo4-miniが24%対22%で勝ちます。誤答率で見ると、75%対26%で大敗です。1つの点数だけでは判断を誤ります。",
+     "title": "どの点数で見る？",
+     "left": {
+      "title": "o4-mini",
+      "items": [
+       "正答率24%",
+       "誤答率75%"
+      ]
+     },
+     "right": {
+      "title": "thinking-mini",
+      "items": [
+       "正答率22%",
+       "誤答率26%"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "正答率だけなら",
+      "誤答率で"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "quote",
+     "say": "正直な注意点があります。これはOpenAI自身の数字で、問題集も1つだけです。あなたの作業で、同じ割合になるとは限りません。",
+     "tag": "データの限界",
+     "text": "1社の数字、1つの問題集。自分でも測ろう。",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "flow",
+     "say": "提供元の数字に頼らず、自分で測りましょう。答えを知っている質問を20問選びます。AIに聞いて、正解、誤答、「わからない」を数えます。本当に危ないのは誤答なので、印を付けます。",
+     "title": "自分でテストする",
+     "nodes": [
+      "答えを知る20問",
+      "AIに1問ずつ聞く",
+      "正解・誤答・不明を集計"
+     ],
+     "caption": "同じ20問で2つのモデルを比較",
+     "beats": [
+      "20問",
+      "AIに",
+      "数えます"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "数える時は、「わからない」を誤答に含めないでください。「わからない」なら、あなたは調べに行きます。自信満々の誤答は、そのまま信じさせてしまいます。",
+     "title": "不正解は2種類",
+     "left": {
+      "title": "自信満々の誤答",
+      "items": [
+       "信じてしまう",
+       "誰も確かめない"
+      ]
+     },
+     "right": {
+      "title": "わからない",
+      "items": [
+       "自分で確かめる",
+       "危険は小さい"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "わからない",
+      "誤答に"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "深掘り：一度だけの事実",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "特に危ない質問があるのはなぜでしょう？文法のように、規則性のある事実があります。誕生日のように、規則性のない事実もあります。いくら考えても導けず、思い出すしかありません。",
+     "title": "事実は2種類",
+     "nodes": [
+      "規則あり：文法",
+      "規則なし：誕生日",
+      "記憶だけが頼り"
+     ],
+     "caption": "規則のない事実は推論で出せない",
+     "beats": [
+      "文法のように",
+      "誕生日のように",
+      "思い出す"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "meter",
+     "say": "論文には例があります。誕生日の事実の20%が訓練データに一度しか現れない場合です。基盤モデルは、少なくとも20%で作り話をすると予想されます。",
+     "label": "一度だけ現れる事実",
+     "pct": 20,
+     "color": "yellow",
+     "caption": "論文の例。基盤モデルについての話",
+     "beats": [
+      "予想されます"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "反対に、何度も登場する事実は、めったに間違いません。論文はアインシュタインの誕生日を挙げています。まれな事実ほど、確認が必要です。",
+     "title": "登場する回数",
+     "left": {
+      "title": "まれ",
+      "items": [
+       "無名の人物",
+       "専門的な数字",
+       "要確認"
+      ]
+     },
+     "right": {
+      "title": "よくある",
+      "items": [
+       "有名人の誕生日",
+       "何度も登場",
+       "誤りはまれ"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "めったに",
+      "アインシュタインの"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "減らす4つの方法",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "方法1は、AIに「わからない」と言うことを許すことです。プロンプトに一文を足します。Anthropicのガイドは、誤情報を大幅に減らせるとしています。",
+     "title": "方法1 · 「わからない」を許可",
+     "nodes": [
+      "許可する",
+      "わからない",
+      "誤情報が減る"
+     ],
+     "caption": "プロンプトに一文を追加",
+     "beats": [
+      "一文を"
+     ],
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "確かでない場合は、"
+       },
+       {
+        "out": "「わからない」と答える。"
+       },
+       {
+        "out": "名前・数字・日付を推測しない。"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "方法2です。長い文書では、まず原文を一字一句引用させます。次に、その引用だけを根拠に答えさせます。Anthropicは2万トークン超でこれを勧めています。",
+     "title": "方法2 · 先に引用",
+     "nodes": [
+      "長い文書",
+      "原文どおりの引用",
+      "引用から回答"
+     ],
+     "caption": "2万トークン超で推奨",
+     "beats": [
+      "一字一句引用させます",
+      "答えさせま"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "方法3は、すべての主張に裏づけの引用を求めることです。引用のない主張は、撤回させます。方法4は、AIが使う情報を、渡した文書に限定することです。",
+     "title": "方法3と4",
+     "items": [
+      "全主張に引用を付ける",
+      "引用がなければ撤回",
+      "渡した文書だけを使う"
+     ],
+     "beats": [
+      "引用を",
+      "撤回させます",
+      "限定すること"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "簡単な確認法もあります。同じ質問を何度かして、比べます。3回で3つの違う答えが出たら、推測しているサインと考えます。",
+     "value": "3回 · 3つの答え",
+     "label": "答えが違えば、推測の可能性",
+     "beats": [
+      "3回"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "ただし、信じすぎないでください。何度も同じ答えでも、間違いの場合があります。Anthropicも、これらの手法は誤りを減らすが、なくせないと明言しています。",
+     "title": "減らせるが、ゼロではない",
+     "left": {
+      "title": "思い込み",
+      "items": [
+       "良い指示で解決",
+       "同じ答えなら正しい"
+      ]
+     },
+     "right": {
+      "title": "実際",
+      "items": [
+       "減らすだけ",
+       "出典の確認は必要"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "何度も",
+      "減らすが"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "まとめです。AIは、次に来る言葉を予測して書きます。従来の採点は、推測を後押しします。まれな事実ほど、危険は高くなります。",
+     "title": "まとめ",
+     "nodes": [
+      "文章を予測",
+      "採点が推測を後押し",
+      "まれ＝危険"
+     ],
+     "caption": "流ちょうでも、正しいとは限らない",
+     "beats": [
+      "予測して",
+      "まれな"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "AIはなぜ自信満々にうそを作るのか？自信のある推測が、損にならないことが多いからです。今すぐ試してください。「わからない」を許し、引用を求めましょう。",
+     "title": "今すぐ試そう",
+     "items": [
+      "「わからない」を許可",
+      "引用を求める",
+      "聞き直して比べる",
+      "まれな事実は自分で確認"
+     ],
+     "beats": [
+      "わからない",
+      "引用を"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Training and evaluation reward guessing over admitting uncertainty"
+  },
+  {
+   "url": "https://arxiv.org/html/2509.04664v1",
+   "verified": "2026-12-05",
+   "claim": "Thesis example (May 2025), 20% singleton example, penalty t/(1−t)"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA table for o4-mini and gpt-5-thinking-mini; 1-in-365 birthday"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Allow I don't know, direct quotes, citations, restrict knowledge"
+  }
+ ],
+ "native_review": false
+}

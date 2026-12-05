@@ -1,0 +1,599 @@
+{
+ "outro": {
+  "takeaway": "MCPは一度作れば多くのAIアプリへ。",
+  "action": "導入前にコマンドと範囲を読む。",
+  "next": "プロンプトインジェクション"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編7",
+ "title": "MCPとは？接続は25通りか10か、導入前に知るリスク",
+ "thumb": {
+  "line1": "MCP",
+  "line2": "入れて安全？",
+  "badge": "！",
+  "tag": "MODEL CONTEXT PROTOCOL"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "AIアプリ5つと道具5つで、接続は25通り？10で済むかもしれません。最後には、MCPの使いどころがわかります。",
+     "lines": [
+      "接続は25通り？",
+      "それとも10？"
+     ],
+     "tag": "MCP · アプリ5 × 道具5",
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "これは仮の例です。全部の組を手作業でつなぐと、5かける5で25の作業です。共通の規格があれば、5たす5で10の作業です。",
+     "title": "仮定の例",
+     "left": {
+      "title": "1組ずつ接続",
+      "items": [
+       "5 × 5 = 25",
+       "組ごとに専用"
+      ]
+     },
+     "right": {
+      "title": "共通の規格",
+      "items": [
+       "5 + 5 = 10",
+       "各側が一度作る"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "25の",
+      "10の"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "MCPとは",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "MCPはModel Context Protocolの略です。AIアプリを外部システムにつなぐ、オープンソースの規格です。",
+     "tag": "公式の定義",
+     "text": "AIアプリと外部システムをつなぐ公開規格。",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "points",
+     "say": "公式サイトは、これをAI用のUSB-Cポートにたとえています。ポートの先には、ファイルやデータベース、電卓などの道具、用意されたワークフローがあります。",
+     "title": "AI用のUSB-Cポート",
+     "items": [
+      "データ：ファイル、DB",
+      "道具：検索、電卓",
+      "ワークフロー：定型指示"
+     ],
+     "beats": [
+      "ファイルや",
+      "電卓などの",
+      "ワークフローがありま"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "stat",
+     "say": "おなじみの多くのアプリが対応しています。公式ページは、Claude、ChatGPT、VS Code、Cursorなどを挙げています。",
+     "value": "Claude · ChatGPT",
+     "label": "VS CodeとCursorもMCPに対応",
+     "beats": [
+      "Claude",
+      "VS Code"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "3つの役割",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "役割は3つです。ホストは、あなたが使うAIアプリです。ホストは接続ごとにクライアントを1つ作ります。サーバーは、データや道具を提供するプログラムです。",
+     "title": "ホスト→クライアント→サーバー",
+     "nodes": [
+      "ホスト：AIアプリ",
+      "クライアント：接続役",
+      "サーバー：道具を提供"
+     ],
+     "caption": "サーバーごとに専用のクライアント",
+     "beats": [
+      "ホストは",
+      "クライアントを",
+      "サーバーは"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "compare",
+     "say": "公式資料の例では、VS Codeがホストです。手元のパソコンのファイルサーバーと、遠隔のSentryサーバーの両方につながります。",
+     "title": "ホスト1つ、サーバー2つ",
+     "left": {
+      "title": "ローカル",
+      "items": [
+       "ファイルを読む",
+       "手元で動く"
+      ]
+     },
+     "right": {
+      "title": "リモート",
+      "items": [
+       "例：Sentry",
+       "別の場所で動く"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "ファイルサーバーと",
+      "遠隔の"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "サーバーが提供できるものは3種類です。ツールは、AIが呼び出せる機能です。リソースは、読むためのデータです。プロンプトは、再利用できるひな形です。",
+     "title": "サーバーが出す3つ",
+     "items": [
+      "ツール：呼び出す機能",
+      "リソース：読むデータ",
+      "プロンプト：ひな形"
+     ],
+     "beats": [
+      "ツールは",
+      "リソースは",
+      "プロンプトは"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "flow",
+     "say": "どの種類も、まず一覧の確認から始まります。クライアントは一覧を求めてから、読んだり呼び出したりします。そのためアプリは、サーバーの中身を事前に知る必要がありません。",
+     "title": "まず一覧",
+     "nodes": [
+      "一覧を求める",
+      "必要なものを選ぶ",
+      "読む・呼び出す"
+     ],
+     "caption": "サーバーに道具を足せば、一覧で見つかる",
+     "beats": [
+      "一覧の",
+      "読んだり",
+      "サーバーの"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "quote",
+     "say": "逆向きのやり取りもあります。サーバーは、アプリを通じてあなたに追加情報を求められます。公式資料では、これをエリシテーションと呼びます。",
+     "tag": "ELICITATION",
+     "text": "サーバーはユーザーに情報を求められる。",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    }
+   ]
+  },
+  {
+   "title": "深掘り：実際の呼び出し",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "内部では、MCPはJSON-RPC 2.0でやり取りします。通信方式は2つです。同じマシン内のプロセスにはstdio、遠隔サーバーにはStreamable HTTPを使います。",
+     "title": "メッセージと通信方式",
+     "nodes": [
+      "JSON-RPC 2.0",
+      "stdio：同じマシン",
+      "Streamable HTTP：遠隔"
+     ],
+     "caption": "同じメッセージ、通り道は2つ",
+     "beats": [
+      "JSON-RPC",
+      "stdio",
+      "HTTPを"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "まずクライアントは、tools/listでどんなツールがあるか尋ねます。サーバーは、各ツールの名前、説明、入力の形式を返します。",
+     "title": "tools/list",
+     "nodes": [
+      "クライアントが質問",
+      "サーバーが一覧を返す",
+      "名前・説明・形式"
+     ],
+     "caption": "公式資料の例を短縮",
+     "beats": [
+      "説明"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "→ {\"id\": 2, \"method\": \"tools/list\"}"
+       },
+       {
+        "out": "← \"name\": \"weather_current\""
+       },
+       {
+        "out": "   \"description\": \"Get current weather…\""
+       },
+       {
+        "out": "   \"inputSchema\": { … }"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "必要になると、クライアントはtools/callで名前と引数を送ります。例では、サンフランシスコの天気を聞くと、華氏68度が返ります。",
+     "title": "tools/call · 68°F",
+     "nodes": [
+      "ツールを呼ぶ",
+      "引数を送る",
+      "結果を受け取る"
+     ],
+     "caption": "短縮版：サンフランシスコ、68°F",
+     "beats": [
+      "68"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "→ {\"id\": 3, \"method\": \"tools/call\","
+       },
+       {
+        "out": "   \"name\": \"weather_current\","
+       },
+       {
+        "out": "   \"location\": \"San Francisco\"}"
+       },
+       {
+        "out": "← \"68°F, partly cloudy\""
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "ここが大事です。モデルが自分であなたのシステムに触るわけではありません。モデルはツール呼び出しを依頼します。実行するのはホストで、あなたの同意が必要です。",
+     "tag": "ボタンを押すのは誰？",
+     "text": "モデルは依頼。あなたの同意後、ホストが実行。",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "現在の資料では、MCPは状態を持たないプロトコルとされています。また、以前からあるrootsとsamplingという2つのクライアント機能は、非推奨になりました。",
+     "title": "以前と現在",
+     "left": {
+      "title": "古い解説",
+      "items": [
+       "rootsを教える",
+       "samplingを教える"
+      ]
+     },
+     "right": {
+      "title": "2026-07-28版",
+      "items": [
+       "状態を持たない",
+       "どちらも非推奨"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "状態を",
+      "非推奨になりま"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "導入前の安全確認",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "仕様は明確です。ユーザーは、すべてのデータ利用と操作を理解し、同意する必要があります。ホストは、ツールを実行する前に明示的な同意を得なければなりません。",
+     "title": "同意のルール",
+     "items": [
+      "先に同意する",
+      "操作の内容を理解する",
+      "ツール実行前に確認"
+     ],
+     "beats": [
+      "理解し",
+      "同意する",
+      "明示的な"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "quote",
+     "say": "では、ツールの説明文はどうでしょう？仕様では、注釈などの動作の説明は、信頼できるサーバーでない限り、信用できないものとして扱います。",
+     "tag": "見落としがちな罠",
+     "text": "ツールの説明は、本当とは限らない。",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "stat",
+     "say": "ローカルサーバーの導入は、コマンドの実行を許すことです。公式資料は、攻撃者がクライアントの権限で、どんなコマンドも実行できると警告しています。",
+     "value": "どんなコマンドも",
+     "label": "悪意あるサーバーはアプリの権限で動く",
+     "beats": [
+      "どんな"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "terminal",
+     "say": "そのため、ワンクリックで導入するアプリは、実行するコマンドを省略せず表示する必要があります。その一行を最後まで読んでください。",
+     "title": "コマンドを読む",
+     "nodes": [
+      "コマンドを表示",
+      "省略しない",
+      "最後まで読む"
+     ],
+     "caption": "範囲が広すぎたら中止",
+     "beats": [
+      "コマンドを",
+      "一行を"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "このサーバーが実行するもの："
+       },
+       {
+        "cmd": "npx some-mcp-server --root ~/"
+       },
+       {
+        "out": "--root ~/ ：ホームフォルダ全体"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "points",
+     "say": "導入前の質問は5つです。誰が作ったサーバーか？どんなコマンドが動くか？どのフォルダを読めるか？データをどこへ送れるか？どう削除するか？",
+     "title": "導入前の確認",
+     "items": [
+      "誰が作った？",
+      "どんなコマンド？",
+      "どのフォルダ？",
+      "送り先は？削除方法は？"
+     ],
+     "beats": [
+      "誰が",
+      "コマンドが",
+      "フォルダを",
+      "送れるか"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "quote",
+     "say": "サーバー開発者向けのルールもあります。自分のサーバー向けに発行されていないトークンは、受け付けないでください。トークンの素通しは、セキュリティの穴になります。",
+     "tag": "トークンのルール",
+     "text": "自分宛てのトークンのみ受理。",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "compare",
+     "say": "プロトコル自体は、こうした安全の原則を強制できません。仕様は、その対応を実装する側に任せています。MCP対応という表示は、正しい実装の証明ではありません。",
+     "title": "規格だけでは守れない",
+     "left": {
+      "title": "規格",
+      "items": [
+       "通信の方法",
+       "守るべき原則"
+      ]
+     },
+     "right": {
+      "title": "アプリの役目",
+      "items": [
+       "同意を求める",
+       "アクセスを制限"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "プロトコル",
+      "実装する"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    }
+   ]
+  },
+  {
+   "title": "使いどころ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "判断の仕方は簡単です。最初の質問は、その道具を複数のAIアプリで使う必要があるかです。必要なら、MCPにする価値があります。",
+     "title": "質問1",
+     "nodes": [
+      "複数のAIアプリで使う？",
+      "はい",
+      "MCPサーバーを作る"
+     ],
+     "caption": "一度作って、多くの場所で使う",
+     "beats": [
+      "複数の",
+      "MCPにする"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "自分のアプリが自分の関数を呼ぶだけなら、通常は直接の関数呼び出しが簡単です。プロセスが少なく、守る対象も減ります。",
+     "title": "どちらを選ぶ",
+     "left": {
+      "title": "関数呼び出し",
+      "items": [
+       "アプリは1つ",
+       "自分の関数",
+       "部品が少ない"
+      ]
+     },
+     "right": {
+      "title": "MCPサーバー",
+      "items": [
+       "アプリは多数",
+       "共有する",
+       "安全審査が必要"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "呼ぶだけな",
+      "守る"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "バージョンにも注意してください。現在の資料の版は2026-07-28です。規格は今も変化するため、古い解説は時代遅れかもしれません。",
+     "value": "2026-07-28",
+     "label": "この動画で使った仕様の版",
+     "beats": [
+      "変化するため"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "仮定の事例です。チームの文書置き場を、3つのAIアプリで共有します。まず読み取り専用のサーバーを出し、書き込み権限はその後で検討します。",
+     "title": "事例：文書置き場",
+     "items": [
+      "3つのアプリで共有",
+      "まず読み取り専用",
+      "書き込みは後で",
+      "呼び出し元を記録"
+     ],
+     "beats": [
+      "3つの",
+      "読み取り",
+      "書き込み"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "信頼する前にテストしましょう。ダミーのファイルを2つ入れた作業用フォルダを、サーバーに指定します。本物のデータを使う前に、何を読み、何を呼ぶか観察します。",
+     "value": "ダミー2ファイル",
+     "label": "本物の前に作業用フォルダで試す",
+     "beats": [
+      "2つ",
+      "本物の"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "まとめです。ホストは、クライアントを通じてサーバーにつながります。サーバーは、ツール、リソース、プロンプトを提供します。各操作を許可するのは、あなたです。",
+     "title": "まとめ",
+     "nodes": [
+      "ホスト→クライアント",
+      "サーバー：道具とデータ",
+      "許可するのはあなた"
+     ],
+     "caption": "規格は共通、責任はあなたにも",
+     "beats": [
+      "サーバーにつなが",
+      "許可するのは"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "接続は25通りか、それとも10か？共通の規格なら、各側が一度作れば済みます。今すぐ試してください。導入予定のサーバーを開き、コマンドを読みましょう。",
+     "title": "今すぐ試そう",
+     "items": [
+      "25ではなく10の作業",
+      "サーバーのコマンドを読む",
+      "フォルダを制限する",
+      "信頼できる提供元だけ"
+     ],
+     "beats": [
+      "一度作れば",
+      "読みましょう"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "MCP is an open-source standard, likened to USB-C; names Claude, ChatGPT, VS Code, Cursor"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "Host, client, server; primitives; JSON-RPC 2.0; stdio and Streamable HTTP; tools/list, tools/call examples"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "User consent required; tool descriptions untrusted unless server trusted"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Local servers can mean arbitrary code execution; exact command must be shown"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP announced as an open standard on 25 Nov 2024"
+  }
+ ],
+ "native_review": false
+}
