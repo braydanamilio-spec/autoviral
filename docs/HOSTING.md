@@ -37,7 +37,8 @@ With Access on `pages.dev/admin`, `/admin%2Fconfig.js`, `/admin%2Fjs/app/main.js
 - `aistepguide.com` is a custom domain of the Pages project `aistepguide`; apex DNS is a CNAME to `aistepguide.pages.dev` (proxied). `www` is still a CNAME to web.app and 301s to the apex, so Firebase must stay up.
 - Publish path: site-deploy (gates, then Firebase) -> cf-pages (same artifact, checks live `deploy-sha.txt`) -> site-qa, lighthouse, apps-ui-sweep.
 - Checked after the switch: `/`, `/vi/`, `/ja/`, `/apps/`, sitemap 200; 404 correct; `/admin/` 302 to Access; `/admin%2F...` 403; no `x-robots-tag`.
-- Open: IndexNow is pinged by site-deploy about a minute before cf-pages updates the domain; step 4 of the plan (deploy to Pages inside site-deploy, stop Firebase) is not done.
+- IndexNow is pinged by cf-pages after the domain serves the new build (moved 2026-12-05).
+- Open: step 4 of the plan (deploy to Pages inside site-deploy, stop Firebase) is not done.
 
 ### Roll back
 DNS: replace the apex CNAME with the old record `A 199.36.158.100` (proxied), after removing the custom domain from the Pages project. Firebase still receives every deploy. Keep the `block-encoded-slash` WAF rule and the Access applications.

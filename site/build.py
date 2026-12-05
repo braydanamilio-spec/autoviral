@@ -8,6 +8,7 @@ Content: site/content/<lang>/{articles,resources,pages}/<slug>.md with `key: val
 Pairs across languages are matched by the `id` front-matter field.
 """
 import subprocess
+import functools
 import art
 import base64, glob, hashlib, html, urllib.parse, json, os, re, shutil, sys, unicodedata
 from datetime import datetime, timedelta, timezone
@@ -851,6 +852,16 @@ def meta_title(title, seo_title=None, full_title=None):
     return t if len(t) <= 60 else cap(title)
 
 
+def unfinished(p):
+    """Legal page that still has placeholders: published for visitors, kept out of the index."""
+    return bool(re.search(r"\[(PLATZHALTER|À COMPLÉTER)", p["body"]))
+
+
+@functools.lru_cache(maxsize=None)
+def unfinished_urls():
+    return frozenset(p["url"] for l in FULL for p in DATA[l]["page"].values() if unfinished(p))
+
+
 def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", active="", noindex=False, full_title=None, lastmod=None,
            feed=True, img=None, scripts="", seo_title=None, extra_css=""):
     alt = dict(alt or {})
@@ -870,8 +881,10 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
         desc = desc[:154].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "…"
     canon = BASE + url
     imgu = img if (img or "").startswith("https://") else BASE + (img or "/img/og-default.png")
+    full_alt = alt   # the language switcher keeps every version; hreflang/sitemap only the indexable ones
+    alt = {l: u for l, u in alt.items() if u == url or u not in unfinished_urls()}
     hl = ""
-    if len(alt) > 1 or not noindex:   # single-language pages still get a self link + x-default
+    if url not in unfinished_urls() and (len(alt) > 1 or not noindex):   # single-language pages still get a self link + x-default
         for l in ORDER:
             if l in alt:
                 hl += '<link rel="alternate" hreflang="%s" href="%s%s">' % (HREFLANG[l], BASE, alt[l])
@@ -889,7 +902,7 @@ def render(lang, url, title, desc, body, alt=None, ld=None, og_type="website", a
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#00f3ff"><link rel="manifest" href="/site.webmanifest"><meta name="msapplication-config" content="/browserconfig.xml">%s%s%s%s%s</head>'
            '<body><a class="skip" href="#main">%s</a>%s<main id="main"><div class="wrap">%s</div></main>%s%s%s<script>%s</script>%s</body></html>'
            % (s["html_lang"], (' dir="rtl"' if DIR.get(lang) == "rtl" else "") + ((' data-av-privacy="%s" data-av-cookies="%s" data-av-account="%s/account/"' % (page_url(lang, "privacy"), page_url(lang, "cookies"), PREFIX[lang])) if ACCT_ON else ""), esc(ft), esc(desc), canon, robots, hl, og, tw, CSS_LINK, ("<style>%s</style>" % extra_css) if extra_css else "", feedl, jsonld(ld or []), ('<script>%s</script>' % (LANG_JS % (json.dumps({k: v for k, v in alt.items()}), json.dumps(FULL)))) if not noindex else '',
-              esc(S(lang, "skip")), header(lang, alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts + (ACCT_TAG if ACCT_ON else ""), PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
+              esc(S(lang, "skip")), header(lang, full_alt, active), body, footer(lang), bottom_nav(lang, active or ("home" if url == home_url(lang) else "")), scripts + (ACCT_TAG if ACCT_ON else ""), PWA_JS, BEACON + (consent_html(lang) if not noindex else "")))
     doc = re.sub(r'href="(/(?:favicon\.ico|favicon\.svg|favicon-\d+\.png|apple-touch-icon\.png|safari-pinned-tab\.svg|site\.webmanifest))"', lambda m: 'href="%s?v=%s"' % (m.group(1), ICON_V), doc)   # cache-busting for icons
     write(url.rstrip("/") + "/index.html" if url.endswith("/") else url, doc)
     if not noindex:
@@ -1970,7 +1983,7 @@ def build_page(lang, p):
             w["dateModified"] = p["updated"]
         ld.append(w)
     active = {"about": "about", "partnerships": "work"}.get(p["id"], "")
-    render(lang, p["url"], p["title"], p["description"], body, alt=alt_for("page", p["id"]), ld=ld, active=active, lastmod=p.get("updated"), seo_title=p.get("seo_title"), scripts=form_js, noindex=bool(re.search(r"\[(PLATZHALTER|À COMPLÉTER)", p["body"])))   # unfinished legal placeholders: keep out of the index
+    render(lang, p["url"], p["title"], p["description"], body, alt=alt_for("page", p["id"]), ld=ld, active=active, lastmod=p.get("updated"), seo_title=p.get("seo_title"), scripts=form_js, noindex=unfinished(p))
 
 
 def listing(lang, url, h1, sub, cards_html, crumbs, alt, active, desc=None, extra=""):

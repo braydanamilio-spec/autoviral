@@ -347,7 +347,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
                    "operatingSystem": "Any (web browser)", "inLanguage": lang, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": True},
                   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                      {"@type": "ListItem", "position": 1, "name": ui["home"], "item": base + (PREFIX[lang] or "/")},
+                      {"@type": "ListItem", "position": 1, "name": ui["home"], "item": base + PREFIX[lang] + "/"},
                       {"@type": "ListItem", "position": 2, "name": ui["nav_apps"], "item": base + PREFIX[lang] + "/apps/"},
                       {"@type": "ListItem", "position": 3, "name": c["name"], "item": base + url}]}]
             js = tool_js = open(os.path.join(tdir, "tool.js"), encoding="utf-8").read()

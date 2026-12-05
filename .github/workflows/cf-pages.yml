@@ -45,6 +45,9 @@ jobs:
           n=$(find "$RUNNER_TEMP/cf/dist" -type f | wc -l)
           echo "::notice title=pages upload::$n files, sha $(cat gated/public/deploy-sha.txt)"
           [ "$n" -le 20000 ] || { echo "::error::$n files > Pages limit 20000"; exit 1; }
+      - name: Snapshot live page hashes (before deploy)
+        if: steps.run.outputs.id != ''
+        run: python3 site/indexnow.py --snapshot "$RUNNER_TEMP/live-hashes.json"
       - name: Deploy (wrangler)
         if: steps.run.outputs.id != ''
         env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' }
@@ -71,6 +74,9 @@ jobs:
           done
           [ "$got" = "$want" ] || { echo "::error title=live is stale::aistepguide.com serves ${got:-nothing}, deployed $want"; exit 1; }
           echo "$want" > deployed.txt
+      - name: IndexNow ping (changed URLs only, after the domain serves them)
+        if: steps.run.outputs.id != ''
+        run: python3 site/indexnow.py --diff "$RUNNER_TEMP/live-hashes.json" gated/public/page-hashes.json
       - name: Mark this run as a real deploy (lighthouse / site-qa / apps-ui-sweep skip runs without it)
         if: steps.run.outputs.id != ''
         uses: actions/upload-artifact@v4

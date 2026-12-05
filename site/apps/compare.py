@@ -143,7 +143,7 @@ def build(models_json, langs, prefix, base, out_dir, page, header_fn, footer_fn,
             ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": base + url, "inLanguage": lang, "dateModified": ver},
                   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in faq]},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                      {"@type": "ListItem", "position": 1, "name": s["home"], "item": base + (P or "/")}, {"@type": "ListItem", "position": 2, "name": s["apps"], "item": base + P + "/apps/"},
+                      {"@type": "ListItem", "position": 1, "name": s["home"], "item": base + P + "/"}, {"@type": "ListItem", "position": 2, "name": s["apps"], "item": base + P + "/apps/"},
                       {"@type": "ListItem", "position": 3, "name": s["hub_h1"], "item": base + P + "/apps/compare/"}, {"@type": "ListItem", "position": 4, "name": h1, "item": base + url}]}]
             dd = os.path.join(out_dir, P.lstrip("/"), "apps", "compare", sl); os.makedirs(dd, exist_ok=True)
             open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(page(lang, base, title, desc, url, alts, ld, body, ui, header_fn, footer_fn, script=script_for(ui), ap=ap, head_extra=head_extra, og=og_for("cmp-" + sl, lang)))

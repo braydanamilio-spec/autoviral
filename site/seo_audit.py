@@ -285,6 +285,8 @@ def main():
             for o in (j.get("@graph", [j]) if isinstance(j, dict) else j):
                 ldtypes.append(o.get("@type"))
         check(os.path.getsize(f) + 0 < MAX_PAGE_KB * 1024, "HTML > %dKB: %s" % (MAX_PAGE_KB, c))
+        # Cloudflare Pages answers "/vi" with a 308 to "/vi/": structured data must use the final URL
+        check(not re.search(r'"%s/[a-z]{2}"' % re.escape(BASE), open(f, encoding="utf-8").read()), "URL without trailing slash (redirects): %s" % c)
         # hreflang reciprocity
         for lg, href in p.alts.items():
             if lg == "x-default": continue
@@ -292,7 +294,8 @@ def main():
             tpath = os.path.join(PUB, target.strip("/"), "index.html") if target != "/" else os.path.join(PUB, "index.html")
             if not os.path.exists(tpath):
                 FAILS.append("hreflang target missing %s: %s" % (href, c)); continue
-            back = parse(tpath).alts
+            tp = parse(tpath); back = tp.alts
+            check("noindex" in p.meta.get("robots", "") or "noindex" not in tp.meta.get("robots", ""), "hreflang target is noindex %s: %s" % (href, c))
             check(any(v == BASE + url_of(f) for v in back.values()), "hreflang not reciprocal %s -> %s" % (c, href))
         # internal links + inbound
         for href, rel, tgt, text, in_art in [(a[0], a[1], a[2], a[3], a[4]) for a in p.a]:

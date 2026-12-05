@@ -1,5 +1,5 @@
 name: site-deploy
-# Builds the blog/site, audits it, deploys to Firebase Hosting (Spark, free) and pings IndexNow.
+# Builds the blog/site, audits it, deploys to Firebase Hosting (Spark, free). cf-pages publishes the live domain and pings IndexNow.
 # Runs every 3 hours: articles with publish_at <= now go live automatically (later items stay hidden).
 # Gate: ONE build (job build: SEO audit, lychee) -> seo-gate, article-qa, lang-mix, ui-overlap on that artifact -> deploy only when green.
 # Emergency: workflow_dispatch with skip_gates=true (SEO audit and internal links still block).
@@ -114,8 +114,6 @@ jobs:
         run: |
           if [ -z "$FIREBASE_TOKEN" ] && [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "::error::Add repo secret FIREBASE_TOKEN (see docs/SITE.md, Auto-publish)"; exit 1; fi
         env: { FIREBASE_TOKEN: '${{ secrets.FIREBASE_TOKEN }}', FIREBASE_SERVICE_ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
-      - name: Snapshot live page hashes (before deploy)
-        run: python3 site/indexnow.py --snapshot "$RUNNER_TEMP/live-hashes.json"
       - name: Deploy to Firebase Hosting
         working-directory: site
         run: |
@@ -123,8 +121,6 @@ jobs:
           if [ -n "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"; export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"; unset FIREBASE_TOKEN; fi
           firebase deploy --only hosting --project autoviral-studio-qk --non-interactive
         env: { FIREBASE_TOKEN: '${{ secrets.FIREBASE_TOKEN }}', FIREBASE_SERVICE_ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
-      - name: IndexNow ping (changed URLs only)
-        run: python3 site/indexnow.py --diff "$RUNNER_TEMP/live-hashes.json"
       - name: Mark this run as a real deploy (lighthouse / site-qa / apps-ui-sweep skip runs without it)
         run: echo "$GITHUB_SHA" > deployed.txt
       - uses: actions/upload-artifact@v4
