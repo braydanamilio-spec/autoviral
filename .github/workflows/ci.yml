@@ -144,9 +144,6 @@ jobs:
         run: python3 tests/check_links.py site/public
       - name: Size budgets (<150KB/page, repo size)
         run: python3 tests/check_budget.py site/public
-      - name: Committed site/public is up to date with the generator
-        run: git diff --stat --exit-code -- site/public | tail -20
-        continue-on-error: true   # advisory until the website session confirms the build is deterministic
       - uses: actions/upload-artifact@v4
         with: { name: site-public, path: site/public, retention-days: 3 }
 

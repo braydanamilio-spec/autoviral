@@ -1,6 +1,6 @@
 # /admin: audit and plan (2026-12-04)
 
-Deployed copy = `dashboard/` (built into `site/public/admin` by `site/build.py` in `site-deploy`; the committed `site/public/admin` is stale output, do not edit). Edit `dashboard/src/*`, run `python3 scripts/build_admin.py`.
+Deployed copy = `dashboard/` (built into `site/public/admin` by `site/build.py` in `site-deploy`; `site/public` is build output, not committed). Edit `dashboard/src/*`, run `python3 scripts/build_admin.py`.
 
 ## Audit per menu
 | Menu | Data source | Works | Shell / missing |

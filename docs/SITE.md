@@ -1,6 +1,6 @@
 # SITE — AI Step Guide hub website
 
-Static site, stdlib-Python generator. Source: `site/`, output: `site/public/` (committed, so deploy needs no build).
+Static site, stdlib-Python generator. Source: `site/`, output: `site/public/` (not committed; site-deploy builds it).
 
 ## Layout
 ```

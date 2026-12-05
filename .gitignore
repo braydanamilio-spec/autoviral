@@ -12,7 +12,11 @@ out/
 firestore.rules
 firebase-debug.log
 
-site/public/admin/config.js
+# build output of site/build.py (CI always rebuilds); the three files stay tracked because security.yml compares them with live
+site/public/*
+!site/public/robots.txt
+!site/public/sw.js
+!site/public/feed.xml
 
 __pycache__/
 *.pyc
