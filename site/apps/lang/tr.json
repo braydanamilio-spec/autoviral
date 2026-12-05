@@ -1534,7 +1534,11 @@
     "before": "Orijinal",
     "after": "Sonuç",
     "download": "İndir",
-    "privacy": "transformers.js üzerinden MODNet (Apache-2.0) ile tamamen tarayıcınızda çalışır. Fotoğrafınız cihazınızdan hiç çıkmaz."
+    "privacy": "transformers.js üzerinden MODNet (Apache-2.0) ile tamamen tarayıcınızda çalışır. Fotoğrafınız cihazınızdan hiç çıkmaz.",
+    "batch_wait": "Bekliyor",
+    "batch_err": "Başarısız",
+    "batch_max": "Yalnızca ilk {n} görsel kullanılır.",
+    "batch_all": "Tümünü indir"
    }
   },
   "image-to-text": {
@@ -1580,7 +1584,10 @@
     "once": "OCR motoru ve dil verileri (~{n} MB) bir kez indirilir ve bu tarayıcıda kalır. Resimleriniz asla yüklenmez.",
     "cached": "Zaten indirildi: çevrimdışı çalışır.",
     "conf": "Güven: %{n}",
-    "privacy": "tesseract.js üzerinden Tesseract (Apache-2.0) ile tamamen tarayıcınızda çalışır. Resminiz cihazınızdan hiç çıkmaz."
+    "privacy": "tesseract.js üzerinden Tesseract (Apache-2.0) ile tamamen tarayıcınızda çalışır. Resminiz cihazınızdan hiç çıkmaz.",
+    "batch_wait": "Bekliyor",
+    "batch_err": "Başarısız",
+    "batch_max": "Yalnızca ilk {n} görsel kullanılır."
    }
   },
   "subtitle-studio": {

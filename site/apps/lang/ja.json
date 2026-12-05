@@ -1534,7 +1534,11 @@
     "before": "元の写真",
     "after": "結果",
     "download": "ダウンロード",
-    "privacy": "transformers.js経由のMODNet（Apache-2.0）で、すべてブラウザ内で動作します。写真が端末の外に出ることはありません。"
+    "privacy": "transformers.js経由のMODNet（Apache-2.0）で、すべてブラウザ内で動作します。写真が端末の外に出ることはありません。",
+    "batch_wait": "待機中",
+    "batch_err": "失敗",
+    "batch_max": "最初の{n}枚の画像のみ使用します。",
+    "batch_all": "すべてダウンロード"
    }
   },
   "image-to-text": {
@@ -1580,7 +1584,10 @@
     "once": "OCRエンジンと言語データ（約{n} MB）は一度だけダウンロードされ、このブラウザに保存されます。画像がアップロードされることはありません。",
     "cached": "ダウンロード済み：オフラインで動作します。",
     "conf": "信頼度：{n}%",
-    "privacy": "tesseract.js経由のTesseract（Apache-2.0）で、すべてブラウザ内で動作します。画像が端末の外に出ることはありません。"
+    "privacy": "tesseract.js経由のTesseract（Apache-2.0）で、すべてブラウザ内で動作します。画像が端末の外に出ることはありません。",
+    "batch_wait": "待機中",
+    "batch_err": "失敗",
+    "batch_max": "最初の{n}枚の画像のみ使用します。"
    }
   },
   "subtitle-studio": {

@@ -1534,7 +1534,11 @@
     "before": "원본",
     "after": "결과",
     "download": "다운로드",
-    "privacy": "transformers.js를 통해 MODNet(Apache-2.0)으로 브라우저 안에서만 실행됩니다. 사진은 기기 밖으로 나가지 않습니다."
+    "privacy": "transformers.js를 통해 MODNet(Apache-2.0)으로 브라우저 안에서만 실행됩니다. 사진은 기기 밖으로 나가지 않습니다.",
+    "batch_wait": "대기 중",
+    "batch_err": "실패",
+    "batch_max": "처음 {n}개 이미지만 사용합니다.",
+    "batch_all": "모두 다운로드"
    }
   },
   "image-to-text": {
@@ -1580,7 +1584,10 @@
     "once": "OCR 엔진과 언어 데이터(~{n} MB)는 한 번 다운로드되어 이 브라우저에 남습니다. 이미지는 절대 업로드되지 않습니다.",
     "cached": "이미 다운로드됨: 오프라인으로 작동합니다.",
     "conf": "신뢰도: {n}%",
-    "privacy": "tesseract.js를 통해 Tesseract(Apache-2.0)로 브라우저 안에서만 실행됩니다. 이미지는 기기 밖으로 나가지 않습니다."
+    "privacy": "tesseract.js를 통해 Tesseract(Apache-2.0)로 브라우저 안에서만 실행됩니다. 이미지는 기기 밖으로 나가지 않습니다.",
+    "batch_wait": "대기 중",
+    "batch_err": "실패",
+    "batch_max": "처음 {n}개 이미지만 사용합니다."
    }
   },
   "subtitle-studio": {

@@ -1,0 +1,180 @@
+{
+ "cat": "dev",
+ "data": [],
+ "related": [
+  "prompts",
+  "system-prompts",
+  "agents"
+ ],
+ "see_also": [
+  "prompt-builder",
+  "mcp-config-generator",
+  "ai-token-counter"
+ ],
+ "lang": {
+  "en": {
+   "name": "LLM JSON Fixer & Validator",
+   "card": "Repair broken JSON from an AI reply and see every change.",
+   "title": "LLM JSON Fixer & Validator: repair broken AI JSON",
+   "h1": "LLM JSON fixer and validator",
+   "desc": "Fix broken JSON from ChatGPT, Claude or Gemini: code fences, commas, quotes, comments, truncated output. Every change listed. Runs in your browser.",
+   "intro": "Language models often wrap JSON in prose or code fences, use Python spellings, or stop in the middle. Paste the reply and get formatted JSON with a list of every change, or the exact line and column where it cannot be repaired.",
+   "kw": "json fix repair validator formatter minify llm output trailing comma truncated parse error",
+   "how": [
+    "Paste the model reply, or open a text or JSON file.",
+    "Read the result and the list of fixes, each with its line and column.",
+    "If it cannot be repaired, go to the reported position and correct it.",
+    "Tick Minify if you need one line, then copy or download."
+   ],
+   "method": "A small parser written for this page reads your text in the browser; nothing is uploaded and no code is executed. Numbers and valid strings are copied exactly as written, so long IDs are not rounded. It repairs only common, listed problems and stops with a position when it would have to guess. For cut-off output it closes open strings and brackets and drops an incomplete last member; it cannot recover the missing data. It checks JSON syntax only, not a JSON Schema. Limits: 2,000,000 characters and 500 levels of nesting.",
+   "faq": [
+    [
+     "Is a repaired result guaranteed to be what the model meant?",
+     "No. It is valid JSON, but read the fix list, especially for truncated output and removed text."
+    ],
+    [
+     "Are large numbers changed?",
+     "No. Number text is copied as written, including integers above 2^53."
+    ],
+    [
+     "What happens to NaN, Infinity or undefined?",
+     "JSON has no such values, so they become null and the change is listed."
+    ],
+    [
+     "Does it check my JSON Schema?",
+     "No. It checks syntax only."
+    ]
+   ]
+  },
+  "vi": {
+   "name": "Sửa và kiểm tra JSON từ LLM",
+   "card": "Sửa JSON hỏng trong câu trả lời AI và xem từng thay đổi.",
+   "title": "Sửa JSON hỏng từ AI: kiểm tra và định dạng",
+   "h1": "Sửa và kiểm tra JSON từ LLM",
+   "desc": "Sửa JSON hỏng từ ChatGPT, Claude, Gemini: rào mã, dấu phẩy, dấu nháy, chú thích, đầu ra bị cắt. Liệt kê mọi thay đổi. Chạy trong trình duyệt.",
+   "intro": "Mô hình ngôn ngữ hay bọc JSON trong lời dẫn hoặc rào mã, viết kiểu Python, hoặc dừng giữa chừng. Dán câu trả lời để nhận JSON đã định dạng kèm danh sách mọi thay đổi, hoặc đúng dòng và cột không thể sửa.",
+   "kw": "json sửa lỗi kiểm tra định dạng rút gọn llm dấu phẩy thừa bị cắt",
+   "how": [
+    "Dán câu trả lời của mô hình, hoặc mở tệp văn bản hay JSON.",
+    "Xem kết quả và danh sách chỗ đã sửa, kèm dòng và cột.",
+    "Nếu không sửa được, đến vị trí được báo và chỉnh tay.",
+    "Chọn Rút gọn nếu cần một dòng, rồi sao chép hoặc tải về."
+   ],
+   "method": "Một bộ phân tích viết riêng cho trang này đọc văn bản ngay trong trình duyệt; không tải gì lên và không chạy mã nào. Số và chuỗi hợp lệ được chép nguyên văn nên ID dài không bị làm tròn. Công cụ chỉ sửa các lỗi phổ biến có liệt kê, và dừng lại kèm vị trí khi phải đoán. Với đầu ra bị cắt, công cụ đóng chuỗi và ngoặc còn mở, bỏ phần tử cuối chưa đủ; dữ liệu đã mất không thể khôi phục. Chỉ kiểm tra cú pháp JSON, không kiểm tra JSON Schema. Giới hạn: 2.000.000 ký tự và 500 cấp lồng nhau.",
+   "faq": [
+    [
+     "Kết quả sửa có chắc đúng ý mô hình không?",
+     "Không. Đó là JSON hợp lệ, nhưng hãy đọc danh sách sửa, nhất là khi đầu ra bị cắt hoặc có chữ bị bỏ."
+    ],
+    [
+     "Số lớn có bị đổi không?",
+     "Không. Số được chép nguyên văn, kể cả số nguyên lớn hơn 2^53."
+    ],
+    [
+     "NaN, Infinity hay undefined thì sao?",
+     "JSON không có các giá trị này nên chúng thành null và được liệt kê."
+    ],
+    [
+     "Có kiểm tra JSON Schema không?",
+     "Không. Chỉ kiểm tra cú pháp."
+    ]
+   ]
+  }
+ },
+ "ui": {
+  "en": {
+   "example": "Try an example",
+   "in_l": "Model reply or broken JSON",
+   "in_ph": "Paste the reply here",
+   "go": "Fix and format",
+   "minify": "Minify",
+   "out_l": "Result",
+   "cut": "Preview shortened. Copy and download include everything.",
+   "fx_h": "Fixes applied",
+   "check_note": "Valid JSON is not the same as correct data. Check the values before you use them.",
+   "pos": "Line {l}, column {c}",
+   "st_valid": "Already valid JSON. Nothing was changed apart from formatting.",
+   "st_fixed": "Repaired. Notes and fixes: {n}.",
+   "fx_more": "{n} more not shown.",
+   "fx_space": "Replaced a non-standard space",
+   "fx_comment": "Removed a comment",
+   "fx_squote": "Changed single quotes to double quotes",
+   "fx_escape": "Fixed an invalid escape",
+   "fx_control": "Escaped a raw line break or control character",
+   "fx_cut_string": "Closed an unfinished string (text is cut off)",
+   "fx_number": "Rewrote a non-standard number",
+   "fx_python": "Converted a Python value",
+   "fx_nonjson": "Replaced a value JSON does not support with null",
+   "fx_cut_check": "The input may stop here: check this last value",
+   "fx_cut_literal": "Completed a cut-off true, false or null",
+   "fx_cut_number": "Trimmed a cut-off number",
+   "fx_trailing": "Removed a trailing comma",
+   "fx_cut_object": "Closed an unfinished object",
+   "fx_cut_array": "Closed an unfinished array",
+   "fx_extra_comma": "Removed an extra comma",
+   "fx_missing_comma": "Added a missing comma",
+   "fx_cut_drop": "Dropped an incomplete last item",
+   "fx_unquoted": "Quoted an unquoted key",
+   "fx_duplicate": "Warning: duplicate key, both kept",
+   "fx_fence": "Removed a Markdown code fence",
+   "fx_prose": "Removed text around the JSON",
+   "fx_after": "Removed text after the JSON, check that no data is lost",
+   "er_big": "The text is over 2,000,000 characters.",
+   "er_deep": "Nesting is too deep (limit 500).",
+   "er_char": "Unexpected character.",
+   "er_word": "Unquoted or unknown value; it will not be guessed.",
+   "er_mismatch": "This closing bracket does not match the open one.",
+   "er_comma": "Missing comma, or an unescaped quote inside a string.",
+   "er_key": "A key was expected.",
+   "er_colon": "A colon was expected after the key.",
+   "er_nojson": "No JSON value found."
+  },
+  "vi": {
+   "example": "Dùng thử ví dụ",
+   "in_l": "Câu trả lời của mô hình hoặc JSON hỏng",
+   "in_ph": "Dán câu trả lời vào đây",
+   "go": "Sửa và định dạng",
+   "minify": "Rút gọn",
+   "out_l": "Kết quả",
+   "cut": "Bản xem trước đã rút ngắn. Sao chép và tải về có đầy đủ.",
+   "fx_h": "Các chỗ đã sửa",
+   "check_note": "JSON hợp lệ chưa chắc là dữ liệu đúng. Hãy kiểm tra giá trị trước khi dùng.",
+   "pos": "Dòng {l}, cột {c}",
+   "st_valid": "JSON đã hợp lệ. Chỉ định dạng lại, không đổi gì khác.",
+   "st_fixed": "Đã sửa. Số ghi chú và chỗ sửa: {n}.",
+   "fx_more": "Còn {n} mục không hiển thị.",
+   "fx_space": "Thay khoảng trắng không chuẩn",
+   "fx_comment": "Bỏ chú thích",
+   "fx_squote": "Đổi nháy đơn thành nháy kép",
+   "fx_escape": "Sửa ký tự thoát không hợp lệ",
+   "fx_control": "Thoát ký tự xuống dòng hoặc ký tự điều khiển",
+   "fx_cut_string": "Đóng chuỗi chưa kết thúc (văn bản bị cắt)",
+   "fx_number": "Viết lại số không đúng chuẩn",
+   "fx_python": "Chuyển giá trị kiểu Python",
+   "fx_nonjson": "Thay giá trị JSON không hỗ trợ bằng null",
+   "fx_cut_check": "Đầu vào có thể dừng ở đây: hãy kiểm tra giá trị cuối",
+   "fx_cut_literal": "Hoàn tất true, false hoặc null bị cắt",
+   "fx_cut_number": "Cắt bỏ phần dở của số",
+   "fx_trailing": "Bỏ dấu phẩy thừa ở cuối",
+   "fx_cut_object": "Đóng đối tượng chưa kết thúc",
+   "fx_cut_array": "Đóng mảng chưa kết thúc",
+   "fx_extra_comma": "Bỏ dấu phẩy thừa",
+   "fx_missing_comma": "Thêm dấu phẩy bị thiếu",
+   "fx_cut_drop": "Bỏ phần tử cuối chưa đầy đủ",
+   "fx_unquoted": "Thêm nháy cho khóa",
+   "fx_duplicate": "Cảnh báo: khóa trùng, giữ cả hai",
+   "fx_fence": "Bỏ rào mã Markdown",
+   "fx_prose": "Bỏ chữ xung quanh JSON",
+   "fx_after": "Bỏ chữ sau JSON, hãy kiểm tra không mất dữ liệu",
+   "er_big": "Văn bản dài hơn 2.000.000 ký tự.",
+   "er_deep": "Lồng nhau quá sâu (giới hạn 500).",
+   "er_char": "Ký tự không mong đợi.",
+   "er_word": "Giá trị không có nháy hoặc không rõ; công cụ không đoán.",
+   "er_mismatch": "Dấu đóng ngoặc không khớp với dấu mở.",
+   "er_comma": "Thiếu dấu phẩy, hoặc có dấu nháy chưa thoát trong chuỗi.",
+   "er_key": "Cần có một khóa ở đây.",
+   "er_colon": "Cần dấu hai chấm sau khóa.",
+   "er_nojson": "Không tìm thấy giá trị JSON."
+  }
+ }
+}

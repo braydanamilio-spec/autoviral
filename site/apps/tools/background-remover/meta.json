@@ -80,7 +80,11 @@
    "before": "Original",
    "after": "Result",
    "download": "Download",
-   "privacy": "Runs entirely in your browser with MODNet (Apache-2.0) through transformers.js. Your photo never leaves your device."
+   "privacy": "Runs entirely in your browser with MODNet (Apache-2.0) through transformers.js. Your photo never leaves your device.",
+   "batch_wait": "Waiting",
+   "batch_err": "Failed",
+   "batch_max": "Only the first {n} images are used.",
+   "batch_all": "Download all"
   },
   "vi": {
    "f_file": "Ảnh (hoặc dán ảnh)",
@@ -93,7 +97,11 @@
    "before": "Ảnh gốc",
    "after": "Kết quả",
    "download": "Tải",
-   "privacy": "Chạy hoàn toàn trong trình duyệt với MODNet (Apache-2.0) qua transformers.js. Ảnh của bạn không rời khỏi máy."
+   "privacy": "Chạy hoàn toàn trong trình duyệt với MODNet (Apache-2.0) qua transformers.js. Ảnh của bạn không rời khỏi máy.",
+   "batch_wait": "Đang chờ",
+   "batch_err": "Lỗi",
+   "batch_max": "Chỉ dùng {n} ảnh đầu tiên.",
+   "batch_all": "Tải tất cả"
   }
  }
 }

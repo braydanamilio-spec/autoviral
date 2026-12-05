@@ -1534,7 +1534,11 @@
     "before": "Original",
     "after": "Résultat",
     "download": "Télécharger",
-    "privacy": "Fonctionne entièrement dans votre navigateur avec MODNet (Apache-2.0) via transformers.js. Votre photo ne quitte jamais votre appareil."
+    "privacy": "Fonctionne entièrement dans votre navigateur avec MODNet (Apache-2.0) via transformers.js. Votre photo ne quitte jamais votre appareil.",
+    "batch_wait": "En attente",
+    "batch_err": "Échec",
+    "batch_max": "Seules les {n} premières images sont utilisées.",
+    "batch_all": "Tout télécharger"
    }
   },
   "image-to-text": {
@@ -1580,7 +1584,10 @@
     "once": "Le moteur d'OCR et les données de langue (~{n} Mo) se téléchargent une fois, puis restent dans ce navigateur. Vos images ne sont jamais envoyées.",
     "cached": "Déjà téléchargé : fonctionne hors ligne.",
     "conf": "Confiance : {n} %",
-    "privacy": "Fonctionne entièrement dans votre navigateur avec Tesseract (Apache-2.0) via tesseract.js. Votre image ne quitte jamais votre appareil."
+    "privacy": "Fonctionne entièrement dans votre navigateur avec Tesseract (Apache-2.0) via tesseract.js. Votre image ne quitte jamais votre appareil.",
+    "batch_wait": "En attente",
+    "batch_err": "Échec",
+    "batch_max": "Seules les {n} premières images sont utilisées."
    }
   },
   "subtitle-studio": {

@@ -1534,7 +1534,11 @@
     "before": "Asli",
     "after": "Hasil",
     "download": "Unduh",
-    "privacy": "Berjalan sepenuhnya di browser Anda dengan MODNet (Apache-2.0) melalui transformers.js. Foto Anda tidak pernah keluar dari perangkat."
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan MODNet (Apache-2.0) melalui transformers.js. Foto Anda tidak pernah keluar dari perangkat.",
+    "batch_wait": "Menunggu",
+    "batch_err": "Gagal",
+    "batch_max": "Hanya {n} gambar pertama yang dipakai.",
+    "batch_all": "Unduh semua"
    }
   },
   "image-to-text": {
@@ -1580,7 +1584,10 @@
     "once": "Mesin OCR dan data bahasa (~{n} MB) diunduh sekali, lalu tetap di browser ini. Gambar Anda tidak pernah diunggah.",
     "cached": "Sudah diunduh: berjalan offline.",
     "conf": "Keyakinan: {n}%",
-    "privacy": "Berjalan sepenuhnya di browser Anda dengan Tesseract (Apache-2.0) melalui tesseract.js. Gambar Anda tidak pernah keluar dari perangkat."
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan Tesseract (Apache-2.0) melalui tesseract.js. Gambar Anda tidak pernah keluar dari perangkat.",
+    "batch_wait": "Menunggu",
+    "batch_err": "Gagal",
+    "batch_max": "Hanya {n} gambar pertama yang dipakai."
    }
   },
   "subtitle-studio": {

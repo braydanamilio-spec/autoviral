@@ -1,13 +1,14 @@
 <section class="card tool">
  <h2 class="sr">{{h1}}</h2>
  <div class="grid g2">
-  <div><label for="file">{{f_file}}</label><input id="file" type="file" accept="image/*"></div>
+  <div><label for="file">{{f_file}}</label><input id="file" type="file" accept="image/*" multiple></div>
   <div><label for="bg">{{f_bg}}</label><select id="bg"><option value="">{{bg_none}}</option><option value="#ffffff">{{bg_white}}</option><option value="#000000">{{bg_black}}</option><option value="custom">{{bg_custom}}</option></select> <input id="bgc" type="color" value="#22d3ee" aria-label="{{bg_custom}}" hidden></div>
  </div>
  <div class="row"><button class="btn primary" id="go" type="button" disabled>{{go}}</button><span class="small" id="src" role="status"></span></div>
  <p class="small" id="note"></p>
  <progress id="bar" class="mlbar" hidden></progress><p class="small" id="msg" role="status" aria-live="polite"></p>
+ <ul class="imgl" id="list" hidden></ul>
  <div class="grid g2 bgr"><figure><figcaption class="small">{{before}}</figcaption><img id="inp" alt="{{before}}" width="640" height="480" hidden></figure><figure><figcaption class="small">{{after}}</figcaption><canvas id="outc" class="chk" role="img" aria-label="{{after}}" hidden></canvas></figure></div>
- <div class="row"><button class="btn primary" id="dl" type="button" disabled>{{download}} PNG</button></div>
+ <div class="row"><button class="btn primary" id="dl" type="button" disabled>{{download}} PNG</button><button class="btn" id="dlall" type="button" disabled hidden></button><button class="btn" id="clr" type="button" hidden>{{clear}}</button></div>
  <p class="note">{{privacy}}</p>
 </section>

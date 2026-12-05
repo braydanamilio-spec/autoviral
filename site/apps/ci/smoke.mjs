@@ -184,6 +184,12 @@ TESTS['mcp-config-generator'] = async (page) => {
   await page.waitForFunction(() => { try { const o = JSON.parse(document.querySelector('#res').textContent); return o.mcpServers.keepme && o.mcpServers.ZzProbe42 && o.other === 1; } catch { return false; } }, null, { timeout: 15000 });
   return r + ' + merge ok';
 };
+/* broken LLM output in, valid JSON out */
+TESTS['llm-json-fixer'] = async (page) => {
+  await page.fill('#in', "Sure! ```json\n{name: 'Ann', ok: True, list: [1,2,],}\n```");
+  await page.waitForFunction(() => { try { const o = JSON.parse(document.querySelector('#res').textContent); return o.name === 'Ann' && o.ok === true && o.list.length === 2; } catch { return false; } }, null, { timeout: 15000 });
+  return 'repaired';
+};
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
   if (!n) throw new Error('no comparisons listed');
@@ -218,7 +224,10 @@ TESTS['background-remover'] = async (page) => {
   await page.setInputFiles('#file', fx('photo.png'));
   await page.click('#go');
   await page.waitForSelector('#dl:not([disabled])', { timeout: 240000 });
-  return 'cut-out ready';
+  await page.setInputFiles('#file', [fx('photo.png'), fx('photo.png')]);
+  await page.click('#go');
+  await page.waitForFunction(() => document.querySelectorAll('#list li button.btn:not([disabled])').length === 2, null, { timeout: 240000 });
+  return 'cut-out ready, batch of 2';
 };
 TESTS['image-to-text'] = async (page) => {
   const b64 = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 900; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 200); x.fillStyle = '#000'; x.font = '72px sans-serif'; x.fillText('HELLO WORLD 2026', 40, 125); return c.toDataURL('image/png').split(',')[1]; });
@@ -226,7 +235,13 @@ TESTS['image-to-text'] = async (page) => {
   await page.setInputFiles('#file', { name: 'text.png', mimeType: 'image/png', buffer: Buffer.from(b64, 'base64') });
   await page.click('#go');
   await page.waitForFunction(() => /HELLO/i.test(document.querySelector('#out').value), null, { timeout: 180000 });
-  return (await page.inputValue('#out')).trim();
+  const one = (await page.inputValue('#out')).trim();
+  // batch: two images give two headed blocks in one text
+  const f = { mimeType: 'image/png', buffer: Buffer.from(b64, 'base64') };
+  await page.setInputFiles('#file', [{ name: 'a.png', ...f }, { name: 'b.png', ...f }]);
+  await page.click('#go');
+  await page.waitForFunction(() => { const v = document.querySelector('#out').value; return /=== a\.png ===[\s\S]*HELLO[\s\S]*=== b\.png ===[\s\S]*HELLO/i.test(v); }, null, { timeout: 180000 });
+  return one + ' + batch of 2';
 };
 TESTS['speech-to-text'] = async (page) => {
   if (!process.env.SPEECH_WAV) return 'skipped (no SPEECH_WAV)';
@@ -253,7 +268,8 @@ for (const bn of browsers) {
   for (const w of widths) {
     for (const t of tools) {
       if (ONCE.includes(t) && !(bn === 'chromium' && w !== 375)) continue;
-      const lang = w === 375 ? 'ar' : bn === 'webkit' ? 'vi' : 'en';   // cover RTL on mobile, vi + en on desktop
+      let lang = w === 375 ? 'ar' : bn === 'webkit' ? 'vi' : 'en';   // cover RTL on mobile, vi + en on desktop
+      if (!fs.existsSync(path.join(ROOT, PAGES[lang], 'apps', t, 'index.html'))) lang = 'vi';   // new tools ship en + vi first
       const ctx = await browser.newContext({ viewport: { width: w, height: w === 375 ? 812 : 900 }, serviceWorkers: 'block' });
       if (bn === 'chromium') await ctx.grantPermissions(['microphone'], { origin: ORIGIN });
       await serve(ctx);
