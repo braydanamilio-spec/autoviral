@@ -1,0 +1,262 @@
+{
+ "outro": {
+  "takeaway": "Une voix n'est pas une preuve.",
+  "action": "Choisissez un mot de passe familial.",
+  "next": "Ces e-mails qui commandent l'IA"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 11",
+ "title": "Cette voix veut de l'argent : vraie ?",
+ "steps": [
+  "APPEL",
+  "COMMENT",
+  "SIGNES",
+  "STOP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 appel :",
+    "votre enfant, vite ?"
+   ],
+   "say": "1 appel : votre enfant veut de l'argent. Vrai ?",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ATTENDEZ",
+   "sub": "une voix n'est pas une preuve",
+   "say": "Attendez. Une voix familière n'est pas une preuve.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Il suffit d'un court extrait et d'un logiciel.",
+   "sub": "Selon l'alerte de la FTC",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "COMMENT ÇA MARCHE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "extrait vocal publié en ligne"
+     },
+     {
+      "out": "→ logiciel → faux appel"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3 S",
+   "label": "échantillon dans une étude de 2023",
+   "sub": "Un résultat de laboratoire",
+   "say": "Une étude s'est contentée de 3 secondes de voix.",
+   "src": "https://arxiv.org/abs/2301.02111"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "L'ENTENDRIEZ-VOUS ?",
+   "sub": "Ne misez pas sur l'oreille",
+   "say": "Pouvez-vous l'entendre ?",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "IDENTIQUE",
+   "label": "des voix clonées presque pareilles",
+   "sub": "Alerte du FBI, 2026",
+   "say": "Le FBI dit qu'elles peuvent sembler quasi identiques.",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Signes : urgence, silence, paiement impossible à annuler.",
+   "sub": "Alors, stop",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "SIGNES : URGENCE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "« Envoie tout de suite ! »"
+     },
+     {
+      "out": "« Ne le dis à personne. »"
+     },
+     {
+      "out": "crypto, cartes cadeaux"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Raccrocher",
+    "Numéro enregistré",
+    "Mot de passe"
+   ],
+   "sub": "Étape 1",
+   "say": "Première étape : raccrochez.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Le piège : composer le numéro que donne l'appelant.",
+   "sub": "Utilisez vos propres contacts",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "QUEL NUMÉRO ?",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "son numéro : non"
+     },
+     {
+      "out": "votre numéro enregistré : oui"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Raccrocher",
+    "Numéro enregistré",
+    "Mot de passe"
+   ],
+   "sub": "Étape 2",
+   "say": "Deuxième étape : appelez le numéro enregistré.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 ÉTAPES",
+   "items": [
+    "Raccrocher",
+    "Numéro enregistré",
+    "Mot de passe"
+   ],
+   "sub": "Étape 3",
+   "say": "Troisième étape : demandez le mot de passe familial.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Pas de réponse ? Essayez un autre proche. Ne payez pas.",
+   "sub": "Selon le conseil de la FTC",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "PAS DE RÉPONSE",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "appeler un autre proche"
+     },
+     {
+      "out": "ou un de ses amis"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "La voix ne prouve rien",
+    "Rappeler le bon numéro",
+    "Avoir un mot de passe"
+   ],
+   "sub": "Récap",
+   "say": "En bref : raccrochez, rappelez, puis demandez.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Choisissez un mot de passe familial",
+   "sub": "Ensuite : e-mails et IA",
+   "say": "1 appel pour de l'argent n'est peut-être pas votre enfant. Conseil : essayez ceci, un mot de passe.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "analysis",
+  "pitfalls"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "verified": "2026-12-05",
+   "claim": "Court extrait et logiciel de clonage ; appeler un numéro connu ; virement, crypto, cartes cadeaux sont des signaux d'alerte"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+   "verified": "2026-12-05",
+   "claim": "Alerte de déc. 2024 : proches clonés, accès aux comptes ; mot de passe ; limiter sa voix en ligne"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+   "verified": "2026-12-05",
+   "claim": "Alerte de mai 2025 : vérifier les numéros soi-même, ne jamais partager les codes 2FA"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "verified": "2026-12-05",
+   "claim": "Alerte de juillet 2026 : voix clonées quasi identiques ; faux récupérateurs de fonds"
+  },
+  {
+   "url": "https://arxiv.org/abs/2301.02111",
+   "verified": "2026-12-05",
+   "claim": "Article de 2023 : synthèse à partir d'un échantillon de 3 secondes"
+  },
+  {
+   "url": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html",
+   "verified": "2026-12-05",
+   "claim": "Signes d'un faux appel vidéo"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

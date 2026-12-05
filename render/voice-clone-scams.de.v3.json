@@ -1,0 +1,262 @@
+{
+ "outro": {
+  "takeaway": "Eine Stimme ist kein Beweis.",
+  "action": "Familien-Codewort vereinbaren.",
+  "next": "E-Mails, die KI steuern"
+ },
+ "lang": "de",
+ "voice": "Anna",
+ "series": "KI SCHRITT FÜR SCHRITT",
+ "ep": "FOLGE 11",
+ "title": "Die Stimme will Geld: echt?",
+ "steps": [
+  "ANRUF",
+  "WIE",
+  "ZEICHEN",
+  "STOPP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 Anruf:",
+    "Kind braucht Geld?"
+   ],
+   "say": "1 Anruf: Dein Kind braucht Geld. Echt?",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "WARTE",
+   "sub": "eine Stimme ist kein Beweis",
+   "say": "Warte. Eine vertraute Stimme ist kein Beweis.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Es reichen ein kurzer Clip und Klonsoftware.",
+   "sub": "Laut FTC-Warnung",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "SO GEHT ES",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "Sprachclip online gepostet"
+     },
+     {
+      "out": "→ Software → falscher Anruf"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3 SEK.",
+   "label": "Sprachprobe in einer Studie 2023",
+   "sub": "Ein Laborergebnis",
+   "say": "Eine Studie brauchte 3 Sekunden Sprachprobe.",
+   "src": "https://arxiv.org/abs/2301.02111"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "HÖRST DU DAS?",
+   "sub": "Verlass dich nicht aufs Ohr",
+   "say": "Kannst du es beim Zuhören erkennen?",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "IDENTISCH",
+   "label": "Klonstimmen klingen fast gleich",
+   "sub": "Warnung des FBI, 2026",
+   "say": "Laut FBI können sie fast identisch klingen.",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Zeichen: Eile, Schweigen, Zahlungen ohne Rückholung.",
+   "sub": "Dann stopp",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "ZEICHEN: EILE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "„Schick es sofort!“"
+     },
+     {
+      "out": "„Sag es niemandem.“"
+     },
+     {
+      "out": "Krypto, Geschenkkarten"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Auflegen",
+    "Gespeicherte Nr.",
+    "Codewort fragen"
+   ],
+   "sub": "Schritt 1",
+   "say": "Schritt eins: Leg auf.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Die Falle: die Nummer wählen, die der Anrufer nennt.",
+   "sub": "Nutze deine eigenen Kontakte",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "WELCHE NUMMER?",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "seine Nummer: nein"
+     },
+     {
+      "out": "deine gespeicherte: ja"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Auflegen",
+    "Gespeicherte Nr.",
+    "Codewort fragen"
+   ],
+   "sub": "Schritt 2",
+   "say": "Schritt zwei: Ruf die gespeicherte Nummer an.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SCHRITTE",
+   "items": [
+    "Auflegen",
+    "Gespeicherte Nr.",
+    "Codewort fragen"
+   ],
+   "sub": "Schritt 3",
+   "say": "Schritt drei: Frag nach dem Familien-Codewort.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Niemand da? Frag andere Verwandte. Nicht zahlen.",
+   "sub": "Nach Rat der FTC",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "KEINE ANTWORT",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "andere Verwandte anrufen"
+     },
+     {
+      "out": "oder Freunde der Person"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "FAZIT",
+   "items": [
+    "Stimme ist kein Beweis",
+    "Gespeicherte Nr. anrufen",
+    "Codewort nutzen"
+   ],
+   "sub": "Fazit",
+   "say": "Kurz gesagt: auflegen, zurückrufen, dann nachfragen.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "JETZT TESTEN",
+   "hint": "Familien-Codewort vereinbaren",
+   "sub": "Nächstes Mal: E-Mails steuern KI",
+   "say": "1 Anruf um Geld ist vielleicht nicht dein Kind. Probier es jetzt: Vereinbart ein Codewort.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "analysis",
+  "pitfalls"
+ ],
+ "disclosure": "Die Stimme in diesem Video ist KI-generiert (synthetische Stimme), die Grafiken entstehen per Code. Diese deutsche Fassung wurde noch nicht von Muttersprachlern geprüft. Fakten anhand der verlinkten Quellen geprüft; als Annahme markierte Zahlen dienen nur zur Veranschaulichung.",
+ "sources": [
+  {
+   "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "verified": "2026-12-05",
+   "claim": "Kurzer Clip plus Klonprogramm; bekannte Nummer anrufen; Überweisung, Krypto, Geschenkkarten sind Warnzeichen"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+   "verified": "2026-12-05",
+   "claim": "Warnung vom Dez. 2024: geklonte Angehörige, Kontozugriff; Codewort; Stimme online begrenzen"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+   "verified": "2026-12-05",
+   "claim": "Warnung vom Mai 2025: Nummern selbst prüfen, 2FA-Codes nie weitergeben"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "verified": "2026-12-05",
+   "claim": "Warnung vom Juli 2026: geklonte Stimmen fast identisch; falsche Helfer zur Geldrückholung"
+  },
+  {
+   "url": "https://arxiv.org/abs/2301.02111",
+   "verified": "2026-12-05",
+   "claim": "Studie von 2023: Sprachsynthese aus 3-Sekunden-Probe"
+  },
+  {
+   "url": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html",
+   "verified": "2026-12-05",
+   "claim": "Anzeichen eines gefälschten Videoanrufs"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
