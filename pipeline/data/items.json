@@ -1,6 +1,163 @@
 {
  "items": [
   {
+   "category": "release_notes",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "id": "dbe1af0d4173",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-05T02:59:33Z",
+   "source": "openai-python",
+   "summary": "3.64.0 (2026-12-05) ⚠ BREAKING CHANGES api: Type checkers can flag direct provider.region access even for bucket-only callers. At runtime, reading it on a custom endpoint raises AttributeError . Check provider.type != \"custom_endpoint\" first. ( #4374 ) Features api: add memory and history to beta agents ( #4372 ) ( cc52701 ) api: add model and token category to organization costs ( #4365 ) ( 43b6f",
+   "title": "v3.64.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "hn": {
+    "comments": 0,
+    "id": 50769342,
+    "points": 75
+   },
+   "id": "bb224601c2a1",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T01:56:13Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+   "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "id": "94c450dbfd28",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-05T01:29:08Z",
+   "source": "techcrunch-ai",
+   "summary": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
+   "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+   "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "id": "c625f86195ce",
+   "lang": "en",
+   "org": "google",
+   "published": "2026-12-05T01:19:21Z",
+   "source": "gemini-cli",
+   "summary": "What's Changed refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in #30601 chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in #30594 Full Changelog : v0.73.0-nightly.20261204.gd2d10b90a...v0.73.0-nightly.20261205.g8ba1fdb29",
+   "title": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "hn": {
+    "comments": 0,
+    "id": 50769076,
+    "points": 75
+   },
+   "id": "135e75062a4f",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T01:08:51Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false",
+   "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "hn": {
+    "comments": 100,
+    "id": 50768834,
+    "points": 250
+   },
+   "id": "e030c0b3894d",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-05T00:32:42Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "My OpenAI Dot made a discovery without me asking",
+   "url": "https://echo.ls/dots-cwc/"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "id": "3c3b6a55b62b",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-05T00:14:47Z",
+   "source": "techcrunch-ai",
+   "summary": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
+   "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+   "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+  },
+  {
+   "category": "release_notes",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "id": "baad84fab879",
+   "lang": "en",
+   "org": "github",
+   "published": "2026-12-04T22:38:42Z",
+   "source": "github-changelog",
+   "summary": "The user-level 1-day and 28-day reports in the Copilot usage metrics API now include pull request activity for enterprises and organizations. Each user row includes a pull_requests object showing how… The post Copilot usage metrics API adds user pull request activity appeared first on The GitHub Blog .",
+   "title": "Copilot usage metrics API adds user pull request activity",
+   "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "hn": {
+    "comments": 75,
+    "id": 50767641,
+    "points": 125
+   },
+   "id": "965f2e86baf9",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T22:12:40Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+   "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645"
+  },
+  {
+   "category": "media",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "id": "854ce5637c34",
+   "lang": "en",
+   "org": "techcrunch",
+   "published": "2026-12-04T22:07:35Z",
+   "source": "techcrunch-ai",
+   "summary": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.",
+   "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+   "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+  },
+  {
+   "category": "community",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "hn": {
+    "comments": 0,
+    "id": 50767519,
+    "points": 75
+   },
+   "id": "5dbed716a4b4",
+   "lang": "en",
+   "org": "hackernews",
+   "published": "2026-12-04T22:01:24Z",
+   "source": "hn-top",
+   "summary": "",
+   "title": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
+   "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/"
+  },
+  {
    "category": "media",
    "first_seen": "2026-12-04T21:55:46Z",
    "id": "731c1b93fbf2",
@@ -18,7 +175,7 @@
    "hn": {
     "comments": 0,
     "id": 50766754,
-    "points": 0
+    "points": 20
    },
    "id": "f35320492745",
    "lang": "en",
@@ -69,9 +226,9 @@
    "category": "community",
    "first_seen": "2026-12-04T21:55:46Z",
    "hn": {
-    "comments": 0,
+    "comments": 25,
     "id": 50765708,
-    "points": 50
+    "points": 100
    },
    "id": "5bae5fef03cb",
    "lang": "en",
@@ -86,9 +243,9 @@
    "category": "community",
    "first_seen": "2026-12-04T21:55:46Z",
    "hn": {
-    "comments": 25,
+    "comments": 50,
     "id": 50765700,
-    "points": 50
+    "points": 150
    },
    "id": "661cdefb957c",
    "lang": "en",
@@ -115,9 +272,9 @@
    "category": "community",
    "first_seen": "2026-12-04T21:55:46Z",
    "hn": {
-    "comments": 25,
+    "comments": 50,
     "id": 50765531,
-    "points": 20
+    "points": 40
    },
    "id": "cdb13700e122",
    "lang": "en",
@@ -180,9 +337,9 @@
    "category": "community",
    "first_seen": "2026-12-04T21:55:46Z",
    "hn": {
-    "comments": 100,
+    "comments": 175,
     "id": 50764475,
-    "points": 200
+    "points": 300
    },
    "id": "6bd6e9a95d42",
    "lang": "en",
@@ -245,9 +402,9 @@
    "category": "community",
    "first_seen": "2026-12-04T21:55:46Z",
    "hn": {
-    "comments": 400,
+    "comments": 550,
     "id": 50762585,
-    "points": 600
+    "points": 800
    },
    "id": "2d2a71b36f53",
    "lang": "en",
@@ -413,7 +570,7 @@
    "hn": {
     "comments": 300,
     "id": 50760520,
-    "points": 525
+    "points": 575
    },
    "id": "4f0840e12bba",
    "lang": "en",
@@ -526,7 +683,7 @@
    "hn": {
     "comments": 125,
     "id": 50758542,
-    "points": 250
+    "points": 300
    },
    "id": "332aa90980f4",
    "lang": "en",
@@ -541,9 +698,9 @@
    "category": "community",
    "first_seen": "2026-12-04T13:55:22Z",
    "hn": {
-    "comments": 300,
+    "comments": 350,
     "id": 50757517,
-    "points": 400
+    "points": 500
    },
    "id": "7d6236d6470e",
    "lang": "en",
@@ -1420,6 +1577,18 @@
    "summary": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
    "title": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
    "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/"
+  },
+  {
+   "category": "official_blog",
+   "first_seen": "2026-12-05T03:30:25Z",
+   "id": "ec151540fd4f",
+   "lang": "en",
+   "org": "openai",
+   "published": "2026-12-04T00:00:00Z",
+   "source": "openai-news",
+   "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+   "title": "Sierra completes 3 months of work in 2 days with Codex",
+   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex"
   },
   {
    "category": "official_blog",
@@ -7494,18 +7663,6 @@
    "summary": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously ), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly,",
    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
-  },
-  {
-   "category": "official_blog",
-   "first_seen": "2026-12-04T04:04:20Z",
-   "id": "b0155e8f2939",
-   "lang": "en",
-   "org": "huggingface",
-   "published": "2026-11-28T00:00:00Z",
-   "source": "hf-blog",
-   "summary": "",
-   "title": "Evaluating agents entirely on the Hub",
-   "url": "https://huggingface.co/blog/agent-evals-on-the-hub"
   }
  ]
 }

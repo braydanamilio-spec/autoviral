@@ -34,19 +34,19 @@
     "ja"
    ],
    "draftable": false,
-   "hn_points": 200,
+   "hn_points": 300,
    "id": "s-977b13d55e",
    "orgs": [
     "hackernews"
    ],
    "parts": {
     "fit": 0.33,
-    "fresh": 0.83,
-    "heat": 0.87,
+    "fresh": 0.67,
+    "heat": 0.94,
     "trust": 0.6
    },
    "published": "2026-12-04T18:03:19Z",
-   "score": 74,
+   "score": 72,
    "sources": [
     "https://spectrum.ieee.org/anthropic-ipo-security"
    ],
@@ -56,43 +56,6 @@
    ],
    "type": "community",
    "url": "https://spectrum.ieee.org/anthropic-ipo-security"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-9d249009f4",
-   "orgs": [
-    "github"
-   ],
-   "parts": {
-    "fit": 1.0,
-    "fresh": 0.92,
-    "heat": 0.0,
-    "trust": 0.85
-   },
-   "published": "2026-12-04T20:53:47Z",
-   "score": 65,
-   "sources": [
-    "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
-   ],
-   "title": "GitHub Copilot in VS Code, November 2026 releases",
-   "topics": [
-    "coding"
-   ],
-   "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
   },
   {
    "channels": [
@@ -150,6 +113,78 @@
     "hi",
     "ja"
    ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-9d249009f4",
+   "orgs": [
+    "github"
+   ],
+   "parts": {
+    "fit": 1.0,
+    "fresh": 0.75,
+    "heat": 0.0,
+    "trust": 0.85
+   },
+   "published": "2026-12-04T20:53:47Z",
+   "score": 61,
+   "sources": [
+    "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
+   ],
+   "title": "GitHub Copilot in VS Code, November 2026 releases",
+   "topics": [
+    "coding"
+   ],
+   "type": "news",
+   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
+   "id": "s-04649ec9b7",
+   "orgs": [
+    "google"
+   ],
+   "parts": {
+    "fit": 0.83,
+    "fresh": 0.92,
+    "heat": 0.0,
+    "trust": 0.75
+   },
+   "published": "2026-12-05T01:19:21Z",
+   "score": 60,
+   "sources": [
+    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
+   ],
+   "title": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
+   "topics": [],
+   "type": "news",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
    "draftable": true,
    "hn_points": 1075,
    "id": "s-2fab1b5d17",
@@ -193,18 +228,55 @@
    ],
    "draftable": false,
    "hn_points": 0,
+   "id": "s-578c3e5361",
+   "orgs": [
+    "openai"
+   ],
+   "parts": {
+    "fit": 0.5,
+    "fresh": 1.0,
+    "heat": 0.0,
+    "trust": 0.8
+   },
+   "published": "2026-12-05T02:59:33Z",
+   "score": 59,
+   "sources": [
+    "https://github.com/openai/openai-python/releases/tag/v3.64.0"
+   ],
+   "title": "v3.64.0",
+   "topics": [
+    "agents"
+   ],
+   "type": "news",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0"
+  },
+  {
+   "channels": [
+    "pt-BR",
+    "pt-PT",
+    "en",
+    "de",
+    "fr",
+    "vi",
+    "es",
+    "id",
+    "hi",
+    "ja"
+   ],
+   "draftable": false,
+   "hn_points": 0,
    "id": "s-9d20888656",
    "orgs": [
     "openai"
    ],
    "parts": {
     "fit": 0.83,
-    "fresh": 0.75,
+    "fresh": 0.58,
     "heat": 0.0,
     "trust": 0.95
    },
    "published": "2026-12-04T16:00:00Z",
-   "score": 60,
+   "score": 56,
    "sources": [
     "https://openai.com/index/expanding-ai-access-california-government"
    ],
@@ -231,132 +303,27 @@
    ],
    "draftable": false,
    "hn_points": 0,
-   "id": "s-a7a57e128e",
-   "orgs": [
-    "nvidia"
-   ],
-   "parts": {
-    "fit": 0.5,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.75
-   },
-   "published": "2026-12-04T17:49:23Z",
-   "score": 53,
-   "sources": [
-    "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/"
-   ],
-   "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
-   "topics": [
-    "models"
-   ],
-   "type": "news",
-   "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-98f0ee3b52",
+   "id": "s-f0140765b5",
    "orgs": [
     "github"
    ],
    "parts": {
-    "fit": 1.0,
-    "fresh": 0.33,
+    "fit": 0.5,
+    "fresh": 0.75,
     "heat": 0.0,
     "trust": 0.85
    },
-   "published": "2026-12-04T01:29:34Z",
-   "score": 50,
+   "published": "2026-12-04T22:38:42Z",
+   "score": 53,
    "sources": [
-    "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
+    "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
    ],
-   "title": "GitHub Copilot server-to-server authentication is now generally available",
+   "title": "Copilot usage metrics API adds user pull request activity",
    "topics": [
-    "agents",
     "coding"
    ],
    "type": "news",
-   "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
-  },
-  {
-   "channels": [
-    "pt-BR",
-    "pt-PT",
-    "en",
-    "de",
-    "fr",
-    "vi",
-    "es",
-    "id",
-    "hi",
-    "ja"
-   ],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-b68f8150c5",
-   "orgs": [
-    "google"
-   ],
-   "parts": {
-    "fit": 0.92,
-    "fresh": 0.42,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-04T04:04:20Z",
-   "score": 50,
-   "sources": [
-    "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
-   ],
-   "title": "Bringing Google Antigravity to Your Eclipse IDE!",
-   "topics": [
-    "agents",
-    "models",
-    "coding",
-    "rag"
-   ],
-   "type": "news",
-   "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
-  },
-  {
-   "channels": [],
-   "draftable": false,
-   "hn_points": 0,
-   "id": "s-2188180bad",
-   "orgs": [
-    "meta"
-   ],
-   "parts": {
-    "fit": 0.25,
-    "fresh": 0.83,
-    "heat": 0.0,
-    "trust": 0.8
-   },
-   "published": "2026-12-04T18:56:54Z",
-   "score": 40,
-   "sources": [
-    "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
-   ],
-   "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
-   "topics": [
-    "models",
-    "rag"
-   ],
-   "type": "news",
-   "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+   "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
   },
   {
    "channels": [
