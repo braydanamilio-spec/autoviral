@@ -391,3 +391,5 @@ main.wrap .xmeta kbd{font-size:.75rem}
 main.wrap .sum .sumk{font-size:.8rem;margin:0}main.wrap .sum .sumv{font-size:2rem;margin:2px 0}main.wrap .sum .sumn{font-size:1rem;margin:0}main.wrap .sum .sumv span{font-size:.85rem}
 @media(max-width:959px){.io.pc>.io-out{order:-1}}
 @media(max-width:640px){main.wrap .xhead h1{font-size:1.35rem}main.wrap .xhead p.sub{font-size:.875rem;line-height:1.45}main.wrap .xmeta .kbbtn{display:none}main.wrap .xhead .crumbs{font-size:.8rem;margin-top:8px}}
+/* the hidden attribute always wins over any display rule (.badge, .btn, .chip ...) */
+main.wrap [hidden]{display:none!important}
