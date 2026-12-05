@@ -28,7 +28,7 @@ jobs:
           (cd render && HF_DURS_OUT=../out/hf-durs.json python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --allow-silent)
           python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj --durs out/hf-durs.json
           (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
-          (cd render && HF_VIDEO="$GITHUB_WORKSPACE/out/hf-proj/hero.mp4" python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --allow-silent)
+          (cd render && GUARD_DEBUG=1 HF_VIDEO="$GITHUB_WORKSPACE/out/hf-proj/hero.mp4" python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --allow-silent) | tee render.log
       - name: QC report
         run: |
           mkdir -p out/qc
@@ -36,3 +36,5 @@ jobs:
           cat out/qc/report.txt; test -s out/qc/draft.json
           msg=$(head -c 3500 out/qc/report.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::notice title=Draft QC $SLUG.$LANG_::$msg"
+          g=$(awk '$1=="guard"{split($3,a,"=");t=a[2]+0; if((t>=312&&t<=328)||(t>=396&&t<=412)) print}' render.log | head -60 | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=Guard log near the stills::$g"
