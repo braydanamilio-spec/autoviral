@@ -244,7 +244,7 @@ html,body{margin:0;background:#0a0e1a}
 .live{position:absolute;left:40px;top:30px;font:700 36px PlexMono,monospace;color:#4ade80}
 .sval{position:absolute;left:30px;right:30px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;color:#22d3ee;line-height:1.05;white-space:normal}
 .slab{text-wrap:balance;position:absolute;left:0;right:0;margin:0 auto;max-width:1100px;text-align:center;top:670px;font:700 46px BVP,sans-serif;color:#facc15;line-height:1.25}
-.ssrc{position:absolute;left:0;right:0;top:820px;text-align:center;font:600 32px BVP,sans-serif;color:#9aa8c4}
+.ssrc{position:absolute;left:0;right:0;top:815px;text-align:center;font:600 42px BVP,sans-serif;color:#c3cee3}
 .node{position:absolute;top:300px;height:320px;border:3px solid;border-radius:26px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 24px 20px;font-weight:700;line-height:1.22}
 .node em{position:absolute;left:22px;top:-24px;font:700 34px PlexMono,monospace;font-style:normal;color:#0a0e1a;border-radius:12px;padding:4px 16px}
 .arr{position:absolute;top:457px;height:6px;background:#5a6987;border-radius:3px}
@@ -407,8 +407,8 @@ STARTS.forEach((t,i)=>{{tl.fromTo('#s'+i+' .cam',{{scale:1,x:0}},{{scale:1.012,x
   if(!C.length||document.querySelector('#s'+i+' .cam .lit'))return; let lit=null;
   for(let k=0,tt=t+2.6;tt<t+DURS[i]-.6;k++,tt+=2.6){{const el=C[k%C.length];
     if(el.matches('.row,.gcell,.pcol,.node,.cmp,.qcard,.scard,.mpan,.ch-panel,.app,.pay,.win,.term,.tgr,.vpan,.qside')){{let f=el.querySelector(':scope>.flash');if(!f){{f=document.createElement('i');f.className='flash';el.appendChild(f);}}
-      if(lit&&lit!==f)tl.to(lit,{{opacity:0,duration:.2}},tt);
-      if(lit===f){{tl.to(f,{{opacity:0,duration:.2}},tt);lit=null;}}else{{tl.to(f,{{opacity:.13,duration:.2}},tt);lit=f;}}}}
+      if(lit&&lit!==f)tl.to(lit,{{opacity:0,duration:.7,ease:'sine.inOut'}},tt);
+      if(lit===f){{tl.to(f,{{opacity:0,duration:.7,ease:'sine.inOut'}},tt);lit=null;}}else{{tl.to(f,{{opacity:.13,duration:.7,ease:'sine.inOut'}},tt);lit=f;}}}}
     else{{if(lit){{tl.to(lit,{{opacity:0,duration:.2}},tt);lit=null;}}tl.to(el,{{scale:1.035,duration:.25,ease:'power1.out',yoyo:true,repeat:1}},tt);}}}}
   if(lit)tl.to(lit,{{opacity:0,duration:.3}},t+DURS[i]-.5);}});
 window.__timelines=window.__timelines||{{}}; window.__timelines.hero=tl;
