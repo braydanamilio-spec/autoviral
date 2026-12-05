@@ -4,7 +4,7 @@ name: ui-sheets
 on:
   push:
     branches: [main]
-    paths: ['tests/ui_sheets.py', '.github/workflows/ui-sheets.yml', 'site/static/style.css', 'site/art.py', 'site/build.py', 'site/home_v4.py']   # page HTML comes from these too
+    paths: ['tests/ui_sheets.py', '.github/workflows/ui-sheets.yml', 'site/static/style.css', 'site/art.py', 'site/build.py', 'site/home_v4.py', 'tests/tool_shots.py']   # page HTML comes from these too
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: ui-sheets, cancel-in-progress: false }
@@ -65,3 +65,26 @@ jobs:
           git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "ui sheets, run ${GITHUB_RUN_ID}"
           git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ui-sheets
           echo "::notice title=ui-sheets commit::$(git rev-parse HEAD)"
+
+  toolshots:   # homepage screenshots of the featured tools (tests/tool_shots.py) -> single-commit branch tool-shots
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sheets-site, path: site/public }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q playwright pillow
+      - uses: ./.github/actions/apt-pw
+        with: { packages: 'fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-tlwg-loma-otf', playwright: python -m playwright, browsers: chromium }
+      - run: python3 tests/tool_shots.py --dir site/public
+      - name: Push shots to the tool-shots branch (one commit, replaced every run)
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          cd out/tool-shots && git init -q && git checkout -q -b tool-shots
+          git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "tool shots, run ${GITHUB_RUN_ID}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tool-shots
+          echo "::notice title=tool-shots commit::$(git rev-parse HEAD)"
