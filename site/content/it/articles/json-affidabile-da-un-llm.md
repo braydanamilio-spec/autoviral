@@ -2,8 +2,8 @@
 id: structured-output
 title: Come ottenere JSON affidabile da un LLM
 description: Usa l'output strutturato vincolato da uno schema, poi valida nel codice. Un validatore Python eseguibile con nuovi tentativi e i casi di errore.
-date: 2027-01-06
-publish_at: 2099-01-01T00:00
+date: 2027-01-18
+publish_at: 2027-01-18T08:00
 order: 204
 category: prompting
 tags: output strutturato|JSON|prompting
@@ -19,6 +19,7 @@ format: troubleshooting
 opening: answer-first
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Per ottenere JSON affidabile da un LLM, fai tre cose. Primo, usa la funzione di **output strutturato** del tuo fornitore con un JSON Schema, non solo la frase «rispondi in JSON». Secondo, controlla perché la risposta si è fermata. Terzo, **valida il risultato nel tuo codice** e riprova un numero limitato di volte, rimandando l'errore esatto. Uno schema fissa la forma della risposta. Non dimostra che i valori siano giusti.

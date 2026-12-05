@@ -2,8 +2,8 @@
 id: automate-email-with-n8n
 title: أتمتة البريد بالذكاء الاصطناعي و n8n: إعداد آمن
 description: تعلّم أتمتة البريد بالذكاء الاصطناعي و n8n: افرز صندوقًا مشتركًا، وصُغ مسودات الردود، وأبقِ خطوة موافقة بشرية قبل إرسال أي شيء.
-date: 2027-01-11
-publish_at: 2099-01-01T00:00
+date: 2027-01-14
+publish_at: 2027-01-14T07:00
 order: 122
 category: workflows
 tags: n8n|البريد الإلكتروني|أتمتة
@@ -18,6 +18,7 @@ verified: 2026-12-02
 format: troubleshooting
 opening: number-from-a-source
 value: أمر تصنيف بوسوم صارمة جاهز للنسخ مع مدقق في عقدة Code في n8n يفشل بإغلاق آمن، وقاعدة تمنع تكرار المسودات، ودليل أعطال لصناديق البريد المشتركة التي يصوغ فيها الذكاء الاصطناعي الردود.
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 تذكر وثائق n8n حول المراجعة البشرية لاستدعاءات أدوات الذكاء الاصطناعي أن Slack و Gmail و Telegram من القنوات التي يمكن لشخص أن يوافق فيها على إجراء قبل تنفيذه ([وثائق n8n](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools)). هذا الخيار التصميمي، بوابة بشرية قبل أي شيء يخرج، هو ما يفصل مساعد البريد المفيد عن العبء الخطر. هذا الدليل لليوم التالي لبنائه: حاولت **أتمتة البريد بالذكاء الاصطناعي و n8n**، وهناك خلل.

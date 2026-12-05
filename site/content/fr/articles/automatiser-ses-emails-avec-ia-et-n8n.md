@@ -2,8 +2,8 @@
 id: automate-email-with-n8n
 title: Automatiser ses e-mails avec l'IA et n8n sans risque
 description: Automatisez vos e-mails avec l'IA et n8n : triez une boîte partagée, préparez des réponses et gardez une validation humaine avant tout envoi.
-date: 2027-01-11
-publish_at: 2099-01-01T00:00
+date: 2027-01-15
+publish_at: 2027-01-15T10:00
 order: 122
 category: workflows
 tags: n8n|e-mail|automatisation
@@ -18,6 +18,7 @@ verified: 2026-12-02
 format: troubleshooting
 opening: number-from-a-source
 value: Un prompt de classification à étiquettes strictes prêt à copier, un validateur dans un nœud Code de n8n qui échoue en mode fermé, une règle d'idempotence contre les brouillons en double et un guide des pannes pour les boîtes partagées avec brouillons d'IA.
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 La documentation de n8n sur la validation humaine des appels d'outils IA cite Slack, Gmail et Telegram parmi les canaux où une personne peut approuver une action avant son exécution ([documentation n8n](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools)). Ce choix de conception, une barrière humaine avant tout envoi, fait la différence entre un assistant de messagerie utile et un risque. Ce guide est pour le lendemain de la mise en place : vous avez essayé d'**automatiser vos e-mails avec l'IA et n8n** et quelque chose cloche.

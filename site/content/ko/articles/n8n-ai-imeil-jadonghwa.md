@@ -2,8 +2,8 @@
 id: automate-email-with-n8n
 title: AI와 n8n으로 이메일 자동화: 안전한 설정
 description: AI와 n8n으로 이메일을 자동화하는 법을 알아보세요. 공용 받은편지함을 분류하고 답장 초안을 만들되, 보내기 전에는 반드시 사람이 승인하게 해요.
-date: 2027-01-11
-publish_at: 2099-01-01T00:00
+date: 2027-01-18
+publish_at: 2027-01-18T00:00
 order: 122
 category: workflows
 tags: n8n|이메일|자동화
@@ -18,6 +18,7 @@ verified: 2026-12-02
 format: troubleshooting
 opening: number-from-a-source
 value: 실패 시 안전하게 닫히는 n8n Code 노드 검증이 붙은 복사용 라벨 제한 분류 프롬프트, 초안 중복을 막는 멱등성 규칙, AI 초안을 쓰는 공용 받은편지함의 장애 대응 절차.
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 AI 도구 호출에 대한 사람 검토를 설명하는 n8n 문서는, 작업이 실행되기 전에 사람이 승인할 수 있는 채널로 Slack, Gmail, Telegram 등을 꼽아요([n8n 문서](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools)). 밖으로 나가는 모든 것 앞에 사람의 관문을 두는 이 설계 선택이, 도움이 되는 받은편지함 비서와 골칫거리를 가르는 기준이에요. 이 글은 만든 다음 날을 위한 안내서예요. **AI와 n8n으로 이메일을 자동화**해 봤는데 뭔가 이상할 때 보세요.

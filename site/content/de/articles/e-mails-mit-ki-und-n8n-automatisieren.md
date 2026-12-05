@@ -2,8 +2,8 @@
 id: automate-email-with-n8n
 title: E-Mails mit KI und n8n automatisieren: sicher aufgebaut
 description: So automatisierst du E-Mails mit KI und n8n: Sammelpostfach sortieren, Antworten entwerfen und vor jedem Versand eine menschliche Freigabe behalten.
-date: 2027-01-11
-publish_at: 2099-01-01T00:00
+date: 2027-01-18
+publish_at: 2027-01-18T09:00
 order: 122
 category: workflows
 tags: Automatisierung|E-Mail|n8n-Workflow
@@ -18,6 +18,7 @@ verified: 2026-12-02
 format: troubleshooting
 opening: number-from-a-source
 value: Ein kopierfertiger Klassifizierungs-Prompt mit strengen Labels und einem n8n-Code-Node-Prüfer, der im Zweifel sperrt, eine Idempotenz-Regel gegen doppelte Entwürfe und ein Runbook für Fehlerbilder bei Sammelpostfächern mit KI-Entwürfen.
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Die n8n-Dokumentation zur menschlichen Prüfung von KI-Tool-Aufrufen nennt Slack, Gmail und Telegram als Kanäle, über die eine Person eine Aktion vor der Ausführung freigeben kann ([n8n-Dokumentation](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools)). Diese Designentscheidung, eine menschliche Schranke vor allem, was nach außen geht, trennt einen hilfreichen Postfach-Assistenten von einem Haftungsrisiko. Diese Anleitung ist für den Tag, nachdem du so etwas gebaut hast: Du wolltest **E-Mails mit KI und n8n automatisieren**, und etwas stimmt nicht.

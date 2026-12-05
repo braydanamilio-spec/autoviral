@@ -2,8 +2,8 @@
 id: automate-email-with-n8n
 title: AIとn8nでメールを自動化｜安全な組み方
 description: AIとn8nでメールを自動化する方法を解説します。共有受信トレイを仕分けて返信を下書きし、送信前に必ず人が承認する流れを作ります。
-date: 2027-01-11
-publish_at: 2099-01-01T00:00
+date: 2027-01-15
+publish_at: 2027-01-15T23:00
 order: 122
 category: workflows
 tags: n8n|メール|自動化
@@ -18,6 +18,7 @@ verified: 2026-12-02
 format: troubleshooting
 opening: number-from-a-source
 value: n8nのCodeノードによる検証付きで、想定外は安全側に倒すラベル限定の分類プロンプト（コピーして利用可能）、下書きの重複を防ぐ冪等性のルール、AI下書きを使う共有受信トレイの障害対応手順。
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 AIのツール呼び出しを人が確認する仕組みについてのn8nのドキュメントは、実行前に人が操作を承認できる経路の例として、Slack、Gmail、Telegramを挙げています（[n8nのドキュメント](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools)）。外部へ出るものの手前に人の関門を置くという設計判断こそが、役に立つ受信トレイの助手と、やっかいな負債とを分けます。このガイドは、作った翌日向けです。**AIとn8nでメールを自動化**しようとして、どこかがおかしい、という場面です。

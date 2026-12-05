@@ -2,8 +2,8 @@
 id: automate-email-with-n8n
 title: Automatizar el correo con IA y n8n de forma segura
 description: Aprende a automatizar el correo con IA y n8n: clasifica un buzón compartido, redacta respuestas y exige aprobación humana antes de enviar nada.
-date: 2027-01-11
-publish_at: 2099-01-01T00:00
+date: 2027-01-15
+publish_at: 2027-01-15T11:00
 order: 122
 category: workflows
 tags: n8n|correo electrónico|automatización
@@ -18,6 +18,7 @@ verified: 2026-12-02
 format: troubleshooting
 opening: number-from-a-source
 value: Un prompt de clasificación con etiquetas estrictas listo para copiar, un validador en un nodo Code de n8n que falla cerrado, una regla de idempotencia contra borradores duplicados y una guía de fallos para buzones compartidos con borradores de IA.
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 La documentación de n8n sobre la revisión humana de las llamadas a herramientas de IA menciona Slack, Gmail y Telegram entre los canales donde una persona puede aprobar una acción antes de que se ejecute ([documentación de n8n](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools)). Esa decisión de diseño, una barrera humana antes de cualquier salida, es lo que separa un asistente de buzón útil de un problema. Esta guía es para el día después de construirlo: intentaste **automatizar el correo con IA y n8n** y algo no va bien.
