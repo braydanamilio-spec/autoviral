@@ -1,0 +1,554 @@
+{
+ "outro": {
+  "takeaway": "L'IA est sûre : deviner coûte peu.",
+  "action": "Ajoutez : dans le doute, dis « je ne sais pas ».",
+  "next": "MCP : un standard pour les outils IA"
+ },
+ "lang": "fr",
+ "tts": "auto",
+ "series": "L'IA PAS À PAS",
+ "ep": "LONG 6",
+ "title": "Pourquoi l'IA invente avec aplomb (et 4 parades)",
+ "thumb": {
+  "line1": "POURQUOI L'IA",
+  "line2": "INVENTE ?",
+  "badge": "?",
+  "tag": "HALLUCINATIONS"
+ },
+ "chapters": [
+  {
+   "title": "Introduction",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Pourquoi 1 question reçoit-elle 3 réponses fausses ? L'IA invente avec aplomb. À la fin, vous aurez 4 moyens de la freiner.",
+     "lines": [
+      "L'IA INVENTE",
+      "AVEC APLOMB"
+     ],
+     "tag": "1 QUESTION · 3 RÉPONSES FAUSSES",
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "points",
+     "say": "Des chercheurs ont demandé à trois chatbots le titre de la thèse de doctorat d'un auteur. Ils ont obtenu trois titres différents. Aucun n'avait le bon titre, ni la bonne année.",
+     "title": "UN TEST (MAI 2025)",
+     "items": [
+      "ChatGPT : un titre, 2002",
+      "DeepSeek : un autre titre, 2005",
+      "Llama : un 3e titre, 2007",
+      "Les trois : faux"
+     ],
+     "beats": [
+      "différents",
+      "Aucun"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    }
+   ]
+  },
+  {
+   "title": "Qu'est-ce qu'une hallucination ?",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "On appelle cela une hallucination. OpenAI la définit comme une affirmation plausible mais fausse, produite par un modèle de langage.",
+     "tag": "DÉFINITION",
+     "text": "Hallucination : des affirmations plausibles mais fausses.",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Le danger, c'est le ton. Une phrase vraie et une phrase inventée sont aussi fluides l'une que l'autre. Le style seul ne dit pas laquelle est réelle.",
+     "title": "ELLES SE RESSEMBLENT",
+     "left": {
+      "title": "Réponse vraie",
+      "items": [
+       "Fluide",
+       "Détails précis",
+       "Ton assuré"
+      ]
+     },
+     "right": {
+      "title": "Réponse inventée",
+      "items": [
+       "Fluide",
+       "Détails précis",
+       "Ton assuré"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "fluides",
+      "style"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Un modèle écrit en prédisant la suite du texte. Il choisit un morceau probable, puis un autre. Rien, à cette étape, ne l'oblige à vérifier le fait.",
+     "title": "COMMENT IL ÉCRIT",
+     "nodes": [
+      "Votre question",
+      "Prédire la suite",
+      "Répéter",
+      "Réponse fluide"
+     ],
+     "caption": "Probable ne veut pas dire vérifié",
+     "beats": [
+      "prédisant",
+      "probable",
+      "vérifier"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "stat",
+     "say": "Demandez l'anniversaire d'une personne peu connue. Au hasard, il reste 1 chance sur 365 de tomber juste. Répondre je ne sais pas rapporte zéro à coup sûr.",
+     "value": "1 / 365",
+     "label": "deviner peut payer ; « je ne sais pas » = 0 point",
+     "beats": [
+      "hasard",
+      "sais"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "La notation récompense le hasard",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Voici la thèse centrale d'un article de 2025. Les modèles hallucinent parce que l'entraînement et l'évaluation récompensent la devinette plutôt que l'aveu d'incertitude.",
+     "tag": "ARTICLE 2025 · KALAI ET AL.",
+     "text": "Nos tests récompensent la devinette.",
+     "beats": [],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "Imaginez un QCM sans pénalité. Une case vide ne rapporte rien. Une réponse au hasard peut rapporter. Un élève malin répond donc à tout.",
+     "title": "QCM SANS PÉNALITÉ",
+     "left": {
+      "title": "Laisser vide",
+      "items": [
+       "0 à coup sûr",
+       "Honnête"
+      ]
+     },
+     "right": {
+      "title": "Deviner",
+      "items": [
+       "Peut rapporter",
+       "Meilleure moyenne"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "vide",
+      "hasard"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "stat",
+     "say": "Faisons le calcul. Supposons 100 questions difficiles, avec 25 % de réussite au hasard. Tout deviner rapporte 25 points. Dire je ne sais pas en rapporte 0.",
+     "value": "25 > 0",
+     "label": "supposé : 100 questions, 25 % de réussite",
+     "beats": [
+      "deviner",
+      "sais"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "stat",
+     "say": "Changeons la règle : une erreur coûte 3 points. Deviner 100 questions rapporte 25 points et en fait perdre 225. Total : moins 200. Soudain, le silence gagne.",
+     "value": "25 − 225 = −200",
+     "label": "supposé : juste +1, faux −3, abstention 0",
+     "beats": [
+      "coûte",
+      "moins",
+      "silence"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "L'article propose d'indiquer le seuil de confiance dans la question. Par exemple : ne répondre qu'au-delà de 75 % de certitude, car une erreur coûte 3.",
+     "title": "ANNONCER LA RÈGLE",
+     "nodes": [
+      "Seuil : 75 %",
+      "Erreur : −3 points",
+      "Sous le seuil : s'abstenir"
+     ],
+     "caption": "Seuil de 75 % = pénalité de 3 points",
+     "beats": [
+      "75",
+      "coûte"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "De vraies mesures",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "OpenAI a publié une comparaison sur un jeu de questions nommé SimpleQA. Elle mesure trois choses : le taux d'abstention, le taux de réussite et le taux d'erreur.",
+     "title": "SIMPLEQA : 3 MESURES",
+     "items": [
+      "Taux d'abstention",
+      "Taux de réussite",
+      "Taux d'erreur"
+     ],
+     "beats": [
+      "abstention",
+      "réussite",
+      "erreur"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "L'ancien modèle, o4-mini, répondait presque toujours. Il ne s'abstenait que dans 1 % des cas. Le prix : son taux d'erreur atteignait 75 %.",
+     "label": "o4-mini : TAUX D'ERREUR",
+     "pct": 75,
+     "color": "red",
+     "caption": "Abstention 1 % · juste 24 % · faux 75 %",
+     "beats": [
+      "erreur"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "Le modèle gpt-5-thinking-mini s'est abstenu sur 52 % des questions. Sa réussite était de 22 %, à peu près pareil. Mais son taux d'erreur est tombé à 26 %.",
+     "label": "gpt-5-thinking-mini : ERREURS",
+     "pct": 26,
+     "color": "green",
+     "caption": "Abstention 52 % · juste 22 % · faux 26 %",
+     "beats": [
+      "erreur"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "À la seule réussite, l'ancien o4-mini gagne, 24 % contre 22. Aux erreurs, il perd nettement, 75 contre 26. Un score unique vous trompe.",
+     "title": "QUEL SCORE ?",
+     "left": {
+      "title": "o4-mini",
+      "items": [
+       "Réussite 24 %",
+       "Erreurs 75 %"
+      ]
+     },
+     "right": {
+      "title": "gpt-5-thinking-mini",
+      "items": [
+       "Réussite 22 %",
+       "Erreurs 26 %"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "réussite",
+      "erreurs"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "quote",
+     "say": "Une réserve honnête : ce sont les chiffres d'OpenAI, sur un seul jeu de questions. Ne supposez pas qu'un modèle se trompe à ces taux exacts sur votre travail.",
+     "tag": "LIMITES DES DONNÉES",
+     "text": "Un éditeur, un jeu de questions. Mesurez chez vous.",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "flow",
+     "say": "Ne vous fiez pas aux chiffres des éditeurs : mesurez vous-même. Prenez 20 questions dont vous connaissez les réponses. Interrogez l'IA, puis comptez les justes, les fausses et les je ne sais pas. Le vrai danger, ce sont les fausses : marquez-les.",
+     "title": "TESTEZ VOUS-MÊME",
+     "nodes": [
+      "20 questions connues",
+      "Les poser à l'IA",
+      "Juste, faux, inconnu"
+     ],
+     "caption": "Comparez deux modèles sur ces 20",
+     "beats": [
+      "20",
+      "Interrogez",
+      "comptez"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "En comptant, ne mélangez pas je ne sais pas et erreur. Un je ne sais pas vous pousse à vérifier. Une erreur assurée vous fait arrêter de chercher et la croire.",
+     "title": "DEUX FAÇONS D'ÉCHOUER",
+     "left": {
+      "title": "Erreur assurée",
+      "items": [
+       "Vous y croyez",
+       "Personne ne vérifie"
+      ]
+     },
+     "right": {
+      "title": "Je ne sais pas",
+      "items": [
+       "Vous vérifiez",
+       "Moins de risque"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "sais",
+      "erreur"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Aller plus loin : les faits vus une fois",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Pourquoi certaines questions sont-elles très risquées ? Certains faits suivent des règles, comme la grammaire. D'autres non, comme les anniversaires. Aucun raisonnement n'y mène. On peut seulement s'en souvenir.",
+     "title": "DEUX TYPES DE FAITS",
+     "nodes": [
+      "Réguliers : grammaire",
+      "Arbitraires : dates",
+      "Mémoire seule"
+     ],
+     "caption": "Un fait arbitraire ne se déduit pas",
+     "beats": [
+      "grammaire",
+      "anniversaires",
+      "souvenir"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "meter",
+     "say": "L'article donne un exemple : si 20 % des anniversaires n'apparaissent qu'une fois dans les données d'entraînement, attendez-vous à ce qu'un modèle de base hallucine sur au moins 20 %.",
+     "label": "FAITS VUS UNE FOIS",
+     "pct": 20,
+     "color": "yellow",
+     "caption": "Exemple de l'article, modèles de base",
+     "beats": [
+      "attendez"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "À l'inverse, les faits répétés partout sont rarement faux. L'article cite l'anniversaire d'Einstein. Plus le fait est rare, plus il faut vérifier.",
+     "title": "FRÉQUENCE DU FAIT",
+     "left": {
+      "title": "Rare",
+      "items": [
+       "Gens peu connus",
+       "Chiffres pointus",
+       "À vérifier"
+      ]
+     },
+     "right": {
+      "title": "Courant",
+      "items": [
+       "Naissance d'Einstein",
+       "Souvent répété",
+       "Rarement faux"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "rarement",
+      "Einstein"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "4 moyens de les réduire",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Premier moyen : autorisez l'IA à dire je ne sais pas. Ajoutez une phrase à votre prompt. Selon le guide d'Anthropic, cela peut réduire fortement les fausses informations.",
+     "title": "1 · AUTORISER « JE NE SAIS PAS »",
+     "nodes": [
+      "Autoriser",
+      "Je ne sais pas",
+      "Moins de faux"
+     ],
+     "caption": "Une ligne de plus dans le prompt",
+     "beats": [
+      "phrase"
+     ],
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Si tu n'es pas sûr, réponds :"
+       },
+       {
+        "out": "« Je ne sais pas. »"
+       },
+       {
+        "out": "Ne devine ni noms, ni chiffres, ni dates."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Deuxième moyen : pour les longs documents, faites d'abord citer l'IA mot pour mot. Puis qu'elle réponde uniquement à partir de ces citations. Anthropic le conseille au-delà de 20000 tokens.",
+     "title": "2 · CITER D'ABORD",
+     "nodes": [
+      "Long document",
+      "Citations exactes",
+      "Répondre d'après elles"
+     ],
+     "caption": "Conseillé au-delà de 20 000 tokens",
+     "beats": [
+      "citer",
+      "réponde"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Troisième moyen : exigez une citation à l'appui de chaque affirmation. Sans citation, elle doit être retirée. Quatrième moyen : limitez l'IA aux documents que vous fournissez.",
+     "title": "MOYENS 3 ET 4",
+     "items": [
+      "Une citation par affirmation",
+      "Sans citation : retirer",
+      "Seulement vos documents"
+     ],
+     "beats": [
+      "citation",
+      "retirée",
+      "limitez"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Un contrôle rapide : posez la même question plusieurs fois et comparez. Si trois essais donnent trois réponses différentes, voyez-y un signe de devinette.",
+     "value": "3 ESSAIS · 3 RÉPONSES",
+     "label": "des écarts = devinette probable",
+     "beats": [
+      "trois"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Mais ne vous y fiez pas trop. Une réponse répétée plusieurs fois peut rester fausse. Anthropic le dit clairement : ces techniques réduisent les erreurs sans les supprimer.",
+     "title": "RÉDUIRE, PAS SUPPRIMER",
+     "left": {
+      "title": "Mythe",
+      "items": [
+       "Un bon prompt suffit",
+       "Constante, donc vraie"
+      ]
+     },
+     "right": {
+      "title": "Réalité",
+      "items": [
+       "Il réduit seulement",
+       "Vérifiez la source"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "répétée",
+      "réduisent"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Récapitulatif",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Récapitulons. L'IA écrit en prédisant la suite. La notation classique récompense la devinette. Plus le fait est rare, plus le risque est élevé.",
+     "title": "RÉCAP",
+     "nodes": [
+      "Prédit le texte",
+      "Deviner rapporte",
+      "Rare = risqué"
+     ],
+     "caption": "Fluide ne veut pas dire vrai",
+     "beats": [
+      "prédisant",
+      "rare"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "Alors, pourquoi l'IA invente-t-elle avec aplomb ? Souvent parce que deviner avec assurance ne lui coûte rien. Mon conseil, essayez : autorisez le je ne sais pas, puis exigez des citations.",
+     "title": "À ESSAYER",
+     "items": [
+      "Autoriser « je ne sais pas »",
+      "Exiger des citations",
+      "Redemander et comparer",
+      "Vérifier les faits rares"
+     ],
+     "beats": [
+      "sais",
+      "citations"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "L'entraînement et l'évaluation récompensent la devinette plutôt que l'aveu d'incertitude"
+  },
+  {
+   "url": "https://arxiv.org/html/2509.04664v1",
+   "verified": "2026-12-05",
+   "claim": "Exemple de la thèse (mai 2025), exemple des 20 % de faits uniques, pénalité t/(1−t)"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "Tableau SimpleQA pour o4-mini et gpt-5-thinking-mini ; anniversaire 1 sur 365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Autoriser « je ne sais pas », citations directes, sources, limiter les connaissances"
+  }
+ ],
+ "native_review": false
+}

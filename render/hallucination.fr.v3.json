@@ -1,0 +1,236 @@
+{
+ "outro": {
+  "takeaway": "Fluide n'est pas vrai.",
+  "action": "Autorisez « je ne sais pas ».",
+  "next": "C'est quoi, MCP ?"
+ },
+ "lang": "fr",
+ "voice": "Thomas",
+ "series": "L'IA PAS À PAS",
+ "ep": "ÉPISODE 6",
+ "title": "Pourquoi l'IA invente",
+ "steps": [
+  "PROBLÈME",
+  "CAUSE",
+  "DONNÉES",
+  "PARADES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 question.",
+    "3 réponses fausses ?"
+   ],
+   "say": "1 question, 3 réponses, toutes fausses ?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "INVENTÉ",
+   "sub": "et avec aplomb",
+   "say": "Les trois étaient inventées, avec aplomb.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "Thèse",
+   "label": "le titre de la thèse d'un auteur",
+   "sub": "3 chatbots, mai 2025",
+   "say": "On leur demandait le titre de la thèse d'un auteur.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "POURQUOI PAS « JE NE SAIS PAS » ?",
+   "sub": "Regardez la notation",
+   "say": "Pourquoi ne pas dire je ne sais pas ?",
+   "src": "https://openai.com/index/why-language-models-hallucinate/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Sans pénalité, deviner peut payer. Le vide, jamais.",
+   "sub": "Deviner paie",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "HASARD 1/365 > VIDE 0",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "deviner une date : 1/365"
+     },
+     {
+      "out": "je ne sais pas : 0 point"
+     }
+    ]
+   }
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 75,
+   "color": "red",
+   "label": "o4-mini : ERREURS",
+   "sub": "abstention : seulement 1 %",
+   "say": "Test publié : un modèle s'abstenant peu : 75 % d'erreurs.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 26,
+   "color": "green",
+   "label": "ABSTENTION 52 % : ERREURS",
+   "sub": "modèle plus récent, même éditeur",
+   "say": "Un autre, abstention 52 % : 26 % d'erreurs.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Réussite proche : 24 contre 22 %.",
+   "sub": "La réussite seule trompe",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "RÉUSSITE : 24 % / 22 %",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "o4-mini",
+      "value": 24,
+      "color": "yellow"
+     },
+     {
+      "label": "thinking-mini",
+      "value": 22,
+      "color": "cyan"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PARADES",
+   "items": [
+    "Autoriser le doute",
+    "Exiger des citations",
+    "Vérifier le rare"
+   ],
+   "sub": "Parade 1",
+   "say": "Un : autorisez-la à dire je ne sais pas.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Écrivez-le dans votre prompt, comme ceci.",
+   "sub": "Une illustration",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "AJOUTEZ CETTE LIGNE",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Dans le doute, dis : je ne sais pas.",
+    "events": [
+     {
+      "say": "Illustration : je ne sais pas."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PARADES",
+   "items": [
+    "Autoriser le doute",
+    "Exiger des citations",
+    "Vérifier le rare"
+   ],
+   "sub": "Parade 2",
+   "say": "Deux : longs documents, exigez des citations exactes.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PARADES",
+   "items": [
+    "Autoriser le doute",
+    "Exiger des citations",
+    "Vérifier le rare"
+   ],
+   "sub": "Parade 3",
+   "say": "Trois : vérifiez noms, chiffres et dates rares.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RÉCAP",
+   "items": [
+    "Deviner est récompensé",
+    "Fluide n'est pas vrai",
+    "Autoriser le doute"
+   ],
+   "sub": "Récap",
+   "say": "En bref : fluide ne veut pas dire vrai.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "À ESSAYER",
+   "hint": "Ajoutez : sinon, dis « je ne sais pas »",
+   "sub": "Ensuite : MCP",
+   "say": "1 question peut donner une invention. Conseil : essayez d'autoriser je ne sais pas.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La voix de cette vidéo est générée par IA et les images sont produites par du code ; les faits ont été vérifiés avec les sources liées. Les chiffres supposés sont des illustrations. Aucun locuteur natif n'a encore relu cette version française.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "L'entraînement et l'évaluation récompensent la devinette ; test du titre de thèse"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA : o4-mini 1/24/75, gpt-5-thinking-mini 52/22/26 ; 1 sur 365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Autoriser « je ne sais pas » ; citations directes"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
