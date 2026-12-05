@@ -21,6 +21,14 @@ CONTACT = {"en": "/contact/", "vi": "/vi/lien-he/", "pt": "/pt/contato/", "de": 
            "ru": "/ru/kontakty/", "ja": "/ja/otoiawase/", "ko": "/ko/contact/", "hi": "/hi/contact/", "id": "/id/kontak/", "th": "/th/contact-us/", "tr": "/tr/iletisim/", "ar": "/ar/ittisal/"}
 # EN + VI live in meta.json / i18n/*.json; every other language ships as one bundle lang/<l>.json (see i18n_tool.py).
 # A language is built only when its bundle passes i18n_tool.check (no half-translated pages).
+def _ltr_sizes(o):
+    """RTL pages: keep "1280 × 720" in that order (bidi isolate; works inside <option> and titles too)."""
+    if isinstance(o, str):
+        return re.sub(r"\d+\s*×\s*\d+", lambda m: "\u2066" + m.group() + "\u2069", o)
+    if isinstance(o, dict):
+        return {k: _ltr_sizes(v) for k, v in o.items()}
+    return [_ltr_sizes(v) for v in o] if isinstance(o, list) else o
+
 def _bundles():
     out = {}
     d = os.path.join(HERE, "lang")
@@ -34,6 +42,8 @@ def _bundles():
                     print("WARN lang %s skipped: %d i18n problems (first: %s)" % (l, len(errs), errs[0]))
                     continue
                 out[l] = json.load(open(p, encoding="utf-8"))
+                if l in RTL:
+                    out[l] = _ltr_sizes(out[l])
             except Exception as e:
                 print("WARN lang %s skipped: %s" % (l, e))
     return out

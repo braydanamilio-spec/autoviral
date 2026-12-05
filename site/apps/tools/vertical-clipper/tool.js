@@ -116,7 +116,7 @@ el.file.addEventListener('change',function(){var f=el.file.files[0];if(!f||job)r
  function ready(){if(done||my!==gen)return;if(!isFinite(v.duration))return;done=true;clearTimeout(timer);v.ondurationchange=v.ontimeupdate=null;
   if(!v.videoWidth){say('e_novideo');return}dur=v.duration;el.seek.max=dur;el.work.hidden=false;
   if(isDemo){var a=newClip(.5,Math.min(dur,3.5));a.mode='crop';a.kar=true;a.x=50;clips=[a];var b=newClip(Math.min(2,dur-1),dur);b.mode='fit';b.kar=false;clips.push(b)}else clips=[newClip(0,Math.min(dur,30))];
-  setSize();select(0);say(isDemo?'demo_ready':'ready',{a:C.fmt(dur),b:v.videoWidth+' × '+v.videoHeight});
+  setSize();select(0);say(isDemo?'demo_ready':'ready',{a:C.fmt(dur),b:'\u2066'+v.videoWidth+' × '+v.videoHeight+'\u2069'});
   if(isDemo){var cues=[{s:0,e:1.5,t:T('demo_c1')},{s:1.5,e:3,t:T('demo_c2')}];K.setFiles(el.sub,new File([C.srt(cues)],'example.srt',{type:'text/plain'}))}}
  v.onerror=function(){fail('e_load')};
  v.onloadedmetadata=function(){if(my!==gen)return;if(isFinite(v.duration))ready();
