@@ -119,7 +119,8 @@ def s_stat(c, sc, u):
     c.text("● LIVE", x0 + 36, y0 + 28, font(34, True, True), C["green"], a, glow=False, name="live", parent="card")
     f = fit_font(c.d, sc["value"], int(120 + 120 * a), x1 - x0 - 80, True, True)
     h = tw(c.d, sc["value"], f)[1]
-    c.text(sc["value"], W / 2, y0 + (y1 - y0) / 2 - h / 2 + 6, f, C["cyan"], min(1, a * 1.5), "c", name="value", parent="card")
+    vy = min(y0 + (y1 - y0) / 2 - h / 2 + 6, y1 - 12 - c.d.textbbox((0, 0), sc["value"], font=f)[3])   # tall script faces (CJK) sit low: keep the ink inside the card
+    c.text(sc["value"], W / 2, vy, f, C["cyan"], min(1, a * 1.5), "c", name="value", parent="card")
     f, ls, _ = fit_wrap(c, sc["label"], (48, 42, 36), W - 2 * MX - 300, 2)
     h = 36 + 58 * len(ls); a2 = A(sc, u, 1, 1)
     c.box(240, 670, W - 240, 670 + h, C["yellow"], a2, fill=C["yellow"], r=20, name="labelbox")
