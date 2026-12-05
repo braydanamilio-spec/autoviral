@@ -174,14 +174,14 @@ class PaceGuard:
     chosen so the predicted change is >= 10%. Pulling back only moves content inward (never into the gutters); HUD/subtitles stay put."""
     HOLD, NAT, MIN_STEP = 2.4, 0.075, 0.10   # NAT: change vs QC's anchor needed to reset the timer (QC counts 6%)
     LEVELS = (1.0, 0.95, 0.91)
-    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []; self.k = -1
+    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []; self.k = -1; self.lit = False
     @staticmethod
     def proxy(im): return im.crop((90, 90, 1830, 880)).convert("L").resize((96, 44), Image.BOX).tobytes()
     def _changed(self, a, b): return sum(1 for x, y in zip(a, b) if abs(x - y) > 24) / float(len(a))
     def _render(self, im, s): return apply_hf(im, s) if s < 0.999 else im
     def frame(self, im, t, scene_left):
         """im: base frame (no subtitles). Returns the frame to show."""
-        out = self._render(im, self.s); px = self.proxy(out)
+        out = self._render(im, self.s); out = glow(out) if self.lit else out; px = self.proxy(out)
         k = int(t * 8 + 1e-6); sample = k != self.k; self.k = k   # QC looks at the video at 8 fps: judge natural change on the same grid
         ch = None if self.anchor is None else (self._changed(self.anchor, px) if sample else 0.0)
         if ch is None or ch >= 0.06:   # QC counts a beat here and moves its anchor: always follow it
@@ -192,11 +192,20 @@ class PaceGuard:
         if t - self.last >= self.HOLD and scene_left > 0.9:   # still too long: instant camera step to the level that changes most (>= 10%)
             best = None
             for lv in sorted((x for x in self.LEVELS if x != self.s), key=lambda x: abs(x - self.s)):
-                o2 = self._render(im, lv); p2 = self.proxy(o2); ch = self._changed(self.anchor, p2)
-                if best is None or ch > best[0]: best = (ch, lv, o2, p2)
-                if ch >= self.MIN_STEP: break
-            _, self.s, out, px = best; self.anchor = px; self.last = t; self.events.append(t)
+                for lit in (self.lit, not self.lit):   # sparse card: moving little ink changes too few pixels, so also switch the panel glow
+                    o2 = self._render(im, lv); o2 = glow(o2) if lit else o2; p2 = self.proxy(o2); ch = self._changed(self.anchor, p2)
+                    if best is None or ch > best[0]: best = (ch, lv, lit, o2, p2)
+                    if ch >= self.MIN_STEP: break
+                if best[0] >= self.MIN_STEP: break
+            _, self.s, self.lit, out, px = best; self.anchor = px; self.last = t; self.events.append(t)
         return out
+
+def glow(im):
+    """Card highlight: the dark background of a centred panel is lifted by ~34 grey levels (text and art keep their pixels)."""
+    box = (240, 170, 1680, 830); part = im.crop(box)
+    dark = part.convert("L").point(lambda v: 255 if v < 70 else 0)
+    lift = Image.merge("RGB", [c.point(lambda v, d=d: min(255, v + d)) for c, d in zip(part.split(), (28, 34, 48))])
+    part.paste(lift, (0, 0), dark); o = im.copy(); o.paste(part, box[:2]); return o
 
 _HMASK = {}
 def apply_hf(im, s, cx=960, cy=505):
