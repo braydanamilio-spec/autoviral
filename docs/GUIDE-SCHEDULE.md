@@ -96,4 +96,4 @@ Fill from existing vi/en guides (about 35 not yet localised) before inventing to
 
 ## Blocker: size budget
 
-**Measured 2026-12-05 on ff41a0f5** (`BUILD_NOW`, `tests/check_budget.py`, shared i18n split 1baa1c7f included): 73.1 MB today, 79.9 on 12-20, **80.4 on 12-21 (over the limit)**, 85.0 on 12-31, 88.6 on 2027-02-01. The full 13-week plan in all languages is about 130 MB (ci-web estimate); more deduplication yields only a few MB. The 80 MB limit is unchanged; owner decision pending.
+**Measured 2026-12-05 on ff41a0f5** (`BUILD_NOW`, `tests/check_budget.py`, shared i18n split 1baa1c7f included): 73.1 MB today, 79.9 on 12-20, **80.4 on 12-21 (over the old 80 MB limit)**, 85.0 on 12-31, 88.6 on 2027-02-01. The full 13-week plan in all languages is about 130 MB (ci-web estimate); more deduplication yields only a few MB. The owner raised the limit to 150 MB on 2026-12-05.

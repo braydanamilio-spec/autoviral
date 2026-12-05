@@ -37,15 +37,15 @@ Google treats many pages produced mainly to rank, with little value for readers,
 - `python3 scripts/publish_queue.py status` shows runway and drafts waiting.
 - The 57 vi/en (and other-language) articles already queued are **not** covered by the new rule (owner decision below). To cover them, delete their lines from `approved-legacy.txt`.
 
-## 5. Size budget (`public/` hard limit 80 MB, ~67 MB now)
-**Measured 2026-12-05 on ff41a0f5** (`BUILD_NOW`, `tests/check_budget.py`, shared i18n split 1baa1c7f included): 73.1 MB today, 79.9 on 12-20, **80.4 on 12-21 (over the limit)**, 85.0 on 12-31, 88.6 on 2027-02-01. The full 13-week plan in all languages is about 130 MB (ci-web estimate); more deduplication yields only a few MB. The 80 MB limit is unchanged; owner decision pending.
+## 5. Size budget (`public/` hard limit 150 MB; raised from 80 MB by the owner on 2026-12-05)
+**Measured 2026-12-05 on ff41a0f5** (`BUILD_NOW`, `tests/check_budget.py`, shared i18n split 1baa1c7f included): 73.1 MB today, 79.9 on 12-20, **80.4 on 12-21 (over the old 80 MB limit)**, 85.0 on 12-31, 88.6 on 2027-02-01. The full 13-week plan in all languages is about 130 MB (ci-web estimate); more deduplication yields only a few MB. The owner raised the limit to 150 MB on 2026-12-05.
 
-One article ≈ 80–100 KB of HTML plus social image, per language (estimate, not measured per page). At 2 a day that is roughly 5–6 MB a month: **the limit is about 2 months away**. Options, free, in order:
+One article ≈ 80–100 KB of HTML plus social image, per language (estimate, not measured per page). At 2 a day that is roughly 5–6 MB a month. Options, free, in order:
 1. Slow the cadence (section 3) — the cheapest.
 2. Keep stills/posters small: WebP ≤ 60 KB, no PNG screenshots in the repo; video itself stays on YouTube.
 3. Move social cards and stills to the existing media host (`media.aistepguide.com`, workflow `media-deploy`); needs a small build change and an `img-src` CSP check.
 4. Stop generating thin tag pages (noindex or drop tags with < 3 articles).
-Do option 3 or 4 before 75 MB (not implemented).
+Do option 3 or 4 before 140 MB (not implemented).
 
 ## 5b. Quality gates and review (2026-12-04)
 - `seo-gate` (form score ≥ 85) + `article-qa`: python/json blocks parse; articles with `code_test: run` are executed on CI; images have alt; JSON-LD parses; page ≤ 40 KB gzip; external links not dead (weekly too). Mobile overflow: `ui-overlap`, `site-qa`.

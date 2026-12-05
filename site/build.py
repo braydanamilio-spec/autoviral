@@ -2502,7 +2502,7 @@ def build_seo():
         rows.append("<url><loc>%s%s</loc>%s%s</url>" % (BASE, url, "<lastmod>%s</lastmod>" % lm if lm else "", links))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>' % re.sub(r"<xhtml:link [^>]*/>", "", "".join(rows)))
     # per-language sitemaps + sitemap index. hreflang lives only there: sitemap.xml stays the full URL list (security/metrics
-    # monitors read it) without repeating ~2 MB of alternates (80 MB public/ budget)
+    # monitors read it) without repeating ~2 MB of alternates (public/ size budget)
     by = {}
     for r_ in rows:
         path = re.search(r"<loc>%s([^<]*)</loc>" % re.escape(BASE), r_).group(1)

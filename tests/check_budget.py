@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Size budgets: each HTML page < 150 KB raw, site/public < 80 MB, tracked repo < 400 MB. Usage: check_budget.py [public]"""
+"""Size budgets: each HTML page < 150 KB raw, site/public < 150 MB, tracked repo < 400 MB. Usage: check_budget.py [public]"""
 import os, subprocess, sys
 PUB = sys.argv[1] if len(sys.argv) > 1 else "site/public"
 err = []; big = []
@@ -10,7 +10,7 @@ for r, _, fs in os.walk(PUB):
         if f.endswith(".html") and s > 150 * 1024: big.append((s, p))
         if f.endswith((".png", ".jpg", ".jpeg", ".webp", ".mp4")) and s > 1.5e6: err.append("heavy media %s %.1fMB" % (p, s / 1e6))
 for s, p in sorted(big, reverse=True)[:10]: err.append("page over 150KB: %s (%.0fKB)" % (p, s / 1024))
-if tot > 80e6: err.append("public/ %.1fMB > 80MB" % (tot / 1e6))
+if tot > 150e6: err.append("public/ %.1fMB > 150MB" % (tot / 1e6))
 files = subprocess.run(["git", "ls-files", "-z"], capture_output=True, text=True).stdout.split("\0")
 repo = sum(os.path.getsize(f) for f in files if f and os.path.isfile(f))
 if repo > 400e6: err.append("tracked repo %.0fMB > 400MB" % (repo / 1e6))
