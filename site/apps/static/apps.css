@@ -45,7 +45,6 @@ input[type=checkbox],input[type=radio]{width:auto;min-height:0;accent-color:var(
 
 
 
-.chip:hover,
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
 .kpi{background:var(--inp);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px}
 .kpi .v{font-size:1.6rem;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.2}.kpi .k{font-size:.8rem;color:var(--muted)}
