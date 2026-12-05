@@ -1,0 +1,236 @@
+{
+ "outro": {
+  "takeaway": "सहज होना सच होना नहीं।",
+  "action": "AI को 'नहीं पता' कहने दें।",
+  "next": "MCP क्या है?"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 6",
+ "title": "AI मनगढ़ंत बातें क्यों बताता है",
+ "steps": [
+  "समस्या",
+  "वजह",
+  "आँकड़े",
+  "उपाय"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 सवाल।",
+    "3 जवाब गलत?"
+   ],
+   "say": "1 सवाल, 3 जवाब, तीनों गलत?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "मनगढ़ंत",
+   "sub": "और लहजा एकदम पक्का",
+   "say": "तीनों गढ़े हुए थे, फिर भी पक्के लहजे में।",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PhD",
+   "label": "एक लेखक की थीसिस का शीर्षक",
+   "sub": "3 chatbot, मई 2025",
+   "say": "उनसे एक लेखक की PhD थीसिस का शीर्षक पूछा गया।",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "'नहीं पता' क्यों नहीं कहता?",
+   "sub": "स्कोरिंग देखिए",
+   "say": "वह 'नहीं पता' क्यों नहीं कहता?",
+   "src": "https://openai.com/index/why-language-models-hallucinate/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "सज़ा न हो तो तुक्का अंक दिला सकता है। खाली कभी नहीं।",
+   "sub": "तुक्का फ़ायदेमंद",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "तुक्का 1/365 > खाली 0",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "जन्मदिन का तुक्का: 1/365"
+     },
+     {
+      "out": "'नहीं पता': 0 अंक"
+     }
+    ]
+   }
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 75,
+   "color": "red",
+   "label": "o4-mini: गलतियाँ",
+   "sub": "सिर्फ़ 1% बार इनकार",
+   "say": "एक प्रकाशित टेस्ट: कम इनकार करने वाला मॉडल 75 प्रतिशत गलत था।",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 26,
+   "color": "green",
+   "label": "52% इनकार: गलतियाँ",
+   "sub": "उसी कंपनी का नया मॉडल",
+   "say": "52 प्रतिशत बार इनकार करने वाले में 26 प्रतिशत गलतियाँ।",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "सही जवाब लगभग बराबर: 24 बनाम 22 प्रतिशत।",
+   "sub": "सिर्फ़ सही दर से भ्रम",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "सही: 24% vs 22%",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "o4-mini",
+      "value": 24,
+      "color": "yellow"
+     },
+     {
+      "label": "thinking-mini",
+      "value": 22,
+      "color": "cyan"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 उपाय",
+   "items": [
+    "'नहीं पता' की छूट",
+    "उद्धरण माँगें",
+    "दुर्लभ तथ्य जाँचें"
+   ],
+   "sub": "उपाय 1",
+   "say": "पहला: उसे 'नहीं पता' कहने की छूट दें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "इसे सीधे अपने प्रॉम्प्ट में ऐसे लिखें।",
+   "sub": "एक उदाहरण",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "यह पंक्ति जोड़ें",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "पक्का न हो तो 'नहीं पता' कहो।",
+    "events": [
+     {
+      "say": "उदाहरण: मुझे नहीं पता।"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 उपाय",
+   "items": [
+    "'नहीं पता' की छूट",
+    "उद्धरण माँगें",
+    "दुर्लभ तथ्य जाँचें"
+   ],
+   "sub": "उपाय 2",
+   "say": "दूसरा: लंबे दस्तावेज़ में हूबहू उद्धरण माँगें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 उपाय",
+   "items": [
+    "'नहीं पता' की छूट",
+    "उद्धरण माँगें",
+    "दुर्लभ तथ्य जाँचें"
+   ],
+   "sub": "उपाय 3",
+   "say": "तीसरा: दुर्लभ नाम, संख्या और तारीख़ें जाँचें।",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "तुक्के को इनाम मिलता है",
+    "सहज होना सच नहीं",
+    "'नहीं पता' की छूट दें"
+   ],
+   "sub": "सार",
+   "say": "सार: भाषा सहज हो, तो भी ज़रूरी नहीं कि सच हो।",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "जोड़ें: पक्का न हो तो 'नहीं पता' कहो",
+   "sub": "अगला: MCP",
+   "say": "तो 1 सवाल पर गढ़ा जवाब मिल सकता है। अभी करें: उसे 'नहीं पता' कहने दें।",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "ट्रेनिंग और मूल्यांकन अनुमान को इनाम देते हैं; थीसिस-शीर्षक परीक्षण"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA: o4-mini 1/24/75, gpt-5-thinking-mini 52/22/26; 1/365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "'नहीं पता' की छूट; सीधे उद्धरण"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

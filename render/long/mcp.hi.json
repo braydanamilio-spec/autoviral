@@ -1,0 +1,599 @@
+{
+ "outro": {
+  "takeaway": "MCP: एक बार बनाएँ, कई AI ऐप जोड़ें।",
+  "action": "लगाने से पहले कमांड और दायरा पढ़ें।",
+  "next": "प्रॉम्प्ट इंजेक्शन: AI का अपहरण"
+ },
+ "lang": "hi",
+ "tts": "auto",
+ "series": "AI क़दम-दर-क़दम",
+ "ep": "लंबा वीडियो 7",
+ "title": "MCP क्या है? 25 जोड़ या 10, और लगाने से पहले का जोखिम",
+ "thumb": {
+  "line1": "MCP:",
+  "line2": "सुरक्षित है?",
+  "badge": "!",
+  "tag": "MODEL CONTEXT PROTOCOL"
+ },
+ "chapters": [
+  {
+   "title": "परिचय",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "5 AI ऐप और 5 टूल: 25 अलग जोड़? नहीं, अगर इसे 10 तक घटा सकें। अंत तक आप जानेंगे कि MCP कब इस्तेमाल करें।",
+     "lines": [
+      "25 जोड़",
+      "या सिर्फ़ 10?"
+     ],
+     "tag": "MCP · 5 ऐप × 5 टूल",
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "यह एक उदाहरण है। हर जोड़ी को हाथ से जोड़ें तो 5 गुणा 5 यानी 25 काम। एक साझा मानक हो तो 5 जमा 5 यानी 10 काम।",
+     "title": "एक माना हुआ उदाहरण",
+     "left": {
+      "title": "जोड़ी-दर-जोड़ी",
+      "items": [
+       "5 × 5 = 25",
+       "हर जोड़ अलग"
+      ]
+     },
+     "right": {
+      "title": "एक साझा मानक",
+      "items": [
+       "5 + 5 = 10",
+       "हर पक्ष एक बार बनाए"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "25",
+      "10"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "MCP क्या है",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "MCP, यानी Model Context Protocol, एक open-source मानक है जो AI ऐप को बाहरी सिस्टम से जोड़ता है।",
+     "tag": "आधिकारिक परिभाषा",
+     "text": "AI ऐप को बाहरी सिस्टम से जोड़ने वाला खुला मानक।",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "points",
+     "say": "आधिकारिक साइट इसकी तुलना AI के USB-C पोर्ट से करती है। पोर्ट के पीछे फ़ाइलें और डेटाबेस, कैलकुलेटर जैसे टूल या तैयार वर्कफ़्लो हो सकते हैं।",
+     "title": "AI का USB-C पोर्ट",
+     "items": [
+      "डेटा: फ़ाइलें, डेटाबेस",
+      "टूल: खोज, कैलकुलेटर",
+      "वर्कफ़्लो: तैयार प्रॉम्प्ट"
+     ],
+     "beats": [
+      "फ़ाइलें",
+      "कैलकुलेटर",
+      "वर्कफ़्लो"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "stat",
+     "say": "कई जाने-पहचाने ऐप इसे सपोर्ट करते हैं। आधिकारिक पेज में Claude, ChatGPT, VS Code और Cursor के नाम हैं।",
+     "value": "Claude · ChatGPT",
+     "label": "VS Code और Cursor भी MCP सपोर्ट करते हैं",
+     "beats": [
+      "Claude",
+      "VS Code"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "तीन भूमिकाएँ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "तीन भूमिकाएँ हैं। होस्ट वह AI ऐप है जिसे आप चलाते हैं। होस्ट हर कनेक्शन के लिए एक क्लाइंट बनाता है। सर्वर वह प्रोग्राम है जो डेटा या टूल देता है।",
+     "title": "होस्ट, क्लाइंट, सर्वर",
+     "nodes": [
+      "होस्ट: AI ऐप",
+      "क्लाइंट: कनेक्शन संभाले",
+      "सर्वर: टूल देता है"
+     ],
+     "caption": "हर सर्वर का अपना क्लाइंट",
+     "beats": [
+      "होस्ट",
+      "क्लाइंट",
+      "सर्वर"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "compare",
+     "say": "दस्तावेज़ का उदाहरण: VS Code होस्ट है। वह आपकी मशीन के फ़ाइल सर्वर से और दूर चल रहे Sentry सर्वर से जुड़ता है।",
+     "title": "एक होस्ट, दो सर्वर",
+     "left": {
+      "title": "लोकल सर्वर",
+      "items": [
+       "आपकी फ़ाइलें पढ़ता है",
+       "आपकी मशीन पर चलता है"
+      ]
+     },
+     "right": {
+      "title": "रिमोट सर्वर",
+      "items": [
+       "उदाहरण: Sentry",
+       "कहीं और चलता है"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "फ़ाइल",
+      "दूर"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "सर्वर तीन चीज़ें दे सकता है। टूल ऐसे फ़ंक्शन हैं जिन्हें AI बुला सकता है। रिसोर्स पढ़ने के लिए डेटा हैं। प्रॉम्प्ट दोबारा काम आने वाले साँचे हैं।",
+     "title": "सर्वर की 3 चीज़ें",
+     "items": [
+      "टूल: बुलाने योग्य फ़ंक्शन",
+      "रिसोर्स: पढ़ने का डेटा",
+      "प्रॉम्प्ट: तैयार साँचे"
+     ],
+     "beats": [
+      "टूल",
+      "रिसोर्स",
+      "प्रॉम्प्ट"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "flow",
+     "say": "हर प्रकार की शुरुआत खोज से होती है। क्लाइंट पहले सूची माँगता है, फिर पढ़ता या बुलाता है। इसलिए ऐप को पहले से जानना ज़रूरी नहीं कि सर्वर में क्या है।",
+     "title": "पहले सूची",
+     "nodes": [
+      "सूची माँगें",
+      "ज़रूरत चुनें",
+      "पढ़ें या बुलाएँ"
+     ],
+     "caption": "सर्वर में नया टूल जोड़ें, क्लाइंट खोज लेंगे",
+     "beats": [
+      "सूची",
+      "पढ़ता",
+      "सर्वर"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "quote",
+     "say": "यह उल्टी दिशा में भी चलता है। सर्वर ऐप के ज़रिए आपसे और जानकारी माँग सकता है। दस्तावेज़ इसे elicitation कहता है।",
+     "tag": "ELICITATION",
+     "text": "सर्वर उपयोगकर्ता से जानकारी माँग सकता है।",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    }
+   ]
+  },
+  {
+   "title": "गहराई से: एक असली कॉल",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "अंदर से MCP, JSON-RPC 2.0 बोलता है। दो ट्रांसपोर्ट हैं: एक ही मशीन के प्रोसेस के लिए stdio, और रिमोट सर्वर के लिए Streamable HTTP।",
+     "title": "संदेश और ट्रांसपोर्ट",
+     "nodes": [
+      "JSON-RPC 2.0",
+      "stdio: वही मशीन",
+      "Streamable HTTP: रिमोट"
+     ],
+     "caption": "संदेश वही, रास्ते दो",
+     "beats": [
+      "JSON",
+      "stdio",
+      "HTTP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "पहले क्लाइंट tools/list से पूछता है कि कौन से टूल हैं। सर्वर हर टूल का नाम, विवरण और इनपुट स्कीमा बताता है।",
+     "title": "tools/list",
+     "nodes": [
+      "क्लाइंट पूछे",
+      "सर्वर सूची दे",
+      "नाम, विवरण, स्कीमा"
+     ],
+     "caption": "दस्तावेज़ से छोटा किया गया",
+     "beats": [
+      "विवरण"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "-> {\"id\": 2, \"method\": \"tools/list\"}"
+       },
+       {
+        "out": "<- \"name\": \"weather_current\""
+       },
+       {
+        "out": "   \"description\": \"Get current weather…\""
+       },
+       {
+        "out": "   \"inputSchema\": { … }"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "ज़रूरत पड़ने पर क्लाइंट टूल के नाम और मानों के साथ tools/call भेजता है। उदाहरण में San Francisco का मौसम पूछने पर 68 डिग्री Fahrenheit मिलता है।",
+     "title": "tools/call · 68°F",
+     "nodes": [
+      "टूल बुलाएँ",
+      "मान भेजें",
+      "नतीजा पाएँ"
+     ],
+     "caption": "छोटा किया गया: San Francisco, 68°F",
+     "beats": [
+      "68"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "-> {\"id\": 3, \"method\": \"tools/call\","
+       },
+       {
+        "out": "   \"name\": \"weather_current\","
+       },
+       {
+        "out": "   \"location\": \"San Francisco\"}"
+       },
+       {
+        "out": "<- \"68°F, partly cloudy\""
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "ध्यान दें: मॉडल खुद आपके सिस्टम को नहीं छूता। वह टूल चलाने का अनुरोध करता है। होस्ट उसे चलाता है, और उसे आपकी सहमति लेनी होती है।",
+     "tag": "बटन कौन दबाता है?",
+     "text": "मॉडल माँगता है। आपकी सहमति के बाद होस्ट चलाता है।",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "मौजूदा दस्तावेज़ यह भी कहते हैं कि MCP एक stateless प्रोटोकॉल है। और क्लाइंट की दो पुरानी सुविधाएँ, roots और sampling, अब deprecated हैं।",
+     "title": "पुराना vs मौजूदा",
+     "left": {
+      "title": "पुराने ट्यूटोरियल",
+      "items": [
+       "roots सिखाते हैं",
+       "sampling सिखाते हैं"
+      ]
+     },
+     "right": {
+      "title": "2026-07-28",
+      "items": [
+       "stateless",
+       "दोनों deprecated"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "stateless",
+      "deprecated"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "लगाने से पहले सुरक्षा",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "स्पेसिफ़िकेशन साफ़ है: हर डेटा पहुँच और क्रिया के लिए उपयोगकर्ता की सहमति और समझ ज़रूरी है। कोई भी टूल चलाने से पहले होस्ट को स्पष्ट सहमति लेनी होगी।",
+     "title": "सहमति के नियम",
+     "items": [
+      "पहले आपकी सहमति",
+      "क्रिया की समझ",
+      "हर टूल से पहले पूछें"
+     ],
+     "beats": [
+      "सहमति",
+      "समझ",
+      "स्पष्ट"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "quote",
+     "say": "और टूल के विवरण? स्पेसिफ़िकेशन कहता है कि सर्वर भरोसेमंद न हो, तो टूल के व्यवहार का विवरण, जैसे annotations, अविश्वसनीय मानें।",
+     "tag": "आसान जाल",
+     "text": "टूल का विवरण सच न भी हो।",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "stat",
+     "say": "लोकल सर्वर लगाने का मतलब उसे कमांड चलाने देना है। दस्तावेज़ चेतावनी देते हैं: हमलावर क्लाइंट के अधिकारों से कोई भी कमांड चला सकते हैं।",
+     "value": "कोई भी कमांड",
+     "label": "खराब सर्वर ऐप के अधिकारों से चलता है",
+     "beats": [
+      "कोई भी"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "terminal",
+     "say": "इसलिए अगर ऐप एक क्लिक में सर्वर लगाता है, तो उसे चलने वाली पूरी कमांड बिना काटे दिखानी होगी। वह पूरी पंक्ति पढ़ें।",
+     "title": "कमांड पढ़ें",
+     "nodes": [
+      "कमांड दिखे",
+      "कुछ न कटे",
+      "पूरा पढ़ें"
+     ],
+     "caption": "दायरा बहुत बड़ा हो तो रुकें",
+     "beats": [
+      "कमांड",
+      "पंक्ति"
+     ],
+     "term": {
+      "title": "उदाहरण",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "यह सर्वर चलाएगा:"
+       },
+       {
+        "cmd": "npx some-mcp-server --root ~/"
+       },
+       {
+        "out": "--root ~/ : आपका पूरा होम फ़ोल्डर"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "points",
+     "say": "लगाने से पहले पाँच सवाल। सर्वर किसने लिखा? कौन-सी कमांड चलती है? कौन से फ़ोल्डर पढ़ सकता है? डेटा कहाँ भेज सकता है? इसे हटाएँगे कैसे?",
+     "title": "लगाने से पहले",
+     "items": [
+      "किसने लिखा?",
+      "कौन-सी कमांड?",
+      "कौन से फ़ोल्डर?",
+      "कहाँ भेजेगा? कैसे हटेगा?"
+     ],
+     "beats": [
+      "लिखा",
+      "कमांड",
+      "फ़ोल्डर",
+      "भेज"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "quote",
+     "say": "सर्वर बनाने वालों के लिए नियम: जो टोकन आपके सर्वर के लिए जारी न हुआ हो, उसे कभी स्वीकार न करें। टोकन को सीधे आगे भेजना सुरक्षा में छेद है।",
+     "tag": "टोकन का नियम",
+     "text": "सर्वर सिर्फ़ अपने लिए जारी टोकन ले।",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "compare",
+     "say": "याद रखें, प्रोटोकॉल खुद इन सुरक्षा सिद्धांतों को लागू नहीं करवा सकता। स्पेसिफ़िकेशन यह काम लागू करने वालों पर छोड़ता है। MCP का ठप्पा सही अमल का सबूत नहीं।",
+     "title": "प्रोटोकॉल यह नहीं कर सकता",
+     "left": {
+      "title": "मानक",
+      "items": [
+       "बात करने का तरीक़ा",
+       "मानने के सिद्धांत"
+      ]
+     },
+     "right": {
+      "title": "ऐप को करना है",
+      "items": [
+       "सहमति लेना",
+       "पहुँच सीमित करना"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "प्रोटोकॉल",
+      "लागू करने वालों"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    }
+   ]
+  },
+  {
+   "title": "कब इस्तेमाल करें",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "फ़ैसले का सरल तरीक़ा। पहला सवाल: क्या यह टूल एक से ज़्यादा AI ऐप में चलना चाहिए? अगर हाँ, तो MCP काम का है।",
+     "title": "सवाल 1",
+     "nodes": [
+      "कई AI ऐप?",
+      "हाँ",
+      "MCP सर्वर बनाएँ"
+     ],
+     "caption": "एक बार बनाएँ, कई जगह चलाएँ",
+     "beats": [
+      "ज़्यादा",
+      "MCP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "अगर सिर्फ़ आपका ऐप आपका ही फ़ंक्शन बुलाता है, तो सीधी function calling अक्सर आसान होती है। प्रोसेस कम, और बचाने को भी कम।",
+     "title": "कौन-सा रास्ता",
+     "left": {
+      "title": "सीधा फ़ंक्शन कॉल",
+      "items": [
+       "एक ऐप",
+       "आपका अपना फ़ंक्शन",
+       "कम हिस्से"
+      ]
+     },
+     "right": {
+      "title": "MCP सर्वर",
+      "items": [
+       "कई ऐप",
+       "साझा",
+       "सुरक्षा जाँच ज़रूरी"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "सिर्फ़",
+      "बचाने"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "और संस्करण देखें। मौजूदा दस्तावेज़ पर 2026 07 28 का लेबल है। मानक अब भी बदलता है, इसलिए पुराने ट्यूटोरियल पिछड़ सकते हैं।",
+     "value": "2026-07-28",
+     "label": "इस वीडियो का स्पेसिफ़िकेशन संस्करण",
+     "beats": [
+      "बदलता"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "एक माना हुआ मामला। आपकी टीम एक दस्तावेज़ भंडार 3 AI ऐप में बाँटती है। पहले सिर्फ़ पढ़ने वाला सर्वर दें, लिखने की पहुँच बाद में सोचें।",
+     "title": "मामला: दस्तावेज़ भंडार",
+     "items": [
+      "3 ऐप में साझा",
+      "पहले सिर्फ़ पढ़ना",
+      "लिखना बाद में",
+      "कौन बुलाता है, दर्ज करें"
+     ],
+     "beats": [
+      "3",
+      "पढ़ने",
+      "लिखने"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "और भरोसे से पहले परखें। सर्वर को 2 नकली फ़ाइलों वाले अलग फ़ोल्डर पर लगाएँ। असली डेटा से पहले देखें कि वह क्या पढ़ता और बुलाता है।",
+     "value": "2 नकली फ़ाइलें",
+     "label": "असली डेटा से पहले अलग फ़ोल्डर में परखें",
+     "beats": [
+      "2",
+      "असली"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "सार",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "सार यह है। होस्ट क्लाइंट के ज़रिए सर्वर तक पहुँचता है। सर्वर टूल, रिसोर्स और प्रॉम्प्ट देते हैं। हर क्रिया की इजाज़त आप देते हैं।",
+     "title": "सार",
+     "nodes": [
+      "होस्ट, क्लाइंट",
+      "सर्वर: टूल, डेटा",
+      "इजाज़त आपकी"
+     ],
+     "caption": "मानक एक, ज़िम्मेदारी आपकी",
+     "beats": [
+      "सर्वर",
+      "इजाज़त"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "तो 25 अलग जोड़ या सिर्फ़ 10? साझा मानक से हर पक्ष एक बार बनाता है। अभी करें: जो सर्वर लगाना है, उसे खोलकर उसकी कमांड पढ़ें।",
+     "title": "अभी आज़माएँ",
+     "items": [
+      "25 नहीं, 10 काम",
+      "सर्वर की कमांड पढ़ें",
+      "फ़ोल्डर सीमित करें",
+      "सिर्फ़ भरोसेमंद स्रोत से लगाएँ"
+     ],
+     "beats": [
+      "बनाता",
+      "पढ़ें"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "MCP एक open-source मानक है, USB-C जैसा; Claude, ChatGPT, VS Code, Cursor के नाम"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "होस्ट, क्लाइंट, सर्वर; primitives; JSON-RPC 2.0; stdio और Streamable HTTP; tools/list, tools/call के उदाहरण"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "उपयोगकर्ता की सहमति ज़रूरी; सर्वर भरोसेमंद न हो तो टूल विवरण अविश्वसनीय"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "लोकल सर्वर से मनचाहा कोड चल सकता है; पूरी कमांड दिखानी होगी"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP 25 नवंबर 2024 को खुले मानक के रूप में घोषित"
+  }
+ ],
+ "native_review": false
+}

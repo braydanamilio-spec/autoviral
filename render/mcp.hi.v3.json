@@ -1,0 +1,243 @@
+{
+ "outro": {
+  "takeaway": "MCP काम का है, पर सर्वर असली कोड चलाते हैं।",
+  "action": "पहले कमांड और फ़ोल्डर पढ़ें।",
+  "next": "AI को हुक्म देते ईमेल"
+ },
+ "lang": "hi",
+ "voice": "Lekha",
+ "series": "AI कदम दर कदम",
+ "ep": "एपिसोड 7",
+ "title": "MCP: लगाने से पहले पढ़ें",
+ "steps": [
+  "MCP",
+  "तरीक़ा",
+  "जोखिम",
+  "जाँच"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 MCP सर्वर लगाया:",
+    "कमांड चलेंगी?"
+   ],
+   "say": "1 MCP सर्वर लगाया, तो क्या वह कमांड चलाएगा?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MCP",
+   "sub": "नवंबर 2024 से खुला मानक",
+   "say": "MCP, AI को टूल से जोड़ने वाला खुला मानक है।",
+   "src": "https://www.anthropic.com/news/model-context-protocol"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "USB-C",
+   "label": "आधिकारिक तुलना",
+   "sub": "एक पोर्ट, कई उपकरण",
+   "say": "आधिकारिक साइट इसे AI का USB-C पोर्ट कहती है।",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "5 ऐप और 5 टूल: 25 जोड़, या सिर्फ़ 10।",
+   "sub": "एक माना हुआ उदाहरण",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "caption": "25 जोड़ या 10 काम",
+   "tone": "green",
+   "visual": {
+    "kind": "bars",
+    "unit": "",
+    "items": [
+     {
+      "label": "अलग-अलग",
+      "value": 25,
+      "color": "red"
+     },
+     {
+      "label": "मानक",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "tools/call",
+   "label": "AI माँगता है, ऐप चलाता है",
+   "sub": "एक JSON-RPC संदेश",
+   "say": "AI टूल चलाने को कहता है, और ऐप उसे चलाता है।",
+   "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "तो जोखिम कहाँ है?",
+   "sub": "आपकी मशीन पर चलता सर्वर",
+   "say": "तो जोखिम कहाँ है?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "खराब लोकल सर्वर ऐप के अधिकारों से कोई भी कमांड चला सकता है।",
+   "sub": "सुरक्षा दस्तावेज़ से",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "कोई भी कमांड",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "अनजान सर्वर -> ऐप के अधिकार"
+     },
+     {
+      "out": "-> फ़ाइल पढ़े, बदले, मिटाए"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "सहमति",
+   "label": "टूल बुलाने से पहले होस्ट पूछे",
+   "sub": "स्पेसिफ़िकेशन की शर्त",
+   "say": "नियम कहता है: हर टूल से पहले इजाज़त लें।",
+   "src": "https://modelcontextprotocol.io/specification/latest",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 सवाल",
+   "items": [
+    "किसने लिखा?",
+    "कौन-सी कमांड?",
+    "कौन से फ़ोल्डर?"
+   ],
+   "sub": "सवाल 1",
+   "say": "पहला: यह सर्वर किसने लिखा?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "एक आम जाल: ऐसी कमांड जो पूरा होम फ़ोल्डर खोल दे।",
+   "sub": "एक उदाहरण",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "जाल: पूरा होम फ़ोल्डर",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "npx some-mcp-server --root ~/"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 सवाल",
+   "items": [
+    "किसने लिखा?",
+    "कौन-सी कमांड?",
+    "कौन से फ़ोल्डर?"
+   ],
+   "sub": "सवाल 2",
+   "say": "दूसरा: ठीक कौन-सी कमांड चलती है?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 सवाल",
+   "items": [
+    "किसने लिखा?",
+    "कौन-सी कमांड?",
+    "कौन से फ़ोल्डर?"
+   ],
+   "sub": "सवाल 3",
+   "say": "तीसरा: वह कौन से फ़ोल्डर पढ़ सकता है?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "सार",
+   "items": [
+    "AI को टूल से जोड़ता है",
+    "लोकल सर्वर कोड चलाते हैं",
+    "लगाने से पहले पढ़ें"
+   ],
+   "sub": "सार",
+   "say": "सार: काम का है, पर लगाने से पहले कमांड पढ़ें।",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "अभी आज़माएँ",
+   "hint": "लगाने की पूरी कमांड पढ़ें",
+   "sub": "अगला: प्रॉम्प्ट इंजेक्शन",
+   "say": "तो MCP सर्वर कमांड चलाता है। अभी करें: पहले पूरी कमांड पढ़ें।",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "इस वीडियो में AI से बनी आवाज़ और कोड से बने दृश्य हैं; तथ्य दिए गए स्रोतों से जाँचे गए। माने गए आँकड़े केवल उदाहरण हैं। अनुवाद की अभी किसी मूल हिन्दी भाषी ने समीक्षा नहीं की है।",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "open-source मानक; USB-C तुलना"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "JSON-RPC 2.0 पर tools/call"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "टूल चलाने से पहले स्पष्ट सहमति"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "लोकल सर्वर: मनचाहा कोड; पूरी कमांड दिखाएँ"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "25 नवंबर 2024 को खुले मानक के रूप में घोषित"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
