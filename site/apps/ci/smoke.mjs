@@ -76,7 +76,9 @@ const TESTS = {
     if (yt.type !== 'image/jpeg' || yt.size > 2e6) throw new Error('yt ' + JSON.stringify(yt));
     // one-click example: the sample picture goes through the same pipeline
     await page.click('[data-sample="file"]');
-    await page.waitForFunction(() => document.querySelector('#list').textContent.includes('sample.png'));
+    await page.waitForFunction(() => document.querySelector('#list').textContent.includes('sample.png'), null, { timeout: 30000 }).catch(async () => {
+      throw new Error('example not added: ' + await page.evaluate(() => JSON.stringify({ list: document.querySelector('#list').textContent.slice(0, 200), toast: (document.querySelector('.toasts') || {}).textContent || '', busy: document.querySelector('[data-sample]').disabled, names: (document.querySelector('.dzn') || {}).textContent })));
+    });
     return 'webp ' + inSize + ' -> ' + out.size + ' B; YouTube 1280x720 jpeg ' + yt.size + ' B';
   },
   'pdf-toolkit': async (page) => {
