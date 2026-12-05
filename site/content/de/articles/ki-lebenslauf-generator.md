@@ -2,8 +2,8 @@
 id: ai-resume-builder
 title: KI-Lebenslauf-Generator: 7 Fehler, die den CV unwahr machen
 description: KI-Lebenslauf-Generator ehrlich nutzen: ein CV, den Recruiter und Screening-Software verstehen, ohne erfundene Fähigkeiten oder Fakten.
-date: 2026-12-15
-publish_at: 2099-01-01T00:00
+date: 2027-01-01
+publish_at: 2027-01-01T09:00
 order: 107
 category: workflows
 tags: KI-Lebenslauf|Jobsuche|Lebenslauf schreiben
@@ -18,6 +18,7 @@ verified: 2026-12-02
 value: Ein Prüfablauf für alle Angaben in KI-bearbeiteten Lebensläufen (Belegliste, Platzhalter [ZAHL?], zweiter Prompt gegen unbelegte Aussagen) samt Entscheidungstabelle: anpassen oder bei einem Master-Lebenslauf bleiben.
 format: mistakes
 opening: command-or-code
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 ```text

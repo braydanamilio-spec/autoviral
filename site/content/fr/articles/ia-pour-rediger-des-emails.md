@@ -2,8 +2,8 @@
 id: ai-email-writer
 title: IA pour rédiger des e-mails délicats avec ta voix
 description: Utilise l'IA pour rédiger un e-mail délicat à un client, régler le ton et garder ta voix, sans divulguer de données privées ni d'erreurs.
-date: 2026-12-24
-publish_at: 2099-01-01T00:00
+date: 2027-01-04
+publish_at: 2027-01-04T10:00
 order: 112
 category: prompting
 tags: IA pour e-mails|prompts d'e-mail|écriture professionnelle
@@ -18,6 +18,7 @@ verified: 2026-12-02
 value: Un duo réutilisable de note de style et de prompt d'audit avant envoi pour les e-mails rédigés avec l'IA, un tableau selon les enjeux pour décider quand s'en servir et les pièges de fuite dans les fils de discussion que la plupart des guides ignorent.
 format: teardown
 opening: quote-from-docs
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Le guide de prompting d'Anthropic ramène l'art à une habitude que tu as déjà : briefe le modèle comme tu brieferais un nouveau collègue compétent qui n'a jamais vu ton projet, avec des consignes claires et le contexte qui lui manque ([Anthropic : bonnes pratiques de prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), paraphrasé). La plupart des déceptions avec une **IA pour rédiger des e-mails** viennent d'un brief absent, pas d'un modèle faible.

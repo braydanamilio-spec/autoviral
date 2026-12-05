@@ -2,8 +2,8 @@
 id: rag-hands-on-tutorial
 title: RAG Tutorial: Yapay Zekaya Kendi El Kitabınızı Öğretin
 description: Adım adım RAG tutorial: el kitabınızı parçalara bölün, gömmelerle arayın ve yapay zekanın kendi belgelerinizden kaynak göstererek yanıtlamasını sağlayın.
-date: 2026-12-22
-publish_at: 2099-01-01T00:00
+date: 2027-01-01
+publish_at: 2027-01-01T06:00
 order: 111
 category: agents-tools
 tags: RAG tutorial|gömme vektörleri|bilgi tabanı
@@ -20,6 +20,7 @@ verified: 2026-12-02
 value: Bağımlılık gerektirmeyen, çalıştırılabilir bir parçalama ve getirme betiği ile recall@k test düzeneği, parçalama ve getirme seçimleri için bir karar tablosu ve çoğu eğitimin atladığı güvenlik hata biçimleri (prompt injection, erişim denetimi).
 format: mini-project
 opening: quote-from-docs
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 RAG'a adını veren, [Lewis ve çalışma arkadaşlarının](https://arxiv.org/abs/2005.11401) araştırma makalesi, önceden eğitilmiş bir metin üreticisini aranabilir bir belge belleğiyle eşleştirir; böylece model yalnızca ezberlediklerine güvenmek yerine bir şeylere bakabilir (makalenin özetini kendi sözlerimizle aktardık). Retrieval-augmented generation fikrinin tamamı budur ve bir saatten kısa sürede çalışan bir minyatürünü kurabilirsiniz. Bu **adım adım RAG tutorial** bir mini projedir: her biri kontrol edebileceğiniz bir sonuca sahip beş kilometre taşı.
