@@ -357,3 +357,5 @@ html.embed .bnav{display:none}@media (max-width:640px){body:has(.bnav) .fbk{bott
 /* freshness line + own-values editor (375px-safe) */
 .fresh,main.wrap .fresh{display:block;overflow-wrap:anywhere}.freshold{display:block;color:var(--feat)}
 .ovp label{display:block;min-width:0;margin:6px 0}.ovp select,.ovp input{display:block;width:100%;max-width:100%;box-sizing:border-box}.ovf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}
+/* source links: real boxes of at least 44 px, so wrapped or neighbouring links never share a touch area */
+.fresh a,main.wrap .fresh a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;margin-block:2px;margin-inline-end:8px;vertical-align:middle}
