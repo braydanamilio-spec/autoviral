@@ -1,6 +1,8 @@
 {
  "cat": "video",
- "data": ["platform-limits"],
+ "data": [
+  "platform-limits"
+ ],
  "related": [],
  "see_also": [
   "image-compressor",
@@ -160,7 +162,8 @@
    "unsupported": "This browser cannot export a canvas, so the tool cannot run here.",
    "privacy": "Runs entirely in your browser. Your pictures and text never leave your device.",
    "dir_ltr": "LTR",
-   "dir_rtl": "RTL"
+   "dir_rtl": "RTL",
+   "lim_label": "YouTube video thumbnail limit: {n} MB"
   },
   "vi": {
    "f_size": "Kích thước",
@@ -253,7 +256,8 @@
    "unsupported": "Trình duyệt này không xuất được canvas nên công cụ không chạy được ở đây.",
    "privacy": "Chạy hoàn toàn trong trình duyệt. Ảnh và chữ của bạn không rời khỏi máy.",
    "dir_ltr": "LTR",
-   "dir_rtl": "RTL"
+   "dir_rtl": "RTL",
+   "lim_label": "Giới hạn thumbnail video YouTube: {n} MB"
   }
  }
 }

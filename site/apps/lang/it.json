@@ -1740,7 +1740,8 @@
     "err": "Impossibile comprimere questo file",
     "download": "Scarica",
     "remove": "Rimuovi",
-    "privacy": "Funziona interamente nel tuo browser con jSquash (Apache-2.0, codec di Squoosh). Le tue immagini non lasciano mai il tuo dispositivo."
+    "privacy": "Funziona interamente nel tuo browser con jSquash (Apache-2.0, codec di Squoosh). Le tue immagini non lasciano mai il tuo dispositivo.",
+    "lim_label": "Limite per le miniature dei video YouTube: {n} MB"
    }
   },
   "pdf-toolkit": {
@@ -2110,7 +2111,8 @@
     "unsupported": "Questo browser non può esportare un canvas; lo strumento qui non funziona.",
     "privacy": "Tutto avviene nel browser. Immagini e testi non lasciano il dispositivo.",
     "dir_ltr": "LTR",
-    "dir_rtl": "RTL"
+    "dir_rtl": "RTL",
+    "lim_label": "Limite per le miniature dei video YouTube: {n} MB"
    }
   },
   "vertical-clipper": {

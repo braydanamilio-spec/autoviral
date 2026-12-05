@@ -350,6 +350,9 @@ TESTS['screen-recorder'] = async (page) => {
 
 /* paste into site/apps/ci/smoke.mjs after the other TESTS */
 TESTS['thumbnail-maker'] = async (page) => {
+  // the limit line must be in the page language, not the English data name
+  const [lim, want] = await page.evaluate(() => [document.querySelector('#limFresh').textContent, JSON.parse(document.getElementById('i18n').textContent).lim_label.replace('{n}', '50')]);
+  if (!lim.includes(want)) throw new Error('limit label not localized: ' + lim);
   const png = (buf) => { if (buf.slice(1, 4).toString() !== 'PNG') throw new Error('not a PNG'); return [buf.readUInt32BE(16), buf.readUInt32BE(20)]; };
   const save = async () => {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#png')]);

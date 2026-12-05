@@ -46,7 +46,7 @@ if(typeof document==='undefined')return;
 
 /* ---- page ---- */
 /* before any early return: the unsupported state still shows where the official limit comes from */
-if(YT)AppKit.fresh(document.getElementById('limFresh'),{label:YT.n,date:YT.verified,src:[[YT.src]]});
+if(YT)AppKit.fresh(document.getElementById('limFresh'),{label:AppKit.t('lim_label',{n:YT.max_bytes/1e6}),date:YT.verified,src:[[YT.src]]});
 var K=AppKit,$=K.$,cv=$('#cv'),st=$('#st'),out=$('#out'),sel=$('#sel'),LS='apps:thumbnail-maker',
  FONTS={sans:[900,'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif'],condensed:[700,'"Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",sans-serif-condensed,sans-serif'],serif:[700,'Georgia,"Times New Roman","Noto Serif",serif'],rounded:[800,'ui-rounded,"Arial Rounded MT Bold","Varela Round",system-ui,sans-serif'],mono:[700,'ui-monospace,Menlo,Consolas,monospace']},
  EXAMPLE='example-background.png',seg=null,clean=document.createElement('canvas'),layers=[],cur=-1,bg={img:null},urls=[],mode='yt';

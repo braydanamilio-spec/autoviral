@@ -1740,7 +1740,8 @@
     "err": "Diese Datei konnte nicht komprimiert werden",
     "download": "Herunterladen",
     "remove": "Entfernen",
-    "privacy": "Läuft komplett in deinem Browser mit jSquash (Apache-2.0, Squoosh-Codecs). Deine Bilder verlassen nie dein Gerät."
+    "privacy": "Läuft komplett in deinem Browser mit jSquash (Apache-2.0, Squoosh-Codecs). Deine Bilder verlassen nie dein Gerät.",
+    "lim_label": "Limit für YouTube-Video-Thumbnails: {n} MB"
    }
   },
   "pdf-toolkit": {
@@ -2110,7 +2111,8 @@
     "unsupported": "Dieser Browser kann kein Canvas exportieren; das Werkzeug läuft hier nicht.",
     "privacy": "Läuft vollständig im Browser. Bilder und Texte verlassen dein Gerät nicht.",
     "dir_ltr": "LTR",
-    "dir_rtl": "RTL"
+    "dir_rtl": "RTL",
+    "lim_label": "Limit für YouTube-Video-Thumbnails: {n} MB"
    }
   },
   "vertical-clipper": {

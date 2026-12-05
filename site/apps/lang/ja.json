@@ -1740,7 +1740,8 @@
     "err": "このファイルを圧縮できませんでした",
     "download": "ダウンロード",
     "remove": "削除",
-    "privacy": "jSquash（Apache-2.0、Squooshのコーデック）で、すべてブラウザ内で動作します。画像が端末の外に出ることはありません。"
+    "privacy": "jSquash（Apache-2.0、Squooshのコーデック）で、すべてブラウザ内で動作します。画像が端末の外に出ることはありません。",
+    "lim_label": "YouTube 動画サムネイルの上限: {n} MB"
    }
   },
   "pdf-toolkit": {
@@ -2110,7 +2111,8 @@
     "unsupported": "このブラウザーは canvas を書き出せないため、このツールは使えません。",
     "privacy": "すべてブラウザー内で動作します。画像や文字が端末の外に出ることはありません。",
     "dir_ltr": "LTR",
-    "dir_rtl": "RTL"
+    "dir_rtl": "RTL",
+    "lim_label": "YouTube 動画サムネイルの上限: {n} MB"
    }
   },
   "vertical-clipper": {

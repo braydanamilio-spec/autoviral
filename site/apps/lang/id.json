@@ -1740,7 +1740,8 @@
     "err": "File ini tidak dapat dikompres",
     "download": "Unduh",
     "remove": "Hapus",
-    "privacy": "Berjalan sepenuhnya di browser Anda dengan jSquash (Apache-2.0, codec Squoosh). Gambar Anda tidak pernah keluar dari perangkat."
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan jSquash (Apache-2.0, codec Squoosh). Gambar Anda tidak pernah keluar dari perangkat.",
+    "lim_label": "Batas thumbnail video YouTube: {n} MB"
    }
   },
   "pdf-toolkit": {
@@ -2110,7 +2111,8 @@
     "unsupported": "Browser ini tidak dapat mengekspor canvas, jadi alat tidak bisa dijalankan.",
     "privacy": "Berjalan sepenuhnya di browser. Gambar dan teks Anda tidak keluar dari perangkat.",
     "dir_ltr": "LTR",
-    "dir_rtl": "RTL"
+    "dir_rtl": "RTL",
+    "lim_label": "Batas thumbnail video YouTube: {n} MB"
    }
   },
   "vertical-clipper": {

@@ -1,6 +1,8 @@
 {
  "cat": "create",
- "data": ["platform-limits"],
+ "data": [
+  "platform-limits"
+ ],
  "related": [],
  "see_also": [
   "background-remover",
@@ -94,7 +96,8 @@
    "err": "Could not compress this file",
    "download": "Download",
    "remove": "Remove",
-   "privacy": "Runs entirely in your browser with jSquash (Apache-2.0, Squoosh codecs). Your images never leave your device."
+   "privacy": "Runs entirely in your browser with jSquash (Apache-2.0, Squoosh codecs). Your images never leave your device.",
+   "lim_label": "YouTube video thumbnail limit: {n} MB"
   },
   "vi": {
    "f_file": "Ảnh (tối đa 20)",
@@ -121,7 +124,8 @@
    "err": "Không nén được file này",
    "download": "Tải",
    "remove": "Xoá",
-   "privacy": "Chạy hoàn toàn trong trình duyệt với jSquash (Apache-2.0, bộ mã hoá Squoosh). Ảnh của bạn không rời khỏi máy."
+   "privacy": "Chạy hoàn toàn trong trình duyệt với jSquash (Apache-2.0, bộ mã hoá Squoosh). Ảnh của bạn không rời khỏi máy.",
+   "lim_label": "Giới hạn thumbnail video YouTube: {n} MB"
   }
  }
 }

@@ -1740,7 +1740,8 @@
     "err": "이 파일을 압축할 수 없습니다",
     "download": "다운로드",
     "remove": "제거",
-    "privacy": "jSquash(Apache-2.0, Squoosh 코덱)로 브라우저 안에서만 실행됩니다. 이미지는 기기 밖으로 나가지 않습니다."
+    "privacy": "jSquash(Apache-2.0, Squoosh 코덱)로 브라우저 안에서만 실행됩니다. 이미지는 기기 밖으로 나가지 않습니다.",
+    "lim_label": "YouTube 동영상 썸네일 한도: {n} MB"
    }
   },
   "pdf-toolkit": {
@@ -2110,7 +2111,8 @@
     "unsupported": "이 브라우저는 canvas를 내보낼 수 없어 도구를 실행할 수 없습니다.",
     "privacy": "모두 브라우저 안에서 실행됩니다. 이미지와 글자는 기기를 벗어나지 않습니다.",
     "dir_ltr": "LTR",
-    "dir_rtl": "RTL"
+    "dir_rtl": "RTL",
+    "lim_label": "YouTube 동영상 썸네일 한도: {n} MB"
    }
   },
   "vertical-clipper": {
