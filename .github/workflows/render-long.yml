@@ -157,9 +157,9 @@ jobs:
           EL_VOICE_FR: ${{ secrets.EL_VOICE_FR }}
           EL_VOICE_VI: ${{ secrets.EL_VOICE_VI }}
         run: |
-          python3 render_long.py --check "long/$SLUG.$LANG_.json"
           mkdir -p ../out/long
-          python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long $DRAFT
+          bash ../tests/ci_run.sh "layout $SLUG.$LANG_" python3 render_long.py --check "long/$SLUG.$LANG_.json"
+          bash ../tests/ci_run.sh "render $SLUG.$LANG_" python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long $DRAFT
       - uses: actions/cache/save@v4      # save even if render failed -> synthesised audio / chars never re-billed
         if: ${{ always() && matrix.hero }}
         with: { path: out/audio-long, key: "audio-long-${{ matrix.slug }}-${{ matrix.lang }}-render-${{ github.run_id }}" }
@@ -198,7 +198,10 @@ jobs:
       - name: QC gate POST-render (loudness, silence, ASR CER, subtitle sync, layout, frames, brand, thumbnail)
         run: |
           mkdir -p out/qc
-          python3 scripts/qc_post.py "out/long/$SLUG.$LANG_.mp4" --script "render/long/$SLUG.$LANG_.json" --json "out/qc/post-$SLUG.$LANG_.json" || rc=$?
+          python3 scripts/qc_post.py "out/long/$SLUG.$LANG_.mp4" --script "render/long/$SLUG.$LANG_.json" --json "out/qc/post-$SLUG.$LANG_.json" > out/qc/report.txt 2>&1 || rc=$?
+          cat out/qc/report.txt
+          msg=$(head -c 3500 out/qc/report.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')   # readable on the public run page
+          echo "::notice title=POST QC $SLUG.$LANG_::$msg"
           if [ "${rc:-0}" != 0 ] && [ "$QC" != report ]; then echo "::error::qc_failed (post-render): see fix list"; exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()

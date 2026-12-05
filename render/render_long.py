@@ -349,6 +349,14 @@ def _words_for(i, say):
 
 def fmt_t(s): return f"{int(s // 3600):02d}:{int(s // 60 % 60):02d}:{int(s % 60):02d},{int(s % 1 * 1000):03d}"
 
+def master(src, dst):
+    """Whole voice track to -16 LUFS / -1.5 dBTP (two passes). Per-sentence loudnorm drifts once pauses are joined in (-17.7 measured)."""
+    ln = "loudnorm=I=-16:TP=-1.5:LRA=11"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-af", ln + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True, check=True)
+    m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    two = f"{ln}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", two, "-ar", "44100", "-ac", "1", dst], check=True)
+
 def render_full(src, outdir, audio_only=False):
     S = json.load(open(src)); slug = os.path.basename(src).split(".")[0] + "." + S["lang"]
     os.makedirs(outdir, exist_ok=True); work = tempfile.mkdtemp(prefix="long_")
@@ -419,6 +427,7 @@ def render_full(src, outdir, audio_only=False):
     open(f"{work}/segs.txt", "w").write("".join(f"file '{s}'\n" for s in segs))
     open(f"{work}/wavs.txt", "w").write("".join(f"file '{work}/v{ci}.wav'\n" for ci in range(len(segs))))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/wavs.txt", "-c", "copy", f"{work}/full.wav"], check=True)
+    if any(wavs): master(f"{work}/full.wav", f"{work}/master.wav"); os.replace(f"{work}/master.wav", f"{work}/full.wav")
     mp4 = os.path.join(outdir, slug + ".mp4")   # video-only segments + ONE aac encode of the whole voice track: per-segment aac priming no longer stacks up (~33 ms/chapter drift)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/segs.txt", "-i", f"{work}/full.wav", "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", mp4], check=True)

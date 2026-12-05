@@ -33,7 +33,7 @@ def texts(S):
 
 def _block(d, box, head, body, col, a, hot, hs, bs):
     x0, y0, x1, y1 = box
-    d.rounded_rectangle(box, 26, fill=mix(col, .16 * a if hot else .06 * a), outline=mix(col, a), width=6 if hot else 3)
+    d.rounded_rectangle(box, 26, fill=mix(col, .34 * a if hot else .06 * a), outline=mix(col, a), width=6 if hot else 3)
     d.text((x0 + 34, y0 + 22), head, font=font(hs, True), fill=mix(col, a))
     for size in range(bs, 27, -2):
         f = font(size, True); ls = wrap(d, body, f, x1 - x0 - 68)
