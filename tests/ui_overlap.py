@@ -219,6 +219,7 @@ def main():
     base_keys = set(json.load(open(BASELINE))) if os.path.exists(BASELINE) else set()
     new = [i for i in rep["issues"] if i["key"] not in base_keys]
     rep["new"] = len(new)
+    unaudited = [p for p in rep["pages"] if p.get("error") or (p.get("status") or 0) >= 400]   # a page that was not audited is not a pass
     groups = {}
     for i in rep["issues"]: groups.setdefault((i["type"], i["comp"]), []).append(i)
     rep["by_component"] = sorted(({"type": t, "comp": c, "count": len(v), "pages": sorted({x["kind"] for x in v}), "langs": sorted({x["lang"] for x in v}),
@@ -236,7 +237,9 @@ def main():
         keys = sorted({i["key"] for i in new})   # one annotation with every new key (readable via the public check-run API; paste into the baseline once triaged)
         print("::warning title=ui-overlap new keys (%d)::%s" % (len(keys), "%0A".join(k.replace("%", "%25").replace("\n", " ") for k in keys)[:60000]))
         return 1
-    return 0
+    for p in unaudited[:10]:
+        print("::error title=ui-overlap page not audited::%s @%s %s" % (p["url"], p.get("w", "-"), str(p.get("error") or "HTTP %s" % p.get("status")).replace("\n", " ")))
+    return 1 if unaudited else 0
 
 
 if __name__ == "__main__":

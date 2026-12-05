@@ -80,7 +80,7 @@ jobs:
     name: render-${{ matrix.slug }}
     strategy:
       fail-fast: false
-      matrix: { slug: [tokens, caching, ctx-tips, agents, rag, other] }
+      matrix: { slug: [tokens, caching, ctx-tips, agents, rag, other, long] }   # long = long-form layout check on its own runner
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -103,7 +103,7 @@ jobs:
         working-directory: render
         run: bash ../tests/ci_run.sh render-direct python3 render.py --direct ${{ steps.pick.outputs.files }}
       - name: Long-form layout check (all scripts, Linux fonts)
-        if: matrix.slug == 'other'
+        if: matrix.slug == 'long'
         working-directory: render
         run: |
           pip install -q numpy
@@ -143,8 +143,6 @@ jobs:
         run: pip install -q -r site/requirements.txt
       - name: Build site
         run: python3 site/build.py
-      - name: Build tools hub (if present)
-        run: test -f site/apps/build_apps.py && python3 site/apps/build_apps.py || true
       - name: SEO audit (FAIL must be 0)
         run: |
           python3 site/seo_audit.py | tee /tmp/seo.txt; grep -q 'FAIL=0' /tmp/seo.txt || { echo "::error title=seo-audit failed::$(grep -E 'FAIL' /tmp/seo.txt | head -12 | cut -c1-250 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
@@ -169,9 +167,14 @@ jobs:
         run: python3 tests/check_content.py   # add --strict to make it a gate
 
   lighthouse:
+    # 3 parallel shards, each takes every 3rd URL of tests/lighthouserc.json (same thresholds, 3 runs per URL)
     needs: site
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
+    name: lighthouse-${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -179,7 +182,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Lighthouse CI (home, article, apps hub, ar, ja, 404; perf>=95 a11y>=95)
-        run: npx --yes @lhci/cli@0.14.0 autorun --config=tests/lighthouserc.json
+        env: { SHARD: "${{ matrix.shard }}" }
+        run: |
+          python3 -c "import json,os;c=json.load(open('tests/lighthouserc.json'));u=c['ci']['collect']['url'][int(os.environ['SHARD'])::3];assert u;c['ci']['collect']['url']=u;json.dump(c,open('lhrc-shard.json','w'))"
+          npx --yes @lhci/cli@0.14.0 autorun --config=lhrc-shard.json
       - name: Annotate failed assertions
         if: failure()
         run: |
@@ -190,7 +196,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: lighthouse, path: .lighthouseci, retention-days: 7 }
+        with: { name: "lighthouse-${{ matrix.shard }}", path: .lighthouseci, retention-days: 7, include-hidden-files: true }
 
   data-freshness:
     # weekly (and on demand): prices / limits must stay verified
