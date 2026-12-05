@@ -38,6 +38,9 @@ With Access on `pages.dev/admin`, `/admin%2Fconfig.js`, `/admin%2Fjs/app/main.js
 - Publish path: site-deploy (gates, then Firebase) -> cf-pages (same artifact, checks live `deploy-sha.txt`) -> site-qa, lighthouse, apps-ui-sweep.
 - Checked after the switch: `/`, `/vi/`, `/ja/`, `/apps/`, sitemap 200; 404 correct; `/admin/` 302 to Access; `/admin%2F...` 403; no `x-robots-tag`.
 - IndexNow is pinged by cf-pages after the domain serves the new build (moved 2026-12-05).
+- Monitoring: `live-check.yml` (`tests/check_live.py`) after each publish and every 6 h; a failure opens the issue "Live site check failed". If an ADMIN line fails, check the WAF rule and Access first.
+- Owner, optional: Caching > Browser Cache TTL > "Respect existing headers" (the zone still gives `sw.js`, `robots.txt` 4 h instead of the configured values; service-worker update checks bypass it).
+- `/account/` is 404 (not built), so sign-in is untested.
 - Open: step 4 of the plan (deploy to Pages inside site-deploy, stop Firebase) is not done.
 
 ### Roll back

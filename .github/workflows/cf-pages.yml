@@ -24,12 +24,14 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}", EVENT: "${{ github.event_name }}", RUN: "${{ github.event.workflow_run.id }}" }
         run: |
           has() { gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?per_page=100" --jq '.artifacts[].name'; }
-          if [ "$EVENT" = workflow_run ]; then ids=$RUN; else ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/site-deploy.yml/runs?status=success&per_page=15" --jq '.workflow_runs[].id'); fi
+          # Always the newest published build: the queue keeps one pending run, so a run for a no-op deploy may have replaced a real one.
+          ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/site-deploy.yml/runs?status=success&per_page=15" --jq '.workflow_runs[].id')
           found=
           for id in $ids; do
             names=$(has "$id")
             if echo "$names" | grep -qx deployed && echo "$names" | grep -qx gate-site; then found=$id; break; fi
           done
+          echo "other=$([ "$EVENT" = workflow_run ] && [ "$found" != "$RUN" ] && echo 1)" >> "$GITHUB_OUTPUT"
           echo "id=$found" >> "$GITHUB_OUTPUT"
           if [ -z "$found" ]; then
             echo "::notice title=nothing to mirror::no published gate-site build"
@@ -38,18 +40,27 @@ jobs:
       - uses: actions/download-artifact@v4
         if: steps.run.outputs.id != ''
         with: { name: gate-site, path: gated, run-id: "${{ steps.run.outputs.id }}", github-token: "${{ github.token }}" }
-      - name: Stage for Pages
+      - name: Already live? (and snapshot of the live page hashes for IndexNow)
+        id: live
         if: steps.run.outputs.id != ''
+        env: { OTHER: "${{ steps.run.outputs.other }}" }
+        run: |
+          python3 site/indexnow.py --snapshot "$RUNNER_TEMP/live-hashes.json"   # a missing snapshot only means "publish"
+          todo=true
+          if [ "$OTHER" = 1 ] && cmp -s "$RUNNER_TEMP/live-hashes.json" gated/public/page-hashes.json \
+             && [ "$(curl -sf --max-time 20 "https://aistepguide.com/deploy-sha.txt?n=$GITHUB_RUN_ID" || true)" = "$(cat gated/public/deploy-sha.txt)" ]; then
+            todo=false; echo "::notice title=already live::the newest published build is on aistepguide.com; nothing to upload"
+          fi
+          echo "todo=$todo" >> "$GITHUB_OUTPUT"
+      - name: Stage for Pages
+        if: steps.live.outputs.todo == 'true'
         run: |
           python3 site/cf_pages.py gated/public "$RUNNER_TEMP/cf" "$PROJECT"
           n=$(find "$RUNNER_TEMP/cf/dist" -type f | wc -l)
           echo "::notice title=pages upload::$n files, sha $(cat gated/public/deploy-sha.txt)"
           [ "$n" -le 20000 ] || { echo "::error::$n files > Pages limit 20000"; exit 1; }
-      - name: Snapshot live page hashes (before deploy)
-        if: steps.run.outputs.id != ''
-        run: python3 site/indexnow.py --snapshot "$RUNNER_TEMP/live-hashes.json"
       - name: Deploy (wrangler)
-        if: steps.run.outputs.id != ''
+        if: steps.live.outputs.todo == 'true'
         env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' }
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::missing secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID"; exit 1; fi
@@ -64,7 +75,7 @@ jobs:
           cat deploy.log
           echo "::notice title=deployed::$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | head -1) ; domains: $(w pages project list 2>/dev/null | grep "$PROJECT" | grep -oE '[a-z0-9-]+\.pages\.dev' | head -1)"
       - name: The live domain serves this build
-        if: steps.run.outputs.id != ''
+        if: steps.live.outputs.todo == 'true'
         run: |
           want=$(tr -cd '0-9a-f' < gated/public/deploy-sha.txt | cut -c1-40)
           for i in $(seq 1 18); do
@@ -75,9 +86,9 @@ jobs:
           [ "$got" = "$want" ] || { echo "::error title=live is stale::aistepguide.com serves ${got:-nothing}, deployed $want"; exit 1; }
           echo "$want" > deployed.txt
       - name: IndexNow ping (changed URLs only, after the domain serves them)
-        if: steps.run.outputs.id != ''
-        run: python3 site/indexnow.py --diff "$RUNNER_TEMP/live-hashes.json" gated/public/page-hashes.json
+        if: steps.live.outputs.todo == 'true'
+        run: python3 site/indexnow.py --diff "$RUNNER_TEMP/live-hashes.json" gated/public/page-hashes.json gated/due-now.txt
       - name: Mark this run as a real deploy (lighthouse / site-qa / apps-ui-sweep skip runs without it)
-        if: steps.run.outputs.id != ''
+        if: steps.live.outputs.todo == 'true'
         uses: actions/upload-artifact@v4
         with: { name: deployed, path: deployed.txt, retention-days: 3 }

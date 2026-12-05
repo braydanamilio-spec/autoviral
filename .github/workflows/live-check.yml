@@ -1,0 +1,30 @@
+name: live-check
+# Smoke test of aistepguide.com (tests/check_live.py): after every cf-pages publish and every 6 hours.
+# Watches that the owner dashboard stays behind Access / the WAF rule, and that all languages answer. Seconds, no installs.
+on:
+  workflow_run:
+    workflows: [cf-pages]
+    types: [completed]
+  schedule: [{ cron: '35 */6 * * *' }]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-check.yml', 'tests/check_live.py']
+permissions: { contents: read }
+concurrency: { group: live-check, cancel-in-progress: false }
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests }
+      - run: python3 tests/check_live.py
+      - name: Open or update the tracking issue
+        if: failure() && github.event_name != 'push'
+        env: { GH_TOKEN: "${{ github.token }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          t="Live site check failed"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$t\" in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "Failed again: $URL"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$t" --body "tests/check_live.py failed on the live site: $URL"; fi

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ping IndexNow (Bing, Yandex, Seznam, Naver...) with the URLs that changed in this deploy. stdlib only.
-Usage: indexnow.py --snapshot live.json (before deploy) | --diff live.json [built page-hashes.json] (after) | [file]. Never fails the pipeline."""
+Usage: indexnow.py --snapshot live.json (before deploy) | --diff live.json [built page-hashes.json [due-now.txt]] (after) | [file]. Never fails the pipeline."""
 import json, os, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 cfg = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
@@ -33,7 +33,7 @@ if args[:1] == ["--diff"]:   # run AFTER deploy: new, changed and removed URLs o
     if old and new:
         urls = sorted(u for u in set(old) | set(new) if old.get(u) != new.get(u))
     else:
-        urls = lines(os.path.join(HERE, "due-now.txt"))   # first run: only what just became due
+        urls = lines(args[3] if len(args) > 3 else os.path.join(HERE, "due-now.txt"))   # first run: only what just became due
     print("indexnow: %d changed URLs" % len(urls))
 else:
     urls = lines(args[0] if args else os.path.join(HERE, "due-now.txt"))
