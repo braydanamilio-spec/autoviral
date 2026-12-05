@@ -103,7 +103,8 @@
    "demo2": "Change the format, shift the timing or try the karaoke style, then download the file.",
    "reading": "Reading the file…",
    "bad_file": "This file could not be read. Try MP3, WAV, M4A or MP4.",
-   "privacy": "Runs entirely in your browser. Auto subtitles use Whisper (OpenAI, MIT licence) through transformers.js; your files never leave your device."
+   "privacy": "Runs entirely in your browser. Auto subtitles use Whisper (OpenAI, MIT licence) through transformers.js; your files never leave your device.",
+   "w_collapsed": "Shift too large: {n} subtitles end before 0:00 and now have zero length."
   },
   "vi": {
    "f_file": "File phụ đề (.srt, .vtt, .ass)",
@@ -137,7 +138,8 @@
    "demo2": "Đổi định dạng, dời thời gian hoặc thử kiểu karaoke, rồi tải file về.",
    "reading": "Đang đọc file…",
    "bad_file": "Không đọc được file này. Hãy thử MP3, WAV, M4A hoặc MP4.",
-   "privacy": "Chạy hoàn toàn trong trình duyệt. Tự tạo phụ đề dùng Whisper (OpenAI, giấy phép MIT) qua transformers.js; file của bạn không rời khỏi máy."
+   "privacy": "Chạy hoàn toàn trong trình duyệt. Tự tạo phụ đề dùng Whisper (OpenAI, giấy phép MIT) qua transformers.js; file của bạn không rời khỏi máy.",
+   "w_collapsed": "Dời quá nhiều: {n} câu phụ đề kết thúc trước 0:00 nên có độ dài bằng 0."
   }
  }
 }

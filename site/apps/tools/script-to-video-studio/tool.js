@@ -243,7 +243,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-mode
 function msg(s,bad){el.genMsg.textContent=s;el.genMsg.style.color=bad?'var(--bad)':''}
 function topic(){return el.topic.value.trim()}
 function langName(){try{return new Intl.DisplayNames(['en'],{type:'language'}).of(el.vlang.value)}catch(e){return el.vlang.value}}
-$('#bTpl').addEventListener('click',function(){var tp=topic()||T('ph_topic');el.script.value=T('tpl').split('{topic}').join(tp);msg(T('m_tpl_done'));rebuild()});
+/* "How to ..." topics do not fit the noun slots: swap the three sentences that use {topic} (the title keeps it) */
+var HOWTO=/^(how (to|do|can) |cách |làm (sao|thế nào) |cómo |como |comment |wie (man )?|come (si )?|как |cara |bagaimana |كيف|วิธี|कैसे )|(する方法|のやり方|하는 (방법|법)|कैसे (करें|बनाएं|बनाएँ)|nasıl [^ ]+)[?？]?$/i;
+function fillTpl(tp){var s=T('tpl');if(HOWTO.test(tp)){var alt=T('tpl_how').split('\n');s=s.split('\n').map(function(l){return l.charAt(0)!=='#'&&l.indexOf('{topic}')>-1&&alt.length?alt.shift():l}).join('\n')}return s.split('{topic}').join(tp)}
+$('#bTpl').addEventListener('click',function(){var tp=topic()||T('ph_topic');el.script.value=fillTpl(tp);msg(T('m_tpl_done'));rebuild()});
 $('#bEx').addEventListener('click',function(){el.script.value=T('ex_script');rebuild()});
 $('#bPrompt').addEventListener('click',function(){if(!topic()){msg(T('e_topic'),1);el.topic.focus();return}K.copy(aiPrompt(topic(),langName(),+el.len.value),this);msg(T('m_copied'))});
 $('#bPaste').addEventListener('click',function(){try{el.script.value=fromJSON(el.paste.value);msg(T('m_json_ok'));rebuild()}catch(e){msg(T('e_json'),1)}});

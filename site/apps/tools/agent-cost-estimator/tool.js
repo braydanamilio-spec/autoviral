@@ -2,6 +2,7 @@
 var f={mdl:$('#mdl'),sys:$('#sys'),task:$('#task'),steps:$('#steps'),tool:$('#tool'),out:$('#out'),runs:$('#runs'),cache:$('#cache'),hit:$('#hit')};
 var P={code:[12000,600,30,2500,500,40,90],research:[4000,300,12,6000,700,20,80],support:[3000,250,5,800,300,500,95]};
 function v(e){return Math.max(0,+e.value||0)}
+function bad(){return Object.keys(f).some(function(k){var e=f[k];if(e.type!=='number')return false;return e.validity.badInput||e.value!==''&&(e.min!==''&&+e.value<+e.min||e.max!==''&&+e.value>+e.max)})}
 function run(){if(!D)return;var m=D.models.filter(function(x){return x.id===f.mdl.value})[0]||D.models[0];
  var o={sys:v(f.sys),task:v(f.task),steps:Math.min(500,Math.max(1,v(f.steps))),tool:v(f.tool),out:v(f.out),cache:f.cache.checked,h:Math.min(100,v(f.hit))/100},runs=v(f.runs);
  var a=K.calc.agent(m,o);
@@ -9,7 +10,7 @@ function run(){if(!D)return;var m=D.models.filter(function(x){return x.id===f.md
  $('#kSave').textContent=o.cache&&a.no>0?K.num((a.no-a.yes)/a.no*100,1)+'%':'–';
  $('#kCtx').textContent=K.num(a.last);
  $('#detail').textContent=K.t('detail',{n:K.num(o.steps),ti:K.num(a.tin),to:K.num(a.tout),no:K.usd(a.no),yes:K.usd(a.yes)});
- var w=$('#warn'),msg=[];if(a.last>m.ctx)msg.push(K.t('w_ctx',{c:K.num(m.ctx)}));if(m.long&&a.maxIn>m.long.over)msg.push(K.t('w_long',{o:K.num(m.long.over)}));if(o.cache&&m.min&&o.sys+o.task<m.min)msg.push(K.t('w_min',{m:K.num(m.min)}));if(o.cache&&m.p!=='anthropic')msg.push(K.t('w_auto'));
+ var w=$('#warn'),msg=[];if(bad())msg.push(K.t('w_range'));if(a.last>m.ctx)msg.push(K.t('w_ctx',{c:K.num(m.ctx)}));if(m.long&&a.maxIn>m.long.over)msg.push(K.t('w_long',{o:K.num(m.long.over)}));if(o.cache&&m.min&&o.sys+o.task<m.min)msg.push(K.t('w_min',{m:K.num(m.min)}));if(o.cache&&m.p!=='anthropic')msg.push(K.t('w_auto'));
  w.hidden=!msg.length;w.textContent=msg.join(' ');
  var mx=0;a.steps.forEach(function(s){if(s.c>mx)mx=s.c});var show=a.steps.length>60?a.steps.filter(function(s,i){return i%Math.ceil(a.steps.length/60)===0}):a.steps;
  $('#chart').innerHTML=show.map(function(s){return '<i style="height:'+(mx?Math.max(3,s.c/mx*100):3)+'%" title="'+K.t('step')+' '+s.i+': '+K.usd(s.c)+'"></i>'}).join('');

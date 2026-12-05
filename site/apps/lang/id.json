@@ -289,7 +289,8 @@
     "download_csv": "Unduh CSV per langkah",
     "rep_title": "Perkiraan biaya agen AI (aistepguide.com)",
     "assume": "Perkiraan dari harga resmi dan ukuran token Anda. Hasil nyata bisa berbeda: ukur beberapa kali jalan lewat dasbor penggunaan penyedia Anda, lalu masukkan rata-ratanya di sini.",
-    "src": "Aturan cache prompt (Anthropic)"
+    "src": "Aturan cache prompt (Anthropic)",
+    "w_range": "Beberapa nilai di luar rentang; nilai terdekat yang diizinkan dipakai."
    }
   },
   "ai-model-price-compare": {
@@ -890,7 +891,8 @@
     "warn_min": "Awalan Anda di bawah {m} token, batas minimum yang bisa disimpan {n} di cache. Awalan tidak akan masuk cache, jadi penghematan sebenarnya $0.",
     "warn_other": "Untuk OpenAI dan Gemini, aturan cache (otomatis vs manual, ukuran minimum, biaya penyimpanan) berbeda dari Claude. Cek halaman cache penyedia sebelum mengandalkan angka ini.",
     "rep_title": "Perkiraan cache prompt (aistepguide.com)",
-    "src_cache": "Dokumentasi cache prompt Anthropic"
+    "src_cache": "Dokumentasi cache prompt Anthropic",
+    "w_range": "Beberapa nilai di luar rentang; nilai terdekat yang diizinkan dipakai."
    }
   },
   "prompt-injection-checklist": {
@@ -1239,7 +1241,8 @@
     "e_mic": "Browser tidak bisa memakai mikrofon. Izinkan mikrofon untuk situs ini atau unggah berkas audio.",
     "ai_need": "Suara AI memerlukan kunci API Anda: buat di halaman penyedia lalu tempel di Koneksi AI. Batas gratis dan harga ditentukan penyedia.",
     "w_silent": "Video ini tidak akan bersuara.",
-    "b_addvoice": "Tambah suara"
+    "b_addvoice": "Tambah suara",
+    "tpl_how": "Ini yang sering salah dilakukan orang: {topic}. Ini versi singkatnya.\nSebutkan satu masalah yang diselesaikan hal ini, dalam satu kalimat.\nRingkasan satu baris: {topic}. Simpan ini untuk nanti."
    }
   },
   "muse-model-compare": {
@@ -1654,7 +1657,8 @@
     "demo2": "Ubah format, geser waktu, atau coba gaya karaoke, lalu unduh filenya.",
     "reading": "Membaca file…",
     "bad_file": "File ini tidak dapat dibaca. Coba MP3, WAV, M4A, atau MP4.",
-    "privacy": "Berjalan sepenuhnya di browser Anda. Takarir otomatis memakai Whisper (OpenAI, lisensi MIT) melalui transformers.js; file Anda tidak pernah keluar dari perangkat."
+    "privacy": "Berjalan sepenuhnya di browser Anda. Takarir otomatis memakai Whisper (OpenAI, lisensi MIT) melalui transformers.js; file Anda tidak pernah keluar dari perangkat.",
+    "w_collapsed": "Pergeseran terlalu besar: {n} subtitle berakhir sebelum 0:00 dan kini berdurasi nol."
    }
   },
   "image-compressor": {
@@ -1870,7 +1874,8 @@
     "cam_denied": "Akses kamera diblokir. Izinkan di pengaturan browser, atau pindai gambar saja.",
     "copy": "Salin",
     "open": "Buka tautan",
-    "privacy": "Berjalan sepenuhnya di browser Anda dengan qr-code-styling (MIT) dan zxing-wasm (MIT). Apa pun yang Anda ketik, pindai, atau rekam tidak pernah keluar dari perangkat."
+    "privacy": "Berjalan sepenuhnya di browser Anda dengan qr-code-styling (MIT) dan zxing-wasm (MIT). Apa pun yang Anda ketik, pindai, atau rekam tidak pernah keluar dari perangkat.",
+    "too_long": "Teks terlalu panjang untuk kode QR. Persingkat."
    }
   },
   "screen-recorder": {

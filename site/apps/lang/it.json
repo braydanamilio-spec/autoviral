@@ -289,7 +289,8 @@
     "download_csv": "Scarica il CSV per passo",
     "rep_title": "Stima del costo di un agente IA (aistepguide.com)",
     "assume": "Stima basata sui prezzi di listino e sulle tue dimensioni in token. Le esecuzioni reali variano: misurane alcune con la dashboard di utilizzo del fornitore e inserisci qui le medie.",
-    "src": "Regole del prompt caching (Anthropic)"
+    "src": "Regole del prompt caching (Anthropic)",
+    "w_range": "Alcuni valori sono fuori intervallo; viene usato il valore consentito più vicino."
    }
   },
   "ai-model-price-compare": {
@@ -890,7 +891,8 @@
     "warn_min": "Il tuo prefisso è sotto i {m} token, il minimo che {n} può mettere in cache. Non verrebbe memorizzato, quindi il risparmio reale è $0.",
     "warn_other": "Per OpenAI e Gemini le regole della cache (automatica o esplicita, dimensioni minime, costi di archiviazione) sono diverse da quelle di Claude. Controlla la pagina sulla cache del fornitore prima di fidarti di questo numero.",
     "rep_title": "Stima del prompt caching (aistepguide.com)",
-    "src_cache": "Documentazione Anthropic sul prompt caching"
+    "src_cache": "Documentazione Anthropic sul prompt caching",
+    "w_range": "Alcuni valori sono fuori intervallo; viene usato il valore consentito più vicino."
    }
   },
   "prompt-injection-checklist": {
@@ -1239,7 +1241,8 @@
     "e_mic": "Il browser non è riuscito a usare il microfono. Consenti il microfono per questo sito o carica un file audio.",
     "ai_need": "La voce IA richiede una tua chiave API: creala sul sito del fornitore e incollala in Connessioni IA. Limiti gratuiti e prezzi li decide il fornitore.",
     "w_silent": "Questo video sarà senza audio.",
-    "b_addvoice": "Aggiungi voce"
+    "b_addvoice": "Aggiungi voce",
+    "tpl_how": "Ecco una cosa che quasi tutti sbagliano: {topic}. La versione breve.\nDi' l'unico problema che questo risolve, in una sola frase.\nRiepilogo in una riga: {topic}. Salvalo per dopo."
    }
   },
   "muse-model-compare": {
@@ -1654,7 +1657,8 @@
     "demo2": "Cambia il formato, sposta i tempi o prova lo stile karaoke, poi scarica il file.",
     "reading": "Lettura del file…",
     "bad_file": "Impossibile leggere questo file. Prova MP3, WAV, M4A o MP4.",
-    "privacy": "Funziona interamente nel tuo browser. I sottotitoli automatici usano Whisper (OpenAI, licenza MIT) tramite transformers.js; i tuoi file non lasciano mai il tuo dispositivo."
+    "privacy": "Funziona interamente nel tuo browser. I sottotitoli automatici usano Whisper (OpenAI, licenza MIT) tramite transformers.js; i tuoi file non lasciano mai il tuo dispositivo.",
+    "w_collapsed": "Spostamento troppo grande: {n} sottotitoli finiscono prima di 0:00 e ora hanno durata zero."
    }
   },
   "image-compressor": {
@@ -1870,7 +1874,8 @@
     "cam_denied": "L'accesso alla fotocamera è stato bloccato. Consentilo nelle impostazioni del browser oppure scansiona un'immagine.",
     "copy": "Copia",
     "open": "Apri link",
-    "privacy": "Funziona interamente nel tuo browser con qr-code-styling (MIT) e zxing-wasm (MIT). Nulla di ciò che scrivi, scansioni o riprendi lascia il tuo dispositivo."
+    "privacy": "Funziona interamente nel tuo browser con qr-code-styling (MIT) e zxing-wasm (MIT). Nulla di ciò che scrivi, scansioni o riprendi lascia il tuo dispositivo.",
+    "too_long": "Il testo è troppo lungo per un codice QR. Accorcialo."
    }
   },
   "screen-recorder": {

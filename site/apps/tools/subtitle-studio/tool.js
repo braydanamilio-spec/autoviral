@@ -86,9 +86,10 @@ function mb(){return +mdl.selectedOptions[0].getAttribute('data-mb')}
 function cues(){var c=auto&&!inp.value.trim()?auto:S.parse(inp.value);return c}
 function run(){var c=cues(),k=+fps.value||1,by=parseFloat(String(shift.value).replace(',','.'))||0;
  if(!c.length){out.value='';info.textContent=inp.value.trim()?K.t('none_found'):'';K.state.set({f:fmt.value,x:mx.value,k:kar.checked?1:0});return}
+ var lost=c.filter(function(x){return x.e*k+by<=0}).length;/* these end before 0:00, so they collapse to zero length */
  c=S.shift(c,by,k);if(+mx.value)c=S.split(c,+mx.value,+ln.value||2);
  out.value=S.write(c,fmt.value,{karaoke:fmt.value==='ass'&&kar.checked});kar.disabled=fmt.value!=='ass';
- info.textContent=K.t('count',{n:c.length,from:(auto&&!inp.value.trim()?'Whisper':S.detect(inp.value).toUpperCase()),to:fmt.value.toUpperCase()});
+ info.textContent=K.t('count',{n:c.length,from:(auto&&!inp.value.trim()?'Whisper':S.detect(inp.value).toUpperCase()),to:fmt.value.toUpperCase()})+(lost?' ! '+K.t('w_collapsed',{n:lost}):'');
  K.state.set({f:fmt.value,x:mx.value,k:kar.checked?1:0});if(K.snap)K.snap(K.t('count_s',{n:c.length}))}
 [inp,shift].forEach(function(e){e.addEventListener('input',K.debounce?K.debounce(run,150):run)});[fmt,fps,mx,ln,kar].forEach(function(e){e.addEventListener('change',run)});
 file.addEventListener('change',function(){var f=file.files[0];if(!f)return;base=f.name.replace(/\.[^.]+$/,'')||base;f.text().then(function(t){inp.value=t;auto=null;run()})});

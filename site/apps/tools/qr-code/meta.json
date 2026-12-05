@@ -115,7 +115,8 @@
    "cam_denied": "Camera access was blocked. Allow it in the browser settings, or scan an image instead.",
    "copy": "Copy",
    "open": "Open link",
-   "privacy": "Runs entirely in your browser with qr-code-styling (MIT) and zxing-wasm (MIT). Nothing you type, scan or film leaves your device."
+   "privacy": "Runs entirely in your browser with qr-code-styling (MIT) and zxing-wasm (MIT). Nothing you type, scan or film leaves your device.",
+   "too_long": "Text is too long for a QR code. Shorten it."
   },
   "vi": {
    "tab_gen": "Tạo mã",
@@ -163,7 +164,8 @@
    "cam_denied": "Quyền camera bị chặn. Hãy cho phép trong cài đặt trình duyệt, hoặc quét từ ảnh.",
    "copy": "Chép",
    "open": "Mở liên kết",
-   "privacy": "Chạy hoàn toàn trong trình duyệt với qr-code-styling (MIT) và zxing-wasm (MIT). Những gì bạn gõ, quét hay quay không rời khỏi máy."
+   "privacy": "Chạy hoàn toàn trong trình duyệt với qr-code-styling (MIT) và zxing-wasm (MIT). Những gì bạn gõ, quét hay quay không rời khỏi máy.",
+   "too_long": "Nội dung quá dài cho mã QR. Hãy rút ngắn."
   }
  }
 }

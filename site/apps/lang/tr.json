@@ -289,7 +289,8 @@
     "download_csv": "Adım adım CSV indir",
     "rep_title": "Yapay zekâ ajanı maliyet tahmini (aistepguide.com)",
     "assume": "Liste fiyatlarına ve token boyutlarınıza dayalı tahmin. Gerçek çalışmalar farklı olabilir: sağlayıcınızın kullanım panelinde birkaç çalışmayı ölçün ve ortalamaları buraya girin.",
-    "src": "Prompt önbellekleme kuralları (Anthropic)"
+    "src": "Prompt önbellekleme kuralları (Anthropic)",
+    "w_range": "Bazı değerler aralık dışında; izin verilen en yakın değer kullanılıyor."
    }
   },
   "ai-model-price-compare": {
@@ -890,7 +891,8 @@
     "warn_min": "Ön ekiniz {m} token'ın altında; bu, {n} modelinin önbelleğe alabileceği en kısa uzunluk. Önbelleğe alınmaz, yani gerçek tasarruf $0 olur.",
     "warn_other": "OpenAI ve Gemini'de önbellekleme kuralları (otomatik ya da açık, en küçük boyutlar, depolama ücretleri) Claude'dakinden farklıdır. Bu sayıya güvenmeden önce sağlayıcının önbellekleme sayfasını kontrol edin.",
     "rep_title": "Prompt önbellekleme tahmini (aistepguide.com)",
-    "src_cache": "Anthropic prompt önbellekleme belgeleri"
+    "src_cache": "Anthropic prompt önbellekleme belgeleri",
+    "w_range": "Bazı değerler aralık dışında; izin verilen en yakın değer kullanılıyor."
    }
   },
   "prompt-injection-checklist": {
@@ -1239,7 +1241,8 @@
     "e_mic": "Tarayıcı mikrofonu kullanamadı. Bu siteye mikrofon izni verin veya bir ses dosyası yükleyin.",
     "ai_need": "Yapay zekâ sesi kendi API anahtarınızı gerektirir: sağlayıcının sayfasında oluşturup AI bağlantılarına yapıştırın. Ücretsiz sınırları ve fiyatları sağlayıcı belirler.",
     "w_silent": "Bu videoda ses olmayacak.",
-    "b_addvoice": "Ses ekle"
+    "b_addvoice": "Ses ekle",
+    "tpl_how": "Çoğu kişinin yanlış yaptığı bir konu: {topic}. İşte kısa hali.\nBunun çözdüğü tek sorunu tek cümleyle söyleyin.\nTek satırda özet: {topic}. Bunu sonrası için kaydedin."
    }
   },
   "muse-model-compare": {
@@ -1654,7 +1657,8 @@
     "demo2": "Biçimi değiştirin, zamanlamayı kaydırın veya karaoke stilini deneyin, ardından dosyayı indirin.",
     "reading": "Dosya okunuyor…",
     "bad_file": "Bu dosya okunamadı. MP3, WAV, M4A veya MP4 deneyin.",
-    "privacy": "Tamamen tarayıcınızda çalışır. Otomatik altyazılar transformers.js üzerinden Whisper (OpenAI, MIT lisansı) kullanır; dosyalarınız cihazınızdan hiç çıkmaz."
+    "privacy": "Tamamen tarayıcınızda çalışır. Otomatik altyazılar transformers.js üzerinden Whisper (OpenAI, MIT lisansı) kullanır; dosyalarınız cihazınızdan hiç çıkmaz.",
+    "w_collapsed": "Kaydırma çok büyük: {n} altyazı 0:00'dan önce bitiyor ve süreleri sıfır oldu."
    }
   },
   "image-compressor": {
@@ -1870,7 +1874,8 @@
     "cam_denied": "Kamera erişimi engellendi. Tarayıcı ayarlarından izin verin veya bunun yerine bir görsel tarayın.",
     "copy": "Kopyala",
     "open": "Bağlantıyı aç",
-    "privacy": "qr-code-styling (MIT) ve zxing-wasm (MIT) ile tamamen tarayıcınızda çalışır. Yazdığınız, taradığınız veya çektiğiniz hiçbir şey cihazınızdan çıkmaz."
+    "privacy": "qr-code-styling (MIT) ve zxing-wasm (MIT) ile tamamen tarayıcınızda çalışır. Yazdığınız, taradığınız veya çektiğiniz hiçbir şey cihazınızdan çıkmaz.",
+    "too_long": "Metin bir QR kod için çok uzun. Kısaltın."
    }
   },
   "screen-recorder": {

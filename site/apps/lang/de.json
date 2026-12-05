@@ -289,7 +289,8 @@
     "download_csv": "CSV pro Schritt herunterladen",
     "rep_title": "Kostenschätzung KI-Agent (aistepguide.com)",
     "assume": "Schätzung auf Basis der Listenpreise und deiner Token-Größen. Echte Läufe schwanken: Miss ein paar Läufe im Nutzungs-Dashboard deines Anbieters und trag hier die Durchschnittswerte ein.",
-    "src": "Regeln für Prompt-Caching (Anthropic)"
+    "src": "Regeln für Prompt-Caching (Anthropic)",
+    "w_range": "Einige Werte liegen außerhalb des Bereichs; es wird der nächste zulässige Wert verwendet."
    }
   },
   "ai-model-price-compare": {
@@ -890,7 +891,8 @@
     "warn_min": "Dein Präfix liegt unter {m} Token, dem Minimum, das {n} cachen kann. Es würde nicht gecacht, die echte Ersparnis ist also $0.",
     "warn_other": "Bei OpenAI und Gemini unterscheiden sich die Caching-Regeln (automatisch oder explizit, Mindestgrößen, Speichergebühren) von denen bei Claude. Prüf die Caching-Seite des Anbieters, bevor du dich auf diese Zahl verlässt.",
     "rep_title": "Prompt-Caching-Schätzung (aistepguide.com)",
-    "src_cache": "Anthropic-Doku zu Prompt-Caching"
+    "src_cache": "Anthropic-Doku zu Prompt-Caching",
+    "w_range": "Einige Werte liegen außerhalb des Bereichs; es wird der nächste zulässige Wert verwendet."
    }
   },
   "prompt-injection-checklist": {
@@ -1239,7 +1241,8 @@
     "e_mic": "Der Browser konnte das Mikrofon nicht verwenden. Erlaube den Mikrofonzugriff für diese Seite oder lade eine Audiodatei hoch.",
     "ai_need": "Die KI-Stimme braucht deinen eigenen API-Schlüssel: auf der Seite des Anbieters erstellen und unter KI-Verbindungen einfügen. Freikontingente und Preise legt der Anbieter fest.",
     "w_silent": "Dieses Video hat keinen Ton.",
-    "b_addvoice": "Stimme hinzufügen"
+    "b_addvoice": "Stimme hinzufügen",
+    "tpl_how": "Das machen die meisten falsch: {topic}. Hier die Kurzfassung.\nNenne das eine Problem, das damit gelöst wird, in einem einzigen Satz.\nFazit in einem Satz: {topic}. Speicher dir das für später."
    }
   },
   "muse-model-compare": {
@@ -1654,7 +1657,8 @@
     "demo2": "Ändere das Format, verschiebe das Timing oder probier den Karaoke-Stil aus, dann lade die Datei herunter.",
     "reading": "Datei wird gelesen…",
     "bad_file": "Diese Datei konnte nicht gelesen werden. Versuch MP3, WAV, M4A oder MP4.",
-    "privacy": "Läuft komplett in deinem Browser. Auto-Untertitel nutzen Whisper (OpenAI, MIT-Lizenz) über transformers.js; deine Dateien verlassen nie dein Gerät."
+    "privacy": "Läuft komplett in deinem Browser. Auto-Untertitel nutzen Whisper (OpenAI, MIT-Lizenz) über transformers.js; deine Dateien verlassen nie dein Gerät.",
+    "w_collapsed": "Verschiebung zu groß: {n} Untertitel enden vor 0:00 und haben jetzt die Länge null."
    }
   },
   "image-compressor": {
@@ -1870,7 +1874,8 @@
     "cam_denied": "Der Kamerazugriff wurde blockiert. Erlaube ihn in den Browsereinstellungen oder scanne stattdessen ein Bild.",
     "copy": "Kopieren",
     "open": "Link öffnen",
-    "privacy": "Läuft komplett in deinem Browser mit qr-code-styling (MIT) und zxing-wasm (MIT). Nichts, was du eingibst, scannst oder filmst, verlässt dein Gerät."
+    "privacy": "Läuft komplett in deinem Browser mit qr-code-styling (MIT) und zxing-wasm (MIT). Nichts, was du eingibst, scannst oder filmst, verlässt dein Gerät.",
+    "too_long": "Der Text ist zu lang für einen QR-Code. Bitte kürzen."
    }
   },
   "screen-recorder": {

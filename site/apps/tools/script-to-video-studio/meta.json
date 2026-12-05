@@ -242,7 +242,8 @@
    "e_mic": "The browser could not use the microphone. Allow microphone access for this site, or upload an audio file instead.",
    "ai_need": "AI voice needs your own API key: create one on the provider's page, then paste it in AI connections. The provider sets free limits and prices.",
    "w_silent": "This video will have no sound.",
-   "b_addvoice": "Add a voice"
+   "b_addvoice": "Add a voice",
+   "tpl_how": "Here is something most people get wrong: {topic}. This is the short version.\nSay the one problem this solves, in a single sentence.\nRecap in one line: {topic}. Save this for later."
   },
   "vi": {
    "steps_l": "Các bước",
@@ -392,7 +393,8 @@
    "e_mic": "Trình duyệt không dùng được micro. Hãy cho phép trang này dùng micro, hoặc tải lên tệp âm thanh.",
    "ai_need": "Giọng AI cần khóa API của bạn: tạo khóa trên trang của nhà cung cấp rồi dán vào Kết nối AI. Hạn mức miễn phí và giá do nhà cung cấp quy định.",
    "w_silent": "Video này sẽ không có tiếng.",
-   "b_addvoice": "Thêm giọng đọc"
+   "b_addvoice": "Thêm giọng đọc",
+   "tpl_how": "Đây là điều nhiều người hay làm sai: {topic}. Đây là bản ngắn gọn.\nNói đúng một vấn đề mà việc này giải quyết, trong một câu.\nTóm lại trong một dòng: {topic}. Lưu video này để xem lại."
   }
  }
 }

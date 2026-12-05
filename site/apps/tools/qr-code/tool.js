@@ -20,7 +20,10 @@ function opts(){var n=+size.value;return {width:n,height:n,type:'canvas',data:ut
 function lib(){return QR?Promise.resolve(QR):script(V+'qr-code-styling.js').then(function(){QR=window.QRCodeStyling;return QR})}
 function render(){wf.hidden=kind.value!=='wifi';txt.hidden=txtl.hidden=kind.value==='wifi';K.state.set({k:kind.value,t:txt.value,d:dots.value,c:fg.value});
  var L=lum(fg.value);cw.hidden=bg.value==='transparent'?L<0.5:1.05/(L+0.05)>=3;/* scanners need dark modules on a light background */
- lib().then(function(Q){if(!qr){qr=new Q(opts());box.innerHTML='';qr.append(box)}else qr.update(opts());var c=box.querySelector('canvas,svg');if(c){c.style.width='min(100%,320px)';c.style.height='auto'}gm.textContent=''},function(){gm.textContent=K.t('lib_err')})}
+ lib().then(function(Q){/* the library throws when the data does not fit in the largest QR code */
+  try{if(!qr){var n=new Q(opts());box.innerHTML='';n.append(box);qr=n}else qr.update(opts())}catch(e){qr=null;box.innerHTML='';usable(false);gm.textContent='! '+K.t(/overflow/i.test(String(e&&e.message||e))?'too_long':'lib_err');return}
+  usable(true);var c=box.querySelector('canvas,svg');if(c){c.style.width='min(100%,320px)';c.style.height='auto'}gm.textContent=''},function(){gm.textContent=K.t('lib_err')})}
+function usable(on){['#png','#svg','#chk'].forEach(function(s){$(s).disabled=!on})}
 var deb=K.debounce?K.debounce(render,200):render;[txt,$('#ssid'),$('#wpw')].forEach(function(e){e.addEventListener('input',deb)});[kind,dots,fg,bg,size,$('#wenc')].forEach(function(e){e.addEventListener('change',render)});fg.addEventListener('input',deb);
 logo.addEventListener('change',function(){var f=logo.files[0];if(logoUrl)URL.revokeObjectURL(logoUrl);logoUrl=f&&/^image\//.test(f.type)?URL.createObjectURL(f):'';render()});
 function save(ext){if(!qr)return;var o=opts();o.type=ext==='svg'?'svg':'canvas';var q2=new QR(o);q2.getRawData(ext).then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qr-code.'+ext;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)})}

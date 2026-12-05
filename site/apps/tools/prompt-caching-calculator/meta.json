@@ -105,7 +105,8 @@
    "warn_min": "Your prefix is below {m} tokens, the minimum {n} can cache. It would not be cached, so the real saving is $0.",
    "warn_other": "For OpenAI and Gemini, caching rules (automatic vs explicit, minimum sizes, storage fees) differ from Claude's. Check the provider's caching page before relying on this number.",
    "rep_title": "Prompt caching estimate (aistepguide.com)",
-   "src_cache": "Anthropic prompt caching docs"
+   "src_cache": "Anthropic prompt caching docs",
+   "w_range": "Some values are out of range; the nearest allowed value is used."
   },
   "vi": {
    "prefix": "Phần đầu được cache (token, giống hệt mọi lượt)",
@@ -129,7 +130,8 @@
    "warn_min": "Phần đầu của bạn dưới {m} token, mức tối thiểu {n} có thể cache. Nó sẽ không được cache nên mức tiết kiệm thật là $0.",
    "warn_other": "Với OpenAI và Gemini, quy tắc caching (tự động hay tường minh, kích thước tối thiểu, phí lưu) khác Claude. Hãy xem trang caching của nhà cung cấp trước khi tin con số này.",
    "rep_title": "Ước tính prompt caching (aistepguide.com)",
-   "src_cache": "Tài liệu prompt caching của Anthropic"
+   "src_cache": "Tài liệu prompt caching của Anthropic",
+   "w_range": "Một số giá trị ngoài phạm vi; đang dùng giá trị hợp lệ gần nhất."
   }
  },
  "cat": "cost"
