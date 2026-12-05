@@ -18,7 +18,7 @@ function run(){$('#lout').textContent=llms();if(D)$('#rout').textContent=robots(
 function table(){$('#bots').innerHTML=D.crawlers.map(function(c,i){return '<tr><td><b>'+c.ua+'</b></td><td>'+c.org+'</td><td>'+K.t('pu_'+c.purpose)+(c.note?'<div class="small">'+(K.T['n_'+c.ua]||c.note)+' · <a href="'+c.src+'" rel="noopener">'+K.t('source')+'</a></div>':' <div class="small"><a href="'+c.src+'" rel="noopener">'+K.t('source')+'</a></div>')+'</td><td><select aria-label="'+c.ua+'" data-b="'+c.ua+'"><option value="">'+K.t('r_skip')+'</option><option value="allow">'+K.t('r_allow')+'</option><option value="block">'+K.t('r_block')+'</option></select></td></tr>'}).join('');
  K.$$('[data-b]').forEach(function(s){s.value=rules[s.getAttribute('data-b')]||''})}
 function preset(k){D.crawlers.forEach(function(c){rules[c.ua]=k==='none'?'':k==='all'?'block':((c.purpose==='training'||c.purpose==='dataset')?'block':'')});table();run()}
-K.data('crawlers').then(function(d){D=d;var s=K.state.get();if(s.r){d.crawlers.forEach(function(c,i){var ch=s.r.charAt(i);rules[c.ua]=ch==='a'?'allow':ch==='b'?'block':''})}table();K.badge($('#upd'),d);run()});
+K.data('crawlers').then(function(d){D=d;var s=K.state.get();if(s.r){d.crawlers.forEach(function(c,i){var ch=s.r.charAt(i);rules[c.ua]=ch==='a'?'allow':ch==='b'?'block':''})}table();K.fresh($('#upd'),{date:d.updated,src:d.crawlers.map(function(c){return [c.src,c.org]})});run()});
 var st=K.state.get();ln.value=st.n||'';ls.value=st.s||'';ll.value=st.l||'';sm.value=st.m||'';
 if(!ln.value&&!ls.value&&!ll.value)ex(1);
 function ex(k){ln.value=k?K.t('ex_name'):'';ls.value=k?K.t('ex_sum'):'';ll.value=k?K.t('ex_links'):'';run()}

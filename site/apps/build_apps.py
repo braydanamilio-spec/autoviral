@@ -364,7 +364,8 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(lang, base, c["title"], c["desc"], url, alts, ld, body, ui, header_fn, footer_fn, script, ap=ap, head_extra=head_extra, og=og_for("tool-" + t, lang)))
             built.append(url)
     mj = jload(os.path.join(HERE, "data", "models.json"))
-    built += _cmp.build(mj, LANGS, PREFIX, base, out_dir, page, header_fn, footer_fn, ap, head_extra, lambda l: common[l], og_for)
+    built += _cmp.build(mj, LANGS, PREFIX, base, out_dir, page, header_fn, footer_fn, ap, head_extra, lambda l: common[l], og_for,
+                        lambda ui: '<script id="i18n" type="application/json">%s</script>%s' % (json.dumps({k: v for k, v in ui.items() if k.startswith("fr_")}, ensure_ascii=False).replace("</", "<\\/"), js_tag(ap)))
     # sitemap fragment for the website session (urls + hreflang)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     bset = set(built)

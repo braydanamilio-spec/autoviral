@@ -66,7 +66,7 @@ K.pieces=function(s){var out=[],m,re=/([A-Za-z]+)|(\d+)|([぀-ヿ㐀-鿿가-힯]
 /* softmax with temperature (T<=0 -> greedy) */
 K.softmax=function(logits,T){if(!(T>0)){var mx=Math.max.apply(null,logits);return logits.map(function(x){return x===mx?1:0})}var e=logits.map(function(x){return Math.exp(x/T)}),s=e.reduce(function(a,b){return a+b},0);return e.map(function(x){return x/s})};
 /* ---- model data + effective price ---- */
-K.models=function(){if(!K._m)K._m=K.data('models');return K._m};
+K.models=function(){if(!K._m)K._m=K.data('models').then(function(d){K.ov.apply(d.models);return d});return K._m};
 K.eff=function(m,promptTokens,today){
  var p={in:m.in,out:m.out,cr:m.cr,cw:m.cw,cw1:m.cw1,stor:m.stor};
  today=today||new Date().toISOString().slice(0,10);
@@ -78,7 +78,52 @@ K.fillModels=function(sel,models,provs,cur){
  models.forEach(function(m){(g[m.p]=g[m.p]||[]).push(m)});
  Object.keys(g).forEach(function(p){var og=document.createElement('optgroup');og.label=provs[p].name;g[p].forEach(function(m){var o=document.createElement('option');o.value=m.id;o.textContent=m.n+(m.dep?' ('+K.t('deprecated')+')':'');og.appendChild(o)});sel.appendChild(og)});
  if(cur)sel.value=cur};
-K.badge=function(el,d){el.textContent=K.t('updated')+': '+d.updated};
+K.badge=function(el,d){K.fresh(el,{date:d.updated,src:[]})};
+/* ---- freshness: every dated fact shows its date, its source and, past STALE_DAYS, a warning computed in the browser ---- */
+K.STALE_DAYS=90;
+K.age=function(date,now){var t=Date.parse(date);return date&&isFinite(t)?Math.floor(((now==null?Date.now():now)-t)/864e5):null};
+K.oldest=function(dates){var a=dates.filter(Boolean).sort();return a.length&&a.length===dates.length?a[0]:null};
+function eh(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function stale(date){var n=K.age(date);return n!=null&&n>K.STALE_DAYS?'<strong class="freshold">'+eh(K.t('fr_stale',{n:n}))+'</strong>':''}
+/* o={date:'YYYY-MM-DD'|null, src:[[url,label]] , label} */
+K.freshHtml=function(o){var l=[],seen={};(o.src||[]).forEach(function(s){if(s&&s[0]&&!seen[s[0]]){seen[s[0]]=1;l.push('<a href="'+eh(s[0])+'" rel="noopener">'+eh(s[1]||K.t('fr_src'))+'</a>')}});
+ return '<span>'+(o.label?eh(o.label)+': ':'')+eh(o.date?K.t('fr_checked',{d:o.date}):K.t('fr_nodate'))+'</span> · '+(l.length?l.join(' · '):'<span>'+eh(K.t('fr_nosrc'))+'</span>')+stale(o.date)};
+K.fresh=function(el,o){if(!el)return;el.className='small fresh';el.innerHTML=K.freshHtml(o)};
+/* models.json: oldest check date among the models shown + their providers' official pages */
+K.freshModels=function(el,D,ids){var ms=D.models.filter(function(m){return !ids||ids.indexOf(m.id)>-1}),src=[];
+ ms.forEach(function(m){var p=D.providers[m.p];src.push([p.price_src,p.name+' · '+K.t('fr_price')],[p.limits_src,p.name+' · '+K.t('fr_limits')])});
+ K.fresh(el,{date:K.oldest(ms.map(function(m){return m.verified||D.providers[m.p].verified})),src:src})};
+/* ---- your own prices / limits: saved only in this browser (localStorage "apps:ov" = {id:{field:number}}) ---- */
+var OVK='apps:ov',OVF=['in','out','cr','cw','cw1','stor','ctx','k'],lists=[];
+function ovAll(){try{var o=JSON.parse(localStorage.getItem(OVK)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}}
+function ovPut(o){try{if(Object.keys(o).length)localStorage.setItem(OVK,JSON.stringify(o));else localStorage.removeItem(OVK)}catch(e){}}
+function copy(o){var c={};for(var k in o)c[k]=o[k];return c}
+function applyOne(m){var b=m._base;
+ if(b){OVF.concat(['long','sched','ctxl']).forEach(function(f){if(f in b)m[f]=b[f];else delete m[f]})}else{b=copy(m);Object.defineProperty(m,'_base',{value:b,enumerable:false})}
+ var v=ovAll()[m.id];m.ovr=false;if(!v)return;
+ OVF.forEach(function(f){var x=v[f];if(typeof x!=='number'||!isFinite(x)||x<0||(f==='ctx'&&!x))return;m[f]=x;m.ovr=true;
+  if(f==='ctx')delete m.ctxl;
+  /* your price is flat: the published long-context / scheduled price for that field no longer applies */
+  ['long','sched'].forEach(function(t){if(m[t]&&f in m[t]){m[t]=copy(m[t]);delete m[t][f]}})})}
+K.ov={get:function(id){return ovAll()[id]||null},
+ apply:function(list){if(lists.indexOf(list)<0)lists.push(list);list.forEach(applyOne);return list},
+ set:function(id,f,val){var o=ovAll(),v=o[id]||{};if(val===''||val==null||!(+val>=0)||(f==='ctx'&&!+val))delete v[f];else v[f]=+val;if(Object.keys(v).length)o[id]=v;else delete o[id];ovPut(o);changed()},
+ reset:function(id){var o=ovAll();if(id)delete o[id];else o={};ovPut(o);changed()},
+ mark:function(ms){return [].concat(ms||[]).some(function(m){return m&&m.ovr})?' · '+K.t('ov_active'):''}};
+function changed(){lists.forEach(function(l){l.forEach(applyOne)});try{window.dispatchEvent(new Event('apps:ov'))}catch(e){}}
+/* one editor for every tool: placed before `anchor`; rows = array of {id,n,...numbers} already passed to K.ov.apply */
+K.ovPanel=function(anchor,rows,fields){if(!anchor||!document.createElement||!anchor.parentNode)return;var d=document.createElement('details');d.className='ovp';
+ d.innerHTML='<summary>'+eh(K.t('ov_h'))+' <span class="badge" data-ovon hidden>'+eh(K.t('ov_active'))+'</span></summary><p class="small">'+eh(K.t('ov_note'))+'</p><label>'+eh(K.t('ov_item'))+' <select data-ovid>'+rows.map(function(m){return '<option value="'+eh(m.id)+'">'+eh(m.n)+'</option>'}).join('')+'</select></label><div class="ovf"></div><div class="row"><button type="button" class="btn sm" data-ovr>'+eh(K.t('ov_reset'))+'</button><button type="button" class="btn sm" data-ova>'+eh(K.t('ov_all'))+'</button></div>';
+ var sel=d.querySelector('select'),box=d.querySelector('.ovf');
+ function cur(){return rows.filter(function(m){return m.id===sel.value})[0]||rows[0]}
+ function on(){var o=ovAll();d.querySelector('[data-ovon]').hidden=!rows.some(function(m){return o[m.id]})}
+ function paint(){var m=cur(),b=m._base||m,v=ovAll()[m.id]||{};box.innerHTML=(fields||OVF).filter(function(f){return b[f]!=null}).map(function(f){return '<label>'+eh(K.t('ov_'+f))+' <input type="number" min="0" step="any" inputmode="decimal" data-ovf="'+f+'" placeholder="'+b[f]+'" value="'+(v[f]!=null?v[f]:'')+'"></label>'}).join('');on()}
+ sel.addEventListener('change',paint);
+ box.addEventListener('input',function(e){var f=e.target.getAttribute('data-ovf');if(f){K.ov.set(cur().id,f,e.target.value);on()}});
+ d.addEventListener('click',function(e){if(e.target.closest('[data-ovr]')){K.ov.reset(cur().id);paint()}else if(e.target.closest('[data-ova]')){K.ov.reset();paint()}});
+ anchor.parentNode.insertBefore(d,anchor);paint();return d};
+/* static pages (comparisons) already print date + sources; add only the age warning */
+if(document.querySelectorAll)[].forEach.call(document.querySelectorAll('[data-fresh-date]'),function(el){el.innerHTML=stale(el.getAttribute('data-fresh-date'))});
 /* ---- pure cost math (unit-tested in site/apps/tests/test_calc.cjs) ---- */
 K.calc={
  /* plain request: tokens in/out, r requests */

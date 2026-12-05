@@ -1,5 +1,5 @@
 {
- "_doc": "Meta Muse family facts for /apps/muse-model-compare and /apps/muse-api-request-builder. Source of truth; embedded into both body.html files by tools/muse-model-compare/embed.py (tests check they match). Every number cites an official Meta page; leave a field out when Meta does not state it. Re-verify every 14 days.",
+ "_doc": "Meta Muse family facts for /apps/muse-model-compare and /apps/muse-api-request-builder. Source of truth; build_apps inlines it (meta.json data list). Every number cites an official Meta page; leave a field out when Meta does not state it. Re-verify every 14 days.",
  "verified": "2026-12-03",
  "api": {"name": "Meta Model API", "base": "https://api.meta.ai/v1", "docs": "https://dev.meta.ai/docs", "pricing": "https://dev.meta.ai/docs/pricing-rate-limits", "auth": "https://dev.meta.ai/docs/authentication", "protocols": "https://dev.meta.ai/docs/protocols", "launch": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"},
  "models": [

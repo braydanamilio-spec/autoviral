@@ -41,15 +41,16 @@ function run(){if(!M)return;var o=opts(),m=M.models.filter(function(x){return x.
  $('#protoNote').textContent=T('pn_'+proto);
  var ws=warns(o);$('#warn').innerHTML=ws.length?ws.map(function(w){return '<li>'+esc(T(w[0]))+'</li>'}).join(''):'<li class="ok">'+esc(T('w_none'))+'</li>';
  var tin=K.estimate(o.sys+'\n'+o.usr)+8,c=m?K.calc.cost(m,tin,+o.max||0,1).total:0,calls=Math.max(0,+f.calls.value||0);
+ if(m)K.fresh($('#upd'),{date:M.verified,src:[[m.psrc,M.api.name+' · '+T('s_price')],[M.api.protocols,T('s_proto')],[M.api.docs,T('s_docs')]]});
  $('#kIn').textContent='~'+K.num(tin);$('#kCall').textContent=K.usd(c);$('#kMonth').textContent=K.usd(c*calls*30);$('#kMonthL').textContent=T('k_month',{n:K.num(calls)});
  K.state.set({p:proto,o:out,m:o.model,x:f.max.value,t:f.temp.value,e:f.eff.value,s:o.stream?1:0,c:f.calls.value})}
-K.data('muse').then(function(d){M=d;var s=K.state.get();
+K.data('muse').then(function(d){M=d;K.ov.apply(M.models);K.ovPanel($('#upd').parentNode,M.models.filter(function(m){return m.api}),['in','out','cr']);var s=K.state.get();
  f.mdl.innerHTML=M.models.filter(function(m){return m.api}).map(function(m){return '<option value="'+m.id+'">'+esc(m.n)+' · '+m.id+'</option>'}).join('');
  if(s.p&&PATH[s.p])proto=s.p;if(s.o)out=s.o;if(s.m)f.mdl.value=s.m;if(!f.mdl.value)f.mdl.selectedIndex=0;if(s.x)f.max.value=s.x;if(s.t!=null)f.temp.value=s.t;if(s.c)f.calls.value=s.c;f.stream.checked=s.s==='1';
  K.$$('[data-pr]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-pr')===proto))});K.$$('[data-o]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-o')===out))});
  fillEff();if(s.e)f.eff.value=s.e;
- $('#upd').textContent=T('verified',{d:M.verified});$('#authL').href=M.api.auth;
- $('#srcs').innerHTML=[[M.api.protocols,T('s_proto')],[M.api.pricing,T('s_price')],[M.api.docs,T('s_docs')]].map(function(x){return '<a href="'+esc(x[0])+'" rel="noopener">'+esc(x[1])+'</a>'}).join(' · ');run()});
+ $('#authL').href=M.api.auth;run()});
+window.addEventListener('apps:ov',run);
 var rd=K.debounce(run,80);Object.keys(f).forEach(function(k){f[k].addEventListener('input',rd);f[k].addEventListener('change',rd)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pr]');if(b){proto=b.getAttribute('data-pr');K.$$('[data-pr]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});fillEff();run();return}
  var c=e.target.closest('[data-o]');if(c){out=c.getAttribute('data-o');K.$$('[data-o]').forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});run()}});

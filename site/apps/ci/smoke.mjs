@@ -519,6 +519,39 @@ TESTS['video-checker'] = async (page) => {
     return done.join('; ');
   };
 
+/* freshness: dated facts show date + source, the 90-day warning works, own values change the result and reset */
+const withExtra = (tool, extra) => { const base = TESTS[tool]; TESTS[tool] = async (page) => { const r = base ? await base(page) : ''; return (r ? r + ' + ' : '') + await extra(page); }; };
+const noOverflow = async (page) => { const o = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 1) throw new Error('horizontal overflow ' + o + 'px'); };
+const freshLine = (sel, linked = true) => async (page) => {
+  await page.waitForSelector(sel + '.fresh' + (linked ? ' a[href^="https://"]' : ' span'), { timeout: 15000 });
+  const t = await text(page, sel);
+  if (linked && !/\d{4}-\d{2}-\d{2}/.test(t)) throw new Error('no date: ' + t);
+  const warn = await page.evaluate(() => [window.AppKit.freshHtml({ date: '2000-01-01' }), window.AppKit.freshHtml({ date: new Date().toISOString().slice(0, 10) })].map((h) => h.includes('freshold')));
+  if (!warn[0] || warn[1]) throw new Error('age warning ' + warn);
+  await noOverflow(page);
+  return 'dated source line';
+};
+for (const t of ['agent-cost-estimator', 'ai-model-price-compare', 'ai-token-counter', 'context-window-checker', 'prompt-caching-calculator', 'muse-model-compare', 'muse-api-request-builder', 'llms-txt-robots-generator', 'mcp-config-generator']) withExtra(t, freshLine('#upd'));
+withExtra('script-to-video-studio', freshLine('#priceFresh'));
+for (const t of ['thumbnail-maker', 'image-compressor']) withExtra(t, freshLine('#limFresh', false));   // no source recorded: it must say so
+const overrides = (tool, field, value, out) => withExtra(tool, async (page) => {
+  const before = await text(page, out);
+  await page.click('.ovp summary');
+  const ids = await page.$$eval('.ovp [data-ovid] option', (o) => o.map((x) => x.value));
+  if (ids.includes('claude-sonnet-5-5') && (await page.$('#mdl'))) await page.selectOption('.ovp [data-ovid]', 'claude-sonnet-5-5');
+  await page.fill('.ovp [data-ovf="' + field + '"]', value);
+  await page.waitForFunction(([s, old]) => document.querySelector(s).innerText !== old, [out, before], { timeout: 15000 });
+  await noOverflow(page);
+  await page.click('.ovp [data-ova]');
+  await page.waitForFunction(([s, old]) => document.querySelector(s).innerText === old, [out, before], { timeout: 15000 });
+  return 'own value + reset';
+});
+overrides('agent-cost-estimator', 'out', '9999', '#kRun');
+overrides('ai-token-counter', 'out', '9999', '#cmp');
+overrides('prompt-caching-calculator', 'in', '999', '#kNo');
+overrides('ai-model-price-compare', 'in', '999', '#rows');
+overrides('context-window-checker', 'ctx', '123', '#list');
+
 const ONCE = ['script-to-video-studio', 'background-remover', 'image-to-text', 'speech-to-text'];
 const PAGES = { en: '', vi: '/vi', ar: '/ar' };
 

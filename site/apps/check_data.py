@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Validate site/apps/data/*.json. Exit 1 on errors; warns when data is older than --max-age days (default 14).
-Run by the weekly refresh Action / before every deploy:  python3 site/apps/check_data.py"""
+"""Validate every site/apps/data/*.json. Exit 1 on errors; warns when price data is older than --max-age days (default 14),
+and prints a hard "STALE>90d" warning for any dated fact in any file past 90 days (the age at which pages say "may be outdated").
+Run by the weekly refresh Action / before every deploy:  python3 site/apps/check_data.py
+Tests only: --data-dir DIR, --today YYYY-MM-DD."""
 import json, os, sys, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
-max_age = int(sys.argv[sys.argv.index("--max-age") + 1]) if "--max-age" in sys.argv else 14
+def opt(name, default):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+max_age = int(opt("--max-age", 14))
+DATA = opt("--data-dir", os.path.join(HERE, "data"))
+HARD_DAYS = 90
 err, warn = [], []
-today = datetime.date.today()
-m = json.load(open(os.path.join(HERE, "data", "models.json"), encoding="utf-8"))
+today = datetime.date.fromisoformat(opt("--today", datetime.date.today().isoformat()))
+load = lambda n: json.load(open(os.path.join(DATA, n), encoding="utf-8"))
+m = load("models.json")
 for k, p in m["providers"].items():
     for f in ("price_src", "limits_src", "verified"):
         if not p.get(f): err.append("provider %s missing %s" % (k, f))
@@ -40,23 +47,62 @@ for x in m["models"]:
             if d <= today: warn.append("%s scheduled price from %s is now in effect (verify the base price is still current)" % (i, s["from"]))
         except Exception:
             err.append("%s bad sched date" % i)
-c = json.load(open(os.path.join(HERE, "data", "crawlers.json"), encoding="utf-8"))
+c = load("crawlers.json")
 for x in c["crawlers"]:
     if not x.get("src", "").startswith("https://"): err.append("crawler %s missing https src" % x.get("ua"))
     if x.get("purpose") not in ("training", "search", "user", "dataset"): err.append("crawler %s bad purpose" % x.get("ua"))
 try:
-    age = (today - datetime.date.fromisoformat(c["updated"])).days
-    if age > 90: warn.append("crawlers.json is %d days old" % age)
+    datetime.date.fromisoformat(c["updated"])
 except Exception:
     err.append("crawlers.json bad updated date")
-mc = json.load(open(os.path.join(HERE, "data", "mcp-clients.json"), encoding="utf-8"))
+mc = load("mcp-clients.json")
 for x in mc["clients"]:
     if not x.get("src", "").startswith("https://"): err.append("mcp client %s missing https src" % x.get("id"))
     try:
-        if (today - datetime.date.fromisoformat(x["verified"])).days > 90: warn.append("mcp client %s verified %s: re-check %s" % (x["id"], x["verified"], x["src"]))
+        datetime.date.fromisoformat(x["verified"])
     except Exception:
         err.append("mcp client %s bad verified" % x.get("id"))
+# the other data files: https sources, then dates and age for every file
+def https(v, what):
+    if not str(v or "").startswith("https://"): err.append(what + " missing https src")
+mu = load("muse.json")
+for x in mu["models"]:
+    https(x.get("src"), "muse model %s" % x.get("id"))
+    if x.get("api"): https(x.get("psrc"), "muse model %s price" % x.get("id"))
+for x in mu["family"]: https(x.get("src"), "muse family %s" % x.get("k"))
+tp = load("tts-prices.json")
+for k in ("gemini", "elevenlabs"):
+    https(tp[k].get("src"), "tts-prices " + k)
+    if not tp[k].get("models"): err.append("tts-prices %s has no models" % k)
+for x in load("platform-limits.json")["limits"]:
+    if x.get("src") is None: warn.append("platform limit %s has no recorded source" % x.get("id"))
+    else: https(x["src"], "platform limit %s" % x.get("id"))
+
+def dates(o, path=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k in ("updated", "verified"): yield path + k, v
+            else: yield from dates(v, path + k + ".")
+    elif isinstance(o, list):
+        for n, v in enumerate(o):
+            yield from dates(v, path + str((v.get("id") or v.get("ua") or n) if isinstance(v, dict) else n) + ".")
+files = sorted(f for f in os.listdir(DATA) if f.endswith(".json"))
+for f in files:
+    found = list(dates(load(f)))
+    if not found: err.append("%s has no updated/verified date" % f)
+    old = []
+    for path, v in found:
+        if v is None:
+            warn.append("UNVERIFIED %s %s: no date recorded" % (f, path)); continue
+        try:
+            age = (today - datetime.date.fromisoformat(v)).days
+        except Exception:
+            err.append("%s %s bad date %r" % (f, path, v)); continue
+        if age > HARD_DAYS: old.append((age, path, v))
+    for age, path, v in old:
+        warn.append("STALE>%dd %s %s dated %s (%d days): pages now say it may be outdated" % (HARD_DAYS, f, path, v, age))
+
 for w in warn: print("WARN", w)
 for e in err: print("ERROR", e)
-print("models=%d crawlers=%d errors=%d warnings=%d" % (len(m["models"]), len(c["crawlers"]), len(err), len(warn)))
+print("files=%d models=%d crawlers=%d errors=%d warnings=%d" % (len(files), len(m["models"]), len(c["crawlers"]), len(err), len(warn)))
 sys.exit(1 if err else 0)

@@ -159,9 +159,11 @@ function aiPrompt(topic,langName,secs){var n=Math.round(secs*2.5);return ['You w
  'Reply with JSON only: {"title":"…","scenes":[{"chapter":"optional short chapter name","text":"narration","visual":{…}}]}'].join('\n')}
 /* ---- wave A core: Gemini TTS request/response, audio helpers, cost, QC score (pure; tests/test_muse_video.cjs) ---- */
 var TTS_URL='https://generativelanguage.googleapis.com/v1beta/interactions',SR=24000;
-/* prices per 1M tokens, USD: aistudio.google.com/docs/pricing (verified 2026-12-03); the second set applies from 2027-01-01 */
-var PRICE={verified:'2026-12-03',src:'https://aistudio.google.com/docs/pricing',switch:'2027-01-01',
- 'gemini-3.8-flash':[[0.75,3.75],[1.5,7.5]],'gemini-3.8-flash-tts':[[0.5,9],[1,18]],'gemini-3.8-flash-lite-tts':[[0.5,6],[1,12]]};
+/* prices live in data/tts-prices.json (date + source there); a visitor's own values (AppKit.ov) win */
+var PRICE={},EL={},DAY=null;
+function setPrices(d){var k;DAY=d;PRICE.verified=d.gemini.verified;PRICE.src=d.gemini.src;PRICE.switch=d.gemini.switch;for(k in d.gemini.models)PRICE[k]=d.gemini.models[k];EL.verified=d.elevenlabs.verified;EL.src=d.elevenlabs.src;for(k in d.elevenlabs.models)EL[k]=d.elevenlabs.models[k]}
+try{setPrices(JSON.parse(document.getElementById('data-tts-prices').textContent))}catch(e){}
+function own(id){var A=typeof window!=='undefined'&&window.AppKit;return A&&A.ov&&A.ov.get(id)||{}}
 var VOICES=['Zephyr','Puck','Charon','Kore','Fenrir','Leda','Orus','Aoede','Callirrhoe','Autonoe','Enceladus','Iapetus','Umbriel','Algieba','Despina','Erinome','Algenib','Rasalgethi','Laomedeia','Achernar','Alnilam','Schedar','Gacrux','Pulcherrima','Achird','Zubenelgenubi','Vindemiatrix','Sadachbia','Sadaltager','Sulafat'];
 function ttsBody(text,model,voice,style){var c={type:'text',text:String(text)};if(style)c.annotations=[{type:'speech_metadata',style:String(style).slice(0,160)}];
  return {model:model||'gemini-3.8-flash-tts',input:[{type:'user_input',content:[c]}],response_format:{type:'audio',mime_type:'audio/l16',sample_rate:SR},generation_config:{speech_config:[{voice:voice||'Kore'}]}}}
@@ -186,7 +188,7 @@ function wav(f,sr){sr=sr||SR;var n=f.length,b=new ArrayBuffer(44+n*2),v=new Data
 function mixClips(clips,gap,sr){/* clips[i] = Float32Array for scene i, placed back to back after LEAD; returns {f, measured} */
  sr=sr||SR;gap=gap==null?0.12:gap;var measured=clips.map(function(c){return Math.max(0.6,c.length/sr+gap)}),tot=LEAD+measured.reduce(function(a,b){return a+b},0)+TAIL,f=new Float32Array(Math.ceil(tot*sr)),t=LEAD;
  clips.forEach(function(c,i){f.set(c,Math.round(t*sr));t+=measured[i]});return {f:f,measured:measured,speech:t}}
-function priceOf(model,date){var p=PRICE[model];if(!p)return null;return (date||new Date().toISOString().slice(0,10))>=PRICE.switch?p[1]:p[0]}
+function priceOf(model,date){var p=PRICE[model];if(!p)return null;var b=(date||new Date().toISOString().slice(0,10))>=PRICE.switch?p[1]:p[0],o=own(model);return [o.in!=null?o.in:b[0],o.out!=null?o.out:b[1]]}
 function ttsCost(chars,secs,model,date){var p=priceOf(model,date);if(!p)return null;return (chars/4+40)*p[0]/1e6+secs*25*p[1]/1e6}
 function genCost(model,date){var p=priceOf(model||'gemini-3.8-flash',date);return p?(1200*p[0]+2500*p[1])/1e6:null}
 function hex(c){var m=/^#?([0-9a-f]{6})$/i.exec(c);return m?[parseInt(m[1].slice(0,2),16),parseInt(m[1].slice(2,4),16),parseInt(m[1].slice(4),16)]:c}
@@ -196,11 +198,10 @@ function contrast(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.m
 function capContrast(){/* worst case: not-yet-spoken word (text at 55 %) on the caption pill (72 % near-black) over the lightest background */
  var pill=mixc([5,8,16],'#16213a',0.72),dim=mixc('#e8edf8',pill,0.55);return contrast(dim,pill)}
 /* ElevenLabs: text-to-speech with timestamps (elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps, checked 2026-12-03) */
-var EL={verified:'2026-12-03',src:'https://elevenlabs.io/pricing/api','eleven_flash_v2_5':0.04,'eleven_v3':0.08};/* USD per 1,000 characters (API price) */
 function isEL(m){return /^eleven_/.test(m||'')}
 function elBody(text,model,lang){var b={text:String(text),model_id:model||'eleven_flash_v2_5'};if(lang&&/^[a-z]{2}$/.test(lang))b.language_code=lang;return b}
 function elPath(voice){return '/v1/text-to-speech/'+encodeURIComponent(voice)+'/with-timestamps?output_format=pcm_'+SR}
-function elCost(chars,model){var r=EL[model];return r==null?null:chars/1000*r}
+function elCost(chars,model){var r=EL[model],o=own(model);if(r!=null&&o.k!=null)r=o.k;return r==null?null:chars/1000*r}
 /* per-word [t0,t1] in seconds from clip start, from the character alignment */
 function wordSpans(ws,sp,al){if(!al||!al.characters||!al.character_start_times_seconds||!ws.length)return null;var txt=ws.join(sp),ch=al.characters,S=al.character_start_times_seconds,E=al.character_end_times_seconds||S,n=ch.length;if(!n)return null;
  var same=ch.join('')===txt,out=[],p=0;function mp(i){return same?i:Math.min(n-1,Math.round(i*n/Math.max(1,txt.length)))}
@@ -219,7 +220,7 @@ function qc(P,o){o=o||{};var rows=[],cs=P.scenes,long=cs.filter(function(s){retu
  add(!noSrc,5,noSrc?'q_nosrc':'q_src',{n:noSrc});
  var max=rows.reduce(function(a,r){return a+r.w},0),got=rows.reduce(function(a,r){return a+r.got},0);
  return {score:Math.round(got/max*100),rows:rows}}
-W0.SVS={autoVis:autoVis,locNum:locNum,elBody:elBody,elPath:elPath,elCost:elCost,wordSpans:wordSpans,trimHead:trimHead,isEL:isEL,EL:EL,ttsBody:ttsBody,ttsAudio:ttsAudio,pcm16:pcm16,b64bytes:b64bytes,trimSil:trimSil,level:level,normalize:normalize,wav:wav,mixClips:mixClips,priceOf:priceOf,ttsCost:ttsCost,genCost:genCost,contrast:contrast,capContrast:capContrast,qc:qc,PRICE:PRICE,VOICES:VOICES,LEAD:LEAD,TAIL:TAIL,parse:parse,plan:plan,cues:cues,srt:srt,checks:checks,fromJSON:fromJSON,aiPrompt:aiPrompt,words:words,pickIcon:pickIcon,fmtT:fmtT,IC:IC,RATE:RATE};
+W0.SVS={setPrices:setPrices,autoVis:autoVis,locNum:locNum,elBody:elBody,elPath:elPath,elCost:elCost,wordSpans:wordSpans,trimHead:trimHead,isEL:isEL,EL:EL,ttsBody:ttsBody,ttsAudio:ttsAudio,pcm16:pcm16,b64bytes:b64bytes,trimSil:trimSil,level:level,normalize:normalize,wav:wav,mixClips:mixClips,priceOf:priceOf,ttsCost:ttsCost,genCost:genCost,contrast:contrast,capContrast:capContrast,qc:qc,PRICE:PRICE,VOICES:VOICES,LEAD:LEAD,TAIL:TAIL,parse:parse,plan:plan,cues:cues,srt:srt,checks:checks,fromJSON:fromJSON,aiPrompt:aiPrompt,words:words,pickIcon:pickIcon,fmtT:fmtT,IC:IC,RATE:RATE};
 if(!document.getElementById('svs')||!K)return;
 
 /* ================= UI ================= */
@@ -467,10 +468,14 @@ function fillVoices(){var e=isEL(tq.tmodel.value);[tq.tstyle,K.$('label[for=tsty
  K.keys.fetch('elevenlabs','/v2/voices?page_size=100').then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.detail&&(j.detail.message||j.detail))||('HTTP '+r.status));return j})})
  .then(function(j){ELV=(j.voices||[]).filter(function(v){return v&&v.voice_id});if(isEL(tq.tmodel.value))put()}).catch(function(e){tmsg(T('e_tts',{e:String(e.message||e).slice(0,140)}),1)}).then(function(){elBusy=0})}
 function keyOk(){return !!(K.keys&&K.keys.has('gemini'))}
+priceUI();
 var gate0=gate;gate=function(){gate0();tq.bTest.disabled=!keyOk();tq.bTts.disabled=!P||!P.scenes.length||!!ttsBusy};
 function kstat(){fillVoices();var o=keyOk(),s=$('#kStat');if(s){s.textContent=T(o?'g_on':'g_off',{k:T('b_keys')});s.style.color=o?'var(--free)':''}gate();costs()}W0.addEventListener('apps:keys',kstat);kstat();
 function usd(v){return v==null?'–':K.usd(v)}
 function spoken(){var sp=NOSP[el.vlang.value]?'':' ',p=plan(el.script.value,{lang:el.vlang.value,speed:+el.speed.value});return {p:p,sp:sp,ws:p.scenes.map(function(s){return s.words.map(function(w){return w.w})}),txt:p.scenes.map(function(s){return s.words.map(function(w){return w.w}).join(sp)})}}
+function priceUI(){if(!DAY)return;var rows=[],k,late=new Date().toISOString().slice(0,10)>=PRICE.switch;for(k in DAY.gemini.models){rows.push({id:k,n:k,in:DAY.gemini.models[k][late?1:0][0],out:DAY.gemini.models[k][late?1:0][1]})}
+ for(k in DAY.elevenlabs.models)rows.push({id:k,n:k,k:DAY.elevenlabs.models[k]});
+ var el0=K.$('#priceFresh');K.fresh(el0,{date:K.oldest([PRICE.verified,EL.verified]),src:[[PRICE.src,'Google Gemini API'],[EL.src,'ElevenLabs']]});K.ov.apply(rows);K.ovPanel(el0,rows,['in','out','k']);window.addEventListener('apps:ov',costs)}
 function costs(){if(!P)return;var s=spoken(),ch=s.txt.join(' ').length,sec=Math.max(1,P.speech-LEAD),tc=isEL(tq.tmodel.value)?elCost(ch,tq.tmodel.value):ttsCost(ch,sec,tq.tmodel.value);
  tq.costL.textContent=T('cost_l',{s:usd(genCost(el.gmodel.value.trim())||genCost()),v:usd(tc),d:PRICE.verified});
  tq.ttsCost.textContent=T('tts_cost',{c:usd(tc),s:Math.round(sec),n:s.txt.filter(Boolean).length})}

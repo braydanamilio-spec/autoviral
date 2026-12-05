@@ -354,3 +354,6 @@ main.wrap .dside nav a:focus-visible,main.wrap .dside nav button:focus-visible{o
 .prices .pm{display:block;margin-top:10px}.prices .pm em{display:block;font-style:normal;font-size:.78rem;color:var(--muted)}.prices .pbar{display:flex;align-items:center;gap:8px;margin-top:4px}.prices .pbar i{display:block;height:8px;border-radius:4px;background:var(--acc);flex:none;max-width:calc(100% - 56px)}.prices .pbar.cmpo i{background:var(--purple)}.prices .pbar small{font-size:.76rem;color:var(--text)}
 /* phones: the shared tab bar sits at the bottom, so the floating report button moves above it */
 html.embed .bnav{display:none}@media (max-width:640px){body:has(.bnav) .fbk{bottom:calc(76px + env(safe-area-inset-bottom))}}
+/* freshness line + own-values editor (375px-safe) */
+.fresh,main.wrap .fresh{display:block;overflow-wrap:anywhere}.freshold{display:block;color:var(--feat)}
+.ovp label{display:block;min-width:0;margin:6px 0}.ovp select,.ovp input{display:block;width:100%;max-width:100%;box-sizing:border-box}.ovf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}

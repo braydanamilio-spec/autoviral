@@ -59,7 +59,7 @@ def slug(a, b):
     return "%s-vs-%s" % (a["id"], b["id"])
 
 
-def build(models_json, langs, prefix, base, out_dir, page, header_fn, footer_fn, ap, head_extra, ui_for, og_for):
+def build(models_json, langs, prefix, base, out_dir, page, header_fn, footer_fn, ap, head_extra, ui_for, og_for, script_for=lambda ui: ""):
     """returns list of built urls"""
     d = models_json
     M = {m["id"]: m for m in d["models"]}
@@ -75,13 +75,13 @@ def build(models_json, langs, prefix, base, out_dir, page, header_fn, footer_fn,
                 '<span class="pbar cmp%.1s"><i style="width:%.1f%%"></i><small>$%s</small></span>' % (k, max(2, 100.0 * m[k] / top), m[k]) for k in ("in", "out")))
         legend = '<p class="plegend"><span class="cmpi">%s</span><span class="cmpo">%s</span></p>' % (esc(s["in"]), esc(s["out"]))
         items = "".join('<li><a href="%s/apps/compare/%s/"><b>%s %s %s</b>%s%s</a></li>' % (P, slug(a, b), esc(a["n"]), esc(s["vs"]), esc(b["n"]), bars(a), bars(b)) for a, b in pairs)
-        body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s: %s</span></p>%s<ul class="tools-grid prices">%s</ul>'
-                % (P or "/", esc(s["home"]), P, esc(s["apps"]), esc(s["hub_h1"]), esc(s["hub_h1"]), esc(s["hub_sub"]), esc(s["verified"]), d["updated"], legend, items))
+        body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s: %s</span> <span data-fresh-date="%s"></span></p>%s<ul class="tools-grid prices">%s</ul>'
+                % (P or "/", esc(s["home"]), P, esc(s["apps"]), esc(s["hub_h1"]), esc(s["hub_h1"]), esc(s["hub_sub"]), esc(s["verified"]), d["updated"], min(m["verified"] for p in pairs for m in p), legend, items))
         url = P + "/apps/compare/"
         alts = {l: prefix[l] + "/apps/compare/" for l in langs}
         ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": s["hub_h1"], "description": s["hub_sub"], "url": base + url, "dateModified": d["updated"]}]
         dd = os.path.join(out_dir, P.lstrip("/"), "apps", "compare"); os.makedirs(dd, exist_ok=True)
-        open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(page(lang, base, s["hub_title"], s["hub_sub"][:155], url, alts, ld, body, ui, header_fn, footer_fn, ap=ap, head_extra=head_extra, og=og_for("compare", lang)))
+        open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(page(lang, base, s["hub_title"], s["hub_sub"][:155], url, alts, ld, body, ui, header_fn, footer_fn, script=script_for(ui), ap=ap, head_extra=head_extra, og=og_for("compare", lang)))
         built.append(url)
         for a, b in pairs:
             sl = slug(a, b); url = P + "/apps/compare/%s/" % sl
@@ -135,9 +135,9 @@ def build(models_json, langs, prefix, base, out_dir, page, header_fn, footer_fn,
             srcs = " · ".join('<a href="%s" rel="noopener">%s %s</a> · <a href="%s" rel="noopener">%s %s</a>' % (p["price_src"], esc(p["name"]), s["price"], p["limits_src"], esc(p["name"]), s["limits"]) for p in ({a["p"]: pa, b["p"]: pb}.values()))
             tools = '<ul class="related"><li><a href="%s/apps/ai-token-counter/#m=%s">%s</a></li><li><a href="%s/apps/ai-model-price-compare/">%s</a></li><li><a href="%s/apps/prompt-caching-calculator/">%s</a></li></ul>' % (P, a["id"], esc(s["t_cost"]), P, esc(s["t_cmp"]), P, esc(s["t_cache"]))
             h1 = "%s %s %s" % (a["n"], s["vs"] if lang == "vi" else "vs", b["n"])
-            body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / <a href="%s/apps/compare/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s: %s</span></p>'
+            body = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">%s</a> / <a href="%s/apps/">%s</a> / <a href="%s/apps/compare/">%s</a> / %s</nav><h1>%s</h1><p class="sub">%s</p><p><span class="badge free">%s: %s</span> <span data-fresh-date="%s"></span></p>'
                     '<section class="card">%s</section><h2>%s</h2><p>%s</p><h2>%s</h2><p class="small">%s</p>%s<h2>%s</h2>%s<h2>%s</h2><p>%s</p><h2>%s</h2>%s<h2>%s</h2>%s<p class="small">%s: %s</p>'
-                    % (P or "/", esc(s["home"]), P, esc(s["apps"]), P, esc(s["hub_h1"]), esc(h1), esc(h1), esc(summ), esc(s["verified"]), ver, tbl, esc(s["sum_h"]), esc(summ), esc(s["ex_h"]), esc(s["ex_p"]), wl,
+                    % (P or "/", esc(s["home"]), P, esc(s["apps"]), P, esc(s["hub_h1"]), esc(h1), esc(h1), esc(summ), esc(s["verified"]), ver, min(a.get("verified", pa["verified"]), b.get("verified", pb["verified"])), tbl, esc(s["sum_h"]), esc(summ), esc(s["ex_h"]), esc(s["ex_p"]), wl,
                        esc(s["tier_h"]), tiers, esc(s["limits_h"]), esc(s["limits_p"]), esc(s["faq_h"]), fq, esc(s["tools_h"]), tools, esc(s["src"]), srcs))
             alts = {l: prefix[l] + "/apps/compare/%s/" % sl for l in langs}
             ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": base + url, "inLanguage": lang, "dateModified": ver},
@@ -146,6 +146,6 @@ def build(models_json, langs, prefix, base, out_dir, page, header_fn, footer_fn,
                       {"@type": "ListItem", "position": 1, "name": s["home"], "item": base + (P or "/")}, {"@type": "ListItem", "position": 2, "name": s["apps"], "item": base + P + "/apps/"},
                       {"@type": "ListItem", "position": 3, "name": s["hub_h1"], "item": base + P + "/apps/compare/"}, {"@type": "ListItem", "position": 4, "name": h1, "item": base + url}]}]
             dd = os.path.join(out_dir, P.lstrip("/"), "apps", "compare", sl); os.makedirs(dd, exist_ok=True)
-            open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(page(lang, base, title, desc, url, alts, ld, body, ui, header_fn, footer_fn, ap=ap, head_extra=head_extra, og=og_for("cmp-" + sl, lang)))
+            open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(page(lang, base, title, desc, url, alts, ld, body, ui, header_fn, footer_fn, script=script_for(ui), ap=ap, head_extra=head_extra, og=og_for("cmp-" + sl, lang)))
             built.append(url)
     return built

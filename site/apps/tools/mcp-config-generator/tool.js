@@ -36,7 +36,7 @@ function run(){if(!D)return;var t=ty();$('#boxStdio').hidden=t!=='stdio';$('#box
  var g=e.length?{txt:''}:gen(c);out=g.un?'':g.txt;var mbad=false;if(out){out=merge(c,out);mbad=!out}if(mbad){er.hidden=false;er.textContent=K.t('mg_bad')}fname=c.format==='toml'?'config.toml':(c.id==='claude-desktop'?'claude_desktop_config.json':c.id==='gemini-cli'?'settings.json':c.id==='vscode'?'mcp-config.json':'.mcp.json');
  $('#res').textContent=mbad?'':g.un?K.t('no_http',{c:c.name}):(e.length?K.t('fix_first'):out);
  var cx=e.length?'':cli(c);$('#cliBox').hidden=!cx;$('#cliRes').textContent=cx;
- $('#cnote').innerHTML=K.t('verified_on')+' '+c.verified+' · <a href="'+c.src+'" rel="noopener">'+K.t('docs')+'</a>'+' · '+K.t('n_'+c.id).replace(/</g,'&lt;');
+ K.fresh($('#upd'),{date:c.verified,src:[[c.src,c.name+' · '+K.t('docs')]]});$('#cnote').textContent=K.t('n_'+c.id);
  $('#cpy').disabled=$('#dl').disabled=!out;
  var st={c:cl,n:f.nm.value,t:t,cm:f.cmd.value,a:f.args.value,u:f.url.value};K.state.set(st)}
 function preset(p){if(p==='clear'){Object.keys(f).forEach(function(k){f[k].value=''});}
@@ -44,7 +44,7 @@ function preset(p){if(p==='clear'){Object.keys(f).forEach(function(k){f[k].value
  else{f.nm.value='my-remote';$('input[value=http]').checked=true;f.url.value='https://example.com/mcp';f.hdr.value='Authorization: Bearer ${API_TOKEN}';f.env.value='';f.cmd.value='';f.args.value=''}run()}
 K.data('mcp-clients').then(function(d){D=d;var s=K.state.get();if(s.c&&d.clients.some(function(c){return c.id===s.c}))cl=s.c;
  if(s.n!=null||s.cm||s.u){f.nm.value=s.n||'';f.cmd.value=s.cm||'';f.args.value=s.a||'';f.url.value=s.u||'';if(s.t==='http')$('input[value=http]').checked=true}else preset('fs');
- $('#upd').textContent=K.t('verified_on')+': '+d.updated;$('#srcs').textContent=K.t('data_note');tabs();run()}).catch(function(){$('#err').hidden=false;$('#err').textContent=K.t('load_err')});
+ $('#srcs').textContent=K.t('data_note');tabs();run()}).catch(function(){$('#err').hidden=false;$('#err').textContent=K.t('load_err')});
 var rd=K.debounce(run,80);Object.keys(f).forEach(function(k){f[k].addEventListener('input',rd)});$$('input[name=ty]').forEach(function(r){r.addEventListener('change',run)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){cl=b.getAttribute('data-c');tabs();run();$('#tab-'+cl).focus();return}b=e.target.closest('[data-p]');if(b)preset(b.getAttribute('data-p'))});
 $('#tabs').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var ids=D.clients.map(function(c){return c.id}),i=ids.indexOf(cl);cl=ids[(i+(e.key==='ArrowRight'?1:ids.length-1))%ids.length];tabs();run();$('#tab-'+cl).focus();e.preventDefault()});

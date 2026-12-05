@@ -19,6 +19,7 @@ function load(files) {
 }
 const C = load(['static/apps.js', 'tools/script-to-video-studio/tool.js', 'tools/muse-api-request-builder/tool.js']);
 const S = C.SVS, R = C.MRB, K = C.AppKit;
+S.setPrices(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tts-prices.json'), 'utf8')));
 const meta = t => JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', t, 'meta.json'), 'utf8'));
 const measure = s => s.length * 34;   // ~64 px bold glyphs
 
@@ -98,7 +99,7 @@ ok('fromJSON round-trips through parse', S.parse(mk).length === 3);
 ok('aiPrompt asks for sources and JSON', /source/i.test(S.aiPrompt('x', 'English', 60)) && /JSON only/.test(S.aiPrompt('x', 'English', 60)));
 
 /* ---------- Muse data ---------- */
-const MJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/muse-model-compare/muse.json'), 'utf8'));
+const MJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/muse.json'), 'utf8'));
 ok('muse.json verified date', /^\d{4}-\d{2}-\d{2}$/.test(MJ.verified));
 MJ.models.forEach(m => {
   ok('muse model ' + m.id + ' has source', /^https:\/\//.test(m.src));
@@ -108,10 +109,7 @@ MJ.models.forEach(m => {
 });
 ok('Muse Video is listed as not released', MJ.family.some(f => f.k === 'video' && f.st === 'preview'));
 ok('Muse Code is a product, not a priced model', MJ.family.some(f => f.k === 'code' && f.st === 'product') && !MJ.models.some(m => /code/.test(m.id)));
-['muse-model-compare', 'muse-api-request-builder'].forEach(t => {
-  const b = fs.readFileSync(path.join(ROOT, 'tools', t, 'body.html'), 'utf8'), m = b.match(/<script id="data-muse" type="application\/json">([\s\S]*?)<\/script>/);
-  ok(t + ': embedded muse.json is current (run tools/muse-model-compare/embed.py)', m && JSON.stringify(JSON.parse(m[1].replace(/<\\\//g, '</'))) === JSON.stringify(MJ));
-});
+['muse-model-compare', 'muse-api-request-builder'].forEach(t => ok(t + ': inlines data/muse.json', meta(t).data.includes('muse')));
 /* cost math shared with the other tools */
 const contrib = MJ.models.find(m => m.id === 'muse-spark-1.3-contributor'), ember = MJ.models.find(m => m.id === 'muse-ember-1.0');
 near('contributor: 3000 in + 500 out x 30000 req = $12', K.calc.cost(contrib, 3000, 500, 30000).total, 12, 1e-9);
