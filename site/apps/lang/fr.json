@@ -1698,7 +1698,7 @@
      "Cliquez sur Compresser. Chaque fichier affiche sa nouvelle taille et le gain obtenu.",
      "Cliquez sur un nom de fichier pour comparer avant et après avec le curseur, puis téléchargez un fichier ou tous."
     ],
-    "method": "Les images sont décodées par votre navigateur, redimensionnées avec un filtre Lanczos3 et encodées par jSquash, une version WebAssembly des codecs de Squoosh : MozJPEG, libwebp et oxipng. Le préréglage YouTube recadre en 16:9, met l'image exactement en 1280 × 720 et baisse la qualité JPEG pas à pas jusqu'à ce que le fichier fasse moins de 2 Mo, la limite de YouTube pour les miniatures personnalisées. Les métadonnées comme la localisation ne sont pas copiées dans les nouveaux fichiers.",
+    "method": "Les images sont décodées par votre navigateur, redimensionnées avec un filtre Lanczos3 et encodées par jSquash, une version WebAssembly des codecs de Squoosh : MozJPEG, libwebp et oxipng. Le préréglage YouTube recadre en 16:9, met l'image exactement en 1280 × 720 et baisse la qualité JPEG pas à pas jusqu'à ce que le fichier fasse moins de 2 Mo. C'est l'objectif propre à cet outil pour des fichiers légers, pas la limite de YouTube : son aide indique jusqu'à 50 Mo pour les miniatures de vidéos (vérifié le 2026-12-05). Les métadonnées comme la localisation ne sont pas copiées dans les nouveaux fichiers.",
     "faq": [
      [
       "Mes images sont-elles envoyées ?",
@@ -2010,7 +2010,7 @@
      ],
      [
       "Pourquoi un JPEG en plus ?",
-      "Votre PNG faisait 2 Mo ou plus. YouTube limite le poids des miniatures, d'où un JPEG plus léger aux mêmes dimensions."
+      "Votre PNG faisait 2 Mo ou plus. L'outil vise des fichiers légers et propose donc aussi un JPEG de moins de 2 Mo aux mêmes dimensions. Ces 2 Mo sont l'objectif de l'outil, pas la limite de YouTube, dont l'aide indique 50 Mo pour les miniatures de vidéos (vérifié le 2026-12-05)."
      ],
      [
       "Mon design est-il enregistré ?",
@@ -2712,7 +2712,8 @@
     "need_lname": "Saisissez d'abord un nom de liste.",
     "saved_ok": "Liste enregistrée sur cet appareil.",
     "deleted": "Supprimé.",
-    "wipe_ask": "Supprimer toutes les listes enregistrées sur cet appareil ?"
+    "wipe_ask": "Supprimer toutes les listes enregistrées sur cet appareil ?",
+    "ex_names": "Chloé,Lucas,Léa,Hugo,Manon,Théo,Camille,Louis,Inès,Jules,Zoé,Nathan"
    }
   }
  }

@@ -81,7 +81,7 @@ G.NamePicker=N;
 
 var K=AppKit,$=K.$,names=$('#names'),file=$('#file'),mode=$('#mode'),msg=$('#msg'),out=$('#out'),count=$('#count'),pairs=$('#pairs'),
  go=$('#go'),reset=$('#reset'),stage=$('#stage'),stageBody=$('#stageBody'),csvRows=null,sample=false,picked=new Set(),result=null,timer=0,
- LS='apps:np:lists',SET='apps:np:set',EX=['Alex','Binh','Carla','Diego','Emi','Farid','Grace','Hugo','Ines','Jonas','Kira','Linh'];
+ LS='apps:np:lists',SET='apps:np:set',EX=K.t('ex_names').split(',');
 var C=G.crypto||G.msCrypto,rnd=C&&C.getRandomValues?function(a){C.getRandomValues(a)}:null;
 function say(t,bad){msg.textContent=t||'';msg.setAttribute('data-bad',bad?'1':'0')}
 if(!rnd){$('#unsup').hidden=false;$('#unsup').textContent=K.t('no_crypto');go.disabled=true}

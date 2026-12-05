@@ -77,6 +77,8 @@ for k in ("gemini", "elevenlabs"):
 for x in load("platform-limits.json")["limits"]:
     if x.get("src") is None: warn.append("platform limit %s has no recorded source" % x.get("id"))
     else: https(x["src"], "platform limit %s" % x.get("id"))
+    a, b = x.get("target_bytes"), x.get("max_bytes")
+    if not (isinstance(a, int) and isinstance(b, int) and 0 < a <= b): err.append("platform limit %s needs 0 < target_bytes <= max_bytes" % x.get("id"))
 
 def dates(o, path=""):
     if isinstance(o, dict):

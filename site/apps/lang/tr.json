@@ -1698,7 +1698,7 @@
      "Sıkıştır'a basın. Her dosya yeni boyutunu ve ne kadar tasarruf ettiğinizi gösterir.",
      "Kaydırıcıyla öncesi ve sonrasını karşılaştırmak için bir dosya adına tıklayın, ardından tek bir dosyayı veya hepsini indirin."
     ],
-    "method": "Görseller tarayıcınız tarafından çözülür, Lanczos3 filtresiyle yeniden boyutlandırılır ve Squoosh codec'lerinin WebAssembly derlemesi olan jSquash ile kodlanır: MozJPEG, libwebp ve oxipng. YouTube hazır ayarı görseli 16:9'a kırpar, tam olarak 1280 × 720 yapar ve dosya, YouTube'un özel küçük resim sınırı olan 2 MB'ın altına inene kadar JPEG kalitesini adım adım düşürür. Konum gibi meta veriler yeni dosyalara kopyalanmaz.",
+    "method": "Görseller tarayıcınız tarafından çözülür, Lanczos3 filtresiyle yeniden boyutlandırılır ve Squoosh codec'lerinin WebAssembly derlemesi olan jSquash ile kodlanır: MozJPEG, libwebp ve oxipng. YouTube hazır ayarı görseli 16:9'a kırpar, tam olarak 1280 × 720 yapar ve dosya 2 MB'ın altına inene kadar JPEG kalitesini adım adım düşürür. Bu, küçük dosya için aracın kendi hedefidir, YouTube'un sınırı değildir: YouTube yardım sayfası video küçük resimleri için 50 MB'a kadar izin verildiğini belirtir (2026-12-05 tarihinde kontrol edildi). Konum gibi meta veriler yeni dosyalara kopyalanmaz.",
     "faq": [
      [
       "Görsellerim yükleniyor mu?",
@@ -2010,7 +2010,7 @@
      ],
      [
       "Neden bir de JPEG alıyorum?",
-      "PNG dosyanız 2 MB veya üstüydü. YouTube küçük resim dosya boyutunu sınırladığı için aynı piksel boyutunda daha küçük bir JPEG sunulur."
+      "PNG dosyanız 2 MB veya üstüydü. Araç küçük dosyaları hedeflediği için aynı piksel boyutunda 2 MB altı bir JPEG de sunar. 2 MB aracın kendi hedefidir, YouTube'un sınırı değildir; YouTube yardım sayfası video küçük resimleri için 50 MB belirtir (2026-12-05 tarihinde kontrol edildi)."
      ],
      [
       "Tasarımım kaydediliyor mu?",
@@ -2712,7 +2712,8 @@
     "need_lname": "Önce liste için bir ad yazın.",
     "saved_ok": "Liste bu cihaza kaydedildi.",
     "deleted": "Silindi.",
-    "wipe_ask": "Bu cihazdaki tüm kayıtlı listeler silinsin mi?"
+    "wipe_ask": "Bu cihazdaki tüm kayıtlı listeler silinsin mi?",
+    "ex_names": "Ayşe,Mehmet,Zeynep,Mustafa,Elif,Ahmet,Defne,Emre,Ece,Burak,Selin,Can"
    }
   }
  }

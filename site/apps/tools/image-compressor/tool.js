@@ -3,7 +3,7 @@ var MAX=20,file=$('#file'),drop=$('#drop'),pre=$('#pre'),fmt=$('#fmt'),q=$('#q')
  cmp=$('#cmp'),ba=$('#ba'),bb=$('#bb'),cs=$('#cs'),cap=$('#cap'),items=[],W=null,seq=0,cb={};
 var YT=null;try{YT=JSON.parse(document.getElementById('data-platform-limits').textContent).limits[0]}catch(e){}
 if(YT)K.fresh($('#limFresh'),{label:YT.n,date:YT.verified,src:[[YT.src]]});
-var PRE={yt:{fmt:'jpeg',q:85,w:1280,h:720,cover:1,max:YT?YT.max_bytes:0},web:{fmt:'webp',q:75,w:1920,h:1920},social:{fmt:'jpeg',q:82,w:1080,h:1350}};
+var PRE={yt:{fmt:'jpeg',q:85,w:1280,h:720,cover:1,max:YT?YT.target_bytes:0},web:{fmt:'webp',q:75,w:1920,h:1920},social:{fmt:'jpeg',q:82,w:1080,h:1350}};
 var st=K.state.get();if(st.f)fmt.value=st.f;if(st.q)q.value=st.q;if(st.p&&PRE[st.p])pre.value=st.p;qv.textContent=q.value;
 function mbs(n){return n>=1e6?K.num(n/1e6,2)+' MB':K.num(n/1e3,0)+' KB'}
 function worker(){if(!W){var v=(document.querySelector('script[data-imv]')||{}).getAttribute;v=v?document.querySelector('script[data-imv]').getAttribute('data-imv'):'1';

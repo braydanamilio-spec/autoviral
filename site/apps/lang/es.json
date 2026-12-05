@@ -1698,7 +1698,7 @@
      "Pulsa Comprimir. Cada archivo muestra su nuevo tamaño y cuánto has ahorrado.",
      "Haz clic en el nombre de un archivo para comparar el antes y el después con el control deslizante, y descarga un archivo o todos."
     ],
-    "method": "Tu navegador decodifica las imágenes, las redimensiona con un filtro Lanczos3 y jSquash, una versión en WebAssembly de los códecs de Squoosh, las codifica: MozJPEG, libwebp y oxipng. El ajuste de YouTube recorta a 16:9, deja la imagen exactamente en 1280 × 720 y baja la calidad JPEG paso a paso hasta que el archivo pesa menos de 2 MB, el límite de YouTube para miniaturas personalizadas. Los metadatos, como la ubicación, no se copian a los nuevos archivos.",
+    "method": "Tu navegador decodifica las imágenes, las redimensiona con un filtro Lanczos3 y jSquash, una versión en WebAssembly de los códecs de Squoosh, las codifica: MozJPEG, libwebp y oxipng. El ajuste de YouTube recorta a 16:9, deja la imagen exactamente en 1280 × 720 y baja la calidad JPEG paso a paso hasta que el archivo pesa menos de 2 MB. Es un objetivo propio de esta herramienta para archivos ligeros, no el límite de YouTube: su página de ayuda indica hasta 50 MB para miniaturas de vídeo (comprobado el 2026-12-05). Los metadatos, como la ubicación, no se copian a los nuevos archivos.",
     "faq": [
      [
       "¿Se suben mis imágenes?",
@@ -2010,7 +2010,7 @@
      ],
      [
       "¿Por qué recibo también un JPEG?",
-      "Tu PNG pesaba 2 MB o más. YouTube limita el tamaño de las miniaturas, así que se ofrece un JPEG más ligero con las mismas dimensiones."
+      "Tu PNG pesaba 2 MB o más. La herramienta busca archivos ligeros, así que ofrece además un JPEG de menos de 2 MB con las mismas dimensiones. Los 2 MB son un objetivo de la herramienta, no el límite de YouTube, cuya ayuda indica 50 MB para miniaturas de vídeo (comprobado el 2026-12-05)."
      ],
      [
       "¿Se guarda mi diseño?",
@@ -2712,7 +2712,8 @@
     "need_lname": "Escribe primero un nombre para la lista.",
     "saved_ok": "Lista guardada en este dispositivo.",
     "deleted": "Borrado.",
-    "wipe_ask": "¿Borrar todas las listas guardadas en este dispositivo?"
+    "wipe_ask": "¿Borrar todas las listas guardadas en este dispositivo?",
+    "ex_names": "Lucía,Mateo,Sofía,Hugo,Valeria,Diego,Martina,Javier,Carmen,Pablo,Elena,Andrés"
    }
   }
  }

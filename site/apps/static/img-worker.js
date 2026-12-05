@@ -61,7 +61,7 @@ self.onmessage = async (e) => {
     const [W, H] = target(img.width, img.height, { cover, w, h });
     const im = await resize(img, W, H);
     let qq = q || 75, bytes = await encode(im, fmt, qq);
-    /* size cap (e.g. YouTube thumbnail <= 2 MB): lower the quality until it fits */
+    /* size cap (the YouTube preset's own small-file target): lower the quality until it fits */
     for (let i = 0; maxBytes && bytes.byteLength > maxBytes && fmt !== 'png' && i < 8 && qq > 20; i++) {
       qq = Math.max(20, qq - 10);
       bytes = await encode(im, fmt, qq);

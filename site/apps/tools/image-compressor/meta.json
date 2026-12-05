@@ -20,7 +20,7 @@
     "Press Compress. Each file shows its new size and how much you saved.",
     "Click a file name to compare before and after with the slider, then download one file or all of them."
    ],
-   "method": "Images are decoded by your browser, resized with a Lanczos3 filter and encoded by jSquash, a WebAssembly build of the Squoosh codecs: MozJPEG, libwebp and oxipng. The YouTube preset crops to 16:9, makes the image exactly 1280 × 720 and lowers the JPEG quality step by step until the file is under 2 MB, which is YouTube's limit for custom thumbnails. Metadata such as location is not copied into the new files.",
+   "method": "Images are decoded by your browser, resized with a Lanczos3 filter and encoded by jSquash, a WebAssembly build of the Squoosh codecs: MozJPEG, libwebp and oxipng. The YouTube preset crops to 16:9, makes the image exactly 1280 × 720 and lowers the JPEG quality step by step until the file is under 2 MB. That is this tool's own small-file target, not YouTube's limit: YouTube's help page lists up to 50 MB for video thumbnails (checked 2026-12-05). Metadata such as location is not copied into the new files.",
    "faq": [
     [
      "Are my images uploaded?",
@@ -50,7 +50,7 @@
     "Bấm Nén ảnh. Mỗi file hiện dung lượng mới và phần trăm tiết kiệm.",
     "Bấm tên file để so sánh trước và sau bằng thanh trượt, rồi tải từng file hoặc tải tất cả."
    ],
-   "method": "Ảnh được trình duyệt giải mã, đổi kích thước bằng bộ lọc Lanczos3 và mã hoá bằng jSquash, bản WebAssembly của bộ mã hoá Squoosh: MozJPEG, libwebp và oxipng. Mẫu YouTube cắt ảnh về tỉ lệ 16:9, đưa về đúng 1280 × 720 và giảm dần chất lượng JPEG đến khi file dưới 2 MB, giới hạn của YouTube cho thumbnail tuỳ chỉnh. Siêu dữ liệu như vị trí không được chép sang file mới.",
+   "method": "Ảnh được trình duyệt giải mã, đổi kích thước bằng bộ lọc Lanczos3 và mã hoá bằng jSquash, bản WebAssembly của bộ mã hoá Squoosh: MozJPEG, libwebp và oxipng. Mẫu YouTube cắt ảnh về tỉ lệ 16:9, đưa về đúng 1280 × 720 và giảm dần chất lượng JPEG đến khi file dưới 2 MB. Đây là mức file nhẹ do công cụ tự đặt, không phải giới hạn của YouTube: trang trợ giúp YouTube ghi tối đa 50 MB cho thumbnail video (kiểm tra ngày 2026-12-05). Siêu dữ liệu như vị trí không được chép sang file mới.",
    "faq": [
     [
      "Ảnh của tôi có bị tải lên không?",

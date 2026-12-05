@@ -1698,7 +1698,7 @@
      "Clique em Comprimir. Cada arquivo mostra o novo tamanho e quanto você economizou.",
      "Clique no nome de um arquivo para comparar o antes e depois com o controle deslizante e baixe um arquivo ou todos."
     ],
-    "method": "As imagens são decodificadas pelo navegador, redimensionadas com um filtro Lanczos3 e codificadas pelo jSquash, uma versão em WebAssembly dos codecs do Squoosh: MozJPEG, libwebp e oxipng. A predefinição do YouTube corta para 16:9, deixa a imagem com exatamente 1280 × 720 e reduz a qualidade JPEG passo a passo até o arquivo ficar abaixo de 2 MB, o limite do YouTube para miniaturas personalizadas. Metadados como a localização não são copiados para os novos arquivos.",
+    "method": "As imagens são decodificadas pelo navegador, redimensionadas com um filtro Lanczos3 e codificadas pelo jSquash, uma versão em WebAssembly dos codecs do Squoosh: MozJPEG, libwebp e oxipng. A predefinição do YouTube corta para 16:9, deixa a imagem com exatamente 1280 × 720 e reduz a qualidade JPEG passo a passo até o arquivo ficar abaixo de 2 MB. Essa é uma meta própria desta ferramenta para arquivos leves, não o limite do YouTube: a ajuda do YouTube informa até 50 MB para miniaturas de vídeos (verificado em 2026-12-05). Metadados como a localização não são copiados para os novos arquivos.",
     "faq": [
      [
       "Minhas imagens são enviadas?",
@@ -2010,7 +2010,7 @@
      ],
      [
       "Por que recebo também um JPEG?",
-      "O PNG ficou com 2 MB ou mais. O YouTube limita o tamanho das miniaturas, então há um JPEG menor com as mesmas dimensões."
+      "O PNG ficou com 2 MB ou mais. A ferramenta busca arquivos leves, então oferece também um JPEG abaixo de 2 MB com as mesmas dimensões. Os 2 MB são uma meta da ferramenta, não o limite do YouTube, cuja ajuda informa 50 MB para miniaturas de vídeos (verificado em 2026-12-05)."
      ],
      [
       "Meu design é salvo?",
@@ -2712,7 +2712,8 @@
     "need_lname": "Digite primeiro um nome para a lista.",
     "saved_ok": "Lista salva neste aparelho.",
     "deleted": "Apagado.",
-    "wipe_ask": "Apagar todas as listas salvas neste aparelho?"
+    "wipe_ask": "Apagar todas as listas salvas neste aparelho?",
+    "ex_names": "Ana,Miguel,Beatriz,Arthur,Júlia,Davi,Larissa,Pedro,Camila,Rafael,Mariana,João"
    }
   }
  }

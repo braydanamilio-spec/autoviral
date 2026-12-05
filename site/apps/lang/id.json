@@ -1698,7 +1698,7 @@
      "Tekan Kompres. Setiap file menampilkan ukuran baru dan berapa yang dihemat.",
      "Klik nama file untuk membandingkan sebelum dan sesudah dengan slider, lalu unduh satu file atau semuanya."
     ],
-    "method": "Gambar didekode oleh browser Anda, diubah ukurannya dengan filter Lanczos3, lalu dienkode oleh jSquash, versi WebAssembly dari codec Squoosh: MozJPEG, libwebp, dan oxipng. Preset YouTube memotong ke 16:9, membuat gambar tepat 1280 × 720, dan menurunkan kualitas JPEG bertahap hingga file di bawah 2 MB, batas YouTube untuk thumbnail khusus. Metadata seperti lokasi tidak disalin ke file baru.",
+    "method": "Gambar didekode oleh browser Anda, diubah ukurannya dengan filter Lanczos3, lalu dienkode oleh jSquash, versi WebAssembly dari codec Squoosh: MozJPEG, libwebp, dan oxipng. Preset YouTube memotong ke 16:9, membuat gambar tepat 1280 × 720, dan menurunkan kualitas JPEG bertahap hingga file di bawah 2 MB. Itu target file kecil pilihan alat ini, bukan batas YouTube: halaman bantuan YouTube mencantumkan hingga 50 MB untuk thumbnail video (diperiksa 2026-12-05). Metadata seperti lokasi tidak disalin ke file baru.",
     "faq": [
      [
       "Apakah gambar saya diunggah?",
@@ -2010,7 +2010,7 @@
      ],
      [
       "Mengapa ada JPEG juga?",
-      "PNG Anda 2 MB atau lebih. YouTube membatasi ukuran file thumbnail, jadi disediakan JPEG lebih kecil dengan dimensi sama."
+      "PNG Anda 2 MB atau lebih. Alat ini mengutamakan file kecil, jadi disediakan juga JPEG di bawah 2 MB dengan dimensi sama. Angka 2 MB adalah target alat ini, bukan batas YouTube, yang di halaman bantuannya tercantum 50 MB untuk thumbnail video (diperiksa 2026-12-05)."
      ],
      [
       "Apakah desain saya disimpan?",
@@ -2712,7 +2712,8 @@
     "need_lname": "Ketik nama daftar dulu.",
     "saved_ok": "Daftar disimpan di perangkat ini.",
     "deleted": "Dihapus.",
-    "wipe_ask": "Hapus semua daftar tersimpan di perangkat ini?"
+    "wipe_ask": "Hapus semua daftar tersimpan di perangkat ini?",
+    "ex_names": "Budi,Siti,Agus,Dewi,Rizky,Putri,Andi,Ayu,Dimas,Intan,Fajar,Wulan"
    }
   }
  }

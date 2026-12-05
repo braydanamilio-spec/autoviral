@@ -1698,7 +1698,7 @@
      "Klicke auf Komprimieren. Jede Datei zeigt ihre neue Größe und wie viel du gespart hast.",
      "Klicke auf einen Dateinamen, um vorher und nachher mit dem Schieberegler zu vergleichen, und lade dann eine Datei oder alle herunter."
     ],
-    "method": "Die Bilder werden von deinem Browser dekodiert, mit einem Lanczos3-Filter skaliert und von jSquash kodiert, einem WebAssembly-Build der Squoosh-Codecs: MozJPEG, libwebp und oxipng. Die YouTube-Vorlage schneidet auf 16:9 zu, bringt das Bild auf genau 1280 × 720 und senkt die JPEG-Qualität schrittweise, bis die Datei unter 2 MB liegt, dem Limit von YouTube für eigene Thumbnails. Metadaten wie der Standort werden nicht in die neuen Dateien übernommen.",
+    "method": "Die Bilder werden von deinem Browser dekodiert, mit einem Lanczos3-Filter skaliert und von jSquash kodiert, einem WebAssembly-Build der Squoosh-Codecs: MozJPEG, libwebp und oxipng. Die YouTube-Vorlage schneidet auf 16:9 zu, bringt das Bild auf genau 1280 × 720 und senkt die JPEG-Qualität schrittweise, bis die Datei unter 2 MB liegt. Das ist ein eigenes Ziel dieses Tools für kleine Dateien, nicht das Limit von YouTube: Die YouTube-Hilfe nennt bis zu 50 MB für Video-Thumbnails (geprüft am 2026-12-05). Metadaten wie der Standort werden nicht in die neuen Dateien übernommen.",
     "faq": [
      [
       "Werden meine Bilder hochgeladen?",
@@ -2010,7 +2010,7 @@
      ],
      [
       "Warum bekomme ich auch eine JPEG?",
-      "Deine PNG war 2 MB oder größer. YouTube begrenzt die Dateigröße eigener Thumbnails, daher gibt es zusätzlich eine kleinere JPEG mit gleichen Pixelmaßen."
+      "Deine PNG war 2 MB oder größer. Das Tool zielt auf kleine Dateien und bietet daher zusätzlich eine JPEG unter 2 MB mit gleichen Pixelmaßen. Die 2 MB sind das Ziel des Tools, nicht das Limit von YouTube; die YouTube-Hilfe nennt 50 MB für Video-Thumbnails (geprüft am 2026-12-05)."
      ],
      [
       "Wird mein Entwurf gespeichert?",
@@ -2712,7 +2712,8 @@
     "need_lname": "Gib zuerst einen Listennamen ein.",
     "saved_ok": "Liste auf diesem Gerät gespeichert.",
     "deleted": "Gelöscht.",
-    "wipe_ask": "Alle gespeicherten Listen auf diesem Gerät löschen?"
+    "wipe_ask": "Alle gespeicherten Listen auf diesem Gerät löschen?",
+    "ex_names": "Anna,Ben,Clara,David,Emma,Felix,Greta,Jonas,Lena,Moritz,Paula,Tim"
    }
   }
  }

@@ -533,7 +533,7 @@ const freshLine = (sel, linked = true) => async (page) => {
 };
 for (const t of ['agent-cost-estimator', 'ai-model-price-compare', 'ai-token-counter', 'context-window-checker', 'prompt-caching-calculator', 'muse-model-compare', 'muse-api-request-builder', 'llms-txt-robots-generator', 'mcp-config-generator']) withExtra(t, freshLine('#upd'));
 withExtra('script-to-video-studio', freshLine('#priceFresh'));
-for (const t of ['thumbnail-maker', 'image-compressor']) withExtra(t, freshLine('#limFresh', false));   // no source recorded: it must say so
+for (const t of ['thumbnail-maker', 'image-compressor']) withExtra(t, freshLine('#limFresh'));   // official limit: date + source link
 const overrides = (tool, field, value, out) => withExtra(tool, async (page) => {
   const before = await text(page, out);
   await page.click('.ovp summary');
@@ -609,7 +609,10 @@ TESTS['name-picker'] = async (page) => {
   await page.waitForSelector('#out[data-done="groups"]', { timeout: 15000 });
   const groups = await page.$$eval('#out .npc', (g) => g.map((c) => [...c.querySelectorAll('li')].map((li) => li.textContent)));
   if (groups.length !== 3 || groups.some((g) => g.length !== 4) || new Set(groups.flat()).size !== 12) throw new Error('bad groups ' + JSON.stringify(groups));
-  for (const [a, b] of [['Alex', 'Binh'], ['Carla', 'Diego']]) if (groups.some((g) => g.includes(a) && g.includes(b))) throw new Error('pair together ' + a + ' ' + b);
+  const loaded = (await page.inputValue('#names')).split('\n').filter(Boolean), [n0, n1, n2, n3] = loaded;   // example names follow the page language
+  if (loaded.length !== 12 || new Set(loaded).size !== 12 || loaded.slice().sort().join() !== groups.flat().sort().join()) throw new Error('example names ' + JSON.stringify(loaded));
+  if ((await page.inputValue('#pairs')) !== n0 + ' | ' + n1 + '\n' + n2 + ' | ' + n3) throw new Error('example pairs');
+  for (const [a, b] of [[n0, n1], [n2, n3]]) if (groups.some((g) => g.includes(a) && g.includes(b))) throw new Error('pair together ' + a + ' ' + b);
   const save = async (sel) => {
     const [d] = await Promise.all([page.waitForEvent('download'), page.click(sel)]);
     return { name: d.suggestedFilename(), data: fs.readFileSync(await d.path()) };
@@ -627,7 +630,7 @@ TESTS['name-picker'] = async (page) => {
   await page.waitForFunction(() => !document.fullscreenElement && !document.webkitFullscreenElement);
   await page.waitForTimeout(500);
   // a request that cannot be met is called impossible
-  await page.fill('#pairs', 'Alex | Binh\nAlex | Carla\nBinh | Carla');
+  await page.fill('#pairs', n0 + ' | ' + n1 + '\n' + n0 + ' | ' + n2 + '\n' + n1 + ' | ' + n2);
   await page.fill('#gval', '2');
   await page.click('#go');
   if ((await page.getAttribute('#msg', 'data-bad')) !== '1' || (await page.locator('#out .npc').count())) throw new Error('impossible pairs not reported ' + JSON.stringify(await page.evaluate(() => ({ msg: document.querySelector('#msg').textContent, bad: document.querySelector('#msg').getAttribute('data-bad'), out: document.querySelector('#out').getAttribute('data-done'), mode: document.querySelector('#mode').value, g: document.querySelector('#gval').value, pairs: document.querySelector('#pairs').value, n: document.querySelector('#names').value.slice(0, 60), fs: !!document.fullscreenElement }))));
@@ -640,7 +643,7 @@ TESTS['name-picker'] = async (page) => {
   await page.click('#go');
   const second = await page.locator('#out li').allTextContents();
   if (first.length !== 7 || second.length !== 5 || new Set([...first, ...second]).size !== 12) throw new Error('repeats in pick');
-  if (await page.evaluate(() => Object.keys(localStorage).some((k) => /Diego/.test(localStorage.getItem(k))))) throw new Error('names stored without Save');
+  if (await page.evaluate((n) => Object.keys(localStorage).some((k) => localStorage.getItem(k).includes(n)), loaded[11])) throw new Error('names stored without Save');
   return '3 groups of 4, pairs apart, TXT/CSV/PNG, presentation, impossible case, no-repeat picks';
 };
 

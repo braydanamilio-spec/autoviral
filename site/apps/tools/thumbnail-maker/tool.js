@@ -3,7 +3,7 @@
 var CJK=/[\u2E80-\u30FF\u3400-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/,SEA=/[\u0E00-\u0EFF\u1000-\u109F\u1780-\u17FF]/;
 var CLOSE=/^[\s.,!?;:%)\]}»”’、。，．！？；：）」』】〉》ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ…ๆฯ]+$/,OPEN=/[(\[{«“‘（「『【〈《]$/;
 var YT=null;try{YT=JSON.parse(document.getElementById('data-platform-limits').textContent).limits[0]}catch(e){}
-var T={SIZES:{yt:[1280,720],short:[1080,1920]},LIMIT:YT&&YT.max_bytes,/* data/platform-limits.json */
+var T={SIZES:{yt:[1280,720],short:[1080,1920]},LIMIT:YT&&YT.target_bytes,/* the tool's own small-file target (data/platform-limits.json), not YouTube's limit */
  /* line-break units of one paragraph: [{t:text, sp:space before}] */
  tokens:function(s,seg){var out=[];String(s).normalize('NFC').split(/\s+/).filter(Boolean).forEach(function(word){
    var parts;
@@ -45,7 +45,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports.Thumb=T;
 if(typeof document==='undefined')return;
 
 /* ---- page ---- */
-/* before any early return: the unsupported state still shows where the limit comes from */
+/* before any early return: the unsupported state still shows where the official limit comes from */
 if(YT)AppKit.fresh(document.getElementById('limFresh'),{label:YT.n,date:YT.verified,src:[[YT.src]]});
 var K=AppKit,$=K.$,cv=$('#cv'),st=$('#st'),out=$('#out'),sel=$('#sel'),LS='apps:thumbnail-maker',
  FONTS={sans:[900,'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif'],condensed:[700,'"Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",sans-serif-condensed,sans-serif'],serif:[700,'Georgia,"Times New Roman","Noto Serif",serif'],rounded:[800,'ui-rounded,"Arial Rounded MT Bold","Varela Round",system-ui,sans-serif'],mono:[700,'ui-monospace,Menlo,Consolas,monospace']},

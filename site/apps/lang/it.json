@@ -1698,7 +1698,7 @@
      "Premi Comprimi. Ogni file mostra la nuova dimensione e quanto hai risparmiato.",
      "Clicca sul nome di un file per confrontare prima e dopo con il cursore, poi scarica un file o tutti."
     ],
-    "method": "Le immagini vengono decodificate dal browser, ridimensionate con un filtro Lanczos3 e codificate da jSquash, una build WebAssembly dei codec di Squoosh: MozJPEG, libwebp e oxipng. Il preset YouTube ritaglia a 16:9, porta l'immagine esattamente a 1280 × 720 e abbassa la qualità JPEG passo dopo passo finché il file non scende sotto i 2 MB, il limite di YouTube per le miniature personalizzate. I metadati come la posizione non vengono copiati nei nuovi file.",
+    "method": "Le immagini vengono decodificate dal browser, ridimensionate con un filtro Lanczos3 e codificate da jSquash, una build WebAssembly dei codec di Squoosh: MozJPEG, libwebp e oxipng. Il preset YouTube ritaglia a 16:9, porta l'immagine esattamente a 1280 × 720 e abbassa la qualità JPEG passo dopo passo finché il file non scende sotto i 2 MB. È un obiettivo scelto da questo strumento per avere file leggeri, non il limite di YouTube: la guida di YouTube indica fino a 50 MB per le miniature dei video (verificato il 2026-12-05). I metadati come la posizione non vengono copiati nei nuovi file.",
     "faq": [
      [
       "Le mie immagini vengono caricate?",
@@ -2010,7 +2010,7 @@
      ],
      [
       "Perché ricevo anche un JPEG?",
-      "Il PNG era di 2 MB o più. YouTube limita il peso delle miniature, quindi trovi anche un JPEG più leggero con le stesse dimensioni."
+      "Il PNG era di 2 MB o più. Lo strumento punta a file leggeri, quindi offre anche un JPEG sotto 2 MB con le stesse dimensioni. I 2 MB sono l'obiettivo dello strumento, non il limite di YouTube, la cui guida indica 50 MB per le miniature dei video (verificato il 2026-12-05)."
      ],
      [
       "Il progetto viene salvato?",
@@ -2712,7 +2712,8 @@
     "need_lname": "Scrivi prima un nome per l'elenco.",
     "saved_ok": "Elenco salvato su questo dispositivo.",
     "deleted": "Eliminato.",
-    "wipe_ask": "Eliminare tutti gli elenchi salvati su questo dispositivo?"
+    "wipe_ask": "Eliminare tutti gli elenchi salvati su questo dispositivo?",
+    "ex_names": "Giulia,Marco,Sofia,Luca,Chiara,Matteo,Francesca,Davide,Elena,Andrea,Martina,Paolo"
    }
   }
  }

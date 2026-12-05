@@ -5,7 +5,8 @@ const fs = require('fs'), path = require('path');
 const mod = { exports: {} };
 new Function('module', fs.readFileSync(path.join(__dirname, '../tools/thumbnail-maker/tool.js'), 'utf8'))(mod);
 const T = mod.exports.Thumb;
-T.LIMIT = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/platform-limits.json'), 'utf8')).limits[0].max_bytes;
+T.LIMIT = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/platform-limits.json'), 'utf8')).limits[0].target_bytes;
+if (T.LIMIT !== 2000000) throw new Error('small-file target changed: ' + T.LIMIT);
 let ok = 0, bad = 0;
 function eq(a, b, name) { if (JSON.stringify(a) === JSON.stringify(b)) ok++; else { bad++; console.log('FAIL', name, '\n  got ', JSON.stringify(a), '\n  want', JSON.stringify(b)); } }
 const len = (s) => Array.from(s).length, seg = new Intl.Segmenter(undefined, { granularity: 'word' });

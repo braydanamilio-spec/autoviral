@@ -39,12 +39,15 @@ const after = d => new Date(Date.parse(models.updated) + d * day).toISOString().
 const fresh = py(['--today', after(1)]);
 ok('check_data: no hard warning when recent', !/STALE>90d/.test(fresh), fresh);
 const old = py(['--today', after(200)]);
-fs.readdirSync(path.join(ROOT, 'data')).filter(f => f.endsWith('.json') && f !== 'platform-limits.json')
+fs.readdirSync(path.join(ROOT, 'data')).filter(f => f.endsWith('.json'))
   .forEach(f => ok('check_data: 90-day line for ' + f, old.includes('STALE>90d ' + f + ' ')));
 ok('check_data: --max-age wording kept for CI', /verified \d+ days ago \(limit 14\)/.test(py(['--today', after(20), '--max-age', '14'])));
-ok('check_data: unrecorded date reported', /UNVERIFIED platform-limits\.json/.test(fresh));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fr-'));
 fs.cpSync(path.join(ROOT, 'data'), tmp, { recursive: true });
+const pl = JSON.parse(fs.readFileSync(path.join(tmp, 'platform-limits.json'), 'utf8'));
+pl.limits[0].verified = null;
+fs.writeFileSync(path.join(tmp, 'platform-limits.json'), JSON.stringify(pl));
+ok('check_data: unrecorded date reported', /UNVERIFIED platform-limits\.json/.test(py(['--data-dir', tmp])));
 fs.writeFileSync(path.join(tmp, 'new.json'), '{"x":1}');
 let code = 0; try { py(['--data-dir', tmp]); } catch (e) { code = e.status; }
 ok('check_data: a data file without any date is an error', code === 1);
