@@ -5,7 +5,7 @@ seo_title: توحيد مستوى صوت الفيديو (LUFS) مجانًا
 description: ما معنى LUFS، وأي الأهداف منشورة فعلًا، وكيف تقيس صوت فيديوك وتوحّد مستواه مجانًا باستخدام FFmpeg أو Audacity مع التحقق من النتيجة.
 order: 212
 category: workflows
-tags: LUFS|مستوى الصوت|فيديو
+tags: LUFS|الصوت|فيديو
 tagkeys: loudness|audio|video
 flow: قِس>اختر هدفًا>افحص القمم>وحّد المستوى>قِس مجددًا
 glance: التكلفة=أدوات مجانية|الوحدة=LUFS (integrated)|راقب=true peak ومعدل العينات

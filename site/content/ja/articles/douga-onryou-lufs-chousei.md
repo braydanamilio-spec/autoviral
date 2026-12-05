@@ -5,7 +5,7 @@ seo_title: 動画の音量を無料でノーマライズする（LUFS）
 description: LUFSの意味、実際に公開されている目標値、そしてFFmpegやAudacityで動画の音を無料で測定してノーマライズする方法を解説します。
 order: 212
 category: workflows
-tags: LUFS|音量|動画
+tags: LUFS|音声|動画
 tagkeys: loudness|audio|video
 flow: 測定>目標を選ぶ>ピークを確認>ノーマライズ>もう一度測定
 glance: 費用=無料ツール|単位=LUFS（インテグレーテッド）|注意=トゥルーピークとサンプルレート

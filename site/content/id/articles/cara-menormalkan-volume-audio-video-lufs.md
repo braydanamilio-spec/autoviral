@@ -5,7 +5,7 @@ seo_title: Normalisasi Volume Audio Video (LUFS) Gratis
 description: Arti LUFS, target mana yang benar-benar dipublikasikan, serta cara mengukur dan menormalkan suara video Anda secara gratis dengan FFmpeg atau Audacity.
 order: 212
 category: workflows
-tags: LUFS|volume audio|video
+tags: LUFS|audio|video
 tagkeys: loudness|audio|video
 flow: Ukur>Pilih target>Periksa puncak>Normalkan>Ukur lagi
 glance: Biaya=alat gratis|Satuan=LUFS (integrated)|Awasi=true peak dan sample rate

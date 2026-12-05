@@ -5,7 +5,7 @@ seo_title: ปรับความดังเสียงวิดีโอ (L
 description: LUFS คืออะไร เป้าหมายใดมีการเผยแพร่จริง และวิธีวัดกับปรับระดับเสียงวิดีโอของคุณให้ได้มาตรฐานฟรีด้วย FFmpeg หรือ Audacity แบบทีละขั้นตอน
 order: 212
 category: workflows
-tags: LUFS|ความดังเสียง|วิดีโอ
+tags: LUFS|เสียง|วิดีโอ
 tagkeys: loudness|audio|video
 flow: วัด>เลือกเป้าหมาย>ตรวจ peak>ปรับระดับ>วัดซ้ำ
 glance: ค่าใช้จ่าย=เครื่องมือฟรี|หน่วย=LUFS (integrated)|สิ่งที่ต้องดู=true peak และ sample rate

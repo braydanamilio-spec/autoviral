@@ -5,7 +5,7 @@ seo_title: 영상 음량 무료 노멀라이즈 (LUFS)
 description: LUFS의 뜻, 실제로 공개된 목표값, 그리고 FFmpeg나 Audacity로 영상 소리를 무료로 측정하고 노멀라이즈하는 방법을 알려 드려요.
 order: 212
 category: workflows
-tags: LUFS|음량|영상
+tags: LUFS|오디오|영상
 tagkeys: loudness|audio|video
 flow: 측정>목표 선택>피크 확인>노멀라이즈>다시 측정
 glance: 비용=무료 도구|단위=LUFS(통합)|주의=트루 피크와 샘플레이트

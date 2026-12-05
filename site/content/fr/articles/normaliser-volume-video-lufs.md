@@ -5,7 +5,7 @@ seo_title: Normaliser le volume d'une vidéo (LUFS) gratuitement
 description: Ce que signifie LUFS, quelles cibles sont réellement publiées et comment mesurer et normaliser gratuitement le son de ta vidéo avec FFmpeg ou Audacity.
 order: 212
 category: workflows
-tags: LUFS|volume sonore|vidéo
+tags: LUFS|audio|vidéo
 tagkeys: loudness|audio|video
 flow: Mesurer>Choisir une cible>Vérifier les crêtes>Normaliser>Mesurer à nouveau
 glance: Coût=outils gratuits|Unité=LUFS (intégré)|À surveiller=crête vraie et fréquence d'échantillonnage

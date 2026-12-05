@@ -5,7 +5,7 @@ seo_title: Video Sesini Ücretsiz Normalize Etme (LUFS)
 description: LUFS ne demek, hangi hedefler gerçekten yayımlanmış ve videonuzun sesini FFmpeg veya Audacity ile ücretsiz nasıl ölçüp normalize edersiniz.
 order: 212
 category: workflows
-tags: LUFS|ses yüksekliği|video
+tags: LUFS|ses|video
 tagkeys: loudness|audio|video
 flow: Ölçün>Hedef seçin>Tepeleri kontrol edin>Normalize edin>Yeniden ölçün
 glance: Maliyet=ücretsiz araçlar|Birim=LUFS (entegre)|Dikkat=gerçek tepe ve örnekleme hızı

@@ -5,7 +5,7 @@ seo_title: Video-Lautheit (LUFS) kostenlos normalisieren
 description: Was LUFS bedeutet, welche Zielwerte wirklich veröffentlicht sind und wie du den Ton deines Videos kostenlos mit FFmpeg oder Audacity normalisierst.
 order: 212
 category: workflows
-tags: LUFS|Lautheit|Video
+tags: LUFS|Audio|Video
 tagkeys: loudness|audio|video
 flow: Messen>Ziel wählen>Spitzen prüfen>Normalisieren>Erneut messen
 glance: Kosten=kostenlose Werkzeuge|Einheit=LUFS (integriert)|Achte auf=True Peak und Abtastrate

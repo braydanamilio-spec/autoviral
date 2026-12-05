@@ -5,7 +5,7 @@ seo_title: वीडियो ऑडियो LUFS मुफ़्त में 
 description: LUFS का मतलब, कौन से targets सच में प्रकाशित हैं, और FFmpeg या Audacity से अपने वीडियो की आवाज़ मुफ़्त में कैसे मापें और normalize करें।
 order: 212
 category: workflows
-tags: LUFS|ऑडियो loudness|वीडियो
+tags: LUFS|ऑडियो|वीडियो
 tagkeys: loudness|audio|video
 flow: मापें>Target चुनें>Peaks जाँचें>Normalize करें>दोबारा मापें
 glance: लागत=मुफ़्त टूल|इकाई=LUFS (integrated)|ध्यान रखें=true peak और sample rate
