@@ -1,0 +1,97 @@
+{
+ "id": "rag.en",
+ "title": "RAG from zero: let AI read your 2,000 pages of documents (with real math)",
+ "duration": 332.04,
+ "chapters": [
+  {
+   "t": 0.0,
+   "title": "Intro",
+   "end": 12.5
+  },
+  {
+   "t": 12.5,
+   "title": "Why AI doesn't know your documents",
+   "end": 54.3
+  },
+  {
+   "t": 54.3,
+   "title": "The RAG pipeline step by step",
+   "end": 112.0
+  },
+  {
+   "t": 112.0,
+   "title": "Worked case: a 2,000 page handbook",
+   "end": 173.7
+  },
+  {
+   "t": 173.7,
+   "title": "Deep dive: why search misses",
+   "end": 243.5
+  },
+  {
+   "t": 243.5,
+   "title": "Common RAG mistakes",
+   "end": 289.2
+  },
+  {
+   "t": 289.2,
+   "title": "Recap and next step",
+   "end": 332.0
+  }
+ ],
+ "stills": [
+  {
+   "file": "still-1.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 32.5,
+   "alt": "Frame from the video: Ask directly vs use RAG: Ask directly / With RAG",
+   "caption": "Why AI doesn't know your documents (0:32 in the video)"
+  },
+  {
+   "file": "still-2.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 64.8,
+   "alt": "Frame from the video: RAG in 4 steps: Split documents → Embed as vectors → Find closest chunks → Paste into the prompt",
+   "caption": "The RAG pipeline step by step (1:05 in the video)"
+  },
+  {
+   "file": "still-3.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 161.7,
+   "alt": "Frame from the video: What you send per question: Send everything / RAG, 20 chunks",
+   "caption": "Worked case: a 2,000 page handbook (2:42 in the video)"
+  },
+  {
+   "file": "still-4.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 229.5,
+   "alt": "Frame from the video: Should you rerank?: No reranking / Rerank",
+   "caption": "Deep dive: why search misses (3:49 in the video)"
+  },
+  {
+   "file": "still-5.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 262.9,
+   "alt": "Frame from the video: Fine-tuning vs RAG: Fine-tuning / RAG",
+   "caption": "Common RAG mistakes (4:23 in the video)"
+  },
+  {
+   "file": "still-6.webp",
+   "w": 1280,
+   "h": 720,
+   "t": 299.6,
+   "alt": "Frame from the video: RAG in one picture: Chunk by a few hundred → Embed + BM25 → Rerank to top 20 → Prompt with sources",
+   "caption": "Recap and next step (5:00 in the video)"
+  }
+ ],
+ "poster": "poster.webp",
+ "og": "thumb.jpg",
+ "youtube_id": "",
+ "upload_date": "",
+ "hreflang": "en"
+}

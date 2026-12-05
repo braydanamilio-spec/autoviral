@@ -1,0 +1,99 @@
+{
+ "id": "rag.en",
+ "slug": "rag",
+ "lang": "en",
+ "site_lang": "en",
+ "created": "2026-12-05T05:20:21Z",
+ "social": {},
+ "url_slug": "rag-from-zero-let-ai-read-your-2",
+ "article_id": "video-rag",
+ "post_url": "/guides/rag-from-zero-let-ai-read-your-2/",
+ "run_id": 47480882764,
+ "qc": {
+  "post": {
+   "score": 98.5,
+   "pass": true,
+   "critical": 0,
+   "incomplete": false
+  }
+ },
+ "qc_ok": true,
+ "example": false,
+ "words": 2077,
+ "notes": [
+  "no expert_md in brief: the expert layer is only the numbers table (editor should add one)",
+  "takeaways derived from on-screen text (editor may rewrite)",
+  "FAQ partly auto-generated from compare scenes (editor should check)"
+ ],
+ "links": [
+  {
+   "url": "https://arxiv.org/abs/2005.11401",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2005.11401",
+   "title": "[2005.11401] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "verified": "2026-12-05"
+  },
+  {
+   "url": "https://www.anthropic.com/news/contextual-retrieval",
+   "ok": true,
+   "status": 200,
+   "final": "https://www.anthropic.com/research/contextual-retrieval",
+   "title": "Contextual retrieval in AI systems \\ Anthropic",
+   "verified": "2026-12-05"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/embeddings",
+   "ok": true,
+   "status": 200,
+   "final": "https://developers.openai.com/api/docs/guides/embeddings",
+   "title": "Vector embeddings | OpenAI API",
+   "verified": "2026-12-05"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "ok": true,
+   "status": 200,
+   "final": "https://arxiv.org/abs/2307.03172",
+   "title": "[2307.03172] Lost in the Middle: How Language Models Use Long Contexts",
+   "verified": "2026-12-05"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "title": "Reduce hallucinations - Claude Platform Docs",
+   "verified": "2026-12-05"
+  },
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "ok": false,
+   "status": null,
+   "final": null,
+   "title": "",
+   "verified": "2026-12-05",
+   "why": "not https / host not in allowlist"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "ok": true,
+   "status": 200,
+   "final": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "title": "Context windows - Claude Platform Docs",
+   "verified": "2026-12-05"
+  }
+ ],
+ "stills": 6,
+ "align_match": 1.0,
+ "overlay_scenes": 0,
+ "history": [
+  {
+   "at": "2026-12-05T05:20:21Z",
+   "state": "draft_post",
+   "note": "built from run 47480882764"
+  }
+ ],
+ "state": "draft_post",
+ "updated": "2026-12-05T05:20:21Z"
+}

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T02:14:56Z",
+ "updated": "2026-12-05T05:20:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -250,7 +250,7 @@
    "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47463640138",
    "artifact": "long-rag-en",
    "drafted_at": "2026-12-05T02:14:56Z",
-   "updated": "2026-12-05T02:14:56Z",
+   "updated": "2026-12-05T05:20:21Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -264,6 +264,16 @@
      "run_id": "47463640138",
      "updated": "2026-12-05T02:14:56Z"
     }
+   },
+   "post": {
+    "state": "draft_post",
+    "path": "pipeline/data/posts/rag.en",
+    "url": "/guides/rag-from-zero-let-ai-read-your-2/",
+    "words": 2077,
+    "links_ok": 6,
+    "links_dropped": 1,
+    "example": false,
+    "updated": "2026-12-05T05:20:21Z"
    }
   },
   {
