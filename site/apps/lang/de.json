@@ -277,7 +277,7 @@
     "k_month": "Pro Monat (30 Tage)",
     "k_save": "Ersparnis durch Caching",
     "k_ctx": "Kontext im letzten Schritt (Token)",
-    "detail": "{n} Schritte · {ti} Input- + {to} Output-Token · ohne Cache {no}, mit Cache {yes}",
+    "detail": "Schritte: {n} · {ti} Input- + {to} Output-Token · ohne Cache {no}, mit Cache {yes}",
     "w_ctx": "Der letzte Schritt braucht mehr als das Kontextfenster dieses Modells ({c} Token): Der Lauf würde scheitern oder müsste gekürzt werden.",
     "w_long": "Einige Schritte liegen über {o} Prompt-Token, dort gilt der Preis für langen Kontext.",
     "w_min": "System-Prompt + Aufgabe liegen unter der Mindestlänge fürs Caching ({m} Token), der erste Teil wird also eventuell nicht gecacht.",

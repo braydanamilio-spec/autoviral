@@ -277,7 +277,7 @@
     "k_month": "Par mois (30 jours)",
     "k_save": "Économisé grâce au cache",
     "k_ctx": "Contexte à la dernière étape (tokens)",
-    "detail": "{n} étapes · {ti} tokens en entrée + {to} en sortie · sans cache {no}, avec cache {yes}",
+    "detail": "Étapes: {n} · {ti} tokens en entrée + {to} en sortie · sans cache {no}, avec cache {yes}",
     "w_ctx": "La dernière étape dépasse la fenêtre de contexte de {c} tokens de ce modèle : l'exécution échouerait ou devrait être raccourcie.",
     "w_long": "Certaines étapes dépassent {o} tokens de prompt : le prix pour contexte long s'y applique.",
     "w_min": "Prompt système + tâche sont sous la longueur minimale que le modèle peut mettre en cache ({m} tokens) : la première partie risque de ne pas être mise en cache.",

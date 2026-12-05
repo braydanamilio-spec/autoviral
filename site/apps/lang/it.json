@@ -277,7 +277,7 @@
     "k_month": "Al mese (30 giorni)",
     "k_save": "Risparmio con la cache",
     "k_ctx": "Contesto all'ultimo passo (token)",
-    "detail": "{n} passi · {ti} token di input + {to} di output · senza cache {no}, con cache {yes}",
+    "detail": "Passi: {n} · {ti} token di input + {to} di output · senza cache {no}, con cache {yes}",
     "w_ctx": "L'ultimo passo supera la finestra di contesto di {c} token di questo modello: l'esecuzione fallirebbe o andrebbe accorciata.",
     "w_long": "Alcuni passi superano {o} token di prompt, quindi per loro vale il prezzo per contesti lunghi.",
     "w_min": "Prompt di sistema + compito sono sotto la lunghezza minima memorizzabile del modello ({m} token), quindi la parte iniziale potrebbe non finire in cache.",

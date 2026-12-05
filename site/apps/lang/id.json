@@ -277,7 +277,7 @@
     "k_month": "Per bulan (30 hari)",
     "k_save": "Hemat berkat cache",
     "k_ctx": "Konteks di langkah terakhir (token)",
-    "detail": "{n} langkah · {ti} token input + {to} token output · tanpa cache {no}, dengan cache {yes}",
+    "detail": "Langkah: {n} · {ti} token input + {to} token output · tanpa cache {no}, dengan cache {yes}",
     "w_ctx": "Langkah terakhir butuh lebih dari jendela konteks model ini ({c} token): agen akan gagal atau harus dipangkas.",
     "w_long": "Beberapa langkah melebihi {o} token prompt, jadi harga konteks panjang berlaku untuk langkah tersebut.",
     "w_min": "Prompt sistem + tugas di bawah batas minimum cache model ({m} token), jadi bagian awal mungkin tidak masuk cache.",

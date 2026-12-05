@@ -92,7 +92,7 @@ function fill(){var c=clips[cur];el.start.value=+c.s.toFixed(2);el.end.value=+c.
 function select(i){stopPlay();cur=i;fill();list();v.currentTime=clips[i].s;draw()}
 el.add.addEventListener('click',function(){if(clips.length>=20){say('e_max');return}var s=v.currentTime<dur-.2?v.currentTime:0;clips.push(newClip(s,Math.min(dur,s+30)));select(clips.length-1)});
 el.del.addEventListener('click',function(){if(clips.length<2)return;clips.splice(cur,1);select(Math.max(0,cur-1))});
-function times(){var c=clips[cur],s=parseFloat(el.start.value),e=parseFloat(el.end.value),r=C.range(s,e,dur);if(!r){say('e_range');fill();return}c.s=r.s;c.e=r.e;say();fill();list();draw()}
+function times(){var c=clips[cur],s=parseFloat(el.start.value),e=parseFloat(el.end.value),r=C.range(s,e,dur);document.getElementById('rng').textContent=r?'':T('e_range');if(!r){fill();return}c.s=r.s;c.e=r.e;say();fill();list();draw()}
 el.start.addEventListener('change',function(){times();v.currentTime=clips[cur].s});el.end.addEventListener('change',times);
 el.setS.addEventListener('click',function(){el.start.value=v.currentTime.toFixed(2);times()});
 el.setE.addEventListener('click',function(){el.end.value=v.currentTime.toFixed(2);times()});

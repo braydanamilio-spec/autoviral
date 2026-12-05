@@ -277,7 +277,7 @@
     "k_month": "Por mes (30 días)",
     "k_save": "Ahorro por la caché",
     "k_ctx": "Contexto en el último paso (tokens)",
-    "detail": "{n} pasos · {ti} tokens de entrada + {to} de salida · sin caché {no}, con caché {yes}",
+    "detail": "Pasos: {n} · {ti} tokens de entrada + {to} de salida · sin caché {no}, con caché {yes}",
     "w_ctx": "El último paso necesita más que la ventana de contexto de {c} tokens de este modelo: la ejecución fallaría o habría que recortarla.",
     "w_long": "Algunos pasos superan los {o} tokens de prompt, así que se les aplica el precio de contexto largo.",
     "w_min": "El prompt de sistema + la tarea no llegan al tamaño mínimo que el modelo puede guardar en caché ({m} tokens), así que puede que la primera parte no se guarde.",

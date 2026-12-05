@@ -398,6 +398,12 @@ TESTS['thumbnail-maker'] = async (page) => {
       throw new Error('example did not load: ' + await page.textContent('#msg'));
     });
     if (await page.locator('#clips li').count() !== 2) throw new Error('expected 2 clips');
+    const end0 = await page.inputValue('#end');
+    await page.fill('#start', '999'); await page.dispatchEvent('#start', 'change');
+    if (!(await page.textContent('#rng')).trim()) throw new Error('start after end: no message');
+    if (await page.inputValue('#end') !== end0) throw new Error('rejected range changed the end');
+    await page.fill('#start', '0'); await page.dispatchEvent('#start', 'change');
+    if ((await page.textContent('#rng')).trim()) throw new Error('range message stayed');
     await page.selectOption('#res', '720');
     await page.click('#expAll');
     await page.waitForFunction(() => document.querySelectorAll('#out a[download]').length === 2 && !document.querySelector('#ed').disabled, null, { timeout: 90000 }).catch(async () => {
