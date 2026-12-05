@@ -175,7 +175,7 @@ $('#full').addEventListener('click',function(){if(!result)return;back=this;stage
  if(!fsReq){no();return}try{var p=fsReq.call(stage);if(p&&p.catch)p.catch(no)}catch(e){no()}});
 $('#stageClose').addEventListener('click',close);
 stage.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')close();else if(e.key==='Tab'){e.preventDefault();$('#stageClose').focus()}});
-['fullscreenchange','webkitfullscreenchange'].forEach(function(t){var was=false;document.addEventListener(t,function(){if(fsEl()===stage)was=true;else if(was){was=false;close()}})});
+['fullscreenchange','webkitfullscreenchange'].forEach(function(t){var was=false;document.addEventListener(t,function(){if(fsEl()===stage){was=true;if(stage.hidden){var x=document.exitFullscreen||document.webkitExitFullscreen;try{var p=x.call(document);if(p&&p.catch)p.catch(function(){})}catch(e){}}}else if(was){was=false;close()}})});
 /* --- saved lists (only on request) --- */
 var saved=$('#saved'),lname=$('#lname');
 function paintSaved(sel){var o=load(LS),k=Object.keys(o).sort();saved.textContent='';var f=el('option',K.t(k.length?'saved_pick':'saved_none'));f.value='';saved.appendChild(f);k.forEach(function(n){var op=el('option',n);op.value=n;saved.appendChild(op)});saved.value=sel||'';$('#del').disabled=!saved.value;$('#wipe').disabled=!k.length}
