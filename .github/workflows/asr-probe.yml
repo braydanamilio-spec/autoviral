@@ -1,0 +1,27 @@
+name: asr-probe
+# Diagnosis only (free, public runner, no secrets, nothing stored or published): is a high ASR CER the voice or the listener?
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/asr_probe.py', '.github/workflows/asr-probe.yml']
+permissions: { contents: read }
+concurrency: { group: asr-probe, cancel-in-progress: false }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/huggingface\npiper_models", key: asr-probe-hi-v1 }
+      - uses: ./.github/actions/apt
+        with: { pkgs: "ffmpeg espeak-ng" }
+      - name: Install
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q kokoro soundfile numpy pillow faster-whisper piper-tts supertonic
+      - name: Voices x listeners
+        run: python3 scripts/asr_probe.py render/long/context-windows.hi.json 12
