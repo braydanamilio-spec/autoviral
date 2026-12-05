@@ -38,6 +38,8 @@
   {"id": "thumbnail-maker", "cat": "video", "icon": "layout-dashboard", "tags": ["thumbnail", "youtube", "shorts", "image"], "status": "new", "rank": 24, "added": "2026-12-05", "est": 10, "offline": true, "signup": false, "next": ["image-compressor", "background-remover"]},
   {"id": "vertical-clipper", "cat": "video", "icon": "clapperboard", "tags": ["video", "clips", "9:16", "captions", "srt"], "status": "new", "rank": 24, "added": "2026-12-05", "est": 20, "offline": true, "signup": false, "next": ["subtitle-studio", "speech-to-text"]},
   {"id": "video-checker", "cat": "video", "icon": "clapperboard", "tags": ["video", "loudness", "lufs", "black frames", "safe area"], "status": "new", "rank": 33, "added": "2026-12-05", "est": 15, "offline": true, "signup": false, "next": ["subtitle-studio", "script-to-video-studio"]},
-  {"id": "audiogram-maker", "cat": "video", "icon": "mic", "tags": ["audiogram", "audio", "waveform", "captions", "podcast"], "status": "new", "rank": 31, "added": "2026-12-05", "est": 20, "offline": true, "signup": false, "next": ["vertical-clipper", "subtitle-studio", "speech-to-text"]}
+  {"id": "audiogram-maker", "cat": "video", "icon": "mic", "tags": ["audiogram", "audio", "waveform", "captions", "podcast"], "status": "new", "rank": 31, "added": "2026-12-05", "est": 20, "offline": true, "signup": false, "next": ["vertical-clipper", "subtitle-studio", "speech-to-text"]},
+  {"id": "worksheet-maker", "cat": "create", "icon": "file-text", "tags": ["lesson plan", "worksheet", "teacher", "docx", "print"], "status": "new", "rank": 40, "added": "2026-12-05", "est": 10, "offline": true, "signup": false, "next": ["pdf-toolkit", "qr-code"]},
+  {"id": "name-picker", "cat": "create", "icon": "list", "tags": ["names", "random", "groups", "classroom", "seating"], "status": "new", "rank": 34, "added": "2026-12-05", "est": 10, "offline": true, "signup": false, "next": ["qr-code", "pdf-toolkit"]}
  ]
 }

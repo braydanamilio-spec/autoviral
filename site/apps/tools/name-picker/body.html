@@ -1,0 +1,33 @@
+<style>#np [hidden],#stage[hidden]{display:none!important}#msg[data-bad="1"]{color:var(--bad);font-weight:600}#out{overflow-wrap:anywhere}
+.npg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.npc{border:1px solid var(--bd);border-radius:var(--r);padding:8px 14px;background:var(--inp)}.npc h4{margin:0 0 4px;color:var(--acc)}.npc ul{margin:0;padding-inline-start:18px}
+.nppick{list-style:none;padding:0;text-align:center;font-size:1.8rem;font-weight:800}.nproll{text-align:center;font-size:1.8rem;font-weight:800;color:var(--muted)}.npfront{text-align:center;border-bottom:3px solid var(--acc);color:var(--muted)}main.wrap .npseats td,.npseats td{border:1px solid var(--bd);text-align:center;min-width:90px}
+#stage{position:fixed;inset:0;z-index:1000;background:var(--bg);color:var(--text);overflow:auto;padding:16px 16px 40px;font-size:clamp(1.1rem,2.6vw,2rem);overflow-wrap:anywhere}#stage .nppick{font-size:clamp(2rem,9vw,6rem)}#stage h3{text-align:center;font-size:1.4em}#stage h4{font-size:1em}#stage table{font-size:1em}</style>
+<section class="card tool" id="np">
+ <h2 class="sr">{{h1}}</h2>
+ <p class="note" id="unsup" role="alert" hidden></p>
+ <label for="names">{{f_names}}</label>
+ <textarea id="names" rows="8" spellcheck="false" autocomplete="off" placeholder="{{ph_names}}"></textarea>
+ <p class="small" id="count" role="status"></p>
+ <label for="file">{{f_file}}</label><input id="file" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv">
+ <div class="grid g2" id="csvopt" hidden><div><label for="col">{{f_col}}</label><select id="col"></select></div><div><label><input id="head" type="checkbox"> {{f_head}}</label></div></div>
+ <details><summary>{{saved_h}}</summary>
+  <div class="grid g2"><div><label for="saved">{{f_saved}}</label><select id="saved"></select></div><div><label for="lname">{{f_lname}}</label><input id="lname" type="text" maxlength="60" autocomplete="off"></div></div>
+  <div class="row"><button class="btn sm" id="save" type="button">{{save}}</button><button class="btn sm" id="del" type="button">{{del}}</button><button class="btn sm" id="wipe" type="button">{{wipe}}</button><button class="btn sm" id="clear" type="button">{{clear}}</button></div>
+  <p class="small">{{saved_note}}</p>
+ </details>
+ <label for="mode">{{f_mode}}</label><select id="mode"><option value="pick">{{m_pick}}</option><option value="groups">{{m_groups}}</option><option value="order">{{m_order}}</option><option value="seats">{{m_seats}}</option></select>
+ <div id="o_pick" class="grid g2"><div><label for="howmany">{{f_howmany}}</label><input id="howmany" type="number" min="1" max="2000" value="1" inputmode="numeric"></div><div><label><input id="repeats" type="checkbox"> {{f_repeats}}</label></div></div>
+ <div id="o_groups" hidden>
+  <div class="grid g2"><div><label for="gby">{{f_gby}}</label><select id="gby"><option value="count">{{by_count}}</option><option value="size">{{by_size}}</option></select></div><div><label for="gval">{{f_gval}}</label><input id="gval" type="number" min="1" max="2000" value="3" inputmode="numeric"></div></div>
+  <details id="pairbox"><summary>{{pairs_h}}</summary><label for="pairs">{{f_pairs}}</label><textarea id="pairs" rows="3" spellcheck="false" autocomplete="off"></textarea></details>
+ </div>
+ <div id="o_order" hidden><p class="small">{{order_note}}</p></div>
+ <div id="o_seats" hidden><label for="cols">{{f_cols}}</label><input id="cols" type="number" min="1" max="12" value="5" inputmode="numeric"><p class="small">{{seats_note}}</p></div>
+ <div class="row"><button class="btn primary" id="go" type="button">{{go_pick}}</button><button class="btn" id="reset" type="button">{{reset}}</button></div>
+ <p class="small" id="msg" role="status" aria-live="polite"></p>
+ <div id="out" aria-live="polite"></div>
+ <div class="row"><button class="btn" id="full" type="button" disabled>{{full}}</button><button class="btn" id="txtb" type="button" disabled>{{dl}} TXT</button><button class="btn" id="csvb" type="button" disabled>{{dl}} CSV</button><button class="btn" id="pngb" type="button" disabled>{{dl}} PNG</button></div>
+ <div id="stage" role="dialog" aria-modal="true" aria-label="{{full}}" hidden><div class="row"><button class="btn primary" id="stageClose" type="button">{{close}}</button><span class="small" id="stageNote" role="status"></span></div><div id="stageBody"></div></div>
+ <p class="note">{{limits}}</p>
+ <p class="note">{{privacy}}</p>
+</section>

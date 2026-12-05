@@ -1,0 +1,60 @@
+<section class="card tool" id="ws">
+ <style>
+ #ws .wsbar{margin:8px 0}#ws textarea{min-height:80px;font-family:inherit;font-size:1rem}
+ #ws .wsi{border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px;margin:10px 0}
+ #ws .wsi legend{font-weight:700;padding:0 6px}
+ .wspage{background:#fff;color:#000;border:1px solid var(--bd);border-radius:8px;padding:18px;overflow-wrap:anywhere;font:15px/1.5 system-ui,sans-serif}
+ .wspage h2,.wspage h3,.wspage p,.wspage table{color:#000;margin:0 0 8px}
+ .wspage h2{font-size:1.5rem}.wspage h3{font-size:1.1rem;margin-top:14px;break-after:avoid}
+ .wspage p{white-space:pre-wrap}.wspage .in{padding-inline-start:24px}
+ .wspage .wl{height:2em;border-bottom:1px solid #555}
+ .wspage table{width:100%;border-collapse:collapse;table-layout:fixed}
+ .wspage td,.wspage th{border:1px solid #555;padding:5px 8px;text-align:start;vertical-align:top;color:#000;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+ .wspage tr{break-inside:avoid}.wspage .brk{break-before:page;border-top:2px dashed #888;padding-top:14px;margin-top:20px}
+ #wsprint{display:none}
+ @media print{
+  body.wsp{background:#fff!important;margin:0}
+  body.wsp>*{display:none!important}
+  body.wsp>#wsprint{display:block!important;border:0;border-radius:0;padding:0}
+  #wsprint .brk{border:0;margin:0;padding:0}
+ }
+ </style>
+ <h2 class="sr">{{h1}}</h2>
+ <div class="grid g3">
+  <div><label for="tpl">{{f_tpl}}</label><select id="tpl"><option value="">{{tpl_pick}}</option><option value="direct">{{tpl_direct}}</option><option value="inquiry">{{tpl_inquiry}}</option><option value="quiz">{{tpl_quiz}}</option></select></div>
+  <div><label for="file">{{f_import}}</label><input id="file" type="file" accept=".json,application/json"></div>
+ </div>
+ <p class="small" id="msg" role="status" aria-live="polite"></p>
+ <div class="grid g3">
+  <div><label for="title">{{f_title}}</label><input id="title" data-f="title" type="text" dir="auto"></div>
+  <div><label for="subject">{{f_subject}}</label><input id="subject" data-f="subject" type="text" dir="auto"></div>
+  <div><label for="grade">{{f_grade}}</label><input id="grade" data-f="grade" type="text" dir="auto"></div>
+  <div><label for="teacher">{{f_teacher}}</label><input id="teacher" data-f="teacher" type="text" dir="auto"></div>
+  <div><label for="date">{{f_date}}</label><input id="date" data-f="date" type="text" dir="auto"></div>
+ </div>
+ <div class="tabs" id="tabs"><button class="btn" type="button" data-tab="lesson" aria-pressed="true">{{tab_lesson}}</button><button class="btn" type="button" data-tab="sheet" aria-pressed="false">{{tab_sheet}}</button></div>
+ <div id="pLesson">
+  <label for="objectives">{{f_obj}}</label><textarea id="objectives" data-l="objectives" dir="auto"></textarea>
+  <label for="materials">{{f_mat}}</label><textarea id="materials" data-l="materials" dir="auto"></textarea>
+  <div id="steps"></div>
+  <div class="row"><button class="btn" type="button" id="addStep">{{add_step}}</button><span class="small" id="total"></span></div>
+  <label for="assessment">{{f_assess}}</label><textarea id="assessment" data-l="assessment" dir="auto"></textarea>
+  <label for="homework">{{f_hw}}</label><textarea id="homework" data-l="homework" dir="auto"></textarea>
+ </div>
+ <div id="pSheet" hidden>
+  <label for="instructions">{{f_instr}}</label><textarea id="instructions" data-f="instructions" dir="auto"></textarea>
+  <div id="blocks"></div>
+  <div class="row"><label for="btype" class="sr">{{f_qtype}}</label><select id="btype" style="width:auto"><option value="short">{{t_short}}</option><option value="mc">{{t_mc}}</option><option value="tf">{{t_tf}}</option><option value="match">{{t_match}}</option><option value="blank">{{t_blank}}</option></select><button class="btn" type="button" id="addBlock">{{add_q}}</button></div>
+ </div>
+ <div class="grid g3 wsbar">
+  <div><label for="paper">{{f_paper}}</label><select id="paper"><option value="a4">A4</option><option value="letter">Letter</option></select></div>
+  <div id="keyWrap" hidden><label for="key">{{f_key}}</label><select id="key"><option value="">{{key_none}}</option><option value="page">{{key_page}}</option></select></div>
+ </div>
+ <div class="row wsbar"><button class="btn primary" type="button" id="docx">{{b_docx}}</button><button class="btn" type="button" id="pdf">{{b_pdf}}</button><button class="btn" type="button" id="keyDocx" hidden>{{b_keydocx}}</button><button class="btn" type="button" id="json">{{b_json}}</button><button class="btn" type="button" id="clear">{{b_clear}}</button></div>
+ <p class="small" id="saved" role="status" aria-live="polite"></p>
+ <h3>{{preview}}</h3>
+ <p class="small" id="empty">{{empty}}</p>
+ <div class="wspage" id="prev"></div>
+ <p class="note">{{limits}}</p>
+ <p class="note">{{privacy}}</p>
+</section>

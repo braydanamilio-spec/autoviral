@@ -552,6 +552,95 @@ overrides('prompt-caching-calculator', 'in', '999', '#kNo');
 overrides('ai-model-price-compare', 'in', '999', '#rows');
 overrides('context-window-checker', 'ctx', '123', '#list');
 
+/* paste into site/apps/ci/smoke.mjs (before the ONCE list). Runs the one-click example through the real import flow,
+   downloads the DOCX and reads it back, checks the print view and that the draft survives a reload. */
+TESTS['worksheet-maker'] = async (page) => {
+  page.on('dialog', (d) => d.accept());
+  await page.click('[data-sample=file]');
+  await page.waitForSelector('#prev h2', { timeout: 15000 });
+  const title = await page.inputValue('#title');
+  const n = await page.locator('#blocks fieldset').count();
+  if (!title || n !== 5) throw new Error('example not loaded: ' + title + ' / ' + n);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#docx')]);
+  const buf = fs.readFileSync(await dl.path());
+  const zip = buf.toString('utf8');   // entries are stored uncompressed
+  if (!dl.suggestedFilename().endsWith('.docx') || buf.readUInt32LE(0) !== 0x04034b50 || !zip.includes('word/document.xml') || !zip.includes(title)) throw new Error('docx');
+  const bad = await page.evaluate((s) => s.split('<?xml').slice(1).filter((part) => {
+    const xml = ('<?xml' + part).split('PK\u0003\u0004')[0].split('PK\u0001\u0002')[0].replace(/>[^>]*$/, '>');
+    return new DOMParser().parseFromString(xml, 'application/xml').getElementsByTagName('parsererror').length;
+  }).length, zip);
+  if (bad) throw new Error(bad + ' XML parts do not parse');
+  // duplicate, move, delete
+  await page.click('[data-k=block][data-a=dup][data-i="0"]');
+  await page.click('[data-k=block][data-a=del][data-i="1"]');
+  await page.click('[data-k=block][data-a=down][data-i="0"]');
+  if ((await page.locator('#blocks fieldset').count()) !== 5) throw new Error('reorder');
+  // print view: only the document is visible
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.click('#pdf');
+  await page.emulateMedia({ media: 'print' });
+  const pr = await page.evaluate(() => ({ doc: getComputedStyle(document.querySelector('#wsprint')).display, main: getComputedStyle(document.querySelector('main')).display, text: document.querySelector('#wsprint').textContent }));
+  await page.emulateMedia({ media: 'screen' });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  if (pr.doc === 'none' || pr.main !== 'none' || !pr.text.includes(title)) throw new Error('print view ' + JSON.stringify([pr.doc, pr.main]));
+  // draft survives a reload, clear removes it, a broken file is reported
+  await page.waitForTimeout(500);
+  await page.reload();
+  if ((await page.inputValue('#title')) !== title) throw new Error('draft lost');
+  await page.click('#clear');
+  await page.reload();
+  if ((await page.inputValue('#title')) !== '' || !(await page.isDisabled('#docx'))) throw new Error('clear');
+  await page.setInputFiles('#file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('not json') });
+  await page.waitForFunction(() => document.querySelector('#msg').textContent.length > 0 && !document.querySelector('#msg').textContent.endsWith('…'));
+  if ((await page.inputValue('#title')) !== '') throw new Error('broken file changed the draft');
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (wide > 1) throw new Error('horizontal overflow ' + wide);
+  return 'example, docx (' + buf.length + ' B), print view, autosave, clear';
+};
+
+/* paste into site/apps/ci/smoke.mjs after the other TESTS */
+TESTS['name-picker'] = async (page) => {
+  const secure = await page.evaluate(() => !!(window.crypto && crypto.getRandomValues));
+  if (!secure) {
+    if (!(await page.isVisible('#unsup')) || !(await page.isDisabled('#go'))) throw new Error('no unsupported message');
+    return 'no crypto.getRandomValues: message shown, button disabled';
+  }
+  await page.click('[data-sample="file"]');   // real flow: CSV import, then groups with two keep-apart pairs
+  await page.waitForSelector('#out[data-done="groups"]', { timeout: 15000 });
+  const groups = await page.$$eval('#out .npc', (g) => g.map((c) => [...c.querySelectorAll('li')].map((li) => li.textContent)));
+  if (groups.length !== 3 || groups.some((g) => g.length !== 4) || new Set(groups.flat()).size !== 12) throw new Error('bad groups ' + JSON.stringify(groups));
+  for (const [a, b] of [['Alex', 'Binh'], ['Carla', 'Diego']]) if (groups.some((g) => g.includes(a) && g.includes(b))) throw new Error('pair together ' + a + ' ' + b);
+  const save = async (sel) => {
+    const [d] = await Promise.all([page.waitForEvent('download'), page.click(sel)]);
+    return { name: d.suggestedFilename(), data: fs.readFileSync(await d.path()) };
+  };
+  const txt = await save('#txtb'), csv = await save('#csvb'), png = await save('#pngb');
+  if (txt.name !== 'names-groups.txt' || txt.data.toString('utf8').split('\n').filter((l) => l.startsWith('- ')).length !== 12) throw new Error('bad txt');
+  const lines = csv.data.toString('utf8').replace(/^\ufeff/, '').trim().split('\r\n');
+  if (lines.length !== 13 || !lines.every((l) => /^"[^"]*","[^"]*"$/.test(l))) throw new Error('bad csv ' + lines.length);
+  if (png.data.subarray(1, 4).toString() !== 'PNG' || png.data.readUInt32BE(16) < 700) throw new Error('bad png');
+  await page.click('#full');
+  if (!(await page.isVisible('#stage')) || (await page.locator('#stage .npc').count()) !== 3) throw new Error('presentation view missing');
+  await page.click('#stageClose');
+  await page.waitForSelector('#stage', { state: 'hidden' });
+  // a request that cannot be met is called impossible
+  await page.fill('#pairs', 'Alex | Binh\nAlex | Carla\nBinh | Carla');
+  await page.fill('#gval', '2');
+  await page.click('#go');
+  if ((await page.getAttribute('#msg', 'data-bad')) !== '1' || (await page.locator('#out .npc').count())) throw new Error('impossible pairs not reported');
+  // picking without repeats runs through the whole list exactly once (reduced motion: no animation)
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.selectOption('#mode', 'pick');
+  await page.fill('#howmany', '7');
+  await page.click('#go');
+  const first = await page.locator('#out li').allTextContents();
+  await page.click('#go');
+  const second = await page.locator('#out li').allTextContents();
+  if (first.length !== 7 || second.length !== 5 || new Set([...first, ...second]).size !== 12) throw new Error('repeats in pick');
+  if (await page.evaluate(() => Object.keys(localStorage).some((k) => /Diego/.test(localStorage.getItem(k))))) throw new Error('names stored without Save');
+  return '3 groups of 4, pairs apart, TXT/CSV/PNG, presentation, impossible case, no-repeat picks';
+};
+
 const ONCE = ['script-to-video-studio', 'background-remover', 'image-to-text', 'speech-to-text'];
 const PAGES = { en: '', vi: '/vi', ar: '/ar' };
 
