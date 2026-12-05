@@ -11,7 +11,8 @@ value: Mô phỏng chạy được do chúng tôi viết: tính xác suất 5 l�
 verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
-sources: Holtzman et al.: The Curious Case of Neural Text Degeneration|https://arxiv.org/abs/1904.09751;;OpenAI API reference: Chat|https://developers.openai.com/api/reference/resources/chat;;Anthropic API: Messages|https://platform.claude.com/docs/en/api/messages;;OpenAI: Reasoning models|https://developers.openai.com/api/docs/guides/reasoning;;Anthropic: Extended thinking (legacy)|https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+sources: Holtzman et al.: The Curious Case of Neural Text Degeneration|https://arxiv.org/abs/1904.09751;;OpenAI API reference: Chat|https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create;;Anthropic API: Messages|https://platform.claude.com/docs/en/api/messages/create;;OpenAI: Reasoning models|https://developers.openai.com/api/docs/guides/reasoning;;Anthropic: Extended thinking (legacy)|https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+ai_review: 893996d30dd102d4 2026-12-05 AI reviewer (not the author)
 ---
 
 ```
@@ -42,16 +43,16 @@ Bạn cần một khu thử nghiệm (playground) hoặc quyền gọi API, mộ
 | Một biến số | Mỗi vòng chỉ đổi đúng một nút |
 | Bảng kết quả | Bảng trống ở phần đọc kết quả |
 
-Hãy chốt prompt trước. Chỉ dẫn mơ hồ gây ra câu trả lời tệ nhiều hơn hẳn việc temperature sai, nên dọn prompt bằng bài [viết prompt tốt hơn](@guide:prompts) rồi mới thử nút nào. Xem tài liệu nhà cung cấp để biết khoảng giá trị và mặc định của từng nút. Đừng chép con số từ bài hướng dẫn viết cho mô hình khác.
+Hãy chốt prompt trước. Chỉnh temperature không cứu được một chỉ dẫn mơ hồ, nên dọn prompt bằng bài [viết prompt tốt hơn](@guide:prompts) rồi mới thử nút nào. Xem tài liệu nhà cung cấp để biết khoảng giá trị và mặc định của từng nút. Đừng chép con số từ bài hướng dẫn viết cho mô hình khác.
 
 ## Các bước thực hiện
 
 **Thí nghiệm A: temperature (hoặc top-p).**
 1. Chạy mỗi đầu vào 5 lần ở thiết lập mặc định. Đếm số lần đạt và số đáp án khác nhau.
 2. Chỉ đổi temperature xuống thấp, lặp lại. Rồi lên cao hơn, lặp lại.
-3. Muốn thử top-p thì làm ở vòng riêng và để temperature mặc định. Nhà cung cấp như OpenAI khuyên chỉnh cái này hoặc cái kia, không chỉnh cả hai (xem [tài liệu API của OpenAI](https://developers.openai.com/api/reference/resources/chat)).
+3. Muốn thử top-p thì làm ở vòng riêng và để temperature mặc định. Nhà cung cấp như OpenAI khuyên chỉnh cái này hoặc cái kia, không chỉnh cả hai (xem [tài liệu API của OpenAI](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)).
 
-**Thí nghiệm B: max output tokens.** Nhờ một câu trả lời dài, như danh sách mười mục. Đặt giới hạn rất thấp, rồi đặt đủ cao, và ghi lại chỗ văn bản bị cắt. Đây là mức trần chứ không phải mục tiêu: [tài liệu Anthropic](https://platform.claude.com/docs/en/api/messages) ghi rõ mô hình có thể dừng trước mức đó, nên đặt 4.000 không có nghĩa nó viết đủ 4.000. Giới hạn chỉ cắt chứ không làm câu trả lời gọn hơn. Muốn ngắn, hãy yêu cầu ngay trong prompt ("trả lời trong ba câu"). Nhớ rằng đầu vào cộng đầu ra phải vừa trong [cửa sổ ngữ cảnh](@guide:context).
+**Thí nghiệm B: max output tokens.** Nhờ một câu trả lời dài, như danh sách mười mục. Đặt giới hạn rất thấp, rồi đặt đủ cao, và ghi lại chỗ văn bản bị cắt. Đây là mức trần chứ không phải mục tiêu: [tài liệu Anthropic](https://platform.claude.com/docs/en/api/messages/create) ghi rõ mô hình có thể dừng trước mức đó, nên đặt 4.000 không có nghĩa nó viết đủ 4.000. Giới hạn chỉ cắt chứ không làm câu trả lời gọn hơn. Muốn ngắn, hãy yêu cầu ngay trong prompt ("trả lời trong ba câu"). Nhớ rằng đầu vào cộng đầu ra phải vừa trong [cửa sổ ngữ cảnh](@guide:context).
 
 **Thí nghiệm C: stop sequence.** Nhờ mô hình bọc đáp án trong dấu như `<answer>...</answer>` và đặt `</answer>` làm stop sequence. Kiểm tra đầu ra có kết thúc gọn không và dấu đó thường không nằm trong kết quả (API của Anthropic trả `stop_reason` là `stop_sequence` kèm đoạn khớp; OpenAI cho tối đa 4 chuỗi và không hỗ trợ tham số này ở một số mô hình suy luận). Sau đó thử một dấu xuất hiện trong văn bản thường, như dấu chấm, và xem câu trả lời bị cắt âm thầm.
 
@@ -81,6 +82,14 @@ for T, top_p in [(0.2, 1), (0.5, 1), (1, 1), (2, 1), (1, 0.9), (2, 0.9), (1, 0.6
     same = sum(v ** 5 for v in p.values())
     distinct = sum(1 - (1 - v) ** 5 for v in p.values())
     print(f"{T:<4} {top_p:<6} {p['A']:.3f}  {same:.3f}        {distinct:.2f}")
+
+print("\nT     A      B      C")
+for T in (0.5, 1.0, 2.0):
+    p = probs(T)
+    print(f"{T:<5} {p['A']:.3f}  {p['B']:.3f}  {p['C']:.3f}")
+ab = probs(1.0)["A"] + probs(1.0)["B"]
+cat = probs(1.0, 0.9)
+print(f"T=1: A+B = {ab:.3f}; sau top-p 0.9: A = {cat['A']:.2f}, B = {cat['B']:.2f}")
 ```
 
 ```
@@ -92,6 +101,12 @@ T    top_p  P(A)   5 lần giống  số đáp án khác nhau (TB)
 1    0.9    0.731  0.210        1.79
 2    0.9    0.506  0.036        2.45
 1    0.6    1.000  1.000        1.00
+
+T     A      B      C
+0.5   0.867  0.117  0.016
+1.0   0.665  0.245  0.090
+2.0   0.506  0.307  0.186
+T=1: A+B = 0.910; sau top-p 0.9: A = 0.73, B = 0.27
 ```
 
 Có ba điều đáng đọc từ bảng. Một, ở T = 0,5 nhãn đúng đã có xác suất 0,867 mà năm lần chạy chỉ giống hệt nhau khoảng một nửa số đợt, nên thấy hai câu trùng nhau chưa nói lên gì. Hai, ở T = 0,2 năm lần gần như luôn trùng, nhưng đó chỉ là ổn định: nếu ứng viên đứng đầu là nhãn sai, nó cũng sai đều đặn y như thế. Ba, top-p 0,9 loại được C khi T = 1 nhưng không loại được khi T = 2, vì phân bố bẹt ra nên phải gom đủ cả ba mới đạt 0,9. Cùng một con số top-p là hai bộ lọc khác nhau ở hai mức temperature, và đó là lý do mỗi lần chỉ chỉnh một nút.
@@ -176,8 +191,8 @@ Muốn giữ lại kết quả cùng khung prompt đã dùng? Hãy tải [bảng
 **Nguồn (đã kiểm tra 2026-12-04)**
 
 - [Holtzman et al.: The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751)
-- [OpenAI API reference: Chat](https://developers.openai.com/api/reference/resources/chat)
-- [Anthropic API: Messages](https://platform.claude.com/docs/en/api/messages)
+- [OpenAI API reference: Chat](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+- [Anthropic API: Messages](https://platform.claude.com/docs/en/api/messages/create)
 - [OpenAI: Reasoning models](https://developers.openai.com/api/docs/guides/reasoning)
 - [Anthropic: Extended thinking (legacy)](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
 
@@ -189,7 +204,7 @@ Không có giá trị tốt nhất duy nhất. Dùng giá trị thấp cho việ
 
 ### Có nên đổi temperature và top-p cùng lúc không?
 
-Thường là không. Cả hai đều ảnh hưởng độ ngẫu nhiên, nên đổi cùng lúc khiến bạn khó biết điều gì gây ra khác biệt. Nhiều nhà cung cấp gợi ý chỉ đổi một và giữ nguyên cái còn lại.
+Thường là không. Cả hai đều ảnh hưởng độ ngẫu nhiên, nên đổi cùng lúc khiến bạn khó biết điều gì gây ra khác biệt. Tài liệu API của OpenAI khuyên chỉ đổi một và giữ nguyên cái còn lại.
 
 ### Temperature bằng 0 có đảm bảo câu trả lời giống hệt mỗi lần không?
 

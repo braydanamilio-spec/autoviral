@@ -13,9 +13,10 @@ code_test: run
 sources: Lewis và cộng sự: Retrieval-Augmented Generation|https://arxiv.org/abs/2005.11401;;Anthropic: Contextual Retrieval|https://www.anthropic.com/research/contextual-retrieval;;Liu và cộng sự: Lost in the Middle|https://arxiv.org/abs/2307.03172;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: qa-interview
 opening: mistake
+ai_review: c956a00812886ed4 2026-12-05 AI reviewer (not the author)
 ---
 
-Lỗi hay gặp nhất với RAG là dựng quá sớm: cài cơ sở dữ liệu vector, đường ống embedding, script chia đoạn, tất cả cho một bản nội quy ba trang mà dán thẳng vào prompt là xong. Lỗi ngược lại cũng phổ biến: nhét cả nghìn trang vào mỗi câu hỏi rồi thắc mắc sao chậm, tốn mà trả lời mơ hồ. Bài này viết dạng hỏi đáp, theo những câu một đồng nghiệp hay vặn trước khi duyệt dự án, kèm một thí nghiệm nhỏ bạn chạy lại được.
+Một lỗi rất dễ mắc với RAG là dựng quá sớm: cài cơ sở dữ liệu vector, đường ống embedding, script chia đoạn, tất cả cho một bản nội quy ba trang mà dán thẳng vào prompt là xong. Lỗi ngược lại: nhét cả nghìn trang vào mỗi câu hỏi rồi thắc mắc sao chậm, tốn mà trả lời mơ hồ. Bài này viết dạng hỏi đáp, theo những câu một đồng nghiệp hay vặn trước khi duyệt dự án, kèm một thí nghiệm nhỏ bạn chạy lại được.
 
 ## Hiểu cho đúng đã
 
@@ -58,6 +59,7 @@ Nếu vừa thì nhiều khi nên dán. Bài [Contextual Retrieval](https://www.
 ```python
 DOAN, K, CO_DINH, SO_CAU = 400, 5, 600, 1000
 
+print(f"số câu hỏi giả định: {SO_CAU:,}".replace(",", "."))
 print("kho (token)   dán hết (triệu token)   lấy 5 đoạn (triệu token)")
 for kho in (2_000, 20_000, 200_000):
     dan = (kho + CO_DINH) * SO_CAU / 1e6
@@ -66,6 +68,7 @@ for kho in (2_000, 20_000, 200_000):
 ```
 
 ```text
+số câu hỏi giả định: 1.000
 kho (token)   dán hết (triệu token)   lấy 5 đoạn (triệu token)
       2,000                     2.6                        2.6
      20,000                    20.6                        2.6
@@ -87,7 +90,7 @@ Xem thêm [cách chọn hướng đi](@guide:choose-approach).
 ## Thí nghiệm: tìm từ khóa trượt ở đâu?
 
 **Hỏi: Tìm theo từ khóa chưa đủ sao?**
-Thử luôn. Sáu câu chính sách tự bịa của một shop, chấm điểm bằng BM25 (công thức xếp hạng từ khóa kinh điển). Khách Việt thì hay gõ không dấu, nên chúng tôi thử cả kiểu đó, trước và sau khi bỏ dấu ở cả hai phía.
+Thử luôn. Sáu câu chính sách tự bịa của một shop, chấm điểm bằng BM25 (công thức xếp hạng từ khóa kinh điển). Người Việt có lúc gõ không dấu, nên chúng tôi thử cả kiểu đó, trước và sau khi bỏ dấu ở cả hai phía.
 
 ```python
 import math, re, unicodedata

@@ -1,0 +1,72 @@
+name: web-publish
+# Publishes WEB articles that pass every gate, no owner review (owner decision 2026-12-04; docs/WEB-AUTO-PUBLISH.md).
+# Fail-closed: any failing step = nothing is committed. site-deploy then rebuilds, re-runs all gates and deploys.
+on:
+  schedule: [{ cron: '40 0 * * 1-5' }]
+  workflow_dispatch:
+    inputs:
+      takedown: { description: 'Take down <lang>/<slug> instead of publishing', required: false, default: '' }
+      reason: { description: 'Takedown reason', required: false, default: '' }
+permissions: { contents: write, actions: write }
+concurrency: { group: web-publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: ./.github/actions/apt-pw
+        with: { packages: 'fonts-noto-core fonts-noto-cjk fonts-dejavu-core' }
+      - run: pip install -q -r site/requirements.txt tiktoken==0.14.0
+      - name: Take down
+        if: inputs.takedown != ''
+        env: { KEY: "${{ inputs.takedown }}", REASON: "${{ inputs.reason }}" }
+        run: |
+          python3 scripts/web_gate.py takedown "$KEY" --reason "${REASON:-owner request}"
+          echo "MSG=takedown: $KEY" >> "$GITHUB_ENV"
+      - name: Gate and apply
+        if: inputs.takedown == ''
+        run: |
+          python3 tests/check_web_gate.py
+          python3 scripts/web_gate.py run --apply
+          keys=$(python3 -c "import json,os;p='pipeline/data/web_gate.json';print(' '.join(json.load(open(p))['published']) if os.path.exists(p) else '')")
+          echo "KEYS=$keys" >> "$GITHUB_ENV"
+      - name: Whole-site gates on the result (language mixing, SEO audit, images, size)
+        if: env.KEYS != ''
+        run: |
+          python3 site/build.py
+          python3 site/seo_audit.py
+          python3 tests/check_budget.py
+          python3 scripts/article_qa.py html site/public
+          (cd site/qa && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest && npx playwright install --with-deps chromium)
+          python3 -m http.server 8080 --bind 127.0.0.1 -d site/public >/dev/null 2>&1 &
+          sleep 2
+          node site/qa/lang_mix.mjs http://127.0.0.1:8080
+      - name: Commit (one commit per article, so each can be undone)
+        if: env.KEYS != '' || env.MSG != ''
+        run: |
+          git config user.name "web-publish" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for k in $KEYS; do
+            lang=${k%%/*}; slug=${k#*/}
+            git add -A "site/content/$lang/articles/$slug.md" "site/drafts/$lang/$slug.md"
+            git commit -qm "auto-publish: $k"
+          done
+          if [ -n "$MSG" ]; then git add -A site/content config/web_publish.json; git commit -qm "$MSG"; fi
+          [ ! -f pipeline/data/web_gate.json ] || { git add -f pipeline/data/web_gate.json; git diff --cached --quiet || git commit -qm "web-publish: gate report"; }
+          git checkout -q -- . && git pull -q --rebase origin main && git push -q origin HEAD:main
+      - name: Keep the reasons even when nothing was published
+        if: always() && env.KEYS == '' && inputs.takedown == ''
+        run: |
+          [ -f pipeline/data/web_gate.json ] || exit 0
+          git config user.name "web-publish" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f pipeline/data/web_gate.json
+          git diff --cached --quiet || { git commit -qm "web-publish: gate report" && git pull -q --rebase --autostash origin main && git push -q origin HEAD:main; }
+      - name: Deploy now
+        if: env.KEYS != '' || env.MSG != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run site-deploy.yml || echo "::notice::site-deploy will pick this up on its 3-hour schedule"

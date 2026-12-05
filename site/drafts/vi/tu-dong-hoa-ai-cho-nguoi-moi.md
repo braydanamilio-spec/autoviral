@@ -13,6 +13,7 @@ verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: Anthropic: Building effective agents|https://www.anthropic.com/engineering/building-effective-agents;;n8n Docs: Error Trigger node|https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/;;n8n Docs: Error handling|https://docs.n8n.io/flow-logic/error-handling/;;Stripe API: Idempotent requests|https://docs.stripe.com/api/idempotent_requests;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+ai_review: a6ada3244720330b 2026-12-05 AI reviewer (not the author)
 ---
 
 Tại sao một tự động hóa chạy ngon suốt tuần đầu rồi bỗng gửi trùng, bỏ sót hoặc im lặng hỏng? Vì người ta thường nhìn nó như một phép màu, trong khi nó là một dây chuyền có các bộ phận rất cụ thể. Hiểu dây chuyền đó thì bạn dựng được, và sửa được khi nó trục trặc.
@@ -25,7 +26,7 @@ Hãy nghĩ tới một bếp có thanh treo phiếu order.
 
 - **Phiếu order mới** là **trigger**: có điều gì đó xảy ra (khách gửi biểu mẫu, email đến, đến giờ hẹn).
 - **Các khu bếp** là **các bước**: lọc, tra cứu, biến đổi dữ liệu. Mỗi khu làm một việc và chuyển món tiếp.
-- **Đầu bếp đọc chữ viết tay** là **bước AI**: giỏi hiểu phiếu nguệch ngoạc, nhưng đôi khi đoán sai và không bao giờ nấu y hệt hai lần.
+- **Đầu bếp đọc chữ viết tay** là **bước AI**: giỏi hiểu phiếu nguệch ngoạc, nhưng đôi khi đoán sai và không chắc nấu y hệt nhau hai lần.
 - **Món ra bàn** là **hành động**: ghi một dòng, soạn một bản nháp, tạo một công việc.
 - **Quản lý đứng quầy** là **người duyệt**: nhìn món trước khi bưng ra.
 
@@ -63,7 +64,7 @@ Ba bước giữa là chỗ phần lớn kỹ thuật nằm. Phần dưới đi 
 
 ### Bước AI là mảnh không đoán trước được
 
-Mọi bước khác hoạt động như hàm: cùng đầu vào, cùng đầu ra. Bước AI thì không. Vì vậy hãy ép nó vào khuôn bằng định dạng cố định (viết chỉ dẫn theo [viết prompt tốt hơn](@guide:prompts)):
+Các bước thông thường như lọc hay biến đổi dữ liệu chạy theo quy tắc cố định. Bước AI thì không. Vì vậy hãy ép nó vào khuôn bằng định dạng cố định (viết chỉ dẫn theo [viết prompt tốt hơn](@guide:prompts)):
 
 ```
 Bạn gắn nhãn tin nhắn của khách. Chỉ trả về JSON:
@@ -71,7 +72,7 @@ Bạn gắn nhãn tin nhắn của khách. Chỉ trả về JSON:
 Nếu không chắc, dùng "cau_hoi". Không bao giờ hứa hoàn tiền hay giảm giá.
 ```
 
-Rồi để một đoạn mã kiểm tra: nhãn có thuộc danh sách không, câu trả lời có dưới 60 từ không. Sai thì chuyển sang "cần xử lý", đừng bỏ rơi. AI có thể sai một cách tự tin, như giải thích trong bài [AI bịa thông tin](@guide:hallucination), nên người duyệt là lưới an toàn tốt nhất, gọi là **human-in-the-loop**. Giai đoạn đầu chỉ để workflow soạn nháp, chưa nối bước gửi.
+Rồi để một đoạn mã kiểm tra: nhãn có thuộc danh sách không, câu trả lời có dưới 60 từ không. Sai thì chuyển sang "cần xử lý", đừng bỏ rơi. AI có thể sai một cách tự tin, như giải thích trong bài [AI bịa thông tin](@guide:hallucination), nên người duyệt là một lưới an toàn quan trọng, gọi là **human-in-the-loop**. Giai đoạn đầu chỉ để workflow soạn nháp, chưa nối bước gửi.
 
 ### Lỗi và thử lại
 
@@ -144,14 +145,16 @@ Workflow cố định giống bếp có công thức: mỗi phiếu đi cùng m�
 Giả định: 20 tin mỗi ngày, soạn tay 3 phút mỗi tin, dựng và thử mất 6 giờ. Biến số quyết định là thời gian duyệt một bản nháp, nên chúng tôi tính vài mức:
 
 ```python
+import math
+
 messages_per_day, manual_min, build_hours = 20, 3.0, 6
 for review_min in (0.5, 1.0, 2.0, 2.8):
     saved = messages_per_day * (manual_min - review_min)      # minutes per day
-    print(f"duyệt {review_min} phút -> bớt {saved:.0f} phút/ngày, hoàn vốn sau {build_hours * 60 / saved:.0f} ngày làm việc")
+    print(f"duyệt {review_min} phút -> bớt {saved:.0f} phút/ngày, hoàn vốn sau {math.ceil(build_hours * 60 / saved - 1e-9)} ngày làm việc")
 ```
 
 ```
-duyệt 0.5 phút -> bớt 50 phút/ngày, hoàn vốn sau 7 ngày làm việc
+duyệt 0.5 phút -> bớt 50 phút/ngày, hoàn vốn sau 8 ngày làm việc
 duyệt 1.0 phút -> bớt 40 phút/ngày, hoàn vốn sau 9 ngày làm việc
 duyệt 2.0 phút -> bớt 20 phút/ngày, hoàn vốn sau 18 ngày làm việc
 duyệt 2.8 phút -> bớt 4 phút/ngày, hoàn vốn sau 90 ngày làm việc

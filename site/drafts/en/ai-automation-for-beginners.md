@@ -13,9 +13,10 @@ verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: n8n Docs: Error Trigger node|https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/;;Stripe API: Idempotent requests|https://docs.stripe.com/api/idempotent_requests;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OWASP Top 10 for LLM applications|https://genai.owasp.org/llm-top-10/;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+ai_review: 135f742784c0a3fc 2026-12-05 AI reviewer (not the author)
 ---
 
-What actually happens between the moment a customer hits "Send" on your contact form and the moment a labelled draft reply lands in your spreadsheet? Most beginners picture something clever and opaque. In fact an **automation** is closer to a mailroom: dull, mechanical and, once you see the parts, easy to reason about. An **AI step** is just one clerk in that room, the one who can read, label, summarize or draft text that used to need a person.
+What actually happens between the moment a customer hits "Send" on your contact form and the moment a labeled draft reply lands in your spreadsheet? Most beginners picture something clever and opaque. In fact an **automation** is closer to a mailroom: dull, mechanical and, once you see the parts, easy to reason about. An **AI step** is just one clerk in that room, the one who can read, label, summarize or draft text that used to need a person.
 
 ## The analogy: a mailroom with one clever clerk
 
@@ -63,7 +64,7 @@ If unsure, use "question". Never promise refunds or discounts.
 
 Three design choices are hiding in those four lines. A closed list of labels lets the next step branch on the value. A word limit keeps drafts reviewable. A fallback ("if unsure") means the clerk never has to invent something. AI can still make confident mistakes, as explained in our guide to [AI hallucinations](@guide:hallucination), which is why the final action in the diagram is a draft for a person, not a sent message. This pattern is called **human-in-the-loop**: let the automation prepare work and let a person approve it, at least early on.
 
-Pick a first task that is repetitive (at least weekly), small, low stakes, rule-based and text-based. Avoid anything that spends money, deletes data, messages customers automatically, or handles highly sensitive information. For testing, use about ten invented or anonymised messages, never live customer data. You can build this in a no-code platform such as n8n, Zapier or Make, in a built-in feature of your email or form app, or in a small script that calls an AI provider's API. Pricing, limits and free options change, so check current documentation.
+Pick a first task that is repetitive (at least weekly), small, low stakes, rule-based and text-based. Avoid anything that spends money, deletes data, messages customers automatically, or handles highly sensitive information. For testing, use about ten invented or anonymized messages, never live customer data. You can build this in a no-code platform such as n8n, Zapier or Make, in a built-in feature of your email or form app, or in a small script that calls an AI provider's API. Pricing, limits and free options change, so check current documentation.
 
 ## Go deeper: failure, retries and idempotency
 

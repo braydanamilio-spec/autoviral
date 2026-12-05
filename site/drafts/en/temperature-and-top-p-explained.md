@@ -7,11 +7,12 @@ order: 15
 related: prompts, tokens, hallucination
 format: experiment
 opening: command-or-code
-value: A runnable simulation we wrote that computes how often 5 runs agree under each temperature and top-p setting, including how top-p changes behaviour when temperature rises.
-verified: 2026-12-04
-updated: 2026-12-04
+value: A runnable simulation we wrote that computes how often 5 runs agree under each temperature and top-p setting, including how top-p changes behavior when temperature rises.
+verified: 2026-12-05
+updated: 2026-12-05
 code_test: run
 sources: Holtzman et al.: The Curious Case of Neural Text Degeneration|https://arxiv.org/abs/1904.09751;;OpenAI API reference: Chat|https://developers.openai.com/api/reference/resources/chat;;Anthropic API: Messages|https://platform.claude.com/docs/en/api/messages;;OpenAI: Reasoning models|https://developers.openai.com/api/docs/guides/reasoning;;Anthropic: Extended thinking (legacy)|https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+ai_review: b5fc61b969525d86 2026-12-05 AI reviewer (not the author)
 ---
 
 ```
@@ -127,17 +128,27 @@ Keep the setting that passes most often, and write down the model name and date,
 
 ## Under the hood: why the knobs behave this way
 
-**The math in one line.** The model gives each candidate token a score (a logit, z). Temperature T divides the scores before they are turned into probabilities: p = exp(z/T) / sum(exp(z/T)). Here is a hand-computed example with three candidates scoring 2, 1 and 0. The numbers are illustrative, not from a real model.
+**The math in one line.** The model gives each candidate token a score (a logit, z). Temperature T divides the scores before they are turned into probabilities: p = exp(z/T) / sum(exp(z/T)). The same three made-up candidates from the simulation, scoring 2, 1 and 0, show it. This block reuses the `probs` function above.
 
-| T | Token A | Token B | Token C |
-| --- | --- | --- | --- |
-| 0.5 | 0.867 | 0.117 | 0.016 |
-| 1.0 | 0.665 | 0.245 | 0.090 |
-| 2.0 | 0.506 | 0.307 | 0.186 |
+```python
+for T in (0.5, 1, 2):
+    print(f"T={T}:", "  ".join(f"{k} {v:.3f}" for k, v in probs(T).items()))
+p = probs(1)
+print(f"A+B at T=1: {p['A'] + p['B']:.3f}")
+print("kept at top-p 0.9:", "  ".join(f"{k} {v:.2f}" for k, v in probs(1, 0.9).items()))
+```
+
+```
+T=0.5: A 0.867  B 0.117  C 0.016
+T=1: A 0.665  B 0.245  C 0.090
+T=2: A 0.506  B 0.307  C 0.186
+A+B at T=1: 0.910
+kept at top-p 0.9: A 0.73  B 0.27
+```
 
 Lower T sharpens the gap, higher T flattens it. As T approaches zero the choice becomes "always the top token" (greedy decoding). Top-p works differently: it keeps the smallest group of top tokens whose combined probability reaches the threshold. At T = 1 and top-p = 0.9, A and B together reach 0.910, so the pool is {A, B}, re-scaled to about 0.73 and 0.27, and C can never be picked. This cut-off of the unreliable tail is the idea in [Holtzman et al., "The Curious Case of Neural Text Degeneration"](https://arxiv.org/abs/1904.09751).
 
-**What providers document.** The OpenAI API reference lists temperature from 0 to 2 (default 1) and top_p from 0 to 1 (default 1). The [Anthropic Messages API reference](https://platform.claude.com/docs/en/api/messages) says `max_tokens` is an absolute maximum and the model may stop earlier, and that a matched stop sequence is reported through `stop_reason`. Ranges and support differ per model, so check current docs.
+**What providers document.** The OpenAI API reference lists temperature from 0 to 2 (default 1) and top_p from 0 to 1 (default 1). The [Anthropic Messages API reference](https://platform.claude.com/docs/en/api/messages) says `max_tokens` is the maximum number of tokens to generate and the model may stop before reaching it, and that a matched stop sequence is reported through `stop_reason`. When we checked on 2026-12-05, that page did not list `temperature` or `top_p` among its request parameters, so do not assume a setting that works with one provider or an older model is accepted by another. Ranges and support differ per model, so check current docs.
 
 **Does temperature zero guarantee identical answers?** Not necessarily. It makes output much more consistent, but some systems still show small variations. Your own Experiment A will tell you whether yours does.
 
@@ -153,7 +164,7 @@ To keep your results and the prompt structures that went with them, use the free
 - Change one setting at a time, on the same inputs, and run each case several times.
 - Some models restrict or ignore these settings, so check the documentation for your exact model.
 
-**Sources (checked 2026-12-04)**
+**Sources (checked 2026-12-05)**
 
 - [Holtzman et al.: The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751)
 - [OpenAI API reference: Chat](https://developers.openai.com/api/reference/resources/chat)

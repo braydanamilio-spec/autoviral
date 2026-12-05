@@ -35,7 +35,7 @@ def legacy():
 
 
 def approved(meta):
-    return bool(meta.get("approved", "").strip()) or (meta.get("status") == "published" and bool(meta.get("video")))
+    return bool(meta.get("approved", "").strip()) or bool(meta.get("auto_published", "").strip()) or (meta.get("status") == "published" and bool(meta.get("video")))
 
 
 def when(meta):

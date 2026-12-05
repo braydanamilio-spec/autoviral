@@ -6,7 +6,7 @@
 ## What this adds
 1. **SEO article gate** `scripts/seo_gate.py` + workflow `seo-gate` — 0–100 per article, fix list, fails below **85**. Weights: title 10, description 10, headings 12, internal links 15, sources 15, hreflang 8, structured data 12, readability 10, value 8. Scheduled drafts are scored from source; built pages also get hreflang/JSON-LD checks.
 2. **Growth report** `scripts/growth_report.py` + nightly workflow `growth` → `pipeline/data/metrics/growth.json` (for `/admin`) and `growth.md` (readable): keyword ideas, translation gaps, SEO score per article, traffic when connected.
-3. **Content**: publish only pieces that pass the gate and `docs/CONTENT-STANDARD.md`. New drafts use a far-future `publish_at` (not built) until the owner approves.
+3. **Content**: publish only pieces that pass the gate and `docs/CONTENT-STANDARD.md`. Drafts wait in `site/drafts` and publish through `docs/WEB-AUTO-PUBLISH.md` (no owner approval).
 
 ## Weekly loop (10 minutes)
 1. Open `growth.md`. Pick one keyword idea where we can add our own test or measurement (autosuggest is noisy: skip off-topic queries, and "new_article" only means no title covers the words).

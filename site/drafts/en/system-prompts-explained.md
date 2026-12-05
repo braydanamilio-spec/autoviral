@@ -12,13 +12,14 @@ verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: Anthropic API: Messages|https://platform.claude.com/docs/en/api/messages;;Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OWASP GenAI: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Model Spec (2026-10-29)|https://model-spec.openai.com/2026-10-29.html;;Anthropic: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+ai_review: ac6130247b9fe757 2026-12-05 AI reviewer (not the author)
 ---
 
-A system prompt is not the message you type, and it is not a lock. It is a block of standing instructions that sits above the conversation and applies to every turn: role, tone, rules, format. Models usually follow it well, but not perfectly, and anyone who can talk to the bot can sometimes talk it out of its rules. The fastest way to learn what a good one looks like is to take a bad one apart. So that is what this guide does: one realistic first draft, dissected line by line, then rewritten and tested.
+A system prompt is not the message you type, and it is not a lock. It is a block of standing instructions that sits above the conversation and applies to every turn: role, tone, rules, format. Models usually follow it well, but not perfectly, and anyone who can talk to the bot can sometimes talk it out of its rules. The fastest way to learn what a good one looks like is to take a bad one apart. So that is what this guide does: one realistic first draft, dissected line by line, then rewritten and given a test plan.
 
 ## The artifact: a first-draft support prompt (example)
 
-This is an invented example of the kind of prompt many people write on the first try. It is labelled "example" because it is not from a real company.
+This is an invented example of the kind of prompt many people write on the first try. It is labeled "example" because it is not from a real company.
 
 ```
 You are a helpful support bot for ACME. Be professional and friendly.
@@ -43,7 +44,7 @@ Both end up as text inside the model's [context window](@guide:context), so both
 
 | Line in the draft | What goes wrong | Fix |
 | --- | --- | --- |
-| "helpful support bot for ACME" | No audience, no goal. "Helpful" gives the model nothing to optimise | Name who it serves and what a good outcome is |
+| "helpful support bot for ACME" | No audience, no goal. "Helpful" gives the model nothing to optimize | Name who it serves and what a good outcome is |
 | "Be professional and friendly" | Vague words without examples. Two models will read them two ways | Give a sample reply in the tone you want |
 | "Answer all questions about orders" | No boundary. Off-topic and risky questions get answered too | Say what is in scope and where to steer the rest |
 | "Our refund policy is generous so just help customers" | Invites the bot to promise refunds it cannot grant. The policy text itself is missing | Paste the real policy and add "never promise refunds or exceptions" |
@@ -173,7 +174,7 @@ read 0.05x: 153,600 vs 3,000,000 base-price units (5.1%)
 
 It covers only the system prompt, not messages or output. Sparse traffic or a prompt that changes per user saves far less, and prompts below the model's minimum cacheable length (512 to 4,096 tokens in the docs) are not cached at all.
 
-**Who outranks whom.** OpenAI's [Model Spec](https://model-spec.openai.com/2026-10-29.html) orders authority as root, system, developer, user, then guideline, and gives quoted or tool-returned text no authority by default. That describes intended behaviour, not a guarantee.
+**Who outranks whom.** OpenAI's [Model Spec](https://model-spec.openai.com/2026-10-29.html) orders authority as root, system, developer, user, then guideline, and gives quoted or tool-returned text no authority by default. That describes intended behavior, not a guarantee.
 
 **Security reality.** [OWASP LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) says no foolproof prevention is known. Its mitigations sit mostly outside the prompt: least-privilege access, validating output with code, human approval for risky actions, and labeling untrusted content. A system prompt is guidance, not a security boundary, and it cannot add knowledge the model lacks. For a wider risk process, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) and [using AI safely](@guide:safety).
 

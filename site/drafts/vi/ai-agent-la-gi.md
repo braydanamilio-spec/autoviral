@@ -13,6 +13,7 @@ code_test: run
 sources: Anthropic: Building effective agents|https://www.anthropic.com/research/building-effective-agents;;Anthropic: Multi-agent research system|https://www.anthropic.com/research/multi-agent-research-system;;Claude docs: Tool use|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Yao và cộng sự: ReAct|https://arxiv.org/abs/2210.03629;;Đặc tả MCP|https://modelcontextprotocol.io/specification;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: decision-tree
 opening: number-from-a-source
+ai_review: 3d1f1307e83f2122 2026-12-05 AI reviewer (not the author)
 ---
 
 4 lần và 15 lần. Đó là mức token mà đội kỹ sư Anthropic cho biết, theo dữ liệu của họ, agent và hệ nhiều agent thường tiêu so với một cuộc chat ([bài về hệ nghiên cứu đa agent](https://www.anthropic.com/research/multi-agent-research-system)). Tự chủ có giá. Nên trước khi hỏi "làm agent thế nào", hãy hỏi "việc này có cần agent không". Bài này đưa bạn từ tình huống cụ thể đến một khuyến nghị, rồi cho bạn tận mắt xem rào chắn của một agent nhỏ hoạt động.
@@ -87,12 +88,15 @@ kich_ban = {
     "kẹt vòng lặp": lambda i: ("tim_kiem", "đổi trả"),
     "lan man": lambda i: ("doc_trang", f"p{i}"),
 }
+dau, them = (f"{x:,}".replace(",", ".") for x in (3_000, 1_000))
+print(f"giả định token: lượt đầu {dau}, mỗi bước thêm {them}")
 for ten, mo_hinh in kich_ban.items():
     nhat_ky, dung = agent(mo_hinh)
     print(f"{ten}: {' | '.join(nhat_ky)}  [{dung:,} token]")
 ```
 
 ```text
+giả định token: lượt đầu 3.000, mỗi bước thêm 1.000
 bình thường: chạy: tim_kiem | chạy: doc_trang | xong  [12,000 token]
 trang web xui gửi dữ liệu: chạy: doc_trang | chặn: gui_email | xong  [12,000 token]
 kẹt vòng lặp: chạy: tim_kiem | chạy: tim_kiem | dừng: lặp 3 lần tim_kiem  [12,000 token]
@@ -128,7 +132,7 @@ số bước  token đầu vào   p=0,99   p=0,95
 
 Gấp đôi số bước từ 10 lên 20 làm token đầu vào tăng hơn ba lần trong giả định này. [Prompt caching](@guide:caching) có thể giảm giá phần lặp lại; cách tính xem ở [bài về token](@guide:tokens).
 
-**Nguồn gốc của vòng lặp.** Bài báo [ReAct](https://arxiv.org/abs/2210.03629) nghiên cứu việc đan xen suy luận với hành động, chính là hình dạng của đa số vòng agent ngày nay.
+**Nguồn gốc của vòng lặp.** Bài báo [ReAct](https://arxiv.org/abs/2210.03629) nghiên cứu việc để mô hình đan xen suy luận với hành động, cùng kiểu vòng "chọn, làm, đọc kết quả" mô tả ở trên.
 
 **An toàn.** Coi mọi kết quả công cụ là dữ liệu, không phải mệnh lệnh. [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) thừa nhận chưa rõ có cách phòng prompt injection tuyệt đối hay không, và khuyên cấp quyền tối thiểu, người duyệt hành động đặc quyền. Khi nối công cụ qua [MCP](@guide:mcp), [đặc tả](https://modelcontextprotocol.io/specification) yêu cầu host phải được người dùng đồng ý rõ ràng trước khi gọi công cụ, và coi mô tả công cụ là không đáng tin trừ khi đến từ server tin cậy.
 

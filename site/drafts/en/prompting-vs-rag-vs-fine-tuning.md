@@ -12,7 +12,8 @@ value: Two calculations we ran: whether a pass-rate gain on 30 test cases is dis
 verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
-sources: OpenAI: Optimizing LLM accuracy|https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy;;OpenAI: Model optimization|https://developers.openai.com/api/docs/guides/model-optimization;;OpenAI: Fine-tuning guide|https://developers.openai.com/api/docs/guides/fine-tuning;;Lewis et al.: Retrieval-Augmented Generation|https://arxiv.org/abs/2005.11401;;Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+sources: OpenAI: Optimizing LLM accuracy|https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy;;OpenAI: Model optimization|https://developers.openai.com/api/docs/guides/model-optimization;;OpenAI: Deprecations (self-serve fine-tuning timeline)|https://developers.openai.com/api/docs/deprecations;;Lewis et al.: Retrieval-Augmented Generation|https://arxiv.org/abs/2005.11401;;Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+ai_review: a6ca3a1f2fa294db 2026-12-05 AI reviewer (not the author)
 ---
 
 ```
@@ -136,7 +137,7 @@ Many real systems combine them: a good prompt, RAG for facts and, occasionally, 
 
 ## Under the hood: sources, break-even and failure modes
 
-The original RAG paper, [Lewis et al. 2020](https://arxiv.org/abs/2005.11401), framed the problem this way: facts stored in model weights are hard to access and update, so a retriever supplies them at question time. OpenAI's [accuracy guide](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) separates context problems (RAG) from behaviour problems (fine-tuning). Its optimization guide puts evals and prompt engineering first and lists fine-tuning for needs such as consistent formatting, shorter prompts and a smaller model for one task.
+The original RAG paper, [Lewis et al. 2020](https://arxiv.org/abs/2005.11401), framed the problem this way: facts stored in model weights are hard to access and update, so a retriever supplies them at question time. OpenAI's [accuracy guide](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) separates context problems (RAG) from behavior problems (fine-tuning). Its optimization guide puts evals and prompt engineering first and lists fine-tuning for needs such as consistent formatting, shorter prompts and a smaller model for one task.
 
 **Break-even with the cache included (all prices invented, replace with yours).** A 1,500-token prompt might shrink to 300 tokens after fine-tuning, at 100,000 calls a month. The comparison most people skip is the third one: the same long prompt, cached.
 
@@ -166,7 +167,7 @@ months to repay fine-tuning, no cache: 16.7
 
 Under these assumptions the cached long prompt costs less per month than the short fine-tuned one, with nothing to train. The sketch ignores cache writes and expiry, output tokens, and any different price for a fine-tuned model. Real read multipliers and minimum cacheable lengths depend on the model (some require 2,048 or 4,096 tokens, so a 1,500-token prompt would not be cached there), see [Anthropic's caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and our [caching guide](@guide:caching).
 
-**Failure modes:** fine-tuning on facts that change monthly; RAG over messy documents with no test of retrieval quality; no held-out test set, so gains are imagined; changing prompt, retrieval and model at once so nothing can be attributed; and fine-tuning a model that the provider is retiring. Check availability: OpenAI's [fine-tuning guide](https://developers.openai.com/api/docs/guides/fine-tuning) says fine-tuning is winding down: eligible existing customers can create new training jobs only until December 15, 2026, and inference on a tuned model ends when its base model shuts down. Check this before planning any fine-tune there.
+**Failure modes:** fine-tuning on facts that change monthly; RAG over messy documents with no test of retrieval quality; no held-out test set, so gains are imagined; changing prompt, retrieval and model at once so nothing can be attributed; and fine-tuning a model that the provider is retiring. Check availability: OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations) shows self-serve fine-tuning winding down. Organizations that never ran a fine-tuning job can no longer create one, no organization can create new self-serve jobs starting December 15, 2026, and inference on a tuned model lasts only until its base model is retired. So a new fine-tune there is not a realistic plan for most readers.
 
 **When this does NOT apply:** tiny volumes where any engineering costs more than the tokens saved, or regulated settings where policy dictates the approach. For retrieval details, see the [hands-on RAG tutorial](@guide:rag-hands-on-tutorial) and the [context window guide](@guide:context).
 
@@ -183,7 +184,7 @@ Want a printable version of the tree? Download the free [Prompt, RAG or Fine-Tun
 
 - [OpenAI: Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy)
 - [OpenAI: Model optimization](https://developers.openai.com/api/docs/guides/model-optimization)
-- [OpenAI: Fine-tuning guide](https://developers.openai.com/api/docs/guides/fine-tuning)
+- [OpenAI: Deprecations (self-serve fine-tuning timeline)](https://developers.openai.com/api/docs/deprecations)
 - [Lewis et al.: Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 

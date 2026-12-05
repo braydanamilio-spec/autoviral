@@ -14,13 +14,14 @@ updated: 2026-12-04
 code_test: run
 code_data: limits.csv
 sources: Gemini Notebook (NotebookLM): usage limits|https://support.google.com/notebooklm/answer/17670842;;Gemini Notebook (NotebookLM): plans|https://support.google.com/notebooklm/answer/16213268;;Gemini API Additional Terms|https://aistudio.google.com/docs/terms;;OpenAI: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+ai_review: 62e3641be400d095 2026-12-05 AI reviewer (not the author)
 ---
 
 ```
 Tool | Stage | Limit type | Reset | Trains on my data? | Commercial use OK? | Source URL | Date checked
 ```
 
-That one line is the most useful habit in this guide: a **limits log**, one row per free tool. Free tiers change often, so the durable skill is checking them quickly, not memorising numbers. Below is the whole workflow as a checklist you can tick through for every project: plan, research, draft, edit, visuals, publish. Every figure below carries the date we checked it; reopen the vendor's page before relying on it.
+That one line is the most useful habit in this guide: a **limits log**, one row per free tool. Free tiers change often, so the durable skill is checking them quickly, not memorizing numbers. Below is the whole workflow as a checklist you can tick through for every project: plan, research, draft, edit, visuals, publish. Every figure below carries the date we checked it; reopen the vendor's page before relying on it.
 
 ## Setup: before you start any project
 
@@ -38,7 +39,7 @@ We filled three rows from official pages on 2026-12-04. `unknown` means we did n
 tool,limit,reset,input_used_to_improve,source,checked
 ChatGPT personal,unknown,unknown,on by default (can turn off),help.openai.com/en/articles/7730893-data-controls-faq,2026-12-04
 Gemini API unpaid,unknown,unknown,yes (EEA/CH/UK differ),aistudio.google.com/docs/terms,2026-12-04
-Gemini Notebook no plan,100 notebooks; 50 sources each,every 5 h up to a weekly cap,unknown,support.google.com/notebooklm/answer/16213268,2026-12-04
+Gemini Notebook no plan,100 notebooks; 50 sources each,every 5 h up to a weekly cap,no unless you send feedback,support.google.com/notebooklm/answer/16213268,2026-12-04
 ```
 
 Run this in the same folder. It marks rows older than 30 days and lists what you still have to look up:
@@ -58,10 +59,10 @@ with open("limits.csv", newline="") as f:
 ```
 ChatGPT personal | fresh | to look up: limit, reset
 Gemini API unpaid | fresh | to look up: limit, reset
-Gemini Notebook no plan | fresh | to look up: input_used_to_improve
+Gemini Notebook no plan | fresh | to look up: nothing
 ```
 
-Read the `input_used_to_improve` column before the limit column. The [Gemini API terms](https://aistudio.google.com/docs/terms) say that for unpaid services human reviewers may read your input and output, and tell you not to submit sensitive, confidential or personal information. Users in the EEA, Switzerland and the UK are treated differently. On personal ChatGPT, [rating an answer](https://help.openai.com/en/articles/7730893-data-controls-faq) can send that whole conversation to training even after you opted out. Temporary chats are not used to improve models, though they may be kept for up to 30 days for safety.
+Read the `input_used_to_improve` column before the limit column. The [Gemini API terms](https://aistudio.google.com/docs/terms) say that for unpaid services human reviewers may read your input and output, and tell you not to submit sensitive, confidential or personal information. Users in the EEA, Switzerland and the UK are treated differently. On personal ChatGPT, [rating an answer](https://help.openai.com/en/articles/7730893-data-controls-faq) can send that whole conversation to training even after you opted out. Temporary chats are not used to improve models, though they may be kept for up to 30 days for safety. The Gemini Notebook [plans page](https://support.google.com/notebooklm/answer/16213268) says your data is not used to train it unless you provide feedback, and that feedback may be reviewed together with your queries, uploads and the answers.
 
 ## Stage 1 and 2: plan and research
 
@@ -78,13 +79,13 @@ Read the `input_used_to_improve` column before the limit column. The [Gemini API
 - [ ] Give the assistant the outline, your notes and the audience; ask for one section at a time. Short, specific requests use fewer [tokens](@guide:tokens).
 - [ ] Paste a short sample of your own writing and ask it to match the tone.
 - [ ] If you hit a limit, switch tools for the next section or wait for the reset.
-- [ ] Switch roles for editing: use the assistant as editor, not author. Ask it to list claims needing a source, find sentences over 25 words, flag jargon, and check names, dates and numbers.
+- [ ] Switch roles for editing: use the assistant as editor, not author. Ask it to list claims needing a source, find overlong sentences, flag jargon, and check names, dates and numbers.
 - [ ] Read the piece aloud yourself and fix anything that sounds wrong.
 - [ ] Run a plain spell and grammar check.
 
 ## Stage 5 and 6: visuals and publish
 
-- [ ] Check the licence and usage terms for commercial use of generated or template images.
+- [ ] Check the license and usage terms for commercial use of generated or template images.
 - [ ] Add alt text to important images.
 - [ ] Do not generate misleading images of real people.
 - [ ] Disclose AI-generated media where the platform requires it or readers would reasonably want to know.
@@ -98,7 +99,7 @@ Read the `input_used_to_improve` column before the limit column. The [Gemini API
 - [ ] Use the smallest tool that does the job.
 - [ ] Start fresh chats for new tasks so old context does not pile up (see the [context window guide](@guide:context)).
 - [ ] Batch questions into one well-structured message.
-- [ ] Cap the output: "five bullets" or "under 150 words".
+- [ ] Cap the output: "five bullets" or a word limit.
 - [ ] Keep a prompt library of templates that already work.
 - [ ] Plan heavy tasks around quota resets.
 
@@ -121,7 +122,7 @@ Read the `input_used_to_improve` column before the limit column. The [Gemini API
 - Mixing client or customer material into a free consumer account.
 - Publishing a number the assistant produced without opening its source.
 
-**When this does NOT apply.** If you work under an employer or school account, the organisation's terms and data controls replace the consumer rules above; ask your administrator. Teams that need audit trails or guaranteed limits should look at business plans instead.
+**When this does NOT apply.** If you work under an employer or school account, the organization's terms and data controls replace the consumer rules above; ask your administrator. Teams that need audit trails or guaranteed limits should look at business plans instead.
 
 Download the free workflow checklist below (@res:free-workflow) and reuse it for every project.
 

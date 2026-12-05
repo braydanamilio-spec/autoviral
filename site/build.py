@@ -1868,7 +1868,7 @@ def build_article(lang, a):
         cta = ('<aside class="cta"><h2>%s: %s</h2><p>%s</p><div class="btns"><a class="btn primary" href="%s">%s</a><a class="btn" href="%s" download>%s</a></div></aside>'
                % (esc(s["res_cta"]), esc(res["title"]), esc(res["description"]), res["url"], esc(s["res_view"]), res["mdurl"], esc(s["res_dl"])))
     method = ('<aside class="method"><h2>%s</h2><p>%s <a href="%s#%s">%s</a></p></aside>'
-              % (esc(s["method_title"]), esc(s["method_text"]), page_url(lang, "about"), s["how_anchor"], esc(s["how"])))
+              % (esc(s["method_title"]), esc(s["method_text_auto"] if a.get("auto_published") else s["method_text"]), page_url(lang, "about"), s["how_anchor"], esc(s["how"])))
     refs = "".join('<li><a href="%s" rel="noopener" target="_blank">%s</a></li>' % (r["url"], esc(r["title"])) for r in tx["refs"])
     sources = '<h2 id="sources">%s</h2><p>%s</p><ul>%s</ul>' % (esc(s["sources"]), esc(s["sources_note"]), refs)
     rel_ids = [r.strip() for r in a.get("related", "").split(",") if r.strip()]

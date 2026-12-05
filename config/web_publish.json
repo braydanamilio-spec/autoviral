@@ -1,0 +1,6 @@
+{
+ "_": "Automatic publishing of WEB articles (docs/WEB-AUTO-PUBLISH.md). enabled=false stops it. first = publishing order.",
+ "enabled": true,
+ "first": ["en/prompting-vs-rag-vs-fine-tuning", "vi/prompt-rag-hay-fine-tuning", "en/prompt-caching-explained", "vi/prompt-caching-la-gi"],
+ "blocked": []
+}

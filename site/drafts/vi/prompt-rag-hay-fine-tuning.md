@@ -13,6 +13,7 @@ verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: OpenAI: Optimizing LLM accuracy|https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy;;OpenAI: Model optimization|https://developers.openai.com/api/docs/guides/model-optimization;;OpenAI: Fine-tuning guide|https://developers.openai.com/api/docs/guides/fine-tuning;;Lewis et al.: Retrieval-Augmented Generation|https://arxiv.org/abs/2005.11401;;Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+ai_review: 5e9b79035ddfdc1b 2026-12-05 AI reviewer (not the author)
 ---
 
 ```
@@ -21,7 +22,7 @@ nếu hành_vi_lệch_khi_chạy_lớn:       sửa prompt trước, rồi mới
 còn lại:                             viết prompt tốt hơn và đo kết quả
 ```
 
-Ba dòng mã giả trên là tóm tắt cả bài. Khi một mô hình AI đa dụng chưa cho kết quả như ý, có ba hướng cải thiện: viết **prompt** tốt hơn, nối nó với tài liệu của bạn bằng **RAG (truy xuất để tăng cường sinh văn bản)**, hoặc **fine-tuning** trên các ví dụ của riêng bạn. Nhiều người nhảy thẳng sang hướng phức tạp nhất vì nghe có vẻ nghiêm túc nhất. Hướng dẫn tối ưu độ chính xác của OpenAI lại coi prompt engineering là điểm bắt đầu và coi RAG, fine-tuning là các công cụ bổ sung ([OpenAI: Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy)). Vì vậy bài này đi từ tình huống của bạn: trả lời từng câu hỏi bên dưới và dừng ở nhánh đầu tiên khớp.
+Ba dòng mã giả trên là tóm tắt cả bài. Khi một mô hình AI đa dụng chưa cho kết quả như ý, có ba hướng cải thiện: viết **prompt** tốt hơn, nối nó với tài liệu của bạn bằng **RAG (truy xuất để tăng cường sinh văn bản)**, hoặc **fine-tuning** trên các ví dụ của riêng bạn. Nhiều người nhảy thẳng sang hướng phức tạp nhất vì nghe có vẻ nghiêm túc nhất. Hướng dẫn tối ưu độ chính xác của OpenAI khuyên bắt đầu bằng một prompt đơn giản cùng bộ đánh giá, và lưu ý rằng prompt, RAG, fine-tuning là các đòn bẩy giải quyết những vấn đề khác nhau chứ không hẳn là ba nấc nối tiếp ([OpenAI: Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy)). Vì vậy bài này đi từ tình huống của bạn: trả lời từng câu hỏi bên dưới và dừng ở nhánh đầu tiên khớp.
 
 ## Mỗi hướng thật sự thay đổi điều gì
 
@@ -131,15 +132,29 @@ Hai khoảng của 24/30 và 27/30 chồng lên nhau rất nhiều. Chạy hai p
 | Cùng một giọng văn hoặc lược đồ chặt mọi lần, khối lượng lớn | Fine-tune, sau khi đã thử prompt |
 | Prompt phình to với quy tắc và ví dụ | Tái cấu trúc, hoặc cân nhắc fine-tuning |
 
-Nhiều hệ thống thực tế kết hợp cả ba: prompt tốt, RAG cho dữ kiện và đôi khi một mô hình fine-tune cho hành vi. Hãy thêm từng thứ một và xác nhận mỗi thứ cải thiện kết quả đánh giá của bạn.
+Ba hướng có thể xếp chồng lên nhau: prompt tốt, RAG cho dữ kiện và đôi khi một mô hình fine-tune cho hành vi. Hãy thêm từng thứ một và xác nhận mỗi thứ cải thiện kết quả đánh giá của bạn.
 
 **Ví dụ minh họa (giả định, không phải khách hàng thật).** Đội hỗ trợ muốn trả lời từ trung tâm trợ giúp: Q1 không, Q2 có, nên dùng prompt cho giọng điệu rồi thêm RAG, vì bài viết thay đổi và fine-tuning là bước đầu tồi. Đội marketing cần mô tả sản phẩm đúng giọng thương hiệu: prompt kèm ví dụ trước, chỉ cân nhắc fine-tuning trên các mô tả đã duyệt nếu hàng trăm kết quả mỗi ngày vẫn lệch. Công ty gắn nhãn email đến vào 12 nhóm nội bộ: một prompt có định nghĩa nhóm và ví dụ có thể đã đủ; nếu khối lượng lớn và cần chi phí hay độ nhất quán, mô hình nhỏ được fine-tune có thể đáng giá, nhưng chỉ sau khi đánh giá cho thấy lợi ích. Đội pháp chế cần câu trả lời dựa trên hợp đồng hiện hành: RAG kèm trích dẫn và người duyệt, vì fine-tuning không đảm bảo chính xác về từng tài liệu cụ thể.
 
 ## Đi sâu: chẩn đoán, hòa vốn và lỗi vận hành
 
-**Chẩn đoán trước khi chọn.** Với mỗi câu trả lời sai, hỏi: lỗi này do **thiếu thông tin** (mô hình chưa từng thấy dữ kiện) hay do **hành vi không nhất quán** (đủ thông tin nhưng trình bày lúc đúng lúc sai)? Thiếu thông tin thì xét RAG. Hành vi không nhất quán thì xét prompt rồi fine-tuning. OpenAI cảnh báo thêm RAG vào một vấn đề hành vi có thể chỉ thêm nhiễu. Bài RAG gốc, [Lewis và cộng sự, 2020](https://arxiv.org/abs/2005.11401), đặt vấn đề thế này: dữ kiện lưu trong trọng số mô hình khó truy cập và khó cập nhật, nên một bộ truy xuất cung cấp chúng vào lúc hỏi. Phần thực hành nằm ở [hướng dẫn RAG từng bước](@guide:rag-hands-on-tutorial).
+**Chẩn đoán trước khi chọn.** Với mỗi câu trả lời sai, hỏi: lỗi này do **thiếu thông tin** (mô hình chưa từng thấy dữ kiện) hay do **hành vi không nhất quán** (đủ thông tin nhưng trình bày lúc đúng lúc sai)? Thiếu thông tin thì xét RAG. Hành vi không nhất quán thì xét prompt rồi fine-tuning. Trong một ví dụ của hướng dẫn OpenAI nói trên, thêm RAG vào một vấn đề hành vi đã được fine-tune xử lý tốt lại làm điểm số giảm vì thêm nhiễu. Bài RAG gốc, [Lewis và cộng sự, 2020](https://arxiv.org/abs/2005.11401), đặt vấn đề thế này: dữ kiện lưu trong trọng số mô hình khó truy cập và khó cập nhật, nên một bộ truy xuất cung cấp chúng vào lúc hỏi. Phần thực hành nằm ở [hướng dẫn RAG từng bước](@guide:rag-hands-on-tutorial).
 
-**Chi phí RAG theo mỗi truy vấn (giả định minh họa).** Giả sử mỗi truy vấn kèm 3 đoạn, mỗi đoạn khoảng 500 token, nghĩa là thêm khoảng 1.500 token đầu vào. Với 10.000 truy vấn mỗi tháng, bạn thêm khoảng 15 triệu token đầu vào. Nhân với giá đầu vào hiện hành của mô hình bạn chọn để ra chi phí thêm, rồi so với chi phí một chỉ dẫn dài không cần RAG. Đây là phép tính để bạn thay số, không phải số đo của chúng tôi.
+**Chi phí RAG cộng thêm (mọi con số đầu vào đều là giả định minh họa).** Phép tính để bạn thay số, không phải số đo của chúng tôi:
+
+```python
+SO_DOAN, TOKEN_MOI_DOAN, TRUY_VAN = 3, 500, 10_000
+them = SO_DOAN * TOKEN_MOI_DOAN
+print(f"thêm mỗi truy vấn: {them:,} token đầu vào")
+print(f"thêm mỗi tháng: {them * TRUY_VAN / 1e6:.0f} triệu token đầu vào")
+```
+
+```
+thêm mỗi truy vấn: 1,500 token đầu vào
+thêm mỗi tháng: 15 triệu token đầu vào
+```
+
+Nhân với giá đầu vào hiện hành của mô hình bạn chọn để ra chi phí thêm, rồi so với chi phí một chỉ dẫn dài không cần RAG.
 
 **Hòa vốn, có tính cả cache (mọi giá đều tự đặt, hãy thay bằng số của bạn).** Giả sử prompt 1.500 token co còn 300 token sau khi fine-tune, ở mức 100.000 lần gọi mỗi tháng. Phương án hay bị bỏ quên là vẫn prompt dài đó nhưng được lưu đệm.
 

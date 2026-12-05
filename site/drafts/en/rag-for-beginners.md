@@ -13,6 +13,7 @@ code_test: run
 sources: Lewis et al.: Retrieval-Augmented Generation|https://arxiv.org/abs/2005.11401;;Anthropic: Contextual Retrieval|https://www.anthropic.com/research/contextual-retrieval;;Liu et al.: Lost in the Middle|https://arxiv.org/abs/2307.03172;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: qa-interview
 opening: mistake
+ai_review: d50883d884a6b7d3 2026-12-05 AI reviewer (not the author)
 ---
 
 The most common RAG mistake is building it too early: a vector database, an embedding pipeline and a chunking script for a three-page policy that would have fitted in the prompt. The reverse mistake is pasting a thousand pages into every request and wondering why answers are slow, costly and vague. This page is a Q&A built from the questions a skeptical colleague asks before approving a project, with one small experiment you can rerun.
@@ -176,7 +177,7 @@ Retrieved text can carry instructions aimed at the model. [OWASP LLM01](https://
 Write 20 real questions, note which passage answers each, and count how often it appears in the top results. Fix search before touching the answering prompt. The [hands-on RAG tutorial](@guide:rag-hands-on-tutorial) builds that harness step by step.
 
 **Q: When does this not apply?**
-"Summarise every contract" needs all documents, not the top five. And a ready-made "chat with your files" product may hide chunking and search settings, leaving you only the answers and citations to check.
+"Summarize every contract" needs all documents, not the top five. And a ready-made "chat with your files" product may hide chunking and search settings, leaving you only the answers and citations to check.
 
 Plan your first project with the free starter checklist (@res:rag).
 

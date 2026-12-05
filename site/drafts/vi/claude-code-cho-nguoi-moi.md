@@ -1,7 +1,7 @@
 ---
 id: claude-code
 title: Claude Code: dự án nhỏ cho buổi làm việc đầu tiên
-description: Dự án nhỏ khoảng 45 phút đưa bạn từ cài đặt đến một thay đổi đã kiểm thử và tự xem lại với Claude Code, kèm các cột mốc, phân quyền và phần xử lý khi lỗi.
+description: Dự án nhỏ dưới một giờ đưa bạn từ cài đặt đến một thay đổi đã kiểm thử và tự xem lại với Claude Code, kèm các cột mốc, phân quyền và phần xử lý khi lỗi.
 date: 2026-11-24
 order: 7
 resource: claude-code
@@ -13,9 +13,10 @@ verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: Claude Code: Quickstart|https://code.claude.com/docs/en/quickstart;;Claude Code: Memory (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Claude Code: Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code: Commands|https://code.claude.com/docs/en/commands
+ai_review: 3a4153bc4ef8b63a 2026-12-05 AI reviewer (not the author)
 ---
 
-Bạn đang mở một cửa sổ terminal trước một thư mục mã nguồn mà bạn mới hiểu một nửa. Bạn nghe nói có trợ lý lập trình đọc được cả dự án, sửa tệp và chạy kiểm thử thay mình, và bạn muốn thử mà không đặt công sức của mình vào rủi ro. Dự án nhỏ này dành cho đúng khoảnh khắc đó. Trong khoảng 45 phút, bạn sẽ cài Claude Code, để nó giải thích một dự án, thêm một thay đổi nhỏ có kiểm thử và tự xem lại kết quả. Tính năng và lệnh luôn thay đổi, nên hãy coi tài liệu chính thức là nguồn đáng tin nhất, còn bài này là tấm bản đồ.
+Bạn đang mở một cửa sổ terminal trước một thư mục mã nguồn mà bạn mới hiểu một nửa. Bạn nghe nói có trợ lý lập trình đọc được cả dự án, sửa tệp và chạy kiểm thử thay mình, và bạn muốn thử mà không đặt công sức của mình vào rủi ro. Dự án nhỏ này dành cho đúng khoảnh khắc đó. Trong khoảng 30 đến 60 phút, bạn sẽ cài Claude Code, để nó giải thích một dự án, thêm một thay đổi nhỏ có kiểm thử và tự xem lại kết quả. Tính năng và lệnh luôn thay đổi, nên hãy coi tài liệu chính thức là nguồn đáng tin nhất, còn bài này là tấm bản đồ.
 
 **Bạn sẽ làm ra:** một thay đổi nhỏ đã kiểm thử trong một kho Git dùng thử, cùng một CLAUDE.md ngắn và hai quy tắc phân quyền.
 
@@ -74,7 +75,7 @@ Chọn việc ít rủi ro: "Thêm unit test cho hàm phân tích ngày tháng."
 
 Một prompt tốt có bốn phần: mục tiêu và triệu chứng ("Đăng nhập báo lỗi 500 khi email có dấu cộng"), cách xác minh ("Chạy các kiểm thử trong `tests/auth`"), ranh giới ("Chỉ động vào các tệp trong `src/billing`") và tên các tệp liên quan. Xem thêm [hướng dẫn viết prompt](@guide:prompts).
 
-Với mỗi yêu cầu cấp quyền, hãy đọc kỹ. Bạn có thể đồng ý một lần, đồng ý cho cả phiên, hoặc từ chối và nói điều bạn muốn. Đặc biệt cẩn thận với lệnh xóa, cài gói, đổi cài đặt hệ thống hoặc truy cập mạng.
+Với mỗi yêu cầu cấp quyền, hãy đọc kỹ. Bạn có thể đồng ý một lần, đồng ý và bảo đừng hỏi lại, hoặc từ chối và nói điều bạn muốn. Cẩn thận với lựa chọn "đừng hỏi lại": theo [tài liệu phân quyền](https://code.claude.com/docs/en/permissions), với việc sửa tệp nó có hiệu lực đến hết phiên, còn với lệnh Bash nó được lưu lâu dài cho kho mã đó. Đặc biệt cẩn thận với lệnh xóa, cài gói, đổi cài đặt hệ thống hoặc truy cập mạng.
 
 **Kết quả mong đợi:** một kế hoạch bạn hiểu, rồi một diff nhỏ chỉ chạm các tệp bạn dự kiến.
 

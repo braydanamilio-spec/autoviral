@@ -6,18 +6,19 @@ date: 2026-11-19
 order: 2
 resource: context
 related: tokens, caching, claude-code
-value: A runnable simulation of three ways a full window is handled (what gets lost and what you pay), a budget function, a position-test prompt generator and checked overflow behaviour.
+value: A runnable simulation of three ways a full window is handled (what gets lost and what you pay), a budget function, a position-test prompt generator and checked overflow behavior.
 verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Anthropic: Compaction|https://platform.claude.com/docs/en/build-with-claude/compaction;;Anthropic: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Anthropic: Effective context engineering|https://www.anthropic.com/research/effective-context-engineering-for-ai-agents;;Liu et al.: Lost in the Middle|https://arxiv.org/abs/2307.03172
 format: troubleshooting
 opening: mistake
+ai_review: 7a3f35ed1e4cd1b0 2026-12-05 AI reviewer (not the author)
 ---
 
 The most common mistake with long AI chats is blaming the model. "It forgot what I said" feels like carelessness, so people repeat themselves louder. Often the text was simply never sent again, or it sat so deep in a crowded input that it barely counted. The limit behind both is the **context window**: all the text, measured in [tokens](@guide:tokens), that a model can reference while producing a reply, *including the reply itself*. Between turns the model does not carry your chat in its head. The application sends the history again each time.
 
-This page is organised by symptom. Find yours, run the quick check, apply the fix. Further down, a small simulation shows why the common fixes behave so differently.
+This page is organized by symptom. Find yours, run the quick check, apply the fix. Further down, a small simulation shows why the common fixes behave so differently.
 
 ## Symptom index
 
@@ -71,7 +72,7 @@ Position matters. Liu and colleagues, in ["Lost in the Middle"](https://arxiv.or
 
 ## Symptom 5: "The chat is slow and expensive"
 
-Each turn resends the history, so input tokens grow with every message, and tool results in an [agent](@guide:agents) loop pile up the same way. **Check** the usage numbers returned by the API. **Fix** by summarising, clearing old tool results, and using [prompt caching](@guide:caching) for the stable beginning. Caching changes what you pay, not whether the tokens occupy the window.
+Each turn resends the history, so input tokens grow with every message, and tool results in an [agent](@guide:agents) loop pile up the same way. **Check** the usage numbers returned by the API. **Fix** by summarizing, clearing old tool results, and using [prompt caching](@guide:caching) for the stable beginning. Caching changes what you pay, not whether the tokens occupy the window.
 
 ## What each fix really does: a simulation
 
@@ -93,7 +94,7 @@ def run(policy):
             elif policy == "pin-rule":
                 while size() > WINDOW - RESERVE:
                     history.pop(1)
-            elif policy == "summarise":  # keep last 3 turns, rest becomes 500 tokens
+            elif policy == "summarize":  # keep last 3 turns, rest becomes 500 tokens
                 history = [("summary", 500)] + history[-3:]
         if lost_at is None and all(k != "rule" for k, _ in history):
             lost_at = t
@@ -101,7 +102,7 @@ def run(policy):
     return lost_at, billed
 
 print("policy       rule text gone at   input tokens over 30 turns")
-for p in ("drop-oldest", "pin-rule", "summarise"):
+for p in ("drop-oldest", "pin-rule", "summarize"):
     lost, billed = run(p)
     print(f"{p:<12} {str(lost or 'never'):<19} {billed:,}")
 ```
@@ -110,10 +111,10 @@ for p in ("drop-oldest", "pin-rule", "summarise"):
 policy       rule text gone at   input tokens over 30 turns
 drop-oldest  12                  175,100
 pin-rule     never               177,000
-summarise    12                  128,800
+summarize    12                  128,800
 ```
 
-Read it like this. Dropping the oldest message loses your rule as soon as the window first fills. Pinning keeps the rule at about the same cost. Summarising is the cheapest here because it empties the window in one go, but the original wording is gone, and whether the rule survives depends on the summary. These totals follow only from the assumed sizes; change the constants to match your chat.
+Read it like this. Dropping the oldest message loses your rule as soon as the window first fills. Pinning keeps the rule at about the same cost. Summarizing is the cheapest here because it empties the window in one go, but the original wording is gone, and whether the rule survives depends on the summary. These totals follow only from the assumed sizes; change the constants to match your chat.
 
 ## Go deeper
 
@@ -160,7 +161,7 @@ end    fact on line 396 of 403
 
 The filler is deliberately dull and identical, which makes this an easy test. Replace it with your own documents for a realistic one. We have not run it against any model.
 
-**Server-side help.** Anthropic offers [compaction](https://platform.claude.com/docs/en/build-with-claude/compaction), which has Claude summarise older turns on the server, and context editing, which clears old tool results or thinking blocks. Compaction is in beta, so check current model support before relying on it. Its engineering team's [context engineering note](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) states the aim well: the smallest set of high-signal tokens that gets the outcome.
+**Server-side help.** Anthropic offers [compaction](https://platform.claude.com/docs/en/build-with-claude/compaction), which has Claude summarize older turns on the server, and context editing, which clears old tool results or thinking blocks. Compaction is in beta, so check current model support before relying on it. Its engineering team's [context engineering note](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) states the aim well: the smallest set of high-signal tokens that gets the outcome.
 
 **When this does not matter.** Short chats and small files never come near the limit. And if a task truly needs the whole text, such as cross-checking a contract end to end, trimming will lose meaning: choose a model with a larger window and verify the result. For coding sessions, see the [Claude Code guide](@guide:claude-code).
 

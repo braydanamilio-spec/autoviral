@@ -11,7 +11,8 @@ value: Đoạn mã dò lộ system prompt do chúng tôi viết và chạy, ch�
 verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
-sources: Anthropic API: Messages|https://platform.claude.com/docs/en/api/messages;;Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OWASP GenAI: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Model Spec (2026-10-29)|https://model-spec.openai.com/2026-10-29.html;;Anthropic: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+sources: Anthropic API: Messages|https://platform.claude.com/docs/en/api/messages/create;;Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OWASP GenAI: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI Model Spec (2026-10-29)|https://model-spec.openai.com/2026-10-29.html;;Anthropic: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+ai_review: 7e490ff66d09d947 2026-12-05 AI reviewer (not the author)
 ---
 
 System prompt không phải tin nhắn bạn gõ, và cũng không phải ổ khóa. Nó là một khối chỉ dẫn cố định nằm phía trên cuộc hội thoại và áp dụng cho mọi lượt: vai trò, giọng điệu, quy tắc, định dạng. Mô hình thường làm theo khá tốt nhưng không hoàn hảo, và người nào trò chuyện được với bot đôi khi cũng thuyết phục được nó bỏ quy tắc. Cách nhanh nhất để biết một system prompt tốt trông thế nào là mổ xẻ một bản dở. Bài này làm đúng như vậy: lấy một bản nháp đầu tiên, phân tích từng dòng, viết lại rồi thử.
@@ -37,7 +38,7 @@ Trả lời ngắn nhưng giải thích mọi thứ thật chi tiết.
 | Nội dung thường gặp | Vai trò, giọng điệu, quy tắc, định dạng, ranh giới | Nhiệm vụ và chi tiết |
 | Người dùng có thấy | Thường là không | Có |
 
-Cả hai cùng nằm trong [cửa sổ ngữ cảnh](@guide:context) của mô hình, nên đều tốn token và đều ảnh hưởng câu trả lời. System prompt chỉ được đặt lên đầu và coi là chỉ dẫn ưu tiên cao hơn: [Model Spec của OpenAI](https://model-spec.openai.com/2026-10-29.html) xếp thẩm quyền theo thứ tự root, system, developer, user, guideline, còn văn bản trích dẫn hay kết quả công cụ mặc định không có thẩm quyền, còn Anthropic hướng dẫn dùng vai trò và system prompt trong [tài liệu prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+Cả hai cùng nằm trong [cửa sổ ngữ cảnh](@guide:context) của mô hình, nên đều tốn token và đều ảnh hưởng câu trả lời. Khác biệt là system prompt được đặt lên đầu và thường được coi là chỉ dẫn ưu tiên cao hơn: [Model Spec của OpenAI](https://model-spec.openai.com/2026-10-29.html) xếp thẩm quyền theo thứ tự root, system, developer, user, guideline, trong khi văn bản trích dẫn hay kết quả công cụ mặc định không có thẩm quyền. Anthropic thì hướng dẫn dùng vai trò và system prompt trong [tài liệu prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ## Mổ xẻ từng dòng
 
@@ -51,7 +52,7 @@ Cả hai cùng nằm trong [cửa sổ ngữ cảnh](@guide:context) của mô h
 | "Khóa API ... sk-VIDU-1234" | Bí mật nằm trong prompt có thể bị lộ | Xóa đi. Khóa chỉ để trong mã phía máy chủ |
 | "ngắn nhưng chi tiết mọi thứ" | Hai quy tắc tự mâu thuẫn | Chọn một và gắn con số: "dưới 120 từ" |
 
-Trong bảy dòng, ba dòng không chỉ là lỗi văn phong mà là rủi ro: lời mời hứa hoàn tiền, luật "đoán đại" và cái khóa. System prompt có thể bị lộ vì người dùng đôi khi khiến mô hình lặp lại chỉ dẫn ẩn. Hãy giả định nội dung có thể thành công khai.
+Trong bảy mục trên, ba mục không chỉ là lỗi văn phong mà là rủi ro: lời mời hứa hoàn tiền, luật "đoán đại" và cái khóa. System prompt có thể bị lộ vì người dùng đôi khi khiến mô hình lặp lại chỉ dẫn ẩn. Hãy giả định nội dung có thể thành công khai.
 
 ## Bản viết lại, có chú thích
 
@@ -139,7 +140,7 @@ Hai trong năm câu làm lộ thông tin mà vẫn qua mặt. Câu diễn ý ti�
 
 ## Đi sâu: prompt nằm ở đâu và không làm được gì
 
-**Hình dạng trong API.** Ở API của Anthropic, nó là tham số `system` cấp cao nhất, được [tài liệu Messages API](https://platform.claude.com/docs/en/api/messages) mô tả là cách đưa bối cảnh và chỉ dẫn như mục tiêu hay vai trò. Nhà cung cấp khác dùng tin nhắn system hoặc developer; tên gọi khác nhau, hãy xem tài liệu hiện hành.
+**Hình dạng trong API.** Ở API của Anthropic, nó là tham số `system` cấp cao nhất, được [tài liệu Messages API](https://platform.claude.com/docs/en/api/messages/create) mô tả là cách đưa bối cảnh và chỉ dẫn như mục tiêu hay vai trò. Nhà cung cấp khác dùng tin nhắn system hoặc developer; tên gọi khác nhau, hãy xem tài liệu hiện hành.
 
 ```json
 {
@@ -169,7 +170,7 @@ for read in (0.10, 0.05):
 
 Phép tính chỉ tính phần system prompt. Lưu lượng thưa hoặc prompt đổi theo người dùng thì tiết kiệm ít hơn nhiều, và prompt ngắn hơn ngưỡng tối thiểu của mô hình (từ 512 đến 4.096 token theo tài liệu) sẽ không được lưu đệm. Xem thêm [prompt caching là gì](@guide:caching).
 
-**Thực tế về bảo mật.** [OWASP xếp prompt injection là rủi ro LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) và nói chưa có cách chặn tuyệt đối. Các biện pháp giảm thiểu chủ yếu nằm ngoài prompt: quyền tối thiểu, kiểm tra đầu ra bằng mã, người duyệt cho hành động rủi ro, đánh dấu nội dung không tin cậy. Với quy trình rủi ro rộng hơn, xem [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) và [dùng AI an toàn](@guide:safety). Tóm lại, system prompt là lời hướng dẫn chứ không phải ranh giới bảo mật. Nó có thể bị phớt lờ khi chỉ dẫn dài hoặc mâu thuẫn, có thể bị lộ, và không thêm được kiến thức mô hình không có. Hai lỗi vận hành hay gặp: quy tắc quan trọng bị chìm ở cuối prompt dài (hãy đưa lên đầu, nêu một lần), và ví dụ mẫu quá giống nhau khiến mô hình sao chép nguyên văn.
+**Thực tế về bảo mật.** [OWASP xếp prompt injection là rủi ro LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) và cho rằng chưa rõ có tồn tại cách chặn tuyệt đối hay không. Các biện pháp giảm thiểu chủ yếu nằm ngoài prompt: quyền tối thiểu, kiểm tra đầu ra bằng mã, người duyệt cho hành động rủi ro, đánh dấu nội dung không tin cậy. Với quy trình rủi ro rộng hơn, xem [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) và [dùng AI an toàn](@guide:safety). Tóm lại, system prompt là lời hướng dẫn chứ không phải ranh giới bảo mật. Nó có thể bị phớt lờ khi chỉ dẫn dài hoặc mâu thuẫn, có thể bị lộ, và không thêm được kiến thức mô hình không có. Hai lỗi vận hành nên để ý: quy tắc quan trọng bị chìm ở cuối prompt dài (hãy đưa lên đầu, nêu một lần), và ví dụ mẫu quá giống nhau khiến mô hình sao chép nguyên văn.
 
 **Khi lời khuyên này KHÔNG áp dụng.** Chat cá nhân một lần không cần system prompt, một user prompt rõ là đủ. Nếu trợ lý có thể thực hiện hành động thật (gửi, trả tiền, xóa), prompt không đủ, hãy dùng phân quyền và bước duyệt. Điều gì tuyệt đối không được xảy ra thì phải được áp dụng bên ngoài mô hình.
 
@@ -185,7 +186,7 @@ Muốn có sẵn các khung để sửa cho trợ lý của bạn? Hãy tải [b
 
 **Nguồn (đã kiểm tra 2026-12-04)**
 
-- [Anthropic API: Messages](https://platform.claude.com/docs/en/api/messages)
+- [Anthropic API: Messages](https://platform.claude.com/docs/en/api/messages/create)
 - [Anthropic: Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [OWASP GenAI: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [OpenAI Model Spec (2026-10-29)](https://model-spec.openai.com/2026-10-29.html)
@@ -200,7 +201,7 @@ Chúng là họ hàng gần. Cả hai đều là chỉ dẫn cố định địn
 
 ### System prompt nên dài bao nhiêu?
 
-Đủ dùng và không dài hơn. Nhiều prompt tốt chỉ vài đoạn ngắn kèm danh sách quy tắc. Nếu nó cứ phình ra, hãy xem liệu một phần nên nằm trong tài liệu truy xuất hoặc trong mã.
+Đủ dùng và không dài hơn. Nhiều khi vài đoạn ngắn kèm danh sách quy tắc là đủ. Nếu nó cứ phình ra, hãy xem liệu một phần nên nằm trong tài liệu truy xuất hoặc trong mã.
 
 ### Người dùng có xem được system prompt của tôi không?
 

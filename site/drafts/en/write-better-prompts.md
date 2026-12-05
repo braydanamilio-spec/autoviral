@@ -13,11 +13,12 @@ verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: Anthropic: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI: Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
+ai_review: 5f68ea498be055a6 2026-12-05 AI reviewer (not the author)
 ---
 
 Why does the same AI give one person a sharp, usable answer and another person a bland one? Usually the model is the same and the difference is the prompt. A prompt is the text you give an AI model to say what you want. Good prompts are not magic spells. They are **clear instructions with enough context**, the kind you would give a capable new colleague who knows nothing about your situation.
 
-Instead of listing rules, this guide takes **one realistic weak prompt**, cuts it apart line by line, and rebuilds it. Each fix maps to a habit you can reuse. This is the everyday-user guide; if you build products or want the technique catalogue (chain of thought, evaluation, structured outputs), read our [prompt engineering guide](@guide:prompt-engineering-guide) next.
+Instead of listing rules, this guide takes **one realistic weak prompt**, cuts it apart line by line, and rebuilds it. Each fix maps to a habit you can reuse. This is the everyday-user guide; if you build products or want the technique catalog (chain of thought, evaluation, structured outputs), read our [prompt engineering guide](@guide:prompt-engineering-guide) next.
 
 ## The patient: one weak prompt (example)
 
@@ -58,7 +59,7 @@ Make sure your examples match what you actually want, because the model copies t
 
 **Line 4: pasted notes.** This is the right instinct (habit 2: give context the model cannot know) with two flaws. Three pages cost [tokens](@guide:tokens) (OpenAI's [token help article](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) explains how to count them) and can bury the instruction, and nothing separates data from instructions. *Fix: include only what a smart outsider needs, and fence the pasted text with tags.* Decide too whether the task is one step or several (habit 5): for big jobs, ask for an outline, review it, then ask for each section.
 
-**Line 5: "Don't make any mistakes."** It cannot be checked, so it changes nothing. What helps is a rule the model can follow: "Use only the facts in the notes", "If something is missing, say so instead of guessing" (habit 6). Language models can produce confident text that is wrong, so asking them to separate facts from assumptions, and verifying important claims yourself, is part of using them responsibly. Our [hallucination guide](@guide:hallucination) goes further.
+**Line 5: "Don't make any mistakes."** It cannot be checked, so it gives the model nothing concrete to do. What helps is a rule the model can follow: "Use only the facts in the notes", "If something is missing, say so instead of guessing" (habit 6). Language models can produce confident text that is wrong, so asking them to separate facts from assumptions, and verifying important claims yourself, is part of using them responsibly. Our [hallucination guide](@guide:hallucination) goes further.
 
 ## The rebuild: before and after
 
@@ -79,7 +80,7 @@ Make sure your examples match what you actually want, because the model copies t
 + </notes>
 ```
 
-Count what changed: five vague lines became six labelled lines plus a fenced block. Each label answers one question the model would otherwise guess. The prompt is a little longer, which costs a few more tokens, but it removes the guesswork that causes a second and third round of edits.
+Count what changed: five vague lines became six labeled lines plus a fenced block. Each label answers one question the model would otherwise guess. The prompt is a little longer, which costs a few more tokens, but it removes the guesswork that causes a second and third round of edits.
 
 ## Check the answer with code, not with a feeling
 
@@ -101,24 +102,25 @@ def check(draft, notes=NOTES):
             "says_not_stated": "not stated" in body}
 
 good = ("Subject: Fresh beans, every month\n"
-  "You already know our beans. Now they can find you. The new monthly box brings one 250 g bag "
-  "to your door, roasted on a Monday so you brew it while the aroma is still lively. There is nothing "
-  "to remember and no last-minute trip when the jar runs empty. Going away for a while? Pause the box. "
-  "Changed your mind? Cancel any time, without a phone call. The price is not stated yet, and we will "
-  "share it before anyone is charged. If your mornings start with a grinder, this one is for you. "
-  "Start your trial from the link below today.")
+  "You already know our beans. Now there is a monthly box, so you have one less order "
+  "to remember. Each box holds a 250 g bag, and we roast the beans on Mondays. It is "
+  "one less job on a busy morning, with beans from the same people you already buy "
+  "from. Going away for a while? You can pause the box. "
+  "Changed your mind? You can cancel any time. Price and delivery date: not stated. "
+  "If your mornings start with a grinder, this box is for you. Start your trial from "
+  "the link below today.")
 
-invented = good.replace("The price is not stated yet", "It costs 12 dollars")
-sneaky = good.replace("one 250 g bag", "one organic 250 g bag")
+invented = good.replace("Price and delivery date: not stated.", "It costs 12 dollars.")
+sneaky = good.replace("a 250 g bag", "a 250 g organic bag")
 
 for name, d in [("good", good), ("invented price", invented), ("sneaky", sneaky)]:
     print(name, check(d))
 ```
 
 ```
-good {'subject': True, 'length_90_110': True, 'words': 103, 'numbers_not_in_notes': [], 'says_not_stated': True}
-invented price {'subject': True, 'length_90_110': True, 'words': 101, 'numbers_not_in_notes': ['12'], 'says_not_stated': False}
-sneaky {'subject': True, 'length_90_110': True, 'words': 104, 'numbers_not_in_notes': [], 'says_not_stated': True}
+good {'subject': True, 'length_90_110': True, 'words': 96, 'numbers_not_in_notes': [], 'says_not_stated': True}
+invented price {'subject': True, 'length_90_110': True, 'words': 94, 'numbers_not_in_notes': ['12'], 'says_not_stated': False}
+sneaky {'subject': True, 'length_90_110': True, 'words': 97, 'numbers_not_in_notes': [], 'says_not_stated': True}
 ```
 
 The invented price is caught twice: a number that is not in the notes, and a missing "not stated". The third draft is the useful lesson. "Organic" appears nowhere in the notes, yet every check passes, because code that compares digits cannot see an invented adjective. So split the quality bar in two: rules a script can enforce (length, required fields, numbers) and claims a person must read.

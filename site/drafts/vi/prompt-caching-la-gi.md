@@ -13,15 +13,16 @@ code_test: run
 sources: Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI: Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API: Caching|https://aistudio.google.com/docs/caching;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
+ai_review: a171d2a7feb290d0 2026-12-05 AI reviewer (not the author)
 ---
 
-"Cache read tokens are 0.1 times the base input tokens price", tức đọc từ cache chỉ tính một phần mười giá đầu vào gốc, theo [tài liệu của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (có ngoại lệ theo mô hình). Nghe như bật lên là lãi. Nhưng cùng tài liệu đó cũng nói lần **ghi** cache đắt hơn đầu vào thường. Vậy cửa hàng của bạn, với lượng khách của bạn, lời hay lỗ?
+"Cache read tokens are 0.1 times the base input", tức đọc từ cache chỉ tính một phần mười giá đầu vào gốc, theo [tài liệu của Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (có ngoại lệ theo mô hình). Nghe như bật lên là lãi. Nhưng cùng tài liệu đó cũng nói lần **ghi** cache đắt hơn đầu vào thường. Vậy cửa hàng của bạn, với lượng khách của bạn, lời hay lỗ?
 
 Dự án nhỏ này trả lời câu đó trước khi bạn tốn đồng nào. Khoảng 45 phút: tính điểm hòa vốn, mô phỏng một ngày của bot chăm sóc khách, viết công cụ tìm chỗ làm vỡ cache, cuối cùng mới (tùy chọn) gọi API thật. Ba bước đầu chỉ cần Python 3. Nếu bạn chỉ dùng ứng dụng chat, bạn không điều khiển được cache, nhưng nguyên tắc sắp xếp prompt ở bước 3 vẫn dùng được.
 
 ## Caching là gì, nói ngắn
 
-Mô hình xử lý đầu vào ở mỗi yêu cầu. Một bot shop có 6.000 [token](@guide:tokens) chính sách đổi trả, bảng size, phí ship thì cứ mỗi câu hỏi "ship về Đà Nẵng bao lâu?" lại xử lý lại cả khối đó. Prompt caching lưu phần **đầu** prompt đã xử lý trong một khoảng ngắn. Yêu cầu sau mở đầu y hệt thì đọc lại với giá rẻ. Câu trả lời vẫn sinh ra như cũ, chỉ khác cách xử lý và tính tiền.
+Mô hình xử lý đầu vào ở mỗi yêu cầu. Một bot shop có vài nghìn [token](@guide:tokens) chính sách đổi trả, bảng size, phí ship thì cứ mỗi câu hỏi "ship về Đà Nẵng bao lâu?" lại xử lý lại cả khối đó. Prompt caching lưu phần **đầu** prompt đã xử lý trong một khoảng ngắn. Yêu cầu sau mở đầu y hệt thì đọc lại với giá rẻ. Câu trả lời vẫn sinh ra như cũ, chỉ khác cách xử lý và tính tiền.
 
 ## Bước 1: bao nhiêu lượt thì hòa vốn?
 

@@ -13,6 +13,7 @@ verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: Anthropic: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;OpenAI: Prompt engineering guide|https://developers.openai.com/api/docs/guides/prompt-engineering;;OWASP GenAI: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;OpenAI: What are tokens and how to count them|https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
+ai_review: 1a2f227ac60b07b1 2026-12-05 AI reviewer (not the author)
 ---
 
 Vì sao cùng một AI, người này nhận được câu trả lời sắc gọn dùng ngay, còn người kia nhận về một đoạn nhạt nhẽo? Thường thì mô hình giống nhau, khác nhau nằm ở prompt. Prompt là đoạn văn bản bạn đưa cho mô hình để nói bạn muốn gì. Prompt hay không phải câu thần chú, mà là **chỉ dẫn rõ ràng kèm đủ ngữ cảnh**, đúng thứ bạn sẽ đưa cho một đồng nghiệp mới giỏi việc nhưng chưa biết gì về hoàn cảnh của bạn.
@@ -136,7 +137,7 @@ Khi câu trả lời vẫn yếu, dùng bảng này để tìm nguyên nhân:
 | Sai định dạng | Chưa nêu định dạng | Chỉ rõ cấu trúc và độ dài |
 | Quá dài | Không có giới hạn độ dài | Đặt số từ hoặc số mục |
 | Bịa dữ kiện | Mô hình đang đoán | Cung cấp văn bản nguồn, cho phép trả lời "không rõ" |
-| Bỏ qua một quy tắc | Quy tắc bị chìm trong prompt dài | Chuyển xuống cuối, viết ngắn và rõ ràng |
+| Bỏ qua một quy tắc | Quy tắc bị chìm trong prompt dài | Đưa lên chỗ dễ thấy, nêu một lần, viết ngắn và rõ ràng |
 | Không nhất quán giữa các lần | Chỉ dẫn mơ hồ | Thêm ví dụ và checklist |
 
 ## Mẫu dùng lại được

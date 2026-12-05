@@ -13,6 +13,7 @@ code_test: run
 sources: Anthropic: Prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;OpenAI: Prompt caching|https://developers.openai.com/api/docs/guides/prompt-caching;;Google Gemini API: Caching|https://aistudio.google.com/docs/caching;;Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows
 format: mini-project
 opening: quote-from-docs
+ai_review: eb385b2a5bca5c2c 2026-12-05 AI reviewer (not the author)
 ---
 
 Anthropic's documentation says, in our paraphrase, that the API can resume from a stored prefix of your prompt instead of processing it again, and that the usage report shows how much was written and how much was read. It is easy to nod along to that. The harder question is whether *your* traffic will actually benefit, because the same feature can lower a bill or raise it.
@@ -21,7 +22,7 @@ So this mini-project starts offline. In about 45 minutes you will simulate a cac
 
 ## The mental model in one paragraph
 
-A model processes its input on every request. If 6,000 [tokens](@guide:tokens) of instructions are identical across a thousand questions a day, that work is repeated a thousand times. Prompt caching keeps the processed **prefix** for a limited time. A later request that begins with exactly the same content reads it back at a lower rate. Writing the entry can cost more than ordinary input, so a cache nobody reads is a loss. The answer is produced the same way; only processing and billing change.
+A model processes its input on every request. If a long block of instructions, thousands of [tokens](@guide:tokens), is identical across a thousand questions a day, that work is repeated a thousand times. Prompt caching keeps the processed **prefix** for a limited time. A later request that begins with exactly the same content reads it back at a lower rate. Writing the entry can cost more than ordinary input, so a cache nobody reads is a loss. The answer is produced the same way; only processing and billing change.
 
 ## Step 1: break-even, before any code on a server
 
@@ -52,7 +53,7 @@ With the 5-minute write, the second request already pays it back. With the 1-hou
 
 ## Step 2: simulate your traffic
 
-Break-even assumes hits. Real hits depend on the gaps between requests. This **simulation** follows rules from the Anthropic docs: the lifetime is refreshed each time the entry is used and is measured from the start of the request. Assumptions: one stable prefix, requests given as minutes since the start, every request begins before or after expiry exactly as listed, no eviction for other reasons.
+Break-even assumes hits. Real hits depend on the gaps between requests. This **simulation** follows rules from the Anthropic docs: the lifetime is refreshed each time the entry is used and is measured from the start of the request. Assumptions: one stable prefix, requests given as minutes since the start, each request starts exactly at the listed time, and there is no eviction for other reasons.
 
 ```python
 def bill(arrivals, ttl, write, read=0.1):
@@ -157,11 +158,11 @@ If reads stay at zero:
 
 ## Go deeper
 
-**Limits that surprise people.** On Anthropic you can set up to 4 breakpoints, and the lookup walks back at most 20 blocks from each, so a conversation that grows by more than that between writes can miss. Caches are not shared between organisations.
+**Limits that surprise people.** On Anthropic you can set up to 4 breakpoints, and the lookup walks back at most 20 blocks from each, so a conversation that grows by more than that between writes can miss. Caches are not shared between organizations.
 
 **Other providers (checked 2026-12-04).** OpenAI's [guide](https://developers.openai.com/api/docs/guides/prompt-caching) describes a 1,024-token minimum for GPT-5.6 and later, a 1.25x write rate for a default 30-minute lifetime, reads at 0.1x or 0.05x depending on the model, and `cached_tokens` in usage. Google's [Gemini docs](https://aistudio.google.com/docs/caching) describe implicit caching with no write surcharge, a 4,096-token minimum on Gemini 3 and 4 models, and they state that retention is best-effort, with no guaranteed saving.
 
-**Where it fits.** Caching is one lever. Shorter prompts, [retrieval](@guide:rag) instead of whole documents, and summarised history all reduce what you send. Cached tokens still occupy the [context window](@guide:context). A common layout is a cached [system prompt](@guide:system-prompts) followed by the changing material. Coding tools such as [Claude Code](@guide:claude-code) depend on a stable beginning too.
+**Where it fits.** Caching is one lever. Shorter prompts, [retrieval](@guide:rag) instead of whole documents, and summarized history all reduce what you send. Cached tokens still occupy the [context window](@guide:context). A common layout is a cached [system prompt](@guide:system-prompts) followed by the changing material. Coding tools such as [Claude Code](@guide:claude-code) depend on a stable beginning too.
 
 **Privacy.** Cached content is still your data. Read the retention terms, and never put per-user secrets in a shared prefix.
 
@@ -188,7 +189,7 @@ It depends on the provider and model: 5 minutes or 1 hour on Anthropic, with oth
 
 ### Is caching the same as the model remembering me?
 
-No. It is a temporary optimisation for identical content, not memory of you.
+No. It is a temporary optimization for identical content, not memory of you.
 
 ### Can caching make my bill bigger?
 

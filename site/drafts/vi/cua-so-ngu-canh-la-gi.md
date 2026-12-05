@@ -13,6 +13,7 @@ code_test: run
 sources: Anthropic: Context windows|https://platform.claude.com/docs/en/build-with-claude/context-windows;;Anthropic: Compaction|https://platform.claude.com/docs/en/build-with-claude/compaction;;Anthropic: Prompting best practices|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices;;Anthropic: Effective context engineering|https://www.anthropic.com/research/effective-context-engineering-for-ai-agents;;Liu và cộng sự: Lost in the Middle|https://arxiv.org/abs/2307.03172
 format: troubleshooting
 opening: mistake
+ai_review: 4e00061b333d8830 2026-12-05 AI reviewer (not the author)
 ---
 
 Chat được vài chục lượt, bạn nhận ra AI làm sai đúng cái điều bạn dặn từ đầu. Phản xạ thường gặp là nhắc lại, gắt hơn một chút. Nhưng nhiều khi đoạn dặn dò ấy đã không còn được gửi đi nữa, hoặc nằm lọt thỏm giữa một đống chữ. Thủ phạm là **cửa sổ ngữ cảnh** (context window): toàn bộ văn bản, tính bằng [token](@guide:tokens), mà mô hình có thể tham chiếu khi viết câu trả lời, *tính luôn cả câu trả lời đó*. Mô hình không tự giữ cuộc trò chuyện trong đầu giữa các lượt. Ứng dụng gửi lại lịch sử mỗi lần.
@@ -103,7 +104,7 @@ ghim quy tắc   không mất               177,000
 tóm tắt        12                      128,800
 ```
 
-Bỏ tin cũ làm mất quy tắc ngay lần đầu cửa sổ đầy. Ghim quy tắc giữ được nó với chi phí gần như ngang nhau. Tóm tắt rẻ nhất trong mô phỏng này vì dọn cửa sổ một lần cho sạch, nhưng câu chữ gốc không còn, và quy tắc có sống sót hay không tùy vào bản tóm tắt. Các tổng số chỉ đúng với giả định đã nêu; hãy sửa hằng số cho giống cuộc chat của bạn.
+Bỏ tin cũ làm mất quy tắc ngay lần đầu cửa sổ đầy. Ghim quy tắc giữ được nó với chi phí gần như ngang nhau. Tóm tắt rẻ nhất trong mô phỏng này vì mỗi lần đầy nó dọn cửa sổ sạch hơn hẳn, nhưng câu chữ gốc không còn, và quy tắc có sống sót hay không tùy vào bản tóm tắt. Các tổng số chỉ đúng với giả định đã nêu; hãy sửa hằng số cho giống cuộc chat của bạn.
 
 Với người viết tiếng Việt có thêm một điểm: cùng nội dung thường tốn nhiều token hơn tiếng Anh, nên cửa sổ đầy sớm hơn bạn ước từ số chữ. Xem [số đo tiếng Việt tốn bao nhiêu token](@guide:vietnamese-token-cost).
 

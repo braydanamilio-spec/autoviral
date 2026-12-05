@@ -14,6 +14,7 @@ updated: 2026-12-04
 code_test: run
 code_data: limits.csv
 sources: Gemini Notebook (NotebookLM): usage limits|https://support.google.com/notebooklm/answer/17670842;;Gemini Notebook (NotebookLM): plans|https://support.google.com/notebooklm/answer/16213268;;Gemini API Additional Terms|https://aistudio.google.com/docs/terms;;OpenAI: Data controls FAQ|https://help.openai.com/en/articles/7730893-data-controls-faq;;NIST AI Risk Management Framework|https://www.nist.gov/itl/ai-risk-management-framework
+ai_review: 5495d3a0aa4e6228 2026-12-05 AI reviewer (not the author)
 ---
 
 ```
@@ -38,7 +39,7 @@ Chúng tôi điền ba hàng từ các trang chính thức ngày 2026-12-04. `un
 tool,limit,reset,input_used_to_improve,source,checked
 ChatGPT personal,unknown,unknown,on by default (can turn off),help.openai.com/en/articles/7730893-data-controls-faq,2026-12-04
 Gemini API unpaid,unknown,unknown,yes (EEA/CH/UK differ),aistudio.google.com/docs/terms,2026-12-04
-Gemini Notebook no plan,100 notebooks; 50 sources each,every 5 h up to a weekly cap,unknown,support.google.com/notebooklm/answer/16213268,2026-12-04
+Gemini Notebook no plan,100 notebooks; 50 sources each,every 5 h up to a weekly cap,no unless you send feedback,support.google.com/notebooklm/answer/16213268,2026-12-04
 ```
 
 Rồi chạy đoạn này trong cùng thư mục. Nó báo dòng quá 30 ngày và những ô bạn còn phải tra:
@@ -58,7 +59,7 @@ with open("limits.csv", newline="") as f:
 ```
 ChatGPT personal | còn mới | cần tra: limit, reset
 Gemini API unpaid | còn mới | cần tra: limit, reset
-Gemini Notebook no plan | còn mới | cần tra: input_used_to_improve
+Gemini Notebook no plan | còn mới | cần tra: không
 ```
 
 Đọc cột `input_used_to_improve` trước cột giới hạn. [Điều khoản Gemini API](https://aistudio.google.com/docs/terms) cho biết với dịch vụ không trả phí, người đánh giá có thể đọc đầu vào và đầu ra, và dặn đừng gửi thông tin nhạy cảm, bí mật hay cá nhân. Người dùng ở EEA, Thụy Sĩ và Anh theo quy định khác. Với ChatGPT cá nhân, [bấm đánh giá](https://help.openai.com/en/articles/7730893-data-controls-faq) một câu trả lời có thể đưa cả cuộc trò chuyện đó vào huấn luyện dù bạn đã tắt tùy chọn. Chat tạm thời không dùng để cải thiện mô hình, nhưng có thể được giữ tối đa 30 ngày vì lý do an toàn.
@@ -78,7 +79,7 @@ Gemini Notebook no plan | còn mới | cần tra: input_used_to_improve
 - [ ] Đưa trợ lý dàn ý, ghi chú và đối tượng; nhờ từng phần một. Yêu cầu ngắn, cụ thể dùng ít [token](@guide:tokens) hơn.
 - [ ] Dán một đoạn ngắn bài viết của chính bạn và nhờ mô hình bắt chước giọng điệu.
 - [ ] Nếu chạm giới hạn, chuyển công cụ cho phần tiếp theo hoặc chờ làm mới.
-- [ ] Đổi vai khi chỉnh sửa: trợ lý là biên tập viên, không phải tác giả. Nhờ nó liệt kê nhận định cần nguồn, tìm câu dài hơn 25 từ, đánh dấu thuật ngữ, kiểm tra tên, ngày, con số.
+- [ ] Đổi vai khi chỉnh sửa: trợ lý là biên tập viên, không phải tác giả. Nhờ nó liệt kê nhận định cần nguồn, tìm câu quá dài, khó đọc, đánh dấu thuật ngữ, kiểm tra tên, ngày, con số.
 - [ ] Tự đọc to bài viết và sửa mọi chỗ nghe không ổn.
 - [ ] Chạy thêm một lượt kiểm tra chính tả và ngữ pháp thông thường.
 
@@ -98,7 +99,7 @@ Gemini Notebook no plan | còn mới | cần tra: input_used_to_improve
 - [ ] Dùng công cụ nhỏ nhất làm được việc.
 - [ ] Mở cuộc trò chuyện mới cho việc mới để ngữ cảnh cũ không chất đống (xem [cửa sổ ngữ cảnh](@guide:context)).
 - [ ] Gộp câu hỏi thành một tin nhắn có cấu trúc.
-- [ ] Giới hạn đầu ra: "năm gạch đầu dòng" hoặc "dưới 150 từ".
+- [ ] Giới hạn đầu ra: "năm gạch đầu dòng" hoặc một mức trần số từ cụ thể.
 - [ ] Giữ một thư viện prompt gồm các mẫu đã hiệu quả.
 - [ ] Làm việc nặng ngay sau khi hạn mức được làm mới.
 
@@ -110,7 +111,7 @@ Gemini Notebook no plan | còn mới | cần tra: input_used_to_improve
 
 ## Đi sâu: nguồn gốc nói gì, và khi nào nên trả phí
 
-**Đã kiểm tra 2026-12-04.** Các trang trợ giúp của Google hiện đặt tên NotebookLM là "Gemini Notebook". [Trang giới hạn sử dụng](https://support.google.com/notebooklm/answer/17670842) không nêu con số cố định cho gói "standard" miễn phí, nói hạn mức làm mới mỗi 5 giờ cho đến một giới hạn theo tuần, và cảnh báo giới hạn có thể thay đổi. [Trang về các gói](https://support.google.com/notebooklm/answer/16213268) ghi 100 notebook mỗi người dùng và 50 nguồn mỗi notebook khi chưa dùng gói trả phí. [Trang kiểm soát dữ liệu của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) nói tùy chọn "Improve the model for everyone" mặc định bật với tài khoản cá nhân và có thể tắt mà vẫn giữ lịch sử. Muốn so sánh từng sản phẩm, xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
+**Đã kiểm tra 2026-12-04.** Các trang trợ giúp của Google hiện đặt tên NotebookLM là "Gemini Notebook". [Trang giới hạn sử dụng](https://support.google.com/notebooklm/answer/17670842) không nêu con số cố định cho gói "standard" miễn phí, nói hạn mức làm mới mỗi 5 giờ cho đến một giới hạn theo tuần, và cảnh báo giới hạn có thể thay đổi. [Trang về các gói](https://support.google.com/notebooklm/answer/16213268) ghi 100 notebook mỗi người dùng và 50 nguồn mỗi notebook khi chưa dùng gói trả phí. Cùng trang đó nói dữ liệu không được dùng để huấn luyện Gemini Notebook trừ khi bạn gửi phản hồi, và khi đó Google có thể xem toàn bộ ngữ cảnh của lượt tương tác, gồm câu hỏi, tệp tải lên và câu trả lời. [Trang kiểm soát dữ liệu của OpenAI](https://help.openai.com/en/articles/7730893-data-controls-faq) nói tùy chọn "Improve the model for everyone" mặc định bật với tài khoản cá nhân và có thể tắt mà vẫn giữ lịch sử. Muốn so sánh từng sản phẩm, xem [công cụ AI miễn phí tốt nhất](@guide:best-free-ai-tools).
 
 **Quy tắc khi nào trả phí.** Chỉ trả khi cả ba điều đều đúng: cùng một giới hạn chặn bạn ít nhất mỗi tuần, việc đó giúp bạn kiếm hoặc tiết kiệm tiền, và không công cụ miễn phí nào lo được giai đoạn đó. Nếu không, hãy luân phiên công cụ theo giai đoạn. Đánh đổi: luân phiên tốn thời gian sao chép, và ghi chú của bạn phải nằm trong một tệp thuần do bạn nắm.
 

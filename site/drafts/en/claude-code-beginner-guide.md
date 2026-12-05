@@ -1,7 +1,7 @@
 ---
 id: claude-code
 title: Claude Code Mini-Project: Your First Safe Session
-description: A 45-minute mini-project that takes you from install to a reviewed, tested change with Claude Code, with milestones, permissions and a fix-it section.
+description: A mini-project of under an hour that takes you from install to a reviewed, tested change with Claude Code, with milestones, permissions and a fix-it section.
 date: 2026-11-24
 order: 7
 resource: claude-code
@@ -13,9 +13,10 @@ verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: Claude Code: Quickstart|https://code.claude.com/docs/en/quickstart;;Claude Code: Memory (CLAUDE.md)|https://code.claude.com/docs/en/memory;;Claude Code: Configure permissions|https://code.claude.com/docs/en/permissions;;Claude Code: Commands|https://code.claude.com/docs/en/commands
+ai_review: 0235efbb5aa29426 2026-12-05 AI reviewer (not the author)
 ---
 
-You have a terminal open and a folder of code you only half understand. You have heard a coding assistant can read the project, change files and run the tests for you, and you would like to try it without risking your work. This mini-project is built for that moment. In about 45 minutes you will install Claude Code, let it explain a project, add one small tested change, and review the result yourself. Features and commands evolve, so treat the official documentation as the source of truth and this page as a map.
+You have a terminal open and a folder of code you only half understand. You have heard a coding assistant can read the project, change files and run the tests for you, and you would like to try it without risking your work. This mini-project is built for that moment. In under an hour you will install Claude Code, let it explain a project, add one small tested change, and review the result yourself. Features and commands evolve, so treat the official documentation as the source of truth and this page as a map.
 
 **What you will build:** one small, tested change in a throwaway Git repository, plus a short CLAUDE.md and two permission rules.
 
@@ -54,7 +55,7 @@ Ask: "Give me an overview of this project: what it does, how it is organized and
 
 ### Milestone 3: create CLAUDE.md (5 min)
 
-Run `/init`. It analyses the project and writes a **CLAUDE.md** with build and test commands, conventions and folders that matter. Open it and cut anything wrong or vague. Anthropic's [memory docs](https://code.claude.com/docs/en/memory) say it is treated as context, not enforcement, and suggest keeping each file under about 200 lines. A starting shape (placeholders in brackets):
+Run `/init`. It analyzes the project and writes a **CLAUDE.md** with build and test commands, conventions and folders that matter. Open it and cut anything wrong or vague. Anthropic's [memory docs](https://code.claude.com/docs/en/memory) say it is treated as context, not enforcement, and suggest keeping each file under about 200 lines. A starting shape (placeholders in brackets):
 
 ```markdown
 # Project notes
@@ -74,7 +75,7 @@ Pick something low-risk: "Add a unit test for the function that parses dates." S
 
 A good prompt has four parts: the goal and symptom ("Login fails with a 500 error when the email has a plus sign"), how to verify ("Run the tests in `tests/auth`"), boundaries ("Only touch files in `src/billing`") and the relevant file names. More in our [prompt guide](@guide:prompts).
 
-For each permission prompt, read the request. You can approve once, approve for the session, or decline and say what you want instead. Be most careful with commands that delete, install packages, change system settings or touch the network.
+For each permission prompt, read the request. You can approve once, decline and say what you want instead, or, where offered, choose not to be asked again. The [permissions docs](https://code.claude.com/docs/en/permissions) say that choice is saved permanently for a Bash command in that repository, but lasts only until the session ends for file edits. Be most careful with commands that delete, install packages, change system settings or touch the network.
 
 **Expected result:** a plan you understood, then a small diff touching only the files you expected.
 
@@ -110,7 +111,7 @@ Put the `*` after the subcommand: the docs warn that `Bash(git * main)` also mat
 
 ## A kata with an answer key: catch the fix that only looks right
 
-No project to practise on? Use this one. A function splits an amount in cents between several people and loses the remainder: 100 split three ways gives three shares of 33. Save `split_v1` to a file, commit it, then ask Claude Code:
+No project to practice on? Use this one. A function splits an amount in cents between several people and loses the remainder: 100 split three ways gives three shares of 33. Save `split_v1` to a file, commit it, then ask Claude Code:
 
 ```
 split_v1 must return one share per person, shares must add up to the total,
@@ -156,12 +157,12 @@ Look at `v2`. It passes both examples and is still wrong across a large part of 
 - **`claude` is not found after install.** Open a new terminal so the path updates, then re-check `claude --version` against the quickstart.
 - **It edits more files than you asked.** Decline, restate the boundary ("only touch `src/billing`") and ask for a plan first.
 - **It says the tests pass but they fail for you.** Believe your terminal. Paste the failure back and ask for a fix.
-- **Answers drift in a long session.** Use `/clear` for a new task or `/compact` to summarise a long one, per [context window](@guide:context) habits.
+- **Answers drift in a long session.** Use `/clear` for a new task or `/compact` to summarize a long one, per [context window](@guide:context) habits.
 - **Prompts never stop.** Resist a broad rule such as `Bash(git *)`: it permits every git subcommand.
 
 ## Go deeper: memory, cost and limits
 
-Claude Code works inside a context window that long sessions fill with file contents and command output, and usage is counted in [tokens](@guide:tokens) against your plan or API bill. Keep CLAUDE.md concise, since it is loaded often; the systems behind such tools rely on [prompt caching](@guide:caching) to keep repeated context affordable. The docs say each session starts with a fresh context window, so durable rules belong in CLAUDE.md, not in chat. Claude Code is an [AI agent](@guide:agents) specialised for software work; for a full CLAUDE.md walkthrough see [CLAUDE.md project setup](@guide:claude-md-project-setup), and for connecting tools see the [MCP guide](@guide:mcp).
+Claude Code works inside a context window that long sessions fill with file contents and command output, and usage is counted in [tokens](@guide:tokens) against your plan or API bill. Keep CLAUDE.md concise, since it is loaded often; the systems behind such tools rely on [prompt caching](@guide:caching) to keep repeated context affordable. The docs say each session starts with a fresh context window, so durable rules belong in CLAUDE.md, not in chat. Claude Code is an [AI agent](@guide:agents) specialized for software work; for a full CLAUDE.md walkthrough see [CLAUDE.md project setup](@guide:claude-md-project-setup), and for connecting tools see the [MCP guide](@guide:mcp).
 
 **Safety habits:** do not keep secrets in files the tool can read; use environment variables and ignore lists. Be careful with untrusted content such as issues or web pages, which can contain text that tries to steer the tool. Try risky experiments on a branch.
 

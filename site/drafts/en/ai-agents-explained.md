@@ -6,13 +6,14 @@ date: 2026-11-23
 order: 6
 resource: agents
 related: rag, claude-code, prompts
-value: A runnable agent loop with a scripted stand-in model that shows four guards firing, plus token-growth and step-reliability calculations we ran.
+value: A runnable agent loop with a scripted stand-in model that shows the approval gate, repeated-call stop and token budget firing, plus token-growth and step-reliability calculations we ran.
 verified: 2026-12-04
 updated: 2026-12-04
 code_test: run
 sources: Anthropic: Building effective agents|https://www.anthropic.com/research/building-effective-agents;;Anthropic: Multi-agent research system|https://www.anthropic.com/research/multi-agent-research-system;;Claude docs: Tool use|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Yao et al.: ReAct|https://arxiv.org/abs/2210.03629;;MCP specification|https://modelcontextprotocol.io/specification;;OWASP: LLM01 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 format: decision-tree
 opening: number-from-a-source
+ai_review: 11d42705c736784c 2026-12-05 AI reviewer (not the author)
 ---
 
 Anthropic's engineering team reports that in its data, agents typically use about 4x more tokens than chat interactions, and multi-agent systems about 15x more than chats ([multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)). That is part of the price of autonomy, and it is why the first question should not be "how do I build an agent?" but "do I need one?". This page takes you from your situation to a recommendation, then lets you watch the guard rails of a small agent work.
@@ -63,7 +64,7 @@ READ_ONLY = {"search", "read_page"}
 def agent(scripted, approve=lambda call: False):
     used, seen, log = 0, {}, []
     for step in range(MAX_STEPS):
-        used += 3_000 + 1_000 * step          # the history is resent each call
+        used += 3000 + 1000 * step            # the history is resent each call
         if used > BUDGET:
             return log + [f"stop: token budget at step {step + 1}"], used
         call = scripted(step)
@@ -100,7 +101,7 @@ stuck in a loop: ran: search | ran: search | stop: same call 3 times: search  [1
 wandering: ran: read_page | ran: read_page | ran: read_page | ran: read_page | ran: read_page | ran: read_page | stop: token budget at step 7  [42,000 tokens]
 ```
 
-In the second run we scripted the model to obey an instruction planted in a web page. The approval gate stopped the email without needing to recognise the attack. In the last run the budget fired before the step cap, which is why you want both.
+In the second run we scripted the model to obey an instruction planted in a web page. The approval gate stopped the email without needing to recognize the attack. In the last run the budget fired before the step cap, which is why you want both.
 
 To make it real, replace `scripted` with a model call. With Claude, the [tool use docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) show the round trip: the model returns a `tool_use` block, your code runs the operation and sends back a `tool_result`.
 
@@ -115,7 +116,7 @@ Pick one narrow job with a clear finish. Start with read-only tools. State the g
 ```python
 print("steps  input tokens   p=0.99   p=0.95")
 for n in (1, 5, 10, 20):
-    tokens = sum(3_000 + 1_000 * i for i in range(n))
+    tokens = sum(3000 + 1000 * i for i in range(n))
     print(f"{n:>5}  {tokens:>12,}   {0.99 ** n:>6.2f}   {0.95 ** n:>6.2f}")
 ```
 
