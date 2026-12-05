@@ -9,7 +9,7 @@ category: basics
 tags: thuật ngữ AI|người mới|giải thích dễ hiểu
 tagkeys: ai-glossary|beginners|plain-language
 flow: Nghe từ lạ>Tra theo chữ cái>Hiểu nghĩa đời thường>Thử một lần>Nhớ bằng ví dụ
-glance: Số thuật ngữ=Khoảng 35 từ cốt lõi|Sắp xếp theo=Bảng chữ cái, có chú thích nhóm việc|Cần kiến thức nền=Không cần biết lập trình
+glance: Số thuật ngữ=Khoảng 30 từ cốt lõi|Sắp xếp theo=Bảng chữ cái, có chú thích nhóm việc|Cần kiến thức nền=Không cần biết lập trình
 anchors: thuật ngữ AI|thuật ngữ AI thông dụng|từ điển AI|giải thích thuật ngữ AI
 sources: Google Machine Learning Glossary|https://developers.google.com/machine-learning/glossary;;OpenAI Tokenizer|https://platform.openai.com/tokenizer;;Anthropic - Prompt engineering overview|https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview;;Model Context Protocol - Giới thiệu|https://modelcontextprotocol.io/introduction
 related: tokens, context, agents, llm-explained
