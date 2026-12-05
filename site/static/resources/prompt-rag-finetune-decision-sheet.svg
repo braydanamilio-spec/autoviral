@@ -5,13 +5,13 @@
 <text x="40" y="52" font-size="24" font-weight="700" fill="#f8fafc">Weighted score (example support bot)</text>
 <text x="40" y="84" font-size="16" fill="#94a3b8">Weights: fresh 3, citations 3, style 2, setup 2, upkeep 1</text>
 <text x="40" y="170" font-size="18" font-weight="700" fill="#f1f5f9">Prompting</text>
-<rect x="230" y="146" width="290" height="38" rx="6" fill="#38bdf8"/>
+<rect x="230" y="146" width="290" height="38" rx="6" fill="#7bb4d6"/>
 <text x="532" y="173" font-size="20" font-weight="700" fill="#f1f5f9">33</text>
 <text x="40" y="250" font-size="18" font-weight="700" fill="#f1f5f9">RAG</text>
-<rect x="230" y="226" width="396" height="38" rx="6" fill="#34d399"/>
+<rect x="230" y="226" width="396" height="38" rx="6" fill="#79c2a0"/>
 <text x="638" y="253" font-size="20" font-weight="700" fill="#f1f5f9">45</text>
 <text x="40" y="330" font-size="18" font-weight="700" fill="#f1f5f9">Fine-tuning</text>
-<rect x="230" y="306" width="176" height="38" rx="6" fill="#fbbf24"/>
+<rect x="230" y="306" width="176" height="38" rx="6" fill="#d9bd6a"/>
 <text x="418" y="333" font-size="20" font-weight="700" fill="#f1f5f9">20</text>
 <line x1="230" y1="125" x2="230" y2="385" stroke="#475569" stroke-width="2"/>
 <text x="40" y="408" font-size="15" fill="#94a3b8">Hypothetical numbers. Change the weights and the winner can change.</text>

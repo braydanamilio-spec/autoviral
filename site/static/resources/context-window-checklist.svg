@@ -2,36 +2,36 @@
 <title>Long chat troubleshooting map</title><desc>Table of five symptoms of a long AI chat with their likely cause and fix, and a note that a 20-turn chat is about 16,800 tokens.</desc>
 <rect width="760" height="430" rx="16" fill="#0f172a"/>
 <text x="24" y="34" font-size="18" font-weight="bold" fill="#f8fafc">Long chat going wrong? Symptom, cause, fix</text>
-<text x="24" y="64" font-size="15" font-weight="bold" fill="#38bdf8">Symptom</text>
-<text x="262" y="64" font-size="15" font-weight="bold" fill="#38bdf8">Likely cause</text>
-<text x="492" y="64" font-size="15" font-weight="bold" fill="#38bdf8">Fix</text>
+<text x="24" y="64" font-size="15" font-weight="bold" fill="#7bb4d6">Symptom</text>
+<text x="262" y="64" font-size="15" font-weight="bold" fill="#7bb4d6">Likely cause</text>
+<text x="492" y="64" font-size="15" font-weight="bold" fill="#7bb4d6">Fix</text>
 <rect x="16" y="74" width="728" height="56" rx="8" fill="#1e293b"/>
 <text x="24" y="97" font-size="14" fill="#f8fafc">Ignores part of</text>
 <text x="24" y="115" font-size="14" fill="#f8fafc">the document</text>
 <text x="262" y="97" font-size="14" fill="#e2e8f0">Key part sits in the</text>
 <text x="262" y="115" font-size="14" fill="#e2e8f0">middle of a long paste</text>
-<text x="492" y="97" font-size="14" fill="#34d399">Paste one section; put the</text>
-<text x="492" y="115" font-size="14" fill="#34d399">question next to it</text>
+<text x="492" y="97" font-size="14" fill="#79c2a0">Paste one section; put the</text>
+<text x="492" y="115" font-size="14" fill="#79c2a0">question next to it</text>
 <rect x="16" y="136" width="728" height="56" rx="8" fill="#172033"/>
 <text x="24" y="169" font-size="14" fill="#f8fafc">Drops an early rule</text>
 <text x="262" y="159" font-size="14" fill="#e2e8f0">Old rule buried under</text>
 <text x="262" y="177" font-size="14" fill="#e2e8f0">later messages</text>
-<text x="492" y="159" font-size="14" fill="#34d399">Restate it; move it to a</text>
-<text x="492" y="177" font-size="14" fill="#34d399">system prompt</text>
+<text x="492" y="159" font-size="14" fill="#79c2a0">Restate it; move it to a</text>
+<text x="492" y="177" font-size="14" fill="#79c2a0">system prompt</text>
 <rect x="16" y="198" width="728" height="56" rx="8" fill="#1e293b"/>
 <text x="24" y="221" font-size="14" fill="#f8fafc">Quality falls as the</text>
 <text x="24" y="239" font-size="14" fill="#f8fafc">chat grows</text>
 <text x="262" y="231" font-size="14" fill="#e2e8f0">Topic drift, mixed jobs</text>
-<text x="492" y="231" font-size="14" fill="#34d399">Handoff summary, new chat</text>
+<text x="492" y="231" font-size="14" fill="#79c2a0">Handoff summary, new chat</text>
 <rect x="16" y="260" width="728" height="56" rx="8" fill="#172033"/>
 <text x="24" y="293" font-size="14" fill="#f8fafc">Reply stops mid-way</text>
 <text x="262" y="283" font-size="14" fill="#e2e8f0">Input left little room</text>
 <text x="262" y="301" font-size="14" fill="#e2e8f0">for the output</text>
-<text x="492" y="293" font-size="14" fill="#34d399">Shorter input, ask in parts</text>
+<text x="492" y="293" font-size="14" fill="#79c2a0">Shorter input, ask in parts</text>
 <rect x="16" y="322" width="728" height="56" rx="8" fill="#1e293b"/>
 <text x="24" y="355" font-size="14" fill="#f8fafc">Repeats or contradicts</text>
 <text x="262" y="345" font-size="14" fill="#e2e8f0">Two drafts both stay</text>
 <text x="262" y="363" font-size="14" fill="#e2e8f0">in the history</text>
-<text x="492" y="355" font-size="14" fill="#34d399">Say which one is final</text>
-<text x="24" y="412" font-size="14" fill="#fbbf24">20 turns plus a 6,000-word paste is about 16,800 tokens: rarely a full window.</text>
+<text x="492" y="355" font-size="14" fill="#79c2a0">Say which one is final</text>
+<text x="24" y="412" font-size="14" fill="#d9bd6a">20 turns plus a 6,000-word paste is about 16,800 tokens: rarely a full window.</text>
 </svg>

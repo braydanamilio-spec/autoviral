@@ -403,7 +403,7 @@ def _meta_for(it, lang):
 for _l in FULL:
     for _it in DATA[_l]["article"].values():
         _it["_m"] = _meta_for(_it, _l)
-CAT_COLOR = {"basics": "#22d3ee", "prompting": "#c084fc", "agents-tools": "#fb923c", "workflows": "#60a5fa"}
+CAT_COLOR = {k: v[0][0] for k, v in json.load(open(os.path.join(REPO, "design", "tokens.json"), encoding="utf-8"))["category"].items() if k[0] != "_"}   # dark-theme tokens (diagrams are dark)
 css_src = open(os.path.join(ROOT, "static", "style.css"), encoding="utf-8").read()
 CSS_MIN = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/", "", css_src, flags=re.S)).replace(";}", "}").strip()
 SITEMAP = []   # (url, lastmod, alt dict)
@@ -1572,7 +1572,7 @@ def start3(lang):
     cards = []
     for n, i in enumerate(ids, 1):
         a = DATA[lang]["article"][i]
-        color = CAT_COLOR.get(a["_m"]["category"], "#22d3ee")
+        color = CAT_COLOR.get(a["_m"]["category"], CAT_COLOR["basics"])
         cards.append('<article class="sc" style="--c:%s"><span class="n">%02d</span><h3><a class="stretch" href="%s">%s</a></h3><p>%s</p><span class="go" aria-hidden="true">→</span></article>'
                      % (color, n, a["url"], esc(a["title"]), esc(a["description"])))
     return '<section class="block rv"><div class="shead"><h2>%s</h2></div><p class="sub">%s</p><div class="start3">%s</div></section>' % (esc(s["start_title"]), esc(s["start_sub"]), "".join(cards))

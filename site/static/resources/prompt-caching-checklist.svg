@@ -6,13 +6,13 @@
 <rect x="24" y="86" width="560" height="34" rx="6" fill="#1e293b"/><rect x="24" y="86" width="450" height="34" rx="6" fill="#94a3b8"/>
 <text x="598" y="110" font-size="16" font-weight="bold" fill="#f8fafc">82,000</text>
 <text x="24" y="162" font-size="15" fill="#e2e8f0">Caching, all inside 5 minutes</text>
-<rect x="24" y="170" width="560" height="34" rx="6" fill="#1e293b"/><rect x="24" y="170" width="105" height="34" rx="6" fill="#34d399"/>
+<rect x="24" y="170" width="560" height="34" rx="6" fill="#1e293b"/><rect x="24" y="170" width="105" height="34" rx="6" fill="#79c2a0"/>
 <text x="598" y="194" font-size="16" font-weight="bold" fill="#f8fafc">19,200</text>
 <text x="24" y="246" font-size="15" fill="#e2e8f0">Caching, gaps over 5 minutes</text>
-<rect x="24" y="254" width="560" height="34" rx="6" fill="#1e293b"/><rect x="24" y="254" width="560" height="34" rx="6" fill="#f87171"/>
+<rect x="24" y="254" width="560" height="34" rx="6" fill="#1e293b"/><rect x="24" y="254" width="560" height="34" rx="6" fill="#ea8d99"/>
 <text x="598" y="278" font-size="16" font-weight="bold" fill="#f8fafc">102,000</text>
 <rect x="24" y="320" width="712" height="92" rx="8" fill="#1e293b"/>
-<text x="38" y="346" font-size="14" fill="#fbbf24">Assumptions: write = 1.25x, read = 0.1x base input price</text>
-<text x="38" y="370" font-size="14" fill="#fbbf24">(Anthropic docs, checked 2026-12-02). Unit = one token at base price.</text>
-<text x="38" y="394" font-size="14" fill="#fbbf24">Second request already pays off, if it hits the cache.</text>
+<text x="38" y="346" font-size="14" fill="#d9bd6a">Assumptions: write = 1.25x, read = 0.1x base input price</text>
+<text x="38" y="370" font-size="14" fill="#d9bd6a">(Anthropic docs, checked 2026-12-02). Unit = one token at base price.</text>
+<text x="38" y="394" font-size="14" fill="#d9bd6a">Second request already pays off, if it hits the cache.</text>
 </svg>

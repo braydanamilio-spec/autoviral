@@ -2,34 +2,34 @@
 <title>RAG nhỏ: pipeline và kết quả kiểm thử</title><desc>Luồng từ ba tài liệu đến 16 chunk, chỉ mục từ khóa và top 3 kết quả, kèm tỷ lệ trúng cho 12 câu dùng đúng từ và 5 câu diễn đạt lại.</desc>
 <rect width="760" height="430" rx="16" fill="#0f172a"/>
 <text x="24" y="36" font-size="18" font-weight="bold" fill="#f8fafc">Pipeline dựng trong khoảng 25 dòng</text>
-<rect x="24" y="52" width="152" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-<text x="100" y="78" font-size="16" font-weight="bold" fill="#38bdf8" text-anchor="middle">Tài liệu</text>
+<rect x="24" y="52" width="152" height="86" rx="10" fill="#1e293b" stroke="#7bb4d6" stroke-width="2"/>
+<text x="100" y="78" font-size="16" font-weight="bold" fill="#7bb4d6" text-anchor="middle">Tài liệu</text>
 <text x="100" y="100" font-size="14" fill="#e2e8f0" text-anchor="middle">3 checklist</text>
 <path d="M180 95 L200 95" stroke="#94a3b8" stroke-width="3"/><path d="M200 95 l-8 -6 v12 z" fill="#94a3b8"/>
-<rect x="216" y="52" width="152" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-<text x="292" y="78" font-size="16" font-weight="bold" fill="#38bdf8" text-anchor="middle">Chunk</text>
+<rect x="216" y="52" width="152" height="86" rx="10" fill="#1e293b" stroke="#7bb4d6" stroke-width="2"/>
+<text x="292" y="78" font-size="16" font-weight="bold" fill="#7bb4d6" text-anchor="middle">Chunk</text>
 <text x="292" y="100" font-size="14" fill="#e2e8f0" text-anchor="middle">tách theo ## ,</text>
 <text x="292" y="120" font-size="14" fill="#e2e8f0" text-anchor="middle">16 chunk</text>
 <path d="M372 95 L392 95" stroke="#94a3b8" stroke-width="3"/><path d="M392 95 l-8 -6 v12 z" fill="#94a3b8"/>
-<rect x="408" y="52" width="152" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-<text x="484" y="78" font-size="16" font-weight="bold" fill="#38bdf8" text-anchor="middle">Chỉ mục</text>
+<rect x="408" y="52" width="152" height="86" rx="10" fill="#1e293b" stroke="#7bb4d6" stroke-width="2"/>
+<text x="484" y="78" font-size="16" font-weight="bold" fill="#7bb4d6" text-anchor="middle">Chỉ mục</text>
 <text x="484" y="100" font-size="14" fill="#e2e8f0" text-anchor="middle">điểm từ khóa</text>
 <text x="484" y="120" font-size="14" fill="#e2e8f0" text-anchor="middle">(kiểu TF-IDF)</text>
 <path d="M564 95 L584 95" stroke="#94a3b8" stroke-width="3"/><path d="M584 95 l-8 -6 v12 z" fill="#94a3b8"/>
-<rect x="600" y="52" width="152" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-<text x="676" y="78" font-size="16" font-weight="bold" fill="#38bdf8" text-anchor="middle">Top 3</text>
+<rect x="600" y="52" width="152" height="86" rx="10" fill="#1e293b" stroke="#7bb4d6" stroke-width="2"/>
+<text x="676" y="78" font-size="16" font-weight="bold" fill="#7bb4d6" text-anchor="middle">Top 3</text>
 <text x="676" y="100" font-size="14" fill="#e2e8f0" text-anchor="middle">gửi cho mô</text>
 <text x="676" y="120" font-size="14" fill="#e2e8f0" text-anchor="middle">hình + prompt</text>
 <text x="24" y="190" font-size="16" font-weight="bold" fill="#f8fafc">Bộ kiểm thử: 17 câu, hạng của chunk đúng</text>
 <text x="24" y="214" font-size="15" fill="#e2e8f0">Câu dùng đúng từ (12)</text>
 <rect x="24" y="224" width="540" height="26" rx="6" fill="#1e293b"/>
-<rect x="24" y="224" width="495" height="26" rx="6" fill="#34d399"/>
+<rect x="24" y="224" width="495" height="26" rx="6" fill="#79c2a0"/>
 <text x="24" y="272" font-size="15" font-weight="bold" fill="#f8fafc">Hạng 1: 11   top 3: 12</text>
 <text x="24" y="290" font-size="15" fill="#e2e8f0">Câu diễn đạt lại (5)</text>
 <rect x="24" y="300" width="540" height="26" rx="6" fill="#1e293b"/>
-<rect x="24" y="300" width="3" height="26" rx="6" fill="#f87171"/>
+<rect x="24" y="300" width="3" height="26" rx="6" fill="#ea8d99"/>
 <text x="24" y="348" font-size="15" font-weight="bold" fill="#f8fafc">Hạng 1: 0   top 3: 1</text>
 <rect x="24" y="370" width="712" height="46" rx="8" fill="#1e293b"/>
-<text x="38" y="389" font-size="14" fill="#fbbf24">Trượt ở câu diễn đạt lại là lỗi truy xuất:</text><text x="38" y="407" font-size="14" fill="#fbbf24">sửa prompt không cứu được.</text>
+<text x="38" y="389" font-size="14" fill="#d9bd6a">Trượt ở câu diễn đạt lại là lỗi truy xuất:</text><text x="38" y="407" font-size="14" fill="#d9bd6a">sửa prompt không cứu được.</text>
 <text x="580" y="233" font-size="14" fill="#94a3b8">thanh = tỷ lệ hạng 1</text>
 </svg>

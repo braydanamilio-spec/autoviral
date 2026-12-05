@@ -7,7 +7,7 @@ import re
 W, H = 800, 450
 BG, PANEL, PANEL2, LINE = "#0a0e1a", "#121a30", "#18223d", "#243052"
 TEXT, MUTED, ONACC = "#e8edf8", "#93a1bf", "#04121a"
-OK, BAD = "#4ade80", "#fb7185"
+OK, BAD = "#79c295", "#ea8d99"
 FONT = "Inter,system-ui,'Segoe UI',Roboto,'Noto Sans','Noto Sans Arabic','Noto Sans Devanagari','Noto Sans Thai',sans-serif"
 MONO = "'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace"
 
@@ -99,7 +99,7 @@ class Canvas:
 
     def svg(self, color, label):
         return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="%s">'
-                '<defs><radialGradient id="g" cx="%d%%" cy="0%%" r="90%%"><stop offset="0" stop-color="%s" stop-opacity=".22"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient></defs>'
+                '<defs><radialGradient id="g" cx="%d%%" cy="0%%" r="90%%"><stop offset="0" stop-color="%s" stop-opacity=".07"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient></defs>'
                 '<rect width="%d" height="%d" fill="%s"/><rect width="%d" height="%d" fill="url(#g)"/>%s</svg>'
                 % (W, H, W, H, html.escape(label), 90 if self.rtl else 10, color, color, W, H, BG, W, H, "".join(self.p)))
 
@@ -239,7 +239,7 @@ def lay_code(c, d, color):
     if not code or len(code) < 3:
         return False
     c.rect(36, 36, 728, 378, "#060a14", 18, LINE)
-    for i, col in enumerate((BAD, "#facc15", OK)):
+    for i, col in enumerate((BAD, "#d9bd6a", OK)):
         c.circle(66 + i * 26, 66, 7, col)
     c.path([(38, 96), (762, 96)], LINE, 2)
     for i, ln in enumerate(code[:8]):
