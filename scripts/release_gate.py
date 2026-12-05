@@ -164,7 +164,7 @@ def facebook_check(it, review, now):
     up = it.get("upload") or {}
     if up.get("state") != "uploaded" or not up.get("yt_id"):
         return "not on YouTube yet"
-    why = approved_after(review, "approved", it.get("voiced_at"))
+    why = approval(it, review, it.get("voiced_at"))   # the owner, or the fail-closed automatic gate (OFF by default)
     if why:
         return why
     p = script_path(it)
@@ -268,7 +268,7 @@ def cmd_voice(a, reviews):
         return 0
     runs = [(it, dispatch("render.yml", "slug=" + it["slug"], "langs=" + suffix(it), "stage=final", "approved_visual=true", "voice=free")
              if it.get("kind") == "short" else
-             dispatch("render-long.yml", "slug=" + it["slug"], "langs=" + it["lang"], "draft=false", "qc=enforce", "align=ctc", "hf=true")) for it in todo]
+             dispatch("render-long.yml", "slug=" + it["slug"], "langs=" + it["lang"], "draft=false", "qc=enforce", "align=ctc", "hf=true", "shards=%d" % (4 if it["lang"] in ("de", "fr", "pt-BR") else 1))) for it in todo]
     failed = 0
     for it, run in runs:
         cid = it["id"]
@@ -303,12 +303,16 @@ def cmd_voice(a, reviews):
     return failed
 
 
-def release_meta(it, slot, words_file):
+def human_approved(it, review):
+    return not approved_after(review, "approved", it.get("voiced_at"))
+
+
+def release_meta(it, slot, words_file, reviewed=False):
     import long_release as LR
     base = json.load(open(os.path.join(R, "site/config.json"), encoding="utf-8"))["base_url"].rstrip("/")
     S = json.load(open(script_path(it), encoding="utf-8"))
     words = json.load(open(words_file, encoding="utf-8")) if os.path.exists(words_file) else []
-    return LR.meta(it["slug"], it["lang"], it, S, words, base, slot["publish_at"])
+    return LR.meta(it["slug"], it["lang"], it, S, words, base, slot["publish_at"], reviewed)
 
 
 def cmd_upload(a, reviews):
@@ -350,7 +354,7 @@ def cmd_upload(a, reviews):
             print("::error::%s: artifact lacks mp4/thumbnail/srt" % cid); failed = 1
             continue
         mp = os.path.join(d, "meta.json")
-        json.dump(release_meta(it, slot, files[".words.json"]), open(mp, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump(release_meta(it, slot, files[".words.json"], human_approved(it, reviews.get(cid))), open(mp, "w", encoding="utf-8"), ensure_ascii=False)
 
         def claim(x, slot=slot, sha=it["voiced_sha"]):   # the lock: pushed BEFORE the upload, never removed automatically
             if x.get("upload") or x.get("voiced_sha") != sha or uploads_today(AD.load()["items"], utcnow()) >= cap:
@@ -404,7 +408,7 @@ def cmd_facebook(a, reviews):
             print("::warning::%s: render artifact is gone (14 days): post by hand" % cid)
             continue
         mp = os.path.join(d, "meta.json")
-        json.dump(release_meta(it, {"publish_at": at}, os.path.join(d, cid + ".words.json")), open(mp, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump(release_meta(it, {"publish_at": at}, os.path.join(d, cid + ".words.json"), human_approved(it, reviews.get(cid))), open(mp, "w", encoding="utf-8"), ensure_ascii=False)
 
         def claim(x, at=at):
             if x.get("facebook"):

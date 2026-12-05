@@ -51,6 +51,21 @@ class Gate(unittest.TestCase):
         self.assertTrue(A.reasons(item(), None, [], ON, NOW + datetime.timedelta(days=200), PRE))
         self.assertTrue(A.reasons(item(), None, [], ON, NOW, lambda p: None))
 
+    def test_unreviewed_video_never_claims_a_human_review(self):
+        import long_release as LR
+        S = json.load(open(os.path.join(R, "render/long/tokens.en.json"), encoding="utf-8"))
+        make = lambda **k: LR.meta("tokens", "en", {}, S, [], "https://x", "t", **k)
+        for k in ("description", "fb_caption"):
+            self.assertIn("reviewed by a person", make()[k])
+            self.assertNotIn("reviewed by a person", make(reviewed=False)[k])
+            self.assertIn("AI-generated narration.", make(reviewed=False)[k])
+            self.assertIn("trademarks", make(reviewed=False)[k])
+        self.assertEqual(set(LR.AI_ONLY), set(LR.disc_lines()))
+
+    def test_facebook_grabcast_default_off(self):
+        c = json.load(open(os.path.join(R, "config/publish_schedule.json"), encoding="utf-8"))["grabcast"]
+        self.assertEqual((c["enabled"], c["owner_ok"], c["facebook"]), (False, None, False))
+
     def test_synthetic_flag_is_sent(self):
         for f, s in (("scripts/yt_upload.py", '"containsSyntheticMedia": True'), ("scripts/gc_release.py", '"contains_synthetic_media": True')):
             self.assertIn(s, open(os.path.join(R, f), encoding="utf-8").read())

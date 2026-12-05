@@ -86,12 +86,15 @@ def due(items, reviews, plan, now, c):
     return out
 
 
-def post_one(it, slot, account, meta, video):
-    key = hashlib.sha1(("av|" + it["id"] + "|" + it["voiced_sha"]).encode()).hexdigest()[:32]   # fixed per (clip, channel)
+def post_one(it, slot, account, meta, video, platform="youtube"):
+    fb = platform == "facebook"
+    key = hashlib.sha1((("av-fb|" if fb else "av|") + it["id"] + "|" + it["voiced_sha"]).encode()).hexdigest()[:32]   # fixed per (clip, channel)
     media = GP.upload(video, "long", 0, "up-" + key, "video/mp4")
-    body = {"title": meta["title"][:100], "caption": meta["description"][:4900], "media_ids": [media], "timezone": "UTC",
-            "targets": [{"account_id": account, "kind": "video", "options": {"privacy_status": "public", "made_for_kids": False,
-                                                                              "contains_synthetic_media": True, "category_id": "27"}}]}
+    # a Page post cannot carry the YouTube link yet (unknown at scheduling time): drop that placeholder line
+    caption = "\n".join(x for x in meta["fb_caption"].split("\n") if not x.startswith("▶ YouTube:")) if fb else meta["description"]
+    options = {} if fb else {"privacy_status": "public", "made_for_kids": False, "contains_synthetic_media": True, "category_id": "27"}
+    body = {"title": meta["title"][:100], "caption": caption[:4900], "media_ids": [media], "timezone": "UTC",
+            "targets": [{"account_id": account, "kind": "video", "options": options}]}
     st, d = GP.gc("POST", "posts", body, idem="post-" + key)
     check_response(st, d, "create")
     pid = str(((d.get("post") or d)).get("id") or "")
@@ -125,7 +128,7 @@ def cmd_schedule(a, reviews, c):
         if RG.gh("run", "download", str(it["run_id"]), "-n", "long-%s-%s" % (it["slug"], it["lang"]), "-D", d).returncode:
             print("::warning::%s: render artifact is gone (14 days): voice it again" % cid)
             continue
-        meta = RG.release_meta(it, slot, os.path.join(d, cid + ".words.json"))
+        meta = RG.release_meta(it, slot, os.path.join(d, cid + ".words.json"), RG.human_approved(it, reviews.get(cid)))
 
         def claim(x, slot=slot, at=at):   # the lock, pushed before any GrabCast call
             if x.get("upload") and not retryable(x, RG.utcnow()):
@@ -154,9 +157,66 @@ def cmd_schedule(a, reviews, c):
             return True
         RG.update_item(cid, done, "grabcast: %s %s" % (cid, result["state"]), a.push)
         print(cid, result["state"])
+        if result["state"] == "scheduled" and c.get("facebook") is True:
+            failed |= facebook_post(a, it, slot, meta, os.path.join(d, cid + ".mp4"))
         if stop:
             break
     return failed
+
+
+def facebook_post(a, it, slot, meta, video):
+    """The same approved video to the language's Page through GrabCast (config grabcast.facebook, default false). item.facebook
+    is the same lock the direct Graph API path uses, so a Page never gets a video twice."""
+    cid = it["id"]
+    account = os.environ.get("GRABCAST_ACC_FB_" + GP.key_of(it["lang"]))
+    when = RG.ts(slot.get("fb_publish_at"))
+    if not account or not when:
+        print("skip Facebook %s: no Page connected in GrabCast or no time in the plan" % cid)
+        return 0
+    at = when.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def claim(x):
+        if x.get("facebook"):
+            return False
+        x["facebook"] = {"state": "posting", "via": "grabcast", "at": AD.now(), "publish_at": at}
+        return True
+    if not RG.update_item(cid, claim, "grabcast: claim facebook " + cid, a.push):
+        return 0
+    result, failed = {"state": "check_page"}, 0
+    try:
+        result = {"state": "scheduled", "post_id": post_one(it, at, account, meta, video, "facebook")}
+    except (Exception, SystemExit) as e:
+        failed = 1
+        print("::error::%s (Facebook): %s" % (cid, str(e)[:200]))
+
+    def done(x):
+        x["facebook"].update(result)
+        return True
+    RG.update_item(cid, done, "grabcast: facebook %s %s" % (cid, result["state"]), a.push)
+    return failed
+
+
+def reconcile_facebook(a, it, now):
+    fb = it.get("facebook") or {}
+    if fb.get("via") != "grabcast" or fb.get("state") not in ("scheduled", "overdue"):
+        return 0
+    if not a.send:
+        print("would check Facebook %s (post %s)" % (it["id"], fb.get("post_id")))
+        return 0
+    st, d = GP.gc("GET", "posts/%s" % fb["post_id"])
+    pid = published_id(d.get("post") or d) if st < 400 else ""
+    late = RG.ts(fb.get("publish_at")) and now > RG.ts(fb["publish_at"]) + 2 * H
+    if not pid and not late:
+        return 0
+    change = {"state": "published", "video_id": pid} if pid else {"state": "overdue"}
+    if not pid:
+        print("::error::%s: Facebook not published 2 h after its time: check GrabCast" % it["id"])
+
+    def done(x):
+        x["facebook"].update(change)
+        return True
+    RG.update_item(it["id"], done, "grabcast: facebook %s %s" % (it["id"], change["state"]), a.push)
+    return 0 if pid else 1
 
 
 def published_id(post):
@@ -172,6 +232,7 @@ def published_id(post):
 def cmd_reconcile(a, reviews, c):
     now, failed = RG.utcnow(), 0
     for it in [dict(x) for x in AD.load()["items"]]:
+        failed |= reconcile_facebook(a, it, now)
         up = it.get("upload") or {}
         if up.get("via") != "grabcast" or up.get("state") not in ("scheduled", "overdue"):
             continue

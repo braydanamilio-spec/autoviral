@@ -29,6 +29,15 @@ jobs:
       GRABCAST_ACC_YT_ID: ${{ secrets.GRABCAST_ACC_YT_ID }}
       GRABCAST_ACC_YT_HI: ${{ secrets.GRABCAST_ACC_YT_HI }}
       GRABCAST_ACC_YT_JA: ${{ secrets.GRABCAST_ACC_YT_JA }}
+      GRABCAST_ACC_FB_VI: ${{ secrets.GRABCAST_ACC_FB_VI }}
+      GRABCAST_ACC_FB_EN: ${{ secrets.GRABCAST_ACC_FB_EN }}
+      GRABCAST_ACC_FB_PT_BR: ${{ secrets.GRABCAST_ACC_FB_PT_BR }}
+      GRABCAST_ACC_FB_DE: ${{ secrets.GRABCAST_ACC_FB_DE }}
+      GRABCAST_ACC_FB_FR: ${{ secrets.GRABCAST_ACC_FB_FR }}
+      GRABCAST_ACC_FB_ES: ${{ secrets.GRABCAST_ACC_FB_ES }}
+      GRABCAST_ACC_FB_ID: ${{ secrets.GRABCAST_ACC_FB_ID }}
+      GRABCAST_ACC_FB_HI: ${{ secrets.GRABCAST_ACC_FB_HI }}
+      GRABCAST_ACC_FB_JA: ${{ secrets.GRABCAST_ACC_FB_JA }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }

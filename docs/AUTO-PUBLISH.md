@@ -18,8 +18,12 @@ Owner bar 2026-12-04: PRE and POST above 90/100; the gate keeps the stricter 92.
 
 **What the checks cannot prove:** that a claim is true (only that a recent source is recorded), pronunciation or how pleasant the voice is, or whether the picture is good to a human.
 
+A video that passed only the automatic gate is described as "AI-generated narration" without "reviewed by a person".
+
+Facebook: the direct Graph API path (`config/upload.json` facebook switch) accepts the automatic gate too. Through GrabCast: `config/publish_schedule.json` `grabcast.facebook` (default false) plus `GRABCAST_ACC_FB_<LANG>`; the Pages must first be connected in GrabCast. The response shape is not verified.
+
 ## Not covered
-Shorts, Facebook posts (still need approval). The GrabCast workflow reads approval through the same gate.
+Shorts. The GrabCast workflow reads approval through the same gate.
 
 **Conflict to decide:** the project CLAUDE.md still says a human reviews before anything goes public. It was not edited; the owner decides whether to change it before turning this on.
 

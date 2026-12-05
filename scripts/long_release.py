@@ -40,8 +40,16 @@ def disc_lines(path=None):
     return ns["DISC"]
 
 
-def meta(slug, lang, item, S, words, base, publish_at):
+# AI-voice line for a video nobody reviewed (automatic gate): the usual line says "reviewed by a person", which would be false
+AI_ONLY = {"vi": "Giọng đọc do AI tạo.", "en": "AI-generated narration.", "pt-BR": "Narração gerada por IA.", "de": "KI-generierte Sprecherstimme.",
+           "fr": "Voix générée par IA.", "es": "Narración generada por IA.", "id": "Narasi dibuat oleh AI (suara mesin).",
+           "hi": "यह आवाज़ AI (मशीन) से बनाई गई है।", "ja": "ナレーションはAI(機械)が生成しています。"}
+
+
+def meta(slug, lang, item, S, words, base, publish_at, reviewed=True):
     DISC = disc_lines()   # AI-voice line + trademark disclaimer (owner rule 2026-12-03), same text as yt_upload.py
+    if not reviewed:
+        DISC = {k: AI_ONLY.get(k, AI_ONLY["en"]) + "\n" + v.split("\n", 1)[1] for k, v in DISC.items()}
     h = HEAD.get(lang, HEAD["en"]); first = next((s.get("say", "") for c in S["chapters"] for s in c["scenes"] if s.get("say")), "")
     hook = re.split(r"(?<=[.?!।])\s|(?<=[。？！])", first.strip())[0]
     d = [hook, ""]
