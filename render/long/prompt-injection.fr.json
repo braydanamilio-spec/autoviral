@@ -297,12 +297,10 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
+     "value": "1,4%",
+     "label": "Il reste 1,4 %, pas zéro",
      "say": "Avec les protections renforcées, il tombe à 1,4 %. Une forte baisse, mais pas zéro.",
-     "label": "PROTECTIONS RENFORCÉES",
-     "pct": 1.4,
-     "color": "green",
-     "caption": "Il reste 1,4 %, pas zéro",
      "beats": [
       "1,4"
      ],

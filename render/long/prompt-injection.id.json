@@ -297,12 +297,10 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
+     "value": "1.4%",
+     "label": "Tersisa 1.4%, bukan nol",
      "say": "Setelah pengaman yang ditingkatkan ditambahkan, angkanya turun ke 1.4 persen. Penurunan besar, tetapi bukan nol.",
-     "label": "PENGAMAN DITINGKATKAN",
-     "pct": 1.4,
-     "color": "green",
-     "caption": "Tersisa 1.4%, bukan nol",
      "beats": [
       "1.4"
      ],

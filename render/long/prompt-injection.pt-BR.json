@@ -328,12 +328,10 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
+     "value": "1,4%",
+     "label": "Restam 1,4%, não é zero",
      "say": "Com as salvaguardas melhoradas, caiu para 1,4 por cento. Um grande corte, mas não é zero.",
-     "label": "NOVAS SALVAGUARDAS",
-     "pct": 1.4,
-     "color": "green",
-     "caption": "Restam 1,4%, não é zero",
      "beats": [
       "caiu",
       "1,4",

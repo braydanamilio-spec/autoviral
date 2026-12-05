@@ -297,12 +297,10 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
+     "value": "1.4%",
+     "label": "Queda 1.4%, no cero",
      "say": "Al sumar las protecciones mejoradas, bajó a 1.4 por ciento. Una gran reducción, pero no es cero.",
-     "label": "PROTECCIONES MEJORADAS",
-     "pct": 1.4,
-     "color": "green",
-     "caption": "Queda 1.4%, no cero",
      "beats": [
       "1.4"
      ],

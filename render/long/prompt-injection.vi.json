@@ -297,12 +297,10 @@
      "layer": "expert"
     },
     {
-     "v": "meter",
+     "v": "stat",
+     "value": "1,4%",
+     "label": "Còn 1,4%, chưa phải 0",
      "say": "Thêm các biện pháp bảo vệ mới, con số còn 1,4 phần trăm. Giảm mạnh, nhưng chưa về 0.",
-     "label": "CÓ BẢO VỆ MỚI",
-     "pct": 1.4,
-     "color": "green",
-     "caption": "Còn 1,4%, chưa phải 0",
      "beats": [
       "1,4"
      ],
