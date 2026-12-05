@@ -16,7 +16,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env: { PROJECT: aistepguide }
+    env: { PROJECT: aistepguide, CF_ADMIN: "1" }   # /admin is uploaded: Cloudflare Access covers aistepguide.pages.dev/admin and *.aistepguide.pages.dev/admin
     steps:
       - uses: actions/checkout@v4
       - name: Find the gated build

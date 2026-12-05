@@ -4,7 +4,7 @@ Why Pages and not Workers static assets: the existing `CLOUDFLARE_API_TOKEN` alr
 
 - `cf-pages.yml` uploads the exact `gate-site` artifact of the last green site-deploy to `aistepguide.pages.dev` (noindex).
 - `site/cf_pages.py` generates `_headers`, `_redirects` from `site/firebase.json`.
-- `/admin` is left out of the upload: Access covers only the custom domain, and a Pages Function path check was bypassed with `/%61dmin/` (found on the first preview, 2026-12-05).
+- `/admin` is uploaded only with `CF_ADMIN=1` (set 2026-12-05 after the owner added Access for the pages.dev hosts). It stays out without Access: Access covers only the custom domain, and a Pages Function path check was bypassed with `/%61dmin/` (found on the first preview, 2026-12-05).
 - Firestore and Auth stay on Firebase.
 
 ## Cut-over (owner's OK required; not done)
