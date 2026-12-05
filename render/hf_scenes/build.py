@@ -134,7 +134,7 @@ def stat(sc):
 
 def quote(sc):
     """Key idea. Variants: 0 card, 1 left bar + icon; words build one by one; optional `chips` (supporting actions) fill the lower half."""
-    txt = sc["text"]; var = sc.get("_var", 0) % 2; chips = sc.get("chips") or []; words = langs.split(txt); per = min(.18, 1.6 / max(1, len(words)))
+    txt = sc["text"]; var = sc.get("_var", 0) % 2; chips = sc.get("chips") or []; words = langs.split(txt); per = min(.1, .8 / max(1, len(words)))
     size = fs(txt, [(34, 120), (60, 104), (100, 88), (150, 74), (999, 62)])
     if chips: size = min(size, 84)
     spans = langs.join([f'<span class="qw"{at(.2 + k * per)}>{e(w)}</span>' for k, w in enumerate(words)])
@@ -147,7 +147,7 @@ def quote(sc):
              f'<div class="qico a-big" style="top:{(180 if chips else 220) + height // 2 - 130}px">{X.icon("brain-circuit" if sc.get("_var", 0) % 4 == 1 else "sparkles", 170, "#facc15")}</div>')
     if chips:
         w = (1580 - 30 * (len(chips) - 1)) / len(chips)
-        b += "".join(f'<div class="qchip lit"{at(1.6 + k * .7)} data-seq="{k}" style="left:{170 + k * (w + 30):.0f}px;width:{w:.0f}px;border-color:{COL[(k + 2) % 4]}"><b style="color:{COL[(k + 2) % 4]}">{k + 1}</b><span>{e(c)}</span></div>' for k, c in enumerate(chips))
+        b += "".join(f'<div class="qchip lit"{at(.5 + k * .2)} data-seq="{k}" style="left:{170 + k * (w + 30):.0f}px;width:{w:.0f}px;border-color:{COL[(k + 2) % 4]}"><b style="color:{COL[(k + 2) % 4]}">{k + 1}</b><span>{e(c)}</span></div>' for k, c in enumerate(chips))
     return b
 
 def compare(sc):
@@ -156,7 +156,7 @@ def compare(sc):
     t = .15
     for k, side in enumerate(("left", "right")):
         sd = sc[side]; bad = k == 0 and sc.get("bad_left"); col = "#f85050" if bad else (COL[0] if k == 0 else COL[2]); mark = "✕" if bad else "✓"
-        times = [t + .25 + j * .35 for j in range(len(sd["items"]))]
+        times = [t + .1 + j * .12 for j in range(len(sd["items"]))]
         if var == 0:
             its = "".join(f'<li{at(tm)}><u style="color:{col}">{mark}</u><span>{e(i)}</span></li>' for i, tm in zip(sd["items"], times))
             b += f'<div class="cmp"{at(t)} style="left:{120 + k * 860}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
@@ -164,7 +164,7 @@ def compare(sc):
             y = 215 + k * 335; n = len(sd["items"]); w = (1680 - 28 * (n - 1)) / n
             b += f'<div class="lane-h"{at(t)} style="top:{y}px;color:{col}">{mark}&nbsp; {e(sd["title"])}</div>'
             b += "".join(f'<div class="tile lit"{at(tm)} data-seq="{k * 3 + j}" style="left:{120 + j * (w + 28):.0f}px;top:{y + 68}px;width:{w:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}2e,#0c1426 70%)"><b style="color:{col}">{mark}</b><span style="font-size:{fs(i, [(30, 56), (44, 48), (999, 40)])}px">{e(i)}</span></div>' for j, (i, tm) in enumerate(zip(sd["items"], times)))
-        t = times[-1] + .2
+        t = times[-1]
     if var == 0: b += '<div class="vs a-card">VS</div>'
     return b
 
@@ -201,7 +201,14 @@ def body(sc):
             gap = 26; rh = min(170, (avail - gap * (n - 1)) / n); size = 50 if rh > 120 else 44
             for k, it in enumerate(sc["items"]):
                 col = COL[k % 4]
-                b += f'<div class="row"{at(.1 + k * min(.5, 2.0 / n))} style="top:{top + k * (rh + gap):.0f}px;height:{rh:.0f}px;border-color:{col};background:linear-gradient(90deg,{col}2a,#0c1426 60%)"><b style="background:{col}">{k + 1}</b><span style="font-size:{size}px">{e(it)}</span></div>'
+                sw = round(sc.get("_dur", 0) * .5, 2) if n >= 5 and sc.get("_dur", 0) >= 10 else 0   # long list: second layout half way, never the same picture twice
+                out_ = f' data-out="{sw}"' if sw else ""
+                b += f'<div class="row"{at(.1 + k * min(.5, 2.0 / n))}{out_} style="top:{top + k * (rh + gap):.0f}px;height:{rh:.0f}px;border-color:{col};background:linear-gradient(90deg,{col}2a,#0c1426 60%)"><b style="background:{col}">{k + 1}</b><span style="font-size:{size}px">{e(it)}</span></div>'
+                if sw:   # same items as a 3 + 2 grid
+                    cw, chh = 530, (avail - 70) / 2; r_, c_ = divmod(k, 3); m_ = 3 if r_ == 0 else n - 3
+                    x = (1920 - m_ * cw - (m_ - 1) * 30) / 2 + c_ * (cw + 30)
+                    b += (f'<div class="gcell"{at(sw + .1 + c_ * .05)} style="left:{x:.0f}px;top:{top + r_ * (chh + 40):.0f}px;width:{cw}px;height:{chh:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}2e,#0c1426 65%);padding:96px 28px 20px">'
+                          f'<b style="background:{col}">{k + 1}</b><span style="font-size:46px">{e(it)}</span></div>')
     elif v == "compare": b += compare(sc)
     elif v == "meter":
         col = NAMED.get(sc.get("color", "cyan"), "#22d3ee"); n = 40
