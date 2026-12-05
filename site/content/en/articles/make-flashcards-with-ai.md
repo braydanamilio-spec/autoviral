@@ -16,10 +16,11 @@ level: Beginner
 value: A runnable script that rejects AI cards with no support in your notes, exports an Anki text file and fits review rounds before an exam date.
 format: checklist
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-23
+publish_at: 2027-02-23T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Can AI turn a pile of notes into flashcards you can rely on? Yes, if you treat its output as a draft. The short way to **make flashcards with AI** is: give it only your own notes, ask for one fact per card plus the exact sentence that supports it, reject every card whose sentence is not in your notes, read the rest yourself, then spread your reviews across the days before the exam. AI saves typing. The remembering is still yours.

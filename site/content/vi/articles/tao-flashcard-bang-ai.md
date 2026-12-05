@@ -16,10 +16,11 @@ level: Người mới
 value: Tệp chạy được: loại thẻ AI không có chỗ dựa trong ghi chép, xuất tệp văn bản cho Anki và xếp các vòng ôn trước ngày thi.
 format: checklist
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-22
+publish_at: 2027-02-22T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 AI có biến được xấp ghi chép thành bộ flashcard đáng tin không? Được, nếu bạn coi đầu ra là bản nháp. Cách ngắn gọn để **tạo flashcard bằng AI**: chỉ đưa cho nó ghi chép của bạn, xin mỗi thẻ một ý kèm nguyên văn câu làm chỗ dựa, loại mọi thẻ có câu trích không nằm trong ghi chép, tự đọc phần còn lại, rồi rải lịch ôn ra nhiều ngày trước kỳ thi. AI giúp đỡ phải gõ. Việc nhớ vẫn là của bạn.
