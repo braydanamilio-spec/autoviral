@@ -87,7 +87,7 @@ function eh(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repla
 function stale(date){var n=K.age(date);return n!=null&&n>K.STALE_DAYS?'<strong class="freshold">'+eh(K.t('fr_stale',{n:n}))+'</strong>':''}
 /* o={date:'YYYY-MM-DD'|null, src:[[url,label]] , label} */
 K.freshHtml=function(o){var l=[],seen={};(o.src||[]).forEach(function(s){if(s&&s[0]&&!seen[s[0]]){seen[s[0]]=1;l.push('<a href="'+eh(s[0])+'" rel="noopener">'+eh(s[1]||K.t('fr_src'))+'</a>')}});
- return '<span>'+(o.label?eh(o.label)+': ':'')+eh(o.date?K.t('fr_checked',{d:o.date}):K.t('fr_nodate'))+'</span> · '+(l.length?l.join(' · '):'<span>'+eh(K.t('fr_nosrc'))+'</span>')+stale(o.date)};
+ return '<span>'+(o.label?eh(o.label)+(/[:：]/.test(o.label)?' · ':': '):'')+eh(o.date?K.t('fr_checked',{d:o.date}):K.t('fr_nodate'))+'</span> · '+(l.length?l.join(' · '):'<span>'+eh(K.t('fr_nosrc'))+'</span>')+stale(o.date)};
 K.fresh=function(el,o){if(!el)return;el.className='small fresh';el.innerHTML=K.freshHtml(o)};
 /* models.json: oldest check date among the models shown + their providers' official pages */
 K.freshModels=function(el,D,ids){var ms=D.models.filter(function(m){return !ids||ids.indexOf(m.id)>-1}),src=[];
