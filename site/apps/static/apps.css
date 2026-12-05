@@ -393,3 +393,5 @@ main.wrap .sum .sumk{font-size:.8rem;margin:0}main.wrap .sum .sumv{font-size:2re
 @media(max-width:640px){main.wrap .xhead h1{font-size:1.35rem}main.wrap .xhead p.sub{font-size:.875rem;line-height:1.45}main.wrap .xmeta .kbbtn{display:none}main.wrap .xhead .crumbs{font-size:.8rem;margin-top:8px}}
 /* the hidden attribute always wins over any display rule (.badge, .btn, .chip ...) */
 main.wrap [hidden]{display:none!important}
+main.wrap .sum p.sumv{color:var(--acc)}main.wrap .sum p.sumv span{color:var(--muted)}
+@media(max-width:640px){main.wrap .xmeta button.badge.kbbtn{display:none}}
