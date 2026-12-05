@@ -213,6 +213,18 @@ def sync_drift(cues, words):
     return [first[i] - cues[i][0] for i in sorted(first)], len(first) / max(1, len(cues))
 
 
+def spoken_ends(cues, words):
+    """End times of ASR words that count as speech for the ending check. Whisper (no VAD) invents words over the end card's music tail,
+    so a word that starts >= 1 s after the last subtitle cue counts only if it belongs to a run of >= 3 words found in the subtitles."""
+    import difflib
+    if not words: return []
+    if not cues: return [x[2] for x in words]
+    last = max(c[1] for c in cues)
+    cw = [tok for c in cues for tok in norm(c[2]).split()]; aw = [norm(w[0]) for w in words]
+    hit = {b.b + k for b in difflib.SequenceMatcher(None, cw, aw, autojunk=False).get_matching_blocks() if b.size >= 3 for k in range(b.size)}
+    return [w[2] for i, w in enumerate(words) if w[1] < last + 1.0 or i in hit]
+
+
 # ---------------------------------------------------------------- frames
 def grab(path, t, out):
     run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % t, "-i", path, "-frames:v", "1", out])
@@ -643,7 +655,7 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
     else: c.skip("subtitle sync", 10, "need .srt and ASR/words" if not cues else "no ASR words (install faster-whisper or pass --words)")
 
     # ending: the picture must go on >= TAIL_MIN s after the last spoken word (end card), never cut off
-    ends = [x[1] for x in (cues or [])] + [x[2] for x in (aw or [])]
+    ends = [x[1] for x in (cues or [])] + spoken_ends(cues, aw)
     if ends:
         tail = dur - max(ends); meas["tail_after_last_word_s"] = round(tail, 2)
         if tail < TAIL_MIN: critical.append("abrupt ending: only %.1f s after the last word (need >= %.0f s end card)" % (tail, TAIL_MIN)); fix("technical", "append the end card (render/outro.py) after the last word")

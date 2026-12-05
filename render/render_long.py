@@ -104,10 +104,11 @@ def balance(c, s, f, ls):
 
 # ---------- scene templates (u = 0..1 animation progress; 1 = settled) ----------
 def s_title(c, sc, u):
-    nl = len(sc["lines"]); y = 505 - (150 * nl + (90 if sc.get("tag") else 0)) / 2 + 20
+    nl = len(sc["lines"]); k = 1.35 if R.SCRIPT != "latin" else 1.0   # CJK / Devanagari titles are short: bigger type, or the opening card reads as mostly empty
+    step = int(150 * k); y = 505 - (step * nl + (90 if sc.get("tag") else 0)) / 2 + 20
     for i, ln in enumerate(sc["lines"]):
-        f = fit_font(c.d, ln, 120 if i == 0 else 104, W - 2 * MX - 40, True)
-        c.text(ln, W / 2, y, f, C["white"] if i == 0 else C["yellow"], A(sc, u, i, i * .4), "c", name=f"t{i}"); y += 150
+        f = fit_font(c.d, ln, int((120 if i == 0 else 104) * k), W - 2 * MX - 40, True)
+        c.text(ln, W / 2, y, f, C["white"] if i == 0 else C["yellow"], A(sc, u, i, i * .4), "c", name=f"t{i}"); y += step
     if sc.get("tag"):
         f = font(40, True, True)
         c.text(sc["tag"], W / 2, y + 40, f, C["cyan"], A(sc, u, nl, 1.2), "c", glow=False, name="tag")
@@ -411,6 +412,7 @@ def render_full(src, outdir, audio_only=False):
                 pl = beats.plan(sc, wt or [], dur, probe); ccache = {}
                 for t_, k_, _ in pl["ev"]: beatlog.append((round(starts[i] + t_, 2), k_))
             ng = len(guard.events)
+            guarded = bool(HF_VIDEO) or (tm and langs.script(S.get("lang", "en")) != "latin")   # PIL path in CJK / Devanagari: the focus plate alone moves too few pixels
             for fr in range(nfr):
                 T = (f0 + fr) / FPS; t = max(0.0, T - starts[i])
                 if HF_VIDEO: bim = guard.frame(hf_base(T / total, ticks), T, dur - t)   # HyperFrames frame + camera step when it holds still > 2.6 s
@@ -419,11 +421,12 @@ def render_full(src, outdir, audio_only=False):
                     sc["_mp"] = min(1.0, t / max(1.0, 0.8 * dur)); foc, fs, zs = beats.state(pl, t); sc["_hl"] = (foc, fs)
                     ck = None if t < ANIM or fs < 1 or any(0 < x < 0.34 for x in sc["_ue"]) else (tuple(x > 0 for x in sc["_ue"]), int(sc["_mp"] * 40), foc)
                     bim = paint(S, sc, min(1.0, t / ANIM), None, T / total, ticks, (zs, 960.0, 500.0) if zs > 1.001 else None, ccache, ck).im
+                    if guarded: bim = guard.frame(bim, T, dur - t)
                 elif t < ANIM: bim = paint(S, sc, t / ANIM, None, T / total, ticks).im
                 else: bim = paint(S, sc, 1.0, None, T / total, ticks).im
                 cu = next((x for x in cs if x["s"] <= t < x["e"]), None)
                 enc.stdin.write((karaoke.draw(bim.copy(), cu, t, kf, kz) if cu else bim).tobytes())
-            if HF_VIDEO: beatlog += [(round(x, 2), "cam") for x in guard.events[ng:]]
+            if guarded: beatlog += [(round(x, 2), "cam") for x in guard.events[ng:]]
         enc.stdin.close(); enc.wait(); print(f"  chapter {ci + 1} encoded")
     open(f"{work}/segs.txt", "w").write("".join(f"file '{s}'\n" for s in segs))
     open(f"{work}/wavs.txt", "w").write("".join(f"file '{work}/v{ci}.wav'\n" for ci in range(len(segs))))
