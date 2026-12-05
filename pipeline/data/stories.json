@@ -1,7 +1,73 @@
 {
  "stories": [
   {
-   "age_hours": 91.0,
+   "age_hours": 5.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.75,
+    "hn": 0.86,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-05T15:38:36Z",
+   "fit_hits": [
+    "agent",
+    "mistral"
+   ],
+   "hn_points": 200,
+   "id": "s-5e0b8e7384",
+   "items": [
+    "d5a232def9b3"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 54,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Mistral Vibe: The coding agent for chonky codebases",
+   "url": "https://mistral.ai/products/vibe/"
+  },
+  {
+   "age_hours": 11.9,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.2,
+    "fit": 0.0,
+    "freshness": 0.58,
+    "hn": 1.0,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-05T09:00:00Z",
+   "fit_hits": [
+    "crypto"
+   ],
+   "hn_points": 525,
+   "id": "s-819f28e69b",
+   "items": [
+    "02c3898d0aa9",
+    "e8cf9e1cc563"
+   ],
+   "n_sources": 2,
+   "orgs": [
+    "hackernews",
+    "openai"
+   ],
+   "priority": "skip",
+   "score": 54,
+   "sources": [
+    "hn-top",
+    "openai-news"
+   ],
+   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+  },
+  {
+   "age_hours": 99.3,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -42,40 +108,7 @@
    "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
   },
   {
-   "age_hours": 15.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-04T20:53:47Z",
-   "fit_hits": [
-    "release",
-    "copilot",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-9d249009f4",
-   "items": [
-    "3be7031c99e3"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 45,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot in VS Code, November 2026 releases",
-   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
-  },
-  {
-   "age_hours": 90.8,
+   "age_hours": 99.1,
    "breaking": false,
    "components": {
     "corroboration": 0.4,
@@ -112,12 +145,170 @@
    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
   },
   {
-   "age_hours": 11.2,
+   "age_hours": 7.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.67,
+    "hn": 0.71,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-05T13:06:08Z",
+   "fit_hits": [
+    "mcp"
+   ],
+   "hn_points": 75,
+   "id": "s-fde640dfb2",
+   "items": [
+    "5cd4f5c9077c"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 44,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "OpenAI mcpfs: MCP Filesystem Tools",
+   "url": "https://github.com/openai/mcpfs"
+  },
+  {
+   "age_hours": 6.2,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.75,
+    "hn": 0.39,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-05T14:41:55Z",
+   "fit_hits": [
+    "llama"
+   ],
+   "hn_points": 10,
+   "id": "s-42f748cf32",
+   "items": [
+    "129c8b18e4e8"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Qe – Qwen3.8-Flash-Next wrote its own inference engine, 2x llama.cpp",
+   "url": "https://github.com/haschka/qe"
+  },
+  {
+   "age_hours": 3.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.83,
+    "hn": 0.6,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-05T17:04:27Z",
+   "fit_hits": [
+    "crypto"
+   ],
+   "hn_points": 40,
+   "id": "s-49b8435889",
+   "items": [
+    "51fded687247"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "skip",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Google rushed to swap Chrome P-256 key 11 days before NSA AI crypto warning",
+   "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
+  },
+  {
+   "age_hours": 1.4,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.58,
+    "freshness": 0.92,
+    "hn": 0.0,
+    "trust": 0.5
+   },
+   "first_published": "2026-12-05T19:25:34Z",
+   "fit_hits": [
+    "claude",
+    "rag"
+   ],
+   "hn_points": 0,
+   "id": "s-f03c39c200",
+   "items": [
+    "bd6c1c1a35e4"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "numerama"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "numerama"
+   ],
+   "title": "Le loup Intermarché fait son grand retour : où écouter la chanson de la nouvelle publicité ?",
+   "url": "https://www.numerama.com/pop-culture/2393043-le-loup-intermarche-fait-son-grand-retour-ou-ecouter-la-chanson-de-la-nouvelle-publicite.html"
+  },
+  {
+   "age_hours": 24.0,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 1.0,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-04T20:53:47Z",
+   "fit_hits": [
+    "release",
+    "copilot",
+    "update"
+   ],
+   "hn_points": 0,
+   "id": "s-9d249009f4",
+   "items": [
+    "3be7031c99e3"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "GitHub Copilot in VS Code, November 2026 releases",
+   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
+  },
+  {
+   "age_hours": 19.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.58,
+    "freshness": 0.42,
     "hn": 0.0,
     "trust": 0.75
    },
@@ -136,8 +327,8 @@
    "orgs": [
     "google"
    ],
-   "priority": "normal",
-   "score": 42,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "gemini-cli"
    ],
@@ -145,12 +336,12 @@
    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
   },
   {
-   "age_hours": 18.5,
+   "age_hours": 26.8,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.42,
+    "freshness": 0.25,
     "hn": 0.96,
     "trust": 0.6
    },
@@ -167,8 +358,8 @@
    "orgs": [
     "hackernews"
    ],
-   "priority": "normal",
-   "score": 42,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "hn-top"
    ],
@@ -176,12 +367,12 @@
    "url": "https://spectrum.ieee.org/anthropic-ipo-security"
   },
   {
-   "age_hours": 20.5,
+   "age_hours": 28.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.83,
-    "freshness": 0.33,
+    "freshness": 0.25,
     "hn": 0.0,
     "trust": 0.95
    },
@@ -200,8 +391,8 @@
    "orgs": [
     "openai"
    ],
-   "priority": "normal",
-   "score": 40,
+   "priority": "skip",
+   "score": 38,
    "sources": [
     "openai-news"
    ],
@@ -209,134 +400,39 @@
    "url": "https://openai.com/index/expanding-ai-access-california-government"
   },
   {
-   "age_hours": 9.6,
+   "age_hours": 0.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.58,
+    "fit": 0.0,
+    "freshness": 1.0,
     "hn": 0.0,
-    "trust": 0.8
+    "trust": 0.55
    },
-   "first_published": "2026-12-05T02:59:33Z",
+   "first_published": "2026-12-05T20:22:40Z",
    "fit_hits": [
-    "agent",
-    "api"
+    "release",
+    "crypto"
    ],
    "hn_points": 0,
-   "id": "s-578c3e5361",
+   "id": "s-4e3a8ed43e",
    "items": [
-    "dbe1af0d4173"
+    "7e6b9e971dbd"
    ],
    "n_sources": 1,
    "orgs": [
-    "openai"
+    "techcrunch"
    ],
    "priority": "skip",
-   "score": 38,
+   "score": 36,
    "sources": [
-    "openai-python"
+    "techcrunch-ai"
    ],
-   "title": "v3.64.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0"
+   "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+   "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
   },
   {
-   "age_hours": 64.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.08,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-02T20:28:54Z",
-   "fit_hits": [
-    "release"
-   ],
-   "hn_points": 550,
-   "id": "s-076a2847d4",
-   "items": [
-    "dc1bc22a8a2c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Anthropic and OpenAI should release their secret internal models",
-   "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
-  },
-  {
-   "age_hours": 13.9,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.5,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-04T22:38:42Z",
-   "fit_hits": [
-    "copilot",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-f0140765b5",
-   "items": [
-    "baad84fab879"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Copilot usage metrics API adds user pull request activity",
-   "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
-  },
-  {
-   "age_hours": 63.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.67,
-    "freshness": 0.08,
-    "hn": 0.89,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-02T21:04:24Z",
-   "fit_hits": [
-    "chatgpt",
-    "gpt"
-   ],
-   "hn_points": 225,
-   "id": "s-f1a5d9770d",
-   "items": [
-    "1df6df8f7d41"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
-   "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding"
-  },
-  {
-   "age_hours": 92.1,
+   "age_hours": 100.4,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -368,130 +464,100 @@
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
   },
   {
-   "age_hours": 40.0,
+   "age_hours": 5.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.33,
-    "freshness": 0.17,
-    "hn": 0.96,
+    "freshness": 0.75,
+    "hn": 0.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-03T20:30:54Z",
+   "first_published": "2026-12-05T15:00:00Z",
    "fit_hits": [
-    "deepseek"
+    "how to",
+    "api"
    ],
-   "hn_points": 375,
-   "id": "s-68bf163bba",
+   "hn_points": 0,
+   "id": "s-eb0fa71185",
    "items": [
-    "7d213894f062"
+    "bb26ca93bf20"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "theverge"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "verge-ai"
+   ],
+   "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
+   "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation"
+  },
+  {
+   "age_hours": 71.8,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.67,
+    "freshness": 0.0,
+    "hn": 0.89,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-02T21:04:24Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt"
+   ],
+   "hn_points": 225,
+   "id": "s-f1a5d9770d",
+   "items": [
+    "1df6df8f7d41"
    ],
    "n_sources": 1,
    "orgs": [
     "hackernews"
    ],
    "priority": "skip",
-   "score": 36,
+   "score": 35,
    "sources": [
     "hn-top"
    ],
-   "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-   "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
+   "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+   "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding"
   },
   {
-   "age_hours": 35.1,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.17,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-04T01:29:34Z",
-   "fit_hits": [
-    "introduc",
-    "agent",
-    "copilot"
-   ],
-   "hn_points": 0,
-   "id": "s-98f0ee3b52",
-   "items": [
-    "65415e277952"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot server-to-server authentication is now generally available",
-   "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
-  },
-  {
-   "age_hours": 20.5,
+   "age_hours": 1.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.0,
-    "freshness": 0.33,
-    "hn": 1.0,
+    "freshness": 0.92,
+    "hn": 0.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-04T16:00:11Z",
+   "first_published": "2026-12-05T19:49:32Z",
    "fit_hits": [
+    "release",
     "crypto"
    ],
-   "hn_points": 900,
-   "id": "s-28b623dd60",
-   "items": [
-    "2d2a71b36f53"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-   "url": "https://an.dywa.ng/ecc.html"
-  },
-  {
-   "age_hours": 8.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-05T04:19:10Z",
-   "fit_hits": [
-    "api"
-   ],
    "hn_points": 0,
-   "id": "s-943b3fb4bc",
+   "id": "s-f2480000c2",
    "items": [
-    "f37f0fdd16e5"
+    "01a7ff93e098"
    ],
    "n_sources": 1,
    "orgs": [
-    "openai"
+    "theverge"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "openai-python"
+    "verge-ai"
    ],
-   "title": "v3.65.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.65.0"
+   "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
   }
  ]
 }
