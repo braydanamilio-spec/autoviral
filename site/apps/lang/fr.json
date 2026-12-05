@@ -2351,6 +2351,89 @@
     "e_stall": "L’horloge audio s’est figée, l’enregistrement a été arrêté.",
     "e_hidden": "Enregistrement arrêté : l’onglet était masqué. Gardez-le visible et recommencez."
    }
+  },
+  "llm-json-fixer": {
+   "lang": {
+    "name": "Réparateur et validateur JSON LLM",
+    "card": "Réparez le JSON cassé d’une réponse d’IA et voyez chaque changement.",
+    "title": "Réparer et valider le JSON cassé d’une IA",
+    "h1": "Réparateur et validateur de JSON de LLM",
+    "desc": "Réparez le JSON de ChatGPT, Claude ou Gemini : blocs de code, virgules, guillemets, commentaires, sortie tronquée. Tout est listé, dans le navigateur.",
+    "intro": "Les modèles de langage entourent souvent le JSON de texte ou de blocs de code, emploient la syntaxe Python ou s’arrêtent en cours de route. Collez la réponse et obtenez un JSON formaté avec la liste de tous les changements, ou la ligne et la colonne exactes où la réparation est impossible.",
+    "kw": "json réparer corriger validateur formater minifier llm sortie virgule finale tronqué erreur d’analyse",
+    "how": [
+     "Collez la réponse du modèle ou ouvrez un fichier texte ou JSON.",
+     "Lisez le résultat et la liste des corrections, chacune avec sa ligne et sa colonne.",
+     "Si la réparation est impossible, allez à la position indiquée et corrigez-la.",
+     "Cochez Minifier si vous voulez une seule ligne, puis copiez ou téléchargez."
+    ],
+    "method": "Un petit analyseur écrit pour cette page lit votre texte dans le navigateur ; rien n’est envoyé et aucun code n’est exécuté. Les nombres et les chaînes valides sont recopiés tels quels, les longs identifiants ne sont donc pas arrondis. Il ne répare que des problèmes courants et listés, et s’arrête en indiquant la position lorsqu’il devrait deviner. Pour une sortie tronquée, il ferme les chaînes et crochets ouverts et supprime le dernier élément incomplet ; il ne peut pas retrouver les données manquantes. Il vérifie uniquement la syntaxe JSON, pas un JSON Schema. Limites : 2 000 000 caractères et 500 niveaux d’imbrication.",
+    "faq": [
+     [
+      "Le résultat réparé correspond-il forcément à l’intention du modèle ?",
+      "Non. C’est du JSON valide, mais lisez la liste des corrections, surtout en cas de sortie tronquée ou de texte supprimé."
+     ],
+     [
+      "Les grands nombres sont-ils modifiés ?",
+      "Non. Les nombres sont recopiés tels qu’écrits, y compris les entiers supérieurs à 2^53."
+     ],
+     [
+      "Que deviennent NaN, Infinity ou undefined ?",
+      "JSON n’a pas ces valeurs : elles deviennent null et le changement est listé."
+     ],
+     [
+      "Vérifie-t-il mon JSON Schema ?",
+      "Non. Il vérifie uniquement la syntaxe."
+     ]
+    ]
+   },
+   "ui": {
+    "example": "Essayer un exemple",
+    "in_l": "Réponse du modèle ou JSON cassé",
+    "in_ph": "Collez la réponse ici",
+    "go": "Réparer et formater",
+    "minify": "Minifier",
+    "out_l": "Résultat",
+    "cut": "Aperçu raccourci. La copie et le téléchargement contiennent tout.",
+    "fx_h": "Corrections appliquées",
+    "check_note": "Un JSON valide n’est pas forcément un JSON aux données exactes. Vérifiez les valeurs avant usage.",
+    "pos": "Ligne {l}, colonne {c}",
+    "st_valid": "JSON déjà valide. Seule la mise en forme a changé.",
+    "st_fixed": "Réparé. Notes et corrections : {n}.",
+    "fx_more": "{n} autres non affichées.",
+    "fx_space": "Espace non standard remplacée",
+    "fx_comment": "Commentaire supprimé",
+    "fx_squote": "Guillemets simples remplacés par des doubles",
+    "fx_escape": "Échappement non valide corrigé",
+    "fx_control": "Saut de ligne ou caractère de contrôle brut échappé",
+    "fx_cut_string": "Chaîne inachevée fermée (le texte est coupé)",
+    "fx_number": "Nombre non standard réécrit",
+    "fx_python": "Valeur Python convertie",
+    "fx_nonjson": "Valeur non prise en charge par JSON remplacée par null",
+    "fx_cut_check": "La saisie s’arrête peut-être ici : vérifiez cette dernière valeur",
+    "fx_cut_literal": "true, false ou null tronqué complété",
+    "fx_cut_number": "Nombre tronqué raccourci",
+    "fx_trailing": "Virgule finale supprimée",
+    "fx_cut_object": "Objet inachevé fermé",
+    "fx_cut_array": "Tableau inachevé fermé",
+    "fx_extra_comma": "Virgule en trop supprimée",
+    "fx_missing_comma": "Virgule manquante ajoutée",
+    "fx_cut_drop": "Dernier élément incomplet supprimé",
+    "fx_unquoted": "Clé sans guillemets mise entre guillemets",
+    "fx_duplicate": "Attention : clé en double, les deux sont conservées",
+    "fx_fence": "Délimiteur de bloc de code Markdown supprimé",
+    "fx_prose": "Texte autour du JSON supprimé",
+    "fx_after": "Texte après le JSON supprimé, vérifiez qu’aucune donnée n’est perdue",
+    "er_big": "Le texte dépasse 2 000 000 caractères.",
+    "er_deep": "Imbrication trop profonde (limite 500).",
+    "er_char": "Caractère inattendu.",
+    "er_word": "Valeur sans guillemets ou inconnue ; elle ne sera pas devinée.",
+    "er_mismatch": "Ce crochet fermant ne correspond pas à celui qui est ouvert.",
+    "er_comma": "Virgule manquante ou guillemet non échappé dans une chaîne.",
+    "er_key": "Une clé était attendue.",
+    "er_colon": "Deux-points attendus après la clé.",
+    "er_nojson": "Aucune valeur JSON trouvée."
+   }
   }
  }
 }

@@ -2351,6 +2351,89 @@
     "e_stall": "Jam audio macet, jadi perekaman dihentikan.",
     "e_hidden": "Perekaman dihentikan: tab disembunyikan. Biarkan terlihat lalu rekam lagi."
    }
+  },
+  "llm-json-fixer": {
+   "lang": {
+    "name": "Perbaikan & Validator JSON LLM",
+    "card": "Perbaiki JSON rusak dari balasan AI dan lihat setiap perubahannya.",
+    "title": "Perbaiki dan validasi JSON rusak dari AI",
+    "h1": "Perbaikan dan validator JSON LLM",
+    "desc": "Perbaiki JSON rusak dari ChatGPT, Claude, atau Gemini: blok kode, koma, tanda kutip, komentar, keluaran terpotong. Semua perubahan dicatat, di browser.",
+    "intro": "Model bahasa sering membungkus JSON dengan teks atau blok kode, memakai ejaan Python, atau berhenti di tengah. Tempel balasannya untuk mendapat JSON terformat beserta daftar semua perubahan, atau baris dan kolom tepat yang tidak bisa diperbaiki.",
+    "kw": "json perbaiki validator format perkecil llm keluaran koma berlebih terpotong kesalahan parse",
+    "how": [
+     "Tempel balasan model, atau buka berkas teks atau JSON.",
+     "Baca hasil dan daftar perbaikan, masing-masing dengan baris dan kolomnya.",
+     "Jika tidak bisa diperbaiki, buka posisi yang dilaporkan lalu koreksi.",
+     "Centang Perkecil jika perlu satu baris, lalu salin atau unduh."
+    ],
+    "method": "Parser kecil yang ditulis untuk halaman ini membaca teks Anda di browser; tidak ada yang diunggah dan tidak ada kode yang dijalankan. Angka dan string yang valid disalin persis, sehingga ID panjang tidak dibulatkan. Hanya masalah umum yang tercantum yang diperbaiki, dan parser berhenti dengan posisi jika harus menebak. Untuk keluaran terpotong, string dan kurung yang terbuka ditutup serta anggota terakhir yang tidak lengkap dibuang; data yang hilang tidak bisa dipulihkan. Hanya sintaks JSON yang diperiksa, bukan JSON Schema. Batas: 2.000.000 karakter dan 500 tingkat sarang.",
+    "faq": [
+     [
+      "Apakah hasil perbaikan pasti sesuai maksud model?",
+      "Tidak. Hasilnya JSON valid, tetapi baca daftar perbaikan, terutama untuk keluaran terpotong dan teks yang dihapus."
+     ],
+     [
+      "Apakah angka besar diubah?",
+      "Tidak. Teks angka disalin apa adanya, termasuk bilangan bulat di atas 2^53."
+     ],
+     [
+      "Bagaimana dengan NaN, Infinity, atau undefined?",
+      "JSON tidak memiliki nilai tersebut, jadi diubah menjadi null dan perubahannya dicatat."
+     ],
+     [
+      "Apakah JSON Schema saya diperiksa?",
+      "Tidak. Hanya sintaksnya."
+     ]
+    ]
+   },
+   "ui": {
+    "example": "Coba contoh",
+    "in_l": "Balasan model atau JSON rusak",
+    "in_ph": "Tempel balasan di sini",
+    "go": "Perbaiki dan format",
+    "minify": "Perkecil",
+    "out_l": "Hasil",
+    "cut": "Pratinjau dipendekkan. Salin dan unduh mencakup semuanya.",
+    "fx_h": "Perbaikan yang diterapkan",
+    "check_note": "JSON yang valid belum tentu datanya benar. Periksa nilainya sebelum dipakai.",
+    "pos": "Baris {l}, kolom {c}",
+    "st_valid": "JSON sudah valid. Hanya formatnya yang berubah.",
+    "st_fixed": "Diperbaiki. Catatan dan perbaikan: {n}.",
+    "fx_more": "{n} lainnya tidak ditampilkan.",
+    "fx_space": "Mengganti spasi tidak standar",
+    "fx_comment": "Menghapus komentar",
+    "fx_squote": "Mengubah kutip tunggal menjadi kutip ganda",
+    "fx_escape": "Memperbaiki escape tidak valid",
+    "fx_control": "Meng-escape baris baru atau karakter kontrol mentah",
+    "fx_cut_string": "Menutup string yang belum selesai (teks terpotong)",
+    "fx_number": "Menulis ulang angka tidak standar",
+    "fx_python": "Mengonversi nilai Python",
+    "fx_nonjson": "Mengganti nilai yang tidak didukung JSON dengan null",
+    "fx_cut_check": "Masukan mungkin berhenti di sini: periksa nilai terakhir ini",
+    "fx_cut_literal": "Melengkapi true, false, atau null yang terpotong",
+    "fx_cut_number": "Memangkas angka yang terpotong",
+    "fx_trailing": "Menghapus koma di akhir",
+    "fx_cut_object": "Menutup objek yang belum selesai",
+    "fx_cut_array": "Menutup array yang belum selesai",
+    "fx_extra_comma": "Menghapus koma berlebih",
+    "fx_missing_comma": "Menambahkan koma yang hilang",
+    "fx_cut_drop": "Membuang item terakhir yang tidak lengkap",
+    "fx_unquoted": "Memberi tanda kutip pada kunci",
+    "fx_duplicate": "Peringatan: kunci ganda, keduanya dipertahankan",
+    "fx_fence": "Menghapus pagar blok kode Markdown",
+    "fx_prose": "Menghapus teks di sekitar JSON",
+    "fx_after": "Menghapus teks setelah JSON, pastikan tidak ada data yang hilang",
+    "er_big": "Teks melebihi 2.000.000 karakter.",
+    "er_deep": "Sarang terlalu dalam (batas 500).",
+    "er_char": "Karakter tidak terduga.",
+    "er_word": "Nilai tanpa kutip atau tidak dikenal; tidak akan ditebak.",
+    "er_mismatch": "Kurung tutup ini tidak cocok dengan kurung buka.",
+    "er_comma": "Koma hilang, atau ada tanda kutip tanpa escape di dalam string.",
+    "er_key": "Diharapkan ada kunci.",
+    "er_colon": "Diharapkan titik dua setelah kunci.",
+    "er_nojson": "Nilai JSON tidak ditemukan."
+   }
   }
  }
 }

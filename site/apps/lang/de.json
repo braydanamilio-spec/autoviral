@@ -2351,6 +2351,89 @@
     "e_stall": "Die Audio-Uhr blieb stehen, die Aufnahme wurde beendet.",
     "e_hidden": "Aufnahme beendet: Der Tab war verborgen. Lass ihn sichtbar und nimm erneut auf."
    }
+  },
+  "llm-json-fixer": {
+   "lang": {
+    "name": "LLM-JSON reparieren und prüfen",
+    "card": "Defektes JSON aus einer KI-Antwort reparieren und jede Änderung sehen.",
+    "title": "Defektes KI-JSON reparieren und validieren",
+    "h1": "LLM-JSON reparieren und validieren",
+    "desc": "Defektes JSON aus ChatGPT, Claude oder Gemini reparieren: Codeblöcke, Kommas, Anführungszeichen, Abbrüche. Jede Änderung gelistet, alles im Browser.",
+    "intro": "Sprachmodelle verpacken JSON oft in Fließtext oder Codeblöcke, verwenden Python-Schreibweisen oder brechen mittendrin ab. Füge die Antwort ein und erhalte formatiertes JSON mit einer Liste aller Änderungen oder die genaue Zeile und Spalte, an der keine Reparatur möglich ist.",
+    "kw": "json reparieren validieren formatieren minimieren llm ausgabe komma abgeschnitten parse fehler",
+    "how": [
+     "Füge die Antwort des Modells ein oder öffne eine Text- oder JSON-Datei.",
+     "Lies das Ergebnis und die Liste der Korrekturen, jeweils mit Zeile und Spalte.",
+     "Ist keine Reparatur möglich, gehe zur gemeldeten Position und korrigiere sie.",
+     "Aktiviere Minimieren, wenn du eine Zeile brauchst, und kopiere oder lade herunter."
+    ],
+    "method": "Ein eigens für diese Seite geschriebener kleiner Parser liest deinen Text im Browser; nichts wird hochgeladen und kein Code ausgeführt. Zahlen und gültige Zeichenketten werden unverändert übernommen, lange IDs also nicht gerundet. Repariert werden nur häufige, aufgelistete Probleme; müsste geraten werden, stoppt er mit einer Positionsangabe. Bei abgeschnittener Ausgabe schließt er offene Zeichenketten und Klammern und verwirft ein unvollständiges letztes Element; fehlende Daten kann er nicht wiederherstellen. Geprüft wird nur die JSON-Syntax, kein JSON Schema. Grenzen: 2.000.000 Zeichen und 500 Verschachtelungsebenen.",
+    "faq": [
+     [
+      "Entspricht das reparierte Ergebnis sicher dem, was das Modell meinte?",
+      "Nein. Es ist gültiges JSON, aber lies die Korrekturliste, besonders bei abgeschnittener Ausgabe und entferntem Text."
+     ],
+     [
+      "Werden große Zahlen verändert?",
+      "Nein. Zahlen werden wie geschrieben übernommen, auch Ganzzahlen über 2^53."
+     ],
+     [
+      "Was passiert mit NaN, Infinity oder undefined?",
+      "JSON kennt diese Werte nicht, daher werden sie zu null und die Änderung wird gelistet."
+     ],
+     [
+      "Wird mein JSON Schema geprüft?",
+      "Nein. Nur die Syntax."
+     ]
+    ]
+   },
+   "ui": {
+    "example": "Beispiel ausprobieren",
+    "in_l": "Antwort des Modells oder defektes JSON",
+    "in_ph": "Antwort hier einfügen",
+    "go": "Reparieren und formatieren",
+    "minify": "Minimieren",
+    "out_l": "Ergebnis",
+    "cut": "Vorschau gekürzt. Kopieren und Herunterladen enthalten alles.",
+    "fx_h": "Angewendete Korrekturen",
+    "check_note": "Gültiges JSON bedeutet nicht korrekte Daten. Prüfe die Werte vor der Verwendung.",
+    "pos": "Zeile {l}, Spalte {c}",
+    "st_valid": "Bereits gültiges JSON. Außer der Formatierung wurde nichts geändert.",
+    "st_fixed": "Repariert. Hinweise und Korrekturen: {n}.",
+    "fx_more": "{n} weitere nicht angezeigt.",
+    "fx_space": "Nicht standardmäßiges Leerzeichen ersetzt",
+    "fx_comment": "Kommentar entfernt",
+    "fx_squote": "Einfache in doppelte Anführungszeichen geändert",
+    "fx_escape": "Ungültige Escape-Sequenz korrigiert",
+    "fx_control": "Rohen Zeilenumbruch oder Steuerzeichen maskiert",
+    "fx_cut_string": "Unvollständige Zeichenkette geschlossen (Text ist abgeschnitten)",
+    "fx_number": "Nicht standardkonforme Zahl umgeschrieben",
+    "fx_python": "Python-Wert umgewandelt",
+    "fx_nonjson": "Von JSON nicht unterstützten Wert durch null ersetzt",
+    "fx_cut_check": "Die Eingabe endet möglicherweise hier: prüfe diesen letzten Wert",
+    "fx_cut_literal": "Abgeschnittenes true, false oder null vervollständigt",
+    "fx_cut_number": "Abgeschnittene Zahl gekürzt",
+    "fx_trailing": "Abschließendes Komma entfernt",
+    "fx_cut_object": "Unvollständiges Objekt geschlossen",
+    "fx_cut_array": "Unvollständiges Array geschlossen",
+    "fx_extra_comma": "Überzähliges Komma entfernt",
+    "fx_missing_comma": "Fehlendes Komma ergänzt",
+    "fx_cut_drop": "Unvollständiges letztes Element verworfen",
+    "fx_unquoted": "Schlüssel ohne Anführungszeichen in Anführungszeichen gesetzt",
+    "fx_duplicate": "Warnung: doppelter Schlüssel, beide behalten",
+    "fx_fence": "Markdown-Codeblock-Markierung entfernt",
+    "fx_prose": "Text um das JSON entfernt",
+    "fx_after": "Text nach dem JSON entfernt, prüfe, dass keine Daten verloren gehen",
+    "er_big": "Der Text hat mehr als 2.000.000 Zeichen.",
+    "er_deep": "Die Verschachtelung ist zu tief (Grenze 500).",
+    "er_char": "Unerwartetes Zeichen.",
+    "er_word": "Wert ohne Anführungszeichen oder unbekannt; er wird nicht erraten.",
+    "er_mismatch": "Diese schließende Klammer passt nicht zur geöffneten.",
+    "er_comma": "Fehlendes Komma oder nicht maskiertes Anführungszeichen in einer Zeichenkette.",
+    "er_key": "Ein Schlüssel wurde erwartet.",
+    "er_colon": "Nach dem Schlüssel wurde ein Doppelpunkt erwartet.",
+    "er_nojson": "Kein JSON-Wert gefunden."
+   }
   }
  }
 }

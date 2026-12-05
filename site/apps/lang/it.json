@@ -2351,6 +2351,89 @@
     "e_stall": "L’orologio audio si è fermato, quindi la registrazione è stata interrotta.",
     "e_hidden": "Registrazione interrotta: la scheda era nascosta. Tienila visibile e registra di nuovo."
    }
+  },
+  "llm-json-fixer": {
+   "lang": {
+    "name": "Riparatore e validatore JSON per LLM",
+    "card": "Ripara il JSON rotto di una risposta IA e vedi ogni modifica.",
+    "title": "Riparare e validare JSON rotto generato da IA",
+    "h1": "Riparatore e validatore di JSON da LLM",
+    "desc": "Ripara il JSON rotto di ChatGPT, Claude o Gemini: blocchi di codice, virgole, virgolette, commenti, output troncato. Ogni modifica elencata, nel browser.",
+    "intro": "I modelli linguistici spesso racchiudono il JSON in testo o blocchi di codice, usano la notazione Python o si fermano a metà. Incolla la risposta e ottieni JSON formattato con l’elenco di ogni modifica, oppure la riga e la colonna esatte in cui non può essere riparato.",
+    "kw": "json riparare correggere validatore formattare minificare llm output virgola finale troncato errore di parsing",
+    "how": [
+     "Incolla la risposta del modello oppure apri un file di testo o JSON.",
+     "Leggi il risultato e l’elenco delle correzioni, ognuna con riga e colonna.",
+     "Se non può essere riparato, vai alla posizione indicata e correggila.",
+     "Spunta Minifica se ti serve una sola riga, poi copia o scarica."
+    ],
+    "method": "Un piccolo parser scritto per questa pagina legge il testo nel browser; nulla viene caricato e nessun codice viene eseguito. Numeri e stringhe valide sono copiati esattamente, quindi gli ID lunghi non vengono arrotondati. Ripara solo problemi comuni ed elencati e si ferma indicando la posizione quando dovrebbe tirare a indovinare. Per l’output troncato chiude stringhe e parentesi aperte ed elimina l’ultimo elemento incompleto; non può recuperare i dati mancanti. Controlla solo la sintassi JSON, non un JSON Schema. Limiti: 2.000.000 di caratteri e 500 livelli di annidamento.",
+    "faq": [
+     [
+      "Il risultato riparato è sicuramente ciò che intendeva il modello?",
+      "No. È JSON valido, ma leggi l’elenco delle correzioni, soprattutto in caso di output troncato o testo rimosso."
+     ],
+     [
+      "I numeri grandi vengono modificati?",
+      "No. I numeri sono copiati come scritti, compresi gli interi oltre 2^53."
+     ],
+     [
+      "Che cosa succede a NaN, Infinity o undefined?",
+      "JSON non ha questi valori, quindi diventano null e la modifica viene elencata."
+     ],
+     [
+      "Controlla il mio JSON Schema?",
+      "No. Controlla solo la sintassi."
+     ]
+    ]
+   },
+   "ui": {
+    "example": "Prova un esempio",
+    "in_l": "Risposta del modello o JSON rotto",
+    "in_ph": "Incolla qui la risposta",
+    "go": "Ripara e formatta",
+    "minify": "Minifica",
+    "out_l": "Risultato",
+    "cut": "Anteprima abbreviata. Copia e download includono tutto.",
+    "fx_h": "Correzioni applicate",
+    "check_note": "Un JSON valido non significa dati corretti. Controlla i valori prima di usarli.",
+    "pos": "Riga {l}, colonna {c}",
+    "st_valid": "JSON già valido. È cambiata solo la formattazione.",
+    "st_fixed": "Riparato. Note e correzioni: {n}.",
+    "fx_more": "Altre {n} non mostrate.",
+    "fx_space": "Sostituito uno spazio non standard",
+    "fx_comment": "Rimosso un commento",
+    "fx_squote": "Virgolette singole cambiate in doppie",
+    "fx_escape": "Corretto un escape non valido",
+    "fx_control": "Eseguito l’escape di un a capo o carattere di controllo grezzo",
+    "fx_cut_string": "Chiusa una stringa incompleta (il testo è troncato)",
+    "fx_number": "Riscritto un numero non standard",
+    "fx_python": "Convertito un valore Python",
+    "fx_nonjson": "Sostituito con null un valore non supportato da JSON",
+    "fx_cut_check": "L’input potrebbe interrompersi qui: controlla quest’ultimo valore",
+    "fx_cut_literal": "Completato un true, false o null troncato",
+    "fx_cut_number": "Accorciato un numero troncato",
+    "fx_trailing": "Rimossa una virgola finale",
+    "fx_cut_object": "Chiuso un oggetto incompleto",
+    "fx_cut_array": "Chiuso un array incompleto",
+    "fx_extra_comma": "Rimossa una virgola in eccesso",
+    "fx_missing_comma": "Aggiunta una virgola mancante",
+    "fx_cut_drop": "Scartato l’ultimo elemento incompleto",
+    "fx_unquoted": "Aggiunte le virgolette a una chiave",
+    "fx_duplicate": "Attenzione: chiave duplicata, mantenute entrambe",
+    "fx_fence": "Rimosso il delimitatore di blocco di codice Markdown",
+    "fx_prose": "Rimosso il testo attorno al JSON",
+    "fx_after": "Rimosso il testo dopo il JSON, controlla di non perdere dati",
+    "er_big": "Il testo supera i 2.000.000 di caratteri.",
+    "er_deep": "Annidamento troppo profondo (limite 500).",
+    "er_char": "Carattere inatteso.",
+    "er_word": "Valore senza virgolette o sconosciuto; non verrà indovinato.",
+    "er_mismatch": "Questa parentesi di chiusura non corrisponde a quella aperta.",
+    "er_comma": "Virgola mancante o virgoletta senza escape dentro una stringa.",
+    "er_key": "Era attesa una chiave.",
+    "er_colon": "Erano attesi i due punti dopo la chiave.",
+    "er_nojson": "Nessun valore JSON trovato."
+   }
   }
  }
 }

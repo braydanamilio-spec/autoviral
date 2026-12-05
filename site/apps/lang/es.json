@@ -2351,6 +2351,89 @@
     "e_stall": "El reloj de audio se detuvo, así que se paró la grabación.",
     "e_hidden": "Grabación detenida: la pestaña estaba oculta. Mantenla visible y vuelve a grabar."
    }
+  },
+  "llm-json-fixer": {
+   "lang": {
+    "name": "Reparador y validador de JSON de LLM",
+    "card": "Repara el JSON roto de una respuesta de IA y ve cada cambio.",
+    "title": "Reparar y validar JSON roto generado por IA",
+    "h1": "Reparador y validador de JSON de LLM",
+    "desc": "Repara JSON roto de ChatGPT, Claude o Gemini: bloques de código, comas, comillas, comentarios, salidas cortadas. Cada cambio listado, en tu navegador.",
+    "intro": "Los modelos de lenguaje suelen envolver el JSON en texto o bloques de código, usar notación de Python o detenerse a medias. Pega la respuesta y obtén JSON formateado con la lista de todos los cambios, o la línea y columna exactas donde no se puede reparar.",
+    "kw": "json reparar corregir validador formatear minificar llm salida coma final truncado error de análisis",
+    "how": [
+     "Pega la respuesta del modelo o abre un archivo de texto o JSON.",
+     "Revisa el resultado y la lista de correcciones, cada una con su línea y columna.",
+     "Si no se puede reparar, ve a la posición indicada y corrígela.",
+     "Marca Minificar si necesitas una sola línea y luego copia o descarga."
+    ],
+    "method": "Un pequeño analizador escrito para esta página lee tu texto en el navegador; no se sube nada ni se ejecuta código. Los números y las cadenas válidas se copian tal cual, así que los ID largos no se redondean. Solo repara problemas comunes y listados, y se detiene indicando la posición cuando tendría que adivinar. En salidas cortadas cierra cadenas y corchetes abiertos y descarta el último elemento incompleto; no puede recuperar los datos que faltan. Solo comprueba la sintaxis JSON, no un JSON Schema. Límites: 2.000.000 de caracteres y 500 niveles de anidamiento.",
+    "faq": [
+     [
+      "¿Se garantiza que el resultado reparado es lo que quiso decir el modelo?",
+      "No. Es JSON válido, pero revisa la lista de correcciones, sobre todo con salidas truncadas y texto eliminado."
+     ],
+     [
+      "¿Se modifican los números grandes?",
+      "No. Los números se copian tal como están escritos, incluidos los enteros mayores que 2^53."
+     ],
+     [
+      "¿Qué pasa con NaN, Infinity o undefined?",
+      "JSON no tiene esos valores, así que pasan a ser null y el cambio se lista."
+     ],
+     [
+      "¿Comprueba mi JSON Schema?",
+      "No. Solo comprueba la sintaxis."
+     ]
+    ]
+   },
+   "ui": {
+    "example": "Probar un ejemplo",
+    "in_l": "Respuesta del modelo o JSON roto",
+    "in_ph": "Pega aquí la respuesta",
+    "go": "Reparar y formatear",
+    "minify": "Minificar",
+    "out_l": "Resultado",
+    "cut": "Vista previa recortada. Copiar y descargar incluyen todo.",
+    "fx_h": "Correcciones aplicadas",
+    "check_note": "Un JSON válido no equivale a datos correctos. Revisa los valores antes de usarlos.",
+    "pos": "Línea {l}, columna {c}",
+    "st_valid": "Ya es JSON válido. Solo se cambió el formato.",
+    "st_fixed": "Reparado. Notas y correcciones: {n}.",
+    "fx_more": "{n} más sin mostrar.",
+    "fx_space": "Se reemplazó un espacio no estándar",
+    "fx_comment": "Se eliminó un comentario",
+    "fx_squote": "Se cambiaron comillas simples por dobles",
+    "fx_escape": "Se corrigió un escape no válido",
+    "fx_control": "Se escapó un salto de línea o carácter de control sin escapar",
+    "fx_cut_string": "Se cerró una cadena sin terminar (el texto está cortado)",
+    "fx_number": "Se reescribió un número no estándar",
+    "fx_python": "Se convirtió un valor de Python",
+    "fx_nonjson": "Se reemplazó por null un valor que JSON no admite",
+    "fx_cut_check": "La entrada puede terminar aquí: comprueba este último valor",
+    "fx_cut_literal": "Se completó un true, false o null cortado",
+    "fx_cut_number": "Se recortó un número cortado",
+    "fx_trailing": "Se eliminó una coma final",
+    "fx_cut_object": "Se cerró un objeto sin terminar",
+    "fx_cut_array": "Se cerró un array sin terminar",
+    "fx_extra_comma": "Se eliminó una coma sobrante",
+    "fx_missing_comma": "Se añadió una coma que faltaba",
+    "fx_cut_drop": "Se descartó un último elemento incompleto",
+    "fx_unquoted": "Se entrecomilló una clave sin comillas",
+    "fx_duplicate": "Aviso: clave duplicada, se conservan ambas",
+    "fx_fence": "Se eliminó un bloque de código Markdown",
+    "fx_prose": "Se eliminó el texto alrededor del JSON",
+    "fx_after": "Se eliminó el texto posterior al JSON; comprueba que no se pierdan datos",
+    "er_big": "El texto supera los 2.000.000 de caracteres.",
+    "er_deep": "El anidamiento es demasiado profundo (límite 500).",
+    "er_char": "Carácter inesperado.",
+    "er_word": "Valor sin comillas o desconocido; no se adivinará.",
+    "er_mismatch": "Este cierre no coincide con el corchete o la llave abiertos.",
+    "er_comma": "Falta una coma o hay una comilla sin escapar dentro de una cadena.",
+    "er_key": "Se esperaba una clave.",
+    "er_colon": "Se esperaban dos puntos después de la clave.",
+    "er_nojson": "No se encontró ningún valor JSON."
+   }
   }
  }
 }

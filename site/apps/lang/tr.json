@@ -2351,6 +2351,89 @@
     "e_stall": "Ses saati takıldı, bu yüzden kayıt durduruldu.",
     "e_hidden": "Kayıt durduruldu: sekme gizlendi. Görünür tutup yeniden kaydedin."
    }
+  },
+  "llm-json-fixer": {
+   "lang": {
+    "name": "LLM JSON Onarıcı ve Doğrulayıcı",
+    "card": "Yapay zeka yanıtındaki bozuk JSON’u onarın ve her değişikliği görün.",
+    "title": "Yapay zekanın bozuk JSON’unu onarın ve doğrulayın",
+    "h1": "LLM JSON onarıcı ve doğrulayıcı",
+    "desc": "ChatGPT, Claude veya Gemini’den gelen bozuk JSON’u onarın: kod blokları, virgüller, tırnaklar, yorumlar, kesik çıktı. Her değişiklik listelenir.",
+    "intro": "Dil modelleri JSON’u çoğu zaman düz metin veya kod bloklarıyla sarar, Python yazımı kullanır ya da yarıda kalır. Yanıtı yapıştırın; her değişikliğin listesiyle biçimlendirilmiş JSON’u veya onarılamayan yerin tam satır ve sütununu alın.",
+    "kw": "json onar düzelt doğrulayıcı biçimlendir küçült llm çıktı sondaki virgül kesik ayrıştırma hatası",
+    "how": [
+     "Model yanıtını yapıştırın veya bir metin ya da JSON dosyası açın.",
+     "Sonucu ve her biri satır ve sütunuyla verilen düzeltme listesini okuyun.",
+     "Onarılamıyorsa bildirilen konuma gidip düzeltin.",
+     "Tek satır gerekiyorsa Küçült’ü işaretleyin, sonra kopyalayın veya indirin."
+    ],
+    "method": "Bu sayfa için yazılmış küçük bir ayrıştırıcı metninizi tarayıcıda okur; hiçbir şey yüklenmez ve hiçbir kod çalıştırılmaz. Sayılar ve geçerli dizeler aynen kopyalanır, böylece uzun kimlikler yuvarlanmaz. Yalnızca yaygın ve listelenen sorunları onarır; tahmin etmesi gerektiğinde konum bildirerek durur. Kesik çıktıda açık dizeleri ve parantezleri kapatır, tamamlanmamış son öğeyi atar; eksik veriyi geri getiremez. Yalnızca JSON söz dizimini denetler, JSON Schema’yı değil. Sınırlar: 2.000.000 karakter ve 500 iç içe düzey.",
+    "faq": [
+     [
+      "Onarılan sonuç kesinlikle modelin kastettiği şey mi?",
+      "Hayır. Geçerli JSON’dur, ancak özellikle kesik çıktı ve kaldırılan metin için düzeltme listesini okuyun."
+     ],
+     [
+      "Büyük sayılar değiştirilir mi?",
+      "Hayır. 2^53’ten büyük tam sayılar dahil, sayılar yazıldığı gibi kopyalanır."
+     ],
+     [
+      "NaN, Infinity veya undefined ne olur?",
+      "JSON’da bu değerler yoktur; null olurlar ve değişiklik listelenir."
+     ],
+     [
+      "JSON Schema’mı denetliyor mu?",
+      "Hayır. Yalnızca söz dizimini denetler."
+     ]
+    ]
+   },
+   "ui": {
+    "example": "Örnek deneyin",
+    "in_l": "Model yanıtı veya bozuk JSON",
+    "in_ph": "Yanıtı buraya yapıştırın",
+    "go": "Onar ve biçimlendir",
+    "minify": "Küçült",
+    "out_l": "Sonuç",
+    "cut": "Önizleme kısaltıldı. Kopyalama ve indirme her şeyi içerir.",
+    "fx_h": "Uygulanan düzeltmeler",
+    "check_note": "Geçerli JSON, doğru veri demek değildir. Kullanmadan önce değerleri kontrol edin.",
+    "pos": "Satır {l}, sütun {c}",
+    "st_valid": "JSON zaten geçerli. Biçimlendirme dışında bir şey değişmedi.",
+    "st_fixed": "Onarıldı. Notlar ve düzeltmeler: {n}.",
+    "fx_more": "{n} tane daha gösterilmiyor.",
+    "fx_space": "Standart dışı bir boşluk değiştirildi",
+    "fx_comment": "Bir yorum kaldırıldı",
+    "fx_squote": "Tek tırnaklar çift tırnağa çevrildi",
+    "fx_escape": "Geçersiz bir kaçış dizisi düzeltildi",
+    "fx_control": "Ham satır sonu veya denetim karakteri kaçışlandı",
+    "fx_cut_string": "Bitmemiş dize kapatıldı (metin kesik)",
+    "fx_number": "Standart dışı bir sayı yeniden yazıldı",
+    "fx_python": "Bir Python değeri dönüştürüldü",
+    "fx_nonjson": "JSON’un desteklemediği değer null ile değiştirildi",
+    "fx_cut_check": "Girdi burada bitmiş olabilir: bu son değeri kontrol edin",
+    "fx_cut_literal": "Kesik true, false veya null tamamlandı",
+    "fx_cut_number": "Kesik sayı kırpıldı",
+    "fx_trailing": "Sondaki virgül kaldırıldı",
+    "fx_cut_object": "Bitmemiş nesne kapatıldı",
+    "fx_cut_array": "Bitmemiş dizi kapatıldı",
+    "fx_extra_comma": "Fazladan virgül kaldırıldı",
+    "fx_missing_comma": "Eksik virgül eklendi",
+    "fx_cut_drop": "Tamamlanmamış son öğe atıldı",
+    "fx_unquoted": "Tırnaksız anahtar tırnak içine alındı",
+    "fx_duplicate": "Uyarı: yinelenen anahtar, ikisi de korundu",
+    "fx_fence": "Markdown kod bloğu işareti kaldırıldı",
+    "fx_prose": "JSON çevresindeki metin kaldırıldı",
+    "fx_after": "JSON’dan sonraki metin kaldırıldı, veri kaybı olmadığını kontrol edin",
+    "er_big": "Metin 2.000.000 karakterden uzun.",
+    "er_deep": "İç içe yapı çok derin (sınır 500).",
+    "er_char": "Beklenmeyen karakter.",
+    "er_word": "Tırnaksız veya bilinmeyen değer; tahmin edilmeyecek.",
+    "er_mismatch": "Bu kapatma parantezi açık olanla eşleşmiyor.",
+    "er_comma": "Virgül eksik veya dize içinde kaçışsız tırnak var.",
+    "er_key": "Bir anahtar bekleniyordu.",
+    "er_colon": "Anahtardan sonra iki nokta bekleniyordu.",
+    "er_nojson": "JSON değeri bulunamadı."
+   }
   }
  }
 }
