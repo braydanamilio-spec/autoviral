@@ -1,10 +1,10 @@
 name: lighthouse
-# ONE site-wide Lighthouse CI (Apache-2.0) on the LIVE site after each green site-deploy (or on demand):
+# ONE site-wide Lighthouse CI (Apache-2.0) on the LIVE site after each cf-pages deploy (or on demand):
 # home, 1 guide (article), 1 resource (printable guide), /apps hub and 1 tool, in vi, en and ar, plus the Wave D tools
 # (subtitle studio, image compressor, PDF toolkit, QR code, speech-to-text). Desktop AND mobile; every category must be >= 0.95. Reports: temporary public storage + artifact. Replaces apps-lighthouse.yml.
 on:
   workflow_run:
-    workflows: [site-deploy]
+    workflows: [cf-pages]   # cf-pages puts the build on aistepguide.com (after a green site-deploy)
     types: [completed]
   schedule: [{ cron: '47 2 * * *' }]   # nightly full run on latest main
   workflow_dispatch:
@@ -15,8 +15,8 @@ permissions: { contents: read }
 concurrency: { group: "lighthouse", cancel-in-progress: false }   # every run finishes: 1 running + 1 queued (newer push replaces the queued one)
 jobs:
   deployed:
-    # site-deploy also succeeds when there was nothing to publish; only audit after a real deploy.
-    # After a red / cancelled deploy every job is skipped, so the run shows "skipped", not a green that audited nothing.
+    # cf-pages also succeeds when there was nothing to publish; only audit after a real deploy.
+    # After a red / cancelled / skipped deploy every job is skipped, so the run shows "skipped", not a green that audited nothing.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -32,7 +32,7 @@ jobs:
             echo "$names" | grep -qx deployed || go=false
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
-          [ "$go" = true ] || echo "::notice title=not audited::site-deploy published nothing; the audit jobs are skipped"
+          [ "$go" = true ] || echo "::notice title=not audited::cf-pages published nothing; the audit jobs are skipped"
   lighthouse:
     needs: deployed
     if: needs.deployed.outputs.go == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')

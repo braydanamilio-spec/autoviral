@@ -1,6 +1,6 @@
 name: cf-pages
-# Mirrors the LAST GATED site build to Cloudflare Pages (preview *.pages.dev, noindex). Takes the exact gate-site artifact of a
-# green site-deploy run, so nothing ungated is uploaded. No DNS or custom domain change here; Firebase stays live (docs/HOSTING.md).
+# PRODUCTION: aistepguide.com is served by this Cloudflare Pages project (docs/HOSTING.md). Uploads the exact gate-site artifact
+# of a green site-deploy run, so nothing ungated goes live. site-qa / lighthouse / apps-ui-sweep run after this workflow.
 on:
   workflow_run:
     workflows: [site-deploy]
@@ -60,3 +60,18 @@ jobs:
           fi
           cat deploy.log
           echo "::notice title=deployed::$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | head -1) ; domains: $(w pages project list 2>/dev/null | grep "$PROJECT" | grep -oE '[a-z0-9-]+\.pages\.dev' | head -1)"
+      - name: The live domain serves this build
+        if: steps.run.outputs.id != ''
+        run: |
+          want=$(tr -cd '0-9a-f' < gated/public/deploy-sha.txt | cut -c1-40)
+          for i in $(seq 1 18); do
+            got=$(curl -sf --max-time 20 "https://aistepguide.com/deploy-sha.txt?n=$i-$GITHUB_RUN_ID" | tr -cd '0-9a-f' | cut -c1-40 || true)
+            [ "$got" = "$want" ] && break
+            sleep 10
+          done
+          [ "$got" = "$want" ] || { echo "::error title=live is stale::aistepguide.com serves ${got:-nothing}, deployed $want"; exit 1; }
+          echo "$want" > deployed.txt
+      - name: Mark this run as a real deploy (lighthouse / site-qa / apps-ui-sweep skip runs without it)
+        if: steps.run.outputs.id != ''
+        uses: actions/upload-artifact@v4
+        with: { name: deployed, path: deployed.txt, retention-days: 3 }

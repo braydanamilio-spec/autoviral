@@ -7,7 +7,7 @@ Why Pages and not Workers static assets: the existing `CLOUDFLARE_API_TOKEN` alr
 - `/admin` is uploaded only with `CF_ADMIN=1` (set 2026-12-05 after the owner added Access for the pages.dev hosts). It stays out without Access: Access covers only the custom domain, and a Pages Function path check was bypassed with `/%61dmin/` (found on the first preview, 2026-12-05).
 - Firestore and Auth stay on Firebase.
 
-## Cut-over (owner's OK required; not done)
+## Cut-over plan (as written before; status below)
 1. Green cf-pages run and the preview comparison accepted.
 1b. Owner: Zero Trust > Access: add `aistepguide.pages.dev` and `*.aistepguide.pages.dev` (path `admin`) to the admin application; then set `CF_ADMIN=1` in cf-pages.yml and confirm `/admin/` and `/%61dmin/` on pages.dev ask for login. Delete the first preview deployment (commit 1e3c617), which still contains the admin shell.
 2. Cloudflare dashboard > Pages > aistepguide > Custom domains: add `aistepguide.com` (Cloudflare replaces the current DNS record; write the old record down first) and `www` as it is set up today.
@@ -32,3 +32,12 @@ With Access on `pages.dev/admin`, `/admin%2Fconfig.js`, `/admin%2Fjs/app/main.js
 - Zone aistepguide.com, WAF custom rule `block-encoded-slash` (Block): raw URI path contains `%2f` or `%5c`. `/admin%2F...` now 403, `/admin/` still asks for Access login, normal pages 200. Keep this rule: without it `/admin` is open again on the custom domain, whatever the origin.
 - Access now covers the whole of `aistepguide.pages.dev` and `*.aistepguide.pages.dev` (zone WAF rules do not apply there), including old deployments. Do not narrow it back to the `admin` path.
 - `CF_ADMIN=1` is set again. The preview is therefore no longer publicly readable; the pages.dev `noindex` and the comparison above predate this.
+
+## Status: cut over on 2026-12-05
+- `aistepguide.com` is a custom domain of the Pages project `aistepguide`; apex DNS is a CNAME to `aistepguide.pages.dev` (proxied). `www` is still a CNAME to web.app and 301s to the apex, so Firebase must stay up.
+- Publish path: site-deploy (gates, then Firebase) -> cf-pages (same artifact, checks live `deploy-sha.txt`) -> site-qa, lighthouse, apps-ui-sweep.
+- Checked after the switch: `/`, `/vi/`, `/ja/`, `/apps/`, sitemap 200; 404 correct; `/admin/` 302 to Access; `/admin%2F...` 403; no `x-robots-tag`.
+- Open: IndexNow is pinged by site-deploy about a minute before cf-pages updates the domain; step 4 of the plan (deploy to Pages inside site-deploy, stop Firebase) is not done.
+
+### Roll back
+DNS: replace the apex CNAME with the old record `A 199.36.158.100` (proxied), after removing the custom domain from the Pages project. Firebase still receives every deploy. Keep the `block-encoded-slash` WAF rule and the Access applications.

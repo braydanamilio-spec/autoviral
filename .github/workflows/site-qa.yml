@@ -1,12 +1,12 @@
 name: site-qa
 # FULL=1: Chromium + WebKit, 375 + 1280 px, light/dark, tap targets, clipped/off-screen text, canonical/hreflang, tokens, PWA.
-# Site-wide QA gate on the LIVE site after each green site-deploy (or on demand): home, 3 guides, /apps/ hub, 5 tools,
+# Site-wide QA gate on the LIVE site after each cf-pages deploy (or on demand): home, 3 guides, /apps/ hub, 5 tools,
 # account (if enabled) and the 404 page in all 15 languages, at 375 and 1280 px, Chromium + WebKit (dark; light on desktop).
 # Fails on layout, i18n, lang/dir/canonical/hreflang, shared-shell/design-token and web-app/console problems.
 # Code: site/qa/ (checks.js runs in the page, site_qa.mjs drives Playwright). Table in the job summary; shots as artifact.
 on:
   workflow_run:
-    workflows: [site-deploy]
+    workflows: [cf-pages]   # cf-pages puts the build on aistepguide.com (after a green site-deploy)
     types: [completed]
   schedule: [{ cron: '23 2 * * *' }]   # nightly full run on latest main
   workflow_dispatch:
@@ -16,8 +16,8 @@ permissions: { contents: read }
 concurrency: { group: "site-qa", cancel-in-progress: false }   # every run finishes: 1 running + 1 queued (newer push replaces the queued one)
 jobs:
   deployed:
-    # site-deploy also succeeds when there was nothing to publish; only audit after a real deploy.
-    # After a red / cancelled deploy every job is skipped, so the run shows "skipped", not a green that audited nothing.
+    # cf-pages also succeeds when there was nothing to publish; only audit after a real deploy.
+    # After a red / cancelled / skipped deploy every job is skipped, so the run shows "skipped", not a green that audited nothing.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -33,7 +33,7 @@ jobs:
             echo "$names" | grep -qx deployed || go=false
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
-          [ "$go" = true ] || echo "::notice title=not audited::site-deploy published nothing; the audit jobs are skipped"
+          [ "$go" = true ] || echo "::notice title=not audited::cf-pages published nothing; the audit jobs are skipped"
   qa:
     needs: deployed
     if: needs.deployed.outputs.go == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
