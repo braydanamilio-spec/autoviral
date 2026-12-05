@@ -1,11 +1,11 @@
 <section class="card tool">
  <h2 style="margin-top:0">1. {{lint_h}}</h2>
  <label for="sp">{{sp_label}}</label>
- <textarea id="sp" spellcheck="false" placeholder="{{sp_ph}}"></textarea>
+ <textarea id="sp" data-file spellcheck="false" placeholder="{{sp_ph}}"></textarea>
  <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-s="weak">{{ex_weak}}</button><button class="chip" type="button" data-s="good">{{ex_good}}</button><button class="chip" type="button" data-clear>{{clear}}</button></div>
  <div id="lint" aria-live="polite"></div>
  <label for="ut">{{ut_label}}</label>
- <textarea id="ut" spellcheck="false" style="min-height:110px" placeholder="{{ut_ph}}"></textarea>
+ <textarea id="ut" data-file spellcheck="false" style="min-height:110px" placeholder="{{ut_ph}}"></textarea>
  <div id="scan" aria-live="polite"></div>
  <p class="note">{{lint_note}}</p>
 </section>

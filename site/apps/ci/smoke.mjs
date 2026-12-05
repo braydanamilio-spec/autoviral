@@ -165,6 +165,14 @@ generates('llms-txt-robots-generator', '#lname', '#lout');
 generates('mcp-config-generator', '#nm', '#res');
 generates('muse-api-request-builder', '#usr', '#code');
 generates('prompt-builder', '#task', '#res');
+/* open a text file into the token counter: the count must follow the file */
+const baseCount = TESTS['ai-token-counter'];
+TESTS['ai-token-counter'] = async (page) => {
+  const r = baseCount ? await baseCount(page) : '';
+  await page.setInputFiles('input[data-for="txt"]', { name: 'notes.md', mimeType: 'text/markdown', buffer: Buffer.from('word '.repeat(400)) });
+  await page.waitForFunction(() => document.querySelector('#txt').value.length === 2000 && /[45]\d\d/.test(document.querySelector('#kTok').textContent), null, { timeout: 15000 });
+  return r + ' + file open';
+};
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
   if (!n) throw new Error('no comparisons listed');

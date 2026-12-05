@@ -380,3 +380,20 @@ K.sample=function(id,make){var i=document.getElementById(id);if(!i)return;var b=
 /* a picture drawn on a canvas, as a PNG file: sample input that needs no download and no third-party asset */
 K.canvasFile=function(w,h,draw,name){return new Promise(function(res,rej){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);c.toBlob(function(b){b?res(new File([b],name,{type:'image/png'})):rej(new Error('canvas'))},'image/png')})};
 })();
+/* <textarea data-file>: open or drop a text / code file (read in the browser, nothing uploaded). Several files are joined. */
+(function(){var K=window.AppKit;if(!document.querySelectorAll||!window.FileReader)return;var MAX=5e6;
+function read(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=rej;r.readAsText(f)})}
+function load(ta,files,note){var fs=[].slice.call(files||[]),size=fs.reduce(function(a,f){return a+f.size},0);if(!fs.length)return;
+ if(size>MAX){note.textContent=K.t('tf_big');return}
+ Promise.all(fs.map(read)).then(function(all){var t=all.join('\n\n');if(t.indexOf('\u0000')>-1){note.textContent=K.t('tf_bin');return}
+  ta.value=t;note.textContent=fs.length>1?fs[0].name+' +'+(fs.length-1):fs[0].name;ta.dispatchEvent(new Event('input',{bubbles:true}))},function(){note.textContent=K.t('tf_bin')})}
+[].forEach.call(document.querySelectorAll('main .tool textarea[data-file]'),function(ta){
+ var row=document.createElement('div');row.className='tfr';var b=document.createElement('label');b.className='chip tfb';b.textContent=K.t('tf_open');
+ var i=document.createElement('input');i.type='file';i.multiple=true;i.className='sr';i.setAttribute('data-for',ta.id);
+ i.accept='.txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.yaml,.yml,.xml,.html,.css,.js,.ts,.tsx,.jsx,.py,.go,.rs,.java,.c,.h,.cpp,.rb,.php,.sh,.sql,.log,.srt,.vtt,text/*';
+ b.appendChild(i);var note=document.createElement('span');note.className='small';note.setAttribute('role','status');row.appendChild(b);row.appendChild(note);ta.parentNode.insertBefore(row,ta.nextSibling);
+ i.addEventListener('change',function(){load(ta,i.files,note);i.value=''});
+ ta.addEventListener('dragover',function(e){if(e.dataTransfer&&[].indexOf.call(e.dataTransfer.types,'Files')>-1){e.preventDefault();ta.classList.add('on')}});
+ ta.addEventListener('dragleave',function(){ta.classList.remove('on')});
+ ta.addEventListener('drop',function(e){ta.classList.remove('on');if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();load(ta,e.dataTransfer.files,note)}})});
+})();
