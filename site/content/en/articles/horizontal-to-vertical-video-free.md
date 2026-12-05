@@ -16,10 +16,11 @@ level: Beginner
 value: A decision table for crop, blur or layout, tested FFmpeg commands, and a stdlib script that computes the crop window and how much picture you lose.
 format: decision-tree
 opening: generic-you-situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-05
+publish_at: 2027-02-05T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 You have a good widescreen video and want it on a phone, upright. Free ways to do it: **crop** to a 9:16 window if the subject stays in one area, or **fit** the whole picture over a blurred background if the edges matter. [Vertical Clipper](/apps/vertical-clipper/) does both in your browser without uploading the file; FFmpeg does both from the command line. A common output size is 1080 x 1920.

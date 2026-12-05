@@ -16,10 +16,11 @@ level: Cơ bản
 value: Bảng quyết định cắt cúp, nền mờ hay dựng lại, lệnh FFmpeg đã chạy thử, và đoạn mã tính khung cắt cùng phần hình bị mất.
 format: decision-tree
 opening: generic-you-situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-02-04
+publish_at: 2027-02-04T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Bạn có một video ngang ưng ý và muốn xem dọc trên điện thoại. Có hai cách miễn phí: **cắt cúp** theo khung 9:16 nếu chủ thể ở yên một vùng, hoặc **giữ trọn hình** trên nền mờ nếu phần rìa quan trọng. [Công cụ cắt video dọc](/vi/apps/vertical-clipper/) làm được cả hai ngay trong trình duyệt mà không tải file lên; FFmpeg làm cả hai bằng dòng lệnh. Kích thước đầu ra hay dùng là 1080 x 1920.

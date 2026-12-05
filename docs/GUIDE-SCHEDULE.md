@@ -2,6 +2,10 @@
 
 Rule: 3-5 articles per week per language; web articles publish when every QA gate passes (owner 2026-12-04). Source of truth is each article's `publish_at`.
 
+## Status after the 2026-12-05 batches
+
+vi and en: 5 a week through 2027-02-14, then vi 2 / en 3 in the week of 02-15; weeks of 02-22 and 03-01 empty (about 6-7 pieces per language missing for 3 a week). Held: flashcards (variety gate), vi token-cost. The other 13 languages are unchanged. Size budget is now 150 MB (owner decision relayed 2026-12-05); build with the whole queue: 92.0 MB. The tables below are the earlier snapshot, before these batches.
+
 ## Count per week (scheduled today)
 
 | lang | W1 12-07 | W2 12-14 | W3 12-21 | W4 12-28 | W5 01-04 | W6 01-11 | W7 01-18 | W8 01-25 | W9 02-01 | W10 02-08 | W11 02-15 | W12 02-22 | W13 03-01 | missing to 3/week | held |
@@ -94,6 +98,3 @@ Demand is a judgement call: no search-volume data was used. Check against existi
 
 Fill from existing vi/en guides (about 35 not yet localised) before inventing topics. `CONTENT-PLAN.md` requires a native-quality check before a translation is scheduled; the held translations have not had one.
 
-## Blocker: size budget
-
-**Measured 2026-12-05 on ff41a0f5** (`BUILD_NOW`, `tests/check_budget.py`, shared i18n split 1baa1c7f included): 73.1 MB today, 79.9 on 12-20, **80.4 on 12-21 (over the old 80 MB limit)**, 85.0 on 12-31, 88.6 on 2027-02-01. The full 13-week plan in all languages is about 130 MB (ci-web estimate); more deduplication yields only a few MB. The owner raised the limit to 150 MB on 2026-12-05.
