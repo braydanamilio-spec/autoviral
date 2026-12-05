@@ -1,4 +1,10 @@
 (function(){var K=AppKit,$=K.$,$$=K.$$,D,cl='claude-code',out='',fname='';
+/* add the new server into a config the visitor already has: other servers and settings are kept. Never saved or shared. */
+function merge(c,txt){var el=$('#old'),old=el.value.trim(),msg=$('#mgMsg');msg.textContent='';if(!old)return txt;
+ if(c.format==='toml'){var head='[mcp_servers.'+f.nm.value.trim(),skip=false,keep=[];old.split('\n').forEach(function(l){var t=l.trim();if(t.charAt(0)==='[')skip=t===head+']'||t.indexOf(head+'.')===0;if(!skip)keep.push(l)});
+  return keep.join('\n').trim()+'\n\n'+txt}
+ try{var o=JSON.parse(old);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;var add=JSON.parse(txt)[c.root];o[c.root]=Object.assign({},o[c.root],add);msg.textContent=K.t('mg_ok',{n:Object.keys(o[c.root]).length});return JSON.stringify(o,null,2)+'\n'}
+ catch(e){msg.textContent=K.t('mg_bad');return txt}}
 var f={nm:$('#nm'),cmd:$('#cmd'),args:$('#args'),url:$('#url'),hdr:$('#hdr'),env:$('#env')};
 function ty(){var r=$('input[name=ty]:checked');return r?r.value:'stdio'}
 function lines(s){return s.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
@@ -25,7 +31,7 @@ function tabs(){$('#tabs').innerHTML=D.clients.map(function(c){return '<button c
 function run(){if(!D)return;var t=ty();$('#boxStdio').hidden=t!=='stdio';$('#boxHttp').hidden=t!=='http';
  var c=D.clients.filter(function(x){return x.id===cl})[0]||D.clients[0],e=check(),er=$('#err');er.hidden=!e.length;er.textContent=e.join(' ');
  $('#where').textContent=K.t('where')+' '+c.files.map(function(x){return x[0]+' ('+K.t('sc_'+x[1])+')'}).join(' · ');
- var g=e.length?{txt:''}:gen(c);out=g.un?'':g.txt;fname=c.format==='toml'?'config.toml':(c.id==='claude-desktop'?'claude_desktop_config.json':c.id==='gemini-cli'?'settings.json':c.id==='vscode'?'mcp-config.json':'.mcp.json');
+ var g=e.length?{txt:''}:gen(c);out=g.un?'':g.txt;if(out)out=merge(c,out);fname=c.format==='toml'?'config.toml':(c.id==='claude-desktop'?'claude_desktop_config.json':c.id==='gemini-cli'?'settings.json':c.id==='vscode'?'mcp-config.json':'.mcp.json');
  $('#res').textContent=g.un?K.t('no_http',{c:c.name}):(e.length?K.t('fix_first'):out);
  var cx=e.length?'':cli(c);$('#cliBox').hidden=!cx;$('#cliRes').textContent=cx;
  $('#cnote').innerHTML=K.t('verified_on')+' '+c.verified+' · <a href="'+c.src+'" rel="noopener">'+K.t('docs')+'</a>'+' · '+K.t('n_'+c.id).replace(/</g,'&lt;');
@@ -40,6 +46,7 @@ K.data('mcp-clients').then(function(d){D=d;var s=K.state.get();if(s.c&&d.clients
 var rd=K.debounce(run,80);Object.keys(f).forEach(function(k){f[k].addEventListener('input',rd)});$$('input[name=ty]').forEach(function(r){r.addEventListener('change',run)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){cl=b.getAttribute('data-c');tabs();run();$('#tab-'+cl).focus();return}b=e.target.closest('[data-p]');if(b)preset(b.getAttribute('data-p'))});
 $('#tabs').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var ids=D.clients.map(function(c){return c.id}),i=ids.indexOf(cl);cl=ids[(i+(e.key==='ArrowRight'?1:ids.length-1))%ids.length];tabs();run();$('#tab-'+cl).focus();e.preventDefault()});
+$('#old').addEventListener('input',rd);
 $('#cpy').addEventListener('click',function(){if(out)K.copy(out,this)});
 $('#dl').addEventListener('click',function(){if(out)K.download(fname,out,fname.slice(-4)==='toml'?'application/toml':'application/json')});
 })();

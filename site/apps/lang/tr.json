@@ -347,7 +347,9 @@
     "none": "Eşleşen model yok.",
     "sources": "Resmî kaynaklar:",
     "price": "fiyatlar",
-    "limits": "sınırlar"
+    "limits": "sınırlar",
+    "mq_ph": "Model adına göre filtrele",
+    "cp_md": "Markdown tablosu olarak kopyala"
    }
   },
   "ai-token-counter": {
@@ -725,7 +727,11 @@
     "sc_workspace": "çalışma alanı kök dizini",
     "sc_user": "kullanıcı",
     "sc_project": "proje",
-    "sc_project_trusted": "proje, yalnızca güvenilen projeler"
+    "sc_project_trusted": "proje, yalnızca güvenilen projeler",
+    "mg_h": "Mevcut yapılandırmanıza ekleyin",
+    "mg_l": "Mevcut yapılandırma dosyanızı yapıştırın veya açın (tarayıcıda kalır)",
+    "mg_ok": "Birleştirildi. Dosyada artık {n} sunucu var.",
+    "mg_bad": "Geçerli JSON değil, bu yüzden yalnızca yeni sunucu gösteriliyor."
    }
   },
   "prompt-builder": {

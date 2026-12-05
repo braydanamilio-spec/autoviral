@@ -129,7 +129,11 @@
    "sc_workspace": "workspace root",
    "sc_user": "user",
    "sc_project": "project",
-   "sc_project_trusted": "project, trusted projects only"
+   "sc_project_trusted": "project, trusted projects only",
+   "mg_h": "Add to a config you already have",
+   "mg_l": "Paste or open your current config file (stays in your browser)",
+   "mg_ok": "Merged. The file now lists {n} servers.",
+   "mg_bad": "This is not valid JSON, so only the new server is shown."
   },
   "vi": {
    "p_fs": "Server tệp cục bộ",
@@ -174,7 +178,11 @@
    "sc_workspace": "gốc workspace",
    "sc_user": "người dùng",
    "sc_project": "dự án",
-   "sc_project_trusted": "dự án, chỉ dự án tin cậy"
+   "sc_project_trusted": "dự án, chỉ dự án tin cậy",
+   "mg_h": "Thêm vào cấu hình bạn đang có",
+   "mg_l": "Dán hoặc mở file cấu hình hiện tại (chỉ nằm trong trình duyệt)",
+   "mg_ok": "Đã gộp. File hiện có {n} server.",
+   "mg_bad": "JSON không hợp lệ nên chỉ hiện server mới."
   }
  }
 }

@@ -347,7 +347,9 @@
     "none": "조건에 맞는 모델이 없어요.",
     "sources": "공식 출처:",
     "price": "가격",
-    "limits": "한도"
+    "limits": "한도",
+    "mq_ph": "모델 이름으로 필터",
+    "cp_md": "Markdown 표로 복사"
    }
   },
   "ai-token-counter": {
@@ -725,7 +727,11 @@
     "sc_workspace": "워크스페이스 루트",
     "sc_user": "사용자",
     "sc_project": "프로젝트",
-    "sc_project_trusted": "프로젝트, 신뢰한 프로젝트만"
+    "sc_project_trusted": "프로젝트, 신뢰한 프로젝트만",
+    "mg_h": "기존 설정에 추가",
+    "mg_l": "현재 설정 파일을 붙여넣거나 여세요(브라우저 안에만 있습니다)",
+    "mg_ok": "병합했습니다. 파일의 서버 수: {n}",
+    "mg_bad": "올바른 JSON이 아니어서 새 서버만 표시합니다."
    }
   },
   "prompt-builder": {

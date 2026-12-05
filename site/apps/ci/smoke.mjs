@@ -175,6 +175,15 @@ TESTS['ai-token-counter'] = async (page) => {
   await page.waitForFunction(() => document.querySelector('#txt').value.length === 2000 && /[45]\d\d/.test(document.querySelector('#kTok').textContent), null, { timeout: 15000 });
   return r + ' + file open';
 };
+/* merge into an existing config: the old server stays, the new one is added */
+const baseMcp = TESTS['mcp-config-generator'];
+TESTS['mcp-config-generator'] = async (page) => {
+  const r = await baseMcp(page);
+  await page.click('#mgBox summary');
+  await page.fill('#old', '{"mcpServers":{"keepme":{"command":"x"}},"other":1}');
+  await page.waitForFunction(() => { try { const o = JSON.parse(document.querySelector('#res').textContent); return o.mcpServers.keepme && o.mcpServers.ZzProbe42 && o.other === 1; } catch { return false; } }, null, { timeout: 15000 });
+  return r + ' + merge ok';
+};
 TESTS.compare = async (page) => {
   const n = await page.locator('main a[href*="/apps/compare/"]').count() + await page.locator('main table tr').count();
   if (!n) throw new Error('no comparisons listed');

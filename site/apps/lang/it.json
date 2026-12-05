@@ -347,7 +347,9 @@
     "none": "Nessun modello corrisponde.",
     "sources": "Fonti ufficiali:",
     "price": "prezzi",
-    "limits": "limiti"
+    "limits": "limiti",
+    "mq_ph": "Filtra per nome del modello",
+    "cp_md": "Copia come tabella Markdown"
    }
   },
   "ai-token-counter": {
@@ -725,7 +727,11 @@
     "sc_workspace": "cartella principale del workspace",
     "sc_user": "utente",
     "sc_project": "progetto",
-    "sc_project_trusted": "progetto, solo progetti attendibili"
+    "sc_project_trusted": "progetto, solo progetti attendibili",
+    "mg_h": "Aggiungi a una configurazione esistente",
+    "mg_l": "Incolla o apri il file di configurazione attuale (resta nel browser)",
+    "mg_ok": "Unito. Il file ora elenca {n} server.",
+    "mg_bad": "JSON non valido: viene mostrato solo il nuovo server."
    }
   },
   "prompt-builder": {

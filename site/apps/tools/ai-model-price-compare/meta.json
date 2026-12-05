@@ -103,7 +103,9 @@
    "none": "No model matches.",
    "sources": "Official sources:",
    "price": "prices",
-   "limits": "limits"
+   "limits": "limits",
+   "mq_ph": "Filter by model name",
+   "cp_md": "Copy as Markdown table"
   },
   "vi": {
    "n_gemini-3.8-flash": "Giá tăng gấp đôi từ 2027-01-01, theo trang của Google.",
@@ -125,7 +127,9 @@
    "none": "Không có mô hình phù hợp.",
    "sources": "Nguồn chính thức:",
    "price": "giá",
-   "limits": "giới hạn"
+   "limits": "giới hạn",
+   "mq_ph": "Lọc theo tên mô hình",
+   "cp_md": "Sao chép bảng Markdown"
   }
  },
  "cat": "cost"
