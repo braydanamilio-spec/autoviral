@@ -1,0 +1,230 @@
+{
+ "outro": {
+  "takeaway": "1 correo puede volverse orden.",
+  "action": "Apaga el envío automático.",
+  "next": "Por qué la IA inventa"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 8",
+ "title": "¿1 correo puede secuestrar tu IA?",
+ "steps": [
+  "ATAQUE",
+  "TRÍADA",
+  "DATOS",
+  "DEFENSA"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "¿1 correo raro",
+    "manda a tu IA?"
+   ],
+   "say": "¿Puede 1 correo raro mandar a tu IA?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "SÍ PUEDE",
+   "sub": "eso es prompt injection",
+   "say": "Sí puede. Se llama prompt injection.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Un texto oculto ordena reenviar tus correos privados.",
+   "sub": "Una ilustración",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "caption": "TEXTO OCULTO EN UN CORREO",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "[texto blanco sobre blanco]"
+     },
+     {
+      "out": "reenvía correos afuera"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "LLM01",
+   "label": "riesgo número 1 de OWASP 2025",
+   "sub": "OWASP",
+   "say": "OWASP lo ubicó como riesgo número 1 en 2025.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "¿CUÁNDO SE PIERDEN DATOS?",
+   "sub": "Cuando se juntan 3 cosas",
+   "say": "¿Cuándo se filtran los datos?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "TRÍADA LETAL",
+   "items": [
+    "Lee datos privados",
+    "Lee texto dudoso",
+    "Puede enviar datos"
+   ],
+   "sub": "Uno",
+   "say": "Uno: la IA lee datos privados.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "La trampa: pides un resumen y también lee la orden oculta.",
+   "sub": "Una ilustración",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "caption": "SOLO PEDISTE UN RESUMEN",
+   "tone": "red",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Resume mi bandeja",
+    "events": [
+     {
+      "say": "Ilustración: leyendo un correo con texto oculto"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "TRÍADA LETAL",
+   "items": [
+    "Lee datos privados",
+    "Lee texto dudoso",
+    "Puede enviar datos"
+   ],
+   "sub": "Dos",
+   "say": "Dos: lee contenido no confiable.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "TRÍADA LETAL",
+   "items": [
+    "Lee datos privados",
+    "Lee texto dudoso",
+    "Puede enviar datos"
+   ],
+   "sub": "Tres",
+   "say": "Tres: puede enviar datos afuera.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "red",
+   "label": "SIN DEFENSAS EXTRA",
+   "sub": "cifra del propio fabricante",
+   "say": "Un fabricante probó su modelo: funcionó 8 por ciento de los ataques.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "1.4%",
+   "label": "queda tras mejorar las defensas",
+   "sub": "100 intentos por entorno",
+   "say": "Con defensas, 1.4 por ciento. Aún no es cero.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Que no envíe sola: redacta y tú envías.",
+   "sub": "Corta la salida",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "caption": "BORRADOR, REVISA Y ENVÍA",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "IA: hace el borrador"
+     },
+     {
+      "out": "Tú: revisas y envías"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Un texto puede mandar",
+    "Las 3 son peligro",
+    "Quita una, frena la fuga"
+   ],
+   "sub": "Resumen",
+   "say": "En resumen: quita una condición y se rompe la fuga.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUÉBALO",
+   "hint": "Apaga el envío automático",
+   "sub": "Sigue: la IA inventa",
+   "say": "Así, 1 correo puede mandar a tu IA. Prueba: apaga el envío automático.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-05",
+   "claim": "LLM01:2025 prompt injection; human approval"
+  },
+  {
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "verified": "2026-12-05",
+   "claim": "Lethal trifecta"
+  },
+  {
+   "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "verified": "2026-12-05",
+   "claim": "Hidden-text email example; Opus 4.5 8.0% to 1.4%, 100 attempts per environment"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

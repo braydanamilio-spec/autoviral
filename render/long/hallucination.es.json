@@ -1,0 +1,554 @@
+{
+ "outro": {
+  "takeaway": "La IA suena segura porque adivinar sale barato.",
+  "action": "Agrega: si dudas, di «no sé».",
+  "next": "MCP: un estándar para herramientas de IA"
+ },
+ "lang": "es",
+ "tts": "auto",
+ "series": "IA PASO A PASO",
+ "ep": "LARGO 6",
+ "title": "Por qué la IA inventa y suena segura (y 4 soluciones)",
+ "thumb": {
+  "line1": "¿POR QUÉ LA IA",
+  "line2": "INVENTA?",
+  "badge": "?",
+  "tag": "ALUCINACIONES"
+ },
+ "chapters": [
+  {
+   "title": "Introducción",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "¿Por qué la IA inventa cosas y suena segura? Una pregunta, tres respuestas, las tres erradas. Al final tendrás 4 formas de frenarlo.",
+     "lines": [
+      "LA IA INVENTA",
+      "Y SUENA SEGURA"
+     ],
+     "tag": "1 PREGUNTA · 3 ERRORES",
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "points",
+     "say": "Unos investigadores pidieron a tres chatbots el título de la tesis doctoral de un autor. Recibieron tres títulos distintos. Ninguno acertó el título ni el año.",
+     "title": "UNA PRUEBA (MAYO 2025)",
+     "items": [
+      "ChatGPT: un título, 2002",
+      "DeepSeek: otro título, 2005",
+      "Llama: un tercer título, 2007",
+      "Los tres: incorrectos"
+     ],
+     "beats": [
+      "distintos",
+      "Ninguno"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    }
+   ]
+  },
+  {
+   "title": "Qué es una alucinación",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Esto se llama alucinación. OpenAI la define como una afirmación plausible pero falsa, producida por un modelo de lenguaje.",
+     "tag": "DEFINICIÓN",
+     "text": "Alucinación: afirmaciones plausibles pero falsas.",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "El peligro es el tono. Una frase cierta y una inventada se leen con la misma fluidez. El estilo por sí solo no te dice cuál es real.",
+     "title": "SE VEN IGUALES",
+     "left": {
+      "title": "Respuesta cierta",
+      "items": [
+       "Fluida",
+       "Detalles precisos",
+       "Tono seguro"
+      ]
+     },
+     "right": {
+      "title": "Respuesta inventada",
+      "items": [
+       "Fluida",
+       "Detalles precisos",
+       "Tono seguro"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "fluidez",
+      "estilo"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Un modelo escribe prediciendo qué texto viene después. Elige un fragmento probable y luego otro. Nada en ese paso lo obliga a consultar el dato.",
+     "title": "CÓMO ESCRIBE",
+     "nodes": [
+      "Tu pregunta",
+      "Predice el fragmento",
+      "Repite",
+      "Respuesta fluida"
+     ],
+     "caption": "Texto probable no es dato verificado",
+     "beats": [
+      "prediciendo",
+      "probable",
+      "consultar"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "stat",
+     "say": "Pide el cumpleaños de una persona poco conocida. Adivinar a ciegas aún acierta 1 de cada 365 veces. Decir «no sé» da cero puntos seguro.",
+     "value": "1 / 365",
+     "label": "adivinar puede ganar; «no sé» = 0 puntos",
+     "beats": [
+      "ciegas",
+      "«no sé»"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "El puntaje premia adivinar",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Esta es la tesis central de un artículo de 2025. Los modelos alucinan porque el entrenamiento y la evaluación premian adivinar antes que admitir la duda.",
+     "tag": "ARTÍCULO 2025 · KALAI ET AL.",
+     "text": "Nuestras pruebas premian adivinar.",
+     "beats": [],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "Piensa en un examen de opción múltiple sin penalización. Dejar en blanco no suma nada. Adivinar quizá sume. Así, un estudiante listo responde todo.",
+     "title": "EXAMEN SIN PENALIZACIÓN",
+     "left": {
+      "title": "Dejar en blanco",
+      "items": [
+       "Suma 0 seguro",
+       "Es honesto"
+      ]
+     },
+     "right": {
+      "title": "Adivinar igual",
+      "items": [
+       "Quizá suma",
+       "Mejor promedio"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "blanco",
+      "Adivinar"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "stat",
+     "say": "Hagamos cuentas. Supón 100 preguntas difíciles, con 25 por ciento de acierto al adivinar. Adivinar todas da 25 puntos. Decir «no sé» da 0.",
+     "value": "25 > 0",
+     "label": "supuesto: 100 preguntas, 25% de acierto",
+     "beats": [
+      "Adivinar",
+      "«no sé»"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "stat",
+     "say": "Cambia la regla: cada error cuesta 3 puntos. Adivinar 100 preguntas gana 25 puntos y pierde 225. El total es menos 200. De pronto gana el silencio.",
+     "value": "25 − 225 = −200",
+     "label": "supuesto: acierto +1, error −3, «no sé» 0",
+     "beats": [
+      "cuesta",
+      "menos",
+      "silencio"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "El artículo propone indicar en la pregunta la confianza exigida. Por ejemplo: responde solo si superas el 75 por ciento, porque un error cuesta 3.",
+     "title": "DECLARA LA REGLA",
+     "nodes": [
+      "Umbral de confianza 75%",
+      "Error: −3 puntos",
+      "Bajo el umbral: abstente"
+     ],
+     "caption": "Umbral de 75% equivale a penalizar 3",
+     "beats": [
+      "75",
+      "cuesta"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Mediciones reales",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "OpenAI publicó una comparación con un conjunto de preguntas llamado SimpleQA. Mide tres cosas: tasa de abstención, tasa de acierto y tasa de error.",
+     "title": "SIMPLEQA MIDE 3 COSAS",
+     "items": [
+      "Tasa de abstención",
+      "Tasa de acierto",
+      "Tasa de error"
+     ],
+     "beats": [
+      "abstención",
+      "acierto",
+      "error"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "El modelo anterior, o4-mini, casi siempre respondía. Se abstuvo solo el 1 por ciento de las veces. El precio: su tasa de error llegó al 75 por ciento.",
+     "label": "o4-mini: TASA DE ERROR",
+     "pct": 75,
+     "color": "red",
+     "caption": "Abstención 1% · acierto 24% · error 75%",
+     "beats": [
+      "error"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "El modelo gpt-5-thinking-mini se abstuvo en el 52 por ciento de las preguntas. Su acierto fue 22 por ciento, parecido. Pero su tasa de error bajó al 26 por ciento.",
+     "label": "gpt-5-thinking-mini: TASA DE ERROR",
+     "pct": 26,
+     "color": "green",
+     "caption": "Abstención 52% · acierto 22% · error 26%",
+     "beats": [
+      "error"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Si juzgas solo el acierto, gana o4-mini, 24 por ciento contra 22. Si juzgas los errores, pierde por mucho, 75 contra 26. Un solo puntaje te engaña.",
+     "title": "¿QUÉ PUNTAJE?",
+     "left": {
+      "title": "o4-mini",
+      "items": [
+       "Acierto 24%",
+       "Errores 75%"
+      ]
+     },
+     "right": {
+      "title": "gpt-5-thinking-mini",
+      "items": [
+       "Acierto 22%",
+       "Errores 26%"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "acierto",
+      "errores"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "quote",
+     "say": "Una aclaración honesta: son cifras de la propia OpenAI, en un solo conjunto de preguntas. No supongas que un modelo fallará igual en tu trabajo.",
+     "tag": "LÍMITES DE LOS DATOS",
+     "text": "Un proveedor, un conjunto. Mide por tu cuenta.",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "flow",
+     "say": "No dependas de cifras del proveedor; mide tú. Elige 20 preguntas cuyas respuestas ya sabes. Pregunta a la IA y cuenta aciertos, errores y «no sé». Los errores son el verdadero peligro, así que márcalos.",
+     "title": "PRUÉBALO TÚ",
+     "nodes": [
+      "20 preguntas conocidas",
+      "Pregunta cada una",
+      "Cuenta aciertos y errores"
+     ],
+     "caption": "Compara dos modelos con las mismas 20",
+     "beats": [
+      "20",
+      "Pregunta",
+      "cuenta"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Al contar, no mezcles «no sé» con error. Un «no sé» te manda a verificar. Un error dicho con seguridad hace que dejes de buscar y lo creas.",
+     "title": "DOS FORMAS DE NO ACERTAR",
+     "left": {
+      "title": "Error seguro",
+      "items": [
+       "Lo crees",
+       "Nadie verifica"
+      ]
+     },
+     "right": {
+      "title": "No sé",
+      "items": [
+       "Vas a verificar",
+       "Menos riesgo"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "«no sé»",
+      "error"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Profundiza: datos vistos una vez",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "¿Por qué algunas preguntas son más riesgosas? Unos datos siguen patrones, como la gramática. Otros no, como los cumpleaños. Ningún razonamiento los deduce. Solo se pueden recordar.",
+     "title": "DOS TIPOS DE DATOS",
+     "nodes": [
+      "Con patrón: gramática",
+      "Arbitrario: cumpleaños",
+      "Solo memoria"
+     ],
+     "caption": "Lo arbitrario no se puede deducir",
+     "beats": [
+      "gramática",
+      "cumpleaños",
+      "recordar"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "meter",
+     "say": "El artículo da un ejemplo: si el 20 por ciento de los cumpleaños aparece una sola vez en los datos de entrenamiento, espera que un modelo base alucine al menos en el 20 por ciento.",
+     "label": "DATOS VISTOS UNA VEZ",
+     "pct": 20,
+     "color": "yellow",
+     "caption": "Ejemplo del artículo, sobre modelos base",
+     "beats": [
+      "espera"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "En cambio, los datos que aparecen una y otra vez rara vez fallan. El artículo cita el cumpleaños de Einstein. Cuanto más raro el dato, más debes verificar.",
+     "title": "QUÉ TAN SEGUIDO APARECE",
+     "left": {
+      "title": "Raro",
+      "items": [
+       "Gente poco conocida",
+       "Cifras de nicho",
+       "Hay que verificar"
+      ]
+     },
+     "right": {
+      "title": "Común",
+      "items": [
+       "Cumpleaños de Einstein",
+       "Muy repetido",
+       "Rara vez falla"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "rara vez",
+      "Einstein"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "4 formas de reducirlo",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Forma uno: permite que la IA diga «no sé». Agrega una frase a tu prompt. La guía de Anthropic dice que esto puede reducir drásticamente la información falsa.",
+     "title": "FORMA 1 · PERMITE «NO SÉ»",
+     "nodes": [
+      "Permitir",
+      "No sé",
+      "Menos datos falsos"
+     ],
+     "caption": "Una línea más en el prompt",
+     "beats": [
+      "frase"
+     ],
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Si no estás seguro, responde:"
+       },
+       {
+        "out": "\"No sé.\""
+       },
+       {
+        "out": "No adivines nombres, cifras ni fechas."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Forma dos: en documentos largos, pide primero a la IA una cita textual. Luego, que responda solo con esas citas. Anthropic lo sugiere sobre los 20,000 tokens.",
+     "title": "FORMA 2 · PRIMERO CITAR",
+     "nodes": [
+      "Documento largo",
+      "Citas textuales",
+      "Responde con citas"
+     ],
+     "caption": "Sugerido sobre 20,000 tokens",
+     "beats": [
+      "cita",
+      "responda"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Forma tres: exige una cita que respalde cada afirmación. Si no hay cita, debe retirarla. Forma cuatro: limita la IA a los documentos que tú le das.",
+     "title": "FORMAS 3 Y 4",
+     "items": [
+      "Cada afirmación con cita",
+      "Sin cita: se retira",
+      "Solo tus documentos"
+     ],
+     "beats": [
+      "cita",
+      "retirarla",
+      "limita"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Una revisión rápida: haz la misma pregunta varias veces y compara. Si tres intentos dan tres respuestas distintas, tómalo como señal de que adivina.",
+     "value": "3 INTENTOS · 3 RESPUESTAS",
+     "label": "si cambian, quizá adivina",
+     "beats": [
+      "tres"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Pero no confíes de más. Una respuesta repetida muchas veces puede estar mal. Anthropic lo dice claro: estas técnicas reducen los errores, pero no los eliminan.",
+     "title": "REDUCE, NO ELIMINA",
+     "left": {
+      "title": "Mito",
+      "items": [
+       "Un buen prompt lo acaba",
+       "Si se repite, es cierto"
+      ]
+     },
+     "right": {
+      "title": "Realidad",
+      "items": [
+       "Solo lo reduce",
+       "Revisa la fuente"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "repetida",
+      "reducen"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Resumen",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "En resumen. La IA escribe prediciendo lo que sigue. El puntaje tradicional premia adivinar. Cuanto más raro el dato, mayor el riesgo.",
+     "title": "RESUMEN",
+     "nodes": [
+      "Predice texto",
+      "El puntaje premia adivinar",
+      "Raro = riesgoso"
+     ],
+     "caption": "Fluido no significa cierto",
+     "beats": [
+      "prediciendo",
+      "raro"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "Entonces, ¿por qué la IA inventa y suena segura? A menudo porque adivinar con aplomo no le cuesta nada. Prueba esto ya: permítele decir «no sé» y exige citas.",
+     "title": "PRUÉBALO YA",
+     "items": [
+      "Permite decir «no sé»",
+      "Exige citas",
+      "Repite y compara",
+      "Verifica datos raros"
+     ],
+     "beats": [
+      "«no sé»",
+      "citas"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Training and evaluation reward guessing over admitting uncertainty"
+  },
+  {
+   "url": "https://arxiv.org/html/2509.04664v1",
+   "verified": "2026-12-05",
+   "claim": "Thesis example (May 2025), 20% singleton example, penalty t/(1−t)"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA table for o4-mini and gpt-5-thinking-mini; 1-in-365 birthday"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Allow I don't know, direct quotes, citations, restrict knowledge"
+  }
+ ],
+ "native_review": false
+}
