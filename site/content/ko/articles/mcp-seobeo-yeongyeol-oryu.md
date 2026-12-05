@@ -15,10 +15,11 @@ level: 중급
 value: 값을 절대 출력하지 않는 MCP 설정 파일용 표준 라이브러리 Python 점검기와 실행 가능한 고장 난 예제, 증상 표.
 format: troubleshooting
 opening: mistake
-date: 2027-01-20
-publish_at: 2099-01-01T00:00
+date: 2027-01-25
+publish_at: 2027-01-25T00:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 MCP 서버가 연결되지 않는다면 원인은 보통 네 곳 중 하나예요. **잘못된 설정 파일, 깨진 JSON이나 틀린 필드, 실패하는 실행 명령, 재시작하지 않은 클라이언트**예요. 이 순서대로 확인하세요. Claude Code에서는 `claude mcp list`부터 시작해요. Claude Desktop에서는 Settings, Developer, Edit Config에서 설정을 열고 로그를 읽으세요.

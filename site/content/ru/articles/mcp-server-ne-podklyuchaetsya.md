@@ -15,10 +15,11 @@ level: Средний
 value: Проверка файлов конфигурации MCP на Python (только стандартная библиотека), которая никогда не печатает ваши значения, с запускаемым сломанным примером и таблицей симптомов.
 format: troubleshooting
 opening: mistake
-date: 2027-01-20
-publish_at: 2099-01-01T00:00
+date: 2027-01-25
+publish_at: 2027-01-25T05:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Если ваш MCP-сервер не подключается, ошибка обычно в одном из четырёх мест: **не тот файл конфигурации, сломанный JSON или неверное поле, команда запуска, которая падает, или клиент, который вы не перезапустили**. Проверяйте их в этом порядке. В Claude Code начните с `claude mcp list`. В Claude Desktop откройте конфиг через Settings, Developer, Edit Config, а затем читайте логи.

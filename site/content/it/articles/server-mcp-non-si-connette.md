@@ -15,10 +15,11 @@ level: Intermedio
 value: Un checker Python (solo libreria standard) per i file di config MCP che non stampa mai i tuoi valori, con un esempio rotto eseguibile e una tabella dei sintomi.
 format: troubleshooting
 opening: mistake
-date: 2027-01-20
-publish_at: 2099-01-01T00:00
+date: 2027-01-25
+publish_at: 2027-01-25T08:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Se il tuo server MCP non si connette, l'errore sta di solito in uno di quattro punti: **il file di config sbagliato, un JSON rotto o un campo errato, un comando di avvio che fallisce, oppure un client che non hai riavviato**. Controllali in quest'ordine. In Claude Code parti da `claude mcp list`. In Claude Desktop apri la config da Settings, Developer, Edit Config, poi leggi i log.

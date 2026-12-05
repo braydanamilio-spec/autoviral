@@ -15,10 +15,11 @@ level: Intermédiaire
 value: Un vérificateur Python en bibliothèque standard pour les fichiers de configuration MCP, qui n'affiche jamais tes valeurs, avec un exemple cassé exécutable et un tableau des symptômes.
 format: troubleshooting
 opening: mistake
-date: 2027-01-20
-publish_at: 2099-01-01T00:00
+date: 2027-01-25
+publish_at: 2027-01-25T10:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Si ton serveur MCP ne se connecte pas, l'erreur se trouve généralement à l'un de quatre endroits : **le mauvais fichier de configuration, un JSON cassé ou un champ erroné, une commande de lancement qui échoue, ou un client que tu n'as pas redémarré**. Vérifie-les dans cet ordre. Dans Claude Code, commence par `claude mcp list`. Dans Claude Desktop, ouvre la configuration depuis Settings, Developer, Edit Config, puis lis les journaux.
