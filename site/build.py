@@ -15,6 +15,8 @@ from email.utils import format_datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
+sys.path.insert(0, os.path.join(REPO, "tests"))
+from budget_limits import PUBLIC_MB
 OUT = os.environ.get("SITE_OUT") or os.path.join(ROOT, "public")   # SITE_OUT: private output dir for parallel test builds
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
 STR = json.load(open(os.path.join(ROOT, "strings.json"), encoding="utf-8"))
@@ -2649,7 +2651,7 @@ def main():
         for f_ in fs:
             z = os.path.getsize(os.path.join(r_, f_)); tot += z
             if f_.endswith(".html"): html_b += z; html_n += 1
-    write("admin/build-stats.json", json.dumps({"built_at": NOW, "public_bytes": tot, "files": sum(len(x[2]) for x in os.walk(OUT)), "html_pages": html_n, "avg_page_kb": round(html_b / max(1, html_n) / 1024, 1), "budget_mb": 80}))
+    write("admin/build-stats.json", json.dumps({"built_at": NOW, "public_bytes": tot, "files": sum(len(x[2]) for x in os.walk(OUT)), "html_pages": html_n, "avg_page_kb": round(html_b / max(1, html_n) / 1024, 1), "budget_mb": PUBLIC_MB}))
     print("built %d html pages -> %s  (base %s)" % (n_html, OUT, BASE))
     for l in FULL:
         print("  %s: %d articles, %d resources, %d pages" % (l, len(DATA[l]["article"]), len(DATA[l]["resource"]), len(DATA[l]["page"])))
