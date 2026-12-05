@@ -1,0 +1,61 @@
+name: cf-pages
+# Mirrors the LAST GATED site build to Cloudflare Pages (preview *.pages.dev, noindex). Takes the exact gate-site artifact of a
+# green site-deploy run, so nothing ungated is uploaded. No DNS or custom domain change here; Firebase stays live (docs/HOSTING.md).
+on:
+  workflow_run:
+    workflows: [site-deploy]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cf-pages.yml', 'site/cf_pages.py', 'cloudflare/pages/**']
+permissions: { contents: read, actions: read }
+concurrency: { group: cf-pages, cancel-in-progress: false }
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { PROJECT: aistepguide }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the gated build
+        id: run
+        env: { GH_TOKEN: "${{ github.token }}", EVENT: "${{ github.event_name }}", RUN: "${{ github.event.workflow_run.id }}" }
+        run: |
+          has() { gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?per_page=100" --jq '.artifacts[].name'; }
+          if [ "$EVENT" = workflow_run ]; then ids=$RUN; else ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/site-deploy.yml/runs?status=success&per_page=15" --jq '.workflow_runs[].id'); fi
+          found=
+          for id in $ids; do
+            names=$(has "$id")
+            if echo "$names" | grep -qx deployed && echo "$names" | grep -qx gate-site; then found=$id; break; fi
+          done
+          echo "id=$found" >> "$GITHUB_OUTPUT"
+          if [ -z "$found" ]; then
+            echo "::notice title=nothing to mirror::no published gate-site build"
+            [ "$EVENT" = workflow_run ] || exit 1
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.run.outputs.id != ''
+        with: { name: gate-site, path: gated, run-id: "${{ steps.run.outputs.id }}", github-token: "${{ github.token }}" }
+      - name: Stage for Pages
+        if: steps.run.outputs.id != ''
+        run: |
+          python3 site/cf_pages.py gated/public "$RUNNER_TEMP/cf" "$PROJECT"
+          n=$(find "$RUNNER_TEMP/cf/dist" -type f | wc -l)
+          echo "::notice title=pages upload::$n files, sha $(cat gated/public/deploy-sha.txt)"
+          [ "$n" -le 20000 ] || { echo "::error::$n files > Pages limit 20000"; exit 1; }
+      - name: Deploy (wrangler)
+        if: steps.run.outputs.id != ''
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' }
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::missing secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID"; exit 1; fi
+          cd "$RUNNER_TEMP/cf"
+          w() { npx -y wrangler@3.99.0 "$@"; }
+          if ! w pages project list > list.log 2>&1; then echo "::error title=token::cannot list Pages projects: $(grep -iE 'error|code' list.log | head -3 | tr '\n' ' ')"; exit 1; fi
+          grep -qE "(^|[^a-z0-9-])$PROJECT([^a-z0-9-]|$)" list.log || w pages project create "$PROJECT" --production-branch main
+          if ! w pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true > deploy.log 2>&1; then
+            cat deploy.log; echo "::error title=deploy::$(grep -iE 'error|code' deploy.log | head -3 | tr '\n' ' ')"; exit 1
+          fi
+          cat deploy.log
+          echo "::notice title=deployed::$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | head -1) ; domains: $(w pages project list 2>/dev/null | grep "$PROJECT" | grep -oE '[a-z0-9-]+\.pages\.dev' | head -1)"
