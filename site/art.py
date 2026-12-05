@@ -61,6 +61,12 @@ def fit(s, px, size, lines=1):
     return out or [""]
 
 
+def shrink(s, px, size, lines, small, more):
+    """fit(), but before cutting a label with an ellipsis try a smaller size on more lines -> (rows, size)."""
+    ls = fit(s, px, size, lines)
+    return (fit(s, px, small, more), small) if ls[-1].endswith("…") else (ls, size)
+
+
 class Canvas:
     def __init__(self, rtl):
         self.rtl, self.p = rtl, []
@@ -228,9 +234,10 @@ def lay_tree(c, d, color):
         y = 40 + i * 132
         c.path([(226, 225), (262, 225), (262, y + 53), (298, y + 53)], color)
         c.rect(298, y, 466, 106, PANEL, 16, LINE)
-        c.lines(318, y + 34, fit(row[0], 436, 22, 1), 22, MUTED, 500)
-        ls = fit(row[1], 436, 24, 2)
-        c.lines(318, y + 68 + (6 if len(ls) == 1 else 0), ls, 24, TEXT, 700, lh=1.2)
+        head, hs = shrink(row[0], 436, 22, 1, 17, 1)
+        c.lines(318, y + 34, head, hs, MUTED, 500)
+        ls, bs = shrink(row[1], 436, 24, 2, 19, 2)
+        c.lines(318, y + 68 + (6 if len(ls) == 1 else 0), ls, bs, TEXT, 700, lh=1.2)
     return True
 
 
@@ -266,7 +273,8 @@ def lay_flow(c, d, color):
         c.circle(x + bw / 2, y + 44, 24, color)
         c.text(x + bw / 2, y + 53, str(i + 1), 26, ONACC, 800, True)
         size = 24 if n < 5 else 21
-        c.lines(x + bw / 2, y + 108, fit(s, bw - 14, size, 3), size, TEXT, 600, True, 1.25)
+        ls, fs = shrink(s, bw - 14, size, 3, 18, 5)
+        c.lines(x + bw / 2, y + 104, ls, fs, TEXT, 600, True, 1.2)
     return True
 
 
@@ -282,8 +290,8 @@ def lay_checks(c, d, color, bad=False):
         mark = BAD if bad else OK
         c.rect(56, yy + 21, 40, 40, mark, 10, op=0.18)
         c.mark(76, yy + 41, not bad, mark)
-        ls = fit(s, 620, 24, 2)
-        c.lines(116, yy + 49 - (len(ls) - 1) * 14, ls, 24, TEXT, 500, lh=1.2)
+        ls, fs = shrink(s, 620, 24, 2, 19, 3)
+        c.lines(116, yy + 49 - (len(ls) - 1) * fs * 0.6, ls, fs, TEXT, 500, lh=1.2)
     return True
 
 

@@ -32,7 +32,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        lang: [en, vi, ar, ja, de, th]
+        lang: [en, vi, ar, ja, de, th, hi]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
