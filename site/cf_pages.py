@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn a built site into a Cloudflare Pages upload: _headers, _redirects, _routes.json and the /admin guard.
+"""Turn a built site into a Cloudflare Pages upload: _headers, _redirects, without /admin.
 site/firebase.json stays the single source of headers and redirects. Usage: cf_pages.py <public> <staging dir> [pages project]"""
 import json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,13 +54,12 @@ def main(pub, stage, project="aistepguide"):
     cfg = json.load(open(os.path.join(HERE, "firebase.json"), encoding="utf-8"))["hosting"]
     shutil.rmtree(stage, ignore_errors=True)
     shutil.copytree(pub, os.path.join(stage, "dist"))
-    for name, text in (("_headers", headers(cfg, project)), ("_redirects", redirects(cfg)),
-                       ("_routes.json", json.dumps({"version": 1, "include": ["/admin", "/admin/*"], "exclude": []}))):
+    # The owner dashboard is NOT uploaded by default: Cloudflare Access covers the custom domain only, and a path check in a
+    # Pages Function is bypassed with encoded paths. CF_ADMIN=1 only after Access also covers every *.pages.dev host.
+    if os.environ.get("CF_ADMIN") != "1":
+        shutil.rmtree(os.path.join(stage, "dist", "admin"), ignore_errors=True)
+    for name, text in (("_headers", headers(cfg, project)), ("_redirects", redirects(cfg))):
         open(os.path.join(stage, "dist", name), "w", encoding="utf-8").write(text)
-    fn = os.path.join(stage, "functions", "admin")
-    os.makedirs(fn)
-    guard = os.path.join(HERE, "..", "cloudflare", "pages", "admin-middleware.js")
-    shutil.copy(guard, os.path.join(fn, "_middleware.js"))
     print("cf_pages: staged %s" % stage)
 
 

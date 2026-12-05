@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/cf-pages.yml', 'site/cf_pages.py', 'cloudflare/pages/**']
+    paths: ['.github/workflows/cf-pages.yml', 'site/cf_pages.py']
 permissions: { contents: read, actions: read }
 concurrency: { group: cf-pages, cancel-in-progress: false }
 jobs:
