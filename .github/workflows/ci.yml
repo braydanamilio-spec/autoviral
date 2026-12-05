@@ -108,6 +108,14 @@ jobs:
         run: |
           pip install -q numpy
           rc=0; for f in long/*.json; do bash ../tests/ci_run.sh "long-check $f" python3 render_long.py --check "$f" || rc=1; done; exit $rc
+      - name: Video template, karaoke and glyph tests
+        if: matrix.slug == 'other'
+        run: |
+          rc=0
+          bash tests/ci_run.sh hf-template python3 -m unittest tests.check_hf_template || rc=1
+          bash tests/ci_run.sh karaoke python3 tests/check_karaoke.py || rc=1
+          bash tests/ci_run.sh long-glyphs python3 tests/check_long_glyphs.py || rc=1
+          exit $rc
 
   pipeline:
     needs: changes
