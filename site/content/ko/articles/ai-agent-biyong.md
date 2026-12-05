@@ -15,10 +15,11 @@ level: 중급
 value: 단계 수 기준의 실행 가능한 비용 모델, 세 가지 Claude 모델의 캐싱 유무 비교표, 효과 순으로 정리한 개선책.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-08
+publish_at: 2026-12-08T00:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Claude Sonnet 5.5는 입력 100만 토큰당 $2, 출력 100만 토큰당 $10예요([가격 페이지](https://platform.claude.com/docs/en/about-claude/pricing), 2026년 12월 5일 확인). 싸게 들려요. 그런데 아래 가정으로 20단계 에이전트를 한 번 실행하면 **입력 595,000토큰**을 읽고, 캐싱 없이는 약 **$1.29**, 캐싱을 쓰면 **$0.29**가 들어요. 하루 100번 실행하면 차이는 약 $100이에요.

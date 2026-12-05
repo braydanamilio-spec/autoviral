@@ -15,10 +15,11 @@ level: ระดับกลาง
 value: ตัวกั้นเครื่องมือที่รันได้ ซึ่งทำเครื่องหมายเซสชันที่อ่านเนื้อหาภายนอกแล้ว พร้อมการทดสอบและข้อจำกัดของมันเอง
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-10
+publish_at: 2026-12-10T02:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 prompt คือการที่คุณสั่ง AI ส่วน **prompt injection** คือคนอื่นสั่ง AI ของคุณผ่านข้อความที่มันอ่าน [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) นิยามว่าเป็นข้อมูลนำเข้าที่เปลี่ยนพฤติกรรมหรือผลลัพธ์ของโมเดลในทางที่ไม่ได้ตั้งใจ การป้องกันที่แข็งแรงที่สุดที่คุณสร้างเองได้คือ **อย่าให้โมเดลเป็นผู้ตัดสินคนสุดท้าย** สำหรับการกระทำอันตราย ให้วางชั้นโค้ดไว้ระหว่างโมเดลกับเครื่องมือ

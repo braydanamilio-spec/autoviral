@@ -15,10 +15,11 @@ level: शुरुआती
 value: ट्रेनिंग बॉट और सर्च बॉट को अलग करने वाला robots.txt, चलाने लायक RFC 9309 मैचर, और एक मापा हुआ नतीजा कि Python 3.9.6 और 3.15.2 एक ही फ़ाइल को अलग तरह पढ़ते हैं।
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-10
+publish_at: 2026-12-10T04:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 आप अपना लेखन AI ट्रेनिंग डेटा से बाहर कैसे रखें, और फिर भी ChatGPT या Claude से पूछे जाने पर आपका हवाला दिया जाए? छोटा जवाब: `robots.txt` में **ट्रेनिंग बॉट को ब्लॉक करें** (`GPTBot`, `ClaudeBot`, `Google-Extended` टोकन) और **सर्च बॉट को न छेड़ें** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`)। यह फ़ाइल अपने डोमेन के रूट में रखें:

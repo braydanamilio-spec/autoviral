@@ -1,6 +1,6 @@
 ---
 id: ai-crawlers
-title: Bloccare i crawler IA in robots.txt senza perdere ricerche
+title: Bloccare i crawler IA in robots.txt, restare nella ricerca
 description: Quali bot IA addestrano e quali cercano, un robots.txt da copiare e un controllo in Python: la libreria standard cambia secondo la versione.
 order: 201
 category: workflows
@@ -15,10 +15,11 @@ level: Beginner
 value: Un robots.txt che separa i bot di addestramento da quelli di ricerca, un matcher RFC 9309 eseguibile e la misura che Python 3.9.6 e 3.15.2 leggono lo stesso file in modo diverso.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T08:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Come tenere i tuoi testi fuori dai dati di addestramento dell'IA e continuare a essere citato quando qualcuno chiede a ChatGPT o Claude? Risposta breve: in `robots.txt`, **blocca i bot di addestramento** (`GPTBot`, `ClaudeBot`, il token `Google-Extended`) e **lascia stare i bot di ricerca** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Metti questo file nella radice del dominio:
@@ -55,7 +56,7 @@ La tabella riassume la documentazione di ogni azienda, letta il 5 dicembre 2026.
 | `PerplexityBot` | [Perplexity](https://docs.perplexity.ai/guides/bots) | Risultati di ricerca di Perplexity | Dichiarato non usato per addestrare modelli di base |
 | `Perplexity-User` | Perplexity | Recuperi richiesti da un utente | Dichiarato che in genere ignora robots.txt |
 
-Le righe avviate dall'utente mostrano il limite: robots.txt non garantisce che nessuna macchina legga mai una pagina.
+Le righe sui recuperi avviati dall'utente mostrano il limite: robots.txt non garantisce che nessuna macchina legga mai una pagina.
 
 ## Tre cose che robots.txt non può fare
 
@@ -67,7 +68,7 @@ Le righe avviate dall'utente mostrano il limite: robots.txt non garantisce che n
 
 La RFC 9309 dice che vince la **regola corrispondente più lunga** e che, quando un `Allow` e un `Disallow` sono equivalenti, si dovrebbe usare `Allow`. Molti danno per scontato che vinca la prima riga.
 
-Abbiamo passato uno stesso file a `urllib.robotparser` della [libreria standard di Python](https://docs.python.org/3/library/urllib.robotparser.html). Mette `Disallow: /private/` prima di `Allow: /private/press/`:
+Abbiamo passato uno stesso file a `urllib.robotparser` della [libreria standard di Python](https://docs.python.org/3/library/urllib.robotparser.html). Il file mette `Disallow: /private/` prima di `Allow: /private/press/`:
 
 | Python | Un bot di ricerca può leggere `/private/press/a`? |
 | --- | --- |
@@ -152,7 +153,7 @@ Per la Ricerca Google, la [documentazione ufficiale](https://developers.google.c
 
 Dopo la pubblicazione, apri `https://example.com/robots.txt` (con il tuo dominio) e verifica che il server restituisca il testo giusto. Secondo la RFC 9309 i crawler non dovrebbero usare una copia in cache per più di 24 ore, salvo che il file sia irraggiungibile, e OpenAI segnala che le modifiche sulla ricerca richiedono circa 24 ore.
 
-Poi leggi i log del server. Una stringa user-agent si può falsificare, quindi se filtri sul firewall confrontala con gli elenchi di IP pubblicati dall'azienda (OpenAI e Perplexity li pubblicano). Anthropic osserva che il blocco per IP potrebbe non preservare in modo affidabile la tua esclusione.
+Poi leggi i log del server. Una stringa user-agent si può falsificare, quindi se filtri sul firewall confronta l'indirizzo IP con gli elenchi pubblicati dall'azienda (OpenAI e Perplexity li pubblicano). Anthropic osserva che il blocco per IP potrebbe non preservare in modo affidabile la tua esclusione.
 
 Letture correlate: [usare l'IA in sicurezza](@guide:safety), [cosa sono i token](@guide:tokens), [cos'è MCP](@guide:mcp), impostazioni sulla privacy dell'IA e [allucinazioni dell'IA](@guide:hallucination).
 

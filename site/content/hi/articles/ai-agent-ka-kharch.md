@@ -7,7 +7,7 @@ category: agents-tools
 tags: AI agent|API लागत|प्रॉम्प्ट कैशिंग
 tagkeys: ai-agent|cost|prompt-caching
 flow: स्थिर टोकन गिनें>हर स्टेप के टोकन गिनें>स्टेप संख्या चुनें>cache के साथ और बिना दाम लगाएँ>सीमाएँ तय करें
-glance: मूल कारण=हर स्टेप पर पूरा इतिहास दोबारा जाता है|20 स्टेप=595,000 इनपुट टोकन (अनुमानित)|पहला उपाय=स्टेप पर सीमा लगाएँ
+glance: मूल कारण=हर स्टेप पर पूरा इतिहास दोबारा जाता है|20 स्टेप=595,000 इनपुट टोकन (अनुमानित)|पहला उपाय=स्टेप संख्या पर सीमा लगाएँ
 anchors: AI agent का खर्च|AI agent चलाने की लागत|Claude API लागत कैलकुलेटर|prompt caching से बचत
 sources: Claude API के दाम|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: tool use का परिचय|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: टोकन गिनना|https://platform.claude.com/docs/en/build-with-claude/token-counting
 related: agents, caching, context, tokens
@@ -15,10 +15,11 @@ level: मध्यम
 value: स्टेप संख्या पर आधारित चलाने लायक लागत मॉडल, caching के साथ और बिना तीन Claude मॉडलों की तालिका, और असर के क्रम में उपाय।
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T04:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Claude Sonnet 5.5 की कीमत $2 प्रति दस लाख इनपुट टोकन और $10 प्रति दस लाख आउटपुट टोकन है ([दाम वाला पेज](https://platform.claude.com/docs/en/about-claude/pricing), 5 दिसंबर 2026 को जाँचा गया)। यह सस्ता लगता है। फिर भी नीचे की मान्यताओं पर 20 स्टेप का एक agent run **595,000 इनपुट टोकन** पढ़ता है और caching के बिना लगभग **$1.29** का पड़ता है, या caching के साथ **$0.29** का। दिन में सौ run हों तो यह अंतर लगभग $100 है।
@@ -107,7 +108,7 @@ for model in PRICES:
 | Sonnet 5.5, बिना cache / cache | 0.135 / 0.069 | 1.290 / 0.288 | 4.580 / 0.667 |
 | Opus 5.5, बिना cache / cache | 0.270 / 0.138 | 2.580 / 0.576 | 9.160 / 1.335 |
 
-Sonnet 5.5 पर 40 स्टेप में caching लगभग 7 गुना सस्ती है। 5 स्टेप में यह केवल करीब 2 गुना है, क्योंकि दोबारा पढ़ने को बहुत कम होता है।
+Sonnet 5.5 पर 40 स्टेप वाला run caching से लगभग 7 गुना सस्ता पड़ता है। 5 स्टेप में यह अंतर केवल करीब 2 गुना है, क्योंकि दोबारा पढ़ने को बहुत कम होता है।
 
 ## उपाय, क्रम से
 
@@ -115,7 +116,7 @@ Sonnet 5.5 पर 40 स्टेप में caching लगभग 7 गुन�
 2. **[prompt caching](@guide:caching) चालू करें।** प्रॉम्प्ट की शुरुआत न बदलें: निर्देशों के ऊपर लगा timestamp इसे तोड़ने के लिए काफ़ी है। न्यूनतम लंबाई और आयु के लिए [दस्तावेज़](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) देखें।
 3. **टूल नतीजे छोटे करें।** पूरी फ़ाइल नहीं, काम की 20 पंक्तियाँ लौटाएँ। `H` वर्ग वाले पद में बैठता है।
 4. **पुराने इतिहास का सारांश बनाएँ** जब [context window](@guide:context) भरने लगे, और मान लें कि उसके बाद cache फिर से लिखा जाएगा।
-5. **काम के हिसाब से मॉडल चुनें।** वर्गीकरण या जानकारी निकालने का काम सस्ते मॉडल को दिया जा सकता है, गुणवत्ता नाप लेने के बाद। मॉडल कैसे चुनें देखें।
+5. **काम के हिसाब से मॉडल चुनें।** वर्गीकरण या जानकारी निकालने का काम सस्ते मॉडल को दिया जा सकता है, गुणवत्ता नाप लेने के बाद। "मॉडल कैसे चुनें" विषय भी देखें।
 
 सूत्र से उपाय 3 की झटपट जाँच: 20 स्टेप पर टूल नतीजे 2,000 से 500 टोकन करने पर इनपुट 595,000 से घटकर 310,000 रह जाता है, यानी लगभग आधा।
 
@@ -127,7 +128,7 @@ Sonnet 5.5 पर 40 स्टेप में caching लगभग 7 गुन�
 
 ## गहराई में
 
-यह मॉडल कुछ बातें छोड़ता है: 1 घंटे वाले cache write महंगे हैं, सर्वर-साइड टूल अलग शुल्क जोड़ते हैं (दाम वाला पेज web search को $10 प्रति 1,000 सर्च, साथ में टोकन, बताता है), त्रुटि के बाद retry, और [thinking टोकन](https://platform.claude.com/docs/en/build-with-claude/thinking), जो इन तीनों मॉडलों पर डिफ़ॉल्ट रूप से चालू हैं और आउटपुट के रूप में बिल होते हैं (हर स्टेप के 500 आउटपुट टोकन में वे शामिल होने चाहिए)। अगर स्टेप के बीच का अंतर cache की आयु से ज़्यादा हो, तो आप write का दाम दोबारा देते हैं।
+यह लागत मॉडल कुछ बातें छोड़ता है: 1 घंटे वाले cache write महंगे हैं, सर्वर-साइड टूल अलग शुल्क जोड़ते हैं (दाम वाला पेज web search को $10 प्रति 1,000 सर्च, साथ में टोकन, बताता है), त्रुटि के बाद retry, और [thinking टोकन](https://platform.claude.com/docs/en/build-with-claude/thinking), जो इन तीनों मॉडलों पर डिफ़ॉल्ट रूप से चालू हैं और आउटपुट के रूप में बिल होते हैं (हर स्टेप के 500 आउटपुट टोकन में वे शामिल होने चाहिए)। अगर स्टेप के बीच का अंतर cache की आयु से ज़्यादा हो, तो आप write का दाम दोबारा देते हैं।
 
 आगे पढ़ें: [टोकन क्या हैं](@guide:tokens), [क्या आपको agent चाहिए](@guide:agents) और [prompt caching कैलकुलेटर](/hi/apps/prompt-caching-calculator/)।
 

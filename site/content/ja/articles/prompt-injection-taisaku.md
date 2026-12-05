@@ -15,10 +15,11 @@ level: 中級者
 value: 外部コンテンツを読んだセッションに印を付ける実行可能なツールゲートと、そのテストと限界。
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-09
+publish_at: 2026-12-09T23:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 プロンプトは、あなたがAIに出す命令です。**プロンプトインジェクション**は、AIが読むテキストを通じて、他人があなたのAIに命令を出すことです。[OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)は、入力がモデルの挙動や出力を意図しない形で変えることと定義しています。自分で作れる最も強い防御は、危険な操作の**最終決定をモデルに任せない**ことです。モデルとツールの間にコードの層を置きます。
@@ -117,7 +118,7 @@ assert Gate().check("send_email", {"to": two}) == "deny"
 ## このゲートがしないこと
 
 - 他の出口: URLを取得するツールは、アドレスにデータを載せて運べます。ネットワークに届くすべてのツールにドメイン許可リストを加えてください。
-- ツールを呼ばない誤った内容: 要約が歪められる可能性は残ります。
+- ツール呼び出しを伴わない誤った内容: 要約が歪められる可能性は残ります。
 - 承認疲れ: 聞きすぎると、人は習慣で「はい」を押します。取り消せない操作か、データを外に出す操作だけ確認します。
 - 持続する汚染: エージェントが外部テキストをメモリに書くと、後のセッションもそれを汚染済みとして扱う必要があります。
 

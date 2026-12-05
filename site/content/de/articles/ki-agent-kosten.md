@@ -15,10 +15,11 @@ level: Fortgeschrittene
 value: Ein lauffähiges Kostenmodell nach Schrittzahl, eine Tabelle für drei Claude-Modelle mit und ohne Caching und nach Wirkung geordnete Hebel.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-09
+publish_at: 2026-12-09T09:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Claude Sonnet 5.5 kostet 2 $ pro Million Input-Tokens und 10 $ pro Million Output-Tokens ([Preisseite](https://platform.claude.com/docs/en/about-claude/pricing), geprüft am 5. Dezember 2026). Das klingt günstig. Doch ein Agentenlauf mit 20 Schritten liest unter den Annahmen unten **595.000 Input-Tokens** und kostet ohne Caching etwa **1,29 $**, mit Caching etwa **0,29 $**. Bei hundert Läufen am Tag beträgt der Unterschied rund 100 $.

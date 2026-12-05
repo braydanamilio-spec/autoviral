@@ -15,10 +15,11 @@ level: Intermediate
 value: Un modèle de coût exécutable selon le nombre d'étapes, un tableau pour trois modèles Claude avec et sans cache et des leviers classés par effet.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T10:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Claude Sonnet 5.5 coûte 2 $ par million de tokens en entrée et 10 $ par million de tokens en sortie ([page des tarifs](https://platform.claude.com/docs/en/about-claude/pricing), consultée le 5 décembre 2026). Cela paraît bon marché. Pourtant, une exécution d'agent en 20 étapes, avec les hypothèses ci-dessous, lit **595 000 tokens en entrée** et coûte environ **1,29 $** sans cache, ou **0,29 $** avec. À cent exécutions par jour, l'écart est d'environ 100 $.
@@ -115,7 +116,7 @@ Sur Sonnet 5.5 à 40 étapes, le cache revient près de 7 fois moins cher. À 5 
 2. **Active le [cache de prompt](@guide:caching).** Garde le début du prompt inchangé : un horodatage en tête des instructions suffit à le casser. Consulte la [documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) pour la longueur minimale et la durée de vie.
 3. **Élague les résultats d'outils.** Renvoie les 20 lignes utiles, pas le fichier entier. `H` est dans le terme au carré.
 4. **Résume l'historique ancien** quand la [fenêtre de contexte](@guide:context) se remplit, en acceptant que le cache soit ensuite réécrit.
-5. **Adapte le modèle à la tâche.** Classification ou extraction peuvent aller vers un modèle moins cher, une fois la qualité mesurée. Voir choisir un modèle.
+5. **Adapte le modèle à la tâche.** Classification ou extraction peuvent aller vers un modèle moins cher, une fois la qualité mesurée. Reste ensuite à choisir le bon modèle.
 
 Vérification rapide du levier 3 avec la formule : réduire les résultats d'outils de 2 000 à 500 tokens sur 20 étapes fait passer l'entrée de 595 000 à 310 000, presque la moitié.
 

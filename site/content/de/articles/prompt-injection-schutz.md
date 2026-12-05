@@ -15,10 +15,11 @@ level: Fortgeschrittene
 value: Ein lauffähiges Tool-Gate, das eine Sitzung markiert, die externe Inhalte gelesen hat, mit Tests und seinen Grenzen.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-10
+publish_at: 2026-12-10T09:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Mit einem Prompt gibst du einer KI Befehle. Bei **Prompt Injection** gibt jemand anderes deiner KI Befehle über Text, den sie liest. [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) definiert das als Eingaben, die Verhalten oder Ausgabe eines Modells auf unbeabsichtigte Weise verändern. Die stärkste Abwehr, die du selbst bauen kannst: **Lass dem Modell bei gefährlichen Aktionen nicht das letzte Wort.** Setze eine Code-Schicht zwischen Modell und Werkzeuge.

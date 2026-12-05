@@ -7,7 +7,7 @@ category: agents-tools
 tags: agente IA|costo API|prompt caching
 tagkeys: ai-agent|cost|prompt-caching
 flow: Conta i token fissi>Conta i token per passo>Scegli il numero di passi>Calcola con e senza cache>Imposta i limiti
-glance: Causa di fondo=la cronologia viene rinviata a ogni passo|20 passi=595.000 token di input (ipotesi)|Primo rimedio=limitare i passi
+glance: Causa di fondo=la cronologia viene reinviata a ogni passo|20 passi=595.000 token di input (ipotesi)|Primo rimedio=limitare i passi
 anchors: costo di un agente IA|quanto costa eseguire un agente IA|calcolatore dei costi dell'API Claude|risparmio con il prompt caching
 sources: Prezzi dell'API di Claude|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: panoramica sull'uso degli strumenti|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: conteggio dei token|https://platform.claude.com/docs/en/build-with-claude/token-counting
 related: agents, caching, context, tokens
@@ -15,10 +15,11 @@ level: Intermediate
 value: Un modello di costo eseguibile in base al numero di passi, una tabella per tre modelli Claude con e senza cache e le leve ordinate per effetto.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-08
+publish_at: 2026-12-08T08:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Claude Sonnet 5.5 costa $2 per milione di token di input e $10 per milione di token di output ([pagina dei prezzi](https://platform.claude.com/docs/en/about-claude/pricing), consultata il 5 dicembre 2026). Sembra poco. Eppure un'esecuzione di agente da 20 passi, con le ipotesi qui sotto, legge **595.000 token di input** e costa circa **$1,29** senza cache, oppure **$0,29** con la cache. Con cento esecuzioni al giorno la differenza è di circa $100.
@@ -27,7 +28,7 @@ Claude Sonnet 5.5 costa $2 per milione di token di input e $10 per milione di to
 
 ## Perché il conto cresce più in fretta dei passi
 
-L'API non ricorda al posto tuo. A ogni passo un [agente](@guide:agents) rinvia le istruzioni di sistema, le definizioni degli strumenti e tutte le chiamate e i risultati precedenti. Il passo 20 paga per tutto ciò che viene dai 19 precedenti.
+L'API non ricorda al posto tuo. A ogni passo un [agente](@guide:agents) reinvia le istruzioni di sistema, le definizioni degli strumenti e tutte le chiamate e i risultati precedenti. Il passo 20 paga per tutto ciò che viene dai 19 precedenti.
 
 Sia `S` la parte fissa, `H` ciò che ogni passo aggiunge alla cronologia e `n` il numero di passi. Token di input totali:
 
@@ -115,7 +116,7 @@ Su Sonnet 5.5 a 40 passi, con la cache si spende quasi 7 volte meno. A 5 passi s
 2. **Attiva il [prompt caching](@guide:caching).** Tieni invariato l'inizio del prompt: un timestamp in cima alle istruzioni basta a romperlo. Vedi la [documentazione](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) per lunghezza minima e durata.
 3. **Sfoltisci i risultati degli strumenti.** Restituisci le 20 righe pertinenti, non l'intero file. `H` sta nel termine al quadrato.
 4. **Riassumi la cronologia vecchia** quando la [finestra di contesto](@guide:context) si riempie, accettando che dopo la cache venga riscritta.
-5. **Abbina modello e compito.** Classificazione o estrazione possono andare a un modello più economico, dopo aver misurato la qualità. Vedi come scegliere un modello.
+5. **Abbina modello e compito.** Classificazione o estrazione possono andare a un modello più economico, dopo aver misurato la qualità. La scelta del modello viene dopo la misurazione.
 
 Verifica rapida della leva 3 con la formula: ridurre i risultati degli strumenti da 2.000 a 500 token su 20 passi porta l'input da 595.000 a 310.000, quasi la metà.
 

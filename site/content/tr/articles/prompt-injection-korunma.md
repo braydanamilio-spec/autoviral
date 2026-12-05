@@ -7,7 +7,7 @@ category: agents-tools
 tags: prompt injection|AI güvenliği|AI ajanı
 tagkeys: prompt-injection|ai-security|ai-agent
 flow: Dış kaynakları listeleyin>Güvenilmez işaretleyin>İzinleri kısın>Riskli eylemleri onaylayın>Kendi kurulumunuza saldırın
-glance: Kök neden=veri ve emir aynı kanalı paylaşır|Yedek önlem=model dışındaki kod|Yoktur=kusursuz bir yöntem
+glance: Kök neden=veri ve emir aynı kanalı paylaşır|Yedek önlem=model dışındaki kod|Yok=kusursuz bir yöntem
 anchors: prompt injection nedir|prompt injection önleme|AI ajan güvenliği|dolaylı prompt injection
 sources: OWASP LLM01:2025 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Claude: mitigate jailbreaks and prompt injections|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks;;Model Context Protocol: security best practices|https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices
 related: agents, mcp, safety, system-prompts
@@ -15,10 +15,11 @@ level: Orta düzey
 value: Dış içerik okumuş oturumu işaretlemeye dayanan, testleri ve kendi sınırlarıyla çalıştırılabilir bir araç kapısı.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-09
+publish_at: 2026-12-09T06:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 İstem, yapay zekaya sizin verdiğiniz emirdir. **Prompt injection** ise başkasının, yapay zekanın okuduğu metin üzerinden ona emir vermesidir. [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) bunu, modelin davranışını ya da çıktısını istenmeyen biçimde değiştiren girdiler olarak tanımlar. Kendi kurabileceğiniz en güçlü savunma: tehlikeli eylemlerde **son sözü modele bırakmayın**. Model ile araçları arasına bir kod katmanı koyun.
@@ -40,7 +41,7 @@ Bu yüzden modelin bazen ikna edileceğini varsayın ve öyle olduğunda kötü 
 
 | Önlem | Neye benzer |
 | --- | --- |
-| Davranışı kısıtlayın | Rolü ve kapsamı sistem isteminde belirtin |
+| Davranışı kısıtlayın | Rolü ve kapsamı [sistem isteminde](@guide:system-prompts) belirtin |
 | Çıktı biçimi tanımlayın | Sabit bir yapı isteyin ve kodla doğrulayın |
 | Girdi ve çıktıyı filtreleyin | Tuhaf kalıpları yakalayın, hassas verinin çıkmasını durdurun |
 | En az yetki | Posta okuyan ajanın posta göndermesine gerek yok |
@@ -112,7 +113,7 @@ assert Gate().check("send_email", {"to": two}) == "deny"
 
 Dış metin taşıyan her araç sonucu, dosya okumaları dahil, `read_external` içinden geçmelidir. Kapı, kendisine vermediğiniz metni bilemez. Ayrıca dışarıdan hiçbir şey okumamış bir oturumda hassas araçlar sormadan çalışır; bu size gevşek geliyorsa her zaman onay isteyin.
 
-Asıl nokta şu: kapı hangi cümlenin kötü niyetli olduğunu tahmin etmeye çalışmaz. İçeriği hiç okumaz; dolayısıyla saldırgan onu ikna edemez.
+Asıl nokta şu: kapı hangi cümlenin kötü niyetli olduğunu tahmin etmeye çalışmaz. İçeriği hiç okumaz; dolayısıyla saldırgan onu ikna edemez. Kapının kararı, saldırganın metni ne kadar inandırıcı ya da ısrarcı yazdığına hiçbir biçimde bağlı değildir.
 
 ## Bu kapının yapmadıkları
 
@@ -136,8 +137,6 @@ Asıl nokta şu: kapı hangi cümlenin kötü niyetli olduğunu tahmin etmeye ç
 ## Kapıyı kendiniz nasıl test edersiniz?
 
 Bir kapıya güvenmeden önce onu kırmayı deneyin. Sahip olduğunuz her hassas araç için bir vaka ekleyin, sonra iki kez çalıştırın: temiz bir oturumda ve dış içerik okunduktan sonra. Yalnızca güvenilir görünen bir adres de ekleyin, örneğin `x@mycompany.example.attacker.example`; örnek bunu reddeder, çünkü adresin tamamı eşleşmelidir. Bu vakaları test takımınızda tutun ve her yeni aracı bilerek güvenli ya da hassas olarak sınıflandırın.
-
-Her testi kodla birlikte saklayın ve araç listesi her değiştiğinde yeniden çalıştırın; böylece bir değişikliğin kapıyı sessizce zayıflatıp zayıflatmadığını hemen görürsünüz.
 
 ## Derine inin
 

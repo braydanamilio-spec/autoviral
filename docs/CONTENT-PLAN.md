@@ -29,6 +29,8 @@ Google treats many pages produced mainly to rank, with little value for readers,
 - The vi/en queue (about 7 a week) was re-spread with `publish_queue.py repace --apply` to 4 a week (Mon, Tue, Thu, Fri; order kept, now runs to late January 2027), leaving one slot for newly approved pieces. `docs/CONTENT-CALENDAR.md` shows the original dates; the front matter `publish_at` is authoritative.
 - Not capped: video companion posts (their time is the video's) and news.
 
+**Owner decision 2026-12-05 (given in the coordinating chat, relayed to the writing session):** translate into all 13 other languages and let translations publish on schedule with AI review only, no native speaker. This replaces "translations only after a native-quality check" above. Conditions: a reviewer agent other than the translator; every existing gate (article QA, lang-mix, SEO) unchanged; failing or held source pieces are not translated or published; 3-5 per week per language, earliest-publishing pieces first; small batches, CI and deploy green between them; report build size and stop before 150 MB.
+
 ## 4. Automatic publishing (cloud, Mac can be off)
 - `site-deploy` (GitHub Actions, every 3 h, already existed) builds, audits, deploys, regenerates sitemap/lastmod and pings IndexNow. Articles with a future `publish_at` stay hidden. GitHub cron can run late.
 - New: before the build, `publish_queue.py hold` withholds any article that is not in `site/content/approved-legacy.txt` and lacks owner approval, or fails the gate. Empty queue = nothing published; no backfill.

@@ -1,7 +1,7 @@
 ---
 id: ai-crawlers
 title: robots.txt로 AI 학습 크롤러는 막고 검색은 유지하기
-description: 어떤 AI 봇이 학습용이고 어떤 봇이 검색용인지 정리하고, 복사해 쓰는 robots.txt와 Python 점검 스크립트를 드려요. 표준 라이브러리는 버전에 따라 답이 달라요.
+description: 어떤 AI 봇이 학습용이고 어떤 봇이 검색용인지 정리하고, 복사해 쓰는 robots.txt와 Python 점검 스크립트를 드려요. 표준 라이브러리는 버전에 따라 답이 다를 수 있어요.
 order: 201
 category: workflows
 tags: robots.txt|AI 크롤러|SEO
@@ -15,10 +15,11 @@ level: 초급
 value: 학습 봇과 검색 봇을 나누는 robots.txt, 실행 가능한 RFC 9309 매처, Python 3.9.6과 3.15.2가 같은 파일을 다르게 읽는다는 실측 결과.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T00:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 내 글이 AI 학습 데이터에 들어가지 않게 하면서, 사람들이 ChatGPT나 Claude에게 물을 때는 계속 인용되려면 어떻게 해야 할까요? 짧게 답하면 `robots.txt`에서 **학습용 봇**(`GPTBot`, `ClaudeBot`, `Google-Extended` 토큰)**은 차단**하고 **검색용 봇**(`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`)**은 그대로 두는** 거예요. 이 파일을 도메인 루트에 두세요.
@@ -146,7 +147,7 @@ for bot in ["GPTBot", "OAI-SearchBot", "Claude-SearchBot", "ClaudeBot", "Perplex
 
 [llms.txt](https://llmstxt.org/)는 2024년 9월에 공개된 **제안**이에요. 보통 사이트 루트에 두는 Markdown 파일로, 필수 H1 제목 다음에 선택 사항인 요약과 링크 목록이 와요. 아무것도 차단하지 않아요.
 
-Google 검색에 대해서는 [공식 문서](https://developers.google.com/search/docs/appearance/ai-features)가 이런 파일을 사용하지 않으며 순위에 도움도 해도 되지 않는다고 말해요. SEO 비법이 아니라, 읽기로 한 도구를 위한 덤으로 보세요.
+Google 검색에 대해서는 [공식 문서](https://developers.google.com/search/docs/appearance/ai-features)가 이런 파일을 사용하지 않으며 순위에 도움이 되지도 해가 되지도 않는다고 말해요. SEO 비법이 아니라, 읽기로 한 도구를 위한 덤으로 보세요.
 
 ## 더 깊이 알아보기
 

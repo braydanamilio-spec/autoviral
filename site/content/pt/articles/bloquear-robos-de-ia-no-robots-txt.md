@@ -15,10 +15,11 @@ level: Beginner
 value: Um robots.txt que separa robôs de treinamento de robôs de busca, um verificador RFC 9309 executável e a medição de que Python 3.9.6 e 3.15.2 leem o mesmo arquivo de formas diferentes.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-10
+publish_at: 2026-12-10T12:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Como manter seus textos fora dos dados de treinamento de IA e, ainda assim, ser citado quando alguém pergunta ao ChatGPT ou ao Claude? Resposta curta: no `robots.txt`, **bloqueie os robôs de treinamento** (`GPTBot`, `ClaudeBot`, o token `Google-Extended`) e **deixe os robôs de busca em paz** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Coloque este arquivo na raiz do seu domínio:
@@ -55,7 +56,7 @@ A tabela resume a documentação de cada empresa, lida em 5 de dezembro de 2026.
 | `PerplexityBot` | [Perplexity](https://docs.perplexity.ai/guides/bots) | Resultados de busca do Perplexity | A empresa declara que não é usado para treinar modelos de base |
 | `Perplexity-User` | Perplexity | Acessos pedidos por um usuário | A empresa declara que em geral ignora o robots.txt |
 
-As linhas de acesso iniciado pelo usuário mostram o limite: o robots.txt não garante que nenhuma máquina vá ler uma página.
+As linhas de acesso iniciado pelo usuário mostram o limite: o robots.txt não garante que uma página nunca será lida por uma máquina.
 
 ## Três coisas que o robots.txt não faz
 
@@ -152,7 +153,7 @@ Para a Pesquisa Google, a [documentação oficial](https://developers.google.com
 
 Depois de publicar, abra `https://example.com/robots.txt` (com o seu domínio) e confirme que o servidor devolve o texto certo. Pela RFC 9309, crawlers não deveriam usar uma cópia em cache por mais de 24 horas, a menos que o arquivo esteja inacessível, e a OpenAI observa que mudanças na busca levam cerca de 24 horas.
 
-Depois, leia os logs do servidor. Uma string de user-agent pode ser falsificada, então, se você filtrar no firewall, compare com as listas de IP que a empresa publica (OpenAI e Perplexity publicam). A Anthropic observa que o bloqueio por IP pode não preservar a sua exclusão de forma confiável.
+Depois, leia os logs do servidor. Uma string de user-agent pode ser falsificada, então, se você filtrar no firewall, compare o endereço IP com as listas que a empresa publica (OpenAI e Perplexity publicam). A Anthropic observa que o bloqueio por IP pode não preservar a sua exclusão de forma confiável.
 
 Leitura relacionada: [como usar IA com segurança](@guide:safety), [o que são tokens](@guide:tokens), [o que é MCP](@guide:mcp), configurações de privacidade em IA e [alucinações de IA](@guide:hallucination).
 

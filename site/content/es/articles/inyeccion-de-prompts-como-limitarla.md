@@ -15,10 +15,11 @@ level: Intermediate
 value: Un filtro de herramientas ejecutable que marca la sesión que ha leído contenido externo, con sus pruebas y sus propios límites.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-08
+publish_at: 2026-12-08T11:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Un prompt es cuando tú das órdenes a una IA. La **inyección de prompts** es cuando otra persona da órdenes a tu IA mediante un texto que ella lee. [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) la define como entradas que alteran el comportamiento o la salida de un modelo de formas no previstas. La defensa más fuerte que puedes construir tú: **no dejes que el modelo tenga la última palabra** en las acciones peligrosas. Pon una capa de código entre el modelo y sus herramientas.

@@ -1,6 +1,6 @@
 ---
 id: ai-crawlers
-title: Bloquear rastreadores de IA en robots.txt sin salir del SEO
+title: Bloquear rastreadores de IA sin salir de la búsqueda con IA
 description: Qué bots de IA entrenan y cuáles buscan, un robots.txt para copiar y una comprobación en Python: la biblioteca estándar varía según la versión.
 order: 201
 category: workflows
@@ -15,10 +15,11 @@ level: Beginner
 value: Un robots.txt que separa los bots de entrenamiento de los de búsqueda, un comparador RFC 9309 ejecutable y la medición de que Python 3.9.6 y 3.15.2 leen el mismo archivo de forma distinta.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-10
+publish_at: 2026-12-10T11:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 ¿Cómo evitas que tus textos acaben en los datos de entrenamiento de la IA sin dejar de aparecer citado cuando alguien pregunta a ChatGPT o Claude? Respuesta corta: en `robots.txt`, **bloquea los bots de entrenamiento** (`GPTBot`, `ClaudeBot`, el token `Google-Extended`) y **deja en paz a los bots de búsqueda** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Coloca este archivo en la raíz de tu dominio:
@@ -51,11 +52,11 @@ Esta tabla resume la documentación de cada empresa, leída el 5 de diciembre de
 | `ClaudeBot` | [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Contenido que puede contribuir al entrenamiento | Admite `Crawl-delay` |
 | `Claude-SearchBot` | Anthropic | Mejorar los resultados de búsqueda | Bloquearlo puede reducir la visibilidad |
 | `Claude-User` | Anthropic | Descargar páginas para responder a un usuario | Bloquearlo impide esa recuperación |
-| `Google-Extended` | [Google](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) | Entrenar futuros modelos Gemini y [grounding en productos Gemini](https://developers.google.com/crawling/docs/google-extended); sin efecto en la Búsqueda de Google | No tiene un user agent HTTP propio; bloquearlo puede eliminarte como fuente allí |
+| `Google-Extended` | [Google](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers) | Entrenamiento de futuros modelos Gemini y [grounding en productos Gemini](https://developers.google.com/crawling/docs/google-extended); sin efecto en la Búsqueda de Google | No tiene un user agent HTTP propio; bloquearlo puede eliminarte como fuente allí |
 | `PerplexityBot` | [Perplexity](https://docs.perplexity.ai/guides/bots) | Resultados de búsqueda de Perplexity | Declaran que no se usa para entrenar modelos fundacionales |
 | `Perplexity-User` | Perplexity | Descargas que pide un usuario | Declaran que por lo general ignora robots.txt |
 
-Las filas iniciadas por el usuario muestran el límite: robots.txt no garantiza que ninguna máquina lea jamás una página.
+Las filas de peticiones iniciadas por el usuario muestran el límite: robots.txt no garantiza que ninguna máquina lea jamás una página.
 
 ## Tres cosas que robots.txt no puede hacer
 
@@ -148,11 +149,11 @@ Un error fácil: cuando un bot tiene su propio grupo, usa **solo** ese grupo y n
 
 Para la Búsqueda de Google, la [documentación oficial](https://developers.google.com/search/docs/appearance/ai-features) dice que estos archivos no se usan y que ni ayudan ni perjudican el posicionamiento. Trátalo como un extra para las herramientas que decidan leerlo, no como un truco de SEO.
 
-## Para saber más a fondo
+## Para ir más a fondo
 
 Tras publicar, abre `https://example.com/robots.txt` (con tu dominio) y confirma que el servidor devuelve el texto correcto. Según el RFC 9309, los rastreadores no deberían usar una copia en caché durante más de 24 horas salvo que el archivo sea inaccesible, y OpenAI señala que los cambios en búsqueda tardan unas 24 horas.
 
-Después lee los registros del servidor. Una cadena user-agent se puede falsificar, así que si filtras en el firewall, compárala con las listas de IP que publica cada empresa (OpenAI y Perplexity lo hacen). Anthropic advierte que el bloqueo por IP quizá no preserve tu exclusión de forma fiable.
+Después lee los registros del servidor. Una cadena user-agent se puede falsificar, así que si filtras en el firewall, compara la dirección IP con las listas que publica cada empresa (OpenAI y Perplexity lo hacen). Anthropic advierte que el bloqueo por IP quizá no preserve tu exclusión de forma fiable.
 
 Lecturas relacionadas: [usar la IA con seguridad](@guide:safety), [qué son los tokens](@guide:tokens), [qué es MCP](@guide:mcp), ajustes de privacidad de la IA y [alucinaciones de la IA](@guide:hallucination).
 

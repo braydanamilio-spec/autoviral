@@ -15,10 +15,11 @@ level: مبتدئ
 value: ملف robots.txt يفصل روبوتات التدريب عن روبوتات البحث، ومطابق قابل للتشغيل وفق RFC 9309، ونتيجة مقاسة تبيّن أن Python 3.9.6 و3.15.2 يقرآن الملف نفسه بشكل مختلف.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-09
+publish_at: 2026-12-09T07:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 كيف تُبقي كتاباتك خارج بيانات تدريب الذكاء الاصطناعي، وتظل مع ذلك مصدرًا يُستشهد به حين يسأل الناس ChatGPT أو Claude؟ الجواب باختصار: في `robots.txt` **احجب روبوتات التدريب** (`GPTBot` و`ClaudeBot` والرمز `Google-Extended`) و**اترك روبوتات البحث** (`OAI-SearchBot` و`Claude-SearchBot` و`PerplexityBot`). ضع هذا الملف في جذر نطاقك:
@@ -37,7 +38,7 @@ Disallow: /private/
 Sitemap: https://example.com/sitemap.xml
 ```
 
-غيّر `/private/` وعنوان خريطة الموقع إلى ما يخصك. وإن كنت تفضّل نموذجًا جاهزًا، فاستخدم [مولّد robots.txt و llms.txt](/ar/apps/llms-txt-robots-generator/).
+غيّر `/private/` وعنوان خريطة الموقع إلى ما يخصك. وإن كنت تفضّل أداة تملأ خاناتها، فاستخدم [مولّد robots.txt و llms.txt](/ar/apps/llms-txt-robots-generator/).
 
 ## ماذا يفعل كل روبوت
 
@@ -67,7 +68,7 @@ Sitemap: https://example.com/sitemap.xml
 
 ينص RFC 9309 على أن **أطول قاعدة مطابقة** هي الفائزة، وعند تكافؤ `Allow` و`Disallow` ينبغي استخدام `Allow`. كثيرون يفترضون أن السطر الأول هو الفائز.
 
-مررنا ملفًا واحدًا عبر `urllib.robotparser` من [مكتبة Python القياسية](https://docs.python.org/3/library/urllib.robotparser.html). الملف يضع `Disallow: /private/` قبل `Allow: /private/press/`:
+مرّرنا ملفًا واحدًا عبر `urllib.robotparser` من [مكتبة Python القياسية](https://docs.python.org/3/library/urllib.robotparser.html). الملف يضع `Disallow: /private/` قبل `Allow: /private/press/`:
 
 | Python | هل يقرأ روبوت بحث المسار `/private/press/a`؟ |
 | --- | --- |
@@ -170,7 +171,7 @@ for bot in ["GPTBot", "OAI-SearchBot", "Claude-SearchBot", "ClaudeBot", "Perplex
 
 ### ماذا لو أردت حجب كل روبوتات الذكاء الاصطناعي؟
 
-الجدول لا يشمل إلا OpenAI و Anthropic و Google و Perplexity. أضف تلك الأسماء إلى مجموعة `Disallow: /`، مع غيرها مما تجده في سجلاتك؛ فلا يمكن لـ robots.txt أن يضمن حجب كل روبوت ذكاء اصطناعي. المقابل أنك تتخلى عن الاستشهاد بك في البحث الذكي، وقد يستمر الجلب الذي يبدؤه المستخدم.
+الجدول لا يشمل إلا OpenAI و Anthropic و Google و Perplexity. أضف تلك الأسماء إلى مجموعة `Disallow: /`، مع غيرها مما تجده في سجلاتك؛ فلا يمكن لـ robots.txt أن يضمن حجب كل روبوت ذكاء اصطناعي. المقابل أنك تتخلى عن الاستشهاد بك في بحث الذكاء الاصطناعي، وقد يستمر الجلب الذي يبدؤه المستخدم.
 
 ### كم مرة أراجع الملف؟
 

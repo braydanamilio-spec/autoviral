@@ -15,10 +15,11 @@ level: मध्यम
 value: बाहरी सामग्री पढ़ चुके सेशन को चिह्नित करने पर आधारित चलाने लायक टूल गेट, उसके टेस्ट और उसकी अपनी सीमाएँ।
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-08
+publish_at: 2026-12-08T04:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 प्रॉम्प्ट यानी आप किसी AI को आदेश दे रहे हैं। **Prompt injection** यानी कोई और आपके AI को उस टेक्स्ट के ज़रिए आदेश दे रहा है जिसे वह पढ़ता है। [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) इसे ऐसे इनपुट के रूप में परिभाषित करता है जो मॉडल के व्यवहार या आउटपुट को अनचाहे ढंग से बदल दें। आप खुद जो सबसे मज़बूत बचाव बना सकते हैं: खतरनाक कामों पर **आख़िरी फ़ैसला मॉडल के हाथ में न दें**। मॉडल और उसके टूल के बीच कोड की एक परत रखें।
@@ -108,7 +109,7 @@ two = "x@attacker.example, boss@mycompany.example"
 assert Gate().check("send_email", {"to": two}) == "deny"
 ```
 
-इसे `gate.py` नाम से सेव करें और `python3 gate.py` चलाएँ। बाहरी सामग्री से पहले आपके बॉस को मेल की अनुमति है। उसके बाद `attacker.example` को मेल deny होती है, जबकि बॉस को मेल और shell कमांड को पूछना पड़ता है।
+इसे `gate.py` नाम से सेव करें और `python3 gate.py` चलाएँ। बाहरी सामग्री से पहले आपके बॉस को मेल की अनुमति है। उसके बाद `attacker.example` को मेल deny होती है, जबकि बॉस को मेल और shell कमांड के लिए पहले पूछना पड़ता है।
 
 बाहरी टेक्स्ट लाने वाला हर टूल नतीजा, फ़ाइल पढ़ना भी, `read_external` से होकर जाना चाहिए। जो टेक्स्ट आपने गेट को दिया ही नहीं, उसके बारे में वह जान नहीं सकता। यह भी ध्यान रखें कि जिस सेशन ने बाहर का कुछ नहीं पढ़ा, उसमें संवेदनशील टूल बिना पूछे चलते हैं; अगर यह आपके लिए ढीला है, तो हमेशा मंज़ूरी माँगें।
 

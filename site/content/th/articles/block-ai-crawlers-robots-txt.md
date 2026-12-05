@@ -15,10 +15,11 @@ level: เริ่มต้น
 value: robots.txt ที่แยกบอตฝึกโมเดลออกจากบอตค้นหา ตัวจับคู่กฎตาม RFC 9309 ที่รันได้ และผลวัดจริงว่า Python 3.9.6 กับ 3.15.2 อ่านไฟล์เดียวกันต่างกัน
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-08
+publish_at: 2026-12-08T02:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 จะกันงานเขียนของคุณออกจากข้อมูลฝึก AI แต่ยังถูกอ้างอิงเวลาคนถาม ChatGPT หรือ Claude ได้อย่างไร คำตอบสั้นๆ คือ ใน `robots.txt` ให้**บล็อกบอตฝึกโมเดล** (`GPTBot`, `ClaudeBot` และโทเคน `Google-Extended`) และ**ปล่อยบอตค้นหาไว้** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`) วางไฟล์นี้ไว้ที่รากของโดเมน
@@ -140,7 +141,7 @@ for bot in ["GPTBot", "OAI-SearchBot", "Claude-SearchBot", "ClaudeBot", "Perplex
 
 สิ่งที่ควรดูในไฟล์ตัวอย่าง (ค่าของคุณขึ้นกับกฎของคุณเอง) คือ `GPTBot` ควรเป็น `False` ทุกพาธ และ `OAI-SearchBot` ควรเป็น `True` สำหรับ `/guide/` ถ้าสองคอลัมน์ต่างกัน แปลว่าผลของไฟล์ขึ้นกับว่าใครเป็นผู้อ่าน ให้จัดลำดับบรรทัดใหม่
 
-ข้อผิดพลาดที่พลาดง่าย เมื่อบอตมีกลุ่มของตัวเอง มันจะใช้**เฉพาะ**กลุ่มนั้นและไม่รวมกฎของ `*` ในตัวอย่างข้างบน `GPTBot` ถูกบล็อกทุกที่ จึงไม่เสียอะไร ถ้าคุณสร้างกลุ่มเพียงเพื่อเพิ่ม `Crawl-delay` ให้คัดลอกบรรทัด `Disallow` เข้าไปด้วย
+จุดที่พลาดได้ง่าย เมื่อบอตมีกลุ่มของตัวเอง มันจะใช้**เฉพาะ**กลุ่มนั้นและไม่รวมกฎของ `*` ในตัวอย่างข้างบน `GPTBot` ถูกบล็อกทุกที่ จึงไม่เสียอะไร ถ้าคุณสร้างกลุ่มเพียงเพื่อเพิ่ม `Crawl-delay` ให้คัดลอกบรรทัด `Disallow` เข้าไปด้วย
 
 ## จำเป็นต้องมี llms.txt ไหม
 

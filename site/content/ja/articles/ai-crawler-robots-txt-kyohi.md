@@ -7,7 +7,7 @@ category: workflows
 tags: robots.txt|AIクローラー|SEO
 tagkeys: robots-txt|ai-crawlers|seo
 flow: 目的を決める>ボット名を調べる>robots.txtを書く>チェックを実行>サーバーログを読む
-glance: 学習用=GPTBot、ClaudeBot|検索用=OAI-SearchBot、Claude-SearchBot|これは違う=セキュリティの壁
+glance: 学習用=GPTBot、ClaudeBot|検索用=OAI-SearchBot、Claude-SearchBot|ではないもの=セキュリティの壁
 anchors: AIクローラー 拒否|AIボット向けrobots.txt|GPTBot ブロック|llms.txtとは
 sources: OpenAI: Overview of crawlers|https://developers.openai.com/api/docs/bots;;Anthropic: web crawling and how to block it|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google: common crawlers|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity: crawlers|https://docs.perplexity.ai/guides/bots;;RFC 9309: Robots Exclusion Protocol|https://www.rfc-editor.org/rfc/rfc9309;;Python: urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google: AI features and your website|https://developers.google.com/search/docs/appearance/ai-features;;The llms.txt proposal|https://llmstxt.org/
 related: safety, mcp, tokens
@@ -15,10 +15,11 @@ level: 初心者
 value: 学習用ボットと検索用ボットを分けるrobots.txt、実行できるRFC 9309準拠の判定コード、Python 3.9.6と3.15.2が同じファイルを違って読むという実測結果。
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-08
+publish_at: 2026-12-08T23:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 自分の文章をAIの学習データに入れず、それでもChatGPTやClaudeへの質問で引用されるには、どうすればよいでしょうか。短く答えると、`robots.txt`で**学習用ボット**（`GPTBot`、`ClaudeBot`、`Google-Extended`トークン）**を拒否**し、**検索用ボット**（`OAI-SearchBot`、`Claude-SearchBot`、`PerplexityBot`）**は拒否しない**ことです。次のファイルをドメインのルートに置きます。

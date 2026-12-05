@@ -1,6 +1,6 @@
 ---
 id: prompt-injection
-title: Prompt Injection Adalah Apa dan Cara Membatasinya
+title: Prompt Injection: Apa Itu dan Cara Membatasinya
 description: Dua jenis prompt injection, mengapa satu baris di prompt tidak cukup, gerbang alat Python yang bisa dijalankan, dan checklist berbasis panduan OWASP.
 order: 203
 category: agents-tools
@@ -15,10 +15,11 @@ level: Menengah
 value: Gerbang alat yang bisa dijalankan, berbasis penandaan sesi yang sudah membaca konten luar, lengkap dengan tes dan keterbatasannya.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-10
+publish_at: 2026-12-10T03:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Prompt adalah Anda yang memberi perintah kepada AI. **Prompt injection** adalah orang lain yang memberi perintah kepada AI Anda lewat teks yang dibacanya. [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) mendefinisikannya sebagai input yang mengubah perilaku atau output model dengan cara yang tidak diinginkan. Pertahanan terkuat yang bisa Anda bangun sendiri: **jangan biarkan model memegang keputusan akhir** atas aksi berbahaya. Pasang lapisan kode di antara model dan alatnya.

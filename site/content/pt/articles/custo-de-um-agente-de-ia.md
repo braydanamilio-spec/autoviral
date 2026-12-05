@@ -15,10 +15,11 @@ level: Intermediate
 value: Um modelo de custo executável por número de passos, uma tabela para três modelos Claude com e sem cache e as alavancas ordenadas por efeito.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T12:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 O Claude Sonnet 5.5 custa $2 por milhão de tokens de entrada e $10 por milhão de tokens de saída ([página de preços](https://platform.claude.com/docs/en/about-claude/pricing), consultada em 5 de dezembro de 2026). Parece barato. Mas uma execução de agente com 20 passos, nas premissas abaixo, lê **595.000 tokens de entrada** e custa cerca de **$1,29** sem cache, ou **$0,29** com cache. Com cem execuções por dia, a diferença fica em torno de $100.
@@ -115,7 +116,7 @@ No Sonnet 5.5 com 40 passos, o cache sai quase 7 vezes mais barato. Com 5 passos
 2. **Ative o [cache de prompt](@guide:caching).** Mantenha o início do prompt inalterado: um carimbo de data e hora no topo das instruções já basta para quebrar o cache. Veja na [documentação](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) o tamanho mínimo e o tempo de vida.
 3. **Enxugue os resultados das ferramentas.** Devolva as 20 linhas relevantes, não o arquivo inteiro. `H` está no termo ao quadrado.
 4. **Resuma o histórico antigo** quando a [janela de contexto](@guide:context) encher, e aceite que o cache será escrito de novo depois.
-5. **Combine modelo e tarefa.** Classificação ou extração podem ir para um modelo mais barato, depois de medir a qualidade. Veja como escolher um modelo.
+5. **Combine modelo e tarefa.** Classificação ou extração podem ir para um modelo mais barato, depois de medir a qualidade. A escolha do modelo vem depois da medição.
 
 Um teste rápido da alavanca 3 com a fórmula: reduzir os resultados de ferramenta de 2.000 para 500 tokens em 20 passos leva a entrada de 595.000 para 310.000, quase a metade.
 

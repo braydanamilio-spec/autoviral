@@ -6,7 +6,7 @@ order: 203
 category: agents-tools
 tags: prompt injection|sicurezza IA|agente IA
 tagkeys: prompt-injection|ai-security|ai-agent
-flow: Elenca le fonti esterne>Segnale come non attendibili>Limita i permessi>Approva le azioni rischiose>Attacca la tua configurazione
+flow: Elenca le fonti esterne>Contrassegnale come non attendibili>Limita i permessi>Approva le azioni rischiose>Attacca la tua configurazione
 glance: Causa di fondo=dati e ordini condividono un canale|Rete di sicurezza=codice fuori dal modello|Non esiste=un metodo infallibile
 anchors: cos'è la prompt injection|prevenire la prompt injection|sicurezza degli agenti IA|prompt injection indiretta
 sources: OWASP LLM01:2025 Prompt Injection|https://genai.owasp.org/llmrisk/llm01-prompt-injection/;;Claude: mitigare jailbreak e prompt injection|https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks;;Model Context Protocol: buone pratiche di sicurezza|https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices
@@ -15,10 +15,11 @@ level: Intermediate
 value: Un filtro per gli strumenti eseguibile che contrassegna la sessione che ha letto contenuti esterni, con i suoi test e i suoi limiti.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-09
+publish_at: 2026-12-09T08:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Un prompt sei tu che dai ordini a un'IA. La **prompt injection** è qualcun altro che dà ordini alla tua IA attraverso un testo che lei legge. [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) la definisce come input che alterano il comportamento o l'output di un modello in modi non voluti. La difesa più forte che puoi costruire da te: **non lasciare al modello l'ultima parola** sulle azioni pericolose. Metti uno strato di codice tra il modello e i suoi strumenti.

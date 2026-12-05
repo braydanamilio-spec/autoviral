@@ -1,6 +1,6 @@
 ---
 id: ai-crawlers
-title: Bloquer les robots IA dans robots.txt, garder la recherche
+title: Bloquer les robots IA sans quitter la recherche IA
 description: Quels robots IA entraînent, lesquels cherchent, un robots.txt à copier et un test Python, car la bibliothèque standard varie selon la version.
 order: 201
 category: workflows
@@ -15,10 +15,11 @@ level: Beginner
 value: Un robots.txt qui sépare robots d'entraînement et robots de recherche, un comparateur RFC 9309 exécutable et une mesure montrant que Python 3.9.6 et 3.15.2 lisent différemment le même fichier.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-10
+publish_at: 2026-12-10T10:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Comment garder tes textes hors des données d'entraînement des IA tout en restant cité quand quelqu'un interroge ChatGPT ou Claude ? Réponse courte : dans `robots.txt`, **bloque les robots d'entraînement** (`GPTBot`, `ClaudeBot`, le jeton `Google-Extended`) et **laisse les robots de recherche tranquilles** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Place ce fichier à la racine de ton domaine :
@@ -55,7 +56,7 @@ Ce tableau résume la documentation de chaque entreprise, lue le 5 décembre 202
 | `PerplexityBot` | [Perplexity](https://docs.perplexity.ai/guides/bots) | Résultats de recherche Perplexity | Annoncé comme non utilisé pour entraîner des modèles de fondation |
 | `Perplexity-User` | Perplexity | Requêtes demandées par un utilisateur | Annoncé comme ignorant généralement robots.txt |
 
-Les lignes déclenchées par un utilisateur montrent la limite : robots.txt ne garantit pas qu'aucune machine ne lira jamais une page.
+Les lignes sur les requêtes déclenchées par un utilisateur montrent la limite : robots.txt ne garantit pas qu'aucune machine ne lira jamais une page.
 
 ## Trois choses que robots.txt ne peut pas faire
 
@@ -67,7 +68,7 @@ Les lignes déclenchées par un utilisateur montrent la limite : robots.txt ne g
 
 La RFC 9309 dit que la **règle correspondante la plus longue** l'emporte et que, lorsqu'un `Allow` et un `Disallow` sont équivalents, `Allow` devrait être retenu. Beaucoup supposent que c'est la première ligne qui gagne.
 
-Nous avons passé un même fichier dans `urllib.robotparser`, de la [bibliothèque standard de Python](https://docs.python.org/3/library/urllib.robotparser.html). Il place `Disallow: /private/` avant `Allow: /private/press/` :
+Nous avons passé un même fichier dans `urllib.robotparser`, de la [bibliothèque standard de Python](https://docs.python.org/3/library/urllib.robotparser.html). Ce fichier place `Disallow: /private/` avant `Allow: /private/press/` :
 
 | Python | Un robot de recherche peut-il lire `/private/press/a` ? |
 | --- | --- |
@@ -152,7 +153,7 @@ Pour la recherche Google, la [documentation officielle](https://developers.googl
 
 Après la mise en ligne, ouvre `https://example.com/robots.txt` (avec ton domaine) et vérifie que le serveur renvoie le bon texte. Selon la RFC 9309, les robots ne devraient pas utiliser une copie en cache plus de 24 heures, sauf si le fichier est inaccessible. OpenAI précise que les changements côté recherche prennent environ 24 heures.
 
-Lis ensuite les journaux de ton serveur. Une chaîne user-agent peut être falsifiée : si tu filtres au pare-feu, compare avec les listes d'IP publiées par l'entreprise (OpenAI et Perplexity en publient). Anthropic note que le blocage par IP peut ne pas préserver ton refus de façon fiable.
+Lis ensuite les journaux de ton serveur. Une chaîne user-agent peut être falsifiée : si tu filtres au pare-feu, compare l'adresse IP aux listes publiées par l'entreprise (OpenAI et Perplexity en publient). Anthropic note que le blocage par IP peut ne pas préserver ton refus de façon fiable.
 
 Pour continuer : [utiliser l'IA en sécurité](@guide:safety), [ce que sont les tokens](@guide:tokens), [ce qu'est MCP](@guide:mcp), les réglages de confidentialité de l'IA et [les hallucinations de l'IA](@guide:hallucination).
 

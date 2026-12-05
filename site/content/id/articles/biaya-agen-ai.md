@@ -1,13 +1,13 @@
 ---
 id: agent-cost
 title: Biaya AI Agent: Mengapa Membengkak dan Cara Hitungnya
-description: Rumus dan skrip Python untuk menghargai satu run agent per jumlah langkah, memakai harga Claude API 5 Desember 2026, dengan dan tanpa prompt caching.
+description: Rumus dan skrip Python untuk menghitung biaya satu run agent per jumlah langkah, memakai harga Claude API 5 Desember 2026, dengan dan tanpa prompt caching.
 order: 202
 category: agents-tools
 tags: AI agent|biaya API|prompt caching
 tagkeys: ai-agent|cost|prompt-caching
-flow: Hitung token tetap>Hitung token per langkah>Pilih jumlah langkah>Hargai dengan dan tanpa cache>Tetapkan batas
-glance: Akar masalah=riwayat dikirim ulang tiap langkah|20 langkah=595,000 token input (asumsi)|Perbaikan pertama=batasi langkah
+flow: Hitung token tetap>Hitung token per langkah>Pilih jumlah langkah>Hitung biaya dengan dan tanpa cache>Tetapkan batas
+glance: Akar masalah=riwayat dikirim ulang tiap langkah|20 langkah=595.000 token input (asumsi)|Perbaikan pertama=batasi langkah
 anchors: biaya AI agent|biaya menjalankan agen AI|kalkulator biaya Claude API|penghematan prompt caching
 sources: Harga Claude API|https://platform.claude.com/docs/en/about-claude/pricing;;Claude: prompt caching|https://platform.claude.com/docs/en/build-with-claude/prompt-caching;;Claude: ikhtisar tool use|https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview;;Claude: penghitungan token|https://platform.claude.com/docs/en/build-with-claude/token-counting
 related: agents, caching, context, tokens
@@ -15,13 +15,14 @@ level: Menengah
 value: Model biaya per jumlah langkah yang bisa dijalankan, tabel tiga model Claude dengan dan tanpa caching, serta tuas penghematan yang diurutkan menurut dampak.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T03:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Claude Sonnet 5.5 berharga $2 per sejuta token input dan $10 per sejuta token output ([halaman harga](https://platform.claude.com/docs/en/about-claude/pricing), dicek 5 Desember 2026). Kedengarannya murah. Namun satu run agent 20 langkah dengan asumsi di bawah membaca **595,000 token input** dan berbiaya sekitar **$1.29** tanpa caching, atau **$0.29** dengan caching. Pada seratus run per hari, selisihnya sekitar $100.
+Claude Sonnet 5.5 berharga $2 per sejuta token input dan $10 per sejuta token output ([halaman harga](https://platform.claude.com/docs/en/about-claude/pricing), dicek 5 Desember 2026). Kedengarannya murah. Namun satu run agent 20 langkah dengan asumsi di bawah membaca **595.000 token input** dan berbiaya sekitar **$1,29** tanpa caching, atau **$0,29** dengan caching. Pada seratus run per hari, selisihnya sekitar $100.
 
 Ini perhitungan dari asumsi yang dinyatakan, bukan tagihan nyata. Rumusnya ada di bawah agar Anda bisa memasukkan angka sendiri. Untuk formulir cepat, pakai [estimator biaya agent](/id/apps/agent-cost-estimator/).
 
@@ -35,18 +36,18 @@ Misalkan `S` bagian tetap, `H` tambahan riwayat tiap langkah, dan `n` jumlah lan
 n × S + H × n × (n − 1) / 2
 ```
 
-Suku kedua tumbuh secara kuadrat. Dengan `S` = 6,000 dan `H` = 2,500: 5 langkah membaca 55,000 token, 20 langkah membaca 595,000, 40 langkah membaca 2,190,000. Menggandakan langkah dari 20 ke 40 mengalikan input sekitar 3.7.
+Suku kedua tumbuh secara kuadrat. Dengan `S` = 6.000 dan `H` = 2.500: 5 langkah membaca 55.000 token, 20 langkah membaca 595.000, 40 langkah membaca 2.190.000. Menggandakan langkah dari 20 ke 40 mengalikan input sekitar 3,7.
 
 ## Asumsinya
 
 | Pengaturan | Nilai | Asal angka nyata Anda |
 | --- | --- | --- |
-| System prompt dan alat | 6,000 token | [Penghitungan token](https://platform.claude.com/docs/en/build-with-claude/token-counting) sebelum mengirim |
-| Hasil alat per langkah | 2,000 token | Penghitungan token, atau pertambahan total input antar langkah dikurangi output sebelumnya |
+| System prompt dan alat | 6.000 token | [Penghitungan token](https://platform.claude.com/docs/en/build-with-claude/token-counting) sebelum mengirim |
+| Hasil alat per langkah | 2.000 token | Penghitungan token, atau pertambahan total input antar langkah dikurangi output sebelumnya |
 | Output per langkah | 500 token | Kolom `usage` |
 | Cache | tulis 5 menit, setiap langkah dalam 5 menit | Kolom cache read dan write di `usage` |
 
-Definisi alat juga dihitung sebagai token input. Halaman harga juga mencantumkan system prompt tool-use yang ditambahkan API, misalnya 286 token pada Sonnet 5.5 dengan `auto`. Kami menghitungnya di dalam 6,000.
+Definisi alat juga dihitung sebagai token input. Halaman harga juga mencantumkan system prompt tool-use yang ditambahkan API, misalnya 286 token pada Sonnet 5.5 dengan `auto`. Kami menghitungnya di dalam 6.000.
 
 ## Harga yang dipakai
 
@@ -54,11 +55,11 @@ USD per sejuta token, dari [halaman harga Anthropic](https://platform.claude.com
 
 | Model | Input | Tulis cache 5 menit | Baca cache | Output |
 | --- | --- | --- | --- | --- |
-| Claude Haiku 5.5 (prompt hingga 100,000 token) | 0.10 | 0.125 | 0.01 | 0.50 |
-| Claude Sonnet 5.5 | 2 | 2.50 | 0.10 | 10 |
-| Claude Opus 5.5 | 4 | 5 | 0.20 | 20 |
+| Claude Haiku 5.5 (prompt hingga 100.000 token) | 0,10 | 0,125 | 0,01 | 0,50 |
+| Claude Sonnet 5.5 | 2 | 2,50 | 0,10 | 10 |
+| Claude Opus 5.5 | 4 | 5 | 0,20 | 20 |
 
-Haiku 5.5 punya tingkat harga lebih tinggi untuk prompt di atas 100,000 token ($0.50 input, $2.50 output). Run agent yang panjang mudah melewatinya.
+Haiku 5.5 punya tingkat harga lebih tinggi untuk prompt di atas 100.000 token ($0,50 input, $2,50 output). Run agent yang panjang mudah melewatinya.
 
 ## Jalankan angkanya
 
@@ -103,9 +104,9 @@ Output kami, dalam USD per run:
 
 | Model | 5 langkah | 20 langkah | 40 langkah |
 | --- | --- | --- | --- |
-| Haiku 5.5, tanpa cache / cache | 0.0067 / 0.0036 | 0.0645 / 0.0171 | di atas 100,000 token, tingkat lain |
-| Sonnet 5.5, tanpa cache / cache | 0.135 / 0.069 | 1.290 / 0.288 | 4.580 / 0.667 |
-| Opus 5.5, tanpa cache / cache | 0.270 / 0.138 | 2.580 / 0.576 | 9.160 / 1.335 |
+| Haiku 5.5, tanpa cache / cache | 0,0067 / 0,0036 | 0,0645 / 0,0171 | di atas 100.000 token, tingkat lain |
+| Sonnet 5.5, tanpa cache / cache | 0,135 / 0,069 | 1,290 / 0,288 | 4,580 / 0,667 |
+| Opus 5.5, tanpa cache / cache | 0,270 / 0,138 | 2,580 / 0,576 | 9,160 / 1,335 |
 
 Pada Sonnet 5.5 dengan 40 langkah, caching hampir 7 kali lebih murah. Pada 5 langkah hanya sekitar 2 kali, karena sedikit yang bisa dibaca ulang.
 
@@ -117,7 +118,7 @@ Pada Sonnet 5.5 dengan 40 langkah, caching hampir 7 kali lebih murah. Pada 5 lan
 4. **Rangkum riwayat lama** saat [context window](@guide:context) penuh, dan terima bahwa cache akan ditulis lagi sesudahnya.
 5. **Sesuaikan model dengan tugas.** Klasifikasi atau ekstraksi bisa memakai model yang lebih murah, setelah Anda mengukur kualitasnya. Lihat memilih model.
 
-Cek cepat tuas 3 dengan rumus: memangkas hasil alat dari 2,000 ke 500 token pada 20 langkah menurunkan input dari 595,000 ke 310,000, hampir separuh.
+Cek cepat tuas 3 dengan rumus: memangkas hasil alat dari 2.000 ke 500 token pada 20 langkah menurunkan input dari 595.000 ke 310.000, hampir separuh.
 
 ## Ukur sebelum percaya
 
@@ -127,19 +128,19 @@ Bandingkan estimasi dengan log setelah 20 sampai 50 run nyata. Sebarannya lebih 
 
 ## Lebih dalam
 
-Model ini mengabaikan beberapa hal: tulis cache 1 jam lebih mahal, alat sisi server menambah biaya (halaman harga mencantumkan web search $10 per 1,000 pencarian, ditambah token), percobaan ulang setelah error, dan [token thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), yang aktif secara bawaan pada ketiga model ini dan ditagih sebagai output (500 token output per langkah harus sudah mencakupnya). Jika jeda antar langkah melebihi masa berlaku cache, Anda membayar untuk menulis lagi.
+Model ini mengabaikan beberapa hal: tulis cache 1 jam lebih mahal, alat sisi server menambah biaya (halaman harga mencantumkan web search $10 per 1.000 pencarian, ditambah token), percobaan ulang setelah error, dan [token thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), yang aktif secara bawaan pada ketiga model ini dan ditagih sebagai output (500 token output per langkah harus sudah mencakupnya). Jika jeda antar langkah melebihi masa berlaku cache, Anda membayar untuk menulis lagi.
 
 Bacaan terkait: [apa itu token](@guide:tokens), [apakah Anda perlu agent](@guide:agents), dan [kalkulator prompt caching](/id/apps/prompt-caching-calculator/).
 
 ## Pertanyaan yang sering diajukan
 
-### Apakah agent di dalam aplikasi berlangganan dihargai dengan cara yang sama?
+### Apakah agent di dalam aplikasi berlangganan dikenai biaya dengan cara yang sama?
 
 Tidak. Artikel ini menghitung API bayar per token. Paket berlangganan punya batas dan aturan sendiri.
 
 ### Mana yang lebih penting, input atau output?
 
-Output 5 kali lebih mahal per token pada model di atas, tetapi agent multi-langkah membaca sangat banyak. Pada run Sonnet 20 langkah tanpa cache, input $1.19 dan output $0.10.
+Output 5 kali lebih mahal per token pada model di atas, tetapi agent multi-langkah membaca sangat banyak. Pada run Sonnet 20 langkah tanpa cache, input $1,19 dan output $0,10.
 
 ### Apakah caching membuat jawaban lebih buruk?
 

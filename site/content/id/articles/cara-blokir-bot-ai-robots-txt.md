@@ -1,6 +1,6 @@
 ---
 id: ai-crawlers
-title: Cara Blokir Bot AI di robots.txt, Tetap Muncul di AI
+title: Blokir Bot AI di robots.txt, Tetap di Pencarian AI
 description: Bot AI mana yang melatih dan mana yang mencari, robots.txt siap salin, serta cek Python, karena pustaka standar bisa menjawab beda antar versi.
 order: 201
 category: workflows
@@ -15,10 +15,11 @@ level: Pemula
 value: robots.txt yang memisahkan bot pelatihan dari bot pencarian, pencocok RFC 9309 yang bisa dijalankan, dan hasil terukur bahwa Python 3.9.6 dan 3.15.2 membaca berkas yang sama secara berbeda.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-08
+publish_at: 2026-12-08T03:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Bagaimana menjaga tulisan Anda agar tidak masuk data latih AI, tetapi tetap dikutip saat orang bertanya kepada ChatGPT atau Claude? Jawaban singkatnya: di `robots.txt`, **blokir bot pelatihan** (`GPTBot`, `ClaudeBot`, token `Google-Extended`) dan **biarkan bot pencarian** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Letakkan berkas ini di akar domain Anda:

@@ -15,10 +15,11 @@ level: 중급
 value: 외부 콘텐츠를 읽은 세션을 표시하는 방식의 실행 가능한 도구 게이트와 테스트, 그리고 자체 한계.
 format: explainer-deep
 opening: definition-contrast
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-09
+publish_at: 2026-12-09T00:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 프롬프트는 여러분이 AI에게 내리는 명령이에요. **프롬프트 인젝션**은 다른 사람이 AI가 읽는 텍스트를 통해 여러분의 AI에게 명령을 내리는 거예요. [OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)는 입력이 모델의 동작이나 출력을 의도치 않게 바꾸는 것으로 정의해요. 직접 만들 수 있는 가장 강한 방어는 위험한 작업에서 **모델에게 최종 결정권을 주지 않는** 거예요. 모델과 도구 사이에 코드 계층을 두세요.

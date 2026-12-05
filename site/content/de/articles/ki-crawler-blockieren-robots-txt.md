@@ -15,10 +15,11 @@ level: Einsteiger
 value: Eine robots.txt, die Trainings-Bots von Such-Bots trennt, ein lauffähiger Matcher nach RFC 9309 und ein gemessenes Ergebnis: Python 3.9.6 und 3.15.2 lesen dieselbe Datei unterschiedlich.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T09:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Wie hältst du deine Texte aus KI-Trainingsdaten heraus und wirst trotzdem zitiert, wenn jemand ChatGPT oder Claude fragt? Kurze Antwort: **Blockiere in der `robots.txt` die Trainings-Bots** (`GPTBot`, `ClaudeBot`, das Token `Google-Extended`) und **lass die Such-Bots in Ruhe** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Lege diese Datei ins Stammverzeichnis deiner Domain:
@@ -55,7 +56,7 @@ Die Tabelle fasst die Dokumentation der jeweiligen Firma zusammen, gelesen am 5.
 | `PerplexityBot` | [Perplexity](https://docs.perplexity.ai/guides/bots) | Suchergebnisse von Perplexity | Laut Anbieter nicht zum Training von Foundation-Modellen genutzt |
 | `Perplexity-User` | Perplexity | Abrufe, die ein Nutzer angefordert hat | Ignoriert robots.txt laut Anbieter im Allgemeinen |
 
-Die vom Nutzer ausgelösten Zeilen zeigen die Grenze: robots.txt garantiert nicht, dass nie eine Maschine eine Seite liest.
+Die Zeilen mit vom Nutzer ausgelösten Abrufen zeigen die Grenze: robots.txt garantiert nicht, dass nie eine Maschine eine Seite liest.
 
 ## Drei Dinge, die robots.txt nicht kann
 

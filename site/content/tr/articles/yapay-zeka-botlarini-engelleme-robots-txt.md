@@ -7,7 +7,7 @@ category: workflows
 tags: robots.txt|AI tarayıcıları|SEO
 tagkeys: robots-txt|ai-crawlers|seo
 flow: Hedefi seçin>Bot adlarına bakın>robots.txt yazın>Kontrolü çalıştırın>Sunucu günlüklerini okuyun
-glance: Eğitim=GPTBot, ClaudeBot|Arama=OAI-SearchBot, Claude-SearchBot|Şu değildir=güvenlik duvarı
+glance: Eğitim=GPTBot, ClaudeBot|Arama=OAI-SearchBot, Claude-SearchBot|Ne değildir=güvenlik önlemi
 anchors: AI botlarını engelleme|AI botları için robots.txt|GPTBot engelleme|llms.txt nedir
 sources: OpenAI: Overview of crawlers|https://developers.openai.com/api/docs/bots;;Anthropic: web crawling and how to block it|https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler;;Google: common crawlers|https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers;;Perplexity: crawlers|https://docs.perplexity.ai/guides/bots;;RFC 9309: Robots Exclusion Protocol|https://www.rfc-editor.org/rfc/rfc9309;;Python: urllib.robotparser|https://docs.python.org/3/library/urllib.robotparser.html;;Google: AI features and your website|https://developers.google.com/search/docs/appearance/ai-features;;The llms.txt proposal|https://llmstxt.org/
 related: safety, mcp, tokens
@@ -15,13 +15,14 @@ level: Başlangıç
 value: Eğitim botlarını arama botlarından ayıran bir robots.txt, çalıştırılabilir bir RFC 9309 eşleştiricisi ve ölçülmüş sonuç: Python 3.9.6 ile 3.15.2 aynı dosyayı farklı okuyor.
 format: mini-project
 opening: question
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T06:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
-Yazılarınızı AI eğitim verisinin dışında tutup insanlar ChatGPT ya da Claude'a sorduğunda yine de kaynak gösterilmek nasıl mümkün olur? Kısa cevap: `robots.txt` içinde **eğitim botlarını engelleyin** (`GPTBot`, `ClaudeBot`, `Google-Extended` belirteci) ve **arama botlarına dokunmayın** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Bu dosyayı alan adınızın kök dizinine koyun:
+Yazılarınızı AI eğitim verisinin dışında tutarken, insanlar ChatGPT ya da Claude'a soru sorduğunda yine de nasıl kaynak gösterilirsiniz? Kısa cevap: `robots.txt` içinde **eğitim botlarını engelleyin** (`GPTBot`, `ClaudeBot`, `Google-Extended` belirteci) ve **arama botlarına dokunmayın** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Bu dosyayı alan adınızın kök dizinine koyun:
 
 ```text
 # Training crawlers: blocked
@@ -46,7 +47,7 @@ Bu tablo, 5 Aralık 2026 tarihinde okunan şirket belgelerini özetler. Adlar ve
 | robots.txt adı | Şirket | Belgelenen amaç | Not |
 | --- | --- | --- | --- |
 | `GPTBot` | [OpenAI](https://developers.openai.com/api/docs/bots) | Eğitimde kullanılabilecek içerik | Arama botundan bağımsız ayarlanır |
-| `OAI-SearchBot` | OpenAI | Sayfaları ChatGPT aramasında göstermek | Çıkış yaparsanız arama yanıtlarından kalkarsınız; gezinme bağlantıları kalabilir |
+| `OAI-SearchBot` | OpenAI | Sayfaları ChatGPT aramasında göstermek | Hariç tutulmayı seçerseniz arama yanıtlarında yer almazsınız; gezinme bağlantıları kalabilir |
 | `ChatGPT-User` | OpenAI | Kullanıcının istediği getirmeler | robots.txt "may not apply" (uygulanmayabilir) |
 | `ClaudeBot` | [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) | Eğitime katkı sağlayabilecek içerik | `Crawl-delay` desteklenir |
 | `Claude-SearchBot` | Anthropic | Arama sonuçlarını iyileştirmek | Engellemek görünürlüğü azaltabilir |
@@ -146,13 +147,13 @@ Kolay yapılan bir hata: bir botun kendi grubu varsa **yalnızca** o grubu kulla
 
 [llms.txt](https://llmstxt.org/), Eylül 2024'te yayımlanan bir **öneridir**: genellikle site kökünde duran bir Markdown dosyası; zorunlu bir H1 başlık, ardından isteğe bağlı özet ve bağlantı listeleri içerir. Hiçbir şeyi engellemez.
 
-Google Arama için [resmi belgeler](https://developers.google.com/search/docs/appearance/ai-features) bu dosyaların kullanılmadığını, sıralamaya ne yarar ne zarar verdiğini söylüyor. Onu bir SEO hilesi değil, okumayı seçen araçlar için bir ek olarak görün.
+Google Arama için [resmi belgeler](https://developers.google.com/search/docs/appearance/ai-features) bu dosyaların kullanılmadığını, sıralamaya ne yararı ne de zararı olduğunu söylüyor. Onu bir SEO hilesi değil, okumayı seçen araçlar için bir ek olarak görün.
 
 ## Derine inin
 
 Yayına aldıktan sonra `https://example.com/robots.txt` adresini (kendi alan adınızla) açın ve sunucunun doğru metni döndürdüğünü doğrulayın. RFC 9309'a göre tarayıcılar, dosyaya ulaşılamaması dışında, önbellekteki kopyayı 24 saatten uzun kullanmamalıdır. OpenAI da arama değişikliklerinin yaklaşık 24 saat sürdüğünü belirtiyor.
 
-Sonra sunucu günlüklerinizi okuyun. User-agent dizesi taklit edilebilir; güvenlik duvarında filtreliyorsanız şirketlerin yayımladığı IP listeleriyle karşılaştırın (OpenAI ve Perplexity yayımlıyor). Anthropic, IP engellemenin çıkış tercihinizi güvenilir biçimde korumayabileceğini belirtiyor.
+Sonra sunucu günlüklerinizi okuyun. User-agent dizesi taklit edilebilir; güvenlik duvarında filtreliyorsanız şirketlerin yayımladığı IP listeleriyle karşılaştırın (OpenAI ve Perplexity yayımlıyor). Anthropic, IP engellemenin hariç tutulma tercihinizi güvenilir biçimde korumayabileceğini belirtiyor.
 
 İlgili okumalar: [yapay zekayı güvenli kullanmak](@guide:safety), [token nedir](@guide:tokens), [MCP nedir](@guide:mcp), AI gizlilik ayarları ve [AI halüsinasyonları](@guide:hallucination).
 

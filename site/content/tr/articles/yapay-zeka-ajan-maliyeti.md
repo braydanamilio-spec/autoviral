@@ -15,10 +15,11 @@ level: Orta düzey
 value: Adım sayısına göre çalıştırılabilir maliyet modeli, üç Claude modeli için önbellekli ve önbelleksiz tablo ve etkisine göre sıralanmış önlemler.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-08
+publish_at: 2026-12-08T06:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Claude Sonnet 5.5, milyon girdi tokenı başına 2 $, milyon çıktı tokenı başına 10 $ tutuyor ([fiyat sayfası](https://platform.claude.com/docs/en/about-claude/pricing), 5 Aralık 2026'da kontrol edildi). Ucuz görünüyor. Oysa aşağıdaki varsayımlarla 20 adımlık bir ajan çalıştırması **595.000 girdi tokenı** okuyor ve önbelleksiz yaklaşık **1,29 $**, önbellekli **0,29 $** tutuyor. Günde yüz çalıştırmada fark yaklaşık 100 $ oluyor.

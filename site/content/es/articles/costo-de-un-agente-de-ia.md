@@ -15,10 +15,11 @@ level: Intermediate
 value: Un modelo de costos ejecutable según el número de pasos, una tabla para tres modelos Claude con y sin caché y las palancas ordenadas por efecto.
 format: experiment
 opening: number-from-a-source
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2026-12-07
+publish_at: 2026-12-07T11:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Claude Sonnet 5.5 cuesta $2 por millón de tokens de entrada y $10 por millón de tokens de salida ([página de precios](https://platform.claude.com/docs/en/about-claude/pricing), consultada el 5 de diciembre de 2026). Suena barato. Sin embargo, una ejecución de agente de 20 pasos con los supuestos de abajo lee **595.000 tokens de entrada** y cuesta cerca de **$1,29** sin caché, o **$0,29** con ella. Con cien ejecuciones al día, la diferencia ronda los $100.
