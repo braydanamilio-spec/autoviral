@@ -1,6 +1,7 @@
 """Per-article cover art (16:9 SVG) built ONLY from the article's own text: its table, code block, process steps,
 takeaway bullets or FAQ. No stock images, no brand logos, no invented numbers. Used for guide cards and the article hero.
 The layout follows the article's front-matter `format`, so neighbouring cards do not share one template."""
+import unicodedata
 import html
 import re
 
@@ -26,7 +27,8 @@ CLUSTER = r"[A-Za-z0-9]+(?:[._'-][A-Za-z0-9]+)*|[\u0e40-\u0e44]?[\s\S][\u0e30-\u
 
 
 def _units(s):
-    return sum(1.75 if _wide(c) else 1.0 for c in s)
+    # non-spacing marks (Devanagari virama / Thai vowels above and below) take no width
+    return sum(0.0 if unicodedata.category(c) == "Mn" else 1.75 if _wide(c) else 1.0 for c in s)
 
 
 def fit(s, px, size, lines=1):
