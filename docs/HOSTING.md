@@ -16,3 +16,11 @@ Why Pages and not Workers static assets: the existing `CLOUDFLARE_API_TOKEN` alr
 
 ## Roll back
 Remove the custom domain from the Pages project and restore the old DNS record (Firebase target). Firebase keeps its last release as long as it is not disabled, so keep deploying to Firebase until a week of clean operation.
+
+## Preview comparison, 2026-12-05 (commit 0b941e94, aistepguide.pages.dev vs live)
+- `page-hashes.json`: 1,518 pages, all identical. All 1,518 sitemap URLs answer 200 on the preview.
+- CSP, Permissions-Policy, X-Frame-Options, HSTS identical on home, vi, th, apps hub and tools, robots, sitemap, Pagefind.
+- Differences: directory redirects are 308 (Firebase 301); preview sends `x-robots-tag: noindex` (intended); `/404.html` redirects to `/404`; live `robots.txt`, `sw.js`, `pagefind.js`, favicon carry a 4 h browser cache from the Cloudflare zone setting, which will still apply after cut-over (Caching > Browser Cache TTL > "Respect existing headers" restores the configured values, owner).
+- `/account/` is 404 on both today; on Pages its 404 gets the account CSP. Range requests return 200 (the build has no audio or video files).
+- Not checked: sign-in (needs the custom domain), `/admin/` behind Access on Pages (not uploaded).
+- Post-deploy audits (site-qa, lighthouse, apps-ui-sweep) are unchanged: their download volume was not measured, and stops counting against Firebase at cut-over.
