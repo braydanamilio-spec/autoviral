@@ -1,0 +1,255 @@
+{
+ "outro": {
+  "takeaway": "Ser vago es hacer que adivine.",
+  "action": "Di lector, formato y razón.",
+  "next": "Estafas con voz clonada"
+ },
+ "lang": "es",
+ "voice": "Monica",
+ "series": "IA PASO A PASO",
+ "ep": "EP 10",
+ "title": "¿Prompt vago? Suma 3 líneas",
+ "steps": [
+  "PROBLEMA",
+  "ENFOQUE",
+  "FORMA",
+  "ARREGLO"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 prompt vago:",
+    "¿puro adivinar?"
+   ],
+   "say": "1 prompt vago: ¿puro adivinar?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ADIVINA",
+   "sub": "cuando no lo dices",
+   "say": "Si no lo dices, el modelo adivina.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Solo: promociona la oferta. ¿Para quién? ¿Hasta cuándo?",
+   "sub": "Una ilustración",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "FALTAN DETALLES",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "promociona la oferta"
+     },
+     {
+      "out": "¿para quién? ¿hasta cuándo?"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "NUEVO",
+   "label": "trátalo como un novato brillante",
+   "sub": "De una guía oficial",
+   "say": "Trátalo como un novato brillante.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "¿UN COLEGA LO ENTENDERÍA?",
+   "sub": "Prueba de una línea",
+   "say": "¿Un colega lo entendería?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "3–5",
+   "label": "ejemplos recomendados",
+   "sub": "Relevantes y variados",
+   "say": "Agrega de 3 a 5 ejemplos variados.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Las etiquetas separan instrucciones y datos, y se mezclan menos.",
+   "sub": "Copia esta forma",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "SEPARA CON ETIQUETAS",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "<instructions> … </instructions>"
+     },
+     {
+      "out": "<input> … </input>"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "30%",
+   "label": "mejora máxima, pregunta al final",
+   "sub": "Cifra del proveedor, textos largos",
+   "say": "Texto largo: pregunta al final. Según ellos, hasta 30 por ciento mejor.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LÍNEAS MÁS",
+   "items": [
+    "¿Quién lo lee?",
+    "¿Qué formato?",
+    "¿Para qué?"
+   ],
+   "sub": "Línea 1",
+   "say": "Uno: ¿quién leerá el resultado?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "La trampa: no se puede medir \"hazlo bien\".",
+   "sub": "Una ilustración",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "VAGO O MEDIBLE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "hazlo bien"
+     },
+     {
+      "cmd": "3 frases, tono amable"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LÍNEAS MÁS",
+   "items": [
+    "¿Quién lo lee?",
+    "¿Qué formato?",
+    "¿Para qué?"
+   ],
+   "sub": "Línea 2",
+   "say": "Dos: ¿qué formato necesitas?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LÍNEAS MÁS",
+   "items": [
+    "¿Quién lo lee?",
+    "¿Qué formato?",
+    "¿Para qué?"
+   ],
+   "sub": "Línea 3",
+   "say": "Tres: ¿para qué lo necesitas?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Prueba 5 entradas. No confíes en una respuesta con suerte.",
+   "sub": "Una prueba supuesta",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "caption": "PRUEBA 5 ENTRADAS",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "5 entradas × 2 versiones = 10"
+     },
+     {
+      "out": "califica cada ejecución"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMEN",
+   "items": [
+    "Dilo, que no adivine",
+    "Da ejemplos variados",
+    "Prueba antes de confiar"
+   ],
+   "sub": "Resumen",
+   "say": "En breve: dilo, muestra ejemplos y prueba.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "PRUEBA ESTO",
+   "hint": "Di lector, formato y razón",
+   "sub": "Sigue: voces clonadas",
+   "say": "Un prompt vago obliga a adivinar. Prueba: suma esas 3 líneas.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "La narración de este video es una voz generada por IA y las imágenes se crean con código; los datos se comprobaron en las fuentes enlazadas. Las cifras supuestas son ilustrativas. Ningún hablante nativo ha revisado todavía esta traducción.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Claridad; prueba del colega; razones; 3 a 5 ejemplos; etiquetas XML; rol; datos largos primero, hasta 30%; citar fragmentos; cadena de autocorrección; lenguaje más suave"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Crear evaluaciones de prompts; revisar antes de cambiar; fijar versiones específicas del modelo"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "El rendimiento suele ser mayor con la información al principio o al final del contexto (2023)"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

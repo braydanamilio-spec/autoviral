@@ -1,0 +1,769 @@
+{
+ "outro": {
+  "takeaway": "Diga a tarefa, o motivo e o formato.",
+  "action": "Teste seu prompt em 5 entradas.",
+  "next": "Golpes com voz clonada"
+ },
+ "lang": "pt-BR",
+ "tts": "auto",
+ "series": "IA PASSO A PASSO",
+ "ep": "LONGO 9",
+ "title": "Prompts que funcionam: um esqueleto e um teste",
+ "thumb": {
+  "line1": "PROMPT:",
+  "line2": "POR QUE FALHA?",
+  "badge": "?",
+  "tag": "ESCREVA E TESTE"
+ },
+ "chapters": [
+  {
+   "title": "Introdução",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "1 prompt vago, 3 reescritas, ainda errado? No fim, você terá um esqueleto de prompt e um jeito de testá-lo.",
+     "lines": [
+      "1 PROMPT VAGO",
+      "3 VERSÕES, AINDA ERRADO?"
+     ],
+     "tag": "PROMPTS QUE DÁ PARA TESTAR",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Uma ilustração. O prompt vago só diz: escreva sobre nossa promoção. O claro informa o leitor, o tamanho, o tom e a ação.",
+     "title": "VAGO OU CLARO",
+     "left": {
+      "title": "Vago",
+      "items": [
+       "Escreva sobre a promoção",
+       "O modelo precisa adivinhar"
+      ]
+     },
+     "right": {
+      "title": "Claro",
+      "items": [
+       "Leitor: antigos clientes",
+       "3 frases, tom amigável",
+       "Peça para clicar"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "vago",
+      "claro"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "Diga o que você quer",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "O guia de uma criadora de modelos diz: trate o modelo como um funcionário novo e brilhante, que ainda não conhece suas normas.",
+     "tag": "DO GUIA OFICIAL",
+     "text": "Brilhante, mas novo: não conhece suas normas.",
+     "beats": [
+      "funcionário",
+      "normas"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "stat",
+     "say": "O teste deles é simples. Mostre o prompt a 1 colega com pouco contexto. Se ele ficar confuso, o modelo também ficará.",
+     "value": "1 COLEGA",
+     "label": "ele consegue seguir? então envie",
+     "beats": [
+      "1",
+      "confuso"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "O que é ser específico? Diga o formato de saída, diga os limites e numere os passos quando a ordem ou a completude importam.",
+     "title": "SER ESPECÍFICO É",
+     "items": [
+      "O formato de saída",
+      "Os limites",
+      "Passos numerados",
+      "Quando a ordem importa"
+     ],
+     "beats": [
+      "formato",
+      "limites",
+      "numere"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Se quiser mais, peça. O guia compara pedir um dashboard com pedir o máximo possível de recursos e interações relevantes.",
+     "title": "PEÇA MAIS",
+     "left": {
+      "title": "Curto",
+      "items": [
+       "Crie um dashboard de análise"
+      ]
+     },
+     "right": {
+      "title": "Mais completo",
+      "items": [
+       "Crie o dashboard",
+       "Muitos recursos relevantes",
+       "Vá além do básico"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "dashboard",
+      "recursos"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Dê o motivo, não só a regra. Em vez de proibir reticências, diga que a resposta será lida em voz alta por um sintetizador de voz.",
+     "title": "DÊ O MOTIVO",
+     "left": {
+      "title": "Só a regra",
+      "items": [
+       "NUNCA use reticências"
+      ]
+     },
+     "right": {
+      "title": "Com o motivo",
+      "items": [
+       "Será lido em voz alta",
+       "Reticências não têm som"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "regra",
+      "sintetizador"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "Diga o que fazer, não o que evitar. Em vez de proibir markdown, peça parágrafos em prosa corrida e fluida.",
+     "tag": "DIGA O QUE FAZER",
+     "text": "Escreva em parágrafos de prosa fluida.",
+     "beats": [
+      "Em vez",
+      "prosa"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Uma ilustração para 1 e-mail de desculpas. Diga quem recebe, o que aconteceu, o que você oferece e que são no máximo 5 frases.",
+     "title": "A REESCRITA",
+     "nodes": [
+      "Leitor",
+      "Fato",
+      "Oferta",
+      "Tamanho"
+     ],
+     "caption": "Detalhes inventados, só como exemplo",
+     "beats": [
+      "quem",
+      "aconteceu",
+      "oferece",
+      "5"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Leitor: cliente, pedido atrasado"
+       },
+       {
+        "out": "Fato: 3 dias de atraso"
+       },
+       {
+        "out": "Oferta: frete grátis na próxima"
+       },
+       {
+        "out": "Máx. 5 frases, sinceras"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "Exemplos e estrutura",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "Exemplos são uma das formas mais confiáveis de direcionar a saída. O guia sugere incluir de 3 a 5 deles.",
+     "value": "3 A 5",
+     "label": "exemplos recomendados pelo guia",
+     "beats": [
+      "Exemplos",
+      "3"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "Bons exemplos são relevantes para a tarefa real, diversos o bastante para cobrir casos extremos e separados para não se misturarem às instruções.",
+     "title": "BONS EXEMPLOS",
+     "items": [
+      "Relevantes",
+      "Diversos, com casos extremos",
+      "Delimitados por tags"
+     ],
+     "beats": [
+      "relevantes",
+      "diversos",
+      "separados"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Uma armadilha comum: todos os exemplos se parecem. O modelo pode captar padrões que você nunca quis, como o tamanho ou a frase de abertura.",
+     "title": "A ARMADILHA DOS EXEMPLOS",
+     "left": {
+      "title": "3 quase iguais",
+      "items": [
+       "Mesmo tamanho",
+       "Mesma abertura"
+      ]
+     },
+     "right": {
+      "title": "3 variados",
+      "items": [
+       "Um caso normal",
+       "Um caso difícil",
+       "Dados faltando"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "parecem",
+      "abertura"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Use tags para separar as partes. Instruções em uma tag, contexto em outra, entrada em uma terceira. Dê nomes claros e consistentes.",
+     "title": "ESQUELETO DO PROMPT",
+     "nodes": [
+      "Instruções",
+      "Contexto",
+      "Entrada"
+     ],
+     "caption": "Copie o esqueleto e preencha",
+     "beats": [
+      "tags",
+      "contexto",
+      "entrada"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "<instructions> … </instructions>"
+       },
+       {
+        "out": "<context> … </context>"
+       },
+       {
+        "out": "<examples> … </examples>"
+       },
+       {
+        "out": "<input> seus dados </input>"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "Até 1 frase definindo um papel faz diferença. O exemplo do guia: você é um assistente de programação especializado em Python.",
+     "tag": "DÊ UM PAPEL",
+     "text": "Você é um assistente de código especializado em Python.",
+     "beats": [
+      "papel",
+      "Python"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "flow",
+     "say": "Quando a saída vier errada, não basta empilhar palavras. Descubra o que falta: a tarefa, o contexto ou um exemplo. Conserte essa parte.",
+     "title": "ACHE A LACUNA",
+     "nodes": [
+      "Tarefa confusa?",
+      "Falta contexto?",
+      "Falta exemplo?"
+     ],
+     "caption": "Nossa própria lista de checagem",
+     "beats": [
+      "tarefa",
+      "contexto",
+      "exemplo"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Mude 1 coisa por vez. Se você editar papel, exemplos e formato juntos, não dá para saber qual mudança ajudou.",
+     "title": "UMA MUDANÇA POR VEZ",
+     "left": {
+      "title": "Tudo de uma vez",
+      "items": [
+       "Papel",
+       "Exemplos",
+       "Formato",
+       "Causa desconhecida"
+      ]
+     },
+     "right": {
+      "title": "Uma mudança",
+      "items": [
+       "Rode as mesmas entradas",
+       "Compare com o anterior"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "juntos",
+      "ajudou"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    }
+   ]
+  },
+  {
+   "title": "Indo além: documentos longos",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Para entradas longas, de uns 20 mil tokens para cima, coloque os documentos no topo e sua pergunta e instruções depois deles.",
+     "title": "ORDEM PARA TEXTO LONGO",
+     "nodes": [
+      "Documentos longos",
+      "Instruções, exemplos",
+      "Pergunta no fim"
+     ],
+     "caption": "A partir de uns 20.000 tokens",
+     "beats": [
+      "topo",
+      "pergunta",
+      "depois"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "A fornecedora diz que a pergunta no fim pode melhorar a qualidade em até 30 por cento nos testes dela. É um número da própria empresa.",
+     "value": "ATÉ 30%",
+     "label": "dado do fornecedor, não independente",
+     "beats": [
+      "30",
+      "própria"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Um estudo separado, de 2023, viu que os modelos costumam ir melhor quando a informação necessária está no início ou no fim do contexto.",
+     "tag": "UM ESTUDO DE 2023",
+     "text": "Início e fim são mais bem usados que o meio.",
+     "beats": [
+      "início",
+      "fim"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Esse estudo mediu os modelos daquela época. Não trate isso como lei para todo modelo de hoje. Teste na sua própria tarefa.",
+     "title": "LIMITES DOS DADOS",
+     "left": {
+      "title": "Não presuma",
+      "items": [
+       "Todo modelo age assim",
+       "Vale para sempre"
+      ]
+     },
+     "right": {
+      "title": "Faça isto",
+      "items": [
+       "Teste as duas ordens",
+       "Compare em tarefas reais"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "modelos",
+      "Teste"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Outra dica: peça ao modelo que primeiro cite os trechos relevantes e só depois responda. Isso ajuda a focar e ignorar o resto do documento.",
+     "title": "CITE PRIMEIRO",
+     "nodes": [
+      "Citar",
+      "Usar as citações",
+      "Responder"
+     ],
+     "caption": "Confira as citações no original",
+     "beats": [
+      "cite",
+      "responda"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. Cite os trechos relevantes"
+       },
+       {
+        "out": "   <quotes> … </quotes>"
+       },
+       {
+        "out": "2. Responda com base neles"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Teste antes de confiar",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Uma segunda fornecedora aconselha criar testes que medem o comportamento do prompt e checar antes de mudar um prompt em produção.",
+     "title": "PROMPT É COMO CÓDIGO",
+     "items": [
+      "Salve entradas de teste",
+      "Meça os resultados",
+      "Confira antes de mudar",
+      "Guarde a versão antiga"
+     ],
+     "beats": [
+      "testes",
+      "medem",
+      "mudar"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "v": "stat",
+     "say": "Um exemplo suposto: 5 entradas vezes 2 versões de prompt são 10 execuções. Dá para fazer hoje e basta para ver diferenças grosseiras.",
+     "value": "5 × 2 = 10",
+     "label": "suposto: execuções por comparação",
+     "beats": [
+      "5",
+      "2",
+      "10"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "v": "points",
+     "say": "Avalie cada execução com 4 perguntas, como exemplo: tarefa certa, formato certo, nada inventado e o tamanho que você pediu.",
+     "title": "PLACAR DE 4 PERGUNTAS",
+     "items": [
+      "Tarefa certa?",
+      "Formato certo?",
+      "Algo inventado?",
+      "Tamanho certo?"
+     ],
+     "beats": [
+      "tarefa",
+      "formato",
+      "inventado",
+      "tamanho"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Um placar ilustrativo. A versão A passa em 12 de 20 checagens, a versão B em 17 de 20. Escolha a B, mas leia as 3 em que ela falhou.",
+     "title": "COMPARE VERSÕES",
+     "nodes": [
+      "5 entradas",
+      "4 checagens",
+      "20 resultados"
+     ],
+     "caption": "Números inventados, não é medição",
+     "beats": [
+      "12",
+      "17",
+      "3"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A: 12/20 aprovadas"
+       },
+       {
+        "out": "B: 17/20 aprovadas"
+       },
+       {
+        "out": "Revise as 3 falhas de B"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "A mesma fornecedora recomenda fixar uma versão específica do modelo em produção. Quando o modelo mudar, teste o prompt antigo de novo.",
+     "tag": "FIXE A VERSÃO",
+     "text": "Modelo novo? Teste o prompt de novo.",
+     "beats": [
+      "fixar",
+      "mudar"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Escolha as 5 entradas com cuidado: 2 casos normais, 1 muito longo, 1 com informação faltando e 1 fora do assunto de propósito.",
+     "title": "5 ENTRADAS PARA GUARDAR",
+     "nodes": [
+      "2 normais",
+      "1 longa",
+      "1 incompleta",
+      "1 fora do tema"
+     ],
+     "caption": "Uma sugestão, adapte",
+     "beats": [
+      "normais",
+      "longo",
+      "faltando",
+      "fora"
+     ],
+     "term": {
+      "title": "ilustração",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1–2: casos normais"
+       },
+       {
+        "out": "3: muito longa"
+       },
+       {
+        "out": "4: faltam dados"
+       },
+       {
+        "out": "5: fora do assunto"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "O primeiro guia também diz que a autochecagem pega erros em matemática e código. Mas alguns modelos mais novos já verificam, e pedir de novo só custa mais.",
+     "title": "AUTOCHECAGEM: QUANDO",
+     "left": {
+      "title": "Vale tentar",
+      "items": [
+       "Matemática",
+       "Código",
+       "Verificar por critérios"
+      ]
+     },
+     "right": {
+      "title": "Atenção",
+      "items": [
+       "O modelo já checa",
+       "Mais demora",
+       "Meça antes de manter"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "matemática",
+      "verificam"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Quando corrigir de outro jeito",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Para autocorreção, uma cadeia comum é: escrever um rascunho, pedir que o modelo o revise por critérios e então refinar com essa revisão.",
+     "title": "RASCUNHO → REVISÃO → AJUSTE",
+     "nodes": [
+      "Escreva um rascunho",
+      "Revise por critérios",
+      "Refine"
+     ],
+     "caption": "Etapas separadas dão para inspecionar",
+     "beats": [
+      "rascunho",
+      "revise",
+      "refinar"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "Não grite em maiúsculas. O guia observa que alguns modelos mais novos podem reagir demais a palavras agressivas. Escreva normalmente.",
+     "title": "BAIXE O TOM",
+     "left": {
+      "title": "Duro demais",
+      "items": [
+       "CRÍTICO: OBRIGATÓRIO",
+       "Pode disparar demais"
+      ]
+     },
+     "right": {
+      "title": "Normal",
+      "items": [
+       "Use esta ferramenta quando…",
+       "Uma condição clara"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "maiúsculas",
+      "normalmente"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "Redação não resolve tudo. Faltam dados? Forneça o documento. Precisa de conta exata? Use uma ferramenta. Risco alto? Uma pessoa confere.",
+     "title": "QUANDO PALAVRAS NÃO BASTAM",
+     "items": [
+      "Sem dados: dê documentos",
+      "Conta exata: ferramenta",
+      "Risco alto: revisão humana"
+     ],
+     "beats": [
+      "dados",
+      "ferramenta",
+      "pessoa"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Mantenha um pequeno registro do seu prompt. Cada linha tem a data, a mudança, a nota e o que ainda falha. Na próxima vez, você não vai chutar.",
+     "title": "DIÁRIO DO PROMPT",
+     "items": [
+      "Data",
+      "Mudança",
+      "Nota",
+      "Ainda falha"
+     ],
+     "beats": [
+      "data",
+      "mudança",
+      "nota",
+      "falha"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    }
+   ]
+  },
+  {
+   "title": "Resumo",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Para resumir. Diga a tarefa e o motivo. Dê exemplos variados e separe as partes com tags. Depois teste nas mesmas entradas.",
+     "title": "RESUMO",
+     "nodes": [
+      "Tarefa + motivo",
+      "Exemplos + tags",
+      "Testar e pontuar"
+     ],
+     "caption": "Clareza primeiro, truques depois",
+     "beats": [
+      "tarefa",
+      "exemplos",
+      "teste"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "E aquele 1 prompt vago, tem conserto? Tente agora: reescreva com leitor, formato e motivo, e rode em 5 entradas.",
+     "title": "TENTE AGORA",
+     "items": [
+      "Diga quem lê",
+      "Diga o formato",
+      "Dê o motivo",
+      "Teste 5 entradas"
+     ],
+     "beats": [
+      "leitor",
+      "formato",
+      "motivo",
+      "5"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores supostos são ilustrativos. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Clareza; teste do colega; motivos; 3 a 5 exemplos; tags XML; papel; dados longos primeiro, até 30%; citar trechos; cadeia de autocorreção; linguagem mais suave"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Criar avaliações de prompt; conferir antes de mudar; fixar versões específicas do modelo"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "O desempenho costuma ser maior com a informação no início ou no fim do contexto (2023)"
+  }
+ ],
+ "native_review": false
+}

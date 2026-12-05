@@ -1,0 +1,255 @@
+{
+ "outro": {
+  "takeaway": "Vago é o mesmo que chutar.",
+  "action": "Diga leitor, formato e motivo.",
+  "next": "Golpes com voz clonada"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 10",
+ "title": "Prompt vago? Some 3 linhas",
+ "steps": [
+  "PROBLEMA",
+  "MENTE",
+  "FORMA",
+  "SOLUÇÃO"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 prompt vago:",
+    "puro chute?"
+   ],
+   "say": "1 prompt vago: puro chute?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CHUTE",
+   "sub": "quando você não diz",
+   "say": "Se você não diz, o modelo adivinha.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Só: divulgue a promoção. Para quem? Até quando?",
+   "sub": "Uma ilustração",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "FALTAM DETALHES",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "divulgue a promoção"
+     },
+     {
+      "out": "para quem? até quando?"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "NOVO",
+   "label": "trate como um novato brilhante",
+   "sub": "De um guia oficial",
+   "say": "Trate-o como um novato brilhante.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "UM COLEGA ENTENDERIA?",
+   "sub": "Teste de uma linha",
+   "say": "Um colega entenderia isso?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "3–5",
+   "label": "exemplos recomendados",
+   "sub": "Relevantes e variados",
+   "say": "Dê de 3 a 5 exemplos variados.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tags separam instruções de dados e evitam mistura.",
+   "sub": "Copie este formato",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "SEPARE COM TAGS",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "<instructions> … </instructions>"
+     },
+     {
+      "out": "<input> … </input>"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "30%",
+   "label": "ganho máximo, pergunta no fim",
+   "sub": "Dado do fornecedor, textos longos",
+   "say": "Texto longo: pergunte no fim. Segundo eles, até 30 por cento melhor.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LINHAS A MAIS",
+   "items": [
+    "Quem vai ler?",
+    "Qual formato?",
+    "Para quê?"
+   ],
+   "sub": "Linha 1",
+   "say": "Um: quem vai ler o resultado?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "A armadilha: não dá para medir \"capricha\".",
+   "sub": "Uma ilustração",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "VAGO OU MENSURÁVEL",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "capricha aí"
+     },
+     {
+      "cmd": "3 frases, tom amigável"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LINHAS A MAIS",
+   "items": [
+    "Quem vai ler?",
+    "Qual formato?",
+    "Para quê?"
+   ],
+   "sub": "Linha 2",
+   "say": "Dois: que formato você precisa?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LINHAS A MAIS",
+   "items": [
+    "Quem vai ler?",
+    "Qual formato?",
+    "Para quê?"
+   ],
+   "sub": "Linha 3",
+   "say": "Três: para que você precisa disso?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Teste 5 entradas. Não confie numa resposta de sorte.",
+   "sub": "Um teste suposto",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "caption": "TESTE 5 ENTRADAS",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "5 entradas × 2 versões = 10"
+     },
+     {
+      "out": "avalie cada execução"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Diga, não deixe adivinhar",
+    "Dê exemplos variados",
+    "Teste antes de confiar"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: diga, mostre exemplos e teste.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TENTE ISTO",
+   "hint": "Diga leitor, formato e motivo",
+   "sub": "Próximo: voz clonada",
+   "say": "Prompt vago é chute. Tente: acrescente essas 3 linhas.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores supostos são ilustrativos. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Clareza; teste do colega; motivos; 3 a 5 exemplos; tags XML; papel; dados longos primeiro, até 30%; citar trechos; cadeia de autocorreção; linguagem mais suave"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Criar avaliações de prompt; conferir antes de mudar; fixar versões específicas do modelo"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "O desempenho costuma ser maior com a informação no início ou no fim do contexto (2023)"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
