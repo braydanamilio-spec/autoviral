@@ -12,7 +12,9 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   deployed:
-    # site-deploy also succeeds when there was nothing to publish; only audit after a real deploy
+    # site-deploy also succeeds when there was nothing to publish; only audit after a real deploy.
+    # After a red / cancelled deploy every job is skipped, so the run shows "skipped", not a green that audited nothing.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: { actions: read }
@@ -27,6 +29,7 @@ jobs:
             echo "$names" | grep -qx deployed || go=false
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
+          [ "$go" = true ] || echo "::notice title=not audited::site-deploy published nothing; the audit jobs are skipped"
   sweep:
     needs: deployed
     if: needs.deployed.outputs.go == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')

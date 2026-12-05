@@ -130,7 +130,7 @@ def pages_for(root_dir, lang):
     g, r = first_child(pre + "/guides/"), first_child(pre + "/resources/")
     p.append(("guide", g or (pre + "/guides/ai-agents-explained/" if lang == "en" else None)))
     p.append(("resource", r))
-    if lang == "en": p.append(("admin-login", "/admin/login.html"))
+    if lang == "en": p.append(("admin-login", "/admin/"))   # the real sign-in screen; /admin/login.html is only a meta-refresh to it
     return [(k, v) for k, v in p if v and (not root_dir or os.path.exists(os.path.join(root_dir, v.strip("/"), "index.html")) or os.path.exists(os.path.join(root_dir, v.strip("/"))))]
 
 
