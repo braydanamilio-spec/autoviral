@@ -15,6 +15,12 @@
 
 Rules: add a test in `tests/` when fixing a bug found by QA; keep the secret regex in `scripts/sync.sh`, `scripts/make-public.sh`, `tests/scan_secrets.sh` identical. Findings and status: `docs/QA-FINDINGS.md`.
 
+## Before pushing
+`bash tests/prepush.sh` (seconds): workflow lint, JSON, JS/shell syntax, secret scan, SEO gate if articles changed, `render.py --check` for changed render scripts.
+
+## Deploy gate (site-deploy)
+One build (SEO audit, internal links) → `seo-gate`, `article-qa`, `lang-mix`, `ui-overlap` on that artifact → deploy only when all are green. This also applies to the 3-hourly publishing runs. Emergency: run `site-deploy` manually with `skip_gates=true` (SEO audit and links still block). External links warn only on this path. After a real deploy, `lighthouse` (1/3 of URLs) and `site-qa` (en, vi, ar, Chromium) run as smoke; their nightly runs are the full sets.
+
 ## Content value rubric (docs/CONTENT-STANDARD.md §3)
 Score 0-2 each: New value · Depth for experts · Clarity for beginners · Verifiable sources · Original (not copied) · Actionable · Honest/limits. Publish only if total >= 11/14 and no 0 on Verifiable or Original. Reviewers (blog, video scripts, tools) apply it by sampling; the mechanical part runs in `content-lint`.
 
