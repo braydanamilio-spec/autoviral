@@ -22,7 +22,7 @@ K.models().then(function(d){D=d;K.fillModels(mdl,d.models,d.providers);
  var s=K.state.get();mdl.value=s.m||'claude-sonnet-5-5';if(s.o)outT.value=s.o;if(s.r)req.value=s.r;if(s.x)ex.value=s.x;ta.value=s.t||K.t(K.lang==='en'?'pre1_text':'pre2_text');
  var a=$('#srcLink');if(a)a.parentNode.removeChild(a);K.ovPanel($('#upd').parentNode,d.models);run()});
 window.addEventListener('apps:ov',run);
-var runD=K.debounce(run,80);[ta,mdl,outT,req,ex].forEach(function(el){el.addEventListener('input',runD)});
+var runD=K.debounce(run,80);[ta,mdl,outT,req,ex].forEach(function(el){el.addEventListener('input',function(e){if(e.isTrusted===false)run();else runD()})/* a loaded file updates at once */});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pre]');if(b){var pn=b.getAttribute('data-pre');ta.value=K.t('pre'+pn+'_text');if(pn==='4'){outT.value=600;req.value=25}run()}
  if(e.target.closest('[data-clear]')){ta.value='';run();ta.focus()}});
 $('#cpy').addEventListener('click',function(){K.copy(report(),this)});

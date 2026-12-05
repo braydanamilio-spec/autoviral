@@ -45,6 +45,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports.Thumb=T;
 if(typeof document==='undefined')return;
 
 /* ---- page ---- */
+/* before any early return: the unsupported state still shows where the limit comes from */
+if(YT)AppKit.fresh(document.getElementById('limFresh'),{label:YT.n,date:YT.verified,src:[[YT.src]]});
 var K=AppKit,$=K.$,cv=$('#cv'),st=$('#st'),out=$('#out'),sel=$('#sel'),LS='apps:thumbnail-maker',
  FONTS={sans:[900,'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif'],condensed:[700,'"Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",sans-serif-condensed,sans-serif'],serif:[700,'Georgia,"Times New Roman","Noto Serif",serif'],rounded:[800,'ui-rounded,"Arial Rounded MT Bold","Varela Round",system-ui,sans-serif'],mono:[700,'ui-monospace,Menlo,Consolas,monospace']},
  EXAMPLE='example-background.png',seg=null,clean=document.createElement('canvas'),layers=[],cur=-1,bg={img:null},urls=[],mode='yt';
@@ -160,6 +162,5 @@ el('png').addEventListener('click',function(){var b=el('png');b.disabled=true;cl
    link(j.blob,'jpg');st.textContent=K.t('big_png',{s:mb(p.size),j:mb(j.blob.size)})})})
  .catch(function(){st.textContent=K.t('err_export')}).then(function(){b.disabled=false;if(K.snap)K.snap(clean.width+' × '+clean.height)})});
 
-K.data('platform-limits').then(function(d){var l=d.limits[0];K.fresh(document.getElementById('limFresh'),{label:l.n,date:l.verified,src:[[l.src]]})});
 applyPreset();
 })();
