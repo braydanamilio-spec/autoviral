@@ -35,6 +35,11 @@ rad.items.unshift({id:'s-x',type:'news',title:'<img src=x onerror=1>',url:'javas
 window.RADAR.d=rad;window.RADAR.sel='s-x';
 for(const lang of ['vi','en']){window.LANG=lang;const h=window.VIEWS.radar();assert(!h.includes('<img src=x')&&!h.includes('href="javascript'),'unescaped');assert(!h.includes('data-rdmake'),'single source must not draft');assert(!/>undefined<|NaN%/.test(h))}
 const repo=rad.items.find(x=>x.type==='repo');if(repo){window.RADAR.sel=repo.id;assert(window.VIEWS.radar().includes('data-rdmake="article"'));assert(window.draftCmd(repo,'article').includes('story_id='+repo.id+' -f kinds=article'));window.RADAR.type='repo';assert(window.radarRows().every(x=>x.type==='repo'))}
+/* language mixing: the English UI shows no Vietnamese (content titles/channel names excluded: no content loaded here) */
+window.REVIEW4.vid=[];S.vid=[];window.RADAR.d={items:[],channels:[]};
+const VI=/[ăắằẳẵặâấầẩẫậđêếềểễệôốồổỗộơớờởỡợưứừửữựảạẻẽẹỉĩịỏọủũụỳỷỹỵ]|>\s*Xem\b/i;
+window.LANG='en';for(const p of PAGES){const h=window.VIEWS[p]().replace(/<(script|style)[\s\S]*?<\/\1>/g,'');const bad=(h.match(/>[^<>]+<|(?:title|placeholder|aria-label)="[^"]+"/g)||[]).filter(x=>VI.test(x));assert.deepStrictEqual(bad,[],p+' (en) shows Vietnamese')}
+for(const f of fs.readdirSync(path.join(D,'src'))){if(f==='i18n.js'||!f.endsWith('.js'))continue;const code=fs.readFileSync(path.join(D,'src',f),'utf8').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/[^\/\n]+\/\.test\(/g,'re(') /* header-matching regexes read Vietnamese CSVs on purpose */;const bad=(code.match(/'(?:[^'\\\n]|\\.)*'/g)||[]).filter(x=>VI.test(x)||/\bXem\b/.test(x));assert.deepStrictEqual(bad,[],'hard-coded Vietnamese in '+f+': use t()')}
 (async()=>{
  await assert.rejects(window.patchVideo(S.vid[1],{stage:'scheduled',scheduled_at:'2027-01-01T00:00:00Z'}),'failed QC must not schedule');
  await assert.rejects(window.patchVideo(S.vid[0],{stage:'published'}));

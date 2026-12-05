@@ -32,20 +32,20 @@ function services(){var M=window.MET||{},q=M.quota||{},sy=M.system||{},w=M.web||
  var pubMB=b.public_bytes!=null?b.public_bytes/1048576:null,budMB=b.budget_mb||null,gateMB=b.public_bytes!=null?b.public_bytes/1e6:null,repoMB=gl.size_kb!=null?gl.size_kb/1024:(sy.repo&&sy.repo.size_kb!=null?sy.repo.size_kb/1024:null);
  var webDay=(w.daily||[]).slice(-1)[0],estMB=webDay&&b.avg_page_kb?Math.round((+webDay.views||0)*b.avg_page_kb/1024):null;
  var S=[
-  {id:'hosting',ic:'server',name:'Firebase Hosting (Spark)',free:'10 GB storage · 360 MB/day transfer (~10 GB/month)',console:'https://console.firebase.google.com/project/autoviral-studio-qk/hosting/usage',up:'https://firebase.google.com/pricing',plan:'Blaze (pay as you go): $0.026/GB storage, $0.15/GB transfer above the free quota',
-   ms:[m('fh.store','Storage (deployed site)',10240,'MB',pubMB),m('fh.xfer','Transfer today (Cloudflare serves most)',360,'MB',estMB,'estimate')]},
-  {id:'firestore',ic:'database',name:'Firestore (Spark)',free:'50,000 reads · 20,000 writes · 20,000 deletes per day · 1 GiB stored',console:'https://console.firebase.google.com/project/autoviral-studio-qk/firestore/usage',up:'https://firebase.google.com/pricing',plan:'Blaze: $0.06 / 100k reads above the free quota',
-   ms:[m('fs.r','Reads today (whole project)',50000,'',null),m('fs.w','Writes today (whole project)',20000,'',null),m('fs.dr','Reads by this dashboard today',50000,'',window.counter?window.counter('r'):null,'estimate')]},
-  {id:'github',ic:'github',name:'GitHub Actions + repo',free:'Public repo: Actions minutes are free and unlimited; repo should stay under 1 GB (hard limit 5 GB), release files < 2 GB each',console:'https://github.com/'+GHR+'/actions',up:'https://github.com/pricing',plan:'Keep the repo public (free minutes); move large media to Releases',
-   ms:[m('gh.size','Repository size',1024,'MB',repoMB),m('gh.runs','Workflow runs (24 h)',null,'',gl.runs!=null?gl.runs:(sy.ci?+sy.ci.runs_24h:null))]},
-  {id:'youtube',ic:'youtube',name:'YouTube Data API',free:'10,000 units/day per project (upload = 1,600 units)',console:'https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas',up:'https://support.google.com/youtube/contact/yt_api_form',plan:'Quota extension form (free, needs an audit)',
-   blocked:q.youtube_api&&q.youtube_api.status==='suspended'?(q.youtube_api.note||'suspended'):null,ms:[m('yt.units','Units used today',10000,'',null)]},
-  {id:'elevenlabs',ic:'mic',name:'ElevenLabs',free:'10,000 characters/month (free plan); pipeline budget EL_MONTHLY_BUDGET = 9,000',console:'https://elevenlabs.io/app/usage',up:'https://elevenlabs.io/pricing',plan:'Starter $5/month: 30,000 characters',
-   ms:[m('el.chars','Characters this month',10000,'',q.elevenlabs&&q.elevenlabs.used!=null?+q.elevenlabs.used:null)]},
-  {id:'cloudflare',ic:'cloud',name:'Cloudflare (Free)',free:'CDN bandwidth unmetered · Workers 100,000 requests/day · Web Analytics free',console:'https://dash.cloudflare.com/',up:'https://www.cloudflare.com/plans/',plan:'Workers Paid $5/month: 10 M requests',
-   ms:[m('cf.wk','Workers requests today (contact API)',100000,'',null)]},
-  {id:'budget',ic:'package',name:'CI size budget (site)',free:budMB?'Deployed site must stay under '+budMB+' MB (CI gate: tests/check_budget.py)':'Deployed site has a CI size limit (tests/check_budget.py); the number appears once build-stats.json loads',console:'https://github.com/'+GHR+'/actions/workflows/site-deploy.yml',up:'https://github.com/'+GHR+'/blob/main/docs/SITE.md',plan:'Trim images/OG files or move media to Releases before raising the budget',
-   ms:[m('ci.size','Deployed site size',budMB,'MB',gateMB)]}];
+  {id:'hosting',ic:'server',name:'Firebase Hosting (Spark)',free:t('mx_q_fh'),console:'https://console.firebase.google.com/project/autoviral-studio-qk/hosting/usage',up:'https://firebase.google.com/pricing',plan:t('mx_q_fhp'),
+   ms:[m('fh.store',t('mx_q_fhs'),10240,'MB',pubMB),m('fh.xfer',t('mx_q_fhx'),360,'MB',estMB,'estimate')]},
+  {id:'firestore',ic:'database',name:'Firestore (Spark)',free:t('mx_q_fs'),console:'https://console.firebase.google.com/project/autoviral-studio-qk/firestore/usage',up:'https://firebase.google.com/pricing',plan:t('mx_q_fsp'),
+   ms:[m('fs.r',t('mx_q_fsr'),50000,'',null),m('fs.w',t('mx_q_fsw'),20000,'',null),m('fs.dr',t('mx_q_fsd'),50000,'',window.counter?window.counter('r'):null,'estimate')]},
+  {id:'github',ic:'github',name:'GitHub Actions + repo',free:t('mx_q_gh'),console:'https://github.com/'+GHR+'/actions',up:'https://github.com/pricing',plan:t('mx_q_ghp'),
+   ms:[m('gh.size',t('mx_q_ghs'),1024,'MB',repoMB),m('gh.runs',t('mx_q_ghr'),null,'',gl.runs!=null?gl.runs:(sy.ci?+sy.ci.runs_24h:null))]},
+  {id:'youtube',ic:'youtube',name:'YouTube Data API',free:t('mx_q_yt'),console:'https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas',up:'https://support.google.com/youtube/contact/yt_api_form',plan:t('mx_q_ytp'),
+   blocked:q.youtube_api&&q.youtube_api.status==='suspended'?(q.youtube_api.note||'suspended'):null,ms:[m('yt.units',t('mx_q_ytu'),10000,'',null)]},
+  {id:'elevenlabs',ic:'mic',name:'ElevenLabs',free:t('mx_q_el'),console:'https://elevenlabs.io/app/usage',up:'https://elevenlabs.io/pricing',plan:t('mx_q_elp'),
+   ms:[m('el.chars',t('mx_q_elc'),10000,'',q.elevenlabs&&q.elevenlabs.used!=null?+q.elevenlabs.used:null)]},
+  {id:'cloudflare',ic:'cloud',name:'Cloudflare (Free)',free:t('mx_q_cf'),console:'https://dash.cloudflare.com/',up:'https://www.cloudflare.com/plans/',plan:t('mx_q_cfp'),
+   ms:[m('cf.wk',t('mx_q_cfw'),100000,'',null)]},
+  {id:'budget',ic:'package',name:t('mx_q_b'),free:budMB?t('mx_q_bmax').replace('{n}',budMB):t('mx_q_bnone'),console:'https://github.com/'+GHR+'/actions/workflows/site-deploy.yml',up:'https://github.com/'+GHR+'/blob/main/docs/SITE.md',plan:t('mx_q_bp'),
+   ms:[m('ci.size',t('mx_q_bs'),budMB,'MB',gateMB)]}];
  S.forEach(function(s){s.ms.forEach(function(x){x.pct=x.limit&&x.value!=null?Math.round(x.value/x.limit*100):null;x.st=x.limit?stOf(x.pct):(x.value!=null?'ok':'manual')});
   var meas=s.ms.filter(function(x){return x.pct!=null}),w2=meas.reduce(function(a,x){return RANK[x.st]<RANK[a]?x.st:a},'ok');
   s.st=s.blocked?'blocked':meas.length?w2:(s.ms.some(function(x){return x.value!=null})?'ok':'manual');s.top=s.ms.filter(function(x){return x.pct!=null}).sort(function(a,b){return b.pct-a.pct})[0]});
