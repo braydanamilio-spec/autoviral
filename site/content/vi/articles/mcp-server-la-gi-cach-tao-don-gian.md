@@ -1,6 +1,6 @@
 ---
 id: mcp-server-tutorial
-title: MCP server là gì? Cách tạo MCP server đơn giản
+title: Cách tạo MCP server đơn giản cho người mới bắt đầu
 description: MCP server là gì và tạo thế nào? Hướng dẫn người mới dựng một MCP server nhỏ, chỉ đọc, kết nối với trợ lý AI, kèm các lỗi thường gặp và lưu ý bảo mật.
 date: 2026-12-11
 publish_at: 2026-12-11T01:00

@@ -1,6 +1,6 @@
 ---
 id: audio-loudness
-title: Độ lớn âm thanh video (LUFS) và cách chuẩn hóa miễn phí
+title: Chuẩn hóa âm lượng video theo LUFS, miễn phí
 seo_title: Chuẩn hóa âm lượng video theo LUFS miễn phí
 description: LUFS là gì, mức nào được công bố chính thức, và cách đo rồi chuẩn hóa âm thanh video miễn phí bằng FFmpeg hoặc Audacity, kèm mã Python.
 order: 212

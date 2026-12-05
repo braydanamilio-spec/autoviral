@@ -1,6 +1,6 @@
 ---
 id: voice-clone-scams
-title: Cuộc gọi giả giọng AI, deepfake: kế hoạch cho cả nhà
+title: Lừa đảo AI giả giọng, deepfake: kế hoạch cho cả nhà
 seo_title: Phòng lừa đảo giả giọng AI và video deepfake
 description: Phòng lừa đảo giả giọng AI và deepfake: mật khẩu gia đình, quy tắc gọi lại, dấu hiệu đáng ngờ và việc cần làm nếu đã lỡ chuyển tiền hay đưa mã OTP.
 order: 219

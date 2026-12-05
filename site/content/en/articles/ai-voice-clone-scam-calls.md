@@ -1,6 +1,6 @@
 ---
 id: voice-clone-scams
-title: AI Voice Scam Calls: A Family Protection Plan
+title: AI Voice Scams: A Family Protection Plan
 seo_title: AI Voice Clone Scam Calls: Protect Your Family
 description: Protect your family from AI voice and deepfake scam calls: a code word, the callback rule, warning signs, and what to do if money or codes were sent.
 order: 219

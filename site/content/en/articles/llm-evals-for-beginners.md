@@ -1,6 +1,6 @@
 ---
 id: llm-eval
-title: LLM Evals for Beginners: Test Before You Change a Prompt
+title: LLM Evaluation for Beginners: Test Before Changing Prompts
 seo_title: LLM Eval for Beginners: Test Prompts Before Changing
 description: Build a small LLM eval in plain Python: 12 test cases, old versus new answers, regression checks and honest statistics before you switch prompt or model.
 order: 207

@@ -1,6 +1,6 @@
 ---
 id: denoise-audio
-title: Cách lọc tiếng ồn nền khỏi bản ghi âm miễn phí
+title: Cách lọc tiếng ồn file ghi âm miễn phí
 seo_title: Lọc tiếng ồn nền khỏi bản ghi âm miễn phí
 description: Giảm tiếng xì, ù và ồn phòng miễn phí bằng Audacity hoặc FFmpeg, đo xem đã đổi gì, và biết loại ồn nào khó lọc cho sạch.
 order: 217
