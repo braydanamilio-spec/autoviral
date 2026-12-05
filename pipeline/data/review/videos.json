@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T02:13:38Z",
+ "updated": "2026-12-05T02:14:56Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -245,12 +245,12 @@
    "kind": "long",
    "title": "RAG from zero: let AI read your 2,000 pages of documents (with real math)",
    "stage": "draft_silent",
-   "script_sha": "6d3c8237e9e12121",
-   "run_id": "47370126642",
-   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47370126642",
+   "script_sha": "980443effb31de1f",
+   "run_id": "47463640138",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47463640138",
    "artifact": "long-rag-en",
-   "drafted_at": "2026-12-04T16:30:51Z",
-   "updated": "2026-12-04T16:30:51Z",
+   "drafted_at": "2026-12-05T02:14:56Z",
+   "updated": "2026-12-05T02:14:56Z",
    "qc": {
     "pre": {
      "score": 100.0,
@@ -262,7 +262,7 @@
      "visual": 22.22,
      "pacing": 7.83,
      "run_id": "47463640138",
-     "updated": "2026-12-05T02:13:38Z"
+     "updated": "2026-12-05T02:14:56Z"
     }
    }
   },
@@ -319,6 +319,62 @@
      "pacing": 4.87,
      "run_id": "47370183155",
      "updated": "2026-12-04T16:30:51Z"
+    }
+   }
+  },
+  {
+   "id": "rag.pt-BR",
+   "slug": "rag",
+   "lang": "pt-BR",
+   "kind": "long",
+   "title": "RAG do zero: como a IA lê 2.000 páginas dos seus documentos (com as contas)",
+   "stage": "draft_silent",
+   "script_sha": "603584be61a912c5",
+   "run_id": "47463611102",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47463611102",
+   "artifact": "long-rag-pt-BR",
+   "drafted_at": "2026-12-05T02:14:56Z",
+   "updated": "2026-12-05T02:14:56Z",
+   "qc": {
+    "pre": {
+     "score": 100.0,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 60.2,
+     "visual": 22.94,
+     "pacing": 4.96,
+     "run_id": "47463611102",
+     "updated": "2026-12-05T02:14:56Z"
+    }
+   }
+  },
+  {
+   "id": "rag.de",
+   "slug": "rag",
+   "lang": "de",
+   "kind": "long",
+   "title": "RAG von Null: Wie die KI 2000 Seiten deiner Dokumente nutzt (mit echter Rechnung)",
+   "stage": "draft_silent",
+   "script_sha": "e311cad4fb5f0cd5",
+   "run_id": "47463625449",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47463625449",
+   "artifact": "long-rag-de",
+   "drafted_at": "2026-12-05T02:14:56Z",
+   "updated": "2026-12-05T02:14:56Z",
+   "qc": {
+    "pre": {
+     "score": 100.0,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 59.4,
+     "visual": 22.77,
+     "pacing": 4.33,
+     "run_id": "47463625449",
+     "updated": "2026-12-05T02:14:56Z"
     }
    }
   }
