@@ -1,0 +1,232 @@
+---
+id: audio-loudness
+title: Độ lớn âm thanh video (LUFS) và cách chuẩn hóa miễn phí
+seo_title: Chuẩn hóa âm lượng video theo LUFS miễn phí
+description: LUFS là gì, mức nào được công bố chính thức, và cách đo rồi chuẩn hóa âm thanh video miễn phí bằng FFmpeg hoặc Audacity, kèm mã Python.
+order: 212
+category: workflows
+tags: LUFS|âm lượng|video
+tagkeys: loudness|audio|video
+flow: Đo>Chọn mức>Soát đỉnh>Chuẩn hóa>Đo lại
+glance: Chi phí=công cụ miễn phí|Đơn vị=LUFS tích hợp|Để ý=true peak và tần số lấy mẫu
+anchors: chuẩn hóa âm lượng video|LUFS là gì|ffmpeg loudnorm|video tiếng quá nhỏ
+sources: ITU-R BS.1770 recommendation|https://www.itu.int/rec/R-REC-BS.1770;;EBU R 128 (2023)|https://tech.ebu.ch/docs/r/r128.pdf;;Apple Podcasts: audio requirements|https://podcasters.apple.com/support/893-audio-requirements;;Spotify: loudness normalization|https://support.spotify.com/us/artists/article/loudness-normalization/;;FFmpeg filters: loudnorm, ebur128|https://ffmpeg.org/ffmpeg-filters.html;;FFmpeg: streamcopy|https://ffmpeg.org/ffmpeg.html;;Audacity manual: Loudness Normalization|https://manual.audacityteam.org/man/loudness_normalization.html;;YouTube Help: recommended upload encoding|https://support.google.com/youtube/answer/1722171
+related: free-ai-video-tools, ai-for-youtube-creators, srt-subtitles, vertical-video
+level: Cơ bản
+value: Bộ đo độ lớn và tính mức khuếch đại bằng thư viện chuẩn đã chạy thử, cùng phép thử FFmpeg hai lượt có số đo, gồm cả lúc nó tự đổi chế độ hoặc tần số lấy mẫu.
+format: experiment
+opening: number-from-a-source
+date: 2026-12-05
+publish_at: 2099-01-01T00:00
+verified: 2026-12-05
+code_test: run
+---
+
+Spotify cho biết họ phát nhạc ở mức [-14 LUFS](https://support.spotify.com/us/artists/article/loudness-normalization/), còn Apple đề nghị người làm podcast giữ [khoảng -16 LKFS](https://podcasters.apple.com/support/893-audio-requirements). Muốn tự chuẩn hóa video miễn phí: đo độ lớn tích hợp, chọn đúng mức mà nơi nhận file công bố, chạy bộ lọc `loudnorm` của FFmpeg hai lượt (hoặc dùng Loudness Normalization trong Audacity), giữ nguyên phần hình, rồi đo lại.
+
+## LUFS nói cho dễ hiểu
+
+LUFS là "đơn vị độ lớn so với mức tối đa". Nó cho biết cả chương trình **nghe** to đến đâu, không phải sóng âm cao đến đâu. Trong file bình thường các giá trị đều âm, càng gần 0 càng to: -14 to hơn -23. LKFS là cùng đơn vị với tên khác.
+
+Cách đo được định nghĩa trong [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770); lúc chúng tôi kiểm tra, bản đang hiệu lực là BS.1770-5. Nói ngắn gọn: tín hiệu được lọc cho giống cách tai nghe, lấy trung bình theo từng khối ngắn, và bỏ các khối quá nhỏ để quãng nghỉ không kéo con số xuống.
+
+Ba con số rất dễ nhầm:
+
+- **Độ lớn tích hợp (LUFS):** một giá trị cho cả file. Mức mục tiêu nói về con số này.
+- **True peak (dBTP):** đỉnh cao nhất của sóng được tái tạo, kể cả phần nằm giữa các mẫu.
+- **Đỉnh mẫu (dBFS):** mẫu lưu cao nhất. Nó có thể thấp hơn true peak.
+
+## Nên chọn mức nào?
+
+Dùng con số do nơi nhận file công bố. Đây là những mức chúng tôi xác nhận được trên trang chính thức ngày 2026-12-05:
+
+| Bên công bố | Áp dụng cho | Độ lớn | Đỉnh |
+| --- | --- | --- | --- |
+| [EBU R 128](https://tech.ebu.ch/docs/r/r128.pdf) | Chương trình phát sóng | -23.0 LUFS | -1 dBTP khi sản xuất |
+| [Apple Podcasts](https://podcasters.apple.com/support/893-audio-requirements) | Âm thanh podcast | khoảng -16 LKFS, ±1 dB | true peak không quá -1 dB FS |
+| [Spotify for Artists](https://support.spotify.com/us/artists/article/loudness-normalization/) | Bản master nhạc và khi phát | -14 LUFS | dưới -1 dB true peak; -2 nếu to hơn -14 |
+
+**Còn YouTube, TikTok, Reels?** Chúng tôi không đưa số. [Trang thông số tải lên của YouTube](https://support.google.com/youtube/answer/1722171) mà chúng tôi kiểm tra có ghi codec, số kênh, tần số lấy mẫu và bitrate âm thanh, nhưng không ghi mức độ lớn mục tiêu. Các con số truyền tay trên blog cho những nền tảng này chúng tôi không kiểm chứng được. Nếu khách hàng hay nền tảng đưa yêu cầu bằng văn bản thì làm theo. Nếu không ai đưa, hãy chọn một mức, dùng chung cho mọi video và nghe thử cạnh những video bạn thấy dễ chịu. Đó là quy ước riêng của kênh, không phải luật.
+
+## Đo trước khi sửa
+
+Cách nhanh nhất không cần cài gì. [Công cụ kiểm tra video](/vi/apps/video-checker/) đọc file video hoặc âm thanh ngay trong trình duyệt, không tải lên, và hiện độ lớn tích hợp cùng đỉnh mẫu. Cần biết giới hạn của nó:
+
+- chỉ đo, không sửa file;
+- ô mục tiêu để sẵn -14 như mức tham chiếu phổ biến, không phải quy định, nên hãy nhập mức của bạn;
+- báo **đỉnh mẫu**, không phải true peak;
+- chỉ đo âm thanh tối đa 15 phút và 500 MB, sau khi trình duyệt đổi về 48 kHz.
+
+Máy đã cài FFmpeg thì lệnh này in ra các số cần cho bước sau và không ghi file nào:
+
+```bash
+ffmpeg -hide_banner -i in.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -vn -f null -
+```
+
+-16 ở đây chỉ là ví dụ, hãy thay bằng mức của bạn. Cuối nhật ký có `input_i`, `input_tp`, `input_lra`, `input_thresh` và `target_offset`.
+
+## Chuẩn hóa bằng FFmpeg hai lượt
+
+[Tài liệu loudnorm](https://ffmpeg.org/ffmpeg-filters.html) mô tả cả cách một lượt và hai lượt. Với file đã dựng xong, nên chạy hai lượt: đưa các số vừa đo ngược lại vào lệnh.
+
+```bash
+ffmpeg -i in.mp4 -af "loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=-24.86:measured_TP=-18.13:measured_LRA=7.60:measured_thresh=-34.86:offset=1.21:linear=true:print_format=summary" -c:v copy -c:a aac -b:a 192k -ar 48000 out.mp4
+```
+
+Hãy dùng số **của bạn**, đừng chép số trên. `-c:v copy` [chép nguyên luồng hình](https://ffmpeg.org/ffmpeg.html), không mã hóa lại, nên chỉ phần tiếng bị xử lý. `TP=-1.5` chừa khoảng dư hơn -1; đó là lựa chọn của chúng tôi. Nếu dùng biến trong zsh, hãy viết `${VAR}` bên trong ngoặc kép, vì `$VAR:l` ở đó mang nghĩa khác.
+
+### Kết quả khi chúng tôi chạy thử
+
+Chúng tôi tạo một video thử dài 40 giây bằng âm tổng hợp, cứ 10 giây đổi mức một lần, và dùng FFmpeg 8.1.2. Đây là âm thử chứ không phải giọng nói, nên hãy xem như minh họa cách bộ lọc hành xử.
+
+| Lượt | Chế độ được báo | Độ lớn đo lại | True peak đo lại |
+| --- | --- | --- | --- |
+| Trước khi sửa | không có | -24.86 LUFS | -18.13 dBTP |
+| Mục tiêu -16 | Linear | -16.02 LUFS | -9.27 dBTP |
+| Mục tiêu -5 (cố ý quá mức) | Dynamic | -7.15 LUFS | -0.96 dBTP |
+
+Hai bài học. Một, hãy đọc dòng "Normalization Type". Tài liệu nói chế độ tuyến tính cần đủ bốn số đo, dải độ lớn mục tiêu không thấp hơn của file gốc, và mức tăng không đẩy true peak vượt giới hạn; không đạt thì nó chuyển sang chế độ **động**, tức thay đổi âm lượng theo thời gian. Hai, chế độ động còn không đạt được mục tiêu quá mức, và file AAC đầu ra có đỉnh cao hơn mức -1.5 đã yêu cầu. Luôn đo lại file kết quả.
+
+Chúng tôi cũng chạy thử một lượt không có `-ar 48000`: âm thanh đầu ra thành **96000 Hz**. Tài liệu giải thích rằng chế độ động nâng tần số lên 192 kHz để dò true peak, và dặn đặt rõ tần số đầu ra.
+
+## Chuẩn hóa bằng Audacity
+
+Nếu thích bấm nút và đang làm với file âm thanh, [hướng dẫn Audacity](https://manual.audacityteam.org/man/loudness_normalization.html) đặt chức năng này ở **Effect > Volume and Compression > Loudness Normalization**. Chọn perceived loudness và nhập mức mục tiêu; mặc định là -23 LUFS. Chú ý tùy chọn "dual mono": nó bật sẵn và đổi cách đo track mono, nên công cụ đo khác có thể lệch khoảng 3 LU. Chúng tôi không chạy Audacity cho bài này; đoạn trên viết theo tài liệu. Xuất âm thanh xong, ghép lại vào video bằng phần mềm dựng.
+
+## Kiểm tra phép tính bằng Python
+
+Đoạn mã chỉ dùng thư viện chuẩn, không cần FFmpeg. Nó đo theo hệ số 48 kHz rồi trả lời câu hỏi: nếu chỉ vặn to cho đạt mục tiêu thì các đỉnh có còn vừa không?
+
+```python
+import array, json, math, wave
+
+RATE = 48000
+# ITU-R BS.1770 K-weighting for 48 kHz: (b0, b1, b2, a1, a2)
+SHELF = (1.53512485958697, -2.69169618940638, 1.19839281085285,
+         -1.69065929318241, 0.73248077421585)
+HIGHPASS = (1.0, -2.0, 1.0, -1.99004745483398, 0.99007225036621)
+
+def biquad(x, c):
+    b0, b1, b2, a1, a2 = c
+    x1 = x2 = y1 = y2 = 0.0
+    out = []
+    for v in x:
+        y = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+        x2, x1, y2, y1 = x1, v, y1, y
+        out.append(y)
+    return out
+
+def lk(power):
+    return -0.691 + 10 * math.log10(power)
+
+def lufs(channels):
+    """Integrated loudness of 1 or 2 channels of floats at 48 kHz."""
+    weighted = [biquad(biquad(c, SHELF), HIGHPASS) for c in channels]
+    block, hop = int(0.4 * RATE), int(0.1 * RATE)
+    powers = []
+    for i in range(0, len(channels[0]) - block + 1, hop):
+        p = sum(sum(v * v for v in c[i:i + block]) / block for c in weighted)
+        if p > 0 and lk(p) > -70:          # absolute gate
+            powers.append(p)
+    if not powers:
+        return None
+    gate = lk(sum(powers) / len(powers)) - 10   # relative gate
+    kept = [p for p in powers if lk(p) > gate]
+    return lk(sum(kept) / len(kept))
+
+def peak_db(channels):
+    """Sample peak in dBFS (not true peak)."""
+    top = max(abs(v) for c in channels for v in c)
+    return 20 * math.log10(top) if top else float("-inf")  # pure silence
+
+def plan(measured, peak, target, ceiling):
+    """Plain gain needed, and whether peaks stay under the ceiling."""
+    gain = target - measured
+    return gain, peak + gain, peak + gain <= ceiling
+
+def read_wav(path):
+    with wave.open(path, "rb") as w:
+        n = w.getnchannels()
+        if w.getframerate() != RATE or w.getsampwidth() != 2 or n > 2:
+            raise ValueError("need 48 kHz, 16-bit, mono or stereo WAV")
+        data = array.array("h", w.readframes(w.getnframes()))  # little-endian host
+    return [[v / 32768 for v in data[c::n]] for c in range(n)]
+
+def tone(seconds, amp, freq=997):
+    return [amp * math.sin(2 * math.pi * freq * i / RATE)
+            for i in range(int(seconds * RATE))]
+
+if __name__ == "__main__":
+    quiet = tone(4, 0.05)
+    clicky = list(quiet)
+    clicky[1000] = 0.9                      # one loud click
+    for name, ch in (("quiet tone", [quiet]), ("same + click", [clicky])):
+        i, p = lufs([ch[0], ch[0]]), peak_db(ch)
+        gain, new_peak, ok = plan(i, p, target=-16, ceiling=-1)
+        print(f"{name}: {i:.1f} LUFS, peak {p:.1f} dBFS, gain {gain:+.1f} dB,"
+              f" new peak {new_peak:.1f} dBFS, {'ok' if ok else 'TOO HIGH'}")
+
+    assert abs(lufs([tone(4, 1.0)]) + 3.01) < 0.05
+    a = lufs([quiet])
+    assert abs(lufs([[v * 2 for v in quiet]]) - a - 6.02) < 0.05
+    assert abs(lufs([quiet, quiet]) - a - 3.01) < 0.05
+    assert abs(lufs([quiet + [0.0] * RATE * 4]) - a) < 0.2   # silence is gated
+```
+
+Lưu thành `loudness.py` rồi chạy `python3 loudness.py`. Khi chúng tôi chạy, kết quả là:
+
+```text
+quiet tone: -26.0 LUFS, peak -26.0 dBFS, gain +10.0 dB, new peak -16.0 dBFS, ok
+same + click: -26.0 LUFS, peak -0.9 dBFS, gain +10.0 dB, new peak 9.1 dBFS, TOO HIGH
+```
+
+Hai tín hiệu to như nhau, nhưng một cái không thể chỉ vặn lên: một tiếng "tách" đã nằm sát mức tối đa. Mức khuếch đại là phép trừ (mục tiêu trừ số đo), và mọi đỉnh đều dịch cùng một lượng. Khi không vừa, bạn phải sửa tiếng tách, dùng bộ hạn chế đỉnh, hoặc chấp nhận mục tiêu thấp hơn.
+
+Muốn đo file của mình, xuất WAV 48 kHz 16 bit (`ffmpeg -i in.mp4 -vn -ar 48000 -ac 2 -c:a pcm_s16le a.wav`), rồi gọi `lufs(read_wav("a.wav"))`. Trên một file âm thử tổng hợp của chúng tôi, đoạn mã cho -24.81 LUFS, còn bộ lọc `ebur128` của FFmpeg báo -24.8 với bản gốc AAC. File im lặng hoàn toàn thì `lufs` trả về `None`. Python thuần chạy chậm với file dài.
+
+## Những lỗi chuẩn hóa không chữa được
+
+- **Nhạc lấn giọng.** Một mức khuếch đại đẩy cả hai cùng lúc. Hãy giảm nhạc trong phần mềm dựng trước.
+- **Một người nói nhỏ hẳn.** Chỉnh đoạn hoặc track đó trước khi chuẩn hóa toàn bài.
+- **Tiếng ồn to theo.** Vặn bản thu nhỏ lên thì tiếng xì cũng tăng đúng bằng vậy.
+- **Thu bị vỡ tiếng.** Méo đã nằm trong file thì vẫn còn.
+
+## Công cụ khác của chúng tôi liên quan thế nào
+
+[Xưởng làm video từ kịch bản](/vi/apps/script-to-video-studio/) cân giọng đọc AI do nó tạo theo **RMS** (mục tiêu -16 dBFS, đỉnh không quá -1 dBFS). RMS không phải LUFS, nên nếu có yêu cầu độ lớn hãy đo video đã xuất. [Công cụ cắt video dọc](/vi/apps/vertical-clipper/) không có nút chỉnh âm lượng; hãy chỉnh file gốc trước, rồi xem [chuyển video ngang sang dọc](@guide:vertical-video).
+
+Cho các khâu còn lại, đọc [AI làm video miễn phí](@guide:free-ai-video-tools), [AI cho người làm YouTube](@guide:ai-for-youtube-creators), [tạo phụ đề SRT](@guide:srt-subtitles) và [checklist quy trình AI miễn phí](@res:free-workflow). Nếu video có giọng AI, xem [cách chúng tôi công khai nội dung AI](@page:ai).
+
+## Đi sâu hơn
+
+**Cổng lọc.** Bộ đo dùng khối 400 ms chồng nhau 75%. Khối từ -70 LKFS trở xuống bị bỏ, sau đó bỏ tiếp các khối thấp hơn trung bình còn lại quá 10 LU. Vì vậy phép kiểm cuối trong mã, nối thêm khoảng lặng, hầu như không làm đổi kết quả.
+
+**Số kênh.** Cùng một tín hiệu mono đặt trên hai kênh đo cao hơn một kênh khoảng 3 LU. Hãy rõ mình đang đo cái nào trước khi so hai công cụ.
+
+**Dải độ lớn.** LRA mô tả độ lớn dao động nhiều hay ít. Trong phép thử, một file tổng hợp có LRA đo được 0.00 vẫn ở chế độ động dù mục tiêu vừa phải. Gặp vậy, đừng mặc định là tuyến tính, hãy đọc bản tóm tắt.
+
+**Nền tảng chuẩn hóa khi phát không thay cho việc của bạn.** Spotify nói họ áp mức tăng giảm lúc phát, và có thể không nâng bài nhỏ lên hết vì vướng đỉnh. Dịch vụ khác có thể làm khác; chúng tôi không khẳng định gì về nơi chưa kiểm tra.
+
+**Giới hạn của đoạn mã.** Chỉ xử lý một hoặc hai kênh, chỉ có hệ số 48 kHz, chỉ tính đỉnh mẫu, và chưa được đối chiếu với bộ tín hiệu chuẩn chính thức ngoài các phép kiểm đã ghi.
+
+## Câu hỏi thường gặp
+
+### Càng to càng tốt?
+
+Không. Nếu dịch vụ tự giảm file to thì phần to thêm chẳng được gì, còn ép đỉnh mạnh có thể làm giảm chất lượng.
+
+### Chuẩn hóa theo đỉnh có giống không?
+
+Không. Cách đó chỉ kéo theo đỉnh cao nhất. Hai file cùng đỉnh vẫn có thể to nhỏ rất khác nhau.
+
+### Chuẩn hóa có làm giảm chất lượng hình không?
+
+Với `-c:v copy` thì hình không bị mã hóa lại. Tiếng trong lệnh của chúng tôi được mã hóa lại sang AAC, nên hãy giữ bản gốc.
+
+### Làm trên điện thoại được không?
+
+Bạn đo được bằng công cụ kiểm tra video trên trình duyệt di động nếu máy giải mã được file. Cách dùng FFmpeg ở trên dành cho máy tính.
+
+### Sao hai công cụ đo ra khác nhau?
+
+Kiểm tra mỗi bên đọc file nào, true peak hay đỉnh mẫu, có đổi tần số lấy mẫu không, và xử lý mono ra sao.
