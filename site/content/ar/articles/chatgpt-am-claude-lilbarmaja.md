@@ -2,8 +2,8 @@
 id: chatgpt-vs-claude-coding
 title: ChatGPT أم Claude للبرمجة: اختبرهما بنفسك
 description: ChatGPT أم Claude للبرمجة من خلال خلل واحد: التصحيح والشرح وإعادة الهيكلة ووكلاء البرمجة، مع طريقة لاختبارهما بنفسك.
-date: 2026-12-10
-publish_at: 2099-01-01T00:00
+date: 2026-12-18
+publish_at: 2026-12-18T07:00
 order: 104
 category: agents-tools
 tags: البرمجة|ChatGPT|Claude
@@ -18,6 +18,7 @@ value: دليل تشغيل قابل للتكرار بفرع لكل مساعد، 
 format: story-case
 opening: myth
 verified: 2026-12-02
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 وهم: أحد هذين المساعدين «أفضل في البرمجة» ببساطة، ويمكنك قراءة الجواب من لوحة ترتيب أو نقاش في منتدى. الواقع أن سؤال **ChatGPT أم Claude للبرمجة** يعتمد على لغتك وقاعدة شيفرتك وأمرك وإصدارات النماذج المتاحة هذا الشهر، وكلها تتغير كثيرًا. لذلك لا يعلن هذا المقال فائزًا. بل يتتبع خللًا توضيحيًا واحدًا، ويبين أين تنحرف المقارنات عادة، ويمنحك طريقة لحسم السؤال على شيفرتك.
