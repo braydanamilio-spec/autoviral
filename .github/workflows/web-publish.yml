@@ -3,6 +3,9 @@ name: web-publish
 # Fail-closed: any failing step = nothing is committed. site-deploy then rebuilds, re-runs all gates and deploys.
 on:
   schedule: [{ cron: '40 0 * * 1-5' }]
+  push:                      # a change to the gate itself runs it once (weekends publish nothing, reasons still recorded)
+    branches: [main]
+    paths: ['scripts/web_gate.py', 'config/web_publish.json', '.github/workflows/web-publish.yml']
   workflow_dispatch:
     inputs:
       takedown: { description: 'Take down <lang>/<slug> instead of publishing', required: false, default: '' }

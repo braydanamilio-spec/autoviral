@@ -172,7 +172,7 @@ def config():
 
 
 def slot_free(lang, arts, upgrade):
-    """"" if there is room today. Upgrades of live URLs have their own limit (they add no page); new pages share it with the queue.
+    """Why there is no room today ("" = there is room). Upgrades of live URLs have their own limit (they add no page); new pages share it with the queue.
     Both: weekdays, 1 a day per language, at most PER_WEEK a week."""
     d = today()
     if d.weekday() > 4:
