@@ -1,0 +1,262 @@
+{
+ "outro": {
+  "takeaway": "Giọng quen chưa phải bằng chứng.",
+  "action": "Đặt từ bí mật với cả nhà.",
+  "next": "Email ra lệnh cho AI"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 11",
+ "title": "Giọng người thân xin tiền: thật không?",
+ "steps": [
+  "CUỘC GỌI",
+  "CÁCH LÀM",
+  "DẤU HIỆU",
+  "CHẶN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 cuộc gọi:",
+    "con xin tiền?"
+   ],
+   "say": "1 cuộc gọi: con xin tiền, thật không?",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "KHOAN",
+   "sub": "giọng quen chưa phải bằng chứng",
+   "say": "Khoan: giọng quen chưa phải bằng chứng.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Chỉ cần đoạn giọng ngắn và phần mềm nhân bản.",
+   "sub": "Theo cảnh báo của FTC",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "CÁCH HỌ LÀM",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "đoạn giọng đăng công khai"
+     },
+     {
+      "out": "→ phần mềm → cuộc gọi giả"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3 GIÂY",
+   "label": "mẫu giọng trong nghiên cứu 2023",
+   "sub": "Kết quả phòng thí nghiệm",
+   "say": "Một nghiên cứu chỉ cần mẫu 3 giây.",
+   "src": "https://arxiv.org/abs/2301.02111"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "NGHE KỸ CÓ NHẬN RA?",
+   "sub": "Đừng cược vào đôi tai",
+   "say": "Nghe kỹ thì có nhận ra không?",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "Y HỆT",
+   "label": "giọng nhân bản có thể gần giống hoàn toàn",
+   "sub": "FBI cảnh báo năm 2026",
+   "say": "FBI cảnh báo: có thể nghe gần như y hệt.",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Dấu hiệu: gấp gáp, bí mật, đòi tiền khó lấy lại.",
+   "sub": "Gặp là dừng",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "DẤU HIỆU GẤP GÁP",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "\"Chuyển ngay!\""
+     },
+     {
+      "out": "\"Đừng nói với ai.\""
+     },
+     {
+      "out": "tiền mã hóa, thẻ quà"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 BƯỚC",
+   "items": [
+    "Cúp máy",
+    "Gọi số đã lưu",
+    "Hỏi từ bí mật"
+   ],
+   "sub": "Bước 1",
+   "say": "Bước 1: cúp máy.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Bẫy: gọi đúng số mà người lạ vừa đưa.",
+   "sub": "Dùng danh bạ của bạn",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "SỐ NÀO ĐÁNG TIN?",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "số họ đưa: không"
+     },
+     {
+      "out": "số đã lưu: có"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 BƯỚC",
+   "items": [
+    "Cúp máy",
+    "Gọi số đã lưu",
+    "Hỏi từ bí mật"
+   ],
+   "sub": "Bước 2",
+   "say": "Bước 2: tự gọi số đã lưu.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 BƯỚC",
+   "items": [
+    "Cúp máy",
+    "Gọi số đã lưu",
+    "Hỏi từ bí mật"
+   ],
+   "sub": "Bước 3",
+   "say": "Bước 3: hỏi từ bí mật gia đình.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Không gọi được? Hỏi người nhà khác, đừng chuyển tiền.",
+   "sub": "Theo khuyến cáo của FTC",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "KHÔNG AI NGHE MÁY",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "gọi người nhà khác"
+     },
+     {
+      "out": "hoặc bạn bè của họ"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Giọng không là bằng chứng",
+    "Gọi lại số đã lưu",
+    "Dùng từ bí mật"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: cúp máy, gọi lại, rồi hỏi.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Đặt từ bí mật với cả nhà",
+   "sub": "Tập sau: email ra lệnh AI",
+   "say": "Vậy 1 cuộc gọi con xin tiền chưa chắc là thật. Làm ngay: đặt từ bí mật.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "analysis",
+  "pitfalls"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "verified": "2026-12-05",
+   "claim": "Chỉ cần đoạn giọng ngắn và phần mềm; gọi lại số đã biết; chuyển khoản, tiền mã hóa, thẻ quà là dấu hiệu"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+   "verified": "2026-12-05",
+   "claim": "PSA 12/2024: giả giọng người thân, truy cập tài khoản; từ bí mật; hạn chế đăng giọng"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+   "verified": "2026-12-05",
+   "claim": "PSA 05/2025: tự tra số, không đưa mã xác thực"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "verified": "2026-12-05",
+   "claim": "PSA 07/2026: giọng AI có thể gần như y hệt; giả danh FBI hứa lấy lại tiền"
+  },
+  {
+   "url": "https://arxiv.org/abs/2301.02111",
+   "verified": "2026-12-05",
+   "claim": "Nghiên cứu 2023: tổng hợp giọng từ mẫu 3 giây"
+  },
+  {
+   "url": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html",
+   "verified": "2026-12-05",
+   "claim": "Dấu hiệu cuộc gọi hình giả"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

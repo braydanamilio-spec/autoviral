@@ -1,0 +1,255 @@
+{
+ "outro": {
+  "takeaway": "Vague means guessing.",
+  "action": "Add reader, format, reason.",
+  "next": "Cloned-voice scams"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 10",
+ "title": "Vague prompt? Add 3 lines",
+ "steps": [
+  "PROBLEM",
+  "MINDSET",
+  "SHAPE",
+  "FIX"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 vague prompt:",
+    "pure guessing?"
+   ],
+   "say": "1 vague prompt, pure guessing?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "GUESS",
+   "sub": "when you don't say it",
+   "say": "If you don't say it, the model guesses.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Just: promote our sale. For whom? How long?",
+   "sub": "An illustration",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "MISSING DETAILS",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "promote our sale"
+     },
+     {
+      "out": "for whom? how long?"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "NEW",
+   "label": "treat it like a brilliant new hire",
+   "sub": "From an official guide",
+   "say": "Treat it like a brilliant new hire.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "WOULD A COLLEAGUE GET IT?",
+   "sub": "A one-line test",
+   "say": "Would a colleague understand it?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "3–5",
+   "label": "examples recommended",
+   "sub": "Relevant and varied",
+   "say": "Add 3 to 5 varied examples.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tags separate instructions from data, so less gets mixed up.",
+   "sub": "Copy this shape",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "SPLIT WITH TAGS",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "<instructions> … </instructions>"
+     },
+     {
+      "out": "<input> … </input>"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "30%",
+   "label": "max quality gain, question last",
+   "sub": "Vendor figure, long documents",
+   "say": "Long documents: ask last. Their figure: up to 30 percent better.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 LINES TO ADD",
+   "items": [
+    "Who reads it?",
+    "What format?",
+    "Why do it?"
+   ],
+   "sub": "Line 1",
+   "say": "One: who will read the result?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "The trap: you can't measure \"make it good\".",
+   "sub": "An illustration",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "VAGUE OR MEASURABLE",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "make it good"
+     },
+     {
+      "cmd": "3 sentences, friendly"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 LINES TO ADD",
+   "items": [
+    "Who reads it?",
+    "What format?",
+    "Why do it?"
+   ],
+   "sub": "Line 2",
+   "say": "Two: what format do you need?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 LINES TO ADD",
+   "items": [
+    "Who reads it?",
+    "What format?",
+    "Why do it?"
+   ],
+   "sub": "Line 3",
+   "say": "Three: why do you need it?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Then test 5 inputs. Don't trust one lucky answer.",
+   "sub": "An assumed test",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "caption": "TEST 5 INPUTS",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "5 inputs × 2 versions = 10 runs"
+     },
+     {
+      "out": "score every run"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Say it, don't make it guess",
+    "Add varied examples",
+    "Test before trusting"
+   ],
+   "sub": "Recap",
+   "say": "In short: say it, show examples, then test.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Add reader, format and reason",
+   "sub": "Next: voice-clone scams",
+   "say": "So a vague prompt means guessing. Try this: add those 3 lines.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Clarity; colleague test; reasons; 3-5 examples; XML tags; role; long data first, up to 30%; quote grounding; self-correction chain; softer wording"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Build prompt evals; check before changing; pin model snapshots"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "Performance often highest with information at start or end of context (2023)"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

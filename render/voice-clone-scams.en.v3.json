@@ -1,0 +1,262 @@
+{
+ "outro": {
+  "takeaway": "A voice is not proof.",
+  "action": "Set a family secret word.",
+  "next": "Emails that command AI"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 11",
+ "title": "That voice asking for money: real?",
+ "steps": [
+  "CALL",
+  "HOW",
+  "SIGNS",
+  "STOP"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 call:",
+    "your kid needs cash?"
+   ],
+   "say": "1 call: your kid needs cash. Real?",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "WAIT",
+   "sub": "a voice is not proof",
+   "say": "Wait. A familiar voice is not proof.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "It takes a short clip and cloning software.",
+   "sub": "Per the FTC alert",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "HOW IT WORKS",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "voice clip posted online"
+     },
+     {
+      "out": "→ software → fake call"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3 SEC",
+   "label": "voice sample in a 2023 study",
+   "sub": "A lab result",
+   "say": "One study needed a 3 second sample.",
+   "src": "https://arxiv.org/abs/2301.02111"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "CAN YOU HEAR IT?",
+   "sub": "Don't bet on your ears",
+   "say": "Can you tell by listening?",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "IDENTICAL",
+   "label": "cloned voices can sound nearly the same",
+   "sub": "FBI warning, 2026",
+   "say": "The FBI says they can sound nearly identical.",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Signs: urgency, secrecy, payment you can't pull back.",
+   "sub": "Stop if you see it",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "SIGNS: URGENCY",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "\"Send it now!\""
+     },
+     {
+      "out": "\"Tell no one.\""
+     },
+     {
+      "out": "crypto, gift cards"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 STEPS",
+   "items": [
+    "Hang up",
+    "Call saved number",
+    "Ask secret word"
+   ],
+   "sub": "Step 1",
+   "say": "Step one: hang up.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "The trap: dialing the number the caller gives you.",
+   "sub": "Use your own contacts",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "WHICH NUMBER?",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "their number: no"
+     },
+     {
+      "out": "your saved one: yes"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 STEPS",
+   "items": [
+    "Hang up",
+    "Call saved number",
+    "Ask secret word"
+   ],
+   "sub": "Step 2",
+   "say": "Step two: call the saved number.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 STEPS",
+   "items": [
+    "Hang up",
+    "Call saved number",
+    "Ask secret word"
+   ],
+   "sub": "Step 3",
+   "say": "Step three: ask the family secret word.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "No answer? Try another relative. Don't pay.",
+   "sub": "Following FTC advice",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "NO ANSWER",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "call another relative"
+     },
+     {
+      "out": "or one of their friends"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Voice isn't proof",
+    "Call back saved number",
+    "Use a secret word"
+   ],
+   "sub": "Recap",
+   "say": "In short: hang up, call back, then ask.",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Set a family secret word",
+   "sub": "Next: emails command AI",
+   "say": "So 1 call for cash may not be your kid. Try this: set a secret word.",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "analysis",
+  "pitfalls"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "verified": "2026-12-05",
+   "claim": "Short clip plus cloning program; call a known number; wire, crypto, gift cards are warning signs"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+   "verified": "2026-12-05",
+   "claim": "Dec 2024 PSA: cloned relatives, account access; secret word; limit voice online"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+   "verified": "2026-12-05",
+   "claim": "May 2025 PSA: verify numbers independently, never share 2FA codes"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "verified": "2026-12-05",
+   "claim": "Jul 2026 PSA: cloned voices nearly identical; recovery impostors"
+  },
+  {
+   "url": "https://arxiv.org/abs/2301.02111",
+   "verified": "2026-12-05",
+   "claim": "2023 paper: synthesis from a 3-second sample"
+  },
+  {
+   "url": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html",
+   "verified": "2026-12-05",
+   "claim": "Signs of a faked video call"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

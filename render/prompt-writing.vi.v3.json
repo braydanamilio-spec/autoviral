@@ -1,0 +1,255 @@
+{
+ "outro": {
+  "takeaway": "Mơ hồ thì mô hình phải đoán.",
+  "action": "Thêm người đọc, định dạng, lý do.",
+  "next": "Giả giọng người thân"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 10",
+ "title": "Lời nhắc mơ hồ: sửa 3 dòng",
+ "steps": [
+  "LỖI",
+  "CÁCH NGHĨ",
+  "MẪU",
+  "SỬA"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 lời nhắc",
+    "mơ hồ: đoán mò?"
+   ],
+   "say": "1 lời nhắc mơ hồ, mô hình đoán mò?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "ĐOÁN",
+   "sub": "khi bạn không nói rõ",
+   "say": "Nếu bạn không nói, thì mô hình phải đoán cho bạn.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Chỉ viết: quảng cáo đợt giảm giá. Cho ai, dài bao nhiêu?",
+   "sub": "Ví dụ minh họa",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "THIẾU THÔNG TIN",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "quảng cáo đợt giảm giá"
+     },
+     {
+      "out": "cho ai? dài bao nhiêu?"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "MỚI",
+   "label": "coi mô hình như nhân viên mới rất giỏi",
+   "sub": "Theo hướng dẫn chính thức",
+   "say": "Hãy coi nó như một nhân viên mới rất giỏi của bạn.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "ĐỌC CÓ HIỂU KHÔNG?",
+   "sub": "Phép thử một câu",
+   "say": "Đồng nghiệp đọc có hiểu không?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "3–5",
+   "label": "ví dụ mẫu được đề nghị",
+   "sub": "Sát việc và đa dạng",
+   "say": "Bạn có thể thêm từ 3 đến 5 ví dụ khác nhau.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Dùng thẻ tách chỉ dẫn khỏi dữ liệu, mô hình đỡ nhầm.",
+   "sub": "Chép khung này",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "TÁCH BẰNG THẺ",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "<instructions> … </instructions>"
+     },
+     {
+      "out": "<input> … </input>"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "30%",
+   "label": "chất lượng tăng tối đa khi hỏi ở cuối",
+   "sub": "Số của hãng, với tài liệu dài",
+   "say": "Tài liệu dài: hỏi ở cuối, hãng nói tăng tới 30 phần trăm.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 DÒNG PHẢI CÓ",
+   "items": [
+    "Ai sẽ đọc?",
+    "Định dạng nào?",
+    "Vì sao cần?"
+   ],
+   "sub": "Dòng 1",
+   "say": "Dòng 1: ai sẽ đọc kết quả?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Bẫy: viết \"cho hay\" thì không đo được.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "MƠ HỒ HAY ĐO ĐƯỢC",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "viết cho hay"
+     },
+     {
+      "cmd": "viết 3 câu, giọng thân"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 DÒNG PHẢI CÓ",
+   "items": [
+    "Ai sẽ đọc?",
+    "Định dạng nào?",
+    "Vì sao cần?"
+   ],
+   "sub": "Dòng 2",
+   "say": "Dòng 2: cần định dạng nào?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 DÒNG PHẢI CÓ",
+   "items": [
+    "Ai sẽ đọc?",
+    "Định dạng nào?",
+    "Vì sao cần?"
+   ],
+   "sub": "Dòng 3",
+   "say": "Dòng 3: vì sao bạn cần nó?",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Rồi thử 5 đầu vào, đừng tin một lần may mắn.",
+   "sub": "Phép thử giả định",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "caption": "THỬ 5 ĐẦU VÀO",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "5 đầu vào × 2 bản = 10 lượt"
+     },
+     {
+      "out": "chấm từng lượt"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Nói rõ, đừng bắt đoán",
+    "Thêm ví dụ khác nhau",
+    "Thử rồi mới tin"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại là nói cho rõ, có ví dụ, rồi mới thử.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Thêm người đọc, định dạng, lý do",
+   "sub": "Tập sau: giả giọng lừa đảo",
+   "say": "Vậy lời nhắc mơ hồ bắt mô hình đoán. Làm ngay: thêm 3 dòng.",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Rõ ràng, cụ thể; phép thử đồng nghiệp; thêm lý do; 3-5 ví dụ; thẻ XML; vai trò; tài liệu dài ở đầu, tới 30%; trích trước; chuỗi tự sửa; bớt lời gắt"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Xây bộ đánh giá lời nhắc; kiểm trước khi đổi; ghim phiên bản mô hình"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "Hiệu năng thường cao nhất khi thông tin ở đầu hoặc cuối ngữ cảnh (2023)"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
