@@ -424,7 +424,9 @@ TESTS['video-checker'] = async (page) => {
   if (!heard && (chromium || !got.note.trim())) throw new Error('loudness ' + JSON.stringify(got));
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#dl')]);
   const txt = fs.readFileSync(await dl.path(), 'utf8');
-  if (!/true peak/.test(txt) || !/640x360/.test(txt)) throw new Error('report ' + txt);
+  // the report is written in the page language: the peak line must carry this page's own "sample peak, not true peak" label
+  const peakLabel = await page.evaluate(() => JSON.parse(document.getElementById('i18n').textContent).k_peak);
+  if (!peakLabel || !txt.includes(peakLabel) || !/640x360/.test(txt)) throw new Error('report ' + txt);
   return (heard ? got.lufs + ' LUFS, ' : 'audio not decodable here, ') + 'black + frozen found';
 };
 
@@ -463,6 +465,9 @@ TESTS['video-checker'] = async (page) => {
         const a = document.querySelector('#out a[download]'), v = document.querySelector('#out video');
         const buf = await (await fetch(a.href)).arrayBuffer(), size = buf.byteLength;
         if (v.readyState < 2) await new Promise((r, j) => { v.preload = 'auto'; v.onloadeddata = r; v.onerror = j; v.load(); setTimeout(r, 8000); });
+        // loadeddata alone does not guarantee a paintable frame (headless Chromium draws transparent): seek first
+        await new Promise((r) => { v.onseeked = r; v.currentTime = 0.5; setTimeout(r, 8000); });
+        if (v.requestVideoFrameCallback) await new Promise((r) => { v.requestVideoFrameCallback(r); setTimeout(r, 1000); });
         const c = document.createElement('canvas'); c.width = v.videoWidth || 1; c.height = v.videoHeight || 1;
         const g = c.getContext('2d'); g.drawImage(v, 0, 0);
         const bg = Array.from(g.getImageData(4, 4, 1, 1).data);
@@ -477,7 +482,7 @@ TESTS['video-checker'] = async (page) => {
       if (!(o.size > 10000)) throw new Error('file too small ' + o.size);
       if (o.w !== w || o.h !== h) throw new Error('size ' + o.w + 'x' + o.h);
       // default background #101a33, with room for codec colour shift
-      if (Math.abs(o.bg[0] - 16) > 20 || Math.abs(o.bg[2] - 51) > 25) throw new Error('background pixel ' + o.bg);
+      if (Math.abs(o.bg[0] - 16) > 20 || Math.abs(o.bg[2] - 51) > 25) throw new Error('background pixel ' + o.bg + ' (frame ' + o.w + 'x' + o.h + ', ' + o.size + ' B)');
       if (!new RegExp('audiogram-' + a.replace(':', 'x') + '\\.(mp4|webm)$').test(o.name)) throw new Error('name ' + o.name);
       if (o.rms === null && page.context().browser().browserType().name() === 'chromium') throw new Error('audio track not decodable');
       if (o.rms !== null && !(o.rms > 0.01)) throw new Error('silent audio ' + o.rms);
