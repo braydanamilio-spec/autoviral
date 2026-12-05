@@ -34,7 +34,7 @@ Optional script fields read by PRE: `format`, `value_types[]`, `sources[{url,ver
 | technical | 6 | 1920x1080 (1080x1920 with `--short`), fps 24-30, h264+aac, yuv420p, duration vs script estimate +-25%, within 270-520 s (long) |
 | loudness | 10 | integrated -16 LUFS +-1.5 (loudnorm pass 1), true peak <= -1 dBTP, LRA <= 14; > 3 LU off = critical |
 | silence | 6 | no silence (-42 dB) longer than 1.2 s |
-| voice_asr | 16 | voice present >= 70% of runtime (5); faster-whisper CER vs script `say` text (13): full marks <= vi 10% / pt-BR 7% / en 6% / de,fr 8%, 0 at +15 pts; CER > 25% = critical |
+| voice_asr | 16 | voice present >= 70% of runtime (5); faster-whisper CER vs script `say` text (13): full marks <= vi 10% / pt-BR 7% / en 6% / de,fr 8%, 0 at +15 pts; CER > 25% = critical. Listener: Whisper small, except hi = large-v3-turbo beam 5 (small misread correct Hindi: asr-probe 2026-12-05) |
 | sync | 8 | SRT cue start vs ASR word time (SequenceMatcher on tokens): median <= 0.25 s, p90 <= 0.6 s, >= 90% cues matched |
 | layout | 4 | 40 sampled frames: no bright text in side gutters (<52 px), in the content/subtitle gap (y884-897) or below subtitles (y1046-1062), or between HUD rule and content; > 25% bad frames = critical |
 | frames | 4 | no black >= 0.4 s (total > 2 s = critical); no frozen picture >= 14 s |

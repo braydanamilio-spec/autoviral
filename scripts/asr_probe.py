@@ -41,6 +41,16 @@ def main():
             print(rows[-1], flush=True)
             if key[1] in ("hm_omega", "hi_IN-pratham-medium", "M1"):
                 note("heard %s %s/%s" % (name + str(beam), *key), "\n".join("REF %s\nGOT %s" % p for p in list(zip(sents, hyps))[:4]))
+    # as the gate hears it: one long track through qc_post.asr (small vs this language's listener)
+    for key, out in list(wavs.items())[:1]:
+        lst = os.path.join(td, "l.txt"); open(lst, "w").write("".join("file '%s'\n" % p for p in out))
+        full = os.path.join(td, "full.wav"); q.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-ar", "16000", "-ac", "1", full])
+        keep = dict(q.ASR_LISTENER)
+        for label, table in (("gate before (small)", {}), ("gate now", keep)):
+            q.ASR_LISTENER = table
+            hyp = q.norm(" ".join(w[0] for w in q.asr(full, lang, "small")))
+            rows.append("%s, long track %s/%s: CER %.1f%%" % (label, key[0], key[1], 100 * q.edit_distance(ref, hyp) / max(1, len(ref))))
+        q.ASR_LISTENER = keep
     note("ASR probe " + lang, "\n".join(rows))
 
 if __name__ == "__main__":

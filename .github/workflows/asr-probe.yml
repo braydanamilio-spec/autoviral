@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/asr_probe.py', '.github/workflows/asr-probe.yml']
+    paths: ['scripts/asr_probe.py', 'scripts/qc_post.py', '.github/workflows/asr-probe.yml']
 permissions: { contents: read }
 concurrency: { group: asr-probe, cancel-in-progress: false }
 jobs:

@@ -187,14 +187,24 @@ def script_text(S):
     return " ".join(x.get("say", "") for x in S.get("scenes", []))
 
 
+# Listener per language (default: --model, beam 1). Whisper small mishears Hindi: asr-probe run 47530965293 read 5 voices / 2 engines
+# at 19-22% CER with small and 10-13% with large-v3-turbo, so the instrument was the limit, not the narration. Thresholds unchanged.
+ASR_LISTENER = {"hi": ("large-v3-turbo", 5)}
+
+
+def listener(lang, model_name):
+    return ASR_LISTENER.get(lang, (model_name, 1)) if model_name == "small" else (model_name, 1)
+
+
 def asr(path, lang, model_name):
     """faster-whisper on CPU. Returns list of (word, start, end) or None if not installed."""
     try: from faster_whisper import WhisperModel
     except Exception: return None
     with tempfile.TemporaryDirectory() as td:
         wav = os.path.join(td, "a.wav"); run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", "16000", wav])
-        m = WhisperModel(model_name, device="cpu", compute_type="int8")
-        segs, _ = m.transcribe(wav, language=WHISPER_LANG.get(lang, lang), word_timestamps=True, vad_filter=False, beam_size=1)
+        name, beam = listener(lang, model_name)
+        m = WhisperModel(name, device="cpu", compute_type="int8")
+        segs, _ = m.transcribe(wav, language=WHISPER_LANG.get(lang, lang), word_timestamps=True, vad_filter=False, beam_size=beam)
         return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
 
 
@@ -627,7 +637,7 @@ def evaluate(mp4, script=None, srt=None, thumb=None, words_file=None, model="sma
     if speech_ratio < 0.45: critical.append("voice missing: only %.0f%% of the audio is above -42 dB" % (speech_ratio * 100))
     aw = None; asr_src = None
     if do_asr:
-        try: aw = asr(mp4, lang, model); asr_src = "faster-whisper:" + model if aw is not None else None
+        try: aw = asr(mp4, lang, model); asr_src = "faster-whisper:" + listener(lang, model)[0] if aw is not None else None
         except Exception as e: meas["asr_error"] = repr(e)[:160]
     ref = script_text(S) if S else None
     if aw and ref:
