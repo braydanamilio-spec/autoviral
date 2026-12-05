@@ -264,20 +264,32 @@ jobs:
           echo "::error::could not push videos.json"; exit 1
   store-drive:       # final videos only (never silent drafts): shared Lexkite Drive pool, Lexkite Library/AutoViral/<lang>/<slug>/ ; skips softly without LEXKITE_DRIVE_CLI_KEY
     needs: [plan, render, qc-post]
-    if: ${{ always() && inputs.draft != 'true' && needs.render.result == 'success' && needs.qc-post.result == 'success' }}
+    if: ${{ !cancelled() && inputs.draft != 'true' && needs.plan.result == 'success' && needs.qc-post.result != 'skipped' }}   # per video: one failed language must not drop the passed ones
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy: { fail-fast: false, max-parallel: 4, matrix: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4   # this video's own POST QC report
+        continue-on-error: true
+        with: { name: "qc-post-${{ matrix.slug }}-${{ matrix.lang }}", path: out/qc }
+      - name: Only a video that passed POST QC is stored (no report = not stored)
+        id: gate
+        env: { LANG_: "${{ matrix.lang }}", SLUG: "${{ matrix.slug }}" }
+        run: |
+          if python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1]))["status"] != "pass")' "out/qc/post-$SLUG.$LANG_.json" 2>/dev/null; then
+            echo "pass=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice title=Not stored $SLUG.$LANG_::POST QC did not pass"; fi
       - uses: actions/download-artifact@v4
+        if: steps.gate.outputs.pass == 'true'
         with: { name: "long-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long }
       - name: Upload to the shared Lexkite Drive pool (Lexkite Library/AutoViral/<lang>/<slug>)
+        if: steps.gate.outputs.pass == 'true'
         env:
           LANG_: ${{ matrix.lang }}
           SLUG: ${{ matrix.slug }}
           LEXKITE_DRIVE_CLI_KEY: ${{ secrets.LEXKITE_DRIVE_CLI_KEY }}
         run: python3 scripts/drive_upload.py "$LANG_" "$SLUG" out/long/*.mp4 out/long/*.srt out/long/*.thumb.png
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.gate.outputs.pass == 'true'
         with: { name: "drive-links-${{ matrix.slug }}-${{ matrix.lang }}", path: out/long/drive-links.json, if-no-files-found: ignore, retention-days: 14 }
