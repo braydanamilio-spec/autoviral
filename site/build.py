@@ -9,6 +9,7 @@ Pairs across languages are matched by the `id` front-matter field.
 """
 import subprocess
 import functools
+import collections
 import art
 import base64, glob, hashlib, html, urllib.parse, json, os, re, shutil, sys, unicodedata
 from datetime import datetime, timedelta, timezone
@@ -571,7 +572,25 @@ def csp_meta(html_text):
     return html_text.replace("<head>", "<head>" + meta, 1) if "<head>" in html_text else html_text
 
 
+def compact_svg(s):
+    """Repeat-free SVG files: an attribute shared by every <text> moves to the root and is inherited (renders the same)."""
+    tags = re.findall(r"<text\b[^>]*>", s)
+    if len(tags) < 2 or "<style" in s:
+        return s
+    root = s[s.index("<svg"):s.index(">", s.index("<svg")) + 1]
+    for name in ("font-family", "xml:space"):
+        found = [re.search(r' %s="[^"]*"' % name, t) for t in tags]
+        if all(found) and " %s=" % name not in root:   # every <text> sets it, so no other element's inheritance changes
+            attr = collections.Counter(m.group(0) for m in found).most_common(1)[0][0]   # others keep their own override
+            s = re.sub(r"<text\b[^>]*>", lambda m: m.group(0).replace(attr, ""), s)
+            s = s.replace(root, root[:-1] + attr + ">", 1)
+            root = root[:-1] + attr + ">"
+    return s
+
+
 def write(rel, content):
+    if rel.endswith(".svg") and isinstance(content, str):
+        content = compact_svg(content)
     if rel.endswith(".html") and not rel.startswith(("admin/", "account/")) and isinstance(content, str):
         content = csp_meta(content)
     BUILD_H.update(rel.encode()); BUILD_H.update(content.encode("utf-8") if isinstance(content, str) else content)
