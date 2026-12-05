@@ -136,7 +136,7 @@ def showcase(lang, g, tools):
     meta = {x["id"]: x for x in REG["tools"]}
     url = lambda i: "%s/apps/%s/" % (P, i)
     ico = lambda c: g["icon_svg"](TOOL_ICON.get(c, "tokens"), 20)
-    lead = next((x for x in tools if shot(lang, x[0], "")), None)
+    lead = next((x for x in sorted(tools, key=lambda x: x[0] != "prompt-builder") if shot(lang, x[0], "")), None)   # its sample is localised
     frame = ('<figure class="frame"><a href="%s"><span class="fbar" aria-hidden="true"><i></i><i></i><i></i></span>%s</a><figcaption>%s</figcaption></figure>'
              % (url(lead[0]), shot(lang, lead[0], esc(lead[1]), True), esc(lead[1]))) if lead else ""
     chips = '<nav class="tchips" aria-label="%s">%s</nav>' % (esc(t(lang, "g_tools")), "".join(
