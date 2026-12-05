@@ -81,11 +81,11 @@ def flow(sc):
         b += f'<div class="track"{at(.2)}></div><div class="packet" data-x0="{120 + bw / 2:.0f}" data-x1="{1800 - bw / 2:.0f}"></div>'
         if cap: b += f'<div class="cap" style="top:730px"{at(.2 + n * step)}>{e(cap)}</div>'
     elif var == 1:
-        gap = 24; bw = (1920 - 240 - gap * (n - 1)) / n; base = 750 if cap else 850; h0 = 230; dh = min(110, (base - 270 - h0) / max(1, n - 1))
+        gap = 24; bw = (1920 - 240 - gap * (n - 1)) / n; base = 750 if cap else 850; h0 = 340; dh = min(110, (base - 270 - h0) / max(1, n - 1))
         for k, t in enumerate(sc["nodes"]):
             col = COL[k % 4]; hh = h0 + k * dh
             b += (f'<div class="stair lit"{at(.1 + k * step)} data-seq="{k}" style="left:{120 + k * (bw + gap):.0f}px;top:{base - hh:.0f}px;width:{bw:.0f}px;height:{hh:.0f}px;border-color:{col};background:linear-gradient(180deg,{col}40,#0c1426 85%)">'
-                  f'<b style="color:{col}">{k + 1}</b><span style="font-size:{fs(t, [(14, 50), (30, 42), (999, 38)])}px">{e(t)}</span></div>')
+                  f'<b style="color:{col}">{k + 1}</b>{node_icon(k, col)}<span style="font-size:{fs(t, [(14, 56), (30, 50), (999, 44)] if n < 5 else [(14, 44), (30, 40), (999, 36)])}px">{e(t)}</span></div>')
         if cap: b += f'<div class="cap" style="top:780px"{at(.2 + n * step)}>{e(cap)}</div>'
     else:
         top = 260; avail = (760 if cap else 870) - top; rh = avail / n
@@ -161,9 +161,9 @@ def compare(sc):
             its = "".join(f'<li{at(tm)}><u style="color:{col}">{mark}</u><span>{e(i)}</span></li>' for i, tm in zip(sd["items"], times))
             b += f'<div class="cmp"{at(t)} style="left:{120 + k * 860}px;border-color:{col};background:linear-gradient(180deg,{col}22,#0c1426 45%)"><h3 style="color:{col}">{e(sd["title"])}</h3><ul>{its}</ul></div>'
         else:
-            y = 260 + k * 310; n = len(sd["items"]); w = (1680 - 28 * (n - 1)) / n
+            y = 215 + k * 335; n = len(sd["items"]); w = (1680 - 28 * (n - 1)) / n
             b += f'<div class="lane-h"{at(t)} style="top:{y}px;color:{col}">{mark}&nbsp; {e(sd["title"])}</div>'
-            b += "".join(f'<div class="tile lit"{at(tm)} data-seq="{k * 3 + j}" style="left:{120 + j * (w + 28):.0f}px;top:{y + 80}px;width:{w:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}2e,#0c1426 70%)">{e(i)}</div>' for j, (i, tm) in enumerate(zip(sd["items"], times)))
+            b += "".join(f'<div class="tile lit"{at(tm)} data-seq="{k * 3 + j}" style="left:{120 + j * (w + 28):.0f}px;top:{y + 68}px;width:{w:.0f}px;border-color:{col};background:linear-gradient(160deg,{col}2e,#0c1426 70%)"><b style="color:{col}">{mark}</b><span style="font-size:{fs(i, [(30, 56), (44, 48), (999, 40)])}px">{e(i)}</span></div>' for j, (i, tm) in enumerate(zip(sd["items"], times)))
         t = times[-1] + .2
     if var == 0: b += '<div class="vs a-card">VS</div>'
     return b
@@ -283,7 +283,7 @@ html,body{margin:0;background:#0a0e1a}
 .stair{position:absolute;border:3px solid;border-radius:22px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px;font-weight:700;line-height:1.22}.stair b{font:900 84px/1 BVP,sans-serif}
 .vline{position:absolute;left:226px;width:8px;border-radius:4px;background:#5a6987;transform-origin:top}
 .dotn{position:absolute;left:194px;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 38px BVP,sans-serif;color:#0a0e1a}
-.vstep{position:absolute;width:1200px;border:3px solid;border-radius:20px;box-sizing:border-box;display:flex;align-items:center;padding:0 48px;font-weight:700;white-space:nowrap}
+.vstep{position:absolute;width:1200px;border:3px solid;border-radius:20px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 48px;font-weight:700;white-space:nowrap}
 .scard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.scard.alt{border-color:#facc15;background:linear-gradient(200deg,#facc1518,#0c1426 60%)}
 .scard.split{left:120px;right:auto;width:880px}.sv{font-weight:900;color:#22d3ee;line-height:1.1;white-space:nowrap}.sv+.sv{color:#e6edf7}
 .sweep{position:absolute;left:30%;right:30%;bottom:20px;height:10px;border-radius:5px;background:#22d3ee;transform-origin:left}
@@ -295,7 +295,7 @@ html,body{margin:0;background:#0a0e1a}
 .qico{position:absolute;right:170px;width:260px;height:260px;border-radius:50%;border:5px solid #facc15;background:#0c1426;display:flex;align-items:center;justify-content:center}
 .qchip{position:absolute;top:600px;height:250px;border:3px solid;border-radius:12px;background:#0c1426;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 24px;text-align:center;font:700 40px/1.25 BVP,sans-serif}.qchip b{font:900 64px/1 BVP,sans-serif}
 .lane-h{position:absolute;left:120px;font:900 50px/1.2 BVP,sans-serif}
-.tile{position:absolute;height:200px;border:3px solid;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 24px;font:700 44px/1.25 BVP,sans-serif}
+.tile{position:absolute;height:252px;flex-direction:column;gap:14px;border:3px solid;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 24px;font:700 56px/1.2 BVP,sans-serif}.tile b{font:900 84px/1 BVP,sans-serif}
 """
 
 JS = """
