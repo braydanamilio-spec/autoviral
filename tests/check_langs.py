@@ -68,6 +68,33 @@ class Langs(unittest.TestCase):
         self.assertEqual(len([s for s in slots if s["id"]]), 9)
         self.assertEqual(max(collections.Counter(s["date"] for s in slots if s["id"]).values()), 1)
 
+    def test_private_test_is_private_and_gated(self):
+        import contextlib, io, tempfile
+        from unittest import mock
+        G = GC.GP
+        d = tempfile.mkdtemp(); v = os.path.join(d, "x.mp4"); open(v, "wb").write(b"0")
+        posts = []
+
+        def gc(method, path, body=None, **kw):
+            if path == "posts":
+                posts.append(body)
+            return 200, {"post": {"id": "1", "status": "draft"}}
+
+        def run(env, *extra):
+            argv = ["g", "--story", "long-x", "--lang", "en", "--kind", "long", "--video", v, "--title", "t", "--platforms", "yt", "--send", "--private-test", *extra]
+            with mock.patch.object(sys, "argv", argv), mock.patch.object(G, "ENV", env), mock.patch.object(G, "gc", gc), mock.patch.object(G, "upload", lambda *a: "m"), \
+                    mock.patch.object(G, "accounts", lambda: [{"id": 43, "platform": "youtube"}]), mock.patch.object(G, "QF", os.path.join(d, "q.json")), contextlib.redirect_stdout(io.StringIO()):
+                G.main()
+        ok = {"GRABCAST_ACC_YT_EN": "43", "GRABCAST_API_KEY": "k", "GRABCAST_WORKSPACE": "w"}
+        with self.assertRaises(SystemExit):
+            run(ok)                                                   # not approved
+        with self.assertRaises(SystemExit):
+            run({}, "--approved-id", "long-x:en.long")                # no account mapped
+        self.assertEqual(posts, [])
+        run(ok, "--approved-id", "long-x:en.long")
+        opt = posts[0]["targets"][0]["options"]
+        self.assertEqual((opt["privacy_status"], opt["contains_synthetic_media"]), ("private", True))
+
     def test_grabcast_off_and_gated(self):
         c = GC.cfg()
         self.assertFalse(GC.enabled(c))

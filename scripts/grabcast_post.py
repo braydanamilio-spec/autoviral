@@ -126,10 +126,26 @@ def upload(path, kind, dur_ms, idem, mime):
     if st >= 400: sys.exit("complete: " + err(st, d))
     return str((d.get("media") or {}).get("id") or mid)
 
+def fill_from_script(a):
+    """Long video: metadata from the render script + the artifact files. No blog link (the post is not published at test time)."""
+    import long_release as LR
+    S = json.load(open(a.from_script, encoding="utf-8"))
+    slug, a.lang = os.path.basename(a.from_script)[:-5].split(".", 1)
+    stem = os.path.splitext(a.video or "")[0]
+    for ext in (".words.json", ".thumb.png"):
+        if not os.path.exists(stem + ext): sys.exit("missing next to the video: " + os.path.basename(stem) + ext)
+    M = LR.meta(slug, a.lang, {}, S, json.load(open(stem + ".words.json", encoding="utf-8")), "", None)
+    if not M["chapters"]: sys.exit("chapters do not match words.json: the artifact is from another version of the script")
+    desc, tags = LR.grabcast_text(M)
+    a.story, a.kind, a.platforms = a.story or "long-" + slug, "long", "yt"
+    a.title, a.description, a.tags = a.title or M["title"], a.description or desc, a.tags or ",".join(tags)
+    a.thumb = a.thumb or stem + ".thumb.png"
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--list", action="store_true"); ap.add_argument("--story"); ap.add_argument("--lang"); ap.add_argument("--kind", choices=["short", "long"], default="short")
-    ap.add_argument("--video"); ap.add_argument("--thumb"); ap.add_argument("--title"); ap.add_argument("--description", default=""); ap.add_argument("--tags", default="")
+    ap.add_argument("--video"); ap.add_argument("--thumb"); ap.add_argument("--title"); ap.add_argument("--from-script", help="render/long/<slug>.<lang>.json: title, description (chapters, sources), tags; thumbnail next to --video")
+    ap.add_argument("--private-test", action="store_true", help="schedule ~20 min ahead with privacy_status=private (never public)"); ap.add_argument("--description", default=""); ap.add_argument("--tags", default="")
     ap.add_argument("--duration-ms", type=int, default=0); ap.add_argument("--platforms", default="yt,fb"); ap.add_argument("--timezone", default="UTC")
     ap.add_argument("--schedule-at"); ap.add_argument("--approved-id", action="append", default=[], help="story:lang.kind override")
     ap.add_argument("--send", action="store_true", help="really call GrabCast (default dry-run)")
@@ -138,10 +154,15 @@ def main():
     if a.list:
         for x in accounts(): print(x.get("id"), plat(x), x.get("display_name") or x.get("username") or "", x.get("status") or "")
         return
+    if a.from_script: fill_from_script(a)
     for need in ("story", "lang", "video", "title"):
         if not getattr(a, need): ap.error(f"--{need} required")
     if a.lang not in DISC: ap.error("lang must be one of " + ",".join(DISC))
     if not os.path.exists(a.video): sys.exit("video not found")
+    if a.private_test:
+        if a.schedule_at: ap.error("--private-test picks its own time: drop --schedule-at")
+        if a.platforms != "yt": ap.error("--private-test is YouTube only: --platforms yt")
+        a.schedule_at = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
     sched = bool(a.schedule_at)
     if sched and not a.send: ap.error("--schedule-at needs --send")
     if sched and not approved(a.story, a.lang, a.kind, a.approved_id):
@@ -166,11 +187,13 @@ def main():
         if accs and not acc: plan.append((p, aid, "account not in workspace")); continue
         if not guard_ok(q, aid, pl): plan.append((p, aid, f"daily guard reached ({DAILY_CAP.get(pl, 2)})")); continue
         plan.append((p, aid, "ok"))
-    mode = "SCHEDULE " + a.schedule_at if sched else "DRAFT"
+    mode = ("PRIVATE TEST " if a.private_test else "SCHEDULE ") + a.schedule_at if sched else "DRAFT"
     print(f"[{'SEND' if a.send else 'DRY-RUN'}] {a.story} {a.lang}.{a.kind} → {mode}; video={os.path.getsize(a.video)} bytes")
     for p, aid, why in plan: print(f"  target {p}: account={aid or '-'} {why}")
     ready = [(p, aid) for p, aid, why in plan if why == "ok"]
-    if not a.send or not ready: return
+    print(f"  title: {a.title[:100]}\n  thumbnail: {a.thumb or '-'}; synthetic media declared; caption {len(caption)} chars")
+    if not a.send: return
+    if len(ready) != len(plan) or not ready: sys.exit("NOT SENT: a target is not ready (see above)")
 
     base_key = hashlib.sha1(f"{a.story}|{a.lang}|{a.kind}".encode()).hexdigest()[:32]
     mime = "video/mp4"
@@ -179,14 +202,14 @@ def main():
     targets = []
     for p, aid in ready:
         if p == "yt":
-            opt = {"privacy_status": "public" if sched else "private", "made_for_kids": False, "contains_synthetic_media": True, "category_id": "27"}
+            opt = {"privacy_status": "public" if sched and not a.private_test else "private", "made_for_kids": False, "contains_synthetic_media": True, "category_id": "27"}
             if a.thumb:  # thumbnail support is unverified in the API: upload as media and pass its id; validate step reports problems
                 opt["thumbnail_media_id"] = upload(a.thumb, "short", 0, "th-" + base_key, "image/png" if a.thumb.endswith(".png") else "image/jpeg")
             targets.append({"account_id": aid, "kind": "short" if a.kind == "short" else "video", "options": opt})
         else:
             targets.append({"account_id": aid, "kind": "reel" if a.kind == "short" else "video", "options": {}})
     body = {"title": a.title[:100], "caption": caption, "media_ids": [mid], "timezone": a.timezone, "targets": targets}
-    st, d = gc("POST", "posts", body, idem="post-" + base_key + ("-s" if sched else "-d"))
+    st, d = gc("POST", "posts", body, idem="post-" + base_key + ("-p" if a.private_test else "-s" if sched else "-d"))
     pid = str(((d.get("post") or d) if isinstance(d, dict) else {}).get("id") or "")
     if st >= 400 or not pid: sys.exit("create post: " + err(st, d))
     print("post", pid, "status", (d.get("post") or d).get("status"))

@@ -61,6 +61,9 @@ GrabCast không nối được 5 Page AutoViral (cần popup consent), nên Face
 - Workflow `.github/workflows/publish-facebook.yml` (secrets `FB_PAGE_ID_<KEY>`, `FB_PAGE_TOKEN_<KEY>`).
 - ⚠️ Meta app ở chế độ **Development**: bài đăng bằng Page token có thể chỉ hiện với người có vai trò trong app (Admin/Dev/Tester) — chưa kiểm chứng. Cách test an toàn (CHƯA làm): `--send` một reel DRAFT, xem trong Meta Business Suite → Reels → Bản nháp; nếu cần kiểm tra hiển thị: lên lịch 1 reel xa nhất có thể (vd +60 ngày) rồi xoá trong Business Suite. Cần Page token có `pages_manage_posts` + `pages_read_engagement`; cần app Live (App Review) để mọi người xem được.
 
+## Đăng thử riêng tư (chủ tự chạy)
+Nháp GrabCast (`--send`) **không** lên YouTube. Muốn thử trên YouTube: `--private-test` = lên lịch ~20 phút sau, `privacy_status=private`, chỉ YouTube, video dài; vẫn cần `approved` (hoặc chủ gõ `--approved-id`). Workflow: `private_test=true`, `approved_id=long-<slug>:<lang>.long`. Metadata lấy từ `render/long` + words.json (không có link blog). Chưa kiểm chứng: GrabCast có giữ private thật không, thumbnail qua API.
+
 ## Quy tắc
 Không đăng public nếu chưa `approved` trong admin; nháp → duyệt → lịch. Không in khóa; repo công khai nên không ghi email/khóa vào file tracked.
 

@@ -9,7 +9,7 @@ on:
       lang: { description: "pt-BR | en | de | fr | vi", required: true }
       kind: { description: "short | long", required: true, default: short }
       video: { description: "path of the mp4 in the repo (e.g. out/x.en.mp4)", required: true }
-      title: { description: "title", required: true }
+      title: { description: "title (empty with private_test: taken from the render script)", required: false, default: "" }
       description: { description: "description (AI disclosure is appended automatically)", required: false, default: "" }
       tags: { description: "comma separated", required: false, default: "" }
       platforms: { description: "yt,fb", required: false, default: "yt,fb" }
@@ -17,6 +17,8 @@ on:
       artifact: { description: "artifact name, e.g. videos-<slug>", required: false, default: "" }
       send: { description: "true = really create the draft", required: false, default: "false" }
       schedule_at: { description: "ISO UTC; needs send=true and an approved artifact", required: false, default: "" }
+      private_test: { description: "true = long video, YouTube PRIVATE, ~20 min ahead; metadata from render/long; needs approved_id", required: false, default: "false" }
+      approved_id: { description: "your approval, e.g. long-rag:en.long (if the artifact is not approved in /admin)", required: false, default: "" }
   workflow_call:
     inputs:
       story: { type: string, required: true }
@@ -65,6 +67,8 @@ jobs:
       IN_PLATFORMS: ${{ inputs.platforms }}
       IN_SEND: ${{ inputs.send }}
       IN_SCHEDULE: ${{ inputs.schedule_at }}
+      IN_PRIVATE: ${{ inputs.private_test }}
+      IN_APPROVED: ${{ inputs.approved_id }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref_name }}" }
@@ -78,11 +82,16 @@ jobs:
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
           path: out/
+      - name: Pillow (private test reads chapters from the render code)
+        if: ${{ inputs.private_test == 'true' }}
+        run: pip install -q pillow numpy
       - name: Post via GrabCast
         run: |
           args=(--story "$IN_STORY" --lang "$IN_LANG" --kind "$IN_KIND" --video "$IN_VIDEO" --title "$IN_TITLE" --description "$IN_DESC" --tags "$IN_TAGS" --platforms "$IN_PLATFORMS")
           if [ "$IN_SEND" = "true" ]; then args+=(--send); fi
           if [ -n "$IN_SCHEDULE" ]; then args+=(--schedule-at "$IN_SCHEDULE"); fi
+          if [ "$IN_PRIVATE" = "true" ]; then base=$(basename "$IN_VIDEO" .mp4); args+=(--private-test --from-script "render/long/$base.json" --platforms yt); fi
+          if [ -n "$IN_APPROVED" ]; then args+=(--approved-id "$IN_APPROVED"); fi
           python3 scripts/grabcast_post.py "${args[@]}"
       - name: Commit daily guard
         run: |

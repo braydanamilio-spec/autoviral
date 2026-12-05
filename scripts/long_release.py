@@ -60,16 +60,22 @@ def meta(slug, lang, item, S, words, base, publish_at):
             "publish_at": publish_at, "chapters": len(ch), "run_id": item.get("run_id"), "qc_post": ((item.get("qc") or {}).get("post") or {}).get("score")}
 
 
-def grabcast_cmd(M, mp4, thumb, account_note="GRABCAST_ACC_YT_VI=41"):
-    """Dry-run grabcast_post.py command for one long video (YouTube only). grabcast appends the AI-voice + trademark lines and the
-    hashtags itself, and caps the caption at 2200 chars: our description goes in without its DISC tail, sources dropped first if long."""
-    import shlex, subprocess
+def grabcast_text(M):
+    """(description, hashtags) for grabcast_post.py, which appends the AI-voice + trademark lines itself."""
     disc = disc_lines().get(M["lang"], "")
     d = M["description"].replace(disc, "").rstrip()
     tags = [t for t in M["tags"] if " " not in t][:6]                     # hashtags: single words only (no "#trí tuệ nhân tạo")
     room = 2200 - len(disc) - len(" ".join("#" + t for t in tags)) - 8
     if len(d) > room: d = re.sub(r"\n(Nguồn|Sources):\n(- [^\n]*\n?)+", "\n", d).rstrip()   # too long: drop the sources list first
     d = d[:room]
+    return d, tags
+
+
+def grabcast_cmd(M, mp4, thumb, account_note="GRABCAST_ACC_YT_VI=41"):
+    """Dry-run grabcast_post.py command for one long video (YouTube only). grabcast appends the AI-voice + trademark lines and the
+    hashtags itself, and caps the caption at 2200 chars: our description goes in without its DISC tail, sources dropped first if long."""
+    import shlex, subprocess
+    d, tags = grabcast_text(M)
     try: ms = int(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout) * 1000)
     except ValueError: ms = 0
     utc = datetime.datetime.fromisoformat(M["publish_at"]).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
