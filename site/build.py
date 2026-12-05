@@ -917,6 +917,10 @@ def _cjk(c):
     return ord(c) >= 0x2E80
 
 
+def _glued(w, k):   # True when w must not be cut before index k: a mark / Thai following vowel, or right after a Thai leading vowel
+    return 0 < k < len(w) and (unicodedata.category(w[k])[0] == "M" or w[k] in "\u0e30\u0e32\u0e33\u0e45" or "\u0e40" <= w[k - 1] <= "\u0e44" or w[k - 1] == "\u094d")
+
+
 def wrap(text, n, maxlines=None):
     out, cur = [], ""
     if len(text.split()) == 1 and any(_cjk(c) for c in text):   # no spaces (ja/zh/th): wrap by character width
@@ -924,7 +928,10 @@ def wrap(text, n, maxlines=None):
         for c in text:
             w = 1.8 if _cjk(c) else 1.0
             if wd + w > n and cur:
-                out.append(cur); cur, wd = "", 0.0
+                k = len(cur)
+                while k > 1 and _glued(cur + c, k):
+                    k -= 1
+                out.append(cur[:k]); cur = cur[k:]; wd = _tw(cur)
             cur += c; wd += w
         if cur:
             out.append(cur)
@@ -978,7 +985,9 @@ def flow_wrap(text, n):
             while k < len(w) and wd + _tw(w[k]) <= room - (0 if _cjk(w[k]) else 1):
                 wd += _tw(w[k]); k += 1
             k = max(k, 1)
-            piece = w[:k] + ("" if _cjk(w[k - 1]) else "-")
+            while k > 1 and _glued(w, k):
+                k -= 1
+            piece = w[:k] + ("" if _cjk(w[k - 1]) or "\u0e00" <= w[k - 1] <= "\u0e7f" else "-")
             cur = (cur + " " + piece).strip(); out.append(cur); cur = ""; w = w[k:]
         if cur and _tw(cur) + 1 + _tw(w) > n:
             out.append(cur); cur = w
