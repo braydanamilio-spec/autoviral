@@ -1,136 +1,7 @@
 {
  "stories": [
   {
-   "age_hours": 6.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-04T20:53:47Z",
-   "fit_hits": [
-    "release",
-    "copilot",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-9d249009f4",
-   "items": [
-    "3be7031c99e3"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 51,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot in VS Code, November 2026 releases",
-   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
-  },
-  {
-   "age_hours": 2.2,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.92,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-05T01:19:21Z",
-   "fit_hits": [
-    "release",
-    "api",
-    "update"
-   ],
-   "hn_points": 0,
-   "id": "s-04649ec9b7",
-   "items": [
-    "c625f86195ce"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "google"
-   ],
-   "priority": "normal",
-   "score": 50,
-   "sources": [
-    "gemini-cli"
-   ],
-   "title": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
-  },
-  {
-   "age_hours": 0.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 1.0,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-05T02:59:33Z",
-   "fit_hits": [
-    "agent",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-578c3e5361",
-   "items": [
-    "dbe1af0d4173"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "openai"
-   ],
-   "priority": "normal",
-   "score": 49,
-   "sources": [
-    "openai-python"
-   ],
-   "title": "v3.64.0",
-   "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0"
-  },
-  {
-   "age_hours": 9.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.67,
-    "hn": 0.94,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-04T18:03:19Z",
-   "fit_hits": [
-    "claude"
-   ],
-   "hn_points": 300,
-   "id": "s-977b13d55e",
-   "items": [
-    "6bd6e9a95d42"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "normal",
-   "score": 48,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Claude still falls for old jailbreak exploits",
-   "url": "https://spectrum.ieee.org/anthropic-ipo-security"
-  },
-  {
-   "age_hours": 82.0,
+   "age_hours": 91.0,
    "breaking": false,
    "components": {
     "corroboration": 1.0,
@@ -171,40 +42,40 @@
    "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
   },
   {
-   "age_hours": 11.5,
+   "age_hours": 15.6,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.58,
+    "fit": 1.0,
+    "freshness": 0.5,
     "hn": 0.0,
-    "trust": 0.95
+    "trust": 0.85
    },
-   "first_published": "2026-12-04T16:00:00Z",
+   "first_published": "2026-12-04T20:53:47Z",
    "fit_hits": [
-    "chatgpt",
-    "gpt",
-    "how to"
+    "release",
+    "copilot",
+    "update"
    ],
    "hn_points": 0,
-   "id": "s-9d20888656",
+   "id": "s-9d249009f4",
    "items": [
-    "31eb90e147dd"
+    "3be7031c99e3"
    ],
    "n_sources": 1,
    "orgs": [
-    "openai"
+    "github"
    ],
    "priority": "normal",
-   "score": 46,
+   "score": 45,
    "sources": [
-    "openai-news"
+    "github-changelog"
    ],
-   "title": "Expanding AI access for California’s public servants",
-   "url": "https://openai.com/index/expanding-ai-access-california-government"
+   "title": "GitHub Copilot in VS Code, November 2026 releases",
+   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
   },
   {
-   "age_hours": 81.8,
+   "age_hours": 90.8,
    "breaking": false,
    "components": {
     "corroboration": 0.4,
@@ -241,167 +112,136 @@
    "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
   },
   {
-   "age_hours": 4.9,
+   "age_hours": 11.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.75,
-    "hn": 0.0,
-    "trust": 0.85
-   },
-   "first_published": "2026-12-04T22:38:42Z",
-   "fit_hits": [
-    "copilot",
-    "api"
-   ],
-   "hn_points": 0,
-   "id": "s-f0140765b5",
-   "items": [
-    "baad84fab879"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "normal",
-   "score": 43,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "Copilot usage metrics API adds user pull request activity",
-   "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
-  },
-  {
-   "age_hours": 11.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
+    "fit": 0.83,
     "freshness": 0.58,
-    "hn": 1.0,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-04T16:00:11Z",
-   "fit_hits": [
-    "crypto"
-   ],
-   "hn_points": 800,
-   "id": "s-28b623dd60",
-   "items": [
-    "2d2a71b36f53"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 42,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-   "url": "https://an.dywa.ng/ecc.html"
-  },
-  {
-   "age_hours": 31.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.96,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-03T20:30:54Z",
-   "fit_hits": [
-    "deepseek"
-   ],
-   "hn_points": 375,
-   "id": "s-68bf163bba",
-   "items": [
-    "7d213894f062"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-   "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
-  },
-  {
-   "age_hours": 26.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 1.0,
-    "freshness": 0.25,
     "hn": 0.0,
-    "trust": 0.85
+    "trust": 0.75
    },
-   "first_published": "2026-12-04T01:29:34Z",
+   "first_published": "2026-12-05T01:19:21Z",
    "fit_hits": [
-    "introduc",
-    "agent",
-    "copilot"
+    "release",
+    "api",
+    "update"
    ],
    "hn_points": 0,
-   "id": "s-98f0ee3b52",
+   "id": "s-04649ec9b7",
    "items": [
-    "65415e277952"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "github"
-   ],
-   "priority": "skip",
-   "score": 38,
-   "sources": [
-    "github-changelog"
-   ],
-   "title": "GitHub Copilot server-to-server authentication is now generally available",
-   "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
-  },
-  {
-   "age_hours": 23.5,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.92,
-    "freshness": 0.33,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-04T04:04:20Z",
-   "fit_hits": [
-    "agent",
-    "gemini",
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-b68f8150c5",
-   "items": [
-    "c2fbff8463cb"
+    "c625f86195ce"
    ],
    "n_sources": 1,
    "orgs": [
     "google"
    ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "gemini-cli"
+   ],
+   "title": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261205.g8ba1fdb29"
+  },
+  {
+   "age_hours": 18.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.33,
+    "freshness": 0.42,
+    "hn": 0.96,
+    "trust": 0.6
+   },
+   "first_published": "2026-12-04T18:03:19Z",
+   "fit_hits": [
+    "claude"
+   ],
+   "hn_points": 350,
+   "id": "s-977b13d55e",
+   "items": [
+    "6bd6e9a95d42"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "hackernews"
+   ],
+   "priority": "normal",
+   "score": 42,
+   "sources": [
+    "hn-top"
+   ],
+   "title": "Claude still falls for old jailbreak exploits",
+   "url": "https://spectrum.ieee.org/anthropic-ipo-security"
+  },
+  {
+   "age_hours": 20.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.83,
+    "freshness": 0.33,
+    "hn": 0.0,
+    "trust": 0.95
+   },
+   "first_published": "2026-12-04T16:00:00Z",
+   "fit_hits": [
+    "chatgpt",
+    "gpt",
+    "how to"
+   ],
+   "hn_points": 0,
+   "id": "s-9d20888656",
+   "items": [
+    "31eb90e147dd"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
+   "priority": "normal",
+   "score": 40,
+   "sources": [
+    "openai-news"
+   ],
+   "title": "Expanding AI access for California’s public servants",
+   "url": "https://openai.com/index/expanding-ai-access-california-government"
+  },
+  {
+   "age_hours": 9.6,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.5,
+    "freshness": 0.58,
+    "hn": 0.0,
+    "trust": 0.8
+   },
+   "first_published": "2026-12-05T02:59:33Z",
+   "fit_hits": [
+    "agent",
+    "api"
+   ],
+   "hn_points": 0,
+   "id": "s-578c3e5361",
+   "items": [
+    "dbe1af0d4173"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "openai"
+   ],
    "priority": "skip",
    "score": 38,
    "sources": [
-    "google-dev"
+    "openai-python"
    ],
-   "title": "Bringing Google Antigravity to Your Eclipse IDE!",
-   "url": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/"
+   "title": "v3.64.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.64.0"
   },
   {
-   "age_hours": 55.1,
+   "age_hours": 64.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -432,98 +272,39 @@
    "url": "https://www.dwarkesh.com/p/no-internal-external-gap"
   },
   {
-   "age_hours": 23.3,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.17,
-    "freshness": 0.33,
-    "hn": 0.94,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-04T04:14:12Z",
-   "fit_hits": [
-    "api"
-   ],
-   "hn_points": 275,
-   "id": "s-0f95fa92ee",
-   "items": [
-    "a131feb86981"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
-   "url": "https://futurism.com/artificial-intelligence/openai-financial-trouble"
-  },
-  {
-   "age_hours": 3.0,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.83,
-    "hn": 0.9,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-05T00:32:42Z",
-   "fit_hits": [],
-   "hn_points": 250,
-   "id": "s-2ced144ca3",
-   "items": [
-    "e030c0b3894d"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 37,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "My OpenAI Dot made a discovery without me asking",
-   "url": "https://echo.ls/dots-cwc/"
-  },
-  {
-   "age_hours": 9.7,
+   "age_hours": 13.9,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
     "fit": 0.5,
-    "freshness": 0.58,
+    "freshness": 0.5,
     "hn": 0.0,
-    "trust": 0.75
+    "trust": 0.85
    },
-   "first_published": "2026-12-04T17:49:23Z",
+   "first_published": "2026-12-04T22:38:42Z",
    "fit_hits": [
-    "release"
+    "copilot",
+    "api"
    ],
    "hn_points": 0,
-   "id": "s-a7a57e128e",
+   "id": "s-f0140765b5",
    "items": [
-    "e0b5b83cf791"
+    "baad84fab879"
    ],
    "n_sources": 1,
    "orgs": [
-    "nvidia"
+    "github"
    ],
    "priority": "skip",
    "score": 37,
    "sources": [
-    "nvidia-dev"
+    "github-changelog"
    ],
-   "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
-   "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/"
+   "title": "Copilot usage metrics API adds user pull request activity",
+   "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
   },
   {
-   "age_hours": 54.5,
+   "age_hours": 63.5,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -555,67 +336,7 @@
    "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding"
   },
   {
-   "age_hours": 8.6,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.25,
-    "freshness": 0.67,
-    "hn": 0.0,
-    "trust": 0.8
-   },
-   "first_published": "2026-12-04T18:56:54Z",
-   "fit_hits": [
-    "rag"
-   ],
-   "hn_points": 0,
-   "id": "s-2188180bad",
-   "items": [
-    "4683c028943c"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "meta"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "meta-eng"
-   ],
-   "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
-   "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
-  },
-  {
-   "age_hours": 2.4,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.7,
-    "trust": 0.6
-   },
-   "first_published": "2026-12-05T01:08:51Z",
-   "fit_hits": [],
-   "hn_points": 75,
-   "id": "s-4087016f96",
-   "items": [
-    "135e75062a4f"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "hackernews"
-   ],
-   "priority": "skip",
-   "score": 36,
-   "sources": [
-    "hn-top"
-   ],
-   "title": "OpenAI math papers: exotic four-spheres, smooth Poincaré conjecture false",
-   "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
-  },
-  {
-   "age_hours": 83.1,
+   "age_hours": 92.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
@@ -647,21 +368,23 @@
    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
   },
   {
-   "age_hours": 1.6,
+   "age_hours": 40.0,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.0,
-    "freshness": 0.92,
-    "hn": 0.7,
+    "fit": 0.33,
+    "freshness": 0.17,
+    "hn": 0.96,
     "trust": 0.6
    },
-   "first_published": "2026-12-05T01:56:13Z",
-   "fit_hits": [],
-   "hn_points": 75,
-   "id": "s-adf0b0fa9e",
+   "first_published": "2026-12-03T20:30:54Z",
+   "fit_hits": [
+    "deepseek"
+   ],
+   "hn_points": 375,
+   "id": "s-68bf163bba",
    "items": [
-    "bb224601c2a1"
+    "7d213894f062"
    ],
    "n_sources": 1,
    "orgs": [
@@ -672,27 +395,60 @@
    "sources": [
     "hn-top"
    ],
-   "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
-   "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+   "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+   "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
   },
   {
-   "age_hours": 30.2,
+   "age_hours": 35.1,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.25,
-    "hn": 0.79,
+    "fit": 1.0,
+    "freshness": 0.17,
+    "hn": 0.0,
+    "trust": 0.85
+   },
+   "first_published": "2026-12-04T01:29:34Z",
+   "fit_hits": [
+    "introduc",
+    "agent",
+    "copilot"
+   ],
+   "hn_points": 0,
+   "id": "s-98f0ee3b52",
+   "items": [
+    "65415e277952"
+   ],
+   "n_sources": 1,
+   "orgs": [
+    "github"
+   ],
+   "priority": "skip",
+   "score": 36,
+   "sources": [
+    "github-changelog"
+   ],
+   "title": "GitHub Copilot server-to-server authentication is now generally available",
+   "url": "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
+  },
+  {
+   "age_hours": 20.5,
+   "breaking": false,
+   "components": {
+    "corroboration": 0.0,
+    "fit": 0.0,
+    "freshness": 0.33,
+    "hn": 1.0,
     "trust": 0.6
    },
-   "first_published": "2026-12-03T21:20:34Z",
+   "first_published": "2026-12-04T16:00:11Z",
    "fit_hits": [
-    "agent"
+    "crypto"
    ],
-   "hn_points": 125,
-   "id": "s-225bb71a6b",
+   "hn_points": 900,
+   "id": "s-28b623dd60",
    "items": [
-    "2d93313257a5"
+    "2d2a71b36f53"
    ],
    "n_sources": 1,
    "orgs": [
@@ -703,104 +459,39 @@
    "sources": [
     "hn-top"
    ],
-   "title": "Honeypots that hack the hacking agent back",
-   "url": "https://github.com/NebuSec/ArtexPot"
+   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+   "url": "https://an.dywa.ng/ecc.html"
   },
   {
-   "age_hours": 33.5,
+   "age_hours": 8.2,
    "breaking": false,
    "components": {
     "corroboration": 0.0,
-    "fit": 0.83,
-    "freshness": 0.17,
+    "fit": 0.17,
+    "freshness": 0.67,
     "hn": 0.0,
-    "trust": 0.92
+    "trust": 0.8
    },
-   "first_published": "2026-12-03T18:00:00Z",
+   "first_published": "2026-12-05T04:19:10Z",
    "fit_hits": [
-    "introduc",
-    "gemini",
     "api"
    ],
    "hn_points": 0,
-   "id": "s-36c7f1e7a2",
+   "id": "s-943b3fb4bc",
    "items": [
-    "7bcca3f215bd"
+    "f37f0fdd16e5"
    ],
    "n_sources": 1,
    "orgs": [
-    "google"
+    "openai"
    ],
    "priority": "skip",
    "score": 35,
    "sources": [
-    "google-ai-blog"
+    "openai-python"
    ],
-   "title": "Introducing mid-conversation instructions in the Gemini API",
-   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
-  },
-  {
-   "age_hours": 10.8,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.33,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.75
-   },
-   "first_published": "2026-12-04T16:45:45Z",
-   "fit_hits": [
-    "open source"
-   ],
-   "hn_points": 0,
-   "id": "s-c455afad96",
-   "items": [
-    "27a87b33b5e5"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "meta"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "pytorch"
-   ],
-   "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
-   "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/"
-  },
-  {
-   "age_hours": 11.7,
-   "breaking": false,
-   "components": {
-    "corroboration": 0.0,
-    "fit": 0.5,
-    "freshness": 0.58,
-    "hn": 0.0,
-    "trust": 0.65
-   },
-   "first_published": "2026-12-04T15:47:36Z",
-   "fit_hits": [
-    "agent",
-    "how to"
-   ],
-   "hn_points": 0,
-   "id": "s-fbb2fc1e71",
-   "items": [
-    "d6cbb287a9ba"
-   ],
-   "n_sources": 1,
-   "orgs": [
-    "aws"
-   ],
-   "priority": "skip",
-   "score": 35,
-   "sources": [
-    "aws-ml"
-   ],
-   "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
-   "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/"
+   "title": "v3.65.0",
+   "url": "https://github.com/openai/openai-python/releases/tag/v3.65.0"
   }
  ]
 }
