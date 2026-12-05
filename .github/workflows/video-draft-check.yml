@@ -1,0 +1,38 @@
+name: video-draft-check
+# Silent HyperFrames draft (no TTS, no cost, nothing stored or published) + report-only POST QC, on push of renderer changes:
+# read visual / pacing in the annotation. Draft timing is estimated, so scene times differ from a voiced render.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['render/beats.py', 'render/render_long.py', 'render/hf_scenes/**', '.github/workflows/video-draft-check.yml']
+permissions: { contents: read }
+concurrency: { group: video-draft-check, cancel-in-progress: false }
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy: { fail-fast: false, matrix: { lang: [es] } }
+    env: { SLUG: context-windows, LANG_: "${{ matrix.lang }}", DO_NOT_TRACK: "1", HYPERFRAMES_NO_TELEMETRY: "1", TTS_CACHE_ONLY: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: ./.github/actions/apt
+        with: { pkgs: "ffmpeg fonts-dejavu fonts-liberation fonts-freefont-ttf fonts-noto-cjk libraqm0 libfribidi0 tesseract-ocr tesseract-ocr-eng tesseract-ocr-spa" }
+      - run: pip install -q pillow numpy scenedetect==0.7.3 opencv-python-headless
+      - name: HyperFrames draft render
+        run: |
+          (cd render && HF_DURS_OUT=../out/hf-durs.json python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --audio-only --allow-silent)
+          python3 render/hf_scenes/build.py "render/long/$SLUG.$LANG_.json" out/hf-proj --durs out/hf-durs.json
+          (cd out/hf-proj && npx --yes hyperframes@latest render --output hero.mp4)
+          (cd render && HF_VIDEO="$GITHUB_WORKSPACE/out/hf-proj/hero.mp4" python3 render_long.py "long/$SLUG.$LANG_.json" ../out/long --allow-silent)
+      - name: QC report
+        run: |
+          mkdir -p out/qc
+          python3 scripts/qc_post.py "out/long/$SLUG.$LANG_.mp4" --script "render/long/$SLUG.$LANG_.json" --json out/qc/draft.json > out/qc/report.txt 2>&1 || true
+          cat out/qc/report.txt; test -s out/qc/draft.json
+          msg=$(head -c 3500 out/qc/report.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::notice title=Draft QC $SLUG.$LANG_::$msg"

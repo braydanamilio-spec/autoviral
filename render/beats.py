@@ -172,9 +172,9 @@ class PaceGuard:
     for HOLD s, takes a camera step: an INSTANT centred pull-back (punch-out) to another scale level. Instant, because an eased step
     is seen by the 8 fps QC proxy as two half-steps that can each stay under 6% (run 47039757948: stills up to 5.9 s). The level is
     chosen so the predicted change is >= 10%. Pulling back only moves content inward (never into the gutters); HUD/subtitles stay put."""
-    HOLD, NAT, MIN_STEP = 2.4, 0.09, 0.10   # NAT: a change of the HF picture itself must be >= 9% (QC counts 6%) to reset the timer
+    HOLD, NAT, MIN_STEP = 2.4, 0.075, 0.10   # NAT: change vs QC's anchor needed to reset the timer (QC counts 6%)
     LEVELS = (1.0, 0.95, 0.91)
-    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []; self.n = 0
+    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []; self.k = -1
     @staticmethod
     def proxy(im): return im.crop((90, 90, 1830, 880)).convert("L").resize((96, 44), Image.BOX).tobytes()
     def _changed(self, a, b): return sum(1 for x, y in zip(a, b) if abs(x - y) > 24) / float(len(a))
@@ -182,13 +182,13 @@ class PaceGuard:
     def frame(self, im, t, scene_left):
         """im: base frame (no subtitles). Returns the frame to show."""
         out = self._render(im, self.s); px = self.proxy(out)
-        self.n += 1
-        ch = None if self.anchor is None else self._changed(self.anchor, px)
-        if ch is None or ch >= self.NAT:
-            if DBG and ch is not None: print('  guard reset t=%.2f s=%.3f' % (t, self.s))
-            self.anchor = px; self.last = t
-        elif ch >= 0.06 and self.n % 3 == 0:   # QC counts this as its beat and moves its anchor: follow it, but do not trust it to reset the timer
+        k = int(t * 8 + 1e-6); sample = k != self.k; self.k = k   # QC looks at the video at 8 fps: judge natural change on the same grid
+        ch = None if self.anchor is None else (self._changed(self.anchor, px) if sample else 0.0)
+        if ch is None or ch >= 0.06:   # QC counts a beat here and moves its anchor: always follow it
             self.anchor = px
+            if ch is None or ch >= self.NAT:   # only a clear change resets the timer (a marginal one may not survive encoding)
+                if DBG and ch is not None: print('  guard reset t=%.2f s=%.3f' % (t, self.s))
+                self.last = t
         if t - self.last >= self.HOLD and scene_left > 0.9:   # still too long: instant camera step to the level that changes most (>= 10%)
             best = None
             for lv in sorted((x for x in self.LEVELS if x != self.s), key=lambda x: abs(x - self.s)):
