@@ -2569,6 +2569,39 @@ def share_inline_blocks(min_len=600, min_pages=3):
             open(p, "w", encoding="utf-8").write(n)
 
 
+_I18N = re.compile(r'<script id="i18n" type="application/json">(.*?)</script>', re.S)
+
+
+def share_i18n_common(min_pages=3):
+    """The #i18n JSON of the tool pages repeats most strings on every page of a language. The identical key/value pairs move to
+    one hashed file per language, which merges them back into the same element before any later script reads it."""
+    groups = {}
+    for r_, _, fs in os.walk(OUT):
+        for f_ in fs:
+            if f_.endswith(".html") and os.path.relpath(r_, OUT).split(os.sep)[0] != "admin":
+                p = os.path.join(r_, f_)
+                t = open(p, encoding="utf-8").read()
+                m = _I18N.search(t)
+                lang = re.search(r'<html[^>]* lang="([^"]+)"', t)
+                if m and lang:
+                    groups.setdefault(lang.group(1), []).append((p, json.loads(m.group(1))))
+    for lang, items in sorted(groups.items()):
+        if len(items) < min_pages:
+            continue
+        common = {k: v for k, v in items[0][1].items() if all(k in d and d[k] == v for _, d in items[1:])}
+        if not common:
+            continue
+        js = ("(function(){var e=document.currentScript.previousElementSibling,o=%s,d=JSON.parse(e.textContent);"
+              "for(var k in d)o[k]=d[k];e.textContent=JSON.stringify(o)})();" % json.dumps(common, ensure_ascii=False, separators=(",", ":")))
+        rel = "assets/js/i18n-%s.js" % hashlib.md5(js.encode("utf-8")).hexdigest()[:12]
+        write(rel, js)
+        for p, d in items:
+            own = json.dumps({k: v for k, v in d.items() if k not in common}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            tag = '<script id="i18n" type="application/json">%s</script><script src="/%s"></script>' % (own, rel)
+            t = open(p, encoding="utf-8").read()
+            open(p, "w", encoding="utf-8").write(_I18N.sub(lambda m: tag, t, count=1))
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -2596,6 +2629,7 @@ def main():
     build_pwa()
     build_admin()
     build_apps_hub()
+    share_i18n_common()
     share_inline_blocks()
     build_seo()
     build_llms()
