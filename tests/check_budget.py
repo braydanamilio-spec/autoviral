@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Size budgets: each HTML page < 150 KB raw, site/public < 150 MB, tracked repo < 400 MB. Usage: check_budget.py [public]"""
+"""Size budgets: each HTML page < 150 KB raw, site/public < PUBLIC_MB (tests/budget_limits.py), tracked repo < 400 MB. Usage: check_budget.py [public]"""
 import os, subprocess, sys
 from budget_limits import PUBLIC_MB
 PUB = sys.argv[1] if len(sys.argv) > 1 else "site/public"

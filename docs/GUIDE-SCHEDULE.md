@@ -4,7 +4,7 @@ Rule: 3-5 articles per week per language; web articles publish when every QA gat
 
 ## Status after the 2026-12-05 batches
 
-vi and en: 5 a week through 2027-02-14, then vi 2 / en 3 in the week of 02-15; weeks of 02-22 and 03-01 empty (about 6-7 pieces per language missing for 3 a week). Held: flashcards (variety gate), vi token-cost. The other 13 languages are unchanged. Size budget is now 150 MB (owner decision relayed 2026-12-05); build with the whole queue: 92.0 MB. The tables below are the earlier snapshot, before these batches.
+vi and en: 5 a week through 2027-02-14, then vi 2 / en 3 in the week of 02-15; weeks of 02-22 and 03-01 empty (about 6-7 pieces per language missing for 3 a week). Held: flashcards (variety gate), vi token-cost. The other 13 languages are unchanged. Size budget is now 200 MB (owner decision relayed 2026-12-05); build with the whole queue: 92.0 MB. The tables below are the earlier snapshot, before these batches.
 
 ## Count per week (scheduled today)
 

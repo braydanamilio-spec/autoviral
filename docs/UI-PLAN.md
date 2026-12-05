@@ -16,4 +16,4 @@ Order follows the owner's request. Language mixing is handled by the SEO session
 
 Checked on the live site: resources, compare, apps tab bar, about, partnerships, search, one og:image, in-body figures (en dark/light mobile and desktop, ar mobile light).
 
-Not verified: hi/th/ja figures on the live site, Lighthouse on the commit with the new figures. Figures keep a dark card in the light theme. public/ is 79.7 of the then 80 MB budget (150 MB since 2026-12-05).
+Not verified: hi/th/ja figures on the live site, Lighthouse on the commit with the new figures. Figures keep a dark card in the light theme. public/ is 79.7 of the then 80 MB budget (200 MB since 2026-12-05).

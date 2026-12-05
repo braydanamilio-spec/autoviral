@@ -29,7 +29,7 @@ Google treats many pages produced mainly to rank, with little value for readers,
 - The vi/en queue (about 7 a week) was re-spread with `publish_queue.py repace --apply` to 4 a week (Mon, Tue, Thu, Fri; order kept, now runs to late January 2027), leaving one slot for newly approved pieces. `docs/CONTENT-CALENDAR.md` shows the original dates; the front matter `publish_at` is authoritative.
 - Not capped: video companion posts (their time is the video's) and news.
 
-**Owner decision 2026-12-05 (given in the coordinating chat, relayed to the writing session):** translate into all 13 other languages and let translations publish on schedule with AI review only, no native speaker. This replaces "translations only after a native-quality check" above. Conditions: a reviewer agent other than the translator; every existing gate (article QA, lang-mix, SEO) unchanged; failing or held source pieces are not translated or published; 3-5 per week per language, earliest-publishing pieces first; small batches, CI and deploy green between them; report build size and stop before 150 MB.
+**Owner decision 2026-12-05 (given in the coordinating chat, relayed to the writing session):** translate into all 13 other languages and let translations publish on schedule with AI review only, no native speaker. This replaces "translations only after a native-quality check" above. Conditions: a reviewer agent other than the translator; every existing gate (article QA, lang-mix, SEO) unchanged; failing or held source pieces are not translated or published; 3-5 per week per language, earliest-publishing pieces first; small batches, CI and deploy green between them; report build size and stop before 200 MB (limit raised from 150 on 2026-12-05).
 
 ## 4. Automatic publishing (cloud, Mac can be off)
 - `site-deploy` (GitHub Actions, every 3 h, already existed) builds, audits, deploys, regenerates sitemap/lastmod and pings IndexNow. Articles with a future `publish_at` stay hidden. GitHub cron can run late.
@@ -39,8 +39,8 @@ Google treats many pages produced mainly to rank, with little value for readers,
 - `python3 scripts/publish_queue.py status` shows runway and drafts waiting.
 - The 57 vi/en (and other-language) articles already queued are **not** covered by the new rule (owner decision below). To cover them, delete their lines from `approved-legacy.txt`.
 
-## 5. Size budget (`public/` hard limit 150 MB; raised from 80 MB by the owner on 2026-12-05)
-**Measured 2026-12-05 on ff41a0f5** (`BUILD_NOW`, `tests/check_budget.py`, shared i18n split 1baa1c7f included): 73.1 MB today, 79.9 on 12-20, **80.4 on 12-21 (over the old 80 MB limit)**, 85.0 on 12-31, 88.6 on 2027-02-01. The full 13-week plan in all languages is about 130 MB (ci-web estimate); more deduplication yields only a few MB. The owner raised the limit to 150 MB on 2026-12-05.
+## 5. Size budget (`public/` hard limit 200 MB; raised by the owner on 2026-12-05 from 80 to 150, then to 200 MB)
+**Measured 2026-12-05 on ff41a0f5** (`BUILD_NOW`, `tests/check_budget.py`, shared i18n split 1baa1c7f included): 73.1 MB today, 79.9 on 12-20, **80.4 on 12-21 (over the old 80 MB limit)**, 85.0 on 12-31, 88.6 on 2027-02-01. The full 13-week plan in all languages is about 130 MB (ci-web estimate); more deduplication yields only a few MB. The owner raised the limit to 150 MB, later to 200 MB, on 2026-12-05.
 
 One article ≈ 80–100 KB of HTML plus social image, per language (estimate, not measured per page). At 2 a day that is roughly 5–6 MB a month. Options, free, in order:
 1. Slow the cadence (section 3) — the cheapest.
