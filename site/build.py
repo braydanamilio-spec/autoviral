@@ -662,7 +662,7 @@ function put(r,x){if(x&&x.ok&&x.type==='basic'){const y=x.clone();caches.open(V)
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/adm'+'in')||u.pathname.startsWith('/account')||u.pathname==='/sw.js')return;
  if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>put(r,x)).catch(()=>caches.match(r).then(m=>m||caches.match(OFF[u.pathname.split('/')[1]]||OFF.en))));return}
- if(/\\.(js|webmanifest|json)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>{const f=fetch(r).then(x=>put(r,x)).catch(()=>m);return m||f}));return}
+ if(/\\.(js|css|webmanifest|json)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>{const f=fetch(r).then(x=>put(r,x)).catch(()=>m);return m||f}));return}
  if(/^\\/(img|assets|apps\\/assets)\\//.test(u.pathname)||/\\.(png|svg|ico|css)$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>put(r,x))))}});
 """
 THEME_JS = ("(function(){var d=document.documentElement;function ap(t){d.setAttribute('data-theme',t);d.style.colorScheme=t;d.style.background=t==='light'?'#f6f8fc':'#0a0e1a';"
