@@ -172,7 +172,7 @@ SHOW_JS = ("(function(){var m=document.querySelector('.mqb');if(m)m.addEventList
            "function f(){var v=q.value.trim().toLowerCase(),k=0;l.forEach(function(x){var on=(!c||x.getAttribute('data-c')===c)&&(!v||x.textContent.toLowerCase().indexOf(v)>-1);x.hidden=!on;if(on)k++});n.hidden=k>0}"
            "q.addEventListener('input',f);b.forEach(function(x){x.addEventListener('click',function(){c=x.getAttribute('data-c');b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});f()})})})();"
            "(function(){var e=[].slice.call(document.querySelectorAll('.only b'));if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;"
-           "var o=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target;o.unobserve(el);var s=el.textContent,m=s.match(/\\d+/);if(!m)return;var to=+m[0],t0=null;"
+           "var o=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target;o.unobserve(el);var s=el.textContent,m=s.match(/\\d+/);if(!m||m[0]==='60')return;var to=+m[0],t0=null;"
            "requestAnimationFrame(function step(ts){t0=t0||ts;var p=Math.min(1,(ts-t0)/900);el.textContent=s.replace(m[0],Math.round(to*p));if(p<1)requestAnimationFrame(step)})})},{threshold:.6});e.forEach(function(x){o.observe(x)})})();")
 
 
