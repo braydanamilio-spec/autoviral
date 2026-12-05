@@ -539,12 +539,17 @@ withExtra('script-to-video-studio', freshLine('#priceFresh'));
 for (const t of ['thumbnail-maker', 'image-compressor']) withExtra(t, freshLine('#limFresh'));   // official limit: date + source link
 const overrides = (tool, field, value, out) => withExtra(tool, async (page) => {
   const before = await text(page, out);
+  const shownHidden = () => page.$$eval('main [hidden]', (n) => n.filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.tagName + '.' + e.className).join(','));
+  const bad = await shownHidden();
+  if (bad) throw new Error('hidden elements are visible: ' + bad);
+  if (await page.isVisible('.ovp [data-ovon]')) throw new Error('"own values in use" shown before anything was changed');
   await page.click('.ovp summary');
   const ids = await page.$$eval('.ovp [data-ovid] option', (o) => o.map((x) => x.value));
   if (ids.includes('claude-sonnet-5-5') && (await page.$('#mdl'))) await page.selectOption('.ovp [data-ovid]', 'claude-sonnet-5-5');
   await page.fill('.ovp [data-ovf="' + field + '"]', value);
   await page.waitForFunction(([s, old]) => document.querySelector(s).innerText !== old, [out, before], { timeout: 15000 });
   await noOverflow(page);
+  if (!(await page.isVisible('.ovp [data-ovon]'))) throw new Error('"own values in use" missing after a change');
   await page.click('.ovp [data-ova]');
   await page.waitForFunction(([s, old]) => document.querySelector(s).innerText === old, [out, before], { timeout: 15000 });
   return 'own value + reset';
