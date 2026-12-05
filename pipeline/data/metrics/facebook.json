@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-04T13:57:52Z",
+ "generated_at": "2026-12-05T13:36:46Z",
  "kind": "facebook",
  "pages": {
   "de": {
    "connected": false,
    "lang": "de",
-   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Saturday, 05-"
   },
   "en": {
    "connected": false,
    "lang": "en",
-   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Saturday, 05-"
   },
   "es": {
    "connected": false,
@@ -20,7 +20,7 @@
   "fr": {
    "connected": false,
    "lang": "fr",
-   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Saturday, 05-"
   },
   "hi": {
    "connected": false,
@@ -40,12 +40,12 @@
   "pt-BR": {
    "connected": false,
    "lang": "pt-BR",
-   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Saturday, 05-"
   },
   "vi": {
    "connected": false,
    "lang": "vi",
-   "reason": "no FB_PAGE_ID/FB_PAGE_TOKEN"
+   "reason": "graph Error validating access token: Session has expired on Tuesday, 01-Dec-26 21:00:00 PST. The current time is Saturday, 05-"
   }
  },
  "reason": "no Page token valid (set FB_PAGE_ID_*/FB_PAGE_TOKEN_* secrets via scripts/set-secrets.sh)",

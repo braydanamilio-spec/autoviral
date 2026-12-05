@@ -14,10 +14,30 @@
    "grabcast_status": "active",
    "lang": "en"
   },
+  "es": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "es"
+  },
   "fr": {
    "connected": true,
    "grabcast_status": "active",
    "lang": "fr"
+  },
+  "hi": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "hi"
+  },
+  "id": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "id"
+  },
+  "ja": {
+   "connected": true,
+   "grabcast_status": "active",
+   "lang": "ja"
   },
   "pt-BR": {
    "connected": true,
@@ -30,15 +50,15 @@
    "lang": "vi"
   }
  },
- "generated_at": "2026-12-04T13:57:52Z",
+ "generated_at": "2026-12-05T13:36:47Z",
  "grabcast": {
-  "autoviral_accounts": 5,
+  "autoviral_accounts": 9,
+  "posts_by_status": {},
   "reachable": true
  },
  "kind": "youtube",
- "last_ok_at": "2026-12-02T05:24:15Z",
+ "last_ok_at": "2026-12-05T13:36:47Z",
  "mode": "grabcast",
- "reason": "GRABCAST_* secrets missing",
  "schema": 1,
- "status": "not_connected"
+ "status": "ok"
 }
