@@ -1,5 +1,6 @@
 <section class="card tool" aria-labelledby="th">
  <h2 id="th" class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <div class="chips" role="group" aria-label="{{presets}}"><span class="small">{{presets}}:</span><button class="chip" type="button" data-p="fs">{{p_fs}}</button><button class="chip" type="button" data-p="remote">{{p_remote}}</button><button class="chip" type="button" data-p="clear">{{clear}}</button></div>
  <div class="grid g2">
   <div>
@@ -18,6 +19,7 @@
  <label for="env">{{f_env}}</label><textarea id="env" spellcheck="false" style="min-height:60px" placeholder="API_TOKEN=${API_TOKEN}"></textarea>
  <details id="mgBox"><summary>{{mg_h}}</summary><label for="old">{{mg_l}}</label><textarea id="old" data-file spellcheck="false" style="min-height:110px" autocomplete="off"></textarea><p class="small" id="mgMsg" role="status"></p></details>
  <p class="note" id="err" role="alert" hidden></p>
+</div><div class="io-out">
  <div class="tabs" role="tablist" aria-label="{{clients}}" id="tabs"></div>
  <div id="panel" role="tabpanel" tabindex="0">
   <p class="small" id="where"></p>
@@ -26,6 +28,7 @@
   <p class="small" id="cnote"></p>
  </div>
  <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_cfg}}</button><button class="btn" type="button" id="dl">{{download}}</button><button class="btn" type="button" data-share>{{share}}</button></div>
+</div></div>
  <p class="note">{{secret_note}}</p>
  <p class="small"><span class="badge free" id="upd"></span> <span id="srcs"></span></p>
 </section>

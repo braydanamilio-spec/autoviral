@@ -380,10 +380,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  document.body.appendChild(tip);b.setAttribute('aria-describedby','tipb');var r=b.getBoundingClientRect(),w=Math.min(280,innerWidth-24),x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2));
  tip.style.width=w+'px';tip.style.left=x+'px';tip.style.top=(r.bottom+8+window.scrollY)+'px'},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip()});
-var fb=document.querySelector('.fbk');if(fb){var y=window.scrollY;
- window.addEventListener('scroll',function(){var d=window.scrollY-y;y=window.scrollY;if(Math.abs(d)>4)fb.classList.toggle('aside',d>0)},{passive:true});
- document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('input,textarea,select,[contenteditable]'))fb.classList.add('aside')});
- document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.matches||!a.matches('input,textarea,select,[contenteditable]'))fb.classList.remove('aside')},50)})}
 })();
 /* in-browser ML (transformers.js in a module worker, self-hosted runtime; models cached by the browser).
    K.ml.run({task, model, opts, input, args, bar, msg, mb}) -> Promise(out). bar: <progress>, msg: status element, mb: download size */

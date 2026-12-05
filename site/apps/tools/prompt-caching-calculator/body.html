@@ -1,5 +1,6 @@
 <section class="card tool">
  <h2 class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <div class="grid g3">
   <div><label for="mdl">{{model}}</label><select id="mdl"></select></div>
   <div><label for="pre">{{prefix}}</label><input id="pre" type="number" min="0" step="1000" value="20000" inputmode="numeric"></div>
@@ -11,6 +12,7 @@
   <div id="hrsBox" hidden><label for="hrs">{{hours}}</label><input id="hrs" type="number" min="0" step="1" value="1" inputmode="numeric"></div>
  </div>
  <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-p="chat">{{p_chat}}</button><button class="chip" type="button" data-p="rag">{{p_rag}}</button><button class="chip" type="button" data-p="agent">{{p_agent}}</button></div>
+</div><div class="io-out">
  <div class="kpis" aria-live="polite">
   <div class="kpi"><div class="v" id="kNo">$0</div><div class="k">{{k_no}}</div></div>
   <div class="kpi"><div class="v" id="kYes">$0</div><div class="k">{{k_yes}}</div></div>
@@ -19,5 +21,6 @@
  </div>
  <p class="small" id="detail"></p><p class="note" id="warn" hidden></p>
  <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_result}}</button><button class="btn" type="button" data-share>{{share}}</button></div>
+</div></div>
  <p class="small"><span class="badge free" id="upd"></span> <a id="src" href="#"></a></p>
 </section>

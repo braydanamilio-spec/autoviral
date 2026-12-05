@@ -1,14 +1,16 @@
 <section class="card tool">
  <h2 class="sr">{{h1}}</h2>
+ <div class="io"><div class="io-in">
  <p class="small">{{work_h}}</p>
- <div class="grid g3">
+ <div class="pcin">
   <div><label for="wi">{{w_in}}</label><input id="wi" type="number" min="0" step="1" value="5" inputmode="decimal"></div>
   <div><label for="wo">{{w_out}}</label><input id="wo" type="number" min="0" step="1" value="1" inputmode="decimal"></div>
   <div><label for="wc">{{w_ctx}}</label><input id="wc" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
  </div>
+ </div><div class="io-out"><div class="sum" id="sum" aria-live="polite"></div></div></div>
  <div class="chips" role="group" aria-label="{{provider}}"><span class="small">{{provider}}:</span><button class="chip" type="button" data-pv="all" aria-pressed="true">{{all}}</button><button class="chip" type="button" data-pv="anthropic" aria-pressed="false">Anthropic</button><button class="chip" type="button" data-pv="openai" aria-pressed="false">OpenAI</button><button class="chip" type="button" data-pv="google" aria-pressed="false">Google</button><button class="chip" type="button" data-pv="meta" aria-pressed="false">Meta</button><label class="small" style="display:inline-flex;gap:6px;margin:0 0 0 8px"><input type="checkbox" id="hid"> {{hide_dep}}</label></div>
  <input id="fq" type="search" autocomplete="off" spellcheck="false" placeholder="{{mq_ph}}" aria-label="{{mq_ph}}">
- <div class="scroll"><table><caption class="sr">{{h1}}</caption><thead><tr><th scope="col"><button class="chip" data-s="n">{{c_model}}</button></th><th scope="col" class="n"><button class="chip" data-s="in">{{c_in}}</button></th><th scope="col" class="n"><button class="chip" data-s="out">{{c_out}}</button></th><th scope="col" class="n"><button class="chip" data-s="cr">{{c_cr}}</button></th><th scope="col" class="n"><button class="chip" data-s="ctx">{{c_ctx}}</button></th><th scope="col" class="n"><button class="chip" data-s="month">{{c_month}}</button></th><th scope="col" class="n">{{model_verified}}</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="scroll ptable" tabindex="0"><table><caption class="sr">{{h1}}</caption><thead><tr><th scope="col"><button class="chip" data-s="n">{{c_model}}</button></th><th scope="col" class="n"><button class="chip" data-s="in">{{c_in}}</button></th><th scope="col" class="n"><button class="chip" data-s="out">{{c_out}}</button></th><th scope="col" class="n"><button class="chip" data-s="cr">{{c_cr}}</button></th><th scope="col" class="n"><button class="chip" data-s="ctx">{{c_ctx}}</button></th><th scope="col" class="n"><button class="chip" data-s="month">{{c_month}}</button></th></tr></thead><tbody id="rows"></tbody></table></div>
  <div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="csv">{{dl_csv}}</button><button class="btn" type="button" id="md">{{cp_md}}</button><button class="btn" type="button" data-share>{{share}}</button><button class="btn" type="button" id="cardDl">{{card_dl}}</button><button class="btn" type="button" id="cardCp">{{card_copy}}</button></div>
 <details class="card ailive" id="aiRun"><summary>{{ai_h}}</summary>
  <p class="small">{{ai_note}}</p>
@@ -22,5 +24,5 @@
 </details>
  <p class="small"><a href="{{cmp_href}}">{{cmp_more}}</a></p>
  <p class="note">{{ctx_note}}</p>
- <p class="small"><span class="badge free" id="upd"></span></p><p class="small" id="srcs"></p>
+ <p class="small" id="upd"></p><p class="small" id="srcs"></p>
 </section>

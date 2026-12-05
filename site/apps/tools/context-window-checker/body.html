@@ -1,5 +1,6 @@
 <section class="card tool">
  <h2 class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <label for="txt">{{in_label}}</label>
  <textarea id="txt" data-file spellcheck="false" placeholder="{{in_ph}}"></textarea>
  <div class="grid g3">
@@ -9,9 +10,11 @@
  </div>
  <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-n="3000">{{p_email}}</button><button class="chip" type="button" data-n="20000">{{p_paper}}</button><button class="chip" type="button" data-n="150000">{{p_book}}</button><button class="chip" type="button" data-n="600000">{{p_repo}}</button></div>
  <div class="aimode" id="aiCtx" hidden><span class="small" id="aiCtxMsg" role="status"></span></div>
+</div><div class="io-out">
  <div class="kpis" aria-live="polite"><div class="kpi"><div class="v" id="kNeed">0</div><div class="k">{{k_need}}</div></div><div class="kpi"><div class="v" id="kPages">0</div><div class="k">{{k_pages}}</div></div><div class="kpi good"><div class="v" id="kFit">0</div><div class="k">{{k_fit}}</div></div></div>
  <div id="list"></div>
  <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_result}}</button><button class="btn" type="button" data-share>{{share}}</button></div>
+</div></div>
  <p class="note">{{estimate_note}}</p>
  <p class="small"><span class="badge free" id="upd"></span></p>
 </section>

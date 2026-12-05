@@ -1,5 +1,6 @@
 <section class="card tool">
  <h2 class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <div class="grid g3">
   <div><label for="mdl">{{f_model}}</label><select id="mdl"><option value="onnx-community/whisper-tiny" data-mb="44">{{m_tiny}}</option><option value="onnx-community/whisper-base" data-mb="80">{{m_base}}</option></select></div>
   <div><label for="lng">{{f_lang}}</label><select id="lng"><option value="">{{l_auto}}</option><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option><option value="pt" lang="pt-BR">Português</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="it" lang="it">Italiano</option><option value="ru" lang="ru">Русский</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="hi" lang="hi">हिन्दी</option><option value="id" lang="id">Bahasa Indonesia</option><option value="th" lang="th">ไทย</option><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option></select></div>
@@ -8,8 +9,10 @@
  <div class="row"><button class="btn" id="rec" type="button" aria-pressed="false">{{rec}}</button><button class="btn primary" id="go" type="button" disabled>{{go}}</button><span class="small" id="src" role="status"></span></div>
  <p class="small" id="note"></p>
  <progress id="bar" class="mlbar" hidden></progress><p class="small" id="msg" role="status" aria-live="polite"></p>
+</div><div class="io-out">
  <label for="out">{{f_out}}</label><textarea id="out" rows="8" placeholder="{{out_ph}}"></textarea>
  <p class="small" id="wc" role="status"></p>
  <div class="row"><button class="btn primary" id="cp" type="button">{{copy}}</button><button class="btn" id="txt" type="button">{{download}} .txt</button><button class="btn" id="srt" type="button">{{download}} .srt</button><button class="btn" id="vtt" type="button">{{download}} .vtt</button></div>
+</div></div>
  <p class="note">{{privacy}}</p>
 </section>

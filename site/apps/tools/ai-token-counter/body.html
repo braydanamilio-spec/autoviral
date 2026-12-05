@@ -1,5 +1,6 @@
 <section class="card tool" aria-labelledby="tl">
  <h2 id="tl" class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <label for="txt">{{in_label}}</label>
  <textarea id="txt" data-file spellcheck="false" placeholder="{{in_ph}}"></textarea>
  <div class="chips" role="group" aria-label="{{presets}}"><span class="small">{{presets}}:</span>
@@ -10,6 +11,7 @@
   <div><label for="reqs">{{requests}}</label><input id="reqs" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
  </div>
  <details><summary>{{exact_sum}}</summary><label for="exact">{{exact_label}}</label><input id="exact" type="number" min="0" step="1" inputmode="numeric" placeholder="{{exact_ph}}"><p class="small">{{exact_help}}</p></details><div class="aimode" id="aiBox" hidden><button class="btn sm" type="button" id="aiCount"></button><span class="small" id="aiMsg" role="status"></span></div>
+</div><div class="io-out">
  <div class="kpis" aria-live="polite">
   <div class="kpi"><div class="v" id="kTok">0</div><div class="k">{{k_tokens}}</div></div>
   <div class="kpi"><div class="v" id="kRange">–</div><div class="k">{{k_range}}</div></div>
@@ -20,6 +22,7 @@
  <p class="small" id="agentHint" hidden>{{agent_hint}} <a href="../agent-cost-estimator/">→</a></p>
  <div class="lbl">{{fit}}</div><div class="bar" id="fitBar" role="img" aria-label="{{fit}}"><i></i></div><p class="small" id="fitTxt"></p>
  <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_result}}</button><button class="btn" type="button" data-share>{{share}}</button><button class="btn" type="button" id="dl">{{download}}</button><button class="btn" type="button" id="cardDl">{{card_dl}}</button><button class="btn" type="button" id="cardCp">{{card_copy}}</button></div>
+</div></div>
  <p class="note">{{estimate_note}}</p>
 </section>
 <section class="card tool"><h2 style="margin-top:0">{{cmp_h}}</h2><p class="small">{{cmp_sub}}</p>

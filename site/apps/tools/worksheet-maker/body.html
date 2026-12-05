@@ -20,6 +20,7 @@
  }
  </style>
  <h2 class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <div class="grid g3">
   <div><label for="tpl">{{f_tpl}}</label><select id="tpl"><option value="">{{tpl_pick}}</option><option value="direct">{{tpl_direct}}</option><option value="inquiry">{{tpl_inquiry}}</option><option value="quiz">{{tpl_quiz}}</option></select></div>
   <div><label for="file">{{f_import}}</label><input id="file" type="file" accept=".json,application/json"></div>
@@ -52,9 +53,11 @@
  </div>
  <div class="row wsbar"><button class="btn primary" type="button" id="docx">{{b_docx}}</button><button class="btn" type="button" id="pdf">{{b_pdf}}</button><button class="btn" type="button" id="keyDocx" hidden>{{b_keydocx}}</button><button class="btn" type="button" id="json">{{b_json}}</button><button class="btn" type="button" id="clear">{{b_clear}}</button></div>
  <p class="small" id="saved" role="status" aria-live="polite"></p>
+</div><div class="io-out">
  <h3>{{preview}}</h3>
  <p class="small" id="empty">{{empty}}</p>
  <div class="wspage" id="prev"></div>
+</div></div>
  <p class="note">{{limits}}</p>
  <p class="note">{{privacy}}</p>
 </section>

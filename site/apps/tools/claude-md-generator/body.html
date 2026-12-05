@@ -1,5 +1,6 @@
 <section class="card tool">
  <h2 class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <div class="chips"><span class="small">{{presets}}:</span><button class="chip" type="button" data-pr="web">{{pr_web}}</button><button class="chip" type="button" data-pr="py">{{pr_py}}</button><button class="chip" type="button" data-pr="clear">{{clear}}</button></div>
  <div class="grid g2">
   <div>
@@ -17,9 +18,11 @@
  <div class="lbl">{{f_git}}</div>
  <div class="row"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="g1" checked> {{g1}}</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="g2" checked> {{g2}}</label><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="g3"> {{g3}}</label></div>
  <div class="grid g2"><div><label for="tgt">{{f_tgt}}</label><select id="tgt"><option value="CLAUDE.md">CLAUDE.md (Claude Code)</option><option value="AGENTS.md">AGENTS.md (agents.md)</option></select></div></div>
+</div><div class="io-out">
  <h3 id="fname">CLAUDE.md</h3>
  <pre class="out" id="res" aria-live="polite"></pre>
  <p class="small" id="stat"></p>
  <div class="row"><button class="btn primary" type="button" id="cpy">{{copy_file}}</button><button class="btn" type="button" id="dl">{{download_file}}</button><button class="btn" type="button" data-share>{{share}}</button></div>
+</div></div>
  <p class="note">{{keep_short}}</p>
 </section>

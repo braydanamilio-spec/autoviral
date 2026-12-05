@@ -1,13 +1,16 @@
 <section class="card tool" aria-labelledby="th">
  <h2 id="th" class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <div class="chips"><button class="chip" type="button" id="ex">{{example}}</button><button class="chip" type="button" id="clr">{{clear}}</button></div>
  <label for="in">{{in_l}}</label><textarea id="in" data-file spellcheck="false" autocomplete="off" placeholder="{{in_ph}}"></textarea>
  <div class="row"><button class="btn primary" type="button" id="go">{{go}}</button><label><input type="checkbox" id="min"> {{minify}}</label></div>
+</div><div class="io-out">
  <p class="note" id="st" role="status" hidden></p>
  <p class="err" id="err" role="alert" hidden></p>
  <div class="lbl">{{out_l}}</div><pre class="out" id="res" dir="ltr" tabindex="0"></pre>
  <p class="small" id="cut" hidden>{{cut}}</p>
  <div class="row"><button class="btn" type="button" id="cpy" disabled>{{copy}}</button><button class="btn" type="button" id="dl" disabled>{{download}}</button></div>
  <div id="fxBox" hidden><div class="lbl">{{fx_h}}</div><ul id="fx"></ul></div>
+</div></div>
  <p class="note">{{check_note}}</p>
 </section>

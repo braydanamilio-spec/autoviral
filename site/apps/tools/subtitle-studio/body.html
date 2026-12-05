@@ -1,5 +1,6 @@
 <section class="card tool">
  <h2 class="sr">{{h1}}</h2>
+<div class="io"><div class="io-in">
  <div class="grid g2">
   <div><label for="file">{{f_file}}</label><input id="file" type="file" accept=".srt,.vtt,.ass,.ssa,text/vtt,text/plain"></div>
   <div class="row"><button class="btn sm" id="demo" type="button">{{demo}}</button></div>
@@ -14,8 +15,10 @@
   <div><label class="small"><input id="kar" type="checkbox"> {{f_kar}}</label></div>
  </div>
  <p class="small" id="info" role="status" aria-live="polite"></p>
+</div><div class="io-out">
  <label for="out">{{f_out}}</label><textarea id="out" rows="8" readonly spellcheck="false"></textarea>
  <div class="row"><button class="btn primary" id="dl" type="button">{{download}}</button><button class="btn" id="cp" type="button">{{copy}}</button></div>
+</div></div>
  <h3>{{auto_h}}</h3>
  <p class="small">{{auto_p}}</p>
  <div class="grid g3">
