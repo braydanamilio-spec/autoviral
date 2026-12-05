@@ -7,7 +7,7 @@ publish_at: 2026-12-14T09:00
 order: 102
 category: workflows
 tags: Studierende|Lernen|Kostenlose Tools
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: Woche planen>Notizen zusammenfassen>Sich abfragen>Mit Quellen abgleichen>Fehler nacharbeiten
 glance: Bester Einsatz=Erklären, abfragen, ordnen|Niemals=Das Denken auslagern|Prüfen=KI-Regeln deiner Einrichtung
 anchors: KI-Tools für Studenten|KI zum Lernen|lernen mit KI|KI-Lerntools|KI zur Prüfungsvorbereitung

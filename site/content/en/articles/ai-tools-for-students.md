@@ -7,7 +7,7 @@ publish_at: 2026-12-07T14:00
 order: 102
 category: workflows
 tags: Students|Study|Free tools
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: Plan the week>Summarise your notes>Quiz yourself>Check against sources>Review mistakes
 glance: Best use=Explain, quiz, organise|Never=Outsource your thinking|Check=School AI rules
 anchors: AI tools for students|AI for studying|study with AI|AI study tools|AI for exam preparation

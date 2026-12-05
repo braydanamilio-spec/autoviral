@@ -7,7 +7,7 @@ publish_at: 2026-12-11T03:00
 order: 102
 category: workflows
 tags: Pelajar|Belajar|Tools gratis
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: Rencanakan minggu>Rangkum catatan>Uji diri sendiri>Cek ke sumber>Tinjau kesalahan
 glance: Pemakaian terbaik=Menjelaskan, menguji, merapikan|Jangan pernah=Menyerahkan cara berpikirmu|Cek=Aturan AI sekolah
 anchors: tools AI untuk pelajar|AI untuk belajar|belajar dengan AI|AI untuk mahasiswa|AI untuk persiapan ujian

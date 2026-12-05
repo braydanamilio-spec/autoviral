@@ -7,7 +7,7 @@ publish_at: 2026-12-04T01:00
 order: 102
 category: workflows
 tags: Sinh viên|Học tập|Công cụ miễn phí
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: Gom tài liệu>Hỏi để hiểu>Tự luyện đề>Kiểm tra nguồn>Tự viết lại
 glance: Dùng cho=Hiểu bài, ôn tập, luyện đề|Không dùng cho=Làm bài thay bạn|Quy tắc=Luôn kiểm tra nguồn gốc
 anchors: công cụ AI cho sinh viên|AI cho sinh viên|dùng AI để học|AI hỗ trợ học tập

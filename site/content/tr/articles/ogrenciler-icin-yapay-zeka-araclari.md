@@ -7,7 +7,7 @@ publish_at: 2026-12-10T06:00
 order: 102
 category: workflows
 tags: Öğrenciler|Ders çalışma|Ücretsiz araçlar
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: Haftayı planlayın>Notlarınızı özetleyin>Kendinizi sınayın>Kaynaklardan doğrulayın>Hataları gözden geçirin
 glance: En iyi kullanım=Açıklatmak, sınanmak, düzenlemek|Asla=Düşünmeyi devretmek|Kontrol edin=Okulun yapay zeka kuralları
 anchors: öğrenciler için yapay zeka araçları|ders çalışmak için yapay zeka|yapay zeka ile ders çalışma|yapay zeka çalışma araçları|sınava hazırlıkta yapay zeka

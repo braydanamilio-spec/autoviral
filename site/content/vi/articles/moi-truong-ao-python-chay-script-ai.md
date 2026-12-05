@@ -4,7 +4,7 @@ title: Môi trường ảo Python để chạy script AI an toàn cho máy
 description: Dùng môi trường ảo Python để chạy script AI mà không đụng Python hệ thống: cây quyết định, lệnh cụ thể và script kiểm tra chạy offline.
 order: 230
 category: workflows
-tags: Python|môi trường ảo|người mới
+tags: lập trình|người mới|môi trường ảo
 tagkeys: coding|beginners
 flow: Chọn cách>Tạo venv>Kích hoạt>Cài gói>Lưu danh sách
 glance: Tạo=python3 -m venv .venv|Kiểm tra=sys.prefix != sys.base_prefix|Khi hỏng=xóa và tạo lại

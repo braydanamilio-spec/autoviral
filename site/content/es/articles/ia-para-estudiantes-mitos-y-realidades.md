@@ -7,7 +7,7 @@ publish_at: 2026-12-11T11:00
 order: 102
 category: workflows
 tags: Estudiantes|Estudio|Herramientas gratis
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: Planifica la semana>Resume tus apuntes>Ponte a prueba>Comprueba con las fuentes>Revisa los errores
 glance: Mejor uso=Explicar, preguntar, organizar|Nunca=Delegar tu pensamiento|Comprueba=Normas de IA de tu centro
 anchors: herramientas de IA para estudiantes|IA para estudiar|estudiar con IA|herramientas de estudio con IA|IA para preparar exámenes

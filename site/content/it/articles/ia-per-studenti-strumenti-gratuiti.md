@@ -7,7 +7,7 @@ publish_at: 2026-12-16T08:00
 order: 102
 category: workflows
 tags: studenti|strumenti gratuiti|studio
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: Capire l'obiettivo>Scegliere lo strumento>Studiare con l'IA>Mettersi alla prova>Verificare sulle fonti
 glance: Vale per=riassunti, domande, spiegazioni|Non delegare=ragionamento e scrittura finale|Prima regola=verifica sempre sul materiale del corso
 anchors: IA per studenti|strumenti IA per studenti|intelligenza artificiale per lo studio|IA per studiare|strumenti gratuiti per studenti

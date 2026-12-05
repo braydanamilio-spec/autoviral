@@ -7,7 +7,7 @@ publish_at: 2026-12-11T00:00
 order: 102
 category: workflows
 tags: 학생|공부|무료 도구
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: 한 주 계획하기>노트 요약하기>스스로 문제 풀기>출처와 대조하기>틀린 것 복습하기
 glance: 가장 좋은 용도=설명, 문제 출제, 정리|절대 금지=생각을 통째로 맡기기|확인할 것=학교의 AI 규정
 anchors: 학생용 AI 도구|공부할 때 AI|AI로 공부하기|AI 학습 도구|시험 준비 AI

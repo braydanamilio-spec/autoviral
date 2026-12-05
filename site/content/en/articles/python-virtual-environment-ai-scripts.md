@@ -4,7 +4,7 @@ title: Python Virtual Environments for Running AI Scripts
 description: Use a Python virtual environment to run AI scripts without touching system Python: a decision tree, exact commands and an offline checker.
 order: 230
 category: workflows
-tags: Python|virtual environment|beginners
+tags: coding|beginners|virtual environment
 tagkeys: coding|beginners
 flow: Decide>Create venv>Activate>Install>Save the list
 glance: Create=python3 -m venv .venv|Check=sys.prefix != sys.base_prefix|If broken=delete and recreate

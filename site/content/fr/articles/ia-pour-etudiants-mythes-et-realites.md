@@ -7,7 +7,7 @@ publish_at: 2026-12-14T10:00
 order: 102
 category: workflows
 tags: Étudiants|Études|Outils gratuits
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: Planifier la semaine>Résumer tes notes>T'interroger>Vérifier avec les sources>Revoir tes erreurs
 glance: Meilleur usage=Expliquer, interroger, organiser|Jamais=Déléguer ta réflexion|À vérifier=Règles IA de ton école
 anchors: outils IA pour étudiants|IA pour réviser|étudier avec l'IA|outils d'étude IA|IA pour préparer ses examens

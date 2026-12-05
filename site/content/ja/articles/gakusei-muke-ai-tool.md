@@ -7,7 +7,7 @@ publish_at: 2026-12-11T23:00
 order: 102
 category: workflows
 tags: 学生|勉強|無料ツール
-tagkeys: free-tools|students|study
+tagkeys: students|study|free-tools
 flow: 1週間を計画>ノートを要約>自分でテスト>情報源と照合>間違いを復習
 glance: 最適な使い方=解説、出題、整理|絶対NG=考えることの丸投げ|要確認=学校のAIルール
 anchors: 学生向けAIツール|勉強にAIを使う|AIで勉強|AI勉強ツール|試験対策 AI

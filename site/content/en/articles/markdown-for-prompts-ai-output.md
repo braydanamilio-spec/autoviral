@@ -4,7 +4,7 @@ title: Markdown Basics for AI Prompts and AI Answers
 description: Markdown basics for writing prompts and reading AI output: headings, lists, code fences and tables taken apart, plus an offline prompt linter.
 order: 231
 category: prompting
-tags: Markdown|prompts|beginners
+tags: beginners|productivity|Markdown
 tagkeys: beginners|productivity
 flow: Name sections>List rules>Fence material>Ask format>Preview
 glance: Heading=space after #|Pasted code=fence it|Raw symbols=viewer not rendering

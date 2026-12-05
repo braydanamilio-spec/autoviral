@@ -4,7 +4,7 @@ title: Markdown cơ bản: viết prompt và đọc câu trả lời AI
 description: Markdown cơ bản để viết prompt và đọc câu trả lời AI: mổ xẻ đề mục, danh sách, khối code, bảng và một script soát lỗi chạy không cần mạng.
 order: 231
 category: prompting
-tags: Markdown|prompt|người mới
+tags: người mới|năng suất|Markdown
 tagkeys: beginners|productivity
 flow: Đặt đề mục>Liệt kê quy tắc>Bao tài liệu>Nêu định dạng>Xem trước
 glance: Đề mục=có cách sau #|Code dán vào=bao hàng rào|Ký hiệu thô=nơi xem không dựng
