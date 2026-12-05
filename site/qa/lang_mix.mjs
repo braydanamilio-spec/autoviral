@@ -51,7 +51,8 @@ async function run(list) {
       const p = q.shift();
       try {
         const r = await open(page, p);
-        if (r && r.status() >= 400) continue;
+        /* /account/ is only built when accounts are switched on; any other page that does not load is a failure, not a skip */
+        if (r && r.status() >= 400) { if (!/\/account\/$/.test(p)) bad.push({ p, state: 'default', why: 'error', k: 'load', s: 'HTTP ' + r.status() }); continue; }
         await inspect(page, p, 'default');
       } catch (e) { bad.push({ p, state: 'default', why: 'error', k: 'load', s: String(e.message).split('\n')[0] }); }
     }

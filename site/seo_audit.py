@@ -3,7 +3,7 @@
 
     python3 site/seo_audit.py            # prints pass/fail report, exit 1 if any FAIL
 """
-import glob, gzip, json, os, re, sys
+import functools, glob, gzip, json, os, re, sys
 from collections import Counter
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -102,6 +102,7 @@ def mixed(lang, t):
     return False
 
 
+@functools.lru_cache(maxsize=None)   # the hreflang check asks for every alternate of every page: parse each file once
 def parse(path):
     p = P(); p.feed(open(path, encoding="utf-8").read()); return p
 
