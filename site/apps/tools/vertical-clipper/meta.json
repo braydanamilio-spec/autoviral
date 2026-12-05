@@ -128,7 +128,8 @@
    "e_play": "The browser blocked playback. Press the button again.",
    "e_rec": "Recording failed in this browser. Try the smaller output size.",
    "e_stall": "Playback stalled, so the export was stopped.",
-   "e_hidden": "Export stopped: the tab was hidden. Keep it visible and export again."
+   "e_hidden": "Export stopped: the tab was hidden. Keep it visible and export again.",
+   "src_silent": "No sound was found in this video, so exported files will be silent."
   },
   "vi": {
    "f_video": "File video trên máy bạn",
@@ -189,7 +190,8 @@
    "e_play": "Trình duyệt đã chặn phát. Hãy bấm lại.",
    "e_rec": "Trình duyệt này ghi không thành công. Thử kích thước đầu ra nhỏ hơn.",
    "e_stall": "Video bị đứng nên đã dừng xuất file.",
-   "e_hidden": "Đã dừng xuất vì thẻ bị ẩn. Giữ thẻ hiển thị rồi xuất lại."
+   "e_hidden": "Đã dừng xuất vì thẻ bị ẩn. Giữ thẻ hiển thị rồi xuất lại.",
+   "src_silent": "Không tìm thấy âm thanh trong video này nên file xuất ra sẽ không có tiếng."
   }
  }
 }

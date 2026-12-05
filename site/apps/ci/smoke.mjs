@@ -394,6 +394,8 @@ TESTS['thumbnail-maker'] = async (page) => {
       if (o.w !== 720 || o.h !== 1280) throw new Error('size ' + o.w + 'x' + o.h);
       if (!/-9x16\.(mp4|webm)$/.test(o.name)) throw new Error('name ' + o.name);
     }
+    // the example has a sound track: no engine may claim it is silent
+    if (await page.isVisible('#aw')) throw new Error('false no-sound warning');
     return '2 clips ' + out.map((o) => o.name + ' ' + o.size + ' B').join(', ');
   };
 

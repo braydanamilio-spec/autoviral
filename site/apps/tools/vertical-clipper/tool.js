@@ -38,7 +38,7 @@ C.srt=function(cues){function ts(t){var ms=Math.round(t*1000),p=function(n,l){re
 
 if(typeof document!=='undefined'&&typeof window!=='undefined'&&window.AppKit)(function(){
 var K=AppKit,C=window.Clipper,W=window,$=K.$,T=K.t,el={};
-['file','msg','vid','work','cv','guide','play','seek','now','guides','ed','clips','add','del','start','end','setS','setE','mode','px','py','zoom','sub','subMsg','subDel','off','size','vpos','kar','res','eta','exp','expAll','rbox','prog','cancel','rmsg','out','unsup','fmtL'].forEach(function(i){el[i]=document.getElementById(i)});
+['file','msg','aw','vid','work','cv','guide','play','seek','now','guides','ed','clips','add','del','start','end','setS','setE','mode','px','py','zoom','sub','subMsg','subDel','off','size','vpos','kar','res','eta','exp','expAll','rbox','prog','cancel','rmsg','out','unsup','fmtL'].forEach(function(i){el[i]=document.getElementById(i)});
 var v=el.vid,cv=el.cv,x=cv.getContext&&cv.getContext('2d'),clips=[],cur=0,dur=0,url=null,fname='',raf=0,playing=false,job=null,demo=false,gen=0,AC=null,srcNode=null,recDest=null,outs=[];
 function mime(){if(!W.MediaRecorder||!cv.captureStream)return null;var c=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
  for(var i=0;i<c.length;i++)if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(c[i]))return c[i];return ''}
@@ -107,15 +107,24 @@ el.sub.addEventListener('change',function(){var f=el.sub.files[0],c=clips[cur];i
  var r=new FileReader();r.onload=function(){var q=C.parse(r.result);if(!q.length){el.subMsg.textContent=T('e_sub');return}c.cues=q;c.sub=f.name;if(c===clips[cur]){fill();draw()}};r.onerror=function(){el.subMsg.textContent=T('e_sub')};r.readAsText(f)});
 el.subDel.addEventListener('click',function(){var c=clips[cur];c.cues=[];c.sub='';fill();draw()});
 
+/* ---- does the source have sound? true, false, or null when this engine cannot tell (then say nothing).
+   Engines with only decoded-byte counters (Chromium) can answer after playback, not at load. ---- */
+function hasAudio(played){if(typeof v.mozHasAudio==='boolean')return v.mozHasAudio;
+ if(v.audioTracks){if(v.audioTracks.length)return true;return v.videoTracks&&v.videoTracks.length?false:null}
+ if(v.webkitAudioDecodedByteCount>0)return true;
+ return played&&v.webkitAudioDecodedByteCount===0&&v.webkitVideoDecodedByteCount>0?false:null}
+function warnAudio(no){el.aw.textContent=no?T('src_silent'):'';el.aw.hidden=!no}
+
 /* ---- load video ---- */
 function clearOut(){outs.forEach(function(u){URL.revokeObjectURL(u)});outs=[];el.out.textContent='';el.rmsg.textContent=''}
-el.file.addEventListener('change',function(){var f=el.file.files[0];if(!f||job)return;var my=++gen,isDemo=demo;demo=false;stopPlay();clearOut();el.work.hidden=true;clips=[];cur=0;
+el.file.addEventListener('change',function(){var f=el.file.files[0];if(!f||job)return;var my=++gen,isDemo=demo;demo=false;stopPlay();clearOut();el.work.hidden=true;warnAudio(false);clips=[];cur=0;
  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);fname=f.name;say('loading');
  var timer=setTimeout(function(){fail('e_load')},20000),done=false;
  function fail(k){if(done||my!==gen)return;done=true;clearTimeout(timer);say(k)}
  function ready(){if(done||my!==gen)return;if(!isFinite(v.duration))return;done=true;clearTimeout(timer);v.ondurationchange=v.ontimeupdate=null;
   if(!v.videoWidth){say('e_novideo');return}dur=v.duration;el.seek.max=dur;el.work.hidden=false;
   if(isDemo){var a=newClip(.5,Math.min(dur,3.5));a.mode='crop';a.kar=true;a.x=50;clips=[a];var b=newClip(Math.min(2,dur-1),dur);b.mode='fit';b.kar=false;clips.push(b)}else clips=[newClip(0,Math.min(dur,30))];
+  warnAudio(hasAudio(false)===false);
   setSize();select(0);say(isDemo?'demo_ready':'ready',{a:C.fmt(dur),b:'\u2066'+v.videoWidth+' × '+v.videoHeight+'\u2069'});
   if(isDemo){var cues=[{s:0,e:1.5,t:T('demo_c1')},{s:1.5,e:3,t:T('demo_c2')}];K.setFiles(el.sub,new File([C.srt(cues)],'example.srt',{type:'text/plain'}))}}
  v.onerror=function(){fail('e_load')};
@@ -164,7 +173,7 @@ function exportClips(ids){if(job||!clips.length)return;if(!CAN){el.rmsg.textCont
  var p=v.play();if(p)p.catch(function(){});v.pause();
  job={done:0,total:ids.length,stop:'',end:null};el.ed.disabled=true;el.file.disabled=true;el.play.disabled=true;el.seek.disabled=true;var ex=$('[data-sample="file"]');if(ex)ex.disabled=true;el.rbox.hidden=false;el.prog.value=0;
  var chain=Promise.resolve();ids.forEach(function(i){chain=chain.then(function(){if(job.stop)throw new Error(job.stop);el.rmsg.textContent=T('recording',{n:job.done+1,a:job.total});return record(i,at).then(function(o){result(i,o);job.done++})})});
- chain.then(function(){el.rmsg.textContent=T('done',{n:job.done})+(at?'':' '+T('no_audio'))},function(e){el.rmsg.textContent=T(/^(e_hidden|e_stall|e_play|e_rec|cancelled)$/.test(e.message)?e.message:'e_rec')}).then(function(){
+ chain.then(function(){var no=hasAudio(true)===false;warnAudio(no);el.rmsg.textContent=T('done',{n:job.done})+(no?' '+T('src_silent'):at?'':' '+T('no_audio'))},function(e){el.rmsg.textContent=T(/^(e_hidden|e_stall|e_play|e_rec|cancelled)$/.test(e.message)?e.message:'e_rec')}).then(function(){
   job=null;el.ed.disabled=false;el.file.disabled=false;el.play.disabled=false;el.seek.disabled=false;if(ex)ex.disabled=false;el.rbox.hidden=true;select(back)})}
 function result(i,o){var u=URL.createObjectURL(o.blob),name=C.name(fname,i+1)+'.'+o.ext,li=document.createElement('li'),pv=document.createElement('video'),a=document.createElement('a'),s=document.createElement('p');outs.push(u);
  pv.controls=true;pv.playsInline=true;pv.preload='metadata';pv.src=u;pv.setAttribute('aria-label',T('clip_n',{n:i+1}));a.className='btn sm';a.href=u;a.download=name;a.textContent=T('download')+' · '+name;s.className='small';s.textContent=K.num(o.blob.size/1048576,2)+' MB · '+o.ext.toUpperCase();
