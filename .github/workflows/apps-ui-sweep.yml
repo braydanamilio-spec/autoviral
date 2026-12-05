@@ -11,8 +11,25 @@ concurrency:
   group: apps-ui-sweep
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
+  deployed:
+    # site-deploy also succeeds when there was nothing to publish; only audit after a real deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { actions: read }
+    outputs: { go: "${{ steps.c.outputs.go }}" }
+    steps:
+      - id: c
+        env: { GH_TOKEN: "${{ github.token }}", EVENT: "${{ github.event_name }}", RUN: "${{ github.event.workflow_run.id }}" }
+        run: |
+          go=true
+          if [ "$EVENT" = workflow_run ]; then
+            names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[].name')
+            echo "$names" | grep -qx deployed || go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   sweep:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    needs: deployed
+    if: needs.deployed.outputs.go == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

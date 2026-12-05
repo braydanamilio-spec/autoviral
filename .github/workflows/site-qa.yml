@@ -15,8 +15,25 @@ on:
 permissions: { contents: read }
 concurrency: { group: "site-qa", cancel-in-progress: false }   # every run finishes: 1 running + 1 queued (newer push replaces the queued one)
 jobs:
+  deployed:
+    # site-deploy also succeeds when there was nothing to publish; only audit after a real deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { actions: read }
+    outputs: { go: "${{ steps.c.outputs.go }}" }
+    steps:
+      - id: c
+        env: { GH_TOKEN: "${{ github.token }}", EVENT: "${{ github.event_name }}", RUN: "${{ github.event.workflow_run.id }}" }
+        run: |
+          go=true
+          if [ "$EVENT" = workflow_run ]; then
+            names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" --jq '.artifacts[].name')
+            echo "$names" | grep -qx deployed || go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   qa:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: deployed
+    if: needs.deployed.outputs.go == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -35,9 +52,9 @@ jobs:
       - name: Site QA
         working-directory: site/qa
         env:
-          BROWSERS: chromium,webkit
+          BROWSERS: ${{ github.event_name == 'workflow_run' && 'chromium' || 'chromium,webkit' }}   # after a deploy: smoke; nightly/dispatch: full
           FULL: '1'
-          LANGS: ${{ inputs.langs }}
+          LANGS: ${{ github.event_name == 'workflow_run' && 'en,vi,ar' || inputs.langs }}
           OUT: ${{ github.workspace }}/qa-out
         run: |
           [ -n "$LANGS" ] || unset LANGS
