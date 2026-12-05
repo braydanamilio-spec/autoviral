@@ -1541,7 +1541,8 @@
     "batch_wait": "En espera",
     "batch_err": "Error",
     "batch_max": "Solo se usan las primeras {n} imágenes.",
-    "batch_all": "Descargar todo"
+    "batch_all": "Descargar todo",
+    "bad_img": "No se pudo leer {name}. Puede que el archivo esté dañado o no sea una imagen."
    }
   },
   "image-to-text": {
@@ -1590,7 +1591,8 @@
     "privacy": "Funciona por completo en tu navegador con Tesseract (Apache-2.0) mediante tesseract.js. Tu imagen nunca sale de tu dispositivo.",
     "batch_wait": "En espera",
     "batch_err": "Error",
-    "batch_max": "Solo se usan las primeras {n} imágenes."
+    "batch_max": "Solo se usan las primeras {n} imágenes.",
+    "bad_img": "No se pudo leer {name}. Puede que el archivo esté dañado o no sea una imagen."
    }
   },
   "subtitle-studio": {

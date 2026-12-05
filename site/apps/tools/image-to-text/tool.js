@@ -53,8 +53,10 @@ function add(files,append){var fs=[].filter.call(files||[],isImg);if(!fs.length)
 file.addEventListener('change',function(){add(file.files)});
 document.addEventListener('paste',function(e){var fs=[].filter.call((e.clipboardData||{}).items||[],function(i){return /^image\//.test(i.type)}).map(function(i){return i.getAsFile()});if(fs.length){e.preventDefault();add(fs,true)}});
 clr.addEventListener('click',function(){reset();file.value='';var z=file.parentNode.querySelector('.dzn');if(z)z.textContent='';show(null);sync();file.focus()});
+/* can the browser decode this file as a picture at all? A damaged file must not be blamed on the model */
+function readable(f){if(/portable/.test(f.type))return Promise.resolve(true);return new Promise(function(res){var i=new Image(),u=URL.createObjectURL(f);i.onload=function(){URL.revokeObjectURL(u);res(true)};i.onerror=function(){URL.revokeObjectURL(u);res(false)};i.src=u})}
 function head(it){return '=== '+it.name+' ===\n'}
-go.addEventListener('click',function(){if(!items.length||busy)return;var g=gen,t0=Date.now(),failed=false;
+go.addEventListener('click',function(){if(!items.length||busy)return;var g=gen,t0=Date.now(),failed=false,unread=null;
  if(items.every(function(i){return i.status==='ok'}))items.forEach(function(i){i.status='wait'});
  items.forEach(function(i){if(i.status!=='ok'){i.conf=null;status(i,'wait')}});
  /* results are appended as they arrive, so text the user already edited is kept */
@@ -63,14 +65,20 @@ go.addEventListener('click',function(){if(!items.length||busy)return;var g=gen,t
  busy=true;sync();confidence();
  function put(it,text){var many=items.length>1,t=many?head(it)+text:text;out.value=fresh||!out.value?t:out.value+'\n\n'+t;fresh=false;headed=many;out.dir=lng.value==='ara'?'rtl':'auto';cp.disabled=dl.disabled=!out.value}
  function end(){busy=false;cur=null;sync()}
- ready().then(function(w){
+ function bad(){return K.t('bad_img',{name:unread.name})}
+ /* check the files first, so a damaged one never reaches the OCR engine (or downloads it) */
+ var todo=items.filter(function(i){return i.status==='wait'});
+ Promise.all(todo.map(function(i){return readable(i.f)})).then(function(ok){if(g!==gen)return end();
+  todo.forEach(function(it,k){if(ok[k])return;unread=unread||it;status(it,'err');if(items.length>1)put(it,'['+K.t('batch_err')+']')});
+  if(unread&&ok.indexOf(true)<0){bar.hidden=true;msg.textContent=bad();return end()}
+  return ready().then(function(w){
   function next(){if(g!==gen){bar.hidden=true;msg.textContent='';return end()}
    var it=items.filter(function(i){return i.status==='wait'})[0];
-   if(!it){bar.hidden=true;msg.textContent=K.t(failed?'batch_err':'ml_ready')+' · '+K.num((Date.now()-t0)/1000,1)+' s';if(failed&&items.length===1)msg.textContent=K.t('ml_err');paint();K.snap&&K.snap(out.value.slice(0,60));return end()}
+   if(!it){bar.hidden=true;msg.textContent=K.t(failed?'batch_err':'ml_ready')+' · '+K.num((Date.now()-t0)/1000,1)+' s';if(failed&&items.length===1)msg.textContent=K.t('ml_err');if(unread)msg.textContent+=' '+bad();paint();K.snap&&K.snap(out.value.slice(0,60));return end()}
    cur=it;status(it,'run');bar.hidden=false;bar.max=1;bar.value=0;msg.textContent=K.t('ml_busy')+(items.length>1?' '+(items.indexOf(it)+1)+' / '+items.length:'');
    return w.recognize(it.f).then(function(r){cur=null;if(g!==gen)return;var d=r&&r.data||{};it.conf=d.confidence!=null?Math.round(d.confidence):null;status(it,'ok',it.conf!=null?K.t('conf',{n:it.conf}):'');put(it,(d.text||'').trim());confidence()},
     function(e){cur=null;failed=true;if(window.console)console.warn(e);if(g!==gen)return;status(it,'err');if(items.length>1)put(it,'['+K.t('batch_err')+']')}).then(next)}
-  return next()})
+  return next()})})
  .then(null,function(e){bar.hidden=true;msg.textContent=K.t('ml_err');items.forEach(function(i){if(i.status==='wait'||i.status==='run')status(i,'err')});end();if(window.console)console.warn(e)})});
 cp.addEventListener('click',function(){K.copy?K.copy(out.value,cp):navigator.clipboard.writeText(out.value)});
 dl.addEventListener('click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'}));a.download='text.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});

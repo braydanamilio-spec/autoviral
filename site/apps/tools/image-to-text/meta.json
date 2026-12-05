@@ -84,7 +84,8 @@
    "privacy": "Runs entirely in your browser with Tesseract (Apache-2.0) through tesseract.js. Your image never leaves your device.",
    "batch_wait": "Waiting",
    "batch_err": "Failed",
-   "batch_max": "Only the first {n} images are used."
+   "batch_max": "Only the first {n} images are used.",
+   "bad_img": "Could not read {name}. The file may be damaged or not an image."
   },
   "vi": {
    "f_file": "Ảnh (hoặc dán ảnh)",
@@ -101,7 +102,8 @@
    "privacy": "Chạy hoàn toàn trong trình duyệt với Tesseract (Apache-2.0) qua tesseract.js. Ảnh của bạn không rời khỏi máy.",
    "batch_wait": "Đang chờ",
    "batch_err": "Lỗi",
-   "batch_max": "Chỉ dùng {n} ảnh đầu tiên."
+   "batch_max": "Chỉ dùng {n} ảnh đầu tiên.",
+   "bad_img": "Không đọc được {name}. File có thể bị hỏng hoặc không phải ảnh."
   }
  }
 }

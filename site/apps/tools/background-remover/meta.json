@@ -84,7 +84,8 @@
    "batch_wait": "Waiting",
    "batch_err": "Failed",
    "batch_max": "Only the first {n} images are used.",
-   "batch_all": "Download all"
+   "batch_all": "Download all",
+   "bad_img": "Could not read {name}. The file may be damaged or not an image."
   },
   "vi": {
    "f_file": "Ảnh (hoặc dán ảnh)",
@@ -101,7 +102,8 @@
    "batch_wait": "Đang chờ",
    "batch_err": "Lỗi",
    "batch_max": "Chỉ dùng {n} ảnh đầu tiên.",
-   "batch_all": "Tải tất cả"
+   "batch_all": "Tải tất cả",
+   "bad_img": "Không đọc được {name}. File có thể bị hỏng hoặc không phải ảnh."
   }
  }
 }

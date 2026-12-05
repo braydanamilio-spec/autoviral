@@ -1541,7 +1541,8 @@
     "batch_wait": "Wartet",
     "batch_err": "Fehlgeschlagen",
     "batch_max": "Nur die ersten {n} Bilder werden verwendet.",
-    "batch_all": "Alle herunterladen"
+    "batch_all": "Alle herunterladen",
+    "bad_img": "{name} konnte nicht gelesen werden. Die Datei ist möglicherweise beschädigt oder kein Bild."
    }
   },
   "image-to-text": {
@@ -1590,7 +1591,8 @@
     "privacy": "Läuft komplett in deinem Browser mit Tesseract (Apache-2.0) über tesseract.js. Dein Bild verlässt nie dein Gerät.",
     "batch_wait": "Wartet",
     "batch_err": "Fehlgeschlagen",
-    "batch_max": "Nur die ersten {n} Bilder werden verwendet."
+    "batch_max": "Nur die ersten {n} Bilder werden verwendet.",
+    "bad_img": "{name} konnte nicht gelesen werden. Die Datei ist möglicherweise beschädigt oder kein Bild."
    }
   },
   "subtitle-studio": {

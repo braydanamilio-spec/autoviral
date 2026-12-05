@@ -1541,7 +1541,8 @@
     "batch_wait": "En attente",
     "batch_err": "Échec",
     "batch_max": "Seules les {n} premières images sont utilisées.",
-    "batch_all": "Tout télécharger"
+    "batch_all": "Tout télécharger",
+    "bad_img": "Impossible de lire {name}. Le fichier est peut-être endommagé ou n'est pas une image."
    }
   },
   "image-to-text": {
@@ -1590,7 +1591,8 @@
     "privacy": "Fonctionne entièrement dans votre navigateur avec Tesseract (Apache-2.0) via tesseract.js. Votre image ne quitte jamais votre appareil.",
     "batch_wait": "En attente",
     "batch_err": "Échec",
-    "batch_max": "Seules les {n} premières images sont utilisées."
+    "batch_max": "Seules les {n} premières images sont utilisées.",
+    "bad_img": "Impossible de lire {name}. Le fichier est peut-être endommagé ou n'est pas une image."
    }
   },
   "subtitle-studio": {

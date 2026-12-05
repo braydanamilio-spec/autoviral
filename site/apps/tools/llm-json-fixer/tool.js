@@ -135,7 +135,7 @@ function run(){var s=inp.value,st=$('#st'),er=$('#err'),ul=$('#fx'),r=null;out='
  res.textContent=out.slice(0,J.PREVIEW);$('#cut').hidden=out.length<=J.PREVIEW;
  $('#cpy').disabled=$('#dl').disabled=!out}
 var rd=K.debounce(run,250);
-inp.addEventListener('input',rd);min.addEventListener('change',run);$('#go').addEventListener('click',run);
+inp.addEventListener('input',rd);min.addEventListener('change',run);$('#go').addEventListener('click',function(){run();if(!inp.value.trim()){var er=$('#err');er.hidden=false;er.textContent=K.t('er_nojson');inp.focus()}});
 $('#ex').addEventListener('click',function(){inp.value="Here is the data you asked for:\n```json\n{\n  name: 'Ada', // lead\n  \"id\": 9007199254740993,\n  \"active\": True,\n  \"tags\": [\"a\" \"b\",],\n  \"note\": \"the reply stopped he";run()});
 $('#clr').addEventListener('click',function(){inp.value='';run();inp.focus()});
 $('#cpy').addEventListener('click',function(){if(out)K.copy(out,this)});

@@ -1541,7 +1541,8 @@
     "batch_wait": "待機中",
     "batch_err": "失敗",
     "batch_max": "最初の{n}枚の画像のみ使用します。",
-    "batch_all": "すべてダウンロード"
+    "batch_all": "すべてダウンロード",
+    "bad_img": "{name} を読み込めませんでした。ファイルが壊れているか、画像ではない可能性があります。"
    }
   },
   "image-to-text": {
@@ -1590,7 +1591,8 @@
     "privacy": "tesseract.js経由のTesseract（Apache-2.0）で、すべてブラウザ内で動作します。画像が端末の外に出ることはありません。",
     "batch_wait": "待機中",
     "batch_err": "失敗",
-    "batch_max": "最初の{n}枚の画像のみ使用します。"
+    "batch_max": "最初の{n}枚の画像のみ使用します。",
+    "bad_img": "{name} を読み込めませんでした。ファイルが壊れているか、画像ではない可能性があります。"
    }
   },
   "subtitle-studio": {

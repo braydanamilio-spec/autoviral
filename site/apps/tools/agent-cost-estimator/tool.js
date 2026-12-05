@@ -14,7 +14,7 @@ function run(){if(!D)return;var m=D.models.filter(function(x){return x.id===f.md
  w.hidden=!msg.length;w.textContent=msg.join(' ');
  var mx=0;a.steps.forEach(function(s){if(s.c>mx)mx=s.c});var show=a.steps.length>60?a.steps.filter(function(s,i){return i%Math.ceil(a.steps.length/60)===0}):a.steps;
  $('#chart').innerHTML=show.map(function(s){return '<i style="height:'+(mx?Math.max(3,s.c/mx*100):3)+'%" title="'+K.t('step')+' '+s.i+': '+K.usd(s.c)+'"></i>'}).join('');
- var l=a.steps[a.steps.length-1],fst=a.steps[0];$('#chartTxt').textContent=K.t('chart_txt',{a:K.usd(fst.c),b:K.usd(l.c),n:l.i});
+ var l=a.steps[a.steps.length-1],fst=a.steps[0];$('#chartTxt').textContent=a.steps.length<2?'':K.t('chart_txt',{a:K.usd(fst.c),b:K.usd(l.c),n:l.i});
  K.state.set({m:m.id,s:f.sys.value,t:f.task.value,n:f.steps.value,tl:f.tool.value,o:f.out.value,r:f.runs.value,c:f.cache.checked?1:0,h:f.hit.value});
  cur={m:m,o:o,a:a,runs:runs}}
 function rep(){var q=cur;return [K.t('rep_title'),'model: '+q.m.n,'steps: '+q.o.steps+', system+tools '+q.o.sys+', task '+q.o.task+', tool result '+q.o.tool+', output '+q.o.out+' tokens per step','prompt caching: '+(q.o.cache?'on, hit '+Math.round(q.o.h*100)+'%':'off'),'per run: '+K.usd(q.a.total)+' (no cache '+K.usd(q.a.no)+')','per month ('+q.runs+' runs/day x 30): '+K.usd(q.a.total*q.runs*30),'prices verified '+(q.m.verified||D.updated)+', list prices, estimate only',location.href.split('#')[0]].join('\n')}

@@ -111,6 +111,8 @@ const TESTS = {
     [dl] = await Promise.all([page.waitForEvent('download'), page.click('#img')]);
     const png = fs.readFileSync(await dl.path());
     if (png.slice(1, 4).toString() !== 'PNG' || png.length < 2000) throw new Error('page image not a PNG');
+    await page.setInputFiles('#file', { name: 'bad.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a pdf') });
+    await page.waitForFunction(() => document.querySelector('#msg').textContent.includes('bad.pdf'), null, { timeout: 30000 });
     return 'merge 6->5 pages, rotate+reorder ok, split 2 pages, page PNG ' + png.length + ' B';
   },
   'qr-code': async (page) => {
@@ -207,6 +209,16 @@ TESTS['mcp-config-generator'] = async (page) => {
   await page.click('#mgBox summary');
   await page.fill('#old', '{"mcpServers":{"keepme":{"command":"x"}},"other":1}');
   await page.waitForFunction(() => { try { const o = JSON.parse(document.querySelector('#res').textContent); return o.mcpServers.keepme && o.mcpServers.ZzProbe42 && o.other === 1; } catch { return false; } }, null, { timeout: 15000 });
+  // valid JSON of the wrong shape is unreadable too: nothing generated, nothing copied
+  for (const [tab, bad] of [['claude-code', '[1,2]'], ['claude-code', '{"mcpServers":"oops"}'], ['codex', '[1,2]'], ['codex', '{"mcpServers":"oops"}']]) {
+    await page.fill('#old', '');
+    await page.click(`#tabs [data-c="${tab}"]`);
+    await page.waitForFunction(() => !document.querySelector('#cpy').disabled);
+    await page.fill('#old', bad);
+    await page.waitForFunction(() => document.querySelector('#cpy').disabled && !document.querySelector('#err').hidden && !document.querySelector('#res').textContent);
+  }
+  await page.fill('#old', '');
+  await page.click('#tabs [data-c="claude-code"]');
   // unreadable config: nothing to copy, on both JSON and TOML targets
   await page.fill('#old', '{bad');
   await page.waitForFunction(() => document.querySelector('#cpy').disabled && !document.querySelector('#err').hidden);
@@ -251,6 +263,10 @@ TESTS['script-to-video-studio'] = async (page) => {
 
 /* in-browser ML tools: download the real model and check the real result */
 TESTS['background-remover'] = async (page) => {
+  // a damaged file is reported by name, before any model or engine is loaded
+  await page.setInputFiles('#file', { name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('not an image') });
+  await page.click('#go');
+  await page.waitForFunction(() => document.querySelector('#msg').textContent.includes('bad.png'), null, { timeout: 15000 });
   await page.setInputFiles('#file', fx('photo.png'));
   await page.click('#go');
   await page.waitForSelector('#dl:not([disabled])', { timeout: 240000 });
@@ -260,6 +276,10 @@ TESTS['background-remover'] = async (page) => {
   return 'cut-out ready, batch of 2';
 };
 TESTS['image-to-text'] = async (page) => {
+  // a damaged file is reported by name, before any model or engine is loaded
+  await page.setInputFiles('#file', { name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('not an image') });
+  await page.click('#go');
+  await page.waitForFunction(() => document.querySelector('#msg').textContent.includes('bad.png'), null, { timeout: 15000 });
   const b64 = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 900; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 200); x.fillStyle = '#000'; x.font = '72px sans-serif'; x.fillText('HELLO WORLD 2026', 40, 125); return c.toDataURL('image/png').split(',')[1]; });
   await page.selectOption('#lng', 'eng');
   await page.setInputFiles('#file', { name: 'text.png', mimeType: 'image/png', buffer: Buffer.from(b64, 'base64') });

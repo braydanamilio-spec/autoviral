@@ -19,6 +19,8 @@ function add(files,append){var fs=[].filter.call(files||[],isImg);if(!fs.length)
 file.addEventListener('change',function(){add(file.files)});
 document.addEventListener('paste',function(e){var fs=[].filter.call((e.clipboardData||{}).items||[],function(i){return /^image\//.test(i.type)}).map(function(i){return i.getAsFile()});if(fs.length){e.preventDefault();add(fs,true)}});
 clr.addEventListener('click',function(){reset();file.value='';var z=file.parentNode.querySelector('.dzn');if(z)z.textContent='';show(null);sync();file.focus()});
+/* can the browser decode this file as a picture at all? A damaged file must not be blamed on the model */
+function readable(f){return new Promise(function(res){var i=new Image(),u=URL.createObjectURL(f);i.onload=function(){URL.revokeObjectURL(u);res(true)};i.onerror=function(){URL.revokeObjectURL(u);res(false)};i.src=u})}
 function colour(){return bg.value==='custom'?bgc.value:bg.value}
 /* cut-out + chosen background colour, drawn into canvas c */
 function compose(cut,c,done){var im=new Image(),u=URL.createObjectURL(cut);im.onload=function(){URL.revokeObjectURL(u);done(function(){c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
@@ -29,14 +31,15 @@ function saveCanvas(c,name,then){c.toBlob(function(b){if(b){var a=document.creat
 function outName(it){return items.length>1?it.name.replace(/\.[^.]*$/,'')+'-no-background.png':'no-background.png'}
 function save(it,then){var c=document.createElement('canvas'),name=outName(it);compose(it.cut,c,function(draw){if(!draw){if(then)then();return}draw();saveCanvas(c,name,then)})}
 bg.addEventListener('change',function(){bgc.hidden=bg.value!=='custom';paint()});bgc.addEventListener('input',paint);
-go.addEventListener('click',function(){if(!items.length||busy)return;var g=gen;
+go.addEventListener('click',function(){if(!items.length||busy)return;var g=gen,unread=null;
  if(items.every(function(i){return i.cut}))items.forEach(function(i){i.cut=null;i.db.disabled=true;status(i,'wait')});
  else items.forEach(function(i){if(!i.cut)status(i,'wait')});
  busy=true;sync();paint();
- function end(){busy=false;sync()}
+ function end(){busy=false;sync();if(unread&&g===gen)msg.textContent=K.t('bad_img',{name:unread.name})}
  function next(){if(g!==gen)return end();var it=items.filter(function(i){return i.status==='wait'})[0];if(!it)return end();status(it,'run');
+  readable(it.f).then(function(ok){if(g!==gen)return end();if(!ok){unread=unread||it;status(it,'err');sync();return next()}
   K.ml.run({task:'background-removal',model:MODEL,opts:{dtype:'q8'},input:it.f,bar:bar,msg:msg,mb:MB}).then(function(o){if(g!==gen)return;it.cut=o&&o.blob;status(it,it.cut?'ok':'err');it.db.disabled=!it.cut;
-    if(sel===it)paint();else if(it.cut&&(!sel||sel.status==='err'))show(it);K.ml.note(note,MODEL,MB)},function(){if(g===gen)status(it,'err')}).then(function(){sync();next()})}
+    if(sel===it)paint();else if(it.cut&&(!sel||sel.status==='err'))show(it);K.ml.note(note,MODEL,MB)},function(){if(g===gen)status(it,'err')}).then(function(){sync();next()})})}
  next()});
 dl.addEventListener('click',function(){if(sel)saveCanvas(cv,outName(sel))});
 /* one after another, with a pause so the browser keeps every download */

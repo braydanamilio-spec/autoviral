@@ -1541,7 +1541,8 @@
     "batch_wait": "Menunggu",
     "batch_err": "Gagal",
     "batch_max": "Hanya {n} gambar pertama yang dipakai.",
-    "batch_all": "Unduh semua"
+    "batch_all": "Unduh semua",
+    "bad_img": "{name} tidak dapat dibaca. File mungkin rusak atau bukan gambar."
    }
   },
   "image-to-text": {
@@ -1590,7 +1591,8 @@
     "privacy": "Berjalan sepenuhnya di browser Anda dengan Tesseract (Apache-2.0) melalui tesseract.js. Gambar Anda tidak pernah keluar dari perangkat.",
     "batch_wait": "Menunggu",
     "batch_err": "Gagal",
-    "batch_max": "Hanya {n} gambar pertama yang dipakai."
+    "batch_max": "Hanya {n} gambar pertama yang dipakai.",
+    "bad_img": "{name} tidak dapat dibaca. File mungkin rusak atau bukan gambar."
    }
   },
   "subtitle-studio": {

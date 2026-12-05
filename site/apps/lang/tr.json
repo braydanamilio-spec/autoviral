@@ -1541,7 +1541,8 @@
     "batch_wait": "Bekliyor",
     "batch_err": "Başarısız",
     "batch_max": "Yalnızca ilk {n} görsel kullanılır.",
-    "batch_all": "Tümünü indir"
+    "batch_all": "Tümünü indir",
+    "bad_img": "{name} okunamadı. Dosya bozuk olabilir veya bir görsel olmayabilir."
    }
   },
   "image-to-text": {
@@ -1590,7 +1591,8 @@
     "privacy": "tesseract.js üzerinden Tesseract (Apache-2.0) ile tamamen tarayıcınızda çalışır. Resminiz cihazınızdan hiç çıkmaz.",
     "batch_wait": "Bekliyor",
     "batch_err": "Başarısız",
-    "batch_max": "Yalnızca ilk {n} görsel kullanılır."
+    "batch_max": "Yalnızca ilk {n} görsel kullanılır.",
+    "bad_img": "{name} okunamadı. Dosya bozuk olabilir veya bir görsel olmayabilir."
    }
   },
   "subtitle-studio": {

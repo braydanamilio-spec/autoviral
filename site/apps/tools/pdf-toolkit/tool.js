@@ -10,10 +10,11 @@ function upd(){busy('');var s=sel().length;$('#split').disabled=!s;$('#rotsel').
  $('#selall').textContent=s===pages.length&&s?K.t('sel_none'):K.t('sel_all');if(!pages.length)msg.textContent=docs.length?K.t('empty'):''}
 function add(fs){fs=[].slice.call(fs).filter(function(f){return /pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)});if(!fs.length)return;
  var big=fs.some(function(f){return f.size>100*1048576});warn.hidden=!big;if(big)warn.textContent=K.t('big');
- busy(K.t('loading'));lib().then(function(){return fs.reduce(function(p,f){return p.then(function(){return f.arrayBuffer().then(function(buf){var d={name:f.name,bytes:new Uint8Array(buf)};
+ var broken=null;busy(K.t('loading'));lib().then(function(){return fs.reduce(function(p,f){return p.then(function(){return f.arrayBuffer().then(function(buf){var d={name:f.name,bytes:new Uint8Array(buf)};
    return pdfjs.getDocument({data:d.bytes.slice(),isEvalSupported:false,enableXfa:false}).promise.then(function(js){d.js=js;docs.push(d);
-    for(var i=0;i<js.numPages;i++)pages.push({d:d,i:i,rot:0,sel:false,id:docs.length+'-'+i});})})},function(){K.toast&&K.toast(K.t('bad_pdf',{name:f.name}))})},Promise.resolve())})
- .then(function(){draw();upd();thumbs()},function(){busy('');msg.textContent=K.t('lib_err')})}
+    for(var i=0;i<js.numPages;i++)pages.push({d:d,i:i,rot:0,sel:false,id:docs.length+'-'+i});})})}).then(null,function(){broken=broken||f.name;K.toast&&K.toast(K.t('bad_pdf',{name:f.name}))})},Promise.resolve())
+  /* the message stays on the page: the toast alone disappears after a few seconds */
+  .then(function(){draw();upd();thumbs();if(broken)msg.textContent=K.t('bad_pdf',{name:broken})})},function(){libs=null;busy('');msg.textContent=K.t('lib_err')})}
 file.addEventListener('change',function(){add(file.files);file.value=''});
 K.sample('file',function(){/* a small 3-page PDF written by hand: Helvetica, no library needed */
  var objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
