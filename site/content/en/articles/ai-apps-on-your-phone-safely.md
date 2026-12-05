@@ -5,7 +5,7 @@ seo_title: AI Apps on Your Phone: A Practical Safety Check
 description: Use AI apps on your phone safely: check the publisher, limit camera, mic and contacts access, watch what you share and cancel subscriptions properly.
 order: 238
 category: basics
-tags: AI apps|phone privacy|app permissions
+tags: AI security|phone privacy|app permissions
 tagkeys: ai-security|ai-privacy
 flow: Check publisher>Read data notes>Grant little>Share carefully>Review later
 glance: Permissions=only when a feature needs them|Screenshots=crop first|Uninstall=does not cancel on Google Play

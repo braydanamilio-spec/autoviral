@@ -5,7 +5,7 @@ seo_title: AI trên điện thoại: cách dùng ứng dụng AI an toàn
 description: Dùng AI trên điện thoại an toàn: kiểm tra nhà phát hành, giới hạn camera, micro, danh bạ, cẩn thận dữ liệu gửi đi và huỷ gói trả phí đúng cách.
 order: 238
 category: basics
-tags: ứng dụng AI|quyền riêng tư|quyền ứng dụng
+tags: bảo mật AI|quyền riêng tư|quyền ứng dụng
 tagkeys: ai-security|ai-privacy
 flow: Xem nhà phát hành>Đọc mục dữ liệu>Cấp ít quyền>Chia sẻ có chọn lọc>Rà lại
 glance: Quyền=chỉ khi tính năng cần|Ảnh chụp=cắt trước khi gửi|Gỡ app=không huỷ gói trên Google Play
