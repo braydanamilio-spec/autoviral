@@ -1,0 +1,236 @@
+{
+ "outro": {
+  "takeaway": "Fluente não é verdadeiro.",
+  "action": "Deixe a IA dizer não sei.",
+  "next": "O que é MCP?"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 6",
+ "title": "Por que a IA inventa",
+ "steps": [
+  "PROBLEMA",
+  "CAUSA",
+  "DADOS",
+  "SOLUÇÕES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 pergunta.",
+    "3 respostas erradas?"
+   ],
+   "say": "1 pergunta, 3 respostas, todas erradas?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "INVENTADO",
+   "sub": "e com toda a certeza",
+   "say": "As três foram inventadas, e com certeza.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PhD",
+   "label": "título da tese de um autor",
+   "sub": "3 chatbots, maio de 2025",
+   "say": "Pediram o título da tese de doutorado de um autor.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "POR QUE NÃO DIZER NÃO SEI?",
+   "sub": "Veja a pontuação",
+   "say": "Por que não dizer apenas não sei?",
+   "src": "https://openai.com/index/why-language-models-hallucinate/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Sem desconto, o chute pode pontuar. Em branco, nunca.",
+   "sub": "Chutar compensa",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "CHUTE 1/365 > BRANCO 0",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "chutar aniversário: 1/365"
+     },
+     {
+      "out": "não sei: 0 pontos"
+     }
+    ]
+   }
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 75,
+   "color": "red",
+   "label": "o4-mini: ERROS",
+   "sub": "só se absteve em 1%",
+   "say": "Num teste publicado, o modelo que quase nunca se abstinha errou 75 por cento.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 26,
+   "color": "green",
+   "label": "ABSTÉM 52%: ERROS",
+   "sub": "modelo mais novo, mesma empresa",
+   "say": "Outro, que se absteve em 52 por cento, errou 26 por cento.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "O acerto foi parecido: 24 contra 22 por cento.",
+   "sub": "Só o acerto engana",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "ACERTO: 24% vs 22%",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "o4-mini",
+      "value": 24,
+      "color": "yellow"
+     },
+     {
+      "label": "thinking-mini",
+      "value": 22,
+      "color": "cyan"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SOLUÇÕES",
+   "items": [
+    "Permita o não sei",
+    "Exija citações",
+    "Confira o que é raro"
+   ],
+   "sub": "Solução 1",
+   "say": "Um: deixe a IA dizer não sei.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Escreva isso direto no prompt, assim.",
+   "sub": "Uma ilustração",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "ADICIONE ESTA LINHA",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Se tiver dúvida, diga não sei.",
+    "events": [
+     {
+      "say": "Ilustração: não sei."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SOLUÇÕES",
+   "items": [
+    "Permita o não sei",
+    "Exija citações",
+    "Confira o que é raro"
+   ],
+   "sub": "Solução 2",
+   "say": "Dois: em documentos longos, exija citações exatas.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SOLUÇÕES",
+   "items": [
+    "Permita o não sei",
+    "Exija citações",
+    "Confira o que é raro"
+   ],
+   "sub": "Solução 3",
+   "say": "Três: confira nomes, números e datas raros.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "O chute é premiado",
+    "Fluente não é verdade",
+    "Permita o não sei"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: fluente não quer dizer verdadeiro.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TESTE AGORA",
+   "hint": "Peça: se tiver dúvida, diga não sei",
+   "sub": "Próximo: MCP",
+   "say": "Então 1 pergunta pode ter resposta inventada. Teste: deixe a IA dizer não sei.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores supostos são ilustrativos. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "O treino e a avaliação premiam o chute; teste do título da tese"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA: o4-mini 1/24/75, gpt-5-thinking-mini 52/22/26; 1 em 365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Permitir o não sei; citações diretas"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

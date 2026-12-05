@@ -1,0 +1,243 @@
+{
+ "outro": {
+  "takeaway": "MCP ajuda, mas servidores rodam código.",
+  "action": "Leia o comando e as pastas antes.",
+  "next": "E-mails que comandam a IA"
+ },
+ "lang": "pt-BR",
+ "voice": "Luciana",
+ "series": "IA PASSO A PASSO",
+ "ep": "EP 7",
+ "title": "MCP: leia antes de instalar",
+ "steps": [
+  "MCP",
+  "COMO",
+  "RISCO",
+  "CHECAR"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Instalar 1 servidor MCP",
+    "roda comandos?"
+   ],
+   "say": "Instalar 1 servidor MCP faz ele rodar comandos?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MCP",
+   "sub": "padrão aberto desde nov. 2024",
+   "say": "MCP é um padrão aberto que liga a IA a ferramentas.",
+   "src": "https://www.anthropic.com/news/model-context-protocol"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "USB-C",
+   "label": "a analogia oficial",
+   "sub": "Uma porta, muitos aparelhos",
+   "say": "O site oficial o compara a uma porta USB-C para IA.",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "5 apps e 5 funções: 25 elos, ou 10.",
+   "sub": "Um exemplo suposto",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "caption": "25 ELOS OU 10",
+   "tone": "green",
+   "visual": {
+    "kind": "bars",
+    "unit": "",
+    "items": [
+     {
+      "label": "Sob medida",
+      "value": 25,
+      "color": "red"
+     },
+     {
+      "label": "Padrão",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "tools/call",
+   "label": "a IA pede, o app age",
+   "sub": "Uma mensagem JSON-RPC",
+   "say": "A IA pede uma chamada de ferramenta, e o app executa.",
+   "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "ONDE ESTÁ O RISCO?",
+   "sub": "Um servidor na sua máquina",
+   "say": "E onde está o risco?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Um servidor local malicioso pode rodar qualquer comando com os privilégios do app.",
+   "sub": "Da documentação de segurança",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "QUALQUER COMANDO",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "servidor suspeito → acesso do app"
+     },
+     {
+      "out": "→ lê, altera, apaga arquivos"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "CONSENTIR",
+   "label": "o host pede antes de chamar a função",
+   "sub": "Exigido pela especificação",
+   "say": "A especificação diz: pedir permissão antes de chamar qualquer ferramenta.",
+   "src": "https://modelcontextprotocol.io/specification/latest",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PERGUNTAS",
+   "items": [
+    "Quem fez?",
+    "Que comando?",
+    "Quais pastas?"
+   ],
+   "sub": "Pergunta 1",
+   "say": "Um: quem fez esse servidor?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Armadilha comum: um comando que abre toda a sua pasta pessoal.",
+   "sub": "Uma ilustração",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "CILADA: PASTA PESSOAL",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "npx some-mcp-server --root ~/"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PERGUNTAS",
+   "items": [
+    "Quem fez?",
+    "Que comando?",
+    "Quais pastas?"
+   ],
+   "sub": "Pergunta 2",
+   "say": "Dois: qual é o comando exato?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PERGUNTAS",
+   "items": [
+    "Quem fez?",
+    "Que comando?",
+    "Quais pastas?"
+   ],
+   "sub": "Pergunta 3",
+   "say": "Três: quais pastas ele pode ler?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RESUMO",
+   "items": [
+    "Liga a IA a ferramentas",
+    "Servidor local roda código",
+    "Leia antes de instalar"
+   ],
+   "sub": "Resumo",
+   "say": "Resumindo: é útil, mas leia o comando antes de instalar.",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TESTE AGORA",
+   "hint": "Leia o comando de instalação inteiro",
+   "sub": "Próximo: prompt injection",
+   "say": "Então um servidor MCP roda comandos. Teste: leia o comando inteiro antes de instalar.",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Este vídeo usa voz sintética gerada por IA e imagens criadas com código; os fatos foram conferidos nas fontes indicadas. Valores supostos são ilustrativos. Nenhum falante nativo revisou o texto.",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "Padrão de código aberto; analogia com USB-C"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "tools/call sobre JSON-RPC 2.0"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "Consentimento explícito antes de chamar ferramentas"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Servidores locais: execução arbitrária de código; mostrar o comando exato"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP anunciado como padrão aberto em 25 de novembro de 2024"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
