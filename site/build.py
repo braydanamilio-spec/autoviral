@@ -656,7 +656,7 @@ def bottom_nav(lang, active):
     return '<nav class="bnav" aria-label="%s">%s</nav>' % (esc(s["nav_guides"]), li)
 
 
-SW_JS = """const V='asg-%s',OFF=%s,SHELL=[...Object.values(OFF),'/favicon.svg','/img/logo-horizontal.svg','/android-chrome-192x192.png'];
+SW_JS = """const V='asg-%s',OFF=%s,SHELL=[...Object.values(OFF),'/favicon.svg','/img/logo-header-dark.svg','/img/logo-header-light.svg','/android-chrome-192x192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 function trim(c){c.keys().then(k=>{if(k.length>80+SHELL.length)c.delete(k[SHELL.length]).then(()=>trim(c))})}
@@ -736,7 +736,7 @@ def header(lang, alt, active=""):
                  ("work", page_url(lang, "partnerships"), s["nav_work"]), ("search", PREFIX[lang] + "/search/", s["nav_search"])]
         nav = '<nav class="main" aria-label="Main">%s</nav>' % "".join(
             '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == active else "", esc(t)) for k, u, t in items)
-    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img class="lg-d" src="/img/logo-horizontal.svg" width="106" height="30" alt="AI Step Guide"><img class="lg-l" src="/img/logo-horizontal-light.svg" width="106" height="30" alt="" aria-hidden="true" loading="lazy"></a>%s%s</div></header>'
+    return ('<header class="site"><div class="wrap"><a class="brand" href="%s"><img class="lg-d" src="/img/logo-header-dark.svg" width="182" height="34" alt="AI Step Guide"><img class="lg-l" src="/img/logo-header-light.svg" width="182" height="34" alt="" aria-hidden="true" loading="lazy"></a>%s%s</div></header>'
             % (home_url(lang), nav, ('<span class="av-slot" data-av-nav></span>' if ACCT_ON and lang in FULL else "") + theme_btn(lang) + lang_switch(lang, alt) + '<button class="install" type="button" hidden>%s</button>' % esc(INSTALL.get(lang, INSTALL["en"]))))
 
 
@@ -2211,6 +2211,17 @@ def build_pwa():
         render(l, alt[l], h, p if len(p) >= 50 else p + " · " + SITE + " · " + STR[l]["label"], body, alt=alt, noindex=True)
 
 
+def header_logo(svg, ink):
+    """Header lockup from the brand file: no background plate, cropped to the mark, wordmark enlarged and centred on it (the brand files stay untouched)."""
+    svg, n = re.subn(r'<rect width="535\.0" height="150\.0" fill="[^"]+"/>', "", svg)
+    cut = svg.index('<path d="M153 124')   # first stroke of the wordmark
+    if n != 1:
+        raise SystemExit("header logo: background plate not found")
+    head = svg[:cut].replace('viewBox="0 0 535.0 150.0" width="535.0" height="150.0"', 'viewBox="25 25 535 100" width="535" height="100"')
+    words = re.sub(r'stroke="#00(?:f3ff|a3bd)"', 'stroke="%s"' % ink, svg[cut:].replace("</svg>", ""))
+    return head + '<g transform="translate(143 75) scale(1.15) translate(-149.4 -106)">' + words + "</g></svg>"
+
+
 def build_assets():
     """Final brand kit (brand/final): favicons + manifest icons + OG images from brand/final/site, logo from brand/final/logo."""
     fin = os.path.join(REPO, "brand", "final4")
@@ -2232,6 +2243,13 @@ def build_assets():
     ALL_FILES.add("/img/logo-horizontal.svg")
     shutil.copy(os.path.join(fin, "logo", "logo-horizontal-light.svg"), os.path.join(OUT, "img", "logo-horizontal-light.svg"))
     ALL_FILES.add("/img/logo-horizontal-light.svg")
+    for theme, ink in (("dark", "#6fb6cc"), ("light", "#0e6e85")):
+        name = "logo-header-%s.svg" % theme
+        with open(os.path.join(fin, "logo", "logo-horizontal-%s.svg" % theme), encoding="utf-8") as f:
+            svg = header_logo(f.read(), ink)
+        with open(os.path.join(OUT, "img", name), "w", encoding="utf-8") as f:
+            f.write(svg)
+        ALL_FILES.add("/img/" + name)
     rs = os.path.join(ROOT, "static", "resources")   # resource illustrations (SVG) -> /img/resources/
     if os.path.isdir(rs):
         os.makedirs(os.path.join(OUT, "img", "resources"), exist_ok=True)
