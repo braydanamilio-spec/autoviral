@@ -115,13 +115,15 @@
   function layout(o, out) {
     var W = document.documentElement.clientWidth, over = document.documentElement.scrollWidth - W;
     if (over > 1) out.push({ k: 'overflow', m: 'page scrolls sideways by ' + over + 'px at ' + innerWidth + 'px' });
+    /* home marquee only (.mqv): its track is wider than the screen by design and clipped; exempt only while the clipping box itself fits the screen */
+    var marquee = function (e, W) { var m = e.parentElement && e.parentElement.closest('.mqv'); if (!m || getComputedStyle(m).overflowX !== 'hidden') return false; var b = m.getBoundingClientRect(); return b.left >= -1 && b.right <= W + 1; };
     var all = document.body.querySelectorAll('*'), offs = 0;
     for (var i = 0; i < all.length && offs < 5; i++) {
       var e = all[i];
       if (e.matches('a.skip') || e.closest(SKIP) || inDialogClosed(e) || inClosedDetails(e)) continue;   /* skip link is parked off-screen until focused */
       var r = e.getBoundingClientRect();
       if (!r.width || !r.height) continue;
-      if ((r.right > W + 1 || r.left < -1) && visible(e) && !scroller(e) && !srOnly(e) && getComputedStyle(e).position !== 'fixed') {
+      if ((r.right > W + 1 || r.left < -1) && visible(e) && !scroller(e) && !marquee(e, W) && !srOnly(e) && getComputedStyle(e).position !== 'fixed') {
         offs++; out.push({ k: 'offscreen', m: path(e) + ' spans ' + Math.round(r.left) + '..' + Math.round(r.right) + ' of ' + W + 'px' });
       }
     }
