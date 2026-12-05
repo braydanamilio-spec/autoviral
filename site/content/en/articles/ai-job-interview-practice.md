@@ -16,10 +16,11 @@ level: Beginner
 value: A copyable mock-interviewer prompt and a runnable offline checker that flags missing STAR parts, "we"-only answers and numbers you cannot back up.
 format: mini-project
 opening: generic-you-situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-03-03
+publish_at: 2027-03-03T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 You have an interview in a few days, nobody free to rehearse with, and a feeling that your answers will come out in the wrong order. You can **practise a job interview with AI** like this: give it the job post, ask it to act as the interviewer and put one question at a time, answer aloud, and only then ask for feedback. Use true stories only. The AI is a sparring partner, not a judge of whether you will be hired.

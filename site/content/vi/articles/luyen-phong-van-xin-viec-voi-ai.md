@@ -16,10 +16,11 @@ level: Người mới
 value: Một prompt người phỏng vấn chép dùng được và một script kiểm tra chạy offline, chỉ ra phần STAR bị thiếu, câu chỉ nói "chúng tôi" và con số chưa chứng minh được.
 format: mini-project
 opening: generic-you-situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-03-02
+publish_at: 2027-03-02T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Bạn sắp phỏng vấn trong vài ngày nữa, không có ai rảnh để tập cùng, và sợ lúc trả lời sẽ nói lộn xộn. Bạn có thể **luyện phỏng vấn xin việc với AI** như sau: đưa cho nó tin tuyển dụng, bảo nó đóng vai người phỏng vấn và hỏi từng câu một, bạn trả lời thành tiếng, xong mới xin nhận xét. Chỉ dùng chuyện có thật. AI là bạn tập, không phải người phán xem bạn có được nhận hay không.

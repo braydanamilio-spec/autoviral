@@ -200,6 +200,8 @@
 | images | free-ai-image-generators |
 | writing and small business | ai-content-writing-workflow,ai-for-small-business |
 
+**Update 2026-12-05:** all 12 gap clusters below now have vi+en guides; 10 are scheduled (to 2027-03-16), 2 are held unverified (Canva AI: sources return 403; self-hosting n8n with Docker: commands never run). The tables above predate these guides.
+
 ## Gaps (12 clusters, proposals, not written)
 
 | cluster | autocomplete seen | proposed EN | proposed VI |

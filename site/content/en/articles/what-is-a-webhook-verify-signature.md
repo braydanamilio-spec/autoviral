@@ -15,10 +15,11 @@ level: Intermediate
 value: A tested stdlib receiver that checks GitHub's published test vector and then exercises tampering, replay, duplicate, malformed-header and key-rotation cases offline.
 format: mini-project
 opening: situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-03-02
+publish_at: 2027-03-02T14:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Your shop's order system needs to know the moment a payment clears, so you give the payment service a URL on your server. From then on, anyone who learns that URL can also send it a message saying "paid". That is the whole webhook problem in one scene.

@@ -15,10 +15,11 @@ level: Trung cấp
 value: Bộ nhận webhook chỉ dùng thư viện chuẩn, đã chạy thử, đối chiếu mẫu kiểm tra công bố của GitHub và tự thử sửa nội dung, phát lại, trùng lặp, header hỏng, đổi khóa.
 format: mini-project
 opening: situation
-date: 2026-12-05
-publish_at: 2099-01-01T00:00
+date: 2027-03-01
+publish_at: 2027-03-01T01:00
 verified: 2026-12-05
 code_test: run
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; reviewed, scheduled on request
 ---
 
 Hệ thống đơn hàng của bạn cần biết ngay khi khách thanh toán xong, nên bạn đưa cho cổng thanh toán một URL trên máy chủ của mình. Từ lúc đó, ai biết URL ấy cũng có thể gửi vào một tin nhắn ghi "đã trả tiền". Toàn bộ bài toán webhook nằm trong cảnh này.
