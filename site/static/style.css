@@ -588,3 +588,4 @@ header.site .wrap{background:color-mix(in srgb,var(--s1) 88%,transparent);backdr
 @media(max-width:900px){.brand img{height:30px}nav.main a{padding:6px 7px}}@media(max-width:640px){.brand img{height:28px}}
 :root[data-theme=light] .bnav{background:color-mix(in srgb,var(--s1) 94%,transparent)}
 @media(min-width:641px) and (max-width:960px){nav.main{order:9;width:100%;margin:0;justify-content:center}.themebtn{margin-inline-start:auto}}
+.block .shead>a{display:inline-flex;align-items:center;min-height:44px}.block .shead{align-items:center;margin-bottom:var(--sp4)}
