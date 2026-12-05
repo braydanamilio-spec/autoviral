@@ -49,6 +49,7 @@ class Cv:
         if name: s.reg(name, bb, parent, zone)
         return bb
     def box(s, x0, y0, x1, y1, col, a=1.0, fill=None, r=22, wd=3, name=None, parent=None, ticks=False):
+        ticks = ticks and R.SCRIPT == "latin"   # CJK / Devanagari: the corner brackets read as a line of tiny text
         d = s.d
         if a < .03:
             if name: s.reg(name, (x0, y0, x1, y1), parent)
@@ -167,7 +168,7 @@ def s_compare(c, sc, u):
         c.box(x0, 260, x1, 840, col, a, fill=(12, 20, 38), r=26, name=f"p{k}", ticks=True)
         f = fit_font(c.d, S["title"], 66, x1 - x0 - 60, True)
         c.text(S["title"], (x0 + x1) / 2, 290, f, col, a, "c", name=f"p{k}.title", parent=f"p{k}")
-        fi, _, _ = fit_wrap(c, " ".join(S["items"]), (52, 48, 44, 40), x1 - x0 - 120, 99)
+        fi, _, _ = fit_wrap(c, " ".join(S["items"]), (52, 48, 44, 40) if R.SCRIPT == "latin" else (66, 60, 52, 46, 40), x1 - x0 - 120, 99 if R.SCRIPT == "latin" else len(S["items"]))
         lh = int(fi.size * 1.3); tot = sum(lh * len(wrap(c.d, it, fi, x1 - x0 - 110)) + 30 for it in S["items"]) - 30
         y = 410 + max(0, (410 - tot) // 2)
         for i, it in enumerate(S["items"]):
@@ -300,7 +301,7 @@ def paint(S, sc, u, sub=None, frac=0.0, ticks=(), cam=None, cache=None, key=None
         if cache is not None and key is not None and key in cache: c.im.paste(cache[key]); c.d = ImageDraw.Draw(c.im)
         else:
             P[sc["v"]](c, sc, u)
-            if sc.get("_hl") and sc["_hl"][0]: beats.highlight(c, sc["_hl"][0], sc["_hl"][1], C["yellow"], BGIM)
+            if sc.get("_hl") and sc["_hl"][0]: beats.highlight(c, sc["_hl"][0], sc["_hl"][1], C["yellow"], BGIM, 0.35 if R.SCRIPT == "latin" else 0.12)
             if cache is not None and key is not None: cache.clear(); cache[key] = c.im.copy()
         if cam: beats.apply(c.im, *cam, BGIM); c.d = ImageDraw.Draw(c.im)
         chrome(c, S, sc["cn"], sc["nch"], S["chapters"][sc["ch"]]["title"])   # HUD drawn after the camera: never moves (HF frames already contain it)

@@ -82,7 +82,7 @@ def plan(sc, wt, dur, probe=None):
         t = _match(kws[i - 1], wt, after) if (i - 1 < len(kws) and wt) else None
         if t is None and wt and sc["v"] != "quote": t = _auto_kw(tx[i] if i < len(tx) else "", wt, after)
         if t is not None and t < end: kt[i] = t; after = t + 0.3
-    rt = [None] * n; hold = set(range(n - max(0, n // 3), n)) if n >= 3 else set()
+    rt = [None] * n; hold = set(range(n - max(0, n // 3), n)) if n >= 3 and not (sc["v"] == "quote" and langs.has_cjk(sc.get("text"))) else set()   # a Japanese quote is 1-2 lines: holding one back empties the card
     for i in range(n):
         rt[i] = kt[i] if (i in hold and kt[i] is not None and kt[i] >= 3.0) else 0.0
     cand = sorted([(kt[i], i) for i in range(1, n) if kt[i] is not None and kt[i] >= 1.2])
@@ -134,14 +134,14 @@ def state(pl, t):
         e_ = min(1.0, (t - zt) / EASE_T); e_ = e_ * e_ * (3 - 2 * e_); zs = prev + (target - prev) * e_
     return foc, fs, zs
 
-def highlight(c, name, k, col, bg):
+def highlight(c, name, k, col, bg, dim_k=0.35):
     """Spotlight the focused element: the rest of the content zone dims toward the background (40%), the element keeps full
     brightness on a faint accent plate with an accent outline. Drawn before the zoom; k = 0..1 fade."""
     b = next((bb for nm, bb, _, _ in c.lay if nm == name), None)
     if not b or k <= 0.01: return
     x0, y0, x1, y1 = max(0, int(b[0]) - 16), max(120, int(b[1]) - 12), min(1920, int(b[2]) + 16), min(890, int(b[3]) + 12)
     keep = c.im.crop((x0, y0, x1, y1))
-    zone = (60, 120, 1860, 890); dim = Image.blend(c.im.crop(zone), bg.crop(zone), 0.35 * k); c.im.paste(dim, zone[:2])
+    zone = (60, 120, 1860, 890); dim = Image.blend(c.im.crop(zone), bg.crop(zone), dim_k * k); c.im.paste(dim, zone[:2])
     c.im.paste(Image.blend(keep, Image.new("RGB", keep.size, col), 0.24 * k), (x0, y0))
     d = ImageDraw.Draw(c.im)
     d.rounded_rectangle((x0 - 3, y0 - 3, x1 + 3, y1 + 3), 18, outline=tuple(int(v * 0.35 * k) for v in col), width=7)
@@ -174,7 +174,7 @@ class PaceGuard:
     chosen so the predicted change is >= 10%. Pulling back only moves content inward (never into the gutters); HUD/subtitles stay put."""
     HOLD, NAT, MIN_STEP = 2.4, 0.09, 0.10   # NAT: a change of the HF picture itself must be >= 9% (QC counts 6%) to reset the timer
     LEVELS = (1.0, 0.95, 0.91)
-    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []
+    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []; self.n = 0
     @staticmethod
     def proxy(im): return im.crop((90, 90, 1830, 880)).convert("L").resize((96, 44), Image.BOX).tobytes()
     def _changed(self, a, b): return sum(1 for x, y in zip(a, b) if abs(x - y) > 24) / float(len(a))
@@ -182,10 +182,14 @@ class PaceGuard:
     def frame(self, im, t, scene_left):
         """im: base frame (no subtitles). Returns the frame to show."""
         out = self._render(im, self.s); px = self.proxy(out)
-        if self.anchor is None or self._changed(self.anchor, px) >= self.NAT:
-            if DBG and self.anchor is not None: print('  guard reset t=%.2f s=%.3f' % (t, self.s))
+        self.n += 1
+        ch = None if self.anchor is None else self._changed(self.anchor, px)
+        if ch is None or ch >= self.NAT:
+            if DBG and ch is not None: print('  guard reset t=%.2f s=%.3f' % (t, self.s))
             self.anchor = px; self.last = t
-        elif t - self.last >= self.HOLD and scene_left > 0.9:   # still too long: instant camera step to the level that changes most (>= 10%)
+        elif ch >= 0.06 and self.n % 3 == 0:   # QC counts this as its beat and moves its anchor: follow it, but do not trust it to reset the timer
+            self.anchor = px
+        if t - self.last >= self.HOLD and scene_left > 0.9:   # still too long: instant camera step to the level that changes most (>= 10%)
             best = None
             for lv in sorted((x for x in self.LEVELS if x != self.s), key=lambda x: abs(x - self.s)):
                 o2 = self._render(im, lv); p2 = self.proxy(o2); ch = self._changed(self.anchor, p2)
