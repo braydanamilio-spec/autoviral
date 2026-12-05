@@ -66,9 +66,14 @@ jobs:
           pip install -q playwright
           python -m playwright install chromium >/dev/null
       - name: Audit
+        timeout-minutes: 12
         env: { SHARD: "${{ matrix.shard }}" }
         run: |
-          if [ "$SHARD" = diagrams ]; then python3 tests/ui_overlap.py --dir site/public --svgs; else python3 tests/ui_overlap.py --dir site/public --langs "$SHARD"; fi
+          # a shard takes about 1 min; a hung browser is killed after 5 and tried once more (real findings exit 1 and are never retried)
+          args=(--langs "$SHARD"); [ "$SHARD" = diagrams ] && args=(--svgs)
+          rc=0; timeout 300 python3 tests/ui_overlap.py --dir site/public "${args[@]}" || rc=$?
+          if [ $rc = 124 ]; then echo "::warning::ui-overlap $SHARD hung; retrying once"; rc=0; timeout 300 python3 tests/ui_overlap.py --dir site/public "${args[@]}" || rc=$?; fi
+          exit $rc
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "ui-overlap-${{ matrix.shard }}", path: out/ui-overlap, retention-days: 14 }
