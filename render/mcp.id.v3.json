@@ -1,0 +1,243 @@
+{
+ "outro": {
+  "takeaway": "MCP praktis, tapi server menjalankan kode asli.",
+  "action": "Baca perintah dan foldernya dulu.",
+  "next": "Email yang memerintah AI"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 7",
+ "title": "MCP: baca sebelum memasang",
+ "steps": [
+  "MCP",
+  "CARA",
+  "RISIKO",
+  "CEK"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Pasang 1 server MCP:",
+    "jalankan perintah?"
+   ],
+   "say": "Pasang 1 server MCP, ia menjalankan perintah?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MCP",
+   "sub": "standar terbuka sejak Nov 2024",
+   "say": "MCP: standar terbuka yang menghubungkan AI ke alat.",
+   "src": "https://www.anthropic.com/news/model-context-protocol"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "USB-C",
+   "label": "analogi resminya",
+   "sub": "Satu port, banyak alat",
+   "say": "Situs resminya menyebutnya port USB-C untuk AI.",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "5 aplikasi dan 5 alat berarti 25 sambungan, atau 10.",
+   "sub": "Contoh asumsi",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "caption": "25 SAMBUNGAN ATAU 10?",
+   "tone": "green",
+   "visual": {
+    "kind": "bars",
+    "unit": "",
+    "items": [
+     {
+      "label": "Khusus",
+      "value": 25,
+      "color": "red"
+     },
+     {
+      "label": "Standar",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "tools/call",
+   "label": "AI meminta, aplikasi bertindak",
+   "sub": "Pesan JSON-RPC",
+   "say": "AI meminta pemanggilan alat, aplikasi yang menjalankannya.",
+   "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "LALU DI MANA RISIKONYA?",
+   "sub": "Server di komputer Anda",
+   "say": "Lalu di mana risikonya?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Server lokal yang jahat bisa menjalankan perintah apa pun dengan hak aplikasi.",
+   "sub": "Dari dokumen keamanan",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "PERINTAH APA PUN",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "server asing → hak aplikasi"
+     },
+     {
+      "out": "→ baca, ubah, hapus berkas"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "IZIN",
+   "label": "host wajib tanya sebelum panggil alat",
+   "sub": "Diwajibkan spesifikasi",
+   "say": "Spesifikasinya: minta izin sebelum memanggil alat apa pun.",
+   "src": "https://modelcontextprotocol.io/specification/latest",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 PERTANYAAN",
+   "items": [
+    "Siapa penulisnya?",
+    "Perintah apa?",
+    "Folder mana?"
+   ],
+   "sub": "Pertanyaan 1",
+   "say": "Satu: siapa yang menulis server ini?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Jebakan umum: perintah yang membuka seluruh folder home Anda.",
+   "sub": "Ilustrasi",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "JEBAKAN: SELURUH HOME",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "npx some-mcp-server --root ~/"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 PERTANYAAN",
+   "items": [
+    "Siapa penulisnya?",
+    "Perintah apa?",
+    "Folder mana?"
+   ],
+   "sub": "Pertanyaan 2",
+   "say": "Dua: perintah persis apa yang dijalankan?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 PERTANYAAN",
+   "items": [
+    "Siapa penulisnya?",
+    "Perintah apa?",
+    "Folder mana?"
+   ],
+   "sub": "Pertanyaan 3",
+   "say": "Tiga: folder mana yang bisa ia baca?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Menyambung AI ke alat",
+    "Server lokal jalankan kode",
+    "Baca sebelum pasang"
+   ],
+   "sub": "Ringkasan",
+   "say": "Ringkasan: praktis, tapi baca perintahnya sebelum memasang.",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Baca seluruh perintah pemasangan",
+   "sub": "Berikutnya: prompt injection",
+   "say": "Jadi server MCP menjalankan perintah. Coba ini: baca dulu seluruh perintahnya.",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "Standar sumber terbuka; analogi USB-C"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "tools/call lewat JSON-RPC 2.0"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "Persetujuan eksplisit sebelum memanggil alat"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Server lokal: eksekusi kode sembarang; tampilkan perintah persis"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP diumumkan sebagai standar terbuka, 25 Nov 2024"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

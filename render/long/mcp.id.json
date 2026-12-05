@@ -1,0 +1,599 @@
+{
+ "outro": {
+  "takeaway": "MCP: bangun sekali, sambungkan ke banyak aplikasi AI.",
+  "action": "Baca perintah dan cakupannya sebelum memasang.",
+  "next": "Prompt injection: AI yang dibajak"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 7",
+ "title": "Apa itu MCP? 25 sambungan atau 10, dan risiko sebelum memasang",
+ "thumb": {
+  "line1": "MCP:",
+  "line2": "AMAN DIPASANG?",
+  "badge": "!",
+  "tag": "MODEL CONTEXT PROTOCOL"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "5 aplikasi AI dan 5 alat: 25 sambungan khusus? Tidak, kalau bisa dipangkas jadi 10. Di akhir video, Anda tahu kapan harus memakai MCP.",
+     "lines": [
+      "25 SAMBUNGAN",
+      "ATAU CUKUP 10?"
+     ],
+     "tag": "MCP · 5 APLIKASI × 5 ALAT",
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "Ini ilustrasi. Sambungkan tiap pasangan satu per satu, maka 5 kali 5 sama dengan 25 pekerjaan. Pakai satu standar bersama, maka 5 tambah 5 sama dengan 10.",
+     "title": "CONTOH ASUMSI",
+     "left": {
+      "title": "Per pasangan",
+      "items": [
+       "5 × 5 = 25",
+       "Tiap pasangan khusus"
+      ]
+     },
+     "right": {
+      "title": "Satu standar bersama",
+      "items": [
+       "5 + 5 = 10",
+       "Tiap pihak bangun sekali"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "25",
+      "10"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "Apa itu MCP",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "MCP, singkatan dari Model Context Protocol, adalah standar sumber terbuka untuk menghubungkan aplikasi AI ke sistem luar.",
+     "tag": "DEFINISI RESMI",
+     "text": "Standar terbuka: aplikasi AI ke sistem luar.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "points",
+     "say": "Situs resminya mengibaratkannya seperti port USB-C untuk AI. Di balik port itu bisa ada berkas dan basis data, alat seperti kalkulator, atau alur kerja siap pakai.",
+     "title": "PORT USB-C UNTUK AI",
+     "items": [
+      "Data: berkas, basis data",
+      "Alat: pencarian, kalkulator",
+      "Alur kerja: prompt jadi"
+     ],
+     "beats": [
+      "berkas",
+      "kalkulator",
+      "alur kerja"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "stat",
+     "say": "Banyak aplikasi yang sudah dikenal mendukungnya. Halaman resmi menyebut Claude, ChatGPT, VS Code, dan Cursor di antaranya.",
+     "value": "Claude · ChatGPT",
+     "label": "VS Code dan Cursor juga mendukung MCP",
+     "beats": [
+      "Claude",
+      "VS Code"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+   ]
+  },
+  {
+   "title": "Tiga peran",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ada tiga peran. Host adalah aplikasi AI yang Anda pakai. Host membuat satu client untuk tiap koneksi. Server adalah program yang menyediakan data atau alat.",
+     "title": "HOST → CLIENT → SERVER",
+     "nodes": [
+      "Host: aplikasi AI",
+      "Client: pegang koneksi",
+      "Server: sediakan alat"
+     ],
+     "caption": "Tiap server punya client sendiri",
+     "beats": [
+      "Host",
+      "client",
+      "Server"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "compare",
+     "say": "Contoh di dokumentasi: VS Code menjadi host. Ia terhubung ke server berkas di komputer Anda sendiri, dan ke server Sentry jarak jauh.",
+     "title": "SATU HOST, DUA SERVER",
+     "left": {
+      "title": "Server lokal",
+      "items": [
+       "Membaca berkas Anda",
+       "Jalan di komputer Anda"
+      ]
+     },
+     "right": {
+      "title": "Server jarak jauh",
+      "items": [
+       "Contoh: Sentry",
+       "Jalan di tempat lain"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "berkas",
+      "jarak jauh"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "Sebuah server bisa menawarkan tiga hal. Tools adalah fungsi yang bisa dipanggil AI. Resources adalah sumber data untuk dibaca. Prompts adalah templat yang bisa dipakai ulang.",
+     "title": "3 HAL DARI SERVER",
+     "items": [
+      "Tools: fungsi dipanggil",
+      "Resources: data dibaca",
+      "Prompts: templat ulang"
+     ],
+     "beats": [
+      "Tools",
+      "Resources",
+      "Prompts"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "flow",
+     "say": "Tiap jenis dimulai dengan penemuan. Client meminta daftarnya dulu, baru membaca atau memanggil. Jadi aplikasi tidak perlu tahu sebelumnya apa isi sebuah server.",
+     "title": "MINTA DAFTAR DULU",
+     "nodes": [
+      "Minta daftarnya",
+      "Pilih yang perlu",
+      "Baca atau panggil"
+     ],
+     "caption": "Alat baru di server ditemukan client",
+     "beats": [
+      "daftarnya",
+      "membaca",
+      "server"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "quote",
+     "say": "Arah sebaliknya juga bisa. Server dapat meminta informasi tambahan dari Anda lewat aplikasi. Dokumentasi menyebutnya elicitation.",
+     "tag": "ELICITATION",
+     "text": "Server bisa meminta informasi dari pengguna.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: satu panggilan nyata",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Di balik layar, MCP memakai JSON-RPC 2.0. Ada dua jalur transport: stdio untuk proses di komputer yang sama, dan Streamable HTTP untuk server jarak jauh.",
+     "title": "PESAN DAN TRANSPORT",
+     "nodes": [
+      "JSON-RPC 2.0",
+      "stdio: komputer sama",
+      "Streamable HTTP: jauh"
+     ],
+     "caption": "Pesan sama, dua jalan",
+     "beats": [
+      "JSON",
+      "stdio",
+      "HTTP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Pertama, client bertanya alat apa saja yang ada, memakai tools/list. Server menjawab dengan nama, deskripsi, dan skema masukan tiap alat.",
+     "title": "tools/list",
+     "nodes": [
+      "Client bertanya",
+      "Server mendaftar",
+      "Nama, deskripsi, skema"
+     ],
+     "caption": "Dipersingkat dari dokumentasi",
+     "beats": [
+      "deskripsi"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "→ {\"id\": 2, \"method\": \"tools/list\"}"
+       },
+       {
+        "out": "← \"name\": \"weather_current\""
+       },
+       {
+        "out": "   \"description\": \"Get current weather…\""
+       },
+       {
+        "out": "   \"inputSchema\": { … }"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "Saat dibutuhkan, client mengirim tools/call berisi nama alat dan argumennya. Di contoh itu, permintaan cuaca San Francisco menghasilkan 68 derajat Fahrenheit.",
+     "title": "tools/call · 68°F",
+     "nodes": [
+      "Panggil alat",
+      "Kirim argumen",
+      "Terima hasil"
+     ],
+     "caption": "Dipersingkat: San Francisco, 68°F",
+     "beats": [
+      "68"
+     ],
+     "term": {
+      "title": "JSON-RPC",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "→ {\"id\": 3, \"method\": \"tools/call\","
+       },
+       {
+        "out": "   \"name\": \"weather_current\","
+       },
+       {
+        "out": "   \"location\": \"San Francisco\"}"
+       },
+       {
+        "out": "← \"68°F, partly cloudy\""
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "Catat ini: model tidak menyentuh sistem Anda sendirian. Ia meminta pemanggilan alat. Host yang menjalankannya, dan harus mendapat persetujuan Anda.",
+     "tag": "SIAPA YANG MENEKAN TOMBOL?",
+     "text": "Model meminta. Host bertindak setelah Anda setuju.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Dokumentasi saat ini juga menyatakan MCP adalah protokol stateless. Dan dua fitur lama di sisi client, roots dan sampling, kini ditandai usang.",
+     "title": "LAMA vs SEKARANG",
+     "left": {
+      "title": "Tutorial lama",
+      "items": [
+       "Ajarkan roots",
+       "Ajarkan sampling"
+      ]
+     },
+     "right": {
+      "title": "2026-07-28",
+      "items": [
+       "Stateless",
+       "Keduanya usang"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "stateless",
+      "usang"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Keamanan sebelum memasang",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "Spesifikasinya tegas: pengguna harus menyetujui dan memahami semua akses data dan operasi. Host wajib mendapat persetujuan eksplisit sebelum memanggil alat apa pun.",
+     "title": "ATURAN PERSETUJUAN",
+     "items": [
+      "Anda setuju dulu",
+      "Anda paham tindakannya",
+      "Tanya sebelum panggil alat"
+     ],
+     "beats": [
+      "menyetujui",
+      "memahami",
+      "eksplisit"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "quote",
+     "say": "Lalu bagaimana dengan deskripsi alat? Spesifikasi meminta deskripsi perilaku alat, seperti anotasi, dianggap tidak tepercaya kecuali servernya tepercaya.",
+     "tag": "JEBAKAN YANG GAMPANG",
+     "text": "Deskripsi sebuah alat bisa saja tidak benar.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    },
+    {
+     "v": "stat",
+     "say": "Memasang server lokal berarti membiarkannya menjalankan perintah. Dokumentasi memperingatkan: penyerang bisa mengeksekusi perintah apa pun dengan hak akses client.",
+     "value": "PERINTAH APA PUN",
+     "label": "server jahat berjalan dengan hak aplikasi",
+     "beats": [
+      "apa pun"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "terminal",
+     "say": "Jadi kalau aplikasi memasang server dengan satu klik, ia harus menampilkan perintah persis yang akan dijalankan, tanpa dipotong. Baca seluruh baris itu.",
+     "title": "BACA PERINTAHNYA",
+     "nodes": [
+      "Tampilkan perintah",
+      "Tanpa dipotong",
+      "Baca semuanya"
+     ],
+     "caption": "Cakupan terlalu luas? Berhenti",
+     "beats": [
+      "perintah",
+      "seluruh"
+     ],
+     "term": {
+      "title": "ilustrasi",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Server ini akan menjalankan:"
+       },
+       {
+        "cmd": "npx some-mcp-server --root ~/"
+       },
+       {
+        "out": "--root ~/ : seluruh folder home Anda"
+       }
+      ]
+     },
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "points",
+     "say": "Lima pertanyaan sebelum memasang. Siapa penulis server? Perintah apa yang jalan? Folder mana yang bisa dibaca? Ke mana ia bisa kirim data? Bagaimana menghapusnya?",
+     "title": "SEBELUM MEMASANG",
+     "items": [
+      "Siapa penulisnya?",
+      "Perintah apa yang jalan?",
+      "Folder yang mana?",
+      "Kirim ke mana? Cara hapus?"
+     ],
+     "beats": [
+      "penulis",
+      "Perintah",
+      "Folder",
+      "kirim"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "quote",
+     "say": "Aturan untuk pembuat server: jangan pernah menerima token yang tidak diterbitkan untuk server Anda. Meneruskan token mentah-mentah adalah celah keamanan.",
+     "tag": "ATURAN TOKEN",
+     "text": "Server hanya menerima token yang terbit untuknya.",
+     "beats": [],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+     "v": "compare",
+     "say": "Ingat, protokol tidak bisa memaksakan prinsip keamanan ini sendiri. Spesifikasi menyerahkannya kepada pihak implementasi. Label MCP tidak membuktikan sebuah aplikasi melakukannya dengan benar.",
+     "title": "PROTOKOL TAK BISA MEMAKSA",
+     "left": {
+      "title": "Standarnya",
+      "items": [
+       "Cara berkomunikasi",
+       "Prinsip yang diikuti"
+      ]
+     },
+     "right": {
+      "title": "Aplikasi harus",
+      "items": [
+       "Minta persetujuan",
+       "Batasi akses"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "protokol",
+      "implementasi"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest"
+    }
+   ]
+  },
+  {
+   "title": "Kapan memakainya",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Cara sederhana untuk memutuskan. Tanyakan dulu: apakah alat ini perlu bekerja di lebih dari satu aplikasi AI? Jika ya, MCP layak dipakai.",
+     "title": "PERTANYAAN 1",
+     "nodes": [
+      "Banyak aplikasi AI?",
+      "Ya",
+      "Bangun server MCP"
+     ],
+     "caption": "Bangun sekali, pakai di banyak tempat",
+     "beats": [
+      "lebih",
+      "MCP"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+     "v": "compare",
+     "say": "Jika hanya aplikasi Anda yang memanggil fungsi Anda sendiri, function calling biasa umumnya lebih sederhana. Proses lebih sedikit, dan yang dijaga juga lebih sedikit.",
+     "title": "PILIH YANG MANA",
+     "left": {
+      "title": "Function calling",
+      "items": [
+       "Satu aplikasi",
+       "Fungsi Anda sendiri",
+       "Bagian lebih sedikit"
+      ]
+     },
+     "right": {
+      "title": "Server MCP",
+      "items": [
+       "Banyak aplikasi",
+       "Dipakai bersama",
+       "Perlu tinjauan keamanan"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "hanya",
+      "dijaga"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Perhatikan juga versinya. Dokumentasi saat ini berlabel 2026 07 28. Standarnya masih berubah, jadi tutorial lama bisa saja usang.",
+     "value": "2026-07-28",
+     "label": "versi spesifikasi yang dipakai video ini",
+     "beats": [
+      "berubah"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "Contoh kasus, asumsi. Tim Anda berbagi satu gudang dokumen di 3 aplikasi AI. Rilis server hanya-baca dulu, baru kemudian pertimbangkan akses tulis.",
+     "title": "KASUS: GUDANG DOKUMEN",
+     "items": [
+      "Dipakai 3 aplikasi",
+      "Mulai hanya-baca",
+      "Akses tulis belakangan",
+      "Catat siapa memanggil"
+     ],
+     "beats": [
+      "3",
+      "baca",
+      "tulis"
+     ],
+     "src": "https://modelcontextprotocol.io/specification/latest",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "Dan uji dulu sebelum percaya. Arahkan server ke folder coba berisi 2 berkas palsu. Amati apa yang ia baca dan panggil sebelum memakai data asli.",
+     "value": "2 BERKAS PALSU",
+     "label": "uji di folder coba sebelum data asli",
+     "beats": [
+      "2",
+      "asli"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ringkasan. Host menjangkau server lewat client. Server menawarkan tools, resources, dan prompts. Anda yang mengizinkan setiap tindakan.",
+     "title": "RINGKASAN",
+     "nodes": [
+      "Host → Client",
+      "Server: alat, data",
+      "Anda mengizinkan"
+     ],
+     "caption": "Satu standar, tanggung jawab tetap di Anda",
+     "beats": [
+      "Server",
+      "mengizinkan"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/learn/architecture"
+    },
+    {
+     "v": "points",
+     "say": "Jadi 25 sambungan atau cukup 10? Dengan standar bersama, tiap pihak membangun sekali. Coba sekarang: buka server yang mau Anda pasang dan baca perintahnya.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "10 pekerjaan, bukan 25",
+      "Baca perintah server",
+      "Batasi foldernya",
+      "Pasang sumber tepercaya"
+     ],
+     "beats": [
+      "membangun",
+      "baca"
+     ],
+     "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    }
+   ]
+  }
+ ],
+ "format": "decision_tree",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "MCP adalah standar sumber terbuka, diibaratkan USB-C; menyebut Claude, ChatGPT, VS Code, Cursor"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "Host, client, server; primitif; JSON-RPC 2.0; stdio dan Streamable HTTP; contoh tools/list dan tools/call"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "Persetujuan pengguna wajib; deskripsi alat tidak tepercaya kecuali servernya tepercaya"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Server lokal bisa berarti eksekusi kode sembarang; perintah persis harus ditampilkan"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP diumumkan sebagai standar terbuka pada 25 Nov 2024"
+  }
+ ],
+ "native_review": false
+}

@@ -1,0 +1,236 @@
+{
+ "outro": {
+  "takeaway": "Lancar belum tentu benar.",
+  "action": "Biarkan AI bilang tidak tahu.",
+  "next": "Apa itu MCP?"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 6",
+ "title": "Kenapa AI mengarang",
+ "steps": [
+  "MASALAH",
+  "SEBAB",
+  "DATA",
+  "SOLUSI"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 pertanyaan.",
+    "3 jawaban salah?"
+   ],
+   "say": "1 pertanyaan, 3 jawaban, salah semua?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "KARANGAN",
+   "sub": "dan terdengar yakin",
+   "say": "Ketiganya karangan, tapi terdengar yakin.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PhD",
+   "label": "judul tesis seorang penulis",
+   "sub": "3 chatbot, Mei 2025",
+   "say": "Mereka ditanya judul tesis PhD seorang penulis.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "KENAPA TAK BILANG TIDAK TAHU?",
+   "sub": "Lihat cara menilainya",
+   "say": "Kenapa tidak bilang saja tidak tahu?",
+   "src": "https://openai.com/index/why-language-models-hallucinate/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Tanpa hukuman, tebakan bisa dapat nilai. Kosong tidak pernah.",
+   "sub": "Menebak menguntungkan",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "TEBAK 1/365 > KOSONG 0",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "tebak tanggal lahir: 1/365"
+     },
+     {
+      "out": "tidak tahu: 0 poin"
+     }
+    ]
+   }
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 75,
+   "color": "red",
+   "label": "o4-mini: SALAH",
+   "sub": "abstain hanya 1%",
+   "say": "Satu tes terbit: model yang jarang abstain salah 75 persen.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 26,
+   "color": "green",
+   "label": "ABSTAIN 52%: SALAH",
+   "sub": "model lebih baru, vendor sama",
+   "say": "Yang abstain 52 persen: salahnya 26 persen.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Akurasinya berdekatan: 24 lawan 22 persen.",
+   "sub": "Akurasi saja menyesatkan",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "AKURASI: 24% vs 22%",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "o4-mini",
+      "value": 24,
+      "color": "yellow"
+     },
+     {
+      "label": "thinking-mini",
+      "value": 22,
+      "color": "cyan"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 SOLUSI",
+   "items": [
+    "Boleh tidak tahu",
+    "Minta kutipan",
+    "Cek fakta langka"
+   ],
+   "sub": "Solusi 1",
+   "say": "Solusi satu: izinkan ia bilang tidak tahu.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Ketik langsung di prompt Anda, seperti ini.",
+   "sub": "Ilustrasi",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "TAMBAHKAN BARIS INI",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Kalau ragu, bilang tidak tahu.",
+    "events": [
+     {
+      "say": "Ilustrasi: Saya tidak tahu."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 SOLUSI",
+   "items": [
+    "Boleh tidak tahu",
+    "Minta kutipan",
+    "Cek fakta langka"
+   ],
+   "sub": "Solusi 2",
+   "say": "Solusi dua: untuk dokumen panjang, minta kutipan persis.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 SOLUSI",
+   "items": [
+    "Boleh tidak tahu",
+    "Minta kutipan",
+    "Cek fakta langka"
+   ],
+   "sub": "Solusi 3",
+   "say": "Solusi tiga: cek nama, angka, dan tanggal yang langka.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Tebakan diberi hadiah",
+    "Lancar belum tentu benar",
+    "Boleh tidak tahu"
+   ],
+   "sub": "Ringkasan",
+   "say": "Ringkasan: lancar belum tentu benar.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Tambah: kalau ragu, bilang tidak tahu",
+   "sub": "Berikutnya: MCP",
+   "say": "Jadi 1 pertanyaan bisa dapat jawaban karangan. Coba ini: izinkan ia bilang tidak tahu.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Pelatihan dan evaluasi memberi hadiah pada tebakan; tes judul tesis"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA: o4-mini 1/24/75, gpt-5-thinking-mini 52/22/26; 1 banding 365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Boleh bilang tidak tahu; kutipan langsung"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

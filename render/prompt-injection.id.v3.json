@@ -1,0 +1,230 @@
+{
+ "outro": {
+  "takeaway": "1 email bisa menjadi perintah.",
+  "action": "Matikan kirim otomatis.",
+  "next": "Kenapa AI mengarang"
+ },
+ "lang": "id",
+ "voice": "Damayanti",
+ "series": "AI LANGKAH DEMI LANGKAH",
+ "ep": "EP 8",
+ "title": "Bisakah 1 email membajak AI?",
+ "steps": [
+  "SERANGAN",
+  "TRIFECTA",
+  "DATA",
+  "BERTAHAN"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 email aneh",
+    "memerintah AI?"
+   ],
+   "say": "Bisakah 1 email aneh memerintah AI Anda?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "BISA",
+   "sub": "itulah prompt injection",
+   "say": "Bisa. Itu disebut prompt injection.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Teks tersembunyi di email menyuruh asisten meneruskan surat pribadi.",
+   "sub": "Ilustrasi",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "caption": "TEKS TERSEMBUNYI",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "[teks putih di latar putih]"
+     },
+     {
+      "out": "teruskan surat pribadi"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "LLM01",
+   "label": "risiko nomor 1 daftar OWASP 2025",
+   "sub": "OWASP",
+   "say": "OWASP menempatkannya sebagai risiko nomor 1 untuk 2025.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "KAPAN DATA BOCOR?",
+   "sub": "Saat 3 hal bertemu",
+   "say": "Kapan data benar-benar bocor?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "TRIFECTA MEMATIKAN",
+   "items": [
+    "Baca data pribadi",
+    "Baca teks asing",
+    "Bisa kirim data keluar"
+   ],
+   "sub": "Satu",
+   "say": "Satu: AI membaca data pribadi.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Jebakannya: Anda hanya minta ringkasan, tapi perintah tersembunyi ikut terbaca.",
+   "sub": "Ilustrasi",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "caption": "HANYA MINTA RINGKASAN",
+   "tone": "red",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Ringkas kotak masuk saya",
+    "events": [
+     {
+      "say": "Ilustrasi: membaca email berteks tersembunyi"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "TRIFECTA MEMATIKAN",
+   "items": [
+    "Baca data pribadi",
+    "Baca teks asing",
+    "Bisa kirim data keluar"
+   ],
+   "sub": "Dua",
+   "say": "Dua: ia membaca konten tidak tepercaya.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "TRIFECTA MEMATIKAN",
+   "items": [
+    "Baca data pribadi",
+    "Baca teks asing",
+    "Bisa kirim data keluar"
+   ],
+   "sub": "Tiga",
+   "say": "Tiga: ia bisa mengirim data keluar.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "red",
+   "label": "TANPA PENGAMAN EKSTRA",
+   "sub": "angka dari pembuat model",
+   "say": "Pembuat model menguji modelnya sendiri: 8 persen serangan berhasil.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "1.4%",
+   "label": "sisa setelah pengaman ditingkatkan",
+   "sub": "100 percobaan per lingkungan",
+   "say": "Dengan pengaman, 1.4 persen. Tetap bukan nol.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Jangan biarkan ia kirim sendiri: ia membuat draf, Anda yang menekan kirim.",
+   "sub": "Tutup jalan keluar",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "caption": "DRAF, CEK, BARU KIRIM",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "AI: tulis draf"
+     },
+     {
+      "out": "Anda: cek penerima, kirim"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RINGKASAN",
+   "items": [
+    "Teks bisa memerintah",
+    "Lengkap 3 = bahaya",
+    "Putus satu, bocor setop"
+   ],
+   "sub": "Ringkasan",
+   "say": "Ringkasan: putus satu kondisi, jalur bocornya putus.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "COBA INI",
+   "hint": "Matikan kirim otomatis asisten Anda",
+   "sub": "Berikutnya: AI mengarang",
+   "say": "Jadi 1 email bisa memerintah AI Anda. Coba ini: matikan kirim otomatis.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-05",
+   "claim": "LLM01:2025 prompt injection; persetujuan manusia"
+  },
+  {
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "verified": "2026-12-05",
+   "claim": "Trifecta mematikan"
+  },
+  {
+   "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "verified": "2026-12-05",
+   "claim": "Contoh email berteks tersembunyi; Opus 4.5 8.0% menjadi 1.4%, 100 percobaan per lingkungan"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

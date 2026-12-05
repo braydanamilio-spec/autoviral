@@ -1,0 +1,554 @@
+{
+ "outro": {
+  "takeaway": "AI terdengar yakin karena menebak itu murah.",
+  "action": "Tambahkan: kalau ragu, bilang tidak tahu.",
+  "next": "MCP: satu standar untuk alat AI"
+ },
+ "lang": "id",
+ "tts": "auto",
+ "series": "AI BERTAHAP",
+ "ep": "PANJANG 6",
+ "title": "Kenapa AI mengarang dan terdengar yakin (dan 4 solusinya)",
+ "thumb": {
+  "line1": "KENAPA AI",
+  "line2": "MENGARANG?",
+  "badge": "?",
+  "tag": "HALUSINASI"
+ },
+ "chapters": [
+  {
+   "title": "Pengantar",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "Kenapa AI mengarang, tapi terdengar yakin? Satu pertanyaan, tiga jawaban, ketiganya salah. Di akhir video, Anda punya 4 cara menghentikannya.",
+     "lines": [
+      "AI MENGARANG",
+      "TAPI TERDENGAR YAKIN"
+     ],
+     "tag": "1 PERTANYAAN · 3 JAWABAN SALAH",
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "points",
+     "say": "Peneliti menanyakan judul tesis PhD seorang penulis ke tiga chatbot. Mereka memberi tiga judul berbeda. Tidak ada yang benar judulnya, atau tahunnya.",
+     "title": "SATU TES (MEI 2025)",
+     "items": [
+      "ChatGPT: satu judul, 2002",
+      "DeepSeek: judul lain, 2005",
+      "Llama: judul ketiga, 2007",
+      "Ketiganya: tidak benar"
+     ],
+     "beats": [
+      "tiga judul",
+      "Tidak ada"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    }
+   ]
+  },
+  {
+   "title": "Apa itu halusinasi",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Ini disebut halusinasi. OpenAI mendefinisikannya sebagai pernyataan yang masuk akal tetapi salah, yang dihasilkan model bahasa.",
+     "tag": "DEFINISI",
+     "text": "Halusinasi: pernyataan masuk akal tetapi salah.",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Bahayanya ada pada nada. Kalimat benar dan kalimat karangan terbaca sama lancar. Dari gaya tulisan saja, Anda tidak bisa tahu mana yang nyata.",
+     "title": "KELIHATANNYA SAMA",
+     "left": {
+      "title": "Jawaban benar",
+      "items": [
+       "Lancar",
+       "Detail spesifik",
+       "Nada yakin"
+      ]
+     },
+     "right": {
+      "title": "Jawaban karangan",
+      "items": [
+       "Lancar",
+       "Detail spesifik",
+       "Nada yakin"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "lancar",
+      "gaya tulisan"
+     ]
+    },
+    {
+     "v": "flow",
+     "say": "Model menulis dengan memprediksi teks berikutnya. Ia memilih potongan yang mungkin, lalu satu lagi. Langkah itu tidak memaksanya mengecek fakta.",
+     "title": "CARA IA MENULIS",
+     "nodes": [
+      "Pertanyaan Anda",
+      "Prediksi potongan",
+      "Ulangi",
+      "Jawaban lancar"
+     ],
+     "caption": "Teks yang mungkin bukan fakta yang dicek",
+     "beats": [
+      "memprediksi",
+      "mungkin",
+      "mengecek"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "stat",
+     "say": "Tanyakan tanggal lahir orang yang kurang dikenal. Tebakan buta masih punya peluang 1 banding 365 untuk benar. Menjawab tidak tahu pasti bernilai nol.",
+     "value": "1 / 365",
+     "label": "tebakan ulang tahun bisa tepat; tidak tahu = 0 poin",
+     "beats": [
+      "buta",
+      "tidak tahu"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Penilaian memberi hadiah pada tebakan",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "Inilah klaim inti sebuah makalah 2025. Model berhalusinasi karena pelatihan dan evaluasi memberi hadiah pada tebakan, bukan pada pengakuan ketidakpastian.",
+     "tag": "MAKALAH 2025 · KALAI ET AL.",
+     "text": "Tes kita memberi hadiah pada tebakan.",
+     "beats": [],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "compare",
+     "say": "Bayangkan ujian pilihan ganda tanpa hukuman. Jawaban kosong tidak dapat nilai. Tebakan asal mungkin dapat nilai. Jadi murid yang cerdik menjawab semuanya.",
+     "title": "UJIAN TANPA HUKUMAN",
+     "left": {
+      "title": "Biarkan kosong",
+      "items": [
+       "Pasti nilai 0",
+       "Jujur"
+      ]
+     },
+     "right": {
+      "title": "Tetap menebak",
+      "items": [
+       "Mungkin dapat nilai",
+       "Rata-rata lebih tinggi"
+      ]
+     },
+     "bad_left": false,
+     "beats": [
+      "kosong",
+      "Tebakan"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "stat",
+     "say": "Mari berhitung. Misalkan ada 100 soal sulit, tiap tebakan benar 25 persen. Menebak semuanya memberi 25 poin. Menjawab tidak tahu memberi 0.",
+     "value": "25 > 0",
+     "label": "asumsi: 100 soal, peluang 25% per tebakan",
+     "beats": [
+      "Menebak",
+      "tidak tahu"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1"
+    },
+    {
+     "v": "stat",
+     "say": "Sekarang ubah aturannya: jawaban salah dikurangi 3 poin. Menebak 100 soal memberi 25 poin dan kehilangan 225. Totalnya minus 200. Diam tiba-tiba lebih unggul.",
+     "value": "25 − 225 = −200",
+     "label": "asumsi: benar +1, salah −3, tidak tahu 0",
+     "beats": [
+      "dikurangi",
+      "minus",
+      "Diam"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "Makalah itu menyarankan target keyakinan ditulis di dalam pertanyaan. Contohnya: jawab hanya jika yakin di atas 75 persen, karena jawaban salah dikurangi 3.",
+     "title": "TULIS ATURANNYA",
+     "nodes": [
+      "Ambang yakin 75%",
+      "Salah: −3 poin",
+      "Di bawah itu: abstain"
+     ],
+     "caption": "Ambang 75% sama dengan hukuman 3 poin",
+     "beats": [
+      "75",
+      "dikurangi"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "Hasil pengukuran",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "OpenAI menerbitkan perbandingan pada kumpulan soal bernama SimpleQA. Ada tiga ukuran: tingkat abstain, tingkat akurat, dan tingkat salah.",
+     "title": "SIMPLEQA MENGUKUR 3 HAL",
+     "items": [
+      "Tingkat abstain",
+      "Tingkat akurat",
+      "Tingkat salah"
+     ],
+     "beats": [
+      "abstain",
+      "akurat",
+      "salah"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "Model lama, o4-mini, hampir selalu menjawab. Ia hanya abstain 1 persen. Akibatnya: tingkat salahnya mencapai 75 persen.",
+     "label": "o4-mini: TINGKAT SALAH",
+     "pct": 75,
+     "color": "red",
+     "caption": "Abstain 1% · akurat 24% · salah 75%",
+     "beats": [
+      "salahnya"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "meter",
+     "say": "Model gpt-5-thinking-mini abstain pada 52 persen soal. Akurasinya 22 persen, hampir sama. Tetapi tingkat salahnya turun ke 26 persen.",
+     "label": "gpt-5-thinking-mini: SALAH",
+     "pct": 26,
+     "color": "green",
+     "caption": "Abstain 52% · akurat 22% · salah 26%",
+     "beats": [
+      "salahnya"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Kalau hanya menilai akurasi, o4-mini yang lama menang, 24 persen lawan 22. Kalau menilai kesalahan, ia kalah telak, 75 lawan 26. Satu skor saja menyesatkan.",
+     "title": "SKOR YANG MANA?",
+     "left": {
+      "title": "o4-mini",
+      "items": [
+       "Akurat 24%",
+       "Salah 75%"
+      ]
+     },
+     "right": {
+      "title": "gpt-5-thinking-mini",
+      "items": [
+       "Akurat 22%",
+       "Salah 26%"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "akurasi",
+      "kesalahan"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "quote",
+     "say": "Catatan jujur: ini angka milik OpenAI sendiri, pada satu kumpulan soal. Jangan anggap model mana pun salah dengan angka persis itu pada pekerjaan Anda.",
+     "tag": "BATAS DATA INI",
+     "text": "Satu vendor, satu set soal. Ukur sendiri.",
+     "beats": [],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "flow",
+     "say": "Jangan bergantung pada angka vendor; ukur sendiri. Pilih 20 pertanyaan yang jawabannya sudah Anda tahu. Tanyakan ke AI, lalu hitung benar, salah, dan tidak tahu. Yang salah itu bahaya sebenarnya, jadi tandai.",
+     "title": "UJI SENDIRI",
+     "nodes": [
+      "20 soal yang Anda tahu",
+      "Tanyakan satu per satu",
+      "Hitung benar, salah, abstain"
+     ],
+     "caption": "Bandingkan dua model dengan 20 soal sama",
+     "beats": [
+      "20",
+      "Tanyakan",
+      "hitung"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    },
+    {
+     "v": "compare",
+     "say": "Saat menghitung, jangan gabungkan tidak tahu dengan salah. Jawaban tidak tahu mendorong Anda mengecek. Jawaban salah yang yakin membuat Anda berhenti dan percaya.",
+     "title": "DUA JENIS TIDAK BENAR",
+     "left": {
+      "title": "Salah tapi yakin",
+      "items": [
+       "Anda percaya",
+       "Tak ada yang cek"
+      ]
+     },
+     "right": {
+      "title": "Tidak tahu",
+      "items": [
+       "Anda pergi mengecek",
+       "Risiko lebih rendah"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "tidak tahu",
+      "salah"
+     ],
+     "src": "https://openai.com/index/why-language-models-hallucinate/"
+    }
+   ]
+  },
+  {
+   "title": "Lebih dalam: fakta yang muncul sekali",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Kenapa sebagian pertanyaan sangat berisiko? Sebagian fakta mengikuti pola, seperti tata bahasa. Yang lain tidak, seperti tanggal lahir. Penalaran sebanyak apa pun tidak sampai ke sana. Anda hanya bisa mengingatnya.",
+     "title": "DUA JENIS FAKTA",
+     "nodes": [
+      "Berpola: tata bahasa",
+      "Acak: tanggal lahir",
+      "Hanya diingat"
+     ],
+     "caption": "Fakta acak tak bisa diturunkan",
+     "beats": [
+      "tata bahasa",
+      "tanggal lahir",
+      "mengingatnya"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "meter",
+     "say": "Makalah itu memberi contoh: jika 20 persen fakta tanggal lahir muncul tepat sekali di data latih, model dasar diperkirakan berhalusinasi pada minimal 20 persen.",
+     "label": "FAKTA MUNCUL SEKALI",
+     "pct": 20,
+     "color": "yellow",
+     "caption": "Contoh dari makalah, tentang model dasar",
+     "beats": [
+      "diperkirakan"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Sebaliknya, fakta yang berulang kali muncul jarang salah. Makalah itu menyebut tanggal lahir Einstein. Makin langka faktanya, makin wajib Anda cek.",
+     "title": "SERING ATAU TIDAK",
+     "left": {
+      "title": "Langka",
+      "items": [
+       "Orang kurang dikenal",
+       "Angka yang sempit",
+       "Wajib dicek"
+      ]
+     },
+     "right": {
+      "title": "Umum",
+      "items": [
+       "Tanggal lahir Einstein",
+       "Sering diulang",
+       "Jarang salah"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "jarang",
+      "Einstein"
+     ],
+     "src": "https://arxiv.org/html/2509.04664v1",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "4 cara menguranginya",
+   "scenes": [
+    {
+     "v": "terminal",
+     "say": "Cara satu: izinkan AI bilang tidak tahu. Tambahkan satu kalimat ke prompt Anda. Panduan Anthropic menyebut ini bisa mengurangi informasi salah secara drastis.",
+     "title": "CARA 1 · BOLEH TIDAK TAHU",
+     "nodes": [
+      "Izinkan",
+      "Tidak tahu",
+      "Info salah turun"
+     ],
+     "caption": "Satu baris tambahan di prompt",
+     "beats": [
+      "kalimat"
+     ],
+     "term": {
+      "title": "prompt",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "Jika Anda tidak yakin, jawab:"
+       },
+       {
+        "out": "\"Saya tidak tahu.\""
+       },
+       {
+        "out": "Jangan menebak nama, angka, tanggal."
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "flow",
+     "say": "Cara dua: untuk dokumen panjang, minta AI mengutip kata demi kata dulu. Lalu jawab hanya dari kutipan itu. Anthropic menyarankan ini di atas 20000 token.",
+     "title": "CARA 2 · KUTIP DULU",
+     "nodes": [
+      "Dokumen panjang",
+      "Kutipan persis",
+      "Jawab dari kutipan"
+     ],
+     "caption": "Disarankan di atas 20,000 token",
+     "beats": [
+      "mengutip",
+      "jawab"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "points",
+     "say": "Cara tiga: wajibkan kutipan pendukung untuk setiap klaim. Klaim tanpa kutipan harus ditarik. Cara empat: batasi AI pada dokumen yang Anda berikan.",
+     "title": "CARA 3 DAN 4",
+     "items": [
+      "Tiap klaim ada kutipan",
+      "Tanpa kutipan: tarik",
+      "Pakai dokumen Anda saja"
+     ],
+     "beats": [
+      "kutipan",
+      "ditarik",
+      "batasi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    },
+    {
+     "v": "stat",
+     "say": "Cek cepat: ajukan pertanyaan yang sama beberapa kali dan bandingkan. Jika tiga percobaan memberi tiga jawaban berbeda, anggap itu tanda menebak.",
+     "value": "3 KALI · 3 JAWABAN",
+     "label": "jawaban berbeda = kemungkinan menebak",
+     "beats": [
+      "tiga"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "Tapi jangan terlalu percaya. Jawaban yang berulang berkali-kali tetap bisa salah. Anthropic mengatakannya terus terang: teknik ini mengurangi kesalahan, tetapi tidak menghapusnya.",
+     "title": "MENGURANGI, BUKAN MENGHAPUS",
+     "left": {
+      "title": "Mitos",
+      "items": [
+       "Prompt bagus menuntaskan",
+       "Jawaban sama berarti benar"
+      ]
+     },
+     "right": {
+      "title": "Fakta",
+      "items": [
+       "Hanya mengurangi",
+       "Tetap cek sumbernya"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "berulang",
+      "mengurangi"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  },
+  {
+   "title": "Ringkasan",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "Ringkasan. AI menulis dengan memprediksi teks berikutnya. Penilaian gaya lama memberi hadiah pada tebakan. Makin langka faktanya, makin tinggi risikonya.",
+     "title": "RINGKASAN",
+     "nodes": [
+      "Memprediksi teks",
+      "Skor hargai tebakan",
+      "Langka = berisiko"
+     ],
+     "caption": "Lancar belum tentu benar",
+     "beats": [
+      "memprediksi",
+      "langka"
+     ],
+     "src": "https://arxiv.org/abs/2509.04664"
+    },
+    {
+     "v": "points",
+     "say": "Jadi kenapa AI mengarang dan terdengar yakin? Sering karena tebakan yang yakin tidak merugikannya. Coba sekarang: izinkan ia bilang tidak tahu, lalu minta kutipan.",
+     "title": "COBA SEKARANG",
+     "items": [
+      "Boleh bilang tidak tahu",
+      "Minta kutipan",
+      "Tanya lagi, bandingkan",
+      "Cek sendiri fakta langka"
+     ],
+     "beats": [
+      "tidak tahu",
+      "kutipan"
+     ],
+     "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "pitfalls",
+  "decision_framework"
+ ],
+ "disclosure": "Video ini memakai suara buatan AI dan visual yang dibuat dengan kode; fakta dicek pada sumber tertaut. Angka asumsi hanyalah ilustrasi.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Pelatihan dan evaluasi memberi hadiah pada tebakan, bukan pengakuan ketidakpastian"
+  },
+  {
+   "url": "https://arxiv.org/html/2509.04664v1",
+   "verified": "2026-12-05",
+   "claim": "Contoh tesis (Mei 2025), contoh 20% singleton, hukuman t/(1−t)"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "Tabel SimpleQA untuk o4-mini dan gpt-5-thinking-mini; ulang tahun 1 banding 365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Boleh bilang tidak tahu, kutipan langsung, sitasi, batasi pengetahuan"
+  }
+ ],
+ "native_review": false
+}
