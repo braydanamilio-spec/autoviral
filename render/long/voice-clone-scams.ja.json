@@ -1,0 +1,731 @@
+{
+ "outro": {
+  "takeaway": "聞き慣れた声は証拠ではない。",
+  "action": "家族の合言葉を決める。",
+  "next": "AIに命令するメール"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編10",
+ "title": "AI声まね詐欺：電話を止める3つの手順",
+ "thumb": {
+  "line1": "本物の声？",
+  "line2": "まだ払わない",
+  "badge": "！",
+  "tag": "AI詐欺"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "わが子の声が、お金をせがんでいます。1分以内に送りますか？最後には、声まね電話を止める3つの手順がわかります。",
+     "lines": [
+      "わが子の声",
+      "お金を送る？"
+     ],
+     "tag": "AI声まね詐欺",
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+     "beats": [
+      "お金を",
+      "1分",
+      "3つ"
+     ]
+    },
+    {
+     "v": "terminal",
+     "say": "深夜の電話を想定した説明用の例です。知らない番号から、慌てた声が、事故を起こした、今すぐお金が必要、誰にも言わないで、と訴えます。",
+     "title": "深夜の電話",
+     "nodes": [
+      "動揺",
+      "金銭",
+      "秘密"
+     ],
+     "caption": "実際の録音ではありません",
+     "beats": [
+      "慌てた声",
+      "お金が",
+      "言わないで"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "知らない番号から着信…"
+       },
+       {
+        "out": "「事故を起こした！」"
+       },
+       {
+        "out": "「今すぐお金を送って！」"
+       },
+       {
+        "out": "「誰にも言わないで」"
+       }
+      ]
+     },
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    }
+   ]
+  },
+  {
+   "title": "手口の仕組み",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "米連邦取引委員会FTCは、詐欺師に必要なのは、家族の声の短い音声と、声を複製するプログラムだと注意を呼びかけています。",
+     "tag": "FTCの注意喚起 2023年",
+     "text": "短い音声と声の複製ソフト。",
+     "beats": [
+      "短い音声",
+      "プログラム"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "flow",
+     "say": "その音声は、ネットに投稿されたものから取られることがあります。ソフトがそっくりの声を作り、緊急の電話が始まります。",
+     "title": "音声から電話まで",
+     "nodes": [
+      "投稿された声",
+      "声の複製ソフト",
+      "緊急の電話"
+     ],
+     "caption": "FTCの注意喚起による",
+     "beats": [
+      "ネットに",
+      "ソフトが",
+      "電話が"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "stat",
+     "say": "2023年の研究論文は、3秒のサンプルから、学習していない話者の声を合成しました。これは研究室の結果で、詐欺の道具ではありません。",
+     "value": "3秒",
+     "label": "2023年の研究で使われた声の長さ",
+     "beats": [
+      "3秒",
+      "研究室"
+     ],
+     "src": "https://arxiv.org/abs/2301.02111"
+    },
+    {
+     "v": "points",
+     "say": "FBIは3つの使われ方を挙げています。危機にある親族のふり、著名人のふり、そして複製した音声で銀行口座に侵入することです。",
+     "title": "FBIが挙げる3つの悪用",
+     "items": [
+      "危機の親族を装う",
+      "著名人を装う",
+      "銀行口座に侵入"
+     ],
+     "beats": [
+      "親族の",
+      "著名人",
+      "銀行口座"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "v": "quote",
+     "say": "FBIは、犯罪者が大切な人の声の短い音声を使い、すぐにお金を求めたり、身代金を要求したりするとも書いています。",
+     "tag": "2024年12月の警告",
+     "text": "大切な人の声で、今すぐ送金や身代金を要求。",
+     "beats": [
+      "お金を",
+      "身代金"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "v": "compare",
+     "say": "賢い人がなぜ引っかかるのでしょう？緊急の電話は、誰にも確認できないうちに、その場で決めるよう迫るからです。",
+     "title": "だまされやすさではない",
+     "left": {
+      "title": "通話中",
+      "items": [
+       "今すぐ決断",
+       "ひとりきり",
+       "怖い"
+      ]
+     },
+     "right": {
+      "title": "電話を切った後",
+      "items": [
+       "考える時間",
+       "誰かに相談",
+       "落ち着ける"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "緊急の",
+      "確認"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    }
+   ]
+  },
+  {
+   "title": "危険のサイン",
+   "scenes": [
+    {
+     "v": "compare",
+     "say": "声は証拠になりません。聞き慣れた声や泣き声では、相手が誰か分かりません。知っている番号にかけ直すほうが多くが分かります。",
+     "title": "何が証拠になる？",
+     "left": {
+      "title": "不十分",
+      "items": [
+       "聞き慣れた声",
+       "泣き声",
+       "新しい番号での名乗り"
+      ]
+     },
+     "right": {
+      "title": "より確か",
+      "items": [
+       "登録番号にかける",
+       "家族の合言葉を聞く"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "声は",
+      "かけ直す"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "points",
+     "say": "FTCは支払い方法に注意を促します。電信送金、暗号資産、番号を読み上げさせるギフトカードです。どれも取り戻すのが困難です。",
+     "title": "危険な支払い方法",
+     "items": [
+      "電信送金",
+      "暗号資産",
+      "ギフトカード番号",
+      "取り戻しにくい"
+     ],
+     "beats": [
+      "電信送金",
+      "暗号資産",
+      "ギフトカード",
+      "取り戻す"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "flow",
+     "say": "切迫感、恐怖、秘密という3つの圧力は、まとめて来がちです。気づいたら、何かする前に止まりましょう。",
+     "title": "3つの圧力",
+     "nodes": [
+      "切迫感",
+      "恐怖",
+      "秘密"
+     ],
+     "caption": "覚え方であり公式ルールではない",
+     "beats": [
+      "切迫感",
+      "恐怖",
+      "秘密"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "terminal",
+     "say": "ビデオ通話も偽造できます。ベトナムの新聞は、ごく短い通話、こわばった顔、ずれた音声、そして電波不良を理由に切れる、というサインを挙げています。",
+     "title": "怪しいビデオ通話",
+     "nodes": [
+      "短い",
+      "こわばり",
+      "音ずれ"
+     ],
+     "caption": "ニャンザン紙より",
+     "beats": [
+      "短い",
+      "こわばった",
+      "ずれた",
+      "電波不良"
+     ],
+     "term": {
+      "title": "注意するサイン",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "・通話が数秒だけ"
+       },
+       {
+        "out": "・こわばった無表情な顔"
+       },
+       {
+        "out": "・音声がずれる"
+       },
+       {
+        "out": "・「電波が悪い」と切れる"
+       }
+      ]
+     },
+     "src": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html"
+    },
+    {
+     "v": "compare",
+     "say": "しかし、耳や目に頼らないでください。2026年にFBIは、AIで複製した声は本物とほぼ同じに聞こえることがあると警告しました。",
+     "title": "耳を過信しない",
+     "left": {
+      "title": "感覚だけ",
+      "items": [
+       "口調を聞き分ける",
+       "映像の粗を探す"
+      ]
+     },
+     "right": {
+      "title": "確認する",
+      "items": [
+       "自分からかけ直す",
+       "別の親族に聞く"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "耳や",
+      "ほぼ同じ"
+     ],
+     "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+     "layer": "expert"
+    },
+    {
+     "v": "flow",
+     "say": "怪しい相手と言い争ったり、罠にかけようとしたりしないでください。切れば十分です。話すほど、相手は押し込めます。",
+     "title": "議論しない",
+     "nodes": [
+      "疑う",
+      "切る",
+      "自分からかけ直す"
+     ],
+     "caption": "当チャンネルからの助言",
+     "beats": [
+      "言い争ったり",
+      "切れば",
+      "押し込め"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    }
+   ]
+  },
+  {
+   "title": "発展：かけ直しが効く理由",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "原理は、別の経路を使うことです。かかってきた電話は詐欺師が操れますが、自分が登録番号にかける電話は別の道を通ります。",
+     "title": "経路を切り替える",
+     "nodes": [
+      "電話を切る",
+      "登録番号にかける",
+      "本人の声を聞く"
+     ],
+     "caption": "相手が教える番号は使わない",
+     "beats": [
+      "経路",
+      "電話は",
+      "登録番号"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "本人につながらない？FTCは、別の家族や本人の友人を通じて連絡するよう勧めています。電話に出ないことは、払う理由になりません。",
+     "title": "本人が出ないとき",
+     "items": [
+      "別の親族に連絡",
+      "友人に聞く",
+      "まだ払わない"
+     ],
+     "beats": [
+      "家族や",
+      "友人",
+      "払う"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "FBIは、本人確認のため、家族で合言葉を1つ決めておくことを勧めています。非常時ではなく、落ち着いた日に決めましょう。",
+     "value": "合言葉1つ",
+     "label": "本人確認のため家族で決めておく",
+     "beats": [
+      "1つ",
+      "落ち着いた"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "当チャンネルの提案です。プロフィールから推測できない言葉を選びましょう。公開した誕生日やペットの名前は避けます。",
+     "title": "合言葉の選び方",
+     "left": {
+      "title": "推測されやすい",
+      "items": [
+       "誕生日",
+       "ペットの名前",
+       "車の番号"
+      ]
+     },
+     "right": {
+      "title": "推測されにくい",
+      "items": [
+       "内輪だけの言葉",
+       "未公開の言葉",
+       "直接会って共有"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "推測",
+      "誕生日"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "音声メッセージの場合は？FBIは、番号を自分で調べ、送り主を確認するまで別のアプリに移らないよう勧めています。",
+     "tag": "音声メッセージ",
+     "text": "番号は自分で調べる。まだアプリを移らない。",
+     "beats": [
+      "番号を",
+      "アプリ"
+     ],
+     "src": "https://www.ic3.gov/PSA/2025/PSA250515",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "FBIは次のようにも述べています。二要素認証のコードは決して教えない。確認できていない相手にお金やギフトカードを送らない。",
+     "title": "決して渡さない",
+     "items": [
+      "二要素認証コード",
+      "お金やギフトカード",
+      "確認前の相手には"
+     ],
+     "beats": [
+      "コード",
+      "お金",
+      "確認"
+     ],
+     "src": "https://www.ic3.gov/PSA/2025/PSA250515"
+    },
+    {
+     "v": "points",
+     "say": "銀行を名乗る電話も同じ扱いです。FBIは、電話を切り、連絡先を調べて、自分から直接かけることを勧めています。",
+     "title": "偽の銀行も同じ",
+     "items": [
+      "電話を切る",
+      "番号を調べる",
+      "直接かける",
+      "相手の番号は無視"
+     ],
+     "beats": [
+      "切り",
+      "調べて",
+      "直接"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "合言葉にも限界があります。チャットで送ると、アカウントを乗っ取った人に読まれるおそれがあります。口頭で伝え、漏れたら変えましょう。",
+     "title": "合言葉を守る",
+     "left": {
+      "title": "漏れやすい",
+      "items": [
+       "チャットで送信",
+       "ネットに投稿",
+       "変えないまま"
+      ]
+     },
+     "right": {
+      "title": "より安全",
+      "items": [
+       "直接口頭で",
+       "家族だけ",
+       "漏れたら変更"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "チャット",
+      "口頭",
+      "変えましょう"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "10分の備え",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "仮の10分プランです。合言葉を決めるのに3分、家族の番号の保存に3分、偽の電話の練習に4分です。",
+     "title": "3 + 3 + 4 = 10",
+     "nodes": [
+      "3分：合言葉",
+      "3分：番号を保存",
+      "4分：練習"
+     ],
+     "caption": "仮定。家族に合わせて調整",
+     "beats": [
+      "3分",
+      "保存",
+      "4分"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "v": "points",
+     "say": "FBIは、ネット上の自分の画像や声を減らし、SNSを非公開にして、フォロワーを知人に限ることも勧めています。",
+     "title": "素材を減らす",
+     "items": [
+      "声や動画の投稿を減らす",
+      "アカウントは非公開",
+      "フォロワーは知人だけ"
+     ],
+     "beats": [
+      "声を",
+      "非公開",
+      "知人"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "v": "compare",
+     "say": "限界も正直に言います。プライバシー設定は素材を減らしますが、何も保証しません。あなたの声はすでに別の場所にあるかもしれません。",
+     "title": "限界を知る",
+     "left": {
+      "title": "プライバシー設定",
+      "items": [
+       "危険を下げる",
+       "保証はない"
+      ]
+     },
+     "right": {
+      "title": "確認を足す",
+      "items": [
+       "かけ直す",
+       "合言葉"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "プライバシー設定",
+      "保証"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "年配の家族と練習しましょう。あなたがお金を求める役をし、相手は一言だけ返して電話を切る練習をします。",
+     "title": "練習する一言",
+     "nodes": [
+      "聞く",
+      "一言返す",
+      "切る"
+     ],
+     "caption": "落ち着いている時に練習",
+     "beats": [
+      "練習し",
+      "切る"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "相手役：「今すぐ送って！」"
+       },
+       {
+        "out": "あなた：「かけ直すね」"
+       },
+       {
+        "out": "→ 切って登録番号にかける"
+       }
+      ]
+     },
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "flow",
+     "say": "固定電話のそばかロック画面に、メモを1枚。切る、登録番号にかける、合言葉を聞く。合言葉そのものは書きません。",
+     "title": "電話のそばにメモ",
+     "nodes": [
+      "切る",
+      "登録番号にかける",
+      "合言葉を聞く"
+     ],
+     "caption": "合言葉はメモに書かない",
+     "beats": [
+      "メモ",
+      "かける",
+      "聞く"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    }
+   ]
+  },
+  {
+   "title": "送金してしまったら",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "すでにお金を送ってしまったら、すぐに銀行か決済サービスに連絡し、証拠を保存して、それから当局に通報します。",
+     "title": "すぐに動く",
+     "nodes": [
+      "銀行に電話",
+      "証拠を保存",
+      "通報する"
+     ],
+     "caption": "できるだけ早く",
+     "beats": [
+      "銀行",
+      "証拠",
+      "通報"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "points",
+     "say": "米国では、FTCはReportFraud.ftc.gov、FBIはic3.govで通報を受け付けています。それ以外の国では地元の警察へ。",
+     "title": "通報先",
+     "items": [
+      "米国：ReportFraud.ftc.gov",
+      "米国：ic3.gov",
+      "他の国：地元の警察"
+     ],
+     "beats": [
+      "ReportFraud",
+      "ic3",
+      "警察"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "quote",
+     "say": "二次詐欺にも注意してください。2026年にFBIは、FBIを装い、お金を取り戻すと被害者に持ちかける偽者について警告しました。",
+     "tag": "二次詐欺",
+     "text": "失ったお金を取り戻すために払わない。",
+     "beats": [
+      "詐欺",
+      "お金"
+     ],
+     "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "親に短い3行を送りましょう。聞き慣れた声は偽造できる。切ってかけ直す。確認する前に払わない。",
+     "title": "親へのメッセージ",
+     "items": [
+      "声は偽造できる",
+      "切ってかけ直す",
+      "払う前に確認"
+     ],
+     "beats": [
+      "偽造",
+      "かけ直す",
+      "確認"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "まとめます。聞き慣れた声は証拠ではありません。電話を切り、自分で登録番号にかけ、家族の合言葉を聞きます。",
+     "title": "まとめ",
+     "nodes": [
+      "電話を切る",
+      "登録番号にかける",
+      "合言葉を聞く"
+     ],
+     "caption": "3つの手順を順番に",
+     "beats": [
+      "切り",
+      "かけ",
+      "合言葉"
+     ],
+     "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+    },
+    {
+     "v": "points",
+     "say": "では、わが子の声が今お金を求めたら、送りますか？まだです。今夜、家族で合言葉を決めることを試してください。",
+     "title": "今夜やること",
+     "items": [
+      "まだ送らない",
+      "合言葉を決める",
+      "家族の番号を保存",
+      "親にも共有"
+     ],
+     "beats": [
+      "お金",
+      "合言葉"
+     ],
+     "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+    }
+   ]
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "decision_framework",
+  "comparison_table",
+  "pitfalls",
+  "calculation"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "verified": "2026-12-05",
+   "claim": "Short clip plus cloning program; call a known number; wire, crypto, gift cards are warning signs"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+   "verified": "2026-12-05",
+   "claim": "Dec 2024 PSA: cloned relatives, account access; secret word; limit voice online"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+   "verified": "2026-12-05",
+   "claim": "May 2025 PSA: verify numbers independently, never share 2FA codes"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "verified": "2026-12-05",
+   "claim": "Jul 2026 PSA: cloned voices nearly identical; recovery impostors"
+  },
+  {
+   "url": "https://arxiv.org/abs/2301.02111",
+   "verified": "2026-12-05",
+   "claim": "2023 paper: synthesis from a 3-second sample"
+  },
+  {
+   "url": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html",
+   "verified": "2026-12-05",
+   "claim": "Signs of a faked video call"
+  }
+ ],
+ "native_review": false
+}

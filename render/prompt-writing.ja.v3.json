@@ -1,0 +1,255 @@
+{
+ "outro": {
+  "takeaway": "曖昧だとAIは推測する。",
+  "action": "読み手・形式・理由を足す。",
+  "next": "声まね詐欺"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第10回",
+ "title": "指示が曖昧？3行足そう",
+ "steps": [
+  "問題",
+  "考え方",
+  "形",
+  "修正"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "曖昧な指示1つ",
+    "あとは推測？"
+   ],
+   "say": "1つの曖昧な指示で、AIは当て推量？",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "推測",
+   "sub": "言わなければ",
+   "say": "言わなければ、モデルは推測します。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "セールを宣伝して、だけ。誰に？長さは？",
+   "sub": "説明用の例",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "情報が足りない",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "セールを宣伝して"
+     },
+     {
+      "out": "誰に？長さは？"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "新人",
+   "label": "優秀な新入社員のように扱う",
+   "sub": "公式の手引きより",
+   "say": "優秀な新入社員のように扱いましょう。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "同僚に伝わる？",
+   "sub": "1行でできる確認",
+   "say": "同僚が読んで、理解できますか？",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "3～5",
+   "label": "勧められる例の数",
+   "sub": "関連があり多様に",
+   "say": "多様な例を、3個から5個足します。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "タグで指示とデータを分けると、混ざりにくくなります。",
+   "sub": "この形をコピー",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "タグで分ける",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "<instructions> 指示 </instructions>"
+     },
+     {
+      "out": "<input> データ </input>"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "30%",
+   "label": "質問を最後にした時の最大向上",
+   "sub": "開発元の数値・長文",
+   "say": "長い文書では質問を最後に。開発元によると最大30パーセント改善。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "足したい3行",
+   "items": [
+    "誰が読む？",
+    "どんな形式？",
+    "何のため？"
+   ],
+   "sub": "1行目",
+   "say": "1つ目。結果を読むのは誰ですか？",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "落とし穴は、「いい感じに」では測れないことです。",
+   "sub": "説明用の例",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "caption": "曖昧か、測れるか",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "いい感じにして"
+     },
+     {
+      "cmd": "3文で親しみやすく"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "足したい3行",
+   "items": [
+    "誰が読む？",
+    "どんな形式？",
+    "何のため？"
+   ],
+   "sub": "2行目",
+   "say": "2つ目。どんな形式が必要ですか？",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "足したい3行",
+   "items": [
+    "誰が読む？",
+    "どんな形式？",
+    "何のため？"
+   ],
+   "sub": "3行目",
+   "say": "3つ目。何のために必要ですか？",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "次に5つの入力で試します。1回の当たりを信じないで。",
+   "sub": "仮定のテスト",
+   "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "caption": "5入力でテスト",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "5入力 × 2版 = 10回実行"
+     },
+     {
+      "out": "毎回採点する"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "推測させず伝える",
+    "多様な例を足す",
+    "信じる前に試す"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。伝えて、例を示して、試す。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "読み手・形式・理由を足す",
+   "sub": "次回：声まね詐欺",
+   "say": "1つの曖昧な指示では、AIは当て推量です。この3行を足して試してください。",
+   "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Clarity; colleague test; reasons; 3-5 examples; XML tags; role; long data first, up to 30%; quote grounding; self-correction chain; softer wording"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Build prompt evals; check before changing; pin model snapshots"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "Performance often highest with information at start or end of context (2023)"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}

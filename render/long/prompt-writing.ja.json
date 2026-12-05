@@ -1,0 +1,774 @@
+{
+ "outro": {
+  "takeaway": "作業・理由・形式を伝える。",
+  "action": "5つの入力で試す。",
+  "next": "声をまねる詐欺電話"
+ },
+ "lang": "ja",
+ "tts": "auto",
+ "series": "一歩ずつAI",
+ "ep": "長編9",
+ "title": "伝わるプロンプトの書き方：1つの型と1つのテスト",
+ "thumb": {
+  "line1": "プロンプト",
+  "line2": "なぜ失敗？",
+  "badge": "？",
+  "tag": "書いて試す"
+ },
+ "chapters": [
+  {
+   "title": "はじめに",
+   "intro": true,
+   "scenes": [
+    {
+     "v": "title",
+     "say": "曖昧な指示を1つ、3回書き直してもまだ違う？最後には、プロンプトの型と試し方がわかります。",
+     "lines": [
+      "曖昧な指示が1つ",
+      "3回直しても違う？"
+     ],
+     "tag": "試せるプロンプト",
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "beats": [
+      "3回",
+      "型と",
+      "試し方"
+     ]
+    },
+    {
+     "v": "compare",
+     "say": "これは例です。曖昧な指示は、セールについて書いて、だけ。明確な指示は、読み手、長さ、口調、してほしい行動を示します。",
+     "title": "曖昧か明確か",
+     "left": {
+      "title": "曖昧",
+      "items": [
+       "セールについて書いて",
+       "モデルは推測するしかない"
+      ]
+     },
+     "right": {
+      "title": "明確",
+      "items": [
+       "読み手：過去の購入者",
+       "3文で親しみやすく",
+       "クリックを促す"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "曖昧な指示は",
+      "明確な指示は"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "望みを伝える",
+   "scenes": [
+    {
+     "v": "quote",
+     "say": "あるモデル開発元の手引きは、モデルを、あなたの流儀をまだ知らない優秀な新入社員のように扱うよう勧めています。",
+     "tag": "公式の手引きより",
+     "text": "優秀でも新人。あなたの流儀は知らない。",
+     "beats": [
+      "流儀を",
+      "新入社員"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "stat",
+     "say": "試し方は簡単です。事情をよく知らない同僚1人にプロンプトを見せます。その人が迷うなら、モデルも迷います。",
+     "value": "同僚1人",
+     "label": "読んで実行できる？それから送る",
+     "beats": [
+      "同僚1人",
+      "迷うなら"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "具体的とは何でしょう？出力の形式を示し、制約を示し、順序や抜け漏れが大事なときは手順に番号を振ります。",
+     "title": "具体的に書くとは",
+     "items": [
+      "出力の形式",
+      "制約",
+      "番号付きの手順",
+      "順序が大事なとき"
+     ],
+     "beats": [
+      "形式を",
+      "制約を",
+      "番号を"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "もっと欲しいなら、そう頼みます。手引きは、ダッシュボードを作ってという依頼と、関連する機能や操作をできるだけ多く盛り込んでという依頼を比べています。",
+     "title": "もっと欲しいと頼む",
+     "left": {
+      "title": "短い依頼",
+      "items": [
+       "分析ダッシュボードを作成"
+      ]
+     },
+     "right": {
+      "title": "詳しい依頼",
+      "items": [
+       "ダッシュボードを作成",
+       "関連機能をできるだけ多く",
+       "基本の先まで作り込む"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "ダッシュボード",
+      "機能や"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "ルールだけでなく理由も添えます。省略記号を禁じる代わりに、回答は音声エンジンで読み上げられる、と伝えます。",
+     "title": "理由を伝える",
+     "left": {
+      "title": "ルールだけ",
+      "items": [
+       "省略記号は絶対禁止"
+      ]
+     },
+     "right": {
+      "title": "理由つき",
+      "items": [
+       "回答は読み上げられる",
+       "省略記号は発音できない"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "ルールだけで",
+      "音声エンジン"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "してはいけないことより、してほしいことを伝えます。マークダウンを禁じる代わりに、滑らかにつながる散文の段落を求めます。",
+     "tag": "してほしいことを言う",
+     "text": "滑らかにつながる散文の段落で書いてください。",
+     "beats": [
+      "代わりに",
+      "散文"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "書き直しの例として、お詫びメール1通を考えます。読み手、つまり誰に送るか、何が起きたか、何を提供するか、そして長くても5文、と指定します。",
+     "title": "書き直しの例",
+     "nodes": [
+      "読み手",
+      "出来事",
+      "提案",
+      "長さ"
+     ],
+     "caption": "内容は説明用の架空の例",
+     "beats": [
+      "誰に",
+      "起きたか",
+      "提供",
+      "5文"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "読み手：注文が遅れた客"
+       },
+       {
+        "out": "出来事：3日の遅延"
+       },
+       {
+        "out": "提案：次回の送料無料"
+       },
+       {
+        "out": "最大5文、誠実に"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  },
+  {
+   "title": "例と構造",
+   "scenes": [
+    {
+     "v": "stat",
+     "say": "例の提示は、出力を導く特に確実な方法の1つです。手引きは3個から5個の例を入れることを勧めています。",
+     "value": "3～5個",
+     "label": "手引きが勧める例の数",
+     "beats": [
+      "例の提示",
+      "3個"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "よい例は、実際の作業に関連し、特殊なケースも含むほど多様で、指示と混ざらないようタグで囲んであります。",
+     "title": "よい例の条件",
+     "items": [
+      "関連がある",
+      "多様で特殊例も含む",
+      "タグで囲む"
+     ],
+     "beats": [
+      "関連し",
+      "多様で",
+      "タグで"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "よくある落とし穴は、例がどれも似ていることです。長さや書き出しなど、意図しない型までモデルがまねるかもしれません。",
+     "title": "例の落とし穴",
+     "left": {
+      "title": "似た例が3つ",
+      "items": [
+       "同じ長さ",
+       "同じ書き出し"
+      ]
+     },
+     "right": {
+      "title": "多様な例が3つ",
+      "items": [
+       "普通のケース",
+       "難しいケース",
+       "情報が欠けた例"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "似ている",
+      "書き出し"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "terminal",
+     "say": "タグで部分を分けます。指示は1つのタグ、背景は別のタグ、入力は3つ目に。名前は明確に、一貫して付けます。",
+     "title": "プロンプトの型",
+     "nodes": [
+      "指示",
+      "背景",
+      "入力"
+     ],
+     "caption": "型をコピーして埋める",
+     "beats": [
+      "タグで",
+      "背景は",
+      "入力は"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "<instructions> 指示 </instructions>"
+       },
+       {
+        "out": "<context> 背景 </context>"
+       },
+       {
+        "out": "<examples> 例 </examples>"
+       },
+       {
+        "out": "<input> データ </input>"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "quote",
+     "say": "役割はたった1文でも違いを生みます。手引きの例は、あなたはPythonを専門とする頼れるコーディング助手です、というものです。",
+     "tag": "役割を与える",
+     "text": "あなたはPython専門のコーディング助手です。",
+     "beats": [
+      "役割は",
+      "Python"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "flow",
+     "say": "出力がおかしいとき、言葉を足すだけではいけません。足りないのは作業の説明か、背景か、例かを見つけ、そこを直します。",
+     "title": "足りない所を探す",
+     "nodes": [
+      "作業が不明？",
+      "背景が不足？",
+      "例がない？"
+     ],
+     "caption": "当チャンネルの確認リスト",
+     "beats": [
+      "作業の",
+      "背景か",
+      "例かを"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "変更は一度に1つです。役割、例、形式をまとめて変えると、どの変更が効いたのか分かりません。",
+     "title": "変更は1つずつ",
+     "left": {
+      "title": "全部まとめて",
+      "items": [
+       "役割",
+       "例",
+       "形式",
+       "原因は不明"
+      ]
+     },
+     "right": {
+      "title": "1つだけ変更",
+      "items": [
+       "同じ入力で再実行",
+       "旧版と比べる"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "まとめて",
+      "効いた"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    }
+   ]
+  },
+  {
+   "title": "発展：長い文書",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "長い入力、およそ2万トークン以上では、文書を先頭に置き、質問と指示はその後に置きます。",
+     "title": "長い入力の順番",
+     "nodes": [
+      "長い文書",
+      "指示と例",
+      "質問は最後"
+     ],
+     "caption": "約2万トークン以上の場合",
+     "beats": [
+      "先頭に",
+      "質問と",
+      "後に"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "stat",
+     "say": "開発元によると、質問を末尾に置くと、同社のテストでは品質が最大30パーセント向上する場合があります。これは同社自身の数値です。",
+     "value": "最大30%",
+     "label": "開発元自身の数値で第三者検証ではない",
+     "beats": [
+      "30",
+      "同社自身"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "別の2023年の研究では、必要な情報が文脈の最初か最後にあるとき、モデルの成績が最もよいことが多いと分かりました。",
+     "tag": "2023年の研究",
+     "text": "中ほどより、最初と最後が活用されやすい。",
+     "beats": [
+      "最初か",
+      "最後に"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "この研究が測ったのは当時のモデルです。今の全モデルに当てはまる法則とは考えず、自分の作業で試してください。",
+     "title": "データの限界",
+     "left": {
+      "title": "決めつけない",
+      "items": [
+       "全モデルが同じ",
+       "ずっと変わらない"
+      ]
+     },
+     "right": {
+      "title": "こうする",
+      "items": [
+       "両方の順番を試す",
+       "実際の作業で比べる"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "当時のモデル",
+      "試して"
+     ],
+     "src": "https://arxiv.org/abs/2307.03172",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "もう1つのコツです。まず関連する箇所を引用させ、それから答えさせます。注目点が絞られ、文書の残りを無視しやすくなります。",
+     "title": "先に引用",
+     "nodes": [
+      "引用",
+      "引用を根拠に",
+      "回答"
+     ],
+     "caption": "引用は原文と照合する",
+     "beats": [
+      "引用させ",
+      "答えさせ"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1. 関連箇所を引用する"
+       },
+       {
+        "out": "   <quotes> 引用文 </quotes>"
+       },
+       {
+        "out": "2. 引用をもとに回答する"
+       }
+      ]
+     },
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "信じる前にテスト",
+   "scenes": [
+    {
+     "v": "points",
+     "say": "別の開発元は、プロンプトの動きを測るテストを作り、本番のプロンプトを変更する前に確認を実行するよう勧めています。",
+     "title": "コードのように扱う",
+     "items": [
+      "入力例を保存",
+      "結果を測る",
+      "変更前に確認",
+      "旧版を残す"
+     ],
+     "beats": [
+      "テストを",
+      "測る",
+      "変更する"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "v": "stat",
+     "say": "仮の例です。5つの入力かける2つの版で、実行は10回。今日できる小ささで、大まかな違いは見えます。",
+     "value": "5 × 2 = 10",
+     "label": "仮定：比較1回の実行数",
+     "beats": [
+      "5つ",
+      "2つ",
+      "10回"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    },
+    {
+     "v": "points",
+     "say": "例として、各実行を4つの問いで採点します。作業は正しいか、形式は正しいか、作り話はないか、長さは指定どおりか。",
+     "title": "4問の採点表",
+     "items": [
+      "作業は正しい？",
+      "形式は正しい？",
+      "作り話はない？",
+      "長さは指定どおり？"
+     ],
+     "beats": [
+      "作業は",
+      "形式は",
+      "作り話",
+      "長さは"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "説明用の採点表です。A版は20項目中12に合格、B版は17に合格。Bを選びますが、落とした3項目は読み直します。",
+     "title": "版を比べる",
+     "nodes": [
+      "入力5つ",
+      "確認4つ",
+      "結果20件"
+     ],
+     "caption": "架空の数値で測定値ではない",
+     "beats": [
+      "12",
+      "17",
+      "3項目"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "A：20項目中12合格"
+       },
+       {
+        "out": "B：20項目中17合格"
+       },
+       {
+        "out": "Bの不合格3件を確認"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "quote",
+     "say": "同じ開発元は、本番では特定のモデルスナップショットに固定することを勧めています。モデルが変わったら、以前のプロンプトを再テストします。",
+     "tag": "版を固定する",
+     "text": "新しいモデル？プロンプトを再テスト。",
+     "beats": [
+      "固定する",
+      "変わったら"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "terminal",
+     "say": "5つの入力は慎重に選びます。普通のケースが2つ、とても長いものが1つ、情報が欠けたものが1つ、あえて話題外が1つです。",
+     "title": "残しておく5入力",
+     "nodes": [
+      "普通2つ",
+      "長文1つ",
+      "欠落1つ",
+      "話題外1つ"
+     ],
+     "caption": "これは一案。調整して使う",
+     "beats": [
+      "普通の",
+      "長い",
+      "欠けた",
+      "話題外"
+     ],
+     "term": {
+      "title": "例",
+      "cwd": "~",
+      "lines": [
+       {
+        "out": "1～2：普通のケース"
+       },
+       {
+        "out": "3：とても長い"
+       },
+       {
+        "out": "4：情報が欠けている"
+       },
+       {
+        "out": "5：話題と無関係"
+       }
+      ]
+     },
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+     "layer": "expert"
+    },
+    {
+     "v": "compare",
+     "say": "最初の手引きは、自己チェックが数学やコードの誤りを見つけるとも述べています。ただ、新しいモデルには自ら検証するものもあり、重ねて頼むとコストが増えるだけです。",
+     "title": "自己チェックの使い所",
+     "left": {
+      "title": "試す価値あり",
+      "items": [
+       "数学",
+       "コード",
+       "基準に照らして検証"
+      ]
+     },
+     "right": {
+      "title": "注意",
+      "items": [
+       "モデルが検証済み",
+       "待ち時間が増える",
+       "残す前に効果を測る"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "数学や",
+      "検証"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    }
+   ]
+  },
+  {
+   "title": "別の直し方",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "自己修正でよくある連鎖は、下書きを書き、基準に照らしてモデルに見直させ、その指摘をもとに仕上げる流れです。",
+     "title": "下書き→見直し→改善",
+     "nodes": [
+      "下書きを書く",
+      "基準で見直す",
+      "改善する"
+     ],
+     "caption": "段階を分ければ各段を確認できる",
+     "beats": [
+      "下書き",
+      "見直させ",
+      "仕上げる"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "compare",
+     "say": "大文字で叫ばないでください。手引きによると、新しいモデルの中には強い言い回しに過剰反応するものがあります。普通に書きましょう。",
+     "title": "口調を和らげる",
+     "left": {
+      "title": "強すぎる",
+      "items": [
+       "CRITICAL: MUST",
+       "過剰に反応する恐れ"
+      ]
+     },
+     "right": {
+      "title": "普通の書き方",
+      "items": [
+       "このツールを使うのは…",
+       "条件が明確"
+      ]
+     },
+     "bad_left": true,
+     "beats": [
+      "大文字",
+      "普通に"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "言葉ですべては直せません。データがないなら文書を渡します。正確な計算が必要ならツールを使います。リスクが高いなら人が確認します。",
+     "title": "言葉だけでは足りない時",
+     "items": [
+      "データなし：文書を追加",
+      "正確な計算：ツール",
+      "高リスク：人が確認"
+     ],
+     "beats": [
+      "データが",
+      "ツールを",
+      "人が"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "layer": "expert"
+    },
+    {
+     "v": "points",
+     "say": "プロンプトの小さな記録をつけましょう。各行に日付、変更点、点数、まだ失敗する点を書けば、次は当て推量をせずに済みます。",
+     "title": "プロンプトの記録",
+     "items": [
+      "日付",
+      "変更点",
+      "点数",
+      "未解決の失敗"
+     ],
+     "beats": [
+      "日付",
+      "変更点",
+      "点数",
+      "失敗する"
+     ],
+     "src": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+    }
+   ]
+  },
+  {
+   "title": "まとめ",
+   "scenes": [
+    {
+     "v": "flow",
+     "say": "まとめます。作業と理由を伝える。多様な例を示し、タグで部分を分ける。そして同じ入力でテストします。",
+     "title": "まとめ",
+     "nodes": [
+      "作業と理由",
+      "例とタグ",
+      "テストと採点"
+     ],
+     "caption": "まず明確に、工夫はその後",
+     "beats": [
+      "作業と",
+      "多様な例",
+      "テスト"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    },
+    {
+     "v": "points",
+     "say": "あの曖昧な指示1つは直せましたか？今すぐ試してください。読み手、形式、理由を入れて書き直し、5つの入力で実行します。",
+     "title": "今すぐ試す",
+     "items": [
+      "読み手を示す",
+      "形式を指定",
+      "理由を伝える",
+      "5入力でテスト"
+     ],
+     "beats": [
+      "読み手",
+      "形式",
+      "理由",
+      "5つ"
+     ],
+     "src": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    }
+   ]
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "calculation",
+  "comparison_table",
+  "runnable_code",
+  "decision_framework",
+  "pitfalls"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "verified": "2026-12-05",
+   "claim": "Clarity; colleague test; reasons; 3-5 examples; XML tags; role; long data first, up to 30%; quote grounding; self-correction chain; softer wording"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+   "verified": "2026-12-05",
+   "claim": "Build prompt evals; check before changing; pin model snapshots"
+  },
+  {
+   "url": "https://arxiv.org/abs/2307.03172",
+   "verified": "2026-12-05",
+   "claim": "Performance often highest with information at start or end of context (2023)"
+  }
+ ],
+ "native_review": false
+}

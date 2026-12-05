@@ -1,0 +1,262 @@
+{
+ "outro": {
+  "takeaway": "声は証拠ではない。",
+  "action": "家族の合言葉を決める。",
+  "next": "AIに命令するメール"
+ },
+ "lang": "ja",
+ "voice": "Kyoko",
+ "series": "一歩ずつわかるAI",
+ "ep": "第11回",
+ "title": "お金を求めるその声、本物？",
+ "steps": [
+  "着信",
+  "仕組み",
+  "サイン",
+  "阻止"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "電話1本",
+    "わが子が送金依頼？"
+   ],
+   "say": "1本の電話、お金が必要？本物の声？",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "待って",
+   "sub": "声は証拠ではない",
+   "say": "待って。聞き慣れた声は証拠ではありません。",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "必要なのは、短い音声と複製ソフトです。",
+   "sub": "FTCの注意喚起より",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "手口の仕組み",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "投稿された音声"
+     },
+     {
+      "out": "→ ソフト → 偽の電話"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "3秒",
+   "label": "2023年の研究の音声サンプル",
+   "sub": "研究室の結果",
+   "say": "ある研究では、3秒の音声を使いました。",
+   "src": "https://arxiv.org/abs/2301.02111"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "耳で見抜ける？",
+   "sub": "耳に頼らない",
+   "say": "聞くだけで見分けられますか？",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "ほぼ同じ",
+   "label": "複製した声は本物そっくりになり得る",
+   "sub": "FBIの警告 2026年",
+   "say": "FBIは、ほぼ同じに聞こえることがあると警告しています。",
+   "src": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "サインは、急かす、口止め、取り戻せない支払いです。",
+   "sub": "当てはまれば停止",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "サイン：急かす",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "「今すぐ送って！」"
+     },
+     {
+      "out": "「誰にも言わないで」"
+     },
+     {
+      "out": "暗号資産、ギフトカード"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3つの手順",
+   "items": [
+    "電話を切る",
+    "登録番号にかける",
+    "合言葉を聞く"
+   ],
+   "sub": "手順1",
+   "say": "手順1。電話を切ります。",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "落とし穴は、相手が教える番号にかけることです。",
+   "sub": "自分の連絡先を使う",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "どの番号？",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "相手の番号：使わない"
+     },
+     {
+      "out": "登録済みの番号：使う"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3つの手順",
+   "items": [
+    "電話を切る",
+    "登録番号にかける",
+    "合言葉を聞く"
+   ],
+   "sub": "手順2",
+   "say": "手順2。登録してある番号にかけます。",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3つの手順",
+   "items": [
+    "電話を切る",
+    "登録番号にかける",
+    "合言葉を聞く"
+   ],
+   "sub": "手順3",
+   "say": "手順3。家族の合言葉を聞きます。",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "出ないなら、別の親族に連絡。払わないで。",
+   "sub": "FTCの助言に沿って",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "caption": "出ないとき",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "別の親族に電話"
+     },
+     {
+      "out": "または本人の友人に"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "まとめ",
+   "items": [
+    "声は証拠ではない",
+    "登録番号にかけ直す",
+    "合言葉を使う"
+   ],
+   "sub": "まとめ",
+   "say": "まとめ。切って、かけ直して、確かめる。",
+   "src": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "試してみよう",
+   "hint": "家族の合言葉を決める",
+   "sub": "次回：AIに命令するメール",
+   "say": "その1本の電話がお金を求めても、本物の声とは限りません。必要なのは合言葉。試してください。",
+   "src": "https://www.ic3.gov/PSA/2024/PSA241203"
+  }
+ ],
+ "format": "myth_vs_fact",
+ "value_types": [
+  "analysis",
+  "pitfalls"
+ ],
+ "disclosure": "この動画の音声はAIによる合成音声で、映像はコードで作成しています。内容はリンク先の情報源で確認しました。仮定の数値と例はイメージです。",
+ "sources": [
+  {
+   "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+   "verified": "2026-12-05",
+   "claim": "Short clip plus cloning program; call a known number; wire, crypto, gift cards are warning signs"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+   "verified": "2026-12-05",
+   "claim": "Dec 2024 PSA: cloned relatives, account access; secret word; limit voice online"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+   "verified": "2026-12-05",
+   "claim": "May 2025 PSA: verify numbers independently, never share 2FA codes"
+  },
+  {
+   "url": "https://www.ic3.gov/PSA/2026/PSA260720",
+   "verified": "2026-12-05",
+   "claim": "Jul 2026 PSA: cloned voices nearly identical; recovery impostors"
+  },
+  {
+   "url": "https://arxiv.org/abs/2301.02111",
+   "verified": "2026-12-05",
+   "claim": "2023 paper: synthesis from a 3-second sample"
+  },
+  {
+   "url": "https://nhandan.vn/special/lua-dao-cuoc-goi-video-deepfake/index.html",
+   "verified": "2026-12-05",
+   "claim": "Signs of a faked video call"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}
