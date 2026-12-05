@@ -361,3 +361,22 @@ K.ml={
  note:function(el,model,mb){if(!el)return;var rt=window.caches?caches.open('ml-runtime').then(function(c){return c.keys()}).then(function(k){return k.length>0},function(){return false}):Promise.resolve(false);
   Promise.all([K.ml.cached(model),rt]).then(function(v){var c=v[0]&&v[1];if(!v[1])mb+=14;/* + the 14 MB ONNX runtime, once for all tools */el.textContent=c?K.t('ml_cached'):K.t('ml_once',{n:mb});if(!c&&K.ml.metered()){var w=document.createElement('strong');w.className='mlwarn';w.textContent=' '+K.t('ml_cell',{n:mb});el.appendChild(w)}})}};
 })();
+/* file inputs: one translated drop zone for every tool. The input itself covers the zone (invisible), so click, keyboard and
+   native drag-and-drop work without extra code. K.sample(inputId, fn -> File | File[] | Promise) adds a one-click example. */
+(function(){var K=window.AppKit;if(!document.querySelectorAll||!window.addEventListener)return;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+[].forEach.call(document.querySelectorAll('main .tool input[type=file]:not(.sr)'),function(i){
+ var z=document.createElement('div');z.className='dz';i.parentNode.insertBefore(z,i);
+ z.innerHTML='<span class="dzb" aria-hidden="true">'+esc(K.t(i.multiple?'dz_pick_many':'dz_pick'))+'</span><span class="dzh small" aria-hidden="true">'+esc(K.t('dz_drop'))+'</span><span class="dzn small" role="status"></span>';
+ z.appendChild(i);var name=z.querySelector('.dzn');
+ /* registered before the tool script, so the names are read even when the tool clears the input */
+ i.addEventListener('change',function(){var f=i.files;if(f&&f.length)name.textContent=f.length>1?f[0].name+' +'+(f.length-1):f[0].name});
+ ['dragenter','dragover'].forEach(function(t){z.addEventListener(t,function(){z.classList.add('on')})});
+ ['dragleave','drop'].forEach(function(t){z.addEventListener(t,function(){z.classList.remove('on')})})});
+K.setFiles=function(i,files){try{var dt=new DataTransfer();[].concat(files).forEach(function(f){dt.items.add(f)});i.files=dt.files;i.dispatchEvent(new Event('change',{bubbles:true}));return true}catch(e){return false}};
+K.sample=function(id,make){var i=document.getElementById(id);if(!i)return;var b=document.createElement('button');b.type='button';b.className='chip dzs';b.setAttribute('data-sample',id);b.textContent=K.t('dz_sample');
+ var z=i.closest('.dz')||i;z.parentNode.insertBefore(b,z.nextSibling);
+ b.addEventListener('click',function(){b.disabled=true;Promise.resolve().then(make).then(function(f){K.setFiles(i,f)}).then(function(){b.disabled=false},function(){b.disabled=false;K.toast&&K.toast(K.t('err_js'))})})};
+/* a picture drawn on a canvas, as a PNG file: sample input that needs no download and no third-party asset */
+K.canvasFile=function(w,h,draw,name){return new Promise(function(res,rej){var c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);c.toBlob(function(b){b?res(new File([b],name,{type:'image/png'})):rej(new Error('canvas'))},'image/png')})};
+})();

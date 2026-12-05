@@ -8,7 +8,8 @@
  <div class="row"><button class="btn" id="rec" type="button" aria-pressed="false">{{rec}}</button><button class="btn primary" id="go" type="button" disabled>{{go}}</button><span class="small" id="src" role="status"></span></div>
  <p class="small" id="note"></p>
  <progress id="bar" class="mlbar" hidden></progress><p class="small" id="msg" role="status" aria-live="polite"></p>
- <label for="out">{{f_out}}</label><textarea id="out" readonly placeholder="{{out_ph}}"></textarea>
- <div class="row"><button class="btn primary" id="cp" type="button">{{copy}}</button><button class="btn" id="txt" type="button">{{download}} .txt</button><button class="btn" id="srt" type="button">{{download}} .srt</button></div>
+ <label for="out">{{f_out}}</label><textarea id="out" rows="8" placeholder="{{out_ph}}"></textarea>
+ <p class="small" id="wc" role="status"></p>
+ <div class="row"><button class="btn primary" id="cp" type="button">{{copy}}</button><button class="btn" id="txt" type="button">{{download}} .txt</button><button class="btn" id="srt" type="button">{{download}} .srt</button><button class="btn" id="vtt" type="button">{{download}} .vtt</button></div>
  <p class="note">{{privacy}}</p>
 </section>

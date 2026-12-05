@@ -74,6 +74,9 @@ const TESTS = {
     await page.waitForFunction(() => /1280×720/.test(document.querySelector('#list').textContent), null, { timeout: 60000 });
     const yt = await page.evaluate(async () => { const b = await (await fetch(document.querySelector('#bb').src)).blob(); return { size: b.size, type: b.type }; });
     if (yt.type !== 'image/jpeg' || yt.size > 2e6) throw new Error('yt ' + JSON.stringify(yt));
+    // one-click example: the sample picture goes through the same pipeline
+    await page.click('[data-sample="file"]');
+    await page.waitForFunction(() => document.querySelector('#list').textContent.includes('sample.png'));
     return 'webp ' + inSize + ' -> ' + out.size + ' B; YouTube 1280x720 jpeg ' + yt.size + ' B';
   },
   'pdf-toolkit': async (page) => {

@@ -15,6 +15,13 @@ function add(fs){fs=[].slice.call(fs).filter(function(f){return /pdf$/i.test(f.t
     for(var i=0;i<js.numPages;i++)pages.push({d:d,i:i,rot:0,sel:false,id:docs.length+'-'+i});})})},function(){K.toast&&K.toast(K.t('bad_pdf',{name:f.name}))})},Promise.resolve())})
  .then(function(){draw();upd();thumbs()},function(){busy('');msg.textContent=K.t('lib_err')})}
 file.addEventListener('change',function(){add(file.files);file.value=''});
+K.sample('file',function(){/* a small 3-page PDF written by hand: Helvetica, no library needed */
+ var objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+ [1,2,3].forEach(function(n){var s='BT /F1 36 Tf 72 740 Td (Sample document) Tj 0 -60 Td /F1 20 Tf (Page '+n+' of 3) Tj ET';
+  objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents '+(objs.length+2)+' 0 R >>','<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream')});
+ var out='%PDF-1.4\n',off=[];objs.forEach(function(o,i){off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});var x=out.length;
+ out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+off.map(function(n){return ('000000000'+n).slice(-10)+' 00000 n \n'}).join('')+'trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n';
+ return new File([out],'sample.pdf',{type:'application/pdf'})});
 drop.addEventListener('dragover',function(e){if(dragI<0){e.preventDefault();drop.classList.add('on')}});drop.addEventListener('dragleave',function(){drop.classList.remove('on')});
 drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('on');add(e.dataTransfer.files)});
 function draw(){grid.innerHTML=pages.map(function(p,k){return '<li class="pg'+(p.sel?' on':'')+'" draggable="true" data-k="'+k+'"><div class="pgt"><canvas data-id="'+p.id+'" width="120" height="160" style="transform:rotate('+p.rot+'deg)" aria-hidden="true"></canvas>'+(p.sig?'<span class="pgs" aria-hidden="true">✍</span>':'')+'</div>'+

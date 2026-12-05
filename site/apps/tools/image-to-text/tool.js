@@ -44,4 +44,6 @@ go.addEventListener('click',function(){if(!blob)return;go.disabled=true;var t0=D
   function(e){bar.hidden=true;msg.textContent=K.t('ml_err');if(window.console)console.warn(e)}).then(function(){go.disabled=!blob})});
 cp.addEventListener('click',function(){K.copy?K.copy(out.value,cp):navigator.clipboard.writeText(out.value)});
 dl.addEventListener('click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'}));a.download='text.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)});
+K.sample('file',function(){lng.value='eng';lng.dispatchEvent(new Event('change'));return K.canvasFile(1100,520,function(x,w,h){x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#111';x.font='700 54px Arial,sans-serif';x.fillText('Meeting notes',60,100);
+ x.font='36px Arial,sans-serif';['1. Ship the new drop zone on Friday.','2. Test the tools at 375 px and 1280 px.','3. Budget: 40 hours, no new servers.','Contact the team before 5 pm.'].forEach(function(t,i){x.fillText(t,60,190+i*72)})},'sample-notes.png')});
 })();
