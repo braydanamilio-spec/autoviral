@@ -2,8 +2,8 @@
 id: chatgpt-vs-claude-coding
 title: ChatGPT oder Claude zum Programmieren: Teste selbst
 description: ChatGPT oder Claude zum Programmieren, verglichen an einem Bug: Debuggen, Erklären, Refactoring und Coding-Agenten, plus dein eigener Test.
-date: 2026-12-10
-publish_at: 2099-01-01T00:00
+date: 2026-12-29
+publish_at: 2026-12-29T09:00
 order: 104
 category: agents-tools
 tags: Programmieren|ChatGPT|Claude
@@ -18,6 +18,7 @@ value: Ein wiederholbarer Ablauf mit einem Branch je Assistent, vorab geschriebe
 format: story-case
 opening: myth
 verified: 2026-12-02
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 Mythos: Einer dieser Assistenten ist einfach „besser im Programmieren“, und die Antwort kann man aus einer Rangliste oder einem Forenthread ablesen. In der Praxis hängt die Frage **ChatGPT oder Claude zum Programmieren** von deiner Sprache, deiner Codebasis, deinem Prompt und den Modellversionen ab, die gerade in diesem Monat aktiv sind, und all das ändert sich oft. Deshalb kürt dieser Artikel keinen Sieger. Er geht einen erfundenen Beispielbug durch, zeigt, wo Vergleiche meist schiefgehen, und gibt dir einen Weg, die Frage an deinem eigenen Code zu klären.

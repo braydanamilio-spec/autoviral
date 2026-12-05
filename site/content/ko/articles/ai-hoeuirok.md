@@ -2,8 +2,8 @@
 id: ai-meeting-notes
 title: AI 회의록: 어수선한 회의를 실행 항목으로 바꾸기
 description: AI 회의록으로 두서없는 한 시간을 결정 사항과 담당자로 정리하는 법. 반복해 쓰는 템플릿, 동의 받는 요령, 정확성 점검까지 알려 드려요.
-date: 2026-12-11
-publish_at: 2099-01-01T00:00
+date: 2026-12-24
+publish_at: 2026-12-24T00:00
 order: 105
 category: workflows
 tags: 회의|생산성|무료 도구
@@ -18,6 +18,7 @@ value: 결정과 실행 항목마다 근거 인용을 강제하는 JSON 회의�
 format: teardown
 opening: mistake
 verified: 2026-12-02
+approved: 2026-12-05 owner standing rule 2026-12-04: web articles publish when QA passes; translation reviewed by a separate AI agent (owner decision 2026-12-05 relayed by coordinating session: no native review)
 ---
 
 **AI 회의록**에서 가장 흔한 실수는 가장 손쉽게 저지르는 실수이기도 해요. 받아쓴 글을 붙여 넣고 "요약해 줘"라고 친 뒤, 읽지도 않고 전달하는 거예요. 요약은 자신 있게 들리니 아무도 확인하지 않고, "한번 알아봐야 할 것 같아요" 같은 애매한 말이 어느새 "합의함"이 돼요.
