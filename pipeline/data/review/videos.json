@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T05:20:21Z",
+ "updated": "2026-12-05T16:47:21Z",
  "items": [
   {
    "id": "context-windows.vi",
@@ -385,6 +385,118 @@
      "pacing": 4.33,
      "run_id": "47463625449",
      "updated": "2026-12-05T02:14:56Z"
+    }
+   }
+  },
+  {
+   "id": "context-windows.ja",
+   "slug": "context-windows",
+   "lang": "ja",
+   "kind": "long",
+   "title": "AIのコンテキストウィンドウの仕組み（長いチャットが劣化する理由）",
+   "stage": "draft_silent",
+   "script_sha": "2f7cb26d94a3b3f2",
+   "run_id": "47541497825",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47541497825",
+   "artifact": "long-context-windows-ja",
+   "drafted_at": "2026-12-05T16:47:21Z",
+   "updated": "2026-12-05T16:47:21Z",
+   "qc": {
+    "pre": {
+     "score": 99.8,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 63.6,
+     "visual": 23.31,
+     "pacing": 8.0,
+     "run_id": "47541497825",
+     "updated": "2026-12-05T16:47:21Z"
+    }
+   }
+  },
+  {
+   "id": "voice-clone-scams.en",
+   "slug": "voice-clone-scams",
+   "lang": "en",
+   "kind": "long",
+   "title": "AI voice-clone scams: 3 steps that stop the call",
+   "stage": "draft_silent",
+   "script_sha": "0e042e468ac913f8",
+   "run_id": "47541512679",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47541512679",
+   "artifact": "long-voice-clone-scams-en",
+   "drafted_at": "2026-12-05T16:47:21Z",
+   "updated": "2026-12-05T16:47:21Z",
+   "qc": {
+    "pre": {
+     "score": 100.0,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 58.0,
+     "visual": 18.22,
+     "pacing": 7.43,
+     "run_id": "47541512679",
+     "updated": "2026-12-05T16:47:21Z"
+    }
+   }
+  },
+  {
+   "id": "voice-clone-scams.es",
+   "slug": "voice-clone-scams",
+   "lang": "es",
+   "kind": "long",
+   "title": "Estafa con voz clonada por IA: 3 pasos para frenarla",
+   "stage": "draft_silent",
+   "script_sha": "00a57298b32b59dd",
+   "run_id": "47541526523",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47541526523",
+   "artifact": "long-voice-clone-scams-es",
+   "drafted_at": "2026-12-05T16:47:21Z",
+   "updated": "2026-12-05T16:47:21Z",
+   "qc": {
+    "pre": {
+     "score": 99.9,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 57.8,
+     "visual": 20.77,
+     "pacing": 4.7,
+     "run_id": "47541526523",
+     "updated": "2026-12-05T16:47:21Z"
+    }
+   }
+  },
+  {
+   "id": "voice-clone-scams.fr",
+   "slug": "voice-clone-scams",
+   "lang": "fr",
+   "kind": "long",
+   "title": "Arnaque à la voix clonée : 3 étapes qui stoppent l'appel",
+   "stage": "draft_silent",
+   "script_sha": "00504a3942b303a2",
+   "run_id": "47541540563",
+   "run_url": "https://github.com/braydanamilio-spec/autoviral/actions/runs/47541540563",
+   "artifact": "long-voice-clone-scams-fr",
+   "drafted_at": "2026-12-05T16:47:21Z",
+   "updated": "2026-12-05T16:47:21Z",
+   "qc": {
+    "pre": {
+     "score": 100.0,
+     "pass": true,
+     "critical": 0
+    },
+    "draft": {
+     "total": 60.5,
+     "visual": 20.61,
+     "pacing": 7.54,
+     "run_id": "47541540563",
+     "updated": "2026-12-05T16:47:21Z"
     }
    }
   }
