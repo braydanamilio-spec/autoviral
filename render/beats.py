@@ -174,7 +174,7 @@ class PaceGuard:
     chosen so the predicted change is >= 10%. Pulling back only moves content inward (never into the gutters); HUD/subtitles stay put."""
     HOLD, NAT, MIN_STEP = 2.4, 0.075, 0.10   # NAT: change vs QC's anchor needed to reset the timer (QC counts 6%)
     LEVELS = (1.0, 0.95, 0.91)
-    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []; self.k = -1
+    def __init__(self): self.anchor = None; self.last = 0.0; self.s = 1.0; self.events = []; self.k = -1; self.cand = None
     @staticmethod
     def proxy(im): return im.crop((90, 90, 1830, 880)).convert("L").resize((96, 44), Image.BOX).tobytes()
     def _changed(self, a, b): return sum(1 for x, y in zip(a, b) if abs(x - y) > 24) / float(len(a))
@@ -184,7 +184,11 @@ class PaceGuard:
         out = self._render(im, self.s); px = self.proxy(out)
         k = int(t * 8 + 1e-6); sample = k != self.k; self.k = k   # QC looks at the video at 8 fps: judge natural change on the same grid
         ch = None if self.anchor is None else (self._changed(self.anchor, px) if sample else 0.0)
-        if ch is None or ch >= 0.06:   # QC counts a beat here and moves its anchor: always follow it
+        keep = ch is None
+        if sample and not keep:   # only a change that is still there on the next sample counts: HF flashes (~every 2.4 s) reset the timer but QC missed them
+            keep = ch >= 0.06 and self.cand is not None and self._changed(self.cand, px) < 0.06
+            self.cand = px if ch >= 0.06 and not keep else None
+        if keep:   # QC counts a beat here and moves its anchor: always follow it
             self.anchor = px
             if ch is None or ch >= self.NAT:   # only a clear change resets the timer (a marginal one may not survive encoding)
                 if DBG and ch is not None: print('  guard reset t=%.2f s=%.3f' % (t, self.s))
