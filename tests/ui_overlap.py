@@ -154,6 +154,15 @@ def svg_pass(pg, base, root, out, rep, shots):
     print("diagrams: %d files, %d issues" % (len(files), sum(1 for i in rep["issues"] if i["kind"] == "diagram")), flush=True)
 
 
+def watchdog(where, seconds=120):
+    """page.evaluate has no timeout: name the page that hung (public annotation) and exit 124 so CI retries the shard once."""
+    def fire():
+        print("::warning title=ui-overlap hung::no result after %ds on %s" % (seconds, where), flush=True)
+        os._exit(124)
+    t = threading.Timer(seconds, fire); t.daemon = True; t.start()
+    return t
+
+
 def key(it, kind, lang, w):
     return "%s|%s|%s|%s|%s|%s" % (it["type"], kind, lang, w, it["sel"], it.get("other") or "")
 
@@ -184,15 +193,18 @@ def main():
             for lang in langs:
                 for kind, path in pages_for(root, lang):
                     url = base + path
+                    dog = watchdog("%s @%d" % (path, w))
                     try:
                         resp = pg.goto(url, wait_until="load", timeout=45000)
                         if resp and resp.status >= 400: rep["pages"].append({"url": path, "w": w, "status": resp.status}); continue
                         # settle: web fonts, lazy images (scroll through the page), then back to the top
-                        pg.evaluate("async () => { await document.fonts.ready; const h = document.documentElement.scrollHeight; for (let y = 0; y < h; y += 800) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); await new Promise(r => setTimeout(r, 300)); }")
+                        pg.evaluate("async () => { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 20000))]); const h = document.documentElement.scrollHeight; for (let y = 0; y < h; y += 800) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); await new Promise(r => setTimeout(r, 300)); }")
                         pg.add_style_tag(content="*,*::before,*::after{animation:none!important;transition:none!important}")
                         issues = pg.evaluate(AUDIT)
                     except Exception as e:
                         rep["pages"].append({"url": path, "w": w, "error": str(e)[:200]}); continue
+                    finally:
+                        dog.cancel()
                     for it in issues:
                         it.update(kind=kind, lang=lang, w=w, url=path, key=key(it, kind, lang, w)); rep["issues"].append(it)
                     shot = None
