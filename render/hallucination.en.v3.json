@@ -1,0 +1,236 @@
+{
+ "outro": {
+  "takeaway": "Fluent isn't true.",
+  "action": "Let AI say I don't know.",
+  "next": "What is MCP?"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 6",
+ "title": "Why AI makes things up",
+ "steps": [
+  "PROBLEM",
+  "CAUSE",
+  "DATA",
+  "FIXES"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 question.",
+    "3 wrong answers?"
+   ],
+   "say": "1 question, 3 answers, all wrong?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MADE UP",
+   "sub": "and it sounded sure",
+   "say": "All three were made up, and sounded sure.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PhD",
+   "label": "title of one author's thesis",
+   "sub": "3 chatbots, May 2025",
+   "say": "They were asked for one author's PhD thesis title.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "WHY NOT SAY I DON'T KNOW?",
+   "sub": "Look at the scoring",
+   "say": "Why not just say I don't know?",
+   "src": "https://openai.com/index/why-language-models-hallucinate/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "With no penalty, a guess may score. A blank never does.",
+   "sub": "Guessing pays",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "GUESS 1/365 > BLANK 0",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "guess a birthday: 1/365"
+     },
+     {
+      "out": "I don't know: 0 points"
+     }
+    ]
+   }
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 75,
+   "color": "red",
+   "label": "o4-mini: ERRORS",
+   "sub": "abstained on only 1%",
+   "say": "One published test: a model that rarely abstained was wrong 75 percent.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 26,
+   "color": "green",
+   "label": "ABSTAINS 52%: ERRORS",
+   "sub": "a newer model, same vendor",
+   "say": "One that abstained 52 percent of the time: 26 percent errors.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Accuracy was close: 24 versus 22 percent.",
+   "sub": "Accuracy alone misleads",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "ACCURACY: 24% vs 22%",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "o4-mini",
+      "value": 24,
+      "color": "yellow"
+     },
+     {
+      "label": "thinking-mini",
+      "value": 22,
+      "color": "cyan"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 FIXES",
+   "items": [
+    "Allow I don't know",
+    "Demand quotes",
+    "Check rare facts"
+   ],
+   "sub": "Fix 1",
+   "say": "Fix one: allow it to say I don't know.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Type it right into your prompt, like this.",
+   "sub": "An illustration",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "ADD THIS LINE",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "If unsure, say I don't know.",
+    "events": [
+     {
+      "say": "Illustration: I don't know."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 FIXES",
+   "items": [
+    "Allow I don't know",
+    "Demand quotes",
+    "Check rare facts"
+   ],
+   "sub": "Fix 2",
+   "say": "Fix two: for long documents, demand exact quotes.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 FIXES",
+   "items": [
+    "Allow I don't know",
+    "Demand quotes",
+    "Check rare facts"
+   ],
+   "sub": "Fix 3",
+   "say": "Fix three: check rare names, numbers and dates.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Guessing gets rewarded",
+    "Fluent isn't true",
+    "Allow I don't know"
+   ],
+   "sub": "Recap",
+   "say": "In short: fluent does not mean true.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Add: if unsure, say I don't know",
+   "sub": "Next: MCP",
+   "say": "So 1 question can get a made up answer. Try this: let it say I don't know.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Training and evaluation reward guessing; thesis-title test"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA: o4-mini 1/24/75, gpt-5-thinking-mini 52/22/26; 1-in-365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Allow I don't know; direct quotes"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

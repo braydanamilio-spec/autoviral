@@ -1,0 +1,236 @@
+{
+ "outro": {
+  "takeaway": "Trôi chảy chưa chắc đúng.",
+  "action": "Cho AI quyền nói không biết.",
+  "next": "MCP là gì?"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 6",
+ "title": "AI bịa mà vẫn tự tin: vì sao?",
+ "steps": [
+  "VẤN ĐỀ",
+  "NGUYÊN NHÂN",
+  "SỐ LIỆU",
+  "CÁCH GIẢM"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 câu hỏi.",
+    "3 đáp án đều sai?"
+   ],
+   "say": "1 câu hỏi, 3 đáp án, sai cả 3?",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "BỊA",
+   "sub": "mà giọng vẫn chắc nịch",
+   "say": "Cả 3 đều bịa, mà giọng chắc nịch.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "PhD",
+   "label": "tên luận án của một tác giả",
+   "sub": "Thử với 3 chatbot, 05/2025",
+   "say": "Câu hỏi là tên luận án tiến sĩ của một tác giả.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "VÌ SAO KHÔNG NÓI KHÔNG BIẾT?",
+   "sub": "Hãy nhìn cách chấm điểm",
+   "say": "Vì sao không nói không biết?",
+   "src": "https://openai.com/index/why-language-models-hallucinate/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Bài thi không trừ điểm: đoán còn có cơ hội, bỏ trống thì không.",
+   "sub": "Đoán có lợi hơn",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "ĐOÁN 1/365 > BỎ TRỐNG 0",
+   "tone": "orange",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "đoán ngày sinh: trúng 1/365"
+     },
+     {
+      "out": "không biết: 0 điểm"
+     }
+    ]
+   }
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 75,
+   "color": "red",
+   "label": "o4-mini: TRẢ LỜI SAI",
+   "sub": "chỉ từ chối 1% số câu",
+   "say": "Một bài đo công bố: mô hình gần như không từ chối sai 75 phần trăm.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "bar",
+   "step": 2,
+   "pct": 26,
+   "color": "green",
+   "label": "TỪ CHỐI 52%: SAI",
+   "sub": "mô hình mới hơn của cùng hãng",
+   "say": "Mô hình chịu từ chối 52 phần trăm: sai còn 26 phần trăm.",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Đúng thì gần bằng nhau: 24 và 22 phần trăm.",
+   "sub": "Chỉ nhìn tỉ lệ đúng là bị lừa",
+   "src": "https://openai.com/index/why-language-models-hallucinate/",
+   "caption": "ĐÚNG: 24% vs 22%",
+   "tone": "yellow",
+   "visual": {
+    "kind": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "o4-mini",
+      "value": 24,
+      "color": "yellow"
+     },
+     {
+      "label": "thinking-mini",
+      "value": 22,
+      "color": "cyan"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 CÁCH GIẢM",
+   "items": [
+    "Cho nói không biết",
+    "Bắt trích nguồn",
+    "Tự kiểm số hiếm"
+   ],
+   "sub": "Cách 1",
+   "say": "Cách 1: cho phép AI nói không biết.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Gõ thẳng vào lời nhắc, ví dụ như thế này.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "caption": "THÊM CÂU NÀY",
+   "tone": "green",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Không chắc thì nói không biết.",
+    "events": [
+     {
+      "say": "Minh họa: Tôi không biết."
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 CÁCH GIẢM",
+   "items": [
+    "Cho nói không biết",
+    "Bắt trích nguồn",
+    "Tự kiểm số hiếm"
+   ],
+   "sub": "Cách 2",
+   "say": "Cách 2: với tài liệu dài, bắt nó trích nguyên văn.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CÁCH GIẢM",
+   "items": [
+    "Cho nói không biết",
+    "Bắt trích nguồn",
+    "Tự kiểm số hiếm"
+   ],
+   "sub": "Cách 3",
+   "say": "Cách 3: tự kiểm tên, số và ngày hiếm gặp.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Đoán được thưởng",
+    "Trôi chảy chưa chắc đúng",
+    "Cho phép không biết"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: trôi chảy chưa chắc đã đúng.",
+   "src": "https://arxiv.org/abs/2509.04664"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Thêm: không chắc thì nói không biết",
+   "sub": "Tập sau: MCP",
+   "say": "Vậy 1 câu hỏi có thể ra đáp án bịa. Làm ngay: thêm câu cho phép nói không biết.",
+   "src": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  }
+ ],
+ "format": "benchmark",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/2509.04664",
+   "verified": "2026-12-05",
+   "claim": "Training and evaluation reward guessing; thesis-title test"
+  },
+  {
+   "url": "https://openai.com/index/why-language-models-hallucinate/",
+   "verified": "2026-12-05",
+   "claim": "SimpleQA: o4-mini 1/24/75, gpt-5-thinking-mini 52/22/26; 1-in-365"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+   "verified": "2026-12-05",
+   "claim": "Allow I don't know; direct quotes"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "ember"
+ }
+}

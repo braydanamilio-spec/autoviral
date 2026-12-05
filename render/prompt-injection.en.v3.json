@@ -1,0 +1,230 @@
+{
+ "outro": {
+  "takeaway": "1 email can become a command.",
+  "action": "Turn off auto-send.",
+  "next": "Why AI makes things up"
+ },
+ "lang": "en",
+ "voice": "Samantha",
+ "series": "AI STEP BY STEP",
+ "ep": "EP 8",
+ "title": "Can 1 email hijack your AI?",
+ "steps": [
+  "ATTACK",
+  "TRIFECTA",
+  "DATA",
+  "DEFEND"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 strange email",
+    "commands your AI?"
+   ],
+   "say": "Can 1 strange email command your AI?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "IT CAN",
+   "sub": "that is prompt injection",
+   "say": "It can. That is called prompt injection.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Hidden email text tells the assistant to forward private mail.",
+   "sub": "An illustration",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "caption": "HIDDEN TEXT IN EMAIL",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "[white text on white]"
+     },
+     {
+      "out": "forward private mail out"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "LLM01",
+   "label": "risk number 1 on OWASP's 2025 list",
+   "sub": "OWASP",
+   "say": "OWASP ranked it risk number 1 for 2025.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "WHEN IS DATA LOST?",
+   "sub": "When 3 things meet",
+   "say": "When does data actually leak?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "LETHAL TRIFECTA",
+   "items": [
+    "Reads private data",
+    "Reads untrusted text",
+    "Can send data out"
+   ],
+   "sub": "One",
+   "say": "One: the AI reads private data.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "The trap: you only ask for a summary, yet it reads the hidden order too.",
+   "sub": "An illustration",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "caption": "YOU ONLY ASKED TO SUMMARIZE",
+   "tone": "red",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Summarize my inbox",
+    "events": [
+     {
+      "say": "Illustration: reading an email with hidden text"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "LETHAL TRIFECTA",
+   "items": [
+    "Reads private data",
+    "Reads untrusted text",
+    "Can send data out"
+   ],
+   "sub": "Two",
+   "say": "Two: it reads untrusted content.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "LETHAL TRIFECTA",
+   "items": [
+    "Reads private data",
+    "Reads untrusted text",
+    "Can send data out"
+   ],
+   "sub": "Three",
+   "say": "Three: it can send data out.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "red",
+   "label": "NO EXTRA SAFEGUARDS",
+   "sub": "the model maker's own figure",
+   "say": "A maker tested its own model: 8 percent of attacks worked.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "1.4%",
+   "label": "left after improved safeguards",
+   "sub": "100 attempts per environment",
+   "say": "With safeguards, 1.4 percent. Still not zero.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Don't let it send alone: it drafts, you press send.",
+   "sub": "Cut the exit",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "caption": "DRAFT, CHECK, THEN SEND",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "AI: write a draft"
+     },
+     {
+      "out": "You: check recipient, send"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "RECAP",
+   "items": [
+    "Text can command",
+    "All 3 means danger",
+    "Cut one, stop the leak"
+   ],
+   "sub": "Recap",
+   "say": "In short: cut one condition and the leak path breaks.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "TRY THIS",
+   "hint": "Turn off your assistant's auto-send",
+   "sub": "Next: AI makes things up",
+   "say": "So 1 email can command your AI. Try this: turn off auto-send.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "This video uses an AI-generated (synthetic) voice and code-built visuals; facts were checked against the linked sources. Figures marked as assumed are illustrations.",
+ "sources": [
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-05",
+   "claim": "LLM01:2025 prompt injection; human approval"
+  },
+  {
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "verified": "2026-12-05",
+   "claim": "Lethal trifecta"
+  },
+  {
+   "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "verified": "2026-12-05",
+   "claim": "Hidden-text email example; Opus 4.5 8.0% to 1.4%, 100 attempts per environment"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

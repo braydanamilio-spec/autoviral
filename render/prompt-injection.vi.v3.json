@@ -1,0 +1,230 @@
+{
+ "outro": {
+  "takeaway": "1 email có thể thành lệnh cho AI.",
+  "action": "Tắt quyền tự gửi.",
+  "next": "Vì sao AI bịa?"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 8",
+ "title": "1 email cướp quyền AI của bạn?",
+ "steps": [
+  "ĐÒN",
+  "BỘ BA",
+  "SỐ ĐO",
+  "TỰ VỆ"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "1 email lạ",
+    "ra lệnh cho AI?"
+   ],
+   "say": "1 email lạ ra lệnh được cho AI?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "CÓ THỂ",
+   "sub": "đó là prompt injection",
+   "say": "Có thể. Đó gọi là prompt injection.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "Chữ ẩn trong email bảo trợ lý chuyển thư mật ra ngoài.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "caption": "CHỮ ẨN TRONG EMAIL",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "[chữ trắng trên nền trắng]"
+     },
+     {
+      "out": "chuyển thư mật cho kẻ lạ"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "LLM01",
+   "label": "rủi ro số 1 trong danh sách OWASP 2025",
+   "sub": "OWASP",
+   "say": "OWASP xếp nó là rủi ro số 1 năm 2025.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  {
+   "v": "question",
+   "step": 1,
+   "text": "KHI NÀO MẤT DỮ LIỆU?",
+   "sub": "Khi đủ 3 điều kiện",
+   "say": "Khi nào thì mất dữ liệu thật?",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 1,
+   "title": "BỘ BA NGUY HIỂM",
+   "items": [
+    "Đọc dữ liệu riêng",
+    "Đọc nội dung lạ",
+    "Gửi được ra ngoài"
+   ],
+   "sub": "Một",
+   "say": "Một: AI đọc được dữ liệu riêng.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Cái bẫy: bạn chỉ nhờ tóm tắt, mà AI vẫn đọc cả lệnh ẩn.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "caption": "BẠN CHỈ NHỜ TÓM TẮT",
+   "tone": "red",
+   "visual": {
+    "kind": "claudecode",
+    "cwd": "~",
+    "prompt": "Tóm tắt hộp thư giúp tôi",
+    "events": [
+     {
+      "say": "Minh họa: đang đọc 1 thư có chữ ẩn"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 2,
+   "title": "BỘ BA NGUY HIỂM",
+   "items": [
+    "Đọc dữ liệu riêng",
+    "Đọc nội dung lạ",
+    "Gửi được ra ngoài"
+   ],
+   "sub": "Hai",
+   "say": "Hai: nó đọc nội dung không đáng tin.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "checklist",
+   "step": 2,
+   "show": 3,
+   "title": "BỘ BA NGUY HIỂM",
+   "items": [
+    "Đọc dữ liệu riêng",
+    "Đọc nội dung lạ",
+    "Gửi được ra ngoài"
+   ],
+   "sub": "Ba",
+   "say": "Ba: nó gửi được dữ liệu ra ngoài.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "bar",
+   "step": 3,
+   "pct": 8,
+   "color": "red",
+   "label": "KHÔNG THÊM BẢO VỆ",
+   "sub": "số do chính hãng mô hình công bố",
+   "say": "Một hãng tự đo mô hình của mình: bị lừa 8 phần trăm.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 3,
+   "value": "1,4%",
+   "label": "còn lại sau khi thêm bảo vệ mới",
+   "sub": "100 lần thử mỗi môi trường",
+   "say": "Thêm bảo vệ còn 1,4 phần trăm, chưa phải 0.",
+   "src": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "layer": "expert"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Đừng để AI tự gửi: cho nó soạn nháp, bạn bấm gửi.",
+   "sub": "Cắt đường ra ngoài",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "caption": "NHÁP, BẠN DUYỆT, RỒI GỬI",
+   "tone": "green",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "AI: soạn nháp"
+     },
+     {
+      "out": "Bạn: xem người nhận, bấm gửi"
+     }
+    ]
+   }
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Chữ lạ thành lệnh",
+    "3 điều kiện là nguy",
+    "Cắt một là đứt đường rò"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: cắt một điều kiện là đứt đường rò.",
+   "src": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Tắt quyền tự gửi của trợ lý",
+   "sub": "Tập sau: AI bịa",
+   "say": "Vậy 1 email có thể ra lệnh cho AI. Làm ngay: tắt quyền tự gửi.",
+   "src": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  }
+ ],
+ "format": "case_study",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "verified": "2026-12-05",
+   "claim": "LLM01:2025 prompt injection; human approval"
+  },
+  {
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "verified": "2026-12-05",
+   "claim": "Lethal trifecta"
+  },
+  {
+   "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "verified": "2026-12-05",
+   "claim": "Hidden-text email example; Opus 4.5 8.0% to 1.4%, 100 attempts per environment"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "neon"
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "outro": {
+  "takeaway": "MCP tiện, nhưng server chạy lệnh thật.",
+  "action": "Đọc lệnh và thư mục trước khi cài.",
+  "next": "Email ra lệnh cho AI"
+ },
+ "lang": "vi",
+ "voice": "Linh",
+ "series": "AI TỪNG BƯỚC",
+ "ep": "EP 7",
+ "title": "MCP: đọc trước khi cài",
+ "steps": [
+  "MCP",
+  "CÁCH CHẠY",
+  "RỦI RO",
+  "KIỂM TRA"
+ ],
+ "scenes": [
+  {
+   "v": "hook",
+   "step": 0,
+   "lines": [
+    "Cài 1 server MCP",
+    "là cho chạy lệnh?"
+   ],
+   "say": "Cài 1 server MCP là cho nó chạy lệnh?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "stamp",
+   "step": 0,
+   "word": "MCP",
+   "sub": "chuẩn mở từ 11/2024",
+   "say": "MCP là chuẩn mở nối AI với công cụ.",
+   "src": "https://www.anthropic.com/news/model-context-protocol"
+  },
+  {
+   "v": "big",
+   "step": 1,
+   "value": "USB-C",
+   "label": "ví von chính thức cho MCP",
+   "sub": "Một cổng, nhiều thiết bị",
+   "say": "Trang chính thức ví nó như cổng USB-C cho AI.",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro"
+  },
+  {
+   "v": "vis",
+   "step": 1,
+   "say": "5 ứng dụng, 5 công cụ: nối riêng là 25 lần, dùng chuẩn là 10.",
+   "sub": "Phép tính giả định",
+   "src": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "caption": "25 LẦN HAY 10 PHẦN VIỆC",
+   "tone": "green",
+   "visual": {
+    "kind": "bars",
+    "unit": "",
+    "items": [
+     {
+      "label": "Nối riêng",
+      "value": 25,
+      "color": "red"
+     },
+     {
+      "label": "Chuẩn",
+      "value": 10,
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "tools/call",
+   "label": "AI đề nghị, ứng dụng thực hiện",
+   "sub": "Qua tin nhắn JSON-RPC",
+   "say": "AI đề nghị gọi công cụ, còn ứng dụng thực hiện.",
+   "src": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "layer": "expert"
+  },
+  {
+   "v": "question",
+   "step": 2,
+   "text": "VẬY RỦI RO Ở ĐÂU?",
+   "sub": "Server chạy trên máy bạn",
+   "say": "Vậy rủi ro nằm ở đâu?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 2,
+   "say": "Server cục bộ độc hại có thể chạy mọi lệnh với quyền của ứng dụng.",
+   "sub": "Theo tài liệu bảo mật",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "LỆNH BẤT KỲ",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "out": "server lạ  →  quyền ứng dụng"
+     },
+     {
+      "out": "→ đọc, sửa, xóa tệp"
+     }
+    ]
+   },
+   "layer": "expert"
+  },
+  {
+   "v": "big",
+   "step": 2,
+   "value": "ĐỒNG Ý",
+   "label": "ứng dụng phải xin phép trước khi gọi công cụ",
+   "sub": "Quy định trong đặc tả",
+   "say": "Đặc tả yêu cầu: phải xin phép trước khi gọi công cụ.",
+   "src": "https://modelcontextprotocol.io/specification/latest",
+   "layer": "expert"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 1,
+   "title": "3 CÂU HỎI",
+   "items": [
+    "Ai viết server?",
+    "Chạy lệnh gì?",
+    "Đọc thư mục nào?"
+   ],
+   "sub": "Câu 1",
+   "say": "Hỏi 1: ai viết server này?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "vis",
+   "step": 3,
+   "say": "Bẫy hay gặp: lệnh cho đọc cả thư mục nhà.",
+   "sub": "Ví dụ minh họa",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "caption": "BẪY: CẢ THƯ MỤC NHÀ",
+   "tone": "red",
+   "visual": {
+    "kind": "terminal",
+    "cwd": "~",
+    "lines": [
+     {
+      "cmd": "npx some-mcp-server --root ~/"
+     }
+    ]
+   }
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 2,
+   "title": "3 CÂU HỎI",
+   "items": [
+    "Ai viết server?",
+    "Chạy lệnh gì?",
+    "Đọc thư mục nào?"
+   ],
+   "sub": "Câu 2",
+   "say": "Hỏi 2: chính xác nó chạy lệnh gì?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "checklist",
+   "step": 3,
+   "show": 3,
+   "title": "3 CÂU HỎI",
+   "items": [
+    "Ai viết server?",
+    "Chạy lệnh gì?",
+    "Đọc thư mục nào?"
+   ],
+   "sub": "Câu 3",
+   "say": "Hỏi 3: nó đọc được thư mục nào?",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "recap",
+   "step": 4,
+   "title": "TÓM TẮT",
+   "items": [
+    "Chuẩn nối AI với công cụ",
+    "Server cục bộ chạy lệnh",
+    "Đọc lệnh trước khi cài"
+   ],
+   "sub": "Tóm tắt",
+   "say": "Tóm lại: tiện thật, nhưng phải đọc lệnh trước khi cài.",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  },
+  {
+   "v": "next",
+   "step": 4,
+   "title": "LÀM NGAY",
+   "hint": "Đọc hết lệnh cài, không bỏ dòng nào",
+   "sub": "Tập sau: prompt injection",
+   "say": "Vậy cài server MCP là cho nó chạy lệnh. Làm ngay: đọc hết lệnh trước.",
+   "src": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+  }
+ ],
+ "format": "mistakes",
+ "value_types": [
+  "runnable_code",
+  "pitfalls",
+  "analysis"
+ ],
+ "disclosure": "Video có giọng đọc do AI tạo và hình ảnh dựng bằng mã; nội dung đã đối chiếu với tài liệu gốc. Con số ghi giả định là ví dụ minh họa.",
+ "sources": [
+  {
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "verified": "2026-12-05",
+   "claim": "Open-source standard; USB-C analogy"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "verified": "2026-12-05",
+   "claim": "tools/call over JSON-RPC 2.0"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/specification/latest",
+   "verified": "2026-12-05",
+   "claim": "Explicit consent before invoking tools"
+  },
+  {
+   "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+   "verified": "2026-12-05",
+   "claim": "Local servers: arbitrary code execution; show exact command"
+  },
+  {
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "verified": "2026-12-05",
+   "claim": "MCP announced as an open standard, 25 Nov 2024"
+  }
+ ],
+ "native_review": false,
+ "style": {
+  "hook": "hookq",
+  "theme": "minimal"
+ }
+}
