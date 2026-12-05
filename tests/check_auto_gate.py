@@ -66,6 +66,20 @@ class Gate(unittest.TestCase):
         c = json.load(open(os.path.join(R, "config/publish_schedule.json"), encoding="utf-8"))["grabcast"]
         self.assertEqual((c["enabled"], c["owner_ok"], c["facebook"]), (False, None, False))
 
+    def test_facebook_without_page_id_is_skipped(self):
+        import argparse, gc_release as G
+        calls = []
+        saved = G.GP.gc, G.GP.upload, G.RG.update_item, os.environ.pop("GRABCAST_ACC_FB_EN", None)
+        G.GP.gc = G.GP.upload = G.RG.update_item = lambda *a, **k: calls.append(a)
+        try:
+            it = {"id": "x.en", "lang": "en", "voiced_sha": "s"}
+            self.assertEqual(G.facebook_post(argparse.Namespace(push=False), it, {"fb_publish_at": "2026-12-07T10:00:00Z"}, {}, "v"), 0)
+        finally:
+            G.GP.gc, G.GP.upload, G.RG.update_item = saved[:3]
+            if saved[3]:
+                os.environ["GRABCAST_ACC_FB_EN"] = saved[3]
+        self.assertEqual(calls, [])
+
     def test_synthetic_flag_is_sent(self):
         for f, s in (("scripts/yt_upload.py", '"containsSyntheticMedia": True'), ("scripts/gc_release.py", '"contains_synthetic_media": True')):
             self.assertIn(s, open(os.path.join(R, f), encoding="utf-8").read())
