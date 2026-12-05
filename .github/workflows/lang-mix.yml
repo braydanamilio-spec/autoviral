@@ -1,13 +1,14 @@
 name: lang-mix
 # Language-mixing gate on the BUILT site (all pages, all 15 languages, after JS): site/qa/lang_mix.mjs.
 # Complements site-qa (layout/shell on a sample of the LIVE site).
+# On push to main this runs as a gate INSIDE site-deploy (workflow_call, on the one deploy build); no separate push run.
 on:
-  push:
-    branches: [main]
-    paths: ['site/**', 'design/**', '.github/workflows/lang-mix.yml', '!site/public/**']
+  workflow_call:
+    inputs:
+      artifact: { description: 'built site from site-deploy (public/ under site/); empty = build here', type: string, default: '' }
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "lang-mix-${{ github.ref }}", cancel-in-progress: false }
+concurrency: { group: "lang-mix-${{ github.ref }}-${{ inputs.artifact }}", cancel-in-progress: false }
 jobs:
   lang-mix:
     runs-on: ubuntu-latest
@@ -23,9 +24,11 @@ jobs:
         run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@latest
       - uses: ./.github/actions/apt-pw
         with: { playwright: npx playwright, browsers: chromium, working-directory: site/qa, packages: 'fonts-noto-core fonts-noto-cjk' }
-      - run: pip install -q -r site/requirements.txt
-      - name: Build
-        run: python3 site/build.py
+      - uses: actions/download-artifact@v4
+        if: inputs.artifact != ''
+        with: { name: "${{ inputs.artifact }}", path: site }
+      - if: "!inputs.artifact"
+        run: pip install -q -r site/requirements.txt && python3 site/build.py
       - name: Check languages
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 -d site/public >/dev/null 2>&1 &

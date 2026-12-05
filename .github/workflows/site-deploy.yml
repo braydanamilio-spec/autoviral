@@ -1,21 +1,25 @@
 name: site-deploy
 # Builds the blog/site, audits it, deploys to Firebase Hosting (Spark, free) and pings IndexNow.
 # Runs every 3 hours: articles with publish_at <= now go live automatically (later items stay hidden).
+# Gate: ONE build (job build: SEO audit, lychee) -> seo-gate, article-qa, lang-mix, ui-overlap on that artifact -> deploy only when green.
+# Emergency: workflow_dispatch with skip_gates=true (SEO audit and internal links still block).
 # One-time owner step: add the repo secret FIREBASE_TOKEN (see docs/SITE.md "Auto-publish").
 on:
   schedule: [{ cron: '10 */3 * * *' }]
   workflow_dispatch:
     inputs:
       force: { description: 'Deploy even if nothing new is due', required: false, default: 'false' }
+      skip_gates: { description: 'EMERGENCY: true = deploy without seo-gate/article-qa/lang-mix/ui-overlap', required: false, default: 'false' }
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/publish_queue.py', 'scripts/seo_gate.py', 'dashboard/**', '.github/workflows/site-deploy.yml', '.github/actions/apt-pw/**']
+    paths: ['site/**', 'scripts/publish_queue.py', 'scripts/seo_gate.py', 'dashboard/**', '.github/workflows/site-deploy.yml', '.github/actions/apt-pw/**', 'brand/**', 'design/**', 'tests/ui_overlap*', 'tests/check_seo_gate.py', 'tests/check_video_embed.py', 'tests/check_publish_queue.py', 'tests/check_channels.py', 'tests/check_article_qa.py', 'scripts/article_qa.py', 'scripts/attach_video.py', '.github/workflows/seo-gate.yml', '.github/workflows/article-qa.yml', '.github/workflows/lang-mix.yml', '.github/workflows/ui-overlap.yml']
 permissions: { contents: read }
 concurrency: { group: site-deploy, cancel-in-progress: false }
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs: { go: "${{ steps.gate.outputs.go }}" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, filter: 'blob:none' }   # full history: sitemap lastmod comes from git
@@ -51,17 +55,68 @@ jobs:
         run: |
           N=$(wc -l < site/due-now.txt | tr -d ' ')
           echo "due_now=$N" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$N" = "0" ]; then echo "go=false" >> "$GITHUB_OUTPUT"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Check secret
+          go=true
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$N" = "0" ]; then
+            go=false
+            # a queued push run can be replaced by this scheduled one (or have been blocked): deploy if the live build lags behind the site sources
+            live=$(curl -sf --max-time 20 https://aistepguide.com/deploy-sha.txt | tr -cd '0-9a-f' | cut -c1-40)
+            git diff --quiet "${live:-none}" "$GITHUB_SHA" -- site scripts/publish_queue.py scripts/seo_gate.py dashboard ':!site/public' 2>/dev/null || go=true
+          fi
+          echo "$GITHUB_SHA" > site/public/deploy-sha.txt
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+      - name: Hand the built site to the gates and the deploy
         if: steps.gate.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-site
+          path: |
+            site/public
+            site/firebase.json
+            site/due-now.txt
+            site/new-urls.txt
+          include-hidden-files: true
+          retention-days: 1
+
+  seo-gate:
+    needs: build
+    if: needs.build.outputs.go == 'true' && inputs.skip_gates != 'true'
+    uses: ./.github/workflows/seo-gate.yml
+    with: { artifact: gate-site }
+  article-qa:
+    needs: build
+    if: needs.build.outputs.go == 'true' && inputs.skip_gates != 'true'
+    uses: ./.github/workflows/article-qa.yml
+    with: { artifact: gate-site }
+  lang-mix:
+    needs: build
+    if: needs.build.outputs.go == 'true' && inputs.skip_gates != 'true'
+    uses: ./.github/workflows/lang-mix.yml
+    with: { artifact: gate-site }
+  ui-overlap:
+    needs: build
+    if: needs.build.outputs.go == 'true' && inputs.skip_gates != 'true'
+    permissions: { contents: read, issues: write }   # required by the (skipped) nightly alert job inside
+    uses: ./.github/workflows/ui-overlap.yml
+    with: { artifact: gate-site }
+
+  deploy:
+    needs: [build, seo-gate, article-qa, lang-mix, ui-overlap]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.go == 'true' && (inputs.skip_gates == 'true' || (needs.seo-gate.result == 'success' && needs.article-qa.result == 'success' && needs.lang-mix.result == 'success' && needs.ui-overlap.result == 'success')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: gate-site, path: site }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Check secret
         run: |
           if [ -z "$FIREBASE_TOKEN" ] && [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "::error::Add repo secret FIREBASE_TOKEN (see docs/SITE.md, Auto-publish)"; exit 1; fi
         env: { FIREBASE_TOKEN: '${{ secrets.FIREBASE_TOKEN }}', FIREBASE_SERVICE_ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
       - name: Snapshot live page hashes (before deploy)
-        if: steps.gate.outputs.go == 'true'
         run: python3 site/indexnow.py --snapshot "$RUNNER_TEMP/live-hashes.json"
       - name: Deploy to Firebase Hosting
-        if: steps.gate.outputs.go == 'true'
         working-directory: site
         run: |
           npm i -g firebase-tools@13 >/dev/null 2>&1
@@ -69,5 +124,8 @@ jobs:
           firebase deploy --only hosting --project autoviral-studio-qk --non-interactive
         env: { FIREBASE_TOKEN: '${{ secrets.FIREBASE_TOKEN }}', FIREBASE_SERVICE_ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
       - name: IndexNow ping (changed URLs only)
-        if: steps.gate.outputs.go == 'true'
         run: python3 site/indexnow.py --diff "$RUNNER_TEMP/live-hashes.json"
+      - name: Mark this run as a real deploy (lighthouse / site-qa / apps-ui-sweep skip runs without it)
+        run: echo "$GITHUB_SHA" > deployed.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: deployed, path: deployed.txt, retention-days: 3 }

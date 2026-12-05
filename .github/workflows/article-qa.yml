@@ -1,15 +1,16 @@
 name: article-qa
 # Article defect gate (scripts/article_qa.py): code blocks parse/run, images have alt, JSON-LD, page weight, dead links.
+# On push to main this runs as a gate INSIDE site-deploy (workflow_call, on the one deploy build); no separate push run.
 on:
-  push:
-    branches: [main]
-    paths: ['site/content/**', 'site/drafts/**', 'site/build.py', 'site/video_block.py', 'scripts/article_qa.py', 'tests/check_article_qa.py', '.github/workflows/article-qa.yml']
+  workflow_call:
+    inputs:
+      artifact: { description: 'built site from site-deploy (public/ under site/); empty = build here', type: string, default: '' }
   pull_request:
     paths: ['site/content/**', 'site/drafts/**', 'scripts/article_qa.py', 'tests/check_article_qa.py']
   schedule: [{ cron: '23 4 * * 1' }]
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "article-qa-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
+concurrency: { group: "article-qa-${{ github.ref }}-${{ inputs.artifact }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
 jobs:
   qa:
     runs-on: ubuntu-latest
@@ -24,10 +25,15 @@ jobs:
         run: python3 scripts/article_qa.py code
       - name: Upgrade drafts pass the SEO gate
         run: python3 scripts/seo_gate.py --drafts
-      - run: python3 site/build.py
+      - uses: actions/download-artifact@v4
+        if: inputs.artifact != ''
+        with: { name: "${{ inputs.artifact }}", path: site }
+      - if: "!inputs.artifact"
+        run: python3 site/build.py
       - name: Alt text, JSON-LD, page weight
         if: success() || failure()
         run: python3 scripts/article_qa.py html site/public
       - name: External links
         if: success() || failure()
+        continue-on-error: ${{ inputs.artifact != '' }}   # third-party outages warn but never block a deploy; weekly run still fails on them
         run: python3 scripts/article_qa.py links

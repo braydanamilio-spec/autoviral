@@ -1,14 +1,15 @@
 name: seo-gate
 # Scores every article 0-100 (scripts/seo_gate.py, docs/GROWTH.md); fails below 85 with a fix list.
+# On push to main this runs as a gate INSIDE site-deploy (workflow_call, on the one deploy build); no separate push run.
 on:
-  push:
-    branches: [main]
-    paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', 'site/video_block.py', 'scripts/attach_video.py', 'tests/check_video_embed.py', 'scripts/publish_queue.py', 'tests/check_publish_queue.py', 'tests/check_channels.py', 'site/config.json', 'brand/manifest.json', '.github/workflows/seo-gate.yml']
+  workflow_call:
+    inputs:
+      artifact: { description: 'built site from site-deploy (public/ under site/); empty = build here', type: string, default: '' }
   pull_request:
     paths: ['site/content/**', 'site/build.py', 'site/taxonomy*.json', 'scripts/seo_gate.py', 'tests/check_seo_gate.py', 'site/video_block.py', 'scripts/attach_video.py', 'tests/check_video_embed.py', 'scripts/publish_queue.py', 'tests/check_publish_queue.py', 'tests/check_channels.py', 'site/config.json', 'brand/manifest.json']
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "seo-gate-${{ github.ref }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
+concurrency: { group: "seo-gate-${{ github.ref }}-${{ inputs.artifact }}", cancel-in-progress: "${{ github.ref != 'refs/heads/main' }}" }
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -23,7 +24,11 @@ jobs:
       - run: python3 tests/check_publish_queue.py
       - run: python3 tests/check_channels.py
       - run: python3 scripts/publish_queue.py hold
+      - uses: actions/download-artifact@v4
+        if: inputs.artifact != ''
+        with: { name: "${{ inputs.artifact }}", path: site }
       - name: Build (for hreflang and structured data)
+        if: "!inputs.artifact"
         run: python3 site/build.py
       - name: SEO article gate
         run: python3 scripts/seo_gate.py --html site/public
