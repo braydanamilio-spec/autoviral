@@ -731,7 +731,7 @@
     "mg_h": "Mevcut yapılandırmanıza ekleyin",
     "mg_l": "Mevcut yapılandırma dosyanızı yapıştırın veya açın (tarayıcıda kalır)",
     "mg_ok": "Birleştirildi. Dosyada artık {n} sunucu var.",
-    "mg_bad": "Geçerli JSON değil, bu yüzden yalnızca yeni sunucu gösteriliyor."
+    "mg_bad": "Mevcut yapılandırma okunamadı, bu yüzden hiçbir şey üretilmedi. Düzeltin veya kutuyu boşaltın."
    }
   },
   "prompt-builder": {

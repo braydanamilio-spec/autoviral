@@ -99,7 +99,7 @@ VENDOR = {"https://registry.npmjs.org/@huggingface/transformers/-/transformers-4
 # 80 MB budget. "" = same-origin /apps/assets/vendor/. Turn on only after media-deploy has published the files AND the /apps CSP
 # (site/firebase.json) allows the host in script-src + connect-src. LOCAL_VENDOR must stay same-origin (new Worker() needs it).
 VENDOR_HOST = os.environ.get("APPS_VENDOR_HOST", "https://media.aistepguide.com")   # "" = same-origin. After changing VENDOR pins, run media-deploy BEFORE site-deploy (new <hash> path)
-LOCAL_VENDOR = ("worker.min.js", "tesseract.min.js")
+LOCAL_VENDOR = ("worker.min.js", "tesseract.min.js", "pdfjs/pdf.worker.min.mjs")
 
 
 def vendor_ver():
@@ -238,6 +238,7 @@ def build(out_dir=None, base="https://aistepguide.com", header_fn=None, footer_f
         os.makedirs(os.path.join(a_out, "vendor"), exist_ok=True)
         for f in LOCAL_VENDOR:
             if os.path.exists(os.path.join(HERE, "static", "vendor", f)):
+                os.makedirs(os.path.dirname(os.path.join(a_out, "vendor", f)), exist_ok=True)
                 shutil.copy(os.path.join(HERE, "static", "vendor", f), os.path.join(a_out, "vendor", f))
     else:
         shutil.copytree(os.path.join(HERE, "static", "vendor"), os.path.join(a_out, "vendor"), dirs_exist_ok=True,

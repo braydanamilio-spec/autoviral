@@ -8,7 +8,7 @@ K.t=function(k,v){var s=K.T[k]||k;if(v)for(var n in v)s=s.split('{'+n+'}').join(
 K.$=function(s,r){return (r||document).querySelector(s)};K.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 K.lang=document.documentElement.lang||'en';
 K.num=function(n,d){if(!isFinite(n))return '–';return new Intl.NumberFormat(K.lang==='vi'?'vi-VN':K.lang==='ar'?'ar-u-nu-latn':K.lang,{maximumFractionDigits:d==null?0:d}).format(n)};
-K.usd=function(n){if(!isFinite(n))return '–';var d=n>=100?0:n>=1?2:n>=0.01?3:5;return '$'+new Intl.NumberFormat('en-US',{minimumFractionDigits:Math.min(d,2),maximumFractionDigits:d}).format(n)};
+K.usd=function(n){if(!isFinite(n))return '–';var g=Math.abs(n),d=g>=100?0:g>=1?2:g>=0.01?3:5;return (n<0?'-$':'$')+new Intl.NumberFormat('en-US',{minimumFractionDigits:Math.min(d,2),maximumFractionDigits:d}).format(Math.abs(n))};
 /* ---- state in URL hash (shareable, never sent to a server) ---- */
 /* hash wins; otherwise the last state saved on this device (localStorage, optional: every access is guarded) */
 K.LS='apps:'+location.pathname;

@@ -1,10 +1,11 @@
 (function(){var K=AppKit,$=K.$,$$=K.$$,D,cl='claude-code',out='',fname='';
 /* add the new server into a config the visitor already has: other servers and settings are kept. Never saved or shared. */
 function merge(c,txt){var el=$('#old'),old=el.value.trim(),msg=$('#mgMsg');msg.textContent='';if(!old)return txt;
- if(c.format==='toml'){var head='[mcp_servers.'+f.nm.value.trim(),skip=false,keep=[];old.split('\n').forEach(function(l){var t=l.trim();if(t.charAt(0)==='[')skip=t===head+']'||t.indexOf(head+'.')===0;if(!skip)keep.push(l)});
+ if(c.format==='toml'){var first=old.split('\n').map(function(l){return l.trim()}).filter(function(l){return l&&l.charAt(0)!=='#'})[0]||'';if(!/^(\[[^\]]+\]$|[A-Za-z0-9_."'-]+\s*=)/.test(first)){msg.textContent=K.t('mg_bad');return ''}
+  var head='[mcp_servers.'+f.nm.value.trim(),skip=false,keep=[];old.split('\n').forEach(function(l){var t=l.trim();if(t.charAt(0)==='[')skip=t===head+']'||t.indexOf(head+'.')===0;if(!skip)keep.push(l)});
   return keep.join('\n').trim()+'\n\n'+txt}
  try{var o=JSON.parse(old);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;var add=JSON.parse(txt)[c.root];o[c.root]=Object.assign({},o[c.root],add);msg.textContent=K.t('mg_ok',{n:Object.keys(o[c.root]).length});return JSON.stringify(o,null,2)+'\n'}
- catch(e){msg.textContent=K.t('mg_bad');return txt}}
+ catch(e){msg.textContent=K.t('mg_bad');return ''}}
 var f={nm:$('#nm'),cmd:$('#cmd'),args:$('#args'),url:$('#url'),hdr:$('#hdr'),env:$('#env')};
 function ty(){var r=$('input[name=ty]:checked');return r?r.value:'stdio'}
 function lines(s){return s.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
@@ -31,8 +32,8 @@ function tabs(){$('#tabs').innerHTML=D.clients.map(function(c){return '<button c
 function run(){if(!D)return;var t=ty();$('#boxStdio').hidden=t!=='stdio';$('#boxHttp').hidden=t!=='http';
  var c=D.clients.filter(function(x){return x.id===cl})[0]||D.clients[0],e=check(),er=$('#err');er.hidden=!e.length;er.textContent=e.join(' ');
  $('#where').textContent=K.t('where')+' '+c.files.map(function(x){return x[0]+' ('+K.t('sc_'+x[1])+')'}).join(' · ');
- var g=e.length?{txt:''}:gen(c);out=g.un?'':g.txt;if(out)out=merge(c,out);fname=c.format==='toml'?'config.toml':(c.id==='claude-desktop'?'claude_desktop_config.json':c.id==='gemini-cli'?'settings.json':c.id==='vscode'?'mcp-config.json':'.mcp.json');
- $('#res').textContent=g.un?K.t('no_http',{c:c.name}):(e.length?K.t('fix_first'):out);
+ var g=e.length?{txt:''}:gen(c);out=g.un?'':g.txt;var mbad=false;if(out){out=merge(c,out);mbad=!out}if(mbad){er.hidden=false;er.textContent=K.t('mg_bad')}fname=c.format==='toml'?'config.toml':(c.id==='claude-desktop'?'claude_desktop_config.json':c.id==='gemini-cli'?'settings.json':c.id==='vscode'?'mcp-config.json':'.mcp.json');
+ $('#res').textContent=mbad?'':g.un?K.t('no_http',{c:c.name}):(e.length?K.t('fix_first'):out);
  var cx=e.length?'':cli(c);$('#cliBox').hidden=!cx;$('#cliRes').textContent=cx;
  $('#cnote').innerHTML=K.t('verified_on')+' '+c.verified+' · <a href="'+c.src+'" rel="noopener">'+K.t('docs')+'</a>'+' · '+K.t('n_'+c.id).replace(/</g,'&lt;');
  $('#cpy').disabled=$('#dl').disabled=!out;

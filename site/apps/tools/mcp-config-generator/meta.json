@@ -133,7 +133,7 @@
    "mg_h": "Add to a config you already have",
    "mg_l": "Paste or open your current config file (stays in your browser)",
    "mg_ok": "Merged. The file now lists {n} servers.",
-   "mg_bad": "This is not valid JSON, so only the new server is shown."
+   "mg_bad": "Your current config could not be read, so nothing was generated. Fix it or clear that box."
   },
   "vi": {
    "p_fs": "Server tệp cục bộ",
@@ -182,7 +182,7 @@
    "mg_h": "Thêm vào cấu hình bạn đang có",
    "mg_l": "Dán hoặc mở file cấu hình hiện tại (chỉ nằm trong trình duyệt)",
    "mg_ok": "Đã gộp. File hiện có {n} server.",
-   "mg_bad": "JSON không hợp lệ nên chỉ hiện server mới."
+   "mg_bad": "Không đọc được cấu hình hiện tại nên chưa tạo gì. Hãy sửa hoặc xoá ô đó."
   }
  }
 }

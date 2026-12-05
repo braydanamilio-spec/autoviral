@@ -731,7 +731,7 @@
     "mg_h": "In eine vorhandene Konfiguration einfügen",
     "mg_l": "Aktuelle Konfigurationsdatei einfügen oder öffnen (bleibt im Browser)",
     "mg_ok": "Zusammengeführt. Die Datei enthält jetzt {n} Server.",
-    "mg_bad": "Kein gültiges JSON, daher wird nur der neue Server gezeigt."
+    "mg_bad": "Die aktuelle Konfiguration ließ sich nicht lesen, daher wurde nichts erzeugt. Korrigieren oder Feld leeren."
    }
   },
   "prompt-builder": {

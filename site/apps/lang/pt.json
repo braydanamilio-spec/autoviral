@@ -731,7 +731,7 @@
     "mg_h": "Adicionar a uma configuração existente",
     "mg_l": "Cole ou abra seu arquivo de configuração atual (fica no navegador)",
     "mg_ok": "Mesclado. O arquivo agora lista {n} servidores.",
-    "mg_bad": "JSON inválido; só o novo servidor é mostrado."
+    "mg_bad": "Não foi possível ler a configuração atual, então nada foi gerado. Corrija ou limpe esse campo."
    }
   },
   "prompt-builder": {

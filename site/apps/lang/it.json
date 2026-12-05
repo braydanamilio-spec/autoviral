@@ -731,7 +731,7 @@
     "mg_h": "Aggiungi a una configurazione esistente",
     "mg_l": "Incolla o apri il file di configurazione attuale (resta nel browser)",
     "mg_ok": "Unito. Il file ora elenca {n} server.",
-    "mg_bad": "JSON non valido: viene mostrato solo il nuovo server."
+    "mg_bad": "Impossibile leggere la configurazione attuale: non è stato generato nulla. Correggila o svuota il campo."
    }
   },
   "prompt-builder": {

@@ -17,6 +17,8 @@ const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 't
 const fx = (f) => path.join(FX, f);
 
 const MEDIA = process.env.MEDIA_ROOT && path.resolve(process.env.MEDIA_ROOT);   // staged media host (build_apps.stage_vendor)
+const CSP = JSON.parse(fs.readFileSync(path.join(HERE, '..', '..', 'firebase.json'), 'utf8')).hosting.headers
+  .find((h) => h.source === '/apps/**').headers.find((h) => h.key === 'Content-Security-Policy').value;
 async function serve(ctx) {
   if (MEDIA) await ctx.route('https://media.aistepguide.com/**', (route) => {
     const p = decodeURIComponent(new URL(route.request().url()).pathname), f = path.join(MEDIA, p);
@@ -28,7 +30,9 @@ async function serve(ctx) {
     if (p.endsWith('/')) p += 'index.html';
     const f = path.join(ROOT, p);
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: 'not found' });
-    route.fulfill({ status: 200, body: fs.readFileSync(f), headers: { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream', 'cache-control': 'no-store' } });
+    const headers = { 'content-type': TYPES[path.extname(f).slice(1)] || 'application/octet-stream', 'cache-control': 'no-store' };
+    if (f.endsWith('.html')) headers['content-security-policy'] = CSP;
+    route.fulfill({ status: 200, body: fs.readFileSync(f), headers });
   });
 }
 
@@ -182,6 +186,11 @@ TESTS['mcp-config-generator'] = async (page) => {
   await page.click('#mgBox summary');
   await page.fill('#old', '{"mcpServers":{"keepme":{"command":"x"}},"other":1}');
   await page.waitForFunction(() => { try { const o = JSON.parse(document.querySelector('#res').textContent); return o.mcpServers.keepme && o.mcpServers.ZzProbe42 && o.other === 1; } catch { return false; } }, null, { timeout: 15000 });
+  // unreadable config: nothing to copy, on both JSON and TOML targets
+  await page.fill('#old', '{bad');
+  await page.waitForFunction(() => document.querySelector('#cpy').disabled && !document.querySelector('#err').hidden);
+  await page.click('#tabs [data-c="codex"]');
+  await page.waitForFunction(() => document.querySelector('#cpy').disabled);
   return r + ' + merge ok';
 };
 /* broken LLM output in, valid JSON out */
