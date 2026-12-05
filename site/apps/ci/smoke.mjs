@@ -623,11 +623,14 @@ TESTS['name-picker'] = async (page) => {
   if (!(await page.isVisible('#stage')) || (await page.locator('#stage .npc').count()) !== 3) throw new Error('presentation view missing');
   await page.click('#stageClose', { timeout: 10000 }).catch((e) => { throw new Error('close presentation: ' + e.message.split('\n').slice(0, 6).join(' ')); });
   await page.waitForSelector('#stage', { state: 'hidden' });
+  // leaving full screen is asynchronous and resizes the page: wait for it before clicking on
+  await page.waitForFunction(() => !document.fullscreenElement && !document.webkitFullscreenElement);
+  await page.waitForTimeout(500);
   // a request that cannot be met is called impossible
   await page.fill('#pairs', 'Alex | Binh\nAlex | Carla\nBinh | Carla');
   await page.fill('#gval', '2');
   await page.click('#go');
-  if ((await page.getAttribute('#msg', 'data-bad')) !== '1' || (await page.locator('#out .npc').count())) throw new Error('impossible pairs not reported');
+  if ((await page.getAttribute('#msg', 'data-bad')) !== '1' || (await page.locator('#out .npc').count())) throw new Error('impossible pairs not reported ' + JSON.stringify(await page.evaluate(() => ({ msg: document.querySelector('#msg').textContent, bad: document.querySelector('#msg').getAttribute('data-bad'), out: document.querySelector('#out').getAttribute('data-done'), mode: document.querySelector('#mode').value, g: document.querySelector('#gval').value, pairs: document.querySelector('#pairs').value, n: document.querySelector('#names').value.slice(0, 60), fs: !!document.fullscreenElement }))));
   // picking without repeats runs through the whole list exactly once (reduced motion: no animation)
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.selectOption('#mode', 'pick');
